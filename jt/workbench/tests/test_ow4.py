@@ -278,6 +278,177 @@ def test_concierge_socket_security_contract_and_state_machine():
         shutil.rmtree(root, ignore_errors=True)
 
 
+def test_concierge_malformed_write_detail_returns_503_and_persists_bilateral_audits():
+    """P1: malformed `request` on advance/clear_note must become unknown_outcome (503 + alert + both audits)."""
+    root = Path(tempfile.mkdtemp(prefix="ow4-cgm-", dir="/tmp"))
+    root.chmod(0o750)
+    sock = root / "concierge.sock"
+    store = MemoryStore()
+    auth = Auth(store, clock=lambda: NOW.timestamp(), monotonic=lambda: NOW.timestamp())
+    cg_audit = concierge_client.ConciergeAuditStore()
+
+    class _MalformedWriteHandler(StreamRequestHandler):
+        def handle(self):
+            _ = self.rfile.readline(ops_concierge_socket.MAX_REQUEST + 1)
+            payload = {"outcome": "ok", "generated_at": "2026-12-23T12:00:00Z", "request": {"broken": True}}
+            self.wfile.write(json.dumps(payload).encode("ascii") + b"\n")
+
+    try:
+        with UnixStreamServer(str(sock), _MalformedWriteHandler) as server:
+            sock.chmod(0o660)
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                cli_raw = concierge_client.ConciergeClient(sock)
+                with pytest.raises(concierge_client.ConciergeOutcomeUnknown, match="malformed_write_detail"):
+                    cli_raw.advance("u-ops", REQ_ID, "accepted", "claim")
+                with pytest.raises(concierge_client.ConciergeOutcomeUnknown, match="malformed_write_detail"):
+                    cli_raw.clear_note("u-ops", REQ_ID)
+
+                app = create_app(
+                    auth, concierge_client=cli_raw, concierge_audit_store=cg_audit, demo_routes=False,
+                )
+                clients = _make_clients(app, store)
+                try:
+                    ops_cli, ops_csrf = clients[Role.OPS]
+                    r_adv = ops_cli.post(
+                        f"/admin/concierge/{REQ_ID}/transitions",
+                        data={
+                            "target": "accepted", "evidence_body": "claim attempt",
+                            "quote_amount_minor": "", "quote_instructions_en": "", "quote_instructions_zh": "",
+                            "escort_display_name": "", "arrival_local_time": "", "arrival_place": "",
+                            "csrf": ops_csrf,
+                        },
+                    )
+                    assert r_adv.status_code == 503
+                    assert "结果未知" in r_adv.text and "核对" in r_adv.text
+
+                    r_clr = ops_cli.post(f"/admin/concierge/{REQ_ID}/clear-note", data={"csrf": ops_csrf})
+                    assert r_clr.status_code == 503
+                    assert "结果未知" in r_clr.text and "核对" in r_clr.text
+                finally:
+                    for cli, _ in clients.values():
+                        cli.close()
+            finally:
+                server.shutdown()
+                thread.join()
+
+        cg_rows = cg_audit.recent(limit=20)
+        assert any(r.action == "advance" and r.outcome == "unknown_outcome" and r.note == "outcome_unknown_reconcile" for r in cg_rows)
+        assert any(r.action == "clear_note" and r.outcome == "unknown_outcome" and r.note == "outcome_unknown_reconcile" for r in cg_rows)
+        wb_rows = store.audit_events()
+        assert any(
+            e.action is AuditAction.CONCIERGE_ADVANCE and e.result is AuditResult.DENIED
+            and e.concierge_ref == REQ_ID and e.concierge_reason == "outcome_unknown_reconcile"
+            for e in wb_rows
+        )
+        assert any(
+            e.action is AuditAction.CONCIERGE_CLEAR_NOTE and e.result is AuditResult.DENIED
+            and e.concierge_ref == REQ_ID and e.concierge_reason == "outcome_unknown_reconcile"
+            for e in wb_rows
+        )
+
+        # Fallback: direct ConciergeUnavailable raised by a write client also maps to 503 + bilateral audits.
+        store2 = MemoryStore()
+        auth2 = Auth(store2, clock=lambda: NOW.timestamp(), monotonic=lambda: NOW.timestamp())
+        cg_audit2 = concierge_client.ConciergeAuditStore()
+
+        class _UnavailableWriteClient:
+            def advance(self, *_args, **_kwargs):
+                raise concierge_client.ConciergeUnavailable("direct unavailable")
+
+            def clear_note(self, *_args, **_kwargs):
+                raise concierge_client.ConciergeUnavailable("direct unavailable")
+
+        app2 = create_app(
+            auth2, concierge_client=_UnavailableWriteClient(), concierge_audit_store=cg_audit2, demo_routes=False,
+        )
+        clients2 = _make_clients(app2, store2)
+        try:
+            ops_cli, ops_csrf = clients2[Role.OPS]
+            assert ops_cli.post(
+                f"/admin/concierge/{REQ_ID}/transitions",
+                data={
+                    "target": "accepted", "evidence_body": "claim",
+                    "quote_amount_minor": "", "quote_instructions_en": "", "quote_instructions_zh": "",
+                    "escort_display_name": "", "arrival_local_time": "", "arrival_place": "",
+                    "csrf": ops_csrf,
+                },
+            ).status_code == 503
+            assert ops_cli.post(f"/admin/concierge/{REQ_ID}/clear-note", data={"csrf": ops_csrf}).status_code == 503
+        finally:
+            for cli, _ in clients2.values():
+                cli.close()
+        cg_rows2 = cg_audit2.recent(limit=20)
+        assert any(r.action == "advance" and r.outcome == "unknown_outcome" for r in cg_rows2)
+        assert any(r.action == "clear_note" and r.outcome == "unknown_outcome" for r in cg_rows2)
+        wb_rows2 = store2.audit_events()
+        assert any(e.action is AuditAction.CONCIERGE_ADVANCE and e.concierge_reason == "outcome_unknown_reconcile" for e in wb_rows2)
+        assert any(e.action is AuditAction.CONCIERGE_CLEAR_NOTE and e.concierge_reason == "outcome_unknown_reconcile" for e in wb_rows2)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_ow4_p2_hardening_max_request_audit_and_input_scrubbing(tmp_path):
+    assert ops_concierge_socket.MAX_REQUEST == 24576
+    audit_log = tmp_path / "concierge-audit.jsonl"
+
+    class _ValueErrorInvalidConsole(_FakeOpsConsole):
+        def advance(self, staff_ref, request_id, target, evidence_body, *, quote=None, escort=None):
+            class InvalidInput(ValueError):
+                pass
+            raise InvalidInput("evidence_required")
+
+        def clear_note(self, staff_ref, request_id):
+            class InvalidTransition(ValueError):
+                pass
+            raise InvalidTransition("bad_state")
+
+    # 2000 Chinese chars escaped as \uXXXX exceeds 8192 bytes but fits within MAX_REQUEST=24576.
+    big_evidence = "测" * 2000
+    raw_big = (json.dumps({
+        "version": ops_concierge_socket.VERSION,
+        "op": "advance", "staff": "u-ops", "request_id": REQ_ID,
+        "target": "accepted", "evidence_body": big_evidence,
+        "quote": None, "escort": None,
+    }, ensure_ascii=True, separators=(",", ":")) + "\n").encode("ascii")
+    assert 8192 < len(raw_big) <= ops_concierge_socket.MAX_REQUEST
+
+    ok_console = _FakeOpsConsole()
+    assert ops_concierge_socket.answer(ok_console, raw_big, audit_log=audit_log)["outcome"] == "ok"
+
+    err_console = _ValueErrorInvalidConsole()
+    res_inv = ops_concierge_socket.answer(err_console, raw_big, audit_log=audit_log)
+    assert res_inv == {"outcome": "invalid", "detail": "evidence_required"}
+    raw_clr = (json.dumps({
+        "version": ops_concierge_socket.VERSION,
+        "op": "clear_note", "staff": "u-ops", "request_id": REQ_ID,
+    }, ensure_ascii=True, separators=(",", ":")) + "\n").encode("ascii")
+    res_cf = ops_concierge_socket.answer(err_console, raw_clr, audit_log=audit_log)
+    assert res_cf == {"outcome": "conflict"}
+
+    entries = [json.loads(ln) for ln in audit_log.read_text(encoding="utf-8").splitlines()]
+    assert any(e["op"] == "advance" and e["outcome"] == "invalid" for e in entries)
+    assert any(e["op"] == "clear_note" and e["outcome"] == "conflict" for e in entries)
+
+    # growth_console rejects non-string `day`.
+    for bad_day in (20261223, None, ["2026-12-23"]):
+        raw = json.dumps({"rows": [{
+            "day": bad_day, "ref_channel": "google", "page_group": "tool",
+            "page_slug": "visa-free-checker", "impressions": 10, "clicks": 5,
+            "conversions": 1, "source_label": "gsc",
+        }]})
+        with pytest.raises(growth_console.GrowthError, match="invalid_day"):
+            growth_console.validate_snapshot_batch(raw)
+
+    # billing_console._scrub_reason strips control/zero-width format chars and scrubs obfuscated email.
+    assert billing_console._scrub_reason("\u200b\u200c\ufeff\x1b\x07") is None
+    with pytest.raises(billing_console.BillingError, match="reason_required"):
+        billing_console._scrub_reason("\u200b\u202e\x00\x7f", required=True)
+    scrubbed = billing_console._scrub_reason("refund\x07 for alice\u200b@example.org\u202e\nline2", required=True)
+    assert scrubbed == "refund for [已脱敏邮箱] line2"
+
+
 def test_concierge_routes_unconfigured_rbac_auth_order_and_production_demo_hidden():
     store = MemoryStore()
     auth = Auth(store, clock=lambda: NOW.timestamp(), monotonic=lambda: NOW.timestamp())

@@ -165,7 +165,8 @@ CREATE TABLE IF NOT EXISTS jt_workbench.billing_refund_tickets (
     reviewed_at bigint,
     review_note text CHECK (review_note IS NULL OR char_length(review_note) BETWEEN 1 AND 280),
     CHECK (reviewer IS NULL OR reviewer <> author),
-    CHECK (state = 'pending' OR (reviewer IS NOT NULL AND reviewed_at IS NOT NULL AND review_note IS NOT NULL))
+    CHECK (state = 'pending' OR (reviewer IS NOT NULL AND reviewed_at IS NOT NULL AND review_note IS NOT NULL)),
+    CHECK (state <> 'pending' OR (reviewer IS NULL AND reviewed_at IS NULL AND review_note IS NULL))
 );
 CREATE INDEX IF NOT EXISTS billing_refund_state_idx ON jt_workbench.billing_refund_tickets (state, created_at DESC);
 

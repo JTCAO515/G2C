@@ -373,13 +373,19 @@ class ConciergeClient:
             "quote": quote,
             "escort": escort,
         }, write=True)
-        return _parse_detail(answer.get("request"))
+        try:
+            return _parse_detail(answer.get("request"))
+        except ConciergeUnavailable:
+            raise ConciergeOutcomeUnknown("malformed_write_detail") from None
 
     def clear_note(self, staff: str, request_id: str) -> ConciergeDetail:
         if not REQUEST_ID_RE.fullmatch(request_id):
             raise ConciergeError("invalid_request_id")
         answer = self._call({"op": "clear_note", "staff": staff, "request_id": request_id}, write=True)
-        return _parse_detail(answer.get("request"))
+        try:
+            return _parse_detail(answer.get("request"))
+        except ConciergeUnavailable:
+            raise ConciergeOutcomeUnknown("malformed_write_detail") from None
 
 
 class ConciergeAuditStore:

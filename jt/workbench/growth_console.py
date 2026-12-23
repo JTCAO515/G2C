@@ -151,8 +151,11 @@ def validate_snapshot_batch(raw_json: str) -> list[dict]:
         required = {"day", "ref_channel", "page_group", "page_slug", "impressions", "clicks", "conversions", "source_label"}
         if not required <= set(item):
             raise GrowthError("missing_row_fields")
+        raw_day = item["day"]
+        if type(raw_day) is not str:
+            raise GrowthError("invalid_day")
         try:
-            day_val = date.fromisoformat(str(item["day"]))
+            day_val = date.fromisoformat(raw_day)
         except ValueError:
             raise GrowthError("invalid_day") from None
         ref_channel = item["ref_channel"]
@@ -629,7 +632,7 @@ def register_growth_console(
 
         def execute() -> Response:
             rejection: Exception | None = None
-            with auth.store.locked():
+            with auth.store.locked(), store._lock:
                 session = auth.require_session(token, csrf=fields["csrf"])
                 if session.role not in GROWTH_WRITE_ROLES:
                     auth.store.append_audit(AuditEvent(
@@ -637,19 +640,20 @@ def register_growth_console(
                         result=AuditResult.DENIED, growth_ref="import:denied_role",
                     ))
                     rejection = AccessDenied()
+                else:
+                    try:
+                        rows = validate_snapshot_batch(fields["payload"])
+                    except GrowthError as exc:
+                        err_code = str(exc).replace(":", "_")[:48]
+                        auth.store.append_audit(AuditEvent(
+                            int(auth.clock()), AuditAction.GROWTH_SNAPSHOT_IMPORT, session.username,
+                            result=AuditResult.DENIED, growth_ref=f"invalid:{err_code}"[:64],
+                        ))
+                        rejection = HTTPException(400, f"快照校验失败：{exc}")
+                    else:
+                        store.import_snapshots(auth, session.username, rows)
             if rejection is not None:
                 raise rejection
-            try:
-                rows = validate_snapshot_batch(fields["payload"])
-            except GrowthError as exc:
-                err_code = str(exc).replace(":", "_")[:48]
-                with auth.store.locked():
-                    auth.store.append_audit(AuditEvent(
-                        int(auth.clock()), AuditAction.GROWTH_SNAPSHOT_IMPORT, session.username,
-                        result=AuditResult.DENIED, growth_ref=f"invalid:{err_code}"[:64],
-                    ))
-                raise HTTPException(400, f"快照校验失败：{exc}") from None
-            store.import_snapshots(auth, session.username, rows)
             return RedirectResponse(PATH, status_code=303)
 
         return await to_thread(execute)
@@ -661,7 +665,7 @@ def register_growth_console(
 
         def execute() -> Response:
             rejection: Exception | None = None
-            with auth.store.locked():
+            with auth.store.locked(), store._lock:
                 session = auth.require_session(token, csrf=fields["csrf"])
                 if session.role not in GROWTH_WRITE_ROLES:
                     auth.store.append_audit(AuditEvent(
@@ -669,14 +673,18 @@ def register_growth_console(
                         result=AuditResult.DENIED, growth_ref="postcard:denied_role",
                     ))
                     rejection = AccessDenied()
+                else:
+                    try:
+                        store.link_postcard(
+                            auth, session.username,
+                            fields["request_id"].strip(), fields["postcard_code"].strip(),
+                        )
+                    except GrowthConflict as exc:
+                        rejection = HTTPException(409, f"绑定冲突：{exc}")
+                    except GrowthError as exc:
+                        rejection = HTTPException(400, f"参数无效：{exc}")
             if rejection is not None:
                 raise rejection
-            try:
-                store.link_postcard(auth, session.username, fields["request_id"].strip(), fields["postcard_code"].strip())
-            except GrowthConflict as exc:
-                raise HTTPException(409, f"绑定冲突：{exc}") from None
-            except GrowthError as exc:
-                raise HTTPException(400, f"参数无效：{exc}") from None
             return RedirectResponse(PATH, status_code=303)
 
         return await to_thread(execute)

@@ -1175,7 +1175,7 @@ def test_ow4_migration_010_roundtrip_grants_and_denial_audits_persist(database):
                 db.execute(f"UPDATE jt_workbench.{tbl} SET {col} = {col}")
             with pytest.raises(psycopg.errors.InsufficientPrivilege):
                 db.execute(f"DELETE FROM jt_workbench.{tbl}")
-        # DB CHECK: refund ticket enforces four-eyes reviewer <> author.
+        # DB CHECK: refund ticket enforces four-eyes reviewer <> author and forbids pending with reviewer.
         with pytest.raises(psycopg.errors.CheckViolation):
             db.execute(
                 "INSERT INTO jt_workbench.billing_refund_tickets "
@@ -1183,6 +1183,14 @@ def test_ow4_migration_010_roundtrip_grants_and_denial_audits_persist(database):
                 "state, reviewer, reviewed_at, review_note) "
                 "VALUES (%s, 'abcd1234efgh', '****9999', 'monthly', 'test', %s, 1, 'approved', %s, 2, 'self')",
                 ("1" * 32, ADMIN, ADMIN),
+            )
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.billing_refund_tickets "
+                "(ticket_id, account_id, order_ref_mask, product_tier, reason, author, created_at, "
+                "state, reviewer, reviewed_at, review_note) "
+                "VALUES (%s, 'abcd1234efgh', '****9999', 'monthly', 'test', %s, 1, 'pending', %s, NULL, NULL)",
+                ("2" * 32, ADMIN, second_admin),
             )
         # DB CHECK: growth_funnels enforces 0 <= conversions <= clicks <= impressions & SRC-... format.
         with pytest.raises(psycopg.errors.CheckViolation):

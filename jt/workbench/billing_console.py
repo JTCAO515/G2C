@@ -26,6 +26,7 @@ import secrets
 import socket
 from threading import RLock
 from typing import TYPE_CHECKING
+import unicodedata
 
 from cj_strict_json import reject_duplicates
 from fastapi import FastAPI, HTTPException, Request
@@ -164,7 +165,13 @@ def _scrub_reason(raw: str | None, *, required: bool = False) -> str | None:
         if required:
             raise BillingError("reason_required")
         return None
-    cleaned = " ".join(raw.replace("\0", "").split())
+    filtered = "".join(
+        " " if ch in ("\t", "\n", "\r") or unicodedata.category(ch) in ("Zs", "Zl", "Zp")
+        else "" if unicodedata.category(ch) in ("Cf", "Cc")
+        else ch
+        for ch in raw
+    )
+    cleaned = " ".join(filtered.split())
     if not cleaned:
         if required:
             raise BillingError("reason_required")
@@ -1085,21 +1092,26 @@ def register_billing_console(
         token = session_token(request)
 
         def execute() -> Response:
-            with auth.store.locked():
+            rejection: Exception | None = None
+            with auth.store.locked(), store._lock:
                 session = auth.require_session(token, csrf=fields["csrf"])
-            try:
-                store.create_promo(
-                    auth, session.username, session.role,
-                    raw_code=fields["promo_code"],
-                    campaign=fields["campaign"],
-                    product_tier=fields["product_tier"].strip(),
-                    max_redemptions_raw=fields["max_redemptions"],
-                    reason=fields["reason"],
-                )
-            except BillingConflict:
-                raise HTTPException(409, "该兑换码哈希已存在，拒绝重复登记。") from None
-            except BillingError as exc:
-                raise HTTPException(400, f"兑换码登记参数无效：{exc}") from None
+                try:
+                    store.create_promo(
+                        auth, session.username, session.role,
+                        raw_code=fields["promo_code"],
+                        campaign=fields["campaign"],
+                        product_tier=fields["product_tier"].strip(),
+                        max_redemptions_raw=fields["max_redemptions"],
+                        reason=fields["reason"],
+                    )
+                except AccessDenied as exc:
+                    rejection = exc
+                except BillingConflict:
+                    rejection = HTTPException(409, "该兑换码哈希已存在，拒绝重复登记。")
+                except BillingError as exc:
+                    rejection = HTTPException(400, f"兑换码登记参数无效：{exc}")
+            if rejection is not None:
+                raise rejection
             return RedirectResponse(PATH, status_code=303)
 
         return await to_thread(execute)
@@ -1111,15 +1123,20 @@ def register_billing_console(
 
         def execute() -> Response:
             # Auth ALWAYS runs before validating path batch_id format.
-            with auth.store.locked():
+            rejection: Exception | None = None
+            with auth.store.locked(), store._lock:
                 session = auth.require_session(token, csrf=fields["csrf"])
-            try:
-                store.disable_promo(auth, session.username, session.role, batch_id, fields["reason"])
-            except BillingConflict:
-                raise HTTPException(409, "该批次已停用。") from None
-            except BillingError as exc:
-                status_code = 404 if str(exc) == "batch_not_found" else 400
-                raise HTTPException(status_code, f"停用失败：{exc}") from None
+                try:
+                    store.disable_promo(auth, session.username, session.role, batch_id, fields["reason"])
+                except AccessDenied as exc:
+                    rejection = exc
+                except BillingConflict:
+                    rejection = HTTPException(409, "该批次已停用。")
+                except BillingError as exc:
+                    status_code = 404 if str(exc) == "batch_not_found" else 400
+                    rejection = HTTPException(status_code, f"停用失败：{exc}")
+            if rejection is not None:
+                raise rejection
             return RedirectResponse(PATH, status_code=303)
 
         return await to_thread(execute)
@@ -1132,18 +1149,23 @@ def register_billing_console(
         token = session_token(request)
 
         def execute() -> Response:
-            with auth.store.locked():
+            rejection: Exception | None = None
+            with auth.store.locked(), store._lock:
                 session = auth.require_session(token, csrf=fields["csrf"])
-            try:
-                store.create_refund_ticket(
-                    auth, session.username, session.role,
-                    account_id=fields["account_id"],
-                    order_ref_raw=fields["order_ref"],
-                    product_tier=fields["product_tier"].strip(),
-                    reason=fields["reason"],
-                )
-            except BillingError as exc:
-                raise HTTPException(400, f"创建退款核验单失败：{exc}") from None
+                try:
+                    store.create_refund_ticket(
+                        auth, session.username, session.role,
+                        account_id=fields["account_id"],
+                        order_ref_raw=fields["order_ref"],
+                        product_tier=fields["product_tier"].strip(),
+                        reason=fields["reason"],
+                    )
+                except AccessDenied as exc:
+                    rejection = exc
+                except BillingError as exc:
+                    rejection = HTTPException(400, f"创建退款核验单失败：{exc}")
+            if rejection is not None:
+                raise rejection
             return RedirectResponse(PATH, status_code=303)
 
         return await to_thread(execute)
@@ -1155,18 +1177,23 @@ def register_billing_console(
 
         def execute() -> Response:
             # Auth ALWAYS runs before validating path ticket_id format.
-            with auth.store.locked():
+            rejection: Exception | None = None
+            with auth.store.locked(), store._lock:
                 session = auth.require_session(token, csrf=fields["csrf"])
-            try:
-                store.decide_refund_ticket(
-                    auth, session.username, session.role,
-                    ticket_id, fields["decision"].strip(), fields["review_note"],
-                )
-            except BillingConflict:
-                raise HTTPException(409, "工单已复核完成，请刷新列表。") from None
-            except BillingError as exc:
-                status_code = 404 if str(exc) == "ticket_not_found" else 400
-                raise HTTPException(status_code, f"复核失败：{exc}") from None
+                try:
+                    store.decide_refund_ticket(
+                        auth, session.username, session.role,
+                        ticket_id, fields["decision"].strip(), fields["review_note"],
+                    )
+                except AccessDenied as exc:
+                    rejection = exc
+                except BillingConflict:
+                    rejection = HTTPException(409, "工单已复核完成，请刷新列表。")
+                except BillingError as exc:
+                    status_code = 404 if str(exc) == "ticket_not_found" else 400
+                    rejection = HTTPException(status_code, f"复核失败：{exc}")
+            if rejection is not None:
+                raise rejection
             return RedirectResponse(PATH, status_code=303)
 
         return await to_thread(execute)

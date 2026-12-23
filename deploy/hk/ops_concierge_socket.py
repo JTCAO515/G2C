@@ -50,7 +50,7 @@ FEATURE_FLAG_ENV = 'CJ_SERVICE_REQUEST_ENABLED'
 
 VERSION = 'OPS-CONCIERGE.1'
 SOCKET = Path('/run/g2c-ops-concierge/concierge.sock')
-MAX_REQUEST = 8192
+MAX_REQUEST = 24576
 
 STAFF_RE = re.compile(r'[a-z0-9][a-z0-9._-]{0,63}', re.ASCII)
 REQUEST_ID_RE = re.compile(r'sr_[0-9a-f]{32}', re.ASCII)
@@ -141,10 +141,14 @@ def _append_audit_log(audit_path: Path | None, record: dict) -> None:
         if not stat.S_ISREG(meta.st_mode):
             raise ValueError('audit log must be a regular file')
         line = (json.dumps(record, ensure_ascii=True, separators=(',', ':')) + '\n').encode('ascii')
-        os.write(fd, line)
-        os.fsync(fd)
+        with os.fdopen(fd, 'ab') as handle:
+            fd = -1
+            handle.write(line)
+            handle.flush()
+            os.fsync(handle.fileno())
     finally:
-        os.close(fd)
+        if fd >= 0:
+            os.close(fd)
 
 
 def _staff_ref(staff: str) -> str:
@@ -267,7 +271,16 @@ def answer(console, raw: bytes, *, audit_log: Path | None = None) -> dict:
         return {'outcome': 'ok', 'generated_at': _iso_now(), 'request': updated}
     except (ValueError, UnicodeError) as exc:
         if type(exc).__name__ in ('InvalidInput', 'InvalidTransition'):
-            return _map_exception(exc, write=write)
+            result = _map_exception(exc, write=write)
+            if write:
+                try:
+                    _append_audit_log(audit_log, {
+                        'at': _iso_now(), 'staff': staff, 'op': op,
+                        'request_id': request_id, 'outcome': result['outcome'],
+                    })
+                except OSError:
+                    pass
+            return result
         return {'outcome': 'invalid', 'detail': 'invalid_input'}
     except Exception as exc:
         result = _map_exception(exc, write=write)

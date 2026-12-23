@@ -539,7 +539,7 @@ def register_concierge_console(
                 err_code = scrub_note(str(exc)) or "invalid_input"
                 err_status = 400
                 err_msg = "提交参数或凭证不符合要求。"
-            except ConciergeOutcomeUnknown:
+            except (ConciergeOutcomeUnknown, ConciergeUnavailable):
                 err_out, err_code, err_status, err_msg = (
                     "unknown_outcome",
                     "outcome_unknown_reconcile",
@@ -631,7 +631,7 @@ def register_concierge_console(
                 err_out, err_code, err_status, err_msg = "not_found", "not_found", 404, "找不到该礼宾工单。"
             except ConciergeError:
                 err_out, err_code, err_status, err_msg = "invalid", "no_note_to_clear", 400, "该工单没有可清空的内部备注。"
-            except ConciergeOutcomeUnknown:
+            except (ConciergeOutcomeUnknown, ConciergeUnavailable):
                 err_out, err_code, err_status, err_msg = (
                     "unknown_outcome",
                     "outcome_unknown_reconcile",
