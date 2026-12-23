@@ -357,10 +357,12 @@ def probe_transition(config, outcome, previous, deliver=send, drill=False):
     failed = outcome == 'failure'
     was_failed = previous in ('failure', 'timed_out')
     if failed and not was_failed:
-        deliver(config, 'G2C %s ALERT: public readiness probe failed (GitHub Actions)' % HOST)
+        if deliver(config, 'G2C %s ALERT: public readiness probe failed (GitHub Actions)' % HOST) == 'delivery_failed':
+            return 'delivery_failed'
         return 'alerted'
     if not failed and was_failed:
-        deliver(config, 'G2C %s RECOVERED: public readiness probe' % HOST)
+        if deliver(config, 'G2C %s RECOVERED: public readiness probe' % HOST) == 'delivery_failed':
+            return 'delivery_failed'
         return 'recovered'
     return 'unchanged'
 
@@ -372,8 +374,9 @@ def main(argv):
         except ConfigError as error:
             sys.stderr.write('ALERT alert_config_invalid %s\n' % error)
             return 1
-        print(json.dumps(dict(result=probe_transition(config, argv[1], argv[2], drill=argv[3:] == ['drill']))))
-        return 0
+        result = probe_transition(config, argv[1], argv[2], deliver=send, drill=argv[3:] == ['drill'])
+        print(json.dumps(dict(result=result)))
+        return 1 if result == 'delivery_failed' else 0
     if argv == ['backup-succeeded']:
         backup_succeeded()
         return 0
@@ -395,7 +398,9 @@ def main(argv):
         print(json.dumps(dict(result=result)))
         return 0 if result == 'delivered' else 1
     active, failed = check(config)
-    print(json.dumps(dict(active_alerts=active, failed_deliveries=failed, channel=config['ALERT_CHANNEL'])))
+    channel_configured = os.path.lexists(CONFIG) and config['ALERT_CHANNEL'] != 'none'
+    print(json.dumps(dict(active_alerts=active, failed_deliveries=failed, channel=config['ALERT_CHANNEL'],
+                          channel_configured=channel_configured)))
     return 1 if failed or (active and config['ALERT_CHANNEL'] == 'none') else 0
 
 

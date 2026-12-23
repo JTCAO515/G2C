@@ -176,6 +176,39 @@ def test_probe_notifies_only_on_state_changes():
     assert inbox.messages[-1].startswith('G2C api-beta DRILL:')
 
 
+def test_probe_transition_reports_delivery_failed_and_exits_nonzero(monkeypatch,capsys):
+    value=config()
+    failing=lambda cfg,text:'delivery_failed'
+    assert ops_alerts.probe_transition(value,'failure','success',deliver=failing)=='delivery_failed'
+    assert ops_alerts.probe_transition(value,'success','failure',deliver=failing)=='delivery_failed'
+    assert ops_alerts.probe_transition(value,'failure','unknown',deliver=failing,drill=True)=='delivery_failed'
+    monkeypatch.setenv('ALERT_CHANNEL','webhook')
+    monkeypatch.setenv('ALERT_WEBHOOK_URL','https://hooks.example.invalid/probe-test')
+    monkeypatch.setattr(ops_alerts,'send',failing)
+    assert ops_alerts.main(['probe-transition','failure','success'])==1
+    assert json.loads(capsys.readouterr().out)=={'result':'delivery_failed'}
+    assert ops_alerts.main(['probe-transition','success','failure'])==1
+    assert json.loads(capsys.readouterr().out)=={'result':'delivery_failed'}
+    assert ops_alerts.main(['probe-transition','success','success'])==0
+    assert json.loads(capsys.readouterr().out)=={'result':'unchanged'}
+    monkeypatch.setattr(ops_alerts,'send',lambda cfg,text:'delivered')
+    assert ops_alerts.main(['probe-transition','failure','success'])==0
+    assert json.loads(capsys.readouterr().out)=={'result':'alerted'}
+
+
+def test_check_reports_channel_configured_flag(tmp_path,monkeypatch,capsys):
+    monkeypatch.setattr(ops_alerts,'check',lambda value:(0,0))
+    env=tmp_path/'alert.env';monkeypatch.setattr(ops_alerts,'CONFIG',str(env))
+    assert ops_alerts.main(['check'])==0
+    assert json.loads(capsys.readouterr().out)['channel_configured'] is False
+    env.write_text('ALERT_CHANNEL=none\n');env.chmod(0o600)
+    assert ops_alerts.main(['check'])==0
+    assert json.loads(capsys.readouterr().out)['channel_configured'] is False
+    env.write_text('ALERT_CHANNEL=webhook\nALERT_WEBHOOK_URL=https://example.invalid/h\n')
+    assert ops_alerts.main(['check'])==0
+    assert json.loads(capsys.readouterr().out)['channel_configured'] is True
+
+
 def test_readiness_workflow_runs_all_day_and_reports_transitions():
     workflow=(ROOT/'.github/workflows/hk-readiness.yml').read_text()
     assert "- cron: '7,17,27,37,47,57 * * * *'" in workflow

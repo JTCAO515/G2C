@@ -144,14 +144,46 @@ def api(runtime,*,app_smoke_api_manifest=None,sock=None):
         if outer is not None:outer.close()
 
 
+# Exceeds the 600s legal single-RUN budget (meter.max_seconds=600) with headroom;
+# run_once also reports progress after each completed scope.
+WORKER_PULSE_MAX_STALE_SECONDS=720.0
+WORKER_PULSE_INTERVAL_SECONDS=3.0
+_WORKER_PROGRESS_LOCK=threading.Lock()
+_WORKER_PROGRESS_AT=0.0
+
+
+def _mark_worker_progress():
+    global _WORKER_PROGRESS_AT
+    with _WORKER_PROGRESS_LOCK:
+        _WORKER_PROGRESS_AT=time.monotonic()
+
+
+def _worker_progress_at():
+    with _WORKER_PROGRESS_LOCK:
+        return _WORKER_PROGRESS_AT
+
+
 @contextmanager
-def worker_pulse():
+def worker_pulse(last_progress=None,*,max_stale=WORKER_PULSE_MAX_STALE_SECONDS,interval=WORKER_PULSE_INTERVAL_SECONDS):
+    """Refresh worker heartbeat only while the worker main loop has reported recent progress."""
     stop=threading.Event()
+    if last_progress is None:
+        _mark_worker_progress()
+        last_progress=_worker_progress_at
     def pulse():
+        stalled_logged=False
         while not stop.is_set():
+            age=time.monotonic()-last_progress()
+            if age<max_stale:
+                status='ready';stalled_logged=False
+            else:
+                status='stalled'
+                if not stalled_logged:
+                    print('ALERT worker_pulse_stalled',file=sys.stderr,flush=True)
+                    stalled_logged=True
             path=heartbeat();temporary=path.with_suffix('.tmp')
-            temporary.write_text(json.dumps(dict(at=time.time(),component='worker',status='ready')));temporary.replace(path)
-            stop.wait(3)
+            temporary.write_text(json.dumps(dict(at=time.time(),component='worker',status=status)));temporary.replace(path)
+            stop.wait(interval)
     thread=threading.Thread(target=pulse,name='g2c-worker-pulse',daemon=True);thread.start()
     try:yield
     finally:stop.set();thread.join()
@@ -281,6 +313,7 @@ def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,
         try:
             _runtime_gate(database,runtime)
             rejected.prune()
+            _mark_worker_progress()
             with use_rejected_intake_sink(rejected),worker_pulse(), \
                     (nullcontext() if simulator is None else simulator.execution_lock):
                 outcomes=_run_once_isolating(run_worker.run_once,database,services.model,runtime.auth,tools_configuration=tools,real_services=services,account_admission=True,
@@ -294,7 +327,9 @@ def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,
                     runtime_registrations_for_run=None if bindings is None else bindings.registrations,
                     runtime_reflection=None if bindings is None else bindings.reflection,
                     runtime_exit_observer_for_run=None if bindings is None else bindings.exit_observer,
-                    delivery_scan=scan)
+                    delivery_scan=scan,
+                    on_progress=_mark_worker_progress)
+                _mark_worker_progress()
                 if simulator is not None:simulator.completed(outcomes)
             if smoke_capture is not None:
                 from cj_usage.metered_exit import BudgetUnknown
@@ -515,6 +550,7 @@ def main():
 
 def _beat_ready():
     """Keep the ready heartbeat fresh during a long notification wait (the API gate wants one < 15 s old)."""
+    _mark_worker_progress()
     path=heartbeat();temporary=path.with_suffix('.tmp')
     temporary.write_text(json.dumps(dict(at=time.time(),component='worker',status='ready')));temporary.replace(path)
 

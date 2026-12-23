@@ -16,7 +16,7 @@ scopes also stay one at a time.
 
 The default is 1, which is the old sequential loop byte for byte.
 """
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import contextvars
 import logging
 import os
@@ -91,12 +91,12 @@ def _log_once(configured, effective, pool_size):
                                              configured, effective, '-' if pool_size is None else pool_size)
 
 
-def run_scopes(scopes, run_scope, *, pool_size):
+def run_scopes(scopes, run_scope, *, pool_size, on_progress=None):
     """Return (results in scope order, first failure in scope order or None).
 
     run_scope(scope) returns that scope's outcomes or raises. As before, one
     scope's failure never stops the other scopes; the caller raises it after all
-    of them ran.
+    of them ran. ``on_progress``, when provided, is called after each scope finishes.
     """
     configured = configured_concurrency()
     workers = effective_concurrency(configured, pool_size)
@@ -110,11 +110,17 @@ def run_scopes(scopes, run_scope, *, pool_size):
             except Exception as error:
                 if failure is None:
                     failure = error
+            finally:
+                if on_progress is not None:
+                    on_progress()
         return results, failure
     with ThreadPoolExecutor(max_workers=workers, thread_name_prefix='cj-scope') as pool:
         # Each scope runs in a copy of the caller's context (for example the
         # rejected-intake capture set by the entrypoint), as the sequential loop did.
         futures = [pool.submit(contextvars.copy_context().run, run_scope, scope) for scope in scopes]
+        if on_progress is not None:
+            for _ in as_completed(futures):
+                on_progress()
         for future in futures:
             try:
                 results += future.result()

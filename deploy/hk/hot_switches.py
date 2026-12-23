@@ -16,8 +16,11 @@ through a container rebuild. A name that is also set by common.env or a secret f
 every switch has exactly one home. A refused file changes nothing: at start-up the container fails as
 for any other configuration error, on SIGHUP the running processes keep their switches and alert.
 """
+import json
+import math
 import os
 from pathlib import Path
+import re
 import stat
 
 from .configuration import LIO_SWITCHES,PERF_SWITCHES_API,PERF_SWITCHES_WORKER
@@ -28,7 +31,110 @@ STRUCTURAL=frozenset({'CJ_API_PROCESSES','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL
 HOT={'api':(PERF_SWITCHES_API|LIO_SWITCHES)-STRUCTURAL,'worker':(PERF_SWITCHES_WORKER|LIO_SWITCHES)-STRUCTURAL}
 KNOWN=HOT['api']|HOT['worker']
 
+_LOCALES=frozenset({'zh','en','fr','ja','ru','es','ko'})
+_DEMO_SUBJECT=re.compile(r'm4-synthetic-demo-[a-z0-9]{12}')
+
+
+def _zero_one(value):return value in ('0','1')
+def _off_on(value):return value in ('off','on')
+def _pivot_safety(value):return value in ('off','observe','on')
+def _answer_layout(value):return value in ('flat','one-screen')
+
+
+def _enabled_locales(value):
+    if not value.strip():return False
+    tokens=[part.strip() for part in value.split(',')]
+    return all(token and token in _LOCALES for token in tokens)
+
+
+def _int_range(low,high,pattern=r'[0-9]+'):
+    def valid(value):
+        return re.fullmatch(pattern,value) is not None and low<=int(value)<=high
+    return valid
+
+
+def _float_range(low,high):
+    def valid(value):
+        if re.fullmatch(r'(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)',value) is None:return False
+        parsed=float(value)
+        return math.isfinite(parsed) and low<=parsed<=high
+    return valid
+
+
+def _subject_list(*,allow_all,allow_empty,unique,pattern=None):
+    def valid(value):
+        if allow_all and value=='all':return True
+        try:subjects=json.loads(value)
+        except (ValueError,TypeError,RecursionError):return False
+        if type(subjects) is not list:return False
+        if not allow_empty and not subjects:return False
+        if any(type(s) is not str or not s.strip() or (pattern is not None and pattern.fullmatch(s) is None) for s in subjects):
+            return False
+        if unique and len(set(subjects))!=len(subjects):return False
+        return True
+    return valid
+
+
+_ZERO_ONE_KEYS=(
+    'CJ_CACHE_MIGRATION_VERSIONS','CJ_EXTERNAL_CACHE','CJ_EXTERNAL_GUARD',
+    'CJ_LIO_ALLERGY_NO_GUARANTEE','CJ_LIO_CLARIFICATION_LINK','CJ_LIO_CONSULT_CITY',
+    'CJ_LIO_DIALOGUE_HISTORY','CJ_LIO_EMPTY_REASK','CJ_LIO_ENTRY_RULES','CJ_LIO_FACT_BLOCKS',
+    'CJ_LIO_HARNESS','CJ_LIO_HARNESS_ALLERGY_CARD','CJ_LIO_HARNESS_ALLERGY_OFFER',
+    'CJ_LIO_HARNESS_CURRENCY','CJ_LIO_HARNESS_DECISION','CJ_LIO_HARNESS_DECLINE',
+    'CJ_LIO_HARNESS_EFFORT','CJ_LIO_HARNESS_F3_TOOLS','CJ_LIO_HARNESS_LOCAL_HELP_CARD',
+    'CJ_LIO_HARNESS_PII_MASK','CJ_LIO_HARNESS_SAFETY_PROFILE','CJ_LIO_HARNESS_TRANSIT_STEPS',
+    'CJ_LIO_HARNESS_TRIP_EDIT','CJ_LIO_HARNESS_TRIP_READ','CJ_LIO_INTAKE_DEDUPE',
+    'CJ_LIO_INTAKE_TURNS','CJ_LIO_MEMORY_CONSENT_REQUIRED','CJ_LIO_MEMORY_PREFILTER',
+    'CJ_LIO_MUTED_REMINDERS','CJ_LIO_NO_TRAILING_QUESTION','CJ_LIO_PERF_STREAM',
+    'CJ_LIO_PLANNING_CONSULT_ANSWER','CJ_LIO_PLAN_DEGRADED_SAVE','CJ_LIO_PROMPT_V2',
+    'CJ_LIO_READ_LEASE','CJ_LIO_SAFETY_FIRST','CJ_LIO_SAFETY_LINES','CJ_LIO_SAVE_WORDING',
+    'CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_LATER','CJ_LIO_TARGETED_MAX','CJ_LIO_TASKS',
+    'CJ_LIO_TIMELINE_STATUS','CJ_LIO_TRIP_LAST_SERVICE','CJ_LIO_TRIP_REMINDERS',
+    'CJ_LIO_TRIP_REMINDER_MODEL','CJ_LIO_TRIP_REMINDER_TEXT','CJ_LIO_TRIP_WEATHER_ALERTS',
+    'CJ_MESSAGE_DELIVERY_NOTIFY','CJ_WORKER_DELIVERY_NOTIFY','CJ_WORKER_ISOLATE_SCOPE_FAILURES',
+)
+_OFF_ON_KEYS=(
+    'CJ_I18N_7LANG','CJ_JOURNEY','CJ_LIO_ANSWER_RICH','CJ_LIO_ARRIVAL_BUTTON','CJ_LIO_CARDS',
+    'CJ_LIO_ENTITIES','CJ_LIO_MEMORY_CHAT_ACTIONS','CJ_LIO_MEMORY_COMMANDS',
+    'CJ_LIO_MEMORY_FENCE_ONLY','CJ_LIO_MEMORY_GUARD','CJ_LIO_MEMORY_MASK',
+    'CJ_LIO_MEMORY_MODEL_V3','CJ_LIO_MEMORY_PROSE','CJ_LIO_MEMORY_SAVE_PROOF',
+    'CJ_LIO_MEMORY_STATUS','CJ_LIO_MEMORY_USED','CJ_LIO_OPENING_FILTER','CJ_LIO_PLAN_MEMORY',
+    'CJ_LIO_PRACTICAL_STANDALONE','CJ_ME_AVATAR','CJ_ME_PROFILE',
+)
+VALUE_VALIDATORS={
+    **dict.fromkeys(_ZERO_ONE_KEYS,_zero_one),
+    **dict.fromkeys(_OFF_ON_KEYS,_off_on),
+    'CJ_I18N_PIVOT_SAFETY':_pivot_safety,
+    'CJ_I18N_ENABLED_LOCALES':_enabled_locales,
+    'CJ_LIO_ANSWER_LAYOUT':_answer_layout,
+    'CJ_API_ADMIT_WAIT_MS':_int_range(0,10000,r'[0-9]{1,5}'),
+    'CJ_API_BUSY_RETRY_AFTER':_int_range(1,60,r'[0-9]{1,5}'),
+    'CJ_API_MAX_INFLIGHT':_int_range(1,1000,r'[0-9]{1,5}'),
+    'CJ_LIO_USER_MAX_PENDING':_int_range(1,20,r'[1-9][0-9]?'),
+    'CJ_ME_PROFILE_MIN_AGE':_int_range(13,120,r'[0-9]{2,3}'),
+    'CJ_WORKER_IDLE_BACKOFF_SECONDS':_int_range(1,5,r'[1-5]'),
+    'CJ_GUARD_AMAP_RATE':_float_range(0.1,1000.0),
+    'CJ_GUARD_AMAP_BURST':_int_range(1,1000),
+    'CJ_GUARD_AMAP_FAILURES':_int_range(1,100),
+    'CJ_GUARD_AMAP_OPEN_SECONDS':_float_range(1.0,600.0),
+    'CJ_GUARD_MODEL_RATE':_float_range(0.1,1000.0),
+    'CJ_GUARD_MODEL_BURST':_int_range(1,1000),
+    'CJ_GUARD_MODEL_FAILURES':_int_range(1,100),
+    'CJ_GUARD_MODEL_OPEN_SECONDS':_float_range(1.0,600.0),
+    'CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON':_subject_list(allow_all=True,allow_empty=False,unique=True,pattern=_DEMO_SUBJECT),
+    'CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON':_subject_list(allow_all=True,allow_empty=True,unique=True),
+    'CJ_LIO_HARNESS_SUBJECTS_JSON':_subject_list(allow_all=True,allow_empty=True,unique=True),
+    'CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON':_subject_list(allow_all=True,allow_empty=True,unique=True),
+    'CJ_LIO_PERF_STREAM_SUBJECTS_JSON':_subject_list(allow_all=False,allow_empty=True,unique=False),
+}
+
 _APPLIED={}
+
+
+def valid_value(name,value):
+    """True when ``value`` matches the consumer contract of registered hot switch ``name``."""
+    validator=VALUE_VALIDATORS.get(name)
+    return validator is not None and bool(validator(value))
 
 
 def enabled():
@@ -53,6 +159,8 @@ def read(role,path=None):
         name,separator,value=line.partition('=')
         if not separator or name not in KNOWN or name in parsed or not value or '\0' in value or value!=value.strip():
             raise ValueError('explicit_hot_switch_lines_required')
+        if not valid_value(name,value):
+            raise ValueError('invalid_hot_switch_value:'+name)
         parsed[name]=value
     return {name:value for name,value in parsed.items() if name in HOT[role]}
 
@@ -79,6 +187,5 @@ def apply(role,path=None,environ=None):
 
 def summary(values):
     """Log form: short plain values as they are, anything longer (e.g. subject lists) only as set."""
-    import re
     return ' '.join(name+'='+(values[name] if re.fullmatch(r'[0-9A-Za-z_.-]{1,16}',values[name]) else '<set>')
                     for name in sorted(values)) or '-'

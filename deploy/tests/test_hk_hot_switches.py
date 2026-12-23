@@ -45,9 +45,9 @@ def test_absent_file_means_no_switches(tmp_path):
 
 
 def test_each_role_takes_only_its_own_names(tmp_path):
-    path=write(tmp_path,'# comment\n\nCJ_API_MAX_INFLIGHT=8\nCJ_EXTERNAL_CACHE=1\nCJ_LIO_CARDS=1\n')
-    assert hot_switches.read('api',path)=={'CJ_API_MAX_INFLIGHT':'8','CJ_LIO_CARDS':'1'}
-    assert hot_switches.read('worker',path)=={'CJ_EXTERNAL_CACHE':'1','CJ_LIO_CARDS':'1'}
+    path=write(tmp_path,'# comment\n\nCJ_API_MAX_INFLIGHT=8\nCJ_EXTERNAL_CACHE=1\nCJ_LIO_CARDS=on\n')
+    assert hot_switches.read('api',path)=={'CJ_API_MAX_INFLIGHT':'8','CJ_LIO_CARDS':'on'}
+    assert hot_switches.read('worker',path)=={'CJ_EXTERNAL_CACHE':'1','CJ_LIO_CARDS':'on'}
 
 
 @pytest.mark.parametrize('text',['CJ_API_PROCESSES=2\n','CJ_BETA_DB_POOL_SIZE=8\n','CJ_SUPABASE_RUNTIME_URI=x\n','CJ_API_MAX_INFLIGHT\n',
@@ -68,19 +68,19 @@ def test_refuses_a_symlink(tmp_path):
 
 
 def test_apply_adds_replaces_and_removes_only_its_own_names(tmp_path,monkeypatch):
-    environ={'CJ_LIO_CARDS':'1'}
+    environ={'CJ_LIO_CARDS':'on'}
     path=write(tmp_path,'CJ_API_MAX_INFLIGHT=8\nCJ_API_ADMIT_WAIT_MS=500\n')
     assert hot_switches.apply('api',path,environ)=={'CJ_API_MAX_INFLIGHT':'8','CJ_API_ADMIT_WAIT_MS':'500'}
     write(tmp_path,'CJ_API_MAX_INFLIGHT=12\n')
     hot_switches.apply('api',path,environ)
-    assert environ=={'CJ_LIO_CARDS':'1','CJ_API_MAX_INFLIGHT':'12'}
+    assert environ=={'CJ_LIO_CARDS':'on','CJ_API_MAX_INFLIGHT':'12'}
 
 
 def test_a_name_set_elsewhere_is_refused_and_nothing_changes(tmp_path):
-    environ={'CJ_LIO_CARDS':'1'}
+    environ={'CJ_LIO_CARDS':'on'}
     with pytest.raises(ValueError,match='hot_switch_also_set_outside_switches_file'):
-        hot_switches.apply('api',write(tmp_path,'CJ_API_MAX_INFLIGHT=8\nCJ_LIO_CARDS=0\n'),environ)
-    assert environ=={'CJ_LIO_CARDS':'1'} and not hot_switches._APPLIED
+        hot_switches.apply('api',write(tmp_path,'CJ_API_MAX_INFLIGHT=8\nCJ_LIO_CARDS=off\n'),environ)
+    assert environ=={'CJ_LIO_CARDS':'on'} and not hot_switches._APPLIED
 
 
 def test_summary_hides_long_values():
@@ -156,6 +156,92 @@ def test_an_unrequested_exit_during_reload_mode_still_fails_the_parent(tmp_path)
     assert entrypoint.prefork(2,child,reload=lambda:'-')==1
 
 
+def test_every_known_switch_has_a_validator():
+    assert set(hot_switches.VALUE_VALIDATORS)==hot_switches.KNOWN
+    for name in ('CJ_GUARD_MODEL_RATE','CJ_GUARD_MODEL_BURST','CJ_GUARD_MODEL_FAILURES','CJ_GUARD_MODEL_OPEN_SECONDS'):
+        assert name in hot_switches.HOT['worker'] and name not in hot_switches.HOT['api']
+
+
+@pytest.mark.parametrize('line,expected_name',[
+    ('CJ_LIO_MEMORY_GUARD=1\n','CJ_LIO_MEMORY_GUARD'),
+    ('CJ_LIO_MEMORY_GUARD=true\n','CJ_LIO_MEMORY_GUARD'),
+    ('CJ_LIO_CARDS=1\n','CJ_LIO_CARDS'),
+    ('CJ_LIO_CARDS=0\n','CJ_LIO_CARDS'),
+    ('CJ_LIO_SAFETY_FIRST=on\n','CJ_LIO_SAFETY_FIRST'),
+    ('CJ_EXTERNAL_GUARD=on\n','CJ_EXTERNAL_GUARD'),
+    ('CJ_I18N_PIVOT_SAFETY=1\n','CJ_I18N_PIVOT_SAFETY'),
+    ('CJ_I18N_ENABLED_LOCALES=zh,xx\n','CJ_I18N_ENABLED_LOCALES'),
+    ('CJ_I18N_ENABLED_LOCALES=zh,,en\n','CJ_I18N_ENABLED_LOCALES'),
+    ('CJ_LIO_ANSWER_LAYOUT=two\n','CJ_LIO_ANSWER_LAYOUT'),
+    ('CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON=[]\n','CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON'),
+    ('CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON=["not-a-demo-id"]\n','CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON'),
+    ('CJ_LIO_PERF_STREAM_SUBJECTS_JSON=all\n','CJ_LIO_PERF_STREAM_SUBJECTS_JSON'),
+    ('CJ_LIO_HARNESS_SUBJECTS_JSON=["a","a"]\n','CJ_LIO_HARNESS_SUBJECTS_JSON'),
+    ('CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=[" "]\n','CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON'),
+    ('CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON={"a":1}\n','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON'),
+    ('CJ_API_MAX_INFLIGHT=0\n','CJ_API_MAX_INFLIGHT'),
+    ('CJ_API_MAX_INFLIGHT=1001\n','CJ_API_MAX_INFLIGHT'),
+    ('CJ_API_ADMIT_WAIT_MS=10001\n','CJ_API_ADMIT_WAIT_MS'),
+    ('CJ_API_BUSY_RETRY_AFTER=61\n','CJ_API_BUSY_RETRY_AFTER'),
+    ('CJ_LIO_USER_MAX_PENDING=0\n','CJ_LIO_USER_MAX_PENDING'),
+    ('CJ_LIO_USER_MAX_PENDING=21\n','CJ_LIO_USER_MAX_PENDING'),
+    ('CJ_ME_PROFILE_MIN_AGE=12\n','CJ_ME_PROFILE_MIN_AGE'),
+    ('CJ_ME_PROFILE_MIN_AGE=121\n','CJ_ME_PROFILE_MIN_AGE'),
+    ('CJ_WORKER_IDLE_BACKOFF_SECONDS=6\n','CJ_WORKER_IDLE_BACKOFF_SECONDS'),
+    ('CJ_GUARD_MODEL_RATE=0\n','CJ_GUARD_MODEL_RATE'),
+    ('CJ_GUARD_MODEL_RATE=nan\n','CJ_GUARD_MODEL_RATE'),
+    ('CJ_GUARD_MODEL_RATE=1_0\n','CJ_GUARD_MODEL_RATE'),
+    ('CJ_GUARD_MODEL_BURST=1.5\n','CJ_GUARD_MODEL_BURST'),
+    ('CJ_GUARD_MODEL_FAILURES=101\n','CJ_GUARD_MODEL_FAILURES'),
+    ('CJ_GUARD_MODEL_OPEN_SECONDS=0.5\n','CJ_GUARD_MODEL_OPEN_SECONDS'),
+])
+def test_invalid_values_refused_in_read_check_and_apply_preserving_previous(tmp_path,line,expected_name):
+    valid_path=write(tmp_path,'CJ_LIO_MEMORY_GUARD=on\nCJ_GUARD_MODEL_RATE=5.5\nCJ_GUARD_MODEL_BURST=10\n')
+    environ={}
+    assert hot_switches.apply('worker',valid_path,environ)=={
+        'CJ_LIO_MEMORY_GUARD':'on','CJ_GUARD_MODEL_RATE':'5.5','CJ_GUARD_MODEL_BURST':'10'}
+    bad_path=write(tmp_path,line)
+    role='worker' if expected_name in hot_switches.HOT['worker'] else 'api'
+    with pytest.raises(ValueError,match='^invalid_hot_switch_value:'+expected_name+'$'):
+        hot_switches.read(role,bad_path)
+    with pytest.raises(ValueError,match='^invalid_hot_switch_value:'+expected_name+'$'):
+        hot_switches.check(role,bad_path,environ)
+    with pytest.raises(ValueError,match='^invalid_hot_switch_value:'+expected_name+'$'):
+        hot_switches.apply(role,bad_path,environ)
+    assert environ=={'CJ_LIO_MEMORY_GUARD':'on','CJ_GUARD_MODEL_RATE':'5.5','CJ_GUARD_MODEL_BURST':'10'}
+    assert hot_switches._APPLIED=={'CJ_LIO_MEMORY_GUARD':'on','CJ_GUARD_MODEL_RATE':'5.5','CJ_GUARD_MODEL_BURST':'10'}
+
+
+def test_valid_boundary_values_for_special_switches(tmp_path):
+    text='\n'.join([
+        'CJ_I18N_PIVOT_SAFETY=observe',
+        'CJ_I18N_ENABLED_LOCALES=zh,en,ja',
+        'CJ_LIO_ANSWER_LAYOUT=one-screen',
+        'CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON=["m4-synthetic-demo-abc123def456"]',
+        'CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=[]',
+        'CJ_LIO_HARNESS_SUBJECTS_JSON=["m4-synthetic-demo-abc123def456"]',
+        'CJ_LIO_PERF_STREAM_SUBJECTS_JSON=["m4-synthetic-beta-a"]',
+        'CJ_API_ADMIT_WAIT_MS=0',
+        'CJ_API_BUSY_RETRY_AFTER=60',
+        'CJ_API_MAX_INFLIGHT=1000',
+        'CJ_LIO_USER_MAX_PENDING=20',
+        'CJ_ME_PROFILE_MIN_AGE=18',
+        'CJ_WORKER_IDLE_BACKOFF_SECONDS=5',
+        'CJ_GUARD_MODEL_RATE=0.1',
+        'CJ_GUARD_MODEL_BURST=1000',
+        'CJ_GUARD_MODEL_FAILURES=100',
+        'CJ_GUARD_MODEL_OPEN_SECONDS=600',
+        'CJ_LIO_MEMORY_GUARD=off',
+        'CJ_LIO_SAFETY_FIRST=0',
+    ])+'\n'
+    path=write(tmp_path,text)
+    api=hot_switches.read('api',path)
+    worker=hot_switches.read('worker',path)
+    assert api['CJ_API_MAX_INFLIGHT']=='1000' and api['CJ_ME_PROFILE_MIN_AGE']=='18'
+    assert worker['CJ_GUARD_MODEL_RATE']=='0.1' and worker['CJ_WORKER_IDLE_BACKOFF_SECONDS']=='5'
+    assert worker['CJ_LIO_PERF_STREAM_SUBJECTS_JSON']=='["m4-synthetic-beta-a"]'
+
+
 def test_worker_reexecutes_only_for_a_valid_file(tmp_path,monkeypatch,capfd):
     monkeypatch.setattr(hot_switches,'PATH',write(tmp_path,'CJ_EXTERNAL_CACHE=1\n'))
     entrypoint._WORKER_REEXEC.set()
@@ -163,4 +249,8 @@ def test_worker_reexecutes_only_for_a_valid_file(tmp_path,monkeypatch,capfd):
     assert not entrypoint._WORKER_REEXEC.is_set()
     write(tmp_path,'CJ_API_PROCESSES=2\n')
     entrypoint._worker_reexec_if_valid()   # refused: keeps running
+    assert 'ALERT beta_worker_hot_switches_refused' in capfd.readouterr().err
+    write(tmp_path,'CJ_LIO_MEMORY_GUARD=1\n')
+    entrypoint._WORKER_REEXEC.set()
+    entrypoint._worker_reexec_if_valid()   # refused on bad value: keeps running
     assert 'ALERT beta_worker_hot_switches_refused' in capfd.readouterr().err

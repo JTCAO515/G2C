@@ -40,17 +40,26 @@ def login(browser, auth, role=Role.ADMIN):
 def test_catalogue_covers_registered_switches_and_separates_client_flags():
     server = [row for row in ENTRIES if row.source != "iOS"]
     assert len({row.key for row in ENTRIES}) == len(ENTRIES)
-    assert len(server) == 204
+    assert len(server) == 205
     assert all(row.purpose and row.default and row.dependencies and row.impact
                and row.route and row.verify and row.rollback for row in ENTRIES)
     for row in server:
         path, line = row.reference.rsplit(":", 1)
         assert 1 <= int(line) <= len((ROOT / path).read_text().splitlines()), row.key
 
-    from deploy.hk.hot_switches import KNOWN, STRUCTURAL
+    from deploy.hk import configuration
+    from deploy.hk.hot_switches import HOT, KNOWN, STRUCTURAL
     keys = {row.key for row in server}
+    by_key = {row.key: row for row in server}
     assert not (KNOWN | STRUCTURAL) - keys
-    assert {row.key for row in server if row.route == "条件热更或重建"} <= KNOWN
+    assert not (configuration.LIO_SWITCHES | configuration.PERF_SWITCHES_API | configuration.PERF_SWITCHES_WORKER) - keys
+    assert {row.key for row in server if row.route == "条件热更或重建"} == KNOWN
+    assert all(by_key[key].route != "条件热更或重建" for key in STRUCTURAL)
+    guard_model = {"CJ_GUARD_MODEL_RATE", "CJ_GUARD_MODEL_BURST",
+                   "CJ_GUARD_MODEL_FAILURES", "CJ_GUARD_MODEL_OPEN_SECONDS"}
+    assert guard_model <= configuration.PERF_SWITCHES_WORKER
+    assert guard_model <= HOT["worker"] and not (guard_model & HOT["api"])
+    assert all(by_key[key].environment == "HK Beta" and by_key[key].route == "条件热更或重建" for key in guard_model)
 
     def leaves(value, prefix):
         for key, child in value.items():
@@ -82,7 +91,7 @@ def test_only_admin_can_access_catalogue(auth):
         assert response.status_code == 200
         assert "access-control-allow-origin" not in response.headers
         assert response.headers["cache-control"] == "no-store"
-        assert "204" in response.text and "84" in response.text
+        assert "205" in response.text and "84" in response.text
         assert browser.post(PATH).status_code == 405
         assert [event.actor for event in auth.store.audit_events() if event.action == AuditAction.VIEW] == ["admin"]
 
@@ -95,7 +104,7 @@ def test_filters_and_details_show_no_runtime_values(auth, monkeypatch):
                                              "source": "服务端", "module": "模型与工具", "status": "未知"})
         assert "新版协调链试点范围" in response.text and "尚未接入" in response.text
         assert "private-test-marker" not in response.text
-        assert "不可直接更改" in response.text and "回退方式" in response.text
+        assert "条件热更或重建" in response.text and "回退方式" in response.text
         ios = browser.get(PATH, params={"source": "iOS", "q": "G2CRDMetroTilesEnabled"})
         assert "G2C_RD_METRO_TILES_ENABLED" in ios.text and "可远程调节" in ios.text
         assert "Metro 地铁城市贴图" in browser.get(PATH, params={"q": "贴图"}).text
@@ -106,7 +115,7 @@ def test_filters_and_details_show_no_runtime_values(auth, monkeypatch):
         assert browser.get(PATH + "?status=invalid").status_code == 400
         assert browser.get(PATH + "?source=iOS&key=CJ_LIO_TRACE").status_code == 404
         keys = []
-        for number in range(1, 25):
+        for number in range(1, 26):
             response = browser.get(PATH, params={"page": number})
             keys.extend(re.findall(r'class="switch-row" href="[^"]*?key=([^"#]+)', response.text))
         assert len(set(keys)) == len(ENTRIES)
