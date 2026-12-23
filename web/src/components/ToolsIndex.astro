@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { COPY } from '../data/locales';
+import { TOOLS_UI } from '../data/tools-ui';
+import {
+  alternateLinksForSubpath,
+  buildToolsIndexJsonLd,
+  canonicalUrl,
+  localizedSubpath,
+} from '../data/seo';
+import type { GuideLocale } from '../data/guides-types';
+
+interface Props {
+  locale: GuideLocale;
+}
+
+const { locale } = Astro.props;
+const siteCopy = COPY[locale];
+const ui = TOOLS_UI[locale];
+const homeHref = locale === 'en' ? '/' : `/${locale}`;
+const canonical = canonicalUrl(localizedSubpath(locale, '/tools'));
+const alternates = alternateLinksForSubpath('/tools');
+const langRoutes = {
+  en: localizedSubpath('en', '/tools'),
+  ja: localizedSubpath('ja', '/tools'),
+  ko: localizedSubpath('ko', '/tools'),
+};
+
+const visaHref = localizedSubpath(locale, '/tools/visa-free-checker');
+const ticketHref = localizedSubpath(locale, '/tools/china-ticket-release-calculator');
+const allergyGuideHref = localizedSubpath(locale, '/guides/china-food-allergy-diet-cards');
+
+const jsonLd = buildToolsIndexJsonLd({
+  locale,
+  title: ui.indexSeoTitle,
+  description: ui.indexSeoDesc,
+  toolsLabel: ui.toolsLabel,
+  items: [
+    { name: ui.visa.heading, url: canonicalUrl(visaHref) },
+    { name: ui.ticket.heading, url: canonicalUrl(ticketHref) },
+  ],
+});
+---
+<BaseLayout
+  locale={locale}
+  title={ui.indexSeoTitle}
+  description={ui.indexSeoDesc}
+  canonical={canonical}
+  alternates={alternates}
+  langRoutes={langRoutes}
+  jsonLd={jsonLd}
+>
+  <Header copy={siteCopy} homeHref={homeHref} />
+  <main class="wrap doc-shell">
+    <section class="index-hero">
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{ui.indexEyebrow}</span>
+      <h1>{ui.indexHeading}</h1>
+      <p class="doc-lede">{ui.indexLede}</p>
+      {locale !== 'en' && (
+        <p class="legal-review-note">
+          {ui.reviewNote}{' '}
+          <a href="/tools">English tools</a>.
+        </p>
+      )}
+    </section>
+
+    <section class="tool-card-grid">
+      <article class="guide-card tool-card">
+        <span class="guide-cat">{ui.visa.eyebrow}</span>
+        <h2><a href={visaHref}>{ui.visa.heading}</a></h2>
+        <p>{ui.visa.seoDesc}</p>
+        <a class="btn btn-primary btn-sm" href={visaHref}>{ui.openTool} →</a>
+      </article>
+      <article class="guide-card tool-card">
+        <span class="guide-cat">{ui.ticket.eyebrow}</span>
+        <h2><a href={ticketHref}>{ui.ticket.heading}</a></h2>
+        <p>{ui.ticket.seoDesc}</p>
+        <a class="btn btn-primary btn-sm" href={ticketHref}>{ui.openTool} →</a>
+      </article>
+    </section>
+
+    <aside class="tool-callout">
+      <h2>{ui.roadmapHeading}</h2>
+      <p>{ui.roadmapNote}</p>
+      <div class="guide-cta-actions">
+        <a class="btn btn-glass btn-sm" href={allergyGuideHref}>{ui.guidesLabel}: China food allergy &amp; diet cards →</a>
+        <a class="btn btn-glass btn-sm" href={localizedSubpath(locale, '/guides')}>{ui.guidesLabel} →</a>
+      </div>
+    </aside>
+  </main>
+  <Footer copy={siteCopy} />
+</BaseLayout>

@@ -10,6 +10,8 @@ export const EN_ZH: Record<'en' | 'zh', LocaleCopy> = {
       ogDescription: 'Decide before you go, handle taxis and menus on the street, and keep full control over what Lio remembers.',
     },
     nav: {
+      guides: 'Guides',
+      tools: 'Free tools',
       tour: 'Interactive tour',
       toolkit: 'Toolkit',
       trust: 'Trust & limits',
@@ -317,6 +319,8 @@ export const EN_ZH: Record<'en' | 'zh', LocaleCopy> = {
       ogDescription: '行前给你唯一首选和坦诚短板，在华街头随时出示中文司机卡与点单卡。',
     },
     nav: {
+      guides: '实用指南',
+      tools: '免费工具',
       tour: '互动体验',
       toolkit: '随身工具',
       trust: '可信边界',

@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { COPY } from '../data/locales';
+import { TOOLS_UI } from '../data/tools-ui';
+import arrivalRules from '../data/facts/arrival_rules.snapshot.json';
+import {
+  alternateLinksForSubpath,
+  buildToolJsonLd,
+  canonicalUrl,
+  localizedSubpath,
+} from '../data/seo';
+import type { GuideLocale } from '../data/guides-types';
+
+interface Props {
+  locale: GuideLocale;
+}
+
+const { locale } = Astro.props;
+const siteCopy = COPY[locale];
+const ui = TOOLS_UI[locale];
+const v = ui.visa;
+const subpath = '/tools/visa-free-checker';
+const canonical = canonicalUrl(localizedSubpath(locale, subpath));
+const alternates = alternateLinksForSubpath(subpath);
+const homeHref = locale === 'en' ? '/' : `/${locale}`;
+const toolsIndexHref = localizedSubpath(locale, '/tools');
+const guideHref = localizedSubpath(locale, '/guides/china-visa-free-240-hour-transit');
+const langRoutes = {
+  en: localizedSubpath('en', subpath),
+  ja: localizedSubpath('ja', subpath),
+  ko: localizedSubpath('ko', subpath),
+};
+
+const sortedCountries = [...arrivalRules.countries].sort((a, b) =>
+  a.name.en.localeCompare(b.name.en),
+);
+const unilateralCount = arrivalRules.countries.filter((c) =>
+  c.policies.includes('unilateral-visa-free-2026'),
+).length;
+const ukCaCount = arrivalRules.countries.filter((c) =>
+  c.policies.includes('uk-canada-visa-free-2026'),
+).length;
+const bruneiCount = arrivalRules.countries.filter((c) =>
+  c.policies.includes('brunei-visa-free'),
+).length;
+const transitCount = arrivalRules.countries.filter((c) =>
+  c.policies.includes('transit-240h'),
+).length;
+
+const jsonLd = buildToolJsonLd({
+  locale,
+  slug: 'visa-free-checker',
+  title: v.heading,
+  description: v.seoDesc,
+  dateModified: arrivalRules.checked_at,
+  toolsLabel: ui.toolsLabel,
+  faqs: v.faqs,
+});
+---
+<BaseLayout
+  locale={locale}
+  title={v.seoTitle}
+  description={v.seoDesc}
+  canonical={canonical}
+  alternates={alternates}
+  langRoutes={langRoutes}
+  jsonLd={jsonLd}
+>
+  <Header copy={siteCopy} homeHref={homeHref} />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={homeHref}>{ui.homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      <a href={toolsIndexHref}>{ui.toolsLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{v.heading}</span>
+    </nav>
+
+    <article class="doc-card" data-visa-tool>
+      <div class="doc-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{v.eyebrow}</span>
+        <span class="verified-chip">{v.lastVerifiedLabel}: <time datetime={arrivalRules.checked_at}>{arrivalRules.checked_at}</time></span>
+      </div>
+      <h1>{v.heading}</h1>
+      <p class="doc-lede">{v.answerFirst}</p>
+
+      {locale !== 'en' && (
+        <p class="legal-review-note">
+          {ui.reviewNote}{' '}
+          <a href={subpath}>English verified version</a>.
+        </p>
+      )}
+
+      <div class="tool-panel">
+        <div class="tool-step">
+          <label for="visa-country">{v.step1}</label>
+          <select id="visa-country" class="tool-input">
+            <option value="">{v.countryPlaceholder}</option>
+            {sortedCountries.map((c) => (
+              <option value={c.code}>{c.name.en} ({c.code})</option>
+            ))}
+            <option value="OTHER">{v.otherOption}</option>
+          </select>
+        </div>
+
+        <div class="tool-step">
+          <label for="visa-days">{v.step2}</label>
+          <div class="tool-days-row">
+            <input id="visa-days" class="tool-input" type="number" min="1" max="365" value="7" inputmode="numeric" />
+            <span>{v.daysLabel}</span>
+          </div>
+        </div>
+
+        <fieldset class="tool-step tool-fieldset">
+          <legend>{v.step3}</legend>
+          <label class="tool-radio">
+            <input type="radio" name="visa-onward" value="yes" checked />
+            <span>{v.onwardYes}</span>
+          </label>
+          <label class="tool-radio">
+            <input type="radio" name="visa-onward" value="no" />
+            <span>{v.onwardNo}</span>
+          </label>
+          <label class="tool-radio">
+            <input type="radio" name="visa-onward" value="unsure" />
+            <span>{v.onwardUnsure}</span>
+          </label>
+        </fieldset>
+
+        <button type="button" class="btn btn-primary" id="visa-check-btn">{v.checkBtn}</button>
+
+        <div id="visa-result" class="tool-result" hidden aria-live="polite">
+          <span class="result-badge" id="visa-result-badge"></span>
+          <h2 id="visa-result-title"></h2>
+          <p id="visa-result-body"></p>
+          <p class="result-meta" id="visa-result-meta"></p>
+          <ul class="result-sources" id="visa-result-sources"></ul>
+        </div>
+      </div>
+
+      <aside class="verified-summary warn-box">
+        <h2>{v.disclaimerHeading}</h2>
+        <p>{v.disclaimerBody}</p>
+        <div class="vs-sources">
+          <ul>
+            {arrivalRules.official_fallback.map((src) => (
+              <li><a href={src.url} rel="noopener noreferrer" target="_blank">{src.publisher.en}</a></li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+
+      <section class="doc-section">
+        <h2>{v.pitfallsHeading}</h2>
+        <ul class="doc-list">
+          {v.pitfalls.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+
+      <section class="doc-section">
+        <h2>{v.arrivalCardHeading}</h2>
+        <p>{v.arrivalCardBody}</p>
+        <p>
+          <a href={arrivalRules.arrival_card.sources[0].url} rel="noopener noreferrer" target="_blank">
+            {arrivalRules.arrival_card.sources[0].publisher.en}
+          </a>
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <h2>{v.summaryTableHeading}</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                {v.tableHeaders.map((h) => <th>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Unilateral visa-free (extended)</td>
+                <td>{unilateralCount + ukCaCount} countries ({unilateralCount} + UK/Canada)</td>
+                <td>30 days</td>
+                <td>2028-12-31</td>
+                <td>Ordinary passport; tourism, business, family, exchange, transit</td>
+              </tr>
+              <tr>
+                <td>Unilateral visa-free (Brunei)</td>
+                <td>{bruneiCount} country</td>
+                <td>30 days</td>
+                <td>No end date published</td>
+                <td>Check official NIA notice before travel</td>
+              </tr>
+              <tr>
+                <td>240-hour visa-free transit</td>
+                <td>{transitCount} countries</td>
+                <td>10 days (240h)</td>
+                <td>No end date published</td>
+                <td>65 open ports in 24 provinces + confirmed ticket to third country/region</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="tool-callout">
+        <h2>{v.relatedGuideLabel}</h2>
+        <p>{v.relatedGuideDesc}</p>
+        <a class="btn btn-glass btn-sm" href={guideHref}>{v.relatedGuideLabel} →</a>
+      </aside>
+
+      <section class="doc-section">
+        <h2>FAQ</h2>
+        <div class="faq-list">
+          {v.faqs.map((item) => (
+            <details class="faq-item" open>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script is:inline id="visa-rules-data" type="application/json" set:html={JSON.stringify(arrivalRules)} />
+  <script is:inline id="visa-outcomes-data" type="application/json" set:html={JSON.stringify(v.outcomes)} />
+  <script src="../scripts/tools-and-cards.ts"></script>
+  <Footer copy={siteCopy} />
+</BaseLayout>

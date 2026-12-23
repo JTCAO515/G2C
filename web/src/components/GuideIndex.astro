@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { COPY } from '../data/locales';
+import { GUIDE_UI } from '../data/guides-ui';
+import { TOOLS_UI } from '../data/tools-ui';
+import { getGuides, getGuideVerifiedDate } from '../data/guides';
+import {
+  alternateLinksForSubpath,
+  buildGuideIndexJsonLd,
+  canonicalUrl,
+  localizedSubpath,
+} from '../data/seo';
+import type { GuideLocale } from '../data/guides-types';
+
+interface Props {
+  locale: GuideLocale;
+}
+
+const { locale } = Astro.props;
+const siteCopy = COPY[locale];
+const ui = GUIDE_UI[locale];
+const toolsUi = TOOLS_UI[locale];
+const guides = getGuides(locale);
+const homeHref = locale === 'en' ? '/' : `/${locale}`;
+const canonical = canonicalUrl(localizedSubpath(locale, '/guides'));
+const alternates = alternateLinksForSubpath('/guides');
+const langRoutes = {
+  en: localizedSubpath('en', '/guides'),
+  ja: localizedSubpath('ja', '/guides'),
+  ko: localizedSubpath('ko', '/guides'),
+};
+
+const jsonLd = buildGuideIndexJsonLd({
+  locale,
+  title: ui.indexTitle,
+  description: ui.indexDescription,
+  guidesLabel: ui.guidesLabel,
+  items: guides.map((g) => ({
+    name: g.title,
+    url: canonicalUrl(localizedSubpath(locale, `/guides/${g.slug}`)),
+  })),
+});
+---
+<BaseLayout
+  locale={locale}
+  title={ui.indexTitle}
+  description={ui.indexDescription}
+  canonical={canonical}
+  alternates={alternates}
+  langRoutes={langRoutes}
+  jsonLd={jsonLd}
+>
+  <Header copy={siteCopy} homeHref={homeHref} />
+  <main class="wrap doc-shell">
+    <section class="index-hero">
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{ui.indexEyebrow}</span>
+      <h1>{ui.indexHeading}</h1>
+      <p class="doc-lede">{ui.indexLede}</p>
+      <p class="index-subnote">{ui.indexMdNote}</p>
+      {locale !== 'en' && (
+        <p class="legal-review-note">
+          {ui.reviewNote}{' '}
+          <a href="/guides">English verified guides</a>.
+        </p>
+      )}
+    </section>
+
+    <section class="guide-grid" aria-label={ui.guidesLabel}>
+      {guides.map((g) => {
+        const href = localizedSubpath(locale, `/guides/${g.slug}`);
+        const verified = getGuideVerifiedDate(g.slug);
+        return (
+          <article class="guide-card">
+            <div class="guide-card-top">
+              <span class="guide-cat">{g.categoryLabel}</span>
+              <span class="guide-card-date">{verified}</span>
+            </div>
+            <h2><a href={href}>{g.title}</a></h2>
+            <p>{g.summary}</p>
+            <div class="guide-card-links">
+              <a class="guide-read" href={href}>{ui.readGuideLabel} →</a>
+              <a class="md-chip" href={`${href}.md`}>.md</a>
+            </div>
+          </article>
+        );
+      })}
+    </section>
+
+    <section class="tool-strip" aria-labelledby="tools-strip-title">
+      <h2 id="tools-strip-title">{toolsUi.indexHeading}</h2>
+      <div class="tool-card-grid">
+        <a class="guide-card tool-card" href={localizedSubpath(locale, '/tools/visa-free-checker')}>
+          <span class="guide-cat">{toolsUi.visa.eyebrow}</span>
+          <h3>{toolsUi.visa.heading}</h3>
+          <p>{toolsUi.visa.seoDesc}</p>
+          <span class="guide-read">{toolsUi.openTool} →</span>
+        </a>
+        <a class="guide-card tool-card" href={localizedSubpath(locale, '/tools/china-ticket-release-calculator')}>
+          <span class="guide-cat">{toolsUi.ticket.eyebrow}</span>
+          <h3>{toolsUi.ticket.heading}</h3>
+          <p>{toolsUi.ticket.seoDesc}</p>
+          <span class="guide-read">{toolsUi.openTool} →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer copy={siteCopy} />
+</BaseLayout>

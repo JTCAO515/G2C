@@ -191,7 +191,7 @@ test("switched on, the header and the hero both link to the form", () => {
 
 test("switched off, the page HTML has no form and no entry link", () => {
   assert.doesNotMatch(indexHtml, /sr-form|svc-entry|service-request"|#service-request|\/api\/service-request/);
-  assert.equal(indexHtml.match(/<script src="service-request\.js" defer><\/script>/g).length, 1);
+  assert.equal(indexHtml.match(/<script src="\/?service-request\.js" defer><\/script>/g).length, 1);
 });
 
 test("app.js knows nothing about the service request", () => {

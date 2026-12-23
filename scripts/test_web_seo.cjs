@@ -55,13 +55,15 @@ function resolveLocalPath(rawHref, pageFile) {
   if (clean === "/api/early-access" || clean === "/api/chat" || clean === "/api/service-request") return true;
   if (clean === "/login" || clean === "/chat") return fs.existsSync(path.join(WEB, "ask-lio.html"));
 
-  const target = clean.startsWith("/")
-    ? path.join(WEB, clean.slice(1))
-    : path.resolve(path.dirname(path.join(WEB, pageFile)), clean);
-
-  if (fs.existsSync(target) && fs.statSync(target).isFile()) return true;
-  if (fs.existsSync(target + ".html") && fs.statSync(target + ".html").isFile()) return true;
-  if (fs.existsSync(path.join(target, "index.html"))) return true;
+  const bases = clean.startsWith("/") ? [WEB, path.join(WEB, "public")] : [path.dirname(path.join(WEB, pageFile))];
+  for (const base of bases) {
+    const target = clean.startsWith("/")
+      ? path.join(base, clean.slice(1))
+      : path.resolve(base, clean);
+    if (fs.existsSync(target) && fs.statSync(target).isFile()) return true;
+    if (fs.existsSync(target + ".html") && fs.statSync(target + ".html").isFile()) return true;
+    if (fs.existsSync(path.join(target, "index.html"))) return true;
+  }
   return false;
 }
 

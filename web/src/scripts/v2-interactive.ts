@@ -75,9 +75,20 @@ function initWebsiteV2() {
     });
   }
 
-  // Language switcher routes cleanly across static localized pages
+  // Language switcher routes cleanly across static localized pages (and keeps guide/tool path when available)
   const langSelect = document.querySelector<HTMLSelectElement>('#lang-select');
   if (langSelect) {
+    let customRoutes: Record<string, string> = {};
+    if (root.dataset.langRoutes) {
+      try {
+        const parsed = JSON.parse(root.dataset.langRoutes);
+        if (parsed && typeof parsed === 'object') {
+          customRoutes = parsed;
+        }
+      } catch {
+        customRoutes = {};
+      }
+    }
     langSelect.value = pageLang;
     langSelect.addEventListener('change', () => {
       const target = langSelect.value;
@@ -86,7 +97,9 @@ function initWebsiteV2() {
       } catch {
         // Ignore storage errors
       }
-      if (Object.hasOwn(LOCALE_PATHS, target)) {
+      if (Object.hasOwn(customRoutes, target) && typeof customRoutes[target] === 'string') {
+        window.location.href = customRoutes[target];
+      } else if (Object.hasOwn(LOCALE_PATHS, target)) {
         const suffix = window.location.hash || '';
         window.location.href = LOCALE_PATHS[target] + suffix;
       }

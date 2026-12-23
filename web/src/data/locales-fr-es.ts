@@ -10,6 +10,8 @@ export const FR_ES: Record<'fr' | 'es', LocaleCopy> = {
       ogDescription: 'Décidez avant de partir, gérez taxis et menus en chinois sur place, et gardez le contrôle sur ce que Lio mémorise.',
     },
     nav: {
+      guides: 'Guides',
+      tools: 'Outils gratuits',
       tour: 'Démo interactive',
       toolkit: 'Outils',
       trust: 'Confiance',
@@ -248,6 +250,8 @@ export const FR_ES: Record<'fr' | 'es', LocaleCopy> = {
       ogDescription: 'Decide antes de volar, usa tarjetas en chino en la calle y controla qué recuerda Lio.',
     },
     nav: {
+      guides: 'Guías',
+      tools: 'Herramientas',
       tour: 'Demo interactiva',
       toolkit: 'Herramientas',
       trust: 'Confianza',

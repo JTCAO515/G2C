@@ -10,6 +10,8 @@ export const RU_AR: Record<'ru' | 'ar', LocaleCopy> = {
       ogDescription: 'Принимайте решения до поездки, показывайте карточки на китайском и полностью контролируйте память Lio.',
     },
     nav: {
+      guides: 'Гиды',
+      tools: 'Калькуляторы',
       tour: 'Интерактив',
       toolkit: 'Инструменты',
       trust: 'Надёжность',
@@ -237,6 +239,8 @@ export const RU_AR: Record<'ru' | 'ar', LocaleCopy> = {
       ogDescription: 'قرّر قبل سفرك، واعرض بطاقات واضحة بالصينية للسائق والمطاعم، وتحكم فيما يتذكره Lio.',
     },
     nav: {
+      guides: 'الأدلة',
+      tools: 'أدوات مجانية',
       tour: 'جولة تفاعلية',
       toolkit: 'الأدوات',
       trust: 'الثقة والحدود',

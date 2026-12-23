@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { COPY } from '../data/locales';
+import { TOOLS_UI } from '../data/tools-ui';
+import attractionData from '../data/facts/attraction_booking_rules.snapshot.json';
+import { ATTRACTION_RULES_LATEST_CHECKED } from '../data/guides-fact-meta';
+import {
+  alternateLinksForSubpath,
+  buildToolJsonLd,
+  canonicalUrl,
+  localizedSubpath,
+} from '../data/seo';
+import type { GuideLocale } from '../data/guides-types';
+
+interface Props {
+  locale: GuideLocale;
+}
+
+const { locale } = Astro.props;
+const siteCopy = COPY[locale];
+const ui = TOOLS_UI[locale];
+const t = ui.ticket;
+const subpath = '/tools/china-ticket-release-calculator';
+const canonical = canonicalUrl(localizedSubpath(locale, subpath));
+const alternates = alternateLinksForSubpath(subpath);
+const homeHref = locale === 'en' ? '/' : `/${locale}`;
+const toolsIndexHref = localizedSubpath(locale, '/tools');
+const guideHref = localizedSubpath(locale, '/guides/book-china-attractions-foreign-passport');
+const langRoutes = {
+  en: localizedSubpath('en', subpath),
+  ja: localizedSubpath('ja', subpath),
+  ko: localizedSubpath('ko', subpath),
+};
+
+const clientLabels = {
+  locale,
+  statusUpcoming: t.statusUpcoming,
+  statusOpen: t.statusOpen,
+  statusDateOnly: t.statusDateOnly,
+  statusNoWindow: t.statusNoWindow,
+  closedAlertTitle: t.closedAlertTitle,
+  closedHolidayNote: t.closedHolidayNote,
+  closedStrictNote: t.closedStrictNote,
+  openDayBadge: t.openDayBadge,
+  passportAccepted: t.passportAccepted,
+  passportNotStated: t.passportNotStated,
+  icsUnavailable: t.icsUnavailable,
+  notPublished: t.notPublished,
+  officialChannelLabel: t.officialChannelLabel,
+  weekdayNames: t.weekdayNames,
+};
+
+const jsonLd = buildToolJsonLd({
+  locale,
+  slug: 'china-ticket-release-calculator',
+  title: t.heading,
+  description: t.seoDesc,
+  dateModified: ATTRACTION_RULES_LATEST_CHECKED,
+  toolsLabel: ui.toolsLabel,
+  faqs: t.faqs,
+});
+---
+<BaseLayout
+  locale={locale}
+  title={t.seoTitle}
+  description={t.seoDesc}
+  canonical={canonical}
+  alternates={alternates}
+  langRoutes={langRoutes}
+  jsonLd={jsonLd}
+>
+  <Header copy={siteCopy} homeHref={homeHref} />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={homeHref}>{ui.homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      <a href={toolsIndexHref}>{ui.toolsLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{t.heading}</span>
+    </nav>
+
+    <article class="doc-card" data-ticket-tool>
+      <div class="doc-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{t.eyebrow}</span>
+        <span class="verified-chip">{t.lastVerifiedLabel}: <time datetime={ATTRACTION_RULES_LATEST_CHECKED}>{ATTRACTION_RULES_LATEST_CHECKED}</time></span>
+      </div>
+      <h1>{t.heading}</h1>
+      <p class="doc-lede">{t.answerFirst}</p>
+
+      {locale !== 'en' && (
+        <p class="legal-review-note">
+          {ui.reviewNote}{' '}
+          <a href={subpath}>English verified version</a>.
+        </p>
+      )}
+
+      <div class="tool-panel">
+        <div class="tool-two-col">
+          <div class="tool-step">
+            <label for="ticket-attraction">{t.attractionLabel}</label>
+            <select id="ticket-attraction" class="tool-input">
+              {attractionData.rules.map((r) => (
+                <option value={r.id}>{r.city.en} — {r.name.en} ({r.name.zh})</option>
+              ))}
+            </select>
+          </div>
+          <div class="tool-step">
+            <label for="ticket-date">{t.dateLabel}</label>
+            <input id="ticket-date" class="tool-input" type="date" />
+          </div>
+        </div>
+
+        <div class="allergy-actions">
+          <button type="button" class="btn btn-primary" id="ticket-calc-btn">{t.calcBtn}</button>
+          <button type="button" class="btn btn-glass" id="ticket-ics-btn" disabled>{t.exportIcsBtn}</button>
+        </div>
+        <p class="result-meta">{t.icsNote}</p>
+        <p class="ics-warn" id="ticket-ics-hint" hidden></p>
+
+        <div id="ticket-result" class="tool-result" hidden aria-live="polite">
+          <div id="ticket-closed-banner" class="closed-banner" hidden></div>
+
+          <div class="ticket-times-grid">
+            <div class="time-tile">
+              <span class="time-tile-label">{t.beijingTimeLabel}</span>
+              <strong id="ticket-beijing-time">—</strong>
+            </div>
+            <div class="time-tile">
+              <span class="time-tile-label">{t.localTimeLabel}</span>
+              <strong id="ticket-local-time">—</strong>
+            </div>
+          </div>
+
+          <p class="ticket-status-line"><strong>{t.statusLabel}:</strong> <span id="ticket-status">—</span></p>
+          <p class="passport-line">
+            <span class="passport-badge" id="ticket-passport"></span>
+            <span class="result-meta">Checked: <span id="ticket-checked-on"></span></span>
+          </p>
+          <p><a id="ticket-official-link" href="https://ticket.dpm.org.cn/" rel="noopener noreferrer" target="_blank"></a></p>
+
+          <div class="ticket-lists">
+            <div>
+              <h3>{t.limitsHeading}</h3>
+              <ul id="ticket-limits"></ul>
+            </div>
+            <div>
+              <h3>{t.notesHeading}</h3>
+              <ul id="ticket-notes"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="verified-summary warn-box">
+        <p>{t.disclaimerBody}</p>
+      </aside>
+
+      <section class="doc-section">
+        <h2>{t.tableHeading}</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                {t.tableHeaders.map((h) => <th>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {attractionData.rules.map((r) => (
+                <tr>
+                  <td><a href={r.official_channel.url} rel="noopener noreferrer" target="_blank">{r.name.en}</a></td>
+                  <td>{r.city.en}</td>
+                  <td>{r.window_days !== null ? `${r.window_days} ${t.daysBeforeSuffix}` : t.notPublished}</td>
+                  <td>{r.release_time || t.notPublished}</td>
+                  <td>
+                    {r.closed_weekdays && r.closed_weekdays.length
+                      ? r.closed_weekdays.map((d) => t.weekdayNames[d] || d).join(', ')
+                      : t.noneListed}
+                  </td>
+                  <td>{r.passport === 'accepted' ? t.passportAccepted : t.notPublished}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="tool-callout">
+        <h2>{t.relatedGuideLabel}</h2>
+        <p>{t.relatedGuideDesc}</p>
+        <a class="btn btn-glass btn-sm" href={guideHref}>{t.relatedGuideLabel} →</a>
+      </aside>
+
+      <section class="doc-section">
+        <h2>FAQ</h2>
+        <div class="faq-list">
+          {t.faqs.map((item) => (
+            <details class="faq-item" open>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script is:inline id="ticket-rules-data" type="application/json" set:html={JSON.stringify(attractionData.rules)} />
+  <script is:inline id="ticket-labels-data" type="application/json" set:html={JSON.stringify(clientLabels)} />
+  <script src="../scripts/tools-and-cards.ts"></script>
+  <Footer copy={siteCopy} />
+</BaseLayout>

@@ -1,4 +1,4 @@
-# Go2China — Full Public Reference (Website 2.0 W1)
+# Go2China — Full Public Reference (Website 2.0 W2)
 
 > Go2China (go2china.space) is a travel companion app and web service for international visitors to mainland China, featuring Lio, an AI travel adviser that helps travellers decide before they go, follow day-by-day plans, handle taxis, menus and translation on the street, and control what is remembered.
 
@@ -11,12 +11,59 @@ Contact: hello@go2china.space
 ## Entity disambiguation
 "Go2China" refers to the Go2China travel companion app and the web service at go2china.space featuring Lio, not the generic English phrase "go to China".
 
-## What Go2China offers
-1. **Decide**: Gives travellers one clear recommendation tailored to their pace and arrival time, backed by two reasons and one honest trade-off (for example, choosing Hangzhou over Suzhou for a relaxed day trip from Shanghai, or choosing a sensible first-night hotel for a 23:30 airport landing).
-2. **Trips**: Keeps Today, Itinerary and Map views synchronized and allows shifting departure times cleanly.
-3. **On the street**: Generates Chinese ordering cards from tapped dishes, full-screen Chinese driver address cards legible on weak street signal, and 180-degree flipped phrases for face-to-face communication.
-4. **Memory**: Separates personal travel preferences, travel companion preferences and personal allergies so travellers can inspect, edit or withdraw any item.
-5. **Toolkit**: Six everyday shortcuts (Scan, Translate, Ride, Transport, Roadbook, Nearby) plus Lio's Picks previews across Hotels, Food and Sights.
+## Free planning tools
+- Visa-Free & 240-Hour Transit Checker: https://go2china.space/tools/visa-free-checker (rules checked 2026-12-09; 50 unilateral 30-day countries & 57 transit 240-hour countries across 24 provinces / 65 open ports)
+- China Attraction Ticket Release Calculator: https://go2china.space/tools/china-ticket-release-calculator (latest venue check 2026-12-15; 15 verified venues, Beijing UTC+8 to local timezone conversion, closure alerts & browser-only .ics export)
+- Chinese Food Allergy & Diet Card Builder: embedded in https://go2china.space/guides/china-food-allergy-diet-cards
+
+## Verified pillar guides (EN / JA / KO)
+### How to use Alipay & Weixin Pay in China as a foreigner
+- URL: https://go2china.space/guides/alipay-wechat-pay-china (Markdown: https://go2china.space/guides/alipay-wechat-pay-china.md)
+- JA: https://go2china.space/ja/guides/alipay-wechat-pay-china | KO: https://go2china.space/ko/guides/alipay-wechat-pay-china
+- Last verified: 2026-12-18
+- Answer: International visitors can register on WeChat (Weixin Pay), Alipay or UnionPay using a foreign or Chinese phone number and link cards bearing Visa, Mastercard, UnionPay, American Express, JCB, Diners Club or Discover logos. For Weixin Pay, Tenpay’s verified rule waives the international card fee on single purchases of RMB 200 or less and charges 3% of the full amount above RMB 200. Official Alipay overseas-card fee and limit pages are not verified in our dataset, so confirm Alipay’s current fee directly at checkout before paying.
+
+### China visa-free & 240-hour transit rules explained
+- URL: https://go2china.space/guides/china-visa-free-240-hour-transit (Markdown: https://go2china.space/guides/china-visa-free-240-hour-transit.md)
+- JA: https://go2china.space/ja/guides/china-visa-free-240-hour-transit | KO: https://go2china.space/ko/guides/china-visa-free-240-hour-transit
+- Last verified: 2026-12-10
+- Answer: Ordinary passport holders from 50 countries qualify for China’s 30-day unilateral visa-free entry (49 extended through 31 December 2028; Brunei has no published end date). Ordinary passport holders from 57 countries qualify for 240-hour (10-day) visa-free transit through 65 open ports in 24 provinces when holding a confirmed onward ticket to a third country or region. Round-trips back to your departure point do not qualify for transit, and work, study or journalism still require a visa.
+
+### How to book China’s top attractions with a foreign passport
+- URL: https://go2china.space/guides/book-china-attractions-foreign-passport (Markdown: https://go2china.space/guides/book-china-attractions-foreign-passport.md)
+- JA: https://go2china.space/ja/guides/book-china-attractions-foreign-passport | KO: https://go2china.space/ko/guides/book-china-attractions-foreign-passport
+- Last verified: 2026-12-16
+- Answer: Most flagship museums and heritage sites in China require real-name advance booking using the exact original passport you will carry at the gate. Release windows vary sharply — The Palace Museum (Forbidden City) opens 7 days ahead at 20:00 Beijing time, National Museum of China opens 7 days ahead at 17:00, and Chengdu Museum opens 14 days ahead at 19:00. Always check Monday closures before locking in flights or hotel nights.
+
+### China high-speed train & 12306 guide for foreign visitors
+- URL: https://go2china.space/guides/china-high-speed-train-12306 (Markdown: https://go2china.space/guides/china-high-speed-train-12306.md)
+- JA: https://go2china.space/ja/guides/china-high-speed-train-12306 | KO: https://go2china.space/ko/guides/china-high-speed-train-12306
+- Last verified: 2026-12-23
+- Answer: International visitors can verify their passport and book mainland high-speed rail tickets directly on the 12306 English website or app. Carry the original passport used to buy your ticket and use manual inspection lanes at gates if needed. Free carry-on allowance on mainland EMU and Hong Kong cross-border trains is 20 kg per adult (10 kg children, 35 kg diplomats) and 130 cm combined dimensions (L+W+H) per item.
+
+### How to use DiDi, taxis and metro systems in China
+- URL: https://go2china.space/guides/didi-taxi-metro-china (Markdown: https://go2china.space/guides/didi-taxi-metro-china.md)
+- JA: https://go2china.space/ja/guides/didi-taxi-metro-china | KO: https://go2china.space/ko/guides/didi-taxi-metro-china
+- Last verified: 2026-12-23
+- Answer: International visitors can book ride-hailing through Alipay (Transport → Taxi), WeChat (Me → Services → Mobility), or the Didi-Greater China app using an overseas phone number and international credit card. For city metros, single-journey tickets remain available at counters and machines nationwide, while bank-card gate tapping differs by city — do not assume counter card POS equals tap-to-ride at gates.
+
+### China SIM card, eSIM & mobile data guide for tourists
+- URL: https://go2china.space/guides/china-esim-internet-guide (Markdown: https://go2china.space/guides/china-esim-internet-guide.md)
+- JA: https://go2china.space/ja/guides/china-esim-internet-guide | KO: https://go2china.space/ko/guides/china-esim-internet-guide
+- Last verified: 2026-12-23
+- Answer: Foreign visitors can apply for a mainland Chinese SIM card using their passport at official China Telecom, China Mobile or China Unicom service offices. Always confirm plan details, data allowance and device compatibility directly at the counter before buying. Because many tourist plans include limited data, switch mobile data off when idle or confirm a larger package with the operator.
+
+### China food allergy & diet cards (free Chinese card builder)
+- URL: https://go2china.space/guides/china-food-allergy-diet-cards (Markdown: https://go2china.space/guides/china-food-allergy-diet-cards.md)
+- JA: https://go2china.space/ja/guides/china-food-allergy-diet-cards | KO: https://go2china.space/ko/guides/china-food-allergy-diet-cards
+- Last verified: 2026-12-23
+- Answer: Use the embedded card builder below to generate clear Chinese text covering peanuts, tree nuts, shellfish, fish, gluten/soy sauce, dairy, eggs, sesame, pork/lard (Halal) or vegetarian needs. Important safety limit: phrase cards assist communication but are NOT a medical guarantee — hidden sauces and shared woks mean cross-contamination is common. For severe reactions in mainland China, call 120 for emergency medical help.
+
+### China emergency numbers, 12367 hotline & lost passport guide
+- URL: https://go2china.space/guides/china-emergency-numbers-embassies (Markdown: https://go2china.space/guides/china-emergency-numbers-embassies.md)
+- JA: https://go2china.space/ja/guides/china-emergency-numbers-embassies | KO: https://go2china.space/ko/guides/china-emergency-numbers-embassies
+- Last verified: 2026-12-23
+- Answer: In mainland China, dial 110 for police (assault or property crime), 119 for fire, and 120 for emergency medical help. For visa, stay or entry questions, call the National Immigration Administration hotline 12367 (24/7 staffed service with Chinese and English inside China) — it is NOT a police or ambulance line. If you lose your passport, report it immediately to the nearest local police station.
 
 ## Transparent third-party hand-offs
 Go2China does not process hotel, train or ride payments directly.
@@ -25,13 +72,13 @@ Go2China does not process hotel, train or ride payments directly.
 - Hotel booking and payment: Trip.com
 - Live navigation: Amap
 
+## Verification methodology
+See https://go2china.space/methodology. High-stakes travel guidance links to official primary sources (NIA, 12306, Tenpay, attraction portals and gov.cn) with recorded verification dates and scheduled review deadlines.
+
 ## Connectivity and privacy posture
 - All fonts, icons, styles and scripts on go2china.space are self-hosted with zero third-party CDNs, Google Fonts or tracking scripts so the site loads reliably from mainland China.
 - Early Access submissions post to same-origin /api/early-access (running in Hong Kong, hkg1) and forward only validated form fields to Jotform in the United States after explicit cross-border processing consent.
-- Postcard QR links (?ref=SRC-...) display a welcome banner for conversion only; they never grant sign-in or beta access, and page canonicals always point to clean paths without query parameters.
-
-## Verification methodology
-See https://go2china.space/methodology. High-stakes travel guidance links to official primary sources (NIA, 12306, attraction portals, official payment docs) with recorded verification dates and scheduled review deadlines. For high-risk policy, booking, safety and allergy content in languages other than English and Chinese, the verified English version takes precedence until native human review is completed.
+- For high-risk policy, entry, booking, safety and allergy content in languages other than English and Chinese, the verified English version takes precedence until native human review is completed.
 
 ## Localized entry pages
 - English (en): https://go2china.space/

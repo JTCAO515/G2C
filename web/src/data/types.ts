@@ -52,6 +52,8 @@ export interface LocaleCopy {
     ogDescription: string;
   };
   nav: {
+    guides: string;
+    tools: string;
     tour: string;
     toolkit: string;
     trust: string;
