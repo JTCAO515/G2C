@@ -118,6 +118,25 @@ docker compose --env-file jt-workbench/images.env -f deploy/hk/jt-workbench/comp
   - `JT_WORKBENCH_EARLY_ACCESS_WEBHOOK_SECRET`（>=32 字节）启用 `POST /webhooks/early-access`（`X-G2C-Timestamp` ±300s + `X-G2C-Signature: sha256=<hex>`）；
   - `JT_WORKBENCH_EARLY_ACCESS_DISPATCH_SOCKET`（绝对路径 `.../early-access.sock`）对接外部受控 `EARLY-ACCESS-DISPATCH.1` 代理执行白名单写入与欢迎邀请邮件投递；**幂等契约**：该代理必须按 `request_id` 严格幂等（并发或重试相同 `request_id` 不得重复写入白名单或重复发信）；未配置时点击「批准」fail-closed 拒绝并保持待审状态。
 
+## 迁移 010 与 OW4 人工礼宾履约 / 增长归因 / Apple IAP 售后（#3568）
+
+- 迁移 `010`（schema 版本 10，版本标记表 `workbench_v2_ow4_version`）：
+  1. 审计表 `jt_workbench.audit` 扩充 `concierge_view`、`concierge_advance`、`concierge_clear_note`、`growth_snapshot_import`、`billing_query`、`billing_promo_create`、`billing_promo_disable`、`billing_refund_create`、`billing_refund_approve`、`billing_refund_reject` 动作及 `concierge_ref`、`concierge_reason`、`growth_ref`、`billing_ref`、`billing_reason` 列（引用正则严禁 `@`）。
+  2. 新增只追加 `jt_workbench.concierge_audit`（运行时仅 `SELECT, INSERT`）。
+  3. 新增 `jt_workbench.growth_funnels`（官网 2.0 `/guides` 与 4 个免费微工具粗粒度聚合曝光/点击/转化快照，运行时仅可变列级 `UPDATE`，无 `DELETE`/`TRUNCATE`）与只追加 `jt_workbench.growth_postcard_attributions`（绑定 `early_access_requests` 与 `SRC-...` 明信片码）。
+  4. 新增 `jt_workbench.billing_promo_batches`（仅存脱敏前缀/掩码与 SHA-256 哈希，零明文兑换码；列级 `UPDATE`）、`jt_workbench.billing_refund_tickets`（数据库 `CHECK` 强制四眼 `reviewer <> author`；列级 `UPDATE`）与只追加 `jt_workbench.billing_audit`（仅 `SELECT, INSERT`）。
+- 回滚：存在任意 OW4 记录或全局审计行时 `down --steps 1` 拒绝回滚；空表回滚自动恢复到 schema 版本 9。
+- **人工礼宾履约台（`OPS-CONCIERGE.1`，默认关闭，挂载于 `/admin/concierge`；生产模式 `/queue`、`/cases`、`/operations` 仍保持 404）**：
+  - 宿主机受控进程 `PYTHONPATH=<源码>:<源码>/backend/service_request:<源码>/backend/strict_json python -B -m deploy.hk.ops_concierge_socket serve` 仅在 `CJ_OPS_CONCIERGE_ENABLED=1` 时启用，需显式配置 `CJ_OPS_CONCIERGE_OPS_URI`、`CJ_OPS_CONCIERGE_RUNTIME_URI` 与 `CJ_OPS_CONCIERGE_POLICY_FILE`（可选 `CJ_OPS_CONCIERGE_AUDIT_LOG` 开启宿主机只追加 JSONL 双边审计，`O_APPEND|O_NOFOLLOW` + `fsync`）。
+  - Socket 目录必须属当前服务用户、非软链、权限 `0750` 或 `2750`（属组 10031），单进程 `flock`，Socket 权限 `0660`，重复 JSON 键拒绝。
+  - 严格复用 `cj_service_request.ops.OpsConsole`（`list_requests`、`detail`、`advance`、`clear_note`）；写操作发生未知错误返回 `unknown_outcome` 触发对账提醒。
+  - 工作台侧通过可选 overlay `deploy/hk/jt-workbench/compose.ops-concierge.yaml`（设置 `JT_WORKBENCH_CONCIERGE_SOCKET=/run/g2c-ops-concierge/concierge.sock`）接入；未配置时诚实显示「人工礼宾通道未接入 / 暂不可用」（零假工单）。
+- **增长与归因看板（`/admin/growth`）**：实时聚合 `early_access_requests` 9 渠道漏斗及 `growth_postcard_attributions`（`SRC-...`）转化漏斗；官网 2.0 `/guides` 与 4 个免费微工具粗粒度快照仅通过人工/离线 JSON 导入（零用户 PII/邮箱/IP），未导入前诚实显示外部流量统计尚未接入。
+- **Apple IAP 订阅查询与售后（`OPS-BILLING.1`，默认关闭，挂载于 `/admin/billing`）**：
+  - 宿主机只读进程 `PYTHONPATH=<源码>:<源码>/backend/strict_json python -B -m deploy.hk.ops_billing_socket serve` 仅在 `CJ_OPS_BILLING_ENABLED=1` 时启用，需显式配置 `CJ_OPS_BILLING_URI`；若 `public.cj_iap_entitlement` 尚未部署则诚实返回 `source_ready: false`。
+  - 工作台侧通过可选 overlay `deploy/hk/jt-workbench/compose.ops-billing.yaml`（设置 `JT_WORKBENCH_BILLING_SOCKET=/run/g2c-ops-billing/billing.sock`）接入；未配置时诚实显示「Apple IAP 账单通道未接入」。
+  - 兑换码登记仅存脱敏掩码与 SHA-256 哈希，明文绝不落库或写入审计；客诉退款核验单强制四眼复核（`author != reviewer`）并记录双边不可篡改审计。
+
 故障时持既有部署锁，读回当前站点、应用和备份状态。在原 inode 恢复 `jt-workbench/Caddyfile.before` 后发 SIGUSR1，确认 CJ 就绪并复测失败项。停工作台 app、工作台备份与转发 socket，撤下工作台的每日备份 drop-in，重载 systemd 并读回 CJ 原日备配置和工作台路由已下线。保留工作台数据、审计及备份，以便原地恢复。实存数据库、角色和备份的进一步删除另由 JT 授权。
 
 若 JT 批准永久撤下，先停入口、工作台容器与备份接入，验证导出的工作台备份及其 SHA-256，并由 JT 移除 Spaceship 的 `jtadmin` A 记录。只有在导出和审批均确认后，才以数据库管理员在现有 PostgreSQL 的管理库删除 `jt_workbench`，随后删除 `jt_workbench_runtime`、`jt_workbench_owner`，及仅针对二者的 HBA 规则后热重载。此步骤不会删除或修改 CJ 数据库、角色和备份。

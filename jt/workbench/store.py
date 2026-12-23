@@ -71,6 +71,17 @@ class AuditAction(StrEnum):
     SWITCH_REQUEST_CANCEL = "switch_request_cancel"
     SWITCH_APPLY = "switch_apply"
     SWITCH_KILL = "switch_kill"
+    # Concierge fulfillment, growth attribution & Apple IAP billing/support (OW4 #3568, migration 010).
+    CONCIERGE_VIEW = "concierge_view"
+    CONCIERGE_ADVANCE = "concierge_advance"
+    CONCIERGE_CLEAR_NOTE = "concierge_clear_note"
+    GROWTH_SNAPSHOT_IMPORT = "growth_snapshot_import"
+    BILLING_QUERY = "billing_query"
+    BILLING_PROMO_CREATE = "billing_promo_create"
+    BILLING_PROMO_DISABLE = "billing_promo_disable"
+    BILLING_REFUND_CREATE = "billing_refund_create"
+    BILLING_REFUND_APPROVE = "billing_refund_approve"
+    BILLING_REFUND_REJECT = "billing_refund_reject"
 
 
 class AuditResult(StrEnum):
@@ -130,6 +141,11 @@ class AuditEvent:
     feedback_reason: str | None = None
     switch_key: str | None = None
     switch_reason: str | None = None
+    concierge_ref: str | None = None
+    concierge_reason: str | None = None
+    growth_ref: str | None = None
+    billing_ref: str | None = None
+    billing_reason: str | None = None
 
 
 @dataclass(frozen=True)

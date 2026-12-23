@@ -15,8 +15,11 @@ import psycopg
 import uvicorn
 
 from .__main__ import bootstrap_admin
+from .billing_console import SOCKET_VARIABLE as BILLING_SOCKET, BillingClient, BillingStore
+from .concierge_client import SOCKET_VARIABLE as CONCIERGE_SOCKET, ConciergeAuditStore, ConciergeClient
 from .early_access import EarlyAccessStore, load_env_config as load_early_access_env
 from .feedback_client import SOCKET_VARIABLE as FEEDBACK_SOCKET, FeedbackAuditStore, FeedbackClient
+from .growth_console import GrowthStore
 from .hk_desk import STATUS
 from .app import HEALTH_HOST, ProxyEntry, create_app
 from .auth import AccessDenied, Auth, InvalidAccount
@@ -100,6 +103,14 @@ def serve_workbench(store: PostgresStore, auth: Auth) -> None:
     sw_socket = os.environ.get(HOT_SWITCH_SOCKET)
     hot_switch_client = HotSwitchClient(Path(sw_socket)) if sw_socket else None
     hot_switch_store = HotSwitchStore(pg=store)
+    # OW4 (#3568): optional SERVICE-REQUEST@1 concierge socket & Apple IAP billing lookup socket (both default off).
+    cg_socket = os.environ.get(CONCIERGE_SOCKET)
+    concierge_client = ConciergeClient(Path(cg_socket)) if cg_socket else None
+    concierge_audit_store = ConciergeAuditStore(pg=store)
+    growth_store = GrowthStore(pg=store, early_access_store=early_access_store)
+    bl_socket = os.environ.get(BILLING_SOCKET)
+    billing_client = BillingClient(Path(bl_socket)) if bl_socket else None
+    billing_store = BillingStore(pg=store)
     # OW1 (#3565): production hides synthetic demo routes (/queue, /cases, /operations),
     # mounts PostgreSQL-persisted Lio's Picks CMS (/admin/picks) and read-only /admin/facts.
     picks = PicksStore(pg=store)
@@ -122,6 +133,11 @@ def serve_workbench(store: PostgresStore, auth: Auth) -> None:
         feedback_audit_store=feedback_audit_store,
         hot_switch_client=hot_switch_client,
         hot_switch_store=hot_switch_store,
+        concierge_client=concierge_client,
+        concierge_audit_store=concierge_audit_store,
+        growth_store=growth_store,
+        billing_client=billing_client,
+        billing_store=billing_store,
     )
     config = uvicorn.Config(app, proxy_headers=False, access_log=False, server_header=False)
     with private_listener(path) as listener:

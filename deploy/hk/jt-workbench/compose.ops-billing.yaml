@@ -1,0 +1,14 @@
+# Optional OW4 read-only Apple IAP billing lookup socket overlay (default off).
+# Mount only after the host prepares /srv/g2c-beta/ops-billing-socket (mode 2750, group 10031)
+# and runs deploy/hk/ops_billing_socket.py with CJ_OPS_BILLING_ENABLED=1.
+services:
+  app:
+    environment:
+      JT_WORKBENCH_BILLING_SOCKET: /run/g2c-ops-billing/billing.sock
+    volumes:
+      - type: bind
+        source: /srv/g2c-beta/ops-billing-socket
+        target: /run/g2c-ops-billing
+        read_only: true
+        bind:
+          create_host_path: false

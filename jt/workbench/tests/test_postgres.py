@@ -478,13 +478,13 @@ def test_beta_roster_audit_migration_rolls_back_one_step_and_reapplies(database)
         store.append_audit(AuditEvent(NOW, AuditAction.BETA_ROSTER_EXPORT, ADMIN))
     with psycopg.connect(runtime, autocommit=True) as db:
         assert db.execute("SELECT version FROM jt_workbench.beta_roster_audit_version").fetchall() == [(5,)]
-    # Steps count from the newest migration: 009, 008, 007, 006 first, then 005. The batch runs in one transaction.
+    # Steps count from the newest migration: 010, 009, 008, 007, 006 first, then 005. The batch runs in one transaction.
     with pytest.raises(psycopg.errors.RaiseException, match="beta roster"):
-        migrate(owner, down=True, steps=5)
+        migrate(owner, down=True, steps=6)
     PostgresStore(runtime).check_ready()
     with psycopg.connect(owner, autocommit=True) as db:
         db.execute("DELETE FROM jt_workbench.audit WHERE action = 'beta_roster_export'")
-    migrate(owner, down=True, steps=5)
+    migrate(owner, down=True, steps=6)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     with psycopg.connect(runtime, autocommit=True) as db:
@@ -506,13 +506,13 @@ def test_password_auth_migration_rolls_back_one_step_and_reapplies(database):
     owner, _ = database
     with store.locked():
         store.append_audit(AuditEvent(NOW, AuditAction.PASSWORD_RESET, ADMIN, staff_target=ADMIN))
-    # Steps count from the newest migration: 009, 008, 007, 006, 005, then 004. They run in one transaction.
+    # Steps count from the newest migration: 010, 009, 008, 007, 006, 005, then 004. They run in one transaction.
     with pytest.raises(psycopg.errors.RaiseException, match="narrow"):
-        migrate(owner, down=True, steps=6)
+        migrate(owner, down=True, steps=7)
     PostgresStore(runtime).check_ready()
     with psycopg.connect(owner, autocommit=True) as db:
         db.execute("DELETE FROM jt_workbench.audit WHERE action = 'password_reset'")
-    migrate(owner, down=True, steps=6)
+    migrate(owner, down=True, steps=7)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     with psycopg.connect(runtime, autocommit=True) as db:
@@ -555,11 +555,11 @@ def test_signin_admin_audit_keeps_only_an_account_number_and_rolls_back_one_step
         with pytest.raises(psycopg.errors.InsufficientPrivilege):
             db.execute("UPDATE jt_workbench.audit SET signin_reason = 'changed'")
     with pytest.raises(psycopg.errors.RaiseException, match="formal sign-in"):
-        migrate(owner, down=True, steps=4)
+        migrate(owner, down=True, steps=5)
     PostgresStore(runtime).check_ready()
     with psycopg.connect(owner, autocommit=True) as db:
         db.execute("DELETE FROM jt_workbench.audit WHERE action LIKE 'signin\\_%'")
-    migrate(owner, down=True, steps=4)
+    migrate(owner, down=True, steps=5)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     with psycopg.connect(runtime, autocommit=True) as db:
@@ -599,8 +599,8 @@ def test_ow1_picks_and_rbac_migration_roundtrip_and_runtime_grants(database):
             PostgresStore(runtime).check_ready()
         db.execute("REVOKE UPDATE (note) ON jt_workbench.picks_audit FROM jt_workbench_runtime")
 
-    # Empty v8 + v7 rollback and idempotent reapply.
-    migrate(owner, down=True, steps=2)
+    # Empty v10 + v9 + v8 + v7 rollback and idempotent reapply.
+    migrate(owner, down=True, steps=4)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     migrate(owner)
@@ -701,7 +701,7 @@ def test_ow1_picks_and_rbac_migration_roundtrip_and_runtime_grants(database):
 
     # Rollback refuses while OW1 roles and Picks rows exist.
     with pytest.raises(psycopg.errors.RaiseException, match="OW1 role"):
-        migrate(owner, down=True, steps=3)
+        migrate(owner, down=True, steps=4)
 
 
 def test_ow2_migration_008_roundtrip_grants_and_early_access_privacy(database):
@@ -774,8 +774,8 @@ def test_ow2_migration_008_roundtrip_grants_and_early_access_privacy(database):
             PostgresStore(runtime).check_ready()
         db.execute("REVOKE UPDATE (author) ON jt_workbench.picks_change_requests FROM jt_workbench_runtime")
 
-    # Empty v9/v8 rollback to v7 and idempotent reapply.
-    migrate(owner, down=True, steps=2)
+    # Empty v10/v9/v8 rollback to v7 and idempotent reapply.
+    migrate(owner, down=True, steps=3)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     migrate(owner)
@@ -821,7 +821,7 @@ def test_ow2_migration_008_roundtrip_grants_and_early_access_privacy(database):
 
     # Rollback refuses while Early Access rows exist.
     with pytest.raises(psycopg.errors.RaiseException, match="Early Access"):
-        migrate(owner, down=True, steps=2)
+        migrate(owner, down=True, steps=3)
 
 
 def test_ow3_migration_009_roundtrip_grants_and_denial_audits_persist(database):
@@ -904,8 +904,8 @@ def test_ow3_migration_009_roundtrip_grants_and_denial_audits_persist(database):
                 PostgresStore(runtime).check_ready()
             db.execute(revoke)
 
-    # Empty v9 rollback to v8 and idempotent reapply.
-    migrate(owner, down=True, steps=1)
+    # Empty v10/v9 rollback to v8 and idempotent reapply.
+    migrate(owner, down=True, steps=2)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     migrate(owner)
@@ -1019,7 +1019,7 @@ def test_ow3_migration_009_roundtrip_grants_and_denial_audits_persist(database):
 
     # Rollback refuses while OW3 rows exist.
     with pytest.raises(psycopg.errors.RaiseException, match="OW3"):
-        migrate(owner, down=True, steps=1)
+        migrate(owner, down=True, steps=2)
 
 
 def test_ow2_early_access_denial_audits_persist_in_postgres(database):
@@ -1129,3 +1129,222 @@ def test_ow2_early_access_denial_audits_persist_in_postgres(database):
         and ev.request_id == rec2.request_id and ev.note == "already_decided"
         for ev in ea_audits
     )
+
+
+def test_ow4_migration_010_roundtrip_grants_and_denial_audits_persist(database):
+    from jt.workbench import billing_console, concierge_client, early_access, growth_console
+
+    store, runtime = prepare(database)
+    owner, _ = database
+    second_admin = "ow4-admin-2"
+    support_user = "ow4-support"
+    auditor_user = "ow4-auditor"
+    with store.locked():
+        store.save_account(Account(second_admin, Role.ADMIN, PasswordHash.make(PASSWORD)))
+        store.save_account(Account(support_user, Role.SUPPORT, PasswordHash.make(PASSWORD)))
+        store.save_account(Account(auditor_user, Role.AUDITOR, PasswordHash.make(PASSWORD)))
+
+    with psycopg.connect(runtime, autocommit=True) as db:
+        assert db.execute("SELECT version FROM jt_workbench.workbench_v2_ow4_version").fetchall() == [(10,)]
+        # Append-only tables reject UPDATE/DELETE/TRUNCATE.
+        for tbl, stmt in (
+            ("concierge_audit", "UPDATE jt_workbench.concierge_audit SET outcome = 'denied'"),
+            ("concierge_audit", "DELETE FROM jt_workbench.concierge_audit"),
+            ("concierge_audit", "TRUNCATE jt_workbench.concierge_audit"),
+            ("growth_postcard_attributions", "UPDATE jt_workbench.growth_postcard_attributions SET postcard_code = 'SRC-XX'"),
+            ("growth_postcard_attributions", "DELETE FROM jt_workbench.growth_postcard_attributions"),
+            ("growth_postcard_attributions", "TRUNCATE jt_workbench.growth_postcard_attributions"),
+            ("billing_audit", "UPDATE jt_workbench.billing_audit SET outcome = 'denied'"),
+            ("billing_audit", "DELETE FROM jt_workbench.billing_audit"),
+            ("billing_audit", "TRUNCATE jt_workbench.billing_audit"),
+        ):
+            with pytest.raises(psycopg.errors.InsufficientPrivilege):
+                db.execute(stmt)
+        # Mutable tables disallow updating immutable columns and disallow DELETE/TRUNCATE.
+        for tbl, col in (
+            ("growth_funnels", "page_slug"),
+            ("growth_funnels", "ref_channel"),
+            ("billing_promo_batches", "code_sha256"),
+            ("billing_promo_batches", "code_prefix"),
+            ("billing_promo_batches", "max_redemptions"),
+            ("billing_refund_tickets", "account_id"),
+            ("billing_refund_tickets", "author"),
+            ("billing_refund_tickets", "reason"),
+        ):
+            with pytest.raises(psycopg.errors.InsufficientPrivilege):
+                db.execute(f"UPDATE jt_workbench.{tbl} SET {col} = {col}")
+            with pytest.raises(psycopg.errors.InsufficientPrivilege):
+                db.execute(f"DELETE FROM jt_workbench.{tbl}")
+        # DB CHECK: refund ticket enforces four-eyes reviewer <> author.
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.billing_refund_tickets "
+                "(ticket_id, account_id, order_ref_mask, product_tier, reason, author, created_at, "
+                "state, reviewer, reviewed_at, review_note) "
+                "VALUES (%s, 'abcd1234efgh', '****9999', 'monthly', 'test', %s, 1, 'approved', %s, 2, 'self')",
+                ("1" * 32, ADMIN, ADMIN),
+            )
+        # DB CHECK: growth_funnels enforces 0 <= conversions <= clicks <= impressions & SRC-... format.
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.growth_funnels "
+                "(day, ref_channel, page_group, page_slug, postcard_code, impressions, clicks, conversions, "
+                "source_label, imported_by, imported_at) "
+                "VALUES ('2026-12-23', 'google', 'tool', 'visa-free-checker', '', 10, 20, 5, 'gsc', %s, 1)",
+                (ADMIN,),
+            )
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.growth_funnels "
+                "(day, ref_channel, page_group, page_slug, postcard_code, impressions, clicks, conversions, "
+                "source_label, imported_by, imported_at) "
+                "VALUES ('2026-12-23', 'postcard', 'postcard', 'landing', 'BAD-CODE', 10, 5, 1, 'qr', %s, 1)",
+                (ADMIN,),
+            )
+        # DB CHECK: audit refs reject '@'.
+        for stmt in (
+            "INSERT INTO jt_workbench.audit (timestamp, action, actor, result, concierge_ref) "
+            f"VALUES (0, 'concierge_view', '{ADMIN}', 'success', 'alice@example.com')",
+            "INSERT INTO jt_workbench.audit (timestamp, action, actor, result, growth_ref) "
+            f"VALUES (0, 'growth_snapshot_import', '{ADMIN}', 'success', 'alice@example.com')",
+            "INSERT INTO jt_workbench.audit (timestamp, action, actor, result, billing_ref) "
+            f"VALUES (0, 'billing_query', '{ADMIN}', 'success', 'alice@example.com')",
+        ):
+            with pytest.raises(psycopg.errors.CheckViolation):
+                db.execute(stmt)
+
+    # check_ready detects unsafe grants on OW4 tables.
+    with psycopg.connect(owner, autocommit=True) as db:
+        for grant, revoke, msg in (
+            ("GRANT UPDATE (note) ON jt_workbench.concierge_audit TO jt_workbench_runtime",
+             "REVOKE UPDATE (note) ON jt_workbench.concierge_audit FROM jt_workbench_runtime",
+             "append-only grants"),
+            ("GRANT UPDATE (reason) ON jt_workbench.billing_audit TO jt_workbench_runtime",
+             "REVOKE UPDATE (reason) ON jt_workbench.billing_audit FROM jt_workbench_runtime",
+             "append-only grants"),
+            ("GRANT UPDATE (author) ON jt_workbench.billing_refund_tickets TO jt_workbench_runtime",
+             "REVOKE UPDATE (author) ON jt_workbench.billing_refund_tickets FROM jt_workbench_runtime",
+             "workflow column grants"),
+            ("GRANT UPDATE (code_sha256) ON jt_workbench.billing_promo_batches TO jt_workbench_runtime",
+             "REVOKE UPDATE (code_sha256) ON jt_workbench.billing_promo_batches FROM jt_workbench_runtime",
+             "workflow column grants"),
+            ("GRANT UPDATE (page_slug) ON jt_workbench.growth_funnels TO jt_workbench_runtime",
+             "REVOKE UPDATE (page_slug) ON jt_workbench.growth_funnels FROM jt_workbench_runtime",
+             "workflow column grants"),
+        ):
+            db.execute(grant)
+            with pytest.raises(RuntimeError, match=msg):
+                PostgresStore(runtime).check_ready()
+            db.execute(revoke)
+
+    # Empty v10 rollback to v9 and idempotent reapply.
+    migrate(owner, down=True, steps=1)
+    with pytest.raises(RuntimeError, match="schema version"):
+        PostgresStore(runtime).check_ready()
+    migrate(owner)
+    migrate(owner)
+    PostgresStore(runtime).check_ready()
+
+    # Real PG 17 transaction-audit persistence verification!
+    auth = account_auth(store, 1_799_500_000)
+    cg_audit = concierge_client.ConciergeAuditStore(pg=store)
+    ea_store = early_access.EarlyAccessStore(pg=store)
+    gr_store = growth_console.GrowthStore(pg=store, early_access_store=ea_store)
+    bl_store = billing_console.BillingStore(pg=store)
+
+    # 1. Billing promo creation stores hash/mask only (zero plaintext code anywhere in PG).
+    secret_code = "G2CP-2026-ZZ99"
+    batch = bl_store.create_promo(
+        auth, ADMIN, Role.ADMIN,
+        raw_code=secret_code, campaign="Launch 2026", product_tier="annual",
+        max_redemptions_raw="100", reason="initial launch allocation",
+    )
+    # Duplicate hash raises AND commits conflict audit.
+    with pytest.raises(billing_console.BillingConflict):
+        bl_store.create_promo(
+            auth, ADMIN, Role.ADMIN,
+            raw_code=secret_code, campaign="Dup", product_tier="annual",
+            max_redemptions_raw="50", reason="dup attempt",
+        )
+    # 2. Refund ticket creation + self-approval denial commits audit before raising!
+    ticket = bl_store.create_refund_ticket(
+        auth, ADMIN, Role.ADMIN,
+        account_id="abcd1234efgh", order_ref_raw="2000001234567890",
+        product_tier="annual", reason="double charge by mistake alice@example.org",
+    )
+    with pytest.raises(AccessDenied):
+        bl_store.decide_refund_ticket(auth, ADMIN, Role.ADMIN, ticket.ticket_id, "approve", "self try")
+    # Second admin approves cleanly.
+    decided = bl_store.decide_refund_ticket(auth, second_admin, Role.ADMIN, ticket.ticket_id, "approve", "verified in ASC")
+    assert decided.state == "approved"
+
+    # 3. Growth attribution: live Early Access + SRC-... binding + coarse snapshot import.
+    lead = early_access.validate_lead({
+        "name": "Frank", "email": "frank@example.org", "source": "Event",
+        "refChannel": "postcard", "consentAbroad": True,
+    }, b"z" * 32)
+    ea_rec, _ = ea_store.enqueue(auth, lead, actor=None)
+    gr_store.link_postcard(auth, ADMIN, ea_rec.request_id, "SRC-GZ-CAFE01")
+    with pytest.raises(growth_console.GrowthConflict):
+        gr_store.link_postcard(auth, ADMIN, ea_rec.request_id, "SRC-GZ-CAFE02")
+    gr_store.import_snapshots(auth, ADMIN, growth_console.validate_snapshot_batch(
+        '{"rows":[{"day":"2026-12-23","ref_channel":"google","page_group":"tool",'
+        '"page_slug":"visa-free-checker","postcard_code":"","impressions":200,'
+        '"clicks":50,"conversions":8,"source_label":"gsc-daily"}]}'
+    ))
+
+    # 4. Concierge route denial audit commits in PG 17 + auth runs BEFORE path ID format check.
+    app = create_app(
+        auth, concierge_client=None, concierge_audit_store=cg_audit,
+        growth_store=gr_store, billing_client=None, billing_store=bl_store, demo_routes=False,
+    )
+    with TestClient(app, base_url=ORIGIN, headers={"Origin": ORIGIN}, follow_redirects=False) as client:
+        # Unauthenticated malformed ID -> 401 (auth before path validation).
+        assert client.get("/admin/concierge/not-a-valid-id").status_code == 401
+        tok_aud, csrf_aud = new_token(), new_token()
+        with store.locked():
+            store.save_session(token_digest(tok_aud), Session(auditor_user, Role.AUDITOR, csrf_aud, 1_799_507_200, 1_799_500_900))
+        client.cookies.set(SESSION_COOKIE, tok_aud)
+        res = client.post(
+            f"/admin/concierge/sr_{'a' * 32}/transitions",
+            data={
+                "target": "accepted", "evidence_body": "attempt",
+                "quote_amount_minor": "", "quote_instructions_en": "", "quote_instructions_zh": "",
+                "escort_display_name": "", "arrival_local_time": "", "arrival_place": "",
+                "csrf": csrf_aud,
+            },
+        )
+        assert res.status_code == 403
+        # Unauthenticated billing disable malformed ID -> 401.
+        client.cookies.clear()
+        assert client.post("/admin/billing/promos/bad-id/disable", data={"reason": "x", "csrf": "y"}).status_code == 401
+
+    # Reopen fresh runtime connection to prove all records & denial audits committed!
+    reopened = PostgresStore(runtime)
+    reopened_cg = concierge_client.ConciergeAuditStore(pg=reopened)
+    reopened_gr = growth_console.GrowthStore(pg=reopened, early_access_store=early_access.EarlyAccessStore(pg=reopened))
+    reopened_bl = billing_console.BillingStore(pg=reopened)
+    with reopened.locked():
+        wb_audits = reopened.audit_events()
+        cg_audits = reopened_cg.recent(limit=50)
+        bl_audits = reopened_bl.recent_audit(limit=50)
+        pc_funnel = reopened_gr.postcard_funnel()
+        ch_funnel = reopened_gr.channel_funnel()
+        promos = reopened_bl.list_promos()
+    assert len(promos) == 1 and promos[0].batch_id == batch.batch_id
+    # Plaintext promo code and email MUST NOT appear anywhere in DB audits or ticket!
+    for blob in (repr(wb_audits), repr(bl_audits), repr(promos), repr(ticket)):
+        assert secret_code not in blob and "G2CP2026ZZ99" not in blob
+        assert "alice@example.org" not in blob
+    assert any(ev.action is AuditAction.BILLING_PROMO_CREATE and ev.result is AuditResult.DENIED and ev.billing_reason == "duplicate_code_hash" for ev in wb_audits)
+    assert any(ev.action is AuditAction.BILLING_REFUND_APPROVE and ev.result is AuditResult.DENIED and ev.billing_reason == "four_eyes_self_review_denied" for ev in wb_audits)
+    assert any(ev.action == "refund_approve" and ev.outcome == "denied" and ev.reason == "four_eyes_self_review_denied" for ev in bl_audits)
+    assert any(ev.action is AuditAction.CONCIERGE_ADVANCE and ev.result is AuditResult.DENIED and ev.concierge_reason == "role_not_allowed" for ev in wb_audits)
+    assert any(ev.action == "advance" and ev.outcome == "denied" and ev.note == "role_not_allowed" for ev in cg_audits)
+    assert any(r.key == "postcard" and r.total == 1 for r in ch_funnel)
+    assert any(r.key == "SRC-GZ-CAFE01" and r.total == 1 for r in pc_funnel)
+    assert any(ev.action is AuditAction.GROWTH_SNAPSHOT_IMPORT and ev.result is AuditResult.DENIED for ev in wb_audits)
+
+    # Rollback refuses while OW4 rows exist.
+    with pytest.raises(psycopg.errors.RaiseException, match="OW4"):
+        migrate(owner, down=True, steps=1)

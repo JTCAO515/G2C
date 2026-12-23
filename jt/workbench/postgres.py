@@ -23,7 +23,7 @@ from .store import Account, AuditAction, AuditEvent, AuditResult, CaseAuditDetai
 DATABASE_VARIABLE = "JT_WORKBENCH_DATABASE_URL"
 MIGRATION_ROLE = "jt_workbench_owner"
 RUNTIME_ROLE = "jt_workbench_runtime"
-SCHEMA_VERSION = 9
+SCHEMA_VERSION = 10
 LOCK_ID = 0x4A54574F524B
 ACCOUNT_COLUMNS = "username, role, password_salt, password_digest, enabled"
 
@@ -49,7 +49,7 @@ def _installed_versions(db: Connection) -> list[int]:
     for table, number in (("case_audit_version", 2), ("operations_audit_version", 3), ("password_auth_version", 4),
                           ("beta_roster_audit_version", 5), ("signin_admin_audit_version", 6),
                           ("workbench_v2_ow1_version", 7), ("workbench_v2_ow2_version", 8),
-                          ("workbench_v2_ow3_version", 9)):
+                          ("workbench_v2_ow3_version", 9), ("workbench_v2_ow4_version", 10)):
         qualified = f"jt_workbench.{table}"
         has_extension, = db.execute("SELECT to_regclass(%s) IS NOT NULL", (qualified,)).fetchone()
         if has_extension:
@@ -130,6 +130,10 @@ class PostgresStore:
         """Return the active transaction connection for OW3 feedback/switch repositories (caller holds `locked()`)."""
         return self._transaction.get()
 
+    def ow4_connection(self) -> Connection:
+        """Return the active transaction connection for OW4 concierge/growth/billing repositories (caller holds `locked()`)."""
+        return self._transaction.get()
+
     def check_ready(self) -> None:
         with self.locked():
             db = self._db()
@@ -147,7 +151,8 @@ class PostgresStore:
             _check_version(db)
             for table in ("jt_workbench.picks_snapshots", "jt_workbench.picks_audit",
                           "jt_workbench.early_access_audit", "jt_workbench.feedback_audit",
-                          "jt_workbench.switch_audit"):
+                          "jt_workbench.switch_audit", "jt_workbench.concierge_audit",
+                          "jt_workbench.growth_postcard_attributions", "jt_workbench.billing_audit"):
                 append_ok, append_unsafe = db.execute("""
                     SELECT has_table_privilege(%s, 'SELECT')
                            AND has_table_privilege(%s, 'INSERT'),
@@ -163,6 +168,16 @@ class PostgresStore:
                 ("jt_workbench.switch_change_requests", (
                     "request_id", "switch_key", "before_value", "target_value",
                     "baseline_sha256", "reason", "author", "created_at",
+                )),
+                ("jt_workbench.growth_funnels", (
+                    "id", "day", "ref_channel", "page_group", "page_slug", "postcard_code",
+                )),
+                ("jt_workbench.billing_promo_batches", (
+                    "batch_id", "code_prefix", "code_sha256", "code_last4_mask", "campaign",
+                    "product_tier", "max_redemptions", "expires_at", "reason", "created_by", "created_at",
+                )),
+                ("jt_workbench.billing_refund_tickets", (
+                    "ticket_id", "account_id", "order_ref_mask", "product_tier", "reason", "author", "created_at",
                 )),
             ):
                 bad_grant, = db.execute("""
@@ -253,15 +268,21 @@ class PostgresStore:
                 case_action, case_step, case_revision, case_reason, operations_action, operations_reference,
                 signin_account, signin_reason, picks_ref, picks_reason,
                 early_access_ref, early_access_reason,
-                feedback_ref, feedback_reason, switch_key, switch_reason
-            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                feedback_ref, feedback_reason, switch_key, switch_reason,
+                concierge_ref, concierge_reason, growth_ref, billing_ref, billing_reason
+            ) VALUES (
+                %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
+                %s, %s, %s, %s, %s
+            )
         """, (event.timestamp, event.action, event.actor, event.case_id, event.result, event.staff_target,
               event.signal_reference, detail.action if detail else None, detail.step_id if detail else None,
               detail.revision if detail else None, detail.reason if detail else None,
               operations.action if operations else None, operations.reference if operations else None,
               event.signin_account, event.signin_reason, event.picks_ref, event.picks_reason,
               event.early_access_ref, event.early_access_reason,
-              event.feedback_ref, event.feedback_reason, event.switch_key, event.switch_reason))
+              event.feedback_ref, event.feedback_reason, event.switch_key, event.switch_reason,
+              event.concierge_ref, event.concierge_reason, event.growth_ref,
+              event.billing_ref, event.billing_reason))
 
     def audit_events(self) -> tuple[AuditEvent, ...]:
         events = []
@@ -270,7 +291,8 @@ class PostgresStore:
                    case_action, case_step, case_revision, case_reason, operations_action, operations_reference,
                    signin_account, signin_reason, picks_ref, picks_reason,
                    early_access_ref, early_access_reason,
-                   feedback_ref, feedback_reason, switch_key, switch_reason
+                   feedback_ref, feedback_reason, switch_key, switch_reason,
+                   concierge_ref, concierge_reason, growth_ref, billing_ref, billing_reason
             FROM jt_workbench.audit ORDER BY id
         """):
             timestamp, action, actor, case_id, result, staff_target, reference, *fields = row
@@ -279,7 +301,8 @@ class PostgresStore:
             events.append(AuditEvent(timestamp, AuditAction(action), actor, str(case_id) if case_id else None,
                                      AuditResult(result), staff_target, reference, detail, operations,
                                      fields[6], fields[7], fields[8], fields[9], fields[10], fields[11],
-                                     fields[12], fields[13], fields[14], fields[15]))
+                                     fields[12], fields[13], fields[14], fields[15],
+                                     fields[16], fields[17], fields[18], fields[19], fields[20]))
         return tuple(events)
 
     def seed(self, signals: tuple[Signal, ...]) -> None:
