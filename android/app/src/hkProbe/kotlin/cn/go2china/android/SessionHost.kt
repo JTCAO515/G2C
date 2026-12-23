@@ -30,6 +30,14 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
                 Button(onClick = { client = ProbeClient(); done() }) {
                     Text(if (zh) "进入模拟会话" else "Enter offline session")
                 }
+                OutlinedButton(onClick = { client = ProbeClient(ProbeMode.Beijing); done() }) {
+                    Text(if (zh) "北京行程与消息" else "Beijing trip & messages")
+                }
+                OutlinedButton(onClick = { client = ProbeClient(ProbeMode.Legacy); done() }) {
+                    Text(if (zh) "旧版行程预览 · v2" else "Legacy itinerary · v2")
+                }
+                Text(if (zh) "手动需求编号为 manual-trip。首次修改会模拟丢回执。退出后清空样例。"
+                    else "Use manual-trip for the manual record. Its first edit simulates a lost reply. Samples reset on sign-out.")
             } else {
                 Button(onClick = signOut) { Text(if (zh) "退出模拟会话" else "End offline session") }
             }

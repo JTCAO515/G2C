@@ -8,6 +8,14 @@ plugins {
 val hkVariants = listOf("hk", "hkProbe")
 val enableHk = providers.gradleProperty("g2cHk").orNull == "true"
 
+val probeExamples by tasks.registering(Sync::class) {
+    from("src/debug/resources") { include("journey.json", "lio-examples.json") }
+    from(rootProject.file("../contracts/message")) {
+        include("lio-trip-history-examples.4.json", "lio-place-check-examples.1.json")
+    }
+    into(layout.buildDirectory.dir("generated/probeExamples"))
+}
+
 android {
     namespace = "cn.go2china.android"
     compileSdk = 35
@@ -32,9 +40,8 @@ android {
         }
     }
     // The shared protocol tests need the sample on the test classpath only.
-    for (name in listOf("testHk", "testHkProbe")) {
-        sourceSets.getByName(name).resources.srcDir("src/debug/resources")
-    }
+    sourceSets.getByName("testHk").resources.srcDir("src/debug/resources")
+    sourceSets.getByName("hkProbe").resources.srcDir(probeExamples)
     // Exercise auth tests on the JVM without shipping auth/HTTPS code in hkProbe.
     for (module in listOf("auth", "core")) {
         sourceSets.getByName("testHkProbe").java.srcDir("src/debug/kotlin/cn/go2china/android/hk/$module")
@@ -75,3 +82,4 @@ val lioArtwork by tasks.registering(Sync::class) {
 }
 android.sourceSets["debug"].res.srcDir(layout.buildDirectory.dir("generated/lio/res"))
 tasks.named("preBuild") { dependsOn(lioArtwork) }
+tasks.matching { it.name == "preHkProbeBuild" }.configureEach { dependsOn(probeExamples) }

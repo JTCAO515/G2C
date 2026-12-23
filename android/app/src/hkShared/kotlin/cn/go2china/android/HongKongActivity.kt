@@ -18,6 +18,9 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
 import cn.go2china.android.hk.core.HkClient
 import cn.go2china.android.hk.lio.HkLioScreen
+import cn.go2china.android.hk.lio.LioWire
+import cn.go2china.android.hk.trips.TripFailure
+import cn.go2china.android.hk.trips.TripTimeline
 import cn.go2china.android.hk.me.HkMeScreen
 import cn.go2china.android.hk.tools.HkToolsScreen
 import cn.go2china.android.hk.trips.HkTripsScreen
@@ -89,7 +92,7 @@ internal fun HkShell(
                     account { manage = false }
                 } else {
                     when (tab) {
-                        Tab.Trips -> HkTripsScreen(client, language)
+                        Tab.Trips -> HkTripsScreen(client, language) { tripTimeline(client, it) }
                         Tab.Toolkit -> HkToolsScreen(client, language)
                         Tab.Me -> HkMeScreen(client, language) { if (client.isCurrent()) signOut() }
                         Tab.Lio -> HkLioScreen(client, language)
@@ -118,4 +121,14 @@ internal fun HkShell(
             }
         }
     }
+}
+
+// Trips chooses a version only after a tap. A failed read never selects an older default chat.
+internal fun tripTimeline(client: HkClient, version: Int): TripTimeline {
+    require(version == 4 || version == 2)
+    val reply = client.execute(LioWire.timeline(version = version))
+    if (reply.status != 200) throw TripFailure(reply.status)
+    val page = LioWire.decodeTimeline(reply.body, version = version, session = client)
+    val completed = page.messages.filter { it.status == "completed" }.map { it.messageId to it.text }
+    return TripTimeline(client, version, page.conversationId, completed)
 }
