@@ -8,9 +8,11 @@ import cn.go2china.android.hk.lio.*
 import cn.go2china.android.hk.me.MeApi
 import cn.go2china.android.hk.me.profile
 import cn.go2china.android.hk.trips.Journey as ReadJourney
+import cn.go2china.android.hk.trips.RecapPlaces
 import cn.go2china.android.hk.trips.Roadbook
 import cn.go2china.android.hk.trips.Trips
 import cn.go2china.android.hk.trips.history
+import cn.go2china.android.hk.trips.visitPage
 import cn.go2china.android.journey.Outcome
 import org.junit.Assert.*
 import org.junit.Rule
@@ -140,12 +142,22 @@ class ProbeHistoryTest {
     @Test fun onlyTheConfirmedSampleAddsOnePersistentVisitAndLeavesCompletedEmpty() {
         val key = KeyGenerator.getInstance("AES").generateKey()
         val directory = File(folder.root, "travel-books")
+        val catalogue = RecapPlaces(File("src/main/assets/tf105h/LioPlaces.v1.json").readBytes())
         fun visits(client: ProbeClient): List<String> {
             val api = Trips(client)
             val journey = ReadJourney(api)
             assertEquals(Outcome.Loaded, journey.refresh())
-            return Roadbook(api, directory) { key }.recap(journey.guide!!, ZoneId.systemDefault())
-                .map { it.stop.zh + " " + it.date }
+            val book = Roadbook(api, directory) { key }
+            val guide = journey.guide!!
+            val zone = ZoneId.systemDefault()
+            val records = book.recap(guide, zone)
+            val recap = book.visitPage(journey, guide, zone, catalogue).recap
+            assertEquals(3L, recap.dayCount)
+            assertEquals(7, recap.planned)
+            assertEquals(records.size, recap.stamps.size)
+            assertEquals(records.map { it.stop.zh }, recap.publicPlaces.map { it.zh })
+            assertEquals(records.map { it.stop.en }, recap.publicPlaces.map { it.en })
+            return records.map { it.stop.zh + " " + it.date }
         }
         val k = ProbeClient(ProbeMode.Recap, "tf105-offline-Recap")
         assertTrue(visits(k).isEmpty())

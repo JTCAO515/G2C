@@ -3,6 +3,7 @@ package cn.go2china.android
 import cn.go2china.android.hk.core.HkClient
 import cn.go2china.android.hk.core.HkRequest
 import cn.go2china.android.hk.tools.*
+import cn.go2china.android.hk.tools.Page
 import cn.go2china.android.hk.trips.todayShortcuts
 import cn.go2china.android.shell.*
 import org.junit.Assert.*
