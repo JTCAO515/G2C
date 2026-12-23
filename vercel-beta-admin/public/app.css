@@ -16,6 +16,14 @@ header { color: #fff; background: var(--ink); }
 .bar, main { width: min(100% - 40px, 1280px); margin-inline: auto; }
 .bar { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .bar a { color: #dbe7ec; font-size: 14px; }
+.retirement-banner { background: #fdf3dc; border-bottom: 1px solid #e1c589; color: #5f3a0e; }
+.retirement-banner-inner {
+  width: min(100% - 40px, 1280px); margin-inline: auto; padding-block: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.retirement-banner p { margin: 0; font-size: 14px; flex: 1; min-width: 240px; }
+.retirement-banner code { font-family: ui-monospace, monospace; font-size: 13px; }
+.retirement-banner .action { white-space: nowrap; }
 main { padding-block: 38px; }
 .panel { padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
 h1, h2, p { margin: 0 0 12px; }

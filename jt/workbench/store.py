@@ -11,9 +11,14 @@ from .security import PasswordHash
 
 
 class Role(StrEnum):
+    ADMIN = "admin"
+    OPS = "ops"
+    CONTENT = "content"
+    SUPPORT = "support"
+    AUDITOR = "auditor"
+    # Legacy roles retained for backward compatibility with existing accounts and rehearsal tests.
     OPERATOR = "operator"
     REVIEWER = "reviewer"
-    ADMIN = "admin"
 
 
 class AuditAction(StrEnum):
@@ -42,6 +47,15 @@ class AuditAction(StrEnum):
     SIGNIN_SESSIONS_REVOKED = "signin_sessions_revoked"
     SIGNIN_ACCOUNT_SUSPENDED = "signin_account_suspended"
     SIGNIN_ACCOUNT_RESUMED = "signin_account_resumed"
+    # Lio's Picks branch verification CMS (OW1 #3565, migration 007).
+    PICKS_PROPOSE = "picks_propose"
+    PICKS_PUBLISH = "picks_publish"
+    PICKS_REVOKE = "picks_revoke"
+    PICKS_REJECT = "picks_reject"
+    PICKS_CANCEL = "picks_cancel"
+    PICKS_TICKET_CREATE = "picks_ticket_create"
+    PICKS_TICKET_DISMISS = "picks_ticket_dismiss"
+    PICKS_EXPORT = "picks_export"
 
 
 class AuditResult(StrEnum):
@@ -93,6 +107,8 @@ class AuditEvent:
     operations_detail: OperationsAuditDetail | None = None
     signin_account: str | None = None
     signin_reason: str | None = None
+    picks_ref: str | None = None
+    picks_reason: str | None = None
 
 
 @dataclass(frozen=True)

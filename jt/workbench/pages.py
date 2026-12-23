@@ -1,7 +1,10 @@
-"""Escaped, server-rendered pages with a self-contained stylesheet."""
+"""Escaped, server-rendered pages with a unified sidebar/topbar shell and self-contained stylesheet."""
 
 import base64
 import hashlib
+from collections.abc import Callable
+from contextvars import ContextVar, Token
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from html import escape
 from pathlib import Path
@@ -9,6 +12,18 @@ from pathlib import Path
 from fastapi.responses import HTMLResponse
 
 from .auth import AccountStatus
+from .rbac import (
+    ADMIN_ONLY,
+    AUDIT_READ_ROLES,
+    BETA_READ_ROLES,
+    FACTS_READ_ROLES,
+    OPS_DEMO_ROLES,
+    PICKS_READ_ROLES,
+    QUEUE_READ_ROLES,
+    ROLE_DESCRIPTIONS,
+    ROLE_LABELS,
+    SWITCH_CATALOGUE_ROLES,
+)
 from .store import AuditAction, AuditEvent, AuditResult, Role, Session
 
 
@@ -16,12 +31,12 @@ STYLE = Path(__file__).with_name("workbench.css").read_text(encoding="utf-8")
 STYLE += "\n" + Path(__file__).with_name("content_console.css").read_text(encoding="utf-8")
 STYLE += "\n" + Path(__file__).with_name("app_review.css").read_text(encoding="utf-8")
 STYLE += "\n" + Path(__file__).with_name("picks_console.css").read_text(encoding="utf-8")
+STYLE += "\n" + Path(__file__).with_name("facts_console.css").read_text(encoding="utf-8")
 STYLE_HASH = base64.b64encode(hashlib.sha256(STYLE.encode()).digest()).decode()
 CSP = (
     f"default-src 'none'; style-src 'sha256-{STYLE_HASH}'; "
     "form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
 )
-ROLE_LABELS = {Role.OPERATOR: "值班处理员", Role.REVIEWER: "复核员", Role.ADMIN: "管理员"}
 ACTION_LABELS = {
     AuditAction.LOGIN: "登录",
     AuditAction.LOGIN_FAILED: "登录失败",
@@ -45,6 +60,14 @@ ACTION_LABELS = {
     AuditAction.SIGNIN_SESSIONS_REVOKED: "让正式账号会话失效",
     AuditAction.SIGNIN_ACCOUNT_SUSPENDED: "停用正式账号",
     AuditAction.SIGNIN_ACCOUNT_RESUMED: "恢复正式账号",
+    AuditAction.PICKS_PROPOSE: "门店核实 · 提交变更",
+    AuditAction.PICKS_PUBLISH: "门店核实 · 复核发布",
+    AuditAction.PICKS_REVOKE: "门店核实 · 复核撤章",
+    AuditAction.PICKS_REJECT: "门店核实 · 复核驳回",
+    AuditAction.PICKS_CANCEL: "门店核实 · 取消申请",
+    AuditAction.PICKS_TICKET_CREATE: "门店核实 · 新建纠错工单",
+    AuditAction.PICKS_TICKET_DISMISS: "门店核实 · 驳回纠错工单",
+    AuditAction.PICKS_EXPORT: "门店核实 · 导出未签名载荷",
 }
 RESULT_LABELS = {AuditResult.SUCCESS: "成功", AuditResult.DENIED: "拒绝"}
 CASE_ACTION_LABELS = {"claim": "认领", "advance": "推进", "confirm": "确认草稿", "reject": "驳回草稿"}
@@ -55,42 +78,147 @@ CASE_DENIAL_LABELS = {
     "draft_pending": "请先处理当前草稿。",
     "customer_consent_required": "当前步骤仍需独立的客户同意。",
 }
-
-
 DEMO_BADGE = '<span class="demo-badge">演示数据</span>'
+
+
+@dataclass(frozen=True)
+class NavContext:
+    path: str = "/"
+    demo_routes: bool = True
+    picks_desk: bool = False
+    facts_desk: bool = True
+    hk_release: bool = False
+    content_actors: tuple[str, str] | None = None
+    review_visible: Callable[[Session], bool] | None = None
+
+
+_NAV_CONTEXT: ContextVar[NavContext | None] = ContextVar("workbench_nav", default=None)
+
+
+def set_nav_context(context: NavContext) -> Token:
+    return _NAV_CONTEXT.set(context)
+
+
+def reset_nav_context(token: Token) -> None:
+    _NAV_CONTEXT.reset(token)
+
 
 def csrf_field(token: str) -> str:
     return f'<input type="hidden" name="csrf" value="{escape(token, quote=True)}">'
+
+
+def _nav_active(current_path: str, target: str) -> str:
+    if target == "/":
+        return ' aria-current="page"' if current_path == "/" else ""
+    if current_path == target or current_path.startswith(target + "/"):
+        return ' aria-current="page"'
+    return ""
+
+
+def _nav_groups(session: Session, ctx: NavContext) -> list[tuple[str, list[tuple[str, str, str]]]]:
+    role = session.role
+    groups: list[tuple[str, list[tuple[str, str, str]]]] = [
+        ("概览", [("/", "工作台首页", "查看当前角色权限与快捷入口")]),
+    ]
+    user_items: list[tuple[str, str, str]] = []
+    if role in BETA_READ_ROLES:
+        user_items.append(("/admin/beta-users", "外测与账号池", "查看账号池状态；授权角色可查 ID、录入名单与管理账号"))
+    if user_items:
+        groups.append(("用户与准入", user_items))
+
+    cms_items: list[tuple[str, str, str]] = []
+    if ctx.picks_desk and role in PICKS_READ_ROLES:
+        cms_items.append(("/admin/picks", "门店核实", "Lio's Picks 分店推荐、事实核实与双人复核撤章"))
+    if ctx.facts_desk and role in FACTS_READ_ROLES:
+        cms_items.append(("/admin/facts", "官方事实保鲜", "只读监控 cj_fact 规则集与复核到期状态"))
+    if cms_items:
+        groups.append(("内容与事实", cms_items))
+
+    release_items: list[tuple[str, str, str]] = []
+    if role in SWITCH_CATALOGUE_ROLES:
+        release_items.append(("/admin/server-switches", "服务器功能开关", "查找配置目录、依赖关系与回退方式"))
+    if ctx.hk_release and role in ADMIN_ONLY:
+        release_items.append(("/admin/hk-release", "香港 Beta 回执", "内部 103 · 展示开关与北京内容申请回执"))
+    if ctx.content_actors is not None and session.username in ctx.content_actors and role in ADMIN_ONLY:
+        release_items.append(("/admin/content", "内容发布演练", "本地演练地铁、酒店与推荐排序版本差异"))
+    if ctx.review_visible is not None and ctx.review_visible(session) and role in ADMIN_ONLY:
+        release_items.append(("/admin/app-review", "上架准备演练", "本地演练首发范围、材料、验收证据与放行回执"))
+    if release_items:
+        groups.append(("开关与发布", release_items))
+
+    if ctx.demo_routes:
+        demo_items: list[tuple[str, str, str]] = []
+        if role in QUEUE_READ_ROLES:
+            demo_items.append(("/queue", "待办队列", "仅本地演练 · 合成信号队列"))
+        if role in OPS_DEMO_ROLES:
+            demo_items.append(("/cases", "案件", "仅本地演练 · 合成案件流转"))
+            demo_items.append(("/operations", "运营台", "仅本地演练 · 合成工单与线索"))
+        if demo_items:
+            groups.append(("本地演练", demo_items))
+
+    admin_items: list[tuple[str, str, str]] = []
+    if role in ADMIN_ONLY:
+        admin_items.append(("/admin/accounts", "员工账号", "创建员工、分配细粒度角色、重设密码与启停"))
+    if role in AUDIT_READ_ROLES:
+        admin_items.append(("/admin/audit", "审计日志", "只追加不可篡改的双边审计记录"))
+    if admin_items:
+        groups.append(("团队与审计", admin_items))
+    return groups
 
 
 def page(
     title: str, content: str, *, session: Session | None = None, login: bool = False, status: int = 200,
     script: str = "", picks_desk: bool = False,
 ) -> HTMLResponse:
-    nav = ''
-    if session is not None:
-        sections = '<a href="/queue">待办队列</a>'
-        if session.role == Role.OPERATOR:
-            sections += '<a href="/cases">案件</a><a href="/operations">运营台</a>'
-        if session.role == Role.ADMIN:
-            picks_nav = '<a href="/admin/picks">门店核实</a>' if picks_desk else ''
-            sections = ('<a href="/admin/accounts">员工账号</a><a href="/admin/beta-users">外测用户</a>'
-                        '<a href="/admin/server-switches">服务器功能开关</a>'
-                        f'{picks_nav}'
-                        '<a href="/admin/audit">审计日志</a>')
-        nav = (
-            f'<nav aria-label="工作台导航"><a href="/">首页</a>{sections}</nav>'
-            f'<form method="post" action="/logout">{csrf_field(session.csrf)}'
-            '<button type="submit" class="secondary">退出登录</button></form>'
+    base_ctx = _NAV_CONTEXT.get()
+    ctx = (
+        NavContext(picks_desk=picks_desk)
+        if base_ctx is None
+        else NavContext(
+            path=base_ctx.path,
+            demo_routes=base_ctx.demo_routes,
+            picks_desk=base_ctx.picks_desk or picks_desk,
+            facts_desk=base_ctx.facts_desk,
+            hk_release=base_ctx.hk_release,
+            content_actors=base_ctx.content_actors,
+            review_visible=base_ctx.review_visible,
         )
-    main_class = ' class="login-layout"' if login else ''
+    )
+    topbar_right = ""
+    sidebar = ""
+    if session is not None:
+        role_label = ROLE_LABELS.get(session.role, session.role.value)
+        topbar_right = (
+            f'<div class="wb-topbar-meta">'
+            f'<span class="wb-user-chip"><code>{escape(session.username)}</code> · {escape(role_label)}</span>'
+            f'<form method="post" action="/logout">{csrf_field(session.csrf)}'
+            f'<button type="submit" class="secondary">退出登录</button></form>'
+            f'</div>'
+        )
+        groups_html = []
+        for group_title, items in _nav_groups(session, ctx):
+            links = "".join(
+                f'<a class="wb-nav-link" href="{escape(url, quote=True)}"{_nav_active(ctx.path, url)}>'
+                f'{escape(label)}</a>'
+                for url, label, _note in items
+            )
+            groups_html.append(f'<div class="wb-nav-group"><h2>{escape(group_title)}</h2>{links}</div>')
+        sidebar = f'<aside class="wb-sidebar" aria-label="工作台导航"><nav>{"".join(groups_html)}</nav></aside>'
+
+    if login:
+        body_main = f'<main class="login-layout">{content}</main>'
+    elif session is not None:
+        body_main = f'<div class="wb-shell">{sidebar}<main class="wb-main">{content}</main></div>'
+    else:
+        body_main = f'<main>{content}</main>'
+
     script_tag = f"<script>{script}</script>" if script else ""
     return HTMLResponse(
         '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<title>{escape(title)} · JT 工作台</title><style>{STYLE}</style></head>'
         '<body><header><div class="bar"><strong class="wordmark">JT 工作台</strong>'
-        f'{nav}</div></header><main{main_class}>{content}</main>{script_tag}</body></html>',
+        f'{topbar_right}</div></header>{body_main}{script_tag}</body></html>',
         status_code=status,
     )
 
@@ -113,29 +241,48 @@ def login_page(csrf: str, *, failed: bool = False) -> HTMLResponse:
 
 
 def home_page(
-    session: Session, *, content_desk=False, review_desk=False, hk_release=False, picks_desk: bool = False,
+    session: Session, *, content_desk: bool = False, review_desk: bool = False,
+    hk_release: bool = False, picks_desk: bool = False, facts_desk: bool = True,
+    demo_routes: bool = True,
 ) -> HTMLResponse:
-    links = ""
-    if session.role == Role.ADMIN:
-        items = [("/admin/server-switches", "服务器功能开关", "查找配置、依赖与生效证据")]
-        if picks_desk:
-            items.append(("/admin/picks", "门店核实", "分店推荐、客观事实核实与纠错撤章"))
-        if hk_release:
-            items.append(("/admin/hk-release", "香港 Beta 申请与回执", "内部 103 · 展示开关与北京内容"))
-        if content_desk:
-            items.append(("/admin/content", "内容发布", "预览地铁、酒店与推荐排序的版本差异"))
-        if review_desk:
-            items.append(("/admin/app-review", "上架准备", "首发范围、材料、验收证据与放行回执"))
-        links = '<div class="cr-columns cr-home">' + ''.join(
-            f'<a class="panel" href="{url}"><strong>{title} →</strong><span>{note}</span></a>'
-            for url, title, note in items) + '</div>'
+    ctx = _NAV_CONTEXT.get() or NavContext(
+        path="/",
+        demo_routes=demo_routes,
+        picks_desk=picks_desk,
+        facts_desk=facts_desk,
+        hk_release=hk_release,
+        content_actors=(session.username, "") if content_desk else None,
+        review_visible=(lambda _s: review_desk) if review_desk else None,
+    )
+    sections_html = []
+    for group_title, items in _nav_groups(session, ctx):
+        if group_title == "概览":
+            continue
+        cards = "".join(
+            f'<a class="panel wb-home-card" href="{escape(url, quote=True)}">'
+            f'<strong>{escape(label)} →</strong><span>{escape(note)}</span></a>'
+            for url, label, note in items
+        )
+        sections_html.append(
+            f'<section class="wb-home-section"><h2>{escape(group_title)}</h2>'
+            f'<div class="wb-home-grid">{cards}</div></section>'
+        )
+    mode_note = (
+        '<p class="notice" role="status">生产模式已默认隐藏未接真业务的合成演练页面（待办队列 / 案件 / 运营台）。</p>'
+        if not ctx.demo_routes
+        else '<p class="muted">当前处于本地演练模式，合成演练路由仅限本机验证使用。</p>'
+    )
+    role_label = ROLE_LABELS.get(session.role, session.role.value)
+    role_desc = ROLE_DESCRIPTIONS.get(session.role, "")
     return page("首页", f'''
-        <section class="panel">
+        <section class="panel wb-home-hero">
+          <div class="pk-kicker">Go2China Workbench 2.0</div>
           <h1>工作台首页</h1>
-          <p>当前角色 <strong>{ROLE_LABELS[session.role]}</strong></p>
+          <p>当前角色 <strong>{escape(role_label)}</strong> — {escape(role_desc)}</p>
+          {mode_note}
         </section>
-        {links}
-    ''', session=session, picks_desk=picks_desk)
+        {''.join(sections_html)}
+    ''', session=session, picks_desk=picks_desk or ctx.picks_desk)
 
 
 def select_options(labels, selected: str = "") -> str:
@@ -171,7 +318,7 @@ def account_controls(session: Session, account: AccountStatus) -> str:
                        f'<button name="action" value="change_role">保存角色</button>{unlock}'
                        '<button class="danger" name="action" value="disable">停用账号</button></div>')
         else:
-            buttons = ('<input type="hidden" name="role" value="reviewer"><div class="buttons">'
+            buttons = ('<input type="hidden" name="role" value="auditor"><div class="buttons">'
                        '<button name="action" value="enable">启用账号</button>'
                        '<button class="danger" name="action" value="delete">删除账号（清除密码，不可恢复）</button></div>')
         manage = f'''
@@ -202,15 +349,23 @@ def accounts_page(
         notice = '<p class="notice" role="status">账号状态已更新。</p>'
     elif rejected:
         notice = '<p class="error" role="alert">无法更新账号，请核对账号、角色、当前状态，密码至少 12 位且两次输入一致。</p>'
-    rows = [f'<tr><td><code>{escape(account.username)}</code></td><td>{ROLE_LABELS[account.role]}</td>'
+    rows = [f'<tr><td><code>{escape(account.username)}</code></td><td>{escape(ROLE_LABELS[account.role])}</td>'
             f'<td>{account_status(account)}</td><td>{account_controls(session, account)}</td></tr>'
             for account in accounts]
+    role_guide = ''.join(
+        f'<li><strong>{escape(ROLE_LABELS[role])}</strong>（<code>{escape(role.value)}</code>）：{escape(ROLE_DESCRIPTIONS[role])}</li>'
+        for role in (Role.ADMIN, Role.OPS, Role.CONTENT, Role.SUPPORT, Role.AUDITOR)
+    )
     return page("员工账号", f'''
         <div class="page-heading">
           <h1>员工账号</h1>
           <button popovertarget="new-staff">添加账号</button>
         </div>
         {notice}
+        <section class="panel wb-role-guide" aria-label="角色权限说明">
+          <h2>细粒度 RBAC 角色说明</h2>
+          <ul>{role_guide}</ul>
+        </section>
         <section class="panel dialog" id="new-staff" popover aria-label="添加工作人员账号">
           <h2>添加工作人员账号</h2>
           <form method="post" action="/admin/accounts/create" autocomplete="off">
@@ -257,6 +412,10 @@ def audit_page(session: Session, events: tuple[AuditEvent, ...], filters: dict[s
             target = f'正式账号 <code>{escape(event.signin_account)}</code>'
         if event.signin_reason is not None:
             action = f'{action}<br>原因：{escape(event.signin_reason)}'
+        if event.picks_ref is not None:
+            target = f'门店核实 <code>{escape(event.picks_ref)}</code>'
+        if event.picks_reason is not None:
+            action = f'{action}<br>原因：{escape(event.picks_reason)}'
         rows.append(f'<tr><td><time>{timestamp}</time></td><td>{action}</td><td>{actor}</td>'
                     f'<td>{target}</td><td>{case_id}</td><td>{RESULT_LABELS[event.result]}</td></tr>')
     return page("审计日志", f'''
@@ -271,7 +430,7 @@ def audit_page(session: Session, events: tuple[AuditEvent, ...], filters: dict[s
         </form>
         <section class="panel table-panel" aria-label="审计日志记录">
           <table>
-            <thead><tr><th scope="col">时间（UTC）</th><th scope="col">操作</th><th scope="col">工作人员</th><th scope="col">目标账号</th><th scope="col">案件编号</th><th scope="col">结果</th></tr></thead>
+            <thead><tr><th scope="col">时间（UTC）</th><th scope="col">操作</th><th scope="col">工作人员</th><th scope="col">目标对象</th><th scope="col">案件编号</th><th scope="col">结果</th></tr></thead>
             <tbody>{''.join(rows) or '<tr><td colspan="6">没有符合条件的记录。</td></tr>'}</tbody>
           </table>
         </section>

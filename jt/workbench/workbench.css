@@ -255,3 +255,54 @@ code, time { font-family: ui-monospace, monospace; }
 .hk-targets form { margin-top: auto; }
 .hk-targets code { font-size: 13px; color: var(--muted); }
 .hk-targets button { width: 100%; }
+
+/* Unified Workbench 2.0 sidebar/topbar information architecture */
+.wb-topbar-meta { margin-left: auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.wb-user-chip { font-size: 13px; color: #dbe7ec; white-space: nowrap; }
+.wb-user-chip code { color: #fff; }
+.wb-topbar-meta form { margin-left: 0; }
+.wb-shell {
+  max-width: 1520px; margin: 0 auto; display: grid;
+  grid-template-columns: 224px minmax(0, 1fr); min-height: calc(100vh - 64px);
+}
+.wb-sidebar {
+  background: #f7f9fa; border-right: 1px solid var(--line); padding: 20px 14px;
+}
+.wb-sidebar nav { display: grid; gap: 18px; align-items: start; }
+.wb-nav-group { display: grid; gap: 4px; }
+.wb-nav-group h2 {
+  margin: 0 0 4px; padding-inline: 10px; font-size: 12px; font-weight: 700;
+  color: var(--muted); letter-spacing: .04em;
+}
+.wb-nav-link {
+  display: block; padding: 8px 10px; border-radius: 6px; font-size: 14px;
+  font-weight: 550; color: var(--ink); text-decoration: none;
+}
+.wb-nav-link:hover { background: #e8f0f2; }
+.wb-nav-link[aria-current="page"] {
+  background: #e0efe9; color: #145447; font-weight: 700;
+  box-shadow: inset 3px 0 var(--accent);
+}
+.wb-main { max-width: none; width: 100%; margin: 0; padding: 28px 34px 48px; min-width: 0; }
+.wb-home-hero { border-top: 4px solid var(--accent); margin-bottom: 22px; }
+.wb-home-hero .notice, .wb-home-hero .muted { margin-bottom: 0; }
+.wb-home-section { margin-bottom: 24px; }
+.wb-home-section h2 { margin: 0 0 10px; font-size: 16px; color: var(--ink); }
+.wb-home-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.wb-home-card {
+  display: grid; gap: 6px; text-decoration: none; color: inherit;
+  padding: 18px 20px; border-top: 3px solid var(--accent);
+}
+.wb-home-card:hover { background: #f7fbfa; }
+.wb-home-card strong { color: var(--ink); font-size: 16px; }
+.wb-home-card span { color: var(--muted); font-size: 13px; }
+.wb-role-guide { margin-bottom: 18px; padding: 18px 22px; }
+.wb-role-guide h2 { margin: 0 0 8px; font-size: 16px; color: var(--ink); }
+.wb-role-guide ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+@media (max-width: 880px) {
+  .wb-shell { grid-template-columns: minmax(0, 1fr); min-height: auto; }
+  .wb-sidebar { border-right: 0; border-bottom: 1px solid var(--line); padding: 12px 16px; }
+  .wb-sidebar nav { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 14px; }
+  .wb-main { padding: 20px 16px 36px; }
+  .wb-topbar-meta { margin-left: 0; width: 100%; justify-content: space-between; }
+}
