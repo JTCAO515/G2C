@@ -66,7 +66,13 @@ internal class HkSession(
         return false
     }
 
+    // A wake sequence belongs to exactly one verified login and survives Activity recreation
+    // with the existing session holder. Nothing is written to disk or used as proof of sign-in.
+    @Synchronized fun wakeFor(owner: HkClient): WakeSequence? =
+        current?.takeIf { it === owner && it.isCurrent() }?.wake
+
     private inner class Bound(override val scope: String) : HkClient {
+        val wake = WakeSequence(::isCurrent)
         override fun isCurrent() = valid(this)
 
         override fun execute(request: HkRequest): HkResponse {

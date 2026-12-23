@@ -392,4 +392,39 @@ class HkSessionTest {
         assertFalse(session.expired)
         assertNull(session.client)
     }
+    @Test fun wakeIsBoundToTheVerifiedClientAndCannotOutliveIt() {
+        val first = signIn()
+        val sequence = checkNotNull(session.wakeFor(first))
+        val count = requests.size
+        sequence.advance(sequence.turn)
+        sequence.dot(sequence.turn, Eye.LEFT)
+        assertSame(sequence, session.wakeFor(first))
+        val pending = sequence.turn
+        now = now.plusSeconds(3600)
+        sequence.dot(pending, Eye.RIGHT)
+        assertSame(pending, sequence.turn)
+        assertNull(session.wakeFor(first))
+        assertNull(session.client)
+        assertEquals(count, requests.size)
+        val replacement = signIn()
+        assertEquals(first.scope, replacement.scope)
+        assertNull(session.wakeFor(first))
+        assertEquals(WakeStep.ARRIVING, session.wakeFor(replacement)?.turn?.step)
+        sequence.skip(pending)
+        assertSame(pending, sequence.turn)
+    }
+
+    @Test fun renewalPreservesWakeAndOldCallbacksCannotCompleteForAnotherAccount() {
+        val first = signIn()
+        val sequence = checkNotNull(session.wakeFor(first))
+        sequence.advance(sequence.turn, reduced = true)
+        reply = { grant(ttl = 604800) }
+        assertEquals(AuthResult.RENEWED, session.renew(first))
+        assertSame(sequence, session.wakeFor(first))
+        session.signOut()
+        val next = signIn(other)
+        sequence.advance(sequence.turn)
+        assertEquals(WakeStep.GREET, sequence.turn.step)
+        assertEquals(WakeStep.ARRIVING, session.wakeFor(next)?.turn?.step)
+    }
 }
