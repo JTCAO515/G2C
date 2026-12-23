@@ -8,12 +8,21 @@ import Testing
 /// 2. Me screens reuse `.lioPageCanvas()` instead of the retired `LioMeCanvas`.
 /// 3. Toolkit removes the top `.bar` `safeAreaInset` white strip behind the status bar.
 struct LioCanvasFloatingHeaderTests {
-    private static var sourcesURL: URL {
+    private static var iosURL: URL {
         URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()
             .deletingLastPathComponent()
             .deletingLastPathComponent()
-            .appendingPathComponent("Sources/CJLioUser")
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+    }
+
+    private static var sourcesURL: URL {
+        iosURL.appendingPathComponent("Modules/CJShell/Sources/CJLioUser")
+    }
+
+    private func normalizedWhitespace(_ text: String) -> String {
+        text.replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
     }
 
     private func loadSource(_ relativePath: String) throws -> String {
@@ -35,7 +44,7 @@ struct LioCanvasFloatingHeaderTests {
             from: "let tabs = LioTabContainer(language: language, router: router, prefillTripDraft: prefillTripDraft) {",
             until: "} trips: {"
         )
-        #expect(stack.contains("chat\n                    .lioPageCanvas()"))
+        #expect(normalizedWhitespace(stack).contains("chat .lioPageCanvas()"))
 
         let chat = try slice(
             home,
@@ -89,5 +98,12 @@ struct LioCanvasFloatingHeaderTests {
         #expect(body.contains(".lioPageCanvas()"))
         #expect(!body.contains(".safeAreaInset(edge: .top"))
         #expect(!body.contains("ignoresSafeAreaEdges: .top"))
+    }
+
+    @Test func acceptanceTestsQueryLioNameInsteadOfRetiredStaticText() throws {
+        let uiTestsURL = Self.iosURL.appendingPathComponent("App/Acceptance/LioHomeUITests.swift")
+        let uiTests = try String(contentsOf: uiTestsURL, encoding: .utf8)
+        #expect(!uiTests.contains(#"app.staticTexts["Lio"]"#))
+        #expect(!uiTests.contains(#"app.staticTexts["lio.name"]"#))
     }
 }

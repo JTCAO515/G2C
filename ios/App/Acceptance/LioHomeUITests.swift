@@ -3411,7 +3411,9 @@ import CryptoKit
         defer { app.terminate() }
 
         XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 12))
-        XCTAssertTrue(app.staticTexts["Lio"].exists)
+        let name = app.descendants(matching: .any).matching(identifier: "lio.name").firstMatch
+        XCTAssertTrue(name.exists)
+        XCTAssertEqual(name.label, "Lio")
         let greeting = app.staticTexts["lio.opening"]
         XCTAssertTrue(greeting.exists)
         XCTAssertEqual(greeting.label, language == "en" ? "Hi, I'm Lio. Tell me the city, how many days you have and what you enjoy, and I'll plan where to go and how to get around each day. Where are you headed?"
