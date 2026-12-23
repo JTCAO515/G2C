@@ -77,7 +77,7 @@ enum LioCatalogCard: Hashable, Sendable {
         let status: SpecCheckStatus
     }
 
-    private enum ShopAssistField: String, CaseIterable {
+    enum ShopAssistField: String, CaseIterable, Sendable {
         case item_label
         case price_verdict_scope
         case spec_checks

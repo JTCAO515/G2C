@@ -185,6 +185,14 @@ enum LioAnswerBlock: Hashable, Sendable, Codable {
         let targetID: String?
     }
 
+    private enum ShopCardField: String, CaseIterable {
+        case type, mode, item_label, price_verdict_scope, spec_checks, barcode
+        case quoted_price_cny, sample_min_cny, sample_max_cny, sample_count, observed_at
+        case media_key, search_keywords_zh, inquiry_zh, size_unconfirmed, actions
+
+        static let allowedKeys = Set(allCases.map(\.rawValue))
+    }
+
     private static let legacyCardKinds: Set<LioCatalogCard.Kind> = [
         .source, .steps, .localHelp, .allergyOffer, .ask, .savePhraseHint,
     ]
@@ -353,16 +361,12 @@ enum LioAnswerBlock: Hashable, Sendable, Codable {
             ))
 
         case "shop_card":
-            guard Self.hasOnly(object, allowed: [
-                "type", "mode", "item_label", "price_verdict_scope", "spec_checks", "barcode",
-                "quoted_price_cny", "sample_min_cny", "sample_max_cny", "sample_count", "observed_at",
-                "media_key", "search_keywords_zh", "inquiry_zh", "size_unconfirmed", "actions",
-            ]),
+            guard Self.hasOnly(object, allowed: ShopCardField.allowedKeys),
                   let rawMode = object["mode"] as? String, let mode = ShopMode(rawValue: rawMode),
                   let rawLabel = object["item_label"] as? String,
                   let itemLabel = LioCatalogCard.singleLine(rawLabel, maxChars: 80),
                   !LioCatalogCard.hasForbiddenShopClaim(itemLabel),
-                  let rawScope = object["price_verdict_scope"] as? String,
+                  let rawScope = object[ShopCardField.price_verdict_scope.rawValue] as? String,
                   let scope = LioCatalogCard.PriceVerdictScope(rawValue: rawScope),
                   let rawChecks = object["spec_checks"] as? [Any], (1...5).contains(rawChecks.count),
                   let mediaKey = Self.decodeOptionalMediaKey(object),
@@ -579,7 +583,7 @@ enum LioAnswerBlock: Hashable, Sendable, Codable {
                 "type": "shop_card",
                 "mode": card.mode.rawValue,
                 "item_label": card.itemLabel,
-                "price_verdict_scope": card.priceVerdictScope.rawValue,
+                ShopCardField.price_verdict_scope.rawValue: card.priceVerdictScope.rawValue,
                 "spec_checks": card.specChecks.map { "\($0.key.rawValue):\($0.status.rawValue)" },
                 "size_unconfirmed": card.sizeUnconfirmed,
             ]
@@ -652,7 +656,7 @@ enum LioAnswerBlock: Hashable, Sendable, Codable {
             return ["kind": "save_phrase_hint", "zh": zh, "gloss": gloss, "phrase_kind": phraseKind.rawValue]
         case let .shopAssist(itemLabel, scope, specChecks, barcode, price, keywords, inquiry):
             var d: [String: Any] = ["kind": "shop_assist", "item_label": itemLabel,
-                                    "price_verdict_scope": scope.rawValue,
+                                    LioCatalogCard.ShopAssistField.price_verdict_scope.rawValue: scope.rawValue,
                                     "spec_checks": specChecks.map { "\($0.key.rawValue):\($0.status.rawValue)" }]
             if let barcode { d["barcode"] = barcode }
             if let price { d["quoted_price_cny"] = price }
