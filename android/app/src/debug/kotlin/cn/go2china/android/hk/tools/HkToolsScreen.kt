@@ -22,7 +22,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import cn.go2china.android.hk.core.HkClient
 import cn.go2china.android.hk.tools.picks.LioPicksSection
+import cn.go2china.android.hk.trips.ReminderDeepLink
+import cn.go2china.android.hk.trips.ReminderRouteRejection
+import cn.go2china.android.hk.trips.ReminderTargetType
 import cn.go2china.android.shell.*
+import java.time.Instant
 
 internal enum class Page(val zh: String, val en: String, val hint: String = "", val detail: String = "") {
     Arrival("落地当天要办的事", "Arrival day"),
@@ -65,6 +69,8 @@ internal class Route(
     val arrivalKey: String? = null,
     val stationName: String? = null,
     val rideChoices: List<RidePoint> = emptyList(),
+    val sightId: String? = null,
+    val visitDay: String? = null,
 ) {
     val scroll = ScrollState(0)
     var expandedStep by mutableStateOf<ArrivalStep?>(null)
@@ -114,9 +120,16 @@ internal class Toolkit(val client: HkClient, val language: String, val nav: AppN
 }
 
 @Composable
-internal fun HkToolsScreen(client: HkClient, language: String, arrival: ToolkitArrival? = null) {
+internal fun HkToolsScreen(
+    client: HkClient,
+    language: String,
+    arrival: ToolkitArrival? = null,
+    pendingReminderDeepLink: String? = null,
+    onConsumeReminderDeepLink: () -> Unit = {},
+) {
     val nav = LocalAppNavigation.current
     val kit = remember(client, language, nav) { Toolkit(client, language, nav) }
+    var deepLinkError by remember(client) { mutableStateOf<String?>(null) }
     LaunchedEffect(kit, nav.tool) {
         val target = nav.tool ?: return@LaunchedEffect
         // The shell routes a saved Roadbook to Trips. Never consume F's pending request.
@@ -126,13 +139,41 @@ internal fun HkToolsScreen(client: HkClient, language: String, arrival: ToolkitA
         kit.open(page)
         nav.consumeTool()
     }
+    LaunchedEffect(kit, pendingReminderDeepLink) {
+        val raw = pendingReminderDeepLink ?: return@LaunchedEffect
+        val link = ReminderDeepLink.decode(raw)
+        val rejection = when {
+            !client.isCurrent() || client.scope.isBlank() -> ReminderRouteRejection.SessionInactive
+            link == null -> ReminderRouteRejection.MalformedPayload
+            !link.matchesAccount(client.scope) -> ReminderRouteRejection.AccountMismatch
+            link.targetType != ReminderTargetType.SightBooking -> ReminderRouteRejection.UnsupportedKind
+            link.isExpired(Instant.now()) -> ReminderRouteRejection.Expired
+            link.isStaleDay(Instant.now()) -> ReminderRouteRejection.StaleDay
+            else -> null
+        }
+        if (rejection != null) {
+            deepLinkError = kit.t(rejection.zh, rejection.en)
+        } else if (link != null) {
+            deepLinkError = null
+            kit.path.clear()
+            kit.path.add(Route(Page.Sights, sightId = link.stopId, visitDay = link.scheduledDay.toString()))
+        }
+        onConsumeReminderDeepLink()
+    }
     val checklist = kit.activeChecklist(arrival)
     LaunchedEffect(kit, checklist?.key) {
         kit.path.removeAll { it.page == Page.Arrival && it.arrivalKey != checklist?.key }
     }
     val route = kit.path.lastOrNull()
     key(kit, route) {
-        if (route == null) kit.Home(checklist) else {
+        if (route == null) {
+            Column(Modifier.fillMaxSize()) {
+                deepLinkError?.let { msg ->
+                    Text(msg, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), color = MaterialTheme.colorScheme.error)
+                }
+                kit.Home(checklist)
+            }
+        } else {
             ImmersivePage()
             BackHandler(onBack = kit::back)
             ToolContent(kit, route, checklist)
@@ -170,6 +211,7 @@ internal fun ToolContent(kit: Toolkit, route: Route, checklist: Checklist? = nul
                     }
                     Page.Scan, Page.Translate, Page.Nearby, Page.Transport, Page.Ride,
                     Page.Roadbook, Page.Lookup -> Hub(route.page)
+                    Page.Sights -> Guide(route.page, route.sightId, route.visitDay)
                     else -> Guide(route.page)
                 }
             }

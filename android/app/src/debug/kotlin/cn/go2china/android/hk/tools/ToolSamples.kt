@@ -14,6 +14,7 @@ internal class ToolExample(val label: String, val fields: Map<Field, String>)
 internal interface ToolSamples {
     fun choices(tool: Tool, source: String?, zh: Boolean, essentials: Boolean): List<ToolExample>
     fun photo(tool: Tool, source: String?): Media
+    fun extraPhotos(tool: Tool, source: String?, zh: Boolean): List<Pair<String, () -> Media>> = emptyList()
     fun shopLabel(): Media
     fun shopReference(): Media
 }

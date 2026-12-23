@@ -1,12 +1,25 @@
 package cn.go2china.android.hk.trips
 
 import cn.go2china.android.hk.core.*
+import cn.go2china.android.hk.tools.ArrivalEventContract
+import cn.go2china.android.hk.tools.ArrivalEventParseResult
 import cn.go2china.android.journey.*
 import com.google.gson.JsonObject
 import java.time.OffsetDateTime
+import java.time.ZoneId
 
 internal class TravelContext(val owner: Trips, val key: String, val version: Long, val active: Boolean)
 internal enum class TravelOperation { create, advance, deactivate }
+
+/** Bind an incoming arrival event payload strictly to the live Trips owner and clock. */
+internal fun Trips.verifyArrivalEvent(
+    rawJson: String,
+    isProbe: Boolean,
+    zone: ZoneId = ZoneId.systemDefault(),
+): ArrivalEventParseResult {
+    active()
+    return ArrivalEventContract.parse(rawJson, client, isProbe, clock(), zone)
+}
 
 private fun contextId(key: String) = key.also { require(it.matches(Regex("[a-f0-9]{32}"))) }
 

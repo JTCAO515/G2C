@@ -124,4 +124,31 @@ class MenuDietMatchTest {
             }
         }
     }
+
+    @Test fun menuSpiceZeroToThreeAndUnknownDecodeAndLabelStrictly() {
+        client.response = """{"version":"MENU.1","truncated":false,"items":[
+          {"id":"l0","kind":"dish","name_zh":"清炒时蔬","name_en":"Stir-fried greens","summary_zh":"","summary_en":"","price_text":"¥18","contains":{},"spice":0},
+          {"id":"l1","kind":"dish","name_zh":"葱爆牛肉","name_en":"Scallion beef","summary_zh":"","summary_en":"","price_text":"¥46","contains":{"beef":"likely","soy":"possible"},"spice":1},
+          {"id":"l2","kind":"dish","name_zh":"麻婆豆腐","name_en":"Mapo tofu","summary_zh":"","summary_en":"","price_text":"¥28","contains":{"soy":"likely","pork":"possible"},"spice":2},
+          {"id":"l3","kind":"dish","name_zh":"水煮肉片","name_en":"Sichuan chili pork","summary_zh":"","summary_en":"","price_text":"¥52","contains":{"pork":"likely","soy":"possible","sesame":"possible"},"spice":3},
+          {"id":"l4","kind":"dish","name_zh":"番茄蛋汤","name_en":"Tomato egg soup","summary_zh":"","summary_en":"","price_text":"¥16","contains":{"egg":"likely"},"spice":null},
+          {"id":"l5","kind":"unclear","price_text":null}]}"""
+        val photo = byteArrayOf(-1,-40,-1,0,0,0,-1,-39)
+        val receipt = ToolCall.prepare(client,Form(Tool.Menu,"zh",emptyMap(),photo,100 to 100)).execute()
+        assertNull(receipt.error)
+        val dishes = receipt.report!!.cards.mapNotNull { it.dish }
+        assertEquals(listOf(0,1,2,3,null),dishes.map { it.spice })
+        assertEquals(listOf(UNVERIFIED,CHECK,CONFLICT,CONFLICT,CHECK),dishes.map { it.dietFlag(Food.NoSpicy) })
+        assertEquals("辣度：不辣（0/3）",dishes[0].spiceLabel(true))
+        assertEquals("Spice: none (0/3)",dishes[0].spiceLabel(false))
+        assertEquals("辣度：微辣（1/3）",dishes[1].spiceLabel(true))
+        assertEquals("辣度：中辣（2/3）",dishes[2].spiceLabel(true))
+        assertEquals("辣度：重辣（3/3）",dishes[3].spiceLabel(true))
+        assertEquals("辣度：未知",dishes[4].spiceLabel(true))
+        assertEquals("Spice: unknown",dishes[4].spiceLabel(false))
+        for (dish in dishes) {
+            val notice = dish.dietNotice(dish.dietFlag(Food.NoSpicy),listOf(Food.NoSpicy),true)
+            assertFalse(Regex("安全|不含辣|无辣保证").containsMatchIn(notice))
+        }
+    }
 }

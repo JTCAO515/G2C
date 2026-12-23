@@ -101,7 +101,9 @@ private suspend fun readMedia(resolver: ContentResolver, source: Source, photo: 
 
 @Composable
 internal fun Toolkit.MediaPicker(
-    photo: Boolean, enabled: Boolean, picked: Media?, example: (() -> Media)? = null, onChange: (Media?) -> Unit,
+    photo: Boolean, enabled: Boolean, picked: Media?, example: (() -> Media)? = null,
+    extraExamples: List<Pair<String, () -> Media>> = emptyList(),
+    onChange: (Media?) -> Unit,
 ) {
     val resolver = LocalContext.current.contentResolver
     val scope = rememberCoroutineScope()
@@ -109,6 +111,13 @@ internal fun Toolkit.MediaPicker(
     val decoder = remember { Mutex() }
     var pending by remember { mutableStateOf<Job?>(null) }
     var failure by remember { mutableStateOf(false) }
+    DisposableEffect(Unit) {
+        onDispose {
+            generation.replace()
+            pending?.cancel()
+            pending = null
+        }
+    }
     fun replace(source: Source?) {
         val ticket = generation.replace()
         pending?.cancel()
@@ -153,6 +162,11 @@ internal fun Toolkit.MediaPicker(
     if (nav.isProbe && example != null) {
         OutlinedButton({ replace(Source.Example(example)) }, enabled = enabled, modifier = Modifier.fillMaxWidth()) {
             Text(t("使用示例图片", "Use sample image"))
+        }
+        for ((label, loader) in extraExamples) {
+            OutlinedButton({ replace(Source.Example(loader)) }, enabled = enabled, modifier = Modifier.fillMaxWidth()) {
+                Text(label)
+            }
         }
         Note(t("示例回包仅适用于示例图。自选图片只在本机处理。", "Sample replies only match the sample image. Personal photos stay on device."))
     }

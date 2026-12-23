@@ -111,6 +111,9 @@ internal fun Toolkit.Hub(page: Page) {
                 0 -> {
                     Entry(t("地铁线路图", "Metro maps"), t("可离线查看", "Available offline")) { open(Page.Metro) }
                     ToolPage(Tool.Transport)
+                    Section(t("大巴与多城换乘", "Coach & multi-city transfers"))
+                    Note(t("状态：暂不可用（未接入实时长途大巴与多城联程接口，并非“无班次”）。如需跨多城出行，请按路段分别查询火车/航班，或前往汽车站官方渠道核对。",
+                        "Status: unavailable (live coach & multi-city routing is not connected; this does not mean no departures). Search rail/flights leg by leg or check official bus stations."))
                 }
                 1 -> Hub(Page.Lookup)
                 else -> Guide(Page.Hubs)
@@ -118,10 +121,38 @@ internal fun Toolkit.Hub(page: Page) {
             Page.Lookup -> when (mode) {
                 0 -> ToolPage(Tool.Flight)
                 1 -> {
-                    Note(t("列车时刻与余票请到铁路官方页面核对。", "Check train times and availability with China Railway."))
+                    var trainInput by remember { mutableStateOf("") }
+                    var checked by remember { mutableStateOf(false) }
+                    val validTrain = validateTrainNumber(trainInput)
+                    OutlinedTextField(
+                        trainInput,
+                        { trainInput = it; checked = false },
+                        Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        shape = RoundedCornerShape(16.dp),
+                        label = { Text(t("车次号（如 G6101）", "Train number (e.g. G6101)")) },
+                    )
+                    OutlinedButton(onClick = { checked = true }, enabled = trainInput.isNotBlank()) {
+                        Text(t("核对车次格式", "Check train number"))
+                    }
+                    when {
+                        !checked -> Note(t("状态：", "Status: ") + travelStatusLabel(null, zh))
+                        validTrain == null -> Text(
+                            t("车次格式无效。请输入如 G6101、D321 或 1461。", "Invalid train number format. Use e.g. G6101, D321 or 1461."),
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                        else -> Note(t(
+                            "格式有效（$validTrain）。状态：不可用 — 本端未接入直连车次时刻与余票接口（非无班次），请到 12306 官方核对。",
+                            "Valid format ($validTrain). Status: unavailable — live train schedules and seats are not connected here (not \"no matches\"). Check 12306.",
+                        ))
+                    }
                     LinkButton(Link("12306", "https://www.12306.cn/en/index.html"))
                 }
-                else -> ToolPage(Tool.Airports)
+                else -> {
+                    Note(t("按出发与到达机场三字码（如 PEK → SHA）筛选航班。", "Filter flights by 3-letter IATA airport codes (e.g. PEK → SHA)."))
+                    Entry(t("查找机场三字码", "Browse airport codes"), t("在机场车站名录中按「机场」筛选", "Filter Airports & Stations by Airport")) { open(Page.Hubs) }
+                    ToolPage(Tool.Airports)
+                }
             }
             else -> Unit
         }
@@ -138,30 +169,41 @@ internal fun Toolkit.FaceToFace() {
     val scope = rememberCoroutineScope()
     val focus = LocalFocusManager.current
     val history = remember { mutableStateListOf<Pair<String, Translation>>() }
+    val turnTicket = remember { Selection() }
     val other = if (zh) "en" else "zh"
     var side by remember { mutableStateOf(language) }
     var flipped by remember { mutableStateOf(true) }
-    var busy by remember { mutableStateOf(false) }
+    var activeJob by remember { mutableStateOf<Job?>(null) }
+    val busy = activeJob != null
     var failure by remember { mutableStateOf<Receipt?>(null) }
     var transcript by remember { mutableStateOf(false) }
     var draft by remember { mutableStateOf("") }
     var audio by remember { mutableStateOf(false) }
     var clip by remember { mutableStateOf<Media?>(null) }
     var consent by remember { mutableStateOf(false) }
+    fun cancelTurn() {
+        turnTicket.replace()
+        activeJob?.cancel()
+        activeJob = null
+    }
+    DisposableEffect(Unit) {
+        onDispose { cancelTurn() }
+    }
     DemoNotice()
     for (lang in listOf(other, language)) {
         val last = history.lastOrNull()
         val text = last?.let { if (it.first == lang) it.second.original else it.second.translated }
         val title = if (lang == "zh") "中文" else "English"
         Surface(onClick = {
-            if (!busy && side != lang) {
+            if (side != lang) {
+                cancelTurn()
                 side = lang
                 draft = ""
                 consent = false
                 clip = null
                 failure = null
             }
-        }, enabled = !busy, color = if (side == lang) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
+        }, enabled = true, color = if (side == lang) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
             shape = RoundedCornerShape(22.dp), modifier = Modifier.fillMaxWidth().rotate(if (lang == other && flipped) 180f else 0f)) {
             Column(Modifier.heightIn(min = 104.dp).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Note(title)
@@ -175,7 +217,8 @@ internal fun Toolkit.FaceToFace() {
     }
     val title = if (side == "zh") "中文" else "English"
     Tabs(listOf(t("打字", "Type"), t("语音", "Voice")), if (audio) 1 else 0) {
-        if (!busy && audio != (it == 1)) {
+        if (audio != (it == 1)) {
+            cancelTurn()
             audio = it == 1
             clip = null
             consent = false
@@ -187,13 +230,15 @@ internal fun Toolkit.FaceToFace() {
     }
     else {
         Examples(Tool.Translate, side, !busy) {
+            cancelTurn()
             draft = it.fields.getValue(Words)
             failure = null
             consent = false
             focus.clearFocus()
         }
-        OutlinedTextField(draft, { draft = it; consent = false; failure = null }, Modifier.fillMaxWidth(), enabled = !busy,
+        OutlinedTextField(draft, { cancelTurn(); draft = it; consent = false; failure = null }, Modifier.fillMaxWidth(), enabled = !busy,
             label = { Text(title) }, shape = RoundedCornerShape(16.dp))
+        if (draft.isBlank()) Note(t("请输入文字后再发送。", "Enter text before translating."))
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Checkbox(consent, { consent = it }, enabled = !busy)
@@ -201,31 +246,36 @@ internal fun Toolkit.FaceToFace() {
             else t("本次发到香港翻译服务及供应商，可能计次。", "Send this turn to HK and translation providers. May use quota."))
     }
     Button(onClick = {
-        if (client.isCurrent() && nav.canSendToLio && consent && !busy && (!audio || clip != null)) {
+        if (client.isCurrent() && nav.canSendToLio && consent && !busy && (!audio || clip != null) && (audio || draft.isNotBlank())) {
             focus.clearFocus()
-            busy = true
             consent = false
             failure = null
             val input = clip
-            scope.launch {
-                val result = perform(if (audio) Tool.Speech else Tool.Translate, mapOf(Source to side, Words to draft), input)
-                if (audio) clip = null
+            val currentSide = side
+            val currentDraft = draft
+            val isAudio = audio
+            val ticket = turnTicket.replace()
+            activeJob = scope.launch {
+                val result = perform(if (isAudio) Tool.Speech else Tool.Translate, mapOf(Source to currentSide, Words to currentDraft), input)
+                if (!turnTicket.accepts(ticket)) return@launch
+                if (isAudio) clip = null
                 if (client.isCurrent() && nav.canSendToLio) {
                     val line = result.report?.cards?.singleOrNull()?.translation
                     if (line == null) failure = result else {
                         if (history.size == 30) history.removeAt(0)
-                        history.add(side to line)
-                        side = if (side == "zh") "en" else "zh"
+                        history.add(currentSide to line)
+                        side = if (currentSide == "zh") "en" else "zh"
                         draft = ""
                         clip = null
                     }
                 }
-                busy = false
+                activeJob = null
             }
         }
     }, modifier = Modifier.fillMaxWidth(), enabled = !busy && consent && (if (audio) !nav.isProbe && clip != null else draft.isNotBlank())) {
         Text(if (busy) t("翻译中…", "Translating…") else if (audio) t("发送语音并翻译", "Send audio to translate") else t("翻译", "Translate") + " · $title")
     }
+    if (busy) TextButton(onClick = ::cancelTurn) { Text(t("取消本轮翻译", "Cancel turn")) }
     failure?.let { ReceiptView(it) }
     history.lastOrNull()?.let { last ->
         if (last.second.translated.length <= 280) TextButton(onClick = {

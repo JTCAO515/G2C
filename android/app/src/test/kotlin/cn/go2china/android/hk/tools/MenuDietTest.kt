@@ -137,4 +137,46 @@ class MenuDietTest {
         assertEquals(3,ordered.chinese.lines().size)
         assertTrue(client.requests.isEmpty())
     }
+
+    @Test fun walletImportIsOptInMarkedAndClearedByManualEditClearOrAccountSwitch() {
+        val owner = Client()
+        val session = MenuDiet(owner)
+        assertFalse(session.importedFromWallet)
+        assertTrue(session.choices.empty)
+
+        // Empty import refused and never sets imported state.
+        assertFalse(session.importFromWallet(owner,emptySet()))
+        assertFalse(session.importedFromWallet)
+
+        // Explicit import marks source, cancels previous review, preserves approved Chinese copy only.
+        val label = "private-wallet-name"
+        val wallet = Wallet.empty().save(PocketCard(UUID.randomUUID().toString(),CardKind.FOOD,label,label,"","",choices.foods,true))
+        val foods = MenuDietCards.confirmedFoods(wallet).single()
+        assertTrue(session.importFromWallet(owner,foods))
+        assertTrue(session.importedFromWallet)
+        assertEquals(foods,session.choices.foods)
+        val pendingReview = session.review(owner,order)!!
+        assertTrue(session.importFromWallet(owner,setOf(Food.Peanut)))
+        assertNull(session.confirm(owner,order,pendingReview))
+        val shown = session.confirm(owner,order,session.review(owner,order)!!)!!
+        assertTrue(shown.chinese.contains("花生"))
+        assertFalse(shown.chinese.contains(label))
+
+        // Manual edit clears wallet-import flag.
+        session.choose(owner,MenuChoices(setOf(Food.NoCoriander)))
+        assertFalse(session.importedFromWallet)
+
+        // Re-import then clear resets both flag and choices.
+        assertTrue(session.importFromWallet(owner,foods))
+        session.clear()
+        assertFalse(session.importedFromWallet)
+        assertTrue(session.choices.empty)
+
+        // Account switch rejects import and clears state.
+        assertTrue(session.importFromWallet(owner,foods))
+        val other = Client().apply { scope = "other-account" }
+        assertFalse(session.importFromWallet(other,foods))
+        assertFalse(session.importedFromWallet)
+        assertTrue(session.choices.empty)
+    }
 }

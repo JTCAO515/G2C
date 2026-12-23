@@ -40,6 +40,9 @@ internal class MenuDiet(private val owner: HkClient) {
     private val account = owner.scope
     var choices by mutableStateOf(MenuChoices())
         private set
+    // Explicit opt-in wallet import state. Off by default and never inherited across image/account changes.
+    var importedFromWallet by mutableStateOf(false)
+        private set
     private var pending: MenuReview? = null
 
     fun current(client: HkClient) =
@@ -47,11 +50,25 @@ internal class MenuDiet(private val owner: HkClient) {
 
     fun choose(client: HkClient,next: MenuChoices) {
         cancel()
+        importedFromWallet = false
         choices = if (current(client)) next else MenuChoices()
+    }
+
+    /** Only called after explicit user consent to open My Cards and confirm a single food card for this meal. */
+    fun importFromWallet(client: HkClient,foods: Set<Food>): Boolean {
+        cancel()
+        if (!current(client) || foods.isEmpty()) {
+            clear()
+            return false
+        }
+        choices = MenuChoices(foods.toSet())
+        importedFromWallet = true
+        return true
     }
 
     fun clear() {
         cancel()
+        importedFromWallet = false
         choices = MenuChoices()
     }
 

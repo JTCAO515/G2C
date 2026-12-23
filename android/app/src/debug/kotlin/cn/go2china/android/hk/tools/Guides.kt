@@ -9,11 +9,27 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
+import cn.go2china.android.hk.trips.InMemoryReminderScheduler
+import cn.go2china.android.hk.trips.Kind
+import cn.go2china.android.hk.trips.NotificationPermissionState
+import cn.go2china.android.hk.trips.ProbeReminderRegistry
+import cn.go2china.android.hk.trips.REMINDER_CHINA_ZONE
+import cn.go2china.android.hk.trips.ReminderDeepLink
+import cn.go2china.android.hk.trips.ReminderIds
+import cn.go2china.android.hk.trips.ReminderRouteResult
+import cn.go2china.android.hk.trips.ReminderTargetType
+import cn.go2china.android.hk.trips.ScheduleOutcome
+import cn.go2china.android.hk.trips.ScheduledReminder
+import cn.go2china.android.hk.trips.messageText
+import cn.go2china.android.hk.trips.rememberReminderScheduler
+import cn.go2china.android.hk.trips.resolveSightBookingDeepLink
+import cn.go2china.android.hk.trips.statusText
 import cn.go2china.android.shell.AppDestination
 import com.google.gson.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.IOException
+import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.LocalDateTime
@@ -45,15 +61,47 @@ internal fun <T : Any> Toolkit.Bundled(path: String, parse: (JsonElement) -> T, 
 }
 
 @Composable
-internal fun Toolkit.Guide(page: Page) {
+internal fun Toolkit.Guide(page: Page, initialSightId: String? = null, initialVisitDay: String? = null) {
     when (page) {
         Page.Payment -> Payment()
         Page.Cards, Page.TaxiCards -> Phrases(taxiOnly = page == Page.TaxiCards)
         Page.Hubs -> Directory(true)
-        Page.Sights -> Directory(false)
+        Page.Sights -> Directory(false, initialSightId, initialVisitDay)
         Page.Reminders -> {
+            val scheduler = rememberReminderScheduler(nav.isProbe)
+            LaunchedEffect(client.scope, nav.isProbe) {
+                if (nav.isProbe) ProbeReminderRegistry.syncAccount(client.scope)
+            }
+            var tick by remember(client) { mutableIntStateOf(0) }
+            val permission = remember(scheduler, tick) { scheduler.permissionState() }
+            val sightCount = remember(scheduler, client.scope, tick) {
+                scheduler.pending(client.scope).count { it.deepLink.targetType == ReminderTargetType.SightBooking }
+            }
+            Note(t("通知权限：", "Notification permission: ") + permission.statusText(zh, nav.isProbe))
+            Note(t("已调度本机景点放票提醒：$sightCount 条", "Scheduled sight release alerts: $sightCount"))
+            if (nav.isProbe && scheduler is InMemoryReminderScheduler) {
+                OutlinedButton(onClick = {
+                    scheduler.simulatedPermission =
+                        if (scheduler.simulatedPermission == NotificationPermissionState.Granted)
+                            NotificationPermissionState.Denied else NotificationPermissionState.Granted
+                    tick++
+                }) {
+                    Text(if (permission == NotificationPermissionState.Granted)
+                        t("模拟拒绝通知权限", "Simulate permission denied") else t("模拟允许通知权限", "Simulate permission granted"))
+                }
+            }
+            if (sightCount > 0) {
+                TextButton(onClick = {
+                    scheduler.pending(client.scope)
+                        .filter { it.deepLink.targetType == ReminderTargetType.SightBooking }
+                        .forEach { scheduler.cancel(it.id, client.scope) }
+                    tick++
+                }) {
+                    Text(t("清空本账号景点放票提醒", "Clear sight release alerts for this account"))
+                }
+            }
             Entry(t("行程提醒", "Trip reminders"), t("查看本人行程与提醒设置", "Review your trip and reminder settings")) { nav.reminders() }
-            Entry(t("景点预约", "Sight bookings")) { open(Page.Sights) }
+            Entry(t("景点预约", "Sight bookings"), t("查询规则并设置放票提醒", "Check rules and schedule release alerts")) { open(Page.Sights) }
         }
         Page.Help -> {
             Entry(t("紧急求助与使领馆", "Emergency numbers and embassies"),
@@ -132,19 +180,31 @@ private fun Toolkit.Phrases(taxiOnly: Boolean) {
 }
 
 @Composable
-private fun Toolkit.Directory(hubs: Boolean) {
+private fun Toolkit.Directory(hubs: Boolean, initialExpandedId: String? = null, initialVisitDay: String? = null) {
     var query by remember { mutableStateOf("") }
-    var expanded by remember { mutableStateOf<String?>(null) }
+    var hubFilter by remember { mutableIntStateOf(0) }
+    var expanded by remember(initialExpandedId) { mutableStateOf(initialExpandedId) }
     val key = if (hubs) "places" else "rules"
     val path = if (hubs) "hubs" else "sights"
+    if (hubs) {
+        Tabs(listOf(t("全部", "All"), t("机场", "Airports"), t("车站", "Rail stations")), hubFilter) {
+            hubFilter = it
+            expanded = null
+        }
+    }
     OutlinedTextField(query, { query = it; expanded = null }, Modifier.fillMaxWidth(), singleLine = true,
         shape = RoundedCornerShape(18.dp), label = { Text(t("搜索城市或名称", "Search city or name")) })
     Bundled(path, { data -> data.asJsonObject.rows(key, 64) }) { rows ->
         val entries = rows.filter { row ->
+            val typeOk = !hubs || when (hubFilter) {
+                1 -> row.optional("hub_type") == "airport"
+                2 -> row.optional("hub_type") == "rail"
+                else -> true
+            }
             val words = if (hubs) listOf(row.text("name_zh"), row.text("name_en"), row.optional("code").orEmpty(), row.text("city"))
             else listOf(row.block("name").text("zh"), row.block("name").text("en"), row.block("city").text("zh"),
                 row.block("city").text("en")) + row.field("aliases").asJsonArray.map { it.asString }
-            words.any { it.contains(query.trim(), ignoreCase = true) }
+            typeOk && words.any { it.contains(query.trim(), ignoreCase = true) }
         }
         if (entries.isEmpty()) Note(t("未在随包资料中找到。", "No match in the offline guide."))
         for (row in entries) {
@@ -160,7 +220,7 @@ private fun Toolkit.Directory(hubs: Boolean) {
                     }
                     Note(t("核对日期 ", "Checked ") + row.text("checked_on"))
                 } else {
-                    Sight(row)
+                    Sight(row, if (id == initialExpandedId) initialVisitDay else null)
                     TextButton(onClick = { expanded = null }) { Text(t("关闭预约指引", "Close booking guide")) }
                 }
             }
@@ -169,8 +229,8 @@ private fun Toolkit.Directory(hubs: Boolean) {
 }
 
 @Composable
-private fun Toolkit.Sight(row: JsonObject) {
-    Note(t("仅供核对规则，未预约或付款。", "Guide only. No reservation or payment has been made."))
+private fun Toolkit.Sight(row: JsonObject, initialVisitDay: String? = null) {
+    Note(t("仅供核对规则与设置放票提醒，未预约或付款。", "Guide & local release alert only. No reservation or payment has been made."))
     val checked = LocalDate.parse(row.text("checked_on"))
     if (freshRule(checked, today())) {
         Text(when (row.text("requirement")) {
@@ -184,7 +244,7 @@ private fun Toolkit.Sight(row: JsonObject) {
         row.optional("release_time")?.let { Text(t("放票时间 ", "Ticket release ") + it + t("（北京时间）", " (China time)")) }
         val window = row.field("window_days").takeUnless { it.isJsonNull }?.asLong
         if (window != null && row.text("requirement") != "not_required") {
-            key(row.text("id")) { ReleaseGuide(row, checked, window) }
+            key(row.text("id")) { ReleaseGuide(row, checked, window, initialVisitDay) }
         }
         for (key in listOf("limits", "notes")) row.block(key).field(language).asJsonArray.forEach { Note(it.asString) }
     } else {
@@ -196,10 +256,23 @@ private fun Toolkit.Sight(row: JsonObject) {
 }
 
 @Composable
-private fun Toolkit.ReleaseGuide(row: JsonObject, checked: LocalDate, window: Long) {
-    var visit by remember { mutableStateOf<LocalDate?>(null) }
-    val now = LocalDateTime.now(ZoneId.of("Asia/Shanghai"))
-    DateField(t("参观日", "Visit day"), (visit ?: now.toLocalDate()).toString()) { visit = LocalDate.parse(it) }
+private fun Toolkit.ReleaseGuide(row: JsonObject, checked: LocalDate, window: Long, initialVisitDay: String? = null) {
+    val sightId = row.text("id")
+    val sightName = row.block("name").text(language)
+    val scheduler = rememberReminderScheduler(nav.isProbe)
+    LaunchedEffect(client.scope, nav.isProbe) {
+        if (nav.isProbe) ProbeReminderRegistry.syncAccount(client.scope)
+    }
+    var visit by remember(initialVisitDay) {
+        mutableStateOf(initialVisitDay?.let { runCatching { LocalDate.parse(it) }.getOrNull() })
+    }
+    var scheduleTick by remember(sightId, client.scope) { mutableIntStateOf(0) }
+    var alertNotice by remember(sightId, visit) { mutableStateOf<String?>(null) }
+    val now = LocalDateTime.now(REMINDER_CHINA_ZONE)
+    DateField(t("参观日", "Visit day"), (visit ?: now.toLocalDate()).toString()) {
+        visit = LocalDate.parse(it)
+        alertNotice = null
+    }
     visit?.let { date ->
         val closed = row.field("closed_weekdays").takeUnless { it.isJsonNull }?.asJsonArray
         if (closed?.any { it.asString == date.dayOfWeek.name.lowercase() } == true) {
@@ -213,10 +286,98 @@ private fun Toolkit.ReleaseGuide(row: JsonObject, checked: LocalDate, window: Lo
             else -> t("预计放票 ", "Expected release · ") + "${release.day} ${release.time}"
         }
         Note(message)
-        if (release != null && release.checkAt > now) {
-            Text(t("建议查看时间 ", "Suggested time to check · ") +
-                "${release.checkAt.toLocalDate()} ${release.checkAt.toLocalTime()}" + t("（北京时间）", " (China time)"))
+        if (release != null) {
+            val permission = remember(scheduler, scheduleTick) { scheduler.permissionState() }
+            val scheduledId = remember(client.scope, sightId, date) {
+                if (client.scope.isNotBlank()) ReminderIds.forSightBooking(client.scope, sightId, date) else ""
+            }
+            val isScheduled = remember(scheduledId, client.scope, scheduleTick) {
+                scheduledId.isNotEmpty() && scheduler.isScheduled(scheduledId, client.scope)
+            }
+            if (release.checkAt > now) {
+                Text(t("建议查看时间 ", "Suggested time to check · ") +
+                    "${release.checkAt.toLocalDate()} ${release.checkAt.toLocalTime()}" + t("（北京时间）", " (China time)"))
+            }
+            Note(t("通知权限：", "Notification permission: ") + permission.statusText(zh, nav.isProbe))
+            if (isScheduled) {
+                Text(t("已在本机调度放票提醒。", "Local release alert scheduled."), fontWeight = FontWeight.SemiBold)
+                OutlinedButton(onClick = {
+                    if (client.isCurrent()) {
+                        scheduler.cancel(scheduledId, client.scope)
+                        scheduleTick++
+                        alertNotice = t("已取消放票提醒。", "Release alert cancelled.")
+                    }
+                }, modifier = Modifier.fillMaxWidth()) {
+                    Text(t("取消放票提醒", "Cancel release alert"))
+                }
+                if (nav.isProbe) {
+                    TextButton(onClick = {
+                        val pendingItem = scheduler.pending(client.scope).singleOrNull { it.id == scheduledId }
+                        val raw = pendingItem?.deepLink?.encode()
+                        if (raw != null) {
+                            when (val resolved = resolveSightBookingDeepLink(
+                                rawPayload = raw,
+                                currentScope = client.scope,
+                                isCurrent = client::isCurrent,
+                                mutedKinds = emptySet(),
+                                dismissedIds = emptyMap(),
+                                validSightIds = setOf(sightId),
+                                now = Instant.now(),
+                            )) {
+                                is ReminderRouteResult.OpenSightBooking ->
+                                    alertNotice = t("模拟回跳成功：已定位至「$sightName」（${resolved.visitDay}）。",
+                                        "Simulated deep-link ok: opened $sightName (${resolved.visitDay}).")
+                                is ReminderRouteResult.Rejected ->
+                                    alertNotice = if (zh) resolved.detailZh else resolved.detailEn
+                                is ReminderRouteResult.Navigate -> Unit
+                            }
+                        }
+                    }) {
+                        Text(t("模拟通知点击回跳", "Simulate notification tap"))
+                    }
+                }
+            } else if (release.checkAt > now) {
+                OutlinedButton(onClick = {
+                    if (!client.isCurrent() || client.scope.isBlank()) {
+                        alertNotice = ScheduleOutcome.InvalidSession.messageText(zh)
+                        return@OutlinedButton
+                    }
+                    val instantNow = Instant.now()
+                    val triggerAt = release.checkAt.atZone(REMINDER_CHINA_ZONE).toInstant().coerceAtLeast(instantNow)
+                    val expiresAt = date.plusDays(1).atStartOfDay(REMINDER_CHINA_ZONE).toInstant()
+                    val reminderKey = ReminderIds.accountHash("sight/$sightId/$date")
+                    val link = ReminderDeepLink.create(
+                        accountScope = client.scope,
+                        tripId = "sight-booking",
+                        dayIndex = 1,
+                        stopId = sightId,
+                        reminderId = reminderKey,
+                        kind = Kind.booking_release,
+                        scheduledDay = date,
+                        expiresAt = expiresAt,
+                        targetType = ReminderTargetType.SightBooking,
+                    )
+                    val title = if (zh) "放票提醒 · $sightName" else "Tickets opening · $sightName"
+                    val body = if (zh) "参观日 $date，建议查官方放票（北京时间）。" else "Visit $date. Check official release (China time)."
+                    val item = ScheduledReminder(
+                        id = scheduledId,
+                        accountScopeHash = link.accountScopeHash,
+                        kind = Kind.booking_release,
+                        title = title.take(120),
+                        body = body.take(400),
+                        triggerAt = triggerAt,
+                        expiresAt = expiresAt,
+                        deepLink = link,
+                    )
+                    val outcome = scheduler.schedule(item, instantNow, REMINDER_CHINA_ZONE)
+                    scheduleTick++
+                    alertNotice = outcome.messageText(zh)
+                }, modifier = Modifier.fillMaxWidth()) {
+                    Text(t("设置本机放票提醒", "Set local release alert"))
+                }
+            }
+            alertNotice?.let { Note(it) }
         }
-        Note(t("仅预览，没有设置通知、预约或付款。", "Preview only. No alert, booking or payment was made."))
+        Note(t("仅在本机设置放票提醒，未预约或付款。", "Local release alert only. No booking or payment was made."))
     }
 }

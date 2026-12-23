@@ -132,4 +132,83 @@ class Toolkit105Test {
         assertFalse(nav.canSendToLio)
         assertTrue(Toolkit(client, "zh", nav).allowed(Tool.Metro))
     }
+
+    @Test fun translationBlankInputTrainNumberAndTravelStatusDistinction() {
+        assertTrue(isBlankToolInput(Tool.Translate, mapOf(Field.Words to "")))
+        assertTrue(isBlankToolInput(Tool.Translate, mapOf(Field.Words to "   \n\t ")))
+        assertTrue(isBlankToolInput(Tool.Speak, mapOf(Field.Words to "  ")))
+        assertFalse(isBlankToolInput(Tool.Translate, mapOf(Field.Words to "你好")))
+        assertFalse(isBlankToolInput(Tool.Transport, emptyMap()))
+
+        assertEquals("G6101", validateTrainNumber(" g6101 "))
+        assertEquals("D321", validateTrainNumber("d321"))
+        assertEquals("1461", validateTrainNumber("1461"))
+        assertEquals("Z10", validateTrainNumber("Z10"))
+        for (bad in listOf("", "  ", "AA123", "G123456", "G-12", "PEK")) {
+            assertNull(bad, validateTrainNumber(bad))
+        }
+
+        // Explicitly distinguish unqueried vs empty vs unavailable vs quota vs not enabled vs ok.
+        val notQueriedZh = travelStatusLabel(null, true)
+        val emptyZh = travelStatusLabel("empty", true)
+        val unavailableZh = travelStatusLabel("unavailable", true)
+        val quotaZh = travelStatusLabel("quota_exceeded", true)
+        val notEnabledZh = travelStatusLabel("not_enabled", true)
+        val okZh = travelStatusLabel("ok", true)
+        assertEquals(6, setOf(notQueriedZh, emptyZh, unavailableZh, quotaZh, notEnabledZh, okZh).size)
+        assertTrue(notQueriedZh.contains("尚未查询"))
+        assertTrue(emptyZh.contains("没有匹配"))
+        assertTrue(unavailableZh.contains("不可用"))
+
+        assertEquals("Not searched yet", travelStatusLabel(null, false))
+        assertEquals("Not searched yet", travelStatusLabel("not_queried", false))
+        assertEquals("No matches", travelStatusLabel("empty", false))
+        assertEquals("Temporarily unavailable", travelStatusLabel("unavailable", false))
+        assertEquals("Quota reached", travelStatusLabel("quota_exceeded", false))
+        assertEquals("Not enabled", travelStatusLabel("not_enabled", false))
+        assertEquals("Options found", travelStatusLabel("ok", false))
+    }
+
+    @Test fun sightBookingReminderSchedulingAndLimitCheck() {
+        val scheduler = cn.go2china.android.hk.trips.InMemoryReminderScheduler()
+        val now = java.time.Instant.parse("2026-12-23T02:00:00Z")
+        val visit = LocalDate.parse("2026-12-30")
+        val expires = visit.plusDays(1).atStartOfDay(cn.go2china.android.hk.trips.REMINDER_CHINA_ZONE).toInstant()
+        fun item(i: Int, scope: String = "owner-a"): cn.go2china.android.hk.trips.ScheduledReminder {
+            val sightId = "sight.$i"
+            val id = cn.go2china.android.hk.trips.ReminderIds.forSightBooking(scope, sightId, visit)
+            val link = cn.go2china.android.hk.trips.ReminderDeepLink.create(
+                accountScope = scope,
+                tripId = "sight-booking",
+                dayIndex = 1,
+                stopId = sightId,
+                reminderId = cn.go2china.android.hk.trips.ReminderIds.accountHash("sight/$sightId/$visit"),
+                kind = cn.go2china.android.hk.trips.Kind.booking_release,
+                scheduledDay = visit,
+                expiresAt = expires,
+                targetType = cn.go2china.android.hk.trips.ReminderTargetType.SightBooking,
+            )
+            return cn.go2china.android.hk.trips.ScheduledReminder(
+                id = id,
+                accountScopeHash = link.accountScopeHash,
+                kind = cn.go2china.android.hk.trips.Kind.booking_release,
+                title = "Tickets $i",
+                body = "Check release $visit",
+                triggerAt = now.plusSeconds(60),
+                expiresAt = expires,
+                deepLink = link,
+            )
+        }
+        val first = item(1)
+        scheduler.simulatedPermission = cn.go2china.android.hk.trips.NotificationPermissionState.Denied
+        assertTrue(scheduler.schedule(first, now) is cn.go2china.android.hk.trips.ScheduleOutcome.Denied)
+        scheduler.simulatedPermission = cn.go2china.android.hk.trips.NotificationPermissionState.Granted
+        assertTrue(scheduler.schedule(first, now) is cn.go2china.android.hk.trips.ScheduleOutcome.Scheduled)
+        assertTrue(scheduler.isScheduled(first.id, "owner-a"))
+        assertFalse(scheduler.isScheduled(first.id, "owner-b"))
+        for (i in 2..60) assertTrue(scheduler.schedule(item(i), now) is cn.go2china.android.hk.trips.ScheduleOutcome.Scheduled)
+        assertSame(cn.go2china.android.hk.trips.ScheduleOutcome.LimitReached, scheduler.schedule(item(61), now))
+        assertEquals(60, scheduler.cancelAllForAccount("owner-a"))
+        assertTrue(scheduler.pending("owner-a").isEmpty())
+    }
 }

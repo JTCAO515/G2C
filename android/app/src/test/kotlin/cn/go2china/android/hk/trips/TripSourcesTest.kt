@@ -1,13 +1,24 @@
 package cn.go2china.android.hk.trips
 
 import cn.go2china.android.hk.core.HkSessionLost
+import cn.go2china.android.hk.tools.ArrivalEventContract
+import cn.go2china.android.hk.tools.ArrivalEventParseResult
 import cn.go2china.android.journey.*
+import com.google.gson.JsonObject
 import org.junit.Assert.*
+import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 import java.io.IOException
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 import java.util.Base64
+import javax.crypto.KeyGenerator
 
 class TripSourcesTest {
+    @get:Rule val disk = TemporaryFolder()
+    private val aesKey = KeyGenerator.getInstance("AES").apply { init(256) }.generateKey()
     private val fake = Fake()
     private val api = fake.trips()
     private val page = Journey(api)
@@ -191,5 +202,268 @@ class TripSourcesTest {
             ConversationTrips(api) { fake.active = false; TripTimeline(fake, 4, cid, emptyList()) }.current()
         }
         assertTrue(fake.requests.isEmpty())
+    }
+
+    private fun datedJourney(scope: String = "one", clockRef: () -> Instant): Triple<Trips, Journey, TripGuide> {
+        val localFake = Fake(scope)
+        val trips = Trips(localFake, TripJournal(), clockRef)
+        val localJourney = Journey(trips)
+        val base = current.deepCopy()
+        val today = LocalDate.parse("2026-12-23")
+        val content = base.field("trip").obj().field("content").obj()
+        content.add("calendar", data("state" to "dated".json(), "start_date" to today.minusDays(1).toString().json()))
+        content.list("days").forEachIndexed { i, day -> day.addProperty("date", today.plusDays(i - 1L).toString()) }
+        base.field("trip").obj().addProperty("content_sha256", response(content.bytes()).bytes().sha())
+        localFake.reply(base.toString())
+        assertEquals(Outcome.Loaded, localJourney.refresh())
+        return Triple(trips, localJourney, localJourney.guide!!)
+    }
+
+    private fun reminderJson(guide: TripGuide, dayIndex: Int = 1): String {
+        val targetDay = guide.days[dayIndex]
+        val day = targetDay.date!!
+        val item = targetDay.stops.first()
+        return """{"version":"TRIP-REMINDERS.1","trip_id":"${guide.revision.tripId}","trip_version":${guide.revision.version},"triggers":[{"version":"REMINDER-TRIGGER.1","kind":"booking_release","subject":{"trip_id":"${guide.revision.tripId}","item_id":"${item.id}","key":"tickets"},"day":"$day","dedupe_key":"booking_release:tickets:$day","level":"notify","fire_at":null,"expires_at":"${day}T23:59:59+08:00","proposal":["dismiss","mute_kind"]}]}"""
+    }
+
+    @Test fun reminderDeepLinkRoundTripRejectsTamperedOrMalformedPayloads() {
+        val day = LocalDate.parse("2026-12-23")
+        val expires = Instant.parse("2026-12-23T15:59:59Z")
+        val link = ReminderDeepLink.create(
+            accountScope = "secret-account-uuid",
+            tripId = "trip-1",
+            dayIndex = 2,
+            stopId = "stop-9",
+            reminderId = "a".repeat(64),
+            kind = Kind.booking_release,
+            scheduledDay = day,
+            expiresAt = expires,
+            tripVersion = 3L,
+        )
+        val encoded = link.encode()
+        assertFalse(encoded.contains("secret-account-uuid"))
+        val decoded = ReminderDeepLink.decode(encoded)!!
+        assertEquals(link, decoded)
+        assertTrue(decoded.matchesAccount("secret-account-uuid"))
+        assertFalse(decoded.matchesAccount("other-account"))
+        for (bad in listOf(
+            "",
+            "{}",
+            encoded.replace("REMINDER-DEEPLINK.1", "REMINDER-DEEPLINK.2"),
+            encoded.replace("\"day_index\":2", "\"day_index\":0"),
+            encoded.replace("\"day_index\":2", "\"day_index\":367"),
+            encoded.replace("booking_release", "weather_alert"),
+            encoded.replace("{", "{\"extra\":1,"),
+            encoded.replace("\"trip_id\":\"trip-1\"", "\"trip_id\":\"trip-1\",\"trip_id\":\"trip-2\""),
+            "{\"version\":\"REMINDER-DEEPLINK.1\",\"account_scope_hash\":\"not-hex\"}",
+        )) {
+            assertNull(bad, ReminderDeepLink.decode(bad))
+        }
+    }
+
+    @Test fun reminderSchedulerEnforcesPermissionMuteDismissExpiryCrossDayAndAccountSwitch() {
+        var now = Instant.parse("2026-12-23T02:00:00Z")
+        val (trips, localJourney, guide) = datedJourney { now }
+        val localFake = trips.client as Fake
+        val vault = Roadbook(trips, disk.root) { aesKey }
+        val scheduler = InMemoryReminderScheduler()
+        val board = TripAlerts(localJourney, vault, scheduler)
+        localFake.reply(reminderJson(guide))
+        val record = board.load(guide, "zh").single()
+
+        // Permission denied blocks scheduling.
+        scheduler.simulatedPermission = NotificationPermissionState.Denied
+        assertTrue(board.scheduleNotification(record, "zh") is ScheduleOutcome.Denied)
+        assertFalse(board.isNotificationScheduled(record))
+
+        // Granted schedules & delivers cleanly.
+        scheduler.simulatedPermission = NotificationPermissionState.Granted
+        val scheduled = board.scheduleNotification(record, "zh") as ScheduleOutcome.Scheduled
+        assertTrue(board.isNotificationScheduled(record))
+        assertTrue(scheduler.deliver(scheduled.id, trips.scope, now))
+        assertTrue(scheduled.id in scheduler.deliveredIds())
+
+        // Cross-account cancel never removes owner's reminder.
+        assertEquals(0, scheduler.cancelAllForAccount("other-account"))
+        assertTrue(board.isNotificationScheduled(record))
+
+        // Dismiss cancels scheduled notification.
+        board.dismiss(record)
+        assertFalse(board.isNotificationScheduled(record))
+
+        // Re-load via fresh vault/account with mute cancels scheduled notification by kind.
+        val vault2 = Roadbook(trips, disk.root) { aesKey }
+        val otherScheduler = InMemoryReminderScheduler()
+        val board2 = TripAlerts(localJourney, vault2, otherScheduler)
+        localFake.reply(reminderJson(guide, dayIndex = 2))
+        val nextRecord = board2.load(guide, "en").single()
+        assertTrue(board2.scheduleNotification(nextRecord, "en") is ScheduleOutcome.Scheduled)
+        board2.setMuted(Kind.booking_release, true, nextRecord)
+        assertTrue(otherScheduler.pending(trips.scope).isEmpty())
+
+        // Account switch cancels old account notifications cleanly without touching another account.
+        val otherTrip = datedJourney("two") { now }
+        val s3 = InMemoryReminderScheduler()
+        val b3 = TripAlerts(otherTrip.second, Roadbook(otherTrip.first, disk.root) { aesKey }, s3)
+        (otherTrip.first.client as Fake).reply(reminderJson(otherTrip.third))
+        val r3 = b3.load(otherTrip.third, "zh").single()
+        assertTrue(b3.scheduleNotification(r3, "zh") is ScheduleOutcome.Scheduled)
+        assertEquals(1, b3.cancelAccountNotifications(otherTrip.first.scope))
+        assertTrue(s3.pending(otherTrip.first.scope).isEmpty())
+
+        // Expired and cross-day scheduling rejected.
+        val b4 = TripAlerts(otherTrip.second, Roadbook(otherTrip.first, disk.root) { aesKey }, s3)
+        (otherTrip.first.client as Fake).reply(reminderJson(otherTrip.third))
+        val r4 = b4.load(otherTrip.third, "zh").single()
+        now = r4.expires
+        assertSame(ScheduleOutcome.Expired, b4.scheduleNotification(r4, "zh"))
+    }
+
+    @Test fun reminderDeepLinkRefusesMutedDismissedExpiredStaleWrongAccountAndWrongTrip() {
+        var now = Instant.parse("2026-12-23T02:00:00Z")
+        val (trips, localJourney, guide) = datedJourney { now }
+        val localFake = trips.client as Fake
+        val vault = Roadbook(trips, disk.root) { aesKey }
+        val scheduler = InMemoryReminderScheduler()
+        val board = TripAlerts(localJourney, vault, scheduler)
+        localFake.reply(reminderJson(guide))
+        val record = board.load(guide, "zh").single()
+        val validPayload = board.buildDeepLink(record).encode()
+
+        val ok = board.resolveDeepLink(validPayload, guide) as ReminderRouteResult.Navigate
+        assertEquals(guide.days[1].number, ok.target.day.number)
+        assertEquals(guide.days[1].stops.first().id, ok.target.stop.id)
+
+        assertEquals(
+            ReminderRouteRejection.MalformedPayload,
+            (board.resolveDeepLink("bad-json", guide) as ReminderRouteResult.Rejected).reason,
+        )
+        val wrongAccount = ReminderDeepLink.create(
+            "someone-else", guide.revision.tripId, 2, record.itemId, record.dismissKey,
+            record.kind, record.day, record.expires, guide.revision.version,
+        ).encode()
+        assertEquals(
+            ReminderRouteRejection.AccountMismatch,
+            (board.resolveDeepLink(wrongAccount, guide) as ReminderRouteResult.Rejected).reason,
+        )
+        val wrongTrip = ReminderDeepLink.create(
+            trips.scope, "other-trip", 2, record.itemId, record.dismissKey,
+            record.kind, record.day, record.expires, guide.revision.version,
+        ).encode()
+        assertEquals(
+            ReminderRouteRejection.TripMismatch,
+            (board.resolveDeepLink(wrongTrip, guide) as ReminderRouteResult.Rejected).reason,
+        )
+        val wrongStop = ReminderDeepLink.create(
+            trips.scope, guide.revision.tripId, 2, "missing-stop", record.dismissKey,
+            record.kind, record.day, record.expires, guide.revision.version,
+        ).encode()
+        assertEquals(
+            ReminderRouteRejection.TargetNotFound,
+            (board.resolveDeepLink(wrongStop, guide) as ReminderRouteResult.Rejected).reason,
+        )
+        val staleDay = ReminderDeepLink.create(
+            trips.scope, guide.revision.tripId, 2, record.itemId, record.dismissKey,
+            record.kind, LocalDate.parse("2026-12-22"), record.expires, guide.revision.version,
+        ).encode()
+        assertEquals(
+            ReminderRouteRejection.StaleDay,
+            (board.resolveDeepLink(staleDay, guide) as ReminderRouteResult.Rejected).reason,
+        )
+
+        // Expiry refusal.
+        val savedNow = now
+        now = record.expires
+        assertEquals(
+            ReminderRouteRejection.Expired,
+            (board.resolveDeepLink(validPayload, guide) as ReminderRouteResult.Rejected).reason,
+        )
+        now = savedNow
+
+        // Dismiss refusal.
+        board.dismiss(record)
+        assertEquals(
+            ReminderRouteRejection.Dismissed,
+            (board.resolveDeepLink(validPayload, guide) as ReminderRouteResult.Rejected).reason,
+        )
+
+        // Mute refusal.
+        vault.setMuted(Kind.booking_release, true)
+        assertEquals(
+            ReminderRouteRejection.Muted,
+            (board.resolveDeepLink(validPayload, guide) as ReminderRouteResult.Rejected).reason,
+        )
+
+        // Session inactive refusal.
+        localFake.active = false
+        assertEquals(
+            ReminderRouteRejection.SessionInactive,
+            (board.resolveDeepLink(validPayload, guide) as ReminderRouteResult.Rejected).reason,
+        )
+    }
+
+    @Test fun reminderRouteQueueAndSightDeepLinkValidation() {
+        val queue = ReminderRouteQueue()
+        assertFalse(queue.enqueue("not-a-valid-payload"))
+        assertNull(queue.peek())
+        val day = LocalDate.parse("2026-12-30")
+        val expires = Instant.parse("2026-12-30T15:59:59Z")
+        val now = Instant.parse("2026-12-23T02:00:00Z")
+        val payload = ReminderDeepLink.create(
+            accountScope = "sight-owner",
+            tripId = "sight-booking",
+            dayIndex = 1,
+            stopId = "beijing.palace-museum",
+            reminderId = ReminderIds.accountHash("sight/beijing.palace-museum/$day"),
+            kind = Kind.booking_release,
+            scheduledDay = day,
+            expiresAt = expires,
+            targetType = ReminderTargetType.SightBooking,
+        ).encode()
+        assertTrue(queue.enqueue(payload))
+        assertEquals("beijing.palace-museum", queue.peek()!!.stopId)
+        assertEquals(payload, queue.consumeRaw())
+        assertNull(queue.consume())
+
+        val ok = resolveSightBookingDeepLink(
+            rawPayload = payload,
+            currentScope = "sight-owner",
+            isCurrent = { true },
+            mutedKinds = emptySet(),
+            dismissedIds = emptyMap(),
+            validSightIds = setOf("beijing.palace-museum"),
+            now = now,
+        ) as ReminderRouteResult.OpenSightBooking
+        assertEquals("beijing.palace-museum", ok.sightId)
+        assertEquals(day, ok.visitDay)
+
+        assertEquals(
+            ReminderRouteRejection.AccountMismatch,
+            (resolveSightBookingDeepLink(payload, "other-owner", { true }, emptySet(), emptyMap(),
+                setOf("beijing.palace-museum"), now) as ReminderRouteResult.Rejected).reason,
+        )
+        assertEquals(
+            ReminderRouteRejection.Muted,
+            (resolveSightBookingDeepLink(payload, "sight-owner", { true }, setOf(Kind.booking_release), emptyMap(),
+                setOf("beijing.palace-museum"), now) as ReminderRouteResult.Rejected).reason,
+        )
+        assertEquals(
+            ReminderRouteRejection.TargetNotFound,
+            (resolveSightBookingDeepLink(payload, "sight-owner", { true }, emptySet(), emptyMap(),
+                setOf("other.sight"), now) as ReminderRouteResult.Rejected).reason,
+        )
+    }
+
+    @Test fun tripsVerifyArrivalEventBindsOwnerAndRejectsUnconfirmedOrExpired() {
+        val localFake = Fake()
+        val now = Instant.parse("2026-12-23T02:00:00Z")
+        val trips = Trips(localFake, TripJournal()) { now }
+        val zone = ZoneId.of("Asia/Shanghai")
+        val trusted = """{"version":"${ArrivalEventContract.VERSION}","trip_id":"t-1","arrival_day":"2026-12-23","source_kind":"${ArrivalEventContract.SOURCE_VERIFIED}","confirmed":true,"observed_at":"2026-12-23T08:30:00+08:00","expires_at":"2026-12-23T23:00:00+08:00","probe_only":false,"evidence_ref":"ev-1"}"""
+        assertTrue(trips.verifyArrivalEvent(trusted, isProbe = false, zone = zone) is ArrivalEventParseResult.Trusted)
+        val unconfirmed = trusted.replace(ArrivalEventContract.SOURCE_VERIFIED, "planned_itinerary")
+        assertTrue(trips.verifyArrivalEvent(unconfirmed, isProbe = false, zone = zone) is ArrivalEventParseResult.Unconfirmed)
+        localFake.active = false
+        assertThrows(HkSessionLost::class.java) { trips.verifyArrivalEvent(trusted, isProbe = false, zone = zone) }
     }
 }

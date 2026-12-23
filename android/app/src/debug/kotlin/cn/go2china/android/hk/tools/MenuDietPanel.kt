@@ -35,17 +35,20 @@ private fun MenuChoices.summary(zh: Boolean) =
 @Composable
 internal fun Toolkit.MenuDietPanel(diet: MenuDiet,enabled: Boolean) {
     var editing by remember(diet) { mutableStateOf(false) }
+    var walletImportOpen by remember(diet) { mutableStateOf(false) }
     val lifecycle = LocalView.current.findViewTreeLifecycleOwner()?.lifecycle
     DisposableEffect(lifecycle,diet) {
         val listener = LifecycleEventObserver { _,event ->
             if (event == Lifecycle.Event.ON_STOP) {
                 editing = false
+                walletImportOpen = false
                 diet.clear()
             }
         }
         lifecycle?.addObserver(listener)
         onDispose {
             lifecycle?.removeObserver(listener)
+            walletImportOpen = false
             diet.clear()
         }
     }
@@ -55,12 +58,30 @@ internal fun Toolkit.MenuDietPanel(diet: MenuDiet,enabled: Boolean) {
         Text(if (choices.empty) t("饮食偏好与过敏 · 选填","Diet & allergies · Optional")
             else t("修改本餐选择","Edit this meal’s choices"))
     }
-    if (!choices.empty) {
-        Text(choices.summary(zh),fontWeight = FontWeight.Medium)
-        TextButton(onClick = { diet.clear() },enabled = enabled) { Text(t("清除本餐选择","Clear meal choices")) }
+    OutlinedButton(
+        onClick = { walletImportOpen = true },
+        enabled = enabled,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+    ) {
+        Text(t("从本人卡包显式导入忌口/过敏卡（默认关闭）","Import diet/allergy card from My Cards (off by default)"))
     }
-    Note(t("只在本机核对，不随菜单上传，也不会保存到卡包。","Checked on this device only. Never sent with the menu or saved to My Cards."))
+    if (!choices.empty) {
+        if (diet.importedFromWallet) {
+            Note(t("已从本人卡包临时导入（仅本餐本地核对，换号或重选图片自动清空）",
+                "Temporarily imported from My Cards (this meal only; cleared on account switch or new photo)"))
+        }
+        Text(choices.summary(zh),fontWeight = FontWeight.Medium)
+        TextButton(onClick = { diet.clear() },enabled = enabled) {
+            Text(if (diet.importedFromWallet) t("取消导入并清空","Clear imported choices")
+                else t("清除本餐选择","Clear meal choices"))
+        }
+    }
+    Note(t("只在本机核对，不随菜单上传，也不会自动读取或回写卡包。","Checked on this device only. Never sent with the menu, auto-read or saved to My Cards."))
     if (editing) DietEditor(diet) { editing = false }
+    if (walletImportOpen) ChooseDietCard(onCancel = { walletImportOpen = false }) { foods ->
+        diet.importFromWallet(client,foods)
+        walletImportOpen = false
+    }
 }
 
 @Composable
@@ -69,8 +90,10 @@ private fun Toolkit.DietEditor(diet: MenuDiet,close: () -> Unit) {
     var wallet by remember { mutableStateOf(false) }
     if (wallet) {
         ChooseDietCard(onCancel = { wallet = false }) { foods ->
-            draft = MenuChoices(foods)
+            diet.importFromWallet(client,foods)
+            draft = diet.choices
             wallet = false
+            close()
         }
     } else AlertDialog(
         onDismissRequest = close,

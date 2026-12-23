@@ -138,14 +138,24 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
     val values = remember {
         tool.fields.map { it to (route.nearbyFilters[it] ?: initial[it] ?: taxi[it]?.coordinates ?: it.default()) }.toMutableStateMap()
     }
+    val requestTicket = remember { Selection() }
     var media by remember { mutableStateOf<Media?>(null) }
     var receipt by remember { mutableStateOf<Receipt?>(null) }
     var consent by remember { mutableStateOf(false) }
     var sending by remember { mutableStateOf<Job?>(null) }
     val busy = sending != null
+    fun cancelPending() {
+        requestTicket.replace()
+        sending?.cancel()
+        sending = null
+    }
     fun reset() {
+        cancelPending()
         receipt = null
         consent = false
+    }
+    DisposableEffect(tool, client) {
+        onDispose { cancelPending() }
     }
     Examples(tool, values[Source], !busy) { option ->
         reset()
@@ -174,7 +184,10 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
             }
             Input(field, tool, values.getValue(field), !busy) {
                 reset()
-                if (field == Source && it != values[field] && (tool == Tool.Speech || media?.example == true)) media = null
+                if (field == Source && it != values[field]) {
+                    diet?.clear()
+                    if (tool == Tool.Speech || media?.example == true) media = null
+                }
                 values[field] = it
                 if (field == Pickup || field == Drop) selectStop(field, RidePoint(it))
                 if (tool == Tool.Nearby && (field == Category || field == Radius)) {
@@ -196,7 +209,14 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
         val samples = if (nav.isProbe) LocalToolSamples.current else null
         val source = values[Source]
         key(source) {
-            MediaPicker(true, !busy, media, example = samples?.let { { it.photo(tool, source) } }) {
+            MediaPicker(
+                photo = true,
+                enabled = true,
+                picked = media,
+                example = samples?.let { { it.photo(tool, source) } },
+                extraExamples = samples?.extraPhotos(tool, source, zh).orEmpty(),
+            ) {
+                cancelPending()
                 if (media != null || it == null) diet?.clear()
                 reset()
                 media = it
@@ -223,17 +243,24 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
         Tool.Speak -> t("生成语音", "Create audio")
         else -> t("查询", "Search")
     }
+    val blankInput = isBlankToolInput(tool, values)
     val ready = !busy && consent && allowed(tool) && (!needsMedia || media != null) &&
-        (tool != Tool.Translate && tool != Tool.Speak || values.getValue(Words).isNotBlank()) &&
+        !blankInput &&
         (!nav.isProbe || !needsMedia || media?.example == true)
+    if (blankInput) Note(t("请输入文字后再翻译或朗读（空白字符不会提交）。", "Enter text before translating or reading aloud (whitespace is not sent)."))
+    if (tool in setOf(Tool.Transport, Tool.Flight, Tool.Airports) && receipt == null && !busy) {
+        Note(t("当前状态：", "Status: ") + travelStatusLabel(null, zh))
+    }
     Button(onClick = {
         if (ready && sending == null && consent && client.isCurrent() && allowed(tool)) {
             focus.clearFocus()
             reset()
             val snapshot = values.toMap()
             val selected = media
+            val ticket = requestTicket.replace()
             sending = scope.launch {
                 val result = perform(tool, snapshot, selected)
+                if (!requestTicket.accepts(ticket)) return@launch
                 if (tool == Tool.Speech) media = null
                 if (client.isCurrent() && allowed(tool)) receipt = result
                 sending = null
@@ -245,7 +272,10 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
     }
     if (busy) {
         LinearProgressIndicator(Modifier.fillMaxWidth())
-        if (!nav.isProbe) Note(t("离开不会撤销已发送的请求。", "Leaving will not undo a sent request."))
+        TextButton(onClick = ::cancelPending) {
+            Text(t("取消当前任务", "Cancel current task"))
+        }
+        if (!nav.isProbe) Note(t("离开或取消不会撤销已发送的请求。", "Leaving or cancelling will not undo a sent request."))
     }
     if (diet != null) MenuDietPanel(diet,enabled = !busy)
     if (tool == Tool.Estimate || tool == Tool.TaxiLink) {
@@ -343,13 +373,7 @@ internal fun Toolkit.ReceiptView(receipt: Receipt, laterTrain: Boolean = false, 
                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     SelectionContainer {
                         if (card.travelStatus != null) {
-                            val status = when (card.travelStatus) {
-                                "ok" -> t("已查到班次", "Options found")
-                                "empty" -> t("没有匹配班次", "No matches")
-                                "quota_exceeded" -> t("查询额度已用完", "Quota reached")
-                                "not_enabled" -> t("暂未开放", "Not enabled")
-                                else -> t("暂时无法查询", "Temporarily unavailable")
-                            }
+                            val status = travelStatusLabel(card.travelStatus, zh)
                             Text(card.text.replaceFirst(card.travelStatus, status))
                         } else if (card.translation == null) Text(card.text) else Column {
                             Note(card.translation.original)
@@ -357,6 +381,7 @@ internal fun Toolkit.ReceiptView(receipt: Receipt, laterTrain: Boolean = false, 
                         }
                     }
                     card.dish?.let { dish ->
+                        Note(dish.spiceLabel(zh))
                         if (diet != null) DishDietCheck(diet,dish)
                         val count = order.quantity(dish)
                         if (count == 0) TextButton({ adjust(dish,1) }) {

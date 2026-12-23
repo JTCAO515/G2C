@@ -139,4 +139,98 @@ class ToolkitArrivalTest {
         assertFalse(ArrivalMarks.load(context(id = "trip-1").dayKey, records).dismissed)
         assertTrue(ArrivalMarks.load(context(id = "trip-2").dayKey, records).dismissed)
     }
+
+    private fun eventJson(
+        source: String = ArrivalEventContract.SOURCE_VERIFIED,
+        confirmed: Boolean = true,
+        probeOnly: Boolean = false,
+        arrivalDay: String = "2026-12-23",
+        observedAt: String = "2026-12-23T00:05:00+08:00",
+        expiresAt: String = "2026-12-23T23:59:59+08:00",
+        evidenceRef: String = "ev-123",
+        version: String = ArrivalEventContract.VERSION,
+    ) = """{"version":"$version","trip_id":"trip-1","arrival_day":"$arrivalDay","source_kind":"$source","confirmed":$confirmed,"observed_at":"$observedAt","expires_at":"$expiresAt","probe_only":$probeOnly,"evidence_ref":"$evidenceRef"}"""
+
+    @Test fun arrivalEventContractDistinguishesTrustedUnconfirmedExpiredAndMalformed() {
+        val owner = Owner("arr-owner")
+        val ok = ArrivalEventContract.parse(eventJson(), owner, isProbe = false, now = now, zone = zone)
+        assertTrue(ok is ArrivalEventParseResult.Trusted)
+        assertEquals(ArrivalTrustSource.VERIFIED_TRAVEL_EVENT, (ok as ArrivalEventParseResult.Trusted).arrival.trustSource)
+
+        val probeOk = ArrivalEventContract.parse(
+            eventJson(source = ArrivalEventContract.SOURCE_PROBE, probeOnly = true),
+            owner, isProbe = true, now = now, zone = zone,
+        )
+        assertTrue(probeOk is ArrivalEventParseResult.Trusted)
+        assertEquals(ArrivalTrustSource.PROBE_FIXTURE, (probeOk as ArrivalEventParseResult.Trusted).arrival.trustSource)
+
+        // Probe source cannot inject into live channel, and vice versa.
+        assertTrue(ArrivalEventContract.parse(
+            eventJson(source = ArrivalEventContract.SOURCE_PROBE, probeOnly = false),
+            owner, isProbe = false, now = now, zone = zone,
+        ) is ArrivalEventParseResult.Rejected)
+        assertTrue(ArrivalEventContract.parse(
+            eventJson(source = ArrivalEventContract.SOURCE_VERIFIED, probeOnly = true),
+            owner, isProbe = true, now = now, zone = zone,
+        ) is ArrivalEventParseResult.Unconfirmed)
+
+        // Unconfirmed / non-arrival sources strictly rejected as Unconfirmed.
+        for (source in listOf("planned_itinerary", "manual_flight", "boarding_time", "device_gps", "unconfirmed", "predicted")) {
+            assertTrue(source, ArrivalEventContract.parse(
+                eventJson(source = source), owner, isProbe = false, now = now, zone = zone,
+            ) is ArrivalEventParseResult.Unconfirmed)
+        }
+        assertTrue(ArrivalEventContract.parse(
+            eventJson(confirmed = false), owner, isProbe = false, now = now, zone = zone,
+        ) is ArrivalEventParseResult.Unconfirmed)
+        assertTrue(ArrivalEventContract.parse(
+            eventJson(evidenceRef = "   "), owner, isProbe = false, now = now, zone = zone,
+        ) is ArrivalEventParseResult.Unconfirmed)
+
+        // Malformed / wrong version / duplicate key / inactive session rejected.
+        assertTrue(ArrivalEventContract.parse("not-json", owner, false, now, zone) is ArrivalEventParseResult.Rejected)
+        assertTrue(ArrivalEventContract.parse(eventJson(version = "ARRIVAL-EVENT.2"), owner, false, now, zone) is ArrivalEventParseResult.Rejected)
+        assertTrue(ArrivalEventContract.parse(eventJson().replace("{", "{\"confirmed\":true,"), owner, false, now, zone) is ArrivalEventParseResult.Rejected)
+        owner.current = false
+        assertTrue(ArrivalEventContract.parse(eventJson(), owner, false, now, zone) is ArrivalEventParseResult.Rejected)
+    }
+
+    @Test fun arrivalEventContractEnforcesMidnightAndTimezoneSwitchBoundaries() {
+        val owner = Owner("tz-owner")
+        val shanghai = ZoneId.of("Asia/Shanghai")
+        val utc = ZoneId.of("UTC")
+        val raw = eventJson(
+            observedAt = "2026-12-23T01:00:00+08:00",
+            expiresAt = "2026-12-24T04:00:00+08:00",
+        )
+        // 23:59:59.999+08:00 is active and capped to local midnight 2026-12-24T00:00:00+08:00.
+        val justBeforeMidnight = Instant.parse("2026-12-23T15:59:59.999Z")
+        val beforeResult = ArrivalEventContract.parse(raw, owner, false, justBeforeMidnight, shanghai) as ArrivalEventParseResult.Trusted
+        assertEquals(midnight, beforeResult.validUntil)
+
+        // Exact midnight expires immediately.
+        val atMidnight = Instant.parse("2026-12-23T16:00:00Z")
+        assertTrue(ArrivalEventContract.parse(raw, owner, false, atMidnight, shanghai) is ArrivalEventParseResult.Expired)
+
+        // Switching timezone to UTC shifts observedAt (2026-12-22T17:00Z) onto prior day -> rejected!
+        assertTrue(ArrivalEventContract.parse(raw, owner, false, justBeforeMidnight, utc) is ArrivalEventParseResult.Expired)
+
+        // Pre-midnight observation (2026-12-22T23:59:59+08:00) cannot promote on 2026-12-23.
+        val preTrip = eventJson(
+            observedAt = "2026-12-22T23:59:59+08:00",
+            expiresAt = "2026-12-23T12:00:00+08:00",
+        )
+        assertTrue(ArrivalEventContract.parse(preTrip, owner, false, now, shanghai) is ArrivalEventParseResult.Expired)
+
+        // DST boundary check (spring-forward day 2026-03-08 in America/New_York: 23-hour local day).
+        val ny = ZoneId.of("America/New_York")
+        val dstRaw = eventJson(
+            arrivalDay = "2026-03-08",
+            observedAt = "2026-03-08T01:30:00-05:00",
+            expiresAt = "2026-03-09T06:00:00-04:00",
+        )
+        val dstActive = ArrivalEventContract.parse(dstRaw, owner, false, Instant.parse("2026-03-08T12:00:00Z"), ny) as ArrivalEventParseResult.Trusted
+        assertEquals(Instant.parse("2026-03-09T04:00:00Z"), dstActive.validUntil)
+        assertTrue(ArrivalEventContract.parse(dstRaw, owner, false, Instant.parse("2026-03-09T04:00:00Z"), ny) is ArrivalEventParseResult.Expired)
+    }
 }

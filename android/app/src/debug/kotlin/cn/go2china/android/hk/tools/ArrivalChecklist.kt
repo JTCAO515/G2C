@@ -1,6 +1,10 @@
 package cn.go2china.android.hk.tools
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import androidx.core.content.ContextCompat
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.*
@@ -54,22 +58,42 @@ internal class Checklist(
 internal fun Toolkit.activeChecklist(source: ToolkitArrival?): Checklist? {
     val latest by rememberUpdatedState(source)
     if (source == null) return null
+    val context = LocalContext.current
     val lifecycle = (LocalActivity.current as ComponentActivity).lifecycle
     var tick by remember(source) { mutableStateOf(Instant.now()) }
-    DisposableEffect(source, lifecycle) {
+    var zone by remember(source) { mutableStateOf(ZoneId.systemDefault()) }
+    DisposableEffect(source, lifecycle, context) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) tick = Instant.now()
+            if (event == Lifecycle.Event.ON_RESUME) {
+                tick = Instant.now()
+                zone = ZoneId.systemDefault()
+            }
+        }
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(ctx: Context?, intent: Intent?) {
+                tick = Instant.now()
+                zone = ZoneId.systemDefault()
+            }
+        }
+        val filter = IntentFilter().apply {
+            addAction(Intent.ACTION_TIME_CHANGED)
+            addAction(Intent.ACTION_TIMEZONE_CHANGED)
+            addAction(Intent.ACTION_DATE_CHANGED)
         }
         lifecycle.addObserver(observer)
-        onDispose { lifecycle.removeObserver(observer) }
+        ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        onDispose {
+            lifecycle.removeObserver(observer)
+            runCatching { context.unregisterReceiver(receiver) }
+        }
     }
-    // Like 105's per-minute timeline, with an earlier wake for expiry or local midnight.
-    val until = source.validUntil(client, nav.isProbe, tick, ZoneId.systemDefault()) ?: return null
-    LaunchedEffect(source, tick) {
+    // Like 105's per-minute timeline, with an earlier wake for expiry, timezone switch or local midnight.
+    val until = source.validUntil(client, nav.isProbe, tick, zone) ?: return null
+    LaunchedEffect(source, tick, zone) {
         delay(Duration.between(Instant.now(), until).toMillis().coerceIn(1L, 60_000L))
         tick = Instant.now()
+        zone = ZoneId.systemDefault()
     }
-    val context = LocalContext.current
     return remember(source.dayKey, client) {
         val preferences = context.getSharedPreferences("toolkit-arrival-${source.accountKey}", Context.MODE_PRIVATE)
         Checklist(source.dayKey,

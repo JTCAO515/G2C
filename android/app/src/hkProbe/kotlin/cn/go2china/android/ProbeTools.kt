@@ -92,27 +92,40 @@ private fun translate(body: JsonObject, layout: Boolean): HkResponse? {
 }
 
 internal val signLines = listOf("地铁入口" to "Metro entrance", "请左转" to "Turn left")
-internal class MenuExample(val zh: String, val en: String, val price: String, val ingredients: JsonObject)
+internal class MenuExample(val zh: String, val en: String, val price: String, val ingredients: JsonObject, val spice: Int? = null)
 internal val menuItems = listOf(
     MenuExample("宫保鸡丁", "Kung Pao Chicken", "¥38", obj("poultry" to "likely", "peanut" to "likely", "soy" to "possible")),
     MenuExample("番茄炒蛋", "Tomato and eggs", "¥22", obj("egg" to "likely", "soy" to "possible")),
     MenuExample("清蒸鱼", "Steamed fish", "¥48/斤", obj("fish" to "likely", "soy" to "possible")),
 )
+/** Dedicated device-verifiable sample covering spice levels 0, 1, 2, 3 and unknown (null). */
+internal val menuSpiceItems = listOf(
+    MenuExample("清炒时蔬", "Stir-fried greens", "¥18", obj(), spice = 0),
+    MenuExample("葱爆牛肉", "Scallion beef", "¥46", obj("beef" to "likely", "soy" to "possible"), spice = 1),
+    MenuExample("麻婆豆腐", "Mapo tofu", "¥28", obj("soy" to "likely", "pork" to "possible"), spice = 2),
+    MenuExample("水煮肉片", "Sichuan chili pork", "¥52", obj("pork" to "likely", "soy" to "possible", "sesame" to "possible"), spice = 3),
+    MenuExample("番茄蛋汤", "Tomato egg soup", "¥16", obj("egg" to "likely"), spice = null),
+)
 
 private fun menu(body: JsonObject): HkResponse? {
     body.shape("MENU.1", "request_id", "media")
-    if (!body.matches(ExampleImage.Menu)) return null
+    val list = when {
+        body.matches(ExampleImage.Menu) -> menuItems
+        body.matches(ExampleImage.MenuSpice) -> menuSpiceItems
+        else -> return null
+    }
     val items = JsonArray()
-    for ((i, dish) in menuItems.withIndex()) {
+    for ((i, dish) in list.withIndex()) {
+        val spiceValue = if (dish.spice != null) JsonPrimitive(dish.spice) else JsonNull.INSTANCE
         val row = obj("id" to "l$i", "kind" to "dish", "name_zh" to dish.zh, "name_en" to dish.en,
-            "contains" to dish.ingredients, "spice" to JsonNull.INSTANCE, "price_text" to dish.price)
+            "contains" to dish.ingredients, "spice" to spiceValue, "price_text" to dish.price)
         for (field in listOf("summary", "ingredients", "method", "portion")) {
             row.addProperty("${field}_zh", "")
             row.addProperty("${field}_en", "")
         }
         items.add(row)
     }
-    items.add(obj("id" to "l3", "kind" to "unclear", "price_text" to JsonNull.INSTANCE))
+    items.add(obj("id" to "l${list.size}", "kind" to "unclear", "price_text" to JsonNull.INSTANCE))
     return probeReply(obj("version" to "MENU.1", "truncated" to JsonPrimitive(false), "items" to items))
 }
 

@@ -82,6 +82,29 @@ private val labels = mapOf(
     "current" to "实况", "hourly" to "逐小时", "daily" to "逐日", "alerts" to "预警",
 )
 
+internal fun isBlankToolInput(tool: Tool, values: Map<Field, String>): Boolean =
+    (tool == Tool.Translate || tool == Tool.Speak) && values[Field.Words].orEmpty().isBlank()
+
+private val trainNumberPattern = Regex("[GCDZTKYLPS]?[0-9]{1,5}")
+
+/** Validates a Chinese rail train number without inventing timetable or availability claims. */
+internal fun validateTrainNumber(raw: String): String? {
+    val normalized = raw.trim().uppercase()
+    return normalized.takeIf(trainNumberPattern::matches)
+}
+
+/** Clearly separates unqueried state from empty results and provider/feature unavailability. */
+internal fun travelStatusLabel(status: String?, zh: Boolean): String = when (status) {
+    null, "not_queried" -> if (zh) "尚未查询" else "Not searched yet"
+    "ok" -> if (zh) "已查到班次" else "Options found"
+    "empty" -> if (zh) "没有匹配班次" else "No matches"
+    "quota_exceeded" -> if (zh) "查询额度已用完" else "Quota reached"
+    "not_enabled" -> if (zh) "暂未开放" else "Not enabled"
+    "unavailable", "provider_unavailable", "supplier_unavailable", "supplier_timeout" ->
+        if (zh) "暂时无法查询（不可用）" else "Temporarily unavailable"
+    else -> if (zh) "暂时无法查询" else "Temporarily unavailable"
+}
+
 internal fun toolLabel(code: String, zh: Boolean): String = when (code) {
     "zh" -> if (zh) "中文" else "Chinese"
     "en" -> if (zh) "英语" else "English"

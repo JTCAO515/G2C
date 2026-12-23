@@ -1,13 +1,302 @@
 package cn.go2china.android.hk.trips
 
+import android.Manifest
+import android.app.AlarmManager
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
+import org.json.JSONArray
 import java.time.Duration
+import java.time.Instant
+import java.time.ZoneId
+
+/**
+ * Android local notification adapter for the `hk` variant.
+ * Never requests permissions itself and never schedules exact alarms (uses setAndAllowWhileIdle).
+ * `hkProbe` must never instantiate this adapter — it uses ProbeReminderRegistry instead.
+ */
+internal class AndroidReminderNotificationScheduler(
+    private val context: Context,
+    private val receiverClassName: String? = null,
+    private val activityClassName: String? = null,
+) : ReminderNotificationScheduler {
+    private val appContext = context.applicationContext
+    private val manager get() = appContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+    private val alarmManager get() = appContext.getSystemService(Context.ALARM_SERVICE) as? AlarmManager
+    private val prefs get() = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+
+    fun ensureChannel(zh: Boolean = true) {
+        val nm = manager ?: return
+        val existing = nm.getNotificationChannel(ReminderContracts.CHANNEL_ID)
+        if (existing != null) return
+        val name = if (zh) ReminderContracts.CHANNEL_NAME_ZH else ReminderContracts.CHANNEL_NAME_EN
+        val channel = NotificationChannel(
+            ReminderContracts.CHANNEL_ID,
+            name,
+            NotificationManager.IMPORTANCE_DEFAULT,
+        ).apply {
+            description = if (zh) "本机行程与景点放票提醒" else "Local trip and ticket release reminders"
+        }
+        nm.createNotificationChannel(channel)
+    }
+
+    override fun permissionState(): NotificationPermissionState {
+        val nm = manager ?: return NotificationPermissionState.Unavailable
+        if (Build.VERSION.SDK_INT >= 33 &&
+            appContext.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            return NotificationPermissionState.Denied
+        }
+        if (!nm.areNotificationsEnabled()) return NotificationPermissionState.Denied
+        val channel = nm.getNotificationChannel(ReminderContracts.CHANNEL_ID)
+        if (channel != null && channel.importance == NotificationManager.IMPORTANCE_NONE) {
+            return NotificationPermissionState.ChannelDisabled
+        }
+        return NotificationPermissionState.Granted
+    }
+
+    @Synchronized
+    override fun schedule(item: ScheduledReminder, now: Instant, zone: ZoneId): ScheduleOutcome {
+        val permission = permissionState()
+        if (permission != NotificationPermissionState.Granted) {
+            return ScheduleOutcome.Denied(permission)
+        }
+        if (item.deepLink.isExpired(now) || item.deepLink.isStaleDay(now, zone) || !item.expiresAt.isAfter(now)) {
+            return ScheduleOutcome.Expired
+        }
+        val current = loadAccount(item.accountScopeHash)
+        if (current.none { it.id == item.id } && current.size >= ReminderContracts.MAX_PENDING_PER_ACCOUNT) {
+            return ScheduleOutcome.LimitReached
+        }
+        ensureChannel()
+        val updated = current.filterNot { it.id == item.id } + item
+        if (!saveAccount(item.accountScopeHash, updated)) {
+            return ScheduleOutcome.Failed("persist_failed")
+        }
+        val fireIntent = buildFireIntent(item)
+        val pendingIntent = PendingIntent.getBroadcast(
+            appContext,
+            item.notificationIntId,
+            fireIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        return try {
+            val triggerMillis = maxOf(now.toEpochMilli(), item.triggerAt.toEpochMilli())
+            val am = alarmManager
+            if (am != null) {
+                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerMillis, pendingIntent)
+            }
+            ScheduleOutcome.Scheduled(item.id, item.deepLink)
+        } catch (_: SecurityException) {
+            ScheduleOutcome.Denied(NotificationPermissionState.Denied)
+        }
+    }
+
+    @Synchronized
+    override fun cancel(id: String, accountScope: String): Boolean {
+        if (accountScope.isBlank()) return false
+        val hash = ReminderIds.accountHash(accountScope)
+        val current = loadAccount(hash)
+        val target = current.singleOrNull { it.id == id } ?: return false
+        cancelSystem(target)
+        saveAccount(hash, current.filterNot { it.id == id })
+        return true
+    }
+
+    @Synchronized
+    override fun cancelForKind(kind: Kind, accountScope: String): Int {
+        if (accountScope.isBlank()) return 0
+        val hash = ReminderIds.accountHash(accountScope)
+        val current = loadAccount(hash)
+        val (matched, remaining) = current.partition { it.kind == kind }
+        matched.forEach(::cancelSystem)
+        saveAccount(hash, remaining)
+        return matched.size
+    }
+
+    @Synchronized
+    override fun cancelAllForAccount(accountScope: String): Int {
+        if (accountScope.isBlank()) return 0
+        val hash = ReminderIds.accountHash(accountScope)
+        val current = loadAccount(hash)
+        current.forEach(::cancelSystem)
+        prefs.edit().remove(hash).apply()
+        return current.size
+    }
+
+    @Synchronized
+    override fun pending(accountScope: String): List<ScheduledReminder> {
+        if (accountScope.isBlank()) return emptyList()
+        return loadAccount(ReminderIds.accountHash(accountScope))
+    }
+
+    override fun deliver(id: String, accountScope: String, now: Instant, zone: ZoneId): Boolean {
+        if (permissionState() != NotificationPermissionState.Granted || accountScope.isBlank()) return false
+        val hash = ReminderIds.accountHash(accountScope)
+        val item = loadAccount(hash).singleOrNull { it.id == id } ?: return false
+        if (item.deepLink.isExpired(now) || item.deepLink.isStaleDay(now, zone) || !item.expiresAt.isAfter(now)) {
+            cancel(id, accountScope)
+            return false
+        }
+        return postNotification(item)
+    }
+
+    private fun buildFireIntent(item: ScheduledReminder): Intent = Intent(ReminderContracts.ACTION_FIRE).apply {
+        setPackage(appContext.packageName)
+        if (!receiverClassName.isNullOrBlank()) setClassName(appContext.packageName, receiverClassName)
+        putExtra(ReminderContracts.EXTRA_PAYLOAD, item.deepLink.encode())
+        putExtra(ReminderContracts.EXTRA_NOTIFICATION_ID, item.notificationIntId)
+    }
+
+    private fun postNotification(item: ScheduledReminder): Boolean {
+        val nm = manager ?: return false
+        ensureChannel()
+        val openIntent = Intent(ReminderContracts.ACTION_OPEN).apply {
+            setPackage(appContext.packageName)
+            if (!activityClassName.isNullOrBlank()) setClassName(appContext.packageName, activityClassName)
+            flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            putExtra(ReminderContracts.EXTRA_PAYLOAD, item.deepLink.encode())
+        }
+        val contentIntent = PendingIntent.getActivity(
+            appContext,
+            item.notificationIntId,
+            openIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val notification = Notification.Builder(appContext, ReminderContracts.CHANNEL_ID)
+            .setSmallIcon(android.R.drawable.ic_popup_reminder)
+            .setContentTitle(item.title)
+            .setContentText(item.body)
+            .setAutoCancel(true)
+            .setContentIntent(contentIntent)
+            .build()
+        return try {
+            nm.notify(item.notificationIntId, notification)
+            true
+        } catch (_: SecurityException) {
+            false
+        }
+    }
+
+    private fun cancelSystem(item: ScheduledReminder) {
+        manager?.cancel(item.notificationIntId)
+        val pendingIntent = PendingIntent.getBroadcast(
+            appContext,
+            item.notificationIntId,
+            buildFireIntent(item),
+            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE,
+        )
+        if (pendingIntent != null) {
+            alarmManager?.cancel(pendingIntent)
+            pendingIntent.cancel()
+        }
+    }
+
+    private fun loadAccount(accountHash: String): List<ScheduledReminder> {
+        val raw = prefs.getString(accountHash, null) ?: return emptyList()
+        return try {
+            val array = JSONArray(raw)
+            buildList {
+                for (i in 0 until array.length()) {
+                    ScheduledReminder.decode(array.getString(i))?.let(::add)
+                }
+            }
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+
+    private fun saveAccount(accountHash: String, items: List<ScheduledReminder>): Boolean {
+        val array = JSONArray()
+        items.forEach { array.put(it.encode()) }
+        return prefs.edit().putString(accountHash, array.toString()).commit()
+    }
+
+    companion object {
+        private const val PREFS_NAME = "g2c_trip_reminder_schedule"
+    }
+}
+
+/**
+ * Entry point for Wave 2's `hk`-only BroadcastReceiver to safely validate and deliver fired alarms.
+ */
+internal object ReminderFireHandler {
+    fun onReceive(
+        context: Context,
+        intent: Intent,
+        currentScope: String?,
+        mutedKinds: Set<Kind>,
+        dismissedIds: Map<String, Instant>,
+        activityClassName: String? = null,
+        now: Instant = Instant.now(),
+        zone: ZoneId = REMINDER_CHINA_ZONE,
+    ): Boolean {
+        if (intent.action != ReminderContracts.ACTION_FIRE) return false
+        val scope = currentScope?.takeIf { it.isNotBlank() } ?: return false
+        val payload = intent.getStringExtra(ReminderContracts.EXTRA_PAYLOAD) ?: return false
+        val link = ReminderDeepLink.decode(payload) ?: return false
+        if (!link.matchesAccount(scope)) return false
+        if (link.kind in mutedKinds) return false
+        if (dismissedIds[link.reminderId]?.isAfter(now) == true) return false
+        if (link.isExpired(now) || link.isStaleDay(now, zone)) return false
+        val scheduler = AndroidReminderNotificationScheduler(context, activityClassName = activityClassName)
+        val id = if (link.targetType == ReminderTargetType.SightBooking) {
+            ReminderIds.forSightBooking(scope, link.stopId, link.scheduledDay)
+        } else {
+            ReminderIds.forTripReminder(scope, link.reminderId)
+        }
+        return scheduler.deliver(id, scope, now, zone)
+    }
+}
+
+@Composable
+internal fun rememberReminderScheduler(isProbe: Boolean): ReminderNotificationScheduler {
+    val context = LocalContext.current
+    val useProbe = isProbe || context.packageName.endsWith(".hkprobe")
+    return remember(useProbe, context) {
+        if (useProbe) ProbeReminderRegistry.scheduler
+        else AndroidReminderNotificationScheduler(
+            context,
+            receiverClassName = "cn.go2china.android.ReminderNotificationReceiver",
+            activityClassName = "cn.go2china.android.HongKongActivity",
+        )
+    }
+}
+
+internal fun NotificationPermissionState.statusText(zh: Boolean, isProbe: Boolean): String = when (this) {
+    NotificationPermissionState.Granted ->
+        if (isProbe) { if (zh) "模拟已授权（hkProbe 零权限）" else "Simulated granted (hkProbe zero permission)" }
+        else { if (zh) "已允许系统通知" else "Notifications allowed" }
+    NotificationPermissionState.Denied ->
+        if (zh) "通知权限未开启" else "Notifications denied"
+    NotificationPermissionState.ChannelDisabled ->
+        if (zh) "通知渠道已关闭" else "Notification channel disabled"
+    NotificationPermissionState.Unavailable ->
+        if (zh) "当前设备通知不可用" else "Notifications unavailable"
+}
+
+internal fun ScheduleOutcome.messageText(zh: Boolean): String = when (this) {
+    is ScheduleOutcome.Scheduled -> if (zh) "已在本机调度提醒通知" else "Local reminder notification scheduled"
+    is ScheduleOutcome.Denied -> if (zh) "未开启通知权限，仅在应用内显示" else "Notifications denied. In-app card only."
+    ScheduleOutcome.Muted -> if (zh) "该类别已静音，未调度通知" else "Category muted. Notification not scheduled."
+    ScheduleOutcome.Expired -> if (zh) "提醒已过期或跨日失效，未调度" else "Reminder expired or past its date."
+    ScheduleOutcome.InvalidSession -> if (zh) "会话已变化，未调度" else "Session changed. Not scheduled."
+    ScheduleOutcome.LimitReached -> if (zh) "已达本机提醒上限（60 条）" else "Local reminder limit reached (60)."
+    is ScheduleOutcome.Failed -> if (zh) "调度失败，请重试" else "Could not schedule reminder. Try again."
+}
 
 @Composable
 internal fun visibleReminders(api: Trips, rows: List<Reminder>): List<Reminder> {
@@ -27,17 +316,68 @@ internal fun TripReminderPanel(
     api: Trips, journey: Journey, vault: Roadbook, guide: TripGuide?, language: String, busy: Boolean,
     read: (() -> String) -> Unit, refresh: () -> Unit, confirm: (Prompt) -> Unit,
     jump: (ReminderTarget) -> Unit,
+    scheduler: ReminderNotificationScheduler? = null,
+    pendingDeepLink: String? = null,
+    onConsumeDeepLink: () -> Unit = {},
 ) {
     val zh = language == "zh"
+    val context = LocalContext.current
+    val isProbe = context.packageName.endsWith(".hkprobe")
+    val defaultScheduler = rememberReminderScheduler(isProbe)
+    val activeScheduler = scheduler ?: defaultScheduler
+    LaunchedEffect(api.scope, isProbe) {
+        if (isProbe) ProbeReminderRegistry.syncAccount(api.scope)
+    }
+
     fun title(kind: Kind) = if (kind == Kind.closed_day) {
         if (zh) "闭馆提醒" else "Closures"
     } else if (zh) "放票提醒" else "Ticket releases"
 
-    val board = remember(api, guide, language) { TripAlerts(journey, vault) }
+    val board = remember(api, guide, language, activeScheduler) { TripAlerts(journey, vault, activeScheduler) }
     var choices by remember(api) { mutableStateOf<AlertChoices?>(null) }
     var records by remember(board) { mutableStateOf<List<Reminder>?>(null) }
+    var notice by remember(api, guide) { mutableStateOf<String?>(null) }
+    var scheduleTick by remember(api, guide) { mutableIntStateOf(0) }
+    var permissionState by remember(activeScheduler, scheduleTick) {
+        mutableStateOf(activeScheduler.permissionState())
+    }
+
+    fun handleDeepLink(rawPayload: String) {
+        val currentGuide = guide
+        if (currentGuide == null) {
+            notice = if (zh) "请先读取当前出行后再核对提醒跳转。" else "Load the current trip before opening a reminder link."
+            return
+        }
+        read {
+            when (val result = board.resolveDeepLink(rawPayload, currentGuide)) {
+                is ReminderRouteResult.Navigate -> {
+                    notice = null
+                    jump(result.target)
+                    ""
+                }
+                is ReminderRouteResult.OpenSightBooking -> {
+                    notice = ReminderRouteRejection.UnsupportedKind.let { if (zh) it.zh else it.en }
+                    ""
+                }
+                is ReminderRouteResult.Rejected -> {
+                    notice = if (zh) result.detailZh else result.detailEn
+                    ""
+                }
+            }
+        }
+    }
+
+    LaunchedEffect(pendingDeepLink, guide) {
+        val raw = pendingDeepLink ?: return@LaunchedEffect
+        if (guide != null) {
+            handleDeepLink(raw)
+            onConsumeDeepLink()
+        }
+    }
+
     fun settings() = read {
         choices = vault.alertChoices()
+        permissionState = activeScheduler.permissionState()
         ""
     }
     var attempted by remember(api) { mutableStateOf(false) }
@@ -51,22 +391,51 @@ internal fun TripReminderPanel(
     fun change(kind: Kind, mute: Boolean, record: Reminder? = null) {
         val label = title(kind)
         val body = if (mute) {
-            if (zh) "本机上的当前账号将不再显示这类提醒。可在此恢复。" else
-                "Hide this category for this account on this device. You can turn it back on here."
+            if (zh) "本机上的当前账号将不再显示这类提醒，并取消已调度的本机通知。可在此恢复。" else
+                "Hide this category and cancel its scheduled notifications for this account on this device. You can turn it back on here."
         } else if (zh) "下次读取提醒时会包含此类别。" else "Include this category the next time you check."
         confirm(Prompt(label, body, if (mute) (if (zh) "静音" else "Mute") else if (zh) "恢复" else "Unmute",
             updateJourney = false) {
             val updated = board.setMuted(kind, mute, record)
             choices = updated
             records = if (mute) records?.filter { it.kind != kind } else null
-            if (mute) (if (zh) "已静音 · $label" else "Muted · $label")
+            scheduleTick++
+            if (mute) (if (zh) "已静音并取消通知 · $label" else "Muted & cancelled · $label")
             else if (zh) "已恢复 · $label" else "Unmuted · $label"
         })
     }
 
     if (guide != null) SectionTitle(guide.title)
-    Hint(if (zh) "只在应用内显示，不会发送系统通知。静音设置仅保存在本机当前账号。" else
-        "In-app only. No system notifications. Mute settings apply to this account on this device.")
+    Hint(if (isProbe) {
+        if (zh) "hkProbe 零权限演示：使用内存模拟通知调度与回跳校验，不会申请或发送系统通知。"
+        else "hkProbe zero-permission demo: uses in-memory scheduling and deep-link checks without OS notifications."
+    } else {
+        if (zh) "静音与调度仅保存在本机当前账号，不会上传。系统通知需授权后才投递。"
+        else "Mute and schedule state stays on this device for this account only. OS alerts require permission."
+    })
+    Paper {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(if (zh) "通知权限状态" else "Notification permission")
+                Hint(permissionState.statusText(zh, isProbe))
+            }
+            if (isProbe && activeScheduler is InMemoryReminderScheduler) {
+                TextButton({
+                    activeScheduler.simulatedPermission =
+                        if (activeScheduler.simulatedPermission == NotificationPermissionState.Granted)
+                            NotificationPermissionState.Denied else NotificationPermissionState.Granted
+                    scheduleTick++
+                    permissionState = activeScheduler.permissionState()
+                }) {
+                    Text(if (permissionState == NotificationPermissionState.Granted)
+                        (if (zh) "模拟拒绝" else "Simulate denied") else if (zh) "模拟允许" else "Simulate granted")
+                }
+            }
+        }
+    }
+    notice?.let { msg ->
+        Text(msg, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+    }
     val state = choices
     if (state == null) {
         if (!busy) PlumButton(if (zh) "读取本机设置" else "Read local settings", click = ::settings)
@@ -76,10 +445,12 @@ internal fun TripReminderPanel(
         } else if (state.enabled.isNotEmpty()) {
             PlumButton(if (zh) "查看闭馆和放票提醒" else "Check closures and ticket releases", !busy) {
                 records = null
+                notice = null
                 read {
                     val found = board.load(guide, language)
                     api.active()
                     records = found
+                    scheduleTick++
                     ""
                 }
             }
@@ -89,17 +460,99 @@ internal fun TripReminderPanel(
                 for (record in rows) {
                     val target = guide.reminderTarget(record) ?: continue
                     val day = target.day.number
+                    val scheduled = remember(record, scheduleTick) { board.isNotificationScheduled(record) }
                     Paper {
                         SectionTitle(record.title ?: title(record.kind))
                         Hint("${record.day} · ${target.stop.name(zh)}")
                         record.body?.let { Text(it) }
-                        TextButton({
-                            read {
-                                jump(board.target(record))
-                                ""
+                        Hint(if (scheduled) (if (zh) "状态：已调度本机通知" else "Status: local notification scheduled")
+                            else if (zh) "状态：仅应用内卡片" else "Status: in-app card only")
+                        Row(Modifier.fillMaxWidth()) {
+                            TextButton({
+                                read {
+                                    if (scheduled) {
+                                        board.cancelNotification(record)
+                                        scheduleTick++
+                                        notice = if (zh) "已取消本机通知" else "Local notification cancelled"
+                                    } else {
+                                        val outcome = board.scheduleNotification(record, language)
+                                        scheduleTick++
+                                        notice = outcome.messageText(zh)
+                                    }
+                                    ""
+                                }
+                            }, Modifier.weight(1f), enabled = !busy) {
+                                Text(if (scheduled) (if (zh) "取消通知" else "Cancel alert")
+                                    else if (zh) "设为通知" else "Schedule alert")
                             }
-                        }, enabled = !busy) {
-                            Text(if (zh) "查看第 $day 天 · ${target.stop.zh}" else "View day $day · ${target.stop.en}")
+                            TextButton({
+                                read {
+                                    jump(board.target(record))
+                                    ""
+                                }
+                            }, Modifier.weight(1f), enabled = !busy) {
+                                Text(if (zh) "查看第 $day 天 · ${target.stop.zh}" else "View day $day · ${target.stop.en}")
+                            }
+                        }
+                        if (isProbe) {
+                            Row(Modifier.fillMaxWidth()) {
+                                TextButton({
+                                    val payload = runCatching { board.buildDeepLink(record).encode() }.getOrNull()
+                                    if (payload != null) handleDeepLink(payload)
+                                }, Modifier.weight(1f), enabled = !busy) {
+                                    Text(if (zh) "模拟系统通知点击回跳" else "Simulate notification tap")
+                                }
+                                TextButton({
+                                    val wrongAccount = ReminderDeepLink.create(
+                                        accountScope = "other-account-probe",
+                                        tripId = guide.revision.tripId,
+                                        dayIndex = target.day.number,
+                                        stopId = target.stop.id,
+                                        reminderId = record.dismissKey,
+                                        kind = record.kind,
+                                        scheduledDay = record.day,
+                                        expiresAt = record.expires,
+                                        tripVersion = guide.revision.version,
+                                    ).encode()
+                                    handleDeepLink(wrongAccount)
+                                }, Modifier.weight(1f), enabled = !busy) {
+                                    Text(if (zh) "模拟跨号拒跳" else "Simulate wrong account")
+                                }
+                            }
+                            Row(Modifier.fillMaxWidth()) {
+                                TextButton({
+                                    val expired = ReminderDeepLink.create(
+                                        accountScope = guide.owner.scope,
+                                        tripId = guide.revision.tripId,
+                                        dayIndex = target.day.number,
+                                        stopId = target.stop.id,
+                                        reminderId = record.dismissKey,
+                                        kind = record.kind,
+                                        scheduledDay = record.day.minusDays(1),
+                                        expiresAt = api.clock().minusSeconds(60),
+                                        tripVersion = guide.revision.version,
+                                    ).encode()
+                                    handleDeepLink(expired)
+                                }, Modifier.weight(1f), enabled = !busy) {
+                                    Text(if (zh) "模拟过期拒跳" else "Simulate expired")
+                                }
+                                TextButton({
+                                    val staleLink = ReminderDeepLink.create(
+                                        accountScope = guide.owner.scope,
+                                        tripId = guide.revision.tripId,
+                                        dayIndex = target.day.number,
+                                        stopId = target.stop.id,
+                                        reminderId = record.dismissKey,
+                                        kind = record.kind,
+                                        scheduledDay = api.clock().atZone(REMINDER_CHINA_ZONE).toLocalDate().minusDays(1),
+                                        expiresAt = record.expires,
+                                        tripVersion = guide.revision.version,
+                                    ).encode()
+                                    handleDeepLink(staleLink)
+                                }, Modifier.weight(1f), enabled = !busy) {
+                                    Text(if (zh) "模拟跨日拒跳" else "Simulate stale day")
+                                }
+                            }
                         }
                         if (record.canMute || record.canDismiss) Row(Modifier.fillMaxWidth()) {
                             if (record.canMute) TextButton({ change(record.kind, true, record) },
@@ -108,7 +561,8 @@ internal fun TripReminderPanel(
                                 read {
                                     choices = board.dismiss(record)
                                     records = batch - record
-                                    if (zh) "已收起这条提醒" else "Reminder dismissed"
+                                    scheduleTick++
+                                    if (zh) "已收起这条提醒并取消通知" else "Reminder dismissed & alert cancelled"
                                 }
                             }, Modifier.weight(1f), enabled = !busy) { Text(if (zh) "收起" else "Dismiss") }
                         }
@@ -123,7 +577,7 @@ internal fun TripReminderPanel(
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(title(kind))
-                        Hint(if (muted) (if (zh) "已静音" else "Muted") else if (zh) "应用内" else "In app")
+                        Hint(if (muted) (if (zh) "已静音" else "Muted") else if (zh) "应用内 / 可设通知" else "In app / alertable")
                     }
                     TextButton({ change(kind, !muted) }, enabled = !busy) {
                         Text(if (muted) (if (zh) "恢复" else "Unmute") else if (zh) "静音" else "Mute")

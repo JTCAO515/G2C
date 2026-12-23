@@ -50,6 +50,14 @@ internal fun Dish.dietFlag(food: Food): MenuDietFlag {
     }
 }
 
+internal fun Dish.spiceLabel(zh: Boolean): String = when (spice) {
+    0 -> if (zh) "辣度：不辣（0/3）" else "Spice: none (0/3)"
+    1 -> if (zh) "辣度：微辣（1/3）" else "Spice: mild (1/3)"
+    2 -> if (zh) "辣度：中辣（2/3）" else "Spice: medium (2/3)"
+    3 -> if (zh) "辣度：重辣（3/3）" else "Spice: hot (3/3)"
+    else -> if (zh) "辣度：未知" else "Spice: unknown"
+}
+
 internal fun Dish.dietNotice(flag: MenuDietFlag, foods: List<Food>, zh: Boolean): String {
     val labels = foods.map { food ->
         when {

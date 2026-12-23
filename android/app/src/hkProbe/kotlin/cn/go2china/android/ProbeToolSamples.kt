@@ -23,7 +23,7 @@ internal val examplePhrases = linkedMapOf(
 )
 
 internal enum class ExampleImage {
-    Menu, English, Chinese, Product, Reference;
+    Menu, MenuSpice, English, Chinese, Product, Reference;
 
     // Only a locally rendered example can seed the offline response matcher.
     @Volatile private var encoded: String? = null
@@ -77,6 +77,16 @@ internal enum class ExampleImage {
             }
             paint.textSize = 24f
             canvas.drawText("…    —    ?", 40f, 358f, paint)
+        } else if (this == MenuSpice) {
+            paint.textSize = 26f
+            for ((index, item) in menuSpiceItems.withIndex()) {
+                val baseline = 122f + 46f * index
+                val tag = item.spice?.let { " [辣$it/3]" } ?: " [未知]"
+                canvas.drawText(item.zh + tag, 40f, baseline, paint)
+                canvas.drawText(item.price, 472f, baseline, paint)
+            }
+            paint.textSize = 22f
+            canvas.drawText("…    —    ?", 40f, 368f, paint)
         } else {
             paint.textSize = 42f
             signLines.forEachIndexed { index, line ->
@@ -98,6 +108,11 @@ internal object ProbeToolSamples : ToolSamples {
         Tool.Image, Tool.Layout -> if (source == "zh") ExampleImage.Chinese else ExampleImage.English
         else -> error("This tool has no photo example")
     }.render()
+
+    override fun extraPhotos(tool: Tool, source: String?, zh: Boolean): List<Pair<String, () -> Media>> =
+        if (tool == Tool.Menu) listOf(
+            (if (zh) "辣度 0–3 与未知示例" else "Spice 0–3 & unknown sample") to { ExampleImage.MenuSpice.render() },
+        ) else emptyList()
 
     override fun choices(tool: Tool, source: String?, zh: Boolean, essentials: Boolean): List<ToolExample> {
         fun sample(cn: String, en: String, vararg fields: Pair<Field, String>) =
