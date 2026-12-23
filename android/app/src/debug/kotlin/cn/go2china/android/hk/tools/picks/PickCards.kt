@@ -74,13 +74,9 @@ private fun Emblem(palette: Palette, diameter: Dp) {
 }
 
 @Composable
-private fun Artwork(place: Pick, zh: Boolean, height: Dp, editorial: @Composable () -> Unit) {
+private fun rememberArtwork(place: Pick): ImageBitmap? {
     val assets = LocalContext.current.assets
-    val file = place.thumbnail
-    if (file == null) {
-        editorial()
-        return
-    }
+    val file = place.thumbnail ?: return null
     val image by produceState<ImageBitmap?>(null, file) {
         value = withContext(Dispatchers.IO) {
             try {
@@ -90,7 +86,12 @@ private fun Artwork(place: Pick, zh: Boolean, height: Dp, editorial: @Composable
             }
         }
     }
-    val bitmap = image
+    return image
+}
+
+@Composable
+private fun Artwork(place: Pick, zh: Boolean, height: Dp, editorial: @Composable () -> Unit) {
+    val bitmap = rememberArtwork(place)
     if (bitmap == null) editorial() else Box(Modifier.fillMaxWidth().height(height)) {
         Image(bitmap, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         Text(if (zh) "示意图" else "Illustration",
@@ -153,8 +154,10 @@ internal fun Alternative(place: Pick, first: Pick, zh: Boolean, open: () -> Unit
     Surface(onClick = open, shape = RoundedCornerShape(18.dp), border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
         Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            val bitmap = rememberArtwork(place)
             Box(Modifier.width(if (place.thumbnail == null) 38.dp else 80.dp)) {
-                Artwork(place, zh, 76.dp) { Emblem(place.palette, 38.dp) }
+                if (bitmap == null) Emblem(place.palette, 38.dp)
+                else Image(bitmap, null, Modifier.fillMaxWidth().height(76.dp), contentScale = ContentScale.Crop)
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(place.name(zh), style = MaterialTheme.typography.titleMedium)
@@ -162,6 +165,10 @@ internal fun Alternative(place: Pick, first: Pick, zh: Boolean, open: () -> Unit
                 val caption = listOfNotNull(cities.getValue(place.city)(zh), place.guidePrice(zh) ?: kinds.getValue(place.kind)(zh),
                     place.comparison(first, zh))
                 Text(caption.joinToString(" · "), style = MaterialTheme.typography.labelMedium, color = place.palette.ink)
+                if (bitmap != null) {
+                    Text(if (zh) "示意图" else "Illustration", style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
             Icon(Icons.AutoMirrored.Filled.ArrowForward, null, Modifier.size(17.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
