@@ -10,7 +10,7 @@
 | City | Overlay file | Core entries | `Lio Recommended` | Non-featured | Fact slots (`unknown`) | `Verified by Lio` | Bytes |
 |---|---|---:|---:|---:|---:|---:|---:|
 | `shanghai` | `knowledge/places/picks/shanghai.overlay.v1.json` | 32 | 13 | 19 | 36 | 0 | 8674 |
-| `beijing` | `knowledge/places/picks/beijing.overlay.v1.json` | 49 | 21 | 28 | 68 | 0 | 14282 |
+| `beijing` | `knowledge/places/picks/beijing.overlay.v1.json` | 49 | 21 | 28 | 68 | 0 | 14276 |
 
 ### Accepted `LioPlaces.v1.json` Breakdown (Current Baseline)
 

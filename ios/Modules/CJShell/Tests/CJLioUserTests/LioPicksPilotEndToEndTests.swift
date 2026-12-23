@@ -9,8 +9,33 @@ struct LioPicksPilotEndToEndTests {
     private static let baseTime: Int64 = 1_798_000_000 // 2026-12-23 UTC
     private static let defaultExpiry: Int64 = baseTime + 14 * 86_400
 
+    // Mirrors both Chinese and English banned vocabulary from LioCopyTests.swift.
     private static let bannedCopyPattern =
-        #"(?<![A-Za-z])(?:run|needs|unknown|scope|receipt|delivery|context|candidate|query|reconcil(?:e|iation)|backend|payload|idempotenc(?:y|e)|(?:version|request)\s+(?:number|id)|original\s+(?:request|action|operation)|(?:check|read|verify)\s+(?:the\s+)?result|pending\s+#\d+)(?![A-Za-z])"#
+        #"原|运行|投递|上下文|回执|候选|版本号|核实|对账|读取|查询|确认结果|待\s*#\d+|(?<![A-Za-z])(?:run|needs|unknown|scope|receipt|delivery|context|candidate|query|reconcil(?:e|iation)|backend|payload|idempotenc(?:y|e)|(?:version|request)\s+(?:number|id)|original\s+(?:request|action|operation)|(?:check|read|verify)\s+(?:the\s+)?result|pending\s+#\d+)(?![A-Za-z])"#
+
+    private struct PilotTestVectors: Decodable {
+        let schema: String
+        let purpose: String
+        let publicKeyB64: String
+        let minBuild: Int
+        let revision: Int
+        let issuedAt: Int64
+        let expiresAt: Int64
+        let now: Int64
+        let envelopes: [String: String]
+
+        enum CodingKeys: String, CodingKey {
+            case schema
+            case purpose
+            case publicKeyB64 = "public_key_b64"
+            case minBuild = "min_build"
+            case revision
+            case issuedAt = "issued_at"
+            case expiresAt = "expires_at"
+            case now
+            case envelopes
+        }
+    }
 
     private func repoRoot() -> URL {
         URL(fileURLWithPath: #filePath)
@@ -60,27 +85,44 @@ struct LioPicksPilotEndToEndTests {
         )
     }
 
-    private func locatePythonWithCryptography() -> String? {
-        let candidates: [String?] = [
-            ProcessInfo.processInfo.environment["G2C_PYTHON"],
-            repoRoot().appending(path: ".venv/bin/python3").path,
-            "/opt/homebrew/bin/python3",
-            "/usr/bin/python3",
-        ]
-        for case let candidate? in candidates {
-            guard FileManager.default.isExecutableFile(atPath: candidate) else { continue }
-            let probe = Process()
-            probe.executableURL = URL(fileURLWithPath: candidate)
-            probe.arguments = ["-c", "import cryptography"]
-            probe.standardOutput = Pipe()
-            probe.standardError = Pipe()
-            guard (try? probe.run()) != nil else { continue }
-            probe.waitUntilExit()
-            if probe.terminationStatus == 0 {
-                return candidate
-            }
+    private func mutateOverlayEntry(
+        _ raw: Data,
+        placeID: String,
+        recommended: Bool,
+        reason: String?
+    ) throws -> Data {
+        var root = try #require(JSONSerialization.jsonObject(with: raw) as? [String: Any])
+        var entries = try #require(root["entries"] as? [String: Any])
+        var entry = try #require(entries[placeID] as? [String: Any])
+        entry["editorial_recommended"] = recommended
+        entry["editorial_reason"] = reason ?? NSNull()
+        entries[placeID] = entry
+        root["entries"] = entries
+        return try JSONSerialization.data(withJSONObject: root, options: [.sortedKeys])
+    }
+
+    private func requireExplicitG2CPython() throws -> String? {
+        guard let configured = ProcessInfo.processInfo.environment["G2C_PYTHON"] else {
+            return nil
         }
-        return nil
+        guard !configured.isEmpty, FileManager.default.isExecutableFile(atPath: configured) else {
+            Issue.record("G2C_PYTHON is set but not executable: \(configured)")
+            throw LioPicksOverlayStore.Failure.notConfigured
+        }
+        let probe = Process()
+        probe.executableURL = URL(fileURLWithPath: configured)
+        probe.arguments = ["-c", "import cryptography"]
+        let stderr = Pipe()
+        probe.standardOutput = Pipe()
+        probe.standardError = stderr
+        try probe.run()
+        probe.waitUntilExit()
+        guard probe.terminationStatus == 0 else {
+            let errText = String(decoding: stderr.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+            Issue.record("G2C_PYTHON lacks cryptography: \(errText)")
+            throw LioPicksOverlayStore.Failure.notConfigured
+        }
+        return configured
     }
 
     private func signWithPythonPackager(
@@ -190,6 +232,14 @@ struct LioPicksPilotEndToEndTests {
                 expectedTotal: expectedTotal,
                 asOf: asOf
             )
+            if city == "beijing" {
+                let hotelReason = try #require(picks.item(id: "pl_bj_haidianyalexuan")?.editorial.reason)
+                #expect(hotelReason.contains("Landianchang Station"))
+                #expect(!hotelReason.contains("Landiancang"))
+                let foodReason = try #require(picks.item(id: "pl_bj_baikuilaohao_jiaodaokou")?.editorial.reason)
+                #expect(foodReason.contains("roast mutton"))
+                #expect(!foodReason.contains("braised lamb"))
+            }
         }
     }
 
@@ -245,13 +295,9 @@ struct LioPicksPilotEndToEndTests {
         }
 
         // Rev 2 revokes one Shanghai recommendation (pl_sh_qibao) while keeping Beijing untouched.
-        let shRev2Text = String(decoding: shRaw, as: UTF8.self)
-            .replacingOccurrences(
-                of: "\"pl_sh_qibao\":{\"editorial_reason\":\"Canal-side old town in Minhang with stone bridges and lane strolls accessible inside city limits. Trade-off: busier and more compact than farther water towns, and transit from the Bund still takes planning; weekday mornings are calmer.\",\"editorial_recommended\":true,",
-                with: "\"pl_sh_qibao\":{\"editorial_reason\":null,\"editorial_recommended\":false,"
-            )
-        let shRev2Raw = Data(shRev2Text.utf8)
+        let shRev2Raw = try mutateOverlayEntry(shRaw, placeID: "pl_sh_qibao", recommended: false, reason: nil)
         #expect(shRev2Raw != shRaw)
+        _ = try LioPicksOverlay.decode(from: shRev2Raw)
         let shEnv2 = try signEnvelope(privateKey: key, city: "shanghai", revision: 2, overlayData: shRev2Raw)
         #expect(try reloaded.install(shEnv2, city: "shanghai") == .adopted(2))
 
@@ -275,8 +321,89 @@ struct LioPicksPilotEndToEndTests {
         #expect(reloaded.verifiedOverlay(for: "beijing") == nil)
     }
 
-    @Test @MainActor func crossLanguagePythonSignedPilotEnvelopesVerifyInSwiftStore() async throws {
-        guard let python = locatePythonWithCryptography() else {
+    /// Always runs on every Swift runner (no Python or `cryptography` dependency required).
+    /// Verifies exact Python-produced `g2c.content.picks.1` envelopes from `picks_pilot_pack.py`.
+    @Test @MainActor func pythonSignedTestVectorsVerifyInSwiftStore() async throws {
+        let vectorsURL = repoRoot().appending(path: "backend/tests/fixtures/picks_pilot_test_vectors.v1.json")
+        let vectors = try JSONDecoder().decode(PilotTestVectors.self, from: Data(contentsOf: vectorsURL))
+        #expect(vectors.schema == "g2c-picks-pilot-test-vectors.1")
+        #expect(vectors.purpose.contains("TEST-ONLY"))
+        #expect(vectors.minBuild == 105)
+
+        let publicKey = try #require(Data(base64Encoded: vectors.publicKeyB64))
+        #expect(publicKey.count == 32)
+        #expect(publicKey != LioPicksOverlayStore.forbiddenBuild103PublicKey)
+
+        let shEnv = try Data(#require(vectors.envelopes["shanghai"]).utf8)
+        let bjEnv = try Data(#require(vectors.envelopes["beijing"]).utf8)
+        let now = Date(timeIntervalSince1970: TimeInterval(vectors.now))
+
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let cacheDir = dir.appending(path: "cache", directoryHint: .isDirectory)
+        let store = LioPicksOverlayStore(
+            directory: cacheDir,
+            build: 105,
+            publicKey: publicKey,
+            origin: URL(string: "https://api.example.com"),
+            baseCatalog: .current,
+            fetch: { url, _ in
+                switch url.path {
+                case "/v1/picks/shanghai.json": shEnv
+                case "/v1/picks/beijing.json": bjEnv
+                default: Data()
+                }
+            },
+            clock: { now }
+        )
+
+        #expect(try await store.refresh(city: "shanghai") == .adopted(vectors.revision))
+        #expect(try await store.refresh(city: "beijing") == .adopted(vectors.revision))
+        #expect(try await store.refresh(city: "shanghai") == .unchanged(vectors.revision))
+
+        let resolved = LioPicksCatalog(base: .current, overlay: .empty).resolved(using: store, city: nil, asOf: now)
+        try assertHonestPilotCatalog(resolved, city: "shanghai", expectedRecommended: 13, expectedTotal: 32, asOf: now)
+        try assertHonestPilotCatalog(resolved, city: "beijing", expectedRecommended: 21, expectedTotal: 49, asOf: now)
+
+        // Fresh store restores Python-signed envelopes from disk.
+        let reloaded = LioPicksOverlayStore(
+            directory: cacheDir,
+            build: 105,
+            publicKey: publicKey,
+            baseCatalog: .current,
+            clock: { now }
+        )
+        #expect(try reloaded.restore(city: "shanghai") == vectors.revision)
+        #expect(try reloaded.restore(city: "beijing") == vectors.revision)
+
+        // Build 103 public key, wrong city, tampered bytes, and expiry are all rejected.
+        let b103Key = try #require(Data(base64Encoded: LioPicksOverlayStore.forbiddenBuild103PublicKeyBase64))
+        #expect(throws: LioPicksOverlayStore.Failure.forbiddenBuild103Key) {
+            try LioPicksOverlayStore.verifyEnvelope(shEnv, publicKey: b103Key, city: "shanghai", build: 105, now: now, catalog: .current)
+        }
+        #expect(throws: LioPicksOverlayStore.Failure.cityMismatch) {
+            try LioPicksOverlayStore.verifyEnvelope(shEnv, publicKey: publicKey, city: "beijing", build: 105, now: now, catalog: .current)
+        }
+        #expect(throws: LioPicksOverlayStore.Failure.expiredOrNotYetValid) {
+            try LioPicksOverlayStore.verifyEnvelope(
+                shEnv,
+                publicKey: publicKey,
+                city: "shanghai",
+                build: 105,
+                now: Date(timeIntervalSince1970: TimeInterval(vectors.expiresAt)),
+                catalog: .current
+            )
+        }
+        let tampered = Data(String(decoding: shEnv, as: UTF8.self).replacingOccurrences(of: "\"revision\":1", with: "\"revision\":2").utf8)
+        #expect(throws: LioPicksOverlayStore.Failure.invalidSignature) {
+            try LioPicksOverlayStore.verifyEnvelope(tampered, publicKey: publicKey, city: "shanghai", build: 105, now: now, catalog: .current)
+        }
+    }
+
+    /// Optional live subprocess roundtrip run strictly when `G2C_PYTHON` is explicitly set.
+    /// Fails loudly (never falls back or skips) if `G2C_PYTHON` is invalid or lacks `cryptography`.
+    @Test @MainActor func livePythonPackagerRoundTripWhenG2CPythonIsSet() async throws {
+        guard let python = try requireExplicitG2CPython() else {
             return
         }
         let dir = try makeTempDir()
@@ -339,11 +466,5 @@ struct LioPicksPilotEndToEndTests {
         let resolved = LioPicksCatalog(base: .current, overlay: .empty).resolved(using: store, city: nil, asOf: now)
         try assertHonestPilotCatalog(resolved, city: "shanghai", expectedRecommended: 13, expectedTotal: 32, asOf: now)
         try assertHonestPilotCatalog(resolved, city: "beijing", expectedRecommended: 21, expectedTotal: 49, asOf: now)
-
-        // Check Build 103 public key isolation against Python-signed envelope.
-        let b103Key = try #require(Data(base64Encoded: LioPicksOverlayStore.forbiddenBuild103PublicKeyBase64))
-        #expect(throws: LioPicksOverlayStore.Failure.forbiddenBuild103Key) {
-            try LioPicksOverlayStore.verifyEnvelope(shEnv, publicKey: b103Key, city: "shanghai", build: 105, now: now, catalog: .current)
-        }
     }
 }

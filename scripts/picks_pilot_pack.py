@@ -18,7 +18,9 @@ import hashlib
 import json
 import os
 import re
+import stat
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -58,9 +60,23 @@ def overlay_path(city: str, picks_dir: Path = PICKS_DIR) -> Path:
 
 
 def _read_regular(path: Path, limit: int) -> bytes:
-    if not path.is_file():
-        raise proto.PicksProtocolError("missing_file")
-    return proto._read_regular_file(path, limit)
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, "rb") as stream:
+        info = os.fstat(fd)
+        if not (stat.S_ISREG(info.st_mode) and 0 < info.st_size <= limit):
+            raise proto.PicksProtocolError("input_file")
+        raw = stream.read(limit + 1)
+    if len(raw) != info.st_size:
+        raise proto.PicksProtocolError("input_file")
+    return raw
+
+
+def _ensure_output_absent(path: Path) -> None:
+    try:
+        os.lstat(path)
+    except FileNotFoundError:
+        return
+    raise proto.PicksProtocolError("output_exists")
 
 
 def validate_pilot_overlay_bytes(
@@ -237,7 +253,11 @@ def main(argv: list[str] | None = None) -> None:
 
     p_val = sub.add_parser("validate", allow_abbrev=False)
     p_val.add_argument("--picks-dir", type=Path, default=PICKS_DIR)
-    p_val.add_argument("--allow-verified", action="store_true")
+    p_val.add_argument(
+        "--allow-verified",
+        action="store_true",
+        help="Disable v1 all-unknown honesty check; use ONLY with real human verification records.",
+    )
 
     p_cand = sub.add_parser("check-candidates", allow_abbrev=False)
     p_cand.add_argument("--manifest", type=Path, default=CANDIDATES_MANIFEST_PATH)
@@ -251,13 +271,18 @@ def main(argv: list[str] | None = None) -> None:
     p_pack.add_argument("--expires-at", type=int, required=True)
     p_pack.add_argument("--out", type=Path, required=True)
     p_pack.add_argument("--key-fd", type=int, default=3)
-    p_pack.add_argument("--allow-verified", action="store_true")
+    p_pack.add_argument(
+        "--allow-verified",
+        action="store_true",
+        help="Disable v1 all-unknown honesty check; use ONLY with real human verification records.",
+    )
 
     p_ver = sub.add_parser("verify", allow_abbrev=False)
     p_ver.add_argument("--city", choices=PILOT_CITIES, required=True)
     p_ver.add_argument("--envelope", type=Path, required=True)
     p_ver.add_argument("--public-key-b64", required=True)
     p_ver.add_argument("--now", type=int, default=None)
+    p_ver.add_argument("--skip-expiry", action="store_true")
     p_ver.add_argument("--min-revision", type=int, default=1)
 
     args = parser.parse_args(argv)
@@ -278,6 +303,7 @@ def main(argv: list[str] | None = None) -> None:
             output = {"ok": True, **check_candidates_manifest(args.manifest)}
         elif args.command == "pack":
             src = args.overlay or overlay_path(args.city)
+            _ensure_output_absent(args.out)
             raw = _read_regular(src, proto.MAX_OVERLAY_BYTES)
             validate_pilot_overlay_bytes(raw, city=args.city, strict_honesty=not args.allow_verified)
             env_bytes = proto.sign_overlay_with_fd(
@@ -289,10 +315,20 @@ def main(argv: list[str] | None = None) -> None:
                 expires_at=args.expires_at,
                 min_build=args.min_build,
             )
-            with args.out.open("xb") as out:
-                out.write(env_bytes)
-                out.flush()
-                os.fsync(out.fileno())
+            created = False
+            try:
+                with args.out.open("xb") as out:
+                    created = True
+                    out.write(env_bytes)
+                    out.flush()
+                    os.fsync(out.fileno())
+            except BaseException:
+                if created:
+                    try:
+                        args.out.unlink()
+                    except OSError:
+                        pass
+                raise
             output = {
                 "ok": True,
                 "schema": proto.SCHEMA_FEED,
@@ -304,13 +340,18 @@ def main(argv: list[str] | None = None) -> None:
                 "envelope_bytes": len(env_bytes),
             }
         else:
+            if args.min_revision < 1:
+                raise proto.PicksProtocolError("invalid_min_revision")
+            if args.skip_expiry and args.now is not None:
+                raise proto.PicksProtocolError("conflicting_expiry_flags")
+            check_now = None if args.skip_expiry else (int(time.time()) if args.now is None else args.now)
             env_bytes = _read_regular(args.envelope, proto.MAX_ENVELOPE_BYTES)
             pub_raw = proto._decode_b64_strict(args.public_key_b64)
             manifest, overlay = proto.verify_envelope(
                 env_bytes,
                 public_key=pub_raw,
                 city=args.city,
-                now=args.now,
+                now=check_now,
                 min_revision=args.min_revision,
             )
             output = {"ok": True, "manifest": manifest, "entries": len(overlay["entries"])}

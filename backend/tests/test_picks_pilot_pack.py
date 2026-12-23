@@ -142,6 +142,156 @@ def test_candidates_manifest_and_frozen_places_hash_match_repo():
     for forbidden in ("/Users/", "file:///", str(Path.home())):
         assert forbidden not in report_text
 
+    # Confirm Beijing copy matches base library (typo fix + roast mutton).
+    bj_entries = proto.validate_overlay(pilot.overlay_path("beijing").read_bytes(), city="beijing")["entries"]
+    assert "Landianchang Station" in bj_entries["pl_bj_haidianyalexuan"]["editorial_reason"]
+    assert "Landiancang" not in bj_entries["pl_bj_haidianyalexuan"]["editorial_reason"]
+    assert "roast mutton" in bj_entries["pl_bj_baikuilaohao_jiaodaokou"]["editorial_reason"]
+    assert "braised lamb" not in bj_entries["pl_bj_baikuilaohao_jiaodaokou"]["editorial_reason"]
+
+
+def test_committed_cross_language_test_vectors_match_packager_byte_for_byte(tmp_path):
+    vectors_path = ROOT / "backend/tests/fixtures/picks_pilot_test_vectors.v1.json"
+    vectors = json.loads(vectors_path.read_text(encoding="utf-8"))
+    assert vectors["schema"] == "g2c-picks-pilot-test-vectors.1"
+    assert "TEST-ONLY" in vectors["purpose"]
+
+    # Deterministic test-only seed; never committed in fixture and never a production or Build 103 key.
+    seed = sha256(b"g2c-picks-pilot-e2e-test-only-seed-v1").digest()
+    signer = Ed25519PrivateKey.from_private_bytes(seed)
+    pub_raw = signer.public_key().public_bytes_raw()
+    assert pub_raw != proto.FORBIDDEN_B103_PUBLIC_KEY
+    assert b64encode(pub_raw).decode("ascii") == vectors["public_key_b64"]
+
+    key_file = tmp_path / "test_only_seed.bin"
+    key_file.write_bytes(seed)
+    key_file.chmod(0o600)
+
+    for city in ("shanghai", "beijing"):
+        out_file = tmp_path / f"{city}.json"
+        _sign_with_cli(
+            city,
+            pilot.overlay_path(city),
+            out_file,
+            key_file,
+            revision=vectors["revision"],
+            issued_at=vectors["issued_at"],
+            expires_at=vectors["expires_at"],
+            min_build=vectors["min_build"],
+        )
+        assert out_file.read_text(encoding="utf-8") == vectors["envelopes"][city]
+        subprocess.run(
+            [
+                sys.executable, "-B", str(SCRIPT), "verify",
+                "--city", city,
+                "--envelope", str(out_file),
+                "--public-key-b64", vectors["public_key_b64"],
+                "--now", str(vectors["now"]),
+                "--min-revision", str(vectors["revision"]),
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+
+
+def test_cli_hardening_symlinks_output_precheck_and_verify_flags(tmp_path):
+    signer = Ed25519PrivateKey.generate()
+    pub_b64 = b64encode(signer.public_key().public_bytes_raw()).decode("ascii")
+    key_file = tmp_path / "seed.bin"
+    key_file.write_bytes(signer.private_bytes_raw())
+    key_file.chmod(0o600)
+
+    # Pack succeeds once; second pack to same path fails with output_exists before signing.
+    out_file = tmp_path / "shanghai.json"
+    _sign_with_cli("shanghai", pilot.overlay_path("shanghai"), out_file, key_file, revision=1)
+    fd = os.open(key_file, os.O_RDONLY)
+    try:
+        exists_proc = subprocess.run(
+            [
+                sys.executable, "-B", str(SCRIPT), "pack",
+                "--city", "shanghai", "--revision", "1",
+                "--issued-at", str(NOW), "--expires-at", str(EXPIRES),
+                "--out", str(out_file), "--key-fd", str(fd),
+            ],
+            pass_fds=(fd,), capture_output=True, text=True,
+        )
+    finally:
+        os.close(fd)
+    assert exists_proc.returncode == 1 and "output_exists" in exists_proc.stderr
+
+    # Dangling symlink at --out also rejected with output_exists.
+    dangling = tmp_path / "dangling.json"
+    dangling.symlink_to(tmp_path / "does_not_exist.json")
+    fd = os.open(key_file, os.O_RDONLY)
+    try:
+        sym_out = subprocess.run(
+            [
+                sys.executable, "-B", str(SCRIPT), "pack",
+                "--city", "shanghai", "--revision", "1",
+                "--issued-at", str(NOW), "--expires-at", str(EXPIRES),
+                "--out", str(dangling), "--key-fd", str(fd),
+            ],
+            pass_fds=(fd,), capture_output=True, text=True,
+        )
+    finally:
+        os.close(fd)
+    assert sym_out.returncode == 1 and "output_exists" in sym_out.stderr
+
+    # Symlink input rejected via O_NOFOLLOW.
+    sym_in = tmp_path / "overlay_link.json"
+    sym_in.symlink_to(pilot.overlay_path("shanghai"))
+    with pytest.raises(OSError):
+        pilot._read_regular(sym_in, proto.MAX_OVERLAY_BYTES)
+
+    # verify rejects --min-revision < 1 and conflicting --now + --skip-expiry.
+    bad_rev = subprocess.run(
+        [
+            sys.executable, "-B", str(SCRIPT), "verify",
+            "--city", "shanghai", "--envelope", str(out_file),
+            "--public-key-b64", pub_b64, "--now", str(NOW), "--min-revision", "0",
+        ],
+        capture_output=True, text=True,
+    )
+    assert bad_rev.returncode == 1 and "invalid_min_revision" in bad_rev.stderr
+
+    conflict = subprocess.run(
+        [
+            sys.executable, "-B", str(SCRIPT), "verify",
+            "--city", "shanghai", "--envelope", str(out_file),
+            "--public-key-b64", pub_b64, "--now", str(NOW), "--skip-expiry",
+        ],
+        capture_output=True, text=True,
+    )
+    assert conflict.returncode == 1 and "conflicting_expiry_flags" in conflict.stderr
+
+    # Default verify (no --now) enforces expiry rather than skipping it.
+    expired_out = tmp_path / "expired.json"
+    _sign_with_cli(
+        "shanghai", pilot.overlay_path("shanghai"), expired_out, key_file,
+        revision=1, issued_at=1_700_000_000, expires_at=1_700_003_600,
+    )
+    default_exp = subprocess.run(
+        [
+            sys.executable, "-B", str(SCRIPT), "verify",
+            "--city", "shanghai", "--envelope", str(expired_out),
+            "--public-key-b64", pub_b64,
+        ],
+        capture_output=True, text=True,
+    )
+    assert default_exp.returncode == 1 and "expired_or_not_yet_valid" in default_exp.stderr
+
+    # Explicit --skip-expiry skips only expiry check.
+    skip_exp = subprocess.run(
+        [
+            sys.executable, "-B", str(SCRIPT), "verify",
+            "--city", "shanghai", "--envelope", str(expired_out),
+            "--public-key-b64", pub_b64, "--skip-expiry",
+        ],
+        capture_output=True, text=True, check=True,
+    )
+    assert json.loads(skip_exp.stdout)["ok"] is True
+
 
 def test_pilot_pack_and_verify_ed25519_end_to_end_and_rejections(tmp_path):
     signer = Ed25519PrivateKey.generate()
