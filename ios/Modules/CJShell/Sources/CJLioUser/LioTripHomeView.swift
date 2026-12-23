@@ -41,6 +41,7 @@ struct LioTripHome: View {
     @Environment(\.lioHotelFinder) private var hotelFinder
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(LioRouter.self) private var router: LioRouter?
     @Environment(\.openURL) private var openURL
     /// A-8 (#2852): the server's reminder records; nil while the build's reminders are off.
@@ -62,6 +63,7 @@ struct LioTripHome: View {
     @State private var embeddedCanvas: LioTripsEmbeddedCanvasGate.CachedCanvas?
     @State private var selectedMapPointID: String?
     @State private var mapLocateRequest = 0
+    @State private var asksMapLocationConsent = false
     @State private var showsMapLocationAlert = false
     @State private var showsMapNavigationAlert = false
     @State private var showsMapStopList = false
@@ -190,6 +192,7 @@ struct LioTripHome: View {
                 destination(page)
                     .toolbar(.visible, for: .navigationBar)
                     .lioNavigationBarBackground()
+                    .toolbarColorScheme(colorScheme, for: .navigationBar)
             }
         }
         .tint(LioTheme.vermilion)
@@ -220,6 +223,18 @@ struct LioTripHome: View {
         .sheet(item: $sheet, onDismiss: { refresh += 1; continueAfterSheet() }) { sheet in sheetContent(sheet) }
         .sheet(isPresented: $showsEmergencySupport) {
             LioEmergencySupportSheet(language: language, draftStorage: localSupportDraft)
+        }
+        .sheet(isPresented: $asksMapLocationConsent) {
+            LioLocationConsentSheet(
+                language: language,
+                allow: {
+                    asksMapLocationConsent = false
+                    if locationConsent?.allow() == true {
+                        mapLocateRequest += 1
+                    }
+                },
+                decline: { asksMapLocationConsent = false }
+            )
         }
         .sheet(item: $mapDriver) { item in
             let livePlaces = liveMapPlaces()
@@ -307,7 +322,7 @@ struct LioTripHome: View {
             language: language
         )
         return HStack(alignment: .center, spacing: LioTheme.Spacing.sm) {
-            VStack(alignment: .leading, spacing: -6) {
+            VStack(alignment: .leading, spacing: 0) {
                 Text(LioTabCopy.title(.trips, language: language))
                     .font(LioTheme.display(.largeTitle).bold())
                     .foregroundStyle(LioTheme.ink)
@@ -412,7 +427,7 @@ struct LioTripHome: View {
                                     phaseSymbol: phaseSymbol(list.phase), photoOnTop: false,
                                     isHomeVisible: LioTripHomeVisibility.isVisible(
                                         pushed: !path.isEmpty, sheet: sheet != nil, medicalCard: showsMedicalCard,
-                                        confirmsEnd: confirmsEnd, todayMapFullScreen: showsEmergencySupport)) {
+                                        confirmsEnd: confirmsEnd, todayMapFullScreen: showsEmergencySupport || mapDriver != nil)) {
                 header(list)
             } nowCard: {
                 if let now = list.now { nowCard(now, list, nowDate: nowDate) }
@@ -722,7 +737,7 @@ struct LioTripHome: View {
         )
         let selectedPlace = effectiveSelection.flatMap { id in filteredPlaces.first(where: { $0.id == id }) }
 
-        ZStack {
+        Group {
             if let message = scene.emptyMessage {
                 ScrollView {
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
@@ -743,44 +758,60 @@ struct LioTripHome: View {
                         }
                     }
                     .padding(.horizontal, LioTheme.Spacing.md)
-                    .padding(.top, 68)
-                    .padding(.bottom, LioTheme.Spacing.md)
+                    .padding(.vertical, LioTheme.Spacing.sm)
+                }
+                .safeAreaInset(edge: .top, spacing: 0) {
+                    mapOverlayControls(projection: projection, selected: activeFilter)
+                }
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    if !filteredPlaces.isEmpty {
+                        mapBottomStopCard(
+                            selectedPlace: selectedPlace,
+                            places: filteredPlaces,
+                            unplacedCount: scene.unplaced.count,
+                            activeFilter: activeFilter,
+                            templateID: templateID
+                        )
+                    }
                 }
             } else {
-                LioMapKitTripLayer()
-                    .fullViewportContent(
-                        scene: scene,
-                        selectedID: effectiveSelection,
-                        locateRequest: mapLocateRequest,
-                        locationConsent: locationConsent,
-                        onLocationDenied: { showsMapLocationAlert = true }
-                    ) { pointID in
-                        selectedMapPointID = pointID
-                        showsMapStopList = false
-                    }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .accessibilityIdentifier("lio.tripmap.map")
-            }
+                ZStack {
+                    LioMapKitTripLayer()
+                        .fullViewportContent(
+                            scene: scene,
+                            selectedID: effectiveSelection,
+                            locateRequest: mapLocateRequest,
+                            locationConsent: locationConsent,
+                            onConsentNeeded: { asksMapLocationConsent = true },
+                            onLocationDenied: { showsMapLocationAlert = true }
+                        ) { pointID in
+                            selectedMapPointID = pointID
+                            showsMapStopList = false
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .accessibilityIdentifier("lio.tripmap.map")
 
-            VStack(spacing: 0) {
-                mapOverlayControls(projection: projection, selected: activeFilter)
-                if plansUnreadable, scene.emptyMessage == nil {
-                    newerPlansNotice
-                        .padding(.horizontal, LioTheme.Spacing.sm)
-                        .padding(.vertical, LioTheme.Spacing.xs)
-                        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-                        .padding(.horizontal, LioTheme.Spacing.md)
-                        .padding(.top, LioTheme.Spacing.xs)
-                }
-                Spacer(minLength: 0)
-                if !filteredPlaces.isEmpty {
-                    mapBottomStopCard(
-                        selectedPlace: selectedPlace,
-                        places: filteredPlaces,
-                        unplacedCount: scene.unplaced.count,
-                        activeFilter: activeFilter,
-                        templateID: templateID
-                    )
+                    VStack(spacing: 0) {
+                        mapOverlayControls(projection: projection, selected: activeFilter)
+                        if plansUnreadable {
+                            newerPlansNotice
+                                .padding(.horizontal, LioTheme.Spacing.sm)
+                                .padding(.vertical, LioTheme.Spacing.xs)
+                                .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                                .padding(.horizontal, LioTheme.Spacing.md)
+                                .padding(.top, LioTheme.Spacing.xs)
+                        }
+                        Spacer(minLength: 0)
+                        if !filteredPlaces.isEmpty {
+                            mapBottomStopCard(
+                                selectedPlace: selectedPlace,
+                                places: filteredPlaces,
+                                unplacedCount: scene.unplaced.count,
+                                activeFilter: activeFilter,
+                                templateID: templateID
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -867,7 +898,11 @@ struct LioTripHome: View {
             Spacer(minLength: LioTheme.Spacing.xs)
 
             Button {
-                mapLocateRequest += 1
+                if case .requestConsent = LioTripsMapLocationGate.decide(consent: locationConsent) {
+                    asksMapLocationConsent = true
+                } else {
+                    mapLocateRequest += 1
+                }
             } label: {
                 Image(systemName: "location.fill")
                     .font(.system(size: 17, weight: .semibold))
@@ -900,7 +935,7 @@ struct LioTripHome: View {
                 Capsule()
                     .fill(LioTheme.hairline)
                     .frame(width: 36, height: 4)
-                    .frame(maxWidth: .infinity, minHeight: 20)
+                    .frame(maxWidth: .infinity, minHeight: 44)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -956,7 +991,8 @@ struct LioTripHome: View {
                         Text(LioTripsMapScopeCopy.unplacedCount(unplacedCount, language: language))
                             .font(.caption.weight(.medium))
                             .foregroundStyle(LioGlassPalette.muted)
-                            .frame(minHeight: 24, alignment: .leading)
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("lio.trips.map.unplaced-count")
@@ -998,19 +1034,35 @@ struct LioTripHome: View {
         .accessibilityIdentifier("lio.trips.map.selected")
     }
 
+    @ViewBuilder
     private func mapStopTitle(_ place: LioTripMapPlace) -> some View {
         let primary = language == .chinese ? place.nameZH : (place.secondName ?? place.nameZH)
         let secondary = language == .chinese ? place.secondName : (place.secondName == nil ? nil : place.nameZH)
-        return HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.xs) {
-            Text(primary)
-                .font(LioTheme.display(.title3).weight(.bold))
-                .foregroundStyle(LioTheme.ink)
-                .lineLimit(2)
-            if let secondary, !secondary.isEmpty {
-                Text(secondary)
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(LioGlassPalette.muted)
-                    .lineLimit(1)
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(primary)
+                    .font(LioTheme.display(.title3).weight(.bold))
+                    .foregroundStyle(LioTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let secondary, !secondary.isEmpty {
+                    Text(secondary)
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(LioGlassPalette.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        } else {
+            HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.xs) {
+                Text(primary)
+                    .font(LioTheme.display(.title3).weight(.bold))
+                    .foregroundStyle(LioTheme.ink)
+                    .lineLimit(2)
+                if let secondary, !secondary.isEmpty {
+                    Text(secondary)
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(LioGlassPalette.muted)
+                        .lineLimit(1)
+                }
             }
         }
     }

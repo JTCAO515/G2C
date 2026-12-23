@@ -19,9 +19,12 @@
         func reveal(_ target: XCUIElement) { self.reveal(app, target) }
         func shot(_ name: String) { self.shot(app, name, chinese: chinese) }
 
-        // Trips → Edit trip opens the canvas: three days and the plan's four places.
-        let edit = element("lio.trip-home.tool.canvas")
-        reveal(edit); edit.tap()
+        // Trips → Itinerary embeds the trip canvas: three days and the plan's four places.
+        let itinerary = element("lio.trips.segment.itinerary")
+        let today = element("lio.trips.segment.today")
+        let mapTab = element("lio.trips.segment.map")
+        XCTAssertTrue(itinerary.waitForExistence(timeout: 8), app.debugDescription)
+        itinerary.tap()
         XCTAssertTrue(element("lio.trip-canvas").waitForExistence(timeout: 8), app.debugDescription)
         XCTAssertEqual(identifiers("lio.trip-canvas.day.").count, 3, app.debugDescription)
         let before = menuOrder()
@@ -62,11 +65,9 @@
         XCTAssertFalse(element("lio.trip-canvas.save-failed").exists, "the change reached the phone")
         XCTAssertFalse(element("lio.trip-canvas.stamp-failed").exists)
 
-        // Map page: the trip map (#1996), not the "coming soon" placeholder.
-        app.swipeDown(); app.swipeDown(); app.swipeDown()
-        let mode = app.segmentedControls["lio.trip-canvas.mode"]
-        XCTAssertTrue(mode.waitForExistence(timeout: 5), app.debugDescription)
-        mode.buttons[chinese ? "地图" : "Map"].tap()
+        // Map page: the top-level full-viewport trip map (#1996), not the "coming soon" placeholder.
+        XCTAssertTrue(mapTab.waitForExistence(timeout: 5), app.debugDescription)
+        mapTab.tap()
         let mapShown = NSPredicate { _, _ in
             ["lio.tripmap.map", "lio.tripmap.empty", "lio.tripmap.unplaced"].contains { element($0).exists }
         }
@@ -74,18 +75,19 @@
                        .completed, app.debugDescription)
         XCTAssertFalse(element("lio.trip-canvas.map-placeholder").exists)
         shot("canvas-map")
-        mode.buttons[chinese ? "时间线" : "Timeline"].tap()
+        itinerary.tap()
 
-        // Leave and reopen: the wish and the undone order are kept.
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        // Switch away and back: the wish and the undone order are kept.
+        today.tap()
         XCTAssertTrue(element("lio.trip-home").waitForExistence(timeout: 8), app.debugDescription)
-        reveal(edit); edit.tap()
+        itinerary.tap()
         XCTAssertTrue(element("lio.trip-canvas").waitForExistence(timeout: 8), app.debugDescription)
         XCTAssertTrue(app.staticTexts[wish].waitForExistence(timeout: 5), app.debugDescription)
         XCTAssertEqual(menuOrder(), afterWish)
         try exerciseDayTwoAdd(app, chinese: chinese, before: afterWish)
-        app.navigationBars.buttons.element(boundBy: 0).tap()
-        reveal(edit); edit.tap()
+        today.tap()
+        XCTAssertTrue(element("lio.trip-home").waitForExistence(timeout: 8), app.debugDescription)
+        itinerary.tap()
         XCTAssertTrue(element("lio.trip-canvas").waitForExistence(timeout: 8))
         exerciseTime(app, chinese: chinese)
     }
@@ -194,10 +196,13 @@
             XCTAssertEqual(after.last, before.last)
             XCTAssertFalse(element(app, "lio.trip-canvas.save-failed").exists)
             let slot = app.staticTexts[timed ? "18:30" : (chinese ? "添加时段" : "Add time")]
-            XCTAssertGreaterThanOrEqual(slot.frame.minY, app.navigationBars.firstMatch.frame.maxY,
-                                        "new time control must be visible below the navigation bar")
-            XCTAssertGreaterThanOrEqual(app.staticTexts[dinner].frame.minY, app.navigationBars.firstMatch.frame.maxY,
-                                        "new place must be visible below the navigation bar")
+            let topEdge = app.navigationBars.firstMatch.exists
+                ? app.navigationBars.firstMatch.frame.maxY
+                : element(app, "lio.trips.segments").frame.maxY
+            XCTAssertGreaterThanOrEqual(slot.frame.minY, topEdge,
+                                        "new time control must be visible below the top chrome")
+            XCTAssertGreaterThanOrEqual(app.staticTexts[dinner].frame.minY, topEdge,
+                                        "new place must be visible below the top chrome")
             XCTAssertTrue(app.staticTexts[dinner].isHittable)
             XCTAssertLessThan(app.staticTexts[dinner].frame.maxY, undo.frame.minY, "new place must be visible above Undo")
             shot(app, timed ? "day-two-saved-time" : "day-two-saved", chinese: chinese)
@@ -234,6 +239,8 @@
         func element(_ id: String) -> XCUIElement { self.element(app, id) }
         func reveal(_ target: XCUIElement) { self.reveal(app, target) }
         func openRoute() {
+            let today = element("lio.trips.segment.today")
+            if today.waitForExistence(timeout: 5) { today.tap() }
             let offline = element("lio.trip-home.tool.roadbook")
             reveal(offline); offline.tap()
             let route = element("lio.roadbook.row.template.beijing-3d")

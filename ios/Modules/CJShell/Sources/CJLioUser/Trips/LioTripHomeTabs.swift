@@ -759,7 +759,7 @@ enum LioTripsMapScopeCopy {
             zh: "出示卡",
             fr: "Afficher la carte",
             ja: "見せるカード",
-            ru: "Показать карту",
+            ru: "Показать карточку",
             es: "Mostrar tarjeta",
             ko: "카드 보여주기"
         )
@@ -796,11 +796,11 @@ enum LioTripsMapScopeCopy {
             language,
             en: "Allow location access in Settings to show your position on the map. Your trip stops stay visible.",
             zh: "可在系统设置中开启定位以在地图上显示当前位置，行程地点不受影响。",
-            fr: "Autorisez la localisation dans Réglages pour afficher votre position sur la carte.",
+            fr: "Autorisez la localisation dans Réglages pour afficher votre position sur la carte. Vos étapes restent visibles.",
             ja: "現在地を表示するには設定で位置情報を許可してください。旅程のスポットはそのまま表示されます。",
-            ru: "Разрешите доступ к геолокации в настройках, чтобы видеть своё положение на карте.",
-            es: "Permite el acceso a la ubicación en Ajustes para ver tu posición en el mapa.",
-            ko: "지도에 현재 위치를 표시하려면 설정에서 위치 접근을 허용해 주세요."
+            ru: "Разрешите доступ к геолокации в настройках, чтобы видеть своё положение на карте. Остановки поездки останутся видны.",
+            es: "Permite el acceso a la ubicación en Ajustes para ver tu posición en el mapa. Las paradas de tu viaje siguen visibles.",
+            ko: "지도에 현재 위치를 표시하려면 설정에서 위치 접근을 허용해 주세요. 여행 일정 장소는 그대로 표시됩니다."
         )
     }
 
@@ -856,6 +856,33 @@ enum LioTripsMapScopeCopy {
             return firstPinID
         }
         return places.first?.id
+    }
+}
+
+/// Consent gate shared by Trips → Map's on-device locate button and its async authorization callback.
+enum LioTripsMapLocationGate {
+    enum Action: Equatable {
+        case requestConsent
+        case proceed(token: Int?)
+    }
+
+    @MainActor
+    static func decide(consent: LioLocationConsent?) -> Action {
+        guard let consent else { return .proceed(token: nil) }
+        guard let token = try? consent.requireAllowed() else { return .requestConsent }
+        return .proceed(token: token)
+    }
+
+    @MainActor
+    static func admit(consent: LioLocationConsent?, token: Int?) -> Bool {
+        guard let consent else { return true }
+        guard let token else { return false }
+        return (try? consent.admit((), token: token)) != nil
+    }
+
+    @MainActor
+    static func showsUserDot(requested: Bool, consent: LioLocationConsent?) -> Bool {
+        requested && (consent?.allowed ?? true)
     }
 }
 
@@ -930,6 +957,11 @@ struct LioTripsSegmentPicker: View {
                 ? AnyShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
                 : AnyShape(Capsule())
         )
+        let pillShape = AnyShape(
+            stacked
+                ? AnyShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card - 4, style: .continuous))
+                : AnyShape(Capsule())
+        )
         layout {
             ForEach(LioTripsSegment.allCases) { segment in
                 let isSelected = selection == segment
@@ -948,18 +980,18 @@ struct LioTripsSegmentPicker: View {
                         .frame(maxWidth: .infinity, minHeight: 44)
                         .background {
                             if isSelected {
-                                Capsule()
+                                pillShape
                                     .fill(LioTripsGlassPalette.segmentSelectedFill)
                                     .shadow(color: LioGlassPalette.shadow.opacity(0.85), radius: LioTripsGlassPalette.pillShadowBlur, y: 2)
                                     .overlay {
-                                        Capsule()
+                                        pillShape
                                             .stroke(LioTripsGlassPalette.segmentSelectedRim, lineWidth: 0.75)
                                             .allowsHitTesting(false)
                                     }
                                     .matchedGeometryEffect(id: "trips.segment.active", in: selectionNamespace)
                             }
                         }
-                        .contentShape(Capsule())
+                        .contentShape(pillShape)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(segment.title(language))

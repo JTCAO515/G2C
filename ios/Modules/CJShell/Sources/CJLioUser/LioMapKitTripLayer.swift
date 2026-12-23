@@ -17,12 +17,13 @@ struct LioMapKitTripLayer: LioTripMapLayer {
     }
 
     /// Full-viewport map mode used by Trips → Map: adds on-device locate support (respecting `locationConsent`
-    /// when configured) and concise stop name pills when the pin count stays readable.
+    /// with revision-token admission) and concise stop name pills when the pin count stays readable.
     func fullViewportContent(
         scene: LioTripMapScene,
         selectedID: String?,
         locateRequest: Int,
         locationConsent: LioLocationConsent?,
+        onConsentNeeded: @escaping @MainActor () -> Void,
         onLocationDenied: @escaping @MainActor () -> Void,
         select: @escaping @MainActor (String) -> Void
     ) -> some View {
@@ -32,6 +33,7 @@ struct LioMapKitTripLayer: LioTripMapLayer {
             fullViewport: true,
             locateRequest: locateRequest,
             locationConsent: locationConsent,
+            onConsentNeeded: onConsentNeeded,
             onLocationDenied: onLocationDenied,
             select: select
         )
@@ -65,22 +67,24 @@ private extension LioTripMapCoordinate {
     func request(onAuthorized: @escaping @MainActor () -> Void, onDenied: @escaping @MainActor () -> Void) {
         switch manager.authorizationStatus {
         case .authorizedWhenInUse, .authorizedAlways:
-            pendingAuthorized = nil
-            pendingDenied = nil
+            cancel()
             onAuthorized()
         case .notDetermined:
             pendingAuthorized = onAuthorized
             pendingDenied = onDenied
             manager.requestWhenInUseAuthorization()
         case .denied, .restricted:
-            pendingAuthorized = nil
-            pendingDenied = nil
+            cancel()
             onDenied()
         @unknown default:
-            pendingAuthorized = nil
-            pendingDenied = nil
+            cancel()
             onDenied()
         }
+    }
+
+    func cancel() {
+        pendingAuthorized = nil
+        pendingDenied = nil
     }
 
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
@@ -107,6 +111,7 @@ private struct LioMapKitTripMap: View {
     var fullViewport = false
     var locateRequest = 0
     var locationConsent: LioLocationConsent? = nil
+    var onConsentNeeded: (@MainActor () -> Void)? = nil
     var onLocationDenied: (@MainActor () -> Void)? = nil
     let select: @MainActor (String) -> Void
     @State private var position: MapCameraPosition
@@ -120,6 +125,7 @@ private struct LioMapKitTripMap: View {
         fullViewport: Bool = false,
         locateRequest: Int = 0,
         locationConsent: LioLocationConsent? = nil,
+        onConsentNeeded: (@MainActor () -> Void)? = nil,
         onLocationDenied: (@MainActor () -> Void)? = nil,
         select: @escaping @MainActor (String) -> Void
     ) {
@@ -128,6 +134,7 @@ private struct LioMapKitTripMap: View {
         self.fullViewport = fullViewport
         self.locateRequest = locateRequest
         self.locationConsent = locationConsent
+        self.onConsentNeeded = onConsentNeeded
         self.onLocationDenied = onLocationDenied
         self.select = select
         _position = State(initialValue: Self.camera(for: scene))
@@ -146,7 +153,7 @@ private struct LioMapKitTripMap: View {
 
     var body: some View {
         Map(position: $position) {
-            if showsUserLocation {
+            if LioTripsMapLocationGate.showsUserDot(requested: showsUserLocation, consent: locationConsent) {
                 UserAnnotation()
             }
             ForEach(scene.lines) { line in
@@ -184,20 +191,45 @@ private struct LioMapKitTripMap: View {
             guard next > 0 else { return }
             locateUser()
         }
+        .onChange(of: locationConsent?.allowed ?? true) { _, allowed in
+            guard !allowed else { return }
+            locator?.cancel()
+            if showsUserLocation {
+                showsUserLocation = false
+                position = Self.camera(for: scene)
+            }
+        }
+        .onChange(of: locationConsent?.revision) { _, _ in
+            locator?.cancel()
+        }
+        .onDisappear {
+            locator?.cancel()
+        }
     }
 
     private func locateUser() {
-        if let locationConsent, !locationConsent.allowed {
-            onLocationDenied?()
+        let token: Int?
+        switch LioTripsMapLocationGate.decide(consent: locationConsent) {
+        case .requestConsent:
+            showsUserLocation = false
+            locator?.cancel()
+            onConsentNeeded?()
             return
+        case .proceed(let allowedToken):
+            token = allowedToken
         }
         let activeLocator = locator ?? LioTripMapLocator()
         if locator == nil { locator = activeLocator }
         activeLocator.request {
+            guard LioTripsMapLocationGate.admit(consent: locationConsent, token: token) else {
+                showsUserLocation = false
+                return
+            }
             showsUserLocation = true
             position = .userLocation(fallback: Self.camera(for: scene))
         } onDenied: {
             showsUserLocation = false
+            if let locationConsent, !locationConsent.allowed { return }
             onLocationDenied?()
         }
     }
@@ -221,7 +253,9 @@ private struct LioMapKitTripMap: View {
                             .font(.caption2.weight(.semibold))
                             .foregroundStyle(LioGlassPalette.selected)
                             .lineLimit(1)
-                            .fixedSize()
+                            .truncationMode(.tail)
+                            .frame(maxWidth: 160)
+                            .fixedSize(horizontal: false, vertical: true)
                             .padding(.horizontal, 7)
                             .padding(.vertical, 2)
                             .background(LioTripsGlassPalette.segmentSelectedFill.opacity(0.95), in: Capsule())

@@ -940,7 +940,9 @@ struct LioTripHomeTabsTests {
         #expect(LioTripsMapScopeCopy.preferredSelection(current: nil, places: day3Places, scene: day3Scene) == "3a")
         #expect(LioTripsMapScopeCopy.preferredSelection(current: nil, places: [], scene: day3Scene) == nil)
 
-        // All 7 languages produce non-empty Map control & action copy
+        // All 7 languages produce non-empty Map control & action copy, with accurate Russian "show card"
+        // and consistent "stops stay visible" guidance across all 7 languages.
+        #expect(LioTripsMapScopeCopy.showCard(.russian) == "Показать карточку")
         for language in LioLanguage.allCases {
             #expect(!LioTripsMapScopeCopy.directions(language).isEmpty)
             #expect(!LioTripsMapScopeCopy.showCard(language).isEmpty)
@@ -953,6 +955,47 @@ struct LioTripHomeTabsTests {
             #expect(!LioTripsMapScopeCopy.toggleStopsList(expanded: false, language: language).isEmpty)
             #expect(!LioTripsMapScopeCopy.toggleStopsList(expanded: true, language: language).isEmpty)
         }
+        #expect(LioTripsMapScopeCopy.locationUnavailableMessage(.french).contains("étapes restent visibles"))
+        #expect(LioTripsMapScopeCopy.locationUnavailableMessage(.russian).contains("останутся видны"))
+        #expect(LioTripsMapScopeCopy.locationUnavailableMessage(.spanish).contains("siguen visibles"))
+        #expect(LioTripsMapScopeCopy.locationUnavailableMessage(.korean).contains("그대로 표시됩니다"))
+    }
+
+    @MainActor @Test func mapLocationGateEnforcesConsentTokenAndWithdrawal() {
+        // Without an in-app consent controller, map locate proceeds with no token.
+        #expect(LioTripsMapLocationGate.decide(consent: nil) == .proceed(token: nil))
+        #expect(LioTripsMapLocationGate.admit(consent: nil, token: nil))
+        #expect(LioTripsMapLocationGate.showsUserDot(requested: true, consent: nil))
+        #expect(!LioTripsMapLocationGate.showsUserDot(requested: false, consent: nil))
+
+        // Before allowing, locate asks for in-app consent instead of showing a Settings alert or blue dot.
+        let consent = LioLocationConsent(store: nil, isCurrent: { true })
+        #expect(LioTripsMapLocationGate.decide(consent: consent) == .requestConsent)
+        #expect(!LioTripsMapLocationGate.showsUserDot(requested: true, consent: consent))
+
+        // Allowing yields a revision token; withdrawing before async callback rejects admission and hides the dot.
+        #expect(consent.allow())
+        let firstDecision = LioTripsMapLocationGate.decide(consent: consent)
+        guard case .proceed(let firstToken?) = firstDecision else {
+            Issue.record("Expected proceed with token after consent allow")
+            return
+        }
+        #expect(LioTripsMapLocationGate.admit(consent: consent, token: firstToken))
+        #expect(LioTripsMapLocationGate.showsUserDot(requested: true, consent: consent))
+
+        consent.withdraw()
+        #expect(!LioTripsMapLocationGate.admit(consent: consent, token: firstToken))
+        #expect(!LioTripsMapLocationGate.showsUserDot(requested: true, consent: consent))
+
+        // Re-allowing advances the revision, so the older prompt's token stays rejected.
+        #expect(consent.allow())
+        #expect(!LioTripsMapLocationGate.admit(consent: consent, token: firstToken))
+        guard case .proceed(let secondToken?) = LioTripsMapLocationGate.decide(consent: consent) else {
+            Issue.record("Expected proceed with new token after re-allow")
+            return
+        }
+        #expect(secondToken != firstToken)
+        #expect(LioTripsMapLocationGate.admit(consent: consent, token: secondToken))
     }
 
     @Test func todayShortcutsExcludeStandaloneHotelAndDuplicateCanvas() {
