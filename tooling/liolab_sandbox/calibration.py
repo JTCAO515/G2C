@@ -1,16 +1,26 @@
-"""JT golden calibration set engine: TPR / TNR / Balanced Accuracy / Cohen's Kappa and promotion gate."""
+"""JT golden calibration set engine: TPR / TNR, Judgy bias correction, exact McNemar, and cluster-paired bootstrap."""
 
 from __future__ import annotations
 
+import math
+import random
 from typing import Any
 
 from .schema import CALIBRATION_TARGET_SAMPLES, RUBRIC_CHECKS, sha256_digest
 
-CALIBRATION_VERSION = "liolab-calibration.1"
+CALIBRATION_VERSION = "liolab-calibration.2"
 DEFAULT_JUDGE_ID = "deterministic-rubric-contract-v1"
 DEFAULT_MIN_SAMPLES = CALIBRATION_TARGET_SAMPLES
 DEFAULT_MIN_TPR = 0.85
 DEFAULT_MIN_TNR = 0.85
+DEFAULT_JUDGY_MIN_POS = 10
+DEFAULT_JUDGY_MIN_NEG = 10
+
+_Z_TABLE = {
+    0.90: 1.6448536269514722,
+    0.95: 1.959963984540054,
+    0.99: 2.5758293035489004,
+}
 
 ALLOWED_CALIBRATION_SPLITS = ("dev", "val")
 VALID_RULE_KEYS = frozenset(["__overall__"] + [item["key"] for item in RUBRIC_CHECKS])
@@ -120,6 +130,307 @@ def _format_threshold_value(raw_value: float, rounded_value: float, threshold: f
     return f"{raw_value:.6f}" if rounded_value >= threshold else f"{rounded_value:.4f}"
 
 
+def _log_binom_prob(n: int, k: int) -> float:
+    """Numerically stable exact Binomial(n, 0.5) probability mass using lgamma."""
+    return math.exp(
+        math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1) - n * math.log(2.0)
+    )
+
+
+def judgy_bias_correction(
+    p_obs: float | None,
+    n_obs: int,
+    tpr: float | None,
+    tnr: float | None,
+    n_pos_cal: int,
+    n_neg_cal: int,
+    *,
+    min_pos: int = DEFAULT_JUDGY_MIN_POS,
+    min_neg: int = DEFAULT_JUDGY_MIN_NEG,
+    confidence: float = 0.95,
+) -> dict[str, Any]:
+    """Judgy / Rogan-Gladen bias correction: theta_hat = (p_obs + TNR - 1) / (TPR + TNR - 1).
+
+    Gracefully degrades to raw counts + `insufficient_calibration_samples` when calibration
+    positives/negatives are below threshold, or `degenerate_judge_youden_non_positive` when
+    TPR + TNR <= 1. Never emits absurd values or divides by zero.
+    """
+    z = _Z_TABLE.get(confidence)
+    if z is None:
+        raise ValueError(f"Unsupported confidence level {confidence!r}; expected one of {sorted(_Z_TABLE)}")
+    raw_counts = {
+        "p_obs": round(float(p_obs), 4) if p_obs is not None else None,
+        "n_obs": int(n_obs),
+        "tpr": round(float(tpr), 4) if tpr is not None else None,
+        "tnr": round(float(tnr), 4) if tnr is not None else None,
+        "n_pos_cal": int(n_pos_cal),
+        "n_neg_cal": int(n_neg_cal),
+        "min_pos_required": int(min_pos),
+        "min_neg_required": int(min_neg),
+        "confidence": confidence,
+    }
+    if n_obs <= 0 or p_obs is None or n_pos_cal < min_pos or n_neg_cal < min_neg or tpr is None or tnr is None:
+        return {
+            **raw_counts,
+            "status": "insufficient_calibration_samples",
+            "theta_hat": None,
+            "raw_theta_hat": None,
+            "clipped": False,
+            "ci_low": None,
+            "ci_high": None,
+            "se": None,
+        }
+    denom = float(tpr) + float(tnr) - 1.0
+    if denom <= 0.0:
+        return {
+            **raw_counts,
+            "status": "degenerate_judge_youden_non_positive",
+            "theta_hat": None,
+            "raw_theta_hat": None,
+            "clipped": False,
+            "ci_low": None,
+            "ci_high": None,
+            "se": None,
+        }
+    p_val = max(0.0, min(1.0, float(p_obs)))
+    tpr_val = max(0.0, min(1.0, float(tpr)))
+    tnr_val = max(0.0, min(1.0, float(tnr)))
+    raw_theta = (p_val + tnr_val - 1.0) / denom
+    theta_hat = max(0.0, min(1.0, raw_theta))
+    clipped = theta_hat != raw_theta
+
+    # Delta-method variance combining eval sampling variance and TPR/TNR calibration variances.
+    var_p = p_val * (1.0 - p_val) / max(1, n_obs)
+    var_tpr = tpr_val * (1.0 - tpr_val) / max(1, n_pos_cal)
+    var_tnr = tnr_val * (1.0 - tnr_val) / max(1, n_neg_cal)
+    var_theta = (var_p + (theta_hat ** 2) * var_tpr + ((1.0 - theta_hat) ** 2) * var_tnr) / (denom ** 2)
+    se = math.sqrt(max(0.0, var_theta))
+    ci_low = max(0.0, theta_hat - z * se)
+    ci_high = min(1.0, theta_hat + z * se)
+    return {
+        **raw_counts,
+        "status": "ok",
+        "theta_hat": round(theta_hat, 4),
+        "raw_theta_hat": round(raw_theta, 4),
+        "clipped": clipped,
+        "se": round(se, 4),
+        "ci_low": round(ci_low, 4),
+        "ci_high": round(ci_high, 4),
+    }
+
+
+def exact_paired_mcnemar(
+    pairs_a_b: list[tuple[bool, bool]],
+    *,
+    alpha: float = 0.05,
+) -> dict[str, Any]:
+    """Exact two-sided paired McNemar test using Binomial(n01 + n10, 0.5) (zero external deps)."""
+    if not (0.0 < alpha < 1.0):
+        raise ValueError("alpha must be in (0, 1)")
+    n11 = sum(1 for a, b in pairs_a_b if a and b)
+    n10 = sum(1 for a, b in pairs_a_b if a and not b)
+    n01 = sum(1 for a, b in pairs_a_b if (not a) and b)
+    n00 = sum(1 for a, b in pairs_a_b if (not a) and (not b))
+    n = n11 + n10 + n01 + n00
+    disc = n01 + n10
+    if n == 0:
+        return {
+            "method": "exact_binomial_two_sided",
+            "status": "insufficient_pairs",
+            "n_pairs": 0,
+            "n11": 0,
+            "n10": 0,
+            "n01": 0,
+            "n00": 0,
+            "discordant": 0,
+            "rate_a": None,
+            "rate_b": None,
+            "rate_diff": None,
+            "odds_ratio": None,
+            "p_value": None,
+            "alpha": alpha,
+            "significant": False,
+        }
+    rate_a = (n11 + n10) / n
+    rate_b = (n11 + n01) / n
+    if disc == 0:
+        p_value = 1.0
+        odds_ratio: float | None = None
+    else:
+        k = min(n01, n10)
+        p_one = sum(_log_binom_prob(disc, i) for i in range(0, k + 1))
+        p_value = min(1.0, 2.0 * p_one)
+        odds_ratio = round(n01 / n10, 4) if n10 > 0 else None
+    return {
+        "method": "exact_binomial_two_sided",
+        "status": "ok",
+        "n_pairs": n,
+        "n11": n11,
+        "n10": n10,
+        "n01": n01,
+        "n00": n00,
+        "discordant": disc,
+        "rate_a": round(rate_a, 4),
+        "rate_b": round(rate_b, 4),
+        "rate_diff": round(rate_b - rate_a, 4),
+        "odds_ratio": odds_ratio,
+        "p_value": round(p_value, 6),
+        "alpha": alpha,
+        "significant": p_value < alpha,
+    }
+
+
+def cluster_paired_bootstrap(
+    observations: list[dict[str, Any]],
+    *,
+    n_resamples: int = 2000,
+    confidence: float = 0.95,
+    seed: int = 7,
+) -> dict[str, Any]:
+    """Paired cluster bootstrap resampling at `cluster_id` / `scenario_family` level.
+
+    Prevents treating 7 language variants of the same scenario family as 7 independent samples.
+    Each observation must have numeric `a`, `b`, and a cluster key (`cluster_id` or `scenario_family`).
+    """
+    if n_resamples < 100:
+        raise ValueError("n_resamples must be >= 100")
+    if not (0.0 < confidence < 1.0):
+        raise ValueError("confidence must be in (0, 1)")
+
+    clusters: dict[str, list[float]] = {}
+    for row in observations:
+        cid = str(row.get("cluster_id") or row.get("scenario_family") or "").strip()
+        if not cid:
+            raise ValueError("Each observation requires cluster_id or scenario_family")
+        a_val = row.get("a")
+        b_val = row.get("b")
+        if a_val is None or b_val is None:
+            continue
+        if isinstance(a_val, bool) or isinstance(b_val, bool):
+            raise ValueError("Bootstrap values must be numeric, not booleans")
+        fa = float(a_val)
+        fb = float(b_val)
+        if not (math.isfinite(fa) and math.isfinite(fb)):
+            continue
+        clusters.setdefault(cid, []).append(fb - fa)
+
+    all_diffs = [d for diffs in clusters.values() for d in diffs]
+    n_obs = len(all_diffs)
+    cluster_keys = sorted(clusters.keys())
+    n_clusters = len(cluster_keys)
+    observed = (sum(all_diffs) / n_obs) if n_obs > 0 else None
+
+    if n_clusters < 2 or observed is None:
+        return {
+            "method": "cluster_paired_bootstrap",
+            "status": "insufficient_clusters",
+            "cluster_count": n_clusters,
+            "observation_count": n_obs,
+            "observed_diff": round(observed, 6) if observed is not None else None,
+            "ci_low": None,
+            "ci_high": None,
+            "p_value_two_sided": None,
+            "confidence": confidence,
+            "n_resamples": n_resamples,
+            "seed": seed,
+            "significant": False,
+        }
+
+    rng = random.Random(seed)
+    boot_means: list[float] = []
+    for _ in range(n_resamples):
+        total = 0.0
+        count = 0
+        for _ in range(n_clusters):
+            chosen = clusters[cluster_keys[rng.randrange(n_clusters)]]
+            total += sum(chosen)
+            count += len(chosen)
+        boot_means.append(total / count)
+
+    boot_means.sort()
+    alpha = 1.0 - confidence
+    lo_idx = max(0, min(n_resamples - 1, int(math.floor((alpha / 2.0) * n_resamples))))
+    hi_idx = max(0, min(n_resamples - 1, int(math.ceil((1.0 - alpha / 2.0) * n_resamples)) - 1))
+    ci_low = boot_means[lo_idx]
+    ci_high = boot_means[hi_idx]
+    # Two-sided bootstrap sign p-value: 2 * min(P(diff <= 0), P(diff >= 0)).
+    le_zero = sum(1 for m in boot_means if m <= 0.0) / n_resamples
+    ge_zero = sum(1 for m in boot_means if m >= 0.0) / n_resamples
+    p_two = min(1.0, 2.0 * min(le_zero, ge_zero))
+    return {
+        "method": "cluster_paired_bootstrap",
+        "status": "ok",
+        "cluster_count": n_clusters,
+        "observation_count": n_obs,
+        "observed_diff": round(observed, 6),
+        "ci_low": round(ci_low, 6),
+        "ci_high": round(ci_high, 6),
+        "p_value_two_sided": round(p_two, 6),
+        "confidence": confidence,
+        "n_resamples": n_resamples,
+        "seed": seed,
+        "significant": (ci_low > 0.0 or ci_high < 0.0),
+    }
+
+
+def _infer_cluster_id(case_row: dict[str, Any]) -> str:
+    explicit = str(case_row.get("cluster_id") or case_row.get("scenario_family") or "").strip()
+    if explicit:
+        return explicit
+    cid = str(case_row.get("case_id") or "").strip()
+    # Collapse trailing locale suffixes like _zh/_en/_ja/_ko/_fr/_es/_ru into the same scenario family.
+    for suf in ("_zh", "_en", "_ja", "_ko", "_fr", "_es", "_ru"):
+        if cid.endswith(suf):
+            return cid[: -len(suf)]
+    return cid or str(case_row.get("scenario") or "default")
+
+
+def compare_runs_paired(
+    run_a: dict[str, Any],
+    run_b: dict[str, Any],
+    *,
+    n_resamples: int = 2000,
+    seed: int = 7,
+) -> dict[str, Any]:
+    """Compare two version runs using exact paired McNemar (binary) and cluster bootstrap (continuous)."""
+    cases_a = {c["case_id"]: c for c in run_a.get("cases", ())}
+    cases_b = {c["case_id"]: c for c in run_b.get("cases", ())}
+    common_ids = sorted(set(cases_a.keys()) & set(cases_b.keys()))
+
+    binary_pairs: list[tuple[bool, bool]] = []
+    metric_obs: dict[str, list[dict[str, Any]]] = {
+        "hard_score": [],
+        "rubric_score": [],
+        "latency_ms": [],
+        "time_to_first_useful_content_ms": [],
+        "est_cost_cny": [],
+    }
+    for cid in common_ids:
+        ca, cb = cases_a[cid], cases_b[cid]
+        va, vb = ca.get("verdict"), cb.get("verdict")
+        # Exclude UNKNOWN / UNRUN from paired binary pass McNemar comparison.
+        if va not in ("UNKNOWN", "UNRUN") and vb not in ("UNKNOWN", "UNRUN"):
+            binary_pairs.append((bool(ca.get("passed")), bool(cb.get("passed"))))
+        cluster_id = _infer_cluster_id(cb)
+        for mkey in metric_obs:
+            metric_obs[mkey].append({
+                "cluster_id": cluster_id,
+                "a": ca.get(mkey),
+                "b": cb.get(mkey),
+            })
+
+    return {
+        "baseline_run_id": run_a.get("run_id"),
+        "candidate_run_id": run_b.get("run_id"),
+        "matched_cases": len(common_ids),
+        "pass_rate_mcnemar": exact_paired_mcnemar(binary_pairs),
+        "metrics_cluster_bootstrap": {
+            key: cluster_paired_bootstrap(obs, n_resamples=n_resamples, seed=seed)
+            for key, obs in metric_obs.items()
+        },
+    }
+
+
 def compute_calibration_metrics(
     labels: list[dict[str, Any]],
     *,
@@ -149,6 +460,17 @@ def compute_calibration_metrics(
 
     overall_pairs = [(r["jt_pass"], r["judge_pass"]) for r in active_rows]
     metrics, raw_tpr, raw_tnr = _confusion_metrics_with_raw(overall_pairs)
+    n_pos_cal = metrics["tp"] + metrics["fn"]
+    n_neg_cal = metrics["tn"] + metrics["fp"]
+    p_obs = ((metrics["tp"] + metrics["fp"]) / metrics["n"]) if metrics["n"] > 0 else None
+    judgy = judgy_bias_correction(
+        p_obs,
+        metrics["n"],
+        raw_tpr,
+        raw_tnr,
+        n_pos_cal,
+        n_neg_cal,
+    )
 
     per_rule: dict[str, dict[str, Any]] = {}
     for spec in RUBRIC_CHECKS:
@@ -230,6 +552,7 @@ def compute_calibration_metrics(
         "tnr": metrics["tnr"],
         "balanced_accuracy": metrics["balanced_accuracy"],
         "cohens_kappa": metrics["cohens_kappa"],
+        "judgy_correction": judgy,
         "per_rule": per_rule,
         "blocking_reasons": blocking_reasons,
         "gate_note": gate_note,

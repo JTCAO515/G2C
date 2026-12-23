@@ -186,6 +186,19 @@ export function CalibrationClient({
           <small>剔除随机一致率后的对齐度</small>
         </div>
         <div className="v2-kpi">
+          <span>Judgy 偏差校正 θ̂</span>
+          <strong>
+            {meta.judgy_correction?.status === 'ok' && typeof meta.judgy_correction.theta_hat === 'number'
+              ? pct(meta.judgy_correction.theta_hat)
+              : '仅报原始计数'}
+          </strong>
+          <small>
+            {meta.judgy_correction?.status === 'ok'
+              ? `95% CI [${pct(meta.judgy_correction.ci_low)}, ${pct(meta.judgy_correction.ci_high)}]`
+              : (meta.judgy_correction?.status ?? 'insufficient_calibration_samples')}
+          </small>
+        </div>
+        <div className="v2-kpi">
           <span>晋级门禁</span>
           <strong>{meta.promotion_eligible ? '放行' : '阻断'}</strong>
           <small>状态：{meta.status}</small>

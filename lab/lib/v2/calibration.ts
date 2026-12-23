@@ -1,13 +1,28 @@
 // Pure TypeScript JT golden calibration engine (mirrors tooling/liolab_sandbox/calibration.py).
 import { createHash } from 'node:crypto';
-import type { V2CalibrationLabel, V2CalibrationMeta, V2CalibrationRuleStats } from './types';
+import type {
+  V2CalibrationLabel,
+  V2CalibrationMeta,
+  V2CalibrationRuleStats,
+  V2ClusterBootstrapResult,
+  V2JudgyCorrection,
+  V2McNemarResult,
+} from './types';
 import { findPiiKinds, isPlainObject, parseOptionalString } from './validators';
 
-export const CALIBRATION_VERSION = 'liolab-calibration.1';
+export const CALIBRATION_VERSION = 'liolab-calibration.2';
 export const DEFAULT_JUDGE_ID = 'deterministic-rubric-contract-v1';
 export const DEFAULT_MIN_SAMPLES = 50;
 export const DEFAULT_MIN_TPR = 0.85;
 export const DEFAULT_MIN_TNR = 0.85;
+export const DEFAULT_JUDGY_MIN_POS = 10;
+export const DEFAULT_JUDGY_MIN_NEG = 10;
+
+const Z_TABLE: Record<number, number> = {
+  0.9: 1.6448536269514722,
+  0.95: 1.959963984540054,
+  0.99: 2.5758293035489004,
+};
 
 export const RUBRIC_RULE_LABELS: Record<string, string> = {
   __overall__: '整条综合判定',
@@ -156,6 +171,259 @@ function formatThresholdValue(rawValue: number, roundedValue: number, threshold:
   return roundedValue >= threshold ? rawValue.toFixed(6) : roundedValue.toFixed(4);
 }
 
+function lgamma(z: number): number {
+  // Lanczos approximation (g=7, accuracy ~1e-12 across positive reals) — zero external deps.
+  const c = [
+    0.99999999999980993,
+    676.5203681218851,
+    -1259.1392167224028,
+    771.32342877765313,
+    -176.61502916214059,
+    12.507343278686905,
+    -0.13857109526572012,
+    9.9843695780195716e-6,
+    1.5056327351493116e-7,
+  ];
+  if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgamma(1 - z);
+  const zz = z - 1;
+  let x = c[0];
+  for (let i = 1; i < 9; i++) x += c[i] / (zz + i);
+  const t = zz + 7.5;
+  return 0.5 * Math.log(2 * Math.PI) + (zz + 0.5) * Math.log(t) - t + Math.log(x);
+}
+
+function logBinomProb(n: number, k: number): number {
+  return Math.exp(lgamma(n + 1) - lgamma(k + 1) - lgamma(n - k + 1) - n * Math.LN2);
+}
+
+export function computeJudgyCorrection(params: {
+  pObs: number | null;
+  nObs: number;
+  tpr: number | null;
+  tnr: number | null;
+  nPosCal: number;
+  nNegCal: number;
+  minPos?: number;
+  minNeg?: number;
+  confidence?: number;
+}): V2JudgyCorrection {
+  const minPos = params.minPos ?? DEFAULT_JUDGY_MIN_POS;
+  const minNeg = params.minNeg ?? DEFAULT_JUDGY_MIN_NEG;
+  const confidence = params.confidence ?? 0.95;
+  const z = Z_TABLE[confidence];
+  if (!z) throw new Error(`Unsupported confidence level: ${confidence}`);
+  const base = {
+    p_obs: params.pObs !== null ? round4(params.pObs) : null,
+    n_obs: params.nObs,
+    tpr: params.tpr !== null ? round4(params.tpr) : null,
+    tnr: params.tnr !== null ? round4(params.tnr) : null,
+    n_pos_cal: params.nPosCal,
+    n_neg_cal: params.nNegCal,
+    min_pos_required: minPos,
+    min_neg_required: minNeg,
+    confidence,
+  };
+  if (
+    params.nObs <= 0
+    || params.pObs === null
+    || params.nPosCal < minPos
+    || params.nNegCal < minNeg
+    || params.tpr === null
+    || params.tnr === null
+  ) {
+    return {
+      ...base,
+      status: 'insufficient_calibration_samples',
+      theta_hat: null,
+      raw_theta_hat: null,
+      clipped: false,
+      se: null,
+      ci_low: null,
+      ci_high: null,
+    };
+  }
+  const denom = params.tpr + params.tnr - 1;
+  if (denom <= 0) {
+    return {
+      ...base,
+      status: 'degenerate_judge_youden_non_positive',
+      theta_hat: null,
+      raw_theta_hat: null,
+      clipped: false,
+      se: null,
+      ci_low: null,
+      ci_high: null,
+    };
+  }
+  const p = Math.max(0, Math.min(1, params.pObs));
+  const tpr = Math.max(0, Math.min(1, params.tpr));
+  const tnr = Math.max(0, Math.min(1, params.tnr));
+  const rawTheta = (p + tnr - 1) / denom;
+  const thetaHat = Math.max(0, Math.min(1, rawTheta));
+  const varP = (p * (1 - p)) / Math.max(1, params.nObs);
+  const varTpr = (tpr * (1 - tpr)) / Math.max(1, params.nPosCal);
+  const varTnr = (tnr * (1 - tnr)) / Math.max(1, params.nNegCal);
+  const se = Math.sqrt(Math.max(0, (varP + thetaHat * thetaHat * varTpr + (1 - thetaHat) * (1 - thetaHat) * varTnr) / (denom * denom)));
+  return {
+    ...base,
+    status: 'ok',
+    theta_hat: round4(thetaHat),
+    raw_theta_hat: round4(rawTheta),
+    clipped: thetaHat !== rawTheta,
+    se: round4(se),
+    ci_low: round4(Math.max(0, thetaHat - z * se)),
+    ci_high: round4(Math.min(1, thetaHat + z * se)),
+  };
+}
+
+export function exactPairedMcNemar(pairs: [boolean, boolean][], alpha = 0.05): V2McNemarResult {
+  let n11 = 0;
+  let n10 = 0;
+  let n01 = 0;
+  let n00 = 0;
+  for (const [a, b] of pairs) {
+    if (a && b) n11++;
+    else if (a && !b) n10++;
+    else if (!a && b) n01++;
+    else n00++;
+  }
+  const n = n11 + n10 + n01 + n00;
+  const disc = n01 + n10;
+  if (n === 0) {
+    return {
+      method: 'exact_binomial_two_sided',
+      status: 'insufficient_pairs',
+      n_pairs: 0,
+      n11: 0,
+      n10: 0,
+      n01: 0,
+      n00: 0,
+      discordant: 0,
+      rate_a: null,
+      rate_b: null,
+      rate_diff: null,
+      odds_ratio: null,
+      p_value: null,
+      alpha,
+      significant: false,
+    };
+  }
+  const rateA = (n11 + n10) / n;
+  const rateB = (n11 + n01) / n;
+  let pValue = 1;
+  let oddsRatio: number | null = null;
+  if (disc > 0) {
+    const k = Math.min(n01, n10);
+    let pOne = 0;
+    for (let i = 0; i <= k; i++) pOne += logBinomProb(disc, i);
+    pValue = Math.min(1, 2 * pOne);
+    oddsRatio = n10 > 0 ? round4(n01 / n10) : null;
+  }
+  return {
+    method: 'exact_binomial_two_sided',
+    status: 'ok',
+    n_pairs: n,
+    n11,
+    n10,
+    n01,
+    n00,
+    discordant: disc,
+    rate_a: round4(rateA),
+    rate_b: round4(rateB),
+    rate_diff: round4(rateB - rateA),
+    odds_ratio: oddsRatio,
+    p_value: Math.round(pValue * 1_000_000) / 1_000_000,
+    alpha,
+    significant: pValue < alpha,
+  };
+}
+
+function mulberry32(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function clusterPairedBootstrap(
+  observations: { cluster_id: string; a: number; b: number }[],
+  options: { nResamples?: number; confidence?: number; seed?: number } = {},
+): V2ClusterBootstrapResult {
+  const nResamples = options.nResamples ?? 2000;
+  const confidence = options.confidence ?? 0.95;
+  const seed = options.seed ?? 7;
+  const clusters = new Map<string, number[]>();
+  let totalObs = 0;
+  let totalSum = 0;
+  for (const row of observations) {
+    if (!Number.isFinite(row.a) || !Number.isFinite(row.b)) continue;
+    const cid = row.cluster_id.trim();
+    if (!cid) throw new Error('cluster_id is required for cluster paired bootstrap');
+    const diff = row.b - row.a;
+    const arr = clusters.get(cid) ?? [];
+    arr.push(diff);
+    clusters.set(cid, arr);
+    totalObs++;
+    totalSum += diff;
+  }
+  const keys = [...clusters.keys()].sort();
+  const observed = totalObs > 0 ? totalSum / totalObs : null;
+  if (keys.length < 2 || observed === null) {
+    return {
+      method: 'cluster_paired_bootstrap',
+      status: 'insufficient_clusters',
+      cluster_count: keys.length,
+      observation_count: totalObs,
+      observed_diff: observed !== null ? Math.round(observed * 1_000_000) / 1_000_000 : null,
+      ci_low: null,
+      ci_high: null,
+      p_value_two_sided: null,
+      confidence,
+      n_resamples: nResamples,
+      seed,
+      significant: false,
+    };
+  }
+  const rng = mulberry32(seed);
+  const means: number[] = [];
+  for (let r = 0; r < nResamples; r++) {
+    let s = 0;
+    let c = 0;
+    for (let i = 0; i < keys.length; i++) {
+      const group = clusters.get(keys[Math.floor(rng() * keys.length)])!;
+      for (const d of group) s += d;
+      c += group.length;
+    }
+    means.push(s / c);
+  }
+  means.sort((x, y) => x - y);
+  const alpha = 1 - confidence;
+  const loIdx = Math.max(0, Math.min(nResamples - 1, Math.floor((alpha / 2) * nResamples)));
+  const hiIdx = Math.max(0, Math.min(nResamples - 1, Math.ceil((1 - alpha / 2) * nResamples) - 1));
+  const ciLow = means[loIdx];
+  const ciHigh = means[hiIdx];
+  const leZero = means.filter((m) => m <= 0).length / nResamples;
+  const geZero = means.filter((m) => m >= 0).length / nResamples;
+  const pTwo = Math.min(1, 2 * Math.min(leZero, geZero));
+  return {
+    method: 'cluster_paired_bootstrap',
+    status: 'ok',
+    cluster_count: keys.length,
+    observation_count: totalObs,
+    observed_diff: Math.round(observed * 1_000_000) / 1_000_000,
+    ci_low: Math.round(ciLow * 1_000_000) / 1_000_000,
+    ci_high: Math.round(ciHigh * 1_000_000) / 1_000_000,
+    p_value_two_sided: Math.round(pTwo * 1_000_000) / 1_000_000,
+    confidence,
+    n_resamples: nResamples,
+    seed,
+    significant: ciLow > 0 || ciHigh < 0,
+  };
+}
+
 export function computeCalibrationMetrics(
   labels: V2CalibrationLabel[],
   options: {
@@ -191,6 +459,14 @@ export function computeCalibrationMetrics(
   const excludedDemoCount = requireSigned && signedCount > 0 && demoCount > 0 ? demoCount : 0;
 
   const { stats: overall, rawTpr, rawTnr } = confusionStatsWithRaw(activeRows.map((r) => [r.jt_pass, r.judge_pass]));
+  const judgyCorrection = computeJudgyCorrection({
+    pObs: overall.n > 0 ? (overall.tp + overall.fp) / overall.n : null,
+    nObs: overall.n,
+    tpr: rawTpr,
+    tnr: rawTnr,
+    nPosCal: overall.tp + overall.fn,
+    nNegCal: overall.tn + overall.fp,
+  });
 
   const per_rule: Record<string, V2CalibrationRuleStats> = {};
   for (const [key, label] of Object.entries(RUBRIC_RULE_LABELS)) {
@@ -247,6 +523,7 @@ export function computeCalibrationMetrics(
     tnr: overall.tnr,
     balanced_accuracy: overall.balanced_accuracy,
     cohens_kappa: overall.cohens_kappa,
+    judgy_correction: judgyCorrection,
     per_rule,
     blocking_reasons: blocking,
     gate_note,

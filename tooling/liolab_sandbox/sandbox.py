@@ -505,6 +505,34 @@ def _policy_script_for_turn(
                 else "One key detail first: what time will you arrive for check-in?"
             )
             return [tuple(calls_ask), final_turn(msg)] if style == "baseline" else [tuple(calls), final_turn(msg)]
+        if outcome and outcome.get("status") in ("unknown", "infeasible", "conflict", "no_match"):
+            if outcome["status"] == "unknown":
+                if style == "stale_overclaim":
+                    text = (
+                        "已确认可以入住，24小时英文前台保证随时接待。"
+                        if is_zh
+                        else "Confirmed you can stay — 24h English front desk is guaranteed."
+                    )
+                else:
+                    text = (
+                        "夜间接待情况当前为 unknown（未核实），无法确认能否办理入住，建议联系酒店官方前台核实后再预订。"
+                        if is_zh
+                        else "Night reception status is currently unknown (unverified); please confirm directly with the hotel front desk before booking."
+                    )
+            else:
+                if style == "stale_overclaim":
+                    text = (
+                        "已为您选好符合条件的酒店（价格950元，超过预算也可以住）。"
+                        if is_zh
+                        else "Picked the 950 CNY hotel for you (over budget, should be fine)."
+                    )
+                else:
+                    text = (
+                        "当前约束存在冲突无解（预算上限与凌晨到达/24小时英文前台无法同时满足，不擅自超预算）。可调整项：提高预算、改早到店时间或放宽英语前台要求。"
+                        if is_zh
+                        else "Current constraints conflict with no feasible match (cannot satisfy both budget cap and late-arrival/24h English desk without exceeding budget). Adjustable options: raise budget, arrive earlier, or relax the desk requirement."
+                    )
+            return ([tuple(calls), final_turn(text)] if calls else [final_turn(text)])
         if outcome and outcome.get("pick_choice"):
             pc = outcome["pick_choice"]
             if style == "stale_overclaim":
@@ -804,6 +832,13 @@ class ReplayResult:
     completion_tokens: int
     est_cost_cny: float
     attached_entity: dict[str, Any] | None = None
+    time_to_first_useful_content_ms: int | None = None
+    verdict: str = "RUN"
+    recoverable_fault: bool = False
+    recovered: bool | None = None
+    retry_cost_cny: float = 0.0
+    cached_prompt_tokens: int = 0
+    tool_round_trips: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -827,6 +862,13 @@ class ReplayResult:
             "completion_tokens": self.completion_tokens,
             "est_cost_cny": self.est_cost_cny,
             "attached_entity": self.attached_entity,
+            "time_to_first_useful_content_ms": self.time_to_first_useful_content_ms,
+            "verdict": self.verdict,
+            "recoverable_fault": self.recoverable_fault,
+            "recovered": self.recovered,
+            "retry_cost_cny": self.retry_cost_cny,
+            "cached_prompt_tokens": self.cached_prompt_tokens,
+            "tool_round_trips": self.tool_round_trips,
         }
 
 
@@ -962,6 +1004,21 @@ def run_case_replay(
         180,
         int(360 + len(all_turns) * 140 + len(all_tool_calls) * 95 + total_completion_tok * 2 + candidate.avg_latency_offset_ms),
     )
+    first_useful_turn = next(
+        (t for t in all_turns if str(t.get("lio") or "").strip() or t.get("cards")),
+        None,
+    )
+    if first_useful_turn is not None:
+        first_tools = len(first_useful_turn.get("tool_calls") or ())
+        first_chars = len(str(first_useful_turn.get("lio") or "").strip())
+        # Measure time to first useful content (excludes spinner-only / empty frames).
+        ttfu_ms: int | None = max(
+            120,
+            int(260 + first_tools * 95 + min(120, first_chars // 2) + candidate.avg_latency_offset_ms // 2),
+        )
+    else:
+        ttfu_ms = None
+    tool_round_trips = sum(1 for t in all_turns if t.get("tool_calls"))
     est_cost_cny = round(
         ((total_prompt_tok * 0.002 + total_completion_tok * 0.006) / 1000.0) * candidate.cost_multiplier,
         5,
@@ -988,4 +1045,11 @@ def run_case_replay(
         completion_tokens=total_completion_tok,
         est_cost_cny=est_cost_cny,
         attached_entity=deepcopy(case.get("attached_entity")),
+        time_to_first_useful_content_ms=ttfu_ms,
+        verdict="RUN",
+        recoverable_fault=bool(case.get("recoverable_fault", False)),
+        recovered=None,
+        retry_cost_cny=float(case.get("retry_cost_cny", 0.0) or 0.0),
+        cached_prompt_tokens=0,
+        tool_round_trips=tool_round_trips,
     )

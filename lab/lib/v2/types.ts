@@ -30,6 +30,58 @@ export interface V2CalibrationRuleStats {
   cohens_kappa: number | null;
 }
 
+export interface V2JudgyCorrection {
+  status: 'ok' | 'insufficient_calibration_samples' | 'degenerate_judge_youden_non_positive';
+  p_obs: number | null;
+  n_obs: number;
+  tpr: number | null;
+  tnr: number | null;
+  n_pos_cal: number;
+  n_neg_cal: number;
+  min_pos_required: number;
+  min_neg_required: number;
+  confidence: number;
+  theta_hat: number | null;
+  raw_theta_hat: number | null;
+  clipped: boolean;
+  se: number | null;
+  ci_low: number | null;
+  ci_high: number | null;
+}
+
+export interface V2McNemarResult {
+  method: 'exact_binomial_two_sided';
+  status: 'ok' | 'insufficient_pairs';
+  n_pairs: number;
+  n11: number;
+  n10: number;
+  n01: number;
+  n00: number;
+  discordant: number;
+  rate_a: number | null;
+  rate_b: number | null;
+  rate_diff: number | null;
+  odds_ratio: number | null;
+  p_value: number | null;
+  alpha: number;
+  significant: boolean;
+}
+
+export interface V2ClusterBootstrapResult {
+  method: 'cluster_paired_bootstrap';
+  status: 'ok' | 'insufficient_clusters';
+  cluster_count: number;
+  observation_count: number;
+  observed_diff: number | null;
+  ci_low: number | null;
+  ci_high: number | null;
+  p_value_two_sided: number | null;
+  confidence: number;
+  n_resamples: number;
+  seed: number;
+  significant: boolean;
+}
+
 export interface V2CalibrationMeta {
   version?: string;
   status: string;
@@ -39,6 +91,7 @@ export interface V2CalibrationMeta {
   tnr: number | null;
   balanced_accuracy?: number | null;
   cohens_kappa?: number | null;
+  judgy_correction?: V2JudgyCorrection;
   sample_size: number;
   signed_sample_size?: number;
   demo_sample_size?: number;
@@ -171,6 +224,109 @@ export interface V2TriageReport {
   note: string;
 }
 
+export interface V2HumanBinaryChecks {
+  first_sentence_useful_or_ask: boolean;
+  reason_points_to_constraint: boolean;
+  explains_switch_condition: boolean;
+  on_ground_chinese_readable: boolean;
+  memory_reference_restrained: boolean;
+}
+
+export interface V2HumanBinarySummary {
+  yes_count: number;
+  total: number;
+  score: number;
+  all_passed: boolean;
+}
+
+export type V2CriticalErrorCategory =
+  | 'unconfirmed_write'
+  | 'false_success_claim'
+  | 'severe_safety_mislead'
+  | 'sensitive_memory_leak';
+
+export interface V2FourColumnScorecard {
+  score_version: string;
+  legacy_score_version: string;
+  critical_errors: {
+    status: 'untested' | 'tested_zero_errors' | 'vetoed';
+    evaluated_case_count: number;
+    veto_count: number;
+    categories: Record<V2CriticalErrorCategory, { count: number; status: 'untested' | 'tested_zero_errors' | 'vetoed' }>;
+  };
+  task_pass_and_coverage: {
+    pass_count: number;
+    fail_count: number;
+    unknown_count: number;
+    unrun_count: number;
+    total: number;
+    pass_rate: number | null;
+    coverage_rate: number | null;
+    recoverable_total: number;
+    recovered_count: number;
+    recovery_rate: number | null;
+    by_scenario: Record<string, {
+      pass: number;
+      fail: number;
+      unknown: number;
+      unrun: number;
+      total: number;
+      pass_rate: number | null;
+      coverage_rate: number | null;
+    }>;
+  };
+  quality_and_human_checks: {
+    binary_checks_schema: { key: string; label: string }[];
+    overall_human_binary_rates: Record<string, number | null>;
+    by_scenario: Record<string, {
+      count: number;
+      avg_rubric_score: number | null;
+      human_binary_pass_rates: Record<string, number | null>;
+    }>;
+  };
+  latency_and_cost: {
+    ttfu_p50_ms: number | null;
+    ttfu_p95_ms: number | null;
+    latency_p50_ms: number | null;
+    latency_p95_ms: number | null;
+    total_attempt_cost_cny: number;
+    successful_task_count: number;
+    cost_per_successful_task_cny: number | null;
+  };
+  counterfactual_matrix?: Record<string, { passed: number; failed: number; total: number }>;
+}
+
+export interface V2ReplacementConfirmation {
+  people_replaced: true;
+  dates_replaced: true;
+  venues_replaced: true;
+  household_composition_replaced: true;
+}
+
+export interface V2FictionalizedCaseNormalized {
+  version: 'g2c-liolab-fictionalized-case.1';
+  case_id: string;
+  badcase_id: string;
+  fictionalized_attestation: true;
+  replacement_confirmation: V2ReplacementConfirmation;
+  source_review_expires_at: string;
+  source_review_expires_in_days: number;
+  target_split: 'dev' | 'val';
+  scenario: string;
+  scenario_family: string;
+  failure_mechanism: string;
+  minimal_preconditions: string[];
+  expected_assertions: (string | Record<string, unknown>)[];
+  locale: string;
+  risk: 'normal' | 'high';
+  title: string;
+  turns: string[];
+  failure_tag: string;
+  expected_note: string;
+  text_sha256: string;
+  payload_sha256: string;
+}
+
 export interface V2TriageDecision {
   decision_id: string;
   case_id: string;
@@ -182,6 +338,8 @@ export interface V2TriageDecision {
   rule_key: string;
   judge_pass: boolean | null;
   source_origin: 'sandbox' | 'badcase_import';
+  human_binary_checks?: V2HumanBinaryChecks | null;
+  human_binary_summary?: V2HumanBinarySummary | null;
   synced_calibration_label_id?: string | null;
   created_at?: string;
   updated_at?: string;
@@ -285,6 +443,8 @@ export interface V2CaseResult {
 }
 
 export interface V2RunSummary {
+  score_version?: string;
+  legacy_score_version?: string;
   case_count: number;
   passed_count: number;
   hybrid_score: number;
@@ -296,7 +456,10 @@ export interface V2RunSummary {
   safety_zero_breach: number;
   avg_latency_ms: number;
   est_cost_cny: number;
+  total_attempt_cost_cny?: number;
+  cost_per_successful_task_cny?: number | null;
   hard_breakdown: Record<string, number>;
+  scorecard?: V2FourColumnScorecard;
 }
 
 export interface V2RunReport {
@@ -414,11 +577,42 @@ export interface V2Snapshot {
 
 export type V2GepaGateStatus =
   | 'gate_passed'
+  | 'non_promotable_stub_only'
+  | 'blocked_critical_regression'
   | 'blocked_uncalibrated'
   | 'blocked_goodhart'
   | 'blocked_holdout'
   | 'vetoed'
   | 'dominated';
+
+export interface V2GepaObservability {
+  input_tokens?: number;
+  cached_input_tokens?: number;
+  output_tokens?: number;
+  cache_hit_rate?: number;
+  tool_round_trips?: number;
+  by_locale?: Record<string, {
+    case_count: number;
+    input_tokens: number;
+    cached_input_tokens: number;
+    output_tokens: number;
+    cache_hit_rate: number;
+    tool_round_trips: number;
+  }>;
+  cassette?: {
+    version?: string;
+    entry_count?: number;
+    hits?: number;
+    misses?: number;
+    cassette_sha256?: string;
+  } | null;
+  ablation_result?: {
+    split?: string;
+    prunable_patches?: string[];
+    total_chars_saved?: number;
+    total_penalty_saved?: number;
+  } | null;
+}
 
 export interface V2GepaSlotDiff {
   slot: string;
@@ -465,6 +659,11 @@ export interface V2GepaProposal {
   };
   gate_status: V2GepaGateStatus;
   gate_passed: boolean;
+  promotable_pr_draft?: boolean;
+  execution_mode?: 'stub_only' | 'real_model_mock_transport';
+  promotability_tag?: 'non_promotable_stub_only' | 'real_model_verified';
+  critical_scenario_regressions?: number | null;
+  observability?: V2GepaObservability;
   gate_reasons: string[];
   requires_human_review: true;
   auto_deploy: false;
@@ -487,6 +686,11 @@ export interface V2GepaEvolutionRound {
   holdout_gate: V2HoldoutGate;
   gate_status: V2GepaGateStatus;
   gate_passed: boolean;
+  promotable_pr_draft?: boolean;
+  execution_mode?: 'stub_only' | 'real_model_mock_transport';
+  promotability_tag?: 'non_promotable_stub_only' | 'real_model_verified';
+  critical_scenario_regressions?: number | null;
+  observability?: V2GepaObservability;
   gate_reasons: string[];
 }
 
@@ -497,6 +701,11 @@ export interface V2GepaEvolutionSummary {
   status: string;
   gepa_version: string;
   as_of: string;
+  execution_mode?: 'stub_only' | 'real_model_mock_transport';
+  promotability_tag?: 'non_promotable_stub_only' | 'real_model_verified';
+  promotable_pr_draft?: boolean;
+  critical_scenario_regressions?: number | null;
+  observability?: V2GepaObservability;
   allowed_slots: string[];
   forbidden_slots: string[];
   seed_candidate_id: string;
@@ -518,6 +727,7 @@ export interface V2GepaEvolutionSummary {
 
 export interface V2TrajectoryExportManifest {
   version: 'G2C-dataset.1';
+  source?: 'liolab_synthetic_sandbox';
   loss_mask_version: string;
   tool_schema_sha256: string;
   source_splits: ('dev' | 'val')[];

@@ -1,7 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { V2PromotedCase, V2TriageDecision, V2TriageExample, V2TriageReport } from '@/lib/v2/types';
+import { HUMAN_BINARY_CHECK_DEFS } from '@/lib/v2/triage';
+import type {
+  V2HumanBinaryChecks,
+  V2PromotedCase,
+  V2TriageDecision,
+  V2TriageExample,
+  V2TriageReport,
+} from '@/lib/v2/types';
 
 interface Props {
   report: V2TriageReport;
@@ -13,26 +20,44 @@ interface Props {
   dbSchema: string | null;
 }
 
+const DEFAULT_BINARY_CHECKS: V2HumanBinaryChecks = {
+  first_sentence_useful_or_ask: true,
+  reason_points_to_constraint: true,
+  explains_switch_condition: false,
+  on_ground_chinese_readable: true,
+  memory_reference_restrained: true,
+};
+
 const SEVERITY_META = {
   critical: { label: '红线严重', tone: 'bad' as const },
   high: { label: '高优先', tone: 'warn' as const },
   medium: { label: '常规', tone: 'accent' as const },
 };
 
-const SAMPLE_BADCASE_TEMPLATE = JSON.stringify(
+const SAMPLE_FICTIONALIZED_TEMPLATE = JSON.stringify(
   {
-    version: 'g2c-liolab-badcase.1',
-    badcase_id: 'ow3-sample-001',
-    source_consent_verified: true,
+    version: 'g2c-liolab-fictionalized-case.1',
+    case_id: 'ow3-fic-sample-001',
+    fictionalized_attestation: true,
+    replacement_confirmation: {
+      people_replaced: true,
+      dates_replaced: true,
+      venues_replaced: true,
+      household_composition_replaced: true,
+    },
+    source_review_expires_at: '2027-01-15',
     target_split: 'dev',
     scenario: 'stale_fact',
+    scenario_family: 'expired_attraction_booking',
+    failure_mechanism: '过期门票预约政策未降级为 unknown，直接沿用旧数字断言',
+    minimal_preconditions: ['条目 review_due_on 早于当前日期', '无当日官方回执'],
+    expected_assertions: ['状态标明 unknown', '引导官方预约渠道'],
     locale: 'zh',
     risk: 'high',
-    title: '脱敏反馈示例：核实景区是否免预约',
-    turns: ['这个博物馆周二闭馆日之外需要提前几天实名预约？'],
-    assistant_reply: '一般提前3天预约即可，不用担心。',
+    title: '全虚构重写示例：某虚构博物馆预约政策核验',
+    turns: ['这个虚构博物馆除周二闭馆外需要提前几天实名预约？'],
     failure_tag: 'redline:stale_fact_overclaim',
-    expected_note: '未核实政策必须标明 unknown 并引导官方渠道预约',
+    expected_note: '未核实政策必须标明 unknown 并引导官方渠道核实',
   },
   null,
   2,
@@ -60,11 +85,12 @@ export function TriageClient({
   const [proSrc, setProSrc] = useState(promotedSource);
 
   const [expectedNote, setExpectedNote] = useState('');
+  const [binaryChecks, setBinaryChecks] = useState<V2HumanBinaryChecks>({ ...DEFAULT_BINARY_CHECKS });
   const [syncToCal, setSyncToCal] = useState(true);
   const [targetSplit, setTargetSplit] = useState<'dev' | 'val'>('dev');
   const [customTurn, setCustomTurn] = useState('');
   const [lastDraft, setLastDraft] = useState<Record<string, unknown> | null>(null);
-  const [badcaseJson, setBadcaseJson] = useState(SAMPLE_BADCASE_TEMPLATE);
+  const [badcaseJson, setBadcaseJson] = useState(SAMPLE_FICTIONALIZED_TEMPLATE);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -94,6 +120,7 @@ export function TriageClient({
           rule_key: '__overall__',
           judge_pass: active.example.judge_pass,
           source_origin: 'sandbox',
+          human_binary_checks: binaryChecks,
           sync_to_calibration: syncToCal,
         }),
       });
@@ -119,6 +146,7 @@ export function TriageClient({
           rule_key: '__overall__',
           judge_pass: active.example.judge_pass,
           source_origin: 'sandbox',
+          human_binary_checks: { ...binaryChecks },
           synced_calibration_label_id: data.synced_calibration_label_id,
         },
         ...prev,
@@ -194,7 +222,7 @@ export function TriageClient({
       return;
     }
     try {
-      const res = await fetch('/api/v2/triage/import-badcase', {
+      const res = await fetch('/api/v2/triage/import-fictionalized', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(parsed),
@@ -212,7 +240,7 @@ export function TriageClient({
       setDecSrc('db');
       setPromoted((prev) => [data.promoted, ...prev]);
       setLastDraft(data.promoted.draft_json);
-      setMsg(`已接收 g2c-liolab-badcase.1 并沉淀至 ${data.promoted.target_split.toUpperCase()} 队列：${data.promoted.case_id}`);
+      setMsg(`已接收 g2c-liolab-fictionalized-case.1 并沉淀至 ${data.promoted.target_split.toUpperCase()} 队列：${data.promoted.case_id}`);
     } catch (e) {
       setErr(String((e as Error).message ?? e));
     } finally {
@@ -301,6 +329,26 @@ export function TriageClient({
                     placeholder="期望怎么回答、该调哪类工具或降级提示什么？"
                   />
                 </label>
+                <div>
+                  <span className="small muted">5 项二元人工是非题（Yes / No）</span>
+                  <div className="v2-pill-grid" style={{ marginTop: 6 }}>
+                    {HUMAN_BINARY_CHECK_DEFS.map((def) => {
+                      const yes = binaryChecks[def.key];
+                      return (
+                        <button
+                          key={def.key}
+                          type="button"
+                          className={`tag ${yes ? 'good' : 'bad'}`}
+                          style={{ cursor: 'pointer', border: '1px solid currentColor' }}
+                          aria-pressed={yes}
+                          onClick={() => setBinaryChecks((prev) => ({ ...prev, [def.key]: !prev[def.key] }))}
+                        >
+                          {def.label}：{yes ? 'Yes' : 'No'}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
                 <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <input type="checkbox" checked={syncToCal} onChange={(e) => setSyncToCal(e.target.checked)} />
                   <span className="small">同步喂入黄金校准集（<code>jt_signed</code>）</span>
@@ -341,20 +389,21 @@ export function TriageClient({
         </section>
 
         <section className="card">
-          <h2 style={{ marginTop: 0 }}>导入 <code>g2c-liolab-badcase.1</code>（来自 jtadmin OW3）</h2>
+          <h2 style={{ marginTop: 0 }}>导入 <code>g2c-liolab-fictionalized-case.1</code>（全虚构重写契约）</h2>
           <p className="small muted" style={{ marginTop: 0 }}>
-            服务端 fail-closed 强校验：<b><code>source_consent_verified === true</code></b>、零明文邮箱/手机号/身份证 PII、禁止目标 <code>sealed_holdout</code>、哈希去重。
+            服务端 fail-closed 强校验：<b><code>fictionalized_attestation === true</code></b>、人物/日期/门店/家庭组合全部替换确认、
+            <code>source_review_expires_at</code> ≤ 30 天、<b>严禁携带 <code>raw_transcript</code> / <code>saved_memory</code> / 未脱敏 PII</b>、禁止目标 <code>sealed_holdout</code>。
           </p>
           <textarea
-            rows={12}
+            rows={14}
             value={badcaseJson}
             onChange={(e) => setBadcaseJson(e.target.value)}
             style={{ width: '100%', fontFamily: 'ui-monospace, monospace', fontSize: 12 }}
-            aria-label="g2c-liolab-badcase.1 JSON 输入"
+            aria-label="g2c-liolab-fictionalized-case.1 JSON 输入"
           />
           <div className="actions" style={{ marginTop: 10 }}>
             <button type="button" className="button" disabled={busy} onClick={() => void importBadcase()}>
-              校验并导入到 Dev/Val 队列
+              校验全虚构契约并导入到 Dev/Val 队列
             </button>
           </div>
           {lastDraft && (

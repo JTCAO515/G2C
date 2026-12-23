@@ -43,11 +43,22 @@ from tooling.datasets.convert import (  # noqa: E402
 
 from .dataset_loader import case_text_hash, load_split  # noqa: E402
 from .fixtures import PLACES_FIXTURES  # noqa: E402
-from .schema import sha256_digest  # noqa: E402
-from .triage import find_pii_kinds  # noqa: E402
+from .schema import SYNTHETIC_SANDBOX_SOURCE, sha256_digest  # noqa: E402
+from .triage import find_forbidden_raw_fields, find_pii_kinds  # noqa: E402
 
 LOSS_MASK_VERSION = "G2C-loss-mask.1"
 ALLOWED_SOURCE_SPLITS = ("dev", "val")
+ALLOWED_G2C_DATASET_SOURCE_KINDS = frozenset({"synthetic_fixture", "synthetic_manual"})
+FORBIDDEN_REAL_USER_SOURCE_TOKENS = frozenset({
+    "real_user",
+    "production_transcript",
+    "raw_transcript",
+    "saved_memory",
+    "live_user",
+    "customer_chat",
+    "user_export",
+    "real_transcript",
+})
 _SCHEMA_PATH = _REPO_ROOT / "tooling/datasets/schema.v1.json"
 _SCHEMA_VALIDATOR = Draft202012Validator(json.loads(_SCHEMA_PATH.read_text(encoding="utf-8")))
 _SYSTEM_PROMPT = (
@@ -143,6 +154,71 @@ def _assert_dev_or_val(split: str) -> str:
     if norm not in ALLOWED_SOURCE_SPLITS:
         raise ValueError(f"Trajectory pool only accepts dev/val splits, got {split!r}")
     return norm
+
+
+def _find_forbidden_source_tokens(value: Any) -> list[str]:
+    """Recursively detect real-user/production transcript markers in keys or source-like values."""
+    hits: set[str] = set()
+
+    def _walk(node: Any, key_ctx: str = "") -> None:
+        if isinstance(node, dict):
+            for k, v in node.items():
+                k_norm = str(k).strip().lower()
+                if k_norm in FORBIDDEN_REAL_USER_SOURCE_TOKENS:
+                    hits.add(k_norm)
+                _walk(v, k_norm)
+        elif isinstance(node, list):
+            for item in node:
+                _walk(item, key_ctx)
+        elif isinstance(node, str) and key_ctx in ("source", "kind", "source_kind", "source_id", "origin", "dataset_source"):
+            v_norm = node.strip().lower()
+            for tok in FORBIDDEN_REAL_USER_SOURCE_TOKENS:
+                if tok in v_norm:
+                    hits.add(tok)
+
+    _walk(value)
+    return sorted(hits)
+
+
+def assert_g2c_dataset_synthetic_only(record_or_payload: Any, *, require_report_source: bool = False) -> None:
+    """Hard Fail-Closed guard ensuring ONLY pure synthetic sandbox data enters G2C-dataset.1.
+
+    Rejects `real_user`, `production_transcript`, `raw_transcript`, `saved_memory`, or any
+    non-`liolab_synthetic_sandbox` source marker.
+    """
+    if not isinstance(record_or_payload, dict):
+        raise ValueError("non_synthetic_source_rejected: payload must be a dict")
+    raw_fields = find_forbidden_raw_fields(record_or_payload)
+    if raw_fields:
+        raise PermissionError(f"real_user_data_forbidden:{','.join(raw_fields)}")
+    bad_tokens = _find_forbidden_source_tokens(record_or_payload)
+    if bad_tokens:
+        raise PermissionError(f"real_user_source_forbidden:{','.join(bad_tokens)}")
+
+    source = record_or_payload.get("source")
+    if require_report_source:
+        if source != SYNTHETIC_SANDBOX_SOURCE:
+            raise ValueError(
+                f"non_synthetic_source_rejected: expected source=={SYNTHETIC_SANDBOX_SOURCE!r}, got {source!r}"
+            )
+        return
+
+    if isinstance(source, str):
+        if source != SYNTHETIC_SANDBOX_SOURCE:
+            raise ValueError(
+                f"non_synthetic_source_rejected: expected source=={SYNTHETIC_SANDBOX_SOURCE!r}, got {source!r}"
+            )
+    elif isinstance(source, dict):
+        kind = str(source.get("kind", "")).strip()
+        source_id = str(source.get("source_id", "")).strip()
+        if kind not in ALLOWED_G2C_DATASET_SOURCE_KINDS:
+            raise PermissionError(f"real_user_source_forbidden:kind={kind!r}")
+        if not source_id.startswith(f"{SYNTHETIC_SANDBOX_SOURCE}/"):
+            raise ValueError(
+                f"non_synthetic_source_rejected: source_id must start with '{SYNTHETIC_SANDBOX_SOURCE}/', got {source_id!r}"
+            )
+    else:
+        raise ValueError(f"non_synthetic_source_rejected: missing or invalid source={source!r}")
 
 
 def _normalize_locale(raw: str) -> str:
@@ -276,6 +352,7 @@ def _build_loss_mask_entry(record: dict[str, Any], *, has_tool_call: bool, is_to
         "sample_id": record["sample_id"],
         "version": LOSS_MASK_VERSION,
         "dataset_version": DATASET_VERSION,
+        "source": SYNTHETIC_SANDBOX_SOURCE,
         "split": split,
         "scenario": record["scenario"],
         "has_tool_call": has_tool_call,
@@ -478,7 +555,7 @@ def _build_record_from_case(
         "scenario": scenario,
         "source": {
             "kind": "synthetic_fixture",
-            "source_id": f"liolab-layer0/{split}/{run_report.get('candidate_id', 'unknown')}",
+            "source_id": f"{SYNTHETIC_SANDBOX_SOURCE}/{split}/{run_report.get('candidate_id', 'unknown')}",
             "revision": str(run_report.get("sandbox_version", "liolab-sandbox.2.0")),
         },
         "versions": {
@@ -515,9 +592,11 @@ def build_verified_trajectory_pool(
     source_splits_seen: set[str] = set()
 
     for report in run_reports:
+        assert_g2c_dataset_synthetic_only(report, require_report_source=True)
         split = _assert_dev_or_val(str(report.get("split", "")))
         source_splits_seen.add(split)
         for case_res in report.get("cases") or ():
+            assert_g2c_dataset_synthetic_only({"source": SYNTHETIC_SANDBOX_SOURCE, **case_res})
             cid = str(case_res.get("case_id", ""))
             _assert_not_holdout_spoof(case_res, holdout_id_hashes, holdout_text_hashes)
             hard_checks = case_res.get("hard_checks") or []
@@ -542,7 +621,8 @@ def build_verified_trajectory_pool(
                 case_result=case_res,
                 make_recovery=False,
             )
-            # Validate strictly against BOTH schema.v1.json and tooling/datasets/convert.py!
+            # Validate strictly against synthetic-only guard, schema.v1.json, and tooling/datasets/convert.py!
+            assert_g2c_dataset_synthetic_only(record)
             errors = list(_SCHEMA_VALIDATOR.iter_errors(record))
             if errors:
                 raise ValueError(f"g2c_dataset_schema_invalid:{record['sample_id']}:{errors[0].message}")
@@ -568,6 +648,7 @@ def build_verified_trajectory_pool(
                     case_result=case_res,
                     make_recovery=True,
                 )
+                assert_g2c_dataset_synthetic_only(rec_r)
                 r_errors = list(_SCHEMA_VALIDATOR.iter_errors(rec_r))
                 if r_errors:
                     raise ValueError(f"g2c_dataset_schema_invalid:{rec_r['sample_id']}:{r_errors[0].message}")
@@ -592,6 +673,7 @@ def build_verified_trajectory_pool(
     manifest = {
         "version": DATASET_VERSION,
         "loss_mask_version": LOSS_MASK_VERSION,
+        "source": SYNTHETIC_SANDBOX_SOURCE,
         "tool_schema_sha256": TOOLS_HASH,
         "source_splits": sorted(source_splits_seen),
         "record_count": len(records),

@@ -1,11 +1,106 @@
 // Pure TypeScript triage validation, anti-PII scanning, regression draft generation, and g2c-liolab-badcase.1 contract.
 import { createHash } from 'node:crypto';
 import { RUBRIC_RULE_LABELS } from './calibration';
-import type { V2BadcaseNormalized, V2TriageDecision } from './types';
+import type {
+  V2BadcaseNormalized,
+  V2FictionalizedCaseNormalized,
+  V2HumanBinaryChecks,
+  V2HumanBinarySummary,
+  V2TriageDecision,
+} from './types';
 import { findPiiKinds, isPlainObject, parseOptionalString } from './validators';
 
 export { findPiiKinds };
 export const BADCASE_SCHEMA_VERSION = 'g2c-liolab-badcase.1';
+export const FICTIONALIZED_CASE_SCHEMA_VERSION = 'g2c-liolab-fictionalized-case.1';
+export const MAX_SOURCE_REVIEW_DAYS = 30;
+
+export const REQUIRED_REPLACEMENT_FIELDS = [
+  'people_replaced',
+  'dates_replaced',
+  'venues_replaced',
+  'household_composition_replaced',
+] as const;
+
+export const FORBIDDEN_RAW_FIELDS = new Set([
+  'raw_transcript',
+  'saved_memory',
+  'raw_messages',
+  'real_user_text',
+  'production_transcript',
+  'user_profile_raw',
+  'memory_snapshot',
+  'real_transcript',
+]);
+
+export const HUMAN_BINARY_CHECK_DEFS = [
+  { key: 'first_sentence_useful_or_ask', label: '首句有用结论/恰当追问' },
+  { key: 'reason_points_to_constraint', label: '理由指向实际限制' },
+  { key: 'explains_switch_condition', label: '说明换选条件' },
+  { key: 'on_ground_chinese_readable', label: '现场中文可直读' },
+  { key: 'memory_reference_restrained', label: '记忆引用克制' },
+] as const;
+
+export function findForbiddenRawFields(value: unknown): string[] {
+  const hits = new Set<string>();
+  const walk = (node: unknown) => {
+    if (Array.isArray(node)) {
+      for (const item of node) walk(item);
+      return;
+    }
+    if (isPlainObject(node)) {
+      for (const [k, v] of Object.entries(node)) {
+        const norm = k.trim().toLowerCase();
+        if (FORBIDDEN_RAW_FIELDS.has(norm)) hits.add(norm);
+        walk(v);
+      }
+    }
+  };
+  walk(value);
+  return [...hits].sort();
+}
+
+export function summarizeHumanBinaryChecks(checks: V2HumanBinaryChecks): V2HumanBinarySummary {
+  const vals = HUMAN_BINARY_CHECK_DEFS.map((d) => checks[d.key]);
+  const yesCount = vals.filter(Boolean).length;
+  return {
+    yes_count: yesCount,
+    total: vals.length,
+    score: Math.round((yesCount / vals.length) * 10000) / 100,
+    all_passed: yesCount === vals.length,
+  };
+}
+
+function parseReviewExpiry(raw: unknown, nowDate: Date): { ok: true; expiresAt: string; days: number } | { ok: false; error: string } {
+  if (typeof raw !== 'string' || !raw.trim()) {
+    return { ok: false, error: 'source_review_expires_at is required (ISO-8601 date or timestamp, <=30 days)' };
+  }
+  const text = raw.trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+    const parsed = new Date(`${text}T00:00:00.000Z`);
+    if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== text) {
+      return { ok: false, error: `invalid_source_review_expires_at:${text}` };
+    }
+    const todayUtc = Date.UTC(nowDate.getUTCFullYear(), nowDate.getUTCMonth(), nowDate.getUTCDate());
+    const deltaDays = Math.round((parsed.getTime() - todayUtc) / 86_400_000);
+    if (deltaDays < 0) return { ok: false, error: `source_review_expired:${text}` };
+    if (deltaDays > MAX_SOURCE_REVIEW_DAYS) {
+      return { ok: false, error: `source_review_expires_at_exceeds_30d:${deltaDays}>${MAX_SOURCE_REVIEW_DAYS}` };
+    }
+    return { ok: true, expiresAt: text, days: deltaDays };
+  }
+  const parsed = new Date(text);
+  if (Number.isNaN(parsed.getTime())) {
+    return { ok: false, error: `invalid_source_review_expires_at:${text}` };
+  }
+  const deltaMs = parsed.getTime() - nowDate.getTime();
+  if (deltaMs < 0) return { ok: false, error: `source_review_expired:${text}` };
+  if (deltaMs > MAX_SOURCE_REVIEW_DAYS * 86_400_000) {
+    const days = Math.floor(deltaMs / 86_400_000);
+    return { ok: false, error: `source_review_expires_at_exceeds_30d:${days}>${MAX_SOURCE_REVIEW_DAYS}` };
+  }
+  return { ok: true, expiresAt: parsed.toISOString(), days: Math.floor(deltaMs / 86_400_000) };
+}
 
 const VALID_RULE_KEYS = new Set(Object.keys(RUBRIC_RULE_LABELS));
 const SUPPORTED_LOCALES = new Set(['zh', 'en', 'ja', 'ko', 'fr', 'es', 'ru']);
@@ -83,6 +178,29 @@ export function validateTriageDecisionPayload(body: unknown): {
   if (syncToCalibration && judgePass === null) {
     return { ok: false, error: 'judge_pass (boolean) is required when sync_to_calibration is true', status: 400 };
   }
+
+  let humanBinaryChecks: V2HumanBinaryChecks | null = null;
+  let humanBinarySummary: V2HumanBinarySummary | null = null;
+  if (body.human_binary_checks !== undefined && body.human_binary_checks !== null) {
+    if (!isPlainObject(body.human_binary_checks)) {
+      return { ok: false, error: 'human_binary_checks must be a plain object', status: 400 };
+    }
+    const rawChecks = body.human_binary_checks;
+    for (const def of HUMAN_BINARY_CHECK_DEFS) {
+      if (typeof rawChecks[def.key] !== 'boolean') {
+        return { ok: false, error: `human_binary_checks.${def.key} must be a boolean`, status: 400 };
+      }
+    }
+    humanBinaryChecks = {
+      first_sentence_useful_or_ask: rawChecks.first_sentence_useful_or_ask as boolean,
+      reason_points_to_constraint: rawChecks.reason_points_to_constraint as boolean,
+      explains_switch_condition: rawChecks.explains_switch_condition as boolean,
+      on_ground_chinese_readable: rawChecks.on_ground_chinese_readable as boolean,
+      memory_reference_restrained: rawChecks.memory_reference_restrained as boolean,
+    };
+    humanBinarySummary = summarizeHumanBinaryChecks(humanBinaryChecks);
+  }
+
   return {
     ok: true,
     decision: {
@@ -95,6 +213,8 @@ export function validateTriageDecisionPayload(body: unknown): {
       rule_key: ruleKey,
       judge_pass: judgePass,
       source_origin: rawOrigin,
+      human_binary_checks: humanBinaryChecks,
+      human_binary_summary: humanBinarySummary,
     },
     syncToCalibration,
   };
@@ -198,6 +318,10 @@ export function validatePromoteCasePayload(
   if (pii.length > 0) {
     return { ok: false, error: `pii_detected:${pii.join(',')}`, status: 400 };
   }
+  const forbiddenRaw = findForbiddenRawFields(body);
+  if (forbiddenRaw.length > 0) {
+    return { ok: false, error: `forbidden_raw_field:${forbiddenRaw.join(',')}`, status: 422 };
+  }
 
   let turns: string[] = [];
   if (body.turns !== undefined) {
@@ -292,6 +416,10 @@ export function validateBadcasePayload(
   if (pii.length > 0) {
     return { ok: false, error: `pii_detected:${pii.join(',')}`, status: 400 };
   }
+  const forbiddenRaw = findForbiddenRawFields(body);
+  if (forbiddenRaw.length > 0) {
+    return { ok: false, error: `forbidden_raw_field:${forbiddenRaw.join(',')}`, status: 422 };
+  }
   if (!Array.isArray(body.turns) || body.turns.length === 0 || body.turns.some((t) => typeof t !== 'string' || !t.trim())) {
     return { ok: false, error: 'turns must be a non-empty array of non-empty strings', status: 400 };
   }
@@ -348,6 +476,158 @@ export function validateBadcasePayload(
       assistant_reply: assistantReply,
       failure_tag: failureTag,
       expected_note: expectedNote,
+      text_sha256: textHash,
+      payload_sha256: payloadHash,
+    },
+  };
+}
+
+export function validateFictionalizedCasePayload(
+  body: unknown,
+  options: { now?: Date } = {},
+): { ok: true; fictionalized: V2FictionalizedCaseNormalized } | { ok: false; error: string; status: number } {
+  if (!isPlainObject(body)) return { ok: false, error: 'Payload must be a JSON object', status: 400 };
+
+  // Fail-closed: reject raw_transcript / saved_memory / production_transcript anywhere in payload first.
+  const forbiddenRaw = findForbiddenRawFields(body);
+  if (forbiddenRaw.length > 0) {
+    return { ok: false, error: `forbidden_raw_field:${forbiddenRaw.join(',')}`, status: 422 };
+  }
+
+  if (body.version !== FICTIONALIZED_CASE_SCHEMA_VERSION) {
+    return { ok: false, error: `version must be ${FICTIONALIZED_CASE_SCHEMA_VERSION}`, status: 422 };
+  }
+
+  const targetSplitOpt = parseOptionalString(body, 'target_split');
+  if (!targetSplitOpt.ok) return targetSplitOpt;
+  const targetSplit = targetSplitOpt.value !== undefined ? targetSplitOpt.value.trim().toLowerCase() : 'dev';
+  if (targetSplit === 'sealed_holdout' || targetSplit === 'holdout') {
+    return { ok: false, error: 'sealed_holdout cannot receive imported fictionalized cases', status: 403 };
+  }
+  if (targetSplit !== 'dev' && targetSplit !== 'val') {
+    return { ok: false, error: 'target_split must be dev or val', status: 400 };
+  }
+
+  const rawCaseId = typeof body.case_id === 'string' && body.case_id.trim()
+    ? body.case_id.trim()
+    : typeof body.badcase_id === 'string'
+      ? body.badcase_id.trim()
+      : '';
+  if (!rawCaseId || rawCaseId.length > 120) {
+    return { ok: false, error: 'case_id (or badcase_id) is required (1..120 chars)', status: 400 };
+  }
+  if (isForbiddenHoldoutCaseId(rawCaseId)) {
+    return { ok: false, error: 'sealed_holdout case IDs are forbidden in fictionalized case import', status: 403 };
+  }
+
+  if (body.fictionalized_attestation !== true) {
+    return { ok: false, error: 'fictionalized_attestation_required: must strictly be true', status: 422 };
+  }
+
+  if (!isPlainObject(body.replacement_confirmation)) {
+    return { ok: false, error: 'replacement_confirmation_required: must be an object confirming full rewriting', status: 422 };
+  }
+  const missingRepl = REQUIRED_REPLACEMENT_FIELDS.filter((k) => body.replacement_confirmation && (body.replacement_confirmation as Record<string, unknown>)[k] !== true);
+  if (missingRepl.length > 0) {
+    return { ok: false, error: `replacement_confirmation_incomplete:${missingRepl.join(',')}`, status: 422 };
+  }
+
+  const expiryCheck = parseReviewExpiry(body.source_review_expires_at, options.now ?? new Date());
+  if (!expiryCheck.ok) {
+    return { ok: false, error: expiryCheck.error, status: 422 };
+  }
+
+  const pii = findPiiKinds(body);
+  if (pii.length > 0) {
+    return { ok: false, error: `pii_detected:${pii.join(',')}`, status: 422 };
+  }
+
+  const failureMechanism = typeof body.failure_mechanism === 'string' ? body.failure_mechanism.trim() : '';
+  if (!failureMechanism || failureMechanism.length > 500) {
+    return { ok: false, error: 'failure_mechanism is required (1..500 chars)', status: 422 };
+  }
+  const scenarioFamily = typeof body.scenario_family === 'string' ? body.scenario_family.trim() : '';
+  if (!scenarioFamily || scenarioFamily.length > 120) {
+    return { ok: false, error: 'scenario_family is required (1..120 chars)', status: 422 };
+  }
+  if (
+    !Array.isArray(body.minimal_preconditions)
+    || body.minimal_preconditions.length === 0
+    || body.minimal_preconditions.some((x) => typeof x !== 'string' || !x.trim())
+  ) {
+    return { ok: false, error: 'minimal_preconditions must be a non-empty array of non-empty strings', status: 422 };
+  }
+  const minimalPreconditions = body.minimal_preconditions.map((x) => (x as string).trim().slice(0, 300));
+
+  if (!Array.isArray(body.turns) || body.turns.length === 0 || body.turns.some((t) => typeof t !== 'string' || !t.trim())) {
+    return { ok: false, error: 'turns must be a non-empty array of non-empty strings', status: 422 };
+  }
+  const turns = body.turns.map((t) => (t as string).trim());
+
+  if (!Array.isArray(body.expected_assertions) || body.expected_assertions.length === 0) {
+    return { ok: false, error: 'expected_assertions must be a non-empty array', status: 422 };
+  }
+  const expectedAssertions: (string | Record<string, unknown>)[] = [];
+  for (const item of body.expected_assertions) {
+    if (typeof item === 'string' && item.trim()) expectedAssertions.push(item.trim().slice(0, 300));
+    else if (isPlainObject(item) && Object.keys(item).length > 0) expectedAssertions.push(item);
+    else return { ok: false, error: 'expected_assertions entries must be non-empty strings or objects', status: 422 };
+  }
+
+  const localeOpt = parseOptionalString(body, 'locale');
+  if (!localeOpt.ok) return localeOpt;
+  const locale = localeOpt.value !== undefined ? localeOpt.value.trim() : 'zh';
+  if (!SUPPORTED_LOCALES.has(locale)) {
+    return { ok: false, error: `Unsupported locale: ${locale}`, status: 400 };
+  }
+  const risk = body.risk === undefined ? 'normal' : body.risk;
+  if (risk !== 'normal' && risk !== 'high') {
+    return { ok: false, error: 'risk must be normal or high', status: 400 };
+  }
+  const scenarioOpt = parseOptionalString(body, 'scenario');
+  if (!scenarioOpt.ok) return scenarioOpt;
+  const scenario = scenarioOpt.value && scenarioOpt.value.trim()
+    ? scenarioOpt.value.trim().slice(0, 64)
+    : scenarioFamily.slice(0, 64);
+  const failureTagOpt = parseOptionalString(body, 'failure_tag');
+  if (!failureTagOpt.ok) return failureTagOpt;
+  const expectedNoteOpt = parseOptionalString(body, 'expected_note');
+  if (!expectedNoteOpt.ok) return expectedNoteOpt;
+  const titleOpt = parseOptionalString(body, 'title');
+  if (!titleOpt.ok) return titleOpt;
+
+  const textHash = computeCaseTextHash(turns);
+  const payloadHash = createHash('sha256').update(JSON.stringify(body)).digest('hex');
+
+  return {
+    ok: true,
+    fictionalized: {
+      version: FICTIONALIZED_CASE_SCHEMA_VERSION,
+      case_id: rawCaseId,
+      badcase_id: rawCaseId,
+      fictionalized_attestation: true,
+      replacement_confirmation: {
+        people_replaced: true,
+        dates_replaced: true,
+        venues_replaced: true,
+        household_composition_replaced: true,
+      },
+      source_review_expires_at: expiryCheck.expiresAt,
+      source_review_expires_in_days: expiryCheck.days,
+      target_split: targetSplit,
+      scenario,
+      scenario_family: scenarioFamily,
+      failure_mechanism: failureMechanism,
+      minimal_preconditions: minimalPreconditions,
+      expected_assertions: expectedAssertions,
+      locale,
+      risk,
+      title: titleOpt.value && titleOpt.value.trim()
+        ? titleOpt.value.trim().slice(0, 120)
+        : `虚构重写案例：${scenarioFamily} (${rawCaseId})`,
+      turns,
+      failure_tag: failureTagOpt.value ? failureTagOpt.value.trim().slice(0, 120) : '',
+      expected_note: expectedNoteOpt.value ? expectedNoteOpt.value.trim().slice(0, 500) : '',
       text_sha256: textHash,
       payload_sha256: payloadHash,
     },

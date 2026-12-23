@@ -6,7 +6,12 @@ import { json, q, resolveDbSchema, withTransaction } from '../db';
 import { computeCalibrationMetrics, DEFAULT_JUDGE_ID } from './calibration';
 import { ALLOWED_GEPA_SLOTS, FORBIDDEN_GEPA_SLOT_TOKENS } from './gepa';
 import { computeParetoFrontier, sanitizeRunForStorage, stripHoldoutGate } from './scoring';
-import { buildPromotedCaseDraft, computeCaseTextHash, type PromotedDraftInput } from './triage';
+import {
+  buildPromotedCaseDraft,
+  computeCaseTextHash,
+  summarizeHumanBinaryChecks,
+  type PromotedDraftInput,
+} from './triage';
 import type {
   V2BadcaseNormalized,
   V2CalibrationLabel,
@@ -14,10 +19,13 @@ import type {
   V2CalibrationSnapshot,
   V2CaseResult,
   V2DataSource,
+  V2FictionalizedCaseNormalized,
   V2GepaEvolutionSummary,
   V2GepaGateStatus,
+  V2GepaObservability,
   V2GepaProposal,
   V2HoldoutGate,
+  V2HumanBinaryChecks,
   V2ModuleSource,
   V2ParetoCandidate,
   V2PromotedCase,
@@ -588,21 +596,28 @@ export async function loadV2Triage(): Promise<{
     );
     if (dRows.length > 0) {
       decisionsSource = 'db';
-      decisions = dRows.map((r) => ({
-        decision_id: String(r.decision_id),
-        case_id: String(r.case_id),
-        split: r.split as 'dev' | 'val',
-        candidate_id: String(r.candidate_id ?? ''),
-        failure_tag: String(r.failure_tag ?? ''),
-        jt_pass: Boolean(r.jt_pass),
-        expected_note: String(r.expected_note ?? ''),
-        rule_key: String(r.rule_key ?? '__overall__'),
-        judge_pass: r.judge_pass === null || r.judge_pass === undefined ? null : Boolean(r.judge_pass),
-        source_origin: r.source_origin === 'badcase_import' ? 'badcase_import' : 'sandbox',
-        synced_calibration_label_id: r.synced_calibration_label_id ? String(r.synced_calibration_label_id) : null,
-        created_at: r.created_at ? String(r.created_at) : undefined,
-        updated_at: r.updated_at ? String(r.updated_at) : undefined,
-      }));
+      decisions = dRows.map((r) => {
+        const rawBinary = r.human_binary_checks && typeof r.human_binary_checks === 'object'
+          ? r.human_binary_checks as V2HumanBinaryChecks
+          : null;
+        return {
+          decision_id: String(r.decision_id),
+          case_id: String(r.case_id),
+          split: r.split as 'dev' | 'val',
+          candidate_id: String(r.candidate_id ?? ''),
+          failure_tag: String(r.failure_tag ?? ''),
+          jt_pass: Boolean(r.jt_pass),
+          expected_note: String(r.expected_note ?? ''),
+          rule_key: String(r.rule_key ?? '__overall__'),
+          judge_pass: r.judge_pass === null || r.judge_pass === undefined ? null : Boolean(r.judge_pass),
+          source_origin: r.source_origin === 'badcase_import' ? 'badcase_import' : 'sandbox',
+          human_binary_checks: rawBinary,
+          human_binary_summary: rawBinary ? summarizeHumanBinaryChecks(rawBinary) : null,
+          synced_calibration_label_id: r.synced_calibration_label_id ? String(r.synced_calibration_label_id) : null,
+          created_at: r.created_at ? String(r.created_at) : undefined,
+          updated_at: r.updated_at ? String(r.updated_at) : undefined,
+        };
+      });
     }
     const pRows = await q<Record<string, any>>(
       `select * from lab_v2_promoted_cases where target_split in ('dev', 'val') order by created_at desc limit 200`,
@@ -688,8 +703,9 @@ export async function saveTriageDecision(
     await tx(
       `insert into lab_v2_triage_decisions (
         decision_id, case_id, split, candidate_id, failure_tag, jt_pass,
-        expected_note, rule_key, judge_pass, source_origin, synced_calibration_label_id, updated_at
-      ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,now())`,
+        expected_note, rule_key, judge_pass, source_origin, human_binary_checks,
+        synced_calibration_label_id, updated_at
+      ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb,$12,now())`,
       [
         decisionId,
         input.case_id,
@@ -701,6 +717,7 @@ export async function saveTriageDecision(
         input.rule_key,
         input.judge_pass,
         input.source_origin,
+        input.human_binary_checks ? json(input.human_binary_checks) : null,
         syncedLabelId,
       ],
     );
@@ -853,6 +870,102 @@ export async function importBadcaseToTriage(
   });
 }
 
+export async function importFictionalizedCaseToTriage(
+  item: V2FictionalizedCaseNormalized,
+): Promise<{ ok: true; promoted: V2PromotedCase; decision_id: string } | { ok: false; error: string; status: number }> {
+  const draft = buildPromotedCaseDraft({
+    target_split: item.target_split,
+    source_kind: 'badcase_import',
+    source_ref: item.case_id,
+    failure_tag: item.failure_tag,
+    scenario: item.scenario,
+    locale: item.locale,
+    risk: item.risk,
+    title: item.title,
+    turns: item.turns,
+    expected_note: item.expected_note,
+  });
+  const enrichedDraft: Record<string, unknown> = {
+    ...draft.draft_json,
+    scenario_family: item.scenario_family,
+    failure_mechanism: item.failure_mechanism,
+    minimal_preconditions: item.minimal_preconditions,
+    expected_assertions: item.expected_assertions,
+    source_meta: {
+      ...((draft.draft_json.source_meta as Record<string, unknown>) ?? {}),
+      contract_version: item.version,
+      fictionalized_attestation: true,
+      replacement_confirmation: item.replacement_confirmation,
+      source_review_expires_at: item.source_review_expires_at,
+    },
+  };
+  const bundledHashes = collectBundledCaseHashes();
+  if (bundledHashes.has(draft.text_sha256)) {
+    return { ok: false, error: `duplicate_case_contamination:${draft.text_sha256.slice(0, 12)}`, status: 409 };
+  }
+  return withTransaction(async (tx) => {
+    const existing = await tx<{ case_id: string }>(
+      `select case_id from lab_v2_promoted_cases where text_sha256 = $1 or case_id = $2 limit 1`,
+      [draft.text_sha256, draft.case_id],
+    );
+    if (existing.length > 0) {
+      return { ok: false, error: `duplicate_case_contamination:${existing[0].case_id}`, status: 409 };
+    }
+    await tx(
+      `insert into lab_v2_promoted_cases (
+        case_id, target_split, source_kind, source_ref, failure_tag, scenario,
+        locale, risk, title, text_sha256, draft_json, expected_note, source_consent_verified
+      ) values ($1,$2,'badcase_import',$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,true)`,
+      [
+        draft.case_id,
+        item.target_split,
+        item.case_id,
+        item.failure_tag,
+        item.scenario,
+        item.locale,
+        item.risk,
+        item.title,
+        draft.text_sha256,
+        json(enrichedDraft),
+        item.expected_note,
+      ],
+    );
+    const decisionId = `tri-fc-${randomUUID().slice(0, 10)}`;
+    await tx(
+      `insert into lab_v2_triage_decisions (
+        decision_id, case_id, split, candidate_id, failure_tag, jt_pass,
+        expected_note, rule_key, judge_pass, source_origin, updated_at
+      ) values ($1,$2,$3,'ow3-fictionalized',$4,false,$5,'__overall__',null,'badcase_import',now())`,
+      [
+        decisionId,
+        draft.case_id,
+        item.target_split,
+        item.failure_tag,
+        item.expected_note,
+      ],
+    );
+    return {
+      ok: true,
+      decision_id: decisionId,
+      promoted: {
+        case_id: draft.case_id,
+        target_split: item.target_split,
+        source_kind: 'badcase_import',
+        source_ref: item.case_id,
+        failure_tag: item.failure_tag,
+        scenario: item.scenario,
+        locale: item.locale,
+        risk: item.risk,
+        title: item.title,
+        text_sha256: draft.text_sha256,
+        draft_json: enrichedDraft,
+        expected_note: item.expected_note,
+        source_consent_verified: true,
+      },
+    };
+  });
+}
+
 // ---------- W3 (#3586): GEPA 0.1.4 Controlled PR Proposals & G2C-dataset.1 Trajectory Exports ----------
 
 function mapGepaProposalRow(r: Record<string, any>): V2GepaProposal {
@@ -887,6 +1000,13 @@ function mapGepaProposalRow(r: Record<string, any>): V2GepaProposal {
     },
     gate_status: r.gate_status as V2GepaGateStatus,
     gate_passed: Boolean(r.gate_passed),
+    promotable_pr_draft: Boolean(r.promotable_pr_draft),
+    execution_mode: r.execution_mode === 'real_model_mock_transport' ? 'real_model_mock_transport' : 'stub_only',
+    promotability_tag: r.promotability_tag === 'real_model_verified' ? 'real_model_verified' : 'non_promotable_stub_only',
+    critical_scenario_regressions: r.critical_scenario_regressions === null || r.critical_scenario_regressions === undefined
+      ? null
+      : Number(r.critical_scenario_regressions),
+    observability: (r.observability ?? {}) as V2GepaObservability,
     gate_reasons: Array.isArray(r.gate_reasons) ? r.gate_reasons : [],
     requires_human_review: true,
     auto_deploy: false,
@@ -900,6 +1020,7 @@ function mapTrajectoryExportRow(r: Record<string, any>): V2TrajectoryExport {
     ...(r.manifest ?? {}),
     export_id: String(r.export_id),
     version: 'G2C-dataset.1',
+    source: 'liolab_synthetic_sandbox',
     loss_mask_version: String((r.manifest ?? {}).loss_mask_version ?? 'G2C-loss-mask.1'),
     tool_schema_sha256: String((r.manifest ?? {}).tool_schema_sha256 ?? ''),
     source_splits: Array.isArray(r.source_splits) ? r.source_splits : ['dev', 'val'],
@@ -1031,12 +1152,18 @@ export async function saveGepaProposal(
     const upserted = await tx<Record<string, any>>(
       `insert into lab_v2_gepa_proposals (
         proposal_id, run_id, candidate_id, parent_candidate_id, version, gate_status, gate_passed,
+        promotable_pr_draft, execution_mode, promotability_tag, critical_scenario_regressions, observability,
         gate_reasons, requires_human_review, auto_deploy, allowed_slots, slot_diffs, complexity,
         dev_summary, val_summary, holdout_gate, calibration_status, markdown
-      ) values ($1,$2,$3,$4,$5,$6,$7,$8::jsonb,true,false,$9::jsonb,$10::jsonb,$11::jsonb,$12::jsonb,$13::jsonb,$14::jsonb,$15::jsonb,$16)
+      ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13::jsonb,true,false,$14::jsonb,$15::jsonb,$16::jsonb,$17::jsonb,$18::jsonb,$19::jsonb,$20::jsonb,$21)
       on conflict (proposal_id) do update set
         gate_status = excluded.gate_status,
         gate_passed = excluded.gate_passed,
+        promotable_pr_draft = excluded.promotable_pr_draft,
+        execution_mode = excluded.execution_mode,
+        promotability_tag = excluded.promotability_tag,
+        critical_scenario_regressions = excluded.critical_scenario_regressions,
+        observability = excluded.observability,
         gate_reasons = excluded.gate_reasons,
         requires_human_review = true,
         auto_deploy = false,
@@ -1061,6 +1188,11 @@ export async function saveGepaProposal(
         proposal.version,
         proposal.gate_status,
         proposal.gate_passed,
+        Boolean(proposal.promotable_pr_draft),
+        proposal.execution_mode ?? 'stub_only',
+        proposal.promotability_tag ?? 'non_promotable_stub_only',
+        proposal.critical_scenario_regressions ?? null,
+        json(proposal.observability ?? {}),
         json(proposal.gate_reasons),
         json(proposal.allowed_slots),
         json(proposal.slot_diffs),
@@ -1118,11 +1250,11 @@ export async function saveTrajectoryExport(
 
     const upserted = await tx<Record<string, any>>(
       `insert into lab_v2_trajectory_exports (
-        export_id, dataset_version, source_splits, record_count, skipped_unpassed_count,
+        export_id, dataset_version, source, source_splits, record_count, skipped_unpassed_count,
         tool_call_count, tool_recovery_count, multiturn_count, supervised_messages,
         masked_messages, tool_messages_masked, loss_mask_compliant,
         pii_leak_count, internal_id_leak_count, holdout_leak_count, dataset_sha256, manifest
-      ) values ($1,$2,$3::jsonb,$4,$5,$6,$7,$8,$9,$10,$11,$12,0,0,0,$13,$14::jsonb)
+      ) values ($1,$2,'liolab_synthetic_sandbox',$3::jsonb,$4,$5,$6,$7,$8,$9,$10,$11,$12,0,0,0,$13,$14::jsonb)
       on conflict (export_id) do update set
         record_count = excluded.record_count,
         skipped_unpassed_count = excluded.skipped_unpassed_count,

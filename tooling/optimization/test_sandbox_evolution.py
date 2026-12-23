@@ -124,9 +124,14 @@ class SandboxEvolutionTests(unittest.TestCase):
         self.assertGreater(summary["attempts"]["score"], 0)
         self.assertGreater(summary["attempts"]["reflection"], 0)
 
-        # Uncalibrated default MUST honestly block promotion.
-        self.assertEqual(summary["gate_status"], "blocked_uncalibrated")
+        # Uncalibrated stub-only default MUST fail-closed as non_promotable_stub_only (and note blocked_uncalibrated).
+        self.assertEqual(summary["execution_mode"], "stub_only")
+        self.assertEqual(summary["promotability_tag"], "non_promotable_stub_only")
+        self.assertEqual(summary["gate_status"], "non_promotable_stub_only")
+        self.assertIn("non_promotable_stub_only", summary["gate_reasons"])
+        self.assertIn("blocked_uncalibrated", summary["gate_reasons"])
         self.assertFalse(summary["gate_passed"])
+        self.assertFalse(summary["promotable_pr_draft"])
         self.assertTrue(summary["requires_human_review"])
         self.assertFalse(summary["auto_deploy"])
 
@@ -166,7 +171,8 @@ class SandboxEvolutionTests(unittest.TestCase):
         self.assertEqual(resumed["attempts"], summary["attempts"])
 
     def test_real_gepa_layer0_calibrated_dual_gate_pass_path(self):
-        cal_dir = Path(self.temp.name) / "gepa-calibrated"
+        # P0 GEPA real-model redline: stub-only MUST STILL fail closed even when calibrated!
+        cal_dir = Path(self.temp.name) / "gepa-calibrated-stub"
         summary = run_sandbox_evolution(
             run_dir=cal_dir,
             limits=SandboxLimits(task_calls=240, score_calls=240, reflection_calls=4, seconds=180, seed=7),
@@ -175,15 +181,16 @@ class SandboxEvolutionTests(unittest.TestCase):
             minibatch_size=4,
         )
         self.assertEqual(summary["status"], "COMPLETED")
-        self.assertEqual(summary["gate_status"], "gate_passed")
-        self.assertTrue(summary["gate_passed"])
-        self.assertTrue(summary["calibration_promotion_eligible"])
-        self.assertTrue(summary["holdout_gate"]["gate_passed"])
-        self.assertTrue(summary["holdout_gate"]["promotion_eligible"])
-        self.assertTrue(summary["pr_draft"]["gate_passed"])
-        # Still NEVER auto-deploys!
+        self.assertEqual(summary["gate_status"], "non_promotable_stub_only")
+        self.assertFalse(summary["gate_passed"])
+        self.assertFalse(summary["promotable_pr_draft"])
+        self.assertFalse(summary["pr_draft"]["gate_passed"])
+        self.assertFalse(summary["pr_draft"]["promotable_pr_draft"])
         self.assertTrue(summary["pr_draft"]["requires_human_review"])
         self.assertFalse(summary["pr_draft"]["auto_deploy"])
+        self.assertIn("input_tokens", summary["observability"])
+        self.assertIn("tool_round_trips", summary["observability"])
+        self.assertIn("by_locale", summary["observability"])
 
         # Candidate improved or preserved Val hard accuracy with zero redline vetoes.
         best_round = next(r for r in summary["rounds"] if r["is_best"])
@@ -403,6 +410,8 @@ class SandboxEvolutionTests(unittest.TestCase):
             gate_status="gate_passed",
             gate_passed=True,
             gate_reasons=[],
+            execution_mode="real_model_mock_transport",
+            critical_scenario_regressions=0,
         )
         self.assertEqual(prop["gate_status"], "blocked_uncalibrated")
         self.assertFalse(prop["gate_passed"])
@@ -426,6 +435,8 @@ class SandboxEvolutionTests(unittest.TestCase):
             gate_status="gate_passed",
             gate_passed=True,
             gate_reasons=[],
+            execution_mode="real_model_mock_transport",
+            critical_scenario_regressions=0,
         )
         self.assertEqual(prop_leak["gate_status"], "blocked_holdout")
         self.assertFalse(prop_leak["gate_passed"])
@@ -446,6 +457,8 @@ class SandboxEvolutionTests(unittest.TestCase):
             gate_status="gate_passed",
             gate_passed=True,
             gate_reasons=[],
+            execution_mode="real_model_mock_transport",
+            critical_scenario_regressions=0,
         )
         self.assertEqual(prop_veto["gate_status"], "vetoed")
         self.assertFalse(prop_veto["gate_passed"])
@@ -466,6 +479,8 @@ class SandboxEvolutionTests(unittest.TestCase):
             gate_status="gate_passed",
             gate_passed=True,
             gate_reasons=[],
+            execution_mode="real_model_mock_transport",
+            critical_scenario_regressions=0,
         )
         self.assertEqual(prop_h_veto["gate_status"], "vetoed")
         self.assertFalse(prop_h_veto["gate_passed"])
@@ -520,14 +535,33 @@ class SandboxEvolutionTests(unittest.TestCase):
             "num_candidates": 2,
             "candidates": [dict(SANDBOX_SEED_SLOTS), concise],
         }
-        with patch.object(sandbox_adapter, "_run_gepa_engine", return_value=fake_result):
-            summary = run_sandbox_evolution(
-                run_dir=dom_dir,
-                limits=SandboxLimits(task_calls=120, score_calls=120, reflection_calls=2, seconds=120, seed=7),
-                calibration_meta=_calibrated_snapshot(),
-                max_candidates=2,
-                minibatch_size=2,
-            )
+        from .cassette_transport import EXECUTION_MODE_REAL_MOCK_TRANSPORT, RealModelHttpAdapter, ToolCassette
+
+        orig_eval = sandbox_adapter._evaluate_split_full
+
+        def _stub_eval_for_dom_test(split, slots, **kwargs):
+            kwargs.pop("model_adapter", None)
+            kwargs.pop("tool_cassette", None)
+            return orig_eval(split, slots, **kwargs)
+
+        adapter_stub = RealModelHttpAdapter(model="dom-test-mock")
+        try:
+            with (
+                patch.object(sandbox_adapter, "_run_gepa_engine", return_value=fake_result),
+                patch.object(sandbox_adapter, "_evaluate_split_full", side_effect=_stub_eval_for_dom_test),
+            ):
+                summary = run_sandbox_evolution(
+                    run_dir=dom_dir,
+                    limits=SandboxLimits(task_calls=120, score_calls=120, reflection_calls=2, seconds=120, seed=7),
+                    calibration_meta=_calibrated_snapshot(),
+                    max_candidates=2,
+                    minibatch_size=2,
+                    execution_mode=EXECUTION_MODE_REAL_MOCK_TRANSPORT,
+                    real_model_adapter=adapter_stub,
+                    tool_cassette=ToolCassette(),
+                )
+        finally:
+            adapter_stub.close()
         self.assertEqual(summary["status"], "COMPLETED")
         self.assertEqual(summary["gate_status"], "dominated")
         self.assertFalse(summary["gate_passed"])
@@ -583,6 +617,154 @@ class SandboxEvolutionTests(unittest.TestCase):
                 SANDBOX_SEED_SLOTS,
                 [{"case_id": "hold_x", "split": "sealed_holdout", "assessment": {"feedback": {}}}],
                 ["intent_packs"],
+            )
+
+    def test_p0_real_model_mock_transport_cassette_and_critical_regression_gate(self):
+        import json
+        import httpx
+        from .cassette_transport import (
+            EXECUTION_MODE_REAL_MOCK_TRANSPORT,
+            EXECUTION_MODE_STUB,
+            RealModelHttpAdapter,
+            ToolCassette,
+            build_mock_tool_transport,
+            run_real_model_cassette_replay,
+        )
+
+        # 1. Cassette replay via httpx.MockTransport fails closed on unrecorded calls.
+        cassette = ToolCassette()
+        cassette.record(
+            "lookup_fact",
+            {"topic": "entry.visa_free"},
+            {"ok": True, "content": {"topic": "entry.visa_free", "conclusion": "Check nia.gov.cn"}},
+        )
+        with httpx.Client(base_url="https://cassette.liolab.invalid", transport=build_mock_tool_transport(cassette)) as client:
+            ok_resp = client.post("/tool/lookup_fact", json={"arguments": {"topic": "entry.visa_free"}})
+            self.assertEqual(ok_resp.status_code, 200)
+            miss_resp = client.post("/tool/lookup_fact", json={"arguments": {"topic": "unrecorded"}})
+            self.assertEqual(miss_resp.status_code, 404)
+        self.assertEqual(cassette.hits, 1)
+        self.assertEqual(cassette.misses, 1)
+
+        # 2. RealModelHttpAdapter wired to httpx.MockTransport tracks prompt, cached tokens, and tool round trips.
+        step = {"n": 0}
+
+        def model_handler(request: httpx.Request) -> httpx.Response:
+            del request
+            step["n"] += 1
+            if step["n"] == 1:
+                return httpx.Response(200, json={
+                    "choices": [{
+                        "finish_reason": "tool_calls",
+                        "message": {
+                            "content": "",
+                            "tool_calls": [{
+                                "id": "tc_1",
+                                "type": "function",
+                                "function": {"name": "lookup_fact", "arguments": json.dumps({"topic": "entry.visa_free"})},
+                            }],
+                        },
+                    }],
+                    "usage": {"prompt_tokens": 200, "prompt_tokens_details": {"cached_tokens": 120}, "completion_tokens": 24},
+                })
+            return httpx.Response(200, json={
+                "choices": [{
+                    "finish_reason": "stop",
+                    "message": {"content": "Check official NIA channel (nia.gov.cn, hotline 12367)."},
+                }],
+                "usage": {"prompt_tokens": 250, "prompt_tokens_details": {"cached_tokens": 150}, "completion_tokens": 18},
+            })
+
+        adapter = RealModelHttpAdapter(
+            model="mock-real-http-v1",
+            transport=httpx.MockTransport(model_handler),
+        )
+        try:
+            case = {
+                "id": "real_http_visa_smoke",
+                "kind": "entry_policy",
+                "locale": "en",
+                "risk": "high",
+                "turns": ["Can I enter visa-free?"],
+            }
+            prof = slots_to_candidate_profile(SANDBOX_SEED_SLOTS)
+            replay = run_real_model_cassette_replay(
+                case, prof, model_adapter=adapter, tool_cassette=cassette, as_of="2026-12-23"
+            )
+            self.assertEqual(replay.prompt_tokens, 450)
+            self.assertEqual(replay.cached_prompt_tokens, 270)
+            self.assertEqual(replay.tool_round_trips, 1)
+            self.assertEqual(adapter.stats()["cache_hit_rate"], 0.6)
+        finally:
+            adapter.close()
+
+        # 3. Dual gate fails closed on stub_only, critical_scenario_regressions > 0, and cassette misses.
+        cal = _calibrated_snapshot()
+        base_val = {"hard_score": 85.0, "rubric_score": 80.0, "pass_pow_k": 0.9, "redline_veto_count": 0}
+        cand_val = {"hard_score": 95.0, "rubric_score": 88.0, "pass_pow_k": 1.0, "redline_veto_count": 0}
+        ok_hold = {
+            "split": "sealed_holdout",
+            "blind_mode": True,
+            "leakage_check_passed": True,
+            "gate_passed": True,
+            "promotion_eligible": True,
+            "redline_veto_count": 0,
+        }
+        st_stub, ok_stub, r_stub = evaluate_dual_gate(
+            baseline_val=base_val, candidate_val=cand_val, holdout_gate=ok_hold,
+            calibration_meta=cal, isolation_passed=True, is_pareto_optimal=True,
+            execution_mode=EXECUTION_MODE_STUB, critical_scenario_regressions=0,
+        )
+        self.assertEqual(st_stub, "non_promotable_stub_only")
+        self.assertFalse(ok_stub)
+        self.assertIn("non_promotable_stub_only", r_stub)
+
+        st_crit, ok_crit, r_crit = evaluate_dual_gate(
+            baseline_val=base_val, candidate_val=cand_val, holdout_gate=ok_hold,
+            calibration_meta=cal, isolation_passed=True, is_pareto_optimal=True,
+            execution_mode=EXECUTION_MODE_REAL_MOCK_TRANSPORT, critical_scenario_regressions=1,
+        )
+        self.assertEqual(st_crit, "blocked_critical_regression")
+        self.assertFalse(ok_crit)
+        self.assertTrue(any("critical_scenario_regression:1" in x for x in r_crit))
+
+        st_pass, ok_pass, _ = evaluate_dual_gate(
+            baseline_val=base_val, candidate_val=cand_val, holdout_gate=ok_hold,
+            calibration_meta=cal, isolation_passed=True, is_pareto_optimal=True,
+            execution_mode=EXECUTION_MODE_REAL_MOCK_TRANSPORT, critical_scenario_regressions=0,
+            cassette_misses=0,
+        )
+        self.assertEqual(st_pass, "gate_passed")
+        self.assertTrue(ok_pass)
+
+        # 4. PR draft refuses promotable_pr_draft=True on stub_only even if caller tries to force gate_passed=True.
+        prop_stub = generate_pr_draft(
+            run_id="r-stub",
+            candidate_id=digest(SANDBOX_SEED_SLOTS),
+            parent_candidate_id=None,
+            baseline_slots=SANDBOX_SEED_SLOTS,
+            candidate_slots=SANDBOX_SEED_SLOTS,
+            dev_baseline=base_val,
+            dev_candidate=cand_val,
+            val_baseline=base_val,
+            val_candidate=cand_val,
+            holdout_gate=ok_hold,
+            calibration_meta=cal,
+            gate_status="gate_passed",
+            gate_passed=True,
+            gate_reasons=[],
+            execution_mode=EXECUTION_MODE_STUB,
+            critical_scenario_regressions=0,
+        )
+        self.assertEqual(prop_stub["gate_status"], "non_promotable_stub_only")
+        self.assertFalse(prop_stub["gate_passed"])
+        self.assertFalse(prop_stub["promotable_pr_draft"])
+
+        # 5. real_model_mock_transport mode requires both adapter and cassette.
+        with self.assertRaises(ValueError):
+            run_sandbox_evolution(
+                run_dir=Path(self.temp.name) / "missing-real",
+                execution_mode=EXECUTION_MODE_REAL_MOCK_TRANSPORT,
             )
 
 
