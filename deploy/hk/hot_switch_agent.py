@@ -248,7 +248,7 @@ def _build_lifecycle(
             svc_state, svc_obs, svc_ev = 'failed', True, 'sighup_reload_failed'
         elif reload_skipped or not roles:
             svc_state, svc_obs, svc_ev = 'pending', False, 'sighup_skipped_or_disabled'
-        elif all(v['ok'] and v['signaled'] for v in role_map.values()) and role_map:
+        elif all(v['ok'] and v['signaled'] for v in role_map.values()) and len(role_map) == len(roles):
             svc_state, svc_obs, svc_ev = 'confirmed', True, 'sighup_reload_verified'
         else:
             svc_state, svc_obs, svc_ev = 'unobserved', False, 'reload_status_unverified'
@@ -273,7 +273,7 @@ def _build_lifecycle(
             svc_state, svc_obs, svc_ev, svc_at = 'pending', False, 'config_not_written', None
         elif any_stale:
             svc_state, svc_obs, svc_ev, svc_at = 'pending', False, 'process_loaded_before_write', None
-        elif all_have_ts and loaded_dts and (written_dt is None or min(loaded_dts) >= written_dt):
+        elif written_dt is not None and all_have_ts and loaded_dts and min(loaded_dts) >= written_dt:
             svc_state, svc_obs, svc_ev = 'confirmed', True, 'container_loaded_after_write'
             svc_at = _iso_utc(max(loaded_dts))
         else:

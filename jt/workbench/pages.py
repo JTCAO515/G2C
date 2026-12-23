@@ -171,7 +171,7 @@ def _nav_groups(session: Session, ctx: NavContext) -> list[tuple[str, list[tuple
 
     ops_items: list[tuple[str, str, str]] = []
     if ctx.feedback_desk and role in FEEDBACK_READ_ROLES:
-        ops_items.append(("/admin/feedback", "用户反馈与 bad-case", "严格校验 0070 授权脱敏边界，单向导出评测病例至 Lio Lab 2.0"))
+        ops_items.append(("/admin/feedback", "用户反馈与全虚构案例", "严格校验 0070 授权与 30 天留存红线，导出全虚构重写评测案例至 Lio Lab 2.0"))
     if ctx.concierge_desk and role in CONCIERGE_READ_ROLES:
         ops_items.append(("/admin/concierge", "人工礼宾履约台", "接通 SERVICE-REQUEST@1 受控履约、报价、派单与异常对账"))
     if ops_items:

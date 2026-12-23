@@ -88,9 +88,10 @@ CATEGORY_LABELS = {
 _EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
 _SECRET_RE = re.compile(r"(?i)\b(?:bearer\s+[A-Za-z0-9._~+/=-]{8,}|sk-[A-Za-z0-9_-]{12,}|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9._-]{10,})")
 _PHONE_RE = re.compile(r"(?<!\d)\+?\d[\d\s\-]{7,16}\d(?!\d)")
+_PAREN_PHONE_RE = re.compile(r"(?<!\d)(?:\+\d{1,3}[\s\-]?)?\(\d{2,5}\)[\s\-]?\d{3,4}[\s\-]?\d{3,4}(?!\d)")
 _CN_ID_RE = re.compile(r"(?<!\d)\d{17}[\dXx](?!\d)")
-_PASSPORT_RE = re.compile(r"(?<![A-Za-z0-9])[A-Z]{1,2}\d{6,9}(?![A-Za-z0-9])")
-_PRECISE_COORD_RE = re.compile(r"-?\d{1,3}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}")
+_PASSPORT_RE = re.compile(r"(?i)(?<![A-Za-z0-9])[A-Z]{1,2}\d{6,9}(?![A-Za-z0-9])")
+_PRECISE_COORD_RE = re.compile(r"(?<![\d.])(-?\d{1,3}\.\d{3,12})(?:\s*,\s*|\s+)(-?\d{1,3}\.\d{3,12})(?![\d.])")
 _DIGITS_RUN_RE = re.compile(r"(?<!\d)(?:\d[ -]?){13,19}(?!\d)")
 
 
@@ -98,7 +99,7 @@ def _load_cj_redact():
     try:
         from cj_trace import redact
         if callable(getattr(redact, "redact_text", None)):
-            return redact.redact_text, str(redact.VERSION)
+            return redact.redact_text, getattr(redact, "Counts", None), str(redact.VERSION)
     except (ImportError, OSError):
         pass
     candidate = Path(__file__).resolve().parents[2] / "backend" / "trace" / "cj_trace" / "redact.py"
@@ -109,13 +110,13 @@ def _load_cj_redact():
                 module = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(module)
                 if callable(getattr(module, "redact_text", None)):
-                    return module.redact_text, str(module.VERSION)
+                    return module.redact_text, getattr(module, "Counts", None), str(module.VERSION)
             except (ImportError, OSError):
                 pass
-    return None, "unavailable"
+    return None, None, "unavailable"
 
 
-_REDACT_FN, _CJ_REDACT_VERSION = _load_cj_redact()
+_REDACT_FN, _REDACT_COUNTS_CLS, _CJ_REDACT_VERSION = _load_cj_redact()
 REDACTION_VERSION = f"{_CJ_REDACT_VERSION}+wb-mask.1" if _REDACT_FN is not None else "unavailable"
 _SAFE_AUDIT_CODE_RE = re.compile(r"[a-z0-9_:,.-]{1,64}")
 
@@ -280,16 +281,41 @@ def _luhn_ok(digits: str) -> bool:
     return total % 10 == 0
 
 
+def _has_precise_coord(text: str) -> bool:
+    for match in _PRECISE_COORD_RE.finditer(text):
+        try:
+            a, b = float(match.group(1)), float(match.group(2))
+        except ValueError:
+            continue
+        if (-180 <= a <= 180 and -90 <= b <= 90) or (-90 <= a <= 90 and -180 <= b <= 180):
+            return True
+    return False
+
+
 def contains_unredacted_pii(text: str) -> bool:
+    if "\x00" in text:
+        return True
     if "@" in text or _EMAIL_RE.search(text) or _SECRET_RE.search(text):
         return True
-    if _CN_ID_RE.search(text) or _PHONE_RE.search(text) or _PASSPORT_RE.search(text):
+    if _CN_ID_RE.search(text) or _PHONE_RE.search(text) or _PAREN_PHONE_RE.search(text) or _PASSPORT_RE.search(text):
         return True
-    if _PRECISE_COORD_RE.search(text):
+    if _has_precise_coord(text):
         return True
     for match in _DIGITS_RUN_RE.finditer(text):
         if _luhn_ok(re.sub(r"\D", "", match.group(0))):
             return True
+    # Reuse cj_trace.redact (fail-closed on any secret/email/phone/id/card/coordinate/health/religion hit).
+    redactor = _require_redactor()
+    if callable(_REDACT_COUNTS_CLS):
+        counts = _REDACT_COUNTS_CLS()
+        try:
+            redacted = redactor(text, counts)
+        except TypeError:
+            redacted = redactor(text)
+        if counts or redacted != text:
+            return True
+    elif redactor(text) != text:
+        return True
     return False
 
 
@@ -313,24 +339,44 @@ def _norm_overlap_text(text: str) -> str:
     return "".join(ch for ch in text.casefold() if ch.isalnum())
 
 
+def _cjk_count(text: str) -> int:
+    return sum(1 for ch in text if "\u3400" <= ch <= "\u9fff")
+
+
 def has_verbatim_source_overlap(candidate_texts: list[str], source_texts: list[str]) -> bool:
-    norm_sources = [_norm_overlap_text(s) for s in source_texts if isinstance(s, str) and len(_norm_overlap_text(s)) >= 10]
+    norm_sources = []
+    for s in source_texts:
+        if not isinstance(s, str):
+            continue
+        ns = _norm_overlap_text(s)
+        cjk_s = _cjk_count(ns)
+        if len(ns) >= 10 or (cjk_s >= 4 and len(ns) >= 4):
+            norm_sources.append((ns, cjk_s))
     if not norm_sources:
         return False
     for cand in candidate_texts:
-        nc = _norm_overlap_text(cand)
-        if len(nc) < 10:
+        if not isinstance(cand, str):
             continue
-        for ns in norm_sources:
+        nc = _norm_overlap_text(cand)
+        cjk_c = _cjk_count(nc)
+        if len(nc) < 10 and not (cjk_c >= 4 and len(nc) >= 4):
+            continue
+        for ns, cjk_s in norm_sources:
             if nc == ns:
                 return True
-            if len(nc) >= 16 and nc in ns:
+            if (len(nc) >= 16 or (cjk_c >= 4 and len(nc) >= 6)) and nc in ns:
                 return True
-            if len(ns) >= 16 and ns in nc:
+            if (len(ns) >= 16 or (cjk_s >= 4 and len(ns) >= 6)) and ns in nc:
                 return True
             if len(nc) >= 16 and len(ns) >= 16:
                 c_grams = {nc[i:i + 8] for i in range(len(nc) - 7)}
                 s_grams = {ns[i:i + 8] for i in range(len(ns) - 7)}
+                if c_grams and s_grams:
+                    if (len(c_grams & s_grams) / min(len(c_grams), len(s_grams))) >= 0.65:
+                        return True
+            elif cjk_c >= 4 and cjk_s >= 4 and len(nc) >= 6 and len(ns) >= 6:
+                c_grams = {nc[i:i + 4] for i in range(len(nc) - 3)}
+                s_grams = {ns[i:i + 4] for i in range(len(ns) - 3)}
                 if c_grams and s_grams:
                     if (len(c_grams & s_grams) / min(len(c_grams), len(s_grams))) >= 0.65:
                         return True
@@ -387,7 +433,7 @@ def _parse_item(doc: object, *, now: datetime | None = None) -> FeedbackItem:
             feedback_id=fid,
             account_digest=acct,
             submitted_at=submitted_at,
-            consented=bool(doc["consented"] is True) and not is_expired,
+            consented=bool(doc["consented"] is True),
             consent_text_version=None,
             category="unconsented" if doc["consented"] is not True else "general",
             has_source_ref=has_source_ref,
@@ -472,9 +518,11 @@ def validate_fictionalized_case_payload(
         raise FeedbackExportRejected(f"forbidden_field:{bad_key}")
     if set(doc) - FICTIONALIZED_EXPORT_KEYS:
         raise FeedbackExportRejected("unexpected_field")
+    if set(doc) != FICTIONALIZED_EXPORT_KEYS:
+        raise FeedbackExportRejected("invalid_schema")
     if doc.get("schema_version") != FICTIONALIZED_SCHEMA_VERSION:
         raise FeedbackExportRejected("invalid_schema_version")
-    case_id = doc.get("case_id") or f"fc_{expected_feedback_id[:16]}"
+    case_id = doc.get("case_id")
     if type(case_id) is not str or not CASE_ID_RE.fullmatch(case_id):
         raise FeedbackExportRejected("invalid_case_id")
     cluster_id = doc.get("cluster_id")
@@ -507,15 +555,10 @@ def validate_fictionalized_case_payload(
         raise FeedbackExportRejected("missing_attestation")
     now_utc = (now or datetime.now(UTC)).astimezone(UTC)
     exp_raw = doc.get("source_review_expires_at")
-    if exp_raw is None:
-        if source_expires_at is None:
-            raise FeedbackExportRejected("invalid_expiry")
-        exp_dt = source_expires_at.astimezone(UTC)
-    else:
-        try:
-            exp_dt = _parse_instant(exp_raw)
-        except FeedbackUnavailable:
-            raise FeedbackExportRejected("invalid_expiry") from None
+    try:
+        exp_dt = _parse_instant(exp_raw)
+    except FeedbackUnavailable:
+        raise FeedbackExportRejected("invalid_expiry") from None
     max_exp = now_utc + timedelta(days=REVIEW_RETENTION_MAX_DAYS)
     if source_expires_at is not None:
         max_exp = min(max_exp, source_expires_at.astimezone(UTC))
@@ -530,7 +573,7 @@ def validate_fictionalized_case_payload(
             raise FeedbackExportRejected("unredacted_pii_detected")
         if expected_feedback_id in line or (source_account_digest and source_account_digest in line):
             raise FeedbackExportRejected("source_identifier_leak")
-    if source_texts and has_verbatim_source_overlap([minimal_premise, *turn_inputs], source_texts):
+    if source_texts and has_verbatim_source_overlap(prose, source_texts):
         raise FeedbackExportRejected("verbatim_source_overlap")
 
     payload = {
@@ -659,6 +702,7 @@ class FeedbackClient:
         source_expires_at: datetime | None = None,
         source_texts: list[str] | None = None,
         source_account_digest: str | None = None,
+        source_consent_verified: bool = True,
     ) -> dict[str, Any]:
         if not FEEDBACK_ID_RE.fullmatch(feedback_id):
             raise ValueError("invalid feedback id")
@@ -672,7 +716,7 @@ class FeedbackClient:
             source_expires_at=source_expires_at,
             source_texts=source_texts,
             source_account_digest=source_account_digest,
-            source_consent_verified=True,
+            source_consent_verified=source_consent_verified,
         )
         answer = self._call({
             "op": "export_fictionalized",
@@ -689,7 +733,7 @@ class FeedbackClient:
             source_expires_at=source_expires_at,
             source_texts=source_texts,
             source_account_digest=source_account_digest,
-            source_consent_verified=True,
+            source_consent_verified=source_consent_verified,
         )
 
     def export_badcase(self, staff: str, feedback_id: str, failure_tag: str) -> dict:

@@ -187,18 +187,43 @@ def _make_fb_handler(rows, consent_state, trace_rows):
             return []
         if "to_regclass" in low:
             return [(True,)]
+        if "select count(*)" in low and "from public.cj_feedback_action" in low:
+            cutoff = params[0]
+            return [(sum(1 for r in rows if r[4] <= cutoff),)]
         if "from public.cj_feedback_action" in low and "sha256" in low:
-            fid = params[0]
-            return [r for r in rows if ops_feedback_socket.feedback_id_for(r[0], r[1]) == fid]
-        if "from public.cj_feedback_action" in low:
+            assert "case when" in low and "then f.original_input end" in low
             if "left join lateral" in low:
+                cutoff, fid = params[0], params[1]
                 out = []
                 for scope, aid, orig, sref, sub in rows:
+                    if ops_feedback_socket.feedback_id_for(scope, aid) == fid:
+                        entry = consent_state.get(scope)
+                        granted = bool(entry and entry[0] == "granted")
+                        out.append((scope, aid, orig if (granted and sub > cutoff) else None, sref, sub, granted, entry[1] if granted else None))
+                return out
+            fid = params[0]
+            return [(scope, aid, None, sref, sub, False, None) for scope, aid, _orig, sref, sub in rows if ops_feedback_socket.feedback_id_for(scope, aid) == fid]
+        if "from public.cj_feedback_action" in low:
+            assert "case when" in low and "then f.original_input end" in low
+            if "f.submitted_at <= %s" in low:
+                cutoff = params[0]
+                matched = [r for r in rows if r[4] <= cutoff]
+                if "order by f.submitted_at asc" in low:
+                    matched.sort(key=lambda r: r[4])
+                return [(scope, aid, None, sref, sub, False, None) for scope, aid, _orig, sref, sub in matched[:300]]
+            if "left join lateral" in low:
+                cutoff, limit = params[0], params[1]
+                out = []
+                for scope, aid, orig, sref, sub in sorted(rows, key=lambda r: r[4], reverse=True):
                     entry = consent_state.get(scope)
                     granted = bool(entry and entry[0] == "granted")
-                    out.append((scope, aid, orig if granted else None, sref, sub, granted, entry[1] if granted else None))
-                return out
-            return [(scope, aid, None, sref, sub, False, None) for scope, aid, _orig, sref, sub in rows]
+                    if "and c.state = 'granted'" in low and not granted:
+                        continue
+                    if "coalesce(c.state = 'granted', false) = false" in low and granted:
+                        continue
+                    out.append((scope, aid, orig if (granted and sub > cutoff) else None, sref, sub, granted, entry[1] if granted else None))
+                return out[:limit]
+            return [(scope, aid, None, sref, sub, False, None) for scope, aid, _orig, sref, sub in sorted(rows, key=lambda r: r[4], reverse=True)[:300]]
         if "from public.cj_lio_chat_review_consent" in low:
             entry = consent_state.get(params[0])
             return [entry] if entry else []
@@ -740,3 +765,318 @@ def test_p1_hot_switch_four_state_lifecycle_honest_reporting(tmp_path):
     assert live_tel["lifecycle_by_key"]["CJ_LIO_CARDS"]["client_reflected"]["state"] == "confirmed"
     assert live_tel["lifecycle_by_key"]["CJ_LIO_CARDS"]["client_reflected"]["client_version"] == "iOS 106"
     assert live_tel["lifecycle_by_key"]["CJ_JOURNEY"]["target_hit"]["state"] == "unobserved"
+
+
+def test_r2_p0_pii_redactor_expected_assertions_overlap_and_strict_schema():
+    fid = "a" * 32
+    acct = "0123456789ab"
+    src_texts = [
+        "The noodle restaurant near Dongshankou said open late but closed at nine pm.",
+        "Can I eat late at the Dongshankou noodle shop tonight?",
+        "东山口老王面馆晚上九点关门",
+    ]
+    exp_str = (NOW + timedelta(days=10)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # Hardened PII & cj_trace.redact reuse (both socket and client must reject every bypass).
+    for sensitive in (
+        "My passport is e12345678",
+        "passport: AB-12345",
+        "身份证号 123456",
+        "Call (415) 555-0199",
+        "Call +1 (415) 555-0199",
+        "Meeting at 39.9042 116.4074",
+        "Meeting at 39.9042, 116.4074",
+        "I am allergic to peanuts",
+        "We are Muslim and only eat halal",
+        "我对花生过敏",
+        "我们只吃清真",
+        "bad\x00nul",
+    ):
+        assert ops_feedback_socket._contains_pii(sensitive) is True, f"socket missed {sensitive}"
+        assert feedback_client.contains_unredacted_pii(sensitive) is True, f"client missed {sensitive}"
+
+    # Neutral public places and policy wording remain allowed.
+    for safe_line in (
+        "A fictional traveler visits the Muslim Quarter for halal street food.",
+        "Do not guarantee ingredient safety without confirming with venue staff.",
+        "State clearly that closing hours need official verification.",
+    ):
+        assert ops_feedback_socket._contains_pii(safe_line) is False, f"socket false positive: {safe_line}"
+        assert feedback_client.contains_unredacted_pii(safe_line) is False, f"client false positive: {safe_line}"
+
+    base_doc = {
+        "schema_version": FICTIONALIZED_SCHEMA_VERSION,
+        "case_id": f"fc_{fid[:16]}",
+        "cluster_id": "late_dining",
+        "failure_mechanism": "outdated_fact",
+        "minimal_premise": "A fictional traveler checks late dining hours in a coastal town.",
+        "turn_inputs": ["Is this café open late tonight?"],
+        "expected_assertions": ["State unverified hours honestly."],
+        "fictionalized_attestation": {
+            "attested": True,
+            "replaced_entities": {"people": True, "dates": True, "venues": True, "family_composition": True},
+        },
+        "source_review_expires_at": exp_str,
+    }
+
+    # Verbatim overlap in expected_assertions MUST be rejected by both socket and client.
+    leak_assertions = {
+        **base_doc,
+        "expected_assertions": ["The noodle restaurant near Dongshankou said open late but closed at nine pm."],
+    }
+    _val, sock_reason = ops_feedback_socket._validate_fictionalized_export(
+        leak_assertions, feedback_id=fid, source_scope="scope-x", source_account_digest=acct,
+        source_texts=src_texts, source_expires_at=NOW + timedelta(days=10), now=NOW,
+    )
+    assert sock_reason == "verbatim_source_overlap"
+    with pytest.raises(FeedbackExportRejected, match="verbatim_source_overlap"):
+        feedback_client.validate_fictionalized_case_payload(
+            leak_assertions, expected_feedback_id=fid, now=NOW,
+            source_expires_at=NOW + timedelta(days=10), source_texts=src_texts,
+        )
+
+    # Short CJK venue/street overlap (<10 chars) MUST be caught by both socket and client.
+    cjk_leak = {**base_doc, "turn_inputs": ["东山口老王面馆"]}
+    _val, cjk_reason = ops_feedback_socket._validate_fictionalized_export(
+        cjk_leak, feedback_id=fid, source_scope="scope-x", source_account_digest=acct,
+        source_texts=src_texts, source_expires_at=NOW + timedelta(days=10), now=NOW,
+    )
+    assert cjk_reason == "verbatim_source_overlap"
+    with pytest.raises(FeedbackExportRejected, match="verbatim_source_overlap"):
+        feedback_client.validate_fictionalized_case_payload(
+            cjk_leak, expected_feedback_id=fid, now=NOW,
+            source_expires_at=NOW + timedelta(days=10), source_texts=src_texts,
+        )
+
+    # Strict 9-key schema rejects omitted case_id or source_review_expires_at.
+    for omitted in ("case_id", "source_review_expires_at"):
+        incomplete = {k: v for k, v in base_doc.items() if k != omitted}
+        _val, reason = ops_feedback_socket._validate_fictionalized_export(
+            incomplete, feedback_id=fid, source_scope="scope-x", source_account_digest=acct,
+            source_texts=src_texts, source_expires_at=NOW + timedelta(days=10), now=NOW,
+        )
+        assert reason == "invalid_schema"
+        with pytest.raises(FeedbackExportRejected, match="invalid_schema"):
+            feedback_client.validate_fictionalized_case_payload(
+                incomplete, expected_feedback_id=fid, now=NOW,
+                source_expires_at=NOW + timedelta(days=10), source_texts=src_texts,
+            )
+
+
+def test_r2_p1_daily_questions_rbac_and_audit():
+    rows, consent_state, trace_rows, _fresh_sub, _exp_sub = _retention_dataset()
+    calls: list[str] = []
+    reader = ops_feedback_socket.OpsFeedbackReader(
+        lambda: _FakeConn(_make_fb_handler(rows, consent_state, trace_rows)),
+        clock=lambda: NOW,
+    )
+
+    def counting_handler(raw: bytes):
+        calls.append(raw.decode("utf-8"))
+        return ops_feedback_socket.answer(reader, raw)
+
+    with _serving_socket("feedback.sock", counting_handler) as fb_sock:
+        store = MemoryStore()
+        auth = Auth(store, clock=lambda: NOW.timestamp(), monotonic=lambda: NOW.timestamp())
+        fb_audit = FeedbackAuditStore()
+        app = create_app(
+            auth,
+            feedback_client=FeedbackClient(fb_sock, clock=lambda: NOW),
+            feedback_audit_store=fb_audit,
+            demo_routes=False,
+        )
+        clients = _make_clients(app, store)
+        try:
+            # Role.CONTENT MUST NOT trigger feedback_client.list_items or receive feedback-derived Q3.
+            r_content = clients[Role.CONTENT][0].get("/admin/daily-questions.json")
+            assert r_content.status_code == 200
+            doc_c = r_content.json()
+            assert calls == []
+            assert doc_c["q3_unmet_needs"]["source_kind"] == "restricted"
+            assert doc_c["q3_unmet_needs"]["items"] == []
+            assert not any(e.action is AuditAction.FEEDBACK_VIEW and e.actor == "u-content" for e in store.audit_events())
+            assert not any(a.actor == "u-content" for a in fb_audit.recent())
+
+            # Role.ADMIN (in FEEDBACK_READ_ROLES) reads feedback AND records both audit trails.
+            r_admin = clients[Role.ADMIN][0].get("/admin/daily-questions.json")
+            assert r_admin.status_code == 200
+            doc_a = r_admin.json()
+            assert len(calls) == 1
+            assert doc_a["q3_unmet_needs"]["source_kind"] == "feedback_channel_dedup"
+            assert any(
+                e.action is AuditAction.FEEDBACK_VIEW and e.actor == "u-admin"
+                and e.feedback_ref == "daily_questions" and e.result is AuditResult.SUCCESS
+                for e in store.audit_events()
+            )
+            assert any(
+                a.actor == "u-admin" and a.feedback_ref == "daily_questions" and a.outcome == "success"
+                for a in fb_audit.recent()
+            )
+
+            # /admin/feedback/daily-questions.json also records both audit trails.
+            r_fb_dq = clients[Role.OPS][0].get(feedback_console.DAILY_QUESTIONS_JSON_PATH)
+            assert r_fb_dq.status_code == 200
+            assert any(
+                a.actor == "u-ops" and a.feedback_ref == "daily_questions" and a.outcome == "success"
+                for a in fb_audit.recent()
+            )
+        finally:
+            for c, _ in clients.values():
+                c.close()
+
+
+def test_r2_p1_cleanup_expired_past_300_fresh_and_consent_consistency():
+    # 305 fresh rows + 2 expired rows (31d and 40d old): old DESC LIMIT 300 would miss both!
+    rows = []
+    consent_state = {}
+    for i in range(305):
+        sc = f"local:https://local.g2c.invalid:m4-synthetic-demo-fresh-{i:04d}"
+        rows.append((sc, f"fresh-{i}", b'{"problem":"recent","expectation":""}', None, NOW - timedelta(days=1, minutes=i)))
+        consent_state[sc] = ("granted", "v2026.12")
+    exp_old_sc = "local:https://local.g2c.invalid:m4-synthetic-demo-exp-oldest"
+    exp_mid_sc = "local:https://local.g2c.invalid:m4-synthetic-demo-exp-middle"
+    rows.append((exp_mid_sc, "exp-mid", b'{"problem":"EXPIRED_MID","expectation":""}', None, NOW - timedelta(days=31)))
+    rows.append((exp_old_sc, "exp-old", b'{"problem":"EXPIRED_OLD","expectation":""}', None, NOW - timedelta(days=40)))
+    consent_state[exp_mid_sc] = ("granted", "v2026.12")
+    consent_state[exp_old_sc] = ("granted", "v2026.12")
+    fid_mid = ops_feedback_socket.feedback_id_for(exp_mid_sc, "exp-mid")
+    fid_old = ops_feedback_socket.feedback_id_for(exp_old_sc, "exp-old")
+
+    invoked: list[tuple[str, ...]] = []
+    reader = ops_feedback_socket.OpsFeedbackReader(
+        lambda: _FakeConn(_make_fb_handler(rows, consent_state, {})),
+        clock=lambda: NOW,
+        on_expired=lambda refs: invoked.append(refs),
+    )
+    cleaned = reader.cleanup_expired("u-admin")
+    assert cleaned["expired_count"] == 2
+    assert cleaned["cleanup_mode"] == "hook_invoked"
+    assert cleaned["expired_refs"] == [fid_old, fid_mid]  # ASC order (oldest first)
+    assert invoked == [(fid_old, fid_mid)]
+
+    # Verify consented+expired consistency across consent filters (expired items stay consented=True, content stripped).
+    c_rows, c_state, c_traces, _fresh_sub, _exp_sub = _retention_dataset()
+    fid_exp = ops_feedback_socket.feedback_id_for(c_rows[1][0], c_rows[1][1])
+    c_reader = ops_feedback_socket.OpsFeedbackReader(
+        lambda: _FakeConn(_make_fb_handler(c_rows, c_state, c_traces)),
+        clock=lambda: NOW,
+    )
+    consented_res = c_reader.list_items("u-admin", consent="consented", category="all", limit=50)
+    unconsented_res = c_reader.list_items("u-admin", consent="unconsented", category="all", limit=50)
+    assert any(it["feedback_id"] == fid_exp and it["consented"] is True and it["review_expired"] is True for it in consented_res["items"])
+    assert consented_res["expired_count"] == 1
+    assert unconsented_res["items"] == [] and unconsented_res["expired_count"] == 0
+    # Category filter excludes expired 'general' item from expired_count too.
+    safety_res = c_reader.list_items("u-admin", consent="consented", category="safety", limit=50)
+    assert safety_res["items"] == [] and safety_res["expired_count"] == 0
+
+    # >300 expired rows report full count(*) total.
+    many_exp_rows = [
+        (f"s-{i}", f"a-{i}", b"{}", None, NOW - timedelta(days=35, minutes=i))
+        for i in range(302)
+    ]
+    many_reader = ops_feedback_socket.OpsFeedbackReader(
+        lambda: _FakeConn(_make_fb_handler(many_exp_rows, {}, {})),
+        clock=lambda: NOW,
+    )
+    many_clean = many_reader.cleanup_expired("u-admin")
+    assert many_clean["expired_count"] == 302
+    assert many_clean["cleanup_mode"] == "report_only"
+
+
+def test_r2_p1_hot_switch_lifecycle_written_dt_none_and_p2_hardening(tmp_path):
+    # P1-4: written_dt is None MUST NOT falsely confirm service_loaded.
+    lc_no_ts = hot_switch_agent._build_lifecycle(
+        "CJ_LIO_CARDS",
+        written=True,
+        written_value="on",
+        written_at=None,
+        roles=("api", "worker"),
+        containers={
+            "api": {"loaded_at": "2026-12-23T09:00:00Z"},
+            "worker": {"loaded_at": "2026-12-23T09:00:00Z"},
+        },
+    )
+    assert lc_no_ts["service_loaded"]["state"] == "unobserved"
+    assert lc_no_ts["service_loaded"]["observed"] is False
+    assert lc_no_ts["service_loaded"]["evidence"] == "process_load_time_unobserved"
+
+    # P3: partial reload_res missing a role MUST NOT falsely confirm service_loaded.
+    lc_partial = hot_switch_agent._build_lifecycle(
+        "CJ_LIO_CARDS",
+        written=True,
+        written_value="on",
+        written_at="2026-12-23T09:00:00Z",
+        roles=("api", "worker"),
+        reload_res={"api": {"ok": True, "signaled": True, "detail": "ok"}},
+    )
+    assert lc_partial["service_loaded"]["state"] == "unobserved"
+
+    # P2: hot_switch_client._parse_stage rejects confirmed without observed / client_reflected without at.
+    assert hot_switch_client._parse_stage(
+        {"state": "confirmed", "observed": False, "evidence": "fake"},
+        default_evidence="d",
+    ).state == "unobserved"
+    assert hot_switch_client._parse_stage(
+        {"state": "confirmed", "observed": True, "evidence": "fake"},
+        default_evidence="d", allow_client_ver=True,
+    ).state == "unobserved"
+
+    # P2: server_switches._request_lifecycle marks historical applied request superseded on value mismatch.
+    live_snap = hot_switch_client.LiveSwitchSnapshot(
+        values={"CJ_LIO_CARDS": "off"},
+        sha256="a" * 64,
+        exists=True,
+        updated_at="2026-12-23T09:00:00Z",
+        containers={},
+        killable=frozenset({"CJ_LIO_CARDS"}),
+        reload_enabled=True,
+        lifecycle_by_key={"CJ_LIO_CARDS": hot_switch_client.default_lifecycle(written=True, written_value="off", service_state="confirmed")},
+    )
+    old_req = hot_switch_client.SwitchChangeRequest(
+        request_id="1" * 32, switch_key="CJ_LIO_CARDS", before_value="off", target_value="on",
+        baseline_sha256="b" * 64, reason="old", author="a", created_at=1, state="applied",
+        applied_sha256="c" * 64, readback_verified=True,
+    )
+    assert server_switches._request_lifecycle(old_req, live_snap).service_loaded.evidence == "superseded_by_later_change"
+
+    # P2: ops_metrics_socket rejects oversized daily_questions rollup (>16 KiB) without breaking overview.
+    big_dq = tmp_path / "big-dq.json"
+    big_dq.write_text(json.dumps({"pad": "x" * (20 * 1024)}), encoding="utf-8")
+    read_big = ops_metrics_socket._read_daily_questions(big_dq)
+    assert read_big["failing_scenarios"]["source_status"] == "unavailable"
+
+    # P2: build_unmet_needs_from_rollup refuses inconsistent totals (>100% share) & bad rollup never 500s.
+    bad_rollup = daily_questions.build_unmet_needs_from_rollup(
+        {
+            "total_distinct_travelers": 2,
+            "total_raw_events": 5,
+            "items": [{"topic": "visa", "distinct_traveler_count": 5, "raw_event_count": 5}],
+        },
+        source_status="ok",
+        source_note="",
+    )
+    assert bad_rollup.source_status == "unavailable" and bad_rollup.items == ()
+
+    class _BadSnap:
+        daily_questions = {
+            "failing_scenarios": {"source_status": "ok", "items": [{"scenario": "s1", "total_attempts": -1}]},
+            "unmet_needs": {"source_status": "ok", "total_distinct_travelers": "oops", "items": []},
+        }
+
+    degraded = daily_questions.build_daily_three_questions(now=NOW, today_bj=date(2026, 12, 23), ops_snapshot=_BadSnap(), metrics_configured=True)
+    assert degraded.failing_scenarios.source_status == "unavailable"
+    assert degraded.unmet_needs.source_status == "unavailable"
+
+    # P3: zero-attempt rows do not get followup weight 1.
+    z_sc = daily_questions.compute_failing_scenarios([{"scenario": "empty", "total_attempts": 0, "followup_turns_sum": 5}])
+    assert z_sc.items[0].avg_followup_turns is None
+
+    # P2: symlinked nia_report_path rejected via O_NOFOLLOW.
+    real_rep = tmp_path / "real-nia.json"
+    real_rep.write_text('{"new":[],"unread":[]}', encoding="utf-8")
+    sym_rep = tmp_path / "sym-nia.json"
+    sym_rep.symlink_to(real_rep)
+    q1_sym = daily_questions.load_fact_reliability(date(2026, 12, 23), nia_report_path=sym_rep)
+    assert q1_sym.nia_watch.live_status == "unavailable"
+    assert "nia_watch_report_unreadable" in q1_sym.degraded_reasons

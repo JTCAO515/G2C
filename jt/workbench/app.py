@@ -29,7 +29,7 @@ from .billing_console import BillingClient, BillingStore
 from .cases import CaseWorkspace, workbench_audit
 from .concierge_client import ConciergeAuditStore, ConciergeClient
 from .early_access import EarlyAccessDispatcher, EarlyAccessStore
-from .feedback_client import FeedbackAuditStore, FeedbackClient
+from .feedback_client import FeedbackAuditStore, FeedbackClient, FeedbackUnavailable
 from .growth_console import GrowthStore
 from .hk_desk_requests import PREVIEW, SUBMIT, Desk
 from .hot_switch_client import (
@@ -50,6 +50,7 @@ from .rbac import (
     BETA_MANAGE_ROLES,
     BETA_READ_ROLES,
     DASHBOARD_READ_ROLES,
+    FEEDBACK_READ_ROLES,
     OPS_DEMO_ROLES,
     QUEUE_READ_ROLES,
     QUEUE_REVIEW_ROLES,
@@ -426,12 +427,14 @@ def create_app(
         if session.role in DASHBOARD_READ_ROLES:
             from .picks_protocol import china_today
             today_bj = date.fromisoformat(china_today(now))
+            can_read_fb = session.role in FEEDBACK_READ_ROLES
             dq_report = daily_questions.build_daily_three_questions(
                 now=datetime.fromtimestamp(now, UTC),
                 today_bj=today_bj,
                 ops_snapshot=snapshot,
                 metrics_configured=ops_metrics is not None,
-                feedback_configured=feedback_client is not None,
+                feedback_configured=(feedback_client is not None and can_read_fb),
+                feedback_forbidden=not can_read_fb,
             )
         return dashboard.render_dashboard_page(
             session,
@@ -459,13 +462,32 @@ def create_app(
                 snapshot = ops_metrics.overview(session.username)
             except OpsMetricsUnavailable:
                 snapshot = None
+        can_read_fb = session.role in FEEDBACK_READ_ROLES
         fb_items = None
         fb_failed = False
-        if feedback_client is not None:
+        if can_read_fb and feedback_client is not None:
+            fb_reason: str | None = None
             try:
                 fb_items = feedback_client.list_items(session.username, consent="all", category="all", limit=100).items
-            except Exception:
+                fb_outcome = "success"
+            except FeedbackUnavailable as exc:
                 fb_failed = True
+                fb_outcome = "unavailable"
+                fb_reason = "redactor_unavailable" if str(exc) == "redactor_unavailable" else "channel_unavailable"
+            with auth.store.locked():
+                audit_ts = int(auth.clock())
+                if feedback_audit_store is not None:
+                    feedback_audit_store.record(
+                        audit_ts, session.username, "list", "daily_questions",
+                        consent_verified=False, outcome=fb_outcome,
+                        note=fb_reason or "daily_questions_json",
+                    )
+                auth.store.append_audit(AuditEvent(
+                    audit_ts, AuditAction.FEEDBACK_VIEW, session.username,
+                    result=AuditResult.SUCCESS if fb_outcome == "success" else AuditResult.DENIED,
+                    feedback_ref="daily_questions",
+                    feedback_reason=fb_reason,
+                ))
         from .picks_protocol import china_today
         today_bj = date.fromisoformat(china_today(now))
         report = daily_questions.build_daily_three_questions(
@@ -474,8 +496,9 @@ def create_app(
             ops_snapshot=snapshot,
             metrics_configured=ops_metrics is not None,
             feedback_items=fb_items,
-            feedback_configured=feedback_client is not None,
+            feedback_configured=(feedback_client is not None and can_read_fb),
             feedback_unavailable=fb_failed,
+            feedback_forbidden=not can_read_fb,
         )
         return JSONResponse(report.to_dict())
 

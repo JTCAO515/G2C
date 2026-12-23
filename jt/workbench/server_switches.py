@@ -90,8 +90,15 @@ def _request_lifecycle(req: SwitchChangeRequest, live: LiveSwitchSnapshot | None
             service_state="failed",
             service_evidence="sighup_reload_failed" if req.readback_verified else "readback_verify_failed",
         )
-    if live_lc is not None:
-        return live_lc
+    if live_lc is not None and live is not None:
+        if live.values.get(req.switch_key) == req.target_value:
+            return live_lc
+        return default_lifecycle(
+            written=req.readback_verified,
+            written_value=req.target_value if req.readback_verified else None,
+            service_state="unknown",
+            service_evidence="superseded_by_later_change",
+        )
     return default_lifecycle(
         written=req.readback_verified,
         written_value=req.target_value if req.readback_verified else None,

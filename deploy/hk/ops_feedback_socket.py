@@ -93,9 +93,10 @@ TIMEOUTS = ("SET LOCAL lock_timeout = '2s'", "SET LOCAL statement_timeout = '5s'
 _EMAIL_RE = re.compile(r'[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}')
 _SECRET_RE = re.compile(r'(?i)\b(?:bearer\s+[A-Za-z0-9._~+/=-]{8,}|sk-[A-Za-z0-9_-]{12,}|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9._-]{10,})')
 _PHONE_RE = re.compile(r'(?<!\d)\+?\d[\d\s\-]{7,16}\d(?!\d)')
+_PAREN_PHONE_RE = re.compile(r'(?<!\d)(?:\+\d{1,3}[\s\-]?)?\(\d{2,5}\)[\s\-]?\d{3,4}[\s\-]?\d{3,4}(?!\d)')
 _CN_ID_RE = re.compile(r'(?<!\d)\d{17}[\dXx](?!\d)')
-_PASSPORT_RE = re.compile(r'(?<![A-Za-z0-9])[A-Z]{1,2}\d{6,9}(?![A-Za-z0-9])')
-_PRECISE_COORD_RE = re.compile(r'-?\d{1,3}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}')
+_PASSPORT_RE = re.compile(r'(?i)(?<![A-Za-z0-9])[A-Z]{1,2}\d{6,9}(?![A-Za-z0-9])')
+_PRECISE_COORD_RE = re.compile(r'(?<![\d.])(-?\d{1,3}\.\d{3,12})(?:\s*,\s*|\s+)(-?\d{1,3}\.\d{3,12})(?![\d.])')
 _DIGITS_RUN_RE = re.compile(r'(?<!\d)(?:\d[ -]?){13,19}(?!\d)')
 _INSTANT_RE = re.compile(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z')
 
@@ -104,7 +105,7 @@ def _load_cj_redact():
     try:
         from cj_trace import redact
         if callable(getattr(redact, 'redact_text', None)):
-            return redact.redact_text, str(redact.VERSION)
+            return redact.redact_text, getattr(redact, 'Counts', None), str(redact.VERSION)
     except (ImportError, OSError):
         pass
     candidate = Path(__file__).resolve().parents[2] / 'backend' / 'trace' / 'cj_trace' / 'redact.py'
@@ -115,13 +116,13 @@ def _load_cj_redact():
                 module = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(module)
                 if callable(getattr(module, 'redact_text', None)):
-                    return module.redact_text, str(module.VERSION)
+                    return module.redact_text, getattr(module, 'Counts', None), str(module.VERSION)
             except (ImportError, OSError):
                 pass
-    return None, 'unavailable'
+    return None, None, 'unavailable'
 
 
-_REDACT_FN, _CJ_REDACT_VERSION = _load_cj_redact()
+_REDACT_FN, _REDACT_COUNTS_CLS, _CJ_REDACT_VERSION = _load_cj_redact()
 REDACTION_VERSION = f'{_CJ_REDACT_VERSION}+fb-mask.1' if _REDACT_FN is not None else 'unavailable'
 
 
@@ -204,17 +205,42 @@ def _luhn_ok(digits: str) -> bool:
     return total % 10 == 0
 
 
+def _has_precise_coord(text: str) -> bool:
+    for m in _PRECISE_COORD_RE.finditer(text):
+        try:
+            a, b = float(m.group(1)), float(m.group(2))
+        except ValueError:
+            continue
+        if (-180 <= a <= 180 and -90 <= b <= 90) or (-90 <= a <= 90 and -180 <= b <= 180):
+            return True
+    return False
+
+
 def _contains_pii(text: str) -> bool:
+    if '\x00' in text:
+        return True
     if '@' in text or _EMAIL_RE.search(text) or _SECRET_RE.search(text):
         return True
-    if _CN_ID_RE.search(text) or _PHONE_RE.search(text) or _PASSPORT_RE.search(text):
+    if _CN_ID_RE.search(text) or _PHONE_RE.search(text) or _PAREN_PHONE_RE.search(text) or _PASSPORT_RE.search(text):
         return True
-    if _PRECISE_COORD_RE.search(text):
+    if _has_precise_coord(text):
         return True
     for m in _DIGITS_RUN_RE.finditer(text):
         digits = re.sub(r'\D', '', m.group(0))
         if _luhn_ok(digits):
             return True
+    # Reuse cj_trace.redact (fail-closed on any secret/email/phone/id/card/coordinate/health/religion hit).
+    redactor = _require_redactor()
+    if callable(_REDACT_COUNTS_CLS):
+        counts = _REDACT_COUNTS_CLS()
+        try:
+            redacted = redactor(text, counts)
+        except TypeError:
+            redacted = redactor(text)
+        if counts or redacted != text:
+            return True
+    elif redactor(text) != text:
+        return True
     return False
 
 
@@ -238,24 +264,45 @@ def _norm_overlap_text(text: str) -> str:
     return ''.join(ch for ch in text.casefold() if ch.isalnum())
 
 
+def _cjk_count(text: str) -> int:
+    return sum(1 for ch in text if '\u3400' <= ch <= '\u9fff')
+
+
 def _has_verbatim_overlap(candidate_texts: list[str], source_texts: list[str]) -> bool:
-    norm_sources = [_norm_overlap_text(s) for s in source_texts if isinstance(s, str) and len(_norm_overlap_text(s)) >= 10]
+    norm_sources = []
+    for s in source_texts:
+        if not isinstance(s, str):
+            continue
+        ns = _norm_overlap_text(s)
+        cjk_s = _cjk_count(ns)
+        if len(ns) >= 10 or (cjk_s >= 4 and len(ns) >= 4):
+            norm_sources.append((ns, cjk_s))
     if not norm_sources:
         return False
     for cand in candidate_texts:
-        nc = _norm_overlap_text(cand)
-        if len(nc) < 10:
+        if not isinstance(cand, str):
             continue
-        for ns in norm_sources:
+        nc = _norm_overlap_text(cand)
+        cjk_c = _cjk_count(nc)
+        if len(nc) < 10 and not (cjk_c >= 4 and len(nc) >= 4):
+            continue
+        for ns, cjk_s in norm_sources:
             if nc == ns:
                 return True
-            if len(nc) >= 16 and nc in ns:
+            if (len(nc) >= 16 or (cjk_c >= 4 and len(nc) >= 6)) and nc in ns:
                 return True
-            if len(ns) >= 16 and ns in nc:
+            if (len(ns) >= 16 or (cjk_s >= 4 and len(ns) >= 6)) and ns in nc:
                 return True
             if len(nc) >= 16 and len(ns) >= 16:
                 c_grams = {nc[i:i + 8] for i in range(len(nc) - 7)}
                 s_grams = {ns[i:i + 8] for i in range(len(ns) - 7)}
+                if c_grams and s_grams:
+                    overlap = len(c_grams & s_grams) / min(len(c_grams), len(s_grams))
+                    if overlap >= 0.65:
+                        return True
+            elif cjk_c >= 4 and cjk_s >= 4 and len(nc) >= 6 and len(ns) >= 6:
+                c_grams = {nc[i:i + 4] for i in range(len(nc) - 3)}
+                s_grams = {ns[i:i + 4] for i in range(len(ns) - 3)}
                 if c_grams and s_grams:
                     overlap = len(c_grams & s_grams) / min(len(c_grams), len(s_grams))
                     if overlap >= 0.65:
@@ -278,12 +325,13 @@ def _validate_fictionalized_export(
     bad_key = _find_forbidden_key(candidate)
     if bad_key is not None:
         return None, f'forbidden_field:{bad_key}'
-    allowed_input = FICTIONALIZED_EXPORT_KEYS
-    if set(candidate) - allowed_input:
+    if set(candidate) - FICTIONALIZED_EXPORT_KEYS:
         return None, 'unexpected_field'
+    if set(candidate) != FICTIONALIZED_EXPORT_KEYS:
+        return None, 'invalid_schema'
     if candidate.get('schema_version') != FICTIONALIZED_SCHEMA_VERSION:
         return None, 'invalid_schema_version'
-    case_id = candidate.get('case_id') or f'fc_{feedback_id[:16]}'
+    case_id = candidate.get('case_id')
     if type(case_id) is not str or not CASE_ID_RE.fullmatch(case_id):
         return None, 'invalid_case_id'
     cluster_id = candidate.get('cluster_id')
@@ -315,12 +363,9 @@ def _validate_fictionalized_export(
             or any(replaced.get(k) is not True for k in REQUIRED_REPLACED_ENTITIES)):
         return None, 'missing_attestation'
     exp_raw = candidate.get('source_review_expires_at')
-    if exp_raw is None:
-        exp_dt = source_expires_at
-    else:
-        exp_dt = _parse_iso_utc(exp_raw)
-        if exp_dt is None:
-            return None, 'invalid_expiry'
+    exp_dt = _parse_iso_utc(exp_raw)
+    if exp_dt is None:
+        return None, 'invalid_expiry'
     max_allowed_exp = min(source_expires_at, now.astimezone(timezone.utc) + timedelta(days=REVIEW_RETENTION_MAX_DAYS))
     if exp_dt > max_allowed_exp:
         return None, 'retention_limit_exceeded'
@@ -332,7 +377,7 @@ def _validate_fictionalized_export(
             return None, 'unredacted_pii_detected'
         if source_account_digest in line or feedback_id in line or source_scope in line:
             return None, 'source_identifier_leak'
-    if _has_verbatim_overlap([minimal_premise, *turn_inputs], source_texts):
+    if _has_verbatim_overlap(prose, source_texts):
         return None, 'verbatim_source_overlap'
     return {
         'schema_version': FICTIONALIZED_SCHEMA_VERSION,
@@ -497,7 +542,7 @@ def _build_item(
             'feedback_id': fid,
             'account_digest': acct,
             'submitted_at': _iso_utc(submitted_at),
-            'consented': bool(consented) and not is_expired,
+            'consented': bool(consented),
             'consent_text_version': consent_ver if (consented and not is_expired) else None,
             'category': 'unconsented' if not consented else 'general',
             'has_source_ref': run_id is not None,
@@ -579,6 +624,7 @@ class OpsFeedbackReader:
                 }
             has_consent = _table_exists(cur, 'cj_lio_chat_review_consent')
             has_trace = _table_exists(cur, 'cj_lio_turn_trace')
+            cutoff = now - timedelta(days=REVIEW_RETENTION_MAX_DAYS)
             fetch_limit = min(limit * 3, 300)
             if has_consent:
                 consent_clause = ''
@@ -589,7 +635,7 @@ class OpsFeedbackReader:
                 rows = cur.execute(f"""
                     SELECT f.scope,
                            f.action_id,
-                           CASE WHEN c.state = 'granted' THEN f.original_input END AS original_input,
+                           CASE WHEN c.state = 'granted' AND f.submitted_at > %s THEN f.original_input END AS original_input,
                            f.source_reference,
                            f.submitted_at,
                            COALESCE(c.state = 'granted', false) AS consented,
@@ -606,7 +652,7 @@ class OpsFeedbackReader:
                       {consent_clause}
                     ORDER BY f.submitted_at DESC
                     LIMIT %s
-                """, (fetch_limit,)).fetchall()
+                """, (cutoff, fetch_limit)).fetchall()
             else:
                 if consent == 'consented':
                     return {
@@ -641,14 +687,14 @@ class OpsFeedbackReader:
                     has_consent_table=has_consent, has_trace_table=has_trace, include_trace=False,
                     prechecked_consent=(is_granted, row_cver if is_granted else None),
                 )
-                if item['review_expired'] is True:
-                    expired_count += 1
                 if consent == 'consented' and not item['consented']:
                     continue
                 if consent == 'unconsented' and item['consented']:
                     continue
                 if category != 'all' and item['category'] != category:
                     continue
+                if item['review_expired'] is True:
+                    expired_count += 1
                 items.append(item)
                 if len(items) >= limit:
                     break
@@ -664,12 +710,39 @@ class OpsFeedbackReader:
 
         return self._run_ro(read)
 
-    def _find_row(self, cur, feedback_id: str):
+    def _find_row(self, cur, feedback_id: str, *, has_consent: bool, cutoff: datetime):
+        if has_consent:
+            return cur.execute("""
+                SELECT f.scope,
+                       f.action_id,
+                       CASE WHEN c.state = 'granted' AND f.submitted_at > %s THEN f.original_input END AS original_input,
+                       f.source_reference,
+                       f.submitted_at,
+                       COALESCE(c.state = 'granted', false) AS consented,
+                       CASE WHEN c.state = 'granted' THEN c.consent_text_version END AS consent_text_version
+                FROM public.cj_feedback_action AS f
+                LEFT JOIN LATERAL (
+                    SELECT state, consent_text_version
+                    FROM public.cj_lio_chat_review_consent
+                    WHERE scope = f.scope
+                    ORDER BY seq DESC
+                    LIMIT 1
+                ) AS c ON true
+                WHERE f.operation = 'submit'
+                  AND substring(encode(sha256(convert_to(f.scope || ':' || f.action_id, 'UTF8')), 'hex'), 1, 32) = %s
+                LIMIT 1
+            """, (cutoff, feedback_id)).fetchone()
         return cur.execute("""
-            SELECT scope, action_id, original_input, source_reference, submitted_at
-            FROM public.cj_feedback_action
-            WHERE operation = 'submit'
-              AND substring(encode(sha256(convert_to(scope || ':' || action_id, 'UTF8')), 'hex'), 1, 32) = %s
+            SELECT f.scope,
+                   f.action_id,
+                   CASE WHEN false THEN f.original_input END AS original_input,
+                   f.source_reference,
+                   f.submitted_at,
+                   false AS consented,
+                   NULL::text AS consent_text_version
+            FROM public.cj_feedback_action AS f
+            WHERE f.operation = 'submit'
+              AND substring(encode(sha256(convert_to(f.scope || ':' || f.action_id, 'UTF8')), 'hex'), 1, 32) = %s
             LIMIT 1
         """, (feedback_id,)).fetchone()
 
@@ -679,34 +752,49 @@ class OpsFeedbackReader:
             raise ValueError('invalid detail params')
         _require_redactor()
         now = self._clock().astimezone(timezone.utc)
+        cutoff = now - timedelta(days=REVIEW_RETENTION_MAX_DAYS)
 
         def read(cur):
             if not _table_exists(cur, 'cj_feedback_action'):
                 return None
-            row = self._find_row(cur, feedback_id)
+            has_consent = _table_exists(cur, 'cj_lio_chat_review_consent')
+            row = self._find_row(cur, feedback_id, has_consent=has_consent, cutoff=cutoff)
             if row is None:
                 return None
-            has_consent = _table_exists(cur, 'cj_lio_chat_review_consent')
             has_trace = _table_exists(cur, 'cj_lio_turn_trace')
-            scope, action_id, original_input, source_ref, submitted_at = row
+            scope, action_id, original_input, source_ref, submitted_at, row_consented, row_cver = row
+            is_granted = row_consented is True
             item, _q, _a, _src = _build_item(
                 cur, scope=scope, action_id=action_id, original_input=original_input,
                 source_reference=source_ref, submitted_at=submitted_at, now=now,
                 has_consent_table=has_consent, has_trace_table=has_trace, include_trace=True,
+                prechecked_consent=(is_granted, row_cver if is_granted else None),
             )
             return item
 
         return self._run_ro(read)
 
     def cleanup_expired(self, staff: str) -> dict:
-        """Read-only scan of review copies older than 30 days, optionally invoking a host cleanup hook."""
+        """Read-only scan of review copies older than 30 days, optionally invoking a host cleanup hook.
+
+        Note: `cj_feedback_action` itself follows account-lifetime retention (privacy policy §7); the
+        30-day limit governs review copies. Without an explicit `on_expired` callback this returns
+        `cleanup_mode='report_only'` (scan report only, no deletion performed).
+        """
         if type(staff) is not str or not STAFF_RE.fullmatch(staff):
             raise ValueError('invalid cleanup params')
         now = self._clock().astimezone(timezone.utc)
+        cutoff = now - timedelta(days=REVIEW_RETENTION_MAX_DAYS)
 
         def read(cur):
             if not _table_exists(cur, 'cj_feedback_action'):
-                return {'expired_refs': []}
+                return {'expired_refs': [], 'total_expired': 0}
+            cnt_row = cur.execute("""
+                SELECT count(*)
+                FROM public.cj_feedback_action AS f
+                WHERE f.operation = 'submit'
+                  AND f.submitted_at <= %s
+            """, (cutoff,)).fetchone()
             rows = cur.execute("""
                 SELECT f.scope,
                        f.action_id,
@@ -717,18 +805,21 @@ class OpsFeedbackReader:
                        NULL::text AS consent_text_version
                 FROM public.cj_feedback_action AS f
                 WHERE f.operation = 'submit'
-                ORDER BY f.submitted_at DESC
+                  AND f.submitted_at <= %s
+                ORDER BY f.submitted_at ASC
                 LIMIT 300
-            """).fetchall()
+            """, (cutoff,)).fetchall()
             expired_refs: list[str] = []
             for scope, action_id, _orig, _sref, submitted_at, _c, _v in rows:
                 _exp_at, is_exp = _review_expiry(submitted_at, now)
                 if is_exp:
                     expired_refs.append(feedback_id_for(scope, action_id))
-            return {'expired_refs': expired_refs}
+            total_expired = int(cnt_row[0]) if cnt_row and cnt_row[0] is not None else len(expired_refs)
+            return {'expired_refs': expired_refs, 'total_expired': max(total_expired, len(expired_refs))}
 
         result = self._run_ro(read)
         expired_refs = result['expired_refs']
+        total_expired = result['total_expired']
         mode = 'report_only'
         if callable(self._on_expired) and expired_refs:
             self._on_expired(tuple(expired_refs))
@@ -736,7 +827,7 @@ class OpsFeedbackReader:
         return {
             'outcome': 'ok',
             'review_retention_max_days': REVIEW_RETENTION_MAX_DAYS,
-            'expired_count': len(expired_refs),
+            'expired_count': total_expired,
             'expired_refs': expired_refs[:100],
             'cleanup_mode': mode,
         }
@@ -749,17 +840,17 @@ class OpsFeedbackReader:
             raise ValueError('invalid export params')
         _require_redactor()
         now = self._clock().astimezone(timezone.utc)
+        cutoff = now - timedelta(days=REVIEW_RETENTION_MAX_DAYS)
 
         def read(cur):
             if not _table_exists(cur, 'cj_feedback_action'):
                 return {'outcome': 'not_found'}
-            row = self._find_row(cur, feedback_id)
+            has_consent = _table_exists(cur, 'cj_lio_chat_review_consent')
+            row = self._find_row(cur, feedback_id, has_consent=has_consent, cutoff=cutoff)
             if row is None:
                 return {'outcome': 'not_found'}
-            has_consent = _table_exists(cur, 'cj_lio_chat_review_consent')
-            scope, _action_id, _original_input, _source_ref, submitted_at = row
-            consented, _ver = _latest_consent(cur, scope, has_consent)
-            if not consented:
+            _scope, _action_id, _original_input, _source_ref, submitted_at, row_consented, _row_cver = row
+            if row_consented is not True:
                 return {'outcome': 'consent_required'}
             _exp, is_expired = _review_expiry(submitted_at, now)
             if is_expired:
@@ -775,18 +866,18 @@ class OpsFeedbackReader:
             raise ValueError('invalid export params')
         _require_redactor()
         now = self._clock().astimezone(timezone.utc)
+        cutoff = now - timedelta(days=REVIEW_RETENTION_MAX_DAYS)
 
         def read(cur):
             if not _table_exists(cur, 'cj_feedback_action'):
                 return {'outcome': 'not_found'}
-            row = self._find_row(cur, feedback_id)
+            has_consent = _table_exists(cur, 'cj_lio_chat_review_consent')
+            row = self._find_row(cur, feedback_id, has_consent=has_consent, cutoff=cutoff)
             if row is None:
                 return {'outcome': 'not_found'}
-            has_consent = _table_exists(cur, 'cj_lio_chat_review_consent')
             has_trace = _table_exists(cur, 'cj_lio_turn_trace')
-            scope, action_id, original_input, source_ref, submitted_at = row
-            consented, _ver = _latest_consent(cur, scope, has_consent)
-            if not consented:
+            scope, action_id, original_input, source_ref, submitted_at, row_consented, row_cver = row
+            if row_consented is not True:
                 return {'outcome': 'consent_required'}
             expires_at, is_expired = _review_expiry(submitted_at, now)
             if is_expired:
@@ -795,6 +886,7 @@ class OpsFeedbackReader:
                 cur, scope=scope, action_id=action_id, original_input=original_input,
                 source_reference=source_ref, submitted_at=submitted_at, now=now,
                 has_consent_table=has_consent, has_trace_table=has_trace, include_trace=True,
+                prechecked_consent=(True, row_cver),
             )
             if item['consented'] is not True:
                 return {'outcome': 'consent_required'}
@@ -817,7 +909,12 @@ class OpsFeedbackReader:
 
 
 def load_reader(environ=os.environ, *, connect=None) -> OpsFeedbackReader | None:
-    """None while the switch is off; otherwise the configured OpsFeedbackReader, or fail closed."""
+    """None while the switch is off; otherwise the configured OpsFeedbackReader, or fail closed.
+
+    Note: no `on_expired` callback is wired by default here, so `cleanup_expired` runs in
+    `report_only` mode (scan report only; does not mutate `cj_feedback_action`, which follows
+    account-lifetime retention per privacy policy §7).
+    """
     if not enabled(environ):
         return None
     if not callable(_REDACT_FN):

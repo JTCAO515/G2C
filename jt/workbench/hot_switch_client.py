@@ -166,6 +166,8 @@ def _parse_stage(raw: object, *, default_evidence: str, allow_count: bool = Fals
     if type(state) is not str or state not in LIFECYCLE_STATES:
         return _unobserved_stage(default_evidence)
     observed = raw.get("observed") is True
+    if state == "confirmed" and not observed:
+        return _unobserved_stage(default_evidence)
     evidence = str(raw.get("evidence") or default_evidence)[:64]
     at_val = raw.get("at") or raw.get("last_hit_at") or raw.get("last_reflected_at")
     at = str(at_val)[:64] if isinstance(at_val, str) and at_val.strip() else None
@@ -178,8 +180,11 @@ def _parse_stage(raw: object, *, default_evidence: str, allow_count: bool = Fals
         elif state == "confirmed" and at is None:
             return _unobserved_stage(default_evidence)
     client_ver = None
-    if allow_client_ver and isinstance(raw.get("client_version"), str) and raw["client_version"].strip():
-        client_ver = raw["client_version"].strip()[:32]
+    if allow_client_ver:
+        if state == "confirmed" and at is None:
+            return _unobserved_stage(default_evidence)
+        if isinstance(raw.get("client_version"), str) and raw["client_version"].strip():
+            client_ver = raw["client_version"].strip()[:32]
     return SwitchStageStatus(
         state=state,
         observed=observed,

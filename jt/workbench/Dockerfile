@@ -18,7 +18,7 @@ COPY knowledge/watch/nia-seen.v1.json ./knowledge/watch/nia-seen.v1.json
 COPY scripts/fact_cards_due.py scripts/nia_watch.py ./scripts/
 ENV PYTHONPATH=/workbench:/workbench/backend/fact:/workbench/backend/trace PYTHONDONTWRITEBYTECODE=1
 USER 10031:10031
-RUN python -B -c "from datetime import date; import jt.workbench.production; from deploy.hk import hot_switches; from jt.workbench.picks_protocol import load_places_catalog; from jt.workbench.facts_console import load_facts_snapshot; assert hot_switches.KNOWN; assert load_places_catalog(); assert load_facts_snapshot(date.today()).rows"
+RUN python -B -c "from datetime import date; import jt.workbench.production; import jt.workbench.daily_questions; from scripts import fact_cards_due, nia_watch; from deploy.hk import hot_switches; from jt.workbench.picks_protocol import load_places_catalog; from jt.workbench.facts_console import load_facts_snapshot; assert hot_switches.KNOWN; assert load_places_catalog(); assert load_facts_snapshot(date.today()).rows; assert nia_watch.load_seen()"
 ENTRYPOINT ["python", "-B", "-m", "jt.workbench.production"]
 CMD ["serve"]
 HEALTHCHECK --start-period=10s --interval=15s --timeout=5s CMD ["python", "-B", "-m", "jt.workbench.production", "healthcheck"]

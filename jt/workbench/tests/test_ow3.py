@@ -205,15 +205,34 @@ def _make_feedback_handler(rows, consent_state, trace_rows, *, consent_table_exi
                 return [(consent_table_exists,)]
             return [(True,)]
         if "from public.cj_feedback_action" in low and "sha256" in low:
+            assert "case when" in low and "then f.original_input end" in low
+            if "left join lateral" in low:
+                assert consent_table_exists
+                cutoff, fid = params[0], params[1]
+                for scope, action_id, original_input, source_ref, submitted_at in rows:
+                    if ops_feedback_socket.feedback_id_for(scope, action_id) == fid:
+                        entry = consent_state.get(scope)
+                        granted = bool(entry and entry[0] == "granted")
+                        return [(
+                            scope,
+                            action_id,
+                            original_input if (granted and submitted_at > cutoff) else None,
+                            source_ref,
+                            submitted_at,
+                            granted,
+                            entry[1] if granted else None,
+                        )]
+                return []
             fid = params[0]
-            for r in rows:
-                if ops_feedback_socket.feedback_id_for(r[0], r[1]) == fid:
-                    return [r]
+            for scope, action_id, _orig, source_ref, submitted_at in rows:
+                if ops_feedback_socket.feedback_id_for(scope, action_id) == fid:
+                    return [(scope, action_id, None, source_ref, submitted_at, False, None)]
             return []
         if "from public.cj_feedback_action" in low:
             assert "case when" in low and "then f.original_input end" in low
             if "left join lateral" in low:
                 assert consent_table_exists
+                cutoff = params[0]
                 out = []
                 for scope, action_id, original_input, source_ref, submitted_at in rows:
                     entry = consent_state.get(scope)
@@ -225,7 +244,7 @@ def _make_feedback_handler(rows, consent_state, trace_rows, *, consent_table_exi
                     out.append((
                         scope,
                         action_id,
-                        original_input if granted else None,
+                        original_input if (granted and submitted_at > cutoff) else None,
                         source_ref,
                         submitted_at,
                         granted,
@@ -285,7 +304,7 @@ def test_ops_feedback_socket_0070_consent_redaction_and_protocol(tmp_path):
         client = FeedbackClient(sock, clock=lambda: NOW)
         listed = client.list_items("u-admin")
         assert len(listed.items) == 3
-        assert any("case when c.state = 'granted' then f.original_input end" in q for q in sql_log)
+        assert any("case when c.state = 'granted' and f.submitted_at > %s then f.original_input end" in q for q in sql_log)
         by_id = {it.feedback_id: it for it in listed.items}
 
         # Consented item redacted cleanly: zero raw emails, secrets, phones, or allergy clauses.

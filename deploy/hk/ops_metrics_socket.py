@@ -62,6 +62,7 @@ OPS = {
 TIMEOUTS = ("SET LOCAL lock_timeout = '2s'", "SET LOCAL statement_timeout = '5s'")
 MAX_PRICING_BYTES = 32 * 1024
 MAX_BACKUP_BYTES = 16 * 1024
+MAX_DAILY_QUESTIONS_BYTES = 16 * 1024
 MAX_ACCESS_BYTES_PER_FILE = 32 * 1024 * 1024
 BACKUP_STALE_HOURS = 36
 
@@ -260,10 +261,10 @@ def _read_daily_questions(path: Path | None) -> dict:
         fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
         with os.fdopen(fd, 'rb') as handle:
             meta = os.fstat(handle.fileno())
-            if not stat.S_ISREG(meta.st_mode) or meta.st_size > 64 * 1024:
+            if not stat.S_ISREG(meta.st_mode) or meta.st_size > MAX_DAILY_QUESTIONS_BYTES:
                 raise ValueError('bad rollup file')
-            raw = handle.read(64 * 1024 + 1)
-        if len(raw) > 64 * 1024:
+            raw = handle.read(MAX_DAILY_QUESTIONS_BYTES + 1)
+        if len(raw) > MAX_DAILY_QUESTIONS_BYTES:
             raise ValueError('rollup too large')
         doc = json.loads(raw.decode('utf-8'), object_pairs_hook=reject_duplicates(ValueError, 'duplicate rollup key'))
         if type(doc) is not dict:

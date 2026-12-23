@@ -26,6 +26,8 @@ import json
 import math
 import os
 from pathlib import Path
+import re
+import stat
 from typing import Any
 from zoneinfo import ZoneInfo
 
@@ -35,7 +37,42 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 CONTAINER_ROOT = Path("/workbench")
 NIA_WATCH_REPORT_ENV = "JT_WORKBENCH_NIA_WATCH_REPORT"
 DEFAULT_DUE_WINDOW_DAYS = 14
+MAX_NIA_SEEN_BYTES = 2 * 1024 * 1024
+MAX_NIA_REPORT_BYTES = 256 * 1024
 _BJ = ZoneInfo("Asia/Shanghai")
+
+
+def _read_regular_json(path: Path, *, max_bytes: int) -> Any:
+    """Read and parse a regular non-symlink JSON file within a strict byte limit (no TOCTOU)."""
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, "rb") as handle:
+        meta = os.fstat(handle.fileno())
+        if not stat.S_ISREG(meta.st_mode) or meta.st_size > max_bytes:
+            raise OSError("not a bounded regular file")
+        raw = handle.read(max_bytes + 1)
+    if len(raw) > max_bytes:
+        raise OSError("file too large")
+    return json.loads(raw.decode("utf-8"))
+
+
+def _parse_nia_seen_doc(doc: Any, nia_mod) -> tuple[int, list[dict[str, str]]]:
+    """Single-parse validation matching scripts/nia_watch.py load_seen() contract."""
+    if type(doc) is not dict or doc.get("version") != "g2c-nia-seen.1" or type(doc.get("items")) is not list:
+        raise nia_mod.SeenError("version g2c-nia-seen.1 with a list of items required")
+    seen: set[str] = set()
+    for item in doc["items"]:
+        if (type(item) is not dict or item.keys() != {"id", "column", "title", "date"}
+                or item["column"] not in nia_mod.COLUMNS
+                or not re.fullmatch(r"c\d{4,12}", str(item["id"]))
+                or item["id"] in seen):
+            raise nia_mod.SeenError(f"bad or repeated item {item!r}")
+        seen.add(item["id"])
+    entries = sorted(
+        doc["items"],
+        key=lambda x: (str(x.get("date", "")), str(x.get("id", ""))),
+        reverse=True,
+    )
+    return len(seen), entries
 
 _RISK_SCORE = {"high": 100, "medium": 60, "low": 30}
 _STATE_SCORE = {"expired": 1000, "review_due": 500, "upcoming": 200}
@@ -248,15 +285,8 @@ def load_fact_reliability(
             degraded.append("nia_seen_file_missing")
             nia_note = "缺少 knowledge/watch/nia-seen.v1.json，NIA 政策基线已优雅降级。"
         else:
-            # Validate through nia_watch.load_seen() directly (single source of truth).
-            seen_ids = nia_mod.load_seen(resolved_seen)
-            seen_count = len(seen_ids)
-            raw_doc = json.loads(resolved_seen.read_text(encoding="utf-8"))
-            entries = sorted(
-                raw_doc.get("items", []),
-                key=lambda x: (str(x.get("date", "")), str(x.get("id", ""))),
-                reverse=True,
-            )
+            raw_doc = _read_regular_json(resolved_seen, max_bytes=MAX_NIA_SEEN_BYTES)
+            seen_count, entries = _parse_nia_seen_doc(raw_doc, nia_mod)
             if entries:
                 latest_date = str(entries[0].get("date", "")) or None
             for entry in entries[:5]:
@@ -275,39 +305,39 @@ def load_fact_reliability(
             if env_val:
                 report_candidate = Path(env_val)
         if report_candidate is not None:
-            if not report_candidate.is_file() or report_candidate.is_symlink():
+            try:
+                rep_doc = _read_regular_json(report_candidate, max_bytes=MAX_NIA_REPORT_BYTES)
+            except FileNotFoundError:
                 live_status = "degraded_missing_file"
                 degraded.append("nia_watch_report_missing")
                 nia_note = "已配置 NIA 增量报告路径但文件缺失/非普通文件，仅保留本地已读基线。"
+            except (OSError, ValueError, UnicodeError):
+                live_status = "unavailable"
+                degraded.append("nia_watch_report_unreadable")
+                nia_note = "NIA 增量报告读取失败或非安全普通文件，已降级为仅本地基线。"
             else:
-                try:
-                    rep_doc = json.loads(report_candidate.read_text(encoding="utf-8"))
-                    if (
-                        type(rep_doc) is dict
-                        and type(rep_doc.get("new")) is list
-                        and type(rep_doc.get("unread")) is list
-                    ):
-                        live_status = "ok"
-                        for item in rep_doc["new"][:20]:
-                            if type(item) is dict:
-                                col = str(item.get("column", ""))
-                                new_notices.append({
-                                    "id": str(item.get("id", ""))[:32],
-                                    "column": col[:32],
-                                    "column_name": str(nia_mod.COLUMNS.get(col, col)),
-                                    "date": str(item.get("date", ""))[:16],
-                                    "title": " ".join(str(item.get("title", "")).split())[:200],
-                                })
-                        unread_cols = [str(c)[:32] for c in rep_doc["unread"][:10]]
-                        nia_note = f"已读取 NIA 定时监控快照（新公告 {len(new_notices)} 条，未读栏目 {len(unread_cols)} 个）。"
-                    else:
-                        live_status = "unavailable"
-                        degraded.append("nia_watch_report_invalid")
-                        nia_note = "NIA 增量报告格式无效，已降级为仅本地基线。"
-                except (OSError, ValueError):
+                if (
+                    type(rep_doc) is dict
+                    and type(rep_doc.get("new")) is list
+                    and type(rep_doc.get("unread")) is list
+                ):
+                    live_status = "ok"
+                    for item in rep_doc["new"][:20]:
+                        if type(item) is dict:
+                            col = str(item.get("column", ""))
+                            new_notices.append({
+                                "id": str(item.get("id", ""))[:32],
+                                "column": col[:32],
+                                "column_name": str(nia_mod.COLUMNS.get(col, col)),
+                                "date": str(item.get("date", ""))[:16],
+                                "title": " ".join(str(item.get("title", "")).split())[:200],
+                            })
+                    unread_cols = [str(c)[:32] for c in rep_doc["unread"][:10]]
+                    nia_note = f"已读取 NIA 定时监控快照（新公告 {len(new_notices)} 条，未读栏目 {len(unread_cols)} 个）。"
+                else:
                     live_status = "unavailable"
-                    degraded.append("nia_watch_report_unreadable")
-                    nia_note = "NIA 增量报告读取失败，已降级为仅本地基线。"
+                    degraded.append("nia_watch_report_invalid")
+                    nia_note = "NIA 增量报告格式无效，已降级为仅本地基线。"
     except FileNotFoundError:
         nia_seen_status = "degraded_missing_file"
         live_status = "unavailable"
@@ -443,9 +473,9 @@ def compute_failing_scenarios(
         bucket["refused_count"] += refused
         bucket["recoverable_errors"] += recoverable
         bucket["recovered_count"] += recovered
-        if followup_sum is not None:
+        if followup_sum is not None and total_attempts > 0:
             bucket["followup_sum"] += followup_sum
-            bucket["followup_weight"] += max(total_attempts, 1)
+            bucket["followup_weight"] += total_attempts
             bucket["has_followup"] = True
         elif explicit_avg is not None and total_attempts > 0:
             bucket["followup_sum"] += explicit_avg * total_attempts
@@ -666,6 +696,19 @@ def build_unmet_needs_from_rollup(rollup: Mapping[str, Any] | None, *, source_st
         total_distinct = max(item["distinct"] for item in cleaned)
     if total_raw == 0 and cleaned:
         total_raw = sum(item["raw"] for item in cleaned)
+    if cleaned and (
+        total_distinct < max(item["distinct"] for item in cleaned)
+        or total_raw < sum(item["raw"] for item in cleaned)
+    ):
+        return UnmetNeedsReport(
+            source_status="unavailable",
+            source_kind="metrics",
+            source_note="指标通道返回的独立旅客或原始事件合计不一致，已降级为空（绝不展示超 100% 占比）。",
+            total_distinct_travelers=0,
+            total_raw_events=0,
+            dedup_noise_removed=0,
+            items=(),
+        )
     by_raw = sorted(cleaned, key=lambda x: (-x["raw"], x["topic"]))
     raw_ranks = {x["topic"]: idx + 1 for idx, x in enumerate(by_raw)}
     by_distinct = sorted(cleaned, key=lambda x: (-x["distinct"], -x["raw"], x["topic"]))
@@ -731,6 +774,7 @@ def build_daily_three_questions(
     feedback_items=None,
     feedback_configured: bool = False,
     feedback_unavailable: bool = False,
+    feedback_forbidden: bool = False,
     visitor_dir: Path | None = None,
     nia_seen_path: Path | None = None,
     nia_report_path: Path | None = None,
@@ -750,7 +794,14 @@ def build_daily_three_questions(
         fs_note = str(fs_raw.get("source_note") or "")
         fs_items = fs_raw.get("items")
         if isinstance(fs_items, list) and fs_status in ("ok", "no_scenario_data"):
-            q2 = compute_failing_scenarios(fs_items, source_status=fs_status, source_note=fs_note)
+            try:
+                q2 = compute_failing_scenarios(fs_items, source_status=fs_status, source_note=fs_note)
+            except ValueError:
+                q2 = FailingScenariosReport(
+                    source_status="unavailable",
+                    source_note="场景级失败与成本汇总字段无效，已优雅降级为空。",
+                    items=(),
+                )
         else:
             q2 = FailingScenariosReport(
                 source_status=fs_status if fs_status in _SOURCE_STATUS_LABELS else "unavailable",
@@ -780,13 +831,34 @@ def build_daily_three_questions(
         un_raw = dq["unmet_needs"]
         un_status = str(un_raw.get("source_status") or "ok")
         if un_status == "ok":
-            q3 = build_unmet_needs_from_rollup(
-                un_raw,
-                source_status=un_status,
-                source_note=str(un_raw.get("source_note") or ""),
-            )
-        elif feedback_items is not None:
+            try:
+                q3 = build_unmet_needs_from_rollup(
+                    un_raw,
+                    source_status=un_status,
+                    source_note=str(un_raw.get("source_note") or ""),
+                )
+            except ValueError:
+                q3 = UnmetNeedsReport(
+                    source_status="unavailable",
+                    source_kind="metrics",
+                    source_note="未满足需求汇总字段无效，已优雅降级为空。",
+                    total_distinct_travelers=0,
+                    total_raw_events=0,
+                    dedup_noise_removed=0,
+                    items=(),
+                )
+        elif feedback_items is not None and not feedback_forbidden:
             q3 = _unmet_from_feedback_items(feedback_items)
+        elif feedback_forbidden:
+            q3 = UnmetNeedsReport(
+                source_status="not_configured",
+                source_kind="restricted",
+                source_note="当前角色无反馈通道只读权限，未读取 OPS-FEEDBACK.1（仅展示获授权的 Q1/Q2 或指标汇总源）。",
+                total_distinct_travelers=0,
+                total_raw_events=0,
+                dedup_noise_removed=0,
+                items=(),
+            )
         else:
             q3 = UnmetNeedsReport(
                 source_status=un_status if un_status in _SOURCE_STATUS_LABELS else "unavailable",
@@ -797,6 +869,16 @@ def build_daily_three_questions(
                 dedup_noise_removed=0,
                 items=(),
             )
+    elif feedback_forbidden:
+        q3 = UnmetNeedsReport(
+            source_status="not_configured",
+            source_kind="restricted",
+            source_note="当前角色无反馈通道只读权限，未读取 OPS-FEEDBACK.1（仅展示获授权的 Q1/Q2 或指标汇总源）。",
+            total_distinct_travelers=0,
+            total_raw_events=0,
+            dedup_noise_removed=0,
+            items=(),
+        )
     elif feedback_items is not None:
         q3 = _unmet_from_feedback_items(feedback_items)
     elif feedback_unavailable:

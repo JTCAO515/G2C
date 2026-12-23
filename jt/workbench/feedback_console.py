@@ -329,7 +329,7 @@ def _detail_page(
         export_section = f'''
           <section class="panel fb-export">
             <h2>导出全虚构重写评测案例（<code>{FICTIONALIZED_SCHEMA_VERSION}</code>）</h2>
-            <p class="muted">禁止直出任何真实用户原文、旧版 <code>g2c-liolab-badcase.1</code> 原文载荷、PII 或已保存长期记忆（<code>saved_memory</code>）。导出接口将执行原文重合度、PII、替换清单与 30 天过期校验（fail-closed 返回 400/422）。</p>
+            <p class="muted">禁止直出任何真实用户原文、旧版 <code>g2c-liolab-badcase.1</code> 原文载荷、PII 或已保存长期记忆（<code>saved_memory</code>）。导出接口将复用 <code>cj_trace.redact</code> 与强化正则对全部文本字段（含 <code>expected_assertions</code>）执行原文重合度、PII、健康/宗教敏感句、替换清单与 30 天过期校验（fail-closed 返回 400/422）；通用饮食/拒答场景请使用中性表述（如“食材安全”）。</p>
             <form method="post" action="{PATH}/{escape(item.feedback_id, quote=True)}/export">
               {pages.csrf_field(session.csrf)}
               <div class="fb-export-grid">
@@ -436,17 +436,30 @@ def register_feedback_console(
         with auth.store.locked():
             session = auth.require_session(session_token(request), roles=FEEDBACK_READ_ROLES)
             now = auth.clock()
-            auth.store.append_audit(AuditEvent(
-                int(now), AuditAction.FEEDBACK_VIEW, session.username,
-                result=AuditResult.SUCCESS, feedback_ref="daily_questions",
-            ))
         result = None
         list_failed = False
+        fb_outcome = "unavailable" if client is None else "success"
+        fb_reason = "channel_not_configured" if client is None else None
         if client is not None:
             try:
                 result = client.list_items(session.username, consent="all", category="all", limit=100)
-            except FeedbackUnavailable:
+            except FeedbackUnavailable as exc:
                 list_failed = True
+                fb_outcome = "unavailable"
+                fb_reason = "redactor_unavailable" if str(exc) == "redactor_unavailable" else "channel_unavailable"
+        with auth.store.locked():
+            audit_ts = int(auth.clock())
+            audit_store.record(
+                audit_ts, session.username, "list", "daily_questions",
+                consent_verified=False, outcome=fb_outcome,
+                note=fb_reason or "daily_questions_json",
+            )
+            auth.store.append_audit(AuditEvent(
+                audit_ts, AuditAction.FEEDBACK_VIEW, session.username,
+                result=AuditResult.SUCCESS if fb_outcome == "success" else AuditResult.DENIED,
+                feedback_ref="daily_questions",
+                feedback_reason=fb_reason,
+            ))
         report = _build_dq(session.username, now, result=result, list_failed=list_failed)
         return JSONResponse(report.to_dict())
 
@@ -817,6 +830,7 @@ def register_feedback_console(
                     source_expires_at=source_item.expires_at,
                     source_texts=source_texts,
                     source_account_digest=source_item.account_digest,
+                    source_consent_verified=(source_item.consented is True and not source_item.review_expired),
                 )
             except FeedbackConsentRequired:
                 err_outcome, err_reason = "consent_required", "consent_0070_not_granted"
