@@ -171,6 +171,7 @@ packages = [
 "backend/cj_api/lio_city.py" = "share/g2c/runtime-source/backend/cj_api/lio_city.py"
 "backend/cj_api/lio_exploration_routes.py" = "share/g2c/runtime-source/backend/cj_api/lio_exploration_routes.py"
 "backend/message/cj_message/lio_exploration_schema.py" = "share/g2c/runtime-source/backend/message/cj_message/lio_exploration_schema.py"
+"backend/message/cj_message/lio_muted_reminders.py" = "share/g2c/runtime-source/backend/message/cj_message/lio_muted_reminders.py"
 "backend/cj_api/local_lio_rich_source.py" = "share/g2c/runtime-source/backend/cj_api/local_lio_rich_source.py"
 "backend/cj_api/local_lio_rich_calendar_source.py" = "share/g2c/runtime-source/backend/cj_api/local_lio_rich_calendar_source.py"
 "backend/cj_api/local_lio_provider_sources.py" = "share/g2c/runtime-source/backend/cj_api/local_lio_provider_sources.py"

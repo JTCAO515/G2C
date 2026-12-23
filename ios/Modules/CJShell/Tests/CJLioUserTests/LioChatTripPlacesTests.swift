@@ -9,11 +9,22 @@ import CJTripClient
 @MainActor private final class Signal {
     private var fired = false
     private var waiter: CheckedContinuation<Void, Never>?
-    func fire() { fired = true; waiter?.resume(); waiter = nil }
+    func fire() {
+        fired = true
+        let continuation = waiter
+        waiter = nil
+        continuation?.resume()
+    }
     func wait() async {
-        if fired { return }
+        if fired || Task.isCancelled { return }
         await withTaskCancellationHandler {
-            await withCheckedContinuation { waiter = $0 }
+            await withCheckedContinuation { continuation in
+                if fired || Task.isCancelled {
+                    continuation.resume()
+                } else {
+                    waiter = continuation
+                }
+            }
         } onCancel: {
             Task { @MainActor in self.fire() }
         }

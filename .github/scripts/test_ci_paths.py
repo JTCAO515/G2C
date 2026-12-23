@@ -29,9 +29,44 @@ class ClassifyTests(unittest.TestCase):
     def test_paths_the_app_reads_keep_app_jobs(self):
         for path in ('contracts/message/x.json', 'digital-assets/ios-avatar/a.png',
                      '.github/workflows/ci.yml', '.github/swift-packages.json', '.gitattributes',
-                     'tooling/release/app_flags.json', 'tooling/release/build_app.py'):
+                     'tooling/release/app_flags.json', 'tooling/release/build_app.py',
+                     'knowledge/places/picks/beijing.overlay.v1.json',
+                     'knowledge/places/i18n/LioPlacesI18n.fr.v1.json',
+                     'knowledge/places/dev/places-dev-pack.v1.json',
+                     'knowledge/places/candidates/beijing.cand.json',
+                     'knowledge/business/guangzhou.v1.json',
+                     'scripts/picks_pilot_pack.py',
+                     'backend/cj_api/tests/lio_card_examples.v1.json',
+                     'backend/cj_api/i18n_locales.py',
+                     'backend/cj_api/metro_lines.v1.json',
+                     'backend/cj_api/metro_lines_i18n.ja.v1.json',
+                     'backend/cj_api/scene_packs/business.json',
+                     'backend/cj_api/lio_harness/data.py',
+                     'backend/tests/fixtures/picks_pilot_test_vectors.v1.json',
+                     'deploy/tests/fixtures/variflight-2850/flights1.json',
+                     'docs/privacy/consent-screens.md',
+                     'docs/design/redesign/assets.md',
+                     'web/assets/sights/CREDITS.md',
+                     'web/assets/sights/sample.webp'):
             with self.subTest(path=path):
                 self.check([path, 'backend/a.py'], 'false', 'false', 'true')
+
+    def test_app_read_docs_and_web_assets_keep_swift_enabled(self):
+        for path in ('docs/privacy/consent-screens.md', 'docs/design/redesign/assets.md'):
+            with self.subTest(path=path):
+                self.check([path], 'false', 'false', 'true', web_only='false')
+        for path in ('web/assets/sights/CREDITS.md', 'web/assets/sights/sample.webp'):
+            with self.subTest(path=path):
+                self.check([path], 'false', 'false', 'true', web_only='true')
+        # Unrelated docs, knowledge and backend paths stay skipped for Swift.
+        for path in ('docs/privacy/consent-screens.md.bak', 'docs/other.md'):
+            with self.subTest(path=path):
+                self.check([path], 'true', 'false', 'false')
+        for path in ('knowledge/visitor/x.json', 'knowledge/places/other/a.json',
+                     'scripts/picks_pilot_pack.py.bak', 'backend/cj_api/i18n_locales.py.bak',
+                     'backend/cj_api/metro_lines_i18n/a.json'):
+            with self.subTest(path=path):
+                self.check([path], 'false', 'false', 'false')
 
     def test_any_non_ios_path_keeps_postgres(self):
         for path in ('backend/a.py', 'contracts/a.json', '.github/workflows/ci.yml', 'AGENTS.md',
