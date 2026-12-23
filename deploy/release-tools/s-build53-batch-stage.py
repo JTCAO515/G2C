@@ -1,4 +1,4 @@
-"""Bind the S26 schema step, S26.1 app-only stage, or S27.1 app-only stage to its reviewed predecessor."""
+"""Bind the S26 schema step, S26.1, S27.1, or S27.2 app-only stage to its reviewed predecessor."""
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
@@ -18,6 +18,9 @@ S26_IMAGE = 'sha256:f86534e119cc86183e872d55b2913297f3fe674f7ca1ab6a3f38dc1e18a9
 BUILD_102 = '06160be583e8922613934a6a927a312932270d38'
 S27 = '3cfd83eea76c825b3e5323bffae64789d8aa4141'
 S27_IMAGE = 'sha256:cb0cfe62a092e7630cda26de8309ccc8c4b9081163eafd35555cf39c777a6ab0'
+S27_1 = '4091e65f7f131573dfca5e9edfe4c1dbd2b6d9a2'
+S27_1_IMAGE = 'sha256:47bddb14a411b505114bc9bb7e03bb7b428f7a97ee20ebc38685c8b5c2fb76c1'
+S27_2 = 'a696e232129c642af0d0f8a8ff35bf3d3978115e'
 
 
 def check_s261_source(source, previous):
@@ -67,6 +70,32 @@ def check_s271_source(source, previous):
         raise SystemExit('source outside the S27.1 application batch')
 
 
+def check_s272_source(source, previous):
+    if previous != S27_1:
+        raise SystemExit('S27.2 requires the reviewed S27.1 predecessor')
+    if source != S27_2:
+        raise SystemExit('S27.2 requires the reviewed S27.2 target')
+    history = subprocess.check_output(['git', 'rev-list', '--first-parent', S27_1 + '..origin/main'], text=True)
+    if source not in history.splitlines():
+        raise SystemExit('S27.2 requires a main first-parent commit after S27.1')
+    migrations = subprocess.check_output(
+        ['git', 'diff', '--name-status', '--no-renames', S27_1, source, '--', 'backend/migrations/'],
+        text=True,
+    )
+    if migrations.strip():
+        raise SystemExit('S27.2 forbids changes under backend/migrations/')
+    required = {
+        'M\tbackend/cj_api/lio_harness/turn.py',
+        'M\tdeploy/hk/hot_switches.py',
+        'M\tdeploy/hk/backup.py',
+        'M\tbackend/message/cj_message/lio_safety.py',
+        'M\tbackend/runtime_adapter/c0.source.json',
+    }
+    changes = subprocess.check_output(['git', 'diff', '--name-status', '--no-renames', S27_1, source], text=True)
+    if not required <= set(changes.splitlines()):
+        raise SystemExit('S27.2 source is missing required backend/deploy changes')
+
+
 def evidence(source):
     prefix=STATE/('release-20261119-'+source[:8])
     local=json.loads(prefix.with_name(prefix.name+'-evidence.json').read_bytes())
@@ -81,14 +110,14 @@ def main():
     if sys.flags.optimize:
         raise SystemExit('release checks require Python assertions')
     flag = sys.argv[1:2]
-    if flag in (['--s26-1'], ['--s27-1']):
+    if flag in (['--s26-1'], ['--s27-1'], ['--s27-2']):
         app_only = flag[0]
         args = sys.argv[2:]
     else:
         app_only = None
         args = sys.argv[1:]
     if len(args) != 4:
-        raise SystemExit('expected [--s26-1|--s27-1] PHASE SOURCE PREVIOUS RUN')
+        raise SystemExit('expected [--s26-1|--s27-1|--s27-2] PHASE SOURCE PREVIOUS RUN')
     phase, source, previous, run = args
     assert phase in ('stage-permanent','write-gate','readback')
     assert all(re.fullmatch('[a-f0-9]{40}',value) for value in (source,previous)) and source!=previous
@@ -106,6 +135,16 @@ def main():
         check_s271_source(source, previous)
         authority = 'JT 2026-12-23 HK Beta S27.1 full-enable, #1702 and #3415'
         reason = 'HK Beta S27.1 application only, schema 77, register 7-lang i18n and memory prose switches plus #3415 save guard, preflight and smoke'
+    elif app_only == '--s27-2':
+        if not re.fullmatch(r'b-smoke-20261118-[3-9][0-9]', run):
+            raise SystemExit('S27.2 needs a run supported by the full smoke sequence')
+        check_s272_source(source, previous)
+        authority = 'JT 2026-12-23 Build 105 + HK Beta S27.2 upgrade'
+        reason = (
+            'HK Beta S27.2 application only, schema 77, HARNESS btree chunking (#3546), '
+            'auth/checkpoint/redact (#3549), hot-switch validators & backup/alerts (#3548), '
+            '7-lang e2e & fail-closed safety (#3558)'
+        )
     elif previous != '88ee21d496e924646c2bf73fdfa00e37ed7d6b7f':
         raise SystemExit('S26 requires the reviewed S25.1 predecessor')
     elif source != S26:
@@ -118,9 +157,11 @@ def main():
     if local['primary']['source'] != source or prior['primary']['source'] != previous:
         raise SystemExit('primary reviews must match the requested source and predecessor')
     if app_only:
-        expected_image, expected_schema, label, prev_label = (
-            (S26_IMAGE, 76, 'S26.1', 'S26') if app_only == '--s26-1' else (S27_IMAGE, 77, 'S27.1', 'S27')
-        )
+        expected_image, expected_schema, label, prev_label = {
+            '--s26-1': (S26_IMAGE, 76, 'S26.1', 'S26'),
+            '--s27-1': (S27_IMAGE, 77, 'S27.1', 'S27'),
+            '--s27-2': (S27_1_IMAGE, 77, 'S27.2', 'S27.1'),
+        }[app_only]
         if previous_image != expected_image or image == previous_image or not re.fullmatch('sha256:[0-9a-f]{64}', image):
             raise SystemExit(f'{label} requires the exact {prev_label} image and a distinct new app image')
         for record in (local, prior):
