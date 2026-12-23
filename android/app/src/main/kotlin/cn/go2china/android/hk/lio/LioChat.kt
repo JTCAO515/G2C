@@ -40,7 +40,7 @@ internal fun HkClient.exchange(request: HkRequest): JsonObject {
 internal class Pending(val key: Original, val conversation: String?)
 
 // Single-process debug app, shared across tab changes. Sync the key before dispatch.
-// No-backup storage, one outstanding v4 send per account, no saved draft or timeline.
+// No-backup storage, one outstanding v4 send per account. Drafts are encrypted separately.
 internal class Recovery(private val client: HkClient, dir: File) {
     private val owner = digest(client.scope.toByteArray())
     private val file = File(dir, "lio-$owner")
@@ -117,8 +117,15 @@ internal class LioChat(private val client: HkClient, private val dir: File) {
             require(latest.position == old.position && latest.revision >= old.revision)
             if (!latest.settled && latest.revision == old.revision) return View(Notice.Ready, page)
         }
-        val refreshed = refresh()
+        val refreshed = continueReading(page)
         previous = latest
+        return refreshed
+    }
+
+    fun continueReading(page: LioPage): View {
+        require(page.session === client)
+        val refreshed = refresh()
+        require(refreshed.page == null || refreshed.page.conversationId == page.conversationId)
         return refreshed
     }
 

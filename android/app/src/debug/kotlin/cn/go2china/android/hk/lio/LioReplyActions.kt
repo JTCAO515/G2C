@@ -4,6 +4,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Email
+import cn.go2china.android.shell.LocalAppNavigation
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -17,8 +20,10 @@ private enum class Detail { Support, Status, Progress, Draft, Stop }
 @Composable
 internal fun LioReplyActions(
     service: LioChat, page: LioPage, message: LioMessage, language: String, enabled: Boolean,
+    onInspect: () -> Unit,
 ) {
     val client = requireNotNull(page.session)
+    val nav = LocalAppNavigation.current
     fun tr(zh: String, en: String) = if (language == "zh") zh else en
     val jobs = rememberCoroutineScope()
     var showing by remember { mutableStateOf<Detail?>(null) }
@@ -31,6 +36,7 @@ internal fun LioReplyActions(
 
     fun request(detail: Detail) {
         if (loading || !enabled || !client.isCurrent()) return
+        onInspect()
         showing = detail
         confirmStop = false
         loading = true
@@ -67,6 +73,13 @@ internal fun LioReplyActions(
         }
         TextButton({ request(Detail.Status) }, enabled = enabled && !loading) {
             Text(tr("回答状态", "Reply status"))
+        }
+        if (message.status == "completed") {
+            IconButton({
+                if (client.isCurrent() && message in page.messages) nav.feedback(message.messageId)
+            }, enabled = enabled && !loading) {
+                Icon(Icons.Default.Email, tr("反馈这条回答", "Give feedback on this reply"), Modifier.size(18.dp))
+            }
         }
     }
 

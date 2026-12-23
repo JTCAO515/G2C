@@ -1,6 +1,15 @@
 package cn.go2china.android.hk.lio
 
 import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
+import cn.go2china.android.shell.LocalAppNavigation
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -41,7 +50,15 @@ private fun LioConversation(client: HkClient, language: String) {
     var busy by remember { mutableStateOf(false) }
     var snapshot by remember { mutableStateOf<LioPage?>(null) }
     var notice by remember { mutableStateOf(Notice.Ready) }
-    var draft by remember { mutableStateOf("") }
+    val nav = LocalAppNavigation.current
+    val active = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value == Lifecycle.State.RESUMED
+    val compact = LocalConfiguration.current.screenHeightDp < 640
+    val draft = rememberChatDraft(client)
+    val input = remember { FocusRequester() }
+    var history by remember { mutableStateOf(false) }
+    var offer by remember { mutableStateOf<String?>(null) }
+    var submitting by remember { mutableStateOf(false) }
+    var watching by remember { mutableStateOf<String?>(null) }
     var followId by remember { mutableStateOf<String?>(null) }
     var readingHistory by remember { mutableStateOf(false) }
     val userScroll = remember {
@@ -57,7 +74,26 @@ private fun LioConversation(client: HkClient, language: String) {
     }
     val page = snapshot
     val pending = page?.messages?.any { it.pending } == true
-    fun tr(zh: String, en: String) = if (language == "zh") zh else en
+    fun tr(zh: String, en: String) = language.t(zh, en)
+    val canSend = page != null && !busy && !pending && notice == Notice.Ready && active &&
+        draft.ready && draft.text.isNotBlank() && nav.canSendToLio
+
+    fun put(text: String) {
+        if (busy || !draft.ready || !client.isCurrent()) return
+        if (draft.text.isNotEmpty() && draft.text != text) offer = text
+        else {
+            draft.change(text)
+            input.requestFocus()
+        }
+    }
+
+    LaunchedEffect(nav.lioDraft, draft.ready, busy) {
+        val incoming = nav.lioDraft
+        if (incoming != null && draft.ready && !busy && client.isCurrent()) {
+            put(incoming)
+            nav.consumeDraft()
+        }
+    }
 
     // The shell restores both bars when IME visibility changes. Its next measure can
     // shrink the list again, even after the keyboard inset has already reached zero.
@@ -80,12 +116,16 @@ private fun LioConversation(client: HkClient, language: String) {
     }
 
     fun fetch(older: Boolean = false, sending: Boolean = false, probe: Boolean = false) {
-        if (busy || !client.isCurrent()) return
+        if (busy || !client.isCurrent() || !active) return
+        if (older && (pending || notice != Notice.Ready || page?.nextBefore == null)) return
+        val text = draft.text
+        if (sending && (!canSend || !nav.canSendToLio || !draft.takeForSend())) return
         busy = true
-        val text = draft
+        watching = null
         val previousTarget = followId
         followId = null
         if (sending) {
+            submitting = true
             readingHistory = false
             focus.clearFocus()
             keyboard?.hide()
@@ -94,6 +134,7 @@ private fun LioConversation(client: HkClient, language: String) {
             val result = try {
                 withContext(Dispatchers.IO) {
                     when {
+                        sending && !nav.canSendToLio -> LioChat.View(Notice.Refused)
                         sending -> service.send(text, language, requireNotNull(page))
                         older && page != null -> {
                             val previous = service.page(page.conversationId, page.nextBefore)
@@ -130,29 +171,92 @@ private fun LioConversation(client: HkClient, language: String) {
             if (!older && !readingHistory && (sending || latest == previousTarget || (page == null && rows.size > 1))) {
                 followId = latest
             }
-            if (sending && draft == text && result.notice !in setOf(Notice.Refused, Notice.Quota, Notice.InvalidInput)) draft = ""
+            submitting = false
+            if (sending && result.notice in setOf(Notice.Refused, Notice.Quota, Notice.InvalidInput)) {
+                if (!draft.returnRejected(text)) offer = text
+            }
+            if (probe && result.notice == Notice.Ready) watching = rows.firstOrNull { it.pending }?.messageId
         }
     }
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("Lio", Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
-            TextButton({ fetch() }, enabled = !busy) {
-                Text(when {
-                    notice != Notice.Ready -> tr("核对", "Check")
-                    page == null -> tr("读取对话", "Load chat")
-                    else -> tr("刷新", "Refresh")
-                })
+    // Follow only after an explicit Progress tap. Never poll an ambiguous send or submit a second question.
+    LaunchedEffect(watching, active, history, offer, busy) {
+        val target = watching ?: return@LaunchedEffect
+        if (!active || history || offer != null || busy) {
+            watching = null
+            return@LaunchedEffect
+        }
+        val schedule = ReplySchedule()
+        val started = System.nanoTime()
+        try {
+            while (isActive && watching == target && client.isCurrent()) {
+                val previous = snapshot ?: break
+                val turn = previous.messages.firstOrNull { it.messageId == target && it.pending } ?: break
+                val elapsed = (System.nanoTime() - started) / 1_000_000
+                val step = schedule.next(turn, elapsed) ?: break
+                delay(step.waitMs)
+                val result = withContext(Dispatchers.IO) {
+                    if (step.probe) service.progress(previous) else service.continueReading(previous)
+                }
+                if (watching != target || snapshot !== previous || !client.isCurrent()) break
+                notice = result.notice
+                snapshot = result.page
+                if (result.notice != Notice.Ready) break
             }
-            if (pending) TextButton({ fetch(probe = true) }, enabled = !busy) { Text(tr("查看进度", "Progress")) }
+        } catch (failure: HkFailure) {
+            notice = if (failure.status == 404) Notice.Disabled else Notice.Offline
+            if (failure.status == 401 || failure.status == 403) snapshot = null
+        } catch (_: IOException) {
+            notice = Notice.Offline
+        } catch (_: IllegalArgumentException) {
+            notice = Notice.Invalid
+        } finally {
+            if (watching == target) watching = null
+        }
+    }
+
+    var opened by remember { mutableStateOf(false) }
+    LaunchedEffect(active) {
+        if (active && nav.isProbe && !opened) {
+            opened = true
+            fetch()
+        }
+    }
+
+    if (history && page != null) {
+        HistoryList(page, language, !pending && notice == Notice.Ready, dismiss = { history = false }, earlier = {
+            history = false
+            fetch(older = true)
+        }) { index ->
+            history = false
+            readingHistory = true
+            followId = null
+            jobs.launch { list.scrollToItem(index) }
+        }
+    }
+    offer?.let { proposed ->
+        AlertDialog(onDismissRequest = { offer = null },
+            title = { Text(tr("保留当前草稿？", "Keep your current draft?")) },
+            text = { Text(proposed, maxLines = 6, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
+            dismissButton = { TextButton({ offer = null }) { Text(tr("保留", "Keep draft")) } },
+            confirmButton = {
+                TextButton({
+                    if (client.isCurrent() && !busy) draft.change(draft.text + "\n" + proposed)
+                    offer = null
+                }) { Text(tr("追加到草稿", "Add to draft")) }
+            })
+    }
+
+    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (!keyboardVisible) {
+            val pose = page?.messages?.firstOrNull { it.pending }?.portrait() ?: Portrait.Idle
+            LioHeader(language, pose, active && !history && offer == null, compact,
+                canBrowse = !busy && !page?.messages.isNullOrEmpty(), canRefresh = !busy,
+                history = { history = true }, refresh = { fetch() })
         }
         if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         val hint = when (notice) {
-            Notice.Ready -> when {
-                page == null -> tr("读取当前账号的对话后即可提问。", "Load your conversation to ask Lio.")
-                page.messages.isEmpty() -> tr("想了解中国旅行的哪一方面？", "What would you like to know about China?")
-                else -> null
-            }
+            Notice.Ready -> null
             Notice.Accepted -> tr("已收到问题，正在等待记录。", "Question accepted. Check again for the reply.")
             Notice.Unknown -> tr("结果未知。请核对原问题，先别重发。", "Outcome unknown. Check the original question before sending anything else.")
             Notice.Quota -> tr("今天的提问次数已用完。", "You’ve reached today’s question limit.")
@@ -164,22 +268,38 @@ private fun LioConversation(client: HkClient, language: String) {
             Notice.Disabled -> tr("暂不支持进度查询，请核对对话。", "Progress unavailable. Check the conversation.")
             Notice.Expired -> tr("请重新登录。", "Please sign in again.")
         }
-        if (hint != null) Text(hint)
-        if (page?.nextBefore != null && !pending && notice == Notice.Ready) {
-            TextButton({ fetch(older = true) }, enabled = !busy) { Text(tr("更早的消息", "Earlier messages")) }
+        if (pending && !keyboardVisible) {
+            TextButton({ if (watching == null) fetch(probe = true) else watching = null }, enabled = !busy) {
+                Text(if (watching == null) tr("查看进度", "Progress") else tr("暂停查看进度", "Pause updates"))
+            }
         }
         LazyColumn(
             Modifier.weight(1f).fillMaxWidth().nestedScroll(userScroll),
             state = list,
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            if (page == null || page.messages.isEmpty()) item {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    if (hint != null) Text(hint, color = MaterialTheme.colorScheme.error)
+                    if (page == null && !busy) {
+                        Button({ fetch() }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                            Text(if (hint == null) tr("打开对话", "Open chat") else tr("核对", "Check"))
+                        }
+                    }
+                    if (hint == null && !busy) ChatWelcome(language, compact, page != null, ::put)
+                }
+            }
             items(page?.messages.orEmpty(), key = { it.messageId }) { message ->
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Surface(Modifier.align(Alignment.End).widthIn(max = 300.dp),
-                        shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.primaryContainer) {
+                        shape = RoundedCornerShape(20.dp, 20.dp, 6.dp, 20.dp), color = MaterialTheme.colorScheme.primaryContainer) {
                         Text(message.text, Modifier.padding(12.dp))
                     }
-                    if (message.status != "failed" && message.answer.isNotEmpty()) ReplyBody(message)
+                    if (message.status != "failed" && message.answer.isNotEmpty()) {
+                        ReplyBody(message, language, message === page?.messages?.lastOrNull() &&
+                            message.status == "completed" && !pending && !busy, ::put)
+                    }
+                    message.itinerary?.let { ChatPlan(it, language, ::put) }
                     if (message.pending) Text(message.progress ?: tr("正在回答…", "Working on it…"))
                     if (message.failure != null) Text(if (message.failure == "quota")
                         tr("本次回答已达服务限额。", "Service limit reached for this reply.")
@@ -187,42 +307,39 @@ private fun LioConversation(client: HkClient, language: String) {
                     if (message.status == "completed" && message.sources.isNotEmpty()) {
                         Text(message.sources.joinToString(" · "), style = MaterialTheme.typography.labelMedium)
                     }
+                    if (message.status == "completed") {
+                        Text(if (nav.isProbe) tr("离线示例，未请求 AI。", "Offline sample · No AI request.")
+                            else tr("由 AI 生成，可能有误，重要信息请自行确认。",
+                                "AI-generated and may be wrong. Double-check anything important."),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                     key(page) {
-                        LioReplyActions(service, requireNotNull(page), message, language, enabled = !busy)
+                        LioReplyActions(service, requireNotNull(page), message, language, enabled = !busy,
+                            onInspect = { watching = null })
                     }
                 }
             }
         }
-        Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedTextField(draft, { draft = it; if (notice == Notice.InvalidInput) notice = Notice.Ready }, Modifier.weight(1f), enabled = !busy, maxLines = 4,
-                placeholder = { Text(tr("问问 Lio", "Ask Lio")) })
-            Button({ fetch(sending = true) }, enabled = page != null && !busy && !pending &&
-                notice == Notice.Ready && draft.isNotBlank()) {
-                Text(tr("发送", "Send"))
+        if (submitting) {
+            Text(tr("正在发送…", "Sending…"), style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary)
+        }
+        if (hint != null && !page?.messages.isNullOrEmpty()) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(hint, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                TextButton({ fetch() }, enabled = !busy) { Text(tr("核对", "Check")) }
             }
         }
-    }
-}
-
-@Composable
-private fun ReplyBody(message: LioMessage) {
-    if (message.sections.isEmpty() || message.pending) {
-        Text(message.answer)
-        return
-    }
-    for (section in message.sections) {
-        when (section.kind) {
-            ReplySection.Kind.Body -> Text(section.text)
-            ReplySection.Kind.Emphasis -> Text(section.text, style = MaterialTheme.typography.titleMedium)
-            ReplySection.Kind.Notice -> Surface(
-                color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.medium,
-            ) { Text(section.text, Modifier.padding(12.dp)) }
-            ReplySection.Kind.Question -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(section.text, style = MaterialTheme.typography.titleSmall)
-                for (choice in section.choices) Text("• $choice")
+        if (readingHistory && page != null && !keyboardVisible) {
+            TextButton({
+                readingHistory = false
+                followId = page.messages.lastOrNull()?.messageId
+            }, Modifier.align(Alignment.End)) {
+                Icon(Icons.Default.KeyboardArrowDown, null)
+                Text(tr("回到最新", "Latest"))
             }
-            ReplySection.Kind.Exits -> Text(section.text, style = MaterialTheme.typography.bodyMedium)
         }
+        LioComposer(language, draft, input, canSend, !busy,
+            send = { fetch(sending = true) }, open = { fetch() }, needsRead = page == null)
     }
 }

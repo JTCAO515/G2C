@@ -92,8 +92,12 @@ internal class LioSend private constructor(
     }
 }
 
-// Only text projected by LIO-timeline.4. No hidden send_text, action, link or memory payload.
-internal class ReplySection(val kind: Kind, val text: String, val choices: List<String> = emptyList()) {
+// Only LIO-timeline.4. Options can fill a visible draft, never trigger a write.
+internal class ReplySection(
+    val kind: Kind, val text: String, val group: ReplyGroup? = null,
+    val exits: List<ReplyOption> = emptyList(),
+) {
+    val choices = group?.options?.map { it.label }.orEmpty()
     enum class Kind { Body, Emphasis, Question, Notice, Exits }
 
     fun plainText() = if (choices.isEmpty()) text else text + "\n" + choices.joinToString(" / ")
@@ -103,6 +107,7 @@ internal class LioMessage(
     val messageId: String, val text: String, val answer: String, val status: String,
     val failure: String?, val progress: String?, val sources: List<String>,
     val sections: List<ReplySection> = emptyList(),
+    val activity: String? = null, val itinerary: ChatItinerary? = null,
 ) {
     val pending get() = status == "sending" || status == "answering"
 }
@@ -151,7 +156,8 @@ internal object LioWire {
             "sending", "answering", "completed" -> failure == null
             else -> false
         })
-        require(r.optional("activity") in setOf(null, "checking_places", "checking_weather", "checking_travel_information"))
+        val activity = r.optional("activity")
+        require(activity in setOf(null, "checking_places", "checking_weather", "checking_travel_information"))
         for (name in listOf("memory", "trip")) {
             val card = r.field(name)
             require(card.isJsonNull || (status == "completed" && card.isJsonObject))
@@ -172,7 +178,8 @@ internal object LioWire {
             }
         } else null
         return LioMessage(mid(r.text("message_id")), bounded(r.text("text"), 12000), answer,
-            status, failure, progress, sources, sections)
+            status, failure, progress, sources, sections, activity,
+            if (version == 4) r.field("trip").takeUnless { it.isJsonNull }?.obj()?.chatItinerary() else null)
     }
 
     private fun presentation(r: JsonObject, answer: String): List<ReplySection> {
@@ -187,15 +194,20 @@ internal object LioWire {
             }
             ReplySection(kind, it.text("text"))
         }.toMutableList()
+        val factors = mutableSetOf<String>()
         for (group in r.rows("question_groups", 4)) {
+            val factor = group.only("factor_key question multiple options").text("factor_key")
+            require(factors.add(factor))
             val options = group.rows("options", 4)
             require(options.size >= 3)
-            parts += ReplySection(ReplySection.Kind.Question, group.text("question"), options.map { it.text("display_text") })
+            parts += ReplySection(ReplySection.Kind.Question, group.text("question"),
+                ReplyGroup(factor, group.flag("multiple"), replyOptions(options, factor)))
         }
         parts += r.rows("notices", 2).map { ReplySection(ReplySection.Kind.Notice, it.text("text")) }
         val exits = r.rows("exits", 4)
         if (exits.isNotEmpty()) {
-            parts += ReplySection(ReplySection.Kind.Exits, exits.joinToString(" / ") { it.text("display_text") })
+            val buttons = replyOptions(exits)
+            parts += ReplySection(ReplySection.Kind.Exits, buttons.joinToString(" / ") { it.label }, exits = buttons)
         }
         require(parts.isEmpty() || parts.joinToString("\n\n") { it.plainText() } == answer)
         return parts
