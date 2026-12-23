@@ -15,6 +15,7 @@ internal interface ToolSamples {
     fun choices(tool: Tool, source: String?, zh: Boolean, essentials: Boolean): List<ToolExample>
     fun photo(tool: Tool, source: String?): Media
     fun shopLabel(): Media
+    fun shopReference(): Media
 }
 
 internal val LocalToolSamples = staticCompositionLocalOf<ToolSamples?> { null }

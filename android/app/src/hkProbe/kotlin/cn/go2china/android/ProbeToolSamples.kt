@@ -23,7 +23,7 @@ internal val examplePhrases = linkedMapOf(
 )
 
 internal enum class ExampleImage {
-    Menu, English, Chinese, Product;
+    Menu, English, Chinese, Product, Reference;
 
     // Only a locally rendered example can seed the offline response matcher.
     @Volatile private var encoded: String? = null
@@ -31,14 +31,14 @@ internal enum class ExampleImage {
     fun matches(media: String) = encoded == media
 
     internal fun preview(jpeg: ByteArray, bitmap: Bitmap?): Media {
-        encoded = Base64.getEncoder().encodeToString(jpeg)
+        if (this != Product && this != Reference) encoded = Base64.getEncoder().encodeToString(jpeg)
         return Media(jpeg, 640 to 400, bitmap, example = true)
     }
 
     fun render(): Media {
         val bitmap = Bitmap.createBitmap(640, 400, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
-        canvas.drawColor(Color.rgb(252, 248, 238))
+        canvas.drawColor(if (this == Reference) Color.rgb(217, 240, 236) else Color.rgb(252, 248, 238))
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             typeface = Typeface.DEFAULT_BOLD
             textSize = 25f
@@ -49,15 +49,25 @@ internal enum class ExampleImage {
         paint.color = Color.rgb(49, 45, 48)
         if (this == Product) {
             // EAN-13 control used by Toolkit105Test. The ordinary local scanner still has to decode the pixels.
-            paint.textSize = 30f
-            canvas.drawText("示例商品    /    Sample item", 45f, 134f, paint)
+            paint.textSize = 29f
+            canvas.drawText("A    G2C   S8   CN   500 ml     ¥128", 45f, 134f, paint)
             val bars = "101" + "0001101" + "0100111" + "0101111" + "0111101" + "0001001" + "0110011" +
                 "01010" + "1000010".repeat(3) + "1110100" + "1000010" + "1100110" + "101"
             for (i in bars.indices) if (bars[i] == '1') {
                 val x = 82f + i * 5f
                 canvas.drawRect(x, 162f, x + 5f, 329f, paint)
             }
-            canvas.drawText("4006381333931", 212f, 369f, paint)
+            canvas.drawText("4006381333931   ·   蓝盖 / Blue lid", 60f, 369f, paint)
+        } else if (this == Reference) {
+            paint.color = Color.rgb(20, 90, 85)
+            paint.textSize = 34f
+            canvas.drawText("B    参考截图    /    Reference", 40f, 144f, paint)
+            paint.textSize = 39f
+            canvas.drawText("G2C    S8    CN    500 ml", 40f, 213f, paint)
+            paint.textSize = 33f
+            canvas.drawText("红盖  /  Red lid", 40f, 280f, paint)
+            paint.textSize = 52f
+            canvas.drawText("¥108.50", 40f, 355f, paint)
         } else if (this == Menu) {
             paint.textSize = 36f
             for ((index, item) in menuItems.withIndex()) {
@@ -81,6 +91,7 @@ internal enum class ExampleImage {
 
 internal object ProbeToolSamples : ToolSamples {
     override fun shopLabel() = ExampleImage.Product.render()
+    override fun shopReference() = ExampleImage.Reference.render()
 
     override fun photo(tool: Tool, source: String?): Media = when (tool) {
         Tool.Menu -> ExampleImage.Menu
