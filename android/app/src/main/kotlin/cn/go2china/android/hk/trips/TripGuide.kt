@@ -39,7 +39,8 @@ internal class GuideCity(val city: String, val days: List<GuideDay>, val stay: S
     val first = days.first().number
 
     fun stampKey(stop: GuideStop): String? {
-        if (city !in cities || stop.point == null || !stop.zh.containsHan()) return null
+        if (city !in cities || stop.point == null || !stop.zh.containsHan() ||
+            stop.kind !in setOf("sight", "meal")) return null
         return (city + "\u0000" + stop.zh.trim().lowercase()).encodeToByteArray().sha()
     }
 }

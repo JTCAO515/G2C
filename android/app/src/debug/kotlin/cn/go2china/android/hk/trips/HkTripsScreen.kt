@@ -55,7 +55,12 @@ internal fun HkTripsScreen(
     var guide by remember { mutableStateOf<TripGuide?>(null) }
     var copy by remember { mutableStateOf<OfflineCopy?>(null) }
     var savedHotels by remember { mutableStateOf<List<HotelCard>>(emptyList()) }
-    var visits by remember { mutableStateOf<List<Arrival>?>(null) }
+    val assets = LocalContext.current.assets
+    val places = remember(assets) { lazy {
+        RecapPlaces(assets.open("tf105h/LioPlaces.v1.json").use { it.readBytes() })
+    } }
+    var visits by remember { mutableStateOf<VisitPage?>(null) }
+    var stampKeys by remember { mutableStateOf<Set<String>>(emptySet()) }
     var bookFailure by remember { mutableStateOf(false) }
     var hotel by remember { mutableStateOf<HotelTarget?>(null) }
     var driver by remember { mutableStateOf<DriverPlace?>(null) }
@@ -92,6 +97,8 @@ internal fun HkTripsScreen(
         if (updateJourney) {
             current = null
             guide = null
+            visits = null
+            stampKeys = emptySet()
             review = null
             title = ""
             reminders = null
@@ -230,6 +237,17 @@ internal fun HkTripsScreen(
     val plan = guide
     val points = remember(plan, zh) { plan?.mapPoints(zh).orEmpty() }
     val today = now.toLocalDate()
+    LaunchedEffect(plan, segment, page, today) {
+        if (plan != null && segment == Segment.Itinerary && page == TripPage.Home &&
+            review == null && !unresolved && !busy && plan.start != null && plan.end != null && today in plan.start..plan.end) {
+            val previousMessage = message
+            read {
+                val records = vault.arrivals(plan, java.time.ZoneId.systemDefault())
+                if (client.isCurrent() && journey.guide === plan) stampKeys = records.map { it.key }.toSet()
+                previousMessage
+            }
+        }
+    }
     val colors = MaterialTheme.colorScheme
     Column(Modifier.fillMaxSize().background(Brush.verticalGradient(
         listOf(colors.primaryContainer.copy(alpha = .5f), colors.surface, colors.surface), endY = 680f))) {
@@ -400,8 +418,8 @@ internal fun HkTripsScreen(
                             { segment = Segment.Itinerary }, { open(TripPage.Alerts) }, { open(TripPage.Book) }, ::showStop,
                             recap = {
                                 read {
-                                    val recorded = vault.recap(plan, java.time.ZoneId.systemDefault())
-                                    if (client.isCurrent()) visits = recorded
+                                    val recap = vault.visitPage(journey, plan, java.time.ZoneId.systemDefault(), places.value)
+                                    if (client.isCurrent() && journey.guide === plan) visits = recap
                                     ""
                                 }
                             })
@@ -420,14 +438,25 @@ internal fun HkTripsScreen(
                                 runTask(true) { status(journey.preview(offer)) }
                             }
                         }
-                        ItineraryCanvas(plan, zh, focus, today, false, { showHotel(plan, it) }, ::selectStop) { city, stop ->
-                            if (!busy) prompt = Prompt(t("确认本人到访", "Confirm your visit"),
+                        ItineraryCanvas(plan, zh, focus, today, false, { showHotel(plan, it) }, ::selectStop,
+                            marked = stampKeys) { city, stop ->
+                            val place = requireNotNull(city.stampKey(stop))
+                            val zone = java.time.ZoneId.systemDefault()
+                            fun showStamp(): String {
+                                val cardPage = vault.visitPage(journey, plan, zone, places.value, place)
+                                if (client.isCurrent() && journey.guide === plan) {
+                                    stampKeys = stampKeys + place
+                                    visits = cardPage
+                                }
+                                return ""
+                            }
+                            if (place in stampKeys) read { showStamp() }
+                            else if (!busy) prompt = Prompt(t("确认本人到访", "Confirm your visit"),
                                 t("我已到访「${stop.name(true)}」。只在这台设备保存首次到访记录。",
                                     "I visited ${stop.name(false)}. Keep my first stamp on this device only."),
                                 updateJourney = false) {
-                                val mark = vault.stamp(journey, plan, city, stop, java.time.ZoneId.systemDefault())
-                                if (client.isCurrent()) visits = listOf(mark)
-                                ""
+                                vault.stamp(journey, plan, city, stop, zone)
+                                showStamp()
                             }
                         }
                         if (shown != null) action(t("请 Lio 调整行程", "Ask Lio to adjust")) {
@@ -444,24 +473,10 @@ internal fun HkTripsScreen(
     if (mapShown && plan != null && client.isCurrent()) key(client, plan.revision) {
         TripMapScreen(points, language, { mapShown = false }, initialDay = mapDay)
     }
-    if (plan != null) visits?.let { records ->
-        val recap = plan.end?.isBefore(today) == true
-        AlertDialog(onDismissRequest = { visits = null },
-            title = { Text(if (recap) t("旅行回顾", "Trip recap") else t("到访印章", "Visit stamp")) },
-            text = {
-                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    if (nav.isProbe) Hint(t("无网演示 · 非真实到访", "Offline demo · Simulated visits"))
-                    SectionTitle(plan.title)
-                    if (recap) {
-                        Hint("${plan.start} – ${plan.end}")
-                        Hint(t("本人标记到访 ${records.size} 处", "Places marked visited: ${records.size}"))
-                    }
-                    records.forEach {
-                        Text("到此  ·  ${it.stop.name(zh)}", color = colors.primary)
-                        Hint("${it.city.cityName(zh)} · ${it.date}")
-                    }
-                }
-            }, confirmButton = { TextButton({ visits = null }) { Text(t("完成", "Done")) } })
+    visits?.let { entry ->
+        if (entry.source === plan && client.isCurrent()) {
+            VisitDialog(entry, vault, journey, zh) { visits = null }
+        }
     }
     driver?.let { DriverDialog(it, zh) { driver = null } }
     hotel?.let { target ->

@@ -189,6 +189,7 @@ internal fun ItineraryCanvas(
     guide: TripGuide, zh: Boolean, focus: Int?, today: LocalDate, offline: Boolean,
     hotel: (GuideCity) -> Unit, select: (GuideDay, GuideStop) -> Unit,
     bookedAtSave: Map<Int, String> = emptyMap(),
+    marked: Set<String> = emptySet(),
     stamp: ((GuideCity, GuideStop) -> Unit)? = null,
 ) {
     val highlighted = focus ?: guide.today(today)?.number ?: 1
@@ -251,10 +252,14 @@ internal fun ItineraryCanvas(
                             if (day.stops.isEmpty()) Hint(if (zh) "当天暂无安排" else "No stops planned")
                             day.stops.forEach { stop ->
                                 StopRow(stop, zh, true) { select(day, stop) }
-                                if (stamp != null && section.stampKey(stop) != null && day.date != null &&
+                                val stampKey = section.stampKey(stop)
+                                if (stamp != null && stampKey != null && day.date != null &&
                                     guide.end != null && today in day.date..guide.end) {
                                     TextButton({ stamp(section, stop) }, modifier = Modifier.align(Alignment.End)) {
-                                        Text(if (zh) "我到过这里 · 盖章" else "I was here · Stamp")
+                                        val label = if (stampKey in marked) {
+                                            if (zh) "已到访 · 查看到访卡" else "Visited · View stamp"
+                                        } else if (zh) "我到过这里 · 盖章" else "I was here · Stamp"
+                                        Text(label)
                                     }
                                 }
                             }

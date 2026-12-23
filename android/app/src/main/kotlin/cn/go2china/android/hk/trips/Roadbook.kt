@@ -137,8 +137,10 @@ internal class Roadbook(
         return marks.associate { it.digest("place") to Instant.parse(it.text("at")) }
     }
 
-    private fun arrivals(guide: TripGuide, zone: ZoneId): List<Arrival> {
+    fun arrivals(guide: TripGuide, zone: ZoneId): List<Arrival> {
+        api.active()
         val marks = readVisits(guide)
+        val now = api.clock()
         return guide.sections.flatMap { city ->
             city.days.flatMap { day ->
                 day.stops.mapNotNull { stop ->
@@ -146,10 +148,11 @@ internal class Roadbook(
                     val time = marks[place] ?: return@mapNotNull null
                     val date = time.atZone(zone).toLocalDate()
                     if (guide.start == null || guide.end == null || date !in guide.start..guide.end) return@mapNotNull null
-                    Arrival(city.city, stop, date)
+                    if (time > now) return@mapNotNull null
+                    Arrival(city.city, stop, date, time, place)
                 }
             }
-        }.distinctBy { it.city to it.stop.zh }
+        }.distinctBy { it.key }.sortedWith(compareBy({ it.at }, { it.key }))
     }
 
     fun recap(guide: TripGuide, zone: ZoneId): List<Arrival> {
@@ -171,7 +174,24 @@ internal class Roadbook(
             write(stamps(guide), data("trip" to guide.revision.tripId.json(), "marks" to list).bytes())
         }
         val recorded = requireNotNull(readVisits(guide)[place])
-        return Arrival(city.city, stop, recorded.atZone(zone).toLocalDate())
+        val date = recorded.atZone(zone).toLocalDate()
+        require(recorded <= now && date in requireNotNull(guide.start)..guide.end)
+        return Arrival(city.city, stop, date, recorded, place)
+    }
+
+    private fun imageName(journey: Journey, page: VisitPage, zh: Boolean, demo: Boolean): String {
+        api.active()
+        require(page.source.owner === api && journey.guide === page.source)
+        return "print-$owner-" + page.imageKey(zh, demo)
+    }
+
+    fun savedPrint(journey: Journey, page: VisitPage, zh: Boolean, demo: Boolean): ByteArray? =
+        read(imageName(journey, page, zh, demo))
+
+    fun savePrint(journey: Journey, page: VisitPage, zh: Boolean, demo: Boolean, png: ByteArray) {
+        val name = imageName(journey, page, zh, demo)
+        write(name, png)
+        require(png.contentEquals(savedPrint(journey, page, zh, demo)))
     }
 
     private fun read(name: String): ByteArray? {
@@ -207,4 +227,6 @@ internal class Roadbook(
     }
 }
 
-internal class Arrival(val city: String, val stop: GuideStop, val date: LocalDate)
+internal class Arrival(
+    val city: String, val stop: GuideStop, val date: LocalDate, val at: Instant, val key: String,
+)
