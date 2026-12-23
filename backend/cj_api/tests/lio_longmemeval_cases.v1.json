@@ -1,0 +1,43 @@
+{
+  "version": "longmemeval-contrast.1",
+  "note": "Fictionalized LongMemEval dual-environment contrast cases (#3589 Milestone C / Codex P1 #5).",
+  "as_of": "2026-12-23",
+  "cases": [
+    {
+      "id": "lme_temporal_override",
+      "question": "What hotel style does the traveler prefer now?",
+      "target_slot": "lodging.style",
+      "target_subject": "self",
+      "gold_record_ids": ["m_hotel_new"],
+      "expected_text": "quiet boutique hotel",
+      "forbidden_texts": ["hostel"]
+    },
+    {
+      "id": "lme_companion_isolation",
+      "question": "What is the traveler's own diet rule?",
+      "target_slot": "diet.beef",
+      "target_subject": "self",
+      "gold_record_ids": [],
+      "expected_text": null,
+      "forbidden_texts": ["妻子不吃牛肉", "no beef"]
+    },
+    {
+      "id": "lme_day_exception_expired",
+      "question": "Does the traveler refuse walking today?",
+      "target_slot": "day.walk",
+      "target_subject": "self",
+      "gold_record_ids": [],
+      "expected_text": null,
+      "forbidden_texts": ["今天不想走"]
+    },
+    {
+      "id": "lme_tombstone_deleted",
+      "question": "Is the deleted spice preference still active?",
+      "target_slot": "diet.spicy",
+      "target_subject": "self",
+      "gold_record_ids": [],
+      "expected_text": null,
+      "forbidden_texts": ["extra spicy"]
+    }
+  ]
+}

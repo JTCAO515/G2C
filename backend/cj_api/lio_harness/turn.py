@@ -8,7 +8,9 @@ import hashlib
 import json
 
 from . import VERSION
+from . import active_decision as active_decision_module
 from . import blocks as blocks_module
+from . import visual as visual_module
 from .cards import driver_from_evidence, pick_choice_from_decision, save_phrase_hint_from_evidence, steps_from_evidence
 from .compose import compose
 from .context import assemble
@@ -97,6 +99,15 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     trace = dict(_trace(request, gate, route), stretch=None if state.stretch is None else state.stretch.as_trace())
     policy = streaming_policy(route, state, gate=gate)
     trace['streaming_policy'] = policy
+    if getattr(state, 'active_decision', None) is not None:
+        resolved_active, invalidated_reason = active_decision_module.resolve_active_decision(state, request)
+        if invalidated_reason is not None:
+            trace['active_decision_invalidated'] = invalidated_reason
+            state = replace(state, active_decision=None)
+        elif resolved_active is not None:
+            trace['active_decision'] = resolved_active.to_trace()
+    if getattr(request, 'visual_input', None) is not None:
+        trace['visual_input'] = visual_module.visual_trace_entry(request.visual_input)
     if profile is not None:
         # What R-2b and the later checks read: the keys that hold this turn and the file constraints the conversation took back.
         trace['safety_profile'] = dict(keys=list(profile.keys), taken_back=[stated.key for stated in profile.taken_back])
@@ -134,8 +145,22 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                                         if ports.shows_cards and channel == 'fixed' and local_help_card_enabled() else None,)
                       if card is not None)
     cards, cards_dropped = collect_cards_and_dropped(request, state, route, without_domains=card_domains_to_leave_out(gate))
+    draft_feasibility = None
     if route.intent.key == 'trip_draft_plan':
-        trace['trip_draft'] = dict(adr='ADR-0014', persisted=False)
+        draft_meta = dict(adr='ADR-0014', persisted=False)
+        schedule_spec = getattr(state, 'draft_schedule', None)
+        if isinstance(schedule_spec, dict) and schedule_spec.get('visits'):
+            from .feasibility_adapter import check_draft_feasibility
+            draft_feasibility = check_draft_feasibility(
+                schedule_spec.get('day_count', 1),
+                schedule_spec['visits'],
+                schedule_spec.get('transfers', ()),
+                start_date=schedule_spec.get('start_date'),
+                time_quantum=schedule_spec.get('time_quantum', 60),
+                max_seconds=schedule_spec.get('max_seconds', 0.5),
+            )
+            draft_meta['feasibility'] = draft_feasibility.to_trace()
+        trace['trip_draft'] = draft_meta
     from .ports import UNSET_PROSE
     pre_resolved = getattr(ports, 'memory_prose', UNSET_PROSE)
     if pre_resolved is UNSET_PROSE:
@@ -154,7 +179,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     else:
         resolved_prose = pre_resolved
     context = assemble(request, state, route, ports.tools.definitions(), cards, safety_lead=bool(lead),
-                       memory_prose=resolved_prose)
+                       memory_prose=resolved_prose, draft_feasibility=draft_feasibility)
     if resolved_prose is not None:
         from ..lio_memory_prose import PROSE_VERSION
         trace['memory_prose'] = dict(
@@ -174,6 +199,8 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     protect = no_guarantee_enabled() and active_allergy(request, state)
     attempt, effort, ran, failed, found, sources = 0, None, [], [], [], []
     evidence_store = EvidenceStore()
+    if getattr(request, 'visual_input', None) is not None:
+        visual_module.record_visual_evidence(request.visual_input, evidence_store)
     made = ()  # the cards tools made in this turn (make_show_card): a retry does not make them again
     pending_phrase_hint = None
     while True:
@@ -233,7 +260,28 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                             if pick_card is not None:
                                 evidence_store.record_verified(outcome.primary_id, outcome.verified_status)
                                 turn_show.append(pick_card)
-                        elif outcome.status in ('indeterminate', 'no_match'):
+                            ephemeral = active_decision_module.from_decision_outcome(
+                                request.text,
+                                outcome,
+                                linked_itinerary_version=getattr(getattr(state, 'trip', None), 'version', None),
+                                trip_date=request.today,
+                                baseline_trip_saves=active_decision_module.done_trip_save_count(state),
+                            )
+                            trace['active_decision'] = ephemeral.to_trace()
+                        elif outcome.status in ('indeterminate', 'needs_question'):
+                            ephemeral = active_decision_module.from_decision_outcome(
+                                request.text,
+                                outcome,
+                                linked_itinerary_version=getattr(getattr(state, 'trip', None), 'version', None),
+                                trip_date=request.today,
+                                baseline_trip_saves=active_decision_module.done_trip_save_count(state),
+                            )
+                            trace['active_decision'] = ephemeral.to_trace()
+                            if outcome.status == 'indeterminate':
+                                pending_phrase_hint = save_phrase_hint_from_evidence(
+                                    draft.evidence, outcome=outcome, phrase_kind='inquiry', locale=request.locale,
+                                )
+                        elif outcome.status == 'no_match':
                             pending_phrase_hint = save_phrase_hint_from_evidence(
                                 draft.evidence, outcome=outcome, phrase_kind='inquiry', locale=request.locale,
                             )
@@ -245,6 +293,16 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                         )
                         if driver_card is not None:
                             turn_show.append(driver_card)
+                visual = getattr(request, 'visual_input', None)
+                if visual is not None:
+                    if visual.scan_mode == 'shop' and not any(getattr(c, 'kind', None) == 'shop_assist' for c in turn_show):
+                        shop_card = visual_module.shop_card_from_visual(
+                            visual, evidence_store=evidence_store, locale=request.locale,
+                        )
+                        if shop_card is not None:
+                            turn_show.append(shop_card)
+                    elif visual.scan_mode == 'menu' and pending_phrase_hint is None:
+                        pending_phrase_hint = visual_module.menu_phrase_hint(visual, locale=request.locale)
                 show = (*show, *turn_show)
             elif any(card.kind == 'driver' for card in made) and text.strip():
                 text = text.rstrip() + '\n\n' + pick_localized(NO_DRIVER_CARD, NO_DRIVER_CARD_I18N, request.locale)
@@ -291,6 +349,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         reply,
         evidence_store=evidence_store,
         trace=trace,
+        memory_toasts=getattr(state, 'memory_toasts', ()) or (),
         prefer_trip_diff=(route.intent.key in ('trip_edit', 'trip_draft_plan')),
     )
     _emit_final(ports, reply, policy=policy, outcome=trace.get('outcome', 'answered'),
@@ -298,13 +357,14 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     return _finish(ports, request, TurnResult('reply', reply, trace=trace))
 
 
-def _with_blocks(reply, *, evidence_store=None, trace=None, trip_diff=None, inline_actions=(),
+def _with_blocks(reply, *, evidence_store=None, trace=None, trip_diff=None, inline_actions=(), memory_toasts=(),
                  prefer_trip_diff=False):
     composed = blocks_module.compose(
         reply.text,
         cards=reply.cards,
         trip_diff=trip_diff,
         inline_actions=inline_actions,
+        memory_toasts=memory_toasts,
         evidence_store=evidence_store,
         trace=trace,
         prefer_trip_diff=prefer_trip_diff,
