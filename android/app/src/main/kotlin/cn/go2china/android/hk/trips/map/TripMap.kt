@@ -1,8 +1,6 @@
 package cn.go2china.android.hk.trips.map
 
 import kotlin.math.abs
-import kotlin.math.cos
-import kotlin.math.min
 
 // Journey supplies the current revision's ordered stops and matched place snapshots only.
 internal data class TripMapPoint(
@@ -80,22 +78,8 @@ internal fun groupPins(pins: List<Pin>, selected: MapStop?, spacing: Float): Map
     return groups
 }
 
-internal fun fitPins(stops: List<MapStop>, width: Float, height: Float): List<Pin> {
-    val places = stops.mapNotNull { it.position }
-    if (places.isEmpty()) return emptyList()
-    val west = places.minOf { it.lon }
-    val east = places.maxOf { it.lon }
-    val south = places.minOf { it.lat }
-    val north = places.maxOf { it.lat }
-    val mid = (north + south) / 2
-    val aspect = cos(Math.toRadians(mid))
-    val scale = min(width / ((east - west) * aspect).coerceAtLeast(0.01),
-                    height / (north - south).coerceAtLeast(0.01))
-    return stops.mapNotNull { stop ->
-        val p = stop.position ?: return@mapNotNull null
-        Pin(stop, ((p.lon - (east + west) / 2) * aspect * scale).toFloat(), ((mid - p.lat) * scale).toFloat())
-    }
-}
+internal fun fitPins(stops: List<MapStop>, width: Float, height: Float): List<Pin> =
+    WebMercator.buildProjection(stops, width, height)?.pins.orEmpty()
 
 internal data class Viewport(val zoom: Float = 1f, val x: Float = 0f, val y: Float = 0f) {
     fun transform(factor: Float, dx: Float, dy: Float, focusX: Float, focusY: Float,

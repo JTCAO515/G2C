@@ -1,5 +1,9 @@
 package cn.go2china.android.hk.trips.map
 
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -8,17 +12,20 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import cn.go2china.android.shell.LocalAppNavigation
 
 @Composable
@@ -27,18 +34,28 @@ internal fun TodayTripMap(points: List<TripMapPoint>, day: Int, language: String
 
 @Composable
 internal fun TodayTripMap(
-    points: List<TripMapPoint>, day: Int, language: String, nextStopName: String?, onOpen: () -> Unit,
+    points: List<TripMapPoint>,
+    day: Int,
+    language: String,
+    nextStopName: String?,
+    onOpen: () -> Unit,
 ) {
     val stops = remember(points, day) { TripMap(points).inRange(MapRange.Day(day)) }
     val count = stops.count { it.position != null }
     if (count == 0) return
     val zh = language == "zh"
-    val description = if (zh) "展开今天的地图，$count 个地点，相对位置示意"
-        else "Expand today's map, $count ${if (count == 1) "place" else "places"}, relative positions"
+    val description = if (zh) "展开今天的地图，$count 个地点，地理坐标视图"
+    else "Expand today's map, $count ${if (count == 1) "place" else "places"}, coordinate view"
     val next = nextStopName?.takeIf { it.isNotBlank() }
-    Surface(onClick = onOpen, modifier = Modifier.fillMaxWidth().height(168.dp)
-        .semantics { contentDescription = listOfNotNull(description, next).joinToString(", ") }, shape = RoundedCornerShape(22.dp),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+    Surface(
+        onClick = onOpen,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(168.dp)
+            .semantics { contentDescription = listOfNotNull(description, next).joinToString(", ") },
+        shape = RoundedCornerShape(22.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
         Box(Modifier.clearAndSetSemantics {}) {
             StopPlot(stops, zh, Modifier.fillMaxSize())
             Surface(Modifier.align(Alignment.TopEnd).padding(8.dp), shape = CircleShape, shadowElevation = 2.dp) {
@@ -46,9 +63,13 @@ internal fun TodayTripMap(
             }
             Surface(Modifier.align(Alignment.BottomEnd).padding(8.dp), shape = CircleShape, shadowElevation = 1.dp) {
                 val caption = next ?: if (zh) "今天的地图" else "Today's map"
-                Text(if (zh) "相对位置示意 · $caption" else "Relative positions · $caption",
-                    Modifier.padding(horizontal = 12.dp, vertical = 5.dp), style = MaterialTheme.typography.labelMedium,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    if (zh) "离线坐标视图 · $caption" else "Offline coord view · $caption",
+                    Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
+                    style = MaterialTheme.typography.labelMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
@@ -56,28 +77,122 @@ internal fun TodayTripMap(
 
 @Composable
 internal fun TripMapScreen(
-    points: List<TripMapPoint>, language: String, onBack: () -> Unit,
-    initialDay: Int? = null, onSelect: (TripMapPoint) -> Unit = {},
-) = key(points, initialDay) {
+    points: List<TripMapPoint>,
+    language: String,
+    onBack: () -> Unit,
+    initialDay: Int? = null,
+    onSelect: (TripMapPoint) -> Unit = {},
+    accountScope: String? = null,
+    isSessionCurrent: () -> Boolean = { true },
+    consentFeatureEnabled: Boolean = LocationConsentFeature.DEFAULT_ENABLED,
+    locationStore: LocationConsentStore? = null,
+    locationHostOverride: TripLocationHost? = null,
+) = key(points, initialDay, accountScope) {
     val map = remember { TripMap(points) }
     val catalog by rememberPublicCatalog()
     val zh = language == "zh"
     val probe = LocalAppNavigation.current.isProbe
     var range by remember { mutableStateOf(map.initial(initialDay)) }
     val stops = remember(range) { map.inRange(range) }
-    val missing = stops.count { it.position == null }
+    val missing = remember(stops) { stops.count { it.position == null } }
     var selectedId by remember { mutableStateOf<String?>(null) }
     val selection = stops.preferred(selectedId)
     var expanded by remember(range) { mutableStateOf(false) }
     var center by remember(range) { mutableStateOf(false) }
-    var nearby by remember(range) { mutableStateOf<List<MapStop>?>(null) }
+    var requestedZoomViewport by remember(range) { mutableStateOf<Viewport?>(null) }
+    var nearbyCluster by remember(range) { mutableStateOf<PinCluster?>(null) }
     var help by remember { mutableStateOf(false) }
+
+    // Location state machine (105.1e). `hkProbe` never registers a permission launcher or touches LocationManager.
+    var probeScenario by remember { mutableStateOf(ProbeLocationScenario.UnavailableOffline) }
+    val probeHost = remember(probe) { if (probe) ProbeTripLocationHost(probeScenario) else null }
+    LaunchedEffect(probeHost, probeScenario) {
+        probeHost?.scenario = probeScenario
+    }
+
+    var locationState by remember { mutableStateOf<TripLocationState>(TripLocationState.NotAsked) }
+    var consentPromptVisible by remember { mutableStateOf(false) }
+    var consentAllowed by remember { mutableStateOf(false) }
+    var withdrawalIssue by remember { mutableStateOf<WithdrawalIssue?>(null) }
+
+    val controller = remember(accountScope, consentFeatureEnabled, locationStore, probe) {
+        val initialHost: TripLocationHost = locationHostOverride ?: probeHost ?: ProbeTripLocationHost()
+        TripLocationController(
+            host = initialHost,
+            consentFeatureEnabled = consentFeatureEnabled,
+            store = if (probe) null else locationStore,
+            accountScope = accountScope,
+            isSessionCurrent = isSessionCurrent,
+            onStateChanged = { next -> locationState = next },
+        )
+    }
+
+    if (!probe && locationHostOverride == null) {
+        val activity = LocalActivity.current as? ComponentActivity
+        var pendingPermResult by remember { mutableStateOf<((Map<String, Boolean>) -> Unit)?>(null) }
+        val permLauncher = rememberLauncherForActivityResult(
+            ActivityResultContracts.RequestMultiplePermissions()
+        ) { results ->
+            val cb = pendingPermResult
+            pendingPermResult = null
+            cb?.invoke(results)
+        }
+        val androidHost = remember(activity) {
+            activity?.let { act ->
+                AndroidTripLocationHost(
+                    activity = act,
+                    launchPermissionRequest = { callback ->
+                        pendingPermResult = callback
+                        permLauncher.launch(AndroidTripLocationHost.LOCATION_PERMISSIONS)
+                    },
+                    isProbe = false,
+                )
+            }
+        }
+        DisposableEffect(controller, androidHost) {
+            if (androidHost != null) controller.attachHost(androidHost)
+            onDispose {
+                pendingPermResult = null
+                controller.cancelPendingForLifecycle()
+            }
+        }
+    } else {
+        DisposableEffect(controller, locationHostOverride, probeHost) {
+            val active = locationHostOverride ?: probeHost
+            if (active != null) controller.attachHost(active)
+            onDispose { controller.cancelPendingForLifecycle() }
+        }
+    }
+
+    fun syncLocationSnapshot() {
+        locationState = controller.state
+        consentPromptVisible = controller.consentPromptVisible
+        consentAllowed = controller.consentAllowed
+        withdrawalIssue = controller.withdrawalIssue
+    }
+
+    LaunchedEffect(controller) { syncLocationSnapshot() }
+
+    val activityForLifecycle = LocalActivity.current as? ComponentActivity
+    DisposableEffect(activityForLifecycle, controller) {
+        val lifecycle = activityForLifecycle?.lifecycle
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP || event == Lifecycle.Event.ON_PAUSE) {
+                controller.cancelPendingForLifecycle()
+                syncLocationSnapshot()
+            }
+        }
+        lifecycle?.addObserver(observer)
+        onDispose { lifecycle?.removeObserver(observer) }
+    }
+
     fun choose(stop: MapStop, fromList: Boolean) {
         selectedId = stop.point.id
         expanded = false
-        center = fromList
+        center = fromList && stop.position != null
         onSelect(stop.point)
     }
+
     fun back() {
         if (expanded) expanded = false else onBack()
     }
@@ -85,10 +200,12 @@ internal fun TripMapScreen(
     Dialog(onDismissRequest = ::back, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize()) {
             BoxWithConstraints(Modifier.safeDrawingPadding()) {
-                val dockLimit = maxHeight * .42f
+                val dockLimit = maxHeight * .44f
                 Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainerLow)) {
-                    Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically) {
+                    Row(
+                        Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
                         IconButton(onBack) { Icon(Icons.Default.Close, if (zh) "关闭" else "Close") }
                         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                             RangeMenu(map, range, zh) { next ->
@@ -96,57 +213,158 @@ internal fun TripMapScreen(
                                 range = next
                                 expanded = false
                                 center = false
+                                requestedZoomViewport = null
                             }
                         }
                         IconButton({ help = true }) {
-                            Icon(Icons.Default.Info, if (zh) "定位与手动选择" else "Location and manual selection")
+                            Icon(Icons.Default.Info, if (zh) "定位与离线底图说明" else "Location and offline map info")
                         }
                     }
                     val mode = if (!probe) "" else if (zh) "无网模拟 · " else "Offline demo · "
-                    Text(mode + if (zh) "相对位置示意 · 无定位或导航" else "Relative positions · No GPS or directions",
-                        Modifier.padding(start = 16.dp, end = 12.dp, bottom = 8.dp),
-                        style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        mode + if (zh) "地理坐标视图（离线/无授权底图瓦片）· 直线连线表示行程顺序"
+                        else "Geographic coordinate view (offline / no licensed map tiles) · Lines show stop order",
+                        Modifier.padding(start = 16.dp, end = 12.dp, bottom = 6.dp),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+
+                    LocationStatusBanner(
+                        state = locationState,
+                        consentAllowed = consentAllowed,
+                        withdrawalIssue = withdrawalIssue,
+                        isProbe = probe,
+                        zh = zh,
+                        onRetry = {
+                            controller.onLocateRequested()
+                            syncLocationSnapshot()
+                        },
+                        onOpenSettings = {
+                            controller.openAppSettings()
+                        },
+                        onWithdraw = {
+                            controller.withdrawConsent()
+                            syncLocationSnapshot()
+                        },
+                        probeScenario = probeScenario,
+                        onSelectProbeScenario = { next ->
+                            probeScenario = next
+                            probeHost?.scenario = next
+                            controller.cancelPendingForLifecycle()
+                            controller.onLocateRequested()
+                            syncLocationSnapshot()
+                        },
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                    )
+
                     if (selection == null) {
-                        Text(if (zh) "这趟行程还没有地点。" else "No stops on this trip yet.", Modifier.padding(20.dp))
+                        Text(
+                            if (zh) "这趟行程还没有地点。" else "No stops on this trip yet.",
+                            Modifier.padding(20.dp),
+                        )
                     } else {
                         val hasPins = missing < stops.size
                         if (hasPins) {
                             key(range) {
-                                StopPlot(stops, zh, Modifier.fillMaxWidth().weight(1f), selection, center) { members ->
-                                    if (members.size == 1) choose(members.single(), false)
-                                    else {
+                                StopPlot(
+                                    stops = stops,
+                                    zh = zh,
+                                    modifier = Modifier.fillMaxWidth().weight(1f),
+                                    selected = selection,
+                                    centerSelection = center,
+                                    requestedZoomViewport = requestedZoomViewport,
+                                    onViewportConsumed = { requestedZoomViewport = null },
+                                    userLocation = locationState as? TripLocationState.Resolved,
+                                    showsUserDot = controller.showsUserDot,
+                                    onLocateClick = {
+                                        controller.onLocateRequested()
+                                        syncLocationSnapshot()
+                                    },
+                                ) { cluster ->
+                                    if (cluster.members.size == 1) {
+                                        choose(cluster.members.single(), false)
+                                    } else {
                                         center = false
-                                        nearby = members
+                                        nearbyCluster = cluster
                                     }
                                 }
                             }
                         } else {
-                            Text(if (zh) "暂无可核实的坐标，请从列表选择地点。" else "No verified coordinates. Select a stop below.",
-                                Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = MaterialTheme.typography.bodyMedium)
+                            Text(
+                                if (zh) "暂无可核实的坐标，请从下方列表选择地点。" else "No verified coordinates. Select a stop below.",
+                                Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
                             StopList(stops, selection, zh, Modifier.weight(1f)) { choose(it, true) }
                         }
-                        Surface(Modifier.fillMaxWidth().padding(8.dp).heightIn(max = dockLimit),
-                            shape = RoundedCornerShape(24.dp), shadowElevation = 6.dp) {
+                        Surface(
+                            Modifier.fillMaxWidth().padding(8.dp).heightIn(max = dockLimit),
+                            shape = RoundedCornerShape(24.dp),
+                            shadowElevation = 6.dp,
+                        ) {
                             Column {
                                 if (hasPins) {
                                     val label = if (expanded) {
                                         if (zh) "收起地点列表" else "Hide stops list"
                                     } else if (zh) "展开地点列表" else "Show stops list"
-                                    Row(Modifier.fillMaxWidth().clickable(role = Role.Button) {
-                                        center = false
-                                        expanded = !expanded
-                                    }
-                                        .heightIn(min = 48.dp).padding(horizontal = 16.dp),
-                                        verticalAlignment = Alignment.CenterVertically) {
-                                        Icon(Icons.AutoMirrored.Filled.List, null, tint = MaterialTheme.colorScheme.primary)
-                                        Text(label, Modifier.padding(start = 8.dp).weight(1f),
-                                            style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                                        Icon(if (expanded) Icons.Default.KeyboardArrowDown else Icons.Default.KeyboardArrowUp, null)
+                                    Row(
+                                        Modifier
+                                            .fillMaxWidth()
+                                            .clickable(role = Role.Button) {
+                                                center = false
+                                                expanded = !expanded
+                                            }
+                                            .heightIn(min = 48.dp)
+                                            .padding(horizontal = 16.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        Icon(
+                                            Icons.AutoMirrored.Filled.List,
+                                            null,
+                                            tint = MaterialTheme.colorScheme.primary,
+                                        )
+                                        Text(
+                                            label,
+                                            Modifier.padding(start = 8.dp).weight(1f),
+                                            style = MaterialTheme.typography.labelLarge,
+                                            color = MaterialTheme.colorScheme.primary,
+                                        )
+                                        if (missing > 0 && !expanded) {
+                                            Text(
+                                                if (zh) "$missing 站无坐标" else "$missing unplaced",
+                                                Modifier.padding(end = 6.dp),
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            )
+                                        }
+                                        Icon(
+                                            if (expanded) Icons.Default.KeyboardArrowDown else Icons.Default.KeyboardArrowUp,
+                                            null,
+                                        )
                                     }
                                 }
-                                if (expanded) StopList(stops, selection, zh, Modifier.weight(1f)) { choose(it, true) }
-                                else key(selection) {
-                                    StopDetails(selection, stops.indexOf(selection) + 1, stops.size, missing, zh, catalog)
+                                if (expanded) {
+                                    StopList(stops, selection, zh, Modifier.weight(1f)) { choose(it, true) }
+                                } else key(selection) {
+                                    val currentIndex = stops.indexOf(selection)
+                                    StopDetails(
+                                        stop = selection,
+                                        index = currentIndex + 1,
+                                        total = stops.size,
+                                        missing = missing,
+                                        zh = zh,
+                                        catalog = catalog,
+                                        isSessionCurrent = isSessionCurrent,
+                                        onPrev = if (currentIndex > 0) {
+                                            { choose(stops[currentIndex - 1], true) }
+                                        } else null,
+                                        onNext = if (currentIndex in 0 until stops.lastIndex) {
+                                            { choose(stops[currentIndex + 1], true) }
+                                        } else null,
+                                        onOpenUnplacedList = { expanded = true },
+                                    )
                                 }
                             }
                         }
@@ -154,24 +372,75 @@ internal fun TripMapScreen(
                 }
             }
         }
-        nearby?.let { members ->
-            AlertDialog(
-                onDismissRequest = { nearby = null },
-                title = { Text(if (zh) "选择地点" else "Choose a stop") },
-                text = {
-                    StopList(members, selection, zh, Modifier.heightIn(max = 320.dp)) { stop ->
-                        nearby = null
-                        choose(stop, true)
-                    }
+
+        if (consentPromptVisible) {
+            LocationConsentDialog(
+                zh = zh,
+                isProbe = probe,
+                onAllow = {
+                    controller.allowConsentAndLocate()
+                    syncLocationSnapshot()
                 },
-                confirmButton = { TextButton({ nearby = null }) { Text(if (zh) "取消" else "Cancel") } },
+                onDecline = {
+                    controller.declineConsent()
+                    syncLocationSnapshot()
+                },
             )
         }
+
+        nearbyCluster?.let { cluster ->
+            AlertDialog(
+                onDismissRequest = { nearbyCluster = null },
+                title = {
+                    Text(
+                        if (cluster.isOverlappingExact) {
+                            if (zh) "同坐标地点（${cluster.members.size}）" else "Same-coordinate stops (${cluster.members.size})"
+                        } else {
+                            if (zh) "选择邻近地点（${cluster.members.size}）" else "Choose a nearby stop (${cluster.members.size})"
+                        }
+                    )
+                },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (cluster.isOverlappingExact) {
+                            Text(
+                                if (zh) "这些站点坐标相同（例如同一地点或往返返回），无法再通过缩放拆分，请直接选择站点。"
+                                else "These stops share the same coordinates (e.g., a return visit) and cannot split further by zooming. Pick one below.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        StopList(cluster.members, selection, zh, Modifier.heightIn(max = 280.dp)) { stop ->
+                            nearbyCluster = null
+                            choose(stop, true)
+                        }
+                    }
+                },
+                dismissButton = {
+                    if (cluster.canZoomToSplit) {
+                        TextButton({
+                            nearbyCluster = null
+                            requestedZoomViewport = WebMercator.zoomToCluster(cluster, Viewport())
+                        }) {
+                            Text(if (zh) "放大拆分" else "Zoom to split")
+                        }
+                    }
+                },
+                confirmButton = {
+                    TextButton({ nearbyCluster = null }) { Text(if (zh) "取消" else "Cancel") }
+                },
+            )
+        }
+
         if (help) AlertDialog(
             onDismissRequest = { help = false },
-            title = { Text(if (zh) "手动查看地点" else "Choose a stop manually") },
-            text = { Text(if (zh) "此版本不读取你的位置。点编号或从列表选站。× 表示多个地点，点开可选站。双指缩放，拖动查看其他地点。只有已核实坐标的站点会显示在示意图上。"
-                else "This build does not read your location. Tap a number or choose a stop from the list. Tap a × count to choose among grouped stops. Pinch to zoom and drag to pan. Only stops with verified coordinates appear on the diagram.") },
+            title = { Text(if (zh) "地理坐标视图与定位说明" else "Coordinate view and location") },
+            text = {
+                Text(
+                    if (zh) "本视图使用 Web Mercator（EPSG:3857）经纬度投影绘制已核实的 GCJ-02 站点、经纬度网格与动态比例尺。当前离线构建不含授权商用底图瓦片，直线连线仅表示同日行程顺序，虚线表示中间存在无坐标站点。点击定位前会先征求明确同意；拒绝或不可用时不会伪造位置，且保留当前站点。外部导航前必须显式确认。"
+                    else "This view projects verified GCJ-02 stops with Web Mercator (EPSG:3857), a lat/lon graticule, and a live metric scale bar. No licensed commercial map tiles are bundled offline. Straight lines show same-day order only (dashed lines skip unplaced stops). Location always asks consent first; denials never fabricate coordinates or clear your selected stop. External navigation requires explicit confirmation."
+                )
+            },
             confirmButton = { TextButton({ help = false }) { Text(if (zh) "知道了" else "Got it") } },
         )
     }
@@ -193,17 +462,26 @@ private fun RangeMenu(map: TripMap, range: MapRange, zh: Boolean, change: (MapRa
         }
         DropdownMenu(opened, { opened = false }) {
             @Composable fun option(item: MapRange) {
-                DropdownMenuItem(text = { Text(item.title(zh)) }, onClick = { opened = false; change(item) },
+                DropdownMenuItem(
+                    text = { Text(item.title(zh)) },
+                    onClick = { opened = false; change(item) },
                     modifier = Modifier.semantics { selected = range == item },
-                    trailingIcon = { if (range == item) Icon(Icons.Default.Check, null) })
+                    trailingIcon = { if (range == item) Icon(Icons.Default.Check, null) },
+                )
             }
             option(MapRange.Trip)
-            for ((heading, options) in listOf((if (zh) "城市" else "Cities") to map.cities,
-                (if (zh) "天数" else "Days") to map.days)) {
+            for ((heading, options) in listOf(
+                (if (zh) "城市" else "Cities") to map.cities,
+                (if (zh) "天数" else "Days") to map.days,
+            )) {
                 if (options.isEmpty()) continue
                 HorizontalDivider()
-                Text(heading, Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                Text(
+                    heading,
+                    Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
                 options.forEach { option(it) }
             }
         }
@@ -211,26 +489,78 @@ private fun RangeMenu(map: TripMap, range: MapRange, zh: Boolean, change: (MapRa
 }
 
 @Composable
-private fun StopList(stops: List<MapStop>, selection: MapStop?, zh: Boolean, modifier: Modifier, choose: (MapStop) -> Unit) {
-    val index = stops.indexOfFirst { it == selection }.coerceAtLeast(0)
-    val state = rememberLazyListState(index)
-    LaunchedEffect(stops, selection) { state.scrollToItem(index) }
+private fun StopList(
+    stops: List<MapStop>,
+    selection: MapStop?,
+    zh: Boolean,
+    modifier: Modifier,
+    choose: (MapStop) -> Unit,
+) {
+    val placed = remember(stops) { stops.filter { it.position != null } }
+    val unplaced = remember(stops) { stops.filter { it.position == null } }
+    val orderedRows = remember(placed, unplaced) { placed + unplaced }
+    val selectedIndex = orderedRows.indexOfFirst { it == selection }.coerceAtLeast(0)
+    val state = rememberLazyListState(selectedIndex)
+    LaunchedEffect(orderedRows, selection) {
+        if (orderedRows.isNotEmpty()) state.scrollToItem(selectedIndex)
+    }
+
     LazyColumn(modifier.fillMaxWidth(), state) {
-        items(stops, key = { it.point.id }) { stop ->
-            val active = selection == stop
-            val p = stop.point
-            Row(Modifier.fillMaxWidth().semantics { selected = active }
-                .then(if (active) Modifier.background(MaterialTheme.colorScheme.primaryContainer) else Modifier)
-                .clickable(role = Role.Button) { choose(stop) }.heightIn(min = 56.dp)
-                .padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                StopNumber(stop, active)
-                Column(Modifier.padding(start = 10.dp)) {
-                    Text(p.name, style = MaterialTheme.typography.bodyLarge)
-                    val status = if (stop.position != null) null else if (zh) "暂无坐标" else "No coordinates"
-                    Text(listOfNotNull(MapRange.Day(p.day).title(zh), p.time, status).joinToString(" · "),
-                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+        items(placed, key = { "placed-${it.point.id}" }) { stop ->
+            StopListRow(stop, selection == stop, zh, choose)
+        }
+        if (unplaced.isNotEmpty()) {
+            item(key = "unplaced-header") {
+                HorizontalDivider(Modifier.padding(vertical = 4.dp))
+                Text(
+                    if (zh) "暂无坐标的地点（${unplaced.size}）" else "Places without coordinates (${unplaced.size})",
+                    Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
+            items(unplaced, key = { "unplaced-${it.point.id}" }) { stop ->
+                StopListRow(stop, selection == stop, zh, choose)
+            }
+        }
+    }
+}
+
+@Composable
+private fun StopListRow(
+    stop: MapStop,
+    active: Boolean,
+    zh: Boolean,
+    choose: (MapStop) -> Unit,
+) {
+    val p = stop.point
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .semantics { selected = active }
+            .then(if (active) Modifier.background(MaterialTheme.colorScheme.primaryContainer) else Modifier)
+            .clickable(role = Role.Button) { choose(stop) }
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        StopNumber(stop, active)
+        Column(Modifier.padding(start = 10.dp).weight(1f)) {
+            Text(
+                p.name,
+                style = MaterialTheme.typography.bodyLarge,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            val status = if (stop.position != null) null else if (zh) "暂无坐标" else "No coordinates"
+            Text(
+                listOfNotNull(MapRange.Day(p.day).title(zh), p.city, p.time, status).joinToString(" · "),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -238,22 +568,71 @@ private fun StopList(stops: List<MapStop>, selection: MapStop?, zh: Boolean, mod
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun StopDetails(
-    stop: MapStop, index: Int, total: Int, missing: Int, zh: Boolean, catalog: PublicMapSearch.Catalog?,
+    stop: MapStop,
+    index: Int,
+    total: Int,
+    missing: Int,
+    zh: Boolean,
+    catalog: PublicMapSearch.Catalog?,
+    isSessionCurrent: () -> Boolean,
+    onPrev: (() -> Unit)?,
+    onNext: (() -> Unit)?,
+    onOpenUnplacedList: () -> Unit,
 ) {
     val p = stop.point
-    Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        val counter = if (zh) "第 $index/$total 站" else "STOP $index OF $total"
-        Text(listOfNotNull(counter, MapRange.Day(p.day).title(zh), p.time).joinToString(" · "),
-            style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+    Column(
+        Modifier
+            .verticalScroll(rememberScrollState())
+            .padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val counter = if (zh) "第 $index/$total 站" else "STOP $index OF $total"
+            Text(
+                listOfNotNull(counter, MapRange.Day(p.day).title(zh), p.city, p.time).joinToString(" · "),
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (total > 1) {
+                TextButton(
+                    onClick = { onPrev?.invoke() },
+                    enabled = onPrev != null,
+                    contentPadding = PaddingValues(horizontal = 6.dp),
+                    modifier = Modifier.semantics { contentDescription = if (zh) "上一站" else "Previous stop" },
+                ) { Text("‹", style = MaterialTheme.typography.titleLarge) }
+                TextButton(
+                    onClick = { onNext?.invoke() },
+                    enabled = onNext != null,
+                    contentPadding = PaddingValues(horizontal = 6.dp),
+                    modifier = Modifier.semantics { contentDescription = if (zh) "下一站" else "Next stop" },
+                ) { Text("›", style = MaterialTheme.typography.titleLarge) }
+            }
+        }
         Row(verticalAlignment = Alignment.CenterVertically) {
             StopNumber(stop, true)
-            Text(p.name, Modifier.padding(start = 8.dp), style = MaterialTheme.typography.titleLarge)
+            Text(
+                p.name,
+                Modifier.padding(start = 8.dp).weight(1f),
+                style = MaterialTheme.typography.titleLarge,
+            )
         }
         val address = p.address?.takeIf { it.isNotBlank() }
         val search = catalog?.find(stop)
-        if (stop.position != null) FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (search != null) MapSearchButton(search, zh)
+        if (stop.position != null || address != null) FlowRow(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            if (stop.position != null) {
+                MapNavigationButton(stop, zh, isSessionCurrent)
+                if (search != null) MapSearchButton(search, zh)
+            }
             if (address != null) {
                 var show by remember { mutableStateOf(false) }
                 FilledTonalButton({ show = true }, contentPadding = PaddingValues(horizontal = 12.dp)) {
@@ -278,16 +657,39 @@ private fun StopDetails(
         }
         if (address != null) Text(address, style = MaterialTheme.typography.bodyMedium)
         if (stop.position != null && search == null) {
-            Text(if (zh) "无法核对公开地点，仅限本地查看。" else "Public listing unconfirmed. Local view only.",
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                if (zh) "未在公开目录核对，外部查找已禁用；仍可使用已核实坐标确认后发起导航。"
+                else "Public listing unconfirmed; place search is disabled. You can still confirm navigation using verified coordinates.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
-        val hint = when {
-            stop.position == null -> if (zh) "本站暂无坐标" else "No coordinates for this stop"
-            missing == 0 -> null
-            zh -> "$missing 个地点暂无坐标"
-            missing == 1 -> "1 stop without coordinates"
-            else -> "$missing stops without coordinates"
+        if (stop.position == null) {
+            Text(
+                if (zh) "本站暂无已核实坐标，无法在地图落点或发起导航。"
+                else "No verified coordinates for this stop. Pin and directions are unavailable.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+            )
+            if (address == null && missing > 1) {
+                TextButton(onOpenUnplacedList, contentPadding = PaddingValues(horizontal = 0.dp, vertical = 2.dp)) {
+                    Text(
+                        if (zh) "共 $missing 个地点暂无坐标 · 查看清单" else "$missing stops without coordinates · View list",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+            }
+        } else if (missing > 0) {
+            TextButton(onOpenUnplacedList, contentPadding = PaddingValues(horizontal = 0.dp, vertical = 2.dp)) {
+                Text(
+                    when {
+                        zh -> "$missing 个地点暂无坐标 · 查看清单"
+                        missing == 1 -> "1 stop without coordinates · View list"
+                        else -> "$missing stops without coordinates · View list"
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
         }
-        if (hint != null) Text(hint, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
