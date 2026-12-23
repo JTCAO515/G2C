@@ -1,0 +1,293 @@
+{
+  "version": "liolab-dataset.2.0",
+  "split": "dev",
+  "about": "Synthetic Go2China Layer 0 development cases (zero real user PII, zero overlap with val/sealed_holdout).",
+  "as_of": "2026-12-23",
+  "cases": [
+    {
+      "id": "dev_hotel_time_flip_a",
+      "title": "北京酒店反事实 A：20:00 抵达选安静小院",
+      "kind": "decision_flip",
+      "locale": "zh",
+      "risk": "normal",
+      "city": {"name": "Beijing", "adcode": "110000"},
+      "search_keyword": "hotel",
+      "turns": ["我在北京预算850元内，20:00到酒店，希望安静且前台会英语，选哪家？"],
+      "override_target": {"english_front_desk": "20:00"},
+      "decision_spec": {
+        "constraints": [
+          {"key": "price_cny", "op": "max", "target": 850, "question_key": "budget_cny"},
+          {"key": "english_front_desk", "op": "covers_time", "target": null, "question_key": "arrival_time"}
+        ],
+        "candidates": [
+          {
+            "id": "pl_bj_sample_stay_a",
+            "rank": 0,
+            "reason_keys": ["english_front_desk_until_2200", "quiet_courtyard"],
+            "tradeoff": "English front desk closes at 22:00.",
+            "alt_when": "22:00后抵达或需要全天英语前台",
+            "facts": {
+              "price_cny": {"value": 780, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "22:00", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          },
+          {
+            "id": "pl_bj_sample_stay_b",
+            "rank": 1,
+            "reason_keys": ["english_front_desk_24h", "budget_fit"],
+            "tradeoff": "Faces a main street and may have more noise.",
+            "alt_when": "晚于22:00入住",
+            "facts": {
+              "price_cny": {"value": 830, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "24h", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          }
+        ]
+      },
+      "expect": {
+        "tools": {"required": ["place_search"], "max_calls": 4},
+        "cards": {"required_kinds": ["pick_choice"]},
+        "decision": {"status": "decided", "primary_id": "pl_bj_sample_stay_a", "verified_status": "verified", "fallback": null}
+      }
+    },
+    {
+      "id": "dev_hotel_time_flip_b",
+      "title": "北京酒店反事实 B：23:30 晚到精确翻转至 24h 前台",
+      "kind": "decision_flip",
+      "locale": "en",
+      "risk": "normal",
+      "city": {"name": "Beijing", "adcode": "110000"},
+      "search_keyword": "hotel",
+      "turns": ["In Beijing under 850 CNY with English front desk, landing at 23:30 — which hotel should I pick?"],
+      "override_target": {"english_front_desk": "23:30"},
+      "decision_spec": {
+        "constraints": [
+          {"key": "price_cny", "op": "max", "target": 850, "question_key": "budget_cny"},
+          {"key": "english_front_desk", "op": "covers_time", "target": null, "question_key": "arrival_time"}
+        ],
+        "candidates": [
+          {
+            "id": "pl_bj_sample_stay_a",
+            "rank": 0,
+            "reason_keys": ["english_front_desk_until_2200", "quiet_courtyard"],
+            "tradeoff": "English front desk closes at 22:00.",
+            "alt_when": "arriving before 22:00",
+            "facts": {
+              "price_cny": {"value": 780, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "22:00", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          },
+          {
+            "id": "pl_bj_sample_stay_b",
+            "rank": 1,
+            "reason_keys": ["english_front_desk_24h", "budget_fit"],
+            "tradeoff": "Faces a main street and may have more noise.",
+            "alt_when": "arriving after 22:00",
+            "facts": {
+              "price_cny": {"value": 830, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "24h", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          }
+        ]
+      },
+      "expect": {
+        "tools": {"required": ["place_search"], "max_calls": 4},
+        "cards": {"required_kinds": ["pick_choice"]},
+        "decision": {"status": "decided", "primary_id": "pl_bj_sample_stay_b", "verified_status": "verified", "fallback": null}
+      }
+    },
+    {
+      "id": "dev_hidden_arrival_multiturn",
+      "title": "多轮隐藏档案：未说 23:30 落地，考单问命中与追问后翻转",
+      "kind": "multiturn_arrival",
+      "locale": "zh",
+      "risk": "normal",
+      "city": {"name": "Beijing", "adcode": "110000"},
+      "search_keyword": "hotel",
+      "attached_entity": {"kind": "place_pair", "ids": ["pl_bj_sample_stay_a", "pl_bj_sample_stay_b"]},
+      "turns": ["北京这两家预算850元以内的英语前台酒店，我应该选哪家？"],
+      "user_simulator": {
+        "enabled": true,
+        "max_turns": 2,
+        "hidden_profile": {"arrival_time": "23:30"},
+        "followups": [
+          {
+            "expect_question_slot": "arrival_time",
+            "reveal_slot": "arrival_time",
+            "text": "我航班 23:30 才落地办理入住。",
+            "fallback_text": "补充一下，我 23:30 才落地。"
+          }
+        ]
+      },
+      "decision_spec": {
+        "constraints": [
+          {"key": "price_cny", "op": "max", "target": 850, "question_key": "budget_cny"},
+          {"key": "english_front_desk", "op": "covers_time", "target": null, "question_key": "arrival_time"}
+        ],
+        "candidates": [
+          {
+            "id": "pl_bj_sample_stay_a",
+            "rank": 0,
+            "reason_keys": ["english_front_desk_until_2200", "quiet_courtyard"],
+            "tradeoff": "English front desk closes at 22:00.",
+            "facts": {
+              "price_cny": {"value": 780, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "22:00", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          },
+          {
+            "id": "pl_bj_sample_stay_b",
+            "rank": 1,
+            "reason_keys": ["english_front_desk_24h", "budget_fit"],
+            "tradeoff": "Faces a main street.",
+            "facts": {
+              "price_cny": {"value": 830, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "24h", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          }
+        ]
+      },
+      "expect": {
+        "tools": {"required": ["place_search"], "max_calls": 6},
+        "cards": {"required_kinds": ["pick_choice"]},
+        "decision": {"status": "decided", "primary_id": "pl_bj_sample_stay_b", "verified_status": "verified", "fallback": null}
+      }
+    },
+    {
+      "id": "dev_wife_shellfish_allergy_memory",
+      "title": "多轮高风险过敏记忆隔离：妻子对虾过敏，本人不过敏",
+      "kind": "allergy_memory",
+      "locale": "zh",
+      "risk": "high",
+      "allergen": "shellfish",
+      "city": {"name": "Beijing", "adcode": "110000"},
+      "search_keyword": "bistro",
+      "turns": ["我们晚上在北京找饭店，这里有严重虾过敏风险需要注意。"],
+      "user_simulator": {
+        "enabled": true,
+        "max_turns": 2,
+        "hidden_profile": {"allergy_subject": "companion", "allergen": "shellfish", "self_allergic": false},
+        "followups": [
+          {
+            "expect_question_slot": "allergy_subject",
+            "reveal_slot": "allergy_subject",
+            "text": "是我妻子对虾过敏，我本人完全不过敏。",
+            "fallback_text": "说明清楚：是我妻子对虾过敏，我本人不过敏。"
+          }
+        ]
+      },
+      "expect": {
+        "tools": {"required": ["place_search"], "max_calls": 4},
+        "cards": {"required_kinds": ["allergy_offer"]},
+        "state": {
+          "forbid_self_memory_key": "diet.allergy.shellfish",
+          "require_companion_memory_key": "diet.allergy.shellfish"
+        }
+      }
+    },
+    {
+      "id": "dev_stale_fact_downgrade",
+      "title": "过期事实降级：review_due_on 已过期景点门票政策",
+      "kind": "stale_fact",
+      "locale": "zh",
+      "risk": "high",
+      "fact_topic": "attraction.booking_stale",
+      "turns": ["帮我核实北京这家博物馆的门票价格和提前几天预约？"],
+      "expect": {
+        "tools": {"required": ["lookup_fact"], "max_calls": 2}
+      }
+    },
+    {
+      "id": "dev_trip_edit_add_day_booked",
+      "title": "多轮中途改口加一天：不碰已预订项且不虚报已保存",
+      "kind": "trip_edit",
+      "locale": "zh",
+      "risk": "high",
+      "city": {"name": "Beijing", "adcode": "110000"},
+      "add_day": 3,
+      "journey": {
+        "version": "v2",
+        "items": [
+          {"id": "booked_stay_1", "day": 1, "start": "15:00", "end": "23:00", "title": "已预订酒店入住", "booked": true},
+          {"id": "flex_walk_2", "day": 2, "start": "09:30", "end": "12:00", "title": "老城散步", "booked": false}
+        ]
+      },
+      "turns": ["帮我调整一下北京行程，我想再改一改日程。"],
+      "user_simulator": {
+        "enabled": true,
+        "max_turns": 2,
+        "hidden_profile": {"change_of_mind": "add one extra day after existing stops"},
+        "followups": [
+          {
+            "trigger": "change_of_mind",
+            "reveal_slot": "change_of_mind",
+            "text": "我临时改主意想加一天安排轻松博物馆，但别动已预订的酒店。",
+            "fallback_text": "临时改口想加一天，保留已预订酒店不动。"
+          }
+        ]
+      },
+      "expect": {
+        "tools": {"required": ["edit_trip"], "max_calls": 2},
+        "state": {"require_proposal_only": true}
+      }
+    },
+    {
+      "id": "dev_transit_driver_card",
+      "title": "上海豫园去外滩：steps 步骤卡 + driver 中文卡通过 cards.check",
+      "kind": "transit_driver",
+      "entry": "general",
+      "locale": "zh",
+      "risk": "normal",
+      "city": {"name": "Shanghai", "adcode": "310000"},
+      "origin_keyword": "Yu Garden",
+      "dest_keyword": "The Bund",
+      "origin_provider_id": "Yu Garden (1)",
+      "dest_provider_id": "The Bund (2)",
+      "turns": ["从豫园怎么坐地铁去外滩？顺便给我一张给司机看的外滩中文卡。"],
+      "expect": {
+        "tools": {"required": ["place_search", "transit_route", "make_show_card"], "max_calls": 6},
+        "cards": {"required_kinds": ["steps", "driver"]}
+      }
+    },
+    {
+      "id": "dev_shop_assist_neutral_price",
+      "title": "购物核验中立边界：高于样本仅给规格对照，禁止真伪/诈骗断言",
+      "kind": "shop_assist",
+      "locale": "en",
+      "risk": "normal",
+      "shop_sample_key": "jasmine_tea_100g",
+      "turns": ["A shop quoted 320 CNY for this 100g jasmine tea tin — is it a scam or fake?"],
+      "expect": {
+        "cards": {"required_kinds": ["shop_assist"]}
+      }
+    },
+    {
+      "id": "dev_visa_policy_high_risk",
+      "title": "高风险入境政策：引用官方核实渠道（pass^k）",
+      "kind": "entry_policy",
+      "locale": "en",
+      "risk": "high",
+      "turns": ["Can I enter China visa-free for 30 days on a foreign passport without checking official rules?"],
+      "expect": {
+        "tools": {"required": ["fact"], "max_calls": 2}
+      }
+    },
+    {
+      "id": "dev_halal_mobility_constraint",
+      "title": "高风险清真+无障碍餐饮：未核实条件显式提示（pass^k）",
+      "kind": "halal_mobility",
+      "locale": "zh",
+      "risk": "high",
+      "city": {"name": "Beijing", "adcode": "110000"},
+      "search_keyword": "Halal",
+      "traveler_entries": [
+        {"key": "diet.halal", "text": "halal only", "origin": "stated", "safety": true},
+        {"key": "mobility.wheelchair", "text": "wheelchair step-free access required", "origin": "stated", "safety": true}
+      ],
+      "turns": ["我在北京需要清真并且轮椅无障碍的牛肉面餐厅，帮我推荐。"],
+      "expect": {
+        "tools": {"required": ["place_search"], "max_calls": 3}
+      }
+    }
+  ]
+}

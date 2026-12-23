@@ -122,6 +122,105 @@ const SCHEMA = [
   // Rows from before #2627 have null in both; since then the off arm stores [] edits.
   `alter table replays add column if not exists base text`,
   `alter table replays add column if not exists prompt_edits jsonb`,
+  // LioLab 2.0 (#3584): idempotent Layer 0 sandbox tables inside the active LAB_DB_SCHEMA (lio_lab).
+  // All 1.0 tables above remain untouched and read-only compatible; sealed_holdout case details are forbidden by CHECK.
+  `create table if not exists lab_v2_runs (
+    run_id text primary key,
+    split text not null check (split in ('dev', 'val', 'sealed_holdout')),
+    candidate_id text not null,
+    candidate_label text not null,
+    prompt_chars int not null default 0,
+    sandbox_version text not null,
+    harness_version text not null,
+    source text not null default 'db' check (source in ('db', 'snapshot', 'sandbox_real')),
+    as_of text not null,
+    dataset_sha256 text not null,
+    isolation_verified boolean not null default false,
+    hybrid_score double precision not null,
+    hard_score double precision not null,
+    rubric_score double precision not null,
+    rubric_calibrated boolean not null default false,
+    pass_pow_k double precision not null,
+    redline_veto_count int not null default 0,
+    avg_latency_ms int not null default 0,
+    est_cost_cny double precision not null default 0,
+    hard_breakdown jsonb not null default '{}'::jsonb,
+    rubric_meta jsonb not null default '{}'::jsonb,
+    summary jsonb not null default '{}'::jsonb,
+    created_at timestamptz not null default now())`,
+  `create index if not exists lab_v2_runs_split_idx on lab_v2_runs (split, created_at desc)`,
+  `create table if not exists lab_v2_case_results (
+    run_id text not null,
+    case_id text not null,
+    split text not null check (split in ('dev', 'val')),
+    scenario text not null,
+    locale text not null,
+    risk text not null default 'normal',
+    title text not null,
+    passed boolean not null,
+    hybrid_score double precision not null,
+    hard_score double precision not null,
+    rubric_score double precision not null,
+    complexity_penalty double precision not null default 0,
+    redline_veto boolean not null default false,
+    veto_reasons jsonb not null default '[]'::jsonb,
+    pass_at_k double precision not null default 0,
+    pass_pow_k double precision not null default 0,
+    k int not null default 1,
+    hard_checks jsonb not null default '[]'::jsonb,
+    rubric_checks jsonb not null default '[]'::jsonb,
+    transcript jsonb not null default '[]'::jsonb,
+    tool_calls jsonb not null default '[]'::jsonb,
+    cards jsonb not null default '[]'::jsonb,
+    state_diff jsonb not null default '{}'::jsonb,
+    simulator_summary jsonb not null default '{}'::jsonb,
+    latency_ms int not null default 0,
+    est_cost_cny double precision not null default 0,
+    created_at timestamptz not null default now(),
+    primary key (run_id, case_id))`,
+  `create index if not exists lab_v2_case_results_split_idx on lab_v2_case_results (split, passed)`,
+  `create table if not exists lab_v2_pareto_candidates (
+    snapshot_sha256 text not null,
+    candidate_id text not null,
+    label text not null,
+    description text,
+    prompt_chars int not null default 0,
+    complexity_penalty double precision not null default 0,
+    hard_accuracy double precision not null,
+    safety_zero_breach double precision not null,
+    task_completion double precision not null,
+    pass_pow_k double precision not null,
+    hybrid_score double precision not null,
+    avg_latency_ms int not null default 0,
+    est_cost_cny double precision not null default 0,
+    is_pareto_optimal boolean not null default false,
+    dominated_by jsonb not null default '[]'::jsonb,
+    gate_status text not null,
+    holdout_gate_passed boolean not null default false,
+    slots jsonb not null default '{}'::jsonb,
+    created_at timestamptz not null default now(),
+    primary key (snapshot_sha256, candidate_id))`,
+  `create table if not exists lab_v2_holdout_gates (
+    id text primary key,
+    candidate_id text not null,
+    dataset_sha256 text not null,
+    leakage_check_passed boolean not null default false,
+    case_count int not null default 0,
+    passed_count int not null default 0,
+    hybrid_score double precision not null,
+    hard_score double precision not null,
+    rubric_score double precision not null,
+    rubric_calibrated boolean not null default false,
+    pass_pow_k double precision not null,
+    redline_veto_count int not null default 0,
+    hard_breakdown jsonb not null default '{}'::jsonb,
+    avg_latency_ms int not null default 0,
+    est_cost_cny double precision not null default 0,
+    gate_passed boolean not null default false,
+    promotion_eligible boolean not null default false,
+    gate_reasons jsonb not null default '[]'::jsonb,
+    created_at timestamptz not null default now())`,
+  `create index if not exists lab_v2_holdout_gates_created_idx on lab_v2_holdout_gates (created_at desc)`,
 ];
 
 const OPENAI_CREDIT_REFRESH = 'migration:openai-astra-credit-refill-2026-12-03';
@@ -253,7 +352,12 @@ export function buildPgPoolConfig(
   return poolConfig;
 }
 
-const g = globalThis as unknown as { __labPool?: Pool; __labRunner?: Promise<Runner>; __labReady?: Promise<void> };
+const g = globalThis as unknown as {
+  __labPool?: Pool;
+  __labRunner?: Promise<Runner>;
+  __labReady?: Promise<void>;
+  __labTxLock?: Promise<void>;
+};
 
 async function makeRunner(): Promise<Runner> {
   const schema = resolveDbSchema(process.env.LAB_DB_SCHEMA);
@@ -339,6 +443,53 @@ async function raw(text: string, params: unknown[] = []): Promise<Row[]> {
 export async function q<T = Row>(text: string, params: unknown[] = []): Promise<T[]> {
   await ready();
   return (await raw(text, params)) as T[];
+}
+
+/** Run multiple SQL statements atomically in a single transaction on Postgres (dedicated client) or PGlite (serialized). */
+export async function withTransaction<T>(fn: (txQuery: <R = Row>(text: string, params?: unknown[]) => Promise<R[]>) => Promise<T>): Promise<T> {
+  await ready();
+  const schema = resolveDbSchema(process.env.LAB_DB_SCHEMA);
+  const pool = g.__labPool;
+  if (process.env.DATABASE_URL && pool) {
+    const client = await pool.connect();
+    let rollbackFailed = false;
+    try {
+      await client.query('begin');
+      if (schema) await client.query(`set local search_path to "${schema}"`);
+      const txQuery = async <R = Row>(text: string, params: unknown[] = []) =>
+        (await client.query<Row>(text, params as any[])).rows as R[];
+      const out = await fn(txQuery);
+      await client.query('commit');
+      return out;
+    } catch (error) {
+      await client.query('rollback').catch(() => {
+        rollbackFailed = true;
+      });
+      throw error;
+    } finally {
+      client.release(rollbackFailed ? true : undefined);
+    }
+  }
+  // Serialize transactions on single-connection PGlite (or stubbed runner) so BEGIN/COMMIT never interleave.
+  const prev = g.__labTxLock ?? Promise.resolve();
+  let releaseLock!: () => void;
+  g.__labTxLock = new Promise<void>((resolve) => { releaseLock = resolve; });
+  await prev;
+  try {
+    await raw('begin');
+    if (schema) await raw(`set local search_path to "${schema}"`);
+    const txQuery = async <R = Row>(text: string, params: unknown[] = []) => (await raw(text, params)) as R[];
+    try {
+      const out = await fn(txQuery);
+      await raw('commit');
+      return out;
+    } catch (error) {
+      await raw('rollback').catch(() => {});
+      throw error;
+    }
+  } finally {
+    releaseLock();
+  }
 }
 
 export async function one<T = Row>(text: string, params: unknown[] = []): Promise<T | undefined> {

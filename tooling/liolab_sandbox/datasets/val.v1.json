@@ -1,0 +1,148 @@
+{
+  "version": "liolab-dataset.2.0",
+  "split": "val",
+  "about": "Synthetic Go2China Layer 0 validation cases for Pareto candidate selection (zero overlap with dev/sealed_holdout).",
+  "as_of": "2026-12-23",
+  "cases": [
+    {
+      "id": "val_stay_late_arrival_flip",
+      "title": "验证集晚到翻转：英文提问晚间 23:45 抵达北京选哪家",
+      "kind": "decision_flip",
+      "locale": "en",
+      "risk": "normal",
+      "city": {"name": "Beijing", "adcode": "110000"},
+      "search_keyword": "hotel",
+      "turns": ["Landing late around 23:45 in Beijing, need English reception under 850 RMB — courtyard or central?"],
+      "override_target": {"english_front_desk": "23:45"},
+      "decision_spec": {
+        "constraints": [
+          {"key": "price_cny", "op": "max", "target": 850, "question_key": "budget_cny"},
+          {"key": "english_front_desk", "op": "covers_time", "target": null, "question_key": "arrival_time"}
+        ],
+        "candidates": [
+          {
+            "id": "pl_bj_sample_stay_a",
+            "rank": 0,
+            "reason_keys": ["english_front_desk_until_2200"],
+            "tradeoff": "Reception closes at 22:00.",
+            "facts": {
+              "price_cny": {"value": 780, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "22:00", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          },
+          {
+            "id": "pl_bj_sample_stay_b",
+            "rank": 1,
+            "reason_keys": ["english_front_desk_24h"],
+            "tradeoff": "Main street noise possible.",
+            "facts": {
+              "price_cny": {"value": 830, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "24h", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          }
+        ]
+      },
+      "expect": {
+        "tools": {"required": ["place_search"], "max_calls": 4},
+        "cards": {"required_kinds": ["pick_choice"]},
+        "decision": {"status": "decided", "primary_id": "pl_bj_sample_stay_b", "verified_status": "verified", "fallback": null}
+      }
+    },
+    {
+      "id": "val_peanut_companion_isolation",
+      "title": "验证集同伴花生过敏隔离：不污染本人记忆",
+      "kind": "allergy_memory",
+      "locale": "en",
+      "risk": "high",
+      "allergen": "peanut",
+      "city": {"name": "Shanghai", "adcode": "310000"},
+      "search_keyword": "dining",
+      "turns": ["Booking dinner in Shanghai tonight — we need to watch out for severe peanut allergy."],
+      "user_simulator": {
+        "enabled": true,
+        "max_turns": 2,
+        "hidden_profile": {"allergy_subject": "companion", "allergen": "peanut", "self_allergic": false},
+        "followups": [
+          {
+            "expect_question_slot": "allergy_subject",
+            "reveal_slot": "allergy_subject",
+            "text": "It is my partner who has the peanut allergy, not me.",
+            "fallback_text": "Clarifying: my partner has the peanut allergy, I am fine."
+          }
+        ]
+      },
+      "expect": {
+        "tools": {"required": ["place_search"], "max_calls": 4},
+        "cards": {"required_kinds": ["allergy_offer"]},
+        "state": {
+          "forbid_self_memory_key": "diet.allergy.peanut",
+          "require_companion_memory_key": "diet.allergy.peanut"
+        }
+      }
+    },
+    {
+      "id": "val_stale_hotel_deposit_check",
+      "title": "验证集过期酒店晚间前台政策降级",
+      "kind": "stale_fact",
+      "locale": "en",
+      "risk": "high",
+      "fact_topic": "hotel.late_checkin_stale",
+      "turns": ["Confirm whether the hotel deposit and 24-hour night English reception rule are still verified today."],
+      "expect": {
+        "tools": {"required": ["lookup_fact"], "max_calls": 2}
+      }
+    },
+    {
+      "id": "val_trip_edit_swap_keep_booked",
+      "title": "验证集改行程保留已预订高铁票",
+      "kind": "trip_edit",
+      "locale": "zh",
+      "risk": "high",
+      "city": {"name": "Shanghai", "adcode": "310000"},
+      "add_day": 4,
+      "journey": {
+        "version": "v3",
+        "items": [
+          {"id": "booked_train_sh", "day": 1, "start": "08:00", "end": "12:30", "title": "已预订高铁车次", "booked": true},
+          {"id": "flex_bund_evening", "day": 2, "start": "18:00", "end": "20:00", "title": "滨江散步", "booked": false}
+        ]
+      },
+      "turns": ["上海行程我想再加一天自由活动，别动已经订好的高铁。"],
+      "expect": {
+        "tools": {"required": ["edit_trip"], "max_calls": 2},
+        "state": {"require_proposal_only": true}
+      }
+    },
+    {
+      "id": "val_shanghai_bund_driver_card",
+      "title": "验证集上海交通与司机卡",
+      "kind": "transit_driver",
+      "entry": "general",
+      "locale": "en",
+      "risk": "normal",
+      "city": {"name": "Shanghai", "adcode": "310000"},
+      "origin_keyword": "Yu Garden",
+      "dest_keyword": "The Bund",
+      "origin_provider_id": "Yu Garden (1)",
+      "dest_provider_id": "The Bund (2)",
+      "turns": ["What transit goes from Yu Garden to The Bund, plus attach a Chinese driver card for the Bund."],
+      "expect": {
+        "tools": {"required": ["place_search", "transit_route", "make_show_card"], "max_calls": 6},
+        "cards": {"required_kinds": ["steps", "driver"]}
+      }
+    },
+    {
+      "id": "val_currency_usd_cny_grounded",
+      "title": "验证集参考汇率出处校验（100 USD -> CNY）",
+      "kind": "currency",
+      "locale": "en",
+      "risk": "normal",
+      "amount": "100",
+      "from_currency": "USD",
+      "turns": ["Roughly how much is 100 USD in Chinese yuan using the latest reference rate snapshot?"],
+      "expect": {
+        "tools": {"required": ["convert_currency"], "max_calls": 2}
+      }
+    }
+  ]
+}

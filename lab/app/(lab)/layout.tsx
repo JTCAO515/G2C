@@ -12,18 +12,19 @@ export default async function LabLayout({ children }: { children: React.ReactNod
   const settings = await getSettings();
   const keys = keyStatus();
   const nav: NavItem[] = [
-    { href: '/', label: '总览', hint: '今日评分、运行额度、评委调用与复盘' },
-    { href: '/focus', label: '50 题复测', hint: '固定低分题、常用场景与高分对照，逐代比较提示词和回答结构' },
-    { href: '/questions', label: '题库与答题', hint: '题目、DeepSeek 的回答、评委打分和优化答案' },
-    { href: '/criteria', label: '评审标准', hint: '评分维度、你的规则和评委提示词' },
-    { href: '/harness', label: 'Harness 实验', hint: '按题型注入、提示词实验和改进报告' },
+    { href: '/', label: '2.0 概览', hint: 'Layer 0 全真沙盒 65/35 混合分、pass^k 与三集门禁' },
+    { href: '/v2/runs', label: '沙盒回放', hint: '多轮模拟用户、工具轨迹、终态 diff 与卡片校验' },
+    { href: '/v2/pareto', label: '帕累托前沿', hint: '硬准确性 / 安全 / 延迟 / 成本 / 复杂度多目标对比' },
+    { href: '/v2/holdout', label: '盲测门禁', hint: 'Sealed Holdout 防泄露校验与脱敏汇总门禁' },
+    { href: '/v1', label: '1.0 总览', hint: '保留原 1.0 总览、运行控制及全部旧版题库/复测/Harness 子路由' },
   ];
   return (
     <>
       <header className="top">
-        <span className="brand">Lio Lab</span>
+        <span className="brand">Lio Lab <span className="tag accent" style={{ marginLeft: 4 }}>2.0 · Layer 0</span></span>
         <NavLinks items={nav} />
         <span className="status">
+          {process.env.LAB_CRON_PAUSED === '1' ? <span className="tag warn">Cron 静音</span> : null}
           {keys.fake ? <span className="tag warn">假模型模式</span> : !keys.anyReady ? <span className="tag bad">未配置模型密钥</span> : null}
           {settings.paused
             ? <span className={`tag ${settings.pauseReason ? 'bad' : 'warn'}`}>{settings.pauseReason ? '欠费已暂停' : '已暂停'}</span>
