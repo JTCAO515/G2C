@@ -19,10 +19,13 @@ import math
 import re
 from dataclasses import dataclass
 
-KINDS = ('time', 'money', 'percent', 'phone', 'days', 'url', 'name')
+KINDS = ('time', 'money', 'percent', 'phone', 'days', 'url', 'train_flight', 'name')
 # What `unsupported` reports unless asked otherwise. Names are indexed and extracted, but a famous place named without
 # a lookup is common and usually right, so they are only reported when a caller asks for them.
 VOLATILE = ('time', 'money', 'percent', 'phone', 'days', 'url')
+# Hard fact classes enforced when CJ_LIO_HARNESS_SOURCED_ENFORCE=1 (#3588 Milestone B):
+# prices, phone numbers, URLs, opening/ticket-release times, visa/stay days, and high-speed train/flight numbers.
+HARD_FACT_KINDS = ('money', 'phone', 'url', 'time', 'days', 'train_flight')
 # Numbers that do not change: the emergency lines, the immigration hotline, the city service line.
 COMMON_PHONES = frozenset({'110', '119', '120', '122', '12367', '12345'})
 
@@ -61,6 +64,7 @@ class Index:
     phones: frozenset = frozenset()
     days: frozenset = frozenset()
     urls: frozenset = frozenset()  # (host, path)
+    train_flights: frozenset = frozenset()  # uppercased rail/flight codes without trailing 次
     names: frozenset = frozenset()
     text: str = ''  # the evidence flattened and lower-cased, for names
 
@@ -172,10 +176,11 @@ def _times(text):
 # A time is a fact in a clause about opening hours, service times or a forecast. "建议9点出发" is advice.
 # A range on its own ("14:00–15:30 看展") is a plan, not opening hours: the clause must say open, close or last entry.
 _TIME_CUE = re.compile(r'开放|开门|开馆|开到|营业|关门|闭馆|闭园|停止入场|停止售票|停止检票|最晚入场|最后入场|入场时间|截止入场|'
-                       r'首班|末班|最后一班|运营时间|将(?:会)?(?:下雨|下雪|转晴)|'
+                       r'放票|开售|开票|首班|末班|最后一班|运营时间|将(?:会)?(?:下雨|下雪|转晴)|'
                        r'\b(?:will be|expect)\s+(?:\d{1,2}:\d{2}\s+)?(?:sunny|cloudy|rainy|snowy|raining|snowing)\b|'
-                       r'\b(?:open|opens|opening hours|close(?!\s+to\b)|closes|closing|closed|open until|hours are|last (?:entry|admission|train|bus|'
-                       r'metro|subway)|first (?:train|bus|metro|subway))\b', _I)
+                       r'\b(?:open|opens|opening hours|close(?!\s+to\b)|closes|closing|closed|open until|hours are|'
+                       r'tickets?\s+(?:go|are)\s+on\s+sale|ticket\s+release|released?\s+at|on\s+sale\s+at|'
+                       r'last (?:entry|admission|train|bus|metro|subway)|first (?:train|bus|metro|subway))\b', _I)
 # Advice and estimates are not facts to look up: a budget, cash to carry, "about", "most museums". A budget word holds
 # for the whole sentence ("粗算：住宿300–600元、吃100–200元"); the others only for their own clause, so "门票80元，记得带上
 # 护照" still states a price. A softer "一般 / usually" still states a fact and is not an estimate (#2864 review B4).
@@ -360,6 +365,57 @@ def _url_known(value, urls):
     return False
 
 
+# --- train / flight numbers ---------------------------------------------------------------------------------------
+_FLIGHT_CODE = re.compile(
+    r'(?<![A-Za-z0-9])((?:CA|MU|CZ|HU|FM|MF|ZH|3U|SC|9C|GS|HO|KN|BK|GJ|DR|EU|JD|PN|TV|UQ|OQ|QW|JR|G5|8L|NS|GX|GT|KY|Y8)\d{3,4}[A-Z]?)(?![A-Za-z0-9])'
+)
+_RAIL_EXPLICIT = re.compile(r'(?<![A-Za-z0-9])([GDCZTKY]\d{1,4})\s*次')
+_RAIL_TOKEN = re.compile(r'(?<![A-Za-z0-9])([GDCZTKY]\d{1,4})(?![A-Za-z0-9]|航站楼)')
+_TRAIN_FLIGHT_CUE = re.compile(
+    r'高铁|动车|列车|火车|车次|搭乘|乘坐|班次|航班|直飞|转机|起飞|降落|'
+    r'\b(?:train|rail|high-speed|flight|fly|depart(?:s|ing)?)\b', _I
+)
+_BARE_TERMINAL_CODE = re.compile(r'^T[1-9]$')
+_TERMINAL_AFTER = re.compile(r'^\s*(?:航站楼|terminal\b)', _I)
+_TERMINAL_BEFORE = re.compile(
+    r'(?:(?:航站楼|机场)(?:\s*[(\uff08])?|\b(?:airport|terminal)(?:\s+\d+)?(?:\s*[(\uff08])?)\s*$', _I
+)
+_TERMINAL_CLAUSE = re.compile(
+    r'机场|航站楼|航班|地铁|\b(?:airport|terminal|flight|fly|shuttle|metro|gate)\b', _I
+)
+_NOT_TRAIN_CODES = frozenset(('G20', 'C919', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7'))
+
+
+def _train_flights(text, *, require_cue=True):
+    found = []
+    taken = _Taken(text)
+    for match in _FLIGHT_CODE.finditer(text):
+        found.append((match, match.group(1).upper()))
+        taken.add(match)
+    for match in _RAIL_EXPLICIT.finditer(text):
+        if match not in taken:
+            code = match.group(1).upper()
+            if code not in _NOT_TRAIN_CODES:
+                found.append((_Span(code, match.span(1)), code))
+                taken.add(match)
+    for match in _RAIL_TOKEN.finditer(text):
+        if match in taken:
+            continue
+        code = match.group(1).upper()
+        if code in _NOT_TRAIN_CODES:
+            continue
+        if (_TERMINAL_AFTER.match(text, match.end())
+                or _TERMINAL_BEFORE.search(text[max(0, match.start() - 32):match.start()])):
+            continue
+        clause = _clause(text, match)
+        if _BARE_TERMINAL_CODE.match(code) and _TERMINAL_CLAUSE.search(clause):
+            continue
+        if not require_cue or _TRAIN_FLIGHT_CUE.search(clause):
+            found.append((match, code))
+            taken.add(match)
+    return found
+
+
 # --- proper names of places ---------------------------------------------------------------------------------------
 _NAME_ZH = re.compile(r'[一-鿿]{1,12}?(?:博物馆|博物院|美术馆|纪念馆|科技馆|展览馆|公园|动物园|植物园|寺|庙|宫|塔|'
                       r'陵|景区|古镇|老街|步行街|广场|大厦|商场|酒店|饭店|宾馆|火车站|高铁站|地铁站|机场|医院|大学)')
@@ -479,6 +535,7 @@ def index(texts):
                      _digits(match.group(0)) for match in re.finditer(r'\+?\d[\d \t()-]{5,}\d', flat)),
                  days=frozenset(value for _, value in _day_values(flat)),
                  urls=frozenset(_url(match.group(0)) for match in _URL.finditer(flat)),
+                 train_flights=frozenset(code for _, code in _train_flights(flat, require_cue=False)),
                  names=frozenset(name.lower() for _, name in _names(flat)),
                  text=' '.join(flat.lower().split()))
 
@@ -553,6 +610,8 @@ def extract(text):
         if not re.match(r'(?:https?://|www\.)', match.group(0), _I) and '/' not in match.group(0):
             continue
         values.append(Value('url', _url(match.group(0)), match.group(0).strip().rstrip('.,;:!?')))
+    for match, code in _train_flights(text, require_cue=True):
+        values.append(Value('train_flight', code, match.group(0).strip()))
     for match, name in _names(text):
         values.append(Value('name', name.lower(), name))
     return tuple(values)
@@ -576,6 +635,8 @@ def known(value, evidence):
         return _days_known(value.value, evidence.days, evidence.day_numbers)
     if value.kind == 'url':
         return _url_known(value.value, evidence.urls)
+    if value.kind == 'train_flight':
+        return value.value in evidence.train_flights
     if value.kind == 'name':
         # A Chinese name has no spaces around it, so the match may start a few characters early ("推荐去天坛公园"):
         # any tail of three or more characters that the evidence holds is enough.

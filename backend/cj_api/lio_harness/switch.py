@@ -53,6 +53,9 @@ SAFETY_ENFORCE = 'CJ_LIO_HARNESS_SAFETY_ENFORCE'
 # Milestone A (#3587): route new trip_plan turns into trip_compare_decide or trip_draft_plan on the new harness chain.
 # Only '0' or '1'; off keeps trip_plan on legacy, and open legacy planning dialogues / trip_edit stay unaffected.
 TRIP_PLAN = 'CJ_LIO_HARNESS_TRIP_PLAN'
+# Milestone B (#3588): promote hard-fact `_sourced` verification (prices, phones, URLs, opening/release times,
+# visa/stay days, train/flight numbers) from observe to enforce. Only '0' or '1'; off keeps `_sourced` in observe.
+SOURCED_ENFORCE = 'CJ_LIO_HARNESS_SOURCED_ENFORCE'
 EVERYONE = 'all'
 _audit = logging.getLogger('cj_usage.audit')
 
@@ -101,6 +104,10 @@ def safety_enforce_enabled(*, environ=None):
 
 def trip_plan_enabled(*, environ=None):
     return _on(TRIP_PLAN, environ)
+
+
+def sourced_enforce_enabled(*, environ=None):
+    return _on(SOURCED_ENFORCE, environ)
 
 
 def safety_profile_enabled(*, environ=None):

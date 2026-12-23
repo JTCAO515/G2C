@@ -11,6 +11,7 @@ from datetime import date
 import re
 import unicodedata
 
+from ..lio_fact_evidence import HARD_FACT_KINDS as _EVIDENCE_HARD_FACT_KINDS
 from ..lio_memory_private import private_categories
 from .cards import values_of
 from .contracts import CATEGORY_WORDS, NAME_FIELDS, REASON_FIELDS, category
@@ -45,6 +46,16 @@ def _evidence(draft, request, state, cards):
 def _said(request, state):
     return '\n'.join((request.text, *(turn.text for turn in state.history if turn.role == 'traveler'),
                       *(entry.text for entry in state.traveler.entries)))
+
+
+# Hard factual fields subject to strict `_sourced` enforcement when CJ_LIO_HARNESS_SOURCED_ENFORCE=1 (#3588 Milestone B).
+# General cultural / travel knowledge and departure advice stay outside HARD_FACT_KINDS to guarantee zero false positives.
+HARD_FACT_KINDS = frozenset(_EVIDENCE_HARD_FACT_KINDS)
+
+
+def classify_sourced_kind(kind):
+    """Classify a `lio_fact_evidence` fact kind as `'hard'` or `'soft'` for tiered `_sourced` enforcement."""
+    return 'hard' if kind in HARD_FACT_KINDS else 'soft'
 
 
 # --- sourced: facts shaped like numbers ---------------------------------------------------------------------------

@@ -5,8 +5,10 @@ A turn the new chain does not take yet (planning, or a program intent with no ha
 any model call, and the host hands the same message to the old chain unchanged.
 """
 import hashlib
+import json
 
 from . import VERSION
+from . import blocks as blocks_module
 from .cards import driver_from_evidence, pick_choice_from_decision, save_phrase_hint_from_evidence, steps_from_evidence
 from .compose import compose
 from .context import assemble
@@ -22,8 +24,9 @@ from .policy_source import with_source
 from .packs import PACKS
 from .prompt import PROMPT_VERSION
 from .router import route_intent
+from .streaming import (block_ready_event, done_event, emit, streaming_policy, text_delta_event)
 from .switch import decision_enabled, safety_profile_enabled
-from .data import Reply, TurnResult, pick_localized
+from .data import EvidenceStore, Reply, TurnResult, pick_localized
 from .verify import enforced, trace_entry, verify
 from . import trip_edit
 
@@ -92,6 +95,8 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                          trip_edit=ports.trip_edit,
                          classify_ambiguous=bool(getattr(ports, 'classify_ambiguous', False)))
     trace = dict(_trace(request, gate, route), stretch=None if state.stretch is None else state.stretch.as_trace())
+    policy = streaming_policy(route, state, gate=gate)
+    trace['streaming_policy'] = policy
     if profile is not None:
         # What R-2b and the later checks read: the keys that hold this turn and the file constraints the conversation took back.
         trace['safety_profile'] = dict(keys=list(profile.keys), taken_back=[stated.key for stated in profile.taken_back])
@@ -109,12 +114,16 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
             return _finish(ports, request, TurnResult('declined', reason='no_program', trace=dict(trace, outcome='declined')))
         if noticed:
             reply = replace(reply, text='\n\n'.join(part for part in (noticed.strip(), reply.text.strip()) if part))
+        reply = _with_blocks(reply, trace=trace)
+        _emit_final(ports, reply, policy=policy, outcome='program')
         return _finish(ports, request, TurnResult('reply', reply, trace=dict(trace, outcome='program')))
     if channel == 'fixed_only':
         # No model call. Without a reviewed sentence the traveler still gets an answer, the conservative one.
         lines = fixed_lines(request, gate)
         reply = Reply(lines, conservative=False) if lines else Reply(conservative_text(request, high_risk=True), conservative=True)
         outcome = 'fixed' if lines else 'conservative'
+        reply = _with_blocks(reply, trace=trace)
+        _emit_final(ports, reply, policy=policy, outcome=outcome)
         return _finish(ports, request, TurnResult('reply', reply, trace=dict(trace, outcome=outcome)))
     lead = fixed_lines(request, gate) if channel == 'fixed' else noticed
     # #2991: the turn that leads with reviewed sentences also carries them, and the numbers in them, as one local_help card.
@@ -164,11 +173,12 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     from ..lio_allergy_offer import active_allergy
     protect = no_guarantee_enabled() and active_allergy(request, state)
     attempt, effort, ran, failed, found, sources = 0, None, [], [], [], []
+    evidence_store = EvidenceStore()
     made = ()  # the cards tools made in this turn (make_show_card): a retry does not make them again
     pending_phrase_hint = None
     while True:
         draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran,
-                         failed=failed, found=found)
+                         failed=failed, found=found, evidence_store=evidence_store)
         # Tasting advice is out before anything weighs the draft (the checks, the retry feedback, the conservative tiers).
         stripped = strip_unsafe(draft.text, request, gate, active_allergy=protect)
         if stripped != draft.text:
@@ -221,6 +231,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                         if outcome.status == 'decided' and not any(getattr(c, 'kind', None) == 'pick_choice' for c in turn_show):
                             pick_card = pick_choice_from_decision(outcome)
                             if pick_card is not None:
+                                evidence_store.record_verified(outcome.primary_id, outcome.verified_status)
                                 turn_show.append(pick_card)
                         elif outcome.status in ('indeterminate', 'no_match'):
                             pending_phrase_hint = save_phrase_hint_from_evidence(
@@ -276,7 +287,48 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     offer = _allergy_offer(request, state, ports, gate, lead)
     reply = _with_allergy_offer(reply, offer, trace)
     reply = _with_save_phrase_hint(reply, pending_phrase_hint, trace)
+    reply = _with_blocks(
+        reply,
+        evidence_store=evidence_store,
+        trace=trace,
+        prefer_trip_diff=(route.intent.key in ('trip_edit', 'trip_draft_plan')),
+    )
+    _emit_final(ports, reply, policy=policy, outcome=trace.get('outcome', 'answered'),
+                evidence_store=evidence_store)
     return _finish(ports, request, TurnResult('reply', reply, trace=trace))
+
+
+def _with_blocks(reply, *, evidence_store=None, trace=None, trip_diff=None, inline_actions=(),
+                 prefer_trip_diff=False):
+    composed = blocks_module.compose(
+        reply.text,
+        cards=reply.cards,
+        trip_diff=trip_diff,
+        inline_actions=inline_actions,
+        evidence_store=evidence_store,
+        trace=trace,
+        prefer_trip_diff=prefer_trip_diff,
+    )
+    return replace(reply, blocks=composed)
+
+
+def _emit_final(ports, reply, *, policy, outcome, evidence_store=None):
+    if getattr(ports, 'emit_event', None) is None:
+        return
+    seen = set()
+    for block in getattr(reply, 'blocks', ()):
+        if getattr(block, 'type', None) == 'text':
+            continue
+        evt = block_ready_event(block, evidence_store=evidence_store)
+        if evt is None:
+            continue
+        key = json.dumps(evt.payload['block'], ensure_ascii=False, sort_keys=True)
+        if key not in seen:
+            seen.add(key)
+            emit(ports, evt)
+    if reply.text:
+        emit(ports, text_delta_event(reply.text))
+    emit(ports, done_event(outcome, policy=policy, conservative=reply.conservative))
 
 
 def _with_allergy_card(reply, request, state, ports, gate, lead, trace):

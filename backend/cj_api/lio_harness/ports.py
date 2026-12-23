@@ -90,3 +90,5 @@ class Ports:
     trip_edit: Callable | None = None
     # Host pre-resolved MEMORY-RUN-CONSUME@3 MemoryProse (or None when off/unaligned); UNSET_PROSE lets handle_turn resolve once.
     memory_prose: object = UNSET_PROSE
+    # Optional AG-UI style progress event callback (#3588 Milestone B): receives `streaming.StreamEvent`.
+    emit_event: Callable | None = None
