@@ -129,7 +129,10 @@ def test_pinned_sources_are_s27_2():
         assert sha256(git_show(S27_2, path)).hexdigest() == expected, path
 
 
-CHANGED_S27_3 = {'deploy/hk/configuration.py'}
+CHANGED_S27_3 = {
+    'deploy/hk/configuration.py',
+    'backend/trace/cj_trace/redact.py',
+}
 
 
 def test_pinned_sources_are_s27_3():

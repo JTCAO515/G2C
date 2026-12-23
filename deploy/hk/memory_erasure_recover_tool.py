@@ -255,11 +255,13 @@ S27_2_SOURCES = {
     'deploy/hk/checkpoint.py': '8184d3db4f76d4338afb913a9c13349ee57782cbef218bcfd83e3fa6d0c8cd7c',
     'backend/trace/cj_trace/redact.py': 'd270b73d4174dbe0641d9b457638d3770e0dcfe3cc55be5af42e8071194e8a30',
 }
-# #3304: S27.3 (Refs #3548): only deploy/hk/configuration.py changed from S27.2 (CJ_GUARD_MODEL_* registered in
-# PERF_SWITCHES_WORKER); backend/storage-registry.json stays S26_REGISTRY_SHA256.
+# #3304: S27.3 (Refs #3548, #3581): deploy/hk/configuration.py (CJ_GUARD_MODEL_* registered in
+# PERF_SWITCHES_WORKER) and backend/trace/cj_trace/redact.py (i18n regex & ASCII fast paths) changed from S27.2;
+# backend/storage-registry.json stays S26_REGISTRY_SHA256.
 S27_3_SOURCES = {
     **S27_2_SOURCES,
     'deploy/hk/configuration.py': '1958214a9244bc41e7ed22c7c6715ef34f933f63eee04e79043752ef28c3e7bb',
+    'backend/trace/cj_trace/redact.py': 'e1d86133db1f298391e92ee9dccdc472e04231919b39e92170c5820766f0e2c5',
 }
 PINNED_SOURCES = S27_3_SOURCES
 
