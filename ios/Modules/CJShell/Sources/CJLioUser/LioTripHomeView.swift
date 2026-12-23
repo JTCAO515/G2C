@@ -168,209 +168,258 @@ struct LioTripHome: View {
     }
 
     var body: some View {
+        applyDialogs(to: applySheets(to: applyLifecycle(to: navigationRoot)))
+    }
+
+    private var navigationRoot: some View {
         NavigationStack(path: $path) {
-            TimelineView(.everyMinute) { context in
-                let nowDate = fixedNow ?? context.date
-                let list = checklist(at: nowDate)
-                let identity = tabIdentity(for: list)
-                let activeSegment = tabSession.activeSegment(phase: list.phase, hasTrip: list.hasTrip)
-                let segmentBinding = Binding<LioTripsSegment>(
-                    get: { activeSegment },
-                    set: { tabSession.select($0) }
-                )
-                VStack(spacing: 0) {
-                    tripsHeader(list: list)
-                    LioTripsSegmentPicker(language: language, selection: segmentBinding)
-                        .padding(.horizontal, LioTheme.Spacing.md)
-                        .padding(.top, LioTheme.Spacing.xxs)
-                        .padding(.bottom, LioTheme.Spacing.sm)
-                    if activeSegment == .map {
-                        mapContent(list: list)
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    } else {
-                        ScrollViewReader { proxy in
-                            ScrollView {
-                                VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
-                                    if plansUnreadable { newerPlansNotice }
-                                    switch activeSegment {
-                                    case .today:
-                                        todayContent(list: list, nowDate: nowDate)
-                                    case .itinerary:
-                                        itineraryContent(list: list, nowDate: nowDate)
-                                    case .map:
-                                        EmptyView()
-                                    }
-                                    if model.saveFailed {
-                                        Label(language.text("This change could not be saved on this phone.", "这次改动没能存到手机上。"),
-                                              systemImage: "exclamationmark.triangle")
-                                            .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
-                                            .accessibilityIdentifier("lio.trip-home.save-failed")
-                                    }
-                                }
-                                .padding(LioTheme.Spacing.md)
-                                .padding(.bottom, activeSegment == .itinerary ? 16 : 0)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                            }
-                            .safeAreaInset(edge: .bottom, spacing: 0) {
-                                if activeSegment == .itinerary {
-                                    adjustWithLioBar(list: list)
-                                }
-                            }
-                            .accessibilityIdentifier("lio.trip-home")
-                            .task(id: ReminderOpening(pending: LioReminderRoute.shared.pending, settled: reminderBoard?.settled ?? true,
-                                                      records: reminderBoard?.records.count ?? 0)) {
-                                openReminder(proxy)
-                            }
-                        }
-                    }
+            tripTimeline
+                .lioPageCanvas()
+                .navigationTitle(LioTabCopy.title(.trips, language: language))
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar(.hidden, for: .navigationBar)
+                .navigationDestination(for: Page.self) { page in
+                    destination(page)
+                        .toolbar(.visible, for: .navigationBar)
+                        .lioNavigationBarBackground()
+                        .toolbarColorScheme(colorScheme, for: .navigationBar)
                 }
-                .onAppear { syncTabSession(identity) }
-                .onChange(of: identity) { _, next in syncTabSession(next) }
-            }
-            .lioPageCanvas()
-            .navigationTitle(LioTabCopy.title(.trips, language: language))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar(.hidden, for: .navigationBar)
-            .navigationDestination(for: Page.self) { page in
-                destination(page)
-                    .toolbar(.visible, for: .navigationBar)
-                    .lioNavigationBarBackground()
-                    .toolbarColorScheme(colorScheme, for: .navigationBar)
-            }
         }
         .tint(LioTheme.vermilion)
-        .task(id: refresh) {
-            // Back from a page or a sheet, or in the foreground: the trip may have changed; the board's gate asks
-            // the server only when it did or the half hour is up (#2949 review).
-            reminderBoard?.wake()
-            await readTools()
+    }
+
+    private var tripTimeline: some View {
+        TimelineView(.everyMinute) { context in
+            tripTimelineContent(at: fixedNow ?? context.date)
         }
-        .task(id: currentBoardScope) {
-            syncChangeBoard()
-        }
-        .onChange(of: language) { changeBoard?.use(language) }
-        .onChange(of: journeySyncKey) {
-            // Confirming a `LioTripChangeSection` proposal or any journey edit updates Today, Itinerary, Map,
-            // Roadbook, and Reminders together without double-invoking `readTools()`.
-            syncChangeBoard()
-            syncDeviceImportReconciliation()
-            reminderBoard?.wake()
-            returnHotelModel?.reload()
-        }
-        .onChange(of: journey?.unresolved ?? []) {
-            syncDeviceImportReconciliation()
-        }
-        .onChange(of: returnHotelModel?.revision) {
-            hotel = effectiveHotel
-        }
-        .onChange(of: path) { _, pages in if pages.isEmpty { refresh += 1 } }
-        .onChange(of: scenePhase) { _, phase in if phase == .active { refresh += 1 } }
-        .onChange(of: tabSession.mapScope) {
-            selectedMapPointID = nil
-            showsMapStopList = false
-            mapDriver = nil
-        }
-        .onChange(of: mapDriverIsStale) { _, stale in
-            guard stale else { return }
-            var transaction = Transaction()
-            transaction.disablesAnimations = true
-            withTransaction(transaction) { mapDriver = nil }
-        }
-        .sheet(item: $sheet, onDismiss: { refresh += 1; continueAfterSheet() }) { sheet in sheetContent(sheet) }
-        .sheet(isPresented: $showsEmergencySupport) {
-            LioEmergencySupportSheet(language: language, draftStorage: localSupportDraft)
-        }
-        .sheet(isPresented: $asksMapLocationConsent) {
-            LioLocationConsentSheet(
-                language: language,
-                allow: {
-                    asksMapLocationConsent = false
-                    if locationConsent?.allow() == true {
-                        mapLocateRequest += 1
-                    }
-                },
-                decline: { asksMapLocationConsent = false }
-            )
-        }
-        .sheet(item: $mapDriver) { item in
-            let livePlaces = liveMapPlaces()
-            if item.belongs(to: savedPlans, templateID: mapDriverTemplateID),
-               let place = item.visible(in: livePlaces, selected: selectedMapPointID ?? item.opened.id) {
-                LioDriverSign(
-                    language: language,
-                    nameZH: place.nameZH,
-                    nameEN: place.secondName,
-                    addressZH: place.address,
-                    identifierPrefix: "lio.tripmap.driver"
-                )
+    }
+
+    private func tripTimelineContent(at nowDate: Date) -> some View {
+        let list = checklist(at: nowDate)
+        let identity = tabIdentity(for: list)
+        let activeSegment = tabSession.activeSegment(phase: list.phase, hasTrip: list.hasTrip)
+        let segmentBinding = Binding<LioTripsSegment>(
+            get: { activeSegment },
+            set: { tabSession.select($0) }
+        )
+        return VStack(spacing: 0) {
+            tripsHeader(list: list)
+            LioTripsSegmentPicker(language: language, selection: segmentBinding)
+                .padding(.horizontal, LioTheme.Spacing.md)
+                .padding(.top, LioTheme.Spacing.xxs)
+                .padding(.bottom, LioTheme.Spacing.sm)
+            if activeSegment == .map {
+                mapContent(list: list)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                nonMapScrollContent(list: list, activeSegment: activeSegment, nowDate: nowDate)
             }
         }
-        .sheet(isPresented: Binding(
+        .onAppear { syncTabSession(identity) }
+        .onChange(of: identity) { _, next in syncTabSession(next) }
+    }
+
+    private func nonMapScrollContent(list: LioTripChecklist, activeSegment: LioTripsSegment, nowDate: Date) -> some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
+                    if plansUnreadable { newerPlansNotice }
+                    switch activeSegment {
+                    case .today:
+                        todayContent(list: list, nowDate: nowDate)
+                    case .itinerary:
+                        itineraryContent(list: list, nowDate: nowDate)
+                    case .map:
+                        EmptyView()
+                    }
+                    if model.saveFailed {
+                        Label(language.text("This change could not be saved on this phone.", "这次改动没能存到手机上。"),
+                              systemImage: "exclamationmark.triangle")
+                            .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                            .accessibilityIdentifier("lio.trip-home.save-failed")
+                    }
+                }
+                .padding(LioTheme.Spacing.md)
+                .padding(.bottom, activeSegment == .itinerary ? 16 : 0)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if activeSegment == .itinerary {
+                    adjustWithLioBar(list: list)
+                }
+            }
+            .accessibilityIdentifier("lio.trip-home")
+            .task(id: ReminderOpening(pending: LioReminderRoute.shared.pending, settled: reminderBoard?.settled ?? true,
+                                      records: reminderBoard?.records.count ?? 0)) {
+                openReminder(proxy)
+            }
+        }
+    }
+
+    private var isHotelCardDriverPresented: Binding<Bool> {
+        Binding(
             get: { hotelCardDriver != nil },
             set: { if !$0 { hotelCardDriver = nil } }
-        )) {
-            if let match = hotelCardDriver, let zh = match.nameZH {
-                LioDriverSign(
-                    language: language,
-                    nameZH: zh,
-                    nameEN: match.nameEN,
-                    addressZH: match.addressZH,
-                    requestZH: LioStayHotel.driverRequestZH,
-                    identifierPrefix: "lio.trip-home.hotel-driver"
-                )
-            }
-        }
-        .sheet(isPresented: Binding(
+        )
+    }
+
+    private var isNextStopDriverPresented: Binding<Bool> {
+        Binding(
             get: { nextStopDriver != nil },
             set: { if !$0 { nextStopDriver = nil } }
-        )) {
-            if let stop = nextStopDriver {
-                LioDriverSign(
-                    language: language,
-                    nameZH: stop.nameZH,
-                    nameEN: stop.nameEN,
-                    addressZH: stop.address,
-                    requestZH: stop.driverRequestZH,
-                    identifierPrefix: "lio.trip-home.next-driver"
-                )
+        )
+    }
+
+    private func applyLifecycle(to content: some View) -> some View {
+        content
+            .task(id: refresh) {
+                // Back from a page or a sheet, or in the foreground: the trip may have changed; the board's gate asks
+                // the server only when it did or the half hour is up (#2949 review).
+                reminderBoard?.wake()
+                await readTools()
             }
-        }
-        .alert(LioTripsMapScopeCopy.locationUnavailableTitle(language), isPresented: $showsMapLocationAlert) {
-            Button(language.text("OK", "好"), role: .cancel) {}
-        } message: {
-            Text(LioTripsMapScopeCopy.locationUnavailableMessage(language))
-        }
-        .alert(language.text("Maps could not be opened", "无法打开地图"), isPresented: $showsMapNavigationAlert) {
-            Button(language.text("OK", "好"), role: .cancel) {}
-        }
-        .fullScreenCover(isPresented: $showsMedicalCard, onDismiss: { refresh += 1 }) {
-            if let medicalCard {
-                NavigationStack { LioMedicalCardView(language: language, storage: medicalCard, opensDisplay: false) }
+            .task(id: currentBoardScope) {
+                syncChangeBoard()
             }
-        }
-        .confirmationDialog(language.text("End this trip?", "结束这趟旅行？"), isPresented: $confirmsEnd, titleVisibility: .visible) {
-            Button(language.text("End trip", "结束旅行"), role: .destructive) {
-                model.end(plan: checklist(at: fixedNow ?? .now).plan?.tripID)
-                // #1741: a new trip starts with Arrival Mode's checklist unticked.
-                tools.arrival?.clearProgress()
-                tabSession.reset()
-                embeddedCanvas = nil
+            .onChange(of: language) { changeBoard?.use(language) }
+            .onChange(of: journeySyncKey) {
+                // Confirming a `LioTripChangeSection` proposal or any journey edit updates Today, Itinerary, Map,
+                // Roadbook, and Reminders together without double-invoking `readTools()`.
+                syncChangeBoard()
+                syncDeviceImportReconciliation()
+                reminderBoard?.wake()
+                returnHotelModel?.reload()
+            }
+            .onChange(of: journey?.unresolved ?? []) {
+                syncDeviceImportReconciliation()
+            }
+            .onChange(of: returnHotelModel?.revision) {
+                hotel = effectiveHotel
+            }
+            .onChange(of: path) { _, pages in if pages.isEmpty { refresh += 1 } }
+            .onChange(of: scenePhase) { _, phase in if phase == .active { refresh += 1 } }
+            .onChange(of: tabSession.mapScope) {
                 selectedMapPointID = nil
                 showsMapStopList = false
                 mapDriver = nil
-                hotelCardDriver = nil
-                nextStopDriver = nil
-                if deviceImportStatus != .waiting {
-                    deviceImportStatus = .idle
-                    deviceImportActionID = nil
-                }
-                journeyDeleteStatus = nil
             }
-            Button(language.text("Cancel", "取消"), role: .cancel) {}
-        } message: {
-            Text(language.text("This clears the trip’s dates, city and ticks on this phone. Saved plans and what you keep in the tools stay.",
-                               "会清掉这趟旅行在手机上的日期、城市和勾选。已保存的行程和各工具里的内容都保留。"))
+            .onChange(of: mapDriverIsStale) { _, stale in
+                guard stale else { return }
+                var transaction = Transaction()
+                transaction.disablesAnimations = true
+                withTransaction(transaction) { mapDriver = nil }
+            }
+    }
+
+    private func applySheets(to content: some View) -> some View {
+        content
+            .sheet(item: $sheet, onDismiss: { refresh += 1; continueAfterSheet() }) { sheet in sheetContent(sheet) }
+            .sheet(isPresented: $showsEmergencySupport) {
+                LioEmergencySupportSheet(language: language, draftStorage: localSupportDraft)
+            }
+            .sheet(isPresented: $asksMapLocationConsent) { locationConsentSheet }
+            .sheet(item: $mapDriver) { item in mapDriverSheet(item) }
+            .sheet(isPresented: isHotelCardDriverPresented) { hotelCardDriverSheet }
+            .sheet(isPresented: isNextStopDriverPresented) { nextStopDriverSheet }
+            .fullScreenCover(isPresented: $showsMedicalCard, onDismiss: { refresh += 1 }) { medicalCardCover }
+    }
+
+    private var locationConsentSheet: some View {
+        LioLocationConsentSheet(
+            language: language,
+            allow: {
+                asksMapLocationConsent = false
+                if locationConsent?.allow() == true {
+                    mapLocateRequest += 1
+                }
+            },
+            decline: { asksMapLocationConsent = false }
+        )
+    }
+
+    @ViewBuilder private func mapDriverSheet(_ item: LioTripMapDriver) -> some View {
+        let livePlaces = liveMapPlaces()
+        if item.belongs(to: savedPlans, templateID: mapDriverTemplateID),
+           let place = item.visible(in: livePlaces, selected: selectedMapPointID ?? item.opened.id) {
+            LioDriverSign(
+                language: language,
+                nameZH: place.nameZH,
+                nameEN: place.secondName,
+                addressZH: place.address,
+                identifierPrefix: "lio.tripmap.driver"
+            )
         }
+    }
+
+    @ViewBuilder private var hotelCardDriverSheet: some View {
+        if let match = hotelCardDriver, let zh = match.nameZH {
+            LioDriverSign(
+                language: language,
+                nameZH: zh,
+                nameEN: match.nameEN,
+                addressZH: match.addressZH,
+                requestZH: LioStayHotel.driverRequestZH,
+                identifierPrefix: "lio.trip-home.hotel-driver"
+            )
+        }
+    }
+
+    @ViewBuilder private var nextStopDriverSheet: some View {
+        if let stop = nextStopDriver {
+            LioDriverSign(
+                language: language,
+                nameZH: stop.nameZH,
+                nameEN: stop.nameEN,
+                addressZH: stop.address,
+                requestZH: stop.driverRequestZH,
+                identifierPrefix: "lio.trip-home.next-driver"
+            )
+        }
+    }
+
+    @ViewBuilder private var medicalCardCover: some View {
+        if let medicalCard {
+            NavigationStack { LioMedicalCardView(language: language, storage: medicalCard, opensDisplay: false) }
+        }
+    }
+
+    private func applyDialogs(to content: some View) -> some View {
+        content
+            .alert(LioTripsMapScopeCopy.locationUnavailableTitle(language), isPresented: $showsMapLocationAlert) {
+                Button(language.text("OK", "好"), role: .cancel) {}
+            } message: {
+                Text(LioTripsMapScopeCopy.locationUnavailableMessage(language))
+            }
+            .alert(language.text("Maps could not be opened", "无法打开地图"), isPresented: $showsMapNavigationAlert) {
+                Button(language.text("OK", "好"), role: .cancel) {}
+            }
+            .confirmationDialog(language.text("End this trip?", "结束这趟旅行？"), isPresented: $confirmsEnd, titleVisibility: .visible) {
+                Button(language.text("End trip", "结束旅行"), role: .destructive) {
+                    endCurrentTrip()
+                }
+                Button(language.text("Cancel", "取消"), role: .cancel) {}
+            } message: {
+                Text(language.text("This clears the trip’s dates, city and ticks on this phone. Saved plans and what you keep in the tools stay.",
+                                   "会清掉这趟旅行在手机上的日期、城市和勾选。已保存的行程和各工具里的内容都保留。"))
+            }
+    }
+
+    private func endCurrentTrip() {
+        model.end(plan: checklist(at: fixedNow ?? .now).plan?.tripID)
+        // #1741: a new trip starts with Arrival Mode's checklist unticked.
+        tools.arrival?.clearProgress()
+        tabSession.reset()
+        embeddedCanvas = nil
+        selectedMapPointID = nil
+        showsMapStopList = false
+        mapDriver = nil
+        hotelCardDriver = nil
+        nextStopDriver = nil
+        if deviceImportStatus != .waiting {
+            deviceImportStatus = .idle
+            deviceImportActionID = nil
+        }
+        journeyDeleteStatus = nil
     }
 
     // MARK: - Segment helpers
