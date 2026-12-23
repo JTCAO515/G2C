@@ -349,6 +349,86 @@ struct LioTripsPhase2Tests {
         let model = LioReturnHotelModel(store: store)
         #expect(model.readFailed)
         #expect(model.hotel == nil)
+        let revAfterCorrupt = model.revision
+        model.reload()
+        #expect(model.revision == revAfterCorrupt)
+    }
+
+    @MainActor @Test func returnHotelModelFailsClosedWhenSessionExpiresAndAvoidsNoOpRevisionBump() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("stay-session-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        var isCurrent = true
+        let store = LioReturnHotelStore(directory: dir, isCurrent: { isCurrent })
+        let hotel = shanghaiHotel()
+        try store.save(hotel)
+
+        let model = LioReturnHotelModel(store: store)
+        #expect(model.hotel == hotel)
+        let rev1 = model.revision
+        model.reload()
+        #expect(model.revision == rev1)
+
+        isCurrent = false
+        #expect(model.hotel == nil)
+        #expect(!model.readFailed)
+        model.reload()
+        #expect(model.hotel == nil)
+        #expect(!model.save(hotel))
+    }
+
+    @MainActor @Test func myCardsModelReportsHotelReadFailedOnCorruptArchive() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("mycards-hotel-corrupt-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let cardsDir = dir.appendingPathComponent("my-cards", isDirectory: true)
+        let hotelDir = LioReturnHotelStore.storageDirectory(inMessageDirectory: dir)
+        try FileManager.default.createDirectory(at: hotelDir, withIntermediateDirectories: true)
+        try Data("{corrupt".utf8).write(to: hotelDir.appendingPathComponent(LioReturnHotelStore.fileName))
+
+        let sources = LioMyCardsSources(
+            store: LioMyCardsStore(directory: cardsDir, isCurrent: { true }),
+            hotelStore: LioReturnHotelStore(directory: hotelDir, isCurrent: { true }),
+            ownerKey: "acct-1",
+            currentCity: "shanghai"
+        )
+        let model = LioMyCardsModel()
+        model.bind(sources: sources)
+        model.reload()
+        #expect(model.hotelReadFailed)
+        #expect(model.hotel == nil)
+        model.clearMemoryState()
+        #expect(!model.hotelReadFailed)
+    }
+
+    @MainActor @Test func deviceImportUnknownOutcomeReconcilesCleanly() async throws {
+        let server = LioJourneyDeviceImportTests.Server()
+        let snapJSON = #"{"version":"journey.1","journey":{"journey_id":"j-1","state":"active","origin":"user","created_at":"2026-12-22T08:00:00Z","last_active_at":"2026-12-22T08:00:00Z"},"trip":null,"facts":{"needs_version":0,"fields":{}},"wishes":[],"proposals":[]}"#
+        let savedJSON = #"{"action_id":"app-imp-u1","state":"saved","reason":null,"trip":null,"needs_version":1,"diff":[],"summary":""}"#
+        server.script = [
+            .json(snapJSON),
+            .offline,
+            .offline,
+            .json(savedJSON),
+            .json(snapJSON),
+        ]
+        let client = LioJourneyClient(
+            baseURL: URL(string: "https://api-beta.go2china.space")!,
+            isCurrent: { true },
+            bearer: { "tok" }
+        ) { try await server.exchange($0) }
+        let store = LioJourneyStore(client: client, pause: { _ in })
+        await store.refresh(owner: UUID())
+        let outcome = await store.deviceImport(consent: true, ops: [], actionID: "app-imp-u1")
+        #expect(outcome == .unknown(actionID: "app-imp-u1"))
+        #expect(store.unresolved == ["app-imp-u1"])
+
+        await store.reconcile()
+        #expect(store.unresolved.isEmpty)
+        let settled = store.takeSettled("app-imp-u1")
+        if case .result(let result)? = settled {
+            #expect(result.state == .saved)
+        } else {
+            Issue.record("Expected settled saved result after reconcile, got \(String(describing: settled))")
+        }
     }
 
     @Test func composerChipPrefersStableHotelPlaceIDAndSupportsCityAndTripKinds() throws {
@@ -357,6 +437,17 @@ struct LioTripsPhase2Tests {
         #expect(hotelChip.kind == .hotel)
         #expect(!hotelChip.promptReference(for: .english).contains("1208"))
         #expect(!hotelChip.promptReference(for: .english).contains("6666"))
+
+        // Without placeID, a hotel name containing spaces still gets a safe opaque id (never rejected, never leaks name).
+        let spacedChip = try #require(LioComposerContextChip.hotel(
+            placeID: nil,
+            nameZH: "上海 外滩 酒店",
+            nameEN: "Shanghai Bund Hotel",
+            ownerAccountID: "acct-1"
+        ))
+        #expect(spacedChip.id.hasPrefix("hotel-"))
+        #expect(!spacedChip.id.contains("外滩"))
+        #expect(!spacedChip.id.contains(" "))
 
         let cityChip = try #require(LioComposerContextChip.city(id: "shanghai", nameZH: "上海", nameEN: "Shanghai", ownerAccountID: "acct-1"))
         #expect(cityChip.kind == .city)
@@ -391,6 +482,14 @@ struct LioTripsPhase2Tests {
             #expect(!LioTripsPhase2Copy.removedFromTrip(language).isEmpty)
             #expect(!LioTripsPhase2Copy.stillUpdating(language).isEmpty)
             #expect(!LioTripsPhase2Copy.removeFailed(language).isEmpty)
+            #expect(!LioTripsPhase2Copy.addStop(language).isEmpty)
+            #expect(!LioTripsPhase2Copy.addStopToDay(2, language).isEmpty)
+            #expect(!LioTripsPhase2Copy.emptyDayDropHint(language).isEmpty)
+            #expect(!LioTripsPhase2Copy.openDay(language).isEmpty)
+            #expect(!LioTripsPhase2Copy.checkImportStatus(language).isEmpty)
+            #expect(!LioTripsPhase2Copy.toolTalk(language).isEmpty)
         }
+        #expect(LioTripsPhase2Copy.toolTalk(.english) == "Translate")
+        #expect(LioTripsPhase2Copy.toolTalk(.french) == "Traduire")
     }
 }

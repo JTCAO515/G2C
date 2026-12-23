@@ -671,11 +671,11 @@ struct LioTripCanvasView: View {
                             }
                         }
                         if let attachComposerChip, let accountID = currentAccountID,
-                           let chip = LioComposerContextChip(
-                               kind: .hotel,
-                               id: match.placeID ?? match.id,
-                               labelZH: match.nameZH ?? match.name,
-                               labelEN: match.nameEN ?? match.name,
+                           let chip = LioComposerContextChip.hotel(
+                               placeID: match.placeID,
+                               nameZH: match.nameZH ?? match.name,
+                               nameEN: match.nameEN ?? match.name,
+                               coordinate: match.coordinate,
                                ownerAccountID: accountID
                            ) {
                             Button {
@@ -833,14 +833,14 @@ struct LioTripCanvasView: View {
                             }
                             Spacer(minLength: 0)
                             Button { adding = model.stopDraft(for: day) } label: {
-                                Label(language.text("Add a stop", "添加地点"), systemImage: "plus")
+                                Label(LioTripsPhase2Copy.addStop(language), systemImage: "plus")
                                     .font(.subheadline.weight(.semibold))
                                     .frame(minHeight: 44)
                                     .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
                             .foregroundStyle(LioTheme.vermilion)
-                            .accessibilityLabel(language.text("Add a stop to day \(number)", "为第 \(number) 天添加地点"))
+                            .accessibilityLabel(LioTripsPhase2Copy.addStopToDay(number, language))
                             .accessibilityIdentifier("lio.trip-canvas.add-stop.\(day.id)")
                         }
                     }
@@ -852,7 +852,7 @@ struct LioTripCanvasView: View {
                             .accessibilityIdentifier("lio.trip-canvas.travel-open")
                     }
                     if day.points.isEmpty {
-                        Text(language.text("Nothing planned yet. Drag a place here.", "这一天还没有安排，把地点拖到这里。"))
+                        Text(LioTripsPhase2Copy.emptyDayDropHint(language))
                             .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                     }
@@ -878,7 +878,7 @@ struct LioTripCanvasView: View {
         if !day.points.isEmpty {
             return day.points.prefix(2).map { $0.name(language) }.joined(separator: " & ")
         }
-        return language.text("Open day", "自由安排")
+        return LioTripsPhase2Copy.openDay(language)
     }
 
     private var emptyTrip: some View {

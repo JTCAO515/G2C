@@ -840,6 +840,27 @@ public struct LioHome<MenuContent: View>: View {
             // Each host session (another account, or the same account after returning) brings its own store.
             if savedPlans.storeID != savedPlansStore?.id { savedPlans = LioSavedPlansModel(store: savedPlansStore) }
         }
+        .task(id: tripHomeStore?.id) {
+            if tripHomeModel.storeID != tripHomeStore?.id {
+                tripHomeModel = LioTripHomeModel(store: tripHomeStore)
+            }
+        }
+        .task(id: messageDirectory) {
+            let expectedDir = LioReturnHotelTools.storageAccessEnabled
+                ? messageDirectory.map { LioReturnHotelStore.storageDirectory(inMessageDirectory: $0).standardizedFileURL }
+                : nil
+            if returnHotelModel.directory != expectedDir || returnHotelModel.store?.current == false {
+                let hotelStore: LioReturnHotelStore? = LioReturnHotelTools.storageAccessEnabled
+                    ? messageDirectory.map {
+                        LioReturnHotelStore(
+                            directory: LioReturnHotelStore.storageDirectory(inMessageDirectory: $0),
+                            isCurrent: toolsSessionIsCurrent
+                        )
+                    }
+                    : nil
+                returnHotelModel = LioReturnHotelModel(store: hotelStore)
+            }
+        }
         .environment(\.lioPrivacyPaths, privacyPaths)
     }
 
@@ -1664,7 +1685,8 @@ public struct LioHome<MenuContent: View>: View {
             contextChipStore.syncTripState(hasActiveTrip: journeyHasTrip || !savedPlans.plans.isEmpty, endedPlanIDs: [])
             return
         }
-        guard tripHomeStore.current else { return }
+        guard tripHomeStore.current, tripHomeModel.storeID == tripHomeStore.id else { return }
+        tripHomeModel.reload()
         let ended = tripHomeModel.endedPlanIDs
         let activePlans = tripHomePlans.filter { !ended.contains($0.tripID) }
         contextChipStore.syncTripState(
@@ -2552,8 +2574,10 @@ private struct LioTripHomeTab: View {
             let model: LioTripHomeModel
             if let sharedModel, sharedModel.storeID == store?.id {
                 model = sharedModel
+            } else if let existing = loaded?.model, existing.storeID == store?.id {
+                model = existing
             } else {
-                model = loaded?.model ?? LioTripHomeModel(store: store)
+                model = LioTripHomeModel(store: store)
             }
             loaded = Loaded(key: key, model: model,
                             tools: .fromBuild(messageDirectory: messageDirectory, isCurrent: isCurrent,

@@ -677,11 +677,18 @@ public struct LioOfflineView: View {
     }
 
     /// The one write here (#2854): the hotel's phone, into this account's folder only.
-    /// Audit P1-09: re-read the latest stored hotel before merging `phone` so a stale snapshot never wipes room/address.
+    /// Audit P1-09: re-read the latest stored hotel before merging `phone` so a stale snapshot never wipes room/address
+    /// or resurrects a hotel that was removed elsewhere.
     private func savePhone(_ value: String) {
-        guard let hotel else { return }
+        guard hotel != nil else { return }
         do {
-            let latest = try account.hotelStore.load(requiresReadableArchive: true) ?? hotel
+            guard let latest = try account.hotelStore.load(requiresReadableArchive: true) else {
+                self.hotel = nil
+                phone = ""
+                returnHotelModel?.reload()
+                notice = LioOfflineCopy.noHotel(language)
+                return
+            }
             let updated = latest.with(roomNumber: latest.roomNumber, phone: value)
             guard updated != latest else {
                 self.hotel = latest

@@ -903,7 +903,7 @@ enum LioTripsPhase2Copy {
     }
 
     static func toolTalk(_ language: LioLanguage) -> String {
-        LioTripLocaleCopy.pick(language, en: "Talk", zh: "翻译", fr: "Parler", ja: "翻訳", ru: "Перевод", es: "Traducir", ko: "번역")
+        LioTripLocaleCopy.pick(language, en: "Translate", zh: "翻译", fr: "Traduire", ja: "翻訳", ru: "Перевод", es: "Traducir", ko: "번역")
     }
 
     static func todayBadge(_ language: LioLanguage) -> String {
@@ -1037,6 +1037,71 @@ enum LioTripsPhase2Copy {
             ru: "Сейчас не удалось удалить. Попробуйте снова.",
             es: "No se pudo eliminar ahora. Inténtalo de nuevo.",
             ko: "지금은 삭제할 수 없습니다. 다시 시도해 주세요."
+        )
+    }
+
+    static func addStop(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Add a stop",
+            zh: "添加地点",
+            fr: "Ajouter une étape",
+            ja: "スポットを追加",
+            ru: "Добавить остановку",
+            es: "Añadir parada",
+            ko: "장소 추가"
+        )
+    }
+
+    static func addStopToDay(_ day: Int, _ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Add a stop to day \(day)",
+            zh: "为第 \(day) 天添加地点",
+            fr: "Ajouter une étape au jour \(day)",
+            ja: "\(day)日目にスポットを追加",
+            ru: "Добавить остановку на день \(day)",
+            es: "Añadir parada al día \(day)",
+            ko: "\(day)일차에 장소 추가"
+        )
+    }
+
+    static func emptyDayDropHint(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Nothing planned yet. Drag a place here.",
+            zh: "这一天还没有安排，把地点拖到这里。",
+            fr: "Rien de prévu encore. Glissez un lieu ici.",
+            ja: "まだ予定がありません。ここに場所をドラッグできます。",
+            ru: "Пока ничего не запланировано. Перетащите сюда место.",
+            es: "Aún no hay nada planeado. Arrastra un lugar aquí.",
+            ko: "아직 일정이 없습니다. 장소를 여기로 끌어 놓으세요."
+        )
+    }
+
+    static func openDay(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Open day",
+            zh: "自由安排",
+            fr: "Journée libre",
+            ja: "自由行動",
+            ru: "Свободный день",
+            es: "Día libre",
+            ko: "자유 일정"
+        )
+    }
+
+    static func checkImportStatus(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Check status",
+            zh: "检查进度",
+            fr: "Vérifier l’état",
+            ja: "状況を確認",
+            ru: "Проверить статус",
+            es: "Comprobar estado",
+            ko: "상태 확인"
         )
     }
 }

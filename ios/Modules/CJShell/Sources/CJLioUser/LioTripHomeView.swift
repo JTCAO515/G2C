@@ -108,13 +108,8 @@ struct LioTripHome: View {
         let tripID: String?
         let tripVersion: Int?
         let needsVersion: Int?
-        let wishCount: Int
-        let proposalCount: Int
-    }
-
-    private var journeyProposalKey: [String] {
-        guard let journey else { return [] }
-        return journey.visibleSnapshot?.proposals.map(\.proposalRef) ?? []
+        let wishIDs: [String]
+        let proposalIDs: [String]
     }
 
     private var journeySyncKey: JourneySyncKey {
@@ -124,8 +119,8 @@ struct LioTripHome: View {
             tripID: snap?.trip?.tripID,
             tripVersion: snap?.trip?.version,
             needsVersion: snap?.facts?.needsVersion,
-            wishCount: snap?.wishes.count ?? 0,
-            proposalCount: snap?.proposals.count ?? 0
+            wishIDs: snap?.wishes.map(\.wishID) ?? [],
+            proposalIDs: snap?.proposals.map(\.proposalRef) ?? []
         )
     }
 
@@ -254,14 +249,16 @@ struct LioTripHome: View {
             syncChangeBoard()
         }
         .onChange(of: language) { changeBoard?.use(language) }
-        .onChange(of: journeyProposalKey) { syncChangeBoard() }
         .onChange(of: journeySyncKey) {
             // Confirming a `LioTripChangeSection` proposal or any journey edit updates Today, Itinerary, Map,
-            // Roadbook, and Reminders together.
+            // Roadbook, and Reminders together without double-invoking `readTools()`.
             syncChangeBoard()
+            syncDeviceImportReconciliation()
             reminderBoard?.wake()
             returnHotelModel?.reload()
-            refresh += 1
+        }
+        .onChange(of: journey?.unresolved ?? []) {
+            syncDeviceImportReconciliation()
         }
         .onChange(of: returnHotelModel?.revision) {
             hotel = effectiveHotel
@@ -363,8 +360,10 @@ struct LioTripHome: View {
                 mapDriver = nil
                 hotelCardDriver = nil
                 nextStopDriver = nil
-                deviceImportStatus = .idle
-                deviceImportActionID = nil
+                if deviceImportStatus != .waiting {
+                    deviceImportStatus = .idle
+                    deviceImportActionID = nil
+                }
                 journeyDeleteStatus = nil
             }
             Button(language.text("Cancel", "取消"), role: .cancel) {}
@@ -382,6 +381,7 @@ struct LioTripHome: View {
     }
 
     private func syncTabSession(_ identity: TabIdentity) {
+        let previousAccount = tabSession.accountKey
         if tabSession.sync(tripID: identity.tripID, accountKey: identity.accountKey) {
             embeddedCanvas = nil
             selectedMapPointID = nil
@@ -389,8 +389,11 @@ struct LioTripHome: View {
             mapDriver = nil
             hotelCardDriver = nil
             nextStopDriver = nil
-            deviceImportStatus = .idle
-            deviceImportActionID = nil
+            // Keep an unresolved device-import action ID across same-account trip refreshes so it can reconcile.
+            if previousAccount != identity.accountKey || deviceImportStatus != .waiting {
+                deviceImportStatus = .idle
+                deviceImportActionID = nil
+            }
             journeyDeleteStatus = nil
         }
     }
@@ -446,12 +449,12 @@ struct LioTripHome: View {
                     HStack(spacing: 4) {
                         Text(subtitle)
                             .font(.subheadline.weight(.medium))
-                            .foregroundStyle(LioGlassPalette.muted)
+                            .foregroundStyle(LioGlassPalette.selected)
                             .lineLimit(1)
                             .truncationMode(.tail)
                         Image(systemName: "chevron.down")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(LioGlassPalette.muted)
+                            .foregroundStyle(LioGlassPalette.selected)
                             .accessibilityHidden(true)
                     }
                     .frame(minHeight: 44, alignment: .leading)
@@ -707,7 +710,7 @@ struct LioTripHome: View {
                     Text(LioTripsPhase2Copy.upNext(language, time: next.time))
                         .font(.caption.weight(.semibold))
                         .tracking(0.6)
-                        .foregroundStyle(LioGlassPalette.muted)
+                        .foregroundStyle(LioGlassPalette.selected)
                         .lineLimit(1)
                     if typeSize.isAccessibilitySize {
                         VStack(alignment: .leading, spacing: 2) {
@@ -718,7 +721,7 @@ struct LioTripHome: View {
                             if let secondary = names.secondary {
                                 Text(secondary)
                                     .font(.subheadline.weight(.medium))
-                                    .foregroundStyle(LioGlassPalette.muted)
+                                    .foregroundStyle(LioGlassPalette.selected)
                                     .fixedSize(horizontal: false, vertical: true)
                             }
                         }
@@ -731,7 +734,7 @@ struct LioTripHome: View {
                             if let secondary = names.secondary {
                                 Text(secondary)
                                     .font(.subheadline.weight(.medium))
-                                    .foregroundStyle(LioGlassPalette.muted)
+                                    .foregroundStyle(LioGlassPalette.selected)
                                     .lineLimit(1)
                             }
                         }
@@ -740,12 +743,12 @@ struct LioTripHome: View {
                         Label {
                             Text(detailText)
                                 .font(.footnote)
-                                .foregroundStyle(LioGlassPalette.muted)
+                                .foregroundStyle(LioGlassPalette.selected)
                                 .fixedSize(horizontal: false, vertical: true)
                         } icon: {
                             Image(systemName: detailSymbol)
                                 .font(.caption)
-                                .foregroundStyle(LioGlassPalette.muted)
+                                .foregroundStyle(LioGlassPalette.selected)
                         }
                     }
                 }
@@ -828,7 +831,7 @@ struct LioTripHome: View {
                                 .font(.caption2.weight(.semibold))
                                 .accessibilityHidden(true)
                         }
-                        .foregroundStyle(LioGlassPalette.muted)
+                        .foregroundStyle(LioGlassPalette.selected)
                         .frame(minHeight: 44)
                         .contentShape(Rectangle())
                     }
@@ -853,7 +856,7 @@ struct LioTripHome: View {
                                 .accessibilityHidden(true)
                             Text(item.title)
                                 .font(.caption.weight(.medium))
-                                .foregroundStyle(LioGlassPalette.muted)
+                                .foregroundStyle(LioGlassPalette.selected)
                                 .multilineTextAlignment(.center)
                                 .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
                         }
@@ -879,7 +882,7 @@ struct LioTripHome: View {
             if stops.isEmpty {
                 Text(LioTripsPhase2Copy.nothingLaterToday(language))
                     .font(.subheadline)
-                    .foregroundStyle(LioGlassPalette.muted)
+                    .foregroundStyle(LioGlassPalette.selected)
                     .padding(.vertical, 4)
             } else {
                 VStack(spacing: 0) {
@@ -923,7 +926,7 @@ struct LioTripHome: View {
 
                                 Image(systemName: "chevron.right")
                                     .font(.caption.weight(.semibold))
-                                    .foregroundStyle(LioGlassPalette.muted)
+                                    .foregroundStyle(LioGlassPalette.selected)
                                     .accessibilityHidden(true)
                             }
                             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
@@ -957,7 +960,7 @@ struct LioTripHome: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                     Image(systemName: "chevron.right")
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(LioGlassPalette.muted)
+                        .foregroundStyle(LioGlassPalette.selected)
                         .accessibilityHidden(true)
                 }
                 .padding(.vertical, 6)
@@ -986,7 +989,7 @@ struct LioTripHome: View {
             }
             Text(LioTripHomeCopy.dates(arrival: list.arrival, lastDay: list.lastDay, language))
                 .font(.subheadline)
-                .foregroundStyle(LioGlassPalette.muted)
+                .foregroundStyle(LioGlassPalette.selected)
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("lio.trip-home.header")
@@ -1064,7 +1067,7 @@ struct LioTripHome: View {
                 .accessibilityAddTraits(.isHeader)
             Text(LioTripsPhase2Copy.noFullPlanYet(language))
                 .font(.subheadline)
-                .foregroundStyle(LioGlassPalette.muted)
+                .foregroundStyle(LioGlassPalette.selected)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)
@@ -1148,7 +1151,12 @@ struct LioTripHome: View {
                 status: deviceImportStatus,
                 isBusy: deviceImportBusy,
                 onAgree: { await performDeviceImport(on: journey, snapshot: snapshot) },
-                onDecline: { deviceImportStatus = .declined }
+                onDecline: {
+                    // Never allow marking an unresolved upload as declined/not uploaded (ADR-0014 §6/§8).
+                    guard deviceImportStatus != .waiting else { return }
+                    deviceImportStatus = .declined
+                },
+                onRecheck: { await recheckDeviceImport(on: journey) }
             )
         }
 
@@ -1233,7 +1241,7 @@ struct LioTripHome: View {
                 .accessibilityAddTraits(.isHeader)
             Text(([primaryLine] + extras).joined(separator: " · "))
                 .font(.subheadline)
-                .foregroundStyle(LioGlassPalette.muted)
+                .foregroundStyle(LioGlassPalette.selected)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 2)
@@ -1272,12 +1280,13 @@ struct LioTripHome: View {
 
     private func adjustWithLio(list: LioTripChecklist) {
         let tripID = list.plan?.tripID ?? journey?.visibleSnapshot?.journey?.journeyID ?? "current-trip"
-        let tripTitle = list.plan?.title ?? LioTripsPhase2Copy.yourTrip(language)
+        let titleZH = list.plan?.title ?? LioTripsPhase2Copy.yourTrip(.chinese)
+        let titleEN = list.plan?.title ?? LioTripsPhase2Copy.yourTrip(.english)
         if let attachComposerChip, let accountID = currentAccountID,
            let chip = LioComposerContextChip.trip(
                id: tripID,
-               titleZH: tripTitle,
-               titleEN: tripTitle,
+               titleZH: titleZH,
+               titleEN: titleEN,
                ownerAccountID: accountID
            ) {
             attachComposerChip(chip)
@@ -1291,12 +1300,16 @@ struct LioTripHome: View {
     }
 
     private func askAboutCity(cityName: String, cityID: String?) {
-        let stableID = cityID ?? cityName.lowercased().replacingOccurrences(of: " ", with: "-")
+        let resolvedID = cityID ?? LioTripsCityResolver.cityID(from: cityName)
+        let stableID = resolvedID ?? cityName.lowercased().replacingOccurrences(of: " ", with: "-")
+        let metro = resolvedID.flatMap(LioMetroCity.named)
+        let labelZH = metro?.nameZH ?? cityName
+        let labelEN = metro?.nameEN ?? cityName
         if let attachComposerChip, let accountID = currentAccountID,
            let chip = LioComposerContextChip.city(
                id: stableID,
-               nameZH: cityName,
-               nameEN: cityName,
+               nameZH: labelZH,
+               nameEN: labelEN,
                ownerAccountID: accountID
            ) {
             attachComposerChip(chip)
@@ -1309,8 +1322,32 @@ struct LioTripHome: View {
         openChat()
     }
 
+    private func syncDeviceImportReconciliation() {
+        guard deviceImportStatus == .waiting, let id = deviceImportActionID, let journey else { return }
+        guard let settled = journey.takeSettled(id) else { return }
+        switch settled {
+        case .result(let result) where result.state == .saved:
+            deviceImportStatus = .saved
+            deviceImportActionID = nil
+        case .result:
+            deviceImportStatus = .failed
+            deviceImportActionID = nil
+        case .missing:
+            deviceImportStatus = .failed
+            deviceImportActionID = nil
+        }
+    }
+
+    private func recheckDeviceImport(on journey: LioJourneyStore) async {
+        guard deviceImportStatus == .waiting, !deviceImportBusy else { return }
+        deviceImportBusy = true
+        defer { deviceImportBusy = false }
+        await journey.reconcile()
+        syncDeviceImportReconciliation()
+    }
+
     private func performDeviceImport(on journey: LioJourneyStore, snapshot: JourneyV1.Snapshot?) async {
-        guard !deviceImportBusy else { return }
+        guard !deviceImportBusy, deviceImportStatus != .waiting else { return }
         deviceImportBusy = true
         defer { deviceImportBusy = false }
         let ops = LioJourneyDeviceImportBuilder.ops(profile: model.profile, hotel: effectiveHotel, snapshot: snapshot)

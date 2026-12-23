@@ -82,7 +82,7 @@ struct LioReturnHotelView: View {
         .task {
             guard hotel == nil, let store else { return }
             do {
-                hotel = try store.load()
+                hotel = try store.load(requiresReadableArchive: true)
                 room = hotel?.roomNumber ?? ""
                 phone = hotel?.phone ?? ""
             } catch is CancellationError {

@@ -156,8 +156,11 @@ enum LioShowCardFeature {
     }
 
     let directory: URL
+    let id = UUID()
     private let isCurrent: @MainActor () -> Bool
     private var file: URL { directory.appendingPathComponent(Self.fileName) }
+
+    var current: Bool { isCurrent() }
 
     init(directory: URL, isCurrent: @escaping @MainActor () -> Bool) {
         self.directory = directory
@@ -263,10 +266,18 @@ enum LioShowCardFeature {
 @MainActor @Observable
 final class LioReturnHotelModel {
     let store: LioReturnHotelStore?
-    private(set) var hotel: LioStayHotel?
-    private(set) var readFailed = false
-    /// Incremented on every successful save, clear, or reload so dependent views refresh deterministically.
+    private var cachedHotel: LioStayHotel?
+    private var cachedReadFailed = false
+    /// Incremented only when visible hotel state or readability actually changes.
     private(set) var revision = 0
+
+    var storeID: UUID? { store?.id }
+    var directory: URL? { store?.directory.standardizedFileURL }
+    private var visible: Bool { store?.current == true }
+
+    /// Fail-closed: returns `nil` whenever the owning session is no longer current.
+    var hotel: LioStayHotel? { visible ? cachedHotel : nil }
+    var readFailed: Bool { visible ? cachedReadFailed : false }
 
     init(store: LioReturnHotelStore?) {
         self.store = store
@@ -274,31 +285,46 @@ final class LioReturnHotelModel {
     }
 
     func reload() {
+        let previousHotel = cachedHotel
+        let previousFailed = cachedReadFailed
         guard let store else {
-            hotel = nil
-            readFailed = false
+            cachedHotel = nil
+            cachedReadFailed = false
+            if previousHotel != nil || previousFailed { revision += 1 }
+            return
+        }
+        guard store.current else {
+            cachedHotel = nil
+            cachedReadFailed = false
+            if previousHotel != nil || previousFailed { revision += 1 }
             return
         }
         do {
-            hotel = try store.load(requiresReadableArchive: true)
-            readFailed = false
-            revision += 1
+            let loaded = try store.load(requiresReadableArchive: true)
+            cachedHotel = loaded
+            cachedReadFailed = false
+            if loaded != previousHotel || previousFailed {
+                revision += 1
+            }
         } catch is CancellationError {
-            hotel = nil
-            readFailed = false
+            cachedHotel = nil
+            cachedReadFailed = false
+            if previousHotel != nil || previousFailed { revision += 1 }
         } catch {
-            readFailed = true
+            cachedReadFailed = true
+            if !previousFailed { revision += 1 }
         }
     }
 
     @discardableResult
     func save(_ next: LioStayHotel) -> Bool {
-        guard let store else { return false }
+        guard let store, store.current else { return false }
         do {
+            let changed = cachedHotel != next || cachedReadFailed
             try store.save(next)
-            hotel = next
-            readFailed = false
-            revision += 1
+            cachedHotel = next
+            cachedReadFailed = false
+            if changed { revision += 1 }
             return true
         } catch {
             return false
@@ -307,12 +333,13 @@ final class LioReturnHotelModel {
 
     @discardableResult
     func clear() -> Bool {
-        guard let store else { return false }
+        guard let store, store.current else { return false }
         do {
+            let changed = cachedHotel != nil || cachedReadFailed
             try store.clear()
-            hotel = nil
-            readFailed = false
-            revision += 1
+            cachedHotel = nil
+            cachedReadFailed = false
+            if changed { revision += 1 }
             return true
         } catch {
             return false

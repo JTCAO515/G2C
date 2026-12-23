@@ -143,18 +143,39 @@ struct LioComposerContextChip: Equatable, Identifiable, Sendable {
     /// Builds a minimal hotel reference from `LioStayHotel`.
     /// Prefers the stable `placeID` when present; deliberately excludes `roomNumber`, `phone`, `addressZH`, `addressEN`, and coordinates.
     static func hotel(_ hotel: LioStayHotel, ownerAccountID: String) -> LioComposerContextChip? {
+        Self.hotel(
+            placeID: hotel.placeID,
+            nameZH: hotel.place.nameZH,
+            nameEN: hotel.place.nameEN,
+            coordinate: hotel.place.coordinate,
+            ownerAccountID: ownerAccountID
+        )
+    }
+
+    /// Builds a minimal hotel reference from raw hotel match fields without exposing raw names in `id`.
+    static func hotel(
+        placeID: String?,
+        nameZH: String,
+        nameEN: String,
+        coordinate: LioTaxiPlace.Coordinate? = nil,
+        ownerAccountID: String
+    ) -> LioComposerContextChip? {
+        let trimmedPlaceID = placeID?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         let stableID: String
-        if let placeID = hotel.placeID, !placeID.isEmpty {
-            stableID = placeID
+        if !trimmedPlaceID.isEmpty,
+           trimmedPlaceID.unicodeScalars.count <= maxIDLength,
+           trimmedPlaceID.unicodeScalars.allSatisfy({ $0.properties.generalCategory != .spaceSeparator }) {
+            stableID = trimmedPlaceID
         } else {
-            let raw = "\(hotel.place.nameZH)|\(hotel.place.coordinate.latitude)|\(hotel.place.coordinate.longitude)"
+            let coordPart = coordinate.map { "\($0.latitude)|\($0.longitude)" } ?? ""
+            let raw = "\(nameZH)|\(nameEN)|\(coordPart)"
             stableID = "hotel-\(opaqueHash(raw))"
         }
         return LioComposerContextChip(
             kind: .hotel,
             id: stableID,
-            labelZH: hotel.place.nameZH,
-            labelEN: hotel.place.nameEN,
+            labelZH: nameZH,
+            labelEN: nameEN,
             ownerAccountID: ownerAccountID
         )
     }

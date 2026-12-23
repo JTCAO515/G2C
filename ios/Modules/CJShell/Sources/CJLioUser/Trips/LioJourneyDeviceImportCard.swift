@@ -233,6 +233,7 @@ struct LioJourneyDeviceImportCard: View {
     var isBusy = false
     let onAgree: @MainActor () async -> Void
     let onDecline: @MainActor () -> Void
+    var onRecheck: (@MainActor () async -> Void)? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
@@ -269,7 +270,22 @@ struct LioJourneyDeviceImportCard: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("lio.journey.deviceImport.status")
             }
-            if status != .saved && status != .alreadyImported && status != .declined {
+            if status == .waiting {
+                if let onRecheck {
+                    Button {
+                        Task { await onRecheck() }
+                    } label: {
+                        if isBusy {
+                            ProgressView()
+                        } else {
+                            Text(LioTripsPhase2Copy.checkImportStatus(language))
+                        }
+                    }
+                    .buttonStyle(LioSecondaryButtonStyle())
+                    .disabled(isBusy)
+                    .accessibilityIdentifier("lio.journey.deviceImport.recheck")
+                }
+            } else if status != .saved && status != .alreadyImported && status != .declined {
                 Button {
                     Task { await onAgree() }
                 } label: {
