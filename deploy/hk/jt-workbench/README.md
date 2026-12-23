@@ -91,11 +91,12 @@ docker compose --env-file jt-workbench/images.env -f deploy/hk/jt-workbench/comp
 - 回滚：审计或 Early Access 表已有数据时 `down --steps 1` 拒绝回滚；空库回滚自动恢复到 schema 版本 7。
 - 香港只读经营与 AI Token 成本通道（默认关闭，不触碰 `SIGNIN-ADMIN.1`）：
   - 宿主机独立进程 `deploy/hk/ops_metrics_socket.py serve` 仅在 `CJ_OPS_METRICS_ENABLED=1` 时启用，需显式配置只读数据库 URI `CJ_OPS_METRICS_URI`；可选挂载 `CJ_OPS_METRICS_ACCESS_LOG_DIR`（只读）、`CJ_OPS_METRICS_BACKUP_STATUS_FILE`（只读）及 `CJ_OPS_METRICS_MODEL_PRICING_JSON`。
+  - **RLS 前置条件**：`public.cj_signin_pool`（迁移 `0063`）、`public.cj_message_receipt`（迁移 `0011`）、`public.cj_lio_turn_trace`（迁移 `0069`）与 `public.cj_lio_chat_review_consent`（迁移 `0070`）均已开启 `FORCE ROW LEVEL SECURITY`。配置 `CJ_OPS_METRICS_URI` 只读角色前，须另立 CJ 数据库迁移创建专用只读角色（`NOINHERIT` / `NOBYPASSRLS`，参考 `backend/migrations/0066_signin_admin.sql`）、授予列级 `SELECT`（对 `cj_lio_turn_trace` 仅授 `scope`、`kind`、`name`、`created_at`、`input_tokens`、`output_tokens`、`cached_tokens` 等数值/元信息列，严禁授 `input`、`output`、`meta`）及对应 `FOR SELECT USING (true)` RLS 策略。
   - 工作台侧通过可选 overlay `deploy/hk/jt-workbench/compose.ops-metrics.yaml`（设置 `JT_WORKBENCH_OPS_METRICS_SOCKET=/run/g2c-ops-metrics/metrics.sock`）接入；未配置时 `/` 首页诚实显示“香港只读指标通道未接入”。
 - Early Access 入队与批准投递通道（默认关闭）：
   - `JT_WORKBENCH_EARLY_ACCESS_HMAC_KEY`（>=32 字节）启用 JSON 导入、Webhook 与 HMAC 反查；
   - `JT_WORKBENCH_EARLY_ACCESS_WEBHOOK_SECRET`（>=32 字节）启用 `POST /webhooks/early-access`（`X-G2C-Timestamp` ±300s + `X-G2C-Signature: sha256=<hex>`）；
-  - `JT_WORKBENCH_EARLY_ACCESS_DISPATCH_SOCKET`（绝对路径 `.../early-access.sock`）对接外部受控 `EARLY-ACCESS-DISPATCH.1` 代理执行白名单写入与欢迎邀请邮件投递；未配置时点击「批准」fail-closed 拒绝并保持待审状态。
+  - `JT_WORKBENCH_EARLY_ACCESS_DISPATCH_SOCKET`（绝对路径 `.../early-access.sock`）对接外部受控 `EARLY-ACCESS-DISPATCH.1` 代理执行白名单写入与欢迎邀请邮件投递；**幂等契约**：该代理必须按 `request_id` 严格幂等（并发或重试相同 `request_id` 不得重复写入白名单或重复发信）；未配置时点击「批准」fail-closed 拒绝并保持待审状态。
 
 故障时持既有部署锁，读回当前站点、应用和备份状态。在原 inode 恢复 `jt-workbench/Caddyfile.before` 后发 SIGUSR1，确认 CJ 就绪并复测失败项。停工作台 app、工作台备份与转发 socket，撤下工作台的每日备份 drop-in，重载 systemd 并读回 CJ 原日备配置和工作台路由已下线。保留工作台数据、审计及备份，以便原地恢复。实存数据库、角色和备份的进一步删除另由 JT 授权。
 

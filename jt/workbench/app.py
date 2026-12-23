@@ -35,6 +35,7 @@ from .rbac import (
     BETA_LOOKUP_ROLES,
     BETA_MANAGE_ROLES,
     BETA_READ_ROLES,
+    DASHBOARD_READ_ROLES,
     OPS_DEMO_ROLES,
     QUEUE_READ_ROLES,
     QUEUE_REVIEW_ROLES,
@@ -105,7 +106,9 @@ class ProxyEntry:
     check_ready: Callable[[], None]
 
 
-async def read_form(request: Request, origin: str, names: tuple[str, ...]) -> dict[str, str]:
+async def read_form(
+    request: Request, origin: str, names: tuple[str, ...], limit: int = FORM_LIMIT,
+) -> dict[str, str]:
     if request.headers.get("origin") != origin:
         raise AccessDenied
     media_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
@@ -113,7 +116,7 @@ async def read_form(request: Request, origin: str, names: tuple[str, ...]) -> di
         raise HTTPException(415, "表单格式有误。")
     body = bytearray()
     async for chunk in request.stream():
-        if len(body) + len(chunk) > FORM_LIMIT:
+        if len(body) + len(chunk) > limit:
             raise HTTPException(413, "表单过大。")
         body.extend(chunk)
     try:
@@ -360,7 +363,7 @@ def create_app(
             except Exception:
                 facts_counts = None
         snapshot = None
-        if ops_metrics is not None and session.role in (Role.ADMIN, Role.OPS, Role.CONTENT, Role.SUPPORT, Role.AUDITOR):
+        if ops_metrics is not None and session.role in DASHBOARD_READ_ROLES:
             try:
                 snapshot = ops_metrics.overview(session.username)
             except OpsMetricsUnavailable:
@@ -688,10 +691,10 @@ def create_app(
 
     @app.get("/admin/beta-users/{account_id}")
     def beta_user_360(account_id: str, request: Request) -> Response:
-        if not SIGNIN_ACCOUNT.fullmatch(account_id):
-            raise HTTPException(400, "账号 ID 无效。")
         with auth.store.locked():
             session = auth.require_session(session_token(request), roles=BETA_READ_ROLES)
+            if not SIGNIN_ACCOUNT.fullmatch(account_id):
+                raise HTTPException(400, "账号 ID 无效。")
             auth.store.append_audit(AuditEvent(auth.clock(), AuditAction.VIEW, session.username))
         live = signin_admin is not None
         matched = None

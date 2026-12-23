@@ -11,8 +11,10 @@ Privacy & security boundaries:
   and `JT_WORKBENCH_EARLY_ACCESS_HMAC_KEY` are explicitly configured; verifies `X-G2C-Timestamp` (±300s) and
   constant-time `X-G2C-Signature: sha256=<hex>` over `<timestamp>.<raw_body>`.
 - Approval dispatches to an external controlled Unix socket (`EARLY-ACCESS-DISPATCH.1`, opt-in via
-  `JT_WORKBENCH_EARLY_ACCESS_DISPATCH_SOCKET`). If unconfigured or unavailable, approval fails closed (503),
-  leaves the application `pending`, records a DENIED audit row, and never fabricates `allowlist_ref` or
+  `JT_WORKBENCH_EARLY_ACCESS_DISPATCH_SOCKET`). That external handler MUST be strictly idempotent by
+  `request_id` (concurrent or retried approvals for the same `request_id` must not duplicate allowlist
+  writes or invite emails). If unconfigured or unavailable, approval fails closed (503), leaves the
+  application `pending`, records a DENIED audit row, and never fabricates `allowlist_ref` or
   `invite_status = 'sent'`.
 """
 from __future__ import annotations
@@ -33,6 +35,7 @@ from threading import RLock
 from typing import TYPE_CHECKING
 from zoneinfo import ZoneInfo
 
+from cj_strict_json import reject_duplicates
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse, RedirectResponse, Response
 from psycopg.types.json import Jsonb
@@ -84,6 +87,8 @@ INVITE_LABELS = {
 
 MAX_WEBHOOK_BYTES = 16 * 1024
 MAX_IMPORT_BYTES = 32 * 1024
+# URL-encoded 32 KB UTF-8 JSON can expand up to ~3x plus CSRF/field overhead.
+MAX_IMPORT_FORM_BYTES = 128 * 1024
 MAX_IMPORT_BATCH = 50
 WEBHOOK_MAX_SKEW_SECONDS = 300
 DISPATCH_TIMEOUT = 10.0
@@ -96,6 +101,7 @@ _HEX32_RE = re.compile(r"^[0-9a-f]{32}$")
 _ALLOWLIST_REF_RE = re.compile(r"^[A-Za-z0-9._:-]{1,128}$")
 _SIG_RE = re.compile(r"^sha256=([0-9a-f]{64})$")
 _TIMEZONE = ZoneInfo("Asia/Shanghai")
+_REJECT_DUPLICATE_KEYS = reject_duplicates(ValueError, "duplicate field")
 
 
 class EarlyAccessError(ValueError):
@@ -294,7 +300,11 @@ def dispatch_socket_path(value: str) -> Path:
 
 
 class EarlyAccessDispatcher:
-    """Controlled Unix socket client triggering allowlist write + welcome invite email outside workbench."""
+    """Controlled Unix socket client triggering allowlist write + welcome invite email outside workbench.
+
+    Contract (`EARLY-ACCESS-DISPATCH.1`): the server MUST be strictly idempotent keyed on `request_id`,
+    so concurrent or retried calls with the same `request_id` never duplicate allowlist entries or emails.
+    """
 
     def __init__(self, path: Path, *, timeout: float = DISPATCH_TIMEOUT) -> None:
         self._path, self._timeout = dispatch_socket_path(str(path)), timeout
@@ -322,13 +332,7 @@ class EarlyAccessDispatcher:
         if not raw.endswith(b"\n") or len(raw) > MAX_DISPATCH_ANSWER:
             raise EarlyAccessUnavailable("dispatch_answer_invalid")
         try:
-            def _unique(pairs):
-                out = dict(pairs)
-                if len(out) != len(pairs):
-                    raise ValueError("duplicate field")
-                return out
-
-            answer = json.loads(raw, object_pairs_hook=_unique)
+            answer = json.loads(raw, object_pairs_hook=_REJECT_DUPLICATE_KEYS)
         except (ValueError, RecursionError):
             raise EarlyAccessUnavailable("dispatch_answer_invalid") from None
         if type(answer) is not dict:
@@ -571,18 +575,23 @@ class EarlyAccessStore:
         dispatcher: EarlyAccessDispatcher | None,
     ) -> EarlyAccessRecord:
         note = _scrub_emails(raw_note)
+        rejection: Exception | None = None
+        record: EarlyAccessRecord | None = None
         with auth.store.locked(), self._lock:
             now = int(auth.clock())
             record = self.get(request_id)
             if record is None:
                 raise HTTPException(404, "找不到该申请。")
             if record.status != "pending":
+                self._record_local_audit(
+                    now, actor, "approve", request_id, record.ref_channel, "denied", "already_decided",
+                )
                 auth.store.append_audit(AuditEvent(
                     now, AuditAction.EARLY_ACCESS_APPROVE, actor, result=AuditResult.DENIED,
                     early_access_ref=request_id, early_access_reason="already_decided",
                 ))
-                raise EarlyAccessConflict("already_reviewed")
-            if dispatcher is None:
+                rejection = EarlyAccessConflict("already_reviewed")
+            elif dispatcher is None:
                 self._record_local_audit(
                     now, actor, "dispatch_failed", request_id, record.ref_channel,
                     "unavailable", "准入与发信通道尚未配置",
@@ -591,8 +600,12 @@ class EarlyAccessStore:
                     now, AuditAction.EARLY_ACCESS_APPROVE, actor, result=AuditResult.DENIED,
                     early_access_ref=request_id, early_access_reason="dispatch_channel_not_configured",
                 ))
-                raise EarlyAccessUnavailable("dispatch_channel_not_configured")
+                rejection = EarlyAccessUnavailable("dispatch_channel_not_configured")
+        if rejection is not None:
+            raise rejection
+        assert record is not None and dispatcher is not None
         # External Unix socket call outside the DB transaction lock.
+        # EARLY-ACCESS-DISPATCH.1 MUST be strictly idempotent by request_id.
         try:
             dispatch = dispatcher.approve(record, actor)
         except EarlyAccessConflict:
@@ -613,61 +626,110 @@ class EarlyAccessStore:
                     early_access_ref=request_id, early_access_reason="dispatch_unavailable",
                 ))
             raise
+        updated: EarlyAccessRecord | None = None
         with auth.store.locked(), self._lock:
             now = int(auth.clock())
             current = self.get(request_id)
             if current is None or current.status != "pending":
-                raise EarlyAccessConflict("already_reviewed")
-            updated = replace(
-                current,
-                status="approved",
-                reviewed_by=actor,
-                reviewed_at=now,
-                review_note=note,
-                allowlist_ref=dispatch.allowlist_ref,
-                invite_status=dispatch.invite_status,
-            )
-            self._update_decision(updated)
-            self._record_local_audit(
-                now, actor, "approve", request_id, current.ref_channel, "success",
-                f"allowlist={dispatch.allowlist_ref}; invite={dispatch.invite_status}",
-            )
-            auth.store.append_audit(AuditEvent(
-                now, AuditAction.EARLY_ACCESS_APPROVE, actor, result=AuditResult.SUCCESS,
-                early_access_ref=request_id,
-                early_access_reason=_scrub_emails(note or f"allowlist={dispatch.allowlist_ref}"),
-            ))
-            return updated
+                reason = "record_missing" if current is None else "already_decided"
+                self._record_local_audit(
+                    now, actor, "approve",
+                    request_id if current is not None else None,
+                    current.ref_channel if current is not None else record.ref_channel,
+                    "denied", reason,
+                )
+                auth.store.append_audit(AuditEvent(
+                    now, AuditAction.EARLY_ACCESS_APPROVE, actor, result=AuditResult.DENIED,
+                    early_access_ref=request_id, early_access_reason=reason,
+                ))
+                rejection = EarlyAccessConflict("already_reviewed")
+            else:
+                candidate = replace(
+                    current,
+                    status="approved",
+                    reviewed_by=actor,
+                    reviewed_at=now,
+                    review_note=note,
+                    allowlist_ref=dispatch.allowlist_ref,
+                    invite_status=dispatch.invite_status,
+                )
+                try:
+                    self._update_decision(candidate)
+                except EarlyAccessConflict as exc:
+                    self._record_local_audit(
+                        now, actor, "approve", request_id, current.ref_channel, "denied", "already_decided",
+                    )
+                    auth.store.append_audit(AuditEvent(
+                        now, AuditAction.EARLY_ACCESS_APPROVE, actor, result=AuditResult.DENIED,
+                        early_access_ref=request_id, early_access_reason="already_decided",
+                    ))
+                    rejection = exc
+                else:
+                    self._record_local_audit(
+                        now, actor, "approve", request_id, current.ref_channel, "success",
+                        f"allowlist={dispatch.allowlist_ref}; invite={dispatch.invite_status}",
+                    )
+                    auth.store.append_audit(AuditEvent(
+                        now, AuditAction.EARLY_ACCESS_APPROVE, actor, result=AuditResult.SUCCESS,
+                        early_access_ref=request_id,
+                        early_access_reason=_scrub_emails(note or f"allowlist={dispatch.allowlist_ref}"),
+                    ))
+                    updated = candidate
+        if rejection is not None:
+            raise rejection
+        assert updated is not None
+        return updated
 
     def reject(self, auth: Auth, actor: str, request_id: str, raw_note: str) -> EarlyAccessRecord:
         note = _scrub_emails(raw_note)
         if not note:
             raise EarlyAccessError("reason_required")
+        rejection: Exception | None = None
+        updated: EarlyAccessRecord | None = None
         with auth.store.locked(), self._lock:
             now = int(auth.clock())
             record = self.get(request_id)
             if record is None:
                 raise HTTPException(404, "找不到该申请。")
             if record.status != "pending":
+                self._record_local_audit(
+                    now, actor, "reject", request_id, record.ref_channel, "denied", "already_decided",
+                )
                 auth.store.append_audit(AuditEvent(
                     now, AuditAction.EARLY_ACCESS_REJECT, actor, result=AuditResult.DENIED,
                     early_access_ref=request_id, early_access_reason="already_decided",
                 ))
-                raise EarlyAccessConflict("already_reviewed")
-            updated = replace(
-                record,
-                status="rejected",
-                reviewed_by=actor,
-                reviewed_at=now,
-                review_note=note,
-            )
-            self._update_decision(updated)
-            self._record_local_audit(now, actor, "reject", request_id, record.ref_channel, "success", note)
-            auth.store.append_audit(AuditEvent(
-                now, AuditAction.EARLY_ACCESS_REJECT, actor, result=AuditResult.SUCCESS,
-                early_access_ref=request_id, early_access_reason=note,
-            ))
-            return updated
+                rejection = EarlyAccessConflict("already_reviewed")
+            else:
+                candidate = replace(
+                    record,
+                    status="rejected",
+                    reviewed_by=actor,
+                    reviewed_at=now,
+                    review_note=note,
+                )
+                try:
+                    self._update_decision(candidate)
+                except EarlyAccessConflict as exc:
+                    self._record_local_audit(
+                        now, actor, "reject", request_id, record.ref_channel, "denied", "already_decided",
+                    )
+                    auth.store.append_audit(AuditEvent(
+                        now, AuditAction.EARLY_ACCESS_REJECT, actor, result=AuditResult.DENIED,
+                        early_access_ref=request_id, early_access_reason="already_decided",
+                    ))
+                    rejection = exc
+                else:
+                    self._record_local_audit(now, actor, "reject", request_id, record.ref_channel, "success", note)
+                    auth.store.append_audit(AuditEvent(
+                        now, AuditAction.EARLY_ACCESS_REJECT, actor, result=AuditResult.SUCCESS,
+                        early_access_ref=request_id, early_access_reason=note,
+                    ))
+                    updated = candidate
+        if rejection is not None:
+            raise rejection
+        assert updated is not None
+        return updated
 
 
 def _fmt_ts(ts: int | None) -> str:
@@ -920,14 +982,17 @@ def register_early_access_routes(
                 return JSONResponse({"ok": False, "error": "payload_too_large"}, status_code=413)
             raw.extend(chunk)
         body_bytes = bytes(raw)
-        ts_header = request.headers.get("x-g2c-timestamp", "")
-        sig_header = request.headers.get("x-g2c-signature", "")
+        ts_headers = request.headers.getlist("x-g2c-timestamp")
+        sig_headers = request.headers.getlist("x-g2c-signature")
+        if len(ts_headers) != 1 or len(sig_headers) != 1:
+            return JSONResponse({"ok": False, "error": "invalid_signature"}, status_code=403)
+        ts_header, sig_header = ts_headers[0], sig_headers[0]
         with auth.store.locked():
             now = auth.clock()
         if not verify_webhook_signature(wh_secret, ts_header, sig_header, body_bytes, now):
             return JSONResponse({"ok": False, "error": "invalid_signature"}, status_code=403)
         try:
-            payload = json.loads(body_bytes.decode("utf-8"))
+            payload = json.loads(body_bytes.decode("utf-8"), object_pairs_hook=_REJECT_DUPLICATE_KEYS)
         except (ValueError, UnicodeError):
             return JSONResponse({"ok": False, "error": "invalid_json"}, status_code=400)
         try:
@@ -942,7 +1007,7 @@ def register_early_access_routes(
 
     @app.post(f"{ROOT}/import")
     async def early_access_import(request: Request) -> Response:
-        fields = await read_form(request, origin, ("csrf", "payload"))
+        fields = await read_form(request, origin, ("csrf", "payload"), limit=MAX_IMPORT_FORM_BYTES)
         with auth.store.locked():
             session = auth.require_session(session_token(request), roles=EARLY_ACCESS_IMPORT_ROLES, csrf=fields["csrf"])
         if key is None:
@@ -951,7 +1016,7 @@ def register_early_access_routes(
         if len(raw_text.encode("utf-8")) > MAX_IMPORT_BYTES:
             return _render(session, error="导入载荷过大。", http_status=413)
         try:
-            items = json.loads(raw_text)
+            items = json.loads(raw_text, object_pairs_hook=_REJECT_DUPLICATE_KEYS)
         except ValueError:
             return _render(session, error="JSON 格式无效。", http_status=400)
         if type(items) is not list or not (1 <= len(items) <= MAX_IMPORT_BATCH):
@@ -1024,12 +1089,12 @@ def register_early_access_routes(
 
     @app.post(f"{ROOT}/{{request_id}}/approve")
     async def early_access_approve(request_id: str, request: Request) -> Response:
-        if not _HEX32_RE.fullmatch(request_id):
-            raise HTTPException(400, "申请编号无效。")
         fields = await read_form(request, origin, ("csrf", "note"))
         with auth.store.locked():
             session = auth.require_session(session_token(request), roles=EARLY_ACCESS_MANAGE_ROLES, csrf=fields["csrf"])
             actor = session.username
+        if not _HEX32_RE.fullmatch(request_id):
+            raise HTTPException(400, "申请编号无效。")
         try:
             store.approve(auth, actor, request_id, fields["note"], dispatcher)
         except EarlyAccessConflict:
@@ -1045,12 +1110,12 @@ def register_early_access_routes(
 
     @app.post(f"{ROOT}/{{request_id}}/reject")
     async def early_access_reject(request_id: str, request: Request) -> Response:
-        if not _HEX32_RE.fullmatch(request_id):
-            raise HTTPException(400, "申请编号无效。")
         fields = await read_form(request, origin, ("csrf", "note"))
         with auth.store.locked():
             session = auth.require_session(session_token(request), roles=EARLY_ACCESS_MANAGE_ROLES, csrf=fields["csrf"])
             actor = session.username
+        if not _HEX32_RE.fullmatch(request_id):
+            raise HTTPException(400, "申请编号无效。")
         try:
             store.reject(auth, actor, request_id, fields["note"])
         except EarlyAccessError as exc:

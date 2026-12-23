@@ -113,7 +113,9 @@ def _fake_db_handler(sql, params=None):
     if "from public.cj_message_receipt" in low and "count(distinct scope)" in low:
         return [(4, 12, 37, 140, 19)]
     if "from public.cj_message_receipt" in low and "where scope =" in low:
-        return [(6, 22, 85, NOW.date())]
+        assert "demo_chip_free is not true" in low
+        # 6 turns today, of which 2 are free chip turns -> quota_used_today = 4.
+        return [(6, 22, 85, 4, NOW.date())]
     if "from public.cj_lio_turn_trace" in low and "group by name" in low:
         # Strict privacy check: never query content columns.
         assert "input," not in low and "output," not in low and "meta" not in low
@@ -244,7 +246,8 @@ def test_ops_metrics_socket_protocol_privacy_pricing_and_health(tmp_path):
         assert snap.backup_status == "ok" and snap.backup_last_day == "2026-12-23"
 
         summary = client.user_summary("u-admin", "a1b2c3d4e5f6")
-        assert summary is not None and summary.quota_used_today == 6 and summary.quota_limit_daily == 400
+        assert summary is not None and summary.dialogue_turns_24h == 6
+        assert summary.quota_used_today == 4 and summary.quota_limit_daily == 400
         assert summary.tokens_24h == 12_345 and summary.tokens_7d == 54_321
         assert summary.trace_consent_enabled is True
         assert client.user_summary("u-admin", "000000000000") is None
@@ -376,6 +379,36 @@ def test_early_access_webhook_privacy_approve_fail_closed_and_reject():
         bad_channel = json.dumps({**payload, "refChannel": "tiktok_ads"}).encode("utf-8")
         assert anon.post(early_access.WEBHOOK_PATH, content=bad_channel, headers=_sign_webhook(WEBHOOK_SECRET, ts, bad_channel)).status_code == 422
 
+        # Duplicate JSON keys rejected in webhook.
+        dup_body = (
+            b'{"name":"Alice","name":"Mallory","email":"dup@example.com",'
+            b'"source":"Search","refChannel":"google","consentAbroad":true}'
+        )
+        assert anon.post(
+            early_access.WEBHOOK_PATH, content=dup_body,
+            headers=_sign_webhook(WEBHOOK_SECRET, ts, dup_body),
+        ).status_code == 400
+        # Duplicate signature / timestamp headers rejected with 403.
+        sig_val = _sign_webhook(WEBHOOK_SECRET, ts, raw)["X-G2C-Signature"]
+        assert anon.post(
+            early_access.WEBHOOK_PATH, content=raw,
+            headers=[
+                ("Content-Type", "application/json"),
+                ("X-G2C-Timestamp", str(ts)),
+                ("X-G2C-Signature", sig_val),
+                ("X-G2C-Signature", sig_val),
+            ],
+        ).status_code == 403
+        assert anon.post(
+            early_access.WEBHOOK_PATH, content=raw,
+            headers=[
+                ("Content-Type", "application/json"),
+                ("X-G2C-Timestamp", str(ts)),
+                ("X-G2C-Timestamp", str(ts)),
+                ("X-G2C-Signature", sig_val),
+            ],
+        ).status_code == 403
+
         # Valid signed webhook enqueues masked lead; duplicate returns duplicate=true.
         r1 = anon.post(early_access.WEBHOOK_PATH, content=raw, headers=_sign_webhook(WEBHOOK_SECRET, ts, raw))
         assert r1.status_code == 200 and r1.json()["duplicate"] is False
@@ -408,6 +441,22 @@ def test_early_access_webhook_privacy_approve_fail_closed_and_reject():
             data={"csrf": clients[Role.SUPPORT][1], "note": ""},
             headers={"Origin": ORIGIN},
         ).status_code == 403
+
+        # Unauthenticated requests with malformed path IDs must return 401/303 (not 400).
+        anon_ea = TestClient(app, base_url=ORIGIN, follow_redirects=False)
+        try:
+            assert anon_ea.post(
+                f"{early_access.ROOT}/bad!/approve",
+                data={"csrf": "x", "note": ""},
+                headers={"Origin": ORIGIN},
+            ).status_code in (303, 401)
+            assert anon_ea.post(
+                f"{early_access.ROOT}/bad!/reject",
+                data={"csrf": "x", "note": "reason"},
+                headers={"Origin": ORIGIN},
+            ).status_code in (303, 401)
+        finally:
+            anon_ea.close()
 
         # Approve fails closed without dispatch socket; stays pending.
         denied_approve = admin.post(
@@ -505,6 +554,75 @@ def test_early_access_approve_happy_path_via_dispatch_socket():
                 c.close()
 
 
+def test_early_access_import_large_payload_and_duplicate_keys():
+    store = MemoryStore()
+    auth = Auth(store, clock=NOW.timestamp, monotonic=NOW.timestamp)
+    ea_store = early_access.EarlyAccessStore()
+    app = create_app(auth, early_access_store=ea_store, early_access_hmac_key=HMAC_KEY)
+    clients = _make_clients(app, store)
+    try:
+        ops, ops_csrf = clients[Role.OPS]
+        # >8KB (around 16KB) valid JSON batch succeeds without hitting default FORM_LIMIT=8192.
+        items = [
+            {
+                "name": f"Traveller {i}",
+                "email": f"t{i}@example.org",
+                "source": "Search",
+                "refChannel": "google",
+                "country": "A" * 70,
+                "when": "Within 3 months",
+                "dest": ["Beijing", "Shanghai", "Chengdu", "Guangzhou & Shenzhen"],
+                "needs": ["Payments", "Transport", "Trip planning", "Booking", "Food", "Language", "Visa & entry"],
+                "consentAbroad": True,
+            }
+            for i in range(45)
+        ]
+        large_json = json.dumps(items, separators=(",", ":"))
+        assert 12_000 <= len(large_json.encode("utf-8")) <= early_access.MAX_IMPORT_BYTES
+        res = ops.post(
+            f"{early_access.ROOT}/import",
+            data={"csrf": ops_csrf, "payload": large_json},
+            headers={"Origin": ORIGIN},
+        )
+        assert res.status_code == 200 and "已导入 45 条新申请" in res.text
+
+        # Oversized (>32KB) JSON payload still returns 413.
+        too_big = "[" + (" " * (early_access.MAX_IMPORT_BYTES + 100)) + "]"
+        res_big = ops.post(
+            f"{early_access.ROOT}/import",
+            data={"csrf": ops_csrf, "payload": too_big},
+            headers={"Origin": ORIGIN},
+        )
+        assert res_big.status_code == 413
+
+        # Duplicate keys in imported JSON are rejected with 400.
+        dup_json = (
+            '[{"name":"Eve","name":"Mallory","email":"eve@example.org",'
+            '"source":"Search","refChannel":"google","consentAbroad":true}]'
+        )
+        res_dup = ops.post(
+            f"{early_access.ROOT}/import",
+            data={"csrf": ops_csrf, "payload": dup_json},
+            headers={"Origin": ORIGIN},
+        )
+        assert res_dup.status_code == 400 and "JSON 格式无效" in res_dup.text
+    finally:
+        for c, _ in clients.values():
+            c.close()
+
+
+def test_ops_metrics_skips_symlink_access_log(tmp_path):
+    log_dir = tmp_path / "access"
+    log_dir.mkdir()
+    secret_file = tmp_path / "secret.jsonl"
+    secret_line = {"phase": "finished", "ts": NOW.isoformat().replace("+00:00", "Z"), "status": 500, "duration_ms": 999.0}
+    secret_file.write_text(json.dumps(secret_line) + "\n")
+    link_file = log_dir / f"access-{NOW.date().isoformat()}.jsonl"
+    link_file.symlink_to(secret_file)
+    health = ops_metrics_socket._read_api_health(log_dir, NOW)
+    assert health is not None and health["total_requests"] == 0 and health["error_requests"] == 0
+
+
 def test_user_360_view_rbac_usage_and_actions():
     store = MemoryStore()
     auth = Auth(store, clock=NOW.timestamp, monotonic=NOW.timestamp)
@@ -537,9 +655,16 @@ def test_user_360_view_rbac_usage_and_actions():
             # Admin sees full 360° view with action form.
             u_admin = clients[Role.ADMIN][0].get("/admin/beta-users/a1b2c3d4e5f6")
             assert u_admin.status_code == 200
-            assert "Apple" in u_admin.text and "6 / 400" in u_admin.text and "12,345" in u_admin.text
+            assert "Apple" in u_admin.text and "4 / 400" in u_admin.text and "12,345" in u_admin.text
             assert "已授权（0070）" in u_admin.text
             assert 'action="/admin/beta-users/account"' in u_admin.text
+
+            # Unauthenticated request with malformed account ID returns 303/401, not 400.
+            anon_360 = TestClient(app, base_url=ORIGIN, follow_redirects=False)
+            try:
+                assert anon_360.get("/admin/beta-users/bad!").status_code in (303, 401)
+            finally:
+                anon_360.close()
 
             # Support/Auditor read-only: no mutation form.
             for ro_role in (Role.SUPPORT, Role.AUDITOR):

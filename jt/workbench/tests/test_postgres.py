@@ -822,3 +822,112 @@ def test_ow2_migration_008_roundtrip_grants_and_early_access_privacy(database):
     # Rollback refuses while Early Access rows exist.
     with pytest.raises(psycopg.errors.RaiseException, match="Early Access"):
         migrate(owner, down=True, steps=1)
+
+
+def test_ow2_early_access_denial_audits_persist_in_postgres(database):
+    from jt.workbench import early_access
+
+    store, runtime = prepare(database)
+    auth = account_auth(store, 1_798_000_000)
+    ea_store = early_access.EarlyAccessStore(pg=store)
+    key = b"r" * 32
+
+    lead1 = early_access.validate_lead({
+        "name": "Dana",
+        "email": "dana@example.org",
+        "source": "Search",
+        "refChannel": "google",
+        "consentAbroad": True,
+    }, key)
+    rec1, created1 = ea_store.enqueue(auth, lead1, actor=None)
+    assert created1 is True
+
+    # 1. dispatcher=None approve raises and commits DENIED + dispatch_failed audits.
+    with pytest.raises(early_access.EarlyAccessUnavailable, match="dispatch_channel_not_configured"):
+        ea_store.approve(auth, ADMIN, rec1.request_id, "no socket", dispatcher=None)
+
+    reopened = PostgresStore(runtime)
+    reopened_ea = early_access.EarlyAccessStore(pg=reopened)
+    with reopened.locked():
+        assert reopened_ea.get(rec1.request_id).status == "pending"
+        wb_audits = reopened.audit_events()
+        ea_audits = reopened_ea.recent_audit(limit=50)
+    assert any(
+        ev.action is AuditAction.EARLY_ACCESS_APPROVE and ev.result is AuditResult.DENIED
+        and ev.early_access_ref == rec1.request_id
+        and ev.early_access_reason == "dispatch_channel_not_configured"
+        for ev in wb_audits
+    )
+    assert any(
+        ev.action == "dispatch_failed" and ev.outcome == "unavailable" and ev.request_id == rec1.request_id
+        for ev in ea_audits
+    )
+
+    # 2. First reject succeeds; duplicate reject and approve-after-reject raise AND commit denial audits.
+    ea_store.reject(auth, ADMIN, rec1.request_id, "not eligible")
+    with pytest.raises(early_access.EarlyAccessConflict, match="already_reviewed"):
+        ea_store.reject(auth, ADMIN, rec1.request_id, "duplicate reject")
+    with pytest.raises(early_access.EarlyAccessConflict, match="already_reviewed"):
+        ea_store.approve(auth, ADMIN, rec1.request_id, "approve after reject", dispatcher=None)
+
+    with reopened.locked():
+        wb_audits = reopened.audit_events()
+        ea_audits = reopened_ea.recent_audit(limit=50)
+    assert any(
+        ev.action is AuditAction.EARLY_ACCESS_REJECT and ev.result is AuditResult.DENIED
+        and ev.early_access_ref == rec1.request_id
+        and ev.early_access_reason == "already_decided"
+        for ev in wb_audits
+    )
+    assert any(
+        ev.action == "reject" and ev.outcome == "denied"
+        and ev.request_id == rec1.request_id and ev.note == "already_decided"
+        for ev in ea_audits
+    )
+    assert any(
+        ev.action is AuditAction.EARLY_ACCESS_APPROVE and ev.result is AuditResult.DENIED
+        and ev.early_access_ref == rec1.request_id
+        and ev.early_access_reason == "already_decided"
+        for ev in wb_audits
+    )
+    assert any(
+        ev.action == "approve" and ev.outcome == "denied"
+        and ev.request_id == rec1.request_id and ev.note == "already_decided"
+        for ev in ea_audits
+    )
+
+    # 3. Phase-3 conflict during approve persists DENIED audit in both tables without overwriting decision.
+    lead2 = early_access.validate_lead({
+        "name": "Eli",
+        "email": "eli@example.org",
+        "source": "Reddit",
+        "refChannel": "reddit",
+        "consentAbroad": True,
+    }, key)
+    rec2, created2 = ea_store.enqueue(auth, lead2, actor=None)
+    assert created2 is True
+
+    class _RacingDispatcher:
+        def approve(self, record, _staff):
+            ea_store.reject(auth, ADMIN, record.request_id, "decided concurrently")
+            return early_access.DispatchResult(allowlist_ref="wl-race-001", invite_status="sent")
+
+    with pytest.raises(early_access.EarlyAccessConflict, match="already_reviewed"):
+        ea_store.approve(auth, ADMIN, rec2.request_id, "race", dispatcher=_RacingDispatcher())
+
+    with reopened.locked():
+        fetched2 = reopened_ea.get(rec2.request_id)
+        wb_audits = reopened.audit_events()
+        ea_audits = reopened_ea.recent_audit(limit=50)
+    assert fetched2 is not None and fetched2.status == "rejected"
+    assert any(
+        ev.action is AuditAction.EARLY_ACCESS_APPROVE and ev.result is AuditResult.DENIED
+        and ev.early_access_ref == rec2.request_id
+        and ev.early_access_reason == "already_decided"
+        for ev in wb_audits
+    )
+    assert any(
+        ev.action == "approve" and ev.outcome == "denied"
+        and ev.request_id == rec2.request_id and ev.note == "already_decided"
+        for ev in ea_audits
+    )

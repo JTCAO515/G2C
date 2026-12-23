@@ -124,50 +124,58 @@ def _read_api_health(directory: Path | None, now: datetime) -> dict | None:
     if directory is None:
         return None
     try:
-        info = directory.lstat()
-        if not stat.S_ISDIR(info.st_mode):
-            return None
+        dir_fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    except OSError:
+        return None
+    try:
         since = now - timedelta(hours=24)
         first_day = since.astimezone(timezone.utc).date().isoformat()
         total = 0
         errors = 0
         durations: list[float] = []
-        for path in sorted(directory.glob('access-*.jsonl')):
-            match = ACCESS_FILE_RE.fullmatch(path.name)
+        for name in sorted(os.listdir(dir_fd)):
+            match = ACCESS_FILE_RE.fullmatch(name)
             if match is None or match[1] < first_day:
                 continue
-            meta = path.lstat()
-            if not stat.S_ISREG(meta.st_mode) or meta.st_size > MAX_ACCESS_BYTES_PER_FILE:
+            try:
+                fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=dir_fd)
+            except OSError:
                 continue
-            with path.open('r', encoding='utf-8') as handle:
-                for line in handle:
-                    line = line.strip()
-                    if not line:
+            try:
+                with os.fdopen(fd, 'r', encoding='utf-8') as handle:
+                    meta = os.fstat(handle.fileno())
+                    if not stat.S_ISREG(meta.st_mode) or meta.st_size > MAX_ACCESS_BYTES_PER_FILE:
                         continue
-                    try:
-                        rec = json.loads(line)
-                    except ValueError:
-                        continue
-                    if type(rec) is not dict:
-                        continue
-                    if rec.get('phase', 'finished') != 'finished':
-                        continue
-                    ts_raw = rec.get('ts')
-                    if type(ts_raw) is not str:
-                        continue
-                    try:
-                        stamp = datetime.fromisoformat(ts_raw.replace('Z', '+00:00'))
-                    except ValueError:
-                        continue
-                    if stamp.tzinfo is None or not (since <= stamp <= now + timedelta(minutes=5)):
-                        continue
-                    total += 1
-                    status = rec.get('status')
-                    if status is None or (type(status) is int and status >= 500):
-                        errors += 1
-                    dur = rec.get('duration_ms')
-                    if type(dur) in (int, float) and math.isfinite(dur) and 0 <= dur <= 3_600_000:
-                        durations.append(float(dur))
+                    for line in handle:
+                        line = line.strip()
+                        if not line:
+                            continue
+                        try:
+                            rec = json.loads(line)
+                        except ValueError:
+                            continue
+                        if type(rec) is not dict:
+                            continue
+                        if rec.get('phase', 'finished') != 'finished':
+                            continue
+                        ts_raw = rec.get('ts')
+                        if type(ts_raw) is not str:
+                            continue
+                        try:
+                            stamp = datetime.fromisoformat(ts_raw.replace('Z', '+00:00'))
+                        except ValueError:
+                            continue
+                        if stamp.tzinfo is None or not (since <= stamp <= now + timedelta(minutes=5)):
+                            continue
+                        total += 1
+                        status = rec.get('status')
+                        if status is None or (type(status) is int and status >= 500):
+                            errors += 1
+                        dur = rec.get('duration_ms')
+                        if type(dur) in (int, float) and math.isfinite(dur) and 0 <= dur <= 3_600_000:
+                            durations.append(float(dur))
+            except (OSError, UnicodeError):
+                continue
         if total == 0:
             return {'window_hours': 24, 'total_requests': 0, 'error_requests': 0,
                     'error_rate_pct': None, 'p95_duration_ms': None}
@@ -185,6 +193,8 @@ def _read_api_health(directory: Path | None, now: datetime) -> dict | None:
         }
     except OSError:
         return None
+    finally:
+        os.close(dir_fd)
 
 
 def _read_backup_health(path: Path | None, now: datetime) -> dict:
@@ -419,18 +429,19 @@ class OpsMetricsReader:
                 today_bj = cur.execute(
                     "SELECT (%s::timestamptz AT TIME ZONE 'Asia/Shanghai')::date", (now,),
                 ).fetchone()[0]
-                t24, t7, ttot, last_day = cur.execute("""
+                t24, t7, ttot, quota_today, last_day = cur.execute("""
                     SELECT count(*) FILTER (WHERE demo_question_day = %s),
                            count(*) FILTER (WHERE demo_question_day BETWEEN %s AND %s),
                            count(*),
+                           count(*) FILTER (WHERE demo_question_day = %s AND demo_chip_free IS NOT TRUE),
                            max(demo_question_day)
                     FROM public.cj_message_receipt
                     WHERE scope = %s
-                """, (today_bj, today_bj - timedelta(days=6), today_bj, scope)).fetchone()
+                """, (today_bj, today_bj - timedelta(days=6), today_bj, today_bj, scope)).fetchone()
                 turns_24h = int(t24)
                 turns_7d = int(t7)
                 turns_total = int(ttot)
-                quota_used_today = int(t24)
+                quota_used_today = int(quota_today)
                 last_active_day = last_day.isoformat() if last_day is not None else None
 
             tokens_24h = tokens_7d = None
