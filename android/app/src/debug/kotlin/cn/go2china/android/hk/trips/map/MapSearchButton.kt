@@ -35,13 +35,21 @@ internal fun rememberPublicCatalog(): State<PublicMapSearch.Catalog?> {
 private enum class SearchDialog { Preview, Unavailable }
 
 @Composable
-internal fun MapSearchButton(search: PublicMapSearch, zh: Boolean) {
+internal fun MapSearchButton(search: PublicMapSearch, zh: Boolean, compact: Boolean = false) {
     val context = LocalContext.current
     val probe = LocalAppNavigation.current.isProbe
     var dialog by remember(search, probe) { mutableStateOf<SearchDialog?>(null) }
     fun t(chinese: String, english: String) = if (zh) chinese else english
-    Button({ dialog = SearchDialog.Preview }, contentPadding = PaddingValues(horizontal = 14.dp)) {
-        Text(t("在地图中查找", "Search maps"))
+    Button(
+        { dialog = SearchDialog.Preview },
+        modifier = if (compact) Modifier.height(34.dp) else Modifier,
+        contentPadding = PaddingValues(horizontal = if (compact) 10.dp else 14.dp, vertical = 0.dp),
+    ) {
+        Text(
+            t("在地图中查找", "Search maps"),
+            style = if (compact) MaterialTheme.typography.labelMedium else LocalTextStyle.current,
+            maxLines = 1,
+        )
     }
     when (dialog) {
         null -> Unit

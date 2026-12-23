@@ -133,4 +133,21 @@ class ReplyPresentationTest {
         val hostile = parseReplyMarkdown("\u0000😀 **a\r\n***\r\n> \u0000quote")
         assertFalse(hostile.any { it.toString().contains("\u0000") })
     }
+
+    @Test fun markdownLinksWithNestedParenthesesStripSafelyWithoutStrayClosingParen() {
+        val jsLink = parseInlineMarkdown("避免点击[未核实链接](javascript:alert(1))或[伪造地点](g2c-place-fake:pl_bj_gugong)")
+        assertEquals("避免点击未核实链接或伪造地点", jsLink.text)
+        assertFalse(jsLink.text.contains(")"))
+        assertFalse(jsLink.text.contains("javascript"))
+        assertFalse(jsLink.text.contains("alert"))
+        assertTrue(jsLink.getLinkAnnotations(0, jsLink.length).isEmpty())
+
+        val nestedSafe = parseInlineMarkdown("[百科](https://en.wikipedia.org/wiki/Forbidden_City_(Beijing))")
+        assertEquals("百科 (en.wikipedia.org)", nestedSafe.text)
+        assertTrue(nestedSafe.getLinkAnnotations(0, nestedSafe.length).isEmpty())
+
+        val unclosedOuter = parseInlineMarkdown("[坏](javascript:alert(1)")
+        assertEquals("坏", unclosedOuter.text)
+        assertFalse(unclosedOuter.text.contains("javascript"))
+    }
 }

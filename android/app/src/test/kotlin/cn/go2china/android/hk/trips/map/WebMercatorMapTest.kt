@@ -190,4 +190,64 @@ class WebMercatorMapTest {
         val zeroProj = requireNotNull(WebMercator.buildProjection(single, 0f, 0f))
         assertTrue(abs(zeroProj.pins.single().x).isFinite())
     }
+
+    @Test fun graticuleAndCaptionAvoidanceHelpersPreventCornerCompassAndScaleOverlaps() {
+        // Meridians skip the top-left label corner and right edge.
+        assertFalse(shouldShowMeridianLabel(offsetPx = 20f, canvasWidthPx = 320f, leftCornerAvoidPx = 68f, rightMarginPx = 32f))
+        assertFalse(shouldShowMeridianLabel(offsetPx = 300f, canvasWidthPx = 320f, leftCornerAvoidPx = 68f, rightMarginPx = 32f))
+        assertTrue(shouldShowMeridianLabel(offsetPx = 160f, canvasWidthPx = 320f, leftCornerAvoidPx = 68f, rightMarginPx = 32f))
+
+        // Parallels skip the top compass capsule and bottom scale bar.
+        assertFalse(shouldShowParallelLabel(offsetPx = 36f, canvasHeightPx = 360f, topCompassAvoidPx = 60f, bottomScaleAvoidPx = 56f))
+        assertFalse(shouldShowParallelLabel(offsetPx = 330f, canvasHeightPx = 360f, topCompassAvoidPx = 60f, bottomScaleAvoidPx = 56f))
+        assertTrue(shouldShowParallelLabel(offsetPx = 180f, canvasHeightPx = 360f, topCompassAvoidPx = 60f, bottomScaleAvoidPx = 56f))
+
+        // Caption flips above when below collides with the scale bar, and non-required captions hide if both collide.
+        val scaleBarRect = PlotLabelRect(0f, 308f, 120f, 360f)
+        val (flipped, flippedRect) = chooseCaptionPlacement(
+            centerX = 80f,
+            centerY = 290f,
+            captionWidthPx = 100f,
+            captionHeightPx = 20f,
+            pinOffsetPx = 29f,
+            canvasWidthPx = 320f,
+            canvasHeightPx = 360f,
+            occupied = listOf(scaleBarRect),
+            required = false,
+        )
+        assertEquals(CaptionPlacement.Above, flipped)
+        assertNotNull(flippedRect)
+        assertFalse(flippedRect!!.overlaps(scaleBarRect))
+
+        val bothBlocked = listOf(
+            PlotLabelRect(20f, 240f, 160f, 280f),
+            PlotLabelRect(20f, 300f, 160f, 340f),
+        )
+        val (hidden, hiddenRect) = chooseCaptionPlacement(
+            centerX = 90f,
+            centerY = 290f,
+            captionWidthPx = 100f,
+            captionHeightPx = 20f,
+            pinOffsetPx = 29f,
+            canvasWidthPx = 320f,
+            canvasHeightPx = 360f,
+            occupied = bothBlocked,
+            required = false,
+        )
+        assertEquals(CaptionPlacement.Hidden, hidden)
+        assertNull(hiddenRect)
+
+        val (forced, _) = chooseCaptionPlacement(
+            centerX = 90f,
+            centerY = 290f,
+            captionWidthPx = 100f,
+            captionHeightPx = 20f,
+            pinOffsetPx = 29f,
+            canvasWidthPx = 320f,
+            canvasHeightPx = 360f,
+            occupied = bothBlocked,
+            required = true,
+        )
+        assertEquals(CaptionPlacement.Below, forced)
+    }
 }

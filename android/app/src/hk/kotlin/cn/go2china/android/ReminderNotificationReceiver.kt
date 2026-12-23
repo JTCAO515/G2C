@@ -53,7 +53,7 @@ class ReminderNotificationReceiver : BroadcastReceiver() {
                 currentScope = null,
                 mutedKinds = emptySet(),
                 dismissedIds = emptyMap(),
-                activityClassName = "cn.go2china.android.HongKongActivity",
+                activityClassName = HK_REMINDER_ACTIVITY_CLASS,
             )
             return
         }
@@ -76,7 +76,7 @@ class ReminderNotificationReceiver : BroadcastReceiver() {
             currentScope = client.scope,
             mutedKinds = choices.muted,
             dismissedIds = choices.dismissed,
-            activityClassName = "cn.go2china.android.HongKongActivity",
+            activityClassName = HK_REMINDER_ACTIVITY_CLASS,
         )
     }
 }

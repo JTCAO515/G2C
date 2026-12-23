@@ -19,6 +19,7 @@ import androidx.lifecycle.ViewModelProvider
 import cn.go2china.android.hk.auth.HkFirstUse
 import cn.go2china.android.hk.auth.HkProbeWelcome
 import cn.go2china.android.hk.auth.HkRecoveryPractice
+import cn.go2china.android.hk.lio.CardActionState
 import cn.go2china.android.hk.lio.ReplyMarkdown
 import cn.go2china.android.hk.lio.decodeEvidence
 import cn.go2china.android.hk.lio.evaluateCardAction
@@ -252,6 +253,32 @@ private fun ReceiptHeader(service: ReceiptScenario, zh: Boolean) {
     )
 }
 
+internal enum class NegativeSampleOutcome { Rejected, Degraded, UnexpectedlyAccepted }
+
+/**
+ * Classifies an offline negative fixture by inspecting both decode exceptions and
+ * dropped/degraded cards (`AnswerEvidence.optionalCard` intentionally swallows invalid cards).
+ */
+internal fun evaluateNegativeSample(
+    json: JsonObject,
+    knownPlaceIds: Set<String> = emptySet(),
+): NegativeSampleOutcome {
+    val evidence = runCatching { decodeEvidence(json, "") }.getOrNull()
+        ?: return NegativeSampleOutcome.Rejected
+    if (evidence.cards.isEmpty()) return NegativeSampleOutcome.Rejected
+    return if (evidence.cards.all { evaluateCardAction(it, knownPlaceIds = knownPlaceIds) is CardActionState.Degraded }) {
+        NegativeSampleOutcome.Degraded
+    } else {
+        NegativeSampleOutcome.UnexpectedlyAccepted
+    }
+}
+
+internal fun NegativeSampleOutcome.displayLabel(zh: Boolean): String = when (this) {
+    NegativeSampleOutcome.Rejected -> if (zh) "已拦截" else "rejected"
+    NegativeSampleOutcome.Degraded -> if (zh) "已降级（原件缺失）" else "degraded (missing original)"
+    NegativeSampleOutcome.UnexpectedlyAccepted -> if (zh) "未拦截" else "accepted"
+}
+
 @Composable
 private fun RichSamplesHeader(zh: Boolean) {
     var opened by remember { mutableStateOf(false) }
@@ -272,8 +299,7 @@ private fun RichSamplesHeader(zh: Boolean) {
     }
     val negatives = remember {
         RichMarkdownAndCatalogSamples.negativeSamples().mapValues { (_, json) ->
-            runCatching { decodeEvidence(json, "") }.exceptionOrNull()?.let { "rejected: ${it::class.simpleName}" }
-                ?: "accepted"
+            evaluateNegativeSample(json)
         }
     }
     Dialog(
@@ -318,8 +344,16 @@ private fun RichSamplesHeader(zh: Boolean) {
                         Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(zh.copy("负例严格拦截结果", "Negative sample rejection checks"),
                                 style = MaterialTheme.typography.labelLarge)
-                            for ((name, status) in negatives) {
-                                Text("$name → $status", style = MaterialTheme.typography.bodySmall)
+                            for ((name, outcome) in negatives) {
+                                Text(
+                                    "$name → ${outcome.displayLabel(zh)}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = if (outcome == NegativeSampleOutcome.UnexpectedlyAccepted) {
+                                        MaterialTheme.colorScheme.error
+                                    } else {
+                                        LocalContentColor.current
+                                    },
+                                )
                             }
                         }
                     }

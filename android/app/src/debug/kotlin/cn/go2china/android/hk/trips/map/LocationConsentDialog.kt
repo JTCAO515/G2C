@@ -1,18 +1,23 @@
 package cn.go2china.android.hk.trips.map
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import java.util.Locale
 
@@ -108,6 +113,7 @@ internal fun LocationStatusBanner(
     probeScenario: ProbeLocationScenario,
     onSelectProbeScenario: (ProbeLocationScenario) -> Unit,
     modifier: Modifier = Modifier,
+    compact: Boolean = false,
 ) {
     if (state == TripLocationState.NotAsked && withdrawalIssue == null && !isProbe) return
     fun t(c: String, e: String) = if (zh) c else e
@@ -118,19 +124,33 @@ internal fun LocationStatusBanner(
         else -> MaterialTheme.colorScheme.surfaceContainerHigh
     }
     var scenarioMenu by remember { mutableStateOf(false) }
+    var detailsExpanded by remember(compact) { mutableStateOf(!compact) }
+    val (title, detail) = statusCopy(state, withdrawalIssue, zh)
 
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(if (compact) 12.dp else 14.dp),
         color = containerColor,
     ) {
         Column(
-            Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            Modifier.padding(
+                horizontal = if (compact) 10.dp else 12.dp,
+                vertical = if (compact) 2.dp else 8.dp,
+            ),
+            verticalArrangement = Arrangement.spacedBy(if (compact) 2.dp else 6.dp),
         ) {
             Row(
+                Modifier
+                    .fillMaxWidth()
+                    .then(
+                        if (compact) {
+                            Modifier.heightIn(min = 34.dp).clickable(role = Role.Button) {
+                                detailsExpanded = !detailsExpanded
+                            }
+                        } else Modifier,
+                    ),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 8.dp),
             ) {
                 Icon(
                     when {
@@ -139,64 +159,30 @@ internal fun LocationStatusBanner(
                         else -> Icons.Default.Info
                     },
                     contentDescription = null,
-                    modifier = Modifier.size(18.dp),
+                    modifier = Modifier.size(if (compact) 16.dp else 18.dp),
                     tint = if (isWarning || withdrawalIssue != null) MaterialTheme.colorScheme.error
                     else MaterialTheme.colorScheme.primary,
                 )
                 Column(Modifier.weight(1f)) {
-                    val (title, detail) = statusCopy(state, withdrawalIssue, zh)
-                    Text(title, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
-                    if (detail.isNotEmpty()) {
+                    Text(
+                        title,
+                        style = if (compact) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = if (compact && !detailsExpanded) 1 else 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    if (!compact && detail.isNotEmpty()) {
                         Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
-            }
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                when (state) {
-                    TripLocationState.PermissionPermanentlyDenied -> {
-                        if (!isProbe) {
-                            TextButton(onOpenSettings, contentPadding = PaddingValues(horizontal = 8.dp)) {
-                                Text(t("打开系统设置", "Open Settings"))
-                            }
-                        }
-                        TextButton(onRetry, contentPadding = PaddingValues(horizontal = 8.dp)) {
-                            Text(t("重新检查", "Recheck"))
-                        }
-                    }
-                    TripLocationState.ConsentDeclined,
-                    TripLocationState.PermissionDenied,
-                    TripLocationState.LocationServicesDisabled,
-                    is TripLocationState.Unavailable,
-                    -> {
-                        TextButton(onRetry, contentPadding = PaddingValues(horizontal = 8.dp)) {
-                            Text(t("重试定位", "Retry"))
-                        }
-                    }
-                    is TripLocationState.Resolved -> {
-                        TextButton(onWithdraw, contentPadding = PaddingValues(horizontal = 8.dp)) {
-                            Text(t("关闭定位", "Turn off"))
-                        }
-                    }
-                    TripLocationState.Locating, TripLocationState.NotAsked -> Unit
-                }
-                if (withdrawalIssue != null) {
-                    TextButton(onWithdraw, contentPadding = PaddingValues(horizontal = 8.dp)) {
-                        Text(t("重试撤回", "Retry withdrawal"))
-                    }
-                } else if (consentAllowed && state !is TripLocationState.Resolved && state != TripLocationState.NotAsked) {
-                    TextButton(onWithdraw, contentPadding = PaddingValues(horizontal = 8.dp)) {
-                        Text(t("撤回同意", "Withdraw consent"))
-                    }
-                }
-                if (isProbe) {
-                    Spacer(Modifier.weight(1f))
+                if (compact && isProbe && !detailsExpanded) {
                     Box {
-                        TextButton({ scenarioMenu = true }, contentPadding = PaddingValues(horizontal = 8.dp)) {
-                            Text(t("切换演练场景", "Drill state"))
+                        TextButton(
+                            { scenarioMenu = true },
+                            modifier = Modifier.height(32.dp),
+                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp),
+                        ) {
+                            Text(t("演练", "Drill"), style = MaterialTheme.typography.labelSmall, maxLines = 1)
                         }
                         DropdownMenu(scenarioMenu, { scenarioMenu = false }) {
                             ProbeLocationScenario.entries.forEach { scenario ->
@@ -210,6 +196,84 @@ internal fun LocationStatusBanner(
                                         if (scenario == probeScenario) Text("✓")
                                     },
                                 )
+                            }
+                        }
+                    }
+                }
+                if (compact) {
+                    Icon(
+                        if (detailsExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                        contentDescription = if (detailsExpanded) t("收起定位说明", "Collapse location details")
+                        else t("展开定位说明", "Expand location details"),
+                        modifier = Modifier.size(18.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            if (detailsExpanded) {
+                if (compact && detail.isNotEmpty()) {
+                    Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    when (state) {
+                        TripLocationState.PermissionPermanentlyDenied -> {
+                            if (!isProbe) {
+                                TextButton(onOpenSettings, contentPadding = PaddingValues(horizontal = 8.dp)) {
+                                    Text(t("打开系统设置", "Open Settings"))
+                                }
+                            }
+                            TextButton(onRetry, contentPadding = PaddingValues(horizontal = 8.dp)) {
+                                Text(t("重新检查", "Recheck"))
+                            }
+                        }
+                        TripLocationState.ConsentDeclined,
+                        TripLocationState.PermissionDenied,
+                        TripLocationState.LocationServicesDisabled,
+                        is TripLocationState.Unavailable,
+                        -> {
+                            TextButton(onRetry, contentPadding = PaddingValues(horizontal = 8.dp)) {
+                                Text(t("重试定位", "Retry"))
+                            }
+                        }
+                        is TripLocationState.Resolved -> {
+                            TextButton(onWithdraw, contentPadding = PaddingValues(horizontal = 8.dp)) {
+                                Text(t("关闭定位", "Turn off"))
+                            }
+                        }
+                        TripLocationState.Locating, TripLocationState.NotAsked -> Unit
+                    }
+                    if (withdrawalIssue != null) {
+                        TextButton(onWithdraw, contentPadding = PaddingValues(horizontal = 8.dp)) {
+                            Text(t("重试撤回", "Retry withdrawal"))
+                        }
+                    } else if (consentAllowed && state !is TripLocationState.Resolved && state != TripLocationState.NotAsked) {
+                        TextButton(onWithdraw, contentPadding = PaddingValues(horizontal = 8.dp)) {
+                            Text(t("撤回同意", "Withdraw consent"))
+                        }
+                    }
+                    if (isProbe) {
+                        Spacer(Modifier.weight(1f))
+                        Box {
+                            TextButton({ scenarioMenu = true }, contentPadding = PaddingValues(horizontal = 8.dp)) {
+                                Text(t("切换演练场景", "Drill state"))
+                            }
+                            DropdownMenu(scenarioMenu, { scenarioMenu = false }) {
+                                ProbeLocationScenario.entries.forEach { scenario ->
+                                    DropdownMenuItem(
+                                        text = { Text(if (zh) scenario.zh else scenario.en) },
+                                        onClick = {
+                                            scenarioMenu = false
+                                            onSelectProbeScenario(scenario)
+                                        },
+                                        trailingIcon = {
+                                            if (scenario == probeScenario) Text("✓")
+                                        },
+                                    )
+                                }
                             }
                         }
                     }

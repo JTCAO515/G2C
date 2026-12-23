@@ -85,6 +85,22 @@ private fun findClosing(text: String, from: Int, delimiter: String): Int {
     return -1
 }
 
+private fun findMatchingLinkEnd(text: String, openParenIndex: Int): Int {
+    var depth = 1
+    var cursor = openParenIndex + 1
+    while (cursor < text.length) {
+        when (text[cursor]) {
+            '(' -> depth++
+            ')' -> {
+                depth--
+                if (depth == 0) return cursor
+            }
+        }
+        cursor++
+    }
+    return -1
+}
+
 private fun isWordAttachedOpener(text: String, markerEnd: Int): Boolean =
     markerEnd < text.length && !text[markerEnd].isWhitespace()
 
@@ -133,7 +149,7 @@ internal fun parseInlineMarkdown(source: String): AnnotatedString {
             if (ch == '[') {
                 val labelEnd = clean.indexOf(']', i + 1)
                 if (labelEnd > i + 1 && labelEnd + 1 < clean.length && clean[labelEnd + 1] == '(') {
-                    val urlEnd = clean.indexOf(')', labelEnd + 2)
+                    val urlEnd = findMatchingLinkEnd(clean, labelEnd + 1)
                     val label = clean.substring(i + 1, labelEnd)
                     if (urlEnd > labelEnd + 2 && '\n' !in label) {
                         val url = clean.substring(labelEnd + 2, urlEnd).trim()

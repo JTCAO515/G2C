@@ -11,11 +11,13 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import org.json.JSONArray
@@ -339,30 +341,38 @@ internal fun TripReminderPanel(
     var choices by remember(api) { mutableStateOf<AlertChoices?>(null) }
     var records by remember(board) { mutableStateOf<List<Reminder>?>(null) }
     var notice by remember(api, guide) { mutableStateOf<String?>(null) }
+    var cardNotice by remember(api, guide) { mutableStateOf<Triple<String, String, Boolean>?>(null) }
     var scheduleTick by remember(api, guide) { mutableIntStateOf(0) }
     var permissionState by remember(activeScheduler, scheduleTick) {
         mutableStateOf(activeScheduler.permissionState())
     }
 
-    fun handleDeepLink(rawPayload: String) {
+    fun handleDeepLink(rawPayload: String, sourceReminderId: String? = null) {
         val currentGuide = guide
         if (currentGuide == null) {
-            notice = if (zh) "请先读取当前出行后再核对提醒跳转。" else "Load the current trip before opening a reminder link."
+            val msg = if (zh) "请先读取当前出行后再核对提醒跳转。" else "Load the current trip before opening a reminder link."
+            notice = msg
+            if (sourceReminderId != null) cardNotice = Triple(sourceReminderId, msg, true)
             return
         }
         read {
             when (val result = board.resolveDeepLink(rawPayload, currentGuide)) {
                 is ReminderRouteResult.Navigate -> {
                     notice = null
+                    cardNotice = null
                     jump(result.target)
                     ""
                 }
                 is ReminderRouteResult.OpenSightBooking -> {
-                    notice = ReminderRouteRejection.UnsupportedKind.let { if (zh) it.zh else it.en }
+                    val msg = ReminderRouteRejection.UnsupportedKind.let { if (zh) it.zh else it.en }
+                    notice = msg
+                    if (sourceReminderId != null) cardNotice = Triple(sourceReminderId, msg, true)
                     ""
                 }
                 is ReminderRouteResult.Rejected -> {
-                    notice = if (zh) result.detailZh else result.detailEn
+                    val msg = if (zh) result.detailZh else result.detailEn
+                    notice = msg
+                    if (sourceReminderId != null) cardNotice = Triple(sourceReminderId, msg, true)
                     ""
                 }
             }
@@ -475,17 +485,25 @@ internal fun TripReminderPanel(
                                     if (scheduled) {
                                         board.cancelNotification(record)
                                         scheduleTick++
-                                        notice = if (zh) "已取消本机通知" else "Local notification cancelled"
+                                        val msg = if (zh) "已取消本机通知" else "Local notification cancelled"
+                                        notice = msg
+                                        cardNotice = Triple(record.dismissKey, msg, false)
                                     } else {
                                         val outcome = board.scheduleNotification(record, language)
                                         scheduleTick++
-                                        notice = outcome.messageText(zh)
+                                        val msg = outcome.messageText(zh)
+                                        notice = msg
+                                        cardNotice = Triple(record.dismissKey, msg, outcome !is ScheduleOutcome.Scheduled)
                                     }
                                     ""
                                 }
                             }, Modifier.weight(1f), enabled = !busy) {
-                                Text(if (scheduled) (if (zh) "取消通知" else "Cancel alert")
-                                    else if (zh) "设为通知" else "Schedule alert")
+                                Text(
+                                    if (scheduled) (if (zh) "取消通知" else "Cancel alert")
+                                    else if (zh) "设为通知" else "Schedule alert",
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
                             }
                             TextButton({
                                 read {
@@ -493,16 +511,24 @@ internal fun TripReminderPanel(
                                     ""
                                 }
                             }, Modifier.weight(1f), enabled = !busy) {
-                                Text(if (zh) "查看第 $day 天 · ${target.stop.zh}" else "View day $day · ${target.stop.en}")
+                                Text(
+                                    if (zh) "第 $day 天 · ${target.stop.zh}" else "Day $day · ${target.stop.en}",
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
                             }
                         }
                         if (isProbe) {
                             Row(Modifier.fillMaxWidth()) {
                                 TextButton({
                                     val payload = runCatching { board.buildDeepLink(record).encode() }.getOrNull()
-                                    if (payload != null) handleDeepLink(payload)
+                                    if (payload != null) handleDeepLink(payload, record.dismissKey)
                                 }, Modifier.weight(1f), enabled = !busy) {
-                                    Text(if (zh) "模拟系统通知点击回跳" else "Simulate notification tap")
+                                    Text(
+                                        if (zh) "模拟通知回跳" else "Simulate tap",
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
                                 }
                                 TextButton({
                                     val wrongAccount = ReminderDeepLink.create(
@@ -516,9 +542,13 @@ internal fun TripReminderPanel(
                                         expiresAt = record.expires,
                                         tripVersion = guide.revision.version,
                                     ).encode()
-                                    handleDeepLink(wrongAccount)
+                                    handleDeepLink(wrongAccount, record.dismissKey)
                                 }, Modifier.weight(1f), enabled = !busy) {
-                                    Text(if (zh) "模拟跨号拒跳" else "Simulate wrong account")
+                                    Text(
+                                        if (zh) "模拟跨号拒跳" else "Wrong account",
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
                                 }
                             }
                             Row(Modifier.fillMaxWidth()) {
@@ -534,9 +564,13 @@ internal fun TripReminderPanel(
                                         expiresAt = api.clock().minusSeconds(60),
                                         tripVersion = guide.revision.version,
                                     ).encode()
-                                    handleDeepLink(expired)
+                                    handleDeepLink(expired, record.dismissKey)
                                 }, Modifier.weight(1f), enabled = !busy) {
-                                    Text(if (zh) "模拟过期拒跳" else "Simulate expired")
+                                    Text(
+                                        if (zh) "模拟过期拒跳" else "Expired link",
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
                                 }
                                 TextButton({
                                     val staleLink = ReminderDeepLink.create(
@@ -550,15 +584,41 @@ internal fun TripReminderPanel(
                                         expiresAt = record.expires,
                                         tripVersion = guide.revision.version,
                                     ).encode()
-                                    handleDeepLink(staleLink)
+                                    handleDeepLink(staleLink, record.dismissKey)
                                 }, Modifier.weight(1f), enabled = !busy) {
-                                    Text(if (zh) "模拟跨日拒跳" else "Simulate stale day")
+                                    Text(
+                                        if (zh) "模拟跨日拒跳" else "Stale day",
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
                                 }
+                            }
+                        }
+                        cardNotice?.takeIf { it.first == record.dismissKey }?.let { (_, msg, isError) ->
+                            Surface(
+                                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                                shape = RoundedCornerShape(10.dp),
+                                color = if (isError) MaterialTheme.colorScheme.errorContainer
+                                else MaterialTheme.colorScheme.secondaryContainer,
+                            ) {
+                                Text(
+                                    msg,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = if (isError) MaterialTheme.colorScheme.onErrorContainer
+                                    else MaterialTheme.colorScheme.onSecondaryContainer,
+                                )
                             }
                         }
                         if (record.canMute || record.canDismiss) Row(Modifier.fillMaxWidth()) {
                             if (record.canMute) TextButton({ change(record.kind, true, record) },
-                                Modifier.weight(1f), enabled = !busy) { Text(if (zh) "静音此类别" else "Mute category") }
+                                Modifier.weight(1f), enabled = !busy) {
+                                Text(
+                                    if (zh) "静音此类别" else "Mute category",
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                             if (record.canDismiss) TextButton({
                                 read {
                                     choices = board.dismiss(record)
@@ -566,7 +626,13 @@ internal fun TripReminderPanel(
                                     scheduleTick++
                                     if (zh) "已收起这条提醒并取消通知" else "Reminder dismissed & alert cancelled"
                                 }
-                            }, Modifier.weight(1f), enabled = !busy) { Text(if (zh) "收起" else "Dismiss") }
+                            }, Modifier.weight(1f), enabled = !busy) {
+                                Text(
+                                    if (zh) "收起" else "Dismiss",
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                         }
                     }
                 }

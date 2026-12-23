@@ -175,4 +175,32 @@ class ProbeAnswerTest {
         assertThrows(HkSessionLost::class.java) { privateCopy.open() }
         assertThrows(HkSessionLost::class.java) { p.execute(LioWire.timeline()) }
     }
+
+    @Test fun richNegativeSamplesClassifyRejectedAndDegradedWithoutFalseAcceptance() {
+        val samples = RichMarkdownAndCatalogSamples.negativeSamples()
+        assertEquals(7, samples.size)
+        val expectedRejected = setOf(
+            "unknown_kind",
+            "extra_field",
+            "forbidden_shop_claim",
+            "bad_taxi_coords",
+            "bad_source_url",
+            "same_city_transport",
+        )
+        for (key in expectedRejected) {
+            val outcome = evaluateNegativeSample(requireNotNull(samples[key]))
+            assertEquals("Expected $key to be rejected", NegativeSampleOutcome.Rejected, outcome)
+            assertEquals("rejected", outcome.displayLabel(zh = false))
+            assertEquals("已拦截", outcome.displayLabel(zh = true))
+        }
+        val missingPick = evaluateNegativeSample(requireNotNull(samples["missing_pick_place"]))
+        assertEquals(NegativeSampleOutcome.Degraded, missingPick)
+        assertEquals("degraded (missing original)", missingPick.displayLabel(zh = false))
+        assertEquals("已降级（原件缺失）", missingPick.displayLabel(zh = true))
+        // Positive fixture must not be misclassified as rejected/degraded.
+        assertEquals(
+            NegativeSampleOutcome.UnexpectedlyAccepted,
+            evaluateNegativeSample(RichMarkdownAndCatalogSamples.toolCardsGroupA()),
+        )
+    }
 }

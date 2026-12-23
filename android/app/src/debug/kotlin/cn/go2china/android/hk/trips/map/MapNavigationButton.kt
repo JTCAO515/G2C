@@ -21,6 +21,7 @@ internal fun MapNavigationButton(
     stop: MapStop,
     zh: Boolean,
     isSessionCurrent: () -> Boolean,
+    compact: Boolean = false,
 ) {
     val target = remember(stop) { MapNavigationHandoff.buildTarget(stop) } ?: return
     val context = LocalContext.current
@@ -29,8 +30,16 @@ internal fun MapNavigationButton(
     var lastResult by remember(target.geoUri, isProbe) { mutableStateOf<MapNavigationResult?>(null) }
     fun t(c: String, e: String) = if (zh) c else e
 
-    FilledTonalButton({ dialog = NavDialogState.Confirm }, contentPadding = PaddingValues(horizontal = 12.dp)) {
-        Text(t("外部导航", "Directions"))
+    FilledTonalButton(
+        { dialog = NavDialogState.Confirm },
+        modifier = if (compact) Modifier.height(34.dp) else Modifier,
+        contentPadding = PaddingValues(horizontal = if (compact) 10.dp else 12.dp, vertical = 0.dp),
+    ) {
+        Text(
+            t("外部导航", "Directions"),
+            style = if (compact) MaterialTheme.typography.labelMedium else LocalTextStyle.current,
+            maxLines = 1,
+        )
     }
     when (dialog) {
         null -> Unit

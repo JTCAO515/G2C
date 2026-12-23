@@ -200,15 +200,27 @@ internal fun TripMapScreen(
     Dialog(onDismissRequest = ::back, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize()) {
             BoxWithConstraints(Modifier.safeDrawingPadding()) {
-                val dockLimit = maxHeight * .44f
-                Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainerLow)) {
+                val availableHeight = maxHeight
+                val compactHeight = availableHeight < 640.dp
+                val dockLimit = if (compactHeight) (availableHeight * .52f).coerceAtLeast(200.dp) else availableHeight * .44f
+                val containerModifier = if (compactHeight) {
+                    Modifier.fillMaxSize()
+                        .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                        .verticalScroll(rememberScrollState())
+                } else {
+                    Modifier.fillMaxSize()
+                        .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                }
+                Column(containerModifier) {
                     Row(
-                        Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp),
+                        Modifier.fillMaxWidth()
+                            .then(if (compactHeight) Modifier.height(44.dp) else Modifier)
+                            .padding(horizontal = 6.dp, vertical = if (compactHeight) 0.dp else 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         IconButton(onBack) { Icon(Icons.Default.Close, if (zh) "关闭" else "Close") }
                         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                            RangeMenu(map, range, zh) { next ->
+                            RangeMenu(map, range, zh, compact = compactHeight) { next ->
                                 selectedId = map.inRange(next).preferred(selection?.point?.id)?.point?.id
                                 range = next
                                 expanded = false
@@ -221,13 +233,22 @@ internal fun TripMapScreen(
                         }
                     }
                     val mode = if (!probe) "" else if (zh) "无网模拟 · " else "Offline demo · "
-                    Text(
+                    val subtitle = if (compactHeight) {
+                        mode + if (zh) "离线坐标视图（无授权底图）" else "Coord view (no licensed map tiles)"
+                    } else {
                         mode + if (zh) "地理坐标视图（离线/无授权底图瓦片）· 直线连线表示行程顺序"
-                        else "Geographic coordinate view (offline / no licensed map tiles) · Lines show stop order",
-                        Modifier.padding(start = 16.dp, end = 12.dp, bottom = 6.dp),
-                        style = MaterialTheme.typography.labelMedium,
+                        else "Geographic coordinate view (offline / no licensed map tiles) · Lines show stop order"
+                    }
+                    Text(
+                        subtitle,
+                        Modifier.padding(
+                            start = if (compactHeight) 12.dp else 16.dp,
+                            end = 12.dp,
+                            bottom = if (compactHeight) 2.dp else 6.dp,
+                        ),
+                        style = if (compactHeight) MaterialTheme.typography.labelSmall else MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 2,
+                        maxLines = if (compactHeight) 1 else 2,
                         overflow = TextOverflow.Ellipsis,
                     )
 
@@ -256,7 +277,11 @@ internal fun TripMapScreen(
                             controller.onLocateRequested()
                             syncLocationSnapshot()
                         },
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                        modifier = Modifier.padding(
+                            horizontal = if (compactHeight) 8.dp else 12.dp,
+                            vertical = if (compactHeight) 2.dp else 4.dp,
+                        ),
+                        compact = compactHeight,
                     )
 
                     if (selection == null) {
@@ -268,10 +293,15 @@ internal fun TripMapScreen(
                         val hasPins = missing < stops.size
                         if (hasPins) {
                             key(range) {
+                                val mapModifier = if (compactHeight) {
+                                    Modifier.fillMaxWidth().height(220.dp).heightIn(min = 220.dp)
+                                } else {
+                                    Modifier.fillMaxWidth().weight(1f)
+                                }
                                 StopPlot(
                                     stops = stops,
                                     zh = zh,
-                                    modifier = Modifier.fillMaxWidth().weight(1f),
+                                    modifier = mapModifier,
                                     selected = selection,
                                     centerSelection = center,
                                     requestedZoomViewport = requestedZoomViewport,
@@ -297,11 +327,22 @@ internal fun TripMapScreen(
                                 Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                                 style = MaterialTheme.typography.bodyMedium,
                             )
-                            StopList(stops, selection, zh, Modifier.weight(1f)) { choose(it, true) }
+                            val fallbackListModifier = if (compactHeight) Modifier.heightIn(max = dockLimit) else Modifier.weight(1f)
+                            StopList(stops, selection, zh, fallbackListModifier) { choose(it, true) }
+                        }
+                        val dockPadding = if (compactHeight) {
+                            Modifier.padding(horizontal = 6.dp, vertical = 3.dp)
+                        } else {
+                            Modifier.padding(8.dp)
+                        }
+                        val dockHeightModifier = if (compactHeight && !expanded) {
+                            Modifier
+                        } else {
+                            Modifier.heightIn(max = dockLimit)
                         }
                         Surface(
-                            Modifier.fillMaxWidth().padding(8.dp).heightIn(max = dockLimit),
-                            shape = RoundedCornerShape(24.dp),
+                            Modifier.fillMaxWidth().then(dockPadding).then(dockHeightModifier),
+                            shape = RoundedCornerShape(if (compactHeight) 18.dp else 24.dp),
                             shadowElevation = 6.dp,
                         ) {
                             Column {
@@ -316,13 +357,14 @@ internal fun TripMapScreen(
                                                 center = false
                                                 expanded = !expanded
                                             }
-                                            .heightIn(min = 48.dp)
-                                            .padding(horizontal = 16.dp),
+                                            .heightIn(min = if (compactHeight) 34.dp else 48.dp)
+                                            .padding(horizontal = if (compactHeight) 12.dp else 16.dp),
                                         verticalAlignment = Alignment.CenterVertically,
                                     ) {
                                         Icon(
                                             Icons.AutoMirrored.Filled.List,
                                             null,
+                                            modifier = if (compactHeight) Modifier.size(18.dp) else Modifier,
                                             tint = MaterialTheme.colorScheme.primary,
                                         )
                                         Text(
@@ -346,7 +388,12 @@ internal fun TripMapScreen(
                                     }
                                 }
                                 if (expanded) {
-                                    StopList(stops, selection, zh, Modifier.weight(1f)) { choose(it, true) }
+                                    val listModifier = if (compactHeight) {
+                                        Modifier.heightIn(max = (availableHeight * 0.45f).coerceAtLeast(160.dp))
+                                    } else {
+                                        Modifier.weight(1f)
+                                    }
+                                    StopList(stops, selection, zh, listModifier) { choose(it, true) }
                                 } else key(selection) {
                                     val currentIndex = stops.indexOf(selection)
                                     StopDetails(
@@ -364,6 +411,7 @@ internal fun TripMapScreen(
                                             { choose(stops[currentIndex + 1], true) }
                                         } else null,
                                         onOpenUnplacedList = { expanded = true },
+                                        compact = compactHeight,
                                     )
                                 }
                             }
@@ -453,10 +501,20 @@ private fun MapRange.title(zh: Boolean) = when (this) {
 }
 
 @Composable
-private fun RangeMenu(map: TripMap, range: MapRange, zh: Boolean, change: (MapRange) -> Unit) {
+private fun RangeMenu(
+    map: TripMap,
+    range: MapRange,
+    zh: Boolean,
+    compact: Boolean = false,
+    change: (MapRange) -> Unit,
+) {
     var opened by remember { mutableStateOf(false) }
     Box {
-        FilledTonalButton({ opened = true }, modifier = Modifier.heightIn(min = 48.dp)) {
+        FilledTonalButton(
+            { opened = true },
+            modifier = if (compact) Modifier.height(36.dp) else Modifier.heightIn(min = 48.dp),
+            contentPadding = if (compact) PaddingValues(horizontal = 12.dp, vertical = 0.dp) else ButtonDefaults.ContentPadding,
+        ) {
             Text(range.title(zh), Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis)
             Icon(Icons.Default.ArrowDropDown, if (zh) "地图范围" else "Map range")
         }
@@ -578,16 +636,20 @@ private fun StopDetails(
     onPrev: (() -> Unit)?,
     onNext: (() -> Unit)?,
     onOpenUnplacedList: () -> Unit,
+    compact: Boolean = false,
 ) {
     val p = stop.point
+    val bodyModifier = if (compact) {
+        Modifier.padding(start = 10.dp, end = 10.dp, top = 0.dp, bottom = 6.dp)
+    } else {
+        Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 14.dp)
+    }
     Column(
-        Modifier
-            .verticalScroll(rememberScrollState())
-            .padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        bodyModifier,
+        verticalArrangement = Arrangement.spacedBy(if (compact) 2.dp else 4.dp),
     ) {
         Row(
-            Modifier.fillMaxWidth(),
+            Modifier.fillMaxWidth().then(if (compact) Modifier.height(26.dp) else Modifier),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val counter = if (zh) "第 $index/$total 站" else "STOP $index OF $total"
@@ -603,15 +665,17 @@ private fun StopDetails(
                 TextButton(
                     onClick = { onPrev?.invoke() },
                     enabled = onPrev != null,
-                    contentPadding = PaddingValues(horizontal = 6.dp),
-                    modifier = Modifier.semantics { contentDescription = if (zh) "上一站" else "Previous stop" },
-                ) { Text("‹", style = MaterialTheme.typography.titleLarge) }
+                    contentPadding = PaddingValues(horizontal = if (compact) 4.dp else 6.dp, vertical = 0.dp),
+                    modifier = (if (compact) Modifier.height(26.dp).widthIn(min = 32.dp) else Modifier)
+                        .semantics { contentDescription = if (zh) "上一站" else "Previous stop" },
+                ) { Text("‹", style = if (compact) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge) }
                 TextButton(
                     onClick = { onNext?.invoke() },
                     enabled = onNext != null,
-                    contentPadding = PaddingValues(horizontal = 6.dp),
-                    modifier = Modifier.semantics { contentDescription = if (zh) "下一站" else "Next stop" },
-                ) { Text("›", style = MaterialTheme.typography.titleLarge) }
+                    contentPadding = PaddingValues(horizontal = if (compact) 4.dp else 6.dp, vertical = 0.dp),
+                    modifier = (if (compact) Modifier.height(26.dp).widthIn(min = 32.dp) else Modifier)
+                        .semantics { contentDescription = if (zh) "下一站" else "Next stop" },
+                ) { Text("›", style = if (compact) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge) }
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -619,40 +683,61 @@ private fun StopDetails(
             Text(
                 p.name,
                 Modifier.padding(start = 8.dp).weight(1f),
-                style = MaterialTheme.typography.titleLarge,
+                style = if (compact) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
+                maxLines = if (compact) 1 else 3,
+                overflow = TextOverflow.Ellipsis,
             )
         }
         val address = p.address?.takeIf { it.isNotBlank() }
         val search = catalog?.find(stop)
-        if (stop.position != null || address != null) FlowRow(
-            Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            if (stop.position != null) {
-                MapNavigationButton(stop, zh, isSessionCurrent)
-                if (search != null) MapSearchButton(search, zh)
-            }
-            if (address != null) {
-                var show by remember { mutableStateOf(false) }
-                FilledTonalButton({ show = true }, contentPadding = PaddingValues(horizontal = 12.dp)) {
-                    Text(if (zh) "出示卡" else "Show card")
+        if (stop.position != null || address != null) {
+            val actionsContent: @Composable () -> Unit = {
+                if (stop.position != null) {
+                    MapNavigationButton(stop, zh, isSessionCurrent, compact = compact)
+                    if (search != null) MapSearchButton(search, zh, compact = compact)
                 }
-                if (show) AlertDialog(
-                    onDismissRequest = { show = false },
-                    title = {
-                        val probe = LocalAppNavigation.current.isProbe
-                        Text(if (!probe) "请带我到这里" else if (zh) "无网模拟 · 请勿使用" else "Offline demo · Sample only")
-                    },
-                    text = {
-                        Column(Modifier.verticalScroll(rememberScrollState())) {
-                            Text(p.name, style = MaterialTheme.typography.headlineMedium)
-                            Spacer(Modifier.height(12.dp))
-                            Text(address, style = MaterialTheme.typography.titleLarge)
-                        }
-                    },
-                    confirmButton = { TextButton({ show = false }) { Text(if (zh) "关闭" else "Close") } },
-                )
+                if (address != null) {
+                    var show by remember { mutableStateOf(false) }
+                    FilledTonalButton(
+                        { show = true },
+                        modifier = if (compact) Modifier.height(34.dp) else Modifier,
+                        contentPadding = PaddingValues(horizontal = if (compact) 10.dp else 12.dp, vertical = 0.dp),
+                    ) {
+                        Text(
+                            if (zh) "出示卡" else "Show card",
+                            style = if (compact) MaterialTheme.typography.labelMedium else LocalTextStyle.current,
+                            maxLines = 1,
+                        )
+                    }
+                    if (show) AlertDialog(
+                        onDismissRequest = { show = false },
+                        title = {
+                            val probe = LocalAppNavigation.current.isProbe
+                            Text(if (!probe) "请带我到这里" else if (zh) "无网模拟 · 请勿使用" else "Offline demo · Sample only")
+                        },
+                        text = {
+                            Column(Modifier.verticalScroll(rememberScrollState())) {
+                                Text(p.name, style = MaterialTheme.typography.headlineMedium)
+                                Spacer(Modifier.height(12.dp))
+                                Text(address, style = MaterialTheme.typography.titleLarge)
+                            }
+                        },
+                        confirmButton = { TextButton({ show = false }) { Text(if (zh) "关闭" else "Close") } },
+                    )
+                }
+            }
+            if (compact) {
+                Row(
+                    Modifier.fillMaxWidth().padding(top = 2.dp).horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) { actionsContent() }
+            } else {
+                FlowRow(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) { actionsContent() }
             }
         }
         if (address != null) Text(address, style = MaterialTheme.typography.bodyMedium)

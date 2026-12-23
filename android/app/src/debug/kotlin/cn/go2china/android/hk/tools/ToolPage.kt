@@ -6,6 +6,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -15,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -227,11 +229,26 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
         "Translate visible text first. You can take the result to Lio as a draft."))
     if (nav.isProbe) DemoNotice() else Note(tool.notice(zh))
     if (!allowed(tool)) AiNotice()
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Checkbox(consent, enabled = !busy, onCheckedChange = { consent = it })
-        Text(if (nav.isProbe) t("仅在本机运行本次演示", "Run this example on device only")
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .toggleable(
+                value = consent,
+                enabled = !busy,
+                role = Role.Checkbox,
+                onValueChange = { consent = it },
+            ),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Checkbox(checked = consent, onCheckedChange = null, enabled = !busy)
+        Spacer(Modifier.width(8.dp))
+        Text(
+            if (nav.isProbe) t("仅在本机运行本次演示", "Run this example on device only")
             else t("同意本次发送至香港服务及相关供应商，可能占用额度。",
-                "Send once to HK and relevant providers. This may use quota."), style = MaterialTheme.typography.bodyMedium)
+                "Send once to HK and relevant providers. This may use quota."),
+            style = MaterialTheme.typography.bodyMedium,
+        )
     }
     val action = when (tool) {
         Tool.Speech -> t("发送语音并翻译", "Send audio to translate")

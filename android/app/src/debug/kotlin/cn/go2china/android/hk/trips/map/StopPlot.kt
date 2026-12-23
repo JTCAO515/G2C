@@ -45,6 +45,55 @@ internal fun StopNumber(stop: MapStop, selected: Boolean = false, count: Int = 1
     }
 }
 
+// Pure geometry helpers for non-overlapping graticule labels and pin captions.
+internal data class PlotLabelRect(val left: Float, val top: Float, val right: Float, val bottom: Float) {
+    fun overlaps(other: PlotLabelRect): Boolean =
+        left < other.right && right > other.left && top < other.bottom && bottom > other.top
+}
+
+internal enum class CaptionPlacement { Below, Above, Hidden }
+
+internal fun shouldShowMeridianLabel(
+    offsetPx: Float,
+    canvasWidthPx: Float,
+    leftCornerAvoidPx: Float,
+    rightMarginPx: Float,
+): Boolean = offsetPx in leftCornerAvoidPx..(canvasWidthPx - rightMarginPx)
+
+internal fun shouldShowParallelLabel(
+    offsetPx: Float,
+    canvasHeightPx: Float,
+    topCompassAvoidPx: Float,
+    bottomScaleAvoidPx: Float,
+): Boolean = offsetPx in topCompassAvoidPx..(canvasHeightPx - bottomScaleAvoidPx)
+
+internal fun chooseCaptionPlacement(
+    centerX: Float,
+    centerY: Float,
+    captionWidthPx: Float,
+    captionHeightPx: Float,
+    pinOffsetPx: Float,
+    canvasWidthPx: Float,
+    canvasHeightPx: Float,
+    occupied: List<PlotLabelRect>,
+    required: Boolean,
+): Pair<CaptionPlacement, PlotLabelRect?> {
+    fun rectAt(yOffset: Float): PlotLabelRect {
+        val halfW = captionWidthPx / 2f
+        val left = (centerX - halfW).coerceIn(2f, (canvasWidthPx - captionWidthPx - 2f).coerceAtLeast(2f))
+        val top = centerY + yOffset - captionHeightPx / 2f
+        return PlotLabelRect(left, top, left + captionWidthPx, top + captionHeightPx)
+    }
+    val below = rectAt(pinOffsetPx)
+    val belowFits = below.top >= 2f && below.bottom <= canvasHeightPx - 2f && occupied.none { it.overlaps(below) }
+    if (belowFits) return CaptionPlacement.Below to below
+    val above = rectAt(-pinOffsetPx)
+    val aboveFits = above.top >= 2f && above.bottom <= canvasHeightPx - 2f && occupied.none { it.overlaps(above) }
+    if (aboveFits) return CaptionPlacement.Above to above
+    if (required) return CaptionPlacement.Below to below
+    return CaptionPlacement.Hidden to null
+}
+
 @Composable
 internal fun StopPlot(
     stops: List<MapStop>,
@@ -75,12 +124,20 @@ internal fun StopPlot(
         BoxWithConstraints(Modifier.fillMaxHeight().weight(1f).then(inset).clipToBounds()) {
             val width = constraints.maxWidth.toFloat()
             val height = constraints.maxHeight.toFloat()
-            val padding = with(density) { if (interactive) 68.dp.toPx() else 44.dp.toPx() }
-            val projection = remember(stops, width, height, padding) {
+            val compactCanvas = height < with(density) { 260.dp.toPx() }
+            val horizontalPadding = with(density) { if (interactive) 88.dp.toPx() else 44.dp.toPx() }
+            val verticalPadding = with(density) {
+                when {
+                    !interactive -> 44.dp.toPx()
+                    compactCanvas -> 96.dp.toPx()
+                    else -> 136.dp.toPx()
+                }
+            }
+            val projection = remember(stops, width, height, horizontalPadding, verticalPadding) {
                 WebMercator.buildProjection(
                     stops,
-                    (width - padding).coerceAtLeast(0f),
-                    (height - padding).coerceAtLeast(0f),
+                    (width - horizontalPadding).coerceAtLeast(0f),
+                    (height - verticalPadding).coerceAtLeast(0f),
                 )
             }
             val pins = projection?.pins.orEmpty()
@@ -179,16 +236,24 @@ internal fun StopPlot(
                     }
                 }
 
-                // Graticule coordinate labels along top and left edges
+                // Graticule coordinate labels along top and left edges, clearing corner, compass and scale bar.
                 if (interactive && graticule != null) {
                     val textStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp)
+                    val leftCornerAvoidPx = with(density) { 68.dp.toPx() }
+                    val rightMarginPx = with(density) { 32.dp.toPx() }
+                    val topCompassAvoidPx = with(density) { 60.dp.toPx() }
+                    val bottomScaleAvoidPx = with(density) { 56.dp.toPx() }
                     for (m in graticule.meridians) {
                         val dpX = with(density) { (m.offsetPx - width / 2f).toDp() }
-                        if (m.offsetPx in 36f..(width - 56f)) {
+                        if (shouldShowMeridianLabel(m.offsetPx, width, leftCornerAvoidPx, rightMarginPx)) {
                             Text(
                                 m.label,
-                                modifier = Modifier.align(Alignment.TopCenter).offset(x = dpX, y = 4.dp),
-                                color = onSurfaceVariant.copy(alpha = 0.85f),
+                                modifier = Modifier
+                                    .align(Alignment.TopCenter)
+                                    .offset(x = dpX, y = 4.dp)
+                                    .background(surfaceColor.copy(alpha = 0.78f), RoundedCornerShape(4.dp))
+                                    .padding(horizontal = 2.dp),
+                                color = onSurfaceVariant.copy(alpha = 0.9f),
                                 style = textStyle,
                                 maxLines = 1,
                             )
@@ -196,11 +261,15 @@ internal fun StopPlot(
                     }
                     for (p in graticule.parallels) {
                         val dpY = with(density) { (p.offsetPx - height / 2f).toDp() }
-                        if (p.offsetPx in 28f..(height - 52f)) {
+                        if (shouldShowParallelLabel(p.offsetPx, height, topCompassAvoidPx, bottomScaleAvoidPx)) {
                             Text(
                                 p.label,
-                                modifier = Modifier.align(Alignment.CenterStart).offset(x = 4.dp, y = dpY),
-                                color = onSurfaceVariant.copy(alpha = 0.85f),
+                                modifier = Modifier
+                                    .align(Alignment.CenterStart)
+                                    .offset(x = 4.dp, y = dpY)
+                                    .background(surfaceColor.copy(alpha = 0.78f), RoundedCornerShape(4.dp))
+                                    .padding(horizontal = 2.dp),
+                                color = onSurfaceVariant.copy(alpha = 0.9f),
                                 style = textStyle,
                                 maxLines = 1,
                             )
@@ -214,12 +283,73 @@ internal fun StopPlot(
                     clusterPins(pins, selected, clusterRadiusPx, view.zoom)
                 }
 
+                // Pre-compute non-overlapping caption placements (active & larger clusters win priority).
+                val captionPlacements = remember(clusters, selected, view, width, height, interactive, placedCount, scaleBar, zh, density) {
+                    if (!interactive) emptyMap() else with(density) {
+                        val occupied = mutableListOf<PlotLabelRect>()
+                        // Avoid top-left compass capsule
+                        occupied += PlotLabelRect(0f, 0f, 64.dp.toPx(), 56.dp.toPx())
+                        // Avoid bottom-left scale bar card
+                        if (scaleBar != null) {
+                            val scaleW = maxOf(scaleBar.widthPx + 24.dp.toPx(), 108.dp.toPx())
+                            occupied += PlotLabelRect(0f, height - 52.dp.toPx(), scaleW, height)
+                        }
+                        // Avoid overlapping any pin's circular badge
+                        val pinHalfPx = 20.dp.toPx()
+                        for (cluster in clusters) {
+                            val cx = width / 2f + cluster.anchor.x * view.zoom + view.x
+                            val cy = height / 2f + cluster.anchor.y * view.zoom + view.y
+                            occupied += PlotLabelRect(cx - pinHalfPx, cy - pinHalfPx, cx + pinHalfPx, cy + pinHalfPx)
+                        }
+                        val ordered = clusters.sortedWith(
+                            compareByDescending<PinCluster> {
+                                selected == it.anchor.stop || (it.members.size > 1 && it.members.any { m -> m == selected })
+                            }.thenByDescending { it.members.size }
+                        )
+                        val captionH = 20.dp.toPx()
+                        val pinOffset = 29.dp.toPx()
+                        val result = mutableMapOf<String, CaptionPlacement>()
+                        for (cluster in ordered) {
+                            val pin = cluster.anchor
+                            val active = selected == pin.stop || (cluster.members.size > 1 && cluster.members.any { it == selected })
+                            val eligible = placedCount <= 8 || active
+                            if (!eligible) {
+                                result[pin.stop.point.id] = CaptionPlacement.Hidden
+                                continue
+                            }
+                            val text = if (cluster.members.size > 1) {
+                                if (zh) "${cluster.members.size} 站 · ${pin.stop.point.name}"
+                                else "${cluster.members.size} stops · ${pin.stop.point.name}"
+                            } else pin.stop.point.name
+                            val estWidth = minOf(152.dp.toPx(), (text.length * 6.5f + 18f).dp.toPx())
+                            val cx = width / 2f + pin.x * view.zoom + view.x
+                            val cy = height / 2f + pin.y * view.zoom + view.y
+                            val (placement, rect) = chooseCaptionPlacement(
+                                centerX = cx,
+                                centerY = cy,
+                                captionWidthPx = estWidth,
+                                captionHeightPx = captionH,
+                                pinOffsetPx = pinOffset,
+                                canvasWidthPx = width,
+                                canvasHeightPx = height,
+                                occupied = occupied,
+                                required = active,
+                            )
+                            result[pin.stop.point.id] = placement
+                            if (rect != null && placement != CaptionPlacement.Hidden) {
+                                occupied += rect
+                            }
+                        }
+                        result
+                    }
+                }
+
                 for (cluster in clusters) key(cluster.anchor.stop.point.id) {
                     val pin = cluster.anchor
                     val members = cluster.members
                     val active = selected == pin.stop || (members.size > 1 && members.any { it == selected })
                     val p = pin.stop.point
-                    val showCaption = interactive && (placedCount <= 8 || active)
+                    val placement = captionPlacements[p.id] ?: CaptionPlacement.Hidden
                     val touch = if (onTap == null) Modifier else Modifier
                         .clickable(role = Role.Button) { onTap(cluster) }
                         .semantics {
@@ -261,13 +391,14 @@ internal fun StopPlot(
                                 StopNumber(pin.stop, active, members.size)
                             }
                         }
-                        if (showCaption) {
+                        if (placement != CaptionPlacement.Hidden) {
                             val captionText = if (members.size > 1) {
                                 if (zh) "${members.size} 站 · ${p.name}" else "${members.size} stops · ${p.name}"
                             } else p.name
+                            val yOffset = if (placement == CaptionPlacement.Above) (-29).dp else 29.dp
                             Surface(
                                 modifier = Modifier
-                                    .offset(y = 32.dp)
+                                    .offset(y = yOffset)
                                     .widthIn(max = 152.dp)
                                     .shadow(2.dp, RoundedCornerShape(999.dp)),
                                 shape = RoundedCornerShape(999.dp),
@@ -295,6 +426,7 @@ internal fun StopPlot(
                     modifier = Modifier
                         .align(Alignment.TopStart)
                         .padding(start = 8.dp, top = 22.dp)
+                        .zIndex(3f)
                         .semantics { contentDescription = if (zh) "正北朝上，点按重置视角" else "North up, tap to reset view" },
                     shape = CircleShape,
                     color = surfaceColor.copy(alpha = 0.92f),
@@ -319,9 +451,10 @@ internal fun StopPlot(
                 scaleBar?.let { bar ->
                     val barDp = with(density) { bar.widthPx.toDp() }
                     Surface(
-                        modifier = Modifier.align(Alignment.BottomStart).padding(8.dp),
+                        modifier = Modifier.align(Alignment.BottomStart).padding(8.dp).zIndex(3f),
                         shape = RoundedCornerShape(8.dp),
-                        color = surfaceColor.copy(alpha = 0.88f),
+                        color = surfaceColor.copy(alpha = 0.92f),
+                        border = BorderStroke(0.5.dp, ink.copy(alpha = 0.16f)),
                         shadowElevation = 1.dp,
                     ) {
                         Column(
