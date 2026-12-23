@@ -42,8 +42,10 @@ import threading
 CONTEXT_EFFECT = 'lio_context_given:'
 MAX_IDS = 400
 MAX_VERSIONS = 64
+MAX_EFFECT_BYTES = 1800  # stay safely under Postgres B-Tree v4 2,704 B max on cj_run_one_effect (scope + run_id + value)
 MAX_RUNS = 1024          # RUNs noting at once; the oldest are forgotten first (their record is then incomplete)
 _DIGEST = re.compile(r'[0-9a-f]{64}')
+_KEYS = frozenset(('memory', 'originals', 'replies', 'derived', 'trips', 'drafts', 'complete'))
 
 # Modules that read earlier originals (`raw_input`) or earlier replies (`text_delta`) for a model, each noting here, and
 # modules that read them for something else (display, smoke, erasure, write checks), with why. The guard test keeps it.
@@ -306,11 +308,90 @@ def take(run_id, *, memory):
     return CONTEXT_EFFECT + json.dumps(value, separators=(',', ':'), sort_keys=True)
 
 
+def clear_notes(run_id):
+    """Drop noted originals, replies and versions for a built-in program turn that reads no earlier context.
+    Preserves `begun`, `failed` and `derived` so fail-closed markers are never lost."""
+    with _lock:
+        run = _runs.get(run_id)
+        if run is not None:
+            run['originals'].clear()
+            run['replies'].clear()
+            run['trips'].clear()
+            run['drafts'].clear()
+
+
 def forget(run_id):
     """A RUN that ends without an answer record (planning, edit, failure)."""
     with _lock:
         _runs.pop(run_id, None)
         _begun.pop(run_id, None)
+
+
+def _dump(memory, derived, originals, replies, trips, drafts, complete):
+    value = dict(memory=memory, originals=originals, replies=replies,
+                 derived=derived, trips=trips, drafts=drafts, complete=complete)
+    return CONTEXT_EFFECT + json.dumps(value, separators=(',', ':'), sort_keys=True)
+
+
+def _parsed_payload(value):
+    if type(value) is not str or not value.startswith(CONTEXT_EFFECT):
+        return None
+    try:
+        record = json.loads(value.removeprefix(CONTEXT_EFFECT))
+    except ValueError:
+        return None
+    if (type(record) is not dict or set(record) != _KEYS or type(record['complete']) is not bool
+            or type(record['memory']) is not bool or type(record['derived']) is not bool
+            or any(type(record[key]) is not list for key in ('originals', 'replies', 'trips', 'drafts'))):
+        return None
+    return record
+
+
+def incomplete_effect(value):
+    """Compact `complete=false` marker preserving `memory` and `derived` when a chunked write cannot finish."""
+    record = _parsed_payload(value)
+    memory = False if record is None else record['memory']
+    derived = False if record is None else record['derived']
+    return _dump(memory, derived, [], [], [], [], False)
+
+
+def split_effects(value, *, max_bytes=MAX_EFFECT_BYTES):
+    """Split a `lio_context_given:` effect into disjoint index-safe chunks (each <= `max_bytes` UTF-8 bytes).
+    Single records that already fit and non-matching strings are returned unchanged as `(value,)`.
+    Incomplete records past `max_bytes` collapse to empty lists because readers ignore their entries anyway."""
+    record = _parsed_payload(value)
+    if record is None or len(value.encode('utf-8')) <= max_bytes:
+        return (value,)
+    memory, derived = record['memory'], record['derived']
+    if record['complete'] is not True:
+        return (_dump(memory, derived, [], [], [], [], False),)
+    chunks = []
+    bucket = dict(originals=[], replies=[], trips=[], drafts=[])
+    has_item = False
+    for field in ('originals', 'replies', 'trips', 'drafts'):
+        for item in record[field]:
+            bucket[field].append(item)
+            encoded = _dump(memory, derived, bucket['originals'], bucket['replies'],
+                            bucket['trips'], bucket['drafts'], True)
+            if len(encoded.encode('utf-8')) <= max_bytes:
+                has_item = True
+                continue
+            bucket[field].pop()
+            if not has_item:
+                return (_dump(memory, derived, [], [], [], [], False),)
+            chunks.append(_dump(memory, derived, bucket['originals'], bucket['replies'],
+                                bucket['trips'], bucket['drafts'], True))
+            bucket = dict(originals=[], replies=[], trips=[], drafts=[])
+            bucket[field].append(item)
+            single = _dump(memory, derived, bucket['originals'], bucket['replies'],
+                           bucket['trips'], bucket['drafts'], True)
+            if len(single.encode('utf-8')) > max_bytes:
+                return (_dump(memory, derived, [], [], [], [], False),)
+            has_item = True
+    if has_item:
+        chunks.append(_dump(memory, derived, bucket['originals'], bucket['replies'],
+                            bucket['trips'], bucket['drafts'], True))
+    return tuple(chunks) if chunks else (_dump(memory, derived, [], [], [], [], False),)
 
 
 class ContextGiven:

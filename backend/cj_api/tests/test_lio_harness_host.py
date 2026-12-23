@@ -1139,6 +1139,88 @@ class UnderTheMemoryMask(unittest.TestCase):
         self.switch.start()
         self.assertEqual([kind for kind, _ in worker.events], ['text_delta', 'completed'])
 
+    def test_about_lio_clears_prior_turn_notes_and_large_model_context_is_chunked(self):
+        # Regression for #3546: `zh.quick` ('你是谁') hit cj_run_one_effect btree 2,704 B overflow via lio_context_given.
+        self.masks({'c1': self.mask()})
+        rows = [Row(f'm-{i}', T0 + timedelta(minutes=i), f'turn {i}', sequence=i + 1) for i in range(60)]
+        rows.append(Row('m-current', T0 + timedelta(minutes=61), '你是谁', reply=None, status='running', sequence=61))
+        self.given.begin('run-1')
+        worker = Worker([])
+        run('你是谁', worker, database=FakeDatabase(rows))
+        given_events = [v for k, v in worker.events if k == 'effect_committed' and v.startswith(self.given.CONTEXT_EFFECT)]
+        self.assertEqual(len(given_events), 1)
+        self.assertLessEqual(len(given_events[0].encode('utf-8')), self.given.MAX_EFFECT_BYTES)
+        parsed = self.given.parse_context(given_events[0])
+        self.assertEqual((parsed.originals, parsed.replies), (frozenset(), frozenset()))
+        # A normal model turn with 60 earlier turns chunks into index-safe events whose union is lossless.
+        self.given.forget('run-1')
+        self.given.begin('run-1')
+        rows[-1] = Row('m-current', T0 + timedelta(minutes=61), 'and now?', reply=None, status='running', sequence=61)
+        worker = Worker(['ok'])
+        run('and now?', worker, database=FakeDatabase(rows))
+        given_events = [v for k, v in worker.events if k == 'effect_committed' and v.startswith(self.given.CONTEXT_EFFECT)]
+        self.assertGreater(len(given_events), 2)
+        self.assertTrue(all(len(v.encode('utf-8')) <= self.given.MAX_EFFECT_BYTES for v in given_events))
+        from cj_api.lio_memory_mask import _merged
+        merged = _merged([self.given.parse_context(v) for v in given_events])
+        self.assertEqual(len(merged.originals), 60)
+        self.assertEqual(len(merged.replies), 60)
+
+    def test_partial_chunk_failure_poisons_context_record_incomplete(self):
+        self.given.forget('run-1')
+        self.given.begin('run-1')
+        self.given.note('run-1', originals=[f'm-{i}' for i in range(60)])
+        emitted, calls = [], 0
+
+        class FlakyWorker:
+            memory_run = None
+
+            def _event(self, binding, state, kind, value=''):
+                nonlocal calls
+                calls += 1
+                if kind == 'effect_committed' and calls == 2:
+                    raise RuntimeError('transient failure')
+                emitted.append((kind, value))
+                return state
+
+        run_obj = host._Run(FlakyWorker(), bound(1), object())
+        with self.assertLogs('cj_usage.audit', 'WARNING') as logs:
+            host.HarnessDispatch._record_given(None, run_obj)
+        self.assertEqual(len(emitted), 2)
+        self.assertIsNotNone(self.given.parse_context(emitted[0][1]))
+        self.assertIsNone(self.given.parse_context(emitted[1][1]))
+        self.assertEqual(logs.output, ['WARNING:cj_usage.audit:LIO_CONTEXT_GIVEN_PARTIAL run_id=run-1 chunk=1 error=RuntimeError'])
+        # A custom program overriding `about_lio` may read state, so prior turn notes are preserved.
+        self.masks({'c1': self.mask()})
+        self.given.forget('run-1')
+        self.given.begin('run-1')
+        rows = [Row('m-0', T0, 'hello', sequence=1),
+                Row('m-current', T0 + timedelta(minutes=1), '你是谁', reply=None, status='running', sequence=2)]
+        from cj_api.lio_harness.data import Reply
+        worker = Worker([])
+        run('你是谁', worker, database=FakeDatabase(rows),
+            programs={'about_lio': lambda request, state: Reply(state.history[0].text)})
+        given_events = [v for k, v in worker.events if k == 'effect_committed' and v.startswith(self.given.CONTEXT_EFFECT)]
+        self.assertEqual(len(given_events), 1)
+        self.assertEqual(self.given.parse_context(given_events[0]).originals, {self.given.message_digest('m-0')})
+        # When even the incomplete fallback fails after chunk 0 committed, raise instead of completing truncated.
+        self.given.begin('run-1')
+        self.given.note('run-1', originals=[f'm-{i}' for i in range(60)])
+        seen = 0
+
+        class BrokenAfterFirst:
+            memory_run = None
+
+            def _event(self, binding, state, kind, value=''):
+                nonlocal seen
+                seen += 1
+                if seen >= 2:
+                    raise RuntimeError('storage lost')
+                return state
+
+        with self.assertRaises(RuntimeError):
+            host.HarnessDispatch._record_given(None, host._Run(BrokenAfterFirst(), bound(1), object()))
+
     def test_a_turn_that_goes_back_leaves_its_notes_to_the_worker(self):
         """The old chain answers in the same RUN and the worker writes the record: this chain took nothing."""
         self.masks({'c1': self.mask()})

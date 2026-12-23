@@ -82,3 +82,31 @@ def test_more_than_the_bound_is_recorded_incomplete_and_never_trusted(on):
 ])
 def test_anything_but_an_exact_complete_record_is_none(value):
     assert g.parse_given(value) is None
+
+
+def test_split_effects_keeps_short_and_chunks_large_records_losslessly(on):
+    short = g.given_effect(run(['a', 'b']))
+    assert g.split_effects(short) == (short,)
+    assert g.split_effects('other-record') == ('other-record',)
+    ids = [f'item-{i}' for i in range(60)]
+    large = g.given_effect(run(ids))
+    assert len(large.encode('utf-8')) > 2704
+    chunks = g.split_effects(large)
+    assert len(chunks) > 2 and len(set(chunks)) == len(chunks)
+    collected = []
+    for chunk in chunks:
+        assert len(chunk.encode('utf-8')) <= g.MAX_EFFECT_BYTES
+        parsed = g.parse_given(chunk)
+        assert parsed is not None
+        collected.extend(parsed)
+    assert collected == [g.item_digest(i) for i in ids]
+
+
+def test_split_effects_collapses_oversized_incomplete_and_single_entry_overflow(on):
+    ids = [f'i{n}' for n in range(g.MAX_GIVEN + 1)]
+    large_incomplete = g.given_effect(run(ids))
+    assert len(large_incomplete.encode('utf-8')) > 2704
+    assert g.split_effects(large_incomplete) == (g.INCOMPLETE_EFFECT,)
+    assert g.parse_given(g.INCOMPLETE_EFFECT) is None
+    single = g.given_effect(run(['a']))
+    assert g.split_effects(single, max_bytes=40) == (g.INCOMPLETE_EFFECT,)

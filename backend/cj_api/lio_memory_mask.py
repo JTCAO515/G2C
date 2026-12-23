@@ -476,7 +476,9 @@ def _merged(context_records):
         return context_records[0]
     return ContextGiven(
         any(c.memory for c in context_records), frozenset().union(*(c.originals for c in context_records)),
-        frozenset().union(*(c.replies for c in context_records)), any(c.derived for c in context_records))
+        frozenset().union(*(c.replies for c in context_records)), any(c.derived for c in context_records),
+        frozenset().union(*(c.trips for c in context_records)),
+        frozenset().union(*(c.drafts for c in context_records)))
 
 
 def _withheld(mid, late, ever_stopped, active, given_records, context, stopped_originals, bad_digests):

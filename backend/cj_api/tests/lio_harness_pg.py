@@ -35,8 +35,8 @@ from cj_api.local_run_context import load_run_context
 from cj_api.local_worker_context import checker_for
 from cj_api.real_services import NATIONAL_TOOLS, RealServices, RealTools
 from cj_memory.given import GIVEN_EFFECT, SWITCH as MASK
-from cj_message.lio_context import IDENTITY_EN
-from cj_message.lio_context_given import CONTEXT_EFFECT, message_digest, parse_context
+from cj_message.lio_context import IDENTITY_EN, IDENTITY_ZH
+from cj_message.lio_context_given import CONTEXT_EFFECT, MAX_EFFECT_BYTES, message_digest, parse_context
 from cj_usage.authorization_budget import AuthorizationBudget
 from runtime_adapter.contract import encode
 from runtime_adapter.profiles import C0
@@ -70,7 +70,7 @@ class Lines(logging.Handler):
 
 
 TAGS = ('off', 'not-listed', 'run-bound', 'answered', 'lookup', 'program', 'cut-off', 'reask', 'reask-unsettled', 'masked', 'cross',
-        'budget', 'erased')
+        'budget', 'erased', 'large-context')
 SUBJECT = 'm4-synthetic-harness-'   # + tag: one account per case
 
 
@@ -109,6 +109,8 @@ def check_harness(api, _headers, database, auth, _subject, _scope, memory, root)
         # R-5 of #2687. The Memory mask on, a second message that is handed the first turn, then the first original is
         # erased (the erasure fence) and a third message is not.
         ('erased', {**LISTED, MASK: 'on'}, QUESTION, [ANSWER], 'new'),
+        # #3546: 26+ earlier turns (>3KB lio_context_given) hit cj_run_one_effect btree 2,704 B max unless chunked.
+        ('large-context', {**LISTED, MASK: 'on'}, QUESTION, [ANSWER], 'new'),
     )
     assert tuple(case[0] for case in cases) == TAGS
     for tag, environment, text, turns, chain in cases:
@@ -209,7 +211,7 @@ def check_harness(api, _headers, database, auth, _subject, _scope, memory, root)
             assert message['answer'] == ANSWER and len(packets) == 2
             # Both attempts settled: the first one's receipt is written before it is asked again (#2655).
             assert [(row['kind'], row['state']) for row in rows] == [('model', 'RECEIVED'), ('model', 'RECEIVED')]
-        elif tag in ('answered', 'masked', 'cross', 'budget', 'erased'):
+        elif tag in ('answered', 'masked', 'cross', 'budget', 'erased', 'large-context'):
             assert message['answer'] == ANSWER and len(packets) == 1
             assert [(row['kind'], row['state']) for row in rows] == [('model', 'RECEIVED')]
             assert audit.lines == [f'LIO_HARNESS_TURN run_id={binding.run_id} outcome=answered intent=general']
@@ -236,7 +238,7 @@ def check_harness(api, _headers, database, auth, _subject, _scope, memory, root)
             assert kinds[0] == 'started' and kinds[-2:] == ['text_delta', 'completed'], kinds
             refused_budget(api, headers, worker, database, auth, scope, quota, budget, audit, process, packets, pending, mid, binding)
             continue
-        if tag not in ('masked', 'cross', 'erased'):
+        if tag not in ('masked', 'cross', 'erased', 'large-context'):
             assert kinds[0] == 'started' and kinds[-2:] == ['text_delta', 'completed'], (tag, kinds)
             continue
         # With the mask on: the record of what the models were handed, then the record of the Memory items they were
@@ -249,6 +251,9 @@ def check_harness(api, _headers, database, auth, _subject, _scope, memory, root)
             True, frozenset(), frozenset(), False), first
         if tag == 'erased':
             erased_original(api, headers, worker, database, scope, audit, process, packets, pending, mid, cid)
+            continue
+        if tag == 'large-context':
+            large_context_effect(api, headers, worker, database, scope, audit, process, packets, pending, mid, cid)
             continue
         # A second message: in the same conversation (masked) or a new one (cross). The first question and its answer
         # are handed over under the mask (nothing stopped: kept as they are), and recorded.
@@ -455,6 +460,101 @@ def erased_original(api, headers, worker, database, scope, audit, process, packe
     assert raw['originals'] == [message_digest(second)] and raw['replies'] == [], records
     assert message_digest(mid) not in raw['originals'] + raw['replies'], records
     assert (raw['memory'], raw['derived'], raw['complete']) == (True, False, True), records
+
+
+def large_context_effect(api, headers, worker, database, scope, audit, process, packets, pending, mid, cid):
+    """#3546: >2,704 B lio_context_given / lio_memory_given must not overflow cj_run_one_effect btree v4 index."""
+    import psycopg
+    from cj_api.lio_memory_mask import _merged
+    from cj_memory import given as memory_given
+
+    def ask(message_id, text, canned, *, locale='en'):
+        before = len(packets)
+        pending[:] = [] if canned is None else [canned]
+        posted = api.post('/v2/lio/messages', headers=headers, content=encode(dict(
+            version='LIO-message.2', message_id=message_id, text=text, locale=locale, conversation_id=cid)))
+        assert posted.status_code == 200, posted.text
+        audit.lines.clear()
+        audit.masks.clear()
+        outcome, = process()
+        assert outcome.status == 'completed' and pending == [], (message_id, outcome.status, pending)
+        assert len(packets) == before + (0 if canned is None else 1), (message_id, len(packets), before)
+        return worker._binding(worker.messages.query(message_id).receipt)
+
+    prior = [mid]
+    for i in range(1, 48):
+        turn_id = f'{mid}-t{i}'
+        ask(turn_id, f'Tip {i} please?', f'Tip reply {i}.')
+        prior.append(turn_id)
+
+    # zh.quick ('你是谁') on an account with 48 earlier turns completes with one compact empty context record.
+    quick_id = f'{mid}-zh-quick'
+    quick = ask(quick_id, '你是谁', None, locale='zh')
+    assert audit.lines == [f'LIO_HARNESS_TURN run_id={quick.run_id} outcome=program intent=about_lio'], audit.lines
+    rows = api.get('/v2/lio/timeline', headers=headers, params={'conversation_id': cid}).json()['messages']
+    assert next(row for row in rows if row['message_id'] == quick_id)['answer'] == IDENTITY_ZH
+    quick_records = given_records(database, scope, quick.run_id)
+    quick_ctx = [value for value in quick_records if value.startswith(CONTEXT_EFFECT)]
+    assert len(quick_ctx) == 1 and len(quick_ctx[0].encode('utf-8')) <= MAX_EFFECT_BYTES, quick_ctx
+    parsed_quick = parse_context(quick_ctx[0])
+    assert parsed_quick is not None and (parsed_quick.originals, parsed_quick.replies) == (frozenset(), frozenset())
+    prior.append(quick_id)
+
+    # Unsplit 49-turn context payload (~3.7 KB even after pglz compression of equal lists, matching HK Beta 3,648 B)
+    # and 50-item memory payload MUST fail cj_run_one_effect btree v4 limit.
+    unsplit_ctx = CONTEXT_EFFECT + json.dumps(dict(
+        complete=True, derived=False, drafts=[], memory=True,
+        originals=sorted(message_digest(m) for m in prior),
+        replies=sorted(message_digest(m) for m in prior),
+        trips=[]), separators=(',', ':'), sort_keys=True)
+    unsplit_mem = memory_given.GIVEN_EFFECT + json.dumps(dict(
+        complete=True, item_sha256=[memory_given.item_digest(f'item-{i}') for i in range(50)]),
+        separators=(',', ':'), sort_keys=True)
+    with database.connect(scope) as db:
+        for label, raw in (('ctx', unsplit_ctx), ('mem', unsplit_mem)):
+            db.execute('SAVEPOINT sp_btree')
+            try:
+                db.execute("INSERT INTO cj_run_event(scope,run_id,sequence,event_id,kind,value) "
+                           "VALUES (%s,%s,999,'btree-fail','effect_committed',%s)", (scope, quick.run_id, raw))
+                raise AssertionError(f'{label} unexpectedly fit in cj_run_one_effect')
+            except psycopg.errors.ProgramLimitExceeded as exc:
+                assert 'exceeds btree version 4 maximum 2704 for index "cj_run_one_effect"' in str(exc), str(exc)
+                db.execute('ROLLBACK TO SAVEPOINT sp_btree')
+        # Chunked lio_memory_given fits cleanly and round-trips losslessly.
+        with patch.dict(os.environ, {MASK: 'on'}):
+            mem_chunks = memory_given.split_effects(unsplit_mem)
+        assert len(mem_chunks) >= 2
+        db.execute('SAVEPOINT sp_mem_chunks')
+        for idx, chunk in enumerate(mem_chunks, start=900):
+            assert len(chunk.encode('utf-8')) <= memory_given.MAX_EFFECT_BYTES
+            db.execute("INSERT INTO cj_run_event(scope,run_id,sequence,event_id,kind,value) "
+                       "VALUES (%s,%s,%s,%s,'effect_committed',%s)", (scope, quick.run_id, idx, f'mem-chunk-{idx}', chunk))
+        assert [d for chunk in mem_chunks for d in memory_given.parse_given(chunk)] == [
+            memory_given.item_digest(f'item-{i}') for i in range(50)]
+        db.execute('ROLLBACK TO SAVEPOINT sp_mem_chunks')
+
+    # Normal model turn with 49 earlier turns completes, chunks lio_context_given losslessly, and keeps uniqueness.
+    big = ask(f'{mid}-big', 'Any other ideas?', SECOND_ANSWER)
+    big_records = given_records(database, scope, big.run_id)
+    big_ctx = [value for value in big_records if value.startswith(CONTEXT_EFFECT)]
+    assert len(big_ctx) >= 2, big_ctx
+    assert all(len(value.encode('utf-8')) <= MAX_EFFECT_BYTES for value in big_ctx)
+    merged = _merged([parse_context(value) for value in big_ctx])
+    assert merged is not None and merged.originals == {message_digest(m) for m in prior}
+    assert merged.replies == {message_digest(m) for m in prior}
+    with database.connect(scope) as db:
+        db.execute('SAVEPOINT sp_dup')
+        try:
+            db.execute("INSERT INTO cj_run_event(scope,run_id,sequence,event_id,kind,value) "
+                       "VALUES (%s,%s,998,'btree-dup','effect_committed',%s)", (scope, big.run_id, big_ctx[0]))
+            raise AssertionError('duplicate chunk bypassed cj_run_one_effect')
+        except psycopg.errors.UniqueViolation:
+            db.execute('ROLLBACK TO SAVEPOINT sp_dup')
+
+    # One more turn forces read_mask to read and merge the multi-chunk lio_context_given rows from Postgres.
+    ask(f'{mid}-after-big', 'Thanks, anything else?', AFTER_LOOKUP)
+    assert not any('UNAVAILABLE' in line or 'STALE' in line for line in audit.masks), audit.masks
+    assert any(line.startswith('LIO_MEMORY_MASK ') for line in audit.masks), audit.masks
 
 
 def given_records(database, scope, run_id):

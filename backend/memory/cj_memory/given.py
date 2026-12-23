@@ -20,6 +20,8 @@ import re
 SWITCH = 'CJ_LIO_MEMORY_MASK'
 GIVEN_EFFECT = 'lio_memory_given:'
 MAX_GIVEN = 200
+MAX_EFFECT_BYTES = 1800  # stay safely under Postgres B-Tree v4 2,704 B max on cj_run_one_effect (scope + run_id + value)
+INCOMPLETE_EFFECT = GIVEN_EFFECT + '{"complete":false,"item_sha256":[]}'
 _ITEM_ID = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}')
 _DIGEST = re.compile(r'[0-9a-f]{64}')
 
@@ -69,6 +71,42 @@ def given_effect(run, keep=None, *, given=True):
         return None
     value = dict(item_sha256=[item_digest(i) for i in ids[:MAX_GIVEN]], complete=len(ids) <= MAX_GIVEN)
     return GIVEN_EFFECT + json.dumps(value, separators=(',', ':'), sort_keys=True)
+
+
+def _dump(digests, complete):
+    return GIVEN_EFFECT + json.dumps(dict(item_sha256=digests, complete=complete), separators=(',', ':'), sort_keys=True)
+
+
+def split_effects(value, *, max_bytes=MAX_EFFECT_BYTES):
+    """Split a `lio_memory_given:` effect into disjoint index-safe chunks (each <= `max_bytes` UTF-8 bytes).
+    Single records that already fit and non-matching strings are returned unchanged as `(value,)`.
+    Incomplete records past `max_bytes` collapse to `INCOMPLETE_EFFECT` because readers ignore their entries anyway."""
+    if type(value) is not str or not value.startswith(GIVEN_EFFECT) or len(value.encode('utf-8')) <= max_bytes:
+        return (value,)
+    try:
+        record = json.loads(value.removeprefix(GIVEN_EFFECT))
+    except ValueError:
+        return (value,)
+    if (type(record) is not dict or set(record) != {'item_sha256', 'complete'}
+            or type(record['complete']) is not bool or type(record['item_sha256']) is not list):
+        return (value,)
+    if record['complete'] is not True:
+        return (INCOMPLETE_EFFECT,)
+    chunks, bucket = [], []
+    for digest in record['item_sha256']:
+        bucket.append(digest)
+        if len(_dump(bucket, True).encode('utf-8')) <= max_bytes:
+            continue
+        bucket.pop()
+        if not bucket:
+            return (INCOMPLETE_EFFECT,)
+        chunks.append(_dump(bucket, True))
+        bucket = [digest]
+        if len(_dump(bucket, True).encode('utf-8')) > max_bytes:
+            return (INCOMPLETE_EFFECT,)
+    if bucket:
+        chunks.append(_dump(bucket, True))
+    return tuple(chunks) if chunks else (INCOMPLETE_EFFECT,)
 
 
 def parse_given(value):

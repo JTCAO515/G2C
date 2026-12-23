@@ -151,25 +151,56 @@ def _records(worker, binding, state, *, listed):
         return state
     run = getattr(worker, 'memory_run', None)
     if listed:
+        partial = False
         try:
+            from cj_memory.given import INCOMPLETE_EFFECT, split_effects
             from cj_message.lio_plan_memory import kept_item
             record = given_effect(run, keep=kept_item)
             if record is not None:
-                state = worker._event(binding, state, 'effect_committed', record)
+                for index, chunk in enumerate(split_effects(record)):
+                    try:
+                        state = worker._event(binding, state, 'effect_committed', chunk)
+                    except _NEVER_SWALLOWED:
+                        raise
+                    except Exception as error:
+                        if index:
+                            partial = True
+                            state = worker._event(binding, state, 'effect_committed', INCOMPLETE_EFFECT)
+                            _AUDIT.warning('LIO_MEMORY_GIVEN_PARTIAL run_id=%s chunk=%d error=%s',
+                                           binding.run_id, index, type(error).__name__)
+                            break
+                        raise
         except _NEVER_SWALLOWED:
             raise
         except Exception as error:
+            if partial:
+                raise
             _AUDIT.info('LIO_MEMORY_GIVEN_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
+    partial = False
     try:
-        from cj_message.lio_context_given import take
+        from cj_message.lio_context_given import incomplete_effect, split_effects, take
         # `memory`: whether this reply showed Memory items. Only a list answer did; without its given record (above
         # failed or unreadable) the reply keeps the rule before records.
         record = take(binding.run_id, memory=listed)
         if record is not None:
-            state = worker._event(binding, state, 'effect_committed', record)
+            for index, chunk in enumerate(split_effects(record)):
+                try:
+                    state = worker._event(binding, state, 'effect_committed', chunk)
+                except _NEVER_SWALLOWED:
+                    raise
+                except Exception as error:
+                    if index:
+                        partial = True
+                        state = worker._event(binding, state, 'effect_committed', incomplete_effect(record))
+                        _AUDIT.warning('LIO_CONTEXT_GIVEN_PARTIAL run_id=%s chunk=%d error=%s',
+                                       binding.run_id, index, type(error).__name__)
+                        break
+                    raise
     except _NEVER_SWALLOWED:
         raise
     except Exception as error:
+        if partial:
+            raise
         _AUDIT.info('LIO_CONTEXT_GIVEN_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
     return state
 
