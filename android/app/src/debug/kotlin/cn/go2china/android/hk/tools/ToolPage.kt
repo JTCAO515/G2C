@@ -134,6 +134,7 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
     val scope = rememberCoroutineScope()
     val focus = LocalFocusManager.current
     val route = path.last()
+    val diet = if (tool == Tool.Menu) remember(client,route) { MenuDiet(client) } else null
     val values = remember {
         tool.fields.map { it to (route.nearbyFilters[it] ?: initial[it] ?: taxi[it]?.coordinates ?: it.default()) }.toMutableStateMap()
     }
@@ -196,6 +197,7 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
         val source = values[Source]
         key(source) {
             MediaPicker(true, !busy, media, example = samples?.let { { it.photo(tool, source) } }) {
+                if (media != null || it == null) diet?.clear()
                 reset()
                 media = it
             }
@@ -245,13 +247,14 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
         LinearProgressIndicator(Modifier.fillMaxWidth())
         if (!nav.isProbe) Note(t("离开不会撤销已发送的请求。", "Leaving will not undo a sent request."))
     }
+    if (diet != null) MenuDietPanel(diet,enabled = !busy)
     if (tool == Tool.Estimate || tool == Tool.TaxiLink) {
         taxi[Drop]?.takeIf { it.coordinates == values[Drop] }?.address?.let { DriverCard(it) }
     }
     receipt?.let { result ->
         if (client.isCurrent() && allowed(tool)) key(result) {
             val later = tool == Tool.Transport && values[Modes] != "flight" && values[Period] != "morning"
-            ReceiptView(result, later)
+            ReceiptView(result, later, diet)
             val cards = result.report?.cards.orEmpty()
             val lines = cards.mapNotNull { it.translation }.joinToString("\n") { it.translated }
             if (askPhoto && lines.isNotBlank()) Button(onClick = {
@@ -301,7 +304,7 @@ internal fun Toolkit.LinkButton(link: Link) {
 }
 
 @Composable
-internal fun Toolkit.ReceiptView(receipt: Receipt, laterTrain: Boolean = false) {
+internal fun Toolkit.ReceiptView(receipt: Receipt, laterTrain: Boolean = false, diet: MenuDiet? = null) {
     receipt.error?.let { code ->
         val message = if (nav.isProbe && (receipt.status == 404 || code == "not_enabled" || code == "unsupported_media"))
             t("没有匹配的离线示例，请选用本页样例。", "No matching offline example. Choose a sample on this page.")
@@ -328,6 +331,10 @@ internal fun Toolkit.ReceiptView(receipt: Receipt, laterTrain: Boolean = false) 
         report.pcm?.let { PlaySpeech(client, it, zh) }
         if (report.cards.isEmpty() && report.pcm == null) Text(t("没有结果", "No results"))
         var order by remember(report) { mutableStateOf(MenuOrder()) }
+        fun adjust(dish: Dish,delta: Int) {
+            diet?.cancel()
+            order = order.adjust(dish,delta)
+        }
         val rideOptions = remember(report) {
             report.cards.mapNotNull { card -> card.taxiPoint?.let { RidePoint(it, card.driverAddress) } }
         }
@@ -350,13 +357,14 @@ internal fun Toolkit.ReceiptView(receipt: Receipt, laterTrain: Boolean = false) 
                         }
                     }
                     card.dish?.let { dish ->
+                        if (diet != null) DishDietCheck(diet)
                         val count = order.quantity(dish)
-                        if (count == 0) TextButton({ order = order.adjust(dish, 1) }) {
+                        if (count == 0) TextButton({ adjust(dish,1) }) {
                             Text(t("加入点单卡", "Add to order card"))
                         } else Row(verticalAlignment = Alignment.CenterVertically) {
-                            TextButton({ order = order.adjust(dish, -1) }) { Text("−") }
+                            TextButton({ adjust(dish,-1) }) { Text("−") }
                             Text("× $count")
-                            TextButton({ order = order.adjust(dish, 1) }, enabled = count < 20) { Text("+") }
+                            TextButton({ adjust(dish,1) }, enabled = count < 20) { Text("+") }
                         }
                     }
                     card.driverAddress?.let { DriverCard(it) }
@@ -390,8 +398,12 @@ internal fun Toolkit.ReceiptView(receipt: Receipt, laterTrain: Boolean = false) 
             val count = order.unpriced
             if (count > 0) Note(t("另有 ${count} 项价格待确认，未计入小计。", "Prices still to confirm · $count excluded from subtotal."))
             Note(t("请与店员确认过敏原和总价，尚未下单。", "Confirm allergens and the total with staff. Nothing has been ordered."))
-            ShowChinese(t("向店员出示", "Show staff"), "请帮我确认这些菜和价格，谢谢。", order.chinese,
-                "请确认配料和做法。此卡不保证食品安全，也没有下单或付款。")
+            if (diet != null && !diet.choices.empty) {
+                MenuDietStaff(diet,order)
+            } else {
+                ShowChinese(t("向店员出示", "Show staff"), "请帮我确认这些菜和价格，谢谢。", order.chinese,
+                    "请确认配料、做法及交叉接触风险。此卡不保证食品安全，也没有下单或付款。")
+            }
         }
     }
     if (!nav.isProbe && (receipt.requestId != null || receipt.trace != null)) {
