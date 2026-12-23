@@ -26,6 +26,7 @@ export default async function V2HoldoutPage() {
 
       <section className="card" style={{ marginBlock: 16 }}>
         <h2 style={{ marginTop: 0 }}>三集防污染隔离校验（ID / 归一化文本哈希 / 零 PII）</h2>
+        <div className="v2-table-scroll">
         <table>
           <thead>
             <tr>
@@ -64,10 +65,12 @@ export default async function V2HoldoutPage() {
             ))}
           </tbody>
         </table>
+        </div>
       </section>
 
       <section className="card">
         <h2 style={{ marginTop: 0 }}>脱敏盲测门禁记录（不含任何题面与错误明细）</h2>
+        <div className="v2-table-scroll">
         <table>
           <thead>
             <tr>
@@ -108,12 +111,15 @@ export default async function V2HoldoutPage() {
             ))}
           </tbody>
         </table>
+        </div>
 
         <div className="small muted" style={{ marginTop: 12 }}>
-          聚合硬断言维度（主候选 <code>{primaryGate?.candidate_id ?? '—'}</code>）：
-          {' '}{Object.entries(primaryGate?.hard_breakdown ?? {}).map(([k, v]) => (
-            <span key={k} style={{ marginRight: 12 }}>{HARD_CHECK_LABELS[k] ?? k}: <b>{fmt(v, 0)}%</b></span>
-          ))}
+          <div>聚合硬断言维度（主候选 <code>{primaryGate?.candidate_id ?? '—'}</code>）：</div>
+          <div className="v2-pill-grid" style={{ marginTop: 6 }}>
+            {Object.entries(primaryGate?.hard_breakdown ?? {}).map(([k, v]) => (
+              <span key={k} className="tag">{HARD_CHECK_LABELS[k] ?? k}: <b>{fmt(v, 0)}%</b></span>
+            ))}
+          </div>
         </div>
       </section>
     </div>

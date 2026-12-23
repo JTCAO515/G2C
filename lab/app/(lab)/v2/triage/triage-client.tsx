@@ -295,7 +295,7 @@ export function TriageClient({
             合入正式题集前须由 Python <code>verify_split_isolation()</code> 复核三集零泄露。
           </div>
         </div>
-        <span className="tag accent">快捷键：P / F / N</span>
+        <span className="tag accent v2-kbd-hint">快捷键：P / F / N</span>
       </header>
 
       <div className="v2-two-col" style={{ marginTop: 12 }}>
@@ -345,8 +345,7 @@ export function TriageClient({
                         <button
                           key={def.key}
                           type="button"
-                          className={`tag ${yes ? 'good' : 'bad'}`}
-                          style={{ cursor: 'pointer', border: '1px solid currentColor' }}
+                          className={`tag v2-pill-toggle ${yes ? 'good' : 'bad'}`}
                           aria-pressed={yes}
                           onClick={() => setBinaryChecks((prev) => ({ ...prev, [def.key]: !prev[def.key] }))}
                         >
@@ -356,7 +355,7 @@ export function TriageClient({
                     })}
                   </div>
                 </div>
-                <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <label className="v2-checkbox-row" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <input type="checkbox" checked={syncToCal} onChange={(e) => setSyncToCal(e.target.checked)} />
                   <span className="small">同步喂入黄金校准集（<code>jt_signed</code>）</span>
                 </label>
@@ -369,30 +368,30 @@ export function TriageClient({
                   />
                 </label>
               </div>
-              <div className="actions" style={{ marginTop: 12 }}>
+              <div className="v2-decision-actions" style={{ marginTop: 12 }}>
                 <button type="button" className="button v2-btn-pass" disabled={busy} onClick={() => void recordDecision(true)}>
-                  ✓ Pass (P)
+                  ✓ 通过 Pass<span className="v2-kbd-hint"> (P)</span>
                 </button>
                 <button type="button" className="button v2-btn-fail" disabled={busy} onClick={() => void recordDecision(false)}>
-                  ✗ Fail (F)
+                  ✗ 不通过 Fail<span className="v2-kbd-hint"> (F)</span>
+                </button>
+                <button type="button" className="button" onClick={() => setCursor((c) => (c + 1) % flatItems.length)}>
+                  跳过 / 下一条<span className="v2-kbd-hint"> (N)</span>
                 </button>
                 <select value={targetSplit} onChange={(e) => setTargetSplit(e.target.value as 'dev' | 'val')} aria-label="目标题集">
                   <option value="dev">目标：DEV</option>
                   <option value="val">目标：VAL</option>
                 </select>
-                <button type="button" className="button" disabled={busy} onClick={() => void promoteActive()}>
-                  一键转回归题草案
-                </button>
-                <button type="button" className="button" onClick={() => setCursor((c) => (c + 1) % flatItems.length)}>
-                  下一条 (N)
+                <button type="button" className="button v2-action-full" disabled={busy} onClick={() => void promoteActive()}>
+                  一键入库 · 转回归题草案
                 </button>
               </div>
             </>
           ) : (
             <p className="small muted">当前无待抽审失败样本。</p>
           )}
-          {msg && <p className="small" style={{ color: 'var(--good)', marginBottom: 0 }}>{msg}</p>}
-          {err && <p className="small" style={{ color: '#9e2a2b', marginBottom: 0 }}>{err}</p>}
+          {msg && <p className="small v2-good-text">{msg}</p>}
+          {err && <p className="small v2-error-text">{err}</p>}
         </section>
 
         <section className="card">
@@ -402,10 +401,10 @@ export function TriageClient({
             <code>source_review_expires_at</code> ≤ 30 天、<b>严禁携带 <code>raw_transcript</code> / <code>saved_memory</code> / 未脱敏 PII</b>、禁止目标 <code>sealed_holdout</code>。
           </p>
           <textarea
-            rows={14}
+            rows={10}
             value={badcaseJson}
             onChange={(e) => setBadcaseJson(e.target.value)}
-            style={{ width: '100%', fontFamily: 'ui-monospace, monospace', fontSize: 12 }}
+            className="v2-json-input"
             aria-label="g2c-liolab-fictionalized-case.1 JSON 输入"
           />
           <div className="actions" style={{ marginTop: 10 }}>
@@ -414,15 +413,19 @@ export function TriageClient({
             </button>
           </div>
           {lastDraft && (
-            <pre className="small" style={{ marginTop: 12, padding: 10, background: 'var(--bg)', borderRadius: 8, overflowX: 'auto', border: '1px solid var(--line)' }}>
-              {JSON.stringify(lastDraft, null, 2)}
-            </pre>
+            <details className="v2-json-details" style={{ marginTop: 12 }}>
+              <summary>展开最近生成草案 JSON</summary>
+              <pre className="small v2-json-pre">
+                {JSON.stringify(lastDraft, null, 2)}
+              </pre>
+            </details>
           )}
         </section>
       </div>
 
       <section className="card" style={{ marginTop: 16 }}>
         <h2 style={{ marginTop: 0 }}>Top 失败模式聚类（仅 Dev / Val）</h2>
+        <div className="v2-table-scroll">
         <table>
           <thead>
             <tr>
@@ -453,6 +456,7 @@ export function TriageClient({
             })}
           </tbody>
         </table>
+        </div>
       </section>
 
       <div className="v2-two-col" style={{ marginTop: 16 }}>
@@ -461,6 +465,7 @@ export function TriageClient({
           {decisions.length === 0 ? (
             <p className="small muted">尚未写入 DB 抽审记录。</p>
           ) : (
+            <div className="v2-table-scroll">
             <table>
               <thead>
                 <tr><th>病例</th><th>Split</th><th>JT</th><th>校准同步</th><th>期望</th></tr>
@@ -477,6 +482,7 @@ export function TriageClient({
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </section>
 
@@ -485,6 +491,7 @@ export function TriageClient({
           {promoted.length === 0 ? (
             <p className="small muted">尚未沉淀回归题草案。</p>
           ) : (
+            <div className="v2-table-scroll">
             <table>
               <thead>
                 <tr><th>新病例 ID</th><th>目标</th><th>来源</th><th>哈希</th></tr>
@@ -500,6 +507,7 @@ export function TriageClient({
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </section>
       </div>
