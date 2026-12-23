@@ -44,6 +44,9 @@ CJ_GUARD_MODEL_OPEN_SECONDS	服务端	运维与性能	可装配 Worker	模型熔
 CJ_GUARD_MODEL_RATE	服务端	运维与性能	可装配 Worker	模型出站速率	Worker	0.1–1000，缺省 10 次/秒	EXTERNAL_GUARD。动态构造的名字，HK 热更/secret 加载名单未登记	路径待证	本地合成故障或流量结果。活动宿主的写入路径未知	先证明写入路径和兼容镜像，沿已批准原路径恢复。工作台只读		backend/cj_api/external_guard.py:157
 CJ_HOTEL_INTERNAL_SUBJECTS_JSON	服务端	旅行服务与业务	HK Beta	限定酒店查询工具启用范围	Worker	受邀账号 JSON 范围。缺省无此配置。具体启用条件见消费端	相应地图出口、配额及资料有效期。禁止读取或展示名单	不可直接更改	合成范围内外走端点/relay 的可用性。工具注册不是业务成功	保留原有控制面。经责任人授权，按原入口恢复并复核		deploy/hk/hotel_relay.py:227
 CJ_HOT_SWITCHES	服务端	运维与性能	HK Beta	启用 HUP 热更基础设施	API+Worker	0 / 1，缺省 0	受审挂载、权限、无重复配置、API 多进程与 worker 重执行	重建服务	已有启用后的启动摘要和轮换日志。加每实例证据	用原批准流程恢复上一配置，重建涉及角色并复核。数据变化另核		deploy/hk/hot_switches.py:33
+CJ_I18N_7LANG	服务端	对话与呈现	HK Beta	启用 7 语种全球化主开关	API+Worker	off / on，缺省 off	迁移 0077 与 CJ_I18N_ENABLED_LOCALES。高风险词库未母语复核前自动回退英文	条件热更或重建	合成多语种会话核对语种探测、回退与安全词库英文兜底	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/i18n_locales.py:35
+CJ_I18N_ENABLED_LOCALES	服务端	对话与呈现	HK Beta	指定 7 语种开放语种子集	API+Worker	逗号分隔 zh/en/fr/ja/ru/es/ko 子集，缺省仅 zh/en	需同时开启 CJ_I18N_7LANG=on，非法值 fail-closed 回退 zh/en	条件热更或重建	核对 enabled_locales 与未开放语种回退 en	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/i18n_locales.py:36
+CJ_I18N_PIVOT_SAFETY	服务端	对话与呈现	HK Beta	控制 7 语种安全枢纽检查模式	Worker	off / observe / on，缺省 off	CJ_I18N_7LANG 与审定安全词库，非法值 fail-closed 为 off	条件热更或重建	核对 pivot_safety_mode 三态与非法值回退	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/i18n_locales.py:37
 CJ_JOURNEY	服务端	行程与提醒	HK Beta	JOURNEY@1 API 路由	API	off / on，缺省 off	#2789、迁移及客户端。操作仍须旅客确认	条件热更或重建	接口与一账号单有效旅程规则	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/journey_routes.py:52
 CJ_LIO_ALLERGY_NO_GUARANTEE	服务端	对话与呈现	HK Beta	过敏回答替换无依据的保证	Worker	0 / 1，缺省 0	过敏上下文，旧链与新链	条件热更或重建	合成餐饮回合的固定替换及非过敏对照	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/message/cj_message/lio_safety.py:584
 CJ_LIO_ANSWER_LAYOUT	服务端	对话与呈现	HK Beta	选择回答排版	API+Worker	flat / one-screen，缺省 flat	one-screen 必须有有效受邀名单。App 排版能力	条件热更或重建	渲染用 wire 布局及名单外对照	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_answer_layout.py:20
@@ -89,6 +92,7 @@ CJ_LIO_MEMORY_GUARD	服务端	记忆、隐私与擦除	HK Beta	控制对话记�
 CJ_LIO_MEMORY_MASK	服务端	记忆、隐私与擦除	HK Beta	按停用条目收窄回复和遮蔽来源	Worker	off / on，缺省 off	P-3、擦除后引用边界	条件热更或重建	以合成材料证实外发上下文边界	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/memory/cj_memory/given.py:32
 CJ_LIO_MEMORY_MODEL_V3	服务端	记忆、隐私与擦除	HK Beta	跳过私密回合并按受控标签发布提取结果	Worker	off / on，缺省 off	记忆提取链、迁移及 ADR-0015。曾开后的关闭先报告	条件热更或重建	实际提取/存储和敏感负例	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_memory_v3.py:20
 CJ_LIO_MEMORY_PREFILTER	服务端	记忆、隐私与擦除	HK Beta	记忆接口查询预筛	API	0 / 1，缺省 0	同一 owner 和查询规则	条件热更或重建	相同授权结果及读路径计时	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_memory_routes.py:74
+CJ_LIO_MEMORY_PROSE	服务端	记忆、隐私与擦除	HK Beta	记忆散文化呈现与压缩（#2668）	Worker	off / on，缺省 off	既有记忆边界与围栏规则，非法值 fail-closed 为 off	条件热更或重建	合成记忆核对 prose_enabled 与敏感词围栏不变	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_memory_prose.py:41
 CJ_LIO_MEMORY_SAVE_PROOF	服务端	记忆、隐私与擦除	HK Beta	仅有同 RUN 保存证据时保留已保存断言	Worker	off / on，缺省 off	MEMORY_STATUS 与 MEMORY_GUARD	条件热更或重建	有/无同 RUN 回执和文本结果	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/message/cj_message/lio_memory_save_proof.py:64
 CJ_LIO_MEMORY_STATUS	服务端	记忆、隐私与擦除	HK Beta	共享记忆状态措辞和 API 改写	API+Worker	off / on，缺省 off	两角色一致，同时核对模型与渲染	条件热更或重建	新旧链输出和 API 展示各自读回	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/message/cj_message/lio_plan_memory.py:123
 CJ_LIO_MEMORY_USED	服务端	记忆、隐私与擦除	HK Beta	产出本轮使用过的记忆标签	API+Worker	off / on，缺省 off	有效读取、响应客户端与隐私限制	条件热更或重建	只用合成条目查 wire 和删除后不再出现	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/memory/cj_memory/titles.py:31
