@@ -73,17 +73,28 @@ def sha256_digest(value: Any) -> str:
 
 
 def default_calibration_meta() -> dict[str, Any]:
-    """Uncalibrated binary rubric metadata gate (awaits L2-W2 JT golden calibration set)."""
+    """Uncalibrated binary rubric metadata gate (cleared only by L2-W2 JT golden calibration set)."""
     return {
         "status": "uncalibrated",
         "calibrated": False,
+        "promotion_eligible": False,
         "tpr": None,
         "tnr": None,
+        "balanced_accuracy": None,
+        "cohens_kappa": None,
         "sample_size": 0,
+        "signed_sample_size": 0,
+        "demo_sample_size": 0,
         "target_golden_set": CALIBRATION_TARGET_SAMPLES,
+        "thresholds": {
+            "min_samples": CALIBRATION_TARGET_SAMPLES,
+            "min_tpr": 0.85,
+            "min_tnr": 0.85,
+        },
+        "blocking_reasons": [f"insufficient_samples:0<{CALIBRATION_TARGET_SAMPLES}"],
         "judge_id": "deterministic-rubric-contract-v1",
         "gate_note": (
-            "未校准（默认门禁拦截进化放行）：等待 L2-W2 JT 50–100 条黄金样本校准 TPR/TNR 后方可作为晋级依据。"
+            "未校准（默认门禁拦截进化放行）：等待 JT 50–100 条黄金样本签字校准 TPR/TNR 后方可作为晋级依据。"
         ),
     }
 

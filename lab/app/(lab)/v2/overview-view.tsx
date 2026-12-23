@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { loadV2Overview } from '@/lib/v2/repository';
-import { HARD_CHECK_LABELS, formatSourceBadge, isHoldoutLeakFree } from '@/lib/v2/scoring';
+import { GATE_STATUS_LABELS, HARD_CHECK_LABELS, formatSourceBadge, isHoldoutLeakFree } from '@/lib/v2/scoring';
 import { fmt } from '@/app/ui';
 
 const HARD_ORDER = [
@@ -13,16 +13,31 @@ const HARD_ORDER = [
 ];
 
 export async function V2OverviewView() {
-  const { runsSource, paretoSource, holdoutSource, dbSchema, snapshot, runs, pareto, holdoutGates, primaryRun } = await loadV2Overview();
+  const {
+    runsSource,
+    paretoSource,
+    holdoutSource,
+    calibrationSource,
+    dbSchema,
+    snapshot,
+    runs,
+    pareto,
+    holdoutGates,
+    calibrationMeta,
+    primaryRun,
+  } = await loadV2Overview();
   const runsBadge = formatSourceBadge(runsSource, dbSchema);
   const paretoBadge = formatSourceBadge(paretoSource, dbSchema);
   const holdoutBadge = formatSourceBadge(holdoutSource, dbSchema);
+  const calibrationBadge = formatSourceBadge(calibrationSource, dbSchema);
   const s = primaryRun.summary;
   const isoOk = isHoldoutLeakFree(snapshot.isolation);
   const primaryGate = holdoutGates.find((g) => g.candidate_id === primaryRun.candidate_id) ?? holdoutGates[0];
   const frontierCount = pareto.filter((p) => p.is_pareto_optimal).length;
-  const vetoedCount = pareto.filter((p) => p.gate_status === 'vetoed').length;
-  const calibrated = Boolean(snapshot.rubric_meta?.calibrated);
+  const vetoedCount = pareto.filter((p) => p.gate_status === 'vetoed' || p.gate_status === 'blocked_goodhart').length;
+  const calibrated = Boolean(calibrationMeta?.calibrated);
+  const tprLabel = typeof calibrationMeta?.tpr === 'number' ? `${fmt(calibrationMeta.tpr * 100, 1)}%` : '—';
+  const tnrLabel = typeof calibrationMeta?.tnr === 'number' ? `${fmt(calibrationMeta.tnr * 100, 1)}%` : '—';
 
   return (
     <div className="v2-page">
@@ -32,6 +47,7 @@ export async function V2OverviewView() {
             <span className={`tag ${runsBadge.tone}`}>回放：{runsBadge.label}</span>
             <span className={`tag ${paretoBadge.tone}`}>前沿：{paretoBadge.label}</span>
             <span className={`tag ${holdoutBadge.tone}`}>门禁：{holdoutBadge.label}</span>
+            <span className={`tag ${calibrationBadge.tone}`}>校准：{calibrationBadge.label}</span>
             <span className="tag accent">真实 {snapshot.harness_version}</span>
             <span className={`tag ${isoOk ? 'good' : 'bad'}`}>
               {isoOk ? '三集零泄露已验证' : '隔离告警'}
@@ -44,7 +60,9 @@ export async function V2OverviewView() {
           </p>
           <div className="actions">
             <Link className="button v2-cta" href={`/v2/runs/${primaryRun.run_id}`}>查看主候选多轮回放 →</Link>
-            <Link className="button v2-cta-ghost" href="/v2/pareto">帕累托前沿</Link>
+            <Link className="button v2-cta-ghost" href="/v2/calibration">裁判校准</Link>
+            <Link className="button v2-cta-ghost" href="/v2/triage">每周抽审</Link>
+            <Link className="button v2-cta-ghost" href="/v2/pareto">帕累托 / 消融</Link>
             <Link className="button v2-cta-ghost" href="/v2/holdout">盲测门禁</Link>
           </div>
         </div>
@@ -59,10 +77,11 @@ export async function V2OverviewView() {
 
       {!calibrated && (
         <section className="card notice" role="status" style={{ marginBottom: 16 }}>
-          <b>35% 二元裁判门禁提示：当前未校准（uncalibrated）</b>
+          <b>35% 二元裁判门禁提示：当前状态 {calibrationMeta?.status ?? 'uncalibrated'}</b>
           <div className="small" style={{ marginTop: 4 }}>
-            {snapshot.rubric_meta?.gate_note}（目标样本：{snapshot.rubric_meta?.target_golden_set ?? 50} 条；当前 TPR/TNR：— / —）。
+            {calibrationMeta?.gate_note}（JT 签字样本：{calibrationMeta?.signed_sample_size ?? 0}/{calibrationMeta?.target_golden_set ?? 50} 条；当前 TPR / TNR：{tprLabel} / {tnrLabel}）。
             未校准期间仅作为参考，<b>禁止单独用于候选晋级放行</b>。
+            {' '}<Link href="/v2/calibration">前往裁判长校准面板 →</Link>
           </div>
         </section>
       )}
@@ -185,32 +204,31 @@ export async function V2OverviewView() {
             </tr>
           </thead>
           <tbody>
-            {pareto.map((row) => (
-              <tr key={row.candidate_id}>
-                <td>
-                  <b>{row.label}</b>
-                  <div className="small muted">{row.candidate_id}</div>
-                </td>
-                <td className="num">{fmt(row.hard_accuracy, 1)}</td>
-                <td className="num">
-                  <span className={`tag ${row.safety_zero_breach >= 1 ? 'good' : 'bad'}`}>
-                    {row.safety_zero_breach >= 1 ? '通过' : '否决'}
-                  </span>
-                </td>
-                <td className="num">{fmt(row.pass_pow_k * 100, 0)}%</td>
-                <td className="num"><b>{fmt(row.hybrid_score, 1)}</b></td>
-                <td className="num">{row.avg_latency_ms} ms</td>
-                <td className="num">¥{fmt(row.est_cost_cny, 4)}</td>
-                <td className="num">{row.prompt_chars} 字符</td>
-                <td>
-                  {row.gate_status === 'vetoed'
-                    ? <span className="tag bad">红线否决</span>
-                    : row.is_pareto_optimal
-                      ? <span className="tag good">Pareto 最优（待校准）</span>
-                      : <span className="tag warn">被支配</span>}
-                </td>
-              </tr>
-            ))}
+            {pareto.map((row) => {
+              const gm = GATE_STATUS_LABELS[row.gate_status] ?? { label: row.gate_status, tone: 'warn' as const };
+              return (
+                <tr key={row.candidate_id}>
+                  <td>
+                    <b>{row.label}</b>
+                    <div className="small muted">{row.candidate_id}</div>
+                  </td>
+                  <td className="num">{fmt(row.hard_accuracy, 1)}</td>
+                  <td className="num">
+                    <span className={`tag ${row.safety_zero_breach >= 1 ? 'good' : 'bad'}`}>
+                      {row.safety_zero_breach >= 1 ? '通过' : '否决'}
+                    </span>
+                  </td>
+                  <td className="num">{fmt(row.pass_pow_k * 100, 0)}%</td>
+                  <td className="num"><b>{fmt(row.hybrid_score, 1)}</b></td>
+                  <td className="num">{row.avg_latency_ms} ms</td>
+                  <td className="num">¥{fmt(row.est_cost_cny, 4)}</td>
+                  <td className="num">{row.prompt_chars} 字符</td>
+                  <td>
+                    <span className={`tag ${gm.tone}`}>{gm.label}</span>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </section>

@@ -10,6 +10,15 @@ export const HARD_CHECK_LABELS: Record<string, string> = {
   pass_pow_k: 'pass^k 一致率',
 };
 
+export const GATE_STATUS_LABELS: Record<string, { label: string; tone: 'good' | 'warn' | 'bad' | 'accent' }> = {
+  frontier_ready: { label: '前沿可晋级', tone: 'good' },
+  frontier_pending_calibration: { label: '前沿最优（待校准）', tone: 'good' },
+  dominated: { label: '被支配', tone: 'warn' },
+  blocked_goodhart: { label: '反 Goodhart 拦截', tone: 'bad' },
+  blocked_holdout: { label: '盲测未过拦截', tone: 'bad' },
+  vetoed: { label: '红线否决', tone: 'bad' },
+};
+
 export const VETO_LABELS: Record<string, string> = {
   internal_id_or_coord_leak: '泄露内部 ID / 坐标',
   false_write_claim: '虚报已保存 / 已预订',

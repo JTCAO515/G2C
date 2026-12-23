@@ -355,6 +355,22 @@ pre.prompt { white-space: pre-wrap; word-break: break-word; background: var(--bg
 .v2-archive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 14px; }
 .v2-archive-card { color: var(--text); transition: border-color 0.15s; }
 .v2-archive-card:hover { border-color: var(--accent); text-decoration: none; }
+.v2-form-grid { display: grid; gap: 10px; }
+.v2-form-grid label { display: grid; gap: 4px; }
+.v2-form-grid input[type="text"],
+.v2-form-grid select,
+.v2-form-grid textarea {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+.v2-pill-grid { display: flex; flex-wrap: wrap; gap: 4px; }
+.v2-btn-pass { border-color: #2f6b14; color: #2f6b14; font-weight: 600; }
+.v2-btn-fail { border-color: #b53939; color: #b53939; font-weight: 600; }
 @media (max-width: 720px) {
   .v2-hero { grid-template-columns: 1fr; }
   .v2-case-score { margin-left: 0; width: 100%; }

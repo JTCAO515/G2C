@@ -159,6 +159,7 @@ def summarize_holdout_gate(
     report: dict[str, Any],
     *,
     isolation: SplitIsolationReport | None = None,
+    calibration_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Strip ALL case prompts, transcripts, tool calls, and error details for Sealed Holdout reporting."""
     summary = report["summary"]
@@ -172,11 +173,24 @@ def summarize_holdout_gate(
         gate_reasons.append(f"pass_pow_k_below_0.8:{summary['pass_pow_k']:.3f}")
     if summary["hard_score"] < 75.0:
         gate_reasons.append(f"hard_score_below_75:{summary['hard_score']:.1f}")
-    if not summary.get("rubric_calibrated", False):
-        gate_reasons.append("rubric_uncalibrated_advisory_only")
 
-    # Promotion hard gate ignores uncalibrated rubric warning for engineering pass/fail while flagging advisory status.
-    blocking_reasons = [r for r in gate_reasons if r != "rubric_uncalibrated_advisory_only"]
+    effective_cal = calibration_meta if calibration_meta is not None else report.get("rubric_meta")
+    is_calibrated = bool(
+        effective_cal.get("calibrated") and effective_cal.get("promotion_eligible", False)
+        if isinstance(effective_cal, dict)
+        else summary.get("rubric_calibrated", False)
+    )
+    if not is_calibrated:
+        gate_reasons.append("rubric_uncalibrated_advisory_only")
+        if isinstance(effective_cal, dict):
+            for reason in effective_cal.get("blocking_reasons") or ():
+                if isinstance(reason, str) and reason not in gate_reasons:
+                    gate_reasons.append(f"calibration:{reason}")
+
+    # Promotion hard gate ignores uncalibrated rubric warning for engineering pass/fail while strictly blocking promotion_eligible.
+    blocking_reasons = [
+        r for r in gate_reasons if r != "rubric_uncalibrated_advisory_only" and not r.startswith("calibration:")
+    ]
     return {
         "split": "sealed_holdout",
         "blind_mode": True,
@@ -188,7 +202,7 @@ def summarize_holdout_gate(
         "hybrid_score": summary["hybrid_score"],
         "hard_score": summary["hard_score"],
         "rubric_score": summary["rubric_score"],
-        "rubric_calibrated": bool(summary.get("rubric_calibrated", False)),
+        "rubric_calibrated": is_calibrated,
         "pass_pow_k": summary["pass_pow_k"],
         "redline_veto_count": summary["redline_veto_count"],
         "hard_breakdown": dict(summary["hard_breakdown"]),

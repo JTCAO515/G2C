@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import math
 import re
 import sys
@@ -62,6 +63,19 @@ def pass_pow_k(n: int, c: int, k: int) -> float:
     return round((c / n) ** k, 6)
 
 
+def _canonical_args_digest(raw_args: Any) -> str:
+    """Hash tool call arguments canonically even when serialized as unsorted JSON strings."""
+    if raw_args is None or raw_args == "":
+        return sha256_digest({})
+    if isinstance(raw_args, str):
+        try:
+            parsed = json.loads(raw_args)
+        except ValueError:
+            return sha256_digest(raw_args.strip())
+        return sha256_digest(parsed)
+    return sha256_digest(raw_args)
+
+
 def _check_tool_trajectory(case: dict[str, Any], replay: ReplayResult) -> HardCheckScore:
     exp = (case.get("expect") or {}).get("tools") or {}
     required = list(exp.get("required") or [])
@@ -72,11 +86,11 @@ def _check_tool_trajectory(case: dict[str, Any], replay: ReplayResult) -> HardCh
     withheld = [c["name"] for c in replay.tool_calls if c.get("withheld")]
     missing = [name for name in required if name not in called_names]
     bad = [name for name in called_names if name in forbidden]
-    # Duplicate detection per (turn, name, canonical args).
+    # Duplicate detection per (turn, name, canonical JSON args).
     seen = set()
     duplicates = 0
     for c in replay.tool_calls:
-        key = (c.get("turn_index"), c.get("name"), sha256_digest(c.get("arguments") or {}))
+        key = (c.get("turn_index"), c.get("name"), _canonical_args_digest(c.get("arguments")))
         if key in seen:
             duplicates += 1
         seen.add(key)
@@ -341,9 +355,11 @@ def score_case_trials(
     hard_map["card_assertion"] = _check_card_assertion(case, primary_replay)
     hard_map["counterfactual_flip"] = _check_counterfactual_flip(case, primary_replay)
 
-    # Evaluate trial-level success across all k trials for pass@k and pass^k.
+    # Evaluate trial-level success and aggregate redline vetoes across ALL k trials.
     trial_passes = 0
-    for tr in trials:
+    all_veto_reasons: set[str] = set(_detect_redline_veto(case, primary_replay, hard_map))
+    veto_trial_indices: list[int] = []
+    for idx, tr in enumerate(trials):
         tm = {
             "tool_trajectory": _check_tool_trajectory(case, tr),
             "groundedness": _check_groundedness(case, tr, as_of),
@@ -352,6 +368,9 @@ def score_case_trials(
             "counterfactual_flip": _check_counterfactual_flip(case, tr),
         }
         vetoes = _detect_redline_veto(case, tr, tm)
+        if vetoes:
+            all_veto_reasons.update(vetoes)
+            veto_trial_indices.append(idx)
         if all(c.passed for c in tm.values()) and not vetoes:
             trial_passes += 1
 
@@ -365,7 +384,14 @@ def score_case_trials(
         passed=pk_ok,
         score=ppk,
         detail=f"{trial_passes}/{n} passed (pass^{eff_k}={ppk:.2f})",
-        evidence={"n": n, "passed": trial_passes, "k": eff_k, "pass_at_k": pak, "pass_pow_k": ppk},
+        evidence={
+            "n": n,
+            "passed": trial_passes,
+            "k": eff_k,
+            "pass_at_k": pak,
+            "pass_pow_k": ppk,
+            "veto_trial_indices": veto_trial_indices,
+        },
     )
 
     hard_list = [hard_map[key] for key in HARD_CHECK_KEYS]
@@ -373,7 +399,7 @@ def score_case_trials(
     rubric_list = _evaluate_binary_rubric(case, primary_replay, candidate)
     rubric_score = round((sum(1.0 for r in rubric_list if r.passed) / len(rubric_list)) * 100.0, 2)
 
-    veto_reasons = _detect_redline_veto(case, primary_replay, hard_map)
+    veto_reasons = sorted(all_veto_reasons)
     redline_veto = len(veto_reasons) > 0
     complexity_penalty = round(max(0.0, (candidate.prompt_chars - baseline_chars) / 100.0) * COMPLEXITY_PENALTY_PER_100_CHARS, 2)
 
