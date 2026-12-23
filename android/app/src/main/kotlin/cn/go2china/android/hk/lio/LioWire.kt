@@ -1,10 +1,12 @@
 package cn.go2china.android.hk.lio
 
 import cn.go2china.android.hk.core.HkRequest
+import cn.go2china.android.hk.core.HkClient
 import cn.go2china.android.journey.*
 import com.google.gson.JsonObject
 import java.net.URLEncoder
 import java.security.MessageDigest
+import java.util.concurrent.atomic.AtomicBoolean
 
 internal fun digest(bytes: ByteArray) = MessageDigest.getInstance("SHA-256").digest(bytes)
     .joinToString("") { "%02x".format(it) }
@@ -23,6 +25,12 @@ internal fun query(path: String, vararg params: Pair<String, Any?>): String {
         k + "=" + URLEncoder.encode(v.toString(), "UTF-8").replace("+", "%20")
     }
     return if (fields.isEmpty()) path else "$path?$fields"
+}
+
+internal fun JsonObject.rawString(name: String): String {
+    val s = field(name)
+    require(s.isJsonPrimitive && s.asJsonPrimitive.isString)
+    return s.asString.also { require(it.toByteArray().decodeToString() == it) }
 }
 
 internal fun JsonObject.only(names: String) = apply { require(keySet() == names.split(' ').toSet()) }
@@ -53,6 +61,130 @@ internal class LioSend private constructor(
 
     fun post() = HkRequest("POST", path, bytes, maxRequestBytes = 16384, maxResponseBytes = 65536)
 
+    fun lookup() = original.lookup()
+    fun confirm(body: ByteArray) = original.confirm(body)
+    fun confirmLookup(body: ByteArray) = original.confirmLookup(body)
+    val original = Original(messageId, digest, version)
+
+    companion object {
+        // Single default chat: intentionally omit both conversation selectors.
+        fun create(messageId: String, text: String, language: String, version: Int = 4): LioSend {
+            require(version in 1..4 && language in setOf("en", "zh"))
+            val raw = JsonObject().apply {
+                addProperty("version", "LIO-message.$version")
+                addProperty("message_id", mid(messageId))
+                addProperty("text", bounded(text, 12000))
+                addProperty("locale", language)
+            }.toString().toByteArray()
+            require(raw.size <= 16384)
+            return LioSend(messageId, raw, version)
+        }
+
+        fun restore(messageId: String, bytes: ByteArray, version: Int = 4): LioSend {
+            require(version in 1..4 && bytes.size <= 16384)
+            val raw = bytes.copyOf()
+            val r = response(raw).only("version message_id text locale")
+            require(r.text("version") == "LIO-message.$version" && r.text("message_id") == mid(messageId))
+            require(r.text("locale") in setOf("en", "zh"))
+            bounded(r.text("text"), 12000)
+            return LioSend(messageId, raw, version)
+        }
+    }
+}
+
+internal class LioMessage(
+    val messageId: String, val text: String, val answer: String, val status: String,
+    val failure: String?, val progress: String?, val sources: List<String>,
+) {
+    val pending get() = status == "sending" || status == "answering"
+}
+
+internal class LioPage(
+    val conversationId: String?, val messages: List<LioMessage>, val nextBefore: String?,
+    val session: HkClient? = null,
+) {
+    val submitted = AtomicBoolean()
+}
+
+internal object LioWire {
+    fun timeline(conversationId: String? = null, before: String? = null, version: Int = 4): HkRequest {
+        require(version in 1..4)
+        return HkRequest("GET", query("/v$version/lio/timeline",
+            "conversation_id" to conversationId?.let(::cid), "before" to before?.let(::mid)),
+            maxResponseBytes = 2_000_000)
+    }
+
+    fun decodeTimeline(
+        body: ByteArray, expectedConversationId: String? = null, before: String? = null, version: Int = 4,
+        session: HkClient? = null,
+    ): LioPage {
+        val r = response(body).only("version conversation_id messages next_before")
+        require(version in 1..4 && r.text("version") == "LIO-timeline.$version")
+        val chat = r.optional("conversation_id")?.let(::cid)
+        require(expectedConversationId == null || chat == expectedConversationId)
+        val messages = r.rows("messages", 20).map { message(it, version) }
+        val ids = messages.map { it.messageId }
+        val cursor = r.optional("next_before")
+        require(ids.distinct().size == ids.size && ids.none { it == before })
+        require(chat != null || messages.isEmpty())
+        require(cursor == null || cursor == ids.firstOrNull())
+        return LioPage(chat, messages, cursor, session)
+    }
+
+    // Text projection only. Never render memory, trip mutations or executable buttons from a snapshot.
+    private fun message(r: JsonObject, version: Int): LioMessage {
+        val common = "message_id text answer status failure activity sources trip memory"
+        r.only(if (version == 4) "$common segments question_groups profile notices exits progress" else common)
+        val status = r.text("status")
+        val failure = r.optional("failure")
+        require(when (status) {
+            "failed" -> failure == "quota" || failure == "unavailable"
+            "sending", "answering", "completed" -> failure == null
+            else -> false
+        })
+        require(r.optional("activity") in setOf(null, "checking_places", "checking_weather", "checking_travel_information"))
+        for (name in listOf("memory", "trip")) {
+            val card = r.field(name)
+            require(card.isJsonNull || (status == "completed" && card.isJsonObject))
+        }
+        val sources = r.rows("sources", 100).map { it.text("title") }
+        val answer = r.rawString("answer")
+        require('\u0000' !in answer)
+        val progress = if (version == 4) {
+            presentation(r, answer)
+            r.field("progress").takeUnless { it.isJsonNull }?.obj()?.let {
+                require(status == "sending" || status == "answering")
+                when (it.text("kind")) {
+                    "waiting" -> it.only("kind text")
+                    "planning_started" -> require(it.only("kind text duration_days").numberAt("duration_days") in 1..366)
+                    else -> throw IllegalArgumentException()
+                }
+                it.text("text")
+            }
+        } else null
+        return LioMessage(mid(r.text("message_id")), bounded(r.text("text"), 12000), answer,
+            status, failure, progress, sources)
+    }
+
+    private fun presentation(r: JsonObject, answer: String) {
+        r.rows("profile", 100)
+        val parts = r.rows("segments", 32).map { it.text("text") }.toMutableList()
+        for (group in r.rows("question_groups", 4)) {
+            val options = group.rows("options", 4)
+            require(options.size >= 3)
+            parts += group.text("question") + "\n" + options.joinToString(" / ") { it.text("display_text") }
+        }
+        parts += r.rows("notices", 2).map { it.text("text") }
+        val exits = r.rows("exits", 4)
+        if (exits.isNotEmpty()) parts += exits.joinToString(" / ") { it.text("display_text") }
+        require(parts.isEmpty() || parts.joinToString("\n\n") == answer)
+    }
+}
+
+// Read-only recovery key. No user text, bearer or authority to submit a POST.
+internal class Original(val messageId: String, val digest: String, val version: Int) {
+    private val path = "/v$version/lio/messages"
+
     fun lookup(): HkRequest {
         require(version != 1) // no v1 lookup route
         return HkRequest("GET", query(path, "message_id" to messageId, "input_sha256" to digest),
@@ -75,111 +207,5 @@ internal class LioSend private constructor(
         val root = response(body).only("version receipt")
         require(root.text("version") == "LIO-message-lookup.$version")
         return root.field("receipt").takeUnless { it.isJsonNull }?.let { receipt(it.obj()) }
-    }
-
-    companion object {
-        // Single default chat: intentionally omit both conversation selectors.
-        fun create(messageId: String, text: String, language: String, version: Int = 4): LioSend {
-            val raw = JsonObject().apply {
-                addProperty("version", "LIO-message.$version")
-                addProperty("message_id", messageId)
-                addProperty("text", bounded(text, 12000))
-                addProperty("locale", language)
-            }.toString().toByteArray()
-            return restore(messageId, raw, version)
-        }
-
-        fun restore(messageId: String, bytes: ByteArray, version: Int = 4): LioSend {
-            require(version in 1..4 && bytes.size <= 16384)
-            val raw = bytes.copyOf()
-            val r = response(raw).only("version message_id text locale")
-            require(r.text("version") == "LIO-message.$version" && r.text("message_id") == mid(messageId))
-            require(r.text("locale") in setOf("en", "zh"))
-            bounded(r.text("text"), 12000)
-            return LioSend(messageId, raw, version)
-        }
-    }
-}
-
-internal class LioMessage(
-    val messageId: String, val text: String, val answer: String, val status: String,
-    val failure: String?, val progress: String?, val sources: List<String>,
-) {
-    val pending get() = status == "sending" || status == "answering"
-}
-
-internal class LioPage(val conversationId: String?, val messages: List<LioMessage>, val nextBefore: String?)
-
-internal object LioWire {
-    fun timeline(conversationId: String? = null, before: String? = null, version: Int = 4): HkRequest {
-        require(version in 1..4)
-        return HkRequest("GET", query("/v$version/lio/timeline",
-            "conversation_id" to conversationId?.let(::cid), "before" to before?.let(::mid)),
-            maxResponseBytes = 2_000_000)
-    }
-
-    fun decodeTimeline(
-        body: ByteArray, expectedConversationId: String? = null, before: String? = null, version: Int = 4,
-    ): LioPage {
-        val r = response(body).only("version conversation_id messages next_before")
-        require(version in 1..4 && r.text("version") == "LIO-timeline.$version")
-        val chat = r.optional("conversation_id")?.let(::cid)
-        require(expectedConversationId == null || chat == expectedConversationId)
-        val messages = r.rows("messages", 20).map { message(it, version) }
-        val ids = messages.map { it.messageId }
-        val cursor = r.optional("next_before")
-        require(ids.distinct().size == ids.size && ids.none { it == before })
-        require(chat != null || messages.isEmpty())
-        require(cursor == null || cursor == ids.firstOrNull())
-        return LioPage(chat, messages, cursor)
-    }
-
-    // Text projection only. Never render memory, trip mutations or executable buttons from a snapshot.
-    private fun message(r: JsonObject, version: Int): LioMessage {
-        val common = "message_id text answer status failure activity sources trip memory"
-        r.only(if (version == 4) "$common segments question_groups profile notices exits progress" else common)
-        val status = r.text("status")
-        val failure = r.optional("failure")
-        require(when (status) {
-            "failed" -> failure == "quota" || failure == "unavailable"
-            "sending", "answering", "completed" -> failure == null
-            else -> false
-        })
-        require(r.optional("activity") in setOf(null, "checking_places", "checking_weather", "checking_travel_information"))
-        for (name in listOf("memory", "trip")) {
-            val card = r.field(name)
-            require(card.isJsonNull || (status == "completed" && card.isJsonObject))
-        }
-        val sources = r.rows("sources", 100).map { it.text("title") }
-        val answer = r.field("answer")
-        require(answer.isJsonPrimitive && answer.asJsonPrimitive.isString && '\u0000' !in answer.asString)
-        val progress = if (version == 4) {
-            presentation(r, answer.asString)
-            r.field("progress").takeUnless { it.isJsonNull }?.obj()?.let {
-                require(status == "sending" || status == "answering")
-                when (it.text("kind")) {
-                    "waiting" -> it.only("kind text")
-                    "planning_started" -> require(it.only("kind text duration_days").numberAt("duration_days") in 1..366)
-                    else -> throw IllegalArgumentException()
-                }
-                it.text("text")
-            }
-        } else null
-        return LioMessage(mid(r.text("message_id")), bounded(r.text("text"), 12000), answer.asString,
-            status, failure, progress, sources)
-    }
-
-    private fun presentation(r: JsonObject, answer: String) {
-        r.rows("profile", 100)
-        val parts = r.rows("segments", 32).map { it.text("text") }.toMutableList()
-        for (group in r.rows("question_groups", 4)) {
-            val options = group.rows("options", 4)
-            require(options.size >= 3)
-            parts += group.text("question") + "\n" + options.joinToString(" / ") { it.text("display_text") }
-        }
-        parts += r.rows("notices", 2).map { it.text("text") }
-        val exits = r.rows("exits", 4)
-        if (exits.isNotEmpty()) parts += exits.joinToString(" / ") { it.text("display_text") }
-        require(parts.isEmpty() || parts.joinToString("\n\n") == answer)
     }
 }
