@@ -349,4 +349,47 @@ class HkSessionTest {
         assertNull(session.client)
         assertEquals(3, requests.count { it.path == RENEW })
     }
+    @Test fun correctedCodesAreLimitedAndExpiredAttemptsNeverDispatchAgain() {
+        val login = begin()
+        reply = { challenge() }
+        assertEquals(AuthResult.CHECK_EMAIL, login.challenge(email, "en", false))
+        reply = { errorReply(401, "ACCOUNT_SIGNIN_DENIED") }
+        repeat(5) { attempt ->
+            assertEquals(AuthResult.DENIED, login.confirm("000000"))
+            assertEquals(4 - attempt, login.attemptsLeft)
+        }
+        assertNull(login.pending)
+        assertEquals(AuthResult.EXPIRED, login.confirm("000000"))
+        assertEquals(5, requests.count { it.path == SESSIONS })
+    }
+
+    @Test fun backDropsChallengeAndResendWaitAlsoAppliesAfterBack() {
+        val login = begin()
+        reply = { challenge() }
+        assertEquals(AuthResult.CHECK_EMAIL, login.challenge(email, "zh", true))
+        assertEquals(AuthResult.READY, login.discardChallenge())
+        assertEquals(AuthResult.EXPIRED, login.confirm("000000", "example"))
+        assertEquals(AuthResult.THROTTLED, login.challenge(email.uppercase(), "zh", false))
+        assertEquals(1, requests.count { it.path == CHALLENGE })
+        now = now.plusSeconds(60)
+        assertEquals(AuthResult.CHECK_EMAIL, login.challenge(email, "zh", false))
+        assertEquals(2, requests.count { it.path == CHALLENGE })
+        assertTrue(requests.none { it.path == SESSIONS })
+    }
+
+    @Test fun expiredSessionNoticeDoesNotLeakIntoNewLoginOrExplicitExit() {
+        val old = signIn()
+        now = now.plusSeconds(3600)
+        assertFalse(old.isCurrent())
+        assertTrue(session.expired)
+        val next = signIn(other)
+        assertFalse(session.expired)
+        reply = { HkResponse(401, byteArrayOf()) }
+        next.execute(HkRequest("GET", "/v1/journey"))
+        assertTrue(session.expired)
+        signIn()
+        session.signOut()
+        assertFalse(session.expired)
+        assertNull(session.client)
+    }
 }
