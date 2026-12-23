@@ -32,3 +32,19 @@
 离线 Lio 页面使用 G 线的 LIO-message.4 编码和回执、查询、时间线校验。顶部 ⋮ 可发送中英文样例，或模拟丢回执。输入和快捷提问也走这一默认会话。问答取自本地规则和 `contracts/message/lio-exploration-examples.4.json` 的 zh/en 样例。没有模型或计量调用。
 
 发送前在当前账号的私有文件保存原 ID、字节及摘要。模拟回执丢失时可以强停、切换账号，再切回原账号点击核对。原 ID 与原 SHA-256 只用于读取，未查到时保持未知。收到正确回执后才从默认时间线核对该条回复。保留最近 100 条本机记录，模拟接口只投影最近 20 条消息。旧离线存档仍可读，新格式写入后不供旧包降级读取。仅限合成内容。
+
+## 香港联调与独立验收
+
+常规构建只启用原来的离线 debug。香港构建需在本目录显式选择，release 仍关闭。
+
+| 用途 | Gradle 命令 | 包名后缀 | 网络与身份 |
+|---|---|---|---|
+| 原北京样例 | `gradle --offline :app:assembleDebug` | `.sandbox` | 无联网权限，A/B 合成账号 |
+| 香港模块验收 | `gradle --offline -Pg2cHk=true :app:assembleHkProbe` | `.sandbox.hkprobe` | 无联网权限，显式进入本地测试会话 |
+| 香港联调 | `gradle --offline -Pg2cHk=true :app:assembleHk` | `.sandbox.hk` | 独立联网权限，需真实登录，无模拟入口 |
+
+`--offline` 只控制 Gradle 解析依赖。联网包的访问能力由清单和会话实现决定。仅在获授权的设备和环境中使用，不把真实资料填入验收包。联调包打开后停在账号页面，登录失效后移除原会话页面。登录材料留在内存中。重新创建 Activity 需要重新登录。
+
+验收包从「进入模拟会话」进入，复用联调包的四个页面和业务客户端，替换最外层传输，不连接服务。可以读取 Lio 默认对话并发送本地问题、读取 Trips 空状态、在 Toolkit 试算汇率、在 Me 读取固定资料和头像。未提供样例的请求返回失败。该入口不验证真实身份、真实服务或部署状态。
+
+在本目录用 `gradle --offline -Pg2cHk=true :app:testDebugUnitTest :app:testHkUnitTest :app:testHkProbeUnitTest` 运行各构建适用测试。原北京界面相关测试归 testDebug，无网宿主串测归 testHkProbe，公共协议测试跨构建复用。

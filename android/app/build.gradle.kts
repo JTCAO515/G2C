@@ -4,6 +4,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose") version "2.1.21"
 }
 
+// Explicit local builds only. Neither HK variant inherits offline debug sources.
+val hkVariants = listOf("hk", "hkProbe")
+val enableHk = providers.gradleProperty("g2cHk").orNull == "true"
+
 android {
     namespace = "cn.go2china.android"
     compileSdk = 35
@@ -14,6 +18,27 @@ android {
         versionCode = 1
         versionName = "0.1-dev"
     }
+    for (name in hkVariants) {
+        buildTypes.create(name) {
+            initWith(buildTypes.getByName("debug"))
+            applicationIdSuffix = if (name == "hk") ".hk" else ".hkprobe"
+            matchingFallbacks += "debug"
+        }
+        val modules = listOf("trips", "tools", "me", "lio") +
+            if (name == "hk") listOf("auth", "core") else emptyList()
+        sourceSets.getByName(name).java.apply {
+            srcDir("src/hkShared/kotlin")
+            modules.forEach { srcDir("src/debug/kotlin/cn/go2china/android/hk/$it") }
+        }
+    }
+    // The shared protocol tests need the sample on the test classpath only.
+    for (name in listOf("testHk", "testHkProbe")) {
+        sourceSets.getByName(name).resources.srcDir("src/debug/resources")
+    }
+    // Exercise auth tests on the JVM without shipping auth/HTTPS code in hkProbe.
+    for (module in listOf("auth", "core")) {
+        sourceSets.getByName("testHkProbe").java.srcDir("src/debug/kotlin/cn/go2china/android/hk/$module")
+    }
     buildFeatures { compose = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -22,7 +47,16 @@ android {
 }
 
 androidComponents {
+    hkVariants.forEach { name ->
+        beforeVariants(selector().withBuildType(name)) { it.enable = enableHk }
+    }
     beforeVariants(selector().withBuildType("release")) { it.enable = false }
+}
+
+hkVariants.forEach { name ->
+    configurations.named("${name}Implementation") {
+        extendsFrom(configurations.getByName("debugImplementation"))
+    }
 }
 
 dependencies {
