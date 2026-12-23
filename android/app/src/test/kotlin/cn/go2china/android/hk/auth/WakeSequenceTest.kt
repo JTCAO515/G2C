@@ -84,4 +84,74 @@ class WakeSequenceTest {
         }
         assertNull(authNotice(AuthResult.SIGNED_IN, "en"))
     }
+
+    @Test fun flightStepRunsOnlyWhenEnabledAndNotReducedMotion() {
+        val flight = WakeSequence { active }
+        flight.advance(flight.turn, reduced = false, withFlight = true)
+        flight.dot(flight.turn, null)
+        flight.advance(flight.turn, reduced = false, withFlight = true)
+        assertEquals(WakeStep.GREET, flight.turn.step)
+        flight.advance(flight.turn, reduced = false, withFlight = true)
+        assertEquals(WakeStep.FLIGHT, flight.turn.step)
+        flight.advance(flight.turn, reduced = false, withFlight = true)
+        assertEquals(WakeStep.DONE, flight.turn.step)
+
+        val reduced = WakeSequence { active }
+        reduced.advance(reduced.turn, reduced = true, withFlight = true)
+        assertEquals(WakeStep.GREET, reduced.turn.step)
+        reduced.advance(reduced.turn, reduced = true, withFlight = true)
+        assertEquals(WakeStep.DONE, reduced.turn.step)
+    }
+
+    @Test fun avatarFlightGeometryEasesSmoothlyAndReducedMotionFadesAtTarget() {
+        val geometry = AvatarFlightGeometry(
+            startCenterX = 200f, startCenterY = 400f, startSizePx = 104f,
+            targetCenterX = 200f, targetCenterY = 40f, targetSizePx = 40f,
+        )
+        val start = geometry.sample(0f, reducedMotion = false)
+        assertEquals(400f, start.centerY, 0.001f)
+        assertEquals(104f, start.sizePx, 0.001f)
+        val mid = geometry.sample(0.5f, reducedMotion = false)
+        // easeOutCubic(0.5) = 0.875
+        assertEquals(400f + (40f - 400f) * 0.875f, mid.centerY, 0.01f)
+        assertEquals(104f + (40f - 104f) * 0.875f, mid.sizePx, 0.01f)
+        val end = geometry.sample(1f, reducedMotion = false)
+        assertEquals(40f, end.centerY, 0.001f)
+        assertEquals(40f, end.sizePx, 0.001f)
+
+        val reducedMid = geometry.sample(0.4f, reducedMotion = true)
+        assertEquals(40f, reducedMid.centerY, 0.001f)
+        assertEquals(40f, reducedMid.sizePx, 0.001f)
+        assertEquals(0.4f, reducedMid.alpha, 0.001f)
+    }
+
+    @Test fun interruptionAndSessionExpiryDuringFlightAbortWithoutCompletionCallback() {
+        var completions = 0
+        val seq = WakeSequence(current = { active }, onCompleted = { completions++ })
+        seq.advance(seq.turn, withFlight = true)
+        seq.dot(seq.turn, null)
+        seq.advance(seq.turn, withFlight = true)
+        seq.advance(seq.turn, withFlight = true)
+        assertEquals(WakeStep.FLIGHT, seq.turn.step)
+        val flightTurn = seq.turn
+        seq.pause()
+        seq.advance(flightTurn, withFlight = true)
+        assertEquals(WakeStep.FLIGHT, seq.turn.step)
+        assertEquals(0, completions)
+        active = false
+        assertTrue(seq.abortIfInactive())
+        seq.resume()
+        seq.advance(seq.turn, withFlight = true)
+        assertTrue(seq.turn.paused)
+        assertEquals(0, completions)
+    }
+
+    @Test fun skipAndFullCompletionInvokeCallbackOnlyWhileCurrent() {
+        var completions = 0
+        val seq = WakeSequence(current = { active }, onCompleted = { completions++ })
+        seq.advance(seq.turn)
+        seq.skip(seq.turn)
+        assertEquals(WakeStep.DONE, seq.turn.step)
+        assertEquals(1, completions)
+    }
 }

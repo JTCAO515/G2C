@@ -33,10 +33,44 @@ import kotlinx.coroutines.withContext
 
 private enum class Page { WELCOME, INVITE, EMAIL, REGISTER, RESET, CODE }
 
+private fun restoreFailureNotice(reason: SessionRestoreResult.FailureReason, language: String): String {
+    fun t(en: String, zh: String) = language.copyFor(en, zh)
+    return when (reason) {
+        SessionRestoreResult.FailureReason.EXPIRED ->
+            t("Your saved sign-in expired. Please sign in again.", "已保存的登录已过期，请重新登录。")
+        SessionRestoreResult.FailureReason.SCOPE_MISMATCH ->
+            t("Your saved sign-in didn’t match this account. Please sign in again.", "已保存的登录与当前账号不一致，请重新登录。")
+        SessionRestoreResult.FailureReason.KEY_UNAVAILABLE,
+        SessionRestoreResult.FailureReason.DECRYPT_FAILED,
+        SessionRestoreResult.FailureReason.CORRUPT_ENVELOPE,
+        SessionRestoreResult.FailureReason.VERSION_MISMATCH,
+        SessionRestoreResult.FailureReason.INVALID_GRANT,
+        SessionRestoreResult.FailureReason.STORAGE_ERROR ->
+            t("Couldn’t restore your saved sign-in on this device. Please sign in again.", "无法恢复本机保存的登录状态，请重新登录。")
+    }
+}
+
 @Composable
-internal fun HkAuthScreen(session: HkSession, language: String, onSignedIn: () -> Unit) {
+internal fun HkAuthScreen(
+    session: HkSession,
+    language: String,
+    onHelp: (() -> Unit)? = null,
+    onSignedIn: () -> Unit,
+) {
     if (session.client != null) {
         Account(session, language)
+        return
+    }
+    if (session.restoring) {
+        SignInStage(language, dense = true, privacy = false, heading = language.copyFor("Restoring session", "正在恢复会话")) {
+            CircularProgressIndicator(color = Color.White)
+            Spacer(Modifier.height(12.dp))
+            Text(language.copyFor("Checking your saved sign-in on this device…", "正在校验本机保存的登录状态…"),
+                color = mist, textAlign = TextAlign.Center)
+            TextButton(onClick = { session.signOut() }) {
+                Text(language.copyFor("Sign out", "退出登录"), color = mist)
+            }
+        }
         return
     }
     val login = remember(session) { session.begin() }
@@ -47,6 +81,7 @@ internal fun HkAuthScreen(session: HkSession, language: String, onSignedIn: () -
     var origin by remember { mutableStateOf(Page.EMAIL) }
     var busy by remember { mutableStateOf(false) }
     var result by remember { mutableStateOf(if (session.expired) AuthResult.EXPIRED else null) }
+    var unavailableProvider by remember { mutableStateOf<ProviderAvailability?>(null) }
     var replacingPassword by remember { mutableStateOf(false) }
     // No saveable credentials or personal fields. A configuration change drops unfinished inputs.
     var email by remember { mutableStateOf("") }
@@ -119,10 +154,47 @@ internal fun HkAuthScreen(session: HkSession, language: String, onSignedIn: () -
         }
     }
 
+    fun selectProvider(option: ProviderAvailability) {
+        if (!option.available) {
+            unavailableProvider = option
+            return
+        }
+        when (option.provider) {
+            SignInProvider.GOOGLE, SignInProvider.APPLE -> run { login.launchConfiguredProvider(option.provider) }
+            SignInProvider.INVITE -> go(Page.INVITE)
+            SignInProvider.EMAIL, SignInProvider.PASSWORD -> go(Page.EMAIL)
+        }
+    }
+
     BackHandler(page != Page.WELCOME && !busy) { back() }
     val notice = result?.let { authNotice(it, language, attemptedSetup) }
+        ?: session.restoreFailure?.let { restoreFailureNotice(it, language) }
+    val optionsModel = login.optionsModel
+    unavailableProvider?.let { blocked ->
+        ProviderUnavailableDialog(
+            availability = blocked,
+            fallbacks = optionsModel.fallbackOptions(blocked.provider),
+            language = language,
+            onFallback = { target ->
+                when (target) {
+                    SignInProvider.INVITE -> go(Page.INVITE)
+                    SignInProvider.EMAIL, SignInProvider.PASSWORD -> go(Page.EMAIL)
+                    SignInProvider.GOOGLE, SignInProvider.APPLE -> selectProvider(optionsModel.availability(target))
+                }
+            },
+            onHelp = onHelp,
+            onDismiss = { unavailableProvider = null },
+        )
+    }
     if (page == Page.WELCOME) {
-        WelcomePage(language, busy, notice, { run(login::discover) }, { go(Page.INVITE) })
+        WelcomePage(
+            language = language,
+            busy = busy,
+            notice = notice,
+            onEmail = { run(login::discover) },
+            onInvite = { go(Page.INVITE) },
+            onHelp = onHelp,
+        )
         return
     }
 
@@ -234,10 +306,12 @@ internal fun HkAuthScreen(session: HkSession, language: String, onSignedIn: () -
                             run { login.challenge(email, language, false) }
                         }, enabled = !busy && email.isNotBlank()) { Text(t("Email me a sign-in code", "获取邮箱登录验证码"), color = mist) }
                     }
-                    if (!setup && login.methods.any { it in providers }) {
-                        val names = login.methods.filter { it in providers }.joinToString(" / ") { it.replaceFirstChar(Char::uppercase) }
-                        Text(t("$names sign-in isn’t available on Android yet.", "Android 暂不支持 $names 登录。"),
-                            color = mist, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
+                    if (!setup) {
+                        val thirdParty = optionsModel.providers.filter { it.provider.isThirdParty }
+                        if (thirdParty.isNotEmpty()) {
+                            Spacer(Modifier.height(10.dp))
+                            ProviderAvailabilityRow(thirdParty, language, enabled = !busy, onSelect = ::selectProvider)
+                        }
                     }
                 }
             }

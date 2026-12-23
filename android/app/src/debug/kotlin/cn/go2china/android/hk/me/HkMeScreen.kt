@@ -235,7 +235,11 @@ private fun MeContent(client: HkClient,language: String,onSignedOut: () -> Unit,
                 }
             }
             Page.PRIVACY -> MeDetail(t("Privacy & memory","隐私与记忆"),language,::back) {
-                MeSurface { PrivacyPanel(api,language) }
+                MeSurface {
+                    PrivacyPanel(api, language) { withdrawn ->
+                        if (withdrawn == ConsentKind.MEMORY) story = null
+                    }
+                }
                 MeRow(t("AI processing & settings","AI 处理与设置"),Icons.Default.Settings) { nav.open(AppDestination.Settings) }
             }
             Page.FEEDBACK -> MeDetail(t("Feedback","反馈"),language,::back) {

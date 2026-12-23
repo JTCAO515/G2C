@@ -121,4 +121,36 @@ class SampleProfileTest {
         assertTrue(stamps().isEmpty())
         assertTrue(api.profile().help.isEmpty())
     }
+
+    @Test fun postConfirmReadbackConflictFailsClosedWithoutBlindOverwrite() {
+        val initial = api.profile()
+        val conflicting = object : ProfilePractice by sample {
+            override fun birth(shown: Profile, month: String?, preferredName: String?): Profile {
+                val receipt = sample.birth(shown, month, preferredName)
+                // Simulate another device modifying the row right before the read-back step.
+                sample.birth(receipt, "1992-04", "Sky")
+                return receipt
+            }
+        }
+        val flow = FirstUsePractice(api, conflicting)
+        flow.read()
+        expect(Issue.CONFLICT) { flow.required("River", "2008-11") }
+        assertEquals("Sky", api.profile().name)
+        assertEquals("1992-04", api.profile().birth)
+        expect(Issue.CONFLICT) { sample.birth(initial, "2008-11", "River") }
+    }
+
+    @Test fun sessionExpiryBeforeReadbackInvalidatesFirstUseSnapshot() {
+        val expiring = object : ProfilePractice by sample {
+            override fun birth(shown: Profile, month: String?, preferredName: String?): Profile {
+                val saved = sample.birth(shown, month, preferredName)
+                client.close()
+                return saved
+            }
+        }
+        val flow = FirstUsePractice(api, expiring)
+        flow.read()
+        expect(Issue.SESSION) { flow.required("River", "2008-11") }
+        expect(Issue.SESSION) { flow.read() }
+    }
 }

@@ -8,13 +8,10 @@ import androidx.lifecycle.ViewModelProvider
 import cn.go2china.android.hk.core.*
 import cn.go2china.android.journey.text
 import java.io.IOException
-import java.security.MessageDigest
 import java.time.Instant
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.delay
-
-private fun sha256(value: String) = MessageDigest.getInstance("SHA-256")
-    .digest(value.toByteArray()).joinToString("") { "%02x".format(it) }
 
 private inline fun attempt(gate: AtomicBoolean, action: () -> AuthResult): AuthResult {
     if (!gate.compareAndSet(false, true)) return AuthResult.BUSY
@@ -36,26 +33,63 @@ private inline fun attempt(gate: AtomicBoolean, action: () -> AuthResult): AuthR
 
 internal class HkSession(
     private val transport: HkTransport = HkHttps,
+    private val sessionStore: EncryptedSessionStore? = null,
+    private val wakeReceiptStore: WakeReceiptStore? = null,
+    private val wakeEnvironment: String = "hk",
+    private val eraseWakeOnSignOut: Boolean = true,
+    private val providerAdapters: Map<SignInProvider, SignInProviderAdapter> = emptyMap(),
+    private val enforceAppleWithGoogle: Boolean = false,
     private val now: () -> Instant = Instant::now,
 ) {
     private var current: Bound? = null
     private var material: Grant? = null
     private var login: Login? = null
     private val renewing = AtomicBoolean()
+    private val generation = AtomicLong(0L)
     var client: HkClient? by mutableStateOf(null)
         private set
     var expires: Instant? by mutableStateOf(null)
         private set
     var expired by mutableStateOf(false)
         private set
+    var restoring by mutableStateOf(false)
+        private set
+    var restoreFailure by mutableStateOf<SessionRestoreResult.FailureReason?>(null)
+        private set
 
-    @Synchronized fun signOut() {
-        expired = false
+    internal fun readinessConfig(): ProviderReadinessConfig = ProviderReadinessConfig(
+        configuredProviders = providerAdapters.filterValues { it.isConfigured }.keys,
+        enforceAppleWithGoogle = enforceAppleWithGoogle,
+    )
+
+    internal fun currentGeneration(): Long = generation.get()
+
+    /** Releases in-memory session state without erasing the persisted encrypted credential (used on process exit). */
+    @Synchronized fun releaseMemory() {
+        generation.incrementAndGet()
         current = null
         material = null
         login = null
         expires = null
         client = null
+        restoring = false
+    }
+
+    /** Full sign-out / invalidation: atomically erases stored credentials and voids active wake state. */
+    @Synchronized fun signOut() {
+        val previousScope = current?.scope
+        expired = false
+        restoreFailure = null
+        releaseMemory()
+        sessionStore?.clear()
+        if (eraseWakeOnSignOut && previousScope != null) {
+            wakeReceiptStore?.erase(WakeScope(wakeEnvironment, previousScope))
+        }
+    }
+
+    /** Explicit cleanup helper for account deletion verification. */
+    fun eraseWakeReceipt(scope: String) {
+        wakeReceiptStore?.erase(WakeScope(wakeEnvironment, scope))
     }
 
     @Synchronized private fun valid(owner: Bound): Boolean {
@@ -66,13 +100,86 @@ internal class HkSession(
         return false
     }
 
+    /** Begins an asynchronous restore attempt guarded by a monotonic generation ticket. */
+    @Synchronized fun beginRestore(): Long? {
+        if (current != null || login != null) return null
+        restoring = true
+        restoreFailure = null
+        return generation.incrementAndGet()
+    }
+
+    /**
+     * Completes an earlier restore attempt only if no sign-in, sign-out or newer restore superseded it.
+     * Late results from an older generation are discarded fail-closed.
+     */
+    @Synchronized fun completeRestore(ticket: Long, result: SessionRestoreResult): Boolean {
+        if (generation.get() != ticket || current != null || login != null) {
+            return false
+        }
+        restoring = false
+        return when (result) {
+            SessionRestoreResult.Empty -> {
+                restoreFailure = null
+                false
+            }
+            is SessionRestoreResult.Failed -> {
+                sessionStore?.clear()
+                restoreFailure = result.reason
+                expired = result.reason == SessionRestoreResult.FailureReason.EXPIRED
+                false
+            }
+            is SessionRestoreResult.Restored -> {
+                if (now() >= result.grant.expires) {
+                    sessionStore?.clear()
+                    restoreFailure = SessionRestoreResult.FailureReason.EXPIRED
+                    expired = true
+                    false
+                } else {
+                    expired = false
+                    restoreFailure = null
+                    material = result.grant
+                    expires = result.grant.expires
+                    current = Bound(result.scope)
+                    client = current
+                    true
+                }
+            }
+        }
+    }
+
+    /** Synchronous fail-closed restore from the encrypted credential store. */
+    fun restoreFromStore(expectedScope: String? = null): SessionRestoreResult {
+        val store = sessionStore ?: return SessionRestoreResult.Empty
+        val ticket = beginRestore() ?: return SessionRestoreResult.Empty
+        val result = store.restore(expectedScope)
+        completeRestore(ticket, result)
+        return result
+    }
+
+    @Synchronized fun isWakeCompleted(owner: HkClient): Boolean {
+        val bound = current?.takeIf { it === owner && it.isCurrent() } ?: return false
+        return wakeReceiptStore?.isCompleted(WakeScope(wakeEnvironment, bound.scope)) == true
+    }
+
+    @Synchronized fun completeWake(owner: HkClient): Boolean {
+        val bound = current?.takeIf { it === owner && it.isCurrent() } ?: return false
+        val store = wakeReceiptStore ?: return true
+        return store.complete(WakeScope(wakeEnvironment, bound.scope)) { valid(bound) }
+    }
+
     // A wake sequence belongs to exactly one verified login and survives Activity recreation
-    // with the existing session holder. Nothing is written to disk or used as proof of sign-in.
-    @Synchronized fun wakeFor(owner: HkClient): WakeSequence? =
-        current?.takeIf { it === owner && it.isCurrent() }?.wake
+    // with the existing session holder. The persistent receipt marker is never proof of sign-in.
+    @Synchronized fun wakeFor(owner: HkClient): WakeSequence? {
+        val bound = current?.takeIf { it === owner && it.isCurrent() } ?: return null
+        if (wakeReceiptStore?.isCompleted(WakeScope(wakeEnvironment, bound.scope)) == true) return null
+        return bound.wake
+    }
 
     private inner class Bound(override val scope: String) : HkClient {
-        val wake = WakeSequence(::isCurrent)
+        val wake = WakeSequence(
+            current = ::isCurrent,
+            onCompleted = { completeWake(this) },
+        )
         override fun isCurrent() = valid(this)
 
         override fun execute(request: HkRequest): HkResponse {
@@ -119,6 +226,7 @@ internal class HkSession(
             if (material !== original || !owner.isCurrent()) throw HkSessionLost()
             material = renewed
             expires = renewed.expires
+            sessionStore?.save(renewed, owner.scope)
         }
         if (renewed.expires > original.expires) AuthResult.RENEWED else AuthResult.UNCHANGED
     }
@@ -132,6 +240,8 @@ internal class HkSession(
         private val gate = AtomicBoolean()
         var methods: List<String> = emptyList()
             private set
+        var discoveryFailed: Boolean = false
+            private set
         var pending: Challenge? = null
             private set
 
@@ -139,6 +249,9 @@ internal class HkSession(
         private var nextCodeAt = Instant.EPOCH
         var attemptsLeft = 0
             private set
+
+        internal val optionsModel: SignInOptionsModel
+            get() = resolveSignInOptions(methods, discoveryFailed, readinessConfig())
 
         fun discardChallenge() = attempt(gate) {
             active()
@@ -163,8 +276,24 @@ internal class HkSession(
         fun discover() = attempt(gate) {
             pending = null
             methods = emptyList()
-            val result = call(accountRequest(OPTIONS))
-            if (result.status != 404) methods = result.answer(OPTIONS).methods()
+            discoveryFailed = false
+            val result = try {
+                call(accountRequest(OPTIONS))
+            } catch (io: IOException) {
+                discoveryFailed = true
+                throw io
+            }
+            if (result.status != 404) {
+                try {
+                    methods = result.answer(OPTIONS).methods()
+                } catch (error: RuntimeException) {
+                    discoveryFailed = true
+                    throw error
+                } catch (failure: AuthFailure) {
+                    discoveryFailed = true
+                    throw failure
+                }
+            }
             if (methods.isEmpty()) AuthResult.OFF else AuthResult.READY
         }
 
@@ -172,7 +301,7 @@ internal class HkSession(
             pending = null
             val answer = call(invitation(code, consent)).answer(INVITE)
             val grant = answer.grant(now(), INVITE_VERSION)
-            val suffix = if (code.startsWith("D1-")) code.substringAfter("D1-").substringBefore('.') else sha256(code).take(12)
+            val suffix = if (code.startsWith("D1-")) code.substringAfter("D1-").substringBefore('.') else authSha256(code).take(12)
             require(grant.subject == "m4-synthetic-demo-$suffix")
             install(grant)
         }
@@ -221,6 +350,18 @@ internal class HkSession(
             }
         }
 
+        /** Fails closed unless the server listed the provider and an Android adapter is explicitly configured. */
+        fun launchConfiguredProvider(provider: SignInProvider): AuthResult {
+            if (!provider.isThirdParty) return AuthResult.INPUT
+            val availability = optionsModel.availability(provider)
+            if (!availability.available) {
+                return if (availability.reason == ProviderUnavailableReason.SERVER_DISABLED) AuthResult.OFF
+                else AuthResult.UNAVAILABLE
+            }
+            val adapter = providerAdapters[provider]?.takeIf { it.isConfigured } ?: return AuthResult.UNAVAILABLE
+            return this.provider(provider.wireName, adapter::obtainIdToken)
+        }
+
         /** No Android provider configured. Only a registered provider adapter may supply the ID token. */
         fun provider(method: String, obtain: (String) -> String?) = attempt(gate) {
             input(method in providers && method in methods)
@@ -230,7 +371,7 @@ internal class HkSession(
             val nonce = reply.text("nonce")
             require(nonce.matches(Regex("[A-Za-z0-9_-]{43}")))
             val ticket = reply.challenge(method, now())
-            val token = obtain(sha256(nonce)) ?: return@attempt AuthResult.CANCELLED
+            val token = obtain(authSha256(nonce)) ?: return@attempt AuthResult.CANCELLED
             if (ticket.expires <= now()) return@attempt AuthResult.EXPIRED
             input(token.length <= 4096 && token.matches(jwtShape))
             submit(method, "nonce_id" to ticket.id, "nonce" to nonce, "id_token" to token)
@@ -248,15 +389,19 @@ internal class HkSession(
         }
 
         private fun install(grant: Grant): AuthResult {
-            val scope = sha256("hk/${grant.version}/${grant.subject}")
+            val scope = authSha256("hk/${grant.version}/${grant.subject}")
             synchronized(this@HkSession) {
                 active()
+                generation.incrementAndGet()
                 login = null
                 expired = false
+                restoring = false
+                restoreFailure = null
                 material = grant
                 expires = grant.expires
                 current = Bound(scope)
                 client = current
+                sessionStore?.save(grant, scope)
             }
             return AuthResult.SIGNED_IN
         }
@@ -264,7 +409,7 @@ internal class HkSession(
 }
 
 // The Activity owns the verified in-memory session across configuration changes.
-// No SavedStateHandle, bundle, disk token or synthetic identity is used on a new process.
+// Optional EncryptedSessionStore and WakeReceiptStore are injected explicitly by the host.
 internal class HkSessionHolder : ViewModel() {
     val session = HkSession()
     override fun onCleared() { session.signOut() }
@@ -277,11 +422,15 @@ internal fun rememberHkSession(): HkSession {
 }
 
 @Composable
-internal fun HkSessionExpiry(session: HkSession) {
+internal fun HkSessionExpiry(session: HkSession, clearPersistedOnDispose: Boolean = true) {
     val client = session.client
     val activity = LocalActivity.current
-    DisposableEffect(session, activity) {
-        onDispose { if (activity?.isChangingConfigurations != true) session.signOut() }
+    DisposableEffect(session, activity, clearPersistedOnDispose) {
+        onDispose {
+            if (activity?.isChangingConfigurations != true) {
+                if (clearPersistedOnDispose) session.signOut() else session.releaseMemory()
+            }
+        }
     }
     LaunchedEffect(client, session.expires) {
         while (client != null && client.isCurrent()) {

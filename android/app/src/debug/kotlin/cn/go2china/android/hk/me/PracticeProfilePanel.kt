@@ -30,12 +30,22 @@ internal fun PracticeProfilePanel(practice: ProfilePractice,api: MeApi,language:
     var busy by remember(practice) { mutableStateOf(false) }
     var review by remember(practice,shown) { mutableStateOf<PracticeEdit?>(null) }
     var reconcile by remember(practice) { mutableStateOf(false) }
+    var sessionLost by remember(practice) { mutableStateOf(false) }
     var status by remember(practice) { mutableStateOf("") }
     var section by remember(practice) { mutableStateOf("") }
-    val enabled = !busy && !reconcile
+    val enabled = !busy && !reconcile && !sessionLost
+
+    if (sessionLost) {
+        Text(t("This session has ended. Reopen Me after signing in again.", "此会话已结束，请重新登录后再打开「我的」。"))
+        return
+    }
 
     fun save(edit: PracticeEdit?) {
-        if (busy || practice.owner !== api.client || !api.current()) return
+        if (busy || sessionLost || practice.owner !== api.client || !api.current()) {
+            sessionLost = true
+            invitationSource(null)
+            return
+        }
         if (edit != null && (edit.shown !== shown || reconcile)) return
         busy = true
         invitationSource(null)
@@ -59,14 +69,24 @@ internal fun PracticeProfilePanel(practice: ProfilePractice,api: MeApi,language:
                     }
                 } else throw MeFailure(Issue.SESSION)
             } catch (failure: MeFailure) {
-                reconcile = failure.issue in setOf(Issue.UNKNOWN,Issue.STALE,Issue.CONFLICT,Issue.SESSION,Issue.INVALID_REPLY)
-                status = when (failure.issue) {
-                    Issue.UNDER_AGE -> t("The minimum age is ${shown.minAge}. Nothing changed.",
-                        "最低年龄为 ${shown.minAge} 周岁，没有改动。")
-                    Issue.CONSENT -> t("Consent wasn’t confirmed. Nothing changed.","未确认同意，没有改动。")
-                    Issue.UNAVAILABLE -> t("The example service is unavailable. No save confirmed.",
-                        "示例服务暂不可用，未确认保存。")
-                    else -> failure.issue.message(language)
+                if (failure.issue == Issue.SESSION || !api.current() || practice.owner !== api.client) {
+                    sessionLost = true
+                    reconcile = false
+                    invitationSource(null)
+                } else {
+                    reconcile = failure.issue in setOf(Issue.UNKNOWN,Issue.STALE,Issue.CONFLICT,Issue.INVALID_REPLY)
+                    status = when (failure.issue) {
+                        Issue.UNDER_AGE -> t("The minimum age is ${shown.minAge}. Nothing changed.",
+                            "最低年龄为 ${shown.minAge} 周岁，没有改动。")
+                        Issue.CONSENT -> t("Consent wasn’t confirmed. Nothing changed.","未确认同意，没有改动。")
+                        Issue.UNAVAILABLE -> t("The example service is unavailable. No save confirmed.",
+                            "示例服务暂不可用，未确认保存。")
+                        Issue.CONFLICT, Issue.STALE -> t("The example changed before confirmation. Read it back before editing again.",
+                            "确认前示例资料已变化，请先重新读回核对后再编辑。")
+                        Issue.UNKNOWN -> t("The write receipt wasn’t confirmed. Read back the current example instead of retrying.",
+                            "写回执未确认，请先读回当前示例核对，未自动重试。")
+                        else -> failure.issue.message(language)
+                    }
                 }
             } finally { busy = false }
         }

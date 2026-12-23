@@ -158,4 +158,64 @@ class AuthenticatedMeTest {
         assertThrows(IllegalArgumentException::class.java) { read.submit(true) }
         assertEquals(1,client.requests.size)
     }
+
+    @Test fun memoryWithdrawalClearsObservedHashesAndPendingTagButPreservesStoppedFence() {
+        allow()
+        val text = "I prefer a slow pace"
+        val target = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes("message_id" to "mid","job_id" to "job",
+            "attempt_id" to "attempt","candidate_id" to "candidate","expected_candidate_version" to 1,
+            "expected_memory_epoch" to 5,"kind" to "preference","text" to text,"occurred_at" to "date unknown"))
+        val itemMap = mapOf("command" to mapOf("operation_id" to "op1","item_id" to "item1","subject" to "self",
+            "slot" to "travel.pace","text" to text,"source_id" to "src","occurred_at" to "date unknown",
+            "kind" to "preference","extent" to "long_term","source_version" to 1,"context" to null),
+            "version" to 1,"status" to "active","recorded_at" to TIME)
+        client.replyTo = { answer("version" to "MEMORY-result.2","items" to listOf(itemMap)) }
+        val viewedItem = api.memories(MemoryRead.TYPED).rows.single()
+        api.requireObserved(viewedItem)
+
+        client.replyTo = { reply(bytes("version" to "LIO-timeline.4",
+            "conversation_id" to "lio-dialogue-"+"a".repeat(32),"next_before" to null,
+            "messages" to listOf(mapOf("message_id" to "mid","status" to "completed",
+                "memory" to mapOf("tags" to listOf(mapOf("text" to text,"kind" to "preference",
+                    "id" to "candidate","target" to target)))))).decodeToString()) }
+        val tag = MemoryTag.current(api).single()
+        client.replyTo = { throw IOException() }
+        issue(Issue.UNKNOWN) { tag.choose(TagChoice.REMEMBER).submit() }
+        assertTrue(api.hasPendingMemory())
+
+        // Withdraw memory consent: clears pending TagProof and observed item hashes, blocks memory reads.
+        client.replyTo = { reply(consent(kind)) }
+        val current = api.consent(kind)
+        client.replyTo = { reply(consent(kind, "withdrawn")) }
+        assertFalse(api.choose(kind, current, PrivacyDecision.WITHDRAW).granted)
+        assertFalse(api.hasPendingMemory())
+        issue(Issue.STALE) { api.requireObserved(viewedItem) }
+        issue(Issue.CONSENT) { api.memories(MemoryRead.TYPED) }
+    }
+
+    @Test fun uncertainMemoryWithdrawalBlocksReEnablingAndClearsTagProof() {
+        allow()
+        val text = "I prefer a fast pace"
+        val target = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes("message_id" to "mid2","job_id" to "job2",
+            "attempt_id" to "attempt2","candidate_id" to "candidate2","expected_candidate_version" to 1,
+            "expected_memory_epoch" to 6,"kind" to "preference","text" to text,"occurred_at" to "date unknown"))
+        client.replyTo = { reply(bytes("version" to "LIO-timeline.4",
+            "conversation_id" to "lio-dialogue-"+"b".repeat(32),"next_before" to null,
+            "messages" to listOf(mapOf("message_id" to "mid2","status" to "completed",
+                "memory" to mapOf("tags" to listOf(mapOf("text" to text,"kind" to "preference",
+                    "id" to "candidate2","target" to target)))))).decodeToString()) }
+        val tag = MemoryTag.current(api).single()
+        client.replyTo = { throw IOException() }
+        issue(Issue.UNKNOWN) { tag.choose(TagChoice.REMEMBER).submit() }
+        assertTrue(api.hasPendingMemory())
+
+        client.replyTo = { reply(consent(kind)) }
+        val granted = api.consent(kind)
+        client.replyTo = { throw IOException() }
+        issue(Issue.UNKNOWN) { api.choose(kind, granted, PrivacyDecision.WITHDRAW) }
+        assertFalse(api.hasPendingMemory())
+        issue(Issue.CONSENT) { api.memories(MemoryRead.TYPED) }
+        client.replyTo = { reply(consent(kind)) }
+        issue(Issue.UNKNOWN) { api.consent(kind) }
+    }
 }

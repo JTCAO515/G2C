@@ -158,4 +158,45 @@ class ProfilePracticeTest {
         issue(Issue.SESSION) { PracticeEdit.Birth(initial,null).apply(api,samples) }
         assertTrue(client.requests.all { it.method == "GET" })
     }
+
+    @Test fun postConfirmReadbackConflictReportsUnknownAndPreventsRetry() {
+        val samples = Samples(empty)
+        val committed = Profile("River", "2008-11", emptySet(), emptySet(), null, time, 18)
+        val mutatedElsewhere = Profile("Sky", "2008-11", emptySet(), emptySet(), null, time.plusSeconds(1), 18)
+        samples.onWrite = {
+            samples.row = mutatedElsewhere
+            committed
+        }
+        val edit = PracticeEdit.Birth(empty, "2008-11", "River")
+        issue(Issue.UNKNOWN) { edit.apply(api, samples) }
+        issue(Issue.STALE) { edit.apply(api, samples) }
+        assertEquals(1, samples.writes)
+    }
+
+    @Test fun unknownWriteReceiptLocksPracticeEditAgainstDoubleSubmit() {
+        val samples = Samples(empty)
+        samples.onWrite = { throw MeFailure(Issue.UNKNOWN) }
+        val edit = PracticeEdit.Needs(empty, setOf("vegetarian"), null, setOf("food"))
+        issue(Issue.UNKNOWN) { edit.apply(api, samples) }
+        issue(Issue.STALE) { edit.apply(api, samples) }
+        assertEquals(1, samples.writes)
+    }
+
+    @Test fun sessionExpiryDuringReadbackReturnsSessionWithoutSuccess() {
+        val samples = Samples(empty)
+        val saved = Profile("River", "2008-11", emptySet(), emptySet(), null, time, 18)
+        samples.onWrite = {
+            samples.row = saved
+            client.replyTo = {
+                client.active = false
+                reply(bytes("version" to "ME-PROFILE.1", "preferred_name" to "River",
+                    "birth_year_month" to "2008-11", "help_with" to emptyList<String>(),
+                    "needs" to emptyList<Any>(), "needs_other" to null,
+                    "updated_at" to time.toString(), "min_age" to 18).decodeToString())
+            }
+            saved
+        }
+        issue(Issue.SESSION) { PracticeEdit.Birth(empty, "2008-11", "River").apply(api, samples) }
+        assertEquals(1, samples.writes)
+    }
 }

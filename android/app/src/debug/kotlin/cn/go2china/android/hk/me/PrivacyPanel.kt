@@ -19,7 +19,11 @@ private class PrivacyView(
 )
 
 @Composable
-internal fun PrivacyPanel(api: MeApi,language: String) {
+internal fun PrivacyPanel(
+    api: MeApi,
+    language: String,
+    onConsentWithdrawn: (ConsentKind) -> Unit = {},
+) {
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
     var view by remember { mutableStateOf(PrivacyView()) }
@@ -37,7 +41,7 @@ internal fun PrivacyPanel(api: MeApi,language: String) {
             } catch (e: MeFailure) {
                 if (api.current()) view = PrivacyView(e.issue.message(language))
             } catch (_: IllegalArgumentException) {
-                view = PrivacyView(Issue.INVALID.message(language))
+                if (api.current()) view = PrivacyView(Issue.INVALID.message(language))
             } finally {
                 busy = false
             }
@@ -55,8 +59,14 @@ internal fun PrivacyPanel(api: MeApi,language: String) {
         val state = api.consent(ConsentKind.MEMORY)
         PrivacyView(consent = state,read = read,page = if (state.granted) api.memories(read,after) else null)
     }
-    fun update(kind: ConsentKind, old: Consent, decision: PrivacyDecision) = load {
-        PrivacyView(kind = kind,consent = api.choose(kind,old,decision))
+    fun update(kind: ConsentKind, old: Consent, decision: PrivacyDecision) {
+        if (decision == PrivacyDecision.WITHDRAW) {
+            notice = false
+            onConsentWithdrawn(kind)
+        }
+        load {
+            PrivacyView(kind = kind, consent = api.choose(kind, old, decision))
+        }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(enabled = !busy,onClick = { load {

@@ -97,7 +97,10 @@ internal fun HkWelcome(language: String, onEmail: () -> Unit, onInvite: () -> Un
 @Composable
 internal fun WelcomePage(
     language: String, busy: Boolean, notice: String?, onEmail: () -> Unit,
-    onInvite: () -> Unit, externalPolicy: Boolean = true
+    onInvite: () -> Unit, externalPolicy: Boolean = true,
+    thirdPartyOptions: List<ProviderAvailability> = emptyList(),
+    onProvider: ((ProviderAvailability) -> Unit)? = null,
+    onHelp: (() -> Unit)? = null,
 ) {
     SignInStage(language, dense = false, privacy = false, externalPolicy = externalPolicy) {
         if (notice != null) {
@@ -116,10 +119,87 @@ internal fun WelcomePage(
                 Text(language.copyFor("Continue with email", "使用邮箱继续"), fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
             }
         }
+        if (thirdPartyOptions.isNotEmpty() && onProvider != null) {
+            Spacer(Modifier.height(12.dp))
+            ProviderAvailabilityRow(thirdPartyOptions, language, enabled = !busy, onSelect = onProvider)
+        }
         TextButton(onClick = onInvite, enabled = !busy) {
             Text(language.copyFor("Use an invite code  ›", "使用内部测试邀请码  ›"), color = mist)
         }
+        if (onHelp != null) {
+            TextButton(onClick = onHelp, enabled = !busy) {
+                Text(language.copyFor("Need help?", "本地协助"), color = mist, fontSize = 13.sp)
+            }
+        }
     }
+}
+
+@Composable
+internal fun ProviderAvailabilityRow(
+    options: List<ProviderAvailability>,
+    language: String,
+    enabled: Boolean,
+    onSelect: (ProviderAvailability) -> Unit,
+) {
+    @OptIn(ExperimentalLayoutApi::class)
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        for (option in options) {
+            OutlinedButton(
+                onClick = { onSelect(option) },
+                enabled = enabled,
+                shape = RoundedCornerShape(14.dp),
+                border = BorderStroke(1.dp, Color.White.copy(if (option.available) 0.55f else 0.28f)),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    containerColor = Color(0x6628202c),
+                    contentColor = if (option.available) Color.White else mist,
+                ),
+            ) {
+                val badge = if (option.available) "" else language.copyFor(" · Unavailable", " · 暂不可用")
+                Text(option.provider.label(language) + badge, fontSize = 13.sp)
+            }
+        }
+    }
+}
+
+@Composable
+internal fun ProviderUnavailableDialog(
+    availability: ProviderAvailability,
+    fallbacks: List<SignInProvider>,
+    language: String,
+    onFallback: (SignInProvider) -> Unit,
+    onHelp: (() -> Unit)? = null,
+    onDismiss: () -> Unit,
+) {
+    fun t(en: String, zh: String) = language.copyFor(en, zh)
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(availability.provider.label(language)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(availability.reasonCopy(language) ?: t(
+                    "This sign-in method isn’t available right now.",
+                    "该登录方式当前暂不可用。",
+                ))
+                for (fallback in fallbacks) {
+                    TextButton(onClick = { onDismiss(); onFallback(fallback) }) {
+                        Text(t("Use ${fallback.label(language)}", "改用${fallback.label(language)}"))
+                    }
+                }
+                if (onHelp != null) {
+                    TextButton(onClick = { onDismiss(); onHelp() }) {
+                        Text(t("Open local help", "查看本地协助"))
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(t("OK", "知道了")) }
+        },
+    )
 }
 
 private enum class Details { TERMS, PRIVACY, PHOTOS }

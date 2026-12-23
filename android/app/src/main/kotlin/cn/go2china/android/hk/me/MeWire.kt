@@ -107,7 +107,10 @@ internal class MeApi(internal val client: HkClient) {
         }
         if (change?.grant == false) {
             session.withdrawals.add(kind)
-            if (memory && session.pending is TagProof) session.pending = null
+            if (memory) {
+                session.viewed.clear()
+                if (session.pending is TagProof) session.pending = null
+            }
         }
         val state = send(
             if (change == null) HkRequest("GET", kind.path)

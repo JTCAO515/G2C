@@ -427,4 +427,189 @@ class HkSessionTest {
         assertEquals(WakeStep.GREET, sequence.turn.step)
         assertEquals(WakeStep.ARRIVING, session.wakeFor(next)?.turn?.step)
     }
+
+    private class TestBlobs : AtomicBlobStore {
+        var bytes: ByteArray? = null
+        override fun read(): ByteArray? = bytes?.copyOf()
+        override fun writeAtomically(bytes: ByteArray) { this.bytes = bytes.copyOf() }
+        override fun clear() { bytes = null }
+    }
+
+    private class TestKeys : SessionCipherKeyProvider {
+        private val secret = javax.crypto.KeyGenerator.getInstance("AES").apply { init(256) }.generateKey()
+        override fun getOrCreateKey() = secret
+        override fun getExistingKey() = secret
+        override fun deleteKey() = Unit
+    }
+
+    @Test fun unconfiguredProviderNeverCallsNonceEndpointAndReturnsUnavailableOrOff() {
+        val login = begin("""["apple","google","email"]""")
+        val beforeCount = requests.size
+        assertEquals(AuthResult.UNAVAILABLE, login.launchConfiguredProvider(SignInProvider.GOOGLE))
+        assertEquals(AuthResult.UNAVAILABLE, login.launchConfiguredProvider(SignInProvider.APPLE))
+        assertEquals(beforeCount, requests.size)
+        assertEquals(AuthResult.INPUT, login.launchConfiguredProvider(SignInProvider.EMAIL))
+        reply = { methods("""["email"]""") }
+        assertEquals(AuthResult.READY, login.discover())
+        assertEquals(AuthResult.OFF, login.launchConfiguredProvider(SignInProvider.GOOGLE))
+    }
+
+    @Test fun configuredProviderAdapterCancelsAndCompletesWithNonceHash() {
+        var token: String? = null
+        val adapter = object : SignInProviderAdapter {
+            override val provider = SignInProvider.GOOGLE
+            override val isConfigured = true
+            override fun obtainIdToken(nonceSha256: String): String? {
+                assertTrue(nonceSha256.matches(Regex("[0-9a-f]{64}")))
+                return token
+            }
+        }
+        val gatedSession = HkSession(
+            transport = HkTransport { request, _ -> reply(request) },
+            providerAdapters = mapOf(SignInProvider.GOOGLE to adapter),
+            now = { now },
+        )
+        val login = gatedSession.begin()
+        reply = { methods("""["google","email"]""") }
+        assertEquals(AuthResult.READY, login.discover())
+        reply = {
+            if (it.path == NONCES) json("""{"version":"ACCOUNT-signin-nonce.1","nonce_id":"$id","nonce":"$nonce","expires_at":"${now.plusSeconds(300)}"}""")
+            else grant()
+        }
+        assertEquals(AuthResult.CANCELLED, login.launchConfiguredProvider(SignInProvider.GOOGLE))
+        assertNull(gatedSession.client)
+        token = "a.b.c"
+        assertEquals(AuthResult.SIGNED_IN, login.launchConfiguredProvider(SignInProvider.GOOGLE))
+        assertNotNull(gatedSession.client)
+    }
+
+    @Test fun persistentSessionRestoresAcrossMemoryReleaseAndSkipsRepeatWake() {
+        val blobs = TestBlobs()
+        val store = EncryptedSessionStore(blobs, TestKeys(), { now })
+        val wakeStorage = InMemoryWakeReceiptStorage()
+        val wakeStore = WakeReceiptStore(wakeStorage)
+
+        val firstSession = HkSession(HkTransport { req, _ -> reply(req) }, store, wakeStore, "hk", now = { now })
+        val login = firstSession.begin()
+        reply = { methods() }
+        assertEquals(AuthResult.READY, login.discover())
+        reply = { grant(ttl = 3600) }
+        assertEquals(AuthResult.SIGNED_IN, login.password(email, "sample"))
+        val firstClient = checkNotNull(firstSession.client)
+        assertNotNull(firstSession.wakeFor(firstClient))
+        assertTrue(firstSession.completeWake(firstClient))
+        assertNull(firstSession.wakeFor(firstClient))
+        assertTrue(firstSession.isWakeCompleted(firstClient))
+
+        // Simulate process exit without signing out: memory released, encrypted credential kept.
+        firstSession.releaseMemory()
+        assertNotNull(blobs.bytes)
+
+        val coldStart = HkSession(HkTransport { req, _ -> reply(req) }, store, wakeStore, "hk", now = { now })
+        assertTrue(coldStart.restoreFromStore() is SessionRestoreResult.Restored)
+        val restoredClient = checkNotNull(coldStart.client)
+        assertEquals(firstClient.scope, restoredClient.scope)
+        assertTrue(coldStart.isWakeCompleted(restoredClient))
+        assertNull(coldStart.wakeFor(restoredClient))
+    }
+
+    @Test fun corruptOrExpiredRestoreFailsClosedAndClearsStore() {
+        val blobs = TestBlobs()
+        val store = EncryptedSessionStore(blobs, TestKeys(), { now })
+        blobs.bytes = byteArrayOf(0, 1, 2, 3, 4)
+        val s1 = HkSession(HkTransport { req, _ -> reply(req) }, store, now = { now })
+        assertEquals(SessionRestoreResult.FailureReason.CORRUPT_ENVELOPE,
+            (s1.restoreFromStore() as SessionRestoreResult.Failed).reason)
+        assertNull(s1.client)
+        assertNull(blobs.bytes)
+        assertEquals(SessionRestoreResult.FailureReason.CORRUPT_ENVELOPE, s1.restoreFailure)
+
+        val s2 = HkSession(HkTransport { req, _ -> reply(req) }, store, now = { now })
+        val login = s2.begin()
+        reply = { methods() }
+        login.discover()
+        reply = { grant(ttl = 60) }
+        login.password(email, "sample")
+        s2.releaseMemory()
+        now = now.plusSeconds(60)
+        val s3 = HkSession(HkTransport { req, _ -> reply(req) }, store, now = { now })
+        assertEquals(SessionRestoreResult.FailureReason.EXPIRED,
+            (s3.restoreFromStore() as SessionRestoreResult.Failed).reason)
+        assertNull(s3.client)
+        assertNull(blobs.bytes)
+        assertTrue(s3.expired)
+    }
+
+    @Test fun lateRestoreResultFromOlderGenerationIsDiscarded() {
+        val blobs = TestBlobs()
+        val store = EncryptedSessionStore(blobs, TestKeys(), { now })
+        val s = HkSession(HkTransport { req, _ -> reply(req) }, store, now = { now })
+        val ticket = checkNotNull(s.beginRestore())
+        assertTrue(s.restoring)
+        // Supersede the restore attempt with a signOut/new login generation.
+        s.signOut()
+        val stale = SessionRestoreResult.Restored(
+            Grant(FORMAL_VERSION, subject, "a.b.c", now.plusSeconds(3600), now.epochSecond),
+            authSha256("hk/$FORMAL_VERSION/$subject"),
+        )
+        assertFalse(s.completeRestore(ticket, stale))
+        assertNull(s.client)
+        assertFalse(s.restoring)
+    }
+
+    @Test fun signOutAnd401ErasePersistedCredentialAndWakeReceipt() {
+        val blobs = TestBlobs()
+        val store = EncryptedSessionStore(blobs, TestKeys(), { now })
+        val wakeStore = WakeReceiptStore(InMemoryWakeReceiptStorage())
+        val s = HkSession(HkTransport { req, authorize -> authorize(); reply(req) }, store, wakeStore, "hk", now = { now })
+        val login = s.begin()
+        reply = { methods() }
+        login.discover()
+        reply = { grant(ttl = 3600) }
+        login.password(email, "sample")
+        val c1 = checkNotNull(s.client)
+        val wakeScope = WakeScope("hk", c1.scope)
+        assertTrue(s.completeWake(c1))
+        assertNotNull(blobs.bytes)
+        assertTrue(wakeStore.isCompleted(wakeScope))
+
+        s.signOut()
+        assertNull(blobs.bytes)
+        wakeStore.requireAbsent(wakeScope)
+
+        val l2 = s.begin()
+        reply = { methods() }
+        l2.discover()
+        reply = { grant(owner = other, ttl = 3600) }
+        l2.password(email, "sample")
+        val c2 = checkNotNull(s.client)
+        val wakeScope2 = WakeScope("hk", c2.scope)
+        assertTrue(s.completeWake(c2))
+        reply = { HkResponse(401, byteArrayOf()) }
+        c2.execute(HkRequest("GET", "/v1/journey"))
+        assertNull(s.client)
+        assertNull(blobs.bytes)
+        wakeStore.requireAbsent(wakeScope2)
+        assertTrue(s.expired)
+    }
+
+    @Test fun wakeReceiptCannotAuthenticateOrBypassSignIn() {
+        val wakeStore = WakeReceiptStore(InMemoryWakeReceiptStorage())
+        val scope = authSha256("hk/$FORMAL_VERSION/$subject")
+        assertTrue(wakeStore.complete(WakeScope("hk", scope)) { true })
+        val s = HkSession(HkTransport { req, _ -> reply(req) }, wakeReceiptStore = wakeStore, now = { now })
+        assertNull(s.client)
+        assertEquals(SessionRestoreResult.Empty, s.restoreFromStore(scope))
+        assertNull(s.client)
+    }
+
+    @Test fun discoveryFailureMarksOptionsModelUnavailableWithInviteFallback() {
+        val login = session.begin()
+        reply = { throw IOException("offline") }
+        assertEquals(AuthResult.UNKNOWN, login.discover())
+        assertTrue(login.discoveryFailed)
+        assertEquals(listOf(SignInProvider.INVITE), login.optionsModel.availableProviders)
+        assertEquals(ProviderUnavailableReason.DISCOVERY_UNAVAILABLE,
+            login.optionsModel.availability(SignInProvider.EMAIL).reason)
+    }
 }

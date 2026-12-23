@@ -25,7 +25,11 @@ internal class FirstUsePractice(private val api: MeApi, private val sample: Prof
     private var shown: Profile? = null
 
     private fun checkSession() {
-        if (api.client !== sample.owner || !api.current()) throw MeFailure(Issue.SESSION)
+        if (api.client !== sample.owner || !api.current()) {
+            shown = null
+            expected = null
+            throw MeFailure(Issue.SESSION)
+        }
     }
 
     fun read(): Profile {
