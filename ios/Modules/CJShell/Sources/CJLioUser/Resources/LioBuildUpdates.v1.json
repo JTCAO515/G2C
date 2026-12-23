@@ -1,7 +1,106 @@
 {
   "schema": 1,
-  "currentBuild": 104,
+  "currentBuild": 105,
   "releases": [
+    {
+      "build": 105,
+      "previousBuild": 104,
+      "sections": [
+        {
+          "id": "changes",
+          "title": {
+            "en": "New and improved",
+            "zh": "本版新增和修改"
+          },
+          "items": {
+            "zh": [
+              "105（内部测试组）深度升级「行程」体验：顶部磨砂胶囊切换栏融入画布，地图独立展开为全屏交互视图（含范围切换、定位按钮与底部停靠卡片）。",
+              "「今天 / 行程」页完成重构并收口至 Journey 单一数据源：今天页聚焦下一站、快捷工具与当日时间线，行程页采用按城市展开的折叠卡片与住宿行。",
+              "「工具箱」首页内联展示「Lio's Picks」精选橱窗（支持城市切换与酒店/餐饮/景点横向预览），并升级精选卡片；无图时自动使用精致编辑风降级卡片，有本地示意图时标注「示意图」。",
+              "「明信片」修复城市邮票点击串位并优化预览防抖与热门城市置顶；同时完成输入草稿防抖落盘、卡片点击热区加固、异步照片加载取消与图片解码优化。"
+            ],
+            "en": [
+              "105 (internal testing group) upgrades Trips: the frosted-glass capsule header blends into the canvas, and Map opens as a full-viewport interactive view with a trip/city/day menu, locate button, and bottom stop card.",
+              "Today and Itinerary are redesigned on Journey as the single source of truth: Today highlights your next stop, quick tools, and later timeline, while Itinerary groups days into expandable city cards with an accommodation row.",
+              "Toolkit adds an inline Lio's Picks showcase (city switcher plus Hotels, Food, and Sights preview carousel) and upgraded Picks cards, showing refined editorial cards when artwork is absent and an Illustration tag on local artwork.",
+              "Invitation fixes city stamp tap overlap, debounces postcard previews, and pins popular cities first; chat drafts debounce saves with immediate flush, hit areas are tightened, stale photo loads cancel cleanly, and image decode leaves view layout."
+            ]
+          }
+        },
+        {
+          "id": "comparison",
+          "title": {
+            "en": "Changes since the previous build",
+            "zh": "与上一版的区别"
+          },
+          "items": {
+            "zh": [
+              "与 104 相比，功能开关保持完全一致（80 项开启，无新增默认开启项），重点交付行程重构、工具箱内联精选、明信片点击修复与流畅度打磨。",
+              "103 专用的远程内容通道仍仅绑定 103；上海/北京精选试点内容包已在仓库准备就绪，远程覆盖与多语言扩展开关继续按现行策略受控开放。"
+            ],
+            "en": [
+              "Compared with 104, enabled feature flags stay identical (80 on, no new flags turned on). This build focuses on the Trips redesign, inline Toolkit Picks showcase, postcard tap fix, and responsiveness polish.",
+              "The build 103 remote content channel remains locked to 103. Shanghai and Beijing Picks pilot packs are prepared offline, and remote overrides plus additional language flags remain gated under current policy."
+            ]
+          }
+        },
+        {
+          "id": "testing",
+          "title": {
+            "en": "Suggested checks",
+            "zh": "建议怎么测"
+          },
+          "items": {
+            "zh": [
+              "打开「行程」切换「今天 / 行程 / 地图」，检查磨砂胶囊顶栏与全屏地图交互，展开城市折叠卡并从今天页小地图跳到当日全屏地图。",
+              "打开「工具箱」顶部「Lio's Picks」橱窗，切换城市与酒店/餐饮/景点分类并点进详情页，检查有图示意图角标与无图编辑风卡片排版。",
+              "在「我的」打开明信片邀请页，快速连续切换多座城市邮票，确认热门城市置顶、点击不会串位且预览与分享图一致。",
+              "在「Lio」连续输入草稿后快速切页、切后台或返回，确认草稿保留不丢；在弱网或相册快换图片场景检查页面流畅与响应。"
+            ],
+            "en": [
+              "Switch between Today, Itinerary, and Map in Trips; check the frosted-glass capsule bar, full-viewport map, expandable city cards, and expanding the Today mini-map into Map.",
+              "In Toolkit, use the inline Lio's Picks showcase to switch cities and Hotels, Food, or Sights, open Picks details, and check Illustration tags alongside editorial no-image cards.",
+              "Open the Invitation postcard in Me and tap rapidly across city stamps to confirm popular cities appear first, taps never hit adjacent stamps, and the preview matches the exported card.",
+              "Type a draft in Lio and switch tabs or background the app right away to confirm the draft stays saved; try quick photo switches in menu/scan tools and check overall smoothness."
+            ]
+          }
+        },
+        {
+          "id": "known",
+          "title": {
+            "en": "Known issues and checks to avoid",
+            "zh": "已知问题和暂不测试内容"
+          },
+          "items": {
+            "zh": [
+              "只发内部组，不发外部测试员。请使用测试资料，不要输入真实证件号码或个人住址。",
+              "多语言扩展开关与远程内容覆盖仍按现行策略受控，未开放前请主要用中英文测试；未复核门店事实不会标为已验证，参考价位档不是实时房价。"
+            ],
+            "en": [
+              "This build goes to the internal group, not to external testers. Use test details and do not enter real ID numbers or home addresses.",
+              "Additional language flags and remote overrides remain gated under current policy; test mainly in English and Chinese. Unchecked venue facts are not marked verified, and reference price bands are not live rates."
+            ]
+          }
+        },
+        {
+          "id": "service",
+          "title": {
+            "en": "Online service changes",
+            "zh": "在线服务变化"
+          },
+          "items": {
+            "zh": [
+              "线上服务继续使用现有内测环境。103 专用远程内容通道不对 105 开放，上海/北京精选试点覆盖包需经签名配置启用后才会生效。",
+              "云端行程取决于服务端可用性，未联网时无法刷新；「我的卡包」与输入草稿仍按现有策略仅保存在本机。"
+            ],
+            "en": [
+              "The app uses the existing beta service. The build 103 remote content channel is inactive in 105, and Shanghai/Beijing Picks pilot overrides take effect only after signed configuration is enabled.",
+              "Cloud journeys depend on service availability and cannot refresh offline; My Cards and chat drafts continue to stay on device under existing policy."
+            ]
+          }
+        }
+      ]
+    },
     {
       "build": 104,
       "previousBuild": 103,
@@ -96,99 +195,6 @@
             "en": [
               "The app uses the existing beta service. Cloud journeys depend on service availability and cannot refresh when you are offline or the service is unavailable.",
               "My Cards is stored only on device, isolated per account, and is neither synced to the cloud nor written to long-term memory."
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "build": 103,
-      "previousBuild": 102,
-      "sections": [
-        {
-          "id": "changes",
-          "title": {
-            "en": "New and improved",
-            "zh": "本版新增和修改"
-          },
-          "items": {
-            "zh": [
-              "103（内部测试组）请先打开「我的」，检查首次打开时是否显示已保存的名字和资料摘要。",
-              "点铅笔可以改名。打开记忆卡查看全文，或选一座城市分享明信片。"
-            ],
-            "en": [
-              "103 (internal testing group) shows your saved name and profile summary when you first open Me after signing in.",
-              "Use the pencil to edit your name. Open the memory card for details or choose a city to share a postcard."
-            ]
-          }
-        },
-        {
-          "id": "comparison",
-          "title": {
-            "en": "Changes since the previous build",
-            "zh": "与上一版的区别"
-          },
-          "items": {
-            "zh": [
-              "与 102 相比，北京地铁封面、酒店简介和推荐顺序可以在同一份 App 中更新。",
-              "明信片上的来源码仅用于区分邀请，不能登录，也不提供内测资格。"
-            ],
-            "en": [
-              "The Beijing metro cover, hotel descriptions and recommended order can now change without reinstalling the app.",
-              "Each postcard has an invitation reference. It cannot sign anyone in or grant access to the beta."
-            ]
-          }
-        },
-        {
-          "id": "testing",
-          "title": {
-            "en": "Suggested checks",
-            "zh": "建议怎么测"
-          },
-          "items": {
-            "zh": [
-              "保存名字后检查首页和全文。试着取消一次编辑，看看保存的内容是否还在。",
-              "切换城市，检查明信片和邮票是否同步更新。二维码应打开官网。",
-              "按测试通知查看北京地铁和酒店，断网重开，再联网查看恢复后的内容。"
-            ],
-            "en": [
-              "Save your name and check both the summary and the full text. Cancel another edit and check that the saved text stays the same.",
-              "Switch cities and check that the postcard and stamp change together. The QR code should open our website.",
-              "When prompted, check Beijing metro and hotels. Reopen offline, then reconnect to check the restored content."
-            ]
-          }
-        },
-        {
-          "id": "known",
-          "title": {
-            "en": "Known issues and checks to avoid",
-            "zh": "已知问题和暂不测试内容"
-          },
-          "items": {
-            "zh": [
-              "只发内部组，不发外部测试员。请用测试资料，不要发送个人证件或真实住址。",
-              "酒店更新仅供浏览。请勿实际下单或付款。"
-            ],
-            "en": [
-              "This build goes to the internal group, not to external testers. Use test details and avoid personal documents or home addresses.",
-              "Browse the updated hotels without placing an order or making a payment."
-            ]
-          }
-        },
-        {
-          "id": "service",
-          "title": {
-            "en": "Online service changes",
-            "zh": "在线服务变化"
-          },
-          "items": {
-            "zh": [
-              "本轮只测试北京的内容更新，其他城市继续使用 App 自带的资料。",
-              "没有新内容时，请保留当前安装，等候下一次测试通知。"
-            ],
-            "en": [
-              "This round covers Beijing only. Other cities keep the information included in the app.",
-              "If nothing has changed yet, keep this installation and wait for the next test notice."
             ]
           }
         }
