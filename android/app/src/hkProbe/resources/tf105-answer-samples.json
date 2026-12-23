@@ -1,0 +1,163 @@
+{
+  "messages": [
+    {
+      "message_id": "sample-pace",
+      "text": "慢慢逛北京，怎么安排休息？",
+      "answer": "每逛完一个景点，可以留一段休息时间。",
+      "status": "completed",
+      "failure": null,
+      "activity": null,
+      "sources": [],
+      "trip": null,
+      "memory": null,
+      "layout": "single",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "memory": {
+          "used": [
+            {
+              "item_id": "mem-71c2",
+              "title": "节奏慢"
+            }
+          ],
+          "used_total": 1
+        }
+      }
+    },
+    {
+      "message_id": "sample-ask",
+      "text": "怎么请工作人员帮忙？",
+      "answer": "我没能确定答案。你可以先问问身边的工作人员，或者在地图上看看附近有没有服务台。",
+      "status": "completed",
+      "failure": null,
+      "activity": null,
+      "sources": [],
+      "trip": null,
+      "memory": null,
+      "layout": "single",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "ask",
+              "zh": "您好！我有一个问题想请教，能请您帮帮我吗？",
+              "gloss": "把这张卡给工作人员或身边的人看。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "message_id": "sample-food",
+      "text": "如何向店员说明我的过敏情况？",
+      "answer": "我没能确定答案。你可以先问问身边的工作人员，或者在地图上看看附近有没有服务台。",
+      "status": "completed",
+      "failure": null,
+      "activity": null,
+      "sources": [],
+      "trip": null,
+      "memory": null,
+      "layout": "single",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "allergy_offer",
+              "items": [
+                "peanut",
+                "sesame"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "message_id": "sample-beijing",
+      "text": "北京一天怎么走？",
+      "answer": "上午去**故宫**，下午去景山公园看全景😀。\n\n晚上可以去王府井走走。",
+      "status": "completed",
+      "failure": null,
+      "activity": null,
+      "sources": [
+        {
+          "title": "故宫博物院 · 示例来源",
+          "url": "https://www.dpm.org.cn/",
+          "observed_at": "2026-12-23T00:00:00Z"
+        }
+      ],
+      "trip": null,
+      "memory": null,
+      "layout": "single",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "entities": [
+          {
+            "type": "place",
+            "start": 5,
+            "end": 7,
+            "place_id": "pl_bj_gugong"
+          },
+          {
+            "type": "place",
+            "start": 13,
+            "end": 17,
+            "place_id": "pl_bj_jingshan"
+          },
+          {
+            "type": "place",
+            "start": 29,
+            "end": 32,
+            "place_id": "pl_bj_wangfujing"
+          }
+        ],
+        "cards": [
+          {
+            "type": "metro",
+            "label": "看地铁线路",
+            "open": {
+              "tool": "metro-guide",
+              "parameters": {}
+            },
+            "data": {
+              "city": {
+                "id": "beijing",
+                "zh": "北京",
+                "en": "Beijing"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "waiting": {
+    "message_id": "explore-en",
+    "text": "I would like to visit China",
+    "answer": "",
+    "status": "answering",
+    "failure": null,
+    "activity": null,
+    "sources": [],
+    "trip": null,
+    "memory": null,
+    "segments": [],
+    "question_groups": [],
+    "profile": [],
+    "notices": [],
+    "exits": [],
+    "progress": {
+      "kind": "waiting",
+      "text": "I am putting the plan together."
+    }
+  },
+  "planning": {
+    "kind": "planning_started",
+    "text": "Planning your three-day visit.",
+    "duration_days": 3
+  }
+}

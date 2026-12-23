@@ -144,12 +144,30 @@ internal fun HkShell(
                             AppDestination.Me -> HkMeScreen(checkNotNull(client), language) {
                                 if (client.isCurrent()) signOut()
                             }
-                            AppDestination.Lio -> HkLioScreen(checkNotNull(client), language)
+                            AppDestination.Lio -> {
+                                HkLioScreen(checkNotNull(client), language)
+                                TodayToolHost(client, language, probeLabel)
+                            }
                             else -> error("A tool requires the Toolkit route")
                         }
                     }
                 }
                 if (isTab && !keyboard && !fullScreen) FloatingTabs(route, zh, ::tab)
+            }
+        }
+    }
+}
+
+// Keep the interrupted screen mounted. SOS owns Back until its window closes.
+@Composable
+internal fun SupportOverlay(zh: Boolean, probeLabel: String?, dismiss: () -> Unit) {
+    Dialog(onDismissRequest = dismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        Surface(Modifier.fillMaxSize()) {
+            TravelCanvas()
+            Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) {
+                PageHeader(AppDestination.Help, zh, probeLabel, dismiss)
+                SupportScreen(zh, probe = probeLabel != null)
             }
         }
     }

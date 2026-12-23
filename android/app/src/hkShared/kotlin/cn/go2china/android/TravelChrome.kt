@@ -67,7 +67,7 @@ internal fun HomeHeader(zh: Boolean, probe: String?, signedIn: Boolean, language
                 if (probe != null) DemoLabel(probe)
                 TextButton(onClick = language) { Text(zh.copy("EN", "中文")) }
             }
-        }
+        } else if (probe != null) DemoLabel(probe)
         Box(Modifier.size(48.dp).pill().clickable(role = Role.Button, onClickLabel = zh.copy("本地协助", "Local support")) {
             nav.open(AppDestination.Help)
         }, contentAlignment = Alignment.Center) {

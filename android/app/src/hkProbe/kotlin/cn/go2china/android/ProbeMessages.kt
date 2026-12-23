@@ -29,10 +29,13 @@ internal class HistorySample(private val owner: String) {
 }
 
 /** A single in-memory default conversation, never a source of credentials or real runs. */
-internal class ProbeMessages(private val mode: ProbeMode, scope: String) {
-    private val cid = "lio-dialogue-" + if (mode == ProbeMode.History || mode == ProbeMode.Upcoming) {
+internal class ProbeMessages(private val mode: ProbeMode, scope: String, card: JsonObject? = null) {
+    private val cid = "lio-dialogue-" + if (mode in setOf(ProbeMode.History, ProbeMode.Upcoming,
+            ProbeMode.Answers, ProbeMode.Progress, ProbeMode.Recovery)) {
         digest("lio-default\u0000$scope".encodeToByteArray()).take(32)
     } else "a".repeat(32)
+    private val answers = if (mode == ProbeMode.Answers) AnswerSamples(cid) else null
+    private val progress = if (mode == ProbeMode.Progress) ReplyProgress(cid, requireNotNull(card)) else null
     private val contextId = UUID.randomUUID().toString().replace("-", "")
     private val generation = UUID.randomUUID().toString()
     private val history = mutableListOf<JsonObject>()
@@ -42,7 +45,12 @@ internal class ProbeMessages(private val mode: ProbeMode, scope: String) {
     private val support = mutableSetOf<String>()
 
     init {
-        if (mode == ProbeMode.History) {
+        if (answers != null) {
+            answers.projected().forEach(::record)
+        } else if (progress != null) {
+            record(progress.failed)
+            record(progress.waiting)
+        } else if (mode == ProbeMode.History) {
             seedHistory()
         } else if (mode == ProbeMode.Beijing) {
             val row = probeExample("lio-examples.json")["en"].obj()["messages"].asJsonArray.single().obj()
@@ -99,6 +107,7 @@ internal class ProbeMessages(private val mode: ProbeMode, scope: String) {
         val end = fields["before"]?.let { cursor ->
             history.indexOfFirst { it.text("message_id") == cursor }.also { require(it >= 0) }
         } ?: history.size
+        if (progress != null && end == history.size) history[history.lastIndex] = progress.current()
         val start = (end - PAGE_SIZE).coerceAtLeast(0)
         return probeReply(JsonObject().apply {
             addProperty("version", "LIO-timeline.4")
@@ -113,11 +122,23 @@ internal class ProbeMessages(private val mode: ProbeMode, scope: String) {
         val route = request.method + " " + request.path
         if (mode == ProbeMode.Legacy) return legacy(route)
         return when {
+            progress != null && route == "POST /v2/run-cancellations" -> {
+                val reference = originals.getValue(progress.waiting.text("message_id"))
+                progress.cancel(request, reference).also { history[history.lastIndex] = progress.current() }
+            }
+            progress != null && route == "GET /v2/run-events?message_id=${progress.waiting.text("message_id")}" ->
+                progress.events(request, history.last())
+            progress != null && (route == "GET /v4/lio/timeline/status?conversation_id=$cid" ||
+                route == "GET /v4/lio/timeline/status") -> progress.status()
+            answers != null && route == "GET /v2/lio/timeline?conversation_id=$cid&accepts=LIO-answer-rich.2" ->
+                answers.original()
+            route.startsWith("GET /v2/lio/timeline?") -> probeError(400, "invalid")
             request.method == "GET" && request.path.substringBefore('?') == "/v4/lio/timeline" ->
                 timeline(request.path)
             route == "POST /v1/feedback" -> feedback(requireNotNull(request.body))
             route.startsWith("GET /v1/feedback-action-receipts?action_id=") ->
                 receipts[route.substringAfterLast('=')]?.let(::probeReply)
+            route == "POST /v4/lio/messages" && (answers != null || progress != null) -> probeError(400, "unavailable")
             route == "POST /v4/lio/messages" -> send(requireNotNull(request.body))
             route.startsWith("GET /v4/lio/messages?") -> probeReply(JsonObject().apply {
                 addProperty("version", "LIO-message-lookup.4")
@@ -127,6 +148,7 @@ internal class ProbeMessages(private val mode: ProbeMode, scope: String) {
                 when (mode) {
                     ProbeMode.Beijing -> probeReply(probeExample("lio-trip-history-examples.4.json")["mixed_history"].obj())
                     ProbeMode.Upcoming -> upcomingHistory()
+                    ProbeMode.Progress -> tripPage(null, history.last()["trip"])
                     else -> tripPage(null)
                 }
             route == "GET /v4/lio/trip?conversation_id=$cid&before=2" && mode == ProbeMode.Beijing ->
@@ -167,7 +189,7 @@ internal class ProbeMessages(private val mode: ProbeMode, scope: String) {
                 add("message_sequence", original["sequence"])
                 add("message_input_sha256", original["input_sha256"])
                 addProperty("run_status_at_read", "completed")
-                addProperty("event_highwater_at_read", 4)
+                addProperty("event_highwater_at_read", progress?.revision ?: 4)
             }
         }
         require(refs.isEmpty() || source != null)
@@ -261,22 +283,29 @@ internal class ProbeMessages(private val mode: ProbeMode, scope: String) {
 
     private fun runReply(mid: String, draft: Boolean): HkResponse? {
         val reference = originals[mid] ?: return null
+        val message = history[reference["sequence"].asInt - 1]
+        val status = if (progress != null && mid == progress.waiting.text("message_id")) progress.runStatus
+        else when (message.text("status")) {
+            "answering" -> "running"
+            "failed" -> "failed"
+            else -> "completed"
+        }
         val snapshot = JsonObject().apply {
             for (key in listOf("conversation_id", "generation", "message_id", "run_id")) add(key, reference[key])
             add("message_sequence", reference["sequence"])
-            addProperty("event_highwater", 4)
+            addProperty("event_highwater", if (status == "failed") 1 else progress?.revision ?: 4)
         }
         val reply = if (draft) snapshot.apply {
             addProperty("version", "RUN-draft-status.3")
-            addProperty("run_status", "completed")
+            addProperty("run_status", status)
             addProperty("draft_outcome", "not_requested")
             addProperty("budget_exhausted_stage", "none")
         } else JsonObject().apply {
             addProperty("version", "RUN-display.6")
             addProperty("source_state", "retained")
-            snapshot.addProperty("status", "completed")
-            snapshot.addProperty("text_state", "complete")
-            snapshot.add("text", history[reference["sequence"].asInt - 1]["answer"])
+            snapshot.addProperty("status", status)
+            snapshot.addProperty("text_state", if (status == "completed") "complete" else "partial")
+            snapshot.add("text", message["answer"])
             add("snapshot", snapshot)
         }
         reply.addProperty("request_id", PROBE_TRACE)
@@ -307,8 +336,9 @@ internal class ProbeMessages(private val mode: ProbeMode, scope: String) {
     }
 
     // E's mixed_history has exclusive cursor 2. Its last page grants no undo authority.
-    private fun tripPage(earliest: JsonObject?): HkResponse {
+    private fun tripPage(earliest: JsonObject?, current: com.google.gson.JsonElement? = null): HkResponse {
         val page = probeJson("""{"version":"LIO-trip-history.4","conversation_id":"$cid","current":null,"history":[],"undo_target":null,"next_before":null}""")
+        if (current != null) page.add("current", current)
         if (earliest != null) page["history"].asJsonArray.add(earliest)
         return probeReply(page)
     }

@@ -16,6 +16,7 @@ internal data class ProbeArrival(val tripId: String, val day: LocalDate, val ver
 internal class ProbeTrips(private val mode: ProbeMode = ProbeMode.Beijing) {
     private val dated = when (mode) {
         ProbeMode.Today, ProbeMode.Upcoming, ProbeMode.History, ProbeMode.Completed,
+        ProbeMode.Progress, ProbeMode.Recovery,
         ProbeMode.Arrived, ProbeMode.PreArrival, ProbeMode.Recap -> datedJourney(mode)
         else -> null
     }
@@ -36,6 +37,43 @@ internal class ProbeTrips(private val mode: ProbeMode = ProbeMode.Beijing) {
     private val current get() = dated ?: if (advanced) example["saved"].obj() else active
     private val trip get() = current["trip"].obj()
     private val manual = ManualRecord()
+
+    // Same projection as the 105 rich_card reader, bound to this client's dated
+    // v7 detail. The summary never adds a hotel address or coordinates.
+    fun chatCard(): JsonObject {
+        val content = trip["content"].obj()
+        val days = JsonArray()
+        for (source in content["days"].asJsonArray) {
+            days.add(JsonObject().apply {
+                add("day_index", source.obj()["day_index"])
+                add("date", source.obj()["date"])
+                add("items", JsonArray())
+            })
+        }
+        for (source in content["items"].asJsonArray) {
+            val item = source.obj()
+            val schedule = item["schedule"].obj()
+            val start = schedule["start"].obj()
+            val day = days[start["day_index"].asInt - 1].obj()
+            val label = item.text("text")
+            val unconfirmed = item["place"].obj().text("state") == "unconfirmed"
+            day["items"].asJsonArray.add(JsonObject().apply {
+                add("item_id", item["id"])
+                addProperty("label", if (unconfirmed) "Unconfirmed place: $label" else label)
+                add("start_time", start["time"].obj()["value"])
+                add("end_time", schedule["end"].obj()["time"].obj()["value"])
+                add("fixed", item["fixed"].obj()["value"])
+            })
+        }
+        return JsonObject().apply {
+            addProperty("version", "LIO-trip-card.3")
+            add("trip_id", trip["trip_id"])
+            add("trip_version", trip["version"])
+            add("content_sha256", trip["content_sha256"])
+            for (name in listOf("content_version", "title", "calendar", "date_checks")) add(name, content[name])
+            add("days", days)
+        }
+    }
 
     fun reply(request: HkRequest): HkResponse? {
         val path = request.path
@@ -308,7 +346,7 @@ private fun datedJourney(mode: ProbeMode): JsonObject {
     val content = trip["content"].obj()
     val today = LocalDate.now()
     val first = when (mode) {
-        ProbeMode.Today -> today.minusDays(1)
+        ProbeMode.Today, ProbeMode.Progress, ProbeMode.Recovery -> today.minusDays(1)
         ProbeMode.Upcoming, ProbeMode.History -> today.plusDays(10)
         ProbeMode.Completed -> today.minusDays(10)
         ProbeMode.Recap -> recapStart

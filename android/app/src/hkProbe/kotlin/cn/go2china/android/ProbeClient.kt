@@ -32,6 +32,9 @@ internal enum class ProbeMode(val zh: String, val en: String) {
     Recap("北京回顾 · 到访示例", "Beijing recap · sample visit"),
     FirstUse("初次资料 · 仅虚构选项", "Profile setup · fictional choices"),
     Conflict("北京 · 另一端已改行程", "Beijing · Conflicting trip edit"),
+    Answers("Lio · 回答卡片", "Lio · Answer cards"),
+    Progress("Lio · 等待和恢复", "Lio · Wait and resume"),
+    Recovery("登录与恢复演练", "Sign-in and recovery"),
 }
 
 /** No transport fallback. Only the dedicated receipt scenario keeps a synthetic lookup across restarts. */
@@ -59,11 +62,12 @@ internal class ProbeClient(
         if (isCurrent() && mode == ProbeMode.History) failEarlier = !failEarlier
     }
 
-    private val emptyAccount = mode == ProbeMode.Empty || mode == ProbeMode.FirstUse
+    private val emptyAccount = mode == ProbeMode.Empty || mode == ProbeMode.FirstUse || mode == ProbeMode.Answers
     private val trips by lazy { ProbeTrips(mode) }
     private val messages by lazy {
         if (mode == ProbeMode.History && history != null) history.forOwner(scope)
-        else ProbeMessages(if (emptyAccount) ProbeMode.Empty else mode, scope)
+        else ProbeMessages(if (mode == ProbeMode.FirstUse) ProbeMode.Empty else mode, scope,
+            if (mode == ProbeMode.Progress) trips.chatCard() else null)
     }
     private val profile = probeJson("""{"version":"ME-PROFILE.1","preferred_name":"River","birth_year_month":null,"help_with":[],"needs":[],"needs_other":null,"updated_at":"2026-12-10T10:00:00.000+00:00","min_age":18}""").apply {
         if (mode == ProbeMode.Empty && scope.startsWith("tf105-")) addProperty("preferred_name", "Sky")

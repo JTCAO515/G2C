@@ -12,12 +12,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import cn.go2china.android.hk.auth.HkFirstUse
-import cn.go2china.android.hk.auth.HkWelcome
+import cn.go2china.android.hk.auth.HkProbeWelcome
+import cn.go2china.android.hk.auth.HkRecoveryPractice
 import cn.go2china.android.hk.me.LocalProfilePractice
 import cn.go2china.android.hk.tools.LocalToolSamples
 import cn.go2china.android.shell.AppDestination
@@ -91,16 +90,18 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
         ProbeMode.Recap -> "K"
         ProbeMode.FirstUse -> "L"
         ProbeMode.Conflict -> "M"
+        ProbeMode.Answers -> "N"
+        ProbeMode.Progress -> "O"
+        ProbeMode.Recovery -> "P"
         null -> ""
     }
     val label = zh.copy("离线演示", "Offline demo") + if (account.isEmpty()) "" else " · $account"
     val accountContent: @Composable (() -> Unit) -> Unit = { done ->
         var preview by remember { mutableStateOf(Preview.Scenes) }
-        var notice by remember { mutableStateOf(false) }
         BackHandler(preview != Preview.Scenes) { preview = Preview.Scenes }
         when (preview) {
             Preview.Intro -> WelcomeIntro(zh) { preview = Preview.Welcome }
-            Preview.Welcome -> HkWelcome(language, { notice = true }, { notice = true })
+            Preview.Welcome -> HkProbeWelcome(language) { preview = Preview.Scenes }
             Preview.Setup -> HkFirstUse(checkNotNull(client), language) { preview = Preview.Scenes }
             Preview.Scenes -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
                 .padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -129,6 +130,9 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
                         }
                     }
                 }
+                Text(zh.copy("N 和 O 只读示例。N 点回答卡片核对来源。O 首次查看进度会失败，再查可继续。P 只模拟登录和恢复，不需要输入账号信息。",
+                    "N and O are read-only. In N, open Answer cards. In O, check Progress again after the first failure. P simulates sign-in and recovery without credentials."),
+                    style = MaterialTheme.typography.bodySmall)
                 Text(zh.copy("J 的 45 条示例可逐页查看，追加的对话仅在本次应用中保留。K 需要你确认后才添加模拟到访。",
                     "J has 45 sample messages. New replies last for this app session. K adds a sample visit only after you confirm."),
                     style = MaterialTheme.typography.bodySmall)
@@ -144,46 +148,46 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
                     style = MaterialTheme.typography.bodySmall)
             }
         }
-        if (notice) AlertDialog(
-            onDismissRequest = { notice = false },
-            text = { Text(zh.copy("这是离线预览，不会登录或发送验证码。",
-                "Offline preview. Sign-in and code delivery are unavailable.")) },
-            confirmButton = { TextButton(onClick = { notice = false }) { Text(zh.copy("知道了", "OK")) } },
-        )
     }
+    var recovery by remember(client) { mutableStateOf(client?.mode == ProbeMode.Recovery) }
     var help by remember(client) { mutableStateOf(false) }
     CompositionLocalProvider(
         LocalProfilePractice provides client?.practice,
         LocalToolSamples provides ProbeToolSamples,
     ) {
-        HkShell(client, label, language, changeLanguage, { select(null) }, ::probeCatalogId,
-            arrivalForTrip = { id -> client?.arrival(id) },
-            extraHeader = {
-                client?.recovery?.let { ReceiptHeader(it, zh) }
-                if (client?.mode == ProbeMode.Recap) RecapSampleHeader(client, zh)
-                if (client?.mode == ProbeMode.Conflict) {
-                    val nav = LocalAppNavigation.current
-                    TextButton({ nav.open(AppDestination.Trips) }, Modifier.fillMaxWidth()) {
-                        Text(zh.copy("演练另一端先修改 · 查看行程", "Simulate a conflicting edit · View trips"))
-                    }
-                }
-            },
-            accountHelp = if (client?.practice != null) ({ help = true }) else null,
-            account = accountContent)
-        // Keep the active setup in composition. The modal owns Back while SOS is open.
-        if (help && client?.practice != null) {
-            val dismiss = { help = false }
-            Dialog(onDismissRequest = dismiss,
-                properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-                Surface(Modifier.fillMaxSize()) {
-                    TravelCanvas()
-                    Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) {
-                        PageHeader(AppDestination.Help, zh, label, dismiss)
-                        SupportScreen(zh, probe = true)
-                    }
-                }
+        if (client?.mode == ProbeMode.Recovery && (recovery || !client.isCurrent())) {
+            // No account tabs are mounted during handoff, including after simulated expiry.
+            HkShell(null, label, language, changeLanguage, { select(null) }, accountHelp = { help = true }) {
+                HkRecoveryPractice(client, language,
+                    onExpire = {
+                        client.close()
+                        prefs.edit().putString("scene", "SignedOut").apply()
+                    },
+                    onExit = { select(null) },
+                    onReturnToDemo = { if (client.isCurrent()) recovery = false })
             }
+        } else {
+            HkShell(client, label, language, changeLanguage, { select(null) }, ::probeCatalogId,
+                arrivalForTrip = { id -> client?.arrival(id) },
+                extraHeader = {
+                    client?.recovery?.let { ReceiptHeader(it, zh) }
+                    if (client?.mode == ProbeMode.Recovery) {
+                        TextButton({ recovery = true }, Modifier.fillMaxWidth()) {
+                            Text(zh.copy("登录与恢复演练", "Sign-in and recovery"))
+                        }
+                    }
+                    if (client?.mode == ProbeMode.Recap) RecapSampleHeader(client, zh)
+                    if (client?.mode == ProbeMode.Conflict) {
+                        val nav = LocalAppNavigation.current
+                        TextButton({ nav.open(AppDestination.Trips) }, Modifier.fillMaxWidth()) {
+                            Text(zh.copy("演练另一端先修改 · 查看行程", "Simulate a conflicting edit · View trips"))
+                        }
+                    }
+                },
+                accountHelp = if (client?.practice != null) ({ help = true }) else null,
+                account = accountContent)
         }
+        if (help) SupportOverlay(zh, label) { help = false }
     }
 }
 
