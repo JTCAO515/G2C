@@ -510,44 +510,495 @@ struct LioTripsOverviewSummary: Equatable, Sendable {
     }
 }
 
+/// Pure copy helper for the in-page Trips header (`Trips` + subtitle dropdown menu).
+/// Localizes across all 7 languages without fabricating dates, cities, or day counts.
+enum LioTripsHeaderCopy {
+    static func subtitle(
+        city: String?,
+        planTitle: String?,
+        phase: LioTripPhase,
+        stayDays: Int?,
+        arrival: LioTripDay?,
+        lastDay: LioTripDay?,
+        planDayCount: Int?,
+        language: LioLanguage
+    ) -> String {
+        let place = cleaned(city) ?? cleaned(planTitle)
+        let totalDays = resolvedTotalDays(stayDays: stayDays, arrival: arrival, lastDay: lastDay, planDayCount: planDayCount)
+        let detail: String
+        switch phase {
+        case .arrivalDay:
+            if let totalDays {
+                detail = dayOfTotal(day: 1, total: totalDays, language: language)
+            } else {
+                detail = LioTripHomeCopy.phase(phase, language)
+            }
+        case .inChina(let day):
+            if let totalDays, day <= totalDays {
+                detail = dayOfTotal(day: day, total: totalDays, language: language)
+            } else {
+                detail = LioTripHomeCopy.phase(phase, language)
+            }
+        case .departureDay(let day):
+            if let totalDays, day <= totalDays {
+                detail = dayOfTotal(day: day, total: totalDays, language: language)
+            } else {
+                detail = LioTripHomeCopy.phase(phase, language)
+            }
+        case .beforeTrip(daysToGo: nil):
+            detail = LioTripHomeCopy.dates(arrival: arrival, lastDay: lastDay, language)
+        case .beforeTrip, .ended:
+            detail = LioTripHomeCopy.phase(phase, language)
+        }
+        guard let place else { return detail }
+        return "\(place) · \(detail)"
+    }
+
+    static func menuLabel(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Trip options",
+            zh: "旅行选项",
+            fr: "Options du voyage",
+            ja: "旅行のオプション",
+            ru: "Параметры поездки",
+            es: "Opciones del viaje",
+            ko: "여행 옵션"
+        )
+    }
+
+    static func allTrips(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "All trips",
+            zh: "所有行程",
+            fr: "Tous les voyages",
+            ja: "すべての旅行",
+            ru: "Все поездки",
+            es: "Todos los viajes",
+            ko: "모든 여행"
+        )
+    }
+
+    static func editDatesAndCity(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Edit dates and city",
+            zh: "修改日期和城市",
+            fr: "Modifier les dates et la ville",
+            ja: "日程と都市を変更",
+            ru: "Изменить даты и город",
+            es: "Editar fechas y ciudad",
+            ko: "날짜 및 도시 수정"
+        )
+    }
+
+    static func endTrip(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "End this trip",
+            zh: "结束这趟旅行",
+            fr: "Terminer ce voyage",
+            ja: "この旅行を終了",
+            ru: "Завершить поездку",
+            es: "Finalizar este viaje",
+            ko: "이 여행 종료"
+        )
+    }
+
+    private static func resolvedTotalDays(
+        stayDays: Int?,
+        arrival: LioTripDay?,
+        lastDay: LioTripDay?,
+        planDayCount: Int?
+    ) -> Int? {
+        if let stayDays, stayDays > 0 { return stayDays }
+        if let arrival, let lastDay, lastDay >= arrival { return arrival.days(until: lastDay) + 1 }
+        if let planDayCount, planDayCount > 0 { return planDayCount }
+        return nil
+    }
+
+    private static func dayOfTotal(day: Int, total: Int, language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Day \(day) of \(total)",
+            zh: "第 \(day)/\(total) 天",
+            fr: "Jour \(day) sur \(total)",
+            ja: "\(day)/\(total)日目",
+            ru: "День \(day) из \(total)",
+            es: "Día \(day) de \(total)",
+            ko: "\(total)일 중 \(day)일차"
+        )
+    }
+
+    private static func cleaned(_ value: String?) -> String? {
+        guard let trimmed = value?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty else {
+            return nil
+        }
+        return trimmed
+    }
+}
+
+/// Pure copy and selection helpers for the full-viewport Trips → Map screen.
+enum LioTripsMapScopeCopy {
+    static func title(for scope: LioTripsMapScope, language: LioLanguage) -> String {
+        switch scope {
+        case .wholeTrip:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Whole trip",
+                zh: "整趟行程",
+                fr: "Tout le voyage",
+                ja: "全日程",
+                ru: "Вся поездка",
+                es: "Todo el viaje",
+                ko: "전체 일정"
+            )
+        case .city(let name):
+            name
+        case .day(let day):
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Day \(day) route",
+                zh: "第 \(day) 天路线",
+                fr: "Itinéraire du jour \(day)",
+                ja: "\(day)日目のルート",
+                ru: "Маршрут дня \(day)",
+                es: "Ruta del día \(day)",
+                ko: "\(day)일차 경로"
+            )
+        }
+    }
+
+    static func dayOption(_ day: Int, language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Day \(day)",
+            zh: "第 \(day) 天",
+            fr: "Jour \(day)",
+            ja: "\(day)日目",
+            ru: "День \(day)",
+            es: "Día \(day)",
+            ko: "\(day)일차"
+        )
+    }
+
+    static func citiesSection(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Cities",
+            zh: "城市",
+            fr: "Villes",
+            ja: "都市",
+            ru: "Города",
+            es: "Ciudades",
+            ko: "도시"
+        )
+    }
+
+    static func daysSection(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Days",
+            zh: "天数",
+            fr: "Jours",
+            ja: "日程",
+            ru: "Дни",
+            es: "Días",
+            ko: "일자"
+        )
+    }
+
+    static func scopePickerLabel(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Map range",
+            zh: "地图范围",
+            fr: "Plage de la carte",
+            ja: "地図の表示範囲",
+            ru: "Область карты",
+            es: "Rango del mapa",
+            ko: "지도 범위"
+        )
+    }
+
+    static func stopCounter(index: Int, total: Int, time: String?, language: LioLanguage) -> String {
+        let position = LioTripLocaleCopy.pick(
+            language,
+            en: "STOP \(index) OF \(total)",
+            zh: "第 \(index)/\(total) 站",
+            fr: "ÉTAPE \(index) SUR \(total)",
+            ja: "スポット \(index)/\(total)",
+            ru: "ОСТАНОВКА \(index) ИЗ \(total)",
+            es: "PARADA \(index) DE \(total)",
+            ko: "\(total)곳 중 \(index)번째"
+        )
+        guard let time = time?.trimmingCharacters(in: .whitespacesAndNewlines), !time.isEmpty else {
+            return position
+        }
+        return "\(position) · \(time)"
+    }
+
+    static func directions(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Directions",
+            zh: "导航",
+            fr: "Itinéraire",
+            ja: "経路案内",
+            ru: "Маршрут",
+            es: "Cómo llegar",
+            ko: "길찾기"
+        )
+    }
+
+    static func showCard(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Show card",
+            zh: "出示卡",
+            fr: "Afficher la carte",
+            ja: "見せるカード",
+            ru: "Показать карточку",
+            es: "Mostrar tarjeta",
+            ko: "카드 보여주기"
+        )
+    }
+
+    static func locateLabel(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "My location",
+            zh: "定位到当前位置",
+            fr: "Ma position",
+            ja: "現在地へ移動",
+            ru: "Моё местоположение",
+            es: "Mi ubicación",
+            ko: "내 위치"
+        )
+    }
+
+    static func locationUnavailableTitle(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Location is off",
+            zh: "定位未开启",
+            fr: "Localisation désactivée",
+            ja: "位置情報がオフです",
+            ru: "Геолокация выключена",
+            es: "Ubicación desactivada",
+            ko: "위치 서비스가 꺼져 있습니다"
+        )
+    }
+
+    static func locationUnavailableMessage(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Allow location access in Settings to show your position on the map. Your trip stops stay visible.",
+            zh: "可在系统设置中开启定位以在地图上显示当前位置，行程地点不受影响。",
+            fr: "Autorisez la localisation dans Réglages pour afficher votre position sur la carte. Vos étapes restent visibles.",
+            ja: "現在地を表示するには設定で位置情報を許可してください。旅程のスポットはそのまま表示されます。",
+            ru: "Разрешите доступ к геолокации в настройках, чтобы видеть своё положение на карте. Остановки поездки останутся видны.",
+            es: "Permite el acceso a la ubicación en Ajustes para ver tu posición en el mapa. Las paradas de tu viaje siguen visibles.",
+            ko: "지도에 현재 위치를 표시하려면 설정에서 위치 접근을 허용해 주세요. 여행 일정 장소는 그대로 표시됩니다."
+        )
+    }
+
+    static func unplacedCount(_ count: Int, language: LioLanguage) -> String {
+        LioTripLocaleCopy.plural(
+            count,
+            language: language,
+            en: LioPluralForms(one: "{count} stop without coordinates", other: "{count} stops without coordinates"),
+            zh: LioPluralForms(other: "{count} 个地点暂无坐标"),
+            fr: LioPluralForms(one: "{count} arrêt sans coordonnées", other: "{count} arrêts sans coordonnées"),
+            ja: LioPluralForms(other: "座標のないスポット {count}件"),
+            ru: LioPluralForms(one: "{count} точка без координат", few: "{count} точки без координат", many: "{count} точек без координат", other: "{count} точки без координат"),
+            es: LioPluralForms(one: "{count} parada sin coordenadas", other: "{count} paradas sin coordenadas"),
+            ko: LioPluralForms(other: "좌표 없는 장소 {count}곳")
+        )
+    }
+
+    static func toggleStopsList(expanded: Bool, language: LioLanguage) -> String {
+        if expanded {
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Hide stops list",
+                zh: "收起地点列表",
+                fr: "Masquer la liste",
+                ja: "スポット一覧を閉じる",
+                ru: "Скрыть список остановок",
+                es: "Ocultar lista de paradas",
+                ko: "장소 목록 접기"
+            )
+        }
+        return LioTripLocaleCopy.pick(
+            language,
+            en: "Show stops list",
+            zh: "展开地点列表",
+            fr: "Afficher la liste",
+            ja: "スポット一覧を表示",
+            ru: "Показать список остановок",
+            es: "Mostrar lista de paradas",
+            ko: "장소 목록 보기"
+        )
+    }
+
+    static func preferredSelection(
+        current: String?,
+        places: [LioTripMapPlace],
+        scene: LioTripMapScene
+    ) -> String? {
+        if let current, places.contains(where: { $0.id == current }) {
+            return current
+        }
+        if let firstPinID = scene.pins.first?.id,
+           places.contains(where: { $0.id == firstPinID }) {
+            return firstPinID
+        }
+        return places.first?.id
+    }
+}
+
+/// Consent gate shared by Trips → Map's on-device locate button and its async authorization callback.
+enum LioTripsMapLocationGate {
+    enum Action: Equatable {
+        case requestConsent
+        case proceed(token: Int?)
+    }
+
+    @MainActor
+    static func decide(consent: LioLocationConsent?) -> Action {
+        guard let consent else { return .proceed(token: nil) }
+        guard let token = try? consent.requireAllowed() else { return .requestConsent }
+        return .proceed(token: token)
+    }
+
+    @MainActor
+    static func admit(consent: LioLocationConsent?, token: Int?) -> Bool {
+        guard let consent else { return true }
+        guard let token else { return false }
+        return (try? consent.admit((), token: token)) != nil
+    }
+
+    @MainActor
+    static func showsUserDot(requested: Bool, consent: LioLocationConsent?) -> Bool {
+        requested && (consent?.allowed ?? true)
+    }
+
+    static func shouldCancelPending(pendingToken: Int?, currentRevision: Int?, allowed: Bool) -> Bool {
+        if !allowed { return true }
+        guard let pendingToken else { return false }
+        guard let currentRevision else { return true }
+        return pendingToken != currentRevision
+    }
+}
+
+/// Phase 1 cleanup rule for Today's "For this trip" shortcut grid:
+/// standalone `Back to Hotel` (`hotel`) and duplicate `Edit trip` (`canvas`) are removed
+/// in favor of the top-level `Itinerary` view and contextual hotel actions.
+/// Underlying hotel data, sheets, and routes remain untouched.
+enum LioTripHomeShortcuts {
+    static let removedIDs: Set<String> = ["canvas", "hotel"]
+
+    static func visibleIDs(hasArrival: Bool, hasRoadbooks: Bool) -> [String] {
+        var ids: [String] = []
+        if hasArrival { ids.append("arrival") }
+        if hasRoadbooks { ids.append("roadbook") }
+        return ids
+    }
+}
+
 #if os(iOS)
 import SwiftUI
+import UIKit
 
-/// Fixed `Today / Itinerary / Map` switcher at the top of Trips with ≥44pt targets,
-/// VoiceOver selection traits, and Dynamic Type adaptation.
+/// Light-glass palette scoped to Trips chrome (`Today / Itinerary / Map` switcher and Map overlays).
+enum LioTripsGlassPalette {
+    /// Subtle translucent lavender tint inside the light-glass capsule track so the white pill pops cleanly.
+    static let segmentTrackTint = dynamic(light: 0xECE3EE, dark: 0x2F2536, alpha: 0.42, darkAlpha: 0.56)
+    /// Pure white floating capsule for the active segment in light mode; lifted plum in dark mode for 4.5:1+ contrast.
+    static let segmentSelectedFill = dynamic(light: 0xFFFFFF, dark: 0x4A3C54, alpha: 1.0, darkAlpha: 0.96)
+    /// Crisp rim stroke around the active capsule pill.
+    static let segmentSelectedRim = dynamic(light: 0xFFFFFF, dark: 0xFFFFFF, alpha: 0.9, darkAlpha: 0.18)
+    /// Primary pill fill on the Map stop detail card (deep plum matching the concept design).
+    static let plumFill = dynamic(light: 0x5D3F5A, dark: 0xC9A5CC)
+    static let onPlum = dynamic(light: 0xFFFFFF, dark: 0x1E1422)
+    /// Soft lavender wash for the secondary pill (`Show card`).
+    static let plumSoft = dynamic(light: 0xF5ECF5, dark: 0x35293C)
+    static let pillShadowBlur: CGFloat = 5
+    static let captionShadowBlur: CGFloat = 4
+    static let sheetShadowBlur: CGFloat = 14
+
+    private static func dynamic(light: UInt32, dark: UInt32, alpha: CGFloat = 1, darkAlpha: CGFloat? = nil) -> Color {
+        Color(uiColor: UIColor { traits in
+            let isDark = traits.userInterfaceStyle == .dark
+            let hex = isDark ? dark : light
+            let resolvedAlpha = isDark ? (darkAlpha ?? alpha) : alpha
+            return UIColor(
+                red: CGFloat((hex >> 16) & 0xFF) / 255,
+                green: CGFloat((hex >> 8) & 0xFF) / 255,
+                blue: CGFloat(hex & 0xFF) / 255,
+                alpha: resolvedAlpha
+            )
+        })
+    }
+}
+
+/// Fixed `Today / Itinerary / Map` switcher floating directly on the `.lioPageCanvas()` glow:
+/// full-rounded `Capsule` light-glass translucent track + pure white floating active pill
+/// with ≥44pt targets, VoiceOver selection traits, and Dynamic Type adaptation.
 struct LioTripsSegmentPicker: View {
     let language: LioLanguage
     @Binding var selection: LioTripsSegment
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Namespace private var selectionNamespace
 
     var body: some View {
-        let layout = typeSize.isAccessibilitySize
+        let stacked = typeSize.isAccessibilitySize
+        let layout = stacked
             ? AnyLayout(VStackLayout(spacing: LioTheme.Spacing.xxs))
-            : AnyLayout(HStackLayout(spacing: LioTheme.Spacing.xxs))
+            : AnyLayout(HStackLayout(spacing: 2))
+        let trackShape = AnyShape(
+            stacked
+                ? AnyShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+                : AnyShape(Capsule())
+        )
+        let pillShape = AnyShape(
+            stacked
+                ? AnyShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card - 4, style: .continuous))
+                : AnyShape(Capsule())
+        )
         layout {
             ForEach(LioTripsSegment.allCases) { segment in
                 let isSelected = selection == segment
                 Button {
-                    selection = segment
+                    guard selection != segment else { return }
+                    withAnimation(LioTheme.Motion.animation(LioTheme.Motion.micro, reduceMotion: reduceMotion)) {
+                        selection = segment
+                    }
                 } label: {
                     Text(segment.title(language))
                         .font(.subheadline.weight(isSelected ? .semibold : .medium))
-                        .foregroundStyle(isSelected ? LioTheme.ink : LioTheme.inkSecondary)
+                        .foregroundStyle(isSelected ? LioGlassPalette.selected : LioGlassPalette.muted)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.horizontal, LioTheme.Spacing.sm)
                         .frame(maxWidth: .infinity, minHeight: 44)
-                        .background(
-                            RoundedRectangle(cornerRadius: LioTheme.Radius.small)
-                                .fill(isSelected ? LioTheme.surface : Color.clear)
-                        )
-                        .overlay {
+                        .background {
                             if isSelected {
-                                RoundedRectangle(cornerRadius: LioTheme.Radius.small)
-                                    .stroke(LioTheme.hairline, lineWidth: LioTheme.outlineWidth)
+                                pillShape
+                                    .fill(LioTripsGlassPalette.segmentSelectedFill)
+                                    .shadow(color: LioGlassPalette.shadow.opacity(0.85), radius: LioTripsGlassPalette.pillShadowBlur, y: 2)
+                                    .overlay {
+                                        pillShape
+                                            .stroke(LioTripsGlassPalette.segmentSelectedRim, lineWidth: 0.75)
+                                            .allowsHitTesting(false)
+                                    }
+                                    .matchedGeometryEffect(id: "trips.segment.active", in: selectionNamespace)
                             }
                         }
-                        .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                        .contentShape(pillShape)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(segment.title(language))
@@ -556,7 +1007,13 @@ struct LioTripsSegmentPicker: View {
             }
         }
         .padding(4)
-        .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        .background {
+            trackShape
+                .fill(LioTripsGlassPalette.segmentTrackTint)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+        .lioFloatingSurface(trackShape, interactive: true, style: .clear)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("lio.trips.segments")
     }
