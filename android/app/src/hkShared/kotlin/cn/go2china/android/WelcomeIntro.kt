@@ -38,6 +38,7 @@ internal fun WelcomeIntro(zh: Boolean, done: () -> Unit) {
         if (motion) AndroidView(
             factory = { context ->
                 VideoView(context).apply {
+                    setAudioFocusRequest(android.media.AudioManager.AUDIOFOCUS_NONE)
                     setOnPreparedListener { player ->
                         player.setVolume(0f, 0f)
                         start()

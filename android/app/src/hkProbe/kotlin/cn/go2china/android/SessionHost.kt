@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import cn.go2china.android.hk.auth.HkFirstUse
 import cn.go2china.android.hk.auth.HkWelcome
+import com.google.gson.JsonObject
 
 internal fun protectSession(@Suppress("UNUSED_PARAMETER") window: Window) = Unit
 
@@ -43,7 +44,7 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
         null -> ""
     }
     val label = zh.copy("离线演示", "Offline demo") + if (account.isEmpty()) "" else " · $account"
-    HkShell(client, label, language, changeLanguage, { select(null) }) { done ->
+    HkShell(client, label, language, changeLanguage, { select(null) }, ::probeCatalogId) { done ->
         var preview by remember { mutableStateOf(Preview.Scenes) }
         var notice by remember { mutableStateOf(false) }
         BackHandler(preview != Preview.Scenes) { preview = Preview.Scenes }
@@ -83,4 +84,13 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
             confirmButton = { TextButton(onClick = { notice = false }) { Text(zh.copy("知道了", "OK")) } },
         )
     }
+}
+
+// Only the offline fixture generator emits these catalog references. A provider POI ID
+// is not a Picks catalog ID, and a city or display name cannot establish identity.
+internal fun probeCatalogId(item: JsonObject): String? {
+    val source = item["place"]?.takeIf { it.isJsonObject }?.asJsonObject?.get("source")
+    if (source == null || !source.isJsonObject) return null
+    val reference = source.asJsonObject.get("reference")?.takeIf { it.isJsonPrimitive }?.asString ?: return null
+    return reference.takeIf { it.startsWith("synthetic:catalog:pl_") }?.removePrefix("synthetic:catalog:")
 }

@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import cn.go2china.android.hk.core.HkClient
+import cn.go2china.android.hk.tools.picks.PickWishlist
 import cn.go2china.android.shell.AppDestination
 import cn.go2china.android.shell.AppNavigation
 import kotlinx.coroutines.launch
@@ -25,14 +26,15 @@ internal fun SettingsScreen(zh: Boolean, nav: AppNavigation, client: HkClient, p
     var aiDialog by remember { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf(false) }
+    var wishes by remember { mutableStateOf(false) }
+    if (wishes) PickWishlist(prefs.language) { wishes = false }
     var about by remember { mutableStateOf(false) }
     BackHandler(saving) {}
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Group {
             Option(zh.copy("我的资料", "My profile")) { nav.open(AppDestination.Me) }
-            Option(if (probe == null) zh.copy("管理账号", "Manage account") else zh.copy("切换演示账号与行程", "Switch demo account or trip"),
-                probe) { nav.open(AppDestination.Account) }
+            Option(if (probe == null) zh.copy("管理账号", "Manage account") else zh.copy("切换演示账号与行程", "Switch demo account or trip")) { nav.open(AppDestination.Account) }
         }
         Group {
             Option(zh.copy("语言", "Language"), zh.copy("简体中文 / English", "English / 简体中文"), prefs::toggleLanguage)
@@ -64,6 +66,7 @@ internal fun SettingsScreen(zh: Boolean, nav: AppNavigation, client: HkClient, p
                 Modifier.padding(16.dp), color = MaterialTheme.colorScheme.error)
         }
         Group {
+            Option(zh.copy("我的想去清单", "My wishlist")) { wishes = true }
             Option(zh.copy("离线路书", "Offline roadbook")) { nav.open(AppDestination.Roadbook) }
             Option(zh.copy("行程提醒", "Trip reminders")) { nav.reminders() }
             Option(zh.copy("本地协助", "Local support")) { nav.open(AppDestination.Help) }

@@ -11,16 +11,21 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.graphics.luminance
+import androidx.core.view.WindowCompat
 import androidx.compose.ui.unit.dp
 import cn.go2china.android.hk.core.HkClient
 import cn.go2china.android.hk.lio.HkLioScreen
 import cn.go2china.android.hk.lio.LioWire
 import cn.go2china.android.hk.me.HkMeScreen
+import cn.go2china.android.hk.me.walletKey
+import cn.go2china.android.hk.tools.picks.PickWishes
 import cn.go2china.android.hk.tools.HkToolsScreen
 import cn.go2china.android.hk.trips.HkTripsScreen
 import cn.go2china.android.hk.trips.TripFailure
 import cn.go2china.android.hk.trips.TripTimeline
 import cn.go2china.android.shell.*
+import com.google.gson.JsonObject
 
 class HongKongActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,6 +35,13 @@ class HongKongActivity : ComponentActivity() {
         setContent {
             val preferences = remember { DisplayPreferences(applicationContext) }
             TravelTheme(preferences) {
+                val light = MaterialTheme.colorScheme.background.luminance() > .5f
+                SideEffect {
+                    WindowCompat.getInsetsController(window, window.decorView).apply {
+                        isAppearanceLightStatusBars = light
+                        isAppearanceLightNavigationBars = light
+                    }
+                }
                 TravelCanvas()
                 Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding(), contentAlignment = Alignment.TopCenter) {
                     SessionHost(preferences.language, preferences::toggleLanguage)
@@ -47,6 +59,7 @@ internal fun HkShell(
     language: String,
     changeLanguage: () -> Unit,
     signOut: () -> Unit,
+    catalogId: (JsonObject) -> String? = { null },
     account: @Composable (done: () -> Unit) -> Unit,
 ) {
     key(client) {
@@ -75,6 +88,7 @@ internal fun HkShell(
                 }
             }
         }
+        val journey = remember(client) { client?.let { WishlistContext(it, catalogId) } }
         val preferences = LocalDisplay.current
         LaunchedEffect(client) {
             if (!nav.isProbe && client != null) nav.canSendToLio = preferences.allowsAI(client.scope)
@@ -100,9 +114,13 @@ internal fun HkShell(
                         when (route) {
                             AppDestination.Account -> account { if (client != null) back() }
                             AppDestination.Help -> SupportScreen(zh, nav.isProbe)
-                            AppDestination.Settings -> SettingsScreen(zh, nav, checkNotNull(client), probeLabel)
-                            AppDestination.Trips -> HkTripsScreen(checkNotNull(client), language) { tripTimeline(client, it) }
-                            AppDestination.Toolkit -> HkToolsScreen(checkNotNull(client), language)
+                            AppDestination.Trips -> HkTripsScreen(checkNotNull(journey), language) { tripTimeline(journey, it) }
+                            AppDestination.Settings, AppDestination.Toolkit -> {
+                                PickWishes(checkNotNull(client), checkNotNull(journey).target, ::walletKey) {
+                                    if (route == AppDestination.Toolkit) HkToolsScreen(client, language)
+                                    else SettingsScreen(zh, nav, client, probeLabel)
+                                }
+                            }
                             AppDestination.Me -> HkMeScreen(checkNotNull(client), language) {
                                 if (client.isCurrent()) signOut()
                             }
