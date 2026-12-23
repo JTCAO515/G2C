@@ -21,6 +21,9 @@ struct LioToolsView: View {
     @Environment(\.lioMenuService) private var menuService
     @Environment(\.lioConsent) private var consent
     @Environment(\.lioToolServices) private var services
+    @Environment(\.lioAddPlaceToTrip) private var addPlaceToTrip
+    @Environment(LioPicksOverlayStore.self) private var picksOverlayStore: LioPicksOverlayStore?
+    @Environment(LioAppContent.self) private var appContent: LioAppContent?
     @Environment(LioRouter.self) private var router: LioRouter?
     /// Pages open when no router is present (previews).
     @State private var localPath: [LioRoute] = []
@@ -28,6 +31,10 @@ struct LioToolsView: View {
     @State private var dismissedArrivalScope = ""
     @State private var dismissedArrivalKeys: Set<String> = []
     @State private var manuallyExpandedArrival = false
+    @State private var selectedPicksCategory: LioPicksCategory = .hotels
+    @State private var manualPicksCity: String?
+    @State private var hasManualPicksCity = false
+    @State private var openedPick: LioPlaceCatalog.Entry?
 
     private var arrivalDismissScope: String {
         LioStageBannerDismissals.scope(for: roadbookDirectory)
@@ -185,7 +192,7 @@ struct LioToolsView: View {
                     if redesignGroups {
                         arrivalBannerSection(context, visible: visible)
                         toolkitQuickGrid(visible: visibleSet)
-                        picksSection
+                        picksSection(context)
                         ForEach(LioToolkitLayout.sections(visible: visible)) { section in
                             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
                                 heading(section.id.title(language))
@@ -230,6 +237,23 @@ struct LioToolsView: View {
             dismissedArrivalScope = newScope
             dismissedArrivalKeys = LioArrivalBannerDismissal.dismissedKeys(scope: newScope)
             manuallyExpandedArrival = false
+        }
+        .sheet(item: $openedPick) { entry in
+            let resolvedCatalog = LioPicksCatalog.current.resolved(
+                using: picksOverlayStore,
+                asOf: picksOverlayStore?.currentDate ?? .now
+            )
+            NavigationStack {
+                LioPlacePage(
+                    placeID: entry.id,
+                    language: language,
+                    repository: resolvedCatalog.base.repository,
+                    onAddToTrip: addPlaceToTrip.map { add in
+                        { @MainActor place in LioWishlistReceipt(toolSucceeded: add(place)) }
+                    },
+                    showsStayDates: entry.place.category == .hotel && LioPlaceToolsFeature.drawersInBuild
+                )
+            }
         }
     }
 
@@ -289,65 +313,201 @@ struct LioToolsView: View {
         }
     }
 
-    private var picksSection: some View {
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            HStack(alignment: .center) {
-                heading(LioToolkitLayout.picksTitle(language))
-                    .accessibilityIdentifier("lio.tools.picks.title")
-                Spacer(minLength: 8)
-                if let route = LioToolkitLayout.PicksSlot.all.route {
-                    routeLink(route,
-                              identifier: LioToolkitLayout.PicksSlot.all.identifier,
-                              accessibilityLabel: "\(LioToolkitLayout.picksTitle(language)), \(LioToolkitLayout.PicksSlot.all.title(language))") {
-                        HStack(spacing: 4) {
-                            Text(LioToolkitLayout.PicksSlot.all.title(language))
-                                .font(.subheadline.weight(.medium))
-                                .foregroundStyle(LioTheme.vermilion)
-                            Image(systemName: "chevron.right")
-                                .font(.caption2.weight(.semibold))
-                                .foregroundStyle(LioTheme.vermilion)
-                                .accessibilityHidden(true)
-                        }
-                        .frame(minHeight: 44)
-                        .contentShape(Rectangle())
+    private func picksSection(_ context: LioToolContext) -> some View {
+        let checkDate = picksOverlayStore?.currentDate ?? .now
+        let resolvedCatalog = LioPicksCatalog.current.resolved(using: picksOverlayStore, asOf: checkDate)
+        let tripCityID = context.travelProfile(now: checkDate).profile.city?.id
+        let activeCity = LioPicksNavigation.defaultShowcaseCity(
+            manualCity: manualPicksCity,
+            hasManualSelection: hasManualPicksCity,
+            tripCityID: tripCityID
+        )
+        let availableCities = resolvedCatalog.cities(for: .forYou)
+        let allItems = resolvedCatalog.items(
+            category: selectedPicksCategory,
+            city: activeCity,
+            sort: .smart,
+            language: language,
+            asOf: checkDate,
+            content: selectedPicksCategory == .hotels ? appContent : nil
+        )
+        let previewItems = LioPicksNavigation.previewItems(from: allItems, limit: LioPicksNavigation.defaultPreviewLimit)
+        let models = previewItems.map { item in
+            let intro = item.entry.isDevelopment ? nil : appContent?.intro(for: item.place)?.text(language)
+            return LioPicksCardModel.make(
+                item: item,
+                category: selectedPicksCategory,
+                language: language,
+                asOf: checkDate,
+                contentIntro: intro
+            )
+        }
+        let hasImages = models.contains { $0.thumbnailURL != nil }
+
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .center, spacing: 8) {
+                    picksTitleAndAvatar
+                    picksCityMenu(availableCities: availableCities, activeCity: activeCity)
+                    Spacer(minLength: 4)
+                    picksSeeAllLink(activeCity: activeCity)
+                }
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(alignment: .center, spacing: 8) {
+                        picksTitleAndAvatar
+                        Spacer(minLength: 4)
+                        picksSeeAllLink(activeCity: activeCity)
                     }
+                    picksCityMenu(availableCities: availableCities, activeCity: activeCity)
                 }
             }
-            let cards = LioToolkitLayout.PicksSlot.primaryCards
-            let columns = typeSize.isAccessibilitySize ? 1 : 3
-            let rows = stride(from: 0, to: cards.count, by: columns).map {
-                Array(cards[$0..<min($0 + columns, cards.count)])
-            }
-            Grid(horizontalSpacing: LioTheme.Spacing.xs, verticalSpacing: LioTheme.Spacing.xs) {
-                ForEach(rows, id: \.first?.id) { row in
-                    GridRow {
-                        ForEach(row) { slot in
-                            if let route = slot.route {
-                                routeLink(route,
-                                          identifier: slot.identifier,
-                                          accessibilityLabel: "\(LioToolkitLayout.picksTitle(language)), \(slot.title(language))") {
-                                    VStack(spacing: 5) {
-                                        Image(systemName: slot.symbol)
-                                            .font(.system(size: 18, weight: .semibold))
-                                            .foregroundStyle(LioGlassPalette.ink)
-                                            .frame(height: 22)
-                                            .accessibilityHidden(true)
-                                        Text(slot.title(language))
-                                            .font(.subheadline.weight(.semibold))
-                                            .foregroundStyle(LioTheme.ink)
-                                            .multilineTextAlignment(.center)
-                                            .fixedSize(horizontal: false, vertical: true)
-                                    }
-                                    .padding(.horizontal, 6)
-                                    .padding(.vertical, 10)
-                                    .frame(maxWidth: .infinity, minHeight: 68, maxHeight: .infinity)
-                                    .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
-                                    .contentShape(Rectangle())
-                                }
+
+            LioPicksGlassSegment(
+                items: LioPicksNavigation.showcaseCategories,
+                selection: $selectedPicksCategory,
+                title: { $0.title(language) },
+                identifier: { "lio.tools.picks." + $0.rawValue },
+                compact: true
+            )
+            .accessibilityIdentifier("lio.tools.picks.segments")
+
+            if models.isEmpty {
+                HStack(spacing: LioTheme.Spacing.sm) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(LioPicksCopy.emptyCityCategory(
+                            category: selectedPicksCategory,
+                            cityLabel: LioPicksCopy.cityLabel(id: activeCity, language),
+                            language
+                        ))
+                        .font(.footnote)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                    }
+                    Spacer(minLength: 8)
+                    Button(LioPicksCopy.allCities(language)) {
+                        hasManualPicksCity = true
+                        manualPicksCity = nil
+                    }
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(LioGlassPalette.ink)
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("lio.tools.picks.showAllCities")
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+            } else {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    LazyHStack(alignment: .top, spacing: 10) {
+                        ForEach(models, id: \.item.id) { model in
+                            LioPicksPreviewCard(model: model) {
+                                openedPick = model.item.entry
+                            }
+                        }
+                        if let moreRoute = LioPicksNavigation.seeMoreRoute(
+                            category: selectedPicksCategory,
+                            city: activeCity
+                        ) {
+                            routeLink(
+                                moreRoute,
+                                identifier: "lio.tools.picks.more",
+                                accessibilityLabel: LioPicksNavigation.seeMoreTitle(for: selectedPicksCategory, language)
+                            ) {
+                                LioPicksSeeMoreCard(
+                                    category: selectedPicksCategory,
+                                    city: activeCity,
+                                    language: language,
+                                    compactHeight: !hasImages
+                                )
                             }
                         }
                     }
+                    .padding(.vertical, 2)
                 }
+                .accessibilityIdentifier("lio.tools.picks.carousel")
+            }
+        }
+    }
+
+    private var picksTitleAndAvatar: some View {
+        HStack(spacing: 6) {
+            LioHeadImage(size: 28)
+            Text(LioPicksCopy.picksTitle(language))
+                .font(.headline.weight(.bold))
+                .foregroundStyle(LioTheme.ink)
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("lio.tools.picks.title")
+        }
+    }
+
+    private func picksCityMenu(availableCities: [LioStayFilter.City], activeCity: String?) -> some View {
+        Menu {
+            Button {
+                hasManualPicksCity = true
+                manualPicksCity = nil
+            } label: {
+                HStack {
+                    Text(LioPicksCopy.allCities(language))
+                    if activeCity == nil { Image(systemName: "checkmark") }
+                }
+            }
+            ForEach(availableCities) { city in
+                Button {
+                    hasManualPicksCity = true
+                    manualPicksCity = city.id
+                } label: {
+                    HStack {
+                        Text(LioPicksCopy.cityLabel(id: city.id, language))
+                        if activeCity == city.id { Image(systemName: "checkmark") }
+                    }
+                }
+            }
+        } label: {
+            HStack(spacing: 3) {
+                Text(LioPicksCopy.cityLabel(id: activeCity, language))
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(LioGlassPalette.ink)
+                    .lineLimit(1)
+                Image(systemName: "chevron.down")
+                    .font(.system(size: 9, weight: .bold))
+                    .foregroundStyle(LioGlassPalette.muted)
+                    .accessibilityHidden(true)
+            }
+            .padding(.horizontal, 9)
+            .padding(.vertical, 5)
+            .background(LioGlassPalette.tint.opacity(0.95), in: Capsule())
+            .overlay {
+                Capsule().stroke(LioTheme.hairline, lineWidth: 0.75)
+            }
+            .frame(minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .accessibilityLabel(LioPicksCopy.city(language))
+        .accessibilityValue(LioPicksCopy.cityLabel(id: activeCity, language))
+        .accessibilityIdentifier("lio.tools.picks.city")
+    }
+
+    @ViewBuilder private func picksSeeAllLink(activeCity: String?) -> some View {
+        if let route = LioPicksNavigation.seeAllRoute(city: activeCity) {
+            routeLink(
+                route,
+                identifier: LioToolkitLayout.PicksSlot.all.identifier,
+                accessibilityLabel: "\(LioPicksCopy.picksTitle(language)), \(LioPicksCopy.seeAll(language))"
+            ) {
+                HStack(spacing: 3) {
+                    Text(LioPicksCopy.seeAll(language))
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(LioGlassPalette.ink)
+                        .lineLimit(1)
+                    Image(systemName: "chevron.right")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(LioGlassPalette.ink)
+                        .accessibilityHidden(true)
+                }
+                .fixedSize(horizontal: true, vertical: false)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
             }
         }
     }

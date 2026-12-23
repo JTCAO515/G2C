@@ -108,6 +108,42 @@ struct LioPicksCatalog: Sendable {
         return Dictionary(uniqueKeysWithValues: all.map { ($0.id, $0) })
     }()
 
+    /// Looks up a known bilingual city label by normalized id (`beijing`, `shanghai`, etc.).
+    static func city(id: String?) -> LioStayFilter.City? {
+        guard let normalized = id?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
+              !normalized.isEmpty else { return nil }
+        return cityDirectory[normalized]
+    }
+
+    static func hasKnownCity(_ id: String?) -> Bool {
+        city(id: id) != nil
+    }
+
+    /// Distinct `place.kind` values actually present in `category` (and optional `city`), sorted deterministically.
+    func kindOptions(for category: LioPicksCategory, city: String? = nil) -> [String] {
+        let normalizedCity = city?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let kinds = base.entries.compactMap { entry -> String? in
+            guard category.matches(entry.place.category) else { return nil }
+            if entry.place.category == .hotel && entry.extras.acceptsForeigners == false { return nil }
+            if let normalizedCity, !normalizedCity.isEmpty,
+               entry.place.city?.lowercased() != normalizedCity { return nil }
+            return entry.place.kind
+        }
+        return Set(kinds).sorted()
+    }
+
+    /// True only when at least one matching entry actually carries a positive `visitMinutes` value.
+    func offersVisitDuration(for category: LioPicksCategory, city: String? = nil) -> Bool {
+        let normalizedCity = city?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        return base.entries.contains { entry in
+            guard category.matches(entry.place.category) else { return false }
+            if entry.place.category == .hotel && entry.extras.acceptsForeigners == false { return false }
+            if let normalizedCity, !normalizedCity.isEmpty,
+               entry.place.city?.lowercased() != normalizedCity { return false }
+            return (entry.place.visitMinutes ?? 0) > 0
+        }
+    }
+
     /// Cities that actually have matching entries for `category`, core 6 first.
     func cities(for category: LioPicksCategory) -> [LioStayFilter.City] {
         let present = Set(base.entries.compactMap { entry -> String? in
@@ -154,7 +190,33 @@ struct LioPicksCatalog: Sendable {
         return Self.sorted(filtered, sort: sort, language: language, asOf: date, calendar: calendar)
     }
 
-    /// Hotel-aware variant that respects `#3455` `LioAppContent.smartOrder(...)` when browsing hotels in smart sort.
+    /// Single canonical hotel smart-sort contract shared by Toolkit inline showcase and `LioPicksView`:
+    /// runs `#3455` `LioAppContent.smartOrder(...)` first, then stably lifts non-development editorial picks
+    /// and currently verified entries to the top.
+    static func promotingEditorialAndVerified(
+        _ items: [LioPickItem],
+        asOf date: Date,
+        calendar: Calendar = LioHotelSearch.calendar
+    ) -> [LioPickItem] {
+        items.enumerated().sorted { lhs, rhs in
+            let left = (
+                lhs.element.entry.isDevelopment ? 1 : 0,
+                lhs.element.editorialRecommended ? 0 : 1,
+                lhs.element.hasVerifiedBadge(asOf: date, calendar: calendar) ? 0 : 1,
+                lhs.offset
+            )
+            let right = (
+                rhs.element.entry.isDevelopment ? 1 : 0,
+                rhs.element.editorialRecommended ? 0 : 1,
+                rhs.element.hasVerifiedBadge(asOf: date, calendar: calendar) ? 0 : 1,
+                rhs.offset
+            )
+            return left < right
+        }.map(\.element)
+    }
+
+    /// Hotel-aware variant that respects `#3455` `LioAppContent.smartOrder(...)` and shares the exact
+    /// editorial/verified promotion rule with `hotelItems(selection:...)`.
     @MainActor func items(
         category: LioPicksCategory,
         city: String? = nil,
@@ -174,10 +236,45 @@ struct LioPicksCatalog: Sendable {
             calendar: calendar,
             personalMatches: personalMatches
         )
-        guard category == .hotels, sort == .smart, let content else { return baseItems }
+        guard category == .hotels, sort == .smart else { return baseItems }
+        guard let content else { return baseItems }
         let orderedEntries = content.smartOrder(baseItems.map(\.entry))
         let byID = Dictionary(uniqueKeysWithValues: baseItems.map { ($0.id, $0) })
-        return orderedEntries.compactMap { byID[$0.id] }
+        let ordered = orderedEntries.compactMap { byID[$0.id] }
+        return Self.promotingEditorialAndVerified(ordered, asOf: date, calendar: calendar)
+    }
+
+    /// Canonical hotel query shared by `LioPicksView`'s Hotels tab and tests.
+    /// Applies `selection` + optional `content.smartOrder`, filters `recommendedOnly` against real overlay
+    /// curation (never dev data or synthetic flags), and stably promotes editorial/verified hotels in smart sort.
+    @MainActor func hotelItems(
+        selection: LioStaySelection,
+        language: LioLanguage = .english,
+        asOf date: Date = .now,
+        calendar: Calendar = LioHotelSearch.calendar,
+        content: LioAppContent?,
+        personalMatches: [String: LioPersonalMatch] = [:]
+    ) -> [LioPickItem] {
+        var baseSelection = selection
+        baseSelection.recommendedOnly = false
+        let matches = baseSelection.results(in: base, language: language, content: content)
+        let filtered: [LioPlaceCatalog.Entry]
+        if selection.recommendedOnly {
+            filtered = matches.filter { entry in
+                !entry.isDevelopment && overlay.entry(for: entry.id)?.editorialRecommended == true
+            }
+        } else {
+            filtered = matches
+        }
+        let wrapped = filtered.map { entry in
+            LioPickItem(
+                entry: entry,
+                overlayEntry: overlay.entry(for: entry.id),
+                personalMatch: personalMatches[entry.id]
+            )
+        }
+        guard !selection.byName else { return wrapped }
+        return Self.promotingEditorialAndVerified(wrapped, asOf: date, calendar: calendar)
     }
 
     private static func sorted(
