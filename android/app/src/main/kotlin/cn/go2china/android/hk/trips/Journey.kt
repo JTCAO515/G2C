@@ -8,11 +8,23 @@ import java.io.IOException
 private const val ROOT = "/v1/journey"
 
 internal class Journey(private val api: Trips) {
+    var guide: TripGuide? = null
+        private set
     var view: Current? = null
         private set
     var review: Review? = null
         private set
     private var facts: Long? = null
+    private var lastDisplay: Revision? = null
+
+    private fun display(next: TripGuide?) {
+        val previous = lastDisplay
+        if (previous != null && next != null && previous.tripId == next.revision.tripId) {
+            require(next.revision.version > previous.version || next.revision == previous)
+        }
+        lastDisplay = next?.revision
+        guide = next
+    }
     var partySize: Int? = null
         private set
     var canImport = false
@@ -53,6 +65,7 @@ internal class Journey(private val api: Trips) {
         review = null
         view = null
         if (request.path == ROOT) {
+            guide = null
             facts = null
             canImport = false
             partySize = null
@@ -83,8 +96,24 @@ internal class Journey(private val api: Trips) {
                 val state = party?.text("state")
                 canImport = details != null && (state == null || state == "missing")
                 if (state == "known") partySize = party.knownCount()
+                display(latest.current?.trip?.let {
+                    api.guideFrom(root.field("trip").obj(), details?.field("fields")?.obj(), it.revision)
+                })
                 view = latest.current
                 api.journal.journeys.remove(api.scope, latest)
+            }
+            // Older Journey calendar records have no rich place authority. Project names and times
+            // only on an ordinary GET. Never resolve a pending action or create a writable Current here.
+            Outcome.Invalid -> if (request.path == ROOT && !api.journal.journeys.containsKey(api.scope)) {
+                val root = response(reply.body)
+                val trip = root.optional("trip")?.obj() ?: return result
+                if (trip.field("content").obj().text("content_version") != "structured.3") return result
+                root.wire("journey.1")
+                val active = root.field("journey").obj()
+                active.expect("state", "active")
+                id(active.text("journey_id"))
+                display(api.guideFrom(trip))
+                return Outcome.Loaded
             }
             Outcome.ReviewReady -> { view = latest.current; review = latest.review }
             is Outcome.Rejected -> api.journal.journeys.remove(api.scope, latest)

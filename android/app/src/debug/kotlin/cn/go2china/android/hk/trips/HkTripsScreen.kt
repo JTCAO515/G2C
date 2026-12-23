@@ -1,17 +1,26 @@
 package cn.go2china.android.hk.trips
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import cn.go2china.android.hk.core.*
+import cn.go2china.android.hk.trips.map.TripMapScreen
 import cn.go2china.android.journey.*
-import kotlinx.coroutines.*
+import cn.go2china.android.shell.*
+import java.io.File
 import java.io.IOException
+import java.security.GeneralSecurityException
 import java.time.DateTimeException
+import java.time.LocalDateTime
+import kotlinx.coroutines.*
 
 internal class Prompt(
     val title: String, val description: String, val accept: String? = null,
@@ -24,7 +33,26 @@ internal fun HkTripsScreen(
 ) = key(client) {
     val api = remember { Trips(client) }
     val journey = remember { Journey(api) }
+    val nav = LocalAppNavigation.current
+    val directory = LocalContext.current.noBackupFilesDir
+    val vault = remember(api) { Roadbook(api, File(directory, "travel-books"), ::roadbookKey) }
+    val zh = language == "zh"
     val scope = rememberCoroutineScope()
+    var now by remember { mutableStateOf(LocalDateTime.now()) }
+    var page by remember { mutableStateOf(TripPage.Home) }
+    var segment by remember { mutableStateOf(Segment.Today) }
+    var selectedTrip by remember { mutableStateOf<String?>(null) }
+    var mapDay by remember { mutableStateOf<Int?>(null) }
+    var mapShown by remember { mutableStateOf(false) }
+    var focus by remember { mutableStateOf<Int?>(null) }
+    var guide by remember { mutableStateOf<TripGuide?>(null) }
+    var copy by remember { mutableStateOf<OfflineCopy?>(null) }
+    var savedHotels by remember { mutableStateOf<List<HotelCard>>(emptyList()) }
+    var visits by remember { mutableStateOf<List<Arrival>?>(null) }
+    var bookFailure by remember { mutableStateOf(false) }
+    var hotel by remember { mutableStateOf<HotelTarget?>(null) }
+    var driver by remember { mutableStateOf<DriverPlace?>(null) }
+    var reminders by remember { mutableStateOf<List<Reminder>?>(null) }
     fun t(zh: String, en: String) = if (language == "zh") zh else en
     val unknown = t("结果未知，请查原动作。不要重新提交。", "Result unknown. Check the original action before doing anything else.")
     val updated = t("已收到保存回执，请重新读取出行。", "Saved. Read the journey again for the latest details.")
@@ -35,15 +63,11 @@ internal fun HkTripsScreen(
     var current by remember { mutableStateOf<Current?>(null) }
     var selected by remember { mutableStateOf<Offer?>(null) }
     var review by remember { mutableStateOf<Review?>(null) }
-    var page by remember { mutableStateOf<Page<SavedTrip>?>(null) }
-    var detail by remember { mutableStateOf<SavedTrip?>(null) }
-    var history by remember { mutableStateOf<History?>(null) }
-    var reminders by remember { mutableStateOf<List<Reminder>?>(null) }
     var title by remember { mutableStateOf("") }
     var unresolved by remember { mutableStateOf(api.scope in api.journal.pending.keys || api.scope in api.journal.journeys.keys) }
 
     fun status(outcome: Outcome): String = when (outcome) {
-        Outcome.Loaded -> t("已读取当前出行", "Journey loaded")
+        Outcome.Loaded -> ""
         Outcome.ReviewReady -> t("请核对重新计算的改动", "Review the recalculated change")
         Outcome.ReadCurrent -> t("已收到回执，请核对最新版本。", "Receipt received. Check the latest version.")
         Outcome.Verified -> t("已核对保存后的行程", "Saved itinerary verified")
@@ -51,8 +75,7 @@ internal fun HkTripsScreen(
         Outcome.CheckOriginal -> unknown
         is Outcome.Rejected -> t("未保存，请重新读取。", "Not saved. Read the journey again.")
         Outcome.Invalid, Outcome.Ignored, Outcome.Denied -> invalid
-        // A's integrated protocol also exposes a definite busy outcome. Never resend from here.
-        else -> t("请稍后重新核对。", "Check again later.")
+        Outcome.Busy -> t("服务繁忙，未保存。请稍后重新读取。", "Busy. Nothing saved. Read again later.")
     }
 
     fun runTask(updateJourney: Boolean = false, block: () -> String) {
@@ -60,12 +83,30 @@ internal fun HkTripsScreen(
         busy = true
         prompt = null
         message = t("正在核对…", "Checking…")
-        if (updateJourney) { current = null; review = null; title = "" }
+        if (updateJourney) {
+            current = null
+            guide = null
+            review = null
+            title = ""
+            reminders = null
+            focus = null
+            mapShown = false
+        }
         scope.launch {
             try {
                 val result = withContext(Dispatchers.IO) { block() }
                 if (client.isCurrent()) {
-                    if (updateJourney) { current = journey.view; review = journey.review }
+                    if (updateJourney) {
+                        current = journey.view
+                        review = journey.review
+                        guide = journey.guide?.takeIf { current?.trip?.revision == it.revision || it.format == "structured.3" }
+                        val trip = guide
+                        if (selectedTrip != trip?.revision?.tripId && (current != null || trip != null)) {
+                            selectedTrip = trip?.revision?.tripId
+                            segment = if (trip?.start?.isAfter(now.toLocalDate()) == true) Segment.Itinerary else Segment.Today
+                        }
+                        if (review != null) page = TripPage.Home
+                    }
                     message = result
                 }
             } catch (error: CancellationException) {
@@ -86,8 +127,12 @@ internal fun HkTripsScreen(
                 }
             } catch (error: Unresolved) {
                 message = unknown
+            } catch (error: GeneralSecurityException) {
+                message = t("无法解锁本机副本。", "Couldn’t unlock your private copy.")
+            } catch (error: java.security.ProviderException) {
+                message = t("设备安全存储不可用。", "Secure storage is unavailable.")
             } catch (error: IOException) {
-                message = t("连接中断，未能核实结果。", "Connection lost. Result unverified.")
+                message = t("无法读取或核实结果。请检查连接或本机存储。", "Result unavailable. Check your connection or local storage.")
             } catch (error: IllegalArgumentException) {
                 message = invalid
             } catch (error: IllegalStateException) {
@@ -103,45 +148,114 @@ internal fun HkTripsScreen(
 
     fun read(block: () -> String) = runTask(block = block)
     @Composable fun action(label: String, click: () -> Unit) {
-        OutlinedButton(click, Modifier.fillMaxWidth(), enabled = !busy) { Text(label) }
+        OutlinedButton(click, Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = !busy) { Text(label) }
     }
     fun location(value: Location) = t("第 ${value.day} 天", "Day ${value.day}") + " · " +
         (value.time ?: t("时间待定", "Time TBD")) + "\n" + value.name
 
-    TripPage(message, busy) {
-        Text(t("行程", "Trips"), style = MaterialTheme.typography.headlineMedium)
-        if (unresolved) {
-            Text(t("有一笔操作待核对，不会自动重发。", "An action needs verification. It will not be resent."))
-            action(t("核对原动作和当前版本", "Check original action and current version")) {
-                runTask(true) {
-                    if (api.scope in api.journal.pending.keys) {
-                        val recovered = api.recover()
-                        if (recovered is Long) t("已核对原回执 · 第 $recovered 版", "Original receipt verified · v$recovered")
-                        else t("原操作已核对，请重新读取。", "Original action verified. Read again.")
-                    } else status(journey.refresh())
-                }
+    fun refresh() = runTask(true) { status(journey.refresh()) }
+    fun open(destination: TripPage) {
+        if (busy) return
+        page = destination
+        message = ""
+        if (destination == TripPage.Book) {
+            copy = null
+            savedHotels = emptyList()
+            bookFailure = true
+            read {
+                val cards = vault.savedHotels()
+                if (client.isCurrent()) savedHotels = cards
+                val found = vault.open()
+                if (client.isCurrent()) { copy = found; bookFailure = false }
+                ""
             }
+        }
+    }
+    fun fullMap(day: Int?) {
+        if (guide == null) {
+            message = t("请先读取已保存的出行。", "Read your saved journey first.")
         } else {
-            action(t("读取当前出行", "Read current journey")) { runTask(true) { status(journey.refresh()) } }
-            current?.let { shown ->
-                if (shown.journeyId == null) {
-                    Text(t("暂无进行中的出行", "No active journey"))
-                    action(t("新建出行", "Start a journey")) {
-                        prompt = Prompt(t("新建出行", "Start a journey"),
-                            t("将创建当前出行，可能会复制默认会话中的行程。", "This may copy the itinerary from your default conversation.")) {
-                            journey.ensure().confirm()
-                            updated
+            mapDay = day
+            mapShown = true
+        }
+    }
+    fun showHotel(plan: TripGuide, city: GuideCity) {
+        read {
+            val card = vault.loadHotel(plan, city)
+            if (client.isCurrent()) hotel = HotelTarget(plan, city, card)
+            ""
+        }
+    }
+    fun showStop(stop: GuideStop) {
+        if (stop.zh.containsHan()) driver = DriverPlace(stop.zh, stop.address, stop.point != null)
+        else message = t("这站没有可出示的中文名称。", "This stop has no Chinese name to show.")
+    }
+    fun selectStop(day: GuideDay, stop: GuideStop) {
+        if (stop.point != null) fullMap(day.number) else showStop(stop)
+    }
+    fun goToDay(number: Int) {
+        segment = Segment.Itinerary
+        focus = number
+        open(TripPage.Home)
+    }
+
+    LaunchedEffect(client) {
+        if (nav.isProbe && !unresolved && nav.tool != AppDestination.Roadbook) refresh()
+        while (true) {
+            delay(30_000)
+            now = LocalDateTime.now()
+        }
+    }
+    LaunchedEffect(nav.remindersRequested, nav.tool, busy) {
+        if (!busy && nav.remindersRequested) {
+            open(TripPage.Alerts)
+            nav.consumeReminders()
+        } else if (!busy && nav.tool == AppDestination.Roadbook) {
+            open(TripPage.Book)
+            nav.consumeTool()
+        }
+    }
+    BackHandler(enabled = page != TripPage.Home || review != null) {
+        if (!busy) {
+            if (review != null) { review = null; selected = null }
+            else open(TripPage.Home)
+        }
+    }
+    val plan = guide
+    val points = remember(plan, zh) { plan?.mapPoints(zh).orEmpty() }
+    val today = now.toLocalDate()
+    val colors = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxSize().background(Brush.verticalGradient(
+        listOf(colors.primaryContainer.copy(alpha = .5f), colors.surface, colors.surface), endY = 680f))) {
+        TripHeader(page, zh, plan?.caption(zh) ?: t("全部行程", "All trips"), busy || review != null || unresolved,
+            ::open, ::refresh)
+        if (page == TripPage.Home && review == null && !unresolved) {
+            TripSwitch(zh, segment, busy) {
+                if (it == Segment.Map) fullMap(null)
+                else { segment = it; focus = null; message = "" }
+            }
+        }
+        if (message.isNotEmpty()) Text(message, Modifier.padding(horizontal = 16.dp, vertical = 6.dp), color = colors.primary)
+        if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+        key(page, segment, focus, review, unresolved) {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                val shown = current
+                val card = review
+                when {
+                    unresolved -> {
+                        Text(t("有一笔操作待核对，不会自动重发。", "An action needs verification. It will not be resent."))
+                        action(t("核对原动作和当前版本", "Check original action and current version")) {
+                            runTask(true) {
+                                if (api.scope in api.journal.pending.keys) {
+                                    val recovered = api.recover()
+                                    if (recovered is Long) t("已核对原回执 · 第 $recovered 版", "Original receipt verified · v$recovered")
+                                    else t("原操作已核对，请重新读取。", "Original action verified. Read again.")
+                                } else status(journey.refresh())
+                            }
                         }
                     }
-                } else {
-                    val trip = shown.trip
-                    if (trip == null) Text(t("尚无已保存行程", "No itinerary saved yet"))
-                    else {
-                        Text("${trip.title} · v${trip.revision.version}", style = MaterialTheme.typography.titleLarge)
-                        trip.stops.forEach { Text(location(it.location)) }
-                    }
-                    val card = review
-                    if (card != null) {
+                    card != null -> {
                         val change = card.change
                         val summary = buildString {
                             appendLine(location(change.before))
@@ -162,13 +276,80 @@ internal fun HkTripsScreen(
                             }
                         }
                         action(t("取消", "Cancel")) { review = null; selected = null }
-                    } else {
-                        shown.offers.forEachIndexed { index, offer ->
-                            action(t("重新核对提议", "Review suggestion") + " ${index + 1}") {
-                                selected = offer
-                                runTask(true) { status(journey.preview(offer)) }
+                    }
+                    page == TripPage.Library -> AllTrips(api, language, busy, timeline, ::read) { prompt = it }
+                    page == TripPage.Book -> {
+                        if (savedHotels.isNotEmpty()) {
+                            SectionTitle(t("本人酒店 · 中文出示", "My hotels · Show in Chinese"))
+                            for (card in savedHotels) action(card.name) {
+                                driver = DriverPlace(card.name, card.address, true)
                             }
                         }
+                        BookPage(copy, plan, zh, busy, bookFailure && !busy,
+                        keep = {
+                            if (plan != null) prompt = Prompt(
+                                t("保存到本机", "Save on device"),
+                                t("保存行程、地点和备注，替换此账号的旧路书。只在本机保留，酒店卡单独保存。",
+                                    "Save this itinerary, stops and notes on this device, replacing your previous copy. Hotel cards are separate."),
+                                updateJourney = false,
+                            ) {
+                                val saved = vault.keep(journey, plan)
+                                if (client.isCurrent()) copy = saved
+                                t("已核对本机副本。", "Offline copy verified.")
+                            }
+                        },
+                        remove = { saved ->
+                            prompt = Prompt(t("移除离线路书？", "Remove offline roadbook?"),
+                                t("只移除本机这份副本。", "Only this local copy will be removed."), updateJourney = false) {
+                                vault.removeCopy(saved)
+                                copy = null
+                                t("已移除本机副本。", "Offline copy removed.")
+                            }
+                        },
+                        retry = { open(TripPage.Book) }, hotel = ::showHotel, select = ::showStop)
+                    }
+                    page == TripPage.Alerts -> {
+                        if (plan == null) {
+                            Hint(t("请先读取当前出行。", "Read your current journey to check reminders."))
+                            action(t("读取当前出行", "Read current journey"), ::refresh)
+                        } else {
+                            SectionTitle(plan.title)
+                            Hint(t("只核对当前版本的闭馆和放票信息，不安排系统通知。",
+                                "Check closures and ticket releases for this revision. No notifications are scheduled."))
+                            action(t("查看闭馆和放票提醒", "Check closures and ticket releases")) {
+                                reminders = null
+                                read {
+                                    val rows = api.tripReminders(plan, language)
+                                    if (client.isCurrent()) reminders = rows
+                                    ""
+                                }
+                            }
+                            reminders?.filter { it.expires.isAfter(api.clock()) }?.let { rows ->
+                                if (rows.isEmpty()) Hint(t("暂无相关提醒", "No matching reminders"))
+                                rows.forEach { record ->
+                                    val day = requireNotNull(plan.reminderDay(record))
+                                    Paper {
+                                        SectionTitle(record.title ?: if (record.kind == Kind.closed_day)
+                                            t("闭馆提醒", "Closure") else t("放票提醒", "Ticket release"))
+                                        Hint(record.body ?: record.day.toString())
+                                        TextButton({
+                                            if (record.expires.isAfter(api.clock())) goToDay(day.number)
+                                            else reminders = null
+                                        }) {
+                                            Text(t("查看第 ${day.number} 天", "View day ${day.number}"))
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    page == TripPage.Manage && plan?.format == "structured.3" -> {
+                        Hint(t("这是旧版日历行程，仅可阅读和离线保存。", "This older itinerary is available for reading and offline use."))
+                        action(t("离线路书", "Offline roadbook")) { open(TripPage.Book) }
+                    }
+                    page == TripPage.Manage && shown?.journeyId != null -> {
+                        val trip = shown.trip
+                        SectionTitle(trip?.title ?: t("当前出行", "Current journey"))
                         JourneyExtras(journey, shown, language == "zh", busy, ::read) { prompt = it }
                         if (trip != null) {
                             OutlinedTextField(title, { title = it }, Modifier.fillMaxWidth(), enabled = !busy,
@@ -196,91 +377,109 @@ internal fun HkTripsScreen(
                             }
                         }
                     }
-                }
-            }
-        }
-        if (!unresolved && review == null) {
-            HorizontalDivider()
-            ManualNeedsPanel(api, language == "zh", busy, ::read) { prompt = it }
-            if (timeline != null) ConversationPanel(api, timeline, language == "zh", busy, ::read)
-        }
-        HorizontalDivider()
-        fun load(after: String?) {
-            page = null
-            detail = null
-            reminders = null
-            runTask {
-                val result = api.listSaved(Edition.Rich, after)
-                if (client.isCurrent()) page = result
-                if (result.rows.isEmpty()) t("本页没有已保存的行程", "No saved trips on this page") else ""
-            }
-        }
-        action(t("查看已保存行程", "Saved trips")) { load(null) }
-        page?.let { list ->
-            list.rows.forEach { row ->
-                action("${row.title} · v${row.revision.version}") {
-                    detail = null
-                    reminders = null
-                    runTask {
-                        val found = api.detail(row)
-                        if (client.isCurrent()) detail = found
-                        if (found == null) t("行程不可用", "Itinerary unavailable") else ""
+                    plan == null -> if (!busy) {
+                        val start: (() -> Unit)? = if (shown != null && shown.journeyId == null) ({
+                            prompt = Prompt(t("新建出行", "Start a journey"),
+                                t("将创建当前出行，可能会复制默认会话中的行程。", "This may copy the itinerary from your default conversation.")) {
+                                journey.ensure().confirm()
+                                updated
+                            }
+                        }) else null
+                        EmptyHome(zh, shown != null, shown?.journeyId != null, busy, ::refresh, start) { open(TripPage.Book) }
+                        if (shown?.journeyId != null) action(t("管理出行", "Manage journey")) { open(TripPage.Manage) }
+                    }
+                    segment == Segment.Today -> {
+                        Today(plan, now, language, points, ::fullMap, { showHotel(plan, it) }, ::selectStop,
+                            { segment = Segment.Itinerary }, { open(TripPage.Alerts) }, { open(TripPage.Book) }, ::showStop,
+                            recap = {
+                                read {
+                                    val recorded = vault.recap(plan, java.time.ZoneId.systemDefault())
+                                    if (client.isCurrent()) visits = recorded
+                                    ""
+                                }
+                            })
+                        if (shown?.offers?.isNotEmpty() == true) action(t("查看待确认修改", "Review proposed changes")) {
+                            segment = Segment.Itinerary
+                        }
+                    }
+                    else -> {
+                        SectionTitle(plan.title)
+                        val range = if (plan.start != null && plan.end != null)
+                            "${plan.start.shortDate(zh)} – ${plan.end.shortDate(zh)}" else t("日期待定", "Dates not set")
+                        Hint("$range · " + t("${plan.count} 站", "${plan.count} stops"))
+                        shown?.offers?.forEachIndexed { index, offer ->
+                            action(t("重新核对提议", "Review suggestion") + " ${index + 1}") {
+                                selected = offer
+                                runTask(true) { status(journey.preview(offer)) }
+                            }
+                        }
+                        ItineraryCanvas(plan, zh, focus, today, false, { showHotel(plan, it) }, ::selectStop) { city, stop ->
+                            if (!busy) prompt = Prompt(t("确认本人到访", "Confirm your visit"),
+                                t("我已到访「${stop.name(true)}」。只在这台设备保存首次到访记录。",
+                                    "I visited ${stop.name(false)}. Keep my first stamp on this device only."),
+                                updateJourney = false) {
+                                val mark = vault.stamp(journey, plan, city, stop, java.time.ZoneId.systemDefault())
+                                if (client.isCurrent()) visits = listOf(mark)
+                                ""
+                            }
+                        }
+                        if (shown != null) action(t("请 Lio 调整行程", "Ask Lio to adjust")) {
+                            nav.ask(t("我想调整当前行程：", "I’d like to change my itinerary: "))
+                        }
+                        action(t("离线路书", "Offline roadbook")) { open(TripPage.Book) }
+                        action(t("管理出行", "Manage journey")) { open(TripPage.Manage) }
+                        action(t("全部行程", "All trips")) { open(TripPage.Library) }
                     }
                 }
             }
-            list.next?.let { after -> action(t("下一页", "Next page")) { load(after) } }
         }
-        detail?.let { saved ->
-            Text(saved.title, style = MaterialTheme.typography.titleLarge)
-            saved.items.forEach { Text(it) }
-            PlacePanel(saved, language == "zh", busy, ::read) { api.placeChecks(saved).forItems(saved.labels) }
-            action(t("查看闭馆和放票提醒", "Check closures and ticket releases")) {
-                reminders = null
-                runTask {
-                    val records = api.reminders(saved, setOf(Kind.closed_day, Kind.booking_release), language)
-                    if (client.isCurrent()) reminders = records
+    }
+    if (mapShown && plan != null && client.isCurrent()) key(client, plan.revision) {
+        TripMapScreen(points, language, { mapShown = false }, initialDay = mapDay)
+    }
+    if (plan != null) visits?.let { records ->
+        val recap = plan.end?.isBefore(today) == true
+        AlertDialog(onDismissRequest = { visits = null },
+            title = { Text(if (recap) t("旅行回顾", "Trip recap") else t("到访印章", "Visit stamp")) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (nav.isProbe) Hint(t("无网演示 · 非真实到访", "Offline demo · Simulated visits"))
+                    SectionTitle(plan.title)
+                    if (recap) {
+                        Hint("${plan.start} – ${plan.end}")
+                        Hint(t("本人标记到访 ${records.size} 处", "Places marked visited: ${records.size}"))
+                    }
+                    records.forEach {
+                        Text("到此  ·  ${it.stop.name(zh)}", color = colors.primary)
+                        Hint("${it.city.cityName(zh)} · ${it.date}")
+                    }
+                }
+            }, confirmButton = { TextButton({ visits = null }) { Text(t("完成", "Done")) } })
+    }
+    driver?.let { DriverDialog(it, zh) { driver = null } }
+    hotel?.let { target ->
+        HotelDialog(target, zh, { hotel = null },
+            save = { value ->
+                hotel = null
+                read {
+                    val verified = vault.saveHotel(target.trip, target.city, value)
+                    if (page == TripPage.Book) savedHotels = vault.savedHotels()
+                    if (client.isCurrent()) hotel = HotelTarget(target.trip, target.city, verified)
                     ""
                 }
-            }
-            reminders?.let { records ->
-                if (records.isEmpty()) Text(t("暂无相关提醒", "No matching reminders"))
-                records.forEach {
-                    Text(it.title ?: if (it.kind == Kind.closed_day) t("闭馆提醒", "Closure") else t("放票提醒", "Ticket release"))
-                    Text(it.body ?: it.day.toString())
+            }, forget = {
+                hotel = null
+                read {
+                    vault.removeHotel(target.trip, target.city, requireNotNull(target.saved))
+                    if (page == TripPage.Book) savedHotels = vault.savedHotels()
+                    t("已移除酒店卡。", "Hotel card removed.")
                 }
-            }
-        }
-        HorizontalDivider()
-        action(t("默认会话的历史行程", "Default conversation history")) {
-            history = null
-            runTask {
-                val found = api.history(1)
-                if (client.isCurrent()) history = found
-                if (found.current == null) t("此会话暂无行程", "No trip in this conversation") else ""
-            }
-        }
-        history?.let { result ->
-            (listOfNotNull(result.current) + result.prior).forEach {
-                Text(it.title, style = MaterialTheme.typography.titleMedium)
-                it.days.forEach { day -> Text(day.joinToString(" · ")) }
-            }
-        }
+            })
     }
     prompt?.let { decision ->
         AlertDialog(onDismissRequest = { prompt = null }, title = { Text(decision.title) },
             text = { Text(decision.description) },
             confirmButton = { Button({ runTask(decision.updateJourney, decision.apply) }) { Text(decision.accept ?: t("确认", "Confirm")) } },
             dismissButton = { TextButton({ prompt = null }) { Text(t("取消", "Cancel")) } })
-    }
-}
-
-@Composable
-private fun TripPage(message: String, busy: Boolean, content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxSize()) {
-        if (message.isNotEmpty()) Text(message, Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
-            color = MaterialTheme.colorScheme.primary)
-        if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
     }
 }

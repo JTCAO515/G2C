@@ -60,13 +60,22 @@ internal fun JsonObject.itemLabels(): List<String> {
 internal enum class Kind {
     visa_stay, closed_day, last_service, booking_release, train_check, leave, weather_alert, flight_change
 }
-internal class Reminder(val kind: Kind, val day: LocalDate, val title: String?, val body: String?)
+internal class Reminder(val kind: Kind, val day: LocalDate, val title: String?, val body: String?, val itemId: String, val expires: java.time.Instant)
 
 internal fun Trips.reminders(row: SavedTrip, enabled: Set<Kind>, language: String? = null): List<Reminder> {
     require(row.owner === this && (language == null || language in setOf("en", "zh")))
+    return reminderRecords(row.revision, enabled, language)
+}
+
+internal fun Trips.tripReminders(guide: TripGuide, language: String): List<Reminder> {
+    require(guide.owner === this && language in setOf("en", "zh"))
+    return reminderRecords(guide.revision, linkedSetOf(Kind.closed_day, Kind.booking_release), language)
+        .filter { guide.reminderDay(it) != null }
+}
+
+private fun Trips.reminderRecords(ref: Revision, enabled: Set<Kind>, language: String?): List<Reminder> {
     if (enabled.isEmpty()) return emptyList()
     val words = if (language == null) "" else "&version=TRIP-REMINDERS.2&language=$language"
-    val ref = row.revision
     val reply = read("/v1/trip-reminders?trip_id=${ref.tripId.param()}&kinds=${enabled.joinToString(",")}$words")
     reply.expect("trip_id", ref.tripId)
     val rich = when (reply.text("version")) {
@@ -92,7 +101,7 @@ internal fun Trips.reminders(row: SavedTrip, enabled: Set<Kind>, language: Strin
         val key = record.text("dedupe_key")
         require(key == base || (kind == Kind.last_service && key == "$base:unverified"))
         require(record.text("level") in setOf("ask", "notify"))
-        subject.text("item_id")
+        val itemId = subject.text("item_id")
         record.optional("fire_at")?.let {
             val fire = OffsetDateTime.parse(record.text("fire_at"))
             require(fire.offset.totalSeconds == 28800 && kind != Kind.weather_alert)
@@ -105,7 +114,7 @@ internal fun Trips.reminders(row: SavedTrip, enabled: Set<Kind>, language: Strin
             wordsForCard.expect("language", requireNotNull(language))
             require(wordsForCard.text("by") in setOf("template", "model"))
         }
-        Reminder(kind, day, wordsForCard?.text("title"), wordsForCard?.text("body"))
+        Reminder(kind, day, wordsForCard?.text("title"), wordsForCard?.text("body"), itemId, end.toInstant())
     }
 }
 

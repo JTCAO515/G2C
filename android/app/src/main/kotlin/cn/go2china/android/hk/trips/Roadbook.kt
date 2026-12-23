@@ -1,0 +1,175 @@
+package cn.go2china.android.hk.trips
+
+import cn.go2china.android.journey.*
+import java.io.File
+import java.io.IOException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import javax.crypto.Cipher
+import javax.crypto.SecretKey
+import javax.crypto.spec.GCMParameterSpec
+
+internal class HotelCard(val name: String, val address: String) {
+    init {
+        require(name.length in 1..120 && name.containsHan() && name.none(Char::isISOControl))
+        require(address.length in 1..300 && address.containsHan() && address.none(Char::isISOControl))
+    }
+}
+
+internal class OfflineCopy(val guide: TripGuide, val saved: Instant)
+
+/** Encrypted private files. A saved copy is display-only, never a Journey or a confirmation source. */
+internal class Roadbook(
+    private val api: Trips, private val directory: File, private val key: (Boolean) -> SecretKey,
+) {
+    private val owner = api.scope.encodeToByteArray().sha()
+    private val book = "book-$owner"
+
+    private fun hotel(trip: TripGuide, city: GuideCity): String {
+        require(trip.owner === api && city in trip.sections)
+        return "hotel-$owner-" + (trip.revision.tripId + "\u0000" + city.city).encodeToByteArray().sha()
+    }
+
+    fun keep(journey: Journey, guide: TripGuide): OfflineCopy {
+        require(guide.owner === api && journey.guide === guide)
+        require(guide.format == "structured.3" || journey.view?.trip?.revision == guide.revision)
+        check(api.scope !in api.journal.pending.keys && api.scope !in api.journal.journeys.keys)
+        val previous = open()
+        if (previous != null && previous.guide.revision.tripId == guide.revision.tripId) {
+            require(previous.guide.revision == guide.revision || previous.guide.revision.version < guide.revision.version)
+        }
+        val saved = api.clock()
+        write(book, data("saved" to saved.toString().json(), "trip" to response(guide.document.encodeToByteArray())).bytes())
+        val copy = requireNotNull(open())
+        require(copy.saved == saved && copy.guide.revision == guide.revision)
+        return copy
+    }
+
+    fun open(): OfflineCopy? {
+        val stored = read(book) ?: return null
+        val entry = response(stored)
+        return OfflineCopy(api.guideFrom(entry.field("trip").obj()), Instant.parse(entry.text("saved")))
+    }
+
+    fun saveHotel(trip: TripGuide, city: GuideCity, card: HotelCard): HotelCard {
+        write(hotel(trip, city), data("name" to card.name.json(), "address" to card.address.json()).bytes())
+        return requireNotNull(loadHotel(trip, city)).also {
+            require(it.name == card.name && it.address == card.address)
+        }
+    }
+
+    fun loadHotel(trip: TripGuide, city: GuideCity): HotelCard? {
+        val fields = response(read(hotel(trip, city)) ?: return null)
+        return HotelCard(fields.text("name"), fields.text("address"))
+    }
+
+    fun removeCopy(shown: OfflineCopy) {
+        val actual = requireNotNull(open())
+        require(shown.guide.owner === api && shown.guide.revision == actual.guide.revision && shown.saved == actual.saved)
+        api.active()
+        Files.delete(File(directory, book).toPath())
+    }
+
+    fun removeHotel(trip: TripGuide, city: GuideCity, shown: HotelCard) {
+        val actual = requireNotNull(loadHotel(trip, city))
+        require(actual.name == shown.name && actual.address == shown.address)
+        api.active()
+        Files.delete(File(directory, hotel(trip, city)).toPath())
+    }
+
+    fun savedHotels(): List<HotelCard> {
+        api.active()
+        if (Files.notExists(directory.toPath())) return emptyList()
+        val all = directory.listFiles() ?: throw IOException()
+        return all.filter { it.name.startsWith("hotel-$owner-") }.sortedByDescending { it.lastModified() }
+            .map { file ->
+                val row = response(requireNotNull(read(file.name)))
+                HotelCard(row.text("name"), row.text("address"))
+            }
+    }
+
+    private fun stamps(guide: TripGuide) = "arrivals-$owner-" + guide.revision.tripId.encodeToByteArray().sha()
+
+    private fun readVisits(guide: TripGuide): Map<String, Instant> {
+        require(guide.owner === api)
+        val row = response(read(stamps(guide)) ?: return emptyMap())
+        row.expect("trip", guide.revision.tripId)
+        val marks = row.list("marks")
+        require(marks.distinctBy { it.digest("place") }.size == marks.size)
+        return marks.associate { it.digest("place") to Instant.parse(it.text("at")) }
+    }
+
+    private fun arrivals(guide: TripGuide, zone: ZoneId): List<Arrival> {
+        val marks = readVisits(guide)
+        return guide.sections.flatMap { city ->
+            city.days.flatMap { day ->
+                day.stops.mapNotNull { stop ->
+                    val place = city.stampKey(stop) ?: return@mapNotNull null
+                    val time = marks[place] ?: return@mapNotNull null
+                    val date = time.atZone(zone).toLocalDate()
+                    if (guide.start == null || guide.end == null || date !in guide.start..guide.end) return@mapNotNull null
+                    Arrival(city.city, stop, date)
+                }
+            }
+        }.distinctBy { it.city to it.stop.zh }
+    }
+
+    fun recap(guide: TripGuide, zone: ZoneId): List<Arrival> {
+        require(guide.end?.isBefore(api.clock().atZone(zone).toLocalDate()) == true)
+        return arrivals(guide, zone)
+    }
+
+    fun stamp(journey: Journey, guide: TripGuide, city: GuideCity, stop: GuideStop, zone: ZoneId): Arrival {
+        require(journey.guide === guide && journey.view?.trip?.revision == guide.revision && city in guide.sections)
+        val place = requireNotNull(city.stampKey(stop))
+        val day = city.days.single { stop in it.stops }
+        val now = api.clock()
+        val today = now.atZone(zone).toLocalDate()
+        require(day.date != null && today >= day.date && today <= requireNotNull(guide.end))
+        val marks = readVisits(guide)
+        if (place !in marks) {
+            val list = com.google.gson.JsonArray()
+            (marks + (place to now)).forEach { (k, at) -> list.add(data("place" to k.json(), "at" to at.toString().json())) }
+            write(stamps(guide), data("trip" to guide.revision.tripId.json(), "marks" to list).bytes())
+        }
+        val recorded = requireNotNull(readVisits(guide)[place])
+        return Arrival(city.city, stop, recorded.atZone(zone).toLocalDate())
+    }
+
+    private fun read(name: String): ByteArray? {
+        api.active()
+        val file = File(directory, name)
+        if (Files.notExists(file.toPath())) return null
+        require(file.length() in 29..2_000_028)
+        val bytes = file.readBytes()
+        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        cipher.init(Cipher.DECRYPT_MODE, key(false), GCMParameterSpec(128, bytes, 0, 12))
+        cipher.updateAAD(name.encodeToByteArray())
+        return cipher.doFinal(bytes, 12, bytes.size - 12).also { api.active() }
+    }
+
+    private fun write(name: String, bytes: ByteArray) {
+        api.active()
+        require(bytes.size in 1..2_000_000)
+        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        cipher.init(Cipher.ENCRYPT_MODE, key(true))
+        cipher.updateAAD(name.encodeToByteArray())
+        require(cipher.iv.size == 12)
+        val encrypted = cipher.iv + cipher.doFinal(bytes)
+        if (!directory.isDirectory && !directory.mkdirs()) throw IOException()
+        val pending = File.createTempFile("local-", ".tmp", directory)
+        try {
+            pending.outputStream().use { it.write(encrypted); it.fd.sync() }
+            api.active()
+            Files.move(pending.toPath(), File(directory, name).toPath(),
+                StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+        } finally {
+            Files.deleteIfExists(pending.toPath())
+        }
+    }
+}
+
+internal class Arrival(val city: String, val stop: GuideStop, val date: LocalDate)
