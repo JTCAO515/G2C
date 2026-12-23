@@ -144,7 +144,9 @@ def api(runtime,*,app_smoke_api_manifest=None,sock=None):
         if outer is not None:outer.close()
 
 
-WORKER_PULSE_MAX_STALE_SECONDS=300.0
+# Exceeds the 600s legal single-RUN budget (meter.max_seconds=600) with headroom;
+# run_once also reports progress after each completed scope.
+WORKER_PULSE_MAX_STALE_SECONDS=720.0
 WORKER_PULSE_INTERVAL_SECONDS=3.0
 _WORKER_PROGRESS_LOCK=threading.Lock()
 _WORKER_PROGRESS_AT=0.0
@@ -325,7 +327,8 @@ def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,
                     runtime_registrations_for_run=None if bindings is None else bindings.registrations,
                     runtime_reflection=None if bindings is None else bindings.reflection,
                     runtime_exit_observer_for_run=None if bindings is None else bindings.exit_observer,
-                    delivery_scan=scan)
+                    delivery_scan=scan,
+                    on_progress=_mark_worker_progress)
                 _mark_worker_progress()
                 if simulator is not None:simulator.completed(outcomes)
             if smoke_capture is not None:

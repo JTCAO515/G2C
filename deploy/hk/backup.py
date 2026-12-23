@@ -24,6 +24,7 @@ def _quarantine_partial(root,package,day):
         suffix+=1
         target=root/f'{stamp}-{suffix}'
     package.rename(target)
+    checkpoint.local.sync_directory(root)
     print('ALERT beta_backup_partial_export_quarantined',file=sys.stderr)
 
 
@@ -51,6 +52,8 @@ def check_release():
 
 def run():
     authorization();control=Path(os.environ['CJ_DEPLOY_CONTROL']);root=Path(os.environ['CJ_BETA_BACKUP_ROOT'])
+    if root.is_symlink():
+        raise ValueError('original_checkpoint_unknown')
     root.mkdir(mode=0o700,parents=True,exist_ok=True)
     path=control/'daily.json';day=datetime.now(timezone.utc).strftime('%Y%m%d')
     # Outer operator lock is distinct from checkpoint's lock, so the daily
@@ -66,7 +69,7 @@ def run():
             if package.exists() or package.is_symlink():
                 if package.is_symlink() or not package.is_dir():
                     raise ValueError('original_checkpoint_unknown')
-                if (package/'manifest.json').exists():
+                if os.path.lexists(package/'manifest.json'):
                     # Export may have committed. Verify the original artifact and
                     # current control/DB identity; never export it a second time.
                     manifest=checkpoint.verified(package/'manifest.json')

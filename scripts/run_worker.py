@@ -495,7 +495,7 @@ def _worker_for_scope(database,model,auth_dir,scope,checker, *, memory_configura
                                        registrations_for_run=runtime_registrations_for_run,exit_observer_for_run=runtime_exit_observer_for_run)))
 
 
-def run_once(database, model, auth_dir, *, memory_configuration=None,memory_configuration_for_scope=None,tools_configuration=None,draft_profile=None,place_draft_configuration=None,background_jobs=None,formal_memory_configuration=None,real_services=None,account_admission=False,hk_beta_b_run_credential=False,hk_assembly_scopes=frozenset(),hk_assembly_run_credential_scopes=frozenset(),hk_demo_scopes=frozenset(),lio_confirmation=None,runtime_registrations_for_run=None,runtime_reflection=None,runtime_exit_observer_for_run=None,lio_generation_factory=_lio_generation,delivery_scan=None):
+def run_once(database, model, auth_dir, *, memory_configuration=None,memory_configuration_for_scope=None,tools_configuration=None,draft_profile=None,place_draft_configuration=None,background_jobs=None,formal_memory_configuration=None,real_services=None,account_admission=False,hk_beta_b_run_credential=False,hk_assembly_scopes=frozenset(),hk_assembly_run_credential_scopes=frozenset(),hk_demo_scopes=frozenset(),lio_confirmation=None,runtime_registrations_for_run=None,runtime_reflection=None,runtime_exit_observer_for_run=None,lio_generation_factory=_lio_generation,delivery_scan=None,on_progress=None):
     if memory_configuration_for_scope is not None and (memory_configuration is not None or formal_memory_configuration is not None):
         raise ValueError('select one explicit Memory configuration source')
     if runtime_registrations_for_run is not None and (tools_configuration is None or real_services is None):
@@ -573,7 +573,7 @@ def run_once(database, model, auth_dir, *, memory_configuration=None,memory_conf
     # W4-6 (#1750): CJ_WORKER_SCOPE_CONCURRENCY>1 runs different scopes at once,
     # one thread per scope, capped by the connection pool; 1 is the old loop.
     from cj_api.worker_concurrency import run_scopes
-    scope_results,failure=run_scopes(list(pending_scopes),run_scope,pool_size=getattr(database,'pool_max_size',None))
+    scope_results,failure=run_scopes(list(pending_scopes),run_scope,pool_size=getattr(database,'pool_max_size',None),on_progress=on_progress)
     results+=scope_results
     if background_jobs is not None:results+=background_jobs.run_once(model)
     if failure is not None:

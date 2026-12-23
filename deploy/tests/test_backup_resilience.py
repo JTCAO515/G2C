@@ -97,10 +97,13 @@ def test_partial_export_intent_same_day_is_quarantined_and_reexported(tmp_path, 
         destination.mkdir()
         (destination / 'manifest.json').write_text('{}')
 
+    synced = []
+    monkeypatch.setattr(checkpoint.local, 'sync_directory', lambda p: synced.append(p))
     monkeypatch.setattr(backup, 'daily_base', lambda ctrl, r, prev: None)
     monkeypatch.setattr(checkpoint, 'export', fake_export)
     monkeypatch.setattr(oss_backup, 'upload_package', lambda pkg, journal: {'database.dump': 'PUT_OK'})
     assert backup.run() == 'COMPLETE'
+    assert synced == [root]
     assert exported == [root / today]
     assert saved['state'] == 'COMPLETE' and saved['day'] == today
     quarantined = [p for p in root.iterdir() if p.name.startswith(f'{today}.partial-')]
@@ -123,6 +126,7 @@ def test_partial_export_intent_stale_day_is_quarantined_and_advances_to_today(tm
         exported.append((destination, base))
         destination.mkdir()
 
+    monkeypatch.setattr(checkpoint.local, 'sync_directory', lambda p: None)
     monkeypatch.setattr(backup, 'daily_base', lambda ctrl, r, prev: prev)
     monkeypatch.setattr(checkpoint, 'export', fake_export)
     monkeypatch.setattr(oss_backup, 'upload_package', lambda pkg, journal: {'database.dump': 'PUT_OK'})
@@ -165,6 +169,42 @@ def test_export_intent_symlink_package_still_fails_closed(tmp_path, monkeypatch)
     with pytest.raises(ValueError, match='original_checkpoint_unknown'):
         backup.run()
     assert saved['state'] == 'EXPORT_INTENT'
+
+
+def test_export_intent_dangling_manifest_symlink_fails_closed(tmp_path, monkeypatch):
+    today = _today()
+    initial = dict(version='g2c-beta-daily.1', day=today, previous=None, state='EXPORT_INTENT')
+    control, root, saved = _setup(tmp_path, monkeypatch, initial)
+    package = root / today
+    package.mkdir()
+    (package / 'manifest.json').symlink_to(tmp_path / 'missing-manifest.json')
+    exported = []
+    monkeypatch.setattr(checkpoint, 'export', lambda *a, **kw: exported.append(a))
+
+    def verified(path):
+        if path == control / 'daily.json':
+            return dict(saved)
+        raise ValueError('dangling_manifest_refused')
+
+    monkeypatch.setattr(checkpoint, 'verified', verified)
+    with pytest.raises(ValueError, match='dangling_manifest_refused'):
+        backup.run()
+    assert not exported
+    assert package.exists() and saved['state'] == 'EXPORT_INTENT'
+
+
+def test_backup_root_symlink_fails_closed(tmp_path, monkeypatch):
+    real_root = tmp_path / 'real-backups'
+    real_root.mkdir()
+    link_root = tmp_path / 'link-backups'
+    link_root.symlink_to(real_root)
+    control = tmp_path / 'control'
+    control.mkdir()
+    monkeypatch.setenv('CJ_DEPLOY_CONTROL', str(control))
+    monkeypatch.setenv('CJ_BETA_BACKUP_ROOT', str(link_root))
+    monkeypatch.setattr(backup, 'authorization', lambda: None)
+    with pytest.raises(ValueError, match='original_checkpoint_unknown'):
+        backup.run()
 
 
 def test_export_intent_stale_day_with_valid_manifest_promotes_and_exits_nonzero(tmp_path, monkeypatch, capsys):
