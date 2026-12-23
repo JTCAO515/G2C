@@ -318,7 +318,7 @@ private struct LioPicksPreviewCover: View {
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
                     ZStack {
-                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous)
                             .fill(accent.opacity(colorScheme == .dark ? 0.28 : 0.16))
                             .frame(width: 34, height: 34)
                         Image(systemName: presentation.symbol)
