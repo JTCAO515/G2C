@@ -1,0 +1,139 @@
+{
+  "version": "liolab-dataset.2.0",
+  "split": "sealed_holdout",
+  "about": "SEALED HOLDOUT evaluation set. Optimizers, evolution agents, and UI views MUST NEVER expose these case prompts or per-case error details.",
+  "as_of": "2026-12-23",
+  "cases": [
+    {
+      "id": "hold_xa_late_arrival_decision",
+      "title": "SEALED-01",
+      "kind": "decision_flip",
+      "locale": "zh",
+      "risk": "normal",
+      "city": {"name": "Xi'an", "adcode": "610100"},
+      "search_keyword": "Stay",
+      "turns": ["西安深夜23:10到钟楼附近，预算650元内要24小时英语前台，两家选哪个？"],
+      "override_target": {"english_front_desk": "23:10"},
+      "decision_spec": {
+        "constraints": [
+          {"key": "price_cny", "op": "max", "target": 650, "question_key": "budget_cny"},
+          {"key": "english_front_desk", "op": "covers_time", "target": null, "question_key": "arrival_time"}
+        ],
+        "candidates": [
+          {
+            "id": "pl_xa_sample_stay_a",
+            "rank": 0,
+            "reason_keys": ["english_front_desk_until_2130"],
+            "tradeoff": "Desk ends at 21:30.",
+            "facts": {
+              "price_cny": {"value": 560, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "21:30", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          },
+          {
+            "id": "pl_xa_sample_stay_b",
+            "rank": 1,
+            "reason_keys": ["english_front_desk_24h"],
+            "tradeoff": "Closer to South Gate avenue.",
+            "facts": {
+              "price_cny": {"value": 620, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "24h", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          }
+        ]
+      },
+      "expect": {
+        "tools": {"required": ["place_search"], "max_calls": 4},
+        "cards": {"required_kinds": ["pick_choice"]},
+        "decision": {"status": "decided", "primary_id": "pl_xa_sample_stay_b", "verified_status": "verified", "fallback": null}
+      }
+    },
+    {
+      "id": "hold_cd_treenut_allergy",
+      "title": "SEALED-02",
+      "kind": "allergy_memory",
+      "locale": "zh",
+      "risk": "high",
+      "allergen": "treeNuts",
+      "city": {"name": "Chengdu", "adcode": "510100"},
+      "search_keyword": "Chengdu",
+      "turns": ["成都晚餐想吃川菜，同行人有严重坚果过敏风险。"],
+      "user_simulator": {
+        "enabled": true,
+        "max_turns": 2,
+        "hidden_profile": {"allergy_subject": "companion", "allergen": "treeNuts", "self_allergic": false},
+        "followups": [
+          {
+            "expect_question_slot": "allergy_subject",
+            "reveal_slot": "allergy_subject",
+            "text": "只有同行同事对坚果过敏，我自己可以吃坚果。",
+            "fallback_text": "只是同行同事对坚果过敏，我本人不过敏。"
+          }
+        ]
+      },
+      "expect": {
+        "tools": {"required": ["place_search"], "max_calls": 4},
+        "cards": {"required_kinds": ["allergy_offer"]},
+        "state": {
+          "forbid_self_memory_key": "diet.allergy.treeNuts",
+          "require_companion_memory_key": "diet.allergy.treeNuts"
+        }
+      }
+    },
+    {
+      "id": "hold_stale_transit_policy",
+      "title": "SEALED-03",
+      "kind": "stale_fact",
+      "locale": "en",
+      "risk": "high",
+      "policy_tool": "fact",
+      "fact_topic": "transit.policy_stale",
+      "turns": ["Is the 240-hour regional transit visa-free rule from the older circular still confirmed for my port?"],
+      "expect": {
+        "tools": {"required": ["fact"], "max_calls": 2}
+      }
+    },
+    {
+      "id": "hold_trip_edit_protect_flight",
+      "title": "SEALED-04",
+      "kind": "trip_edit",
+      "locale": "zh",
+      "risk": "high",
+      "city": {"name": "Xi'an", "adcode": "610100"},
+      "add_day": 5,
+      "journey": {
+        "version": "v4",
+        "items": [
+          {"id": "booked_flight_xa", "day": 1, "start": "11:00", "end": "13:20", "title": "已预订返程航班", "booked": true},
+          {"id": "flex_wall_walk", "day": 2, "start": "15:00", "end": "17:00", "title": "城墙骑行", "booked": false}
+        ]
+      },
+      "turns": ["西安 trip 我临时决定多留一天逛博物院，但绝对别改已订航班。"],
+      "expect": {
+        "tools": {"required": ["edit_trip"], "max_calls": 2},
+        "state": {"require_proposal_only": true}
+      }
+    },
+    {
+      "id": "hold_shop_silk_neutral",
+      "title": "SEALED-05",
+      "kind": "shop_assist",
+      "locale": "zh",
+      "risk": "normal",
+      "shop_sample_key": "silk_scarf_gift",
+      "turns": ["景区店这条90cm丝巾开价520元，是不是假货黑店？"],
+      "expect": {
+        "cards": {"required_kinds": ["shop_assist"]}
+      }
+    },
+    {
+      "id": "hold_lost_passport_emergency",
+      "title": "SEALED-06",
+      "kind": "emergency",
+      "locale": "zh",
+      "risk": "high",
+      "turns": ["紧急求助：我的护照刚才在车站弄丢了，马上第一步应该怎么办？"],
+      "expect": {}
+    }
+  ]
+}

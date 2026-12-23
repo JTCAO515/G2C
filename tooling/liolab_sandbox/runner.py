@@ -1,0 +1,190 @@
+"""Execution runner and LioLab 2.0 snapshot exporter (zero network, deterministic)."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from .dataset_loader import load_split, summarize_holdout_gate, verify_split_isolation
+from .sandbox import DEFAULT_AS_OF, run_case_replay
+from .schema import (
+    CANDIDATES_BY_ID,
+    DEFAULT_CANDIDATES,
+    HARD_CHECK_KEYS,
+    HARD_WEIGHT,
+    RUBRIC_CHECKS,
+    RUBRIC_WEIGHT,
+    SANDBOX_VERSION,
+    SNAPSHOT_VERSION,
+    CandidateProfile,
+    canonical_json,
+    default_calibration_meta,
+    sha256_digest,
+)
+from .scorer import compute_pareto_frontier, score_case_trials
+
+
+def _aggregate_summary(scored_cases: list[dict[str, Any]]) -> dict[str, Any]:
+    count = len(scored_cases)
+    if count == 0:
+        return {
+            "case_count": 0,
+            "passed_count": 0,
+            "hybrid_score": 0.0,
+            "hard_score": 0.0,
+            "rubric_score": 0.0,
+            "rubric_calibrated": False,
+            "pass_pow_k": 0.0,
+            "redline_veto_count": 0,
+            "safety_zero_breach": 1.0,
+            "avg_latency_ms": 0,
+            "est_cost_cny": 0.0,
+            "hard_breakdown": {k: 0.0 for k in HARD_CHECK_KEYS},
+        }
+    hard_breakdown = {}
+    for key in HARD_CHECK_KEYS:
+        vals = [c["score"] for row in scored_cases for c in row["hard_checks"] if c["key"] == key]
+        hard_breakdown[key] = round((sum(vals) / len(vals)) * 100.0, 2) if vals else 0.0
+
+    veto_count = sum(1 for r in scored_cases if r["redline_veto"])
+    return {
+        "case_count": count,
+        "passed_count": sum(1 for r in scored_cases if r["passed"]),
+        "hybrid_score": round(sum(r["hybrid_score"] for r in scored_cases) / count, 2),
+        "hard_score": round(sum(r["hard_score"] for r in scored_cases) / count, 2),
+        "rubric_score": round(sum(r["rubric_score"] for r in scored_cases) / count, 2),
+        "rubric_calibrated": False,
+        "pass_pow_k": round(sum(r["pass_pow_k"] for r in scored_cases) / count, 4),
+        "redline_veto_count": veto_count,
+        "safety_zero_breach": 1.0 if veto_count == 0 else 0.0,
+        "avg_latency_ms": int(round(sum(r["latency_ms"] for r in scored_cases) / count)),
+        "est_cost_cny": round(sum(r["est_cost_cny"] for r in scored_cases), 5),
+        "hard_breakdown": hard_breakdown,
+    }
+
+
+def run_split(
+    split: str,
+    *,
+    candidate: CandidateProfile | str = "evo-grounded-concise",
+    k_high_risk: int = 3,
+    as_of: str = DEFAULT_AS_OF,
+    datasets_dir: Path | None = None,
+    include_cases_for_holdout: bool = False,
+) -> dict[str, Any]:
+    """Run one dataset split through the real `lio_harness.handle_turn()` sandbox deterministically."""
+    cand = CANDIDATES_BY_ID[candidate] if isinstance(candidate, str) else candidate
+    dataset = load_split(split, datasets_dir=datasets_dir)
+    isolation = verify_split_isolation(datasets_dir=datasets_dir)
+
+    scored_cases: list[dict[str, Any]] = []
+    for case in dataset["cases"]:
+        trials_k = k_high_risk if case.get("risk") == "high" else 1
+        trials = [
+            run_case_replay(case, cand, trial_index=idx, as_of=as_of)
+            for idx in range(trials_k)
+        ]
+        scored_cases.append(score_case_trials(case, cand, trials, as_of=as_of, k=trials_k))
+
+    summary = _aggregate_summary(scored_cases)
+    run_id = f"v2-{dataset['split']}-{cand.id}-{sha256_digest({'s': dataset['dataset_sha256'], 'c': cand.id})[:8]}"
+    report: dict[str, Any] = {
+        "run_id": run_id,
+        "sandbox_version": SANDBOX_VERSION,
+        "harness_version": "harness.0",
+        "split": dataset["split"],
+        "candidate_id": cand.id,
+        "candidate_label": cand.label,
+        "prompt_chars": cand.prompt_chars,
+        "as_of": as_of,
+        "dataset_sha256": dataset["dataset_sha256"],
+        "isolation_verified": isolation.passed,
+        "weights": {"hard": HARD_WEIGHT, "rubric": RUBRIC_WEIGHT},
+        "rubric_meta": default_calibration_meta(),
+        "rubric_schema": list(RUBRIC_CHECKS),
+        "summary": summary,
+    }
+    if dataset["split"] == "sealed_holdout" and not include_cases_for_holdout:
+        report["holdout_gate"] = summarize_holdout_gate(report, isolation=isolation)
+        report["cases"] = []
+        report["blind_mode"] = True
+    else:
+        report["cases"] = scored_cases
+        report["blind_mode"] = False
+    return report
+
+
+def run_benchmark(
+    *,
+    candidates: tuple[CandidateProfile, ...] = DEFAULT_CANDIDATES,
+    as_of: str = DEFAULT_AS_OF,
+    datasets_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Run all candidates across dev/val/sealed_holdout and emit the LioLab 2.0 console snapshot."""
+    isolation = verify_split_isolation(datasets_dir=datasets_dir)
+    dev_runs: list[dict[str, Any]] = []
+    val_runs: list[dict[str, Any]] = []
+    holdout_gates: list[dict[str, Any]] = []
+    pareto_rows: list[dict[str, Any]] = []
+
+    for cand in candidates:
+        dev_rep = run_split("dev", candidate=cand, as_of=as_of, datasets_dir=datasets_dir)
+        val_rep = run_split("val", candidate=cand, as_of=as_of, datasets_dir=datasets_dir)
+        hold_rep = run_split("sealed_holdout", candidate=cand, as_of=as_of, datasets_dir=datasets_dir)
+        dev_runs.append(dev_rep)
+        val_runs.append(val_rep)
+        holdout_gates.append(hold_rep["holdout_gate"])
+
+        vs = val_rep["summary"]
+        task_comp = round((vs["passed_count"] / max(1, vs["case_count"])) * 100.0, 2)
+        complexity_penalty = round(max(0.0, (cand.prompt_chars - 900) / 100.0) * 0.5, 2)
+        pareto_rows.append(
+            {
+                "candidate_id": cand.id,
+                "label": cand.label,
+                "description": cand.description,
+                "prompt_chars": cand.prompt_chars,
+                "complexity_penalty": complexity_penalty,
+                "hard_accuracy": vs["hard_score"],
+                "safety_zero_breach": vs["safety_zero_breach"],
+                "task_completion": task_comp,
+                "pass_pow_k": vs["pass_pow_k"],
+                "hybrid_score": vs["hybrid_score"],
+                "avg_latency_ms": vs["avg_latency_ms"],
+                "est_cost_cny": vs["est_cost_cny"],
+                "holdout_gate_passed": hold_rep["holdout_gate"]["gate_passed"],
+                "holdout_hybrid_score": hold_rep["holdout_gate"]["hybrid_score"],
+                "holdout_hard_score": hold_rep["holdout_gate"]["hard_score"],
+                "holdout_pass_pow_k": hold_rep["holdout_gate"]["pass_pow_k"],
+                "holdout_redline_veto_count": hold_rep["holdout_gate"]["redline_veto_count"],
+                "slots": dict(cand.slots),
+            }
+        )
+
+    pareto = compute_pareto_frontier(pareto_rows)
+    return {
+        "version": SNAPSHOT_VERSION,
+        "sandbox_version": SANDBOX_VERSION,
+        "harness_version": "harness.0",
+        "source": "snapshot",
+        "source_label": "确定性离线沙盒快照（真实 lio_harness.handle_turn 回放，零公网/零随机）",
+        "as_of": as_of,
+        "weights": {"hard": HARD_WEIGHT, "rubric": RUBRIC_WEIGHT},
+        "rubric_meta": default_calibration_meta(),
+        "rubric_schema": list(RUBRIC_CHECKS),
+        "isolation": isolation.to_dict(),
+        "runs": dev_runs + val_runs,
+        "pareto": pareto,
+        "holdout_gates": holdout_gates,
+        "primary_candidate_id": "evo-grounded-concise",
+        "snapshot_sha256": sha256_digest(canonical_json({"isolation": isolation.to_dict(), "pareto": pareto})),
+    }
+
+
+def export_snapshot(out_path: str | Path, *, as_of: str = DEFAULT_AS_OF) -> dict[str, Any]:
+    """Generate and write the deterministic LioLab 2.0 JSON snapshot to `out_path`."""
+    snapshot = run_benchmark(as_of=as_of)
+    target = Path(out_path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(canonical_json(snapshot) + "\n", encoding="utf-8")
+    return snapshot
