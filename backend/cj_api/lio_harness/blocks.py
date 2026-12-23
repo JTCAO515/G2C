@@ -660,6 +660,40 @@ def is_plain_text_only(blocks):
     return block.get('type') == 'text' and 'lead' not in block and 'entity_refs' not in block
 
 
+def needs_blocks_effect(blocks, *, shown=None):
+    """True when `blocks` carries structure beyond plain text and cards already encoded in `shown` (`lio_show:`).
+
+    Avoids emitting a redundant `lio_blocks:` effect when `blocks` only repeats the answer text and wraps
+    legacy cards verbatim from `lio_show:` (keeping single-`effect_committed` behavior for `allergy_offer`, `ask`,
+    `local_help`, `steps`, `source`, and `save_phrase_hint`). Upgraded cards (`media_pick_card`,
+    `driver_action_card`, `shop_card`), `trip_diff_card`, `inline_tool_action`, `text.entity_refs`, `text.lead`
+    without `lio_show:`, and any `legacy_card` absent from `lio_show:` still return True.
+    """
+    if is_plain_text_only(blocks):
+        return False
+    decoded = catalogue.wire(shown) if shown else None
+    shown_cards = [_dump(card) for card in (decoded['cards'] if decoded else ())]
+    remaining = list(shown_cards)
+    saw_text_lead = False
+    for raw in blocks:
+        block = block_to_dict(raw)
+        btype = block.get('type')
+        if btype == 'text':
+            if block.get('entity_refs'):
+                return True
+            if block.get('lead') is not None:
+                saw_text_lead = True
+            continue
+        if btype == 'legacy_card' and isinstance(block.get('card'), dict):
+            key = _dump(block['card'])
+            if key in remaining:
+                remaining.remove(key)
+                continue
+            return True
+        return True
+    return saw_text_lead and not shown_cards
+
+
 def _dump(value):
     return json.dumps(value, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
 

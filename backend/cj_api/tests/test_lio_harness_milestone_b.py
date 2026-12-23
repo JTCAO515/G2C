@@ -258,6 +258,71 @@ class BlocksProtocolTests(unittest.TestCase):
         self.assertEqual([b.type for b in res.reply.blocks], ['text'])
         self.assertEqual(res.trace['streaming_policy'], streaming.STREAM_TEXT)
 
+    def test_needs_blocks_effect_skips_redundant_legacy_card_effects_and_keeps_new_blocks(self):
+        offer = OfferShow('allergy_offer', ())
+        shown_offer = cards.effect((offer,))
+        plain_offer_blocks = blocks.compose('Please ask staff.', cards=(offer,))
+        self.assertFalse(blocks.needs_blocks_effect(plain_offer_blocks, shown=shown_offer))
+
+        # Auto-split lead alongside a legacy card already in lio_show: is also redundant.
+        multiline_offer_blocks = blocks.compose('Line one.\n\nLine two.', cards=(offer,))
+        self.assertFalse(blocks.needs_blocks_effect(multiline_offer_blocks, shown=shown_offer))
+
+        # Plain text alone stays skipped; lead without lio_show:, entity_refs, missing legacy card,
+        # upgraded primary cards, trip_diff_card, and inline_tool_action still emit lio_blocks:.
+        self.assertFalse(blocks.needs_blocks_effect(blocks.compose('Plain answer.'), shown=None))
+        self.assertTrue(blocks.needs_blocks_effect((blocks.TextBlock(body='Body', lead='Lead'),), shown=None))
+        self.assertTrue(blocks.needs_blocks_effect(plain_offer_blocks, shown=None))
+        self.assertTrue(blocks.needs_blocks_effect(
+            blocks.compose('Yu Garden.', cards=(offer,), entities=({'start': 0, 'end': 9, 'place_id': 'pl_sh_yu_garden'},)),
+            shown=shown_offer,
+        ))
+        self.assertTrue(blocks.needs_blocks_effect(
+            blocks.compose('Here is the address.', cards=(DriverCard('豫园', '福佑路168号'),)),
+            shown=cards.effect((DriverCard('豫园', '福佑路168号'),)),
+        ))
+        self.assertTrue(blocks.needs_blocks_effect(
+            blocks.compose(
+                'Updated draft.',
+                cards=(offer,),
+                trip_diff=blocks.TripDiffCardBlock(summary='Move stop', changes=({'op': 'move', 'label': 'Yu Garden'},)),
+                prefer_trip_diff=True,
+            ),
+            shown=shown_offer,
+        ))
+        self.assertTrue(blocks.needs_blocks_effect(
+            blocks.compose('Saved.', cards=(offer,), inline_actions=(blocks.InlineToolActionBlock(action='save_to_cards'),)),
+            shown=shown_offer,
+        ))
+
+        # End-to-end host dispatch emits only lio_show: for allergy_offer, and both lio_show: + lio_blocks: for driver.
+        from cj_api import lio_harness_host as host
+        from cj_api.lio_harness.data import TurnResult
+        from test_lio_harness_host import Worker, run
+
+        def _fake_reply(card):
+            def _handle(request, ports):
+                text = 'Please ask staff.'
+                return TurnResult('reply', Reply(text, (), (card,), blocks=blocks.compose(text, cards=(card,))),
+                                  trace={'outcome': 'answered'})
+            return _handle
+
+        w_offer = Worker([])
+        with mock.patch.object(host, 'handle_turn', _fake_reply(offer)):
+            out_offer = run('I am allergic to kiwi.', w_offer)
+        self.assertEqual(out_offer.legacy.executed, [])
+        self.assertEqual([k for k, _ in w_offer.events], ['effect_committed', 'text_delta', 'completed'])
+        self.assertEqual(w_offer.events[0][1], shown_offer)
+
+        driver = DriverCard('豫园', '福佑路168号')
+        w_driver = Worker([])
+        with mock.patch.object(host, 'handle_turn', _fake_reply(driver)):
+            out_driver = run('How do I get to Yu Garden?', w_driver)
+        self.assertEqual(out_driver.legacy.executed, [])
+        self.assertEqual([k for k, _ in w_driver.events], ['effect_committed', 'effect_committed', 'text_delta', 'completed'])
+        self.assertTrue(w_driver.events[0][1].startswith(cards.PREFIX))
+        self.assertTrue(w_driver.events[1][1].startswith(blocks.PREFIX))
+
 
 class StreamingPolicyAndEventsTests(unittest.TestCase):
     def test_option_b_tiered_streaming_policy(self):
