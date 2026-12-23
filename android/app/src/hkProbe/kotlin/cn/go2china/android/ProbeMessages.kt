@@ -8,15 +8,31 @@ import cn.go2china.android.journey.*
 import com.google.gson.JsonArray
 import com.google.gson.JsonNull
 import com.google.gson.JsonObject
+import java.net.URLDecoder
 import java.util.UUID
+
+private fun String.lastQueryValue() = URLDecoder.decode(substringAfterLast('='), "UTF-8")
 
 private const val OLD_CHAT = "lio-dialogue-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
 private const val OLD_MID = "legacy-preview"
 private const val HELP = "open_local_support"
 
+private const val PAGE_SIZE = 20
+
+/** Only synthetic J history survives switching scenes inside the same probe Activity. */
+internal class HistorySample(private val owner: String) {
+    private val messages by lazy { ProbeMessages(ProbeMode.History, owner) }
+    fun forOwner(scope: String): ProbeMessages {
+        require(scope == owner)
+        return messages
+    }
+}
+
 /** A single in-memory default conversation, never a source of credentials or real runs. */
-internal class ProbeMessages(private val mode: ProbeMode) {
-    private val cid = "lio-dialogue-" + "a".repeat(32)
+internal class ProbeMessages(private val mode: ProbeMode, scope: String) {
+    private val cid = "lio-dialogue-" + if (mode == ProbeMode.History) {
+        digest("lio-default\u0000$scope".encodeToByteArray()).take(32)
+    } else "a".repeat(32)
     private val contextId = UUID.randomUUID().toString().replace("-", "")
     private val generation = UUID.randomUUID().toString()
     private val history = mutableListOf<JsonObject>()
@@ -26,7 +42,9 @@ internal class ProbeMessages(private val mode: ProbeMode) {
     private val support = mutableSetOf<String>()
 
     init {
-        if (mode == ProbeMode.Beijing) {
+        if (mode == ProbeMode.History) {
+            seedHistory()
+        } else if (mode == ProbeMode.Beijing) {
             val row = probeExample("lio-examples.json")["en"].obj()["messages"].asJsonArray.single().obj()
             record(row)
         } else if (mode == ProbeMode.Upcoming) {
@@ -36,17 +54,65 @@ internal class ProbeMessages(private val mode: ProbeMode) {
         }
     }
 
+    // Five prompts for each of the nine stops, with a stable cursor distinct from display text.
+    private fun seedHistory() {
+        val trip = probeExample("tf105-traveler.json")["upcoming"].obj()["trip"].obj()
+        val items = trip["content"].obj()["items"].asJsonArray
+        items.forEachIndexed { i, value ->
+            val item = value.obj()
+            val place = item["place"].obj()
+            val name = place.text("name_en")
+            val zh = place.text("name_zh")
+            val address = place.text("address")
+            val day = item["schedule"].obj()["start"].obj()["day_index"].asInt
+            val prompts = listOf(
+                "Which stop comes next?" to "Day $day · $name",
+                "$name 的中文名是什么？" to zh,
+                "Where is $name?" to address,
+                "帮我写一张去$zh 的司机卡" to "师傅您好，请送我到$zh，地址是$address。",
+                "What should I confirm before visiting $name?" to "Check opening times and entry requirements for day $day.",
+            )
+            prompts.forEachIndexed { index, (question, answer) ->
+                val label = "J" + (i * prompts.size + index + 1).toString().padStart(2, '0')
+                val mid = "sample:" + cid.takeLast(12) + ":" + label
+                record(completed(mid, "$label · $question", answer))
+            }
+        }
+    }
+
+    // Match lio_timeline._read_in_transaction: exclude the cursor, return ascending rows,
+    // and expose the oldest returned ID only if another row exists before this page.
+    private fun timeline(path: String): HkResponse {
+        val fields = mutableMapOf<String, String>()
+        val query = path.substringAfter('?', "")
+        if (query.isNotEmpty()) for (entry in query.split('&')) {
+            val name = entry.substringBefore('=')
+            require(name in setOf("conversation_id", "before") && name !in fields)
+            val value = URLDecoder.decode(entry.substringAfter('=', ""), "UTF-8")
+            require(value.isNotBlank())
+            fields[name] = value
+        }
+        val selected = fields["conversation_id"]
+        require(selected == null || selected == cid)
+        val end = fields["before"]?.let { cursor ->
+            history.indexOfFirst { it.text("message_id") == cursor }.also { require(it >= 0) }
+        } ?: history.size
+        val start = (end - PAGE_SIZE).coerceAtLeast(0)
+        return probeReply(JsonObject().apply {
+            addProperty("version", "LIO-timeline.4")
+            addProperty("conversation_id", cid.takeIf { history.isNotEmpty() })
+            add("messages", JsonArray().apply { history.subList(start, end).forEach { add(it) } })
+            addProperty("next_before", if (start > 0) history[start].text("message_id") else null)
+        })
+    }
+
+    @Synchronized
     fun reply(request: HkRequest): HkResponse? {
         val route = request.method + " " + request.path
         if (mode == ProbeMode.Legacy) return legacy(route)
         return when {
-            route == "GET /v4/lio/timeline" || route == "GET /v4/lio/timeline?conversation_id=$cid" ->
-                probeReply(JsonObject().apply {
-                    addProperty("version", "LIO-timeline.4")
-                    addProperty("conversation_id", cid.takeIf { history.isNotEmpty() })
-                    add("messages", JsonArray().apply { history.takeLast(20).forEach { add(it) } })
-                    addProperty("next_before", if (history.size > 20) history[history.size - 20].text("message_id") else null)
-                })
+            request.method == "GET" && request.path.substringBefore('?') == "/v4/lio/timeline" ->
+                timeline(request.path)
             route == "POST /v1/feedback" -> feedback(requireNotNull(request.body))
             route.startsWith("GET /v1/feedback-action-receipts?action_id=") ->
                 receipts[route.substringAfterLast('=')]?.let(::probeReply)
@@ -56,9 +122,11 @@ internal class ProbeMessages(private val mode: ProbeMode) {
                 add("receipt", lookups[request.path] ?: JsonNull.INSTANCE)
             })
             route == "GET /v4/lio/trip?conversation_id=$cid" && history.isNotEmpty() ->
-                probeReply(probeExample("lio-trip-history-examples.4.json")["mixed_history"].obj())
+                if (mode == ProbeMode.History) probeReply(probeJson(
+                    """{"version":"LIO-trip-history.4","conversation_id":"$cid","current":null,"history":[],"undo_target":null,"next_before":null}"""))
+                else probeReply(probeExample("lio-trip-history-examples.4.json")["mixed_history"].obj())
             route.startsWith("GET /v4/lio/local-support-action?conversation_id=$cid&message_id=") -> {
-                val mid = route.substringAfterLast('=')
+                val mid = route.lastQueryValue()
                 if (mid !in originals) return null
                 probeReply(JsonObject().apply {
                     addProperty("version", "LIO-local-support-action.1")
@@ -67,8 +135,8 @@ internal class ProbeMessages(private val mode: ProbeMode) {
                     addProperty("action", HELP.takeIf { mid in support })
                 })
             }
-            route.startsWith("GET /v6/run-display?message_id=") -> runReply(route.substringAfterLast('='), false)
-            route.startsWith("GET /v3/run-draft-status?message_id=") -> runReply(route.substringAfterLast('='), true)
+            route.startsWith("GET /v6/run-display?message_id=") -> runReply(route.lastQueryValue(), false)
+            route.startsWith("GET /v3/run-draft-status?message_id=") -> runReply(route.lastQueryValue(), true)
             else -> null
         }
     }
@@ -129,14 +197,7 @@ internal class ProbeMessages(private val mode: ProbeMode) {
             zh -> "离线示例：北京第 2 天 18:30 吃烤鸭。"
             else -> "Offline sample · Peking duck dinner is at 18:30 on day 2 in Beijing."
         }
-        val row = probeJson("""{"status":"completed","failure":null,"activity":null,"trip":null,"memory":null,"progress":null,"sources":[],"question_groups":[],"profile":[],"notices":[],"exits":[]}""")
-        row.addProperty("message_id", mid)
-        row.addProperty("text", text)
-        row.addProperty("answer", answer)
-        row.add("segments", JsonArray().apply {
-            add(JsonObject().apply { addProperty("purpose", "response"); addProperty("text", answer) })
-        })
-        record(row)
+        record(completed(mid, text, answer))
         if (help) support.add(mid)
         val receipt = JsonObject().apply {
             addProperty("version", "LIO-message-receipt.4")
@@ -145,6 +206,17 @@ internal class ProbeMessages(private val mode: ProbeMode) {
         }
         lookups[lookup] = receipt
         return probeReply(receipt)
+    }
+
+    private fun completed(mid: String, text: String, answer: String): JsonObject {
+        val row = probeJson("""{"status":"completed","failure":null,"activity":null,"trip":null,"memory":null,"progress":null,"sources":[],"question_groups":[],"profile":[],"notices":[],"exits":[]}""")
+        row.addProperty("message_id", mid)
+        row.addProperty("text", text)
+        row.addProperty("answer", answer)
+        row.add("segments", JsonArray().apply {
+            add(JsonObject().apply { addProperty("purpose", "response"); addProperty("text", answer) })
+        })
+        return row
     }
 
     // demo_dialogue._receive uses an inner MESSAGE-send.2, regardless of the outer v4 envelope.

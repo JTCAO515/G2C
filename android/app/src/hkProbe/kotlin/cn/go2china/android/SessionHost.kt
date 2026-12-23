@@ -16,6 +16,8 @@ import com.google.gson.JsonObject
 
 internal fun protectSession(@Suppress("UNUSED_PARAMETER") window: Window) = Unit
 
+private val ProbeMode.sampleScope get() = "tf105-offline-$name"
+
 private enum class Preview { Scenes, Intro, Welcome, Setup }
 
 @Composable
@@ -26,7 +28,11 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
     var mode by remember {
         mutableStateOf(ProbeMode.entries.firstOrNull { it.name == prefs.getString("scene", "Today") })
     }
-    val client = remember(mode) { mode?.let { ProbeClient(it, "tf105-offline-" + it.name, context.noBackupFilesDir) } }
+    val history = remember { HistorySample(ProbeMode.History.sampleScope) }
+    val client = remember(mode) { mode?.let {
+        ProbeClient(it, it.sampleScope, context.noBackupFilesDir,
+            if (it == ProbeMode.History) history else null)
+    } }
     DisposableEffect(client) { onDispose { client?.close() } }
     fun select(next: ProbeMode?) {
         if (next == mode) return
@@ -44,12 +50,17 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
         ProbeMode.Receipt -> "G"
         ProbeMode.Arrived -> "H"
         ProbeMode.PreArrival -> "I"
+        ProbeMode.History -> "J"
+        ProbeMode.Recap -> "K"
         null -> ""
     }
     val label = zh.copy("离线演示", "Offline demo") + if (account.isEmpty()) "" else " · $account"
     HkShell(client, label, language, changeLanguage, { select(null) }, ::probeCatalogId,
         arrivalForTrip = { id -> client?.arrival(id) },
-        extraHeader = { client?.recovery?.let { ReceiptHeader(it, zh) } }) { done ->
+        extraHeader = {
+            client?.recovery?.let { ReceiptHeader(it, zh) }
+            if (client?.mode == ProbeMode.Recap) RecapSampleHeader(client, zh)
+        }) { done ->
         var preview by remember { mutableStateOf(Preview.Scenes) }
         var notice by remember { mutableStateOf(false) }
         BackHandler(preview != Preview.Scenes) { preview = Preview.Scenes }
@@ -70,6 +81,9 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
                         }
                     }
                 }
+                Text(zh.copy("J 的 45 条示例可逐页查看，追加的对话仅在本次应用中保留。K 需要你确认后才添加模拟到访。",
+                    "J has 45 sample messages. New replies last for this app session. K adds a sample visit only after you confirm."),
+                    style = MaterialTheme.typography.bodySmall)
                 Group {
                     Option(zh.copy("查看登录页", "Preview sign-in")) { preview = Preview.Intro }
                     if (client != null) {

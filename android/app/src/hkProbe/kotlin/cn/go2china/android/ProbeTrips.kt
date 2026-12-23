@@ -15,7 +15,8 @@ internal data class ProbeArrival(val tripId: String, val day: LocalDate, val ver
 // Each instance belongs to one offline login. No reads from, or writes to, a real account.
 internal class ProbeTrips(private val mode: ProbeMode = ProbeMode.Beijing) {
     private val dated = when (mode) {
-        ProbeMode.Today, ProbeMode.Upcoming, ProbeMode.Completed, ProbeMode.Arrived, ProbeMode.PreArrival -> datedJourney(mode)
+        ProbeMode.Today, ProbeMode.Upcoming, ProbeMode.History, ProbeMode.Completed,
+        ProbeMode.Arrived, ProbeMode.PreArrival, ProbeMode.Recap -> datedJourney(mode)
         else -> null
     }
     var arrival: ProbeArrival? = null
@@ -257,17 +258,20 @@ private class ManualRecord {
 
 // The calendar moves with the demo device. Keep the canonical content and its revision together.
 private fun datedJourney(mode: ProbeMode): JsonObject {
-    val root = probeExample("tf105-traveler.json")[if (mode == ProbeMode.Upcoming) "upcoming" else "today"].obj()
+    val sample = if (mode == ProbeMode.Upcoming || mode == ProbeMode.History) "upcoming" else "today"
+    val root = probeExample("tf105-traveler.json")[sample].obj()
     val trip = root["trip"].obj()
     val content = trip["content"].obj()
-    val first = LocalDate.now().plusDays(when (mode) {
-        ProbeMode.Today -> -1L
-        ProbeMode.Upcoming -> 10L
-        ProbeMode.Completed -> -10L
-        ProbeMode.Arrived -> 0L
-        ProbeMode.PreArrival -> 1L
+    val today = LocalDate.now()
+    val first = when (mode) {
+        ProbeMode.Today -> today.minusDays(1)
+        ProbeMode.Upcoming, ProbeMode.History -> today.plusDays(10)
+        ProbeMode.Completed -> today.minusDays(10)
+        ProbeMode.Recap -> recapStart
+        ProbeMode.Arrived -> today
+        ProbeMode.PreArrival -> today.plusDays(1)
         else -> error("Not a dated scene")
-    })
+    }
     if (mode == ProbeMode.Arrived || mode == ProbeMode.PreArrival) {
         val event = probeJson("""{"date":{"state":"known","value":"$first"},"time":{"state":"known","value":"00:00"},"timezone":{"state":"known","value":"Asia/Shanghai"},"place":{"state":"known","value":"北京首都国际机场"}}""")
         root["facts"].obj()["fields"].obj().add("arrival", event)

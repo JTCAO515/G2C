@@ -25,13 +25,16 @@ internal enum class ProbeMode(val zh: String, val en: String) {
     Receipt("Lio · 回执中断", "Lio · Lost receipt"),
     Arrived("北京 · 今日抵达", "Beijing · Arrived today"),
     PreArrival("北京 · 明日抵达", "Beijing · Arriving tomorrow"),
+    History("历史消息 · 45 条", "Chat history · 45 messages"),
+    Recap("北京回顾 · 到访示例", "Beijing recap · sample visit"),
 }
 
 /** No transport fallback. Only the dedicated receipt scenario keeps a synthetic lookup across restarts. */
 internal class ProbeClient(
-    private val mode: ProbeMode = ProbeMode.Empty,
+    val mode: ProbeMode = ProbeMode.Empty,
     override val scope: String = UUID.randomUUID().toString(),
     privateDir: File? = null,
+    history: HistorySample? = null,
 ) : HkClient {
     val recovery = if (mode == ProbeMode.Receipt) ReceiptScenario(requireNotNull(privateDir), scope) else null
     fun arrival(tripId: String) = if (isCurrent() && mode == ProbeMode.Arrived) {
@@ -44,7 +47,9 @@ internal class ProbeClient(
     fun close() { active = false }
 
     private val trips by lazy { ProbeTrips(mode) }
-    private val messages by lazy { ProbeMessages(mode) }
+    private val messages by lazy {
+        if (mode == ProbeMode.History && history != null) history.forOwner(scope) else ProbeMessages(mode, scope)
+    }
     private val profile = probeJson("""{"version":"ME-PROFILE.1","preferred_name":"River","birth_year_month":null,"help_with":[],"needs":[],"needs_other":null,"updated_at":"2026-12-10T10:00:00.000+00:00","min_age":18}""").apply {
         if (mode == ProbeMode.Empty && scope.startsWith("tf105-")) addProperty("preferred_name", "Sky")
     }
