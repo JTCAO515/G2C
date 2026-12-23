@@ -959,6 +959,21 @@ def test_ow3_migration_009_roundtrip_grants_and_denial_audits_persist(database):
         client.cookies.clear()
         assert client.get("/admin/feedback/not-a-valid-hex").status_code == 401
 
+    # 5. Migration 009 CHECK allows 'reload_failed' in switch_audit and 'apply_failed' in switch_change_requests.
+    with store.locked():
+        store.ow3_connection().execute(
+            "UPDATE jt_workbench.switch_change_requests "
+            "SET state = 'apply_failed', reviewer = 'viewer-x', reviewed_at = 1799000001 "
+            "WHERE request_id = %s AND state = 'pending'",
+            (req_id,),
+        )
+        store.ow3_connection().execute(
+            "INSERT INTO jt_workbench.switch_audit "
+            "(timestamp, actor, action, request_id, switch_key, target_value, readback_verified, outcome, reason) "
+            "VALUES (1799000002, 'viewer-x', 'apply', %s, 'CJ_LIO_CARDS', 'on', true, 'reload_failed', 'sighup_reload_failed')",
+            (req_id,),
+        )
+
     # Reopen fresh runtime connection to prove every denial audit actually committed.
     reopened = PostgresStore(runtime)
     reopened_sw = hot_switch_client.HotSwitchStore(pg=reopened)
@@ -967,6 +982,12 @@ def test_ow3_migration_009_roundtrip_grants_and_denial_audits_persist(database):
         wb_audits = reopened.audit_events()
         sw_audits = reopened_sw.recent_audit(limit=50)
         fb_audits = reopened_fb.recent(limit=50)
+        req_after = reopened_sw.list_requests(limit=10)
+    assert any(r.request_id == req_id and r.state == "apply_failed" for r in req_after)
+    assert any(
+        ev.action == "apply" and ev.outcome == "reload_failed" and ev.reason == "sighup_reload_failed"
+        for ev in sw_audits
+    )
     assert any(
         ev.action is AuditAction.SWITCH_REQUEST_CREATE and ev.result is AuditResult.DENIED
         and ev.switch_key == "CJ_LIO_CARDS" and ev.switch_reason == "agent_not_configured"

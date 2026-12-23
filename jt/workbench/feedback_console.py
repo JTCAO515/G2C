@@ -303,14 +303,16 @@ def register_feedback_console(
 
         result = None
         outcome = "unavailable" if client is None else "success"
+        list_reason = "channel_unavailable"
         if client is not None:
             try:
                 result = client.list_items(
                     session.username, consent=consent_filter, category=category_filter, limit=50,
                 )
-            except FeedbackUnavailable:
+            except FeedbackUnavailable as exc:
                 result = None
                 outcome = "unavailable"
+                list_reason = "redactor_unavailable" if str(exc) == "redactor_unavailable" else "channel_unavailable"
 
         audits: tuple[FeedbackAuditEntry, ...] | None = None
         with auth.store.locked():
@@ -318,13 +320,13 @@ def register_feedback_console(
             audit_store.record(
                 now, session.username, "list", "list",
                 consent_verified=False, outcome=outcome,
-                note=f"consent:{consent_filter},category:{category_filter}",
+                note=list_reason if outcome != "success" else f"consent:{consent_filter},category:{category_filter}",
             )
             auth.store.append_audit(AuditEvent(
                 now, AuditAction.FEEDBACK_VIEW, session.username,
                 result=AuditResult.SUCCESS if outcome == "success" else AuditResult.DENIED,
                 feedback_ref="list",
-                feedback_reason=None if outcome == "success" else "channel_unavailable",
+                feedback_reason=None if outcome == "success" else list_reason,
             ))
             if session.role in AUDIT_READ_ROLES:
                 audits = audit_store.recent(limit=25)
@@ -372,20 +374,22 @@ def register_feedback_console(
 
         item: FeedbackItem | None = None
         err: Exception | None = None
+        detail_reason = "channel_unavailable"
         try:
             item = client.detail(session.username, feedback_id)
-        except FeedbackUnavailable:
+        except FeedbackUnavailable as exc:
+            detail_reason = "redactor_unavailable" if str(exc) == "redactor_unavailable" else "channel_unavailable"
             err = HTTPException(503, "香港反馈只读通道暂不可用。")
         if err is not None:
             with auth.store.locked():
                 now = int(auth.clock())
                 audit_store.record(
                     now, session.username, "view", feedback_id,
-                    consent_verified=False, outcome="unavailable", note="channel_unavailable",
+                    consent_verified=False, outcome="unavailable", note=detail_reason,
                 )
                 auth.store.append_audit(AuditEvent(
                     now, AuditAction.FEEDBACK_VIEW, session.username, result=AuditResult.DENIED,
-                    feedback_ref=feedback_id, feedback_reason="channel_unavailable",
+                    feedback_ref=feedback_id, feedback_reason=detail_reason,
                 ))
             raise err
         if item is None:
@@ -498,8 +502,9 @@ def register_feedback_console(
             except FeedbackNotFound:
                 err_outcome, err_reason = "not_found", "not_found"
                 err_exc = HTTPException(404, "找不到该反馈记录。")
-            except FeedbackUnavailable:
-                err_outcome, err_reason = "unavailable", "channel_unavailable"
+            except FeedbackUnavailable as exc:
+                err_outcome = "unavailable"
+                err_reason = "redactor_unavailable" if str(exc) == "redactor_unavailable" else "channel_unavailable"
                 err_exc = HTTPException(503, "导出通道暂不可用或脱敏校验未通过。")
 
             if err_exc is not None:

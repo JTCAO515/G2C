@@ -11,10 +11,12 @@ COPY ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json ./ios/Mod
 COPY backend/fact/cj_fact/*.py ./backend/fact/cj_fact/
 COPY backend/fact/cj_fact/arrival_rules.v1.json backend/fact/cj_fact/attraction_booking_rules.v1.json backend/fact/cj_fact/business_guangzhou.v1.json backend/fact/cj_fact/card_reviews.v1.json backend/fact/cj_fact/travel_national.v1.json ./backend/fact/cj_fact/
 COPY backend/trace/cj_trace/*.py ./backend/trace/cj_trace/
+COPY deploy/__init__.py ./deploy/__init__.py
+COPY deploy/hk/__init__.py deploy/hk/configuration.py deploy/hk/hot_switches.py ./deploy/hk/
 COPY knowledge/visitor/entries/*.json ./knowledge/visitor/entries/
 ENV PYTHONPATH=/workbench:/workbench/backend/fact:/workbench/backend/trace PYTHONDONTWRITEBYTECODE=1
 USER 10031:10031
-RUN python -B -c "from datetime import date; import jt.workbench.production; from jt.workbench.picks_protocol import load_places_catalog; from jt.workbench.facts_console import load_facts_snapshot; assert load_places_catalog(); assert load_facts_snapshot(date.today()).rows"
+RUN python -B -c "from datetime import date; import jt.workbench.production; from deploy.hk import hot_switches; from jt.workbench.picks_protocol import load_places_catalog; from jt.workbench.facts_console import load_facts_snapshot; assert hot_switches.KNOWN; assert load_places_catalog(); assert load_facts_snapshot(date.today()).rows"
 ENTRYPOINT ["python", "-B", "-m", "jt.workbench.production"]
 CMD ["serve"]
 HEALTHCHECK --start-period=10s --interval=15s --timeout=5s CMD ["python", "-B", "-m", "jt.workbench.production", "healthcheck"]

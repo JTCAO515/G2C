@@ -77,25 +77,36 @@ _CN_ID_RE = re.compile(r'(?<!\d)\d{17}[\dXx](?!\d)')
 def _load_cj_redact():
     try:
         from cj_trace import redact
-        return redact.redact_text, str(redact.VERSION)
-    except Exception:
+        if callable(getattr(redact, 'redact_text', None)):
+            return redact.redact_text, str(redact.VERSION)
+    except (ImportError, OSError):
         pass
     candidate = Path(__file__).resolve().parents[2] / 'backend' / 'trace' / 'cj_trace' / 'redact.py'
     if candidate.is_file():
         spec = importlib.util.spec_from_file_location('_g2c_cj_trace_redact_fb', candidate)
         if spec is not None and spec.loader is not None:
-            module = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(module)
-            return module.redact_text, str(module.VERSION)
-    return None, 'fallback'
+            try:
+                module = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(module)
+                if callable(getattr(module, 'redact_text', None)):
+                    return module.redact_text, str(module.VERSION)
+            except (ImportError, OSError):
+                pass
+    return None, 'unavailable'
 
 
 _REDACT_FN, _CJ_REDACT_VERSION = _load_cj_redact()
-REDACTION_VERSION = f'{_CJ_REDACT_VERSION}+fb-mask.1'
+REDACTION_VERSION = f'{_CJ_REDACT_VERSION}+fb-mask.1' if _REDACT_FN is not None else 'unavailable'
 
 
 class Unavailable(Exception):
     """Feedback source refused or failed; answer nothing sensitive."""
+
+
+def _require_redactor():
+    if not callable(_REDACT_FN):
+        raise Unavailable('redactor_unavailable')
+    return _REDACT_FN
 
 
 def enabled(environ=os.environ) -> bool:
@@ -106,14 +117,14 @@ def enabled(environ=os.environ) -> bool:
 
 
 def sanitize_text(value: object, *, max_chars: int = MAX_TEXT_FIELD) -> str:
-    """Apply cj_trace.redact (when present) plus strict email/secret/ID/phone scrubbing."""
+    """Apply mandatory cj_trace.redact (fail-closed if missing) plus strict PII scrubbing."""
+    redactor = _require_redactor()
     if not isinstance(value, str):
         return ''
     text = value.replace('\x00', '').strip()
     if not text:
         return ''
-    if _REDACT_FN is not None:
-        text = _REDACT_FN(text)
+    text = redactor(text)
     text = _SECRET_RE.sub('[secret]', text)
     text = _EMAIL_RE.sub('[email]', text)
     text = _CN_ID_RE.sub('[id]', text)
@@ -251,18 +262,27 @@ def _build_item(
     *,
     scope: str,
     action_id: str,
-    original_input: bytes | memoryview,
+    original_input: bytes | memoryview | None,
     source_reference: object,
     submitted_at: datetime,
     has_consent_table: bool,
     has_trace_table: bool,
     include_trace: bool,
+    prechecked_consent: tuple[bool, str | None] | None = None,
 ) -> tuple[dict, str | None, str | None]:
+    _require_redactor()
     fid = feedback_id_for(scope, action_id)
     acct = account_digest(scope)
     run_id, run_status = _parse_source_ref(source_reference)
-    consented, consent_ver = _latest_consent(cur, scope, has_consent_table)
-    if not consented:
+    if prechecked_consent is not None:
+        consented, consent_ver = prechecked_consent
+        if consented is not True:
+            consented, consent_ver = False, None
+        elif not (type(consent_ver) is str and re.fullmatch(r'[A-Za-z0-9._:-]{1,64}', consent_ver)):
+            consent_ver = None
+    else:
+        consented, consent_ver = _latest_consent(cur, scope, has_consent_table)
+    if not consented or original_input is None:
         # P0 fail-closed: do NOT decode original_input, do NOT query trace, return metadata only.
         return ({
             'feedback_id': fid,
@@ -328,6 +348,7 @@ class OpsFeedbackReader:
                 or consent not in CONSENT_FILTERS or category not in CATEGORIES
                 or type(limit) is not int or not 1 <= limit <= 100):
             raise ValueError('invalid list params')
+        _require_redactor()
         now = self._clock().astimezone(timezone.utc)
 
         def read(cur):
@@ -335,19 +356,58 @@ class OpsFeedbackReader:
                 return {'generated_at': _iso_utc(now), 'items': [], 'source_ready': False}
             has_consent = _table_exists(cur, 'cj_lio_chat_review_consent')
             has_trace = _table_exists(cur, 'cj_lio_turn_trace')
-            rows = cur.execute("""
-                SELECT scope, action_id, original_input, source_reference, submitted_at
-                FROM public.cj_feedback_action
-                WHERE operation = 'submit'
-                ORDER BY submitted_at DESC
-                LIMIT %s
-            """, (min(limit * 3, 300),)).fetchall()
+            fetch_limit = min(limit * 3, 300)
+            if has_consent:
+                consent_clause = ''
+                if consent == 'consented':
+                    consent_clause = "AND c.state = 'granted'"
+                elif consent == 'unconsented':
+                    consent_clause = "AND COALESCE(c.state = 'granted', false) = false"
+                rows = cur.execute(f"""
+                    SELECT f.scope,
+                           f.action_id,
+                           CASE WHEN c.state = 'granted' THEN f.original_input END AS original_input,
+                           f.source_reference,
+                           f.submitted_at,
+                           COALESCE(c.state = 'granted', false) AS consented,
+                           CASE WHEN c.state = 'granted' THEN c.consent_text_version END AS consent_text_version
+                    FROM public.cj_feedback_action AS f
+                    LEFT JOIN LATERAL (
+                        SELECT state, consent_text_version
+                        FROM public.cj_lio_chat_review_consent
+                        WHERE scope = f.scope
+                        ORDER BY seq DESC
+                        LIMIT 1
+                    ) AS c ON true
+                    WHERE f.operation = 'submit'
+                      {consent_clause}
+                    ORDER BY f.submitted_at DESC
+                    LIMIT %s
+                """, (fetch_limit,)).fetchall()
+            else:
+                if consent == 'consented':
+                    return {'generated_at': _iso_utc(now), 'items': [], 'source_ready': True}
+                rows = cur.execute("""
+                    SELECT f.scope,
+                           f.action_id,
+                           CASE WHEN false THEN f.original_input END AS original_input,
+                           f.source_reference,
+                           f.submitted_at,
+                           false AS consented,
+                           NULL::text AS consent_text_version
+                    FROM public.cj_feedback_action AS f
+                    WHERE f.operation = 'submit'
+                    ORDER BY f.submitted_at DESC
+                    LIMIT %s
+                """, (fetch_limit,)).fetchall()
             items: list[dict] = []
-            for scope, action_id, original_input, source_ref, submitted_at in rows:
+            for scope, action_id, original_input, source_ref, submitted_at, row_consented, row_cver in rows:
+                is_granted = row_consented is True
                 item, _q, _a = _build_item(
                     cur, scope=scope, action_id=action_id, original_input=original_input,
                     source_reference=source_ref, submitted_at=submitted_at,
                     has_consent_table=has_consent, has_trace_table=has_trace, include_trace=False,
+                    prechecked_consent=(is_granted, row_cver if is_granted else None),
                 )
                 if consent == 'consented' and not item['consented']:
                     continue
@@ -375,6 +435,7 @@ class OpsFeedbackReader:
         if (type(staff) is not str or not STAFF_RE.fullmatch(staff)
                 or type(feedback_id) is not str or not FEEDBACK_ID_RE.fullmatch(feedback_id)):
             raise ValueError('invalid detail params')
+        _require_redactor()
 
         def read(cur):
             if not _table_exists(cur, 'cj_feedback_action'):
@@ -399,6 +460,7 @@ class OpsFeedbackReader:
                 or type(feedback_id) is not str or not FEEDBACK_ID_RE.fullmatch(feedback_id)
                 or failure_tag not in FAILURE_TAGS):
             raise ValueError('invalid export params')
+        _require_redactor()
         now = self._clock().astimezone(timezone.utc)
 
         def read(cur):
@@ -461,9 +523,11 @@ class OpsFeedbackReader:
 
 
 def load_reader(environ=os.environ, *, connect=None) -> OpsFeedbackReader | None:
-    """None while the switch is off; otherwise the configured OpsFeedbackReader, or ValueError."""
+    """None while the switch is off; otherwise the configured OpsFeedbackReader, or fail closed."""
     if not enabled(environ):
         return None
+    if not callable(_REDACT_FN):
+        raise RuntimeError('cj_trace.redact unavailable')
     if connect is None:
         import psycopg
         uri = environ.get(DATABASE_ENV, '')
@@ -521,6 +585,8 @@ def feedback_socket(environ=os.environ, *, path: Path | None = None, reader: Ops
     if reader is None:
         yield
         return
+    if not callable(_REDACT_FN):
+        raise RuntimeError('cj_trace.redact unavailable')
     path = Path(path or SOCKET)
     group = _check_directory(path.parent)
     lock = os.open(path.parent / 'feedback.lock', os.O_CREAT | os.O_NOFOLLOW | os.O_RDWR, 0o600)

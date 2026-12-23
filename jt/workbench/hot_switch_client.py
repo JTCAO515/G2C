@@ -55,6 +55,21 @@ class HotSwitchVerifyFailed(Exception):
     """Write finished but automatic readback verification failed."""
 
 
+class HotSwitchReloadFailed(Exception):
+    """Write and readback succeeded, but container SIGHUP reload failed."""
+
+    def __init__(
+        self,
+        message: str = "sighup_reload_failed",
+        *,
+        result: SwitchApplyResult | None = None,
+        payload: dict | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.result = result
+        self.payload = payload
+
+
 def _scrub_reason(raw: str | None) -> str:
     if not isinstance(raw, str):
         return ""
@@ -181,6 +196,8 @@ class HotSwitchClient:
             raise HotSwitchConflict("baseline_sha_mismatch")
         if outcome == "verify_failed":
             raise HotSwitchVerifyFailed("readback_mismatch")
+        if outcome == "reload_failed":
+            raise HotSwitchReloadFailed("sighup_reload_failed", payload=answer)
         if outcome == "invalid":
             raise HotSwitchRejected("agent_rejected")
         if outcome != "ok":
@@ -234,18 +251,27 @@ class HotSwitchClient:
         reason: str,
         send_sighup: bool = True,
     ) -> SwitchApplyResult:
-        answer = self._call({
-            "op": "apply_approved",
-            "staff": staff,
-            "request_id": request_id,
-            "author": author,
-            "reviewer": reviewer,
-            "key": key,
-            "value": value,
-            "expected_sha256": expected_sha256,
-            "reason": reason,
-            "send_sighup": send_sighup,
-        })
+        try:
+            answer = self._call({
+                "op": "apply_approved",
+                "staff": staff,
+                "request_id": request_id,
+                "author": author,
+                "reviewer": reviewer,
+                "key": key,
+                "value": value,
+                "expected_sha256": expected_sha256,
+                "reason": reason,
+                "send_sighup": send_sighup,
+            })
+        except HotSwitchReloadFailed as exc:
+            parsed = None
+            if isinstance(exc.payload, dict) and isinstance(exc.payload.get("applied"), dict):
+                try:
+                    parsed = _parse_apply_result(exc.payload["applied"], expected_key=key, expected_value=value)
+                except (HotSwitchUnavailable, HotSwitchVerifyFailed):
+                    parsed = None
+            raise HotSwitchReloadFailed("sighup_reload_failed", result=parsed, payload=exc.payload) from None
         return _parse_apply_result(answer.get("applied"), expected_key=key, expected_value=value)
 
     def kill_switch(
@@ -256,13 +282,22 @@ class HotSwitchClient:
         reason: str,
         send_sighup: bool = True,
     ) -> SwitchApplyResult:
-        answer = self._call({
-            "op": "kill_switch",
-            "staff": staff,
-            "key": key,
-            "reason": reason,
-            "send_sighup": send_sighup,
-        })
+        try:
+            answer = self._call({
+                "op": "kill_switch",
+                "staff": staff,
+                "key": key,
+                "reason": reason,
+                "send_sighup": send_sighup,
+            })
+        except HotSwitchReloadFailed as exc:
+            parsed = None
+            if isinstance(exc.payload, dict) and isinstance(exc.payload.get("killed"), dict):
+                try:
+                    parsed = _parse_apply_result(exc.payload["killed"], expected_key=key, expected_value=None)
+                except (HotSwitchUnavailable, HotSwitchVerifyFailed):
+                    parsed = None
+            raise HotSwitchReloadFailed("sighup_reload_failed", result=parsed, payload=exc.payload) from None
         return _parse_apply_result(answer.get("killed"), expected_key=key, expected_value=None)
 
 
@@ -687,6 +722,7 @@ class HotSwitchStore:
         outcome_label = "unavailable"
         reason_label = "agent_unavailable"
         result: SwitchApplyResult | None = None
+        failed_result: SwitchApplyResult | None = None
         try:
             result = client.apply_approved(
                 staff=actor,
@@ -703,6 +739,9 @@ class HotSwitchStore:
             apply_exc, outcome_label, reason_label = exc, "conflict", "baseline_sha_mismatch"
         except HotSwitchVerifyFailed as exc:
             apply_exc, outcome_label, reason_label = exc, "verify_failed", "readback_mismatch"
+        except HotSwitchReloadFailed as exc:
+            apply_exc, outcome_label, reason_label = exc, "reload_failed", "sighup_reload_failed"
+            failed_result = exc.result
         except HotSwitchRejected as exc:
             apply_exc, outcome_label, reason_label = exc, "denied", "agent_rejected"
         except HotSwitchUnavailable as exc:
@@ -711,10 +750,32 @@ class HotSwitchStore:
         if apply_exc is not None:
             with auth.store.locked(), self._lock:
                 now = int(auth.clock())
+                failed_after_sha = failed_result.after_sha256 if failed_result is not None else None
+                failed_before_sha = failed_result.before_sha256 if failed_result is not None else req.baseline_sha256
+                failed_verified = bool(failed_result.verified) if failed_result is not None else False
+                if self._pg is None:
+                    current = self._requests.get(req.request_id)
+                    if current is not None and current.state == "approved":
+                        self._requests[req.request_id] = replace(
+                            current,
+                            state="apply_failed",
+                            applied_by=actor,
+                            applied_at=now,
+                            applied_sha256=failed_after_sha,
+                            readback_verified=failed_verified,
+                        )
+                else:
+                    self._db().execute("""
+                        UPDATE jt_workbench.switch_change_requests
+                        SET state = 'apply_failed', applied_by = %s, applied_at = %s,
+                            applied_sha256 = %s, readback_verified = %s
+                        WHERE request_id = %s AND state = 'approved'
+                    """, (actor, now, failed_after_sha, failed_verified, req.request_id))
                 self._record_local_audit(
                     now, actor, "apply", request_id=req.request_id, switch_key=req.switch_key,
-                    target_value=req.target_value, before_sha256=req.baseline_sha256, after_sha256=None,
-                    readback_verified=False, outcome=outcome_label, reason=reason_label,
+                    target_value=req.target_value, before_sha256=failed_before_sha,
+                    after_sha256=failed_after_sha, readback_verified=failed_verified,
+                    outcome=outcome_label, reason=reason_label,
                 )
                 auth.store.append_audit(AuditEvent(
                     now, AuditAction.SWITCH_APPLY, actor, result=AuditResult.DENIED,
@@ -839,6 +900,7 @@ class HotSwitchStore:
         outcome_label = "unavailable"
         reason_label = "agent_unavailable"
         result: SwitchApplyResult | None = None
+        failed_result: SwitchApplyResult | None = None
         try:
             result = client.kill_switch(
                 staff=actor, key=safe_key, reason=clean_reason, send_sighup=send_sighup,
@@ -847,6 +909,9 @@ class HotSwitchStore:
             kill_exc, outcome_label, reason_label = exc, "denied", "switch_not_killable"
         except HotSwitchVerifyFailed as exc:
             kill_exc, outcome_label, reason_label = exc, "verify_failed", "readback_mismatch"
+        except HotSwitchReloadFailed as exc:
+            kill_exc, outcome_label, reason_label = exc, "reload_failed", "sighup_reload_failed"
+            failed_result = exc.result
         except HotSwitchUnavailable as exc:
             kill_exc, outcome_label, reason_label = exc, "unavailable", "agent_unavailable"
 
@@ -855,8 +920,11 @@ class HotSwitchStore:
                 now = int(auth.clock())
                 self._record_local_audit(
                     now, actor, "kill_switch", request_id=None, switch_key=safe_key,
-                    target_value=None, before_sha256=None, after_sha256=None,
-                    readback_verified=False, outcome=outcome_label, reason=reason_label,
+                    target_value=failed_result.value if failed_result is not None else None,
+                    before_sha256=failed_result.before_sha256 if failed_result is not None else None,
+                    after_sha256=failed_result.after_sha256 if failed_result is not None else None,
+                    readback_verified=bool(failed_result.verified) if failed_result is not None else False,
+                    outcome=outcome_label, reason=reason_label,
                 )
                 auth.store.append_audit(AuditEvent(
                     now, AuditAction.SWITCH_KILL, actor, result=AuditResult.DENIED,

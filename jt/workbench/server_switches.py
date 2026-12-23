@@ -227,12 +227,19 @@ def _live_requests_panel(
                 )
             else:
                 actions = '<span class="muted">代理未接入</span>'
+        if req.state == "apply_failed":
+            state_cell = (
+                f'<span class="error"><code>{escape(req.state)}</code>'
+                f'{" · 已读回但重载失败" if req.readback_verified else " · 执行失败"}</span>'
+            )
+        else:
+            state_cell = f'<code>{escape(req.state)}</code>{" · 已读回" if req.readback_verified else ""}'
         req_rows.append(
             f'<tr><td><code>{escape(req.request_id[:8])}</code></td>'
             f'<td><code>{escape(req.switch_key)}</code></td>'
             f'<td><code>{escape(req.before_value or "（未设）")}</code> → <code>{escape(req.target_value)}</code></td>'
             f'<td><code>{escape(req.author)}</code> / <code>{escape(req.reviewer or "—")}</code></td>'
-            f'<td><code>{escape(req.state)}</code>{" · 已读回" if req.readback_verified else ""}</td>'
+            f'<td>{state_cell}</td>'
             f'<td>{escape(req.reason)}</td>'
             f'<td>{actions}</td></tr>'
         )

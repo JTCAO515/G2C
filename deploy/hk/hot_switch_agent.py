@@ -70,14 +70,81 @@ _EMAIL_RE = re.compile(r'[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}')
 # Safety, consent, redaction, and circuit-breaker guard switches can NEVER be turned off via Kill Switch.
 SAFETY_PROTECTED_SWITCHES = frozenset({
     'CJ_EXTERNAL_GUARD',
+    'CJ_I18N_PIVOT_SAFETY',
     'CJ_LIO_ALLERGY_NO_GUARANTEE',
     'CJ_LIO_HARNESS_PII_MASK',
+    'CJ_LIO_HARNESS_SAFETY_PROFILE',
     'CJ_LIO_MEMORY_CONSENT_REQUIRED',
+    'CJ_LIO_MEMORY_FENCE_ONLY',
     'CJ_LIO_MEMORY_GUARD',
     'CJ_LIO_MEMORY_MASK',
     'CJ_LIO_SAFETY_FIRST',
     'CJ_LIO_SAFETY_LINES',
 })
+
+# Explicit allowlist of non-safety feature switches permitted for emergency Kill Switch.
+# Any future hot switch is non-killable by default until explicitly reviewed and added here.
+DEFAULT_KILLABLE_SWITCHES = frozenset({
+    'CJ_EXTERNAL_CACHE',
+    'CJ_I18N_7LANG',
+    'CJ_JOURNEY',
+    'CJ_LIO_ANSWER_RICH',
+    'CJ_LIO_ARRIVAL_BUTTON',
+    'CJ_LIO_CARDS',
+    'CJ_LIO_CLARIFICATION_LINK',
+    'CJ_LIO_CONSULT_CITY',
+    'CJ_LIO_DIALOGUE_HISTORY',
+    'CJ_LIO_EMPTY_REASK',
+    'CJ_LIO_ENTITIES',
+    'CJ_LIO_ENTRY_RULES',
+    'CJ_LIO_FACT_BLOCKS',
+    'CJ_LIO_HARNESS',
+    'CJ_LIO_HARNESS_CURRENCY',
+    'CJ_LIO_HARNESS_DECISION',
+    'CJ_LIO_HARNESS_EFFORT',
+    'CJ_LIO_HARNESS_F3_TOOLS',
+    'CJ_LIO_HARNESS_LOCAL_HELP_CARD',
+    'CJ_LIO_HARNESS_TRANSIT_STEPS',
+    'CJ_LIO_HARNESS_TRIP_EDIT',
+    'CJ_LIO_HARNESS_TRIP_READ',
+    'CJ_LIO_INTAKE_DEDUPE',
+    'CJ_LIO_INTAKE_TURNS',
+    'CJ_LIO_MEMORY_CHAT_ACTIONS',
+    'CJ_LIO_MEMORY_COMMANDS',
+    'CJ_LIO_MEMORY_PREFILTER',
+    'CJ_LIO_MEMORY_PROSE',
+    'CJ_LIO_MEMORY_USED',
+    'CJ_LIO_MUTED_REMINDERS',
+    'CJ_LIO_NO_TRAILING_QUESTION',
+    'CJ_LIO_OPENING_FILTER',
+    'CJ_LIO_PERF_STREAM',
+    'CJ_LIO_PLANNING_CONSULT_ANSWER',
+    'CJ_LIO_PLAN_DEGRADED_SAVE',
+    'CJ_LIO_PLAN_MEMORY',
+    'CJ_LIO_PRACTICAL_STANDALONE',
+    'CJ_LIO_PROMPT_V2',
+    'CJ_LIO_SAVE_WORDING',
+    'CJ_LIO_SKIP_INTAKE',
+    'CJ_LIO_SKIP_INTAKE_LATER',
+    'CJ_LIO_TARGETED_MAX',
+    'CJ_LIO_TASKS',
+    'CJ_LIO_TIMELINE_STATUS',
+    'CJ_LIO_TRIP_LAST_SERVICE',
+    'CJ_LIO_TRIP_REMINDERS',
+    'CJ_LIO_TRIP_REMINDER_MODEL',
+    'CJ_LIO_TRIP_REMINDER_TEXT',
+    'CJ_LIO_TRIP_WEATHER_ALERTS',
+    'CJ_ME_AVATAR',
+    'CJ_ME_PROFILE',
+})
+
+if DEFAULT_KILLABLE_SWITCHES & SAFETY_PROTECTED_SWITCHES:
+    raise RuntimeError('killable switches must not overlap SAFETY_PROTECTED_SWITCHES')
+if DEFAULT_KILLABLE_SWITCHES & hot_switches.STRUCTURAL:
+    raise RuntimeError('killable switches must not overlap STRUCTURAL')
+if not (DEFAULT_KILLABLE_SWITCHES <= hot_switches.KNOWN):
+    raise RuntimeError('killable switches must be registered in hot_switches.KNOWN')
+assert not (DEFAULT_KILLABLE_SWITCHES & SAFETY_PROTECTED_SWITCHES)
 
 OPS = {
     'read_live': {'version', 'op', 'staff'},
@@ -90,8 +157,11 @@ OPS = {
 
 
 def safe_kill_value(key: str) -> str | None:
-    """Return 'off' or '0' for a registered killable switch, else None."""
-    if key not in hot_switches.KNOWN or key in hot_switches.STRUCTURAL or key in SAFETY_PROTECTED_SWITCHES:
+    """Return 'off' or '0' for an explicitly killable non-safety switch, else None."""
+    if (key not in DEFAULT_KILLABLE_SWITCHES
+            or key not in hot_switches.KNOWN
+            or key in hot_switches.STRUCTURAL
+            or key in SAFETY_PROTECTED_SWITCHES):
         return None
     if hot_switches.valid_value(key, 'off'):
         return 'off'
@@ -100,15 +170,21 @@ def safe_kill_value(key: str) -> str | None:
     return None
 
 
-DEFAULT_KILLABLE_SWITCHES = frozenset(
-    key for key in hot_switches.KNOWN if safe_kill_value(key) is not None
-)
+def _reload_failed(reload_res: object, roles: tuple[str, ...]) -> bool:
+    if not isinstance(reload_res, dict):
+        return True
+    for role in roles:
+        entry = reload_res.get(role)
+        if not isinstance(entry, dict) or entry.get('ok') is not True:
+            return True
+    return False
 
 
 class AgentError(Exception):
-    def __init__(self, outcome: str, detail: str = '') -> None:
+    def __init__(self, outcome: str, detail: str = '', *, payload: dict | None = None) -> None:
         super().__init__(detail or outcome)
         self.outcome = outcome
+        self.payload = payload
 
 
 def enabled(environ=os.environ) -> bool:
@@ -294,6 +370,8 @@ class HotSwitchAgent:
         self._path = Path(switches_path)
         self._audit_log = Path(audit_log) if audit_log is not None else None
         self._killable = DEFAULT_KILLABLE_SWITCHES if killable is None else killable
+        if self._killable & SAFETY_PROTECTED_SWITCHES:
+            raise ValueError('killable switches must not overlap SAFETY_PROTECTED_SWITCHES')
         self._reload_enabled = reload_enabled
         self._api_container = api_container
         self._worker_container = worker_container
@@ -372,9 +450,12 @@ class HotSwitchAgent:
         roles = tuple(role for role in ('api', 'worker') if key in hot_switches.HOT[role])
         if not send_sighup or self._reload_fn is None or not roles:
             return {role: {'signaled': False, 'ok': True, 'detail': 'skipped'} for role in roles}
-        result = self._reload_fn(roles)
+        try:
+            result = self._reload_fn(roles)
+        except Exception:
+            return {role: {'signaled': True, 'ok': False, 'detail': 'signal_error'} for role in roles}
         for role in roles:
-            if isinstance(result, dict) and result.get(role, {}).get('ok'):
+            if isinstance(result, dict) and isinstance(result.get(role), dict) and result[role].get('ok') is True:
                 self._loaded_at[role] = now_iso
         return result
 
@@ -427,8 +508,14 @@ class HotSwitchAgent:
             after_sha = hashlib.sha256(after_raw).hexdigest()
             readback = _validated_values(self._path)
             verified = readback.get(key) == value
+            roles = tuple(role for role in ('api', 'worker') if key in hot_switches.HOT[role])
+            reload_active = self._reload_enabled or (self._reload_fn is not None)
             reload_res = self._maybe_reload(key, send_sighup, now_iso) if verified else {}
-            outcome = 'ok' if verified else 'verify_failed'
+            reload_bad = (
+                verified and send_sighup and reload_active and bool(roles)
+                and _reload_failed(reload_res, roles)
+            )
+            outcome = 'verify_failed' if not verified else ('reload_failed' if reload_bad else 'ok')
             self._append_audit({
                 'ts': now_iso, 'op': 'apply_approved', 'outcome': outcome,
                 'request_id': request_id, 'author': author, 'reviewer': reviewer, 'staff': staff,
@@ -438,8 +525,11 @@ class HotSwitchAgent:
                 'verified': verified, 'reload': reload_res, 'reason': clean_reason,
             })
             if not verified:
-                raise AgentError('verify_failed', 'readback_mismatch')
-            return {
+                raise AgentError(
+                    'verify_failed', 'readback_mismatch',
+                    payload={'verified': False, 'reload': reload_res},
+                )
+            applied_payload = {
                 'key': key,
                 'value': value,
                 'before_value': before_values.get(key),
@@ -449,6 +539,12 @@ class HotSwitchAgent:
                 'reload': reload_res,
                 'applied_at': now_iso,
             }
+            if reload_bad:
+                raise AgentError(
+                    'reload_failed', 'sighup_reload_failed',
+                    payload={'verified': True, 'reload': reload_res, 'applied': applied_payload},
+                )
+            return applied_payload
 
     def kill_switch(self, *, staff: str, key: str, reason: str, send_sighup: bool) -> dict:
         if (type(staff) is not str or not STAFF_RE.fullmatch(staff)
@@ -475,18 +571,28 @@ class HotSwitchAgent:
             after_sha = hashlib.sha256(after_raw).hexdigest()
             readback = _validated_values(self._path)
             verified = readback.get(key) == target
+            roles = tuple(role for role in ('api', 'worker') if key in hot_switches.HOT[role])
+            reload_active = self._reload_enabled or (self._reload_fn is not None)
             reload_res = self._maybe_reload(key, send_sighup, now_iso) if verified else {}
-            outcome = 'ok' if verified else 'verify_failed'
+            reload_bad = (
+                verified and send_sighup and reload_active and bool(roles)
+                and _reload_failed(reload_res, roles)
+            )
+            outcome = 'verify_failed' if not verified else ('reload_failed' if reload_bad else 'ok')
             self._append_audit({
                 'ts': now_iso, 'op': 'kill_switch', 'outcome': outcome,
                 'staff': staff, 'key': key,
-                'before_value': before_values.get(key), 'after_value': target,
+                'before_value': hot_switches.summary({key: before_values[key]}) if key in before_values else '-',
+                'after_value': target,
                 'before_sha256': before_sha, 'after_sha256': after_sha,
                 'verified': verified, 'reload': reload_res, 'reason': clean_reason,
             })
             if not verified:
-                raise AgentError('verify_failed', 'readback_mismatch')
-            return {
+                raise AgentError(
+                    'verify_failed', 'readback_mismatch',
+                    payload={'verified': False, 'reload': reload_res},
+                )
+            killed_payload = {
                 'key': key,
                 'value': target,
                 'before_value': before_values.get(key),
@@ -496,6 +602,12 @@ class HotSwitchAgent:
                 'reload': reload_res,
                 'applied_at': now_iso,
             }
+            if reload_bad:
+                raise AgentError(
+                    'reload_failed', 'sighup_reload_failed',
+                    payload={'verified': True, 'reload': reload_res, 'killed': killed_payload},
+                )
+            return killed_payload
 
 
 def load_agent(environ=os.environ, **kwargs) -> HotSwitchAgent | None:
@@ -559,7 +671,10 @@ def answer(agent: HotSwitchAgent, raw: bytes) -> dict:
         )
         return {'outcome': 'ok', 'killed': killed}
     except AgentError as exc:
-        return {'outcome': exc.outcome}
+        reply = {'outcome': exc.outcome}
+        if isinstance(exc.payload, dict):
+            reply.update(exc.payload)
+        return reply
     except (ValueError, UnicodeError):
         return {'outcome': 'invalid'}
     except Exception:

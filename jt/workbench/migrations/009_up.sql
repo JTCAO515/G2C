@@ -127,7 +127,7 @@ CREATE TABLE IF NOT EXISTS jt_workbench.switch_audit (
     before_sha256 text CHECK (before_sha256 IS NULL OR before_sha256 ~ '^[0-9a-f]{64}$'),
     after_sha256 text CHECK (after_sha256 IS NULL OR after_sha256 ~ '^[0-9a-f]{64}$'),
     readback_verified boolean NOT NULL DEFAULT false,
-    outcome text NOT NULL CHECK (outcome IN ('success', 'denied', 'conflict', 'verify_failed', 'unavailable')),
+    outcome text NOT NULL CHECK (outcome IN ('success', 'denied', 'conflict', 'verify_failed', 'reload_failed', 'unavailable')),
     reason text NOT NULL CHECK (char_length(reason) BETWEEN 1 AND 280)
 );
 CREATE INDEX IF NOT EXISTS switch_audit_key_idx ON jt_workbench.switch_audit (switch_key, id DESC);

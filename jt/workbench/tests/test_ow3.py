@@ -191,9 +191,11 @@ def _feedback_dataset():
     return rows, consent_state, trace_rows
 
 
-def _make_feedback_handler(rows, consent_state, trace_rows, *, consent_table_exists=True):
+def _make_feedback_handler(rows, consent_state, trace_rows, *, consent_table_exists=True, sql_log=None):
     def handle(sql, params=None):
         low = " ".join(sql.lower().split())
+        if sql_log is not None:
+            sql_log.append(low)
         if "set transaction" in low or "set local" in low:
             return []
         if "to_regclass" in low:
@@ -208,7 +210,32 @@ def _make_feedback_handler(rows, consent_state, trace_rows, *, consent_table_exi
                     return [r]
             return []
         if "from public.cj_feedback_action" in low:
-            return list(rows)
+            assert "case when" in low and "then f.original_input end" in low
+            if "left join lateral" in low:
+                assert consent_table_exists
+                out = []
+                for scope, action_id, original_input, source_ref, submitted_at in rows:
+                    entry = consent_state.get(scope)
+                    granted = bool(entry and entry[0] == "granted")
+                    if "and c.state = 'granted'" in low and not granted:
+                        continue
+                    if "coalesce(c.state = 'granted', false) = false" in low and granted:
+                        continue
+                    out.append((
+                        scope,
+                        action_id,
+                        original_input if granted else None,
+                        source_ref,
+                        submitted_at,
+                        granted,
+                        entry[1] if granted else None,
+                    ))
+                return out
+            # Missing 0070 consent table path: CASE WHEN false THEN f.original_input END.
+            return [
+                (scope, action_id, None, source_ref, submitted_at, False, None)
+                for scope, action_id, _orig, source_ref, submitted_at in rows
+            ]
         if "from public.cj_lio_chat_review_consent" in low:
             entry = consent_state.get(params[0])
             return [entry] if entry else []
@@ -240,8 +267,9 @@ def test_ops_feedback_socket_0070_consent_redaction_and_protocol(tmp_path):
     fid_wd = ops_feedback_socket.feedback_id_for(rows[1][0], rows[1][1])
     fid_no = ops_feedback_socket.feedback_id_for(rows[2][0], rows[2][1])
 
+    sql_log = []
     live_reader = ops_feedback_socket.OpsFeedbackReader(
-        lambda: _FakeConn(_make_feedback_handler(rows, consent_state, trace_rows)),
+        lambda: _FakeConn(_make_feedback_handler(rows, consent_state, trace_rows, sql_log=sql_log)),
         clock=lambda: NOW,
     )
     # Rejects malformed/duplicate-key requests.
@@ -256,6 +284,7 @@ def test_ops_feedback_socket_0070_consent_redaction_and_protocol(tmp_path):
         client = FeedbackClient(sock)
         listed = client.list_items("u-admin")
         assert len(listed.items) == 3
+        assert any("case when c.state = 'granted' then f.original_input end" in q for q in sql_log)
         by_id = {it.feedback_id: it for it in listed.items}
 
         # Consented item redacted cleanly: zero raw emails, secrets, phones, or allergy clauses.
@@ -442,14 +471,20 @@ def test_hot_switch_agent_atomic_write_readback_sighup_and_kill_switch(tmp_path)
     with pytest.raises(ValueError):
         hot_switch_agent.load_agent({"CJ_HOT_SWITCH_AGENT_ENABLED": "yes"})
 
-    # Safety/privacy guards are NEVER killable.
+    # Safety/privacy guards are NEVER killable (including newly added 3 guards & unreviewed keys).
+    assert not (hot_switch_agent.DEFAULT_KILLABLE_SWITCHES & hot_switch_agent.SAFETY_PROTECTED_SWITCHES)
     for guarded in (
         "CJ_LIO_SAFETY_FIRST", "CJ_LIO_ALLERGY_NO_GUARANTEE", "CJ_LIO_MEMORY_CONSENT_REQUIRED",
         "CJ_LIO_SAFETY_LINES", "CJ_EXTERNAL_GUARD", "CJ_LIO_HARNESS_PII_MASK",
         "CJ_LIO_MEMORY_GUARD", "CJ_LIO_MEMORY_MASK",
+        "CJ_I18N_PIVOT_SAFETY", "CJ_LIO_HARNESS_SAFETY_PROFILE", "CJ_LIO_MEMORY_FENCE_ONLY",
+        "CJ_LIO_HARNESS_DECLINE", "CJ_LIO_MEMORY_SAVE_PROOF", "CJ_API_ADMIT_WAIT_MS",
+        "CJ_WORKER_ISOLATE_SCOPE_FAILURES", "CJ_FUTURE_UNREVIEWED_SWITCH",
     ):
         assert hot_switch_agent.safe_kill_value(guarded) is None
         assert guarded not in hot_switch_agent.DEFAULT_KILLABLE_SWITCHES
+        with pytest.raises(ValueError, match="non-killable"):
+            hot_switch_agent._parse_killable(guarded)
 
     # Structural switches never hot/killable.
     for structural in hot_switches.STRUCTURAL:
@@ -509,9 +544,15 @@ def test_hot_switch_agent_atomic_write_readback_sighup_and_kill_switch(tmp_path)
         assert "# comment" in sw_file.read_text() and "CJ_LIO_CARDS=on" in sw_file.read_text()
         assert reloaded == [("api", "worker")]
 
-        # Kill switch refuses safety guard!
-        with pytest.raises(hot_switch_client.HotSwitchRejected):
-            client.kill_switch(staff="u-ops", key="CJ_LIO_SAFETY_FIRST", reason="attempt")
+        # Kill switch refuses safety guards (including newly added 3 protected switches)!
+        for protected_key in (
+            "CJ_LIO_SAFETY_FIRST",
+            "CJ_I18N_PIVOT_SAFETY",
+            "CJ_LIO_HARNESS_SAFETY_PROFILE",
+            "CJ_LIO_MEMORY_FENCE_ONLY",
+        ):
+            with pytest.raises(hot_switch_client.HotSwitchRejected):
+                client.kill_switch(staff="u-ops", key=protected_key, reason="attempt")
 
         # Kill switch forces safe 'off' on killable switch, sends SIGHUP, verifies readback, writes bilateral audit.
         killed = client.kill_switch(staff="u-ops", key="CJ_LIO_CARDS", reason="incident halt")
@@ -520,7 +561,15 @@ def test_hot_switch_agent_atomic_write_readback_sighup_and_kill_switch(tmp_path)
 
         audit_lines = [json.loads(line) for line in audit_log.read_text().splitlines()]
         assert any(a["op"] == "apply_approved" and a["outcome"] == "ok" and a["verified"] is True for a in audit_lines)
-        assert any(a["op"] == "kill_switch" and a["outcome"] == "ok" and a["after_value"] == "off" for a in audit_lines)
+        assert any(
+            a["op"] == "kill_switch" and a["outcome"] == "ok"
+            and a["before_value"] == "CJ_LIO_CARDS=on" and a["after_value"] == "off"
+            for a in audit_lines
+        )
+
+    # Instantiating HotSwitchAgent with a safety switch in killable is rejected.
+    with pytest.raises(ValueError, match="SAFETY_PROTECTED_SWITCHES"):
+        hot_switch_agent.HotSwitchAgent(sw_file, killable=frozenset({"CJ_I18N_PIVOT_SAFETY"}))
 
 
 def test_server_switches_live_workflow_kill_switch_and_offline_degradation(tmp_path):
@@ -603,8 +652,273 @@ def test_server_switches_live_workflow_kill_switch_and_offline_degradation(tmp_p
             assert ops_c.post(server_switches.LIVE_KILL, data={"key": "CJ_LIO_CARDS", "reason": "alert spike", "confirm": "1", "csrf": ops_csrf}).status_code == 303
             assert "CJ_LIO_CARDS=off" in sw_file.read_text()
             assert any(e.action is AuditAction.SWITCH_KILL and e.result is AuditResult.SUCCESS and e.actor == "u-ops" for e in store.audit_events())
+
+            # Role-denial audit on LIVE_REVIEWS records the actual requested action.
+            for action_name, expected_audit in (
+                ("approve", AuditAction.SWITCH_REQUEST_APPROVE),
+                ("reject", AuditAction.SWITCH_REQUEST_REJECT),
+                ("cancel", AuditAction.SWITCH_REQUEST_CANCEL),
+            ):
+                assert ops_c.post(
+                    server_switches.LIVE_REVIEWS,
+                    data={"request_id": req.request_id, "action": action_name, "note": "nope", "csrf": ops_csrf},
+                ).status_code == 403
+                assert any(
+                    e.action is expected_audit and e.result is AuditResult.DENIED
+                    and e.actor == "u-ops" and e.switch_reason == "role_not_allowed"
+                    for e in store.audit_events()
+                )
         finally:
             ca.close()
             cb.close()
+            for c, _ in clients.values():
+                c.close()
+
+
+def test_sighup_reload_failure_never_reports_success(tmp_path):
+    sw_file = tmp_path / "switches.env"
+    sw_file.write_text("CJ_LIO_CARDS=off\n")
+    sw_file.chmod(0o644)
+    audit_log = tmp_path / "reload-fail-audit.jsonl"
+
+    def failing_reload(roles):
+        return {
+            r: {"signaled": True, "ok": r == "api", "detail": "ok" if r == "api" else "signal_failed"}
+            for r in roles
+        }
+
+    agent = hot_switch_agent.HotSwitchAgent(
+        sw_file,
+        audit_log=audit_log,
+        reload_enabled=True,
+        reload_fn=failing_reload,
+        clock=lambda: NOW,
+    )
+    live0 = agent.read_live("admin-a")
+
+    # Direct agent protocol check for apply_approved.
+    raw_apply = json.dumps({
+        "version": hot_switch_agent.VERSION,
+        "op": "apply_approved",
+        "staff": "admin-b",
+        "request_id": "1" * 32,
+        "author": "admin-a",
+        "reviewer": "admin-b",
+        "key": "CJ_LIO_CARDS",
+        "value": "on",
+        "expected_sha256": live0["sha256"],
+        "reason": "test sighup fail",
+        "send_sighup": True,
+    }).encode("ascii") + b"\n"
+    reply_apply = hot_switch_agent.answer(agent, raw_apply)
+    assert reply_apply["outcome"] == "reload_failed"
+    assert reply_apply["verified"] is True
+    assert reply_apply["reload"]["worker"]["ok"] is False
+
+    # Direct agent protocol check for kill_switch.
+    raw_kill = json.dumps({
+        "version": hot_switch_agent.VERSION,
+        "op": "kill_switch",
+        "staff": "u-ops",
+        "key": "CJ_LIO_CARDS",
+        "reason": "incident halt",
+        "send_sighup": True,
+    }).encode("ascii") + b"\n"
+    reply_kill = hot_switch_agent.answer(agent, raw_kill)
+    assert reply_kill["outcome"] == "reload_failed"
+    assert reply_kill["verified"] is True
+    assert reply_kill["reload"]["worker"]["ok"] is False
+
+    audit_lines = [json.loads(line) for line in audit_log.read_text().splitlines()]
+    assert [a["outcome"] for a in audit_lines] == ["reload_failed", "reload_failed"]
+    assert audit_lines[1]["before_value"] == "CJ_LIO_CARDS=on"
+
+    # End-to-end workbench UI & state transition checks.
+    with _serving_socket("agent.sock", lambda raw: hot_switch_agent.answer(agent, raw)) as sock:
+        store = MemoryStore()
+        auth = Auth(store, clock=lambda: NOW.timestamp(), monotonic=lambda: NOW.timestamp())
+        store.save_account(Account("admin-a", Role.ADMIN))
+        store.save_account(Account("admin-b", Role.ADMIN))
+        tok_a, csrf_a = new_token(), new_token()
+        tok_b, csrf_b = new_token(), new_token()
+        store.save_session(token_digest(tok_a), Session("admin-a", Role.ADMIN, csrf_a, NOW.timestamp() + 7200, NOW.timestamp() + 900))
+        store.save_session(token_digest(tok_b), Session("admin-b", Role.ADMIN, csrf_b, NOW.timestamp() + 7200, NOW.timestamp() + 900))
+
+        sw_store = HotSwitchStore()
+        app = create_app(auth, hot_switch_client=HotSwitchClient(sock), hot_switch_store=sw_store, demo_routes=False)
+        clients = _make_clients(app, store)
+        ca = TestClient(app, base_url=ORIGIN, headers={"Origin": ORIGIN}, follow_redirects=False)
+        ca.cookies.set(SESSION_COOKIE, tok_a)
+        cb = TestClient(app, base_url=ORIGIN, headers={"Origin": ORIGIN}, follow_redirects=False)
+        cb.cookies.set(SESSION_COOKIE, tok_b)
+        try:
+            assert ca.post(
+                server_switches.LIVE_REQUESTS,
+                data={"key": "CJ_LIO_CARDS", "value": "on", "reason": "reload fail check", "csrf": csrf_a},
+            ).status_code == 303
+            req = sw_store.list_requests()[0]
+            assert cb.post(
+                server_switches.LIVE_REVIEWS,
+                data={"request_id": req.request_id, "action": "approve", "note": "ok", "csrf": csrf_b},
+            ).status_code == 303
+
+            apply_resp = cb.post(
+                server_switches.LIVE_APPLY,
+                data={"request_id": req.request_id, "send_sighup": "1", "csrf": csrf_b},
+            )
+            assert apply_resp.status_code == 502
+            assert 'class="error" role="alert"' in apply_resp.text
+            assert "SIGHUP 热重载失败" in apply_resp.text
+            assert "apply_failed" in apply_resp.text
+            updated = sw_store.list_requests()[0]
+            assert updated.state == "apply_failed"
+            assert any(
+                a.action == "apply" and a.outcome == "reload_failed" and a.reason == "sighup_reload_failed"
+                for a in sw_store.recent_audit()
+            )
+            assert any(
+                e.action is AuditAction.SWITCH_APPLY and e.result is AuditResult.DENIED
+                and e.switch_reason == "sighup_reload_failed"
+                for e in store.audit_events()
+            )
+
+            ops_c, ops_csrf = clients[Role.OPS]
+            kill_resp = ops_c.post(
+                server_switches.LIVE_KILL,
+                data={"key": "CJ_LIO_CARDS", "reason": "incident halt", "confirm": "1", "csrf": ops_csrf},
+            )
+            assert kill_resp.status_code == 502
+            assert 'class="error" role="alert"' in kill_resp.text
+            assert "SIGHUP 热重载失败" in kill_resp.text
+            assert any(
+                a.action == "kill_switch" and a.outcome == "reload_failed" and a.reason == "sighup_reload_failed"
+                for a in sw_store.recent_audit()
+            )
+            assert any(
+                e.action is AuditAction.SWITCH_KILL and e.result is AuditResult.DENIED
+                and e.switch_reason == "sighup_reload_failed"
+                for e in store.audit_events()
+            )
+        finally:
+            ca.close()
+            cb.close()
+            for c, _ in clients.values():
+                c.close()
+
+    # apply_request on verify_failed also transitions to apply_failed instead of staying approved.
+    def verify_fail_socket(_raw):
+        return {"outcome": "verify_failed", "verified": False, "reload": {}}
+
+    with _serving_socket("agent.sock", verify_fail_socket) as sock:
+        store = MemoryStore()
+        auth = Auth(store, clock=lambda: NOW.timestamp(), monotonic=lambda: NOW.timestamp())
+        store.save_account(Account("admin-a", Role.ADMIN))
+        store.save_account(Account("admin-b", Role.ADMIN))
+        tok_b, csrf_b = new_token(), new_token()
+        store.save_session(token_digest(tok_b), Session("admin-b", Role.ADMIN, csrf_b, NOW.timestamp() + 7200, NOW.timestamp() + 900))
+        sw_store = HotSwitchStore()
+        req_id = "2" * 32
+        sw_store._requests[req_id] = hot_switch_client.SwitchChangeRequest(
+            request_id=req_id, switch_key="CJ_LIO_CARDS", before_value="off", target_value="on",
+            baseline_sha256="0" * 64, reason="verify fail test", author="admin-a", created_at=int(NOW.timestamp()),
+            state="approved", reviewer="admin-b", reviewed_at=int(NOW.timestamp()), review_note="ok",
+        )
+        app = create_app(auth, hot_switch_client=HotSwitchClient(sock), hot_switch_store=sw_store, demo_routes=False)
+        cb = TestClient(app, base_url=ORIGIN, headers={"Origin": ORIGIN}, follow_redirects=False)
+        cb.cookies.set(SESSION_COOKIE, tok_b)
+        try:
+            resp = cb.post(
+                server_switches.LIVE_APPLY,
+                data={"request_id": req_id, "send_sighup": "1", "csrf": csrf_b},
+            )
+            assert resp.status_code == 502
+            assert 'class="error" role="alert"' in resp.text
+            assert sw_store.list_requests()[0].state == "apply_failed"
+            assert any(a.action == "apply" and a.outcome == "verify_failed" for a in sw_store.recent_audit())
+        finally:
+            cb.close()
+
+
+def test_missing_cj_trace_redact_fails_closed(monkeypatch, tmp_path):
+    rows, consent_state, trace_rows = _feedback_dataset()
+    fid_ok = ops_feedback_socket.feedback_id_for(rows[0][0], rows[0][1])
+
+    # 1. Host socket module refuses startup, sanitization, and every RPC when _REDACT_FN is None.
+    monkeypatch.setattr(ops_feedback_socket, "_REDACT_FN", None)
+    reader = ops_feedback_socket.OpsFeedbackReader(
+        lambda: _FakeConn(_make_feedback_handler(rows, consent_state, trace_rows)),
+        clock=lambda: NOW,
+    )
+    with pytest.raises(RuntimeError, match="cj_trace.redact unavailable"):
+        ops_feedback_socket.load_reader(
+            {"CJ_OPS_FEEDBACK_ENABLED": "1", "CJ_OPS_FEEDBACK_URI": "postgresql://unused"},
+            connect=lambda: None,
+        )
+    good_dir = tmp_path / "fb_sock"
+    good_dir.mkdir()
+    good_dir.chmod(0o750)
+    with pytest.raises(RuntimeError, match="cj_trace.redact unavailable"):
+        with ops_feedback_socket.feedback_socket(path=good_dir / "feedback.sock", reader=reader):
+            pass
+    with pytest.raises(ops_feedback_socket.Unavailable, match="redactor_unavailable"):
+        ops_feedback_socket.sanitize_text("alice@example.com")
+    assert ops_feedback_socket.answer(
+        reader,
+        json.dumps({"version": ops_feedback_socket.VERSION, "op": "list", "staff": "u-admin", "consent": "all", "category": "all", "limit": 10}).encode("ascii") + b"\n",
+    ) == {"outcome": "unavailable"}
+    assert ops_feedback_socket.answer(
+        reader,
+        json.dumps({"version": ops_feedback_socket.VERSION, "op": "detail", "staff": "u-admin", "feedback_id": fid_ok}).encode("ascii") + b"\n",
+    ) == {"outcome": "unavailable"}
+    assert ops_feedback_socket.answer(
+        reader,
+        json.dumps({"version": ops_feedback_socket.VERSION, "op": "export_case", "staff": "u-admin", "feedback_id": fid_ok, "failure_tag": "other"}).encode("ascii") + b"\n",
+    ) == {"outcome": "unavailable"}
+
+    # 2. Workbench client refuses sanitization, export validation, and console calls with denial audits.
+    monkeypatch.setattr(feedback_client, "_REDACT_FN", None)
+    with pytest.raises(FeedbackUnavailable, match="redactor_unavailable"):
+        feedback_client.sanitize_text("alice@example.com")
+    with pytest.raises(FeedbackUnavailable, match="redactor_unavailable"):
+        feedback_client.validate_badcase_payload({"source_consent_verified": True}, expected_feedback_id=fid_ok, expected_tag="other")
+    assert feedback_client.scrub_audit_note("alice@example.com secret text") == "redactor_unavailable"
+
+    with _serving_socket("feedback.sock", lambda _raw: {"outcome": "ok"}) as sock:
+        wb_client = FeedbackClient(sock)
+        with pytest.raises(FeedbackUnavailable, match="redactor_unavailable"):
+            wb_client.list_items("u-admin")
+        with pytest.raises(FeedbackUnavailable, match="redactor_unavailable"):
+            wb_client.detail("u-admin", fid_ok)
+        with pytest.raises(FeedbackUnavailable, match="redactor_unavailable"):
+            wb_client.export_badcase("u-admin", fid_ok, "other")
+
+        store = MemoryStore()
+        auth = Auth(store, clock=lambda: NOW.timestamp(), monotonic=lambda: NOW.timestamp())
+        fb_audit = FeedbackAuditStore()
+        app = create_app(auth, feedback_client=wb_client, feedback_audit_store=fb_audit, demo_routes=False)
+        clients = _make_clients(app, store)
+        try:
+            listing = clients[Role.ADMIN][0].get(feedback_console.PATH)
+            assert listing.status_code == 200 and "香港反馈只读通道暂不可用" in listing.text
+
+            detail = clients[Role.ADMIN][0].get(f"{feedback_console.PATH}/{fid_ok}")
+            assert detail.status_code == 503
+
+            exp = clients[Role.OPS][0].post(
+                f"{feedback_console.PATH}/{fid_ok}/export",
+                data={"failure_tag": "other", "note": "raw@example.com", "confirm": "1", "csrf": clients[Role.OPS][1]},
+            )
+            assert exp.status_code == 503
+            assert any(
+                e.action is AuditAction.FEEDBACK_EXPORT and e.result is AuditResult.DENIED
+                and e.feedback_reason == "redactor_unavailable"
+                for e in store.audit_events()
+            )
+            assert any(
+                a.action == "export_badcase" and a.outcome == "unavailable" and a.note == "redactor_unavailable"
+                for a in fb_audit.recent()
+            )
+            assert all("raw@example.com" not in (a.note or "") for a in fb_audit.recent())
+        finally:
             for c, _ in clients.values():
                 c.close()

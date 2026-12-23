@@ -73,25 +73,37 @@ _CN_ID_RE = re.compile(r"(?<!\d)\d{17}[\dXx](?!\d)")
 def _load_cj_redact():
     try:
         from cj_trace import redact
-        return redact.redact_text, str(redact.VERSION)
-    except Exception:
+        if callable(getattr(redact, "redact_text", None)):
+            return redact.redact_text, str(redact.VERSION)
+    except (ImportError, OSError):
         pass
     candidate = Path(__file__).resolve().parents[2] / "backend" / "trace" / "cj_trace" / "redact.py"
     if candidate.is_file():
         spec = importlib.util.spec_from_file_location("_g2c_wb_cj_trace_redact", candidate)
         if spec is not None and spec.loader is not None:
-            module = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(module)
-            return module.redact_text, str(module.VERSION)
-    return None, "fallback"
+            try:
+                module = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(module)
+                if callable(getattr(module, "redact_text", None)):
+                    return module.redact_text, str(module.VERSION)
+            except (ImportError, OSError):
+                pass
+    return None, "unavailable"
 
 
 _REDACT_FN, _CJ_REDACT_VERSION = _load_cj_redact()
-REDACTION_VERSION = f"{_CJ_REDACT_VERSION}+wb-mask.1"
+REDACTION_VERSION = f"{_CJ_REDACT_VERSION}+wb-mask.1" if _REDACT_FN is not None else "unavailable"
+_SAFE_AUDIT_CODE_RE = re.compile(r"[a-z0-9_:,.-]{1,64}")
 
 
 class FeedbackUnavailable(Exception):
     """Socket missing, timed out, malformed, or refused: never fabricate rows."""
+
+
+def _require_redactor():
+    if not callable(_REDACT_FN):
+        raise FeedbackUnavailable("redactor_unavailable")
+    return _REDACT_FN
 
 
 class FeedbackConsentRequired(Exception):
@@ -156,13 +168,13 @@ def socket_path(value: str) -> Path:
 
 
 def sanitize_text(value: object, *, max_chars: int = 1200) -> str:
+    redactor = _require_redactor()
     if not isinstance(value, str):
         return ""
     text = value.replace("\x00", "").strip()
     if not text:
         return ""
-    if _REDACT_FN is not None:
-        text = _REDACT_FN(text)
+    text = redactor(text)
     text = _SECRET_RE.sub("[secret]", text)
     text = _EMAIL_RE.sub("[email]", text)
     text = _CN_ID_RE.sub("[id]", text)
@@ -176,6 +188,11 @@ def sanitize_text(value: object, *, max_chars: int = 1200) -> str:
 def scrub_audit_note(value: object) -> str | None:
     if not isinstance(value, str):
         return None
+    if not callable(_REDACT_FN):
+        raw = value.replace("\x00", "").strip()
+        if not raw:
+            return None
+        return raw if _SAFE_AUDIT_CODE_RE.fullmatch(raw) else "redactor_unavailable"
     cleaned = " ".join(sanitize_text(value, max_chars=280).split())
     return cleaned or None
 
@@ -291,6 +308,7 @@ def _parse_item(doc: object) -> FeedbackItem:
 
 def validate_badcase_payload(doc: object, *, expected_feedback_id: str, expected_tag: str) -> dict:
     """Strictly verify Lio Lab 2.0 bad-case export contract (`g2c-liolab-badcase.1`)."""
+    _require_redactor()
     if type(doc) is not dict:
         raise FeedbackUnavailable("bad export object")
     if doc.get("source_consent_verified") is not True:
@@ -391,6 +409,7 @@ class FeedbackClient:
     ) -> FeedbackListResult:
         if consent not in CONSENT_FILTERS or category not in CATEGORIES:
             raise ValueError("invalid feedback filter")
+        _require_redactor()
         answer = self._call({
             "op": "list",
             "staff": staff,
@@ -411,6 +430,7 @@ class FeedbackClient:
     def detail(self, staff: str, feedback_id: str) -> FeedbackItem | None:
         if not FEEDBACK_ID_RE.fullmatch(feedback_id):
             raise ValueError("invalid feedback id")
+        _require_redactor()
         answer = self._call({"op": "detail", "staff": staff, "feedback_id": feedback_id})
         if set(answer) != {"outcome", "item"}:
             raise FeedbackUnavailable("answer")
@@ -419,6 +439,7 @@ class FeedbackClient:
     def export_badcase(self, staff: str, feedback_id: str, failure_tag: str) -> dict:
         if not FEEDBACK_ID_RE.fullmatch(feedback_id) or failure_tag not in FAILURE_TAGS:
             raise ValueError("invalid export args")
+        _require_redactor()
         answer = self._call({
             "op": "export_case",
             "staff": staff,

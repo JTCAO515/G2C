@@ -17,6 +17,7 @@ from uuid import UUID
 import psycopg
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
+from starlette.datastructures import QueryParams
 
 from jt.common import CaseExecution, Severity
 from jt.playbook.workflow import StaffAction
@@ -32,6 +33,7 @@ from .hot_switch_client import (
     HotSwitchClient,
     HotSwitchConflict,
     HotSwitchRejected,
+    HotSwitchReloadFailed,
     HotSwitchStore,
     HotSwitchUnavailable,
     HotSwitchVerifyFailed,
@@ -447,6 +449,32 @@ def create_app(
         )
 
     if hot_switch_store is not None:
+        def _switch_error_page(session: Session, live_error: str, status_code: int) -> Response:
+            with auth.store.locked():
+                now = auth.clock()
+                is_admin = session.role is Role.ADMIN and active_admin(auth.store, session.username)
+                hk = Desk.read(auth.store, now, session.username) if (hk_release and is_admin) else None
+                member = (content_actors is not None and session.username in content_actors and is_admin)
+                live_reqs = hot_switch_store.list_requests()
+                live_auds = hot_switch_store.recent_audit()
+            live_snap = None
+            if hot_switch_client is not None:
+                try:
+                    live_snap = hot_switch_client.read_live(session.username)
+                except (HotSwitchUnavailable, HotSwitchConflict, HotSwitchRejected, HotSwitchVerifyFailed, HotSwitchReloadFailed):
+                    live_snap = None
+            return server_switches.catalogue_page(
+                session, QueryParams(), now,
+                switch_reviews if member else None, hk=hk,
+                applicant=content_actors is not None and session.username == content_actors[0] and is_admin,
+                live_configured=hot_switch_client is not None,
+                live=live_snap,
+                live_requests=live_reqs,
+                live_audits=live_auds,
+                live_error=live_error,
+                status_code=status_code,
+            )
+
         @app.post(server_switches.LIVE_REQUESTS)
         async def live_switch_request(request: Request) -> Response:
             fields = await read_form(request, origin, ("key", "value", "reason", "csrf"))
@@ -484,6 +512,11 @@ def create_app(
         async def live_switch_review(request: Request) -> Response:
             fields = await read_form(request, origin, ("request_id", "action", "note", "csrf"))
             token = session_token(request)
+            review_audit_actions = {
+                "approve": AuditAction.SWITCH_REQUEST_APPROVE,
+                "reject": AuditAction.SWITCH_REQUEST_REJECT,
+                "cancel": AuditAction.SWITCH_REQUEST_CANCEL,
+            }
 
             def execute() -> Response:
                 rejection: Exception | None = None
@@ -491,8 +524,11 @@ def create_app(
                     session = auth.require_session(token, csrf=fields["csrf"])
                     if session.role not in SWITCH_REQUEST_ROLES or not active_admin(auth.store, session.username):
                         now = int(auth.clock())
+                        denied_action = review_audit_actions.get(
+                            fields["action"].strip(), AuditAction.SWITCH_REQUEST_APPROVE,
+                        )
                         auth.store.append_audit(AuditEvent(
-                            now, AuditAction.SWITCH_REQUEST_APPROVE, session.username,
+                            now, denied_action, session.username,
                             result=AuditResult.DENIED, switch_key="DENIED_ROLE",
                             switch_reason="role_not_allowed",
                         ))
@@ -539,8 +575,18 @@ def create_app(
                     raise HTTPException(409, "基线 SHA-256 或审批状态不符，拒绝执行。") from None
                 except HotSwitchRejected:
                     raise HTTPException(400, "宿主机代理拒绝该变更参数。") from None
+                except HotSwitchReloadFailed:
+                    return _switch_error_page(
+                        session,
+                        "switches.env 已写入并读回校验通过，但 SIGHUP 热重载失败；申请单已标记为 apply_failed，请立即人工核查并手动重载目标容器。",
+                        502,
+                    )
                 except HotSwitchVerifyFailed:
-                    raise HTTPException(502, "写入后自动读回校验失败，请立即人工核查 switches.env。") from None
+                    return _switch_error_page(
+                        session,
+                        "写入后自动读回校验失败；申请单已标记为 apply_failed，请立即人工核查 switches.env。",
+                        502,
+                    )
                 except HotSwitchUnavailable:
                     raise HTTPException(503, "热开关代理通道未接入或暂不可用。") from None
                 return RedirectResponse(server_switches.PATH, status_code=303)
@@ -587,8 +633,18 @@ def create_app(
                     )
                 except HotSwitchRejected:
                     raise HTTPException(403, "该开关不支持紧急熔断（例如安全/同意护栏）。") from None
+                except HotSwitchReloadFailed:
+                    return _switch_error_page(
+                        session,
+                        "紧急熔断值已写入 switches.env 并读回校验通过，但 SIGHUP 热重载失败；已记录失败审计，请立即人工核查并手动重载目标容器。",
+                        502,
+                    )
                 except HotSwitchVerifyFailed:
-                    raise HTTPException(502, "熔断写入后读回校验失败，请立即人工核查。") from None
+                    return _switch_error_page(
+                        session,
+                        "熔断写入后自动读回校验失败；已记录失败审计，请立即人工核查 switches.env。",
+                        502,
+                    )
                 except HotSwitchUnavailable:
                     raise HTTPException(503, "热开关代理通道未接入或暂不可用。") from None
                 return RedirectResponse(server_switches.PATH, status_code=303)

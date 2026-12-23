@@ -1,6 +1,6 @@
 # 香港员工工作台上线（#1886 Part 2）
 
-上线源须为已审合并提交，同时记录 SHA、CI、同机 CJ 就绪证据与现场负责人。将该提交的 `git archive` 和 SHA-256 通过既有验签 SSH 送至只含本次资源的 0700 暂存目录。归档必须包含 `jt/`、本工作台部署目录、`deploy/hk/Caddyfile`、`backend/storage-registry.json`、`ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json`、`backend/fact/cj_fact/` 和 `knowledge/visitor/entries/`（`jt/workbench/Dockerfile` 构建期烟测也会校验门店目录与官方事实规则集齐备）。验证 SHA-256 后，在该私有目录中用 `tar --extract --gzip --file=source.tar.gz --same-permissions --no-same-owner` 解包，保留 Git 文件读取权限。这样构建时的容器 UID 10031 才能读取 `jt/`。先核对实际主机文件、现役镜像和维护状态，再在主机用 `bash <源码>/deploy/hk/jt-workbench/install.sh <源码> <提交 SHA>`。使用已有镜像和锁定依赖，在无构建网络的条件下构建独立工作台镜像。脚本持有 CJ 既有部署锁，若备份运行、资源不足或 Caddy 现役不是预期基线则停在公网站点切换之前。
+上线源须为已审合并提交，同时记录 SHA、CI、同机 CJ 就绪证据与现场负责人。将该提交的 `git archive` 和 SHA-256 通过既有验签 SSH 送至只含本次资源的 0700 暂存目录。归档必须包含 `jt/`、本工作台部署目录、`deploy/__init__.py`、`deploy/hk/__init__.py`、`deploy/hk/configuration.py`、`deploy/hk/hot_switches.py`、`deploy/hk/Caddyfile`、`backend/storage-registry.json`、`ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json`、`backend/fact/cj_fact/`、`backend/trace/cj_trace/` 和 `knowledge/visitor/entries/`（`jt/workbench/Dockerfile` 构建期烟测也会校验门店目录、官方事实规则集与 `deploy.hk.hot_switches` 齐备可导入）。验证 SHA-256 后，在该私有目录中用 `tar --extract --gzip --file=source.tar.gz --same-permissions --no-same-owner` 解包，保留 Git 文件读取权限。这样构建时的容器 UID 10031 才能读取 `jt/`。先核对实际主机文件、现役镜像和维护状态，再在主机用 `bash <源码>/deploy/hk/jt-workbench/install.sh <源码> <提交 SHA>`。使用已有镜像和锁定依赖，在无构建网络的条件下构建独立工作台镜像。脚本持有 CJ 既有部署锁，若备份运行、资源不足或 Caddy 现役不是预期基线则停在公网站点切换之前。
 
 PostgreSQL 沿用服务器上的现有实例。现有套接字权限、CJ 的 HBA 行及角色保持原样。systemd 的 Unix 代理只打开独立的组控套接字。工作台两个登录仅限专用数据库和 SCRAM，应用只能挂运行角色连接文件。迁移角色单独执行，连接文件为各目标容器 UID 600。工作台容器没有网络或公开端口。Caddy 沿用现有 `/config` 绑定，在专用子目录仅具组读与查找权限，只有工作台 UID 能更改目录。服务器原有配置原地追加新域名，Caddy 2.11 SIGUSR1 热重载保留旧监听。接下来从公网用有效证书访问 `/login`，检查 `/`、`/admin/picks`、`/admin/facts`、`/admin/early-access` 未登录重定向（同时确认旧合成演练入口 `/queue`、`/cases`、`/operations` 在生产模式返回 404），并复查既有 CJ `/health/ready`。
 
@@ -102,15 +102,15 @@ docker compose --env-file jt-workbench/images.env -f deploy/hk/jt-workbench/comp
   3. 新增 `jt_workbench.switch_change_requests`（数据库 `CHECK` 层强制 `reviewer <> author`、`applied_by <> author` 且 `applied` 必须满足 `readback_verified IS TRUE`；运行时仅授可变状态列级 `UPDATE`）与只追加 `jt_workbench.switch_audit`（仅 `SELECT, INSERT`）。
 - 回滚：存在 OW3 审计记录或变更单时 `down --steps 1` 拒绝回滚；空表回滚自动恢复到 schema 版本 8。
 - **真实用户反馈与排障台（`OPS-FEEDBACK.1`，默认关闭）**：
-  - 宿主机独立进程 `deploy/hk/ops_feedback_socket.py serve` 仅在 `CJ_OPS_FEEDBACK_ENABLED=1` 时启动，需显式配置只读数据库 URI `CJ_OPS_FEEDBACK_URI`；Socket 目录必须属当前服务用户、非软链、权限 `0750` 或 `2750`（属组 10031），单进程 `flock`，Socket 权限 `0660`。
+  - 宿主机独立进程 `PYTHONPATH=<源码>:<源码>/backend/trace:<源码>/backend/strict_json python -B -m deploy.hk.ops_feedback_socket serve` 仅在 `CJ_OPS_FEEDBACK_ENABLED=1` 时启动，需显式配置只读数据库 URI `CJ_OPS_FEEDBACK_URI`；Socket 目录必须属当前服务用户、非软链、权限 `0750` 或 `2750`（属组 10031），单进程 `flock`，Socket 权限 `0660`。
   - **0070 同意红线（P0）**：通道层与工作台层双重校验 `public.cj_lio_chat_review_consent`（迁移 `0070`），仅当最新行 `state = 'granted'` 时才读取脱敏反馈文本与未过期/未擦除 `0069` trace 摘要并允许导出 `g2c-liolab-badcase.1` JSON；缺失、撤回或未授权条目 fail-closed 严禁返回原文/trace/导出。
   - **RLS 前置条件**：`public.cj_feedback_action`（迁移 `0033`）、`public.cj_lio_turn_trace`（迁移 `0069`）与 `public.cj_lio_chat_review_consent`（迁移 `0070`）均开启了 `FORCE ROW LEVEL SECURITY`。接入 `CJ_OPS_FEEDBACK_URI` 前，须另立 CJ 数据库迁移创建专用只读角色（`NOINHERIT` / `NOBYPASSRLS`）、授予最小必要列级 `SELECT` 及对应 `FOR SELECT USING (true)` RLS 策略。
   - 工作台侧通过可选 overlay `deploy/hk/jt-workbench/compose.ops-feedback.yaml`（设置 `JT_WORKBENCH_FEEDBACK_SOCKET=/run/g2c-ops-feedback/feedback.sock`）接入；未配置时 `/admin/feedback` 诚实显示“香港反馈只读通道未接入”（零假数据）。
 - **热开关真实在线灰度与紧急熔断台（`HOT-SWITCH-AGENT.1`，默认关闭）**：
-  - 宿主机受控代理 `deploy/hk/hot_switch_agent.py serve` 仅在 `CJ_HOT_SWITCH_AGENT_ENABLED=1` 时启动，直接复用 `deploy/hk/hot_switches.py` 校验器（零平行校验逻辑）：
+  - 宿主机受控代理 `PYTHONPATH=<源码>:<源码>/backend/strict_json python -B -m deploy.hk.hot_switch_agent serve` 仅在 `CJ_HOT_SWITCH_AGENT_ENABLED=1` 时启动，直接复用 `deploy/hk/hot_switches.py` 校验器（零平行校验逻辑）：
     - `read_live`：返回线上 `switches.env` 真实生效值、SHA-256 与 API/Worker 容器加载时间；
     - `apply_approved`：复核 `author != reviewer`、`staff != author`、基线 SHA-256 一致，经 `hot_switches.read('api'/'worker')` 预校验后以临时文件 `fsync` + `os.replace` 原子写入，按需发送受控 `SIGHUP` 并执行自动读回验证；
-    - `kill_switch`：仅允许熔断非安全护栏的功能开关（`CJ_LIO_SAFETY_FIRST`、`CJ_LIO_ALLERGY_NO_GUARANTEE`、`CJ_LIO_MEMORY_CONSENT_REQUIRED`、`CJ_LIO_SAFETY_LINES`、`CJ_EXTERNAL_GUARD`、`CJ_LIO_HARNESS_PII_MASK`、`CJ_LIO_MEMORY_GUARD`、`CJ_LIO_MEMORY_MASK` 等安全/隐私开关禁止熔断），强制由代理写入安全关闭态 `off`/`0` 并自动读回验证；
+    - `kill_switch`：仅允许熔断显式白名单内的非安全护栏功能开关（`CJ_LIO_SAFETY_FIRST`、`CJ_LIO_ALLERGY_NO_GUARANTEE`、`CJ_LIO_MEMORY_CONSENT_REQUIRED`、`CJ_LIO_SAFETY_LINES`、`CJ_EXTERNAL_GUARD`、`CJ_I18N_PIVOT_SAFETY`、`CJ_LIO_HARNESS_PII_MASK`、`CJ_LIO_HARNESS_SAFETY_PROFILE`、`CJ_LIO_MEMORY_FENCE_ONLY`、`CJ_LIO_MEMORY_GUARD`、`CJ_LIO_MEMORY_MASK` 等安全/隐私开关禁止熔断），强制由代理写入安全关闭态 `off`/`0` 并自动读回验证；
     - 可选 `CJ_HOT_SWITCH_AGENT_AUDIT_LOG` 开启宿主机侧只追加 JSONL 审计（`O_APPEND|O_NOFOLLOW` + `fsync`），与工作台 PostgreSQL 审计构成双边不可篡改记录。
   - 工作台侧通过可选 overlay `deploy/hk/jt-workbench/compose.hot-switch-agent.yaml`（设置 `JT_WORKBENCH_HOT_SWITCH_SOCKET=/run/g2c-hot-switch-agent/agent.sock`）接入；未配置时 `/admin/server-switches` 诚实显示“在线读回通道未接入”并保留离线目录审阅。
 - Early Access 入队与批准投递通道（默认关闭）：
