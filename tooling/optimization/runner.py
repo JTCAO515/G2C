@@ -7,15 +7,24 @@ import platform
 import signal
 import subprocess
 
-import gepa
-from gepa.core.adapter import EvaluationBatch
-
 from .checkpoint import Journal, atomic_json, exclusive, verify_artifacts
 from .contracts import (FakeCalls, Halt, KnownFailure, Limits, SEED, SLOTS, TASKS, TARGETS,
                         VERSION, Reflector, RejectedResult, Scorer, TaskCaller, digest, fragments, observation,
                         read_json, score_result)
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def _load_gepa():
+    import gepa
+    from gepa.core.adapter import EvaluationBatch
+
+    return gepa, EvaluationBatch
+
+
+def _EvaluationBatch(*args, **kwargs):
+    _, evaluation_batch = _load_gepa()
+    return evaluation_batch(*args, **kwargs)
 
 
 def source_identity():
@@ -76,7 +85,7 @@ class Adapter:
                     lambda value, aid: score_result(value))
             outputs.append({"task": task, "assessment": result})
             scores.append(result["score"])
-        return EvaluationBatch(outputs=outputs, scores=scores, trajectories=outputs if capture_traces else None)
+        return _EvaluationBatch(outputs=outputs, scores=scores, trajectories=outputs if capture_traces else None)
 
     def make_reflective_dataset(self, candidate, eval_batch, components_to_update):
         return {key: [{"Inputs": row["task"], "Generated Outputs": row["assessment"],
@@ -127,6 +136,7 @@ def run(directory, limits=Limits(), *, resume=False, clear_stop=False):
             signal.setitimer(signal.ITIMER_REAL, journal.remaining())
             journal.note("RUNNING", "resume" if resume else "start")
             # Rebuild deterministic engine state from receipts; never load GEPA pickle.
+            gepa, _ = _load_gepa()
             result = gepa.optimize(seed_candidate=dict(SEED), trainset=TASKS, valset=TASKS,
                 adapter=adapter, seed=limits.seed, max_metric_calls=limits.task_calls,
                 stop_callbacks=lambda state: len(state.program_candidates) >= 4,
@@ -160,3 +170,10 @@ def run(directory, limits=Limits(), *, resume=False, clear_stop=False):
                 signal.signal(sig, handler)
             journal.save()
         return journal.state
+
+
+def run_sandbox(directory, **kwargs):
+    """Bridge entry to the Layer 0 real `lio_harness` GEPA 0.1.4 evolution loop (`sandbox_adapter.py`)."""
+    from .sandbox_adapter import run_sandbox_evolution
+
+    return run_sandbox_evolution(run_dir=directory, **kwargs)

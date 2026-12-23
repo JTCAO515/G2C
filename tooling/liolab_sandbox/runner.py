@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import tempfile
 from typing import Any
 
 from .ablation import annotate_pareto_guardrails, run_ablation_pruning
@@ -24,6 +25,7 @@ from .schema import (
     sha256_digest,
 )
 from .scorer import score_case_trials
+from .trajectory_pool import build_verified_trajectory_pool
 from .triage import cluster_failures
 
 
@@ -184,6 +186,25 @@ def run_benchmark(
     ablation = run_ablation_pruning(split="val", as_of=as_of, datasets_dir=datasets_dir)
     triage = cluster_failures(dev_runs + val_runs)
 
+    # Layer 1 (W3 #3586): real GEPA 0.1.4 evolution snapshot (honestly uncalibrated by default)
+    # + G2C-dataset.1 high-trust verified trajectory pool strictly from dev/val.
+    from tooling.optimization.sandbox_adapter import SandboxLimits, run_sandbox_evolution
+
+    with tempfile.TemporaryDirectory(prefix="liolab-gepa-snap-") as tmp_dir:
+        gepa_summary = run_sandbox_evolution(
+            run_dir=tmp_dir,
+            limits=SandboxLimits(task_calls=240, score_calls=240, reflection_calls=4, seconds=180, seed=7),
+            calibration_meta=effective_cal,
+            datasets_dir=datasets_dir,
+            as_of=as_of,
+            max_candidates=2,
+            minibatch_size=4,
+        )
+
+    primary_dev = next((r for r in dev_runs if r["candidate_id"] == "evo-grounded-concise"), dev_runs[0])
+    primary_val = next((r for r in val_runs if r["candidate_id"] == "evo-grounded-concise"), val_runs[0])
+    pool = build_verified_trajectory_pool([primary_dev, primary_val])
+
     return {
         "version": SNAPSHOT_VERSION,
         "sandbox_version": SANDBOX_VERSION,
@@ -205,6 +226,11 @@ def run_benchmark(
         },
         "ablation": ablation,
         "triage": triage,
+        "gepa": gepa_summary,
+        "trajectory_pool": {
+            "manifest": pool["manifest"],
+            "preview": pool["preview"],
+        },
         "primary_candidate_id": "evo-grounded-concise",
         "snapshot_sha256": sha256_digest(
             canonical_json(
@@ -213,6 +239,8 @@ def run_benchmark(
                     "pareto": pareto,
                     "ablation_prunable": ablation["prunable_patches"],
                     "triage_clusters": triage["cluster_count"],
+                    "gepa_proposal_id": (gepa_summary.get("pr_draft") or {}).get("proposal_id"),
+                    "trajectory_sha256": pool["manifest"]["dataset_sha256"],
                 }
             )
         ),

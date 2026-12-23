@@ -62,6 +62,7 @@ export async function V2OverviewView() {
             <Link className="button v2-cta" href={`/v2/runs/${primaryRun.run_id}`}>查看主候选多轮回放 →</Link>
             <Link className="button v2-cta-ghost" href="/v2/calibration">裁判校准</Link>
             <Link className="button v2-cta-ghost" href="/v2/triage">每周抽审</Link>
+            <Link className="button v2-cta-ghost" href="/v2/gepa">GEPA 进化</Link>
             <Link className="button v2-cta-ghost" href="/v2/pareto">帕累托 / 消融</Link>
             <Link className="button v2-cta-ghost" href="/v2/holdout">盲测门禁</Link>
           </div>

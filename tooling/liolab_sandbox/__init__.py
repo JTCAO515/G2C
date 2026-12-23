@@ -39,6 +39,12 @@ from .scorer import (
     score_case_trials,
     to_gepa_evaluation_record,
 )
+from .trajectory_pool import (
+    LOSS_MASK_VERSION,
+    build_verified_trajectory_pool,
+    export_verified_trajectory_pool,
+    verify_loss_mask_compliance,
+)
 from .triage import (
     BADCASE_SCHEMA_VERSION,
     cluster_failures,
@@ -53,6 +59,7 @@ __all__ = [
     "CALIBRATION_VERSION",
     "DEFAULT_ABLATION_PATCHES",
     "HARD_WEIGHT",
+    "LOSS_MASK_VERSION",
     "RUBRIC_CHECKS",
     "RUBRIC_WEIGHT",
     "SANDBOX_VERSION",
@@ -62,12 +69,14 @@ __all__ = [
     "SplitIsolationReport",
     "annotate_pareto_guardrails",
     "build_demo_calibration_set",
+    "build_verified_trajectory_pool",
     "canonical_json",
     "cluster_failures",
     "compute_calibration_metrics",
     "compute_pareto_frontier",
     "evaluate_candidate_guardrails",
     "export_snapshot",
+    "export_verified_trajectory_pool",
     "find_pii_kinds",
     "load_split",
     "pass_at_k",
@@ -84,5 +93,6 @@ __all__ = [
     "to_gepa_evaluation_record",
     "validate_badcase_payload",
     "validate_calibration_label",
+    "verify_loss_mask_compliance",
     "verify_split_isolation",
 ]

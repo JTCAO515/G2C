@@ -403,6 +403,153 @@ export interface V2Snapshot {
   };
   ablation?: V2AblationReport;
   triage?: V2TriageReport;
+  gepa?: V2GepaEvolutionSummary;
+  trajectory_pool?: {
+    manifest: V2TrajectoryExportManifest;
+    preview: V2TrajectoryMaskPreview[];
+  };
   primary_candidate_id: string;
   snapshot_sha256: string;
+}
+
+export type V2GepaGateStatus =
+  | 'gate_passed'
+  | 'blocked_uncalibrated'
+  | 'blocked_goodhart'
+  | 'blocked_holdout'
+  | 'vetoed'
+  | 'dominated';
+
+export interface V2GepaSlotDiff {
+  slot: string;
+  before: string;
+  after: string;
+  char_delta: number;
+  unified_diff: string;
+}
+
+export interface V2GepaProposal {
+  version: 'g2c-gepa-proposal.1';
+  proposal_id: string;
+  run_id: string;
+  candidate_id: string;
+  parent_candidate_id: string | null;
+  allowed_slots: string[];
+  slot_diffs: V2GepaSlotDiff[];
+  complexity: {
+    baseline_chars: number;
+    candidate_chars: number;
+    char_delta: number;
+    penalty_before: number;
+    penalty_after: number;
+    penalty_delta: number;
+  };
+  dev_summary: {
+    baseline: Record<string, number>;
+    candidate: Record<string, number>;
+  };
+  val_summary: {
+    baseline: Record<string, number>;
+    candidate: Record<string, number>;
+  };
+  holdout_gate: V2HoldoutGate;
+  calibration_status: {
+    status: string;
+    calibrated: boolean;
+    promotion_eligible: boolean;
+    signed_sample_size: number;
+    target_golden_set: number;
+    tpr: number | null;
+    tnr: number | null;
+    blocking_reasons: string[];
+  };
+  gate_status: V2GepaGateStatus;
+  gate_passed: boolean;
+  gate_reasons: string[];
+  requires_human_review: true;
+  auto_deploy: false;
+  markdown: string;
+  created_at?: string;
+}
+
+export interface V2GepaEvolutionRound {
+  round_index: number;
+  candidate_id: string;
+  parent_candidate_id: string | null;
+  is_seed: boolean;
+  is_best: boolean;
+  style: string;
+  mutated_slots: string[];
+  prompt_chars: number;
+  complexity_penalty: number;
+  dev_summary: V2RunSummary;
+  val_summary: V2RunSummary;
+  holdout_gate: V2HoldoutGate;
+  gate_status: V2GepaGateStatus;
+  gate_passed: boolean;
+  gate_reasons: string[];
+}
+
+export interface V2GepaEvolutionSummary {
+  version: string;
+  proposal_version: string;
+  run_id: string;
+  status: string;
+  gepa_version: string;
+  as_of: string;
+  allowed_slots: string[];
+  forbidden_slots: string[];
+  seed_candidate_id: string;
+  best_candidate_id: string;
+  attempts: { total: number; task: number; score: number; reflection: number };
+  isolation_passed: boolean;
+  calibration_status: string;
+  calibration_promotion_eligible: boolean;
+  gate_status: V2GepaGateStatus;
+  gate_passed: boolean;
+  gate_reasons: string[];
+  requires_human_review: true;
+  auto_deploy: false;
+  rounds: V2GepaEvolutionRound[];
+  pareto: V2ParetoCandidate[];
+  holdout_gate: V2HoldoutGate;
+  pr_draft: V2GepaProposal | null;
+}
+
+export interface V2TrajectoryExportManifest {
+  version: 'G2C-dataset.1';
+  loss_mask_version: string;
+  tool_schema_sha256: string;
+  source_splits: ('dev' | 'val')[];
+  record_count: number;
+  skipped_unpassed_count?: number;
+  tool_call_count: number;
+  tool_recovery_count: number;
+  multiturn_count: number;
+  schema_validated_count?: number;
+  convert_validated_count?: number;
+  supervised_messages: number;
+  masked_messages: number;
+  tool_messages_masked: number;
+  loss_mask_compliant: boolean;
+  pii_leak_count: number;
+  internal_id_leak_count: number;
+  holdout_leak_count: number;
+  dataset_sha256: string;
+  mask_policy: Record<string, number>;
+  note: string;
+}
+
+export interface V2TrajectoryExport extends V2TrajectoryExportManifest {
+  export_id: string;
+  created_at?: string;
+}
+
+export interface V2TrajectoryMaskPreview {
+  sample_id: string;
+  split: 'dev' | 'val';
+  scenario: string;
+  has_tool_call: boolean;
+  is_tool_recovery: boolean;
+  roles: { role: string; loss_mask: number; supervised: boolean; content_kind: string }[];
 }

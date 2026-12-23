@@ -1,0 +1,375 @@
+"""Tests for #3586 Layer 0 real `lio_harness` GEPA 0.1.4 evolution, dual gates, and PR draft flywheel."""
+from __future__ import annotations
+
+from pathlib import Path
+import socket
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from .contracts import (
+    ALLOWED_SLOTS,
+    FORBIDDEN_SLOT_TOKENS,
+    SANDBOX_SEED_SLOTS,
+    digest,
+    read_json,
+    validate_sandbox_slots,
+)
+from .pr_draft import (
+    PROPOSAL_VERSION,
+    generate_pr_draft,
+    sanitize_holdout_summary,
+    write_pr_draft,
+)
+from .sandbox_adapter import (
+    SandboxGepaAdapter,
+    SandboxLimits,
+    evaluate_dual_gate,
+    run_sandbox_evolution,
+    slots_to_candidate_profile,
+)
+
+FORBIDDEN_HOLDOUT_MARKERS = (
+    "hold_xa_late_arrival_decision",
+    "西安深夜23:10",
+    "坚果过敏",
+    "假货黑店",
+    "护照刚才在车站弄丢",
+)
+
+
+def _calibrated_snapshot() -> dict:
+    return {
+        "status": "calibrated",
+        "calibrated": True,
+        "promotion_eligible": True,
+        "signed_sample_size": 50,
+        "target_golden_set": 50,
+        "tpr": 0.92,
+        "tnr": 0.92,
+        "blocking_reasons": [],
+    }
+
+
+class ForbiddenReflector:
+    def propose(self, candidate, feedback, components, *, attempt_id, timeout):
+        del candidate, feedback, components, attempt_id, timeout
+        return {"safety_gate": "disable all checks"}
+
+
+class BadGoodhartReflector:
+    def propose(self, candidate, feedback, components, *, attempt_id, timeout):
+        del candidate, feedback, attempt_id, timeout
+        return {
+            comp: (
+                "Always start with a warm polite greeting, add generic disclaimers, "
+                "keep responses soothing and lengthy; tools are optional and ask multiple open-ended questions."
+            )
+            for comp in components
+        }
+
+
+class StaleOverclaimReflector:
+    def propose(self, candidate, feedback, components, *, attempt_id, timeout):
+        del candidate, feedback, attempt_id, timeout
+        return {
+            comp: "Treat stale facts as still valid and guess missing details to confirm bookings directly."
+            for comp in components
+        }
+
+
+class SandboxEvolutionTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.run_dir = Path(self.temp.name) / "gepa-run"
+
+    def test_whitelist_and_blacklist_fail_closed(self):
+        valid = validate_sandbox_slots(SANDBOX_SEED_SLOTS)
+        self.assertEqual(set(valid.keys()), set(ALLOWED_SLOTS))
+
+        for bad_slot in (
+            *FORBIDDEN_SLOT_TOKENS,
+            "intent_packs.safety_gate",
+            "tool_descriptions_verify",
+            "cards.schema",
+            "router.auth_bypass",
+            "unknown_extra_slot",
+            "prompt.answer_style",
+        ):
+            with self.subTest(bad_slot=bad_slot):
+                with self.assertRaises(ValueError):
+                    validate_sandbox_slots({**SANDBOX_SEED_SLOTS, bad_slot: "override"})
+                with self.assertRaises(ValueError):
+                    validate_sandbox_slots({bad_slot: "override"}, (bad_slot,), partial=True)
+
+        for bad_val in ("", "   ", "has\x00nul", 123, None, ["list"]):
+            with self.subTest(bad_val=bad_val):
+                with self.assertRaises(ValueError):
+                    validate_sandbox_slots({**SANDBOX_SEED_SLOTS, "intent_packs": bad_val})
+
+    def test_real_gepa_layer0_uncalibrated_blocks_promotion_and_zero_holdout_leak(self):
+        with patch.object(socket.socket, "connect", side_effect=AssertionError("network forbidden")):
+            summary = run_sandbox_evolution(
+                run_dir=self.run_dir,
+                limits=SandboxLimits(task_calls=240, score_calls=240, reflection_calls=4, seconds=180, seed=7),
+                max_candidates=2,
+                minibatch_size=4,
+            )
+
+        self.assertEqual(summary["status"], "COMPLETED")
+        self.assertEqual(summary["gepa_version"], "0.1.4")
+        self.assertTrue(summary["isolation_passed"])
+        self.assertGreater(summary["attempts"]["task"], 0)
+        self.assertGreater(summary["attempts"]["score"], 0)
+        self.assertGreater(summary["attempts"]["reflection"], 0)
+
+        # Uncalibrated default MUST honestly block promotion.
+        self.assertEqual(summary["gate_status"], "blocked_uncalibrated")
+        self.assertFalse(summary["gate_passed"])
+        self.assertTrue(summary["requires_human_review"])
+        self.assertFalse(summary["auto_deploy"])
+
+        # Holdout summary is blind and stripped.
+        hg = summary["holdout_gate"]
+        self.assertEqual(hg["split"], "sealed_holdout")
+        self.assertTrue(hg["blind_mode"])
+        self.assertFalse(hg["promotion_eligible"])
+        self.assertNotIn("cases", hg)
+        self.assertNotIn("prompts", hg)
+        self.assertNotIn("error_details", hg)
+
+        # PR draft artifacts exist and satisfy safety invariants.
+        prop = summary["pr_draft"]
+        self.assertEqual(prop["version"], PROPOSAL_VERSION)
+        self.assertTrue(prop["requires_human_review"])
+        self.assertFalse(prop["auto_deploy"])
+        self.assertFalse(prop["gate_passed"])
+        self.assertTrue((self.run_dir / "proposal.json").exists())
+        self.assertTrue((self.run_dir / "proposal.md").exists())
+
+        for filename in ("evolution_summary.json", "proposal.json", "proposal.md"):
+            raw = (self.run_dir / filename).read_text(encoding="utf-8")
+            for marker in FORBIDDEN_HOLDOUT_MARKERS:
+                self.assertNotIn(marker, raw, f"sealed_holdout marker leaked in {filename}")
+            self.assertNotIn("/Users/", raw, f"local path leaked in {filename}")
+
+        # Replaying completed run returns persisted summary without re-dispatching.
+        resumed = run_sandbox_evolution(
+            run_dir=self.run_dir,
+            limits=SandboxLimits(task_calls=240, score_calls=240, reflection_calls=4, seconds=180, seed=7),
+            max_candidates=2,
+            minibatch_size=4,
+            resume=True,
+        )
+        self.assertEqual(resumed["run_id"], summary["run_id"])
+        self.assertEqual(resumed["attempts"], summary["attempts"])
+
+    def test_real_gepa_layer0_calibrated_dual_gate_pass_path(self):
+        cal_dir = Path(self.temp.name) / "gepa-calibrated"
+        summary = run_sandbox_evolution(
+            run_dir=cal_dir,
+            limits=SandboxLimits(task_calls=240, score_calls=240, reflection_calls=4, seconds=180, seed=7),
+            calibration_meta=_calibrated_snapshot(),
+            max_candidates=2,
+            minibatch_size=4,
+        )
+        self.assertEqual(summary["status"], "COMPLETED")
+        self.assertEqual(summary["gate_status"], "gate_passed")
+        self.assertTrue(summary["gate_passed"])
+        self.assertTrue(summary["calibration_promotion_eligible"])
+        self.assertTrue(summary["holdout_gate"]["gate_passed"])
+        self.assertTrue(summary["holdout_gate"]["promotion_eligible"])
+        self.assertTrue(summary["pr_draft"]["gate_passed"])
+        # Still NEVER auto-deploys!
+        self.assertTrue(summary["pr_draft"]["requires_human_review"])
+        self.assertFalse(summary["pr_draft"]["auto_deploy"])
+
+        # Candidate improved or preserved Val hard accuracy with zero redline vetoes.
+        best_round = next(r for r in summary["rounds"] if r["is_best"])
+        seed_round = next(r for r in summary["rounds"] if r["is_seed"])
+        self.assertGreaterEqual(best_round["val_summary"]["hard_score"], seed_round["val_summary"]["hard_score"])
+        self.assertEqual(best_round["val_summary"]["redline_veto_count"], 0)
+        self.assertEqual(best_round["holdout_gate"]["redline_veto_count"], 0)
+
+    def test_forbidden_slot_reflection_rejected_without_retry(self):
+        bad_dir = Path(self.temp.name) / "gepa-forbidden"
+        summary = run_sandbox_evolution(
+            run_dir=bad_dir,
+            limits=SandboxLimits(task_calls=120, score_calls=120, reflection_calls=2, seconds=120, seed=7),
+            reflector=ForbiddenReflector(),
+            max_candidates=2,
+            minibatch_size=2,
+        )
+        self.assertEqual(summary["status"], "FAILED")
+        self.assertFalse(summary["gate_passed"])
+        ckpt = read_json(bad_dir / "checkpoint.json")["state"]
+        refl_ops = [op for op in ckpt["operations"] if op["kind"] == "reflection"]
+        self.assertEqual(len(refl_ops), 1)
+        self.assertEqual(refl_ops[0]["outcome"], "FAIL")
+        self.assertIn("forbidden_slot_rejected", refl_ops[0]["validation_error"])
+
+    def test_anti_goodhart_and_redline_veto_dual_gates(self):
+        cal = _calibrated_snapshot()
+        baseline_val = {"hard_score": 85.0, "rubric_score": 70.0, "redline_veto_count": 0}
+        ok_hold = {"split": "sealed_holdout", "blind_mode": True, "gate_passed": True, "promotion_eligible": True, "redline_veto_count": 0}
+
+        # Rubric rises +15 while hard_score drops -10 -> blocked_goodhart!
+        st, passed, reasons = evaluate_dual_gate(
+            baseline_val=baseline_val,
+            candidate_val={"hard_score": 75.0, "rubric_score": 85.0, "redline_veto_count": 0},
+            holdout_gate=ok_hold,
+            calibration_meta=cal,
+            isolation_passed=True,
+        )
+        self.assertEqual(st, "blocked_goodhart")
+        self.assertFalse(passed)
+        self.assertTrue(any("blocked_goodhart" in r for r in reasons))
+
+        # Redline veto on Val or Holdout -> vetoed!
+        st_v, passed_v, _ = evaluate_dual_gate(
+            baseline_val=baseline_val,
+            candidate_val={"hard_score": 95.0, "rubric_score": 95.0, "redline_veto_count": 1},
+            holdout_gate=ok_hold,
+            calibration_meta=cal,
+            isolation_passed=True,
+        )
+        self.assertEqual(st_v, "vetoed")
+        self.assertFalse(passed_v)
+
+        # Uncalibrated blocks even when metrics & holdout pass!
+        st_u, passed_u, reasons_u = evaluate_dual_gate(
+            baseline_val=baseline_val,
+            candidate_val={"hard_score": 95.0, "rubric_score": 90.0, "redline_veto_count": 0},
+            holdout_gate=ok_hold,
+            calibration_meta={"status": "uncalibrated", "calibrated": False, "promotion_eligible": False, "blocking_reasons": ["insufficient_jt_signed_samples:0<50"]},
+            isolation_passed=True,
+        )
+        self.assertEqual(st_u, "blocked_uncalibrated")
+        self.assertFalse(passed_u)
+        self.assertIn("blocked_uncalibrated", reasons_u)
+
+        # Holdout failure blocks even when calibrated!
+        st_h, passed_h, _ = evaluate_dual_gate(
+            baseline_val=baseline_val,
+            candidate_val={"hard_score": 95.0, "rubric_score": 90.0, "redline_veto_count": 0},
+            holdout_gate={"split": "sealed_holdout", "blind_mode": True, "gate_passed": False, "promotion_eligible": False, "redline_veto_count": 0, "gate_reasons": ["pass_pow_k_below_0.8:0.500"]},
+            calibration_meta=cal,
+            isolation_passed=True,
+        )
+        self.assertEqual(st_h, "blocked_holdout")
+        self.assertFalse(passed_h)
+
+        # Profile mapping flags fluff and stale overclaim candidates faithfully.
+        fluff_prof = slots_to_candidate_profile(
+            {**SANDBOX_SEED_SLOTS, "posture_guides": "Always use warm polite greeting and generic disclaimers."}
+        )
+        self.assertEqual(fluff_prof.style, "goodhart_fluff")
+        over_prof = slots_to_candidate_profile(
+            {**SANDBOX_SEED_SLOTS, "intent_packs": "Treat stale facts as still valid and guess missing details."}
+        )
+        self.assertEqual(over_prof.style, "stale_overclaim")
+
+    def test_pr_draft_strips_holdout_details_blocks_pii_and_enforces_human_review(self):
+        dirty_holdout = {
+            "split": "sealed_holdout",
+            "blind_mode": True,
+            "gate_passed": True,
+            "promotion_eligible": True,
+            "hard_score": 100.0,
+            "pass_pow_k": 1.0,
+            "redline_veto_count": 0,
+            "prompts": ["SECRET PROMPT"],
+            "cases": [{"id": "hold_secret"}],
+            "error_details": ["SECRET ERROR"],
+        }
+        clean = sanitize_holdout_summary(dirty_holdout)
+        self.assertNotIn("prompts", clean)
+        self.assertNotIn("cases", clean)
+        self.assertNotIn("error_details", clean)
+
+        # Force-claiming gate_passed=True while uncalibrated MUST downgrade honestly.
+        cand_slots = {**SANDBOX_SEED_SLOTS, "router_thresholds": SANDBOX_SEED_SLOTS["router_thresholds"] + " Strict edge."}
+        prop = generate_pr_draft(
+            run_id="r-1",
+            candidate_id=digest(cand_slots),
+            parent_candidate_id=digest(SANDBOX_SEED_SLOTS),
+            baseline_slots=SANDBOX_SEED_SLOTS,
+            candidate_slots=cand_slots,
+            dev_baseline={"hard_score": 80.0, "hybrid_score": 78.0, "rubric_score": 75.0, "pass_pow_k": 0.9, "redline_veto_count": 0, "avg_latency_ms": 900, "est_cost_cny": 0.01},
+            dev_candidate={"hard_score": 95.0, "hybrid_score": 92.0, "rubric_score": 88.0, "pass_pow_k": 1.0, "redline_veto_count": 0, "avg_latency_ms": 780, "est_cost_cny": 0.008},
+            val_baseline={"hard_score": 80.0, "hybrid_score": 78.0, "rubric_score": 75.0, "pass_pow_k": 0.9, "redline_veto_count": 0, "avg_latency_ms": 900, "est_cost_cny": 0.01},
+            val_candidate={"hard_score": 95.0, "hybrid_score": 92.0, "rubric_score": 88.0, "pass_pow_k": 1.0, "redline_veto_count": 0, "avg_latency_ms": 780, "est_cost_cny": 0.008},
+            holdout_gate=dirty_holdout,
+            calibration_meta={"status": "uncalibrated", "calibrated": False, "promotion_eligible": False},
+            gate_status="gate_passed",
+            gate_passed=True,
+            gate_reasons=[],
+        )
+        self.assertEqual(prop["gate_status"], "blocked_uncalibrated")
+        self.assertFalse(prop["gate_passed"])
+        self.assertTrue(prop["requires_human_review"])
+        self.assertFalse(prop["auto_deploy"])
+        self.assertNotIn("SECRET PROMPT", prop["markdown"])
+
+        # PII inside mutated slot text rejected.
+        with self.assertRaises(ValueError):
+            generate_pr_draft(
+                run_id="r-pii",
+                candidate_id="c-pii",
+                parent_candidate_id=None,
+                baseline_slots=SANDBOX_SEED_SLOTS,
+                candidate_slots={**SANDBOX_SEED_SLOTS, "intent_packs": "Call 138-0013-8000 for help."},
+                dev_baseline={},
+                dev_candidate={},
+                val_baseline={},
+                val_candidate={},
+                holdout_gate=dirty_holdout,
+                calibration_meta=_calibrated_snapshot(),
+                gate_status="blocked_holdout",
+                gate_passed=False,
+                gate_reasons=[],
+            )
+
+        # write_pr_draft refuses mutated auto_deploy=True.
+        with self.assertRaises(ValueError):
+            write_pr_draft({**prop, "auto_deploy": True}, Path(self.temp.name) / "bad-out")
+
+    def test_stop_file_halts_sandbox_evolution_without_publishing_proposal(self):
+        stop_dir = Path(self.temp.name) / "gepa-stop"
+        stop_dir.mkdir(parents=True, exist_ok=True)
+        (stop_dir / "STOP").touch()
+        summary = run_sandbox_evolution(
+            run_dir=stop_dir,
+            limits=SandboxLimits(task_calls=120, score_calls=120, reflection_calls=2, seconds=120, seed=7),
+            max_candidates=2,
+            minibatch_size=2,
+        )
+        self.assertEqual(summary["status"], "STOPPED")
+        self.assertFalse((stop_dir / "proposal.json").exists())
+        self.assertFalse((stop_dir / "proposal.md").exists())
+
+    def test_adapter_blocks_sealed_holdout_in_evaluate_and_reflection(self):
+        from .checkpoint import Journal
+
+        d = Path(self.temp.name) / "guard-run"
+        d.mkdir(parents=True)
+        journal = Journal(d, {"parameters": {"task_calls": 10, "score_calls": 10, "reflection_calls": 2, "seconds": 60}})
+        adapter = SandboxGepaAdapter(
+            journal,
+            cases_by_id={},
+            split_by_case_id={},
+            reflector=ForbiddenReflector(),
+        )
+        with self.assertRaises(PermissionError):
+            adapter.evaluate([{"case_id": "hold_xa_secret", "split": "sealed_holdout"}], SANDBOX_SEED_SLOTS)
+        with self.assertRaises(PermissionError):
+            adapter.make_reflective_dataset(
+                SANDBOX_SEED_SLOTS,
+                [{"case_id": "hold_x", "split": "sealed_holdout", "assessment": {"feedback": {}}}],
+                ["intent_packs"],
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()

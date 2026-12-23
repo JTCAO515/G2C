@@ -934,3 +934,239 @@ test('W2 GET /api/v2/calibration and GET /api/v2/triage fail closed with HTTP 50
     });
   });
 });
+
+test('W3 snapshot contains real GEPA 0.1.4 evolution + G2C-dataset.1 trajectory pool with zero holdout/PII/path leaks', async () => {
+  const raw = await readFile(new URL('../data/liolab-v2-snapshot.json', import.meta.url), 'utf8');
+  const snap = JSON.parse(raw);
+
+  assert.equal(snap.gepa?.version, 'g2c-sandbox-gepa.1');
+  assert.equal(snap.gepa?.gepa_version, '0.1.4');
+  assert.equal(snap.gepa?.gate_status, 'blocked_uncalibrated');
+  assert.equal(snap.gepa?.gate_passed, false);
+  assert.equal(snap.gepa?.requires_human_review, true);
+  assert.equal(snap.gepa?.auto_deploy, false);
+  assert.equal(snap.gepa?.pr_draft?.version, 'g2c-gepa-proposal.1');
+  assert.equal(snap.gepa?.pr_draft?.requires_human_review, true);
+  assert.equal(snap.gepa?.pr_draft?.auto_deploy, false);
+  assert.equal(snap.gepa?.holdout_gate?.blind_mode, true);
+
+  assert.equal(snap.trajectory_pool?.manifest?.version, 'G2C-dataset.1');
+  assert.deepEqual(snap.trajectory_pool?.manifest?.source_splits, ['dev', 'val']);
+  assert.equal(snap.trajectory_pool?.manifest?.loss_mask_compliant, true);
+  assert.equal(snap.trajectory_pool?.manifest?.pii_leak_count, 0);
+  assert.equal(snap.trajectory_pool?.manifest?.internal_id_leak_count, 0);
+  assert.equal(snap.trajectory_pool?.manifest?.holdout_leak_count, 0);
+  assert.ok((snap.trajectory_pool?.manifest?.tool_recovery_count ?? 0) >= 1);
+
+  for (const forbidden of ['hold_xa_late_arrival_decision', '西安深夜23:10', '坚果过敏', '假货黑店', '护照刚才在车站弄丢', '/Users/']) {
+    assert.ok(!raw.includes(forbidden), `forbidden marker leaked into snapshot: ${forbidden}`);
+  }
+});
+
+test('W3 gepa.ts validators enforce whitelist/blacklist slots, human review, zero auto_deploy, loss_mask, and zero holdout/PII', async () => {
+  const { validateGepaProposalPayload, validateTrajectoryExportPayload } = await import('../lib/v2/gepa.ts');
+
+  const baseProp = {
+    version: 'g2c-gepa-proposal.1',
+    proposal_id: 'gepa-prop-abc123',
+    run_id: 'run-1',
+    candidate_id: 'cand-1',
+    parent_candidate_id: null,
+    allowed_slots: ['intent_packs'],
+    slot_diffs: [{ slot: 'intent_packs', before: 'old', after: 'new', char_delta: 0, unified_diff: '-old\n+new' }],
+    complexity: { baseline_chars: 900, candidate_chars: 900, char_delta: 0, penalty_before: 0, penalty_after: 0, penalty_delta: 0 },
+    dev_summary: { baseline: {}, candidate: {} },
+    val_summary: { baseline: {}, candidate: {} },
+    holdout_gate: { split: 'sealed_holdout', blind_mode: true, gate_passed: true, promotion_eligible: true, prompts: ['SECRET'] },
+    calibration_status: { status: 'uncalibrated', calibrated: false, promotion_eligible: false, signed_sample_size: 0, target_golden_set: 50, tpr: null, tnr: null, blocking_reasons: [] },
+    gate_status: 'blocked_uncalibrated',
+    gate_passed: false,
+    gate_reasons: ['blocked_uncalibrated'],
+    requires_human_review: true,
+    auto_deploy: false,
+    markdown: '## Draft',
+  };
+  const okProp = validateGepaProposalPayload(baseProp);
+  assert.equal(okProp.ok, true);
+  if (okProp.ok) assert.equal('prompts' in okProp.proposal.holdout_gate, false);
+
+  // Reject auto_deploy=true, requires_human_review=false, forbidden slots, PII, non-string markdown, dishonest gate_passed=true.
+  assert.equal(validateGepaProposalPayload({ ...baseProp, auto_deploy: true }).ok, false);
+  assert.equal(validateGepaProposalPayload({ ...baseProp, requires_human_review: false }).ok, false);
+  const badSlot = validateGepaProposalPayload({ ...baseProp, allowed_slots: ['safety_gate'] });
+  assert.equal(badSlot.ok, false);
+  if (!badSlot.ok) assert.equal(badSlot.status, 403);
+  assert.equal(validateGepaProposalPayload({ ...baseProp, markdown: ['not-a-string'] }).ok, false);
+  assert.equal(validateGepaProposalPayload({ ...baseProp, markdown: null }).ok, false);
+  assert.equal(validateGepaProposalPayload({ ...baseProp, markdown: 'call 138-0013-8000' }).ok, false);
+  assert.equal(validateGepaProposalPayload({ ...baseProp, gate_status: 'gate_passed', gate_passed: true }).ok, false);
+
+  const baseExport = {
+    version: 'G2C-dataset.1',
+    loss_mask_version: 'G2C-loss-mask.1',
+    tool_schema_sha256: 'a'.repeat(64),
+    source_splits: ['dev', 'val'],
+    record_count: 10,
+    tool_call_count: 4,
+    tool_recovery_count: 2,
+    multiturn_count: 3,
+    supervised_messages: 18,
+    masked_messages: 24,
+    tool_messages_masked: 6,
+    loss_mask_compliant: true,
+    pii_leak_count: 0,
+    internal_id_leak_count: 0,
+    holdout_leak_count: 0,
+    dataset_sha256: 'b'.repeat(64),
+    mask_policy: { system: -100, user: -100, tool: -100, tool_response: -100, assistant: 1 },
+    note: 'verified',
+  };
+  assert.equal(validateTrajectoryExportPayload(baseExport).ok, true);
+  const holdExp = validateTrajectoryExportPayload({ ...baseExport, source_splits: ['dev', 'sealed_holdout'] });
+  assert.equal(holdExp.ok, false);
+  if (!holdExp.ok) assert.equal(holdExp.status, 403);
+  assert.equal(validateTrajectoryExportPayload({ ...baseExport, loss_mask_compliant: false }).ok, false);
+  assert.equal(validateTrajectoryExportPayload({ ...baseExport, pii_leak_count: 1 }).ok, false);
+  assert.equal(validateTrajectoryExportPayload({ ...baseExport, mask_policy: { system: -100, user: -100, tool: 1, tool_response: -100 } }).ok, false);
+  assert.equal(validateTrajectoryExportPayload({ ...baseExport, note: null }).ok, false);
+});
+
+test('W3 PGlite creates gepa/trajectory tables in lio_lab with CHECK constraints and API enforces auth/pause/fail-closed 503', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'lab-v2-w3-'));
+  try {
+    await withGlobals(async () => {
+      await withEnv({
+        DATABASE_URL: undefined,
+        VERCEL: undefined,
+        LAB_PGLITE_DIR: dir,
+        LAB_DB_SCHEMA: 'lio_lab',
+        LAB_CRON_PAUSED: '0',
+      }, async () => {
+        const g = globalThis as Record<string, unknown>;
+        delete g.__labPool;
+        delete g.__labRunner;
+        delete g.__labReady;
+        delete g.__labTxLock;
+        const db = await import('../lib/db.ts');
+        const repo = await import('../lib/v2/repository.ts');
+
+        const w3Tables = await db.one<{ n: number }>(
+          `select count(*)::int as n from information_schema.tables
+           where table_schema = 'lio_lab' and table_name in ('lab_v2_gepa_proposals', 'lab_v2_trajectory_exports')`,
+        );
+        const publicTables = await db.one<{ n: number }>(
+          `select count(*)::int as n from information_schema.tables where table_schema = 'public'`,
+        );
+        assert.equal(w3Tables?.n, 2);
+        assert.equal(publicTables?.n, 0);
+
+        // CHECK constraints block auto_deploy=true and non-zero leak counts at the DB level!
+        await assert.rejects(db.q(
+          `insert into lab_v2_gepa_proposals (proposal_id, run_id, candidate_id, gate_status, auto_deploy)
+           values ('p-bad', 'r', 'c', 'blocked_uncalibrated', true)`,
+        ));
+        await assert.rejects(db.q(
+          `insert into lab_v2_trajectory_exports (export_id, dataset_sha256, pii_leak_count)
+           values ('e-bad', 'hash', 1)`,
+        ));
+
+        await repo.saveGepaProposal({
+          version: 'g2c-gepa-proposal.1',
+          proposal_id: 'gepa-prop-db-1',
+          run_id: 'run-db-1',
+          candidate_id: 'cand-db-1',
+          parent_candidate_id: null,
+          allowed_slots: ['intent_packs'],
+          slot_diffs: [],
+          complexity: { baseline_chars: 900, candidate_chars: 900, char_delta: 0, penalty_before: 0, penalty_after: 0, penalty_delta: 0 },
+          dev_summary: { baseline: {}, candidate: {} },
+          val_summary: { baseline: {}, candidate: {} },
+          holdout_gate: {
+            split: 'sealed_holdout', blind_mode: true, candidate_id: 'cand-db-1', dataset_sha256: 'a'.repeat(32),
+            leakage_check_passed: true, case_count: 4, passed_count: 4, hybrid_score: 90, hard_score: 100,
+            rubric_score: 70, rubric_calibrated: false, pass_pow_k: 1, redline_veto_count: 0, hard_breakdown: {},
+            avg_latency_ms: 700, est_cost_cny: 0.01, gate_passed: true, promotion_eligible: false, gate_reasons: [],
+          },
+          calibration_status: { status: 'uncalibrated', calibrated: false, promotion_eligible: false, signed_sample_size: 0, target_golden_set: 50, tpr: null, tnr: null, blocking_reasons: [] },
+          gate_status: 'blocked_uncalibrated',
+          gate_passed: false,
+          gate_reasons: ['blocked_uncalibrated'],
+          requires_human_review: true,
+          auto_deploy: false,
+          markdown: '## DB Draft',
+        });
+
+        await repo.saveTrajectoryExport({
+          version: 'G2C-dataset.1',
+          loss_mask_version: 'G2C-loss-mask.1',
+          tool_schema_sha256: 'a'.repeat(64),
+          source_splits: ['dev', 'val'],
+          record_count: 8,
+          tool_call_count: 3,
+          tool_recovery_count: 1,
+          multiturn_count: 2,
+          supervised_messages: 14,
+          masked_messages: 18,
+          tool_messages_masked: 4,
+          loss_mask_compliant: true,
+          pii_leak_count: 0,
+          internal_id_leak_count: 0,
+          holdout_leak_count: 0,
+          dataset_sha256: 'c'.repeat(64),
+          mask_policy: { system: -100, user: -100, tool: -100, tool_response: -100, assistant: 1 },
+          note: 'db ok',
+        }, 'traj-db-1');
+
+        const loaded = await repo.loadV2Gepa();
+        assert.equal(loaded.proposalsSource, 'db');
+        assert.equal(loaded.trajectoriesSource, 'db');
+        assert.equal(loaded.evolutionSource, 'snapshot');
+        assert.equal(loaded.proposals[0].proposal_id, 'gepa-prop-db-1');
+        assert.equal(loaded.trajectoryExports[0].export_id, 'traj-db-1');
+      });
+
+      // Auth first + LAB_CRON_PAUSED=1 short-circuit + fail-closed 503 on DB error.
+      const g = globalThis as Record<string, unknown>;
+      let dbCalls = 0;
+      g.__labReady = Promise.resolve();
+      g.__labRunner = Promise.resolve(async () => {
+        dbCalls++;
+        throw new Error('gepa_db_down');
+      });
+      t.mock.method(globalThis, 'fetch', () => {
+        throw new Error('network must not run');
+      });
+      const gepaRoute = await import('../app/api/v2/gepa/route.ts');
+
+      await withEnv({
+        VERCEL: '1',
+        CRON_SECRET: 'w3-secret',
+        LAB_PASSWORD: 'w3-password',
+        LAB_CRON_PAUSED: '1',
+      }, async () => {
+        g.__testAuthHeader = '';
+        assert.equal((await gepaRoute.GET()).status, 401);
+        assert.equal((await gepaRoute.POST(new Request('https://example.invalid/api/v2/gepa', { method: 'POST', body: '{}' }))).status, 401);
+
+        g.__testAuthHeader = 'Bearer w3-secret';
+        const paused = await gepaRoute.POST(new Request('https://example.invalid/api/v2/gepa', { method: 'POST', body: '{}' }));
+        assert.equal(paused.status, 200);
+        assert.deepEqual(await paused.json(), { ok: true, paused: true });
+        assert.equal(dbCalls, 0);
+      });
+
+      await withEnv({
+        VERCEL: undefined,
+        LAB_PASSWORD: '',
+        LAB_CRON_PAUSED: '0',
+      }, async () => {
+        const errRes = await gepaRoute.GET();
+        assert.equal(errRes.status, 503);
+        const errBody = await errRes.json();
+        assert.match(String(errBody.error), /gepa_db_down/);
+      });
+    });
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

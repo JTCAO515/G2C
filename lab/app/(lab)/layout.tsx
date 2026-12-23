@@ -17,6 +17,7 @@ export default async function LabLayout({ children }: { children: React.ReactNod
     { href: '/v2/pareto', label: '帕累托前沿', hint: '多目标护栏、反 Goodhart 拦截与定期消融修剪（RRSI）' },
     { href: '/v2/calibration', label: '裁判校准', hint: 'JT 50–100 条黄金校准集、TPR/TNR 与门禁状态' },
     { href: '/v2/triage', label: '每周抽审', hint: '20 分钟失败聚类抽审、转回归题与 badcase 导入' },
+    { href: '/v2/gepa', label: 'GEPA 进化', hint: 'Layer 1 多槽位反思进化、受控 PR 草案与 G2C-dataset.1 轨迹池' },
     { href: '/v2/holdout', label: '盲测门禁', hint: 'Sealed Holdout 防泄露校验与脱敏汇总门禁' },
     { href: '/v1', label: '1.0 总览', hint: '保留原 1.0 总览、运行控制及全部旧版题库/复测/Harness 子路由' },
   ];

@@ -1,5 +1,6 @@
 """Behavior and interruption evidence, executed in the isolated locked environment."""
 from contextlib import redirect_stdout
+import importlib.util
 import io
 import json
 import os
@@ -18,7 +19,14 @@ from .contracts import (FakeCalls, Halt, KnownFailure, Limits, SEED, SLOTS, TARG
                         digest, fragments, read_json, score_result)
 from .runner import Adapter, ROOT, manifest, run
 
+HAS_GEPA = importlib.util.find_spec("gepa") is not None
 
+
+@unittest.skipUnless(
+    HAS_GEPA,
+    "gepa==0.1.4 is pinned in tooling/optimization/.venv; run via "
+    "`uv run --project tooling/optimization --locked python -B -m unittest -v tooling.optimization.test_optimization`",
+)
 class OptimizationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
