@@ -428,6 +428,242 @@ class HostAndRoutesTest(unittest.TestCase):
                 self.assertEqual(r.json(), {'failure': 'unavailable'})
             self.assertEqual(b_dup.calls, ['service', 'service', 'service'])
 
+    def test_real_parse_and_v2_v4_routes_end_to_end_without_mocking_receive_lio(self):
+        from types import SimpleNamespace
+        from fastapi import FastAPI
+        from fastapi.testclient import TestClient
+        from cj_auth.interfaces import AdmissionDecision, AdmissionReason, AdmissionStatus
+        from cj_message.auth_boundary import AccessBlocked
+        from cj_message.demo_dialogue import (
+            DialogueMessage, LIO_VERSION, LIO_VERSION_V2, LIO_VERSION_V3, LIO_VERSION_V4, MESSAGE_VERSION,
+        )
+        from cj_message.domain import InvalidInput
+        from cj_api import lio_exploration_routes as exploration_routes
+
+        class RealParseBoundary:
+            def __init__(self, *, auth_exc=None):
+                self.auth_exc = auth_exc
+                self.parsed = []
+
+            def _service(self, token):
+                if self.auth_exc is not None:
+                    raise self.auth_exc
+                return object()
+
+            def receive_lio(self, token, raw, *, prepare_scope, version=LIO_VERSION, muted=()):
+                if self.auth_exc is not None:
+                    raise self.auth_exc
+                parsed = DialogueMessage.parse(raw, version=version)
+                self.parsed.append((version, parsed.locale))
+                return SimpleNamespace(message_id=parsed.id, conversation_id='lio-dialogue-' + '0' * 32)
+
+        def make_client(boundary_obj):
+            app = FastAPI()
+
+            @app.middleware('http')
+            async def req_id(request, call_next):
+                request.state.request_id = '00000000-0000-0000-0000-000000000002'
+                return await call_next(request)
+
+            routes.register_lio_dialogue_routes(
+                app, boundary_obj, lambda scope: None, None, prepare_scope=lambda *_: None,
+            )
+            exploration_routes.register_lio_exploration_routes(
+                app, boundary_obj, lambda scope: None, None, None, prepare_scope=lambda *_: None,
+            )
+            return TestClient(app)
+
+        headers = {'Authorization': 'Bearer tok-real', 'Content-Type': 'application/octet-stream'}
+
+        def body(version, locale, mid='m-real'):
+            return json.dumps({'version': version, 'message_id': mid, 'text': 'Bonjour', 'locale': locale}).encode()
+
+        # Direct DialogueMessage.parse() check for all versions and modes.
+        with patch.dict(os.environ, {SWITCH_7LANG: 'off'}, clear=True):
+            for ver in (MESSAGE_VERSION, LIO_VERSION, LIO_VERSION_V2, LIO_VERSION_V3, LIO_VERSION_V4):
+                for ok_loc in ('zh', 'en'):
+                    self.assertEqual(DialogueMessage.parse(body(ver, ok_loc), version=ver).locale, ok_loc)
+                for bad_loc in (*EXTRA_LOCALES, 'de', 'ar', 'zh-Hant', ['fr'], None):
+                    with self.assertRaises(InvalidInput, msg=(ver, bad_loc)):
+                        DialogueMessage.parse(body(ver, bad_loc), version=ver)
+
+        with patch.dict(os.environ, ALL_ENV, clear=True):
+            # Legacy DEMO-dialogue-message.1 stays strictly ('zh', 'en').
+            with self.assertRaises(InvalidInput):
+                DialogueMessage.parse(body(MESSAGE_VERSION, 'fr'), version=MESSAGE_VERSION)
+            for ver in (LIO_VERSION, LIO_VERSION_V2, LIO_VERSION_V3, LIO_VERSION_V4):
+                for ok_loc in SUPPORTED_LOCALES:
+                    self.assertEqual(DialogueMessage.parse(body(ver, ok_loc), version=ver).locale, ok_loc)
+                for bad_loc in ('de', 'ar', 'zh-Hant', ['fr'], 123, None):
+                    with self.assertRaises(InvalidInput, msg=(ver, bad_loc)):
+                        DialogueMessage.parse(body(ver, bad_loc), version=ver)
+
+        # Off mode: /v2 and /v4 accept zh/en and reject fr with 400.
+        with patch.dict(os.environ, {SWITCH_7LANG: 'off'}, clear=True):
+            client = make_client(RealParseBoundary())
+            for path, ver in (('/v2/lio/messages', LIO_VERSION_V2), ('/v4/lio/messages', LIO_VERSION_V4)):
+                self.assertEqual(client.post(path, content=body(ver, 'zh'), headers=headers).status_code, 200)
+                self.assertEqual(client.post(path, content=body(ver, 'en'), headers=headers).status_code, 200)
+                self.assertEqual(client.post(path, content=body(ver, 'fr'), headers=headers).status_code, 400)
+
+        # On mode (all 7 locales): /v2 and /v4 accept all 7, reject unsupported/duplicate keys, keep 401 first.
+        with patch.dict(os.environ, ALL_ENV, clear=True):
+            boundary_obj = RealParseBoundary()
+            client = make_client(boundary_obj)
+            for path, ver in (('/v2/lio/messages', LIO_VERSION_V2), ('/v4/lio/messages', LIO_VERSION_V4)):
+                for loc in SUPPORTED_LOCALES:
+                    resp = client.post(path, content=body(ver, loc, f'm-{loc}'), headers=headers)
+                    self.assertEqual(resp.status_code, 200, (path, loc, resp.text))
+                for bad_loc in ('de', 'ar', 'zh-Hant', ['fr']):
+                    resp = client.post(path, content=body(ver, bad_loc), headers=headers)
+                    self.assertEqual(resp.status_code, 400, (path, bad_loc))
+                dup = (f'{{"version":"{ver}","message_id":"m-dup","text":"hi",'
+                       '"locale":"en","locale":"fr"}').encode()
+                self.assertEqual(client.post(path, content=dup, headers=headers).status_code, 400)
+            self.assertEqual(len(boundary_obj.parsed), 14)
+
+            blocked_401 = AccessBlocked(AdmissionDecision(AdmissionStatus.DENIED, AdmissionReason.IDENTITY_INVALID), 'entry')
+            auth_client = make_client(RealParseBoundary(auth_exc=blocked_401))
+            for path, ver in (('/v2/lio/messages', LIO_VERSION_V2), ('/v4/lio/messages', LIO_VERSION_V4)):
+                self.assertEqual(auth_client.post(path, content=body(ver, 'de'), headers=headers).status_code, 401)
+
+        # Partial enabled subset: ja allowed, fr rejected on /v2 and /v4.
+        with patch.dict(os.environ, PARTIAL_ENV, clear=True):
+            client = make_client(RealParseBoundary())
+            for path, ver in (('/v2/lio/messages', LIO_VERSION_V2), ('/v4/lio/messages', LIO_VERSION_V4)):
+                self.assertEqual(client.post(path, content=body(ver, 'ja'), headers=headers).status_code, 200)
+                self.assertEqual(client.post(path, content=body(ver, 'fr'), headers=headers).status_code, 400)
+
+    def test_memory_prose_and_pivot_safety_switches_wired_in_harness(self):
+        from cj_api.lio_memory_prose import MemoryItem, SWITCH as PROSE_SWITCH
+        from cj_api.i18n_locales import SWITCH_PIVOT_SAFETY
+        from cj_api.lio_harness import gate as harness_gate
+
+        item = MemoryItem('src-1', 1, 'travel.pace', 'slow mornings')
+        req_fr = TurnRequest('run-p1', 'scope-p1', 'msg-p1', 'Where should I eat?', 'fr', DAY)
+
+        with patch.dict(os.environ, {**ALL_ENV, PROSE_SWITCH: 'off'}, clear=True):
+            res_off = turn.handle_turn(req_fr, ports(['Try dumplings.'], state=TurnState(memory='given', memory_items=(item,))))
+            self.assertNotIn('slow mornings', str(res_off.trace.get('sections', ())))
+
+        with patch.dict(os.environ, {**ALL_ENV, PROSE_SWITCH: 'on'}, clear=True):
+            res_on = turn.handle_turn(req_fr, ports(['Try dumplings.'], state=TurnState(memory='given', memory_items=(item,))))
+            self.assertIn('slow mornings', res_on.trace['sections'][2]['text'])
+
+            # Strict fail-closed allowlist: only state.memory == 'given' may invoke render_memory_prose.
+            for mem_state in ('', 'not_granted', 'withheld', 'unavailable', 'empty'):
+                with self.subTest(memory_state=mem_state), patch(
+                    'cj_api.lio_memory_prose.render_memory_prose',
+                    side_effect=AssertionError('render_memory_prose must not run'),
+                ):
+                    if mem_state == 'unavailable':
+                        # MEMORY_LINES lacks 'unavailable'; verify it fails closed there without rendering prose.
+                        with self.assertRaises(KeyError):
+                            turn.handle_turn(
+                                req_fr,
+                                ports(['Try dumplings.'], state=TurnState(memory=mem_state, memory_items=(item,))),
+                            )
+                    else:
+                        res_blocked = turn.handle_turn(
+                            req_fr,
+                            ports(['Try dumplings.'], state=TurnState(memory=mem_state, memory_items=(item,))),
+                        )
+                        self.assertNotIn('slow mornings', str(res_blocked.trace.get('sections', ())))
+
+            # Inactive, unconfirmed, inferred, and sensitive items must never leak into prose sections.
+            excluded_items = (
+                MemoryItem('src-inactive', 1, 'travel.pace', 'secret inactive', active=False),
+                MemoryItem('src-unconf', 1, 'travel.pace', 'secret unconfirmed', confirmed=False),
+                MemoryItem('src-inferred', 1, 'travel.pace', 'secret inferred', origin='inferred', confirmed=True),
+                MemoryItem('src-sens-health', 1, 'health.note', 'I have diabetes'),
+                MemoryItem('src-sens-religion', 1, 'diet.rule', 'I am Muslim'),
+            )
+            res_filtered = turn.handle_turn(
+                req_fr,
+                ports(['Try dumplings.'], state=TurnState(memory='given', memory_items=excluded_items)),
+            )
+            filtered_text = str(res_filtered.trace.get('sections', ()))
+            for leaked in ('secret inactive', 'secret unconfirmed', 'secret inferred', 'diabetes', 'Muslim'):
+                self.assertNotIn(leaked, filtered_text)
+
+        emg_req = TurnRequest('run-pv', 'scope-pv', 'msg-pv', 'Appelez une ambulance vite!', 'fr', DAY)
+        for mode in ('off', 'observe', 'on'):
+            with self.subTest(pivot_mode=mode), patch.dict(os.environ, {**ALL_ENV, SWITCH_PIVOT_SAFETY: mode}, clear=True):
+                if mode == 'off':
+                    res = turn.handle_turn(emg_req, ports(['Stay calm.']))
+                    self.assertNotIn('pivot_safety', res.trace)
+                else:
+                    with self.assertLogs('cj_usage.audit', level='INFO') as logs:
+                        res = turn.handle_turn(emg_req, ports(['Stay calm.']))
+                    self.assertEqual(res.trace.get('pivot_safety'), mode)
+                    self.assertTrue(any(f'I18N_PIVOT_SAFETY mode={mode} locale=fr' in line for line in logs.output))
+                    self.assertFalse(any('Appelez une ambulance' in line for line in logs.output))
+                self.assertIn('120', res.reply.text)
+                self.assertEqual(harness_gate._pivot_locale('fr'), 'en')
+
+    def test_provider_tool_turn_schema_supports_7_locales(self):
+        from types import SimpleNamespace
+        from cj_agent.provider import _m4_compact_turn_function, _m4_native_answer_format, _m4_turn_function
+        from cj_api.local_tools import LocalTools
+        tools = [{'function': {'name': 'fact', 'description': 'd', 'parameters': {'type': 'object', 'properties': {}}}}]
+
+        with patch.dict(os.environ, {SWITCH_7LANG: 'off'}, clear=True):
+            self.assertEqual(_m4_native_answer_format('fr')['json_schema']['schema']['required'], ['zh', 'en'])
+
+        with patch.dict(os.environ, ALL_ENV, clear=True):
+            self.assertEqual(_m4_native_answer_format('zh')['json_schema']['schema']['required'], ['zh', 'en'])
+            self.assertEqual(_m4_native_answer_format('en')['json_schema']['schema']['required'], ['zh', 'en'])
+            for loc in EXTRA_LOCALES:
+                fmt = _m4_native_answer_format(loc)['json_schema']['schema']
+                self.assertEqual(fmt['required'], [loc])
+                self.assertEqual(list(fmt['properties']), [loc])
+                fn_schema = _m4_turn_function(tools, True, loc)['function']['parameters']['properties']['answer']
+                self.assertEqual(fn_schema['required'], [loc])
+                compact_schema = _m4_compact_turn_function(tools, True, loc)['function']['parameters']['properties']['answer']
+                self.assertEqual(compact_schema['required'], [loc])
+            self.assertEqual(_m4_native_answer_format('de')['json_schema']['schema']['required'], ['zh', 'en'])
+
+            # LocalTools forwards locale= to parse_turn and emits localized answer text.
+            local = LocalTools()
+            fr_raw = json.dumps({'version': 'MODEL-tool-turn.1', 'kind': 'answer', 'answer': {'fr': 'Bonjour'}, 'calls': []})
+            fake_worker = SimpleNamespace(
+                provider=None,
+                _registered_stream=lambda *args, **kwargs: iter([fr_raw]),
+            )
+            frames = list(local.answer(fake_worker, SimpleNamespace(run_id='r-loc'), [{'role': 'user', 'content': 'hi'}], lio_locale='fr'))
+            self.assertEqual(json.loads(frames[0])['text_en'], 'Bonjour')
+
+            # RealTools forwards ModelInput.lio_locale and returns the localized answer.
+            from test_m4_real_services import KEY, Boundaries, sse
+            from cj_api.local_app import ISSUER, scope_for
+            from cj_api.real_services import RealServices, RealTools
+            fixture = Boundaries('test_native_tool_and_original_receipt')
+            fixture.setUp()
+            self.addCleanup(fixture.tearDown)
+            provider = fixture.provider(sse())
+            subject = 'm4-synthetic-one'
+            subjects = frozenset({subject})
+            real = RealTools(RealServices(provider, KEY, subjects, demo_subjects=subjects, national_subjects=subjects))
+            seen_locales = []
+
+            class RealWorker:
+                lio_planning = None
+                def _model_history(self, *args, **kwargs): pass
+                def _registered_stream(self, original, key, registration, argument, **kwargs):
+                    seen_locales.append(argument.lio_locale)
+                    yield fr_raw
+
+            rw = RealWorker()
+            rw.provider = provider
+            out = list(real.answer(rw, SimpleNamespace(scope=scope_for(ISSUER, subject), run_id='r-real-fr'),
+                                   [{'role': 'user', 'content': 'Bonjour'}], lio_locale='fr'))
+            self.assertEqual(seen_locales, ['fr'])
+            self.assertEqual(''.join(out), 'Bonjour')
+
+        with patch.dict(os.environ, PARTIAL_ENV, clear=True):
+            self.assertEqual(_m4_native_answer_format('ja')['json_schema']['schema']['required'], ['ja'])
+            self.assertEqual(_m4_native_answer_format('fr')['json_schema']['schema']['required'], ['zh', 'en'])
+
 
 class ToolTurnI18nTest(unittest.TestCase):
     def _raw(self, answer, calls=None):

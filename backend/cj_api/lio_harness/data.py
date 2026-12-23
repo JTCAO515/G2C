@@ -142,6 +142,8 @@ class TurnState:
     memory_filtered: bool = False
     safety_profile: object = None  # safety_profile.Profile of this turn, set by step 1 while CJ_LIO_HARNESS_SAFETY_PROFILE is 1 (M-3);
     # the checks of step 6 read it from here instead of building it again
+    # Optional validated MemoryItem tuple used when CJ_LIO_MEMORY_PROSE=on renders MEMORY-RUN-CONSUME@3 prose.
+    memory_items: tuple = ()
 
 
 @dataclass(frozen=True)

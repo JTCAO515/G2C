@@ -107,3 +107,52 @@ def test_p0_4_the_current_message_naming_the_allergy_still_gets_the_dietary_line
     assert status == 'completed'
     assert text.startswith('有食物过敏时不要试吃；交叉接触排除不了，就别点这道菜。\n\n')
     assert '店员' in text  # the existing dietary line is still appended
+
+
+def test_7lang_worker_preserves_locale_appends_en_essentials_and_strips_mixed_en():
+    env = {
+        'CJ_I18N_7LANG': 'on',
+        'CJ_I18N_ENABLED_LOCALES': 'zh,en,fr,ja,ru,es,ko',
+        'CJ_LIO_SAFETY_LINES': '1',
+        'CJ_LIO_ALLERGY_NO_GUARANTEE': '1',
+        'CJ_LIO_PROMPT_TEMPLATE': '1',
+    }
+    cases = (
+        ('fr', 'Bonjour, WiFi ? I lost my passport'),
+        ('ja', '東京駅'),
+        ('ru', 'Привет WiFi'),
+        ('es', 'Hola, ATM ?'),
+        ('ko', '안녕하세요 ATM'),
+    )
+    for locale, question in cases:
+        seen_systems = []
+
+        class RecordingAnswer:
+            def stream(self, messages, system=None):
+                seen_systems.append(system)
+                yield 'Try a small bite first. It is shellfish-free.'
+
+        runs = Service(MemoryRepository(), lambda _: True)
+        worker = RunWorker(
+            scope='scope',
+            messages=Messages(question),
+            runs=runs,
+            provider=RecordingAnswer(),
+            drafts=Drafts(),
+            lio_original=lambda binding, loc=locale: LioOriginal(loc, None),
+            lio_planning=Planning(('My child has a peanut allergy.',)),
+        )
+        with patch.dict(os.environ, env):
+            outcome, = worker.process()
+        text = runs.snapshot(Binding('scope', 'chat', 'g', 'm', 'r', 1)).text
+        assert outcome.status == 'completed'
+        assert seen_systems and f'({locale}).' in seen_systems[0], (locale, seen_systems)
+        assert 'small bite' not in text, (locale, text)
+        assert 'shellfish-free' not in text, (locale, text)
+        if 'passport' in question:
+            assert 'police' in text.casefold() and 'embassy' in text.casefold()
+
+    # Pure Cyrillic/Hangul with CJ_LIO_SAFETY_LINES=1 appends English essentials instead of ''.
+    with patch.dict(os.environ, env):
+        status, text = run('I lost my passport', 'Stay calm.', switch='1', locale='ru', planning=Planning(()))
+    assert status == 'completed' and 'police' in text.casefold() and 'embassy' in text.casefold()

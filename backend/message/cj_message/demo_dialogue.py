@@ -48,9 +48,15 @@ class DialogueMessage:
             optional = {'conversation_id'} if version == LIO_VERSION else {'conversation_id', 'new_conversation'}
             if version == LIO_VERSION_V2:
                 optional = optional | {'chip_ticket'}
+            allowed_locales = ('zh', 'en')
+            if version != MESSAGE_VERSION:
+                from cj_api.i18n_locales import enabled_locales, i18n_7lang_enabled
+                if i18n_7lang_enabled():
+                    allowed_locales = enabled_locales()
             if (type(value) is not dict or not required <= value.keys()
                     or value.keys() - required - optional
-                    or value['version'] != version or value['locale'] not in ('zh', 'en')
+                    or value['version'] != version
+                    or type(value['locale']) is not str or value['locale'] not in allowed_locales
                     or ('new_conversation' in value and (value['new_conversation'] is not True
                                                        or 'conversation_id' in value))):
                 raise InvalidInput('invalid dialogue message fields')

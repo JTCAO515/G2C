@@ -346,6 +346,22 @@ def no_trailing_question_enabled():
     return False
 
 
+def _language_text(locale, *, v2=False):
+    table = V2_LANGUAGE if v2 else LANGUAGE
+    if locale in table:
+        return table[locale]
+    from cj_api.i18n_locales import LANGUAGE_NAMES, i18n_7lang_enabled, normalize_locale
+    if not i18n_7lang_enabled():
+        raise ValueError('unknown answer locale')
+    code = normalize_locale(locale)
+    if code in table:
+        return table[code]
+    name = LANGUAGE_NAMES[code]
+    return (table['en']
+            .replace('Write the whole answer in English.', f'Write the whole answer in {name} ({code}).', 1)
+            .replace('in English only.', f'in {name} only.', 1))
+
+
 def render(locale, *, layout='flat', detailed=False, sources=False, traveler_question=False, tools=False,
            transit=False, dates=None, destination=None, legacy_weather=False, no_destination=False, scene='', dialogue=False):
     """The whole answer system prompt, every rule once, in a fixed order.
@@ -358,10 +374,10 @@ def render(locale, *, layout='flat', detailed=False, sources=False, traveler_que
     """
     if layout not in LAYOUTS:
         raise ValueError('unknown answer layout')
-    if locale not in LANGUAGE:
-        raise ValueError('unknown answer locale')
+    use_v2 = layout == 'flat' and detailed and prompt_v2_enabled()
+    language_text = _language_text(locale, v2=use_v2)
     stop = layout == 'flat' and no_trailing_question_enabled()
-    if layout == 'flat' and detailed and prompt_v2_enabled():
+    if use_v2:
         # #2436: the whole Lab version in place of every fixed section; one-screen and brief answers keep the template.
         host = {'tools': TOOLS if tools else None, 'transit': TRANSIT if transit else None,
                 'sources': SOURCES if sources else None,
@@ -370,7 +386,7 @@ def render(locale, *, layout='flat', detailed=False, sources=False, traveler_que
         for index, paragraph in enumerate(V2_PARAGRAPHS):
             if stop and index == _V2_CLOSING:
                 paragraph = NO_TRAILING
-            parts.append(V2_LANGUAGE[locale] if paragraph is None else paragraph)
+            parts.append(language_text if paragraph is None else paragraph)
             if index == 0 and dialogue:
                 parts += [DIALOGUE, ALLERGY]
             added = host.get(_V2_AFTER.get(index))
@@ -385,7 +401,7 @@ def render(locale, *, layout='flat', detailed=False, sources=False, traveler_que
         parts += [ANSWER, FACTS, ENTRY]
         if transit:
             parts.append(TRANSIT)
-        parts += [SAVING, LANGUAGE[locale], NAMES, OPENING, FORMAT[layout]]
+        parts += [SAVING, language_text, NAMES, OPENING, FORMAT[layout]]
         parts.append(LENGTH[layout] if detailed or layout == 'one-screen' else BRIEF)
         parts += [EMERGENCY, NO_TRAILING if stop else CLOSING[layout], INTERNAL]
         if sources:

@@ -14,7 +14,7 @@ from pydantic import BaseModel,ConfigDict,Field,ValidationError
 from cj_needs.domain import decode,InvalidInput as InvalidProfileInput
 from cj_trip.domain import Conflict as TripConflict,Denied as TripDenied
 
-from .lio_dialogue_routes import _failure,_json,_query,_message
+from .lio_dialogue_routes import _failure,_json,_query,_message,_receive_lio_i18n
 from .message_routes import BodyError,_read_body,_token,message_failure
 from .lio_exploration_policy import _Group
 from .lio_exploration_factors import BY_KEY
@@ -180,7 +180,11 @@ def register_lio_exploration_routes(app,boundary,resolve_runs,trip_cards,profile
         try:
             raw=await _read_body(request,16384)
             muted=lio_muted_reminders.from_request(request)
-            receipt=await run_in_threadpool(boundary.receive_lio,token,raw,prepare_scope=prepare_scope,version=LIO_VERSION_V4,**({'muted':muted} if muted else {}))
+            from .i18n_locales import i18n_7lang_enabled
+            if i18n_7lang_enabled():
+                receipt=await run_in_threadpool(_receive_lio_i18n,boundary,token,raw,prepare_scope=prepare_scope,version=LIO_VERSION_V4,muted=muted)
+            else:
+                receipt=await run_in_threadpool(boundary.receive_lio,token,raw,prepare_scope=prepare_scope,version=LIO_VERSION_V4,**({'muted':muted} if muted else {}))
         except BodyError as error:return _failure(error.status)
         except Exception as error:return _failure(message_failure(request,error,True).status_code)
         accepted(receipt.message_id)

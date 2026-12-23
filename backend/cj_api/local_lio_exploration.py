@@ -267,8 +267,8 @@ class ExplorationPlanning:
         allergic=(safety_lines or no_guarantee) and allergy_context((*(item.text for item in view.originals[-9:]),text))
         # P0-4 (12-08 drill): tasting advice removed when this conversation names a food allergy; then, as on both
         # chains, sentences that vouch for a dish.
-        if safety_lines and allergic:answer=strip_tasting(answer,original.locale)
-        if no_guarantee and allergic:answer=strip_guarantees(answer,original.locale)
+        if safety_lines and allergic:answer=strip_tasting(answer,original.locale,include_en=True)
+        if no_guarantee and allergic:answer=strip_guarantees(answer,original.locale,include_en=True)
         if safety_lines:answer+=supplement(text,answer,original.locale)  # W2-6 (#1733)
         return self._finish(worker,binding,state,answer,scene,original.locale)
 

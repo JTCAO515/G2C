@@ -262,6 +262,20 @@ def asks_about_sources(question):
     return question is not None and _SOURCES_QUESTION.search(question) is not None
 
 
+def _reply_language_line(locale):
+    if locale == 'zh':
+        return ' Reply in Chinese.'
+    from cj_api.i18n_locales import DEFAULT_LOCALES, LANGUAGE_NAMES, i18n_7lang_enabled, normalize_locale
+    if not i18n_7lang_enabled():
+        return ' Reply in English.'
+    code = normalize_locale(locale)
+    if code == 'zh':
+        return ' Reply in Chinese.'
+    if code in DEFAULT_LOCALES:
+        return ' Reply in English.'
+    return f' Reply in {LANGUAGE_NAMES[code]} ({code}).'
+
+
 def answer_prompt(locale, question=None, *, detailed=False, greeting_example=True, sources_example=True,
                   layout='flat'):
     if layout not in LAYOUTS:
@@ -280,9 +294,9 @@ def answer_prompt(locale, question=None, *, detailed=False, greeting_example=Tru
     persona = persona if sources_example else persona.replace(_SOURCES_EXAMPLE, '', 1)
     if layout == 'one-screen':
         return (persona.replace(CLOSING_QUESTION, NO_CLOSING_QUESTION, 1) + identity + ONE_SCREEN_DETAIL
-                + (' Reply in Chinese.' if locale == 'zh' else ' Reply in English.'))
+                + _reply_language_line(locale))
     return (persona + identity + (ANSWER_DETAIL if detailed else '')
-            + (' Reply in Chinese.' if locale == 'zh' else ' Reply in English.'))
+            + _reply_language_line(locale))
 
 
 DISCUSSION_VISIT_VERBS = {

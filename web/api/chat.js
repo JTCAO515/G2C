@@ -358,7 +358,7 @@ function message(value) {
     !value.text.trim() ||
     value.text.includes("\0") ||
     Buffer.byteLength(value.text) > 12000 ||
-    !["en", "zh"].includes(value.locale)
+    !["en", "zh", "fr", "ja", "ru", "es", "ko"].includes(value.locale)
   )
     invalid();
 }

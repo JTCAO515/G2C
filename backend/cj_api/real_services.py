@@ -211,6 +211,8 @@ class ModelInput:
     # #3427: the optional tools of the new chain whose switch is on (convert_currency, the F3 tools, transit_route), as
     # `lio_harness_host.optional_definitions` lists them. Never a wire field; empty leaves the tool list as it is.
     harness_extra_tools:tuple=()
+    # Optional canonical answer locale for 7-lang tool-turn schemas; never a serialized cleanup envelope field.
+    lio_locale:str|None=None
 
 
 def _taxi_destination(data):
@@ -938,6 +940,7 @@ class RealTools:
         # #2687: the supplier's token counts of this call (provider.USAGE_KEYS), filled when the receipt is. Kept apart
         # from `metadata`, which is the receipt and goes into evidence artifacts as it is. The trace reads it (#2646).
         counts={}
+        model_locale = argument.lio_locale if native_turn else None
         rejection_memory=provider.memory if wrapped else None
         if indexed:
             from .rejected_intake_capture import intake_memory_descriptor
@@ -984,6 +987,7 @@ class RealTools:
                         **({'unsettled_answer_limit':operation.command.output_limit} if retain_unsettled else {}),
                         **({'discussion_reply':True} if discussion_handoff else {}),
                         lio_answer=inputs.get('answer_format_profile')=='lio-user.1',
+                        **({'lio_locale':model_locale} if model_locale is not None else {}),
                         **({'effort':inputs['thinking_effort']} if 'thinking_effort' in inputs else {}),
                         usage_out=counts,
                         **({'structured_profile':inputs['structured_profile']} if 'structured_profile' in inputs else {}),
@@ -1408,8 +1412,12 @@ class RealTools:
                 if transit_request:
                     system += ' For current visa-free transit policy use the official entry notice before making policy claims.'
                 if not chinese:
-                    # HK run -41 eval: an English Uber question was answered in Chinese.
-                    system += ' Write the whole answer in English; Chinese appears only in the bold name brackets.'
+                    from .i18n_locales import DEFAULT_LOCALES, LANGUAGE_NAMES, i18n_7lang_enabled, normalize_locale
+                    if i18n_7lang_enabled() and (code := normalize_locale(lio_locale)) not in DEFAULT_LOCALES:
+                        system += f' Write the whole answer in {LANGUAGE_NAMES[code]} ({code}); Chinese appears only in the bold name brackets.'
+                    else:
+                        # HK run -41 eval: an English Uber question was answered in Chinese.
+                        system += ' Write the whole answer in English; Chinese appears only in the bold name brackets.'
         if lio_locale is not None and lio_layout:
             # #2626 (CJ_LIO_MEMORY_STATUS): what the memory data means, for the worker's answer only; off, None adds nothing.
             from cj_message.lio_plan_memory import status_prompt
@@ -1469,6 +1477,11 @@ class RealTools:
         answer_after_empty_fact = False
         # #2432: a Lio turn that repeated a query already answered gets no new lookup; the next turn may only answer.
         answer_after_duplicate = False
+        parse_loc = None
+        if lio_locale is not None:
+            from .i18n_locales import i18n_7lang_enabled, normalize_locale
+            if i18n_7lang_enabled():
+                parse_loc = normalize_locale(lio_locale)
         for round_index in range(turns):
             if message_refs:worker._model_history(binding,messages,system,message_refs=message_refs)
             else:worker._model_history(binding,messages,system)
@@ -1478,7 +1491,8 @@ class RealTools:
                 ModelInput(messages,system,worker.provider,native_reply,
                     final_answer=answer_only or round_index==turns-1 or len(seen)==tool_limit,turn_profile=profile,
                     lio_answer=lio_locale is not None,national=national,confirmed_destination=city is not None,
-                    retain_unsettled_answer=lio_locale is not None and not transit_request))
+                    retain_unsettled_answer=lio_locale is not None and not transit_request,
+                    lio_locale=parse_loc))
             if incremental:
                 raw=None
                 saw_answer = False
@@ -1500,9 +1514,11 @@ class RealTools:
                 try:
                     raw=''.join(chunks)
                 except CompleteUnsettledTurn as answer:
-                    raise CompleteUnsettledAnswer(answer.turn.answer_zh if chinese else answer.turn.answer_en) from answer
+                    chosen = (answer.turn.answer_for(parse_loc) if parse_loc is not None
+                              else (answer.turn.answer_zh if chinese else answer.turn.answer_en))
+                    raise CompleteUnsettledAnswer(chosen) from answer
             names=self.names|{'visitor_fact'}if national and 'fact'in self.names else self.names
-            try:turn=parse_turn(raw.encode(),names)
+            try:turn=parse_turn(raw.encode(),names,locale=parse_loc)
             except ValueError as error:
                 # parse_turn exposes only these fixed contract codes. Never log
                 # model values, exception text or Memory-bearing output.
@@ -1514,7 +1530,8 @@ class RealTools:
                     binding.run_id,code,len(raw),hashlib.sha256(raw.encode('utf-8','surrogatepass')).hexdigest())
                 raise ProviderUnknown('live model tool turn unavailable') from None
             if not turn.calls:
-                answer = turn.answer_zh if chinese else turn.answer_en
+                answer = (turn.answer_for(parse_loc) if parse_loc is not None
+                          else (turn.answer_zh if chinese else turn.answer_en))
                 yield _lio_transit_answer(chinese, transit_evidence) if transit_request else answer
                 return
             if answer_only:

@@ -65,17 +65,36 @@ def safety_gate(request, state, profile=None):
                 food_allergy=food_allergy(request, state, profile), notice=found)
 
 
+def _pivot_locale(locale):
+    """Resolve safety-line language; enforces reviewed 'en' pivot for non-zh/en locales."""
+    if locale == 'zh':
+        return 'zh'
+    if locale == 'en':
+        return 'en'
+    from ..i18n_locales import SUPPORTED_LOCALES, i18n_7lang_enabled, pivot_safety_mode
+    mode = pivot_safety_mode()
+    if mode != 'off':
+        import logging
+        safe_locale = locale if locale in SUPPORTED_LOCALES else 'other'
+        logging.getLogger('cj_usage.audit').info(
+            'I18N_PIVOT_SAFETY mode=%s locale=%s i18n=%s action=pivot_en',
+            mode, safe_locale, 'on' if i18n_7lang_enabled() else 'off',
+        )
+    return 'en'
+
+
 def fixed_lines(request, gate):
     """The reviewed lines for what the gate found in this message, word for word, most urgent first. A decline: the
     single sentence selected by gate.keys (#2990). Any answer language other than Chinese gets English."""
+    locale = _pivot_locale(request.locale)
     if gate.risk == 'decline':
         from ..lio_safety_gate import decline_line
-        return decline_line(gate.keys, request.locale)
+        return decline_line(gate.keys, locale)
     from ..lio_safety_gate import LEAD_KEYS, lead_kept, recognise
     # A gate made by hand (a test, a caller that only knows the risk) carries no kinds: read them from the message.
     keys = (*gate.keys, *gate.notice) if LEAD_KEYS.intersection(gate.keys) else recognise(request.text)
     # Coordinator 1279: main's lines first, word for word; a line only #3079's patterns add comes after them.
-    return lead_kept(keys, request.text, request.locale)
+    return lead_kept(keys, request.text, locale)
 
 
 def notice_lines(request, gate):
@@ -84,7 +103,7 @@ def notice_lines(request, gate):
     if not gate.notice or gate.risk is not None:
         return ''
     from ..lio_safety_gate import lead
-    return lead(gate.notice, request.text, request.locale)
+    return lead(gate.notice, request.text, _pivot_locale(request.locale))
 
 
 def card_domains_to_leave_out(gate):
@@ -183,7 +202,7 @@ def supplement_lines(text, request, gate):
     the tier is chosen, so verification never counts these lines as the model's."""
     from cj_message.lio_safety import REQUIREMENTS, _applies, _present
     from ..lio_safety_constraints import normalize
-    locale = 'zh' if request.locale == 'zh' else 'en'
+    locale = _pivot_locale(request.locale)
     # The gate matched on the normalised text, so the lines are asked for with the same text.
     question, missing = normalize(request.text), []
     for requirement in REQUIREMENTS:
