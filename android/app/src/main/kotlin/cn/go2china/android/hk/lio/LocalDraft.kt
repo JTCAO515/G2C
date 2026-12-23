@@ -18,13 +18,33 @@ private const val MAX_DRAFT = 1_048_576
 private const val IV_BYTES = 12
 private const val TAG_BYTES = 16
 
-/** A single default conversation. Drafts have no message ID and cannot authorize a send. */
-internal class LocalDraft(
+/** Encrypted per-account draft. Null `conversationId` targets the default single chat (`lio-draft-v1-`). */
+internal class LocalDraft private constructor(
     private val client: HkClient,
     private val directory: File,
+    conversationId: String?,
     private val key: (alias: String, create: Boolean) -> SecretKey,
 ) {
-    private val name = "lio-draft-v1-" + digest(client.scope.toByteArray())
+    constructor(
+        client: HkClient,
+        directory: File,
+        key: (alias: String, create: Boolean) -> SecretKey,
+    ) : this(client, directory, null, key)
+
+    companion object {
+        fun forConversation(
+            client: HkClient,
+            directory: File,
+            conversationId: String?,
+            key: (alias: String, create: Boolean) -> SecretKey,
+        ): LocalDraft = LocalDraft(client, directory, conversationId, key)
+    }
+
+    private val name = if (conversationId == null) {
+        "lio-draft-v1-" + digest(client.scope.toByteArray())
+    } else {
+        "lio-draft-v2-" + digest((client.scope + "\u0000" + cid(conversationId)).toByteArray())
+    }
     private val record = File(directory, name)
     private var pending: String? = null
     private var revision = 0L

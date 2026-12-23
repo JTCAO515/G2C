@@ -1,5 +1,7 @@
 package cn.go2china.android.hk.lio
 
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import cn.go2china.android.journey.field
 import cn.go2china.android.journey.obj
@@ -52,5 +54,83 @@ class ReplyPresentationTest {
         val mixed = styledReply("**故宫** [other](g2c-place-test:anything)")
         assertEquals("故宫 [other](g2c-place-test:anything)", mixed.text)
         assertTrue(mixed.getLinkAnnotations(0, mixed.length).isEmpty())
+    }
+
+    @Test fun fullMarkdownSupportsBlocksInlineAndSafeLinkTextWithoutAutoLaunch() {
+        val source = """
+            # 北京攻略
+
+            ## 上午安排
+            ### 核心景点
+            - **故宫** [官网](https://www.dpm.org.cn/)
+              - *景山公园* 俯瞰全景
+            1. 使用 `GET /v4/lio/timeline` 核对
+            2. 跳过 [坏链接](javascript:alert(1)) 与 [伪造](g2c-place-fake:pl_bj_gugong)
+
+            > 请以当日官方公告为准。
+
+            第1天：中轴线漫步
+        """.trimIndent()
+        val blocks = parseReplyMarkdown(source)
+        assertEquals(1, (blocks[0] as MarkdownBlock.Heading).level)
+        assertEquals(2, (blocks[1] as MarkdownBlock.Heading).level)
+        assertEquals(3, (blocks[2] as MarkdownBlock.Heading).level)
+        val firstBullet = blocks[3] as MarkdownBlock.BulletListItem
+        assertEquals(0, firstBullet.indent)
+        assertTrue(firstBullet.content.text.contains("www.dpm.org.cn"))
+        assertTrue(firstBullet.content.spanStyles.any { it.item.fontWeight == FontWeight.Bold })
+        val nestedBullet = blocks[4] as MarkdownBlock.BulletListItem
+        assertEquals(1, nestedBullet.indent)
+        assertTrue(nestedBullet.content.spanStyles.any { it.item.fontStyle == FontStyle.Italic })
+        val ordered1 = blocks[5] as MarkdownBlock.OrderedListItem
+        assertEquals(1, ordered1.ordinal)
+        assertTrue(ordered1.content.spanStyles.any { it.item.fontFamily == FontFamily.Monospace })
+        val ordered2 = blocks[6] as MarkdownBlock.OrderedListItem
+        assertFalse(ordered2.content.text.contains("javascript"))
+        assertFalse(ordered2.content.text.contains("g2c-place"))
+        assertTrue(blocks[7] is MarkdownBlock.BlockQuote)
+        assertTrue((blocks[8] as MarkdownBlock.Paragraph).isSectionHeading)
+
+        val rendered = renderReplyMarkdown(source)
+        assertTrue(rendered.getLinkAnnotations(0, rendered.length).isEmpty())
+        assertFalse(rendered.text.contains("javascript:"))
+        assertFalse(rendered.text.contains("g2c-place-fake"))
+        assertTrue(rendered.text.contains("故宫"))
+        assertTrue(rendered.text.contains("│ 请以当日官方公告为准。"))
+    }
+
+    @Test fun fullMarkdownDropsUnclosedMarkersAndHandlesHostileInputsSafely() {
+        val unclosedBold = parseInlineMarkdown("注意 **未闭合内容")
+        assertFalse(unclosedBold.text.contains("**"))
+        assertEquals("注意 未闭合内容", unclosedBold.text)
+
+        val unclosedItalic = parseInlineMarkdown("查看 *景山公园")
+        assertFalse(unclosedItalic.text.contains("*"))
+        assertEquals("查看 景山公园", unclosedItalic.text)
+
+        val unclosedCode = parseInlineMarkdown("示例 `code")
+        assertFalse(unclosedCode.text.contains("`"))
+        assertEquals("示例 code", unclosedCode.text)
+
+        val arithmetic = parseInlineMarkdown("步行 2 * 3 分钟")
+        assertEquals("步行 2 * 3 分钟", arithmetic.text)
+
+        val escaped = parseInlineMarkdown("""\*literal\* and \`tick\`""")
+        assertEquals("*literal* and `tick`", escaped.text)
+
+        val triple = parseInlineMarkdown("***重点***")
+        assertEquals("重点", triple.text)
+        assertTrue(triple.spanStyles.any { it.item.fontWeight == FontWeight.Bold && it.item.fontStyle == FontStyle.Italic })
+
+        val badLink = parseInlineMarkdown("[官网](https://user:pass@example.org/) [http](http://example.org/) [broken](https://example.org")
+        assertFalse(badLink.text.contains("user:pass"))
+        assertFalse(badLink.text.contains("http://"))
+        assertTrue(badLink.getLinkAnnotations(0, badLink.length).isEmpty())
+
+        val html = parseInlineMarkdown("<script>alert(1)</script>")
+        assertEquals("<script>alert(1)</script>", html.text)
+
+        val hostile = parseReplyMarkdown("\u0000😀 **a\r\n***\r\n> \u0000quote")
+        assertFalse(hostile.any { it.toString().contains("\u0000") })
     }
 }

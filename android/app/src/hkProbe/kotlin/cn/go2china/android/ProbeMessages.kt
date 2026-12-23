@@ -43,6 +43,10 @@ internal class ProbeMessages(private val mode: ProbeMode, scope: String, card: J
     private val originals = mutableMapOf<String, JsonObject>()
     private val receipts = mutableMapOf<String, JsonObject>()
     private val support = mutableSetOf<String>()
+    private val archivedMeta = mutableListOf<JsonObject>()
+    private val archivedThreads = mutableMapOf<String, List<JsonObject>>()
+    var failNextArchiveList = false
+    var failNextArchiveDetail = false
 
     init {
         if (answers != null) {
@@ -52,6 +56,7 @@ internal class ProbeMessages(private val mode: ProbeMode, scope: String, card: J
             record(progress.waiting)
         } else if (mode == ProbeMode.History) {
             seedHistory()
+            seedArchive(scope)
         } else if (mode == ProbeMode.Beijing) {
             val row = probeExample("lio-examples.json")["en"].obj()["messages"].asJsonArray.single().obj()
             record(row)
@@ -62,6 +67,85 @@ internal class ProbeMessages(private val mode: ProbeMode, scope: String, card: J
             require(page.text("conversation_id") == "lio-dialogue-" + "a".repeat(32))
             page["messages"].asJsonArray.forEach { record(it.obj()) }
         }
+    }
+
+    /** Synthetic multi-session archive for History mode (25 archived + 1 original = 26 rows across 2 pages). */
+    private fun seedArchive(scope: String) {
+        val topics = listOf(
+            "北京胡同半日漫步" to "从南锣鼓巷步行至什刹海",
+            "上海外滩夜游" to "黄浦江沿线夜景与地铁末班",
+            "西安兵马俑预约" to "提前实名预约与直通车提示",
+            "成都茶馆与川菜" to "人民公园早茶与微辣点餐",
+            "杭州西湖骑行" to "断桥至杨公堤环湖路线",
+        )
+        for (index in 1..25) {
+            val archiveId = "lio-dialogue-" + digest("lio-archive\u0000$scope\u0000$index".encodeToByteArray()).take(32)
+            val (baseTitle, baseSummary) = topics[(index - 1) % topics.size]
+            val msgCount = if (index == 1) 25 else 2 + (index % 5)
+            val day = (25 - (index % 20)).toString().padStart(2, '0')
+            val meta = JsonObject().apply {
+                addProperty("conversation_id", archiveId)
+                addProperty("title", if (index == 25) null else "$baseTitle #$index")
+                addProperty("summary", baseSummary)
+                addProperty("updated_at", "2026-11-${day}T10:30:00Z")
+                addProperty("message_count", msgCount)
+                addProperty("original", false)
+                addProperty("timeline_version", 4)
+            }
+            archivedMeta += meta
+            archivedThreads[archiveId] = (1..msgCount).map { step ->
+                val tag = "A${index.toString().padStart(2, '0')}-${step.toString().padStart(2, '0')}"
+                completed(
+                    mid = "archive:${archiveId.takeLast(8)}:$tag",
+                    text = "$tag · $baseTitle 第 $step 问",
+                    answer = "### $baseTitle\n\n- 离线归档示例 #$step\n- **要点**：$baseSummary\n\n> 只读演示，未请求 AI。",
+                )
+            }
+        }
+    }
+
+    private fun conversations(path: String): HkResponse {
+        if (failNextArchiveList) {
+            failNextArchiveList = false
+            return probeError(503, "unavailable")
+        }
+        val fields = mutableMapOf<String, String>()
+        val query = path.substringAfter('?', "")
+        if (query.isNotEmpty()) for (entry in query.split('&')) {
+            val name = entry.substringBefore('=')
+            require(name in setOf("limit", "cursor") && name !in fields)
+            val value = URLDecoder.decode(entry.substringAfter('=', ""), "UTF-8")
+            require(value.isNotBlank())
+            fields[name] = value
+        }
+        val limit = fields["limit"]?.toIntOrNull() ?: 20
+        require(limit in 1..20)
+        val all = buildList {
+            if (history.isNotEmpty()) {
+                add(JsonObject().apply {
+                    addProperty("conversation_id", cid)
+                    addProperty("title", if (mode == ProbeMode.History) "当前主对话 · 45 条示例" else "当前主对话")
+                    addProperty("summary", history.last().text("text").take(80))
+                    addProperty("updated_at", "2026-12-23T08:00:00Z")
+                    addProperty("message_count", history.size)
+                    addProperty("original", true)
+                    addProperty("timeline_version", 4)
+                })
+            }
+            addAll(archivedMeta)
+        }
+        val start = fields["cursor"]?.let { cursor ->
+            val idx = all.indexOfFirst { it.text("conversation_id") == cursor }
+            require(idx >= 0)
+            idx
+        } ?: 0
+        val end = (start + limit).coerceAtMost(all.size)
+        val nextCursor = if (end < all.size) all[end].text("conversation_id") else null
+        return probeReply(JsonObject().apply {
+            addProperty("version", "LIO-conversations.1")
+            add("conversations", JsonArray().apply { all.subList(start, end).forEach { add(it) } })
+            if (nextCursor != null) addProperty("next_cursor", nextCursor) else add("next_cursor", JsonNull.INSTANCE)
+        })
     }
 
     // Five prompts for each of the nine stops, with a stable cursor distinct from display text.
@@ -103,17 +187,30 @@ internal class ProbeMessages(private val mode: ProbeMode, scope: String, card: J
             fields[name] = value
         }
         val selected = fields["conversation_id"]
-        require(selected == null || selected == cid)
+        val sourceRows: List<JsonObject>
+        val resolvedCid: String?
+        if (selected == null || selected == cid) {
+            sourceRows = history
+            resolvedCid = cid.takeIf { history.isNotEmpty() }
+        } else {
+            val archived = archivedThreads[selected] ?: throw IllegalArgumentException("Unknown conversation")
+            if (failNextArchiveDetail && fields.containsKey("before")) {
+                failNextArchiveDetail = false
+                return probeError(503, "unavailable")
+            }
+            sourceRows = archived
+            resolvedCid = selected
+        }
         val end = fields["before"]?.let { cursor ->
-            history.indexOfFirst { it.text("message_id") == cursor }.also { require(it >= 0) }
-        } ?: history.size
-        if (progress != null && end == history.size) history[history.lastIndex] = progress.current()
+            sourceRows.indexOfFirst { it.text("message_id") == cursor }.also { require(it >= 0) }
+        } ?: sourceRows.size
+        if (progress != null && resolvedCid == cid && end == history.size) history[history.lastIndex] = progress.current()
         val start = (end - PAGE_SIZE).coerceAtLeast(0)
         return probeReply(JsonObject().apply {
             addProperty("version", "LIO-timeline.4")
-            addProperty("conversation_id", cid.takeIf { history.isNotEmpty() })
-            add("messages", JsonArray().apply { history.subList(start, end).forEach { add(it) } })
-            addProperty("next_before", if (start > 0) history[start].text("message_id") else null)
+            addProperty("conversation_id", resolvedCid)
+            add("messages", JsonArray().apply { sourceRows.subList(start, end).forEach { add(it) } })
+            addProperty("next_before", if (start > 0) sourceRows[start].text("message_id") else null)
         })
     }
 
@@ -122,6 +219,8 @@ internal class ProbeMessages(private val mode: ProbeMode, scope: String, card: J
         val route = request.method + " " + request.path
         if (mode == ProbeMode.Legacy) return legacy(route)
         return when {
+            request.method == "GET" && request.path.substringBefore('?') == "/v4/lio/conversations" ->
+                conversations(request.path)
             progress != null && route == "POST /v2/run-cancellations" -> {
                 val reference = originals.getValue(progress.waiting.text("message_id"))
                 progress.cancel(request, reference).also { history[history.lastIndex] = progress.current() }

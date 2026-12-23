@@ -36,13 +36,23 @@ import kotlinx.coroutines.flow.first
 import java.io.IOException
 
 @Composable
-internal fun HkLioScreen(client: HkClient, language: String) {
-    key(client) { LioConversation(client, language) }
+internal fun HkLioScreen(
+    client: HkClient,
+    language: String,
+    archiveConfig: LioArchiveConfig = LioArchiveConfig(),
+    cardActions: LioCardActions = LioCardActions(),
+) {
+    key(client) { LioConversation(client, language, archiveConfig, cardActions) }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun LioConversation(client: HkClient, language: String) {
+private fun LioConversation(
+    client: HkClient,
+    language: String,
+    archiveConfig: LioArchiveConfig,
+    cardActions: LioCardActions,
+) {
     if (!client.isCurrent()) return
     val dir = LocalContext.current.noBackupFilesDir
     val service = remember { LioChat(client, dir) }
@@ -52,14 +62,28 @@ private fun LioConversation(client: HkClient, language: String) {
     val keyboard = LocalSoftwareKeyboardController.current
     var busy by remember { mutableStateOf(false) }
     var snapshot by remember { mutableStateOf<LioPage?>(null) }
+    var resumedConversationId by remember { mutableStateOf<String?>(null) }
+    var resumedVersion by remember { mutableStateOf(4) }
     var notice by remember { mutableStateOf(Notice.Ready) }
     val nav = LocalAppNavigation.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val active = lifecycle.currentStateAsState().value == Lifecycle.State.RESUMED
     val compact = LocalConfiguration.current.screenHeightDp < 640
-    val draft = rememberChatDraft(client)
+    val draft = rememberChatDraft(client, resumedConversationId)
+    val archiveStore = remember(client, service, archiveConfig) {
+        val source = archiveConfig.source ?: WireArchiveSource(client, service) {
+            if (draft.ready && draft.text.isNotEmpty()) {
+                listOf(ArchiveLocalDraft(resumedConversationId, draft.text))
+            } else emptyList()
+        }
+        LioArchiveStore(client, source, resumedConversationId)
+    }
+    DisposableEffect(archiveStore) {
+        onDispose { archiveStore.clear(revoke = true) }
+    }
     val input = remember { FocusRequester() }
     var history by remember { mutableStateOf(false) }
+    var showArchive by remember { mutableStateOf(false) }
     var earlierFailed by remember { mutableStateOf(false) }
     var earlierTarget by remember { mutableStateOf<String?>(null) }
     var offer by remember { mutableStateOf<String?>(null) }
@@ -81,10 +105,12 @@ private fun LioConversation(client: HkClient, language: String) {
         }
     }
     val page = snapshot
+    val inArchivedChat = resumedConversationId != null
     val pending = page?.messages?.any { it.pending } == true
     fun tr(zh: String, en: String) = language.t(zh, en)
     val canSend = page != null && !busy && !pending && notice == Notice.Ready && active &&
-        draft.ready && draft.text.isNotBlank() && nav.canSendToLio
+        draft.ready && draft.text.isNotBlank() && nav.canSendToLio &&
+        (!inArchivedChat || archiveConfig.onSendToArchived != null)
 
     fun put(text: String) {
         if (busy || !draft.ready || !client.isCurrent()) return
@@ -173,6 +199,16 @@ private fun LioConversation(client: HkClient, language: String) {
         if (busy || !client.isCurrent() || !active) return
         val text = draft.text
         if (sending && (!canSend || !nav.canSendToLio || !draft.takeForSend())) return
+        val targetArchivedId = resumedConversationId
+        val targetArchivedVersion = resumedVersion
+        if (sending && targetArchivedId != null) {
+            val scopedSender = archiveConfig.onSendToArchived
+            if (scopedSender == null || !scopedSender(targetArchivedId, text)) {
+                if (!draft.returnRejected(text)) offer = text
+                notice = Notice.Refused
+            }
+            return
+        }
         busy = true
         watching = null
         earlierFailed = false
@@ -191,6 +227,7 @@ private fun LioConversation(client: HkClient, language: String) {
                     when {
                         sending && !nav.canSendToLio -> LioChat.View(Notice.Refused)
                         sending -> service.send(text, language, requireNotNull(page))
+                        targetArchivedId != null -> LioChat.View(Notice.Ready, service.page(targetArchivedId, null, targetArchivedVersion))
                         probe && page != null -> service.progress(page)
                         else -> service.refresh()
                     }
@@ -211,7 +248,7 @@ private fun LioConversation(client: HkClient, language: String) {
             } finally {
                 busy = false
             }
-            if (!client.isCurrent()) return@launch
+            if (!client.isCurrent() || resumedConversationId != targetArchivedId) return@launch
             notice = result.notice
             if (probe && result.notice in setOf(Notice.Offline, Notice.Invalid, Notice.Disabled)) {
                 // A failed read says nothing about the original send. Keep the pending turn for a user retry.
@@ -235,10 +272,26 @@ private fun LioConversation(client: HkClient, language: String) {
         }
     }
 
+    fun returnToMainChat() {
+        if (!client.isCurrent() || busy) return
+        resumedConversationId = null
+        resumedVersion = 4
+        archiveStore.setActiveConversation(null)
+        snapshot = null
+        earlierFailed = false
+        earlierTarget = null
+        readingHistory = false
+        followId = null
+        watching = null
+        paused = false
+        notice = Notice.Ready
+        fetch()
+    }
+
     // Follow only after an explicit Progress tap. Never poll an ambiguous send or submit a second question.
-    LaunchedEffect(watching, active, history, offer, busy) {
+    LaunchedEffect(watching, active, history, showArchive, offer, busy) {
         val target = watching ?: return@LaunchedEffect
-        if (!active || history || offer != null || busy) {
+        if (!active || history || showArchive || offer != null || busy || resumedConversationId != null) {
             paused = true
             watching = null
             return@LaunchedEffect
@@ -292,9 +345,45 @@ private fun LioConversation(client: HkClient, language: String) {
         }
     }
 
+    if (showArchive) {
+        LioChatArchiveSheet(
+            client = client,
+            store = archiveStore,
+            language = language,
+            close = { showArchive = false },
+            onResume = { selection ->
+                showArchive = false
+                if (!client.isCurrent()) return@LioChatArchiveSheet
+                if (selection.conversationId == null) {
+                    returnToMainChat()
+                } else {
+                    resumedConversationId = selection.conversationId
+                    resumedVersion = selection.timelineVersion
+                    archiveStore.setActiveConversation(selection.conversationId)
+                    earlierFailed = false
+                    earlierTarget = null
+                    readingHistory = true
+                    followId = null
+                    watching = null
+                    paused = false
+                    notice = Notice.Ready
+                    snapshot = selection.cachedPage
+                    if (selection.cachedPage == null) fetch()
+                }
+            },
+        )
+        return
+    }
+
     if (history && page != null) {
-        HistoryList(page, language, !pending && notice == Notice.Ready, dismiss = { history = false },
-            earlier = ::loadEarlier) { index ->
+        HistoryList(
+            page = page,
+            language = language,
+            canLoadOlder = !pending && notice == Notice.Ready,
+            dismiss = { history = false },
+            earlier = ::loadEarlier,
+            openArchive = { showArchive = true },
+        ) { index ->
             history = false
             earlierTarget = null
             readingHistory = true
@@ -319,9 +408,27 @@ private fun LioConversation(client: HkClient, language: String) {
         if (!keyboardVisible) {
             val pose = if (!active || paused || notice != Notice.Ready) Portrait.Idle
                 else page?.messages?.firstOrNull { it.pending }?.portrait() ?: Portrait.Idle
-            LioHeader(language, pose, active && !history && offer == null, compact,
-                canBrowse = !busy && !page?.messages.isNullOrEmpty(), canRefresh = !busy,
-                history = { history = true }, refresh = { fetch() })
+            LioHeader(language, pose, active && !history && !showArchive && offer == null, compact,
+                canBrowse = !busy, canRefresh = !busy,
+                history = { if (page?.messages.isNullOrEmpty()) showArchive = true else history = true },
+                refresh = { fetch() })
+        }
+        if (inArchivedChat && !keyboardVisible) {
+            Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = RoundedCornerShape(12.dp)) {
+                Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        if (archiveConfig.onSendToArchived == null) {
+                            tr("已恢复旧对话（只读预览，未新建重复会话）", "Viewing past chat (read-only · no duplicate created)")
+                        } else {
+                            tr("已恢复旧对话", "Resumed past chat")
+                        },
+                        Modifier.weight(1f),
+                        style = MaterialTheme.typography.labelMedium,
+                    )
+                    TextButton(::returnToMainChat, enabled = !busy) { Text(tr("返回主对话", "Main chat")) }
+                }
+            }
         }
         if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         val hint = when (notice) {
@@ -360,6 +467,13 @@ private fun LioConversation(client: HkClient, language: String) {
             state = list,
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            if (page != null && page.messages.isNotEmpty() && page.nextBefore != null && !pending && notice == Notice.Ready) {
+                item(key = "lio-earlier-messages") {
+                    OutlinedButton(::loadEarlier, enabled = !busy, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                        Text(tr("更早的消息", "Earlier messages"))
+                    }
+                }
+            }
             if (page == null || page.messages.isEmpty()) item {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     if (hint != null) Text(hint, color = MaterialTheme.colorScheme.error)
@@ -368,7 +482,7 @@ private fun LioConversation(client: HkClient, language: String) {
                             Text(if (hint == null) tr("打开对话", "Open chat") else tr("核对", "Check"))
                         }
                     }
-                    if (hint == null && !busy) ChatWelcome(language, compact, page != null, ::put)
+                    if (hint == null && !busy && !inArchivedChat) ChatWelcome(language, compact, page != null, ::put)
                 }
             }
             items(page?.messages.orEmpty(), key = { it.messageId }) { message ->
@@ -382,7 +496,7 @@ private fun LioConversation(client: HkClient, language: String) {
                     }
                     if (message.status != "failed" && message.answer.isNotEmpty()) {
                         ReplyBody(message, language, message === page?.messages?.lastOrNull() &&
-                            message.status == "completed" && !pending && !busy, ::put)
+                            message.status == "completed" && !pending && !busy && !inArchivedChat, ::put)
                     }
                     message.itinerary?.let { ChatPlan(it, language, ::put) }
                     if (message.pending) Text(when {
@@ -408,7 +522,8 @@ private fun LioConversation(client: HkClient, language: String) {
                     }
                     key(page) {
                         LioReplyActions(service, requireNotNull(page), message, language, enabled = !busy,
-                            onInspect = { if (watching != null) paused = true; watching = null }, put = ::put)
+                            onInspect = { if (watching != null) paused = true; watching = null },
+                            put = ::put, cardActions = cardActions)
                     }
                 }
             }

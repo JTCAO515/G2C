@@ -96,11 +96,13 @@ internal class ChatDraft(private val store: LocalDraft, private val scope: Corou
 }
 
 @Composable
-internal fun rememberChatDraft(client: HkClient): ChatDraft {
+internal fun rememberChatDraft(client: HkClient, conversationId: String? = null): ChatDraft {
     val dir = LocalContext.current.noBackupFilesDir
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val jobs = rememberCoroutineScope()
-    val draft = remember(client) { ChatDraft(LocalDraft(client, dir, ::draftKey), jobs) }
+    val draft = remember(client, conversationId) {
+        ChatDraft(LocalDraft.forConversation(client, dir, conversationId, ::draftKey), jobs)
+    }
     LaunchedEffect(draft) { draft.restore() }
     DisposableEffect(lifecycle, draft) {
         val observer = LifecycleEventObserver { _, event ->

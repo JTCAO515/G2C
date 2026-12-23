@@ -51,7 +51,13 @@ internal fun LioHeader(
 
 @Composable
 internal fun HistoryList(
-    page: LioPage, language: String, canLoadOlder: Boolean, dismiss: () -> Unit, earlier: () -> Unit, jump: (Int) -> Unit,
+    page: LioPage,
+    language: String,
+    canLoadOlder: Boolean,
+    dismiss: () -> Unit,
+    earlier: () -> Unit,
+    openArchive: (() -> Unit)? = null,
+    jump: (Int) -> Unit,
 ) {
     var search by remember { mutableStateOf("") }
     val results = page.messages.withIndex().filter {
@@ -59,7 +65,17 @@ internal fun HistoryList(
     }.asReversed()
     AlertDialog(
         onDismissRequest = dismiss,
-        title = { Text(language.t("历史消息", "Chat history")) },
+        title = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(language.t("历史消息", "Chat history"), Modifier.weight(1f))
+                if (openArchive != null) {
+                    TextButton({
+                        dismiss()
+                        openArchive()
+                    }) { Text(language.t("全部对话", "Past chats")) }
+                }
+            }
+        },
         text = {
             Column {
                 OutlinedTextField(search, { search = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
@@ -69,8 +85,12 @@ internal fun HistoryList(
                     itemsIndexed(results, key = { _, entry -> entry.value.messageId }) { _, entry ->
                         Column(Modifier.fillMaxWidth().clickable { jump(entry.index) }.padding(vertical = 12.dp)) {
                             Text(entry.value.text, maxLines = 2, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.Medium)
-                            if (entry.value.status == "completed") Text(replyText(entry.value.answer), maxLines = 1,
-                                overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            if (entry.value.status == "completed") Text(
+                                remember(entry.value.answer) { renderReplyMarkdown(entry.value.answer) },
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         }
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     }

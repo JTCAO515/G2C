@@ -22,7 +22,7 @@ private enum class Detail { Support, Status, Progress, Draft, Stop }
 @Composable
 internal fun LioReplyActions(
     service: LioChat, page: LioPage, message: LioMessage, language: String, enabled: Boolean,
-    onInspect: () -> Unit, put: (String) -> Unit,
+    onInspect: () -> Unit, put: (String) -> Unit, cardActions: LioCardActions = LioCardActions(),
 ) {
     val client = requireNotNull(page.session)
     val nav = LocalAppNavigation.current
@@ -94,7 +94,7 @@ internal fun LioReplyActions(
         }
     }
 
-    if (showCards) AnswerDetails(page, message, language, close = { showCards = false }, put = put)
+    if (showCards) AnswerDetails(page, message, language, close = { showCards = false }, put = put, cardActions = cardActions)
     val detail = showing ?: return
     if (!client.isCurrent()) return
     val support = detail == Detail.Support

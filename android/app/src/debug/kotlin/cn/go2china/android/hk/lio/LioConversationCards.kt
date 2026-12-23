@@ -95,7 +95,7 @@ private fun Starter(icon: ImageVector, title: String, subtitle: String, select: 
 internal fun ReplyBody(message: LioMessage, language: String, interactive: Boolean, put: (String) -> Unit) {
     val palette = MaterialTheme.colorScheme
     if (message.sections.isEmpty() || message.pending) {
-        Text(replyText(message.answer))
+        ReplyMarkdown(message.answer)
         return
     }
     val groups = message.sections.mapNotNull { it.group }
@@ -104,16 +104,16 @@ internal fun ReplyBody(message: LioMessage, language: String, interactive: Boole
     for (section in message.sections) {
         val group = section.group
         when {
-            !interactive || section.kind == ReplySection.Kind.Body -> Text(replyText(section.plainText()))
-            section.kind == ReplySection.Kind.Emphasis -> Text(replyText(section.text), style = MaterialTheme.typography.titleMedium)
+            !interactive || section.kind == ReplySection.Kind.Body -> ReplyMarkdown(section.plainText())
+            section.kind == ReplySection.Kind.Emphasis -> Text(renderReplyMarkdown(section.text), style = MaterialTheme.typography.titleMedium)
             section.kind == ReplySection.Kind.Notice -> Surface(
                 color = palette.secondaryContainer, shape = MaterialTheme.shapes.medium,
-            ) { Text(replyText(section.text), Modifier.padding(12.dp)) }
+            ) { ReplyMarkdown(section.text, Modifier.padding(12.dp)) }
             group != null -> {
                 Surface(shape = RoundedCornerShape(20.dp), color = palette.surfaceContainerLow,
                     border = BorderStroke(1.dp, palette.outlineVariant)) {
                     Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(replyText(section.text), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        Text(renderReplyMarkdown(section.text), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                         Text(if (group.multiple) language.t("可多选", "Choose any") else language.t("单选", "Choose one"),
                             style = MaterialTheme.typography.labelMedium, color = palette.onSurfaceVariant)
                         group.options.forEach { option ->
@@ -144,7 +144,7 @@ internal fun ReplyBody(message: LioMessage, language: String, interactive: Boole
                     OutlinedButton({ put(exit.prompt) }, Modifier.heightIn(min = 48.dp)) { Text(exit.label) }
                 }
             }
-            else -> Text(replyText(section.text), style = MaterialTheme.typography.titleMedium)
+            else -> Text(renderReplyMarkdown(section.text), style = MaterialTheme.typography.titleMedium)
         }
     }
 }

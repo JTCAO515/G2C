@@ -204,4 +204,203 @@ class AnswerEvidenceTest {
         invalid { origin.cards() }
         assertEquals(1, client.requests.count { it.path == "/v1/lio/memory/consent" })
     }
+
+    @Test fun fullCatalogCardsParsePositiveAndEnrichExistingFields() {
+        val richA = response(
+            """{
+              "version": "LIO-answer-rich.2",
+              "cards": [
+                {
+                  "type": "metro",
+                  "label": "看地铁线路",
+                  "open": {"tool": "metro-guide", "parameters": {}},
+                  "data": {"city": {"id": "beijing", "zh": "北京", "en": "Beijing"}}
+                },
+                {
+                  "type": "currency",
+                  "label": "汇率换算",
+                  "open": {"tool": "currency", "parameters": {}},
+                  "data": {"quote": "USD", "cny_per_unit": "7.1234", "as_of": "2026-12-01"}
+                }
+              ],
+              "show": {
+                "version": "cards.1",
+                "cards": [
+                  {
+                    "kind": "ask",
+                    "zh": "请问洗手间在哪里？",
+                    "gloss": "Ask staff nearby.",
+                    "original": "Where is the restroom?"
+                  },
+                  {
+                    "kind": "driver",
+                    "destination_zh": "北京南站",
+                    "address_zh": "永外大街12号",
+                    "landmark": "南广场",
+                    "pickup_note": "北侧落客区"
+                  },
+                  {
+                    "kind": "source",
+                    "title": "故宫官网",
+                    "url": "https://www.dpm.org.cn/",
+                    "observed_at": "2026-12-01",
+                    "publisher": "故宫博物院",
+                    "published_on": "2026-11-20"
+                  },
+                  {
+                    "kind": "steps",
+                    "destination_zh": "天安门东站",
+                    "steps": ["A 口出站", "向北走 300 米"]
+                  }
+                ]
+              }
+            }""".toByteArray()
+        )
+        val parsedA = decodeEvidence(richA, "answer")
+        assertEquals(6, parsedA.cards.size)
+        val metro = parsedA.cards[0] as AnswerCard.Metro
+        assertEquals("beijing", metro.cityId)
+        val currency = parsedA.cards[1] as AnswerCard.Currency
+        assertEquals("7.1234", currency.cnyPerUnit)
+        assertEquals("2026-12-01", currency.asOf)
+        val ask = parsedA.cards[2] as AnswerCard.Phrase
+        assertEquals("Where is the restroom?", ask.original)
+        val driver = parsedA.cards[3] as AnswerCard.Driver
+        assertEquals("南广场", driver.landmark)
+        assertEquals("北侧落客区", driver.pickupNote)
+        val source = parsedA.cards[4] as AnswerCard.Source
+        assertEquals("故宫博物院", source.publisher)
+        assertEquals("2026-11-20", source.publishedOn)
+        val steps = parsedA.cards[5] as AnswerCard.Steps
+        assertEquals("天安门东站", steps.destinationZh)
+
+        val richB = response(
+            """{
+              "version": "LIO-answer-rich.2",
+              "show": {
+                "version": "cards.1",
+                "cards": [
+                  {
+                    "kind": "local_help",
+                    "channels": ["可联系当地旅游咨询热线。"],
+                    "numbers": ["12345"]
+                  },
+                  {
+                    "kind": "pick_choice",
+                    "primary_id": "pl_bj_gugong",
+                    "primary_reason_keys": ["经典必去", "动线清晰"],
+                    "tradeoff": "旺季需预约",
+                    "alt_id": "pl_bj_jingshan",
+                    "alt_when": "约满时改去",
+                    "verified_status": "stale"
+                  },
+                  {
+                    "kind": "save_phrase_hint",
+                    "zh": "请问可以不放花生吗？",
+                    "gloss": "No peanuts please.",
+                    "phrase_kind": "inquiry"
+                  },
+                  {
+                    "kind": "shop_assist",
+                    "item_label": "保温杯 500ml",
+                    "price_verdict_scope": "sample_compared",
+                    "spec_checks": ["brand:match", "model:unknown", "warranty:mismatch"],
+                    "barcode": "6901234567890",
+                    "quoted_price_cny": "129.50",
+                    "search_keywords_zh": ["保温杯", "500ml"],
+                    "inquiry_zh": "请问有保修卡吗？"
+                  }
+                ]
+              }
+            }""".toByteArray()
+        )
+        val parsedB = decodeEvidence(richB, "answer")
+        assertEquals(4, parsedB.cards.size)
+        assertEquals(listOf("12345"), (parsedB.cards[0] as AnswerCard.LocalHelp).numbers)
+        val pick = parsedB.cards[1] as AnswerCard.PickChoice
+        assertEquals(VerifiedStatus.Stale, pick.verifiedStatus)
+        assertEquals("pl_bj_jingshan", pick.altId)
+        val phraseHint = parsedB.cards[2] as AnswerCard.SavePhraseHint
+        assertEquals(PhraseKind.Inquiry, phraseHint.phraseKind)
+        val shop = parsedB.cards[3] as AnswerCard.ShopAssist
+        assertEquals(PriceVerdictScope.SampleCompared, shop.priceVerdictScope)
+        assertEquals("6901234567890", shop.barcode)
+        assertEquals("129.50", shop.quotedPriceCny)
+        assertEquals(3, shop.specChecks.size)
+    }
+
+    @Test fun malformedCatalogCardsAndForbiddenShopClaimsAreRejected() {
+        val negatives = listOf(
+            """{"kind":"pick_choice","primary_id":"bad-id","primary_reason_keys":["a"],"tradeoff":"t","verified_status":"verified"}""",
+            """{"kind":"pick_choice","primary_id":"pl_bj_a","primary_reason_keys":["a"],"tradeoff":"t","alt_id":"pl_bj_a","verified_status":"verified"}""",
+            """{"kind":"pick_choice","primary_id":"pl_bj_a","primary_reason_keys":["a"],"tradeoff":"t","alt_when":"orphan","verified_status":"verified"}""",
+            """{"kind":"pick_choice","primary_id":"pl_bj_a","primary_reason_keys":["a"],"tradeoff":"t","verified_status":"trusted"}""",
+            """{"kind":"save_phrase_hint","zh":"你好","gloss":"Hi","phrase_kind":"custom_phrase","extra":"nope"}""",
+            """{"kind":"local_help","channels":[],"numbers":["12345"]}""",
+            """{"kind":"local_help","channels":["line"],"numbers":[]}""",
+            """{"kind":"shop_assist","item_label":"假货排查","price_verdict_scope":"local_only","spec_checks":["brand:match"]}""",
+            """{"kind":"shop_assist","item_label":"杯子","price_verdict_scope":"local_only","spec_checks":["brand:match"],"inquiry_zh":"100% authentic"}""",
+            """{"kind":"shop_assist","item_label":"杯子","price_verdict_scope":"local_only","spec_checks":["brand:match"],"barcode":"bad-code!"}""",
+            """{"kind":"shop_assist","item_label":"杯子","price_verdict_scope":"local_only","spec_checks":["brand:match"],"quoted_price_cny":"012.3"}""",
+            """{"kind":"shop_assist","item_label":"杯子","price_verdict_scope":"local_only","spec_checks":["brand:match","brand:unknown"]}""",
+            """{"kind":"shop_assist","item_label":"杯子","price_verdict_scope":"local_only","spec_checks":["brand:match"],"url":"https://example.org"}""",
+            """{"kind":"source","title":"Bad date","url":"https://www.dpm.org.cn/","observed_at":"2026-12-01","publisher":"P","published_on":"2026-13-40"}""",
+        )
+        for (card in negatives) {
+            val envelope = response("""{"version":"LIO-answer-rich.2","show":{"version":"cards.1","cards":[$card]}}""".toByteArray())
+            assertTrue("Expected rejection for: $card", decodeEvidence(envelope, "answer").cards.isEmpty())
+        }
+        assertTrue(hasForbiddenShopClaim("Guaranteed\u200D authentic!"))
+        assertTrue(hasForbiddenShopClaim("is_scam"))
+        assertTrue(hasForbiddenShopClaim("ＡＢＣ ｆａｋｅ"))
+        assertFalse(hasForbiddenShopClaim("保温杯 500ml"))
+        assertFalse(hasForbiddenShopClaim("scampering fox"))
+    }
+
+    @Test fun actionRoutingDegradesGracefullyWhenOriginalsOrParametersAreInvalid() {
+        val pickMissing = AnswerCard.PickChoice("pl_zz_missing", listOf("r"), "t", null, null, VerifiedStatus.Unknown)
+        assertTrue(evaluateCardAction(pickMissing, knownPlaceIds = setOf("pl_bj_gugong")) is CardActionState.Degraded)
+        assertSame(CardActionState.Actionable, evaluateCardAction(pickMissing, knownPlaceIds = setOf("pl_zz_missing")))
+
+        val driverNoCoords = AnswerCard.Driver("故宫", "景山前街4号", drop = null)
+        assertSame(CardActionState.ShowOnly, evaluateCardAction(driverNoCoords))
+        val driverBadCoords = AnswerCard.Driver("故宫", "景山前街4号", drop = "99.0,116.3")
+        assertTrue(evaluateCardAction(driverBadCoords) is CardActionState.Degraded)
+        val driverValidCoords = AnswerCard.Driver("故宫", "景山前街4号", drop = "39.918058,116.397026")
+        assertSame(CardActionState.Actionable, evaluateCardAction(driverValidCoords))
+
+        val badMetro = AnswerCard.Metro("火星 · Mars", cityId = "mars")
+        assertTrue(evaluateCardAction(badMetro) is CardActionState.Degraded)
+        val goodMetro = AnswerCard.Metro("北京 · Beijing", cityId = "beijing")
+        assertSame(CardActionState.Actionable, evaluateCardAction(goodMetro))
+
+        val badTransport = AnswerCard.Transport("beijing", "beijing")
+        assertTrue(evaluateCardAction(badTransport) is CardActionState.Degraded)
+        val goodTransport = AnswerCard.Transport("beijing", "shanghai")
+        assertSame(CardActionState.Actionable, evaluateCardAction(goodTransport))
+
+        val badCurrency = AnswerCard.Currency("XXX")
+        assertTrue(evaluateCardAction(badCurrency) is CardActionState.Degraded)
+        assertSame(CardActionState.Actionable, evaluateCardAction(AnswerCard.Currency("USD")))
+
+        val badSource = AnswerCard.Source(AnswerSource("Title", null, null))
+        assertTrue(evaluateCardAction(badSource) is CardActionState.Degraded)
+        val okSource = AnswerCard.Source(AnswerSource("Title", "www.dpm.org.cn", java.time.LocalDate.of(2026, 12, 1)))
+        assertSame(CardActionState.ReadOnly, evaluateCardAction(okSource))
+
+        val help = AnswerCard.LocalHelp(listOf("Hotline"), listOf("12345"))
+        assertSame(CardActionState.ReadOnly, evaluateCardAction(help, canDial = false))
+        assertSame(CardActionState.Actionable, evaluateCardAction(help, canDial = true))
+
+        val hint = AnswerCard.SavePhraseHint("你好", "Hello", PhraseKind.CustomPhrase)
+        assertSame(CardActionState.ShowOnly, evaluateCardAction(hint, canSavePhrase = false))
+        assertSame(CardActionState.Actionable, evaluateCardAction(hint, canSavePhrase = true))
+
+        assertTrue(evaluateTripStopAction(null) is CardActionState.Degraded)
+        assertNull(verifiedPublicHttpsHost("https://127.0.0.1/secret"))
+        assertNull(verifiedPublicHttpsHost("https://localhost/secret"))
+        assertNull(verifiedPublicHttpsHost("https://user:pass@example.org/"))
+        assertNull(verifiedPublicHttpsHost("http://example.org/"))
+        assertEquals("www.dpm.org.cn", verifiedPublicHttpsHost("https://www.dpm.org.cn/path"))
+    }
 }
