@@ -15,7 +15,7 @@ export default async function FocusReports({ searchParams }: { searchParams: Pro
   return <>
     <header className="review-heading">
       <div>
-        <div className="small muted">每代跑完、下一代排好后，Claude Opus 5.5 用大白话写一份：每个方案让模型多做什么、和上一代比变了什么、谁好谁差、下一步往哪改。</div>
+        <div className="small muted">每代跑完、下一代排好后，由作者顺位池模型用大白话写一份：每个方案让模型多做什么、和上一代比变了什么、谁好谁差、下一步往哪改。</div>
         <h1>50 题复测汇报 <span className="tag">第 {number} 系列</span></h1>
       </div>
       <div className="actions">

@@ -1,6 +1,6 @@
 import { CONVERSATION_RUBRIC } from './checks.ts';
 import { JURY_WEIGHTS } from './model-scorecard.ts';
-import { COMPARISON_MIN_JUDGES, JUDGE_MODELS } from './model-policy.ts';
+import { COMPARISON_MIN_JUDGES } from './model-policy.ts';
 
 // Both queries bind a to the experiment answer and b to its same-round baseline.
 // Use only judges who scored both answers on the same dimensions. The round's
@@ -53,7 +53,7 @@ export const COMPARISON_REPEATS = 3;
 export const COMPARISON_MAX_ATTEMPTS = 6;
 
 export function fullJury(roles: string) {
-  return `jury.judge_models @> ${roles}::text[] and jury.judge_count = ${JUDGE_MODELS.length}
+  return `jury.judge_models <@ ${roles}::text[] and jury.judge_count >= ${COMPARISON_MIN_JUDGES}
     and a.format_stats->>'rubric' = '${CONVERSATION_RUBRIC}' and b.format_stats->>'rubric' = '${CONVERSATION_RUBRIC}'
     and not exists (select 1 from answer_scores s where s.answer_id in (a.id, b.id)
       and s.judge_model = any(${roles}::text[]) and not (s.dims ?& array[${Object.keys(JURY_WEIGHTS).map(key => `'${key}'`).join(', ')}]))`;

@@ -101,6 +101,7 @@ export const FORBIDDEN_GEPA_SLOT_TOKENS = [
 const ALLOWED_SLOT_SET = new Set<string>(ALLOWED_GEPA_SLOTS);
 const VALID_GATE_STATUSES = new Set<string>([
   'gate_passed',
+  'skipped_no_credit',
   'non_promotable_stub_only',
   'blocked_critical_regression',
   'blocked_uncalibrated',
@@ -271,8 +272,14 @@ export function validateGepaProposalPayload(
   if (body.gate_passed === true) {
     const devCand = isPlainObject(devSum.candidate) ? devSum.candidate : null;
     const valCand = isPlainObject(valSum.candidate) ? valSum.candidate : null;
+    const holdoutHasSkips = Boolean(
+      (cleanHoldout.unrun_count ?? 0) > 0
+      || (cleanHoldout.skipped_no_credit_count ?? 0) > 0
+      || cleanHoldout.gate_status === 'inconclusive_skipped',
+    );
     const holdoutCleanOk = Boolean(
       rawHoldout
+      && !holdoutHasSkips
       && cleanHoldout.gate_passed
       && cleanHoldout.promotion_eligible
       && cleanHoldout.leakage_check_passed === true

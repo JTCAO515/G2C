@@ -10,7 +10,7 @@ import {
 } from './config';
 import { trialSeeds } from './trials';
 import { rescoreRedLine } from './redline-rescore';
-import { ANSWER_MODELS, AUTHOR_MODELS, CLAUDE_OPUS, DEEPSEEK_FLASH, EVALUATOR_POLICY, GPT_ASTRA, JUDGE_MODELS, QWEN_MAX, canAuthor } from './model-policy';
+import { ANSWER_MODELS, AUTHOR_MODELS, CLAUDE_OPUS, COMPARISON_MIN_JUDGES, DEEPSEEK_FLASH, EVALUATOR_POLICY, GPT_ASTRA, JUDGE_MODELS, QWEN_MAX, canAuthor } from './model-policy';
 
 type Row = Record<string, any>;
 type Runner = (text: string, params?: unknown[]) => Promise<Row[]>;
@@ -767,9 +767,9 @@ async function simplifyLab() {
     const current = row.value as Partial<Settings>;
     const next = {
       ...DEFAULT_SETTINGS, ...current,
-      evaluatorPolicy: EVALUATOR_POLICY, judges: [...JUDGE_MODELS], judgesPerRound: JUDGE_MODELS.length,
+      evaluatorPolicy: EVALUATOR_POLICY, judges: [...JUDGE_MODELS], judgesPerRound: COMPARISON_MIN_JUDGES,
       refPerRound: 0, trialPerRound: 0, generators: [...AUTHOR_MODELS], reflectors: [...AUTHOR_MODELS],
-      analysts: [...AUTHOR_MODELS], synthesizers: [...AUTHOR_MODELS], analystsPerReport: AUTHOR_MODELS.length,
+      analysts: [...AUTHOR_MODELS], synthesizers: [...AUTHOR_MODELS], analystsPerReport: 1,
       dailyRounds: DEFAULT_SETTINGS.dailyRounds, dailyCallLimit: DEFAULT_SETTINGS.dailyCallLimit, liveCallLimit: DEFAULT_SETTINGS.liveCallLimit,
       generateEvery: DEFAULT_SETTINGS.generateEvery, evolveEvery: DEFAULT_SETTINGS.evolveEvery, maxProdVariants: DEFAULT_SETTINGS.maxProdVariants,
     };
@@ -979,7 +979,13 @@ export async function getSettings(): Promise<Settings> {
   const legacy = row?.value?.evaluatorPolicy !== EVALUATOR_POLICY;
   settings.evaluatorPolicy = EVALUATOR_POLICY;
   settings.judges = [...JUDGE_MODELS];
-  if (legacy) settings.judgesPerRound = JUDGE_MODELS.length;
+  if (legacy) {
+    settings.judgesPerRound = COMPARISON_MIN_JUDGES;
+    settings.analystsPerReport = 1;
+  } else {
+    settings.judgesPerRound = Math.max(COMPARISON_MIN_JUDGES, Math.min(settings.judgesPerRound || COMPARISON_MIN_JUDGES, JUDGE_MODELS.length));
+    settings.analystsPerReport = Math.max(1, Math.min(settings.analystsPerReport || 1, AUTHOR_MODELS.length));
+  }
   for (const role of ['generators', 'reflectors', 'analysts', 'synthesizers'] as const) {
     const configured = settings[role].filter(canAuthor);
     settings[role] = legacy || !configured.length ? [...AUTHOR_MODELS] : configured;

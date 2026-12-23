@@ -14,7 +14,6 @@
     "@ai-sdk/google": "4.0.129",
     "@ai-sdk/openai": "4.0.126",
     "@ai-sdk/openai-compatible": "3.0.97",
-    "@anthropic-ai/sdk": "1.17.0",
     "@electric-sql/pglite": "0.6.1",
     "ai": "7.0.186",
     "next": "16.4.6",

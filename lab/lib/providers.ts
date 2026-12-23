@@ -55,9 +55,8 @@ export const PROVIDERS: Record<ProviderId, Provider> = {
     offMeans: '默认思考（high）',
   },
   anthropic: {
-    // Called with @anthropic-ai/sdk (lib/models.ts), not through the AI SDK adapters below. Claude Opus 5.5 always
-    // thinks; output_config.effort sets how much, so the depth names are its effort levels.
-    id: 'anthropic', name: 'Anthropic（Claude）', keyEnv: 'ANTHROPIC_API_KEY', baseEnv: 'ANTHROPIC_BASE_URL',
+    // Historical metadata only: Anthropic is removed from runtime dependencies and ACTIVE_PROVIDERS.
+    id: 'anthropic', name: 'Anthropic（Claude，已停用）', keyEnv: 'ANTHROPIC_API_KEY', baseEnv: 'ANTHROPIC_BASE_URL',
     defaultBase: 'https://api.anthropic.com', console: 'https://platform.claude.com/',
     depthNames: { low: 'effort low', medium: 'effort medium', high: 'effort high' },
     offMeans: 'effort medium（默认）',
@@ -133,13 +132,18 @@ function key(p: Provider): string | undefined {
   return process.env[p.keyEnv] || (p.id === 'google' ? process.env.GEMINI_API_KEY : undefined);
 }
 
-// Aliyun (dashscope) left on 2026-12-11 (JT): its balance is shared with production Lio.
-export const ACTIVE_PROVIDERS: readonly ProviderId[] = ['deepseek', 'anthropic', 'openai'];
+// Strictly locked 5-provider whitelist (JT 2026-12-23). anthropic / volcengine / zhipu / moonshot are forbidden at runtime.
+export const ACTIVE_PROVIDERS: readonly ProviderId[] = ['openai', 'google', 'dashscope', 'deepseek', 'hunyuan'];
 
-/** In some role on the line-up: answering, judging, writing (questions, prompts, reports) or reviewing reports. */
+export function isActiveProvider(providerId: string | undefined): providerId is ProviderId {
+  return !!providerId && (ACTIVE_PROVIDERS as readonly string[]).includes(providerId);
+}
+
+/** In some role on the active 5-provider line-up: answering, judging, screening, writing or reviewing reports. */
 export function modelAllowed(model: string): boolean {
   const { provider, id } = splitModel(model);
-  return !!id && !!provider && (canAnswer(model) || canJudge(model) || canAuthor(model) || REPORT_REVIEWERS.includes(model));
+  return !!id && !!provider && isActiveProvider(provider.id)
+    && (canAnswer(model) || canJudge(model) || canAuthor(model) || REPORT_REVIEWERS.includes(model));
 }
 
 export function providerReady(model: string): boolean {
@@ -190,8 +194,9 @@ export function languageModel(model: string, thinking: boolean | undefined, dept
   model: LanguageModel; reasoning?: Reasoning; reasoningHeadroom: number; providerOptions?: Options;
 } {
   const { provider, id } = splitModel(model);
-  if (!provider || !modelAllowed(model)) throw new Error(`模型不在 Lab 的运行名单：${model}`);
-  if (provider.id === 'anthropic') throw new Error('Claude 走 @anthropic-ai/sdk，不走 AI SDK 适配器');
+  if (!provider || !isActiveProvider(provider.id) || !modelAllowed(model)) {
+    throw new Error(`模型不在 Lab 的运行名单：${model}`);
+  }
   const apiKey = key(provider);
   if (!apiKey) throw new Error(`${provider.name} 没有配置 ${provider.keyEnv}`);
   const baseURL = process.env[provider.baseEnv] || provider.defaultBase;

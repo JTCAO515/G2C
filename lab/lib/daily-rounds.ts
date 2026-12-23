@@ -28,8 +28,10 @@ export async function dailyWindow() {
        floor(extract(epoch from since - midnight) / 60)::int as start, refreshed_at is not null as refreshed, confirmed,
        counts.*
      from limits cross join lateral (
-       select count(*)::int as started, count(*) filter (where status in ('done','focus_rewrite','focus_screen'))::int as completed,
-         count(*) filter (where created_at >= since)::int as used from rounds where created_at >= midnight
+       select count(*) filter (where status <> 'skipped_no_credit')::int as started,
+         count(*) filter (where status in ('done','focus_rewrite','focus_screen'))::int as completed,
+         count(*) filter (where created_at >= since and status <> 'skipped_no_credit')::int as used
+       from rounds where created_at >= midnight
      ) counts`);
   return window;
 }
@@ -82,10 +84,10 @@ export async function startScheduledRound(roundId: string, questionId: string, m
      select $1, $2, 'running', $3 from configuration
      where ${DAY}::text = $4 and value->'paused' = 'false'::jsonb
        and (value->>'dailyRounds')::int = $5::int
-       and (($7::boolean and $6::text is not null) or (select count(*) from rounds where created_at >= greatest(${BASE_START}, ${REFRESH_AT}))
+       and (($7::boolean and $6::text is not null) or (select count(*) from rounds where created_at >= greatest(${BASE_START}, ${REFRESH_AT}) and status <> 'skipped_no_credit')
          < $5::int)
        and ($6::text is null or (exists (select 1 from permit)
-         and ($7::boolean or (select count(*) from rounds where created_at >= ${MIDNIGHT}) < $5::int)))
+         and ($7::boolean or (select count(*) from rounds where created_at >= ${MIDNIGHT} and status <> 'skipped_no_credit') < $5::int)))
      returning id
      ), receipt as (
        update harness_reports set evidence=jsonb_set(evidence, '{pendingRound}', to_jsonb(started.id))

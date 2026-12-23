@@ -80,7 +80,7 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
           from answers cross join unnest($1::text[]) as judge`, [settings.judges]);
         await q(`insert into usage (day, model, calls, input_tokens) values ($1, $2, 5, 100)`, [day, PRODUCTION_MODEL]);
         assert.equal((await dailyWindow()).used, 1);
-        assert.match((await tick()).skipped ?? '', /用完/);
+        assert.match(String((await tick()).skipped ?? ''), /用完/);
         assert.equal(await refreshToday('2020-01-01', 1), 'changed');
         assert.equal(await refreshToday(day, 2), 'changed');
         assert.equal(await refreshToday(day, 1), 'done');
@@ -123,10 +123,10 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         assert.deepEqual(result.errors, []);
         assert.equal(result.rounds.length, 1);
         assert.equal((await dailyWindow()).used, 1);
-        assert.match((await tick()).skipped ?? '', /用完/);
+        assert.match(String((await tick()).skipped ?? ''), /用完/);
         // JT 12-15: raising the setting after a refresh takes effect at once; the refresh no longer pins today's number.
         await saveSettings({ dailyRounds: 200 });
-        assert.doesNotMatch((await tick()).skipped ?? '', /用完/);
+        assert.doesNotMatch(String((await tick()).skipped ?? ''), /用完/);
       } finally {
         beforeQuery = undefined;
         await q('rollback');
@@ -140,7 +140,7 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
             beforeQuery = undefined;
             await saveSettings(change);
           };
-          assert.match((await tick()).skipped ?? '', /停止开轮/);
+          assert.match(String((await tick()).skipped ?? ''), /停止开轮/);
           assert.equal((await dailyWindow()).started, 0);
           assert.equal((await q('select * from usage')).length, 0);
         } finally {
@@ -163,7 +163,7 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         assert.deepEqual(result.errors, []);
         assert.equal((await one('select question_id from rounds where id = $1', result.rounds))?.question_id, 'short-next');
         const usage = await q('select model,calls from usage order by model');
-        assert.match((await tick({ force: false })).skipped ?? '', /调用不足|下次放出|用完/);
+        assert.match(String((await tick({ force: false })).skipped ?? ''), /调用不足|下次放出|用完/);
         assert.deepEqual(await q('select model,calls from usage order by model'), usage);
       } finally {
         await q('rollback');
@@ -285,7 +285,7 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         await q("update harness_reports set evidence=$2::jsonb where id=$1",[plan.id,JSON.stringify(lost)]);
         assert.equal(await controlFocus('pause', plan.id), 'ok');
         const usage = await q('select model,calls from usage order by model');
-        assert.match((await focusTick())?.skipped ?? '', /回执未知/);
+        assert.match(String((await focusTick())?.skipped ?? ''), /回执未知/);
         assert.equal(await controlFocus('resolve', lost.attempt!), 'ok');
         assert.equal(await controlFocus('resolve', lost.attempt!), 'changed');
         assert.equal((await one('select status from rounds where id=$1',[interruptedId]))?.status,'failed');
@@ -298,7 +298,7 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         assert.equal(await refreshToday(day, 200),'done');
         assert.equal(focusBudget(await dailyWindow(),200).remaining,0);
         assert.equal(await controlFocus('resume', plan.id), 'ok');
-        assert.match((await focusTick())?.skipped ?? '', /额度/);
+        assert.match(String((await focusTick())?.skipped ?? ''), /额度/);
         assert.deepEqual(await q('select model,calls from usage order by model'),usage);
         // JT 12-15: "only the series, as many rounds as possible" — share 1 lifts the day's pacing and round cap for it
         // (model call limits still hold) and holds harness tests; each turn records when it was generated.
@@ -321,10 +321,10 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         assert.equal(await exclusiveFocus(), false);
         usage.splice(0, usage.length, ...await q('select model,calls from usage order by model'));
         assert.equal(await controlFocus('pause', plan.id), 'ok');
-        assert.match((await focusTick())?.skipped ?? '', /暂停/);
+        assert.match(String((await focusTick())?.skipped ?? ''), /暂停/);
         assert.equal(await controlFocus('resume', plan.id), 'ok');
         await saveSettings({ paused: true });
-        assert.match((await focusTick())?.skipped ?? '', /暂停/);
+        assert.match(String((await focusTick())?.skipped ?? ''), /暂停/);
         assert.equal(await controlFocus('stop', plan.id), 'ok');
         assert.equal(await focusTick(), null);
         // A stopped series can be followed by the next one, with its own ids and a fresh first generation.
@@ -423,13 +423,14 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
             'A', '[]', 90, 1, case when c.id = 'candidate' and r.id in ('test-7','test-8')
               then '[{"redLine":true,"passed":false}]'::jsonb else '[]'::jsonb end, jsonb_build_object('rubric', $2::text)
           from rounds r cross join contestants c where c.id in ($1,'candidate')`, [LIVE_ID, CONVERSATION_RUBRIC]);
+        const jury = settings.judges.slice(0, 2);
         await q(`insert into answer_scores (answer_id, judge_model, overall, dims)
           select a.id, judge, 90, jsonb_build_object('accuracy', grade, 'task', grade, 'concrete', grade,
             'reading', grade, 'format', grade, 'followup', grade)
           from (select *, case when contestant_id = 'candidate' then 4 else 3 end grade from answers) a
           cross join unnest($1::text[]) as judge
-          where a.id <> 'test-6candidate' or judge <> $2`, [settings.judges, settings.judges[1]]);
-        const compare = () => q<import('../lib/rsi.ts').RunComparison>(RSI_COMPARISONS, ['fake', settings.judges]);
+          where a.id <> 'test-6candidate' or judge <> $2`, [jury, jury[1]]);
+        const compare = () => q<import('../lib/rsi.ts').RunComparison>(RSI_COMPARISONS, ['fake', jury]);
         assert.equal(nextParent(await compare(), 5, new Set())?.id, 'candidate');
         await q(`update answers set rule_checks = '[{"redLine":true,"passed":false}]', composite = 30 where id = 'test-6candidate'`);
         const rows = await compare();

@@ -11,7 +11,7 @@ import type { ModelMessage } from 'ai';
 import cases from '../../data/decision-cases.json';
 import { runChecks, ruleRate, type QuestionChecks } from '../checks';
 import { acquire, getSettings, json, logEvent, newId, one, q, release } from '../db';
-import { available, callModel, chinaDates, fakeMode, parseJsonObject, vendorOf } from '../models';
+import { available, callModel, chinaDates, fakeMode, isSkippedNoCredit, parseJsonObject, vendorOf } from '../models';
 import { contestantSystem, judgeSystem, judgeUser, scoreDims } from '../prompts';
 import { CLASSIFIERS, classifier, DEFAULT_DECISION_SETTINGS, type DecisionSettings, type Intent, priceOf, type Turn } from './classifiers';
 
@@ -116,6 +116,7 @@ export async function classifyBatch(settings: DecisionSettings, limit: number): 
       );
       done++;
     } catch (error) {
+      if (isSkippedNoCredit(error)) return;
       await q(`insert into decision_results (id, case_id, classifier, model, label, error) values ($1,$2,$3,$4,$5,$6)`,
         [id, c.id, k.id, k.model, c.label, String((error as Error).message ?? error).slice(0, 500)]);
     }
@@ -258,7 +259,7 @@ export async function runPipelineRound(settings: DecisionSettings): Promise<stri
 }
 
 // ---------- the tick ----------
-export type DecisionTick = { classified: number; rounds: string[]; skipped?: string; errors: string[] };
+export type DecisionTick = { classified: number; rounds: string[]; skipped?: string | boolean; reason?: string; skipped_models?: string[]; errors: string[] };
 
 export async function decisionTick(opts: { force?: boolean; classify?: number; rounds?: number } = {}): Promise<DecisionTick> {
   const report: DecisionTick = { classified: 0, rounds: [], errors: [] };
@@ -274,6 +275,12 @@ export async function decisionTick(opts: { force?: boolean; classify?: number; r
     const roundsLeft = Math.max(0, settings.dailyE2ECap - (today?.r ?? 0));
     const [classified, rounds] = await Promise.all([
       classifyBatch(settings, Math.min(opts.classify ?? settings.classifyPerTick, classifyLeft)).catch((error) => {
+        if (isSkippedNoCredit(error)) {
+          report.skipped = true;
+          report.reason = 'no_credit';
+          report.skipped_models = [...new Set([...(report.skipped_models ?? []), ...error.models])];
+          return 0;
+        }
         report.errors.push(`分类：${String((error as Error).message ?? error)}`);
         return 0;
       }),
@@ -284,6 +291,12 @@ export async function decisionTick(opts: { force?: boolean; classify?: number; r
             const id = await runPipelineRound(settings);
             if (id) ids.push(id);
           } catch (error) {
+            if (isSkippedNoCredit(error)) {
+              report.skipped = true;
+              report.reason = 'no_credit';
+              report.skipped_models = [...new Set([...(report.skipped_models ?? []), ...error.models])];
+              continue;
+            }
             report.errors.push(`环节：${String((error as Error).message ?? error)}`);
           }
         }
