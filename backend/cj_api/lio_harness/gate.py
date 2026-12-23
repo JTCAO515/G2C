@@ -80,9 +80,6 @@ def _pivot_locale(locale):
             'I18N_PIVOT_SAFETY mode=%s locale=%s i18n=%s action=pivot_en',
             mode, safe_locale, 'on' if i18n_7lang_enabled() else 'off',
         )
-        if mode == 'on' and i18n_7lang_enabled():
-            from ..lio_safety_gate import lexicon_lines_status
-            lexicon_lines_status()
     return 'en'
 
 

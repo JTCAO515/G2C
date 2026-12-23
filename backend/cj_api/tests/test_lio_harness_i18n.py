@@ -550,8 +550,41 @@ class HostAndRoutesTest(unittest.TestCase):
             res_on = turn.handle_turn(req_fr, ports(['Try dumplings.'], state=TurnState(memory='given', memory_items=(item,))))
             self.assertIn('slow mornings', res_on.trace['sections'][2]['text'])
 
-            res_denied = turn.handle_turn(req_fr, ports(['Try dumplings.'], state=TurnState(memory='not_granted', memory_items=(item,))))
-            self.assertNotIn('slow mornings', str(res_denied.trace.get('sections', ())))
+            # Strict fail-closed allowlist: only state.memory == 'given' may invoke render_memory_prose.
+            for mem_state in ('', 'not_granted', 'withheld', 'unavailable', 'empty'):
+                with self.subTest(memory_state=mem_state), patch(
+                    'cj_api.lio_memory_prose.render_memory_prose',
+                    side_effect=AssertionError('render_memory_prose must not run'),
+                ):
+                    if mem_state == 'unavailable':
+                        # MEMORY_LINES lacks 'unavailable'; verify it fails closed there without rendering prose.
+                        with self.assertRaises(KeyError):
+                            turn.handle_turn(
+                                req_fr,
+                                ports(['Try dumplings.'], state=TurnState(memory=mem_state, memory_items=(item,))),
+                            )
+                    else:
+                        res_blocked = turn.handle_turn(
+                            req_fr,
+                            ports(['Try dumplings.'], state=TurnState(memory=mem_state, memory_items=(item,))),
+                        )
+                        self.assertNotIn('slow mornings', str(res_blocked.trace.get('sections', ())))
+
+            # Inactive, unconfirmed, inferred, and sensitive items must never leak into prose sections.
+            excluded_items = (
+                MemoryItem('src-inactive', 1, 'travel.pace', 'secret inactive', active=False),
+                MemoryItem('src-unconf', 1, 'travel.pace', 'secret unconfirmed', confirmed=False),
+                MemoryItem('src-inferred', 1, 'travel.pace', 'secret inferred', origin='inferred', confirmed=True),
+                MemoryItem('src-sens-health', 1, 'health.note', 'I have diabetes'),
+                MemoryItem('src-sens-religion', 1, 'diet.rule', 'I am Muslim'),
+            )
+            res_filtered = turn.handle_turn(
+                req_fr,
+                ports(['Try dumplings.'], state=TurnState(memory='given', memory_items=excluded_items)),
+            )
+            filtered_text = str(res_filtered.trace.get('sections', ()))
+            for leaked in ('secret inactive', 'secret unconfirmed', 'secret inferred', 'diabetes', 'Muslim'):
+                self.assertNotIn(leaked, filtered_text)
 
         emg_req = TurnRequest('run-pv', 'scope-pv', 'msg-pv', 'Appelez une ambulance vite!', 'fr', DAY)
         for mode in ('off', 'observe', 'on'):

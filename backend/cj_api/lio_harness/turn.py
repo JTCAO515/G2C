@@ -126,7 +126,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     cards, cards_dropped = collect_cards_and_dropped(request, state, route, without_domains=card_domains_to_leave_out(gate))
     memory_prose = None
     from ..lio_memory_prose import prose_enabled, render_memory_prose
-    if prose_enabled() and state.memory not in ('not_granted', 'withheld', 'empty'):
+    if prose_enabled() and state.memory == 'given':
         items = getattr(state, 'memory_items', ())
         if items:
             memory_prose = render_memory_prose(items, today=request.today, locale=request.locale)
