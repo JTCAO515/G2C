@@ -1,4 +1,6 @@
 import Foundation
+import Observation
+import SwiftUI
 
 /// The hotel the traveller is staying at (#1573): one tap to take a taxi back or show the driver.
 /// Set by hand, saved from a hotel search result, or picked from the trip's places. Kept on this device only.
@@ -14,17 +16,22 @@ struct LioStayHotel: Codable, Equatable, Sendable {
     let roomNumber: String?
     /// #2854: the hotel's phone, typed by the traveller and kept on this device only, so it can be called offline.
     let phone: String?
+    /// Optional stable place-library identifier (`place_id`) linking Itinerary, Today, Ride, and Me show cards.
+    /// Absent in older v1 files, decoded cleanly via `decodeIfPresent`.
+    let placeID: String?
     let source: Source
 
-    init(place: LioTaxiPlace, roomNumber: String?, phone: String? = nil, source: Source) {
+    init(place: LioTaxiPlace, roomNumber: String?, phone: String? = nil, placeID: String? = nil, source: Source) {
         self.place = place
         let room = roomNumber?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         self.roomNumber = room.isEmpty ? nil : String(room.prefix(Self.maximumRoomNumberLength))
         self.phone = Self.cleanPhone(phone)
+        let cleanedPlaceID = placeID?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        self.placeID = cleanedPlaceID.isEmpty || cleanedPlaceID.utf8.count > 128 ? nil : cleanedPlaceID
         self.source = source
     }
 
-    private enum CodingKeys: String, CodingKey { case place, roomNumber, phone, source }
+    private enum CodingKeys: String, CodingKey { case place, roomNumber, phone, placeID, source }
 
     /// A file written by hand or by an older build goes through the same cleaning as a new hotel.
     init(from decoder: Decoder) throws {
@@ -32,6 +39,7 @@ struct LioStayHotel: Codable, Equatable, Sendable {
         self.init(place: try container.decode(LioTaxiPlace.self, forKey: .place),
                   roomNumber: try container.decodeIfPresent(String.self, forKey: .roomNumber),
                   phone: try container.decodeIfPresent(String.self, forKey: .phone),
+                  placeID: try container.decodeIfPresent(String.self, forKey: .placeID),
                   source: try container.decode(Source.self, forKey: .source))
     }
 
@@ -50,9 +58,14 @@ struct LioStayHotel: Codable, Equatable, Sendable {
         return URL(string: "tel:" + (phone.hasPrefix("+") ? "+" : "") + digits)
     }
 
-    /// The same hotel with another room or phone; place and source stay.
+    /// The same hotel with another room or phone; place, placeID and source stay.
     func with(roomNumber: String?, phone: String?) -> LioStayHotel {
-        LioStayHotel(place: place, roomNumber: roomNumber, phone: phone, source: source)
+        LioStayHotel(place: place, roomNumber: roomNumber, phone: phone, placeID: placeID, source: source)
+    }
+
+    /// The same hotel with a stable library `place_id`.
+    func with(placeID: String?) -> LioStayHotel {
+        LioStayHotel(place: place, roomNumber: roomNumber, phone: phone, placeID: placeID, source: source)
     }
 
     /// The request above the hotel's name on the driver sign.
@@ -70,7 +83,7 @@ extension LioStayHotel {
         let place = offer.taxiPlace
         let same = current?.place.id == place.id
         self.init(place: place, roomNumber: same ? current?.roomNumber : nil, phone: same ? current?.phone : nil,
-                  source: .hotelSearch)
+                  placeID: same ? current?.placeID : nil, source: .hotelSearch)
     }
 }
 
@@ -156,8 +169,9 @@ enum LioShowCardFeature {
         let hotel: LioStayHotel?
     }
 
-    /// A damaged or newer file reads as no hotel, so the traveller can set it again.
-    func load() throws -> LioStayHotel? {
+    /// A damaged or newer file reads as no hotel by default, so display callers can let the traveller set it again.
+    /// Write paths pass `requiresReadableArchive: true` so a corrupt or newer file is never silently overwritten.
+    func load(requiresReadableArchive: Bool = false) throws -> LioStayHotel? {
         guard isCurrent() else { throw CancellationError() }
         let data: Data
         do {
@@ -165,8 +179,11 @@ enum LioShowCardFeature {
         } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
             return nil
         }
-        guard let archive = try? JSONDecoder().decode(Archive.self, from: data), archive.version == 1 else { return nil }
-        return archive.hotel
+        if let archive = try? JSONDecoder().decode(Archive.self, from: data), archive.version == 1 {
+            return archive.hotel
+        }
+        if requiresReadableArchive { throw CocoaError(.fileReadCorruptFile) }
+        return nil
     }
 
     func save(_ hotel: LioStayHotel) throws {
@@ -239,4 +256,71 @@ enum LioShowCardFeature {
             LioShowCardDetailsStore(directory: LioShowCardDetailsStore.storageDirectory(inMessageDirectory: $0), isCurrent: isCurrent)
         }
     }
+}
+
+/// Single shared account-scoped observable model for the stay hotel (`return-hotel.json` v1).
+/// Eliminates P1-11 cache divergence across Today, Itinerary, Chat Home, My Cards, Hotel Offers, and Offline.
+@MainActor @Observable
+final class LioReturnHotelModel {
+    let store: LioReturnHotelStore?
+    private(set) var hotel: LioStayHotel?
+    private(set) var readFailed = false
+    /// Incremented on every successful save, clear, or reload so dependent views refresh deterministically.
+    private(set) var revision = 0
+
+    init(store: LioReturnHotelStore?) {
+        self.store = store
+        reload()
+    }
+
+    func reload() {
+        guard let store else {
+            hotel = nil
+            readFailed = false
+            return
+        }
+        do {
+            hotel = try store.load(requiresReadableArchive: true)
+            readFailed = false
+            revision += 1
+        } catch is CancellationError {
+            hotel = nil
+            readFailed = false
+        } catch {
+            readFailed = true
+        }
+    }
+
+    @discardableResult
+    func save(_ next: LioStayHotel) -> Bool {
+        guard let store else { return false }
+        do {
+            try store.save(next)
+            hotel = next
+            readFailed = false
+            revision += 1
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    @discardableResult
+    func clear() -> Bool {
+        guard let store else { return false }
+        do {
+            try store.clear()
+            hotel = nil
+            readFailed = false
+            revision += 1
+            return true
+        } catch {
+            return false
+        }
+    }
+}
+
+extension EnvironmentValues {
+    /// Shared account-level observable wrapper for `LioReturnHotelStore` so updates propagate across tabs immediately.
+    @Entry var lioReturnHotelModel: LioReturnHotelModel? = nil
 }

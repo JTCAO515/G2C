@@ -14,6 +14,8 @@ struct LioComposerContextChip: Equatable, Identifiable, Sendable {
         case hotel
         case tripStop
         case scanAsset
+        case city
+        case trip
 
         var symbol: String {
             switch self {
@@ -21,6 +23,8 @@ struct LioComposerContextChip: Equatable, Identifiable, Sendable {
             case .hotel: "bed.double"
             case .tripStop: "flag"
             case .scanAsset: "viewfinder"
+            case .city: "building.2"
+            case .trip: "calendar"
             }
         }
 
@@ -66,6 +70,28 @@ struct LioComposerContextChip: Equatable, Identifiable, Sendable {
                 case .spanish: "Escaneo"
                 case .korean: "스캔"
                 }
+            case .city:
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "City",
+                    zh: "城市",
+                    fr: "Ville",
+                    ja: "都市",
+                    ru: "Город",
+                    es: "Ciudad",
+                    ko: "도시"
+                )
+            case .trip:
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "Trip",
+                    zh: "行程",
+                    fr: "Voyage",
+                    ja: "旅行",
+                    ru: "Поездка",
+                    es: "Viaje",
+                    ko: "여행"
+                )
             }
         }
     }
@@ -115,14 +141,42 @@ struct LioComposerContextChip: Equatable, Identifiable, Sendable {
     }
 
     /// Builds a minimal hotel reference from `LioStayHotel`.
-    /// Deliberately excludes `roomNumber`, `phone`, `addressZH`, `addressEN`, and coordinates.
+    /// Prefers the stable `placeID` when present; deliberately excludes `roomNumber`, `phone`, `addressZH`, `addressEN`, and coordinates.
     static func hotel(_ hotel: LioStayHotel, ownerAccountID: String) -> LioComposerContextChip? {
-        let raw = "\(hotel.place.nameZH)|\(hotel.place.coordinate.latitude)|\(hotel.place.coordinate.longitude)"
+        let stableID: String
+        if let placeID = hotel.placeID, !placeID.isEmpty {
+            stableID = placeID
+        } else {
+            let raw = "\(hotel.place.nameZH)|\(hotel.place.coordinate.latitude)|\(hotel.place.coordinate.longitude)"
+            stableID = "hotel-\(opaqueHash(raw))"
+        }
         return LioComposerContextChip(
             kind: .hotel,
-            id: "hotel-\(opaqueHash(raw))",
+            id: stableID,
             labelZH: hotel.place.nameZH,
             labelEN: hotel.place.nameEN,
+            ownerAccountID: ownerAccountID
+        )
+    }
+
+    /// Builds a minimal city reference for single-city chat hand-offs.
+    static func city(id: String, nameZH: String, nameEN: String, ownerAccountID: String) -> LioComposerContextChip? {
+        LioComposerContextChip(
+            kind: .city,
+            id: id,
+            labelZH: nameZH,
+            labelEN: nameEN,
+            ownerAccountID: ownerAccountID
+        )
+    }
+
+    /// Builds a minimal trip reference for `Adjust with Lio` chat hand-offs.
+    static func trip(id: String, titleZH: String, titleEN: String, ownerAccountID: String) -> LioComposerContextChip? {
+        LioComposerContextChip(
+            kind: .trip,
+            id: id,
+            labelZH: titleZH,
+            labelEN: titleEN,
             ownerAccountID: ownerAccountID
         )
     }

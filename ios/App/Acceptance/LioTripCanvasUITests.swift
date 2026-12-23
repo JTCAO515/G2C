@@ -19,14 +19,26 @@
         func reveal(_ target: XCUIElement) { self.reveal(app, target) }
         func shot(_ name: String) { self.shot(app, name, chinese: chinese) }
 
-        // Trips → Itinerary embeds the trip canvas: three days and the plan's four places.
+        func expandAllDays() {
+            for dayID in identifiers("lio.trip-canvas.day.") {
+                let row = app.buttons[dayID].firstMatch
+                if row.exists, row.value as? String == (chinese ? "已收起" : "Collapsed") {
+                    reveal(row)
+                    row.tap()
+                }
+            }
+        }
+
+        // Trips → Itinerary embeds the layered city accordion canvas: three collapsed day rows and pinned Adjust with Lio.
         let itinerary = element("lio.trips.segment.itinerary")
         let today = element("lio.trips.segment.today")
         let mapTab = element("lio.trips.segment.map")
         XCTAssertTrue(itinerary.waitForExistence(timeout: 8), app.debugDescription)
         itinerary.tap()
         XCTAssertTrue(element("lio.trip-canvas").waitForExistence(timeout: 8), app.debugDescription)
+        XCTAssertTrue(element("lio.trips.itinerary.adjust").waitForExistence(timeout: 5), app.debugDescription)
         XCTAssertEqual(identifiers("lio.trip-canvas.day.").count, 3, app.debugDescription)
+        expandAllDays()
         let before = menuOrder()
         XCTAssertEqual(before.count, 4, app.debugDescription)
         shot("canvas-timeline")
@@ -82,6 +94,7 @@
         XCTAssertTrue(element("lio.trip-home").waitForExistence(timeout: 8), app.debugDescription)
         itinerary.tap()
         XCTAssertTrue(element("lio.trip-canvas").waitForExistence(timeout: 8), app.debugDescription)
+        expandAllDays()
         XCTAssertTrue(app.staticTexts[wish].waitForExistence(timeout: 5), app.debugDescription)
         XCTAssertEqual(menuOrder(), afterWish)
         try exerciseDayTwoAdd(app, chinese: chinese, before: afterWish)
@@ -89,6 +102,7 @@
         XCTAssertTrue(element("lio.trip-home").waitForExistence(timeout: 8), app.debugDescription)
         itinerary.tap()
         XCTAssertTrue(element("lio.trip-canvas").waitForExistence(timeout: 8))
+        expandAllDays()
         exerciseTime(app, chinese: chinese)
     }
 

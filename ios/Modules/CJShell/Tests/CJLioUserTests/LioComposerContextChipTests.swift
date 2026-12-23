@@ -229,13 +229,13 @@ struct LioComposerContextChipTests {
         ))
 
         let expectedKindTitles: [LioLanguage: [LioComposerContextChip.Kind: String]] = [
-            .english: [.place: "Place", .hotel: "Hotel", .tripStop: "Trip stop", .scanAsset: "Scan"],
-            .chinese: [.place: "地点", .hotel: "酒店", .tripStop: "行程站", .scanAsset: "扫描"],
-            .french: [.place: "Lieu", .hotel: "Hôtel", .tripStop: "Étape", .scanAsset: "Scan"],
-            .japanese: [.place: "場所", .hotel: "ホテル", .tripStop: "立ち寄り先", .scanAsset: "スキャン"],
-            .russian: [.place: "Место", .hotel: "Отель", .tripStop: "Пункт маршрута", .scanAsset: "Скан"],
-            .spanish: [.place: "Lugar", .hotel: "Hotel", .tripStop: "Parada", .scanAsset: "Escaneo"],
-            .korean: [.place: "장소", .hotel: "호텔", .tripStop: "경유지", .scanAsset: "스캔"],
+            .english: [.place: "Place", .hotel: "Hotel", .tripStop: "Trip stop", .scanAsset: "Scan", .city: "City", .trip: "Trip"],
+            .chinese: [.place: "地点", .hotel: "酒店", .tripStop: "行程站", .scanAsset: "扫描", .city: "城市", .trip: "行程"],
+            .french: [.place: "Lieu", .hotel: "Hôtel", .tripStop: "Étape", .scanAsset: "Scan", .city: "Ville", .trip: "Voyage"],
+            .japanese: [.place: "場所", .hotel: "ホテル", .tripStop: "立ち寄り先", .scanAsset: "スキャン", .city: "都市", .trip: "旅行"],
+            .russian: [.place: "Место", .hotel: "Отель", .tripStop: "Пункт маршрута", .scanAsset: "Скан", .city: "Город", .trip: "Поездка"],
+            .spanish: [.place: "Lugar", .hotel: "Hotel", .tripStop: "Parada", .scanAsset: "Escaneo", .city: "Ciudad", .trip: "Viaje"],
+            .korean: [.place: "장소", .hotel: "호텔", .tripStop: "경유지", .scanAsset: "스캔", .city: "도시", .trip: "여행"],
         ]
 
         let expectedPromptRefs: [LioLanguage: String] = [

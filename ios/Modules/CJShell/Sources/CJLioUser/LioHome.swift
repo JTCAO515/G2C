@@ -165,6 +165,9 @@ public struct LioHome<MenuContent: View>: View {
     /// refresh is mounted and nothing is asked.
     private let reminderClient: LioTripReminderClient?
     @State private var reminderBoard = LioReminderBoard()
+    /// Audit P1-10 / P1-11: single account-scoped shared models eliminating 4+5 divergent caches across tabs.
+    @State private var tripHomeModel: LioTripHomeModel
+    @State private var returnHotelModel: LioReturnHotelModel
     /// #1999: whether this build asks before showing memory suggestions (`G2CMemoryConsentEnabled`); off means as before.
     private let memoryConsentOn = LioMemoryConsentFeature.enabledInBuild
     private let savedMemory: AnyView?
@@ -389,6 +392,17 @@ public struct LioHome<MenuContent: View>: View {
             store: messageDirectory.map { LioConsentStore(directory: LioConsentStore.storageDirectory(inMessageDirectory: $0)) }))
         let savedPlansModel = LioSavedPlansModel(store: plans)
         _savedPlans = State(initialValue: savedPlansModel)
+        let sharedTripModel = LioTripHomeModel(store: tripHomeStore)
+        _tripHomeModel = State(initialValue: sharedTripModel)
+        let hotelStore: LioReturnHotelStore? = LioReturnHotelTools.storageAccessEnabled
+            ? messageDirectory.map {
+                LioReturnHotelStore(
+                    directory: LioReturnHotelStore.storageDirectory(inMessageDirectory: $0),
+                    isCurrent: toolsSessionIsCurrent
+                )
+            }
+            : nil
+        _returnHotelModel = State(initialValue: LioReturnHotelModel(store: hotelStore))
         let initialTab = LioLandingTab.initial(
             trip: LioLandingTab.trip(store: tripHomeStore, plans: savedPlansModel.plans),
             policy: .preferChat
@@ -553,6 +567,7 @@ public struct LioHome<MenuContent: View>: View {
         .environment(\.lioMeSession, session)
         .environment(\.lioAskLioDraft, askDraftHandler)
         .environment(\.lioAttachComposerChip, attachComposerChipHandler)
+        .environment(\.lioReturnHotelModel, returnHotelModel)
         // A-8 (#2852): the server's reminder records, read at launch, in the foreground and when the trip changes.
         // Inside the services transform below, so it reads the same current trip as the trip home (server trips and
         // the journey included).
@@ -843,9 +858,10 @@ public struct LioHome<MenuContent: View>: View {
                 LioItineraryTimelineView(itinerary: LioItineraryTimelineView.beijingPreview(language), language: language)
             }
         } else if LioTripHomeFeature.enabledInBuild && !showsAllTrips {
-            LioTripHomeTab(language: language, store: tripHomeStore, plans: tripHomePlans,
+            LioTripHomeTab(language: language, store: tripHomeStore, sharedModel: tripHomeModel, plans: tripHomePlans,
                            plansUnreadable: savedPlans.unreadable, savedPlans: savedPlans,
                            messageDirectory: messageDirectory, isCurrent: toolsSessionIsCurrent,
+                           currentAccountID: currentComposerAccountID,
                            showAllTrips: { showsAllTrips = true }, openChat: { tab = .chat },
                            askLio: { sentence in askFromTrips(sentence) })
                 .id(tripHomeStore?.id)
@@ -1051,7 +1067,8 @@ public struct LioHome<MenuContent: View>: View {
         } else if conversation.turns.isEmpty && conversation.timelineFailure == nil {
             if conversation.hasLoadedTimeline {
                 if showsRedesignedChatHome {
-                    LioChatHomeView(language: language, tripStore: tripHomeStore, plans: selectedTrip?.scope.plans(savedPlans) ?? savedPlans.plans,
+                    LioChatHomeView(language: language, tripStore: tripHomeStore, sharedTripModel: tripHomeModel,
+                                    plans: tripHomePlans,
                                     messageDirectory: messageDirectory, sessionIsCurrent: toolsSessionIsCurrent,
                                     openTrip: {
                                         showsAllTrips = false
@@ -1579,12 +1596,26 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     private var currentTripCity: String? {
-        let snapshot = (tripHomeStore?.current == true) ? (try? tripHomeStore?.load()) : nil
+        if let journeySnapshot = currentJourneyStore?.visibleSnapshot {
+            let resolved = LioTripsTodayProjection.resolveCity(
+                journeySnapshot: journeySnapshot,
+                plan: tripHomePlans.first,
+                profileCityID: tripHomeModel.profile?.cityID,
+                todayDayNumber: nil,
+                language: .english
+            )
+            if let id = resolved.id { return id }
+        }
+        let snapshot = tripHomeModel.storeID == tripHomeStore?.id ? LioTripHomeStore.Snapshot(
+            profile: tripHomeModel.profile,
+            ticks: tripHomeModel.ticks,
+            endedPlanIDs: Array(tripHomeModel.endedPlanIDs)
+        ) : nil
         let profile = LioTravelProfile.aggregate(
             tripHome: snapshot,
             plans: tripHomePlans,
             nationality: nil,
-            hotel: nil,
+            hotel: returnHotelModel.hotel,
             showCard: nil,
             today: LioTripDay(date: .now)
         )
@@ -1622,18 +1653,24 @@ public struct LioHome<MenuContent: View>: View {
         let tab: LioTab
         let active: Bool
         let planIDs: [String]
+        let journeyID: String?
+        let journeyTripID: String?
     }
 
     private func syncComposerTripState() {
         contextChipStore.syncAccount(to: currentComposerAccountID)
+        let journeyHasTrip = currentJourneyStore?.visibleSnapshot?.journey != nil
         guard let tripHomeStore else {
-            contextChipStore.syncTripState(hasActiveTrip: !savedPlans.plans.isEmpty, endedPlanIDs: [])
+            contextChipStore.syncTripState(hasActiveTrip: journeyHasTrip || !savedPlans.plans.isEmpty, endedPlanIDs: [])
             return
         }
-        guard tripHomeStore.current, let snapshot = try? tripHomeStore.load() else { return }
-        let ended = Set(snapshot.endedPlanIDs ?? [])
-        let activePlans = savedPlans.plans.filter { !ended.contains($0.tripID) }
-        contextChipStore.syncTripState(hasActiveTrip: snapshot.profile != nil || !activePlans.isEmpty, endedPlanIDs: ended)
+        guard tripHomeStore.current else { return }
+        let ended = tripHomeModel.endedPlanIDs
+        let activePlans = tripHomePlans.filter { !ended.contains($0.tripID) }
+        contextChipStore.syncTripState(
+            hasActiveTrip: journeyHasTrip || tripHomeModel.profile != nil || !activePlans.isEmpty,
+            endedPlanIDs: ended
+        )
     }
 
     /// The Ask Lio composer (2026-12-07): one flat clear-glass capsule above the tab bar, with the same outer edges.
@@ -1651,7 +1688,9 @@ public struct LioHome<MenuContent: View>: View {
             storeID: tripHomeStore?.id,
             tab: tab,
             active: scenePhase == .active,
-            planIDs: savedPlans.plans.map(\.tripID)
+            planIDs: tripHomePlans.map(\.tripID),
+            journeyID: currentJourneyStore?.visibleSnapshot?.journey?.journeyID,
+            journeyTripID: currentJourneyStore?.visibleSnapshot?.trip?.tripID
         )
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             if let visibleChip {
@@ -2466,36 +2505,57 @@ public struct LioHome<MenuContent: View>: View {
 private struct LioTripHomeTab: View {
     let language: LioLanguage
     let store: LioTripHomeStore?
+    let sharedModel: LioTripHomeModel?
     let plans: [LioPlanSummary]
     let plansUnreadable: Bool
     let savedPlans: LioSavedPlansModel
     let messageDirectory: URL?
     let isCurrent: @MainActor () -> Bool
+    let currentAccountID: String?
     let showAllTrips: () -> Void
     let openChat: () -> Void
     var askLio: ((String) -> Void)?
     @State private var loaded: Loaded?
     @Environment(\.lioReminderScope) private var reminderScope
 
-    private struct Loaded {
+    private struct ReloadKey: Equatable {
         let language: LioLanguage
+        let storeID: UUID?
+        let messageDirectory: URL?
+        let reminderSegment: String?
+    }
+
+    private struct Loaded {
+        let key: ReloadKey
         let model: LioTripHomeModel
         let tools: LioTripHomeTools
     }
 
     var body: some View {
+        let key = ReloadKey(
+            language: language,
+            storeID: store?.id,
+            messageDirectory: messageDirectory,
+            reminderSegment: reminderScope?.segment
+        )
         Group {
             if let loaded {
                 LioTripHome(language: language, store: store, plans: plans, plansUnreadable: plansUnreadable,
-                            savedPlans: savedPlans, tools: loaded.tools, showAllTrips: showAllTrips, openChat: openChat, model: loaded.model,
-                            askLio: askLio)
+                            savedPlans: savedPlans, tools: loaded.tools, showAllTrips: showAllTrips, openChat: openChat,
+                            model: loaded.model, askLio: askLio, currentAccountID: currentAccountID)
             } else {
                 LioTheme.paper.ignoresSafeArea()
             }
         }
-        .task(id: language) {
-            guard loaded?.language != language else { return }
-            loaded = Loaded(language: language, model: loaded?.model ?? LioTripHomeModel(store: store),
+        .task(id: key) {
+            guard loaded?.key != key else { return }
+            let model: LioTripHomeModel
+            if let sharedModel, sharedModel.storeID == store?.id {
+                model = sharedModel
+            } else {
+                model = loaded?.model ?? LioTripHomeModel(store: store)
+            }
+            loaded = Loaded(key: key, model: model,
                             tools: .fromBuild(messageDirectory: messageDirectory, isCurrent: isCurrent,
                                               arrival: LioTripHomeArrival.fromBuild(language: language),
                                               reminderScope: reminderScope ?? LioAttractionReminderScope(account: nil)))

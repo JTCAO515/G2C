@@ -41,6 +41,15 @@ struct LioTripCanvasScreen: View {
     var showsChangeSection = true
     /// False when the host provides its own top-level `Today / Itinerary / Map` switcher.
     var showsModePicker = true
+    /// Phase 2 Itinerary layered inputs (only used when `embedded == true`).
+    var todayDayNumber: Int? = nil
+    var savedHotel: LioStayHotel? = nil
+    var fixedItems: [LioTripsFixedItemStatus] = []
+    var itineraryHotels: [LioRichItinerary.Hotel] = []
+    var currentAccountID: String? = nil
+    var onBrowseHotels: ((String?) -> Void)? = nil
+    var onShowHotelDriver: ((LioTripsHotelMatch) -> Void)? = nil
+    var onAskCity: ((String, String?) -> Void)? = nil
     /// Optional observer so the host's Map tab projects the map-safe canvas (`model.mapCanvas`),
     /// or `nil` when the canvas is unavailable in this session.
     var onCanvasChange: ((LioTripCanvas?) -> Void)? = nil
@@ -135,7 +144,15 @@ struct LioTripCanvasScreen: View {
                                   changes: effectiveChanges,
                                   embedded: embedded,
                                   showsChangeSection: showsChangeSection,
-                                  showsModePicker: showsModePicker)
+                                  showsModePicker: showsModePicker,
+                                  todayDayNumber: todayDayNumber,
+                                  savedHotel: savedHotel,
+                                  fixedItems: fixedItems,
+                                  itineraryHotels: itineraryHotels,
+                                  currentAccountID: currentAccountID,
+                                  onBrowseHotels: onBrowseHotels,
+                                  onShowHotelDriver: onShowHotelDriver,
+                                  onAskCity: onAskCity)
             } else if embedded {
                 ProgressView()
                     .frame(maxWidth: .infinity, minHeight: 88)
@@ -191,10 +208,25 @@ struct LioTripCanvasView: View {
     var showsChangeSection = true
     /// False when the host provides its own top-level `Today / Itinerary / Map` switcher.
     var showsModePicker = true
+    /// Phase 2 Itinerary layered inputs (only used when `embedded == true`).
+    var todayDayNumber: Int? = nil
+    var savedHotel: LioStayHotel? = nil
+    var fixedItems: [LioTripsFixedItemStatus] = []
+    var itineraryHotels: [LioRichItinerary.Hotel] = []
+    var currentAccountID: String? = nil
+    var onBrowseHotels: ((String?) -> Void)? = nil
+    var onShowHotelDriver: ((LioTripsHotelMatch) -> Void)? = nil
+    var onAskCity: ((String, String?) -> Void)? = nil
     @Environment(\.lioTripCanvasDraft) private var prefillChat
+    @Environment(\.lioAttachComposerChip) private var attachComposerChip
     @Environment(\.lioPassportStamps) private var passportStore
     @Environment(\.scenePhase) private var scenePhase
     @State private var passport = LioTripCanvasPassport()
+    @State private var expandedSegmentIDs: Set<String> = []
+    @State private var expandedDayIDs: Set<String> = []
+    @State private var initializedExpansion = false
+    @State private var expansionTripID: String?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// #2339: the arrival card on screen, behind G2C_RD_SHARE_LION_ENABLED.
     @State private var arrivalCard: LioArrivalStampCardData?
     @Environment(LioRouter.self) private var router: LioRouter?
@@ -425,13 +457,32 @@ struct LioTripCanvasView: View {
 
     @ViewBuilder private var timeline: some View {
         if canvas.days.isEmpty { emptyTrip }
-        ForEach(canvas.segments) { segment in
-            if let name = segment.name {
-                Text(name)
-                    .font(LioTheme.display(.title3).weight(.semibold)).foregroundStyle(LioTheme.ink)
-                    .accessibilityAddTraits(.isHeader)
+        if embedded && !canvas.segments.isEmpty {
+            let isSingleCity = canvas.segments.count == 1
+            let resolvedPlanHotels = itineraryHotels.isEmpty
+                ? (savedPlans?.plans.first(where: { $0.tripID == canvas.tripID })?.itinerary.hotels ?? [])
+                : itineraryHotels
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                ForEach(canvas.segments) { segment in
+                    cityAccordionCard(
+                        segment,
+                        isSingleCity: isSingleCity,
+                        itineraryHotels: resolvedPlanHotels
+                    )
+                }
             }
-            ForEach(segment.days) { day in dayCard(day) }
+            .onAppear { ensureDefaultExpansion() }
+            .onChange(of: canvas.tripID) { ensureDefaultExpansion(force: true) }
+            .onChange(of: canvas.segments.map(\.id)) { ensureDefaultExpansion(force: false) }
+        } else {
+            ForEach(canvas.segments) { segment in
+                if let name = segment.name {
+                    Text(name)
+                        .font(LioTheme.display(.title3).weight(.semibold)).foregroundStyle(LioTheme.ink)
+                        .accessibilityAddTraits(.isHeader)
+                }
+                ForEach(segment.days) { day in dayCard(day) }
+            }
         }
         Button { model.addDay() } label: {
             Label(language.text("Add a day", "加一天"), systemImage: "plus")
@@ -439,6 +490,395 @@ struct LioTripCanvasView: View {
         .buttonStyle(LioSecondaryButtonStyle())
         .accessibilityIdentifier("lio.trip-canvas.add-day")
         wishlistCard
+    }
+
+    private func ensureDefaultExpansion(force: Bool = false) {
+        if force || !initializedExpansion || expansionTripID != canvas.tripID {
+            initializedExpansion = true
+            expansionTripID = canvas.tripID
+            if let defaultID = LioTripsCityExpansion.defaultExpandedSegmentID(in: canvas, todayDayNumber: todayDayNumber) {
+                expandedSegmentIDs = [defaultID]
+            } else {
+                expandedSegmentIDs = []
+            }
+            expandedDayIDs = []
+            return
+        }
+        let validSegmentIDs = Set(canvas.segments.map(\.id))
+        expandedSegmentIDs.formIntersection(validSegmentIDs)
+        if expandedSegmentIDs.isEmpty,
+           let defaultID = LioTripsCityExpansion.defaultExpandedSegmentID(in: canvas, todayDayNumber: todayDayNumber) {
+            expandedSegmentIDs = [defaultID]
+        }
+        let validDayIDs = Set(canvas.days.map(\.id))
+        expandedDayIDs.formIntersection(validDayIDs)
+    }
+
+    private func cityAccordionCard(
+        _ segment: LioTripCanvas.Segment,
+        isSingleCity: Bool,
+        itineraryHotels: [LioRichItinerary.Hotel]
+    ) -> some View {
+        let cityTitle = LioTripsCityExpansion.cityLabel(for: segment, fallbackCity: templateCity.flatMap(LioMetroCity.named)?.name(in: language), language: language)
+        let cityID = LioTripsCityResolver.cityID(from: segment.name)
+            ?? LioTripsCityResolver.cityID(from: segment.days.first?.area)
+            ?? (isSingleCity ? templateCity : nil)
+        let isExpanded = expandedSegmentIDs.contains(segment.id)
+        let hotelMatch = LioTripsHotelMatch.resolve(
+            cityName: segment.name ?? segment.days.first?.area ?? cityTitle,
+            isSingleCityTrip: isSingleCity,
+            fixedItems: fixedItems,
+            savedHotel: savedHotel,
+            itineraryHotels: itineraryHotels,
+            language: language
+        )
+        let dayCountText = LioTripLocaleCopy.days(segment.days.count, language)
+        let hasTouchedStops = segment.days.contains { day in day.points.contains(where: touched) }
+
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+            HStack(spacing: LioTheme.Spacing.sm) {
+                Button {
+                    withAnimation(LioTheme.Motion.animation(LioTheme.Motion.micro, reduceMotion: reduceMotion)) {
+                        if isExpanded { expandedSegmentIDs.remove(segment.id) } else { expandedSegmentIDs.insert(segment.id) }
+                    }
+                } label: {
+                    HStack(spacing: LioTheme.Spacing.sm) {
+                        cityThumbnail(cityID: cityID, title: cityTitle)
+                        VStack(alignment: .leading, spacing: 2) {
+                            HStack(spacing: LioTheme.Spacing.xs) {
+                                Text(cityTitle)
+                                    .font(LioTheme.display(.title3).weight(.bold))
+                                    .foregroundStyle(LioTheme.ink)
+                                    .lineLimit(1)
+                                    .truncationMode(.tail)
+                                if hasTouchedStops && !isExpanded {
+                                    Circle()
+                                        .fill(LioTheme.vermilion)
+                                        .frame(width: 8, height: 8)
+                                        .accessibilityHidden(true)
+                                }
+                            }
+                        }
+                        Spacer(minLength: LioTheme.Spacing.xs)
+                        Text(dayCountText)
+                            .font(.subheadline)
+                            .foregroundStyle(LioGlassPalette.muted)
+                            .fixedSize(horizontal: true, vertical: false)
+                        Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(LioGlassPalette.muted)
+                            .accessibilityHidden(true)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityValue(LioTripsPhase2Copy.dayRowHint(expanded: isExpanded, language))
+                .accessibilityIdentifier("lio.trips.itinerary.city.\(segment.id)")
+
+                if let onAskCity {
+                    Menu {
+                        Button {
+                            onAskCity(cityTitle, cityID)
+                        } label: {
+                            Label(LioTripsPhase2Copy.askAboutCity(cityTitle, language), systemImage: "bubble.left")
+                        }
+                    } label: {
+                        Image(systemName: "ellipsis")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(LioGlassPalette.muted)
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .accessibilityLabel(LioTripsPhase2Copy.askAboutCity(cityTitle, language))
+                    .accessibilityIdentifier("lio.trips.itinerary.city.\(segment.id).menu")
+                }
+            }
+
+            if isExpanded {
+                cityHotelRow(match: hotelMatch, cityTitle: cityTitle, cityID: cityID, segmentID: segment.id)
+                VStack(alignment: .leading, spacing: 2) {
+                    ForEach(Array(segment.days.enumerated()), id: \.element.id) { index, day in
+                        let number = canvas.dayNumber(day.id) ?? (index + 1)
+                        let isToday = todayDayNumber != nil && number == todayDayNumber
+                        let isDayExpanded = expandedDayIDs.contains(day.id)
+                        cityDayRow(
+                            day: day,
+                            number: number,
+                            isFirst: index == 0,
+                            isLast: index == segment.days.count - 1,
+                            isToday: isToday,
+                            isExpanded: isDayExpanded
+                        )
+                    }
+                }
+            }
+        }
+        .padding(.horizontal, LioTheme.Spacing.md)
+        .padding(.vertical, LioTheme.Spacing.sm)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("lio.trips.itinerary.city-card.\(segment.id)")
+    }
+
+    @ViewBuilder
+    private func cityThumbnail(cityID: String?, title: String) -> some View {
+        let shape = RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous)
+        if let cityID, let image = LioMetroTile.image(for: cityID) {
+            Image(decorative: image, scale: 1)
+                .resizable()
+                .scaledToFill()
+                .frame(width: 68, height: 48)
+                .clipShape(shape)
+                .contentShape(shape)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        } else {
+            ZStack {
+                shape.fill(LioTripsGlassPalette.plumSoft)
+                Text(String(title.prefix(1)))
+                    .font(LioTheme.display(.title3).weight(.bold))
+                    .foregroundStyle(LioGlassPalette.selected)
+            }
+            .frame(width: 68, height: 48)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
+    }
+
+    @ViewBuilder
+    private func cityHotelRow(match: LioTripsHotelMatch?, cityTitle: String, cityID: String?, segmentID: String) -> some View {
+        if let match {
+            HStack(spacing: LioTheme.Spacing.sm) {
+                Image(systemName: "bed.double")
+                    .font(.subheadline)
+                    .foregroundStyle(LioGlassPalette.muted)
+                    .frame(width: 24)
+                    .accessibilityHidden(true)
+                Text(match.name)
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(LioTheme.ink)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: LioTheme.Spacing.xs)
+                hotelBadge(match)
+                if match.canShowDriverCard || (attachComposerChip != nil && currentAccountID != nil) {
+                    Menu {
+                        if match.canShowDriverCard, let onShowHotelDriver {
+                            Button { onShowHotelDriver(match) } label: {
+                                Label(LioTripsMapScopeCopy.showCard(language), systemImage: "person.text.rectangle")
+                            }
+                        }
+                        if let attachComposerChip, let accountID = currentAccountID,
+                           let chip = LioComposerContextChip(
+                               kind: .hotel,
+                               id: match.placeID ?? match.id,
+                               labelZH: match.nameZH ?? match.name,
+                               labelEN: match.nameEN ?? match.name,
+                               ownerAccountID: accountID
+                           ) {
+                            Button {
+                                attachComposerChip(chip)
+                            } label: {
+                                Label(LioTripCanvasCopy.askLio(language), systemImage: "bubble.left")
+                            }
+                        }
+                    } label: {
+                        Image(systemName: "ellipsis.circle")
+                            .font(.subheadline)
+                            .foregroundStyle(LioGlassPalette.muted)
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .accessibilityLabel(match.name)
+                }
+            }
+            .frame(minHeight: 44)
+            .padding(.leading, 4)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("lio.trips.itinerary.city.\(segmentID).hotel")
+        } else if let onBrowseHotels {
+            Button {
+                onBrowseHotels(cityID)
+            } label: {
+                HStack(spacing: LioTheme.Spacing.sm) {
+                    Image(systemName: "bed.double")
+                        .font(.subheadline)
+                        .foregroundStyle(LioGlassPalette.muted)
+                        .frame(width: 24)
+                        .accessibilityHidden(true)
+                    Text(LioTripsPhase2Copy.noStayYet(cityTitle, language))
+                        .font(.footnote)
+                        .foregroundStyle(LioGlassPalette.muted)
+                        .lineLimit(1)
+                    Spacer(minLength: LioTheme.Spacing.xs)
+                    Text(LioTripsPhase2Copy.browseHotels(language))
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(LioGlassPalette.selected)
+                    Image(systemName: "chevron.right")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(LioGlassPalette.muted)
+                        .accessibilityHidden(true)
+                }
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .padding(.leading, 4)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("lio.trips.itinerary.city.\(segmentID).add-hotel")
+        }
+    }
+
+    @ViewBuilder
+    private func hotelBadge(_ match: LioTripsHotelMatch) -> some View {
+        let info: (label: String?, isBooked: Bool) = {
+            switch match.source {
+            case .fixedItem(let status):
+                return (status.label(language), status == .booked)
+            case .savedStayHotel:
+                return (LioTripsPhase2Copy.savedOnPhoneLabel(language), false)
+            case .itinerarySuggestion:
+                return (LioTripsPhase2Copy.planSuggestionLabel(language), false)
+            }
+        }()
+        if let label = info.label {
+            Text(label)
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(info.isBooked ? LioTheme.jade : LioGlassPalette.muted)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 3)
+                .background(LioTheme.surfaceSunken, in: Capsule())
+        }
+    }
+
+    private func cityDayRow(
+        day: LioTripCanvas.Day,
+        number: Int,
+        isFirst: Bool,
+        isLast: Bool,
+        isToday: Bool,
+        isExpanded: Bool
+    ) -> some View {
+        let generation = model.templateGeneration
+        let page = dragPage
+        let themeText = dayThemeSummary(day)
+        let dayTouched = day.points.contains(where: touched)
+        let rowShape = RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous)
+
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            Button {
+                withAnimation(LioTheme.Motion.animation(LioTheme.Motion.micro, reduceMotion: reduceMotion)) {
+                    if isExpanded { expandedDayIDs.remove(day.id) } else { expandedDayIDs.insert(day.id) }
+                }
+            } label: {
+                HStack(alignment: .center, spacing: LioTheme.Spacing.sm) {
+                    VStack(spacing: 0) {
+                        Rectangle()
+                            .fill(isFirst ? Color.clear : LioTripsGlassPalette.plumSoft)
+                            .frame(width: 2, height: 14)
+                        Circle()
+                            .fill(isToday ? LioTripsGlassPalette.plumFill : LioTripsGlassPalette.plumSoft)
+                            .frame(width: isToday ? 10 : 8, height: isToday ? 10 : 8)
+                        Rectangle()
+                            .fill(isLast && !isExpanded ? Color.clear : LioTripsGlassPalette.plumSoft)
+                            .frame(width: 2, height: 14)
+                    }
+                    .frame(width: 20)
+                    .accessibilityHidden(true)
+
+                    Text(LioTripsMapScopeCopy.dayOption(number, language: language))
+                        .font(.subheadline.weight(isToday ? .bold : .semibold))
+                        .foregroundStyle(isToday ? LioGlassPalette.selected : LioGlassPalette.muted)
+                        .fixedSize(horizontal: true, vertical: false)
+
+                    Text(themeText)
+                        .font(.subheadline.weight(isToday ? .semibold : .regular))
+                        .foregroundStyle(LioTheme.ink)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+
+                    if dayTouched && !isExpanded {
+                        Circle()
+                            .fill(LioTheme.vermilion)
+                            .frame(width: 8, height: 8)
+                            .accessibilityHidden(true)
+                    }
+
+                    Image(systemName: isExpanded ? "chevron.down" : "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(LioGlassPalette.muted)
+                        .accessibilityHidden(true)
+                }
+                .padding(.horizontal, LioTheme.Spacing.xs)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .background {
+                    if isToday {
+                        rowShape.fill(LioTripsGlassPalette.plumSoft)
+                    }
+                }
+                .contentShape(rowShape)
+            }
+            .buttonStyle(.plain)
+            .accessibilityValue(LioTripsPhase2Copy.dayRowHint(expanded: isExpanded, language))
+            .accessibilityIdentifier("lio.trip-canvas.day.\(day.id)")
+
+            if isExpanded {
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                    if model.canAddStop {
+                        HStack {
+                            if let date = day.date, !date.isEmpty {
+                                Text(date).font(.caption).foregroundStyle(LioGlassPalette.muted)
+                            }
+                            Spacer(minLength: 0)
+                            Button { adding = model.stopDraft(for: day) } label: {
+                                Label(language.text("Add a stop", "添加地点"), systemImage: "plus")
+                                    .font(.subheadline.weight(.semibold))
+                                    .frame(minHeight: 44)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .foregroundStyle(LioTheme.vermilion)
+                            .accessibilityLabel(language.text("Add a stop to day \(number)", "为第 \(number) 天添加地点"))
+                            .accessibilityIdentifier("lio.trip-canvas.add-stop.\(day.id)")
+                        }
+                    }
+                    let travelOpen = hasRedesignRows && day.points.count > 1
+                        && zip(day.points, day.points.dropFirst()).allSatisfy { canvas.leg(from: $0.id, to: $1.id) == nil }
+                    if travelOpen {
+                        Label(LioTripCanvasDayCopy.allTravelOpen(language), systemImage: "arrow.triangle.swap")
+                            .lioTypeface(.meta).foregroundStyle(LioTheme.inkSecondary)
+                            .accessibilityIdentifier("lio.trip-canvas.travel-open")
+                    }
+                    if day.points.isEmpty {
+                        Text(language.text("Nothing planned yet. Drag a place here.", "这一天还没有安排，把地点拖到这里。"))
+                            .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    }
+                    ForEach(Array(day.points.enumerated()), id: \.element.id) { idx, point in
+                        pointRow(point, position: .day(day, idx))
+                            .id(point.id)
+                        if idx + 1 < day.points.count, !travelOpen { legRow(from: point, to: day.points[idx + 1]) }
+                    }
+                }
+                .padding(.leading, 28)
+                .padding(.bottom, LioTheme.Spacing.xs)
+            }
+        }
+        .outlined(targeted == day.id, radius: LioTheme.Radius.small)
+        .dropDestination(for: LioCanvasDragItem.self) { items, _ in
+            model.acceptDrop(items, on: .day(day), generation: generation, page: page)
+        } isTargeted: { over in setTargeted(day.id, over) }
+    }
+
+    private func dayThemeSummary(_ day: LioTripCanvas.Day) -> String {
+        let theme = day.theme.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !theme.isEmpty { return theme }
+        if !day.points.isEmpty {
+            return day.points.prefix(2).map { $0.name(language) }.joined(separator: " & ")
+        }
+        return language.text("Open day", "自由安排")
     }
 
     private var emptyTrip: some View {
@@ -761,11 +1201,22 @@ struct LioTripCanvasView: View {
             performPresented(point, generation: generation, action)
         }
         return Menu {
-            if LioRedesignFlags.current[.tripHome], let prefillChat {
+            if LioRedesignFlags.current[.tripHome], (attachComposerChip != nil && currentAccountID != nil) || prefillChat != nil {
                 Button {
                     perform { _ in
-                        let prefix = LioTripCanvasCopy.changePrefix(day: dayNumber(position), name: point.name(language), language: language)
-                        prefillChat(prefix)
+                        if let attachComposerChip, let accountID = currentAccountID,
+                           let chip = LioComposerContextChip(
+                               kind: point.kind == .hotel ? .hotel : .tripStop,
+                               id: point.placeID ?? point.id,
+                               labelZH: point.nameZH.isEmpty ? point.nameEN : point.nameZH,
+                               labelEN: point.nameEN.isEmpty ? point.nameZH : point.nameEN,
+                               ownerAccountID: accountID
+                           ) {
+                            attachComposerChip(chip)
+                        } else if let prefillChat {
+                            let prefix = LioTripCanvasCopy.changePrefix(day: dayNumber(position), name: point.name(language), language: language)
+                            prefillChat(prefix)
+                        }
                     }
                 } label: {
                     Label(LioTripCanvasCopy.askLio(language), systemImage: "bubble.left")

@@ -15,6 +15,7 @@ struct LioReturnHotelView: View {
     @State private var phone = ""
     @State private var sheet: Sheet?
     @State private var notice: String?
+    @Environment(\.lioReturnHotelModel) private var returnHotelModel
 
     private enum Sheet: String, Identifiable {
         case taxi, driver, choose
@@ -252,6 +253,7 @@ struct LioReturnHotelView: View {
         guard let store else { return }
         do {
             try store.save(new)
+            returnHotelModel?.reload()
             notice = nil
         } catch {
             notice = language.text("Not saved on this device; it is kept only until you leave this page.",
