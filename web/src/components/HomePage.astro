@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import PostcardBanner from './PostcardBanner.astro';
+import Hero from './Hero.astro';
+import InteractiveWorkbench from './InteractiveWorkbench.astro';
+import ToolkitAndPicks from './ToolkitAndPicks.astro';
+import TrustAndBoundaries from './TrustAndBoundaries.astro';
+import EarlyAccessAndFaq from './EarlyAccessAndFaq.astro';
+import Footer from './Footer.astro';
+import { COPY } from '../data/locales';
+import { LOCALES, alternateLinksForHome, buildHomeJsonLd, canonicalUrl, type LocaleCode } from '../data/seo';
+
+interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const copy = COPY[locale];
+const canonical = canonicalUrl(LOCALES[locale].path);
+const alternates = alternateLinksForHome();
+const jsonLd = buildHomeJsonLd({
+  locale,
+  title: copy.seo.title,
+  description: copy.seo.description,
+  faqs: copy.faq.items,
+});
+---
+<BaseLayout
+  locale={locale}
+  title={copy.seo.title}
+  description={copy.seo.description}
+  canonical={canonical}
+  ogTitle={copy.seo.ogTitle}
+  ogDescription={copy.seo.ogDescription}
+  alternates={alternates}
+  jsonLd={jsonLd}
+  includeServiceRequestScript={locale === 'en'}
+>
+  <Header copy={copy} />
+  <PostcardBanner copy={copy} />
+  <main>
+    <Hero copy={copy} />
+    <InteractiveWorkbench copy={copy} />
+    <ToolkitAndPicks copy={copy} />
+    <TrustAndBoundaries copy={copy} />
+    <EarlyAccessAndFaq copy={copy} />
+  </main>
+  <Footer copy={copy} />
+</BaseLayout>

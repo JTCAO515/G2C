@@ -1,0 +1,152 @@
+---
+import type { LocaleCopy } from '../data/types';
+
+interface Props {
+  copy: LocaleCopy;
+}
+
+const { copy } = Astro.props;
+const ea = copy.ea;
+
+const SOURCE_VALUES = [
+  'Friend or family',
+  'Search',
+  'Instagram',
+  'TikTok',
+  'YouTube',
+  'Xiaohongshu (RED)',
+  'Reddit',
+  'Event',
+  'Other',
+];
+const WHEN_VALUES = ['Within 3 months', '3–6 months', '6–12 months', 'Not sure', 'Already in China'];
+const DEST_VALUES = ['Beijing', 'Shanghai', 'Xi’an', 'Chengdu', 'Guangzhou & Shenzhen', 'Not sure'];
+const NEEDS_VALUES = ['Payments', 'Transport', 'Trip planning', 'Booking', 'Food', 'Language', 'Visa & entry'];
+---
+<section class="section" id="early-access">
+  <div class="wrap">
+    <div class="ea-grid">
+      <div class="ea-intro">
+        <h2 class="section-title">{ea.title}</h2>
+        <p class="section-lede">{ea.lede}</p>
+        <img class="ea-mascot" src="/assets/mascot.webp" width="1000" height="955" alt="Lio the Go2China lion-dance mascot" loading="lazy" />
+      </div>
+
+      <div class="ea-card">
+        <div class="step-indicator">
+          <span class="step-pill" data-step-pill="1" data-current="true">{ea.step1Label}</span>
+          <span class="step-pill" data-step-pill="2" data-current="false">{ea.step2Label}</span>
+        </div>
+
+        <form
+          id="ea-form"
+          novalidate
+          data-msg-bad={ea.msgBad}
+          data-msg-abroad={ea.abroadBad}
+          data-msg-sending={ea.msgSending}
+          data-msg-ok={ea.msgOk}
+          data-msg-fail={ea.msgFail}
+          data-msg-fail-alt={ea.msgFailAlt}
+        >
+          <div class="ea-step" id="ea-step-1">
+            <div class="form-grid">
+              <label class="field-l">
+                <span>{ea.nameLabel}</span>
+                <input name="name" type="text" autocomplete="name" required maxlength="100" />
+              </label>
+              <label class="field-l">
+                <span>{ea.emailLabel}</span>
+                <input name="email" type="email" autocomplete="email" required maxlength="254" dir="ltr" />
+              </label>
+              <label class="field-l" style="grid-column:1 / -1;">
+                <span>{ea.sourceLabel}</span>
+                <select name="source" id="f-source" required>
+                  <option value="" selected disabled>{ea.sourcePh}</option>
+                  {SOURCE_VALUES.map((val, idx) => (
+                    <option value={val}>{ea.optSource[idx]}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            <label class="field-l ea-abroad">
+              <span>
+                <input name="consentAbroad" type="checkbox" required />
+                <span data-i18n="eaAbroad">{ea.abroadConsent}</span>
+              </span>
+            </label>
+            <p class="ea-policy">
+              <span data-i18n="eaPolicy.before">{ea.policyBefore}</span><a href="/privacy" data-i18n="eaPolicy.link">{ea.policyLink}</a><span data-i18n="eaPolicy.after">{ea.policyAfter}</span>
+            </p>
+
+            <div class="submit-row">
+              <button class="btn btn-primary" type="button" id="ea-submit-now">{ea.submitNowBtn}</button>
+              <button class="btn btn-glass btn-sm" type="button" id="ea-next">{ea.nextBtn}</button>
+            </div>
+          </div>
+
+          <div class="ea-step" id="ea-step-2" hidden>
+            <label class="field-l">
+              <span>{ea.countryLabel} <em>{ea.optional}</em></span>
+              <input name="country" type="text" autocomplete="country-name" maxlength="80" />
+            </label>
+            <fieldset class="choice">
+              <legend>{ea.whenLabel} <em>{ea.optional}</em></legend>
+              <div class="chips">
+                {WHEN_VALUES.map((val, idx) => (
+                  <label><input type="radio" name="when" value={val} /><span>{ea.optWhen[idx]}</span></label>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset class="choice">
+              <legend>{ea.destLabel} <em>{ea.optional}</em></legend>
+              <div class="chips">
+                {DEST_VALUES.map((val, idx) => (
+                  <label><input type="checkbox" name="dest" value={val} /><span>{ea.optDest[idx]}</span></label>
+                ))}
+                <label><input type="checkbox" name="destOtherOn" value="1" /><span>{ea.otherLabel}</span></label>
+              </div>
+              <input name="destOther" type="text" maxlength="80" placeholder={ea.otherPh} hidden style="margin-top:8px;min-height:42px;padding:8px 12px;border-radius:12px;border:1px solid var(--plum-line);width:100%;" />
+            </fieldset>
+            <fieldset class="choice">
+              <legend>{ea.needsLabel} <em>{ea.optional}</em></legend>
+              <div class="chips">
+                {NEEDS_VALUES.map((val, idx) => (
+                  <label><input type="checkbox" name="needs" value={val} /><span>{ea.optNeeds[idx]}</span></label>
+                ))}
+              </div>
+            </fieldset>
+            <label class="field-l" style="margin-top:14px;">
+              <span>{ea.noteLabel} <em>{ea.optional}</em></span>
+              <textarea name="note" rows="3" maxlength="1000"></textarea>
+            </label>
+            <div class="submit-row">
+              <button class="btn btn-primary" type="submit" id="ea-submit">{ea.submitBtn}</button>
+              <button class="btn btn-glass btn-sm" type="button" id="ea-back">{ea.backBtn}</button>
+            </div>
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <p class="form-msg" id="form-msg" role="status" aria-live="polite" style="margin-top:12px;"></p>
+        </form>
+      </div>
+    </div>
+
+    <div id="faq" style="padding-top:clamp(44px, 5vw, 68px);">
+      <h2 class="section-title" style="font-size:clamp(26px, 3vw, 36px);">{copy.faq.title}</h2>
+      <div class="faq-list">
+        {copy.faq.items.map((item) => (
+          <details class="faq-item">
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+      {copy.reviewNotice && (
+        <p class="legal-review-note">{copy.reviewNotice}</p>
+      )}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+---
+import type { LocaleCopy } from '../data/types';
+
+interface Props {
+  copy: LocaleCopy;
+}
+
+const { copy } = Astro.props;
+---
+<div class="postcard-banner" id="postcard-banner" hidden role="status" aria-live="polite">
+  <div class="postcard-banner-in">
+    <div class="postcard-banner-copy">
+      <span class="postcard-badge">{copy.postcard.badge}</span>
+      <span>{copy.postcard.textBefore}<strong id="postcard-ref-code"></strong>{copy.postcard.textAfter}</span>
+    </div>
+    <a class="btn btn-primary btn-sm" href="#early-access">{copy.postcard.cta}</a>
+  </div>
+</div>

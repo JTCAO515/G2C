@@ -1,0 +1,246 @@
+---
+import type { LocaleCopy } from '../data/types';
+
+interface Props {
+  copy: LocaleCopy;
+}
+
+const { copy } = Astro.props;
+const wb = copy.workbench;
+---
+<section class="section" id="workbench">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{wb.eyebrow}</span>
+      <h2 class="section-title">{wb.title}</h2>
+      <p class="section-lede">{wb.lede}</p>
+    </div>
+
+    <div class="workbench-shell">
+      <div class="wb-tabs" role="tablist" aria-label={wb.title}>
+        <button class="wb-tab" type="button" role="tab" aria-selected="true" aria-controls="wb-decide" data-wb-tab="decide">{wb.tabs.decide}</button>
+        <button class="wb-tab" type="button" role="tab" aria-selected="false" aria-controls="wb-trips" data-wb-tab="trips">{wb.tabs.trips}</button>
+        <button class="wb-tab" type="button" role="tab" aria-selected="false" aria-controls="wb-street" data-wb-tab="street">{wb.tabs.street}</button>
+        <button class="wb-tab" type="button" role="tab" aria-selected="false" aria-controls="wb-memory" data-wb-tab="memory">{wb.tabs.memory}</button>
+      </div>
+
+      <div class="wb-panels">
+        <!-- Decide -->
+        <article class="wb-panel" id="wb-decide" role="tabpanel" data-wb-panel="decide" data-active="true">
+          <div class="wb-grid">
+            <div class="wb-panel-copy">
+              <h3>{wb.decide.heading}</h3>
+              <p>{wb.decide.body}</p>
+              <div class="wb-controls" role="group" aria-label="Decision scenario">
+                {wb.decide.options.map((opt, idx) => (
+                  <button class="chip-btn" type="button" aria-pressed={idx === 0 ? 'true' : 'false'} data-decide-btn={opt.id}>{opt.tabLabel}</button>
+                ))}
+              </div>
+            </div>
+            <div class="wb-card">
+              {wb.decide.options.map((opt, idx) => (
+                <div class="decide-variant" data-decide-view={opt.id} data-show={idx === 0 ? 'true' : 'false'}>
+                  <div class="decide-split">
+                    <img class="decide-thumb" src={opt.image} width="640" height="480" alt={opt.imageAlt} loading="lazy" />
+                    <div>
+                      <span class="card-kicker">{opt.kicker}</span>
+                      <h4>{opt.title}</h4>
+                      <p>{opt.summary}</p>
+                    </div>
+                  </div>
+                  <ul class="reason-list">
+                    {opt.reasons.map((reason) => (
+                      <li><span class="ic" aria-hidden="true">✓</span><span><strong>{wb.decide.reasonLabel}:</strong> {reason}</span></li>
+                    ))}
+                  </ul>
+                  <div class="tradeoff-box"><strong>{wb.decide.tradeoffLabel}:</strong> {opt.tradeoff}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+
+        <!-- Trips -->
+        <article class="wb-panel" id="wb-trips" role="tabpanel" data-wb-panel="trips" data-active="true">
+          <div class="wb-grid">
+            <div class="wb-panel-copy">
+              <h3>{wb.trips.heading}</h3>
+              <p>{wb.trips.body}</p>
+              <div class="wb-controls">
+                <button
+                  class="chip-btn"
+                  type="button"
+                  aria-pressed="false"
+                  data-shift-btn
+                  data-label-shift={wb.trips.shiftLabel}
+                  data-label-reset={wb.trips.resetLabel}
+                >
+                  {wb.trips.shiftLabel}
+                </button>
+              </div>
+            </div>
+            <div class="wb-card">
+              <div class="trips-seg" role="group" aria-label="Trip view">
+                <button type="button" aria-pressed="true" data-trip-btn="today">{wb.trips.views.today}</button>
+                <button type="button" aria-pressed="false" data-trip-btn="itinerary">{wb.trips.views.itinerary}</button>
+                <button type="button" aria-pressed="false" data-trip-btn="map">{wb.trips.views.map}</button>
+              </div>
+
+              <div class="trip-view" data-trip-view="today" data-show="true">
+                <h4>{wb.trips.cityTitle}</h4>
+                <p style="margin:2px 0 12px;font-size:13px;color:var(--muted);">{wb.trips.dayMeta}</p>
+                <ul class="timeline">
+                  {wb.trips.stops.map((stop) => (
+                    <li>
+                      <time data-time-normal={stop.timeNormal} data-time-late={stop.timeLate}>{stop.timeNormal}</time>
+                      <div>
+                        <strong>{stop.title}</strong>
+                        <span>{stop.detail}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="trip-view" data-trip-view="itinerary" data-show="false">
+                <h4>{wb.trips.itineraryTitle}</h4>
+                <ul class="timeline" style="margin-top:12px;">
+                  {wb.trips.itineraryRows.map((row) => (
+                    <li>
+                      <time>{row.day}</time>
+                      <div>
+                        <strong>{row.title}</strong>
+                        <span>{row.meta}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="trip-view" data-trip-view="map" data-show="false">
+                <svg class="map-svg" viewBox="0 0 420 230" role="img" aria-label={wb.trips.mapCaption}>
+                  <rect width="420" height="230" fill="#f3eee6" />
+                  <path d="M0 140 Q120 110 210 145 T420 120" stroke="#e4ddd2" stroke-width="14" fill="none" />
+                  <path d="M85 0 L105 230 M240 0 L225 230" stroke="#e8e1d6" stroke-width="10" fill="none" />
+                  <path d="M350 0 Q315 80 340 160 T320 230" stroke="#a6d4ee" stroke-width="38" fill="none" />
+                  <circle cx="112" cy="146" r="24" fill="#cfe2c6" opacity="0.8" />
+                  <path d="M112 146 Q155 110 205 118 T302 68" stroke="#573652" stroke-width="4" stroke-dasharray="1 0" stroke-linecap="round" fill="none" />
+                  <circle cx="112" cy="146" r="11" fill="#463549" />
+                  <text x="112" y="150" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">1</text>
+                  <circle cx="205" cy="118" r="11" fill="#463549" />
+                  <text x="205" y="122" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">2</text>
+                  <circle cx="302" cy="68" r="11" fill="#c23f3c" />
+                  <text x="302" y="72" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">3</text>
+                  <rect x="64" y="176" width="96" height="24" rx="12" fill="#fff" />
+                  <text x="112" y="192" text-anchor="middle" fill="#463549" font-size="11" font-weight="600">Yu Garden 豫园</text>
+                  <rect x="160" y="78" width="90" height="24" rx="12" fill="#fff" />
+                  <text x="205" y="94" text-anchor="middle" fill="#463549" font-size="11" font-weight="600">Old Town</text>
+                  <rect x="255" y="28" width="92" height="24" rx="12" fill="#fff" />
+                  <text x="301" y="44" text-anchor="middle" fill="#463549" font-size="11" font-weight="600">The Bund</text>
+                </svg>
+                <p style="margin:10px 0 0;font-size:13px;color:var(--muted);">{wb.trips.mapCaption}</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- On the street -->
+        <article class="wb-panel" id="wb-street" role="tabpanel" data-wb-panel="street" data-active="true">
+          <div class="wb-grid">
+            <div class="wb-panel-copy">
+              <h3>{wb.street.heading}</h3>
+              <p>{wb.street.body}</p>
+              <div class="wb-controls">
+                <button class="btn btn-primary btn-sm" type="button" data-open-driver>{wb.street.driverBtn}</button>
+                <button class="btn btn-glass btn-sm" type="button" aria-pressed="false" data-flip-btn>{wb.street.flipBtn}</button>
+              </div>
+              <p style="margin-top:10px;font-size:13px;color:var(--muted-light);">{wb.street.driverHint}</p>
+            </div>
+            <div class="wb-card street-grid">
+              <div>
+                <h4 style="margin-bottom:10px;font-size:15px;">{wb.street.menuTitle}</h4>
+                <div class="menu-picker">
+                  {wb.street.dishes.map((dish, idx) => (
+                    <button
+                      class="menu-item"
+                      type="button"
+                      aria-pressed={idx === 0 ? 'true' : 'false'}
+                      data-dish-zh={dish.zh}
+                    >
+                      <span>
+                        <strong>{dish.label}</strong>
+                        <small lang="zh-CN">{dish.zh}</small>
+                      </span>
+                      <span class="card-kicker" style="margin:0;">{dish.priceHint}</span>
+                    </button>
+                  ))}
+                </div>
+                <div class="showcard-box" lang="zh-CN">
+                  <p
+                    class="zh-big"
+                    id="order-card-zh"
+                    data-prefix={wb.street.orderPrefix}
+                    data-empty={wb.street.orderEmpty}
+                  >
+                    {wb.street.orderPrefix}{wb.street.dishes[0].zh}。
+                  </p>
+                </div>
+              </div>
+
+              <div style="display:grid;gap:12px;align-content:start;">
+                <div class="showcard-box" id="street-flip-card">
+                  <div class="driver-preview-label">{wb.street.flipTitle}</div>
+                  <p class="zh-big" lang="zh-CN">{wb.street.flipPhraseZh}</p>
+                  <p class="zh-sub">{wb.street.flipPhraseSub}</p>
+                </div>
+                <div class="driver-preview-zh" style="padding:14px;" lang="zh-CN">
+                  <div class="driver-preview-label">{wb.street.driverTitle}</div>
+                  <p class="driver-preview-big" style="font-size:22px;">{copy.hero.driverBig}</p>
+                  <p class="driver-preview-addr" style="font-size:12.5px;">{copy.hero.driverAddr}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Memory -->
+        <article class="wb-panel" id="wb-memory" role="tabpanel" data-wb-panel="memory" data-active="true">
+          <div class="wb-grid">
+            <div class="wb-panel-copy">
+              <h3>{wb.memory.heading}</h3>
+              <p>{wb.memory.body}</p>
+            </div>
+            <div class="wb-card memory-list">
+              {wb.memory.items.map((item) => (
+                <div class="memory-row" data-removed="false">
+                  <div>
+                    <span class={`memory-tag ${item.scope}`}>{item.scopeLabel}</span>
+                    <strong style="display:block;color:var(--plum);font-size:15px;">{item.text}</strong>
+                    <span style="display:block;color:var(--muted);font-size:13px;">{item.note}</span>
+                  </div>
+                  <button
+                    class="chip-btn"
+                    type="button"
+                    data-mem-toggle
+                    data-remove-label={wb.memory.withdraw}
+                    data-restore-label={wb.memory.restore}
+                  >
+                    {wb.memory.withdraw}
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog class="driver-modal" id="driver-modal" aria-label={wb.street.driverTitle}>
+  <span class="card-kicker">{copy.hero.driverLabel}</span>
+  <p class="modal-zh" lang="zh-CN">{copy.hero.driverBig}</p>
+  <p class="modal-addr" lang="zh-CN">{copy.hero.driverAddr}</p>
+  <p style="font-size:14px;color:var(--muted-light);margin:0 0 20px;">{copy.hero.driverEn}</p>
+  <button class="btn btn-primary" type="button" id="driver-modal-close">{wb.street.driverClose}</button>
+</dialog>

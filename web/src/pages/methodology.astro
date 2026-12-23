@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { COPY } from '../data/locales';
+import { buildMethodologyJsonLd, canonicalUrl } from '../data/seo';
+
+const copy = COPY.en;
+const title = 'Verification methodology — Go2China';
+const description = 'How Go2China sources, dates, reviews and corrects China travel facts across entry policies, attraction bookings and local transport.';
+const lastUpdated = '2026-12-23';
+const canonical = canonicalUrl('/methodology');
+const jsonLd = buildMethodologyJsonLd({ title, description, dateModified: lastUpdated });
+---
+<BaseLayout
+  locale="en"
+  title={title}
+  description={description}
+  canonical={canonical}
+  jsonLd={jsonLd}
+>
+  <Header copy={copy} homeHref="/" />
+  <main class="wrap method-shell">
+    <article class="method-card">
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Editorial &amp; fact standards</span>
+      <h1>How Go2China verifies travel facts</h1>
+      <p style="margin-top:14px;font-size:17px;">
+        <strong>Short answer:</strong> Go2China (go2china.space) ties high-stakes China travel guidance—entry rules, passport attraction bookings, rail ticketing and payment setup—to official primary sources, records a verification date and review deadline for each entry, and states plainly when a rule is unverified rather than guessing.
+      </p>
+      <p style="font-size:13.5px;color:var(--muted-light);">Last updated: <time datetime={lastUpdated}>{lastUpdated}</time> · Applies to Go2China web &amp; app guidance</p>
+
+      <h2>What primary sources we check</h2>
+      <div class="method-table-wrap">
+        <table class="method-table">
+          <thead>
+            <tr>
+              <th>Topic</th>
+              <th>Primary authority or official channel</th>
+              <th>Review trigger</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Visa-free &amp; 240-hour transit entry</td>
+              <td>National Immigration Administration (NIA) official notices and port guidance</td>
+              <td>Scheduled review dates and policy change notices</td>
+            </tr>
+            <tr>
+              <td>Attraction passport bookings</td>
+              <td>Official museum, heritage site and park booking portals</td>
+              <td>Seasonal window or release-hour updates</td>
+            </tr>
+            <tr>
+              <td>High-speed rail &amp; urban transit</td>
+              <td>China Railway 12306 and city metro operator notices</td>
+              <td>Line opening or foreign-passport workflow changes</td>
+            </tr>
+            <tr>
+              <td>Mobile payments &amp; local tools</td>
+              <td>Official Alipay, Weixin Pay, DiDi, Amap and Trip.com traveller help pages</td>
+              <td>International card fee or verification rule updates</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How verification dates and uncertainty work</h2>
+      <ul>
+        <li><strong>Verified records carry two dates:</strong> <code>verified_on</code> (the day the source was checked) and a scheduled <code>review_due_on</code> deadline so stale guidance gets flagged automatically.</li>
+        <li><strong>No fabricated certainty:</strong> If an attraction’s release hour, price or foreign-passport rule is missing or past its review date, Lio tells travellers directly and links to the official channel to confirm before paying.</li>
+        <li><strong>Honest booking boundaries:</strong> Go2China helps travellers decide and prepare Chinese address or ordering cards. Final booking and payment happen directly on DiDi, 12306, Trip.com or the attraction’s own channel; navigation happens in Amap.</li>
+        <li><strong>Multilingual review notice:</strong> For high-risk policy, entry, booking, safety and allergy content in languages other than English and Chinese, the verified English version takes precedence until native human review is completed.</li>
+      </ul>
+
+      <h2>How to report a correction</h2>
+      <p>
+        Spotted an outdated ticket rule, changed opening hour or broken card wording? Email <a href="mailto:hello@go2china.space" style="color:var(--plum-deep);font-weight:600;">hello@go2china.space</a> with the page URL, the city or attraction, and (if available) the official source link.
+      </p>
+      <p style="margin-top:20px;"><a class="btn btn-glass btn-sm" href="/">← Back to Go2China home</a></p>
+    </article>
+  </main>
+  <Footer copy={copy} />
+</BaseLayout>
