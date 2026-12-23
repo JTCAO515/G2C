@@ -243,7 +243,17 @@ enum LioPicksNavigation {
         }
     }
 
+    /// Isolates `For you` (which renders no filter bar) from cross-tab `sort` and `recommendedOnly` state.
+    static func effectiveSort(_ sort: LioPicksSort, for category: LioPicksCategory) -> LioPicksSort {
+        category == .forYou ? .smart : sort
+    }
+
+    static func effectiveRecommendedOnly(_ recommendedOnly: Bool, for category: LioPicksCategory) -> Bool {
+        category == .forYou ? false : recommendedOnly
+    }
+
     /// Filters `For you` / `Food` / `Sights` items strictly from real catalog and overlay fields.
+    /// `For you` renders no filter bar, so `recommendedOnly`, `kind`, and `duration` are ignored there.
     static func filterGeneralItems(
         _ items: [LioPickItem],
         category: LioPicksCategory,
@@ -251,8 +261,10 @@ enum LioPicksNavigation {
         duration: DurationFilter,
         recommendedOnly: Bool
     ) -> [LioPickItem] {
-        items.filter { item in
-            if recommendedOnly && (item.entry.isDevelopment || !item.editorialRecommended) {
+        guard category != .forYou else { return items }
+        let applyRecommendedOnly = effectiveRecommendedOnly(recommendedOnly, for: category)
+        return items.filter { item in
+            if applyRecommendedOnly && (item.entry.isDevelopment || !item.editorialRecommended) {
                 return false
             }
             if let kind, item.place.kind?.lowercased() != kind.lowercased() {

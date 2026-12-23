@@ -266,10 +266,12 @@ struct LioPicksView: View {
             )
         }
 
+        let effectiveSort = LioPicksNavigation.effectiveSort(sort, for: category)
+        let effectiveRecommendedOnly = LioPicksNavigation.effectiveRecommendedOnly(recommendedOnly, for: category)
         let baseItems = resolvedCatalog.items(
             category: category,
             city: selectedCity,
-            sort: sort,
+            sort: effectiveSort,
             language: language,
             asOf: checkDate,
             personalMatches: personalMatches
@@ -279,7 +281,7 @@ struct LioPicksView: View {
             category: category,
             kind: selectedKind,
             duration: durationFilter,
-            recommendedOnly: recommendedOnly
+            recommendedOnly: effectiveRecommendedOnly
         )
         if shown.isEmpty {
             emptyState(

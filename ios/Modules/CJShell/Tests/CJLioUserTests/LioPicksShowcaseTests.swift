@@ -466,4 +466,84 @@ struct LioPicksShowcaseTests {
         }
         #expect(LioPicksCopy.recommendedOnlyFilter(.chinese) == "仅看 Lio 推荐")
     }
+
+    @Test func forYouIgnoresCrossTabRecommendedOnlyAndSortState() throws {
+        let overlay = try LioPicksOverlay.decode(from: Data(#"""
+        {
+          "schema": "g2c-picks-overlay.1",
+          "generated_on": "2026-12-23",
+          "entries": {
+            "f1": {
+              "editorial_recommended": true,
+              "editorial_reason": "Hand-pleated dumplings off Old Town lane",
+              "facts": {}
+            }
+          }
+        }
+        """#.utf8))
+        let catalog = LioPicksCatalog(base: sampleCatalog(), overlay: overlay)
+        let today = dayDate(2026, 12, 23)
+
+        // Pure helpers isolate `.forYou` (no filter bar) while preserving state on filterable tabs.
+        #expect(LioPicksNavigation.effectiveSort(.name, for: .forYou) == .smart)
+        #expect(LioPicksNavigation.effectiveRecommendedOnly(true, for: .forYou) == false)
+        for category in LioPicksNavigation.showcaseCategories {
+            #expect(LioPicksNavigation.effectiveSort(.name, for: category) == .name)
+            #expect(LioPicksNavigation.effectiveSort(.smart, for: category) == .smart)
+            #expect(LioPicksNavigation.effectiveRecommendedOnly(true, for: category) == true)
+            #expect(LioPicksNavigation.effectiveRecommendedOnly(false, for: category) == false)
+        }
+
+        // Simulate enabling `recommendedOnly = true` and `sort = .name` on Hotels/Food/Sights,
+        // then switching back to `For you`: `For you` must keep smart sort and show non-editorial items.
+        let crossTabSort: LioPicksSort = .name
+        let crossTabRecommendedOnly = true
+
+        let forYouBase = catalog.items(
+            category: .forYou,
+            sort: LioPicksNavigation.effectiveSort(crossTabSort, for: .forYou),
+            language: .english,
+            asOf: today
+        )
+        let forYouShown = LioPicksNavigation.filterGeneralItems(
+            forYouBase,
+            category: .forYou,
+            kind: "restaurant",
+            duration: .underHour,
+            recommendedOnly: LioPicksNavigation.effectiveRecommendedOnly(crossTabRecommendedOnly, for: .forYou)
+        )
+        #expect(forYouShown.map(\.id) == ["f1", "h1", "s1", "h2", "s2"])
+
+        // Direct call to `filterGeneralItems` on `.forYou` also ignores `recommendedOnly: true` and `kind`.
+        #expect(
+            LioPicksNavigation.filterGeneralItems(
+                forYouBase,
+                category: .forYou,
+                kind: "park",
+                duration: .underHour,
+                recommendedOnly: true
+            ).map(\.id) == ["f1", "h1", "s1", "h2", "s2"]
+        )
+
+        // Contrast: `.name` sort would put `h1` ("Alpha Hotel") ahead of `f1` ("Old Lane Dumplings").
+        let nameSortedForYou = catalog.items(category: .forYou, sort: .name, language: .english, asOf: today)
+        #expect(nameSortedForYou.map(\.id) == ["h1", "s1", "h2", "s2", "f1"])
+
+        // Filterable tabs still honor `sort` and `recommendedOnly`.
+        let foodBase = catalog.items(
+            category: .food,
+            sort: LioPicksNavigation.effectiveSort(crossTabSort, for: .food),
+            language: .english,
+            asOf: today
+        )
+        #expect(
+            LioPicksNavigation.filterGeneralItems(
+                foodBase,
+                category: .food,
+                kind: nil,
+                duration: .any,
+                recommendedOnly: LioPicksNavigation.effectiveRecommendedOnly(crossTabRecommendedOnly, for: .food)
+            ).map(\.id) == ["f1"]
+        )
+    }
 }
