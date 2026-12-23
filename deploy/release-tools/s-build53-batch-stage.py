@@ -59,6 +59,8 @@ def check_s271_source(source, previous):
         'M\tdeploy/release-tools/s-build53-batch-stage.py',
         'M\tdeploy/release-tools/README.md',
         'A\tdeploy/tests/test_release_tools_s271.py',
+        'M\tjt/workbench/server_switches.tsv',
+        'M\tjt/workbench/tests/test_server_switches.py',
     }
     changes = subprocess.check_output(['git', 'diff', '--name-status', '--no-renames', S27, source], text=True)
     if not required <= set(changes.splitlines()) <= allowed:
