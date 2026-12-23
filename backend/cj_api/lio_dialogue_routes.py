@@ -111,9 +111,9 @@ def _send_locale_allowed(raw):
 def _receive_lio_i18n(selected, token, raw, *, prepare_scope, version, muted):
     """Enforce enabled_locales() after auth/admission when CJ_I18N_7LANG=on.
 
-    C0-frozen `demo_dialogue.DialogueMessage.parse()` still restricts `locale` to ('zh', 'en')
-    (fail-closed HTTP 400) until coordinated with migration 0077; this gate keeps auth failures
-    returning 401/403 ahead of locale validation and rejects unsupported/duplicate-key payloads.
+    Keeps auth failures returning 401/403 ahead of locale validation and rejects unsupported or
+    duplicate-key payloads before delegating to `receive_lio` (whose `DialogueMessage.parse()`
+    accepts the same `enabled_locales()` when CJ_I18N_7LANG=on, coordinated with migration 0077).
     """
     service_fn = getattr(selected, '_service', None)
     if callable(service_fn):

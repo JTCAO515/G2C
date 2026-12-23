@@ -332,7 +332,12 @@
         "locale": {
           "enum": [
             "zh",
-            "en"
+            "en",
+            "fr",
+            "ja",
+            "ru",
+            "es",
+            "ko"
           ]
         },
         "conversation_id": {

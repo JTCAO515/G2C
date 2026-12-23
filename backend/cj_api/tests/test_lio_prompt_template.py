@@ -94,6 +94,21 @@ class Template(unittest.TestCase):
         with self.assertRaises(ValueError):render('fr')
         with self.assertRaises(ValueError):render('zh', layout='cards')
 
+    def test_7lang_enabled_renders_all_locales_without_raising(self):
+        env = {'CJ_I18N_7LANG': 'on', 'CJ_I18N_ENABLED_LOCALES': 'zh,en,fr,ja,ru,es,ko'}
+        with patch.dict(os.environ, env, clear=False):
+            for code, name in (('fr', 'French'), ('ja', 'Japanese'), ('ru', 'Russian'), ('es', 'Spanish'), ('ko', 'Korean')):
+                with self.subTest(locale=code):
+                    flat = render(code, detailed=True)
+                    self.assertIn(f'Write the whole answer in {name} ({code}).', flat)
+                    with patch.dict(os.environ, {'CJ_LIO_PROMPT_V2': '1'}, clear=False):
+                        v2 = render(code, layout='flat', detailed=True)
+                    self.assertIn(f'Write the whole answer in {name} ({code}).', v2)
+                    self.assertIn(f'in {name} only.', v2)
+                    with patch.dict(os.environ, {'CJ_LIO_PROMPT_TEMPLATE': '0'}, clear=False):
+                        legacy = answer_prompt(code, 'Q', detailed=True)
+                    self.assertTrue(legacy.endswith(f' Reply in {name} ({code}).'))
+
 
 class LabGuards(unittest.TestCase):
     """Lio Lab paired runs (2026-12-03): FACTS only gains a trailing sentence; flat LENGTH stops inviting routes."""

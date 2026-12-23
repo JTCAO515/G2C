@@ -50,17 +50,23 @@ class LocalTools:
     def _tool_input(self,binding,key,query,request_ref):
         return ToolInput(query,request_ref)
 
-    def answer(self,worker,binding,messages):
+    def answer(self,worker,binding,messages,*,lio_locale=None):
         messages=list(messages)
+        parse_loc=None
+        if lio_locale is not None:
+            from cj_api.i18n_locales import i18n_7lang_enabled, normalize_locale
+            if i18n_7lang_enabled():
+                parse_loc=normalize_locale(lio_locale)
         round_index=0
         while True:
             raw=''.join(worker._registered_stream(binding,'model.tool_turn.'+str(round_index),
                 'model.tool_turn',(messages,TOOL_SYSTEM,worker.provider)))
-            try:turn=parse_turn(raw.encode('utf8'),self.names)
+            try:turn=parse_turn(raw.encode('utf8'),self.names,locale=parse_loc)
             except (ValueError,UnicodeError):raise ProviderUnknown('model tool turn unavailable') from None
             if not turn.calls:
+                en_text=turn.answer_en if parse_loc in (None,'zh','en') else turn.answer_for(parse_loc)
                 yield json.dumps(dict(version=self.answer_version,data_origin='synthetic',
-                    text_zh=turn.answer_zh,text_en=turn.answer_en),ensure_ascii=False,separators=(',',':'))+'\n'
+                    text_zh=turn.answer_zh,text_en=en_text),ensure_ascii=False,separators=(',',':'))+'\n'
                 return
             for index,call in enumerate(turn.calls):
                 key='tool.'+str(round_index)+'.'+str(index)

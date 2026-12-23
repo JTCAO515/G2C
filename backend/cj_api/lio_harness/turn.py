@@ -60,10 +60,15 @@ def _trace(request, gate, route):
                        effort=route.intent.effort, contract=route.intent.contract)
     if route.posture is not None and decision_enabled():
         route_trace['posture'] = route.posture
-    return dict(chain=VERSION, prompt=PROMPT_VERSION, intents=TABLE_VERSION, run_id=request.run_id,
+    trace = dict(chain=VERSION, prompt=PROMPT_VERSION, intents=TABLE_VERSION, run_id=request.run_id,
                 message_id=request.message_id, locale=request.locale,
                 gate=dict(risk=gate.risk, keys=list(gate.keys), **({'notice': list(gate.notice)} if gate.notice else {})),
                 route=route_trace)
+    from ..i18n_locales import pivot_safety_mode
+    pivot_mode = pivot_safety_mode()
+    if pivot_mode != 'off' and request.locale not in ('zh', 'en'):
+        trace['pivot_safety'] = pivot_mode
+    return trace
 
 
 def _finish(ports, request, result):
@@ -119,7 +124,14 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                                         if ports.shows_cards and channel == 'fixed' and local_help_card_enabled() else None,)
                       if card is not None)
     cards, cards_dropped = collect_cards_and_dropped(request, state, route, without_domains=card_domains_to_leave_out(gate))
-    context = assemble(request, state, route, ports.tools.definitions(), cards, safety_lead=bool(lead))
+    memory_prose = None
+    from ..lio_memory_prose import prose_enabled, render_memory_prose
+    if prose_enabled() and state.memory not in ('not_granted', 'withheld', 'empty'):
+        items = getattr(state, 'memory_items', ())
+        if items:
+            memory_prose = render_memory_prose(items, today=request.today, locale=request.locale)
+    context = assemble(request, state, route, ports.tools.definitions(), cards, safety_lead=bool(lead),
+                       memory_prose=memory_prose)
     trace.update(
         sections=[dict(number=s.number, name=s.name, chars=len(s.text), private=s.private,
                        sha256=hashlib.sha256(s.text.encode('utf-8', 'surrogatepass')).hexdigest(),

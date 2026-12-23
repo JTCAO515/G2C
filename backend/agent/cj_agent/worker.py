@@ -778,8 +778,13 @@ class RunWorker:
         command = json.loads(stored.raw)
         text = command['text']
         if original is not None:
-            from cj_message.lio_context import answer_locale
-            locale = answer_locale(text, locale)
+            from cj_api.i18n_locales import i18n_7lang_enabled
+            if i18n_7lang_enabled():
+                from cj_message.lio_locale_detect import detect_locale
+                locale = detect_locale(text, preferred_language=locale)
+            else:
+                from cj_message.lio_context import answer_locale
+                locale = answer_locale(text, locale)
             original = replace(original, locale=locale)
         if self.runtime_reflection is not None:
             reflection=self.runtime_reflection(binding)
@@ -904,9 +909,9 @@ class RunWorker:
                 # P0-4 (12-08 drill): with a food allergy in this conversation, tasting advice is removed as it streams;
                 # with CJ_LIO_ALLERGY_NO_GUARANTEE, so is a sentence that vouches for a dish.
                 if safety_lines:
-                    chunks = without_tasting(chunks, locale)
+                    chunks = without_tasting(chunks, locale, include_en=True)
                 if no_guarantee:
-                    chunks = without_guarantees(chunks, locale)
+                    chunks = without_guarantees(chunks, locale, include_en=True)
             phase='answer_stream'
             answered = ''
             perf = perf_stream_enabled(binding.scope)

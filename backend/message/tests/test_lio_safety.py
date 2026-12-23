@@ -283,7 +283,29 @@ class SafetyLines(unittest.TestCase):
     def test_complete_or_unrelated_answers_get_nothing(self):
         self.assertEqual(supplement('我朋友晕倒了', '马上拨打 120。', 'zh'), '')
         self.assertEqual(supplement('成都有什么好吃的', '火锅。', 'zh'), '')
-        self.assertEqual(supplement('护照丢了怎么办', '', 'fr'), '')
+        fr_passport = supplement('护照丢了怎么办', '', 'fr')
+        self.assertIn('police', fr_passport.casefold())
+        self.assertIn('embassy', fr_passport.casefold())
+
+    def test_non_zh_en_locales_fail_closed_to_reviewed_english_essentials(self):
+        cases = (
+            ('My friend collapsed', 'Stay calm.', ('120',)),
+            ('I lost my passport', 'Stay calm.', ('police', 'embassy')),
+            ('I have a fever, where can I see a doctor?', 'Rest.', ('hospital',)),
+            ('I have a peanut allergy', 'Careful.', ('tell the staff',)),
+        )
+        for locale in ('fr', 'ja', 'ru', 'es', 'ko', 'de'):
+            for question, answer, tokens in cases:
+                with self.subTest(locale=locale, question=question):
+                    added = supplement(question, answer, locale).casefold()
+                    for token in tokens:
+                        self.assertIn(token, added)
+        # Mixed English tasting/guarantee stripping works when include_en=True.
+        from cj_message.lio_safety import strip_guarantees, strip_tasting
+        for locale in ('fr', 'ja', 'ru', 'es', 'ko'):
+            with self.subTest(mixed_strip=locale):
+                self.assertNotIn('small bite', strip_tasting('Try a small bite first.', locale, include_en=True))
+                self.assertNotIn('shellfish-free', strip_guarantees('It is shellfish-free.', locale, include_en=True))
 
     def test_several_kinds_in_one_question_and_no_duplicate_lines(self):
         lines = supplement('护照丢了，而且发烧了', '', 'zh')

@@ -314,9 +314,11 @@ def matched(question):
 
 
 def supplement(question, answer, locale):
-    """The fixed lines to append for missing essentials, or '' when nothing is missing."""
-    if locale not in ('zh', 'en'):
-        return ''
+    """The fixed lines to append for missing essentials, or '' when nothing is missing.
+
+    Non-zh/en locales fail closed to the reviewed English essentials while native_reviewed is false (I18N-03).
+    """
+    locale = 'zh' if locale == 'zh' else 'en'
     low = _fold(question)
     lines = []
     for requirement in REQUIREMENTS:

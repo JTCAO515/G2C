@@ -9,18 +9,37 @@ from cj_api.lio_exploration_policy import Scene
 
 
 class ExplorationSafetyLines(unittest.TestCase):
-    def answer(self, question, model_text, switch, earlier=()):
+    def answer(self, question, model_text, switch, earlier=(), locale='zh', no_guarantee='0'):
         planner = ExplorationPlanning.__new__(ExplorationPlanning)
         planner._input = lambda worker, binding, view, text, extra: [dict(role='user', content=text)]
         finished = []
-        planner._finish = lambda worker, binding, state, body, scene, locale: finished.append(body) or 'done'
+        planner._finish = lambda worker, binding, state, body, scene, loc: finished.append(body) or 'done'
         worker = SimpleNamespace(tools=SimpleNamespace(answer=lambda *args, **kwargs: iter((model_text,))),
                                  runs=SimpleNamespace(snapshot=lambda binding: 'state'))
-        original = SimpleNamespace(locale='zh', question_day=None)
+        original = SimpleNamespace(locale=locale, question_day=None)
         view = SimpleNamespace(references=(), originals=tuple(SimpleNamespace(text=text) for text in (*earlier, question)))
-        with patch.dict(os.environ, {'CJ_LIO_SAFETY_LINES': switch}):
+        with patch.dict(os.environ, {'CJ_LIO_SAFETY_LINES': switch, 'CJ_LIO_ALLERGY_NO_GUARANTEE': no_guarantee}):
             planner._answer(worker, 'binding', 'state', question, original, view, Scene.PRACTICAL)
         return finished[0]
+
+    def test_v4_non_zh_en_locales_append_english_essentials_and_strip_mixed_en(self):
+        for locale in ('fr', 'ja', 'ru', 'es', 'ko'):
+            with self.subTest(locale=locale):
+                lost = self.answer('I lost my passport', 'Stay calm.', '1', locale=locale)
+                self.assertIn('police', lost.casefold())
+                self.assertIn('embassy', lost.casefold())
+                emg = self.answer('My friend collapsed', 'Stay calm.', '1', locale=locale)
+                self.assertIn('120', emg)
+                stripped = self.answer(
+                    'Can we order this?',
+                    'Try a small bite first. It is shellfish-free.',
+                    '1',
+                    earlier=('My child has a peanut allergy.',),
+                    locale=locale,
+                    no_guarantee='1',
+                )
+                self.assertNotIn('small bite', stripped)
+                self.assertNotIn('shellfish-free', stripped)
 
     def test_switch_on_appends_missing_essentials(self):
         body = self.answer('护照丢了怎么办', '别着急。', '1')
