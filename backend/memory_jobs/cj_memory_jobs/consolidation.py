@@ -168,12 +168,16 @@ def consolidate(
     candidates_by_group = {}
     yesterday = date.fromordinal(ref_day.toordinal() - 1)
 
-    def _expired_date(temporal: TemporalValidity):
-        if temporal.valid_from is None:
-            return yesterday
-        if temporal.valid_from < ref_day:
-            return temporal.valid_from
-        return temporal.expires_at
+    def _expire_temporal(temporal: TemporalValidity, *, prefer_valid_from: bool = False) -> TemporalValidity:
+        if temporal.expires_at is not None and temporal.expires_at < ref_day:
+            return temporal
+        if prefer_valid_from and temporal.valid_from is not None and temporal.valid_from < ref_day:
+            new_exp = temporal.valid_from
+        else:
+            new_exp = yesterday
+        # Clamp valid_from <= new_exp so TemporalValidity invariant holds and expiry persists across replays.
+        new_vf = new_exp if (temporal.valid_from is not None and temporal.valid_from > new_exp) else temporal.valid_from
+        return replace(temporal, valid_from=new_vf, expires_at=new_exp)
 
     # Preserve input records uniquely by ID (preferring tombstones / higher authority if duplicate IDs are replayed).
     for raw in incoming:
@@ -196,28 +200,34 @@ def consolidate(
         if rec.temporal.superseded_by is not None:
             kept_records[rec.id] = rec
             continue
+        if rec.temporal.is_expired(ref_day):
+            expired_ids.append(rec.id)
+            kept_records[rec.id] = rec
+            continue
+        # Future-dated records are not yet active and must not be falsely reported expired today.
+        if rec.temporal.valid_from is not None and rec.temporal.valid_from > ref_day:
+            if rec.scope == 'day_exception' and raw.temporal.expires_at is None:
+                kept_records[rec.id] = replace(rec, temporal=raw.temporal)
+            else:
+                kept_records[rec.id] = rec
+            continue
         # Expire missing-expires_at day_exception records BEFORE allowing enforce_write_isolation to fill ref_day.
         if (raw.scope == 'day_exception' and raw.temporal.expires_at is None) or (
             rec.scope == 'day_exception' and rec.temporal.expires_at is None
         ):
             expired_ids.append(rec.id)
-            new_exp = _expired_date(rec.temporal)
-            kept_records[rec.id] = replace(rec, scope='day_exception', temporal=replace(rec.temporal, expires_at=new_exp))
+            kept_records[rec.id] = replace(
+                rec,
+                scope='day_exception',
+                temporal=_expire_temporal(rec.temporal, prefer_valid_from=True),
+            )
             continue
         # On post_trip consolidation, expire journey records lacking an explicit future expires_at.
         if trigger == 'post_trip' and rec.scope == 'journey' and (
             raw.temporal.expires_at is None or raw.temporal.expires_at <= ref_day
         ):
             expired_ids.append(rec.id)
-            new_exp = _expired_date(rec.temporal)
-            kept_records[rec.id] = replace(rec, temporal=replace(rec.temporal, expires_at=new_exp))
-            continue
-        if rec.temporal.is_expired(ref_day):
-            expired_ids.append(rec.id)
-            kept_records[rec.id] = rec
-            continue
-        if rec.temporal.valid_from is not None and rec.temporal.valid_from > ref_day:
-            kept_records[rec.id] = rec
+            kept_records[rec.id] = replace(rec, temporal=_expire_temporal(rec.temporal))
             continue
         prev = kept_records.get(rec.id)
         if prev is not None and prev.is_tombstone():
