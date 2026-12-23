@@ -239,12 +239,27 @@ struct LioPicksShowcaseTests {
         #expect(LioPicksCardModel.make(item: food, category: .food, language: .english, asOf: today).cta == .helpMeOrder)
 
         let sight = try #require(catalog.item(id: "s1"))
-        let notInTrip = LioPicksCardModel.make(item: sight, category: .sights, language: .english, asOf: today, inCurrentTrip: false)
+        let notInTrip = LioPicksCardModel.make(item: sight, category: .sights, language: .english, asOf: today, tripPresence: .notInTrip)
         #expect(notInTrip.cta == .viewSight)
         #expect(notInTrip.tradeOffLine == "Trade-off: Advance booking required")
 
-        let inTrip = LioPicksCardModel.make(item: sight, category: .sights, language: .english, asOf: today, inCurrentTrip: true)
-        #expect(inTrip.cta == .viewInToday)
+        let inToday = LioPicksCardModel.make(item: sight, category: .sights, language: .english, asOf: today, tripPresence: .inToday)
+        #expect(inToday.cta == .viewInToday)
+
+        let otherDay = LioPicksCardModel.make(item: sight, category: .sights, language: .english, asOf: today, tripPresence: .inTripOtherDay)
+        #expect(otherDay.cta == .viewInTrips)
+
+        // TripPresence distinguishes today vs another day and ignores blank nameEN values.
+        let todayDay = LioTripDay(date: today)
+        let tomorrowDay = todayDay.adding(days: 1)
+        let blankNameStop = LioTravelProfile.Stop(day: todayDay, time: "10:00", nameZH: "其他地点", nameEN: "   ")
+        #expect(LioPicksNavigation.tripPresence(for: sight.place, stops: [blankNameStop], today: todayDay) == .notInTrip)
+
+        let tomorrowStop = LioTravelProfile.Stop(day: tomorrowDay, time: "10:00", nameZH: "八达岭长城", nameEN: "Badaling Great Wall")
+        #expect(LioPicksNavigation.tripPresence(for: sight.place, stops: [tomorrowStop], today: todayDay) == .inTripOtherDay)
+
+        let todayStop = LioTravelProfile.Stop(day: todayDay, time: "09:00", nameZH: "八达岭长城", nameEN: nil)
+        #expect(LioPicksNavigation.tripPresence(for: sight.place, stops: [tomorrowStop, todayStop], today: todayDay) == .inToday)
 
         let altSight = try #require(catalog.item(id: "s2"))
         #expect(LioPicksCardModel.alternativeTag(for: altSight, comparedTo: sight, language: .english) == "A quicker stop")
@@ -265,5 +280,105 @@ struct LioPicksShowcaseTests {
         #expect(LioPicksNavigation.previewItems(from: realSights).count == 5)
         #expect(LioPicksNavigation.previewItems(from: realSights, limit: 10).count == 5)
         #expect(LioPicksNavigation.previewItems(from: realSights, limit: 3).count == 3)
+    }
+
+    // MARK: - Real LioPlaces.v1.json Kinds & 7-Language Localization
+
+    @Test func allRealPlaceKindsHaveLocalizedLabelsWithoutUnderscoresInSevenLanguages() {
+        let catalog = LioPicksCatalog(base: .current, overlay: nil)
+        let foodKinds = Set(catalog.items(category: .food).compactMap(\.place.kind))
+        #expect(foodKinds == ["local_cuisine", "western", "halal", "vegetarian", "international_brand", "local_restaurant"])
+
+        let allKinds = Set(catalog.base.entries.compactMap(\.place.kind))
+        #expect(!allKinds.isEmpty)
+        for language in LioLanguage.allCases {
+            for kind in allKinds {
+                let label = LioPicksCopy.kindLabel(kind, language)
+                #expect(!label.isEmpty, "empty label for \(kind) in \(language.bcp47)")
+                #expect(!label.contains("_"), "raw snake_case leaked for \(kind) in \(language.bcp47): \(label)")
+            }
+            // Verify food kinds are distinct in English and Chinese.
+            #expect(Set(foodKinds.map { LioPicksCopy.kindLabel($0, language) }).count == foodKinds.count,
+                    "duplicate food kind label in \(language.bcp47)")
+        }
+    }
+
+    @Test func picksCopySupportsAllSevenLanguages() {
+        for language in LioLanguage.allCases {
+            #expect(!LioPicksCopy.picksTitle(language).isEmpty)
+            #expect(!LioPicksCopy.seeAll(language).isEmpty)
+            #expect(!LioPicksCopy.allCities(language).isEmpty)
+            #expect(!LioPicksCopy.illustration(language).isEmpty)
+            #expect(!LioPicksCopy.lioRecommended(language).isEmpty)
+            #expect(!LioPicksCopy.verifiedByLio(language).isEmpty)
+            #expect(!LioPicksCopy.bestMatchForYou(language).isEmpty)
+            #expect(!LioPicksCopy.detailsPendingVerification(language).isEmpty)
+            #expect(!LioPicksCopy.verificationExpired(language).isEmpty)
+            #expect(!LioPicksCopy.noStarInformation(language).isEmpty)
+            #expect(!LioPicksCopy.guideRangesOnly(language).isEmpty)
+            #expect(!LioPicksCopy.emptyHotelsLibrary(language).isEmpty)
+            #expect(!LioPicksCopy.emptyHotelsFiltered(language).isEmpty)
+            #expect(!LioPicksCopy.emptyPicksFiltered(language).isEmpty)
+            #expect(!LioPicksCopy.changeFilters(language).isEmpty)
+            for cta in [LioPicksCTA.viewHotel, .helpMeOrder, .viewInToday, .viewInTrips, .viewSight, .previewPick] {
+                #expect(!LioPicksCopy.ctaTitle(cta, language).isEmpty)
+            }
+            for category in LioPicksCategory.allCases {
+                #expect(!LioPicksCopy.seeMore(for: category, language).isEmpty)
+            }
+            for band in LioPlaceCatalog.PriceBand.allCases {
+                #expect(!LioPicksCopy.guidePrice(band, language).isEmpty)
+            }
+            if language != .english {
+                #expect(LioPicksCopy.picksTitle(language) != LioPicksCopy.picksTitle(.english))
+                #expect(LioPicksCopy.seeMore(for: .hotels, language) != LioPicksCopy.seeMore(for: .hotels, .english))
+                #expect(LioPicksCopy.verifiedByLio(language) != LioPicksCopy.verifiedByLio(.english))
+                #expect(LioPicksCopy.detailsPendingVerification(language) != LioPicksCopy.detailsPendingVerification(.english))
+                #expect(LioPicksCopy.ctaTitle(.viewHotel, language) != LioPicksCopy.ctaTitle(.viewHotel, .english))
+            }
+        }
+    }
+
+    @MainActor @Test func hotelsSmartSortMatchesAcrossCatalogAndSelectionEntryPoints() throws {
+        let overlay = try LioPicksOverlay.decode(from: Data(#"""
+        {
+          "schema": "g2c-picks-overlay.1",
+          "generated_on": "2026-12-22",
+          "entries": {
+            "h2": {
+              "editorial_recommended": true,
+              "editorial_reason": "Editorial pick",
+              "facts": {
+                "english_front_desk": {
+                  "status": "satisfied",
+                  "hours": "24h",
+                  "verified_on": "2026-12-01",
+                  "review_due_on": "2027-01-01",
+                  "source_url": null
+                }
+              }
+            }
+          }
+        }
+        """#.utf8))
+        let catalog = LioPicksCatalog(base: sampleCatalog(), overlay: overlay)
+        let today = dayDate(2026, 12, 22)
+
+        let fromItems = catalog.items(category: .hotels, city: "shanghai", sort: .smart, language: .english, asOf: today, content: nil)
+        let fromHotelItems = catalog.hotelItems(selection: {
+            var s = LioStaySelection()
+            s.filter.city = "shanghai"
+            return s
+        }(), language: .english, asOf: today, content: nil)
+        #expect(fromItems.map(\.id) == ["h2", "h1"])
+        #expect(fromHotelItems.map(\.id) == fromItems.map(\.id))
+
+        // Direct promotion rule lifts editorial/verified ahead of unverified while keeping relative order.
+        let h1 = try #require(catalog.item(id: "h1"))
+        let h2 = try #require(catalog.item(id: "h2"))
+        #expect(LioPicksCatalog.promotingEditorialAndVerified([h1, h2], asOf: today).map(\.id) == ["h2", "h1"])
+        // Expired verification still preserves editorialRecommended ahead of h1.
+        let expired = dayDate(2027, 1, 2)
+        #expect(LioPicksCatalog.promotingEditorialAndVerified([h1, h2], asOf: expired).map(\.id) == ["h2", "h1"])
     }
 }

@@ -91,13 +91,13 @@ struct LioPicksView: View {
         .lioPageCanvas()
         .foregroundStyle(LioTheme.ink)
         .tint(LioTheme.vermilion)
-        .navigationTitle(language.text("Lio’s Picks", "Lio 精选"))
+        .navigationTitle(LioPicksCopy.picksTitle(language))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
                 HStack(spacing: 6) {
                     LioHeadImage(size: 24)
-                    Text(language.text("Lio’s Picks", "Lio 精选"))
+                    Text(LioPicksCopy.picksTitle(language))
                         .font(.headline.weight(.bold))
                         .foregroundStyle(LioTheme.ink)
                 }
@@ -141,7 +141,7 @@ struct LioPicksView: View {
                 selectedCity = nil
             } label: {
                 HStack {
-                    Text(language.text("All cities", "全部城市"))
+                    Text(LioPicksCopy.allCities(language))
                     if selectedCity == nil { Image(systemName: "checkmark") }
                 }
             }
@@ -150,7 +150,7 @@ struct LioPicksView: View {
                     selectedCity = city.id
                 } label: {
                     HStack {
-                        Text(language.text(city.en, city.zh))
+                        Text(LioPicksCopy.cityLabel(id: city.id, language))
                         if selectedCity == city.id { Image(systemName: "checkmark") }
                     }
                 }
@@ -205,18 +205,21 @@ struct LioPicksView: View {
     ) -> some View {
         if resolvedCatalog.base.hotels.isEmpty {
             emptyState(
-                title: language.text(
-                    "We’re still collecting hotels for foreign travellers. Nothing to show yet.",
-                    "适合外国游客的酒店还在收录中，暂时没有可看的。"
-                ),
+                title: LioPicksCopy.emptyHotelsLibrary(language),
                 identifier: "lio.stay.library-empty"
             )
         } else {
             hotelDrawers(resolvedCatalog: resolvedCatalog)
-            let shown = hotelItems(resolvedCatalog: resolvedCatalog, asOf: checkDate)
+            let shown = resolvedCatalog.hotelItems(
+                selection: hotelSelection,
+                language: language,
+                asOf: checkDate,
+                content: appContent,
+                personalMatches: personalMatches
+            )
             if shown.isEmpty {
                 emptyState(
-                    title: language.text("No hotels match your filters.", "没找到符合条件的酒店。"),
+                    title: LioPicksCopy.emptyHotelsFiltered(language),
                     identifier: "lio.picks.empty"
                 )
             } else {
@@ -225,68 +228,30 @@ struct LioPicksView: View {
         }
     }
 
-    private func hotelItems(resolvedCatalog: LioPicksCatalog, asOf checkDate: Date) -> [LioPickItem] {
-        var baseSelection = hotelSelection
-        baseSelection.recommendedOnly = false
-        let matches = baseSelection.results(in: resolvedCatalog.base, language: language, content: appContent)
-        let filtered: [LioPlaceCatalog.Entry]
-        if hotelSelection.recommendedOnly {
-            filtered = matches.filter { entry in
-                !entry.isDevelopment && resolvedCatalog.overlay.entry(for: entry.id)?.editorialRecommended == true
-            }
-        } else {
-            filtered = matches
-        }
-        let wrapped = filtered.map { entry in
-            LioPickItem(
-                entry: entry,
-                overlayEntry: resolvedCatalog.overlay.entry(for: entry.id),
-                personalMatch: personalMatches[entry.id]
-            )
-        }
-        guard !hotelSelection.byName else { return wrapped }
-        // Promote real editorial / currently verified hotels ahead of unverified entries while preserving smartOrder.
-        return wrapped.enumerated().sorted { lhs, rhs in
-            let left = (
-                lhs.element.entry.isDevelopment ? 1 : 0,
-                lhs.element.editorialRecommended ? 0 : 1,
-                lhs.element.hasVerifiedBadge(asOf: checkDate) ? 0 : 1,
-                lhs.offset
-            )
-            let right = (
-                rhs.element.entry.isDevelopment ? 1 : 0,
-                rhs.element.editorialRecommended ? 0 : 1,
-                rhs.element.hasVerifiedBadge(asOf: checkDate) ? 0 : 1,
-                rhs.offset
-            )
-            return left < right
-        }.map(\.element)
-    }
-
     private func hotelDrawers(resolvedCatalog: LioPicksCatalog) -> some View {
         let cities = resolvedCatalog.cities(for: .hotels)
         let city = cities.first { $0.id == hotelSelection.filter.city }
-        let all = language.text("All", "不限")
-        let budget = [hotelSelection.filter.band?.title(language), hotelSelection.filter.minimumStar.map(starTitle)]
+        let all = LioPicksCopy.allFilter(language)
+        let budget = [hotelSelection.filter.band.map { LioPicksCopy.priceBand($0, language) }, hotelSelection.filter.minimumStar.map(starTitle)]
             .compactMap { $0 }.joined(separator: " · ")
-        let smart = language.text("Smart sort", "智能排序")
-        let name = language.text("Name", "名称")
-        let picksLabel = language.text("Lio Recommended", "Lio 推荐")
+        let smart = LioPicksSort.smart.title(language)
+        let name = LioPicksSort.name.title(language)
+        let picksLabel = LioPicksCopy.lioRecommended(language)
         let extra = [hotelSelection.recommendedOnly ? picksLabel : "", hotelSelection.searchTerm]
             .filter { !$0.isEmpty }.joined(separator: " · ")
 
         return LioPlaceDrawers(prefix: "lio.stay.filters", options: [
-            (.city, "city", language.text("City", "城市"), city.map { language.text($0.en, $0.zh) } ?? all),
-            (.budget, "budget", language.text("Price & stars", "价格与星级"), budget.isEmpty ? all : budget),
-            (.sort, "sort", language.text("Sort", "排序"), hotelSelection.byName ? name : smart),
-            (.filters, "more", language.text("Filters", "筛选"), extra.isEmpty ? all : extra),
+            (.city, "city", LioPicksCopy.city(language), city.map { LioPicksCopy.cityLabel(id: $0.id, language) } ?? all),
+            (.budget, "budget", LioPicksCopy.priceAndStars(language), budget.isEmpty ? all : budget),
+            (.sort, "sort", LioPicksCopy.sortLabel(language), hotelSelection.byName ? name : smart),
+            (.filters, "more", LioPicksCopy.filtersLabel(language), extra.isEmpty ? all : extra),
         ], open: $hotelSelection.panel) { choice in
             switch choice {
             case .city:
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: LioTheme.Spacing.xs) {
                         LioFilterChip(
-                            title: language.text("All cities", "全部城市"),
+                            title: LioPicksCopy.allCities(language),
                             selected: hotelSelection.filter.city == nil,
                             identifier: "lio.stay.city.all"
                         ) {
@@ -295,7 +260,7 @@ struct LioPicksView: View {
                         }
                         ForEach(cities) { item in
                             LioFilterChip(
-                                title: language.text(item.en, item.zh),
+                                title: LioPicksCopy.cityLabel(id: item.id, language),
                                 selected: hotelSelection.filter.city == item.id,
                                 identifier: "lio.stay.city." + item.id
                             ) {
@@ -308,19 +273,19 @@ struct LioPicksView: View {
                 .accessibilityIdentifier("lio.stay.city.options")
             case .budget:
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                    Text(language.text("Guide ranges only", "仅供参考的价位区间"))
+                    Text(LioPicksCopy.guideRangesOnly(language))
                         .font(.footnote)
                         .foregroundStyle(LioTheme.inkSecondary)
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: LioTheme.Spacing.xs) {
                             LioFilterChip(
-                                title: language.text("Any price", "不限价位"),
+                                title: LioPicksCopy.anyPrice(language),
                                 selected: hotelSelection.filter.band == nil,
                                 identifier: "lio.stay.band.any"
                             ) { hotelSelection.filter.band = nil }
                             ForEach(LioPlaceCatalog.PriceBand.allCases, id: \.rawValue) { band in
                                 LioFilterChip(
-                                    title: band.title(language),
+                                    title: LioPicksCopy.priceBand(band, language),
                                     selected: hotelSelection.filter.band == band,
                                     identifier: "lio.stay.band." + band.rawValue
                                 ) { hotelSelection.filter.band = band }
@@ -331,7 +296,7 @@ struct LioPicksView: View {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: LioTheme.Spacing.xs) {
                                 LioFilterChip(
-                                    title: language.text("Any rating", "不限星级"),
+                                    title: LioPicksCopy.anyRating(language),
                                     selected: hotelSelection.filter.minimumStar == nil,
                                     identifier: "lio.stay.star.any"
                                 ) { hotelSelection.filter.minimumStar = nil }
@@ -345,7 +310,7 @@ struct LioPicksView: View {
                             }
                         }
                     } else {
-                        Text(language.text("No star information yet", "暂无星级信息"))
+                        Text(LioPicksCopy.noStarInformation(language))
                             .font(.footnote)
                             .foregroundStyle(LioTheme.inkSecondary)
                     }
@@ -363,7 +328,7 @@ struct LioPicksView: View {
                 }
             case .filters:
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                    TextField(language.text("Hotel name", "酒店名称"), text: $hotelSelection.keyword)
+                    TextField(LioPicksCopy.hotelNamePlaceholder(language), text: $hotelSelection.keyword)
                         .textFieldStyle(.roundedBorder)
                         .accessibilityIdentifier("lio.stay.name")
                     Toggle(picksLabel, isOn: $hotelSelection.recommendedOnly)
@@ -409,7 +374,7 @@ struct LioPicksView: View {
         }
         if shown.isEmpty {
             emptyState(
-                title: language.text("No picks match your filters yet.", "暂无符合条件的精选地点。"),
+                title: LioPicksCopy.emptyPicksFiltered(language),
                 identifier: "lio.picks.empty"
             )
         } else {
@@ -419,10 +384,10 @@ struct LioPicksView: View {
 
     private var forYouHeading: String {
         if let city = selectedCity {
-            let label = LioPicksNavigation.cityLabel(id: city, language)
-            return language.text("Top picks in \(label)", "\(label) 精选推荐")
+            let label = LioPicksCopy.cityLabel(id: city, language)
+            return LioPicksCopy.topPicksIn(city: label, language)
         }
-        return language.text("Curated for you", "为你精选")
+        return LioPicksCopy.curatedForYou(language)
     }
 
     private func sceneFilterStrip(for resolvedCatalog: LioPicksCatalog) -> some View {
@@ -433,14 +398,14 @@ struct LioPicksView: View {
             HStack(spacing: LioTheme.Spacing.xs) {
                 if kinds.count > 1 {
                     Menu {
-                        Button(language.text("All types", "全部类型")) { selectedKind = nil }
+                        Button(LioPicksCopy.allTypes(language)) { selectedKind = nil }
                         ForEach(kinds, id: \.self) { kind in
-                            Button(LioPicksNavigation.kindLabel(kind, language)) { selectedKind = kind }
+                            Button(LioPicksCopy.kindLabel(kind, language)) { selectedKind = kind }
                         }
                     } label: {
                         filterPillLabel(
-                            title: selectedKind.map { LioPicksNavigation.kindLabel($0, language) }
-                                ?? (category == .food ? language.text("Cuisine", "菜系") : language.text("Type", "类型")),
+                            title: selectedKind.map { LioPicksCopy.kindLabel($0, language) }
+                                ?? (category == .food ? LioPicksCopy.cuisineLabel(language) : LioPicksCopy.typeLabel(language)),
                             active: selectedKind != nil
                         )
                     }
@@ -455,7 +420,7 @@ struct LioPicksView: View {
                     } label: {
                         filterPillLabel(
                             title: durationFilter == .any
-                                ? language.text("Duration", "时长")
+                                ? LioPicksCopy.durationLabel(language)
                                 : durationFilter.title(language),
                             active: durationFilter != .any
                         )
@@ -507,9 +472,10 @@ struct LioPicksView: View {
         checkDate: Date,
         tripStops: [LioTravelProfile.Stop]
     ) -> some View {
+        let today = LioTripDay(date: checkDate)
         if let hero = items.first {
             let heroIntro = hero.entry.isDevelopment ? nil : appContent?.intro(for: hero.place)?.text(language)
-            let heroInTrip = LioPicksNavigation.isPlaceInCurrentTrip(hero.place, stops: tripStops)
+            let heroPresence = LioPicksNavigation.tripPresence(for: hero.place, stops: tripStops, today: today)
             let heroModel = LioPicksCardModel.make(
                 item: hero,
                 category: category,
@@ -517,7 +483,7 @@ struct LioPicksView: View {
                 asOf: checkDate,
                 thumbnailResolver: thumbnailResolver,
                 contentIntro: heroIntro,
-                inCurrentTrip: heroInTrip
+                tripPresence: heroPresence
             )
             LioPicksHeroCard(
                 model: heroModel,
@@ -532,7 +498,7 @@ struct LioPicksView: View {
             if !alternatives.isEmpty {
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                     if category == .forYou {
-                        Text(language.text("More to explore", "更多推荐"))
+                        Text(LioPicksCopy.moreToExplore(language))
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(LioTheme.inkSecondary)
                             .accessibilityAddTraits(.isHeader)
@@ -546,7 +512,7 @@ struct LioPicksView: View {
                             asOf: checkDate,
                             thumbnailResolver: thumbnailResolver,
                             contentIntro: altIntro,
-                            inCurrentTrip: LioPicksNavigation.isPlaceInCurrentTrip(alt.place, stops: tripStops)
+                            tripPresence: LioPicksNavigation.tripPresence(for: alt.place, stops: tripStops, today: today)
                         )
                         LioPicksAlternativeRow(
                             model: altModel,
@@ -563,11 +529,15 @@ struct LioPicksView: View {
         switch model.cta {
         case .helpMeOrder:
             if let router, let route = LioRoute(tool: .scan, parameters: ["mode": "menu"]) {
-                router.open(route)
+                if router.tab == .tools && router.toolsShown {
+                    router.toolsPath.append(route)
+                } else {
+                    router.open(route)
+                }
             } else {
                 opened = model.item.entry
             }
-        case .viewInToday:
+        case .viewInToday, .viewInTrips:
             if let router {
                 router.tab = .trips
             } else {
@@ -594,11 +564,11 @@ struct LioPicksView: View {
     }
 
     private func starTitle(_ star: Int) -> String {
-        language == .english ? "\(star)★ and up" : "\(star) 星及以上"
+        LioPicksCopy.starAndUp(star, language)
     }
 
     private var resetButton: some View {
-        Button(language.text("Change filters", "调整筛选")) {
+        Button(LioPicksCopy.changeFilters(language)) {
             selectedCity = nil
             selectedKind = nil
             durationFilter = .any
@@ -626,7 +596,7 @@ struct LioPicksBadgeRow: View {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
                 if hasEditorial {
                     badge(
-                        text: language.text("Lio Recommended", "Lio 推荐"),
+                        text: LioPicksCopy.lioRecommended(language),
                         systemImage: "star.circle.fill",
                         tint: LioTheme.gold,
                         identifier: "lio.picks.badge.editorial." + item.id
@@ -640,10 +610,7 @@ struct LioPicksBadgeRow: View {
                 }
                 if let verifiedDay {
                     badge(
-                        text: language.text(
-                            "Verified by Lio · \(verifiedDay.description)",
-                            "Lio 已核对 · \(verifiedDay.description)"
-                        ),
+                        text: "\(LioPicksCopy.verifiedByLio(language)) · \(verifiedDay.description)",
                         systemImage: "checkmark.seal.fill",
                         tint: LioTheme.jade,
                         identifier: "lio.picks.badge.verified." + item.id
@@ -651,7 +618,7 @@ struct LioPicksBadgeRow: View {
                 }
                 if let match {
                     badge(
-                        text: language.text("Best match for you", "最适合你"),
+                        text: LioPicksCopy.bestMatchForYou(language),
                         systemImage: "sparkles",
                         tint: LioTheme.porcelain,
                         identifier: "lio.picks.badge.match." + item.id
@@ -693,19 +660,13 @@ struct LioPicksFactsSummary: View {
                         factLine(key: key, state: item.factState(key, asOf: asOf))
                     }
                     if item.hasExpiredFacts(asOf: asOf) && !item.hasVerifiedBadge(asOf: asOf) {
-                        Text(language.text(
-                            "Verification expired — re-check pending",
-                            "核对已过期，待复查"
-                        ))
+                        Text(LioPicksCopy.verificationExpired(language))
                         .font(.caption)
                         .foregroundStyle(LioTheme.inkSecondary)
                         .accessibilityIdentifier("lio.picks.expired." + item.id)
                     }
                 } else {
-                    Text(language.text(
-                        "Details pending verification",
-                        "信息待核对"
-                    ))
+                    Text(LioPicksCopy.detailsPendingVerification(language))
                     .font(.caption)
                     .foregroundStyle(LioTheme.inkSecondary)
                     .accessibilityIdentifier("lio.picks.unverified." + item.id)
@@ -728,7 +689,7 @@ struct LioPicksFactsSummary: View {
                 .font(.caption)
                 .foregroundStyle(LioTheme.inkSecondary)
         case .unknown:
-            let pending = language.text("Not verified", "待核对")
+            let pending = LioPicksCopy.notVerified(language)
             return Label("\(label) · \(pending)", systemImage: "questionmark.circle")
                 .font(.caption)
                 .foregroundStyle(LioTheme.inkSecondary)

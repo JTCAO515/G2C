@@ -60,7 +60,7 @@ import XCTest
                 capture("ru-1-\(language)-\(appearance)")
                 if language == "en", appearance == "light" {
                     let routes = (quickIDs + sectionIDs).map { "lio.tools." + $0 }
-                        + picksIDs.map { "lio.tools.picks." + $0 }
+                        + ["lio.tools.picks.all"]
                     for identifier in routes {
                         let card = app.buttons[identifier]
                         for _ in 0..<8 where !card.isHittable { app.swipeUp() }
@@ -70,6 +70,28 @@ import XCTest
                         let back = app.navigationBars.firstMatch.buttons.firstMatch
                         XCTAssertTrue(back.waitForExistence(timeout: 6), identifier)
                         back.tap()
+                    }
+                    // Inline Lio's Picks segments stay on Toolkit and update selection; "See more" pushes LioPicksView.
+                    for segmentID in ["hotels", "food", "sights"] {
+                        let segment = app.buttons["lio.tools.picks." + segmentID]
+                        for _ in 0..<8 where !segment.isHittable { app.swipeUp() }
+                        for _ in 0..<8 where !segment.isHittable { app.swipeDown() }
+                        XCTAssertTrue(segment.isHittable, segmentID)
+                        segment.tap()
+                        XCTAssertTrue(segment.isSelected, segmentID)
+                        XCTAssertTrue(app.staticTexts["lio.tools.picks.title"].exists, segmentID)
+                    }
+                    let carousel = app.scrollViews["lio.tools.picks.carousel"]
+                    if carousel.waitForExistence(timeout: 3) {
+                        let more = app.buttons["lio.tools.picks.more"]
+                        for _ in 0..<6 where !more.isHittable { carousel.swipeLeft() }
+                        if more.exists && more.isHittable {
+                            more.tap()
+                            XCTAssertTrue(app.descendants(matching: .any)["lio.picks.categories"].waitForExistence(timeout: 6))
+                            let back = app.navigationBars.firstMatch.buttons.firstMatch
+                            XCTAssertTrue(back.waitForExistence(timeout: 6))
+                            back.tap()
+                        }
                     }
                 }
                 app.terminate()

@@ -4,12 +4,12 @@ import ImageIO
 import SwiftUI
 import UIKit
 
-/// Soft category palettes used for refined no-image editorial cards (zero ugly gray placeholders).
+/// Dynamic category palettes verified against WCAG AA (≥4.5:1) in both light and dark appearances.
 enum LioPicksEditorialPalette {
     static func accent(for category: LioPlace.Category) -> Color {
         switch category {
-        case .hotel: Color(red: 0.56, green: 0.39, blue: 0.24)
-        case .food: Color(red: 0.69, green: 0.31, blue: 0.24)
+        case .hotel: dynamic(light: 0x6E4218, dark: 0xF0C493)
+        case .food: dynamic(light: 0x8C2C20, dark: 0xF5A89B)
         case .attraction: LioTheme.jade
         case .shopping: LioTheme.porcelain
         case .hub, .other: LioGlassPalette.ink
@@ -21,12 +21,12 @@ enum LioPicksEditorialPalette {
         let colors: [Color] = switch category {
         case .hotel:
             dark
-                ? [Color(red: 0.26, green: 0.20, blue: 0.16), Color(red: 0.18, green: 0.15, blue: 0.14)]
-                : [Color(red: 0.97, green: 0.93, blue: 0.87), Color(red: 0.93, green: 0.87, blue: 0.79)]
+                ? [Color(red: 0.24, green: 0.19, blue: 0.15), Color(red: 0.18, green: 0.14, blue: 0.13)]
+                : [Color(red: 0.97, green: 0.93, blue: 0.88), Color(red: 0.93, green: 0.88, blue: 0.80)]
         case .food:
             dark
-                ? [Color(red: 0.28, green: 0.18, blue: 0.17), Color(red: 0.19, green: 0.14, blue: 0.16)]
-                : [Color(red: 0.98, green: 0.92, blue: 0.89), Color(red: 0.95, green: 0.85, blue: 0.80)]
+                ? [Color(red: 0.26, green: 0.17, blue: 0.16), Color(red: 0.19, green: 0.14, blue: 0.15)]
+                : [Color(red: 0.98, green: 0.93, blue: 0.90), Color(red: 0.95, green: 0.85, blue: 0.80)]
         case .attraction:
             dark
                 ? [Color(red: 0.16, green: 0.24, blue: 0.21), Color(red: 0.14, green: 0.17, blue: 0.19)]
@@ -37,6 +37,20 @@ enum LioPicksEditorialPalette {
                 : [Color(red: 0.95, green: 0.92, blue: 0.96), Color(red: 0.91, green: 0.87, blue: 0.92)]
         }
         return LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
+
+    static let stampLightInk = Color(red: 0xB5 / 255.0, green: 0x22 / 255.0, blue: 0x18 / 255.0)
+
+    private static func dynamic(light: UInt32, dark: UInt32) -> Color {
+        Color(uiColor: UIColor { traits in
+            let hex = traits.userInterfaceStyle == .dark ? dark : light
+            return UIColor(
+                red: CGFloat((hex >> 16) & 0xFF) / 255.0,
+                green: CGFloat((hex >> 8) & 0xFF) / 255.0,
+                blue: CGFloat(hex & 0xFF) / 255.0,
+                alpha: 1
+            )
+        })
     }
 }
 
@@ -140,36 +154,48 @@ private enum LioPicksCardMetrics {
 }
 
 /// Circular editorial stamp matching the approved concept art (`LIO RECOMMENDED ★`).
+/// Dark mode uses `LioTheme.surface` + `LioTheme.seal` (5.50:1); light mode uses white disk + deep seal `#B52218` (≥5.92:1).
 /// Shown ONLY when `editorialRecommended == true` and never substituted for verification or personal match.
 struct LioPicksRecommendedStamp: View {
     let language: LioLanguage
     var size: CGFloat = 68
 
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var stampFill: Color {
+        colorScheme == .dark ? LioTheme.surface : Color.white.opacity(0.96)
+    }
+
+    private var stampInk: Color {
+        colorScheme == .dark ? LioTheme.seal : LioPicksEditorialPalette.stampLightInk
+    }
+
     var body: some View {
         ZStack {
             Circle()
-                .fill(Color.white.opacity(0.95))
-                .shadow(color: Color.black.opacity(0.12), radius: LioPicksCardMetrics.stampShadowBlur, y: 2)
+                .fill(stampFill)
+                .shadow(color: Color.black.opacity(colorScheme == .dark ? 0.35 : 0.12),
+                        radius: LioPicksCardMetrics.stampShadowBlur, y: 2)
             Circle()
-                .stroke(LioTheme.seal, lineWidth: 1.5)
+                .stroke(stampInk, lineWidth: 1.5)
                 .padding(4)
             VStack(spacing: 1) {
                 Text("LIO")
                     .font(.system(size: size * 0.14, weight: .bold))
                     .tracking(0.6)
-                Text(language == .chinese ? "编辑精选" : "RECOMMENDED")
+                Text(LioPicksCopy.stampTitle(language))
                     .font(.system(size: size * (language == .chinese ? 0.15 : 0.095), weight: .heavy))
                     .multilineTextAlignment(.center)
-                    .minimumScaleFactor(0.75)
+                    .minimumScaleFactor(0.65)
                 Image(systemName: "star.fill")
                     .font(.system(size: size * 0.12))
             }
-            .foregroundStyle(LioTheme.seal)
+            .foregroundStyle(stampInk)
             .padding(8)
         }
         .frame(width: size, height: size)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(language.text("Lio Recommended", "Lio 推荐"))
+        .accessibilityLabel(LioPicksCopy.lioRecommended(language))
     }
 }
 
@@ -266,18 +292,19 @@ struct LioPicksPreviewCard: View {
 
     private func noImageHeader(presentation: LioPlacePresentation, accent: Color) -> some View {
         let place = model.item.place
+        let kindDisplay = place.kind.map { LioPicksCopy.kindLabel($0, model.language) } ?? presentation.kindLabel
         let secondaryTag: String? = {
             if let band = model.item.entry.extras.priceBand {
-                return model.language.text("Guide \(band.title(model.language))", "参考 \(band.title(model.language))")
+                return LioPicksCopy.guidePrice(band, model.language)
             }
             if let minutes = place.visitMinutes, minutes > 0 {
-                return LioPicksCardModel.durationText(minutes: minutes, model.language)
+                return LioPicksCopy.durationText(minutes: minutes, model.language)
             }
             if model.language == .chinese, let district = place.districtZH {
                 return district
             }
             if let city = place.city {
-                return LioPicksNavigation.cityLabel(id: city, model.language)
+                return LioPicksCopy.cityLabel(id: city, model.language)
             }
             return nil
         }()
@@ -292,7 +319,7 @@ struct LioPicksPreviewCard: View {
                     .foregroundStyle(accent)
                     .accessibilityHidden(true)
             }
-            Text(presentation.kindLabel)
+            Text(kindDisplay)
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(accent)
                 .lineLimit(1)
@@ -325,32 +352,32 @@ struct LioPicksPreviewCard: View {
             HStack(spacing: 5) {
                 if showEditorial {
                     miniPill(
-                        text: model.language.text("Lio Pick", "Lio 精选"),
+                        text: LioPicksCopy.lioRecommendedShort(model.language),
                         symbol: "star.fill",
-                        tint: LioTheme.seal
+                        tint: colorScheme == .dark ? LioTheme.seal : LioPicksEditorialPalette.stampLightInk
                     )
                 }
                 if showVerified {
                     miniPill(
-                        text: model.language.text("Verified", "已核对"),
+                        text: LioPicksCopy.verifiedShort(model.language),
                         symbol: "checkmark.seal.fill",
                         tint: LioTheme.jade
                     )
                 }
                 if showMatch {
                     miniPill(
-                        text: model.language.text("Match", "适合你"),
+                        text: LioPicksCopy.bestMatchShort(model.language),
                         symbol: "sparkles",
                         tint: LioTheme.porcelain
                     )
                 }
             }
         } else if let star = model.starRating {
-            Text(model.language == .english ? "\(star)-star" : "\(star) 星")
+            Text(LioPicksCopy.starRating(star, model.language))
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(accent)
         } else if let city = model.item.place.city, model.thumbnailURL != nil {
-            Text(LioPicksNavigation.cityLabel(id: city, model.language))
+            Text(LioPicksCopy.cityLabel(id: city, model.language))
                 .font(.caption2.weight(.medium))
                 .foregroundStyle(LioTheme.inkSecondary)
         }
@@ -432,31 +459,33 @@ struct LioPicksHeroCard: View {
         let accent = LioPicksEditorialPalette.accent(for: place.category)
 
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-            // Artwork / refined editorial header
-            if let url = model.thumbnailURL {
-                ZStack(alignment: .topTrailing) {
-                    LioPlaceArtworkView(
-                        url: url,
-                        language: model.language,
-                        maxPixelSize: 960,
-                        showsIllustrationLabel: true,
-                        fallbackCategory: place.category,
-                        fallbackSymbol: presentation.symbol
-                    )
-                    .frame(height: 214)
-                    .frame(maxWidth: .infinity)
-                    .clipShape(RoundedRectangle(cornerRadius: LioPicksCardMetrics.heroMediaCorner, style: .continuous))
-                    if model.hasEditorialBadge {
-                        LioPicksRecommendedStamp(language: model.language, size: 70)
-                            .padding(12)
+            // Artwork / refined editorial header wrapped in Button for proper VoiceOver semantics
+            Button(action: onOpenDetail) {
+                if let url = model.thumbnailURL {
+                    ZStack(alignment: .topTrailing) {
+                        LioPlaceArtworkView(
+                            url: url,
+                            language: model.language,
+                            maxPixelSize: 960,
+                            showsIllustrationLabel: true,
+                            fallbackCategory: place.category,
+                            fallbackSymbol: presentation.symbol
+                        )
+                        .frame(height: 214)
+                        .frame(maxWidth: .infinity)
+                        .clipShape(RoundedRectangle(cornerRadius: LioPicksCardMetrics.heroMediaCorner, style: .continuous))
+                        if model.hasEditorialBadge {
+                            LioPicksRecommendedStamp(language: model.language, size: 70)
+                                .padding(12)
+                        }
                     }
+                    .contentShape(RoundedRectangle(cornerRadius: LioPicksCardMetrics.heroMediaCorner, style: .continuous))
+                } else {
+                    editorialHeroHeader(presentation: presentation, accent: accent)
                 }
-                .contentShape(RoundedRectangle(cornerRadius: LioPicksCardMetrics.heroMediaCorner, style: .continuous))
-                .onTapGesture(perform: onOpenDetail)
-            } else {
-                editorialHeroHeader(presentation: presentation, accent: accent)
-                    .onTapGesture(perform: onOpenDetail)
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel(LioPicksCopy.openDetails(model.language) + ", " + place.name(model.language))
 
             // Title + optional bookmark/save action
             HStack(alignment: .top, spacing: LioTheme.Spacing.xs) {
@@ -523,7 +552,7 @@ struct LioPicksHeroCard: View {
             // Strictly isolated Badge 3: Best match for you
             if let match = model.personalMatch {
                 VStack(alignment: .leading, spacing: 3) {
-                    Label(model.language.text("Best match for you", "最适合你"), systemImage: "sparkles")
+                    Label(LioPicksCopy.bestMatchForYou(model.language), systemImage: "sparkles")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(LioTheme.porcelain)
                         .padding(.horizontal, 9)
@@ -558,14 +587,14 @@ struct LioPicksHeroCard: View {
             // Strictly isolated Badge 2: Verified by Lio (never rendered when missing or expired)
             verificationSection
 
-            // Scenario primary CTA + compact secondary action button
+            // Scenario primary CTA (LioTheme.onVermilion on LioTheme.vermilion: 5.55:1 light, 5.70:1 dark) + secondary action
             HStack(spacing: LioTheme.Spacing.xs) {
                 Button(action: onPrimaryAction) {
                     Label(model.cta.title(model.language), systemImage: model.cta.systemImage)
                         .font(.headline)
-                        .foregroundStyle(Color.white)
+                        .foregroundStyle(LioTheme.onVermilion)
                         .frame(maxWidth: .infinity, minHeight: 50)
-                        .background(LioGlassPalette.ink, in: Capsule())
+                        .background(LioTheme.vermilion, in: Capsule())
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("lio.picks.cta." + model.item.id)
@@ -582,7 +611,7 @@ struct LioPicksHeroCard: View {
                             }
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(model.language.text("Open details", "打开详情"))
+                    .accessibilityLabel(LioPicksCopy.openDetails(model.language))
                     .accessibilityIdentifier("lio.picks.detail." + model.item.id)
                 }
             }
@@ -595,6 +624,7 @@ struct LioPicksHeroCard: View {
 
     private func editorialHeroHeader(presentation: LioPlacePresentation, accent: Color) -> some View {
         let place = model.item.place
+        let kindDisplay = place.kind.map { LioPicksCopy.kindLabel($0, model.language) } ?? presentation.kindLabel
         return HStack(alignment: .center, spacing: LioTheme.Spacing.sm) {
             ZStack {
                 RoundedRectangle(cornerRadius: LioPicksCardMetrics.heroEmblemCorner, style: .continuous)
@@ -606,12 +636,12 @@ struct LioPicksHeroCard: View {
                     .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: 3) {
-                Text(presentation.kindLabel.uppercased())
+                Text(kindDisplay.uppercased())
                     .font(.caption.weight(.bold))
                     .tracking(0.8)
                     .foregroundStyle(accent)
                 if let city = place.city {
-                    Text(LioPicksNavigation.cityLabel(id: city, model.language))
+                    Text(LioPicksCopy.cityLabel(id: city, model.language))
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(LioTheme.inkSecondary)
                 }
@@ -640,7 +670,7 @@ struct LioPicksHeroCard: View {
             VStack(alignment: .leading, spacing: 6) {
                 Divider().overlay(LioTheme.hairline)
                 HStack(alignment: .center) {
-                    Label(model.language.text("Verified by Lio", "Lio 已核对"), systemImage: "checkmark.seal.fill")
+                    Label(LioPicksCopy.verifiedByLio(model.language), systemImage: "checkmark.seal.fill")
                         .font(.subheadline.weight(.bold))
                         .foregroundStyle(LioTheme.jade)
                         .accessibilityIdentifier("lio.picks.badge.verified." + model.item.id)
@@ -649,7 +679,14 @@ struct LioPicksHeroCard: View {
                         .font(.caption)
                         .foregroundStyle(LioTheme.inkSecondary)
                 }
-                ForEach(model.verifiedFacts) { fact in
+                // Deduplicate the exact `.unsatisfied` reason already displayed in `tradeOffLine`.
+                let displayedFacts = model.verifiedFacts.filter { fact in
+                    if case .unsatisfied = fact.state, fact.key == model.tradeOffFactKey {
+                        return false
+                    }
+                    return true
+                }
+                ForEach(displayedFacts) { fact in
                     verifiedFactRow(fact)
                 }
             }
@@ -657,7 +694,7 @@ struct LioPicksHeroCard: View {
             VStack(alignment: .leading, spacing: 4) {
                 Divider().overlay(LioTheme.hairline)
                 Label(
-                    model.language.text("Verification expired — re-check pending", "核对已过期，待复查"),
+                    LioPicksCopy.verificationExpired(model.language),
                     systemImage: "clock.badge.exclamationmark"
                 )
                 .font(.caption)
@@ -668,7 +705,7 @@ struct LioPicksHeroCard: View {
             VStack(alignment: .leading, spacing: 4) {
                 Divider().overlay(LioTheme.hairline)
                 Label(
-                    model.language.text("Details pending verification", "信息待核对"),
+                    LioPicksCopy.detailsPendingVerification(model.language),
                     systemImage: "questionmark.circle"
                 )
                 .font(.caption)
@@ -776,17 +813,17 @@ struct LioPicksAlternativeRow: View {
                     if model.hasEditorialBadge || model.hasVerifiedBadge || model.personalMatch != nil {
                         HStack(spacing: 6) {
                             if model.hasEditorialBadge {
-                                Text(model.language.text("Lio Recommended", "Lio 推荐"))
+                                Text(LioPicksCopy.lioRecommended(model.language))
                                     .font(.caption2.weight(.semibold))
-                                    .foregroundStyle(LioTheme.seal)
+                                    .foregroundStyle(colorScheme == .dark ? LioTheme.seal : LioPicksEditorialPalette.stampLightInk)
                             }
                             if model.hasVerifiedBadge {
-                                Label(model.language.text("Verified", "已核对"), systemImage: "checkmark.seal.fill")
+                                Label(LioPicksCopy.verifiedShort(model.language), systemImage: "checkmark.seal.fill")
                                     .font(.caption2.weight(.semibold))
                                     .foregroundStyle(LioTheme.jade)
                             }
                             if model.personalMatch != nil {
-                                Text(model.language.text("Best match", "最适合你"))
+                                Text(LioPicksCopy.bestMatchShort(model.language))
                                     .font(.caption2.weight(.semibold))
                                     .foregroundStyle(LioTheme.porcelain)
                             }

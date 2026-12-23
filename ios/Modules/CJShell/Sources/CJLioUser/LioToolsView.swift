@@ -374,15 +374,16 @@ struct LioToolsView: View {
             if models.isEmpty {
                 HStack(spacing: LioTheme.Spacing.sm) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(language.text(
-                            "No \(selectedPicksCategory.title(.english).lowercased()) in \(LioPicksNavigation.cityLabel(id: activeCity, language)) yet.",
-                            "\(LioPicksNavigation.cityLabel(id: activeCity, language)) 暂无\(selectedPicksCategory.title(language))精选。"
+                        Text(LioPicksCopy.emptyCityCategory(
+                            category: selectedPicksCategory,
+                            cityLabel: LioPicksCopy.cityLabel(id: activeCity, language),
+                            language
                         ))
                         .font(.footnote)
                         .foregroundStyle(LioTheme.inkSecondary)
                     }
                     Spacer(minLength: 8)
-                    Button(language.text("All cities", "全部城市")) {
+                    Button(LioPicksCopy.allCities(language)) {
                         hasManualPicksCity = true
                         manualPicksCity = nil
                     }
@@ -430,7 +431,7 @@ struct LioToolsView: View {
     private var picksTitleAndAvatar: some View {
         HStack(spacing: 6) {
             LioHeadImage(size: 28)
-            Text(LioToolkitLayout.picksTitle(language))
+            Text(LioPicksCopy.picksTitle(language))
                 .font(.headline.weight(.bold))
                 .foregroundStyle(LioTheme.ink)
                 .lineLimit(1)
@@ -447,7 +448,7 @@ struct LioToolsView: View {
                 manualPicksCity = nil
             } label: {
                 HStack {
-                    Text(language.text("All cities", "全部城市"))
+                    Text(LioPicksCopy.allCities(language))
                     if activeCity == nil { Image(systemName: "checkmark") }
                 }
             }
@@ -457,14 +458,14 @@ struct LioToolsView: View {
                     manualPicksCity = city.id
                 } label: {
                     HStack {
-                        Text(language.text(city.en, city.zh))
+                        Text(LioPicksCopy.cityLabel(id: city.id, language))
                         if activeCity == city.id { Image(systemName: "checkmark") }
                     }
                 }
             }
         } label: {
             HStack(spacing: 3) {
-                Text(LioPicksNavigation.cityLabel(id: activeCity, language))
+                Text(LioPicksCopy.cityLabel(id: activeCity, language))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(LioGlassPalette.ink)
                     .lineLimit(1)
@@ -482,8 +483,8 @@ struct LioToolsView: View {
             .frame(minHeight: 44, alignment: .leading)
             .contentShape(Rectangle())
         }
-        .accessibilityLabel(language.text("City", "城市"))
-        .accessibilityValue(LioPicksNavigation.cityLabel(id: activeCity, language))
+        .accessibilityLabel(LioPicksCopy.city(language))
+        .accessibilityValue(LioPicksCopy.cityLabel(id: activeCity, language))
         .accessibilityIdentifier("lio.tools.picks.city")
     }
 
@@ -492,10 +493,10 @@ struct LioToolsView: View {
             routeLink(
                 route,
                 identifier: LioToolkitLayout.PicksSlot.all.identifier,
-                accessibilityLabel: "\(LioToolkitLayout.picksTitle(language)), \(LioToolkitLayout.PicksSlot.all.title(language))"
+                accessibilityLabel: "\(LioPicksCopy.picksTitle(language)), \(LioPicksCopy.seeAll(language))"
             ) {
                 HStack(spacing: 3) {
-                    Text(LioToolkitLayout.PicksSlot.all.title(language))
+                    Text(LioPicksCopy.seeAll(language))
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(LioGlassPalette.ink)
                         .lineLimit(1)

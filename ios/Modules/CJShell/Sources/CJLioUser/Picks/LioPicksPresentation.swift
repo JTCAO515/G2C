@@ -9,8 +9,6 @@ import Foundation
 /// - It strictly validates filenames against path traversal and unexpected extensions, returning `nil`
 ///   whenever the real image file is not present or empty so cards render the refined editorial no-image state.
 struct LioPlaceThumbnailResolver: Sendable {
-    static let illustrationLabelEN = "Illustration"
-    static let illustrationLabelZH = "示意图"
     static let defaultSubdirectory = "PlaceThumbs"
     static let bundled = LioPlaceThumbnailResolver(bundles: defaultBundles, directory: nil)
 
@@ -88,7 +86,7 @@ struct LioPlaceThumbnailResolver: Sendable {
     }
 
     static func illustrationLabel(_ language: LioLanguage) -> String {
-        language.text(illustrationLabelEN, illustrationLabelZH)
+        LioPicksCopy.illustration(language)
     }
 
     private static func isLowerAlnum(_ scalar: Unicode.Scalar) -> Bool {
@@ -109,6 +107,13 @@ struct LioPlaceThumbnailResolver: Sendable {
 
 /// Pure routing, city-defaulting, and scene-filter helpers shared by Toolkit inline showcase and `LioPicksView`.
 enum LioPicksNavigation {
+    /// Distinguishes stops scheduled strictly today from stops on other days of the active trip.
+    enum TripPresence: Equatable, Sendable {
+        case notInTrip
+        case inToday
+        case inTripOtherDay
+    }
+
     /// The three inline tabs inside Toolkit's Lio's Picks showcase.
     static let showcaseCategories: [LioPicksCategory] = [.hotels, .food, .sights]
     static let defaultPreviewLimit = 5
@@ -166,45 +171,16 @@ enum LioPicksNavigation {
     }
 
     static func seeMoreTitle(for category: LioPicksCategory, _ language: LioLanguage) -> String {
-        switch category {
-        case .forYou: language.text("See all picks", "查看全部精选")
-        case .hotels: language.text("See more Hotels", "查看更多酒店")
-        case .food: language.text("See more Food", "查看更多美食")
-        case .sights: language.text("See more Sights", "查看更多景点")
-        }
+        LioPicksCopy.seeMore(for: category, language)
     }
 
     static func cityLabel(id: String?, _ language: LioLanguage) -> String {
-        guard let city = LioPicksCatalog.city(id: id) else {
-            if let normalized = normalizedCity(id) {
-                return normalized.capitalized
-            }
-            return language.text("All cities", "全部城市")
-        }
-        return language.text(city.en, city.zh)
+        LioPicksCopy.cityLabel(id: id, language)
     }
 
-    /// Display label for `place.kind` filter chips/menus.
+    /// Seven-language display label for `place.kind` filter chips/menus.
     static func kindLabel(_ kind: String, _ language: LioLanguage) -> String {
-        let table: [String: (String, String)] = [
-            "history": ("Historic site", "历史古迹"),
-            "museum": ("Museum", "博物馆"),
-            "park": ("Park", "公园"),
-            "street": ("Street", "街区"),
-            "landmark": ("Landmark", "地标"),
-            "experience": ("Experience", "体验"),
-            "garden": ("Garden", "园林"),
-            "restaurant": ("Restaurant", "餐厅"),
-            "cafe": ("Cafe", "咖啡"),
-            "bakery": ("Bakery", "烘焙"),
-            "snack": ("Local eats", "小吃"),
-            "tea": ("Tea house", "茶馆"),
-            "hotel": ("Hotel", "酒店"),
-        ]
-        if let mapped = table[kind.lowercased()] {
-            return language.text(mapped.0, mapped.1)
-        }
-        return kind.capitalized
+        LioPicksCopy.kindLabel(kind, language)
     }
 
     /// Visit duration buckets backed strictly by `LioPlace.visitMinutes`.
@@ -217,12 +193,7 @@ enum LioPicksNavigation {
         var id: String { rawValue }
 
         func title(_ language: LioLanguage) -> String {
-            switch self {
-            case .any: language.text("Any duration", "不限时长")
-            case .underHour: language.text("Under 1 hr", "1 小时内")
-            case .oneToTwoHours: language.text("1–2 hrs", "1–2 小时")
-            case .overTwoHours: language.text("Over 2 hrs", "2 小时以上")
-            }
+            LioPicksCopy.durationFilterTitle(self, language)
         }
 
         func matches(visitMinutes: Int?) -> Bool {
@@ -241,11 +212,27 @@ enum LioPicksNavigation {
         }
     }
 
-    /// Checks whether a catalog place appears in the current trip stops (by exact Chinese name match).
-    static func isPlaceInCurrentTrip(_ place: LioPlace, stops: [LioTravelProfile.Stop]) -> Bool {
-        stops.contains { stop in
-            stop.nameZH == place.nameZH || (stop.nameEN != nil && stop.nameEN == place.nameEN)
+    /// Determines whether `place` is scheduled strictly today, on another day of the trip, or not in the trip.
+    /// Blank/whitespace `nameEN` values are ignored so they can never cause false matches.
+    static func tripPresence(
+        for place: LioPlace,
+        stops: [LioTravelProfile.Stop],
+        today: LioTripDay
+    ) -> TripPresence {
+        let placeZH = place.nameZH.trimmingCharacters(in: .whitespacesAndNewlines)
+        let placeEN = place.nameEN.trimmingCharacters(in: .whitespacesAndNewlines)
+        let matching = stops.filter { stop in
+            let stopZH = stop.nameZH.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !placeZH.isEmpty && stopZH == placeZH { return true }
+            guard !placeEN.isEmpty,
+                  let stopEN = stop.nameEN?.trimmingCharacters(in: .whitespacesAndNewlines),
+                  !stopEN.isEmpty else {
+                return false
+            }
+            return stopEN.caseInsensitiveCompare(placeEN) == .orderedSame
         }
+        guard !matching.isEmpty else { return .notInTrip }
+        return matching.contains(where: { $0.day == today }) ? .inToday : .inTripOtherDay
     }
 }
 
@@ -254,17 +241,12 @@ enum LioPicksCTA: Equatable, Sendable {
     case viewHotel
     case helpMeOrder
     case viewInToday
+    case viewInTrips
     case viewSight
     case previewPick
 
     func title(_ language: LioLanguage) -> String {
-        switch self {
-        case .viewHotel: language.text("View hotel", "查看酒店")
-        case .helpMeOrder: language.text("Help me order", "帮我点餐")
-        case .viewInToday: language.text("View in Today", "在今日行程查看")
-        case .viewSight: language.text("View sight", "查看景点")
-        case .previewPick: language.text("Preview pick", "查看详情")
-        }
+        LioPicksCopy.ctaTitle(self, language)
     }
 
     var systemImage: String {
@@ -272,6 +254,7 @@ enum LioPicksCTA: Equatable, Sendable {
         case .viewHotel: "bed.double"
         case .helpMeOrder: "list.bullet.rectangle"
         case .viewInToday: "calendar"
+        case .viewInTrips: "calendar.badge.clock"
         case .viewSight: "camera"
         case .previewPick: "sparkles"
         }
@@ -290,6 +273,7 @@ struct LioPicksCardModel: Equatable, Sendable {
     let personalMatch: LioPersonalMatch?
     let verifiedFacts: [LioVerifiedFact]
     let satisfiedFacts: [LioVerifiedFact]
+    let tradeOffFactKey: LioPickFactKey?
     let tradeOffLine: String?
     let metadataLine: String?
     let summaryText: String?
@@ -301,7 +285,7 @@ struct LioPicksCardModel: Equatable, Sendable {
     /// Star rating is strictly forwarded from the catalog; `nil` is never fabricated.
     var starRating: Int? { item.star }
 
-    /// Formats a verified calendar day succinctly (`Dec 2026` in English, `2026年12月` in Chinese, etc.).
+    /// ISO calendar day caption (`YYYY-MM-DD`) of the latest currently valid verification record.
     var verifiedCaption: String? {
         guard let day = verifiedBadgeDay else { return nil }
         return day.description
@@ -314,7 +298,7 @@ struct LioPicksCardModel: Equatable, Sendable {
         asOf: Date,
         thumbnailResolver: LioPlaceThumbnailResolver = .bundled,
         contentIntro: String? = nil,
-        inCurrentTrip: Bool = false
+        tripPresence: LioPicksNavigation.TripPresence = .notInTrip
     ) -> LioPicksCardModel {
         let place = item.place
         let effectiveCategory: LioPicksCategory = {
@@ -333,7 +317,7 @@ struct LioPicksCardModel: Equatable, Sendable {
         let editorial = item.editorialRecommended
         let thumbURL = thumbnailResolver.url(for: place)
 
-        let tradeOff = resolveTradeOff(
+        let (tradeOffKey, tradeOff) = resolveTradeOff(
             place: place,
             verifiedFacts: validFacts,
             language: language
@@ -341,7 +325,7 @@ struct LioPicksCardModel: Equatable, Sendable {
         let metadata = resolveMetadata(
             item: item,
             language: language,
-            inCurrentTrip: inCurrentTrip
+            tripPresence: tripPresence
         )
         let summary: String? = {
             if editorial, let reason = item.editorial.reason {
@@ -354,15 +338,20 @@ struct LioPicksCardModel: Equatable, Sendable {
         }()
 
         let cta: LioPicksCTA = {
+            let sightCTA: LioPicksCTA = switch tripPresence {
+            case .inToday: .viewInToday
+            case .inTripOtherDay: .viewInTrips
+            case .notInTrip: .viewSight
+            }
             switch category {
             case .hotels: return .viewHotel
             case .food: return .helpMeOrder
-            case .sights: return inCurrentTrip ? .viewInToday : .viewSight
+            case .sights: return sightCTA
             case .forYou:
                 switch effectiveCategory {
                 case .hotels: return .viewHotel
                 case .food: return .helpMeOrder
-                case .sights: return inCurrentTrip ? .viewInToday : .viewSight
+                case .sights: return sightCTA
                 case .forYou: return .previewPick
                 }
             }
@@ -379,6 +368,7 @@ struct LioPicksCardModel: Equatable, Sendable {
             personalMatch: item.personalMatch,
             verifiedFacts: validFacts,
             satisfiedFacts: satisfied,
+            tradeOffFactKey: tradeOffKey,
             tradeOffLine: tradeOff,
             metadataLine: metadata,
             summaryText: summary,
@@ -387,19 +377,7 @@ struct LioPicksCardModel: Equatable, Sendable {
     }
 
     static func durationText(minutes: Int, _ language: LioLanguage) -> String {
-        if minutes < 60 {
-            return language.text("\(minutes) min", "\(minutes) 分钟")
-        }
-        let hours = Double(minutes) / 60.0
-        if minutes % 60 == 0 {
-            let whole = minutes / 60
-            if language == .english {
-                return whole == 1 ? "1 hr" : "\(whole) hrs"
-            }
-            return "\(whole) 小时"
-        }
-        let rounded = String(format: "%.1f", hours)
-        return language.text("\(rounded) hrs", "\(rounded) 小时")
+        LioPicksCopy.durationText(minutes: minutes, language)
     }
 
     /// Generates an honest differentiation label for an alternative row by comparing real catalog fields only.
@@ -410,19 +388,19 @@ struct LioPicksCardModel: Equatable, Sendable {
            let candRank = priceBandRank(candBand),
            candRank != heroRank {
             return candRank < heroRank
-                ? language.text("Lower guide price", "参考价位更低")
-                : language.text("Higher guide tier", "参考价位更高")
+                ? LioPicksCopy.alternativeLowerPrice(language)
+                : LioPicksCopy.alternativeHigherTier(language)
         }
         if let heroMinutes = hero.place.visitMinutes,
            let candMinutes = candidate.place.visitMinutes,
            heroMinutes > 0, candMinutes > 0,
            abs(candMinutes - heroMinutes) >= 30 {
             return candMinutes < heroMinutes
-                ? language.text("A quicker stop", "游览更省时")
-                : language.text("A longer visit", "可慢慢逛")
+                ? LioPicksCopy.alternativeQuickerStop(language)
+                : LioPicksCopy.alternativeLongerVisit(language)
         }
         if candidate.place.kind != hero.place.kind, let kind = candidate.place.kind {
-            return LioPicksNavigation.kindLabel(kind, language)
+            return LioPicksCopy.kindLabel(kind, language)
         }
         return nil
     }
@@ -431,11 +409,11 @@ struct LioPicksCardModel: Equatable, Sendable {
     static func alternativeSubtitle(for item: LioPickItem, language: LioLanguage) -> String {
         var parts: [String] = []
         if let band = item.entry.extras.priceBand {
-            parts.append(language.text("Guide ", "参考 ") + band.title(language))
+            parts.append(LioPicksCopy.guidePrice(band, language))
         } else if let minutes = item.place.visitMinutes, minutes > 0 {
-            parts.append(durationText(minutes: minutes, language))
+            parts.append(LioPicksCopy.durationText(minutes: minutes, language))
         } else if let city = item.place.city {
-            parts.append(LioPicksNavigation.cityLabel(id: city, language))
+            parts.append(LioPicksCopy.cityLabel(id: city, language))
         }
         return parts.joined(separator: " · ")
     }
@@ -452,49 +430,58 @@ struct LioPicksCardModel: Equatable, Sendable {
     private static func resolveMetadata(
         item: LioPickItem,
         language: LioLanguage,
-        inCurrentTrip: Bool
+        tripPresence: LioPicksNavigation.TripPresence
     ) -> String? {
         let place = item.place
-        let presentation = LioPlacePresentation(place, language: language, developmentData: item.entry.isDevelopment)
         var parts: [String] = []
 
         if let star = item.star {
-            parts.append(language == .english ? "\(star)-star" : "\(star) 星")
+            parts.append(LioPicksCopy.starRating(star, language))
         }
-        parts.append(presentation.kindLabel)
+        if let kind = place.kind {
+            parts.append(LioPicksCopy.kindLabel(kind, language))
+        } else {
+            let presentation = LioPlacePresentation(place, language: language, developmentData: item.entry.isDevelopment)
+            parts.append(presentation.kindLabel)
+        }
         if language == .chinese, let district = place.districtZH {
             parts.append(district)
         } else if let city = place.city {
-            parts.append(LioPicksNavigation.cityLabel(id: city, language))
+            parts.append(LioPicksCopy.cityLabel(id: city, language))
         }
         if let band = item.entry.extras.priceBand {
-            parts.append(language.text("Guide \(band.title(language))", "参考 \(band.title(language))"))
+            parts.append(LioPicksCopy.guidePrice(band, language))
         }
         if let minutes = place.visitMinutes, minutes > 0 {
-            parts.append(durationText(minutes: minutes, language))
+            parts.append(LioPicksCopy.durationText(minutes: minutes, language))
         }
-        if inCurrentTrip {
-            parts.append(language.text("In your plan", "已在行程中"))
+        switch tripPresence {
+        case .inToday:
+            parts.append(LioPicksCopy.inTodayPlan(language))
+        case .inTripOtherDay:
+            parts.append(LioPicksCopy.inYourPlan(language))
+        case .notInTrip:
+            break
         }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
-    /// Strictly derives trade-off wording from verified `.unsatisfied` facts or explicit booking/closing rules.
+    /// Strictly derives trade-off wording from verified `.unsatisfied` facts or explicit booking rules.
     /// Never invents generic caveats when no factual basis exists.
     private static func resolveTradeOff(
         place: LioPlace,
         verifiedFacts: [LioVerifiedFact],
         language: LioLanguage
-    ) -> String? {
+    ) -> (LioPickFactKey?, String?) {
         for fact in verifiedFacts {
             if case let .unsatisfied(reason) = fact.state {
                 let text = reason.flatMap { $0.isEmpty ? nil : $0 } ?? fact.key.title(language)
-                return language.text("Trade-off: \(text)", "留意：\(text)")
+                return (fact.key, LioPicksCopy.tradeOff(text, language))
             }
         }
         if place.category == .attraction, place.ticket?.booking == .required {
-            return language.text("Trade-off: Advance booking required", "留意：需提前预约")
+            return (nil, LioPicksCopy.tradeOff(LioPicksCopy.advanceBookingRequired(language), language))
         }
-        return nil
+        return (nil, nil)
     }
 }
