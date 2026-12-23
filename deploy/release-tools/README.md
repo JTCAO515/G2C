@@ -168,6 +168,8 @@ s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on`，并去掉自动保存开�
 
 **S27.1 应用发布**按上文普通应用发布顺序执行。仅第 3、4、7 步改用 `s-build53-batch-stage.py --s27-1 PHASE S P R`，PHASE 依次为 `stage-permanent`、`write-gate`、`readback`。P 固定为 `3cfd83eea76c825b3e5323bffae64789d8aa4141`，S 取 S27 之后包含 `#3415` 保存拦截与 `#3535` 7 语种/记忆散文化 4 开关登记的受审 main 第一父链合并点（禁触迁移文件）。两套原证据均须 schema 77、C0 exact，R 末两位 30–99，29 分钟窗口仅供本次应用切换与冒烟。
 
+**S27.2 应用发布**按上文普通应用发布顺序执行。仅第 3、4、7 步改用 `s-build53-batch-stage.py --s27-2 PHASE S P R`，PHASE 依次为 `stage-permanent`、`write-gate`、`readback`。P 固定为 S27.1 源 `4091e65f7f131573dfca5e9edfe4c1dbd2b6d9a2`（镜像 `sha256:47bddb14a411b505114bc9bb7e03bb7b428f7a97ee20ebc38685c8b5c2fb76c1`），S 固定为 `a696e232129c642af0d0f8a8ff35bf3d3978115e`（PR `#3559` 合并点，含 `#3547` HARNESS B-Tree 分片修复、`#3554` 正式登录安全与门禁缓存及脱敏、`#3556` 热开关校验与备份告警加固、`#3559` 7 语种全链路贯通与 `lio_safety` 必带行；禁触 `backend/migrations/`，并在 `origin/main` 第一父链上核验关键后端/部署文件）。两套原证据均须 schema 77、C0 exact，R 末两位 30–99，29 分钟窗口仅供本次应用切换与冒烟。
+
 ### S26 历史记录（step76）
 
 从已核实的 72 一次应用 0073 到 0076，仅写一个 demo-schema76 签名锚点。当前脚本和验证项见下文 S26 模板及 ABI 策略。API 开关和来源核验入口禁止 Python 优化模式。
