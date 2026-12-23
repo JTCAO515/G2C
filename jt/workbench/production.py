@@ -14,14 +14,12 @@ from pathlib import Path
 import psycopg
 import uvicorn
 
-from jt.synthetic import generate_demo_dataset
-
 from .__main__ import bootstrap_admin
 from .hk_desk import STATUS
 from .app import HEALTH_HOST, ProxyEntry, create_app
 from .auth import AccessDenied, Auth, InvalidAccount
 from .beta_users import FRONTEND_ORIGIN, SNAPSHOT_FILE
-from .cases import CaseWorkspace
+from .picks_store import PicksStore
 from .postgres import DATABASE_VARIABLE, PostgresStore, migrate
 from .signin_admin import SOCKET_VARIABLE as SIGNIN_ADMIN_SOCKET, SigninAdminClient
 
@@ -80,18 +78,26 @@ def serve_workbench(store: PostgresStore, auth: Auth) -> None:
     if not HOSTNAME.fullmatch(host):
         raise RuntimeError("invalid workbench public hostname")
     path = socket_path()
-    demo = generate_demo_dataset()
-    store.seed(demo.signals)
-    cases = CaseWorkspace(demo.workflow, tuple(execution.case.case_id for execution in demo.cases))
     beta_path = Path(value) if (value := os.environ.get(SNAPSHOT_FILE)) else None
     if beta_path is not None and not beta_path.is_absolute():
         raise RuntimeError("workbench beta snapshot path must be absolute")
     # #1883 P2: the live pool over the CJ staff admin socket (compose.signin-admin.yaml); absent = off.
     admin_socket = os.environ.get(SIGNIN_ADMIN_SOCKET)
     signin_admin = SigninAdminClient(Path(admin_socket)) if admin_socket else None
-    app = create_app(auth, queue=store, proxy=ProxyEntry(host, store.check_ready), cases=cases,
-                     beta_snapshot=beta_path, beta_frontend_origin=os.environ.get(FRONTEND_ORIGIN) or None,
-                     signin_admin=signin_admin, hk_release=STATUS.parent.is_dir())
+    # OW1 (#3565): production hides synthetic demo routes (/queue, /cases, /operations),
+    # mounts PostgreSQL-persisted Lio's Picks CMS (/admin/picks) and read-only /admin/facts.
+    picks = PicksStore(pg=store)
+    app = create_app(
+        auth,
+        proxy=ProxyEntry(host, store.check_ready),
+        beta_snapshot=beta_path,
+        beta_frontend_origin=os.environ.get(FRONTEND_ORIGIN) or None,
+        signin_admin=signin_admin,
+        hk_release=STATUS.parent.is_dir(),
+        picks=picks,
+        demo_routes=False,
+        facts_desk=True,
+    )
     config = uvicorn.Config(app, proxy_headers=False, access_log=False, server_header=False)
     with private_listener(path) as listener:
         server = uvicorn.Server(config)

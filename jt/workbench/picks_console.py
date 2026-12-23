@@ -1,8 +1,9 @@
 """Server-rendered staff CMS routes for Lio's Picks branch verification and correction workflow.
 
 Security boundaries:
-- Every route requires an active `Role.ADMIN` session; every POST validates same-origin + exact form + CSRF.
-- Every publish and revocation action requires dual review (`author != reviewer`).
+- Read routes allow `PICKS_READ_ROLES`; write routes require `PICKS_WRITE_ROLES` and validate
+  same-origin + exact form + CSRF; export routes allow `PICKS_EXPORT_ROLES`.
+- Every publish, revocation, rejection, and ticket dismissal requires dual review (`author != reviewer`).
 - Web routes NEVER hold or load Ed25519 private keys; export endpoints return unsigned canonical
   `g2c-picks-overlay.1` JSON only for offline signing via `picks_protocol.py`.
 """
@@ -33,6 +34,7 @@ from .picks_store import (
     PicksStore,
     PlaceView,
 )
+from .rbac import PICKS_EXPORT_ROLES, PICKS_READ_ROLES, PICKS_WRITE_ROLES
 
 
 ROOT = "/admin/picks"
@@ -171,7 +173,9 @@ def _heading(title: str, subtitle: str) -> str:
     )
 
 
-def _render_request_card(req: ChangeRequest, *, username: str, csrf: str, redirect_to: str = "") -> str:
+def _render_request_card(
+    req: ChangeRequest, *, username: str, csrf: str, can_write: bool = True, redirect_to: str = "",
+) -> str:
     next_note = ""
     if redirect_to:
         next_note = f' · <a href="{escape(redirect_to, quote=True)}">查看门店</a>'
@@ -214,9 +218,11 @@ def _render_request_card(req: ChangeRequest, *, username: str, csrf: str, redire
         )
 
     actions = []
-    if username == req.author:
+    if not can_write:
+        actions.append('<p class="pk-audit-line">当前角色为只读视图，不可审批或取消变更。</p>')
+    elif username == req.author:
         actions.append(
-            f'<p class="pk-guard">双人复核约束：申请人不可自行复核发布或撤章，请由另一名管理员处理。</p>'
+            f'<p class="pk-guard">双人复核约束：申请人不可自行复核发布或撤章，请由另一名有写权限的员工处理。</p>'
             f'<form method="post" action="{ROOT}/requests/{escape(req.request_id, quote=True)}/cancel">'
             f'{pages.csrf_field(csrf)}{_hidden("digest", req.digest)}'
             f'<button type="submit" class="secondary">取消申请</button></form>'
@@ -231,7 +237,7 @@ def _render_request_card(req: ChangeRequest, *, username: str, csrf: str, redire
             f'<button type="submit"{cls_attr}>{escape(btn_label)}</button></form>'
             f'<form method="post" action="{ROOT}/requests/{escape(req.request_id, quote=True)}/reject" class="pk-inline-form">'
             f'{pages.csrf_field(csrf)}{_hidden("digest", req.digest)}'
-            f'<input name="note" maxlength="280" placeholder="驳回原因（可选）">'
+            f'<input name="note" maxlength="280" placeholder="驳回原因（必填）" required>'
             f'<button type="submit" class="secondary">驳回</button></form>'
         )
     return f'<article class="pk-req">{meta}{"".join(detail_lines)}<div class="pk-actions">{"".join(actions)}</div></article>'
@@ -249,11 +255,12 @@ def _render_list_page(
     status: str,
 ) -> Response:
     summary_cards = []
+    can_export = session.role in PICKS_EXPORT_ROLES
     for s in summaries:
         export_link = (
             f'<a href="{ROOT}/export/{escape(s.city, quote=True)}.json">导出 v{s.revision} 载荷</a>'
-            if s.revision > 0
-            else '<span class="muted">尚无可导出版本</span>'
+            if s.revision > 0 and can_export
+            else ('<span class="muted">仅授权角色可导出</span>' if s.revision > 0 else '<span class="muted">尚无可导出版本</span>')
         )
         summary_cards.append(
             f'<section class="panel pk-summary">'
@@ -341,13 +348,27 @@ def _render_place_page(session, detail: dict, *, notice: str = "", error: str = 
     audits = detail["audits"]
     pending = [r for r in requests if r.state == "pending"]
     history = [r for r in requests if r.state != "pending"]
+    can_write = session.role in PICKS_WRITE_ROLES
+    can_export = session.role in PICKS_EXPORT_ROLES
 
     flash = ""
     if notice:
         flash += f'<p class="notice" role="status">{escape(notice)}</p>'
     if error:
         flash += f'<p class="error" role="alert">{escape(error)}</p>'
+    if not can_write:
+        flash += '<p class="notice" role="status">当前角色为只读模式，可查阅核实状态与审计记录。</p>'
 
+    editorial_form = (
+        f'<form method="post" action="{ROOT}/{escape(view.place_id, quote=True)}/editorial">'
+        f'{pages.csrf_field(session.csrf)}{_hidden("expected_revision", view.city_revision)}'
+        f'{_select("editorial_recommended", {"1": "设为推荐 (true)", "0": "取消推荐 (false)"}, "编辑推荐状态", "1" if view.state.editorial_recommended else "0")}'
+        f'<label>推荐理由（推荐时必填，≤ 280 字）<textarea name="editorial_reason" rows="3" maxlength="280">{escape(view.state.editorial_reason or "")}</textarea></label>'
+        f'<button type="submit">提交编辑推荐变更（待复核）</button>'
+        f'</form>'
+        if can_write
+        else ''
+    )
     editorial_panel = (
         f'<section class="panel pk-column">'
         f'<h2>Lio Recommended（编辑精选）</h2>'
@@ -355,12 +376,7 @@ def _render_place_page(session, detail: dict, *, notice: str = "", error: str = 
         f'<p>当前状态：{_badge("已推荐", "ok") if view.state.editorial_recommended else _badge("未推荐", "neutral")}'
         f'{(" · " + escape(view.state.editorial_reason)) if view.state.editorial_reason else ""}</p>'
         f'<p class="pk-audit-line">内部审计（不入公网载荷）：申请人 {escape(view.state.editorial_author or "—")} · 复核人 {escape(view.state.editorial_reviewer or "—")}</p>'
-        f'<form method="post" action="{ROOT}/{escape(view.place_id, quote=True)}/editorial">'
-        f'{pages.csrf_field(session.csrf)}{_hidden("expected_revision", view.city_revision)}'
-        f'{_select("editorial_recommended", {"1": "设为推荐 (true)", "0": "取消推荐 (false)"}, "编辑推荐状态", "1" if view.state.editorial_recommended else "0")}'
-        f'<label>推荐理由（推荐时必填，≤ 280 字）<textarea name="editorial_reason" rows="3" maxlength="280">{escape(view.state.editorial_reason or "")}</textarea></label>'
-        f'<button type="submit">提交编辑推荐变更（待复核）</button>'
-        f'</form></section>'
+        f'{editorial_form}</section>'
     )
 
     fact_cards = []
@@ -380,13 +396,7 @@ def _render_place_page(session, detail: dict, *, notice: str = "", error: str = 
             if rec.revoked_reason:
                 parts.append(f"revoked_reason={rec.revoked_reason}")
             audit_note = " · ".join(parts)
-        fact_cards.append(
-            f'<div class="pk-fact-card">'
-            f'<div class="pk-fact-head"><strong>{escape(FACT_LABELS[fk])}</strong>{_fact_badge(rec, as_of)}</div>'
-            f'<p class="pk-audit-line">核实日：{escape((rec.verified_on if rec else None) or "—")} · '
-            f'复核到期：{escape((rec.review_due_on if rec else None) or "—")} · '
-            f'时段：{escape((rec.hours if rec else None) or "—")}</p>'
-            f'<p class="pk-audit-line">内部审计（不入公网载荷）：{escape(audit_note)}</p>'
+        fact_forms = (
             f'<form method="post" action="{ROOT}/{escape(view.place_id, quote=True)}/facts">'
             f'{pages.csrf_field(session.csrf)}{_hidden("expected_revision", view.city_revision)}{_hidden("fact_key", fk)}'
             f'{_select("status", STATUS_LABELS, "核实结论", cur_status)}'
@@ -403,7 +413,18 @@ def _render_place_page(session, detail: dict, *, notice: str = "", error: str = 
             f'{pages.csrf_field(session.csrf)}{_hidden("expected_revision", view.city_revision)}{_hidden("fact_key", fk)}'
             f'<label>一键撤章理由（仅内部留痕）<input name="revoked_reason" maxlength="280" placeholder="如：用户反馈前台英语服务已调整，待重核" required></label>'
             f'<button type="submit" class="danger">撤下核实章（提交复核）</button>'
-            f'</form></div>'
+            f'</form>'
+            if can_write
+            else ''
+        )
+        fact_cards.append(
+            f'<div class="pk-fact-card">'
+            f'<div class="pk-fact-head"><strong>{escape(FACT_LABELS[fk])}</strong>{_fact_badge(rec, as_of)}</div>'
+            f'<p class="pk-audit-line">核实日：{escape((rec.verified_on if rec else None) or "—")} · '
+            f'复核到期：{escape((rec.review_due_on if rec else None) or "—")} · '
+            f'时段：{escape((rec.hours if rec else None) or "—")}</p>'
+            f'<p class="pk-audit-line">内部审计（不入公网载荷）：{escape(audit_note)}</p>'
+            f'{fact_forms}</div>'
         )
 
     facts_panel = (
@@ -415,11 +436,11 @@ def _render_place_page(session, detail: dict, *, notice: str = "", error: str = 
     )
 
     pending_html = "".join(
-        _render_request_card(r, username=session.username, csrf=session.csrf) for r in pending
+        _render_request_card(r, username=session.username, csrf=session.csrf, can_write=can_write) for r in pending
     ) or '<p class="muted">当前没有待复核变更。</p>'
 
     history_html = "".join(
-        _render_request_card(r, username=session.username, csrf=session.csrf) for r in history[:10]
+        _render_request_card(r, username=session.username, csrf=session.csrf, can_write=can_write) for r in history[:10]
     ) or '<p class="muted">暂无历史变更记录。</p>'
 
     audit_rows = "".join(
@@ -432,8 +453,8 @@ def _render_place_page(session, detail: dict, *, notice: str = "", error: str = 
 
     export_line = (
         f'<a href="{ROOT}/export/{escape(view.city, quote=True)}.json">导出 {escape(view.city)} v{view.city_revision} 匿名公网载荷（供离线签名）</a>'
-        if view.city_revision > 0
-        else '<span class="muted">该城市尚无已发布版本</span>'
+        if view.city_revision > 0 and can_export
+        else ('<span class="muted">仅授权角色可导出载荷</span>' if view.city_revision > 0 else '<span class="muted">该城市尚无已发布版本</span>')
     )
 
     body = (
@@ -458,6 +479,8 @@ def _render_corrections_page(session, store: PicksStore, data: dict, *, notice: 
     pending: tuple[ChangeRequest, ...] = data["pending_requests"]
     recent: tuple[ChangeRequest, ...] = data["recent_requests"]
     revisions: dict[str, int] = data["revisions"]
+    can_write = session.role in PICKS_WRITE_ROLES
+    can_export = session.role in PICKS_EXPORT_ROLES
 
     flash = ""
     if notice:
@@ -470,7 +493,9 @@ def _render_corrections_page(session, store: PicksStore, data: dict, *, notice: 
         for row in store.all_places_options()
     }
     pending_html = "".join(
-        _render_request_card(r, username=session.username, csrf=session.csrf, redirect_to=f"{ROOT}/{r.place_id}")
+        _render_request_card(
+            r, username=session.username, csrf=session.csrf, can_write=can_write, redirect_to=f"{ROOT}/{r.place_id}",
+        )
         for r in pending
     ) or '<p class="muted">当前没有待复核变更或撤章申请。</p>'
 
@@ -479,9 +504,9 @@ def _render_corrections_page(session, store: PicksStore, data: dict, *, notice: 
         tone = {"open": "warn", "pending_review": "warn", "confirmed": "ok", "dismissed": "neutral"}[t.state]
         city_rev = revisions[t.city]
         actions = ""
-        if t.state == "open":
+        if t.state == "open" and can_write:
             dismiss_block = (
-                '<p class="pk-guard">双人复核约束：工单创建人不可自行驳回，请由另一名管理员处理。</p>'
+                '<p class="pk-guard">双人复核约束：工单创建人不可自行驳回，请由另一名有写权限的员工处理。</p>'
                 if session.username == t.author
                 else (
                     f'<form method="post" action="{ROOT}/corrections/{escape(t.ticket_id, quote=True)}/dismiss">'
@@ -500,9 +525,14 @@ def _render_corrections_page(session, store: PicksStore, data: dict, *, notice: 
                 f'</div>'
             )
         elif t.state == "confirmed":
+            exp_link = (
+                f' · <a href="{ROOT}/export/{escape(t.city, quote=True)}.json">导出 {escape(t.city)} v{t.resolved_revision} 载荷</a>'
+                if can_export
+                else ''
+            )
             actions = (
                 f'<p class="pk-audit-line">已确认撤章 · 复核人 <code>{escape(t.reviewer or "—")}</code> · '
-                f'发布版本 rev {t.resolved_revision} · <a href="{ROOT}/export/{escape(t.city, quote=True)}.json">导出 {escape(t.city)} v{t.resolved_revision} 载荷</a></p>'
+                f'发布版本 rev {t.resolved_revision}{exp_link}</p>'
             )
         elif t.state == "dismissed":
             actions = f'<p class="pk-audit-line">驳回人 <code>{escape(t.reviewer or "—")}</code> · 备注：{escape(t.resolution_note or "—")}</p>'
@@ -517,19 +547,13 @@ def _render_corrections_page(session, store: PicksStore, data: dict, *, notice: 
         )
 
     recent_html = "".join(
-        _render_request_card(r, username=session.username, csrf=session.csrf, redirect_to=f"{ROOT}/{r.place_id}")
+        _render_request_card(
+            r, username=session.username, csrf=session.csrf, can_write=can_write, redirect_to=f"{ROOT}/{r.place_id}",
+        )
         for r in recent[:10]
     ) or '<p class="muted">暂无已完结复核记录。</p>'
 
-    body = (
-        f'<section class="pk">'
-        f'<p><a href="{ROOT}">‹ 返回门店列表</a></p>'
-        f'{_heading("纠错工单与一键撤章队列", "纠错确认后须经第二名管理员复核通过：fact 自动置为 unknown、清空核实日期、城市 revision 单调递增")}'
-        f'{flash}'
-        f'<div class="pk-nav-row">'
-        f'<a class="pk-tab" href="{ROOT}">门店列表</a>'
-        f'<a class="pk-tab is-active" href="{ROOT}/corrections">纠错工单与撤章队列</a>'
-        f'</div>'
+    create_panel = (
         f'<section class="panel pk-queue"><h2>新建纠错工单</h2>'
         f'<form method="post" action="{ROOT}/corrections" class="pk-ticket-form">'
         f'{pages.csrf_field(session.csrf)}'
@@ -539,6 +563,20 @@ def _render_corrections_page(session, store: PicksStore, data: dict, *, notice: 
         f'<label>佐证链接（可选，仅 https://）<input name="source_url" maxlength="2048"></label>'
         f'<button type="submit">登记纠错工单</button>'
         f'</form></section>'
+        if can_write
+        else '<p class="notice" role="status">当前角色为只读模式，不可新建纠错工单或审批撤章。</p>'
+    )
+
+    body = (
+        f'<section class="pk">'
+        f'<p><a href="{ROOT}">‹ 返回门店列表</a></p>'
+        f'{_heading("纠错工单与一键撤章队列", "纠错确认后须经第二名有写权限的员工复核通过：fact 自动置为 unknown、清空核实日期、城市 revision 单调递增")}'
+        f'{flash}'
+        f'<div class="pk-nav-row">'
+        f'<a class="pk-tab" href="{ROOT}">门店列表</a>'
+        f'<a class="pk-tab is-active" href="{ROOT}/corrections">纠错工单与撤章队列</a>'
+        f'</div>'
+        f'{create_panel}'
         f'<section class="panel pk-queue"><h2>待复核发布/撤章队列</h2>{pending_html}</section>'
         f'<section class="panel pk-queue"><h2>纠错工单列表</h2>{"".join(ticket_cards) or "<p class=\"muted\">暂无纠错工单。</p>"}</section>'
         f'<section class="panel pk-queue"><h2>近期已完结复核</h2>{recent_html}</section>'
@@ -565,7 +603,7 @@ def register_picks_console(app: FastAPI, auth: Auth, origin: str, store: PicksSt
         city = request.query_params.get("city", "")
         category = request.query_params.get("category", "")
         status = request.query_params.get("status", "")
-        session = auth.require_session(token, role=pages.Role.ADMIN)
+        session = auth.require_session(token, roles=PICKS_READ_ROLES)
         try:
             views = store.list_places(auth, token, city=city, category=category, status=status)
             summaries = store.city_summaries(auth, token, cities=PILOT_CITIES)
@@ -577,7 +615,7 @@ def register_picks_console(app: FastAPI, auth: Auth, origin: str, store: PicksSt
     @app.get(ROOT + "/corrections")
     def picks_corrections(request: Request) -> Response:
         token = session_token(request)
-        session = auth.require_session(token, role=pages.Role.ADMIN)
+        session = auth.require_session(token, roles=PICKS_READ_ROLES)
         data = store.list_corrections(auth, token)
         return _render_corrections_page(session, store, data)
 
@@ -585,7 +623,7 @@ def register_picks_console(app: FastAPI, auth: Auth, origin: str, store: PicksSt
     async def picks_create_ticket(request: Request) -> Response:
         fields = await read_form(request, origin, TICKET_FORM)
         token = session_token(request)
-        session = auth.require_session(token, role=pages.Role.ADMIN, csrf=fields["csrf"])
+        session = auth.require_session(token, roles=PICKS_WRITE_ROLES, csrf=fields["csrf"])
         try:
             store.create_correction_ticket(
                 auth,
@@ -607,7 +645,7 @@ def register_picks_console(app: FastAPI, auth: Auth, origin: str, store: PicksSt
     async def picks_ticket_propose_revoke(request: Request, ticket_id: str) -> Response:
         fields = await read_form(request, origin, PROPOSE_REVOKE_FORM)
         token = session_token(request)
-        session = auth.require_session(token, role=pages.Role.ADMIN, csrf=fields["csrf"])
+        session = auth.require_session(token, roles=PICKS_WRITE_ROLES, csrf=fields["csrf"])
         try:
             store.propose_revoke_ticket(
                 auth,
@@ -628,7 +666,7 @@ def register_picks_console(app: FastAPI, auth: Auth, origin: str, store: PicksSt
     async def picks_ticket_dismiss(request: Request, ticket_id: str) -> Response:
         fields = await read_form(request, origin, DISMISS_TICKET_FORM)
         token = session_token(request)
-        session = auth.require_session(token, role=pages.Role.ADMIN, csrf=fields["csrf"])
+        session = auth.require_session(token, roles=PICKS_WRITE_ROLES, csrf=fields["csrf"])
         try:
             store.dismiss_correction_ticket(
                 auth,
@@ -647,7 +685,7 @@ def register_picks_console(app: FastAPI, auth: Auth, origin: str, store: PicksSt
     @app.get(ROOT + "/export/{city}.json")
     def picks_export(request: Request, city: str) -> Response:
         token = session_token(request)
-        auth.require_session(token, role=pages.Role.ADMIN)
+        auth.require_session(token, roles=PICKS_EXPORT_ROLES)
         try:
             snapshot = store.export_unsigned(auth, token, city)
         except PicksNotFound:
@@ -673,7 +711,7 @@ def register_picks_console(app: FastAPI, auth: Auth, origin: str, store: PicksSt
         names = REJECT_FORM if action == "reject" else APPROVE_FORM if action == "approve" else CANCEL_FORM
         fields = await read_form(request, origin, names)
         token = session_token(request)
-        session = auth.require_session(token, role=pages.Role.ADMIN, csrf=fields["csrf"])
+        session = auth.require_session(token, roles=PICKS_WRITE_ROLES, csrf=fields["csrf"])
         try:
             if action == "approve":
                 snapshot = store.approve_request(
@@ -703,15 +741,15 @@ def register_picks_console(app: FastAPI, auth: Auth, origin: str, store: PicksSt
     @app.get(ROOT + "/{place_id}")
     def picks_place_detail(request: Request, place_id: str) -> Response:
         token = session_token(request)
-        session = auth.require_session(token, role=pages.Role.ADMIN)
+        session = auth.require_session(token, roles=PICKS_READ_ROLES)
         try:
             detail = store.get_place_detail(auth, token, place_id)
         except PicksNotFound:
             raise HTTPException(404, "找不到该门店。") from None
         submitted_labels = {
-            "editorial": "编辑推荐变更已提交，等待另一名管理员复核。",
-            "fact": "事实核实变更已提交，等待另一名管理员复核。",
-            "revoke": "撤章申请已提交，等待另一名管理员复核通过后发布并递增 revision。",
+            "editorial": "编辑推荐变更已提交，等待另一名有写权限的员工复核。",
+            "fact": "事实核实变更已提交，等待另一名有写权限的员工复核。",
+            "revoke": "撤章申请已提交，等待另一名有写权限的员工复核通过后发布并递增 revision。",
         }
         notice = submitted_labels.get(request.query_params.get("submitted", ""), "")
         return _render_place_page(session, detail, notice=notice)
@@ -720,7 +758,7 @@ def register_picks_console(app: FastAPI, auth: Auth, origin: str, store: PicksSt
     async def picks_propose_editorial(request: Request, place_id: str) -> Response:
         fields = await read_form(request, origin, EDITORIAL_FORM)
         token = session_token(request)
-        session = auth.require_session(token, role=pages.Role.ADMIN, csrf=fields["csrf"])
+        session = auth.require_session(token, roles=PICKS_WRITE_ROLES, csrf=fields["csrf"])
         try:
             if fields["editorial_recommended"] not in ("0", "1"):
                 raise PicksError("invalid_value")
@@ -746,7 +784,7 @@ def register_picks_console(app: FastAPI, auth: Auth, origin: str, store: PicksSt
     async def picks_propose_fact(request: Request, place_id: str) -> Response:
         fields = await read_form(request, origin, FACT_FORM)
         token = session_token(request)
-        session = auth.require_session(token, role=pages.Role.ADMIN, csrf=fields["csrf"])
+        session = auth.require_session(token, roles=PICKS_WRITE_ROLES, csrf=fields["csrf"])
         try:
             store.propose_fact(
                 auth,
@@ -775,7 +813,7 @@ def register_picks_console(app: FastAPI, auth: Auth, origin: str, store: PicksSt
     async def picks_propose_revoke(request: Request, place_id: str) -> Response:
         fields = await read_form(request, origin, REVOKE_FORM)
         token = session_token(request)
-        session = auth.require_session(token, role=pages.Role.ADMIN, csrf=fields["csrf"])
+        session = auth.require_session(token, roles=PICKS_WRITE_ROLES, csrf=fields["csrf"])
         try:
             store.propose_revoke_fact(
                 auth,

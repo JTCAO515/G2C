@@ -7,7 +7,11 @@ COPY jt/synthetic/*.py ./jt/synthetic/
 COPY jt/playbook/*.py ./jt/playbook/
 COPY jt/workbench/*.py jt/workbench/*.css jt/workbench/*.js jt/workbench/server_switches.tsv ./jt/workbench/
 COPY jt/workbench/migrations ./jt/workbench/migrations
-ENV PYTHONPATH=/workbench PYTHONDONTWRITEBYTECODE=1
+COPY ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json ./ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json
+COPY backend/fact/cj_fact/*.py ./backend/fact/cj_fact/
+COPY backend/fact/cj_fact/arrival_rules.v1.json backend/fact/cj_fact/attraction_booking_rules.v1.json backend/fact/cj_fact/business_guangzhou.v1.json backend/fact/cj_fact/card_reviews.v1.json backend/fact/cj_fact/travel_national.v1.json ./backend/fact/cj_fact/
+COPY knowledge/visitor/entries/*.json ./knowledge/visitor/entries/
+ENV PYTHONPATH=/workbench:/workbench/backend/fact PYTHONDONTWRITEBYTECODE=1
 USER 10031:10031
 RUN python -B -c "import jt.workbench.production"
 ENTRYPOINT ["python", "-B", "-m", "jt.workbench.production"]

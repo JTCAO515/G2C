@@ -100,6 +100,14 @@ docker build --pull=false --network=none \
 
 迁移 003 追加演示操作的动作和引用，原有基础 schema 标记不变。提交的演示操作先追加审计，再更新内存快照。应用重启会恢复演示内容，审计按 PostgreSQL 存储配置保留。
 
+## Workbench 2.0 · OW1（生产化一期，#3565 / Refs #1887）
+
+- **生产默认隐藏合成假数据页面**：`jt/workbench/production.py` 以 `demo_routes=False` 启动，不挂载 `/queue`、`/cases`、`/operations`，也不在生产启动时写入合成演示信号。本地/测试模式（无 `ProxyEntry`）仍默认保留上述演练路由。
+- **Lio's Picks 门店核实 CMS（`/admin/picks`）PG 持久化上线**：迁移 `007`（标记表 `workbench_v2_ow1_version`）新增 `picks_city_state`、`picks_places`、`picks_facts`、`picks_snapshots`（只追加、`author <> reviewer` 数据库约束）、`picks_change_requests`（只追加复核约束、驳回必填原因）、`picks_correction_tickets`、`picks_audit`（只追加），并在 `jt_workbench.audit` 中新增 `picks_*` 审计动作与 `picks_ref` / `picks_reason` 列。`production.py` 以 `PicksStore(pg=store)` 挂载，零 Ed25519 私钥驻留，仅导出未签名 `g2c-picks-overlay.1` 交离线签名链。
+- **官方事实保鲜看板（`/admin/facts`）**：只读加载 `backend/fact/cj_fact/card_reviews.v1.json` 与 5 类规则集，按「已过期 / 7 天内到期 / 正常」排序告警与筛选，展示复核线与官方 `https://` 出处链接，同步服务 App 与官网 2.0 SEO/GEO 新鲜度治理。
+- **统一侧栏/顶栏信息架构与细粒度 RBAC**：支持 `admin`（超管）、`ops`（运营）、`content`（内容与核实）、`support`（客服排障）、`auditor`（只读审计）五类岗位角色隔离，并向下兼容既有 `operator` / `reviewer` 历史角色。
+- **`vercel-beta-admin` 收编指引**：`vercel-beta-admin/` 已标注退役过渡横幅与迁移文档，统一指向 `jtadmin.go2china.space/admin/beta-users`（保留只读回滚兼容）。
+
 ## 本机内容发布和上架准备演练
 
 沿用上面的临时 TLS 证书，在未设置工作台数据库的终端启动。两个可选入口默认关闭，可单独启用。演练结束后退出进程，账号、申请、签名密钥、内容和回执都不会保留。

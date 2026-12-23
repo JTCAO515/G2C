@@ -270,16 +270,16 @@ def test_production_reads_the_socket_only_from_its_variable(monkeypatch):
     seen = {}
     monkeypatch.setattr(production, 'create_app', lambda auth, **kwargs: seen.update(kwargs) or object())
     monkeypatch.setattr(production, 'private_listener', lambda path: (_ for _ in ()).throw(SystemExit))
-    monkeypatch.setattr(production, 'generate_demo_dataset', lambda: type('D', (), {'signals': (), 'workflow': None,
-                                                                                     'cases': ()})())
-    monkeypatch.setattr(production, 'CaseWorkspace', lambda *args: None)
-    store = type('S', (), {'seed': lambda self, signals: None, 'check_ready': lambda self: None})()
+    store = type('S', (), {'check_ready': lambda self: None})()
     monkeypatch.setenv('JT_WORKBENCH_PUBLIC_HOST', 'jtadmin.go2china.space')
     monkeypatch.setenv('JT_WORKBENCH_HTTP_SOCKET', '/run/jt-workbench/http.sock')
     monkeypatch.delenv('JT_WORKBENCH_SIGNIN_ADMIN_SOCKET', raising=False)
     with pytest.raises(SystemExit):
         production.serve_workbench(store, None)
     assert seen['signin_admin'] is None
+    assert seen['demo_routes'] is False
+    assert seen['facts_desk'] is True
+    assert seen['picks'].is_persistent is True
     monkeypatch.setenv('JT_WORKBENCH_SIGNIN_ADMIN_SOCKET', '/run/g2c-signin-admin/admin.sock')
     with pytest.raises(SystemExit):
         production.serve_workbench(store, None)

@@ -304,33 +304,33 @@ def test_production_commands_and_socket_boundary(database, monkeypatch):
                 assert "frame-ancestors 'none'" in login and "default-src 'none'" in login
                 assert "x-robots-tag: noindex" in login and "x-content-type-options: nosniff" in login
                 assert "secure" in login and "httponly" in login and "samesite=strict" in login
-                anonymous = unix_request(path, host, "/queue", proto=("https",))
-                assert anonymous.startswith("http/1.1 303 ") and "location: /login" in anonymous
-                canonical = unix_request(path, host, "/queue/", proto=("https",))
-                assert canonical.startswith("http/1.1 307 ") and f"location: https://{host}/queue" in canonical
-                assert unix_request(path, host, "/queue/alerts", proto=("https",)).startswith("http/1.1 401 ")
+                # OW1 (#3565): synthetic demo pages are hidden in production mode by default.
+                for demo_path in ("/queue", "/queue/alerts", "/cases", "/operations"):
+                    assert unix_request(path, host, demo_path, proto=("https",)).startswith("http/1.1 404 ")
+                # Persisted Picks CMS and read-only official facts dashboard ARE mounted.
+                for prod_path in ("/admin/picks", "/admin/facts"):
+                    anon_prod = unix_request(path, host, prod_path, proto=("https",))
+                    assert anon_prod.startswith("http/1.1 303 ") and "location: /login" in anon_prod
                 assert unix_request(path, host, "/healthz", proto=("https",)).startswith("http/1.1 404 ")
                 for claimed in ((), ("http",), ("https", "http"), ("https", "https")):
                     assert unix_request(path, host, "/login", proto=claimed).startswith("http/1.1 400 ")
                 assert unix_request(path, "outside.example", "/login", proto=("https",)).startswith("http/1.1 400 ")
                 assert unix_request(path, host, "/bootstrap-admin", proto=("https",)).startswith("http/1.1 404 ")
-                demo = generate_demo_dataset()
                 with psycopg.connect(runtime) as db:
-                    assert {row[0] for row in db.execute("SELECT signal_id FROM jt_workbench.signals")} == {
-                        item.signal_id for item in demo.signals
-                    }
+                    assert db.execute("SELECT count(*) FROM jt_workbench.signals").fetchone() == (0,)
                 store = PostgresStore(runtime)
                 token = new_token()
                 with store.locked():
                     assert all(event.action != AuditAction.DECIDE for event in store.audit_events())
-                    store.save_account(Account("synthetic-operator", Role.OPERATOR))
+                    store.save_account(Account("synthetic-content", Role.CONTENT))
                     now = store.clock()
                     store.save_session(token_digest(token),
-                                       Session("synthetic-operator", Role.OPERATOR, new_token(), now + 600, now + 600))
-                case_list = unix_request(path, host, "/cases", proto=("https",), session_token=token, body=True)
-                assert "广州商务陪同时段变更" in case_list and "演示数据" in case_list
-                for execution in demo.cases:
-                    assert f"/cases/{execution.case.case_id}/claim" in case_list
+                                       Session("synthetic-content", Role.CONTENT, new_token(), now + 600, now + 600))
+                picks_html = unix_request(path, host, "/admin/picks", proto=("https",), session_token=token, body=True)
+                assert "分店核实与纠错工作台" in picks_html and "pl_bj_huaerdaofu" in picks_html
+                facts_html = unix_request(path, host, "/admin/facts", proto=("https",), session_token=token, body=True)
+                assert "官方事实保鲜看板" in facts_html and "card_reviews.v1.json" in facts_html
+                assert unix_request(path, host, "/cases", proto=("https",), session_token=token).startswith("http/1.1 404 ")
             finally:
                 server.terminate()
                 server.wait(timeout=8)
@@ -478,13 +478,13 @@ def test_beta_roster_audit_migration_rolls_back_one_step_and_reapplies(database)
         store.append_audit(AuditEvent(NOW, AuditAction.BETA_ROSTER_EXPORT, ADMIN))
     with psycopg.connect(runtime, autocommit=True) as db:
         assert db.execute("SELECT version FROM jt_workbench.beta_roster_audit_version").fetchall() == [(5,)]
-    # Steps count from the newest migration: 006 first, then 005. The pair runs in one transaction.
+    # Steps count from the newest migration: 007, 006 first, then 005. The batch runs in one transaction.
     with pytest.raises(psycopg.errors.RaiseException, match="beta roster"):
-        migrate(owner, down=True, steps=2)
+        migrate(owner, down=True, steps=3)
     PostgresStore(runtime).check_ready()
     with psycopg.connect(owner, autocommit=True) as db:
         db.execute("DELETE FROM jt_workbench.audit WHERE action = 'beta_roster_export'")
-    migrate(owner, down=True, steps=2)
+    migrate(owner, down=True, steps=3)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     with psycopg.connect(runtime, autocommit=True) as db:
@@ -506,13 +506,13 @@ def test_password_auth_migration_rolls_back_one_step_and_reapplies(database):
     owner, _ = database
     with store.locked():
         store.append_audit(AuditEvent(NOW, AuditAction.PASSWORD_RESET, ADMIN, staff_target=ADMIN))
-    # Steps count from the newest migration: 006, 005, then 004. They run in one transaction.
+    # Steps count from the newest migration: 007, 006, 005, then 004. They run in one transaction.
     with pytest.raises(psycopg.errors.RaiseException, match="narrow"):
-        migrate(owner, down=True, steps=3)
+        migrate(owner, down=True, steps=4)
     PostgresStore(runtime).check_ready()
     with psycopg.connect(owner, autocommit=True) as db:
         db.execute("DELETE FROM jt_workbench.audit WHERE action = 'password_reset'")
-    migrate(owner, down=True, steps=3)
+    migrate(owner, down=True, steps=4)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     with psycopg.connect(runtime, autocommit=True) as db:
@@ -555,11 +555,11 @@ def test_signin_admin_audit_keeps_only_an_account_number_and_rolls_back_one_step
         with pytest.raises(psycopg.errors.InsufficientPrivilege):
             db.execute("UPDATE jt_workbench.audit SET signin_reason = 'changed'")
     with pytest.raises(psycopg.errors.RaiseException, match="formal sign-in"):
-        migrate(owner, down=True, steps=1)
+        migrate(owner, down=True, steps=2)
     PostgresStore(runtime).check_ready()
     with psycopg.connect(owner, autocommit=True) as db:
         db.execute("DELETE FROM jt_workbench.audit WHERE action LIKE 'signin\\_%'")
-    migrate(owner, down=True, steps=1)
+    migrate(owner, down=True, steps=2)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     with psycopg.connect(runtime, autocommit=True) as db:
@@ -569,3 +569,136 @@ def test_signin_admin_audit_keeps_only_an_account_number_and_rolls_back_one_step
     migrate(owner)
     migrate(owner)
     PostgresStore(runtime).check_ready()
+
+
+def test_ow1_picks_and_rbac_migration_roundtrip_and_runtime_grants(database):
+    from jt.workbench.picks_store import PicksStore
+    from jt.workbench import picks_protocol as proto
+
+    store, runtime = prepare(database)
+    owner, _ = database
+    with psycopg.connect(runtime, autocommit=True) as db:
+        assert db.execute("SELECT version FROM jt_workbench.workbench_v2_ow1_version").fetchall() == [(7,)]
+        for tbl in ("jt_workbench.picks_snapshots", "jt_workbench.picks_audit"):
+            for stmt in (f"UPDATE {tbl} SET city = 'x'", f"DELETE FROM {tbl}", f"TRUNCATE {tbl}"):
+                with pytest.raises(psycopg.errors.InsufficientPrivilege):
+                    db.execute(stmt)
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.accounts (username, role, last_totp_step, enabled) "
+                "VALUES ('bad-role', 'superadmin', -1, true)"
+            )
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.audit (timestamp, action, result, picks_ref, picks_reason) "
+                "VALUES (0, 'picks_revoke', 'success', 'beijing:pl_bj_huaerdaofu', NULL)"
+            )
+    with psycopg.connect(owner, autocommit=True) as db:
+        db.execute("GRANT UPDATE (note) ON jt_workbench.picks_audit TO jt_workbench_runtime")
+        with pytest.raises(RuntimeError, match="picks append-only grants"):
+            PostgresStore(runtime).check_ready()
+        db.execute("REVOKE UPDATE (note) ON jt_workbench.picks_audit FROM jt_workbench_runtime")
+
+    # Empty v7 rollback and idempotent reapply.
+    migrate(owner, down=True, steps=1)
+    with pytest.raises(RuntimeError, match="schema version"):
+        PostgresStore(runtime).check_ready()
+    migrate(owner)
+    migrate(owner)
+    PostgresStore(runtime).check_ready()
+
+    # Persist all 5 OW1 roles + full dual-review Picks CMS lifecycle across restarts.
+    author_name = "content-author"
+    reviewer_name = "content-reviewer"
+    with store.locked():
+        for name, role in (
+            (author_name, Role.CONTENT),
+            (reviewer_name, Role.ADMIN),
+            ("ops-user", Role.OPS),
+            ("support-user", Role.SUPPORT),
+            ("auditor-user", Role.AUDITOR),
+        ):
+            store.save_account(Account(name, role, PasswordHash.make(PASSWORD)))
+
+    auth = account_auth(store, 1_797_928_000)
+    author_tok = auth.login(author_name, PASSWORD)
+    reviewer_tok = auth.login(reviewer_name, PASSWORD)
+    author_csrf = auth.require_session(author_tok).csrf
+    reviewer_csrf = auth.require_session(reviewer_tok).csrf
+    picks = PicksStore(pg=store)
+
+    # DB-level four-eyes check rejects author == reviewer even if someone writes SQL directly.
+    with psycopg.connect(runtime, autocommit=True) as db:
+        db.execute("INSERT INTO jt_workbench.picks_city_state VALUES ('beijing', 0, 1)")
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.picks_snapshots "
+                "(city, revision, generated_on, payload_sha256, overlay_bytes, author, reviewer, published_at, kind, place_id) "
+                "VALUES ('beijing', 1, '2026-12-22', %s, %s, %s, %s, 1, 'editorial', 'pl_bj_huaerdaofu')",
+                ("a" * 64, b"{}", author_name, author_name),
+            )
+
+    req = picks.propose_editorial(
+        auth, author_tok, author_csrf,
+        place_id="pl_bj_huaerdaofu", expected_revision=0,
+        editorial_recommended=True, editorial_reason="Walkable Wangfujing branch",
+    )
+    # Self-approval raises AccessDenied AND commits the denied audit record in PG.
+    with pytest.raises(AccessDenied):
+        picks.approve_request(auth, author_tok, author_csrf, request_id=req.request_id, digest=req.digest)
+    with store.locked():
+        assert any(
+            ev.action is AuditAction.PICKS_PUBLISH
+            and ev.result is AuditResult.DENIED
+            and ev.actor == author_name
+            for ev in store.audit_events()
+        )
+
+    snap1 = picks.approve_request(auth, reviewer_tok, reviewer_csrf, request_id=req.request_id, digest=req.digest)
+    assert snap1.revision == 1
+
+    # Reopen store + PicksStore on a fresh connection: everything persists!
+    reopened_store = PostgresStore(runtime)
+    reopened_auth = account_auth(reopened_store, 1_797_928_060)
+    reopened_picks = PicksStore(pg=reopened_store)
+    exported = reopened_picks.export_unsigned(reopened_auth, reviewer_tok, "beijing")
+    assert exported.revision == 1 and exported.overlay_bytes == snap1.overlay_bytes
+    parsed = proto.validate_overlay(exported.overlay_bytes, city="beijing")
+    assert parsed["entries"]["pl_bj_huaerdaofu"]["editorial_recommended"] is True
+
+    # Publish fact -> create correction ticket -> revoke with required reason -> survives reopen.
+    fact_req = reopened_picks.propose_fact(
+        reopened_auth, author_tok, author_csrf,
+        place_id="pl_bj_huaerdaofu", expected_revision=1,
+        fact_key="english_front_desk", status="satisfied",
+        hours="24h", reason="Called desk", verified_on="2026-12-22",
+        review_due_on="2027-01-21", source_url="https://example.com/bj",
+    )
+    snap2 = reopened_picks.approve_request(
+        reopened_auth, reviewer_tok, reviewer_csrf, request_id=fact_req.request_id, digest=fact_req.digest,
+    )
+    assert snap2.revision == 2
+
+    ticket = reopened_picks.create_correction_ticket(
+        reopened_auth, author_tok, author_csrf,
+        place_id="pl_bj_huaerdaofu", fact_key="english_front_desk",
+        summary="Night shift English unavailable",
+    )
+    rev_req = reopened_picks.propose_revoke_ticket(
+        reopened_auth, author_tok, author_csrf,
+        ticket_id=ticket.ticket_id, expected_revision=2,
+        revoked_reason="Confirmed by callback",
+    )
+    snap3 = reopened_picks.approve_request(
+        reopened_auth, reviewer_tok, reviewer_csrf, request_id=rev_req.request_id, digest=rev_req.digest,
+    )
+    assert snap3.revision == 3
+    parsed3 = proto.validate_overlay(snap3.overlay_bytes, city="beijing")
+    assert parsed3["entries"]["pl_bj_huaerdaofu"]["facts"]["english_front_desk"] == {
+        "status": "unknown", "verified_on": None, "review_due_on": None,
+    }
+    assert b"Confirmed by callback" not in snap3.overlay_bytes
+
+    # Rollback refuses while OW1 roles and Picks rows exist.
+    with pytest.raises(psycopg.errors.RaiseException, match="OW1 role"):
+        migrate(owner, down=True, steps=1)

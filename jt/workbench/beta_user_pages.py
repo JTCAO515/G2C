@@ -157,10 +157,11 @@ def user_management(
     expired: bool = False, invalid_batch: bool = False, live: bool = False,
     accounts: tuple[Account, ...] | None = None, lookup: str | None = None,
     change: tuple[str, str] | None = None, status: int | None = None,
+    can_lookup: bool = True, can_manage: bool = True,
 ):
     content = user_management_content(session, snapshot, state=state, configured=configured,
                                       expired=expired, invalid_batch=invalid_batch, live=live, accounts=accounts,
-                                      lookup=lookup, change=change)
+                                      lookup=lookup, change=change, can_lookup=can_lookup, can_manage=can_manage)
     return pages.page('外测用户', content, session=session,
                       status=status if status is not None else 400 if invalid_batch else 200)
 
@@ -169,7 +170,7 @@ def user_management_content(
     session: Session, snapshot: BetaSnapshot | None, *, state: str = '', configured: bool,
     expired: bool = False, invalid_batch: bool = False, workbench_origin: str = '', live: bool = False,
     accounts: tuple[Account, ...] | None = None, lookup: str | None = None,
-    change: tuple[str, str] | None = None,
+    change: tuple[str, str] | None = None, can_lookup: bool = True, can_manage: bool = True,
 ) -> str:
     # Only a snapshot already checked against the reader's clock reaches here (beta_users.read_snapshot).
     # `workbench_origin` set: the read-only fragment for the Vercel shell; every form stays on the workbench page.
@@ -209,6 +210,8 @@ def user_management_content(
         page_link = escape(workbench_origin + '/admin/beta-users', quote=True)
         intake = (f'<p class="muted">本页只读。录入名单、按邮箱查账号和账号操作请在 '
                   f'<a href="{page_link}" target="_top" rel="noopener">工作台的外测用户页</a> 完成。</p>')
+    elif not can_manage:
+        intake = '<p class="muted">当前角色仅可查看账号池或按邮箱查询 ID，不可导出名单或执行账号变更。</p>'
     elif configured:
         intake = f'''
           {error}<form method="post" action="{intake_action}" autocomplete="off">
@@ -224,8 +227,12 @@ def user_management_content(
         '''
     else:
         intake = '<p class="muted">接入外测名单配置后可录入邮箱。</p>'
-    lookup_section = (lookup_panel(session, lookup) + account_actions_panel(session, change)
-                      if live and not workbench_origin else '')
+    lookup_section = ''
+    if live and not workbench_origin:
+        if can_lookup:
+            lookup_section += lookup_panel(session, lookup)
+        if can_manage:
+            lookup_section += account_actions_panel(session, change)
     return f'''
       <section class="beta-heading">
         <h1>外测用户</h1>

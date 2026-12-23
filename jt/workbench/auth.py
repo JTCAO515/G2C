@@ -2,10 +2,11 @@
 
 import hmac
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from dataclasses import dataclass, replace
 from enum import StrEnum
 
+from .rbac import AUDIT_READ_ROLES
 from .security import TOKEN, USERNAME, PasswordHash, new_token, token_digest, valid_password
 from .store import Account, AuditAction, AuditEvent, AuditResult, Failures, Role, Session, Store
 
@@ -202,8 +203,11 @@ class Auth:
             return token
 
     def _require_session(
-        self, token: str, now: float, *, role: Role | None = None, csrf: str | None = None, touch: bool = True,
+        self, token: str, now: float, *, role: Role | None = None,
+        roles: Collection[Role] | None = None, csrf: str | None = None, touch: bool = True,
     ) -> Session:
+        if role is not None and roles is not None:
+            raise ValueError("pass either role or roles, not both")
         if not TOKEN.fullmatch(token):
             raise AuthenticationRequired
         digest = token_digest(token)
@@ -215,6 +219,8 @@ class Auth:
             raise ExpiredSession(digest)
         if role is not None and session.role != role:
             raise AccessDenied
+        if roles is not None and session.role not in roles:
+            raise AccessDenied
         if csrf is not None and (not TOKEN.fullmatch(csrf) or not hmac.compare_digest(session.csrf, csrf)):
             raise AccessDenied
         if not touch:
@@ -224,14 +230,15 @@ class Auth:
         return renewed
 
     def require_session(
-        self, token: str, *, role: Role | None = None, csrf: str | None = None, touch: bool = True,
+        self, token: str, *, role: Role | None = None, roles: Collection[Role] | None = None,
+        csrf: str | None = None, touch: bool = True,
     ) -> Session:
         with self.store.locked():
-            return self._require_session(token, self.monotonic(), role=role, csrf=csrf, touch=touch)
+            return self._require_session(token, self.monotonic(), role=role, roles=roles, csrf=csrf, touch=touch)
 
     def inspect_audit(self, token: str) -> tuple[Session, tuple[AuditEvent, ...]]:
         with self.store.locked():
-            session = self._require_session(token, self.monotonic(), role=Role.ADMIN)
+            session = self._require_session(token, self.monotonic(), roles=AUDIT_READ_ROLES)
             self.store.append_audit(AuditEvent(self.clock(), AuditAction.VIEW, session.username))
             return session, self.store.audit_events()
 

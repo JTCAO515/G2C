@@ -130,7 +130,7 @@ def test_nav_auth_csrf_csp_and_no_private_key_in_web_modules(desk):
         "sign_envelope",
         "sign_overlay_with_fd",
     }
-    for filename in ("picks_store.py", "picks_console.py", "app.py", "pages.py"):
+    for filename in ("picks_store.py", "picks_console.py", "facts_console.py", "rbac.py", "app.py", "pages.py"):
         tree = ast.parse((workbench_dir / filename).read_text(encoding="utf-8"))
         for node in ast.walk(tree):
             if isinstance(node, ast.Name):
@@ -206,15 +206,23 @@ def test_picks_disabled_by_default_and_proxy_guard():
     )
     assert picks_status == 404
 
-    class NonMemoryStore(MemoryStore):
-        pass
+    class FakePostgresStore(MemoryStore):
+        def picks_connection(self):
+            raise AssertionError("not connected")
 
-    with pytest.raises(ValueError, match="local in-memory workbench"):
+    with pytest.raises(ValueError, match="PostgreSQL persistence"):
         create_app(auth, proxy=proxy, picks=PicksStore())
-    with pytest.raises(ValueError, match="local in-memory workbench"):
-        create_app(Auth(NonMemoryStore(), clock=lambda: NOW, monotonic=lambda: NOW), picks=PicksStore())
-    with pytest.raises(ValueError, match="HK requests cannot share a rehearsal"):
-        create_app(auth, hk_release=True, picks=PicksStore())
+
+    from jt.workbench.postgres import PostgresStore
+
+    pg_store = PostgresStore("dbname=jt_workbench user=jt_workbench_runtime host=/tmp")
+    pg_auth = Auth(pg_store, clock=lambda: NOW, monotonic=lambda: NOW)
+    with pytest.raises(ValueError, match="PostgreSQL persistence"):
+        create_app(pg_auth, picks=PicksStore())
+
+    # Persistent picks desk IS permitted alongside proxy and hk_release in OW1 production mode.
+    persisted_app = create_app(auth, proxy=proxy, hk_release=True, picks=PicksStore(pg=FakePostgresStore()))
+    assert any(getattr(route, "path", "").startswith(ROOT) for route in persisted_app.routes)
 
 
 def test_pilot_default_list_and_filters(desk):
@@ -553,12 +561,14 @@ def test_one_click_revoke_and_correction_ticket_linkage(desk):
     ticket_id2 = re.search(r"工单 <code>([a-f0-9]{16})</code>.*?False report", corr_html2, re.S).group(1)
     assert "双人复核约束：工单创建人不可自行驳回" in corr_html2
     assert _post(author, f"{ROOT}/corrections/{ticket_id2}/dismiss", {"note": "Not reproducible"}).status_code == 403
+    from jt.workbench.store import AuditAction
+
     assert any(
         ev.actor == "author"
         and ev.result == AuditResult.DENIED
-        and ev.operations_detail is not None
-        and ev.operations_detail.action == "picks_dismiss_ticket"
-        and ticket_id2 in ev.operations_detail.reference
+        and ev.action is AuditAction.PICKS_TICKET_DISMISS
+        and ev.picks_ref is not None
+        and ticket_id2 in ev.picks_ref
         for ev in desk.store.audit_events()
     )
     assert _post(reviewer, f"{ROOT}/corrections/{ticket_id2}/dismiss", {"note": "Not reproducible"}).status_code == 303
@@ -927,3 +937,57 @@ def test_offline_ed25519_signing_fd_and_cli_isolation(tmp_path):
         check=True,
     )
     assert json.loads(verify_proc.stdout)["manifest"]["revision"] == 2
+
+
+def test_reject_requires_reason_and_content_role_dual_review(desk):
+    from jt.workbench.store import AuditAction
+
+    store, auth = desk.store, desk.auth
+    for username in ("editor_a", "editor_b"):
+        store.save_account(Account(username, Role.CONTENT))
+        tok, csrf = new_token(), new_token()
+        store.save_session(token_digest(tok), Session(username, Role.CONTENT, csrf, NOW + 7200, NOW + 900))
+        client = TestClient(desk.app, base_url=ORIGIN, follow_redirects=False)
+        client.cookies.set(SESSION_COOKIE, tok)
+        desk.clients[username] = (client, csrf)
+
+    editor_a, editor_b = desk.clients["editor_a"], desk.clients["editor_b"]
+    place_id = "pl_bj_huaerdaofu"
+    assert _post(
+        editor_a,
+        f"{ROOT}/{place_id}/editorial",
+        {"expected_revision": "0", "editorial_recommended": "1", "editorial_reason": "Editorial check"},
+    ).status_code == 303
+
+    reject_url, digest = _extract_pending_form(editor_b[0].get(f"{ROOT}/{place_id}").text, "reject")
+    # Blank / whitespace rejection note refused.
+    empty = _post(editor_b, reject_url, {"digest": digest, "note": "   "})
+    assert empty.status_code == 400 and "resolution_note_required" in empty.text
+    # Valid rejection note succeeds and is audited.
+    assert _post(editor_b, reject_url, {"digest": digest, "note": "Need photo proof"}).status_code == 303
+    assert any(
+        ev.action is AuditAction.PICKS_REJECT
+        and ev.actor == "editor_b"
+        and ev.result is AuditResult.SUCCESS
+        and ev.picks_reason == "Need photo proof"
+        for ev in store.audit_events()
+    )
+
+    # Demoting the proposal author from CONTENT to AUDITOR blocks approval.
+    assert _post(
+        editor_a,
+        f"{ROOT}/{place_id}/editorial",
+        {"expected_revision": "0", "editorial_recommended": "1", "editorial_reason": "Second try"},
+    ).status_code == 303
+    approve_url, digest2 = _extract_pending_form(editor_b[0].get(f"{ROOT}/{place_id}").text, "approve")
+    store.save_account(Account("editor_a", Role.AUDITOR))
+    assert _post(editor_b, approve_url, {"digest": digest2}).status_code == 403
+    assert editor_b[0].get(f"{ROOT}/export/beijing.json").status_code == 404
+
+    # Restoring CONTENT allows second reviewer to approve -> rev 1.
+    store.save_account(Account("editor_a", Role.CONTENT))
+    assert _post(editor_b, approve_url, {"digest": digest2}).status_code == 303
+    raw, doc, resp = _export_json(desk, "beijing")
+    assert resp.headers["x-g2c-picks-revision"] == "1"
+    assert doc["entries"][place_id]["editorial_recommended"] is True
+    assert b"editor_a" not in raw and b"editor_b" not in raw

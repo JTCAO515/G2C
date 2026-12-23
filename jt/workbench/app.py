@@ -22,13 +22,22 @@ from jt.common import CaseExecution, Severity
 from jt.playbook.workflow import StaffAction
 from jt.synthetic import generate_dataset
 
-from . import beta_user_pages, beta_users, case_pages, hk_desk_pages, operations_pages, pages, queue_pages, server_switches
+from . import beta_user_pages, beta_users, case_pages, facts_console, hk_desk_pages, operations_pages, pages, queue_pages, server_switches
 from .auth import SESSION_LIFETIME, AccessDenied, AccountAction, Auth, AuthenticationRequired, InvalidAccount
 from .cases import CaseWorkspace, workbench_audit
 from .hk_desk_requests import PREVIEW, SUBMIT, Desk
 from .operations import DemoOperations, EvidenceRequired, OperationConflict, OperationMissing, OperationsSource
 from .picks_store import PicksStore
 from .queue import MemoryQueue, QueueItem, QueueStore, Review, display_text
+from .rbac import (
+    BETA_LOOKUP_ROLES,
+    BETA_MANAGE_ROLES,
+    BETA_READ_ROLES,
+    OPS_DEMO_ROLES,
+    QUEUE_READ_ROLES,
+    QUEUE_REVIEW_ROLES,
+    SWITCH_CATALOGUE_ROLES,
+)
 from .security import TOKEN, USERNAME, new_token
 from .server_switch_review import DECISION_FIELDS, PREVIEW_FIELDS, SUBMIT_FIELDS, ReviewInbox, active_admin
 from .signin_admin import ACCOUNT as SIGNIN_ACCOUNT
@@ -180,11 +189,15 @@ def create_app(
     switch_reviews: ReviewInbox | None = None, content_actors: tuple[str, str] | None = None,
     review_rehearsal: bool = False, review_materials: Path | None = None,
     hk_release: bool = False, picks: PicksStore | None = None,
+    demo_routes: bool | None = None, facts_desk: bool = True,
 ) -> FastAPI:
-    if hk_release and (switch_reviews is not None or content_actors is not None or review_rehearsal or picks is not None):
+    if hk_release and (switch_reviews is not None or content_actors is not None or review_rehearsal):
         raise ValueError("HK requests cannot share a rehearsal")
     if switch_reviews is not None and (proxy is not None or not isinstance(auth.store, MemoryStore)):
         raise ValueError("switch review rehearsal requires the local in-memory workbench")
+    enable_demo = (proxy is None) if demo_routes is None else demo_routes
+    if enable_demo and proxy is not None:
+        raise ValueError("synthetic demo routes are disabled in production mode")
     host = proxy.host if proxy else f"127.0.0.1:{port}"
     origin = f"https://{host}"
     if beta_frontend_origin is not None:
@@ -204,16 +217,26 @@ def create_app(
         from .content_console import register_content_console
         app.state.content_feed, app.state.content_public_key = register_content_console(
             app, auth, origin, *content_actors)
-    signals = generate_dataset().signals
-    work_queue = MemoryQueue(signals) if queue is None else queue
-    workspace = CaseWorkspace.from_signals(signals) if cases is None else cases
-    ops = DemoOperations() if operations is None else operations
     if picks is not None:
-        if proxy is not None or type(auth.store) is not MemoryStore:
-            raise ValueError("picks desk requires a local in-memory workbench")
+        from .postgres import PostgresStore
+        if isinstance(auth.store, PostgresStore) and not picks.is_persistent:
+            raise ValueError("production picks desk requires PostgreSQL persistence")
+        if proxy is not None and not picks.is_persistent:
+            raise ValueError("production picks desk requires PostgreSQL persistence")
         from .picks_console import register_picks_console
         app.state.picks = picks
         register_picks_console(app, auth, origin, picks)
+    if facts_desk:
+        facts_console.register_facts_console(app, auth)
+    if enable_demo:
+        signals = generate_dataset().signals if (queue is None or cases is None) else ()
+        work_queue = MemoryQueue(signals) if queue is None else queue
+        workspace = CaseWorkspace.from_signals(signals) if cases is None else cases
+        ops = DemoOperations() if operations is None else operations
+    else:
+        work_queue = None
+        workspace = None
+        ops = None
     signin_rate = signin_admin_rate if signin_admin_rate is not None else StaffRateLimit(*SIGNIN_ADMIN_RATE)
     # Enrollment lists need the sign-in projection either way; the snapshot only fed the old roster view.
     beta_configured = beta_snapshot is not None or signin_admin is not None
@@ -224,23 +247,35 @@ def create_app(
         scheme = request.scope["scheme"]
         forwarded = request.headers.getlist("x-forwarded-proto")
         via_socket = request.scope.get("client") is None and scheme == "http"
-        if proxy and via_socket and hosts == [HEALTH_HOST] and not forwarded and (
-            request.method == "GET" and request.scope["path"] == "/healthz"
-        ):
-            try:
-                await to_thread(proxy.check_ready)
-            except (psycopg.Error, RuntimeError):
-                response = Response(status_code=503)
+        nav_token = pages.set_nav_context(pages.NavContext(
+            path=request.scope["path"],
+            demo_routes=enable_demo,
+            picks_desk=picks is not None,
+            facts_desk=facts_desk,
+            hk_release=hk_release,
+            content_actors=content_actors,
+            review_visible=review_visible,
+        ))
+        try:
+            if proxy and via_socket and hosts == [HEALTH_HOST] and not forwarded and (
+                request.method == "GET" and request.scope["path"] == "/healthz"
+            ):
+                try:
+                    await to_thread(proxy.check_ready)
+                except (psycopg.Error, RuntimeError):
+                    response = Response(status_code=503)
+                else:
+                    response = Response(status_code=200)
+            elif hosts == [host] and (
+                via_socket and forwarded == ["https"] if proxy else scheme == "https"
+            ):
+                if proxy:
+                    request.scope["scheme"] = "https"
+                response = await call_next(request)
             else:
-                response = Response(status_code=200)
-        elif hosts == [host] and (
-            via_socket and forwarded == ["https"] if proxy else scheme == "https"
-        ):
-            if proxy:
-                request.scope["scheme"] = "https"
-            response = await call_next(request)
-        else:
-            response = Response(status_code=400)
+                response = Response(status_code=400)
+        finally:
+            pages.reset_nav_context(nav_token)
         response.headers["Cache-Control"] = "no-store"
         response.headers.setdefault("Content-Security-Policy", pages.CSP)
         # Native form POSTs need their same-origin Origin header for CSRF validation.
@@ -295,9 +330,15 @@ def create_app(
     @app.get("/")
     def home(request: Request) -> Response:
         session = auth.require_session(session_token(request))
-        return pages.home_page(session, content_desk=content_actors is not None and session.username in content_actors,
-                              review_desk=review_visible is not None and review_visible(session), hk_release=hk_release,
-                              picks_desk=picks is not None)
+        return pages.home_page(
+            session,
+            content_desk=content_actors is not None and session.username in content_actors,
+            review_desk=review_visible is not None and review_visible(session),
+            hk_release=hk_release,
+            picks_desk=picks is not None,
+            facts_desk=facts_desk,
+            demo_routes=enable_demo,
+        )
 
     @app.post("/logout")
     async def leave(request: Request) -> Response:
@@ -314,17 +355,19 @@ def create_app(
     @app.get(server_switches.PATH)
     def switches(request: Request) -> Response:
         with auth.store.locked():
-            session = auth.require_session(session_token(request), role=Role.ADMIN)
+            session = auth.require_session(session_token(request), roles=SWITCH_CATALOGUE_ROLES)
             now = auth.clock()
             auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, session.username))
-            if hk_release and not active_admin(auth.store, session.username):
+            is_admin = session.role is Role.ADMIN and active_admin(auth.store, session.username)
+            if hk_release and session.role is Role.ADMIN and not is_admin:
                 raise AccessDenied
-            hk = Desk.read(auth.store, now, session.username) if hk_release else None
-            member = (content_actors is not None and session.username in content_actors
-                      and active_admin(auth.store, session.username))
-        return server_switches.catalogue_page(session, request.query_params, now,
-                                              switch_reviews if member else None, hk=hk,
-                                              applicant=content_actors is not None and session.username == content_actors[0])
+            hk = Desk.read(auth.store, now, session.username) if (hk_release and is_admin) else None
+            member = (content_actors is not None and session.username in content_actors and is_admin)
+        return server_switches.catalogue_page(
+            session, request.query_params, now,
+            switch_reviews if member else None, hk=hk,
+            applicant=content_actors is not None and session.username == content_actors[0] and is_admin,
+        )
 
     if hk_release:
         def release_action(token: str, fields: dict[str, str] | None = None) -> Response:
@@ -451,11 +494,13 @@ def create_app(
             session, snapshot, state=state, configured=beta_configured, expired=expired,
             invalid_batch=invalid_batch, live=live, accounts=live_accounts(session) if live else None,
             lookup=lookup, change=change, status=status,
+            can_lookup=session.role in BETA_LOOKUP_ROLES,
+            can_manage=session.role in BETA_MANAGE_ROLES,
         )
 
-    def inspect_beta_users(request: Request) -> tuple[Session, str, datetime]:
+    def inspect_beta_users(request: Request, *, allowed=BETA_READ_ROLES) -> tuple[Session, str, datetime]:
         with auth.store.locked():
-            session = auth.require_session(session_token(request), role=Role.ADMIN)
+            session = auth.require_session(session_token(request), roles=allowed)
             now = auth.clock()
             auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, session.username))
         state = request.query_params.get("state", "")
@@ -465,14 +510,14 @@ def create_app(
 
     @app.get("/admin/beta-users")
     def beta_users_page(request: Request) -> Response:
-        session, state, now = inspect_beta_users(request)
+        session, state, now = inspect_beta_users(request, allowed=BETA_READ_ROLES)
         return beta_page(session, now, state=state)
 
     @app.get(BETA_FRAGMENT)
     def beta_users_fragment(request: Request) -> Response:
         if beta_frontend_origin is None or request.headers.getlist("origin") != [beta_frontend_origin]:
             return Response(status_code=404)
-        session, state, now = inspect_beta_users(request)
+        session, state, now = inspect_beta_users(request, allowed=frozenset({Role.ADMIN}))
         live = signin_admin is not None
         snapshot, expired = (None, False) if live else beta_state(now)
         return HTMLResponse(beta_user_pages.user_management_content(
@@ -492,7 +537,7 @@ def create_app(
         token = session_token(request)
 
         def lookup() -> Response:
-            session = auth.require_session(token, role=Role.ADMIN, csrf=fields["csrf"])
+            session = auth.require_session(token, roles=BETA_LOOKUP_ROLES, csrf=fields["csrf"])
             account, result, status = None, AuditResult.DENIED, 200
             if not signin_rate.allow(session.username):
                 outcome, status = "limited", 429
@@ -513,7 +558,7 @@ def create_app(
                 auth.store.append_audit(AuditEvent(auth.clock(), AuditAction.SIGNIN_USER_LOOKUP, session.username,
                                                    result=result, signin_account=account))
             with auth.store.locked():
-                session = auth.require_session(token, role=Role.ADMIN, csrf=fields["csrf"])
+                session = auth.require_session(token, roles=BETA_LOOKUP_ROLES, csrf=fields["csrf"])
                 now = auth.clock()
                 auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, session.username))
             return beta_page(session, datetime.fromtimestamp(now, UTC), lookup=outcome, status=status)
@@ -537,7 +582,7 @@ def create_app(
             raise HTTPException(400, "表单有误。")
 
         def change() -> Response:
-            session = auth.require_session(token, role=Role.ADMIN, csrf=fields["csrf"])
+            session = auth.require_session(token, roles=BETA_MANAGE_ROLES, csrf=fields["csrf"])
             reason = " ".join(fields["reason"].split())  # one line in the audit page
             valid_reason = reason if 0 < len(reason) <= MAX_REASON and reason.isprintable() else None
             result, status = AuditResult.DENIED, 400
@@ -563,7 +608,7 @@ def create_app(
                                                    result=result, signin_account=account,
                                                    signin_reason=valid_reason))
             with auth.store.locked():
-                session = auth.require_session(token, role=Role.ADMIN, csrf=fields["csrf"])
+                session = auth.require_session(token, roles=BETA_MANAGE_ROLES, csrf=fields["csrf"])
                 now = auth.clock()
                 auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, session.username))
             return beta_page(session, datetime.fromtimestamp(now, UTC), change=(action, outcome), status=status)
@@ -577,7 +622,7 @@ def create_app(
 
         def intake() -> Response:
             with auth.store.locked():
-                session = auth.require_session(session_token(request), role=Role.ADMIN, csrf=fields["csrf"])
+                session = auth.require_session(session_token(request), roles=BETA_MANAGE_ROLES, csrf=fields["csrf"])
                 if not beta_configured:
                     raise HTTPException(503, "外测名单配置尚未接入。")
                 try:
@@ -667,11 +712,13 @@ def create_app(
         ))
         return pages.audit_page(session, selected, filters)
 
+    if not enable_demo:
+        return app
+
+    assert work_queue is not None and workspace is not None and ops is not None
+
     def queue_session(request: Request, *, touch: bool = True) -> Session:
-        session = auth.require_session(session_token(request), touch=touch)
-        if session.role not in (Role.OPERATOR, Role.REVIEWER):
-            raise AccessDenied
-        return session
+        return auth.require_session(session_token(request), roles=QUEUE_READ_ROLES, touch=touch)
 
     def selected_item(reference: str) -> QueueItem:
         selected = work_queue.item(reference) if TOKEN.fullmatch(reference) else None
@@ -698,7 +745,7 @@ def create_app(
                           and (not status or item.status == status))
             alerts = work_queue.alerts()
             case_access = None
-            if (selected and session.role == Role.OPERATOR and not workspace.failed
+            if (selected and session.role in OPS_DEMO_ROLES and not workspace.failed
                     and selected.case_id == workspace.case_for_signal(selected.signal.signal_id)
                     and selected.case_id is not None):
                 identifier = UUID(selected.case_id)
@@ -726,7 +773,7 @@ def create_app(
 
     def record_review(token: str, fields: dict[str, str]) -> Response:
         with auth.store.locked():
-            session = auth.require_session(token, role=Role.REVIEWER, csrf=fields["csrf"])
+            session = auth.require_session(token, roles=QUEUE_REVIEW_ROLES, csrf=fields["csrf"])
             item = selected_item(fields["signal"])
             timestamp = auth.clock()
             review = review_input(fields, session.username, timestamp)
@@ -746,7 +793,7 @@ def create_app(
     @app.get("/queue/export")
     def queue_export(request: Request) -> Response:
         with auth.store.locked():
-            session = auth.require_session(session_token(request), role=Role.REVIEWER)
+            session = auth.require_session(session_token(request), roles=QUEUE_REVIEW_ROLES)
             items = work_queue.snapshot()
             auth.store.append_audit(AuditEvent(auth.clock(), AuditAction.EXPORT, session.username))
         return JSONResponse(
@@ -765,7 +812,7 @@ def create_app(
         return parsed
 
     def case_session(token: str, csrf: str | None = None) -> Session:
-        session = auth.require_session(token, role=Role.OPERATOR, csrf=csrf)
+        session = auth.require_session(token, roles=OPS_DEMO_ROLES, csrf=csrf)
         if workspace.failed:
             raise HTTPException(503, "演练案件暂不可用。")
         return session
@@ -843,18 +890,18 @@ def create_app(
 
     def record_operations(token: str, csrf: str, detail: OperationsAuditDetail) -> None:
         with auth.store.locked():
-            session = auth.require_session(token, role=Role.OPERATOR, csrf=csrf)
+            session = auth.require_session(token, roles=OPS_DEMO_ROLES, csrf=csrf)
             auth.store.append_audit(AuditEvent(auth.clock(), AuditAction.DECIDE, session.username,
                                               operations_detail=detail))
 
     @app.get("/operations")
     def list_requests(request: Request) -> Response:
-        session = auth.require_session(session_token(request), role=Role.OPERATOR)
+        session = auth.require_session(session_token(request), roles=OPS_DEMO_ROLES)
         return operations_pages.request_list(session, ops.requests())
 
     @app.get("/operations/requests/{request_id}")
     def show_request(request: Request, request_id: str) -> Response:
-        session = auth.require_session(session_token(request), role=Role.OPERATOR)
+        session = auth.require_session(session_token(request), roles=OPS_DEMO_ROLES)
         item = ops.request(request_id)
         if item is None:
             raise HTTPException(404, "找不到演示请求。")
@@ -862,11 +909,11 @@ def create_app(
 
     @app.get("/operations/leads")
     def list_leads(request: Request) -> Response:
-        session = auth.require_session(session_token(request), role=Role.OPERATOR)
+        session = auth.require_session(session_token(request), roles=OPS_DEMO_ROLES)
         return operations_pages.lead_list(session, ops.leads())
 
     def apply_request(token: str, request_id: str, fields: dict[str, str]) -> Response:
-        auth.require_session(token, role=Role.OPERATOR, csrf=fields["csrf"], touch=False)
+        auth.require_session(token, roles=OPS_DEMO_ROLES, csrf=fields["csrf"], touch=False)
         if not CASE_REVISION.fullmatch(fields["seq"]):
             raise HTTPException(400, "演示请求版本有误。")
         try:
@@ -886,7 +933,7 @@ def create_app(
         return await to_thread(apply_request, session_token(request), request_id, fields)
 
     def apply_lead(token: str, client_request_id: str, fields: dict[str, str]) -> Response:
-        auth.require_session(token, role=Role.OPERATOR, csrf=fields["csrf"], touch=False)
+        auth.require_session(token, roles=OPS_DEMO_ROLES, csrf=fields["csrf"], touch=False)
         try:
             ops.change_lead(client_request_id, fields["target"],
                             lambda detail: record_operations(token, fields["csrf"], detail))
