@@ -134,6 +134,14 @@ struct LioMeInvitationPreviewKey: Hashable, Sendable {
             entries.removeValue(forKey: oldest)
         }
     }
+
+    func removeSigned() {
+        let signedKeys = order.filter(\.signed)
+        for key in signedKeys {
+            entries.removeValue(forKey: key)
+        }
+        order.removeAll(where: \.signed)
+    }
 }
 
 /// SwiftUI discards both the rendered image and the sheet when this identity changes.
@@ -230,7 +238,7 @@ struct LioMePostcard: View {
 }
 
 #if os(iOS)
-private extension PostcardStamp {
+extension PostcardStamp {
     @MainActor var illustration: Image? {
         if self == .beijing { return LioRedesignAssets.image(id: "idea.beijing.wall") }
         if let cover = LioPosterLion.coverID(city: id, prefersTall: false) {
@@ -383,7 +391,10 @@ private struct LioMeInvitationComposer: View {
         .background { LioMeCanvas() }
         .toolbar(.hidden, for: .navigationBar)
         .lioHidesTabBar()
-        .onChange(of: signature) { draft.signed = false }
+        .onChange(of: signature) {
+            draft.signed = false
+            previewCache.removeSigned()
+        }
         .onChange(of: currentKey) { _, next in
             sheet = nil
             shareFailed = false
