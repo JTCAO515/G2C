@@ -1,3 +1,28 @@
+import Foundation
+
+/// Serializes overlapping photo-picker loads so a slower, superseded request never overwrites a newer selection.
+struct LioMenuPhotoLoadGate: Sendable {
+    private(set) var current: UUID?
+
+    mutating func begin() -> UUID {
+        let token = UUID()
+        current = token
+        return token
+    }
+
+    func accepts(_ token: UUID, isCancelled: Bool) -> Bool {
+        !isCancelled && current == token
+    }
+
+    mutating func finish(_ token: UUID) {
+        if current == token { current = nil }
+    }
+
+    mutating func cancel() {
+        current = nil
+    }
+}
+
 #if os(iOS)
 import AVFoundation
 import PhotosUI
@@ -35,6 +60,8 @@ struct LioMenuOrderView: View {
     @State private var order = LioMenuOrder()
     @State private var showsCard = false
     @State private var pickerItem: PhotosPickerItem?
+    @State private var loadTask: Task<Void, Never>?
+    @State private var loadGate = LioMenuPhotoLoadGate()
     @State private var showsCamera = false
     @State private var cameraProblem: String?
 
@@ -128,7 +155,12 @@ struct LioMenuOrderView: View {
         .sheet(isPresented: $showsCamera) {
             LioMenuCamera { data in
                 showsCamera = false
-                if let data { photo = data }
+                if let data {
+                    loadTask?.cancel()
+                    loadTask = nil
+                    loadGate.cancel()
+                    photo = data
+                }
             }
             .ignoresSafeArea()
         }
@@ -140,11 +172,22 @@ struct LioMenuOrderView: View {
         .onChange(of: pickerItem) { _, item in
             guard let item else { return }
             pickerItem = nil
-            Task {
-                if let data = try? await item.loadTransferable(type: Data.self) { photo = data } else {
+            loadTask?.cancel()
+            let token = loadGate.begin()
+            loadTask = Task {
+                let data = try? await item.loadTransferable(type: Data.self)
+                guard loadGate.accepts(token, isCancelled: Task.isCancelled) else { return }
+                loadGate.finish(token)
+                loadTask = nil
+                if let data { photo = data } else {
                     failure = .unreadablePhoto
                 }
             }
+        }
+        .onDisappear {
+            loadTask?.cancel()
+            loadTask = nil
+            loadGate.cancel()
         }
         .task(id: photo) {
             guard let photo else { return }

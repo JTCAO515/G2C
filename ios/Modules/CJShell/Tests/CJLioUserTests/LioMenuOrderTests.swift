@@ -334,3 +334,34 @@ struct LioMenuSubtotalTests {
         #expect(subtotal.formattedSummary(.chinese) == "¥0.30")
     }
 }
+
+struct LioMenuPhotoLoadGateTests {
+    @Test func newerSelectionRejectsSlowerPreviousResult() {
+        var gate = LioMenuPhotoLoadGate()
+        let slow = gate.begin()
+        let fast = gate.begin()
+        #expect(!gate.accepts(slow, isCancelled: false))
+        #expect(gate.accepts(fast, isCancelled: false))
+        gate.finish(fast)
+        #expect(gate.current == nil)
+        #expect(!gate.accepts(slow, isCancelled: false))
+    }
+
+    @Test func cancelledOrDisappearedLoadIsIgnored() {
+        var gate = LioMenuPhotoLoadGate()
+        let token = gate.begin()
+        #expect(!gate.accepts(token, isCancelled: true))
+        gate.cancel()
+        #expect(!gate.accepts(token, isCancelled: false))
+        #expect(gate.current == nil)
+    }
+
+    @Test func finishingSupersededTokenDoesNotClearActiveRequest() {
+        var gate = LioMenuPhotoLoadGate()
+        let old = gate.begin()
+        let active = gate.begin()
+        gate.finish(old)
+        #expect(gate.current == active)
+        #expect(gate.accepts(active, isCancelled: false))
+    }
+}

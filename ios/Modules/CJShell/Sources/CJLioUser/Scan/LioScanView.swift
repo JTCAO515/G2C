@@ -22,6 +22,9 @@ struct LioScanView: View {
     @State private var sheetState = LioScanSheetState()
     @State private var shopOCRGate = LioShopOCRRequestGate()
     @State private var attemptedShopOCRAssetID: UUID?
+    @State private var previewImage: UIImage?
+    @State private var previewAssetID: UUID?
+    @State private var previewDecodeFailed = false
 
     init(
         language: LioLanguage,
@@ -83,6 +86,11 @@ struct LioScanView: View {
             shopOCRGate.cancel()
             attemptedShopOCRAssetID = nil
             sheetState.handleAssetChange(newAssetID: newID)
+            if newID == nil {
+                previewImage = nil
+                previewAssetID = nil
+                previewDecodeFailed = false
+            }
             guard newID != nil else { return }
             let lines = session.asset?.recognizedTextLines ?? []
             session.updateDraft(for: .shop) {
@@ -91,6 +99,24 @@ struct LioScanView: View {
             if !lines.isEmpty {
                 attemptedShopOCRAssetID = newID
             }
+        }
+        .task(id: session.asset?.id) {
+            guard let asset = session.asset else {
+                previewImage = nil
+                previewAssetID = nil
+                previewDecodeFailed = false
+                return
+            }
+            if previewAssetID == asset.id, previewImage != nil || previewDecodeFailed { return }
+            previewImage = nil
+            previewAssetID = nil
+            previewDecodeFailed = false
+            let assetID = asset.id
+            let decoded = await LioAsyncImageDecode.decode(asset.jpegData, maxPixelSize: 1200)
+            guard !Task.isCancelled, session.asset?.id == assetID else { return }
+            previewImage = decoded
+            previewAssetID = assetID
+            previewDecodeFailed = (decoded == nil)
         }
         .onDisappear {
             cameraRequest = nil
@@ -232,33 +258,42 @@ struct LioScanView: View {
 
     private func previewCard(_ asset: LioScanAsset) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-            if let image = UIImage(data: asset.jpegData) {
-                GeometryReader { proxy in
-                    ZStack {
-                        Image(uiImage: image)
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: proxy.size.width, height: proxy.size.height)
-                        if let crop = session.crop {
-                            Rectangle()
-                                .stroke(LioTheme.vermilion, lineWidth: 2)
-                                .background(LioTheme.vermilion.opacity(0.08))
-                                .frame(
-                                    width: proxy.size.width * crop.rect.width,
-                                    height: proxy.size.height * crop.rect.height
-                                )
-                                .position(
-                                    x: proxy.size.width * crop.rect.midX,
-                                    y: proxy.size.height * crop.rect.midY
-                                )
-                                .allowsHitTesting(false)
+            Group {
+                if previewAssetID == asset.id, let image = previewImage {
+                    GeometryReader { proxy in
+                        ZStack {
+                            Image(uiImage: image)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: proxy.size.width, height: proxy.size.height)
+                            if let crop = session.crop {
+                                Rectangle()
+                                    .stroke(LioTheme.vermilion, lineWidth: 2)
+                                    .background(LioTheme.vermilion.opacity(0.08))
+                                    .frame(
+                                        width: proxy.size.width * crop.rect.width,
+                                        height: proxy.size.height * crop.rect.height
+                                    )
+                                    .position(
+                                        x: proxy.size.width * crop.rect.midX,
+                                        y: proxy.size.height * crop.rect.midY
+                                    )
+                                    .allowsHitTesting(false)
+                            }
                         }
+                        .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
                     }
-                    .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                } else if previewAssetID == asset.id, previewDecodeFailed {
+                    Image(systemName: "photo")
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else {
+                    ProgressView()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
-                .frame(height: 220)
-                .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
             }
+            .frame(height: 220)
+            .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
 
             HStack(spacing: LioTheme.Spacing.xs) {
                 Button(session.crop == nil
@@ -545,6 +580,9 @@ struct LioScanView: View {
         shopOCRGate.cancel()
         attemptedShopOCRAssetID = nil
         adoptionState.retireAll(in: session)
+        previewImage = nil
+        previewAssetID = nil
+        previewDecodeFailed = false
         mediaError = nil
     }
 
@@ -614,7 +652,7 @@ struct LioScanView: View {
             guard adoptionState.accepts(request, isCurrent: isCurrent(), allowsAIProcessing: consent.allowsAIProcessing) else {
                 return
             }
-            let size = UIImage(data: jpeg)?.size ?? .zero
+            let size = LioAsyncImageDecode.pixelSize(of: jpeg) ?? .zero
             let barcodes: [String]
             let recognizedLines: [String]
             if session.mode == .shop {

@@ -1,3 +1,42 @@
+import Foundation
+
+/// Owns notification tokens and delayed tasks for `LioSplashDirector` so they are removed/cancelled on `finish()`
+/// and automatically released in `deinit` (even under Swift 6 `@MainActor` isolation).
+final class LioSplashResources {
+    private var observers: [NSObjectProtocol] = []
+    private var tasks: [UUID: Task<Void, Never>] = [:]
+    private let centre: NotificationCenter
+
+    init(centre: NotificationCenter = .default) {
+        self.centre = centre
+    }
+
+    func addObserver(_ token: NSObjectProtocol) {
+        observers.append(token)
+    }
+
+    func addTask(_ task: Task<Void, Never>, for id: UUID) {
+        tasks[id] = task
+    }
+
+    func removeTask(_ id: UUID) {
+        tasks.removeValue(forKey: id)
+    }
+
+    func clear() {
+        let tokens = observers
+        observers.removeAll()
+        tokens.forEach(centre.removeObserver)
+        let pending = tasks.values
+        tasks.removeAll()
+        pending.forEach { $0.cancel() }
+    }
+
+    deinit {
+        clear()
+    }
+}
+
 #if os(iOS)
 import AVFoundation
 import CoreImage
@@ -156,7 +195,7 @@ final class LioSplashDirector {
     private(set) var output: AVPlayerItemVideoOutput?
     let freeze: LioSplashDebug.Freeze?
     @ObservationIgnored private var started = false
-    @ObservationIgnored private var observers: [NSObjectProtocol] = []
+    @ObservationIgnored private let resources = LioSplashResources()
     @ObservationIgnored private var restoreCategory: AVAudioSession.Category?
     @ObservationIgnored private var waitingSince = Waiting.unset
     private enum Waiting { case unset, set(Date); var isSet: Bool { if case .set = self { true } else { false } } }
@@ -250,10 +289,10 @@ final class LioSplashDirector {
         self.player = player
         self.output = output
         let centre = NotificationCenter.default
-        observers.append(centre.addObserver(forName: AVPlayerItem.didPlayToEndTimeNotification, object: item, queue: .main) { [weak self] _ in
+        resources.addObserver(centre.addObserver(forName: AVPlayerItem.didPlayToEndTimeNotification, object: item, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.introEnded() }
         })
-        observers.append(centre.addObserver(forName: AVPlayerItem.failedToPlayToEndTimeNotification, object: item, queue: .main) { [weak self] _ in
+        resources.addObserver(centre.addObserver(forName: AVPlayerItem.failedToPlayToEndTimeNotification, object: item, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.beginTransition() }
         })
     }
@@ -313,8 +352,7 @@ final class LioSplashDirector {
         player?.pause()
         player = nil
         output = nil
-        observers.forEach(NotificationCenter.default.removeObserver)
-        observers.removeAll()
+        resources.clear()
         if let restoreCategory, AVAudioSession.sharedInstance().category == .ambient {
             try? AVAudioSession.sharedInstance().setCategory(restoreCategory)
         }
@@ -322,11 +360,18 @@ final class LioSplashDirector {
     }
 
     private func later(_ seconds: Double, _ action: @escaping @MainActor (LioSplashDirector) -> Void) {
-        Task { [weak self] in
-            try? await Task.sleep(for: .seconds(seconds))
-            guard let self else { return }
+        let id = UUID()
+        let task = Task { @MainActor [weak self] in
+            defer { self?.resources.removeTask(id) }
+            do {
+                try await Task.sleep(for: .seconds(seconds))
+            } catch {
+                return
+            }
+            guard !Task.isCancelled, let self else { return }
             action(self)
         }
+        resources.addTask(task, for: id)
     }
 }
 

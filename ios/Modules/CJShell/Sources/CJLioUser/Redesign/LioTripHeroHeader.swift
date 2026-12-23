@@ -113,6 +113,7 @@ struct LioTripHeroHeader: View {
             cover.resizable().scaledToFill()
                 .frame(width: proxy.size.width, height: proxy.size.height + above)
                 .clipped()
+                .contentShape(Rectangle())
                 .overlay(alignment: .bottom) {
                     LioTheme.photoScrim.frame(height: proxy.size.height * LioTheme.photoScrimHeightRatio)
                 }
@@ -132,6 +133,8 @@ struct LioTripHeroHeader: View {
                 .offset(y: -above)
         }
         .frame(height: Self.imageHeight)
+        .contentShape(Rectangle())
+        .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
 

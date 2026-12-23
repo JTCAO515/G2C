@@ -153,6 +153,7 @@ struct LioQuestionPager<Exits: View>: View {
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)
             }
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(!canSend)
@@ -183,6 +184,8 @@ private struct LioQuestionOptionArtwork: View {
         }
         .frame(width: LioTheme.Spacing.questionTapTarget, height: LioTheme.Spacing.questionTapTarget)
         .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+        .contentShape(Rectangle())
+        .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
 

@@ -710,6 +710,7 @@ public struct LioHome<MenuContent: View>: View {
         }
         .onChange(of: tab) { _, selection in
             if selection != .chat {
+                chatLibrary?.continuity?.flushPosition()
                 focusesAskedDraft = false
                 settingsOpen = false
                 cancelBlankRecovery()
@@ -718,9 +719,13 @@ public struct LioHome<MenuContent: View>: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active {
+                chatLibrary?.continuity?.flushPosition()
                 typing = false
                 cancelBlankRecovery()
             }
+        }
+        .onDisappear {
+            chatLibrary?.continuity?.flushPosition()
         }
         .task(id: Observation(active: canObserve, request: refreshRequest)) {
             if canObserve { await currentConversation.refreshTimeline() }
@@ -1515,6 +1520,7 @@ public struct LioHome<MenuContent: View>: View {
                                 LioEntranceKey(turn: id, part: .answerTail)])
         }
         preparePendingQuestion()
+        chatLibrary?.continuity?.flushPosition()
         if showedWelcome, let id = conversation.pending?.id { opening = .before(id) }
         else if opening == .beforeNext { opening = .hidden }
         typing = false

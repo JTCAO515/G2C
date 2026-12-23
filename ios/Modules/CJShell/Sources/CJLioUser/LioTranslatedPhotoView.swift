@@ -1,6 +1,55 @@
+import CoreGraphics
+import Foundation
+import ImageIO
+
+enum LioAsyncImageDecode {
+    /// Reads display-oriented pixel dimensions from image metadata without decoding bitmap pixels.
+    static func pixelSize(of data: Data) -> CGSize? {
+        guard !data.isEmpty,
+              let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
+              let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let width = properties[kCGImagePropertyPixelWidth] as? CGFloat,
+              let height = properties[kCGImagePropertyPixelHeight] as? CGFloat,
+              width > 0, height > 0 else {
+            return nil
+        }
+        let orientation = properties[kCGImagePropertyOrientation] as? Int ?? 1
+        return (5...8).contains(orientation)
+            ? CGSize(width: height, height: width)
+            : CGSize(width: width, height: height)
+    }
+}
+
 #if os(iOS)
 import SwiftUI
 import UIKit
+
+extension LioAsyncImageDecode {
+    /// Decodes and downsamples image bytes off the main actor to avoid blocking SwiftUI `body`.
+    static func decode(_ data: Data, maxPixelSize: Int = 2048) async -> UIImage? {
+        guard !data.isEmpty else { return nil }
+        return await Task.detached(priority: .userInitiated) {
+            decodeSync(data, maxPixelSize: maxPixelSize)
+        }.value
+    }
+
+    static func decodeSync(_ data: Data, maxPixelSize: Int = 2048) -> UIImage? {
+        guard !data.isEmpty,
+              let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary) else {
+            return nil
+        }
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceShouldCacheImmediately: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: max(1, maxPixelSize),
+        ]
+        guard let cgImage = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else {
+            return nil
+        }
+        return UIImage(cgImage: cgImage)
+    }
+}
 
 struct LioTranslatedPhotoView: View {
     private enum Display: Hashable {
@@ -11,6 +60,10 @@ struct LioTranslatedPhotoView: View {
     let photo: LioTranslatedPhoto
     let lines: [LioImageTranslationLine]
     @State private var display = Display.translated
+    @State private var translatedImage: UIImage?
+    @State private var originalImage: UIImage?
+    @State private var translatedFailed = false
+    @State private var originalFailed = false
 
     var body: some View {
         ScrollView {
@@ -24,9 +77,9 @@ struct LioTranslatedPhotoView: View {
 
                 switch display {
                 case .translated:
-                    picture(photo.translated, label: language.text("Translated photo", "带译文的照片"))
+                    picture(translatedImage, failed: translatedFailed, label: language.text("Translated photo", "带译文的照片"))
                 case .original:
-                    picture(photo.original, label: language.text("Original photo", "未翻译的照片"))
+                    picture(originalImage, failed: originalFailed, label: language.text("Original photo", "未翻译的照片"))
                 case .lines:
                     ForEach(lines) { line in
                         VStack(alignment: .leading, spacing: 5) {
@@ -46,6 +99,22 @@ struct LioTranslatedPhotoView: View {
         .background(LioTheme.paper)
         .navigationTitle(language.text("Photo Translation", "图片翻译"))
         .navigationBarTitleDisplayMode(.inline)
+        .task(id: photo.translated) {
+            translatedFailed = false
+            translatedImage = nil
+            let decoded = await LioAsyncImageDecode.decode(photo.translated)
+            guard !Task.isCancelled else { return }
+            translatedImage = decoded
+            translatedFailed = (decoded == nil)
+        }
+        .task(id: photo.original) {
+            originalFailed = false
+            originalImage = nil
+            let decoded = await LioAsyncImageDecode.decode(photo.original)
+            guard !Task.isCancelled else { return }
+            originalImage = decoded
+            originalFailed = (decoded == nil)
+        }
     }
 
     private func selector(_ choice: Display, _ title: String) -> some View {
@@ -60,16 +129,19 @@ struct LioTranslatedPhotoView: View {
         .accessibilityAddTraits(display == choice ? .isSelected : [])
     }
 
-    private func picture(_ bytes: Data, label: String) -> some View {
+    private func picture(_ image: UIImage?, failed: Bool, label: String) -> some View {
         Group {
-            if let image = UIImage(data: bytes) {
+            if let image {
                 Image(uiImage: image)
                     .resizable()
                     .scaledToFit()
                     .accessibilityLabel(label)
                     .accessibilityIdentifier("lio.translation.photo-layout.image")
-            } else {
+            } else if failed {
                 Text(language.text("This image couldn’t be displayed.", "无法显示这张图片。"))
+            } else {
+                ProgressView()
+                    .frame(maxWidth: .infinity, minHeight: 120)
             }
         }
     }
@@ -79,23 +151,32 @@ struct LioPositionedTranslationView: View {
     let language: LioLanguage
     let translation: LioPositionedTranslation
     let showsTranslation: Bool
+    @State private var decodedImage: UIImage?
 
     var body: some View {
-        if let image = UIImage(data: translation.image) {
-            Image(uiImage: image)
-                .resizable()
-                .scaledToFit()
-                .accessibilityHidden(showsTranslation)
-                .overlay {
-                    if showsTranslation {
-                        annotationLayer
+        Group {
+            if let image = decodedImage {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFit()
+                    .accessibilityHidden(showsTranslation)
+                    .overlay {
+                        if showsTranslation {
+                            annotationLayer
+                        }
                     }
-                }
-                .accessibilityElement(children: .contain)
-                .accessibilityLabel(showsTranslation ? language.text("Translated photo", "带译文的照片")
-                                    : language.text("Original photo", "未翻译的照片"))
-                .accessibilityIdentifier(showsTranslation ? "lio.translation.photo-layout.positioned"
-                                         : "lio.translation.photo-layout.original")
+                    .accessibilityElement(children: .contain)
+                    .accessibilityLabel(showsTranslation ? language.text("Translated photo", "带译文的照片")
+                                        : language.text("Original photo", "未翻译的照片"))
+                    .accessibilityIdentifier(showsTranslation ? "lio.translation.photo-layout.positioned"
+                                             : "lio.translation.photo-layout.original")
+            }
+        }
+        .task(id: translation.image) {
+            decodedImage = nil
+            let decoded = await LioAsyncImageDecode.decode(translation.image)
+            guard !Task.isCancelled else { return }
+            decodedImage = decoded
         }
     }
 
