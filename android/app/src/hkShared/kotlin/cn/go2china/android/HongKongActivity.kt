@@ -1,5 +1,6 @@
 package cn.go2china.android
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -27,14 +28,33 @@ import cn.go2china.android.hk.tools.ToolkitArrival
 import cn.go2china.android.hk.tools.Toolkit
 import cn.go2china.android.hk.tools.ToolContent
 import cn.go2china.android.hk.trips.HkTripsScreen
+import cn.go2china.android.hk.trips.ReminderContracts
+import cn.go2china.android.hk.trips.ReminderRouteQueue
+import cn.go2china.android.hk.trips.ReminderTargetType
 import cn.go2china.android.hk.trips.TripFailure
 import cn.go2china.android.hk.trips.TripTimeline
 import cn.go2china.android.shell.*
 import com.google.gson.JsonObject
 
+internal val LocalReminderRouteSignal = compositionLocalOf { 0 }
+
 class HongKongActivity : ComponentActivity() {
+    private var reminderRouteSignal by mutableIntStateOf(0)
+
+    private fun handleReminderIntent(intent: Intent?) {
+        if (intent?.action == ReminderContracts.ACTION_OPEN) {
+            val payload = intent.getStringExtra(ReminderContracts.EXTRA_PAYLOAD)
+            if (payload != null && ReminderRouteQueue.shared.enqueue(payload)) {
+                reminderRouteSignal++
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) {
+            handleReminderIntent(intent)
+        }
         enableEdgeToEdge()
         protectSession(window)
         setContent {
@@ -49,10 +69,18 @@ class HongKongActivity : ComponentActivity() {
                 }
                 TravelCanvas()
                 Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding(), contentAlignment = Alignment.TopCenter) {
-                    SessionHost(preferences.language, preferences::toggleLanguage)
+                    CompositionLocalProvider(LocalReminderRouteSignal provides reminderRouteSignal) {
+                        SessionHost(preferences.language, preferences::toggleLanguage)
+                    }
                 }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleReminderIntent(intent)
     }
 }
 
@@ -100,8 +128,27 @@ internal fun HkShell(
         }
         val journey = remember(client) { client?.let { WishlistContext(it, catalogId) } }
         val preferences = LocalDisplay.current
+        var pendingTripDeepLink by remember { mutableStateOf<String?>(null) }
+        var pendingToolDeepLink by remember { mutableStateOf<String?>(null) }
+        val routeSignal = LocalReminderRouteSignal.current
         LaunchedEffect(client) {
             if (!nav.isProbe && client != null) nav.canSendToLio = preferences.allowsAI(client.scope)
+        }
+        LaunchedEffect(client, routeSignal) {
+            if (client == null || !client.isCurrent()) return@LaunchedEffect
+            val link = ReminderRouteQueue.shared.peek() ?: return@LaunchedEffect
+            val raw = ReminderRouteQueue.shared.consumeRaw() ?: return@LaunchedEffect
+            focus.clearFocus()
+            when (link.targetType) {
+                ReminderTargetType.TripStop -> {
+                    pendingTripDeepLink = raw
+                    path = listOf(AppDestination.Trips)
+                }
+                ReminderTargetType.SightBooking -> {
+                    pendingToolDeepLink = raw
+                    path = listOf(AppDestination.Toolkit)
+                }
+            }
         }
         val fullScreen = nav.fullScreenCount > 0
         val isTab = route in tabs
@@ -126,7 +173,13 @@ internal fun HkShell(
                             AppDestination.Account -> account { if (client != null) back() }
                             AppDestination.Help -> SupportScreen(zh, nav.isProbe)
                             AppDestination.Trips -> {
-                                HkTripsScreen(checkNotNull(journey), language) { tripTimeline(journey, it) }
+                                HkTripsScreen(
+                                    client = checkNotNull(journey),
+                                    language = language,
+                                    timeline = { tripTimeline(journey, it) },
+                                    pendingDeepLink = pendingTripDeepLink,
+                                    onConsumeDeepLink = { pendingTripDeepLink = null },
+                                )
                                 TodayToolHost(checkNotNull(client), language, probeLabel)
                             }
                             AppDestination.Settings, AppDestination.Toolkit -> {
@@ -137,7 +190,13 @@ internal fun HkShell(
                                         val arrival = remember(client, target) {
                                             if (nav.isProbe) target?.tripId?.let(arrivalForTrip) else null
                                         }
-                                        HkToolsScreen(client, language, arrival = arrival)
+                                        HkToolsScreen(
+                                            client = client,
+                                            language = language,
+                                            arrival = arrival,
+                                            pendingReminderDeepLink = pendingToolDeepLink,
+                                            onConsumeReminderDeepLink = { pendingToolDeepLink = null },
+                                        )
                                     } else SettingsScreen(zh, nav, client, probeLabel)
                                 }
                             }

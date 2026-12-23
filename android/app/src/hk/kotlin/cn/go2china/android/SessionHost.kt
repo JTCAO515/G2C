@@ -1,16 +1,36 @@
 package cn.go2china.android
 
+import android.Manifest
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
 import android.view.Window
 import android.view.WindowManager
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import java.util.concurrent.atomic.AtomicBoolean
 import cn.go2china.android.hk.auth.*
+import cn.go2china.android.hk.trips.ReminderRouteQueue
+import cn.go2china.android.hk.trips.ReminderSchedulerHost
 import cn.go2china.android.shell.AppDestination
 import cn.go2china.android.shell.AppNavigation
 import cn.go2china.android.shell.LocalAppNavigation
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 internal fun protectSession(window: Window) {
     window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
@@ -18,24 +38,151 @@ internal fun protectSession(window: Window) {
 
 private val introShown = AtomicBoolean(false)
 
+/** Owns the `hk` session with encrypted persistence; onCleared releases memory without wiping Keystore. */
+private class HkPersistentSessionHolder(appContext: Context) : ViewModel() {
+    val sessionStore = EncryptedSessionStore.forApp(appContext.noBackupFilesDir)
+    val wakeStore = WakeReceiptStore.forApp(appContext)
+    val session = HkSession(
+        sessionStore = sessionStore,
+        wakeReceiptStore = wakeStore,
+        wakeEnvironment = "hk",
+        eraseWakeOnSignOut = true,
+        providerAdapters = emptyMap(),
+        enforceAppleWithGoogle = true,
+    )
+    private val restoreStarted = AtomicBoolean(false)
+
+    init {
+        ReminderSchedulerHost.factory = ::hkReminderScheduler
+    }
+
+    fun claimRestore(): Boolean = restoreStarted.compareAndSet(false, true)
+
+    override fun onCleared() {
+        HkActiveSessionRegistry.clear()
+        session.releaseMemory()
+    }
+}
+
+private class HkPersistentSessionFactory(
+    private val appContext: Context,
+) : ViewModelProvider.Factory {
+    @Suppress("UNCHECKED_CAST")
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        require(modelClass == HkPersistentSessionHolder::class.java)
+        return HkPersistentSessionHolder(appContext) as T
+    }
+}
+
 @Composable
 internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
-    val session = rememberHkSession()
-    HkSessionExpiry(session)
-    val intro = remember { mutableStateOf(!introShown.getAndSet(true) && session.client == null) }
+    val owner = LocalActivity.current as ComponentActivity
+    val appContext = LocalContext.current.applicationContext
+    val holder = remember(owner, appContext) {
+        ViewModelProvider(owner, HkPersistentSessionFactory(appContext))[HkPersistentSessionHolder::class.java]
+    }
+    val session = holder.session
+    val appScope = rememberCoroutineScope()
+    var lastScope by remember { mutableStateOf(session.client?.scope) }
+
+    fun clearAccountArtifacts(oldScope: String?) {
+        HkActiveSessionRegistry.clear()
+        ReminderRouteQueue.shared.clear()
+        if (oldScope != null) {
+            appScope.launch(Dispatchers.IO) {
+                hkReminderScheduler(appContext).cancelAllForAccount(oldScope)
+            }
+        }
+    }
+
+    fun signOutAndCleanup() {
+        val oldScope = session.client?.scope ?: lastScope
+        session.signOut()
+        lastScope = null
+        clearAccountArtifacts(oldScope)
+    }
+
+    // Never run Keystore or disk I/O on the main thread.
+    LaunchedEffect(holder) {
+        if (!holder.claimRestore()) return@LaunchedEffect
+        val ticket = session.beginRestore() ?: return@LaunchedEffect
+        val restored = withContext(Dispatchers.IO) { holder.sessionStore.restore() }
+        session.completeRestore(ticket, restored)
+    }
+
+    // Sync active session registry and clean up notifications/routes on any sign-out, 401, or expiry.
+    LaunchedEffect(session.client) {
+        val active = session.client
+        val previous = lastScope
+        if (active != null) {
+            if (previous != null && previous != active.scope) {
+                clearAccountArtifacts(previous)
+            }
+            HkActiveSessionRegistry.set(active)
+            lastScope = active.scope
+        } else if (previous != null) {
+            lastScope = null
+            clearAccountArtifacts(previous)
+        } else {
+            HkActiveSessionRegistry.clear()
+        }
+    }
+
+    HkSessionExpiry(session, clearPersistedOnDispose = false)
+
+    val hasPendingDeepLink = LocalReminderRouteSignal.current > 0 || ReminderRouteQueue.shared.peek() != null
+    val intro = remember {
+        mutableStateOf(!introShown.getAndSet(true) && session.client == null && !hasPendingDeepLink)
+    }
+    LaunchedEffect(session.client, hasPendingDeepLink) {
+        if (session.client != null || hasPendingDeepLink) intro.value = false
+    }
     if (intro.value) {
         WelcomeIntro(language == "zh") { intro.value = false }
         return
     }
+
+    val notificationPrefs = remember(appContext) {
+        appContext.getSharedPreferences("g2c_hk_permissions", Context.MODE_PRIVATE)
+    }
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { _ -> }
+
     val help = remember { mutableStateOf(false) }
     val navigation = remember { AppNavigation { if (it == AppDestination.Help) help.value = true } }
-    HkWakeGate(session, language, header = {
-        CompositionLocalProvider(LocalAppNavigation provides navigation) {
-            HomeHeader(language == "zh", null, false, changeLanguage)
+    HkWakeGate(
+        session = session,
+        language = language,
+        header = {
+            CompositionLocalProvider(LocalAppNavigation provides navigation) {
+                HomeHeader(language == "zh", null, false, changeLanguage)
+            }
+        },
+        onExpired = {
+            val expiredScope = session.client?.scope ?: lastScope
+            lastScope = null
+            clearAccountArtifacts(expiredScope)
+            if (!session.expired && session.client != null) {
+                session.signOut()
+            }
+        },
+    ) {
+        val activeClient = session.client
+        if (activeClient != null) {
+            LaunchedEffect(activeClient) {
+                if (Build.VERSION.SDK_INT >= 33) {
+                    val granted = appContext.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) ==
+                        PackageManager.PERMISSION_GRANTED
+                    if (!granted && !notificationPrefs.getBoolean("asked_post_notifications", false)) {
+                        notificationPrefs.edit().putBoolean("asked_post_notifications", true).apply()
+                        notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    }
+                }
+            }
         }
-    }) {
-        HkShell(session.client, null, language, changeLanguage, session::signOut) { done ->
-            HkAuthScreen(session, language, onSignedIn = done)
+        HkShell(activeClient, null, language, changeLanguage, ::signOutAndCleanup) { done ->
+            HkAuthScreen(session, language, onHelp = { help.value = true }, onSignedIn = done)
         }
     }
     if (help.value) SupportOverlay(language == "zh", null) { help.value = false }

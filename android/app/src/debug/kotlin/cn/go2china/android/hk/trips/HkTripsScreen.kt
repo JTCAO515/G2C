@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import cn.go2china.android.hk.core.*
+import cn.go2china.android.hk.trips.map.LocationConsentFeature
 import cn.go2china.android.hk.trips.map.TripMapScreen
 import cn.go2china.android.journey.*
 import cn.go2china.android.shell.*
@@ -36,7 +37,11 @@ internal fun Location.reviewName(): String {
 
 @Composable
 internal fun HkTripsScreen(
-    client: HkClient, language: String, timeline: ((Int) -> TripTimeline)? = null,
+    client: HkClient,
+    language: String,
+    timeline: ((Int) -> TripTimeline)? = null,
+    pendingDeepLink: String? = null,
+    onConsumeDeepLink: () -> Unit = {},
 ) = key(client) {
     val api = remember { Trips(client) }
     val journey = remember { Journey(api) }
@@ -222,6 +227,11 @@ internal fun HkTripsScreen(
             now = LocalDateTime.now()
         }
     }
+    LaunchedEffect(pendingDeepLink, busy, review, unresolved) {
+        if (pendingDeepLink != null && !busy && review == null && !unresolved && page != TripPage.Alerts) {
+            page = TripPage.Alerts
+        }
+    }
     LaunchedEffect(nav.remindersRequested, nav.tool, busy) {
         if (!busy && nav.remindersRequested) {
             open(TripPage.Alerts)
@@ -346,8 +356,12 @@ internal fun HkTripsScreen(
                         },
                         retry = { open(TripPage.Book) }, hotel = ::showHotel, select = ::showStop)
                     }
-                    page == TripPage.Alerts -> TripReminderPanel(api, journey, vault, plan, language,
-                        busy, ::read, ::refresh, { prompt = it }, ::goToStop)
+                    page == TripPage.Alerts -> TripReminderPanel(
+                        api, journey, vault, plan, language,
+                        busy, ::read, ::refresh, { prompt = it }, ::goToStop,
+                        pendingDeepLink = pendingDeepLink,
+                        onConsumeDeepLink = onConsumeDeepLink,
+                    )
                     page == TripPage.Manage && plan?.format == "structured.3" -> {
                         Hint(t("这是旧版日历行程，仅可阅读和离线保存。", "This older itinerary is available for reading and offline use."))
                         action(t("离线路书", "Offline roadbook")) { open(TripPage.Book) }
@@ -451,7 +465,15 @@ internal fun HkTripsScreen(
         }
     }
     if (mapShown && plan != null && client.isCurrent()) key(client, plan.revision) {
-        TripMapScreen(points, language, { mapShown = false }, initialDay = mapDay)
+        TripMapScreen(
+            points = points,
+            language = language,
+            onBack = { mapShown = false },
+            initialDay = mapDay,
+            accountScope = client.scope,
+            isSessionCurrent = client::isCurrent,
+            consentFeatureEnabled = LocationConsentFeature.DEFAULT_ENABLED,
+        )
     }
     visits?.let { entry ->
         if (entry.source === plan && client.isCurrent()) {

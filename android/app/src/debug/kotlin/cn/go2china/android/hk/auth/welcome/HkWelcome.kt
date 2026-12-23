@@ -235,8 +235,8 @@ private fun LegalLinks(language: String, externalPolicy: Boolean) {
                     "测试期间请使用虚构的旅行信息，别在行程中填写个人信息。"))
                 Details.PRIVACY -> {
                     Text(language.copyFor(
-                        "Your sign-in goes to Go2China. This app keeps your session in memory. Signing out removes it from this device.",
-                        "登录请求会发送给 Go2China。本应用只在内存中保留登录状态，退出后会清除本机的登录状态。"))
+                        "Your sign-in goes to Go2China. On the Go2China app, your session is kept encrypted on this device with Android Keystore so you stay signed in across restarts. Signing out removes it from this device.",
+                        "登录请求会发送给 Go2China。在 Go2China 正式版中，登录状态会通过 Android Keystore 加密保存在本机以便重启后恢复，退出登录时会将其从本机清除。"))
                     SelectionContainer { Text(policy) }
                     if (unable) Text(language.copyFor("Copy the address into a browser.", "请复制网址到浏览器查看。"))
                 }

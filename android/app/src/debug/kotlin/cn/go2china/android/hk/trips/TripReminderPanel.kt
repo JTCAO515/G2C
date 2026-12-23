@@ -262,17 +262,19 @@ internal object ReminderFireHandler {
     }
 }
 
+/** Host-registered scheduler factory so shared `debug` code never references `hk`-only component names. */
+internal object ReminderSchedulerHost {
+    @Volatile var factory: ((Context) -> ReminderNotificationScheduler)? = null
+}
+
 @Composable
 internal fun rememberReminderScheduler(isProbe: Boolean): ReminderNotificationScheduler {
     val context = LocalContext.current
     val useProbe = isProbe || context.packageName.endsWith(".hkprobe")
     return remember(useProbe, context) {
         if (useProbe) ProbeReminderRegistry.scheduler
-        else AndroidReminderNotificationScheduler(
-            context,
-            receiverClassName = "cn.go2china.android.ReminderNotificationReceiver",
-            activityClassName = "cn.go2china.android.HongKongActivity",
-        )
+        else ReminderSchedulerHost.factory?.invoke(context)
+            ?: AndroidReminderNotificationScheduler(context)
     }
 }
 

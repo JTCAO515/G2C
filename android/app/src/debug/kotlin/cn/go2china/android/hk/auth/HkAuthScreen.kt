@@ -400,8 +400,8 @@ private fun Account(session: HkSession, language: String) {
         Button(onClick = { setup = true }, enabled = !busy, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text(t("Set up my profile", "完善个人资料"))
         }
-        Text(t("Closing the app completely ends this sign-in. You can renew during the last 24 hours.",
-            "应用进程结束后需重新登录。到期前 24 小时内可以续期。"))
+        Text(t("Your sign-in is kept encrypted on this device and cleared when you sign out. You can renew during the last 24 hours.",
+            "登录状态已在本机加密保存，退出登录时将立即清除。到期前 24 小时内可以续期。"))
         OutlinedButton(onClick = {
             if (!busy) {
                 busy = true

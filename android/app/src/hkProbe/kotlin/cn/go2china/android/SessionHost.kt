@@ -12,13 +12,20 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import cn.go2china.android.hk.auth.HkFirstUse
 import cn.go2china.android.hk.auth.HkProbeWelcome
 import cn.go2china.android.hk.auth.HkRecoveryPractice
+import cn.go2china.android.hk.lio.ReplyMarkdown
+import cn.go2china.android.hk.lio.decodeEvidence
+import cn.go2china.android.hk.lio.evaluateCardAction
 import cn.go2china.android.hk.me.LocalProfilePractice
 import cn.go2china.android.hk.tools.LocalToolSamples
+import cn.go2china.android.hk.trips.ProbeReminderRegistry
+import cn.go2china.android.hk.trips.ReminderRouteQueue
 import cn.go2china.android.shell.AppDestination
 import cn.go2china.android.shell.LocalAppNavigation
 import com.google.gson.JsonObject
@@ -64,15 +71,29 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
                 if (scene == ProbeMode.History) history else null)
         }
     }
+    fun clearProbeReminders(oldScope: String?) {
+        ReminderRouteQueue.shared.clear()
+        if (!oldScope.isNullOrBlank()) {
+            ProbeReminderRegistry.scheduler.cancelAllForAccount(oldScope)
+        }
+    }
     fun leave() {
+        clearProbeReminders(client?.scope)
         if (client?.practice != null) session.leave(client) else client?.close()
     }
     DisposableEffect(client, activity) {
-        onDispose { if (client?.practice == null || !activity.isChangingConfigurations) leave() }
+        onDispose {
+            if (client?.practice == null || !activity.isChangingConfigurations) {
+                leave()
+            }
+        }
     }
     fun select(next: ProbeMode?) {
         if (next == mode) return
         leave()
+        if (next != null) {
+            ProbeReminderRegistry.syncAccount(next.sampleScope)
+        }
         prefs.edit().putString("scene", next?.name ?: "SignedOut").apply()
         mode = next
     }
@@ -96,12 +117,13 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
         null -> ""
     }
     val label = zh.copy("离线演示", "Offline demo") + if (account.isEmpty()) "" else " · $account"
+    var help by remember(client) { mutableStateOf(false) }
     val accountContent: @Composable (() -> Unit) -> Unit = { done ->
         var preview by remember { mutableStateOf(Preview.Scenes) }
         BackHandler(preview != Preview.Scenes) { preview = Preview.Scenes }
         when (preview) {
             Preview.Intro -> WelcomeIntro(zh) { preview = Preview.Welcome }
-            Preview.Welcome -> HkProbeWelcome(language) { preview = Preview.Scenes }
+            Preview.Welcome -> HkProbeWelcome(language, onHelp = { help = true }) { preview = Preview.Scenes }
             Preview.Setup -> HkFirstUse(checkNotNull(client), language) { preview = Preview.Scenes }
             Preview.Scenes -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
                 .padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -150,7 +172,6 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
         }
     }
     var recovery by remember(client) { mutableStateOf(client?.mode == ProbeMode.Recovery) }
-    var help by remember(client) { mutableStateOf(false) }
     CompositionLocalProvider(
         LocalProfilePractice provides client?.practice,
         LocalToolSamples provides ProbeToolSamples,
@@ -160,6 +181,7 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
             HkShell(null, label, language, changeLanguage, { select(null) }, accountHelp = { help = true }) {
                 HkRecoveryPractice(client, language,
                     onExpire = {
+                        clearProbeReminders(client.scope)
                         client.close()
                         prefs.edit().putString("scene", "SignedOut").apply()
                     },
@@ -176,6 +198,7 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
                             Text(zh.copy("登录与恢复演练", "Sign-in and recovery"))
                         }
                     }
+                    if (client?.mode == ProbeMode.Answers) RichSamplesHeader(zh)
                     if (client?.mode == ProbeMode.Recap) RecapSampleHeader(client, zh)
                     if (client?.mode == ProbeMode.Conflict) {
                         val nav = LocalAppNavigation.current
@@ -227,4 +250,84 @@ private fun ReceiptHeader(service: ReceiptScenario, zh: Boolean) {
         },
         confirmButton = { TextButton(onClick = { opened = false }) { Text(zh.copy("关闭", "Close")) } },
     )
+}
+
+@Composable
+private fun RichSamplesHeader(zh: Boolean) {
+    var opened by remember { mutableStateOf(false) }
+    TextButton(onClick = { opened = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp)) {
+        Text(zh.copy("R9 · 富文本 Markdown 与全量目录工具卡样例", "R9 · Rich Markdown & full catalog cards"))
+    }
+    if (!opened) return
+    val groups = remember {
+        listOf(
+            "工具卡 A (metro/taxi/transport)" to RichMarkdownAndCatalogSamples.toolCardsGroupA(),
+            "工具卡 B (currency)" to RichMarkdownAndCatalogSamples.toolCardsGroupB(),
+            "目录卡 A (ask/driver/source/steps)" to RichMarkdownAndCatalogSamples.catalogCardsGroupA(),
+            "目录卡 B (local_help/allergy/pick/save_phrase)" to RichMarkdownAndCatalogSamples.catalogCardsGroupB(),
+            "目录卡 C (shop_assist)" to RichMarkdownAndCatalogSamples.shopAssistCard(),
+        ).map { (label, json) ->
+            label to runCatching { decodeEvidence(json, "") }
+        }
+    }
+    val negatives = remember {
+        RichMarkdownAndCatalogSamples.negativeSamples().mapValues { (_, json) ->
+            runCatching { decodeEvidence(json, "") }.exceptionOrNull()?.let { "rejected: ${it::class.simpleName}" }
+                ?: "accepted"
+        }
+    }
+    Dialog(
+        onDismissRequest = { opened = false },
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+    ) {
+        Surface(Modifier.fillMaxSize().safeDrawingPadding()) {
+            Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    zh.copy("R9 富文本 Markdown 与目录工具卡（离线只读）", "R9 Rich Markdown & catalog cards (offline)"),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Column(
+                    Modifier.weight(1f).verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Surface(tonalElevation = 1.dp, shape = MaterialTheme.shapes.medium) {
+                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(zh.copy("Markdown 安全渲染", "Safe Markdown rendering"),
+                                style = MaterialTheme.typography.labelLarge)
+                            ReplyMarkdown(RichMarkdownAndCatalogSamples.RICH_MARKDOWN_ANSWER)
+                        }
+                    }
+                    for ((label, decoded) in groups) {
+                        Surface(tonalElevation = 1.dp, shape = MaterialTheme.shapes.medium) {
+                            Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(label, style = MaterialTheme.typography.labelLarge)
+                                val evidence = decoded.getOrNull()
+                                if (evidence == null) {
+                                    Text("decode_error", color = MaterialTheme.colorScheme.error)
+                                } else {
+                                    for (card in evidence.cards) {
+                                        val state = evaluateCardAction(card)
+                                        Text("${card::class.simpleName} · ${state::class.simpleName}",
+                                            style = MaterialTheme.typography.bodySmall)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    Surface(tonalElevation = 1.dp, shape = MaterialTheme.shapes.medium) {
+                        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(zh.copy("负例严格拦截结果", "Negative sample rejection checks"),
+                                style = MaterialTheme.typography.labelLarge)
+                            for ((name, status) in negatives) {
+                                Text("$name → $status", style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    }
+                }
+                TextButton(onClick = { opened = false }, modifier = Modifier.fillMaxWidth()) {
+                    Text(zh.copy("关闭", "Close"))
+                }
+            }
+        }
+    }
 }

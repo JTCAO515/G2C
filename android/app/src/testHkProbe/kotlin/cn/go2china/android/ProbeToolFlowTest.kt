@@ -171,6 +171,47 @@ class ProbeToolFlowTest {
         assertEquals(before, client.requests.size)
     }
 
+    @Test fun menuSpiceCoversZeroToThreeAndUnknownEndToEnd() {
+        val sample = image(ExampleImage.MenuSpice)
+        val userCopy = Media(sample.bytes.copyOf(), sample.dimensions)
+        val live = Toolkit(client, "zh", AppNavigation { error("no navigation") })
+        assertEquals("unsupported_media", send(Tool.Menu, emptyMap(), userCopy).error)
+        assertEquals("unsupported_media", send(Tool.Menu, emptyMap(), sample, live).error)
+        assertTrue(client.requests.isEmpty())
+        val changed = sample.bytes.copyOf().apply { this[60] = (this[60].toInt() xor 1).toByte() }
+        assertNull(send(Tool.Menu, emptyMap(), Media(changed, sample.dimensions, example = true)).report)
+
+        val result = send(Tool.Menu, emptyMap(), sample)
+        assertTrue("Confirm allergies" in result.texts())
+        val dishes = result.report!!.cards.mapNotNull { it.dish }
+        assertEquals(5, dishes.size)
+        assertEquals(listOf(0, 1, 2, 3, null), dishes.map { it.spice })
+        assertEquals(
+            listOf(
+                "Spice: none (0/3)",
+                "Spice: mild (1/3)",
+                "Spice: medium (2/3)",
+                "Spice: hot (3/3)",
+                "Spice: unknown",
+            ),
+            dishes.map { it.spiceLabel(zh = false) },
+        )
+        assertEquals(
+            listOf(
+                "辣度：不辣（0/3）",
+                "辣度：微辣（1/3）",
+                "辣度：中辣（2/3）",
+                "辣度：重辣（3/3）",
+                "辣度：未知",
+            ),
+            dishes.map { it.spiceLabel(zh = true) },
+        )
+        assertTrue(result.report.cards.any { it.dish == null && "Unclear" in it.text })
+        val wire = JsonParser.parseString(client.requests.last().body!!.decodeToString()).asJsonObject
+        assertEquals(setOf("version", "request_id", "media"), wire.keySet())
+        assertEquals("MENU.1", wire.text("version"))
+    }
+
     @Test fun exactMethodAndVersionOnly() {
         val raw = """{"version":"TAXI.1","city":"北京","query":"示例","locale":"en"}"""
         fun post(text: String, path: String = "/v1/tools/taxi/search") =
