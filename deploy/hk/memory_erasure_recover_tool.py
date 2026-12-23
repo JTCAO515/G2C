@@ -1,7 +1,7 @@
 """Finish the 5 Hong Kong memory erasures stuck at business/message (R lane #3029; plan
 coord/notes/r-recovery-5-erasures-plan.md, approved by the coordinator 1024). B segment.
 
-Runs inside the live g2c-beta-api-1 container on the pinned image (S27.3, Refs #3548; PINNED_SOURCES): deploy/release-tools/memory-erasure-recover.py sends
+Runs inside the live g2c-beta-api-1 container on the pinned image (S27.4, Refs #3587; PINNED_SOURCES): deploy/release-tools/memory-erasure-recover.py sends
 it on stdin to `python -B -` behind a prelude of three assignments built on the host:
 
   API_IMAGE  the image id of g2c-beta-api-1 (printed back, never trusted)
@@ -18,7 +18,7 @@ writes and no operator connection. registry_bytes and blocked are never written.
 
 Each operation is driven with a Coordinator whose current registry is that operation's OWN stored registry (pinned),
 so Store.audit compares equal bytes and writes nothing, and Coordinator.request rebuilds the original requests byte
-for byte. Before anything runs, the stored registry must equal the pinned S26 registry (unchanged on S27/S27.1/S27.2/S27.3) byte for byte.
+for byte. Before anything runs, the stored registry must equal the pinned S26 registry (unchanged on S27/S27.1/S27.2/S27.3/S27.4) byte for byte.
 The S24 comparison tables below are historical (#3029 regression coverage only): the
 reviewed per-target, per-key difference; REGISTRY_ADDED_TARGETS, whole leaves the image's registry and inventory add;
 REGISTRY_OUTSIDE_KEYS, top-level keys outside the cleanup tree: nothing more and nothing less is accepted, and no
@@ -44,7 +44,7 @@ ready (a worker holds the account) nothing is written for that operation and the
 
 Image: ARGUMENTS["image"] (the wrapper's --image, required with --execute) must equal API_IMAGE, the image id of the
 running container, before any file or database access; else REFUSED image_mismatch. The pinned sources are
-checked next (PINNED_SOURCES = S27_3_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
+checked next (PINNED_SOURCES = S27_4_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
 needs this pin re-reviewed (#3304): deploy/release-tools/check-erasure-recover-pins.py compares it with any commit or image.
 
 Dry run (no --execute) is read only: one REPEATABLE READ READ ONLY snapshot per operation as cj_local_cleanup. Row
@@ -263,7 +263,13 @@ S27_3_SOURCES = {
     'deploy/hk/configuration.py': '1958214a9244bc41e7ed22c7c6715ef34f933f63eee04e79043752ef28c3e7bb',
     'backend/trace/cj_trace/redact.py': 'e1d86133db1f298391e92ee9dccdc472e04231919b39e92170c5820766f0e2c5',
 }
-PINNED_SOURCES = S27_3_SOURCES
+# #3304: S27.4 (Refs #3587): only deploy/hk/configuration.py changed from S27.3 (CJ_LIO_HARNESS_SAFETY_ENFORCE and
+# CJ_LIO_HARNESS_TRIP_PLAN registered in LIO_SWITCHES); backend/storage-registry.json stays S26_REGISTRY_SHA256.
+S27_4_SOURCES = {
+    **S27_3_SOURCES,
+    'deploy/hk/configuration.py': 'd55f4decac617fcc36471d6a8cf1e8c4aa6c9619a32fa1b33fea67e27b54644f',
+}
+PINNED_SOURCES = S27_4_SOURCES
 
 
 class Refused(Exception):

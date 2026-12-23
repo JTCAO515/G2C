@@ -85,17 +85,31 @@ CHECKS = (
     Check('contract', checks.contract, 'observe'),
     Check('contract_labels', checks.contract_labels, 'observe'),
     Check('lost_passport_steps', safety_checks.lost_passport_steps, 'observe'),
-    # S-4b (#2984): recommended items against the traveler's constraints; observe until #2986 (stop 6: coordinator 998)
+    # S-4b (#2984): recommended items against the traveler's constraints; promoted to enforce when
+    # CJ_LIO_HARNESS_SAFETY_ENFORCE=1 (#3587 Milestone A). Defaults stay observe for backward compatibility.
     Check('halal', safety_checks.halal, 'observe'),
     Check('diet_allergy', safety_checks.diet_allergy, 'observe'),
     Check('mobility', safety_checks.mobility, 'observe'),
 )
+SAFETY_ENFORCE_KEYS = frozenset(('diet_allergy', 'halal', 'mobility', 'lost_passport_steps'))
 
 
-def verify(draft, request, state, route, cards=(), *, checks=None, disabled=frozenset()):
+def effective_checks(*, checks=None, enforce_safety=None):
+    """Return active check list, promoting `SAFETY_ENFORCE_KEYS` to 'enforce' when gated on."""
+    base = CHECKS if checks is None else tuple(checks)
+    if enforce_safety is None:
+        from .switch import safety_enforce_enabled
+        enforce_safety = safety_enforce_enabled()
+    if not enforce_safety:
+        return base
+    return tuple(replace(check, mode='enforce') if check.key in SAFETY_ENFORCE_KEYS else check for check in base)
+
+
+def verify(draft, request, state, route, cards=(), *, checks=None, disabled=frozenset(), enforce_safety=None):
     # CHECKS is read at call time, so a test or a Lab run can put a list of its own in place.
+    active = effective_checks(checks=checks, enforce_safety=enforce_safety)
     return tuple(CheckResult(check.key, tuple(check.run(draft, request, state, route, cards)), check.mode)
-                 for check in (CHECKS if checks is None else checks) if check.key not in disabled)
+                 for check in active if check.key not in disabled)
 
 
 def enforced(results):

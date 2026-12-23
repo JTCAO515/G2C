@@ -8,6 +8,7 @@ stay byte-for-byte unchanged. When `'1'`, posture instructions enter section ⑦
 from dataclasses import dataclass
 from datetime import date
 import heapq
+import json
 
 POSTURES = ('plan', 'decide', 'do', 'explain', 'troubleshoot')
 CONSTRAINT_RESULTS = ('satisfied', 'unsatisfied', 'unknown')
@@ -89,7 +90,8 @@ def posture_note(posture):
 def classify_posture(request, route, gate):
     """Rule-first posture classifier for section ⑦ `task_text`.
 
-    Priority: safety/troubleshoot > do (`trip_edit` / `make_show_card`) > plan (`trip_plan`) > decide > explain.
+    Priority: safety/troubleshoot > do (`trip_edit` / `make_show_card`) > decide (`trip_compare_decide` or
+    decision keywords) > plan (`trip_plan` / `trip_draft_plan`) > explain.
     """
     text = (getattr(request, 'text', '') or '').casefold()
     if getattr(gate, 'risk', None) is not None or getattr(gate, 'notice', ()):
@@ -100,7 +102,9 @@ def classify_posture(request, route, gate):
     entry = getattr(request, 'entry', None)
     if intent_key in ('trip_edit', 'make_show_card') or entry == 'make_show_card':
         return 'do'
-    if intent_key == 'trip_plan':
+    if intent_key == 'trip_compare_decide':
+        return 'decide'
+    if intent_key in ('trip_plan', 'trip_draft_plan'):
         return 'plan'
     if any(term in text for term in _DECIDE_ZH) or any(_contains_phrase(text, term) for term in _DECIDE_EN):
         return 'decide'
@@ -398,7 +402,7 @@ def _rank_candidates(candidates, matrix, constraints):
     return satisfied
 
 
-def _would_flip_max_min(survivors, key, op, probes, as_of_day):
+def _distinct_winners_max_min(survivors, key, op, probes, as_of_day):
     items = []
     for rank_idx, candidate in enumerate(survivors):
         fact = candidate.facts.get(key)
@@ -409,14 +413,14 @@ def _would_flip_max_min(survivors, key, op, probes, as_of_day):
         if num is not None:
             items.append((num, rank_idx))
     if not items:
-        return False
+        return 0
     descending = op == 'min'
     items.sort(reverse=descending)
     probe_seq = reversed(probes) if descending else probes
     j = 0
     count = len(items)
     best = None
-    seen = _UNSET
+    winners = set()
     for probe in probe_seq:
         if descending:
             while j < count and items[j][0] >= probe:
@@ -430,15 +434,15 @@ def _would_flip_max_min(survivors, key, op, probes, as_of_day):
                 if best is None or rank_idx < best:
                     best = rank_idx
                 j += 1
-        winner = survivors[best].id if best is not None else None
-        if seen is _UNSET:
-            seen = winner
-        elif winner != seen:
-            return True
-    return False
+        winners.add(survivors[best].id if best is not None else None)
+    return len(winners)
 
 
-def _would_flip_covers_time(survivors, key, probe_points, as_of_day):
+def _would_flip_max_min(survivors, key, op, probes, as_of_day):
+    return _distinct_winners_max_min(survivors, key, op, probes, as_of_day) > 1
+
+
+def _distinct_winners_covers_time(survivors, key, probe_points, as_of_day):
     intervals = []
     for rank_idx, candidate in enumerate(survivors):
         fact = candidate.facts.get(key)
@@ -459,12 +463,12 @@ def _would_flip_covers_time(survivors, key, probe_points, as_of_day):
         else:
             intervals.append((start_min, start_min, rank_idx))
     if not intervals:
-        return False
+        return 0
     intervals.sort()
     heap = []
     j = 0
     count = len(intervals)
-    seen = _UNSET
+    winners = set()
     for minute in probe_points:
         while j < count and intervals[j][0] <= minute:
             _, hi, rank_idx = intervals[j]
@@ -472,15 +476,15 @@ def _would_flip_covers_time(survivors, key, probe_points, as_of_day):
             j += 1
         while heap and heap[0][1] < minute:
             heapq.heappop(heap)
-        winner = survivors[heap[0][0]].id if heap else None
-        if seen is _UNSET:
-            seen = winner
-        elif winner != seen:
-            return True
-    return False
+        winners.add(survivors[heap[0][0]].id if heap else None)
+    return len(winners)
 
 
-def _would_flip_equals(survivors, key, probes, as_of_day):
+def _would_flip_covers_time(survivors, key, probe_points, as_of_day):
+    return _distinct_winners_covers_time(survivors, key, probe_points, as_of_day) > 1
+
+
+def _distinct_winners_equals(survivors, key, probes, as_of_day):
     best_hashable = {}
     best_unhashable = []
     for candidate in survivors:
@@ -498,16 +502,20 @@ def _would_flip_equals(survivors, key, probes, as_of_day):
                 best_unhashable.append((val, candidate.id))
     matched_count = len(best_hashable) + len(best_unhashable)
     if matched_count == 0:
-        return False
+        return 0
+    winners = set(best_hashable.values())
+    winners.update(cid for _, cid in best_unhashable)
     if matched_count < len(probes):
-        return True
-    winner_ids = set(best_hashable.values())
-    winner_ids.update(cid for _, cid in best_unhashable)
-    return len(winner_ids) > 1
+        winners.add(None)
+    return len(winners)
 
 
-def _would_flip(candidates, constraints, missing_constraint, as_of_day, *, matrix=None, order=None, missing_idx=None):
-    """True when supplying different valid values for `missing_constraint.target` changes the winning candidate ID."""
+def _would_flip_equals(survivors, key, probes, as_of_day):
+    return _distinct_winners_equals(survivors, key, probes, as_of_day) > 1
+
+
+def _flip_outcome_count(candidates, constraints, missing_constraint, as_of_day, *, matrix=None, order=None, missing_idx=None):
+    """Number of distinct winning outcomes (including None) induced by varying `missing_constraint.target`."""
     if order is None:
         order = sorted(candidates, key=lambda c: (c.rank, c.id))
     if missing_idx is None:
@@ -516,13 +524,23 @@ def _would_flip(candidates, constraints, missing_constraint, as_of_day, *, matri
             missing_idx = next((i for i, hc in enumerate(constraints) if hc == missing_constraint), None)
     key = missing_constraint.key
     siblings = tuple(hc for i, hc in enumerate(constraints) if i != missing_idx)
+    # Cross-key constraints whose traveler target is still missing must not asymmetrically eliminate candidates
+    # when ranking which missing question has the highest information gain (same-key siblings remain strict).
+    value_ops = ('covers_time', 'max', 'min', 'equals')
     if matrix is None:
+        active_siblings = tuple(
+            hc for hc in siblings
+            if hc.key == key or not (hc.op in value_ops and hc.target is None)
+        )
         survivors = [
             c for c in order
-            if all(evaluate_constraint(c.facts.get(hc.key), hc, as_of=as_of_day)[0] == 'satisfied' for hc in siblings)
+            if all(evaluate_constraint(c.facts.get(hc.key), hc, as_of=as_of_day)[0] == 'satisfied' for hc in active_siblings)
         ]
     else:
-        other_keys = tuple(dict.fromkeys(hc.key for hc in siblings if hc.key != key))
+        other_keys = tuple(dict.fromkeys(
+            hc.key for hc in siblings
+            if hc.key != key and not (hc.op in value_ops and hc.target is None)
+        ))
         same_key_siblings = tuple(hc for hc in siblings if hc.key == key)
         if same_key_siblings:
             survivors = [
@@ -533,22 +551,30 @@ def _would_flip(candidates, constraints, missing_constraint, as_of_day, *, matri
         else:
             survivors = [c for c in order if all(matrix[c.id][k] == 'satisfied' for k in other_keys)]
     if not survivors:
-        return False
+        return 0
 
     op = missing_constraint.op
     if op == 'covers_time':
         probe_points = _probe_minutes(candidates, missing_constraint, as_of_day)
         if len(probe_points) < 2:
-            return False
-        return _would_flip_covers_time(survivors, key, probe_points, as_of_day)
+            return 0
+        return _distinct_winners_covers_time(survivors, key, probe_points, as_of_day)
     probes = _probe_targets(candidates, missing_constraint, as_of_day)
     if len(probes) < 2:
-        return False
+        return 0
     if op in ('max', 'min'):
-        return _would_flip_max_min(survivors, key, op, probes, as_of_day)
+        return _distinct_winners_max_min(survivors, key, op, probes, as_of_day)
     if op == 'equals':
-        return _would_flip_equals(survivors, key, probes, as_of_day)
-    return False
+        return _distinct_winners_equals(survivors, key, probes, as_of_day)
+    return 0
+
+
+def _would_flip(candidates, constraints, missing_constraint, as_of_day, *, matrix=None, order=None, missing_idx=None):
+    """True when supplying different valid values for `missing_constraint.target` changes the winning candidate ID."""
+    return _flip_outcome_count(
+        candidates, constraints, missing_constraint, as_of_day,
+        matrix=matrix, order=order, missing_idx=missing_idx,
+    ) > 1
 
 
 def evaluate_candidates(candidates, hard_constraints, *, as_of):
@@ -592,19 +618,24 @@ def evaluate_candidates(candidates, hard_constraints, *, as_of):
         matrix[candidate.id] = row
 
     order = sorted(candidates, key=lambda c: (c.rank, c.id))
-    # Check whether any missing traveler target could flip the winner before settling on a pick or fallback.
+    # Highest-information-gain single question: choose the missing traveler input that partitions the
+    # winning candidates into the most distinct outcomes (deterministic tie-break by constraint order).
+    best_gain, best_question = 1, None
     for idx, constraint in enumerate(constraints):
         if constraint.op in ('covers_time', 'max', 'min', 'equals') and constraint.target is None:
-            if _would_flip(candidates, constraints, constraint, as_of_day, matrix=matrix, order=order, missing_idx=idx):
-                q_key = constraint.question_key or constraint.key
-                return DecisionOutcome(
-                    status='needs_question',
-                    matrix=matrix,
-                    verified_status='stale' if stale_keys else 'unknown',
-                    discriminating_question=q_key,
-                    fallback='ask',
-                    stale_keys=tuple(stale_keys),
-                )
+            gain = _flip_outcome_count(candidates, constraints, constraint, as_of_day, matrix=matrix, order=order, missing_idx=idx)
+            if gain > best_gain:
+                best_gain = gain
+                best_question = constraint.question_key or constraint.key
+    if best_question is not None:
+        return DecisionOutcome(
+            status='needs_question',
+            matrix=matrix,
+            verified_status='stale' if stale_keys else 'unknown',
+            discriminating_question=best_question,
+            fallback='ask',
+            stale_keys=tuple(stale_keys),
+        )
 
     satisfied = _rank_candidates(candidates, matrix, constraints)
     if satisfied:
@@ -644,3 +675,235 @@ def evaluate_candidates(candidates, hard_constraints, *, as_of):
         fallback='ask',
         stale_keys=tuple(stale_keys),
     )
+
+
+QUESTION_TEMPLATES = {
+    'arrival_time': {
+        'zh': '你预计几点到店或入住？',
+        'en': 'What time do you expect to arrive or check in?',
+    },
+    'budget_cny': {
+        'zh': '你这次的预算上限大概是多少人民币？',
+        'en': 'What is your budget ceiling in CNY?',
+    },
+    'step_free_entry': {
+        'zh': '这次是否需要全程无障碍通行？',
+        'en': 'Do you need step-free access throughout?',
+    },
+    'allergen_safe': {
+        'zh': '有没有需要严格避开的过敏原？',
+        'en': 'Are there specific allergens that must be avoided?',
+    },
+    'halal': {
+        'zh': '是否必须是清真认证的餐厅？',
+        'en': 'Does the restaurant need to be verified halal?',
+    },
+}
+
+
+def discriminating_question_text(question_key, *, locale='zh'):
+    """Return one crisp clarifying question for `question_key` (never bundles multiple questions)."""
+    zh = locale == 'zh'
+    template = QUESTION_TEMPLATES.get(question_key)
+    if template is not None:
+        return template['zh' if zh else 'en']
+    label = ' '.join(str(question_key or 'preference').replace('_', ' ').split())
+    return f'请先确认一下“{label}”的具体要求？' if zh else f'Could you confirm your requirement for {label}?'
+
+
+def _is_valid_place_id(value):
+    if type(value) is not str or not value or len(value) > 64:
+        return False
+    parts = value.split('_')
+    if len(parts) < 3 or parts[0] != 'pl' or len(parts[1]) != 2:
+        return False
+    if not all('a' <= ch <= 'z' for ch in parts[1]):
+        return False
+    return all(part and all(('a' <= ch <= 'z') or ('0' <= ch <= '9') for ch in part) for part in parts[2:])
+
+
+def _coerce_fact_value(raw):
+    if isinstance(raw, FactValue):
+        return raw
+    if not isinstance(raw, dict):
+        return FactValue(status='unknown')
+    status = raw.get('status', 'unknown')
+    if status not in CONSTRAINT_RESULTS:
+        status = 'unknown'
+    # Accept both generic `value` and LioPicksOverlay `LioFactRecord.hours`.
+    value = raw.get('value')
+    if value is None and 'hours' in raw:
+        value = raw.get('hours')
+    return FactValue(
+        value=value,
+        status=status,
+        verified_on=raw.get('verified_on'),
+        review_due_on=raw.get('review_due_on'),
+        reason_key=raw.get('reason_key') or raw.get('reason'),
+    )
+
+
+def _overlay_entries(overlay):
+    """Normalize a `g2c-picks-overlay.1` dict, plain `{place_id: entry}` map, or Candidate list."""
+    if not overlay:
+        return {}, ()
+    if isinstance(overlay, dict):
+        if overlay.get('schema') == 'g2c-picks-overlay.1':
+            raw_entries = overlay.get('entries')
+            return (raw_entries if isinstance(raw_entries, dict) else {}), ()
+        return overlay, ()
+    if isinstance(overlay, (list, tuple)):
+        return {}, tuple(overlay)
+    return {}, ()
+
+
+def _places_from_evidence(evidence):
+    """Extract trusted place dicts from `place_search` / `place_detail` ToolResult JSON payloads."""
+    found = []
+    for raw in evidence or ():
+        if not isinstance(raw, str):
+            continue
+        try:
+            payload = json.loads(raw)
+        except ValueError:
+            continue
+        results = payload.get('results') if isinstance(payload, dict) else None
+        for entry in results if isinstance(results, list) else ():
+            if not isinstance(entry, dict):
+                continue
+            if entry.get('name') not in ('place_search', 'place_detail'):
+                continue
+            body = entry.get('result')
+            if not isinstance(body, dict) or body.get('outcome') != 'ok':
+                continue
+            rows = body.get('places')
+            for place in rows if isinstance(rows, list) else ():
+                if isinstance(place, dict):
+                    found.append(place)
+    return found
+
+
+def _candidate_from_record(place_id, entry, *, default_rank=0, place_meta=None):
+    if isinstance(entry, Candidate):
+        return entry if _is_valid_place_id(entry.id) else None
+    if not _is_valid_place_id(place_id) or not isinstance(entry, dict):
+        return None
+    raw_facts = entry.get('facts') if isinstance(entry.get('facts'), dict) else {}
+    facts = {k: _coerce_fact_value(v) for k, v in raw_facts.items() if isinstance(k, str) and k.strip()}
+    if isinstance(place_meta, dict) and isinstance(place_meta.get('facts'), dict):
+        for k, v in place_meta['facts'].items():
+            if isinstance(k, str) and k.strip() and k not in facts:
+                facts[k] = _coerce_fact_value(v)
+    reasons = entry.get('reason_keys')
+    if isinstance(reasons, (list, tuple)):
+        reason_keys = tuple(r for r in reasons if isinstance(r, str) and r.strip())[:2]
+    elif entry.get('editorial_reason'):
+        reason_keys = (str(entry['editorial_reason']).strip()[:80],)
+    elif entry.get('editorial_recommended'):
+        reason_keys = ('editorial_recommended',)
+    else:
+        reason_keys = ('matched_candidate',)
+    tradeoff = entry.get('tradeoff')
+    if not isinstance(tradeoff, str) or not tradeoff.strip():
+        tradeoff = 'Confirm live details before booking or heading out.'
+    tradeoff = ' '.join(tradeoff.split())[:80]
+    rank = entry.get('rank', default_rank)
+    if isinstance(rank, bool) or not isinstance(rank, int):
+        rank = default_rank
+    alt_when = entry.get('alt_when')
+    if isinstance(alt_when, str):
+        alt_when = ' '.join(alt_when.split())[:80] or None
+    else:
+        alt_when = None
+    return Candidate(
+        id=place_id,
+        facts=facts,
+        reason_keys=reason_keys or ('matched_candidate',),
+        tradeoff=tradeoff,
+        rank=rank,
+        alt_when=alt_when,
+    )
+
+
+def candidates_from_evidence(evidence, *, overlay=None):
+    """Build deterministic `Candidate` tuples by joining trusted `place_search` / `place_detail` results with `LioPicksOverlay`.
+
+    - Never invents `pl_...` IDs, facts, or verification windows.
+    - When `evidence` supplies places, filters overlay records strictly to places returned by this turn's lookups
+      (matching by `place_id`/`id`, or by `name_zh` / `official_name_en` when an overlay entry declares it).
+    - Missing/unverified/expired facts stay `'unknown'` inside `evaluate_candidates`.
+    """
+    overlay_map, overlay_list = _overlay_entries(overlay)
+    places = _places_from_evidence(evidence)
+    if not places:
+        return ()
+    out, seen = [], set()
+
+    if overlay_list:
+        by_id = {}
+        for idx, item in enumerate(overlay_list):
+            if isinstance(item, Candidate):
+                by_id[item.id] = (item, idx)
+            elif isinstance(item, dict):
+                cid = item.get('id') or item.get('place_id')
+                if isinstance(cid, str):
+                    by_id[cid] = (item, idx)
+        for place in places:
+            pid = place.get('place_id') or place.get('id')
+            if pid in by_id and pid not in seen:
+                entry, rank = by_id[pid]
+                cand = _candidate_from_record(pid, entry, default_rank=rank, place_meta=place)
+                if cand is not None:
+                    seen.add(cand.id)
+                    out.append(cand)
+        return tuple(out)
+
+    # Index optional name_zh / official_name_en aliases on overlay entries for AMap place_search results without `place_id`.
+    # Exclude ambiguous keys shared by 2+ distinct place_ids so chain branches never cross-bind facts.
+    by_name = {}
+    ambiguous_names = set()
+    for pid, entry in overlay_map.items():
+        if isinstance(entry, dict):
+            for key in ('name_zh', 'official_name_en'):
+                val = entry.get(key)
+                if isinstance(val, str) and val.strip():
+                    alias = val.strip()
+                    if alias in ambiguous_names:
+                        continue
+                    prev = by_name.get(alias)
+                    if prev is not None and prev != pid:
+                        del by_name[alias]
+                        ambiguous_names.add(alias)
+                    else:
+                        by_name[alias] = pid
+
+    for idx, place in enumerate(places):
+        pid = place.get('place_id') or place.get('id')
+        if not _is_valid_place_id(pid):
+            name_zh = place.get('name_zh')
+            name_key = name_zh.strip() if isinstance(name_zh, str) and name_zh.strip() else None
+            if name_key is not None and name_key in by_name:
+                pid = by_name[name_key]
+            elif name_key not in ambiguous_names:
+                eng = place.get('official_name_en')
+                eng_val = eng.get('value') if isinstance(eng, dict) else eng
+                eng_key = eng_val.strip() if isinstance(eng_val, str) and eng_val.strip() else None
+                if eng_key is not None and eng_key in by_name:
+                    pid = by_name[eng_key]
+        if not _is_valid_place_id(pid) or pid in seen:
+            continue
+        entry = overlay_map.get(pid)
+        if entry is None:
+            entry = place if isinstance(place.get('facts'), dict) else {}
+        cand = _candidate_from_record(pid, entry, default_rank=idx, place_meta=place)
+        if cand is not None:
+            seen.add(cand.id)
+            out.append(cand)
+
+    return tuple(out)
+
+
+def decide_from_evidence(evidence, hard_constraints, *, as_of, overlay=None):
+    """Connect trusted tool evidence + optional `LioPicksOverlay` directly into `evaluate_candidates`."""
+    candidates = candidates_from_evidence(evidence, overlay=overlay)
+    return evaluate_candidates(candidates, hard_constraints, as_of=as_of)

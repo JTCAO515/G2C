@@ -61,6 +61,7 @@ def perform(port, action):
 
 
 Program = Callable[[TurnRequest, TurnState], 'Reply | None']
+UNSET_PROSE = object()
 
 
 @dataclass(frozen=True)
@@ -73,6 +74,8 @@ class Ports:
     programs: Mapping[str, Program] = field(default_factory=dict)
     # One light model call for a message no rule recognised; None keeps it on the general path (#2652).
     classify: Callable | None = None
+    # Opt-in: also call `classify` on ambiguous multi-row rule ties that collapsed to GENERAL (#3587 Milestone A).
+    classify_ambiguous: bool = False
     # The memory line's recogniser (#2660): (request, state) -> 'memory_command' | 'memory_query' | None. It answers
     # with a key only when the whole message is a memory instruction and nothing else. None: no message is one.
     memory_intent: Callable | None = None
@@ -85,3 +88,5 @@ class Ports:
     shows_cards: bool = False
     # (request, state, gate) -> may this trip_plan message be answered with edit_trip (#2644). None: none is.
     trip_edit: Callable | None = None
+    # Host pre-resolved MEMORY-RUN-CONSUME@3 MemoryProse (or None when off/unaligned); UNSET_PROSE lets handle_turn resolve once.
+    memory_prose: object = UNSET_PROSE

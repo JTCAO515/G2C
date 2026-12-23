@@ -142,12 +142,86 @@ def thinking_level(intent_key: str) -> str:
 EDIT_TRIP = 'edit_trip'
 TRIP_EDIT = Intent('trip_edit', 'model', tools=(EDIT_TRIP,), step_limit=3)
 
+# #3587 Milestone A: what new trip_plan turns become while CJ_LIO_HARNESS_TRIP_PLAN=1 (off keeps trip_plan on legacy
+# and leaves INTENTS / TABLE_VERSION / CLASSIFIABLE_KEYS unchanged).
+# - trip_compare_decide: city/hotel/restaurant comparison & choice (wired to decision.py + pick_choice).
+# - trip_draft_plan: confirmable ADR-0014 draft preview (no silent DB write, never claims saved).
+_TRIP_HARNESS_TOOLS = ('place_search', 'place_detail', 'place_route', 'weather', 'visitor_fact')
+TRIP_COMPARE_DECIDE = Intent(
+    'trip_compare_decide', 'model',
+    pack='trip-plan',
+    tools=_TRIP_HARNESS_TOOLS,
+    step_limit=4,
+    effort='high',
+    contract='plain',
+    risk='low',
+)
+TRIP_DRAFT_PLAN = Intent(
+    'trip_draft_plan', 'model',
+    pack='trip-plan',
+    tools=_TRIP_HARNESS_TOOLS,
+    step_limit=4,
+    effort='high',
+    contract='plain',
+    risk='low',
+)
+HARNESS_TRIP_INTENTS = (TRIP_COMPARE_DECIDE, TRIP_DRAFT_PLAN)
+HARNESS_TRIP_BY_KEY = {intent.key: intent for intent in HARNESS_TRIP_INTENTS}
+HARNESS_TRIP_KEYS = tuple(intent.key for intent in HARNESS_TRIP_INTENTS)
+_TRIP_COMPARE_PATTERNS = _p(
+    r'对比|哪个比较|哪家比较|二选一|选哪个|选哪家|哪个好|哪家好|更适合|更推荐|还是选|还是去|还是住|'
+    r'比较(?!(?:喜欢|想|爱|倾向|偏好|怕|在意|关注|注重|看重|适合|方便|安静|便宜|贵|近|远|宽松|紧凑|轻松|慢|快|'
+    r'少|多|大|小|新|旧|好(?!坏)|累|饿|冷|热|忙|急|早|晚|高|低|深|浅|长|短|重|轻|干净|舒服|舒适|实用|地道|'
+    r'出名|有名|热门|冷门|小众|清淡|辣|甜|咸|酸|淡|浓|软|硬|安全|合理|划算|实惠|经济|灵活|自由|充裕|充足|'
+    r'紧张|赶|靠谱|推荐|满意|合适|明显|容易|简单|复杂|难|烦|麻烦|担心|敏感|熟悉|了解|清楚|重要|特别|典型|'
+    r'常见|一般|普通|不错|棒|赞|稳|值|值得|难忘|有意思|有趣|漂亮|好看|好吃|好玩|好住|好逛))',
+    r'\b(?:compare|comparison|vs\.?|pick between|choose between|better between|'
+    r'which (?:one|city|hotel|restaurant|area|stay))\b',
+)
+
+
+def trip_plan_route_key(text):
+    """Split a trip_plan turn into 'trip_compare_decide' vs 'trip_draft_plan' (single regex table in intents.py)."""
+    if any(pattern.search(text or '') for pattern in _TRIP_COMPARE_PATTERNS):
+        return TRIP_COMPARE_DECIDE.key
+    return TRIP_DRAFT_PLAN.key
+
+
+def classifiable_keys(*, include_trip_harness=False):
+    """Return closed-enum intent keys allowed for `Ports.classify` (adds harness trip intents only when opted in)."""
+    if not include_trip_harness:
+        return CLASSIFIABLE_KEYS
+    return (*CLASSIFIABLE_KEYS[:-1], *HARNESS_TRIP_KEYS, GENERAL.key)
+
+
+def lookup_intent(key, *, include_trip_harness=False):
+    """Look up an intent row by key, including `HARNESS_TRIP_BY_KEY` only when `include_trip_harness=True`."""
+    if key in BY_KEY:
+        return BY_KEY[key]
+    if include_trip_harness and key in HARNESS_TRIP_BY_KEY:
+        return HARNESS_TRIP_BY_KEY[key]
+    return None
+
 
 def editable(request, state, gate):
     """Whether a message the trip_plan row matched may be answered with edit_trip. Only after the safety gate found
     nothing at all, and only when section 4 shows a saved Trip the handles can point into."""
     return (gate.risk is None and not gate.keys and not gate.notice and state.stretch is not None
             and state.trip is not None and state.trip.version is not None)
+
+
+def _validate_row(intent, packs, card_key, max_key, efforts, max_cards):
+    if (intent.channel not in CHANNELS or intent.contract not in CONTRACTS
+            or 'traveler' not in contracts.CONTRACTS.get(intent.contract, {})
+            or intent.effort not in efforts
+            or not 1 <= intent.step_limit <= 8 or len(intent.aux_packs) > 2
+            or any(key not in packs for key in (*((intent.pack,) if intent.pack else ()), *intent.aux_packs))
+            or any(tool not in TOOL_NAMES + OPTIONAL_NAMES + F3_NAMES + TRANSIT_NAMES for tool in intent.tools)
+            or intent.channel in ('program', 'legacy', 'fixed_only') and (intent.pack or intent.tools or intent.cards)
+            # A string here would be read letter by letter and no card found; more than a turn carries would be dropped.
+            or not isinstance(intent.cards, tuple) or len(intent.cards) > max_cards or len(set(intent.cards)) != len(intent.cards)
+            or any(not isinstance(key, str) or len(key) > max_key or card_key.fullmatch(key) is None for key in intent.cards)):
+        raise ValueError('intent row: ' + intent.key)
 
 
 def validate(intents=INTENTS, packs=None):
@@ -168,17 +242,12 @@ def validate(intents=INTENTS, packs=None):
     if not classifiable or classifiable[-1] != 'general':
         raise ValueError('classifiable intents')
     for intent in intents:
-        if (intent.channel not in CHANNELS or intent.contract not in CONTRACTS
-                or 'traveler' not in contracts.CONTRACTS.get(intent.contract, {})
-                or intent.effort not in EFFORTS
-                or not 1 <= intent.step_limit <= 8 or len(intent.aux_packs) > 2
-                or any(key not in packs for key in (*((intent.pack,) if intent.pack else ()), *intent.aux_packs))
-                or any(tool not in TOOL_NAMES + OPTIONAL_NAMES + F3_NAMES + TRANSIT_NAMES for tool in intent.tools)
-                or intent.channel in ('program', 'legacy', 'fixed_only') and (intent.pack or intent.tools or intent.cards)
-                # A string here would be read letter by letter and no card found; more than a turn carries would be dropped.
-                or not isinstance(intent.cards, tuple) or len(intent.cards) > MAX_CARDS or len(set(intent.cards)) != len(intent.cards)
-                or any(not isinstance(key, str) or len(key) > MAX_KEY or card_key.fullmatch(key) is None for key in intent.cards)):
-            raise ValueError('intent row: ' + intent.key)
+        _validate_row(intent, packs, card_key, MAX_KEY, EFFORTS, MAX_CARDS)
+    if intents is INTENTS:
+        if len(set(HARNESS_TRIP_KEYS) & set(keys)) != 0:
+            raise ValueError('harness trip intent keys collide with INTENTS')
+        for intent in HARNESS_TRIP_INTENTS:
+            _validate_row(intent, packs, card_key, MAX_KEY, EFFORTS, MAX_CARDS)
 
 
 validate()

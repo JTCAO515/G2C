@@ -245,6 +245,103 @@ def _place_evidence(text):
     return None, None
 
 
+def _trip_plan_city(text):
+    """Single unambiguous city mention in a trip_draft_plan / trip_compare_decide message (else None)."""
+    folded = _fold(text)
+    mentions = list(_CITY.finditer(folded))
+    if len(mentions) != 1:
+        return None
+    mention, = mentions
+    token = mention[0]
+    canonical = _ALIASES.get(token, token)
+    if writes_a_city_name(folded) and canonical != city_term((folded,)):
+        return None
+    is_zh = token in TRIP_CITIES
+    rest = folded[mention.end():] if is_zh else folded[mention.end():].lstrip()
+    followers = NOT_THE_CITY if is_zh else NOT_THE_CITY_WORDS
+    keep = STILL_THE_CITY if is_zh else STILL_THE_CITY_WORDS
+    if rest.startswith(followers) and not rest.startswith(keep):
+        return None
+    return _lookup_term(token)
+
+
+def _validate_city_slot(value, label):
+    if value is None:
+        return None
+    if isinstance(value, City):
+        return City(value.name, value.adcode)
+    if type(value) is str:
+        return value
+    raise ValueError(f'invalid {label}')
+
+
+def _extract_source_pairs(raw_items):
+    if not isinstance(raw_items, list):
+        return None
+    pairs = set()
+    for item in raw_items:
+        if type(item) is not dict:
+            return None
+        sid = item.get('source_id')
+        sver = item.get('source_version')
+        if type(sid) is not str or not sid or type(sver) is not int or sver < 1:
+            return None
+        pairs.add((sid, sver))
+    return pairs
+
+
+def _prose_aligned_with_memory_run(worker, run_memory, prose):
+    """Verify @3 prose messages are valid and every source pair is authorized by worker.memory_run and run.memory."""
+    from .lio_memory_prose import MemoryProse, memory_prose_sources, validate_memory_prose_message
+    from cj_message.lio_plan_memory import MEMORY_PREFIX
+    if not isinstance(prose, MemoryProse) or not prose.sources:
+        return False
+    captured = getattr(worker, 'memory_run', None)
+    if captured is None or getattr(captured, 'epoch_only', False) or getattr(captured, 'memory_unavailable', False):
+        return False
+    if not run_memory:
+        return False
+    try:
+        if prose.stable_message is None and prose.recent_message is None:
+            return False
+        emitted = set()
+        for msg in (prose.stable_message, prose.recent_message):
+            if msg is None:
+                continue
+            validate_memory_prose_message(msg)
+            emitted.update(memory_prose_sources(msg))
+        if not emitted or emitted != set(prose.sources):
+            return False
+        raw_payload = getattr(captured, 'payload', None)
+        if not isinstance(raw_payload, (bytes, bytearray, str)):
+            return False
+        payload_doc = json.loads(raw_payload.decode('utf-8') if isinstance(raw_payload, (bytes, bytearray)) else raw_payload)
+        if type(payload_doc) is not dict:
+            return False
+        payload_sources = _extract_source_pairs(payload_doc.get('items'))
+        if not payload_sources:
+            return False
+        authorized_sources = set()
+        for msg in run_memory:
+            if type(msg) is not dict or msg.get('role') != 'user':
+                return False
+            content = msg.get('content')
+            if type(content) is not str or not content.startswith(MEMORY_PREFIX):
+                return False
+            msg_doc = json.loads(content[len(MEMORY_PREFIX):])
+            if type(msg_doc) is not dict:
+                return False
+            pairs = _extract_source_pairs(msg_doc.get('items'))
+            if pairs is None:
+                return False
+            authorized_sources.update(pairs)
+        if not authorized_sources:
+            return False
+        return emitted <= payload_sources and emitted <= authorized_sources
+    except Exception:
+        return False
+
+
 def _place_destination(run, text, state, intent):
     """Only a named request or a complete local follow-up can supply the map's city."""
     folded = _fold(text)
@@ -307,6 +404,7 @@ class _Run:
         self.place_refs = {}  # Only this RUN can resolve the labels returned by its place lookups.
         self.refs = ()  # the earlier originals whose text is in the model input: the Memory fence checks them
         self.memory = ()  # the Memory messages every answer model call of this RUN starts with (answer_memory)
+        self.prose_active = False  # True only when handle_turn injects a verified MEMORY-RUN-CONSUME@3 message
 
     def event(self, kind, value=''):
         self.state = self.worker._event(self.binding, self.state, kind, value)
@@ -334,7 +432,7 @@ class WorkerModel:
             if not allowed(run.worker, run.binding):
                 from cj_run.core import Denied
                 raise Denied('memory permission changed before follow-up')
-        messages = [dict(message) for message in (*run.memory, *request.messages)]
+        messages = [dict(message) for message in (request.messages if getattr(run, 'prose_active', False) else (*run.memory, *request.messages))]
         # As the old answer path does: the erasure fence gets the references of every earlier original it is sent.
         if run.refs:
             run.worker._model_history(run.binding, messages, request.system, message_refs=run.refs)
@@ -695,10 +793,11 @@ def _effective_locale(text, stored_locale):
 
 class HarnessDispatch:
     def __init__(self, legacy, database, *, enabled=harness_enabled, mask=None, memory_intent=None, programs=None, trace=None,
-                 state=None):
+                 state=None, classify=None, classify_ambiguous=False):
         self._old, self.database = legacy, database
         self._enabled, self._mask = enabled, mask
         self._memory_intent, self._programs, self._trace = memory_intent, dict(programs or {}), trace
+        self._classify, self._classify_ambiguous = classify, bool(classify_ambiguous)
         # `mask` (#2661 S-5) is applied to the earlier turns there and to the current message here, so each is the same
         # bytes every time it is sent.
         self._state = shared_state(database, mask) if state is None else state
@@ -809,8 +908,17 @@ class HarnessDispatch:
         # The same masking the history gets (#2661 S-5), so this message is byte-identical when it becomes history.
         masked_text = text if self._mask is None else self._mask(text)
         locale = _effective_locale(masked_text, original.locale)
-        request = TurnRequest(binding.run_id, binding.scope, binding.message_id, masked_text,
-                              locale, today, muted=getattr(original, 'muted_reminder_kinds', ()))
+        raw_journey_city = _validate_city_slot(getattr(original, 'journey_city', None), 'journey_city')
+        raw_attached = getattr(original, 'attached_entity', None)
+        if raw_attached is not None and getattr(raw_attached, 'city', None) is not None:
+            _validate_city_slot(raw_attached.city, 'attached_entity.city')
+        request = TurnRequest(
+            binding.run_id, binding.scope, binding.message_id, masked_text, locale, today,
+            muted=getattr(original, 'muted_reminder_kinds', ()),
+            journey_city=raw_journey_city,
+            attached_entity=raw_attached,
+            visual_input=getattr(original, 'visual_input', None),
+        )
         # The state is read once, here: under the Memory mask when CJ_LIO_MEMORY_MASK is on (memory_masker), and
         # noted for this RUN's lio_context_given record as it is read (#2643; the worker began the record and this
         # runs in its call, inside running(run_id)). A turn that then goes back to the old chain keeps those notes:
@@ -828,18 +936,49 @@ class HarnessDispatch:
             raise LookupError('the state has no record of what it handed over')
         run.refs = tuple(refs)
         programs = {**BUILT_IN_PROGRAMS, **self._programs}
-        # Routed once here, by rules only, so a turn that goes back to the old chain has begun no metered call.
+        # Memoize lightweight semantic router per turn so pre-routing and handle_turn invoke it at most once.
+        classify_port = getattr(self, '_classify', None)
+        classify_ambiguous = getattr(self, '_classify_ambiguous', False)
+        turn_classify = None
+        if classify_port is not None:
+            cached_classify = []
+
+            def turn_classify(req, st):
+                if not cached_classify:
+                    cached_classify.append(classify_port(req, st))
+                return cached_classify[0]
+        # Routed once here, by rules first (zero extra latency); classify runs only on misses or opted-in ambiguity.
         trip_edit = editable if trip_edit_enabled() else None
-        route = route_intent(request, state, safety_gate(request, state), memory_intent=self._memory_intent,
-                             trip_edit=trip_edit and _editable_on_turn_gate)
+        route = route_intent(request, state, safety_gate(request, state), classify=turn_classify,
+                             memory_intent=self._memory_intent,
+                             trip_edit=trip_edit and _editable_on_turn_gate,
+                             classify_ambiguous=classify_ambiguous)
         channel = route.intent.channel
         if channel == 'legacy' or channel == 'program' and route.intent.key not in programs:
             self._log(binding, 'declined:' + ('legacy_intent' if channel == 'legacy' else 'no_program'), route.intent.key)
             return None
+        turn_prose = None
         if channel in ('model', 'fixed'):
             # Read once for the turn; every model call of it starts with these messages (WorkerModel.complete).
             run.memory, held = answer_memory(worker, binding, text)
             state = replace(state, memory=held, memory_filtered=memory_filtered(worker, text, run.memory))
+            # Evaluate prose_enabled() and render @3 at most once per turn; pass the fixed result to handle_turn
+            # so a hot-switch flip mid-turn can never silently drop memory or double-inject @1 and @3.
+            from .lio_memory_prose import prose_enabled, render_memory_prose
+            items = getattr(state, 'memory_items', ())
+            if prose_enabled() and held == 'given' and items:
+                candidate = render_memory_prose(
+                    items,
+                    service_prefs=getattr(state, 'service_prefs', None),
+                    planning_slots=getattr(state, 'planning_slots', None),
+                    today=request.today,
+                    locale=request.locale,
+                )
+                if candidate is not None and _prose_aligned_with_memory_run(worker, run.memory, candidate):
+                    turn_prose = candidate
+                    run.prose_active = True
+                elif candidate is not None:
+                    _audit.info('LIO_HARNESS_PROSE_UNALIGNED run_id=%s', binding.run_id)
         city, city_tools = None, ()
         editing = EDIT_TRIP in route.intent.tools
         # The trip_edit route has edit_trip only: no city tool can be called on it, so no city is looked up (metered).
@@ -849,19 +988,42 @@ class HarnessDispatch:
                 city_tools = ('weather', 'visitor_fact')
             else:
                 term, for_map = _place_destination(run, request.text, state, route.intent.key)
+                if term is None and route.intent.key in ('trip_compare_decide', 'trip_draft_plan'):
+                    term = _trip_plan_city(request.text)
                 if for_map:
                     city_tools = ('place_search', 'place_detail', 'place_route', 'transit_route', 'visitor_fact')
+                elif route.intent.key in ('trip_compare_decide', 'trip_draft_plan'):
+                    city_tools = ('place_search', 'place_detail', 'place_route', 'transit_route', 'weather', 'visitor_fact')
                 elif route.intent.key == 'payment':
                     city_tools = ('visitor_fact',)
-            city = self._city(run, term)
-        # Only a city the registered lookup confirmed in this RUN counts: the tools are given that one, or none.
+            if term is not None:
+                city = self._city(run, term)
+            else:
+                fallback_city = request.journey_city
+                if fallback_city is None and request.attached_entity is not None:
+                    fallback_city = request.attached_entity.city
+                if isinstance(fallback_city, City):
+                    city = City(fallback_city.name, fallback_city.adcode)
+                elif isinstance(fallback_city, str) and fallback_city.strip():
+                    city = self._city(run, fallback_city.strip())
+                if city is not None and not city_tools:
+                    if route.intent.key == 'weather':
+                        city_tools = ('weather', 'visitor_fact')
+                    elif route.intent.key in ('trip_compare_decide', 'trip_draft_plan'):
+                        city_tools = ('place_search', 'place_detail', 'place_route', 'transit_route', 'weather', 'visitor_fact')
+                    elif route.intent.key == 'payment':
+                        city_tools = ('visitor_fact',)
+                    else:
+                        city_tools = ('place_search', 'place_detail', 'place_route', 'transit_route', 'visitor_fact')
+        # Only a server-confirmed city (from this RUN's lookup or pre-confirmed City on journey_city) reaches the tools.
         state = replace(state, city=None if city is None else City(city.name, city.adcode))
         edit = (lambda call, asked, seen: edit_trip(self.database, run, call, asked, seen, mask=self._mask)) if editing else None
         ports = Ports(state=_Loaded(state, inner), model=WorkerModel(run, profile, trip_edit=editing),
                       tools=WorkerTools(run, city, locale == 'zh', city_tools=city_tools, edit=edit),
-                      trip_edit=trip_edit,
+                      trip_edit=trip_edit, classify=turn_classify, classify_ambiguous=classify_ambiguous,
                       trace=self._trace if self._trace is not None else TraceStore(binding),
-                      programs=self._programs, memory_intent=self._memory_intent, shows_cards=True)
+                      programs=self._programs, memory_intent=self._memory_intent, shows_cards=True,
+                      memory_prose=turn_prose)
         result = handle_turn(request, ports)
         if not result.handled:
             # Only a program that could not answer gets here, and it has begun nothing (the city is not looked up for it).

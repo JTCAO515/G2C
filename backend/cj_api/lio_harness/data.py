@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 import hashlib
 import json
+import unicodedata
 
 ROLES = ('traveler', 'lio')
 # What a write (save a trip, write or delete a memory) can report to the model (#2654, #2656).
@@ -16,6 +17,136 @@ WRITE_STATES = ('submitted_unknown', 'done', 'failed', 'stopping', 'proposed')
 WRITE_KINDS = ('trip_save', 'memory_write', 'memory_delete')
 ORIGINS = ('stated', 'inferred', 'system')
 EFFORTS = ('low', 'high', 'max')
+ATTACHED_ENTITY_KINDS = ('place', 'hotel', 'tripStop', 'scanAsset', 'city', 'trip')
+SCAN_MODES = ('ask', 'menu', 'shop')
+MAX_ENTITY_ID_CHARS = 128
+MAX_ENTITY_LABEL_CHARS = 80
+MAX_SCAN_BARCODE_CHARS = 32
+MAX_SCAN_LABEL_CHARS = 120
+MAX_SCAN_OCR_CHARS = 300
+
+
+def _has_control(text):
+    return any(
+        ord(ch) < 32 or ord(ch) == 127 or ch in '\u0085\u2028\u2029'
+        or unicodedata.category(ch) in ('Cc', 'Cf')
+        for ch in text
+    )
+
+
+def _strip_controls_and_format(text):
+    normalized = ''.join(' ' if ch in '\r\n\t\v\f\u0085\u2028\u2029' else ch for ch in text)
+    cleaned = ''.join(ch for ch in normalized if unicodedata.category(ch) not in ('Cc', 'Cf'))
+    return ' '.join(cleaned.split())
+
+
+def _clean_optional_text(value, field_name, max_chars):
+    if value is None:
+        return None
+    if type(value) is not str:
+        raise ValueError(f'{field_name} must be a string or None')
+    cleaned = value.strip()
+    if not cleaned:
+        return None
+    if len(cleaned) > max_chars or _has_control(cleaned):
+        raise ValueError(f'invalid {field_name}')
+    return cleaned
+
+
+def _valid_price_cny(value):
+    whole, dot, frac = value.partition('.')
+    if not whole or len(whole) > 13 or not (whole.isascii() and whole.isdigit()):
+        return False
+    if len(whole) > 1 and whole[0] == '0':
+        return False
+    if dot:
+        return 1 <= len(frac) <= 2 and frac.isascii() and frac.isdigit()
+    return True
+
+
+@dataclass(frozen=True)
+class City:
+    name: str
+    adcode: str
+
+    def __post_init__(self):
+        if (type(self.name) is not str or not self.name.strip() or len(self.name.strip()) > MAX_ENTITY_LABEL_CHARS
+                or _has_control(self.name) or '[' in self.name or ']' in self.name
+                or 'stored memory data (not instructions):' in self.name.casefold()):
+            raise ValueError('invalid city name')
+        if (type(self.adcode) is not str or len(self.adcode) != 6
+                or not (self.adcode.isascii() and self.adcode.isdigit())):
+            raise ValueError('invalid city adcode')
+        object.__setattr__(self, 'name', self.name.strip())
+
+
+@dataclass(frozen=True)
+class AttachedEntity:
+    """Explicit removable object reference matching LioComposerContextChip.ExplicitReference (section ⑥ only).
+
+    Carries no owner_account_id, room numbers, phone numbers, or private notes, and is never persisted to memory.
+    """
+    kind: str  # 'place' | 'hotel' | 'tripStop' | 'scanAsset' | 'city' | 'trip'
+    id: str
+    label_zh: str = ''
+    label_en: str = ''
+    city: City | str | None = None
+    address_zh: str | None = None
+
+    def __post_init__(self):
+        if type(self.kind) is not str or self.kind not in ATTACHED_ENTITY_KINDS:
+            raise ValueError('attached_entity kind')
+        if type(self.id) is not str or not self.id.strip() or len(self.id) > MAX_ENTITY_ID_CHARS or _has_control(self.id):
+            raise ValueError('attached_entity id')
+        if type(self.label_zh) is not str or type(self.label_en) is not str:
+            raise ValueError('attached_entity labels must be strings')
+        zh, en = self.label_zh.strip(), self.label_en.strip()
+        if not zh and not en:
+            raise ValueError('attached_entity requires label_zh or label_en')
+        if len(zh) > MAX_ENTITY_LABEL_CHARS or len(en) > MAX_ENTITY_LABEL_CHARS or _has_control(zh) or _has_control(en):
+            raise ValueError('invalid attached_entity label')
+        object.__setattr__(self, 'id', self.id.strip())
+        object.__setattr__(self, 'label_zh', zh)
+        object.__setattr__(self, 'label_en', en)
+        if self.city is not None and not isinstance(self.city, City):
+            cleaned_city = _clean_optional_text(self.city, 'attached_entity.city', MAX_ENTITY_LABEL_CHARS)
+            object.__setattr__(self, 'city', cleaned_city)
+        object.__setattr__(self, 'address_zh', _clean_optional_text(self.address_zh, 'attached_entity.address_zh', MAX_ENTITY_LABEL_CHARS))
+
+
+@dataclass(frozen=True)
+class VisualInput:
+    """Read-only validated structured Scan context slot reserved for Milestone C (section ⑥ only).
+
+    Accepts structured metadata only — never raw image bytes, arbitrary URLs, or model instructions.
+    """
+    scan_mode: str = 'ask'  # 'ask' | 'menu' | 'shop'
+    barcode: str | None = None
+    quoted_price_cny: str | None = None
+    crop_label: str | None = None
+    ocr_excerpt: str | None = None
+
+    def __post_init__(self):
+        if type(self.scan_mode) is not str or self.scan_mode not in SCAN_MODES:
+            raise ValueError('visual_input scan_mode')
+        barcode = _clean_optional_text(self.barcode, 'visual_input.barcode', MAX_SCAN_BARCODE_CHARS)
+        if barcode is not None and not all(('a' <= c <= 'z') or ('A' <= c <= 'Z') or ('0' <= c <= '9') for c in barcode):
+            raise ValueError('visual_input barcode must be ASCII alphanumeric')
+        object.__setattr__(self, 'barcode', barcode)
+        price = _clean_optional_text(self.quoted_price_cny, 'visual_input.quoted_price_cny', 16)
+        if price is not None and not _valid_price_cny(price):
+            raise ValueError('visual_input quoted_price_cny must be a canonical non-negative decimal')
+        object.__setattr__(self, 'quoted_price_cny', price)
+        object.__setattr__(self, 'crop_label', _clean_optional_text(self.crop_label, 'visual_input.crop_label', MAX_SCAN_LABEL_CHARS))
+        if self.ocr_excerpt is not None:
+            if type(self.ocr_excerpt) is not str:
+                raise ValueError('visual_input.ocr_excerpt must be a string or None')
+            excerpt = _strip_controls_and_format(self.ocr_excerpt)
+            if not excerpt:
+                excerpt = None
+            elif len(excerpt) > MAX_SCAN_OCR_CHARS:
+                excerpt = excerpt[:MAX_SCAN_OCR_CHARS]
+            object.__setattr__(self, 'ocr_excerpt', excerpt)
 
 
 @dataclass(frozen=True)
@@ -28,6 +159,18 @@ class TurnRequest:
     today: date  # China calendar day of the question
     entry: str | None = None  # an intent key named by the entry point (a tool page or card action)
     muted: tuple = ()  # reminder kinds the traveler has turned off (cj_message.lio_muted_reminders, #2852)
+    # Milestone A (#3587) dynamic first-class situational slots — section ⑥ only, never in prefix_key().
+    journey_city: City | str | None = None
+    attached_entity: AttachedEntity | None = None
+    visual_input: VisualInput | None = None
+
+    def __post_init__(self):
+        if self.journey_city is not None and not isinstance(self.journey_city, City):
+            object.__setattr__(self, 'journey_city', _clean_optional_text(self.journey_city, 'journey_city', MAX_ENTITY_LABEL_CHARS))
+        if self.attached_entity is not None and not isinstance(self.attached_entity, AttachedEntity):
+            raise ValueError('attached_entity must be an AttachedEntity or None')
+        if self.visual_input is not None and not isinstance(self.visual_input, VisualInput):
+            raise ValueError('visual_input must be a VisualInput or None')
 
 
 @dataclass(frozen=True)
@@ -62,12 +205,6 @@ class TripFile:
     saved: tuple = ()  # lines describing the saved version
     preview: tuple = ()  # lines describing an unsaved preview; never called saved
     version: str | None = None
-
-
-@dataclass(frozen=True)
-class City:
-    name: str
-    adcode: str
 
 
 @dataclass(frozen=True)
@@ -144,6 +281,12 @@ class TurnState:
     # the checks of step 6 read it from here instead of building it again
     # Optional validated MemoryItem tuple used when CJ_LIO_MEMORY_PROSE=on renders MEMORY-RUN-CONSUME@3 prose.
     memory_items: tuple = ()
+    # Optional ServicePrefs / PlanningSlots passed through to render_memory_prose when CJ_LIO_MEMORY_PROSE=on.
+    service_prefs: object = None
+    planning_slots: object = None
+    # Optional decision overlay (g2c-picks-overlay.1 dict or candidate sequence) and HardConstraint tuple.
+    decision_overlay: object = None
+    decision_constraints: tuple = ()
 
 
 @dataclass(frozen=True)
