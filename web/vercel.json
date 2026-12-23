@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "ignoreCommand": "p=\"$VERCEL_GIT_PREVIOUS_SHA\"; if [ \"$p\" = \"$(git rev-parse HEAD)\" ]; then exit 1; elif git cat-file -e \"$p^{commit}\"; then git diff --quiet \"$p\" HEAD -- .; elif [ \"$VERCEL_ENV\" = production ]; then git diff --quiet HEAD^ HEAD -- .; else exit 1; fi",
+  "ignoreCommand": "p=\"$VERCEL_GIT_PREVIOUS_SHA\"; [ -n \"$p\" ] && [ \"$p\" = \"$(git rev-parse HEAD)\" ] && exit 1; b=\"$p\"; git cat-file -e \"$b^{commit}\" 2>/dev/null || b=HEAD^; git cat-file -e \"$b^{commit}\" 2>/dev/null || exit 1; git diff --quiet \"$b\" HEAD -- .",
   "framework": "astro",
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
