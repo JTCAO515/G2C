@@ -1,0 +1,94 @@
+{
+  "2": {
+    "answer": "我没能确定答案。你可以先问问身边的工作人员，或者在地图上看看附近有没有服务台。",
+    "rich": {
+      "version": "LIO-answer-rich.2",
+      "show": {
+        "version": "cards.1",
+        "cards": [
+          {
+            "kind": "ask",
+            "zh": "您好！我有一个问题想请教，能请您帮帮我吗？",
+            "gloss": "把这张卡给工作人员或身边的人看。"
+          }
+        ]
+      }
+    }
+  },
+  "5": {
+    "answer": "上午去**故宫**，下午去景山公园看全景😀。\n\n晚上可以去王府井走走。",
+    "rich": {
+      "version": "LIO-answer-rich.2",
+      "entities": [
+        {
+          "type": "place",
+          "start": 5,
+          "end": 7,
+          "place_id": "pl_bj_gugong"
+        },
+        {
+          "type": "place",
+          "start": 13,
+          "end": 17,
+          "place_id": "pl_bj_jingshan"
+        },
+        {
+          "type": "place",
+          "start": 29,
+          "end": 32,
+          "place_id": "pl_bj_wangfujing"
+        }
+      ],
+      "cards": [
+        {
+          "type": "metro",
+          "label": "看地铁线路",
+          "open": {
+            "tool": "metro-guide",
+            "parameters": {}
+          },
+          "data": {
+            "city": {
+              "id": "beijing",
+              "zh": "北京",
+              "en": "Beijing"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "6": {
+    "answer": "好的，已经帮你排好了。",
+    "rich": {
+      "version": "LIO-answer-rich.2",
+      "memory": {
+        "used": [
+          {
+            "item_id": "mem-71c2",
+            "title": "节奏慢"
+          }
+        ],
+        "used_total": 1
+      }
+    }
+  },
+  "9": {
+    "answer": "我没能确定答案。你可以先问问身边的工作人员，或者在地图上看看附近有没有服务台。",
+    "rich": {
+      "version": "LIO-answer-rich.2",
+      "show": {
+        "version": "cards.1",
+        "cards": [
+          {
+            "kind": "allergy_offer",
+            "items": [
+              "peanut",
+              "sesame"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

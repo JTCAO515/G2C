@@ -5,8 +5,10 @@ import com.google.gson.JsonObject
 
 internal class ReplyOption(val id: String, val label: String, val prompt: String)
 internal class ReplyGroup(val key: String, val multiple: Boolean, val options: List<ReplyOption>)
-internal class TripStop(val label: String, val time: String?)
-internal class ChatItinerary(val title: String, val days: List<List<TripStop>>)
+internal class TripStop(val id: String, val label: String, val time: String?)
+internal class ChatItinerary(
+    val title: String, val days: List<List<TripStop>>, val revision: Revision, val contentVersion: String,
+)
 internal enum class Portrait { Idle, Thinking, Searching, Speaking }
 
 internal fun LioMessage.portrait() = when {
@@ -58,7 +60,7 @@ internal fun JsonObject.chatItinerary(): ChatItinerary {
         else -> throw IllegalArgumentException()
     }
     require(identifier.matches(text("trip_id")) && sha.matches(text("content_sha256")))
-    numberAt("trip_version", 1)
+    val revision = Revision(text("trip_id"), numberAt("trip_version", 1), text("content_sha256"))
     val content = text("content_version")
     require(if (rich) content == "structured.4" else content in setOf("structured.1","structured.2","structured.3"))
     val seen = mutableSetOf<String>()
@@ -69,11 +71,11 @@ internal fun JsonObject.chatItinerary(): ChatItinerary {
             require(identifier.matches(id) && seen.add(id))
             val time = item.optional("start_time")
             require(time == null || time.matches(Regex("(?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9])?")))
-            TripStop(item.text("label"), time)
+            TripStop(id, item.text("label"), time)
         }
     }
     require(days.isNotEmpty())
-    return ChatItinerary(text("title"), days)
+    return ChatItinerary(text("title"), days, revision, content)
 }
 
 // 105 foreground pacing. The bounded Android observation stops on a read failure or after one minute.

@@ -1,11 +1,13 @@
 package cn.go2china.android.hk.lio
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Info
 import cn.go2china.android.shell.LocalAppNavigation
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -20,7 +22,7 @@ private enum class Detail { Support, Status, Progress, Draft, Stop }
 @Composable
 internal fun LioReplyActions(
     service: LioChat, page: LioPage, message: LioMessage, language: String, enabled: Boolean,
-    onInspect: () -> Unit,
+    onInspect: () -> Unit, put: (String) -> Unit,
 ) {
     val client = requireNotNull(page.session)
     val nav = LocalAppNavigation.current
@@ -33,6 +35,7 @@ internal fun LioReplyActions(
     var run by remember { mutableStateOf<LioRun?>(null) }
     var draft by remember { mutableStateOf<DraftStatus?>(null) }
     var confirmStop by remember { mutableStateOf(false) }
+    var showCards by remember { mutableStateOf(false) }
 
     fun request(detail: Detail) {
         if (loading || !enabled || !client.isCurrent()) return
@@ -65,7 +68,7 @@ internal fun LioReplyActions(
         }
     }
 
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
         if (message.status == "completed") {
             TextButton({ request(Detail.Support) }, enabled = enabled && !loading) {
                 Text(tr("本地帮助", "Local help"))
@@ -76,6 +79,14 @@ internal fun LioReplyActions(
         }
         if (message.status == "completed") {
             IconButton({
+                if (client.isCurrent() && message in page.messages) {
+                    onInspect()
+                    showCards = true
+                }
+            }, enabled = enabled && !loading) {
+                Icon(Icons.Default.Info, tr("回答卡片", "Answer cards"), Modifier.size(20.dp))
+            }
+            IconButton({
                 if (client.isCurrent() && message in page.messages) nav.feedback(message.messageId)
             }, enabled = enabled && !loading) {
                 Icon(Icons.Default.Email, tr("反馈这条回答", "Give feedback on this reply"), Modifier.size(18.dp))
@@ -83,6 +94,7 @@ internal fun LioReplyActions(
         }
     }
 
+    if (showCards) AnswerDetails(page, message, language, close = { showCards = false }, put = put)
     val detail = showing ?: return
     if (!client.isCurrent()) return
     val support = detail == Detail.Support

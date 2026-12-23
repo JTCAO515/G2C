@@ -108,6 +108,7 @@ internal class LioMessage(
     val failure: String?, val progress: String?, val sources: List<String>,
     val sections: List<ReplySection> = emptyList(),
     val activity: String? = null, val itinerary: ChatItinerary? = null,
+    val citations: List<AnswerSource> = emptyList(),
 ) {
     val pending get() = status == "sending" || status == "answering"
 }
@@ -131,8 +132,12 @@ internal object LioWire {
     fun decodeTimeline(
         body: ByteArray, expectedConversationId: String? = null, before: String? = null, version: Int = 4,
         session: HkClient? = null,
+    ): LioPage = decodePage(response(body), expectedConversationId, before, version, session)
+
+    internal fun decodePage(
+        root: JsonObject, expectedConversationId: String?, before: String?, version: Int, session: HkClient?,
     ): LioPage {
-        val r = response(body).only("version conversation_id messages next_before")
+        val r = root.only("version conversation_id messages next_before")
         require(version in 1..4 && r.text("version") == "LIO-timeline.$version")
         val chat = r.optional("conversation_id")?.let(::cid)
         require(expectedConversationId == null || chat == expectedConversationId)
@@ -162,7 +167,7 @@ internal object LioWire {
             val card = r.field(name)
             require(card.isJsonNull || (status == "completed" && card.isJsonObject))
         }
-        val sources = r.rows("sources", 100).map { it.text("title") }
+        val citations = r.rows("sources", 100).map { it.answerSource() }
         val answer = r.rawString("answer")
         require('\u0000' !in answer)
         val sections = if (version == 4) presentation(r, answer) else emptyList()
@@ -178,8 +183,8 @@ internal object LioWire {
             }
         } else null
         return LioMessage(mid(r.text("message_id")), bounded(r.text("text"), 12000), answer,
-            status, failure, progress, sources, sections, activity,
-            if (version == 4) r.field("trip").takeUnless { it.isJsonNull }?.obj()?.chatItinerary() else null)
+            status, failure, progress, citations.map { it.title }, sections, activity,
+            if (version == 4) r.field("trip").takeUnless { it.isJsonNull }?.obj()?.chatItinerary() else null, citations)
     }
 
     private fun presentation(r: JsonObject, answer: String): List<ReplySection> {

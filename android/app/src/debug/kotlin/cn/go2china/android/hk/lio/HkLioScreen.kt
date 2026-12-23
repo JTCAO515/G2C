@@ -62,6 +62,7 @@ private fun LioConversation(client: HkClient, language: String) {
     var earlierTarget by remember { mutableStateOf<String?>(null) }
     var offer by remember { mutableStateOf<String?>(null) }
     var submitting by remember { mutableStateOf(false) }
+    var paused by remember { mutableStateOf(false) }
     var watching by remember { mutableStateOf<String?>(null) }
     var followId by remember { mutableStateOf<String?>(null) }
     var readingHistory by remember { mutableStateOf(false) }
@@ -202,6 +203,13 @@ private fun LioConversation(client: HkClient, language: String) {
             }
             if (!client.isCurrent()) return@launch
             notice = result.notice
+            if (probe && result.notice in setOf(Notice.Offline, Notice.Invalid, Notice.Disabled)) {
+                // A failed read says nothing about the original send. Keep the pending turn for a user retry.
+                if (!readingHistory) followId = previousTarget
+                paused = true
+                return@launch
+            }
+            paused = false
             snapshot = result.page
             // Keep following an asynchronous answer only while the traveler has not scrolled away.
             val rows = result.page?.messages.orEmpty()
@@ -221,6 +229,7 @@ private fun LioConversation(client: HkClient, language: String) {
     LaunchedEffect(watching, active, history, offer, busy) {
         val target = watching ?: return@LaunchedEffect
         if (!active || history || offer != null || busy) {
+            paused = true
             watching = null
             return@LaunchedEffect
         }
@@ -242,14 +251,26 @@ private fun LioConversation(client: HkClient, language: String) {
                 if (result.notice != Notice.Ready) break
             }
         } catch (failure: HkFailure) {
-            notice = if (failure.status == 404) Notice.Disabled else Notice.Offline
-            if (failure.status == 401 || failure.status == 403) snapshot = null
+            if (watching != target || !client.isCurrent()) return@LaunchedEffect
+            notice = when (failure.status) {
+                401, 403 -> Notice.Refused.also { snapshot = null }
+                404 -> Notice.Disabled
+                else -> Notice.Offline
+            }
+        } catch (_: HkSessionLost) {
+            if (watching == target) {
+                snapshot = null
+                notice = Notice.Expired
+            }
         } catch (_: IOException) {
-            notice = Notice.Offline
+            if (watching == target) notice = Notice.Offline
         } catch (_: IllegalArgumentException) {
-            notice = Notice.Invalid
+            if (watching == target) notice = Notice.Invalid
         } finally {
-            if (watching == target) watching = null
+            if (watching == target) {
+                paused = snapshot?.messages?.any { it.messageId == target && it.pending } == true
+                watching = null
+            }
         }
     }
 
@@ -286,7 +307,8 @@ private fun LioConversation(client: HkClient, language: String) {
 
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (!keyboardVisible) {
-            val pose = page?.messages?.firstOrNull { it.pending }?.portrait() ?: Portrait.Idle
+            val pose = if (!active || paused || notice != Notice.Ready) Portrait.Idle
+                else page?.messages?.firstOrNull { it.pending }?.portrait() ?: Portrait.Idle
             LioHeader(language, pose, active && !history && offer == null, compact,
                 canBrowse = !busy && !page?.messages.isNullOrEmpty(), canRefresh = !busy,
                 history = { history = true }, refresh = { fetch() })
@@ -306,8 +328,21 @@ private fun LioConversation(client: HkClient, language: String) {
             Notice.Expired -> tr("请重新登录。", "Please sign in again.")
         }
         if (pending && !keyboardVisible) {
-            TextButton({ if (watching == null) fetch(probe = true) else watching = null }, enabled = !busy) {
-                Text(if (watching == null) tr("查看进度", "Progress") else tr("暂停查看进度", "Pause updates"))
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(if (paused) tr("已暂停查看", "Updates paused") else tr("等待回复", "Waiting for Lio"),
+                    Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
+                TextButton({
+                    if (watching == null) fetch(probe = true) else {
+                        paused = true
+                        watching = null
+                    }
+                }, enabled = !busy) {
+                    Text(when {
+                        watching != null -> tr("暂停查看进度", "Pause updates")
+                        paused -> tr("继续查看", "Resume updates")
+                        else -> tr("查看进度", "Progress")
+                    })
+                }
             }
         }
         LazyColumn(
@@ -337,7 +372,15 @@ private fun LioConversation(client: HkClient, language: String) {
                             message.status == "completed" && !pending && !busy, ::put)
                     }
                     message.itinerary?.let { ChatPlan(it, language, ::put) }
-                    if (message.pending) Text(message.progress ?: tr("正在回答…", "Working on it…"))
+                    if (message.pending) Text(when {
+                        paused -> tr("更新已暂停，可核对回答状态。", "Updates are paused. Check reply status for the latest result.")
+                        message.progress != null -> message.progress
+                        message.activity == "checking_places" -> tr("正在查找地点…", "Checking places…")
+                        message.activity == "checking_weather" -> tr("正在核对天气…", "Checking the weather…")
+                        message.activity == "checking_travel_information" -> tr("正在核对出行信息…", "Checking travel information…")
+                        message.status == "sending" -> tr("正在等待处理…", "Waiting to start…")
+                        else -> tr("正在回答…", "Working on it…")
+                    })
                     if (message.failure != null) Text(if (message.failure == "quota")
                         tr("本次回答已达服务限额。", "Service limit reached for this reply.")
                         else tr("暂时无法确认回答。", "This answer is unavailable."))
@@ -352,7 +395,7 @@ private fun LioConversation(client: HkClient, language: String) {
                     }
                     key(page) {
                         LioReplyActions(service, requireNotNull(page), message, language, enabled = !busy,
-                            onInspect = { watching = null })
+                            onInspect = { if (watching != null) paused = true; watching = null }, put = ::put)
                     }
                 }
             }

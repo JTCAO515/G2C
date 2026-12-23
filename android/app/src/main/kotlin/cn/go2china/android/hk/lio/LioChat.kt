@@ -112,6 +112,8 @@ internal class LioChat(private val client: HkClient, private val dir: File) {
     fun progress(page: LioPage): View {
         require(page.session === client)
         val latest = requireNotNull(probe(page.conversationId))
+        val observed = page.messages.firstOrNull { it.pending }
+        if (observed != null && latest.messageId != observed.messageId) return continueReading(page)
         val old = previous
         if (old != null && latest.messageId == old.messageId) {
             require(latest.position == old.position && latest.revision >= old.revision)
@@ -125,7 +127,12 @@ internal class LioChat(private val client: HkClient, private val dir: File) {
     fun continueReading(page: LioPage): View {
         require(page.session === client)
         val refreshed = refresh()
-        require(refreshed.page == null || refreshed.page.conversationId == page.conversationId)
+        val current = refreshed.page ?: return refreshed
+        require(current.conversationId == page.conversationId)
+        for (turn in page.messages.filter { it.pending }) {
+            val updated = current.messages.singleOrNull { it.messageId == turn.messageId }
+            require(updated != null && updated.text == turn.text)
+        }
         return refreshed
     }
 
