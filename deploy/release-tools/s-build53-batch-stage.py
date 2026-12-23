@@ -1,4 +1,4 @@
-"""Bind the S26 schema step or the explicit S26.1 app-only stage to its reviewed predecessor."""
+"""Bind the S26 schema step, S26.1 app-only stage, or S27.1 app-only stage to its reviewed predecessor."""
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
@@ -16,6 +16,8 @@ OPERATOR=CODE / 'hk-operator.py'
 S26 = '827ec5dd000541941faaf00e2b8c4c83f13a6c2e'
 S26_IMAGE = 'sha256:f86534e119cc86183e872d55b2913297f3fe674f7ca1ab6a3f38dc1e18a9419f'
 BUILD_102 = '06160be583e8922613934a6a927a312932270d38'
+S27 = '3cfd83eea76c825b3e5323bffae64789d8aa4141'
+S27_IMAGE = 'sha256:cb0cfe62a092e7630cda26de8309ccc8c4b9081163eafd35555cf39c777a6ab0'
 
 
 def check_s261_source(source, previous):
@@ -40,6 +42,29 @@ def check_s261_source(source, previous):
         raise SystemExit('source outside the S26.1 application batch')
 
 
+def check_s271_source(source, previous):
+    if previous != S27:
+        raise SystemExit('S27.1 requires the reviewed S27 predecessor')
+    # The final merge SHA is assigned after review. Limit it to this batch on main.
+    history = subprocess.check_output(['git', 'rev-list', '--first-parent', S27 + '..origin/main'], text=True)
+    if source not in history.splitlines():
+        raise SystemExit('S27.1 requires a main first-parent commit after S27')
+    required = {'M\tdeploy/hk/configuration.py', 'M\tdeploy/hk/memory_erasure_recover_tool.py'}
+    allowed = required | {
+        'M\tbackend/cj_api/local_lio_national.py',
+        'A\tbackend/cj_api/tests/test_lio_3415_structural_save_guard.py',
+        'M\tbackend/runtime_adapter/c0.source.json',
+        'A\tdeploy/tests/test_i18n_prose_switch_registration.py',
+        'M\tdeploy/tests/test_memory_erasure_recover.py',
+        'M\tdeploy/release-tools/s-build53-batch-stage.py',
+        'M\tdeploy/release-tools/README.md',
+        'A\tdeploy/tests/test_release_tools_s271.py',
+    }
+    changes = subprocess.check_output(['git', 'diff', '--name-status', '--no-renames', S27, source], text=True)
+    if not required <= set(changes.splitlines()) <= allowed:
+        raise SystemExit('source outside the S27.1 application batch')
+
+
 def evidence(source):
     prefix=STATE/('release-20261119-'+source[:8])
     local=json.loads(prefix.with_name(prefix.name+'-evidence.json').read_bytes())
@@ -53,21 +78,32 @@ def evidence(source):
 def main():
     if sys.flags.optimize:
         raise SystemExit('release checks require Python assertions')
-    app_only = sys.argv[1:2] == ['--s26-1']
-    args = sys.argv[2:] if app_only else sys.argv[1:]
+    flag = sys.argv[1:2]
+    if flag in (['--s26-1'], ['--s27-1']):
+        app_only = flag[0]
+        args = sys.argv[2:]
+    else:
+        app_only = None
+        args = sys.argv[1:]
     if len(args) != 4:
-        raise SystemExit('expected [--s26-1] PHASE SOURCE PREVIOUS RUN')
+        raise SystemExit('expected [--s26-1|--s27-1] PHASE SOURCE PREVIOUS RUN')
     phase, source, previous, run = args
     assert phase in ('stage-permanent','write-gate','readback')
     assert all(re.fullmatch('[a-f0-9]{40}',value) for value in (source,previous)) and source!=previous
     assert re.fullmatch(r'b-smoke-20261118-[2-9][0-9]',run)
     assert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()==source
-    if app_only:
+    if app_only == '--s26-1':
         if not re.fullmatch(r'b-smoke-20261118-[3-9][0-9]', run):
             raise SystemExit('S26.1 needs a run supported by the full smoke sequence')
         check_s261_source(source, previous)
         authority = 'JT 2026-12-21 Build 102 HK Beta S26.1, #3451 and #3436'
         reason = 'Build 102 Ask Lio and allergy offer, application only, schema 76, preflight and smoke'
+    elif app_only == '--s27-1':
+        if not re.fullmatch(r'b-smoke-20261118-[3-9][0-9]', run):
+            raise SystemExit('S27.1 needs a run supported by the full smoke sequence')
+        check_s271_source(source, previous)
+        authority = 'JT 2026-12-23 HK Beta S27.1 full-enable, #1702 and #3415'
+        reason = 'HK Beta S27.1 application only, schema 77, register 7-lang i18n and memory prose switches plus #3415 save guard, preflight and smoke'
     elif previous != '88ee21d496e924646c2bf73fdfa00e37ed7d6b7f':
         raise SystemExit('S26 requires the reviewed S25.1 predecessor')
     elif source != S26:
@@ -80,11 +116,14 @@ def main():
     if local['primary']['source'] != source or prior['primary']['source'] != previous:
         raise SystemExit('primary reviews must match the requested source and predecessor')
     if app_only:
-        if previous_image != S26_IMAGE or image == previous_image or not re.fullmatch('sha256:[0-9a-f]{64}', image):
-            raise SystemExit('S26.1 requires the exact S26 image and a distinct new app image')
+        expected_image, expected_schema, label, prev_label = (
+            (S26_IMAGE, 76, 'S26.1', 'S26') if app_only == '--s26-1' else (S27_IMAGE, 77, 'S27.1', 'S27')
+        )
+        if previous_image != expected_image or image == previous_image or not re.fullmatch('sha256:[0-9a-f]{64}', image):
+            raise SystemExit(f'{label} requires the exact {prev_label} image and a distinct new app image')
         for record in (local, prior):
-            if record['local']['schema'] != 76 or record['local']['c0'] != 'exact':
-                raise SystemExit('S26.1 requires schema 76 and exact C0')
+            if record['local']['schema'] != expected_schema or record['local']['c0'] != 'exact':
+                raise SystemExit(f'{label} requires schema {expected_schema} and exact C0')
     ops=runpy.run_path(str(OPERATOR))
     if phase=='write-gate':
         now=datetime.now(timezone.utc)

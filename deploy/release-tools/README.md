@@ -166,6 +166,8 @@ s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on`，并去掉自动保存开�
 - 回滚：先 `--check-rollback 77`（同一 READ COMMITTED 快照下核对 `cj_traveler_profile.preferred_language IS NOT NULL` 与 `cj_message_receipt.demo_dialogue_locale` 非 `zh`/`en` 均为 0），先关闭 7 语种开关，再跑锁定版 `0077` down 回到 76 并恢复旧镜像、`backup.image.before`；有任一保留数据时停下并前向修复。
 - ABI 策略换代：`make-abi-policy.py` 未在本 PR 修改；上线前先确认香港现役策略摘要，再单独生成并安装 S27 策略副本。
 
+**S27.1 应用发布**按上文普通应用发布顺序执行。仅第 3、4、7 步改用 `s-build53-batch-stage.py --s27-1 PHASE S P R`，PHASE 依次为 `stage-permanent`、`write-gate`、`readback`。P 固定为 `3cfd83eea76c825b3e5323bffae64789d8aa4141`，S 取 S27 之后包含 `#3415` 保存拦截与 `#3535` 7 语种/记忆散文化 4 开关登记的受审 main 第一父链合并点（禁触迁移文件）。两套原证据均须 schema 77、C0 exact，R 末两位 30–99，29 分钟窗口仅供本次应用切换与冒烟。
+
 ### S26 历史记录（step76）
 
 从已核实的 72 一次应用 0073 到 0076，仅写一个 demo-schema76 签名锚点。当前脚本和验证项见下文 S26 模板及 ABI 策略。API 开关和来源核验入口禁止 Python 优化模式。
