@@ -218,11 +218,6 @@ struct LioToolsView: View {
                 .padding(.vertical, 18)
             }
             .lioPageCanvas()
-            // #2675: the root page hides its navigation bar, so scrolled content ran under the status bar. A bar
-            // material behind the status bar only, like the navigation bars of the pages it opens.
-            .safeAreaInset(edge: .top, spacing: 0) {
-                Color.clear.frame(height: 0).background(.bar, ignoresSafeAreaEdges: .top)
-            }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 // Grouped Tools already has Ask Lio in the floating tab bar. Keep the flat layout unchanged.
                 if !redesignGroups {
