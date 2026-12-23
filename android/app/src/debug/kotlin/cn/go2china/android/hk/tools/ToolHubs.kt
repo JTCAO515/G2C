@@ -92,7 +92,7 @@ internal fun Toolkit.Hub(page: Page) {
                 Entry(t("搜索起点或终点", "Find a pickup or destination"),
                     t("选择地点后可向司机出示中文地址", "Choose a place to show the driver its Chinese address")) { request(Tool.TaxiSearch) }
                 RideActions()
-                Entry(t("打车常用语", "Taxi phrases")) { open(Page.Cards) }
+                Entry(t("打车常用语", "Taxi phrases")) { open(Page.TaxiCards) }
             }
             Page.Nearby -> {
                 Entry(t("按地铁站查附近", "Search near a metro station"), t("在离线地图上选择车站", "Choose a station on an offline map")) { open(Page.Metro) }

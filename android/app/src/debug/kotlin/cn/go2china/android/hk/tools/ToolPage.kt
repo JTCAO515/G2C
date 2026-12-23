@@ -159,7 +159,10 @@ internal suspend fun Toolkit.perform(tool: Tool, values: Map<Field, String>, med
 internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap(), askPhoto: Boolean = false) {
     val scope = rememberCoroutineScope()
     val focus = LocalFocusManager.current
-    val values = remember { tool.fields.map { it to (initial[it] ?: taxi[it] ?: it.default()) }.toMutableStateMap() }
+    val route = path.last()
+    val values = remember {
+        tool.fields.map { it to (route.nearbyFilters[it] ?: initial[it] ?: taxi[it] ?: it.default()) }.toMutableStateMap()
+    }
     var media by remember { mutableStateOf<Media?>(null) }
     var receipt by remember { mutableStateOf<Receipt?>(null) }
     var consent by remember { mutableStateOf(false) }
@@ -172,7 +175,7 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
     for (field in tool.fields) {
         if (field == Period && values[Modes] == "flight") continue
         if (tool == Tool.Metro && field in initial) {
-            if (field == Station) Text(initial.getValue(field), style = MaterialTheme.typography.titleMedium)
+            if (field == Station) Text(route.stationName ?: initial.getValue(field), style = MaterialTheme.typography.titleMedium)
             continue
         }
         key(field) {
@@ -181,6 +184,9 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
                 if (tool == Tool.Speech && it != values[field]) media = null
                 values[field] = it
                 if (field == Pickup || field == Drop) taxi[field] = it
+                if (tool == Tool.Nearby && (field == Category || field == Radius)) {
+                    route.nearbyFilters = mapOf(Category to values.getValue(Category), Radius to values.getValue(Radius))
+                }
             }
         }
     }
@@ -345,8 +351,10 @@ internal fun Toolkit.ReceiptView(receipt: Receipt, laterTrain: Boolean = false) 
                             confirmButton = { TextButton({ showing = false }) { Text(t("完成", "Done")) } })
                     }
                     card.taxiPoint?.let { point ->
-                        if (path.getOrNull(path.size - 2)?.page == Page.Nearby) {
-                            TextButton(onClick = { request(Tool.Nearby, Center to point, Field.System to "GCJ-02") }) {
+                        val search = path.last()
+                        val parent = path.getOrNull(path.size - 2)?.page
+                        if (parent == Page.Nearby || parent == Page.Essentials) {
+                            TextButton(onClick = { chooseCentre(search, point) }) {
                                 Text(t("以此为中心搜索", "Search around here"))
                             }
                         } else Row {
@@ -362,7 +370,8 @@ internal fun Toolkit.ReceiptView(receipt: Receipt, laterTrain: Boolean = false) 
                 }
             }
         }
-        if (report.cards.any { it.taxiPoint != null } && path.getOrNull(path.size - 2)?.page != Page.Nearby) RideActions()
+        if (report.cards.any { it.taxiPoint != null } &&
+            path.getOrNull(path.size - 2)?.page !in listOf(Page.Nearby, Page.Essentials)) RideActions()
         if (selected.isNotEmpty()) {
             val amounts = selected.mapNotNull { it.unitPrice }
             Section(t("点单卡", "Order card"))

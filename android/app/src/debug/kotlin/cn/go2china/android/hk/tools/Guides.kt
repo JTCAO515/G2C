@@ -45,7 +45,7 @@ internal fun <T : Any> Toolkit.Bundled(path: String, parse: (JsonElement) -> T, 
 internal fun Toolkit.Guide(page: Page) {
     when (page) {
         Page.Payment -> Payment()
-        Page.Cards -> Phrases()
+        Page.Cards, Page.TaxiCards -> Phrases(taxiOnly = page == Page.TaxiCards)
         Page.Hubs -> Directory(true)
         Page.Sights -> Directory(false)
         Page.Reminders -> {
@@ -95,14 +95,14 @@ private fun Toolkit.Payment() {
 }
 
 @Composable
-private fun Toolkit.Phrases() {
+private fun Toolkit.Phrases(taxiOnly: Boolean) {
     val titles = linkedMapOf("help" to t("求助", "Help"), "dining" to t("点菜", "Dining"), "directions" to t("问路", "Directions"),
         "taxi" to t("打车", "Taxis"), "shopping" to t("购物", "Shopping"), "healthcare" to t("看病", "Seeing a doctor"),
         "business" to t("商务", "Business"))
     var category by remember { mutableIntStateOf(0) }
     var show by remember { mutableStateOf<Pair<String, String>?>(null) }
-    Tabs(titles.values.toList(), category) { category = it }
-    val id = titles.keys.elementAt(category)
+    if (!taxiOnly) Tabs(titles.values.toList(), category) { category = it }
+    val id = if (taxiOnly) "taxi" else titles.keys.elementAt(category)
     Bundled("phrases", { data ->
         data.asJsonArray.map { row -> row.asJsonArray.map { it.asString } }
     }) { phrases ->
@@ -113,8 +113,12 @@ private fun Toolkit.Phrases() {
     Entry(t("我的卡包", "My cards"), t("前往「我的」查看卡包，不会自动保存。", "Open Me to find your cards. Nothing is saved automatically.")) { nav.open(AppDestination.Me) }
     show?.let { (chinese, english) ->
         AlertDialog(onDismissRequest = { show = null },
-            title = { Text(chinese, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold) },
-            text = { Text(english) }, confirmButton = {
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Text(chinese, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+                    Text(english)
+                }
+            }, confirmButton = {
                 TextButton(onClick = { show = null }) { Text(t("完成", "Done")) }
             }, dismissButton = {
                 TextButton(onClick = { request(Tool.Speak, Field.Source to "zh", Field.Words to chinese) }) {

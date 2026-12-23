@@ -72,7 +72,8 @@ internal fun Toolkit.MetroGuide() {
                 }
                 OutlinedButton({ start = stop; query = ""; line = null }) { Text(t("设为起点，再选终点", "Start here, then pick destination")) }
                 if (stop.nearby) Entry(t("车站周边", "Near this station"), t("步行圈参考 · 800 米", "Within 800 m")) {
-                    request(Tool.Metro, Field.Station to stop.id, Field.MetroCity to map.city)
+                    if (client.isCurrent()) path.add(Route(Page.Request, Tool.Metro,
+                        mapOf(Field.Station to stop.id, Field.MetroCity to map.city), stationName = stop.name()))
                 } else Note(t("此站没有可用的周边查询。", "Nearby search unavailable at this station."))
             }
             Entry(t("输入已有车站编号", "Already have a station ID?")) { request(Tool.Metro, Field.MetroCity to city) }

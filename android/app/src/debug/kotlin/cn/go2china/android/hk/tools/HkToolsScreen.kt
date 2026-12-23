@@ -25,6 +25,8 @@ import cn.go2china.android.hk.tools.picks.LioPicksSection
 import cn.go2china.android.shell.*
 
 internal enum class Page(val zh: String, val en: String, val hint: String = "", val detail: String = "") {
+    Arrival("落地当天要办的事", "Arrival day"),
+    TaxiCards("打车常用语", "Taxi phrases"),
     Scan("扫一扫", "Scan"),
     Translate("翻译", "Translate"),
     Ride("打车", "Ride"),
@@ -49,8 +51,16 @@ internal enum class Page(val zh: String, val en: String, val hint: String = "", 
     fun title(zh: Boolean) = if (zh) this.zh else en
 }
 
-internal class Route(val page: Page, val tool: Tool? = null, val initial: Map<Field, String> = emptyMap()) {
+internal class Route(
+    val page: Page,
+    val tool: Tool? = null,
+    val initial: Map<Field, String> = emptyMap(),
+    val arrivalKey: String? = null,
+    val stationName: String? = null,
+) {
     val scroll = ScrollState(0)
+    var expandedStep by mutableStateOf<ArrivalStep?>(null)
+    var nearbyFilters = initial.filterKeys { it == Field.Category || it == Field.Radius }
 }
 
 internal class Toolkit(val client: HkClient, val language: String, val nav: AppNavigation) {
@@ -66,10 +76,24 @@ internal class Toolkit(val client: HkClient, val language: String, val nav: AppN
     fun request(tool: Tool, vararg initial: Pair<Field, String>) {
         if (client.isCurrent()) path.add(Route(Page.Request, tool, initial.toMap()))
     }
+
+    fun chooseCentre(search: Route, point: String) {
+        if (!client.isCurrent() || search.tool != Tool.TaxiSearch || path.lastOrNull() !== search) return
+        val parent = path.getOrNull(path.lastIndex - 1) ?: return
+        val location = parent.nearbyFilters + mapOf(Field.Center to point, Field.System to "GCJ-02")
+        when (parent.page) {
+            Page.Essentials -> {
+                back()
+                path[path.lastIndex] = Route(Page.Essentials, initial = location)
+            }
+            Page.Nearby -> path.add(Route(Page.Request, Tool.Nearby, location))
+            else -> Unit
+        }
+    }
 }
 
 @Composable
-internal fun HkToolsScreen(client: HkClient, language: String) {
+internal fun HkToolsScreen(client: HkClient, language: String, arrival: ToolkitArrival? = null) {
     val nav = LocalAppNavigation.current
     val kit = remember(client, language, nav) { Toolkit(client, language, nav) }
     LaunchedEffect(kit, nav.tool) {
@@ -81,9 +105,13 @@ internal fun HkToolsScreen(client: HkClient, language: String) {
         kit.open(page)
         nav.consumeTool()
     }
+    val checklist = kit.activeChecklist(arrival)
+    LaunchedEffect(kit, checklist?.key) {
+        kit.path.removeAll { it.page == Page.Arrival && it.arrivalKey != checklist?.key }
+    }
     val route = kit.path.lastOrNull()
     key(kit, route) {
-        if (route == null) kit.Home() else {
+        if (route == null) kit.Home(checklist) else {
             ImmersivePage()
             BackHandler(onBack = kit::back)
             Column(Modifier.fillMaxSize()) {
@@ -98,13 +126,20 @@ internal fun HkToolsScreen(client: HkClient, language: String) {
                     verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     with(kit) {
                         when (route.page) {
+                            Page.Arrival -> if (checklist != null && route.arrivalKey == checklist.key) ArrivalSteps(checklist, route)
                             Page.Metro -> MetroGuide()
                             Page.Face -> FaceToFace()
                             Page.Shop -> ShopNote()
                             Page.Request -> ToolPage(route.tool!!, route.initial)
                             Page.Currency -> ToolPage(Tool.Currency)
                             Page.Menu -> ToolPage(Tool.Menu)
-                            Page.Essentials -> ToolPage(Tool.Nearby, mapOf(Field.Category to "atm"))
+                            Page.Essentials -> {
+                                Entry(t("按地名选择搜索中心", "Choose a centre by place name"),
+                                    t("使用打车地点搜索，无需定位", "Use taxi place search without device location")) {
+                                    request(Tool.TaxiSearch)
+                                }
+                                ToolPage(Tool.Nearby, mapOf(Field.Category to "atm") + route.initial)
+                            }
                             Page.Scan, Page.Translate, Page.Nearby, Page.Transport, Page.Ride,
                             Page.Roadbook, Page.Lookup -> Hub(route.page)
                             else -> Guide(route.page)
@@ -119,7 +154,7 @@ internal fun HkToolsScreen(client: HkClient, language: String) {
 private val quick = listOf(Page.Scan, Page.Translate, Page.Ride, Page.Transport, Page.Roadbook, Page.Nearby)
 
 @Composable
-private fun Toolkit.Home() {
+private fun Toolkit.Home(checklist: Checklist?) {
     val groups = listOf(
         t("支付与换汇", "Money & Payments") to listOf(Page.Payment, Page.Currency),
         t("出行", "Getting around") to listOf(Page.Metro, Page.Reminders),
@@ -131,6 +166,7 @@ private fun Toolkit.Home() {
         verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(t("工具箱", "Toolkit"), Modifier.semantics { heading() },
             style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+        if (checklist != null) ArrivalBanner(checklist)
         val scale = LocalDensity.current.fontScale
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Section(t("快捷工具", "Quick access"))
