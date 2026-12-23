@@ -1,5 +1,8 @@
 package cn.go2china.android
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import cn.go2china.android.hk.core.*
 import cn.go2china.android.hk.me.ConsentKind
 import cn.go2china.android.hk.tools.ToolkitArrival
@@ -46,6 +49,13 @@ internal class ProbeClient(
     override fun isCurrent() = active
     fun close() { active = false }
 
+    var failEarlier by mutableStateOf(false)
+        private set
+
+    fun toggleEarlierFailure() {
+        if (isCurrent() && mode == ProbeMode.History) failEarlier = !failEarlier
+    }
+
     private val trips by lazy { ProbeTrips(mode) }
     private val messages by lazy {
         if (mode == ProbeMode.History && history != null) history.forOwner(scope) else ProbeMessages(mode, scope)
@@ -67,7 +77,12 @@ internal class ProbeClient(
                 mode != ProbeMode.Empty && mode != ProbeMode.Legacy -> trips.reply(request) ?: messages.reply(request)
                 else -> messages.reply(request)
             }
-            answer ?: other(request) ?: probeError(404, "offline_fixture_unavailable")
+            if (failEarlier && answer?.status == 200 && request.method == "GET" &&
+                request.path.startsWith("/v4/lio/timeline?") &&
+                request.path.substringAfter('?').split('&').any { it.startsWith("before=") }) {
+                failEarlier = false
+                probeError(503, "unavailable")
+            } else answer ?: other(request) ?: probeError(404, "offline_fixture_unavailable")
         } catch (_: IllegalArgumentException) {
             probeError(400, "invalid_request")
         }

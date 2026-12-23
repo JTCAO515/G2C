@@ -73,6 +73,10 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
                 Text(zh.copy("旅行情境", "Travel scenarios"), style = MaterialTheme.typography.titleLarge)
                 Text(zh.copy("仅使用本机示例。请勿输入个人信息。", "Local samples only. Please keep personal details out."),
                     style = MaterialTheme.typography.bodyMedium)
+                if (client?.mode == ProbeMode.History) Group {
+                    Option(zh.copy("J · 仅下次加载更早消息失败", "J · Fail the next earlier page once"),
+                        if (client.failEarlier) "✓" else null) { client.toggleEarlierFailure() }
+                }
                 Group {
                     for (sample in ProbeMode.entries) {
                         val name = ('A' + sample.ordinal).toString() + "   " + zh.copy(sample.zh, sample.en)

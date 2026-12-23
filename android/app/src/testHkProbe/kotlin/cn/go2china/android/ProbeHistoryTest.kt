@@ -107,6 +107,31 @@ class ProbeHistoryTest {
             calls.map { it.path }.filter { it.startsWith("/v4/lio/messages?") })
     }
 
+    @Test fun oneExplicitEarlierFailureIsScopedAndDoesNotAdvanceTheCursor() {
+        val client = login()
+        val service = chat(client)
+        val latest = service.refresh().page!!
+        val query = LioWire.timeline(latest.conversationId, latest.nextBefore!!)
+        client.toggleEarlierFailure()
+        assertEquals(400, client.execute(LioWire.timeline(before = "missing")).status)
+        assertEquals(latest.nextBefore, service.refresh().page!!.nextBefore)
+        assertTrue(client.failEarlier)
+        assertEquals(503, assertThrows(HkFailure::class.java) {
+            service.page(latest.conversationId, latest.nextBefore)
+        }.status)
+        assertFalse(client.failEarlier)
+        val previous = service.page(latest.conversationId, latest.nextBefore)
+        assertEquals("J06", previous.messages.first().text.take(3))
+        assertEquals("J25", previous.messages.last().text.take(3))
+        assertEquals(200, client.execute(query).status)
+        client.toggleEarlierFailure()
+        client.close()
+        assertEquals(200, login().execute(query).status)
+        val other = ProbeClient(ProbeMode.Empty)
+        other.toggleEarlierFailure()
+        assertFalse(other.failEarlier)
+    }
+
     @Test fun rejectForeignAndInvalidCursorsInsteadOfSilentlyStartingOver() {
         val client = login()
         val p = chat(client).page()
