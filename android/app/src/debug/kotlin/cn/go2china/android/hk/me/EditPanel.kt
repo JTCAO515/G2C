@@ -17,7 +17,7 @@ import kotlinx.coroutines.*
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
-private val topics = linkedMapOf(
+internal val topics = linkedMapOf(
     "plan_trip" to ("trip planning" to "规划行程"),"translate" to ("translation" to "翻译"),
     "pay_transport" to ("payment and transport" to "支付和交通"),"food" to ("food" to "餐饮"),
     "emergency" to ("emergencies" to "紧急求助"),
@@ -95,6 +95,11 @@ internal fun StoryText(profile: Profile?,error: Issue?,story: Story?,language: S
 @Composable
 internal fun ProfilePanel(api: MeApi,language: String,profile: Profile,
                           invitationSource: (Profile?) -> Unit,update: (Profile) -> Unit) {
+    val practice = LocalProfilePractice.current
+    if (practice != null) {
+        PracticeProfilePanel(practice,api,language,profile,invitationSource,update)
+        return
+    }
     val zh = language == "zh"
     fun t(en: String,ch: String) = if (zh) ch else en
     val work = rememberCoroutineScope()

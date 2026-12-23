@@ -6,15 +6,20 @@ import java.time.Instant
 import java.time.YearMonth
 import java.time.ZoneOffset
 
-private val helpCodes = setOf("plan_trip", "translate", "pay_transport", "food", "emergency")
-private val needCodes = setOf("vegetarian", "halal", "allergy", "reduced_mobility", "with_children", "with_seniors", "other")
+internal val helpCodes = setOf("plan_trip", "translate", "pay_transport", "food", "emergency")
+internal val needCodes = setOf("vegetarian", "halal", "allergy", "reduced_mobility", "with_children", "with_seniors", "other")
 private val textVersion = Regex("[A-Za-z0-9._:-]{1,64}")
 internal val avatars = setOf("panda", "monkey", "koi", "crane", "lantern", "xiaolongbao", "train", "teapot",
     "dragon", "rabbit", "cat", "yak", "tiger", "deer", "camel", "swallow")
 
+internal data class NeedConsent(val version: String,val recordedAt: Instant) {
+    override fun toString() = "NeedConsent(redacted)"
+}
+
 internal class Profile(
     val name: String?, val birth: String?, val help: Set<String>, val needs: Set<String>,
     val other: String?, val updated: Instant?, val minAge: Long,
+    val consents: Map<String,NeedConsent> = emptyMap(),
 )
 private fun String.clean(limit: Int) {
     require(isNotBlank() && this == trim() && codePointCount(0, length) <= limit && none { it.isISOControl() || it == '\u2028' || it == '\u2029' })
@@ -26,17 +31,21 @@ private fun checkMonth(value: String) {
 private fun profileReply(j: JsonObject): Profile = with(j) {
     exact("version","preferred_name","birth_year_month","help_with","needs","needs_other","updated_at","min_age")
     one("version", "ME-PROFILE.1")
-    val needs = list("needs").map {
+    val needs = linkedMapOf<String,NeedConsent>()
+    list("needs").forEach {
         with(it.obj().exact("code","consented_at","consent_text_version")) {
-            require(stamp("consented_at") != null && textVersion.matches(str("consent_text_version")))
-            str("code").also { code -> require(code in needCodes) }
+            val code = str("code")
+            require(code in needCodes && code !in needs)
+            val version = str("consent_text_version")
+            require(textVersion.matches(version))
+            needs[code] = NeedConsent(version,requireNotNull(stamp("consented_at")))
         }
     }
-    require(needs.distinct().size == needs.size)
     val other = optional("needs_other")?.also { it.clean(60) }
     require(other == null || "other" in needs)
     Profile(optional("preferred_name")?.also { it.clean(30) }, optional("birth_year_month")?.also(::checkMonth),
-        strings("help_with", helpCodes), needs.toSet(), other, stamp("updated_at"), number("min_age", 13).also { require(it <= 120) })
+        strings("help_with", helpCodes), needs.keys, other, stamp("updated_at"),
+        number("min_age", 13).also { require(it <= 120) }, needs)
 }
 
 internal sealed class ProfileEdit(val api: MeApi) {
