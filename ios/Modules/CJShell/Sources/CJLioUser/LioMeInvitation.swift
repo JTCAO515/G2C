@@ -388,7 +388,7 @@ private struct LioMeInvitationComposer: View {
             .frame(maxWidth: LioGlassMetrics.maxBarWidth)
             .padding(12).frame(maxWidth: .infinity)
         }
-        .background { LioMeCanvas() }
+        .lioPageCanvas()
         .toolbar(.hidden, for: .navigationBar)
         .lioHidesTabBar()
         .onChange(of: signature) {

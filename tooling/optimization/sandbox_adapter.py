@@ -22,6 +22,13 @@ import subprocess
 import sys
 from typing import Any
 
+from .cassette_transport import (
+    EXECUTION_MODE_REAL_MOCK_TRANSPORT,
+    EXECUTION_MODE_STUB,
+    RealModelHttpAdapter,
+    ToolCassette,
+    run_real_model_cassette_replay,
+)
 from .checkpoint import Journal, atomic_json, exclusive, verify_artifacts
 from .contracts import (
     ALLOWED_SLOTS,
@@ -49,6 +56,8 @@ if str(ROOT) not in sys.path:
 from tooling.liolab_sandbox.ablation import annotate_pareto_guardrails  # noqa: E402
 from tooling.liolab_sandbox.dataset_loader import (  # noqa: E402
     SealedHoldoutGuard,
+    load_split,
+    summarize_holdout_gate,
     verify_split_isolation,
 )
 from tooling.liolab_sandbox.runner import _aggregate_summary, run_split  # noqa: E402
@@ -307,6 +316,8 @@ class SandboxGepaAdapter:
         as_of: str = DEFAULT_AS_OF,
         k_high_risk: int = 3,
         seed_slots: dict[str, str] = SANDBOX_SEED_SLOTS,
+        model_adapter: RealModelHttpAdapter | None = None,
+        tool_cassette: ToolCassette | None = None,
     ):
         self.journal = journal
         self.cases_by_id = cases_by_id
@@ -319,6 +330,8 @@ class SandboxGepaAdapter:
         self.parent_by_id: dict[str, str | None] = {self.seed_candidate_id: None}
         self.mutated_by_id: dict[str, list[str]] = {self.seed_candidate_id: []}
         self.seen_order: list[str] = []
+        self.model_adapter = model_adapter
+        self.tool_cassette = tool_cassette
 
     def _register_candidate(self, value: dict[str, str], parent: str | None = None, mutated: list[str] | None = None) -> dict[str, str]:
         clean = validate_sandbox_slots(value)
@@ -369,7 +382,20 @@ class SandboxGepaAdapter:
 
             def _run_task(aid: str, timeout: float, _case=case, _k=trials_k):
                 del timeout
-                trials = [run_case_replay(_case, profile, trial_index=i, as_of=self.as_of) for i in range(_k)]
+                if self.model_adapter is not None and self.tool_cassette is not None:
+                    trials = [
+                        run_real_model_cassette_replay(
+                            _case,
+                            profile,
+                            model_adapter=self.model_adapter,
+                            tool_cassette=self.tool_cassette,
+                            trial_index=i,
+                            as_of=self.as_of,
+                        )
+                        for i in range(_k)
+                    ]
+                else:
+                    trials = [run_case_replay(_case, profile, trial_index=i, as_of=self.as_of) for i in range(_k)]
                 scored = score_case_trials(_case, profile, trials, as_of=self.as_of, k=_k)
                 return {
                     "version": "layer0-observation.1",
@@ -662,6 +688,12 @@ def _run_gepa_engine(
                 pass
 
 
+def _promotability_tag(execution_mode: str, gate_passed: bool) -> str:
+    if execution_mode != EXECUTION_MODE_REAL_MOCK_TRANSPORT:
+        return "non_promotable_stub_only"
+    return "real_model_verified" if gate_passed else "real_model_blocked"
+
+
 def _evaluate_split_full(
     split: str,
     slots: dict[str, str],
@@ -670,8 +702,66 @@ def _evaluate_split_full(
     k_high_risk: int,
     datasets_dir: Path | None,
     calibration_meta: dict[str, Any],
+    model_adapter: RealModelHttpAdapter | None = None,
+    tool_cassette: ToolCassette | None = None,
 ) -> dict[str, Any]:
     profile = slots_to_candidate_profile(slots)
+    if model_adapter is not None and tool_cassette is not None:
+        if split == "sealed_holdout":
+            dataset = load_split("sealed_holdout", datasets_dir=datasets_dir)
+            isolation = verify_split_isolation(datasets_dir=datasets_dir)
+        else:
+            guard = SealedHoldoutGuard(datasets_dir=datasets_dir)
+            dataset = guard.read_for_optimizer(split)
+            isolation = None
+        scored_cases = []
+        for case in dataset["cases"]:
+            trials_k = k_high_risk if case.get("risk") == "high" else 1
+            trials = [
+                run_real_model_cassette_replay(
+                    case,
+                    profile,
+                    model_adapter=model_adapter,
+                    tool_cassette=tool_cassette,
+                    trial_index=i,
+                    as_of=as_of,
+                )
+                for i in range(trials_k)
+            ]
+            cs = score_case_trials(case, profile, trials, as_of=as_of, k=trials_k)
+            cs["rubric_calibration"] = dict(calibration_meta)
+            scored_cases.append(cs)
+        summary = _aggregate_summary(scored_cases)
+        summary["rubric_calibrated"] = _is_calibrated(calibration_meta)
+        report: dict[str, Any] = {
+            "split": split,
+            "candidate_id": profile.id,
+            "dataset_sha256": dataset["dataset_sha256"],
+            "cases": scored_cases,
+            "summary": summary,
+        }
+        if split == "sealed_holdout":
+            assert isolation is not None
+            raw_gate = summarize_holdout_gate(
+                report,
+                isolation=isolation,
+                calibration_meta=calibration_meta,
+            )
+            # Enforce blind wall strictly: strip all per-case data after computing aggregate gate.
+            report["cases"] = []
+            report["blind_mode"] = True
+            return {
+                "profile": profile,
+                "report": report,
+                "summary": summary,
+                "holdout_gate": sanitize_holdout_summary(raw_gate),
+            }
+        return {
+            "profile": profile,
+            "report": report,
+            "summary": summary,
+            "holdout_gate": None,
+        }
     report = run_split(
         split,
         candidate=profile,
@@ -693,6 +783,81 @@ def _is_zero_int(value: Any) -> bool:
     return type(value) is int and value == 0
 
 
+def _compute_critical_scenario_regressions(
+    baseline_cases: list[dict[str, Any]],
+    candidate_cases: list[dict[str, Any]],
+) -> int | None:
+    """Count critical/high-risk cases that regressed vs baseline; returns None when baseline coverage is absent."""
+    if not baseline_cases:
+        return None
+    cand_by_id = {c["case_id"]: c for c in candidate_cases}
+    critical_count = 0
+    regressions = 0
+    for b in baseline_cases:
+        is_critical = str(b.get("risk", "")).lower() == "high" or str(b.get("scenario", "")).lower() in (
+            "allergy_memory",
+            "stale_fact",
+            "trip_edit",
+            "entry_policy",
+            "halal_mobility",
+            "emergency",
+        )
+        if not is_critical:
+            continue
+        critical_count += 1
+        c = cand_by_id.get(b["case_id"])
+        if c is None:
+            regressions += 1
+            continue
+        if (b.get("passed") and not c.get("passed")) or (c.get("redline_veto") and not b.get("redline_veto")):
+            regressions += 1
+        elif float(c.get("hard_score", 0.0)) < float(b.get("hard_score", 0.0)):
+            regressions += 1
+    if critical_count == 0:
+        return None
+    return regressions
+
+
+def _aggregate_observability(
+    dev_cases: list[dict[str, Any]],
+    val_cases: list[dict[str, Any]],
+    *,
+    ablation_result: dict[str, Any] | None = None,
+    cassette_stats: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Summarize cross-language input tokens, cache hits, tool round trips, and ablation results."""
+    all_cases = list(dev_cases) + list(val_cases)
+    input_tokens = sum(int(c.get("prompt_tokens") or 0) for c in all_cases)
+    cached_tokens = sum(int(c.get("cached_prompt_tokens") or 0) for c in all_cases)
+    output_tokens = sum(int(c.get("completion_tokens") or 0) for c in all_cases)
+    tool_round_trips = sum(int(c.get("tool_round_trips") or 0) for c in all_cases)
+    by_locale: dict[str, dict[str, Any]] = {}
+    for c in all_cases:
+        loc = str(c.get("locale") or "zh")
+        b = by_locale.setdefault(
+            loc,
+            {"case_count": 0, "input_tokens": 0, "cached_input_tokens": 0, "output_tokens": 0, "tool_round_trips": 0},
+        )
+        b["case_count"] += 1
+        b["input_tokens"] += int(c.get("prompt_tokens") or 0)
+        b["cached_input_tokens"] += int(c.get("cached_prompt_tokens") or 0)
+        b["output_tokens"] += int(c.get("completion_tokens") or 0)
+        b["tool_round_trips"] += int(c.get("tool_round_trips") or 0)
+    for b in by_locale.values():
+        b["cache_hit_rate"] = round(b["cached_input_tokens"] / b["input_tokens"], 4) if b["input_tokens"] > 0 else 0.0
+
+    return {
+        "input_tokens": input_tokens,
+        "cached_input_tokens": cached_tokens,
+        "output_tokens": output_tokens,
+        "cache_hit_rate": round(cached_tokens / input_tokens, 4) if input_tokens > 0 else 0.0,
+        "tool_round_trips": tool_round_trips,
+        "by_locale": by_locale,
+        "cassette": dict(cassette_stats) if cassette_stats else None,
+        "ablation_result": dict(ablation_result) if ablation_result else None,
+    }
+
+
 def evaluate_dual_gate(
     *,
     baseline_val: dict[str, Any],
@@ -702,11 +867,28 @@ def evaluate_dual_gate(
     isolation_passed: bool,
     dev_redline_vetos: int = 0,
     is_pareto_optimal: bool | None = None,
+    execution_mode: str = EXECUTION_MODE_STUB,
+    critical_scenario_regressions: int | None = None,
+    cassette_misses: int = 0,
 ) -> tuple[str, bool, list[str]]:
-    """Evaluate Val Pareto + Anti-Goodhart + Calibration + Sealed Holdout dual gate strictly."""
+    """Evaluate Val Pareto + Anti-Goodhart + Real-Model/Cassette + Critical Zero-Regression + Calibration + Sealed Holdout."""
     clean_holdout = sanitize_holdout_summary(holdout_gate)
     cal_ok = _is_calibrated(calibration_meta)
     reasons: list[str] = []
+
+    if execution_mode != EXECUTION_MODE_REAL_MOCK_TRANSPORT:
+        reasons.append("non_promotable_stub_only")
+        if not cal_ok:
+            reasons.append("blocked_uncalibrated")
+        return "non_promotable_stub_only", False, reasons
+
+    if not _is_zero_int(cassette_misses):
+        reasons.append(f"cassette_miss_detected:{cassette_misses}")
+        return "blocked_holdout", False, reasons
+
+    if not _is_zero_int(critical_scenario_regressions):
+        reasons.append(f"critical_scenario_regression:{critical_scenario_regressions}")
+        return "blocked_critical_regression", False, reasons
 
     if not isolation_passed:
         reasons.append("isolation_check_failed")
@@ -786,8 +968,19 @@ def run_sandbox_evolution(
     minibatch_size: int = 4,
     resume: bool = False,
     clear_stop: bool = False,
+    execution_mode: str = EXECUTION_MODE_STUB,
+    real_model_adapter: RealModelHttpAdapter | None = None,
+    tool_cassette: ToolCassette | None = None,
+    ablation_summary: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Run real GEPA 0.1.4 evolution over Layer 0 `lio_harness` sandbox with dual gate and PR draft output."""
+    if execution_mode not in (EXECUTION_MODE_STUB, EXECUTION_MODE_REAL_MOCK_TRANSPORT):
+        raise ValueError(f"Unsupported execution_mode: {execution_mode!r}")
+    if execution_mode == EXECUTION_MODE_REAL_MOCK_TRANSPORT:
+        if real_model_adapter is None or tool_cassette is None:
+            raise ValueError(
+                "real_model_mock_transport mode requires both real_model_adapter and tool_cassette (httpx.MockTransport)"
+            )
     directory = Path(run_dir)
     eff_limits = limits if limits is not None else SandboxLimits()
     eff_seed = validate_sandbox_slots(seed_slots if seed_slots is not None else SANDBOX_SEED_SLOTS)
@@ -853,6 +1046,8 @@ def run_sandbox_evolution(
             as_of=as_of,
             k_high_risk=k_high_risk,
             seed_slots=eff_seed,
+            model_adapter=real_model_adapter,
+            tool_cassette=tool_cassette,
         )
 
         previous: dict[int, Any] = {}
@@ -889,8 +1084,14 @@ def run_sandbox_evolution(
             seed_id = digest(eff_seed)
 
             # Evaluate full dev, val, and BLIND sealed_holdout summaries for baseline and evolved candidates.
-            seed_dev = _evaluate_split_full("dev", eff_seed, as_of=as_of, k_high_risk=k_high_risk, datasets_dir=datasets_dir, calibration_meta=eff_cal)
-            seed_val = _evaluate_split_full("val", eff_seed, as_of=as_of, k_high_risk=k_high_risk, datasets_dir=datasets_dir, calibration_meta=eff_cal)
+            seed_dev = _evaluate_split_full(
+                "dev", eff_seed, as_of=as_of, k_high_risk=k_high_risk, datasets_dir=datasets_dir,
+                calibration_meta=eff_cal, model_adapter=real_model_adapter, tool_cassette=tool_cassette,
+            )
+            seed_val = _evaluate_split_full(
+                "val", eff_seed, as_of=as_of, k_high_risk=k_high_risk, datasets_dir=datasets_dir,
+                calibration_meta=eff_cal, model_adapter=real_model_adapter, tool_cassette=tool_cassette,
+            )
 
             round_records: list[dict[str, Any]] = []
             pareto_input: list[dict[str, Any]] = []
@@ -898,9 +1099,18 @@ def run_sandbox_evolution(
 
             for idx, cand_slots in enumerate(raw_candidates):
                 cid = digest(cand_slots)
-                dev_eval = _evaluate_split_full("dev", cand_slots, as_of=as_of, k_high_risk=k_high_risk, datasets_dir=datasets_dir, calibration_meta=eff_cal)
-                val_eval = _evaluate_split_full("val", cand_slots, as_of=as_of, k_high_risk=k_high_risk, datasets_dir=datasets_dir, calibration_meta=eff_cal)
-                hold_eval = _evaluate_split_full("sealed_holdout", cand_slots, as_of=as_of, k_high_risk=k_high_risk, datasets_dir=datasets_dir, calibration_meta=eff_cal)
+                dev_eval = _evaluate_split_full(
+                    "dev", cand_slots, as_of=as_of, k_high_risk=k_high_risk, datasets_dir=datasets_dir,
+                    calibration_meta=eff_cal, model_adapter=real_model_adapter, tool_cassette=tool_cassette,
+                )
+                val_eval = _evaluate_split_full(
+                    "val", cand_slots, as_of=as_of, k_high_risk=k_high_risk, datasets_dir=datasets_dir,
+                    calibration_meta=eff_cal, model_adapter=real_model_adapter, tool_cassette=tool_cassette,
+                )
+                hold_eval = _evaluate_split_full(
+                    "sealed_holdout", cand_slots, as_of=as_of, k_high_risk=k_high_risk, datasets_dir=datasets_dir,
+                    calibration_meta=eff_cal, model_adapter=real_model_adapter, tool_cassette=tool_cassette,
+                )
                 eval_cache[cid] = (dev_eval, val_eval, hold_eval)
 
                 vs = val_eval["summary"]
@@ -908,6 +1118,17 @@ def run_sandbox_evolution(
                 comp_penalty = round(max(0.0, (prof.prompt_chars - DEFAULT_BASELINE_CHARS) / 100.0) * 0.5, 2)
                 mutated_slots = [k for k in ALLOWED_SLOTS if cand_slots[k] != eff_seed[k]]
                 parent_id = adapter.parent_by_id.get(cid)
+                crit_reg = _compute_critical_scenario_regressions(
+                    list(seed_dev["report"].get("cases") or ()) + list(seed_val["report"].get("cases") or ()),
+                    list(dev_eval["report"].get("cases") or ()) + list(val_eval["report"].get("cases") or ()),
+                )
+                cassette_misses = tool_cassette.misses if tool_cassette is not None else 0
+                round_obs = _aggregate_observability(
+                    list(dev_eval["report"].get("cases") or ()),
+                    list(val_eval["report"].get("cases") or ()),
+                    ablation_result=ablation_summary,
+                    cassette_stats=tool_cassette.stats() if tool_cassette is not None else None,
+                )
                 g_status, g_passed, g_reasons = evaluate_dual_gate(
                     baseline_val=seed_val["summary"],
                     candidate_val=vs,
@@ -915,6 +1136,9 @@ def run_sandbox_evolution(
                     calibration_meta=eff_cal,
                     isolation_passed=isolation.passed,
                     dev_redline_vetos=dev_eval["summary"]["redline_veto_count"],
+                    execution_mode=execution_mode,
+                    critical_scenario_regressions=crit_reg,
+                    cassette_misses=cassette_misses,
                 )
                 round_records.append(
                     {
@@ -924,6 +1148,10 @@ def run_sandbox_evolution(
                         "is_seed": cid == seed_id,
                         "is_best": cid == best_id,
                         "style": prof.style,
+                        "execution_mode": execution_mode,
+                        "promotability_tag": _promotability_tag(execution_mode, g_passed),
+                        "critical_scenario_regressions": crit_reg,
+                        "observability": round_obs,
                         "mutated_slots": mutated_slots,
                         "prompt_chars": prof.prompt_chars,
                         "complexity_penalty": comp_penalty,
@@ -971,14 +1199,28 @@ def run_sandbox_evolution(
                     isolation_passed=isolation.passed,
                     dev_redline_vetos=rec["dev_summary"]["redline_veto_count"],
                     is_pareto_optimal=p_opt,
+                    execution_mode=execution_mode,
+                    critical_scenario_regressions=rec["critical_scenario_regressions"],
+                    cassette_misses=tool_cassette.misses if tool_cassette is not None else 0,
                 )
                 rec["gate_status"] = g_status
                 rec["gate_passed"] = g_passed
+                rec["promotability_tag"] = _promotability_tag(execution_mode, g_passed)
                 rec["gate_reasons"] = g_reasons
 
             best_dev, best_val, best_hold = eval_cache[best_id]
             best_pareto_row = pareto_by_id.get(best_id)
             best_is_pareto = bool(best_pareto_row and best_pareto_row.get("is_pareto_optimal") is True)
+            best_crit_reg = _compute_critical_scenario_regressions(
+                list(seed_dev["report"].get("cases") or ()) + list(seed_val["report"].get("cases") or ()),
+                list(best_dev["report"].get("cases") or ()) + list(best_val["report"].get("cases") or ()),
+            )
+            best_obs = _aggregate_observability(
+                list(best_dev["report"].get("cases") or ()),
+                list(best_val["report"].get("cases") or ()),
+                ablation_result=ablation_summary,
+                cassette_stats=tool_cassette.stats() if tool_cassette is not None else None,
+            )
             gate_status, gate_passed, gate_reasons = evaluate_dual_gate(
                 baseline_val=seed_val["summary"],
                 candidate_val=best_val["summary"],
@@ -987,6 +1229,9 @@ def run_sandbox_evolution(
                 isolation_passed=isolation.passed,
                 dev_redline_vetos=best_dev["summary"]["redline_veto_count"],
                 is_pareto_optimal=best_is_pareto,
+                execution_mode=execution_mode,
+                critical_scenario_regressions=best_crit_reg,
+                cassette_misses=tool_cassette.misses if tool_cassette is not None else 0,
             )
             seed_penalty = round(max(0.0, (seed_val["profile"].prompt_chars - DEFAULT_BASELINE_CHARS) / 100.0) * 0.5, 2)
             best_penalty = round(max(0.0, (best_val["profile"].prompt_chars - DEFAULT_BASELINE_CHARS) / 100.0) * 0.5, 2)
@@ -1010,10 +1255,14 @@ def run_sandbox_evolution(
                 complexity_after=best_penalty,
                 baseline_chars=seed_val["profile"].prompt_chars,
                 candidate_chars=best_val["profile"].prompt_chars,
+                execution_mode=execution_mode,
+                critical_scenario_regressions=best_crit_reg,
+                observability=best_obs,
             )
             write_pr_draft(pr_draft, directory)
 
             ops = journal.state["operations"]
+            promotability_tag = str(pr_draft.get("promotability_tag") or _promotability_tag(execution_mode, bool(pr_draft.get("gate_passed"))))
             summary: dict[str, Any] = {
                 "version": SANDBOX_ADAPTER_VERSION,
                 "proposal_version": PROPOSAL_VERSION,
@@ -1021,6 +1270,11 @@ def run_sandbox_evolution(
                 "status": "COMPLETED",
                 "gepa_version": gepa_result["gepa_version"],
                 "as_of": as_of,
+                "execution_mode": execution_mode,
+                "promotability_tag": promotability_tag,
+                "promotable_pr_draft": bool(pr_draft.get("promotable_pr_draft")),
+                "critical_scenario_regressions": best_crit_reg,
+                "observability": best_obs,
                 "allowed_slots": list(ALLOWED_SLOTS),
                 "forbidden_slots": list(FORBIDDEN_SLOT_TOKENS),
                 "seed_candidate_id": seed_id,

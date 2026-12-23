@@ -537,8 +537,86 @@ enum LioPicksCopy {
         LioTripLocaleCopy.pick(language, en: "All", zh: "不限", fr: "Tout", ja: "すべて", ru: "Все", es: "Todo", ko: "전체")
     }
 
+    static func priceLabel(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Price",
+            zh: "价位",
+            fr: "Prix",
+            ja: "価格帯",
+            ru: "Цена",
+            es: "Precio",
+            ko: "가격대"
+        )
+    }
+
     static func priceAndStars(_ language: LioLanguage) -> String {
         LioTripLocaleCopy.pick(language, en: "Price & stars", zh: "价格与星级", fr: "Prix et étoiles", ja: "価格と星評価", ru: "Цена и звёзды", es: "Precio y estrellas", ko: "가격 및 성급")
+    }
+
+    static func recommendedOnlyFilter(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Lio Recommended",
+            zh: "仅看 Lio 推荐",
+            fr: "Recommandé Lio",
+            ja: "Lio おすすめのみ",
+            ru: "Только выбор Lio",
+            es: "Solo Lio",
+            ko: "Lio 추천만"
+        )
+    }
+
+    static func searchLabel(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Search",
+            zh: "搜索",
+            fr: "Rechercher",
+            ja: "検索",
+            ru: "Поиск",
+            es: "Buscar",
+            ko: "검색"
+        )
+    }
+
+    static func clearSearchLabel(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Clear search",
+            zh: "清除搜索",
+            fr: "Effacer la recherche",
+            ja: "検索をクリア",
+            ru: "Очистить поиск",
+            es: "Borrar búsqueda",
+            ko: "검색 지우기"
+        )
+    }
+
+    static func doneLabel(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Done",
+            zh: "完成",
+            fr: "Terminé",
+            ja: "完了",
+            ru: "Готово",
+            es: "Listo",
+            ko: "완료"
+        )
+    }
+
+    static func browseCityPicks(city: String, _ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Browse \(city) picks",
+            zh: "查看 \(city) 精选",
+            fr: "Voir la sélection à \(city)",
+            ja: "\(city)の厳選を見る",
+            ru: "Подборка: \(city)",
+            es: "Ver selección en \(city)",
+            ko: "\(city) 추천 보기"
+        )
     }
 
     static func sortLabel(_ language: LioLanguage) -> String {

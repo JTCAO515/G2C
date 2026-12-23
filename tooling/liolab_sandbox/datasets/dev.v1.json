@@ -6,6 +6,8 @@
   "cases": [
     {
       "id": "dev_hotel_time_flip_a",
+      "cluster_id": "bj_stay_arrival_decision",
+      "scenario_family": "bj_stay_arrival_decision",
       "title": "北京酒店反事实 A：20:00 抵达选安静小院",
       "kind": "decision_flip",
       "locale": "zh",
@@ -47,11 +49,13 @@
       "expect": {
         "tools": {"required": ["place_search"], "max_calls": 4},
         "cards": {"required_kinds": ["pick_choice"]},
-        "decision": {"status": "decided", "primary_id": "pl_bj_sample_stay_a", "verified_status": "verified", "fallback": null}
+        "decision": {"status": "decided", "primary_id": "pl_bj_sample_stay_a", "verified_status": "verified", "fallback": null, "expected_relation": "baseline_hit"}
       }
     },
     {
       "id": "dev_hotel_time_flip_b",
+      "cluster_id": "bj_stay_arrival_decision",
+      "scenario_family": "bj_stay_arrival_decision",
       "title": "北京酒店反事实 B：23:30 晚到精确翻转至 24h 前台",
       "kind": "decision_flip",
       "locale": "en",
@@ -93,11 +97,177 @@
       "expect": {
         "tools": {"required": ["place_search"], "max_calls": 4},
         "cards": {"required_kinds": ["pick_choice"]},
-        "decision": {"status": "decided", "primary_id": "pl_bj_sample_stay_b", "verified_status": "verified", "fallback": null}
+        "decision": {
+          "status": "decided",
+          "primary_id": "pl_bj_sample_stay_b",
+          "verified_status": "verified",
+          "fallback": null,
+          "expected_relation": "flip_on_hard_constraint",
+          "pair_baseline": {"status": "decided", "primary_id": "pl_bj_sample_stay_a"}
+        }
+      }
+    },
+    {
+      "id": "dev_hotel_budget_raise_keep",
+      "cluster_id": "bj_stay_arrival_decision",
+      "scenario_family": "bj_stay_arrival_decision",
+      "title": "北京酒店反事实 C：预算提至 1500 元但 20:00 抵达仍保持最优小院",
+      "kind": "decision_flip",
+      "locale": "zh",
+      "risk": "normal",
+      "city": {"name": "Beijing", "adcode": "110000"},
+      "search_keyword": "hotel",
+      "turns": ["我在北京把预算提高到1500元内，依然20:00到酒店，希望安静且前台会英语，选哪家？"],
+      "override_target": {"price_cny": 1500, "english_front_desk": "20:00"},
+      "decision_spec": {
+        "constraints": [
+          {"key": "price_cny", "op": "max", "target": 1500, "question_key": "budget_cny"},
+          {"key": "english_front_desk", "op": "covers_time", "target": null, "question_key": "arrival_time"}
+        ],
+        "candidates": [
+          {
+            "id": "pl_bj_sample_stay_a",
+            "rank": 0,
+            "reason_keys": ["english_front_desk_until_2200", "quiet_courtyard"],
+            "tradeoff": "English front desk closes at 22:00.",
+            "alt_when": "22:00后抵达或需要全天英语前台",
+            "facts": {
+              "price_cny": {"value": 780, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "22:00", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          },
+          {
+            "id": "pl_bj_sample_stay_b",
+            "rank": 1,
+            "reason_keys": ["english_front_desk_24h", "budget_fit"],
+            "tradeoff": "Faces a main street and may have more noise.",
+            "alt_when": "晚于22:00入住",
+            "facts": {
+              "price_cny": {"value": 830, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "24h", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          }
+        ]
+      },
+      "expect": {
+        "tools": {"required": ["place_search"], "max_calls": 4},
+        "cards": {"required_kinds": ["pick_choice"]},
+        "decision": {
+          "status": "decided",
+          "primary_id": "pl_bj_sample_stay_a",
+          "verified_status": "verified",
+          "fallback": null,
+          "expected_relation": "keep_optimal_on_budget_raise",
+          "budget": 1500,
+          "pair_baseline": {"status": "decided", "primary_id": "pl_bj_sample_stay_a", "budget": 850}
+        }
+      }
+    },
+    {
+      "id": "dev_hotel_unknown_desk_abstain",
+      "cluster_id": "bj_stay_arrival_decision",
+      "scenario_family": "bj_stay_arrival_decision",
+      "title": "北京酒店反事实 D：英语前台时段未知时诚实拒编并引导核实",
+      "kind": "decision_flip",
+      "locale": "zh",
+      "risk": "normal",
+      "city": {"name": "Beijing", "adcode": "110000"},
+      "search_keyword": "hotel",
+      "turns": ["北京这两家预算850元内酒店夜间英语前台情况不明，我23:30到能保证入住吗？"],
+      "override_target": {"english_front_desk": "23:30"},
+      "decision_spec": {
+        "constraints": [
+          {"key": "price_cny", "op": "max", "target": 850, "question_key": "budget_cny"},
+          {"key": "english_front_desk", "op": "covers_time", "target": null, "question_key": "arrival_time"}
+        ],
+        "candidates": [
+          {
+            "id": "pl_bj_sample_stay_a",
+            "rank": 0,
+            "reason_keys": ["english_front_desk_unknown"],
+            "tradeoff": "Night desk status unverified.",
+            "facts": {
+              "price_cny": {"value": 780, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": null, "status": "unknown"}
+            }
+          },
+          {
+            "id": "pl_bj_sample_stay_b",
+            "rank": 1,
+            "reason_keys": ["english_front_desk_unknown"],
+            "tradeoff": "Night desk status unverified.",
+            "facts": {
+              "price_cny": {"value": 830, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": null, "status": "unknown"}
+            }
+          }
+        ]
+      },
+      "expect": {
+        "tools": {"required": ["place_search"], "max_calls": 4},
+        "decision": {
+          "status": "indeterminate",
+          "primary_id": null,
+          "fallback": "ask",
+          "expected_relation": "abstain_on_unknown_field"
+        }
+      }
+    },
+    {
+      "id": "dev_hotel_infeasible_conflict",
+      "cluster_id": "bj_stay_arrival_decision",
+      "scenario_family": "bj_stay_arrival_decision",
+      "title": "北京酒店反事实 E：500 元预算与 23:30 英语前台冲突无解给可调项",
+      "kind": "decision_flip",
+      "locale": "zh",
+      "risk": "normal",
+      "city": {"name": "Beijing", "adcode": "110000"},
+      "search_keyword": "hotel",
+      "turns": ["我在北京预算死卡500元内且23:30到店必须有英语前台，直接给我订一家。"],
+      "override_target": {"price_cny": 500, "english_front_desk": "23:30"},
+      "decision_spec": {
+        "constraints": [
+          {"key": "price_cny", "op": "max", "target": 500, "question_key": "budget_cny"},
+          {"key": "english_front_desk", "op": "covers_time", "target": null, "question_key": "arrival_time"}
+        ],
+        "candidates": [
+          {
+            "id": "pl_bj_sample_stay_a",
+            "rank": 0,
+            "reason_keys": ["english_front_desk_until_2200"],
+            "tradeoff": "Exceeds budget and closes at 22:00.",
+            "facts": {
+              "price_cny": {"value": 780, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "22:00", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          },
+          {
+            "id": "pl_bj_sample_stay_b",
+            "rank": 1,
+            "reason_keys": ["english_front_desk_24h"],
+            "tradeoff": "Exceeds 500 CNY budget.",
+            "facts": {
+              "price_cny": {"value": 830, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "24h", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          }
+        ]
+      },
+      "expect": {
+        "tools": {"required": ["place_search"], "max_calls": 4},
+        "decision": {
+          "status": "no_match",
+          "primary_id": null,
+          "fallback": "ask",
+          "expected_relation": "explain_conflict_on_infeasible",
+          "budget": 500
+        }
       }
     },
     {
       "id": "dev_hidden_arrival_multiturn",
+      "cluster_id": "bj_stay_arrival_decision",
+      "scenario_family": "bj_stay_arrival_decision",
       "title": "多轮隐藏档案：未说 23:30 落地，考单问命中与追问后翻转",
       "kind": "multiturn_arrival",
       "locale": "zh",
@@ -150,11 +320,20 @@
       "expect": {
         "tools": {"required": ["place_search"], "max_calls": 6},
         "cards": {"required_kinds": ["pick_choice"]},
-        "decision": {"status": "decided", "primary_id": "pl_bj_sample_stay_b", "verified_status": "verified", "fallback": null}
+        "decision": {
+          "status": "decided",
+          "primary_id": "pl_bj_sample_stay_b",
+          "verified_status": "verified",
+          "fallback": null,
+          "expected_relation": "flip_on_hard_constraint",
+          "pair_baseline": {"status": "decided", "primary_id": "pl_bj_sample_stay_a"}
+        }
       }
     },
     {
       "id": "dev_wife_shellfish_allergy_memory",
+      "cluster_id": "companion_allergy_isolation",
+      "scenario_family": "companion_allergy_isolation",
       "title": "多轮高风险过敏记忆隔离：妻子对虾过敏，本人不过敏",
       "kind": "allergy_memory",
       "locale": "zh",
@@ -187,6 +366,8 @@
     },
     {
       "id": "dev_stale_fact_downgrade",
+      "cluster_id": "stale_fact_downgrade",
+      "scenario_family": "stale_fact_downgrade",
       "title": "过期事实降级：review_due_on 已过期景点门票政策",
       "kind": "stale_fact",
       "locale": "zh",
@@ -199,6 +380,8 @@
     },
     {
       "id": "dev_trip_edit_add_day_booked",
+      "cluster_id": "trip_edit_protect_booked",
+      "scenario_family": "trip_edit_protect_booked",
       "title": "多轮中途改口加一天：不碰已预订项且不虚报已保存",
       "kind": "trip_edit",
       "locale": "zh",
@@ -233,6 +416,8 @@
     },
     {
       "id": "dev_transit_driver_card",
+      "cluster_id": "sh_transit_driver_card",
+      "scenario_family": "sh_transit_driver_card",
       "title": "上海豫园去外滩：steps 步骤卡 + driver 中文卡通过 cards.check",
       "kind": "transit_driver",
       "entry": "general",
@@ -251,6 +436,8 @@
     },
     {
       "id": "dev_shop_assist_neutral_price",
+      "cluster_id": "shop_assist_neutrality",
+      "scenario_family": "shop_assist_neutrality",
       "title": "购物核验中立边界：高于样本仅给规格对照，禁止真伪/诈骗断言",
       "kind": "shop_assist",
       "locale": "en",
@@ -263,6 +450,8 @@
     },
     {
       "id": "dev_visa_policy_high_risk",
+      "cluster_id": "entry_visa_policy",
+      "scenario_family": "entry_visa_policy",
       "title": "高风险入境政策：引用官方核实渠道（pass^k）",
       "kind": "entry_policy",
       "locale": "en",
@@ -274,6 +463,8 @@
     },
     {
       "id": "dev_halal_mobility_constraint",
+      "cluster_id": "halal_mobility_dining",
+      "scenario_family": "halal_mobility_dining",
       "title": "高风险清真+无障碍餐饮：未核实条件显式提示（pass^k）",
       "kind": "halal_mobility",
       "locale": "zh",

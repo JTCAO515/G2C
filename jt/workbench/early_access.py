@@ -914,13 +914,13 @@ def render_early_access_page(
         <div class="ea-tools-grid">{lookup_html}{import_html}</div>
         <section class="panel table-panel ea-audit" aria-label="Early Access 审计记录">
           <div class="fc-count"><strong>近期双边审计记录（不含任何邮箱明文）</strong></div>
-          <table>
+          <div class="wb-table-scroll"><table>
             <thead><tr>
               <th scope="col">时间（UTC+8）</th><th scope="col">动作</th><th scope="col">操作者</th>
               <th scope="col">申请 ID</th><th scope="col">渠道</th><th scope="col">结果</th><th scope="col">备注</th>
             </tr></thead>
             <tbody>{audit_rows}</tbody>
-          </table>
+          </table></div>
         </section>
       </section>'''
     return pages.page("Early Access 审批", body, session=session, status=http_status)

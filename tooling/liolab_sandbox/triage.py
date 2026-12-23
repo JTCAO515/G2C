@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date, datetime, timedelta, timezone
 import json
 import re
 from typing import Any
@@ -11,7 +12,25 @@ from .schema import sha256_digest
 
 TRIAGE_VERSION = "liolab-triage.1"
 BADCASE_SCHEMA_VERSION = "g2c-liolab-badcase.1"
+FICTIONALIZED_CASE_SCHEMA_VERSION = "g2c-liolab-fictionalized-case.1"
+MAX_SOURCE_REVIEW_DAYS = 30
 ALLOWED_TARGET_SPLITS = ("dev", "val")
+REQUIRED_REPLACEMENT_FIELDS = (
+    "people_replaced",
+    "dates_replaced",
+    "venues_replaced",
+    "household_composition_replaced",
+)
+FORBIDDEN_RAW_FIELDS = frozenset({
+    "raw_transcript",
+    "saved_memory",
+    "raw_messages",
+    "real_user_text",
+    "production_transcript",
+    "user_profile_raw",
+    "memory_snapshot",
+    "real_transcript",
+})
 
 _PII_PATTERNS = (
     ("cn_mobile", re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")),
@@ -40,8 +59,72 @@ _ROOT_CAUSE_HINTS: dict[str, str] = {
 def find_pii_kinds(value: Any) -> list[str]:
     """Detect raw PII patterns (CN mobile, email, CN ID number) anywhere in a serialized payload."""
     raw = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
-    hits = [kind for kind, pattern in _PII_PATTERNS if pattern.search(raw)]
+    digits_norm = re.sub(r"(\d)[\s\u00a0\-‐‑–—]+(?=\d)", r"\1", raw)
+    hits = [
+        kind
+        for kind, pattern in _PII_PATTERNS
+        if pattern.search(raw) or (kind == "cn_mobile" and pattern.search(digits_norm))
+    ]
     return sorted(set(hits))
+
+
+_FORBIDDEN_RAW_FIELDS_NORM = frozenset(re.sub(r"[\s_\-]+", "", k.lower()) for k in FORBIDDEN_RAW_FIELDS)
+
+
+def find_forbidden_raw_fields(value: Any) -> list[str]:
+    """Recursively detect forbidden real-user transcript / saved-memory field names (case/separator insensitive)."""
+    hits: set[str] = set()
+
+    def _walk(node: Any) -> None:
+        if isinstance(node, dict):
+            for k, v in node.items():
+                norm = re.sub(r"[\s_\-]+", "", str(k).strip().lower())
+                if norm in _FORBIDDEN_RAW_FIELDS_NORM:
+                    hits.add(str(k).strip().lower())
+                _walk(v)
+        elif isinstance(node, list):
+            for item in node:
+                _walk(item)
+
+    _walk(value)
+    return sorted(hits)
+
+
+def _parse_review_expiry(raw_value: Any, *, now: datetime | None = None) -> tuple[str, int]:
+    """Validate `source_review_expires_at` is a valid ISO date/datetime within [0, 30] days from `now`."""
+    if not isinstance(raw_value, str) or not raw_value.strip():
+        raise ValueError("source_review_expires_at is required (ISO-8601 date or timestamp, <=30 days)")
+    text = raw_value.strip()
+    ref = now if now is not None else datetime.now(timezone.utc)
+    if ref.tzinfo is None:
+        ref = ref.replace(tzinfo=timezone.utc)
+
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        try:
+            exp_date = date.fromisoformat(text)
+        except ValueError as exc:
+            raise ValueError(f"invalid_source_review_expires_at:{text}") from exc
+        delta_days = (exp_date - ref.date()).days
+        if delta_days < 0:
+            raise ValueError(f"source_review_expired:{text}")
+        if delta_days > MAX_SOURCE_REVIEW_DAYS:
+            raise ValueError(f"source_review_expires_at_exceeds_30d:{delta_days}>{MAX_SOURCE_REVIEW_DAYS}")
+        return text, delta_days
+
+    iso_text = text[:-1] + "+00:00" if text.endswith("Z") else text
+    try:
+        exp_dt = datetime.fromisoformat(iso_text)
+    except ValueError as exc:
+        raise ValueError(f"invalid_source_review_expires_at:{text}") from exc
+    if exp_dt.tzinfo is None:
+        exp_dt = exp_dt.replace(tzinfo=timezone.utc)
+    delta_seconds = (exp_dt - ref).total_seconds()
+    if delta_seconds < 0:
+        raise ValueError(f"source_review_expired:{text}")
+    if delta_seconds > timedelta(days=MAX_SOURCE_REVIEW_DAYS).total_seconds():
+        days = int(delta_seconds // 86400)
+        raise ValueError(f"source_review_expires_at_exceeds_30d:{days}>{MAX_SOURCE_REVIEW_DAYS}")
+    return exp_dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"), int(delta_seconds // 86400)
 
 
 def _assert_dev_or_val(split: str) -> str:
@@ -262,6 +345,9 @@ def validate_badcase_payload(
     pii = find_pii_kinds(payload)
     if pii:
         raise ValueError(f"pii_detected:{','.join(pii)}")
+    forbidden_raw = find_forbidden_raw_fields(payload)
+    if forbidden_raw:
+        raise ValueError(f"forbidden_raw_field:{','.join(forbidden_raw)}")
 
     raw_turns = payload.get("turns")
     if not isinstance(raw_turns, list) or not raw_turns or any(not isinstance(t, str) or not t.strip() for t in raw_turns):
@@ -295,6 +381,130 @@ def validate_badcase_payload(
         "title": title,
         "turns": turns,
         "assistant_reply": assistant_reply,
+        "failure_tag": failure_tag,
+        "expected_note": expected_note,
+        "text_sha256": text_hash,
+        "payload_sha256": sha256_digest(payload),
+    }
+
+
+def validate_fictionalized_case_payload(
+    payload: Any,
+    *,
+    existing_hashes: set[str] | None = None,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Validate strict `g2c-liolab-fictionalized-case.1` import contract (Fail-Closed).
+
+    Requires:
+    - `version == "g2c-liolab-fictionalized-case.1"`
+    - `fictionalized_attestation is True`
+    - `replacement_confirmation` with all 4 booleans strictly True
+      (`people_replaced`, `dates_replaced`, `venues_replaced`, `household_composition_replaced`)
+    - `source_review_expires_at` valid ISO-8601 date/timestamp in [0, 30] days
+    - Zero forbidden raw fields (`raw_transcript`, `saved_memory`, etc.) anywhere in payload
+    - Zero unredacted PII
+    - Distilled fields: `failure_mechanism`, `minimal_preconditions`, `turns`,
+      `expected_assertions`, `scenario_family`
+    """
+    if not isinstance(payload, dict):
+        raise ValueError("Payload must be a JSON object")
+
+    # Reject forbidden real-user fields first even if version or other fields are malformed.
+    forbidden_raw = find_forbidden_raw_fields(payload)
+    if forbidden_raw:
+        raise ValueError(f"forbidden_raw_field:{','.join(forbidden_raw)}")
+
+    if payload.get("version") != FICTIONALIZED_CASE_SCHEMA_VERSION:
+        raise ValueError(f"version must be {FICTIONALIZED_CASE_SCHEMA_VERSION!r}")
+
+    target_split = _assert_dev_or_val(str(payload.get("target_split", "dev")))
+    case_id = str(payload.get("case_id") or payload.get("badcase_id") or "").strip()
+    if not case_id or len(case_id) > 120:
+        raise ValueError("case_id (or badcase_id) is required (1..120 chars)")
+    if "sealed_holdout" in case_id.lower() or case_id.lower().startswith("hold_"):
+        raise PermissionError("SealedHoldoutGuard: sealed_holdout case IDs cannot be imported.")
+
+    if payload.get("fictionalized_attestation") is not True:
+        raise ValueError("fictionalized_attestation_required: must strictly be true")
+
+    rep = payload.get("replacement_confirmation")
+    if not isinstance(rep, dict):
+        raise ValueError("replacement_confirmation_required: must be an object confirming full rewriting")
+    missing_repl = [k for k in REQUIRED_REPLACEMENT_FIELDS if rep.get(k) is not True]
+    if missing_repl:
+        raise ValueError(f"replacement_confirmation_incomplete:{','.join(missing_repl)}")
+
+    expires_at, expires_in_days = _parse_review_expiry(payload.get("source_review_expires_at"), now=now)
+
+    pii = find_pii_kinds(payload)
+    if pii:
+        raise ValueError(f"pii_detected:{','.join(pii)}")
+
+    failure_mechanism = str(payload.get("failure_mechanism", "")).strip()
+    if not failure_mechanism or len(failure_mechanism) > 500:
+        raise ValueError("failure_mechanism is required (1..500 chars)")
+
+    scenario_family = str(payload.get("scenario_family", "")).strip()
+    if not scenario_family or len(scenario_family) > 120:
+        raise ValueError("scenario_family is required (1..120 chars)")
+
+    raw_pre = payload.get("minimal_preconditions")
+    if not isinstance(raw_pre, list) or not raw_pre or any(not isinstance(x, str) or not x.strip() for x in raw_pre):
+        raise ValueError("minimal_preconditions must be a non-empty list of non-empty strings")
+    minimal_preconditions = [x.strip()[:300] for x in raw_pre]
+
+    raw_turns = payload.get("turns")
+    if not isinstance(raw_turns, list) or not raw_turns or any(not isinstance(t, str) or not t.strip() for t in raw_turns):
+        raise ValueError("turns must be a non-empty list of non-empty strings")
+    turns = [t.strip() for t in raw_turns]
+
+    raw_assertions = payload.get("expected_assertions")
+    if not isinstance(raw_assertions, list) or not raw_assertions:
+        raise ValueError("expected_assertions must be a non-empty list")
+    expected_assertions: list[str | dict[str, Any]] = []
+    for item in raw_assertions:
+        if isinstance(item, str) and item.strip():
+            expected_assertions.append(item.strip()[:300])
+        elif isinstance(item, dict) and item:
+            expected_assertions.append(item)
+        else:
+            raise ValueError("expected_assertions entries must be non-empty strings or objects")
+
+    text_hash = case_text_hash({"turns": turns})
+    if existing_hashes and text_hash in existing_hashes:
+        raise ValueError(f"duplicate_case_contamination:{text_hash[:12]}")
+
+    locale = str(payload.get("locale", "zh")).strip()
+    if locale not in ("zh", "en", "ja", "ko", "fr", "es", "ru"):
+        raise ValueError(f"Unsupported locale: {locale!r}")
+    risk = str(payload.get("risk", "normal")).strip()
+    if risk not in ("normal", "high"):
+        raise ValueError("risk must be 'normal' or 'high'")
+
+    scenario = str(payload.get("scenario") or payload.get("kind") or scenario_family).strip()[:64]
+    failure_tag = str(payload.get("failure_tag", "")).strip()[:120]
+    expected_note = str(payload.get("expected_note", "")).strip()[:500]
+    title = str(payload.get("title") or f"虚构重写案例：{scenario_family} ({case_id})").strip()[:120]
+
+    return {
+        "version": FICTIONALIZED_CASE_SCHEMA_VERSION,
+        "case_id": case_id,
+        "badcase_id": case_id,
+        "fictionalized_attestation": True,
+        "replacement_confirmation": {k: True for k in REQUIRED_REPLACEMENT_FIELDS},
+        "source_review_expires_at": expires_at,
+        "source_review_expires_in_days": expires_in_days,
+        "target_split": target_split,
+        "scenario": scenario,
+        "scenario_family": scenario_family,
+        "failure_mechanism": failure_mechanism,
+        "minimal_preconditions": minimal_preconditions,
+        "expected_assertions": expected_assertions,
+        "locale": locale,
+        "risk": risk,
+        "title": title,
+        "turns": turns,
         "failure_tag": failure_tag,
         "expected_note": expected_note,
         "text_sha256": text_hash,

@@ -7,6 +7,7 @@ import SwiftUI
 /// the transit code in Alipay or the operator's app at the gate.
 struct LioMetroGuideView: View {
     let language: LioLanguage
+    var defaultCity: String? = nil
     @State private var finding = false
     @State private var found: LioMetroCity?
     @Environment(\.colorScheme) private var colorScheme
@@ -15,10 +16,18 @@ struct LioMetroGuideView: View {
     /// Two columns like the Tools page (JT 2026-11-25); one at accessibility text sizes.
     private var columns: Int { typeSize.isAccessibilitySize ? 1 : 2 }
 
-    /// The cities in rows. A plain (not lazy) grid: every card is laid out, so accessibility checks can
-    /// find each one, including those still below the fold.
+    private var preferredCity: LioMetroCity? {
+        LioBigTransportCityResolver.matchMetroCity(defaultCity)
+    }
+
+    /// The cities in rows, lifting the Toolkit-selected city first when present.
     private var rows: [[LioMetroCity]] {
-        let cities = LioMetroCity.allCases
+        let cities: [LioMetroCity]
+        if let preferredCity {
+            cities = [preferredCity] + LioMetroCity.allCases.filter { $0.id != preferredCity.id }
+        } else {
+            cities = LioMetroCity.allCases
+        }
         return stride(from: 0, to: cities.count, by: columns).map { Array(cities[$0..<min($0 + columns, cities.count)]) }
     }
 
@@ -38,7 +47,7 @@ struct LioMetroGuideView: View {
                                 NavigationLink {
                                     LioMetroMapScreen(language: language, city: city)
                                 } label: {
-                                    LioMetroCityCard(city: city)
+                                    LioMetroCityCard(city: city, isSelected: city.id == preferredCity?.id)
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityElement(children: .ignore)
@@ -84,13 +93,22 @@ struct LioMetroGuideView: View {
 private struct LioMetroCityCard: View {
     @Environment(LioAppContent.self) private var content: LioAppContent?
     let city: LioMetroCity
+    var isSelected = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-            Text(city.nameEN)
-                .lioTypeface(.cardTitle)
-                .foregroundStyle(LioTheme.ink)
-                .fixedSize(horizontal: false, vertical: true)
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(city.nameEN)
+                    .lioTypeface(.cardTitle)
+                    .foregroundStyle(LioTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                if isSelected {
+                    Image(systemName: "mappin.circle.fill")
+                        .font(.caption)
+                        .foregroundStyle(LioTheme.vermilion)
+                        .accessibilityHidden(true)
+                }
+            }
             Text(city.nameZH)
                 .lioTypeface(.hanziStop, text: city.nameZH)
                 .foregroundStyle(LioTheme.inkSecondary)

@@ -26,6 +26,8 @@ interface Props {
 
 const GATE_BADGE: Record<string, { label: string; tone: 'good' | 'warn' | 'bad' }> = {
   gate_passed: { label: '双门禁通过（待人工审定）', tone: 'good' },
+  non_promotable_stub_only: { label: 'Stub 仅限冒烟 · 禁晋级', tone: 'warn' },
+  blocked_critical_regression: { label: '关键场景退步拦截', tone: 'bad' },
   blocked_uncalibrated: { label: '未校准阻断晋级', tone: 'warn' },
   blocked_goodhart: { label: '反 Goodhart 拦截', tone: 'bad' },
   blocked_holdout: { label: '盲测未过阻断', tone: 'bad' },
@@ -135,10 +137,42 @@ export function GepaClient({
         {evolution ? (
           <>
             <p className="small muted" style={{ margin: '6px 0 12px' }}>
-              运行 ID：<code>{evolution.run_id}</code> · 动作记录：task <b>{evolution.attempts.task}</b> / score <b>{evolution.attempts.score}</b> / reflection <b>{evolution.attempts.reflection}</b> ·
+              运行 ID：<code>{evolution.run_id}</code> · 执行模式：<code>{evolution.execution_mode ?? 'stub_only'}</code> ·
+              可晋级标签：<span className={`tag ${evolution.promotability_tag === 'real_model_verified' ? 'good' : evolution.promotability_tag === 'real_model_blocked' ? 'bad' : 'warn'}`}>{evolution.promotability_tag ?? 'non_promotable_stub_only'}</span> ·
+              关键场景退步：<b>{evolution.critical_scenario_regressions ?? '—'}</b> ·
+              动作记录：task <b>{evolution.attempts.task}</b> / score <b>{evolution.attempts.score}</b> / reflection <b>{evolution.attempts.reflection}</b> ·
               隔离校验：<b>{evolution.isolation_passed ? '通过' : '告警'}</b> ·
               校准状态：<b>{evolution.calibration_status}</b>
             </p>
+            {evolution.observability && (
+              <div className="v2-kpi-grid" style={{ marginBottom: 12 }} aria-label="跨语言复杂度观测面板">
+                <div className="v2-kpi">
+                  <span>输入 Token（含缓存）</span>
+                  <strong>{evolution.observability.input_tokens ?? 0}</strong>
+                  <small>缓存命中：{evolution.observability.cached_input_tokens ?? 0}（{fmtNum((evolution.observability.cache_hit_rate ?? 0) * 100, 1)}%）</small>
+                </div>
+                <div className="v2-kpi">
+                  <span>工具往返次数</span>
+                  <strong>{evolution.observability.tool_round_trips ?? 0}</strong>
+                  <small>含固定快照 httpx.MockTransport 回放统计</small>
+                </div>
+                <div className="v2-kpi">
+                  <span>消融修剪结果</span>
+                  <strong>{evolution.observability.ablation_result?.prunable_patches?.length ?? 0} 项可减</strong>
+                  <small>可省 {evolution.observability.ablation_result?.total_chars_saved ?? 0} 字（惩罚 -{fmtNum(evolution.observability.ablation_result?.total_penalty_saved ?? 0, 2)}）</small>
+                </div>
+                <div className="v2-kpi">
+                  <span>按语种观测</span>
+                  <strong>{Object.keys(evolution.observability.by_locale ?? {}).length} 语种</strong>
+                  <small>
+                    {Object.entries(evolution.observability.by_locale ?? {})
+                      .map(([loc, st]) => `${loc}:${st.input_tokens}tok/${st.tool_round_trips}rt`)
+                      .join(' · ') || '—'}
+                  </small>
+                </div>
+              </div>
+            )}
+            <div className="v2-table-scroll">
             <table>
               <thead>
                 <tr>
@@ -187,6 +221,7 @@ export function GepaClient({
                 })}
               </tbody>
             </table>
+            </div>
           </>
         ) : (
           <p className="small muted">暂无离线 GEPA 进化轮次记录。</p>
@@ -203,7 +238,7 @@ export function GepaClient({
           </div>
         </div>
         {proposals.length > 1 && (
-          <div className="actions" style={{ margin: '8px 0' }}>
+          <div className="actions v2-filter-row" style={{ margin: '8px 0' }}>
             {proposals.map((p, idx) => (
               <button
                 key={p.proposal_id}
@@ -232,7 +267,10 @@ export function GepaClient({
             <p className="small muted" style={{ margin: '0 0 8px' }}>
               仅用于人工审定后新建 PR；本控制台<b>不提供</b>自动推送、自动合入或自动修改线上提示词按钮。
             </p>
-            <pre className="prompt">{activeProposal.markdown}</pre>
+            <details className="v2-json-details" open>
+              <summary>展开 / 折叠 PR 草案 Markdown（{activeProposal.proposal_id}）</summary>
+              <pre className="prompt">{activeProposal.markdown}</pre>
+            </details>
           </>
         ) : (
           <p className="small muted">暂无 PR 草案。</p>
@@ -243,6 +281,7 @@ export function GepaClient({
         <div className="workbench-section-heading">
           <h2 style={{ margin: 0 }}>G2C-dataset.1 高可信验证轨迹池 &amp; Loss Mask 合规核验</h2>
           <div className="actions">
+            <span className="tag accent">纯合成源：{activeExport?.source ?? 'liolab_synthetic_sandbox'}</span>
             {activeExport?.loss_mask_compliant ? (
               <span className="tag good">tool_response Loss Mask = -100 合规 ✓</span>
             ) : (
@@ -280,6 +319,7 @@ export function GepaClient({
               掩码规则：<code>system=-100</code> / <code>user=-100</code> / <code>tool=-100</code> / <code>tool_response=-100</code> / <code>assistant=1 (supervised)</code>
             </p>
             {trajectoryPreview.length > 0 && (
+              <div className="v2-table-scroll">
               <table>
                 <thead>
                   <tr>
@@ -320,6 +360,7 @@ export function GepaClient({
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </>
         ) : (

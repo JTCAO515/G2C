@@ -254,6 +254,7 @@ id memory.accepted-decision.1
 id lio.reminder_text.1
 ignore model.json 文件名（deploy/entrypoint.py），不是出口
 ignore lio.2 消息协议版本，不是出口
+ignore memory.2 记忆系统 2.0 元数据版本常量（backend/cj_api/lio_memory_v2.py），不是出口
 direct backend/cj_api/lio_roadbook.py
 direct backend/cj_api/lio_menu.py
 direct backend/cj_api/lio_reminder_text.py

@@ -6,12 +6,13 @@ import { HARNESS_AREAS } from '@/lib/prompts';
 import { RuntimePanel } from '../../runtime-panel';
 import { runtimeStatus } from '@/lib/runtime-status';
 import { REFRESH_PROGRESS, scoreRows, scoreSummary, TODAY_JURY, type ScoreSummary, type ScoreRow } from '@/lib/score-review';
-import { available, fakeMode, pausedModels, roundMode } from '@/lib/models';
+import { available, fakeMode, pausedModels, roundMode, skippedProviders } from '@/lib/models';
 import { clockLabel, dailyWindow, roundPlan } from '@/lib/daily-rounds';
 import { leaderboard } from '@/lib/engine';
 import { costCny } from '@/lib/pricing';
-import { ANSWER_MODELS, CLAUDE_OPUS, CLAUDE_SONNET, GPT_ASTRA_63, GPT_SOL, JUDGE_MODELS } from '@/lib/model-policy';
+import { ANSWER_MODELS, CLAUDE_OPUS, CLAUDE_SONNET, COMPARISON_MIN_JUDGES, GEMINI_ARGON, GEMINI_CARBON, GPT_ASTRA_63, GPT_SOL, HY4, HY4_FLASH, JUDGE_MODELS, QWEN_FLASH, QWEN_MAX } from '@/lib/model-policy';
 import { harnessNow, refreshDailyRounds, runNow, setPaused } from '../../actions';
+import { SkippedProvidersBanner } from '../../skipped-providers-banner';
 import { fmt, ScoreTag, SOURCE, when } from '../../ui';
 
 const ARCHIVE_LINKS = [
@@ -30,7 +31,10 @@ const ARCHIVE_LINKS = [
 ];
 
 const names: Record<string, string> = {
-  [CLAUDE_OPUS]: 'Claude Opus 5.5', [GPT_ASTRA_63]: 'GPT-6.3 Astra', [CLAUDE_SONNET]: 'Sonnet 5.5', [GPT_SOL]: 'GPT-6.2 Sol',
+  [GPT_ASTRA_63]: 'GPT-6.3 Astra', [GEMINI_ARGON]: 'Gemini 4 Argon', [QWEN_MAX]: 'Qwen 4 Max', [HY4]: 'HY4',
+  [GEMINI_CARBON]: 'Gemini 4 Carbon', [GPT_SOL]: 'GPT-6.2 Sol', [HY4_FLASH]: 'HY4 Flash', [QWEN_FLASH]: 'Qwen 3.8 Flash',
+  // Historical read-only display labels:
+  [CLAUDE_OPUS]: 'Claude Opus 5.5（历史）', [CLAUDE_SONNET]: 'Sonnet 5.5（历史）',
 };
 const modelName = (model: string) => names[model] ?? model.split('/').at(-1);
 
@@ -45,7 +49,7 @@ export default async function V1OverviewPage({ searchParams }: { searchParams: P
   const pageUrl = (value: number, newest = recent) => `/v1?period=${period}&page=${value}&sort=${newest ? 'recent' : 'weak'}`;
   const size = 12;
   // All independent, so they run at once: one database round trip of wall time.
-  const [settings, status, board, pairs, window, panels, disabled, usage, [stats], rows, events, directions, totalUsage, totals, progress] = await Promise.all([
+  const [settings, status, board, pairs, window, panels, disabled, skipped, usage, [stats], rows, events, directions, totalUsage, totals, progress] = await Promise.all([
     getSettings(),
     runtimeStatus(),
     leaderboard(),
@@ -53,6 +57,7 @@ export default async function V1OverviewPage({ searchParams }: { searchParams: P
     dailyWindow(),
     q<{ judges: string[]; rounds: number; mean: number }>(TODAY_JURY, [mode]),
     pausedModels(),
+    skippedProviders(),
     q<{ model: string; calls: number; failures: number; input_tokens: string; output_tokens: string }>(
       `select model, calls, failures, input_tokens, output_tokens from usage where day = (now() at time zone 'Asia/Shanghai')::date`),
     q<ScoreSummary>(scoreSummary(period), [mode]),
@@ -83,7 +88,7 @@ export default async function V1OverviewPage({ searchParams }: { searchParams: P
     period === 'model' ? one<{ active: number; refreshed: number }>(REFRESH_PROGRESS, [mode]) : Promise.resolve(undefined),
   ]);
   const plan = roundPlan(window, settings.dailyRounds);
-  const currentPanel = panels.find(panel => panel.judges.length === JUDGE_MODELS.length && JUDGE_MODELS.every(model => panel.judges.includes(model)));
+  const currentPanel = panels.find(panel => panel.judges.length >= COMPARISON_MIN_JUDGES && panel.judges.every(model => JUDGE_MODELS.includes(model)));
   const comparisons = pairs.filter(row => row.id !== LIVE_ID);
   const prod = board.filter((c) => c.grp === 'prod' && c.enabled);
   const models = [...ANSWER_MODELS, ...JUDGE_MODELS];
@@ -128,6 +133,8 @@ export default async function V1OverviewPage({ searchParams }: { searchParams: P
         </div>
       </section>
 
+      <SkippedProvidersBanner items={skipped} />
+
       {settings.paused && (
         <section className={`card notice ${settings.pauseReason ? 'bad' : ''}`} role="status" style={{ marginBottom: 12 }}>
           <b>{settings.pauseReason ? 'Lab 因余额不足自动暂停' : 'Lab 已暂停'}</b>
@@ -146,7 +153,7 @@ export default async function V1OverviewPage({ searchParams }: { searchParams: P
 
       <header className="review-heading">
         <div>
-          <div className="small muted">DeepSeek Flash · {ROUND_SOURCES[mode]} · 当前评委 Opus 5.5 / Astra 6.3</div>
+          <div className="small muted">DeepSeek Flash · {ROUND_SOURCES[mode]} · 5 家白名单跨家族双评</div>
           <h1>{{ today: '今日评分', model: '新模型评分', all: '累计评分' }[period]}</h1>
           {period === 'model' && <div className="small muted">{MODEL_EPOCH_LABEL} · 只统计 DeepSeek 换到新模型之后的现役回答</div>}
         </div>
@@ -287,7 +294,7 @@ export default async function V1OverviewPage({ searchParams }: { searchParams: P
       <details className="card workbench-diagnostics">
       <summary>调用与费用明细 · 今日 ¥{fmt(spent, 2)}{partialToday && '（部分）'}</summary>
       <RuntimePanel initial={status} fake={fakeMode()} />
-      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
+      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))' }}>
         <div className="card">
           <div className="small muted">累计（自 {totals?.first ? when(totals.first) : '—'} Lab 设立起）</div>
           <div style={{ fontSize: 28, fontWeight: 600 }}>¥{fmt(spentAll, 2)}{partial && "（部分）"}</div>

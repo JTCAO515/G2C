@@ -19,9 +19,9 @@ import { answerQuality } from './model-scorecard';
 import { COMPARISON_MAX_ATTEMPTS, COMPARISON_REPEATS } from './paired-evidence';
 import { ANSWER_EVIDENCE, diagnose, STALE_QUESTION, type AnswerEvidence } from './score-review';
 import { nextParent, RSI_COMPARISONS, type RunComparison } from './rsi';
-import { AUTHOR_MODELS, comparisonJudges, JUDGE_MODELS } from './model-policy';
+import { AUTHOR_MODELS, COMPARISON_MIN_JUDGES, comparisonJudges, FOCUS_SCREEN_JUDGES, JUDGE_MODELS } from './model-policy';
 import { finishWork, publishWork } from './runtime-status';
-import { available, callModel, callsToday, chinaDates, fakeMode, roundMode, parseJsonObject, pausedModels, vendorOf } from './models';
+import { available, callModel, callsToday, callWithFallback, chinaDates, detectBillingSkip, fakeMode, isSkippedNoCredit, ModelSkippedNoCredit, parseJsonObject, pausedModels, roundMode, skippedProviders, vendorOf } from './models';
 import { contestantSystem, generatorSystem, generatorUser, judgeSystem, judgeUser, reflectorSystem, reflectorUser, scoreDims } from './prompts';
 
 export type Question = {
@@ -39,13 +39,11 @@ type Prompt = { id: string; text_zh: string; text_en: string };
 
 const LABELS = 'ABCDEFGHIJKLMNOP'.split('');
 
-/** judgesPerRound judges from different vendors, drawn at random from the pool each round. */
+/** Up to judgesPerRound judges from distinct vendors, preserving pool priority order (OpenAI → Google → DashScope → Hunyuan). */
 export function pickJudges(settings: Pick<Settings, 'judges' | 'judgesPerRound'>): string[] {
   const chosen: string[] = [];
-  const candidates = shuffle(settings.judges.filter((model) => available(model, 'judge')));
-  const order = [...candidates.filter((model) => AUTHOR_MODELS.includes(model)),
-    ...candidates.filter((model) => !AUTHOR_MODELS.includes(model))];
-  for (const model of order) {
+  const candidates = settings.judges.filter((model) => available(model, 'judge'));
+  for (const model of candidates) {
     if (chosen.length >= settings.judgesPerRound) break;
     if (!chosen.some((c) => vendorOf(c) === vendorOf(model))) chosen.push(model);
   }
@@ -74,17 +72,31 @@ async function counter(key: string, add = 0): Promise<number> {
   return row?.value ?? 0;
 }
 
-async function rotate(key: string, all: string[]): Promise<string> {
-  const paused = await pausedModels();
-  const list = all.filter((model) => available(model, 'author') && !paused.has(model));
-  if (!list.length) throw new Error('没有配置好密钥的模型可用');
-  const n = await counter(`rotate:${key}`, 1);
-  return list[(n - 1) % list.length];
+function orderedAuthorPool(list: string[]): string[] {
+  const preferred = AUTHOR_MODELS.filter((m) => list.includes(m));
+  return [...preferred, ...list.filter((m) => !preferred.includes(m))];
 }
 
-export type TickReport = { rounds: string[]; generated: number; evolved: string | null; skipped?: string; errors: string[];
+function skippedReport(base: TickReport, error: ModelSkippedNoCredit): TickReport {
+  return {
+    ...base,
+    skipped: true,
+    reason: 'no_credit',
+    skipped_models: [...new Set([...(base.skipped_models ?? []), ...error.models])],
+  };
+}
+
+export type TickReport = {
+  rounds: string[];
+  generated: number;
+  evolved: string | null;
+  skipped?: string | boolean;
+  reason?: string;
+  skipped_models?: string[];
+  errors: string[];
   /** The 50-question generation whose plain-language report this step wrote. */
-  digest?: string };
+  digest?: string;
+};
 
 export async function tick(opts: { questionId?: string; matrixId?: string; force?: boolean; budgetMs?: number } = {}): Promise<TickReport> {
   const report: TickReport = { rounds: [], generated: 0, evolved: null, errors: [] };
@@ -111,10 +123,18 @@ export async function tick(opts: { questionId?: string; matrixId?: string; force
     if (!opts.questionId && opts.matrixId) {
       const matrix = await readMatrix(opts.matrixId);
       if (matrix) {
-        const outcome = await runMatrixRound(matrix, settings);
-        if ('round' in outcome) report.rounds.push(outcome.round);
-        else report.skipped = outcome.message;
-        return report;
+        try {
+          const outcome = await runMatrixRound(matrix, settings);
+          if ('round' in outcome) report.rounds.push(outcome.round);
+          else report.skipped = outcome.message;
+          return report;
+        } catch (error) {
+          if (isSkippedNoCredit(error)) {
+            await logEvent('warn', `对照实验因余额/配额/密钥不可用已干净跳过：${error.models.join('、')}`).catch(() => undefined);
+            return skippedReport(report, error);
+          }
+          throw error;
+        }
       }
       return { ...report, skipped: '找不到对照实验' };
     }
@@ -151,6 +171,10 @@ export async function tick(opts: { questionId?: string; matrixId?: string; force
           report.skipped = error.message;
           break;
         }
+        if (isSkippedNoCredit(error)) {
+          await logEvent('warn', `本轮因余额/配额/密钥不可用已干净跳过：${error.models.join('、')}`).catch(() => undefined);
+          return skippedReport(report, error);
+        }
         report.errors.push(`第 ${report.rounds.length + 1} 轮失败：${String((error as Error).message ?? error)}`);
         break;
       }
@@ -165,7 +189,12 @@ export async function tick(opts: { questionId?: string; matrixId?: string; force
           try {
             report.generated = await generateQuestions(settings, 5, true);
           } catch (error) {
-            report.errors.push(`出题失败：${String((error as Error).message ?? error)}`);
+            if (isSkippedNoCredit(error)) {
+              report.skipped_models = [...new Set([...(report.skipped_models ?? []), ...error.models])];
+              await logEvent('warn', `出题因余额/配额/密钥不可用已跳过：${error.models.join('、')}`).catch(() => undefined);
+            } else {
+              report.errors.push(`出题失败：${String((error as Error).message ?? error)}`);
+            }
           }
         }
       }
@@ -176,7 +205,12 @@ export async function tick(opts: { questionId?: string; matrixId?: string; force
         try {
           report.evolved = await evolve(settings);
         } catch (error) {
-          report.errors.push(`进化失败：${String((error as Error).message ?? error)}`);
+          if (isSkippedNoCredit(error)) {
+            report.skipped_models = [...new Set([...(report.skipped_models ?? []), ...error.models])];
+            await logEvent('warn', `进化因余额/配额/密钥不可用已跳过：${error.models.join('、')}`).catch(() => undefined);
+          } else {
+            report.errors.push(`进化失败：${String((error as Error).message ?? error)}`);
+          }
         }
       }
       if (opts.questionId) break;
@@ -277,7 +311,7 @@ async function injectionQuestion(): Promise<Question | undefined> {
 }
 
 export async function generateQuestions(settings: Settings, count: number, trackWork = false): Promise<number> {
-  const model = await rotate('generator', settings.generators);
+  const candidates = orderedAuthorPool(settings.generators);
   const weak = (await q<{ scenario: string; locale: string }>(
     `${QUESTION_EVIDENCE} select scenario, locale from mode_questions where avg_score is not null group by scenario, locale order by avg(avg_score) asc limit 3`, [roundMode()],
   )).map((r) => `${r.scenario}/${r.locale}`);
@@ -291,12 +325,16 @@ export async function generateQuestions(settings: Settings, count: number, track
      where c.enabled and c.inject is not null and i.test_status = 'running' and i.details->'question_ids' is null`)).map((r) =>
     [r.inject.when?.scenarios?.join('/'), r.inject.when?.keywords?.length ? `含“${r.inject.when.keywords.join('”或“')}”` : ''].filter(Boolean).join('，'));
   if (injections.length) weak.unshift(...injections.map((w) => `正在实测的注入题型（多出几道命中的题）：${w}`));
-  if (trackWork) await publishWork('writing', [model]);
-  const reply = await callModel({
-    model, purpose: 'generate', context: { count },
-    system: generatorSystem(),
-    messages: [{ role: 'user', content: generatorUser({ count, weak, coverage, examples }) }],
-  });
+  if (trackWork) await publishWork('writing', candidates.slice(0, 1));
+  const { model, result: reply } = await callWithFallback(
+    candidates,
+    (candidate) => ({
+      model: candidate, purpose: 'generate', context: { count },
+      system: generatorSystem(),
+      messages: [{ role: 'user', content: generatorUser({ count, weak, coverage, examples }) }],
+    }),
+    'author',
+  );
   const parsed = parseJsonObject<{ questions: { locale: string; scenario: string; turns: string[]; key_points?: string[][]; why?: string }[] }>(reply.text);
   let added = 0;
   for (const item of Array.isArray(parsed.questions) ? parsed.questions.slice(0, count) : []) {
@@ -398,16 +436,33 @@ export async function runRound(question: Question, settings: Settings, day?: str
   // The production group plays every round: the live Lio, its prompt variants, and the harness experiments whose
   // target question or injection trigger matches this question. A model without a key, at its daily call limit, or
   // paused after repeated failures sits out instead of taking a seat only to fail.
-  const used = await callsToday();
-  const paused = await pausedModels();
+  const [used, paused, cooled] = await Promise.all([callsToday(), pausedModels(), skippedProviders()]);
+  const skippedByVendor = new Map(cooled.map((entry) => [entry.provider, entry]));
   const underLimit = (model: string) => (used.get(model) ?? 0) < callLimit(model, settings);
   const playable = (model: string) => available(model) && underLimit(model) && !paused.has(model);
-  const eligibleJudges = settings.judges.filter((m) => available(m, 'judge') && underLimit(m) && !paused.has(m));
+
+  const liveSkip = skippedByVendor.get(vendorOf(PRODUCTION_MODEL));
+  if (liveSkip) {
+    throw new ModelSkippedNoCredit({ model: PRODUCTION_MODEL, provider: liveSkip.provider, reason: liveSkip.reason, detail: liveSkip.last_error });
+  }
+
+  const eligiblePrimary = JUDGE_MODELS.filter((m) => available(m, 'judge') && underLimit(m) && !paused.has(m));
   // Controlled rounds are isolated: one baseline, the chosen variants, the comparison jury and every other judge free.
-  // A screened 50-question generation (JT 12-15) is judged by its own smaller panel, the full one not needed.
-  const screened = question.comparison_report && question.focus_jury ? question.focus_jury : null;
-  if (screened && !screened.every(model => eligibleJudges.includes(model))) throw new Error('复测初筛评委不可用（检查密钥、余额和每日上限）');
-  const fullPanel = screened ? [...screened] : comparisonJudges(eligibleJudges);
+  // A screened 50-question generation (JT 12-15) is judged by the first healthy funded model in FOCUS_SCREEN_JUDGES.
+  const eligibleScreen = FOCUS_SCREEN_JUDGES.filter((m) => available(m, 'judge') && underLimit(m) && !paused.has(m));
+  const screened = question.comparison_report && question.focus_jury
+    ? (question.focus_jury.every((m) => eligibleScreen.includes(m) || eligiblePrimary.includes(m))
+      ? [...question.focus_jury]
+      : eligibleScreen.slice(0, Math.max(1, question.focus_jury.length)))
+    : null;
+  if (screened && !screened.length) {
+    throw new ModelSkippedNoCredit({
+      models: [...FOCUS_SCREEN_JUDGES],
+      reason: 'no_credit',
+      detail: '50 题初筛裁判池内无有余额且可用的模型',
+    });
+  }
+  const fullPanel = screened ? [...screened] : comparisonJudges(eligiblePrimary);
   const comparisonJury = question.comparison_report ? fullPanel : null;
   const comparison = comparisonJury ? question.comparison_report : null;
   let contestants = (await q<Contestant>(
@@ -430,9 +485,22 @@ export async function runRound(question: Question, settings: Settings, day?: str
       contestants = [...baseline, ...variants].slice(0, seats);
     }
   }
-  const judges = comparisonJury ?? pickJudges({ ...settings, judges: eligibleJudges });
-  if (!judges.length) throw new Error('没有能用的评委（检查 Claude 和 GPT 的密钥、余额和每日上限）');
-  return playEvaluationRound(question, settings, contestants, judges, newId('r'), undefined, day);
+  const judgePool = screened ? eligibleScreen : eligiblePrimary;
+  const minJudges = screened ? screened.length : Math.min(Math.max(settings.judgesPerRound, COMPARISON_MIN_JUDGES), COMPARISON_MIN_JUDGES);
+  const judges = comparisonJury ?? pickJudges({ judges: judgePool, judgesPerRound: Math.max(settings.judgesPerRound, COMPARISON_MIN_JUDGES) });
+  if (judges.length < minJudges) {
+    const missingModels = (screened ? FOCUS_SCREEN_JUDGES : JUDGE_MODELS).filter((m) => !judges.includes(m));
+    const hasBillingSkip = missingModels.some((m) => skippedByVendor.has(vendorOf(m)));
+    if (hasBillingSkip || !judges.length) {
+      throw new ModelSkippedNoCredit({
+        models: missingModels.length ? missingModels : [...JUDGE_MODELS],
+        reason: 'no_credit',
+        detail: `可用跨家族裁判不足 ${minJudges} 家（当前 ${judges.length} 家），本轮干净跳过`,
+      });
+    }
+    throw new Error(`可用跨家族裁判不足 ${minJudges} 家（当前 ${judges.length} 家）`);
+  }
+  return playEvaluationRound(question, settings, contestants, judges, newId('r'), undefined, day, { judgePool, minJudges });
 }
 
 async function runMatrixRound(plan: Matrix, settings: Settings): Promise<{ round: string } | { message: string }> {
@@ -444,6 +512,16 @@ async function runMatrixRound(plan: Matrix, settings: Settings): Promise<{ round
       plan = { ...plan, state: plan.rounds.length >= plan.repeats ? 'done' : 'queued' };
       await saveMatrix(plan);
       return { round: last! };
+    }
+    if (recovered?.status === 'skipped_no_credit') {
+      const message = '上一轮因余额/配额/密钥不可用已跳过，已回退等待重跑。';
+      await saveMatrix({
+        ...plan,
+        rounds: plan.rounds.slice(0, -1),
+        state: plan.suite ? 'queued' : 'blocked',
+        message,
+      });
+      return { message };
     }
     const message = '上一轮已提交但没有完成回执，保留记录。请新建实验复测。';
     await saveMatrix({ ...plan, state: 'unknown', message });
@@ -485,6 +563,14 @@ async function runMatrixRound(plan: Matrix, settings: Settings): Promise<{ round
   try {
     await playEvaluationRound(question, settings, contestants, judges, round, plan);
   } catch (error) {
+    if (isSkippedNoCredit(error)) {
+      await saveMatrix({
+        ...plan,
+        state: plan.suite ? 'queued' : 'blocked',
+        message: error.message.slice(0, 300),
+      });
+      throw error;
+    }
     const state = await one<{ status: string }>(`select status from rounds where id = $1`, [round]);
     if (state?.status !== 'matrix_failed') throw error;
   }
@@ -510,8 +596,17 @@ async function runMatrixRound(plan: Matrix, settings: Settings): Promise<{ round
   return { round };
 }
 
+async function abortRoundNoCredit(roundId: string, skipped: ModelSkippedNoCredit, isMatrix = false) {
+  await q(`delete from answer_scores where answer_id in (select id from answers where round_id = $1)`, [roundId]);
+  await q(`delete from judgments where round_id = $1`, [roundId]);
+  await q(`delete from answers where round_id = $1`, [roundId]);
+  await q(`update rounds set status = 'skipped_no_credit', error = $2 where id = $1`, [roundId, skipped.message.slice(0, 500)]);
+  await logEvent('warn', `${isMatrix ? '对照轮' : '本轮'} ${roundId} 因余额/配额/密钥不可用已干净跳过（未写入 0 分或残缺结果）：${skipped.models.join('、')}`, roundId).catch(() => undefined);
+}
+
 async function playEvaluationRound(
   question: Question, settings: Settings, contestants: Contestant[], judges: string[], roundId: string, matrix?: Matrix, day?: string,
+  juryOpts?: { judgePool?: readonly string[]; minJudges?: number },
 ) {
   if (day) await startScheduledRound(roundId, question.id, roundMode(), day, settings.dailyRounds);
   else await q(`insert into rounds (id, question_id, status, data_mode) values ($1, $2, $3, $4)`,
@@ -538,16 +633,39 @@ async function playEvaluationRound(
         [answerId, roundId, c.id, c.prompt_id, labels[i], json(r.transcript), finalText, r.latency, r.inTok, r.outTok, json(checks), ruleRate(checks), json({ ...formatStats(finalText, question.locale), rubric: CONVERSATION_RUBRIC }),
           r.turns, r.turnMs, r.firstToken, r.reasoning, r.cached, json(r.calls)],
       );
-      return { id: answerId, contestant: c, label: labels[i], transcript: r.transcript, checks, ok: true };
+      return { id: answerId, contestant: c, label: labels[i], transcript: r.transcript, checks, ok: true, skipError: null as ModelSkippedNoCredit | null };
     } catch (error) {
+      const billing = isSkippedNoCredit(error)
+        ? error
+        : detectBillingSkip(String((error as Error).message ?? error));
+      if (billing) {
+        const skipError = isSkippedNoCredit(error)
+          ? error
+          : new ModelSkippedNoCredit({ model: c.model, provider: vendorOf(c.model), reason: billing.reason, detail: String((error as Error).message ?? error) });
+        // Never insert a dirty 0-score / error answer row for a no-credit skip.
+        return { id: answerId, contestant: c, label: labels[i], transcript: [], checks: [], ok: false, skipError };
+      }
       await q(
         `insert into answers (id, round_id, contestant_id, prompt_id, blind_label, transcript, error) values ($1,$2,$3,$4,$5,'[]'::jsonb,$6)`,
         [answerId, roundId, c.id, c.prompt_id, labels[i], String((error as Error).message ?? error).slice(0, 500)],
       );
-      return { id: answerId, contestant: c, label: labels[i], transcript: [], checks: [], ok: false };
+      return { id: answerId, contestant: c, label: labels[i], transcript: [], checks: [], ok: false, skipError: null as ModelSkippedNoCredit | null };
     }
   }));
+
+  const liveSkip = played.find((p) => p.contestant.id === LIVE_ID && p.skipError)?.skipError;
+  const anySkip = played.filter((p) => p.skipError).map((p) => p.skipError!);
   const answered = played.filter((p) => p.ok);
+  if (liveSkip || (!answered.length && anySkip.length)) {
+    const combined = new ModelSkippedNoCredit({
+      models: anySkip.flatMap((e) => e.models),
+      providers: anySkip.flatMap((e) => e.providers),
+      reason: (liveSkip ?? anySkip[0]).reason,
+      detail: (liveSkip ?? anySkip[0]).detail,
+    });
+    await abortRoundNoCredit(roundId, combined, !!matrix);
+    throw combined;
+  }
   if (!answered.length) {
     await q(`update rounds set status = $2, error = '所有选手都没有答出来' where id = $1`,
       [roundId, matrix ? 'matrix_failed' : 'failed']);
@@ -555,58 +673,116 @@ async function playEvaluationRound(
   }
 
   // Jury: each judge sees every answer not written by its own vendor, blind and in shuffled order.
+  // If a judge skips due to no credit / quota / invalid key, seamlessly promote the next unused cross-vendor judge.
+  const judgePool = [...new Set([...judges, ...(juryOpts?.judgePool ?? [])])];
+  const minJudges = juryOpts?.minJudges ?? (matrix ? 3 : judges.length);
   await publishWork('judging', judges, roundId);
   const rules = matrix?.rules ?? await activeRules();
   const { today } = matrix ?? chinaDates();
   const perAnswer = new Map<string, { overall: number; dims: Record<string, number> }[]>();
+  const pendingWins: { id: string; wins: number; losses: number }[] = [];
   const scoringJudges = new Set<string>();
-  await Promise.all(judges.map(async (judge) => {
-    const visible = shuffle(answered.filter((a) => vendorOf(a.contestant.model) !== vendorOf(judge)));
-    if (!visible.length) return;
-    const judgmentId = newId('j');
-    try {
-      const reply = await callModel({
-        model: judge, purpose: 'judge', thinking: false, depth: 'off',
-        context: { labels: visible.map((v) => v.label), turns: question.turns }, maxOutputTokens: 9000,
-        system: judgeSystem(),
-        messages: [{ role: 'user', content: judgeUser({ locale: question.locale, scenario: question.scenario, turns: question.turns, today, rules, reference: question.reference_answer, answers: visible }) }],
-      });
-      const parsed = parseJsonObject<{ answers: JudgeAnswer[]; ranking?: string[]; better_answer?: unknown; better_note?: unknown }>(reply.text);
-      if (!Array.isArray(parsed.answers)) throw new Error('裁判未返回逐份评分');
-      const ranking = [...new Set(Array.isArray(parsed.ranking) ? parsed.ranking : [])]
-        .filter((label) => visible.some((v) => v.label === label));
-      const better = typeof parsed.better_answer === 'string' && parsed.better_answer.trim() ? parsed.better_answer.trim().slice(0, 8000) : null;
-      const betterNote = better && typeof parsed.better_note === 'string' ? parsed.better_note.trim().slice(0, 500) || null : null;
-      await q(`insert into judgments (id, round_id, judge_model, raw, ranking, better_answer, better_note) values ($1,$2,$3,$4,$5::jsonb,$6,$7)`,
-        [judgmentId, roundId, judge, reply.text.slice(0, 30000), json(ranking), better, betterNote]);
-      const seen = new Set<string>();
-      for (const item of parsed.answers) {
-        if (!item || typeof item.label !== 'string' || seen.has(item.label)) continue;
-        const target = visible.find((v) => v.label === item.label);
-        if (!target) continue;
-        const scored = scoreDims(item);
-        if (!scored) continue;
-        const { dims, overall } = scored;
-        seen.add(item.label);
-        await q(
-          `insert into answer_scores (answer_id, judge_model, dims, verdict, reason, quote, fact_issue, overall) values ($1,$2,$3::jsonb,$4,$5,$6,$7,$8)
-           on conflict (answer_id, judge_model) do nothing`,
-          [target.id, judge, json(dims), item.verdict ?? null, item.reason ?? null, item.quote ?? null, item.fact_issue || null, overall],
-        );
-        scoringJudges.add(judge);
-        perAnswer.set(target.id, [...(perAnswer.get(target.id) ?? []), { overall, dims }]);
-      }
-      // Pairwise wins from this judge's ranking.
-      for (let i = 0; i < ranking.length; i++) {
-        const winner = visible.find((v) => v.label === ranking[i])!;
-        await q(`update answers set wins = wins + $2, losses = losses + $3 where id = $1`, [winner.id, ranking.length - 1 - i, i]);
-      }
-    } catch (error) {
-      await q(`insert into judgments (id, round_id, judge_model, error) values ($1,$2,$3,$4)
-         on conflict (id) do update set error = excluded.error`,
-        [judgmentId, roundId, judge, String((error as Error).message ?? error).slice(0, 500)]);
+  const attemptedJudges = new Set<string>();
+  const activeVendors = new Set<string>(judges.map(vendorOf));
+  const skippedJudgeModels: string[] = [];
+  const skippedJudgeProviders = new Set<string>();
+
+  const nextReplacementJudge = (): string | null => {
+    for (const candidate of judgePool) {
+      const vendor = vendorOf(candidate);
+      if (attemptedJudges.has(candidate)) continue;
+      if (skippedJudgeProviders.has(vendor)) continue;
+      if (activeVendors.has(vendor)) continue;
+      activeVendors.add(vendor);
+      return candidate;
     }
-  }));
+    return null;
+  };
+
+  const runJudgeSlot = async (initialJudge: string) => {
+    let judge: string | null = initialJudge;
+    while (judge) {
+      attemptedJudges.add(judge);
+      const visible = shuffle(answered.filter((a) => vendorOf(a.contestant.model) !== vendorOf(judge!)));
+      if (!visible.length) return;
+      const judgmentId = newId('j');
+      try {
+        const reply = await callModel({
+          model: judge, purpose: 'judge', thinking: false, depth: 'off',
+          context: { labels: visible.map((v) => v.label), turns: question.turns }, maxOutputTokens: 9000,
+          system: judgeSystem(),
+          messages: [{ role: 'user', content: judgeUser({ locale: question.locale, scenario: question.scenario, turns: question.turns, today, rules, reference: question.reference_answer, answers: visible }) }],
+        });
+        const parsed = parseJsonObject<{ answers: JudgeAnswer[]; ranking?: string[]; better_answer?: unknown; better_note?: unknown }>(reply.text);
+        if (!Array.isArray(parsed.answers)) throw new Error('裁判未返回逐份评分');
+        const ranking = [...new Set(Array.isArray(parsed.ranking) ? parsed.ranking : [])]
+          .filter((label) => visible.some((v) => v.label === label));
+        const better = typeof parsed.better_answer === 'string' && parsed.better_answer.trim() ? parsed.better_answer.trim().slice(0, 8000) : null;
+        const betterNote = better && typeof parsed.better_note === 'string' ? parsed.better_note.trim().slice(0, 500) || null : null;
+        await q(`insert into judgments (id, round_id, judge_model, raw, ranking, better_answer, better_note) values ($1,$2,$3,$4,$5::jsonb,$6,$7)`,
+          [judgmentId, roundId, judge, reply.text.slice(0, 30000), json(ranking), better, betterNote]);
+        const seen = new Set<string>();
+        for (const item of parsed.answers) {
+          if (!item || typeof item.label !== 'string' || seen.has(item.label)) continue;
+          const target = visible.find((v) => v.label === item.label);
+          if (!target) continue;
+          const scored = scoreDims(item);
+          if (!scored) continue;
+          const { dims, overall } = scored;
+          seen.add(item.label);
+          await q(
+            `insert into answer_scores (answer_id, judge_model, dims, verdict, reason, quote, fact_issue, overall) values ($1,$2,$3::jsonb,$4,$5,$6,$7,$8)
+             on conflict (answer_id, judge_model) do nothing`,
+            [target.id, judge, json(dims), item.verdict ?? null, item.reason ?? null, item.quote ?? null, item.fact_issue || null, overall],
+          );
+          scoringJudges.add(judge);
+          perAnswer.set(target.id, [...(perAnswer.get(target.id) ?? []), { overall, dims }]);
+        }
+        // Defer pairwise win/loss writes until the round passes minimum jury validation.
+        for (let i = 0; i < ranking.length; i++) {
+          const winner = visible.find((v) => v.label === ranking[i])!;
+          pendingWins.push({ id: winner.id, wins: ranking.length - 1 - i, losses: i });
+        }
+        return;
+      } catch (error) {
+        const billing = isSkippedNoCredit(error)
+          ? error
+          : detectBillingSkip(String((error as Error).message ?? error));
+        if (billing) {
+          skippedJudgeModels.push(judge);
+          skippedJudgeProviders.add(vendorOf(judge));
+          activeVendors.delete(vendorOf(judge));
+          // Clean up any partial judgment/scores from this judge and try the next cross-vendor judge.
+          await q(`delete from answer_scores where judge_model = $1 and answer_id = any($2::text[])`, [judge, answered.map((a) => a.id)]);
+          await q(`delete from judgments where round_id = $1 and judge_model = $2`, [roundId, judge]);
+          judge = nextReplacementJudge();
+          continue;
+        }
+        await q(`insert into judgments (id, round_id, judge_model, error) values ($1,$2,$3,$4)
+           on conflict (id) do update set error = excluded.error`,
+          [judgmentId, roundId, judge, String((error as Error).message ?? error).slice(0, 500)]);
+        return;
+      }
+    }
+  };
+
+  await Promise.all(judges.map((judge) => runJudgeSlot(judge)));
+
+  // If billing/quota/invalid-key skips left us below the minimum required judges, abort cleanly with ZERO dirty scores!
+  if (skippedJudgeModels.length > 0 && scoringJudges.size < minJudges) {
+    const combined = new ModelSkippedNoCredit({
+      models: skippedJudgeModels,
+      providers: [...skippedJudgeProviders],
+      reason: 'no_credit',
+      detail: `评委因余额/配额/密钥不可用中断，有效跨家族评委仅 ${scoringJudges.size}/${minJudges} 家，本轮干净跳过`,
+    });
+    await abortRoundNoCredit(roundId, combined, !!matrix);
+    throw combined;
+  }
+
+  for (const w of pendingWins) {
+    await q(`update answers set wins = wins + $2, losses = losses + $3 where id = $1`, [w.id, w.wins, w.losses]);
+  }
 
   // Use the full rubric for quality. A missing or incomplete jury is
   // unscored; rule checks remain inspectable as separate evidence.
@@ -729,12 +905,17 @@ export async function evolve(settings: Settings): Promise<string | null> {
     await logEvent('evolve', '当前版本无可定位的提示词块，跳过本次提案');
     return null;
   }
-  const model = await rotate('reflector', settings.reflectors);
-  const reply = await callModel({
-    model, purpose: 'reflect', maxOutputTokens: 12000, context: { promptZh: prompt.text_zh, promptEn: prompt.text_en },
-    system: reflectorSystem(invariants),
-    messages: [{ role: 'user', content: reflectorUser({ blocks, promptZh: prompt.text_zh, promptEn: prompt.text_en, failures, experiments, rules: await activeRules(), references }) }],
-  });
+  const reflectorCandidates = orderedAuthorPool(settings.reflectors);
+  const rules = await activeRules();
+  const { model, result: reply } = await callWithFallback(
+    reflectorCandidates,
+    (candidate) => ({
+      model: candidate, purpose: 'reflect', maxOutputTokens: 12000, context: { promptZh: prompt.text_zh, promptEn: prompt.text_en },
+      system: reflectorSystem(invariants),
+      messages: [{ role: 'user', content: reflectorUser({ blocks, promptZh: prompt.text_zh, promptEn: prompt.text_en, failures, experiments, rules, references }) }],
+    }),
+    'author',
+  );
   const proposal = reflectionEdit(parseJsonObject<unknown>(reply.text), prompt, blocks, invariants);
   if ('error' in proposal) {
     await logEvent('evolve', `${model} 的提案被拒：${proposal.error}`);

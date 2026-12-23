@@ -10,7 +10,7 @@ import {
 } from './config';
 import { trialSeeds } from './trials';
 import { rescoreRedLine } from './redline-rescore';
-import { ANSWER_MODELS, AUTHOR_MODELS, CLAUDE_OPUS, DEEPSEEK_FLASH, EVALUATOR_POLICY, GPT_ASTRA, JUDGE_MODELS, QWEN_MAX, canAuthor } from './model-policy';
+import { ANSWER_MODELS, AUTHOR_MODELS, CLAUDE_OPUS, COMPARISON_MIN_JUDGES, DEEPSEEK_FLASH, EVALUATOR_POLICY, GPT_ASTRA, JUDGE_MODELS, QWEN_MAX, canAuthor } from './model-policy';
 
 type Row = Record<string, any>;
 type Runner = (text: string, params?: unknown[]) => Promise<Row[]>;
@@ -176,8 +176,12 @@ const SCHEMA = [
     simulator_summary jsonb not null default '{}'::jsonb,
     latency_ms int not null default 0,
     est_cost_cny double precision not null default 0,
+    status text check (status is null or status in ('PASS', 'FAIL', 'UNKNOWN', 'UNRUN')),
+    skip_reason text,
     created_at timestamptz not null default now(),
     primary key (run_id, case_id))`,
+  `alter table if exists lab_v2_case_results add column if not exists status text`,
+  `alter table if exists lab_v2_case_results add column if not exists skip_reason text`,
   `create index if not exists lab_v2_case_results_split_idx on lab_v2_case_results (split, passed)`,
   `create table if not exists lab_v2_pareto_candidates (
     snapshot_sha256 text not null,
@@ -218,8 +222,14 @@ const SCHEMA = [
     est_cost_cny double precision not null default 0,
     gate_passed boolean not null default false,
     promotion_eligible boolean not null default false,
+    gate_status text,
+    unrun_count int not null default 0,
+    skipped_no_credit_count int not null default 0,
     gate_reasons jsonb not null default '[]'::jsonb,
     created_at timestamptz not null default now())`,
+  `alter table if exists lab_v2_holdout_gates add column if not exists gate_status text`,
+  `alter table if exists lab_v2_holdout_gates add column if not exists unrun_count int not null default 0`,
+  `alter table if exists lab_v2_holdout_gates add column if not exists skipped_no_credit_count int not null default 0`,
   `create index if not exists lab_v2_holdout_gates_created_idx on lab_v2_holdout_gates (created_at desc)`,
   // LioLab 2.0 W2 (#3585): golden calibration loop, weekly triage decisions, and promoted dev/val cases.
   // All split/target_split columns enforce CHECK (... in ('dev', 'val')) so sealed_holdout can never enter.
@@ -266,9 +276,11 @@ const SCHEMA = [
     rule_key text not null default '__overall__',
     judge_pass boolean,
     source_origin text not null default 'sandbox' check (source_origin in ('sandbox', 'badcase_import')),
+    human_binary_checks jsonb,
     synced_calibration_label_id text,
     created_at timestamptz not null default now(),
     updated_at timestamptz not null default now())`,
+  `alter table if exists lab_v2_triage_decisions add column if not exists human_binary_checks jsonb`,
   `create index if not exists lab_v2_triage_decisions_split_idx on lab_v2_triage_decisions (split, created_at desc)`,
   `create table if not exists lab_v2_promoted_cases (
     case_id text primary key,
@@ -294,8 +306,13 @@ const SCHEMA = [
     candidate_id text not null,
     parent_candidate_id text,
     version text not null default 'g2c-gepa-proposal.1',
-    gate_status text not null check (gate_status in ('gate_passed','blocked_uncalibrated','blocked_goodhart','blocked_holdout','vetoed','dominated')),
+    gate_status text not null constraint lab_v2_gepa_proposals_gate_status_check check (gate_status in ('gate_passed','skipped_no_credit','non_promotable_stub_only','blocked_critical_regression','blocked_uncalibrated','blocked_goodhart','blocked_holdout','vetoed','dominated')),
     gate_passed boolean not null default false,
+    promotable_pr_draft boolean not null default false,
+    execution_mode text not null default 'stub_only' constraint lab_v2_gepa_proposals_execution_mode_check check (execution_mode in ('stub_only', 'real_model_mock_transport')),
+    promotability_tag text not null default 'non_promotable_stub_only' constraint lab_v2_gepa_proposals_promotability_tag_check check (promotability_tag in ('non_promotable_stub_only', 'real_model_blocked', 'real_model_verified')),
+    critical_scenario_regressions int,
+    observability jsonb not null default '{}'::jsonb,
     gate_reasons jsonb not null default '[]'::jsonb,
     requires_human_review boolean not null default true check (requires_human_review = true),
     auto_deploy boolean not null default false check (auto_deploy = false),
@@ -308,11 +325,17 @@ const SCHEMA = [
     calibration_status jsonb not null default '{}'::jsonb,
     markdown text not null default '',
     created_at timestamptz not null default now(),
-    check (not gate_passed or gate_status = 'gate_passed'))`,
+    constraint lab_v2_gepa_proposals_gate_passed_check check (not gate_passed or (gate_status = 'gate_passed' and execution_mode = 'real_model_mock_transport' and critical_scenario_regressions = 0 and promotable_pr_draft = true and promotability_tag = 'real_model_verified')))`,
+  `alter table if exists lab_v2_gepa_proposals add column if not exists promotable_pr_draft boolean not null default false`,
+  `alter table if exists lab_v2_gepa_proposals add column if not exists execution_mode text not null default 'stub_only'`,
+  `alter table if exists lab_v2_gepa_proposals add column if not exists promotability_tag text not null default 'non_promotable_stub_only'`,
+  `alter table if exists lab_v2_gepa_proposals add column if not exists critical_scenario_regressions int`,
+  `alter table if exists lab_v2_gepa_proposals add column if not exists observability jsonb not null default '{}'::jsonb`,
   `create index if not exists lab_v2_gepa_proposals_created_idx on lab_v2_gepa_proposals (created_at desc)`,
   `create table if not exists lab_v2_trajectory_exports (
     export_id text primary key,
     dataset_version text not null default 'G2C-dataset.1',
+    source text not null default 'liolab_synthetic_sandbox' constraint lab_v2_trajectory_exports_source_check check (source = 'liolab_synthetic_sandbox'),
     source_splits jsonb not null default '["dev","val"]'::jsonb,
     record_count int not null default 0,
     skipped_unpassed_count int not null default 0,
@@ -329,7 +352,106 @@ const SCHEMA = [
     dataset_sha256 text not null,
     manifest jsonb not null default '{}'::jsonb,
     created_at timestamptz not null default now())`,
+  `alter table if exists lab_v2_trajectory_exports add column if not exists source text not null default 'liolab_synthetic_sandbox'`,
   `create index if not exists lab_v2_trajectory_exports_created_idx on lab_v2_trajectory_exports (created_at desc)`,
+  // Idempotent CHECK constraint upgrade for pre-existing PR #3601 databases.
+  `do $$
+  declare
+    tbl regclass;
+    con record;
+    cdef text;
+  begin
+    tbl := to_regclass('lab_v2_gepa_proposals');
+    if tbl is not null then
+      for con in
+        select c.conname, pg_get_constraintdef(c.oid) as def
+        from pg_constraint c
+        where c.conrelid = tbl
+          and c.contype = 'c'
+      loop
+        cdef := con.def;
+        if cdef ~ '\\m(gate_status|gate_passed|execution_mode|promotability_tag)\\M' then
+          execute format('alter table %s drop constraint if exists %I', tbl, con.conname);
+        end if;
+      end loop;
+      -- Demote legacy PR #3601 gate_passed=true rows lacking real-model verification before adding the composite CHECK.
+      execute format(
+        'update %s
+         set gate_passed = false,
+             gate_status = case
+               when execution_mode = ''real_model_mock_transport'' and critical_scenario_regressions > 0 then ''blocked_critical_regression''
+               when execution_mode = ''real_model_mock_transport'' then ''blocked_uncalibrated''
+               else ''non_promotable_stub_only''
+             end,
+             promotable_pr_draft = false,
+             promotability_tag = case
+               when execution_mode = ''real_model_mock_transport'' then ''real_model_blocked''
+               else ''non_promotable_stub_only''
+             end,
+             gate_reasons = case
+               when jsonb_typeof(gate_reasons) = ''array'' then
+                 case
+                   when execution_mode = ''real_model_mock_transport'' and critical_scenario_regressions > 0 then
+                     case when gate_reasons ? ''blocked_critical_regression'' then gate_reasons else gate_reasons || ''["blocked_critical_regression"]''::jsonb end
+                   when execution_mode = ''real_model_mock_transport'' then
+                     case when gate_reasons ? ''legacy_missing_real_model_evidence'' then gate_reasons else gate_reasons || ''["legacy_missing_real_model_evidence"]''::jsonb end
+                   else
+                     case when gate_reasons ? ''non_promotable_stub_only'' then gate_reasons else gate_reasons || ''["non_promotable_stub_only"]''::jsonb end
+                 end
+               else
+                 case
+                   when execution_mode = ''real_model_mock_transport'' and critical_scenario_regressions > 0 then ''["blocked_critical_regression"]''::jsonb
+                   when execution_mode = ''real_model_mock_transport'' then ''["legacy_missing_real_model_evidence"]''::jsonb
+                   else ''["non_promotable_stub_only"]''::jsonb
+                 end
+             end
+         where gate_passed = true
+           and (
+             gate_status <> ''gate_passed''
+             or execution_mode <> ''real_model_mock_transport''
+             or critical_scenario_regressions is distinct from 0
+             or promotable_pr_draft is distinct from true
+             or promotability_tag <> ''real_model_verified''
+           )',
+        tbl
+      );
+      execute format(
+        'alter table %s add constraint lab_v2_gepa_proposals_gate_status_check check (gate_status in (''gate_passed'',''skipped_no_credit'',''non_promotable_stub_only'',''blocked_critical_regression'',''blocked_uncalibrated'',''blocked_goodhart'',''blocked_holdout'',''vetoed'',''dominated''))',
+        tbl
+      );
+      execute format(
+        'alter table %s add constraint lab_v2_gepa_proposals_execution_mode_check check (execution_mode in (''stub_only'', ''real_model_mock_transport''))',
+        tbl
+      );
+      execute format(
+        'alter table %s add constraint lab_v2_gepa_proposals_promotability_tag_check check (promotability_tag in (''non_promotable_stub_only'', ''real_model_blocked'', ''real_model_verified''))',
+        tbl
+      );
+      execute format(
+        'alter table %s add constraint lab_v2_gepa_proposals_gate_passed_check check (not gate_passed or (gate_status = ''gate_passed'' and execution_mode = ''real_model_mock_transport'' and critical_scenario_regressions = 0 and promotable_pr_draft = true and promotability_tag = ''real_model_verified''))',
+        tbl
+      );
+    end if;
+
+    tbl := to_regclass('lab_v2_trajectory_exports');
+    if tbl is not null then
+      for con in
+        select c.conname, pg_get_constraintdef(c.oid) as def
+        from pg_constraint c
+        where c.conrelid = tbl
+          and c.contype = 'c'
+      loop
+        cdef := con.def;
+        if cdef ~ '\\msource\\M' then
+          execute format('alter table %s drop constraint if exists %I', tbl, con.conname);
+        end if;
+      end loop;
+      execute format(
+        'alter table %s add constraint lab_v2_trajectory_exports_source_check check (source = ''liolab_synthetic_sandbox'')',
+        tbl
+      );
+    end if;
+  end $$`,
 ];
 
 const OPENAI_CREDIT_REFRESH = 'migration:openai-astra-credit-refill-2026-12-03';
@@ -655,9 +777,9 @@ async function simplifyLab() {
     const current = row.value as Partial<Settings>;
     const next = {
       ...DEFAULT_SETTINGS, ...current,
-      evaluatorPolicy: EVALUATOR_POLICY, judges: [...JUDGE_MODELS], judgesPerRound: JUDGE_MODELS.length,
+      evaluatorPolicy: EVALUATOR_POLICY, judges: [...JUDGE_MODELS], judgesPerRound: COMPARISON_MIN_JUDGES,
       refPerRound: 0, trialPerRound: 0, generators: [...AUTHOR_MODELS], reflectors: [...AUTHOR_MODELS],
-      analysts: [...AUTHOR_MODELS], synthesizers: [...AUTHOR_MODELS], analystsPerReport: AUTHOR_MODELS.length,
+      analysts: [...AUTHOR_MODELS], synthesizers: [...AUTHOR_MODELS], analystsPerReport: 1,
       dailyRounds: DEFAULT_SETTINGS.dailyRounds, dailyCallLimit: DEFAULT_SETTINGS.dailyCallLimit, liveCallLimit: DEFAULT_SETTINGS.liveCallLimit,
       generateEvery: DEFAULT_SETTINGS.generateEvery, evolveEvery: DEFAULT_SETTINGS.evolveEvery, maxProdVariants: DEFAULT_SETTINGS.maxProdVariants,
     };
@@ -867,7 +989,13 @@ export async function getSettings(): Promise<Settings> {
   const legacy = row?.value?.evaluatorPolicy !== EVALUATOR_POLICY;
   settings.evaluatorPolicy = EVALUATOR_POLICY;
   settings.judges = [...JUDGE_MODELS];
-  if (legacy) settings.judgesPerRound = JUDGE_MODELS.length;
+  if (legacy) {
+    settings.judgesPerRound = COMPARISON_MIN_JUDGES;
+    settings.analystsPerReport = 1;
+  } else {
+    settings.judgesPerRound = Math.max(COMPARISON_MIN_JUDGES, Math.min(settings.judgesPerRound || COMPARISON_MIN_JUDGES, JUDGE_MODELS.length));
+    settings.analystsPerReport = Math.max(1, Math.min(settings.analystsPerReport || 1, AUTHOR_MODELS.length));
+  }
   for (const role of ['generators', 'reflectors', 'analysts', 'synthesizers'] as const) {
     const configured = settings[role].filter(canAuthor);
     settings[role] = legacy || !configured.length ? [...AUTHOR_MODELS] : configured;

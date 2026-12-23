@@ -2,19 +2,20 @@
 .cr { max-width: 1160px; margin-inline: auto; }
 .cr-heading, .cr-actions { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
 .cr-heading { justify-content: space-between; margin: 12px 0 32px; }
-.cr-heading h1 { font-size: clamp(28px, 3.5vw, 38px); margin: 5px 0 0; }
+.cr-heading h1 { font-size: clamp(22px, 3.5vw, 38px); margin: 5px 0 0; overflow-wrap: anywhere; }
 .cr-heading p, .cr-empty, .cr small { color: var(--muted); }
 .cr-heading p { margin: 5px 0 0; }
 .cr-kicker { font-size: 13px; color: var(--accent); letter-spacing: .12em; font-weight: 700; }
 .cr-local { font-size: 14px; font-weight: 600; padding: 6px 12px; border: 1px solid #9bbdb5;
-  background: #e0efe9; color: #145447; border-radius: 4px; }
+  background: #e0efe9; color: #145447; border-radius: 4px; max-width: 100%; overflow-wrap: anywhere; }
 .cr h2 { margin: 0 0 16px; font-size: 20px; }
 .cr h2:not(:first-child) { padding-top: 22px; border-top: 1px solid var(--line); margin-top: 24px; }
 .cr .panel { min-width: 0; }
 .cr .muted { font-size: 14px; margin-top: 12px; }
 .cr-empty { padding: 19px 23px; background: #fff; border-left: 4px solid #688694; }
 .cr-editor, .cr-columns, .cr-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.cr-editor { grid-template-columns: minmax(0, 2fr) minmax(272px, 1fr); align-items: start; margin: 26px 0; }
+.cr-editor { grid-template-columns: minmax(0, 2fr) minmax(min(100%, 272px), 1fr); align-items: start; margin: 26px 0; }
+.cr-editor > *, .cr-columns > *, .cr-photos > * { min-width: 0; }
 .cr-editor aside { border-top: 4px solid var(--accent); }
 .cr-editor aside button { width: 100%; }
 .cr textarea { resize: vertical; }
@@ -31,11 +32,16 @@
 .cr-actions form { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
 .cr-actions label { margin: 0; }
 @media (max-width: 795px) {
-  .cr-editor, .cr-columns { grid-template-columns: 1fr; }
-  .cr-photos span { padding: 8px; font-size: 13px; }
-  .cr .panel:not(.table-panel) { padding: 18px; }
+  .cr-editor, .cr-columns { grid-template-columns: minmax(0, 1fr); }
+  .cr-photos span { padding: 10px 8px; min-height: 44px; font-size: 13px; }
+  .cr .panel:not(.table-panel) { padding: 16px; }
   .cr-photos img { aspect-ratio: 1.6; }
   .cr-heading { margin-bottom: 18px; }
+}
+@media (max-width: 680px) {
+  .cr-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+  .cr-actions form { flex-direction: column; align-items: stretch; width: 100%; }
+  .cr-actions button { width: 100%; }
 }
 
 .cr-home { margin-top: 20px; }

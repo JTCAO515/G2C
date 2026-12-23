@@ -131,7 +131,14 @@ export default async function V2RunDetailPage({ params }: { params: Promise<{ id
                           </span>
                           {' '}<code>{tc.name}</code>
                           <span className="small muted"> · 第 {tc.turn_index + 1} 轮</span>
-                          <div className="small muted" style={{ wordBreak: 'break-all' }}>{tc.arguments}</div>
+                          {tc.arguments.length > 140 ? (
+                            <details className="v2-json-details">
+                              <summary>展开参数 JSON（{tc.arguments.length} 字符）</summary>
+                              <div className="small muted v2-tool-args">{tc.arguments}</div>
+                            </details>
+                          ) : (
+                            <div className="small muted v2-tool-args">{tc.arguments}</div>
+                          )}
                         </div>
                       ))}
                     </div>
@@ -148,7 +155,10 @@ export default async function V2RunDetailPage({ params }: { params: Promise<{ id
                               {probs.length ? `FAIL (${probs.join(',')})` : 'PASS'}
                             </span>
                             {' '}<code>{String(card.kind)}</code>
-                            <pre className="prompt" style={{ marginTop: 6, maxHeight: 140 }}>{JSON.stringify(card, null, 2)}</pre>
+                            <details className="v2-json-details">
+                              <summary>查看卡片 JSON（{probs.length ? `${probs.length} 个问题` : '已通过校验'}）</summary>
+                              <pre className="prompt">{JSON.stringify(card, null, 2)}</pre>
+                            </details>
                           </div>
                         );
                       })}
@@ -191,13 +201,19 @@ export default async function V2RunDetailPage({ params }: { params: Promise<{ id
                       <b>Journey 提案数：</b>{journeyAfter.proposals?.length ?? 0} · <b>行程项：</b>{journeyAfter.items?.length ?? 0}
                     </div>
                     {journeyAfter.items && journeyAfter.items.length > 0 && (
-                      <pre className="prompt" style={{ marginTop: 4, maxHeight: 140 }}>{JSON.stringify(journeyAfter.items, null, 2)}</pre>
+                      <details className="v2-json-details">
+                        <summary>展开 Journey 行程项 JSON（{journeyAfter.items.length} 项）</summary>
+                        <pre className="prompt">{JSON.stringify(journeyAfter.items, null, 2)}</pre>
+                      </details>
                     )}
                     <div style={{ marginTop: 6 }}>
                       <b>新增 4D 记忆：</b>{newMemories.length} 条
                     </div>
                     {newMemories.length > 0 && (
-                      <pre className="prompt" style={{ marginTop: 4, maxHeight: 140 }}>{JSON.stringify(newMemories, null, 2)}</pre>
+                      <details className="v2-json-details">
+                        <summary>展开新增 4D 记忆 JSON（{newMemories.length} 条）</summary>
+                        <pre className="prompt">{JSON.stringify(newMemories, null, 2)}</pre>
+                      </details>
                     )}
                   </div>
                 </div>

@@ -467,8 +467,8 @@ def _render_place_page(session, detail: dict, *, notice: str = "", error: str = 
         f'<div class="pk-columns">{editorial_panel}{facts_panel}</div>'
         f'<section class="panel pk-queue"><h2>历史复核记录</h2>{history_html}</section>'
         f'<section class="panel table-panel pk-queue"><h2 class="pk-pad-title">门店内部审计记录（绝不进入公网载荷）</h2>'
-        f'<table><thead><tr><th>时间</th><th>动作</th><th>操作员</th><th>字段</th><th>版本</th><th>工单</th><th>说明</th></tr></thead>'
-        f'<tbody>{audit_rows}</tbody></table></section>'
+        f'<div class="wb-table-scroll"><table><thead><tr><th>时间</th><th>动作</th><th>操作员</th><th>字段</th><th>版本</th><th>工单</th><th>说明</th></tr></thead>'
+        f'<tbody>{audit_rows}</tbody></table></div></section>'
         f'</section>'
     )
     return pages.page(view.name_zh, body, session=session, status=status_code, picks_desk=True)

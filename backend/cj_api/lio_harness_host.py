@@ -46,6 +46,7 @@ from .lio_harness_trip import edit_trip, edit_tool, write_reader
 from .lio_harness_tools import TOO_MANY_LOOKUPS, ToolContext  # noqa: F401 (TOO_MANY_LOOKUPS: re-exported, tests read it here)
 from .lio_harness.data import City, ModelTurn, ToolCall, ToolResult, Usage
 from .lio_harness.switch import currency_enabled, effort_enabled, empty_reask_enabled, f3_tools_enabled, transit_steps_enabled
+from .lio_harness.blocks import effect as blocks_effect, needs_blocks_effect
 from .lio_harness.cards import effect as show_effect
 from .lio_harness.gate import safety_gate
 from .lio_harness.router import route_intent
@@ -1044,6 +1045,11 @@ class HarnessDispatch:
         shown = show_effect(result.reply.cards)
         if shown is not None:
             run.event('effect_committed', shown)
+        reply_blocks = getattr(result.reply, 'blocks', ())
+        if reply_blocks and needs_blocks_effect(reply_blocks, shown=shown):
+            encoded_blocks = blocks_effect(reply_blocks)
+            if encoded_blocks is not None:
+                run.event('effect_committed', encoded_blocks)
         reply_text = result.reply.text
         noticed = result.trace.get('notice_lead')
         if noticed and getattr(worker, 'lio_notice_led', None) == binding.run_id and reply_text.startswith(noticed.strip()):

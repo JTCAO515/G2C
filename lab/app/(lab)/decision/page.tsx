@@ -46,7 +46,7 @@ export default async function DecisionPage() {
        where round_id in (select id from decision_rounds order by created_at desc limit 12)`),
     q<{ c: number; r: number }>(
       `select (select count(*)::int from decision_results where created_at >= date_trunc('day', now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai') as c,
-              (select count(*)::int from decision_rounds where created_at >= date_trunc('day', now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai') as r`),
+              (select count(*)::int from decision_rounds where created_at >= date_trunc('day', now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai' and status <> 'skipped_no_credit') as r`),
   ]);
   const ready = readyClassifiers(settings).map((c) => c.id);
   const caseById = new Map(cases.map((c) => [c.id, c]));

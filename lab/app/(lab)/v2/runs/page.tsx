@@ -34,7 +34,7 @@ export default async function V2RunsPage({ searchParams }: { searchParams: Promi
         </div>
       </header>
 
-      <div className="actions" style={{ marginBlock: '12px 16px' }}>
+      <div className="actions v2-filter-row" style={{ marginBlock: '10px 14px' }}>
         <span className="small muted">候选筛选：</span>
         <Link className="button small" href={`/v2/runs${splitFilter !== 'all' ? `?split=${splitFilter}` : ''}`} aria-current={candidateFilter === 'all' ? 'page' : undefined}>全部候选</Link>
         {candidates.map((cid) => (
@@ -50,6 +50,7 @@ export default async function V2RunsPage({ searchParams }: { searchParams: Promi
       </div>
 
       <section className="card">
+        <div className="v2-table-scroll">
         <table>
           <thead>
             <tr>
@@ -91,6 +92,7 @@ export default async function V2RunsPage({ searchParams }: { searchParams: Promi
             ))}
           </tbody>
         </table>
+        </div>
       </section>
     </div>
   );

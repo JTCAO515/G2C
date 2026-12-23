@@ -7,7 +7,7 @@ import { benchmarkConclusion, historyMode, matrixEvidence, roundHistory, queuePo
 import { ANSWER_MODELS, DEEPSEEK_FLASH, JUDGE_MODELS, REPORT_REVIEWERS, canAnswer } from './model-policy';
 import { pairedDiagnostics } from './score-statistics';
 import { SCORECARD_LIMITS } from './model-scorecard';
-import { available, callModel, fakeMode, roundMode, parseJsonObject, pickReportReviewer, vendorOf } from './models';
+import { available, callModel, callWithFallback, fakeMode, isSkippedNoCredit, roundMode, parseJsonObject, pickReportReviewer, vendorOf } from './models';
 
 const PREFIX = 'posttrain:';
 const HOLDOUT_SIZE = 12;
@@ -206,16 +206,25 @@ export async function runPostTraining(id: string) {
       const reviewer = await pickReportReviewer(vendorOf(job.teacher));
       try {
         if (!reviewer) throw new Error('高档独立评委均未就绪');
-        const reply = await callModel({
-          model: reviewer, purpose: 'report_review', timeoutMs: 95_000, thinking: false, maxOutputTokens: 3000,
-          context: { postTraining: true },
-          system: '你是独立 G2C Harness 裁判。仅核对候选规则能否从开发题证据推出、是否可能过度触发、是否保留事实与权限。不能用不存在的测试假定效果。返回 JSON {"verdict":"approve|revise","finding":"具体证据核对","risks":"要验证的边界"}。',
-          messages: [{ role: 'user', content: JSON.stringify({ artifact, developmentPairs: job.training.filter((item) => evidenceIds.includes(item.id)) }) }],
-        });
+        const avoidVendor = vendorOf(job.teacher);
+        const orderedReviewers = [
+          ...REPORT_REVIEWERS.filter((m) => vendorOf(m) !== avoidVendor),
+          ...REPORT_REVIEWERS.filter((m) => vendorOf(m) === avoidVendor),
+        ];
+        const { model: usedReviewer, result: reply } = await callWithFallback(
+          orderedReviewers,
+          (candidate) => ({
+            model: candidate, purpose: 'report_review', timeoutMs: 95_000, thinking: false, maxOutputTokens: 3000,
+            context: { postTraining: true },
+            system: '你是独立 G2C Harness 裁判。仅核对候选规则能否从开发题证据推出、是否可能过度触发、是否保留事实与权限。不能用不存在的测试假定效果。返回 JSON {"verdict":"approve|revise","finding":"具体证据核对","risks":"要验证的边界"}。',
+            messages: [{ role: 'user', content: JSON.stringify({ artifact, developmentPairs: job.training.filter((item) => evidenceIds.includes(item.id)) }) }],
+          }),
+          'report_review',
+        );
         const parsed = parseJsonObject<Partial<Review>>(reply.text);
         if (!['approve','revise'].includes(parsed.verdict ?? '') || typeof parsed.finding !== 'string' || !parsed.finding.trim()
           || typeof parsed.risks !== 'string') throw new Error('无有效的独立评审回执');
-        review = { model: reviewer, verdict: parsed.verdict as 'approve' | 'revise',
+        review = { model: usedReviewer, verdict: parsed.verdict as 'approve' | 'revise',
           finding: parsed.finding.slice(0, 1800), risks: parsed.risks.slice(0, 1400) };
       } catch (error) {
         review = { model: reviewer ?? REPORT_REVIEWERS[0], verdict: 'unavailable', finding: String((error as Error).message ?? error).slice(0, 300), risks: '' };
@@ -234,6 +243,11 @@ export async function runPostTraining(id: string) {
       await write({ ...job, stage: 'holdout', matrixId, artifact, review });
       await logEvent('harness', `Harness 后训练 ${id} 已独立审阅，排入 ${job.holdout.length} 道留出题`, id);
     } catch (error) {
+      if (isSkippedNoCredit(error)) {
+        await write({ ...job, stage: 'prepared', error: `因余额/配额/密钥不可用已跳过（稍后可重试）：${error.models.join('、')}` });
+        await logEvent('warn', `Harness 后训练 ${id} 因余额不足已跳过：${error.models.join('、')}`, id).catch(() => undefined);
+        return;
+      }
       await write({ ...job, stage: 'failed', error: String((error as Error).message ?? error).slice(0, 400) });
     }
   } finally {

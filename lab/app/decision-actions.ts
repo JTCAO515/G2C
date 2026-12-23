@@ -17,7 +17,7 @@ export async function decisionRunNow(form: FormData) {
   after(async () => {
     try {
       const report = await decisionTick({ force: true, classify, rounds });
-      await logEvent('decision', `意图决策手动运行：分类 ${report.classified} 条，环节 ${report.rounds.length} 轮${report.skipped ? `（${report.skipped}）` : ''}${report.errors.length ? `；错误：${report.errors.join('；').slice(0, 200)}` : ''}`);
+      await logEvent('decision', `意图决策手动运行：分类 ${report.classified} 条，环节 ${report.rounds.length} 轮${report.skipped ? `（${report.skipped === true ? '无余额已跳过' : report.skipped}）` : ''}${report.errors.length ? `；错误：${report.errors.join('；').slice(0, 200)}` : ''}`);
     } catch (error) {
       await logEvent('error', `意图决策手动运行失败：${String((error as Error).message ?? error)}`);
     }

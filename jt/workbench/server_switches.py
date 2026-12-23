@@ -13,7 +13,7 @@ from starlette.datastructures import QueryParams
 
 from . import hk_desk_pages, pages
 from .hk_desk_requests import Desk
-from .hot_switch_client import LiveSwitchSnapshot, SwitchAuditEntry, SwitchChangeRequest
+from .hot_switch_client import LiveSwitchSnapshot, SwitchAuditEntry, SwitchChangeRequest, SwitchLifecycle, default_lifecycle
 from .server_switch_review import REASONS, TARGETS, Application, Decision, Receipt, ReviewInbox, State
 from .store import Role, Session, Store
 
@@ -23,7 +23,88 @@ LIVE_REQUESTS = PATH + "/live/requests"
 LIVE_REVIEWS = PATH + "/live/reviews"
 LIVE_APPLY = PATH + "/live/apply"
 LIVE_KILL = PATH + "/live/kill"
+LIVE_STATUS_JSON = PATH + "/live/status.json"
 PAGE_SIZE = 12
+
+_LIFECYCLE_LABELS = (
+    ("config_written", "① 配置已写入"),
+    ("service_loaded", "② 服务已载入"),
+    ("target_hit", "③ 目标请求命中"),
+    ("client_reflected", "④ 客户端体现"),
+)
+_STAGE_STATE_TEXT = {
+    "confirmed": ("已确认", "pk-badge-ok"),
+    "pending": ("待完成", "pk-badge-warn"),
+    "failed": ("失败", "pk-badge-danger"),
+    "unobserved": ("未观测（unobserved）", ""),
+    "unknown": ("未知", ""),
+}
+
+
+def _render_lifecycle_strip(lifecycle: SwitchLifecycle, *, compact: bool = False) -> str:
+    cls = "sw-lifecycle sw-lifecycle-compact" if compact else "sw-lifecycle"
+    parts = []
+    for attr, title in _LIFECYCLE_LABELS:
+        stage = getattr(lifecycle, attr)
+        label_text, badge_cls = _STAGE_STATE_TEXT.get(stage.state, (stage.state, ""))
+        extra = ""
+        if not compact:
+            details = []
+            if stage.value is not None:
+                details.append(f"值={stage.value}")
+            if stage.count is not None:
+                details.append(f"命中={stage.count}")
+            if stage.at:
+                details.append(stage.at)
+            if stage.client_version:
+                details.append(stage.client_version)
+            details.append(stage.evidence)
+            extra = f'<span class="fc-sub">{escape(" · ".join(details))}</span>'
+        parts.append(
+            f'<div class="sw-stage" data-stage="{escape(attr)}">'
+            f'<span class="sw-stage-title">{escape(title)}</span>'
+            f'<span class="pk-badge {badge_cls}">{escape(label_text)}</span>'
+            f'{extra}</div>'
+        )
+    return f'<div class="{cls}" aria-label="开关生命周期四态">{"".join(parts)}</div>'
+
+
+def _request_lifecycle(req: SwitchChangeRequest, live: LiveSwitchSnapshot | None) -> SwitchLifecycle:
+    live_lc = live.lifecycle_by_key.get(req.switch_key) if live is not None else None
+    if req.state in ("pending", "rejected", "cancelled"):
+        return default_lifecycle(
+            written=False,
+            service_state="pending",
+            service_evidence="awaiting_approval_and_apply",
+        )
+    if req.state == "approved":
+        return default_lifecycle(
+            written=False,
+            service_state="pending",
+            service_evidence="approved_pending_apply",
+        )
+    if req.state == "apply_failed":
+        return default_lifecycle(
+            written=req.readback_verified,
+            written_value=req.target_value if req.readback_verified else None,
+            service_state="failed",
+            service_evidence="sighup_reload_failed" if req.readback_verified else "readback_verify_failed",
+        )
+    if live_lc is not None and live is not None:
+        if live.values.get(req.switch_key) == req.target_value:
+            return live_lc
+        return default_lifecycle(
+            written=req.readback_verified,
+            written_value=req.target_value if req.readback_verified else None,
+            service_state="unknown",
+            service_evidence="superseded_by_later_change",
+        )
+    return default_lifecycle(
+        written=req.readback_verified,
+        written_value=req.target_value if req.readback_verified else None,
+        service_state="unobserved",
+        service_evidence="process_load_time_unobserved",
+    )
 
 
 @dataclass(frozen=True)
@@ -78,7 +159,7 @@ def _form(filters: dict[str, str]) -> str:
         </form>"""
 
 
-def _detail(item: Entry, status: str, evidence: str, actions: str) -> str:
+def _detail(item: Entry, status: str, evidence: str, actions: str, *, lifecycle: SwitchLifecycle | None = None) -> str:
     ios = item.source == "iOS"
     facts = [
         ("影响范围", f"{item.environment} · {item.impact}"),
@@ -92,12 +173,14 @@ def _detail(item: Entry, status: str, evidence: str, actions: str) -> str:
         ("源码位置", item.reference),
     ]
     fields = "".join(f"<dt>{label}</dt><dd>{escape(value)}</dd>" for label, value in facts if value)
+    lc_html = _render_lifecycle_strip(lifecycle) if lifecycle is not None else ""
     return f"""
         <section id="switch-detail" class="panel switch-detail" aria-label="开关详情" tabindex="-1">
           <h2>{escape(item.purpose)}</h2>
           <code>{escape(item.key)}</code>
           <div class="switch-evidence"><strong>实际生效 · {escape(status)}</strong>
             <div>最后有效证据　{escape(evidence)}</div></div>
+          {lc_html}
           <dl>{fields}</dl>
           {actions}
         </section>"""
@@ -136,7 +219,8 @@ def _live_banner(
         f'<div class="muted">API 容器加载时间 <code>{escape(api_ts)}</code> · '
         f'Worker 容器加载时间 <code>{escape(worker_ts)}</code> · '
         f'允许熔断开关 <strong>{len(live.killable)}</strong> 项 · '
-        f'SIGHUP 热重载 {"已启用" if live.reload_enabled else "仅写文件（未启 SIGHUP）"}</div>'
+        f'SIGHUP 热重载 {"已启用" if live.reload_enabled else "仅写文件（未启 SIGHUP）"} · '
+        f'<a href="{LIVE_STATUS_JSON}">四态 JSON API</a></div>'
         '</section>'
     )
 
@@ -190,6 +274,7 @@ def _live_requests_panel(
     audits: tuple[SwitchAuditEntry, ...],
     *,
     live_configured: bool,
+    live: LiveSwitchSnapshot | None,
     can_manage: bool,
 ) -> str:
     req_rows = []
@@ -234,12 +319,13 @@ def _live_requests_panel(
             )
         else:
             state_cell = f'<code>{escape(req.state)}</code>{" · 已读回" if req.readback_verified else ""}'
+        lc_compact = _render_lifecycle_strip(_request_lifecycle(req, live), compact=True)
         req_rows.append(
             f'<tr><td><code>{escape(req.request_id[:8])}</code></td>'
             f'<td><code>{escape(req.switch_key)}</code></td>'
             f'<td><code>{escape(req.before_value or "（未设）")}</code> → <code>{escape(req.target_value)}</code></td>'
             f'<td><code>{escape(req.author)}</code> / <code>{escape(req.reviewer or "—")}</code></td>'
-            f'<td>{state_cell}</td>'
+            f'<td>{state_cell}{lc_compact}</td>'
             f'<td>{escape(req.reason)}</td>'
             f'<td>{actions}</td></tr>'
         )
@@ -255,18 +341,18 @@ def _live_requests_panel(
     return f'''
       <section class="panel table-panel sw-live-panel" aria-label="热开关双人复核变更单">
         <div class="fc-count"><strong>在线灰度双人复核队列</strong>（强制 <code>author != reviewer</code>，基线 SHA-256 锁定 + 原子写入 + 自动读回）</div>
-        <table><thead><tr>
+        <div class="wb-table-scroll"><table><thead><tr>
           <th scope="col">单号</th><th scope="col">开关</th><th scope="col">变更</th>
           <th scope="col">申请人 / 复核人</th><th scope="col">状态</th><th scope="col">理由</th><th scope="col">操作</th>
-        </tr></thead><tbody>{"".join(req_rows) or '<tr><td colspan="7">暂无在线变更申请。</td></tr>'}</tbody></table>
+        </tr></thead><tbody>{"".join(req_rows) or '<tr><td colspan="7">暂无在线变更申请。</td></tr>'}</tbody></table></div>
       </section>
       <section class="panel table-panel sw-live-panel" aria-label="热开关执行与熔断审计">
         <div class="fc-count"><strong>热开关变更与紧急熔断审计</strong>（只追加不可篡改）</div>
-        <table><thead><tr>
+        <div class="wb-table-scroll"><table><thead><tr>
           <th scope="col">时间戳</th><th scope="col">操作人</th><th scope="col">动作</th>
           <th scope="col">开关</th><th scope="col">目标值</th><th scope="col">读回校验</th>
           <th scope="col">结果</th><th scope="col">理由</th>
-        </tr></thead><tbody>{audit_rows or '<tr><td colspan="8">暂无执行或熔断审计记录。</td></tr>'}</tbody></table>
+        </tr></thead><tbody>{audit_rows or '<tr><td colspan="8">暂无执行或熔断审计记录。</td></tr>'}</tbody></table></div>
       </section>'''
 
 
@@ -350,7 +436,22 @@ def catalogue_page(
                 can_request=session.role is Role.ADMIN and live_requests is not None,
                 can_kill=session.role in (Role.ADMIN, Role.OPS) and live_requests is not None,
             )
-            detail = _detail(item, status, evidence, actions + live_btns)
+            detail_lifecycle = None
+            if live is not None:
+                detail_lifecycle = live.lifecycle_by_key.get(item.key) or default_lifecycle(
+                    written=item.key in live.values,
+                    written_value=live.values.get(item.key),
+                    written_at=live.updated_at,
+                    service_state="pending" if item.key not in live.values else "unobserved",
+                    service_evidence="config_not_written" if item.key not in live.values else "process_load_time_unobserved",
+                )
+            elif live_configured:
+                detail_lifecycle = default_lifecycle(
+                    written=False,
+                    service_state="unobserved",
+                    service_evidence="agent_unavailable",
+                )
+            detail = _detail(item, status, evidence, actions + live_btns, lifecycle=detail_lifecycle)
     links = []
     if number > 1:
         links.append(f'<a href="{_link(filters, number - 1)}">上一页</a>')
@@ -378,6 +479,7 @@ def catalogue_page(
         live_bottom = _live_requests_panel(
             session, live_requests, live_audits,
             live_configured=live_configured,
+            live=live,
             can_manage=session.role is Role.ADMIN,
         )
     flash = ""

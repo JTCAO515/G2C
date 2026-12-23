@@ -1,7 +1,7 @@
 // Defaults for the first seed and the loop. Contestants and judges can be changed later on the pages;
 // these only fill an empty database.
 
-import { AUTHOR_MODELS, DEEPSEEK_FLASH, EVALUATOR_POLICY, JUDGE_MODELS, QWEN_FLASH } from './model-policy.ts';
+import { AUTHOR_MODELS, COMPARISON_MIN_JUDGES, DEEPSEEK_FLASH, EVALUATOR_POLICY, JUDGE_MODELS, QWEN_FLASH } from './model-policy.ts';
 import type { Depth } from './providers';
 
 // The live Lio. JT moved it from Qwen 3.8 Flash (no thinking) to DeepSeek Flash with thinking "low" on 2026-12-03:
@@ -48,9 +48,9 @@ export const DEFAULT_SETTINGS = {
   // Set when the lab paused itself because a provider ran out of money; cleared when JT resumes.
   pauseReason: null as PauseReason | null,
   evaluatorPolicy: EVALUATOR_POLICY,
-  // Every judge scores every answer: Claude Opus 5.5 and GPT-6.3 Astra. Each also writes an improved answer.
+  // 5-provider judge pool; each round picks the first 2 distinct-vendor healthy, funded models.
   judges: [...JUDGE_MODELS],
-  judgesPerRound: JUDGE_MODELS.length,
+  judgesPerRound: COMPARISON_MIN_JUDGES,
   // Kept at zero: reference models and format/depth trials no longer play (fields stay for old saved settings).
   refPerRound: 0,
   trialPerRound: 0,
@@ -71,7 +71,7 @@ export const DEFAULT_SETTINGS = {
   reviewDisagreement: 18, // judge spread (0–100 points) above which a round goes to the review queue
   reviewRandomRate: 0.1,
   analysts: [...AUTHOR_MODELS],
-  analystsPerReport: AUTHOR_MODELS.length,
+  analystsPerReport: 1,
   synthesizers: [...AUTHOR_MODELS],
   harnessEvery: 40, // write a harness report every N rounds
   harnessWindow: 150, // the evidence pack covers the last N finished rounds

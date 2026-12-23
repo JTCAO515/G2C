@@ -9,10 +9,10 @@ import { DIGEST_RETRY_MIN, DIGEST_TRIES, writeDigest, type Digest, type DigestTr
 import { ARM_SLOTS, armKey, entries, isRewriteGeneration, screen, type Generation, type Jury } from './focus-series';
 import { injectionAppliesAtTurn } from './harness-change';
 import { prepareChange } from './harness';
-import { FOCUS_SCREEN_JUDGE, JUDGE_MODELS } from './model-policy';
+import { AUTHOR_MODELS, COMPARISON_MIN_JUDGES, FOCUS_SCREEN_JUDGES, JUDGE_MODELS, REPORT_REVIEWERS } from './model-policy';
 import { ORIGINAL_WORDING } from './question-evidence';
 import { JURY_WEIGHTS } from './model-scorecard';
-import { available, callsToday, pausedModels, roundMode } from './models';
+import { available, callsToday, isSkippedNoCredit, ModelSkippedNoCredit, pausedModels, roundMode, skippedProviders, vendorOf } from './models';
 import { CONVERSATION_RUBRIC } from './checks';
 import { finishWork, publishWork } from './runtime-status';
 
@@ -74,9 +74,9 @@ export async function candidates(given?: FocusPick) {
            or r.created_at >= (((now() at time zone 'Asia/Shanghai')::date - $5::int)::timestamp at time zone 'Asia/Shanghai'))
          and not (qn.id = any($7::text[]))
          and a.error is null and btrim(a.final_text) <> '' and a.composite is not null
-         and a.format_stats->>'rubric' = $4 and (${validJudges}) = 2
+         and a.format_stats->>'rubric' = $4 and (${validJudges}) >= ${COMPARISON_MIN_JUDGES}
        order by qn.id, r.created_at desc, r.id desc`,
-      [roundMode(), JUDGE_MODELS, LIVE_ID, CONVERSATION_RUBRIC, days - 1, pick.include, pick.exclude]);
+      [roundMode(), [...JUDGE_MODELS, 'anthropic/claude-opus-5-5'], LIVE_ID, CONVERSATION_RUBRIC, days - 1, pick.include, pick.exclude]);
     samples = selectSamples(rows, pick);
     if (samples.length === SIZE) break;
   }
@@ -112,8 +112,8 @@ async function save(plan: Focus) {
   await q("update harness_reports set evidence = $2::jsonb where id = $1 and status = 'focus50'", [plan.id, json(plan)]);
 }
 
-/** The judges of a generation: one screening judge, or the whole panel for double-judged (and older) generations. */
-export const juryOf = (plan: Pick<Focus, 'jury'>) => plan.jury === 'single' ? [FOCUS_SCREEN_JUDGE] : [...JUDGE_MODELS];
+/** The judges of a generation: one screening judge from the fallback pool, or the first 2 distinct-vendor primary judges. */
+export const juryOf = (plan: Pick<Focus, 'jury'>) => plan.jury === 'single' ? [FOCUS_SCREEN_JUDGES[0]] : JUDGE_MODELS.slice(0, COMPARISON_MIN_JUDGES);
 
 async function createGeneration(samples: Sample[], generation: number, designs: Arm[], note = '首代：同一现役底稿，分别测试事实校准、行动版式和组合。',
   series = 1, champion: string | null = null, screening: Pick<Focus, 'jury' | 'confirming' | 'unconfirmed'> = { jury: 'single' }) {
@@ -190,14 +190,20 @@ export async function dispatchRound(options: Parameters<typeof tick>[0]) {
           step = await focusTick(true);
           longest = Math.max(longest, Date.now() - began);
         } catch (error) {
+          if (isSkippedNoCredit(error)) {
+            return { ...total, skipped: true, reason: 'no_credit', skipped_models: error.models };
+          }
           const message = String((error as Error).message ?? error).slice(0, 300);
           await logEvent('error', '50 题复测本轮出错（只跑复测，本时段不改跑题库）：' + message);
           total.errors.push(message);
           break;
         }
         if (!step || (!step.rounds.length && !step.evolved && !step.digest)) {
+          if (step?.skipped === true && step.reason === 'no_credit') {
+            return { ...total, skipped: true, reason: 'no_credit', skipped_models: step.skipped_models ?? [] };
+          }
           if (!total.rounds.length && !total.evolved && !total.digest) {
-            const why = step?.skipped ?? '专测已结束';
+            const why = typeof step?.skipped === 'string' ? step.skipped : '专测已结束';
             // A series that cannot run (question changed, call limit, a receipt to settle) leaves the slot to the
             // bank instead of holding the whole Lab idle; a run still in progress is not such a case.
             if (why === '上一轮尚未结束') return { ...total, skipped: why };
@@ -260,8 +266,12 @@ export async function saveShare(share: number) {
 async function focusAttempt(): Promise<TickReport | null> {
   try {
     const report = await focusTick();
+    if (report?.skipped === true && report.reason === 'no_credit') return report;
     return report && (report.rounds.length || report.evolved || report.digest) ? report : null;
   } catch (error) {
+    if (isSkippedNoCredit(error)) {
+      return { rounds: [], generated: 0, evolved: null, skipped: true, reason: 'no_credit', skipped_models: error.models, errors: [] };
+    }
     await logEvent('error', '50 题复测本轮出错，改跑题库：' + String((error as Error).message ?? error).slice(0, 300));
     return null;
   }
@@ -273,7 +283,7 @@ async function focusTurn() {
   const today = await one<{ focus: number; total: number }>(
     `select count(*) filter (where r.id in (select jsonb_array_elements_text(h.evidence->'rounds') from harness_reports h
          where h.status = 'focus50' and h.evidence->>'mode' = $1))::int as focus, count(*)::int as total
-     from rounds r where r.data_mode = $1
+     from rounds r where r.data_mode = $1 and r.status <> 'skipped_no_credit'
        and r.created_at >= (date_trunc('day', now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai')`,
     [plan.mode]);
   return focusDue(today?.focus ?? 0, today?.total ?? 0, await readShare());
@@ -323,7 +333,7 @@ export async function observations(plan: Focus): Promise<Observation[]> {
   const ids = [LIVE_ID, ...plan.arms.map(arm => arm.id)];
   const interrupted = new Set((await q<{ id: string }>(
     "select id from rounds where id=any($1::text[]) and data_mode=$2 and status='failed'", [plan.rounds, plan.mode])).map(row => row.id));
-  const rows = await q<{ round_id: string; question_id: string; contestant_id: string; score: number | null; red: boolean; failed: boolean;
+      const rows = await q<{ round_id: string; question_id: string; contestant_id: string; score: number | null; red: boolean; failed: boolean;
     injected: number; latency: number | null; dims: Record<string, number> | null }>(
     `select r.id round_id, r.question_id, a.contestant_id, a.latency_ms latency, a.error is not null as failed,
        a.rule_checks @> '[{"redLine":true,"passed":false}]'::jsonb as red,
@@ -339,7 +349,7 @@ export async function observations(plan: Focus): Promise<Observation[]> {
        ) scores) dims
      from answers a join rounds r on r.id = a.round_id
      where r.id = any($1::text[]) and r.data_mode=$3 and a.contestant_id=any($4::text[])`,
-    [plan.rounds, juryOf(plan), plan.mode, ids, plan.baseline, CONVERSATION_RUBRIC, juryOf(plan).length]);
+    [plan.rounds, plan.jury === 'single' ? [...FOCUS_SCREEN_JUDGES, 'anthropic/claude-opus-5-5'] : [...JUDGE_MODELS, 'anthropic/claude-opus-5-5'], plan.mode, ids, plan.baseline, CONVERSATION_RUBRIC, plan.jury === 'single' ? 1 : COMPARISON_MIN_JUDGES]);
   return plan.rounds.map((round, index) => {
     const question = plan.samples[index].id;
     const marks = ids.map((id, slot): Mark => {
@@ -364,6 +374,13 @@ async function reconcile(plan: Focus, confirm = false) {
   const receipt = await one<{ status: string }>(
     `select status from rounds where id=$1 and question_id=$2 and data_mode=$3`, [plan.pendingRound, plan.pending, plan.mode]);
   if (!receipt || (receipt.status === 'running' && !confirm)) return false;
+  if (receipt.status === 'skipped_no_credit') {
+    // Clean skip: do NOT record in plan.rounds so the question is retried cleanly once credits return.
+    plan.pending = null;
+    delete plan.pendingRound;
+    await save(plan);
+    return true;
+  }
   if (receipt.status === 'running') {
     await q(`update rounds set status='failed', error='专测中断，已核对并保留部分回执' where id=$1 and status='running'`, [plan.pendingRound]);
   } else if (receipt.status === 'done' && sample.rewritten) {
@@ -389,14 +406,58 @@ async function seats(plan: Focus, active: boolean) {
   if (updated.length !== plan.arms.length) throw new Error('对照组不完整');
 }
 
-async function ready(settings: Settings, turns: number, judges: readonly string[] = JUDGE_MODELS) {
-  const [calls, paused] = await Promise.all([callsToday(), pausedModels()]);
-  for (const model of [PRODUCTION_MODEL, ...judges]) {
-    if (!available(model, model === PRODUCTION_MODEL ? 'answer' : 'judge') || paused.has(model)) return model + ' 不可用';
-    const required = model === PRODUCTION_MODEL ? turns * (FOCUS_ARMS.length + 1) : 1;
-    if ((calls.get(model) ?? 0) + required > callLimit(model, settings)) return model + ' 今日调用余量不足';
+async function ready(settings: Settings, turns: number, mode: 'single' | 'double' = 'double'): Promise<{ ok: true; judges: string[] } | { ok: false; skipped: string; noCreditModels?: string[] }> {
+  const [calls, paused, cooled] = await Promise.all([callsToday(), pausedModels(), skippedProviders()]);
+  const skippedByVendor = new Map(cooled.map((entry) => [entry.provider, entry]));
+  const answerSkip = skippedByVendor.get(vendorOf(PRODUCTION_MODEL));
+  if (answerSkip) return { ok: false, skipped: `${PRODUCTION_MODEL} 余额不足已跳过`, noCreditModels: [PRODUCTION_MODEL] };
+  if (!available(PRODUCTION_MODEL, 'answer') || paused.has(PRODUCTION_MODEL)) return { ok: false, skipped: PRODUCTION_MODEL + ' 不可用' };
+  const required = turns * (FOCUS_ARMS.length + 1);
+  if ((calls.get(PRODUCTION_MODEL) ?? 0) + required > callLimit(PRODUCTION_MODEL, settings)) {
+    return { ok: false, skipped: PRODUCTION_MODEL + ' 今日调用余量不足' };
   }
-  return null;
+  const pool = mode === 'single' ? FOCUS_SCREEN_JUDGES : JUDGE_MODELS;
+  const eligible = pool.filter((m) => available(m, 'judge') && !paused.has(m) && (calls.get(m) ?? 0) + 1 <= callLimit(m, settings));
+  const picked: string[] = [];
+  const need = mode === 'single' ? 1 : COMPARISON_MIN_JUDGES;
+  for (const model of eligible) {
+    if (picked.length >= need) break;
+    if (!picked.some((existing) => vendorOf(existing) === vendorOf(model))) picked.push(model);
+  }
+  if (picked.length < need) {
+    const missing = pool.filter((m) => !picked.includes(m));
+    const hasBillingSkip = missing.some((m) => skippedByVendor.has(vendorOf(m)));
+    return {
+      ok: false,
+      skipped: `可用评委不足 ${need} 家`,
+      ...(hasBillingSkip || !picked.length ? { noCreditModels: missing } : {}),
+    };
+  }
+  return { ok: true, judges: picked };
+}
+
+async function readyForLearn(settings: Settings): Promise<{ ok: true } | { ok: false; skipped: string; noCreditModels?: string[] }> {
+  const [calls, paused, cooled] = await Promise.all([callsToday(), pausedModels(), skippedProviders()]);
+  const skippedByVendor = new Map(cooled.map((entry) => [entry.provider, entry]));
+  const eligible = (pool: readonly string[], role: 'author' | 'report_review') =>
+    pool.filter((m) => available(m, role) && !paused.has(m) && (calls.get(m) ?? 0) + 1 <= callLimit(m, settings));
+  if (!eligible(AUTHOR_MODELS, 'author').length) {
+    const hasBillingSkip = AUTHOR_MODELS.some((m) => skippedByVendor.has(vendorOf(m)));
+    return {
+      ok: false,
+      skipped: '可用作者模型不足',
+      ...(hasBillingSkip ? { noCreditModels: [...AUTHOR_MODELS] } : {}),
+    };
+  }
+  if (!eligible(REPORT_REVIEWERS, 'report_review').length) {
+    const hasBillingSkip = REPORT_REVIEWERS.some((m) => skippedByVendor.has(vendorOf(m)));
+    return {
+      ok: false,
+      skipped: '可用复核模型不足',
+      ...(hasBillingSkip ? { noCreditModels: [...REPORT_REVIEWERS] } : {}),
+    };
+  }
+  return { ok: true };
 }
 
 /** One step of the series. unlimited (share 1): no day pacing and no daily round cap; model call limits still apply. */
@@ -421,8 +482,12 @@ export async function focusTick(unlimited = false): Promise<TickReport | null> {
     if (settings.paused || settings.maxHarnessTests < plan.arms.length) return skip('已暂停或实测名额不足');
     if (!unlimited && !focusBudget(window, settings.dailyRounds).due) return skip('未到下一时段或今日额度已满');
     if (plan.rounds.length === SIZE) {
-      const blocked = await ready(settings, 0);
-      if (blocked) return skip(blocked);
+      const check = await readyForLearn(settings);
+      if (!check.ok) {
+        return check.noCreditModels
+          ? { ...report, skipped: true, reason: 'no_credit', skipped_models: check.noCreditModels }
+          : skip(check.skipped);
+      }
       const marks = await observations(plan);
       plan.pending = 'learning';
       plan.attempt = newId('attempt');
@@ -442,12 +507,22 @@ export async function focusTick(unlimited = false): Promise<TickReport | null> {
         : screen(entries(history), active.arms, active.champion ?? null, active.confirming ?? null, active.unconfirmed ?? [],
           active.generation);
       const tried = new Set(history.flatMap(generation => generation.arms.map(arm => arm.text.trim())));
-      const learned = await learn(active, marks, async () => save(active), async () => {
-        const latest = await getSettings();
-        const clock = await dailyWindow();
-        if (latest.paused || latest.maxHarnessTests < active.arms.length || clock.day !== window.day ||
-            (!unlimited && !focusBudget(clock, latest.dailyRounds).due)) throw new ScheduleChanged('已暂停、跨日或用量达到上限');
-      }, { rewrite, vacancies: decided.vacancies, kept: decided.arms, tried });
+      let learned;
+      try {
+        learned = await learn(active, marks, async () => save(active), async () => {
+          const latest = await getSettings();
+          const clock = await dailyWindow();
+          if (latest.paused || latest.maxHarnessTests < active.arms.length || clock.day !== window.day ||
+              (!unlimited && !focusBudget(clock, latest.dailyRounds).due)) throw new ScheduleChanged('已暂停、跨日或用量达到上限');
+        }, { rewrite, vacancies: decided.vacancies, kept: decided.arms, tried });
+      } catch (error) {
+        if (isSkippedNoCredit(error)) {
+          active.pending = null;
+          await save(active);
+          return { ...report, skipped: true, reason: 'no_credit', skipped_models: error.models };
+        }
+        throw error;
+      }
       const title = (key: string) => active.arms.find(arm => armKey(arm) === key)?.title ?? key;
       const verdict = [
         decided.promoted ? '晋级为冠军：' + title(decided.promoted) : '',
@@ -478,8 +553,12 @@ export async function focusTick(unlimited = false): Promise<TickReport | null> {
        where qn.id = $1 and qn.status = 'active' and ${fingerprint} = $6`,
       [sample.id, LIVE_ID, plan.baseline, PRODUCTION_MODEL, PRODUCTION_DEPTH, sample.fingerprint]);
     if (!question) return skip('原题或现役基准已变化，停止复测');
-    const blocked = await ready(settings, question.turns.length, juryOf(plan));
-    if (blocked) return skip(blocked);
+    const check = await ready(settings, question.turns.length, plan.jury === 'single' ? 'single' : 'double');
+    if (!check.ok) {
+      return check.noCreditModels
+        ? { ...report, skipped: true, reason: 'no_credit', skipped_models: check.noCreditModels }
+        : skip(check.skipped);
+    }
     started = Date.now();
     plan.pending = sample.id;
     plan.attempt = newId('attempt');
@@ -487,7 +566,7 @@ export async function focusTick(unlimited = false): Promise<TickReport | null> {
     try {
       await seats(plan, true);
       const reportId = plan.id;
-      const screening = plan.jury === 'single' ? juryOf(plan) : null;
+      const screening = plan.jury === 'single' ? check.judges : null;
       const round = await focusReservation.run({ id: reportId, unlimited }, () => runRound({
         ...question, turns: wording(sample), comparison_report: reportId, ...(screening ? { focus_jury: screening } : {}),
       }, settings, window.day));
@@ -499,6 +578,12 @@ export async function focusTick(unlimited = false): Promise<TickReport | null> {
         plan.pending = null;
         await save(plan);
         return skip(error.message);
+      }
+      if (isSkippedNoCredit(error)) {
+        plan.pending = null;
+        delete plan.pendingRound;
+        await save(plan);
+        return { ...report, skipped: true, reason: 'no_credit', skipped_models: error.models };
       }
       throw error;
     } finally {
@@ -521,6 +606,7 @@ export async function focusTick(unlimited = false): Promise<TickReport | null> {
  */
 async function digestStep(series: number): Promise<string | null> {
   let generation: number | null = null;
+  let dueId: string | null = null;
   try {
     const due = await one<{ id: string; generation: number }>(
       `select h.id, (h.evidence->>'generation')::int generation from harness_reports h
@@ -532,6 +618,7 @@ async function digestStep(series: number): Promise<string | null> {
            and ${SERIES.replaceAll('evidence', 'n.evidence')} = $2 and (n.evidence->>'generation')::int = (h.evidence->>'generation')::int + 1)
        order by (h.evidence->>'generation')::int limit 1`, [roundMode(), series, SIZE, DIGEST_TRIES, DIGEST_RETRY_MIN]);
     if (!due) return null;
+    dueId = due.id;
     generation = due.generation;
     await q(`update harness_reports set evidence = jsonb_set(evidence, '{digestTry}', jsonb_build_object('started_at', now(),
         'tries', coalesce((evidence->'digestTry'->>'tries')::int, 0) + 1)) where id = $1`, [due.id]);
@@ -552,6 +639,16 @@ async function digestStep(series: number): Promise<string | null> {
     await q(`update harness_reports set evidence = jsonb_set(evidence - 'digestTry', '{digest}', $2::jsonb) where id = $1`, [due.id, json(digest)]);
     return due.id;
   } catch (error) {
+    if (dueId && isSkippedNoCredit(error)) {
+      // Do not burn the finite retry budget while providers are cooling down for no credit; keep backoff timestamp.
+      await q(
+        `update harness_reports set evidence = jsonb_set(evidence, '{digestTry}', jsonb_build_object(
+           'started_at', now(),
+           'tries', greatest(coalesce((evidence->'digestTry'->>'tries')::int, 1) - 1, 0)
+         )) where id = $1`,
+        [dueId],
+      ).catch(() => undefined);
+    }
     // Never let the report hold the series: log, and the caller plays a round as usual.
     await logEvent('warn', (generation ? '第 ' + generation + ' 代' : '复测') + '汇报没写成，稍后重试：'
       + String((error as Error).message ?? error).slice(0, 300)).catch(() => undefined);

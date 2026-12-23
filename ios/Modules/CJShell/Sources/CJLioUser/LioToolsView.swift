@@ -173,26 +173,42 @@ struct LioToolsView: View {
         #endif
     }
 
+    private func toolContext(defaultCity: String?) -> LioToolContext {
+        var copy = context
+        copy.defaultCity = defaultCity
+        return copy
+    }
+
     var body: some View {
-        let context = context
-        let availability = context.availability()
+        let checkDate = picksOverlayStore?.currentDate ?? .now
+        let resolvedCatalog = LioPicksCatalog.current.resolved(using: picksOverlayStore, asOf: checkDate)
+        let tripCityID = context.travelProfile(now: checkDate).profile.city?.id
+        let activeCity = LioPicksNavigation.defaultShowcaseCity(
+            manualCity: manualPicksCity,
+            hasManualSelection: hasManualPicksCity,
+            tripCityID: tripCityID
+        )
+        let availableCities = resolvedCatalog.cities(for: .forYou)
+        let toolContext = toolContext(defaultCity: activeCity)
+
+        let availability = toolContext.availability()
         // Cards are the nine tools of #1980; a route also opens a tool that has no card of its own.
         let visible = LioToolCatalog.visible(availability)
         let visibleSet = Set(visible)
-        let cards = shownCards(availability, visible: visible, context: context)
+        let cards = shownCards(availability, visible: visible, context: toolContext)
         let pageTitle = LioTabCopy.title(.tools, language: language)
         NavigationStack(path: path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
-                    Text(pageTitle)
-                        .font(LioTheme.display(.largeTitle).bold())
-                        .foregroundStyle(LioTheme.ink)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .accessibilityAddTraits(.isHeader)
+                    toolkitHeader(
+                        title: pageTitle,
+                        activeCity: activeCity,
+                        availableCities: availableCities
+                    )
                     if redesignGroups {
-                        arrivalBannerSection(context, visible: visible)
+                        arrivalBannerSection(toolContext, visible: visible)
                         toolkitQuickGrid(visible: visibleSet)
-                        picksSection(context)
+                        picksSection(resolvedCatalog: resolvedCatalog, checkDate: checkDate, activeCity: activeCity)
                         compactToolsGrid(visible: visible)
                     } else {
                         grid(cards, grouped: false)
@@ -202,11 +218,6 @@ struct LioToolsView: View {
                 .padding(.vertical, 18)
             }
             .lioPageCanvas()
-            // #2675: the root page hides its navigation bar, so scrolled content ran under the status bar. A bar
-            // material behind the status bar only, like the navigation bars of the pages it opens.
-            .safeAreaInset(edge: .top, spacing: 0) {
-                Color.clear.frame(height: 0).background(.bar, ignoresSafeAreaEdges: .top)
-            }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 // Grouped Tools already has Ask Lio in the floating tab bar. Keep the flat layout unchanged.
                 if !redesignGroups {
@@ -217,7 +228,7 @@ struct LioToolsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: LioRoute.self) { route in
-                page(route, context: context, visible: visible)
+                page(route, context: toolContext, visible: visible)
                     .toolbar(.visible, for: .navigationBar)
             }
         }
@@ -342,16 +353,49 @@ struct LioToolsView: View {
         }
     }
 
-    private func picksSection(_ context: LioToolContext) -> some View {
-        let checkDate = picksOverlayStore?.currentDate ?? .now
-        let resolvedCatalog = LioPicksCatalog.current.resolved(using: picksOverlayStore, asOf: checkDate)
-        let tripCityID = context.travelProfile(now: checkDate).profile.city?.id
-        let activeCity = LioPicksNavigation.defaultShowcaseCity(
-            manualCity: manualPicksCity,
-            hasManualSelection: hasManualPicksCity,
-            tripCityID: tripCityID
-        )
-        let availableCities = resolvedCatalog.cities(for: .forYou)
+    @ViewBuilder private func toolkitHeader(
+        title: String,
+        activeCity: String?,
+        availableCities: [LioStayFilter.City]
+    ) -> some View {
+        let headingText = Text(title)
+            .font(LioTheme.display(.largeTitle).bold())
+            .foregroundStyle(LioTheme.ink)
+            .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+            .minimumScaleFactor(0.82)
+            .accessibilityAddTraits(.isHeader)
+        if redesignGroups {
+            let cityPill = LioPicksGlassCityPill(
+                language: language,
+                activeCity: activeCity,
+                availableCities: availableCities,
+                identifier: "lio.tools.picks.city",
+                onSelect: { cityID in
+                    hasManualPicksCity = true
+                    manualPicksCity = cityID
+                }
+            )
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .center, spacing: LioTheme.Spacing.sm) {
+                    headingText
+                    Spacer(minLength: 8)
+                    cityPill
+                }
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                    headingText
+                    cityPill
+                }
+            }
+        } else {
+            headingText.frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private func picksSection(
+        resolvedCatalog: LioPicksCatalog,
+        checkDate: Date,
+        activeCity: String?
+    ) -> some View {
         let allItems = resolvedCatalog.items(
             category: selectedPicksCategory,
             city: activeCity,
@@ -371,24 +415,12 @@ struct LioToolsView: View {
                 contentIntro: intro
             )
         }
-        let hasImages = models.contains { $0.thumbnailURL != nil }
 
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            ViewThatFits(in: .horizontal) {
-                HStack(alignment: .center, spacing: 8) {
-                    picksTitleAndAvatar
-                    picksCityMenu(availableCities: availableCities, activeCity: activeCity)
-                    Spacer(minLength: 4)
-                    picksSeeAllLink(activeCity: activeCity)
-                }
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(alignment: .center, spacing: 8) {
-                        picksTitleAndAvatar
-                        Spacer(minLength: 4)
-                        picksSeeAllLink(activeCity: activeCity)
-                    }
-                    picksCityMenu(availableCities: availableCities, activeCity: activeCity)
-                }
+            HStack(alignment: .center, spacing: 8) {
+                picksTitleAndAvatar
+                Spacer(minLength: 8)
+                picksSeeAllLink(activeCity: activeCity)
             }
 
             LioPicksGlassSegment(
@@ -401,58 +433,37 @@ struct LioToolsView: View {
             .accessibilityIdentifier("lio.tools.picks.segments")
 
             if models.isEmpty {
-                HStack(spacing: LioTheme.Spacing.sm) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(LioPicksCopy.emptyCityCategory(
-                            category: selectedPicksCategory,
-                            cityLabel: LioPicksCopy.cityLabel(id: activeCity, language),
-                            language
-                        ))
-                        .font(.footnote)
-                        .foregroundStyle(LioTheme.inkSecondary)
-                    }
-                    Spacer(minLength: 8)
-                    Button(LioPicksCopy.allCities(language)) {
+                LioPicksInlineEmptyRow(
+                    language: language,
+                    category: selectedPicksCategory,
+                    activeCity: activeCity,
+                    showAllCities: {
                         hasManualPicksCity = true
                         manualPicksCity = nil
                     }
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(LioGlassPalette.ink)
-                    .frame(minHeight: 44)
-                    .accessibilityIdentifier("lio.tools.picks.showAllCities")
-                }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+                )
             } else {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHStack(alignment: .top, spacing: 10) {
-                        ForEach(models, id: \.item.id) { model in
-                            LioPicksPreviewCard(model: model) {
-                                openedPick = model.item.entry
-                            }
-                        }
-                        if let moreRoute = LioPicksNavigation.seeMoreRoute(
-                            category: selectedPicksCategory,
-                            city: activeCity
+                LioPicksInlineCarousel(
+                    models: models,
+                    category: selectedPicksCategory,
+                    activeCity: activeCity,
+                    language: language,
+                    onOpen: { openedPick = $0 },
+                    seeMoreLink: { route in
+                        routeLink(
+                            route,
+                            identifier: "lio.tools.picks.more",
+                            accessibilityLabel: LioPicksNavigation.seeMoreTitle(for: selectedPicksCategory, language)
                         ) {
-                            routeLink(
-                                moreRoute,
-                                identifier: "lio.tools.picks.more",
-                                accessibilityLabel: LioPicksNavigation.seeMoreTitle(for: selectedPicksCategory, language)
-                            ) {
-                                LioPicksSeeMoreCard(
-                                    category: selectedPicksCategory,
-                                    city: activeCity,
-                                    language: language,
-                                    compactHeight: !hasImages
-                                )
-                            }
+                            LioPicksSeeMoreCard(
+                                category: selectedPicksCategory,
+                                city: activeCity,
+                                language: language,
+                                usesFlexibleWidth: true
+                            )
                         }
                     }
-                    .padding(.vertical, 2)
-                }
-                .accessibilityIdentifier("lio.tools.picks.carousel")
+                )
             }
         }
     }
@@ -468,53 +479,6 @@ struct LioToolsView: View {
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("lio.tools.picks.title")
         }
-    }
-
-    private func picksCityMenu(availableCities: [LioStayFilter.City], activeCity: String?) -> some View {
-        Menu {
-            Button {
-                hasManualPicksCity = true
-                manualPicksCity = nil
-            } label: {
-                HStack {
-                    Text(LioPicksCopy.allCities(language))
-                    if activeCity == nil { Image(systemName: "checkmark") }
-                }
-            }
-            ForEach(availableCities) { city in
-                Button {
-                    hasManualPicksCity = true
-                    manualPicksCity = city.id
-                } label: {
-                    HStack {
-                        Text(LioPicksCopy.cityLabel(id: city.id, language))
-                        if activeCity == city.id { Image(systemName: "checkmark") }
-                    }
-                }
-            }
-        } label: {
-            HStack(spacing: 3) {
-                Text(LioPicksCopy.cityLabel(id: activeCity, language))
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(LioGlassPalette.ink)
-                    .lineLimit(1)
-                Image(systemName: "chevron.down")
-                    .font(.system(size: 9, weight: .bold))
-                    .foregroundStyle(LioGlassPalette.muted)
-                    .accessibilityHidden(true)
-            }
-            .padding(.horizontal, 9)
-            .padding(.vertical, 5)
-            .background(LioGlassPalette.tint.opacity(0.95), in: Capsule())
-            .overlay {
-                Capsule().stroke(LioTheme.hairline, lineWidth: 0.75)
-            }
-            .frame(minHeight: 44, alignment: .leading)
-            .contentShape(Rectangle())
-        }
-        .accessibilityLabel(LioPicksCopy.city(language))
-        .accessibilityValue(LioPicksCopy.cityLabel(id: activeCity, language))
-        .accessibilityIdentifier("lio.tools.picks.city")
     }
 
     @ViewBuilder private func picksSeeAllLink(activeCity: String?) -> some View {
@@ -678,6 +642,74 @@ private struct LioCompactToolTile: View {
         .frame(maxWidth: .infinity, minHeight: 68, alignment: .top)
         .padding(.vertical, 4)
         .contentShape(Rectangle())
+    }
+}
+
+private struct LioPicksInlineEmptyRow: View {
+    let language: LioLanguage
+    let category: LioPicksCategory
+    let activeCity: String?
+    let showAllCities: () -> Void
+
+    var body: some View {
+        HStack(spacing: LioTheme.Spacing.sm) {
+            Text(LioPicksCopy.emptyCityCategory(
+                category: category,
+                cityLabel: LioPicksCopy.cityLabel(id: activeCity, language),
+                language
+            ))
+            .font(.footnote)
+            .foregroundStyle(LioTheme.inkSecondary)
+            Spacer(minLength: 8)
+            Button(LioPicksCopy.allCities(language), action: showAllCities)
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(LioGlassPalette.ink)
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("lio.tools.picks.showAllCities")
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+    }
+}
+
+private struct LioPicksInlineCarousel<SeeMoreLink: View>: View {
+    let models: [LioPicksCardModel]
+    let category: LioPicksCategory
+    let activeCity: String?
+    let language: LioLanguage
+    let onOpen: (LioPlaceCatalog.Entry) -> Void
+    @ViewBuilder let seeMoreLink: (LioRoute) -> SeeMoreLink
+
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var visibleCount: Int {
+        typeSize.isAccessibilitySize ? 1 : 2
+    }
+
+    var body: some View {
+        let spacing = CGFloat(LioPicksCarouselLayout.interCardSpacing)
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(alignment: .top, spacing: spacing) {
+                ForEach(models, id: \.item.id) { model in
+                    LioPicksPreviewCard(model: model, usesFlexibleWidth: true) {
+                        onOpen(model.item.entry)
+                    }
+                    .containerRelativeFrame(.horizontal, count: visibleCount, spacing: spacing)
+                    .frame(maxHeight: .infinity, alignment: .top)
+                }
+                if let moreRoute = LioPicksNavigation.seeMoreRoute(category: category, city: activeCity) {
+                    seeMoreLink(moreRoute)
+                        .containerRelativeFrame(.horizontal, count: visibleCount, spacing: spacing)
+                        .frame(maxHeight: .infinity, alignment: .top)
+                }
+            }
+            .scrollTargetLayout()
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.vertical, 2)
+        }
+        .scrollTargetBehavior(.viewAligned)
+        .accessibilityIdentifier("lio.tools.picks.carousel")
     }
 }
 

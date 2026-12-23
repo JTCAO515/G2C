@@ -1,6 +1,6 @@
 import { passwordRequired, requireAuth } from '@/lib/auth';
 import { getSettings } from '@/lib/db';
-import { keyStatus } from '@/lib/models';
+import { keyStatus, skippedProviders } from '@/lib/models';
 import { logout } from '../actions';
 import { NavLinks, type NavItem } from '../nav-links';
 
@@ -9,7 +9,7 @@ export const maxDuration = 800; // the run buttons play rounds in the background
 
 export default async function LabLayout({ children }: { children: React.ReactNode }) {
   await requireAuth();
-  const settings = await getSettings();
+  const [settings, skipped] = await Promise.all([getSettings(), skippedProviders()]);
   const keys = keyStatus();
   const nav: NavItem[] = [
     { href: '/', label: '2.0 概览', hint: 'Layer 0 全真沙盒 65/35 混合分、pass^k 与三集门禁' },
@@ -29,6 +29,7 @@ export default async function LabLayout({ children }: { children: React.ReactNod
         <span className="status">
           {process.env.LAB_CRON_PAUSED === '1' ? <span className="tag warn">Cron 静音</span> : null}
           {keys.fake ? <span className="tag warn">假模型模式</span> : !keys.anyReady ? <span className="tag bad">未配置模型密钥</span> : null}
+          {skipped.length > 0 ? <a className="tag warn" href="/settings">{skipped.length} 家余额不足已跳过</a> : null}
           {settings.paused
             ? <span className={`tag ${settings.pauseReason ? 'bad' : 'warn'}`}>{settings.pauseReason ? '欠费已暂停' : '已暂停'}</span>
             : <span className="tag good">自动任务已启用</span>}

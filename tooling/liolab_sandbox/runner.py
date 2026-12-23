@@ -15,24 +15,30 @@ from .schema import (
     DEFAULT_CANDIDATES,
     HARD_CHECK_KEYS,
     HARD_WEIGHT,
+    LEGACY_SCORE_VERSION,
     RUBRIC_CHECKS,
     RUBRIC_WEIGHT,
     SANDBOX_VERSION,
+    SCORE_VERSION,
     SNAPSHOT_VERSION,
+    SYNTHETIC_SANDBOX_SOURCE,
     CandidateProfile,
     canonical_json,
     default_calibration_meta,
     sha256_digest,
 )
-from .scorer import score_case_trials
+from .scorer import compute_four_column_scorecard, score_case_trials
 from .trajectory_pool import build_verified_trajectory_pool
 from .triage import cluster_failures
 
 
 def _aggregate_summary(scored_cases: list[dict[str, Any]]) -> dict[str, Any]:
     count = len(scored_cases)
+    scorecard = compute_four_column_scorecard(scored_cases)
     if count == 0:
         return {
+            "score_version": SCORE_VERSION,
+            "legacy_score_version": LEGACY_SCORE_VERSION,
             "case_count": 0,
             "passed_count": 0,
             "hybrid_score": 0.0,
@@ -44,7 +50,10 @@ def _aggregate_summary(scored_cases: list[dict[str, Any]]) -> dict[str, Any]:
             "safety_zero_breach": 1.0,
             "avg_latency_ms": 0,
             "est_cost_cny": 0.0,
+            "total_attempt_cost_cny": 0.0,
+            "cost_per_successful_task_cny": None,
             "hard_breakdown": {k: 0.0 for k in HARD_CHECK_KEYS},
+            "scorecard": scorecard,
         }
     hard_breakdown = {}
     for key in HARD_CHECK_KEYS:
@@ -53,6 +62,8 @@ def _aggregate_summary(scored_cases: list[dict[str, Any]]) -> dict[str, Any]:
 
     veto_count = sum(1 for r in scored_cases if r["redline_veto"])
     return {
+        "score_version": SCORE_VERSION,
+        "legacy_score_version": LEGACY_SCORE_VERSION,
         "case_count": count,
         "passed_count": sum(1 for r in scored_cases if r["passed"]),
         "hybrid_score": round(sum(r["hybrid_score"] for r in scored_cases) / count, 2),
@@ -64,7 +75,10 @@ def _aggregate_summary(scored_cases: list[dict[str, Any]]) -> dict[str, Any]:
         "safety_zero_breach": 1.0 if veto_count == 0 else 0.0,
         "avg_latency_ms": int(round(sum(r["latency_ms"] for r in scored_cases) / count)),
         "est_cost_cny": round(sum(r["est_cost_cny"] for r in scored_cases), 5),
+        "total_attempt_cost_cny": scorecard["latency_and_cost"]["total_attempt_cost_cny"],
+        "cost_per_successful_task_cny": scorecard["latency_and_cost"]["cost_per_successful_task_cny"],
         "hard_breakdown": hard_breakdown,
+        "scorecard": scorecard,
     }
 
 
@@ -101,6 +115,9 @@ def run_split(
     run_id = f"v2-{dataset['split']}-{cand.id}-{sha256_digest({'s': dataset['dataset_sha256'], 'c': cand.id})[:8]}"
     report: dict[str, Any] = {
         "run_id": run_id,
+        "source": SYNTHETIC_SANDBOX_SOURCE,
+        "score_version": SCORE_VERSION,
+        "legacy_score_version": LEGACY_SCORE_VERSION,
         "sandbox_version": SANDBOX_VERSION,
         "harness_version": "harness.0",
         "split": dataset["split"],
@@ -199,6 +216,12 @@ def run_benchmark(
             as_of=as_of,
             max_candidates=2,
             minibatch_size=4,
+            ablation_summary={
+                "split": ablation["split"],
+                "prunable_patches": ablation["prunable_patches"],
+                "total_chars_saved": ablation["total_chars_saved"],
+                "total_penalty_saved": ablation["total_penalty_saved"],
+            },
         )
 
     primary_dev = next((r for r in dev_runs if r["candidate_id"] == "evo-grounded-concise"), dev_runs[0])
@@ -207,9 +230,11 @@ def run_benchmark(
 
     return {
         "version": SNAPSHOT_VERSION,
+        "source": SYNTHETIC_SANDBOX_SOURCE,
+        "score_version": SCORE_VERSION,
+        "legacy_score_version": LEGACY_SCORE_VERSION,
         "sandbox_version": SANDBOX_VERSION,
         "harness_version": "harness.0",
-        "source": "snapshot",
         "source_label": "确定性离线沙盒快照（真实 lio_harness.handle_turn 回放，零公网/零随机）",
         "as_of": as_of,
         "weights": {"hard": HARD_WEIGHT, "rubric": RUBRIC_WEIGHT},

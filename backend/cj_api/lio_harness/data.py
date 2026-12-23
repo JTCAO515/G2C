@@ -19,6 +19,7 @@ ORIGINS = ('stated', 'inferred', 'system')
 EFFORTS = ('low', 'high', 'max')
 ATTACHED_ENTITY_KINDS = ('place', 'hotel', 'tripStop', 'scanAsset', 'city', 'trip')
 SCAN_MODES = ('ask', 'menu', 'shop')
+SCAN_INPUT_KINDS = ('image_crop', 'barcode', 'manual_quote')
 MAX_ENTITY_ID_CHARS = 128
 MAX_ENTITY_LABEL_CHARS = 80
 MAX_SCAN_BARCODE_CHARS = 32
@@ -125,10 +126,13 @@ class VisualInput:
     quoted_price_cny: str | None = None
     crop_label: str | None = None
     ocr_excerpt: str | None = None
+    input_kind: str | None = None  # 'image_crop' | 'barcode' | 'manual_quote' | None
 
     def __post_init__(self):
         if type(self.scan_mode) is not str or self.scan_mode not in SCAN_MODES:
             raise ValueError('visual_input scan_mode')
+        if self.input_kind is not None and (type(self.input_kind) is not str or self.input_kind not in SCAN_INPUT_KINDS):
+            raise ValueError('visual_input input_kind')
         barcode = _clean_optional_text(self.barcode, 'visual_input.barcode', MAX_SCAN_BARCODE_CHARS)
         if barcode is not None and not all(('a' <= c <= 'z') or ('A' <= c <= 'Z') or ('0' <= c <= '9') for c in barcode):
             raise ValueError('visual_input barcode must be ASCII alphanumeric')
@@ -287,6 +291,12 @@ class TurnState:
     # Optional decision overlay (g2c-picks-overlay.1 dict or candidate sequence) and HardConstraint tuple.
     decision_overlay: object = None
     decision_constraints: tuple = ()
+    # Codex P1 #4: optional ephemeral ActiveDecisionState (section ⑥/⑦ only; never persisted to memory).
+    active_decision: object = None
+    # Milestone C (#3589): optional pending MemoryToastBlock/dict items for light in-chat Undo/Dismiss notice.
+    memory_toasts: tuple = ()
+    # Codex P1 #5: optional draft schedule spec dict for `OR-Tools 9.15` hard-feasibility check in `trip_draft_plan`.
+    draft_schedule: object = None
 
 
 @dataclass(frozen=True)
@@ -333,6 +343,135 @@ class ToolResult:
     # False when the runner answered before it took an operation key (nothing was sent, no registered row): the trace must not
     # number the call (#3427). Not part of what a result is: two results that say the same are equal.
     sent: bool = field(default=True, compare=False)
+
+
+@dataclass(frozen=True)
+class DualFormResult:
+    """Manus-inspired dual-form tool result (#3588 Milestone B).
+
+    - `evidence`: full structured object (dict/list/str) kept in code-side `EvidenceStore` for `cards.py`, `blocks.py`,
+      and `verify.py` (retains `place_id`, coordinates, verified dates, image keys, prices, routes, source URLs).
+    - `model_summary`: compact human-readable fact summary sent to model Context (strips internal IDs & verbose metadata
+      to save tokens and prevent internal-ID leaks).
+    """
+    evidence: object
+    model_summary: str
+    ok: bool = True
+    sources: tuple = ()
+    show: tuple = ()
+    sent: bool = field(default=True, compare=False)
+
+    @property
+    def content(self):
+        return self.model_summary
+
+    def evidence_text(self):
+        if isinstance(self.evidence, str):
+            return self.evidence
+        return json.dumps(self.evidence, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+
+    def as_tool_result(self):
+        return ToolResult(self.model_summary, ok=self.ok, sources=self.sources, show=self.show, sent=self.sent)
+
+
+class EvidenceStore:
+    """Code-side store of structured tool evidence collected across a turn (#3588 Milestone B).
+
+    Never injected wholesale into model context; read by `blocks.py`, `cards.py`, and `verify._sourced`.
+    """
+
+    def __init__(self):
+        self.entries = []
+        self._place_meta = {}
+        self._verified_places = set()
+        self._prices = set()
+        self._texts = []
+
+    def add(self, tool_name, raw_evidence, *, sources=()):
+        parsed = raw_evidence
+        raw_text = raw_evidence if isinstance(raw_evidence, str) else json.dumps(
+            raw_evidence, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+        if isinstance(raw_evidence, str):
+            try:
+                parsed = json.loads(raw_evidence)
+            except (ValueError, TypeError):
+                parsed = None
+        self.entries.append(dict(tool=tool_name, raw=raw_text, structured=parsed, sources=tuple(sources)))
+        self._texts.append(raw_text)
+        if parsed is not None:
+            self._index_structured(parsed)
+
+    def _index_structured(self, node):
+        if isinstance(node, list):
+            for item in node:
+                self._index_structured(item)
+            return
+        if not isinstance(node, dict):
+            return
+        place_id = node.get('place_id')
+        if isinstance(place_id, str) and place_id:
+            meta = self._place_meta.setdefault(place_id, {})
+            for dst, keys in (
+                ('title', ('title', 'name_en', 'name', 'name_zh')),
+                ('subtitle', ('subtitle', 'name_zh', 'address_zh')),
+                ('media_key', ('media_key', 'image_key', 'thumb_key')),
+                ('verified_at', ('verified_at', 'observed_at')),
+            ):
+                if dst not in meta:
+                    for k in keys:
+                        val = node.get(k)
+                        if isinstance(val, str) and val.strip():
+                            meta[dst] = val.strip()
+                            break
+            if node.get('verified_status') == 'verified' or node.get('verified') is True:
+                self._verified_places.add(place_id)
+        for pkey in ('quoted_price_cny', 'sample_min_cny', 'sample_max_cny', 'price_cny', 'price', 'cost', 'taxi_cost'):
+            val = node.get(pkey)
+            if isinstance(val, (int, float)) and not isinstance(val, bool):
+                normalized = f'{val:g}'
+                self._prices.add(normalized)
+                if float(val).is_integer():
+                    self._prices.add(str(int(val)))
+                else:
+                    self._prices.add(f'{float(val):.2f}')
+            elif isinstance(val, str) and val.strip():
+                s = val.strip()
+                self._prices.add(s)
+                if _valid_price_cny(s):
+                    whole, dot, frac = s.partition('.')
+                    if dot and frac.rstrip('0'):
+                        self._prices.add(f'{whole}.{frac.rstrip("0")}')
+                    else:
+                        self._prices.add(whole)
+        for value in node.values():
+            if isinstance(value, (dict, list)):
+                self._index_structured(value)
+
+    def texts(self):
+        return tuple(self._texts)
+
+    def place_meta(self, place_id):
+        return dict(self._place_meta.get(place_id, {}))
+
+    def has_verified_status(self, place_id):
+        return place_id in self._verified_places
+
+    def record_verified(self, place_id, verified_status):
+        """Record a code-computed verification status (e.g. from `decision.decide_from_evidence` overlay check)."""
+        if isinstance(place_id, str) and place_id and verified_status == 'verified':
+            self._verified_places.add(place_id)
+
+    def has_price(self, price_cny):
+        if not isinstance(price_cny, str):
+            return False
+        s = price_cny.strip()
+        if s in self._prices:
+            return True
+        if _valid_price_cny(s):
+            whole, dot, frac = s.partition('.')
+            trimmed = f'{whole}.{frac.rstrip("0")}' if (dot and frac.rstrip('0')) else whole
+            return trimmed in self._prices
+        return False
 
 
 @dataclass(frozen=True)
@@ -402,6 +541,7 @@ class Draft:
     transcript: tuple = ()  # the tool rounds of this attempt (assistant and tool messages), kept for a retry
     evidence: tuple = ()  # what every successful lookup of this turn returned (all attempts): the checks' evidence
     show: tuple = ()  # ShowCard the answer offers to a third party (#2662); checked by share_safe
+    evidence_store: object = None  # optional EvidenceStore (#3588 Milestone B)
 
 
 @dataclass(frozen=True)
@@ -457,6 +597,7 @@ class Reply:
     sources: tuple = ()  # Source
     cards: tuple = ()  # ShowCard; #2662 draws them
     conservative: bool = False
+    blocks: tuple = ()  # additive blocks.1 representation (#3588 Milestone B); keeps `cards` 100% unchanged
 
 
 @dataclass(frozen=True)

@@ -2563,7 +2563,7 @@ import CryptoKit
             XCTAssertEqual(sos.frame.width, 48, accuracy: 1)
             XCTAssertEqual(menu.frame.midY, sos.frame.midY, accuracy: 1)
             XCTAssertEqual(menu.frame.minX - window.minX, window.maxX - sos.frame.maxX, accuracy: 1)
-            XCTAssertEqual(app.staticTexts["lio.name"].frame.midX, window.midX, accuracy: 2)
+            XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "lio.name").firstMatch.frame.midX, window.midX, accuracy: 2)
             XCTAssertFalse(app.buttons["lio.chat.newShortcut"].exists)
 
             // Composer and tab bar: same outer edges, 12pt apart, tab order Trips, Toolkit, Me, Lio.
@@ -2627,7 +2627,7 @@ import CryptoKit
             let left = composer.value as? String ?? ""
             XCTAssertTrue(left.isEmpty || left == (en ? "Ask Lio…" : "问 Lio…"), left)
             app.swipeDown(velocity: .fast)
-            if app.keyboards.firstMatch.exists { app.staticTexts["lio.name"].tap() }
+            if app.keyboards.firstMatch.exists { app.descendants(matching: .any).matching(identifier: "lio.name").firstMatch.tap() }
             XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
             XCTAssertTrue(bar.waitForExistence(timeout: 3), "the bar is back with the keyboard down")
 
@@ -2659,7 +2659,7 @@ import CryptoKit
         let oldReply = app.staticTexts["An earlier reply."]
         XCTAssertTrue(oldReply.waitForExistence(timeout: 8))
         let menu = app.buttons["lio.chat.settings"]
-        let name = app.staticTexts["lio.name"]
+        let name = app.descendants(matching: .any).matching(identifier: "lio.name").firstMatch
         XCTAssertTrue(name.exists)
         XCTAssertEqual(name.label, "Lio")
         XCTAssertEqual(name.frame.midX, app.windows.firstMatch.frame.midX, accuracy: 2)
@@ -3411,7 +3411,9 @@ import CryptoKit
         defer { app.terminate() }
 
         XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 12))
-        XCTAssertTrue(app.staticTexts["Lio"].exists)
+        let name = app.descendants(matching: .any).matching(identifier: "lio.name").firstMatch
+        XCTAssertTrue(name.exists)
+        XCTAssertEqual(name.label, "Lio")
         let greeting = app.staticTexts["lio.opening"]
         XCTAssertTrue(greeting.exists)
         XCTAssertEqual(greeting.label, language == "en" ? "Hi, I'm Lio. Tell me the city, how many days you have and what you enjoy, and I'll plan where to go and how to get around each day. Where are you headed?"

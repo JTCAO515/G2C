@@ -198,6 +198,144 @@ def _iso_utc(dt: datetime) -> str:
     return dt.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
+def _parse_iso_utc(val: object) -> datetime | None:
+    if type(val) is not str or not val.strip():
+        return None
+    raw = val.strip()
+    if raw.endswith('Z'):
+        raw = raw[:-1] + '+00:00'
+    try:
+        dt = datetime.fromisoformat(raw)
+    except ValueError:
+        return None
+    return dt.astimezone(timezone.utc) if dt.tzinfo is not None else None
+
+
+def _build_lifecycle(
+    key: str,
+    *,
+    written: bool,
+    written_value: str | None,
+    written_at: str | None,
+    roles: tuple[str, ...],
+    containers: dict[str, dict] | None = None,
+    reload_res: dict[str, dict] | None = None,
+    reload_failed: bool = False,
+    reload_skipped: bool = False,
+    observation: dict | None = None,
+) -> dict:
+    """Build honest 4-state switch lifecycle (never fabricates downstream hit/reflection)."""
+    cfg_state = 'confirmed' if written else 'pending'
+    config_written = {
+        'state': cfg_state,
+        'observed': written,
+        'value': written_value,
+        'at': written_at if written else None,
+        'evidence': 'switches_env_readback_verified' if written else 'not_set_in_switches_env',
+    }
+
+    role_map: dict[str, dict] = {}
+    if reload_res is not None:
+        for role in roles:
+            entry = reload_res.get(role)
+            if isinstance(entry, dict):
+                role_map[role] = {
+                    'ok': entry.get('ok') is True,
+                    'signaled': entry.get('signaled') is True,
+                    'detail': str(entry.get('detail', ''))[:64],
+                }
+        if reload_failed:
+            svc_state, svc_obs, svc_ev = 'failed', True, 'sighup_reload_failed'
+        elif reload_skipped or not roles:
+            svc_state, svc_obs, svc_ev = 'pending', False, 'sighup_skipped_or_disabled'
+        elif all(v['ok'] and v['signaled'] for v in role_map.values()) and len(role_map) == len(roles):
+            svc_state, svc_obs, svc_ev = 'confirmed', True, 'sighup_reload_verified'
+        else:
+            svc_state, svc_obs, svc_ev = 'unobserved', False, 'reload_status_unverified'
+        svc_at = written_at if svc_state == 'confirmed' else None
+    else:
+        written_dt = _parse_iso_utc(written_at)
+        loaded_dts: list[datetime] = []
+        all_have_ts = bool(roles)
+        any_stale = False
+        for role in roles:
+            info = (containers or {}).get(role, {}) if isinstance(containers, dict) else {}
+            ts_str = info.get('loaded_at') if isinstance(info, dict) else None
+            ts_dt = _parse_iso_utc(ts_str)
+            role_map[role] = {'loaded_at': ts_str if isinstance(ts_str, str) else None}
+            if ts_dt is None:
+                all_have_ts = False
+            else:
+                loaded_dts.append(ts_dt)
+                if written_dt is not None and ts_dt < written_dt:
+                    any_stale = True
+        if not written:
+            svc_state, svc_obs, svc_ev, svc_at = 'pending', False, 'config_not_written', None
+        elif any_stale:
+            svc_state, svc_obs, svc_ev, svc_at = 'pending', False, 'process_loaded_before_write', None
+        elif written_dt is not None and all_have_ts and loaded_dts and min(loaded_dts) >= written_dt:
+            svc_state, svc_obs, svc_ev = 'confirmed', True, 'container_loaded_after_write'
+            svc_at = _iso_utc(max(loaded_dts))
+        else:
+            svc_state, svc_obs, svc_ev, svc_at = 'unobserved', False, 'process_load_time_unobserved', None
+
+    service_loaded = {
+        'state': svc_state,
+        'observed': svc_obs,
+        'at': svc_at,
+        'roles': role_map,
+        'evidence': svc_ev,
+    }
+
+    obs_hit = observation.get('target_hit') if isinstance(observation, dict) else None
+    if isinstance(obs_hit, dict) and (
+        (type(obs_hit.get('count')) is int and obs_hit['count'] >= 0)
+        or _parse_iso_utc(obs_hit.get('last_hit_at')) is not None
+    ):
+        hit_count = obs_hit['count'] if (type(obs_hit.get('count')) is int and obs_hit['count'] >= 0) else None
+        hit_ts = _iso_utc(_parse_iso_utc(obs_hit.get('last_hit_at'))) if obs_hit.get('last_hit_at') else None
+        target_hit = {
+            'state': 'confirmed' if (hit_count or 0) > 0 or hit_ts is not None else 'pending',
+            'observed': True,
+            'count': hit_count,
+            'last_hit_at': hit_ts,
+            'evidence': 'request_hit_counter',
+        }
+    else:
+        target_hit = {
+            'state': 'unobserved',
+            'observed': False,
+            'count': None,
+            'last_hit_at': None,
+            'evidence': 'no_request_hit_counter',
+        }
+
+    obs_client = observation.get('client_reflected') if isinstance(observation, dict) else None
+    if isinstance(obs_client, dict) and _parse_iso_utc(obs_client.get('last_reflected_at')) is not None:
+        client_reflected = {
+            'state': 'confirmed',
+            'observed': True,
+            'last_reflected_at': _iso_utc(_parse_iso_utc(obs_client.get('last_reflected_at'))),
+            'client_version': str(obs_client.get('client_version', ''))[:32] or None,
+            'evidence': 'client_flag_sync_report',
+        }
+    else:
+        client_reflected = {
+            'state': 'unobserved',
+            'observed': False,
+            'last_reflected_at': None,
+            'client_version': None,
+            'evidence': 'no_client_reflection_feed',
+        }
+
+    return {
+        'config_written': config_written,
+        'service_loaded': service_loaded,
+        'target_hit': target_hit,
+        'client_reflected': client_reflected,
+    }
+
+
 def _scrub_reason(raw: object) -> str:
     if type(raw) is not str:
         raise ValueError('reason required')
@@ -363,6 +501,7 @@ class HotSwitchAgent:
         reload_enabled: bool = False,
         reload_fn=None,
         status_fn=None,
+        telemetry_fn=None,
         api_container: str = 'g2c-beta-api-1',
         worker_container: str = 'g2c-beta-worker-1',
         clock=None,
@@ -381,6 +520,7 @@ class HotSwitchAgent:
         self._status_fn = status_fn if status_fn is not None else (
             _default_status_fn(api_container, worker_container) if reload_enabled else None
         )
+        self._telemetry_fn = telemetry_fn
         self._clock = clock or (lambda: datetime.now(timezone.utc))
         self._lock = threading.Lock()
         self._loaded_at: dict[str, str | None] = {'api': None, 'worker': None}
@@ -426,6 +566,15 @@ class HotSwitchAgent:
             'worker': {'name': self._worker_container, 'loaded_at': self._loaded_at.get('worker')},
         }
 
+    def _observations(self) -> dict[str, dict]:
+        if self._telemetry_fn is None:
+            return {}
+        try:
+            data = self._telemetry_fn()
+            return data if isinstance(data, dict) else {}
+        except Exception:
+            return {}
+
     def read_live(self, staff: str) -> dict:
         if type(staff) is not str or not STAFF_RE.fullmatch(staff):
             raise ValueError('invalid staff')
@@ -436,14 +585,29 @@ class HotSwitchAgent:
                 values = _validated_values(self._path) if exists else {}
             except ValueError:
                 raise AgentError('unavailable', 'switches file invalid') from None
+            containers = self._containers()
+            observations = self._observations()
+            lifecycle_by_key: dict[str, dict] = {}
+            for key in sorted(set(values) | set(self._killable)):
+                roles = tuple(role for role in ('api', 'worker') if key in hot_switches.HOT[role])
+                lifecycle_by_key[key] = _build_lifecycle(
+                    key,
+                    written=key in values,
+                    written_value=values.get(key),
+                    written_at=updated_at,
+                    roles=roles,
+                    containers=containers,
+                    observation=observations.get(key),
+                )
             return {
                 'values': values,
                 'sha256': sha,
                 'exists': exists,
                 'updated_at': updated_at,
-                'containers': self._containers(),
+                'containers': containers,
                 'killable': sorted(self._killable),
                 'reload_enabled': self._reload_enabled or (self._reload_fn is not None),
+                'lifecycle_by_key': lifecycle_by_key,
             }
 
     def _maybe_reload(self, key: str, send_sighup: bool, now_iso: str) -> dict[str, dict]:
@@ -529,6 +693,17 @@ class HotSwitchAgent:
                     'verify_failed', 'readback_mismatch',
                     payload={'verified': False, 'reload': reload_res},
                 )
+            applied_lifecycle = _build_lifecycle(
+                key,
+                written=True,
+                written_value=value,
+                written_at=now_iso,
+                roles=roles,
+                reload_res=reload_res,
+                reload_failed=reload_bad,
+                reload_skipped=not (send_sighup and reload_active),
+                observation=self._observations().get(key),
+            )
             applied_payload = {
                 'key': key,
                 'value': value,
@@ -538,6 +713,7 @@ class HotSwitchAgent:
                 'verified': True,
                 'reload': reload_res,
                 'applied_at': now_iso,
+                'lifecycle': applied_lifecycle,
             }
             if reload_bad:
                 raise AgentError(
@@ -592,6 +768,17 @@ class HotSwitchAgent:
                     'verify_failed', 'readback_mismatch',
                     payload={'verified': False, 'reload': reload_res},
                 )
+            killed_lifecycle = _build_lifecycle(
+                key,
+                written=True,
+                written_value=target,
+                written_at=now_iso,
+                roles=roles,
+                reload_res=reload_res,
+                reload_failed=reload_bad,
+                reload_skipped=not (send_sighup and reload_active),
+                observation=self._observations().get(key),
+            )
             killed_payload = {
                 'key': key,
                 'value': target,
@@ -601,6 +788,7 @@ class HotSwitchAgent:
                 'verified': True,
                 'reload': reload_res,
                 'applied_at': now_iso,
+                'lifecycle': killed_lifecycle,
             }
             if reload_bad:
                 raise AgentError(

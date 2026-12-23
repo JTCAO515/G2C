@@ -1,11 +1,11 @@
-// JT 2026-12-15: after each generation of the 50-question series, Claude Opus writes a plain-language report (ELI5):
+// JT 2026-12-15: after each generation of the 50-question series, the lead author model writes a plain-language report (ELI5):
 // what each variant asks the model to do and how it differs from the live prompt and the others, what changed since the
 // previous generation, how they scored, and where to go next. Stored on the finished generation (evidence.digest).
 import { complete, mean, scenarioResults, summarize, wording, type Arm, type Sample } from './focus-design';
 import { armKey, compare, DROP_PAIRS, entries, LIVE, noise, PROMOTE_PAIRS, type Generation } from './focus-series';
 import type { Focus } from './focus';
-import { CLAUDE_OPUS } from './model-policy';
-import { callModel, fakeMode } from './models';
+import { AUTHOR_MODELS } from './model-policy';
+import { callWithFallback, fakeMode } from './models';
 
 export type Digest = { text: string; model: string; written_at: string; truncated?: boolean };
 /** A digest attempt in flight or failed: retried after DIGEST_RETRY_MIN minutes, at most DIGEST_TRIES times. */
@@ -80,7 +80,7 @@ export function digestInput(history: Step[], generation: number, reasons: Reason
       why: target.plan.note,
     } : { first: true, why: target.plan.note },
     this_generation: {
-      judged_by: target.plan.jury === 'single' ? 'one judge (Claude Opus) screening' : 'both judges'
+      judged_by: target.plan.jury === 'single' ? 'one screening judge' : 'two cross-vendor judges'
         + (target.plan.confirming ? ', confirming a promotion' : ''),
       complete_pairs: paired.length, live_average: round1(mean(paired.map(row => row.marks[0].score!))),
       failed: summary.failed, interrupted: summary.interrupted,
@@ -135,11 +135,17 @@ export async function writeDigest(history: Step[], generation: number, reasons: 
   if (fakeMode()) {
     return { text: '## 一句话结论\n模拟流程，第 ' + generation + ' 代没有真实模型汇报。', model: 'fake', written_at: new Date().toISOString() };
   }
-  const reply = await callModel({ model: CLAUDE_OPUS, purpose: 'synthesize', system: DIGEST_SYSTEM,
-    // One attempt of at most 3 minutes, so a report step fits the time a scheduled run keeps for it; failures retry later.
-    messages: [{ role: 'user', content: JSON.stringify(input) }], maxOutputTokens: 4000, timeoutMs: DIGEST_TIMEOUT_MS, maxRetries: 0 });
+  const { model, result: reply } = await callWithFallback(
+    AUTHOR_MODELS,
+    (candidate) => ({
+      model: candidate, purpose: 'synthesize', system: DIGEST_SYSTEM,
+      // One attempt of at most 3 minutes, so a report step fits the time a scheduled run keeps for it; failures retry later.
+      messages: [{ role: 'user', content: JSON.stringify(input) }], maxOutputTokens: 4000, timeoutMs: DIGEST_TIMEOUT_MS, maxRetries: 0,
+    }),
+    'author',
+  );
   const text = reply.text.trim();
   if (text.length < 200) throw new Error('汇报过短或为空（' + (reply.finishReason ?? '未知') + '）');
-  return { text, model: CLAUDE_OPUS, written_at: new Date().toISOString(),
+  return { text, model, written_at: new Date().toISOString(),
     ...(reply.finishReason === 'length' ? { truncated: true } : {}) };
 }

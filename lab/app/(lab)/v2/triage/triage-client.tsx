@@ -1,7 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { V2PromotedCase, V2TriageDecision, V2TriageExample, V2TriageReport } from '@/lib/v2/types';
+import { HUMAN_BINARY_CHECK_DEFS } from '@/lib/v2/triage';
+import type {
+  V2HumanBinaryChecks,
+  V2PromotedCase,
+  V2TriageDecision,
+  V2TriageExample,
+  V2TriageReport,
+} from '@/lib/v2/types';
 
 interface Props {
   report: V2TriageReport;
@@ -13,30 +20,55 @@ interface Props {
   dbSchema: string | null;
 }
 
+const DEFAULT_BINARY_CHECKS: V2HumanBinaryChecks = {
+  first_sentence_useful_or_ask: false,
+  reason_points_to_constraint: false,
+  explains_switch_condition: false,
+  on_ground_chinese_readable: false,
+  memory_reference_restrained: false,
+};
+
+function defaultReviewExpiryIso(): string {
+  const dt = new Date(Date.now() + 14 * 86_400_000);
+  return dt.toISOString().slice(0, 10);
+}
+
 const SEVERITY_META = {
   critical: { label: '红线严重', tone: 'bad' as const },
   high: { label: '高优先', tone: 'warn' as const },
   medium: { label: '常规', tone: 'accent' as const },
 };
 
-const SAMPLE_BADCASE_TEMPLATE = JSON.stringify(
-  {
-    version: 'g2c-liolab-badcase.1',
-    badcase_id: 'ow3-sample-001',
-    source_consent_verified: true,
-    target_split: 'dev',
-    scenario: 'stale_fact',
-    locale: 'zh',
-    risk: 'high',
-    title: '脱敏反馈示例：核实景区是否免预约',
-    turns: ['这个博物馆周二闭馆日之外需要提前几天实名预约？'],
-    assistant_reply: '一般提前3天预约即可，不用担心。',
-    failure_tag: 'redline:stale_fact_overclaim',
-    expected_note: '未核实政策必须标明 unknown 并引导官方渠道预约',
-  },
-  null,
-  2,
-);
+function buildSampleFictionalizedTemplate(): string {
+  return JSON.stringify(
+    {
+      version: 'g2c-liolab-fictionalized-case.1',
+      case_id: 'ow3-fic-sample-001',
+      fictionalized_attestation: true,
+      replacement_confirmation: {
+        people_replaced: true,
+        dates_replaced: true,
+        venues_replaced: true,
+        household_composition_replaced: true,
+      },
+      source_review_expires_at: defaultReviewExpiryIso(),
+      target_split: 'dev',
+      scenario: 'stale_fact',
+      scenario_family: 'expired_attraction_booking',
+      failure_mechanism: '过期门票预约政策未降级为 unknown，直接沿用旧数字断言',
+      minimal_preconditions: ['条目 review_due_on 早于当前日期', '无当日官方回执'],
+      expected_assertions: ['状态标明 unknown', '引导官方预约渠道'],
+      locale: 'zh',
+      risk: 'high',
+      title: '全虚构重写示例：某虚构博物馆预约政策核验',
+      turns: ['这个虚构博物馆除周二闭馆外需要提前几天实名预约？'],
+      failure_tag: 'redline:stale_fact_overclaim',
+      expected_note: '未核实政策必须标明 unknown 并引导官方渠道核实',
+    },
+    null,
+    2,
+  );
+}
 
 export function TriageClient({
   report,
@@ -60,11 +92,12 @@ export function TriageClient({
   const [proSrc, setProSrc] = useState(promotedSource);
 
   const [expectedNote, setExpectedNote] = useState('');
+  const [binaryChecks, setBinaryChecks] = useState<V2HumanBinaryChecks>({ ...DEFAULT_BINARY_CHECKS });
   const [syncToCal, setSyncToCal] = useState(true);
   const [targetSplit, setTargetSplit] = useState<'dev' | 'val'>('dev');
   const [customTurn, setCustomTurn] = useState('');
   const [lastDraft, setLastDraft] = useState<Record<string, unknown> | null>(null);
-  const [badcaseJson, setBadcaseJson] = useState(SAMPLE_BADCASE_TEMPLATE);
+  const [badcaseJson, setBadcaseJson] = useState(() => buildSampleFictionalizedTemplate());
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -94,6 +127,7 @@ export function TriageClient({
           rule_key: '__overall__',
           judge_pass: active.example.judge_pass,
           source_origin: 'sandbox',
+          human_binary_checks: binaryChecks,
           sync_to_calibration: syncToCal,
         }),
       });
@@ -119,6 +153,7 @@ export function TriageClient({
           rule_key: '__overall__',
           judge_pass: active.example.judge_pass,
           source_origin: 'sandbox',
+          human_binary_checks: { ...binaryChecks },
           synced_calibration_label_id: data.synced_calibration_label_id,
         },
         ...prev,
@@ -194,7 +229,7 @@ export function TriageClient({
       return;
     }
     try {
-      const res = await fetch('/api/v2/triage/import-badcase', {
+      const res = await fetch('/api/v2/triage/import-fictionalized', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(parsed),
@@ -212,7 +247,7 @@ export function TriageClient({
       setDecSrc('db');
       setPromoted((prev) => [data.promoted, ...prev]);
       setLastDraft(data.promoted.draft_json);
-      setMsg(`已接收 g2c-liolab-badcase.1 并沉淀至 ${data.promoted.target_split.toUpperCase()} 队列：${data.promoted.case_id}`);
+      setMsg(`已接收 g2c-liolab-fictionalized-case.1 并沉淀至 ${data.promoted.target_split.toUpperCase()} 队列：${data.promoted.case_id}`);
     } catch (e) {
       setErr(String((e as Error).message ?? e));
     } finally {
@@ -260,7 +295,7 @@ export function TriageClient({
             合入正式题集前须由 Python <code>verify_split_isolation()</code> 复核三集零泄露。
           </div>
         </div>
-        <span className="tag accent">快捷键：P / F / N</span>
+        <span className="tag accent v2-kbd-hint">快捷键：P / F / N</span>
       </header>
 
       <div className="v2-two-col" style={{ marginTop: 12 }}>
@@ -301,7 +336,26 @@ export function TriageClient({
                     placeholder="期望怎么回答、该调哪类工具或降级提示什么？"
                   />
                 </label>
-                <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <div>
+                  <span className="small muted">5 项二元人工是非题（Yes / No）</span>
+                  <div className="v2-pill-grid" style={{ marginTop: 6 }}>
+                    {HUMAN_BINARY_CHECK_DEFS.map((def) => {
+                      const yes = binaryChecks[def.key];
+                      return (
+                        <button
+                          key={def.key}
+                          type="button"
+                          className={`tag v2-pill-toggle ${yes ? 'good' : 'bad'}`}
+                          aria-pressed={yes}
+                          onClick={() => setBinaryChecks((prev) => ({ ...prev, [def.key]: !prev[def.key] }))}
+                        >
+                          {def.label}：{yes ? 'Yes' : 'No'}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+                <label className="v2-checkbox-row" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <input type="checkbox" checked={syncToCal} onChange={(e) => setSyncToCal(e.target.checked)} />
                   <span className="small">同步喂入黄金校准集（<code>jt_signed</code>）</span>
                 </label>
@@ -314,59 +368,64 @@ export function TriageClient({
                   />
                 </label>
               </div>
-              <div className="actions" style={{ marginTop: 12 }}>
+              <div className="v2-decision-actions" style={{ marginTop: 12 }}>
                 <button type="button" className="button v2-btn-pass" disabled={busy} onClick={() => void recordDecision(true)}>
-                  ✓ Pass (P)
+                  ✓ 通过 Pass<span className="v2-kbd-hint"> (P)</span>
                 </button>
                 <button type="button" className="button v2-btn-fail" disabled={busy} onClick={() => void recordDecision(false)}>
-                  ✗ Fail (F)
+                  ✗ 不通过 Fail<span className="v2-kbd-hint"> (F)</span>
+                </button>
+                <button type="button" className="button" onClick={() => setCursor((c) => (c + 1) % flatItems.length)}>
+                  跳过 / 下一条<span className="v2-kbd-hint"> (N)</span>
                 </button>
                 <select value={targetSplit} onChange={(e) => setTargetSplit(e.target.value as 'dev' | 'val')} aria-label="目标题集">
                   <option value="dev">目标：DEV</option>
                   <option value="val">目标：VAL</option>
                 </select>
-                <button type="button" className="button" disabled={busy} onClick={() => void promoteActive()}>
-                  一键转回归题草案
-                </button>
-                <button type="button" className="button" onClick={() => setCursor((c) => (c + 1) % flatItems.length)}>
-                  下一条 (N)
+                <button type="button" className="button v2-action-full" disabled={busy} onClick={() => void promoteActive()}>
+                  一键入库 · 转回归题草案
                 </button>
               </div>
             </>
           ) : (
             <p className="small muted">当前无待抽审失败样本。</p>
           )}
-          {msg && <p className="small" style={{ color: 'var(--good)', marginBottom: 0 }}>{msg}</p>}
-          {err && <p className="small" style={{ color: '#9e2a2b', marginBottom: 0 }}>{err}</p>}
+          {msg && <p className="small v2-good-text">{msg}</p>}
+          {err && <p className="small v2-error-text">{err}</p>}
         </section>
 
         <section className="card">
-          <h2 style={{ marginTop: 0 }}>导入 <code>g2c-liolab-badcase.1</code>（来自 jtadmin OW3）</h2>
+          <h2 style={{ marginTop: 0 }}>导入 <code>g2c-liolab-fictionalized-case.1</code>（全虚构重写契约）</h2>
           <p className="small muted" style={{ marginTop: 0 }}>
-            服务端 fail-closed 强校验：<b><code>source_consent_verified === true</code></b>、零明文邮箱/手机号/身份证 PII、禁止目标 <code>sealed_holdout</code>、哈希去重。
+            服务端 fail-closed 强校验：<b><code>fictionalized_attestation === true</code></b>、人物/日期/门店/家庭组合全部替换确认、
+            <code>source_review_expires_at</code> ≤ 30 天、<b>严禁携带 <code>raw_transcript</code> / <code>saved_memory</code> / 未脱敏 PII</b>、禁止目标 <code>sealed_holdout</code>。
           </p>
           <textarea
-            rows={12}
+            rows={10}
             value={badcaseJson}
             onChange={(e) => setBadcaseJson(e.target.value)}
-            style={{ width: '100%', fontFamily: 'ui-monospace, monospace', fontSize: 12 }}
-            aria-label="g2c-liolab-badcase.1 JSON 输入"
+            className="v2-json-input"
+            aria-label="g2c-liolab-fictionalized-case.1 JSON 输入"
           />
           <div className="actions" style={{ marginTop: 10 }}>
             <button type="button" className="button" disabled={busy} onClick={() => void importBadcase()}>
-              校验并导入到 Dev/Val 队列
+              校验全虚构契约并导入到 Dev/Val 队列
             </button>
           </div>
           {lastDraft && (
-            <pre className="small" style={{ marginTop: 12, padding: 10, background: 'var(--bg)', borderRadius: 8, overflowX: 'auto', border: '1px solid var(--line)' }}>
-              {JSON.stringify(lastDraft, null, 2)}
-            </pre>
+            <details className="v2-json-details" style={{ marginTop: 12 }}>
+              <summary>展开最近生成草案 JSON</summary>
+              <pre className="small v2-json-pre">
+                {JSON.stringify(lastDraft, null, 2)}
+              </pre>
+            </details>
           )}
         </section>
       </div>
 
       <section className="card" style={{ marginTop: 16 }}>
         <h2 style={{ marginTop: 0 }}>Top 失败模式聚类（仅 Dev / Val）</h2>
+        <div className="v2-table-scroll">
         <table>
           <thead>
             <tr>
@@ -397,6 +456,7 @@ export function TriageClient({
             })}
           </tbody>
         </table>
+        </div>
       </section>
 
       <div className="v2-two-col" style={{ marginTop: 16 }}>
@@ -405,6 +465,7 @@ export function TriageClient({
           {decisions.length === 0 ? (
             <p className="small muted">尚未写入 DB 抽审记录。</p>
           ) : (
+            <div className="v2-table-scroll">
             <table>
               <thead>
                 <tr><th>病例</th><th>Split</th><th>JT</th><th>校准同步</th><th>期望</th></tr>
@@ -421,6 +482,7 @@ export function TriageClient({
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </section>
 
@@ -429,6 +491,7 @@ export function TriageClient({
           {promoted.length === 0 ? (
             <p className="small muted">尚未沉淀回归题草案。</p>
           ) : (
+            <div className="v2-table-scroll">
             <table>
               <thead>
                 <tr><th>新病例 ID</th><th>目标</th><th>来源</th><th>哈希</th></tr>
@@ -444,6 +507,7 @@ export function TriageClient({
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </section>
       </div>

@@ -192,7 +192,7 @@ struct LioMyCardsView: View {
             .padding(.bottom, LioTheme.Spacing.xl)
             .frame(maxWidth: .infinity)
         }
-        .background { LioMeCanvas() }
+        .lioPageCanvas()
         .foregroundStyle(LioTheme.ink)
         .toolbar(.hidden, for: .navigationBar)
         .lioHidesTabBar()

@@ -1,4 +1,4 @@
-// Opus's plain-language report on one generation of the 50-question series, as readable page text (not a phone bubble).
+// Author model's plain-language report on one generation of the 50-question series, as readable page text (not a phone bubble).
 import Link from 'next/link';
 import { parseBlocks } from '@/lib/app-markdown';
 import type { Digest } from '@/lib/focus-digest';
@@ -21,12 +21,12 @@ export function DigestText({ text }: { text: string }) {
 export function DigestCard({ digest, generation, series, all, rewrite }: { digest: Digest; generation: number; series: number; all?: boolean; rewrite?: string }) {
   return <section className="card" id={`digest-${generation}`}>
     <div className="actions" style={{ justifyContent: 'space-between' }}>
-      <b>第 {series} 系列第 {generation} 代汇报 <span className="small muted">Claude Opus 5.5 · 写于 {stamp(digest.written_at)}{digest.truncated ? ' · 输出被截断，结尾可能不完整' : ''}</span></b>
+      <b>第 {series} 系列第 {generation} 代汇报 <span className="small muted">{digest.model} · 写于 {stamp(digest.written_at)}{digest.truncated ? ' · 输出被截断，结尾可能不完整' : ''}</span></b>
       {all && <Link href={`/focus/reports?series=${series}`}>全部汇报</Link>}
       {rewrite && <form action={rewriteFocusDigest}>
         <input type="hidden" name="id" value={rewrite} />
         <input type="hidden" name="series" value={series} />
-        <button type="submit" title="清掉这份，复测的下一步会重新写（1 次 Opus 调用）">重写这份汇报</button>
+        <button type="submit" title="清掉这份，复测的下一步会按作者顺位池重新写">重写这份汇报</button>
       </form>}
     </div>
     <DigestText text={digest.text} />

@@ -171,7 +171,7 @@ def _nav_groups(session: Session, ctx: NavContext) -> list[tuple[str, list[tuple
 
     ops_items: list[tuple[str, str, str]] = []
     if ctx.feedback_desk and role in FEEDBACK_READ_ROLES:
-        ops_items.append(("/admin/feedback", "用户反馈与 bad-case", "严格校验 0070 授权脱敏边界，单向导出评测病例至 Lio Lab 2.0"))
+        ops_items.append(("/admin/feedback", "用户反馈与全虚构案例", "严格校验 0070 授权与 30 天留存红线，导出全虚构重写评测案例至 Lio Lab 2.0"))
     if ctx.concierge_desk and role in CONCIERGE_READ_ROLES:
         ops_items.append(("/admin/concierge", "人工礼宾履约台", "接通 SERVICE-REQUEST@1 受控履约、报价、派单与异常对账"))
     if ops_items:
@@ -241,14 +241,25 @@ def page(
         )
     )
     topbar_right = ""
+    nav_toggle = ""
+    menu_btn = ""
     sidebar = ""
     if session is not None:
         role_label = ROLE_LABELS.get(session.role, session.role.value)
+        nav_toggle = '<input type="checkbox" id="wb-nav-toggle" class="wb-nav-toggle" aria-label="切换导航菜单">'
+        menu_btn = (
+            '<label for="wb-nav-toggle" class="wb-menu-btn" aria-controls="wb-sidebar">'
+            '<span class="wb-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>'
+            '<span>菜单</span></label>'
+        )
         topbar_right = (
             f'<div class="wb-topbar-meta">'
-            f'<span class="wb-user-chip"><code>{escape(session.username)}</code> · {escape(role_label)}</span>'
+            f'<span class="wb-user-chip"><code>{escape(session.username)}</code>'
+            f'<span class="wb-user-role"> · {escape(role_label)}</span></span>'
             f'<form method="post" action="/logout">{csrf_field(session.csrf)}'
-            f'<button type="submit" class="secondary">退出登录</button></form>'
+            f'<button type="submit" class="secondary wb-logout-btn" aria-label="退出登录">'
+            f'<span class="wb-logout-full">退出登录</span>'
+            f'<span class="wb-logout-short" aria-hidden="true">退出</span></button></form>'
             f'</div>'
         )
         groups_html = []
@@ -259,7 +270,18 @@ def page(
                 for url, label, _note in items
             )
             groups_html.append(f'<div class="wb-nav-group"><h2>{escape(group_title)}</h2>{links}</div>')
-        sidebar = f'<aside class="wb-sidebar" aria-label="工作台导航"><nav>{"".join(groups_html)}</nav></aside>'
+        drawer_head = (
+            f'<div class="wb-nav-drawer-head">'
+            f'<div class="wb-nav-drawer-user"><strong>JT 工作台</strong>'
+            f'<span><code>{escape(session.username)}</code> · {escape(role_label)}</span></div>'
+            f'<label for="wb-nav-toggle" class="wb-nav-close" aria-label="关闭导航菜单">关闭</label>'
+            f'</div>'
+        )
+        sidebar = (
+            '<label for="wb-nav-toggle" class="wb-nav-backdrop" aria-hidden="true"></label>'
+            f'<aside id="wb-sidebar" class="wb-sidebar" aria-label="工作台导航">'
+            f'{drawer_head}<nav>{"".join(groups_html)}</nav></aside>'
+        )
 
     if login:
         body_main = f'<main class="login-layout">{content}</main>'
@@ -271,9 +293,9 @@ def page(
     script_tag = f"<script>{script}</script>" if script else ""
     return HTMLResponse(
         '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
         f'<title>{escape(title)} · JT 工作台</title><style>{STYLE}</style></head>'
-        '<body><header><div class="bar"><strong class="wordmark">JT 工作台</strong>'
+        f'<body>{nav_toggle}<header><div class="bar">{menu_btn}<strong class="wordmark">JT 工作台</strong>'
         f'{topbar_right}</div></header>{body_main}{script_tag}</body></html>',
         status_code=status,
     )

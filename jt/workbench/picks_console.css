@@ -1,14 +1,14 @@
 /* Lio's Picks branch verification & correction CMS. Reuses workbench tokens. */
 .pk { max-width: 1240px; margin-inline: auto; }
 .pk-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; flex-wrap: wrap; margin: 8px 0 22px; }
-.pk-heading h1 { margin: 4px 0 6px; font-size: clamp(26px, 3vw, 34px); }
+.pk-heading h1 { margin: 4px 0 6px; font-size: clamp(22px, 3vw, 34px); overflow-wrap: anywhere; }
 .pk-heading p { margin: 0; }
 .pk-kicker { font-size: 13px; color: var(--accent); letter-spacing: .1em; font-weight: 700; }
-.pk-chip { font-size: 13px; font-weight: 600; padding: 6px 12px; border: 1px solid #9bbdb5; background: #e0efe9; color: #145447; border-radius: 4px; white-space: nowrap; }
+.pk-chip { font-size: 13px; font-weight: 600; padding: 6px 12px; border: 1px solid #9bbdb5; background: #e0efe9; color: #145447; border-radius: 4px; max-width: 100%; overflow-wrap: anywhere; }
 .pk-nav-row { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
-.pk-tab { padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); text-decoration: none; font-weight: 600; color: var(--ink); }
+.pk-tab { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); text-decoration: none; font-weight: 600; color: var(--ink); }
 .pk-tab.is-active { background: var(--accent); color: var(--white); border-color: var(--accent); }
-.pk-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.pk-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; margin-bottom: 18px; }
 .pk-summary { border-top: 4px solid var(--accent); padding: 18px 20px; }
 .pk-summary-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
 .pk-summary dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin: 0 0 12px; }
@@ -46,4 +46,28 @@
 .pk-ticket-form label { margin: 0; }
 @media (max-width: 900px) {
   .pk-columns, .pk-filters, .pk-two, .pk-ticket-form { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .pk-nav-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pk-tab { width: 100%; text-align: center; }
+  .pk-filters { padding: 14px; }
+  .pk-filters button, .pk-filters a {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .pk-actions, .pk-actions form, .pk-inline-form {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .pk-actions input, .pk-actions button, .pk-inline-form input, .pk-inline-form button {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+  }
+  .pk-column button, .pk-ticket-form button { width: 100%; }
+  .pk-pad-title { padding: 14px 14px 0; font-size: 17px; }
 }

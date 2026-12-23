@@ -1,6 +1,6 @@
 import { isCronOrSignedIn } from '@/lib/auth';
-import { importBadcaseToTriage } from '@/lib/v2/repository';
-import { validateBadcasePayload } from '@/lib/v2/triage';
+import { importFictionalizedCaseToTriage } from '@/lib/v2/repository';
+import { validateFictionalizedCasePayload } from '@/lib/v2/triage';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,10 +13,10 @@ export async function POST(request: Request) {
   } catch {
     return Response.json({ error: 'invalid_json' }, { status: 400 });
   }
-  const checked = validateBadcasePayload(body);
+  const checked = validateFictionalizedCasePayload(body);
   if (!checked.ok) return Response.json({ error: checked.error }, { status: checked.status });
   try {
-    const res = await importBadcaseToTriage(checked.badcase);
+    const res = await importFictionalizedCaseToTriage(checked.fictionalized);
     if (!res.ok) return Response.json({ error: res.error }, { status: res.status });
     return Response.json(res, { status: 201, headers: { 'cache-control': 'no-store' } });
   } catch (error) {

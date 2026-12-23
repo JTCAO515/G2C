@@ -335,11 +335,11 @@ def _render_facts_page(
         f'<section class="panel table-panel" aria-label="官方事实条目">'
         f'<div class="fc-count"><span>当前匹配 <strong>{len(filtered)}</strong> 条'
         f'（按已过期 → 7 天内到期 → 正常排序）</span></div>'
-        f'<table><thead><tr>'
+        f'<div class="wb-table-scroll"><table><thead><tr>'
         f'<th scope="col">状态</th><th scope="col">主题键 / 风险</th><th scope="col">条目标题</th>'
         f'<th scope="col">核实与到期</th><th scope="col">复核记录</th><th scope="col">官方出处</th>'
         f'</tr></thead><tbody>{"".join(table_rows) or "<tr><td colspan=\"6\">没有符合条件的官方事实条目。</td></tr>"}'
-        f'</tbody></table></section></section>'
+        f'</tbody></table></div></section></section>'
     )
     return pages.page("官方事实保鲜", body, session=session)
 

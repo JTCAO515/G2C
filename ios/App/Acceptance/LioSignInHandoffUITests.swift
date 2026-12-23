@@ -123,7 +123,7 @@ import XCTest
     func testD_SignedInColdStartPlaysNothing() throws {
         continueAfterFailure = false
         let app = launch()
-        XCTAssertTrue(app.staticTexts["lio.name"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "lio.name").firstMatch.waitForExistence(timeout: 20))
         Thread.sleep(forTimeInterval: 1)
         XCTAssertFalse(probe(app).exists, "a signed-in cold start played the hand-off")
         XCTAssertFalse(app.buttons["lio.signin.invite"].exists)

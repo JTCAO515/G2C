@@ -84,6 +84,7 @@ const STATUS: Record<string, [string, string]> = {
   analyzing: ['分析中', 'warn'],
   synthesizing: ['等待汇总', 'warn'],
   ready: ['已完成', 'good'],
+  skipped_no_credit: ['无余额跳过', 'warn'],
   failed: ['失败', 'bad'],
 };
 
@@ -102,7 +103,7 @@ export default async function HarnessPage({ searchParams }: { searchParams: Prom
      order by test_status desc, created_at`),
     one<{ value: number }>(`select (value)::int as value from settings where key = 'rounds'`),
     one(`select key from settings where key = 'harness:requested'`),
-    one<{ round_mark: number }>(`select round_mark from harness_reports where status <> 'failed' and trigger <> 'manual_prompt' order by created_at desc limit 1`),
+    one<{ round_mark: number }>(`select round_mark from harness_reports where status not in ('failed', 'skipped_no_credit') and trigger <> 'manual_prompt' order by created_at desc limit 1`),
     q<ComparisonQuestion>(
       `select id, turns, scenario, locale from questions where status = 'active'
        order by (id = $1) desc, priority desc, created_at desc limit 150`, [params.question ?? '']),
@@ -113,7 +114,7 @@ export default async function HarnessPage({ searchParams }: { searchParams: Prom
     <>
       <h1>Harness 实验</h1>
       <p className="small muted">
-        用 DeepSeek Flash 回答，Claude Opus 和 GPT 盲评。可以测试注入事实卡和行为指引，也可以直接测试回答结构和问答策略。每 {settings.harnessEvery} 轮 Claude Opus还会根据最近 {settings.harnessWindow} 轮写一份改进报告。
+        用 DeepSeek Flash 回答，按顺位池挑前 2 家跨家族有余额健康模型（GPT-6.3 Astra → Gemini 4 Argon → Qwen 4 Max → 混元 HY4）盲评。可以测试注入事实卡和行为指引，也可以直接测试回答结构和问答策略。每 {settings.harnessEvery} 轮作者顺位池还会根据最近 {settings.harnessWindow} 轮写一份改进报告。
         采纳的条目可以导出给 Codex 或 Claude Code，在 G2C 中实现和复验。
       </p>
       <div className="actions" style={{ marginBottom: 12 }}>
@@ -186,7 +187,7 @@ export default async function HarnessPage({ searchParams }: { searchParams: Prom
               <td><span className={`tag ${STATUS[r.status]?.[1] ?? ''}`}>{STATUS[r.status]?.[0] ?? r.status}</span></td>
               <td className="small">
                 <Link href={`/harness/${r.id}`}>{r.id}</Link>
-                {r.status === 'failed' ? <span className="muted">{r.error}</span> : <span className="muted">{(r.summary ?? '').slice(0, 120)}</span>}
+                {r.status === 'failed' || r.status === 'skipped_no_credit' ? <span className="muted">{r.error}</span> : <span className="muted">{(r.summary ?? '').slice(0, 120)}</span>}
               </td>
               <td className="num">{r.items}</td>
               <td className="num">{r.adopted}</td>
