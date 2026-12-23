@@ -16,17 +16,27 @@ internal fun probeJson(value: String) = response(value.encodeToByteArray())
 internal fun probeExample(name: String): JsonObject =
     checkNotNull(ProbeClient::class.java.getResourceAsStream("/$name")).use { response(it.readBytes()) }
 
-internal enum class ProbeMode { Empty, Beijing, Legacy }
+internal enum class ProbeMode(val zh: String, val en: String) {
+    Today("北京 · 今天", "Beijing today"), Empty("空账号", "No trip"),
+    Upcoming("北京与上海 · 行前", "Beijing & Shanghai"), Completed("已结束的北京行程", "Past trip to Beijing"),
+    Beijing("北京 · 调整行程", "Change a Beijing stop"), Legacy("旧版消息预览", "Older chat preview")
+}
 
 /** No transport fallback. All simulated actions are confined to this one in-memory session. */
-internal class ProbeClient(private val mode: ProbeMode = ProbeMode.Empty) : HkClient {
-    override val scope = UUID.randomUUID().toString()
+internal class ProbeClient(
+    private val mode: ProbeMode = ProbeMode.Empty,
+    override val scope: String = UUID.randomUUID().toString(),
+) : HkClient {
     @Volatile private var active = true
     override fun isCurrent() = active
     fun close() { active = false }
 
-    private val trips by lazy { ProbeTrips() }
+    private val trips by lazy { ProbeTrips(mode) }
     private val messages by lazy { ProbeMessages(mode) }
+    private val profile = probeJson("""{"version":"ME-PROFILE.1","preferred_name":"River","birth_year_month":null,"help_with":[],"needs":[],"needs_other":null,"updated_at":"2026-12-10T10:00:00.000+00:00","min_age":18}""").apply {
+        if (mode == ProbeMode.Empty && scope.startsWith("tf105-")) addProperty("preferred_name", "Sky")
+    }
+    private val avatar = probeJson("""{"version":"ME-AVATAR.1","avatar_id":"koi"}""")
     private val choices = mutableMapOf<ConsentKind, JsonObject>()
 
     @Synchronized
@@ -36,7 +46,7 @@ internal class ProbeClient(private val mode: ProbeMode = ProbeMode.Empty) : HkCl
             val kind = ConsentKind.entries.singleOrNull { it.path == request.path }
             val answer = when {
                 kind != null -> consent(kind, request)
-                mode == ProbeMode.Beijing -> trips.reply(request) ?: messages.reply(request)
+                mode != ProbeMode.Empty && mode != ProbeMode.Legacy -> trips.reply(request) ?: messages.reply(request)
                 else -> messages.reply(request)
             }
             answer ?: other(request) ?: probeError(404, "offline_fixture_unavailable")
@@ -48,7 +58,7 @@ internal class ProbeClient(private val mode: ProbeMode = ProbeMode.Empty) : HkCl
     }
 
     private fun consent(kind: ConsentKind, request: HkRequest): HkResponse? {
-        if (request.method == "PUT" && mode == ProbeMode.Beijing) {
+        if (request.method == "PUT" && mode != ProbeMode.Legacy && mode != ProbeMode.Empty) {
             val body = response(requireNotNull(request.body))
             require(body.text("version") == kind.version && body.text("consent_text_version") == kind.copy)
             require(body.text("state") in setOf("granted", "withdrawn"))
@@ -72,9 +82,19 @@ internal class ProbeClient(private val mode: ProbeMode = ProbeMode.Empty) : HkCl
                 require(response(requireNotNull(request.body)).text("version") == "CURRENCY.1")
                 """{"version":"CURRENCY.1","source":"ECB","base":"EUR","date":"2026-12-22","rates":{"EUR":"1","USD":"1.25","CNY":"8.00"}}"""
             }
-            "GET /v4/me/profile" ->
-                """{"version":"ME-PROFILE.1","preferred_name":"River","birth_year_month":null,"help_with":[],"needs":[],"needs_other":null,"updated_at":"2026-12-10T10:00:00.000+00:00","min_age":18}"""
-            "GET /v4/me/avatar" -> """{"version":"ME-AVATAR.1","avatar_id":"koi"}"""
+            "GET /v4/me/profile" -> return probeReply(profile)
+            "GET /v4/me/avatar" -> return probeReply(avatar)
+            "PUT /v4/me/profile", "PUT /v4/me/avatar" -> {
+                val body = response(requireNotNull(request.body))
+                val target = if (request.path.endsWith("/avatar")) avatar else profile
+                require(body.field("version") == target.field("version"))
+                val key = body.keySet().minus("version").singleOrNull()
+                require(key in if (target === avatar) setOf("avatar_id") else setOf("preferred_name", "help_with"))
+                target.add(key, body[key])
+                if (target === profile) profile.addProperty("updated_at", Instant.now().toString())
+                return probeReply(target)
+            }
+            "POST /v1/tools/translate", "POST /v1/tools/metro/nearby" -> return probeTool(request)
             "GET /v4/me/memory-updates" -> """{"version":"ME-MEMORY-UPDATES.1","request_id":"$PROBE_TRACE","memory_updated_at":null}"""
             "GET /v3/memories?limit=20", "GET /v2/memories?limit=20" -> {
                 if (choices[ConsentKind.MEMORY]?.text("state") != "granted") return probeError(403, "denied")

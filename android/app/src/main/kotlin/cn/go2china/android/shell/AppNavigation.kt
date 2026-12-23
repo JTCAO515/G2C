@@ -28,7 +28,7 @@ internal class AppNavigation(val isProbe: Boolean = false, private val navigate:
             AppDestination.Translate, AppDestination.Scan, AppDestination.Ride, AppDestination.Transport,
             AppDestination.Nearby, AppDestination.Roadbook -> {
                 tool = destination
-                navigate(AppDestination.Toolkit)
+                navigate(if (destination == AppDestination.Roadbook) AppDestination.Trips else AppDestination.Toolkit)
             }
             else -> navigate(destination)
         }

@@ -22,12 +22,17 @@ internal class ProbeMessages(private val mode: ProbeMode) {
     private val history = mutableListOf<JsonObject>()
     private val lookups = mutableMapOf<String, JsonObject>()
     private val originals = mutableMapOf<String, JsonObject>()
+    private val receipts = mutableMapOf<String, JsonObject>()
     private val support = mutableSetOf<String>()
 
     init {
         if (mode == ProbeMode.Beijing) {
             val row = probeExample("lio-examples.json")["en"].obj()["messages"].asJsonArray.single().obj()
             record(row)
+        } else if (mode == ProbeMode.Upcoming) {
+            val page = probeExample("tf105-traveler.json")["datedChat"].obj()
+            require(page.text("conversation_id") == cid)
+            page["messages"].asJsonArray.forEach { record(it.obj()) }
         }
     }
 
@@ -42,6 +47,9 @@ internal class ProbeMessages(private val mode: ProbeMode) {
                     add("messages", JsonArray().apply { history.takeLast(20).forEach { add(it) } })
                     addProperty("next_before", if (history.size > 20) history[history.size - 20].text("message_id") else null)
                 })
+            route == "POST /v1/feedback" -> feedback(requireNotNull(request.body))
+            route.startsWith("GET /v1/feedback-action-receipts?action_id=") ->
+                receipts[route.substringAfterLast('=')]?.let(::probeReply)
             route == "POST /v4/lio/messages" -> send(requireNotNull(request.body))
             route.startsWith("GET /v4/lio/messages?") -> probeReply(JsonObject().apply {
                 addProperty("version", "LIO-message-lookup.4")
@@ -65,6 +73,41 @@ internal class ProbeMessages(private val mode: ProbeMode) {
         }
     }
 
+    private fun feedback(bytes: ByteArray): HkResponse {
+        val body = response(bytes)
+        val key = body.text("action_id")
+        val sha = digest(bytes)
+        receipts[key]?.let {
+            return if (it["receipt"].obj().text("input_sha256") == sha) probeReply(it) else probeError(409, "conflict")
+        }
+        val refs = body.field("references").asJsonArray.map { it.obj() }
+        val message = refs.singleOrNull { it.text("kind") == "message" }?.text("id")
+        val source = message?.let {
+            val original = originals[it] ?: return probeError(404, "unknown_message")
+            val run = refs.singleOrNull { ref -> ref.text("kind") == "run" }
+            if (run != null && run.text("id") != original.text("run_id")) return probeError(409, "conflict")
+            JsonObject().apply {
+                for (name in listOf("message_id", "conversation_id", "generation", "run_id")) add(name, original[name])
+                add("message_sequence", original["sequence"])
+                add("message_input_sha256", original["input_sha256"])
+                addProperty("run_status_at_read", "completed")
+                addProperty("event_highwater_at_read", 4)
+            }
+        }
+        require(refs.isEmpty() || source != null)
+        val receipt = probeJson("""{"status":"submitted","message_en":"Feedback submitted.","message_zh":"反馈已提交。"}""")
+        receipt.addProperty("action_id", key)
+        receipt.addProperty("input_sha256", sha)
+        receipt.addProperty("submitted_at", java.time.Instant.now().toString())
+        receipt.add("source", source)
+        val envelope = JsonObject().apply {
+            addProperty("request_id", PROBE_TRACE)
+            add("receipt", receipt)
+        }
+        receipts[key] = envelope
+        return probeReply(envelope)
+    }
+
     private fun send(bytes: ByteArray): HkResponse {
         val input = response(bytes)
         val mid = input.text("message_id")
@@ -77,6 +120,12 @@ internal class ProbeMessages(private val mode: ProbeMode) {
         val answer = when {
             help && zh -> "离线演练：请查看本地帮助卡。"
             help -> "Offline demo · Open Local help to view the assistance card."
+            mode == ProbeMode.Today && zh -> "今天可以从恭王府出发，14:30 去首都博物馆，18:30 到鲜鱼口吃烤鸭。出发前请核对预约。"
+            mode == ProbeMode.Today -> "Start at Prince Kung’s Palace. Your next stops are the Capital Museum at 14:30 and roast duck on Xianyukou Street at 18:30. Check reservations before leaving."
+            mode == ProbeMode.Empty && ("晚餐" in text || "dinner" in text.lowercase()) ->
+                if (zh) "还没有晚餐安排。可以考虑 18:30 吃烤鸭。" else "No dinner is planned yet. How about roast duck at 18:30?"
+            mode == ProbeMode.Empty && zh -> "这个演示账号还没有行程。可以先看看工具箱里的城市精选。"
+            mode == ProbeMode.Empty -> "This sample account has no trip yet. Explore city picks in Toolkit."
             zh -> "离线示例：北京第 2 天 18:30 吃烤鸭。"
             else -> "Offline sample · Peking duck dinner is at 18:30 on day 2 in Beijing."
         }

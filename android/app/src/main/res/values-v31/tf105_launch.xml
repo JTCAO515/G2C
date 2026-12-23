@@ -1,0 +1,6 @@
+<resources>
+    <style name="TfLaunch" parent="@style/TfLaunchBase">
+        <item name="android:windowSplashScreenBackground">@color/tf105_paper</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/tf105_launch_seal</item>
+    </style>
+</resources>

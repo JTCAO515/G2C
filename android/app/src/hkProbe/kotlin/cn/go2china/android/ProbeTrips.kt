@@ -5,10 +5,13 @@ import cn.go2china.android.hk.core.HkResponse
 import cn.go2china.android.journey.*
 import com.google.gson.*
 import java.time.Instant
+import java.time.LocalDate
+import cn.go2china.android.hk.lio.digest
 import java.util.Base64
 
 // Each instance belongs to one offline login. No reads from, or writes to, a real account.
-internal class ProbeTrips {
+internal class ProbeTrips(private val mode: ProbeMode = ProbeMode.Beijing) {
+    private val dated = if (mode in listOf(ProbeMode.Today, ProbeMode.Upcoming, ProbeMode.Completed)) datedJourney(mode) else null
     private val example = probeExample("journey.json")
     private val expiry = Instant.ofEpochSecond(Instant.now().epochSecond + 1800)
     private val active = example["current"].asJsonObject
@@ -20,7 +23,7 @@ internal class ProbeTrips {
     private var imported = false
     private var issued: JsonObject? = null
     private val actions = mutableMapOf<String, JsonObject>()
-    private val current get() = if (saved) example["saved"].obj() else active
+    private val current get() = dated ?: if (saved) example["saved"].obj() else active
     private val trip get() = current["trip"].obj()
     private val manual = ManualRecord()
 
@@ -30,6 +33,9 @@ internal class ProbeTrips {
         return when {
             path.startsWith("/v1/needs") -> manual.reply(request)
             route == "GET /v1/journey" -> probeReply(current)
+            dated != null && route.startsWith("POST /v1/journey/") -> null
+            dated != null && route.startsWith("GET /v1/trip-reminders?trip_id=${trip.text("trip_id")}&") ->
+                reminders(path)
             route == "GET /v3/trip-structured-list?limit=20" -> {
                 val content = trip["content"].obj()
                 val summary = trip.deepCopy().apply {
@@ -50,6 +56,25 @@ internal class ProbeTrips {
             route == "GET /v4/lio/trip/place-checks?trip_id=${trip.text("trip_id")}" -> {
                 val checks = probeExample("lio-place-check-examples.1.json")["valid"].asJsonArray
                     .map { it.obj() }.first { it.text("kind") == "response" }["value"].obj()
+                if (dated != null) {
+                    val rows = JsonArray()
+                    for (item in trip["content"].obj()["items"].asJsonArray) {
+                        val place = item.obj()["place"].obj()
+                        if (place.text("state") != "matched") continue
+                        val check = probeJson("""{"state":"matched","provider":"amap","checked_at":"2026-12-02T00:00:00Z"}""")
+                        check.add("name", place["name_zh"])
+                        for (field in listOf("amap_id", "coordinate", "address")) check.add(field, place[field])
+                        rows.add(JsonObject().apply {
+                            add("item_id", item.obj()["id"])
+                            add("trip_version", trip["version"])
+                            add("place_check", check)
+                        })
+                    }
+                    checks.add("trip_id", trip["trip_id"])
+                    checks.add("trip_version", trip["version"])
+                    checks.add("checks", rows)
+                    return probeReply(checks)
+                }
                 val row = checks["checks"].asJsonArray.first().obj()
                 row.addProperty("item_id", trip["content"].obj()["items"].asJsonArray.first().obj().text("id"))
                 row.add("trip_version", trip["version"])
@@ -86,6 +111,30 @@ internal class ProbeTrips {
             route == "POST /v1/journey/device-import" -> importParty(response(requireNotNull(request.body)))
             else -> null
         }
+    }
+
+    private fun reminders(path: String): HkResponse? {
+        val query = path.substringAfter('?').split('&').associate { it.substringBefore('=') to it.substringAfter('=') }
+        val locale = query["language"]
+        if (query["version"] != "TRIP-REMINDERS.2" || locale !in setOf("zh", "en") ||
+            "booking_release" !in query["kinds"].orEmpty().split(',')) return null
+        val content = trip["content"].obj()
+        val day = content["days"].asJsonArray[2].obj().text("date")
+        val item = content["items"].asJsonArray.first { it.obj()["schedule"].obj()["start"].obj()["day_index"].asInt == 3 }.obj()
+        val key = item.text("id")
+        val trigger = probeJson("""{"version":"REMINDER-TRIGGER.1","kind":"booking_release","subject":{"trip_id":"${trip.text("trip_id")}","item_id":"$key","key":"$key"},"day":"$day","level":"ask","fire_at":null,"dedupe_key":"booking_release:$key:$day","expires_at":"${day}T23:59:59+08:00"}""")
+        trigger.add("text", JsonObject().apply {
+            addProperty("language", locale)
+            addProperty("by", "template")
+            addProperty("title", if (locale == "zh") "核对长城门票" else "Check Great Wall tickets")
+            addProperty("body", if (locale == "zh") "出发前查看预约要求和余票。" else "Check reservations and availability before leaving.")
+        })
+        return probeReply(JsonObject().apply {
+            addProperty("version", "TRIP-REMINDERS.2")
+            add("trip_id", trip["trip_id"])
+            add("trip_version", trip["version"])
+            add("triggers", JsonArray().apply { add(trigger) })
+        })
     }
 
     private fun structured() = JsonObject().apply {
@@ -184,4 +233,23 @@ private class ManualRecord {
         }
         return probeReply(result)
     }
+}
+
+// The calendar moves with the demo device. Keep the canonical content and its revision together.
+private fun datedJourney(mode: ProbeMode): JsonObject {
+    val root = probeExample("tf105-traveler.json")[if (mode == ProbeMode.Upcoming) "upcoming" else "today"].obj()
+    val trip = root["trip"].obj()
+    val content = trip["content"].obj()
+    val first = LocalDate.now().plusDays(when (mode) {
+        ProbeMode.Today -> -1L
+        ProbeMode.Upcoming -> 10L
+        ProbeMode.Completed -> -10L
+        else -> error("Not a dated scene")
+    })
+    content["calendar"].obj().addProperty("start_date", first.toString())
+    content["days"].asJsonArray.forEachIndexed { index, d ->
+        d.obj().addProperty("date", first.plusDays(index.toLong()).toString())
+    }
+    trip.addProperty("content_sha256", digest(content.toString().encodeToByteArray()))
+    return root
 }

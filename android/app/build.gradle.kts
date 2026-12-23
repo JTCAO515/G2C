@@ -33,7 +33,7 @@ android {
             matchingFallbacks += "debug"
         }
         val modules = listOf("trips", "tools", "me", "lio") +
-            if (name == "hk") listOf("auth", "core") else emptyList()
+            if (name == "hk") listOf("auth", "core") else listOf("auth/welcome")
         sourceSets.getByName(name).java.apply {
             srcDir("src/hkShared/kotlin")
             modules.forEach { srcDir("src/debug/kotlin/cn/go2china/android/hk/$it") }
@@ -44,7 +44,10 @@ android {
     sourceSets.getByName("hkProbe").resources.srcDir(probeExamples)
     // Exercise auth tests on the JVM without shipping auth/HTTPS code in hkProbe.
     for (module in listOf("auth", "core")) {
-        sourceSets.getByName("testHkProbe").java.srcDir("src/debug/kotlin/cn/go2china/android/hk/$module")
+        sourceSets.getByName("testHkProbe").java.apply {
+            srcDir("src/debug/kotlin/cn/go2china/android/hk/$module")
+            exclude("welcome/**")
+        }
     }
     buildFeatures { compose = true }
     compileOptions {

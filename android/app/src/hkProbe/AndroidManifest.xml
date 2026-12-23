@@ -1,7 +1,18 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
-    <application android:label="G2C HK Offline" tools:replace="android:label">
+    <application
+        android:icon="@mipmap/tf105_icon"
+        android:theme="@style/TfLaunch"
+        android:label="Go2China · Demo"
+        tools:replace="android:label,android:theme">
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.share"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/tf105_share_paths" />
+        </provider>
         <activity android:name=".MainActivity" tools:node="remove" />
         <activity
             android:name=".HongKongActivity"

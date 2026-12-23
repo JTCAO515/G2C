@@ -1,46 +1,86 @@
 package cn.go2china.android
 
 import android.view.Window
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import cn.go2china.android.hk.auth.HkFirstUse
+import cn.go2china.android.hk.auth.HkWelcome
 
-// A separate, screenshot-capable APK with no network permission and no real transport.
 internal fun protectSession(@Suppress("UNUSED_PARAMETER") window: Window) = Unit
+
+private enum class Preview { Scenes, Intro, Welcome, Setup }
 
 @Composable
 internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
     val zh = language == "zh"
-    var client by remember { mutableStateOf<ProbeClient?>(null) }
-    val signOut = {
-        client?.close()
-        client = null
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("offline-examples", 0) }
+    var mode by remember {
+        mutableStateOf(ProbeMode.entries.firstOrNull { it.name == prefs.getString("scene", "Today") })
     }
-    HkShell(client, if (zh) "香港 · 离线模拟" else "HK · Offline test", language, changeLanguage, signOut) { done ->
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(22.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text(if (zh) "离线验收" else "Offline session", style = MaterialTheme.typography.headlineMedium)
-            Text(if (zh) "使用独立的合成会话，无需账号。仅返回本地测试样例。请勿输入个人信息。"
-                else "Synthetic session with local replies only. No credentials needed. Keep personal details out of this test.")
-            if (client == null) {
-                Button(onClick = { client = ProbeClient(); done() }) {
-                    Text(if (zh) "进入模拟会话" else "Enter offline session")
+    val client = remember(mode) { mode?.let { ProbeClient(it, "tf105-offline-" + it.name) } }
+    DisposableEffect(client) { onDispose { client?.close() } }
+    fun select(next: ProbeMode?) {
+        if (next == mode) return
+        client?.close()
+        prefs.edit().putString("scene", next?.name ?: "SignedOut").apply()
+        mode = next
+    }
+    val account = when (mode) {
+        ProbeMode.Today -> "A"
+        ProbeMode.Empty -> "B"
+        ProbeMode.Upcoming -> "C"
+        ProbeMode.Completed -> "D"
+        ProbeMode.Beijing -> "E"
+        ProbeMode.Legacy -> "F"
+        null -> ""
+    }
+    val label = zh.copy("离线演示", "Offline demo") + if (account.isEmpty()) "" else " · $account"
+    HkShell(client, label, language, changeLanguage, { select(null) }) { done ->
+        var preview by remember { mutableStateOf(Preview.Scenes) }
+        var notice by remember { mutableStateOf(false) }
+        BackHandler(preview != Preview.Scenes) { preview = Preview.Scenes }
+        when (preview) {
+            Preview.Intro -> WelcomeIntro(zh) { preview = Preview.Welcome }
+            Preview.Welcome -> HkWelcome(language, { notice = true }, { notice = true })
+            Preview.Setup -> HkFirstUse(checkNotNull(client), language) { preview = Preview.Scenes }
+            Preview.Scenes -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                .padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Text(zh.copy("旅行情境", "Travel scenarios"), style = MaterialTheme.typography.titleLarge)
+                Text(zh.copy("仅使用本机示例。请勿输入个人信息。", "Local samples only. Please keep personal details out."),
+                    style = MaterialTheme.typography.bodyMedium)
+                Group {
+                    for (sample in ProbeMode.entries) {
+                        val name = ('A' + sample.ordinal).toString() + "   " + zh.copy(sample.zh, sample.en)
+                        Option(name, if (sample == mode) "✓" else null) {
+                            if (sample == mode) done() else select(sample)
+                        }
+                    }
                 }
-                OutlinedButton(onClick = { client = ProbeClient(ProbeMode.Beijing); done() }) {
-                    Text(if (zh) "北京行程与消息" else "Beijing trip & messages")
+                Group {
+                    Option(zh.copy("查看登录页", "Preview sign-in")) { preview = Preview.Intro }
+                    if (client != null) {
+                        Option(zh.copy("初次设置", "First-time setup")) { preview = Preview.Setup }
+                        Option(zh.copy("退出当前演示", "Leave this demo")) { select(null) }
+                    }
                 }
-                OutlinedButton(onClick = { client = ProbeClient(ProbeMode.Legacy); done() }) {
-                    Text(if (zh) "旧版行程预览 · v2" else "Legacy itinerary · v2")
-                }
-                Text(if (zh) "手动需求编号为 manual-trip。首次修改会模拟丢回执。退出后清空样例。"
-                    else "Use manual-trip for the manual record. Its first edit simulates a lost reply. Samples reset on sign-out.")
-            } else {
-                Button(onClick = signOut) { Text(if (zh) "退出模拟会话" else "End offline session") }
+                Text(zh.copy("每个情境的路书和草稿相互独立。模拟回复和资料更改只保留到切换情境。",
+                    "Each scene has its own roadbook and drafts. Sample replies and profile edits reset when you switch."),
+                    style = MaterialTheme.typography.bodySmall)
             }
         }
+        if (notice) AlertDialog(
+            onDismissRequest = { notice = false },
+            text = { Text(zh.copy("这是离线预览，不会登录或发送验证码。",
+                "Offline preview. Sign-in and code delivery are unavailable.")) },
+            confirmButton = { TextButton(onClick = { notice = false }) { Text(zh.copy("知道了", "OK")) } },
+        )
     }
 }
