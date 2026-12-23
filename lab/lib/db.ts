@@ -1,8 +1,9 @@
-// One SQL entry for both places the lab runs: Neon Postgres on Vercel (DATABASE_URL) and an embedded
-// PGlite database on a laptop (lab/.data/pglite). Values that are objects go in as JSON text with ::jsonb.
+// One SQL entry for both places the lab runs: standard PostgreSQL / Supabase Pooler on Vercel (DATABASE_URL via pg)
+// and an embedded PGlite database on a laptop (lab/.data/pglite). Values that are objects go in as JSON text with ::jsonb.
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
+import type { Pool, PoolConfig } from 'pg';
 import snapshot from '../data/repo-snapshot.json';
 import {
   DEFAULT_CONTESTANTS, DEFAULT_SETTINGS, LIVE_ID, LIVE_LABEL, OLD_LIVE_ID, OLD_LIVE_LABEL, PRODUCTION_DEPTH, PRODUCTION_MODEL, type Settings,
@@ -146,14 +147,174 @@ const SCHEMA_VERSION = createHash('sha1')
   .update(REDLINE_KEY)
   .digest('hex').slice(0, 12);
 
-const g = globalThis as unknown as { __labRunner?: Promise<Runner>; __labReady?: Promise<void> };
+const DB_SCHEMA_RE = /^[a-z_][a-z0-9_]{0,62}$/;
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1']);
+const TLS_SSLMODES = new Set(['prefer', 'require', 'verify-ca', 'verify-full', 'no-verify']);
+
+/** Validate optional LAB_DB_SCHEMA strictly before it can ever reach search_path or DDL. */
+export function resolveDbSchema(raw: string | null | undefined = process.env.LAB_DB_SCHEMA): string | null {
+  const schema = raw?.trim() ?? '';
+  if (!schema) return null;
+  if (!DB_SCHEMA_RE.test(schema)) {
+    throw new Error('LAB_DB_SCHEMA must match ^[a-z_][a-z0-9_]{0,62}$');
+  }
+  return schema;
+}
+
+function parseSslRejectUnauthorized(raw: string | undefined, sslmode: string | null): boolean {
+  const normalized = raw?.trim().toLowerCase() ?? '';
+  if (!normalized) return sslmode === 'verify-ca' || sslmode === 'verify-full';
+  if (normalized === '1' || normalized === 'true') return true;
+  if (normalized === '0' || normalized === 'false') return false;
+  throw new Error('LAB_DB_SSL_REJECT_UNAUTHORIZED must be 1, 0, true, or false');
+}
+
+/**
+ * Build a serverless-friendly node-postgres PoolConfig compatible with Supabase Transaction/Session Pooler
+ * and standard Postgres. Strips conflicting sslmode/options params from connectionString because
+ * pg-connection-string otherwise overwrites the explicit `ssl` and `options` fields on PoolConfig.
+ */
+export function buildPgPoolConfig(
+  connectionString: string,
+  env: Record<string, string | undefined> = process.env,
+): PoolConfig {
+  const schema = resolveDbSchema(env.LAB_DB_SCHEMA);
+  const poolConfig: PoolConfig = {
+    max: 3,
+    idleTimeoutMillis: 10_000,
+    connectionTimeoutMillis: 10_000,
+    allowExitOnIdle: true,
+  };
+
+  if (connectionString.startsWith('/')) {
+    poolConfig.connectionString = connectionString;
+    poolConfig.ssl = false;
+    if (schema) poolConfig.options = `-c search_path=${schema}`;
+    return poolConfig;
+  }
+
+  let parsed: URL;
+  try {
+    parsed = new URL(connectionString);
+  } catch {
+    throw new Error('Invalid DATABASE_URL');
+  }
+
+  const sslmode = parsed.searchParams.get('sslmode')?.trim().toLowerCase() ?? null;
+  const sslParam = parsed.searchParams.get('ssl')?.trim().toLowerCase() ?? null;
+  const sslnegotiation = parsed.searchParams.get('sslnegotiation')?.trim().toLowerCase() ?? null;
+  const hasCertParams = Boolean(
+    parsed.searchParams.get('sslcert')
+      || parsed.searchParams.get('sslkey')
+      || parsed.searchParams.get('sslrootcert'),
+  );
+  const hostParam = parsed.searchParams.get('host')?.trim() ?? '';
+  const hostname = parsed.hostname.replace(/^\[(.+)\]$/, '$1').toLowerCase();
+  const isLocal = parsed.protocol === 'socket:' || hostParam.startsWith('/') || LOCAL_HOSTS.has(hostname);
+
+  const explicitlyDisabled = sslmode === 'disable' || sslParam === '0' || sslParam === 'false';
+  const explicitlyEnabled = Boolean(
+    (sslmode && TLS_SSLMODES.has(sslmode))
+      || sslParam === '1'
+      || sslParam === 'true'
+      || sslnegotiation === 'direct',
+  );
+
+  if (explicitlyDisabled) {
+    for (const key of ['sslmode', 'ssl', 'sslcert', 'sslkey', 'sslrootcert', 'sslnegotiation', 'uselibpqcompat']) {
+      parsed.searchParams.delete(key);
+    }
+    poolConfig.ssl = false;
+  } else if (!hasCertParams) {
+    // Strip URL TLS flags so pg-connection-string cannot replace poolConfig.ssl with `{}`
+    // (which defaults to rejectUnauthorized: true and breaks Supabase Pooler cert chains).
+    for (const key of ['sslmode', 'ssl', 'sslnegotiation', 'uselibpqcompat']) {
+      parsed.searchParams.delete(key);
+    }
+    if (isLocal && !explicitlyEnabled) {
+      poolConfig.ssl = false;
+    } else {
+      poolConfig.ssl = {
+        rejectUnauthorized: parseSslRejectUnauthorized(env.LAB_DB_SSL_REJECT_UNAUTHORIZED, sslmode),
+      };
+    }
+  }
+
+  if (schema) {
+    const existingOptions = parsed.searchParams.get('options')?.trim();
+    parsed.searchParams.delete('options');
+    const hasSearchPath = existingOptions ? /(?:^|\s)(?:-c\s*search_path=|--search_path=)/.test(existingOptions) : false;
+    poolConfig.options = existingOptions && !hasSearchPath
+      ? `${existingOptions} -c search_path=${schema}`
+      : `-c search_path=${schema}`;
+  }
+
+  poolConfig.connectionString = parsed.toString();
+  return poolConfig;
+}
+
+const g = globalThis as unknown as { __labPool?: Pool; __labRunner?: Promise<Runner>; __labReady?: Promise<void> };
 
 async function makeRunner(): Promise<Runner> {
+  const schema = resolveDbSchema(process.env.LAB_DB_SCHEMA);
   const url = process.env.DATABASE_URL;
   if (url) {
-    const { neon } = await import('@neondatabase/serverless');
-    const sql = neon(url);
-    return async (text, params = []) => (await sql.query(text, params as any[])) as Row[];
+    const { Pool } = await import('pg');
+    const poolConfig = buildPgPoolConfig(url, process.env);
+    const pool = g.__labPool ?? new Pool(poolConfig);
+    const createdPool = !g.__labPool;
+    if (createdPool) {
+      pool.on('error', (error) => {
+        console.error('[lab/db] idle postgres client error:', error.message);
+      });
+      g.__labPool = pool;
+    }
+    try {
+      if (!schema) {
+        return async (text, params = []) => (await pool.query<Row>(text, params as any[])).rows;
+      }
+      // Supabase Supavisor Transaction Pooler (port 6543) multiplexes backend sessions per transaction:
+      // pool.on('connect', ...) only runs once per pooler TCP link, not per backend session, so SET search_path
+      // there drifts across queries. Startup `options: -c search_path=<schema>` works on direct Postgres, Session
+      // Pooler, and Supavisor versions that forward search_path. If `current_schema()` still does not match
+      // (for example a pooler dropped startup options), fall back to per-query BEGIN / SET LOCAL / COMMIT.
+      const exists = await pool.query(`select 1 from pg_namespace where nspname = $1`, [schema]);
+      if (!exists.rowCount) {
+        try {
+          await pool.query(`create schema if not exists "${schema}"`);
+        } catch (error) {
+          throw new Error(`Failed to ensure LAB_DB_SCHEMA "${schema}": ${(error as Error).message}`);
+        }
+      }
+      const active = await pool.query<{ schema: string | null }>(`select current_schema() as schema`);
+      if (active.rows[0]?.schema === schema) {
+        return async (text, params = []) => (await pool.query<Row>(text, params as any[])).rows;
+      }
+      return async (text, params = []) => {
+        const client = await pool.connect();
+        let rollbackFailed = false;
+        try {
+          await client.query('begin');
+          await client.query(`set local search_path to "${schema}"`);
+          const result = await client.query<Row>(text, params as any[]);
+          await client.query('commit');
+          return result.rows;
+        } catch (error) {
+          await client.query('rollback').catch(() => {
+            rollbackFailed = true;
+          });
+          throw error;
+        } finally {
+          client.release(rollbackFailed ? true : undefined);
+        }
+      };
+    } catch (error) {
+      if (createdPool) {
+        g.__labPool = undefined;
+        await pool.end().catch(() => {});
+      }
+      throw error;
+    }
   }
   if (process.env.VERCEL) throw new Error('DATABASE_URL is required on Vercel');
   const { PGlite } = await import('@electric-sql/pglite');
@@ -161,6 +322,9 @@ async function makeRunner(): Promise<Runner> {
   mkdirSync(path.dirname(dir), { recursive: true }); // PGlite creates the last folder only
   const db = new PGlite(dir);
   await db.waitReady;
+  if (schema) {
+    await db.exec(`create schema if not exists "${schema}"; set search_path to "${schema}";`);
+  }
   return async (text, params = []) => (await db.query<Row>(text, params as any[])).rows;
 }
 

@@ -16,14 +16,15 @@
     "@ai-sdk/openai-compatible": "3.0.97",
     "@anthropic-ai/sdk": "1.17.0",
     "@electric-sql/pglite": "0.6.1",
-    "@neondatabase/serverless": "1.2.2",
     "ai": "7.0.186",
     "next": "16.4.6",
+    "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@types/node": "^24",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "typescript": "^5.9"
