@@ -19,7 +19,10 @@ internal fun photoSample(width: Int, height: Int): Int {
     return sample
 }
 
-internal class Dish(val name: String, val printed: String?) {
+internal class Dish(
+    val name: String, val printed: String?,
+    val spice: Int? = null, val contains: Map<String,MenuCertainty> = emptyMap(),
+) {
     // Weight, per-person and unclear units cannot be added as a single portion.
     val unitPrice: BigDecimal? = printed?.let {
         Regex("""¥?\s*([0-9]{1,4}(?:\.[0-9]{1,2})?)\s*元?\s*(?:/\s*份)?""")

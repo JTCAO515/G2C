@@ -357,7 +357,7 @@ internal fun Toolkit.ReceiptView(receipt: Receipt, laterTrain: Boolean = false, 
                         }
                     }
                     card.dish?.let { dish ->
-                        if (diet != null) DishDietCheck(diet)
+                        if (diet != null) DishDietCheck(diet,dish)
                         val count = order.quantity(dish)
                         if (count == 0) TextButton({ adjust(dish,1) }) {
                             Text(t("加入点单卡", "Add to order card"))

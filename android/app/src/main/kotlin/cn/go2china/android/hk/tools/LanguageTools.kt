@@ -110,17 +110,22 @@ private fun Form.menu(body: JsonObject): Report {
         when (row.text("kind")) {
             "unclear" -> Card(say("看不清，请向店员确认", "Unclear. Ask staff."))
             "dish" -> {
-                row.field("spice").takeUnless { it.isJsonNull }?.integer(0..3)
-                val tags = row.block("contains").entrySet().map { (name, certainty) ->
-                    require(name in ingredients && certainty.str() in setOf("likely", "possible"))
-                    say(ingredients.getValue(name), name.replace('_', ' '))
+                val spice = row.field("spice").takeUnless { it.isJsonNull }?.integer(0..3)
+                val evidence = row.block("contains").entrySet().associate { (name, certainty) ->
+                    require(name in ingredients)
+                    name to when (certainty.str()) {
+                        "likely" -> MenuCertainty.LIKELY
+                        "possible" -> MenuCertainty.POSSIBLE
+                        else -> throw IllegalArgumentException("Unknown menu certainty")
+                    }
                 }
+                val tags = evidence.keys.map { name -> say(ingredients.getValue(name), name.replace('_', ' ')) }
                 val summary = row.field("summary_$language").str(if (language == "zh") 60 else 160, allowEmpty = true)
                 val names = listOf(row.text("name_zh", 60), row.text("name_en", 160))
                 require((names + summary).none { assurance.containsMatchIn(Normalizer.normalize(it, Normalizer.Form.NFKC)) })
                 val contains = if (tags.isEmpty()) null else say("可能含有 ", "May contain ") + tags.joinToString()
                 Card((names + listOfNotNull(summary.takeIf { it.isNotBlank() }, printed, contains)).joinToString("\n"),
-                    dish = Dish(names.first(), printed))
+                    dish = Dish(names.first(), printed, spice, evidence))
             }
             else -> throw IllegalArgumentException()
         }

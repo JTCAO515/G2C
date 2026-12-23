@@ -200,16 +200,21 @@ internal fun Toolkit.MenuDietStaff(diet: MenuDiet,order: MenuOrder) {
     }
 }
 
-// The traveller can compare the menu's ingredient hints with this checklist. Absence of a
-// listed ingredient never rules it out, and the menu cannot establish kitchen cross-contact.
+// Travel-side hints only. Never append inferred ingredients to the confirmed staff card.
 @Composable
-internal fun Toolkit.DishDietCheck(diet: MenuDiet) {
+internal fun Toolkit.DishDietCheck(diet: MenuDiet,dish: Dish) {
     if (!diet.current(client)) return
     val selected = diet.choices.foods
     if (selected.isEmpty()) return
-    val questions = selected.joinToString(if (zh) "、" else ", ") { it.label(zh) }
-    Text(t("这道菜请核实：$questions", "Check this dish with staff for $questions"),
-        color = MaterialTheme.colorScheme.error,style = MaterialTheme.typography.bodyMedium)
+    val groups = selected.groupBy(dish::dietFlag)
+    for (flag in MenuDietFlag.entries) {
+        val foods = groups[flag] ?: continue
+        val message = dish.dietNotice(flag,foods,zh)
+        if (flag == MenuDietFlag.UNVERIFIED) Note(message)
+        else Text(message,color = MaterialTheme.colorScheme.error,
+            fontWeight = if (flag == MenuDietFlag.CHECK) FontWeight.Normal else FontWeight.SemiBold,
+            style = MaterialTheme.typography.bodyMedium)
+    }
     if (selected.any { it.request == null }) {
         Note(t("菜单没写也可能含有。请询问调料、酱汁和高汤，以及是否共用锅具或油。",
             "An ingredient may be unlisted. Ask about seasonings, sauces, stock and shared pans or oil."))
