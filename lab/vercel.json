@@ -1,7 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": false
+  },
   "framework": "nextjs",
-  "ignoreCommand": "sh scripts/ignore-build.sh",
   "crons": [
     {
       "path": "/api/tick",

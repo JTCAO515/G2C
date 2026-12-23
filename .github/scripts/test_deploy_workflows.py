@@ -2,8 +2,12 @@
 
 Usage: uv run --locked python -B .github/scripts/test_deploy_workflows.py
 """
+import os
 from pathlib import Path
 import re
+import stat
+import subprocess
+import tempfile
 import unittest
 
 try:
@@ -290,6 +294,190 @@ class DeployWorkflowTests(unittest.TestCase):
         self.assertIn('updateComment', script)
         self.assertIn('createComment', script)
         self.assertIn('<!-- vercel-prebuilt-preview:go2china -->', script)
+
+    def _run_deploy_step(self, job: dict, stdout_text: str = '', stderr_text: str = '', exit_code: int = 0):
+        deploy_step = next(s for s in job['steps'] if s.get('id') == 'deploy')
+        run_script = deploy_step['run']
+        self.assertIn('set -euo pipefail', run_script)
+        self.assertIn('2>&1 | tee "$deploy_log"', run_script)
+        self.assertIn('trap \'rm -f "$deploy_log"\' EXIT', run_script)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            bin_dir = tmp_path / 'bin'
+            bin_dir.mkdir()
+            stdout_file = tmp_path / 'stdout.txt'
+            stderr_file = tmp_path / 'stderr.txt'
+            stdout_file.write_text(stdout_text, encoding='utf-8')
+            stderr_file.write_text(stderr_text, encoding='utf-8')
+            gh_output = tmp_path / 'github_output.txt'
+            gh_summary = tmp_path / 'github_summary.txt'
+            gh_output.write_text('', encoding='utf-8')
+            gh_summary.write_text('', encoding='utf-8')
+
+            stub = bin_dir / 'vercel'
+            stub.write_text(
+                '#!/usr/bin/env bash\n'
+                f'cat "{stdout_file}"\n'
+                f'cat "{stderr_file}" >&2\n'
+                f'exit {exit_code}\n',
+                encoding='utf-8',
+            )
+            stub.chmod(stub.stat().st_mode | stat.S_IEXEC)
+
+            env = {
+                **os.environ,
+                'PATH': f'{bin_dir}:{os.environ.get("PATH", "/usr/bin:/bin")}',
+                'GITHUB_OUTPUT': str(gh_output),
+                'GITHUB_STEP_SUMMARY': str(gh_summary),
+                'GITHUB_SHA': '0123456789abcdef0123456789abcdef01234567',
+            }
+            proc = subprocess.run(
+                ['bash', '-e', '-c', run_script],
+                env=env,
+                capture_output=True,
+                text=True,
+            )
+            return proc, gh_output.read_text(encoding='utf-8'), gh_summary.read_text(encoding='utf-8')
+
+    def test_deploy_url_parsing_regressions_vercel_68_9_0(self):
+        web_prod = self.web['jobs']['deploy-production']
+        web_prev = self.web['jobs']['deploy-preview']
+        lab_prod = self.lab['jobs']['deploy-production']
+
+        # Real output captured from deploy-web run 51252696607 (on stderr with ANSI erase sequences).
+        web_preview_stderr = (
+            'Retrieving project…\n'
+            'Deploying jtcao515s-projects/go2china\n'
+            'Inspect         https://vercel.com/jtcao515s-projects/go2china/7TfAvsHgJnw8rQ4AJ8obhwxFpm5g\n'
+            'Preview         https://go2china-rlmt42gow-jtcao515s-projects.vercel.app\n'
+            'Building…\n'
+            'Downloaded 322 deployment files: 842.000ms\n'
+            '\x1b[2K\x1b[1A\x1b[2K\x1b[GPreview         https://go2china-rlmt42gow-jtcao515s-projects.vercel.app\n'
+            'Completing…\n'
+        )
+        # Real output captured from deploy-lab run 51252708097 (with ▲ Aliased custom domain).
+        lab_prod_stderr = (
+            'Retrieving project…\n'
+            'Deploying jtcao515s-projects/lio-lab\n'
+            'Inspect         https://vercel.com/jtcao515s-projects/lio-lab/5pUkS8mG5c3VTmwRuoJfu7ErzRVC\n'
+            'Production      https://lio-hfm7v2gnx-jtcao515s-projects.vercel.app\n'
+            'Building…\n'
+            'Using prebuilt build artifacts from .vercel/output\n'
+            '\x1b[2K\x1b[1A\x1b[2K\x1b[GProduction      https://lio-hfm7v2gnx-jtcao515s-projects.vercel.app\n'
+            'Completing…\n'
+            '▲ Aliased         https://lab.cjtech.space\n'
+        )
+
+        cases = [
+            (
+                'web-preview-real-stderr-ansi',
+                web_prev,
+                '',
+                web_preview_stderr,
+                0,
+                'https://go2china-rlmt42gow-jtcao515s-projects.vercel.app',
+            ),
+            (
+                'web-prod-real-stderr-ansi',
+                web_prod,
+                '',
+                lab_prod_stderr.replace('lio-lab', 'go2china').replace('lio-hfm7v2gnx', 'go2china-prod123'),
+                0,
+                'https://go2china-prod123-jtcao515s-projects.vercel.app',
+            ),
+            (
+                'lab-prod-real-stderr-ansi-aliased',
+                lab_prod,
+                '',
+                lab_prod_stderr,
+                0,
+                'https://lio-hfm7v2gnx-jtcao515s-projects.vercel.app',
+            ),
+            (
+                'labeled-last-match-wins',
+                web_prev,
+                '',
+                (
+                    'Preview         https://go2china-old.vercel.app\n'
+                    '\x1b[2K\x1b[GPreview         https://go2china-final.vercel.app\n'
+                    'Completing…\n'
+                ),
+                0,
+                'https://go2china-final.vercel.app',
+            ),
+            (
+                'labeled-beats-bare-fallback',
+                lab_prod,
+                'https://bare-older.vercel.app\n',
+                'Production      https://labeled-final.vercel.app\n▲ Aliased         https://lab.cjtech.space\n',
+                0,
+                'https://labeled-final.vercel.app',
+            ),
+            (
+                'bare-stdout-fallback',
+                web_prod,
+                'https://go2china-bare123.vercel.app\n',
+                'Inspect         https://vercel.com/jtcao515s-projects/go2china/abc\n',
+                0,
+                'https://go2china-bare123.vercel.app',
+            ),
+            (
+                'carriage-return-and-sgr-osc-ansi',
+                web_prev,
+                '',
+                (
+                    'Uploading...\r'
+                    '\x1b[32mPreview\x1b[0m         '
+                    '\x1b]8;;https://go2china-osc.vercel.app\x07https://go2china-osc.vercel.app\x1b]8;;\x07\n'
+                ),
+                0,
+                'https://go2china-osc.vercel.app',
+            ),
+            (
+                'inspect-and-aliased-only-fails',
+                lab_prod,
+                '',
+                (
+                    'Inspect         https://vercel.com/jtcao515s-projects/lio-lab/abc\n'
+                    'Completing…\n'
+                    '▲ Aliased         https://lab.cjtech.space\n'
+                ),
+                0,
+                None,
+            ),
+            (
+                'non-vercel-domain-or-path-rejected',
+                web_prod,
+                'https://evil.example.com\n',
+                'Production      https://go2china-bad.vercel.app/unexpected/path\n',
+                0,
+                None,
+            ),
+            (
+                'vercel-exit-code-preserved-by-pipefail',
+                web_prev,
+                '',
+                'Preview         https://go2china-failed.vercel.app\nError: deploy aborted\n',
+                1,
+                None,
+            ),
+        ]
+
+        for name, job, out_text, err_text, code, expected_url in cases:
+            with self.subTest(case=name):
+                proc, gh_output, gh_summary = self._run_deploy_step(
+                    job, stdout_text=out_text, stderr_text=err_text, exit_code=code,
+                )
+                if expected_url is not None:
+                    self.assertEqual(proc.returncode, 0, msg=f'{proc.stdout}\n{proc.stderr}')
+                    self.assertEqual(gh_output.strip(), f'url={expected_url}')
+                    self.assertIn(expected_url, gh_summary)
+                else:
+                    self.assertNotEqual(proc.returncode, 0, msg=f'expected failure for {name}')
+                    self.assertEqual(gh_output.strip(), '')
+                    if code == 0:
+                        self.assertIn('::error::Unexpected Vercel deploy output', proc.stdout)
 
 
 if __name__ == '__main__':

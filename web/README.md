@@ -29,7 +29,7 @@ node --test scripts/test_*.cjs
 ## Vercel 部署
 
 - Root Directory：`web`
-- `vercel.json` 保留 `regions: ["hkg1"]`、安全响应头与 `ignoreCommand`，并声明 `framework: "astro"`、`installCommand: "npm ci"`、`buildCommand: "npm run build"`、`outputDirectory: "dist"`。
+- `vercel.json` 设置 `git.deploymentEnabled: false`（改由 `.github/workflows/deploy-web.yml` 构建并执行 `vercel deploy --prebuilt --regions hkg1`），保留 `regions: ["hkg1"]` 与安全响应头，并声明 `framework: "astro"`、`installCommand: "npm ci"`、`buildCommand: "npm run build"`、`outputDirectory: "dist"`。
 - `api/*.js` 仍从 Root Directory（`web/`）自动部署为 Hong Kong 区域 Node.js Functions。
 - 所有静态资源、字体与图标均本域自托管，零第三方 CDN / 追踪脚本，保障中国大陆直连访问。
 - 环境变量配置沿用原说明：`JOTFORM_API_KEY`、`JOTFORM_FORM_ID`、`JOTFORM_API_BASE`、`G2C_WEB_CHAT_ENABLED`、`G2C_WEB_SESSION_KEY`、`G2C_WEB_APPLE_CLIENT_ID`、`G2C_WEB_GOOGLE_CLIENT_ID`。

@@ -1,7 +1,9 @@
-"""Offline checks for web/vercel.json ignoreCommand (#1719, #3572) and lab/scripts/ignore-build.sh.
+"""Offline checks for Vercel Git cutover configs (#1719, #3572, #3573) and rollback script.
 
-Vercel runs ignoreCommand in the Root Directory (web/ or lab/) after cloning: exit 0 skips the build,
-any other exit builds. Each case runs the command with sh in a throwaway repo.
+Verifies that web/vercel.json, lab/vercel.json, and vercel-beta-admin/vercel.json all disable
+Vercel's Git auto-deployment (`git.deploymentEnabled == false`), that deprecated `ignoreCommand`
+entries are removed from web/ and lab/, and that web/vercel.json still pins `regions == ["hkg1"]`.
+Also keeps unit checks for lab/scripts/ignore-build.sh (retained for rollback).
 
 Usage: python3 -B -m unittest -v scripts.test_web_vercel_ignore
 """
@@ -13,7 +15,15 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-COMMAND = json.loads((ROOT / 'web/vercel.json').read_text(encoding='utf-8'))['ignoreCommand']
+VERCEL_CONFIGS = (
+    'web/vercel.json',
+    'lab/vercel.json',
+    'vercel-beta-admin/vercel.json',
+)
+
+
+def load_json(rel_path):
+    return json.loads((ROOT / rel_path).read_text(encoding='utf-8'))
 
 
 class Repo:
@@ -36,17 +46,7 @@ class Repo:
         self.git('commit', '-q', '-m', name)
         return self.git('rev-parse', 'HEAD')
 
-    def merge(self, branch_files):
-        """A pull request branch merged into main with a merge commit, like the GitHub merge button."""
-        self.git('checkout', '-q', '-b', 'pr')
-        for name, text in branch_files:
-            self.commit(name, text)
-        self.git('checkout', '-q', 'main')
-        self.git('merge', '-q', '--no-ff', '-m', 'merge pr', 'pr')
-        self.git('branch', '-q', '-D', 'pr')
-        return self.git('rev-parse', 'HEAD')
-
-    def ignore(self, env='production', previous='', commit='', cwd='web', command=COMMAND):
+    def ignore(self, command, env='production', previous='', commit='', cwd='web'):
         current = {k: v for k, v in os.environ.items() if not k.startswith('VERCEL_')}
         current.update(VERCEL_ENV=env, VERCEL_GIT_PREVIOUS_SHA=previous)
         if commit:
@@ -66,109 +66,46 @@ class Repo:
         return repo
 
 
-class IgnoreCommandTests(unittest.TestCase):
-    def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
-        self.repo = Repo(Path(self.tmp.name))
-
-    def tearDown(self):
-        self.tmp.cleanup()
-
-    def assertSkips(self, **kwargs):
-        self.assertEqual(self.repo.ignore(**kwargs), 0)
-
-    def assertBuilds(self, **kwargs):
-        self.assertNotEqual(self.repo.ignore(**kwargs), 0)
+class VercelGitCutoverTests(unittest.TestCase):
+    def test_all_projects_disable_git_deployments_and_drop_ignore_command(self):
+        for rel_path in VERCEL_CONFIGS:
+            with self.subTest(config=rel_path):
+                config = load_json(rel_path)
+                self.assertIsInstance(config, dict)
+                git_cfg = config.get('git')
+                self.assertIsInstance(git_cfg, dict, f'{rel_path} missing git config object')
+                self.assertIs(git_cfg.get('deploymentEnabled'), False)
+                self.assertNotIn('ignoreCommand', config)
 
     def test_functions_run_in_hong_kong(self):
         """Form data must not pass through Vercel's default US region (compliance, 2026-11-26)."""
-        config = json.loads((ROOT / 'web/vercel.json').read_text(encoding='utf-8'))
+        config = load_json('web/vercel.json')
         self.assertEqual(config['regions'], ['hkg1'])
         self.assertNotIn('functions', config)  # no per-function override can move one back out
 
-    def test_fits_vercel_length_limit(self):
-        self.assertLessEqual(len(COMMAND), 256)
+    def test_web_and_lab_retain_runtime_settings(self):
+        web = load_json('web/vercel.json')
+        self.assertEqual(web['framework'], 'astro')
+        self.assertEqual(web['installCommand'], 'npm ci')
+        self.assertEqual(web['buildCommand'], 'npm run build')
+        self.assertEqual(web['outputDirectory'], 'dist')
+        self.assertIs(web['cleanUrls'], True)
+        self.assertIs(web['trailingSlash'], False)
+        self.assertTrue(web['headers'])
+        self.assertTrue(web['rewrites'])
 
-    def test_merge_without_web_change_skips_production(self):
-        self.repo.merge([('backend/app.py', 'x'), ('ios/App.swift', 'y')])
-        self.assertSkips()
-
-    def test_merge_with_web_change_deploys_production(self):
-        self.repo.merge([('backend/app.py', 'x'), ('web/styles.css', 'y')])
-        self.assertBuilds()
-
-    def test_web_change_in_earlier_pr_commit_deploys(self):
-        self.repo.merge([('web/app.js', 'x'), ('backend/app.py', 'y')])
-        self.assertBuilds()
-
-    def test_web_change_since_previous_deployment_deploys(self):
-        previous = self.repo.git('rev-parse', 'HEAD')
-        self.repo.merge([('web/app.js', 'x')])
-        self.repo.merge([('backend/app.py', 'y')])
-        self.assertBuilds(previous=previous)
-
-    def test_no_web_change_since_previous_deployment_skips(self):
-        self.repo.merge([('web/app.js', 'x')])
-        previous = self.repo.git('rev-parse', 'HEAD')
-        self.repo.merge([('backend/app.py', 'y')])
-        self.repo.merge([('docs/a.md', 'z')])
-        self.assertSkips(previous=previous)
-
-    def test_previous_deployment_outside_shallow_clone_falls_back_to_merge_parent(self):
-        self.repo.merge([('backend/app.py', 'y')])
-        self.assertSkips(previous='0' * 40)
-        self.repo.merge([('web/app.js', 'x')])
-        self.assertBuilds(previous='0' * 40)
-
-    def test_first_preview_without_web_change_skips(self):
-        self.repo.commit('backend/app.py', 'x')
-        self.assertSkips(env='preview')
-
-    def test_first_preview_with_web_change_builds(self):
-        self.repo.commit('web/app.js', 'x')
-        self.assertBuilds(env='preview')
-
-    def test_shallow_clone_without_head_parent_builds(self):
-        self.repo.commit('backend/app.py', 'x')
-        with tempfile.TemporaryDirectory() as clone_dir:
-            shallow = self.repo.shallow_clone(Path(clone_dir), depth=1)
-            self.assertEqual(shallow.ignore(env='preview'), 1)
-            self.assertEqual(shallow.ignore(env='production', previous='0' * 40), 1)
-
-    def test_shallow_clone_depth_two_checks_head_parent(self):
-        self.repo.commit('backend/app.py', 'x')
-        with tempfile.TemporaryDirectory() as clone_dir:
-            shallow = self.repo.shallow_clone(Path(clone_dir), depth=2)
-            self.assertEqual(shallow.ignore(env='preview'), 0)
-            self.assertEqual(shallow.ignore(env='production', previous='0' * 40), 0)
-        self.repo.commit('web/app.js', 'y')
-        with tempfile.TemporaryDirectory() as clone_dir:
-            shallow = self.repo.shallow_clone(Path(clone_dir), depth=2)
-            self.assertEqual(shallow.ignore(env='preview'), 1)
-            self.assertEqual(shallow.ignore(env='production', previous='0' * 40), 1)
-
-    def test_preview_without_web_change_since_its_last_deployment_skips(self):
-        previous = self.repo.commit('web/app.js', 'x')
-        self.repo.commit('backend/app.py', 'y')
-        self.assertSkips(env='preview', previous=previous)
-
-    def test_single_commit_history_builds(self):
-        self.assertEqual(self.repo.ignore(), 1)
-        self.assertEqual(self.repo.ignore(env='preview'), 1)
-
-    def test_redeploying_the_same_commit_builds(self):
-        """A redeploy of the deployed commit (to pick up changed environment variables) must build: the previous
-        deployment's SHA is HEAD, so the diff is empty and would skip it (dpl_37HsHonVsWUrRxvZVAYECDHc6p1C)."""
-        self.repo.merge([('backend/app.py', 'x')])
-        head = self.repo.git('rev-parse', 'HEAD')
-        self.assertBuilds(previous=head)
-        self.assertBuilds(env='preview', previous=head)
-        previous = head
-        self.repo.merge([('docs/a.md', 'y')])
-        self.assertSkips(previous=previous)  # a later commit without web/ changes still skips
+        lab = load_json('lab/vercel.json')
+        self.assertEqual(lab['framework'], 'nextjs')
+        self.assertEqual(
+            [c['path'] for c in lab['crons']],
+            ['/api/tick', '/api/harness/run'],
+        )
+        self.assertTrue(lab['headers'])
 
 
 class LabIgnoreBuildScriptTests(unittest.TestCase):
+    """Retained rollback script checks (no longer wired by lab/vercel.json)."""
+
     COMMAND = f"sh {ROOT / 'lab/scripts/ignore-build.sh'}"
 
     def setUp(self):
@@ -180,7 +117,7 @@ class LabIgnoreBuildScriptTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def run_lab(self, env='production', previous='', commit=''):
-        return self.repo.ignore(env=env, previous=previous, commit=commit, cwd='lab', command=self.COMMAND)
+        return self.repo.ignore(self.COMMAND, env=env, previous=previous, commit=commit, cwd='lab')
 
     def test_preview_always_skips(self):
         self.assertEqual(self.run_lab(env='preview'), 0)
@@ -208,8 +145,8 @@ class LabIgnoreBuildScriptTests(unittest.TestCase):
         self.assertEqual(self.run_lab(env='production', previous=head), 1)
         with tempfile.TemporaryDirectory() as clone_dir:
             shallow = self.repo.shallow_clone(Path(clone_dir), depth=1)
-            self.assertEqual(shallow.ignore(env='production', cwd='lab', command=self.COMMAND), 1)
-            self.assertEqual(shallow.ignore(env='preview', cwd='lab', command=self.COMMAND), 0)
+            self.assertEqual(shallow.ignore(self.COMMAND, env='production', cwd='lab'), 1)
+            self.assertEqual(shallow.ignore(self.COMMAND, env='preview', cwd='lab'), 0)
 
 
 if __name__ == '__main__':

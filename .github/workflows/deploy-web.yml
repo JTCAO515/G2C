@@ -1,9 +1,9 @@
-# Phase 2 (Plan B, Refs #3573): build go2china (web/) in GitHub Actions and upload prebuilt
-# artifacts with `vercel deploy --prebuilt`. Commands MUST run from the repository root because
-# the Vercel project has Root Directory set to `web`; running inside `web/` fails with
+# Phase 2 (Plan B, Refs #3573, Closes #3573): build go2china (web/) in GitHub Actions and upload
+# prebuilt artifacts with `vercel deploy --prebuilt`. Commands MUST run from the repository root
+# because the Vercel project has Root Directory set to `web`; running inside `web/` fails with
 # BUILD_ROOT_DIRECTORY_NOT_FOUND (`web/web`).
-# Until VERCEL_TOKEN is configured in repository Actions secrets, jobs notice and skip cleanly.
-# Do NOT disable web/vercel.json Git integration until prebuilt deploys are verified green.
+# Git auto-deployments are disabled in web/vercel.json (`git.deploymentEnabled: false`).
+# If VERCEL_TOKEN is unset in repository Actions secrets, jobs notice and skip cleanly.
 name: deploy-web
 
 on:
@@ -114,10 +114,34 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           set -euo pipefail
-          raw_url="$(vercel deploy --prebuilt --prod --regions hkg1 --yes --non-interactive --no-color)"
-          deploy_url="$(printf '%s\n' "$raw_url" | tail -n 1 | tr -d '\r')"
-          if [[ ! "$deploy_url" =~ ^https://[^[:space:]]+$ ]]; then
-            echo "::error::Unexpected Vercel deploy output; expected an https:// URL on stdout."
+          deploy_log="$(mktemp)"
+          trap 'rm -f "$deploy_log"' EXIT
+          vercel deploy --prebuilt --prod --regions hkg1 --yes --non-interactive --no-color 2>&1 | tee "$deploy_log"
+          deploy_url="$(python3 - "$deploy_log" <<'PY'
+          import pathlib, re, sys
+          raw = pathlib.Path(sys.argv[1]).read_text(encoding='utf-8', errors='replace')
+          clean = re.sub(r'\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)', '', raw)
+          clean = re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]', '', clean)
+          clean = clean.replace('\r', '\n')
+          labeled_re = re.compile(r'^(?:Preview|Production)\s+(https://[A-Za-z0-9._-]+\.vercel\.app)$')
+          bare_re = re.compile(r'^(https://[A-Za-z0-9._-]+\.vercel\.app)$')
+          labeled, bare = [], []
+          for line in clean.splitlines():
+              line = line.strip()
+              m = labeled_re.match(line)
+              if m:
+                  labeled.append(m.group(1))
+                  continue
+              m = bare_re.match(line)
+              if m:
+                  bare.append(m.group(1))
+          matches = labeled or bare
+          if matches:
+              print(matches[-1])
+          PY
+          )"
+          if [[ ! "$deploy_url" =~ ^https://[A-Za-z0-9._-]+\.vercel\.app$ ]]; then
+            echo "::error::Unexpected Vercel deploy output; expected a *.vercel.app https:// URL."
             exit 1
           fi
           echo "url=$deploy_url" >> "$GITHUB_OUTPUT"
@@ -191,10 +215,34 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           set -euo pipefail
-          raw_url="$(vercel deploy --prebuilt --regions hkg1 --yes --non-interactive --no-color)"
-          deploy_url="$(printf '%s\n' "$raw_url" | tail -n 1 | tr -d '\r')"
-          if [[ ! "$deploy_url" =~ ^https://[^[:space:]]+$ ]]; then
-            echo "::error::Unexpected Vercel deploy output; expected an https:// URL on stdout."
+          deploy_log="$(mktemp)"
+          trap 'rm -f "$deploy_log"' EXIT
+          vercel deploy --prebuilt --regions hkg1 --yes --non-interactive --no-color 2>&1 | tee "$deploy_log"
+          deploy_url="$(python3 - "$deploy_log" <<'PY'
+          import pathlib, re, sys
+          raw = pathlib.Path(sys.argv[1]).read_text(encoding='utf-8', errors='replace')
+          clean = re.sub(r'\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)', '', raw)
+          clean = re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]', '', clean)
+          clean = clean.replace('\r', '\n')
+          labeled_re = re.compile(r'^(?:Preview|Production)\s+(https://[A-Za-z0-9._-]+\.vercel\.app)$')
+          bare_re = re.compile(r'^(https://[A-Za-z0-9._-]+\.vercel\.app)$')
+          labeled, bare = [], []
+          for line in clean.splitlines():
+              line = line.strip()
+              m = labeled_re.match(line)
+              if m:
+                  labeled.append(m.group(1))
+                  continue
+              m = bare_re.match(line)
+              if m:
+                  bare.append(m.group(1))
+          matches = labeled or bare
+          if matches:
+              print(matches[-1])
+          PY
+          )"
+          if [[ ! "$deploy_url" =~ ^https://[A-Za-z0-9._-]+\.vercel\.app$ ]]; then
+            echo "::error::Unexpected Vercel deploy output; expected a *.vercel.app https:// URL."
             exit 1
           fi
           echo "url=$deploy_url" >> "$GITHUB_OUTPUT"
