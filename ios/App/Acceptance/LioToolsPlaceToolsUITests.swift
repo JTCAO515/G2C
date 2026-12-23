@@ -314,7 +314,7 @@ import XCTest
         XCTAssertTrue(stay.waitForExistence(timeout: 6))
         stay.tap()
         let page = on.descendants(matching: .any).matching(NSPredicate(
-            format: "identifier == 'lio.stay.library-empty' OR identifier == 'lio.stay.filters.city'")).firstMatch
+            format: "identifier == 'lio.stay.library-empty' OR identifier == 'lio.picks.filters.city'")).firstMatch
         XCTAssertTrue(page.waitForExistence(timeout: 8))
         XCTAssertFalse(on.textFields["lio.hotels.city"].exists)
         on.navigationBars.buttons.firstMatch.tap()

@@ -199,87 +199,57 @@ struct LioPicksRecommendedStamp: View {
     }
 }
 
-/// Compact horizontal preview card for Toolkit's inline `Lio's Picks` showcase.
-/// Keeps a refined dual-state layout:
-/// - With real bundled `thumb`: displays artwork banner + subtle illustration label.
-/// - Without bundled image: sleek magazine-style no-image header (accent tint + category emblem + city/price tag), zero gray box!
+/// Responsive 3-part horizontal preview card for Toolkit's inline `Lio's Picks` showcase:
+/// 1. Uniform-height top media zone (real bundled artwork when present, else editorial gradient cover).
+/// 2. Name & key info (category/district/price/duration).
+/// 3. Concise 2-line intro (`lineLimit(2)`), keeping peer cards equal width and height.
 struct LioPicksPreviewCard: View {
     let model: LioPicksCardModel
+    var usesFlexibleWidth = false
+    var fixedWidth: CGFloat? = nil
     let onOpen: () -> Void
 
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    private var cardWidth: CGFloat {
-        typeSize.isAccessibilitySize ? 280 : 210
+    private var resolvedFixedWidth: CGFloat {
+        if let fixedWidth { return fixedWidth }
+        return LioPicksCarouselLayout.cardWidth(
+            containerWidth: 0,
+            isAccessibilitySize: typeSize.isAccessibilitySize
+        )
     }
 
     var body: some View {
         let place = model.item.place
-        let presentation = LioPlacePresentation(place, language: model.language,
-                                                developmentData: model.item.entry.isDevelopment)
+        let presentation = LioPlacePresentation(
+            place,
+            language: model.language,
+            developmentData: model.item.entry.isDevelopment
+        )
         let accent = LioPicksEditorialPalette.accent(for: place.category)
 
         Button(action: onOpen) {
             VStack(alignment: .leading, spacing: 0) {
-                if let url = model.thumbnailURL {
-                    ZStack(alignment: .topTrailing) {
-                        LioPlaceArtworkView(
-                            url: url,
-                            language: model.language,
-                            maxPixelSize: 480,
-                            showsIllustrationLabel: true,
-                            fallbackCategory: place.category,
-                            fallbackSymbol: presentation.symbol
-                        )
-                        .frame(height: 82)
-                        .frame(maxWidth: .infinity)
-                        .clipped()
-                        if model.hasEditorialBadge {
-                            LioPicksRecommendedStamp(language: model.language, size: 42)
-                                .padding(6)
-                        }
-                    }
-                } else {
-                    noImageHeader(presentation: presentation, accent: accent)
-                }
-
-                VStack(alignment: .leading, spacing: 3) {
-                    if model.item.entry.isDevelopment {
-                        Text(LioPlaceCopy.devData.text(model.language))
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(LioTheme.inkSecondary)
-                    }
-                    Text(place.name(model.language))
-                        .font(.subheadline.weight(.bold))
-                        .foregroundStyle(LioTheme.ink)
-                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
-                    if let other = place.secondaryName(model.language) {
-                        Text(other)
-                            .font(.caption)
-                            .foregroundStyle(LioTheme.inkSecondary)
-                            .lineLimit(1)
-                    }
-                    if let line = previewSummary(presentation: presentation) {
-                        Text(verbatim: line)
-                            .font(.caption)
-                            .foregroundStyle(LioTheme.inkSecondary)
-                            .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    Spacer(minLength: 2)
-                    compactFooterBadges(accent: accent)
-                }
-                .padding(.horizontal, 11)
-                .padding(.vertical, 9)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                LioPicksPreviewMedia(
+                    model: model,
+                    presentation: presentation,
+                    accent: accent
+                )
+                LioPicksPreviewBody(
+                    model: model,
+                    presentation: presentation
+                )
             }
-            .frame(width: cardWidth, alignment: .topLeading)
-            .frame(minHeight: model.thumbnailURL != nil ? 172 : 126, maxHeight: .infinity, alignment: .topLeading)
-            .background(LioTheme.surface, in: RoundedRectangle(cornerRadius: LioPicksCardMetrics.previewCorner, style: .continuous))
+            .frame(maxWidth: usesFlexibleWidth ? .infinity : nil, alignment: .topLeading)
+            .frame(width: usesFlexibleWidth ? nil : resolvedFixedWidth, alignment: .topLeading)
+            .frame(maxHeight: .infinity, alignment: .topLeading)
+            .background(
+                LioTheme.surface,
+                in: RoundedRectangle(cornerRadius: LioPicksCardMetrics.previewCorner, style: .continuous)
+            )
             .overlay {
                 RoundedRectangle(cornerRadius: LioPicksCardMetrics.previewCorner, style: .continuous)
-                    .stroke(LioTheme.hairline, lineWidth: LioTheme.outlineWidth)
+                    .strokeBorder(LioTheme.hairline, lineWidth: LioTheme.outlineWidth)
                     .allowsHitTesting(false)
             }
             .clipShape(RoundedRectangle(cornerRadius: LioPicksCardMetrics.previewCorner, style: .continuous))
@@ -289,82 +259,161 @@ struct LioPicksPreviewCard: View {
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("lio.tools.picks.card." + model.item.id)
     }
+}
 
-    private func noImageHeader(presentation: LioPlacePresentation, accent: Color) -> some View {
+private struct LioPicksPreviewMedia: View {
+    let model: LioPicksCardModel
+    let presentation: LioPlacePresentation
+    let accent: Color
+
+    var body: some View {
+        ZStack(alignment: .topTrailing) {
+            if let url = model.thumbnailURL {
+                LioPlaceArtworkView(
+                    url: url,
+                    language: model.language,
+                    maxPixelSize: 480,
+                    showsIllustrationLabel: true,
+                    fallbackCategory: model.item.place.category,
+                    fallbackSymbol: presentation.symbol
+                )
+                .frame(height: LioPicksCarouselLayout.mediaHeight)
+                .frame(maxWidth: .infinity)
+                .clipped()
+            } else {
+                LioPicksPreviewCover(
+                    model: model,
+                    presentation: presentation,
+                    accent: accent
+                )
+            }
+            if model.hasEditorialBadge {
+                LioPicksRecommendedStamp(language: model.language, size: 36)
+                    .padding(6)
+            }
+        }
+        .frame(height: LioPicksCarouselLayout.mediaHeight)
+        .frame(maxWidth: .infinity)
+        .clipped()
+    }
+}
+
+private struct LioPicksPreviewCover: View {
+    let model: LioPicksCardModel
+    let presentation: LioPlacePresentation
+    let accent: Color
+
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
         let place = model.item.place
         let kindDisplay = place.kind.map { LioPicksCopy.kindLabel($0, model.language) } ?? presentation.kindLabel
-        let secondaryTag: String? = {
-            if let band = model.item.entry.extras.priceBand {
-                return LioPicksCopy.guidePrice(band, model.language)
+        ZStack(alignment: .bottomLeading) {
+            LioPicksEditorialPalette.gradient(for: place.category, colorScheme: colorScheme)
+            Circle()
+                .fill(accent.opacity(colorScheme == .dark ? 0.16 : 0.10))
+                .frame(width: 96, height: 96)
+                .offset(x: 78, y: -28)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous)
+                            .fill(accent.opacity(colorScheme == .dark ? 0.28 : 0.16))
+                            .frame(width: 34, height: 34)
+                        Image(systemName: presentation.symbol)
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(accent)
+                            .accessibilityHidden(true)
+                    }
+                    Spacer(minLength: 4)
+                }
+                Spacer(minLength: 0)
+                HStack(spacing: 4) {
+                    Text(kindDisplay)
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(accent)
+                        .lineLimit(1)
+                    Spacer(minLength: 2)
+                    if let tag = model.previewCoverTag {
+                        Text(tag)
+                            .font(.caption2.weight(.medium))
+                            .foregroundStyle(LioTheme.inkSecondary)
+                            .lineLimit(1)
+                    }
+                }
             }
-            if let minutes = place.visitMinutes, minutes > 0 {
-                return LioPicksCopy.durationText(minutes: minutes, model.language)
-            }
-            if model.language == .chinese, let district = place.districtZH {
-                return district
-            }
-            if let city = place.city {
-                return LioPicksCopy.cityLabel(id: city, model.language)
-            }
-            return nil
-        }()
+            .padding(.horizontal, 10)
+            .padding(.vertical, 9)
+        }
+        .frame(height: LioPicksCarouselLayout.mediaHeight)
+        .frame(maxWidth: .infinity)
+    }
+}
 
-        return HStack(spacing: 6) {
-            ZStack {
-                Circle()
-                    .fill(accent.opacity(colorScheme == .dark ? 0.25 : 0.14))
-                    .frame(width: 22, height: 22)
-                Image(systemName: presentation.symbol)
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(accent)
+private struct LioPicksPreviewBody: View {
+    let model: LioPicksCardModel
+    let presentation: LioPlacePresentation
+
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let place = model.item.place
+        VStack(alignment: .leading, spacing: 4) {
+            if model.item.entry.isDevelopment {
+                Text(LioPlaceCopy.devData.text(model.language))
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(LioTheme.inkSecondary)
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(place.name(model.language))
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(LioTheme.ink)
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                    .multilineTextAlignment(.leading)
+                if let keyInfo = model.previewKeyInfo {
+                    Text(verbatim: keyInfo)
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(LioGlassPalette.ink.opacity(0.82))
+                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                        .multilineTextAlignment(.leading)
+                }
+            }
+            if let intro = model.previewIntro {
+                Text(verbatim: intro)
+                    .font(.caption)
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Color.clear
+                    .frame(height: typeSize.isAccessibilitySize ? 0 : 14)
                     .accessibilityHidden(true)
             }
-            Text(kindDisplay)
-                .font(.caption2.weight(.semibold))
-                .foregroundStyle(accent)
-                .lineLimit(1)
-            Spacer(minLength: 4)
-            if let secondaryTag {
-                Text(secondaryTag)
-                    .font(.caption2.weight(.medium))
-                    .foregroundStyle(LioTheme.inkSecondary)
-                    .lineLimit(1)
-            }
+            Spacer(minLength: 0)
+            LioPicksPreviewBadges(model: model)
         }
         .padding(.horizontal, 10)
-        .padding(.vertical, 7)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(LioPicksEditorialPalette.gradient(for: place.category, colorScheme: colorScheme))
+        .padding(.vertical, 9)
+        .frame(maxWidth: .infinity, minHeight: typeSize.isAccessibilitySize ? nil : 92, maxHeight: .infinity, alignment: .topLeading)
     }
+}
 
-    private func previewSummary(presentation: LioPlacePresentation) -> String? {
-        if let summary = model.summaryText {
-            return summary
-        }
-        return model.metadataLine
-    }
+private struct LioPicksPreviewBadges: View {
+    let model: LioPicksCardModel
 
-    @ViewBuilder private func compactFooterBadges(accent: Color) -> some View {
-        let showEditorial = model.hasEditorialBadge && model.thumbnailURL == nil
-        let showVerified = model.hasVerifiedBadge
-        let showMatch = model.personalMatch != nil
-        if showEditorial || showVerified || showMatch {
-            HStack(spacing: 5) {
-                if showEditorial {
-                    miniPill(
-                        text: LioPicksCopy.lioRecommendedShort(model.language),
-                        symbol: "star.fill",
-                        tint: colorScheme == .dark ? LioTheme.seal : LioPicksEditorialPalette.stampLightInk
-                    )
-                }
-                if showVerified {
+    var body: some View {
+        if model.hasVerifiedBadge || model.personalMatch != nil {
+            HStack(spacing: 4) {
+                if model.hasVerifiedBadge {
                     miniPill(
                         text: LioPicksCopy.verifiedShort(model.language),
                         symbol: "checkmark.seal.fill",
                         tint: LioTheme.jade
                     )
                 }
-                if showMatch {
+                if model.personalMatch != nil {
                     miniPill(
                         text: LioPicksCopy.bestMatchShort(model.language),
                         symbol: "sparkles",
@@ -372,14 +421,6 @@ struct LioPicksPreviewCard: View {
                     )
                 }
             }
-        } else if let star = model.starRating {
-            Text(LioPicksCopy.starRating(star, model.language))
-                .font(.caption2.weight(.semibold))
-                .foregroundStyle(accent)
-        } else if let city = model.item.place.city, model.thumbnailURL != nil {
-            Text(LioPicksCopy.cityLabel(id: city, model.language))
-                .font(.caption2.weight(.medium))
-                .foregroundStyle(LioTheme.inkSecondary)
         }
     }
 
@@ -390,6 +431,7 @@ struct LioPicksPreviewCard: View {
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
             .background(tint.opacity(0.11), in: Capsule())
+            .lineLimit(1)
     }
 }
 
@@ -398,43 +440,44 @@ struct LioPicksSeeMoreCard: View {
     let category: LioPicksCategory
     let city: String?
     let language: LioLanguage
-    var compactHeight = false
+    var usesFlexibleWidth = false
 
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 10) {
             ZStack {
                 Circle()
                     .fill(LioGlassPalette.ink.opacity(colorScheme == .dark ? 0.22 : 0.10))
-                    .frame(width: 34, height: 34)
+                    .frame(width: 40, height: 40)
                 Image(systemName: "arrow.right")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(LioGlassPalette.ink)
                     .accessibilityHidden(true)
             }
             Text(LioPicksNavigation.seeMoreTitle(for: category, language))
-                .font(.caption.weight(.semibold))
+                .font(.subheadline.weight(.semibold))
                 .foregroundStyle(LioTheme.ink)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             if let city {
                 Text(LioPicksNavigation.cityLabel(id: city, language))
-                    .font(.caption2)
+                    .font(.caption)
                     .foregroundStyle(LioTheme.inkSecondary)
+                    .lineLimit(1)
             }
         }
         .padding(.horizontal, 12)
-        .padding(.vertical, 12)
-        .frame(width: 132)
-        .frame(minHeight: compactHeight ? 126 : 172, maxHeight: .infinity)
+        .padding(.vertical, 14)
+        .frame(width: usesFlexibleWidth ? nil : 160)
+        .frame(maxWidth: usesFlexibleWidth ? .infinity : nil, minHeight: 184, maxHeight: .infinity)
         .background(
             colorScheme == .dark ? Color.white.opacity(0.06) : LioGlassPalette.tint.opacity(0.65),
             in: RoundedRectangle(cornerRadius: LioPicksCardMetrics.previewCorner, style: .continuous)
         )
         .overlay {
             RoundedRectangle(cornerRadius: LioPicksCardMetrics.previewCorner, style: .continuous)
-                .stroke(LioTheme.hairline, lineWidth: LioTheme.outlineWidth)
+                .strokeBorder(LioTheme.hairline, lineWidth: LioTheme.outlineWidth)
                 .allowsHitTesting(false)
         }
         .contentShape(RoundedRectangle(cornerRadius: LioPicksCardMetrics.previewCorner, style: .continuous))

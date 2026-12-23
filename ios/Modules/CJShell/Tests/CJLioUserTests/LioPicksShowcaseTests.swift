@@ -381,4 +381,169 @@ struct LioPicksShowcaseTests {
         let expired = dayDate(2027, 1, 2)
         #expect(LioPicksCatalog.promotingEditorialAndVerified([h1, h2], asOf: expired).map(\.id) == ["h2", "h1"])
     }
+
+    // MARK: - Build 105 #3593 Polish Tests
+
+    @Test func carouselLayoutFitsTwoFullEqualWidthCardsAcrossStandardIPhones() {
+        let spacing = LioPicksCarouselLayout.interCardSpacing
+        let padding = LioPicksCarouselLayout.horizontalPadding
+        for screenWidth in [375.0, 390.0, 393.0, 402.0, 430.0, 440.0] {
+            let container = screenWidth - padding * 2
+            let cardWidth = LioPicksCarouselLayout.cardWidth(screenWidth: screenWidth)
+            #expect(cardWidth >= LioPicksCarouselLayout.minStandardCardWidth, "screenWidth=\(screenWidth)")
+            // Two full equal-width cards + spacing must fit inside the container with zero clipping.
+            #expect(cardWidth * 2 + spacing <= container, "clipped on screenWidth=\(screenWidth)")
+            // And occupy the full width within 1pt rounding.
+            #expect(container - (cardWidth * 2 + spacing) <= 2, "wasted space on screenWidth=\(screenWidth)")
+        }
+        // Safe fallback when containerWidth is not yet measured.
+        let fallbackWidth = LioPicksCarouselLayout.cardWidth(containerWidth: 0)
+        #expect(fallbackWidth == LioPicksCarouselLayout.cardWidth(screenWidth: LioPicksCarouselLayout.defaultScreenWidth))
+        // Accessibility text size uses wider single-card cap.
+        let axWidth = LioPicksCarouselLayout.cardWidth(containerWidth: 358, isAccessibilitySize: true)
+        #expect(axWidth == LioPicksCarouselLayout.accessibilityCardWidth)
+    }
+
+    @Test func previewCardThreePartFieldsAndGeneralFilterRecommendedOnlyWorkHonestly() throws {
+        let overlay = try LioPicksOverlay.decode(from: Data(#"""
+        {
+          "schema": "g2c-picks-overlay.1",
+          "generated_on": "2026-12-23",
+          "entries": {
+            "f1": {
+              "editorial_recommended": true,
+              "editorial_reason": "Hand-pleated dumplings off Old Town lane",
+              "facts": {}
+            }
+          }
+        }
+        """#.utf8))
+        let catalog = LioPicksCatalog(base: sampleCatalog(), overlay: overlay)
+        let today = dayDate(2026, 12, 23)
+
+        let h1 = try #require(catalog.item(id: "h1"))
+        let h1Model = LioPicksCardModel.make(item: h1, category: .hotels, language: .english, asOf: today)
+        #expect(h1Model.previewKeyInfo == "Hotel · Shanghai · ¥500–1,000")
+        #expect(h1Model.previewIntro == "Quiet courtyard stay")
+        #expect(h1Model.previewCoverTag == "Guide ¥500–1,000")
+        #expect(!h1Model.hasEditorialBadge)
+
+        let f1 = try #require(catalog.item(id: "f1"))
+        let f1Model = LioPicksCardModel.make(item: f1, category: .food, language: .english, asOf: today)
+        #expect(f1Model.previewKeyInfo == "Restaurant · Shanghai")
+        #expect(f1Model.previewIntro == "Hand-pleated dumplings off Old Town lane")
+        #expect(f1Model.hasEditorialBadge)
+
+        let s1 = try #require(catalog.item(id: "s1"))
+        let s1Model = LioPicksCardModel.make(item: s1, category: .sights, language: .english, asOf: today)
+        #expect(s1Model.previewKeyInfo == "Historic site · Beijing · 2.5 hrs")
+        #expect(s1Model.previewCoverTag == "2.5 hrs")
+
+        // General filter helper strictly filters recommendedOnly / kind / duration.
+        let sights = catalog.items(category: .sights, asOf: today)
+        #expect(LioPicksNavigation.filterGeneralItems(sights, category: .sights, kind: nil, duration: .any, recommendedOnly: false).map(\.id) == ["s1", "s2"])
+        #expect(LioPicksNavigation.filterGeneralItems(sights, category: .sights, kind: nil, duration: .underHour, recommendedOnly: false).map(\.id) == ["s2"])
+        #expect(LioPicksNavigation.filterGeneralItems(sights, category: .sights, kind: "history", duration: .any, recommendedOnly: false).map(\.id) == ["s1"])
+        #expect(LioPicksNavigation.filterGeneralItems(sights, category: .sights, kind: nil, duration: .any, recommendedOnly: true).isEmpty)
+
+        let food = catalog.items(category: .food, asOf: today)
+        #expect(LioPicksNavigation.filterGeneralItems(food, category: .food, kind: nil, duration: .any, recommendedOnly: true).map(\.id) == ["f1"])
+    }
+
+    @Test func newFilterCopySupportsAllSevenLanguages() {
+        for language in LioLanguage.allCases {
+            #expect(!LioPicksCopy.priceLabel(language).isEmpty)
+            #expect(!LioPicksCopy.recommendedOnlyFilter(language).isEmpty)
+            #expect(!LioPicksCopy.searchLabel(language).isEmpty)
+            #expect(!LioPicksCopy.clearSearchLabel(language).isEmpty)
+            #expect(!LioPicksCopy.doneLabel(language).isEmpty)
+            #expect(!LioPicksCopy.browseCityPicks(city: LioPicksCopy.cityLabel(id: "shanghai", language), language).isEmpty)
+            if language != .english {
+                #expect(LioPicksCopy.searchLabel(language) != LioPicksCopy.searchLabel(.english))
+                #expect(LioPicksCopy.doneLabel(language) != LioPicksCopy.doneLabel(.english))
+                #expect(LioPicksCopy.recommendedOnlyFilter(language) != LioPicksCopy.recommendedOnlyFilter(.english))
+            }
+        }
+        #expect(LioPicksCopy.recommendedOnlyFilter(.chinese) == "仅看 Lio 推荐")
+    }
+
+    @Test func forYouIgnoresCrossTabRecommendedOnlyAndSortState() throws {
+        let overlay = try LioPicksOverlay.decode(from: Data(#"""
+        {
+          "schema": "g2c-picks-overlay.1",
+          "generated_on": "2026-12-23",
+          "entries": {
+            "f1": {
+              "editorial_recommended": true,
+              "editorial_reason": "Hand-pleated dumplings off Old Town lane",
+              "facts": {}
+            }
+          }
+        }
+        """#.utf8))
+        let catalog = LioPicksCatalog(base: sampleCatalog(), overlay: overlay)
+        let today = dayDate(2026, 12, 23)
+
+        // Pure helpers isolate `.forYou` (no filter bar) while preserving state on filterable tabs.
+        #expect(LioPicksNavigation.effectiveSort(.name, for: .forYou) == .smart)
+        #expect(LioPicksNavigation.effectiveRecommendedOnly(true, for: .forYou) == false)
+        for category in LioPicksNavigation.showcaseCategories {
+            #expect(LioPicksNavigation.effectiveSort(.name, for: category) == .name)
+            #expect(LioPicksNavigation.effectiveSort(.smart, for: category) == .smart)
+            #expect(LioPicksNavigation.effectiveRecommendedOnly(true, for: category) == true)
+            #expect(LioPicksNavigation.effectiveRecommendedOnly(false, for: category) == false)
+        }
+
+        // Simulate enabling `recommendedOnly = true` and `sort = .name` on Hotels/Food/Sights,
+        // then switching back to `For you`: `For you` must keep smart sort and show non-editorial items.
+        let crossTabSort: LioPicksSort = .name
+        let crossTabRecommendedOnly = true
+
+        let forYouBase = catalog.items(
+            category: .forYou,
+            sort: LioPicksNavigation.effectiveSort(crossTabSort, for: .forYou),
+            language: .english,
+            asOf: today
+        )
+        let forYouShown = LioPicksNavigation.filterGeneralItems(
+            forYouBase,
+            category: .forYou,
+            kind: "restaurant",
+            duration: .underHour,
+            recommendedOnly: LioPicksNavigation.effectiveRecommendedOnly(crossTabRecommendedOnly, for: .forYou)
+        )
+        #expect(forYouShown.map(\.id) == ["f1", "h1", "s1", "h2", "s2"])
+
+        // Direct call to `filterGeneralItems` on `.forYou` also ignores `recommendedOnly: true` and `kind`.
+        #expect(
+            LioPicksNavigation.filterGeneralItems(
+                forYouBase,
+                category: .forYou,
+                kind: "park",
+                duration: .underHour,
+                recommendedOnly: true
+            ).map(\.id) == ["f1", "h1", "s1", "h2", "s2"]
+        )
+
+        // Contrast: `.name` sort would put `h1` ("Alpha Hotel") ahead of `f1` ("Old Lane Dumplings").
+        let nameSortedForYou = catalog.items(category: .forYou, sort: .name, language: .english, asOf: today)
+        #expect(nameSortedForYou.map(\.id) == ["h1", "s1", "h2", "s2", "f1"])
+
+        // Filterable tabs still honor `sort` and `recommendedOnly`.
+        let foodBase = catalog.items(
+            category: .food,
+            sort: LioPicksNavigation.effectiveSort(crossTabSort, for: .food),
+            language: .english,
+            asOf: today
+        )
+        #expect(
+            LioPicksNavigation.filterGeneralItems(
+                foodBase,
+                category: .food,
+                kind: nil,
+                duration: .any,
+                recommendedOnly: LioPicksNavigation.effectiveRecommendedOnly(crossTabRecommendedOnly, for: .food)
+            ).map(\.id) == ["f1"]
+        )
+    }
 }

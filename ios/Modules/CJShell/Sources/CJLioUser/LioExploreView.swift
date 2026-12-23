@@ -10,6 +10,7 @@ struct LioExploreView: View {
     let language: LioLanguage
     let service: LioNearbyService
     var catalog: LioPlaceCatalog = .current
+    var defaultCity: String? = nil
 
     private enum Phase: Equatable {
         case locating, searching, ready
@@ -242,12 +243,28 @@ struct LioExploreView: View {
         }
         Button(language.text("Try again", "重试")) { Task { here == nil ? await locate() : await search() } }
             .frame(minHeight: 44)
+        cityPicksFallbackButton
+    }
+
+    @ViewBuilder private var cityPicksFallbackButton: some View {
+        if let city = LioPicksNavigation.normalizedCity(defaultCity),
+           let route = LioPicksNavigation.seeAllRoute(city: city),
+           router?.toolsShown == true {
+            Button(LioPicksCopy.browseCityPicks(city: LioPicksCopy.cityLabel(id: city, language), language)) {
+                router?.toolsPath.append(route)
+            }
+            .buttonStyle(LioSecondaryButtonStyle())
+            .accessibilityIdentifier("lio.explore.browse-city-picks")
+        }
     }
 
     private func anotherArea() -> some View {
-        Button(language.text("Search another area", "换个地方找")) { searchAnotherArea() }
-            .buttonStyle(LioSecondaryButtonStyle())
-            .accessibilityIdentifier("lio.explore.change-area")
+        VStack(spacing: LioTheme.Spacing.xs) {
+            Button(language.text("Search another area", "换个地方找")) { searchAnotherArea() }
+                .buttonStyle(LioSecondaryButtonStyle())
+                .accessibilityIdentifier("lio.explore.change-area")
+            cityPicksFallbackButton
+        }
     }
 
     private func card(_ item: LioExploreGuide.Item) -> some View {
