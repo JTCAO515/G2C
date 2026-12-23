@@ -13,6 +13,14 @@ internal class AppNavigation(val isProbe: Boolean = false, private val navigate:
         private set
     var tool by mutableStateOf<AppDestination?>(null)
         private set
+    var feedbackMessageId by mutableStateOf<String?>(null)
+        private set
+    var privacyRequested by mutableStateOf(false)
+        private set
+    var remindersRequested by mutableStateOf(false)
+        private set
+    var canSendToLio by mutableStateOf(isProbe)
+        internal set
     internal var fullScreenCount by mutableIntStateOf(0)
 
     fun open(destination: AppDestination) {
@@ -31,6 +39,24 @@ internal class AppNavigation(val isProbe: Boolean = false, private val navigate:
         open(AppDestination.Lio)
     }
 
+    fun feedback(messageId: String) {
+        feedbackMessageId = messageId
+        open(AppDestination.Me)
+    }
+
+    fun privacy() {
+        privacyRequested = true
+        open(AppDestination.Me)
+    }
+
+    fun reminders() {
+        remindersRequested = true
+        open(AppDestination.Trips)
+    }
+
+    fun consumeFeedback() { feedbackMessageId = null }
+    fun consumePrivacy() { privacyRequested = false }
+    fun consumeReminders() { remindersRequested = false }
     fun consumeDraft() { lioDraft = null }
     fun consumeTool() { tool = null }
 }
