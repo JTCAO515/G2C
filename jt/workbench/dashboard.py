@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 from fastapi.responses import HTMLResponse
 
-from . import facts_console, pages
+from . import daily_questions, facts_console, pages
 from .ops_metrics import OverviewSnapshot
 from .rbac import (
     DASHBOARD_READ_ROLES,
@@ -64,6 +64,7 @@ def render_dashboard_page(
     picks_desk: bool,
     facts_desk: bool,
     early_access_desk: bool,
+    dq_report: daily_questions.DailyThreeQuestions | None = None,
 ) -> HTMLResponse:
     role_label = ROLE_LABELS.get(session.role, session.role.value)
     role_desc = ROLE_DESCRIPTIONS.get(session.role, "")
@@ -204,6 +205,10 @@ def render_dashboard_page(
         if not ctx.demo_routes
         else '<p class="muted">当前处于本地演练模式，合成演练路由仅限本机验证使用。</p>'
     )
+    dq_section = (
+        daily_questions.render_daily_questions_section(dq_report, json_url="/admin/daily-questions.json")
+        if (dq_report is not None and session.role in DASHBOARD_READ_ROLES) else ""
+    )
     return pages.page(
         "经营驾驶舱",
         f'''
@@ -214,6 +219,7 @@ def render_dashboard_page(
           {mode_note}
         </section>
         {metrics_section}
+        {dq_section}
         {todo_section}
         {''.join(sections_html)}
         ''',

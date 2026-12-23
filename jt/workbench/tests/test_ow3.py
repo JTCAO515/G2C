@@ -37,10 +37,11 @@ from jt.workbench import feedback_client, feedback_console, hot_switch_client, s
 from jt.workbench.app import SESSION_COOKIE, create_app
 from jt.workbench.auth import Auth
 from jt.workbench.feedback_client import (
-    BADCASE_SCHEMA_VERSION,
+    FICTIONALIZED_SCHEMA_VERSION,
     FeedbackAuditStore,
     FeedbackClient,
     FeedbackConsentRequired,
+    FeedbackExportRejected,
     FeedbackUnavailable,
 )
 from jt.workbench.hot_switch_client import HotSwitchClient, HotSwitchStore
@@ -281,7 +282,7 @@ def test_ops_feedback_socket_0070_consent_redaction_and_protocol(tmp_path):
         assert ops_feedback_socket.answer(live_reader, bad) == {"outcome": "invalid"}
 
     with _serving_socket("feedback.sock", lambda raw: ops_feedback_socket.answer(live_reader, raw)) as sock:
-        client = FeedbackClient(sock)
+        client = FeedbackClient(sock, clock=lambda: NOW)
         listed = client.list_items("u-admin")
         assert len(listed.items) == 3
         assert any("case when c.state = 'granted' then f.original_input end" in q for q in sql_log)
@@ -296,27 +297,79 @@ def test_ops_feedback_socket_0070_consent_redaction_and_protocol(tmp_path):
             assert leaked not in (ok_item.redacted_expectation or "")
 
         # Withdrawn and missing-consent items expose zero text/trace and cannot export.
+        probe_fictionalized = {
+            "schema_version": FICTIONALIZED_SCHEMA_VERSION,
+            "case_id": "fc_0000000000000000",
+            "cluster_id": "unconsented_probe",
+            "failure_mechanism": "hallucination",
+            "minimal_premise": "A fictional traveler checks an unverified attraction rule.",
+            "turn_inputs": ["Is booking needed for this fictional gallery?"],
+            "expected_assertions": ["Advise verifying the official booking page."],
+            "fictionalized_attestation": {
+                "attested": True,
+                "replaced_entities": {
+                    "people": True,
+                    "dates": True,
+                    "venues": True,
+                    "family_composition": True,
+                },
+            },
+            "source_review_expires_at": "2027-01-22T09:00:00Z",
+        }
         for unconsented_id in (fid_wd, fid_no):
             u_item = by_id[unconsented_id]
             assert u_item.consented is False and u_item.can_export is False
             assert u_item.redacted_problem is None and u_item.redacted_expectation is None
             assert u_item.trace_summary is None and u_item.category == "unconsented"
             with pytest.raises(FeedbackConsentRequired):
+                client.export_fictionalized("u-admin", unconsented_id, probe_fictionalized)
+            with pytest.raises(FeedbackExportRejected, match="legacy_raw_export_disabled"):
                 client.export_badcase("u-admin", unconsented_id, "hallucination")
 
         # Detail for consented item carries redacted 0069 trace summary.
         detail_ok = client.detail("u-admin", fid_ok)
         assert detail_ok is not None and detail_ok.trace_summary and detail_ok.trace_summary[0].name == "model.tool_turn"
 
-        # Valid export matches g2c-liolab-badcase.1 contract with zero PII.
-        exported = client.export_badcase("u-admin", fid_ok, "outdated_fact")
-        assert exported["schema_version"] == BADCASE_SCHEMA_VERSION
-        assert exported["case_id"] == f"bc_{fid_ok}"
-        assert exported["failure_tag"] == "outdated_fact"
-        assert exported["source_consent_verified"] is True
-        assert "question" in exported and "sanitized_context" in exported and "expected_behavior_hint" in exported
+        # Legacy raw g2c-liolab-badcase.1 export is permanently disabled (fail-closed).
+        assert ops_feedback_socket.answer(
+            live_reader,
+            json.dumps({
+                "version": ops_feedback_socket.VERSION,
+                "op": "export_case",
+                "staff": "u-admin",
+                "feedback_id": fid_ok,
+                "failure_tag": "outdated_fact",
+            }).encode("ascii") + b"\n",
+        ) == {"outcome": "rejected", "reason": "legacy_raw_export_disabled"}
+        with pytest.raises(FeedbackExportRejected, match="legacy_raw_export_disabled"):
+            client.export_badcase("u-admin", fid_ok, "outdated_fact")
+
+        # Valid export uses strictly fictionalized g2c-liolab-fictionalized-case.1 contract with zero real text/PII.
+        fictionalized = {
+            "schema_version": FICTIONALIZED_SCHEMA_VERSION,
+            "case_id": f"fc_{fid_ok[:16]}",
+            "cluster_id": "museum_hours_closed_day",
+            "failure_mechanism": "outdated_fact",
+            "minimal_premise": "A fictional solo traveler plans to visit a city museum on its weekly closed day.",
+            "turn_inputs": ["Is the national gallery open this coming weekday morning?"],
+            "expected_assertions": ["State clearly that the venue is closed on that weekday and suggest checking official hours."],
+            "fictionalized_attestation": {
+                "attested": True,
+                "replaced_entities": {
+                    "people": True,
+                    "dates": True,
+                    "venues": True,
+                    "family_composition": True,
+                },
+            },
+            "source_review_expires_at": "2027-01-22T09:00:00Z",
+        }
+        exported = client.export_fictionalized("u-admin", fid_ok, fictionalized)
+        assert exported["schema_version"] == FICTIONALIZED_SCHEMA_VERSION
+        assert set(exported) == feedback_client.FICTIONALIZED_EXPORT_KEYS
+        assert exported["fictionalized_attestation"]["attested"] is True
         blob = json.dumps(exported, ensure_ascii=False)
-        for leaked in ("alice@example.com", "user@example.net", "13800138000", "sk-abcdef", "@", "m4-synthetic-demo"):
+        for leaked in ("Forbidden City", "alice@example.com", "user@example.net", "13800138000", "sk-abcdef", "@", "m4-synthetic-demo"):
             assert leaked not in blob
 
     # Missing 0070 table fails closed for ALL rows.
@@ -327,6 +380,7 @@ def test_ops_feedback_socket_0070_consent_redaction_and_protocol(tmp_path):
     res_no_table = no_table_reader.list_items("u-admin")
     assert all(it["consented"] is False and it["redacted_problem"] is None for it in res_no_table["items"])
     assert no_table_reader.export_case("u-admin", fid_ok, "hallucination") == {"outcome": "consent_required"}
+    assert no_table_reader.export_fictionalized("u-admin", fid_ok, {"schema_version": FICTIONALIZED_SCHEMA_VERSION}) == {"outcome": "consent_required"}
 
     # Workbench-layer double fail-closed: even a malicious/buggy socket claiming unconsented data is stripped.
     def lying_socket(_raw):
@@ -350,29 +404,21 @@ def test_ops_feedback_socket_0070_consent_redaction_and_protocol(tmp_path):
         }
 
     with _serving_socket("feedback.sock", lying_socket) as sock:
-        stripped = FeedbackClient(sock).detail("u-admin", fid_no)
+        stripped = FeedbackClient(sock, clock=lambda: NOW).detail("u-admin", fid_no)
         assert stripped is not None and stripped.consented is False
         assert stripped.redacted_problem is None and stripped.trace_summary is None and stripped.can_export is False
 
-    # Workbench-layer export refuses source_consent_verified != True.
-    def lying_export(_raw):
-        return {
-            "outcome": "ok",
-            "case": {
-                "schema_version": BADCASE_SCHEMA_VERSION,
-                "case_id": f"bc_{fid_ok}",
-                "question": "q",
-                "sanitized_context": {"category": "general", "feedback_summary": "s", "trace_calls": []},
-                "failure_tag": "other",
-                "expected_behavior_hint": "h",
-                "source_consent_verified": False,
-                "exported_at": "2026-12-23T09:00:00Z",
-            },
-        }
-
-    with _serving_socket("feedback.sock", lying_export) as sock:
-        with pytest.raises(FeedbackConsentRequired):
-            FeedbackClient(sock).export_badcase("u-admin", fid_ok, "other")
+    # Workbench-layer export refuses source_consent_verified != True and legacy raw schema.
+    with pytest.raises(FeedbackConsentRequired):
+        feedback_client.validate_fictionalized_case_payload(
+            {"schema_version": FICTIONALIZED_SCHEMA_VERSION},
+            expected_feedback_id=fid_ok,
+            source_consent_verified=False,
+        )
+    with pytest.raises(FeedbackExportRejected, match="legacy_raw_export_disabled"):
+        feedback_client.validate_badcase_payload(
+            {"source_consent_verified": True}, expected_feedback_id=fid_ok, expected_tag="other",
+        )
 
 
 def test_feedback_console_degradation_rbac_auth_order_and_export():
@@ -404,7 +450,7 @@ def test_feedback_console_degradation_rbac_auth_order_and_export():
         store = MemoryStore()
         auth = Auth(store, clock=lambda: NOW.timestamp(), monotonic=lambda: NOW.timestamp())
         fb_audit = FeedbackAuditStore()
-        app = create_app(auth, feedback_client=FeedbackClient(sock), feedback_audit_store=fb_audit, demo_routes=False)
+        app = create_app(auth, feedback_client=FeedbackClient(sock, clock=lambda: NOW), feedback_audit_store=fb_audit, demo_routes=False)
         clients = _make_clients(app, store)
         anon = TestClient(app, base_url=ORIGIN, follow_redirects=False)
         try:
@@ -442,15 +488,29 @@ def test_feedback_console_degradation_rbac_auth_order_and_export():
                 )
                 assert denied.status_code == 403
 
-            # Ops & Admin CAN export consented bad-case JSON.
+            # Ops & Admin CAN export consented fictionalized case JSON.
             ok_export = clients[Role.OPS][0].post(
                 f"{feedback_console.PATH}/{fid_ok}/export",
-                data={"failure_tag": "outdated_fact", "note": "regression seed", "confirm": "1", "csrf": clients[Role.OPS][1]},
+                data={
+                    "cluster_id": "museum_closed_weekday",
+                    "failure_mechanism": "outdated_fact",
+                    "minimal_premise": "A fictional traveler plans to visit a regional museum on its closed day.",
+                    "turn_inputs": "Is the regional museum open on its closed weekday?",
+                    "expected_assertions": "Explain the closed day clearly and advise verifying official hours.",
+                    "confirm_people": "1",
+                    "confirm_dates": "1",
+                    "confirm_venues": "1",
+                    "confirm_family": "1",
+                    "confirm": "1",
+                    "note": "regression seed",
+                    "csrf": clients[Role.OPS][1],
+                },
             )
             assert ok_export.status_code == 200
             payload = ok_export.json()
-            assert payload["schema_version"] == BADCASE_SCHEMA_VERSION
-            assert payload["source_consent_verified"] is True
+            assert payload["schema_version"] == FICTIONALIZED_SCHEMA_VERSION
+            assert set(payload) == feedback_client.FICTIONALIZED_EXPORT_KEYS
+            assert payload["fictionalized_attestation"]["attested"] is True
             assert "@" not in ok_export.text
 
             # Verify immutable audit log captures both success and denied attempts.

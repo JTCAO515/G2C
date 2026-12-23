@@ -23,7 +23,7 @@ from jt.common import CaseExecution, Severity
 from jt.playbook.workflow import StaffAction
 from jt.synthetic import generate_dataset
 
-from . import beta_user_pages, beta_users, billing_console, case_pages, concierge_console, dashboard, early_access, facts_console, feedback_console, growth_console, hk_desk_pages, operations_pages, pages, queue_pages, server_switches
+from . import beta_user_pages, beta_users, billing_console, case_pages, concierge_console, daily_questions, dashboard, early_access, facts_console, feedback_console, growth_console, hk_desk_pages, operations_pages, pages, queue_pages, server_switches
 from .auth import SESSION_LIFETIME, AccessDenied, AccountAction, Auth, AuthenticationRequired, InvalidAccount
 from .billing_console import BillingClient, BillingStore
 from .cases import CaseWorkspace, workbench_audit
@@ -276,6 +276,7 @@ def create_app(
         app.state.feedback_audit = feedback_audit_store
         feedback_console.register_feedback_console(
             app, auth, origin, client=feedback_client, audit_store=feedback_audit_store,
+            ops_metrics=ops_metrics,
         )
     if hot_switch_store is not None:
         app.state.hot_switches = hot_switch_store
@@ -421,6 +422,17 @@ def create_app(
                 snapshot = ops_metrics.overview(session.username)
             except OpsMetricsUnavailable:
                 snapshot = None
+        dq_report = None
+        if session.role in DASHBOARD_READ_ROLES:
+            from .picks_protocol import china_today
+            today_bj = date.fromisoformat(china_today(now))
+            dq_report = daily_questions.build_daily_three_questions(
+                now=datetime.fromtimestamp(now, UTC),
+                today_bj=today_bj,
+                ops_snapshot=snapshot,
+                metrics_configured=ops_metrics is not None,
+                feedback_configured=feedback_client is not None,
+            )
         return dashboard.render_dashboard_page(
             session,
             metrics_configured=ops_metrics is not None,
@@ -432,7 +444,40 @@ def create_app(
             picks_desk=picks is not None,
             facts_desk=facts_desk,
             early_access_desk=early_access_store is not None,
+            dq_report=dq_report,
         )
+
+    @app.get("/admin/daily-questions.json")
+    def dashboard_daily_questions_json(request: Request) -> Response:
+        with auth.store.locked():
+            session = auth.require_session(session_token(request), roles=DASHBOARD_READ_ROLES)
+            now = auth.clock()
+            auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, session.username))
+        snapshot = None
+        if ops_metrics is not None:
+            try:
+                snapshot = ops_metrics.overview(session.username)
+            except OpsMetricsUnavailable:
+                snapshot = None
+        fb_items = None
+        fb_failed = False
+        if feedback_client is not None:
+            try:
+                fb_items = feedback_client.list_items(session.username, consent="all", category="all", limit=100).items
+            except Exception:
+                fb_failed = True
+        from .picks_protocol import china_today
+        today_bj = date.fromisoformat(china_today(now))
+        report = daily_questions.build_daily_three_questions(
+            now=datetime.fromtimestamp(now, UTC),
+            today_bj=today_bj,
+            ops_snapshot=snapshot,
+            metrics_configured=ops_metrics is not None,
+            feedback_items=fb_items,
+            feedback_configured=feedback_client is not None,
+            feedback_unavailable=fb_failed,
+        )
+        return JSONResponse(report.to_dict())
 
     @app.post("/logout")
     async def leave(request: Request) -> Response:
@@ -474,6 +519,41 @@ def create_app(
             live_requests=live_reqs,
             live_audits=live_auds,
         )
+
+    @app.get(server_switches.LIVE_STATUS_JSON)
+    def switches_live_status_json(request: Request) -> Response:
+        with auth.store.locked():
+            session = auth.require_session(session_token(request), roles=SWITCH_CATALOGUE_ROLES)
+            now = auth.clock()
+            auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, session.username))
+            is_admin = session.role is Role.ADMIN and active_admin(auth.store, session.username)
+            if hk_release and session.role is Role.ADMIN and not is_admin:
+                raise AccessDenied
+        if hot_switch_client is None:
+            return JSONResponse({
+                "version": "HOT-SWITCH-AGENT.1",
+                "configured": False,
+                "status": "not_configured",
+                "lifecycle_by_key": {},
+            })
+        try:
+            live_snap = hot_switch_client.read_live(session.username)
+        except HotSwitchUnavailable:
+            return JSONResponse({
+                "version": "HOT-SWITCH-AGENT.1",
+                "configured": True,
+                "status": "unavailable",
+                "lifecycle_by_key": {},
+            }, status_code=503)
+        return JSONResponse({
+            "version": "HOT-SWITCH-AGENT.1",
+            "configured": True,
+            "status": "ok",
+            "sha256": live_snap.sha256,
+            "updated_at": live_snap.updated_at,
+            "reload_enabled": live_snap.reload_enabled,
+            "lifecycle_by_key": {k: v.to_dict() for k, v in sorted(live_snap.lifecycle_by_key.items())},
+        })
 
     if hot_switch_store is not None:
         def _switch_error_page(session: Session, live_error: str, status_code: int) -> Response:

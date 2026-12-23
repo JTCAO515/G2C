@@ -44,6 +44,7 @@ DATABASE_ENV = 'CJ_OPS_METRICS_URI'
 ACCESS_LOG_DIR_ENV = 'CJ_OPS_METRICS_ACCESS_LOG_DIR'
 BACKUP_STATUS_FILE_ENV = 'CJ_OPS_METRICS_BACKUP_STATUS_FILE'
 MODEL_PRICING_ENV = 'CJ_OPS_METRICS_MODEL_PRICING_JSON'
+DAILY_QUESTIONS_FILE_ENV = 'CJ_OPS_METRICS_DAILY_QUESTIONS_FILE'
 
 VERSION = 'OPS-METRICS.1'
 SOCKET = Path('/run/g2c-ops-metrics/metrics.sock')
@@ -236,6 +237,56 @@ def _read_backup_health(path: Path | None, now: datetime) -> dict:
         return unknown
 
 
+def _read_daily_questions(path: Path | None) -> dict:
+    """Optional read-only aggregate rollup for Q2 (failing scenarios) & Q3 (unmet needs). Never fabricates rows."""
+    not_configured = {
+        'failing_scenarios': {
+            'source_status': 'not_configured',
+            'source_note': '未配置 CJ_OPS_METRICS_DAILY_QUESTIONS_FILE，场景汇总暂未接入。',
+            'items': [],
+        },
+        'unmet_needs': {
+            'source_status': 'not_configured',
+            'source_kind': 'metrics',
+            'source_note': '未配置 CJ_OPS_METRICS_DAILY_QUESTIONS_FILE，独立旅客未满足需求汇总暂未接入。',
+            'total_distinct_travelers': 0,
+            'total_raw_events': 0,
+            'items': [],
+        },
+    }
+    if path is None:
+        return not_configured
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, 'rb') as handle:
+            meta = os.fstat(handle.fileno())
+            if not stat.S_ISREG(meta.st_mode) or meta.st_size > 64 * 1024:
+                raise ValueError('bad rollup file')
+            raw = handle.read(64 * 1024 + 1)
+        if len(raw) > 64 * 1024:
+            raise ValueError('rollup too large')
+        doc = json.loads(raw.decode('utf-8'), object_pairs_hook=reject_duplicates(ValueError, 'duplicate rollup key'))
+        if type(doc) is not dict:
+            raise ValueError('rollup must be object')
+        return doc
+    except (OSError, ValueError, UnicodeError):
+        return {
+            'failing_scenarios': {
+                'source_status': 'unavailable',
+                'source_note': '场景汇总文件读取失败（fail-closed），不展示假数据。',
+                'items': [],
+            },
+            'unmet_needs': {
+                'source_status': 'unavailable',
+                'source_kind': 'metrics',
+                'source_note': '未满足需求汇总文件读取失败（fail-closed），不展示假数据。',
+                'total_distinct_travelers': 0,
+                'total_raw_events': 0,
+                'items': [],
+            },
+        }
+
+
 def _table_exists(cur, table_name: str) -> bool:
     row = cur.execute('SELECT to_regclass(%s) IS NOT NULL', (f'public.{table_name}',)).fetchone()
     return bool(row and row[0])
@@ -248,12 +299,14 @@ class OpsMetricsReader:
         *,
         access_log_dir: Path | None = None,
         backup_status_file: Path | None = None,
+        daily_questions_file: Path | None = None,
         pricing: dict[str, dict[str, float]] | None = None,
         clock=None,
     ) -> None:
         self._connect = connect
         self._access_log_dir = access_log_dir
         self._backup_status_file = backup_status_file
+        self._daily_questions_file = daily_questions_file
         self._pricing = dict(pricing or {})
         self._clock = clock or (lambda: datetime.now(timezone.utc))
 
@@ -405,6 +458,7 @@ class OpsMetricsReader:
         snapshot = self._run_ro(read)
         snapshot['api_health'] = _read_api_health(self._access_log_dir, now)
         snapshot['backup_health'] = _read_backup_health(self._backup_status_file, now)
+        snapshot['daily_questions'] = _read_daily_questions(self._daily_questions_file)
         return snapshot
 
     def user_summary(self, staff: str, account: str) -> dict | None:
@@ -493,8 +547,9 @@ def load_reader(environ=os.environ, *, connect=None) -> OpsMetricsReader | None:
                                           application_name='g2c-ops-metrics')
     access_dir = Path(v) if (v := environ.get(ACCESS_LOG_DIR_ENV, '').strip()) else None
     backup_file = Path(v) if (v := environ.get(BACKUP_STATUS_FILE_ENV, '').strip()) else None
+    dq_file = Path(v) if (v := environ.get(DAILY_QUESTIONS_FILE_ENV, '').strip()) else None
     pricing = parse_pricing(environ.get(MODEL_PRICING_ENV))
-    return OpsMetricsReader(connect, access_log_dir=access_dir, backup_status_file=backup_file, pricing=pricing)
+    return OpsMetricsReader(connect, access_log_dir=access_dir, backup_status_file=backup_file, daily_questions_file=dq_file, pricing=pricing)
 
 
 def answer(reader: OpsMetricsReader, raw: bytes) -> dict:

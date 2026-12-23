@@ -10,7 +10,7 @@ Transaction audit rule:
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 import json
 from pathlib import Path
 import re
@@ -30,7 +30,7 @@ if TYPE_CHECKING:
 
 SOCKET_VARIABLE = "JT_WORKBENCH_HOT_SWITCH_SOCKET"
 VERSION = "HOT-SWITCH-AGENT.1"
-MAX_ANSWER = 64 * 1024
+MAX_ANSWER = 256 * 1024
 TIMEOUT = 15.0
 
 SWITCH_KEY_RE = re.compile(r"[A-Z][A-Z0-9_]{1,80}")
@@ -110,6 +110,124 @@ class ContainerLoadInfo:
     loaded_at: str | None
 
 
+LIFECYCLE_STATES = frozenset({"confirmed", "pending", "failed", "unobserved", "unknown"})
+
+
+@dataclass(frozen=True)
+class SwitchStageStatus:
+    state: str
+    observed: bool
+    evidence: str
+    at: str | None = None
+    value: str | None = None
+    count: int | None = None
+    client_version: str | None = None
+
+    def to_dict(self) -> dict:
+        out = {
+            "state": self.state,
+            "observed": self.observed,
+            "evidence": self.evidence,
+            "at": self.at,
+        }
+        if self.value is not None:
+            out["value"] = self.value
+        if self.count is not None:
+            out["count"] = self.count
+        if self.client_version is not None:
+            out["client_version"] = self.client_version
+        return out
+
+
+@dataclass(frozen=True)
+class SwitchLifecycle:
+    config_written: SwitchStageStatus
+    service_loaded: SwitchStageStatus
+    target_hit: SwitchStageStatus
+    client_reflected: SwitchStageStatus
+
+    def to_dict(self) -> dict:
+        return {
+            "config_written": self.config_written.to_dict(),
+            "service_loaded": self.service_loaded.to_dict(),
+            "target_hit": self.target_hit.to_dict(),
+            "client_reflected": self.client_reflected.to_dict(),
+        }
+
+
+def _unobserved_stage(evidence: str) -> SwitchStageStatus:
+    return SwitchStageStatus(state="unobserved", observed=False, evidence=evidence)
+
+
+def _parse_stage(raw: object, *, default_evidence: str, allow_count: bool = False, allow_client_ver: bool = False) -> SwitchStageStatus:
+    if type(raw) is not dict:
+        return _unobserved_stage(default_evidence)
+    state = raw.get("state")
+    if type(state) is not str or state not in LIFECYCLE_STATES:
+        return _unobserved_stage(default_evidence)
+    observed = raw.get("observed") is True
+    evidence = str(raw.get("evidence") or default_evidence)[:64]
+    at_val = raw.get("at") or raw.get("last_hit_at") or raw.get("last_reflected_at")
+    at = str(at_val)[:64] if isinstance(at_val, str) and at_val.strip() else None
+    val = str(raw["value"])[:256] if isinstance(raw.get("value"), str) else None
+    count = None
+    if allow_count:
+        c = raw.get("count")
+        if type(c) is int and c >= 0:
+            count = c
+        elif state == "confirmed" and at is None:
+            return _unobserved_stage(default_evidence)
+    client_ver = None
+    if allow_client_ver and isinstance(raw.get("client_version"), str) and raw["client_version"].strip():
+        client_ver = raw["client_version"].strip()[:32]
+    return SwitchStageStatus(
+        state=state,
+        observed=observed,
+        evidence=evidence,
+        at=at,
+        value=val,
+        count=count,
+        client_version=client_ver,
+    )
+
+
+def default_lifecycle(
+    *,
+    written: bool,
+    written_value: str | None = None,
+    written_at: str | None = None,
+    service_state: str = "unobserved",
+    service_evidence: str = "process_load_time_unobserved",
+) -> SwitchLifecycle:
+    return SwitchLifecycle(
+        config_written=SwitchStageStatus(
+            state="confirmed" if written else "pending",
+            observed=written,
+            value=written_value,
+            at=written_at if written else None,
+            evidence="switches_env_readback_verified" if written else "not_set_in_switches_env",
+        ),
+        service_loaded=SwitchStageStatus(
+            state=service_state if service_state in LIFECYCLE_STATES else "unobserved",
+            observed=service_state in ("confirmed", "failed"),
+            evidence=service_evidence,
+        ),
+        target_hit=_unobserved_stage("no_request_hit_counter"),
+        client_reflected=_unobserved_stage("no_client_reflection_feed"),
+    )
+
+
+def _parse_lifecycle(raw: object, *, fallback: SwitchLifecycle) -> SwitchLifecycle:
+    if type(raw) is not dict:
+        return fallback
+    return SwitchLifecycle(
+        config_written=_parse_stage(raw.get("config_written"), default_evidence="config_state_unobserved"),
+        service_loaded=_parse_stage(raw.get("service_loaded"), default_evidence="process_load_time_unobserved"),
+        target_hit=_parse_stage(raw.get("target_hit"), default_evidence="no_request_hit_counter", allow_count=True),
+        client_reflected=_parse_stage(raw.get("client_reflected"), default_evidence="no_client_reflection_feed", allow_client_ver=True),
+    )
+
+
 @dataclass(frozen=True)
 class LiveSwitchSnapshot:
     values: dict[str, str]
@@ -119,6 +237,7 @@ class LiveSwitchSnapshot:
     containers: dict[str, ContainerLoadInfo]
     killable: frozenset[str]
     reload_enabled: bool
+    lifecycle_by_key: dict[str, SwitchLifecycle] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -131,6 +250,7 @@ class SwitchApplyResult:
     verified: bool
     reload: dict[str, dict]
     applied_at: str
+    lifecycle: SwitchLifecycle | None = None
 
 
 @dataclass(frozen=True)
@@ -228,14 +348,31 @@ class HotSwitchClient:
                         name=str(info.get("name", role))[:64],
                         loaded_at=str(info["loaded_at"])[:64] if isinstance(info.get("loaded_at"), str) else None,
                     )
+        updated_at = str(live["updated_at"])[:64] if isinstance(live.get("updated_at"), str) else None
+        killable = frozenset(k for k in killable_raw if SWITCH_KEY_RE.fullmatch(k))
+        lc_raw = live.get("lifecycle_by_key")
+        lifecycle_by_key: dict[str, SwitchLifecycle] = {}
+        for key in sorted(set(values) | set(killable)):
+            fallback = default_lifecycle(
+                written=key in values,
+                written_value=values.get(key),
+                written_at=updated_at,
+                service_state="pending" if key not in values else "unobserved",
+                service_evidence="config_not_written" if key not in values else "process_load_time_unobserved",
+            )
+            lifecycle_by_key[key] = _parse_lifecycle(
+                lc_raw.get(key) if isinstance(lc_raw, dict) else None,
+                fallback=fallback,
+            )
         return LiveSwitchSnapshot(
             values=dict(values),
             sha256=sha,
             exists=bool(live.get("exists") is True),
-            updated_at=str(live["updated_at"])[:64] if isinstance(live.get("updated_at"), str) else None,
+            updated_at=updated_at,
             containers=containers,
-            killable=frozenset(k for k in killable_raw if SWITCH_KEY_RE.fullmatch(k)),
+            killable=killable,
             reload_enabled=bool(live.get("reload_enabled") is True),
+            lifecycle_by_key=lifecycle_by_key,
         )
 
     def apply_approved(
@@ -316,6 +453,21 @@ def _parse_apply_result(doc: object, *, expected_key: str, expected_value: str |
         raise HotSwitchUnavailable("bad apply payload")
     if verified is not True:
         raise HotSwitchVerifyFailed("readback_not_verified")
+    applied_at = str(doc.get("applied_at", ""))[:64]
+    reload_map = doc.get("reload") if isinstance(doc.get("reload"), dict) else {}
+    if reload_map and any(isinstance(v, dict) and v.get("ok") is False for v in reload_map.values()):
+        svc_state, svc_ev = "failed", "sighup_reload_failed"
+    elif reload_map and all(isinstance(v, dict) and v.get("signaled") is True and v.get("ok") is True for v in reload_map.values()):
+        svc_state, svc_ev = "confirmed", "sighup_reload_verified"
+    else:
+        svc_state, svc_ev = "pending", "sighup_skipped_or_disabled"
+    fallback = default_lifecycle(
+        written=True,
+        written_value=val,
+        written_at=applied_at or None,
+        service_state=svc_state,
+        service_evidence=svc_ev,
+    )
     return SwitchApplyResult(
         key=key,
         value=val,
@@ -323,8 +475,9 @@ def _parse_apply_result(doc: object, *, expected_key: str, expected_value: str |
         before_sha256=before_sha,
         after_sha256=after_sha,
         verified=True,
-        reload=doc.get("reload") if isinstance(doc.get("reload"), dict) else {},
-        applied_at=str(doc.get("applied_at", ""))[:64],
+        reload=reload_map,
+        applied_at=applied_at,
+        lifecycle=_parse_lifecycle(doc.get("lifecycle"), fallback=fallback),
     )
 
 
