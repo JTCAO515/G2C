@@ -9,8 +9,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
@@ -18,7 +21,6 @@ import cn.go2china.android.hk.core.HkClient
 import cn.go2china.android.hk.core.HkSessionLost
 import cn.go2china.android.hk.lio.LioChat.Notice
 import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.first
 import java.io.IOException
 
 @Composable
@@ -26,6 +28,7 @@ internal fun HkLioScreen(client: HkClient, language: String) {
     key(client) { LioConversation(client, language) }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LioConversation(client: HkClient, language: String) {
     if (!client.isCurrent()) return
@@ -39,34 +42,51 @@ private fun LioConversation(client: HkClient, language: String) {
     var snapshot by remember { mutableStateOf<LioPage?>(null) }
     var notice by remember { mutableStateOf(Notice.Ready) }
     var draft by remember { mutableStateOf("") }
-    var revealLatest by remember { mutableStateOf(false) }
+    var followId by remember { mutableStateOf<String?>(null) }
+    var readingHistory by remember { mutableStateOf(false) }
+    val userScroll = remember {
+        object : NestedScrollConnection {
+            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+                if (source == NestedScrollSource.UserInput && available.y != 0f) {
+                    readingHistory = true
+                    followId = null
+                }
+                return Offset.Zero
+            }
+        }
+    }
     val page = snapshot
     val pending = page?.messages?.any { it.pending } == true
     fun tr(zh: String, en: String) = if (language == "zh") zh else en
 
-    val ime = WindowInsets.ime
-    val density = LocalDensity.current
-    LaunchedEffect(page, revealLatest) {
+    // The shell restores both bars when IME visibility changes. Its next measure can
+    // shrink the list again, even after the keyboard inset has already reached zero.
+    val keyboardVisible = WindowInsets.isImeVisible
+    LaunchedEffect(page, followId, keyboardVisible) {
         val messages = page?.messages.orEmpty()
-        if (!revealLatest || messages.isEmpty()) return@LaunchedEffect
-        // A fast reply can arrive while the old page is still measured behind the keyboard.
+        val target = followId ?: return@LaunchedEffect
+        if (keyboardVisible || messages.lastOrNull()?.messageId != target) return@LaunchedEffect
         snapshotFlow {
             val layout = list.layoutInfo
-            ime.getBottom(density) == 0 && layout.viewportSize.height > 0 && layout.totalItemsCount == messages.size
-        }.first { it }
-        withFrameNanos { }
-        list.scrollToItem(messages.lastIndex)
-        val layout = list.layoutInfo
-        val latest = layout.visibleItemsInfo.lastOrNull { it.key == messages.last().messageId } ?: return@LaunchedEffect
-        val overflow = latest.offset + latest.size - layout.viewportEndOffset
-        if (overflow > 0) list.scrollBy(overflow.toFloat())
+            layout.viewportSize.takeIf { layout.totalItemsCount == messages.size && it.height > 0 }
+        }.collect { viewport ->
+            if (viewport == null || followId != target || snapshot !== page) return@collect
+            list.scrollToItem(messages.lastIndex)
+            val layout = list.layoutInfo
+            val latest = layout.visibleItemsInfo.lastOrNull { it.key == target } ?: return@collect
+            val overflow = latest.offset + latest.size - layout.viewportEndOffset
+            if (overflow > 0) list.scrollBy(overflow.toFloat())
+        }
     }
 
     fun fetch(older: Boolean = false, sending: Boolean = false, probe: Boolean = false) {
         if (busy || !client.isCurrent()) return
         busy = true
         val text = draft
+        val previousTarget = followId
+        followId = null
         if (sending) {
+            readingHistory = false
             focus.clearFocus()
             keyboard?.hide()
         }
@@ -103,9 +123,13 @@ private fun LioConversation(client: HkClient, language: String) {
             }
             if (!client.isCurrent()) return@launch
             notice = result.notice
-            // Leave a single opening prompt at its beginning and preserve the anchor when prepending history.
-            revealLatest = !older && (sending || page != null || (result.page?.messages?.size ?: 0) > 1)
             snapshot = result.page
+            // Keep following an asynchronous answer only while the traveler has not scrolled away.
+            val rows = result.page?.messages.orEmpty()
+            val latest = rows.lastOrNull()?.messageId
+            if (!older && !readingHistory && (sending || latest == previousTarget || (page == null && rows.size > 1))) {
+                followId = latest
+            }
             if (sending && draft == text && result.notice !in setOf(Notice.Refused, Notice.Quota, Notice.InvalidInput)) draft = ""
         }
     }
@@ -144,7 +168,11 @@ private fun LioConversation(client: HkClient, language: String) {
         if (page?.nextBefore != null && !pending && notice == Notice.Ready) {
             TextButton({ fetch(older = true) }, enabled = !busy) { Text(tr("更早的消息", "Earlier messages")) }
         }
-        LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = list, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        LazyColumn(
+            Modifier.weight(1f).fillMaxWidth().nestedScroll(userScroll),
+            state = list,
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
             items(page?.messages.orEmpty(), key = { it.messageId }) { message ->
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Surface(Modifier.align(Alignment.End).widthIn(max = 300.dp),
