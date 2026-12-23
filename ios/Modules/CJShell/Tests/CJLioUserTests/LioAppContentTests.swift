@@ -3,6 +3,33 @@ import Foundation
 import Testing
 @testable import CJLioUser
 
+@MainActor private final class Signal {
+    private var fired = false
+    private var waiter: CheckedContinuation<Void, Never>?
+
+    func fire() {
+        fired = true
+        let continuation = waiter
+        waiter = nil
+        continuation?.resume()
+    }
+
+    func wait() async {
+        if fired || Task.isCancelled { return }
+        await withTaskCancellationHandler {
+            await withCheckedContinuation { continuation in
+                if fired || Task.isCancelled {
+                    continuation.resume()
+                } else {
+                    waiter = continuation
+                }
+            }
+        } onCancel: {
+            Task { @MainActor in self.fire() }
+        }
+    }
+}
+
 @MainActor private final class ContentFixture {
     let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     let key = Curve25519.Signing.PrivateKey()
@@ -13,6 +40,14 @@ import Testing
     var image: Data?
     var requests: [String] = []
     var delay: CheckedContinuation<Void, Never>?
+    let assetStarted = Signal()
+
+    func releaseAsset() {
+        waiting = false
+        let continuation = delay
+        delay = nil
+        continuation?.resume()
+    }
 
     func remove() throws {
         try FileManager.default.removeItem(at: directory)
@@ -40,7 +75,12 @@ import Testing
             return document
         }
         if url.path.hasPrefix("/v1/app-content/assets/"), let image {
-            if waiting { await withCheckedContinuation { delay = $0 } }
+            if waiting {
+                await withCheckedContinuation { continuation in
+                    delay = continuation
+                    assetStarted.fire()
+                }
+            }
             return image
         }
         throw URLError(.notConnectedToInternet)
@@ -227,18 +267,22 @@ import Testing
         #expect(cold.client?.revision(for: "beijing") == nil)
     }
 
-    @Test func concurrentManualAndAutomaticChecksUseOneRequestPair() async throws {
+    @Test(.timeLimit(.minutes(1))) func concurrentManualAndAutomaticChecksUseOneRequestPair() async throws {
         let f = ContentFixture()
         defer { try? f.remove() }
         let live = LioBetaContent { try f.betaClient() }
         f.image = try f.png(2)
         f.document = try f.betaEnvelope(1, f.image)
         f.waiting = true
-        let checking = Task { await live.check() }
-        let deadline = ContinuousClock.now + .seconds(3)
-        while f.delay == nil && ContinuousClock.now < deadline { await Task.yield() }
-        guard let waiting = f.delay else {
+        let checking = Task {
+            await live.check()
+            f.assetStarted.fire()
+        }
+        await f.assetStarted.wait()
+        guard f.delay != nil else {
+            f.releaseAsset()
             checking.cancel()
+            await checking.value
             Issue.record("Missing tile request")
             return
         }
@@ -246,7 +290,7 @@ import Testing
         await live.check()
         #expect(live.state == .checking && live.client?.revision(for: "beijing") == nil)
         #expect(f.requests.count == 2)
-        waiting.resume()
+        f.releaseAsset()
         await checking.value
         #expect(live.state == .current(1) && f.requests.count == 2)
     }
@@ -561,26 +605,35 @@ import Testing
         #expect(client.expiryCheck?.deadline == f.now + 500)
     }
 
-    @Test func staleDownloadCannotUndoNewerRevision() async throws {
+    @Test(.timeLimit(.minutes(1))) func staleDownloadCannotUndoNewerRevision() async throws {
         let f = ContentFixture()
         let client = try f.client()
         defer { try? f.remove() }
         f.image = try f.png(2)
         f.document = try f.signed(f.payload(1, f.image))
         f.waiting = true
-        let late = Task { try await client.refresh(city: "beijing") }
-        let deadline = ContinuousClock.now + .seconds(3)
-        while f.delay == nil && ContinuousClock.now < deadline { await Task.yield() }
-        guard let waiting = f.delay else {
+        let late = Task {
+            defer { f.assetStarted.fire() }
+            return try await client.refresh(city: "beijing")
+        }
+        await f.assetStarted.wait()
+        guard f.delay != nil else {
+            f.releaseAsset()
             late.cancel()
+            _ = await late.result
             Issue.record("The asset request never started")
             return
         }
-        defer { if f.delay != nil { waiting.resume() } }
-        f.document = try f.signed(f.payload(2))
-        try await client.refresh(city: "beijing")
-        f.delay = nil
-        waiting.resume()
+        do {
+            f.document = try f.signed(f.payload(2))
+            try await client.refresh(city: "beijing")
+        } catch {
+            f.releaseAsset()
+            late.cancel()
+            _ = await late.result
+            throw error
+        }
+        f.releaseAsset()
         await #expect(throws: LioAppContent.Failure.replay) { try await late.value }
         #expect(try f.client().restore(city: "beijing") == 2)
     }

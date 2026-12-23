@@ -15,7 +15,47 @@ private actor ReadFailureBoundary {
     }
 }
 
-@MainActor private final class ReaderState {
+@MainActor private final class Signal {
+    private var fired = false
+    private var waiter: CheckedContinuation<Void, Never>?
+
+    func fire() {
+        fired = true
+        let continuation = waiter
+        waiter = nil
+        continuation?.resume()
+    }
+
+    func wait() async {
+        if fired || Task.isCancelled { return }
+        await withTaskCancellationHandler {
+            await withCheckedContinuation { continuation in
+                if fired || Task.isCancelled {
+                    continuation.resume()
+                } else {
+                    waiter = continuation
+                }
+            }
+        } onCancel: {
+            Task { @MainActor in self.fire() }
+        }
+    }
+}
+
+@MainActor private func waitUntil(_ predicate: () -> Bool) async {
+    while !predicate() && !Task.isCancelled {
+        let changed = Signal()
+        let alreadyTrue = withObservationTracking {
+            predicate()
+        } onChange: {
+            Task { @MainActor in changed.fire() }
+        }
+        if alreadyTrue { return }
+        await changed.wait()
+    }
+}
+
+@MainActor @Observable private final class ReaderState {
     var finished = false
 }
 
@@ -31,9 +71,9 @@ private actor ReadFailureBoundary {
             await model.refreshTimeline()
             state.finished = true
         }
-        // Wait for the condition itself, not for a wall-clock deadline. The time limit only stops a broken build:
-        // it cancels this test, which ends the wait and lets the expectations below report the failure.
-        while !model.timelineUnavailable && !Task.isCancelled { await Task.yield() }
+        // Suspend via Observation tracking rather than yielding in a tight @MainActor loop, so the
+        // reader task is never starved under heavy concurrent load.
+        await waitUntil { model.timelineUnavailable || state.finished }
         // Still observing: the failure showed up while the window was open, not because the stream ended.
         #expect(!state.finished)
         #expect(!model.hasLoadedTimeline && model.timelineUnavailable && model.turns.isEmpty)

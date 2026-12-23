@@ -1238,54 +1238,34 @@ def group_cleanup_complete_stable():
 GROUPS.update(cleanup_complete_stable=group_cleanup_complete_stable)
 
 
-# CI minutes per group: median of ci runs 45380910374, 45390074551 and 45418513962 on
-# 2026-11-24 (ubuntu-latest, eatmydata; the last one with two lanes per runner). Groups under 0.2
-# minutes are left to DEFAULT_MINUTES. Used only to balance --shard; every group still runs on
-# exactly one shard. Refresh from the "pg suite timings" lines each lane prints.
+# CI minutes per group: median of ci runs 51124383276, 51136162874 and 51209584425 on
+# 2026-12-22/2026-12-23 (ubuntu-latest, eatmydata, two lanes per runner; all 148 groups measured).
+# Groups under 0.15 minutes (including migrations at 0.04m) stay on DEFAULT_MINUTES = 0.1.
+# Used only to balance --shard; every group still runs on exactly one shard.
+# Refresh from the "pg suite timings" lines each lane prints.
 MINUTES = {
-    'e2e': 9.2, 'lio_exploration_qualified_production': 8.2, 'memory_run': 6.2,
-    # #2417: not yet measured on CI; one production case per language plus three extra RUNs,
-    # like lio_exploration_qualified_provider_unavailable. Refresh from CI.
-    'lio_pipeline_revision_undo': 4.0,
-    'lio_exploration_qualified_duration5': 5.7, 'lio_exploration_qualified_natural': 5.6,
-    'lio_exploration_qualified_wording': 4.4, 'scoped_runtime': 4.0, 'lio_calendar': 4.0,
-    'real_services': 3.7, 'lio_exploration_qualified_provider_unavailable': 3.7,
-    'lio_projection': 3.5, 'lio_exploration_rich_selection': 3.4, 'hk_typed_worker': 3.2,
-    'trip_manual': 3.0, 'background_v3': 3.0, 'memory_decision': 2.9, 'memory_typed': 2.5,
-    'lio_exploration_rich_provider': 2.1, 'travel_message': 2.0, 'registered_exit': 1.9,
-    'needs_actions': 1.7, 'lio_exploration_qualified_route_sources': 1.7,
-    'lio_exploration_rich_selection_undo': 1.6, 'lio_exploration_providers': 1.6,
-    'lio_exploration_rich_source': 1.5, 'memory_erasure_api': 1.4, 'memory_ending_worker': 1.2,
-    'lio_exploration_flow': 1.2, 'scoped_result': 1.1, 'memory_auto_ending': 1.1,
-    'local_run_host': 1.1, 'lio_failed_history': 1.0, 'runtime_actor': 0.7,
-    'memory_publication': 0.7, 'fact_tool': 0.7, 'edit_memory': 0.7, 'needs_trip': 0.6,
-    'trip_calendar': 0.5, 'structured_read': 0.5, 'needs_runtime': 0.5, 'memory_trip_erasure': 0.5,
-    'place_tool': 0.4, 'place_draft_source': 0.4, 'memory_incremental_worker': 0.4,
-    'memory_decision_evidence': 0.4, 'hk_recovery': 0.4, 'hk_backup_online': 0.3, 'supabase_pool_reset': 0.3,
-    'message_source': 0.3, 'hk_cloud_rehearsal': 0.3, 'feasibility_runtime': 0.3,
-    'background_limits': 0.3, 'runtime_fixture_boundary': 0.2, 'memory_payload': 0.2,
-    'local_budget_exit': 0.2, 'domain_runners': 0.2, 'deploy_recovery': 0.2,
-    'background_jobs': 0.2, 'lio_chip': 0.8, 'lio_memory_consent': 0.4, 'lio_chat_review_consent': 0.4, 'chat_review_withdraw': 0.3, 'memory_model_0071': 0.3, 'me_profile': 0.3, 'me_avatar': 0.3, 'lio_trip_save_host': 0.3,
-    'lio_trip_read': 0.3, 'lio_muted_reminders': 0.3, 'lio_trip_edit': 0.3, 'lio_trip_wish_keep': 0.3, 'lio_trip_writes': 0.3, 'trip_readback': 0.3,
-    # #2360: not yet measured on CI; taken from the CI-measured siblings that run the same
-    # harnesses (lio_exploration_rich_selection / _rich_selection_undo). Refresh from CI.
-    'lio_rich_publication': 3.4, 'lio_rich_cards': 3.4, 'lio_rich_undo': 1.6,
-    # #2422: not yet measured on CI; one named production case per language plus one extra plan-now RUN.
-    'lio_pipeline_replan': 4.0,
-    # #2540: local run 0.49 min (scrypt at 128 MiB per hash dominates). Refresh from CI.
-    'signin_password': 0.5,
-    # #2647: local run 2 cases x 2 switch groups about 0.6 min. Refresh from CI.
-    'multiturn_local': 0.6,
-    # #2643: local runs 1.9 and 0.9 min. Refresh from CI.
-    'memory_mask_removal': 2.0, 'memory_mask_booking': 1.0,
-    # #1883 user admin P1: estimate (no scrypt, a few statements). Refresh from CI.
-    'signin_admin': 0.3,
-    # #1883 user admin P3: estimate (a few second-long sleeps for the clock-raised floors). Refresh from CI.
-    'signin_admin_actions': 0.3,
-    # #3029: local run 0.21 min (five accounts, one producer run, five answer runs). Refresh from CI.
-    'memory_erasure_recover': 0.4,
-    # #3029 S20 shape: the same five accounts, one dry run and one execute. Estimate. Refresh from CI.
-    'memory_erasure_recover_s20': 0.3,
+    'lio_projection': 11.8, 'e2e': 10.5, 'hk_typed_worker': 10.5, 'lio_exploration_qualified_production': 6.6,
+    'scoped_runtime': 6.2, 'lio_pipeline_replan': 5.5, 'memory_run': 5.2, 'lio_calendar': 5.1,
+    'memory_typed': 4.7, 'real_services': 4.5, 'lio_pipeline_revision_undo': 4.1, 'memory_mask_removal': 3.9,
+    'lio_exploration_qualified_natural': 3.6, 'memory_decision': 3.6, 'trip_manual': 3.4, 'background_v3': 3.3,
+    'lio_exploration_qualified_wording': 3.3, 'travel_message': 3.3, 'memory_erasure_api': 3.1, 'lio_exploration_rich_selection': 2.7,
+    'lio_exploration_qualified_provider_unavailable': 2.6, 'lio_exploration_qualified_duration5': 2.4, 'registered_exit': 2.2, 'lio_rich_cards': 2.1,
+    'memory_ending_worker': 2.0, 'lio_exploration_rich_provider': 1.9, 'lio_rich_publication': 1.9, 'needs_actions': 1.9,
+    'lio_exploration_qualified_route_sources': 1.7, 'lio_exploration_rich_source': 1.6, 'lio_failed_history': 1.6, 'scoped_result': 1.6,
+    'lio_exploration_flow': 1.5, 'lio_exploration_providers': 1.4, 'local_run_host': 1.4, 'memory_publication': 1.3,
+    'runtime_actor': 1.3, 'trip_stop_replacement': 1.3, 'trip_stop_routes': 1.3, 'lio_rich_undo': 1.2,
+    'memory_mask_booking': 1.2, 'edit_memory': 0.9, 'lio_exploration_rich_selection_undo': 0.8, 'memory_auto_ending': 0.8,
+    'trip_calendar': 0.8, 'fact_tool': 0.7, 'memory_trip_erasure': 0.7, 'needs_trip': 0.7,
+    'multiturn_local': 0.6, 'structured_read': 0.6, 'trip_journey_ops': 0.6, 'hk_cloud_rehearsal': 0.5,
+    'hk_recovery': 0.5, 'place_draft_source': 0.5, 'place_tool': 0.5, 'signin_password': 0.5,
+    'cleanup_complete_stable': 0.4, 'feasibility_domain': 0.4, 'feasibility_runtime': 0.4, 'lio_chip': 0.4,
+    'memory_decision_evidence': 0.4, 'memory_erasure_recover': 0.4, 'memory_erasure_recover_s20': 0.4, 'memory_incremental_worker': 0.4,
+    'message_source': 0.4, 'needs_runtime': 0.4, 'supabase_pool_reset': 0.4, 'trip': 0.4,
+    'background_jobs': 0.3, 'background_limits': 0.3, 'deploy_recovery': 0.3, 'device_completion': 0.3,
+    'domain_runners': 0.3, 'hk_backup_online': 0.3, 'lio_timeline_status': 0.3, 'local_budget_exit': 0.3,
+    'memory_payload': 0.3, 'runtime_fixture_boundary': 0.3, 'app_smoke_capture': 0.2, 'hk_typed_memory': 0.2,
+    'lio_trip_save_host': 0.2, 'memory': 0.2, 'memory_account_cleanup': 0.2, 'release_export': 0.2,
+    'runtime_cancel': 0.2, 'runtime_fixture_observer': 0.2, 'trip_autosave': 0.2,
 }
 DEFAULT_MINUTES = 0.1
 

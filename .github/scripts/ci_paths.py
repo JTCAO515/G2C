@@ -19,9 +19,10 @@ still runs (fail open). A C-quoted path is treated as unknown and also runs ever
                skip the shards that test what it reads.
 - app_changed: some path can affect the Swift packages or the App build -> swift (the one macOS
                job: App build and package tests) runs; when false it skips. Swift tests read
-               contracts/ and digital-assets/,
-               the package inventory lives in .github/, .gitattributes changes checkouts, and
-               tooling/release/ holds the flag list and script of the Beta build step (#1762).
+               contracts/, digital-assets/, selected knowledge/, scripts/, backend/, deploy/, docs/
+               and web/assets/sights/ files; the package inventory lives in .github/, .gitattributes
+               changes checkouts, and tooling/release/ holds the flag list and script of the Beta
+               build step (#1762).
 """
 import re
 import sys
@@ -30,7 +31,17 @@ DOCS = re.compile(r'^(docs/|HANDOFF\.md$)')
 IOS_OR_DOCS = re.compile(r'^(ios/|docs/|HANDOFF\.md$)')
 WEB = re.compile(r'^(web/|scripts/test_web_[^/]+$)')
 WEB_OR_DOCS = re.compile(r'^(web/|scripts/test_web_[^/]+$|docs/|HANDOFF\.md$)')
-APP = re.compile(r'^(ios/|contracts/|digital-assets/|\.github/|tooling/release/|\.gitattributes$)')
+APP = re.compile(
+    r'^(ios/|contracts/|digital-assets/|\.github/|tooling/release/|\.gitattributes$'
+    r'|knowledge/(places/(picks|i18n|dev|candidates)|business)/'
+    r'|scripts/picks_pilot_pack\.py$'
+    r'|backend/cj_api/(tests/lio_card_examples\.v1\.json|i18n_locales\.py|metro_lines\.v1\.json'
+    r'|metro_lines_i18n\.[^/]+\.v1\.json|scene_packs/business\.json|lio_harness/data\.py)$'
+    r'|backend/tests/fixtures/picks_pilot_test_vectors\.v1\.json$'
+    r'|deploy/tests/fixtures/variflight-2850/'
+    r'|docs/(privacy/consent-screens\.md|design/redesign/assets\.md)$'
+    r'|web/assets/sights/)'
+)
 
 
 def split(data):
@@ -46,7 +57,7 @@ def classify(paths):
         # A C-quoted path cannot be classified reliably: run every job.
         return {'docs_only': 'false', 'ios_only': 'false', 'web_only': 'false', 'app_changed': 'true'}
     return {
-        'docs_only': flag(all(DOCS.match(p) for p in paths)),
+        'docs_only': flag(all(DOCS.match(p) and not APP.match(p) for p in paths)),
         'ios_only': flag(all(IOS_OR_DOCS.match(p) for p in paths) and any(p.startswith('ios/') for p in paths)),
         'web_only': flag(all(WEB_OR_DOCS.match(p) for p in paths) and any(WEB.match(p) for p in paths)),
         'app_changed': flag(any(APP.match(p) for p in paths)),
