@@ -72,6 +72,8 @@ public enum LioMemoryCapsuleMotion {
 }
 
 #if os(iOS)
+import UIKit
+
 private struct LioSealCelebrationModifier<Trigger: Equatable>: ViewModifier {
     let trigger: Trigger
     let text: String
@@ -112,10 +114,12 @@ private struct LioSealCelebrationModifier<Trigger: Equatable>: ViewModifier {
                                     : LioSealCelebrationMetrics.restingScale
                             )
                             .opacity(landed ? 0.96 : 0)
+                            .accessibilityHidden(true)
                     }
                     .padding(.top, 8)
                     .padding(.trailing, 10)
                     .allowsHitTesting(false)
+                    .accessibilityHidden(true)
                     .transition(.opacity)
                 }
             }
@@ -132,6 +136,9 @@ private struct LioSealCelebrationModifier<Trigger: Equatable>: ViewModifier {
         hideTask?.cancel()
         haptics.prepare(LioSealCelebrationMetrics.hapticEvent)
         haptics.play(LioSealCelebrationMetrics.hapticEvent)
+        if !accessibilityLabel.isEmpty {
+            UIAccessibility.post(notification: .announcement, argument: accessibilityLabel)
+        }
 
         visible = true
         landed = false

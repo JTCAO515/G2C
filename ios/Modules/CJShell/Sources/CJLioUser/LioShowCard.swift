@@ -47,7 +47,7 @@ struct LioShowCardSheet<Accessory: View>: View {
                     .toolbar(flipped ? .hidden : .visible, for: .navigationBar)
                     .lioHidesTabBar()
                     .statusBarHidden(flipped)
-                    .lioShowCardAutoBrightness(isPresented: true)
+                    .lioShowCardAutoBrightness(isPresented: flipped)
                     .onChange(of: scenePhase, initial: true) { _, phase in
                         if phase != .active { setFlipped(false) }
                     }

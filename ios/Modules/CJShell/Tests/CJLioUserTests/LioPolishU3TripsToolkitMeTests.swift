@@ -7,10 +7,11 @@ import Testing
 /// 1. `LioLiveJourneyHeroModel`: stay countdown ring progress clamping, rollover labels, `minutesUntil` & formatting.
 /// 2. `LioFlightyTransitModel`: progress clamping `[0, 1]` (incl. NaN/inf), amber delay/cross-day alerts,
 ///    pulse gating (Reduce Motion / background), honest flight vs rail inference.
-/// 3. `LioShowCardBrightnessController`: gentle `0.85` boost, never dims higher brightness, restores on exit /
-///    backgrounding / `restoreAll()`, re-applies on foreground return, nested token idempotency.
-/// 4. `LioSealCelebrationMetrics`, `LioMemoryCapsuleMotion`, and `LioPicksCarouselMotion`: Reduce Motion contracts.
-/// 5. WCAG AA (`>= 4.5:1`) contrast across Light & Dark modes for hero & transit palettes over elevated cards.
+/// 3. `LioShowCardBrightnessController` / `LioShowCardBrightnessRegistry` / `LioShowCardBrightnessRegistration`:
+///    gentle `0.85` boost, never dims higher brightness, restores on exit / backgrounding / `restoreAll()`,
+///    re-applies on foreground return & disappear/re-appear, interleaved nested distinct targets, weak cleanup.
+/// 4. `LioSealCelebrationMetrics`, `LioMemoryCapsuleMotion`, `LioScrollCardMotion` & `LioPicksCarouselMotion`.
+/// 5. WCAG AA (`>= 4.5:1`) contrast across Light & Dark modes (incl. aurora peak glows) for hero & transit palettes.
 /// 6. Source-level zero-regression checks for Trips, Toolkit Picks, Show Card, and Me identifiers & red lines.
 struct LioPolishU3TripsToolkitMeTests {
     private static var sourcesURL: URL {
@@ -229,6 +230,22 @@ struct LioPolishU3TripsToolkitMeTests {
             bookingStatus: .booked
         )
         #expect(LioFlightyTransitModel.infer(from: hotelItem) == nil)
+
+        // Reuses LioTravelNumber: covers Y/L/S/P/A rail classes & rejects invalid/unknown tokens.
+        let touristTrain = LioFlightyTransitModel.infer(id: "y-1", description: "Y123 Beijing -> Chengde")
+        #expect(touristTrain?.mode == .rail)
+        #expect(touristTrain?.code == "Y123")
+        #expect(touristTrain?.originCode == "Beijing")
+        #expect(touristTrain?.destinationCode == "Chengde")
+
+        // G5 is China Express Airlines, so G52687 is intentionally a flight under LioTravelNumber.
+        let g5Flight = LioFlightyTransitModel.infer(id: "g5-flight", description: "G52687")
+        #expect(g5Flight?.mode == .flight)
+        #expect(g5Flight?.code == "G52687")
+
+        #expect(LioFlightyTransitModel.infer(id: "bad-5digit", description: "12345") == nil)
+        #expect(LioFlightyTransitModel.infer(id: "bad-letters", description: "CXA") == nil)
+        #expect(LioFlightyTransitModel.infer(id: "bad-conf", description: "CONF-999") == nil)
     }
 
     // MARK: - 3. Show Card Brightness Controller
@@ -349,6 +366,90 @@ struct LioPolishU3TripsToolkitMeTests {
         #expect(writes == [0.85, 0.28])
     }
 
+    @MainActor
+    @Test func showCardBrightnessRegistryInterleavedTargetsAndReappearCycle() {
+        final class FakeScreen {
+            var brightness: CGFloat
+            init(_ brightness: CGFloat) { self.brightness = brightness }
+        }
+
+        let registry = LioShowCardBrightnessRegistry()
+        var screen: FakeScreen? = FakeScreen(0.30)
+        var writes: [CGFloat] = []
+
+        func attach(_ registration: LioShowCardBrightnessRegistration, to target: FakeScreen) {
+            registration.attach(
+                screen: target,
+                readBrightness: { [weak target] in target?.brightness ?? 0.85 },
+                writeBrightness: { [weak target] value in
+                    target?.brightness = value
+                    writes.append(value)
+                }
+            )
+        }
+
+        let cardA = LioShowCardBrightnessRegistration(registry: registry)
+        let cardB = LioShowCardBrightnessRegistration(registry: registry)
+
+        // Card A (0.75) appears -> boosts 0.30 -> 0.75.
+        attach(cardA, to: screen!)
+        cardA.update(isPresented: true, targetBrightness: 0.75, isSceneActive: true)
+        cardA.setAppeared(true)
+        #expect(screen?.brightness == 0.75)
+        #expect(registry.trackedScreenCount == 1)
+
+        // Card B (0.90) opens over Card A on the same screen -> shares controller, preserves baseline 0.30.
+        attach(cardB, to: screen!)
+        cardB.update(isPresented: true, targetBrightness: 0.90, isSceneActive: true)
+        cardB.setAppeared(true)
+        #expect(registry.existingController(for: screen!)?.activeCount == 2)
+        #expect(registry.existingController(for: screen!)?.restoredBrightnessCandidate == 0.30)
+        #expect(screen?.brightness == 0.90)
+
+        // Card A disappears while Card B stays visible -> must NOT drop to 0.30.
+        cardA.setAppeared(false)
+        #expect(screen?.brightness == 0.90)
+        #expect(registry.existingController(for: screen!)?.activeCount == 1)
+
+        // Card B closes -> restores exact user baseline 0.30.
+        cardB.setAppeared(false)
+        #expect(screen?.brightness == 0.30)
+        #expect(registry.existingController(for: screen!)?.hasBoosted == false)
+
+        // Popping back to Card A triggers onAppear while isPresented is still true -> automatically re-boosts to 0.75.
+        cardA.setAppeared(true)
+        #expect(screen?.brightness == 0.75)
+        #expect(registry.existingController(for: screen!)?.restoredBrightnessCandidate == 0.30)
+
+        // Re-opening Card B (0.90) then closing B before A steps back down to A's 0.75, then closing A restores 0.30.
+        cardB.setAppeared(true)
+        #expect(screen?.brightness == 0.90)
+        cardB.setAppeared(false)
+        #expect(screen?.brightness == 0.75)
+        #expect(registry.existingController(for: screen!)?.restoredBrightnessCandidate == 0.30)
+        cardA.setAppeared(false)
+        #expect(screen?.brightness == 0.30)
+        #expect(writes == [0.75, 0.90, 0.30, 0.75, 0.90, 0.75, 0.30])
+
+        // If user starts between targets (0.80), Card A (0.75) doesn't dim, Card B (0.90) boosts,
+        // and closing Card B restores 0.80 even while Card A remains active.
+        screen?.brightness = 0.80
+        cardA.setAppeared(true)
+        #expect(screen?.brightness == 0.80)
+        cardB.setAppeared(true)
+        #expect(screen?.brightness == 0.90)
+        cardB.setAppeared(false)
+        #expect(screen?.brightness == 0.80)
+        cardA.setAppeared(false)
+        #expect(screen?.brightness == 0.80)
+
+        // Releasing the screen allows weak-reference cleanup in registry.
+        cardA.detach()
+        cardB.detach()
+        screen = nil
+        #expect(registry.trackedScreenCount == 0)
+    }
+
     // MARK: - 4. LioSeal Celebration, Memory Capsules & Picks Carousel Motion
 
     @Test func sealCelebrationAndMemoryCapsuleRespectReduceMotion() {
@@ -376,12 +477,12 @@ struct LioPolishU3TripsToolkitMeTests {
         #expect(LioMemoryCapsuleMotion.usesScaleTransition(reduceMotion: false))
         #expect(!LioMemoryCapsuleMotion.usesScaleTransition(reduceMotion: true))
 
-        // Picks carousel motion.
-        #expect(LioPicksCarouselMotion.scale(isIdentity: true, reduceMotion: false) == 1.0)
-        #expect(LioPicksCarouselMotion.scale(isIdentity: false, reduceMotion: false) == 0.97)
-        #expect(LioPicksCarouselMotion.scale(isIdentity: false, reduceMotion: true) == 1.0)
-        #expect(LioPicksCarouselMotion.opacity(isIdentity: false, reduceMotion: false) == 0.94)
-        #expect(LioPicksCarouselMotion.opacity(isIdentity: false, reduceMotion: true) == 1.0)
+        // Shared scroll card motion & Picks zoom transition.
+        #expect(LioScrollCardMotion.scale(isIdentity: true, reduceMotion: false) == 1.0)
+        #expect(LioScrollCardMotion.scale(isIdentity: false, reduceMotion: false) == 0.97)
+        #expect(LioScrollCardMotion.scale(isIdentity: false, reduceMotion: true) == 1.0)
+        #expect(LioScrollCardMotion.opacity(isIdentity: false, reduceMotion: false) == 0.94)
+        #expect(LioScrollCardMotion.opacity(isIdentity: false, reduceMotion: true) == 1.0)
         #expect(LioPicksCarouselMotion.usesZoomTransition(reduceMotion: false))
         #expect(!LioPicksCarouselMotion.usesZoomTransition(reduceMotion: true))
     }
@@ -440,6 +541,16 @@ struct LioPolishU3TripsToolkitMeTests {
                 LioFlightyTransitBarPalette.arrivedChipBackgroundHex(for: scheme)
             )
             #expect(arrivedRatio >= 4.5, "\(scheme) arrived chip contrast was \(arrivedRatio)")
+
+            // Transit amber progress track/symbol contrast across base & peak aurora glows.
+            for backdrop in backdrops {
+                let surface = Self.blend(fill.hex, alpha: fill.opacity, over: backdrop)
+                let trackRatio = Self.contrast(
+                    LioFlightyTransitBarPalette.trackFilledHex(hasAmberAlert: true, colorScheme: scheme),
+                    surface
+                )
+                #expect(trackRatio >= 4.5, "\(scheme) transit amber track/symbol contrast was \(trackRatio)")
+            }
         }
     }
 
@@ -450,6 +561,9 @@ struct LioPolishU3TripsToolkitMeTests {
         #expect(trips.contains("LioLiveJourneyHeroCard("))
         #expect(trips.contains("LioFlightyTransitBar("))
         #expect(trips.contains(".lioSealCelebration("))
+        #expect(trips.contains("LioScrollCardMotion.scale("))
+        #expect(!trips.contains("LioPicksCarouselMotion."))
+        #expect(trips.contains("tools.showCards && ((projection.nextStop?.nameZH.isEmpty == false) || effectiveHotel != nil)"))
         #expect(!trips.contains("isIdleTimerDisabled"))
         #expect(!trips.contains(".background(.bar)"))
         if let nonMapStart = trips.range(of: "private func nonMapScrollContent"),
@@ -486,6 +600,8 @@ struct LioPolishU3TripsToolkitMeTests {
         #expect(tools.contains(".scrollTargetLayout()"))
         #expect(tools.contains(".scrollTargetBehavior(.viewAligned)"))
         #expect(tools.contains(".scrollTransition(.interactive, axis: .horizontal)"))
+        #expect(tools.contains("LioScrollCardMotion.scale("))
+        #expect(tools.contains("LioScrollCardMotion.opacity("))
         #expect(tools.contains(".lioPicksZoomSource("))
         #expect(tools.contains(".lioPicksZoomDestination("))
         #expect(tools.contains(#".accessibilityIdentifier("lio.tools.picks.carousel")"#))
@@ -493,21 +609,34 @@ struct LioPolishU3TripsToolkitMeTests {
         #expect(tools.contains(#"identifier: "lio.tools.picks.more""#))
         #expect(!tools.contains(".safeAreaInset(edge: .top"))
 
+        let transitBar = try loadSource("Trips/LioFlightyTransitBar.swift")
+        #expect(transitBar.contains("LioTravelNumber("))
+        #expect(transitBar.contains(".frame(minHeight: 44)"))
+        #expect(!transitBar.contains(".frame(minHeight: 36)"))
+
         let picksView = try loadSource("Picks/LioPicksView.swift")
         #expect(picksView.contains(".lioPicksZoomSource("))
         #expect(picksView.contains(".lioPicksZoomDestination("))
 
         let showCard = try loadSource("LioShowCard.swift")
-        #expect(showCard.contains(".lioShowCardAutoBrightness("))
+        #expect(showCard.contains(".lioShowCardAutoBrightness(isPresented: flipped)"))
+        #expect(showCard.contains(".lioShowCardAutoBrightness(isPresented: true)"))
         #expect(showCard.contains("isIdleTimerDisabled")) // existing idle-timer logic untouched
 
         let medicalCard = try loadSource("LioMedicalCardView.swift")
         #expect(medicalCard.contains(".lioShowCardAutoBrightness("))
         #expect(!medicalCard.contains("isIdleTimerDisabled"))
 
+        let sealModifier = try loadSource("Redesign/LioSealCelebrationModifier.swift")
+        #expect(sealModifier.contains("UIAccessibility.post(notification: .announcement"))
+        #expect(sealModifier.contains(".accessibilityHidden(true)"))
+
         let meView = try loadSource("LioMeView.swift")
         #expect(meView.contains(".lioSealCelebration("))
-        #expect(meView.contains("LioMemoryCapsuleMotion.transition("))
+        #expect(meView.contains("LioMemoryCapsuleMotion.animation("))
+        #expect(!meView.contains("LioMemoryCapsuleMotion.transition("))
+        let mePages = try loadSource("LioMePages.swift")
+        #expect(mePages.contains("LioMemoryCapsuleMotion.transition("))
         for id in [
             "lio.me.memory",
             "lio.me.privacy",

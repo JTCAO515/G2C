@@ -9,7 +9,7 @@ public enum LioFlightyTransitBarPalette {
 
     public static func trackFilledHex(hasAmberAlert: Bool, colorScheme: ColorScheme) -> UInt32 {
         if hasAmberAlert {
-            return colorScheme == .dark ? 0xFFB85C : 0xB25A00
+            return colorScheme == .dark ? 0xFFB85C : 0x9E4F00
         }
         return colorScheme == .dark ? 0xC9A5CC : 0x5D3F5A
     }
@@ -171,10 +171,17 @@ struct LioFlightyTransitModel: Equatable, Sendable {
 
         let parts = trimmed.split(whereSeparator: \.isWhitespace).map(String.init)
         let firstToken = parts.first ?? trimmed
-        let upperToken = firstToken.uppercased()
-        let isRail = Self.looksLikeRailCode(upperToken)
-        let mode: Mode = isRail ? .rail : .flight
-        let code = upperToken.count <= 12 ? upperToken : trimmed
+        guard let travelNumber = LioTravelNumber(firstToken) else { return nil }
+        let mode: Mode
+        let code: String
+        switch travelNumber {
+        case .train(let number):
+            mode = .rail
+            code = number
+        case .flight(let number):
+            mode = .flight
+            code = number
+        }
 
         let (origin, dest) = Self.parseRouteEndpoints(from: trimmed)
         return LioFlightyTransitModel(
@@ -188,13 +195,6 @@ struct LioFlightyTransitModel: Equatable, Sendable {
             subtitle: trimmed == code ? nil : trimmed,
             bookingStatus: bookingStatus
         )
-    }
-
-    private static func looksLikeRailCode(_ token: String) -> Bool {
-        guard let first = token.first, "GDCKTZ".contains(first), token.count >= 2, token.count <= 6 else {
-            return false
-        }
-        return token.dropFirst().allSatisfy(\.isNumber)
     }
 
     private static func parseRouteEndpoints(from text: String) -> (String, String) {
@@ -408,7 +408,7 @@ struct LioFlightyTransitBar: View {
                 Button(language.text("Adjust", "调整"), action: onAdjust)
                     .font(.caption.weight(.bold))
                     .foregroundStyle(ink)
-                    .frame(minHeight: 36)
+                    .frame(minHeight: 44)
                     .accessibilityIdentifier("lio.trips.transit.adjust.\(model.id)")
             }
         }

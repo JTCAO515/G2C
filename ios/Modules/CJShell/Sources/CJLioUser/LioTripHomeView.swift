@@ -606,7 +606,7 @@ struct LioTripHome: View {
         let nextTitle = projection.nextStop.map { nextDisplayName($0).primary }
         let nextMinutes = LioLiveJourneyHeroModel.minutesUntil(time: projection.nextStop?.time, now: nowDate, timeZone: timeZone)
         let dateLabel = LioTripHomeCopy.dates(arrival: list.arrival, lastDay: list.lastDay, language)
-        let canShowDriver = tools.showCards && (projection.nextStop.map { !$0.nameZH.isEmpty } ?? (effectiveHotel != nil))
+        let canShowDriver = tools.showCards && ((projection.nextStop?.nameZH.isEmpty == false) || effectiveHotel != nil)
         let canNavigate = projection.nextStop?.hasCoordinate == true
         let heroModel = LioLiveJourneyHeroModel.make(
             cityName: projection.activeCityName ?? currentCityName(),
@@ -1597,7 +1597,7 @@ struct LioTripHome: View {
                     .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
                     .scrollTransition(.interactive, axis: .vertical) { content, phase in
                         content
-                            .scaleEffect(LioPicksCarouselMotion.scale(isIdentity: phase.isIdentity, reduceMotion: isReduceMotion))
+                            .scaleEffect(LioScrollCardMotion.scale(isIdentity: phase.isIdentity, reduceMotion: isReduceMotion))
                     }
                 }
                 secondary(LioNaming.showAllDays(plan.days.count, language), "lio.trip-home.schedule.all") {

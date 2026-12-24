@@ -258,7 +258,6 @@ struct LioMeView: View {
                             .stroke(LioTheme.jade.opacity(0.5), lineWidth: 1)
                     }
                     .fixedSize(horizontal: false, vertical: true)
-                    .transition(LioMemoryCapsuleMotion.transition(reduceMotion: reduceMotion))
             }
             Spacer(minLength: 0)
         }

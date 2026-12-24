@@ -781,8 +781,8 @@ private struct LioPicksInlineCarousel<SeeMoreLink: View>: View {
                     .frame(maxHeight: .infinity, alignment: .top)
                     .scrollTransition(.interactive, axis: .horizontal) { content, phase in
                         content
-                            .scaleEffect(LioPicksCarouselMotion.scale(isIdentity: phase.isIdentity, reduceMotion: isReduceMotion))
-                            .opacity(LioPicksCarouselMotion.opacity(isIdentity: phase.isIdentity, reduceMotion: isReduceMotion))
+                            .scaleEffect(LioScrollCardMotion.scale(isIdentity: phase.isIdentity, reduceMotion: isReduceMotion))
+                            .opacity(LioScrollCardMotion.opacity(isIdentity: phase.isIdentity, reduceMotion: isReduceMotion))
                     }
                 }
                 if let moreRoute = LioPicksNavigation.seeMoreRoute(category: category, city: activeCity) {
@@ -791,8 +791,8 @@ private struct LioPicksInlineCarousel<SeeMoreLink: View>: View {
                         .frame(maxHeight: .infinity, alignment: .top)
                         .scrollTransition(.interactive, axis: .horizontal) { content, phase in
                             content
-                                .scaleEffect(LioPicksCarouselMotion.scale(isIdentity: phase.isIdentity, reduceMotion: isReduceMotion))
-                                .opacity(LioPicksCarouselMotion.opacity(isIdentity: phase.isIdentity, reduceMotion: isReduceMotion))
+                                .scaleEffect(LioScrollCardMotion.scale(isIdentity: phase.isIdentity, reduceMotion: isReduceMotion))
+                                .opacity(LioScrollCardMotion.opacity(isIdentity: phase.isIdentity, reduceMotion: isReduceMotion))
                         }
                 }
             }
