@@ -47,7 +47,7 @@ private extension LioJourneyLiveActivityKind {
         }
     }
 
-    func accentColor(for colorScheme: ColorScheme, isOverdue: Bool) -> Color {
+    func paletteTint(for colorScheme: ColorScheme, isOverdue: Bool) -> Color {
         LioLiveActivityColorPalette.color(accentHex(for: colorScheme, isOverdue: isOverdue))
     }
 }
@@ -91,7 +91,7 @@ private extension LioJourneyLiveActivityContentState {
                 colorScheme == .dark ? LioLiveActivityColorPalette.darkAmber : LioLiveActivityColorPalette.lightAmber
             )
         }
-        return kind.accentColor(for: colorScheme, isOverdue: false)
+        return kind.paletteTint(for: colorScheme, isOverdue: false)
     }
 
     func badgeForegroundColor(for colorScheme: ColorScheme) -> Color {
