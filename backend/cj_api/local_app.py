@@ -760,6 +760,8 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
     cleanup_access=base_access if cleanup_subjects is None else InvitedSubjects(auth_dir/'invited.json',cleanup_subjects)
     register_account_cleanup_routes(app,None if cleanup_runtime is None else cleanup_runtime.gateway(config,keys,cleanup_access),
                                     apple_revocation=apple_revocation)
+    from .local_notice import register_public_notice_routes
+    register_public_notice_routes(app)
     return app
 
 

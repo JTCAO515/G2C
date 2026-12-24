@@ -16,6 +16,8 @@ struct DemoBetaRootView: View {
     @State private var showsOffline = false
     /// #1883: the setup steps cover Chat, so the emergency-help button shows over them.
     @State private var showsProfileSetup = false
+    /// #3021: unauthenticated operational notice shown across signed-in, signed-out, and stopped states.
+    @State private var publicNotice = LioPublicNoticeStore.live(origin: DemoBetaConfiguration.endpoint)
     var body: some View {
         ZStack {
             Group {
@@ -123,6 +125,19 @@ struct DemoBetaRootView: View {
                 DemoInviteView(shell: shell, accounts: root.accounts)
                     .lioSignInHandoffPage(handoff)
             }
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if LioPublicNoticeVisibility.shouldDisplay(
+                notice: publicNotice.visibleNotice,
+                accountState: root.accounts.state,
+                isAccountStopped: root.finishingDemoCleanup || root.cleanup?.presentation.businessStopped == true
+            ) {
+                LioPublicNoticeBanner(store: publicNotice, language: shell.language)
+            }
+        }
+        .task(id: phase) {
+            guard phase == .active else { return }
+            await publicNotice.refresh()
         }
         .lioSignInHandoff(handoff, signedIn: root.lioRetainedTrip != nil, ceremony: wakeCeremonyShows)
         .lioEmergencySupportFallback(language: shell.language.lio,
