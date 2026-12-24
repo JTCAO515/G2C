@@ -2,30 +2,38 @@
 
 from __future__ import annotations
 
+import asyncio
 import base64
+from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 import hashlib
 from html.parser import HTMLParser
 from pathlib import Path
 import re
+import threading
+import time
 
 from fastapi.testclient import TestClient
+import httpx
 import pytest
 
 from jt.workbench import commerce_console, pages, redeem_pages
 from jt.workbench.app import SESSION_COOKIE, ProxyEntry, create_app
 from jt.workbench.auth import Auth
 from jt.workbench.commerce_console import (
+    UNKNOWN_ENTITY,
+    CommerceError,
     CommerceOrderView,
     CommerceStore,
     CommissionLedgerView,
-    CrossOrderAnomaly,
     SettlementBatchView,
     compute_reconciliations,
+    mask_user_ref,
     scrub_pii,
 )
 from jt.workbench.redeem_pages import (
     REDEEM_CSRF_COOKIE,
+    UNATTRIBUTED_CLIENT,
     VAGUE_AUTH_ERROR,
     RATE_LIMIT_ERROR,
     MerchantCredential,
@@ -795,7 +803,522 @@ def test_mobile_portrait_css_and_table_wrapping_for_commerce_and_redeem():
 
 
 def test_scrub_pii_helper_redacts_all_sensitive_classes():
-    raw = "passport AB1234567 护照: G99887766 DOB=1988-11-02 card 5555-5555-5555-4444 cvc: 123 a@b.com +1 415 555 2671 13800138000"
+    raw = (
+        "passport AB1234567 护照: G99887766 DOB=1988-11-02 出生日期：1991年04月12日 "
+        "card 5555-5555-5555-4444 cvc: 123 a@b.com +1 415 555 2671 "
+        "13800138000 138 0013 8000 138-0013-8000"
+    )
     out = scrub_pii(raw)
-    for leaked in ("AB1234567", "G99887766", "1988-11-02", "5555-5555-5555-4444", "123", "a@b.com", "415 555 2671", "13800138000"):
+    for leaked in (
+        "AB1234567",
+        "G99887766",
+        "1988-11-02",
+        "1991年04月12日",
+        "5555-5555-5555-4444",
+        "123",
+        "a@b.com",
+        "415 555 2671",
+        "13800138000",
+        "138 0013 8000",
+        "138-0013-8000",
+    ):
         assert leaked not in out
+
+
+def test_mask_user_ref_hmac_and_order_id_validation():
+    ref_a1 = mask_user_ref("guest@example.com", hmac_key=b"k" * 32)
+    ref_a2 = mask_user_ref("guest@example.com", hmac_key=b"k" * 32)
+    ref_b = mask_user_ref("guest@example.com", hmac_key=b"m" * 32)
+    assert ref_a1 == ref_a2
+    assert ref_a1 != ref_b
+    assert ref_a1.startswith("usr:redacted-")
+    assert "guest@example.com" not in ref_a1
+    assert mask_user_ref("138-0013-8000", hmac_key=b"k" * 32).startswith("usr:redacted-")
+
+    with pytest.raises(CommerceError, match="invalid_order_id"):
+        CommerceOrderView(
+            order_id="bad id!",
+            user_ref="usr:ok",
+            legal_entity="HK",
+            mode="L3",
+            mor_entity="G2C_HK",
+            supplier_id="esim_access",
+            supplier_order_id=None,
+            product_type="esim",
+            gross_amount_minor=100,
+            currency="USD",
+            payment_status="PAID",
+            fulfillment_status="CONFIRMED",
+            refund_status="NONE",
+        )
+
+
+def test_rate_limiter_bounded_lru_no_read_alloc_and_client_first():
+    clock = {"t": 100.0}
+    limiter = RedeemRateLimiter(
+        per_pair_limit=2,
+        per_merchant_limit=10,
+        per_client_limit=3,
+        window_seconds=60.0,
+        max_keys=3,
+        monotonic=lambda: clock["t"],
+    )
+
+    # Read-only is_limited MUST NEVER allocate keys.
+    assert limiter.is_limited("198.51.100.1", "shop_a") is False
+    assert len(limiter._client_hits) == 0
+    assert len(limiter._merchant_hits) == 0
+    assert len(limiter._pair_hits) == 0
+
+    # Client hits its limit of 3, then spams random merchant IDs -> zero new merchant/pair buckets!
+    for idx in range(3):
+        ticket = limiter.try_acquire_attempt("198.51.100.1", f"shop_{idx}")
+        assert ticket is not None
+    assert len(limiter._merchant_hits) == 3
+    assert len(limiter._pair_hits) == 3
+    assert limiter.is_limited("198.51.100.1", "random_spam_999") is True
+    assert limiter.try_acquire_attempt("198.51.100.1", "random_spam_999") is None
+    assert "random_spam_999" not in limiter._merchant_hits
+    assert ("198.51.100.1", "random_spam_999") not in limiter._pair_hits
+
+    # LRU eviction keeps every dict <= max_keys=3; a non-client-limited hit refreshes merchant LRU order.
+    assert limiter.is_limited("198.51.100.2", "shop_0") is False  # refreshes shop_0 (evicts shop_1 next)
+    t_new = limiter.try_acquire_attempt("198.51.100.2", "shop_new")
+    assert t_new is not None
+    assert len(limiter._client_hits) <= 3
+    assert len(limiter._merchant_hits) <= 3
+    assert len(limiter._pair_hits) <= 3
+    assert "shop_0" in limiter._merchant_hits
+    assert "shop_1" not in limiter._merchant_hits
+    assert "shop_new" in limiter._merchant_hits
+
+    # Empty buckets are deleted after window expiry on read/acquire.
+    clock["t"] = 200.0
+    assert limiter.is_limited("198.51.100.1", "shop_0") is False
+    assert "198.51.100.1" not in limiter._client_hits
+    assert "shop_0" not in limiter._merchant_hits
+    assert ("198.51.100.1", "shop_0") not in limiter._pair_hits
+
+
+def test_redeem_atomic_reservation_prevents_toctou_and_semaphore_caps_pbkdf2(monkeypatch):
+    commerce = _sample_commerce_store()
+    limiter = RedeemRateLimiter(per_pair_limit=3, per_merchant_limit=10, per_client_limit=10)
+    redeem = RedeemStore(
+        configured=True,
+        merchants=(MerchantCredential.create("gz_dimsum_01", "Dimsum", "246810", iterations=FAST_ITERS),),
+        vouchers=(VoucherRecord("A7K9P2", "gz_dimsum_01", "co_cn_voucher_005", "Tea"),),
+        commerce_store=commerce,
+        rate_limiter=limiter,
+        dummy_iterations=FAST_ITERS,
+    )
+
+    # Track concurrent PBKDF2 executions; inject slight delay to force overlap.
+    real_hash = redeem_pages._hash_pin
+    in_flight = 0
+    max_in_flight = 0
+    state_lock = threading.Lock()
+    barrier = threading.Barrier(12)
+
+    def slow_hash(pin: str, salt: bytes, iterations: int = redeem_pages.PIN_ITERATIONS) -> bytes:
+        nonlocal in_flight, max_in_flight
+        with state_lock:
+            in_flight += 1
+            max_in_flight = max(max_in_flight, in_flight)
+        time.sleep(0.03)
+        try:
+            return real_hash(pin, salt, iterations)
+        finally:
+            with state_lock:
+                in_flight -= 1
+
+    monkeypatch.setattr(redeem_pages, "_hash_pin", slow_hash)
+
+    def call_once(_i: int) -> int:
+        barrier.wait()
+        return redeem.redeem(
+            merchant_id_raw="gz_dimsum_01",
+            voucher_code_raw="A7K9P2",
+            merchant_pin_raw="000000",
+            client_key="198.51.100.55",
+        ).http_status
+
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        statuses = list(pool.map(call_once, range(12)))
+    assert statuses.count(401) == 3
+    assert statuses.count(429) == 9
+
+    # Async HTTP burst with semaphore=2 caps concurrent PBKDF2 executions at <= 2.
+    in_flight = 0
+    max_in_flight = 0
+    limiter2 = RedeemRateLimiter(per_pair_limit=20, per_merchant_limit=20, per_client_limit=20)
+    redeem2 = RedeemStore(
+        configured=True,
+        merchants=(MerchantCredential.create("gz_dimsum_01", "Dimsum", "246810", iterations=FAST_ITERS),),
+        vouchers=(VoucherRecord("A7K9P2", "gz_dimsum_01", "co_cn_voucher_005", "Tea"),),
+        commerce_store=commerce,
+        rate_limiter=limiter2,
+        dummy_iterations=FAST_ITERS,
+    )
+    from fastapi import FastAPI
+    sem_app = FastAPI()
+    redeem_pages.register_redeem_routes(sem_app, ORIGIN, store=redeem2, max_concurrent_auth=2)
+
+    async def _run_burst() -> list[int]:
+        transport = httpx.ASGITransport(app=sem_app)
+        async with httpx.AsyncClient(transport=transport, base_url=ORIGIN) as aclient:
+            get_res = await aclient.get(redeem_pages.PATH)
+            csrf = _extract_csrf(get_res.text)
+            tasks = [
+                aclient.post(
+                    redeem_pages.PATH,
+                    data={
+                        "merchant_id": "gz_dimsum_01",
+                        "voucher_code": "A7K9P2",
+                        "merchant_pin": "000000",
+                        "idempotency_key": "",
+                        "csrf": csrf,
+                    },
+                    headers={"Origin": ORIGIN},
+                )
+                for _ in range(8)
+            ]
+            responses = await asyncio.gather(*tasks)
+            return [r.status_code for r in responses]
+
+    burst_statuses = asyncio.run(_run_burst())
+    assert all(code == 401 for code in burst_statuses)
+    assert max_in_flight <= 2
+
+
+def test_pause_callback_runs_outside_global_commerce_lock():
+    entered = threading.Event()
+    release = threading.Event()
+
+    def slow_hook(_st: str, _sk: str, _p: bool, _r: str, _a: str) -> None:
+        entered.set()
+        assert release.wait(timeout=5.0)
+
+    mem, auth = _make_auth()
+    commerce = _sample_commerce_store(on_pause_change=slow_hook)
+    redeem = _sample_redeem_store(commerce)
+    app = create_app(auth, commerce_store=commerce, redeem_store=redeem)
+
+    pause_done = {}
+
+    def run_pause() -> None:
+        pause_done["state"] = commerce.set_pause_state(
+            scope_type="category",
+            scope_key="esim",
+            paused=True,
+            reason="slow upstream",
+            actor="u_ops",
+            timestamp=NOW,
+        )
+
+    t = threading.Thread(target=run_pause)
+    t.start()
+    try:
+        assert entered.wait(timeout=2.0)
+        # While pause callback is blocked, GET /admin/commerce, detail, and /redeem MUST NOT block!
+        with TestClient(app, base_url=ORIGIN, follow_redirects=False) as client:
+            _login_session(client, mem, Role.ADMIN)
+            assert client.get(commerce_console.PATH).status_code == 200
+            assert client.get(f"{commerce_console.ORDER_DETAIL_PREFIX}/co_hk_esim_001").status_code == 200
+            rd_get = client.get(redeem_pages.PATH)
+            rd_ok = client.post(
+                redeem_pages.PATH,
+                data={
+                    "merchant_id": "gz_dimsum_01",
+                    "voucher_code": "A7K9P2",
+                    "merchant_pin": "246810",
+                    "idempotency_key": "during-pause",
+                    "csrf": _extract_csrf(rd_get.text),
+                },
+                headers={"Origin": ORIGIN},
+            )
+            assert rd_ok.status_code == 200
+            assert "核销成功" in rd_ok.text
+        # State must not flip until callback finishes.
+        assert commerce.is_category_paused("esim") is False
+    finally:
+        release.set()
+        t.join(timeout=5.0)
+    assert commerce.is_category_paused("esim") is True
+
+
+def test_redeem_client_ip_direct_tcp_vs_trusted_unix_socket_proxy():
+    def _make_store() -> RedeemStore:
+        return RedeemStore(
+            configured=True,
+            merchants=(MerchantCredential.create("gz_dimsum_01", "Dimsum", "246810", iterations=FAST_ITERS),),
+            vouchers=(VoucherRecord("A7K9P2", "gz_dimsum_01", "co_cn_voucher_005", "Tea"),),
+            rate_limiter=RedeemRateLimiter(per_pair_limit=2, per_merchant_limit=20, per_client_limit=2),
+            dummy_iterations=FAST_ITERS,
+        )
+
+    # 1. Direct TCP ignores spoofed X-Forwarded-For & X-Real-IP headers.
+    _, auth_direct = _make_auth()
+    direct_app = create_app(auth_direct, redeem_store=_make_store())
+
+    async def _tcp_client_wrapper(scope, receive, send):
+        if scope["type"] == "http":
+            scope = {**scope, "client": ("198.51.100.10", 40000), "scheme": "https"}
+        await direct_app(scope, receive, send)
+
+    with TestClient(_tcp_client_wrapper, base_url=ORIGIN, follow_redirects=False) as client:
+        csrf = _extract_csrf(client.get(redeem_pages.PATH).text)
+        for idx in range(2):
+            r = client.post(
+                redeem_pages.PATH,
+                data={"merchant_id": "gz_dimsum_01", "voucher_code": "A7K9P2", "merchant_pin": "000000", "idempotency_key": "", "csrf": csrf},
+                headers={"Origin": ORIGIN, "X-Forwarded-For": f"203.0.113.{idx + 1}", "X-Real-IP": f"203.0.113.{idx + 10}"},
+            )
+            assert r.status_code == 401
+        blocked = client.post(
+            redeem_pages.PATH,
+            data={"merchant_id": "gz_dimsum_01", "voucher_code": "A7K9P2", "merchant_pin": "000000", "idempotency_key": "", "csrf": csrf},
+            headers={"Origin": ORIGIN, "X-Forwarded-For": "203.0.113.99", "X-Real-IP": "203.0.113.88"},
+        )
+        assert blocked.status_code == 429
+
+    # 2. Trusted Unix-socket proxy mode separates clients by X-Real-IP / rightmost XFF hop & normalizes IPv6.
+    proxy_origin = "https://jtadmin.example.test"
+    _, auth_proxy = _make_auth()
+    proxy_store = _make_store()
+    proxy_app = create_app(
+        auth_proxy,
+        proxy=ProxyEntry("jtadmin.example.test", lambda: None),
+        demo_routes=False,
+        redeem_store=proxy_store,
+    )
+
+    async def _unix_socket_proxy(scope, receive, send):
+        if scope["type"] == "http":
+            scope = {**scope, "client": None, "scheme": "http"}
+        await proxy_app(scope, receive, send)
+
+    with TestClient(_unix_socket_proxy, base_url=proxy_origin, follow_redirects=False) as pclient:
+        csrf_p = _extract_csrf(pclient.get(redeem_pages.PATH, headers={"x-forwarded-proto": "https"}).text)
+        # Client A exhausts limit via X-Real-IP.
+        for _ in range(2):
+            r = pclient.post(
+                redeem_pages.PATH,
+                data={"merchant_id": "gz_dimsum_01", "voucher_code": "A7K9P2", "merchant_pin": "000000", "idempotency_key": "", "csrf": csrf_p},
+                headers={"Origin": proxy_origin, "x-forwarded-proto": "https", "X-Real-IP": "203.0.113.10"},
+            )
+            assert r.status_code == 401
+        assert pclient.post(
+            redeem_pages.PATH,
+            data={"merchant_id": "gz_dimsum_01", "voucher_code": "A7K9P2", "merchant_pin": "000000", "idempotency_key": "", "csrf": csrf_p},
+            headers={"Origin": proxy_origin, "x-forwarded-proto": "https", "X-Real-IP": "203.0.113.10"},
+        ).status_code == 429
+
+        # Client B is completely unaffected!
+        assert pclient.post(
+            redeem_pages.PATH,
+            data={"merchant_id": "gz_dimsum_01", "voucher_code": "A7K9P2", "merchant_pin": "246810", "idempotency_key": "ok-b", "csrf": csrf_p},
+            headers={"Origin": proxy_origin, "x-forwarded-proto": "https", "X-Real-IP": "203.0.113.20"},
+        ).status_code == 200
+
+        # Spoofed left-side XFF cannot bypass rightmost hop.
+        for left_ip in ("1.1.1.1", "2.2.2.2"):
+            assert pclient.post(
+                redeem_pages.PATH,
+                data={"merchant_id": "gz_dimsum_01", "voucher_code": "A7K9P2", "merchant_pin": "000000", "idempotency_key": "", "csrf": csrf_p},
+                headers={"Origin": proxy_origin, "x-forwarded-proto": "https", "X-Forwarded-For": f"{left_ip}, 203.0.113.30"},
+            ).status_code == 401
+        assert pclient.post(
+            redeem_pages.PATH,
+            data={"merchant_id": "gz_dimsum_01", "voucher_code": "A7K9P2", "merchant_pin": "000000", "idempotency_key": "", "csrf": csrf_p},
+            headers={"Origin": proxy_origin, "x-forwarded-proto": "https", "X-Forwarded-For": "3.3.3.3, 203.0.113.30"},
+        ).status_code == 429
+
+        # IPv6 & IPv4-mapped IPv6 normalization + invalid/duplicate header fallback.
+        from starlette.requests import Request as StarletteRequest
+
+        def _req(headers: list[tuple[bytes, bytes]], *, via_socket: bool = True) -> StarletteRequest:
+            r = StarletteRequest({"type": "http", "method": "POST", "path": "/redeem", "headers": headers, "client": None, "scheme": "https"})
+            r.state.via_socket = via_socket
+            return r
+
+        assert redeem_pages._client_key(_req([(b"x-real-ip", b"2001:db8:0:0::1")]), trusted_proxy=True) == "2001:db8::1"
+        assert redeem_pages._client_key(_req([(b"x-real-ip", b"::ffff:203.0.113.7")]), trusted_proxy=True) == "203.0.113.7"
+        assert redeem_pages._client_key(_req([(b"x-real-ip", b"not-an-ip")]), trusted_proxy=True) == UNATTRIBUTED_CLIENT
+        assert redeem_pages._client_key(_req([(b"x-forwarded-for", b"203.0.113.1"), (b"x-forwarded-for", b"203.0.113.2")]), trusted_proxy=True) == UNATTRIBUTED_CLIENT
+        assert redeem_pages._client_key(_req([(b"x-real-ip", b"203.0.113.1")]), trusted_proxy=False) == "local"
+
+
+def test_redeem_pin_min_len_no_short_circuit_idempotency_bounds_and_stable_csrf(monkeypatch):
+    # Minimum PIN length raised to 6.
+    with pytest.raises(ValueError, match="invalid merchant_pin length"):
+        MerchantCredential.create("gz_short_01", "Short", "1234", iterations=FAST_ITERS)
+
+    calls = {"hash": 0}
+    real_hash = redeem_pages._hash_pin
+
+    def spy_hash(pin: str, salt: bytes, iterations: int = redeem_pages.PIN_ITERATIONS) -> bytes:
+        calls["hash"] += 1
+        return real_hash(pin, salt, iterations)
+
+    monkeypatch.setattr(redeem_pages, "_hash_pin", spy_hash)
+
+    ts = {"now": float(NOW)}
+    commerce = _sample_commerce_store()
+    redeem = RedeemStore(
+        configured=True,
+        merchants=(MerchantCredential.create("gz_dimsum_01", "Dimsum", "246810", iterations=FAST_ITERS),),
+        vouchers=(
+            VoucherRecord("A7K9P2", "gz_dimsum_01", "co_cn_voucher_005", "Tea"),
+            VoucherRecord("B8L0Q3", "gz_dimsum_01", "co_cn_voucher_refunding_006", "Conflict"),
+        ),
+        commerce_store=commerce,
+        rate_limiter=RedeemRateLimiter(per_pair_limit=5, per_merchant_limit=10, per_client_limit=10),
+        clock=lambda: ts["now"],
+        idempotency_ttl_seconds=60.0,
+        max_idempotency_entries=2,
+        dummy_iterations=FAST_ITERS,
+    )
+
+    _, auth = _make_auth()
+    app = create_app(auth, commerce_store=commerce, redeem_store=redeem)
+    with TestClient(app, base_url=ORIGIN, follow_redirects=False) as client:
+        g = client.get(redeem_pages.PATH)
+        initial_csrf = _extract_csrf(g.text)
+
+        # Short (1-char) and overlong (33-char) PINs still execute dummy PBKDF2!
+        for bad_pin in ("1", "1" * 33):
+            before = calls["hash"]
+            res = client.post(
+                redeem_pages.PATH,
+                data={"merchant_id": "gz_dimsum_01", "voucher_code": "A7K9P2", "merchant_pin": bad_pin, "idempotency_key": "", "csrf": initial_csrf},
+                headers={"Origin": ORIGIN},
+            )
+            assert res.status_code == 401
+            assert calls["hash"] == before + 1
+
+        # >128-char PIN rejected with 400 before running PBKDF2.
+        before = calls["hash"]
+        huge = client.post(
+            redeem_pages.PATH,
+            data={"merchant_id": "gz_dimsum_01", "voucher_code": "A7K9P2", "merchant_pin": "9" * 200, "idempotency_key": "", "csrf": initial_csrf},
+            headers={"Origin": ORIGIN},
+        )
+        assert huge.status_code == 400
+        assert calls["hash"] == before
+
+        # Invalid optional idempotency_key returns 400 (NOT 401) and does NOT burn rate-limit quota.
+        bad_idem = client.post(
+            redeem_pages.PATH,
+            data={"merchant_id": "gz_dimsum_01", "voucher_code": "A7K9P2", "merchant_pin": "246810", "idempotency_key": "bad key!", "csrf": initial_csrf},
+            headers={"Origin": ORIGIN},
+        )
+        assert bad_idem.status_code == 400
+        assert "幂等键格式无效" in bad_idem.text
+
+        # Valid redeem + weak-network retry reusing the EXACT initial CSRF cookie returns 200 idempotent_replay!
+        r1 = client.post(
+            redeem_pages.PATH,
+            data={"merchant_id": "gz_dimsum_01", "voucher_code": "A7K9P2", "merchant_pin": "246810", "idempotency_key": "weak-net-1", "csrf": initial_csrf},
+            headers={"Origin": ORIGIN},
+        )
+        assert r1.status_code == 200
+        assert _extract_csrf(r1.text) == initial_csrf
+        r2 = client.post(
+            redeem_pages.PATH,
+            data={"merchant_id": "gz_dimsum_01", "voucher_code": "A7K9P2", "merchant_pin": "246810", "idempotency_key": "weak-net-1", "csrf": initial_csrf},
+            headers={"Origin": ORIGIN},
+        )
+        assert r2.status_code == 200
+        assert "幂等重放" in r2.text
+
+        # Bounded _idempotency LRU (max=2) and TTL expiration.
+        for key in ("c-1", "c-2", "c-3"):
+            rc = client.post(
+                redeem_pages.PATH,
+                data={"merchant_id": "gz_dimsum_01", "voucher_code": "B8L0Q3", "merchant_pin": "246810", "idempotency_key": key, "csrf": initial_csrf},
+                headers={"Origin": ORIGIN},
+            )
+            assert rc.status_code == 409
+        assert len(redeem._idempotency) == 2
+        ts["now"] += 120.0
+        assert redeem._get_idempotency(("gz_dimsum_01", "B8L0Q3", "c-3"), ts["now"]) is None
+        assert len(redeem._idempotency) == 1
+
+
+def test_orphan_commission_frozen_reversal_deduction_and_unconfigured_pause_503():
+    store = _sample_commerce_store()
+    # Orphan commission must NOT silently land in HK.
+    orphan = CommissionLedgerView(
+        entry_id="cl_orphan_999",
+        order_id="co_missing_order_999",
+        contract_version="v1",
+        sub_id="f" * 24,
+        eligible_base_minor=10000,
+        currency="USD",
+        expected_commission_minor=800,
+        confirmed_commission_minor=800,
+        status="payable",
+        created_at=NOW,
+    )
+    store.add_commission(orphan)
+
+    # Validation on reversed entries.
+    with pytest.raises(CommerceError, match="invalid_reversal_ref"):
+        store.add_commission(CommissionLedgerView(
+            entry_id="cl_bad_rev_1", order_id="co_hk_esim_001", contract_version="v1",
+            sub_id=None, eligible_base_minor=-100, currency="USD",
+            expected_commission_minor=-10, confirmed_commission_minor=-10,
+            status="reversed", adjustment_ref="does_not_exist",
+        ))
+    with pytest.raises(CommerceError, match="reversal_must_be_negative"):
+        store.add_commission(CommissionLedgerView(
+            entry_id="cl_bad_rev_2", order_id="co_hk_esim_001", contract_version="v1",
+            sub_id=None, eligible_base_minor=0, currency="USD",
+            expected_commission_minor=10, confirmed_commission_minor=10,
+            status="reversed", adjustment_ref="cl_001",
+        ))
+    with pytest.raises(CommerceError, match="adjustment_ref_only_for_reversal"):
+        store.add_commission(CommissionLedgerView(
+            entry_id="cl_bad_nonrev", order_id="co_hk_esim_001", contract_version="v1",
+            sub_id=None, eligible_base_minor=100, currency="USD",
+            expected_commission_minor=10, confirmed_commission_minor=10,
+            status="locked", adjustment_ref="cl_001",
+        ))
+
+    # Partial negative reversal on frozen order deducts from frozen_total.
+    store.add_commission(CommissionLedgerView(
+        entry_id="cl_004_rev", order_id="co_cn_voucher_refunding_006", contract_version="v1",
+        sub_id="d" * 24, eligible_base_minor=-10000, currency="CNY",
+        expected_commission_minor=-1500, confirmed_commission_minor=-1500,
+        status="reversed", adjustment_ref="cl_004", created_at=NOW,
+    ))
+    recons = compute_reconciliations(
+        store._orders.values(),
+        store._commissions,
+        store._settlements,
+        frozen_order_ids=frozenset(("co_cn_voucher_refunding_006",)),
+    )
+    by_key = {(r.legal_entity, r.currency): r for r in recons}
+    assert by_key[("HK", "USD")].commission_confirmed_cash_minor == 500
+    assert by_key[(UNKNOWN_ENTITY, "USD")].orphan_commissions == 1
+    assert by_key[(UNKNOWN_ENTITY, "USD")].commission_confirmed_cash_minor == 800
+    assert by_key[("CN_GZ", "CNY")].frozen_commission_minor == 3000  # 4500 - 1500
+    assert any(a.anomaly_id == "orphan-comm:USD" for a in store.aggregate_anomalies())
+
+    # Unconfigured CommerceStore disables pause form and returns 503 (never fake 303).
+    mem, auth = _make_auth()
+    app = create_app(auth)
+    with TestClient(app, base_url=ORIGIN, follow_redirects=False) as client:
+        csrf = _login_session(client, mem, Role.ADMIN)
+        page = client.get(commerce_console.PATH)
+        assert page.status_code == 200
+        assert "未接入后端：" in page.text
+        assert "disabled" in page.text
+        post = client.post(
+            commerce_console.PAUSE_PATH,
+            data={"scope_type": "category", "scope_key": "esim", "paused": "1", "reason": "test", "csrf": csrf},
+            headers={"Origin": ORIGIN},
+        )
+        assert post.status_code == 503
+        assert "停新售后端与数据源均未接入" in post.text
+        assert app.state.commerce.pause_states() == ()

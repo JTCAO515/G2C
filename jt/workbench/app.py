@@ -306,7 +306,13 @@ def create_app(
     app.state.commerce = active_commerce
     app.state.redeem = active_redeem
     commerce_console.register_commerce_console(app, auth, origin, store=active_commerce)
-    redeem_pages.register_redeem_routes(app, origin, store=active_redeem, commerce_store=active_commerce)
+    redeem_pages.register_redeem_routes(
+        app,
+        origin,
+        store=active_redeem,
+        commerce_store=active_commerce,
+        trusted_proxy=proxy is not None,
+    )
     if enable_demo:
         signals = generate_dataset().signals if (queue is None or cases is None) else ()
         work_queue = MemoryQueue(signals) if queue is None else queue
@@ -354,6 +360,7 @@ def create_app(
             elif hosts == [host] and (
                 via_socket and forwarded == ["https"] if proxy else scheme == "https"
             ):
+                request.state.via_socket = bool(proxy and via_socket)
                 if proxy:
                     request.scope["scheme"] = "https"
                 response = await call_next(request)

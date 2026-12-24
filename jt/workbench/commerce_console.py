@@ -19,15 +19,16 @@ from __future__ import annotations
 
 from asyncio import to_thread
 from collections import defaultdict
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from decimal import Decimal
 import hashlib
+import hmac
 from html import escape
+import os
 import re
-import secrets
-from threading import RLock
+from threading import Lock, RLock
 from typing import Literal
 import unicodedata
 from urllib.parse import quote
@@ -45,10 +46,12 @@ PAUSE_PATH = f"{PATH}/pause"
 ORDER_DETAIL_PREFIX = f"{PATH}/orders"
 
 LEGAL_ENTITIES = ("CN_GZ", "HK", "US_NM")
+UNKNOWN_ENTITY = "UNKNOWN"
 LEGAL_ENTITY_LABELS = {
     "CN_GZ": "广州创竞（CN_GZ）",
     "HK": "香港公司（HK）",
     "US_NM": "美国新墨西哥（US_NM）",
+    UNKNOWN_ENTITY: "未知主体（孤儿分录）",
 }
 MODES = ("L0", "L1", "L2", "L3", "L4")
 FILTER_MODES = ("L1", "L2", "L3", "L4", "L0")
@@ -86,7 +89,6 @@ ORDER_STATUS_LABELS = {
 COMMISSION_STATUSES = ("estimated", "locked", "payable", "reversed", "non_withdrawable_credit")
 REFUND_BLOCKING_STATUSES = frozenset(("REFUNDING", "REFUNDED", "PARTIALLY_REFUNDED"))
 POST_PURCHASE_ACTIONS = frozenset(("order_status", "view_voucher", "cancel", "refund", "reconcile"))
-NEW_SALE_ACTIONS = frozenset(("search", "quote", "affiliate_redirect", "hold", "book"))
 
 CATEGORIES = (
     "esim",
@@ -153,7 +155,7 @@ PRODUCT_TO_CATEGORY: dict[str, str] = {
 
 ORDER_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{2,63}$")
 SCOPE_KEY_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{1,63}$")
-CURRENCY_RE = re.compile(r"^[A-Z]{3}$")
+_USER_REF_HMAC_KEY = os.urandom(32)
 
 # PII redaction patterns (zero passport / DOB / PAN / CVV / email / phone leakage).
 REDACTED_PASSPORT = "[已脱敏证件]"
@@ -166,7 +168,7 @@ REDACTED_PHONE = "[已脱敏电话]"
 _CVV_LABEL_RE = re.compile(r"(?i)(?:\b(?:cvv2?|cvc2?|security\s*code)|安全码)\s*[:=#：]?\s*(\d{3,4})\b")
 _DOB_LABEL_RE = re.compile(
     r"(?i)(?:\b(?:dob|date\s+of\s+birth|birth\s*date|birthday)|出生日期|生日)\s*[:=#：]?\s*"
-    r"(\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4}|\d{8})"
+    r"(\d{4}年\d{1,2}月\d{1,2}日?|\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4}|\d{8})"
 )
 _PASSPORT_LABEL_RE = re.compile(
     r"(?i)(?:\bpassport(?:\s*(?:no|number|#))?|护照(?:号|号码)?)\s*[:=#：]?\s*([A-Z]{1,2}\d{6,8})\b"
@@ -175,13 +177,7 @@ _PASSPORT_TOKEN_RE = re.compile(r"(?i)(?<![A-Za-z0-9])([EGDPKSW][0-9]{8}|[A-Z]{2
 _CARD_CANDIDATE_RE = re.compile(r"(?<!\d)(\d(?:[ -]?\d){12,18})(?!\d)")
 _EMAIL_RE = re.compile(r"[^\s@<>\"'(),;:]+@[^\s@<>\"'(),;:]+\.[A-Za-z]{2,}")
 _INTL_PHONE_RE = re.compile(r"(?<!\w)\+\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2,4}){2,4}(?!\w)")
-_CN_MOBILE_RE = re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")
-_FORBIDDEN_KEY_TOKENS = (
-    "passport", "travel_document", "id_number", "national_id",
-    "dob", "birth", "card_number", "primary_account_number", "credit_card",
-    "debit_card", "cvv", "cvc", "security_code", "card_expiry",
-    "bank_account", "iban", "email", "phone", "mobile", "pan",
-)
+_CN_MOBILE_RE = re.compile(r"(?<!\d)1[3-9]\d(?:[\s-]?\d{4}){2}(?!\d)")
 
 PauseCallback = Callable[[str, str, bool, str, str], None]
 AnomalyKind = Literal[
@@ -207,6 +203,10 @@ class CommerceError(ValueError):
 
 class PauseCallbackError(RuntimeError):
     """Injected pause-new-sales callback failed (fail-closed)."""
+
+
+class CommerceUnconfiguredError(RuntimeError):
+    """Pause-new-sales backend and data source are both unconfigured (fail-closed)."""
 
 
 def _luhn_valid(digits: str) -> bool:
@@ -259,33 +259,21 @@ def scrub_reason(raw: str | None, *, required: bool = False) -> str | None:
     return cleaned
 
 
-def mask_user_ref(raw: str | None) -> str:
-    """Convert any user identifier into an opaque non-PII reference."""
+def mask_user_ref(raw: str | None, *, hmac_key: bytes | None = None) -> str:
+    """Convert any user identifier into an opaque non-PII keyed HMAC reference."""
     if not raw:
         return "—"
     stripped = raw.strip()
     if not stripped:
         return "—"
     if _EMAIL_RE.search(stripped) or _INTL_PHONE_RE.search(stripped) or _CN_MOBILE_RE.search(stripped):
-        digest = hashlib.sha256(stripped.encode("utf-8")).hexdigest()[:8]
+        key = _USER_REF_HMAC_KEY if hmac_key is None else hmac_key
+        digest = hmac.new(key, stripped.encode("utf-8"), hashlib.sha256).hexdigest()[:12]
         return f"usr:redacted-{digest}"
     cleaned = scrub_pii(stripped, max_len=48)
     if len(cleaned) > 16 and not cleaned.startswith("usr:"):
         return f"{cleaned[:6]}****{cleaned[-4:]}"
     return cleaned
-
-
-def sanitize_metadata(data: Mapping[str, object] | None) -> dict[str, str]:
-    if not data:
-        return {}
-    safe: dict[str, str] = {}
-    for key, val in data.items():
-        k_str = scrub_pii(str(key), max_len=64)
-        k_low = k_str.lower()
-        if any(tok == k_low or f"_{tok}" in k_low or f"{tok}_" in k_low for tok in _FORBIDDEN_KEY_TOKENS):
-            continue
-        safe[k_str] = scrub_pii(str(val), max_len=160)
-    return safe
 
 
 def _format_minor(amount_minor: int, currency: str) -> str:
@@ -327,6 +315,10 @@ class CommerceOrderView:
     updated_at: int = 0
     notes: str = ""
     dispute_frozen: bool = False
+
+    def __post_init__(self) -> None:
+        if not ORDER_ID_RE.fullmatch(self.order_id):
+            raise CommerceError("invalid_order_id")
 
 
 @dataclass(frozen=True)
@@ -377,6 +369,7 @@ class ReconciliationRow:
     settlement_net_received_minor: int
     variance_minor: int
     orphan_reversals: int = 0
+    orphan_commissions: int = 0
 
 
 @dataclass(frozen=True)
@@ -449,7 +442,7 @@ def compute_reconciliations(
 
     comms_by_key: defaultdict[tuple[str, str], list[CommissionLedgerView]] = defaultdict(list)
     for c in comm_list:
-        entity = order_entity.get(c.order_id, "HK")
+        entity = order_entity.get(c.order_id) or UNKNOWN_ENTITY
         if entity_filter != "all" and entity != entity_filter:
             continue
         key = (entity, c.currency)
@@ -479,6 +472,7 @@ def compute_reconciliations(
         non_withdrawable = 0
         frozen_total = 0
         orphans = 0
+        orphan_comms = len(c_group) if entity == UNKNOWN_ENTITY else 0
 
         for entry in c_group:
             effective = (
@@ -490,16 +484,20 @@ def compute_reconciliations(
                 # Explicitly isolated from withdrawable cash commissions.
                 non_withdrawable += effective
                 continue
-            if entry.order_id in frozen_order_ids and entry.status in ("estimated", "locked", "payable"):
-                frozen_total += effective
             if entry.status == "estimated":
                 estimated += entry.expected_commission_minor
+                if entry.order_id in frozen_order_ids:
+                    frozen_total += entry.expected_commission_minor
             elif entry.status == "locked":
                 locked += effective
                 confirmed_cash += effective
+                if entry.order_id in frozen_order_ids:
+                    frozen_total += effective
             elif entry.status == "payable":
                 payable += effective
                 confirmed_cash += effective
+                if entry.order_id in frozen_order_ids:
+                    frozen_total += effective
             elif entry.status == "reversed":
                 orig = entry_status.get(entry.adjustment_ref or "")
                 reversed_total += effective
@@ -507,8 +505,12 @@ def compute_reconciliations(
                     non_withdrawable += effective
                 elif orig == "estimated":
                     estimated += entry.expected_commission_minor
+                    if entry.order_id in frozen_order_ids:
+                        frozen_total += entry.expected_commission_minor
                 elif orig in ("locked", "payable"):
                     confirmed_cash += effective
+                    if entry.order_id in frozen_order_ids:
+                        frozen_total += effective
                 else:
                     orphans += 1
 
@@ -534,6 +536,7 @@ def compute_reconciliations(
             settlement_net_received_minor=net_received,
             variance_minor=variance,
             orphan_reversals=orphans,
+            orphan_commissions=orphan_comms,
         ))
     return tuple(rows)
 
@@ -556,11 +559,14 @@ class CommerceStore:
         anomalies: Iterable[CrossOrderAnomaly] = (),
         pause_states: Iterable[PauseState] = (),
         on_pause_change: PauseCallback | None = None,
+        user_ref_hmac_key: bytes | None = None,
     ) -> None:
         self._lock = RLock()
+        self._pause_lock = Lock()
         self.configured = configured
         self.source_label = source_label or ("实时注入仓储（live store）" if configured else "未接入数据源（unconfigured empty state）")
         self._on_pause_change = on_pause_change
+        self.user_ref_hmac_key = user_ref_hmac_key if user_ref_hmac_key is not None else _USER_REF_HMAC_KEY
         self._orders: dict[str, CommerceOrderView] = {o.order_id: o for o in orders}
         self._commissions: list[CommissionLedgerView] = list(commissions)
         self._settlements: list[SettlementBatchView] = list(settlements)
@@ -570,6 +576,10 @@ class CommerceStore:
         }
         self._freezes: dict[str, CommissionFreeze] = {}
         self._audit: list[CommerceAuditEntry] = []
+
+    @property
+    def pause_configured(self) -> bool:
+        return self.configured or self._on_pause_change is not None
 
     def add_order(self, order: CommerceOrderView) -> None:
         with self._lock:
@@ -592,10 +602,39 @@ class CommerceStore:
             return order_id in self._freezes
 
     def add_commission(self, entry: CommissionLedgerView) -> None:
+        if entry.status not in COMMISSION_STATUSES:
+            raise CommerceError("invalid_commission_status")
         with self._lock:
             # Strictly append-only: duplicate entry_id rejected.
             if any(c.entry_id == entry.entry_id for c in self._commissions):
                 raise CommerceError("duplicate_commission_entry")
+            if entry.status == "reversed":
+                if not entry.adjustment_ref:
+                    raise CommerceError("invalid_reversal_ref")
+                orig = next((c for c in self._commissions if c.entry_id == entry.adjustment_ref), None)
+                if orig is None or orig.status == "reversed":
+                    raise CommerceError("invalid_reversal_ref")
+                if orig.order_id != entry.order_id or orig.currency != entry.currency:
+                    raise CommerceError("reversal_mismatch")
+                if (
+                    entry.eligible_base_minor > 0
+                    or entry.expected_commission_minor > 0
+                    or (entry.confirmed_commission_minor is not None and entry.confirmed_commission_minor > 0)
+                    or (
+                        entry.expected_commission_minor >= 0
+                        and (entry.confirmed_commission_minor is None or entry.confirmed_commission_minor >= 0)
+                    )
+                ):
+                    raise CommerceError("reversal_must_be_negative")
+            else:
+                if entry.adjustment_ref is not None:
+                    raise CommerceError("adjustment_ref_only_for_reversal")
+                if (
+                    entry.eligible_base_minor < 0
+                    or entry.expected_commission_minor < 0
+                    or (entry.confirmed_commission_minor is not None and entry.confirmed_commission_minor < 0)
+                ):
+                    raise CommerceError("commission_must_be_non_negative")
             self._commissions.append(entry)
 
     def add_settlement(self, batch: SettlementBatchView) -> None:
@@ -729,7 +768,18 @@ class CommerceStore:
             raise CommerceError("invalid_supplier")
         clean_reason = scrub_reason(reason, required=True)
         assert clean_reason is not None
-        with self._lock:
+        if not self.pause_configured:
+            self.record_audit(
+                timestamp, actor,
+                "pause_new_sales" if paused else "resume_new_sales",
+                f"{scope_type}:{key}",
+                "unconfigured",
+                clean_reason,
+            )
+            raise CommerceUnconfiguredError("pause_backend_unconfigured")
+        # Serialize external pause callbacks under a dedicated lock OUTSIDE self._lock
+        # so reads, order lookup, and /redeem are never blocked by upstream jitter.
+        with self._pause_lock:
             if self._on_pause_change is not None:
                 try:
                     self._on_pause_change(scope_type, key, paused, clean_reason, actor)
@@ -750,14 +800,15 @@ class CommerceStore:
                 updated_by=scrub_pii(actor, max_len=48),
                 updated_at=timestamp,
             )
-            self._pause_states[(scope_type, key)] = state
-            self.record_audit(
-                timestamp, actor,
-                "pause_new_sales" if paused else "resume_new_sales",
-                f"{scope_type}:{key}",
-                "success",
-                clean_reason,
-            )
+            with self._lock:
+                self._pause_states[(scope_type, key)] = state
+                self.record_audit(
+                    timestamp, actor,
+                    "pause_new_sales" if paused else "resume_new_sales",
+                    f"{scope_type}:{key}",
+                    "success",
+                    clean_reason,
+                )
             return state
 
     def frozen_order_ids(self) -> frozenset[str]:
@@ -841,6 +892,20 @@ class CommerceStore:
             frozen_order_ids=frozen_ids, entity_filter=entity,
         )
         for rec in recons:
+            if rec.orphan_commissions > 0 or rec.legal_entity == UNKNOWN_ENTITY:
+                aid = f"orphan-comm:{rec.currency}"
+                results.setdefault(aid, CrossOrderAnomaly(
+                    anomaly_id=aid,
+                    kind="ledger_variance",
+                    severity="high",
+                    order_id=f"{UNKNOWN_ENTITY}-{rec.currency}",
+                    summary=(
+                        f"发现 {rec.orphan_commissions} 条未关联订单的孤儿佣金分录（{rec.currency}），"
+                        f"已隔离至未知主体 {UNKNOWN_ENTITY}，未静默归入 HK。"
+                    ),
+                    recommended_action="核对缺失订单号或同步延迟，补齐订单归属后再重算三本账对账。",
+                    detected_at=0,
+                ))
             if rec.variance_minor != 0:
                 aid = f"variance:{rec.legal_entity}:{rec.currency}"
                 results.setdefault(aid, CrossOrderAnomaly(
@@ -960,7 +1025,7 @@ def _render_commerce_page(
         recon_cards = []
         recon_rows = []
         for rec in recons:
-            if rec.variance_minor == 0 and rec.orphan_reversals == 0:
+            if rec.variance_minor == 0 and rec.orphan_reversals == 0 and rec.orphan_commissions == 0:
                 diff_badge = '<span class="pk-badge pk-badge-ok">对账平衡</span>'
             else:
                 diff_badge = '<span class="pk-badge pk-badge-danger">存在差异</span>'
@@ -1035,9 +1100,9 @@ def _render_commerce_page(
               </div>
               <p class="cm-anomaly-summary">{_esc(scrub_pii(a.summary, max_len=360))}</p>
               <p class="cm-anomaly-meta">
-                <span>主单：<code>{_esc(a.order_id)}</code></span>
-                {f'<span>关联单：<code>{_esc(a.related_order_id)}</code></span>' if a.related_order_id else ''}
-                {f'<span>行程：<code>{_esc(a.trip_id)}</code></span>' if a.trip_id else ''}
+                <span>主单：<code>{_esc(scrub_pii(a.order_id, max_len=64))}</code></span>
+                {f'<span>关联单：<code>{_esc(scrub_pii(a.related_order_id, max_len=64))}</code></span>' if a.related_order_id else ''}
+                {f'<span>行程：<code>{_esc(scrub_pii(a.trip_id, max_len=64))}</code></span>' if a.trip_id else ''}
               </p>
               <p class="muted cm-anomaly-action"><strong>处置建议：</strong>{_esc(scrub_pii(a.recommended_action, max_len=280))}</p>
             </article>'''
@@ -1070,28 +1135,38 @@ def _render_commerce_page(
     if can_write:
         cat_opts = {c: f"{CATEGORY_LABELS[c]}（{c}）" for c in CATEGORIES}
         sup_opts = {s: s for s in KNOWN_SUPPLIERS}
+        disabled_attr = "" if store.pause_configured else " disabled"
+        unconfigured_pause_note = (
+            ""
+            if store.pause_configured
+            else (
+                '<p class="notice" role="status"><strong>未接入后端：</strong>'
+                '当前数据源与停新售回调均未接入，以下表单已禁用；直接 POST 亦将返回 <code>503</code>（绝不伪造成功状态）。</p>'
+            )
+        )
         pause_form_html = f'''
+          {unconfigured_pause_note}
           <div class="cm-pause-forms">
             <form class="cm-pause-form" method="post" action="{PAUSE_PATH}">
               {pages.csrf_field(session.csrf)}
               <input type="hidden" name="scope_type" value="category">
               <h3>品类新售控制</h3>
-              <label>品类<select name="scope_key">{pages.select_options(cat_opts)}</select></label>
-              <label>审计原因（必填）<input name="reason" maxlength="280" required placeholder="例如：供应商维护中，临时暂停新售"></label>
+              <label>品类<select name="scope_key"{disabled_attr}>{pages.select_options(cat_opts)}</select></label>
+              <label>审计原因（必填）<input name="reason" maxlength="280" required{disabled_attr} placeholder="例如：供应商维护中，临时暂停新售"></label>
               <div class="buttons">
-                <button type="submit" name="paused" value="1" class="danger">一键停新售（Pause New Sales）</button>
-                <button type="submit" name="paused" value="0" class="secondary">恢复新售</button>
+                <button type="submit" name="paused" value="1" class="danger"{disabled_attr}>一键停新售（Pause New Sales）</button>
+                <button type="submit" name="paused" value="0" class="secondary"{disabled_attr}>恢复新售</button>
               </div>
             </form>
             <form class="cm-pause-form" method="post" action="{PAUSE_PATH}">
               {pages.csrf_field(session.csrf)}
               <input type="hidden" name="scope_type" value="supplier">
               <h3>供应商新售控制</h3>
-              <label>供应商<select name="scope_key">{pages.select_options(sup_opts)}</select></label>
-              <label>审计原因（必填）<input name="reason" maxlength="280" required placeholder="例如：接口超时率异常，暂停新售"></label>
+              <label>供应商<select name="scope_key"{disabled_attr}>{pages.select_options(sup_opts)}</select></label>
+              <label>审计原因（必填）<input name="reason" maxlength="280" required{disabled_attr} placeholder="例如：接口超时率异常，暂停新售"></label>
               <div class="buttons">
-                <button type="submit" name="paused" value="1" class="danger">一键停新售（Pause New Sales）</button>
-                <button type="submit" name="paused" value="0" class="secondary">恢复新售</button>
+                <button type="submit" name="paused" value="1" class="danger"{disabled_attr}>一键停新售（Pause New Sales）</button>
+                <button type="submit" name="paused" value="0" class="secondary"{disabled_attr}>恢复新售</button>
               </div>
             </form>
           </div>'''
@@ -1124,10 +1199,10 @@ def _render_commerce_page(
         safe_href = f"{ORDER_DETAIL_PREFIX}/{quote(o.order_id, safe='')}"
         order_rows.append(
             f'<tr>'
-            f'<td data-label="订单号"><a href="{_esc(safe_href)}"><code>{_esc(o.order_id)}</code></a>'
-            f'<small class="cm-sub">用户：<code>{_esc(mask_user_ref(o.user_ref))}</code></small></td>'
+            f'<td data-label="订单号"><a href="{_esc(safe_href)}"><code>{_esc(scrub_pii(o.order_id, max_len=64))}</code></a>'
+            f'<small class="cm-sub">用户：<code>{_esc(mask_user_ref(o.user_ref, hmac_key=store.user_ref_hmac_key))}</code></small></td>'
             f'<td data-label="主体/层级"><code>{_esc(o.legal_entity)}</code> · <code>{_esc(o.mode)}</code></td>'
-            f'<td data-label="品类/供应商">{_esc(o.product_type)}<small class="cm-sub"><code>{_esc(o.supplier_id)}</code></small></td>'
+            f'<td data-label="品类/供应商">{_esc(scrub_pii(o.product_type, max_len=64))}<small class="cm-sub"><code>{_esc(scrub_pii(o.supplier_id, max_len=64))}</code></small></td>'
             f'<td data-label="收款方 MoR">{_esc(scrub_pii(o.mor_entity, max_len=80))}</td>'
             f'<td data-label="金额"><code>{_esc(_format_minor(o.gross_amount_minor, o.currency))}</code></td>'
             f'<td data-label="状态">{_status_badge(o.fulfillment_status)}'
@@ -1225,21 +1300,21 @@ def _render_order_detail(session: Session, store: CommerceStore, order: Commerce
     ) or '<tr><td colspan="5">暂无关联佣金分录。</td></tr>'
 
     return pages.page(
-        f"订单 {order.order_id}",
+        f"订单 {scrub_pii(order.order_id, max_len=64)}",
         f'''
         <div class="cm-page">
           <p><a href="{PATH}">← 返回 Commerce 交易台</a></p>
-          <h1>订单详情 <code>{_esc(order.order_id)}</code></h1>
+          <h1>订单详情 <code>{_esc(scrub_pii(order.order_id, max_len=64))}</code></h1>
           <p class="notice"><strong>售后通道状态：</strong>查单可用（<code>order_status: available</code>）· 退款可用（<code>refund: available</code>）· 新售状态：{"<strong>已暂停（read/refund unaffected）</strong>" if new_sales_paused else "<strong>跟随开关</strong>"}</p>
           {"<p class=\"error\" role=\"alert\"><strong>争议冻结：</strong>该订单存在核销/退款冲突，对应佣金结算已冻结，以发行方最终状态为准。</p>" if frozen else ""}
           <section class="panel cm-section">
             <h2>脱敏订单摘要</h2>
             <dl class="u360-dl">
-              <dt>订单号</dt><dd><code>{_esc(order.order_id)}</code></dd>
-              <dt>用户引用（脱敏）</dt><dd><code>{_esc(mask_user_ref(order.user_ref))}</code></dd>
+              <dt>订单号</dt><dd><code>{_esc(scrub_pii(order.order_id, max_len=64))}</code></dd>
+              <dt>用户引用（脱敏）</dt><dd><code>{_esc(mask_user_ref(order.user_ref, hmac_key=store.user_ref_hmac_key))}</code></dd>
               <dt>主体 / 层级</dt><dd><code>{_esc(order.legal_entity)}</code> · <code>{_esc(order.mode)}</code></dd>
               <dt>收款方 MoR</dt><dd>{_esc(scrub_pii(order.mor_entity, max_len=80))}</dd>
-              <dt>品类 / 供应商</dt><dd>{_esc(order.product_type)} · <code>{_esc(order.supplier_id)}</code></dd>
+              <dt>品类 / 供应商</dt><dd>{_esc(scrub_pii(order.product_type, max_len=64))} · <code>{_esc(scrub_pii(order.supplier_id, max_len=64))}</code></dd>
               <dt>供应商单号</dt><dd><code>{_esc(scrub_pii(order.supplier_order_id, max_len=80) or "—")}</code></dd>
               <dt>金额</dt><dd><code>{_esc(_format_minor(order.gross_amount_minor, order.currency))}</code></dd>
               <dt>履约状态</dt><dd>{_status_badge(order.fulfillment_status)}</dd>
@@ -1364,6 +1439,15 @@ def register_commerce_console(
                     entity_filter="all", mode_filter="all", status_filter="all",
                     error_notice=f"停新售操作未通过校验：{exc}",
                     status_code=400,
+                )
+            except CommerceUnconfiguredError:
+                with auth.store.locked():
+                    auth.store.append_audit(AuditEvent(now, AuditAction.DECIDE, session.username, result=AuditResult.DENIED))
+                return _render_commerce_page(
+                    session, store,
+                    entity_filter="all", mode_filter="all", status_filter="all",
+                    error_notice="停新售后端与数据源均未接入，操作未生效（未写入模拟状态）。",
+                    status_code=503,
                 )
             except PauseCallbackError:
                 with auth.store.locked():
