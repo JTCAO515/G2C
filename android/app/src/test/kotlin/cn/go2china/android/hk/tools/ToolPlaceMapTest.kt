@@ -122,7 +122,11 @@ class ToolPlaceMapTest {
         assertEquals("GCJ-02", target.crs)
         assertEquals(39.916527, target.latitude, 0.0)
         assertEquals(116.397128, target.longitude, 0.0)
-        assertTrue(target.geoUri.startsWith("geo:39.916527,116.397128?q=39.916527,116.397128("))
+        assertEquals(
+            "geo:39.916527,116.397128?q=39.916527,116.397128(故宫博物院)",
+            target.geoUri,
+        )
+        assertFalse(target.geoUri.contains('%'))
         assertTrue(MapNavigationHandoff.isSafeGeoUri(target.geoUri))
 
         val decodedUri = URLDecoder.decode(target.geoUri, StandardCharsets.UTF_8.name())

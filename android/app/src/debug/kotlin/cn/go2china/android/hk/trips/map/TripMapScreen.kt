@@ -177,9 +177,16 @@ internal fun TripMapScreen(
     DisposableEffect(activityForLifecycle, controller) {
         val lifecycle = activityForLifecycle?.lifecycle
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_STOP || event == Lifecycle.Event.ON_PAUSE) {
-                controller.cancelPendingForLifecycle()
-                syncLocationSnapshot()
+            when (event) {
+                Lifecycle.Event.ON_PAUSE -> {
+                    controller.onHostPaused()
+                    syncLocationSnapshot()
+                }
+                Lifecycle.Event.ON_STOP -> {
+                    controller.cancelPendingForLifecycle()
+                    syncLocationSnapshot()
+                }
+                else -> Unit
             }
         }
         lifecycle?.addObserver(observer)
