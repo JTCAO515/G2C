@@ -15,6 +15,8 @@ public enum PrivacySummary {
     }
 
     public static let policyURL = "https://go2china.space/privacy"
+    public static let currentVersion = "1.8"
+    public static let currentEffectiveDate = "2026-12-21"
 
     public static func title(_ language: ShellLanguage) -> String {
         switch language {
@@ -37,6 +39,46 @@ public enum PrivacySummary {
         case .russian: "Конфиденциальность 1.8 · Аватары, отзывы и предпросмотр маршрутов. При включении обмена новые сообщения содержат категории отключённых напоминаний, включая значения по умолчанию. Подробнее."
         case .spanish: "Privacidad 1.8 · Avatares, comentarios y vistas previas de rutas. Si activas compartir, los mensajes nuevos incluyen las categorías de recordatorios silenciados, incluso las predeterminadas. Más información."
         case .korean: "개인정보 1.8 · 아바타, 의견, 경로 미리보기 안내가 업데이트되었습니다. 공유를 선택하면 기본 꺼짐 항목을 포함한 음소거 알림 카테고리가 새 메시지에 포함됩니다. 자세히 보기."
+        }
+    }
+
+    /// Release-aware update notice aligned with `PrivacyPolicyRelease`.
+    /// Keeps the approved 1.8 notice verbatim when `release.version == currentVersion`.
+    public static func updateNotice(_ language: ShellLanguage, release: PrivacyPolicyRelease) -> String {
+        guard release.version != currentVersion else { return updateNotice(language) }
+        return switch language {
+        case .english: "Privacy Policy updated to \(release.version) (effective \(release.effectiveDate)). Read the summary for details."
+        case .chinese: "隐私政策已更新至 \(release.version)（生效日期：\(release.effectiveDate)）。查看摘要了解详情。"
+        case .french: "Politique de confidentialité mise à jour vers la version \(release.version) (effet le \(release.effectiveDate)). Consultez le résumé."
+        case .japanese: "プライバシーポリシーが \(release.version) に更新されました（発効日：\(release.effectiveDate)）。概要をご確認ください。"
+        case .russian: "Политика конфиденциальности обновлена до версии \(release.version) (вступает в силу \(release.effectiveDate)). Откройте краткий обзор."
+        case .spanish: "Política de privacidad actualizada a la versión \(release.version) (vigente desde el \(release.effectiveDate)). Consulta el resumen."
+        case .korean: "개인정보 처리방침이 \(release.version) 버전으로 업데이트되었습니다(시행일: \(release.effectiveDate)). 요약에서 자세히 확인하세요."
+        }
+    }
+
+    public static func releaseHeading(_ language: ShellLanguage, release: PrivacyPolicyRelease) -> String {
+        switch language {
+        case .english: "Policy version \(release.version) · Effective \(release.effectiveDate)"
+        case .chinese: "政策版本 \(release.version) · 生效日期 \(release.effectiveDate)"
+        case .french: "Version \(release.version) · En vigueur le \(release.effectiveDate)"
+        case .japanese: "ポリシー \(release.version) · 発効日 \(release.effectiveDate)"
+        case .russian: "Версия политики \(release.version) · С \(release.effectiveDate)"
+        case .spanish: "Versión \(release.version) · Vigente desde \(release.effectiveDate)"
+        case .korean: "정책 버전 \(release.version) · 시행일 \(release.effectiveDate)"
+        }
+    }
+
+    /// Honest notice when an injected or remote policy release is newer than this build's bundled summary copy.
+    public static func releaseMismatchNote(_ language: ShellLanguage, release: PrivacyPolicyRelease) -> String {
+        switch language {
+        case .english: "Version \(release.version) is newer than this app’s bundled summary (\(currentVersion)). Review the full policy at \(policyURL)."
+        case .chinese: "当前提示版本 \(release.version) 新于本机内置摘要（\(currentVersion)）。请前往 \(policyURL) 查看完整政策。"
+        case .french: "La version \(release.version) est plus récente que le résumé intégré (\(currentVersion)). Consultez la politique complète sur \(policyURL)."
+        case .japanese: "バージョン \(release.version) はアプリ内蔵の概要（\(currentVersion)）より新しい版です。全文は \(policyURL) でご確認ください。"
+        case .russian: "Версия \(release.version) новее встроенного обзора (\(currentVersion)). Полный текст доступен на \(policyURL)."
+        case .spanish: "La versión \(release.version) es más reciente que el resumen integrado (\(currentVersion)). Consulta la política completa en \(policyURL)."
+        case .korean: "버전 \(release.version)은 앱 내장 요약(\(currentVersion))보다 최신입니다. 전체 방침은 \(policyURL)에서 확인하세요."
         }
     }
 

@@ -16,6 +16,9 @@ struct DemoBetaRootView: View {
     @State private var showsOffline = false
     /// #1883: the setup steps cover Chat, so the emergency-help button shows over them.
     @State private var showsProfileSetup = false
+    /// #2947: per-account privacy policy version tracking and major-change reconsent gate.
+    @State private var privacyPolicyStore = PrivacyPolicyVersionStore()
+    @State private var showsPrivacyPolicyUpdateSheet = false
     var body: some View {
         ZStack {
             Group {
@@ -92,8 +95,20 @@ struct DemoBetaRootView: View {
                     })))
                 .safeAreaInset(edge: .top, spacing: 0) {
                     PrivacyUpdateNotice(language: shell.language,
-                                        visible: sessionReady && !handoff.holdsSignIn && !showsProfileSetup)
+                                        store: privacyPolicyStore,
+                                        accountKey: privacyPolicyAccountKey,
+                                        visible: sessionReady && !handoff.holdsSignIn && !showsProfileSetup,
+                                        onReviewMajorUpdate: { showsPrivacyPolicyUpdateSheet = true })
                 }
+                .environment(\.privacyPolicyVersionStore, privacyPolicyStore)
+                .environment(\.privacyPolicyAccountKey, privacyPolicyAccountKey)
+                .modifier(PrivacyPolicyUpdateHost(
+                    language: shell.language,
+                    store: privacyPolicyStore,
+                    accountKey: privacyPolicyAccountKey,
+                    visible: sessionReady && !handoff.holdsSignIn && !showsProfileSetup,
+                    isPresented: $showsPrivacyPolicyUpdateSheet
+                ))
                 .id(root.lioPresentationID)
                 .lioProfileSetup(client: trip.lioProfileSetup, avatar: trip.lioAvatar, ready: sessionReady,
                                  presenting: $showsProfileSetup, signOut: signOut,
@@ -217,17 +232,30 @@ struct DemoBetaRootView: View {
         return root.trip === root.lioRetainedTrip
     }
 
+    private var privacyPolicyAccountKey: String? {
+        root.lioWakeScope.map {
+            PrivacyPolicyVersionPolicy.accountKey(environment: $0.environment, account: $0.account)
+        }
+    }
+
 }
 
 /// Also reaches returning accounts that resume without seeing the sign-in links.
 /// Dismissal belongs to this presentation only. It never changes a permission.
+/// When a major update or reconsent release is active (#2947), shows the versioned gate banner instead.
 private struct PrivacyUpdateNotice: View {
     let language: ShellLanguage
+    let store: PrivacyPolicyVersionStore
+    let accountKey: String?
     let visible: Bool
+    let onReviewMajorUpdate: () -> Void
     @State private var dismissed = false
 
     var body: some View {
-        if visible && !dismissed {
+        if visible && store.shouldPresentUpdate(for: accountKey) {
+            PrivacyPolicyUpdateBanner(language: language, store: store, accountKey: accountKey,
+                                      onReview: onReviewMajorUpdate)
+        } else if visible && !dismissed {
             HStack(spacing: 8) {
                 Link(PrivacySummary.updateNotice(language), destination: URL(string: PrivacySummary.policyURL)!)
                     .font(.footnote)
