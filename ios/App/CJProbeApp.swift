@@ -520,7 +520,8 @@ struct LioLanguagePicker: View {
                         .accessibilityHidden(true)
                 }
             }
-            .frame(minHeight: 44)
+            .padding(.vertical, showsIcon ? 4 : 0)
+            .frame(maxWidth: showsIcon ? .infinity : nil, minHeight: 44, alignment: .leading)
             .contentShape(Rectangle())
         }
         .accessibilityLabel(shell.language.text("Language", "语言"))

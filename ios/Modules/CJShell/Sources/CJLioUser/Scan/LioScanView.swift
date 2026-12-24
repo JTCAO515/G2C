@@ -27,6 +27,7 @@ struct LioScanView: View {
     @State private var previewAssetID: UUID?
     @State private var previewDecodeFailed = false
     @State private var showsGiftWithoutPhoto = false
+    @State private var showsTaxRefundSheet = false
 
     init(
         language: LioLanguage,
@@ -65,6 +66,7 @@ struct LioScanView: View {
                     captureCard
                     if session.mode == .shop {
                         shopGiftShortcutCard
+                        shopTaxRefundShortcutCard
                     }
                 }
                 if let notice = session.lastNotice ?? mediaError {
@@ -177,6 +179,16 @@ struct LioScanView: View {
                     barcodes: asset.detectedBarcodes,
                     canOpenFaceToFace: dependencies.canOpenFaceToFace
                 )
+            }
+        }
+        .sheet(isPresented: $showsTaxRefundSheet) {
+            NavigationStack {
+                LioTaxRefundCalculatorView(language: language)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(language.text("Done", "完成")) { showsTaxRefundSheet = false }
+                        }
+                    }
             }
         }
     }
@@ -416,6 +428,7 @@ struct LioScanView: View {
                     onShowInquiryCard: { sheetState.showsShopInquiryCard = true }
                 )
             }
+            shopTaxRefundShortcutCard
         }
     }
 
@@ -613,6 +626,33 @@ struct LioScanView: View {
         .padding(LioTheme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+    }
+
+    private var shopTaxRefundShortcutCard: some View {
+        Button {
+            showsTaxRefundSheet = true
+        } label: {
+            HStack(spacing: LioTheme.Spacing.xs) {
+                Label(
+                    language.text("11% Departure tax refund calculator", "11% 离境即买即退计算器"),
+                    systemImage: "percent"
+                )
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(LioTheme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .accessibilityHidden(true)
+            }
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .padding(LioTheme.Spacing.md)
+            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+            .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("lio.scan.shop.tax-refund")
     }
 
     private func revokeAndClear() {

@@ -155,6 +155,7 @@ struct LioAttractionBookingDetail: View {
     @State private var scheduled = false
     @State private var notice: String?
     @State private var working = false
+    @State private var safariTarget: LioSafariDestination?
 
     init(rule: LioAttractionBookingRule, language: LioLanguage, reminders: LioAttractionReminderScheduler,
          today: Date = .now, visit: Date? = nil) {
@@ -181,6 +182,7 @@ struct LioAttractionBookingDetail: View {
             .task(id: request?.id) {
                 if let id = request?.id { scheduled = await reminders.isScheduled(id) } else { scheduled = false }
             }
+            .lioInAppSafari(item: $safariTarget, language: language)
     }
 
     var content: some View {
@@ -666,52 +668,77 @@ struct LioAttractionBookingDetail: View {
     }
 
     private var links: some View {
-        let partners = LioAttractionPartner.links(for: rule)
+        let partners = LioAttractionPartner.affiliateLinks(for: rule)
+        let hasActiveAffiliate = partners.contains(where: \.affiliateActive)
         return VStack(alignment: .leading, spacing: 10) {
-            Link(destination: rule.officialChannel.url) {
-                Label(
-                    LioTripLocaleCopy.pick(
-                        language,
-                        en: "Book on \(rule.officialChannel.nameEN)",
-                        zh: "去\(rule.officialChannel.nameZH)预约",
-                        fr: "Réserver sur \(rule.officialChannel.nameEN)",
-                        ja: "\(rule.officialChannel.nameZH)で予約",
-                        ru: "Бронировать: \(rule.officialChannel.nameEN)",
-                        es: "Reservar en \(rule.officialChannel.nameEN)",
-                        ko: "\(rule.officialChannel.nameZH)에서 예약"
-                    ),
-                    systemImage: "arrow.up.right.square"
+            Button {
+                safariTarget = LioSafariDestination.official(
+                    url: rule.officialChannel.url,
+                    name: rule.officialChannel.name(language),
+                    language: language
                 )
-                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            } label: {
+                HStack(spacing: LioTheme.Spacing.xs) {
+                    Label(
+                        LioTripLocaleCopy.pick(
+                            language,
+                            en: "Book on \(rule.officialChannel.nameEN)",
+                            zh: "去\(rule.officialChannel.nameZH)预约",
+                            fr: "Réserver sur \(rule.officialChannel.nameEN)",
+                            ja: "\(rule.officialChannel.nameZH)で予約",
+                            ru: "Бронировать: \(rule.officialChannel.nameEN)",
+                            es: "Reservar en \(rule.officialChannel.nameEN)",
+                            ko: "\(rule.officialChannel.nameZH)에서 예약"
+                        ),
+                        systemImage: "arrow.up.right.square"
+                    )
+                    Spacer(minLength: 4)
+                    LioChannelDisclosureBadge(isOfficial: true, language: language)
+                }
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
             // #2810 (spec §2): porcelain links; the reminder button stays this page's one vermilion action.
             .lioExternalLink()
             .accessibilityIdentifier("lio.booking.official")
             ForEach(partners, id: \.url) { link in
-                Link(destination: link.url) {
-                    let partnerName = link.partner.name(language)
-                    Label(
-                        LioTripLocaleCopy.pick(
-                            language,
-                            en: "Tickets on \(partnerName)",
-                            zh: "在 \(partnerName) 看门票",
-                            fr: "Billets sur \(partnerName)",
-                            ja: "\(partnerName) でチケットを見る",
-                            ru: "Билеты на \(partnerName)",
-                            es: "Entradas en \(partnerName)",
-                            ko: "\(partnerName)에서 티켓 보기"
-                        ),
-                        systemImage: "ticket"
-                    )
-                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                Button {
+                    safariTarget = LioSafariDestination.make(from: link, language: language)
+                } label: {
+                    let partnerName = link.partner.displayName(language)
+                    HStack(spacing: LioTheme.Spacing.xs) {
+                        Label(
+                            LioTripLocaleCopy.pick(
+                                language,
+                                en: "Tickets on \(partnerName)",
+                                zh: "在 \(partnerName) 看门票",
+                                fr: "Billets sur \(partnerName)",
+                                ja: "\(partnerName) でチケットを見る",
+                                ru: "Билеты на \(partnerName)",
+                                es: "Entradas en \(partnerName)",
+                                ko: "\(partnerName)에서 티켓 보기"
+                            ),
+                            systemImage: "ticket"
+                        )
+                        Spacer(minLength: 4)
+                        LioChannelDisclosureBadge(
+                            isOfficial: false,
+                            language: language,
+                            affiliateActive: link.affiliateActive
+                        )
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
                 .lioExternalLink()
                 .accessibilityIdentifier("lio.booking.partner")
             }
             Text(LioAttractionPartner.paymentNote(language, for: rule))
                 .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
-            if !partners.isEmpty, let disclosure = LioAttractionPartner.disclosure(language) {
+            if hasActiveAffiliate, let disclosure = LioAttractionPartner.disclosure(language, affiliate: true) {
                 Text(disclosure).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }

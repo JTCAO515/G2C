@@ -89,6 +89,14 @@ struct LioLocalSupportView: View {
         VStack(alignment: .leading, spacing: 10) {
             heading(language.text("Show and find help", "出示与求助"))
             helpCard
+            NavigationLink {
+                LioAntiScamGuideView(language: language)
+            } label: {
+                linkCard(language.text("Anti-scam & 110 cards", "防骗预警与拒绝卡"), symbol: "shield.lefthalf.filled",
+                         detail: language.text("Offline alerts, refusal & police cards", "离线防骗提醒、拒绝卡与 110 沟通卡"))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("lio.support.antiscam")
             if LioLocalAddressFeature.enabledInBuild, let nearbyService {
                 whereAmI(nearbyService)
             }

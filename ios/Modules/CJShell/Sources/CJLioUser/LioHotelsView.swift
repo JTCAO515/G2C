@@ -10,6 +10,7 @@ struct LioHotelsView: View {
     @State private var searchForm = LioHotelFormState()
     @State private var reviewLink: LioHotelLink?
     @State private var notice: String?
+    @State private var safariTarget: LioSafariDestination?
     @Environment(\.scenePhase) private var scenePhase
 
     private var draft: LioHotelFormState.Draft { searchForm.draft }
@@ -76,6 +77,7 @@ struct LioHotelsView: View {
             guard let pending else { return }
             await perform(pending)
         }
+        .lioInAppSafari(item: $safariTarget, language: language)
     }
 
     private var form: some View {
@@ -206,11 +208,13 @@ struct LioHotelsView: View {
 
     private func open(_ url: URL, for operation: Operation) async {
         guard isCurrent(operation), UIApplication.shared.applicationState == .active else { return }
-        let opened = await service.open(url)
-        guard isCurrent(operation) else { return }
-        if !opened {
-            notice = language.text("Couldn’t open Trip.com. Try again.", "暂时无法打开 Trip.com，请重试。")
+        if let attributed = LioAffiliateLinkBuilder.buildHotelLink(url: url, affiliateAlreadyServerSide: nil),
+           let destination = LioSafariDestination.make(from: attributed, language: language) {
+            safariTarget = destination
+            return
         }
+        guard isCurrent(operation) else { return }
+        notice = language.text("Couldn’t open Trip.com. Try again.", "暂时无法打开 Trip.com，请重试。")
     }
 }
 #endif

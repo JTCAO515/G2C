@@ -437,7 +437,7 @@ private struct LioTransportBookingCard: View {
                     links: intent.links,
                     prominentPrimary: !compact
                 )
-                if intent.showsDisclosure {
+                if intent.showsDisclosure || LioTransportLinks.affiliateBooking(intent.mode, query: intent.query, language: language).contains(where: \.affiliateActive) {
                     Text(LioTransportCopy.disclosure(language))
                         .font(.footnote)
                         .foregroundStyle(LioTheme.inkSecondary)
@@ -590,18 +590,35 @@ private struct LioTransportBookingButtons: View {
     let mode: LioTransportMode
     let links: [LioTransportBookingLink]
     var prominentPrimary: Bool = true
-    @Environment(\.openURL) private var openURL
+    @State private var safariTarget: LioSafariDestination?
 
     var body: some View {
         if !links.isEmpty {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                 ForEach(Array(links.enumerated()), id: \.offset) { index, link in
                     let isPrimary = prominentPrimary && index == 0
-                    Button { openURL(link.url) } label: {
-                        HStack {
+                    let attributed = LioAffiliateLinkBuilder.buildTransportLink(link, mode: mode)
+                    let isOfficial = attributed?.isOfficial ?? (link.provider == .railway12306)
+                    let affiliateActive = attributed?.affiliateActive ?? link.affiliate
+                    Button {
+                        if let attributed,
+                           let destination = LioSafariDestination.make(from: attributed, language: language) {
+                            safariTarget = destination
+                        } else if let fallback = (isOfficial
+                            ? LioSafariDestination.official(url: link.url, name: link.provider.label(language), language: language)
+                            : LioSafariDestination.partner(url: link.url, name: link.provider.label(language), affiliateActive: affiliateActive, language: language)) {
+                            safariTarget = fallback
+                        }
+                    } label: {
+                        HStack(spacing: LioTheme.Spacing.xs) {
                             Text(LioBigTransportCopy.bookOnProvider(link.provider.label(language), language))
                                 .font(prominentPrimary ? .headline : .subheadline.weight(.semibold))
                             Spacer()
+                            LioChannelDisclosureBadge(
+                                isOfficial: isOfficial,
+                                language: language,
+                                affiliateActive: affiliateActive
+                            )
                             Image(systemName: "arrow.up.right.square").accessibilityHidden(true)
                         }
                         .foregroundStyle(isPrimary ? LioTheme.onVermilion : LioTheme.ink)
@@ -616,6 +633,7 @@ private struct LioTransportBookingButtons: View {
                     .accessibilityIdentifier("lio.transport.book.\(mode.rawValue).\(index)")
                 }
             }
+            .lioInAppSafari(item: $safariTarget, language: language)
         }
     }
 }

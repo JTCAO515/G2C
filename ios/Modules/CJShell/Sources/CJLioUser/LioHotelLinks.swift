@@ -78,6 +78,20 @@ struct LioHotelLink: Sendable {
 
     let destination: URL
     let unappliedFilters: [Filter]
+
+    /// L1-attributed hotel link presentation (keeps opaque relay hand-off paths untouched).
+    func affiliatePresentation(
+        affiliateAlreadyServerSide: Bool? = nil,
+        config: LioAffiliateConfig = .fromBundle(),
+        subID: String? = nil
+    ) -> LioAffiliateLinkResult? {
+        LioAffiliateLinkBuilder.buildHotelLink(
+            url: destination,
+            affiliateAlreadyServerSide: affiliateAlreadyServerSide,
+            config: config,
+            subID: subID
+        )
+    }
 }
 
 struct LioHotelService {

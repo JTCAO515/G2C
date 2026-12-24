@@ -246,16 +246,22 @@ private struct LioCanvasCard: ViewModifier {
     }
 }
 
-/// A list section title. On the Ask Lio background the system's grey is too light, so it takes the glass chrome's ink.
+/// A list or card-group section title. Uses `LioTheme.ink` so contrast stays WCAG AA/AAA on both
+/// `paper` (avoiding system `.secondary` at 3.4:1) and the glowing Ask Lio canvas (avoiding
+/// `LioGlassPalette.ink` dipping below 4.5:1 on peak light glows).
 struct LioSectionHeader: View {
     let title: String
-    @Environment(\.lioAskLioCanvas) private var askLioCanvas
 
     init(_ title: String) { self.title = title }
 
     var body: some View {
         Text(title)
-            .foregroundStyle(askLioCanvas ? AnyShapeStyle(LioGlassPalette.ink) : AnyShapeStyle(.secondary))
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(LioTheme.ink)
+            .textCase(nil)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityAddTraits(.isHeader)
     }
 }
 
