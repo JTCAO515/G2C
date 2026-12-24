@@ -90,6 +90,7 @@ public struct LioMeRowIcon: View {
     public var body: some View {
         Image(systemName: symbol)
             .font(.body.weight(.semibold))
+            .dynamicTypeSize(...DynamicTypeSize.xLarge)
             .foregroundStyle(LioTheme.ink)
             .frame(width: 36, height: 36)
             .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
