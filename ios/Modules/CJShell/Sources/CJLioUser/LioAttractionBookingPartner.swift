@@ -61,4 +61,18 @@ enum LioAttractionPartner: Sendable, Equatable {
     static func disclosure(_ language: LioLanguage, affiliate: Bool = affiliateLinks) -> String? {
         affiliate ? LioHotelResults.disclosure(language) : nil
     }
+
+    /// L1-attributed partner links via `LioAffiliateLinkBuilder`.
+    /// Enforces `officialOnly` strictly and downgrades to plain public URLs (`affiliateActive = false`)
+    /// when no affiliate ID is configured.
+    static func affiliateLinks(
+        for rule: LioAttractionBookingRule,
+        config: LioAffiliateConfig = .fromBundle(),
+        subID: String? = nil
+    ) -> [LioAffiliateLinkResult] {
+        guard rule.partnerLinks, !officialOnly.contains(rule.id) else { return [] }
+        return links(for: rule).compactMap { link in
+            LioAffiliateLinkBuilder.buildAttractionLink(for: rule, link: link, config: config, subID: subID)
+        }
+    }
 }

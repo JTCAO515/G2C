@@ -1475,6 +1475,7 @@ private struct LioTrainLookupSection: View {
     @State private var trainProblem: LioTrainLookup.Problem?
     @State private var trainNumber: String?
     @State private var copied = false
+    @State private var safariTarget: LioSafariDestination?
 
     init(language: LioLanguage, initialTrain: String?) {
         self.language = language
@@ -1523,6 +1524,7 @@ private struct LioTrainLookupSection: View {
                 .foregroundStyle(LioTheme.inkSecondary)
                 .accessibilityIdentifier("lio.bigtransport.trainreason")
         }
+        .lioInAppSafari(item: $safariTarget, language: language)
     }
 
     private func checkTrain() {
@@ -1556,16 +1558,40 @@ private struct LioTrainLookupSection: View {
                 .frame(minHeight: 44)
             }
             .accessibilityIdentifier("lio.bigtransport.traincopy")
-            Link(destination: LioTrainLookup.byNumberURL) {
-                Label(language.text("Open 12306 train lookup", "打开 12306 查车次"), systemImage: "arrow.up.right.square")
-                    .frame(minHeight: 44)
+            Button {
+                safariTarget = LioSafariDestination.official(
+                    url: LioTrainLookup.byNumberURL,
+                    name: LioTransportBookingLink.Provider.railway12306.label(language),
+                    language: language
+                )
+            } label: {
+                HStack(spacing: LioTheme.Spacing.xs) {
+                    Label(language.text("Open 12306 train lookup", "打开 12306 查车次"), systemImage: "arrow.up.right.square")
+                    Spacer(minLength: 4)
+                    LioChannelDisclosureBadge(isOfficial: true, language: language)
+                }
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
             .lioExternalLink()
             .accessibilityIdentifier("lio.bigtransport.trainlink")
-            Link(destination: LioTrainLookup.englishURL) {
-                Label(language.text("12306 in English", "12306 英文入口"), systemImage: "globe")
-                    .frame(minHeight: 44)
+            Button {
+                safariTarget = LioSafariDestination.official(
+                    url: LioTrainLookup.englishURL,
+                    name: LioTransportBookingLink.Provider.railway12306.label(language),
+                    language: language
+                )
+            } label: {
+                HStack(spacing: LioTheme.Spacing.xs) {
+                    Label(language.text("12306 in English", "12306 英文入口"), systemImage: "globe")
+                    Spacer(minLength: 4)
+                    LioChannelDisclosureBadge(isOfficial: true, language: language)
+                }
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
             .lioExternalLink()
             .accessibilityIdentifier("lio.bigtransport.trainlinken")
         }
@@ -1585,6 +1611,7 @@ struct LioTransportHubsView: View {
     @State private var city: String
     @State private var expanded: Set<String>
     @State private var driver: LioHubPlace?
+    @State private var safariTarget: LioSafariDestination?
 
     init(language: LioLanguage, pack: LioHubPack, focus: String?) {
         self.init(language: language, pack: pack, focus: focus, initialCity: nil, focusNameZH: nil, preferredKind: nil)
@@ -1652,6 +1679,7 @@ struct LioTransportHubsView: View {
                 identifierPrefix: "lio.bigtransport.driver"
             )
         }
+        .lioInAppSafari(item: $safariTarget, language: language)
     }
 
     @ViewBuilder private var hubSections: some View {
@@ -1750,10 +1778,21 @@ struct LioTransportHubsView: View {
             }
             .accessibilityIdentifier("lio.bigtransport.hubdriver.\(hub.id)")
             if let url = hub.officialURL {
-                Link(destination: url) {
-                    Label(language.text("Official page", "官方页面"), systemImage: "arrow.up.right.square")
-                        .frame(minHeight: 44)
+                Button {
+                    safariTarget = LioSafariDestination.official(
+                        url: url,
+                        name: hub.name(language),
+                        language: language
+                    )
+                } label: {
+                    HStack(spacing: LioTheme.Spacing.xs) {
+                        Label(language.text("Official page", "官方页面"), systemImage: "arrow.up.right.square")
+                        LioChannelDisclosureBadge(isOfficial: true, language: language)
+                    }
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
                 .lioExternalLink()
             }
             if let checked = hub.checkedOn {

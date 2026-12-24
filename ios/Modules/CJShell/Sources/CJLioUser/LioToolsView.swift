@@ -213,6 +213,7 @@ struct LioToolsView: View {
                     } else {
                         grid(cards, grouped: false)
                     }
+                    travelEssentialsSection
                 }
                 .padding(.horizontal, LioTheme.Spacing.md)
                 .padding(.vertical, 18)
@@ -503,6 +504,78 @@ struct LioToolsView: View {
                 .contentShape(Rectangle())
             }
         }
+    }
+
+    private var travelEssentialsSection: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            heading(language.text("Travel essentials", "出行实用工具"))
+                .accessibilityIdentifier("lio.tools.essentials.title")
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: LioTheme.Spacing.xs), count: columnCount), spacing: LioTheme.Spacing.xs) {
+                essentialLink(
+                    title: language.text("eSIM", "上网卡"),
+                    subtitle: language.text("Check & install guide", "兼容性自检与安装"),
+                    symbol: "esim",
+                    id: "lio.tools.essential.esim"
+                ) {
+                    LioESIMStoreView(language: language)
+                }
+                essentialLink(
+                    title: language.text("Payment check", "支付体检"),
+                    subtitle: language.text("Card setup & ATM tips", "外卡绑卡与取现"),
+                    symbol: "checkmark.shield",
+                    id: "lio.tools.essential.payment-check"
+                ) {
+                    LioPaymentReadinessView(language: language)
+                }
+                essentialLink(
+                    title: language.text("Anti-scam & 110", "防骗与拒绝卡"),
+                    subtitle: language.text("Offline alerts & help", "离线预警与 110 卡"),
+                    symbol: "shield.lefthalf.filled",
+                    id: "lio.tools.essential.antiscam"
+                ) {
+                    LioAntiScamGuideView(language: language)
+                }
+                essentialLink(
+                    title: language.text("Tax refund", "离境退税"),
+                    subtitle: language.text("11% (~9% net) tool", "即买即退估算"),
+                    symbol: "percent",
+                    id: "lio.tools.essential.tax-refund"
+                ) {
+                    LioTaxRefundCalculatorView(language: language)
+                }
+            }
+        }
+    }
+
+    private func essentialLink<Destination: View>(
+        title: String,
+        subtitle: String,
+        symbol: String,
+        id: String,
+        @ViewBuilder destination: () -> Destination
+    ) -> some View {
+        NavigationLink(destination: destination) {
+            VStack(alignment: .leading, spacing: 4) {
+                Image(systemName: symbol)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(LioGlassPalette.ink)
+                    .accessibilityHidden(true)
+                Text(title)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(LioTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(subtitle)
+                    .font(.caption2)
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(LioTheme.Spacing.sm)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+        }
+        .buttonStyle(LioToolCardStyle())
+        .accessibilityIdentifier(id)
     }
 
     private func heading(_ title: String) -> some View {

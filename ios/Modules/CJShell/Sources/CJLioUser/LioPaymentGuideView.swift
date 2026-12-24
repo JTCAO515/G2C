@@ -8,6 +8,15 @@ struct LioPaymentGuideView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: LioTheme.Spacing.sm) {
+                NavigationLink {
+                    LioPaymentReadinessView(language: language)
+                } label: {
+                    LioPaymentGuideRow(title: language.text("Payment readiness check", "支付开通分步体检")) {
+                        LioGlyphBadge("钱", symbol: "checkmark.shield.fill", size: .header, tint: .porcelain)
+                    }
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("lio.payment.readiness")
                 // R1 (#2677): each row says where it goes (its own pictogram, a chevron), like the hub rows around it.
                 ForEach(LioPaymentGuideProvider.allCases) { provider in
                     NavigationLink {

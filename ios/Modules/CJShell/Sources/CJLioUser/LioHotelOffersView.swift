@@ -42,6 +42,7 @@ struct LioHotelOffersView: View {
     @State private var problem: String?
     @State private var driverPlace: LioTaxiPlace?
     @State private var bookingNotice: String?
+    @State private var safariTarget: LioSafariDestination?
     /// Back to Hotel (#1573): set only when `G2CShowCardEnabled` is on, so the button is hidden otherwise.
     @Environment(\.lioReturnHotelStore) private var returnHotelStore
     @Environment(\.lioReturnHotelModel) private var returnHotelModel
@@ -127,6 +128,7 @@ struct LioHotelOffersView: View {
         .fullScreenCover(item: $driverPlace) { place in
             LioTaxiDriverCard(language: language, place: place)
         }
+        .lioInAppSafari(item: $safariTarget, language: language)
     }
 
     // MARK: - Form
@@ -300,6 +302,16 @@ struct LioHotelOffersView: View {
                 .accessibilityIdentifier("lio.hotel-search.book")
             }
             .padding(.top, LioTheme.Spacing.xxs)
+            HStack {
+                if !stacked { Spacer(minLength: 0) }
+                LioChannelDisclosureBadge(
+                    isOfficial: false,
+                    language: language,
+                    affiliateActive: showsDisclosure
+                )
+                .accessibilityIdentifier("lio.hotel-search.book.badge")
+                if stacked { Spacer(minLength: 0) }
+            }
             if let returnHotelStore {
                 // Its own row: "Show the driver" and "Book" already fill the width in English (hotel line).
                 let saved = stayMark.isSaved(offer.taxiPlace.id)
@@ -414,9 +426,19 @@ struct LioHotelOffersView: View {
     private func book(_ offer: LioHotelOffer) async {
         guard UIApplication.shared.applicationState == .active else { return }
         bookingNotice = nil
-        if !(await finder.open(offer.booking)) {
-            bookingNotice = language.text("Couldn’t open Trip.com. Try again.", "暂时无法打开 Trip.com，请重试。")
+        let serverAffiliate: Bool? = {
+            if case .ready(let found) = phase { return found.affiliateLinks }
+            return nil
+        }()
+        if let attributed = LioAffiliateLinkBuilder.buildHotelLink(
+            url: offer.booking,
+            affiliateAlreadyServerSide: serverAffiliate
+        ),
+           let destination = LioSafariDestination.make(from: attributed, language: language) {
+            safariTarget = destination
+            return
         }
+        bookingNotice = language.text("Couldn’t open Trip.com. Try again.", "暂时无法打开 Trip.com，请重试。")
     }
 }
 
