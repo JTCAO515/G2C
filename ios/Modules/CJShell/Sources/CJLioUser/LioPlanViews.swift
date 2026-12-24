@@ -24,6 +24,7 @@ struct LioPlanCard: View {
                 .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
             Text(language.text("\(plan.days.count) days · \(plan.stopCount) stops", "\(plan.days.count) 天 · \(plan.stopCount) 个地点"))
                 .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                .lioNumericStyle(value: "\(plan.days.count)-\(plan.stopCount)")
             if flags[.unroll], let day = plan.itinerary.days.first, !day.stops.isEmpty {
                 LioChatTripStops(day: day, language: language)
             }
@@ -35,7 +36,7 @@ struct LioPlanCard: View {
         }
         .padding(LioTheme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("lio.plan.card")
     }

@@ -58,7 +58,7 @@ struct LioAnswerPlaceCards: View {
                         Button { choose(place.id) } label: {
                             label(for: place)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.lioHapticPressableCard)
                         .accessibilityLabel(spoken(place))
                         .accessibilityHint(LioPlaceBubbleCopy.mentionHint.text(language))
                         .accessibilityIdentifier("lio.answer.place.\(place.id)")
@@ -92,8 +92,8 @@ struct LioAnswerPlaceCards: View {
         .frame(width: LioTheme.PlaceImage.width, alignment: .topLeading)
         .frame(minHeight: LioTheme.PlaceImage.height, alignment: .topLeading)
         .foregroundStyle(LioTheme.ink)
-        .lioCard(outline)
         .clipShape(outline)
+        .lioElevatedCard(outline)
         .contentShape(outline)
     }
 
@@ -138,8 +138,8 @@ struct LioAnswerPlaceCards: View {
 extension LioTheme {
     fileprivate enum PlaceImage {
         static let width: CGFloat = 160
-        static let height: CGFloat = 200
-        static let artworkHeight: CGFloat = 120
+        static let height: CGFloat = 180
+        static let artworkHeight: CGFloat = 100
     }
 }
 #endif

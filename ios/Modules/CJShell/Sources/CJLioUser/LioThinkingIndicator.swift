@@ -153,10 +153,10 @@ struct LioThinkingIndicator: View {
             if redesignEyesEnabled {
                 LioEyes(state: phase.statusText == nil ? .idle : copy.gaze.eyesState, size: .inline)
                 if let text = phase.statusText {
-                    LioThinkingStatus(text: text, symbol: copy.symbol, animating: animating)
+                    LioHarnessStatusPill(text: text, symbol: copy.symbol, animating: animating)
                 }
             } else if let text = phase.statusText {
-                LioShimmerText(text: text, animating: animating)
+                LioHarnessStatusPill(text: text, symbol: nil, animating: animating)
             } else {
                 LioRisingDots(animating: animating)
             }
