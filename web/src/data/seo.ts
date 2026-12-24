@@ -166,7 +166,7 @@ export function buildHomeJsonLd(params: {
           width: 192,
           height: 192,
         },
-        email: PARTNERSHIP_EMAIL,
+        email: SUPPORT_EMAIL,
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District',
