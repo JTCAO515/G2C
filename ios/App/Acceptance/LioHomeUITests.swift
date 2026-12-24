@@ -1377,6 +1377,141 @@ import CryptoKit
         }
     }
 
+    func testMeAndSettingsPassAccessibilityAudit() throws {
+        continueAfterFailure = false
+        let configs: [(language: String, appearance: String, largest: Bool)] = [
+            ("en", "light", false),
+            ("en", "dark", false),
+            ("en", "light", true),
+            ("en", "dark", true),
+            ("zh-Hans", "light", false),
+            ("zh-Hans", "dark", false),
+            ("zh-Hans", "light", true),
+            ("zh-Hans", "dark", true),
+        ]
+        for config in configs {
+            let chinese = config.language == "zh-Hans"
+            let size = config.largest ? "UICTContentSizeCategoryAccessibilityXXXL" : "UICTContentSizeCategoryL"
+            let tag = "\(config.language)-\(config.appearance)-\(config.largest ? "AX5" : "L")"
+            let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+            app.launchArguments = [
+                "--lio-preview",
+                "-cj.ui.language.v1", config.language,
+                "-lio.ui.appearance.v1", config.appearance,
+                "-UIPreferredContentSizeCategoryName", size,
+            ]
+            app.launch()
+            defer { app.terminate() }
+
+            let me = app.tabBars.buttons[chinese ? "我的" : "Me"]
+            XCTAssertTrue(me.waitForExistence(timeout: 12), "[\(tag)] Me tab missing")
+            me.tap()
+            XCTAssertTrue(app.buttons["lio.me.memory"].waitForExistence(timeout: 8), "[\(tag)] My memory missing")
+            try app.auditOnceSettled(for: .all, exemptContrastUnderTabBarEdge: config.largest)
+            let meTopShot = XCTAttachment(screenshot: app.screenshot())
+            meTopShot.name = "Me-top-\(tag)"
+            meTopShot.lifetime = .keepAlways
+            add(meTopShot)
+
+            // Scroll so Previews / Go2China plans clear the translucent floating tab bar and are audited directly.
+            let plans = app.buttons["lio.me.subscription"]
+            let tabs = app.tabBars.firstMatch
+            for _ in 0..<8 {
+                if plans.exists && plans.frame.maxY <= tabs.frame.minY && plans.isHittable { break }
+                app.swipeUp()
+            }
+            XCTAssertTrue(plans.exists && plans.frame.maxY <= tabs.frame.minY, "[\(tag)] Go2China plans not clear of tab bar")
+            try app.auditOnceSettled(for: .all,
+                                     exemptContrastAboveNavigationBar: config.largest,
+                                     exemptContrastUnderTabBarEdge: config.largest)
+            let meBottomShot = XCTAttachment(screenshot: app.screenshot())
+            meBottomShot.name = "Me-bottom-\(tag)"
+            meBottomShot.lifetime = .keepAlways
+            add(meBottomShot)
+
+            showLioSettings(app)
+            let languagePicker = app.buttons["lio.language"]
+            let appearancePicker = app.buttons["lio.appearance"]
+            XCTAssertTrue(languagePicker.waitForExistence(timeout: 8), "[\(tag)] lio.language missing")
+            XCTAssertTrue(appearancePicker.waitForExistence(timeout: 8), "[\(tag)] lio.appearance missing")
+            XCTAssertGreaterThanOrEqual(languagePicker.frame.height, 44, "[\(tag)] lio.language height")
+            XCTAssertGreaterThanOrEqual(appearancePicker.frame.height, 44, "[\(tag)] lio.appearance height")
+            if config.largest {
+                XCTAssertGreaterThan(languagePicker.frame.height, 80, "[\(tag)] lio.language should scale at AX5")
+                XCTAssertGreaterThan(appearancePicker.frame.height, 80, "[\(tag)] lio.appearance should scale at AX5")
+            }
+            try app.auditOnceSettled(for: .all, exemptContrastUnderTabBarEdge: config.largest)
+            let settingsTopShot = XCTAttachment(screenshot: app.screenshot())
+            settingsTopShot.name = "Settings-top-\(tag)"
+            settingsTopShot.lifetime = .keepAlways
+            add(settingsTopShot)
+
+            if config.largest {
+                // Scroll so Privacy summary and ICP Filing No. clear the floating tab bar and are audited directly.
+                let icp = app.descendants(matching: .any)["lio.me.icp-filing"].firstMatch
+                let settingsTabs = app.tabBars.firstMatch
+                for _ in 0..<8 {
+                    if icp.exists && icp.frame.maxY <= settingsTabs.frame.minY && icp.isHittable { break }
+                    app.swipeUp()
+                }
+                XCTAssertTrue(icp.exists && icp.frame.maxY <= settingsTabs.frame.minY, "[\(tag)] ICP row not clear of tab bar")
+                try app.auditOnceSettled(for: .all,
+                                         exemptContrastAboveNavigationBar: true,
+                                         exemptContrastUnderTabBarEdge: true)
+                let settingsBottomShot = XCTAttachment(screenshot: app.screenshot())
+                settingsBottomShot.name = "Settings-bottom-\(tag)"
+                settingsBottomShot.lifetime = .keepAlways
+                add(settingsBottomShot)
+            }
+
+            app.terminate()
+        }
+
+        // Launch without UserDefaults argument overrides so @AppStorage / ShellLanguage writes aren't shadowed.
+        let interactiveApp = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        interactiveApp.launchArguments = ["--lio-preview"]
+        interactiveApp.launch()
+        defer { interactiveApp.terminate() }
+        showLioSettings(interactiveApp)
+        let appearancePicker = interactiveApp.buttons["lio.appearance"]
+        let languagePicker = interactiveApp.buttons["lio.language"]
+        XCTAssertTrue(appearancePicker.waitForExistence(timeout: 8))
+        XCTAssertTrue(languagePicker.waitForExistence(timeout: 8))
+
+        appearancePicker.tap()
+        let darkOption = interactiveApp.buttons["Dark"]
+        XCTAssertTrue(darkOption.waitForExistence(timeout: 4))
+        darkOption.tap()
+        let darkUpdated = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label CONTAINS %@", "Dark"), object: appearancePicker
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [darkUpdated], timeout: 5), .completed, appearancePicker.debugDescription)
+
+        appearancePicker.tap()
+        let systemOption = interactiveApp.buttons["System"]
+        XCTAssertTrue(systemOption.waitForExistence(timeout: 4))
+        systemOption.tap()
+        let systemUpdated = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label CONTAINS %@", "System"), object: appearancePicker
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [systemUpdated], timeout: 5), .completed, appearancePicker.debugDescription)
+
+        languagePicker.tap()
+        let zhOption = interactiveApp.buttons["简体中文"]
+        XCTAssertTrue(zhOption.waitForExistence(timeout: 4))
+        zhOption.tap()
+        XCTAssertTrue(languagePicker.wait(for: \.label, toEqual: "语言", timeout: 5))
+        XCTAssertEqual(languagePicker.value as? String, "简体中文")
+
+        languagePicker.tap()
+        let enOption = interactiveApp.buttons["English"]
+        XCTAssertTrue(enOption.waitForExistence(timeout: 4))
+        enOption.tap()
+        XCTAssertTrue(languagePicker.wait(for: \.label, toEqual: "Language", timeout: 5))
+        XCTAssertEqual(languagePicker.value as? String, "English")
+        interactiveApp.terminate()
+    }
+
     func testOpeningGreetingReturnsAfterBackgroundWithoutResettingTheChat() {
         continueAfterFailure = false
         for language in ["en", "zh-Hans"] {

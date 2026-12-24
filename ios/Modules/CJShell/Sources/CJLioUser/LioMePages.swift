@@ -1007,7 +1007,7 @@ public struct LioMeLanguagePicker: View {
                 }
             }
             .padding(.vertical, 4)
-            .frame(minHeight: 44)
+            .frame(maxWidth: showsIcon ? .infinity : nil, minHeight: 44, alignment: .leading)
             .contentShape(Rectangle())
         }
         .accessibilityLabel(title)
@@ -1038,23 +1038,28 @@ struct LioMeBilingual: View {
     let localized: String?
     var font: Font = .body
     var color: Color = LioTheme.ink
+    var secondaryColor: Color = LioTheme.inkSecondary
 
-    init(_ language: LioLanguage, _ en: String, _ zh: String, font: Font = .body, color: Color = LioTheme.ink) {
+    init(_ language: LioLanguage, _ en: String, _ zh: String, font: Font = .body,
+         color: Color = LioTheme.ink, secondaryColor: Color = LioTheme.inkSecondary) {
         self.language = language
         self.en = en
         self.zh = zh
         self.localized = nil
         self.font = font
         self.color = color
+        self.secondaryColor = secondaryColor
     }
 
-    init(_ language: LioLanguage, _ copy: LioMeText, font: Font = .body, color: Color = LioTheme.ink) {
+    init(_ language: LioLanguage, _ copy: LioMeText, font: Font = .body,
+         color: Color = LioTheme.ink, secondaryColor: Color = LioTheme.inkSecondary) {
         self.language = language
         self.en = copy.en
         self.zh = copy.zh
         self.localized = copy.value(language)
         self.font = font
         self.color = color
+        self.secondaryColor = secondaryColor
     }
 
     var body: some View {
@@ -1062,7 +1067,7 @@ struct LioMeBilingual: View {
         VStack(alignment: .leading, spacing: 1) {
             Text(verbatim: display.primary).font(font).foregroundStyle(color)
             if let secondary = display.secondary {
-                Text(verbatim: secondary).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                Text(verbatim: secondary).font(.footnote).foregroundStyle(secondaryColor)
             }
         }
         .multilineTextAlignment(.leading)
@@ -1077,7 +1082,8 @@ private struct LioMeSectionTitle: View {
     let copy: LioMeText
 
     var body: some View {
-        LioMeBilingual(language, copy, font: .subheadline.weight(.semibold))
+        // Section titles sit directly on the glowing canvas or `paper`; `ink` keeps both bilingual lines WCAG AA/AAA.
+        LioMeBilingual(language, copy, font: .subheadline.weight(.semibold), color: LioTheme.ink, secondaryColor: LioTheme.ink)
             .textCase(nil)
             .accessibilityAddTraits(.isHeader)
     }
@@ -1480,7 +1486,7 @@ struct LioMeHomePage: View {
             if avatar.notice != nil { LioAvatarStatus(language: language, model: avatar) }
             if profile.readFailed {
                 Text(LioMePagesCopy.profileRefreshFailed(language))
-                    .font(.subheadline).foregroundStyle(LioGlassPalette.muted)
+                    .font(.subheadline).foregroundStyle(LioTheme.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -1958,6 +1964,7 @@ private struct LioMeNameEditor: View {
                         Text(LioMePagesCopy.nameLengthHint(language))
                         if failed { Text(model.editFailureMessage(language)) }
                     }
+                    .foregroundStyle(LioTheme.ink)
                 }
                 .lioRow()
             }
@@ -2026,6 +2033,7 @@ private struct LioMeBirthEditor: View {
                         Text(LioMePagesCopy.birthPrivacyNote(language))
                         if failed { Text(model.editFailureMessage(language)) }
                     }
+                    .foregroundStyle(LioTheme.ink)
                 }
                 .lioRow()
             }
@@ -2350,6 +2358,7 @@ struct LioMeAccountPage: View {
                     .accessibilityIdentifier("lio.me.sign-out")
                 } footer: {
                     Text(LioMePagesCopy.signOutNote(language))
+                        .foregroundStyle(LioTheme.ink)
                 }
                 .lioRow()
             }
@@ -2371,6 +2380,7 @@ struct LioMeAccountPage: View {
                     LioMeSectionTitle(language: language, copy: LioMePagesCopy.dangerZone)
                 } footer: {
                     Text(LioMePagesCopy.deleteAccountNote(language))
+                        .foregroundStyle(LioTheme.ink)
                         .accessibilityIdentifier("lio.me.delete-account.note")
                 }
                 .lioRow()

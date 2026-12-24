@@ -48,72 +48,83 @@ struct LioMeView: View {
 
     private var current: some View {
         NavigationStack {
-            List {
-                Section {
+            LioSettingsScrollPage {
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                     header
                     if avatar.notice != nil { LioAvatarStatus(language: language, model: avatar) }
                 }
-                .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets())
-                Section {
+                .padding(.horizontal, LioTheme.Spacing.xs)
+                LioSettingsGroupCard {
                     // The memory page owns its NavigationStack (it was a tab root), so it is presented on its
                     // own instead of being pushed into this stack: no stack inside a stack (#1458 review).
                     Button { showingMemory = true } label: {
-                        HStack {
-                            row(language.text("My memory", "我的记忆"), symbol: "bookmark.fill", prominent: true,
-                                detail: language.text("What Lio remembers about you", "Lio 记住的你的偏好"))
-                            Spacer(minLength: 8)
-                            Image(systemName: "chevron.forward").font(.footnote.weight(.semibold))
-                                .foregroundStyle(LioTheme.inkSecondary).accessibilityHidden(true)
-                        }
-                        .contentShape(Rectangle())
+                        row(language.text("My memory", "我的记忆"), symbol: "bookmark.fill", prominent: true,
+                            detail: language.text("What Lio remembers about you", "Lio 记住的你的偏好"),
+                            trailingChevron: true)
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("lio.me.memory")
                     // #1747: AI processing, on or off.
                     if let consent {
+                        LioSettingsRowDivider()
                         NavigationLink {
                             LioPrivacyView(language: language, consent: consent)
                         } label: {
                             row(LioConsentCopy.privacyTitle(language), symbol: "lock.shield",
                                 detail: consent.aiProcessing ? language.text("AI processing is on", "AI 处理已开启")
-                                                             : language.text("AI processing is off", "AI 处理已关闭"))
+                                                             : language.text("AI processing is off", "AI 处理已关闭"),
+                                trailingChevron: true)
                         }
+                        .buttonStyle(.plain)
                         .accessibilityIdentifier("lio.me.privacy")
                     }
                     // #2790: where no consent record is kept (previews), Me → Privacy holds only the chat review choice.
                     if consent == nil, let chatReviewConsent {
+                        LioSettingsRowDivider()
                         NavigationLink {
                             LioChatReviewPrivacyView(language: language, consent: chatReviewConsent)
                         } label: {
                             row(LioConsentCopy.privacyTitle(language), symbol: "lock.shield",
-                                detail: LioChatReviewConsentCopy.settingTitle(language))
+                                detail: LioChatReviewConsentCopy.settingTitle(language),
+                                trailingChevron: true)
                         }
+                        .buttonStyle(.plain)
                         .accessibilityIdentifier("lio.me.privacy")
                     }
                     // #1748: where the in-app location choice is turned off (or on again).
                     if let locationConsent {
+                        LioSettingsRowDivider()
                         NavigationLink {
                             LioLocationSettingsView(language: language, consent: locationConsent)
                         } label: {
                             row(language.text("Location", "位置"), symbol: "location",
                                 detail: locationConsent.withdrawalIssue != nil ? language.text("Review location settings", "请检查位置设置")
                                     : locationConsent.allowed ? LioLocationConsentCopy.meRowOn(language)
-                                                                : language.text("Off", "已关闭"))
+                                                                : language.text("Off", "已关闭"),
+                                trailingChevron: true)
                         }
+                        .buttonStyle(.plain)
                         .accessibilityIdentifier("lio.me.location")
                     }
                 }
-                .lioRow()
                 if LioRedesignFlags.current[.share] {
                     inviteSection
                 }
-                Section {
+                LioSettingsGroupCard {
+                    LioSectionHeader(language.text("Help and feedback", "帮助与反馈"))
+                } content: {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(language.text("Report a problem", "反馈问题")).font(.body)
+                        Text(language.text("Report a problem", "反馈问题"))
+                            .font(.body)
+                            .foregroundStyle(LioTheme.ink)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
                         Text(language.text("Share a screenshot, the copied issue record and the time in the internal testing group.",
                                            "在内部测试群发截图、问题记录和发生时间。"))
-                            .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                            .font(.subheadline)
+                            .foregroundStyle(LioTheme.inkSecondary)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
                         // R1 (#2782): the record the text mentions can be copied here; it only reads the notes
                         // already kept on this device, nothing is sent.
                         if !LioDiagnosticLog.shared.entries.isEmpty {
@@ -124,7 +135,9 @@ struct LioMeView: View {
                                 Text(copiedProblemNotes ? language.text("Copied", "已复制")
                                                         : language.text("Copy issue record", "复制问题记录"))
                                     .foregroundStyle(LioTheme.ink)
-                                    .frame(minHeight: 44, alignment: .leading)
+                                    .multilineTextAlignment(.leading)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                                     .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
@@ -132,13 +145,10 @@ struct LioMeView: View {
                         }
                     }
                     .padding(.vertical, 4)
-                } header: {
-                    LioSectionHeader(language.text("Help and feedback", "帮助与反馈"))
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .lioRow()
                 previews
             }
-            .lioPage()
             .navigationTitle(language.text("Me", "我的"))
             .lioNavigationBarBackground(alwaysVisible: false)
         }
@@ -153,30 +163,37 @@ struct LioMeView: View {
     }
 
     private var previews: some View {
-        Section {
+        LioSettingsGroupCard {
+            LioSectionHeader(language.text("Previews", "功能预览"))
+        } content: {
             NavigationLink {
                 LioProfilePreview(language: language)
             } label: {
                 row(language.text("Profile", "个人信息"), symbol: "person.text.rectangle",
-                    detail: language.text("Read-only preview", "仅供预览，暂不能编辑"))
+                    detail: language.text("Read-only preview", "仅供预览，暂不能编辑"),
+                    trailingChevron: true)
             }
+            .buttonStyle(.plain)
             .accessibilityIdentifier("lio.me.profile")
+            LioSettingsRowDivider()
             NavigationLink {
                 LioSubscriptionView(language: language)
             } label: {
                 row(language.text("Go2China plans", "Go2China 会员"), symbol: "sparkles",
-                    detail: language.text("Coming soon · free during the beta", "即将推出 · 内测期间免费"))
+                    detail: language.text("Coming soon · free during the beta", "即将推出 · 内测期间免费"),
+                    trailingChevron: true)
             }
+            .buttonStyle(.plain)
             .accessibilityIdentifier("lio.me.subscription")
-        } header: {
-            LioSectionHeader(language.text("Previews", "功能预览"))
         }
-        .lioRow()
     }
 
     private var inviteSection: some View {
-        Section { LioArrivalInviteEntry(language: language) }
-            .lioRow()
+        LioSettingsGroupCard {
+            LioArrivalInviteEntry(language: language)
+                .buttonStyle(.plain)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 
     /// The memory page keeps its own NavigationStack and puts Done in its own navigation bar (via
@@ -215,14 +232,22 @@ struct LioMeView: View {
                     .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: 4) {
-                Text(language.text("Traveller", "旅行者")).font(LioTheme.display(.title2).weight(.semibold))
+                Text(language.text("Traveller", "旅行者"))
+                    .font(LioTheme.display(.title2).weight(.semibold))
+                    .foregroundStyle(LioTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(language.text("Internal tester", "内部测试账号"))
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(LioTheme.jade)
-                    .padding(.horizontal, 8).padding(.vertical, 3)
+                    .padding(.horizontal, 10).padding(.vertical, 4)
                     // Jade text on the plain surface keeps WCAG AA contrast; a tinted fill fell just short.
-                    .background(LioTheme.surface, in: Capsule())
-                    .overlay { Capsule().stroke(LioTheme.jade.opacity(0.5), lineWidth: 1) }
+                    // A continuous rounded card keeps capsule styling at default sizes without clipping wrapped AX5 lines.
+                    .background(LioTheme.surface, in: RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous)
+                            .stroke(LioTheme.jade.opacity(0.5), lineWidth: 1)
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
         }
@@ -236,16 +261,31 @@ struct LioMeView: View {
             .lioPageCanvas()
     }
 
-    private func row(_ title: String, symbol: String, prominent: Bool = false, detail: String) -> some View {
+    private func row(_ title: String, symbol: String, prominent: Bool = false,
+                     detail: String, trailingChevron: Bool = false) -> some View {
         HStack(spacing: 12) {
             LioMeRowIcon(symbol)
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(prominent ? .headline : .body)
-                Text(detail).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                Text(title)
+                    .font(prominent ? .headline : .body)
+                    .foregroundStyle(LioTheme.ink)
+                Text(detail)
+                    .font(.subheadline)
+                    .foregroundStyle(LioTheme.inkSecondary)
+            }
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if trailingChevron {
+                Image(systemName: "chevron.forward")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .accessibilityHidden(true)
             }
         }
-        .fixedSize(horizontal: false, vertical: true)
-        .frame(minHeight: 52)
+        .padding(.vertical, 4)
+        .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+        .contentShape(Rectangle())
     }
 }
 
@@ -264,6 +304,7 @@ private struct LioProfilePreview: View {
             } footer: {
                 Text(language.text("Lio fills these in from what you tell it. You can change or clear them any time.",
                                    "Lio 会根据你说过的内容整理这些信息，你可以随时修改或清除。"))
+                    .foregroundStyle(LioTheme.ink)
             }
             .lioRow()
         }
