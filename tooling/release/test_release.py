@@ -7,13 +7,17 @@ import json
 from pathlib import Path
 import plistlib
 import re
+import subprocess
 import tempfile
 import unittest
+from unittest import mock
+import zipfile
 
 from tooling.release import build_app
 
 ROOT = Path(__file__).resolve().parents[2]
 INFO_PLIST = ROOT / 'ios/App/Info.plist'
+PBXPROJ = ROOT / 'ios/CJProbeApp.xcodeproj/project.pbxproj'
 
 
 def beta_flag_pairs():
@@ -52,6 +56,15 @@ class FlagListTests(unittest.TestCase):
         release = self.manifest['release']
         self.assertLess(release['previous'], release['build'])
         self.assertTrue(set(release['on']) <= {s for _, s in self.pairs})
+
+    def test_release_configurations_target_iphone_only(self):
+        pbx = PBXPROJ.read_text(encoding='utf-8')
+        for config in ('Beta', 'Production'):
+            matches = re.findall(rf'name = {config}; buildSettings = \{{(.*?)\}}; \}};', pbx)
+            target = [m for m in matches if 'PRODUCT_BUNDLE_IDENTIFIER = space.go2china.app;' in m]
+            self.assertEqual(len(target), 1, f'expected one target configuration for {config}')
+            self.assertIn('TARGETED_DEVICE_FAMILY = 1;', target[0],
+                          f'{config} must stay iPhone-only (TARGETED_DEVICE_FAMILY = 1)')
 
 
 class ManifestValidationTests(unittest.TestCase):
@@ -157,21 +170,106 @@ class CheckTests(unittest.TestCase):
             with self.subTest(book=book), self.assertRaises(build_app.ReleaseError):
                 build_app.check_notes(book, 58, 57)
 
+    def test_device_family_must_be_iphone_only(self):
+        self.assertEqual(build_app.check_device_family({'UIDeviceFamily': [1]}), [1])
+        for wrong in (None, [], [2], [1, 2], [1, 1], ['1'], [True], 1):
+            info = {} if wrong is None else {'UIDeviceFamily': wrong}
+            with self.subTest(value=wrong), self.assertRaises(build_app.ReleaseError):
+                build_app.check_device_family(info)
+
     def test_check_app_reads_a_built_app(self):
         with tempfile.TemporaryDirectory() as tmp:
             app = Path(tmp) / 'CJProbeApp.app'
             app.mkdir()
             info = {'CFBundleExecutable': 'CJProbeApp', 'CFBundleDisplayName': 'Go2China', 'G2CDemoBeta': True,
-                    **build_app.expected_flags(self.manifest, all_flags=True)}
+                    'UIDeviceFamily': [1], **build_app.expected_flags(self.manifest, all_flags=True)}
             (app / 'Info.plist').write_bytes(plistlib.dumps(info))
             (app / 'CJProbeApp').write_bytes(b'\0' + build_app.BETA_API + b'\0')
             self.assertEqual(build_app.main(['check-app', str(app), '--all-flags']), 0)
-            info[next(iter(build_app.expected_flags(self.manifest)))] = ''
-            (app / 'Info.plist').write_bytes(plistlib.dumps(info))
+            for key, value in ((next(iter(build_app.expected_flags(self.manifest))), ''),
+                               ('G2CDemoBeta', False), ('UIDeviceFamily', [1, 2])):
+                bad = dict(info, **{key: value})
+                (app / 'Info.plist').write_bytes(plistlib.dumps(bad))
+                self.assertEqual(build_app.main(['check-app', str(app), '--all-flags']), 1)
+            no_family = dict(info)
+            del no_family['UIDeviceFamily']
+            (app / 'Info.plist').write_bytes(plistlib.dumps(no_family))
             self.assertEqual(build_app.main(['check-app', str(app), '--all-flags']), 1)
-            info.update(build_app.expected_flags(self.manifest, all_flags=True), G2CDemoBeta=False)
-            (app / 'Info.plist').write_bytes(plistlib.dumps(info))
-            self.assertEqual(build_app.main(['check-app', str(app), '--all-flags']), 1)
+
+    def _run_verify_ipa_with_family(self, family):
+        release = self.manifest['release']
+        flags = build_app.expected_flags(self.manifest)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            work = tmp_path / 'work'
+            export_dir = work / 'Export'
+            export_dir.mkdir(parents=True)
+            notes_path = work / 'source' / build_app.NOTES
+            notes_path.parent.mkdir(parents=True)
+            notes_bytes = json.dumps({'currentBuild': release['build'],
+                                      'releases': [{'build': release['build']}, {'build': release['previous']}]}).encode()
+            notes_path.write_bytes(notes_bytes)
+            (export_dir / 'ExportOptions.plist').write_bytes(plistlib.dumps({'testFlightInternalTestingOnly': True}))
+
+            app_stage = tmp_path / 'stage' / 'Payload' / 'CJProbeApp.app'
+            app_stage.mkdir(parents=True)
+            info = {'CFBundleIdentifier': build_app.BUNDLE_ID,
+                    'CFBundleShortVersionString': release['marketing_version'],
+                    'CFBundleVersion': str(release['build']),
+                    'CFBundleDisplayName': 'Go2China',
+                    'CFBundleExecutable': 'CJProbeApp',
+                    'G2CDemoBeta': True,
+                    'MinimumOSVersion': '17.0',
+                    'UILaunchScreen': {'UIImageName': build_app.launch_image(self.manifest)},
+                    'ITSAppUsesNonExemptEncryption': False,
+                    'NSMicrophoneUsageDescription': 'mic',
+                    'NSCameraUsageDescription': 'cam',
+                    'NSLocationWhenInUseUsageDescription': 'loc',
+                    **flags}
+            if family is not None:
+                info['UIDeviceFamily'] = family
+            (app_stage / 'Info.plist').write_bytes(plistlib.dumps(info))
+            (app_stage / 'CJProbeApp').write_bytes(b'\0' + build_app.BETA_API + b'\0')
+            (app_stage / Path(build_app.NOTES).name).write_bytes(notes_bytes)
+
+            ipa_path = export_dir / 'Go2China.ipa'
+            with zipfile.ZipFile(ipa_path, 'w') as zf:
+                for p in app_stage.rglob('*'):
+                    if p.is_file():
+                        zf.write(p, p.relative_to(tmp_path / 'stage'))
+
+            record = build_app.Record(tmp_path / 'record')
+            record.save('state.json', {'sha': '0' * 40, 'work': str(work), 'archive': str(work / 'a.xcarchive'),
+                                       'rehearsal': False, 'release': release, 'flags': flags,
+                                       'launch_image': build_app.launch_image(self.manifest)})
+
+            def fake_run(cmd, **kwargs):
+                if cmd[0] == 'ditto':
+                    with zipfile.ZipFile(cmd[3]) as zf:
+                        zf.extractall(cmd[4])
+                    return subprocess.CompletedProcess(cmd, 0)
+                if cmd[:2] == ['codesign', '-d']:
+                    ent = plistlib.dumps({'com.apple.developer.team-identifier': build_app.TEAM,
+                                          'get-task-allow': False})
+                    return subprocess.CompletedProcess(cmd, 0, stdout=ent)
+                if cmd[:2] == ['codesign', '-dvv']:
+                    return subprocess.CompletedProcess(cmd, 0, stdout='', stderr='Authority=Apple Distribution: Test\n')
+                return subprocess.CompletedProcess(cmd, 0, stdout='', stderr='')
+
+            def fake_out(*argv, cwd=None):
+                return 'MapKit.framework' if argv[0] == 'otool' else ''
+
+            with mock.patch.object(build_app.subprocess, 'run', side_effect=fake_run), \
+                 mock.patch.object(build_app, 'out', side_effect=fake_out):
+                build_app.verify('ipa', record)
+            return record.load('ipa-verification.json')
+
+    def test_verify_ipa_requires_iphone_only_device_family(self):
+        verified = self._run_verify_ipa_with_family([1])
+        self.assertEqual(verified['device_family'], [1])
+        for wrong in ([1, 2], [2], None):
+            with self.subTest(family=wrong), self.assertRaises(build_app.ReleaseError):
+                self._run_verify_ipa_with_family(wrong)
 
     def test_record_dir_must_be_outside_the_repository(self):
         with self.assertRaises(build_app.ReleaseError):
