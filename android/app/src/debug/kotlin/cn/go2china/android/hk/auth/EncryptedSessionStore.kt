@@ -14,7 +14,6 @@ import java.nio.file.StandardCopyOption
 import java.security.GeneralSecurityException
 import java.security.KeyStore
 import java.security.ProviderException
-import java.security.SecureRandom
 import java.time.Instant
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
@@ -242,7 +241,7 @@ internal class EncryptedSessionStore(
     private val blobs: AtomicBlobStore,
     private val keys: SessionCipherKeyProvider,
     private val now: () -> Instant = Instant::now,
-    private val random: SecureRandom = SecureRandom(),
+    private val cipherFactory: () -> Cipher = { Cipher.getInstance("AES/GCM/NoPadding") },
 ) {
     @Synchronized
     fun save(grant: Grant, scope: String): Boolean {
@@ -265,15 +264,18 @@ internal class EncryptedSessionStore(
         var plaintext: ByteArray? = null
         return try {
             val key = keys.getOrCreateKey()
-            val iv = ByteArray(GCM_IV_BYTES).also(random::nextBytes)
+            val cipher = cipherFactory()
+            cipher.init(Cipher.ENCRYPT_MODE, key)
+            val iv = cipher.iv?.copyOf()
+            if (iv == null || iv.size != GCM_IV_BYTES) {
+                throw GeneralSecurityException("Unexpected GCM IV length")
+            }
             val header = byteArrayOf(
                 ENVELOPE_MAGIC[0], ENVELOPE_MAGIC[1], ENVELOPE_MAGIC[2], ENVELOPE_MAGIC[3],
                 ENVELOPE_FORMAT_VERSION.toByte(),
-                GCM_IV_BYTES.toByte(),
+                iv.size.toByte(),
             )
             plaintext = SessionEnvelopeCodec.encode(envelope)
-            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-            cipher.init(Cipher.ENCRYPT_MODE, key, GCMParameterSpec(GCM_TAG_BITS, iv))
             cipher.updateAAD(header)
             val ciphertext = cipher.doFinal(plaintext)
             val blob = ByteArray(header.size + iv.size + ciphertext.size)
@@ -349,7 +351,7 @@ internal class EncryptedSessionStore(
             val header = blob.copyOfRange(0, HEADER_BYTES)
             val iv = blob.copyOfRange(HEADER_BYTES, HEADER_BYTES + ivLen)
             val ciphertext = blob.copyOfRange(HEADER_BYTES + ivLen, blob.size)
-            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+            val cipher = cipherFactory()
             cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(GCM_TAG_BITS, iv))
             cipher.updateAAD(header)
             plaintext = cipher.doFinal(ciphertext)
