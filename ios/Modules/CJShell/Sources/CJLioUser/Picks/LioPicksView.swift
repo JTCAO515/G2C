@@ -21,9 +21,11 @@ struct LioPicksView: View {
     @Environment(\.lioAddPlaceToTrip) private var addToTrip
     @Environment(\.lioToolServices) private var toolServices
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(LioPicksOverlayStore.self) private var environmentOverlayStore: LioPicksOverlayStore?
     @Environment(LioAppContent.self) private var appContent: LioAppContent?
     @Environment(LioRouter.self) private var router: LioRouter?
+    @Namespace private var picksZoomNamespace
     @State private var category: LioPicksCategory
     @State private var selectedCity: String?
     @State private var sort: LioPicksSort = .smart
@@ -136,6 +138,7 @@ struct LioPicksView: View {
                     showsStayDates: entry.place.category == .hotel && LioPlaceToolsFeature.drawersInBuild
                 )
             }
+            .lioPicksZoomDestination(entry.id, in: picksZoomNamespace, reduceMotion: reduceMotion)
         }
     }
 
@@ -330,6 +333,7 @@ struct LioPicksView: View {
                     { @MainActor in action(hero.place) }
                 }
             )
+            .lioPicksZoomSource(heroModel.item.id, in: picksZoomNamespace, reduceMotion: reduceMotion)
 
             let alternatives = Array(items.dropFirst())
             if !alternatives.isEmpty {
@@ -356,6 +360,7 @@ struct LioPicksView: View {
                             tag: LioPicksCardModel.alternativeTag(for: alt, comparedTo: hero, language: language),
                             onOpen: { opened = alt.entry }
                         )
+                        .lioPicksZoomSource(altModel.item.id, in: picksZoomNamespace, reduceMotion: reduceMotion)
                     }
                 }
             }

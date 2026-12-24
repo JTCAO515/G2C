@@ -944,76 +944,20 @@ enum LioTripsGlassPalette {
     }
 }
 
-/// Fixed `Today / Itinerary / Map` switcher floating directly on the `.lioPageCanvas()` glow:
-/// full-rounded `Capsule` light-glass translucent track + pure white floating active pill
-/// with ≥44pt targets, VoiceOver selection traits, and Dynamic Type adaptation.
+/// Fixed `Today / Itinerary / Map` switcher reusing Wave U1's `LioLiquidSegmentedControl`
+/// while preserving `lio.trips.segments` and `lio.trips.segment.{today,itinerary,map}` identifiers.
 struct LioTripsSegmentPicker: View {
     let language: LioLanguage
     @Binding var selection: LioTripsSegment
-    @Environment(\.dynamicTypeSize) private var typeSize
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Namespace private var selectionNamespace
 
     var body: some View {
-        let stacked = typeSize.isAccessibilitySize
-        let layout = stacked
-            ? AnyLayout(VStackLayout(spacing: LioTheme.Spacing.xxs))
-            : AnyLayout(HStackLayout(spacing: 2))
-        let trackShape = AnyShape(
-            stacked
-                ? AnyShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
-                : AnyShape(Capsule())
+        LioLiquidSegmentedControl(
+            items: LioTripsSegment.allCases,
+            selection: $selection,
+            title: { $0.title(language) },
+            identifier: { $0.accessibilityIdentifier },
+            namespaceID: "trips.segment.active"
         )
-        let pillShape = AnyShape(
-            stacked
-                ? AnyShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card - 4, style: .continuous))
-                : AnyShape(Capsule())
-        )
-        layout {
-            ForEach(LioTripsSegment.allCases) { segment in
-                let isSelected = selection == segment
-                Button {
-                    guard selection != segment else { return }
-                    withAnimation(LioTheme.Motion.animation(LioTheme.Motion.micro, reduceMotion: reduceMotion)) {
-                        selection = segment
-                    }
-                } label: {
-                    Text(segment.title(language))
-                        .font(.subheadline.weight(isSelected ? .semibold : .medium))
-                        .foregroundStyle(isSelected ? LioGlassPalette.selected : LioGlassPalette.muted)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.horizontal, LioTheme.Spacing.sm)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .background {
-                            if isSelected {
-                                pillShape
-                                    .fill(LioTripsGlassPalette.segmentSelectedFill)
-                                    .shadow(color: LioGlassPalette.shadow.opacity(0.85), radius: LioTripsGlassPalette.pillShadowBlur, y: 2)
-                                    .overlay {
-                                        pillShape
-                                            .stroke(LioTripsGlassPalette.segmentSelectedRim, lineWidth: 0.75)
-                                            .allowsHitTesting(false)
-                                    }
-                                    .matchedGeometryEffect(id: "trips.segment.active", in: selectionNamespace)
-                            }
-                        }
-                        .contentShape(pillShape)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(segment.title(language))
-                .accessibilityAddTraits(isSelected ? [.isSelected] : [])
-                .accessibilityIdentifier(segment.accessibilityIdentifier)
-            }
-        }
-        .padding(4)
-        .background {
-            trackShape
-                .fill(LioTripsGlassPalette.segmentTrackTint)
-                .allowsHitTesting(false)
-                .accessibilityHidden(true)
-        }
-        .lioFloatingSurface(trackShape, interactive: true, style: .clear)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("lio.trips.segments")
     }

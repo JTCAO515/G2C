@@ -136,6 +136,26 @@ enum LioPicksCarouselLayout {
     }
 }
 
+/// Interactive horizontal scroll-transition metrics for Toolkit's Lio's Picks carousel (Wave U3).
+enum LioPicksCarouselMotion {
+    static let inactiveScale: Double = 0.97
+    static let activeScale: Double = 1.0
+    static let inactiveOpacity: Double = 0.94
+    static let activeOpacity: Double = 1.0
+
+    static func scale(isIdentity: Bool, reduceMotion: Bool) -> Double {
+        (isIdentity || reduceMotion) ? activeScale : inactiveScale
+    }
+
+    static func opacity(isIdentity: Bool, reduceMotion: Bool) -> Double {
+        (isIdentity || reduceMotion) ? activeOpacity : inactiveOpacity
+    }
+
+    static func usesZoomTransition(reduceMotion: Bool) -> Bool {
+        !reduceMotion
+    }
+}
+
 /// Pure routing, city-defaulting, and scene-filter helpers shared by Toolkit inline showcase and `LioPicksView`.
 enum LioPicksNavigation {
     /// Distinguishes stops scheduled strictly today from stops on other days of the active trip.

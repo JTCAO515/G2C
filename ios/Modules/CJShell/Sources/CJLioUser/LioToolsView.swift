@@ -16,6 +16,8 @@ struct LioToolsView: View {
     @Environment(\.lioNearbyService) private var nearbyService
     @Environment(\.lioHotelFinder) private var hotelFinder
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Namespace private var picksZoomNamespace
     @Environment(\.lioRoadbookDirectory) private var roadbookDirectory
     @Environment(\.lioSavedPlans) private var savedPlans
     @Environment(\.lioMenuService) private var menuService
@@ -261,6 +263,7 @@ struct LioToolsView: View {
                     showsStayDates: entry.place.category == .hotel && LioPlaceToolsFeature.drawersInBuild
                 )
             }
+            .lioPicksZoomDestination(entry.id, in: picksZoomNamespace, reduceMotion: reduceMotion)
         }
     }
 
@@ -450,6 +453,7 @@ struct LioToolsView: View {
                     category: selectedPicksCategory,
                     activeCity: activeCity,
                     language: language,
+                    zoomNamespace: picksZoomNamespace,
                     onOpen: { openedPick = $0 },
                     seeMoreLink: { route in
                         routeLink(
@@ -572,10 +576,10 @@ struct LioToolsView: View {
             }
             .padding(LioTheme.Spacing.sm)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+            .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
             .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
         }
-        .buttonStyle(LioToolCardStyle())
+        .buttonStyle(LioPressableCardStyle(haptic: .lightTap))
         .accessibilityIdentifier(id)
     }
 
@@ -752,10 +756,12 @@ private struct LioPicksInlineCarousel<SeeMoreLink: View>: View {
     let category: LioPicksCategory
     let activeCity: String?
     let language: LioLanguage
+    let zoomNamespace: Namespace.ID
     let onOpen: (LioPlaceCatalog.Entry) -> Void
     @ViewBuilder let seeMoreLink: (LioRoute) -> SeeMoreLink
 
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var visibleCount: Int {
         typeSize.isAccessibilitySize ? 1 : 2
@@ -763,19 +769,31 @@ private struct LioPicksInlineCarousel<SeeMoreLink: View>: View {
 
     var body: some View {
         let spacing = CGFloat(LioPicksCarouselLayout.interCardSpacing)
+        let isReduceMotion = reduceMotion
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(alignment: .top, spacing: spacing) {
                 ForEach(models, id: \.item.id) { model in
                     LioPicksPreviewCard(model: model, usesFlexibleWidth: true) {
                         onOpen(model.item.entry)
                     }
+                    .lioPicksZoomSource(model.item.id, in: zoomNamespace, reduceMotion: isReduceMotion)
                     .containerRelativeFrame(.horizontal, count: visibleCount, spacing: spacing)
                     .frame(maxHeight: .infinity, alignment: .top)
+                    .scrollTransition(.interactive, axis: .horizontal) { content, phase in
+                        content
+                            .scaleEffect(LioPicksCarouselMotion.scale(isIdentity: phase.isIdentity, reduceMotion: isReduceMotion))
+                            .opacity(LioPicksCarouselMotion.opacity(isIdentity: phase.isIdentity, reduceMotion: isReduceMotion))
+                    }
                 }
                 if let moreRoute = LioPicksNavigation.seeMoreRoute(category: category, city: activeCity) {
                     seeMoreLink(moreRoute)
                         .containerRelativeFrame(.horizontal, count: visibleCount, spacing: spacing)
                         .frame(maxHeight: .infinity, alignment: .top)
+                        .scrollTransition(.interactive, axis: .horizontal) { content, phase in
+                            content
+                                .scaleEffect(LioPicksCarouselMotion.scale(isIdentity: phase.isIdentity, reduceMotion: isReduceMotion))
+                                .opacity(LioPicksCarouselMotion.opacity(isIdentity: phase.isIdentity, reduceMotion: isReduceMotion))
+                        }
                 }
             }
             .scrollTargetLayout()
