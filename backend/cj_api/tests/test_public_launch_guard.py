@@ -11,6 +11,7 @@ import pytest
 from cj_api.public_launch_guard import (
     ALL_SWITCHES,
     CostAlertEvent,
+    CostLedgerUpdate,
     DailyCostState,
     FreeTierQuotaConfig,
     FreeTierQuotaGuard,
@@ -32,6 +33,7 @@ from cj_api.public_launch_guard import (
     SWITCH_SIGNUP_EMAIL_DAILY_LIMIT,
     SWITCH_SIGNUP_IP_DAILY_LIMIT,
     SWITCH_SIGNUP_IP_HOURLY_LIMIT,
+    SlidingWindowCheckResult,
     USD_TO_MICRO_USD,
     hash_identifier,
     normalize_email,
@@ -501,3 +503,321 @@ def test_pluggable_stores_and_thread_safety_under_contention():
     assert [a.event_type for a in alerts].count('budget_warning') == 1
     assert [a.event_type for a in alerts].count('budget_tripped') == 1
     assert isinstance(InMemoryCostLedgerStore().get_state('2026-12-25'), DailyCostState)
+
+
+def test_real_g2c_account_cleanup_and_order_exemptions_and_traversal_rejection():
+    banned_subject = 'subj-suspended-compliance-check'
+    guard = FreeTierQuotaGuard.from_env({SWITCH_BLOCKED_SUBJECTS_JSON: json.dumps([banned_subject])})
+
+    real_exempt_paths = (
+        '/v1/account-cleanup-operations',
+        '/v1/account-cleanup-operations/op-1',
+        '/v1/account-cleanup-operations/op-1/confirmation',
+        '/v1/account-cleanup-preparations',
+        '/v1/account-cleanup-preparations?action_id=act-1',
+        '/v1/account-cleanup-progress',
+        '/v1/account-cleanup-progress?operation_id=op-1',
+        '/v1/cleanup-devices',
+        '/v1/cleanup-device-calls',
+        '/v1/cleanup-device-calls/inv-1',
+        '/v1/cleanup-device-receipts',
+        '/v1/cleanup-device-completions/inv-1',
+        '/v2/cleanup-devices',
+        '/v2/cleanup-device-calls',
+        '/v2/cleanup-device-calls/inv-2',
+        '/v2/cleanup-device-receipts',
+        '/v2/cleanup-device-completions/inv-2',
+        '/v3/cleanup-devices',
+        '/v3/cleanup-device-calls',
+        '/v3/cleanup-device-calls/inv-3',
+        '/v3/cleanup-device-receipts',
+        '/v3/cleanup-device-registrations',
+        '/v3/cleanup-device-call-actions',
+        '/v4/cleanup-devices',
+        '/v4/cleanup-device-calls',
+        '/v4/cleanup-device-calls/inv-4',
+        '/v4/cleanup-device-receipts',
+        '/v4/cleanup-device-registrations',
+        '/v4/cleanup-device-call-actions',
+        '/v1/commerce/orders/ord-1',
+        '/v1/commerce/orders/ord-1/refund',
+        '/v1/orders/ord-1',
+        '/v1/orders/ord-1/refund',
+    )
+    for path in real_exempt_paths:
+        decision = guard.check_and_record(banned_subject, action='http', path=path)
+        assert decision.allowed and decision.status_code == 200 and decision.code == 'exempt_path', path
+
+    non_exempt_and_bypass_paths = (
+        '/v1/account-cleanup-operations-evil',
+        '/v1/cleanup-devices-abuse',
+        '/v1/commerce/esim/orders',
+        '/v1/orders/..\\chat',
+        '/v1/orders/\\../chat',
+        '/v1/orders/1\\..\\..\\chat',
+        '/v1/orders/1 ',
+        '/v1/orders/%2e%2e/chat',
+        '/v1/orders//chat',
+        '/v1/orders/./chat',
+        '/v1/orders/;chat',
+        '/v1/orders/1\n',
+        '/v1/orders/1\x00',
+        '/v1/orders/\u200b1',
+        '/v1/orders/../chat',
+        '/v1/account-cleanup-operations/..\\messages',
+        '/v1/account-cleanup-operations/%2e%2e/messages',
+    )
+    for path in non_exempt_and_bypass_paths:
+        assert guard.is_exempt(path=path) is False, path
+        decision = guard.check_and_record(banned_subject, action='http', path=path)
+        assert not decision.allowed and decision.status_code == 403 and decision.code == 'account_suspended', path
+
+
+def test_atomic_store_protocols_called_and_safe_under_contention():
+    class SpySlidingWindowStore(InMemorySlidingWindowStore):
+        def __init__(self) -> None:
+            super().__init__()
+            self.check_and_record_calls = 0
+
+        def check_and_record(self, *args, **kwargs) -> SlidingWindowCheckResult:
+            self.check_and_record_calls += 1
+            return super().check_and_record(*args, **kwargs)
+
+    class SpyDailyQuotaStore(InMemoryDailyQuotaStore):
+        def __init__(self) -> None:
+            super().__init__()
+            self.check_and_increment_calls = 0
+
+        def check_and_increment(self, day_key: str, subject_hash: str, limit: int) -> tuple[bool, int]:
+            self.check_and_increment_calls += 1
+            return super().check_and_increment(day_key, subject_hash, limit)
+
+    class SpyCostLedgerStore(InMemoryCostLedgerStore):
+        def __init__(self) -> None:
+            super().__init__()
+            self.add_cost_calls = 0
+
+        def add_cost(self, *args, **kwargs) -> CostLedgerUpdate:
+            self.add_cost_calls += 1
+            return super().add_cost(*args, **kwargs)
+
+    ip_store = SpySlidingWindowStore()
+    email_store = SpySlidingWindowStore()
+    reg = RegistrationAbuseGuard(
+        RegistrationAbuseConfig(ip_hourly_limit=3, ip_daily_limit=5, email_cooldown_seconds=60, email_daily_limit=5),
+        ip_store=ip_store,
+        email_store=email_store,
+    )
+    assert reg.check_and_record('203.0.113.10', 'atomic@example.com').allowed
+    assert reg.check_and_record('203.0.113.11', None).allowed
+    assert ip_store.check_and_record_calls == 2
+    assert email_store.check_and_record_calls == 1
+
+    # Direct atomic multi-window + cooldown test on InMemorySlidingWindowStore.
+    sw = InMemorySlidingWindowStore()
+    r1 = sw.check_and_record('k', 100.0, windows=((60.0, 2), (3600.0, 2)), cooldown_seconds=10.0)
+    assert r1.allowed and r1.counts == (1, 1)
+    r_cool = sw.check_and_record('k', 105.0, windows=((60.0, 2), (3600.0, 2)), cooldown_seconds=10.0)
+    assert not r_cool.allowed and r_cool.cooldown_violated and r_cool.retry_after_seconds == 5
+    r2 = sw.check_and_record('k', 111.0, windows=((60.0, 2), (3600.0, 2)), cooldown_seconds=10.0)
+    assert r2.allowed and r2.counts == (2, 2)
+    r_win = sw.check_and_record('k', 125.0, windows=((60.0, 2), (3600.0, 2)), cooldown_seconds=10.0)
+    assert not r_win.allowed and r_win.violated_window_seconds == 60.0
+    assert sw.count_since('k', 0.0) == 2
+
+    # Daily quota atomic check_and_increment via guard and direct contention.
+    daily_store = SpyDailyQuotaStore()
+    rpm_store = SpySlidingWindowStore()
+    quota = FreeTierQuotaGuard(
+        FreeTierQuotaConfig(daily_turns_limit=2, rpm_limit=10),
+        daily_store=daily_store,
+        rpm_store=rpm_store,
+    )
+    assert quota.check_and_record('u-atomic').allowed
+    assert daily_store.check_and_increment_calls == 1
+    assert rpm_store.check_and_record_calls == 1
+
+    direct_daily = InMemoryDailyQuotaStore()
+    assert direct_daily.check_and_increment('2026-12-25', 'h0', 0) == (False, 0)
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        outcomes = list(pool.map(lambda _: direct_daily.check_and_increment('2026-12-25', 'h1', 6)[0], range(32)))
+    assert sum(outcomes) == 6
+    assert direct_daily.get_count('2026-12-25', 'h1') == 6
+
+    # Cost ledger atomic add_cost via guard and direct allow_trip=False.
+    cost_store = SpyCostLedgerStore()
+    breaker = GlobalDailyCostBreaker(
+        GlobalDailyCostConfig(daily_budget_micro_usd=2 * USD_TO_MICRO_USD, warn_ratio=Decimal('0.8')),
+        store=cost_store,
+    )
+    breaker.record_cost_micro_usd(USD_TO_MICRO_USD)
+    assert cost_store.add_cost_calls == 1
+
+    direct_cost = InMemoryCostLedgerStore()
+    no_trip = direct_cost.add_cost(
+        '2026-12-25',
+        500,
+        budget_micro_usd=0,
+        warn_ratio=Decimal('0.8'),
+        allow_trip=False,
+    )
+    assert no_trip.state.spent_micro_usd == 500
+    assert no_trip.state.request_count == 1
+    assert no_trip.state.tripped is False
+    assert no_trip.warn_triggered is False
+    assert no_trip.trip_triggered is False
+
+
+def test_unicode_digits_and_whitespace_blocklist_fail_closed():
+    reg = RegistrationAbuseGuard.from_env({SWITCH_SIGNUP_IP_HOURLY_LIMIT: '١٠'})
+    assert reg.config.config_invalid is True
+    assert reg.check_and_record('203.0.113.1', 'a@example.com').code == 'guard_misconfigured'
+
+    quota_digits = FreeTierQuotaGuard.from_env({SWITCH_FREE_DAILY_TURNS_LIMIT: '٣'})
+    assert quota_digits.config.config_invalid is True
+    assert quota_digits.check_and_record('u1').code == 'guard_misconfigured'
+
+    cost_digits = GlobalDailyCostBreaker.from_env({
+        SWITCH_LLM_DAILY_BUDGET_USD: '١٠.٥',
+        SWITCH_LLM_DAILY_BUDGET_WARN_RATIO: '٠.٨',
+    })
+    assert cost_digits.config.config_invalid is True
+    assert cost_digits.check().code == 'service_budget_paused'
+
+    with pytest.raises(ValueError):
+        usd_to_micro_usd('١٠.٥')
+
+    # Empty string stays valid/open; whitespace-only fails closed (block_all=True).
+    assert FreeTierQuotaGuard.from_env({SWITCH_BLOCKED_SUBJECTS_JSON: ''}).config.block_all is False
+    for raw_ws in ('   ', '\t\n'):
+        ws_guard = FreeTierQuotaGuard.from_env({SWITCH_BLOCKED_SUBJECTS_JSON: raw_ws})
+        assert ws_guard.config.block_all is True
+        blocked = ws_guard.check_and_record('u1', action='chat_turn')
+        assert not blocked.allowed and blocked.status_code == 403 and blocked.code == 'account_suspended'
+        assert ws_guard.check_and_record('u1', path='/v1/account-cleanup-operations').allowed
+
+
+def test_lru_refreshes_on_denied_reads_for_rate_limit_and_daily_quota():
+    clock = FakeClock()
+    reg = RegistrationAbuseGuard(
+        RegistrationAbuseConfig(
+            ip_hourly_limit=1,
+            ip_daily_limit=1,
+            email_cooldown_seconds=0,
+            email_daily_limit=10,
+            max_buckets=2,
+        ),
+        clock=clock,
+    )
+    assert reg.check_and_record('203.0.113.1', None).allowed
+    assert reg.check_and_record('203.0.113.2', None).allowed
+    # Denied retry refreshes IP1 in LRU so IP2 is evicted instead of IP1.
+    assert not reg.check_and_record('203.0.113.1', None).allowed
+    assert reg.check_and_record('203.0.113.3', None).allowed
+    assert not reg.check_and_record('203.0.113.1', None).allowed
+
+    quota = FreeTierQuotaGuard(
+        FreeTierQuotaConfig(daily_turns_limit=1, rpm_limit=10, max_buckets=2),
+        clock=clock,
+    )
+    assert quota.check_and_record('u1').allowed
+    assert quota.check_and_record('u2').allowed
+    # Denied retry refreshes u1 in LRU so u2 is evicted instead of u1.
+    assert not quota.check_and_record('u1').allowed
+    assert quota.check_and_record('u3').allowed
+    assert not quota.check_and_record('u1').allowed
+
+
+def test_audit_action_sanitization_prevents_log_injection(caplog):
+    reg = RegistrationAbuseGuard(
+        RegistrationAbuseConfig(ip_hourly_limit=0, ip_daily_limit=1, email_cooldown_seconds=0, email_daily_limit=1),
+    )
+    quota = FreeTierQuotaGuard(FreeTierQuotaConfig(daily_turns_limit=0, rpm_limit=1))
+    malicious_action = 'signup\nFAKE_AUDIT level=ok\r\nfoo=bar'
+
+    with caplog.at_level(logging.DEBUG, logger='cj_usage.audit'):
+        assert not reg.check_and_record('203.0.113.1', None, action=malicious_action).allowed
+        assert not quota.check_and_record('u1', action=malicious_action).allowed
+
+    assert 'signup\nFAKE_AUDIT' not in caplog.text
+    assert 'FAKE_AUDIT level=ok' not in caplog.text
+    assert '\r' not in caplog.text
+    assert 'action=signup_FAKE_AUDIT_level_ok__foo_bar' in caplog.text
+
+
+def test_cost_breaker_invalid_config_force_open_rollback_and_reentrant_alert():
+    # config_invalid: does not emit budget_exhausted, does not auto-reset across days or set_force_open(False).
+    invalid_events: list[CostAlertEvent] = []
+    wall = FakeWallClock(datetime(2026, 12, 25, 12, 0, 0, tzinfo=timezone.utc))
+    invalid_breaker = GlobalDailyCostBreaker.from_env(
+        {SWITCH_LLM_DAILY_BUDGET_USD: '-1'},
+        on_alert=invalid_events.append,
+        wall_clock=wall,
+    )
+    assert invalid_breaker.config.config_invalid is True
+    recorded_invalid = invalid_breaker.record_cost_micro_usd(0)
+    assert recorded_invalid.spent_micro_usd == 0 and recorded_invalid.request_count == 1
+    assert not any(e.reason == 'budget_exhausted' for e in invalid_events)
+    invalid_breaker.set_force_open(False)
+    wall.advance(days=2)
+    still_invalid = invalid_breaker.check()
+    assert not still_invalid.allowed and still_invalid.metadata['reason'] == 'config_invalid'
+    assert not any(e.event_type == 'budget_reset' for e in invalid_events)
+
+    # force_open: record_cost_micro_usd tracks spend without emitting reason='budget_exhausted'.
+    forced_events: list[CostAlertEvent] = []
+    forced_breaker = GlobalDailyCostBreaker(
+        GlobalDailyCostConfig(daily_budget_micro_usd=5 * USD_TO_MICRO_USD, force_open=True),
+        on_alert=forced_events.append,
+        wall_clock=wall,
+    )
+    forced_state = forced_breaker.record_cost_micro_usd(5 * USD_TO_MICRO_USD)
+    assert forced_state.spent_micro_usd == 5 * USD_TO_MICRO_USD
+    assert not any(e.reason == 'budget_exhausted' for e in forced_events)
+
+    # Wall-clock rollback must not emit spurious budget_reset (neither on rollback nor recovery).
+    rollback_events: list[CostAlertEvent] = []
+    rb_wall = FakeWallClock(datetime(2026, 12, 26, 12, 0, 0, tzinfo=timezone.utc))
+    rb_breaker = GlobalDailyCostBreaker(
+        GlobalDailyCostConfig(daily_budget_micro_usd=10 * USD_TO_MICRO_USD),
+        on_alert=rollback_events.append,
+        wall_clock=rb_wall,
+    )
+    assert rb_breaker.check().allowed
+    rb_wall.advance(days=-1)
+    assert rb_breaker.check().allowed
+    rb_wall.advance(days=1)
+    assert rb_breaker.check().allowed
+    assert [e.event_type for e in rollback_events] == []
+    rb_wall.advance(days=1)
+    assert rb_breaker.check().allowed
+    assert [e.event_type for e in rollback_events] == ['budget_reset']
+
+    # on_alert runs outside self._lock: reentrant snapshot()/check() inside callback must not deadlock.
+    reentrant_snapshots: list[dict[str, object]] = []
+    reentrant_checks: list[bool] = []
+    reentrant_breaker: GlobalDailyCostBreaker
+
+    def on_alert(event: CostAlertEvent) -> None:
+        if event.event_type == 'budget_warning':
+            reentrant_snapshots.append(reentrant_breaker.snapshot())
+            reentrant_checks.append(reentrant_breaker.check().allowed)
+
+    reentrant_breaker = GlobalDailyCostBreaker(
+        GlobalDailyCostConfig(daily_budget_micro_usd=USD_TO_MICRO_USD, warn_ratio=Decimal('0.8')),
+        on_alert=on_alert,
+    )
+    reentrant_breaker.record_cost_micro_usd(800_000)
+    assert len(reentrant_snapshots) == 1
+    assert reentrant_snapshots[0]['spent_micro_usd'] == 800_000
+    assert reentrant_checks == [True]
+
+
+def test_in_memory_sliding_window_handles_out_of_order_timestamps():
+    sw = InMemorySlidingWindowStore()
+    sw.record('b1', 2000.0, max_window=3600.0)
+    sw.record('b1', 1990.0, max_window=3600.0)
+    assert sw.count_since('b1', 1995.0) == 1
+    assert sw.count_since('b1', 1985.0) == 2
+    assert sw.oldest_since('b1', 1985.0) == 1990.0
+    assert sw.latest('b1') == 2000.0

@@ -19,6 +19,7 @@ from collections import OrderedDict, deque
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
+import bisect
 import hashlib
 import ipaddress
 import logging
@@ -29,7 +30,6 @@ import threading
 import time
 import unicodedata
 from typing import Callable, Mapping, Protocol
-
 from cj_strict_json import reject_duplicates
 
 # Registered env switches (mirrored in jt/workbench/server_switches.tsv).
@@ -92,8 +92,9 @@ FORCE_OPEN_RETRY_AFTER_SECONDS = 300
 MISCONFIGURED_RETRY_AFTER_SECONDS = 60
 
 _MODES_OFF_ON = frozenset(('off', 'on'))
-_ASCII_INT_RE = re.compile(r'^\d+$')
-_DECIMAL_USD_RE = re.compile(r'^\d+(?:\.\d{1,6})?$')
+_ASCII_INT_RE = re.compile(r'^[0-9]+$', re.ASCII)
+_DECIMAL_USD_RE = re.compile(r'^[0-9]+(?:\.[0-9]{1,6})?$', re.ASCII)
+_SAFE_AUDIT_TOKEN_RE = re.compile(r'[^A-Za-z0-9._:/-]', re.ASCII)
 _BEIJING_TZ = timezone(timedelta(hours=8))
 _SUPPORTED_TIMEZONES: Mapping[str, timezone] = {
     'UTC': timezone.utc,
@@ -113,6 +114,27 @@ SUSPENSION_EXEMPT_PATH_PREFIXES: tuple[str, ...] = (
     '/v1/account/delete',
     '/v1/account/erasure',
     '/v1/account/cleanup',
+    '/v1/account-cleanup-operations',
+    '/v1/account-cleanup-preparations',
+    '/v1/account-cleanup-progress',
+    '/v1/cleanup-devices',
+    '/v1/cleanup-device-calls',
+    '/v1/cleanup-device-receipts',
+    '/v1/cleanup-device-completions',
+    '/v2/cleanup-devices',
+    '/v2/cleanup-device-calls',
+    '/v2/cleanup-device-receipts',
+    '/v2/cleanup-device-completions',
+    '/v3/cleanup-devices',
+    '/v3/cleanup-device-calls',
+    '/v3/cleanup-device-receipts',
+    '/v3/cleanup-device-registrations',
+    '/v3/cleanup-device-call-actions',
+    '/v4/cleanup-devices',
+    '/v4/cleanup-device-calls',
+    '/v4/cleanup-device-receipts',
+    '/v4/cleanup-device-registrations',
+    '/v4/cleanup-device-call-actions',
     '/v1/commerce/orders',
     '/v1/orders',
 )
@@ -308,6 +330,16 @@ def _parse_force_open_env(env: Mapping[str, str], name: str) -> tuple[bool, bool
     return raw == 'on', True
 
 
+def _sanitize_audit_token(value: object, *, fallback: str = 'unknown', max_len: int = 64) -> str:
+    """Restrict audit log tokens to a safe ASCII charset to prevent log/CRLF injection."""
+    if type(value) is not str or not value:
+        return fallback
+    sanitized = _SAFE_AUDIT_TOKEN_RE.sub('_', value)
+    if len(sanitized) > max_len:
+        return sanitized[:max_len]
+    return sanitized
+
+
 def _parse_blocked_subjects_env(
     env: Mapping[str, str],
     name: str,
@@ -318,8 +350,11 @@ def _parse_blocked_subjects_env(
     import json
 
     raw = env.get(name)
-    if raw is None or not raw.strip():
+    if raw is None or raw == '':
         return frozenset(), True
+    if not raw.strip():
+        _audit.warning('PUBLIC_GUARD_BLOCKLIST_INVALID name=%s value_length=%d mode=block_all', name, len(raw))
+        return frozenset(), False
     if len(raw.encode('utf-8', 'replace')) > MAX_BLOCKED_SUBJECTS_BYTES:
         _audit.warning('PUBLIC_GUARD_BLOCKLIST_INVALID name=%s value_length=%d mode=block_all', name, len(raw))
         return frozenset(), False
@@ -353,10 +388,14 @@ def _is_exempt_path(path: str | None, prefixes: tuple[str, ...]) -> bool:
     if (
         not clean.startswith('/')
         or '//' in clean
+        or '\\' in clean
         or '%' in clean
-        or '..' in clean.split('/')
-        or any(unicodedata.category(ch) == 'Cc' for ch in clean)
+        or ';' in clean
+        or any(ch.isspace() or unicodedata.category(ch).startswith('C') for ch in clean)
     ):
+        return False
+    segments = clean.split('/')
+    if '.' in segments or '..' in segments:
         return False
     normalized = clean.rstrip('/') or '/'
     for prefix in prefixes:
@@ -408,15 +447,47 @@ class CostAlertEvent:
     request_count: int
 
 
+@dataclass(frozen=True)
+class SlidingWindowCheckResult:
+    """Atomic result of checking (and recording when allowed) sliding-window limits."""
+    allowed: bool
+    violated_window_seconds: float | None = None
+    cooldown_violated: bool = False
+    retry_after_seconds: int = 0
+    counts: tuple[int, ...] = ()
+
+
+@dataclass(frozen=True)
+class CostLedgerUpdate:
+    """Atomic result of crediting micro-USD into a CostLedgerStore."""
+    state: DailyCostState
+    warn_triggered: bool
+    trip_triggered: bool
+
+
 # ---------------------------------------------------------------------------
 # Pluggable Storage Protocols & Bounded Thread-Safe In-Memory Defaults
 # ---------------------------------------------------------------------------
 
 class SlidingWindowStore(Protocol):
+    """Sliding-window timestamp store contract.
+
+    Multi-process / multi-instance deployments MUST implement check_and_record atomically
+    (e.g., Postgres transaction or Redis Lua script) to prevent cross-process races.
+    """
     def count_since(self, bucket_key: str, cutoff: float) -> int: ...
     def oldest_since(self, bucket_key: str, cutoff: float) -> float | None: ...
     def latest(self, bucket_key: str) -> float | None: ...
     def record(self, bucket_key: str, timestamp: float, *, max_window: float) -> None: ...
+    def check_and_record(
+        self,
+        bucket_key: str,
+        timestamp: float,
+        *,
+        windows: tuple[tuple[float, int], ...],
+        cooldown_seconds: float = 0.0,
+        max_window: float | None = None,
+    ) -> SlidingWindowCheckResult: ...
     def prune_expired(self, now: float) -> int: ...
     def bucket_count(self) -> int: ...
 
@@ -428,19 +499,46 @@ class SubjectBlocklistStore(Protocol):
 
 
 class DailyQuotaStore(Protocol):
+    """Per-day quota counter store contract.
+
+    Multi-process / multi-instance deployments MUST implement check_and_increment atomically
+    (e.g., Postgres conditional UPSERT or Redis Lua script) to prevent quota overshoot.
+    """
     def get_count(self, day_key: str, subject_hash: str) -> int: ...
     def increment(self, day_key: str, subject_hash: str) -> int: ...
+    def check_and_increment(self, day_key: str, subject_hash: str, limit: int) -> tuple[bool, int]: ...
     def prune_other_days(self, current_day_key: str) -> int: ...
     def bucket_count(self) -> int: ...
 
 
 class CostLedgerStore(Protocol):
+    """Daily LLM cost ledger contract.
+
+    Multi-process / multi-instance deployments MUST implement add_cost atomically
+    (e.g., Postgres INSERT ... ON CONFLICT ... DO UPDATE ... RETURNING or Redis Lua script)
+    to eliminate lost updates and duplicate threshold alerts.
+    """
     def get_state(self, day_key: str) -> DailyCostState: ...
     def save_state(self, state: DailyCostState) -> None: ...
+    def add_cost(
+        self,
+        day_key: str,
+        delta_micro_usd: int,
+        *,
+        budget_micro_usd: int,
+        warn_ratio: Decimal,
+        allow_trip: bool = True,
+    ) -> CostLedgerUpdate: ...
 
 
 class InMemorySlidingWindowStore:
-    """Thread-safe bounded LRU sliding-window timestamp store."""
+    """Thread-safe bounded LRU sliding-window timestamp store (single-process only).
+
+    Expects a monotonic clock (default: time.monotonic) for pruning assumptions. Out-of-order
+    timestamps (e.g., from a non-monotonic clock) are inserted in sorted order so window
+    queries stay accurate. Multi-process deployments must inject a shared atomic
+    SlidingWindowStore backed by Postgres/Redis.
+    """
 
     def __init__(
         self,
@@ -470,6 +568,35 @@ class InMemorySlidingWindowStore:
         while bucket and bucket[0] <= cutoff:
             bucket.popleft()
 
+    def _insert_sorted_locked(self, bucket: deque[float], timestamp: float) -> None:
+        if not bucket or timestamp >= bucket[-1]:
+            if len(bucket) >= self._max_events_per_bucket:
+                bucket.popleft()
+            bucket.append(timestamp)
+            return
+        # Out-of-order timestamp fallback: keep sorted so count_since/oldest_since/latest stay exact.
+        items = list(bucket)
+        bisect.insort(items, timestamp)
+        if len(items) > self._max_events_per_bucket:
+            items = items[-self._max_events_per_bucket:]
+        bucket.clear()
+        bucket.extend(items)
+
+    def _count_since_locked(self, bucket: deque[float], cutoff: float) -> int:
+        count = 0
+        for ts in reversed(bucket):
+            if ts > cutoff:
+                count += 1
+            else:
+                break
+        return count
+
+    def _oldest_since_locked(self, bucket: deque[float], cutoff: float) -> float | None:
+        for ts in bucket:
+            if ts > cutoff:
+                return ts
+        return None
+
     def _prune_locked(self, now: float) -> int:
         cutoff = now - self._max_ttl
         removed = 0
@@ -481,17 +608,34 @@ class InMemorySlidingWindowStore:
                 removed += 1
         return removed
 
+    def _append_locked(self, bucket_key: str, timestamp: float, max_window: float) -> None:
+        if max_window > self._max_ttl and math.isfinite(max_window):
+            self._max_ttl = float(max_window)
+        self._ops += 1
+        if self._ops >= self._prune_interval_ops:
+            self._ops = 0
+            self._prune_locked(timestamp)
+        bucket = self._buckets.get(bucket_key)
+        if bucket is None:
+            if len(self._buckets) >= self._max_buckets:
+                self._prune_locked(timestamp)
+            while len(self._buckets) >= self._max_buckets:
+                self._buckets.popitem(last=False)
+            bucket = deque()
+            self._buckets[bucket_key] = bucket
+        else:
+            self._trim_bucket(bucket, timestamp - self._max_ttl)
+            self._buckets.move_to_end(bucket_key)
+        self._insert_sorted_locked(bucket, timestamp)
+
     def count_since(self, bucket_key: str, cutoff: float) -> int:
         with self._lock:
             bucket = self._buckets.get(bucket_key)
             if bucket is None:
                 return 0
-            count = 0
-            for ts in reversed(bucket):
-                if ts > cutoff:
-                    count += 1
-                else:
-                    break
+            count = self._count_since_locked(bucket, cutoff)
+            if count > 0:
+                self._buckets.move_to_end(bucket_key)
             return count
 
     def oldest_since(self, bucket_key: str, cutoff: float) -> float | None:
@@ -499,40 +643,94 @@ class InMemorySlidingWindowStore:
             bucket = self._buckets.get(bucket_key)
             if bucket is None:
                 return None
-            for ts in bucket:
-                if ts > cutoff:
-                    return ts
-            return None
+            found = self._oldest_since_locked(bucket, cutoff)
+            if found is not None:
+                self._buckets.move_to_end(bucket_key)
+            return found
 
     def latest(self, bucket_key: str) -> float | None:
         with self._lock:
             bucket = self._buckets.get(bucket_key)
             if not bucket:
                 return None
+            self._buckets.move_to_end(bucket_key)
             return bucket[-1]
 
     def record(self, bucket_key: str, timestamp: float, *, max_window: float) -> None:
         with self._lock:
-            if max_window > self._max_ttl and math.isfinite(max_window):
-                self._max_ttl = float(max_window)
-            self._ops += 1
-            if self._ops >= self._prune_interval_ops:
-                self._ops = 0
-                self._prune_locked(timestamp)
+            self._append_locked(bucket_key, timestamp, max_window)
+
+    def check_and_record(
+        self,
+        bucket_key: str,
+        timestamp: float,
+        *,
+        windows: tuple[tuple[float, int], ...],
+        cooldown_seconds: float = 0.0,
+        max_window: float | None = None,
+    ) -> SlidingWindowCheckResult:
+        if not math.isfinite(cooldown_seconds) or cooldown_seconds < 0:
+            raise ValueError('cooldown_seconds must be a non-negative finite number')
+        effective_max_window = float(cooldown_seconds) if max_window is None else float(max_window)
+        if not math.isfinite(effective_max_window) or effective_max_window < 0:
+            raise ValueError('max_window must be a non-negative finite number')
+        for window_seconds, limit in windows:
+            if not math.isfinite(window_seconds) or window_seconds <= 0:
+                raise ValueError('window_seconds must be a positive finite number')
+            if not _is_strict_int(limit) or limit < 0:
+                raise ValueError('window limit must be a non-negative int')
+            if window_seconds > effective_max_window:
+                effective_max_window = float(window_seconds)
+        if cooldown_seconds > effective_max_window:
+            effective_max_window = float(cooldown_seconds)
+
+        with self._lock:
+            if effective_max_window > self._max_ttl and math.isfinite(effective_max_window):
+                self._max_ttl = effective_max_window
             bucket = self._buckets.get(bucket_key)
-            if bucket is None:
-                if len(self._buckets) >= self._max_buckets:
-                    self._prune_locked(timestamp)
-                while len(self._buckets) >= self._max_buckets:
-                    self._buckets.popitem(last=False)
-                bucket = deque()
-                self._buckets[bucket_key] = bucket
-            else:
+            if bucket is not None and bucket:
                 self._trim_bucket(bucket, timestamp - self._max_ttl)
-                self._buckets.move_to_end(bucket_key)
-            if len(bucket) >= self._max_events_per_bucket:
-                bucket.popleft()
-            bucket.append(timestamp)
+                if not bucket:
+                    del self._buckets[bucket_key]
+                    bucket = None
+            if bucket is not None and cooldown_seconds > 0:
+                elapsed = max(0.0, timestamp - bucket[-1])
+                if elapsed < cooldown_seconds:
+                    self._buckets.move_to_end(bucket_key)
+                    retry_after = max(1, int(math.ceil(cooldown_seconds - elapsed)))
+                    return SlidingWindowCheckResult(
+                        allowed=False,
+                        cooldown_violated=True,
+                        retry_after_seconds=retry_after,
+                    )
+            counts: list[int] = []
+            for window_seconds, limit in windows:
+                if limit == 0:
+                    if bucket is not None:
+                        self._buckets.move_to_end(bucket_key)
+                    return SlidingWindowCheckResult(
+                        allowed=False,
+                        violated_window_seconds=window_seconds,
+                        retry_after_seconds=max(1, int(math.ceil(window_seconds))),
+                    )
+                cutoff = timestamp - window_seconds
+                count = 0 if bucket is None else self._count_since_locked(bucket, cutoff)
+                if count >= limit:
+                    if bucket is not None:
+                        self._buckets.move_to_end(bucket_key)
+                        oldest = self._oldest_since_locked(bucket, cutoff)
+                    else:
+                        oldest = None
+                    elapsed = 0.0 if oldest is None else max(0.0, timestamp - oldest)
+                    retry_after = max(1, int(math.ceil(window_seconds - elapsed)))
+                    return SlidingWindowCheckResult(
+                        allowed=False,
+                        violated_window_seconds=window_seconds,
+                        retry_after_seconds=retry_after,
+                    )
+                counts.append(count)
+            self._append_locked(bucket_key, timestamp, effective_max_window or self._max_ttl)
+            return SlidingWindowCheckResult(allowed=True, counts=tuple(c + 1 for c in counts))
 
     def prune_expired(self, now: float) -> int:
         with self._lock:
@@ -544,7 +742,7 @@ class InMemorySlidingWindowStore:
 
 
 class InMemorySubjectBlocklistStore:
-    """Thread-safe bounded store of truncated SHA-256 subject hashes."""
+    """Thread-safe bounded store of truncated SHA-256 subject hashes (single-process only)."""
 
     def __init__(self, *, max_entries: int = MAX_BLOCKED_SUBJECTS) -> None:
         if not _is_strict_int(max_entries) or max_entries < 1:
@@ -572,7 +770,10 @@ class InMemorySubjectBlocklistStore:
 
 
 class InMemoryDailyQuotaStore:
-    """Thread-safe bounded per-day counter store keyed by (day_key, subject_hash)."""
+    """Thread-safe bounded per-day counter store keyed by (day_key, subject_hash) (single-process only).
+
+    Multi-process deployments must inject a shared atomic DailyQuotaStore backed by Postgres/Redis.
+    """
 
     def __init__(self, *, max_buckets: int = DEFAULT_MAX_BUCKETS) -> None:
         if not _is_strict_int(max_buckets) or max_buckets < 1:
@@ -586,7 +787,10 @@ class InMemoryDailyQuotaStore:
             day = self._days.get(day_key)
             if day is None:
                 return 0
-            return day.get(subject_hash, 0)
+            count = day.get(subject_hash, 0)
+            if count > 0:
+                day.move_to_end(subject_hash)
+            return count
 
     def increment(self, day_key: str, subject_hash: str) -> int:
         with self._lock:
@@ -604,6 +808,29 @@ class InMemoryDailyQuotaStore:
             day[subject_hash] = 1
             return 1
 
+    def check_and_increment(self, day_key: str, subject_hash: str, limit: int) -> tuple[bool, int]:
+        if not _is_strict_int(limit) or limit < 0:
+            raise ValueError('limit must be a non-negative int')
+        with self._lock:
+            day = self._days.get(day_key)
+            if day is not None and subject_hash in day:
+                day.move_to_end(subject_hash)
+                current = day[subject_hash]
+                if current >= limit:
+                    return False, current
+                new_count = current + 1
+                day[subject_hash] = new_count
+                return True, new_count
+            if limit == 0:
+                return False, 0
+            if day is None:
+                day = OrderedDict()
+                self._days[day_key] = day
+            while len(day) >= self._max_buckets:
+                day.popitem(last=False)
+            day[subject_hash] = 1
+            return True, 1
+
     def prune_other_days(self, current_day_key: str) -> int:
         with self._lock:
             removed = 0
@@ -618,7 +845,10 @@ class InMemoryDailyQuotaStore:
 
 
 class InMemoryCostLedgerStore:
-    """Thread-safe bounded per-day cost ledger storing exact micro-USD totals."""
+    """Thread-safe bounded per-day cost ledger storing exact micro-USD totals (single-process only).
+
+    Multi-process deployments must inject a shared atomic CostLedgerStore backed by Postgres/Redis.
+    """
 
     def __init__(self, *, max_days: int = DEFAULT_MAX_COST_DAYS) -> None:
         if not _is_strict_int(max_days) or max_days < 1:
@@ -642,6 +872,63 @@ class InMemoryCostLedgerStore:
                 while len(self._states) >= self._max_days:
                     self._states.popitem(last=False)
             self._states[state.day_key] = state
+
+    def add_cost(
+        self,
+        day_key: str,
+        delta_micro_usd: int,
+        *,
+        budget_micro_usd: int,
+        warn_ratio: Decimal,
+        allow_trip: bool = True,
+    ) -> CostLedgerUpdate:
+        if not _is_strict_int(delta_micro_usd) or delta_micro_usd < 0:
+            raise ValueError('delta_micro_usd must be a non-negative int')
+        if not _is_strict_int(budget_micro_usd) or budget_micro_usd < 0:
+            raise ValueError('budget_micro_usd must be a non-negative int')
+        if type(warn_ratio) is not Decimal or not warn_ratio.is_finite() or warn_ratio <= 0 or warn_ratio > 1:
+            raise ValueError('warn_ratio must be a finite Decimal in (0, 1]')
+        if type(allow_trip) is not bool:
+            raise ValueError('allow_trip must be a bool')
+
+        with self._lock:
+            state = self._states.get(day_key)
+            if state is None:
+                state = DailyCostState(day_key=day_key)
+                while len(self._states) >= self._max_days:
+                    self._states.popitem(last=False)
+            else:
+                self._states.move_to_end(day_key)
+
+            new_spent = state.spent_micro_usd + delta_micro_usd
+            new_requests = state.request_count + 1
+            warn_emitted = state.warn_emitted
+            tripped = state.tripped
+            warn_triggered = False
+            trip_triggered = False
+
+            if allow_trip and budget_micro_usd > 0 and not warn_emitted:
+                if Decimal(new_spent) >= Decimal(budget_micro_usd) * warn_ratio:
+                    warn_emitted = True
+                    warn_triggered = True
+
+            if allow_trip and not tripped and (budget_micro_usd == 0 or new_spent >= budget_micro_usd):
+                tripped = True
+                trip_triggered = True
+
+            updated = DailyCostState(
+                day_key=day_key,
+                spent_micro_usd=new_spent,
+                warn_emitted=warn_emitted,
+                tripped=tripped,
+                request_count=new_requests,
+            )
+            self._states[day_key] = updated
+            return CostLedgerUpdate(
+                state=updated,
+                warn_triggered=warn_triggered,
+                trip_triggered=trip_triggered,
+            )
 
 
 # ---------------------------------------------------------------------------
@@ -782,8 +1069,9 @@ class RegistrationAbuseGuard:
         *,
         action: str = 'signup',
     ) -> GuardDecision:
+        safe_action = _sanitize_audit_token(action)
         if self.config.config_invalid:
-            _audit.warning('PUBLIC_SIGNUP_GUARD action=%s outcome=guard_misconfigured', action)
+            _audit.warning('PUBLIC_SIGNUP_GUARD action=%s outcome=guard_misconfigured', safe_action)
             return GuardDecision(
                 allowed=False,
                 status_code=503,
@@ -795,7 +1083,7 @@ class RegistrationAbuseGuard:
         try:
             normalized_ip = normalize_ip(ip)
         except ValueError:
-            _audit.warning('PUBLIC_SIGNUP_GUARD action=%s outcome=invalid_ip', action)
+            _audit.warning('PUBLIC_SIGNUP_GUARD action=%s outcome=invalid_ip', safe_action)
             return GuardDecision(
                 allowed=False,
                 status_code=400,
@@ -811,7 +1099,7 @@ class RegistrationAbuseGuard:
             except ValueError:
                 _audit.warning(
                     'PUBLIC_SIGNUP_GUARD action=%s ip_hash=%s outcome=invalid_email',
-                    action,
+                    safe_action,
                     ip_hash,
                 )
                 return GuardDecision(
@@ -826,46 +1114,39 @@ class RegistrationAbuseGuard:
         refusal: GuardDecision | None = None
         allowed_decision: GuardDecision | None = None
         email_window = max(DAY_SECONDS, float(self.config.email_cooldown_seconds))
+        ip_windows: tuple[tuple[float, int], ...] = (
+            (HOUR_SECONDS, self.config.ip_hourly_limit),
+            (DAY_SECONDS, self.config.ip_daily_limit),
+        )
 
         with self._lock:
             now = self._clock()
-            if self.config.ip_hourly_limit == 0:
-                refusal = GuardDecision(
-                    allowed=False,
-                    status_code=429,
-                    code='signup_ip_hourly_limit_exceeded',
-                    retry_after_seconds=int(HOUR_SECONDS),
-                    bucket_hash=ip_hash,
-                    remaining=0,
-                    metadata={'action': action, 'ip_hash': ip_hash},
-                )
-            elif self.config.ip_daily_limit == 0:
-                refusal = GuardDecision(
-                    allowed=False,
-                    status_code=429,
-                    code='signup_ip_daily_limit_exceeded',
-                    retry_after_seconds=int(DAY_SECONDS),
-                    bucket_hash=ip_hash,
-                    remaining=0,
-                    metadata={'action': action, 'ip_hash': ip_hash},
-                )
-            elif email_hash is not None and self.config.email_daily_limit == 0:
-                refusal = GuardDecision(
-                    allowed=False,
-                    status_code=429,
-                    code='signup_email_daily_limit_exceeded',
-                    retry_after_seconds=int(DAY_SECONDS),
-                    bucket_hash=email_hash,
-                    remaining=0,
-                    metadata={'action': action, 'ip_hash': ip_hash, 'email_hash': email_hash},
-                )
-
-            if refusal is None:
+            if email_hash is not None:
+                # Pre-check IP windows before calling email_store.check_and_record so a rate-limited
+                # IP cannot consume a victim email's cooldown/daily quota.
                 hour_cutoff = now - HOUR_SECONDS
                 day_cutoff = now - DAY_SECONDS
-                ip_hour_count = self._ip_store.count_since(ip_hash, hour_cutoff)
-                ip_day_count = self._ip_store.count_since(ip_hash, day_cutoff)
-                if ip_hour_count >= self.config.ip_hourly_limit:
+                if self.config.ip_hourly_limit == 0:
+                    refusal = GuardDecision(
+                        allowed=False,
+                        status_code=429,
+                        code='signup_ip_hourly_limit_exceeded',
+                        retry_after_seconds=int(HOUR_SECONDS),
+                        bucket_hash=ip_hash,
+                        remaining=0,
+                        metadata={'action': action, 'ip_hash': ip_hash},
+                    )
+                elif self.config.ip_daily_limit == 0:
+                    refusal = GuardDecision(
+                        allowed=False,
+                        status_code=429,
+                        code='signup_ip_daily_limit_exceeded',
+                        retry_after_seconds=int(DAY_SECONDS),
+                        bucket_hash=ip_hash,
+                        remaining=0,
+                        metadata={'action': action, 'ip_hash': ip_hash},
+                    )
+                elif self._ip_store.count_since(ip_hash, hour_cutoff) >= self.config.ip_hourly_limit:
                     oldest = self._ip_store.oldest_since(ip_hash, hour_cutoff)
                     refusal = GuardDecision(
                         allowed=False,
@@ -876,7 +1157,7 @@ class RegistrationAbuseGuard:
                         remaining=0,
                         metadata={'action': action, 'ip_hash': ip_hash},
                     )
-                elif ip_day_count >= self.config.ip_daily_limit:
+                elif self._ip_store.count_since(ip_hash, day_cutoff) >= self.config.ip_daily_limit:
                     oldest = self._ip_store.oldest_since(ip_hash, day_cutoff)
                     refusal = GuardDecision(
                         allowed=False,
@@ -888,61 +1169,77 @@ class RegistrationAbuseGuard:
                         metadata={'action': action, 'ip_hash': ip_hash},
                     )
 
-            email_day_count = 0
+            email_result: SlidingWindowCheckResult | None = None
             if refusal is None and email_hash is not None:
-                day_cutoff = now - DAY_SECONDS
-                last_sent = self._email_store.latest(email_hash)
-                if self.config.email_cooldown_seconds > 0 and last_sent is not None:
-                    elapsed = max(0.0, now - last_sent)
-                    if elapsed < self.config.email_cooldown_seconds:
-                        retry_after = max(1, int(math.ceil(self.config.email_cooldown_seconds - elapsed)))
-                        refusal = GuardDecision(
-                            allowed=False,
-                            status_code=429,
-                            code='signup_email_cooldown_active',
-                            retry_after_seconds=retry_after,
-                            bucket_hash=email_hash,
-                            remaining=0,
-                            metadata={'action': action, 'ip_hash': ip_hash, 'email_hash': email_hash},
-                        )
-                if refusal is None:
-                    email_day_count = self._email_store.count_since(email_hash, day_cutoff)
-                    if email_day_count >= self.config.email_daily_limit:
-                        oldest = self._email_store.oldest_since(email_hash, day_cutoff)
-                        refusal = GuardDecision(
-                            allowed=False,
-                            status_code=429,
-                            code='signup_email_daily_limit_exceeded',
-                            retry_after_seconds=self._retry_after(now, oldest, DAY_SECONDS),
-                            bucket_hash=email_hash,
-                            remaining=0,
-                            metadata={'action': action, 'ip_hash': ip_hash, 'email_hash': email_hash},
-                        )
+                email_result = self._email_store.check_and_record(
+                    email_hash,
+                    now,
+                    windows=((DAY_SECONDS, self.config.email_daily_limit),),
+                    cooldown_seconds=float(self.config.email_cooldown_seconds),
+                    max_window=email_window,
+                )
+                if not email_result.allowed:
+                    code = (
+                        'signup_email_cooldown_active'
+                        if email_result.cooldown_violated
+                        else 'signup_email_daily_limit_exceeded'
+                    )
+                    refusal = GuardDecision(
+                        allowed=False,
+                        status_code=429,
+                        code=code,
+                        retry_after_seconds=email_result.retry_after_seconds,
+                        bucket_hash=email_hash,
+                        remaining=0,
+                        metadata={'action': action, 'ip_hash': ip_hash, 'email_hash': email_hash},
+                    )
 
             if refusal is None:
-                self._ip_store.record(ip_hash, now, max_window=DAY_SECONDS)
-                remaining = min(
-                    self.config.ip_hourly_limit - (ip_hour_count + 1),
-                    self.config.ip_daily_limit - (ip_day_count + 1),
+                ip_result = self._ip_store.check_and_record(
+                    ip_hash,
+                    now,
+                    windows=ip_windows,
+                    max_window=DAY_SECONDS,
                 )
-                meta: dict[str, object] = {'action': action, 'ip_hash': ip_hash}
-                if email_hash is not None:
-                    self._email_store.record(email_hash, now, max_window=email_window)
-                    remaining = min(remaining, self.config.email_daily_limit - (email_day_count + 1))
-                    meta['email_hash'] = email_hash
-                allowed_decision = GuardDecision(
-                    allowed=True,
-                    status_code=200,
-                    code='allowed',
-                    bucket_hash=ip_hash,
-                    remaining=max(0, remaining),
-                    metadata=meta,
-                )
+                if not ip_result.allowed:
+                    code = (
+                        'signup_ip_hourly_limit_exceeded'
+                        if ip_result.violated_window_seconds == HOUR_SECONDS
+                        else 'signup_ip_daily_limit_exceeded'
+                    )
+                    refusal = GuardDecision(
+                        allowed=False,
+                        status_code=429,
+                        code=code,
+                        retry_after_seconds=ip_result.retry_after_seconds,
+                        bucket_hash=ip_hash,
+                        remaining=0,
+                        metadata={'action': action, 'ip_hash': ip_hash},
+                    )
+                else:
+                    new_ip_hour, new_ip_day = ip_result.counts
+                    remaining = min(
+                        self.config.ip_hourly_limit - new_ip_hour,
+                        self.config.ip_daily_limit - new_ip_day,
+                    )
+                    meta: dict[str, object] = {'action': action, 'ip_hash': ip_hash}
+                    if email_hash is not None and email_result is not None:
+                        (new_email_day,) = email_result.counts
+                        remaining = min(remaining, self.config.email_daily_limit - new_email_day)
+                        meta['email_hash'] = email_hash
+                    allowed_decision = GuardDecision(
+                        allowed=True,
+                        status_code=200,
+                        code='allowed',
+                        bucket_hash=ip_hash,
+                        remaining=max(0, remaining),
+                        metadata=meta,
+                    )
 
         if refusal is not None:
             _audit.info(
                 'PUBLIC_SIGNUP_GUARD action=%s ip_hash=%s email_hash=%s outcome=%s retry_after=%d',
-                action,
+                safe_action,
                 ip_hash,
                 email_hash or 'none',
                 refusal.code,
@@ -1149,10 +1446,11 @@ class FreeTierQuotaGuard:
         path: str | None = None,
         consume_quota: bool = True,
     ) -> GuardDecision:
+        safe_action = _sanitize_audit_token(action)
         try:
             subject_hash = self._subject_hash(subject)
         except ValueError:
-            _audit.warning('PUBLIC_QUOTA_GUARD action=%s outcome=invalid_subject', action)
+            _audit.warning('PUBLIC_QUOTA_GUARD action=%s outcome=invalid_subject', safe_action)
             return GuardDecision(
                 allowed=False,
                 status_code=400,
@@ -1175,7 +1473,7 @@ class FreeTierQuotaGuard:
         with self._lock:
             now_dt = self._wall_clock()
             day_key = _day_key(now_dt, self._tz)
-            if self._last_day_key != day_key:
+            if self._last_day_key is None or day_key > self._last_day_key:
                 self._daily_store.prune_other_days(day_key)
                 self._last_day_key = day_key
 
@@ -1225,6 +1523,9 @@ class FreeTierQuotaGuard:
                         metadata={'action': action, 'subject_hash': subject_hash, 'day_key': day_key},
                     )
                 else:
+                    # Check RPM before daily quota so a burst refusal never consumes daily quota,
+                    # and pre-check daily quota before recording RPM so a daily refusal does not
+                    # burn an RPM slot; then commit via each store's atomic protocol method.
                     rpm_count = self._rpm_store.count_since(subject_hash, rpm_cutoff)
                     if rpm_count >= self.config.rpm_limit:
                         oldest = self._rpm_store.oldest_since(subject_hash, rpm_cutoff)
@@ -1239,34 +1540,63 @@ class FreeTierQuotaGuard:
                             remaining=0,
                             metadata={'action': action, 'subject_hash': subject_hash, 'day_key': day_key},
                         )
+                    elif self._daily_store.get_count(day_key, subject_hash) >= self.config.daily_turns_limit:
+                        refusal = GuardDecision(
+                            allowed=False,
+                            status_code=429,
+                            code='free_daily_quota_exceeded',
+                            retry_after_seconds=_seconds_until_next_day(now_dt, self._tz),
+                            bucket_hash=subject_hash,
+                            remaining=0,
+                            metadata={'action': action, 'subject_hash': subject_hash, 'day_key': day_key},
+                        )
                     else:
-                        used_today = self._daily_store.get_count(day_key, subject_hash)
-                        if used_today >= self.config.daily_turns_limit:
+                        rpm_result = self._rpm_store.check_and_record(
+                            subject_hash,
+                            now,
+                            windows=((MINUTE_SECONDS, self.config.rpm_limit),),
+                            max_window=MINUTE_SECONDS,
+                        )
+                        if not rpm_result.allowed:
                             refusal = GuardDecision(
                                 allowed=False,
                                 status_code=429,
-                                code='free_daily_quota_exceeded',
-                                retry_after_seconds=_seconds_until_next_day(now_dt, self._tz),
+                                code='free_rpm_limit_exceeded',
+                                retry_after_seconds=rpm_result.retry_after_seconds,
                                 bucket_hash=subject_hash,
                                 remaining=0,
                                 metadata={'action': action, 'subject_hash': subject_hash, 'day_key': day_key},
                             )
                         else:
-                            self._rpm_store.record(subject_hash, now, max_window=MINUTE_SECONDS)
-                            new_used = self._daily_store.increment(day_key, subject_hash)
-                            allowed_decision = GuardDecision(
-                                allowed=True,
-                                status_code=200,
-                                code='allowed',
-                                bucket_hash=subject_hash,
-                                remaining=max(0, self.config.daily_turns_limit - new_used),
-                                metadata={
-                                    'action': action,
-                                    'subject_hash': subject_hash,
-                                    'day_key': day_key,
-                                    'daily_used': new_used,
-                                },
+                            daily_allowed, new_used = self._daily_store.check_and_increment(
+                                day_key,
+                                subject_hash,
+                                self.config.daily_turns_limit,
                             )
+                            if not daily_allowed:
+                                refusal = GuardDecision(
+                                    allowed=False,
+                                    status_code=429,
+                                    code='free_daily_quota_exceeded',
+                                    retry_after_seconds=_seconds_until_next_day(now_dt, self._tz),
+                                    bucket_hash=subject_hash,
+                                    remaining=0,
+                                    metadata={'action': action, 'subject_hash': subject_hash, 'day_key': day_key},
+                                )
+                            else:
+                                allowed_decision = GuardDecision(
+                                    allowed=True,
+                                    status_code=200,
+                                    code='allowed',
+                                    bucket_hash=subject_hash,
+                                    remaining=max(0, self.config.daily_turns_limit - new_used),
+                                    metadata={
+                                        'action': action,
+                                        'subject_hash': subject_hash,
+                                        'day_key': day_key,
+                                        'daily_used': new_used,
+                                    },
+                                )
             else:
                 used_today = self._daily_store.get_count(day_key, subject_hash)
                 allowed_decision = GuardDecision(
@@ -1286,7 +1616,7 @@ class FreeTierQuotaGuard:
         if refusal is not None:
             _audit.info(
                 'PUBLIC_QUOTA_GUARD action=%s subject_hash=%s outcome=%s retry_after=%d',
-                action,
+                safe_action,
                 subject_hash,
                 refusal.code,
                 refusal.retry_after_seconds,
@@ -1426,7 +1756,9 @@ class GlobalDailyCostBreaker:
         day_key = _day_key(now_dt, self._tz)
         state = self._store.get_state(day_key)
         events: list[CostAlertEvent] = []
-        if self._last_day_key is not None and day_key != self._last_day_key:
+        if self._last_day_key is None:
+            self._last_day_key = day_key
+        elif day_key > self._last_day_key:
             if not self.config.config_invalid and not self._force_open and self.config.daily_budget_micro_usd > 0:
                 event = CostAlertEvent(
                     event_type='budget_reset',
@@ -1440,7 +1772,7 @@ class GlobalDailyCostBreaker:
                 )
                 events.append(event)
                 self._recent_alerts.append(event)
-        self._last_day_key = day_key
+            self._last_day_key = day_key
         return state, events
 
     def _blocked_reason_locked(self, state: DailyCostState) -> str | None:
@@ -1515,53 +1847,46 @@ class GlobalDailyCostBreaker:
         events: list[CostAlertEvent] = []
         with self._lock:
             now_dt = self._wall_clock()
-            state, events = self._sync_day_locked(now_dt)
-            new_spent = state.spent_micro_usd + micro_usd
-            new_requests = state.request_count + 1
+            synced_state, events = self._sync_day_locked(now_dt)
             budget = self.config.daily_budget_micro_usd
-            warn_emitted = state.warn_emitted
-            tripped = state.tripped
+            allow_trip = not self.config.config_invalid and not self._force_open
+            update = self._store.add_cost(
+                synced_state.day_key,
+                micro_usd,
+                budget_micro_usd=budget,
+                warn_ratio=self.config.warn_ratio,
+                allow_trip=allow_trip,
+            )
+            updated = update.state
             warn_ratio_str = format(self.config.warn_ratio, 'f')
 
-            if budget > 0 and not warn_emitted:
-                if Decimal(new_spent) >= Decimal(budget) * self.config.warn_ratio:
-                    warn_emitted = True
-                    warn_event = CostAlertEvent(
-                        event_type='budget_warning',
-                        day_key=state.day_key,
-                        day_timezone=self.config.day_timezone,
-                        spent_micro_usd=new_spent,
-                        daily_budget_micro_usd=budget,
-                        warn_ratio=warn_ratio_str,
-                        reason='warn_threshold_reached',
-                        request_count=new_requests,
-                    )
-                    events.append(warn_event)
-                    self._recent_alerts.append(warn_event)
+            if update.warn_triggered:
+                warn_event = CostAlertEvent(
+                    event_type='budget_warning',
+                    day_key=updated.day_key,
+                    day_timezone=self.config.day_timezone,
+                    spent_micro_usd=updated.spent_micro_usd,
+                    daily_budget_micro_usd=budget,
+                    warn_ratio=warn_ratio_str,
+                    reason='warn_threshold_reached',
+                    request_count=updated.request_count,
+                )
+                events.append(warn_event)
+                self._recent_alerts.append(warn_event)
 
-            if not tripped and (budget == 0 or new_spent >= budget):
-                tripped = True
+            if update.trip_triggered:
                 trip_event = CostAlertEvent(
                     event_type='budget_tripped',
-                    day_key=state.day_key,
+                    day_key=updated.day_key,
                     day_timezone=self.config.day_timezone,
-                    spent_micro_usd=new_spent,
+                    spent_micro_usd=updated.spent_micro_usd,
                     daily_budget_micro_usd=budget,
                     warn_ratio=warn_ratio_str,
                     reason='budget_exhausted',
-                    request_count=new_requests,
+                    request_count=updated.request_count,
                 )
                 events.append(trip_event)
                 self._recent_alerts.append(trip_event)
-
-            updated = DailyCostState(
-                day_key=state.day_key,
-                spent_micro_usd=new_spent,
-                warn_emitted=warn_emitted,
-                tripped=tripped,
-                request_count=new_requests,
-            )
-            self._store.save_state(updated)
 
         self._emit_alerts(events)
         return updated
