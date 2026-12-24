@@ -142,13 +142,14 @@ struct LioToolsView: View {
                         Text(language.text("Show arrival checklist (\(progress.doneCount)/\(LioArrivalStep.allCases.count))",
                                            "展开落地清单（\(progress.doneCount)/\(LioArrivalStep.allCases.count)）"))
                             .font(.footnote.weight(.medium))
+                            .lioNumericStyle(value: progress.doneCount)
                     }
                     .foregroundStyle(LioTheme.inkSecondary)
                     .padding(.horizontal, LioTheme.Spacing.sm)
                     .frame(minHeight: 44)
                     .lioElevatedCard(Capsule())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(LioPressableCardStyle(haptic: .lightTap))
                 .accessibilityIdentifier("lio.tools.arrival.restore")
             }
         }
@@ -423,7 +424,7 @@ struct LioToolsView: View {
                 picksSeeAllLink(activeCity: activeCity)
             }
 
-            LioPicksGlassSegment(
+            LioLiquidSegmentedControl(
                 items: LioPicksNavigation.showcaseCategories,
                 selection: $selectedPicksCategory,
                 title: { $0.title(language) },

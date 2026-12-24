@@ -1,9 +1,4 @@
 import SwiftUI
-#if os(iOS)
-import UIKit
-#elseif os(macOS)
-import AppKit
-#endif
 
 /// Layer 1 elevated glass-card tokens (Wave U1).
 /// - Light mode: slightly translucent warm white (`LioTheme.surface` at 0.88 opacity) with a 0.5pt top-bright /
@@ -109,7 +104,6 @@ public enum LioFloatingTabBarMotion {
     public static let activePillID = "lio.tab.active"
     public static let springResponse: Double = 0.32
     public static let springDamping: Double = 0.78
-    public static let reducedFadeDuration: Double = 0.14
     public static let activeRimWidth: CGFloat = 0.5
     public static let activeShadowBlur: CGFloat = 5
     public static let haloBreathingCycle: Double = 2.4
@@ -130,8 +124,10 @@ public enum LioFloatingTabBarMotion {
         !reduceMotion
     }
 
-    public static func selectionAnimation(reduceMotion: Bool) -> Animation {
-        reduceMotion ? .easeOut(duration: reducedFadeDuration) : tabSpring
+    /// Returns `nil` under Reduce Motion so tab transitions snap directly to their final frame
+    /// (aligned with `LioTheme.Motion.animation(_:reduceMotion:)` and `docs/ui.md`).
+    public static func selectionAnimation(reduceMotion: Bool) -> Animation? {
+        LioTheme.Motion.animation(tabSpring, reduceMotion: reduceMotion)
     }
 
     public static func shouldBreatheHalo(selected: Bool, reduceMotion: Bool, isAppActive: Bool) -> Bool {
@@ -147,7 +143,15 @@ private struct LioElevatedCardModifier<S: InsettableShape>: ViewModifier {
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     func body(content: Content) -> some View {
-        let base = padding.map { content.padding($0) } ?? content.padding(0)
+        if let padding {
+            styled(content.padding(padding))
+        } else {
+            styled(content)
+        }
+    }
+
+    @ViewBuilder
+    private func styled<V: View>(_ base: V) -> some View {
         if reduceTransparency {
             base
                 .background(LioElevatedCardPalette.fillColor(for: colorScheme, reduceTransparency: true), in: shape)
@@ -161,7 +165,15 @@ private struct LioElevatedCardModifier<S: InsettableShape>: ViewModifier {
                 }
         } else {
             base
-                .background(LioElevatedCardPalette.fillColor(for: colorScheme, reduceTransparency: false), in: shape)
+                .background {
+                    shape
+                        .fill(LioElevatedCardPalette.fillColor(for: colorScheme, reduceTransparency: false))
+                        .shadow(
+                            color: LioElevatedCardPalette.shadowColor(for: colorScheme),
+                            radius: LioElevatedCardPalette.shadowBlur,
+                            y: LioElevatedCardPalette.shadowYOffset
+                        )
+                }
                 .overlay {
                     shape.strokeBorder(
                         LinearGradient(
@@ -177,11 +189,6 @@ private struct LioElevatedCardModifier<S: InsettableShape>: ViewModifier {
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)
                 }
-                .shadow(
-                    color: LioElevatedCardPalette.shadowColor(for: colorScheme),
-                    radius: LioElevatedCardPalette.shadowBlur,
-                    y: LioElevatedCardPalette.shadowYOffset
-                )
         }
     }
 }

@@ -491,6 +491,7 @@ struct LioFloatingTabBar: View {
     @Namespace private var tabNamespace
     @State private var iconBounceCounts: [LioTab: Int] = [:]
     @State private var haloExpanded = false
+    @State private var haloTask: Task<Void, Never>?
 
     var body: some View {
         let breathingActive = LioFloatingTabBarMotion.shouldBreatheHalo(
@@ -521,16 +522,30 @@ struct LioFloatingTabBar: View {
         .environment(\.lioHandoffFrame, handoff)
         .onAppear { syncHalo(active: breathingActive) }
         .onChange(of: breathingActive) { _, active in syncHalo(active: active) }
+        .onDisappear {
+            haloTask?.cancel()
+            haloTask = nil
+        }
     }
 
     private func syncHalo(active: Bool) {
-        guard active else {
-            withAnimation(nil) { haloExpanded = false }
-            return
-        }
-        haloExpanded = false
-        withAnimation(LioFloatingTabBarMotion.haloBreathing) {
-            haloExpanded = true
+        haloTask?.cancel()
+        haloTask = nil
+        var reset = Transaction()
+        reset.disablesAnimations = true
+        withTransaction(reset) { haloExpanded = false }
+        guard active else { return }
+        haloTask = Task { @MainActor in
+            await Task.yield()
+            guard !Task.isCancelled,
+                  LioFloatingTabBarMotion.shouldBreatheHalo(
+                      selected: selection == .chat,
+                      reduceMotion: reduceMotion,
+                      isAppActive: scenePhase == .active
+                  ) else { return }
+            withAnimation(LioFloatingTabBarMotion.haloBreathing) {
+                haloExpanded = true
+            }
         }
     }
 
@@ -546,9 +561,14 @@ struct LioFloatingTabBar: View {
     }
 
     @ViewBuilder
-    private var activeTabCapsule: some View {
-        let capsule = Capsule()
+    private func selectedPillSurface(horizontalInset: CGFloat = 0) -> some View {
+        Capsule()
             .fill(reduceTransparency ? LioTheme.surface : LioGlassPalette.selectedFill)
+            .shadow(
+                color: reduceTransparency ? .clear : LioGlassPalette.shadow.opacity(0.65),
+                radius: LioFloatingTabBarMotion.activeShadowBlur,
+                y: 1
+            )
             .overlay {
                 Capsule()
                     .strokeBorder(
@@ -564,14 +584,15 @@ struct LioFloatingTabBar: View {
                         lineWidth: LioFloatingTabBarMotion.activeRimWidth
                     )
             }
-            .shadow(
-                color: reduceTransparency ? .clear : LioGlassPalette.shadow.opacity(0.65),
-                radius: LioFloatingTabBarMotion.activeShadowBlur,
-                y: 1
-            )
             .padding(.vertical, 4)
+            .padding(.horizontal, horizontalInset)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
+    }
+
+    @ViewBuilder
+    private var activeTabCapsule: some View {
+        let capsule = selectedPillSurface()
 
         if LioFloatingTabBarMotion.usesMatchedGeometry(reduceMotion: reduceMotion) {
             capsule.matchedGeometryEffect(id: LioFloatingTabBarMotion.activePillID, in: tabNamespace)
@@ -619,7 +640,7 @@ struct LioFloatingTabBar: View {
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(LioTabPressPrepareStyle { haptics.prepare(.selection) })
         .accessibilityLabel(title)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityShowsLargeContentViewer()
@@ -651,6 +672,7 @@ struct LioFloatingTabBar: View {
                             .stroke(LioGlassPalette.rimTop, lineWidth: 1.5)
                             .scaleEffect(haloScale * 1.12)
                             .opacity(haloOpacity)
+                            .id(breathingActive)
                             .allowsHitTesting(false)
                             .accessibilityHidden(true)
                     }
@@ -666,19 +688,27 @@ struct LioFloatingTabBar: View {
             .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity)
             .background {
                 if selected {
-                    Capsule()
-                        .fill(reduceTransparency ? LioTheme.surface : LioGlassPalette.selectedFill)
-                        .padding(.vertical, 4)
-                        .padding(.horizontal, 4)
+                    selectedPillSurface(horizontalInset: 4)
                 }
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(LioTabPressPrepareStyle { haptics.prepare(.selection) })
         .accessibilityLabel(title)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityShowsLargeContentViewer()
         .accessibilityIdentifier(LioTabCopy.identifier(.chat))
+    }
+}
+
+private struct LioTabPressPrepareStyle: ButtonStyle {
+    let onPressDown: () -> Void
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .onChange(of: configuration.isPressed) { wasPressed, isPressed in
+                if !wasPressed, isPressed { onPressDown() }
+            }
     }
 }
 #endif

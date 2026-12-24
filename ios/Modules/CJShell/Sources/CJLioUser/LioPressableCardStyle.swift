@@ -49,6 +49,7 @@ public struct LioPressableCardStyle: ButtonStyle {
             .animation(LioPressableCardMetrics.animation(reduceMotion: reduceMotion), value: configuration.isPressed)
             .onChange(of: configuration.isPressed) { wasPressed, isPressed in
                 guard !wasPressed, isPressed, let haptic else { return }
+                haptics.prepare(haptic)
                 haptics.play(haptic)
             }
     }

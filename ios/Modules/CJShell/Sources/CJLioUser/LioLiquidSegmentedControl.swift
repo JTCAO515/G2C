@@ -5,7 +5,6 @@ public enum LioLiquidSegmentedMetrics {
     public static let activePillID = "lio.segment.active"
     public static let springResponse: Double = 0.32
     public static let springDamping: Double = 0.78
-    public static let reducedFadeDuration: Double = 0.14
     public static let trackShadowBlur: CGFloat = 8
     public static let pillShadowBlur: CGFloat = 4
     public static let rimWidth: CGFloat = 0.5
@@ -19,14 +18,65 @@ public enum LioLiquidSegmentedMetrics {
         !reduceMotion
     }
 
-    public static func selectionAnimation(reduceMotion: Bool) -> Animation {
-        reduceMotion ? .easeOut(duration: reducedFadeDuration) : spring
+    /// Returns `nil` under Reduce Motion so state updates snap directly to their final frame
+    /// (aligned with `LioTheme.Motion.animation(_:reduceMotion:)` and `docs/ui.md`).
+    public static func selectionAnimation(reduceMotion: Bool) -> Animation? {
+        LioTheme.Motion.animation(spring, reduceMotion: reduceMotion)
+    }
+
+    public static func usesStackedLayout(isAccessibilitySize: Bool) -> Bool {
+        isAccessibilitySize
+    }
+}
+
+/// Single source of truth for `LioLiquidSegmentedControl` fill and ink tokens.
+/// Verified >= 4.5:1 WCAG AA across base canvas, single aurora peaks, dual aurora overlap,
+/// ambient veils, and Reduce Transparency solid fallbacks in both Light and Dark appearances.
+public enum LioLiquidSegmentedPalette {
+    public struct ColorSpec: Equatable, Sendable {
+        public let hex: UInt32
+        public let opacity: Double
+
+        public init(hex: UInt32, opacity: Double = 1) {
+            self.hex = hex
+            self.opacity = opacity
+        }
+    }
+
+    public static func trackFill(for colorScheme: ColorScheme, reduceTransparency: Bool) -> ColorSpec {
+        if reduceTransparency {
+            return colorScheme == .dark ? ColorSpec(hex: 0x30263A) : ColorSpec(hex: 0xF3E8F2)
+        }
+        // Dark uses deep violet translucency to ground bright aurora peaks instead of brightening them with white.
+        return colorScheme == .dark
+            ? ColorSpec(hex: 0x1E1628, opacity: 0.64)
+            : ColorSpec(hex: 0xF6EDF6, opacity: 0.72)
+    }
+
+    public static func activePillFill(for colorScheme: ColorScheme, reduceTransparency: Bool) -> ColorSpec {
+        if reduceTransparency {
+            return colorScheme == .dark ? ColorSpec(hex: 0x4A3D57) : ColorSpec(hex: 0xFFFFFF)
+        }
+        return colorScheme == .dark
+            ? ColorSpec(hex: 0x4B3C5C, opacity: 0.88)
+            : ColorSpec(hex: 0xFFFFFF, opacity: 0.96)
+    }
+
+    public static func selectedInkHex(for colorScheme: ColorScheme) -> UInt32 {
+        colorScheme == .dark ? 0xFFFFFF : 0x463549
+    }
+
+    public static func mutedInkHex(for colorScheme: ColorScheme) -> UInt32 {
+        colorScheme == .dark ? 0xCDBDD2 : 0x534256
+    }
+
+    static func color(_ spec: ColorSpec) -> Color {
+        LioElevatedCardPalette.color(hex: spec.hex, opacity: spec.opacity)
     }
 }
 
 /// Reusable liquid glass segmented control with `matchedGeometryEffect` sliding capsule,
-/// semantic selection haptics, and full Reduce Motion / Reduce Transparency degradation.
-/// Ready for direct adoption by Wave U3 Trips, Picks, and Transport segmented bars.
+/// semantic selection haptics, AX5 vertical stacking, and full Reduce Motion / Reduce Transparency degradation.
 public struct LioLiquidSegmentedControl<Item: Hashable & Identifiable>: View {
     public let items: [Item]
     @Binding public var selection: Item
@@ -59,58 +109,88 @@ public struct LioLiquidSegmentedControl<Item: Hashable & Identifiable>: View {
     }
 
     public var body: some View {
-        let track = HStack(spacing: 2) {
-            ForEach(items) { item in
-                segmentButton(item)
-            }
-        }
-        .padding(.horizontal, 4)
-        .padding(.vertical, 2)
-
-        Group {
-            if reduceTransparency {
-                track
-                    .background(solidTrackColor, in: Capsule())
-                    .overlay {
-                        Capsule()
-                            .strokeBorder(LioElevatedCardPalette.solidBorderColor(for: colorScheme), lineWidth: 0.75)
-                            .allowsHitTesting(false)
-                            .accessibilityHidden(true)
+        let stacked = LioLiquidSegmentedMetrics.usesStackedLayout(isAccessibilitySize: typeSize.isAccessibilitySize)
+        if stacked {
+            let layout = VStackLayout(spacing: LioTheme.Spacing.xxs)
+            let trackShape = RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous)
+            let pillShape = RoundedRectangle(cornerRadius: LioTheme.Radius.card - 4, style: .continuous)
+            styledTrack(
+                layout {
+                    ForEach(items) { item in
+                        segmentButton(item, stacked: true, pillShape: pillShape)
                     }
-            } else {
-                track
-                    .background {
-                        Capsule()
-                            .fill(glassTrackFill)
-                            .background(.ultraThinMaterial, in: Capsule())
+                }
+                .padding(4),
+                shape: trackShape
+            )
+        } else {
+            let layout = HStackLayout(spacing: 2)
+            styledTrack(
+                layout {
+                    ForEach(items) { item in
+                        segmentButton(item, stacked: false, pillShape: Capsule())
                     }
-                    .overlay {
-                        Capsule()
-                            .strokeBorder(
-                                LinearGradient(
-                                    colors: [
-                                        LioElevatedCardPalette.rimTopColor(for: colorScheme),
-                                        LioElevatedCardPalette.rimBottomColor(for: colorScheme)
-                                    ],
-                                    startPoint: .top,
-                                    endPoint: .bottom
-                                ),
-                                lineWidth: LioLiquidSegmentedMetrics.rimWidth
-                            )
-                            .allowsHitTesting(false)
-                            .accessibilityHidden(true)
-                    }
-                    .shadow(
-                        color: LioElevatedCardPalette.shadowColor(for: colorScheme).opacity(0.65),
-                        radius: LioLiquidSegmentedMetrics.trackShadowBlur,
-                        y: 2
-                    )
-            }
+                }
+                .padding(.horizontal, 4)
+                .padding(.vertical, 2),
+                shape: Capsule()
+            )
         }
     }
 
     @ViewBuilder
-    private func segmentButton(_ item: Item) -> some View {
+    private func styledTrack<Content: View, S: InsettableShape>(_ track: Content, shape: S) -> some View {
+        if reduceTransparency {
+            track
+                .background(
+                    LioLiquidSegmentedPalette.color(
+                        LioLiquidSegmentedPalette.trackFill(for: colorScheme, reduceTransparency: true)
+                    ),
+                    in: shape
+                )
+                .overlay {
+                    shape
+                        .strokeBorder(LioElevatedCardPalette.solidBorderColor(for: colorScheme), lineWidth: 0.75)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+        } else {
+            track
+                .background {
+                    shape
+                        .fill(
+                            LioLiquidSegmentedPalette.color(
+                                LioLiquidSegmentedPalette.trackFill(for: colorScheme, reduceTransparency: false)
+                            )
+                        )
+                        .background(.ultraThinMaterial, in: shape)
+                        .shadow(
+                            color: LioElevatedCardPalette.shadowColor(for: colorScheme).opacity(0.65),
+                            radius: LioLiquidSegmentedMetrics.trackShadowBlur,
+                            y: 2
+                        )
+                }
+                .overlay {
+                    shape
+                        .strokeBorder(
+                            LinearGradient(
+                                colors: [
+                                    LioElevatedCardPalette.rimTopColor(for: colorScheme),
+                                    LioElevatedCardPalette.rimBottomColor(for: colorScheme)
+                                ],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            ),
+                            lineWidth: LioLiquidSegmentedMetrics.rimWidth
+                        )
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+        }
+    }
+
+    @ViewBuilder
+    private func segmentButton<S: InsettableShape>(_ item: Item, stacked: Bool, pillShape: S) -> some View {
         let isSelected = selection == item
         let button = Button {
             select(item)
@@ -118,20 +198,24 @@ public struct LioLiquidSegmentedControl<Item: Hashable & Identifiable>: View {
             Text(title(item))
                 .font(.subheadline.weight(isSelected ? .semibold : .medium))
                 .foregroundStyle(isSelected ? selectedInk : mutedInk)
-                .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
-                .minimumScaleFactor(0.85)
+                .lineLimit(stacked ? nil : 1)
+                .minimumScaleFactor(stacked ? 1 : 0.85)
+                .fixedSize(horizontal: false, vertical: stacked)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, compact ? 10 : 12)
+                .padding(.vertical, stacked ? 6 : 0)
                 .frame(maxWidth: .infinity, minHeight: compact ? 36 : 38)
                 .background {
                     if isSelected {
-                        activePill
+                        activePill(shape: pillShape)
                     }
                 }
                 .frame(minHeight: LioLiquidSegmentedMetrics.minTouchHeight)
-                .contentShape(Capsule())
+                .contentShape(pillShape)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(LioSegmentPressPrepareStyle {
+            if !isSelected { haptics.prepare(.selection) }
+        })
         .accessibilityAddTraits(isSelected ? .isSelected : [])
 
         if let id = identifier?(item) {
@@ -142,13 +226,9 @@ public struct LioLiquidSegmentedControl<Item: Hashable & Identifiable>: View {
     }
 
     @ViewBuilder
-    private var activePill: some View {
-        let pill = Capsule()
+    private func activePill<S: InsettableShape>(shape: S) -> some View {
+        let pill = shape
             .fill(activePillFill)
-            .overlay {
-                Capsule()
-                    .strokeBorder(activePillBorder, lineWidth: LioLiquidSegmentedMetrics.rimWidth)
-            }
             .shadow(
                 color: reduceTransparency
                     ? .clear
@@ -156,6 +236,10 @@ public struct LioLiquidSegmentedControl<Item: Hashable & Identifiable>: View {
                 radius: LioLiquidSegmentedMetrics.pillShadowBlur,
                 y: 1
             )
+            .overlay {
+                shape
+                    .strokeBorder(activePillBorder, lineWidth: LioLiquidSegmentedMetrics.rimWidth)
+            }
             .allowsHitTesting(false)
             .accessibilityHidden(true)
 
@@ -174,27 +258,10 @@ public struct LioLiquidSegmentedControl<Item: Hashable & Identifiable>: View {
         }
     }
 
-    private var glassTrackFill: Color {
-        colorScheme == .dark
-            ? LioElevatedCardPalette.color(hex: 0xFFFFFF, opacity: 0.08)
-            : LioElevatedCardPalette.color(hex: 0xF6EDF6, opacity: 0.56)
-    }
-
-    private var solidTrackColor: Color {
-        colorScheme == .dark
-            ? LioElevatedCardPalette.color(hex: 0x30263A)
-            : LioElevatedCardPalette.color(hex: 0xF3E8F2)
-    }
-
     private var activePillFill: Color {
-        if reduceTransparency {
-            return colorScheme == .dark
-                ? LioElevatedCardPalette.color(hex: 0x4A3D57)
-                : LioElevatedCardPalette.color(hex: 0xFFFFFF)
-        }
-        return colorScheme == .dark
-            ? LioElevatedCardPalette.color(hex: 0xFFFFFF, opacity: 0.20)
-            : LioElevatedCardPalette.color(hex: 0xFFFFFF, opacity: 0.96)
+        LioLiquidSegmentedPalette.color(
+            LioLiquidSegmentedPalette.activePillFill(for: colorScheme, reduceTransparency: reduceTransparency)
+        )
     }
 
     private var activePillBorder: Color {
@@ -205,14 +272,21 @@ public struct LioLiquidSegmentedControl<Item: Hashable & Identifiable>: View {
     }
 
     private var selectedInk: Color {
-        colorScheme == .dark
-            ? LioElevatedCardPalette.color(hex: 0xFFFFFF)
-            : LioElevatedCardPalette.color(hex: 0x463549)
+        LioElevatedCardPalette.color(hex: LioLiquidSegmentedPalette.selectedInkHex(for: colorScheme))
     }
 
     private var mutedInk: Color {
-        colorScheme == .dark
-            ? LioElevatedCardPalette.color(hex: 0xCDBDD2)
-            : LioElevatedCardPalette.color(hex: 0x5E4D60)
+        LioElevatedCardPalette.color(hex: LioLiquidSegmentedPalette.mutedInkHex(for: colorScheme))
+    }
+}
+
+private struct LioSegmentPressPrepareStyle: ButtonStyle {
+    let onPressDown: () -> Void
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .onChange(of: configuration.isPressed) { wasPressed, isPressed in
+                if !wasPressed, isPressed { onPressDown() }
+            }
     }
 }

@@ -19,8 +19,6 @@ public struct LioMonospacedNumericText: View {
     public let text: String
     public let countsDown: Bool
 
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
     public init(_ text: String, countsDown: Bool = false) {
         self.text = text
         self.countsDown = countsDown

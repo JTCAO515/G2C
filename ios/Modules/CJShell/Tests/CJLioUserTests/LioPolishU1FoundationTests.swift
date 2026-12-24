@@ -137,6 +137,12 @@ struct LioPolishU1FoundationTests {
         let source = try loadSource("LioElevatedCard.swift")
         #expect(source.contains("@Environment(\\.accessibilityReduceTransparency)"))
         #expect(source.contains("LioTheme.surface.opacity(resolved.opacity)"))
+        #expect(!source.contains("import UIKit"))
+        #expect(!source.contains("import AppKit"))
+        #expect(!source.contains(".padding(0)"))
+        // Shadow lives on the background shape layer to avoid text bleed-through and offscreen rasterization.
+        let nonRT = try slice(source, from: "} else {\n            base\n                .background {", until: ".overlay {")
+        #expect(nonRT.contains(".shadow("))
     }
 
     // MARK: - 2. Pressable Card Style
@@ -170,6 +176,8 @@ struct LioPolishU1FoundationTests {
         #expect(LioFloatingTabBarMotion.springDamping == 0.78)
         #expect(LioFloatingTabBarMotion.usesMatchedGeometry(reduceMotion: false))
         #expect(!LioFloatingTabBarMotion.usesMatchedGeometry(reduceMotion: true))
+        #expect(LioFloatingTabBarMotion.selectionAnimation(reduceMotion: false) != nil)
+        #expect(LioFloatingTabBarMotion.selectionAnimation(reduceMotion: true) == nil)
         #expect(LioFloatingTabBarMotion.haloPeakScale > LioFloatingTabBarMotion.haloRestingScale)
         #expect(LioFloatingTabBarMotion.haloPeakScale <= 1.08)
 
@@ -179,12 +187,8 @@ struct LioPolishU1FoundationTests {
         #expect(!LioFloatingTabBarMotion.shouldBreatheHalo(selected: true, reduceMotion: false, isAppActive: false))
     }
 
-    @Test func floatingTabBarStructurePreservesIdentifiersAndSectionHeader() throws {
+    @Test func floatingTabBarStructurePreservesIdentifiersAndMotionGuards() throws {
         let chrome = try loadSource("LioGlassChrome.swift")
-
-        // LioSectionHeader left untouched for #1496.
-        let header = try slice(chrome, from: "struct LioSectionHeader: View {", until: "/// The transparent Lio head")
-        #expect(header.contains(".foregroundStyle(askLioCanvas ? AnyShapeStyle(LioGlassPalette.ink) : AnyShapeStyle(.secondary))"))
 
         // Aurora background refinements and background auto-pause.
         let bg = try slice(chrome, from: "struct LioAskLioBackground: View {", until: "// MARK: - Page canvas")
@@ -203,6 +207,9 @@ struct LioPolishU1FoundationTests {
         #expect(bar.contains("LioFloatingTabBarMotion.selectionAnimation(reduceMotion: reduceMotion)"))
         #expect(bar.contains(".symbolEffect(.bounce.byLayer, value: iconBounceCounts[tab, default: 0])"))
         #expect(bar.contains("haptics.play(.selection)"))
+        #expect(bar.contains("haptics.prepare(.selection)"))
+        #expect(bar.contains("disablesAnimations = true"))
+        #expect(bar.contains("selectedPillSurface(horizontalInset: 4)"))
         #expect(bar.contains("LioFloatingTabBarMotion.shouldBreatheHalo("))
         #expect(bar.contains("@Environment(\\.accessibilityReduceTransparency)"))
         #expect(bar.contains("@Environment(\\.accessibilityReduceMotion)"))
@@ -225,13 +232,85 @@ struct LioPolishU1FoundationTests {
         #expect(LioLiquidSegmentedMetrics.minTouchHeight >= 44)
         #expect(LioLiquidSegmentedMetrics.usesMatchedGeometry(reduceMotion: false))
         #expect(!LioLiquidSegmentedMetrics.usesMatchedGeometry(reduceMotion: true))
+        #expect(LioLiquidSegmentedMetrics.selectionAnimation(reduceMotion: false) != nil)
+        #expect(LioLiquidSegmentedMetrics.selectionAnimation(reduceMotion: true) == nil)
+        #expect(!LioLiquidSegmentedMetrics.usesStackedLayout(isAccessibilitySize: false))
+        #expect(LioLiquidSegmentedMetrics.usesStackedLayout(isAccessibilitySize: true))
 
         let source = try loadSource("LioLiquidSegmentedControl.swift")
         #expect(source.contains("@Namespace private var namespace"))
         #expect(source.contains(".matchedGeometryEffect(id: namespaceID, in: namespace)"))
         #expect(source.contains("haptics.play(.selection)"))
+        #expect(source.contains("haptics.prepare(.selection)"))
+        #expect(source.contains("VStackLayout("))
         #expect(source.contains("@Environment(\\.accessibilityReduceMotion)"))
         #expect(source.contains("@Environment(\\.accessibilityReduceTransparency)"))
+    }
+
+    @Test func liquidSegmentedControlMeetsWCAGAAAcrossSingleDualOverlapAndSolidFallbacks() {
+        let lightBase: UInt32 = 0xF7F2F1
+        let lightRedPeak = Self.blend(0xE0505E, alpha: 0.58, over: lightBase)
+        let lightVioletPeak = Self.blend(0x9466D6, alpha: 0.56, over: lightBase)
+        let lightBothRV = Self.blend(0x9466D6, alpha: 0.56, over: lightRedPeak)
+        let lightBothVR = Self.blend(0xE0505E, alpha: 0.58, over: lightVioletPeak)
+        let lightBackdrops: [(String, UInt32)] = [
+            ("base", lightBase),
+            ("redPeak", lightRedPeak),
+            ("violetPeak", lightVioletPeak),
+            ("bothRV", lightBothRV),
+            ("bothVR", lightBothVR),
+            ("redTopVeil", Self.blend(0xFCF7FB, alpha: 0.22, over: lightRedPeak)),
+            ("violetTopVeil", Self.blend(0xFCF7FB, alpha: 0.22, over: lightVioletPeak)),
+            ("bothRVTopVeil", Self.blend(0xFCF7FB, alpha: 0.22, over: lightBothRV)),
+            ("bothVRTopVeil", Self.blend(0xFCF7FB, alpha: 0.22, over: lightBothVR)),
+            ("bothRVBottomVeil", Self.blend(0xF2E9F3, alpha: 0.14, over: lightBothRV)),
+            ("bothVRBottomVeil", Self.blend(0xF2E9F3, alpha: 0.14, over: lightBothVR)),
+        ]
+
+        let darkBase: UInt32 = 0x1A1420
+        let darkRedPeak = Self.blend(0xE0505E, alpha: 0.38, over: darkBase)
+        let darkVioletPeak = Self.blend(0x9466D6, alpha: 0.44, over: darkBase)
+        let darkBothRV = Self.blend(0x9466D6, alpha: 0.44, over: darkRedPeak)
+        let darkBothVR = Self.blend(0xE0505E, alpha: 0.38, over: darkVioletPeak)
+        let darkBackdrops: [(String, UInt32)] = [
+            ("base", darkBase),
+            ("redPeak", darkRedPeak),
+            ("violetPeak", darkVioletPeak),
+            ("bothRV", darkBothRV),
+            ("bothVR", darkBothVR),
+            ("redTopVeil", Self.blend(0x261B36, alpha: 0.20, over: darkRedPeak)),
+            ("violetTopVeil", Self.blend(0x261B36, alpha: 0.20, over: darkVioletPeak)),
+            ("bothRVTopVeil", Self.blend(0x261B36, alpha: 0.20, over: darkBothRV)),
+            ("bothVRTopVeil", Self.blend(0x261B36, alpha: 0.20, over: darkBothVR)),
+            ("bothRVBottomVeil", Self.blend(0x130E1A, alpha: 0.24, over: darkBothRV)),
+            ("bothVRBottomVeil", Self.blend(0x130E1A, alpha: 0.24, over: darkBothVR)),
+        ]
+
+        for (scheme, backdrops) in [(ColorScheme.light, lightBackdrops), (ColorScheme.dark, darkBackdrops)] {
+            let trackSpec = LioLiquidSegmentedPalette.trackFill(for: scheme, reduceTransparency: false)
+            let pillSpec = LioLiquidSegmentedPalette.activePillFill(for: scheme, reduceTransparency: false)
+            let muted = LioLiquidSegmentedPalette.mutedInkHex(for: scheme)
+            let selected = LioLiquidSegmentedPalette.selectedInkHex(for: scheme)
+
+            for (name, backdrop) in backdrops {
+                let trackSurface = Self.blend(trackSpec.hex, alpha: trackSpec.opacity, over: backdrop)
+                let nestedPillSurface = Self.blend(pillSpec.hex, alpha: pillSpec.opacity, over: trackSurface)
+                let directPillSurface = Self.blend(pillSpec.hex, alpha: pillSpec.opacity, over: backdrop)
+
+                let unselectedRatio = Self.contrast(muted, trackSurface)
+                let selectedNestedRatio = Self.contrast(selected, nestedPillSurface)
+                let selectedDirectRatio = Self.contrast(selected, directPillSurface)
+                #expect(unselectedRatio >= 4.5, "\(scheme) unselected on \(name) was \(unselectedRatio)")
+                #expect(selectedNestedRatio >= 4.5, "\(scheme) selected (nested) on \(name) was \(selectedNestedRatio)")
+                #expect(selectedDirectRatio >= 4.5, "\(scheme) selected (direct) on \(name) was \(selectedDirectRatio)")
+            }
+
+            let solidTrack = LioLiquidSegmentedPalette.trackFill(for: scheme, reduceTransparency: true)
+            let solidPill = LioLiquidSegmentedPalette.activePillFill(for: scheme, reduceTransparency: true)
+            #expect(solidTrack.opacity == 1 && solidPill.opacity == 1)
+            #expect(Self.contrast(muted, solidTrack.hex) >= 4.5, "\(scheme) solid unselected")
+            #expect(Self.contrast(selected, solidPill.hex) >= 4.5, "\(scheme) solid selected")
+        }
     }
 
     @Test func numericTypographyGatesTransitionsOnReduceMotion() throws {
@@ -244,6 +323,8 @@ struct LioPolishU1FoundationTests {
         #expect(source.contains(".monospacedDigit()"))
         #expect(source.contains(".contentTransition(.numericText(countsDown: countsDown))"))
         #expect(source.contains(".contentTransition(.identity)"))
+        let structSlice = try slice(source, from: "public struct LioMonospacedNumericText:", until: "private struct LioNumericStyleModifier:")
+        #expect(!structSlice.contains("reduceMotion"))
     }
 
     // MARK: - 5. Haptics Semantic Tiers
@@ -273,17 +354,59 @@ struct LioPolishU1FoundationTests {
         #expect(played == sequence)
     }
 
+    @MainActor @Test func hapticsDebouncesHighFrequencySelectionAndLightTapOnly() {
+        @MainActor final class TestClock {
+            var now: TimeInterval = 10.0
+        }
+        let clock = TestClock()
+        var played: [LioHaptics.Event] = []
+        let haptics = LioHaptics(
+            emit: { played.append($0) },
+            cooldown: 0.03,
+            now: { clock.now }
+        )
+
+        #expect(LioHaptics.defaultCooldown == 0.03)
+        #expect(LioHaptics.Event.selection.isDebounced)
+        #expect(LioHaptics.Event.lightTap.isDebounced)
+        #expect(!LioHaptics.Event.pressDone.isDebounced)
+        #expect(!LioHaptics.Event.error.isDebounced)
+
+        haptics.play(.selection)
+        clock.now = 10.015
+        haptics.play(.selection) // suppressed (< 30ms)
+        haptics.play(.lightTap)  // independent event bucket, emitted
+        clock.now = 10.025
+        haptics.play(.lightTap)  // suppressed (< 30ms)
+        clock.now = 10.031
+        haptics.play(.selection) // allowed (>= 30ms)
+        clock.now = 10.046
+        haptics.play(.lightTap)  // allowed (>= 30ms)
+        // Non-debounced semantic feedback is never dropped even back-to-back.
+        haptics.play(.pressDone)
+        haptics.play(.success)
+        haptics.play(.error)
+
+        #expect(played == [.selection, .lightTap, .selection, .lightTap, .pressDone, .success, .error])
+    }
+
     // MARK: - 6. Toolkit Adoption Check
 
-    @Test func toolsViewAdoptsElevatedCardAndPressableCardStyle() throws {
+    @Test func toolsViewAdoptsElevatedCardPressableCardAndLiquidSegmentedControl() throws {
         let tools = try loadSource("LioToolsView.swift")
         #expect(tools.contains(".lioElevatedCard(cornerRadius: LioTheme.Radius.card)"))
         #expect(tools.contains(".lioElevatedCard(Capsule())"))
         #expect(tools.contains(".buttonStyle(LioPressableCardStyle(haptic: .lightTap))"))
+        #expect(tools.contains("LioLiquidSegmentedControl("))
+        #expect(!tools.contains("LioPicksGlassSegment("))
+        #expect(tools.contains(".lioNumericStyle(value: progress.doneCount)"))
+        #expect(!tools.contains(".buttonStyle(.plain)"))
         #expect(!tools.contains(".lioCard("))
         #expect(!tools.contains("LioToolCardStyle"))
         #expect(tools.contains(#".accessibilityIdentifier("lio.tools.arrival.restore")"#))
         #expect(tools.contains(#".accessibilityIdentifier("lio.tools.compact.grid")"#))
+        #expect(tools.contains(#".accessibilityIdentifier("lio.tools.picks.segments")"#))
+        #expect(tools.contains(#"identifier: { "lio.tools.picks." + $0.rawValue }"#))
         #expect(tools.contains(#".accessibilityIdentifier("lio.tools.picks.carousel")"#))
         #expect(!tools.contains(".safeAreaInset(edge: .top"))
     }
