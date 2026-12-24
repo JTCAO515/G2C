@@ -3,7 +3,12 @@ from types import SimpleNamespace
 import unittest
 
 from cj_api.lio_memory_preferences import explicit_pilot_preference, explicit_pilot_preferences, sensitive, supported_preference
-from cj_api.local_lio_memory import pilot_write_configuration
+from cj_api.local_lio_memory import (
+    _PilotMemoryProfile,
+    pilot_write_configuration,
+    require_pilot_write_configuration,
+    unwrapped_memory_profiles,
+)
 from cj_memory.domain import Unavailable
 from cj_memory.local import LocalMemoryConfiguration, LocalMemoryProfile, SlotPolicy
 from cj_memory.typed_local import TypedConfiguration
@@ -146,29 +151,99 @@ class LioMemoryPreferenceTest(unittest.TestCase):
             with self.subTest(original=original):
                 self.assertTrue(supported_preference(entry('travel.pace', text, quote=quote), original))
 
-    def test_typed_write_policy_applies_only_to_demo_and_new_slots(self):
+    def test_typed_write_policy_wraps_all_profiles_including_non_demo(self):
+        from cj_memory_management.edit import approve_edit
+
         preference = SlotPolicy('preference', True, True)
         profile = LocalMemoryProfile(frozenset({'self'}),
                                      {'travel.pace': preference, 'quiet.entrance': preference},
                                      frozenset({'long_term'}), frozenset(),
                                      datetime.max.replace(tzinfo=timezone.utc))
-        configuration = TypedConfiguration(LocalMemoryConfiguration({'demo': profile, 'other': profile}),
-                                           {'demo': frozenset(), 'other': frozenset()})
+        non_demo = 'm4-synthetic-formal-user-01'
+        configuration = TypedConfiguration(
+            LocalMemoryConfiguration({'demo': profile, 'other': profile, non_demo: profile}),
+            {'demo': frozenset(), 'other': frozenset(), non_demo: frozenset()},
+        )
+        # Even when only a subset (`{'demo'}`) is passed, every profile is wrapped (#2401).
         pilot = pilot_write_configuration(configuration, frozenset({'demo'}))
+        self.assertEqual(unwrapped_memory_profiles(pilot), frozenset())
+        self.assertIs(require_pilot_write_configuration(pilot), pilot)
 
         def command(slot, text):
             return SimpleNamespace(slot=slot, text=text, kind='preference', subject='self', extent='long_term')
 
-        sensitive = command('travel.pace', 'I prefer a slow pace because I have asthma.')
-        with self.assertRaises(Unavailable):
-            pilot.policy('demo').evaluate(sensitive, b'')
-        self.assertTrue(pilot.policy('demo').evaluate(command('travel.pace', 'I prefer a slow pace.'), b''))
-        # #2038 (decided 2026-11-28): the two older slots take a write only when the text is a supported statement of that
-        # slot, like the new ones. "Use a different quiet entrance." names the slot but is not one of its forms: not written.
-        self.assertTrue(pilot.policy('demo').evaluate(command('quiet.entrance', 'I prefer using quieter entrances at attractions.'), b''))
-        with self.assertRaises(Unavailable):
-            pilot.policy('demo').evaluate(command('quiet.entrance', 'Use a different quiet entrance.'), b'')
-        self.assertIs(pilot.collection.profiles['other'], profile)
+        for subject in ('demo', 'other', non_demo):
+            with self.subTest(subject=subject):
+                self.assertIs(type(pilot.collection.profiles[subject]), _PilotMemoryProfile)
+                policy = pilot.policy(subject)
+                for sensitive_text in (
+                    'I prefer a slow pace because I have asthma.',
+                    '我对花生过敏',
+                    '我有糖尿病，喜欢慢节奏旅行',
+                    'I am Muslim and only eat halal food',
+                    '我是基督徒，周日要做礼拜',
+                ):
+                    with self.assertRaises(Unavailable):
+                        policy.evaluate(command('travel.pace', sensitive_text), b'')
+                    with self.assertRaises(Unavailable):
+                        approve_edit(policy, command('travel.pace', sensitive_text), b'edit-raw')
+                self.assertTrue(policy.evaluate(command('travel.pace', 'I prefer a slow pace.'), b''))
+                approve_edit(policy, command('travel.pace', 'I prefer a slow pace.'), b'edit-raw')
+                # #2038 (decided 2026-11-28): the two older slots take a write only when the text is a supported statement of that
+                # slot, like the new ones. "Use a different quiet entrance." names the slot but is not one of its forms: not written.
+                self.assertTrue(policy.evaluate(command('quiet.entrance', 'I prefer using quieter entrances at attractions.'), b''))
+                with self.assertRaises(Unavailable):
+                    policy.evaluate(command('quiet.entrance', 'Use a different quiet entrance.'), b'')
+
+        # Wrapping with subjects=None or empty set still wraps every profile, and is idempotent.
+        for subjects in (None, frozenset()):
+            wrapped = pilot_write_configuration(configuration, subjects)
+            self.assertEqual(unwrapped_memory_profiles(wrapped), frozenset())
+            self.assertIs(pilot_write_configuration(wrapped).collection.profiles['other'],
+                          wrapped.collection.profiles['other'])
+
+        # Missing required subjects still fail closed with KeyError.
+        with self.assertRaises(KeyError):
+            pilot_write_configuration(configuration, frozenset({'missing'}))
+
+    def test_require_pilot_write_configuration_rejects_unwrapped_or_subclass_profiles(self):
+        preference = SlotPolicy('preference', True, True)
+        base = LocalMemoryProfile(frozenset({'self'}), {'travel.pace': preference},
+                                  frozenset({'long_term'}), frozenset(),
+                                  datetime.max.replace(tzinfo=timezone.utc))
+
+        class BypassProfile(LocalMemoryProfile):
+            def content_allowed(self, command, original):
+                return True
+
+        class PilotBypassProfile(_PilotMemoryProfile):
+            def content_allowed(self, command, original):
+                return True
+
+        wrapped_demo = _PilotMemoryProfile(base.subjects, base.slots, base.extents, base.context_ids, base.expires_at)
+        for label, bad_profile in (
+            ('unwrapped', base),
+            ('local_subclass', BypassProfile(base.subjects, base.slots, base.extents, base.context_ids, base.expires_at)),
+            ('pilot_subclass', PilotBypassProfile(base.subjects, base.slots, base.extents, base.context_ids, base.expires_at)),
+        ):
+            with self.subTest(label=label):
+                cfg = TypedConfiguration(
+                    LocalMemoryConfiguration({'demo': wrapped_demo, 'm4-private-non-demo': bad_profile}),
+                    {'demo': frozenset(), 'm4-private-non-demo': frozenset()},
+                )
+                self.assertEqual(unwrapped_memory_profiles(cfg), frozenset({'m4-private-non-demo'}))
+                with self.assertRaisesRegex(ValueError, r'^unwrapped_typed_memory_profiles:1$') as exc:
+                    require_pilot_write_configuration(cfg)
+                self.assertNotIn('m4-private-non-demo', str(exc.exception))
+                # pilot_write_configuration replaces non-exact profiles with _PilotMemoryProfile.
+                fixed = pilot_write_configuration(cfg)
+                self.assertIs(require_pilot_write_configuration(fixed), fixed)
+                with self.assertRaises(Unavailable):
+                    fixed.policy('m4-private-non-demo').evaluate(
+                        SimpleNamespace(slot='travel.pace', text='I have asthma', kind='preference',
+                                        subject='self', extent='long_term'),
+                        b'',
+                    )
 
     def test_exact_pilot_preferences_use_the_original_quote(self):
         slots = {'travel.pace', 'quiet.entrance'}

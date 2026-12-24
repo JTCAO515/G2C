@@ -40,14 +40,34 @@ class _PilotMemoryProfile(LocalMemoryProfile):
                 and allows_pilot_preference_write(command))
 
 
-def pilot_write_configuration(configuration, subjects):
+def unwrapped_memory_profiles(configuration):
+    """Return subjects whose typed memory profile is not wrapped by the write gate."""
+    return frozenset(
+        subject for subject, profile in configuration.collection.profiles.items()
+        if type(profile) is not _PilotMemoryProfile
+    )
+
+
+def require_pilot_write_configuration(configuration):
+    """Fail closed unless every typed memory profile enforces the write gate."""
+    unwrapped = unwrapped_memory_profiles(configuration)
+    if unwrapped:
+        raise ValueError('unwrapped_typed_memory_profiles:%d' % len(unwrapped))
+    return configuration
+
+
+def pilot_write_configuration(configuration, subjects=None):
     profiles = dict(configuration.collection.profiles)
-    for subject in subjects:
-        profile = profiles[subject]
-        profiles[subject] = _PilotMemoryProfile(profile.subjects, profile.slots, profile.extents,
-                                               profile.context_ids, profile.expires_at)
+    if subjects is not None:
+        for subject in subjects:
+            if subject not in profiles:
+                raise KeyError(subject)
+    for subject, profile in tuple(profiles.items()):
+        if type(profile) is not _PilotMemoryProfile:
+            profiles[subject] = _PilotMemoryProfile(profile.subjects, profile.slots, profile.extents,
+                                                    profile.context_ids, profile.expires_at)
     collection = replace(configuration.collection, profiles=MappingProxyType(profiles))
-    return replace(configuration, collection=collection)
+    return require_pilot_write_configuration(replace(configuration, collection=collection))
 
 
 def lio_candidates(database, boundary, subjects, configuration, *, scope=None, scopes=None):
