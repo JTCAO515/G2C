@@ -131,7 +131,7 @@ struct LioHarnessStatusPill: View {
     }
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+        let shape = Capsule(style: .continuous)
         HStack(spacing: LioTheme.Spacing.xs) {
             if let symbol {
                 symbolIcon(symbol)
@@ -227,8 +227,8 @@ struct LioHarnessSourcesBadge: View {
                     }
                     .padding(.horizontal, LioTheme.Spacing.sm)
                     .frame(minHeight: 44)
-                    .lioElevatedCard(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                    .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                    .lioElevatedCard(Capsule(style: .continuous))
+                    .contentShape(Capsule(style: .continuous))
                 }
                 .buttonStyle(.lioPressableCard)
                 .accessibilityLabel(LioHarnessStatusPresentation.sourceCountLabel(count: sources.count, language: language))
