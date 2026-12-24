@@ -152,6 +152,9 @@ DEFAULT_CAPABILITY_MATRIX: Mapping[CapabilityKey, CapabilityRule] = {
     CapabilityKey('cover_genius', 'insurance', 'ios_native', 'HK'): CapabilityRule(
         'L2', 'Cover Genius', _L2_ACTIONS, 'Embedded travel insurance slot',
     ),
+    CapabilityKey('safetywing', 'insurance', 'ios_native', 'HK'): CapabilityRule(
+        'L2', 'SafetyWing', _L2_ACTIONS, 'Embedded travel medical/nomad insurance slot',
+    ),
     CapabilityKey('travelpayouts', 'attraction_ticket', 'in_app_safari', 'HK'): CapabilityRule(
         'L1', 'Travelpayouts partner', _L1_ACTIONS,
     ),
@@ -212,6 +215,9 @@ DEFAULT_CAPABILITY_MATRIX: Mapping[CapabilityKey, CapabilityRule] = {
     ),
     CapabilityKey('local_direct', 'voucher', 'ios_native', 'CN_GZ'): CapabilityRule(
         'L4', 'Direct Merchant (Licensed Split)', _L4_ACTIONS, 'Pilot city direct-contract voucher',
+    ),
+    CapabilityKey('creatrip_deposit', 'voucher', 'ios_native', 'CN_GZ'): CapabilityRule(
+        'L4', 'Direct Merchant (Licensed Split)', _L4_ACTIONS, 'Pilot city experience reservation deposit slot',
     ),
     CapabilityKey('g2c_concierge', 'human_service', 'off_app_invoice', 'CN_GZ'): CapabilityRule(
         'L4', 'G2C_CN_GZ', _L4_ACTIONS, 'Per-visit escort/business assistance fee; zero hospital kickbacks',
