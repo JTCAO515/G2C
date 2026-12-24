@@ -243,19 +243,11 @@ struct LioPicksPreviewCard: View {
             .frame(maxWidth: usesFlexibleWidth ? .infinity : nil, alignment: .topLeading)
             .frame(width: usesFlexibleWidth ? nil : resolvedFixedWidth, alignment: .topLeading)
             .frame(maxHeight: .infinity, alignment: .topLeading)
-            .background(
-                LioTheme.surface,
-                in: RoundedRectangle(cornerRadius: LioPicksCardMetrics.previewCorner, style: .continuous)
-            )
-            .overlay {
-                RoundedRectangle(cornerRadius: LioPicksCardMetrics.previewCorner, style: .continuous)
-                    .strokeBorder(LioTheme.hairline, lineWidth: LioTheme.outlineWidth)
-                    .allowsHitTesting(false)
-            }
+            .lioElevatedCard(cornerRadius: LioPicksCardMetrics.previewCorner)
             .clipShape(RoundedRectangle(cornerRadius: LioPicksCardMetrics.previewCorner, style: .continuous))
             .contentShape(RoundedRectangle(cornerRadius: LioPicksCardMetrics.previewCorner, style: .continuous))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(LioPressableCardStyle(haptic: .lightTap))
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("lio.tools.picks.card." + model.item.id)
     }
@@ -881,11 +873,33 @@ struct LioPicksAlternativeRow: View {
             }
             .padding(LioTheme.Spacing.sm)
             .frame(maxWidth: .infinity, minHeight: 68, alignment: .leading)
-            .lioCard(RoundedRectangle(cornerRadius: LioPicksCardMetrics.altCorner, style: .continuous))
+            .lioElevatedCard(cornerRadius: LioPicksCardMetrics.altCorner)
             .contentShape(RoundedRectangle(cornerRadius: LioPicksCardMetrics.altCorner, style: .continuous))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(LioPressableCardStyle(haptic: .lightTap))
         .accessibilityIdentifier("lio.picks.open." + model.item.id)
+    }
+}
+
+extension View {
+    /// Marks a Lio's Picks card as the spatial zoom origin on iOS 18+ when Reduce Motion is off.
+    @ViewBuilder
+    func lioPicksZoomSource<ID: Hashable>(_ id: ID, in namespace: Namespace.ID, reduceMotion: Bool) -> some View {
+        if #available(iOS 18, *), LioPicksCarouselMotion.usesZoomTransition(reduceMotion: reduceMotion) {
+            matchedTransitionSource(id: id, in: namespace)
+        } else {
+            self
+        }
+    }
+
+    /// Applies spatial zoom transition on iOS 18+ detail presentation when Reduce Motion is off.
+    @ViewBuilder
+    func lioPicksZoomDestination<ID: Hashable>(_ id: ID, in namespace: Namespace.ID, reduceMotion: Bool) -> some View {
+        if #available(iOS 18, *), LioPicksCarouselMotion.usesZoomTransition(reduceMotion: reduceMotion) {
+            navigationTransition(.zoom(sourceID: id, in: namespace))
+        } else {
+            self
+        }
     }
 }
 #endif

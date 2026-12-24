@@ -16,6 +16,8 @@ struct LioToolsView: View {
     @Environment(\.lioNearbyService) private var nearbyService
     @Environment(\.lioHotelFinder) private var hotelFinder
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Namespace private var picksZoomNamespace
     @Environment(\.lioRoadbookDirectory) private var roadbookDirectory
     @Environment(\.lioSavedPlans) private var savedPlans
     @Environment(\.lioMenuService) private var menuService
@@ -142,13 +144,14 @@ struct LioToolsView: View {
                         Text(language.text("Show arrival checklist (\(progress.doneCount)/\(LioArrivalStep.allCases.count))",
                                            "展开落地清单（\(progress.doneCount)/\(LioArrivalStep.allCases.count)）"))
                             .font(.footnote.weight(.medium))
+                            .lioNumericStyle(value: progress.doneCount)
                     }
                     .foregroundStyle(LioTheme.inkSecondary)
                     .padding(.horizontal, LioTheme.Spacing.sm)
                     .frame(minHeight: 44)
-                    .lioCard(Capsule())
+                    .lioElevatedCard(Capsule())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(LioPressableCardStyle(haptic: .lightTap))
                 .accessibilityIdentifier("lio.tools.arrival.restore")
             }
         }
@@ -260,6 +263,7 @@ struct LioToolsView: View {
                     showsStayDates: entry.place.category == .hotel && LioPlaceToolsFeature.drawersInBuild
                 )
             }
+            .lioPicksZoomDestination(entry.id, in: picksZoomNamespace, reduceMotion: reduceMotion)
         }
     }
 
@@ -313,8 +317,8 @@ struct LioToolsView: View {
                 .padding(.vertical, 10)
                 .frame(maxWidth: .infinity, minHeight: 74, maxHeight: .infinity)
                 .opacity(isAvailable ? 1 : 0.65)
-                .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
-                .contentShape(Rectangle())
+                .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
+                .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
             }
         }
     }
@@ -341,7 +345,7 @@ struct LioToolsView: View {
             .padding(.horizontal, LioTheme.Spacing.xs)
             .padding(.vertical, LioTheme.Spacing.sm)
             .frame(maxWidth: .infinity)
-            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+            .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
             .accessibilityIdentifier("lio.tools.compact.grid")
         }
     }
@@ -424,7 +428,7 @@ struct LioToolsView: View {
                 picksSeeAllLink(activeCity: activeCity)
             }
 
-            LioPicksGlassSegment(
+            LioLiquidSegmentedControl(
                 items: LioPicksNavigation.showcaseCategories,
                 selection: $selectedPicksCategory,
                 title: { $0.title(language) },
@@ -449,6 +453,7 @@ struct LioToolsView: View {
                     category: selectedPicksCategory,
                     activeCity: activeCity,
                     language: language,
+                    zoomNamespace: picksZoomNamespace,
                     onOpen: { openedPick = $0 },
                     seeMoreLink: { route in
                         routeLink(
@@ -571,10 +576,10 @@ struct LioToolsView: View {
             }
             .padding(LioTheme.Spacing.sm)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+            .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
             .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
         }
-        .buttonStyle(LioToolCardStyle())
+        .buttonStyle(LioPressableCardStyle(haptic: .lightTap))
         .accessibilityIdentifier(id)
     }
 
@@ -623,7 +628,7 @@ struct LioToolsView: View {
                                           @ViewBuilder label: () -> Content) -> some View {
         NavigationLink(value: route, label: label)
             .contentShape(Rectangle())
-            .buttonStyle(LioToolCardStyle())
+            .buttonStyle(LioPressableCardStyle(haptic: .lightTap))
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(accessibilityLabel)
             .accessibilityAddTraits(.isButton)
@@ -682,8 +687,8 @@ struct LioToolCard: View {
         .multilineTextAlignment(.leading)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(LioTheme.Spacing.md)
-        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-        .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
+        .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
     }
 }
 
@@ -742,7 +747,7 @@ private struct LioPicksInlineEmptyRow: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+        .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
     }
 }
 
@@ -751,10 +756,12 @@ private struct LioPicksInlineCarousel<SeeMoreLink: View>: View {
     let category: LioPicksCategory
     let activeCity: String?
     let language: LioLanguage
+    let zoomNamespace: Namespace.ID
     let onOpen: (LioPlaceCatalog.Entry) -> Void
     @ViewBuilder let seeMoreLink: (LioRoute) -> SeeMoreLink
 
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var visibleCount: Int {
         typeSize.isAccessibilitySize ? 1 : 2
@@ -762,19 +769,31 @@ private struct LioPicksInlineCarousel<SeeMoreLink: View>: View {
 
     var body: some View {
         let spacing = CGFloat(LioPicksCarouselLayout.interCardSpacing)
+        let isReduceMotion = reduceMotion
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(alignment: .top, spacing: spacing) {
                 ForEach(models, id: \.item.id) { model in
                     LioPicksPreviewCard(model: model, usesFlexibleWidth: true) {
                         onOpen(model.item.entry)
                     }
+                    .lioPicksZoomSource(model.item.id, in: zoomNamespace, reduceMotion: isReduceMotion)
                     .containerRelativeFrame(.horizontal, count: visibleCount, spacing: spacing)
                     .frame(maxHeight: .infinity, alignment: .top)
+                    .scrollTransition(.interactive, axis: .horizontal) { content, phase in
+                        content
+                            .scaleEffect(LioScrollCardMotion.scale(isIdentity: phase.isIdentity, reduceMotion: isReduceMotion))
+                            .opacity(LioScrollCardMotion.opacity(isIdentity: phase.isIdentity, reduceMotion: isReduceMotion))
+                    }
                 }
                 if let moreRoute = LioPicksNavigation.seeMoreRoute(category: category, city: activeCity) {
                     seeMoreLink(moreRoute)
                         .containerRelativeFrame(.horizontal, count: visibleCount, spacing: spacing)
                         .frame(maxHeight: .infinity, alignment: .top)
+                        .scrollTransition(.interactive, axis: .horizontal) { content, phase in
+                            content
+                                .scaleEffect(LioScrollCardMotion.scale(isIdentity: phase.isIdentity, reduceMotion: isReduceMotion))
+                                .opacity(LioScrollCardMotion.opacity(isIdentity: phase.isIdentity, reduceMotion: isReduceMotion))
+                        }
                 }
             }
             .scrollTargetLayout()
@@ -783,18 +802,6 @@ private struct LioPicksInlineCarousel<SeeMoreLink: View>: View {
         }
         .scrollTargetBehavior(.viewAligned)
         .accessibilityIdentifier("lio.tools.picks.carousel")
-    }
-}
-
-private struct LioToolCardStyle: ButtonStyle {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.97 : 1)
-            .opacity(configuration.isPressed ? 0.85 : 1)
-            .animation(LioTheme.Motion.animation(LioTheme.Motion.micro, reduceMotion: reduceMotion),
-                       value: configuration.isPressed)
     }
 }
 #endif

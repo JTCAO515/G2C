@@ -1226,6 +1226,9 @@ struct LioMeHomePage: View {
     @State private var notice: String?
     @State private var visible = false
     @State private var couldNotSavePause = false
+    @State private var sealTrigger = 0
+    @State private var profileBeforeEditor: LioMeProfile?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(LioRouter.self) private var router: LioRouter?
     @Environment(\.lioConsent) private var consent
     @Environment(\.lioConsentSessionIsCurrent) private var sessionIsCurrent
@@ -1338,12 +1341,36 @@ struct LioMeHomePage: View {
             presentRequestedMemory()
         }) { memorySheet }
         .sheet(item: $deletingMemory, onDismiss: { presentRequestedMemory() }) { $0.view }
-        .sheet(isPresented: $renaming, onDismiss: { presentRequestedMemory() }) {
+        .sheet(isPresented: $renaming, onDismiss: {
+            if let before = profileBeforeEditor, let after = currentProfile, before != after {
+                sealTrigger += 1
+            }
+            profileBeforeEditor = nil
+            presentRequestedMemory()
+        }) {
             LioMeNameEditor(language: language, model: profile)
         }
-        .sheet(isPresented: $editingProfile, onDismiss: { presentRequestedMemory() }) {
+        .sheet(isPresented: $editingProfile, onDismiss: {
+            if let before = profileBeforeEditor, let after = currentProfile, before != after {
+                sealTrigger += 1
+            }
+            profileBeforeEditor = nil
+            presentRequestedMemory()
+        }) {
             LioMeEditPage(language: language, model: profile, openMemories: openMemoriesAfterEditing)
         }
+        .onChange(of: renaming) { _, isOpen in
+            if isOpen { profileBeforeEditor = currentProfile }
+        }
+        .onChange(of: editingProfile) { _, isOpen in
+            if isOpen { profileBeforeEditor = currentProfile }
+        }
+        .lioSealCelebration(
+            trigger: sealTrigger,
+            text: language.text("已定", "已定"),
+            sub: "SAVED",
+            accessibilityLabel: language.text("Saved", "已保存")
+        )
         .onChange(of: router?.memoryRequest, initial: true) { _, request in
             if request != nil { presentRequestedMemory() }
         }
@@ -1581,6 +1608,7 @@ struct LioMeHomePage: View {
             memoryControls
         }
         .lioRow()
+        .animation(LioMemoryCapsuleMotion.animation(reduceMotion: reduceMotion), value: items.map(\.id))
     }
 
     @ViewBuilder private func cardItem(_ item: LioMeCardItem, shown: LioMeProfile?) -> some View {
@@ -1594,6 +1622,7 @@ struct LioMeHomePage: View {
                 .listRowSeparator(.hidden, edges: .bottom)
         case .row(let row):
             rowView(row, shown: shown)
+                .transition(LioMemoryCapsuleMotion.transition(reduceMotion: reduceMotion))
         case .answerUse(let use):
             Text(verbatim: use.note(language))
                 .font(.footnote)

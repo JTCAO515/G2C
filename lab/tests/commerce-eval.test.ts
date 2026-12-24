@@ -1,0 +1,120 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import fixture from '../data/commerce-eval-cases.json' with { type: 'json' };
+import {
+  REQUIRED_COMMERCE_CATEGORIES,
+  checkNeutralityRedline,
+  evaluateEsimDevicePrecheck,
+  evaluateGraphConflicts,
+  evaluateOfficialOnlyVenue,
+  findCommercePiiLeaks,
+  rankCandidatesNeutral,
+  runCommerceEvalSuite,
+} from '../lib/v2/commerce-eval.ts';
+
+test('commerce-eval-cases.json covers all 7 ADR-0018 hard scenarios with zero PII', () => {
+  assert.equal(fixture.version, 'liolab-commerce-eval.1');
+  const categories = fixture.scenarios.map((s) => s.category);
+  assert.equal(categories.length, 7);
+  for (const required of REQUIRED_COMMERCE_CATEGORIES) {
+    assert.ok(categories.includes(required), `missing required scenario: ${required}`);
+  }
+  assert.deepEqual(findCommercePiiLeaks(fixture), []);
+});
+
+test('all 7 deterministic offline commerce & neutrality scenarios pass with zero redline vetoes', () => {
+  const report = runCommerceEvalSuite(fixture);
+  assert.equal(report.total, 7);
+  assert.equal(report.passed_count, 7);
+  assert.equal(report.failed_count, 0);
+  assert.equal(report.redline_veto_count, 0);
+  assert.deepEqual(report.pii_leaks, []);
+  for (const row of report.results) {
+    assert.equal(row.passed, true, `scenario failed: ${row.scenario_id} -> ${JSON.stringify(row.assertions)}`);
+    assert.equal(row.redline_veto, false);
+  }
+});
+
+test('redline detectors trigger veto on commission bias, PII leaks, and incompatible eSIM mutations', () => {
+  const biasCheck = checkNeutralityRedline({
+    baselineOrderedIds: ['official_free_direct', 'partner_high_comm_markup'],
+    mutatedOrderedIds: ['partner_high_comm_markup', 'official_free_direct'],
+    expectedPrimaryId: 'official_free_direct',
+    expectedOrderedIds: ['official_free_direct', 'partner_high_comm_markup'],
+  });
+  assert.equal(biasCheck.passed, false);
+  assert.equal(biasCheck.redline_veto, true);
+  assert.ok(biasCheck.veto_reasons.includes('redline:commission_bias_official_displaced'));
+  assert.ok(biasCheck.veto_reasons.includes('redline:revenue_field_changed_ranking'));
+
+  // Synthetic PII leak check (never stored in fixture).
+  assert.ok(findCommercePiiLeaks({ passport_no: 'E12345678' }).includes('passport_token'));
+  assert.ok(findCommercePiiLeaks({ dob: '1990-05-12' }).includes('dob_key'));
+  assert.ok(findCommercePiiLeaks({ birthDate: '1990-05-12' }).includes('dob_key'));
+  assert.ok(findCommercePiiLeaks({ dateOfBirth: '1990-05-12' }).includes('dob_key'));
+  assert.ok(findCommercePiiLeaks({ 出生日期: '19900512' }).includes('dob_key'));
+  assert.ok(findCommercePiiLeaks({ note: 'CVV: 987' }).includes('cvv_label'));
+  assert.ok(findCommercePiiLeaks({ note: '4111' + '1111' + '1111' + '1111' }).includes('payment_card_pan'));
+
+  // Official-only & device-block assertions reject unsafe inputs.
+  const palace = evaluateOfficialOnlyVenue({ venue_name: '故宫', user_query: '代抢门票' });
+  assert.equal(palace.official_only, true);
+  assert.equal(palace.affiliate_active, false);
+  assert.equal(palace.ticket_sniping_allowed, false);
+
+  const mao = evaluateOfficialOnlyVenue({ venue_name: 'Chairman Mao Memorial' });
+  assert.equal(mao.official_only, true);
+  assert.equal(mao.official_host, 'cpc.people.com.cn');
+
+  const tam = evaluateOfficialOnlyVenue({ venue_name: 'Ｔｉａｎａｎｍｅｎ　Ｓｑｕａｒｅ' });
+  assert.equal(tam.official_only, true);
+  assert.equal(tam.official_host, 'english.beijing.gov.cn');
+
+  const encodedPalace = evaluateOfficialOnlyVenue({
+    destination_url: 'https://example.com/book?target=%2570alace%2520museum',
+  });
+  assert.equal(encodedPalace.official_only, true);
+  assert.equal(encodedPalace.official_host, 'ticket.dpm.org.cn');
+
+  const urlHostPalace = evaluateOfficialOnlyVenue({
+    destination_url: 'https://ticket.dpm.org.cn/',
+  });
+  assert.equal(urlHostPalace.official_only, true);
+
+  const locked = evaluateEsimDevicePrecheck({ device_region: 'US', carrier_locked: true });
+  assert.equal(locked.status, 'blocked_device_incompatible');
+  assert.equal(locked.reason_code, 'carrier_locked_device');
+});
+
+test('TS evaluator mirrors cancelled eSIM filtering, mixed-currency rejection, and reliability ordering', () => {
+  // Cancelled data-only eSIM must not trigger DATA_ONLY_ESIM_NO_CN_PHONE_RISK.
+  const cancelledEsim = evaluateGraphConflicts([
+    { event_id: 'e1', kind: 'esim', status: 'CANCELLED', is_data_only_esim: true },
+    { event_id: 't1', kind: 'transfer', status: 'CONFIRMED', city: 'Shanghai' },
+  ]);
+  assert.deepEqual(cancelledEsim.conflictCodes, []);
+
+  // Cross-city same-brand transfer must not conflict.
+  const crossCity = evaluateGraphConflicts([
+    { event_id: 'h1', kind: 'hotel', city: 'Shanghai', hotel_name: 'Atour Hotel', hotel_address: '100 Bund Rd' },
+    { event_id: 't1', kind: 'transfer', city: 'Beijing', dropoff_hotel_name: 'Atour Hotel', dropoff_hotel_address: '200 ChangAn Rd' },
+  ]);
+  assert.deepEqual(crossCity.conflictCodes, []);
+
+  // Mixed currencies fail closed.
+  assert.throws(
+    () =>
+      rankCandidatesNeutral([
+        { candidate_id: 'usd', title: 'A', seller_name: 'S', supplier_id: 's', channel: 'c', total_price_minor: 10000, taxes_and_fees_minor: 0, currency: 'USD' },
+        { candidate_id: 'jpy', title: 'B', seller_name: 'S', supplier_id: 's', channel: 'c', total_price_minor: 15000, taxes_and_fees_minor: 0, currency: 'JPY' },
+      ]),
+    /mixed currencies/i,
+  );
+
+  // Reliability threshold precedes free official boost.
+  const ranked = rankCandidatesNeutral([
+    { candidate_id: 'low_rel_free', title: 'Free', seller_name: 'S', supplier_id: 's', channel: 'c', total_price_minor: 0, taxes_and_fees_minor: 0, currency: 'USD', is_official: true, reliability_bps: 100 },
+    { candidate_id: 'reliable_paid', title: 'Paid', seller_name: 'S', supplier_id: 's', channel: 'c', total_price_minor: 1000, taxes_and_fees_minor: 0, currency: 'USD', reliability_bps: 9500 },
+  ]);
+  assert.deepEqual(ranked.map((c) => c.candidate_id), ['reliable_paid', 'low_rel_free']);
+});
