@@ -618,6 +618,21 @@ enum LioTransportLinks {
             return []
         }
     }
+
+    /// L1-attributed transport links via `LioAffiliateLinkBuilder`.
+    /// 12306 remains strictly official (`isOfficial = true`, never tagged); Trip.com downgrades safely
+    /// to unmodified public pages when no affiliate ID is configured.
+    static func affiliateBooking(
+        _ mode: LioTransportMode,
+        query: LioTransportQuery,
+        language: LioLanguage,
+        config: LioAffiliateConfig = .fromBundle(),
+        subID: String? = nil
+    ) -> [LioAffiliateLinkResult] {
+        booking(mode, query: query, language: language).compactMap { link in
+            LioAffiliateLinkBuilder.buildTransportLink(link, mode: mode, config: config, subID: subID)
+        }
+    }
 }
 
 enum LioTransportFormat {

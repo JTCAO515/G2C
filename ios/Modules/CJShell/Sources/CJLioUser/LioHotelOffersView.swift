@@ -42,6 +42,7 @@ struct LioHotelOffersView: View {
     @State private var problem: String?
     @State private var driverPlace: LioTaxiPlace?
     @State private var bookingNotice: String?
+    @State private var safariTarget: LioSafariDestination?
     /// Back to Hotel (#1573): set only when `G2CShowCardEnabled` is on, so the button is hidden otherwise.
     @Environment(\.lioReturnHotelStore) private var returnHotelStore
     @Environment(\.lioReturnHotelModel) private var returnHotelModel
@@ -127,6 +128,7 @@ struct LioHotelOffersView: View {
         .fullScreenCover(item: $driverPlace) { place in
             LioTaxiDriverCard(language: language, place: place)
         }
+        .lioInAppSafari(item: $safariTarget, language: language)
     }
 
     // MARK: - Form
@@ -414,6 +416,18 @@ struct LioHotelOffersView: View {
     private func book(_ offer: LioHotelOffer) async {
         guard UIApplication.shared.applicationState == .active else { return }
         bookingNotice = nil
+        let serverAffiliate: Bool = {
+            if case .ready(let found) = phase { return found.affiliateLinks }
+            return false
+        }()
+        if let attributed = LioAffiliateLinkBuilder.buildHotelLink(
+            url: offer.booking,
+            affiliateAlreadyServerSide: serverAffiliate
+        ),
+           let destination = LioSafariDestination.make(from: attributed, language: language) {
+            safariTarget = destination
+            return
+        }
         if !(await finder.open(offer.booking)) {
             bookingNotice = language.text("Couldn’t open Trip.com. Try again.", "暂时无法打开 Trip.com，请重试。")
         }

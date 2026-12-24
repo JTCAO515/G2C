@@ -590,9 +590,13 @@ struct LioTripHome: View {
             language: language
         )
         let quickTools = LioTripsQuickToolItem.resolve(available: routableTools, language: language)
+        let defaultArrivalDay = list.arrival.flatMap {
+            LioArrivalDay(String(format: "%04d-%02d-%02d", $0.year, $0.month, $0.day))
+        }
 
         switch list.phase {
         case .arrivalDay:
+            LioVisaStayCountdownCard(language: language, fixedNow: fixedNow, defaultArrival: defaultArrivalDay)
             if tools.hotelStore != nil {
                 LioArrivalHotelCard(language: language, hotel: effectiveHotel.map(LioArrivalHotel.init(myHotel:)),
                                     showDriver: { sheet = .arrivalDriver }, chooseHotel: { path.append(.hotel) })
@@ -615,6 +619,7 @@ struct LioTripHome: View {
             pastStages(list)
 
         case .inChina, .departureDay:
+            LioVisaStayCountdownCard(language: language, fixedNow: fixedNow, defaultArrival: defaultArrivalDay)
             #if os(iOS)
             if LioRedesignFlags.current[.todayMap], let map = LioTodayMap(list: list, language: language) {
                 todayMapCard(map, nextStopName: projection.nextStop.map { nextDisplayName($0).primary })
@@ -638,6 +643,7 @@ struct LioTripHome: View {
             pastStages(list)
 
         case .beforeTrip(let daysToGo):
+            LioVisaStayCountdownCard(language: language, fixedNow: fixedNow, defaultArrival: defaultArrivalDay)
             if list.hasTrip {
                 preTripCountdownHeader(list, daysToGo: daysToGo, cityName: projection.activeCityName)
                 if let now = list.now {
