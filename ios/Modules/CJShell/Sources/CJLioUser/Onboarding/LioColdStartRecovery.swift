@@ -210,7 +210,7 @@ public struct LioOnboardingValueCard: Identifiable, Equatable, Hashable, Sendabl
             LioTripLocaleCopy.pick(
                 language,
                 en: "Explore first without pop-ups. We explain why location or reminders help right before you choose whether to turn them on.",
-                zh: "冷启动不会突然弹窗索权。只有当你用到附近查询、打车定位或行程提醒时，我们才会先说明用途再由你决定。",
+                zh: "冷启动不会突然弹窗索权。只有当你用到附近探索、打车定位或行程提醒时，我们才会先说明用途再由你决定。",
                 fr: "Découvrez d’abord l’app sans fenêtre intrusive. Nous expliquons l’utilité de la position ou des rappels avant que vous décidiez.",
                 ja: "起動直後に突然許可を求めることはありません。周辺検索やリマインダーを使う前に理由をご説明し、ご自身で選べます。",
                 ru: "Никаких внезапных окон при первом запуске. Мы заранее объясняем пользу геолокации и уведомлений — решение всегда за вами.",
