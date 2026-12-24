@@ -17,6 +17,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta, timezone
 from difflib import SequenceMatcher
 import hashlib
+import math
 import re
 from typing import Literal, Mapping, Sequence
 
@@ -34,6 +35,18 @@ GraphItemKind = Literal[
     'phone_line',
 ]
 ConflictSeverity = Literal['critical', 'high', 'medium']
+
+_VALID_GRAPH_ITEM_KINDS: frozenset[str] = frozenset((
+    'flight',
+    'hotel',
+    'transfer',
+    'esim',
+    'luggage_delivery',
+    'parcel_export',
+    'attraction_ticket',
+    'voucher',
+    'phone_line',
+))
 
 _CANCELLED_STATUSES = frozenset(('CANCELLED', 'CANCELED', 'REFUNDED', 'FAILED'))
 _HOTEL_SUFFIX_RE = re.compile(
@@ -94,10 +107,18 @@ class GraphEvent:
             raise ValueError('event_id is required')
         if not isinstance(self.trip_id, str) or not self.trip_id.strip():
             raise ValueError('trip_id is required')
-        if not isinstance(self.local_tz_offset_hours, int) or isinstance(self.local_tz_offset_hours, bool):
+        if self.kind not in _VALID_GRAPH_ITEM_KINDS:
+            raise ValueError(f'unsupported graph event kind: {self.kind!r}')
+        if not isinstance(self.status, str) or not self.status.strip():
+            raise ValueError('status is required')
+        if type(self.local_tz_offset_hours) is not int:
             raise ValueError('local_tz_offset_hours must be an integer')
         if not (-12 <= self.local_tz_offset_hours <= 14):
             raise ValueError('local_tz_offset_hours must be in [-12, 14]')
+        if self.delay_minutes is not None and (type(self.delay_minutes) is not int or self.delay_minutes < 0):
+            raise ValueError('delay_minutes must be a non-negative integer')
+        if self.free_wait_minutes is not None and (type(self.free_wait_minutes) is not int or self.free_wait_minutes < 0):
+            raise ValueError('free_wait_minutes must be a non-negative integer')
         object.__setattr__(self, 'status', self.status.strip().upper())
         for dt_field in (
             'scheduled_arrival_at',
@@ -111,12 +132,18 @@ class GraphEvent:
             if val is not None and (val.tzinfo is None or val.utcoffset() is None):
                 raise ValueError(f'{dt_field} must be timezone-aware')
 
-        # Enforce zero PII across all string attributes (no passport/DOB/PAN/CVV).
+        # Enforce zero PII across ALL string attributes (no passport/DOB/PAN/CVV).
         assert_no_commerce_pii(
             {
                 'event_id': self.event_id,
                 'trip_id': self.trip_id,
+                'kind': self.kind,
+                'status': self.status,
                 'city': self.city or '',
+                'supplier_id': self.supplier_id or '',
+                'client_request_id': self.client_request_id or '',
+                'idempotency_group': self.idempotency_group or '',
+                'flight_number': self.flight_number or '',
                 'hotel_name': self.hotel_name or '',
                 'hotel_address': self.hotel_address or '',
                 'previous_hotel_name': self.previous_hotel_name or '',
@@ -215,8 +242,10 @@ def _hotels_similar(name_a: str | None, name_b: str | None) -> bool:
 
 
 def _hotel_matches(ref_name: str | None, ref_addr: str | None, hotel_name: str | None, hotel_addr: str | None) -> bool:
-    if ref_addr and hotel_addr and _norm_text(ref_addr) == _norm_text(hotel_addr):
-        return True
+    norm_ref_addr = _norm_text(ref_addr)
+    norm_hotel_addr = _norm_text(hotel_addr)
+    if norm_ref_addr and norm_hotel_addr:
+        return norm_ref_addr == norm_hotel_addr
     if ref_name and hotel_name and _norm_text(ref_name) == _norm_text(hotel_name):
         return True
     return False
@@ -247,8 +276,8 @@ def _flight_delay_minutes(flight: GraphEvent) -> int:
     computed = 0
     if flight.scheduled_arrival_at is not None and flight.estimated_arrival_at is not None:
         delta_s = (flight.estimated_arrival_at - flight.scheduled_arrival_at).total_seconds()
-        computed = max(0, int(round(delta_s / 60.0)))
-    explicit = max(0, int(flight.delay_minutes or 0))
+        computed = max(0, math.ceil(delta_s / 60.0)) if delta_s > 0 else 0
+    explicit = max(0, flight.delay_minutes or 0)
     return max(computed, explicit)
 
 
@@ -260,9 +289,15 @@ def _check_rule_1_flight_delays_and_midnight(trip_events: Sequence[GraphEvent]) 
 
     for flight in flights:
         delay_min = _flight_delay_minutes(flight)
-        effective_arr = flight.estimated_arrival_at or flight.scheduled_arrival_at
-        if effective_arr is None and flight.scheduled_arrival_at is not None:
-            effective_arr = flight.scheduled_arrival_at + timedelta(minutes=delay_min)
+        effective_arr = (
+            flight.estimated_arrival_at
+            if flight.estimated_arrival_at is not None
+            else (
+                flight.scheduled_arrival_at + timedelta(minutes=delay_min)
+                if flight.scheduled_arrival_at is not None
+                else None
+            )
+        )
         if effective_arr is None and delay_min <= 0:
             continue
 
@@ -276,9 +311,10 @@ def _check_rule_1_flight_delays_and_midnight(trip_events: Sequence[GraphEvent]) 
                 continue
             overrun = 0
             if trf.pickup_scheduled_at is not None and effective_arr is not None:
-                diff_min = int(round((effective_arr - trf.pickup_scheduled_at).total_seconds() / 60.0))
-                if diff_min > free_wait:
-                    overrun = diff_min - free_wait
+                diff_seconds = (effective_arr - trf.pickup_scheduled_at).total_seconds()
+                free_wait_seconds = free_wait * 60
+                if diff_seconds > free_wait_seconds:
+                    overrun = math.ceil((diff_seconds - free_wait_seconds) / 60.0)
             elif delay_min > free_wait:
                 overrun = delay_min - free_wait
 
@@ -385,6 +421,24 @@ def _check_rule_1_flight_delays_and_midnight(trip_events: Sequence[GraphEvent]) 
                 )
             elif cross_midnight_hold_risk and (is_late_window or pushed_past_midnight or hotel.checkin_date < eff_local.date()):
                 ids = (flight.event_id, hotel.event_id)
+                if hotel.late_arrival_note_present:
+                    summary_en = (
+                        f'Arrival at {eff_local.strftime("%Y-%m-%d %H:%M")} local time pushed past midnight; '
+                        'reconfirm that the existing late-arrival note covers the updated arrival time.'
+                    )
+                    summary_zh = (
+                        f'预计当地时间 {eff_local.strftime("%Y-%m-%d %H:%M")} 抵达（跨午夜），'
+                        '请再次向酒店确认既有晚到备注覆盖最新抵达时间并保留房间。'
+                    )
+                else:
+                    summary_en = (
+                        f'Arrival at {eff_local.strftime("%Y-%m-%d %H:%M")} local time risks '
+                        'past-midnight no-show cancellation without explicit hotel room-hold confirmation.'
+                    )
+                    summary_zh = (
+                        f'预计当地时间 {eff_local.strftime("%Y-%m-%d %H:%M")} 抵达，'
+                        '存在过午夜未到店被酒店判定 no-show 取消的风险，请立即确认跨日留房。'
+                    )
                 conflicts.append(
                     GraphConflict(
                         conflict_id=_conflict_id('RULE_1_FLIGHT_DELAY_HOTEL', 'FLIGHT_DELAY_HOTEL_MIDNIGHT_RISK', ids),
@@ -392,14 +446,8 @@ def _check_rule_1_flight_delays_and_midnight(trip_events: Sequence[GraphEvent]) 
                         code='FLIGHT_DELAY_HOTEL_MIDNIGHT_RISK',
                         severity='high',
                         affected_event_ids=ids,
-                        summary_en=(
-                            f'Arrival at {eff_local.strftime("%Y-%m-%d %H:%M")} local time risks '
-                            'past-midnight no-show cancellation without explicit hotel room-hold confirmation.'
-                        ),
-                        summary_zh=(
-                            f'预计当地时间 {eff_local.strftime("%Y-%m-%d %H:%M")} 抵达，'
-                            '存在过午夜未到店被酒店判定 no-show 取消的风险，请立即确认跨日留房。'
-                        ),
+                        summary_en=summary_en,
+                        summary_zh=summary_zh,
                         suggestion_card={
                             'title_en': 'Protect hotel room past midnight',
                             'title_zh': '立即确认酒店跨午夜留房',
@@ -564,11 +612,13 @@ def _check_rule_3_no_cn_phone(trip_events: Sequence[GraphEvent], *, traveler_has
     for item in dependent_items:
         esim_ids = tuple(e.event_id for e in trip_events if e.kind == 'esim' and _is_active(e) and e.is_data_only_esim)
         ids = (*esim_ids, item.event_id)
-        has_fallback = bool(item.non_cn_contact_channel or item.support_24x7_en)
+        non_cn_channel = (item.non_cn_contact_channel or '').strip()
+        support_en = (item.support_24x7_en or '').strip()
+        has_fallback = bool(non_cn_channel or support_en)
         fallback_channels: list[str] = []
-        if item.non_cn_contact_channel:
-            fallback_channels.append(item.non_cn_contact_channel)
-        if item.support_24x7_en:
+        if non_cn_channel:
+            fallback_channels.append(non_cn_channel)
+        if support_en:
             fallback_channels.append('support_24x7_en')
         if not fallback_channels:
             fallback_channels.extend(('in_app_message', 'meet_and_greet_sign', 'hotel_front_desk_relay', 'email'))
@@ -649,18 +699,21 @@ def _check_rule_4_similar_hotels_and_unknown_orders(trip_events: Sequence[GraphE
                     )
                 )
 
-    # 4a-bis. Active hotel vs transfer dropoff hotel with similar name but different address.
+    # 4a-bis. Active hotel vs transfer dropoff hotel with similar name but different address in same city.
     active_transfers = [e for e in trip_events if e.kind == 'transfer' and _is_active(e)]
     for hotel in active_hotels:
         if not hotel.hotel_address:
             continue
         for trf in active_transfers:
+            if hotel.city and trf.city and _norm_text(hotel.city) != _norm_text(trf.city):
+                continue
             if not (trf.dropoff_hotel_name and trf.dropoff_hotel_address):
                 continue
             if _norm_text(hotel.hotel_address) == _norm_text(trf.dropoff_hotel_address):
                 continue
             if _hotels_similar(hotel.hotel_name, trf.dropoff_hotel_name):
                 ids = (hotel.event_id, trf.event_id)
+                fallback_channel = (trf.non_cn_contact_channel or '').strip()
                 conflicts.append(
                     GraphConflict(
                         conflict_id=_conflict_id('RULE_4_SIMILAR_HOTEL_ADDRESS', 'SIMILAR_HOTEL_NAME_ADDRESS_CONFLICT', ids),
@@ -682,7 +735,49 @@ def _check_rule_4_similar_hotels_and_unknown_orders(trip_events: Sequence[GraphE
                             'recommended_actions': [
                                 'Update the transfer destination to the exact confirmed hotel street address.',
                             ],
-                            'fallback_channels': [trf.non_cn_contact_channel] if trf.non_cn_contact_channel else [],
+                            'fallback_channels': [fallback_channel] if fallback_channel else [],
+                            'block_new_order': False,
+                            'must_reconcile_first': False,
+                        },
+                    )
+                )
+
+    # 4a-ter. Active hotel vs luggage_delivery receiver hotel with similar name but different address in same city.
+    active_luggage = [e for e in trip_events if e.kind == 'luggage_delivery' and _is_active(e)]
+    for hotel in active_hotels:
+        if not hotel.hotel_address:
+            continue
+        for lug in active_luggage:
+            if hotel.city and lug.city and _norm_text(hotel.city) != _norm_text(lug.city):
+                continue
+            if not (lug.receiver_hotel_name and lug.receiver_hotel_address):
+                continue
+            if _norm_text(hotel.hotel_address) == _norm_text(lug.receiver_hotel_address):
+                continue
+            if _hotels_similar(hotel.hotel_name, lug.receiver_hotel_name):
+                ids = (hotel.event_id, lug.event_id)
+                conflicts.append(
+                    GraphConflict(
+                        conflict_id=_conflict_id('RULE_4_SIMILAR_HOTEL_ADDRESS', 'SIMILAR_HOTEL_NAME_ADDRESS_CONFLICT', ids),
+                        rule_id='RULE_4_SIMILAR_HOTEL_ADDRESS',
+                        code='SIMILAR_HOTEL_NAME_ADDRESS_CONFLICT',
+                        severity='high',
+                        affected_event_ids=ids,
+                        summary_en=(
+                            f'Luggage receiver "{lug.receiver_hotel_name}" resembles hotel "{hotel.hotel_name}" '
+                            'but addresses do not match.'
+                        ),
+                        summary_zh=(
+                            f'行李寄送收件酒店"{lug.receiver_hotel_name}"与已订酒店"{hotel.hotel_name}"近名但地址不一致，请核对准确分店。'
+                        ),
+                        suggestion_card={
+                            'title_en': 'Confirm luggage receiver branch address',
+                            'title_zh': '核对行李收件分店地址',
+                            'addresses': [hotel.hotel_address, lug.receiver_hotel_address],
+                            'recommended_actions': [
+                                'Update the luggage waybill destination to the exact confirmed hotel street address.',
+                            ],
+                            'fallback_channels': [],
                             'block_new_order': False,
                             'must_reconcile_first': False,
                         },

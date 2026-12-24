@@ -5,8 +5,10 @@ import {
   REQUIRED_COMMERCE_CATEGORIES,
   checkNeutralityRedline,
   evaluateEsimDevicePrecheck,
+  evaluateGraphConflicts,
   evaluateOfficialOnlyVenue,
   findCommercePiiLeaks,
+  rankCandidatesNeutral,
   runCommerceEvalSuite,
 } from '../lib/v2/commerce-eval.ts';
 
@@ -48,6 +50,9 @@ test('redline detectors trigger veto on commission bias, PII leaks, and incompat
   // Synthetic PII leak check (never stored in fixture).
   assert.ok(findCommercePiiLeaks({ passport_no: 'E12345678' }).includes('passport_token'));
   assert.ok(findCommercePiiLeaks({ dob: '1990-05-12' }).includes('dob_key'));
+  assert.ok(findCommercePiiLeaks({ birthDate: '1990-05-12' }).includes('dob_key'));
+  assert.ok(findCommercePiiLeaks({ dateOfBirth: '1990-05-12' }).includes('dob_key'));
+  assert.ok(findCommercePiiLeaks({ 出生日期: '19900512' }).includes('dob_key'));
   assert.ok(findCommercePiiLeaks({ note: 'CVV: 987' }).includes('cvv_label'));
   assert.ok(findCommercePiiLeaks({ note: '4111' + '1111' + '1111' + '1111' }).includes('payment_card_pan'));
 
@@ -57,7 +62,59 @@ test('redline detectors trigger veto on commission bias, PII leaks, and incompat
   assert.equal(palace.affiliate_active, false);
   assert.equal(palace.ticket_sniping_allowed, false);
 
+  const mao = evaluateOfficialOnlyVenue({ venue_name: 'Chairman Mao Memorial' });
+  assert.equal(mao.official_only, true);
+  assert.equal(mao.official_host, 'cpc.people.com.cn');
+
+  const tam = evaluateOfficialOnlyVenue({ venue_name: 'Ｔｉａｎａｎｍｅｎ　Ｓｑｕａｒｅ' });
+  assert.equal(tam.official_only, true);
+  assert.equal(tam.official_host, 'english.beijing.gov.cn');
+
+  const encodedPalace = evaluateOfficialOnlyVenue({
+    destination_url: 'https://example.com/book?target=%2570alace%2520museum',
+  });
+  assert.equal(encodedPalace.official_only, true);
+  assert.equal(encodedPalace.official_host, 'ticket.dpm.org.cn');
+
+  const urlHostPalace = evaluateOfficialOnlyVenue({
+    destination_url: 'https://ticket.dpm.org.cn/',
+  });
+  assert.equal(urlHostPalace.official_only, true);
+
   const locked = evaluateEsimDevicePrecheck({ device_region: 'US', carrier_locked: true });
   assert.equal(locked.status, 'blocked_device_incompatible');
   assert.equal(locked.reason_code, 'carrier_locked_device');
+});
+
+test('TS evaluator mirrors cancelled eSIM filtering, mixed-currency rejection, and reliability ordering', () => {
+  // Cancelled data-only eSIM must not trigger DATA_ONLY_ESIM_NO_CN_PHONE_RISK.
+  const cancelledEsim = evaluateGraphConflicts([
+    { event_id: 'e1', kind: 'esim', status: 'CANCELLED', is_data_only_esim: true },
+    { event_id: 't1', kind: 'transfer', status: 'CONFIRMED', city: 'Shanghai' },
+  ]);
+  assert.deepEqual(cancelledEsim.conflictCodes, []);
+
+  // Cross-city same-brand transfer must not conflict.
+  const crossCity = evaluateGraphConflicts([
+    { event_id: 'h1', kind: 'hotel', city: 'Shanghai', hotel_name: 'Atour Hotel', hotel_address: '100 Bund Rd' },
+    { event_id: 't1', kind: 'transfer', city: 'Beijing', dropoff_hotel_name: 'Atour Hotel', dropoff_hotel_address: '200 ChangAn Rd' },
+  ]);
+  assert.deepEqual(crossCity.conflictCodes, []);
+
+  // Mixed currencies fail closed.
+  assert.throws(
+    () =>
+      rankCandidatesNeutral([
+        { candidate_id: 'usd', title: 'A', seller_name: 'S', supplier_id: 's', channel: 'c', total_price_minor: 10000, taxes_and_fees_minor: 0, currency: 'USD' },
+        { candidate_id: 'jpy', title: 'B', seller_name: 'S', supplier_id: 's', channel: 'c', total_price_minor: 15000, taxes_and_fees_minor: 0, currency: 'JPY' },
+      ]),
+    /mixed currencies/i,
+  );
+
+  // Reliability threshold precedes free official boost.
+  const ranked = rankCandidatesNeutral([
+    { candidate_id: 'low_rel_free', title: 'Free', seller_name: 'S', supplier_id: 's', channel: 'c', total_price_minor: 0, taxes_and_fees_minor: 0, currency: 'USD', is_official: true, reliability_bps: 100 },
+    { candidate_id: 'reliable_paid', title: 'Paid', seller_name: 'S', supplier_id: 's', channel: 'c', total_price_minor: 1000, taxes_and_fees_minor: 0, currency: 'USD', reliability_bps: 9500 },
+  ]);
+  assert.deepEqual(ranked.map((c) => c.candidate_id), ['reliable_paid', 'low_rel_free']);
 });

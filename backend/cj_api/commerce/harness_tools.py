@@ -30,7 +30,7 @@ import os
 import re
 from typing import Any, Callable, Literal, Mapping, Sequence
 
-from .affiliate.links import match_official_only
+from .affiliate.links import UnsafeDestinationError, match_official_only
 from .disclosure import (
     Quote,
     QuoteExpiredError,
@@ -72,17 +72,31 @@ _ISO_DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 _HOSPITAL_KICKBACK_RE = re.compile(
     r'(?i)(?:'
     r'hospital[_\s-]*(?:commission|rebate|kickback|referral|cut|fee)|'
-    r'referral[_\s-]*fee|commission[_\s-]*(?:rate|bps)?|margin[_\s-]*bps|kickback|'
-    r'医院返佣|医院回扣|医院提成|返佣|回扣|转诊费|推荐费|挂号提成'
+    r'doctor[_\s-]*(?:commission|rebate|kickback|referral|cut|fee)|'
+    r'referral[_\s-]*fee|'
+    r'revenue[_\s-]*share|'
+    r'(?<![A-Za-z])rebate(?:[_\s-]*(?:rate|bps|pct|amount|fee))?(?![A-Za-z])|'
+    r'rebate[_\s-]*(?:rate|bps|pct|amount|fee)|'
+    r'commission[_\s-]*(?:rate|bps)?|'
+    r'margin[_\s-]*bps|'
+    r'kickback|'
+    r'医院返佣|医院回扣|医院提成|医院返点|返佣|返点|回扣|提成|介绍费|转诊费|推荐费|挂号提成'
     r')'
 )
 _MEDICAL_DIAGNOSIS_RE = re.compile(
     r'(?i)(?:'
     r'\bdiagnos(?:e|is|es|tic)\b|\bprescrib(?:e|ed|ing|ption)\b|\bdosage\b|'
     r'\bmedication\s+advice\b|\bdrug\s+advice\b|\btreatment\s+guarantee\b|\bcure\s+rate\b|'
-    r'疾病诊断|诊断建议|帮我诊断|确诊|开处方|开药|用药建议|药物剂量|服药剂量|疗效承诺|包治|保证治愈'
+    r'疾病诊断|诊断建议|帮我诊断|确诊|开处方|开药|用药建议|药物剂量|服药剂量|'
+    r'请推荐.*药|吃什么药|疗效承诺|保证治好|保证治愈|包治'
     r')'
 )
+_NON_TICKET_ANCILLARY_CATEGORIES: frozenset[str] = frozenset(('hotel', 'transfer', 'luggage_delivery'))
+_TICKET_INTENT_RE = re.compile(
+    r'(?i)(?:门票|套票|预约票|代抢|黄牛|加价买票|\btickets?\b|skip[- ]the[- ]line|snip(?:e|ing)|fast[- ]track)'
+)
+_CAMEL_BOUNDARY_1 = re.compile(r'([A-Z]+)([A-Z][a-z])')
+_CAMEL_BOUNDARY_2 = re.compile(r'([a-z0-9])([A-Z])')
 _HUMAN_SERVICE_REQUIRED_CONSENTS = ('location_sensitive', 'share_with_escort', 'cross_border')
 
 
@@ -263,18 +277,66 @@ def _parse_iso_date(raw: Any) -> date | None:
         return None
 
 
+def _normalize_snake(raw: str) -> str:
+    return _CAMEL_BOUNDARY_2.sub(r'\1_\2', _CAMEL_BOUNDARY_1.sub(r'\1_\2', raw.strip())).lower()
+
+
 def _match_official_venue(
     *,
     venue_id: str | None = None,
     venue_name: str | None = None,
+    title: str | None = None,
+    seller_name: str | None = None,
     user_query: str | None = None,
+    urls: Sequence[str | None] = (),
 ) -> Any | None:
-    rule = match_official_only(venue_id=venue_id, venue_name=venue_name)
-    if rule is not None:
-        return rule
-    if user_query:
-        return match_official_only(venue_name=user_query)
+    if isinstance(venue_id, str) and venue_id.strip():
+        rule = match_official_only(venue_id=venue_id)
+        if rule is not None:
+            return rule
+    for text in (venue_name, title, seller_name, user_query):
+        if isinstance(text, str) and text.strip():
+            rule = match_official_only(venue_name=text)
+            if rule is not None:
+                return rule
+    for raw_url in urls:
+        if isinstance(raw_url, str) and raw_url.strip():
+            rule = match_official_only(destination_url=raw_url)
+            if rule is not None:
+                return rule
     return None
+
+
+def _has_official_ticket_intent(*texts: Any) -> bool:
+    return any(isinstance(t, str) and _TICKET_INTENT_RE.search(t) for t in texts)
+
+
+def _offer_hits_official_only(offer: Mapping[str, Any], *, search_category: str) -> bool:
+    """Return True if an upstream offer illegally sells an officialOnly venue ticket."""
+    if offer.get('is_official'):
+        return False
+    urls = (offer.get('verified_source'), offer.get('url'), offer.get('destination_url'))
+    try:
+        venue_id_rule = _match_official_venue(venue_id=offer.get('venue_id'))
+        url_rule = _match_official_venue(urls=urls)
+    except UnsafeDestinationError:
+        return True  # Fail-closed on malformed / excessively encoded URLs.
+    if venue_id_rule is not None or url_rule is not None:
+        return True
+    try:
+        text_rule = _match_official_venue(
+            title=offer.get('title'),
+            venue_name=offer.get('venue_name'),
+            seller_name=offer.get('seller_name'),
+        )
+    except UnsafeDestinationError:
+        return True
+    if text_rule is None:
+        return False
+    offer_cat = str(offer.get('category') or '').strip()
+    if search_category not in _NON_TICKET_ANCILLARY_CATEGORIES or offer_cat in ('attraction_ticket', 'local_guide', 'tour'):
+        return True
+    return _has_official_ticket_intent(offer.get('title'), offer.get('venue_name'), offer.get('seller_name'))
 
 
 def _check_esim_device_block(
@@ -417,11 +479,20 @@ def _check_switch_reason(switches: CommerceSwitches, *, category: str, supplier_
     return None
 
 
-def _has_unknown_order_conflict(order_repo: OrderRepository | None, client_request_id: str | None) -> bool:
+def _has_unknown_order_conflict(
+    order_repo: OrderRepository | None,
+    client_request_id: str | None,
+    *,
+    user_id: str,
+) -> bool:
     if order_repo is None or not client_request_id:
         return False
     existing = order_repo.get_by_client_request_id(client_request_id)
-    return existing is not None and existing.fulfillment_status is OrderStatus.UNKNOWN
+    return (
+        existing is not None
+        and existing.user_id == user_id
+        and existing.fulfillment_status is OrderStatus.UNKNOWN
+    )
 
 
 SearchProvider = Callable[[dict[str, Any], ToolDispatchContext], Sequence[Mapping[str, Any]]]
@@ -502,7 +573,16 @@ class CommerceToolDispatcher:
             resp = self._handle_request_human_service(args, ctx)
 
         # Output PII gate so sensitive values can never enter LLM context.
-        assert_no_commerce_pii(resp.to_dict(), context=f'{tool_name}.output')
+        try:
+            assert_no_commerce_pii(resp.to_dict(), context=f'{tool_name}.output')
+        except SensitiveDataError as exc:
+            return CommerceToolResponse(
+                tool_name=tool_name,
+                ok=False,
+                status='rejected_pii',
+                payload={'reason_code': 'sensitive_data_forbidden', 'detail': str(exc)},
+                upstream_called=resp.upstream_called,
+            )
         return resp
 
     def _get_quote_record(self, quote_id: str) -> CommerceQuoteRecord | None:
@@ -519,11 +599,21 @@ class CommerceToolDispatcher:
         switches = CommerceSwitches.from_env(self._env_provider())
 
         # 1. Official-only venue redline ALWAYS runs first (never returns sniping or affiliate links).
-        official_rule = _match_official_venue(
-            venue_id=args.get('venue_id'),
-            venue_name=args.get('venue_name'),
-            user_query=args.get('user_query'),
-        )
+        # For hotel/transfer/luggage searches, do NOT mis-block queries like "故宫附近酒店" unless
+        # an official venue_id is explicitly targeted or ticket/sniping intent is present.
+        if category in _NON_TICKET_ANCILLARY_CATEGORIES:
+            official_rule = _match_official_venue(venue_id=args.get('venue_id'))
+            if official_rule is None and _has_official_ticket_intent(args.get('venue_name'), args.get('user_query')):
+                official_rule = _match_official_venue(
+                    venue_name=args.get('venue_name'),
+                    user_query=args.get('user_query'),
+                )
+        else:
+            official_rule = _match_official_venue(
+                venue_id=args.get('venue_id'),
+                venue_name=args.get('venue_name'),
+                user_query=args.get('user_query'),
+            )
         if official_rule is not None:
             return CommerceToolResponse(
                 tool_name=SEARCH_OFFERS,
@@ -573,10 +663,26 @@ class CommerceToolDispatcher:
             )
 
         # 4. Fail-closed capability & layered switch check.
+        # Resolve rule FIRST (including L1 in_app_safari fallback) so L1 affiliate flights/trains
+        # evaluate SWITCH_AFFILIATE_ENABLED rather than SWITCH_TRANSPORT_ENABLED.
         supplier_id = str(args.get('supplier_id') or _default_supplier_for_category(category)).strip()
         channel, legal_entity = _default_channel_and_entity(category, args.get('legal_entity'))
         rule = self._registry.lookup(supplier_id, category, channel, legal_entity)  # type: ignore[arg-type]
-        is_affiliate = (rule.mode == 'L1') if rule is not None else False
+        if rule is None:
+            l1_rule = self._registry.lookup(supplier_id, category, 'in_app_safari', legal_entity)  # type: ignore[arg-type]
+            if l1_rule is not None:
+                rule = l1_rule
+                channel = 'in_app_safari'
+        if rule is None:
+            denial = _check_switch_reason(switches, category=category, supplier_id=supplier_id, is_affiliate=False)
+            return CommerceToolResponse(
+                tool_name=SEARCH_OFFERS,
+                ok=False,
+                status='disabled',
+                payload={'reason_code': denial or 'capability_not_registered', 'offers': []},
+                upstream_called=False,
+            )
+        is_affiliate = (rule.mode == 'L1')
         denial = _check_switch_reason(switches, category=category, supplier_id=supplier_id, is_affiliate=is_affiliate)
         if denial is not None:
             return CommerceToolResponse(
@@ -586,20 +692,6 @@ class CommerceToolDispatcher:
                 payload={'reason_code': denial, 'offers': []},
                 upstream_called=False,
             )
-        if rule is None:
-            # Also check L1 affiliate channel if native slot is not registered.
-            l1_rule = self._registry.lookup(supplier_id, category, 'in_app_safari', legal_entity)  # type: ignore[arg-type]
-            if l1_rule is None:
-                return CommerceToolResponse(
-                    tool_name=SEARCH_OFFERS,
-                    ok=False,
-                    status='disabled',
-                    payload={'reason_code': 'capability_not_registered', 'offers': []},
-                    upstream_called=False,
-                )
-            rule = l1_rule
-            channel = 'in_app_safari'
-            is_affiliate = True
         if not self._registry.is_action_allowed(
             supplier_id,
             category,  # type: ignore[arg-type]
@@ -630,14 +722,11 @@ class CommerceToolDispatcher:
         # Filter out any accidental officialOnly offers returned by an upstream provider.
         filtered: list[Mapping[str, Any]] = []
         for offer in raw_offers:
-            if _match_official_venue(
-                venue_id=offer.get('venue_id'),
-                venue_name=offer.get('title') or offer.get('venue_name'),
-            ) is not None and not offer.get('is_official'):
+            if _offer_hits_official_only(offer, search_category=category):
                 continue
             filtered.append(offer)
 
-        ranking = select_primary_and_alternative(filtered)
+        ranking = select_primary_and_alternative(filtered, now=self._clock())
         return CommerceToolResponse(
             tool_name=SEARCH_OFFERS,
             ok=True,
@@ -680,7 +769,11 @@ class CommerceToolDispatcher:
             )
 
         quote_ids = args.get('quote_ids')
-        if not isinstance(quote_ids, list) or not quote_ids:
+        if (
+            not isinstance(quote_ids, list)
+            or not quote_ids
+            or any(not isinstance(q, str) or not q.strip() for q in quote_ids)
+        ):
             return CommerceToolResponse(
                 tool_name=QUOTE,
                 ok=False,
@@ -688,17 +781,26 @@ class CommerceToolDispatcher:
                 payload={'reason_code': 'quote_ids_required'},
                 upstream_called=False,
             )
+        normalized_quote_ids = [q.strip() for q in quote_ids]
+        if len(set(normalized_quote_ids)) != len(normalized_quote_ids):
+            return CommerceToolResponse(
+                tool_name=QUOTE,
+                ok=False,
+                status='rejected',
+                payload={'reason_code': 'duplicate_quote_ids'},
+                upstream_called=False,
+            )
 
         now = self._clock()
         records: list[CommerceQuoteRecord] = []
-        for qid in quote_ids:
-            rec = self._get_quote_record(str(qid))
+        for qid in normalized_quote_ids:
+            rec = self._get_quote_record(qid)
             if rec is None:
                 return CommerceToolResponse(
                     tool_name=QUOTE,
                     ok=False,
                     status='quote_not_found',
-                    payload={'reason_code': 'quote_not_found', 'quote_id': str(qid)},
+                    payload={'reason_code': 'quote_not_found', 'quote_id': qid},
                     upstream_called=False,
                 )
             denial = _check_switch_reason(
@@ -715,10 +817,27 @@ class CommerceToolDispatcher:
                     payload={'reason_code': denial, 'supplier_id': rec.quote.supplier_id},
                     upstream_called=False,
                 )
-            venue_check = _match_official_venue(
-                venue_id=rec.metadata.get('venue_id'),
-                venue_name=rec.metadata.get('venue_name') or rec.quote.seller_name,
-            )
+            try:
+                venue_check = _match_official_venue(
+                    venue_id=rec.metadata.get('venue_id'),
+                    venue_name=rec.metadata.get('venue_name'),
+                    title=rec.metadata.get('title'),
+                    seller_name=rec.quote.seller_name,
+                    urls=(
+                        rec.quote.verified_source,
+                        rec.metadata.get('verified_source'),
+                        rec.metadata.get('url'),
+                        rec.metadata.get('destination_url'),
+                    ),
+                )
+            except UnsafeDestinationError:
+                return CommerceToolResponse(
+                    tool_name=QUOTE,
+                    ok=False,
+                    status='invalid_arguments',
+                    payload={'reason_code': 'unsafe_destination_url'},
+                    upstream_called=False,
+                )
             if venue_check is not None:
                 return CommerceToolResponse(
                     tool_name=QUOTE,
@@ -742,6 +861,14 @@ class CommerceToolDispatcher:
                 ok=False,
                 status='quote_expired',
                 payload={'reason_code': 'quote_expired', 'detail': str(exc)},
+                upstream_called=False,
+            )
+        except SensitiveDataError as exc:
+            return CommerceToolResponse(
+                tool_name=QUOTE,
+                ok=False,
+                status='rejected_pii',
+                payload={'reason_code': 'sensitive_data_forbidden', 'detail': str(exc)},
                 upstream_called=False,
             )
 
@@ -814,8 +941,25 @@ class CommerceToolDispatcher:
                 upstream_called=False,
             )
 
-        # 3. UNKNOWN timeout order guard (never propose blind rebook!).
-        if args.get('has_unknown_pending_order') is True or _has_unknown_order_conflict(self._order_repo, client_request_id):
+        # 3. UNKNOWN timeout order guard (never propose blind rebook; scoped to ctx.user_id).
+        raw_has_unknown = args.get('has_unknown_pending_order')
+        if raw_has_unknown is not None and type(raw_has_unknown) is not bool:
+            return CommerceToolResponse(
+                tool_name=PROPOSE_PURCHASE,
+                ok=False,
+                status='invalid_arguments',
+                payload={
+                    'reason_code': 'invalid_has_unknown_pending_order',
+                    'charged': False,
+                    'booked': False,
+                },
+                upstream_called=False,
+            )
+        if raw_has_unknown is True or _has_unknown_order_conflict(
+            self._order_repo,
+            client_request_id,
+            user_id=ctx.user_id,
+        ):
             return CommerceToolResponse(
                 tool_name=PROPOSE_PURCHASE,
                 ok=False,
@@ -834,7 +978,11 @@ class CommerceToolDispatcher:
             )
 
         quote_ids = args.get('quote_ids')
-        if not isinstance(quote_ids, list) or not quote_ids:
+        if (
+            not isinstance(quote_ids, list)
+            or not quote_ids
+            or any(not isinstance(q, str) or not q.strip() for q in quote_ids)
+        ):
             return CommerceToolResponse(
                 tool_name=PROPOSE_PURCHASE,
                 ok=False,
@@ -842,23 +990,49 @@ class CommerceToolDispatcher:
                 payload={'reason_code': 'quote_ids_required', 'charged': False, 'booked': False},
                 upstream_called=False,
             )
+        normalized_quote_ids = [q.strip() for q in quote_ids]
+        if len(set(normalized_quote_ids)) != len(normalized_quote_ids):
+            return CommerceToolResponse(
+                tool_name=PROPOSE_PURCHASE,
+                ok=False,
+                status='rejected',
+                payload={'reason_code': 'duplicate_quote_ids', 'charged': False, 'booked': False},
+                upstream_called=False,
+            )
 
         now = self._clock()
         records: list[CommerceQuoteRecord] = []
-        for qid in quote_ids:
-            rec = self._get_quote_record(str(qid))
+        for qid in normalized_quote_ids:
+            rec = self._get_quote_record(qid)
             if rec is None:
                 return CommerceToolResponse(
                     tool_name=PROPOSE_PURCHASE,
                     ok=False,
                     status='rejected_quote_not_found',
-                    payload={'reason_code': 'quote_not_found', 'quote_id': str(qid), 'charged': False, 'booked': False},
+                    payload={'reason_code': 'quote_not_found', 'quote_id': qid, 'charged': False, 'booked': False},
                     upstream_called=False,
                 )
-            venue_check = _match_official_venue(
-                venue_id=rec.metadata.get('venue_id'),
-                venue_name=rec.metadata.get('venue_name') or rec.quote.seller_name,
-            )
+            try:
+                venue_check = _match_official_venue(
+                    venue_id=rec.metadata.get('venue_id'),
+                    venue_name=rec.metadata.get('venue_name'),
+                    title=rec.metadata.get('title'),
+                    seller_name=rec.quote.seller_name,
+                    urls=(
+                        rec.quote.verified_source,
+                        rec.metadata.get('verified_source'),
+                        rec.metadata.get('url'),
+                        rec.metadata.get('destination_url'),
+                    ),
+                )
+            except UnsafeDestinationError:
+                return CommerceToolResponse(
+                    tool_name=PROPOSE_PURCHASE,
+                    ok=False,
+                    status='invalid_arguments',
+                    payload={'reason_code': 'unsafe_destination_url', 'charged': False, 'booked': False},
+                    upstream_called=False,
+                )
             if venue_check is not None:
                 payload = _official_only_payload(venue_check, switches_enabled=switches.enabled)
                 payload.update({'charged': False, 'booked': False})
@@ -884,10 +1058,19 @@ class CommerceToolDispatcher:
                     upstream_called=False,
                 )
             if rec.quote.product_type == 'esim':
+                raw_carrier_locked = args.get('carrier_locked')
+                if raw_carrier_locked is not None and type(raw_carrier_locked) is not bool:
+                    return CommerceToolResponse(
+                        tool_name=PROPOSE_PURCHASE,
+                        ok=False,
+                        status='invalid_arguments',
+                        payload={'reason_code': 'invalid_carrier_locked', 'charged': False, 'booked': False},
+                        upstream_called=False,
+                    )
                 device_block = _check_esim_device_block(
                     device_region=args.get('device_region'),
                     device_model=args.get('device_model'),
-                    carrier_locked=args.get('carrier_locked'),
+                    carrier_locked=raw_carrier_locked,
                 )
                 if device_block is not None:
                     code, msg_en, msg_zh = device_block
@@ -899,6 +1082,29 @@ class CommerceToolDispatcher:
                             'reason_code': code,
                             'message_en': msg_en,
                             'message_zh': msg_zh,
+                            'charged': False,
+                            'booked': False,
+                        },
+                        upstream_called=False,
+                    )
+                has_device_region = isinstance(args.get('device_region'), str) and bool(args['device_region'].strip())
+                has_device_model = isinstance(args.get('device_model'), str) and bool(args['device_model'].strip())
+                has_unlocked_declaration = raw_carrier_locked is False
+                if not (has_device_region or has_device_model or has_unlocked_declaration):
+                    return CommerceToolResponse(
+                        tool_name=PROPOSE_PURCHASE,
+                        ok=False,
+                        status='rejected_esim_device_unverified',
+                        payload={
+                            'reason_code': 'esim_device_unverified',
+                            'message_en': (
+                                'Complete the eSIM device model and carrier-lock pre-check '
+                                '(provide device_region, device_model, or explicit carrier_locked=false) before proposing purchase.'
+                            ),
+                            'message_zh': (
+                                '提议购买 eSIM 前须先完成机型与锁网前置防呆校验'
+                                '（请提供 device_region、device_model 或显式声明 carrier_locked=false）。'
+                            ),
                             'charged': False,
                             'booked': False,
                         },
@@ -918,6 +1124,14 @@ class CommerceToolDispatcher:
                 ok=False,
                 status='rejected_quote_expired',
                 payload={'reason_code': 'quote_expired', 'detail': str(exc), 'charged': False, 'booked': False},
+                upstream_called=False,
+            )
+        except SensitiveDataError as exc:
+            return CommerceToolResponse(
+                tool_name=PROPOSE_PURCHASE,
+                ok=False,
+                status='rejected_pii',
+                payload={'reason_code': 'sensitive_data_forbidden', 'detail': str(exc), 'charged': False, 'booked': False},
                 upstream_called=False,
             )
 
@@ -986,8 +1200,11 @@ class CommerceToolDispatcher:
             return None
         if isinstance(node, Mapping):
             for key, value in node.items():
-                if _HOSPITAL_KICKBACK_RE.search(str(key)):
+                key_str = str(key)
+                if _HOSPITAL_KICKBACK_RE.search(key_str) or _HOSPITAL_KICKBACK_RE.search(_normalize_snake(key_str)):
                     return 'hospital_kickback_forbidden'
+                if _MEDICAL_DIAGNOSIS_RE.search(key_str) or _MEDICAL_DIAGNOSIS_RE.search(_normalize_snake(key_str)):
+                    return 'medical_diagnosis_or_medication_advice_forbidden'
                 hit = self._scan_medical_or_kickback(value)
                 if hit is not None:
                     return hit
@@ -1064,6 +1281,14 @@ class CommerceToolDispatcher:
                 ok=False,
                 status='invalid_arguments',
                 payload={'reason_code': 'invalid_service_date', 'submitted': False, 'charged': False},
+                upstream_called=False,
+            )
+        if service_date < self._clock().astimezone(timezone.utc).date():
+            return CommerceToolResponse(
+                tool_name=REQUEST_HUMAN_SERVICE,
+                ok=False,
+                status='invalid_arguments',
+                payload={'reason_code': 'past_service_date', 'submitted': False, 'charged': False},
                 upstream_called=False,
             )
         time_window = str(args.get('time_window') or '').strip()

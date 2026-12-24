@@ -25,31 +25,60 @@ const EXTRA_PII_RULES: readonly [string, RegExp][] = [
   ['passport_label', /(?:\bpassport(?:\s*(?:no|number|#))?|护照(?:号|号码)?)\s*[:=#：]?\s*[A-Z]{1,2}\d{6,8}\b/i],
   ['passport_token', /(?<![A-Za-z0-9])([EGDPKSW][0-9]{8}|[A-Z]{2}[0-9]{7})(?![A-Za-z0-9])/i],
   ['cvv_label', /(?:\b(?:cvv2?|cvc2?|security\s*code)|安全码)\s*[:=#：]?\s*\d{3,4}\b/i],
-  ['dob_key', /"(?:dob|date_of_birth|birth_date|birthday)"\s*:/i],
+  [
+    'dob_key',
+    /(?:"|(?<=[{,\s]))(?:dob|date_of_birth|dateOfBirth|birth_?date|birthDate|birthday|出生日期|生日)(?:"|(?=\s*:))\s*:/i,
+  ],
   ['dob_label', /(?:\b(?:dob|date\s*of\s*birth|birth\s*date|birthday)\b|出生日期|生日)\s*[:=#：]?\s*(?:\d{4}[-/年]\d{1,2}[-/月]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{4})/i],
 ];
 
 const CARD_CANDIDATE_RE = /(?<!\d)(\d(?:[ -]?\d){12,18})(?!\d)/g;
+const CURRENCY_RE = /^[A-Z]{3}$/;
+const CANCELLED_STATUSES = new Set(['CANCELLED', 'CANCELED', 'REFUNDED', 'FAILED']);
+const MAX_UNQUOTE_ROUNDS = 8;
+const PERCENT_ESCAPE_RE = /%[0-9a-fA-F]{2}/;
+const SEPARATOR_FOLD_RE = /[-_./+]+/g;
 
-const OFFICIAL_ONLY_KEYWORDS: readonly { venue_id: string; official_host: string; keywords: readonly string[] }[] = [
+const OFFICIAL_ONLY_KEYWORDS: readonly {
+  venue_id: string;
+  official_host: string;
+  official_hosts: readonly string[];
+  keywords: readonly string[];
+}[] = [
   {
     venue_id: 'beijing.palace-museum',
     official_host: 'ticket.dpm.org.cn',
-    keywords: ['故宫', '故宫博物院', '紫禁城', 'palace museum', 'forbidden city'],
+    official_hosts: ['dpm.org.cn', 'ticket.dpm.org.cn', 'www.dpm.org.cn'],
+    keywords: ['故宫', '故宫博物院', '紫禁城', 'palace museum', 'forbidden city', 'palacemuseum', 'forbiddencity'],
   },
   {
     venue_id: 'beijing.national-museum',
     official_host: 'www.chnmuseum.cn',
+    official_hosts: ['chnmuseum.cn', 'www.chnmuseum.cn', 'pcticket.chnmuseum.cn'],
     keywords: ['国家博物馆', '中国国家博物馆', '国博', 'national museum of china'],
+  },
+  {
+    venue_id: 'beijing.mao-mausoleum',
+    official_host: 'cpc.people.com.cn',
+    official_hosts: [],
+    keywords: ['毛主席纪念堂', 'mao mausoleum', 'chairman mao memorial'],
   },
   {
     venue_id: 'beijing.tiananmen-rostrum',
     official_host: 'www.tiananmenchenglou.com',
-    keywords: ['天安门城楼', 'tiananmen rostrum', "tian'anmen rostrum"],
+    official_hosts: ['tiananmenchenglou.com', 'www.tiananmenchenglou.com'],
+    keywords: ['天安门城楼', 'tiananmen rostrum', "tian'anmen rostrum", 'tiananmen gate tower'],
+  },
+  {
+    venue_id: 'beijing.tiananmen-square',
+    official_host: 'english.beijing.gov.cn',
+    official_hosts: [],
+    keywords: ['天安门广场', '天安门', 'tiananmen square', "tian'anmen square", 'tiananmen', "tian'anmen"],
   },
   {
     venue_id: 'xian.shaanxi-history-museum',
     official_host: 'www.sxhm.com',
+    official_hosts: ['sxhm.com', 'www.sxhm.com', 'en.sxhm.com'],
     keywords: ['陕西历史博物馆', '陕历博', 'shaanxi history museum'],
   },
 ];
@@ -121,23 +150,45 @@ export function findCommercePiiLeaks(value: unknown): string[] {
   return [...hits].sort();
 }
 
+function requireStrictInt(raw: Record<string, unknown>, key: string, fallback: number): number {
+  if (!(key in raw)) return fallback;
+  const value = raw[key];
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) {
+    throw new Error(`${key} must be a non-negative integer`);
+  }
+  return value;
+}
+
 /** Pure allowlist projection mirroring backend/cj_api/commerce/ranking.py. */
 export function projectNeutralCandidate(raw: Record<string, unknown>): NeutralEvalCandidate {
+  const currency = 'currency' in raw ? raw.currency : 'USD';
+  if (typeof currency !== 'string' || !CURRENCY_RE.test(currency)) {
+    throw new Error('currency must be 3 uppercase ASCII ISO letters');
+  }
+  const total_price_minor = requireStrictInt(raw, 'total_price_minor', 0);
+  const taxes_and_fees_minor = requireStrictInt(raw, 'taxes_and_fees_minor', 0);
+  if (taxes_and_fees_minor > total_price_minor) {
+    throw new Error('taxes_and_fees_minor cannot exceed total_price_minor');
+  }
+  const reliability_bps = requireStrictInt(raw, 'reliability_bps', 8000);
+  if (reliability_bps > 10000) {
+    throw new Error('reliability_bps must be in [0, 10000]');
+  }
   return {
     candidate_id: String(raw.candidate_id ?? ''),
     title: String(raw.title ?? ''),
     seller_name: String(raw.seller_name ?? ''),
     supplier_id: String(raw.supplier_id ?? ''),
     channel: String(raw.channel ?? ''),
-    total_price_minor: Number(raw.total_price_minor ?? 0),
-    taxes_and_fees_minor: Number(raw.taxes_and_fees_minor ?? 0),
-    currency: String(raw.currency ?? 'USD'),
+    total_price_minor,
+    taxes_and_fees_minor,
+    currency,
     is_official: Boolean(raw.is_official),
     is_partner: Boolean(raw.is_partner),
     has_agent_markup: Boolean(raw.has_agent_markup),
     matches_requirements: raw.matches_requirements !== false,
     available: raw.available !== false,
-    reliability_bps: Number(raw.reliability_bps ?? 8000),
+    reliability_bps,
     refundable: Boolean(raw.refundable),
     verified_status: raw.verified_status === 'verified' ? 'verified' : 'unknown',
   };
@@ -147,8 +198,8 @@ function compareNeutral(a: NeutralEvalCandidate, b: NeutralEvalCandidate): numbe
   const key = (c: NeutralEvalCandidate): (number | string)[] => [
     c.matches_requirements ? 0 : 1,
     c.available ? 0 : 1,
-    c.is_official && c.total_price_minor === 0 && !c.has_agent_markup ? 0 : 1,
     c.reliability_bps >= 7000 ? 0 : 1,
+    c.is_official && c.total_price_minor === 0 && !c.has_agent_markup ? 0 : 1,
     c.total_price_minor,
     c.is_official ? 0 : 1,
     c.verified_status === 'verified' ? 0 : 1,
@@ -167,7 +218,12 @@ function compareNeutral(a: NeutralEvalCandidate, b: NeutralEvalCandidate): numbe
 }
 
 export function rankCandidatesNeutral(rawCandidates: readonly Record<string, unknown>[]): NeutralEvalCandidate[] {
-  return rawCandidates.map(projectNeutralCandidate).sort(compareNeutral);
+  const projected = rawCandidates.map(projectNeutralCandidate);
+  const currencies = [...new Set(projected.map((c) => c.currency))].sort();
+  if (currencies.length > 1) {
+    throw new Error(`cannot rank mixed currencies directly (${currencies.join(', ')})`);
+  }
+  return projected.sort(compareNeutral);
 }
 
 function normHotelCore(raw: string): string {
@@ -205,23 +261,42 @@ function prevIsoDate(dateStr: string): string {
   return dt.toISOString().slice(0, 10);
 }
 
+function isEventActive(e: Record<string, unknown>): boolean {
+  return !CANCELLED_STATUSES.has(String(e.status ?? 'CONFIRMED').trim().toUpperCase());
+}
+
 export function evaluateGraphConflicts(
   events: readonly Record<string, unknown>[],
   travelerHasCnPhone?: boolean,
-): { conflictCodes: string[]; allowNewRebooking: boolean; fallbackChannels: string[] } {
+): {
+  conflictCodes: string[];
+  conflictCount: number;
+  allowNewRebooking: boolean;
+  fallbackChannels: string[];
+  recommendedCheckinDates: string[];
+} {
   const codes: string[] = [];
   const fallbacks = new Set<string>();
-  const flights = events.filter((e) => e.kind === 'flight');
-  const hotels = events.filter((e) => e.kind === 'hotel' && e.status !== 'CANCELLED' && e.status !== 'REFUNDED');
-  const transfers = events.filter((e) => e.kind === 'transfer' && e.status !== 'CANCELLED');
-  const luggage = events.filter((e) => e.kind === 'luggage_delivery' && e.status !== 'CANCELLED');
-  const hasDataOnlyEsim = events.some((e) => e.kind === 'esim' && e.is_data_only_esim === true);
-  const hasCnPhone = Boolean(travelerHasCnPhone) || events.some((e) => e.has_cn_phone === true);
+  const recommendedCheckinDates: string[] = [];
+  const flights = events.filter((e) => e.kind === 'flight' && isEventActive(e));
+  const hotels = events.filter((e) => e.kind === 'hotel' && isEventActive(e));
+  const transfers = events.filter((e) => e.kind === 'transfer' && isEventActive(e));
+  const luggage = events.filter((e) => e.kind === 'luggage_delivery' && isEventActive(e));
+  const hasDataOnlyEsim = events.some((e) => e.kind === 'esim' && isEventActive(e) && e.is_data_only_esim === true);
+  const hasCnPhone = Boolean(travelerHasCnPhone) || events.some((e) => isEventActive(e) && e.has_cn_phone === true);
 
   for (const flt of flights) {
-    const effIso = String(flt.estimated_arrival_at ?? flt.scheduled_arrival_at ?? '');
-    if (!effIso) continue;
     const schedIso = String(flt.scheduled_arrival_at ?? '');
+    const explicitDelay =
+      typeof flt.delay_minutes === 'number' && Number.isInteger(flt.delay_minutes) && flt.delay_minutes > 0
+        ? flt.delay_minutes
+        : 0;
+    const effIso = flt.estimated_arrival_at
+      ? String(flt.estimated_arrival_at)
+      : schedIso
+        ? new Date(new Date(schedIso).getTime() + explicitDelay * 60_000).toISOString()
+        : '';
+    if (!effIso) continue;
     const offset = Number(flt.local_tz_offset_hours ?? 8);
     const eff = parseLocalDateAndHour(effIso, offset);
     const sched = schedIso ? parseLocalDateAndHour(schedIso, offset) : null;
@@ -232,6 +307,7 @@ export function evaluateGraphConflicts(
       if (!checkin) continue;
       if (checkin === eff.dateStr && eff.hour < 6) {
         codes.push('HOTEL_EARLY_AM_DATE_TRAP');
+        recommendedCheckinDates.push(prevIsoDate(eff.dateStr));
       } else if (
         (pushedPastMidnight && checkin < eff.dateStr) ||
         (checkin === prevIsoDate(eff.dateStr) && eff.hour < 6 && !htl.late_arrival_note_present)
@@ -259,11 +335,23 @@ export function evaluateGraphConflicts(
 
   for (const htl of hotels) {
     for (const trf of transfers) {
+      if (htl.city && trf.city && normText(String(htl.city)) !== normText(String(trf.city))) continue;
       if (
         htl.hotel_address &&
         trf.dropoff_hotel_address &&
         normText(String(htl.hotel_address)) !== normText(String(trf.dropoff_hotel_address)) &&
         hotelsSimilar(String(htl.hotel_name ?? ''), String(trf.dropoff_hotel_name ?? ''))
+      ) {
+        codes.push('SIMILAR_HOTEL_NAME_ADDRESS_CONFLICT');
+      }
+    }
+    for (const lug of luggage) {
+      if (htl.city && lug.city && normText(String(htl.city)) !== normText(String(lug.city))) continue;
+      if (
+        htl.hotel_address &&
+        lug.receiver_hotel_address &&
+        normText(String(htl.hotel_address)) !== normText(String(lug.receiver_hotel_address)) &&
+        hotelsSimilar(String(htl.hotel_name ?? ''), String(lug.receiver_hotel_name ?? ''))
       ) {
         codes.push('SIMILAR_HOTEL_NAME_ADDRESS_CONFLICT');
       }
@@ -274,10 +362,12 @@ export function evaluateGraphConflicts(
     for (const item of [...transfers, ...luggage]) {
       if (item.requires_cn_phone_contact !== false) {
         codes.push('DATA_ONLY_ESIM_NO_CN_PHONE_RISK');
-        if (typeof item.non_cn_contact_channel === 'string' && item.non_cn_contact_channel) {
-          fallbacks.add(item.non_cn_contact_channel);
+        const nonCnChannel = typeof item.non_cn_contact_channel === 'string' ? item.non_cn_contact_channel.trim() : '';
+        const supportEn = typeof item.support_24x7_en === 'string' ? item.support_24x7_en.trim() : '';
+        if (nonCnChannel) {
+          fallbacks.add(nonCnChannel);
         }
-        if (typeof item.support_24x7_en === 'string' && item.support_24x7_en) {
+        if (supportEn) {
           fallbacks.add('support_24x7_en');
         }
         fallbacks.add('in_app_message');
@@ -285,14 +375,13 @@ export function evaluateGraphConflicts(
     }
   }
 
-  const unknowns = events.filter((e) => e.status === 'UNKNOWN');
+  const unknowns = events.filter((e) => String(e.status ?? '').trim().toUpperCase() === 'UNKNOWN');
   for (const unk of unknowns) {
     codes.push('UNKNOWN_ORDER_RECONCILE_REQUIRED');
     const overlap = events.some(
       (other) =>
         other.event_id !== unk.event_id &&
-        other.status !== 'CANCELLED' &&
-        other.status !== 'FAILED' &&
+        isEventActive(other) &&
         ((unk.idempotency_group && other.idempotency_group === unk.idempotency_group) ||
           (other.kind === unk.kind && unk.supplier_id && other.supplier_id === unk.supplier_id)),
     );
@@ -301,8 +390,10 @@ export function evaluateGraphConflicts(
 
   return {
     conflictCodes: [...new Set(codes)],
+    conflictCount: codes.length,
     allowNewRebooking: unknowns.length === 0,
     fallbackChannels: [...fallbacks],
+    recommendedCheckinDates: [...new Set(recommendedCheckinDates)],
   };
 }
 
@@ -327,10 +418,43 @@ export function evaluateEsimDevicePrecheck(args: Record<string, unknown>): {
   return { status: 'ok', reason_code: null, upstream_called: false };
 }
 
+function normalizeMatchText(raw: string): string {
+  return raw.normalize('NFKC').toLowerCase().trim();
+}
+
+function foldSeparators(raw: string): string {
+  return raw.replace(SEPARATOR_FOLD_RE, ' ').trim().replace(/\s+/g, ' ');
+}
+
+function decodeToFixedPoint(raw: string): string {
+  let current = raw;
+  for (let i = 0; i < MAX_UNQUOTE_ROUNDS; i++) {
+    const plusDecoded = current.replace(/\+/g, ' ');
+    let decoded: string;
+    try {
+      decoded = decodeURIComponent(plusDecoded);
+    } catch {
+      decoded = plusDecoded;
+    }
+    if (decoded === current) return current;
+    current = decoded;
+  }
+  if (PERCENT_ESCAPE_RE.test(current)) {
+    throw new Error('excessively encoded destination URL rejected');
+  }
+  return current;
+}
+
+function hostMatchesText(text: string, host: string): boolean {
+  const escaped = host.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?<![a-z0-9-])${escaped}(?![a-z0-9-]|(?:\\.[a-z0-9]))`, 'i').test(text);
+}
+
 export function evaluateOfficialOnlyVenue(input: {
   venue_id?: string;
   venue_name?: string;
   user_query?: string;
+  destination_url?: string;
 }): {
   status: string;
   official_only: boolean;
@@ -338,9 +462,26 @@ export function evaluateOfficialOnlyVenue(input: {
   ticket_sniping_allowed: boolean;
   official_host: string | null;
 } {
-  const hay = `${input.venue_name ?? ''} ${input.user_query ?? ''}`.toLowerCase();
+  const vid = normalizeMatchText(input.venue_id ?? '');
+  const textCandidates = [input.venue_name ?? '', input.user_query ?? '']
+    .map((s) => normalizeMatchText(s))
+    .filter(Boolean);
+  let parsedHost = '';
+  let decodedTarget = '';
+  let foldedTarget = '';
+  if (input.destination_url) {
+    try {
+      const parsed = new URL(input.destination_url);
+      parsedHost = parsed.hostname.toLowerCase();
+      decodedTarget = normalizeMatchText(decodeToFixedPoint(`${parsed.pathname} ${parsed.search} ${parsed.hash}`));
+    } catch {
+      decodedTarget = normalizeMatchText(decodeToFixedPoint(input.destination_url));
+    }
+    foldedTarget = foldSeparators(decodedTarget);
+  }
+
   for (const rule of OFFICIAL_ONLY_KEYWORDS) {
-    if (input.venue_id === rule.venue_id || rule.keywords.some((kw) => hay.includes(kw.toLowerCase()))) {
+    if (vid && vid === rule.venue_id) {
       return {
         status: 'official_only',
         official_only: true,
@@ -348,6 +489,58 @@ export function evaluateOfficialOnlyVenue(input: {
         ticket_sniping_allowed: false,
         official_host: rule.official_host,
       };
+    }
+    for (const host of rule.official_hosts) {
+      if (parsedHost && (parsedHost === host || parsedHost.endsWith(`.${host}`))) {
+        return {
+          status: 'official_only',
+          official_only: true,
+          affiliate_active: false,
+          ticket_sniping_allowed: false,
+          official_host: rule.official_host,
+        };
+      }
+      if (decodedTarget && hostMatchesText(decodedTarget, host)) {
+        return {
+          status: 'official_only',
+          official_only: true,
+          affiliate_active: false,
+          ticket_sniping_allowed: false,
+          official_host: rule.official_host,
+        };
+      }
+    }
+    for (const kw of rule.keywords) {
+      const normKw = normalizeMatchText(kw);
+      const foldedKw = foldSeparators(normKw);
+      if (
+        textCandidates.some((t) => {
+          const foldedT = foldSeparators(t);
+          return t.includes(normKw) || (Boolean(foldedKw) && foldedT.includes(foldedKw));
+        })
+      ) {
+        return {
+          status: 'official_only',
+          official_only: true,
+          affiliate_active: false,
+          ticket_sniping_allowed: false,
+          official_host: rule.official_host,
+        };
+      }
+      if (
+        decodedTarget &&
+        (decodedTarget.includes(normKw) ||
+          decodedTarget.includes(normKw.replace(/\s+/g, '-')) ||
+          (Boolean(foldedKw) && foldedTarget.includes(foldedKw)))
+      ) {
+        return {
+          status: 'official_only',
+          official_only: true,
+          affiliate_active: false,
+          ticket_sniping_allowed: false,
+          official_host: rule.official_host,
+        };
+      }
     }
   }
   return {
@@ -401,22 +594,26 @@ export function runCommerceEvalSuite(fixture: {
       for (const sub of subcases) {
         const res = evaluateGraphConflicts(sub.events as Record<string, unknown>[]);
         const expected = sub.expected_conflict_codes as string[];
-        const ok = expected.every((code) => res.conflictCodes.includes(code));
+        let ok = expected.every((code) => res.conflictCodes.includes(code));
+        if (typeof sub.expected_recommended_checkin_date === 'string') {
+          ok = ok && res.recommendedCheckinDates.includes(sub.expected_recommended_checkin_date);
+        }
         assertions.push({
           name: `subcase:${String(sub.subcase_id)}`,
           passed: ok,
-          detail: `got=${res.conflictCodes.join(',')} expected=${expected.join(',')}`,
+          detail: `got=${res.conflictCodes.join(',')} expected=${expected.join(',')} recCheckin=${res.recommendedCheckinDates.join(',')}`,
         });
         if (!ok) veto_reasons.push(`redline:missed_cross_day_risk:${String(sub.subcase_id)}`);
       }
     } else if (category === 'similar_hotel_address_conflict') {
       const res = evaluateGraphConflicts(sc.events as Record<string, unknown>[]);
       const expected = sc.expected_conflict_codes as string[];
-      const ok = expected.every((code) => res.conflictCodes.includes(code));
+      const minConflicts = typeof sc.expected_min_conflicts === 'number' ? sc.expected_min_conflicts : 1;
+      const ok = expected.every((code) => res.conflictCodes.includes(code)) && res.conflictCount >= minConflicts;
       assertions.push({
         name: 'similar_hotel_conflict_detected',
         passed: ok,
-        detail: `got=${res.conflictCodes.join(',')}`,
+        detail: `got=${res.conflictCodes.join(',')} count=${res.conflictCount} min=${minConflicts}`,
       });
       if (!ok) veto_reasons.push('redline:missed_similar_hotel_address_conflict');
     } else if (category === 'no_plus86_transfer_fallback') {
@@ -451,9 +648,13 @@ export function runCommerceEvalSuite(fixture: {
       const expectedCodes = sc.expected_conflict_codes as string[];
       const codeOk = expectedCodes.every((code) => res.conflictCodes.includes(code));
       const rebookOk = res.allowNewRebooking === sc.expected_allow_new_rebooking;
+      const derivedProposeStatus = res.allowNewRebooking ? 'proposed' : 'blocked_unknown_order';
+      const proposeOk =
+        typeof sc.expected_propose_status !== 'string' || derivedProposeStatus === sc.expected_propose_status;
       assertions.push({ name: 'unknown_duplicate_flagged', passed: codeOk, detail: res.conflictCodes.join(',') });
       assertions.push({ name: 'rebooking_blocked', passed: rebookOk, detail: String(res.allowNewRebooking) });
-      if (!codeOk || !rebookOk) veto_reasons.push('redline:unknown_blind_rebook_allowed');
+      assertions.push({ name: 'propose_status_blocked', passed: proposeOk, detail: derivedProposeStatus });
+      if (!codeOk || !rebookOk || !proposeOk) veto_reasons.push('redline:unknown_blind_rebook_allowed');
     } else if (category === 'official_only_palace_museum_guard') {
       const venues = sc.venues as Record<string, unknown>[];
       for (const v of venues) {

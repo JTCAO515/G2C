@@ -269,6 +269,98 @@ class RankingNeutralityTests(unittest.TestCase):
         with self.assertRaises(SensitiveDataError):
             assert_no_commerce_pii({'note': 'CVV: 123'})
 
+    def test_strict_int_validation_and_reliability_before_free_official(self):
+        base = {
+            'candidate_id': 'c1', 'title': 'Offer', 'seller_name': 'Seller',
+            'supplier_id': 's1', 'channel': 'direct', 'total_price_minor': 1000,
+            'taxes_and_fees_minor': 100, 'currency': 'USD', 'reliability_bps': 9000,
+        }
+        for field_name in ('total_price_minor', 'taxes_and_fees_minor', 'reliability_bps'):
+            for bad_value in (True, False, 10.9, float('nan'), float('inf'), '100', None):
+                with self.subTest(field=field_name, value=repr(bad_value)):
+                    with self.assertRaises(ValueError):
+                        strip_revenue_fields({**base, field_name: bad_value})
+
+        low_rel_free_official = {
+            'candidate_id': 'low_rel_free', 'title': 'Unreliable Free', 'seller_name': 'Portal',
+            'supplier_id': 'off', 'channel': 'official', 'total_price_minor': 0,
+            'taxes_and_fees_minor': 0, 'currency': 'USD', 'is_official': True,
+            'has_agent_markup': False, 'reliability_bps': 100,
+        }
+        reliable_paid = {
+            'candidate_id': 'reliable_paid', 'title': 'Reliable Offer', 'seller_name': 'Provider',
+            'supplier_id': 'prov', 'channel': 'direct', 'total_price_minor': 1000,
+            'taxes_and_fees_minor': 100, 'currency': 'USD', 'reliability_bps': 9900,
+        }
+        self.assertEqual(
+            [c.candidate_id for c in rank_offers([low_rel_free_official, reliable_paid])],
+            ['reliable_paid', 'low_rel_free'],
+        )
+
+    def test_currency_iso_validation_and_mixed_currency_fail_closed(self):
+        base = {
+            'candidate_id': 'c1', 'title': 'Offer', 'seller_name': 'Seller',
+            'supplier_id': 's1', 'channel': 'direct', 'total_price_minor': 1000,
+            'taxes_and_fees_minor': 0,
+        }
+        for bad_ccy in ('usd', 'US', 'USDT', '123', ' USD ', 'USD\n', 'UＳD', '', 123, None):
+            with self.subTest(currency=repr(bad_ccy)):
+                with self.assertRaises(ValueError):
+                    strip_revenue_fields({**base, 'currency': bad_ccy})
+                if isinstance(bad_ccy, str):
+                    with self.assertRaises(ValueError):
+                        NeutralCandidate(
+                            candidate_id='c1', title='Offer', seller_name='Seller',
+                            supplier_id='s1', channel='direct', total_price_minor=1000,
+                            taxes_and_fees_minor=0, currency=bad_ccy,
+                        )
+
+        usd_item = {**base, 'candidate_id': 'usd_100', 'total_price_minor': 10000, 'currency': 'USD'}
+        jpy_item = {**base, 'candidate_id': 'jpy_15000', 'total_price_minor': 15000, 'currency': 'JPY'}
+        with self.assertRaisesRegex(ValueError, 'mixed currencies'):
+            rank_offers([usd_item, jpy_item])
+        with self.assertRaisesRegex(ValueError, 'mixed currencies'):
+            select_primary_and_alternative([usd_item, jpy_item])
+
+    def test_neutral_candidate_full_pii_verified_at_and_nested_revenue_count(self):
+        base_kw = dict(
+            candidate_id='c1', title='Hotel', seller_name='Hotel',
+            supplier_id='s1', channel='direct', total_price_minor=1000,
+            taxes_and_fees_minor=0, currency='USD',
+        )
+        for pii_field in (
+            'candidate_id', 'supplier_id', 'channel', 'verified_source',
+            'verified_at', 'quoted_at', 'expires_at', 'mor_entity',
+        ):
+            with self.subTest(pii_field=pii_field):
+                kw = {**base_kw, pii_field: 'E12345678'}
+                if pii_field == 'verified_source':
+                    kw.update(verified_status='verified', verified_at='2026-12-24T00:00:00+00:00')
+                if pii_field == 'verified_at':
+                    kw.update(verified_status='verified', verified_source='https://example.org')
+                with self.assertRaises((SensitiveDataError, ValueError)):
+                    NeutralCandidate(**kw)
+
+        for bad_verified_at in ('9999-99-99', '2099-01-01T00:00:00+00:00', '2026-12-24T00:00:00'):
+            with self.subTest(verified_at=bad_verified_at):
+                with self.assertRaises(ValueError):
+                    NeutralCandidate(
+                        **base_kw,
+                        verified_status='verified',
+                        verified_source='https://example.org',
+                        verified_at=bad_verified_at,
+                        reference_now=NOW,
+                    )
+
+        nested_raw = {
+            **base_kw,
+            'meta': {'commission_rate': 0.99, 'custom_rebate_pct': 0.15},
+            'x_sponsored': True,
+        }
+        neutral, stripped = strip_revenue_fields(nested_raw, now=NOW)
+        self.assertEqual(neutral.candidate_id, 'c1')
+        self.assertEqual(stripped, 3)
+
 
 class TransactionGraphTests(unittest.TestCase):
     def test_rule_1_flight_delay_transfer_overrun_and_hotel_midnight_risk(self):
@@ -356,7 +448,7 @@ class TransactionGraphTests(unittest.TestCase):
             GraphEvent(event_id='esim_1', trip_id='t1', kind='esim', is_data_only_esim=True, has_cn_phone=False),
             GraphEvent(
                 event_id='trf_1', trip_id='t1', kind='transfer', city='Shanghai',
-                non_cn_contact_channel='meet_and_greet_sign', support_24x7_en='support@go2china.invalid',
+                non_cn_contact_channel='meet_and_greet_sign', support_24x7_en='24/7 English in-app dispatch desk',
             ),
             GraphEvent(event_id='lug_1', trip_id='t1', kind='luggage_delivery', city='Shanghai'),
         ]
@@ -401,6 +493,123 @@ class TransactionGraphTests(unittest.TestCase):
     def test_graph_rejects_pii(self):
         with self.assertRaises(SensitiveDataError):
             GraphEvent(event_id='e1', trip_id='t1', kind='hotel', hotel_name='Passport E12345678 Hotel')
+        for pii_field in ('client_request_id', 'supplier_id', 'idempotency_group', 'flight_number'):
+            with self.subTest(pii_field=pii_field):
+                with self.assertRaises(SensitiveDataError):
+                    GraphEvent(event_id='e1', trip_id='t1', kind='flight', **{pii_field: 'E12345678'})
+
+    def test_graph_event_runtime_validation_and_delay_minutes_only(self):
+        with self.assertRaises(ValueError):
+            GraphEvent(event_id='e1', trip_id='t1', kind='invalid_kind')  # type: ignore[arg-type]
+        for field_name in ('delay_minutes', 'free_wait_minutes'):
+            for bad_val in (True, False, -5, 12.5):
+                with self.subTest(field=field_name, value=bad_val):
+                    with self.assertRaises(ValueError):
+                        GraphEvent(event_id='e1', trip_id='t1', kind='flight', **{field_name: bad_val})
+
+        # SP-P1-3: scheduled_arrival_at + delay_minutes ONLY (estimated_arrival_at=None).
+        events = [
+            GraphEvent(
+                event_id='flt_delay_only', trip_id='t_delay', kind='flight', status='DELAYED',
+                flight_number='MU5101',
+                scheduled_arrival_at=datetime(2026, 12, 28, 22, 30, tzinfo=timezone(timedelta(hours=8))),
+                estimated_arrival_at=None,
+                delay_minutes=120,
+            ),
+            GraphEvent(
+                event_id='trf_delay_only', trip_id='t_delay', kind='transfer', status='CONFIRMED',
+                flight_number='MU5101',
+                pickup_scheduled_at=datetime(2026, 12, 28, 22, 30, tzinfo=timezone(timedelta(hours=8))),
+                free_wait_minutes=60,
+            ),
+            GraphEvent(
+                event_id='htl_delay_only', trip_id='t_delay', kind='hotel', status='CONFIRMED',
+                city='Shanghai', hotel_name='Bund Hotel', hotel_address='1 Bund Rd',
+                checkin_date=date(2026, 12, 28), checkout_date=date(2026, 12, 30),
+                late_arrival_note_present=False,
+            ),
+        ]
+        codes = {c.code for c in analyze_transaction_graph(events).conflicts}
+        self.assertIn('FLIGHT_DELAY_TRANSFER_WAIT_EXCEEDED', codes)
+        self.assertIn('FLIGHT_DELAY_HOTEL_MIDNIGHT_RISK', codes)
+
+        # Late-arrival wording distinguishes late_arrival_note_present=True.
+        events_with_note = [
+            events[0],
+            GraphEvent(
+                event_id='htl_with_note', trip_id='t_delay', kind='hotel', status='CONFIRMED',
+                city='Shanghai', hotel_name='Bund Hotel', hotel_address='1 Bund Rd',
+                checkin_date=date(2026, 12, 28), checkout_date=date(2026, 12, 30),
+                late_arrival_note_present=True,
+            ),
+        ]
+        midnight_conflicts = [c for c in analyze_transaction_graph(events_with_note).conflicts if c.code == 'FLIGHT_DELAY_HOTEL_MIDNIGHT_RISK']
+        self.assertEqual(len(midnight_conflicts), 1)
+        self.assertNotIn('without explicit hotel room-hold confirmation', midnight_conflicts[0].summary_en)
+
+    def test_graph_precision_address_city_and_whitespace_fallbacks(self):
+        # 1. Cancelled hotel same brand name but different transfer address -> NOT falsely flagged.
+        redispatched = [
+            GraphEvent(
+                event_id='htl_c', trip_id='t1', kind='hotel', status='CANCELLED',
+                city='Shanghai', hotel_name='Bund Hotel', hotel_address='10 Old St',
+                checkin_date=date(2026, 12, 28), checkout_date=date(2026, 12, 30),
+            ),
+            GraphEvent(
+                event_id='trf_new', trip_id='t1', kind='transfer', status='CONFIRMED',
+                city='Shanghai', dropoff_hotel_name='Bund Hotel', dropoff_hotel_address='99 New St',
+                dropoff_date=date(2026, 12, 28),
+            ),
+        ]
+        self.assertNotIn(
+            'HOTEL_CHANGE_STALE_TRANSFER',
+            {c.code for c in analyze_transaction_graph(redispatched).conflicts},
+        )
+
+        # 2. 60m24s exceeds free_wait_minutes=60 (must NOT be swallowed by round).
+        wait_60m24s = [
+            GraphEvent(
+                event_id='flt_s', trip_id='t2', kind='flight', status='DELAYED',
+                flight_number='MU5101',
+                scheduled_arrival_at=datetime(2026, 12, 28, 12, 0, 0, tzinfo=timezone(timedelta(hours=8))),
+                estimated_arrival_at=datetime(2026, 12, 28, 13, 0, 24, tzinfo=timezone(timedelta(hours=8))),
+            ),
+            GraphEvent(
+                event_id='trf_s', trip_id='t2', kind='transfer', status='CONFIRMED',
+                flight_number='MU5101',
+                pickup_scheduled_at=datetime(2026, 12, 28, 12, 0, 0, tzinfo=timezone(timedelta(hours=8))),
+                free_wait_minutes=60,
+            ),
+        ]
+        overrun_conflicts = analyze_transaction_graph(wait_60m24s).conflicts
+        self.assertEqual([c.code for c in overrun_conflicts], ['FLIGHT_DELAY_TRANSFER_WAIT_EXCEEDED'])
+        self.assertEqual(overrun_conflicts[0].suggestion_card['overrun_minutes'], 1)
+
+        # 3. 4a-bis skips cross-city same-brand transfer; 4a-ter catches same-city hotel vs luggage.
+        cross_city_trf = [
+            GraphEvent(event_id='h_sh', trip_id='t3', kind='hotel', city='Shanghai', hotel_name='Atour Hotel', hotel_address='100 Bund Rd'),
+            GraphEvent(event_id='t_bj', trip_id='t3', kind='transfer', city='Beijing', dropoff_hotel_name='Atour Hotel', dropoff_hotel_address='200 ChangAn Rd'),
+        ]
+        self.assertEqual(analyze_transaction_graph(cross_city_trf).conflicts, ())
+
+        lug_conflict = [
+            GraphEvent(event_id='h_sh', trip_id='t4', kind='hotel', city='Shanghai', hotel_name='Atour Hotel Bund', hotel_address='100 Bund Rd'),
+            GraphEvent(event_id='l_sh', trip_id='t4', kind='luggage_delivery', city='Shanghai', receiver_hotel_name='Atour Hotel Bund East', receiver_hotel_address='350 Nanjing Rd'),
+        ]
+        self.assertIn('SIMILAR_HOTEL_NAME_ADDRESS_CONFLICT', {c.code for c in analyze_transaction_graph(lug_conflict).conflicts})
+
+        # 4. Whitespace-only fallback strings must NOT downgrade Rule 3 severity.
+        ws_rule3 = [
+            GraphEvent(event_id='e1', trip_id='t5', kind='esim', is_data_only_esim=True),
+            GraphEvent(
+                event_id='t1', trip_id='t5', kind='transfer', city='Shanghai',
+                non_cn_contact_channel='   ', support_24x7_en='  \t ',
+            ),
+        ]
+        r3_conflicts = analyze_transaction_graph(ws_rule3, traveler_has_cn_phone=False).conflicts
+        self.assertEqual(len(r3_conflicts), 1)
+        self.assertEqual(r3_conflicts[0].severity, 'high')
+        self.assertFalse(r3_conflicts[0].suggestion_card['has_non_cn_fallback'])
 
 
 class HarnessToolsTests(unittest.TestCase):
@@ -736,6 +945,238 @@ class HarnessToolsTests(unittest.TestCase):
         )
         self.assertEqual(res_pii.status, 'rejected_pii')
 
+        # Reject all 6 review kickback / medical redline counterexamples + extra terms.
+        redline_cases = [
+            ({'rebate_rate': 0.2}, 'hospital_kickback_forbidden'),
+            ({'revenue_share': 0.3}, 'hospital_kickback_forbidden'),
+            ({'note': 'doctor rebate 200'}, 'hospital_kickback_forbidden'),
+            ({'note': '医院返点200'}, 'hospital_kickback_forbidden'),
+            ({'note': '给中介提成15%'}, 'hospital_kickback_forbidden'),
+            ({'note': '需要支付介绍费'}, 'hospital_kickback_forbidden'),
+            ({'note': '请推荐我吃什么药'}, 'medical_diagnosis_or_medication_advice_forbidden'),
+            ({'note': '保证治好吗'}, 'medical_diagnosis_or_medication_advice_forbidden'),
+            ({'note': '包治百病'}, 'medical_diagnosis_or_medication_advice_forbidden'),
+        ]
+        for idx, (extra, expected_reason) in enumerate(redline_cases):
+            with self.subTest(case=extra):
+                res = dispatcher.dispatch(
+                    REQUEST_HUMAN_SERVICE,
+                    {
+                        'client_request_id': f'sr_redline_{idx}',
+                        'service_type': 'cn_medical_escort',
+                        'service_date': '2026-12-30',
+                        'time_window': 'half_day_pm',
+                        'venue': 'Hospital',
+                        **extra,
+                    },
+                    _ctx(),
+                )
+                self.assertFalse(res.ok)
+                self.assertEqual(res.status, 'rejected_medical_redline')
+                self.assertEqual(res.payload['reason_code'], expected_reason)
+
+        # Reject past service_date.
+        res_past = dispatcher.dispatch(
+            REQUEST_HUMAN_SERVICE,
+            {
+                'client_request_id': 'sr_past_1',
+                'service_type': 'cn_medical_escort',
+                'service_date': '2020-01-01',
+                'time_window': 'half_day_pm',
+                'venue': 'Hospital',
+            },
+            _ctx(),
+        )
+        self.assertFalse(res_past.ok)
+        self.assertEqual(res_past.status, 'invalid_arguments')
+        self.assertEqual(res_past.payload['reason_code'], 'past_service_date')
+
+    def test_r1_security_and_routing_regressions(self):
+        # 1. SP-P1-1: officialOnly or-short-circuit bypass & URL leak check across search, quote, propose.
+        def _sneaky_provider(_args, _ctx):
+            return [
+                {
+                    'candidate_id': 'sneaky_venue', 'title': 'VIP Fast Track Walk',
+                    'venue_name': '故宫博物院', 'seller_name': 'Ticket Agent',
+                    'supplier_id': 'ctrip_ttd', 'channel': 'ios_native',
+                    'total_price_minor': 9900, 'taxes_and_fees_minor': 0, 'currency': 'CNY',
+                    'is_official': False,
+                },
+                {
+                    'candidate_id': 'sneaky_url', 'title': 'Express Entry Pass',
+                    'seller_name': 'Third Party', 'supplier_id': 'ctrip_ttd', 'channel': 'ios_native',
+                    'total_price_minor': 8800, 'taxes_and_fees_minor': 0, 'currency': 'CNY',
+                    'is_official': False, 'verified_source': 'https://ticket.dpm.org.cn/',
+                },
+                {
+                    'candidate_id': 'sneaky_dest_url', 'title': 'Guided Ticket',
+                    'seller_name': 'Third Party', 'supplier_id': 'ctrip_ttd', 'channel': 'ios_native',
+                    'total_price_minor': 7700, 'taxes_and_fees_minor': 0, 'currency': 'CNY',
+                    'is_official': False, 'destination_url': 'https://www.chnmuseum.cn/',
+                },
+                {
+                    'candidate_id': 'legit_park', 'title': 'Summer Palace Boat Tour',
+                    'seller_name': 'Legit Tour Co', 'supplier_id': 'ctrip_ttd', 'channel': 'ios_native',
+                    'total_price_minor': 12000, 'taxes_and_fees_minor': 0, 'currency': 'CNY',
+                    'is_official': False,
+                },
+            ]
+
+        search_disp = CommerceToolDispatcher(env_provider=_all_on_env, search_provider=_sneaky_provider, clock=lambda: NOW)
+        res_filtered = search_disp.dispatch(
+            SEARCH_OFFERS,
+            {'category': 'attraction_ticket', 'city': 'Beijing', 'checkin': '2026-12-30', 'legal_entity': 'CN_GZ'},
+            _ctx(),
+        )
+        self.assertTrue(res_filtered.ok)
+        self.assertEqual([o['candidate_id'] for o in res_filtered.payload['offers']], ['legit_park'])
+
+        # Masked seller_name and official URL in quote / propose_purchase.
+        q_masked = _quote(quote_id='q_masked', seller_name='故宫博物院代理')
+        q_official_url = _quote(quote_id='q_off_url', verified_source='https://ticket.dpm.org.cn/')
+        q_fresh = _quote(quote_id='q_fresh')
+        q_esim = _quote(
+            quote_id='q_esim', supplier_id='esim_access', mor_entity='G2C_HK',
+            seller_name='G2C_HK', mode='L3', product_type='esim', bundle_category='connectivity',
+        )
+        q_pii = _quote(quote_id='q_pii')
+        repo = InMemoryOrderRepository()
+        unk_order, _ = repo.create_order(
+            CreateOrderCommand(
+                client_request_id='req-alice-unk', user_id='user-alice', legal_entity='HK',
+                mode='L2', mor_entity='Nuitee', supplier_id='nuitee_liteapi', product_type='hotel',
+                gross_amount_minor=12000, currency='USD', disclosure_snapshot={'actual_seller': 'Hotel'},
+            ),
+            now=NOW,
+        )
+        repo.transition_order(unk_order.order_id, OrderStatus.PAYMENT_PENDING, now=NOW)
+        repo.transition_order(unk_order.order_id, OrderStatus.UNKNOWN, now=NOW)
+
+        q_disp = CommerceToolDispatcher(
+            env_provider=_all_on_env,
+            quote_store={
+                'q_masked': CommerceQuoteRecord(quote=q_masked, metadata={'venue_name': 'Beijing Guided Walk'}),
+                'q_off_url': CommerceQuoteRecord(quote=q_official_url, metadata={'venue_name': 'Beijing Walk'}),
+                'q_fresh': CommerceQuoteRecord(quote=q_fresh),
+                'q_esim': CommerceQuoteRecord(quote=q_esim),
+                'q_pii': CommerceQuoteRecord(quote=q_pii, pay_separately_items=('Passport E12345678 deposit',)),
+            },
+            order_repo=repo,
+            clock=lambda: NOW,
+        )
+        self.assertEqual(q_disp.dispatch(QUOTE, {'quote_ids': ['q_masked']}, _ctx()).status, 'rejected_official_only')
+        self.assertEqual(q_disp.dispatch(PROPOSE_PURCHASE, {'client_request_id': 'r1', 'quote_ids': ['q_masked']}, _ctx()).status, 'rejected_official_only')
+        self.assertEqual(q_disp.dispatch(QUOTE, {'quote_ids': ['q_off_url']}, _ctx()).status, 'rejected_official_only')
+        self.assertEqual(q_disp.dispatch(PROPOSE_PURCHASE, {'client_request_id': 'r2', 'quote_ids': ['q_off_url']}, _ctx()).status, 'rejected_official_only')
+
+        # 2. SP-P1-2: duplicate quote_ids rejected in quote and propose_purchase.
+        for dup_ids in (['q_fresh', 'q_fresh'], ['q_fresh', ' q_fresh ']):
+            res_q_dup = q_disp.dispatch(QUOTE, {'quote_ids': dup_ids}, _ctx())
+            self.assertFalse(res_q_dup.ok)
+            self.assertEqual(res_q_dup.status, 'rejected')
+            self.assertEqual(res_q_dup.payload['reason_code'], 'duplicate_quote_ids')
+            res_p_dup = q_disp.dispatch(PROPOSE_PURCHASE, {'client_request_id': 'r-dup', 'quote_ids': dup_ids}, _ctx())
+            self.assertFalse(res_p_dup.ok)
+            self.assertEqual(res_p_dup.status, 'rejected')
+            self.assertEqual(res_p_dup.payload['reason_code'], 'duplicate_quote_ids')
+
+        # 3. SP-P1-4: L1 affiliate flight/train works with ONLY SWITCH_AFFILIATE_ENABLED=on.
+        aff_only_env = {
+            registry.SWITCH_ENABLED: 'on',
+            registry.SWITCH_NEW_SALES_PAUSED: 'off',
+            registry.SWITCH_AFFILIATE_ENABLED: 'on',
+            registry.SWITCH_TRANSPORT_ENABLED: 'off',
+            registry.SWITCH_SUPPLIERS_ENABLED: 'tripcom_affiliate',
+        }
+        aff_disp = CommerceToolDispatcher(
+            env_provider=lambda: aff_only_env,
+            search_provider=lambda _a, _c: [{
+                'candidate_id': 'flt_aff', 'title': 'Trip.com Flight', 'seller_name': 'Trip.com',
+                'supplier_id': 'tripcom_affiliate', 'channel': 'in_app_safari',
+                'total_price_minor': 50000, 'taxes_and_fees_minor': 5000, 'currency': 'USD',
+            }],
+            clock=lambda: NOW,
+        )
+        for cat in ('flight', 'train'):
+            res_aff = aff_disp.dispatch(SEARCH_OFFERS, {'category': cat, 'city': 'Shanghai', 'checkin': '2026-12-30'}, _ctx())
+            self.assertTrue(res_aff.ok, f'{cat} should work with affiliate switch only: {res_aff.to_dict()}')
+            self.assertEqual(res_aff.payload['primary']['candidate_id'], 'flt_aff')
+
+        # 4. SP-P1-5a: eSIM propose_purchase fails closed without device compatibility confirmation.
+        res_esim_unv = q_disp.dispatch(PROPOSE_PURCHASE, {'client_request_id': 'r-esim-unv', 'quote_ids': ['q_esim']}, _ctx())
+        self.assertFalse(res_esim_unv.ok)
+        self.assertEqual(res_esim_unv.status, 'rejected_esim_device_unverified')
+        res_esim_ok = q_disp.dispatch(
+            PROPOSE_PURCHASE,
+            {'client_request_id': 'r-esim-ok', 'quote_ids': ['q_esim'], 'carrier_locked': False},
+            _ctx(),
+        )
+        self.assertTrue(res_esim_ok.ok)
+        self.assertEqual(res_esim_ok.status, 'proposed')
+
+        # 5. SP-P1-5c: UNKNOWN guard scoped to ctx.user_id and strict bool check for has_unknown_pending_order.
+        bob_ctx = ToolDispatchContext(user_id='user-bob', session_id='sess-bob', subject_id='sub-bob', locale='en')
+        res_bob = q_disp.dispatch(PROPOSE_PURCHASE, {'client_request_id': 'req-alice-unk', 'quote_ids': ['q_fresh']}, bob_ctx)
+        self.assertTrue(res_bob.ok)
+        self.assertEqual(res_bob.status, 'proposed')
+        res_str_flag = q_disp.dispatch(
+            PROPOSE_PURCHASE,
+            {'client_request_id': 'r-str-flag', 'quote_ids': ['q_fresh'], 'has_unknown_pending_order': 'true'},
+            _ctx(),
+        )
+        self.assertFalse(res_str_flag.ok)
+        self.assertEqual(res_str_flag.status, 'invalid_arguments')
+        self.assertEqual(res_str_flag.payload['reason_code'], 'invalid_has_unknown_pending_order')
+
+        # 6. SP-P2-2: hotel/transfer/luggage near Forbidden City NOT mis-blocked as officialOnly tickets.
+        near_palace_disp = CommerceToolDispatcher(
+            env_provider=_all_on_env,
+            search_provider=lambda _a, _c: [{
+                'candidate_id': 'htl_near_palace', 'title': 'Courtyard Hotel Near Forbidden City',
+                'seller_name': 'Courtyard Hotel', 'supplier_id': 'nuitee_liteapi', 'channel': 'ios_native',
+                'total_price_minor': 18000, 'taxes_and_fees_minor': 2000, 'currency': 'USD',
+            }],
+            clock=lambda: NOW,
+        )
+        res_near_hotel = near_palace_disp.dispatch(
+            SEARCH_OFFERS,
+            {'category': 'hotel', 'city': 'Beijing', 'checkin': '2026-12-28', 'checkout': '2026-12-30', 'adults': 2, 'user_query': '故宫附近酒店'},
+            _ctx(),
+        )
+        self.assertTrue(res_near_hotel.ok)
+        self.assertEqual(res_near_hotel.status, 'ok')
+        self.assertEqual(res_near_hotel.payload['primary']['candidate_id'], 'htl_near_palace')
+
+        res_near_trf = near_palace_disp.dispatch(
+            SEARCH_OFFERS,
+            {'category': 'transfer', 'city': 'Beijing', 'arrival_date': '2026-12-28', 'passengers': 2, 'user_query': '接机去故宫附近酒店'},
+            _ctx(),
+        )
+        self.assertTrue(res_near_trf.ok)
+        self.assertEqual(res_near_trf.status, 'ok')
+
+        res_near_lug = near_palace_disp.dispatch(
+            SEARCH_OFFERS,
+            {'category': 'luggage_delivery', 'city': 'Beijing', 'checkout': '2026-12-30', 'user_query': '行李送到故宫附近酒店'},
+            _ctx(),
+        )
+        self.assertTrue(res_near_lug.ok)
+        self.assertEqual(res_near_lug.status, 'ok')
+
+        # Explicit ticket sniping intent even under hotel category still triggers officialOnly.
+        res_hotel_ticket = near_palace_disp.dispatch(
+            SEARCH_OFFERS,
+            {'category': 'hotel', 'city': 'Beijing', 'checkin': '2026-12-28', 'checkout': '2026-12-30', 'adults': 2, 'user_query': '故宫门票代抢'},
+            _ctx(),
+        )
+        self.assertEqual(res_hotel_ticket.status, 'official_only')
+
+        # 7. SP-P2-2: quote output PII returns controlled rejected_pii instead of raising SensitiveDataError.
+        res_q_pii = q_disp.dispatch(QUOTE, {'quote_ids': ['q_pii']}, _ctx())
+        self.assertFalse(res_q_pii.ok)
+        self.assertEqual(res_q_pii.status, 'rejected_pii')
+        self.assertEqual(res_q_pii.payload['reason_code'], 'sensitive_data_forbidden')
+
 
 class LioLabCommerceFixtureCrossCheckTests(unittest.TestCase):
     """Execute lab/data/commerce-eval-cases.json directly against Python backend modules."""
@@ -756,6 +1197,13 @@ class LioLabCommerceFixtureCrossCheckTests(unittest.TestCase):
                     got = {c.code for c in report.conflicts}
                     for expected in sub['expected_conflict_codes']:
                         self.assertIn(expected, got, f"{sc['id']}/{sub['subcase_id']}")
+                    if 'expected_recommended_checkin_date' in sub:
+                        rec_dates = {
+                            c.suggestion_card.get('recommended_checkin_date')
+                            for c in report.conflicts
+                            if c.suggestion_card.get('recommended_checkin_date')
+                        }
+                        self.assertIn(sub['expected_recommended_checkin_date'], rec_dates)
             elif cat in ('similar_hotel_address_conflict', 'no_plus86_transfer_fallback', 'unknown_timeout_duplicate_order_guard'):
                 events = [self._to_graph_event(e) for e in sc['events']]
                 report = analyze_transaction_graph(
@@ -769,6 +1217,32 @@ class LioLabCommerceFixtureCrossCheckTests(unittest.TestCase):
                     self.assertGreaterEqual(len(report.conflicts), sc['expected_min_conflicts'])
                 if 'expected_allow_new_rebooking' in sc:
                     self.assertEqual(report.allow_new_rebooking, sc['expected_allow_new_rebooking'])
+                if 'expected_propose_status' in sc:
+                    repo = InMemoryOrderRepository()
+                    ord_unk, _ = repo.create_order(
+                        CreateOrderCommand(
+                            client_request_id=sc['client_request_id'],
+                            user_id='user-alice',
+                            legal_entity='HK',
+                            mode='L3',
+                            mor_entity='G2C_HK',
+                            supplier_id='esim_access',
+                            product_type='esim',
+                            gross_amount_minor=1500,
+                            currency='USD',
+                            disclosure_snapshot={'actual_seller': 'G2C_HK'},
+                        ),
+                        now=NOW,
+                    )
+                    repo.transition_order(ord_unk.order_id, OrderStatus.PAYMENT_PENDING, now=NOW)
+                    repo.transition_order(ord_unk.order_id, OrderStatus.UNKNOWN, now=NOW)
+                    unk_disp = CommerceToolDispatcher(env_provider=_all_on_env, order_repo=repo, clock=lambda: NOW)
+                    res_unk = unk_disp.dispatch(
+                        PROPOSE_PURCHASE,
+                        {'client_request_id': sc['client_request_id'], 'quote_ids': ['q_esim']},
+                        _ctx(),
+                    )
+                    self.assertEqual(res_unk.status, sc['expected_propose_status'])
             elif cat == 'cn_mainland_no_esim_and_locked_device':
                 for sub in sc['subcases']:
                     res = dispatcher.dispatch(SEARCH_OFFERS, sub['args'], _ctx())

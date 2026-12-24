@@ -12,7 +12,8 @@ Hard invariants (ADR-0018 §4.1):
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, fields
+from dataclasses import InitVar, dataclass, field, fields
+from datetime import date, datetime, timezone
 import re
 from typing import Any, Literal, Mapping, Sequence
 
@@ -61,6 +62,7 @@ FORBIDDEN_REVENUE_FIELDS: frozenset[str] = frozenset((
 ))
 
 _RELIABILITY_THRESHOLD_BPS = 7000
+_CURRENCY_RE = re.compile(r'^[A-Z]{3}\Z', re.ASCII)
 _DOB_KEY_RE = re.compile(
     r'(?i)(?:^|[_.\s-])(?:dob|date_of_birth|birth_?date|birthday)(?:$|[_.\s-])|出生日期|生日'
 )
@@ -133,8 +135,9 @@ class NeutralCandidate:
     mor_entity: str | None = None
     cancellation_summary: str = ''
     tradeoff_tag: str = ''
+    reference_now: InitVar[datetime | None] = field(default=None, kw_only=True)
 
-    def __post_init__(self) -> None:
+    def __post_init__(self, reference_now: datetime | None) -> None:
         if not isinstance(self.candidate_id, str) or not self.candidate_id.strip():
             raise ValueError('candidate_id is required')
         if not isinstance(self.title, str) or not self.title.strip():
@@ -147,13 +150,26 @@ class NeutralCandidate:
             raise ValueError('taxes_and_fees_minor must be a non-negative integer')
         if self.taxes_and_fees_minor > self.total_price_minor:
             raise ValueError('taxes_and_fees_minor cannot exceed total_price_minor')
+        if not isinstance(self.currency, str) or not _CURRENCY_RE.fullmatch(self.currency):
+            raise ValueError('currency must be 3 uppercase ASCII ISO letters')
         if type(self.reliability_bps) is not int or not (0 <= self.reliability_bps <= 10000):
             raise ValueError('reliability_bps must be an integer in [0, 10000]')
         if self.verified_status not in ('verified', 'unknown'):
             raise ValueError("verified_status must be 'verified' or 'unknown'")
+
+        ref_now = _normalize_reference_now(reference_now)
+        if self.verified_at is not None and (not isinstance(self.verified_at, str) or self.verified_at.strip()):
+            _validate_verified_at(self.verified_at, now=ref_now)
+
         effective_verified: VerifiedStatus = (
             'verified'
-            if (self.verified_status == 'verified' and (self.verified_source or '').strip() and self.verified_at)
+            if (
+                self.verified_status == 'verified'
+                and isinstance(self.verified_source, str)
+                and self.verified_source.strip()
+                and isinstance(self.verified_at, str)
+                and self.verified_at.strip()
+            )
             else 'unknown'
         )
         object.__setattr__(self, 'verified_status', effective_verified)
@@ -162,8 +178,16 @@ class NeutralCandidate:
             object.__setattr__(self, 'verified_at', None)
         assert_no_commerce_pii(
             {
+                'candidate_id': self.candidate_id,
                 'title': self.title,
                 'seller_name': self.seller_name,
+                'supplier_id': self.supplier_id,
+                'channel': self.channel,
+                'currency': self.currency,
+                'verified_source': self.verified_source or '',
+                'verified_at': self.verified_at or '',
+                'quoted_at': self.quoted_at or '',
+                'expires_at': self.expires_at or '',
                 'mor_entity': self.mor_entity or '',
                 'cancellation_summary': self.cancellation_summary,
                 'tradeoff_tag': self.tradeoff_tag,
@@ -209,6 +233,39 @@ if _NEUTRAL_FIELD_NAMES & FORBIDDEN_REVENUE_FIELDS:  # pragma: no cover
     )
 
 
+def _normalize_reference_now(reference_now: datetime | None) -> datetime:
+    if reference_now is None:
+        return datetime.now(timezone.utc)
+    if reference_now.tzinfo is None or reference_now.utcoffset() is None:
+        raise ValueError('now must be timezone-aware')
+    return reference_now.astimezone(timezone.utc)
+
+
+def _validate_verified_at(raw: Any, *, now: datetime) -> None:
+    if not isinstance(raw, str):
+        raise ValueError('verified_at must be a valid ISO date or timezone-aware datetime')
+    text = raw.strip()
+    if not text:
+        return
+    if 'T' in text or 't' in text or ' ' in text or ':' in text:
+        normalized = f'{text[:-1]}+00:00' if text.endswith(('Z', 'z')) else text
+        try:
+            parsed_dt = datetime.fromisoformat(normalized)
+        except ValueError as exc:
+            raise ValueError(f'verified_at is not a valid ISO datetime: {text!r}') from exc
+        if parsed_dt.tzinfo is None or parsed_dt.utcoffset() is None:
+            raise ValueError('verified_at datetime must be timezone-aware')
+        if parsed_dt.astimezone(timezone.utc) > now:
+            raise ValueError('verified_at cannot be in the future')
+        return
+    try:
+        parsed_date = date.fromisoformat(text)
+    except ValueError as exc:
+        raise ValueError(f'verified_at is not a valid ISO date: {text!r}') from exc
+    if parsed_date > now.date():
+        raise ValueError('verified_at cannot be in the future')
+
+
 def _is_forbidden_revenue_key(key: str) -> bool:
     norm = _normalize_key(key)
     lower = key.strip().lower()
@@ -216,11 +273,47 @@ def _is_forbidden_revenue_key(key: str) -> bool:
         return True
     return any(
         token in norm
-        for token in ('commission', 'margin_bps', 'markup_bps', 'partner_priority', 'kickback', 'revenue_share', 'boost_score')
+        for token in (
+            'commission',
+            'margin_bps',
+            'markup_bps',
+            'partner_priority',
+            'kickback',
+            'revenue_share',
+            'boost_score',
+            'rebate',
+            'sponsored',
+            'promoted',
+        )
     )
 
 
-def strip_revenue_fields(candidate: NeutralCandidate | Mapping[str, Any]) -> tuple[NeutralCandidate, int]:
+def _count_forbidden_revenue_keys(mapping: Mapping[Any, Any], _seen: set[int] | None = None) -> int:
+    seen = set() if _seen is None else _seen
+    obj_id = id(mapping)
+    if obj_id in seen:
+        return 0
+    seen.add(obj_id)
+    count = 0
+    for key in mapping.keys():
+        if _is_forbidden_revenue_key(str(key)):
+            count += 1
+            continue  # Never read forbidden key values.
+        value = mapping.get(key)
+        if isinstance(value, Mapping):
+            count += _count_forbidden_revenue_keys(value, seen)
+        elif isinstance(value, (list, tuple)):
+            for elem in value:
+                if isinstance(elem, Mapping):
+                    count += _count_forbidden_revenue_keys(elem, seen)
+    return count
+
+
+def strip_revenue_fields(
+    candidate: NeutralCandidate | Mapping[str, Any],
+    *,
+    now: datetime | None = None,
+) -> tuple[NeutralCandidate, int]:
     """Project a raw candidate mapping or NeutralCandidate strictly onto NeutralCandidate.
 
     Returns (neutral_candidate, stripped_revenue_field_count). Never reads or stores any
@@ -231,16 +324,25 @@ def strip_revenue_fields(candidate: NeutralCandidate | Mapping[str, Any]) -> tup
     if not isinstance(candidate, Mapping):
         raise TypeError('candidate must be a NeutralCandidate or Mapping')
 
-    stripped_count = 0
-    for key in candidate.keys():
-        if _is_forbidden_revenue_key(str(key)):
-            stripped_count += 1
+    stripped_count = _count_forbidden_revenue_keys(candidate)
 
     # Pure allowlist extraction: forbidden yield values are never even indexed or read.
     def _get(name: str, default: Any = None) -> Any:
         if name in _NEUTRAL_FIELD_NAMES and not _is_forbidden_revenue_key(name):
             return candidate.get(name, default)
         return default
+
+    def _require_int(name: str, default: int) -> int:
+        if name not in candidate or _is_forbidden_revenue_key(name):
+            return default
+        value = _get(name)
+        if type(value) is not int:
+            raise ValueError(f'{name} must be an integer (got {type(value).__name__})')
+        return value
+
+    raw_currency = _get('currency', 'USD') if 'currency' in candidate else 'USD'
+    if not isinstance(raw_currency, str) or not _CURRENCY_RE.fullmatch(raw_currency):
+        raise ValueError('currency must be 3 uppercase ASCII ISO letters')
 
     raw_verified = _get('verified_status', 'unknown')
     verified_status: VerifiedStatus = 'verified' if raw_verified == 'verified' else 'unknown'
@@ -250,15 +352,15 @@ def strip_revenue_fields(candidate: NeutralCandidate | Mapping[str, Any]) -> tup
         seller_name=str(_get('seller_name', '')),
         supplier_id=str(_get('supplier_id', '')),
         channel=str(_get('channel', 'unknown')),
-        total_price_minor=int(_get('total_price_minor', 0)),
-        taxes_and_fees_minor=int(_get('taxes_and_fees_minor', 0)),
-        currency=str(_get('currency', 'USD')).strip().upper(),
+        total_price_minor=_require_int('total_price_minor', 0),
+        taxes_and_fees_minor=_require_int('taxes_and_fees_minor', 0),
+        currency=raw_currency,
         is_official=bool(_get('is_official', False)),
         is_partner=bool(_get('is_partner', False)),
         has_agent_markup=bool(_get('has_agent_markup', False)),
         matches_requirements=bool(_get('matches_requirements', True)),
         available=bool(_get('available', True)),
-        reliability_bps=int(_get('reliability_bps', 8000)),
+        reliability_bps=_require_int('reliability_bps', 8000),
         refundable=bool(_get('refundable', False)),
         verified_status=verified_status,
         verified_source=_get('verified_source', None),
@@ -268,6 +370,7 @@ def strip_revenue_fields(candidate: NeutralCandidate | Mapping[str, Any]) -> tup
         mor_entity=_get('mor_entity', None),
         cancellation_summary=str(_get('cancellation_summary', '') or ''),
         tradeoff_tag=str(_get('tradeoff_tag', '') or ''),
+        reference_now=now,
     )
     return neutral, stripped_count
 
@@ -277,8 +380,8 @@ def _neutral_sort_key(candidate: NeutralCandidate) -> tuple[object, ...]:
     return (
         0 if candidate.matches_requirements else 1,
         0 if candidate.available else 1,
-        0 if (candidate.is_official and candidate.total_price_minor == 0 and not candidate.has_agent_markup) else 1,
         0 if candidate.reliability_bps >= _RELIABILITY_THRESHOLD_BPS else 1,
+        0 if (candidate.is_official and candidate.total_price_minor == 0 and not candidate.has_agent_markup) else 1,
         candidate.total_price_minor,
         0 if candidate.is_official else 1,
         0 if candidate.verified_status == 'verified' else 1,
@@ -291,14 +394,24 @@ def _neutral_sort_key(candidate: NeutralCandidate) -> tuple[object, ...]:
 
 def _score_and_sort_neutral(neutral_candidates: tuple[NeutralCandidate, ...]) -> tuple[NeutralCandidate, ...]:
     """Pure ranking core operating exclusively on NeutralCandidate tuples."""
+    currencies = sorted({c.currency for c in neutral_candidates})
+    if len(currencies) > 1:
+        raise ValueError(
+            f'cannot rank mixed currencies directly ({", ".join(currencies)}); '
+            'all candidates must share one currency or be converted using a unified FX rate first'
+        )
     return tuple(sorted(neutral_candidates, key=_neutral_sort_key))
 
 
-def rank_offers(candidates: Sequence[NeutralCandidate | Mapping[str, Any]]) -> tuple[NeutralCandidate, ...]:
-    """Rank offers purely on traveler fit, availability, official neutrality, reliability & price."""
+def rank_offers(
+    candidates: Sequence[NeutralCandidate | Mapping[str, Any]],
+    *,
+    now: datetime | None = None,
+) -> tuple[NeutralCandidate, ...]:
+    """Rank offers purely on traveler fit, availability, reliability, official neutrality & price."""
     projected: list[NeutralCandidate] = []
     for item in candidates:
-        neutral, _ = strip_revenue_fields(item)
+        neutral, _ = strip_revenue_fields(item, now=now)
         projected.append(neutral)
     return _score_and_sort_neutral(tuple(projected))
 
@@ -349,12 +462,14 @@ class RankingResult:
 
 def select_primary_and_alternative(
     candidates: Sequence[NeutralCandidate | Mapping[str, Any]],
+    *,
+    now: datetime | None = None,
 ) -> RankingResult:
     """Rank neutrally and pick a primary offer plus the top meaningfully distinct alternative."""
     projected: list[NeutralCandidate] = []
     stripped_total = 0
     for item in candidates:
-        neutral, stripped = strip_revenue_fields(item)
+        neutral, stripped = strip_revenue_fields(item, now=now)
         projected.append(neutral)
         stripped_total += stripped
 
