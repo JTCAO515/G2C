@@ -175,7 +175,7 @@ class FakeDatabase:
     """The three reads of `_read_context` (sourced=False): the recent rows, the latest planning context, the older rows
     its anchors name."""
     def __init__(self, rows, pending, older):
-        self.rows, self.pending, self.older, self.reads = rows, pending, older, []
+        self.rows, self.pending, self.older, self.reads, self.calls = rows, pending, older, [], []
 
     def connect(self, scope):
         database = self
@@ -189,7 +189,8 @@ class FakeDatabase:
 
             def execute(self, sql, params):
                 database.reads.append(sql)
-                result = (database.rows if 'LIMIT %s' in sql and 'effect_committed' not in sql else
+                database.calls.append((sql, params))
+                result = (database.rows[:params[-1]] if 'LIMIT %s' in sql and 'effect_committed' not in sql else
                           [database.pending] if 'effect_committed' in sql else
                           [r for r in database.older if r[0] in params[-1]])
                 return type('Result', (), dict(fetchall=lambda self: result,
@@ -217,6 +218,34 @@ class ReadContext(unittest.TestCase):
             turns, refs, after = planning._read_context(BINDING, PlanningTurn('现在呢', None), sourced=False)
         return turns, refs, after, read
 
+    def _window_case(self, previous, *, mask, sourced=False, answer_only=False):
+        from cj_api.local_lio_national import CONTEXT, MAX_TURNS
+        from cj_api.lio_planning_grounding import PlanningTurn
+        self.assertEqual(MAX_TURNS, 8)
+        binding = type('Binding', (), dict(scope='s', conversation_id='c1', generation='g1',
+                                           message_sequence=MAX_TURNS + 2, run_id='r'))()
+        recent = [real_row(f'm{seq}', seq, f'第{seq}句') for seq in range(MAX_TURNS, 0, -1)]
+        anchor = real_row('m0', 0, '帮我规划成都行程')
+        planning = object.__new__(NationalLioPlanning)
+        database = FakeDatabase(recent, (f'm{MAX_TURNS}', CONTEXT + json.dumps(previous)), [anchor])
+        planning.database = database
+        fetched = []
+        if sourced:
+            stored = {mid: body for mid, _, body, *_ in (*recent, anchor)}
+            digests = {mid: digest for mid, _, _, digest, *_ in (*recent, anchor)}
+
+            class Sources:
+                def active_source_original(self, _binding, mid):
+                    fetched.append(mid)
+                    return SimpleNamespace(stored=SimpleNamespace(raw=stored[mid]),
+                                           reference=SimpleNamespace(input_sha256=digests[mid]))
+            planning.message_context = Sources()
+        with patch.dict(os.environ, {'CJ_LIO_MEMORY_MASK': 'on'}), \
+                patch('cj_api.lio_memory_mask.read_mask', return_value=mask) as read:
+            turns, refs, after = planning._read_context(binding, PlanningTurn('现在呢', None),
+                                                        sourced=sourced, answer_only=answer_only)
+        return turns, refs, after, read, database, fetched
+
     def test_the_call_site_revokes_the_grant_and_drops_what_only_its_anchors_pulled_in(self):
         previous = dict(authority='save', status='needs_details', facts=dict(city=fact('m0')),
                         authority_source_message_ids=['m2'])
@@ -234,6 +263,69 @@ class ReadContext(unittest.TestCase):
         turns, refs, after, _ = self.read(previous, {'m3'})
         self.assertEqual(after['authority'], 'save')
         self.assertEqual([r['message_id'] for r in refs], ['m0', 'm2'])
+
+    def test_out_of_window_authority_source_erased_revokes_grant(self):
+        """#3030 P2: m0 is outside the 8-turn recent window and only listed in authority_source_message_ids."""
+        previous = dict(authority='plan', status='needs_details', facts=dict(city=fact('m8')),
+                        authority_source_message_ids=['m0'])
+        mask = Mask(1, frozenset({'m0'}), frozenset(), frozenset({'m0'}))
+        turns, refs, after, read, database, _ = self._window_case(previous, mask=mask)
+        limit_params = next(params for sql, params in database.calls if 'LIMIT %s' in sql and 'effect_committed' not in sql)
+        older_params = next(params for sql, params in database.calls if 'ANY(%s)' in sql)
+        self.assertEqual(limit_params[-1], 8)
+        self.assertEqual(older_params[-1], ['m0'])
+        (_, _, given), _ = read.call_args
+        self.assertIn('m0', [r['message_id'] for r in given])
+        self.assertEqual(after, dict(authority='none', status='consult', facts={}, nonplanning_message_ids=[]))
+        self.assertEqual([r['message_id'] for r in refs], [f'm{seq}' for seq in range(1, 9)])
+        self.assertNotIn('m0', [r['message_id'] for r in refs])
+        self.assertNotIn('帮我规划成都行程', [t.text for t in turns])
+
+    def test_out_of_window_authority_source_masked_revokes_grant(self):
+        """#3030 P2: a stopped origin outside the 8-turn window also revokes the grant."""
+        previous = dict(authority='save', status='needs_details', facts=dict(city=fact('m8')),
+                        authority_source_message_ids=['m0'])
+        mask = Mask(1, frozenset(), frozenset({'m0'}), frozenset())
+        _, refs, after, read, _, _ = self._window_case(previous, mask=mask)
+        (_, _, given), _ = read.call_args
+        self.assertIn('m0', [r['message_id'] for r in given])
+        self.assertEqual(after, dict(authority='none', status='consult', facts={}, nonplanning_message_ids=[]))
+        self.assertNotIn('m0', [r['message_id'] for r in refs])
+
+    def test_out_of_window_authority_source_kept_preserves_grant(self):
+        previous = dict(authority='save', status='needs_details', facts=dict(city=fact('m7')),
+                        authority_source_message_ids=['m0'])
+        mask = Mask(1, frozenset({'m8'}), frozenset(), frozenset({'m8'}))
+        _, refs, after, read, _, _ = self._window_case(previous, mask=mask)
+        (_, _, given), _ = read.call_args
+        self.assertIn('m0', [r['message_id'] for r in given])
+        self.assertEqual(after['authority'], 'save')
+        self.assertIn('m0', [r['message_id'] for r in refs])
+
+    def test_out_of_window_authority_source_sourced_erased_revokes_grant(self):
+        previous = dict(authority='save', status='needs_details', facts=dict(city=fact('m8')),
+                        authority_source_message_ids=['m0'])
+        mask = Mask(1, frozenset({'m0'}), frozenset(), frozenset({'m0'}))
+        _, refs, after, _, _, fetched = self._window_case(previous, mask=mask, sourced=True)
+        self.assertNotIn('m0', fetched)
+        self.assertNotIn('m0', [r['message_id'] for r in refs])
+        self.assertEqual(after, dict(authority='none', status='consult', facts={}, nonplanning_message_ids=[]))
+
+    def test_out_of_window_authority_source_ignored_for_answer_only_and_none_authority(self):
+        mask = Mask(1, frozenset({'m0'}), frozenset(), frozenset({'m0'}))
+        active = dict(authority='plan', status='needs_details', facts=dict(city=fact('m8')),
+                      authority_source_message_ids=['m0'])
+        _, refs, after, read, database, _ = self._window_case(active, mask=mask, answer_only=True)
+        self.assertIsNone(after)
+        read.assert_not_called()
+        self.assertFalse(any('ANY(%s)' in sql for sql in database.reads))
+        self.assertNotIn('m0', [r['message_id'] for r in refs])
+
+        stale = dict(authority='none', status='consult', facts=dict(city=fact('m8')),
+                     authority_source_message_ids=['m0'])
+        _, refs, _, _, database, _ = self._window_case(stale, mask=mask)
+        self.assertFalse(any('ANY(%s)' in sql for sql in database.reads))
+        self.assertNotIn('m0', [r['message_id'] for r in refs])
 
     def test_the_sourced_call_site_recomputes_uncompleted_and_holds_on_what_is_kept(self):
         """sourced: the failed request m2 (an uncompleted root) is erased; after the reset neither it nor the anchor row m0
@@ -274,6 +366,64 @@ class ReadContext(unittest.TestCase):
                 patch('cj_api.lio_memory_mask.read_mask') as read:
             planning._read_context(BINDING, PlanningTurn('现在呢', None), sourced=False, answer_only=True)
         read.assert_not_called()
+
+
+class ContextWritesGrantRoots(unittest.TestCase):
+    """#3030 P3: flow-level proof that execute()'s context() closure writes authority_source_message_ids."""
+
+    def run_flow(self, text, *, intent='plan', city='成都', days=None, index=0, request_index=0,
+                 turns=None, previous=None, questions=('duration_days',)):
+        from cj_api.lio_planning_grounding import PlanningTurn
+        from test_lio_planning_flow import context as stored_context, flow, run
+        wire = flow(text, city=city, days=days, intent=intent, questions=questions, index=index, reply='想玩几天？')
+        wire.update(planning_request_index=request_index, needs_tools=False)
+        if city is not None:
+            wire['city'].update(source_index=0 if previous is not None and index > 0 and city == '成都' else index,
+                                quote=city)
+        _, events, _, _ = run(wire, text, turns=turns or (PlanningTurn(text, date(2026, 11, 11)),), previous=previous)
+        return stored_context(events)
+
+    def test_initial_grant_writes_its_request_message_id(self):
+        # plan_preview (authority='plan') and needs_details (authority='save') both go through execute()'s context().
+        plan = self.run_flow('帮我规划成都三天', intent='plan', days=3, questions=())
+        self.assertEqual((plan['authority'], plan['status']), ('plan', 'plan_preview'))
+        self.assertEqual(plan['authority_source_message_ids'], ['national-message'])
+
+        save = self.run_flow('帮我规划成都行程并保存', intent='save', days=None, questions=('duration_days',))
+        self.assertEqual((save['authority'], save['status']), ('save', 'needs_details'))
+        self.assertEqual(save['authority_source_message_ids'], ['national-message'])
+
+    def test_followup_preserves_prior_root_and_appends_new_explicit_request(self):
+        from cj_api.lio_planning_grounding import PlanningTurn
+        first_text = '帮我规划成都行程并保存'
+        initial = self.run_flow(first_text, intent='save', days=None, questions=('duration_days',))
+        self.assertEqual(initial['authority_source_message_ids'], ['national-message'])
+        previous = dict(initial, facts=dict(city=dict(value=initial['facts']['city']['value'],
+                                                      sources=[dict(message_id='prior-0', quote='成都')])),
+                        authority_source_message_ids=['prior-0'])
+
+        kept = self.run_flow('两个人去', intent='save', city='成都', index=1, request_index=0,
+                             turns=(PlanningTurn(first_text, date(2026, 11, 11)),
+                                    PlanningTurn('两个人去', date(2026, 11, 11))),
+                             previous=previous)
+        self.assertEqual(kept['authority'], 'save')
+        self.assertEqual(kept['authority_source_message_ids'], ['prior-0'])
+
+        appended = self.run_flow('帮我规划上海行程', intent='save', city='上海', index=1, request_index=1,
+                                 turns=(PlanningTurn(first_text, date(2026, 11, 11)),
+                                        PlanningTurn('帮我规划上海行程', date(2026, 11, 11))),
+                                 previous=previous)
+        self.assertEqual(appended['authority'], 'save')
+        self.assertEqual(appended['authority_source_message_ids'], ['prior-0', 'national-message'])
+
+    def test_non_grant_turns_omit_authority_source_message_ids(self):
+        for text, intent, request_index in (('成都天气怎么样', 'consult', None),
+                                            ('先别保存成都行程', 'plan', 0),
+                                            ('取消这个计划', 'cancel', 0)):
+            with self.subTest(text=text):
+                stored = self.run_flow(text, intent=intent, request_index=request_index, questions=())
+                self.assertEqual(stored['authority'], 'none')
+                self.assertNotIn('authority_source_message_ids', stored)
 
 
 if __name__ == '__main__':

@@ -1274,6 +1274,8 @@ class NationalLioPlanning:
             anchors=set()if previous is None else {ref['message_id']for fact in previous.get('facts',{}).values()for ref in fact['sources']}
             for key in ('date_boundary_message_id','resolved_city_source_message_id','authority_barrier_message_id'):
                 if previous is not None and previous.get(key)is not None:anchors.add(previous[key])
+            if not answer_only and previous is not None and previous.get('authority','none')!='none':
+                anchors.update(previous.get('authority_source_message_ids') or ())
             older=anchors-{row[0]for row in continuous}
             if older:
                 # Keep the originals backing already answered facts even after
