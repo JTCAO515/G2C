@@ -2,6 +2,7 @@ package cn.go2china.android.hk.trips
 
 import cn.go2china.android.journey.*
 import com.google.gson.JsonObject
+import java.time.DateTimeException
 import java.time.LocalDate
 import java.time.OffsetDateTime
 
@@ -12,7 +13,7 @@ internal enum class Edition(val wire: Int, val maxContent: Int) {
 
 internal class SavedTrip(val owner: Trips, val revision: Revision, val edition: Edition,
                          val title: String, val contentVersion: String, val items: List<String> = emptyList(),
-                         val labels: Map<String, String> = emptyMap())
+                         val labels: Map<String, String> = emptyMap(), val guide: TripGuide? = null)
 internal class Page<T>(val rows: List<T>, val next: String?)
 
 private fun JsonObject.structure(edition: Edition): String = text("content_version").also {
@@ -48,7 +49,16 @@ internal fun Trips.detail(row: SavedTrip): SavedTrip? {
     content.expect("title", row.title)
     val labels = content.itemLabels()
     val keys = content.list("items").map { id(it.text("id")) }
-    return SavedTrip(this, revision, row.edition, row.title, row.contentVersion, labels, keys.zip(labels).toMap())
+    val guide = if (row.contentVersion == "structured.3" || row.contentVersion == "structured.4") {
+        try {
+            guideFrom(saved, verified = revision)
+        } catch (_: IllegalArgumentException) {
+            null
+        } catch (_: DateTimeException) {
+            null
+        }
+    } else null
+    return SavedTrip(this, revision, row.edition, row.title, row.contentVersion, labels, keys.zip(labels).toMap(), guide)
 }
 
 internal fun JsonObject.itemLabels(): List<String> {

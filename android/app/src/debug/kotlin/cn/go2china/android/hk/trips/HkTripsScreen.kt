@@ -28,6 +28,31 @@ internal class Prompt(
     val updateJourney: Boolean = true, val apply: () -> String,
 )
 
+internal data class ActiveTripMap(val guide: TripGuide, val day: Int?, val fromSaved: Boolean)
+
+internal fun resolveActiveTripMap(
+    api: Trips,
+    isSessionCurrent: Boolean,
+    page: TripPage,
+    hasReview: Boolean,
+    unresolved: Boolean,
+    mapShown: Boolean,
+    mapDay: Int?,
+    activeGuide: TripGuide?,
+    savedMapGuide: TripGuide?,
+): ActiveTripMap? {
+    if (!isSessionCurrent) return null
+    if (mapShown) {
+        val plan = activeGuide?.takeIf { it.owner === api } ?: return null
+        return ActiveTripMap(plan, mapDay, fromSaved = false)
+    }
+    if (page == TripPage.Library && !hasReview && !unresolved) {
+        val saved = savedMapGuide?.takeIf { it.owner === api } ?: return null
+        return ActiveTripMap(saved, day = null, fromSaved = true)
+    }
+    return null
+}
+
 // Only collapse two identical bilingual pairs in the label. The reviewed Location stays untouched.
 internal fun Location.reviewName(): String {
     val parts = name.split(" / ")
@@ -56,6 +81,7 @@ internal fun HkTripsScreen(
     var selectedTrip by remember { mutableStateOf<String?>(null) }
     var mapDay by remember { mutableStateOf<Int?>(null) }
     var mapShown by remember { mutableStateOf(false) }
+    var savedMapGuide by remember(client) { mutableStateOf<TripGuide?>(null) }
     var focus by remember { mutableStateOf<ReminderTarget?>(null) }
     var guide by remember { mutableStateOf<TripGuide?>(null) }
     var copy by remember { mutableStateOf<OfflineCopy?>(null) }
@@ -111,6 +137,7 @@ internal fun HkTripsScreen(
             title = ""
             focus = null
             mapShown = false
+            savedMapGuide = null
         }
         scope.launch {
             try {
@@ -176,6 +203,7 @@ internal fun HkTripsScreen(
     fun refresh() = runTask(true) { status(journey.refresh()) }
     fun open(destination: TripPage) {
         if (busy) return
+        if (destination != TripPage.Library) savedMapGuide = null
         page = destination
         message = ""
         if (destination == TripPage.Book) {
@@ -195,6 +223,7 @@ internal fun HkTripsScreen(
         if (guide == null) {
             message = t("请先读取已保存的出行。", "Read your saved journey first.")
         } else {
+            savedMapGuide = null
             mapDay = day
             mapShown = true
         }
@@ -231,6 +260,9 @@ internal fun HkTripsScreen(
         if (pendingDeepLink != null && !busy && review == null && !unresolved && page != TripPage.Alerts) {
             page = TripPage.Alerts
         }
+    }
+    LaunchedEffect(page, review, unresolved) {
+        if (page != TripPage.Library || review != null || unresolved) savedMapGuide = null
     }
     LaunchedEffect(nav.remindersRequested, nav.tool, busy) {
         if (!busy && nav.remindersRequested) {
@@ -325,7 +357,16 @@ internal fun HkTripsScreen(
                         }
                         action(t("取消", "Cancel")) { review = null; selected = null }
                     }
-                    page == TripPage.Library -> AllTrips(api, vault, language, busy, timeline, ::read) { prompt = it }
+                    page == TripPage.Library -> AllTrips(
+                        api, vault, language, busy, timeline, ::read,
+                        confirm = { prompt = it },
+                        onOpenMap = { selectedGuide ->
+                            if (client.isCurrent() && selectedGuide.owner === api) {
+                                mapShown = false
+                                savedMapGuide = selectedGuide
+                            }
+                        },
+                    )
                     page == TripPage.Book -> {
                         if (savedHotels.isNotEmpty()) {
                             SectionTitle(t("本人确认的酒店司机卡 · 不含预订状态", "Hotel driver cards · No booking status"))
@@ -464,12 +505,24 @@ internal fun HkTripsScreen(
             }
         }
     }
-    if (mapShown && plan != null && client.isCurrent()) key(client, plan.revision) {
+    val activeMap = resolveActiveTripMap(
+        api = api,
+        isSessionCurrent = client.isCurrent(),
+        page = page,
+        hasReview = review != null,
+        unresolved = unresolved,
+        mapShown = mapShown,
+        mapDay = mapDay,
+        activeGuide = plan,
+        savedMapGuide = savedMapGuide,
+    )
+    if (activeMap != null) key(client, activeMap.guide.revision, activeMap.fromSaved) {
+        val activePoints = remember(activeMap.guide, zh) { activeMap.guide.mapPoints(zh) }
         TripMapScreen(
-            points = points,
+            points = activePoints,
             language = language,
-            onBack = { mapShown = false },
-            initialDay = mapDay,
+            onBack = { if (activeMap.fromSaved) savedMapGuide = null else mapShown = false },
+            initialDay = activeMap.day,
             accountScope = client.scope,
             isSessionCurrent = client::isCurrent,
             consentFeatureEnabled = LocationConsentFeature.DEFAULT_ENABLED,
