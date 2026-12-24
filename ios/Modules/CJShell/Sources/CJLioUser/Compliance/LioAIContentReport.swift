@@ -123,7 +123,7 @@ public enum LioAIContentReportReason: String, CaseIterable, Codable, Hashable, I
         case .other:
             LioAIContentReportCopy.pick(
                 language,
-                en: "Something else about this AI-generated reply needs review.",
+                en: "Something else about this AI-generated reply should be reviewed.",
                 zh: "这条 AI 生成的回答存在其他需要人工复核的问题。",
                 fr: "Un autre point de cette réponse générée par IA nécessite un examen.",
                 ja: "この AI 生成回答にその他の確認が必要な点があります。",
@@ -229,7 +229,7 @@ public enum LioAIContentReportCopy {
     public static func sheetSubtitle(_ l: LioLanguage) -> String {
         pick(l,
              en: "Help us review unsafe or inaccurate outputs. Only the message ID, reason, and your optional note are sent.",
-             zh: "帮助我们复核不安全或有误的回答。仅提交消息编号、原因和可选说明。",
+             zh: "帮助我们复核不安全或有误的回答。仅提交消息编号、类别和可选说明。",
              fr: "Aidez-nous à examiner les réponses inexactes ou risquées. Seuls l’ID du message, le motif et votre note facultative sont envoyés.",
              ja: "不正確または不適切な回答の確認にご協力ください。送信されるのはメッセージ ID、理由、任意の説明のみです。",
              ko: "부정확하거나 위험한 답변을 검토할 수 있도록 도와주세요. 메시지 ID, 사유, 선택 메모만 전송됩니다.",
@@ -240,7 +240,7 @@ public enum LioAIContentReportCopy {
     public static func reasonSectionTitle(_ l: LioLanguage) -> String {
         pick(l,
              en: "Reason",
-             zh: "举报原因",
+             zh: "举报类别",
              fr: "Motif",
              ja: "報告の理由",
              ko: "신고 사유",
@@ -371,8 +371,8 @@ public enum LioAIContentReportCopy {
 
     public static func receiptIDLabel(_ l: LioLanguage) -> String {
         pick(l,
-             en: "Receipt ID",
-             zh: "回执编号",
+             en: "Reference ID",
+             zh: "受理编号",
              fr: "Référence",
              ja: "受付番号",
              ko: "접수 번호",
@@ -427,7 +427,7 @@ public enum LioAIContentReportCopy {
     public static func duplicateBody(_ l: LioLanguage) -> String {
         pick(l,
              en: "You already reported this message for the same reason.",
-             zh: "你已因相同原因举报过这条回答。",
+             zh: "你已因相同类别举报过这条回答。",
              fr: "Vous avez déjà signalé ce message pour ce même motif.",
              ja: "この回答は同じ理由ですでに報告済みです。",
              ko: "같은 사유로 이미 신고한 답변입니다.",
@@ -680,7 +680,7 @@ public enum LioAIContentReportSanitizer {
             $0.isASCII && (CharacterSet.alphanumerics.contains($0) || $0 == "." || $0 == "-" || $0 == "_")
         })
         let bounded = String(filtered.prefix(maxAppVersionLength))
-        return bounded.isEmpty ? "unknown" : bounded
+        return bounded.isEmpty ? "unspecified" : bounded
     }
 
     /// Luhn mod-10 validation used to identify payment card numbers accurately.
@@ -873,7 +873,7 @@ public struct LioAIContentReportPayload: Codable, Equatable, Sendable {
         case let (s?, _) where !s.isEmpty:
             return LioAIContentReportSanitizer.sanitizeAppVersion(s)
         default:
-            return "unknown"
+            return "unspecified"
         }
     }
 }

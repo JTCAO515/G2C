@@ -384,7 +384,7 @@ public struct LioAIContentReportSheet: View {
                 title: LioAIContentReportCopy.receiptTitle(language),
                 body: LioAIContentReportCopy.receiptBody(language),
                 receiptID: record.receipt?.receiptID ?? record.payload.reportID,
-                cardID: "lio.ai.report.receipt",
+                cardID: "lio.ai.report.confirmation",
                 retryRecordID: nil
             )
         case .queuedOffline(let record):
@@ -414,7 +414,7 @@ public struct LioAIContentReportSheet: View {
                 title: LioAIContentReportCopy.sheetTitle(language),
                 body: LioAIContentReportCopy.rejectedBody(language),
                 receiptID: record.payload.reportID,
-                cardID: "lio.ai.report.receipt",
+                cardID: "lio.ai.report.confirmation",
                 retryRecordID: nil
             )
         case .blocked(let error):
@@ -428,7 +428,7 @@ public struct LioAIContentReportSheet: View {
                     : LioAIContentReportCopy.sheetTitle(language),
                 body: message,
                 receiptID: nil,
-                cardID: isPersistError ? "lio.ai.report.persistence-error" : "lio.ai.report.receipt",
+                cardID: isPersistError ? "lio.ai.report.persistence-error" : "lio.ai.report.confirmation",
                 retryRecordID: nil
             )
         }
