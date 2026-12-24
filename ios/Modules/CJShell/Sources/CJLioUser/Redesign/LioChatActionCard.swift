@@ -80,7 +80,7 @@ public enum LioChatActionCardMetrics {
     public static let headerAspectRatio: CGFloat = 16.0 / 10.0
     public static let headerMinHeight: CGFloat = 112
     public static let badgeBackingLightHex: UInt32 = 0xFFFFFF
-    public static let badgeBackingLightOpacity: Double = 0.90
+    public static let badgeBackingLightOpacity: Double = 0.94
     public static let badgeBackingDarkHex: UInt32 = 0x241D2B
     public static let badgeBackingDarkOpacity: Double = 0.90
 

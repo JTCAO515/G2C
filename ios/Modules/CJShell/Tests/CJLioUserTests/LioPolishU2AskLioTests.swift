@@ -51,6 +51,29 @@ struct LioPolishU2AskLioTests {
         return (max(a, b) + 0.05) / (min(a, b) + 0.05)
     }
 
+    private static func exactBlendContrast(_ foreground: UInt32, overlay: UInt32, alpha: Double, over background: UInt32) -> Double {
+        func linear(_ value: Double) -> Double {
+            value <= 0.04045 ? value / 12.92 : pow((value + 0.055) / 1.055, 2.4)
+        }
+        func compositeLuminance(_ color: UInt32, alpha: Double, over base: UInt32) -> Double {
+            let channels = [(16 as UInt32), 8, 0].map { shift -> Double in
+                let fg = Double((color >> shift) & 0xFF) / 255
+                let bg = Double((base >> shift) & 0xFF) / 255
+                return linear(fg * alpha + bg * (1 - alpha))
+            }
+            return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+        }
+        func luminance(_ color: UInt32) -> Double {
+            let channels = [(16 as UInt32), 8, 0].map { shift in
+                linear(Double((color >> shift) & 0xFF) / 255)
+            }
+            return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+        }
+        let a = luminance(foreground)
+        let b = compositeLuminance(overlay, alpha: alpha, over: background)
+        return (max(a, b) + 0.05) / (min(a, b) + 0.05)
+    }
+
     // MARK: - 1. Streaming Text Throttle (35ms Coalescing)
 
     @MainActor
@@ -245,6 +268,54 @@ struct LioPolishU2AskLioTests {
         #expect(LioHarnessStatusPresentation.transitionAnimation(reduceMotion: true) == nil)
     }
 
+    @Test func harnessSourceRejectsUnsafeSchemesAndUserinfoURLs() {
+        let validHTTPS = LioHarnessSource(
+            id: "ok-https",
+            title: "Official",
+            url: URL(string: "https://www.visitbeijing.com.cn/guide")
+        )
+        #expect(validHTTPS.url != nil)
+        #expect(validHTTPS.hostLabel == "visitbeijing.com.cn")
+
+        let validHTTP = LioHarnessSource(
+            id: "ok-http",
+            title: "Plain HTTP",
+            url: URL(string: "http://example.com/info")
+        )
+        #expect(validHTTP.url != nil)
+        #expect(validHTTP.hostLabel == "example.com")
+
+        let validUppercase = LioHarnessSource(
+            id: "ok-upper",
+            title: "Uppercase Scheme",
+            url: URL(string: "HTTPS://EN.NIA.GOV.CN/n147418/index.html")
+        )
+        #expect(validUppercase.url != nil)
+        #expect(validUppercase.hostLabel == "EN.NIA.GOV.CN")
+
+        let unsafeURLs = [
+            "javascript:alert(1)",
+            "javascript://example.com/%0aalert(1)",
+            "file:///etc/passwd",
+            "file://localhost/etc/passwd",
+            "data:text/html,<script>alert(1)</script>",
+            "data://text/html;base64,PHNjcmlwdD4=",
+            "tel:+8613800138000",
+            "https://user:pass@example.com/guide",
+            "https://user@example.com/guide",
+            "https://:pass@example.com/guide",
+            "https://@example.com/guide",
+            "http:///empty-host"
+        ]
+        for raw in unsafeURLs {
+            let parsed = URL(string: raw)
+            #expect(LioHarnessSource.safeWebURL(parsed) == nil, "Expected rejection for \(raw)")
+            let source = LioHarnessSource(id: "bad", title: "Untrusted", url: parsed, hostLabel: "spoofed.example")
+            #expect(source.url == nil, "Expected nil URL for \(raw)")
+            #expect(source.hostLabel == nil, "Expected nil hostLabel for \(raw)")
+        }
+    }
+
     // MARK: - 4. Magazine Action Card Badges, Single-CTA & WCAG AA Contrast
 
     @Test func actionCardBadgesMeetWCAGAAInLightAndDarkAndValidateSingleAction() {
@@ -256,9 +327,13 @@ struct LioPolishU2AskLioTests {
         #expect(!LioChatActionCardMetrics.isValidSingleAction(primaryActionTitle: " ", policyNote: "Note"))
         #expect(!LioChatActionCardMetrics.isValidSingleAction(primaryActionTitle: "Book", policyNote: ""))
 
+        #expect(LioChatActionCardMetrics.badgeBackingLightOpacity == 0.94)
+
         let lightBase: UInt32 = 0xF7F2F1
         let lightRedPeak = Self.blend(0xE0505E, alpha: 0.58, over: lightBase)
         let lightVioletPeak = Self.blend(0x9466D6, alpha: 0.56, over: lightBase)
+        let pureBlackPhoto: UInt32 = 0x000000
+        let pureWhitePhoto: UInt32 = 0xFFFFFF
 
         let darkBase: UInt32 = 0x1A1420
         let darkRedPeak = Self.blend(0xE0505E, alpha: 0.38, over: darkBase)
@@ -267,21 +342,24 @@ struct LioPolishU2AskLioTests {
         for badge in LioChatActionBadge.allCases {
             #expect(!badge.label(.english).isEmpty)
             #expect(!badge.label(.chinese).isEmpty)
-            for backdrop in [lightBase, lightRedPeak, lightVioletPeak] {
-                let backing = Self.blend(
-                    LioChatActionCardMetrics.badgeBackingHex(for: .light),
-                    alpha: LioChatActionCardMetrics.badgeBackingOpacity(for: .light, reduceTransparency: false),
+            for backdrop in [lightBase, lightRedPeak, lightVioletPeak, pureBlackPhoto, pureWhitePhoto] {
+                let backingHex = LioChatActionCardMetrics.badgeBackingHex(for: .light)
+                let backingAlpha = LioChatActionCardMetrics.badgeBackingOpacity(for: .light, reduceTransparency: false)
+                let backing = Self.blend(backingHex, alpha: backingAlpha, over: backdrop)
+                let ratio = Self.contrast(badge.foregroundHex(for: .light), backing)
+                #expect(ratio >= 4.5, "Light badge \(badge.rawValue) rounded contrast was \(ratio)")
+                let exactRatio = Self.exactBlendContrast(
+                    badge.foregroundHex(for: .light),
+                    overlay: backingHex,
+                    alpha: backingAlpha,
                     over: backdrop
                 )
-                let ratio = Self.contrast(badge.foregroundHex(for: .light), backing)
-                #expect(ratio >= 4.5, "Light badge \(badge.rawValue) contrast was \(ratio)")
+                #expect(exactRatio >= 4.5, "Light badge \(badge.rawValue) unrounded contrast was \(exactRatio)")
             }
             for backdrop in [darkBase, darkRedPeak, darkVioletPeak] {
-                let backing = Self.blend(
-                    LioChatActionCardMetrics.badgeBackingHex(for: .dark),
-                    alpha: LioChatActionCardMetrics.badgeBackingOpacity(for: .dark, reduceTransparency: false),
-                    over: backdrop
-                )
+                let backingHex = LioChatActionCardMetrics.badgeBackingHex(for: .dark)
+                let backingAlpha = LioChatActionCardMetrics.badgeBackingOpacity(for: .dark, reduceTransparency: false)
+                let backing = Self.blend(backingHex, alpha: backingAlpha, over: backdrop)
                 let ratio = Self.contrast(badge.foregroundHex(for: .dark), backing)
                 #expect(ratio >= 4.5, "Dark badge \(badge.rawValue) contrast was \(ratio)")
             }
@@ -342,5 +420,48 @@ struct LioPolishU2AskLioTests {
         #expect(actionCard.contains(".lioElevatedCard("))
         #expect(actionCard.contains(".lioPressableCard"))
         #expect(actionCard.contains(".lioNumericStyle("))
+    }
+
+    @Test func askLioFixesReviewP1AndP2Regressions() throws {
+        let home = try loadSource("LioHome.swift")
+        // Spec P1: single source of truth via scrollFollowState (no redundant followsAnswer state).
+        #expect(!home.contains("followsAnswer"))
+        #expect(home.components(separatedBy: "scrollFollowState.reset()").count - 1 >= 2)
+        #expect(home.components(separatedBy: "scrollFollowState.userScrolledUp()").count - 1 >= 2)
+        #expect(home.components(separatedBy: "scrollFollowState.jumpToBottom()").count - 1 >= 5)
+        #expect(home.contains("if scrollFollowState.isFollowing, status == .finished, let latest"))
+        #expect(home.contains("showsAttachments = false"))
+
+        // Spec P2-1: composer + menu caps height with scrollable AX5 fallback and hides jump pill when open.
+        #expect(home.contains("let showsJump = !showsAttachments && scrollFollowState.showsPill("))
+        #expect(home.contains("composerMenuMaxHeight"))
+        #expect(home.contains("ViewThatFits(in: .vertical)"))
+        #expect(home.contains("ScrollView {\n                menuList\n            }"))
+
+        // Standards P2: no AnyView or unpaired glassEffectID on composerAttachmentButton.
+        #expect(!home.contains("return AnyView(button"))
+        #expect(!home.contains("glassEffectID(\"lio.composer.attach.trigger\""))
+        #expect(!home.contains("composerGlassNamespace"))
+
+        // Spec P2-2: conflicting whole-block flushCount animation removed.
+        let streaming = try loadSource("LioStreamingText.swift")
+        #expect(!streaming.contains("value: throttle.flushCount"))
+
+        // Standards P1 & P2: safeWebURL checked in sourceRow; Reduce Transparency uses solidBorderWidth.
+        let harness = try loadSource("Redesign/LioHarnessStatusPill.swift")
+        #expect(harness.contains("let safeURL = LioHarnessSource.safeWebURL(source.url)"))
+        #expect(harness.contains("LioElevatedCardPalette.solidBorderWidth"))
+        #expect(harness.contains("reduceTransparency: reduceTransparency"))
+
+        // Standards P2: no double .lioElevatedCard nesting when LioChatTripCard already wraps LioPlanCard.
+        let planViews = try loadSource("LioPlanViews.swift")
+        #expect(planViews.contains("if flags[.unroll] || flags[.seal]"))
+
+        // Standards P2: continuous corner style & accurate grapheme-cluster documentation.
+        let placeCards = try loadSource("Redesign/LioAnswerPlaceCards.swift")
+        #expect(placeCards.contains("RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous)"))
+        let throttle = try loadSource("Redesign/LioStreamingTextThrottle.swift")
+        #expect(throttle.contains("grapheme-cluster"))
+        #expect(!throttle.contains("UTF-16/character range"))
     }
 }

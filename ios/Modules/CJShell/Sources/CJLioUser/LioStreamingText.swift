@@ -131,7 +131,6 @@ struct LioStreamingText: View {
             .foregroundStyle(LioTheme.ink)
             .lineSpacing(4)
             .fixedSize(horizontal: false, vertical: true)
-            .animation(LioStreamingTextThrottle.segmentFadeAnimation(reduceMotion: reduceMotion), value: throttle.flushCount)
         .background {
             TimelineView(.animation(minimumInterval: (reduceMotion ? LioTheme.Motion.reducedStreamingStep
                                                      : LioTheme.Motion.streamingStep) / .seconds(1), paused: !ticking)) { context in

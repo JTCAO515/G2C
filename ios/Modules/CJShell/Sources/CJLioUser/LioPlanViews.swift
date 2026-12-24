@@ -16,8 +16,9 @@ struct LioPlanCard: View {
         }
     }
 
+    @ViewBuilder
     private func cardControls() -> some View {
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+        let base = VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             Label(language.text("Trip plan", "行程方案"), systemImage: "map")
                 .font(.caption.weight(.semibold)).foregroundStyle(LioTheme.inkSecondary)
             Text(plan.title).font(LioTheme.display(.headline)).foregroundStyle(LioTheme.ink)
@@ -36,7 +37,14 @@ struct LioPlanCard: View {
         }
         .padding(LioTheme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
+
+        Group {
+            if flags[.unroll] || flags[.seal] {
+                base
+            } else {
+                base.lioElevatedCard(cornerRadius: LioTheme.Radius.card)
+            }
+        }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("lio.plan.card")
     }

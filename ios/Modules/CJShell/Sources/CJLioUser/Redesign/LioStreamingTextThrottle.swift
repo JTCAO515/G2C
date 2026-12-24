@@ -18,7 +18,7 @@ public final class LioStreamingTextThrottle {
     public private(set) var pendingText: String?
     public private(set) var isStreaming: Bool = false
     public private(set) var flushCount: Int = 0
-    /// Newly appended UTF-16/character range from the most recent flush, used for soft fade-in.
+    /// Newly appended grapheme-cluster (`String.count`) range from the most recent flush.
     public private(set) var lastAppendedRange: Range<Int>?
     public private(set) var lastFlushInstant: ContinuousClock.Instant?
 

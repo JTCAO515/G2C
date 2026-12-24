@@ -73,7 +73,7 @@ struct LioAnswerPlaceCards: View {
 
     private func label(for place: LioPlace) -> some View {
         let art = artworkForPlace(place)
-        let outline = RoundedRectangle(cornerRadius: LioTheme.Radius.card)
+        let outline = RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous)
         return VStack(alignment: .leading, spacing: 0) {
             LioRedesignArtwork(assetName: art?.asset, dominant: art?.dominant, animateOnEntry: beganUnfinished || animateImages) {
                 LioGlyphBadge(glyph(place.category), size: .header)

@@ -197,11 +197,9 @@ public struct LioHome<MenuContent: View>: View {
     @Environment(\.lioMePages) private var hostPages
     @State private var meProfile = LioMeProfileModel()
     @Environment(\.verticalSizeClass) private var verticalSize
-    @State private var followsAnswer = true
     @State private var scrollFollowState = LioScrollFollowState()
     @State private var showsAttachments = false
     @State private var sendBounceCount = 0
-    @Namespace private var composerGlassNamespace
     @Environment(\.lioHaptics) private var haptics
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @State private var opening = Opening.beforeNext
@@ -713,6 +711,8 @@ public struct LioHome<MenuContent: View>: View {
                     selectedChat = chat
                     conversation = LioConversation(service: chat.service)
                     opening = .hidden
+                    scrollFollowState.reset()
+                    showsAttachments = false
                 }
                 if !warmRestoration, let continuity = chatLibrary?.continuity { setDraft(continuity.draft) }
                 boundRuntime = session?.revision
@@ -1191,7 +1191,6 @@ public struct LioHome<MenuContent: View>: View {
                     .simultaneousGesture(DragGesture(minimumDistance: 12).onChanged { value in
                         if value.translation.height > 8 {
                             scrollFollowState.userScrolledUp()
-                            followsAnswer = false
                         }
                     })
                     .lioBottomScrollTracking { distanceFromBottom in
@@ -1199,11 +1198,10 @@ public struct LioHome<MenuContent: View>: View {
                             distanceFromBottom: distanceFromBottom,
                             allowDetach: false
                         )
-                        followsAnswer = scrollFollowState.isFollowing
                     }
                     .onChange(of: latest?.id) { _, nextID in
                         guard nextID != nil else { return }
-                        if scrollFollowState.isFollowing && followsAnswer {
+                        if scrollFollowState.isFollowing {
                             if reduceMotion { scroll.scrollTo("lio.bottom", anchor: .bottom) }
                             else { withAnimation(LioTheme.Motion.change) { scroll.scrollTo("lio.bottom", anchor: .bottom) } }
                         } else {
@@ -1211,7 +1209,7 @@ public struct LioHome<MenuContent: View>: View {
                         }
                     }
                     .onChange(of: latest?.answer) { _, nextAnswer in
-                        if scrollFollowState.isFollowing && followsAnswer,
+                        if scrollFollowState.isFollowing,
                            let pending, let latest, latest.id == pending.id {
                             followReply(latest, scroll: scroll)
                         } else if let nextAnswer, !nextAnswer.isEmpty, !scrollFollowState.isFollowing {
@@ -1220,17 +1218,27 @@ public struct LioHome<MenuContent: View>: View {
                     }
                     .onChange(of: latest?.status) { _, status in
                         if status == .finished, let latest, latest.answer.isEmpty { timing.mark(.finished, latest.id) }
-                        if followsAnswer, status == .finished, let latest { followReply(latest, scroll: scroll) }
+                        if scrollFollowState.isFollowing, status == .finished, let latest { followReply(latest, scroll: scroll) }
                     }
                     .onChange(of: jumpRequest) { _, _ in
                         scrollFollowState.jumpToBottom()
-                        followsAnswer = true
                         withAnimation(LioScrollToBottomMetrics.presentationAnimation(reduceMotion: reduceMotion)) {
                             scroll.scrollTo("lio.bottom", anchor: .bottom)
                         }
                     }
                     .lioRedesignLaunchBlock(1, enabled: redesignLaunch)
                     LioStatusBarSoftener()
+                    if showsAttachments {
+                        Color.clear
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .contentShape(Rectangle())
+                            .onTapGesture {
+                                withAnimation(LioTheme.Motion.animation(.spring(response: 0.28, dampingFraction: 0.76), reduceMotion: reduceMotion)) {
+                                    showsAttachments = false
+                                }
+                            }
+                            .accessibilityHidden(true)
+                    }
                     floatingControls
                         .lioRedesignLaunchBlock(0, enabled: redesignLaunch)
                 }
@@ -1293,7 +1301,8 @@ public struct LioHome<MenuContent: View>: View {
         opening = .hidden
         tripPath = []
         memoryNotice = nil
-        followsAnswer = true
+        scrollFollowState.reset()
+        showsAttachments = false
         entering = []
         completedBodies = []
         seenMemoryTags = []
@@ -1393,7 +1402,7 @@ public struct LioHome<MenuContent: View>: View {
     private func earlierMessages(_ scroll: ScrollViewProxy) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Button(language.text("Earlier messages", "更早的消息")) {
-                followsAnswer = false
+                scrollFollowState.userScrolledUp()
                 Task {
                     if let id = await conversation.loadEarlier() {
                         scroll.scrollTo(id, anchor: .top)
@@ -1582,7 +1591,6 @@ public struct LioHome<MenuContent: View>: View {
         let showedWelcome = opening == .beforeNext && conversation.turns.isEmpty && conversation.hasLoadedTimeline
         guard conversation.send(text, language: language, chipTicket: chipTicket) else { return false }
         scrollFollowState.jumpToBottom()
-        followsAnswer = true
         sendCount += 1
         if !reduceMotion { sendBounceCount += 1 }
         haptics.play(.sent)
@@ -1738,7 +1746,7 @@ public struct LioHome<MenuContent: View>: View {
         let placeholder = language.text("Ask Lio…", "问 Lio…")
         let empty = draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         let canSend = !selectedBlank && !empty && conversation.pending == nil && !settingsOpen && consent.allowsAIProcessing
-        let showsJump = scrollFollowState.showsPill(hasMessages: !conversation.turns.isEmpty)
+        let showsJump = !showsAttachments && scrollFollowState.showsPill(hasMessages: !conversation.turns.isEmpty)
         let sendAnimation = LioTheme.Motion.animation(.spring(response: 0.28, dampingFraction: 0.72), reduceMotion: reduceMotion)
         let tripSyncKey = ComposerTripSyncKey(
             accountID: activeAccountID,
@@ -1823,7 +1831,11 @@ public struct LioHome<MenuContent: View>: View {
                 Color.clear
                     .frame(height: 0)
                     .overlay(alignment: .bottomLeading) {
-                        composerAttachmentMenu
+                        Color.clear
+                            .frame(width: 248, height: composerMenuMaxHeight)
+                            .overlay(alignment: .bottomLeading) {
+                                composerAttachmentMenu
+                            }
                             .padding(.bottom, LioTheme.Spacing.sm)
                     }
                     .transition(reduceMotion
@@ -1926,9 +1938,10 @@ public struct LioHome<MenuContent: View>: View {
         }
     }
 
+    @ViewBuilder
     private var composerAttachmentButton: some View {
         let toggleAnimation = LioTheme.Motion.animation(.spring(response: 0.28, dampingFraction: 0.76), reduceMotion: reduceMotion)
-        let button = Button {
+        Button {
             haptics.play(.selection)
             typing = false
             withAnimation(toggleAnimation) {
@@ -1947,10 +1960,6 @@ public struct LioHome<MenuContent: View>: View {
         .accessibilityLabel(language.text("Quick actions", "快捷操作"))
         .accessibilityValue(showsAttachments ? language.text("Expanded", "已展开") : language.text("Collapsed", "已收起"))
         .accessibilityIdentifier("lio.chat.attachments")
-        if #available(iOS 26, *), !reduceMotion, !reduceTransparency {
-            return AnyView(button.glassEffectID("lio.composer.attach.trigger", in: composerGlassNamespace))
-        }
-        return AnyView(button)
     }
 
     private var composerMenuItems: [(id: String, title: String, symbol: String, action: () -> Void)] {
@@ -2005,10 +2014,14 @@ public struct LioHome<MenuContent: View>: View {
         return items
     }
 
+    private var composerMenuMaxHeight: CGFloat {
+        verticalSize == .compact ? 220 : 340
+    }
+
     @ViewBuilder
     private var composerAttachmentMenu: some View {
         let shape = RoundedRectangle(cornerRadius: LioGlassMetrics.menuCorner, style: .continuous)
-        let menu = VStack(alignment: .leading, spacing: 2) {
+        let menuList = VStack(alignment: .leading, spacing: 2) {
             ForEach(composerMenuItems, id: \.id) { item in
                 Button {
                     haptics.play(.lightTap)
@@ -2036,7 +2049,16 @@ public struct LioHome<MenuContent: View>: View {
             }
         }
         .padding(.vertical, LioTheme.Spacing.xs)
+
+        let menu = ViewThatFits(in: .vertical) {
+            menuList
+            ScrollView {
+                menuList
+            }
+            .scrollIndicators(.visible)
+        }
         .frame(width: 248, alignment: .leading)
+        .clipShape(shape)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("lio.chat.attachments.menu")
 
@@ -2051,7 +2073,6 @@ public struct LioHome<MenuContent: View>: View {
         } else if #available(iOS 26, *) {
             menu
                 .glassEffect(.regular.tint(LioGlassPalette.tint).interactive(), in: shape)
-                .glassEffectID(reduceMotion ? "lio.composer.menu.static" : "lio.composer.attach.menu", in: composerGlassNamespace)
         } else {
             menu
                 .background(.ultraThinMaterial, in: shape)
@@ -2172,7 +2193,7 @@ public struct LioHome<MenuContent: View>: View {
                 Spacer(minLength: dynamicTypeSize.isAccessibilitySize ? 12 : 64)
                 if !selectedBlank, turn.status == .failed(.notSent) || turn.status == .failed(.busy), consent.allowsAIProcessing {
                     Button {
-                        if turn.id == conversation.turns.last?.id { followsAnswer = true }
+                        if turn.id == conversation.turns.last?.id { scrollFollowState.jumpToBottom() }
                         conversation.resend(turn.id)
                         timing.start(turn.id, language: timingLanguage)
                         preparePendingQuestion()
@@ -2232,7 +2253,7 @@ public struct LioHome<MenuContent: View>: View {
                         completedBodies.insert(turn.id)
                     }, onLayout: {
                         guard conversation === owner, scenePhase == .active, tab == .chat,
-                              followsAnswer, conversation.turns.last?.id == turn.id else { return }
+                              scrollFollowState.isFollowing, conversation.turns.last?.id == turn.id else { return }
                         scroll.scrollTo("lio.bottom", anchor: .bottom)
                     })
                 }
@@ -2278,7 +2299,7 @@ public struct LioHome<MenuContent: View>: View {
                     .onAppear {
                         // Build 60 feedback (#2323): the footer appears after the answer has already been followed to
                         // the bottom, so its own height stayed under the message box. Follow once more for it.
-                        guard LioAnswerFooterFollow.shouldFollow(follows: followsAnswer, isLatest: conversation.turns.last?.id == turn.id,
+                        guard LioAnswerFooterFollow.shouldFollow(follows: scrollFollowState.isFollowing, isLatest: conversation.turns.last?.id == turn.id,
                                                                  exploration: turn.exploration != nil, onChat: tab == .chat,
                                                                  active: scenePhase == .active) else { return }
                         scroll.scrollTo("lio.bottom", anchor: .bottom)
@@ -2319,7 +2340,7 @@ public struct LioHome<MenuContent: View>: View {
                         entering.remove(entrance)
                         if scenePhase == .active, !settingsOpen, tab == .chat {
                             savedCelebrations += 1
-                            if followsAnswer, conversation.turns.last?.id == turn.id { scroll.scrollTo("lio.bottom", anchor: .bottom) }
+                            if scrollFollowState.isFollowing, conversation.turns.last?.id == turn.id { scroll.scrollTo("lio.bottom", anchor: .bottom) }
                         }
                     }) { celebrate in
                         let existingCard = LioItineraryCard(itinerary: current ?? itinerary, language: language, celebrate: celebrate) {
@@ -2390,7 +2411,7 @@ public struct LioHome<MenuContent: View>: View {
                 questionDrafts[turn.id] = selection
                 if !value.presentation.segments.isEmpty || !value.presentation.answer.isEmpty {
                     recordExplorationBody(turn, presentation: value.presentation)
-                    if followsAnswer, owner.turns.last?.id == turn.id { followReply(turn, scroll: scroll) }
+                    if scrollFollowState.isFollowing, owner.turns.last?.id == turn.id { followReply(turn, scroll: scroll) }
                 }
             }
             .onChange(of: turn.status) { _, _ in
@@ -2707,7 +2728,7 @@ public struct LioHome<MenuContent: View>: View {
                 // #2317: puts the question back in the box only; the traveller sends it as a new question.
                 Button {
                     if let text = LioAskAgainDraft.draft(question: turn.question.text, current: draft) { setDraft(text) }
-                    followsAnswer = true
+                    scrollFollowState.jumpToBottom()
                     typing = true
                 } label: {
                     RunReadableText(text: LioAskAgainDraft.button(language), color: LioTheme.ink)
@@ -2734,7 +2755,7 @@ public struct LioHome<MenuContent: View>: View {
             }
             if !selectedBlank, failure == .unfinished, consent.allowsAIProcessing {
                 Button(language.text("Ask again", "重新问")) {
-                    followsAnswer = true
+                    scrollFollowState.jumpToBottom()
                     conversation.askAgain(turn.id)
                     if let pending = conversation.pending {
                         timing.start(pending.id, language: timingLanguage)

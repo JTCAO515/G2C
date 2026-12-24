@@ -8,11 +8,27 @@ public struct LioHarnessSource: Identifiable, Equatable, Sendable {
     public let url: URL?
     public let hostLabel: String?
 
+    public static func safeWebURL(_ url: URL?) -> URL? {
+        guard let url,
+              let scheme = url.scheme?.lowercased(),
+              scheme == "https" || scheme == "http",
+              let host = url.host,
+              !host.isEmpty,
+              url.user == nil,
+              url.password == nil else {
+            return nil
+        }
+        return url
+    }
+
     public init(id: String, title: String, url: URL? = nil, hostLabel: String? = nil) {
+        let safeURL = Self.safeWebURL(url)
         self.id = id
         self.title = title
-        self.url = url
-        self.hostLabel = hostLabel ?? url?.host?.replacingOccurrences(of: "www.", with: "")
+        self.url = safeURL
+        self.hostLabel = safeURL.flatMap { safe in
+            hostLabel ?? safe.host?.replacingOccurrences(of: "www.", with: "")
+        }
     }
 }
 
@@ -126,11 +142,7 @@ struct LioHarnessStatusPill: View {
         .padding(.horizontal, LioTheme.Spacing.sm)
         .padding(.vertical, 5)
         .background {
-            if reduceTransparency {
-                shape.fill(LioElevatedCardPalette.fillColor(for: colorScheme, reduceTransparency: true))
-            } else {
-                shape.fill(LioElevatedCardPalette.fillColor(for: colorScheme, reduceTransparency: false))
-            }
+            shape.fill(LioElevatedCardPalette.fillColor(for: colorScheme, reduceTransparency: reduceTransparency))
         }
         .overlay {
             shape.strokeBorder(
@@ -146,7 +158,9 @@ struct LioHarnessStatusPill: View {
                             endPoint: .bottom
                         )
                     ),
-                lineWidth: LioElevatedCardPalette.rimWidth
+                lineWidth: reduceTransparency
+                    ? LioElevatedCardPalette.solidBorderWidth
+                    : LioElevatedCardPalette.rimWidth
             )
             .allowsHitTesting(false)
             .accessibilityHidden(true)
@@ -248,19 +262,20 @@ struct LioHarnessSourcesBadge: View {
 
     @ViewBuilder
     private func sourceRow(_ source: LioHarnessSource) -> some View {
+        let safeURL = LioHarnessSource.safeWebURL(source.url)
         let content = HStack(alignment: .center, spacing: LioTheme.Spacing.sm) {
-            Image(systemName: source.url == nil ? "doc.text" : "link")
+            Image(systemName: safeURL == nil ? "doc.text" : "link")
                 .font(.footnote.weight(.medium))
-                .foregroundStyle(source.url == nil ? LioTheme.inkSecondary : LioTheme.porcelain)
+                .foregroundStyle(safeURL == nil ? LioTheme.inkSecondary : LioTheme.porcelain)
                 .frame(width: 20)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: source.title)
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(source.url == nil ? LioTheme.ink : LioTheme.porcelain)
+                    .foregroundStyle(safeURL == nil ? LioTheme.ink : LioTheme.porcelain)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
-                if let hostLabel = source.hostLabel, !hostLabel.isEmpty {
+                if safeURL != nil, let hostLabel = source.hostLabel, !hostLabel.isEmpty {
                     Text(verbatim: hostLabel)
                         .font(.caption)
                         .foregroundStyle(LioTheme.inkSecondary)
@@ -268,7 +283,7 @@ struct LioHarnessSourcesBadge: View {
                 }
             }
             Spacer(minLength: LioTheme.Spacing.xs)
-            if source.url != nil {
+            if safeURL != nil {
                 Image(systemName: "arrow.up.right")
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(LioTheme.inkSecondary)
@@ -280,7 +295,7 @@ struct LioHarnessSourcesBadge: View {
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .contentShape(Rectangle())
 
-        if let url = source.url {
+        if let url = safeURL {
             Link(destination: url) { content }
                 .buttonStyle(.plain)
                 .lioExternalLink()
