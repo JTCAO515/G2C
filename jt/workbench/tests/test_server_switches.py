@@ -40,7 +40,7 @@ def login(browser, auth, role=Role.ADMIN):
 def test_catalogue_covers_registered_switches_and_separates_client_flags():
     server = [row for row in ENTRIES if row.source != "iOS"]
     assert len({row.key for row in ENTRIES}) == len(ENTRIES)
-    assert len(server) == 208
+    assert len(server) == 220
     assert all(row.purpose and row.default and row.dependencies and row.impact
                and row.route and row.verify and row.rollback for row in ENTRIES)
     for row in server:
@@ -91,7 +91,7 @@ def test_only_admin_can_access_catalogue(auth):
         assert response.status_code == 200
         assert "access-control-allow-origin" not in response.headers
         assert response.headers["cache-control"] == "no-store"
-        assert "208" in response.text and "84" in response.text
+        assert "220" in response.text and "84" in response.text
         assert browser.post(PATH).status_code == 405
         assert [event.actor for event in auth.store.audit_events() if event.action == AuditAction.VIEW][-1] == "admin"
 
@@ -115,7 +115,7 @@ def test_filters_and_details_show_no_runtime_values(auth, monkeypatch):
         assert browser.get(PATH + "?status=invalid").status_code == 400
         assert browser.get(PATH + "?source=iOS&key=CJ_LIO_TRACE").status_code == 404
         keys = []
-        for number in range(1, 26):
+        for number in range(1, 27):
             response = browser.get(PATH, params={"page": number})
             keys.extend(re.findall(r'class="switch-row" href="[^"]*?key=([^"#]+)', response.text))
         assert len(set(keys)) == len(ENTRIES)

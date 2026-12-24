@@ -618,6 +618,14 @@
       "sha256": "d378db42413641ec25c995df162d7e9bd684e6e60576521c6b63ae59bd9dcc1e",
       "down": "backend/migrations/down/0077_i18n_7lang.down.sql",
       "down_sha256": "e920e0add9b0ce381c5c422f42924a0b32efe01a9dcc5832f49124f920651836"
+    },
+    {
+      "version": 78,
+      "name": "commerce_core",
+      "file": "backend/migrations/0078_commerce_core.sql",
+      "sha256": "9fe63d0b8305a7e4d1412dc995c9451ff8c1a7f29bee4551d5f2d7aee3e5f761",
+      "down": "backend/migrations/down/0078_commerce_core.down.sql",
+      "down_sha256": "dbba6f92a363da7ddb1e5cf44fc5ec10d9cd2630beac034ab3bfc35ab1801496"
     }
   ]
 }
