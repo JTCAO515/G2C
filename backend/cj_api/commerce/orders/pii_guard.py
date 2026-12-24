@@ -48,9 +48,20 @@ _CVV_LABEL_RE = re.compile(r'(?i)(?:\b(?:cvv2?|cvc2?|security\s*code)|安全码)
 _CARD_CANDIDATE_RE = re.compile(r'(?<!\d)(\d(?:[ -]?\d){12,18})(?!\d)')
 
 
+_CAMEL_BOUNDARY_1 = re.compile(r'([A-Z]+)([A-Z][a-z])')
+_CAMEL_BOUNDARY_2 = re.compile(r'([a-z0-9])([A-Z])')
+
+
 def _is_sensitive_key(key_str: str) -> bool:
-    normalized = key_str.strip().lower()
-    return normalized in _SENSITIVE_KEY_NAMES or bool(_SENSITIVE_KEY_RE.search(normalized))
+    raw = key_str.strip()
+    snake = _CAMEL_BOUNDARY_2.sub(r'\1_\2', _CAMEL_BOUNDARY_1.sub(r'\1_\2', raw)).lower()
+    lower = raw.lower()
+    return (
+        lower in _SENSITIVE_KEY_NAMES
+        or snake in _SENSITIVE_KEY_NAMES
+        or bool(_SENSITIVE_KEY_RE.search(lower))
+        or bool(_SENSITIVE_KEY_RE.search(snake))
+    )
 
 
 class SensitiveDataError(ValueError):

@@ -133,7 +133,7 @@ OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
         'The Palace Museum',
         '故宫博物院',
         'https://ticket.dpm.org.cn/',
-        ('故宫', '故宫博物院', '紫禁城', 'palace museum', 'forbidden city'),
+        ('故宫', '故宫博物院', '紫禁城', 'palace museum', 'forbidden city', 'palacemuseum', 'forbiddencity'),
         frozenset(('dpm.org.cn', 'ticket.dpm.org.cn', 'www.dpm.org.cn')),
     ),
     OfficialVenueRule(

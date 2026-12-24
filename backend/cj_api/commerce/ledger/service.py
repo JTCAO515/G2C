@@ -363,6 +363,8 @@ class LedgerService:
             raise ValueError(f'invalid commission status: {status}')
         if status == 'reversed':
             raise ValueError('use reverse_commission_entry to append negative reversal entries')
+        if adjustment_ref is not None:
+            raise ValueError('only reversed entries may carry adjustment_ref')
         if not order_id or not contract_version:
             raise ValueError('order_id and contract_version are required')
         _validate_currency(currency)
