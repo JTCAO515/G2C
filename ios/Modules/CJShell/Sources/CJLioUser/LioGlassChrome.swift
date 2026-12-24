@@ -40,6 +40,9 @@ enum LioGlassPalette {
     static let canvasBase = dynamic(light: 0xF7F2F1, dark: 0x1A1420)
     static let canvasRedGlow = dynamic(light: 0xE0505E, dark: 0xE0505E, alpha: 0.58, darkAlpha: 0.38)
     static let canvasVioletGlow = dynamic(light: 0x9466D6, dark: 0x9466D6, alpha: 0.56, darkAlpha: 0.44)
+    /// Soft vertical ambient sheen giving both appearances velvety depth without banding or losing brightness balance.
+    static let canvasAmbientTop = dynamic(light: 0xFCF7FB, dark: 0x261B36, alpha: 0.22, darkAlpha: 0.20)
+    static let canvasAmbientBottom = dynamic(light: 0xF2E9F3, dark: 0x130E1A, alpha: 0.14, darkAlpha: 0.24)
 
     private static func dynamic(light: UInt32, dark: UInt32, alpha: CGFloat = 1, darkAlpha: CGFloat? = nil) -> Color {
         Color(uiColor: UIColor { traits in
@@ -134,10 +137,17 @@ struct LioAskLioBackground: View {
         }
     }
 
+    /// 30 fps keeps soft aurora drift silky while staying power-efficient.
+    static let frameInterval: TimeInterval = 1.0 / 30.0
+
+    static func shouldPause(reduceMotion: Bool, scenePhase: ScenePhase) -> Bool {
+        // Only pause on `.background`: a brief `.inactive` (Control Center, a system alert) would jump the glows.
+        reduceMotion || scenePhase == .background
+    }
+
     var body: some View {
-        // Only in the background: a brief `.inactive` (Control Center, a system alert) would jump the glows halfway and back.
-        let still = reduceMotion || scenePhase == .background
-        TimelineView(.animation(minimumInterval: 1 / 30, paused: still)) { context in
+        let still = Self.shouldPause(reduceMotion: reduceMotion, scenePhase: scenePhase)
+        TimelineView(.animation(minimumInterval: Self.frameInterval, paused: still)) { context in
             let time = still ? nil : context.date.timeIntervalSinceReferenceDate
             GeometryReader { proxy in
                 ZStack {
@@ -146,6 +156,15 @@ struct LioAskLioBackground: View {
                               in: proxy.size)
                     Self.glow(LioGlassPalette.canvasVioletGlow, pose: Motion.violet(at: time),
                               anchor: Motion.violetAnchor, in: proxy.size)
+                    LinearGradient(
+                        stops: [
+                            .init(color: LioGlassPalette.canvasAmbientTop, location: 0),
+                            .init(color: .clear, location: 0.48),
+                            .init(color: LioGlassPalette.canvasAmbientBottom, location: 1)
+                        ],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
                 }
             }
         }
@@ -157,12 +176,21 @@ struct LioAskLioBackground: View {
     private static func glow(_ color: Color, pose: Pose, anchor: UnitPoint, in size: CGSize) -> some View {
         let radiusX = size.width * 0.7
         let radiusY = size.height * 0.45
-        return RadialGradient(colors: [color, color.opacity(0)], center: .center,
-                              startRadius: .zero, endRadius: radiusX * 0.7)
-            .frame(width: radiusX * 2, height: radiusX * 2)
-            .scaleEffect(x: pose.scale, y: pose.scale * radiusY / radiusX)
-            .opacity(pose.opacity)
-            .position(x: (anchor.x + pose.x) * size.width, y: (anchor.y + pose.y) * size.height)
+        return RadialGradient(
+            stops: [
+                .init(color: color, location: 0),
+                .init(color: color.opacity(0.50), location: 0.36),
+                .init(color: color.opacity(0.12), location: 0.68),
+                .init(color: color.opacity(0), location: 1)
+            ],
+            center: .center,
+            startRadius: .zero,
+            endRadius: radiusX * 0.7
+        )
+        .frame(width: radiusX * 2, height: radiusX * 2)
+        .scaleEffect(x: pose.scale, y: pose.scale * radiusY / radiusX)
+        .opacity(pose.opacity)
+        .position(x: (anchor.x + pose.x) * size.width, y: (anchor.y + pose.y) * size.height)
     }
 }
 
@@ -360,13 +388,14 @@ struct LioTabBarHost: UIViewRepresentable {
     let toolsShown: Bool
     @Binding var selection: LioTab
     let reselect: (LioTab) -> Void
-    /// The sign-in hand-off's clock (SPEC §10). The bar lives in its own hosting controller, which does not inherit
-    /// SwiftUI's environment, so it is handed over explicitly.
+    /// The sign-in hand-off's clock (SPEC §10) and haptics driver. The bar lives in its own hosting controller,
+    /// which does not inherit SwiftUI's environment, so both are handed over explicitly.
     @Environment(\.lioHandoffFrame) private var handoff
+    @Environment(\.lioHaptics) private var haptics
 
     private var bar: LioFloatingTabBar {
         LioFloatingTabBar(language: language, toolsShown: toolsShown, selection: $selection, reselect: reselect,
-                          handoff: handoff)
+                          handoff: handoff, haptics: haptics)
     }
 
     func makeUIView(context: Context) -> Container { Container(rootView: bar) }
@@ -454,9 +483,21 @@ struct LioFloatingTabBar: View {
     var reselect: (LioTab) -> Void = { _ in }
     /// SPEC §10: after signing in the tabs come in at 0.40 and the round Ask Lio button at 0.44.
     var handoff: LioHandoffFrame? = nil
+    var haptics: LioHaptics = .system
+
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.scenePhase) private var scenePhase
+    @Namespace private var tabNamespace
+    @State private var iconBounceCounts: [LioTab: Int] = [:]
+    @State private var haloExpanded = false
 
     var body: some View {
+        let breathingActive = LioFloatingTabBarMotion.shouldBreatheHalo(
+            selected: selection == .chat,
+            reduceMotion: reduceMotion,
+            isAppActive: scenePhase == .active
+        )
         HStack(spacing: LioGlassMetrics.tabGap) {
             HStack(spacing: 2) {
                 item(.trips, title: LioTabCopy.title(.trips, language: language), symbol: LioTabCopy.symbol(.trips))
@@ -470,7 +511,7 @@ struct LioFloatingTabBar: View {
             .frame(height: LioGlassMetrics.tabHeight)
             .lioFloatingSurface(Capsule(), interactive: true, style: .clear)
             .lioHandoffEntrance(.tabBar)
-            lioPill
+            lioPill(breathingActive: breathingActive)
                 .frame(width: LioGlassMetrics.askWidth, height: LioGlassMetrics.tabHeight)
                 .lioFloatingSurface(Capsule(), interactive: true, style: .clear)
                 .lioHandoffEntrance(.askLio)
@@ -478,11 +519,79 @@ struct LioFloatingTabBar: View {
         .lioFloatingGroup()
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .environment(\.lioHandoffFrame, handoff)
+        .onAppear { syncHalo(active: breathingActive) }
+        .onChange(of: breathingActive) { _, active in syncHalo(active: active) }
+    }
+
+    private func syncHalo(active: Bool) {
+        guard active else {
+            withAnimation(nil) { haloExpanded = false }
+            return
+        }
+        haloExpanded = false
+        withAnimation(LioFloatingTabBarMotion.haloBreathing) {
+            haloExpanded = true
+        }
     }
 
     private func select(_ tab: LioTab) {
+        haptics.play(.selection)
+        if !reduceMotion {
+            iconBounceCounts[tab, default: 0] += 1
+        }
         guard selection != tab else { return reselect(tab) }
-        withAnimation(LioTheme.Motion.animation(LioTheme.Motion.micro, reduceMotion: reduceMotion)) { selection = tab }
+        withAnimation(LioFloatingTabBarMotion.selectionAnimation(reduceMotion: reduceMotion)) {
+            selection = tab
+        }
+    }
+
+    @ViewBuilder
+    private var activeTabCapsule: some View {
+        let capsule = Capsule()
+            .fill(reduceTransparency ? LioTheme.surface : LioGlassPalette.selectedFill)
+            .overlay {
+                Capsule()
+                    .strokeBorder(
+                        reduceTransparency
+                            ? AnyShapeStyle(LioGlassPalette.ring)
+                            : AnyShapeStyle(
+                                LinearGradient(
+                                    colors: [LioGlassPalette.rimTop, LioGlassPalette.rimBottom],
+                                    startPoint: .top,
+                                    endPoint: .bottom
+                                )
+                            ),
+                        lineWidth: LioFloatingTabBarMotion.activeRimWidth
+                    )
+            }
+            .shadow(
+                color: reduceTransparency ? .clear : LioGlassPalette.shadow.opacity(0.65),
+                radius: LioFloatingTabBarMotion.activeShadowBlur,
+                y: 1
+            )
+            .padding(.vertical, 4)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+
+        if LioFloatingTabBarMotion.usesMatchedGeometry(reduceMotion: reduceMotion) {
+            capsule.matchedGeometryEffect(id: LioFloatingTabBarMotion.activePillID, in: tabNamespace)
+        } else {
+            capsule
+        }
+    }
+
+    @ViewBuilder
+    private func tabSymbol(_ symbol: String, tab: LioTab, selected: Bool) -> some View {
+        let image = Image(systemName: symbol)
+            .font(.system(size: 19, weight: selected ? .semibold : .regular))
+            .accessibilityHidden(true)
+            .frame(height: 22)
+            .padding(.top, 5)
+        if reduceMotion {
+            image
+        } else {
+            image.symbolEffect(.bounce.byLayer, value: iconBounceCounts[tab, default: 0])
+        }
     }
 
     private func item(_ tab: LioTab, title: String, symbol: String) -> some View {
@@ -490,11 +599,7 @@ struct LioFloatingTabBar: View {
         let color = selected ? LioGlassPalette.selected : LioGlassPalette.muted
         return Button { select(tab) } label: {
             VStack(spacing: 0) {
-                Image(systemName: symbol)
-                    .font(.system(size: 19, weight: selected ? .semibold : .regular))
-                    .accessibilityHidden(true)
-                    .frame(height: 22)
-                    .padding(.top, 5)
+                tabSymbol(symbol, tab: tab, selected: selected)
                 LioTabCaption(title: title, selected: selected, color: color)
                     .padding(.top, 1)
                 Capsule()
@@ -509,9 +614,7 @@ struct LioFloatingTabBar: View {
             .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity)
             .background {
                 if selected {
-                    Capsule()
-                        .fill(LioGlassPalette.selectedFill)
-                        .padding(.vertical, 4)
+                    activeTabCapsule
                 }
             }
             .contentShape(Rectangle())
@@ -523,13 +626,34 @@ struct LioFloatingTabBar: View {
         .accessibilityIdentifier(LioTabCopy.identifier(tab))
     }
 
-    private var lioPill: some View {
+    private func lioPill(breathingActive: Bool) -> some View {
         let selected = selection == .chat
         let title = LioTabCopy.title(.chat, language: language)
+        let haloScale = breathingActive && haloExpanded
+            ? LioFloatingTabBarMotion.haloPeakScale
+            : LioFloatingTabBarMotion.haloRestingScale
+        let haloOpacity = selected
+            ? (breathingActive && haloExpanded
+                ? LioFloatingTabBarMotion.haloPeakOpacity
+                : LioFloatingTabBarMotion.haloRestingOpacity)
+            : 0
         return Button { select(.chat) } label: {
             VStack(spacing: 0) {
                 LioPortrait(size: 28)
-                    .overlay { Circle().stroke(Color.white, lineWidth: 2).opacity(selected ? 1 : 0) }
+                    .scaleEffect(haloScale)
+                    .overlay {
+                        Circle()
+                            .stroke(Color.white, lineWidth: 2)
+                            .opacity(selected ? 1 : 0)
+                    }
+                    .background {
+                        Circle()
+                            .stroke(LioGlassPalette.rimTop, lineWidth: 1.5)
+                            .scaleEffect(haloScale * 1.12)
+                            .opacity(haloOpacity)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
                     .shadow(color: LioGlassPalette.shadow.opacity(selected ? 1 : 0), radius: LioGlassMetrics.portraitShadowBlur, y: 1)
                     .frame(height: 28)
                     .padding(.top, 4)
@@ -543,7 +667,7 @@ struct LioFloatingTabBar: View {
             .background {
                 if selected {
                     Capsule()
-                        .fill(LioGlassPalette.selectedFill)
+                        .fill(reduceTransparency ? LioTheme.surface : LioGlassPalette.selectedFill)
                         .padding(.vertical, 4)
                         .padding(.horizontal, 4)
                 }

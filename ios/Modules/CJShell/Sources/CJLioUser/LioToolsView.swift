@@ -146,7 +146,7 @@ struct LioToolsView: View {
                     .foregroundStyle(LioTheme.inkSecondary)
                     .padding(.horizontal, LioTheme.Spacing.sm)
                     .frame(minHeight: 44)
-                    .lioCard(Capsule())
+                    .lioElevatedCard(Capsule())
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("lio.tools.arrival.restore")
@@ -312,8 +312,8 @@ struct LioToolsView: View {
                 .padding(.vertical, 10)
                 .frame(maxWidth: .infinity, minHeight: 74, maxHeight: .infinity)
                 .opacity(isAvailable ? 1 : 0.65)
-                .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
-                .contentShape(Rectangle())
+                .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
+                .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
             }
         }
     }
@@ -340,7 +340,7 @@ struct LioToolsView: View {
             .padding(.horizontal, LioTheme.Spacing.xs)
             .padding(.vertical, LioTheme.Spacing.sm)
             .frame(maxWidth: .infinity)
-            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+            .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
             .accessibilityIdentifier("lio.tools.compact.grid")
         }
     }
@@ -550,7 +550,7 @@ struct LioToolsView: View {
                                           @ViewBuilder label: () -> Content) -> some View {
         NavigationLink(value: route, label: label)
             .contentShape(Rectangle())
-            .buttonStyle(LioToolCardStyle())
+            .buttonStyle(LioPressableCardStyle(haptic: .lightTap))
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(accessibilityLabel)
             .accessibilityAddTraits(.isButton)
@@ -609,8 +609,8 @@ struct LioToolCard: View {
         .multilineTextAlignment(.leading)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(LioTheme.Spacing.md)
-        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-        .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
+        .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
     }
 }
 
@@ -669,7 +669,7 @@ private struct LioPicksInlineEmptyRow: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+        .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
     }
 }
 
@@ -710,18 +710,6 @@ private struct LioPicksInlineCarousel<SeeMoreLink: View>: View {
         }
         .scrollTargetBehavior(.viewAligned)
         .accessibilityIdentifier("lio.tools.picks.carousel")
-    }
-}
-
-private struct LioToolCardStyle: ButtonStyle {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.97 : 1)
-            .opacity(configuration.isPressed ? 0.85 : 1)
-            .animation(LioTheme.Motion.animation(LioTheme.Motion.micro, reduceMotion: reduceMotion),
-                       value: configuration.isPressed)
     }
 }
 #endif
