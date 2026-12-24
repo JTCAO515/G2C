@@ -148,7 +148,8 @@ public struct LioColdStartValueCardView: View {
                 .foregroundStyle(LioTheme.inkSecondary)
                 .lioNumericStyle(value: safeIndex)
         }
-        .accessibilityHidden(true)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: "\(safeIndex + 1) / \(cards.count)"))
     }
 
     @ViewBuilder
@@ -185,7 +186,7 @@ public struct LioColdStartValueCardView: View {
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(LioTheme.ink)
                 .multilineTextAlignment(.center)
-                .frame(maxWidth: dynamicTypeSize.isAccessibilitySize ? .infinity : nil, minHeight: 44)
+                .frame(minWidth: 44, maxWidth: dynamicTypeSize.isAccessibilitySize ? .infinity : nil, minHeight: 44)
                 .padding(.horizontal, LioTheme.Spacing.md)
                 .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
                 .overlay {
@@ -306,7 +307,7 @@ public struct LioPermissionPrePromptView: View {
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(LioTheme.ink)
                 .multilineTextAlignment(.center)
-                .frame(maxWidth: dynamicTypeSize.isAccessibilitySize ? .infinity : nil, minHeight: 44)
+                .frame(minWidth: 44, maxWidth: dynamicTypeSize.isAccessibilitySize ? .infinity : nil, minHeight: 44)
                 .padding(.horizontal, LioTheme.Spacing.md)
                 .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
                 .overlay {
@@ -333,7 +334,6 @@ public struct LioColdStartRecoveryView: View {
 
     @State private var remainingSeconds = 0
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     public init(
@@ -525,21 +525,13 @@ public struct LioColdStartRecoveryView: View {
 
     private func runCountdownIfNeeded() async {
         let initial = state.descriptor(for: language).initialCountdownSeconds
-        if let animation = LioTheme.Motion.animation(LioTheme.Motion.micro, reduceMotion: reduceMotion) {
-            withAnimation(animation) { remainingSeconds = initial }
-        } else {
-            remainingSeconds = initial
-        }
+        remainingSeconds = initial
         guard initial > 0 else { return }
         while remainingSeconds > 0 {
             try? await Task.sleep(for: .seconds(1))
             guard !Task.isCancelled else { return }
             let next = max(0, remainingSeconds - 1)
-            if let animation = LioTheme.Motion.animation(LioTheme.Motion.micro, reduceMotion: reduceMotion) {
-                withAnimation(animation) { remainingSeconds = next }
-            } else {
-                remainingSeconds = next
-            }
+            remainingSeconds = next
         }
     }
 }

@@ -138,6 +138,8 @@ struct LioColdStartRecoveryTests {
         #expect(LioColdStartCopySafety.violations(in: "Todo lo offline sigue disponible.").isEmpty)
         #expect(LioColdStartCopySafety.violations(in: "TODO: replace copy").contains("TODO"))
         #expect(LioColdStartCopySafety.violations(in: "Error 503 service_budget_paused").contains("503"))
+        #expect(LioColdStartCopySafety.violations(in: "free_daily_quota_exceeded").contains("free_daily_quota_exceeded"))
+        #expect(LioColdStartCopySafety.violations(in: "free_rpm_limit_exceeded").contains("free_rpm_limit_exceeded"))
     }
 
     // MARK: - 2. Permission Timing Guard State Machine
@@ -227,6 +229,25 @@ struct LioColdStartRecoveryTests {
         #expect(guardState.state(for: .locationWhenInUse) == .idle)
     }
 
+    @Test func decliningAfterReadyToRequestSystemClearsApprovalAndEntersCooldown() {
+        var guardState = LioPermissionTimingGuard(declineCooldown: 600)
+        let t0 = Date(timeIntervalSince1970: 1_766_600_000)
+
+        let prompt = guardState.beginPrePrompt(.locationWhenInUse, scene: .nearbyPlaceLookup, now: t0)
+        guard case .showPrePrompt = prompt else {
+            Issue.record("Expected .showPrePrompt, got \(prompt)")
+            return
+        }
+        #expect(guardState.recordUserConsent(.locationWhenInUse, scene: .nearbyPlaceLookup, accepted: true, now: t0) == .allowSystemPrompt)
+        #expect(guardState.canPresentSystemPrompt(for: .locationWhenInUse, in: .nearbyPlaceLookup))
+
+        let declined = guardState.recordUserConsent(.locationWhenInUse, scene: .nearbyPlaceLookup, accepted: false, now: t0)
+        let retryAt = t0.addingTimeInterval(600)
+        #expect(declined == .blockedCooldown(retryAt: retryAt))
+        #expect(guardState.state(for: .locationWhenInUse) == .declinedByUser(scene: .nearbyPlaceLookup, cooledDownUntil: retryAt))
+        #expect(!guardState.canPresentSystemPrompt(for: .locationWhenInUse, in: .nearbyPlaceLookup))
+    }
+
     // MARK: - 3. Recovery State Classification, Clamping & Offline Fallback Tools
 
     @Test func retryAfterClampingAndHeaderParsingAreSafe() {
@@ -258,6 +279,9 @@ struct LioColdStartRecoveryTests {
         #expect(LioRecoveryState.classify(httpStatus: 429, retryAfterHeader: "2") == .rateLimited(retryAfterSeconds: 5))
         #expect(LioRecoveryState.classify(httpStatus: 429, retryAfterHeader: "900") == .rateLimited(retryAfterSeconds: 300))
         #expect(LioRecoveryState.classify(httpStatus: 429, retryAfterHeader: "invalid") == .rateLimited(retryAfterSeconds: 30))
+        #expect(LioRecoveryState.classify(httpStatus: 429, errorCode: "free_daily_quota_exceeded") == .freeQuotaExhausted)
+        #expect(LioRecoveryState.classify(httpStatus: 429, errorCode: "free_rpm_limit_exceeded") == .rateLimited(retryAfterSeconds: 30))
+        #expect(LioRecoveryState.classify(httpStatus: nil, errorCode: "free_rpm_limit_exceeded") == .rateLimited(retryAfterSeconds: 30))
         #expect(LioRecoveryState.classify(httpStatus: 429, errorCode: "free_quota_exhausted") == .freeQuotaExhausted)
         #expect(LioRecoveryState.classify(httpStatus: 200) == nil)
         #expect(LioRecoveryState.classify(httpStatus: 401) == nil)

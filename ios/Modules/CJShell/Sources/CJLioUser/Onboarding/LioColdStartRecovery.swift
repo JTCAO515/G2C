@@ -434,7 +434,7 @@ public struct LioPermissionPrePromptCopy: Equatable, Hashable, Sendable {
                 en: "Alerts you ahead of your planned 240h transit or visa-free departure date.",
                 zh: "在你设定的 240h 过境或免签离境日期前提前提醒。",
                 fr: "Vous alerte avant la date limite prévue pour votre séjour 240h.",
-                ja: "予定している240時間滞在や免査証の出発日前に余裕をもって通知します。",
+                ja: "予定している240時間滞在やビザ免除の出発日前に余裕をもって通知します。",
                 ru: "Предупредит заранее до плановой даты выезда по сроку 240 часов.",
                 es: "Te avisa con antelación antes de la fecha límite de tu estancia de 240h.",
                 ko: "설정한 240시간 경유·무비자 출국 기한 전에 미리 알려줘요."
@@ -582,6 +582,13 @@ public struct LioPermissionTimingGuard: Equatable, Sendable {
         }
         if case .systemPromptDispatched = state(for: permission) {
             return .alreadyDispatched
+        }
+        if case .readyToRequestSystem(let approvedScene) = state(for: permission),
+           approvedScene == scene,
+           !accepted {
+            let retryAt = now.addingTimeInterval(declineCooldown)
+            states[permission] = .declinedByUser(scene: scene, cooledDownUntil: retryAt)
+            return .blockedCooldown(retryAt: retryAt)
         }
         guard case .prePromptPresented(let activeScene) = state(for: permission),
               activeScene == scene else {
@@ -844,10 +851,12 @@ public enum LioRecoveryState: Equatable, Hashable, Sendable {
         if normalizedCode == "service_budget_paused" {
             return .budgetPaused
         }
-        if normalizedCode == "free_quota_exhausted" || normalizedCode == "quota_exhausted" {
+        if normalizedCode == "free_daily_quota_exceeded"
+            || normalizedCode == "free_quota_exhausted"
+            || normalizedCode == "quota_exhausted" {
             return .freeQuotaExhausted
         }
-        if httpStatus == 429 {
+        if httpStatus == 429 || normalizedCode == "free_rpm_limit_exceeded" {
             let parsed = LioRecoveryTiming.parseRetryAfterHeader(retryAfterHeader)
             return .rateLimited(retryAfterSeconds: LioRecoveryTiming.clampedRetryAfterSeconds(parsed))
         }
@@ -1071,7 +1080,7 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
                 en: "Live answers will refresh on your next allowance window. Meanwhile, all local safety cards and trip guides remain completely free and offline.",
                 zh: "实时问答会在下一个周期恢复。在此之前，司机卡、过敏卡、防骗预警和停留倒计时都可以继续免费离线使用。",
                 fr: "Les réponses en direct reprendront au prochain renouvellement. En attendant, toutes vos cartes locales restent gratuites et hors ligne.",
-                ja: "リアルタイム案内は次回の回復タイミングで再開します。それまでの間も、ローカルの安心カードは無料でずっと使えます。",
+                ja: "リアルタイム案内は次回の回復タイミングで再開します。それまでの間も、端末に保存された安心カードは無料でずっと使えます。",
                 ru: "Живые ответы снова станут доступны в следующем периоде. Пока что все локальные карточки полностью бесплатны и работают офлайн.",
                 es: "Las respuestas en directo volverán en el próximo periodo. Mientras tanto, todas tus tarjetas locales siguen gratis y sin conexión.",
                 ko: "실시간 답변은 다음 충전 시점에 다시 열려요. 그동안에도 기기에 저장된 안전 카드는 무료로 계속 사용할 수 있어요."
@@ -1091,7 +1100,7 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
             LioTripLocaleCopy.pick(
                 language,
                 en: "To keep service reliable for everyone, live guide replies are briefly paused. Every offline card, safety guide, and metro map still works right here.",
-                zh: "为了保障整体服务稳定，实时问答暂时暂停。你依然可以正常使用司机卡、过敏卡、防骗预警、240h 倒计时和离线地铁图。",
+                zh: "为了保障整体服务稳定，实时问答已暂时停用。你依然可以正常使用司机卡、过敏卡、防骗预警、240h 倒计时和离线地铁图。",
                 fr: "Pour préserver la fiabilité du service, les réponses en direct sont momentanément suspendues. Vos cartes et plans hors ligne restent disponibles.",
                 ja: "サービスの安定を守るため、リアルタイム案内を一時的に止めています。運転手カード・安全ガイド・地下鉄マップは引き続き使えます。",
                 ru: "Чтобы сохранить стабильность сервиса, живые ответы временно на паузе. Все карточки, памятки и схемы метро продолжают работать.",
@@ -1162,7 +1171,8 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
 public enum LioColdStartCopySafety {
     public static let forbiddenSubstrings: [String] = [
         "503", "429", "500", "502", "504",
-        "service_budget_paused", "free_quota_exhausted", "quota_exhausted", "rate_limit",
+        "service_budget_paused", "free_daily_quota_exceeded", "free_rpm_limit_exceeded",
+        "free_quota_exhausted", "quota_exhausted", "rate_limit",
         "traceback", "exception", "openai", "gemini", "deepseek", "supabase",
         "bearer ", "{{", "}}", "%@", "%d", "lorem ipsum", "placeholder"
     ]
