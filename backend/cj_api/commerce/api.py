@@ -18,7 +18,7 @@ Security & compliance invariants:
 """
 from collections import deque
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import os
 import secrets
 import threading
@@ -63,6 +63,7 @@ from .registry import (
     PRODUCT_CATEGORY_SWITCH,
     ProductType,
 )
+from .payments.supplier_sdk import ReceiptDeduplicator
 from .suppliers.esim.base import (
     DEFAULT_ESIM_COMPATIBILITY,
     EsimSupplierAdapter,
@@ -75,6 +76,36 @@ from .suppliers.esim.base import (
     SupplierTimeoutUnknownError,
     normalize_exit_region,
     validate_currency,
+)
+from .suppliers.hotels.base import (
+    HotelBookingRejectedError,
+    HotelPaymentContractError,
+    HotelRateOffer,
+    HotelSearchQuery,
+    HotelSupplierAdapter,
+    HotelSupplierError,
+    LateArrivalNoteRequiredError,
+    LookToBookGuard,
+    LookToBookQueryError,
+    LookToBookRateLimitError,
+)
+from .suppliers.logistics.sf_express import (
+    DeliveryWindowViolationError,
+    DomesticLuggageRequest,
+    InternationalParcelRequest,
+    LogisticsError,
+    LogisticsPiiError,
+    LogisticsValidationError,
+    SUPPLIER_ID_DOMESTIC,
+    SUPPLIER_ID_INTERNATIONAL,
+    SfExpressAdapter,
+)
+from .suppliers.transfers.base import (
+    FlightArrivalInfo,
+    TransferSearchQuery,
+    TransferSupplierAdapter,
+    TransferSupplierError,
+    TransferValidationError,
 )
 
 ALLOWED_PRODUCT_TYPES: frozenset[str] = frozenset(PRODUCT_CATEGORY_SWITCH.keys())
@@ -108,6 +139,10 @@ class SlidingWindowRateLimiter:
             'esim_orders': (15, 60.0),
             'orders_read': (60, 60.0),
             'orders_refund': (10, 60.0),
+            'hotel_search': (10, 60.0),
+            'hotel_prebook': (15, 60.0),
+            'transfer_search': (20, 60.0),
+            'logistics_quote': (20, 60.0),
         })
         self._clock = clock
         self._lock = threading.Lock()
@@ -186,6 +221,11 @@ class CommerceServices:
     order_repo: OrderRepository = field(default_factory=InMemoryOrderRepository)
     ledger_service: LedgerService | None = None
     esim_adapters: Mapping[str, EsimSupplierAdapter] = field(default_factory=dict)
+    hotel_adapters: Mapping[str, HotelSupplierAdapter] = field(default_factory=dict)
+    transfer_adapters: Mapping[str, TransferSupplierAdapter] = field(default_factory=dict)
+    logistics_adapters: Mapping[str, SfExpressAdapter] = field(default_factory=dict)
+    look_to_book_guard: LookToBookGuard = field(default_factory=LookToBookGuard)
+    receipt_deduplicator: ReceiptDeduplicator = field(default_factory=ReceiptDeduplicator)
     stripe_client: StripeCheckoutClient | None = None
     click_recorder: ClickRecorder | None = None
     capability_registry: CapabilityRegistry = field(default_factory=CapabilityRegistry)
@@ -228,6 +268,87 @@ class AffiliateResolveRequest(BaseModel):
     venue_id: str | None = Field(default=None, max_length=128)
     venue_name: str | None = Field(default=None, max_length=256)
     session_seed: str | None = Field(default=None, max_length=256)
+
+
+class HotelRatesSearchRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    supplier_id: str = Field(default='nuitee_liteapi', min_length=1, max_length=64)
+    legal_entity: LegalEntity = 'HK'
+    session_id: str = Field(min_length=1, max_length=128)
+    city: str = Field(min_length=1, max_length=100)
+    country_code: str = Field(default='CN', min_length=2, max_length=2)
+    checkin: date
+    checkout: date
+    adults: int = Field(ge=1, le=50)
+    children: int = Field(default=0, ge=0, le=50)
+    currency: str = Field(default='USD', min_length=3, max_length=3)
+    estimated_arrival_local_time: str | None = Field(default=None, max_length=16)
+    late_arrival_note: str | None = Field(default=None, max_length=500)
+    margin_bps: int | None = Field(default=None, ge=0, le=5000)
+
+
+class HotelPrebookRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    client_request_id: str = Field(min_length=1, max_length=128)
+    offer_id: str = Field(min_length=1, max_length=128)
+    supplier_id: str = Field(default='nuitee_liteapi', min_length=1, max_length=64)
+    legal_entity: LegalEntity = 'HK'
+    late_arrival_note: str | None = Field(default=None, max_length=500)
+
+
+class TransferSearchRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    supplier_id: str = Field(default='mozio', min_length=1, max_length=64)
+    legal_entity: LegalEntity = 'HK'
+    airport_code: str = Field(min_length=3, max_length=3)
+    dropoff_area: str = Field(min_length=1, max_length=200)
+    direction: Literal['airport_to_city', 'city_to_airport'] = 'airport_to_city'
+    flight_number: str = Field(min_length=2, max_length=16)
+    departure_date: date | None = None
+    arrival_date: date
+    arrival_local_time: str = Field(min_length=4, max_length=8)
+    crosses_midnight: bool = False
+    passengers: int = Field(ge=1, le=16)
+    luggage_pieces: int = Field(ge=0, le=24)
+    currency: str = Field(default='USD', min_length=3, max_length=3)
+    requires_non_cn_phone_support: bool = True
+
+
+class DomesticLuggageQuoteRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    supplier_id: str = Field(default=SUPPLIER_ID_DOMESTIC, min_length=1, max_length=64)
+    origin_city: str = Field(min_length=1, max_length=64)
+    destination_city: str = Field(min_length=1, max_length=64)
+    sender_location_name: str = Field(min_length=1, max_length=160)
+    receiver_location_name: str = Field(min_length=1, max_length=160)
+    sender_handover_note: str = Field(min_length=1, max_length=300)
+    receiver_handover_note: str = Field(min_length=1, max_length=300)
+    bag_count: int = Field(ge=1, le=20)
+    total_weight_kg: float = Field(gt=0, le=70.0)
+    pickup_at: datetime
+    promised_delivery_at: datetime
+    checkout_at: datetime
+    remark: str = Field(default='', max_length=300)
+    currency: str = Field(default='CNY', min_length=3, max_length=3)
+
+
+class InternationalParcelQuoteRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    supplier_id: str = Field(default=SUPPLIER_ID_INTERNATIONAL, min_length=1, max_length=64)
+    origin_city: str = Field(min_length=1, max_length=64)
+    destination_country: str = Field(min_length=2, max_length=2)
+    weight_kg: float = Field(gt=0, le=70.0)
+    declared_category: str = Field(min_length=1, max_length=80)
+    item_description: str = Field(min_length=1, max_length=300)
+    declared_value_minor: int = Field(ge=0)
+    currency: str = Field(default='CNY', min_length=3, max_length=3)
+    sender_handover_note: str = Field(default='', max_length=300)
+    remark: str = Field(default='', max_length=300)
 
 
 def _require_caller(services: CommerceServices, request: Request) -> CallerIdentity:
@@ -815,6 +936,319 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         order = services.order_repo.transition_order(order.order_id, target, entitlement_payload=ent, now=now)
         _reverse_order_commissions(services.ledger_service, order=order, refunded_minor=refunded_minor, now=now)
         return JSONResponse(status_code=200, content=_serialize_order(order))
+
+    hotel_offer_lock = threading.Lock()
+    hotel_offer_cache: dict[str, tuple[str, HotelRateOffer]] = {}
+
+    def _store_hotel_offer(quote_id: str, owner_id: str, offer: HotelRateOffer) -> None:
+        with hotel_offer_lock:
+            if len(hotel_offer_cache) >= 2048:
+                oldest = next(iter(hotel_offer_cache))
+                hotel_offer_cache.pop(oldest, None)
+            hotel_offer_cache[quote_id] = (owner_id, offer)
+
+    def _find_hotel_offer(owner_id: str, *, is_admin: bool, offer_id: str, supplier_id: str) -> HotelRateOffer | None:
+        with hotel_offer_lock:
+            for cached_owner, candidate in hotel_offer_cache.values():
+                if (
+                    (is_admin or cached_owner == owner_id)
+                    and candidate.offer_id == offer_id
+                    and candidate.supplier_id == supplier_id
+                ):
+                    return candidate
+        return None
+
+    @app.post('/v1/commerce/hotels/rates')
+    def search_hotel_rates(request: Request, body: HotelRatesSearchRequest) -> dict[str, object]:
+        caller = _require_caller(services, request)
+        _enforce_rate_limit(services, 'hotel_search', caller.user_id)
+        switches = CommerceSwitches.from_env(services.env_provider())
+        if not services.capability_registry.is_action_allowed(
+            body.supplier_id,
+            'hotel',
+            _CHANNEL_IOS_NATIVE,
+            body.legal_entity,
+            'search',
+            switches=switches,
+            has_existing_order=False,
+        ):
+            raise HTTPException(
+                status_code=503,
+                detail=_new_sale_denial_detail(
+                    switches,
+                    category_on=switches.hotel_enabled,
+                    supplier_id=body.supplier_id,
+                ),
+            )
+        adapter = services.hotel_adapters.get(body.supplier_id)
+        if adapter is None:
+            raise HTTPException(status_code=503, detail='hotel_supplier_not_configured')
+        try:
+            query = HotelSearchQuery(
+                city=body.city,
+                checkin=body.checkin,
+                checkout=body.checkout,
+                adults=body.adults,
+                children=body.children,
+                currency=body.currency,
+                country_code=body.country_code,
+                estimated_arrival_local_time=body.estimated_arrival_local_time,
+                late_arrival_note=body.late_arrival_note,
+            )
+            offers = adapter.search_rates(
+                query,
+                session_id=body.session_id,
+                subject_id=caller.user_id,
+                margin_bps=body.margin_bps,
+            )
+        except LookToBookRateLimitError as exc:
+            raise HTTPException(
+                status_code=429,
+                detail='look_to_book_rate_limit_exceeded',
+                headers={'Retry-After': str(exc.retry_after_seconds)},
+            ) from exc
+        except SupplierNotConfiguredError as exc:
+            raise HTTPException(status_code=503, detail='hotel_supplier_not_configured') from exc
+        except (LookToBookQueryError, LateArrivalNoteRequiredError, SensitiveDataError, ValueError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        except (HotelSupplierError, EsimSupplierError) as exc:
+            raise HTTPException(status_code=502, detail='hotel_supplier_unavailable') from exc
+
+        now = services.clock()
+        items: list[dict[str, object]] = []
+        for offer in offers:
+            quote_id = 'qh_' + secrets.token_hex(12)
+            quote = offer.to_quote(quote_id=quote_id)
+            disclosure = build_disclosure_snapshot(quote, now=now)
+            _store_hotel_offer(quote_id, caller.user_id, offer)
+            row = offer.to_dict(quote_id=quote_id)
+            row['disclosure'] = disclosure
+            items.append(row)
+        return {
+            'supplier_id': body.supplier_id,
+            'legal_entity': body.legal_entity,
+            'currency': query.currency,
+            'late_arrival_risk': query.late_arrival_risk,
+            'offers': items,
+        }
+
+    @app.post('/v1/commerce/hotels/prebook')
+    def prebook_hotel(request: Request, body: HotelPrebookRequest) -> dict[str, object]:
+        caller = _require_caller(services, request)
+        _enforce_rate_limit(services, 'hotel_prebook', caller.user_id)
+        switches = CommerceSwitches.from_env(services.env_provider())
+        if not services.capability_registry.is_action_allowed(
+            body.supplier_id,
+            'hotel',
+            _CHANNEL_IOS_NATIVE,
+            body.legal_entity,
+            'hold',
+            switches=switches,
+            has_existing_order=False,
+        ):
+            raise HTTPException(
+                status_code=503,
+                detail=_new_sale_denial_detail(
+                    switches,
+                    category_on=switches.hotel_enabled,
+                    supplier_id=body.supplier_id,
+                ),
+            )
+        adapter = services.hotel_adapters.get(body.supplier_id)
+        if adapter is None:
+            raise HTTPException(status_code=503, detail='hotel_supplier_not_configured')
+        matched_offer = _find_hotel_offer(
+            caller.user_id,
+            is_admin=caller.is_admin,
+            offer_id=body.offer_id,
+            supplier_id=body.supplier_id,
+        )
+        if matched_offer is None:
+            raise HTTPException(status_code=404, detail='hotel_offer_not_found')
+        try:
+            result = adapter.prebook(
+                matched_offer,
+                client_request_id=body.client_request_id,
+                late_arrival_note=body.late_arrival_note,
+            )
+        except SupplierNotConfiguredError as exc:
+            raise HTTPException(status_code=503, detail='hotel_supplier_not_configured') from exc
+        except SupplierTimeoutUnknownError as exc:
+            raise HTTPException(status_code=504, detail='hotel_prebook_unknown_reconcile_required') from exc
+        except (LateArrivalNoteRequiredError, HotelPaymentContractError, SensitiveDataError, ValueError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        except HotelBookingRejectedError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        except (HotelSupplierError, EsimSupplierError) as exc:
+            raise HTTPException(status_code=502, detail='hotel_supplier_unavailable') from exc
+        return result.to_dict()
+
+    @app.post('/v1/commerce/transfers/search')
+    def search_transfers(request: Request, body: TransferSearchRequest) -> dict[str, object]:
+        caller = _require_caller(services, request)
+        _enforce_rate_limit(services, 'transfer_search', caller.user_id)
+        switches = CommerceSwitches.from_env(services.env_provider())
+        if not services.capability_registry.is_action_allowed(
+            body.supplier_id,
+            'transfer',
+            _CHANNEL_IOS_NATIVE,
+            body.legal_entity,
+            'search',
+            switches=switches,
+            has_existing_order=False,
+        ):
+            raise HTTPException(
+                status_code=503,
+                detail=_new_sale_denial_detail(
+                    switches,
+                    category_on=switches.transport_enabled,
+                    supplier_id=body.supplier_id,
+                ),
+            )
+        adapter = services.transfer_adapters.get(body.supplier_id)
+        if adapter is None:
+            raise HTTPException(status_code=503, detail='transfer_supplier_not_configured')
+        try:
+            flight = FlightArrivalInfo(
+                flight_number=body.flight_number,
+                departure_date=body.departure_date,
+                arrival_date=body.arrival_date,
+                arrival_local_time=body.arrival_local_time,
+                crosses_midnight=body.crosses_midnight,
+            )
+            query = TransferSearchQuery(
+                airport_code=body.airport_code,
+                dropoff_area=body.dropoff_area,
+                direction=body.direction,
+                flight=flight,
+                passengers=body.passengers,
+                luggage_pieces=body.luggage_pieces,
+                currency=body.currency,
+                requires_non_cn_phone_support=body.requires_non_cn_phone_support,
+            )
+            offers = adapter.search_transfers(query)
+        except SupplierNotConfiguredError as exc:
+            raise HTTPException(status_code=503, detail='transfer_supplier_not_configured') from exc
+        except (TransferValidationError, SensitiveDataError, ValueError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        except (TransferSupplierError, EsimSupplierError) as exc:
+            raise HTTPException(status_code=502, detail='transfer_supplier_unavailable') from exc
+
+        now = services.clock()
+        items = []
+        for offer in offers:
+            quote_id = 'qt_' + secrets.token_hex(12)
+            row = offer.to_dict(quote_id=quote_id)
+            row['disclosure'] = build_disclosure_snapshot(offer.to_quote(quote_id=quote_id), now=now)
+            items.append(row)
+        return {
+            'supplier_id': body.supplier_id,
+            'legal_entity': body.legal_entity,
+            'currency': query.currency,
+            'offers': items,
+        }
+
+    @app.post('/v1/commerce/logistics/domestic-luggage/quote')
+    def quote_domestic_luggage(request: Request, body: DomesticLuggageQuoteRequest) -> dict[str, object]:
+        caller = _require_caller(services, request)
+        _enforce_rate_limit(services, 'logistics_quote', caller.user_id)
+        switches = CommerceSwitches.from_env(services.env_provider())
+        if not services.capability_registry.is_action_allowed(
+            body.supplier_id,
+            'luggage_delivery',
+            _CHANNEL_IOS_NATIVE,
+            'CN_GZ',
+            'quote',
+            switches=switches,
+            has_existing_order=False,
+        ):
+            raise HTTPException(
+                status_code=503,
+                detail=_new_sale_denial_detail(
+                    switches,
+                    category_on=switches.logistics_enabled,
+                    supplier_id=body.supplier_id,
+                ),
+            )
+        adapter = services.logistics_adapters.get(body.supplier_id)
+        if adapter is None:
+            raise HTTPException(status_code=503, detail='logistics_supplier_not_configured')
+        try:
+            req = DomesticLuggageRequest(
+                origin_city=body.origin_city,
+                destination_city=body.destination_city,
+                sender_location_name=body.sender_location_name,
+                receiver_location_name=body.receiver_location_name,
+                sender_handover_note=body.sender_handover_note,
+                receiver_handover_note=body.receiver_handover_note,
+                bag_count=body.bag_count,
+                total_weight_kg=body.total_weight_kg,
+                pickup_at=body.pickup_at,
+                promised_delivery_at=body.promised_delivery_at,
+                checkout_at=body.checkout_at,
+                remark=body.remark,
+                currency=body.currency,
+            )
+            quote = adapter.quote_domestic_luggage(req)
+        except SupplierNotConfiguredError as exc:
+            raise HTTPException(status_code=503, detail='logistics_supplier_not_configured') from exc
+        except (DeliveryWindowViolationError, LogisticsPiiError, LogisticsValidationError, SensitiveDataError, ValueError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        except (LogisticsError, EsimSupplierError) as exc:
+            raise HTTPException(status_code=502, detail='logistics_supplier_unavailable') from exc
+
+        payload = quote.to_dict()
+        payload['disclosure'] = build_disclosure_snapshot(quote.to_quote(), now=services.clock())
+        return payload
+
+    @app.post('/v1/commerce/logistics/international/quote')
+    def quote_international_parcel(request: Request, body: InternationalParcelQuoteRequest) -> dict[str, object]:
+        caller = _require_caller(services, request)
+        _enforce_rate_limit(services, 'logistics_quote', caller.user_id)
+        switches = CommerceSwitches.from_env(services.env_provider())
+        if not services.capability_registry.is_action_allowed(
+            body.supplier_id,
+            'parcel_export',
+            _CHANNEL_IOS_NATIVE,
+            'CN_GZ',
+            'quote',
+            switches=switches,
+            has_existing_order=False,
+        ):
+            raise HTTPException(
+                status_code=503,
+                detail=_new_sale_denial_detail(
+                    switches,
+                    category_on=switches.logistics_enabled,
+                    supplier_id=body.supplier_id,
+                ),
+            )
+        adapter = services.logistics_adapters.get(body.supplier_id)
+        if adapter is None:
+            raise HTTPException(status_code=503, detail='logistics_supplier_not_configured')
+        try:
+            req = InternationalParcelRequest(
+                origin_city=body.origin_city,
+                destination_country=body.destination_country,
+                weight_kg=body.weight_kg,
+                declared_category=body.declared_category,
+                item_description=body.item_description,
+                declared_value_minor=body.declared_value_minor,
+                currency=body.currency,
+                sender_handover_note=body.sender_handover_note,
+                remark=body.remark,
+            )
+            quote = adapter.quote_international_parcel(req)
+        except SupplierNotConfiguredError as exc:
+            raise HTTPException(status_code=503, detail='logistics_supplier_not_configured') from exc
+        except (LogisticsPiiError, LogisticsValidationError, SensitiveDataError, ValueError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        except (LogisticsError, EsimSupplierError) as exc:
+            raise HTTPException(status_code=502, detail='logistics_supplier_unavailable') from exc
+
+        payload = quote.to_dict()
+        payload['disclosure'] = build_disclosure_snapshot(quote.to_quote(), now=services.clock())
+        return payload
 
     @app.post('/v1/commerce/affiliate/resolve')
     def resolve_affiliate(request: Request, body: AffiliateResolveRequest) -> dict[str, object]:

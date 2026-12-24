@@ -146,6 +146,9 @@ DEFAULT_CAPABILITY_MATRIX: Mapping[CapabilityKey, CapabilityRule] = {
     CapabilityKey('mozio', 'transfer', 'ios_native', 'HK'): CapabilityRule(
         'L2', 'Mozio', _L2_ACTIONS, 'Airport transfer L2/L3 slot',
     ),
+    CapabilityKey('klook', 'transfer', 'ios_native', 'HK'): CapabilityRule(
+        'L2', 'Klook', _L2_ACTIONS, 'Klook airport transfers L2 slot',
+    ),
     CapabilityKey('cover_genius', 'insurance', 'ios_native', 'HK'): CapabilityRule(
         'L2', 'Cover Genius', _L2_ACTIONS, 'Embedded travel insurance slot',
     ),
@@ -192,8 +195,14 @@ DEFAULT_CAPABILITY_MATRIX: Mapping[CapabilityKey, CapabilityRule] = {
     CapabilityKey('tongcheng_hopegoo', 'hotel', 'in_app_safari', 'CN_GZ'): CapabilityRule(
         'L1', 'HopeGoo', _L1_ACTIONS,
     ),
+    CapabilityKey('tongcheng_hopegoo', 'hotel', 'ios_native', 'CN_GZ'): CapabilityRule(
+        'L2', 'HopeGoo', _L2_ACTIONS, 'Tongcheng / HopeGoo CN_GZ hotel API slot',
+    ),
     CapabilityKey('ctrip_ttd', 'attraction_ticket', 'ios_native', 'CN_GZ'): CapabilityRule(
         'L2', 'Trip.com Group', _L2_ACTIONS,
+    ),
+    CapabilityKey('ctrip_ttd', 'transfer', 'ios_native', 'CN_GZ'): CapabilityRule(
+        'L2', 'Trip.com Group', _L2_ACTIONS, 'Ctrip TTD airport transfers L2 slot',
     ),
     CapabilityKey('meituan_affiliate', 'local_guide', 'in_app_safari', 'CN_GZ'): CapabilityRule(
         'L1', 'Meituan', _L1_ACTIONS,
