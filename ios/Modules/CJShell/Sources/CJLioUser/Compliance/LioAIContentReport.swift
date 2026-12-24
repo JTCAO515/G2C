@@ -456,6 +456,61 @@ public enum LioAIContentReportCopy {
              ru: "Невозможно отправить жалобу: отсутствует ID сообщения.",
              es: "No se puede informar ahora mismo porque falta el ID del mensaje.")
     }
+
+    public static func persistenceFailedTitle(_ l: LioLanguage) -> String {
+        pick(l,
+             en: "Could not save report",
+             zh: "未能保存举报记录",
+             fr: "Impossible d’enregistrer",
+             ja: "報告を保存できませんでした",
+             ko: "신고를 저장할 수 없음",
+             ru: "Не удалось сохранить жалобу",
+             es: "No se pudo guardar el informe")
+    }
+
+    public static func persistenceFailedBody(_ l: LioLanguage) -> String {
+        pick(l,
+             en: "This report could not be sent or saved on your device. Please check available storage and try again.",
+             zh: "该举报未能发送，也未能保存到本机。请检查可用存储空间后重试。",
+             fr: "Ce signalement n’a pu être ni envoyé ni enregistré sur votre appareil. Vérifiez l’espace libre puis réessayez.",
+             ja: "この報告は送信も端末への保存もできませんでした。空き容量を確認して再試行してください。",
+             ko: "이 신고를 전송하거나 기기에 저장하지 못했습니다. 저장 공간을 확인한 뒤 다시 시도해 주세요.",
+             ru: "Не удалось отправить или сохранить жалобу на устройстве. Проверьте свободную память и повторите попытку.",
+             es: "No se pudo enviar ni guardar el informe en tu dispositivo. Revisa el espacio disponible e inténtalo de nuevo.")
+    }
+
+    public static func cancelledBody(_ l: LioLanguage) -> String {
+        pick(l,
+             en: "This report submission was cancelled because local report data was cleared.",
+             zh: "本机举报记录已被清空，此次提交已取消。",
+             fr: "L’envoi du signalement a été annulé car les données locales ont été effacées.",
+             ja: "端末の報告データが消去されたため、送信はキャンセルされました。",
+             ko: "기기의 신고 기록이 지워져 제출이 취소되었습니다.",
+             ru: "Отправка отменена, так как локальные данные жалоб были очищены.",
+             es: "El envío se canceló porque se borraron los datos locales de informes.")
+    }
+
+    public static func noteByteLimitHint(_ l: LioLanguage) -> String {
+        pick(l,
+             en: "Approaching the 2,000-byte limit for multi-byte characters or emoji.",
+             zh: "多字节字符或表情符号接近 2,000 字节上限。",
+             fr: "Limite de 2 000 octets bientôt atteinte (caractères multioctets ou émojis).",
+             ja: "マルチバイト文字または絵文字が 2,000 バイトの上限に近づいています。",
+             ko: "멀티바이트 문자 또는 이모지가 2,000바이트 한도에 가까워졌습니다.",
+             ru: "Приближение к лимиту 2 000 байт для многобайтовых символов и эмодзи.",
+             es: "Cerca del límite de 2.000 bytes para caracteres multibyte o emojis.")
+    }
+
+    public static func noteByteTruncatedHint(_ l: LioLanguage) -> String {
+        pick(l,
+             en: "Shortened to fit the 2,000-byte limit.",
+             zh: "已自动截断以符合 2,000 字节上限。",
+             fr: "Raccourci pour respecter la limite de 2 000 octets.",
+             ja: "2,000 バイトの上限に合わせて短縮しました。",
+             ko: "2,000바이트 한도에 맞춰 자동으로 줄였습니다.",
+             ru: "Сокращено до лимита 2 000 байт.",
+             es: "Recortado para ajustarse al límite de 2.000 bytes.")
+    }
 }
 
 // MARK: - Sanitizer & PII Redaction
@@ -473,18 +528,28 @@ public enum LioAIContentReportSanitizer {
     public static let phonePlaceholder = "[REDACTED_PHONE]"
     public static let secretPlaceholder = "[REDACTED_SECRET]"
 
-    // Precompiled regular expressions (ASCII / numeric safe, zero ReDoS nesting).
+    // Precompiled regular expressions (ASCII / numeric safe after NFKC normalization, zero ReDoS nesting).
     private static let secretPatterns: [NSRegularExpression] = [
         regex(#"(?i)\bbearer\s+[A-Za-z0-9._\-]{8,}"#),
-        regex(#"\bsk-[A-Za-z0-9_\-]{8,}"#),
+        // Bare three-part JWTs (header.payload.signature).
+        regex(#"\beyJ[A-Za-z0-9_\-]{5,}\.eyJ[A-Za-z0-9_\-]{5,}\.[A-Za-z0-9_\-]{6,}(?![A-Za-z0-9_\-])"#),
+        // OpenAI / Stripe style secret keys (sk-, sk_live_, sk_test_).
+        regex(#"\b(?:sk-[A-Za-z0-9_\-]{8,}|sk_(?:live|test)_[A-Za-z0-9_\-]{8,})(?![A-Za-z0-9_\-])"#),
+        // GitHub personal / OAuth tokens.
+        regex(#"\bgh[po]_[A-Za-z0-9]{16,}(?![A-Za-z0-9])"#),
+        // Google API keys.
+        regex(#"\bAIza[0-9A-Za-z_\-]{35}(?![A-Za-z0-9_\-])"#),
+        // Alibaba Cloud AccessKey IDs.
+        regex(#"\bLTAI[0-9A-Za-z]{12,}(?![A-Za-z0-9])"#),
     ]
     private static let emailPattern = regex(#"(?i)[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}"#)
-    private static let residentIDPattern = regex(#"(?<!\d)\d{17}[\dXx](?!\d)"#)
+    // Chinese 18-digit resident ID with optional spaces or hyphens between segments.
+    private static let residentIDPattern = regex(#"(?<!\d)\d{6}[\s\-]?\d{8}[\s\-]?\d{3}[\dXx](?!\d)"#)
     private static let ssnPattern = regex(#"(?<!\d)\d{3}-\d{2}-\d{4}(?!\d)"#)
     // Common international passport formats: 1-2 ASCII letters followed by 6-9 digits (e.g. E12345678, EA1234567, P1234567).
     private static let passportPattern = regex(#"(?<![A-Za-z0-9])[A-Za-z]{1,2}\d{6,9}(?![A-Za-z0-9])"#)
-    // Candidate payment card sequences (13-19 digits with optional spaces or hyphens).
-    private static let cardCandidatePattern = regex(#"(?<!\d)(?:\d[ \-]?){12,18}\d(?!\d)"#)
+    // Candidate payment card sequences (13-19 digits with optional spaces, hyphens, dots, or NBSP).
+    private static let cardCandidatePattern = regex(#"(?<!\d)(?:\d[ \-\.\u00A0]?){12,18}\d(?!\d)"#)
     // ISO calendar dates preserved so phone stripping does not mangle harmless dates like 2026-12-25.
     private static let isoDatePattern = regex(#"(?<!\d)\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])(?!\d)"#)
     // Phone numbers: international +country code or 8-15 digit phone-style runs (short service numbers 110/120/12306/12367 preserved).
@@ -525,7 +590,10 @@ public enum LioAIContentReportSanitizer {
         }
 
         let scanTruncated = stripped.count > maxScanCharacters
-        var working = scanTruncated ? String(stripped.prefix(maxScanCharacters)) : stripped
+        let boundedInput = scanTruncated ? String(stripped.prefix(maxScanCharacters)) : stripped
+        // Normalize fullwidth digits/letters/separators via NFKC before matching so bypasses like
+        // "１１０１０１１９９００１０１１２３Ｘ" are redacted cleanly without leaking trailing characters.
+        var working = boundedInput.precomposedStringWithCompatibilityMapping
         var redacted = false
 
         // 1. Secrets / tokens
@@ -576,8 +644,9 @@ public enum LioAIContentReportSanitizer {
             working = restored
         }
 
-        working = working.trimmingCharacters(in: .whitespacesAndNewlines)
-        let (bounded, lengthTruncated) = truncate(working, maxChars: maxNoteCharacters, maxBytes: maxNoteUTF8Bytes)
+        let candidate = redacted ? working : boundedInput
+        let trimmedCandidate = candidate.trimmingCharacters(in: .whitespacesAndNewlines)
+        let (bounded, lengthTruncated) = truncate(trimmedCandidate, maxChars: maxNoteCharacters, maxBytes: maxNoteUTF8Bytes)
         let finalTrimmed = bounded.trimmingCharacters(in: .whitespacesAndNewlines)
         return SanitizedNote(
             text: finalTrimmed.isEmpty ? nil : finalTrimmed,
@@ -696,6 +765,8 @@ public enum LioAIContentReportError: Error, Equatable, Sendable {
     case duplicateReport(existingReceiptID: String?, status: LioAIContentReportStatus)
     case cooldownActive(retryAfterSeconds: Int)
     case invalidTransition(from: LioAIContentReportStatus, to: LioAIContentReportStatus)
+    case persistenceFailed
+    case cancelled
 }
 
 public enum LioAIContentReportStatus: String, Codable, Equatable, Sendable {
@@ -931,6 +1002,8 @@ public final class FileAIContentReportPersistence: LioAIContentReportPersistence
     private let lock = NSLock()
     private var file: URL { directory.appendingPathComponent(Self.fileName) }
 
+    /// Initializes file persistence for a directory.
+    /// Callers must pass an account-isolated directory created via `storageDirectory(inMessageDirectory:)`.
     public init(directory: URL) {
         self.directory = directory
     }
@@ -951,7 +1024,11 @@ public final class FileAIContentReportPersistence: LioAIContentReportPersistence
             let decoder = JSONDecoder()
             decoder.dateDecodingStrategy = .iso8601
             guard let envelope = try? decoder.decode(Envelope.self, from: data), envelope.version == 1 else {
-                return []
+                // Quarantine the corrupt queue file instead of silently dropping or overwriting it.
+                let corruptName = "reports-v1.corrupt-\(UUID().uuidString.lowercased()).json"
+                let backupURL = directory.appendingPathComponent(corruptName)
+                try FileManager.default.moveItem(at: file, to: backupURL)
+                throw LioAIContentReportError.persistenceFailed
             }
             return envelope.records
         }
@@ -963,6 +1040,11 @@ public final class FileAIContentReportPersistence: LioAIContentReportPersistence
                 at: directory,
                 withIntermediateDirectories: true,
                 attributes: [.posixPermissions: 0o700]
+            )
+            // Tighten permissions even when the directory already existed.
+            try FileManager.default.setAttributes(
+                [.posixPermissions: 0o700],
+                ofItemAtPath: directory.path
             )
             var storedDirectory = directory
             var values = URLResourceValues()
@@ -977,6 +1059,10 @@ public final class FileAIContentReportPersistence: LioAIContentReportPersistence
             #else
             try data.write(to: file, options: .atomic)
             #endif
+            try FileManager.default.setAttributes(
+                [.posixPermissions: 0o600],
+                ofItemAtPath: file.path
+            )
         }
     }
 
@@ -1006,9 +1092,11 @@ public final class LioAIContentReportStore {
     @ObservationIgnored private let persistence: any LioAIContentReportPersistence
     @ObservationIgnored private let submitter: any LioAIContentReportSubmitting
     @ObservationIgnored private let clock: @Sendable () -> Date
+    @ObservationIgnored private var storeGeneration: UInt64 = 0
     public let cooldownInterval: TimeInterval
 
     public private(set) var records: [LioAIContentReportRecord] = []
+    public private(set) var lastPersistenceFailed = false
 
     public init(
         persistence: any LioAIContentReportPersistence = InMemoryAIContentReportPersistence(),
@@ -1020,7 +1108,13 @@ public final class LioAIContentReportStore {
         self.submitter = submitter
         self.cooldownInterval = max(0, cooldownInterval)
         self.clock = clock
-        self.records = Self.recoverInFlight((try? persistence.loadRecords()) ?? [], at: clock())
+        do {
+            self.records = Self.recoverInFlight(try persistence.loadRecords(), at: clock())
+            self.lastPersistenceFailed = false
+        } catch {
+            self.records = []
+            self.lastPersistenceFailed = true
+        }
     }
 
     public var pendingRecords: [LioAIContentReportRecord] {
@@ -1042,10 +1136,10 @@ public final class LioAIContentReportStore {
         let reference = now ?? clock()
         guard let latest = records
             .filter({ $0.payload.messageID == cleanID })
-            .max(by: { $0.lastUpdatedAt < $1.lastUpdatedAt }) else {
+            .max(by: { $0.payload.reportedAt < $1.payload.reportedAt }) else {
             return 0
         }
-        let elapsed = reference.timeIntervalSince(latest.lastUpdatedAt)
+        let elapsed = reference.timeIntervalSince(latest.payload.reportedAt)
         guard elapsed >= 0, elapsed < cooldownInterval else { return 0 }
         return Int(ceil(cooldownInterval - elapsed))
     }
@@ -1086,12 +1180,13 @@ public final class LioAIContentReportStore {
             return .blocked(.cooldownActive(retryAfterSeconds: waitSeconds))
         }
 
+        let callGeneration = storeGeneration
         var record = LioAIContentReportRecord(payload: payload, status: .draft, lastUpdatedAt: now)
         try? record.transition(to: .submitting, at: now)
         appendAndPersist(record)
 
         let result = await submitter.submit(payload)
-        return apply(result, toReportID: record.id)
+        return apply(result, toReportID: record.id, previousRecord: nil, generation: callGeneration)
     }
 
     @discardableResult
@@ -1100,12 +1195,18 @@ public final class LioAIContentReportStore {
               records[idx].status.isPendingUpload else {
             return .blocked(.invalidMessageID)
         }
+        let callGeneration = storeGeneration
+        let previousRecord = records[idx]
         let now = clock()
-        try? records[idx].transition(to: .submitting, at: now)
-        persist()
-        let payload = records[idx].payload
+        var updated = previousRecord
+        try? updated.transition(to: .submitting, at: now)
+        var candidate = records
+        candidate[idx] = updated
+        records = candidate
+        _ = persist(candidate)
+        let payload = updated.payload
         let result = await submitter.submit(payload)
-        return apply(result, toReportID: reportID)
+        return apply(result, toReportID: reportID, previousRecord: previousRecord, generation: callGeneration)
     }
 
     @discardableResult
@@ -1119,64 +1220,118 @@ public final class LioAIContentReportStore {
         return outcomes
     }
 
-    public func clearAll() {
+    @discardableResult
+    public func clearAll() -> Bool {
+        storeGeneration &+= 1
         records = []
-        try? persistence.clearRecords()
+        do {
+            try persistence.clearRecords()
+            lastPersistenceFailed = false
+            return true
+        } catch {
+            lastPersistenceFailed = true
+            return false
+        }
     }
 
-    private func apply(_ result: LioAIContentReportSubmitResult, toReportID id: String) -> SubmissionOutcome {
+    private func apply(
+        _ result: LioAIContentReportSubmitResult,
+        toReportID id: String,
+        previousRecord: LioAIContentReportRecord?,
+        generation: UInt64
+    ) -> SubmissionOutcome {
         let finishedAt = clock()
-        guard let idx = records.firstIndex(where: { $0.id == id }) else {
-            return .blocked(.invalidMessageID)
+        guard generation == storeGeneration,
+              let idx = records.firstIndex(where: { $0.id == id }) else {
+            return .blocked(.cancelled)
         }
+        var updated = records[idx]
         switch result {
         case .accepted(let receipt):
-            try? records[idx].transition(to: .submitted, receipt: receipt, at: finishedAt)
-            persist()
-            return .submitted(records[idx])
+            try? updated.transition(to: .submitted, receipt: receipt, at: finishedAt)
+            var candidate = records
+            candidate[idx] = updated
+            records = candidate
+            _ = persist(candidate)
+            return .submitted(updated)
         case .offline:
             let localReceipt = LioAIContentReportReceipt(
-                receiptID: records[idx].payload.reportID,
+                receiptID: updated.payload.reportID,
                 receivedAt: finishedAt,
                 acknowledgedOffline: true
             )
-            try? records[idx].transition(to: .queuedOffline, receipt: localReceipt, at: finishedAt)
-            persist()
-            return .queuedOffline(records[idx])
+            try? updated.transition(to: .queuedOffline, receipt: localReceipt, at: finishedAt)
+            var candidate = records
+            candidate[idx] = updated
+            guard persist(candidate) else {
+                // Fail-closed: never emit a fake offline-saved receipt when local persistence failed.
+                if let previousRecord {
+                    records[idx] = previousRecord
+                } else {
+                    records.remove(at: idx)
+                }
+                return .blocked(.persistenceFailed)
+            }
+            records = candidate
+            return .queuedOffline(updated)
         case .retryableFailure:
-            try? records[idx].transition(to: .failedRetryable, at: finishedAt)
-            persist()
-            return .failedRetryable(records[idx])
+            try? updated.transition(to: .failedRetryable, at: finishedAt)
+            var candidate = records
+            candidate[idx] = updated
+            guard persist(candidate) else {
+                // Fail-closed: do not claim the report is safely kept locally when write failed.
+                if let previousRecord {
+                    records[idx] = previousRecord
+                } else {
+                    records.remove(at: idx)
+                }
+                return .blocked(.persistenceFailed)
+            }
+            records = candidate
+            return .failedRetryable(updated)
         case .rejected:
-            try? records[idx].transition(to: .rejected, at: finishedAt)
-            persist()
-            return .rejected(records[idx])
+            try? updated.transition(to: .rejected, at: finishedAt)
+            var candidate = records
+            candidate[idx] = updated
+            records = candidate
+            _ = persist(candidate)
+            return .rejected(updated)
         }
     }
 
     private func appendAndPersist(_ record: LioAIContentReportRecord) {
-        records.append(record)
-        trimIfNeeded()
-        persist()
+        var candidate = records
+        candidate.append(record)
+        candidate = Self.trimmed(candidate)
+        records = candidate
+        _ = persist(candidate)
     }
 
-    private func trimIfNeeded() {
-        guard records.count > Self.maxStoredRecords else { return }
-        var overflow = records.count - Self.maxStoredRecords
+    private static func trimmed(_ items: [LioAIContentReportRecord]) -> [LioAIContentReportRecord] {
+        guard items.count > Self.maxStoredRecords else { return items }
+        var overflow = items.count - Self.maxStoredRecords
         var kept: [LioAIContentReportRecord] = []
         kept.reserveCapacity(Self.maxStoredRecords)
-        for item in records {
+        for item in items {
             if overflow > 0 && !item.status.isPendingUpload {
                 overflow -= 1
                 continue
             }
             kept.append(item)
         }
-        records = kept
+        return kept
     }
 
-    private func persist() {
-        try? persistence.saveRecords(records)
+    @discardableResult
+    private func persist(_ candidate: [LioAIContentReportRecord]) -> Bool {
+        do {
+            try persistence.saveRecords(candidate)
+            lastPersistenceFailed = false
+            return true
+        } catch {
+            lastPersistenceFailed = true
+            return false
+        }
     }
 
     /// Recovers records left in `.submitting` across an abrupt app termination into `.failedRetryable`.

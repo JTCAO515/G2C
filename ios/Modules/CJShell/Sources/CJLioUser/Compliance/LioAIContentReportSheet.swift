@@ -84,9 +84,12 @@ public struct LioAIContentReportSheet: View {
 
     @State private var selectedReason: LioAIContentReportReason = .inaccurateInfo
     @State private var noteText = ""
+    @State private var didTruncateNoteForBytes = false
     @State private var isSubmitting = false
     @State private var activeOutcome: LioAIContentReportStore.SubmissionOutcome?
     @State private var inlineMessage: String?
+
+    private static let noteByteWarningThreshold = 1_600
 
     @FocusState private var isNoteFocused: Bool
     @Environment(\.dismiss) private var dismiss
@@ -110,6 +113,14 @@ public struct LioAIContentReportSheet: View {
 
     private var hasSensitiveDraft: Bool {
         !noteText.isEmpty && LioAIContentReportSanitizer.containsSensitivePattern(noteText)
+    }
+
+    private var noteUTF8Bytes: Int {
+        noteText.utf8.count
+    }
+
+    private var isApproachingByteLimit: Bool {
+        noteUTF8Bytes >= Self.noteByteWarningThreshold
     }
 
     private var surfaceFill: Color {
@@ -155,6 +166,7 @@ public struct LioAIContentReportSheet: View {
         .tint(LioTheme.vermilion)
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
+        .interactiveDismissDisabled(isSubmitting)
         .animation(LioTheme.Motion.animation(LioTheme.Motion.change, reduceMotion: reduceMotion), value: activeOutcome)
         .accessibilityIdentifier("lio.ai.report.sheet")
     }
@@ -226,8 +238,24 @@ public struct LioAIContentReportSheet: View {
                     .allowsHitTesting(false)
             }
             .onChange(of: noteText) { _, value in
-                if value.count > LioAIContentReportSanitizer.maxNoteCharacters {
-                    noteText = String(value.prefix(LioAIContentReportSanitizer.maxNoteCharacters))
+                let maxChars = LioAIContentReportSanitizer.maxNoteCharacters
+                let maxBytes = LioAIContentReportSanitizer.maxNoteUTF8Bytes
+                var clamped = value
+                var byteTruncated = false
+                if clamped.count > maxChars {
+                    clamped = String(clamped.prefix(maxChars))
+                }
+                while clamped.utf8.count > maxBytes {
+                    clamped.removeLast()
+                    byteTruncated = true
+                }
+                if byteTruncated {
+                    didTruncateNoteForBytes = true
+                } else if clamped.utf8.count < Self.noteByteWarningThreshold {
+                    didTruncateNoteForBytes = false
+                }
+                if clamped != value {
+                    noteText = clamped
                 }
             }
             .accessibilityIdentifier("lio.ai.report.note")
@@ -243,10 +271,26 @@ public struct LioAIContentReportSheet: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                Text("\(noteText.count)/\(LioAIContentReportSanitizer.maxNoteCharacters)")
+                Text(isApproachingByteLimit
+                     ? "\(noteUTF8Bytes)/\(LioAIContentReportSanitizer.maxNoteUTF8Bytes) B"
+                     : "\(noteText.count)/\(LioAIContentReportSanitizer.maxNoteCharacters)")
                     .font(.caption.monospacedDigit())
-                    .foregroundStyle(LioTheme.inkSecondary)
+                    .foregroundStyle(isApproachingByteLimit ? LioTheme.vermilion : LioTheme.inkSecondary)
                     .accessibilityIdentifier("lio.ai.report.note.count")
+            }
+
+            if didTruncateNoteForBytes || isApproachingByteLimit {
+                Label(
+                    didTruncateNoteForBytes
+                        ? LioAIContentReportCopy.noteByteTruncatedHint(language)
+                        : LioAIContentReportCopy.noteByteLimitHint(language),
+                    systemImage: "exclamationmark.triangle.fill"
+                )
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(LioTheme.vermilion)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, LioTheme.Spacing.xxs)
+                .accessibilityIdentifier("lio.ai.report.note.byte-warning")
             }
 
             if hasSensitiveDraft {
@@ -375,13 +419,16 @@ public struct LioAIContentReportSheet: View {
             )
         case .blocked(let error):
             let message = blockedMessage(for: error)
+            let isPersistError = error == .persistenceFailed
             statusCard(
-                icon: "info.circle.fill",
-                iconColor: LioTheme.porcelain,
-                title: LioAIContentReportCopy.sheetTitle(language),
+                icon: isPersistError ? "exclamationmark.triangle.fill" : "info.circle.fill",
+                iconColor: isPersistError ? LioTheme.vermilion : LioTheme.porcelain,
+                title: isPersistError
+                    ? LioAIContentReportCopy.persistenceFailedTitle(language)
+                    : LioAIContentReportCopy.sheetTitle(language),
                 body: message,
                 receiptID: nil,
-                cardID: "lio.ai.report.receipt",
+                cardID: isPersistError ? "lio.ai.report.persistence-error" : "lio.ai.report.receipt",
                 retryRecordID: nil
             )
         }
@@ -525,6 +572,10 @@ public struct LioAIContentReportSheet: View {
             LioAIContentReportCopy.cooldownBody(language)
         case .invalidMessageID, .invalidTransition:
             LioAIContentReportCopy.invalidMessageBody(language)
+        case .persistenceFailed:
+            LioAIContentReportCopy.persistenceFailedBody(language)
+        case .cancelled:
+            LioAIContentReportCopy.cancelledBody(language)
         }
     }
 }

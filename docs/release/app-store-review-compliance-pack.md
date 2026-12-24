@@ -28,7 +28,10 @@
 
 > [!WARNING]
 > **提审前必改工程阻断项（代码核查发现）**：
-> 在 `ios/CJProbeApp.xcodeproj/project.pbxproj` 第 23 行中，`Production` build configuration 当前包含 `EXCLUDED_SOURCE_FILE_NAMES = "PrivacyInfo.xcprivacy BetaAssets.xcassets";`（`Debug`/`Release` 同理，仅 `Beta` 未排除）。**正式归档 App Store 上传包前，必须确保提交所用构建配置打包了 `ios/App/PrivacyInfo.xcprivacy`**，否则 Xcode Organizer 与 App Store 审核会缺少 Privacy Manifest 声明。
+> 在 `ios/CJProbeApp.xcodeproj/project.pbxproj` 第 23 行（`000000000000000000000017`，`Production` build configuration）中，当前存在两处缺失/排除：
+> 1. `EXCLUDED_SOURCE_FILE_NAMES = "PrivacyInfo.xcprivacy BetaAssets.xcassets";`（`Debug`/`Release` 同理排除了 `PrivacyInfo.xcprivacy`）；
+> 2. **缺失 `INFOPLIST_PREPROCESSOR_DEFINITIONS = "$(inherited) G2C_DEMO_BETA_PLIST=1"`**（导致 `ios/App/Info.plist` 中受 `#if G2C_DEMO_BETA_PLIST` 保护的 `ITSAppUsesNonExemptEncryption`、定位/相机/麦克风/相册用途描述以及全部 `G2C*Enabled` 开关在 `Production` 构建下不会编译进去）。
+> 相比之下，第 25 行（`000000000000000000000019`，`Beta` build configuration）已同时包含 `PrivacyInfo.xcprivacy` 与 `G2C_DEMO_BETA_PLIST=1`。**正式归档 App Store 上传包前，必须明确正式提审采用 `Beta` 配置还是先补齐 `Production` 配置，确保最终包同时打包 `PrivacyInfo.xcprivacy` 且编译入 `ITSAppUsesNonExemptEncryption` 及全部用途描述。**
 
 ### 1.2 逐项 Nutrition Labels 对齐矩阵
 
@@ -82,9 +85,9 @@
 2. **新增专项合规举报模块（供 Wave U2 一键挂载至 Ask Lio 气泡菜单）**：
    - 模型与状态机：`ios/Modules/CJShell/Sources/CJLioUser/Compliance/LioAIContentReport.swift`
      - **5 类标准举报原因**：`inaccurateInfo`（信息不准确/过时）、`unsafeOrHarmful`（不安全/有害/不当）、`medicalOrLegalOverreach`（越界医疗诊断或法律建议）、`privacyConcern`（隐私或个人数据担忧）、`other`（其他问题）；
-     - **强制 PII 脱敏器（`LioAIContentReportSanitizer`）**：提交前剥离邮箱、中国 18 位身份证、美国 SSN、护照号（`[A-Za-z]{1,2}\d{6,9}`）、银行卡号（Luhn 校验及标准 16 位格式）、电话号码（保护 `110`/`120`/`12306`/`12367` 等公共热线与 `YYYY-MM-DD` 日期）、Bearer/API 密钥，并将说明截断至 `500` 字符 / `2000` UTF-8 字节（截断边缘自动清除残缺占位符）；
+     - **强制 PII 脱敏器（`LioAIContentReportSanitizer`）**：匹配前先做 Unicode NFKC 归一化，剥离邮箱、中国 18 位身份证（含全角数字/字母及可选空格或连字符）、美国 SSN、护照号（`[A-Za-z]{1,2}\d{6,9}`）、银行卡号（Luhn 校验及标准 16 位格式，含空格/连字符/点号/不换行空格分隔）、电话号码（保护 `110`/`120`/`12306`/`12367` 等公共热线与 `YYYY-MM-DD` 日期），以及常见密钥与裸凭证（`Bearer`、`sk-`/`sk_live_`/`sk_test_`、`ghp_`/`gho_`、`AIza...`、`LTAI...`、裸三段式 JWT），并将说明截断至 `500` 字符 / `2000` UTF-8 字节（截断边缘自动清除残缺占位符）；
      - **最小化载荷（`LioAIContentReportPayload`）**：仅包含 `reportID`、`messageID`、`reason`、`note`（脱敏后）、`redactionApplied`、`locale`、`appVersion`、`reportedAt`；**绝不携带护照号、卡号、邮箱、账号 ID 或完整对话文本**；
-     - **防滥用与离线可靠性（`LioAIContentReportStore`）**：同 `messageID + reason` 防重复拦截；同消息默认 15 秒提交冷却；完整状态机（`draft → submitting → submitted | queuedOffline | failedRetryable | rejected`）；崩溃恢复（启动时将遗留 `.submitting` 转 `.failedRetryable`）；支持内存与账号隔离文件双后端（`0700` 目录、`isExcludedFromBackup = true`、iOS `.completeFileProtection`，并提供 `erase(inMessageDirectory:)` 供注销清理接入）。
+     - **防滥用与离线可靠性（`LioAIContentReportStore`）**：同 `messageID + reason` 防重复拦截；同消息默认 15 秒提交冷却（按 `payload.reportedAt` 计算，重试不刷新冷却）；完整状态机（`draft → submitting → submitted | queuedOffline | failedRetryable | rejected`）；崩溃恢复（启动时将遗留 `.submitting` 转 `.failedRetryable`）；持久化失败 fail-closed（绝不返回假离线已保存回执）；损坏 JSON 队列自动隔离备份；并发 `clearAll()` 返回明确 `.cancelled`；支持内存与账号隔离文件双后端（已有及新建目录均收紧 `0700`、`isExcludedFromBackup = true`、iOS `.completeFileProtection`，并提供 `erase(inMessageDirectory:)` 供注销清理接入）。
    - 半屏举报表单视图：`ios/Modules/CJShell/Sources/CJLioUser/Compliance/LioAIContentReportSheet.swift`
      - 严格采用 `LioTheme` 语义色（Light/Dark 对比度均 ≥ 4.5:1）、Dynamic Type AX5 无截断适配、`accessibilityReduceMotion` 与 `accessibilityReduceTransparency` 适配；
      - 无障碍标识：`lio.ai.report.sheet`、`lio.ai.report.submit`、`lio.ai.disclaimer.banner`、`lio.ai.report.reason.<rawValue>`、`lio.ai.report.note`、`lio.ai.report.pii-notice`、`lio.ai.report.receipt`、`lio.ai.report.offline-banner`、`lio.ai.report.retry`。
@@ -138,7 +141,7 @@
 - **服务端清理覆盖（`backend/storage-registry.json`）**：
   - `DomainHook`（对话、行程、记忆等）
   - `UsageHook`（用量与资格元数据）
-  - `SigninStaffAuditHook` / 登录方式绑定销毁与账号 ID 退役（不可回收复用）
+  - `SigninIdentityHook`（`cj_auth.signin_cleanup.SigninIdentityHook`：退役账号池行、销毁登录方式绑定、密码哈希与关联码）与 `SigninStaffAuditHook`（`cj_auth.signin_cleanup.SigninStaffAuditHook`：将员工审计行上的账号字段置空，不删除审计行）
   - `MetadataHook`（清理控制元数据）
   - `CommerceOrdersHook`（商业订单 PII 匿名化，无 PII 财务对账账本保留）
   - `FeedbackHook`（`cj_feedback_action` 反馈及关联记录）
@@ -161,7 +164,7 @@
 | 1 | 分别用 A/B/C 登录真机，各创建 1 条对话、1 条行程、1 条记忆、1 张过敏卡、1 条本地景点提醒，并记录 `user_id`（仅记哈希或内部脱敏号） | 全部写入成功，重启 App 可读 | `[待测]` |
 | 2 | 在 `Ask Lio → Settings → Account` 发起注销 → 完成二次确认（账号 B 需触发 Apple 重新授权获取一次性 `authorization_code`） | 调用 `/v1/account-cleanup-operations` → `/confirmation` → `/progress` 最终进入终态完成；无崩溃或永久 loading | `[待测]` |
 | 3 | **重复提交 / 弱网恢复**（至少在账号 A 或额外测试号验证）：断网后再联网重进确认阶段 | 不产生重复操作错误，最终返回原操作终态（`reconcile_original` 幂等） | `[待测]` |
-| 4 | **后端清理核验**：使用旧 Bearer token 访问消息/记忆/行程/反馈接口；在 DB 只读核查该账号对应业务表 | 旧 token 全部返回 `401`/`403`；业务表、绑定表、密码哈希、`cj_feedback_action`、`cj_memory` 均无残留记录；账号 ID 处于退役不可复用态 | `[待测]` |
+| 4 | **后端清理核验**：使用旧 Bearer token 访问消息/记忆/行程/反馈接口；在 DB 只读核查该账号对应业务表 | 旧 token 全部返回 `401`/`403`；业务表、绑定表、密码哈希、`cj_feedback_action`、`cj_memory_item`（及 `cj_memory_scope` 等相关表，见 `backend/storage-registry.json`）均无残留记录；账号 ID 处于退役不可复用态 | `[待测]` |
 | 5 | **第三方撤销核验（账号 B）**：查看 worker 固定文案脱敏日志（确认 `apple_revocation` 成功计数 +1 且无 token/code 输出）；检查 `cj_signin_revocation` 无滞留密文；在 iPhone「设置 → Apple 账户 → 使用 Apple 登录」核查 Go2China 授权已撤销 | 授权撤销生效；日志无敏感信息 | `[待测]` |
 | 6 | **本机清理核验**：重启 App / 查看同机另一账号 / 核查系统本地通知 | 已注销账号的医疗卡、求助草稿、`my-cards.json`、离线行程、国籍/入境清单进度、景点提醒通知全部清零；同机另一账号数据完好 | `[待测]` |
 | 7 | **干净态重新注册**：用相同邮箱（A）、相同 Apple ID（B）、相同 Google 账号（C）重新注册登录 | 均能成功创建全新账号（新 `user_id`）；**零旧对话、零旧行程、零旧记忆、零旧资料残留** | `[待测]` |
@@ -173,49 +176,50 @@
 
 ## §4 App Store Review Notes（英文直贴版）与审核演示账号清单
 
-### 4.1 App Store Connect Review Notes（可直接粘贴，约 3,400 字符，低于 4,000 字符上限）
+### 4.1 App Store Connect Review Notes（上线前提满足后直贴，实测 2,868 字符 / ≤ 3,800 上限）
+
+> [!IMPORTANT]
+> **粘贴前提（未全部满足前禁止原样提交至 App Store Connect）**：
+> 以下英文模板基于提审目标终态编写。仅在以下 4 项全部上线并实测确认后，方可将占位符替换为真实审核演示账号并原样粘贴：
+> 1. **Wave U2** 已在 Ask Lio 及 AI 规划结果页挂载 `LioAIContentReportSheet` 与 `LioAIDisclaimerNote`；
+> 2. **后端举报端点** 已上线并替换默认的 `OfflineQueueAIContentReportSubmitter`；
+> 3. **生产 `worker.env`** 已显式配置 `CJ_LIO_SAFETY_FIRST=1`（当前代码默认为 `'0'`）；
+> 4. **提审构建配置** 已确认打包 `ios/App/PrivacyInfo.xcprivacy` 且定义 `G2C_DEMO_BETA_PLIST=1`（确保 `Info.plist` 中 `ITSAppUsesNonExemptEncryption=false` 及全部权限用途描述生效；见 §1.1 警告）。
 
 ```text
-Go2China (bundle ID: space.go2china.app) is a local travel assistant for international adults (18+) visiting mainland China.
+Go2China (space.go2china.app) is a travel assistant for adults (18+) visiting mainland China.
 
 --- DEMO ACCOUNT ---
 Email: [DEMO_EMAIL_PLACEHOLDER]
 Password: [DEMO_PASSWORD_PLACEHOLDER]
-(Sign in using Email + Password. Please do NOT delete this account during review; to test Guideline 5.1.1(v) account deletion, please register a fresh test account via Email Code, Sign in with Apple, or Google, or contact hello@go2china.space for an extra disposable account.)
-Age gate note: The demo account is pre-configured as 18+.
+Use Email + Password (pre-configured as 18+). Please do NOT delete this account. To test Guideline 5.1.1(v) deletion, create a fresh account via Email Code, Sign in with Apple, or Google, or email hello@go2china.space for a disposable account.
 
---- TESTING FROM OUTSIDE CHINA (NO PHYSICAL PRESENCE REQUIRED) ---
-All core workflows can be verified from any country outside mainland China:
+--- TESTING OUTSIDE CHINA (NO PHYSICAL PRESENCE REQUIRED) ---
+1. Ask Lio (Itinerary Planning & AI Compliance 1.2 / 5.1)
+   - Open "Ask Lio" and ask: "Plan a 3-day Beijing trip with Great Wall and subway tips."
+   - Suggestions are NOT auto-saved; users confirm before saving to Trips.
+   - AI Transparency & Reporting (once Wave U2 + report endpoint ship): replies display an AI-generated disclaimer to verify official travel, safety, medical, and ticketing info, plus a "Report" control (emails, IDs, passports, phones, cards, and keys are redacted locally; supports offline queue/retry). With CJ_LIO_SAFETY_FIRST=1 in production, crisis/emergency prompts trigger pinned official hotlines (110/119/120/12301/12356/12367) before any model call.
 
-1. China Itinerary Planning (Ask Lio)
-   - Open "Ask Lio" and try a sample prompt such as: "Plan a 3-day first trip in Beijing with Great Wall and subway tips."
-   - Lio replies with structured guidance. Trip suggestions are NOT auto-saved; travellers explicitly confirm before saving to Trips.
-   - AI Transparency & Reporting (Guidelines 1.2 / 5.1): Each AI response displays an AI-generated disclaimer reminding users to verify official travel, safety, medical, and ticketing details. Travellers can report inaccurate, unsafe, medical/legal overreach, or privacy-related outputs via the "Report" control (personal data such as emails, passports, phone numbers, and card numbers are redacted locally before submission; reports support offline queuing and receipt confirmation). Safety/crisis prompts (e.g., emergency, lost passport, visa overstay) trigger pinned official hotline guidance (110/119/120/12301/12356/12367) before any model call.
+2. Offline Dual-Track Show Cards (Allergy & Taxi)
+   - Open Toolkit / Show Cards -> "Food allergies" or "Call me a taxi".
+   - Bright full-screen Simplified Chinese is shown to staff/drivers, with your language gloss underneath. Personal show cards and the medical card stay strictly on-device (never uploaded).
 
-2. Chinese Show Cards — Allergy Card & Taxi Driver Card (Offline Dual-Track)
-   - Go to Toolkit / Show Cards and open "Food allergies" or "Call me a taxi" / Driver Card.
-   - The full-screen bright face displays verified Simplified Chinese text for local restaurant staff or taxi drivers, while keeping your selected language gloss underneath so travellers always understand what they are showing.
-   - All personal show card entries and the medical card are stored strictly on-device (never uploaded to our servers or sent to AI models).
+3. Visa-Free / 240h Transit Countdown (Offline)
+   - Pick an arrival date and policy (30-day, 240h/10-day conservative count, or 15-day). Calculated on-device with reminders to verify the official passport stamp.
 
-3. Visa-Free / 240-Hour Transit Stay Countdown (Offline Tool)
-   - Open the Visa-Free Stay Countdown tool and pick an arrival date plus policy (30-day visa-free, 240h transit conservative 10-day count, or 15-day visa-free).
-   - It calculates conservatively on-device with explicit reminders to verify the official date stamped by immigration in your passport.
+4. eSIM Compatibility Self-Check (No Active Checkout)
+   - Open eSIM from Toolkit. With live quotes/checkout off, it runs in guide mode only—no fake prices, payments, or VPN features. Includes a 3-item checklist (eSIM hardware, mainland China dual-SIM-only warning, carrier unlock).
 
-4. eSIM Compatibility Self-Check (Fail-Closed Guide Mode)
-   - Open the eSIM page from Toolkit. When live quotes/checkout are disabled in this build, it operates strictly in info & compatibility self-check mode with NO fabricated prices or active checkout.
-   - It includes a mandatory 3-item preflight checklist (hardware eSIM support, warning about mainland China dual physical-SIM-only iPhone models, and carrier-unlocked status). No VPN or circumvention functionality is provided.
+5. Privacy & Account Deletion (5.1.1(v) / 5.1.2)
+   - Privacy controls: Ask Lio -> Settings -> Privacy and data.
+   - Account deletion: Ask Lio -> Settings -> Account (two-step confirmation; removes server data, on-device sandbox/keychain items, and revokes Sign in with Apple tokens when enabled).
+   - Location is requested only for Taxi "Current location", Nearby, or "Where am I?" (~100 m for AMap). Camera/Photos/Mic are requested only inside Translation and Menu tools.
 
-5. Privacy Controls & Account Deletion (Guidelines 5.1.1(v) & 5.1.2)
-   - Manage AI processing, memory consent, and location consent under Ask Lio -> Settings -> Privacy and data.
-   - Delete an account permanently under Ask Lio -> Settings -> Account (two-step confirmation; removes server data, on-device sandbox/keychain secrets, and revokes Sign in with Apple tokens when enabled).
-   - Location permission is requested only when using Taxi "Current location", Nearby, or "Where am I?" (reduced to ~100 m for AMap). Camera/Photos/Microphone are requested only inside the Translation and Menu helper tools.
+--- PAYMENTS & EXPORT ---
+- No in-app payments or card collection in this build. Future physical goods/services (hotels, transfers, eSIM data, baggage, companions) follow Guideline 3.1.3(e), isolated from any digital subscription (IAP, 3.1.1).
+- Export compliance: ITSAppUsesNonExemptEncryption=false (standard TLS/HTTPS only), valid when built with G2C_DEMO_BETA_PLIST=1.
 
---- BUSINESS MODEL & PAYMENT ISOLATION (GUIDELINES 3.1.1 & 3.1.3(e)) ---
-- This build charges no in-app payments and collects no payment card details inside the app.
-- Any future real-world physical goods or services (hotels, transfers, cellular eSIM data service, baggage delivery, in-person companion) follow Guideline 3.1.3(e) outside IAP, strictly isolated from any future digital subscription features (Apple IAP under 3.1.1).
-- Export compliance: ITSAppUsesNonExemptEncryption is set to false (standard TLS/HTTPS only).
-
-Contact for App Review: hello@go2china.space
+Contact: hello@go2china.space
 ```
 
 ### 4.2 审核专用演示账号配置清单（`[待 JT 在 ASC 与生产/预发后台配置]`）
@@ -294,11 +298,11 @@ dig +short MX go2china.space
 
 | # | 门禁项 | 负责方 | 阻断等级 | 状态 |
 |---|---|---|---|---|
-| 1 | `project.pbxproj` 提审构建配置包含 `PrivacyInfo.xcprivacy`（移除 `EXCLUDED_SOURCE_FILE_NAMES` 中的排除项） | iOS / 发布线 | **P0 阻断** | `[待修]` |
+| 1 | `project.pbxproj` 提审构建配置同时包含 `PrivacyInfo.xcprivacy` 与 `G2C_DEMO_BETA_PLIST=1`（明确用 `Beta` 还是修复 `Production`） | iOS / 发布线 | **P0 阻断** | `[待修]` |
 | 2 | Nutrition Labels 与 `PrivacyInfo.xcprivacy` 完成 `Name` / `Sensitive Info` / `Coarse Location` / `Other Data` 最终对齐并在 ASC 填表 | JT / 法务 | **P0 阻断** | `[待确认]` |
 | 3 | `G2CAIDisclosureEnabled=YES` 启用；Wave U2 完成 `LioAIContentReportSheet` 与 `LioAIDisclaimerNote` 挂载及后端举报端点接入；`CJ_LIO_SAFETY_FIRST=1` 确认上线 | Wave U2 / 后端 / 运维 | **P0 阻断** | `[进行中]` |
 | 4 | 完成 §3 账号 A/B/C（含 Sign in with Apple 撤销）L3 一键注销实测并归档脱敏证据至 `JTCAO515/g2c-compliance` | JT / 运维 | **P0 阻断** | `[待实测]` |
 | 5 | 确认法律意见 #2664 / B-8 对 AI 处理默认开启与跨境依据的最终结论（与 `consent-screens.md` 一致） | JT / 法务 | **P0 阻断** | `[待确认]` |
-| 6 | 创建审核专用演示账号并粘贴 §4.1 英文 Review Notes（替换占位符） | JT | **P0 阻断** | `[待配置]` |
+| 6 | 创建审核专用演示账号，并在 §4.1 全部粘贴前提满足后提交英文 Review Notes（替换占位符） | JT | **P0 阻断** | `[待配置]` |
 | 7 | 完成 §5 `dig` 验证、配额核对与 Gmail / Outlook / iCloud 三大种子邮箱到达率 + iOS 自动填充实测 | JT / 运维 | **P0 阻断** | `[待实测]` |
 | 8 | PR/归档发布前确认本仓库、截图与 Review Notes 均无密钥、真实用户 PII 或测试凭证 | 全员 | **P0 阻断** | `[已核查本文档]` |

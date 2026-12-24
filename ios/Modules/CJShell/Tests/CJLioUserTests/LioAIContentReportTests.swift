@@ -25,6 +25,66 @@ struct LioAIContentReportTests {
         }
     }
 
+    private final class FailingPersistence: LioAIContentReportPersistence, @unchecked Sendable {
+        private let lock = NSLock()
+        private var storage: [LioAIContentReportRecord]
+        var failLoad = false
+        var failSave = false
+        var failClear = false
+
+        init(initial: [LioAIContentReportRecord] = []) {
+            self.storage = initial
+        }
+
+        func loadRecords() throws -> [LioAIContentReportRecord] {
+            try lock.withLock {
+                if failLoad { throw CocoaError(.fileReadUnknown) }
+                return storage
+            }
+        }
+
+        func saveRecords(_ records: [LioAIContentReportRecord]) throws {
+            try lock.withLock {
+                if failSave { throw CocoaError(.fileWriteOutOfSpace) }
+                storage = records
+            }
+        }
+
+        func clearRecords() throws {
+            try lock.withLock {
+                if failClear { throw CocoaError(.fileWriteNoPermission) }
+                storage = []
+            }
+        }
+    }
+
+    private actor GatedSubmitter: LioAIContentReportSubmitting {
+        private var enteredContinuation: CheckedContinuation<Void, Never>?
+        private var releaseContinuation: CheckedContinuation<LioAIContentReportSubmitResult, Never>?
+        private var hasEntered = false
+
+        func submit(_ payload: LioAIContentReportPayload) async -> LioAIContentReportSubmitResult {
+            hasEntered = true
+            enteredContinuation?.resume()
+            enteredContinuation = nil
+            return await withCheckedContinuation { continuation in
+                releaseContinuation = continuation
+            }
+        }
+
+        func waitUntilEntered() async {
+            if hasEntered { return }
+            await withCheckedContinuation { continuation in
+                enteredContinuation = continuation
+            }
+        }
+
+        func release(with result: LioAIContentReportSubmitResult) {
+            releaseContinuation?.resume(returning: result)
+            releaseContinuation = nil
+        }
+    }
+
     private final class ManualClock: @unchecked Sendable {
         private let lock = NSLock()
         private var current: Date
@@ -88,6 +148,11 @@ struct LioAIContentReportTests {
                 ("duplicateBody", LioAIContentReportCopy.duplicateBody(language)),
                 ("cooldownBody", LioAIContentReportCopy.cooldownBody(language)),
                 ("invalidMessageBody", LioAIContentReportCopy.invalidMessageBody(language)),
+                ("persistenceFailedTitle", LioAIContentReportCopy.persistenceFailedTitle(language)),
+                ("persistenceFailedBody", LioAIContentReportCopy.persistenceFailedBody(language)),
+                ("cancelledBody", LioAIContentReportCopy.cancelledBody(language)),
+                ("noteByteLimitHint", LioAIContentReportCopy.noteByteLimitHint(language)),
+                ("noteByteTruncatedHint", LioAIContentReportCopy.noteByteTruncatedHint(language)),
             ]
             for (name, value) in uiStrings {
                 assertCleanCopy(value, context: "\(name).\(language.wireCode)")
@@ -370,8 +435,236 @@ struct LioAIContentReportTests {
         )
         _ = await store.submit(messageID: "msg-clear", reason: .other, language: .chinese)
         #expect(store.records.count == 1)
-        store.clearAll()
+        let cleared = store.clearAll()
+        #expect(cleared)
         #expect(store.records.isEmpty)
         #expect(((try? persistence.loadRecords()) ?? []).isEmpty)
+    }
+
+    // MARK: - R1 Regression Coverage (P1-1, P1-2, P2-2)
+
+    @Test func sanitizerBlocksFullwidthSpacedIDsDotCardsAndUnprefixedSecrets() throws {
+        let jwt = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U"
+        let googleKey = "AIza" + "SyD1234567890abcdefghijklmnopqrstuv" // exactly 35 chars after AIza
+        let aliyunKey = "LTAI5t1234567890abcd"
+        let raw = """
+        身份证１１０１０１１９９００１０１１２３Ｘ
+        身份证 110101 19900101 123X and 110101-19900101-123x
+        Card 4111.1111.1111.1111 and 4111\u{00A0}1111\u{00A0}1111\u{00A0}1111
+        Keys: sk_live_51TestKeyValue12345 sk_test_51TestKeyValue12345 sk-proj1234567890abcdef
+        GH: ghp_1234567890abcdefghijklmnop gho_1234567890abcdefghijklmnop
+        Google: \(googleKey) Aliyun: \(aliyunKey)
+        JWT: \(jwt)
+        """
+        let sanitized = LioAIContentReportSanitizer.sanitizeNote(raw)
+        let text = try #require(sanitized.text)
+        #expect(sanitized.wasRedacted)
+        for leaked in [
+            "２３Ｘ", "123X", "123x", "110101", "19900101",
+            "4111", ".1111",
+            "sk_live_51TestKeyValue12345", "sk_test_51TestKeyValue12345", "sk-proj1234567890abcdef",
+            "ghp_1234567890abcdefghijklmnop", "gho_1234567890abcdefghijklmnop",
+            googleKey, aliyunKey, jwt, "eyJhbGciOiJIUzI1NiJ9",
+        ] {
+            #expect(!text.contains(leaked), "Sensitive fragment leaked: \(leaked) in \(text)")
+        }
+        #expect(text.contains(LioAIContentReportSanitizer.idPlaceholder))
+        #expect(text.contains(LioAIContentReportSanitizer.cardPlaceholder))
+        #expect(text.contains(LioAIContentReportSanitizer.secretPlaceholder))
+
+        // Benign fullwidth CJK punctuation must remain untouched and not falsely trigger redaction.
+        let benign = LioAIContentReportSanitizer.sanitizeNote("行程信息有误，请核实。")
+        #expect(!benign.wasRedacted)
+        #expect(benign.text == "行程信息有误，请核实。")
+    }
+
+    @Test func failingPersistenceNeverReturnsFakeOfflineReceipt() async throws {
+        // 1. Offline submit with failing save -> .blocked(.persistenceFailed), no fake receipt or stuck record.
+        let failingSave = FailingPersistence()
+        failingSave.failSave = true
+        let offlineStore = LioAIContentReportStore(
+            persistence: failingSave,
+            submitter: MockSubmitter([.offline]),
+            cooldownInterval: 0
+        )
+        let offlineOutcome = await offlineStore.submit(
+            messageID: "msg-fail-offline",
+            reason: .inaccurateInfo,
+            note: "detail",
+            language: .english
+        )
+        #expect(offlineOutcome == .blocked(.persistenceFailed))
+        #expect(offlineStore.lastPersistenceFailed)
+        #expect(offlineStore.records.isEmpty)
+
+        // 2. Retryable failure with failing save -> .blocked(.persistenceFailed), no fake local retention.
+        let retryFailOutcome = await offlineStore.submit(
+            messageID: "msg-fail-retryable",
+            reason: .other,
+            language: .english
+        )
+        #expect(retryFailOutcome == .blocked(.persistenceFailed))
+        #expect(offlineStore.records.isEmpty)
+
+        // 3. Retry of an already persisted queued record when save fails restores prior record state.
+        let retryPersistence = FailingPersistence()
+        let retryStore = LioAIContentReportStore(
+            persistence: retryPersistence,
+            submitter: MockSubmitter([.offline, .offline]),
+            cooldownInterval: 0
+        )
+        guard case .queuedOffline(let originalQueued) = await retryStore.submit(
+            messageID: "msg-retry-fail",
+            reason: .unsafeOrHarmful,
+            language: .english
+        ) else {
+            Issue.record("Expected initial .queuedOffline")
+            return
+        }
+        retryPersistence.failSave = true
+        let failedRetry = await retryStore.retry(reportID: originalQueued.id)
+        #expect(failedRetry == .blocked(.persistenceFailed))
+        #expect(retryStore.records.first == originalQueued)
+        #expect(retryStore.lastPersistenceFailed)
+
+        // 4. Online accepted report still reports .submitted even if local cache write fails.
+        let onlineFailPersistence = FailingPersistence()
+        onlineFailPersistence.failSave = true
+        let receipt = LioAIContentReportReceipt(receiptID: "srv-ok-1", receivedAt: .now, acknowledgedOffline: false)
+        let onlineStore = LioAIContentReportStore(
+            persistence: onlineFailPersistence,
+            submitter: MockSubmitter([.accepted(receipt)]),
+            cooldownInterval: 0
+        )
+        guard case .submitted(let submittedRecord) = await onlineStore.submit(
+            messageID: "msg-online-cache-fail",
+            reason: .other,
+            language: .english
+        ) else {
+            Issue.record("Expected .submitted when server accepted")
+            return
+        }
+        #expect(submittedRecord.receipt == receipt)
+        #expect(onlineStore.lastPersistenceFailed)
+
+        // 5. clearAll reports failure without crashing.
+        onlineFailPersistence.failClear = true
+        #expect(!onlineStore.clearAll())
+        #expect(onlineStore.lastPersistenceFailed)
+        #expect(onlineStore.records.isEmpty)
+    }
+
+    @Test func filePersistenceQuarantinesCorruptJSONAndTightensDirectoryPermissions() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("ai-report-corrupt-" + UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        // Create directory with overly permissive 0o755 mode and confirm saveRecords tightens it to 0o700.
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o755])
+        let persistence = FileAIContentReportPersistence(directory: dir)
+        let payload = try LioAIContentReportPayload.make(
+            messageID: "msg-perm",
+            reason: .other,
+            language: .english,
+            appVersion: "1.0.0"
+        )
+        try persistence.saveRecords([LioAIContentReportRecord(payload: payload, status: .queuedOffline)])
+        let attrs = try FileManager.default.attributesOfItem(atPath: dir.path)
+        let perms = (attrs[.posixPermissions] as? NSNumber)?.intValue
+        #expect(perms == 0o700)
+
+        // Overwrite with corrupt JSON and confirm loadRecords quarantines it and throws.
+        let fileURL = dir.appendingPathComponent(FileAIContentReportPersistence.fileName)
+        let corruptPayload = Data("{corrupt-json".utf8)
+        try corruptPayload.write(to: fileURL, options: .atomic)
+        #expect(throws: LioAIContentReportError.persistenceFailed) {
+            _ = try persistence.loadRecords()
+        }
+        #expect(!FileManager.default.fileExists(atPath: fileURL.path))
+        let files = try FileManager.default.contentsOfDirectory(atPath: dir.path)
+        let backup = try #require(files.first(where: { $0.hasPrefix("reports-v1.corrupt-") && $0.hasSuffix(".json") }))
+        #expect(try Data(contentsOf: dir.appendingPathComponent(backup)) == corruptPayload)
+
+        // Store init surfaces persistence load error cleanly without overwriting quarantined backup.
+        let store = LioAIContentReportStore(persistence: FailingPersistence(initial: []))
+        #expect(!store.lastPersistenceFailed)
+        let failingLoad = FailingPersistence()
+        failingLoad.failLoad = true
+        let failedInitStore = LioAIContentReportStore(persistence: failingLoad)
+        #expect(failedInitStore.lastPersistenceFailed)
+        #expect(failedInitStore.records.isEmpty)
+    }
+
+    @Test func clearAllDuringInFlightSubmitAndRetryReturnsCancelled() async {
+        // Submit cancelled by clearAll().
+        let submitGate = GatedSubmitter()
+        let store = LioAIContentReportStore(
+            persistence: InMemoryAIContentReportPersistence(),
+            submitter: submitGate,
+            cooldownInterval: 0
+        )
+        let submitTask = Task {
+            await store.submit(messageID: "msg-race-submit", reason: .other, language: .english)
+        }
+        await submitGate.waitUntilEntered()
+        #expect(store.clearAll())
+        await submitGate.release(with: .offline)
+        #expect(await submitTask.value == .blocked(.cancelled))
+        #expect(store.records.isEmpty)
+
+        // Retry cancelled by clearAll().
+        let retryGate = GatedSubmitter()
+        let payload = try! LioAIContentReportPayload.make(
+            messageID: "msg-race-retry",
+            reason: .inaccurateInfo,
+            language: .english,
+            appVersion: "1.0.0"
+        )
+        let queued = LioAIContentReportRecord(payload: payload, status: .queuedOffline)
+        let retryStore = LioAIContentReportStore(
+            persistence: InMemoryAIContentReportPersistence(initial: [queued]),
+            submitter: retryGate,
+            cooldownInterval: 0
+        )
+        let retryTask = Task {
+            await retryStore.retry(reportID: queued.id)
+        }
+        await retryGate.waitUntilEntered()
+        #expect(retryStore.clearAll())
+        await retryGate.release(with: .offline)
+        #expect(await retryTask.value == .blocked(.cancelled))
+        #expect(retryStore.records.isEmpty)
+    }
+
+    @Test func retryDoesNotRefreshCooldownForAnotherReason() async {
+        let clock = ManualClock()
+        let store = LioAIContentReportStore(
+            persistence: InMemoryAIContentReportPersistence(),
+            submitter: MockSubmitter([.offline, .offline, .offline]),
+            cooldownInterval: 15,
+            clock: { clock.now() }
+        )
+        guard case .queuedOffline(let first) = await store.submit(
+            messageID: "msg-cd",
+            reason: .unsafeOrHarmful,
+            language: .english
+        ) else {
+            Issue.record("Expected initial .queuedOffline")
+            return
+        }
+        // Advance past cooldown and retry (updates lastUpdatedAt to t+20, reportedAt stays t+0).
+        clock.advance(by: 20)
+        guard case .queuedOffline = await store.retry(reportID: first.id) else {
+            Issue.record("Expected retry .queuedOffline")
+            return
+        }
+        #expect(store.remainingCooldownSeconds(for: "msg-cd", at: clock.now()) == 0)
+        guard case .queuedOffline = await store.submit(
+            messageID: "msg-cd",
+            reason: .inaccurateInfo,
+            language: .english
+        ) else {
+            Issue.record("Distinct reason must not be blocked by retry refreshing lastUpdatedAt")
+            return
+        }
     }
 }
