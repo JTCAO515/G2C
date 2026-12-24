@@ -255,7 +255,9 @@ private struct PrivacyUpdateNotice: View {
         if visible && store.shouldPresentUpdate(for: accountKey) {
             PrivacyPolicyUpdateBanner(language: language, store: store, accountKey: accountKey,
                                       onReview: onReviewMajorUpdate)
-        } else if visible && !dismissed {
+        } else if visible && !dismissed &&
+                    PrivacyPolicyVersionPolicy.compareVersions(store.policy.activeRelease.version,
+                                                               PrivacySummary.currentVersion) == .orderedSame {
             HStack(spacing: 8) {
                 Link(PrivacySummary.updateNotice(language), destination: URL(string: PrivacySummary.policyURL)!)
                     .font(.footnote)

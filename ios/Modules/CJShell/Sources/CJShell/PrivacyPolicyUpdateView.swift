@@ -137,7 +137,7 @@ public struct PrivacyPolicyUpdateSheet: View {
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(LioTheme.inkSecondary)
                             .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityIdentifier("lio.privacy.policy-update.version")
+                            .accessibilityIdentifier("lio.privacy.policy-update.effective-date")
                     }
 
                     Text(PrivacyPolicyVersionCopy.sheetMessage(language, release: release))

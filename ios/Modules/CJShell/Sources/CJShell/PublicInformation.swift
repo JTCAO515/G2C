@@ -230,7 +230,7 @@ public struct PrivacyNoticeView: View {
                         .font(.subheadline.weight(.semibold))
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("privacy.summary.release")
-                    if release.version != PrivacySummary.currentVersion {
+                    if PrivacySummary.shouldShowReleaseMismatchNote(for: release) {
                         Text(releaseMismatchText(release))
                             .font(.footnote)
                             .fixedSize(horizontal: false, vertical: true)

@@ -103,22 +103,34 @@ public struct PrivacyPolicyVersionPolicy: Equatable, Sendable {
     }
 
     /// Chooses the effective release from a bundled default and an optional remote/config release.
-    /// Remote releases may advance the version or tighten flags on the same version, never downgrade.
+    /// Remote releases may advance the version or tighten flags on the same version, never downgrade
+    /// or weaken an existing `isMajorChange` / `requiresReconsent` gate.
     public static func resolveRelease(bundled: PrivacyPolicyRelease = Self.defaultRelease,
                                       remote: PrivacyPolicyRelease?) -> PrivacyPolicyRelease {
         guard let remote, let comparison = compareVersions(remote.version, bundled.version) else {
             return bundled
         }
+        let bundledDate = bundled.effectiveDate.trimmingCharacters(in: .whitespacesAndNewlines)
+        let remoteDate = remote.effectiveDate.trimmingCharacters(in: .whitespacesAndNewlines)
         switch comparison {
         case .orderedDescending:
-            return remote
-        case .orderedSame:
-            let effectiveDate = remote.effectiveDate.trimmingCharacters(in: .whitespacesAndNewlines)
             return PrivacyPolicyRelease(
-                version: bundled.version,
+                version: remote.version.trimmingCharacters(in: .whitespacesAndNewlines),
                 isMajorChange: bundled.isMajorChange || remote.isMajorChange,
                 requiresReconsent: bundled.requiresReconsent || remote.requiresReconsent,
-                effectiveDate: effectiveDate.isEmpty ? bundled.effectiveDate : effectiveDate
+                effectiveDate: remoteDate.isEmpty ? (bundledDate.isEmpty ? bundled.effectiveDate : bundledDate) : remoteDate
+            )
+        case .orderedSame:
+            let tightened = (!bundled.isMajorChange && remote.isMajorChange)
+                || (!bundled.requiresReconsent && remote.requiresReconsent)
+            let effectiveDate = (!remoteDate.isEmpty && (tightened || bundledDate.isEmpty))
+                ? remoteDate
+                : (bundledDate.isEmpty ? bundled.effectiveDate : bundledDate)
+            return PrivacyPolicyRelease(
+                version: bundled.version.trimmingCharacters(in: .whitespacesAndNewlines),
+                isMajorChange: bundled.isMajorChange || remote.isMajorChange,
+                requiresReconsent: bundled.requiresReconsent || remote.requiresReconsent,
+                effectiveDate: effectiveDate
             )
         case .orderedAscending:
             return bundled
@@ -203,7 +215,7 @@ public struct PrivacyPolicyVersionPolicy: Equatable, Sendable {
             if let declined = record.declinedVersion, Self.isVersion(declined, atLeast: activeRelease.version) {
                 return false
             }
-            if let accepted = record.acceptedVersion, Self.isVersion(accepted, atLeast: activeRelease.version) {
+            if hasAcceptedWithEvidence(record) {
                 return false
             }
             return true
@@ -226,6 +238,11 @@ public struct PrivacyPolicyVersionPolicy: Equatable, Sendable {
         if let declined = record.declinedVersion, Self.isVersion(declined, atLeast: activeRelease.version) {
             return false
         }
+        return hasAcceptedWithEvidence(record)
+    }
+
+    /// Shared check ensuring an accepted decision is backed by matching `.accepted` evidence at or above `activeRelease.version`.
+    private func hasAcceptedWithEvidence(_ record: PrivacyPolicyAccountRecord) -> Bool {
         guard let accepted = record.acceptedVersion, Self.isVersion(accepted, atLeast: activeRelease.version) else {
             return false
         }

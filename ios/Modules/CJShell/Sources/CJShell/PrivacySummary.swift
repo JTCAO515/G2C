@@ -43,9 +43,11 @@ public enum PrivacySummary {
     }
 
     /// Release-aware update notice aligned with `PrivacyPolicyRelease`.
-    /// Keeps the approved 1.8 notice verbatim when `release.version == currentVersion`.
+    /// Keeps the approved 1.8 notice verbatim when `release.version` semantically matches `currentVersion`.
     public static func updateNotice(_ language: ShellLanguage, release: PrivacyPolicyRelease) -> String {
-        guard release.version != currentVersion else { return updateNotice(language) }
+        guard PrivacyPolicyVersionPolicy.compareVersions(release.version, currentVersion) != .orderedSame else {
+            return updateNotice(language)
+        }
         return switch language {
         case .english: "Privacy Policy updated to \(release.version) (effective \(release.effectiveDate)). Read the summary for details."
         case .chinese: "隐私政策已更新至 \(release.version)（生效日期：\(release.effectiveDate)）。查看摘要了解详情。"
@@ -66,6 +68,16 @@ public enum PrivacySummary {
         case .russian: "Версия политики \(release.version) · С \(release.effectiveDate)"
         case .spanish: "Versión \(release.version) · Vigente desde \(release.effectiveDate)"
         case .korean: "정책 버전 \(release.version) · 시행일 \(release.effectiveDate)"
+        }
+    }
+
+    /// Whether `PrivacyNoticeView` should display the mismatch note linking to the full policy.
+    /// Semantically equivalent (e.g. `"1.8.0"`) and older versions are not reported as newer than
+    /// the bundled summary; malformed versions stay conservative and link to the full policy.
+    static func shouldShowReleaseMismatchNote(for release: PrivacyPolicyRelease) -> Bool {
+        switch PrivacyPolicyVersionPolicy.compareVersions(release.version, currentVersion) {
+        case .orderedDescending, .none: true
+        case .orderedSame, .orderedAscending: false
         }
     }
 

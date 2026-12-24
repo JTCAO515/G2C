@@ -52,7 +52,12 @@ struct PrivacyPolicyVersionGateTests {
         let bundled = PrivacyPolicyRelease(version: "1.8", isMajorChange: false, requiresReconsent: false, effectiveDate: "2026-12-21")
         let older = PrivacyPolicyRelease(version: "1.7", isMajorChange: true, requiresReconsent: true, effectiveDate: "2026-12-10")
         let sameStricter = PrivacyPolicyRelease(version: "1.8", isMajorChange: true, requiresReconsent: true, effectiveDate: " ")
+        let sameStricterDate = PrivacyPolicyRelease(version: "1.8.0", isMajorChange: true, requiresReconsent: false, effectiveDate: " 2026-12-25 ")
+        let sameNoTightenDate = PrivacyPolicyRelease(version: "1.8", isMajorChange: false, requiresReconsent: false, effectiveDate: "2026-12-30")
+        let bundledBlankDate = PrivacyPolicyRelease(version: "1.8", isMajorChange: false, requiresReconsent: false, effectiveDate: " ")
         let newer = PrivacyPolicyRelease(version: "2.0", isMajorChange: true, requiresReconsent: true, effectiveDate: "2027-01-15")
+        let newerUnflagged = PrivacyPolicyRelease(version: " 2.1 ", isMajorChange: false, requiresReconsent: false, effectiveDate: " 2027-02-15 ")
+        let newerBlankDate = PrivacyPolicyRelease(version: " 1.9 ", isMajorChange: false, requiresReconsent: false, effectiveDate: " ")
         let malformed = PrivacyPolicyRelease(version: "next", isMajorChange: true, requiresReconsent: true, effectiveDate: "2027-01-15")
 
         #expect(PrivacyPolicyVersionPolicy.resolveRelease(bundled: bundled, remote: nil) == bundled)
@@ -61,6 +66,37 @@ struct PrivacyPolicyVersionGateTests {
         #expect(PrivacyPolicyVersionPolicy.resolveRelease(bundled: bundled, remote: newer) == newer)
         #expect(PrivacyPolicyVersionPolicy.resolveRelease(bundled: bundled, remote: sameStricter) ==
                 PrivacyPolicyRelease(version: "1.8", isMajorChange: true, requiresReconsent: true, effectiveDate: "2026-12-21"))
+        #expect(PrivacyPolicyVersionPolicy.resolveRelease(bundled: bundled, remote: sameStricterDate) ==
+                PrivacyPolicyRelease(version: "1.8", isMajorChange: true, requiresReconsent: false, effectiveDate: "2026-12-25"))
+        #expect(PrivacyPolicyVersionPolicy.resolveRelease(bundled: bundled, remote: sameNoTightenDate) == bundled)
+        #expect(PrivacyPolicyVersionPolicy.resolveRelease(bundled: bundledBlankDate, remote: sameNoTightenDate) ==
+                PrivacyPolicyRelease(version: "1.8", isMajorChange: false, requiresReconsent: false, effectiveDate: "2026-12-30"))
+        #expect(PrivacyPolicyVersionPolicy.resolveRelease(bundled: newer, remote: newerUnflagged) ==
+                PrivacyPolicyRelease(version: "2.1", isMajorChange: true, requiresReconsent: true, effectiveDate: "2027-02-15"))
+        #expect(PrivacyPolicyVersionPolicy.resolveRelease(bundled: bundled, remote: newerBlankDate) ==
+                PrivacyPolicyRelease(version: "1.9", isMajorChange: false, requiresReconsent: false, effectiveDate: "2026-12-21"))
+    }
+
+    @Test func minorUpgradePreservesUnmetReconsentGateForUnconsentedAndDeclinedAccounts() throws {
+        let (defaults, suite) = try makeDefaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        let v20 = PrivacyPolicyRelease(version: "2.0", isMajorChange: true, requiresReconsent: true, effectiveDate: "2027-02-01")
+        let v21Unflagged = PrivacyPolicyRelease(version: " 2.1 ", isMajorChange: false, requiresReconsent: false, effectiveDate: " 2027-03-01 ")
+        let store = PrivacyPolicyVersionStore(defaults: defaults, release: v20)
+
+        let unconsented = "acct-unconsented"
+        let declined = "acct-declined"
+        #expect(store.recordDecision(.declined, for: declined))
+
+        store.applyRemoteRelease(v21Unflagged)
+        #expect(store.policy.activeRelease == PrivacyPolicyRelease(
+            version: "2.1", isMajorChange: true, requiresReconsent: true, effectiveDate: "2027-03-01"
+        ))
+        for account in [unconsented, declined] {
+            #expect(store.shouldPresentUpdate(for: account))
+            #expect(!store.allowsNewPurposes(for: account))
+        }
     }
 
     @Test func nonMajorChangesNeverPromptOrBlock() throws {
@@ -245,9 +281,30 @@ struct PrivacyPolicyVersionGateTests {
         #expect(store.shouldPresentUpdate(for: account))
         #expect(!store.allowsNewPurposes(for: account))
 
-        // Accepted version without matching .accepted evidence fails closed.
+        // Accepted version without matching .accepted evidence fails closed and still prompts (no deadlock).
+        let policyV21 = PrivacyPolicyVersionPolicy(activeRelease: v21)
         let forged = PrivacyPolicyAccountRecord(acceptedVersion: "2.1", evidence: [])
-        #expect(!PrivacyPolicyVersionPolicy(activeRelease: v21).allowsNewPurposes(for: forged))
+        let mismatchedEvidence = PrivacyPolicyAccountRecord(
+            acceptedVersion: "2.1",
+            evidence: [
+                PrivacyPolicyEvidence(version: "2.1", decision: .acknowledged, recordedAt: t4,
+                                      effectiveDate: "2027-03-01", requiresReconsent: false),
+                PrivacyPolicyEvidence(version: "2.0", decision: .accepted, recordedAt: t4,
+                                      effectiveDate: "2027-02-01", requiresReconsent: true),
+            ]
+        )
+        for incomplete in [forged, mismatchedEvidence] {
+            #expect(!policyV21.allowsNewPurposes(for: incomplete))
+            #expect(policyV21.shouldPresentUpdate(for: incomplete))
+        }
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        defaults.set(try encoder.encode(forged), forKey: PrivacyPolicyVersionPolicy.storageKey(for: account))
+        #expect(!store.allowsNewPurposes(for: account))
+        #expect(store.shouldPresentUpdate(for: account))
+        #expect(store.recordDecision(.accepted, for: account, at: t4))
+        #expect(store.allowsNewPurposes(for: account))
+        #expect(!store.shouldPresentUpdate(for: account))
 
         // Malformed active release with requiresReconsent fails closed and refuses writes.
         let malformedStore = PrivacyPolicyVersionStore(
@@ -332,5 +389,25 @@ struct PrivacyPolicyVersionGateTests {
                 #expect(!combined.contains(marker), "\(language.bcp47) leaked Chinese marker \(marker)")
             }
         }
+    }
+
+    @Test func summaryVersionComparisonUsesSemanticOrder() {
+        let v18 = PrivacyPolicyRelease(version: "1.8", isMajorChange: false, requiresReconsent: false, effectiveDate: "2026-12-21")
+        let v180 = PrivacyPolicyRelease(version: "1.8.0", isMajorChange: false, requiresReconsent: false, effectiveDate: "2026-12-21")
+        let v18Spaced = PrivacyPolicyRelease(version: " 1.8 ", isMajorChange: false, requiresReconsent: false, effectiveDate: "2026-12-21")
+        let v17 = PrivacyPolicyRelease(version: "1.7", isMajorChange: false, requiresReconsent: false, effectiveDate: "2026-12-15")
+        let v20 = PrivacyPolicyRelease(version: "2.0", isMajorChange: true, requiresReconsent: false, effectiveDate: "2027-02-01")
+        let malformed = PrivacyPolicyRelease(version: "next", isMajorChange: true, requiresReconsent: true, effectiveDate: "2027-02-01")
+
+        for language in allLanguages {
+            #expect(PrivacySummary.updateNotice(language, release: v180) == PrivacySummary.updateNotice(language))
+            #expect(PrivacySummary.updateNotice(language, release: v18Spaced) == PrivacySummary.updateNotice(language))
+        }
+        #expect(!PrivacySummary.shouldShowReleaseMismatchNote(for: v18))
+        #expect(!PrivacySummary.shouldShowReleaseMismatchNote(for: v180))
+        #expect(!PrivacySummary.shouldShowReleaseMismatchNote(for: v18Spaced))
+        #expect(!PrivacySummary.shouldShowReleaseMismatchNote(for: v17))
+        #expect(PrivacySummary.shouldShowReleaseMismatchNote(for: v20))
+        #expect(PrivacySummary.shouldShowReleaseMismatchNote(for: malformed))
     }
 }
