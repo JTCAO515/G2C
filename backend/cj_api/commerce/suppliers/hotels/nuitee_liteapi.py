@@ -7,10 +7,12 @@ Environment variables:
   - CJ_LITEAPI_DEFAULT_MARGIN_BPS (optional integer 0..5000; default 0)
 
 ADR-0018 L2 invariants:
-  - ``mode='L2'``, ``mor_entity='Nuitée / LiteAPI'``, ``legal_entity='HK'``.
-  - ``/prebook`` enforces ``usePaymentSdk: true`` (supplier acts as Merchant of Record).
+  - ``mode='L2'``, ``mor_entity='Nuitee'``, ``legal_entity='HK'``.
+  - Upstream LiteAPI v3.0 calls always pass ``margin: 0`` to fetch net prices; local markup is
+    applied exactly once (never double-counted).
+  - ``/prebook`` enforces explicit ``usePaymentSdk: true`` and SDK session credentials.
   - ``/book`` verifies the L2 receipt via ``payments/supplier_sdk.py`` before submitting and
-    never retries blindly on 5xx / timeout (raises ``SupplierTimeoutUnknownError`` -> ``UNKNOWN``).
+    never retries blindly on 5xx / timeout / network errors (raises ``SupplierTimeoutUnknownError``).
   - ``foreign_guest_acceptance`` fails closed to ``'unknown'`` without verified source + date.
   - ``LookToBookGuard`` blocks vague searches and rate-limits before calling upstream APIs.
 """
@@ -21,7 +23,6 @@ import os
 import threading
 import time
 from typing import Any, Callable, Literal, Mapping
-from urllib.parse import quote
 
 import httpx
 
@@ -55,6 +56,7 @@ from .base import (
     HotelSupplierAdapter,
     LookToBookGuard,
     compute_margin_minor,
+    encode_path_segment,
     parse_foreign_guest_acceptance,
     sort_hotel_offers_neutral,
     validate_late_arrival_note,
@@ -66,9 +68,10 @@ ENV_BASE_URL = 'CJ_LITEAPI_BASE_URL'
 ENV_WEBHOOK_SECRET = 'CJ_LITEAPI_WEBHOOK_SECRET'
 ENV_DEFAULT_MARGIN_BPS = 'CJ_LITEAPI_DEFAULT_MARGIN_BPS'
 DEFAULT_BASE_URL = 'https://api.liteapi.travel/v3.0'
-MOR_ENTITY = 'Nuitée / LiteAPI'
+MOR_ENTITY = 'Nuitee'
 _QUOTE_TTL = timedelta(minutes=15)
 _PREBOOK_TTL = timedelta(minutes=10)
+_MAX_PREBOOK_PRICE_DRIFT_BPS = 500
 
 MockHotelScenario = Literal['success', 'timeout_unknown', 'rejected']
 
@@ -231,12 +234,12 @@ class NuiteeLiteApiAdapter(HotelSupplierAdapter):
                     json=json_body,
                     timeout=self._timeout,
                 )
-            except (httpx.TimeoutException, httpx.RemoteProtocolError) as exc:
+            except httpx.ConnectError as exc:
+                raise SupplierProtocolError('liteapi connection failed before transmission') from exc
+            except (httpx.TimeoutException, httpx.RemoteProtocolError, httpx.NetworkError) as exc:
                 raise SupplierTimeoutUnknownError(
                     'liteapi mutating request timed out; order must enter UNKNOWN for reconciliation'
                 ) from exc
-            except httpx.ConnectError as exc:
-                raise SupplierProtocolError('liteapi connection failed before transmission') from exc
 
         if self._http_client is not None:
             return _exec(self._http_client)
@@ -259,83 +262,88 @@ class NuiteeLiteApiAdapter(HotelSupplierAdapter):
         if not offer_id or not hotel_id or not hotel_name:
             raise SupplierProtocolError('liteapi rate offer missing required identifiers')
 
-        retail_rate = rate_row.get('retailRate') if isinstance(rate_row.get('retailRate'), Mapping) else {}
-        totals = retail_rate.get('total') if isinstance(retail_rate.get('total'), list) else []
-        if totals and isinstance(totals[0], Mapping):
-            net_minor, currency = _extract_minor_and_currency(totals[0], default_currency=query.currency)
-        elif 'net_amount_minor' in rate_row and type(rate_row['net_amount_minor']) is int:
-            net_minor = int(rate_row['net_amount_minor'])
-            if net_minor < 0:
-                raise SupplierProtocolError('liteapi net_amount_minor cannot be negative')
-            currency = validate_currency(str(rate_row.get('currency') or query.currency))
-        else:
-            raise SupplierProtocolError('liteapi rate missing monetary total')
+        try:
+            retail_rate = rate_row.get('retailRate') if isinstance(rate_row.get('retailRate'), Mapping) else {}
+            totals = retail_rate.get('total') if isinstance(retail_rate.get('total'), list) else []
+            if totals and isinstance(totals[0], Mapping):
+                net_minor, currency = _extract_minor_and_currency(totals[0], default_currency=query.currency)
+            elif 'net_amount_minor' in rate_row and type(rate_row['net_amount_minor']) is int:
+                net_minor = int(rate_row['net_amount_minor'])
+                if net_minor < 0:
+                    raise SupplierProtocolError('liteapi net_amount_minor cannot be negative')
+                currency = validate_currency(str(rate_row.get('currency') or query.currency))
+            else:
+                raise SupplierProtocolError('liteapi rate missing monetary total')
 
-        if currency != query.currency:
-            raise SupplierProtocolError('liteapi rate currency mismatch')
+            if currency != query.currency:
+                raise SupplierProtocolError('liteapi rate currency mismatch')
 
-        taxes_list = retail_rate.get('taxesAndFees') if isinstance(retail_rate.get('taxesAndFees'), list) else []
-        taxes_minor = 0
-        for tax in taxes_list:
-            if isinstance(tax, Mapping) and tax.get('included', True):
-                tax_amt, tax_cur = _extract_minor_and_currency(tax, default_currency=currency)
-                if tax_cur != currency:
-                    raise SupplierProtocolError('liteapi tax currency mismatch')
-                taxes_minor += tax_amt
+            taxes_list = retail_rate.get('taxesAndFees') if isinstance(retail_rate.get('taxesAndFees'), list) else []
+            taxes_minor = 0
+            for tax in taxes_list:
+                if isinstance(tax, Mapping) and tax.get('included', True):
+                    tax_amt, tax_cur = _extract_minor_and_currency(tax, default_currency=currency)
+                    if tax_cur != currency:
+                        raise SupplierProtocolError('liteapi tax currency mismatch')
+                    taxes_minor += tax_amt
 
-        margin_minor = compute_margin_minor(net_minor, margin_bps)
-        gross_minor = net_minor + margin_minor
-        if taxes_minor > gross_minor:
-            raise SupplierProtocolError('liteapi taxes exceed gross total')
+            margin_minor = compute_margin_minor(net_minor, margin_bps)
+            gross_minor = net_minor + margin_minor
+            if taxes_minor > gross_minor:
+                raise SupplierProtocolError('liteapi taxes exceed gross total')
 
-        fg_raw = hotel_row.get('foreignGuestAcceptance') or rate_row.get('foreignGuestAcceptance')
-        if isinstance(fg_raw, Mapping):
-            acceptance = parse_foreign_guest_acceptance(
-                fg_raw.get('status'),
-                source=fg_raw.get('source'),
-                verified_at=fg_raw.get('verified_at') or fg_raw.get('verifiedDate'),
-                now=now,
+            fg_raw = hotel_row.get('foreignGuestAcceptance') or rate_row.get('foreignGuestAcceptance')
+            if isinstance(fg_raw, Mapping):
+                acceptance = parse_foreign_guest_acceptance(
+                    fg_raw.get('status'),
+                    source=fg_raw.get('source'),
+                    verified_at=fg_raw.get('verified_at') or fg_raw.get('verifiedDate'),
+                    now=now,
+                )
+            else:
+                acceptance = ForeignGuestAcceptance(status='unknown')
+
+            cancel_policies = rate_row.get('cancellationPolicies')
+            if isinstance(cancel_policies, Mapping) and cancel_policies.get('summary'):
+                cancel_summary = str(cancel_policies['summary']).strip()
+            elif isinstance(rate_row.get('cancellationSummary'), str) and rate_row['cancellationSummary'].strip():
+                cancel_summary = rate_row['cancellationSummary'].strip()
+            else:
+                cancel_summary = 'Cancellation policy subject to LiteAPI / property terms before confirmation.'
+
+            return HotelRateOffer(
+                offer_id=offer_id,
+                supplier_id=self.supplier_id,
+                mode='L2',
+                mor_entity=self.mor_entity,
+                legal_entity='HK',
+                hotel_id=hotel_id,
+                hotel_name=hotel_name,
+                city=query.city,
+                room_name=room_name,
+                checkin=query.checkin,
+                checkout=query.checkout,
+                adults=query.adults,
+                children=query.children,
+                net_amount_minor=net_minor,
+                margin_bps=margin_bps,
+                margin_amount_minor=margin_minor,
+                taxes_and_fees_minor=taxes_minor,
+                gross_amount_minor=gross_minor,
+                currency=currency,
+                foreign_guest_acceptance=acceptance,
+                cancellation_summary=cancel_summary,
+                quoted_at=now,
+                expires_at=now + _QUOTE_TTL,
+                estimated_arrival_local_time=query.estimated_arrival_local_time,
+                late_arrival_risk=query.late_arrival_risk,
+                late_arrival_note=query.late_arrival_note,
+                use_payment_sdk=True,
             )
-        else:
-            acceptance = ForeignGuestAcceptance(status='unknown')
-
-        cancel_policies = rate_row.get('cancellationPolicies')
-        if isinstance(cancel_policies, Mapping) and cancel_policies.get('summary'):
-            cancel_summary = str(cancel_policies['summary']).strip()
-        elif isinstance(rate_row.get('cancellationSummary'), str) and rate_row['cancellationSummary'].strip():
-            cancel_summary = rate_row['cancellationSummary'].strip()
-        else:
-            cancel_summary = 'Cancellation policy subject to LiteAPI / property terms before confirmation.'
-
-        return HotelRateOffer(
-            offer_id=offer_id,
-            supplier_id=self.supplier_id,
-            mode='L2',
-            mor_entity=self.mor_entity,
-            legal_entity='HK',
-            hotel_id=hotel_id,
-            hotel_name=hotel_name,
-            city=query.city,
-            room_name=room_name,
-            checkin=query.checkin,
-            checkout=query.checkout,
-            adults=query.adults,
-            children=query.children,
-            net_amount_minor=net_minor,
-            margin_bps=margin_bps,
-            margin_amount_minor=margin_minor,
-            taxes_and_fees_minor=taxes_minor,
-            gross_amount_minor=gross_minor,
-            currency=currency,
-            foreign_guest_acceptance=acceptance,
-            cancellation_summary=cancel_summary,
-            quoted_at=now,
-            expires_at=now + _QUOTE_TTL,
-            estimated_arrival_local_time=query.estimated_arrival_local_time,
-            late_arrival_risk=query.late_arrival_risk,
-            late_arrival_note=query.late_arrival_note,
-            use_payment_sdk=True,
-        )
+        except HotelPaymentContractError:
+            raise
+        except ValueError as exc:
+            raise SupplierProtocolError(f'liteapi malformed rate offer: {exc}') from exc
 
     def search_rates(
         self,
@@ -345,8 +353,9 @@ class NuiteeLiteApiAdapter(HotelSupplierAdapter):
         subject_id: str,
         margin_bps: int | None = None,
     ) -> list[HotelRateOffer]:
-        # Fail-closed on credentials AND Look-to-Book guard before any upstream call.
+        # Fail-closed on API credentials, webhook secret, margin config AND Look-to-Book guard.
         self._credentials()
+        self._webhook_secret()
         effective_margin_bps = self.resolve_margin_bps(margin_bps)
         self._guard.check_and_record_search(query, session_id=session_id, subject_id=subject_id)
 
@@ -362,7 +371,8 @@ class NuiteeLiteApiAdapter(HotelSupplierAdapter):
                     'children': [8] * query.children,
                 }
             ],
-            'margin': float(round(effective_margin_bps / 100.0, 2)),
+            # Always request net rate (margin=0) and apply local margin_bps exactly once.
+            'margin': 0,
         }
         resp = self._request('POST', '/hotels/rates', json_body=payload, idempotent_read=True)
         if resp.status_code in (401, 403):
@@ -410,10 +420,12 @@ class NuiteeLiteApiAdapter(HotelSupplierAdapter):
         )
         if offer.use_payment_sdk is not True:
             raise HotelPaymentContractError('LiteAPI L2 prebook requires usePaymentSdk=true')
+        self._credentials()
+        self._webhook_secret()
         payload = {
             'offerId': offer.offer_id,
             'usePaymentSdk': True,
-            'margin': round(offer.margin_bps / 100.0, 2),
+            'margin': 0,
         }
         if clean_note:
             payload['specialRequests'] = clean_note
@@ -439,25 +451,45 @@ class NuiteeLiteApiAdapter(HotelSupplierAdapter):
         data = body.get('data') if isinstance(body, Mapping) and isinstance(body.get('data'), Mapping) else body
         if not isinstance(data, Mapping):
             raise SupplierProtocolError('liteapi prebook response must be a JSON object')
-        if data.get('usePaymentSdk') is False or data.get('paymentSdkEnabled') is False:
+        sdk_flag = data.get('usePaymentSdk')
+        sdk_enabled_flag = data.get('paymentSdkEnabled')
+        if sdk_flag is False or sdk_enabled_flag is False:
             raise HotelPaymentContractError('liteapi prebook did not preserve usePaymentSdk=true')
+        if sdk_flag is not True and sdk_enabled_flag is not True:
+            raise HotelPaymentContractError('liteapi prebook missing explicit usePaymentSdk=true confirmation')
         prebook_id = str(data.get('prebookId') or data.get('id') or '').strip()
         if not prebook_id:
             raise SupplierProtocolError('liteapi prebook response missing prebookId')
-        currency = validate_currency(str(data.get('currency') or offer.currency))
+        try:
+            currency = validate_currency(str(data.get('currency') or offer.currency))
+        except ValueError as exc:
+            raise SupplierProtocolError(f'liteapi prebook invalid currency: {exc}') from exc
         if currency != offer.currency:
             raise SupplierProtocolError('liteapi prebook currency mismatch')
-        gross_minor = (
-            _parse_money_minor(data['price'], field_name='price')
-            if 'price' in data and data['price'] is not None
-            else offer.gross_amount_minor
-        )
-        taxes_minor = offer.taxes_and_fees_minor if offer.taxes_and_fees_minor <= gross_minor else gross_minor
         sdk_session: dict[str, str] = {}
         for key in ('transactionId', 'secretKey'):
             val = data.get(key)
-            if isinstance(val, str) and val.strip():
-                sdk_session[key] = val.strip()
+            if not isinstance(val, str) or not val.strip():
+                raise HotelPaymentContractError(f'liteapi prebook missing required Payment SDK field: {key}')
+            sdk_session[key] = val.strip()
+        if 'price' in data and data['price'] is not None:
+            prebook_net_minor = _parse_money_minor(data['price'], field_name='price')
+            recalculated_margin = compute_margin_minor(prebook_net_minor, offer.margin_bps)
+            gross_minor = prebook_net_minor + recalculated_margin
+            price_delta_minor = gross_minor - offer.gross_amount_minor
+            price_changed = price_delta_minor != 0
+            if price_delta_minor > 0 and (
+                offer.net_amount_minor == 0
+                or prebook_net_minor * 10000 > offer.net_amount_minor * (10000 + _MAX_PREBOOK_PRICE_DRIFT_BPS)
+            ):
+                raise HotelBookingRejectedError(
+                    f'liteapi prebook price drift exceeds tolerance ({offer.gross_amount_minor} -> {gross_minor})'
+                )
+        else:
+            gross_minor = offer.gross_amount_minor
+            price_delta_minor = 0
+            price_changed = False
+        taxes_minor = offer.taxes_and_fees_minor if offer.taxes_and_fees_minor <= gross_minor else gross_minor
         now = self._clock().astimezone(timezone.utc)
         return HotelPrebookResult(
             prebook_id=prebook_id,
@@ -475,13 +507,15 @@ class NuiteeLiteApiAdapter(HotelSupplierAdapter):
             margin_bps=offer.margin_bps,
             currency=currency,
             use_payment_sdk=True,
-            payment_sdk_session=sdk_session or None,
+            payment_sdk_session=sdk_session,
             expires_at=now + _PREBOOK_TTL,
             foreign_guest_acceptance=offer.foreign_guest_acceptance,
             cancellation_summary=offer.cancellation_summary,
             estimated_arrival_local_time=offer.estimated_arrival_local_time,
             late_arrival_risk=risk or offer.late_arrival_risk,
             late_arrival_note=clean_note,
+            price_changed=price_changed,
+            price_delta_minor=price_delta_minor,
         )
 
     def book(
@@ -496,7 +530,7 @@ class NuiteeLiteApiAdapter(HotelSupplierAdapter):
         deduplicator: ReceiptDeduplicator | None = None,
         late_arrival_note: str | None = None,
     ) -> HotelBookingResult:
-        if not order_id or not client_request_id:
+        if not order_id or not order_id.strip() or not client_request_id or not client_request_id.strip():
             raise ValueError('order_id and client_request_id are required')
         if prebook.use_payment_sdk is not True:
             raise HotelPaymentContractError('LiteAPI L2 booking requires usePaymentSdk=true')
@@ -564,11 +598,14 @@ class NuiteeLiteApiAdapter(HotelSupplierAdapter):
         supplier_order_id = str(data.get('bookingId') or data.get('id') or '').strip()
         if not supplier_order_id:
             raise SupplierProtocolError('liteapi book response missing bookingId')
-        if data.get('currency'):
-            got_currency = validate_currency(str(data['currency']))
+        if data.get('currency') is not None:
+            try:
+                got_currency = validate_currency(str(data['currency']))
+            except ValueError as exc:
+                raise SupplierProtocolError(f'liteapi book invalid currency: {exc}') from exc
             if got_currency != prebook.currency:
                 raise SupplierProtocolError('liteapi book currency mismatch')
-        raw_status = str(data.get('status') or 'CONFIRMED').strip().upper()
+        raw_status = str(data.get('status') or '').strip().upper()
         if raw_status in ('CONFIRMED', 'OK', 'COMPLETED'):
             status: Literal['confirmed', 'pending', 'unknown', 'failed'] = 'confirmed'
             self._guard.record_book()
@@ -599,9 +636,8 @@ class NuiteeLiteApiAdapter(HotelSupplierAdapter):
         )
 
     def get_booking(self, supplier_order_id: str) -> HotelOrderStatusResult:
-        if not supplier_order_id:
-            raise ValueError('supplier_order_id is required')
-        resp = self._request('GET', f'/bookings/{quote(supplier_order_id, safe="")}', idempotent_read=True)
+        encoded_id = encode_path_segment(supplier_order_id, 'supplier_order_id')
+        resp = self._request('GET', f'/bookings/{encoded_id}', idempotent_read=True)
         if resp.status_code == 404:
             return HotelOrderStatusResult(
                 supplier_id=self.supplier_id,
@@ -636,9 +672,8 @@ class NuiteeLiteApiAdapter(HotelSupplierAdapter):
         )
 
     def cancel_booking(self, supplier_order_id: str) -> HotelCancelResult:
-        if not supplier_order_id:
-            raise ValueError('supplier_order_id is required')
-        resp = self._request('PUT', f'/bookings/{quote(supplier_order_id, safe="")}', idempotent_read=False)
+        encoded_id = encode_path_segment(supplier_order_id, 'supplier_order_id')
+        resp = self._request('PUT', f'/bookings/{encoded_id}', idempotent_read=False)
         if resp.status_code in (401, 403):
             raise SupplierAuthError(f'liteapi cancel unauthorized (HTTP {resp.status_code})')
         if resp.status_code >= 500:
@@ -667,7 +702,10 @@ class NuiteeLiteApiAdapter(HotelSupplierAdapter):
         if isinstance(refund_raw, bool):
             raise SupplierProtocolError('liteapi cancel response has invalid refundAmount')
         refund_minor = decimal_to_minor(0 if refund_raw is None or refund_raw == '' else refund_raw)
-        currency = validate_currency(str(data.get('currency') or 'USD'))
+        try:
+            currency = validate_currency(str(data.get('currency') or 'USD'))
+        except ValueError as exc:
+            raise SupplierProtocolError(f'liteapi cancel invalid currency: {exc}') from exc
         return HotelCancelResult(
             supplier_id=self.supplier_id,
             supplier_order_id=supplier_order_id,

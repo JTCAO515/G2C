@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timezone
 import re
 from typing import Literal, Mapping
+from urllib.parse import quote
 
 from ...disclosure import Quote
 from ...orders.pii_guard import assert_no_sensitive_data
@@ -377,6 +378,23 @@ def validate_transfer_booking_contact(
     return clean_name, clean_handle
 
 
+def encode_path_segment(value: str, field_name: str) -> str:
+    """Validate and percent-encode a single URL path segment (rejects blank, '.', '..', slashes, ctrl)."""
+    if not isinstance(value, str):
+        raise TransferValidationError(f'{field_name} must be a string')
+    cleaned = value.strip()
+    if (
+        not cleaned
+        or value != cleaned
+        or cleaned in ('.', '..')
+        or '/' in cleaned
+        or '\\' in cleaned
+        or any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in value)
+    ):
+        raise TransferValidationError(f'invalid {field_name}')
+    return quote(cleaned, safe='')
+
+
 def sort_transfer_offers_neutral(offers: list[TransferOffer]) -> list[TransferOffer]:
     """Deterministic zero-commission-bias sorting: price ascending, offer ID."""
     return sorted(offers, key=lambda o: (o.price_minor, o.offer_id))
@@ -432,6 +450,7 @@ __all__ = (
     'TransferSupplierAdapter',
     'TransferSupplierError',
     'TransferValidationError',
+    'encode_path_segment',
     'parse_non_cn_contact_channel',
     'sort_transfer_offers_neutral',
     'validate_transfer_booking_contact',

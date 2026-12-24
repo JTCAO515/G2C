@@ -11,8 +11,7 @@ import hmac
 import json
 import os
 import time
-from typing import Any, Callable, Mapping
-from urllib.parse import quote
+from typing import Any, Callable, Literal, Mapping
 
 import httpx
 
@@ -41,6 +40,7 @@ from .base import (
     HotelSupplierAdapter,
     LookToBookGuard,
     compute_margin_minor,
+    encode_path_segment,
     parse_foreign_guest_acceptance,
     sort_hotel_offers_neutral,
     validate_late_arrival_note,
@@ -148,12 +148,12 @@ class TongchengHopeGooAdapter(HotelSupplierAdapter):
                 )
             try:
                 return client.request(method, url, headers=headers, content=content, timeout=self._timeout)
-            except (httpx.TimeoutException, httpx.RemoteProtocolError) as exc:
+            except httpx.ConnectError as exc:
+                raise SupplierProtocolError('tongcheng_hopegoo connection failed before transmission') from exc
+            except (httpx.TimeoutException, httpx.RemoteProtocolError, httpx.NetworkError) as exc:
                 raise SupplierTimeoutUnknownError(
                     'tongcheng_hopegoo request timed out; order must enter UNKNOWN for reconciliation'
                 ) from exc
-            except httpx.ConnectError as exc:
-                raise SupplierProtocolError('tongcheng_hopegoo connection failed before transmission') from exc
 
         if self._http_client is not None:
             return _exec(self._http_client)
@@ -203,7 +203,10 @@ class TongchengHopeGooAdapter(HotelSupplierAdapter):
             raw_net = row.get('net_amount_minor')
             if type(raw_net) is not int or raw_net < 0:
                 raise SupplierProtocolError('tongcheng_hopegoo offer invalid net_amount_minor')
-            currency = validate_currency(str(row.get('currency') or query.currency))
+            try:
+                currency = validate_currency(str(row.get('currency') or query.currency))
+            except ValueError as exc:
+                raise SupplierProtocolError(f'tongcheng_hopegoo offer invalid currency: {exc}') from exc
             if currency != query.currency:
                 raise SupplierProtocolError('tongcheng_hopegoo offer currency mismatch')
             margin_minor = compute_margin_minor(raw_net, bps)
@@ -218,37 +221,42 @@ class TongchengHopeGooAdapter(HotelSupplierAdapter):
                 if isinstance(fg_raw, Mapping)
                 else ForeignGuestAcceptance(status='unknown')
             )
-            offers.append(
-                HotelRateOffer(
-                    offer_id=str(row.get('offer_id') or '').strip(),
-                    supplier_id=self.supplier_id,
-                    mode='L2',
-                    mor_entity=self.mor_entity,
-                    legal_entity='CN_GZ',
-                    hotel_id=str(row.get('hotel_id') or '').strip(),
-                    hotel_name=str(row.get('hotel_name') or '').strip(),
-                    city=query.city,
-                    room_name=str(row.get('room_name') or 'Standard Room').strip(),
-                    checkin=query.checkin,
-                    checkout=query.checkout,
-                    adults=query.adults,
-                    children=query.children,
-                    net_amount_minor=raw_net,
-                    margin_bps=bps,
-                    margin_amount_minor=margin_minor,
-                    taxes_and_fees_minor=_strict_non_neg_int(row.get('taxes_and_fees_minor', 0), 'taxes_and_fees_minor'),
-                    gross_amount_minor=raw_net + margin_minor,
-                    currency=currency,
-                    foreign_guest_acceptance=acceptance,
-                    cancellation_summary=str(row.get('cancellation_summary') or 'Subject to HopeGoo terms.'),
-                    quoted_at=now,
-                    expires_at=now + _QUOTE_TTL,
-                    estimated_arrival_local_time=query.estimated_arrival_local_time,
-                    late_arrival_risk=query.late_arrival_risk,
-                    late_arrival_note=query.late_arrival_note,
-                    use_payment_sdk=True,
+            try:
+                offers.append(
+                    HotelRateOffer(
+                        offer_id=str(row.get('offer_id') or '').strip(),
+                        supplier_id=self.supplier_id,
+                        mode='L2',
+                        mor_entity=self.mor_entity,
+                        legal_entity='CN_GZ',
+                        hotel_id=str(row.get('hotel_id') or '').strip(),
+                        hotel_name=str(row.get('hotel_name') or '').strip(),
+                        city=query.city,
+                        room_name=str(row.get('room_name') or 'Standard Room').strip(),
+                        checkin=query.checkin,
+                        checkout=query.checkout,
+                        adults=query.adults,
+                        children=query.children,
+                        net_amount_minor=raw_net,
+                        margin_bps=bps,
+                        margin_amount_minor=margin_minor,
+                        taxes_and_fees_minor=_strict_non_neg_int(row.get('taxes_and_fees_minor', 0), 'taxes_and_fees_minor'),
+                        gross_amount_minor=raw_net + margin_minor,
+                        currency=currency,
+                        foreign_guest_acceptance=acceptance,
+                        cancellation_summary=str(row.get('cancellation_summary') or 'Subject to HopeGoo terms.'),
+                        quoted_at=now,
+                        expires_at=now + _QUOTE_TTL,
+                        estimated_arrival_local_time=query.estimated_arrival_local_time,
+                        late_arrival_risk=query.late_arrival_risk,
+                        late_arrival_note=query.late_arrival_note,
+                        use_payment_sdk=True,
+                    )
                 )
-            )
+            except HotelPaymentContractError:
+                raise
+            except ValueError as exc:
+                raise SupplierProtocolError(f'tongcheng_hopegoo malformed offer: {exc}') from exc
         return sort_hotel_offers_neutral(offers)
 
     def prebook(
@@ -326,6 +334,10 @@ class TongchengHopeGooAdapter(HotelSupplierAdapter):
         late_arrival_note: str | None = None,
     ) -> HotelBookingResult:
         _, app_secret, _ = self._credentials()
+        if not order_id or not order_id.strip() or not client_request_id or not client_request_id.strip():
+            raise ValueError('order_id and client_request_id are required')
+        if prebook.use_payment_sdk is not True:
+            raise HotelPaymentContractError('HopeGoo L2 booking requires usePaymentSdk=true')
         assert_no_sensitive_data({'guest_name': guest_name, 'guest_email': guest_email}, context='tongcheng_book')
         validate_late_arrival_note(
             prebook.estimated_arrival_local_time,
@@ -372,15 +384,34 @@ class TongchengHopeGooAdapter(HotelSupplierAdapter):
             body = resp.json()
         except ValueError as exc:
             raise SupplierProtocolError('tongcheng_hopegoo book response is not JSON') from exc
-        supplier_order_id = str(body.get('booking_id') or '').strip() if isinstance(body, Mapping) else ''
+        if not isinstance(body, Mapping):
+            raise SupplierProtocolError('tongcheng_hopegoo book response must be an object')
+        supplier_order_id = str(body.get('booking_id') or '').strip()
         if not supplier_order_id:
             raise SupplierProtocolError('tongcheng_hopegoo book missing booking_id')
+        if body.get('currency') is not None:
+            try:
+                got_currency = validate_currency(str(body['currency']))
+            except ValueError as exc:
+                raise SupplierProtocolError(f'tongcheng_hopegoo book invalid currency: {exc}') from exc
+            if got_currency != prebook.currency:
+                raise SupplierProtocolError('tongcheng_hopegoo book currency mismatch')
+        raw_status = str(body.get('status') or '').strip().upper()
+        if raw_status in ('CONFIRMED', 'OK', 'COMPLETED'):
+            status: Literal['confirmed', 'pending', 'unknown', 'failed'] = 'confirmed'
+            self._guard.record_book()
+        elif raw_status in ('PENDING', 'PROCESSING'):
+            status = 'pending'
+        elif raw_status in ('FAILED', 'REJECTED', 'CANCELLED'):
+            status = 'failed'
+        else:
+            status = 'unknown'
         return HotelBookingResult(
             supplier_id=self.supplier_id,
             supplier_order_id=supplier_order_id,
             order_id=order_id,
             prebook_id=prebook.prebook_id,
-            status='confirmed',
+            status=status,
             hotel_id=prebook.hotel_id,
             hotel_name=prebook.hotel_name,
             checkin=prebook.checkin,
@@ -397,7 +428,8 @@ class TongchengHopeGooAdapter(HotelSupplierAdapter):
 
     def get_booking(self, supplier_order_id: str) -> HotelOrderStatusResult:
         self._credentials()
-        resp = self._request('GET', f'/hotels/bookings/{quote(supplier_order_id, safe="")}', idempotent_read=True)
+        encoded_id = encode_path_segment(supplier_order_id, 'supplier_order_id')
+        resp = self._request('GET', f'/hotels/bookings/{encoded_id}', idempotent_read=True)
         if resp.status_code == 404:
             return HotelOrderStatusResult(
                 supplier_id=self.supplier_id,
@@ -424,7 +456,8 @@ class TongchengHopeGooAdapter(HotelSupplierAdapter):
 
     def cancel_booking(self, supplier_order_id: str) -> HotelCancelResult:
         self._credentials()
-        resp = self._request('POST', f'/hotels/bookings/{quote(supplier_order_id, safe="")}/cancel', idempotent_read=False)
+        encoded_id = encode_path_segment(supplier_order_id, 'supplier_order_id')
+        resp = self._request('POST', f'/hotels/bookings/{encoded_id}/cancel', idempotent_read=False)
         if resp.status_code in (401, 403):
             raise SupplierAuthError(f'tongcheng_hopegoo cancel unauthorized (HTTP {resp.status_code})')
         if resp.status_code >= 500:
@@ -449,7 +482,10 @@ class TongchengHopeGooAdapter(HotelSupplierAdapter):
         raw_refund = body.get('refunded_amount_minor', 0) if isinstance(body, Mapping) else 0
         if type(raw_refund) is not int or raw_refund < 0:
             raise SupplierProtocolError('tongcheng_hopegoo cancel invalid refunded_amount_minor')
-        currency = validate_currency(str((body or {}).get('currency') or 'CNY')) if isinstance(body, Mapping) else 'CNY'
+        try:
+            currency = validate_currency(str((body or {}).get('currency') or 'CNY')) if isinstance(body, Mapping) else 'CNY'
+        except ValueError as exc:
+            raise SupplierProtocolError(f'tongcheng_hopegoo cancel invalid currency: {exc}') from exc
         return HotelCancelResult(
             supplier_id=self.supplier_id,
             supplier_order_id=supplier_order_id,

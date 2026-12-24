@@ -18,6 +18,7 @@ from decimal import Decimal, ROUND_HALF_UP
 import re
 import threading
 from typing import Callable, Literal, Mapping
+from urllib.parse import quote
 
 from ...disclosure import Quote
 from ...orders.pii_guard import assert_no_sensitive_data
@@ -110,6 +111,23 @@ def _require_aware_utc(value: datetime, field_name: str) -> datetime:
     if value.tzinfo is None or value.utcoffset() is None:
         raise ValueError(f'{field_name} must be timezone-aware')
     return value.astimezone(timezone.utc)
+
+
+def encode_path_segment(value: str, field_name: str) -> str:
+    """Validate and percent-encode a single URL path segment (rejects blank, '.', '..', slashes, ctrl)."""
+    if not isinstance(value, str):
+        raise ValueError(f'{field_name} must be a string')
+    cleaned = value.strip()
+    if (
+        not cleaned
+        or value != cleaned
+        or cleaned in ('.', '..')
+        or '/' in cleaned
+        or '\\' in cleaned
+        or any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in value)
+    ):
+        raise ValueError(f'invalid {field_name}')
+    return quote(cleaned, safe='')
 
 
 def validate_margin_bps(margin_bps: int) -> int:
@@ -326,6 +344,7 @@ class LookToBookGuard:
         per_session_limit: int = 10,
         per_subject_limit: int = 30,
         window_seconds: float = 60.0,
+        max_buckets: int = 4096,
         allow_past_checkin: bool = False,
         clock: Callable[[], datetime] = utc_now,
     ) -> None:
@@ -334,6 +353,7 @@ class LookToBookGuard:
         self._max_children = _require_strict_int(max_children, 'max_children', min_value=0, max_value=50)
         self._per_session_limit = _require_strict_int(per_session_limit, 'per_session_limit', min_value=1)
         self._per_subject_limit = _require_strict_int(per_subject_limit, 'per_subject_limit', min_value=1)
+        self._max_buckets = _require_strict_int(max_buckets, 'max_buckets', min_value=1)
         if window_seconds <= 0:
             raise ValueError('window_seconds must be > 0')
         self._window_seconds = float(window_seconds)
@@ -342,8 +362,28 @@ class LookToBookGuard:
         self._lock = threading.Lock()
         self._session_buckets: dict[str, deque[float]] = {}
         self._subject_buckets: dict[str, deque[float]] = {}
+        self._last_prune_ts: float | None = None
         self._look_count = 0
         self._book_count = 0
+
+    @staticmethod
+    def _prune_buckets(buckets: dict[str, deque[float]], cutoff: float) -> None:
+        empty_keys: list[str] = []
+        for key, bucket in buckets.items():
+            while bucket and bucket[0] <= cutoff:
+                bucket.popleft()
+            if not bucket:
+                empty_keys.append(key)
+        for key in empty_keys:
+            buckets.pop(key, None)
+
+    def _evict_if_full(self, buckets: dict[str, deque[float]], *, key: str, cutoff: float) -> None:
+        if key in buckets or len(buckets) < self._max_buckets:
+            return
+        self._prune_buckets(buckets, cutoff)
+        while len(buckets) >= self._max_buckets:
+            oldest_key = next(iter(buckets))
+            buckets.pop(oldest_key, None)
 
     def validate_query(self, query: HotelSearchQuery) -> HotelSearchQuery:
         if not isinstance(query, HotelSearchQuery):
@@ -376,10 +416,23 @@ class LookToBookGuard:
         now_ts = _require_aware_utc(self._clock(), 'clock').timestamp()
         cutoff = now_ts - self._window_seconds
         with self._lock:
-            s_bucket = self._session_buckets.setdefault(clean_session, deque())
-            while s_bucket and s_bucket[0] <= cutoff:
-                s_bucket.popleft()
-            if len(s_bucket) >= self._per_session_limit:
+            if (
+                self._last_prune_ts is None
+                or now_ts < self._last_prune_ts
+                or (now_ts - self._last_prune_ts) >= self._window_seconds
+            ):
+                self._prune_buckets(self._session_buckets, cutoff)
+                self._prune_buckets(self._subject_buckets, cutoff)
+                self._last_prune_ts = now_ts
+
+            s_bucket = self._session_buckets.get(clean_session)
+            if s_bucket is not None:
+                while s_bucket and s_bucket[0] <= cutoff:
+                    s_bucket.popleft()
+                if not s_bucket:
+                    self._session_buckets.pop(clean_session, None)
+                    s_bucket = None
+            if s_bucket is not None and len(s_bucket) >= self._per_session_limit:
                 retry_after = max(1, int(self._window_seconds - (now_ts - s_bucket[0])) + 1)
                 raise LookToBookRateLimitError(
                     'hotel search session rate limit exceeded (look-to-book guard)',
@@ -387,16 +440,29 @@ class LookToBookGuard:
                     scope='session',
                 )
 
-            u_bucket = self._subject_buckets.setdefault(clean_subject, deque())
-            while u_bucket and u_bucket[0] <= cutoff:
-                u_bucket.popleft()
-            if len(u_bucket) >= self._per_subject_limit:
+            u_bucket = self._subject_buckets.get(clean_subject)
+            if u_bucket is not None:
+                while u_bucket and u_bucket[0] <= cutoff:
+                    u_bucket.popleft()
+                if not u_bucket:
+                    self._subject_buckets.pop(clean_subject, None)
+                    u_bucket = None
+            if u_bucket is not None and len(u_bucket) >= self._per_subject_limit:
                 retry_after = max(1, int(self._window_seconds - (now_ts - u_bucket[0])) + 1)
                 raise LookToBookRateLimitError(
                     'hotel search subject rate limit exceeded (look-to-book guard)',
                     retry_after_seconds=retry_after,
                     scope='subject',
                 )
+
+            if s_bucket is None:
+                self._evict_if_full(self._session_buckets, key=clean_session, cutoff=cutoff)
+                s_bucket = deque()
+                self._session_buckets[clean_session] = s_bucket
+            if u_bucket is None:
+                self._evict_if_full(self._subject_buckets, key=clean_subject, cutoff=cutoff)
+                u_bucket = deque()
+                self._subject_buckets[clean_subject] = u_bucket
 
             s_bucket.append(now_ts)
             u_bucket.append(now_ts)
@@ -445,6 +511,8 @@ class HotelRateOffer:
     estimated_arrival_local_time: str | None = None
     late_arrival_risk: bool = False
     late_arrival_note: str | None = None
+    price_changed: bool = False
+    price_delta_minor: int = 0
     use_payment_sdk: bool = True
 
     def __post_init__(self) -> None:
@@ -563,6 +631,8 @@ class HotelPrebookResult:
     estimated_arrival_local_time: str | None = None
     late_arrival_risk: bool = False
     late_arrival_note: str | None = None
+    price_changed: bool = False
+    price_delta_minor: int = 0
 
     def __post_init__(self) -> None:
         if self.mode == 'L2' and self.use_payment_sdk is not True:
@@ -602,6 +672,8 @@ class HotelPrebookResult:
             'estimated_arrival_local_time': self.estimated_arrival_local_time,
             'late_arrival_risk': self.late_arrival_risk,
             'late_arrival_note': self.late_arrival_note,
+            'price_changed': self.price_changed,
+            'price_delta_minor': self.price_delta_minor,
         }
 
 
@@ -723,6 +795,7 @@ __all__ = (
     'SupplierProtocolError',
     'SupplierTimeoutUnknownError',
     'compute_margin_minor',
+    'encode_path_segment',
     'is_cross_midnight_arrival',
     'parse_foreign_guest_acceptance',
     'parse_local_time_hhmm',

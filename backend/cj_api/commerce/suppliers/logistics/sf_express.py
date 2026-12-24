@@ -63,14 +63,21 @@ _QUOTE_TTL = timedelta(minutes=20)
 _COUNTRY_ISO2_RE = re.compile(r'^[A-Z]{2}$')
 _MAX_WEIGHT_KG = 70.0
 
+_CAMEL_BOUNDARY_1 = re.compile(r'([A-Z]+)([A-Z][a-z])')
+_CAMEL_BOUNDARY_2 = re.compile(r'([a-z0-9])([A-Z])')
+
 _ROOM_KEY_RE = re.compile(
-    r'(?i)(?:^|[_.\s-])(?:room|room_?no|room_?number|rm_?no|suite_?no)(?:$|[_.\s-])|房号|房间号|客房号'
+    r'(?i)(?:^|[_.\s-])(?:'
+    r'(?:guest_?|hotel_?)?(?:room|rm|suite)(?:_?(?:no|num|number))?'
+    r'|ste_?(?:no|num|number)'
+    r')(?:$|[_.\s-])|房号|房间号|客房号|房间|客房|套房'
 )
 _ROOM_VALUE_RE = re.compile(
     r'(?i)(?:'
-    r'\b(?:room|rm)\.?\s*(?:_?(?:no\.?|number)|#)?\s*[:=#：]?\s*\d{1,5}[A-Za-z]?\b|'
-    r'(?:房号|房间号|客房号)\s*[:=#：]?\s*[A-Za-z0-9-]{1,10}|'
-    r'(?<!\d)\d{2,5}\s*(?:号房|房|室)(?![A-Za-z0-9])'
+    r'(?<![A-Za-z0-9])(?:room|rm|suite|ste)\.?\s*(?:_?(?:no\.?|number)|#)?\s*[:=#：]?\s*\d{1,5}[A-Za-z]?(?![A-Za-z0-9])|'
+    r'(?<!\d)\d{1,5}[A-Za-z]?\s*(?:room|rm|suite|ste)(?![A-Za-z0-9])|'
+    r'(?:房号|房间号|客房号|房间|客房|套房号|套房)\s*[:=#：]?\s*[A-Za-z0-9-]{1,10}|'
+    r'(?<!\d)\d{1,5}\s*(?:号房|房|室)(?![A-Za-z0-9])'
     r')'
 )
 
@@ -137,6 +144,29 @@ def _require_strict_int(value: object, field_name: str, *, min_value: int = 0, m
     return value
 
 
+def _encode_path_segment(value: str, field_name: str) -> str:
+    if not isinstance(value, str):
+        raise LogisticsValidationError(f'{field_name} must be a string')
+    cleaned = value.strip()
+    if (
+        not cleaned
+        or value != cleaned
+        or cleaned in ('.', '..')
+        or '/' in cleaned
+        or '\\' in cleaned
+        or any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in value)
+    ):
+        raise LogisticsValidationError(f'invalid {field_name}')
+    return quote(cleaned, safe='')
+
+
+def _is_room_key(key_str: str) -> bool:
+    raw = key_str.strip()
+    snake = _CAMEL_BOUNDARY_2.sub(r'\1_\2', _CAMEL_BOUNDARY_1.sub(r'\1_\2', raw)).lower()
+    lower = raw.lower()
+    return bool(_ROOM_KEY_RE.search(lower)) or bool(_ROOM_KEY_RE.search(snake))
+
+
 def _check_room_number_in_text(text: str, *, context: str) -> None:
     if _ROOM_VALUE_RE.search(text):
         raise LogisticsPiiError(f'room_number forbidden in {context}')
@@ -152,10 +182,18 @@ def assert_no_logistics_prohibited_data(value: Any, *, context: str = 'sf_logist
     if isinstance(value, str):
         _check_room_number_in_text(value, context=context)
         return
+    if isinstance(value, (bytes, bytearray, memoryview)):
+        decoded = bytes(value).decode('utf-8', errors='replace')
+        _check_room_number_in_text(decoded, context=context)
+        return
     if isinstance(value, Mapping):
         for key, item in value.items():
-            key_str = str(key)
-            if _ROOM_KEY_RE.search(key_str):
+            key_str = (
+                bytes(key).decode('utf-8', errors='replace')
+                if isinstance(key, (bytes, bytearray, memoryview))
+                else str(key)
+            )
+            if _is_room_key(key_str):
                 raise LogisticsPiiError(f'room_number key forbidden in {context}: {key_str.lower()}')
             _check_room_number_in_text(key_str, context=context)
             assert_no_logistics_prohibited_data(item, context=f'{context}.{key_str.lower()}')
@@ -525,12 +563,12 @@ class SfExpressAdapter:
                 )
             try:
                 return client.request(method, url, headers=headers, content=content, timeout=self._timeout)
-            except (httpx.TimeoutException, httpx.RemoteProtocolError) as exc:
+            except httpx.ConnectError as exc:
+                raise SupplierProtocolError('sf_express connection failed before transmission') from exc
+            except (httpx.TimeoutException, httpx.RemoteProtocolError, httpx.NetworkError) as exc:
                 raise SupplierTimeoutUnknownError(
                     'sf_express request timed out; order must enter UNKNOWN for reconciliation'
                 ) from exc
-            except httpx.ConnectError as exc:
-                raise SupplierProtocolError('sf_express connection failed before transmission') from exc
 
         if self._http_client is not None:
             return _exec(self._http_client)
@@ -561,7 +599,10 @@ class SfExpressAdapter:
         amount_minor = body.get('amount_minor')
         if type(amount_minor) is not int or amount_minor < 0:
             raise SupplierProtocolError('sf_express quote invalid amount_minor')
-        currency = validate_currency(str(body.get('currency') or expected_currency))
+        try:
+            currency = validate_currency(str(body.get('currency') or expected_currency))
+        except ValueError as exc:
+            raise SupplierProtocolError(f'sf_express quote invalid currency: {exc}') from exc
         if currency != expected_currency:
             raise SupplierProtocolError('sf_express quote currency mismatch')
         quote_id = str(body.get('quote_id') or '').strip()
@@ -570,23 +611,26 @@ class SfExpressAdapter:
         now = self._clock().astimezone(timezone.utc)
         d_min = body.get('estimated_transit_days_min', 0)
         d_max = body.get('estimated_transit_days_max', d_min)
-        return LogisticsQuote(
-            quote_id=quote_id,
-            supplier_id=supplier_id,
-            product_type=product_type,
-            legal_entity=LEGAL_ENTITY,
-            mor_entity=MOR_ENTITY,
-            amount_minor=amount_minor,
-            currency=currency,
-            estimated_transit_days_min=d_min,
-            estimated_transit_days_max=d_max,
-            quoted_at=now,
-            expires_at=now + _QUOTE_TTL,
-            cancellation_summary='Free cancellation before courier pickup.',
-            destination_country=destination_country,
-            promised_delivery_at=promised_delivery_at,
-            checkout_at=checkout_at,
-        )
+        try:
+            return LogisticsQuote(
+                quote_id=quote_id,
+                supplier_id=supplier_id,
+                product_type=product_type,
+                legal_entity=LEGAL_ENTITY,
+                mor_entity=MOR_ENTITY,
+                amount_minor=amount_minor,
+                currency=currency,
+                estimated_transit_days_min=d_min,
+                estimated_transit_days_max=d_max,
+                quoted_at=now,
+                expires_at=now + _QUOTE_TTL,
+                cancellation_summary='Free cancellation before courier pickup.',
+                destination_country=destination_country,
+                promised_delivery_at=promised_delivery_at,
+                checkout_at=checkout_at,
+            )
+        except (LogisticsValidationError, ValueError) as exc:
+            raise SupplierProtocolError(f'sf_express quote malformed response: {exc}') from exc
 
     def _parse_waybill(
         self,
@@ -615,16 +659,30 @@ class SfExpressAdapter:
         if not waybill_no:
             raise SupplierProtocolError('sf_express order response missing waybill_no')
         assert_no_logistics_prohibited_data(waybill_no, context='sf_waybill_no')
-        amount_minor = body.get('amount_minor', 0)
+        if 'amount_minor' not in body:
+            raise SupplierProtocolError('sf_express order response missing amount_minor')
+        amount_minor = body.get('amount_minor')
         if type(amount_minor) is not int or amount_minor < 0:
             raise SupplierProtocolError('sf_express order invalid amount_minor')
-        currency = validate_currency(str(body.get('currency') or expected_currency))
+        try:
+            currency = validate_currency(str(body.get('currency') or expected_currency))
+        except ValueError as exc:
+            raise SupplierProtocolError(f'sf_express order invalid currency: {exc}') from exc
         if currency != expected_currency:
             raise SupplierProtocolError('sf_express order currency mismatch')
         d_min = body.get('estimated_transit_days_min', 0)
         d_max = body.get('estimated_transit_days_max', 0)
         if type(d_min) is not int or d_min < 0 or type(d_max) is not int or d_max < d_min:
             raise SupplierProtocolError('sf_express order invalid transit days')
+        raw_status = str(body.get('status') or '').strip().upper()
+        if raw_status in ('CONFIRMED', 'OK', 'CREATED', 'PICKED_UP', 'IN_TRANSIT', 'DELIVERED'):
+            status: Literal['confirmed', 'pending', 'unknown', 'failed'] = 'confirmed'
+        elif raw_status in ('PENDING', 'PROCESSING'):
+            status = 'pending'
+        elif raw_status in ('FAILED', 'REJECTED', 'CANCELLED'):
+            status = 'failed'
+        else:
+            status = 'unknown'
         return LogisticsWaybillResult(
             supplier_id=supplier_id,
             product_type=product_type,
@@ -632,7 +690,7 @@ class SfExpressAdapter:
             order_id=order_id,
             legal_entity=LEGAL_ENTITY,
             mor_entity=MOR_ENTITY,
-            status='confirmed',
+            status=status,
             amount_minor=amount_minor,
             currency=currency,
             estimated_transit_days_min=d_min,
@@ -664,7 +722,7 @@ class SfExpressAdapter:
         *,
         client_request_id: str,
     ) -> LogisticsWaybillResult:
-        if not order_id or not client_request_id:
+        if not order_id or not order_id.strip() or not client_request_id or not client_request_id.strip():
             raise LogisticsValidationError('order_id and client_request_id are required')
         _, _, monthly_card_no, _ = self._credentials()
         payload = req.to_payload(monthly_card_no=monthly_card_no)
@@ -707,7 +765,7 @@ class SfExpressAdapter:
         *,
         client_request_id: str,
     ) -> LogisticsWaybillResult:
-        if not order_id or not client_request_id:
+        if not order_id or not order_id.strip() or not client_request_id or not client_request_id.strip():
             raise LogisticsValidationError('order_id and client_request_id are required')
         _, _, monthly_card_no, _ = self._credentials()
         payload = req.to_payload(monthly_card_no=monthly_card_no)
@@ -729,7 +787,8 @@ class SfExpressAdapter:
 
     def get_waybill_status(self, waybill_no: str) -> LogisticsStatusResult:
         self._credentials()
-        resp = self._request('GET', f'/logistics/waybills/{quote(waybill_no, safe="")}', idempotent_read=True)
+        encoded_wb = _encode_path_segment(waybill_no, 'waybill_no')
+        resp = self._request('GET', f'/logistics/waybills/{encoded_wb}', idempotent_read=True)
         if resp.status_code == 404:
             return LogisticsStatusResult(
                 supplier_id=SUPPLIER_ID_DOMESTIC,
@@ -758,7 +817,8 @@ class SfExpressAdapter:
 
     def cancel_waybill(self, waybill_no: str) -> LogisticsCancelResult:
         self._credentials()
-        resp = self._request('POST', f'/logistics/waybills/{quote(waybill_no, safe="")}/cancel', idempotent_read=False)
+        encoded_wb = _encode_path_segment(waybill_no, 'waybill_no')
+        resp = self._request('POST', f'/logistics/waybills/{encoded_wb}/cancel', idempotent_read=False)
         if resp.status_code in (401, 403):
             raise SupplierAuthError(f'sf_express cancel unauthorized (HTTP {resp.status_code})')
         if resp.status_code >= 500:
@@ -783,7 +843,10 @@ class SfExpressAdapter:
         raw_refund = body.get('refunded_amount_minor', 0) if isinstance(body, Mapping) else 0
         if type(raw_refund) is not int or raw_refund < 0:
             raise SupplierProtocolError('sf_express cancel invalid refunded_amount_minor')
-        currency = validate_currency(str((body or {}).get('currency') or 'CNY')) if isinstance(body, Mapping) else 'CNY'
+        try:
+            currency = validate_currency(str((body or {}).get('currency') or 'CNY')) if isinstance(body, Mapping) else 'CNY'
+        except ValueError as exc:
+            raise SupplierProtocolError(f'sf_express cancel invalid currency: {exc}') from exc
         return LogisticsCancelResult(
             supplier_id=str((body or {}).get('supplier_id') or SUPPLIER_ID_DOMESTIC),
             waybill_no=waybill_no,
@@ -916,7 +979,7 @@ class MockSfExpressAdapter:
         client_request_id: str,
         quote: LogisticsQuote,
     ) -> LogisticsWaybillResult:
-        if not order_id or not client_request_id:
+        if not order_id or not order_id.strip() or not client_request_id or not client_request_id.strip():
             raise LogisticsValidationError('order_id and client_request_id are required')
         with self._lock:
             if client_request_id in self._results_by_key:

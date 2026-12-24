@@ -63,7 +63,6 @@ from .registry import (
     PRODUCT_CATEGORY_SWITCH,
     ProductType,
 )
-from .payments.supplier_sdk import ReceiptDeduplicator
 from .suppliers.esim.base import (
     DEFAULT_ESIM_COMPATIBILITY,
     EsimSupplierAdapter,
@@ -85,7 +84,6 @@ from .suppliers.hotels.base import (
     HotelSupplierAdapter,
     HotelSupplierError,
     LateArrivalNoteRequiredError,
-    LookToBookGuard,
     LookToBookQueryError,
     LookToBookRateLimitError,
 )
@@ -224,8 +222,6 @@ class CommerceServices:
     hotel_adapters: Mapping[str, HotelSupplierAdapter] = field(default_factory=dict)
     transfer_adapters: Mapping[str, TransferSupplierAdapter] = field(default_factory=dict)
     logistics_adapters: Mapping[str, SfExpressAdapter] = field(default_factory=dict)
-    look_to_book_guard: LookToBookGuard = field(default_factory=LookToBookGuard)
-    receipt_deduplicator: ReceiptDeduplicator = field(default_factory=ReceiptDeduplicator)
     stripe_client: StripeCheckoutClient | None = None
     click_recorder: ClickRecorder | None = None
     capability_registry: CapabilityRegistry = field(default_factory=CapabilityRegistry)
@@ -285,7 +281,6 @@ class HotelRatesSearchRequest(BaseModel):
     currency: str = Field(default='USD', min_length=3, max_length=3)
     estimated_arrival_local_time: str | None = Field(default=None, max_length=16)
     late_arrival_note: str | None = Field(default=None, max_length=500)
-    margin_bps: int | None = Field(default=None, ge=0, le=5000)
 
 
 class HotelPrebookRequest(BaseModel):
@@ -293,6 +288,7 @@ class HotelPrebookRequest(BaseModel):
 
     client_request_id: str = Field(min_length=1, max_length=128)
     offer_id: str = Field(min_length=1, max_length=128)
+    quote_id: str | None = Field(default=None, max_length=128)
     supplier_id: str = Field(default='nuitee_liteapi', min_length=1, max_length=64)
     legal_entity: LegalEntity = 'HK'
     late_arrival_note: str | None = Field(default=None, max_length=500)
@@ -942,20 +938,36 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
 
     def _store_hotel_offer(quote_id: str, owner_id: str, offer: HotelRateOffer) -> None:
         with hotel_offer_lock:
+            hotel_offer_cache.pop(quote_id, None)
             if len(hotel_offer_cache) >= 2048:
                 oldest = next(iter(hotel_offer_cache))
                 hotel_offer_cache.pop(oldest, None)
             hotel_offer_cache[quote_id] = (owner_id, offer)
 
-    def _find_hotel_offer(owner_id: str, *, is_admin: bool, offer_id: str, supplier_id: str) -> HotelRateOffer | None:
+    def _find_hotel_offer(
+        owner_id: str,
+        *,
+        is_admin: bool,
+        offer_id: str,
+        supplier_id: str,
+        quote_id: str | None = None,
+    ) -> tuple[str, HotelRateOffer] | None:
         with hotel_offer_lock:
-            for cached_owner, candidate in hotel_offer_cache.values():
+            if quote_id is not None:
+                entry = hotel_offer_cache.get(quote_id)
+                if entry is None:
+                    return None
+                cached_owner, candidate = entry
+                if not is_admin and cached_owner != owner_id:
+                    return None
+                return quote_id, candidate
+            for cached_quote_id, (cached_owner, candidate) in reversed(hotel_offer_cache.items()):
                 if (
                     (is_admin or cached_owner == owner_id)
                     and candidate.offer_id == offer_id
                     and candidate.supplier_id == supplier_id
                 ):
-                    return candidate
+                    return cached_quote_id, candidate
         return None
 
     @app.post('/v1/commerce/hotels/rates')
@@ -999,7 +1011,6 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                 query,
                 session_id=body.session_id,
                 subject_id=caller.user_id,
-                margin_bps=body.margin_bps,
             )
         except LookToBookRateLimitError as exc:
             raise HTTPException(
@@ -1036,6 +1047,13 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
     def prebook_hotel(request: Request, body: HotelPrebookRequest) -> dict[str, object]:
         caller = _require_caller(services, request)
         _enforce_rate_limit(services, 'hotel_prebook', caller.user_id)
+        if not body.client_request_id.strip():
+            raise HTTPException(status_code=400, detail='client_request_id is required')
+        clean_quote_id: str | None = None
+        if body.quote_id is not None:
+            clean_quote_id = body.quote_id.strip()
+            if not clean_quote_id:
+                raise HTTPException(status_code=400, detail='quote_id must not be blank')
         switches = CommerceSwitches.from_env(services.env_provider())
         if not services.capability_registry.is_action_allowed(
             body.supplier_id,
@@ -1057,14 +1075,29 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         adapter = services.hotel_adapters.get(body.supplier_id)
         if adapter is None:
             raise HTTPException(status_code=503, detail='hotel_supplier_not_configured')
-        matched_offer = _find_hotel_offer(
+        found = _find_hotel_offer(
             caller.user_id,
             is_admin=caller.is_admin,
             offer_id=body.offer_id,
             supplier_id=body.supplier_id,
+            quote_id=clean_quote_id,
         )
-        if matched_offer is None:
+        if found is None:
             raise HTTPException(status_code=404, detail='hotel_offer_not_found')
+        matched_quote_id, matched_offer = found
+        if (
+            matched_offer.offer_id != body.offer_id
+            or matched_offer.supplier_id != body.supplier_id
+            or matched_offer.legal_entity != body.legal_entity
+        ):
+            raise HTTPException(status_code=400, detail='quote_mismatch')
+        try:
+            validate_quote_freshness(
+                matched_offer.to_quote(quote_id=matched_quote_id),
+                now=services.clock(),
+            )
+        except QuoteExpiredError as exc:
+            raise HTTPException(status_code=409, detail='quote_expired') from exc
         try:
             result = adapter.prebook(
                 matched_offer,

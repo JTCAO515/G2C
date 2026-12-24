@@ -11,7 +11,6 @@ import os
 import threading
 import time
 from typing import Any, Callable, Literal, Mapping
-from urllib.parse import quote
 
 import httpx
 
@@ -36,6 +35,7 @@ from .base import (
     TransferStatusResult,
     TransferSupplierAdapter,
     TransferValidationError,
+    encode_path_segment,
     parse_non_cn_contact_channel,
     sort_transfer_offers_neutral,
     validate_transfer_booking_contact,
@@ -62,46 +62,56 @@ def _parse_offer_row(
     query: TransferSearchQuery,
     now: datetime,
 ) -> TransferOffer:
-    currency = validate_currency(str(row.get('currency') or query.currency))
+    try:
+        currency = validate_currency(str(row.get('currency') or query.currency))
+    except ValueError as exc:
+        raise SupplierProtocolError(f'{supplier_id} transfer offer invalid currency') from exc
     if currency != query.currency:
         raise SupplierProtocolError(f'{supplier_id} transfer offer currency mismatch')
-    if 'price_minor' in row and type(row['price_minor']) is int:
+    if 'price_minor' in row and row['price_minor'] is not None:
+        if type(row['price_minor']) is not int or row['price_minor'] < 0:
+            raise SupplierProtocolError(f'{supplier_id} invalid price_minor')
         price_minor = int(row['price_minor'])
-        if price_minor < 0:
-            raise SupplierProtocolError(f'{supplier_id} negative price_minor')
+    elif 'price' in row and row['price'] is not None and row['price'] != '':
+        if isinstance(row['price'], bool):
+            raise SupplierProtocolError(f'{supplier_id} invalid price')
+        price_minor = decimal_to_minor(row['price'])
     else:
-        price_minor = decimal_to_minor(row.get('price', 0))
+        raise SupplierProtocolError(f'{supplier_id} transfer offer missing price_minor/price')
     raw_tax = row.get('taxes_and_fees_minor', 0)
     if type(raw_tax) is not int or raw_tax < 0:
         raise SupplierProtocolError(f'{supplier_id} invalid taxes_and_fees_minor')
-    channel = parse_non_cn_contact_channel(row.get('non_cn_contact_channel'))
-    free_wait = row.get('free_wait_minutes')
-    passengers = row.get('passengers', query.passengers)
-    luggage = row.get('luggage_pieces', query.luggage_pieces)
-    return TransferOffer(
-        offer_id=str(row.get('offer_id') or row.get('id') or '').strip(),
-        supplier_id=supplier_id,
-        mode='L2',
-        mor_entity=mor_entity,
-        legal_entity=legal_entity,
-        vehicle_class=str(row.get('vehicle_class') or 'Sedan').strip(),
-        airport_code=query.airport_code,
-        dropoff_area=query.dropoff_area,
-        direction=query.direction,
-        flight=query.flight,
-        free_wait_minutes=free_wait,  # validated strict int >= 0
-        passengers=passengers,
-        luggage_pieces=luggage,
-        non_cn_contact_channel=channel,
-        support_24x7_en=str(row.get('support_24x7_en') or ''),
-        price_minor=price_minor,
-        taxes_and_fees_minor=raw_tax,
-        currency=currency,
-        cancellation_summary=str(row.get('cancellation_summary') or 'Subject to carrier cancellation terms.'),
-        quoted_at=now,
-        expires_at=now + _QUOTE_TTL,
-        verified_status='unknown',
-    )
+    try:
+        channel = parse_non_cn_contact_channel(row.get('non_cn_contact_channel'))
+        free_wait = row.get('free_wait_minutes')
+        passengers = row.get('passengers', query.passengers)
+        luggage = row.get('luggage_pieces', query.luggage_pieces)
+        return TransferOffer(
+            offer_id=str(row.get('offer_id') or row.get('id') or '').strip(),
+            supplier_id=supplier_id,
+            mode='L2',
+            mor_entity=mor_entity,
+            legal_entity=legal_entity,
+            vehicle_class=str(row.get('vehicle_class') or 'Sedan').strip(),
+            airport_code=query.airport_code,
+            dropoff_area=query.dropoff_area,
+            direction=query.direction,
+            flight=query.flight,
+            free_wait_minutes=free_wait,  # validated strict int >= 0
+            passengers=passengers,
+            luggage_pieces=luggage,
+            non_cn_contact_channel=channel,
+            support_24x7_en=str(row.get('support_24x7_en') or ''),
+            price_minor=price_minor,
+            taxes_and_fees_minor=raw_tax,
+            currency=currency,
+            cancellation_summary=str(row.get('cancellation_summary') or 'Subject to carrier cancellation terms.'),
+            quoted_at=now,
+            expires_at=now + _QUOTE_TTL,
+            verified_status='unknown',
+        )
+    except (TransferValidationError, ValueError) as exc:
+        raise SupplierProtocolError(f'{supplier_id} malformed transfer offer: {exc}') from exc
 
 
 def _exec_http(
@@ -135,12 +145,12 @@ def _exec_http(
             )
         try:
             return client.request(method, url, headers=headers, json=json_body, content=content, timeout=timeout)
-        except (httpx.TimeoutException, httpx.RemoteProtocolError) as exc:
+        except httpx.ConnectError as exc:
+            raise SupplierProtocolError(f'{supplier_label} connection failed before transmission') from exc
+        except (httpx.TimeoutException, httpx.RemoteProtocolError, httpx.NetworkError) as exc:
             raise SupplierTimeoutUnknownError(
                 f'{supplier_label} mutating request timed out; order must enter UNKNOWN for reconciliation'
             ) from exc
-        except httpx.ConnectError as exc:
-            raise SupplierProtocolError(f'{supplier_label} connection failed before transmission') from exc
 
     if http_client is not None:
         return _run(http_client)
@@ -256,7 +266,7 @@ class _HttpTransferAdapterBase(TransferSupplierAdapter):
         contact_handle: str,
         has_cn_phone: bool = False,
     ) -> TransferBookingResult:
-        if not order_id or not client_request_id:
+        if not order_id or not order_id.strip() or not client_request_id or not client_request_id.strip():
             raise TransferValidationError('order_id and client_request_id are required')
         clean_name, clean_handle = validate_transfer_booking_contact(
             offer,
@@ -298,14 +308,32 @@ class _HttpTransferAdapterBase(TransferSupplierAdapter):
             body = resp.json()
         except ValueError as exc:
             raise SupplierProtocolError(f'{self.supplier_id} book response is not JSON') from exc
-        supplier_order_id = str((body or {}).get('reservation_id') or (body or {}).get('order_id') or '').strip() if isinstance(body, Mapping) else ''
+        if not isinstance(body, Mapping):
+            raise SupplierProtocolError(f'{self.supplier_id} book response must be an object')
+        supplier_order_id = str(body.get('reservation_id') or body.get('order_id') or '').strip()
         if not supplier_order_id:
             raise SupplierProtocolError(f'{self.supplier_id} book response missing supplier_order_id')
+        if body.get('currency') is not None:
+            try:
+                got_currency = validate_currency(str(body['currency']))
+            except ValueError as exc:
+                raise SupplierProtocolError(f'{self.supplier_id} book invalid currency') from exc
+            if got_currency != offer.currency:
+                raise SupplierProtocolError(f'{self.supplier_id} book currency mismatch')
+        raw_status = str(body.get('status') or '').strip().upper()
+        if raw_status in ('CONFIRMED', 'OK', 'COMPLETED', 'RESERVED'):
+            status: Literal['confirmed', 'pending', 'unknown', 'failed'] = 'confirmed'
+        elif raw_status in ('PENDING', 'PROCESSING'):
+            status = 'pending'
+        elif raw_status in ('FAILED', 'REJECTED', 'CANCELLED'):
+            status = 'failed'
+        else:
+            status = 'unknown'
         return TransferBookingResult(
             supplier_id=self.supplier_id,
             supplier_order_id=supplier_order_id,
             order_id=order_id,
-            status='confirmed',
+            status=status,
             flight=offer.flight,
             free_wait_minutes=offer.free_wait_minutes,
             passengers=offer.passengers,
@@ -320,7 +348,8 @@ class _HttpTransferAdapterBase(TransferSupplierAdapter):
 
     def get_transfer_status(self, supplier_order_id: str) -> TransferStatusResult:
         self._auth_and_base_url('')
-        path = self._status_path_template.format(id=quote(supplier_order_id, safe=''))
+        encoded_id = encode_path_segment(supplier_order_id, 'supplier_order_id')
+        path = self._status_path_template.format(id=encoded_id)
         resp = self._call('GET', path, idempotent_read=True)
         if resp.status_code == 404:
             return TransferStatusResult(
@@ -349,7 +378,8 @@ class _HttpTransferAdapterBase(TransferSupplierAdapter):
 
     def cancel_transfer(self, supplier_order_id: str) -> TransferCancelResult:
         self._auth_and_base_url('')
-        path = self._cancel_path_template.format(id=quote(supplier_order_id, safe=''))
+        encoded_id = encode_path_segment(supplier_order_id, 'supplier_order_id')
+        path = self._cancel_path_template.format(id=encoded_id)
         resp = self._call(self._cancel_method, path, idempotent_read=False)
         if resp.status_code in (401, 403):
             raise SupplierAuthError(f'{self.supplier_id} cancel unauthorized (HTTP {resp.status_code})')
@@ -375,7 +405,10 @@ class _HttpTransferAdapterBase(TransferSupplierAdapter):
         raw_refund = body.get('refunded_amount_minor', 0) if isinstance(body, Mapping) else 0
         if type(raw_refund) is not int or raw_refund < 0:
             raise SupplierProtocolError(f'{self.supplier_id} invalid refunded_amount_minor')
-        currency = validate_currency(str((body or {}).get('currency') or 'USD')) if isinstance(body, Mapping) else 'USD'
+        try:
+            currency = validate_currency(str((body or {}).get('currency') or 'USD')) if isinstance(body, Mapping) else 'USD'
+        except ValueError as exc:
+            raise SupplierProtocolError(f'{self.supplier_id} cancel invalid currency') from exc
         return TransferCancelResult(
             supplier_id=self.supplier_id,
             supplier_order_id=supplier_order_id,
@@ -593,7 +626,7 @@ class MockTransferAdapter(TransferSupplierAdapter):
         contact_handle: str,
         has_cn_phone: bool = False,
     ) -> TransferBookingResult:
-        if not order_id or not client_request_id:
+        if not order_id or not order_id.strip() or not client_request_id or not client_request_id.strip():
             raise TransferValidationError('order_id and client_request_id are required')
         validate_transfer_booking_contact(
             offer,
