@@ -83,6 +83,12 @@ public nonisolated enum LioLiveActivityDeepLink {
         }
         let normalizedTarget = "\(host)/\(segments[1].lowercased())"
         guard allowedTargets.contains(normalizedTarget) else { return nil }
+        // Reject malformed empty-port authorities such as `go2china://show-card:/driver`
+        // (where `URLComponents.port` is `nil` even though `:` is present).
+        guard let schemeRange = raw.range(of: "://") else { return nil }
+        let afterScheme = raw[schemeRange.upperBound...]
+        let authority = afterScheme.split(separator: "/", maxSplits: 1, omittingEmptySubsequences: false).first ?? ""
+        guard !authority.isEmpty, !authority.contains(":") else { return nil }
         return URL(string: "\(scheme)://\(normalizedTarget)")
     }
 }
@@ -118,78 +124,141 @@ public nonisolated enum LioLiveActivityPrivacyGuard {
         }
 
         return [
-            // Passport numbers: explicit labels (7 languages) or 1-2 letters + 7-9 digits (distinct from flight/HSR codes).
+            // Passport numbers: explicit labels (7 languages, incl. spaced digits and Pass No)
+            // or 1-2 letters + optional hyphen + 6-9 ASCII digits (distinct from flight/HSR codes).
             PatternRule(
                 category: .passportNumber,
-                regex: compile(#"(?:\b(?:passport|pass\.|passeport|pasaporte)\b|护照|パスポート|여권|паспорт)\s*(?:no\.?|num(?:ber)?|#|号|番号|번호|номер)?\s*[:：#]?\s*[A-Z0-9-]{5,}"#)
+                regex: compile(#"(?:\b(?:passport|passeport|pasaporte)\b|\bpass\.|\bpass\s+(?:no\.?|num(?:ber)?|#)|护照(?:号码?|号)?|パスポート|여권|паспорт)\s*(?:no\.?|num(?:ber)?|#|号(?:码)?|番号|번호|номер)?\s*[:：#=\-]?\s*[A-Z0-9](?:[A-Z0-9 \-]{3,}[A-Z0-9])"#)
             ),
             PatternRule(
                 category: .passportNumber,
-                regex: compile(#"(?<![A-Z0-9])[A-Z]{1,2}\d{7,9}(?![A-Z0-9])"#, options: [.caseInsensitive])
+                regex: compile(#"(?<![A-Z0-9])[A-Z]{1,2}-?[0-9]{6,9}(?![A-Z0-9])"#, options: [.caseInsensitive])
             ),
-            // Chinese 18-digit Resident ID (17 digits + digit/X).
+            // Chinese 18-digit Resident ID (17 digits + digit/X), allowing space/dot/hyphen separators.
             PatternRule(
                 category: .nationalID,
-                regex: compile(#"(?<!\d)[1-9]\d{5}(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx](?!\d)"#)
+                regex: compile(#"(?<![0-9])[1-9][0-9]{5}[\s.\-]?(?:19|20)[0-9]{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])[\s.\-]?[0-9]{3}[0-9Xx](?![0-9])"#)
             ),
-            // Payment card numbers: 13-19 digits with optional spaces or hyphens.
+            PatternRule(
+                category: .nationalID,
+                regex: compile(#"(?:身份证(?:号码?|号)?)\s*[:：#=\-]?\s*[0-9][0-9\s.\-]{10,}[0-9Xx]"#)
+            ),
+            // Payment card numbers: 13-19 ASCII digits with optional space, dot, or hyphen separators.
             PatternRule(
                 category: .paymentCard,
-                regex: compile(#"(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)"#)
+                regex: compile(#"(?<![0-9])(?:[0-9][ .\-]?){12,18}[0-9](?![0-9])"#)
             ),
-            // Phone numbers: international +CC..., mainland CN 11-digit mobile, or labeled tel/phone.
+            // Phone numbers: international +CC..., mainland CN 11-digit mobile (incl. dot separators),
+            // parenthesized/area-code landlines, or labeled tel/phone.
             PatternRule(
                 category: .phoneNumber,
-                regex: compile(#"(?<![\dA-Za-z])\+\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2,4}){2,4}(?!\d)"#)
-            ),
-            PatternRule(
-                category: .phoneNumber,
-                regex: compile(#"(?<!\d)1[3-9]\d[\s-]?\d{4}[\s-]?\d{4}(?!\d)"#)
+                regex: compile(#"(?<![0-9A-Za-z])\+[0-9]{1,3}[\s.\-]?\(?[0-9]{1,4}\)?(?:[\s.\-]?[0-9]{2,4}){2,4}(?![0-9])"#)
             ),
             PatternRule(
                 category: .phoneNumber,
-                regex: compile(#"(?:\b(?:tel|phone|mobile|call)\b|手机|电话|联系电话|携帯|전화|телефон)\s*[:：#]?\s*\+?\d[\d\s.-]{5,}"#)
+                regex: compile(#"(?<![0-9])1[3-9][0-9][\s.\-]?[0-9]{4}[\s.\-]?[0-9]{4}(?![0-9])"#)
             ),
-            // Hotel room / suite numbers (7 languages + CN room suffixes).
+            PatternRule(
+                category: .phoneNumber,
+                regex: compile(#"(?<![0-9])(?:\(0[0-9]{2,3}\)\s*[0-9]{3,4}[\s.\-]?[0-9]{3,4}|0[0-9]{2,3}[\s.\-][0-9]{7,8})(?![0-9])"#)
+            ),
+            PatternRule(
+                category: .phoneNumber,
+                regex: compile(#"(?:\b(?:tel|phone|mobile|call)\b|手机|电话|联系电话|携帯|전화|телефон)\s*[:：#=\-]?\s*\+?\(?[0-9][0-9\s().\-]{5,}"#)
+            ),
+            // Hotel room / suite / apartment / unit numbers (7 languages + numero sign + number-first suffixes).
             PatternRule(
                 category: .hotelRoom,
-                regex: compile(#"(?:\b(?:room|rm|suite|ste|chambre|habitaci[oó]n|cuarto)\b|房间号?|房号|客室|号室|객실|호실|номер)\s*[:：#.]?\s*[A-Z]?\d{1,5}[A-Z]?"#)
+                regex: compile(#"(?:\b(?:room|rm|suite|ste|apt|apartment|unit|chambre|habitaci[oó]n|hab|cuarto)\b|房间(?:号(?:码)?)?|房号|客室(?:番号)?|号室|객실\s*(?:번호)?|호실|комната|номер)\s*(?:no\.?|num(?:ber)?|#|号(?:码)?|番号|번호|номер)?\s*(?:为|是)?\s*[:：#.=\-]?\s*[A-Z]?-?[0-9]{1,5}(?:-[0-9]{1,4})?[A-Z]?"#)
             ),
             PatternRule(
                 category: .hotelRoom,
-                regex: compile(#"(?<!\d)\d{3,5}\s*(?:房|室|号室|호실?)"#)
+                regex: compile(#"(?:№)\s*[A-Z]?-?[0-9]{1,5}(?:-[0-9]{1,4})?[A-Z]?"#)
             ),
-            // Booking / confirmation / PNR / order references.
+            PatternRule(
+                category: .hotelRoom,
+                regex: compile(#"(?<![0-9])[0-9]{3,5}\s*(?:房(?:间)?|室|号(?:房|室)?|호실?|\b(?:room|rm)\b)"#)
+            ),
+            // Booking / confirmation / PNR / order / ticket references (incl. middle words like Number/Code/No./ID/Ref).
             PatternRule(
                 category: .confirmationCode,
-                regex: compile(#"(?:\b(?:conf(?:irm(?:ation)?)?|booking(?:\s*(?:id|no|num|ref|code))?|reservation|res\.?|pnr|order(?:\s*(?:id|no|num))?|locator|voucher|record)\b|确认号|确认码|订单号|预订号|予約番号|예약번호|бронирование|подтверждение|confirmaci[oó]n|réservation)\s*[:：#]?\s*[A-Z0-9-]{4,}"#)
+                regex: compile(#"(?:\b(?:pnr|conf(?:irm(?:ation)?)?)\b\.?|确认(?:编号|号|码)|订单(?:编号|号|码)|预订(?:编号|号|码)|取票(?:编号|号|码)|预约号|予約番号|예약\s*번호)(?:\s*(?:number|num|no\.?|code|ref(?:erence)?|id|#))*\s*[:：#.=\-]?\s*[A-Z0-9\-]{4,}"#)
             ),
-            // Labeled full name / passenger / guest fields.
+            PatternRule(
+                category: .confirmationCode,
+                regex: compile(#"(?:\b(?:booking|reservation|res|order|ref(?:erence)?|ticket|locator|voucher|record|r[eé]servation|confirmaci[oó]n)\b\.?|бронирование|подтверждение)(?:\s+(?:number|num|no\.?|code|ref(?:erence)?|id|#)|[:：#=]|(?:\s+#))\s*[:：#.=\-]?\s*[A-Z0-9\-]{4,}"#)
+            ),
+            PatternRule(
+                category: .confirmationCode,
+                regex: compile(#"(?:\b(?:booking|reservation|res|order|ref(?:erence)?|ticket|locator|voucher|record|r[eé]servation|confirmaci[oó]n)\b\.?|бронирование|подтверждение)\s+(?=[A-Z0-9\-]*[0-9])[A-Z0-9\-]{4,}"#)
+            ),
+            // Labeled full name / passenger / guest fields (punctuated or space-separated).
             PatternRule(
                 category: .personNameLabel,
-                regex: compile(#"(?:\b(?:guest|passenger|pax|traveler|traveller|holder|full\s*name|name)\b|姓名|旅客|乘客|入住人|氏名|성명|пассажир|гость|hu[eé]sped|passager)\s*[:：]\s*\S+"#)
+                regex: compile(#"(?:\b(?:guest|passenger|pax|traveler|traveller|holder|full\s*name|name)\b|姓名|旅客|乘客|入住人|氏名|성명|пассажир|гость|hu[eé]sped|passager)\s*[:：=\-]\s*\S+"#)
+            ),
+            PatternRule(
+                category: .personNameLabel,
+                regex: compile(#"(?:\b(?:guest|passenger|pax|traveler|traveller|full\s*name)\b|姓名|旅客|乘客|入住人|氏名|성명|пассажир|гость|hu[eé]sped|passager)\s+\S+"#)
             ),
             // Email addresses.
             PatternRule(
                 category: .emailAddress,
-                regex: compile(#"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}"#)
+                regex: compile(#"[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}"#)
             ),
             // Personal allergy / medical disclosures must never appear on the Lock Screen.
             PatternRule(
                 category: .allergyOrMedical,
-                regex: compile(#"\b(?:allerg(?:y|ic|ies)|anaphyla\w*|peanuts?|tree\s*nuts?|shellfish|gluten|lactose|celiac|epipen|diabetes|insulin|asthma)\b|过敏|食物禁忌|花生|海鲜过敏|麸质|乳糖|糖尿病|哮喘|allergie|アレルギー|알레르기|аллерги[яиюей]|alergia"#)
+                regex: compile(#"\b(?:allerg(?:y|ic|ies)|anaphyla\w*|peanuts?|tree\s*nuts?|shellfish|gluten|lactose|co?eliac|epipen|diabet(?:es|ic)|insulin|asthma|penicillin|heart\s*disease|cardiac)\b|过敏|食物禁忌|花生|海鲜过敏|麸质|乳糖|糖尿病|哮喘|青霉素|心脏病|allergie|アレルギー|알레르기|аллерги[яиюей]|alergia"#)
             )
         ]
     }()
 
     /// Strict allowlist for flight or China HSR train codes (e.g., `CA981`, `MU5101`, `G1234`, `D301`, `C2001`).
+    /// Uses ASCII `[0-9]` (not `\d`) so fullwidth digits such as `CA９８１` are strictly rejected.
     private static let transitCodeRegex = try! NSRegularExpression(
-        pattern: #"^(?:[A-Z]{2}\d{1,4}[A-Z]?|[GDCTKZYLSP]\d{1,4})$"#,
+        pattern: #"^(?:[A-Z]{2}[0-9]{1,4}[A-Z]?|[GDCTKZYLSP][0-9]{1,4})$"#,
         options: []
     )
 
-    /// Strips control, format (bidi overrides, zero-width spaces), and line-separator characters,
-    /// then collapses whitespace runs into single spaces.
+    /// Common Cyrillic and Greek homoglyphs of ASCII Latin letters for detection-only folding.
+    private static let homoglyphMap: [Unicode.Scalar: Character] = [
+        "\u{0410}": "A", "\u{0430}": "a", // Cyrillic A/a
+        "\u{0412}": "B", "\u{0432}": "b", // Cyrillic Ve
+        "\u{0415}": "E", "\u{0435}": "e", // Cyrillic Ie
+        "\u{0401}": "E", "\u{0451}": "e", // Cyrillic Io
+        "\u{0406}": "I", "\u{0456}": "i", // Cyrillic I
+        "\u{0408}": "J", "\u{0458}": "j", // Cyrillic Je
+        "\u{041A}": "K", "\u{043A}": "k", // Cyrillic Ka
+        "\u{041C}": "M", "\u{043C}": "m", // Cyrillic Em
+        "\u{041D}": "H", "\u{043D}": "h", // Cyrillic En
+        "\u{041E}": "O", "\u{043E}": "o", // Cyrillic O
+        "\u{0420}": "P", "\u{0440}": "p", // Cyrillic Er
+        "\u{0421}": "C", "\u{0441}": "c", // Cyrillic Es
+        "\u{0422}": "T", "\u{0442}": "t", // Cyrillic Te
+        "\u{0423}": "Y", "\u{0443}": "y", // Cyrillic U
+        "\u{0425}": "X", "\u{0445}": "x", // Cyrillic Ha
+        "\u{0405}": "S", "\u{0455}": "s", // Cyrillic Dze
+        "\u{050C}": "G", "\u{050D}": "g", // Cyrillic Komi Sje/G
+        "\u{0501}": "d", "\u{051B}": "q", "\u{051D}": "w",
+        "\u{0391}": "A", "\u{03B1}": "a", // Greek Alpha
+        "\u{0392}": "B",                  // Greek Beta
+        "\u{0395}": "E", "\u{03B5}": "e", // Greek Epsilon
+        "\u{0396}": "Z",                  // Greek Zeta
+        "\u{0397}": "H",                  // Greek Eta
+        "\u{0399}": "I", "\u{03B9}": "i", // Greek Iota
+        "\u{039A}": "K", "\u{03BA}": "k", // Greek Kappa
+        "\u{039C}": "M",                  // Greek Mu
+        "\u{039D}": "N",                  // Greek Nu
+        "\u{039F}": "O", "\u{03BF}": "o", // Greek Omicron
+        "\u{03A1}": "P", "\u{03C1}": "p", // Greek Rho
+        "\u{03A4}": "T",                  // Greek Tau
+        "\u{03A5}": "Y", "\u{03C5}": "y", // Greek Upsilon
+        "\u{03A7}": "X", "\u{03C7}": "x"  // Greek Chi
+    ]
+
+    /// Strips control, format (bidi overrides, zero-width chars), and default-ignorable scalars
+    /// (including CGJ `\u{034F}` and variation selectors) BEFORE collapsing whitespace runs into single spaces.
     public static func normalizeWhitespace(_ raw: String) -> String {
         guard !raw.isEmpty else { return "" }
         var output = ""
@@ -197,16 +266,34 @@ public nonisolated enum LioLiveActivityPrivacyGuard {
         var pendingSpace = false
 
         for scalar in raw.unicodeScalars {
+            // Preserve genuine control-category whitespace (tab, CR, LF, VT, FF, NEL) as separators.
+            switch scalar.value {
+            case 0x0009, 0x000A, 0x000B, 0x000C, 0x000D, 0x0085:
+                if !output.isEmpty { pendingSpace = true }
+                continue
+            default:
+                break
+            }
+
             let category = scalar.properties.generalCategory
-            if CharacterSet.whitespacesAndNewlines.contains(scalar)
+            // Strip invisible/control/format/default-ignorable scalars BEFORE whitespace checks
+            // because Foundation's CharacterSet.whitespacesAndNewlines includes U+200B (category .format).
+            if category == .control
+                || category == .format
+                || scalar.properties.isDefaultIgnorableCodePoint
+                || scalar.properties.isVariationSelector
+                || scalar.value == 0x034F {
+                continue
+            }
+
+            if category == .spaceSeparator
                 || category == .lineSeparator
-                || category == .paragraphSeparator {
+                || category == .paragraphSeparator
+                || CharacterSet.whitespacesAndNewlines.contains(scalar) {
                 if !output.isEmpty { pendingSpace = true }
                 continue
             }
-            if category == .control || category == .format {
-                continue
-            }
+
             if pendingSpace {
                 output.append(" ")
                 pendingSpace = false
@@ -216,17 +303,74 @@ public nonisolated enum LioLiveActivityPrivacyGuard {
         return output.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    public static func matchedCategories(in raw: String) -> [PIICategory] {
+    private static func unifyDashes(_ text: String) -> String {
+        var output = ""
+        output.reserveCapacity(text.count)
+        for scalar in text.unicodeScalars {
+            switch scalar.value {
+            case 0x2010, 0x2011, 0x2012, 0x2013, 0x2014, 0x2015, 0x2212, 0xFE58, 0xFE63, 0xFF0D:
+                output.append("-")
+            default:
+                output.unicodeScalars.append(scalar)
+            }
+        }
+        return output
+    }
+
+    private static func foldCombiningMarks(_ text: String) -> String {
+        var output = ""
+        output.reserveCapacity(text.count)
+        for scalar in text.decomposedStringWithCanonicalMapping.unicodeScalars {
+            if scalar.properties.generalCategory == .nonspacingMark {
+                continue
+            }
+            output.unicodeScalars.append(scalar)
+        }
+        return output.precomposedStringWithCanonicalMapping
+    }
+
+    private static func foldHomoglyphs(_ text: String) -> String {
+        var output = ""
+        output.reserveCapacity(text.count)
+        for scalar in text.unicodeScalars {
+            if let mapped = homoglyphMap[scalar] {
+                output.append(mapped)
+            } else {
+                output.unicodeScalars.append(scalar)
+            }
+        }
+        return output
+    }
+
+    private static func scanningVariants(for raw: String) -> [String] {
         let normalized = normalizeWhitespace(raw)
         guard !normalized.isEmpty else { return [] }
-        let range = NSRange(normalized.startIndex..<normalized.endIndex, in: normalized)
+        let nfkc = unifyDashes(normalized.precomposedStringWithCompatibilityMapping)
+        let accentFolded = foldCombiningMarks(nfkc)
+        let homoglyphFolded = foldHomoglyphs(accentFolded)
+
+        var variants: [String] = []
+        for candidate in [normalized, nfkc, accentFolded, homoglyphFolded] where !candidate.isEmpty {
+            if !variants.contains(candidate) {
+                variants.append(candidate)
+            }
+        }
+        return variants
+    }
+
+    public static func matchedCategories(in raw: String) -> [PIICategory] {
+        let variants = scanningVariants(for: raw)
+        guard !variants.isEmpty else { return [] }
         var seen: Set<PIICategory> = []
         var found: [PIICategory] = []
-        for rule in rules {
-            if !seen.contains(rule.category),
-               rule.regex.firstMatch(in: normalized, options: [], range: range) != nil {
-                seen.insert(rule.category)
-                found.append(rule.category)
+        for candidate in variants {
+            let range = NSRange(candidate.startIndex..<candidate.endIndex, in: candidate)
+            for rule in rules {
+                if !seen.contains(rule.category),
+                   rule.regex.firstMatch(in: candidate, options: [], range: range) != nil {
+                    seen.insert(rule.category)
+                    found.append(rule.category)
+                }
             }
         }
         return found
@@ -236,25 +380,21 @@ public nonisolated enum LioLiveActivityPrivacyGuard {
         !matchedCategories(in: raw).isEmpty
     }
 
-    /// Strips any matching PII spans and truncates safely to `maxLength` characters.
-    /// If the field still contains any sensitive pattern after stripping, returns `""` (fail-closed).
+    /// Fail-closed lock-screen sanitizer: if ANY PII category matches either before or after
+    /// truncating to `maxLength`, returns `""` so callers fall back to a safe localized scene label.
+    /// This eliminates partial leaks such as residual surnames, confirmation codes, room digits, or allergens.
     public static func stripPII(_ raw: String, maxLength: Int) -> String {
         guard maxLength > 0 else { return "" }
-        var working = normalizeWhitespace(raw)
-        guard !working.isEmpty else { return "" }
-
-        for rule in rules {
-            let range = NSRange(working.startIndex..<working.endIndex, in: working)
-            working = rule.regex.stringByReplacingMatches(in: working, options: [], range: range, withTemplate: "")
-        }
-
-        let collapsed = normalizeWhitespace(working)
-            .trimmingCharacters(in: CharacterSet(charactersIn: "·|-–—,:;"))
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !collapsed.isEmpty, matchedCategories(in: collapsed).isEmpty else {
+        let normalized = normalizeWhitespace(raw)
+        guard !normalized.isEmpty else { return "" }
+        guard matchedCategories(in: normalized).isEmpty else {
             return ""
         }
-        return String(collapsed.prefix(maxLength)).trimmingCharacters(in: .whitespacesAndNewlines)
+        let truncated = String(normalized.prefix(maxLength)).trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !truncated.isEmpty, matchedCategories(in: truncated).isEmpty else {
+            return ""
+        }
+        return truncated
     }
 
     /// Validates an optional flight or HSR train code (`CA981`, `MU5101`, `G1234`, `D301`, `C2001`).
@@ -330,6 +470,18 @@ public nonisolated struct LioJourneyLiveActivitySnapshot: Equatable, Hashable, S
         guard titlePII.isEmpty else {
             throw LioLiveActivityValidationError.containsSensitiveContent(field: "primaryTitle", categories: titlePII)
         }
+        let truncatedTitle = String(cleanTitle.prefix(Self.maxPrimaryTitleLength))
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !truncatedTitle.isEmpty else {
+            throw LioLiveActivityValidationError.emptyPrimaryTitle
+        }
+        let truncatedTitlePII = LioLiveActivityPrivacyGuard.matchedCategories(in: truncatedTitle)
+        guard truncatedTitlePII.isEmpty else {
+            throw LioLiveActivityValidationError.containsSensitiveContent(
+                field: "primaryTitle",
+                categories: truncatedTitlePII
+            )
+        }
 
         let cleanSubtitle: String?
         if let secondarySubtitle {
@@ -344,7 +496,16 @@ public nonisolated struct LioJourneyLiveActivitySnapshot: Equatable, Hashable, S
                         categories: subtitlePII
                     )
                 }
-                cleanSubtitle = String(trimmed.prefix(Self.maxSecondarySubtitleLength))
+                let truncatedSubtitle = String(trimmed.prefix(Self.maxSecondarySubtitleLength))
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
+                let truncatedSubtitlePII = LioLiveActivityPrivacyGuard.matchedCategories(in: truncatedSubtitle)
+                guard truncatedSubtitlePII.isEmpty else {
+                    throw LioLiveActivityValidationError.containsSensitiveContent(
+                        field: "secondarySubtitle",
+                        categories: truncatedSubtitlePII
+                    )
+                }
+                cleanSubtitle = truncatedSubtitle.isEmpty ? nil : truncatedSubtitle
             }
         } else {
             cleanSubtitle = nil
@@ -368,6 +529,15 @@ public nonisolated struct LioJourneyLiveActivitySnapshot: Equatable, Hashable, S
                 categories: countdownPII
             )
         }
+        let truncatedCountdown = String(cleanCountdown.prefix(Self.maxCountdownLabelLength))
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let truncatedCountdownPII = LioLiveActivityPrivacyGuard.matchedCategories(in: truncatedCountdown)
+        guard truncatedCountdownPII.isEmpty else {
+            throw LioLiveActivityValidationError.containsSensitiveContent(
+                field: "countdownLabel",
+                categories: truncatedCountdownPII
+            )
+        }
 
         let candidateURL = deepLinkURL ?? LioLiveActivityDeepLink.defaultURL(for: kind)
         guard let validatedURL = LioLiveActivityDeepLink.validated(candidateURL) else {
@@ -375,12 +545,12 @@ public nonisolated struct LioJourneyLiveActivitySnapshot: Equatable, Hashable, S
         }
 
         self.kind = kind
-        self.primaryTitle = String(cleanTitle.prefix(Self.maxPrimaryTitleLength))
+        self.primaryTitle = truncatedTitle
         self.secondarySubtitle = cleanSubtitle
         self.transitCode = cleanTransit
         self.progress = Self.clampProgress(progress)
         self.countdownTargetEpoch = countdownTargetEpoch.flatMap { $0.isFinite ? $0 : nil }
-        self.countdownLabel = String(cleanCountdown.prefix(Self.maxCountdownLabelLength))
+        self.countdownLabel = truncatedCountdown
         if rawRemainingStayDays < 0 {
             self.remainingStayDays = 0
             self.isStayOverdue = true
@@ -395,8 +565,39 @@ public nonisolated struct LioJourneyLiveActivitySnapshot: Equatable, Hashable, S
         self.updatedAtEpoch = updatedAt.timeIntervalSince1970.isFinite ? updatedAt.timeIntervalSince1970 : 0
     }
 
-    /// Safe redacting constructor: strips any PII fragments instead of throwing, falls back to the
-    /// canonical safe deep link when an untrusted URL is supplied, and guarantees non-empty title.
+    private init(
+        safeFallbackKind kind: LioJourneyLiveActivityKind,
+        progress: Double,
+        countdownTargetEpoch: TimeInterval?,
+        rawRemainingStayDays: Int,
+        language: LioLanguage,
+        updatedAt: Date
+    ) {
+        self.kind = kind
+        self.primaryTitle = String(
+            LioLiveActivityCopy.kindLabel(kind, language: language).prefix(Self.maxPrimaryTitleLength)
+        )
+        self.secondarySubtitle = nil
+        self.transitCode = nil
+        self.progress = Self.clampProgress(progress)
+        self.countdownTargetEpoch = countdownTargetEpoch.flatMap { $0.isFinite ? $0 : nil }
+        self.countdownLabel = ""
+        if rawRemainingStayDays < 0 {
+            self.remainingStayDays = 0
+            self.isStayOverdue = true
+            self.overdueDays = rawRemainingStayDays == Int.min ? Int.max : abs(rawRemainingStayDays)
+        } else {
+            self.remainingStayDays = rawRemainingStayDays
+            self.isStayOverdue = false
+            self.overdueDays = 0
+        }
+        self.language = language
+        self.deepLinkURL = LioLiveActivityDeepLink.defaultURL(for: kind)
+        self.updatedAtEpoch = updatedAt.timeIntervalSince1970.isFinite ? updatedAt.timeIntervalSince1970 : 0
+    }
+
+    /// Safe redacting constructor: clears any field tainted by PII (fail-closed) instead of throwing,
+    /// falls back to the canonical safe scene label and deep link when needed, and never crashes.
     public static func redacted(
         kind: LioJourneyLiveActivityKind,
         primaryTitle: String,
@@ -427,20 +628,30 @@ public nonisolated struct LioJourneyLiveActivitySnapshot: Equatable, Hashable, S
         let safeURL = deepLinkURL.flatMap(LioLiveActivityDeepLink.validated)
             ?? LioLiveActivityDeepLink.defaultURL(for: kind)
 
-        // All inputs have been sanitized against the exact rules checked by `init`.
-        return try! LioJourneyLiveActivitySnapshot(
-            kind: kind,
-            primaryTitle: safeTitle,
-            secondarySubtitle: strippedSubtitle,
-            transitCode: safeTransit,
-            progress: progress,
-            countdownTargetEpoch: countdownTargetEpoch,
-            countdownLabel: safeCountdown,
-            rawRemainingStayDays: rawRemainingStayDays,
-            language: language,
-            deepLinkURL: safeURL,
-            updatedAt: updatedAt
-        )
+        do {
+            return try LioJourneyLiveActivitySnapshot(
+                kind: kind,
+                primaryTitle: safeTitle,
+                secondarySubtitle: strippedSubtitle,
+                transitCode: safeTransit,
+                progress: progress,
+                countdownTargetEpoch: countdownTargetEpoch,
+                countdownLabel: safeCountdown,
+                rawRemainingStayDays: rawRemainingStayDays,
+                language: language,
+                deepLinkURL: safeURL,
+                updatedAt: updatedAt
+            )
+        } catch {
+            return LioJourneyLiveActivitySnapshot(
+                safeFallbackKind: kind,
+                progress: progress,
+                countdownTargetEpoch: countdownTargetEpoch,
+                rawRemainingStayDays: rawRemainingStayDays,
+                language: language,
+                updatedAt: updatedAt
+            )
+        }
     }
 
     public static func clampProgress(_ raw: Double) -> Double {
@@ -979,6 +1190,7 @@ public final class LioJourneyLiveActivityController {
     private let isFeatureEnabled: @MainActor () -> Bool
     private let minimumUpdateInterval: TimeInterval
     private let idGenerator: @MainActor () -> String
+    private var lifecycleGeneration: UInt64 = 0
 
     public private(set) var activeActivityID: String?
     public private(set) var currentSnapshot: LioJourneyLiveActivitySnapshot?
@@ -1049,28 +1261,43 @@ public final class LioJourneyLiveActivityController {
                 }
             }
 
+            let generation = lifecycleGeneration
             do {
                 try await runtime.update(activityID: activeID, state: snapshot.contentState)
+                guard generation == lifecycleGeneration else {
+                    return .ended(count: 0, immediate: true)
+                }
                 currentSnapshot = snapshot
                 lastUpdateDate = now
                 return record(.updated(activityID: activeID))
             } catch {
+                guard generation == lifecycleGeneration else {
+                    return .ended(count: 0, immediate: true)
+                }
                 return record(.runtimeFailure(message: error.localizedDescription))
             }
         }
 
         let newID = idGenerator()
+        let generation = lifecycleGeneration
         do {
             let createdID = try await runtime.request(
                 activityID: newID,
                 kind: snapshot.kind,
                 state: snapshot.contentState
             )
+            guard generation == lifecycleGeneration else {
+                await runtime.end(activityID: createdID, finalState: nil, immediate: true)
+                return .ended(count: 1, immediate: true)
+            }
             activeActivityID = createdID
             currentSnapshot = snapshot
             lastUpdateDate = now
             return record(.started(activityID: createdID))
         } catch {
+            guard generation == lifecycleGeneration else {
+                return .ended(count: 0, immediate: true)
+            }
             return record(.runtimeFailure(message: error.localizedDescription))
         }
     }
@@ -1085,6 +1312,7 @@ public final class LioJourneyLiveActivityController {
     /// Ends the current Live Activity and clears local tracking state.
     @discardableResult
     public func endCurrent(immediate: Bool = true) async -> LioLiveActivityOutcome {
+        lifecycleGeneration &+= 1
         let existingID = activeActivityID
         let finalState = currentSnapshot?.contentState
         var count = 0
@@ -1111,6 +1339,7 @@ public final class LioJourneyLiveActivityController {
     }
 
     private func forceEndAllImmediately() async -> LioLiveActivityOutcome {
+        lifecycleGeneration &+= 1
         var ids = Set(runtime.activeActivityIDs)
         if let activeActivityID {
             ids.insert(activeActivityID)

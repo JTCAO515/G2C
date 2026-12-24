@@ -56,6 +56,14 @@
      <key>G2CLiveActivityEnabled</key><string>$(G2C_LIVE_ACTIVITY_ENABLED)</string>
      ```
      （**注意**：`NSSupportsLiveActivities` 必须加在主 App 的 `Info.plist`，而非 Widget Extension。）
+     同时在同分支的 `CFBundleURLTypes` 数组中 **保留原有 Google 登录 scheme**（`com.googleusercontent.apps.$(G2C_GOOGLE_IOS_CLIENT)`），并注册 `go2china` URL Scheme：
+     ```xml
+     <dict>
+     <key>CFBundleTypeRole</key><string>Editor</string>
+     <key>CFBundleURLSchemes</key><array><string>go2china</string></array>
+     </dict>
+     ```
+     （安全边界：仅处理白名单无参数路径，严禁接受 query/fragment/userinfo/port。）
   3. Swift 接线点 → 实例化 `LioJourneyLiveActivityController` 时注入：
      ```swift
      let liveActivityController = LioJourneyLiveActivityController(
@@ -70,7 +78,8 @@
   - 在 **Delete account** 完成回调（对应注销成功路径）调用：`await liveActivityController.handleAccountDeletion()`
   - 该方法即使开关已关闭也会强制执行 `endAll(immediate: true)`，确保换号或注销后锁屏绝无残留。
 - [ ] **4. 接入深链路由（`go2china://`）**
-  - 主 App `.onOpenURL` 处理以下白名单路径（**严禁读取任何 query 参数**）：
+  - 先确认主 App `ios/App/Info.plist` 的 `CFBundleURLTypes` / `CFBundleURLSchemes` 已注册 `go2china`（见上文第 2 步，否则点击锁屏/灵动岛卡片无法唤起主 App）。
+  - 主 App `.onOpenURL` 必须先经 `LioLiveActivityDeepLink.validated(_:)` 校验，仅处理以下白名单无参数路径（**严禁读取任何 query 参数**）：
     - `go2china://show-card/driver` → 直出当前下一站中文司机卡
     - `go2china://live-activity/next-stop` → 跳转 Trips → Today 下一站
     - `go2china://live-activity/transit` → 跳转 Trips → 交通详情

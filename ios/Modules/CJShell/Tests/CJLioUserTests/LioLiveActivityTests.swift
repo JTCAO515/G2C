@@ -27,6 +27,8 @@ struct LioLiveActivityTests {
         var endAllCalls: [Bool] = []
         var nextRequestError: Error?
         var nextUpdateError: Error?
+        var onRequestSuspended: (@MainActor () async -> Void)?
+        var onUpdateSuspended: (@MainActor () async -> Void)?
 
         init(areActivitiesEnabled: Bool = true) {
             self.areActivitiesEnabled = areActivitiesEnabled
@@ -39,6 +41,10 @@ struct LioLiveActivityTests {
             kind: LioJourneyLiveActivityKind,
             state: LioJourneyLiveActivityContentState
         ) async throws -> String {
+            if let hook = onRequestSuspended {
+                onRequestSuspended = nil
+                await hook()
+            }
             if let error = nextRequestError {
                 nextRequestError = nil
                 throw error
@@ -49,6 +55,10 @@ struct LioLiveActivityTests {
         }
 
         func update(activityID: String, state: LioJourneyLiveActivityContentState) async throws {
+            if let hook = onUpdateSuspended {
+                onUpdateSuspended = nil
+                await hook()
+            }
             if let error = nextUpdateError {
                 nextUpdateError = nil
                 throw error
@@ -135,7 +145,7 @@ struct LioLiveActivityTests {
         }
     }
 
-    @Test func redactedFactoryStripsMixedPIIWhilePreservingSafeStopName() {
+    @Test func redactedFactoryFailsClosedOnAnyTaintedFieldAndPreservesCleanFields() {
         let snapshot = LioJourneyLiveActivitySnapshot.redacted(
             kind: .nextStop,
             primaryTitle: "故宫博物院 Room 1208",
@@ -143,13 +153,170 @@ struct LioLiveActivityTests {
             transitCode: "MU5101",
             countdownLabel: "25m · +86 13800138000"
         )
-        #expect(snapshot.primaryTitle.contains("故宫博物院"))
+        // Fail-closed: tainted fields are cleared entirely so no residual fragments can leak.
+        #expect(snapshot.primaryTitle == LioLiveActivityCopy.kindLabel(.nextStop, language: .english))
         #expect(!snapshot.primaryTitle.contains("1208"))
-        #expect(snapshot.secondarySubtitle?.contains("Forbidden City") == true)
-        #expect(snapshot.secondarySubtitle?.contains("AB12CD") != true)
+        #expect(snapshot.secondarySubtitle == nil)
         #expect(snapshot.transitCode == "MU5101")
-        #expect(snapshot.countdownLabel.contains("25m"))
-        #expect(!snapshot.countdownLabel.contains("13800138000"))
+        #expect(snapshot.countdownLabel.isEmpty)
+
+        let clean = LioJourneyLiveActivitySnapshot.redacted(
+            kind: .nextStop,
+            primaryTitle: "故宫博物院",
+            secondarySubtitle: "Forbidden City",
+            transitCode: "MU5101",
+            countdownLabel: "25m"
+        )
+        #expect(clean.primaryTitle == "故宫博物院")
+        #expect(clean.secondarySubtitle == "Forbidden City")
+        #expect(clean.transitCode == "MU5101")
+        #expect(clean.countdownLabel == "25m")
+    }
+
+    @Test func blocksZeroWidthNFKCHomoglyphSeparatorAndVariantBypassesWithZeroPartialLeak() throws {
+        let cases: [(String, LioLiveActivityPrivacyGuard.PIICategory)] = [
+            // P0-1: zero-width / CGJ / variation selector / BOM bypasses
+            ("E\u{200B}12345678", .passportNumber),
+            ("E\u{200C}12345678", .passportNumber),
+            ("E\u{200D}12345678", .passportNumber),
+            ("E\u{FEFF}12345678", .passportNumber),
+            ("E\u{034F}12345678", .passportNumber),
+            ("E\u{FE0F}12345678", .passportNumber),
+            ("alice\u{200B}@example.com", .emailAddress),
+            ("110105\u{200B}19900101123X", .nationalID),
+            // P0-2: fullwidth NFKC, NFD diacritics, Cyrillic homoglyphs, en-dash/em-dash/minus/dot separators
+            ("Ｅ１２３４５６７８", .passportNumber),
+            ("１３８００１３８０００", .phoneNumber),
+            ("Ｒｏｏｍ １２０８", .hotelRoom),
+            ("ａｌｉｃｅ＠ｅｘａｍｐｌｅ．ｃｏｍ", .emailAddress),
+            ("ＰＮＲ ７Ｋ９ＬＭ２", .confirmationCode),
+            ("１１０１０５１９９００１０１１２３Ｘ", .nationalID),
+            ("re\u{0301}servation: AB12CD", .confirmationCode),
+            ("confirmacio\u{0301}n: AB12CD", .confirmationCode),
+            ("habitacio\u{0301}n 1208", .hotelRoom),
+            ("Passport: Е12345678", .passportNumber),
+            ("Е12345678", .passportNumber),
+            ("4111–2222–3333–4444", .paymentCard),
+            ("4111—2222—3333—4444", .paymentCard),
+            ("4111−2222−3333−4444", .paymentCard),
+            ("4111.2222.3333.4444", .paymentCard),
+            ("电话：(010) 6512-3456", .phoneNumber),
+            ("138.0013.8000", .phoneNumber),
+            ("(010) 6512-3456", .phoneNumber),
+            // P0-3: partial-leak regressions & multilingual high-frequency variants
+            ("Guest: Alice Johnson", .personNameLabel),
+            ("Passenger: John Robert Smith", .personNameLabel),
+            ("姓名：张三 李四", .personNameLabel),
+            ("旅客：Wang Wei", .personNameLabel),
+            ("Guest Alice Johnson", .personNameLabel),
+            ("Passenger - Alice Johnson", .personNameLabel),
+            ("旅客 张三", .personNameLabel),
+            ("Name=Alice Johnson", .personNameLabel),
+            ("Confirmation Number: AB12CD", .confirmationCode),
+            ("Confirmation Code AB12CD", .confirmationCode),
+            ("Conf. #AB12CD", .confirmationCode),
+            ("Conf. AB12CD", .confirmationCode),
+            ("Confirmation No. AB12CD", .confirmationCode),
+            ("Reservation No. XY9876", .confirmationCode),
+            ("Reservation ID: XY9876", .confirmationCode),
+            ("Order ref AB12CD", .confirmationCode),
+            ("Ref: AB12CD", .confirmationCode),
+            ("Ticket #123456", .confirmationCode),
+            ("订单编号: ORD992817", .confirmationCode),
+            ("预订码: AB12CD", .confirmationCode),
+            ("取票码: 123456", .confirmationCode),
+            ("Room No. 1208", .hotelRoom),
+            ("Room No 1208", .hotelRoom),
+            ("Room Number 1208", .hotelRoom),
+            ("1208 Room", .hotelRoom),
+            ("1208号", .hotelRoom),
+            ("1208 号房", .hotelRoom),
+            ("1208房间", .hotelRoom),
+            ("房间号为 1208", .hotelRoom),
+            ("客室番号 1208", .hotelRoom),
+            ("객실 번호 1208", .hotelRoom),
+            ("комната 1208", .hotelRoom),
+            ("№ 1208", .hotelRoom),
+            ("hab. 1208", .hotelRoom),
+            ("Apt 1208", .hotelRoom),
+            ("Unit 1208", .hotelRoom),
+            ("Room B-1208", .hotelRoom),
+            ("Room 12-08", .hotelRoom),
+            ("Passport: E 1234 5678", .passportNumber),
+            ("Passport E 12345678", .passportNumber),
+            ("Pass No 12345678", .passportNumber),
+            ("护照号码：12345678", .passportNumber),
+            ("护照号码：E12345678", .passportNumber),
+            ("E123456", .passportNumber),
+            ("E-12345678", .passportNumber),
+            ("110105 19900101 123X", .nationalID),
+            ("身份证 110105 19900101 123X", .nationalID),
+            ("Diabetic traveler", .allergyOrMedical),
+            ("Coeliac", .allergyOrMedical),
+            ("Penicillin", .allergyOrMedical),
+            ("心脏病", .allergyOrMedical),
+            ("Allergic to shrimp", .allergyOrMedical),
+            ("青霉素过敏", .allergyOrMedical),
+            ("Severe peanut allergy", .allergyOrMedical)
+        ]
+
+        for (sample, expectedCategory) in cases {
+            let found = LioLiveActivityPrivacyGuard.matchedCategories(in: sample)
+            #expect(found.contains(expectedCategory), "Expected \(expectedCategory) in '\(sample)', got \(found)")
+            #expect(
+                LioLiveActivityPrivacyGuard.stripPII(sample, maxLength: 64).isEmpty,
+                "Expected fail-closed empty string for '\(sample)'"
+            )
+            #expect(throws: LioLiveActivityValidationError.self) {
+                _ = try LioJourneyLiveActivitySnapshot(kind: .nextStop, primaryTitle: sample)
+            }
+            let payload = try JSONSerialization.data(withJSONObject: [
+                "kind": "next_stop",
+                "primaryTitle": sample,
+                "secondarySubtitle": sample,
+                "countdownLabel": sample,
+                "languageCode": "en"
+            ])
+            let decoded = try JSONDecoder().decode(LioJourneyLiveActivityContentState.self, from: payload)
+            #expect(decoded.primaryTitle == LioLiveActivityCopy.kindLabel(.nextStop, language: .english))
+            #expect(decoded.secondarySubtitle == nil)
+            #expect(decoded.countdownLabel.isEmpty)
+        }
+    }
+
+    @Test func truncationBoundaryRechecksPIIAndNeverCrashes() throws {
+        // 50 chars: 10-digit suffix does not match passportNumber pre-truncation,
+        // but truncating to 48 chars turns it into an 8-digit passport match.
+        let passportEdge = String(repeating: "a", count: 38) + " E1234567890"
+        // 50 chars: 20-digit run does not match paymentCard pre-truncation,
+        // but truncating to 48 chars turns it into an 18-digit card match.
+        let cardEdge = String(repeating: "a", count: 30) + "41112222333344445555"
+
+        for sample in [passportEdge, cardEdge] {
+            #expect(sample.count == 50)
+            #expect(LioLiveActivityPrivacyGuard.matchedCategories(in: sample).isEmpty)
+            #expect(LioLiveActivityPrivacyGuard.stripPII(sample, maxLength: 48).isEmpty)
+            #expect(throws: LioLiveActivityValidationError.self) {
+                _ = try LioJourneyLiveActivitySnapshot(kind: .nextStop, primaryTitle: sample)
+            }
+            let redacted = LioJourneyLiveActivitySnapshot.redacted(
+                kind: .nextStop,
+                primaryTitle: sample,
+                secondarySubtitle: String(repeating: "b", count: 54) + " E1234567890",
+                countdownLabel: String(repeating: "c", count: 14) + " E1234567890"
+            )
+            #expect(redacted.primaryTitle == LioLiveActivityCopy.kindLabel(.nextStop, language: .english))
+            #expect(redacted.secondarySubtitle == nil)
+            #expect(redacted.countdownLabel.isEmpty)
+
+            let payload = try JSONSerialization.data(withJSONObject: [
+                "kind": "next_stop",
+                "primaryTitle": sample,
+                "languageCode": "en"
+            ])
+            let decoded = try JSONDecoder().decode(LioJourneyLiveActivityContentState.self, from: payload)
+            #expect(decoded.primaryTitle == LioLiveActivityCopy.kindLabel(.nextStop, language: .english))
+        }
     }
 
     @Test func allowsValidLandmarksFlightsAndHSRWithoutFalsePositives() throws {
@@ -180,7 +347,7 @@ struct LioLiveActivityTests {
     }
 
     @Test func rejectsInvalidTransitCodesContainingPIIOrNoise() {
-        for invalid in ["E12345678", "PASS1234", "ROOM1208", "CA981; DROP", "TOOLONGCODE99"] {
+        for invalid in ["E12345678", "PASS1234", "ROOM1208", "CA981; DROP", "TOOLONGCODE99", "CA９８１", "Ｇ１２３４"] {
             #expect(LioLiveActivityPrivacyGuard.validatedTransitCode(invalid) == nil)
             #expect(throws: LioLiveActivityValidationError.invalidTransitCode) {
                 _ = try LioJourneyLiveActivitySnapshot(
@@ -259,6 +426,7 @@ struct LioLiveActivityTests {
             "go2china://live-activity/next-stop#frag",
             "go2china://user@show-card/driver",
             "go2china://show-card:8080/driver",
+            "go2china://show-card:/driver",
             "go2china://live-activity/../admin",
             "go2china://tool/unknown",
             "go2china://live-activity/"
@@ -502,6 +670,44 @@ struct LioLiveActivityTests {
         #expect(controller.hasActiveActivity == false)
     }
 
+    @Test @MainActor func signOutAndAccountDeletionDuringSuspendedRequestOrUpdateLeaveNoZombieActivity() async throws {
+        let runtime = MockLiveActivityRuntime(areActivitiesEnabled: true)
+        let controller = LioJourneyLiveActivityController(
+            runtime: runtime,
+            isFeatureEnabled: { true },
+            minimumUpdateInterval: 0,
+            idGenerator: { "act-race" }
+        )
+        let s1 = try LioJourneyLiveActivitySnapshot(kind: .nextStop, primaryTitle: "故宫博物院")
+        let s2 = try LioJourneyLiveActivitySnapshot(kind: .nextStop, primaryTitle: "外滩")
+
+        // Case 1: handleSignOut() fires while runtime.request(...) is suspended.
+        runtime.onRequestSuspended = {
+            _ = await controller.handleSignOut()
+        }
+        let raceStart = await controller.startOrUpdate(snapshot: s1)
+        #expect(raceStart == .ended(count: 1, immediate: true))
+        #expect(runtime.endCalls.contains { $0.activityID == "act-race" && $0.immediate })
+        #expect(runtime.activeIDs.isEmpty)
+        #expect(controller.activeActivityID == nil)
+        #expect(controller.currentSnapshot == nil)
+        #expect(controller.lastUpdateDate == nil)
+
+        // Case 2: handleAccountDeletion() fires while runtime.update(...) is suspended.
+        let started = await controller.startOrUpdate(snapshot: s1)
+        #expect(started == .started(activityID: "act-race"))
+        runtime.onUpdateSuspended = {
+            _ = await controller.handleAccountDeletion()
+        }
+        let raceUpdate = await controller.startOrUpdate(snapshot: s2)
+        #expect(raceUpdate == .ended(count: 0, immediate: true))
+        #expect(runtime.activeIDs.isEmpty)
+        #expect(controller.activeActivityID == nil)
+        #expect(controller.currentSnapshot == nil)
+        #expect(controller.lastUpdateDate == nil)
+        #expect(controller.lastOutcome == .ended(count: 1, immediate: true))
+    }
+
     @Test @MainActor func controllerSurfacesRuntimeFailureCleanly() async throws {
         let runtime = MockLiveActivityRuntime(areActivitiesEnabled: true)
         runtime.nextRequestError = StubError(errorDescription: "Budget exceeded")
@@ -580,6 +786,9 @@ struct LioLiveActivityTests {
         )
         #expect(views.contains("accessibilityReduceMotion"))
         #expect(views.contains(".monospacedDigit()"))
+        #expect(views.contains("adaptiveColor"))
+        #expect(views.contains(".accessibilityElement(children: .contain)"))
+        #expect(views.contains("lio.live-activity.action-link"))
         #expect(views.contains("LioJourneyLiveActivityWidget"))
         #expect(views.contains("DynamicIsland"))
         #expect(views.contains("compactLeading"))
@@ -607,5 +816,7 @@ struct LioLiveActivityTests {
         #expect(checklist.contains("space.go2china.app.widgets"))
         #expect(checklist.contains("NSSupportsLiveActivities"))
         #expect(checklist.contains("G2C_LIVE_ACTIVITY_ENABLED"))
+        #expect(checklist.contains("CFBundleURLTypes"))
+        #expect(checklist.contains("<string>go2china</string>"))
     }
 }

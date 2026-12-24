@@ -1,11 +1,28 @@
 #if os(iOS)
 import SwiftUI
+import UIKit
 #if canImport(WidgetKit) && canImport(ActivityKit)
 import ActivityKit
 import WidgetKit
 #endif
 
 // MARK: - Shared Styling Helpers (WCAG AA + Reduce Motion + Dynamic Type)
+
+private extension LioLiveActivityColorPalette {
+    static func adaptiveColor(light: UInt32, dark: UInt32) -> Color {
+        Color(
+            uiColor: UIColor { traits in
+                let hex = traits.userInterfaceStyle == .dark ? dark : light
+                return UIColor(
+                    red: CGFloat((hex >> 16) & 0xFF) / 255,
+                    green: CGFloat((hex >> 8) & 0xFF) / 255,
+                    blue: CGFloat(hex & 0xFF) / 255,
+                    alpha: 1
+                )
+            }
+        )
+    }
+}
 
 private extension LioJourneyLiveActivityKind {
     var symbolName: String {
@@ -276,7 +293,7 @@ public struct LioJourneyLockScreenBannerView: View {
         .padding(.horizontal, LioTheme.Spacing.md)
         .padding(.vertical, LioTheme.Spacing.sm)
         .background(surface, in: RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
         .accessibilityLabel(LioLiveActivityCopy.accessibilitySummary(for: state))
         .accessibilityHint(
             state.kind == .nextStop
@@ -337,6 +354,17 @@ public struct LioDynamicIslandCompactTrailingView: View {
             }
             return state.countdownLabel.isEmpty ? (state.transitCode ?? "") : state.countdownLabel
         }()
+        let accessibilityText: String = {
+            if state.isStayOverdue {
+                return LioLiveActivityCopy.stayOverdue(state.overdueDays, language: state.language)
+            }
+            if state.kind == .visaStayCountdown {
+                return LioLiveActivityCopy.stayDaysRemaining(state.remainingStayDays, language: state.language)
+            }
+            return state.countdownLabel.isEmpty
+                ? (state.transitCode ?? LioLiveActivityCopy.kindLabel(state.kind, language: state.language))
+                : state.countdownLabel
+        }()
         Text(verbatim: text)
             .font(.caption.weight(.bold))
             .monospacedDigit()
@@ -344,6 +372,7 @@ public struct LioDynamicIslandCompactTrailingView: View {
             .foregroundStyle(accent)
             .lineLimit(1)
             .minimumScaleFactor(0.75)
+            .accessibilityLabel(accessibilityText)
     }
 }
 
@@ -449,10 +478,16 @@ public struct LioJourneyLiveActivityWidget: Widget {
         ActivityConfiguration(for: LioJourneyActivityAttributes.self) { context in
             LioJourneyLockScreenBannerView(state: context.state)
                 .activityBackgroundTint(
-                    LioLiveActivityColorPalette.color(LioLiveActivityColorPalette.darkCardSurface)
+                    LioLiveActivityColorPalette.adaptiveColor(
+                        light: LioLiveActivityColorPalette.lightCardSurface,
+                        dark: LioLiveActivityColorPalette.darkCardSurface
+                    )
                 )
                 .activitySystemActionForegroundColor(
-                    LioLiveActivityColorPalette.color(LioLiveActivityColorPalette.darkInk)
+                    LioLiveActivityColorPalette.adaptiveColor(
+                        light: LioLiveActivityColorPalette.lightInk,
+                        dark: LioLiveActivityColorPalette.darkInk
+                    )
                 )
                 .widgetURL(context.state.deepLinkURL)
         } dynamicIsland: { context in
