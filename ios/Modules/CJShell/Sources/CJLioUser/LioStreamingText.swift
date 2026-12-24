@@ -56,6 +56,7 @@ struct LioStreamingText: View {
     @State private var rendered: AttributedString?
     @State private var rejected = false
     @State private var buffer = LioStreamingBuffer()
+    @State private var throttle = LioStreamingTextThrottle()
     @State private var lastTick: ContinuousClock.Instant?
     @State private var lastParse: ContinuousClock.Instant?
     @State private var births: [Birth] = []
@@ -85,13 +86,19 @@ struct LioStreamingText: View {
         _animate = State(initialValue: animate)
     }
 
+    private var activeSource: String {
+        streaming && animate ? throttle.displayedText : source
+    }
     private var visible: Bool { onScreen && scenePhase == .active && presentationActive }
     private var sourceChanged: Bool {
         guard let parsedSource else { return true }
-        return !source.utf8.elementsEqual(parsedSource.utf8)
+        return !activeSource.utf8.elementsEqual(parsedSource.utf8)
+    }
+    private var pendingThrottle: Bool {
+        streaming && animate && throttle.pendingText != nil
     }
     private var ticking: Bool {
-        visible && (sourceChanged || places != parsedPlaces || buffer.hasPending || !births.isEmpty || (!streaming && !completed))
+        visible && (sourceChanged || pendingThrottle || places != parsedPlaces || buffer.hasPending || !births.isEmpty || (!streaming && !completed))
     }
 
     // `completed` is established by report() only while this presentation is
@@ -137,14 +144,39 @@ struct LioStreamingText: View {
             onScreen = true
             let returning = appeared
             appeared = true
+            if streaming && animate && !returning {
+                throttle.receive(source)
+            } else {
+                throttle.finish(finalText: source)
+            }
             reconcile(force: true)
             if returning || !animate { buffer.revealReady(); births = []; layoutRevision += 1 }
             report()
         }
-        .onDisappear { onScreen = false; lastTick = nil; births = [] }
-        .onChange(of: source) { _, _ in reconcile(force: !streaming || !animate) }
+        .onDisappear {
+            onScreen = false
+            lastTick = nil
+            births = []
+            throttle.cancelScheduledFlush()
+        }
+        .onChange(of: source) { _, next in
+            if streaming && animate {
+                throttle.receive(next)
+            } else {
+                throttle.finish(finalText: next)
+                reconcile(force: true)
+            }
+        }
+        .onChange(of: throttle.displayedText) { _, _ in
+            reconcile(force: !streaming || !animate)
+        }
         .onChange(of: places) { _, _ in reconcile(force: true) }
-        .onChange(of: streaming) { _, streaming in if !streaming { reconcile(force: true) } }
+        .onChange(of: streaming) { _, streaming in
+            if !streaming {
+                throttle.finish(finalText: source)
+                reconcile(force: true)
+            }
+        }
         .onChange(of: scenePhase) { _, _ in resumeIfVisible() }
         .onChange(of: presentationActive) { _, _ in resumeIfVisible() }
         .onChange(of: reduceMotion) { _, reduceMotion in if reduceMotion { births = [] } }
@@ -155,6 +187,11 @@ struct LioStreamingText: View {
         lastTick = nil
         births = []
         if visible {
+            if !streaming || !animate {
+                throttle.finish(finalText: source)
+            } else {
+                throttle.flushIfDue()
+            }
             reconcile(force: true)
             buffer.revealReady()
             layoutRevision += 1
@@ -166,6 +203,9 @@ struct LioStreamingText: View {
         guard visible else { return }
         let now = ContinuousClock.now
         paintTime = now
+        if streaming && animate {
+            throttle.flushIfDue()
+        }
         reconcile(force: false)
         if let lastTick, animate, !completed {
             let before = buffer.visibleCharacterCount
@@ -178,14 +218,15 @@ struct LioStreamingText: View {
     }
 
     private func reconcile(force: Bool) {
+        let candidate = activeSource
         guard sourceChanged || places != parsedPlaces || (!streaming && !parsedCompleted) else { return }
         let now = ContinuousClock.now
         if !force, let lastParse, now - lastParse < LioTheme.Motion.markdownStep { return }
         lastParse = now
-        parsedSource = source
+        parsedSource = candidate
         parsedPlaces = places
         parsedCompleted = !streaming
-        let value = LioReplyMarkdown.render(source, places: places)
+        let value = LioReplyMarkdown.render(candidate, places: places)
         if streaming, let value, LioStreamingMarkdown.containsLiteralDelimiters(value) { return }
         rejected = value == nil
         rendered = value
@@ -193,7 +234,7 @@ struct LioStreamingText: View {
         let before = buffer.visibleCharacterCount
         let wasPending = buffer.hasPending
         if let value {
-            buffer.receive(LioStreamingMarkdown.blocks(value, sourceEndsLine: source.hasSuffix("\n"),
+            buffer.receive(LioStreamingMarkdown.blocks(value, sourceEndsLine: candidate.hasSuffix("\n"),
                                                        completed: !streaming), completed: !streaming)
             if !animate || completed { buffer.revealReady() }
         } else {

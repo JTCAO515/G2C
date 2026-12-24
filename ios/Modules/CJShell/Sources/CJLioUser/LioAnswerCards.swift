@@ -121,7 +121,7 @@ struct LioAnswerCards: View {
     @ViewBuilder private func row(_ card: LioAnswerCardPresentation) -> some View {
         if let route = card.openable(in: routable) {
             Button { open(route) } label: { content(card, opens: true) }
-                .buttonStyle(.plain)
+                .buttonStyle(.lioHapticPressableCard)
                 .accessibilityLabel(card.spoken(opens: true))
                 .accessibilityHint(LioAnswerCardCopy.opensHint.text(language))
                 .accessibilityIdentifier("lio.answer.card.\(card.card.kind.rawValue)")
@@ -144,7 +144,12 @@ struct LioAnswerCards: View {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
                 Text(card.title).font(.headline).foregroundStyle(opens ? LioTheme.ink : LioTheme.inkSecondary)
                 if let detail = card.detail {
-                    Text(detail).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                    if card.card.kind == .currency {
+                        Text(detail).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                            .lioNumericStyle(value: detail)
+                    } else {
+                        Text(detail).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                    }
                 }
                 if !opens {
                     Text(LioAnswerLayoutFeature.unavailableText(language)).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
@@ -161,8 +166,8 @@ struct LioAnswerCards: View {
         .padding(.horizontal, LioTheme.Spacing.md)
         .padding(.vertical, LioTheme.Spacing.sm)
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-        .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
+        .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
     }
 }
 #endif

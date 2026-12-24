@@ -45,9 +45,9 @@ struct LioChatTripCard<Content: View>: View {
                 content()
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-            .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+            .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+            .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
             .lioPress(trigger: press, element: .hostCard)
             .onChange(of: saveState, initial: true) { _, state in
                 if flags[.seal], state == .saved, animateSeal, !press { press = true }

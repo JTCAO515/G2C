@@ -16,14 +16,16 @@ struct LioPlanCard: View {
         }
     }
 
+    @ViewBuilder
     private func cardControls() -> some View {
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+        let base = VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             Label(language.text("Trip plan", "行程方案"), systemImage: "map")
                 .font(.caption.weight(.semibold)).foregroundStyle(LioTheme.inkSecondary)
             Text(plan.title).font(LioTheme.display(.headline)).foregroundStyle(LioTheme.ink)
                 .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
             Text(language.text("\(plan.days.count) days · \(plan.stopCount) stops", "\(plan.days.count) 天 · \(plan.stopCount) 个地点"))
                 .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                .lioNumericStyle(value: "\(plan.days.count)-\(plan.stopCount)")
             if flags[.unroll], let day = plan.itinerary.days.first, !day.stops.isEmpty {
                 LioChatTripStops(day: day, language: language)
             }
@@ -35,7 +37,14 @@ struct LioPlanCard: View {
         }
         .padding(LioTheme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+
+        Group {
+            if flags[.unroll] || flags[.seal] {
+                base
+            } else {
+                base.lioElevatedCard(cornerRadius: LioTheme.Radius.card)
+            }
+        }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("lio.plan.card")
     }

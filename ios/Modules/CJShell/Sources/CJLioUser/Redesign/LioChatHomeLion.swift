@@ -52,7 +52,7 @@ struct LioChatHomeLion: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, LioTheme.Spacing.md)
                 .padding(.vertical, LioTheme.Spacing.sm)
-                .lioCard(Capsule())
+                .lioElevatedCard(Capsule())
                 // One element: left apart, the card and its text both carried the identifier, so the line was found twice.
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
@@ -113,10 +113,10 @@ struct LioIdeaLine: View {
             }
             .padding(.horizontal, LioTheme.Spacing.md)
             .frame(minHeight: 44)
-            .lioCard(Capsule())
+            .lioElevatedCard(Capsule())
             .contentShape(Capsule())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.lioHapticPressableCard)
         .accessibilityLabel(idea.title.text(language) + ", " + hook)
         .accessibilityHint(language.text("Adds to your draft.", "填入草稿。"))
         .accessibilityIdentifier("lio.chat-home." + idea.id)

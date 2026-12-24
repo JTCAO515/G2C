@@ -241,16 +241,16 @@ struct LioChatHomeView: View {
             }
             .padding(.vertical, LioTheme.Spacing.xs)
             .frame(maxWidth: .infinity, minHeight: 44)
-            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+            .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
             .overlay {
                 if selected {
-                    RoundedRectangle(cornerRadius: LioTheme.Radius.card)
+                    RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous)
                         .strokeBorder(LioTheme.vermilion, lineWidth: LioTheme.GlyphBadge.stroke)
                 }
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.lioHapticPressableCard)
         .accessibilityLabel(label)
         .accessibilityHint(language.text("Adds a starter. Finish your question, then send it.",
                                          "填入开头，补充问题后自行发送。"))
