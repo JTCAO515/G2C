@@ -4,12 +4,15 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.view.Window
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.MainThread
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -46,60 +49,128 @@ internal fun resolveStartupRoute(introVisible: Boolean, restorePending: Boolean)
 
 /**
  * Coordinates one-shot startup session restore for a ViewModel-backed session holder.
- * Claiming synchronously before `HkAuthScreen` can compose prevents `session.begin()` from
- * racing ahead of `beginRestore()` on warm reopen (`introShown == true`) or deep-link launches.
+ * Starts with [restorePending] set to `true` so `SessionHost` only reads snapshot state during
+ * composition and blocks `HkAuthScreen` / `session.begin()` on warm reopen (`introShown == true`)
+ * or deep-link launches until restore completes on the main thread or is explicitly cancelled.
+ *
+ * Disk/Keystore I/O runs exclusively on [ioExecutor]; all `HkSession` state transitions and
+ * gate releases run on [mainExecutor] so Compose never observes a torn `restoring=false && client=null`
+ * frame and configuration changes cancelling `LaunchedEffect` cannot drop completion.
  */
 internal class StartupRestoreCoordinator(
     private val session: HkSession,
     private val restore: () -> SessionRestoreResult,
     private val ioExecutor: (() -> Unit) -> Unit,
-    private val clearExpired: (Long) -> Unit = { ticket -> session.clearPersistedIfUnauthenticated(ticket) },
-) {
-    private val claimed = AtomicBoolean(false)
-    private val dispatched = AtomicBoolean(false)
-    @Volatile private var pendingTicket: Long? = null
-    @Volatile private var finished = false
-
-    fun claim(): Boolean {
-        if (claimed.compareAndSet(false, true)) {
-            val ticket = session.beginRestore()
-            pendingTicket = ticket
-            if (ticket == null) finished = true
+    private val mainExecutor: (() -> Unit) -> Unit,
+    private val clearExpired: (Long) -> Unit = { ticket ->
+        val storageTicket = session.reservePersistedClearIfUnauthenticated(ticket)
+        if (storageTicket != null) {
+            ioExecutor { session.clearPersistedForTicket(storageTicket, null) }
         }
-        return !finished && session.restoring
+    },
+) {
+    private var started = false
+    @Volatile private var cancelled = false
+    private var finished = false
+    private var pendingTicket: Long? = null
+    private var restorePendingState by mutableStateOf(true)
+
+    /** Read-only Compose state indicating the startup restore gate is still held. */
+    val restorePending: Boolean
+        get() = restorePendingState
+
+    @MainThread
+    private fun finish() {
+        pendingTicket = null
+        finished = true
+        restorePendingState = false
     }
 
     /**
-     * Runs the claimed restore on [ioExecutor] instead of a composition-scoped coroutine so
-     * configuration changes cancelling `LaunchedEffect` cannot drop `completeRestore`.
+     * Claims and dispatches startup restore at most once from the main thread (outside composition,
+     * e.g. `LaunchedEffect`). Safe across recompositions and configuration changes.
      */
-    fun dispatchIfNeeded() {
-        val ticket = pendingTicket ?: return
-        if (!dispatched.compareAndSet(false, true)) return
-        ioExecutor {
-            if (!session.restoring || session.currentGeneration() != ticket) {
-                pendingTicket = null
-                finished = true
-                return@ioExecutor
-            }
-            var completed = false
-            val restored = try {
-                restore()
-            } catch (_: RuntimeException) {
-                SessionRestoreResult.Failed(SessionRestoreResult.FailureReason.STORAGE_ERROR)
-            }
-            try {
-                completed = session.completeRestore(ticket, restored, clearPersistedOnFailure = false)
-            } finally {
-                pendingTicket = null
-                finished = true
-            }
+    @MainThread
+    fun startIfNeeded() {
+        if (started || cancelled || finished) return
+        started = true
+        val ticket = session.beginRestore()
+        if (ticket == null) {
+            finish()
+            return
+        }
+        pendingTicket = ticket
+        try {
+            ioExecutor { runRestoreIo(ticket) }
+        } catch (_: RejectedExecutionException) {
+            // Holder executor is already shut down; fail closed into sign-in instead of hanging.
+            session.completeRestore(
+                ticket,
+                SessionRestoreResult.Failed(SessionRestoreResult.FailureReason.STORAGE_ERROR),
+                clearPersistedOnFailure = false,
+            )
+            finish()
+        }
+    }
+
+    /**
+     * Cancels startup restore immediately on the main thread and releases the gate so the user
+     * can leave `RestoringSessionStage` even before `LaunchedEffect` has fired.
+     */
+    @MainThread
+    fun cancel() {
+        cancelled = true
+        finish()
+    }
+
+    private fun runRestoreIo(ticket: Long) {
+        if (cancelled || session.currentGeneration() != ticket) {
+            postToMain { finishIfCurrent(ticket) }
+            return
+        }
+        val restored = try {
+            restore()
+        } catch (_: RuntimeException) {
+            SessionRestoreResult.Failed(SessionRestoreResult.FailureReason.STORAGE_ERROR)
+        }
+        postToMain { completeOnMain(ticket, restored) }
+    }
+
+    private fun postToMain(task: () -> Unit) {
+        try {
+            mainExecutor(task)
+        } catch (_: RejectedExecutionException) {
+            // Main dispatcher unavailable during teardown.
+        }
+    }
+
+    @MainThread
+    private fun finishIfCurrent(ticket: Long) {
+        if (!finished && pendingTicket == ticket) {
+            finish()
+        }
+    }
+
+    @MainThread
+    private fun completeOnMain(ticket: Long, restored: SessionRestoreResult) {
+        if (cancelled || finished || pendingTicket != ticket || session.currentGeneration() != ticket) {
+            finishIfCurrent(ticket)
+            return
+        }
+        try {
+            val completed = session.completeRestore(ticket, restored, clearPersistedOnFailure = false)
             if (!completed &&
                 restored is SessionRestoreResult.Restored &&
                 session.restoreFailure == SessionRestoreResult.FailureReason.EXPIRED
             ) {
-                clearExpired(ticket)
+                try {
+                    clearExpired(ticket)
+                } catch (_: RejectedExecutionException) {
+                    // Fail closed without leaving the gate stuck on RESTORING.
+                }
             }
+        } finally {
+            finish()
         }
     }
 }
@@ -116,13 +187,15 @@ private class HkPersistentSessionHolder(appContext: Context) : ViewModel() {
         providerAdapters = emptyMap(),
         enforceAppleWithGoogle = true,
     )
+    private val mainHandler = Handler(Looper.getMainLooper())
     private val cleanupExecutor = Executors.newSingleThreadExecutor { runnable ->
         Thread(runnable, "g2c-hk-session-io").apply { isDaemon = true }
     }
     private val restoreCoordinator = StartupRestoreCoordinator(
         session = session,
         restore = { sessionStore.restore() },
-        ioExecutor = ::scheduleIo,
+        ioExecutor = { task -> cleanupExecutor.execute(task) },
+        mainExecutor = { task -> mainHandler.post(task) },
     )
 
     init {
@@ -138,11 +211,20 @@ private class HkPersistentSessionHolder(appContext: Context) : ViewModel() {
         }
     }
 
-    fun ensureRestoreClaimed(): Boolean = restoreCoordinator.claim()
+    val restorePending: Boolean
+        get() = restoreCoordinator.restorePending
 
-    fun dispatchRestoreIfNeeded() = restoreCoordinator.dispatchIfNeeded()
+    @MainThread
+    fun startRestoreIfNeeded() = restoreCoordinator.startIfNeeded()
+
+    @MainThread
+    fun cancelStartupRestoreAndSignOut(): Pair<Long, String?> {
+        restoreCoordinator.cancel()
+        return session.detachForAsyncSignOut(markExpired = false)
+    }
 
     override fun onCleared() {
+        restoreCoordinator.cancel()
         HkActiveSessionRegistry.clear()
         session.releaseMemory()
         cleanupExecutor.shutdown()
@@ -167,8 +249,9 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
         ViewModelProvider(owner, HkPersistentSessionFactory(appContext))[HkPersistentSessionHolder::class.java]
     }
     val session = holder.session
-    // Synchronously claim the startup restore ticket before WelcomeIntro or HkAuthScreen composes.
-    val restorePending = holder.ensureRestoreClaimed()
+    // Read-only gate: stays true from holder creation until main-thread completion or cancellation,
+    // blocking HkAuthScreen / session.begin() without mutating Snapshot state during composition.
+    val restorePending = holder.restorePending
     var lastScope by remember { mutableStateOf(session.client?.scope) }
 
     fun clearAccountArtifacts(oldScope: String?, ticket: Long? = null) {
@@ -183,15 +266,15 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
     }
 
     fun signOutAndCleanup() {
-        val (ticket, detachedScope) = session.detachForAsyncSignOut(markExpired = false)
+        val (ticket, detachedScope) = holder.cancelStartupRestoreAndSignOut()
         val oldScope = detachedScope ?: lastScope
         lastScope = null
         clearAccountArtifacts(oldScope, ticket)
     }
 
-    // Never run Keystore or disk I/O on the main thread.
+    // Begin and dispatch startup restore outside composition; disk/Keystore I/O stays off main thread.
     LaunchedEffect(holder) {
-        holder.dispatchRestoreIfNeeded()
+        holder.startRestoreIfNeeded()
     }
 
     // Sync active session registry and clean up notifications/routes on any sign-out, 401, or expiry.
