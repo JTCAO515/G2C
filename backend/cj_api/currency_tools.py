@@ -1,11 +1,13 @@
 """Read and cache the ECB's published euro reference rates for internal testers."""
 
-from contextlib import closing
+from contextlib import closing, suppress
 from datetime import datetime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from http.client import HTTPException, HTTPSConnection
 import json
+import math
 import re
+from secrets import token_hex
 import sqlite3
 from typing import Literal
 from xml.etree import ElementTree
@@ -24,6 +26,10 @@ ECB_XML = '{http://www.ecb.int/vocabulary/2002-08-01/eurofxref}Cube'
 MAX_RESPONSE = 65536
 CURRENCY = re.compile('[A-Z]{3}')
 RATE = re.compile(r'[0-9]{1,9}(?:\.[0-9]{1,12})?')
+IN_FLIGHT_LEASE = timedelta(minutes=1)
+RETRY_COOLDOWN = timedelta(minutes=5)
+PENDING_PREFIX = 'pending:'
+RETRY_PREFIX = 'retry:'
 
 
 class CurrencyRequest(WireModel):
@@ -66,34 +72,97 @@ def ecb_snapshot(raw, today):
     return dict(version=VERSION, source='ECB', base='EUR', date=published.isoformat(), rates=rates)
 
 
+def _deadline_passed(stored, prefix, now_ts):
+    raw = stored[len(prefix):]
+    if prefix == PENDING_PREFIX:
+        raw, sep, nonce = raw.partition(':')
+        if not sep or not nonce:
+            return None
+    try:
+        deadline = float(raw)
+    except ValueError:
+        return None
+    if not math.isfinite(deadline):
+        return None
+    return now_ts >= deadline
+
+
 class CurrencyRates:
     def __init__(self, state_path, *, fetch=read_ecb, clock=lambda: datetime.now(ECB_ZONE)):
         self.state_uri = state_path.absolute().as_uri() + '?mode=rw'
         self.fetch = fetch
         self.clock = clock
 
-    def rates(self, _request, reserve):
-        now = self.clock().astimezone(ECB_ZONE)
-        window = (now - timedelta(hours=17)).date().isoformat()
-        try:
-            with closing(sqlite3.connect(self.state_uri, uri=True)) as db:
+    def _claim(self, window, now_ts):
+        claim = f'{PENDING_PREFIX}{now_ts + IN_FLIGHT_LEASE.total_seconds():.6f}:{token_hex(8)}'
+        with closing(sqlite3.connect(self.state_uri, uri=True)) as db:
+            for _ in range(2):
                 with db:
                     db.execute('CREATE TABLE IF NOT EXISTS ecb_rates (window TEXT PRIMARY KEY, snapshot TEXT)')
-                    fresh = db.execute('INSERT OR IGNORE INTO ecb_rates VALUES (?,NULL)', (window,)).rowcount
-                if not fresh:
-                    stored, = db.execute('SELECT snapshot FROM ecb_rates WHERE window=?', (window,)).fetchone()
+                    if db.execute('INSERT OR IGNORE INTO ecb_rates VALUES (?,?)', (window, claim)).rowcount:
+                        return claim, None
+                    row = db.execute('SELECT snapshot FROM ecb_rates WHERE window=?', (window,)).fetchone()
+                    if row is None:
+                        continue
+                    stored, = row
                     if stored is None:
-                        raise PluginError(503, 'unavailable')
-                    return json.loads(stored)
+                        reclaim = True
+                    elif stored.startswith(PENDING_PREFIX):
+                        reclaim = _deadline_passed(stored, PENDING_PREFIX, now_ts)
+                    elif stored.startswith(RETRY_PREFIX):
+                        reclaim = _deadline_passed(stored, RETRY_PREFIX, now_ts)
+                    else:
+                        return None, json.loads(stored)
+                    if reclaim is True:
+                        if db.execute('UPDATE ecb_rates SET snapshot=? WHERE window=? AND snapshot IS ?',
+                                      (claim, window, stored)).rowcount:
+                            return claim, None
+                        continue
+                    raise PluginError(503, 'unavailable')
+        raise PluginError(503, 'unavailable')
 
-                reserve('ecb:daily_reference', None)
-                result = ecb_snapshot(self.fetch(), now.date())
-                with db:
-                    db.execute('UPDATE ecb_rates SET snapshot=? WHERE window=? AND snapshot IS NULL',
-                               (json.dumps(result), window))
-                return result
+    def _finish(self, window, claim, snapshot_json):
+        with closing(sqlite3.connect(self.state_uri, uri=True)) as db, db:
+            db.execute('UPDATE ecb_rates SET snapshot=? WHERE window=? AND snapshot=?',
+                       (snapshot_json, window, claim))
+
+    def _release(self, window, claim):
+        with closing(sqlite3.connect(self.state_uri, uri=True)) as db, db:
+            db.execute('DELETE FROM ecb_rates WHERE window=? AND snapshot=?', (window, claim))
+
+    def rates(self, _request, reserve):
+        now = self.clock().astimezone(ECB_ZONE)
+        now_ts = now.timestamp()
+        window = (now - timedelta(hours=17)).date().isoformat()
+        try:
+            claim, cached = self._claim(window, now_ts)
         except (sqlite3.Error, json.JSONDecodeError):
             raise PluginError(503, 'unavailable') from None
+        if claim is None:
+            return cached
+
+        reserved = False
+        try:
+            reserve('ecb:daily_reference', None)
+            reserved = True
+            result = ecb_snapshot(self.fetch(), now.date())
+        except Exception:
+            with suppress(sqlite3.Error):
+                if reserved:
+                    self._finish(window, claim, f'{RETRY_PREFIX}{now_ts + RETRY_COOLDOWN.total_seconds():.6f}')
+                else:
+                    self._release(window, claim)
+            raise
+        except BaseException:
+            with suppress(sqlite3.Error):
+                self._release(window, claim)
+            raise
+
+        try:
+            self._finish(window, claim, json.dumps(result))
+        except sqlite3.Error:
+            raise PluginError(503, 'unavailable') from None
+        return result
 
 
 def register_currency_route(app, *, currency=None, checker=None, internal=frozenset(), calls=None):
