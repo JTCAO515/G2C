@@ -27,6 +27,8 @@ struct LioMeView: View {
     /// #2010: the memory item a trip canvas's label asked for; the memory page shows it when it is still saved.
     @State private var memoryItem: String?
     @State private var copiedProblemNotes = false
+    @State private var sealTrigger = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(LioRouter.self) private var router: LioRouter?
     @Environment(\.lioLocationConsent) private var locationConsent
     @Environment(\.lioChatReviewConsent) private var chatReviewConsent
@@ -130,7 +132,10 @@ struct LioMeView: View {
                         if !LioDiagnosticLog.shared.entries.isEmpty {
                             Button {
                                 UIPasteboard.general.string = LioDiagnosticLog.shared.text(language)
-                                copiedProblemNotes = true
+                                withAnimation(LioMemoryCapsuleMotion.animation(reduceMotion: reduceMotion)) {
+                                    copiedProblemNotes = true
+                                }
+                                sealTrigger += 1
                             } label: {
                                 Text(copiedProblemNotes ? language.text("Copied", "已复制")
                                                         : language.text("Copy issue record", "复制问题记录"))
@@ -151,6 +156,12 @@ struct LioMeView: View {
             }
             .navigationTitle(language.text("Me", "我的"))
             .lioNavigationBarBackground(alwaysVisible: false)
+            .lioSealCelebration(
+                trigger: sealTrigger,
+                text: language.text("已定", "已定"),
+                sub: "COPIED",
+                accessibilityLabel: language.text("Copied", "已复制")
+            )
         }
         .tint(LioTheme.vermilion)
         .sheet(isPresented: $showingMemory, onDismiss: { memoryItem = nil }) { memorySheet }
