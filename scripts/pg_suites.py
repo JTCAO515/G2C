@@ -1246,6 +1246,14 @@ def group_commerce_core():
 GROUPS.update(commerce_core=group_commerce_core)
 
 
+def group_commerce_p2_foundation():
+    """#3633 (ADR-0018 Wave C5): migration 0079 experience deposits, pharmacist-gated meds, and expense receipts."""
+    return script('backend/cj_api/tests/commerce_p2_foundation_pg.py')
+
+
+GROUPS.update(commerce_p2_foundation=group_commerce_p2_foundation)
+
+
 # CI minutes per group: median of ci runs 51124383276, 51136162874 and 51209584425 on
 # 2026-12-22/2026-12-23 (ubuntu-latest, eatmydata, two lanes per runner; all 148 groups measured).
 # Groups under 0.15 minutes (including migrations at 0.04m) stay on DEFAULT_MINUTES = 0.1.
