@@ -62,6 +62,20 @@ enum LioTaxRefundCalculator {
         )
     }
 
+    static func parseSpendCNY(_ raw: String) -> Decimal? {
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, trimmed.count <= LioMenuSubtotal.maxPriceTextLength else {
+            return nil
+        }
+        // Accept well-formed thousands commas (e.g. "1,000", "¥1,500.50", "CNY 12,345.67", "1,000元")
+        // and strip them before delegating to `LioMenuSubtotal.parseCNYPrice`.
+        let normalizedCommas = trimmed.replacingOccurrences(of: "，", with: ",")
+        guard normalizedCommas.wholeMatch(of: #/(?i)(?:[¥￥]|(?:RMB|CNY)\s*)?(?:\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)\s*元?/#) != nil else {
+            return nil
+        }
+        return LioMenuSubtotal.parseCNYPrice(normalizedCommas.replacingOccurrences(of: ",", with: ""))
+    }
+
     static func formatCNY(_ value: Decimal) -> String {
         let number = NSDecimalNumber(decimal: round2(value))
         return String(format: "¥%.2f", number.doubleValue)
@@ -126,7 +140,7 @@ struct LioTaxRefundCalculatorView: View {
     @State private var mode: LioTaxRefundCalculator.Mode = .standardAirport
 
     private var parsedSpend: Decimal {
-        LioMenuSubtotal.parseCNYPrice(spendText) ?? 0
+        LioTaxRefundCalculator.parseSpendCNY(spendText) ?? 0
     }
 
     private var calculation: LioTaxRefundCalculator.Calculation {
@@ -153,6 +167,7 @@ struct LioTaxRefundCalculatorView: View {
         .foregroundStyle(LioTheme.ink)
         .tint(LioTheme.vermilion)
         .lioPageCanvas()
+        .lioNavigationBarBackground()
         .navigationTitle(language.text("Tax refund calculator", "离境退税计算器"))
         .navigationBarTitleDisplayMode(.inline)
     }

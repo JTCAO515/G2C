@@ -146,6 +146,7 @@ struct LioPaymentReadinessView: View {
         .foregroundStyle(LioTheme.ink)
         .tint(LioTheme.vermilion)
         .lioPageCanvas()
+        .lioNavigationBarBackground()
         .navigationTitle(language.text("Payment readiness", "支付开通体检"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { state = LioPaymentReadinessState.load(defaults: defaults) }

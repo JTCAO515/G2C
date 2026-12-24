@@ -211,6 +211,7 @@ struct LioAntiScamGuideView: View {
         .foregroundStyle(LioTheme.ink)
         .tint(LioTheme.vermilion)
         .lioPageCanvas()
+        .lioNavigationBarBackground()
         .navigationTitle(language.text("Anti-scam & 110 cards", "防骗预警与拒绝卡"))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $activeCard) { card in

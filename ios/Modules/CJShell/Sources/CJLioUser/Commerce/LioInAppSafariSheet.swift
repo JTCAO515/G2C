@@ -6,7 +6,7 @@ import SwiftUI
 struct LioSafariDestination: Identifiable, Equatable, Sendable {
     enum ChannelKind: Equatable, Sendable {
         case official
-        case partner(affiliateActive: Bool)
+        case partner(affiliateActive: Bool?)
     }
 
     let id: String
@@ -44,10 +44,16 @@ struct LioSafariDestination: Identifiable, Equatable, Sendable {
 
     static func make(from link: LioAffiliateLinkResult, language: LioLanguage) -> LioSafariDestination? {
         guard LioInAppSafariValidation.isAllowedURL(link.url) else { return nil }
+        let affiliateState: Bool? = switch link.disclosureKind {
+        case .official: nil
+        case .affiliateActive: true
+        case .affiliateInactive: false
+        case .serverRelayUnknown: nil
+        }
         return LioSafariDestination(
             url: link.url,
             channelName: link.partner.displayName(language),
-            kind: link.isOfficial ? .official : .partner(affiliateActive: link.affiliateActive),
+            kind: link.isOfficial ? .official : .partner(affiliateActive: affiliateState),
             disclosureNote: link.disclosure(language)
         )
     }
@@ -68,16 +74,24 @@ struct LioSafariDestination: Identifiable, Equatable, Sendable {
     static func partner(
         url: URL,
         name: String,
-        affiliateActive: Bool,
+        affiliateActive: Bool?,
         language: LioLanguage
     ) -> LioSafariDestination? {
         guard LioInAppSafariValidation.isAllowedURL(url) else { return nil }
-        let note = affiliateActive
-            ? LioHotelResults.disclosure(language)
-            : language.text(
+        let note: String = switch affiliateActive {
+        case true:
+            LioHotelResults.disclosure(language)
+        case false:
+            language.text(
                 "Partner · Opens \(name) in-app. Booking and payment happen on \(name); no commission link is active.",
                 "合作渠道 · 应用内打开 \(name)。预订和付款在 \(name) 完成，当前未启用分佣链接。"
             )
+        case nil:
+            language.text(
+                "Booking and payment happen on \(name). If a partner commission applies, it will be disclosed.",
+                "预订与付款在 \(name) 完成；如启用合作推广将另行明示。"
+            )
+        }
         return LioSafariDestination(
             url: url,
             channelName: name,
@@ -90,7 +104,7 @@ struct LioSafariDestination: Identifiable, Equatable, Sendable {
 /// Pure URL safety checks before handing any link to `SFSafariViewController`.
 enum LioInAppSafariValidation {
     static func isAllowedURL(_ url: URL) -> Bool {
-        guard let scheme = url.scheme?.lowercased(), scheme == "https" || scheme == "http" else {
+        guard let scheme = url.scheme?.lowercased(), scheme == "https" else {
             return false
         }
         guard let host = url.host, !host.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
@@ -113,6 +127,13 @@ import UIKit
 struct LioInAppSafariSheet: UIViewControllerRepresentable {
     let url: URL
     var entersReaderIfAvailable: Bool = false
+    var onDismiss: (() -> Void)? = nil
+    @Environment(\.dismiss) private var dismiss
+
+    func makeCoordinator() -> Coordinator {
+        let fallback = dismiss
+        return Coordinator(onFinish: onDismiss ?? { fallback() })
+    }
 
     func makeUIViewController(context: Context) -> SFSafariViewController {
         let config = SFSafariViewController.Configuration()
@@ -121,10 +142,29 @@ struct LioInAppSafariSheet: UIViewControllerRepresentable {
         let controller = SFSafariViewController(url: url, configuration: config)
         controller.preferredControlTintColor = UIColor(LioTheme.vermilion)
         controller.dismissButtonStyle = .close
+        controller.delegate = context.coordinator
         return controller
     }
 
-    func updateUIViewController(_ uiViewController: SFSafariViewController, context: Context) {}
+    func updateUIViewController(_ uiViewController: SFSafariViewController, context: Context) {
+        let fallback = dismiss
+        context.coordinator.onFinish = onDismiss ?? { fallback() }
+    }
+
+    @MainActor
+    final class Coordinator: NSObject, SFSafariViewControllerDelegate {
+        var onFinish: () -> Void
+
+        init(onFinish: @escaping () -> Void) {
+            self.onFinish = onFinish
+        }
+
+        nonisolated func safariViewControllerDidFinish(_ controller: SFSafariViewController) {
+            MainActor.assumeIsolated {
+                self.onFinish()
+            }
+        }
+    }
 }
 
 /// Modal container showing a compact, transparent Official / Partner disclosure strip directly above
@@ -138,8 +178,10 @@ struct LioInAppSafariPresentation: View {
         VStack(spacing: 0) {
             disclosureStrip
             if LioInAppSafariValidation.isAllowedURL(destination.url) {
-                LioInAppSafariSheet(url: destination.url)
-                    .ignoresSafeArea(edges: .bottom)
+                LioInAppSafariSheet(url: destination.url) {
+                    dismiss()
+                }
+                .ignoresSafeArea(edges: .bottom)
             } else {
                 VStack(spacing: LioTheme.Spacing.md) {
                     Text(language.text("This link cannot be opened in-app.", "此链接无法在应用内打开。"))
@@ -178,9 +220,22 @@ struct LioInAppSafariPresentation: View {
                 }
             }
             Spacer(minLength: 4)
+            Button {
+                dismiss()
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(LioTheme.ink)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(language.text("Close", "关闭"))
+            .accessibilityIdentifier("lio.safari.close")
         }
-        .padding(.horizontal, LioTheme.Spacing.sm)
-        .padding(.vertical, 8)
+        .padding(.leading, LioTheme.Spacing.sm)
+        .padding(.trailing, 4)
+        .padding(.vertical, 4)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(LioTheme.surface)
         .overlay(alignment: .bottom) {
@@ -194,13 +249,13 @@ struct LioInAppSafariPresentation: View {
 struct LioChannelDisclosureBadge: View {
     let isOfficial: Bool
     let language: LioLanguage
-    var affiliateActive: Bool = false
+    var affiliateActive: Bool? = false
 
     private var label: String {
         if isOfficial {
             return language.text("Official", "官方渠道")
         }
-        return affiliateActive
+        return affiliateActive == true
             ? language.text("Partner · Affiliate", "合作 · 推广")
             : language.text("Partner", "合作")
     }

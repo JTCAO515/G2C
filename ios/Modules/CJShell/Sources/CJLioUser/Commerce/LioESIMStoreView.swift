@@ -20,6 +20,8 @@ struct LioESIMStoreView: View {
     @State private var checklist = LioESIMPreflightChecklist()
     @State private var manualLPAInput: String
     @State private var copiedField: String?
+    @State private var cachedQRLPA: String = ""
+    @State private var cachedQRImage: UIImage?
     @State private var now: Date = .now
     @Environment(\.openURL) private var openURL
 
@@ -84,9 +86,16 @@ struct LioESIMStoreView: View {
         .foregroundStyle(LioTheme.ink)
         .tint(LioTheme.vermilion)
         .lioPageCanvas()
+        .lioNavigationBarBackground()
         .navigationTitle(LioESIMCopy.pageTitle(language))
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear { now = .now }
+        .onAppear {
+            now = .now
+            refreshCachedQR()
+        }
+        .onChange(of: manualLPAInput) { _, _ in
+            refreshCachedQR()
+        }
     }
 
     // MARK: - Banners (Fail-Closed)
@@ -267,6 +276,9 @@ struct LioESIMStoreView: View {
                         .fixedSize(horizontal: false, vertical: true)
 
                     Button {
+                        let currentNow = Date.now
+                        now = currentNow
+                        guard checklist.canProceedToCheckout, !plan.isExpired(at: currentNow) else { return }
                         onCheckout?(plan)
                     } label: {
                         Text(
@@ -325,7 +337,7 @@ struct LioESIMStoreView: View {
                 .buttonStyle(LioPrimaryButtonStyle())
                 .accessibilityIdentifier("lio.esim.one-tap-install")
 
-                if let qr = LioESIMInstallHelper.qrCodeImage(for: payload.rawLPA) {
+                if let qr = cachedQRImage {
                     Image(uiImage: qr)
                         .interpolation(.none)
                         .resizable()
@@ -351,6 +363,13 @@ struct LioESIMStoreView: View {
                         value: payload.activationCode,
                         id: "activation"
                     )
+                    if let confirmation = payload.confirmationCode {
+                        copyRow(
+                            label: language.text("Confirmation Code", "确认码"),
+                            value: confirmation,
+                            id: "confirmation"
+                        )
+                    }
                 }
             } else if !manualLPAInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 Label(
@@ -368,6 +387,17 @@ struct LioESIMStoreView: View {
         .padding(LioTheme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+    }
+
+    private func refreshCachedQR() {
+        guard let payload = parsedLPA else {
+            cachedQRLPA = ""
+            cachedQRImage = nil
+            return
+        }
+        guard payload.rawLPA != cachedQRLPA else { return }
+        cachedQRLPA = payload.rawLPA
+        cachedQRImage = LioESIMInstallHelper.qrCodeImage(for: payload.rawLPA)
     }
 
     private func copyRow(label: String, value: String, id: String) -> some View {

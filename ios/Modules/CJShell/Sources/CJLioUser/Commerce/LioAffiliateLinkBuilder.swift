@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 
 /// Supported L1 link partners and official channels (ADR-0018).
@@ -95,11 +96,37 @@ struct LioAffiliateConfig: Equatable, Sendable {
 
 /// Output of `LioAffiliateLinkBuilder`, indicating explicitly whether affiliate tracking is active.
 struct LioAffiliateLinkResult: Equatable, Sendable {
+    enum DisclosureKind: Equatable, Sendable {
+        case official
+        case affiliateActive
+        case affiliateInactive
+        case serverRelayUnknown
+    }
+
     let url: URL
     let partner: LioAffiliatePartner
     let affiliateActive: Bool
     let isOfficial: Bool
     let subID: String?
+    let disclosureKind: DisclosureKind
+
+    init(
+        url: URL,
+        partner: LioAffiliatePartner,
+        affiliateActive: Bool,
+        isOfficial: Bool,
+        subID: String?,
+        disclosureKind: DisclosureKind? = nil
+    ) {
+        self.url = url
+        self.partner = partner
+        self.affiliateActive = affiliateActive
+        self.isOfficial = isOfficial
+        self.subID = subID
+        self.disclosureKind = disclosureKind ?? (
+            isOfficial ? .official : (affiliateActive ? .affiliateActive : .affiliateInactive)
+        )
+    }
 
     func badgeText(_ language: LioLanguage) -> String {
         if isOfficial {
@@ -111,42 +138,59 @@ struct LioAffiliateLinkResult: Equatable, Sendable {
     }
 
     func disclosure(_ language: LioLanguage) -> String {
-        if isOfficial {
+        let name = partner.displayName(language)
+        switch disclosureKind {
+        case .official:
             return language.text(
                 "Official channel · Booking and payment happen directly on the official website.",
                 "官方渠道 · 预约和付款均在官方网站直接完成。"
             )
-        }
-        if affiliateActive {
+        case .affiliateActive:
             return LioHotelResults.disclosure(language)
+        case .affiliateInactive:
+            return language.text(
+                "Partner · Opens \(name) in-app. No affiliate commission link is active yet.",
+                "合作渠道 · 应用内打开 \(name)。当前未启用分佣链接。"
+            )
+        case .serverRelayUnknown:
+            return language.text(
+                "Booking and payment happen on \(name). If a partner commission applies, it will be disclosed.",
+                "预订与付款在 \(name) 完成；如启用合作推广将另行明示。"
+            )
         }
-        let name = partner.displayName(language)
-        return language.text(
-            "Partner · Opens \(name) in-app. No affiliate commission link is active yet.",
-            "合作渠道 · 应用内打开 \(name)。当前未启用分佣链接。"
-        )
     }
 }
 
 /// Controlled L1 affiliate link builder (ADR-0018).
 /// Guarantees:
 /// - Strict `officialOnly` whitelist blocks partner/affiliate links for Palace Museum, National Museum,
-///   Mao Mausoleum, Tian'anmen, and Shaanxi History Museum.
+///   Mao Mausoleum, Tian'anmen, and Shaanxi History Museum (including common abbreviations and URL text).
 /// - Safe downgrade to unmodified public URLs (`affiliateActive = false`) when affiliate IDs are unconfigured.
-/// - Anonymous `sub_id` containing zero PII.
+/// - Anonymous 32-char lowercase hex SHA-256 `sub_id` aligned with backend Wave C1 (`_validate_sub_id`).
+/// - Query parameter names aligned with `backend/cj_api/commerce/affiliate/links.py`.
 enum LioAffiliateLinkBuilder {
     static let officialOnlyVenueIDs: Set<String> = Set(LioAttractionPartner.officialOnly)
 
-    private static let officialOnlyNamesZH: Set<String> = [
-        "故宫", "故宫博物院", "中国国家博物馆", "国家博物馆",
-        "毛主席纪念堂", "天安门城楼", "天安门广场", "陕西历史博物馆",
+    private static let officialOnlyKeywordsZH: [String] = [
+        "故宫博物院", "故宫", "紫禁城",
+        "中国国家博物馆", "国家博物馆", "国博",
+        "毛主席纪念堂",
+        "天安门城楼", "天安门广场", "天安门",
+        "陕西历史博物馆", "陕历博",
     ]
 
-    private static let officialOnlyNamesEN: Set<String> = [
-        "palace museum", "the palace museum", "forbidden city", "the forbidden city",
-        "national museum of china", "chairman mao memorial hall", "mao mausoleum",
-        "tiananmen rostrum", "tian'anmen rostrum", "tiananmen square", "tian'anmen square",
+    private static let officialOnlyKeywordsEN: [String] = [
+        "palace museum", "forbidden city",
+        "national museum of china",
+        "chairman mao memorial", "mao mausoleum",
+        "tiananmen rostrum", "tian'anmen rostrum",
+        "tiananmen square", "tian'anmen square",
+        "tiananmen", "tian'anmen",
         "shaanxi history museum",
+    ]
+
+    private static let officialOnlyHosts: [String] = [
+        "dpm.org.cn", "chnmuseum.cn", "tiananmenchenglou.com", "sxhm.com",
     ]
 
     static func isOfficialOnlyVenue(id: String) -> Bool {
@@ -157,16 +201,52 @@ enum LioAffiliateLinkBuilder {
         if isOfficialOnlyVenue(id: id) { return true }
         let zh = nameZH.trimmingCharacters(in: .whitespacesAndNewlines)
         let en = nameEN.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        return officialOnlyNamesZH.contains(zh) || officialOnlyNamesEN.contains(en)
+        let foldedEN = foldSeparators(en)
+        if !zh.isEmpty, officialOnlyKeywordsZH.contains(where: { zh.contains($0) }) {
+            return true
+        }
+        if !en.isEmpty, officialOnlyKeywordsEN.contains(where: { kw in
+            en.contains(kw) || foldedEN.contains(foldSeparators(kw))
+        }) {
+            return true
+        }
+        return false
     }
 
-    /// Generates an anonymous, zero-PII attribution `sub_id` token restricted to `[a-z0-9_-]`.
+    private static func isOfficialOnlyURL(_ url: URL) -> Bool {
+        let host = (url.host ?? "").lowercased()
+        if officialOnlyHosts.contains(where: { host == $0 || host.hasSuffix(".\($0)") }) {
+            return true
+        }
+        let rawTarget = [url.path, url.query ?? "", url.fragment ?? ""].joined(separator: " ")
+        let decoded = decodeToFixedPoint(rawTarget).lowercased()
+        let folded = foldSeparators(decoded)
+        if officialOnlyHosts.contains(where: { decoded.contains($0) }) {
+            return true
+        }
+        if officialOnlyKeywordsZH.contains(where: { decoded.contains($0) }) {
+            return true
+        }
+        return officialOnlyKeywordsEN.contains { kw in
+            decoded.contains(kw) || folded.contains(foldSeparators(kw))
+        }
+    }
+
+    static func isValidSubID(_ value: String) -> Bool {
+        (16...64).contains(value.count) && value.unicodeScalars.allSatisfy { scalar in
+            (scalar.value >= 0x30 && scalar.value <= 0x39) || (scalar.value >= 0x61 && scalar.value <= 0x66)
+        }
+    }
+
+    /// Generates an anonymous 32-char lowercase hex SHA-256 `sub_id` digest (16-64 lowercase hex, zero PII),
+    /// matching backend `cj_api.commerce.affiliate.links.make_anonymous_sub_id` and `_validate_sub_id`.
     static func anonymousSubID(channel: String, placement: String, nonce: String? = nil) -> String {
-        let parts = ["g2c", sanitizeToken(channel), sanitizeToken(placement), nonce.map(sanitizeToken)]
-            .compactMap { $0 }
-            .filter { !$0.isEmpty }
-        let joined = parts.joined(separator: "_")
-        return String(joined.prefix(64))
+        let cleanChannel = sanitizeToken(channel)
+        let cleanPlacement = sanitizeToken(placement)
+        let entropy = nonce.map(sanitizeToken).flatMap { $0.isEmpty ? nil : $0 } ?? UUID().uuidString.lowercased()
+        let payload = "\(cleanChannel):\(cleanPlacement):\(entropy)"
+        let digest = SHA256.hash(data: Data(payload.utf8))
+        return String(digest.map { String(format: "%02x", $0) }.joined().prefix(32))
     }
 
     static func build(
@@ -181,11 +261,9 @@ enum LioAffiliateLinkBuilder {
         guard LioInAppSafariValidation.isAllowedURL(baseURL) else { return nil }
 
         // Hard lock: officialOnly venues never receive partner or affiliate links.
-        if let venueID, !partner.isOfficial, isOfficialOnlyVenue(id: venueID, nameZH: venueNameZH, nameEN: venueNameEN) {
-            return nil
-        }
-        if !partner.isOfficial, (!venueNameZH.isEmpty || !venueNameEN.isEmpty),
-           isOfficialOnlyVenue(id: venueID ?? "", nameZH: venueNameZH, nameEN: venueNameEN) {
+        if !partner.isOfficial,
+           (isOfficialOnlyVenue(id: venueID ?? "", nameZH: venueNameZH, nameEN: venueNameEN)
+            || isOfficialOnlyURL(baseURL)) {
             return nil
         }
 
@@ -196,7 +274,8 @@ enum LioAffiliateLinkBuilder {
                 partner: partner,
                 affiliateActive: false,
                 isOfficial: true,
-                subID: nil
+                subID: nil,
+                disclosureKind: .official
             )
         }
 
@@ -207,29 +286,32 @@ enum LioAffiliateLinkBuilder {
                 partner: partner,
                 affiliateActive: false,
                 isOfficial: false,
-                subID: nil
+                subID: nil,
+                disclosureKind: .serverRelayUnknown
             )
         }
 
-        let partnerItems = affiliateQueryItems(for: partner, config: config)
-        guard !partnerItems.isEmpty,
+        guard let spec = affiliateParamSpec(for: partner, config: config),
               var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: false) else {
             return LioAffiliateLinkResult(
-                url: baseURL,
+                url: stripReservedParams(from: baseURL, partner: partner),
                 partner: partner,
                 affiliateActive: false,
                 isOfficial: false,
-                subID: nil
+                subID: nil,
+                disclosureKind: .affiliateInactive
             )
         }
 
-        let safeSubID = subID.map(sanitizeToken).flatMap { $0.isEmpty ? nil : String($0.prefix(64)) }
+        let normalizedSubID = subID?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let safeSubID = normalizedSubID.flatMap { isValidSubID($0) ? $0 : nil }
+        let attributionValue = safeSubID ?? spec.fallbackSubIDValue
         var items = components.queryItems ?? []
-        let reservedNames = Set(partnerItems.map { $0.name.lowercased() } + ["sub_id"])
+        let reservedNames = Set([spec.idParam.lowercased(), spec.subIDParam.lowercased(), "sub_id"])
         items.removeAll { reservedNames.contains($0.name.lowercased()) }
-        items.append(contentsOf: partnerItems)
-        if let safeSubID {
-            items.append(URLQueryItem(name: "sub_id", value: safeSubID))
+        items.append(URLQueryItem(name: spec.idParam, value: spec.idValue))
+        if let attributionValue {
+            items.append(URLQueryItem(name: spec.subIDParam, value: attributionValue))
         }
         components.queryItems = items
 
@@ -239,7 +321,8 @@ enum LioAffiliateLinkBuilder {
                 partner: partner,
                 affiliateActive: false,
                 isOfficial: false,
-                subID: nil
+                subID: nil,
+                disclosureKind: .affiliateInactive
             )
         }
         return LioAffiliateLinkResult(
@@ -247,7 +330,8 @@ enum LioAffiliateLinkBuilder {
             partner: partner,
             affiliateActive: true,
             isOfficial: false,
-            subID: safeSubID
+            subID: safeSubID,
+            disclosureKind: .affiliateActive
         )
     }
 
@@ -290,18 +374,24 @@ enum LioAffiliateLinkBuilder {
 
     static func buildHotelLink(
         url: URL,
-        affiliateAlreadyServerSide: Bool = false,
+        affiliateAlreadyServerSide: Bool? = nil,
         config: LioAffiliateConfig = .fromBundle(),
         subID: String? = nil
     ) -> LioAffiliateLinkResult? {
         if url.path.hasPrefix(LioHotelSearchWire.handoffPath) {
             guard LioInAppSafariValidation.isAllowedURL(url) else { return nil }
+            let kind: LioAffiliateLinkResult.DisclosureKind = switch affiliateAlreadyServerSide {
+            case true: .affiliateActive
+            case false: .affiliateInactive
+            case nil: .serverRelayUnknown
+            }
             return LioAffiliateLinkResult(
                 url: url,
                 partner: .tripCom,
-                affiliateActive: affiliateAlreadyServerSide,
+                affiliateActive: affiliateAlreadyServerSide == true,
                 isOfficial: false,
-                subID: nil
+                subID: nil,
+                disclosureKind: kind
             )
         }
         let token = subID ?? anonymousSubID(channel: "hotel", placement: "search")
@@ -315,63 +405,120 @@ enum LioAffiliateLinkBuilder {
         let base = URL(string: "https://wise.com/")!
         let token = subID ?? anonymousSubID(channel: "payment", placement: "wise")
         return build(baseURL: base, partner: .wise, subID: token, config: config)
-            ?? LioAffiliateLinkResult(url: base, partner: .wise, affiliateActive: false, isOfficial: false, subID: nil)
+            ?? LioAffiliateLinkResult(
+                url: base,
+                partner: .wise,
+                affiliateActive: false,
+                isOfficial: false,
+                subID: nil,
+                disclosureKind: .affiliateInactive
+            )
     }
 
-    private static func affiliateQueryItems(
+    private struct AffiliateParamSpec {
+        let idParam: String
+        let idValue: String
+        let subIDParam: String
+        let fallbackSubIDValue: String?
+    }
+
+    /// Mirrors `PARTNER_SPECS` in `backend/cj_api/commerce/affiliate/links.py`.
+    private static func affiliateParamSpec(
         for partner: LioAffiliatePartner,
         config: LioAffiliateConfig
-    ) -> [URLQueryItem] {
+    ) -> AffiliateParamSpec? {
         switch partner {
         case .tripCom:
             if let allianceID = config.tripComAllianceID {
-                var items = [URLQueryItem(name: "Allianceid", value: allianceID)]
-                if let sid = config.tripComSID {
-                    items.append(URLQueryItem(name: "SID", value: sid))
-                }
-                return items
+                // Backend assigns attribution identifier to `SID` for Trip.com.
+                return AffiliateParamSpec(
+                    idParam: "Allianceid",
+                    idValue: allianceID,
+                    subIDParam: "SID",
+                    fallbackSubIDValue: config.tripComSID
+                )
             }
             if let marker = config.travelpayoutsMarker {
-                return [URLQueryItem(name: "marker", value: marker)]
+                return AffiliateParamSpec(idParam: "marker", idValue: marker, subIDParam: "sub_id", fallbackSubIDValue: nil)
             }
-            return []
+            return nil
         case .klook:
             if let aid = config.klookAID {
-                return [URLQueryItem(name: "aid", value: aid)]
+                return AffiliateParamSpec(idParam: "aid", idValue: aid, subIDParam: "sub_id", fallbackSubIDValue: nil)
             }
             if let marker = config.travelpayoutsMarker {
-                return [URLQueryItem(name: "marker", value: marker)]
+                return AffiliateParamSpec(idParam: "marker", idValue: marker, subIDParam: "sub_id", fallbackSubIDValue: nil)
             }
-            return []
+            return nil
         case .viator:
             if let pid = config.viatorPID {
-                return [URLQueryItem(name: "pid", value: pid)]
+                return AffiliateParamSpec(idParam: "pid", idValue: pid, subIDParam: "mcid", fallbackSubIDValue: nil)
             }
             if let marker = config.travelpayoutsMarker {
-                return [URLQueryItem(name: "marker", value: marker)]
+                return AffiliateParamSpec(idParam: "marker", idValue: marker, subIDParam: "sub_id", fallbackSubIDValue: nil)
             }
-            return []
+            return nil
         case .twelveGo:
             if let agent = config.twelveGoAgentID {
-                return [URLQueryItem(name: "z", value: agent)]
+                return AffiliateParamSpec(idParam: "z", idValue: agent, subIDParam: "sub_id", fallbackSubIDValue: nil)
             }
             if let marker = config.travelpayoutsMarker {
-                return [URLQueryItem(name: "marker", value: marker)]
+                return AffiliateParamSpec(idParam: "marker", idValue: marker, subIDParam: "sub_id", fallbackSubIDValue: nil)
             }
-            return []
+            return nil
         case .wise:
             if let code = config.wisePartnerCode {
-                return [URLQueryItem(name: "partner", value: code)]
+                return AffiliateParamSpec(idParam: "utm_source", idValue: code, subIDParam: "utm_content", fallbackSubIDValue: nil)
             }
-            return []
+            return nil
         case .bounce:
             if let id = config.bouncePartnerID {
-                return [URLQueryItem(name: "partner", value: id)]
+                return AffiliateParamSpec(idParam: "ref", idValue: id, subIDParam: "sub_id", fallbackSubIDValue: nil)
             }
-            return []
+            return nil
         case .official12306, .officialVenue:
-            return []
+            return nil
         }
+    }
+
+    private static func stripReservedParams(from url: URL, partner: LioAffiliatePartner) -> URL {
+        let reserved: Set<String> = switch partner {
+        case .tripCom: ["allianceid", "sid", "marker", "sub_id"]
+        case .klook: ["aid", "marker", "sub_id"]
+        case .viator: ["pid", "mcid", "marker", "sub_id"]
+        case .twelveGo: ["z", "marker", "sub_id"]
+        case .wise: ["utm_source", "utm_content", "partner", "sub_id"]
+        case .bounce: ["ref", "partner", "sub_id"]
+        case .official12306, .officialVenue: []
+        }
+        guard !reserved.isEmpty,
+              var components = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              let existing = components.queryItems,
+              existing.contains(where: { reserved.contains($0.name.lowercased()) }) else {
+            return url
+        }
+        let filtered = existing.filter { !reserved.contains($0.name.lowercased()) }
+        components.queryItems = filtered.isEmpty ? nil : filtered
+        return components.url ?? url
+    }
+
+    private static func decodeToFixedPoint(_ raw: String) -> String {
+        var current = raw
+        for _ in 0..<6 {
+            let plusReplaced = current.replacingOccurrences(of: "+", with: " ")
+            guard let decoded = plusReplaced.removingPercentEncoding, decoded != current else {
+                return current
+            }
+            current = decoded
+        }
+        return current
+    }
+
+    private static func foldSeparators(_ value: String) -> String {
+        value
+            .replacingOccurrences(of: "[-_./+]+", with: " ", options: .regularExpression)
+            .split(whereSeparator: { $0.isWhitespace })
+            .joined(separator: " ")
     }
 
     private static func sanitizeToken(_ raw: String) -> String {

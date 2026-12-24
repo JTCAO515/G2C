@@ -119,11 +119,19 @@ struct LioCommerceC2Tests {
             "LPA:1$localhost$CODE",
             "LPA:1$-bad.example.com$CODE",
             "LPA:1$bad..example.com$CODE",
+            "LPA:1$123.456$CODE",
+            "LPA:1$123.456.789.0$CODE",
             "LPA:1$smdp.example.com$",
             "LPA:1$smdp.example.com$CODE WITH SPACE",
             "LPA:1$smdp.example.com$CODE?evil=1",
             "LPA:1$smdp.example.com$CODE&other=1",
             "LPA:1$smdp.example.com$CODE#frag",
+            "LPA:1$smdp.example.com$CODE$1.2.840?bad=1$CONF77",
+            "LPA:1$smdp.example.com$CODE$1.2.840$CONF&77",
+            "LPA:1$smdp.example.com$CODE$1.2.840$CONF#77",
+            "LPA:1$smdp.example.com$CODE$1.2.840$CONF\u{200B}77",
+            "LPA:1$smdp.example.com$CODE$1.2.840$CONF\u{202E}77",
+            "LPA:1$smdp.example.com$CODE$中文OID$CONF77",
             "LPA:1$https://smdp.example.com$CODE",
             "LPA:1$smdp.example.com$CODE\nINJECT",
             "LPA:1$smdp.example.com$A$B$C$D",
@@ -155,7 +163,7 @@ struct LioCommerceC2Tests {
                 baseURL: base,
                 partner: .tripCom,
                 venueID: "beijing.mutianyu",
-                subID: "g2c_attraction_test",
+                subID: LioAffiliateLinkBuilder.anonymousSubID(channel: "attraction", placement: "beijing.mutianyu", nonce: "n1"),
                 config: .disabled
             )
         )
@@ -163,59 +171,146 @@ struct LioCommerceC2Tests {
         #expect(!unconfigured.affiliateActive)
         #expect(!unconfigured.isOfficial)
         #expect(unconfigured.subID == nil)
+        #expect(unconfigured.disclosureKind == .affiliateInactive)
         #expect(unconfigured.badgeText(.english) == "Partner")
         #expect(unconfigured.badgeText(.chinese) == "合作")
 
+        // Degrading strips any caller-injected affiliate parameters.
+        let injected = try #require(URL(string: "https://www.trip.com/things-to-do/list?keyword=Mutianyu&Allianceid=999&SID=abc&sub_id=bad"))
+        let stripped = try #require(LioAffiliateLinkBuilder.build(baseURL: injected, partner: .tripCom, config: .disabled))
+        #expect(stripped.url == base)
+
+        // anonymousSubID produces a 32-char lowercase hex SHA-256 digest matching backend `_validate_sub_id`.
+        let subA = LioAffiliateLinkBuilder.anonymousSubID(channel: "Attraction", placement: "beijing.mutianyu", nonce: "fixed")
+        let subB = LioAffiliateLinkBuilder.anonymousSubID(channel: "Attraction", placement: "beijing.mutianyu", nonce: "fixed")
+        #expect(subA == subB)
+        #expect(subA.count == 32)
+        #expect(LioAffiliateLinkBuilder.isValidSubID(subA))
+        #expect(subA.wholeMatch(of: #/^[0-9a-f]{32}$/#) != nil)
+        #expect(!subA.contains("mutianyu"))
+        let random1 = LioAffiliateLinkBuilder.anonymousSubID(channel: "Attraction", placement: "beijing.mutianyu")
+        let random2 = LioAffiliateLinkBuilder.anonymousSubID(channel: "Attraction", placement: "beijing.mutianyu")
+        #expect(random1 != random2)
+        #expect(LioAffiliateLinkBuilder.isValidSubID(random1) && LioAffiliateLinkBuilder.isValidSubID(random2))
+
+        // Trip.com aligns with backend: Allianceid + SID (SID carries attribution digest, no sub_id param).
         let configured = try #require(
             LioAffiliateLinkBuilder.build(
                 baseURL: base,
                 partner: .tripCom,
                 venueID: "beijing.mutianyu",
-                subID: LioAffiliateLinkBuilder.anonymousSubID(channel: "Attraction", placement: "beijing.mutianyu"),
+                subID: subA,
                 config: LioAffiliateConfig(tripComAllianceID: "987654", tripComSID: "12345")
             )
         )
         #expect(configured.affiliateActive)
         #expect(!configured.isOfficial)
+        #expect(configured.subID == subA)
         let components = try #require(URLComponents(url: configured.url, resolvingAgainstBaseURL: false))
         let items = components.queryItems ?? []
         #expect(items.first(where: { $0.name == "Allianceid" })?.value == "987654")
-        #expect(items.first(where: { $0.name == "SID" })?.value == "12345")
-        #expect(items.first(where: { $0.name == "sub_id" })?.value == "g2c_attraction_beijing_mutianyu")
+        #expect(items.first(where: { $0.name == "SID" })?.value == subA)
+        #expect(items.first(where: { $0.name == "sub_id" }) == nil)
         #expect(items.first(where: { $0.name == "keyword" })?.value == "Mutianyu")
+
+        // Non-hex caller subID is ignored (never emitted raw).
+        let badSub = try #require(
+            LioAffiliateLinkBuilder.build(
+                baseURL: base,
+                partner: .klook,
+                subID: "alice@example.com",
+                config: LioAffiliateConfig(klookAID: "777")
+            )
+        )
+        #expect(badSub.subID == nil)
+        let badSubItems = try #require(URLComponents(url: badSub.url, resolvingAgainstBaseURL: false)?.queryItems)
+        #expect(badSubItems.first(where: { $0.name == "aid" })?.value == "777")
+        #expect(badSubItems.first(where: { $0.name == "sub_id" }) == nil)
+
+        // All partner query parameter names match backend Wave C1 `PARTNER_SPECS`.
+        let wiseBase = try #require(URL(string: "https://wise.com/"))
+        let wise = try #require(
+            LioAffiliateLinkBuilder.build(
+                baseURL: wiseBase,
+                partner: .wise,
+                subID: subA,
+                config: LioAffiliateConfig(wisePartnerCode: "g2c-wise")
+            )
+        )
+        let wiseItems = try #require(URLComponents(url: wise.url, resolvingAgainstBaseURL: false)?.queryItems)
+        #expect(wiseItems.first(where: { $0.name == "utm_source" })?.value == "g2c-wise")
+        #expect(wiseItems.first(where: { $0.name == "utm_content" })?.value == subA)
+        #expect(wiseItems.first(where: { $0.name == "partner" }) == nil)
+        #expect(wiseItems.first(where: { $0.name == "sub_id" }) == nil)
+
+        let bounceBase = try #require(URL(string: "https://bounce.com/"))
+        let bounce = try #require(
+            LioAffiliateLinkBuilder.build(
+                baseURL: bounceBase,
+                partner: .bounce,
+                subID: subA,
+                config: LioAffiliateConfig(bouncePartnerID: "g2c-bounce")
+            )
+        )
+        let bounceItems = try #require(URLComponents(url: bounce.url, resolvingAgainstBaseURL: false)?.queryItems)
+        #expect(bounceItems.first(where: { $0.name == "ref" })?.value == "g2c-bounce")
+        #expect(bounceItems.first(where: { $0.name == "sub_id" })?.value == subA)
+        #expect(bounceItems.first(where: { $0.name == "partner" }) == nil)
+
+        let viatorBase = try #require(URL(string: "https://www.viator.com/"))
+        let viator = try #require(
+            LioAffiliateLinkBuilder.build(
+                baseURL: viatorBase,
+                partner: .viator,
+                subID: subA,
+                config: LioAffiliateConfig(viatorPID: "P001")
+            )
+        )
+        let viatorItems = try #require(URLComponents(url: viator.url, resolvingAgainstBaseURL: false)?.queryItems)
+        #expect(viatorItems.first(where: { $0.name == "pid" })?.value == "P001")
+        #expect(viatorItems.first(where: { $0.name == "mcid" })?.value == subA)
+        #expect(viatorItems.first(where: { $0.name == "sub_id" }) == nil)
     }
 
     @Test func affiliateBuilderHardBlocksOfficialOnlyVenuesAndLeavesOfficial12306Untagged() throws {
         let config = LioAffiliateConfig(tripComAllianceID: "111", tripComSID: "222", klookAID: "333", travelpayoutsMarker: "444")
-        let tripSearch = try #require(URL(string: "https://www.trip.com/things-to-do/list?keyword=Palace"))
+        let tripSearch = try #require(URL(string: "https://www.trip.com/things-to-do/list?keyword=GreatWall"))
 
         for venueID in LioAttractionPartner.officialOnly {
             #expect(LioAffiliateLinkBuilder.build(
                 baseURL: tripSearch,
                 partner: .tripCom,
                 venueID: venueID,
-                subID: "sub123",
+                subID: LioAffiliateLinkBuilder.anonymousSubID(channel: "t", placement: venueID),
                 config: config
             ) == nil, "Expected nil for officialOnly venue \(venueID)")
         }
 
-        // Even without matching ID, known official-only names are blocked.
-        #expect(LioAffiliateLinkBuilder.build(
-            baseURL: tripSearch,
-            partner: .klook,
-            venueNameZH: "故宫博物院",
-            config: config
-        ) == nil)
+        // Common abbreviations, substring matches, and URL query/host fallbacks are all blocked.
+        for aliasZH in ["故宫博物院", "紫禁城", "参观紫禁城半日", "国博", "陕历博", "天安门", "天安门广场周边"] {
+            #expect(LioAffiliateLinkBuilder.build(
+                baseURL: tripSearch,
+                partner: .klook,
+                venueNameZH: aliasZH,
+                config: config
+            ) == nil, "Expected nil for officialOnly ZH alias \(aliasZH)")
+        }
         #expect(LioAffiliateLinkBuilder.build(
             baseURL: tripSearch,
             partner: .tripCom,
             venueNameEN: "National Museum of China",
             config: config
         ) == nil)
+        let palaceQueryURL = try #require(URL(string: "https://www.trip.com/things-to-do/list?keyword=Palace%20Museum"))
         #expect(LioAffiliateLinkBuilder.build(
-            baseURL: tripSearch,
-            partner: .viator,
-            venueNameZH: "陕西历史博物馆",
+            baseURL: palaceQueryURL,
+            partner: .tripCom,
+            config: config
+        ) == nil)
+        let palaceOfficialURL = try #require(URL(string: "https://ticket.dpm.org.cn/"))
+        #expect(LioAffiliateLinkBuilder.build(
+            baseURL: palaceOfficialURL,
+            partner: .tripCom,
             config: config
         ) == nil)
 
@@ -236,9 +331,9 @@ struct LioCommerceC2Tests {
         #expect(officialResult.badgeText(.english) == "Official")
         #expect(officialResult.badgeText(.chinese) == "官方渠道")
 
-        // Opaque hotel relay hand-off URL stays untouched.
+        // Opaque hotel relay hand-off URL stays untouched and carries accurate disclosure per server state.
         let relayURL = try #require(URL(string: "https://api.go2china.space/v1/tools/hotel/out/opaque_handle_1234567890"))
-        let hotelRelay = try #require(
+        let hotelRelayActive = try #require(
             LioAffiliateLinkBuilder.buildHotelLink(
                 url: relayURL,
                 affiliateAlreadyServerSide: true,
@@ -246,9 +341,32 @@ struct LioCommerceC2Tests {
                 subID: "ignored"
             )
         )
-        #expect(hotelRelay.url == relayURL)
-        #expect(hotelRelay.affiliateActive)
-        #expect(hotelRelay.subID == nil)
+        #expect(hotelRelayActive.url == relayURL)
+        #expect(hotelRelayActive.affiliateActive)
+        #expect(hotelRelayActive.disclosureKind == .affiliateActive)
+        #expect(hotelRelayActive.subID == nil)
+
+        let hotelRelayUnknown = try #require(
+            LioAffiliateLinkBuilder.buildHotelLink(
+                url: relayURL,
+                affiliateAlreadyServerSide: nil,
+                config: config,
+                subID: "ignored"
+            )
+        )
+        #expect(hotelRelayUnknown.url == relayURL)
+        #expect(!hotelRelayUnknown.affiliateActive)
+        #expect(hotelRelayUnknown.disclosureKind == .serverRelayUnknown)
+        #expect(hotelRelayUnknown.disclosure(.chinese).contains("如启用合作推广将另行明示"))
+        #expect(!hotelRelayUnknown.disclosure(.chinese).contains("未启用分佣链接"))
+        #expect(!hotelRelayUnknown.disclosure(.english).lowercased().contains("no affiliate commission"))
+        let destUnknown = try #require(LioSafariDestination.make(from: hotelRelayUnknown, language: .chinese))
+        #expect(destUnknown.kind == .partner(affiliateActive: nil))
+        #expect(destUnknown.disclosureNote?.contains("如启用合作推广将另行明示") == true)
+        let directNeutral = try #require(
+            LioSafariDestination.partner(url: relayURL, name: "Trip.com", affiliateActive: nil, language: .chinese)
+        )
+        #expect(directNeutral.disclosureNote?.contains("如启用合作推广将另行明示") == true)
     }
 
     @Test func attractionAndTransportAffiliateHelpersRespectRulesAndSafetyChecks() throws {
@@ -259,7 +377,7 @@ struct LioCommerceC2Tests {
         let mutianyu = try #require(LioAttractionBookingRule.all.first { $0.id == "beijing.mutianyu" })
         let partnerLinks = LioAttractionPartner.affiliateLinks(for: mutianyu, config: config)
         #expect(partnerLinks.count == 2)
-        #expect(partnerLinks.allSatisfy { $0.affiliateActive })
+        #expect(partnerLinks.allSatisfy { $0.affiliateActive && ($0.subID.map(LioAffiliateLinkBuilder.isValidSubID) ?? false) })
 
         let query = try LioTransportQuery.make(
             from: "Shanghai",
@@ -273,6 +391,7 @@ struct LioCommerceC2Tests {
         #expect(!railLinks[1].isOfficial && railLinks[1].affiliateActive)
 
         #expect(LioInAppSafariValidation.isAllowedURL(URL(string: "https://www.trip.com/")!))
+        #expect(!LioInAppSafariValidation.isAllowedURL(URL(string: "http://www.trip.com/")!))
         #expect(!LioInAppSafariValidation.isAllowedURL(URL(string: "javascript:alert(1)")!))
         #expect(!LioInAppSafariValidation.isAllowedURL(URL(string: "file:///etc/passwd")!))
         #expect(!LioInAppSafariValidation.isAllowedURL(URL(string: "https://user:pass@example.com/")!))
@@ -356,6 +475,24 @@ struct LioCommerceC2Tests {
 
         #expect(LioTaxRefundCalculator.airportSteps(.english).count == 4)
         #expect(LioTaxRefundCalculator.airportSteps(.chinese).count == 4)
+    }
+
+    @Test func taxRefundCalculatorParsesThousandsCommasAndRejectsMalformedInput() {
+        #expect(LioTaxRefundCalculator.parseSpendCNY("1000") == 1000)
+        #expect(LioTaxRefundCalculator.parseSpendCNY("1,000") == 1000)
+        #expect(LioTaxRefundCalculator.parseSpendCNY("¥1,500.50") == Decimal(string: "1500.50")!)
+        #expect(LioTaxRefundCalculator.parseSpendCNY("CNY 12,345.67") == Decimal(string: "12345.67")!)
+        #expect(LioTaxRefundCalculator.parseSpendCNY("1，200元") == 1200)
+        #expect(LioTaxRefundCalculator.parseSpendCNY("1,2") == nil)
+        #expect(LioTaxRefundCalculator.parseSpendCNY("1,,000") == nil)
+        #expect(LioTaxRefundCalculator.parseSpendCNY("-500") == nil)
+        #expect(LioTaxRefundCalculator.parseSpendCNY("") == nil)
+        #expect(LioTaxRefundCalculator.parseSpendCNY("abc") == nil)
+
+        let parsed = LioTaxRefundCalculator.parseSpendCNY("¥1,500.50") ?? 0
+        let calc = LioTaxRefundCalculator.calculate(spendCNY: parsed, mode: .standardAirport)
+        #expect(calc.meetsMinimum)
+        #expect(calc.grossRefundCNY == Decimal(string: "165.06")!)
     }
 
     // MARK: - L0: Payment Readiness & Anti-Scam Offline Integrity

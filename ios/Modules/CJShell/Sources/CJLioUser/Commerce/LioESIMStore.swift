@@ -15,9 +15,11 @@ enum LioESIMFeature {
         defaults: UserDefaults = .standard,
         info: [String: Any]? = Bundle.main.infoDictionary
     ) -> Bool {
+        #if DEBUG
         if let override = defaults.object(forKey: defaultsKey) as? Bool {
             return override
         }
+        #endif
         return info?[infoKey] as? String == "YES"
     }
 }
@@ -140,8 +142,8 @@ enum LioESIMInstallHelper {
     static func parseLPA(_ raw: String) -> LPAPayload? {
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard trimmed.hasPrefix("LPA:1$") else { return nil }
-        guard !trimmed.unicodeScalars.contains(where: {
-            $0.value <= 0x20 || $0.value == 0x7F
+        guard trimmed.unicodeScalars.allSatisfy({
+            $0.isASCII && $0.value > 0x20 && $0.value < 0x7F
         }) else {
             return nil
         }
@@ -152,7 +154,14 @@ enum LioESIMInstallHelper {
 
         let smdp = parts[0]
         let activation = parts[1]
-        guard isValidSMDPAddress(smdp), isValidActivationCode(activation) else { return nil }
+        guard isValidSMDPAddress(smdp), isValidLPAToken(activation, required: true) else { return nil }
+
+        if parts.count >= 3 && !isValidLPAToken(parts[2], required: false) {
+            return nil
+        }
+        if parts.count >= 4 && !isValidLPAToken(parts[3], required: false) {
+            return nil
+        }
 
         let confirmation: String? = (parts.count >= 4 && !parts[3].isEmpty) ? parts[3] : nil
         return LPAPayload(
@@ -193,12 +202,19 @@ enum LioESIMInstallHelper {
                 return false
             }
         }
+        // Reject numeric-only fake domains (e.g. "123.456"); DNS TLDs contain ASCII letters.
+        guard let tld = labels.last, tld.unicodeScalars.contains(where: {
+            ($0.value >= 0x41 && $0.value <= 0x5A) || ($0.value >= 0x61 && $0.value <= 0x7A)
+        }) else {
+            return false
+        }
         return true
     }
 
-    private static func isValidActivationCode(_ code: String) -> Bool {
-        guard !code.isEmpty, code.count <= 128 else { return false }
-        return code.unicodeScalars.allSatisfy { scalar in
+    private static func isValidLPAToken(_ token: String, required: Bool) -> Bool {
+        if token.isEmpty { return !required }
+        guard token.count <= 128 else { return false }
+        return token.unicodeScalars.allSatisfy { scalar in
             scalar.isASCII && scalar.value > 0x20 && scalar.value < 0x7F
                 && scalar != "?" && scalar != "#" && scalar != "&" && scalar != "$"
         }

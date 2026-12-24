@@ -591,7 +591,6 @@ private struct LioTransportBookingButtons: View {
     let links: [LioTransportBookingLink]
     var prominentPrimary: Bool = true
     @State private var safariTarget: LioSafariDestination?
-    @Environment(\.openURL) private var openURL
 
     var body: some View {
         if !links.isEmpty {
@@ -609,8 +608,6 @@ private struct LioTransportBookingButtons: View {
                             ? LioSafariDestination.official(url: link.url, name: link.provider.label(language), language: language)
                             : LioSafariDestination.partner(url: link.url, name: link.provider.label(language), affiliateActive: affiliateActive, language: language)) {
                             safariTarget = fallback
-                        } else {
-                            openURL(link.url)
                         }
                     } label: {
                         HStack(spacing: LioTheme.Spacing.xs) {

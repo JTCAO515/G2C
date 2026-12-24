@@ -302,6 +302,16 @@ struct LioHotelOffersView: View {
                 .accessibilityIdentifier("lio.hotel-search.book")
             }
             .padding(.top, LioTheme.Spacing.xxs)
+            HStack {
+                if !stacked { Spacer(minLength: 0) }
+                LioChannelDisclosureBadge(
+                    isOfficial: false,
+                    language: language,
+                    affiliateActive: showsDisclosure
+                )
+                .accessibilityIdentifier("lio.hotel-search.book.badge")
+                if stacked { Spacer(minLength: 0) }
+            }
             if let returnHotelStore {
                 // Its own row: "Show the driver" and "Book" already fill the width in English (hotel line).
                 let saved = stayMark.isSaved(offer.taxiPlace.id)
@@ -416,9 +426,9 @@ struct LioHotelOffersView: View {
     private func book(_ offer: LioHotelOffer) async {
         guard UIApplication.shared.applicationState == .active else { return }
         bookingNotice = nil
-        let serverAffiliate: Bool = {
+        let serverAffiliate: Bool? = {
             if case .ready(let found) = phase { return found.affiliateLinks }
-            return false
+            return nil
         }()
         if let attributed = LioAffiliateLinkBuilder.buildHotelLink(
             url: offer.booking,
@@ -428,9 +438,7 @@ struct LioHotelOffersView: View {
             safariTarget = destination
             return
         }
-        if !(await finder.open(offer.booking)) {
-            bookingNotice = language.text("Couldn’t open Trip.com. Try again.", "暂时无法打开 Trip.com，请重试。")
-        }
+        bookingNotice = language.text("Couldn’t open Trip.com. Try again.", "暂时无法打开 Trip.com，请重试。")
     }
 }
 
