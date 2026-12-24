@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { COPY } from '../data/locales';
+import {
+  ICP_FILING_NUMBER,
+  LEGAL_ENTITY_ADDRESS,
+  LEGAL_ENTITY_NAME,
+  PARTNERSHIP_EMAIL,
+  SUPPORT_EMAIL,
+  buildCompliancePageJsonLd,
+  canonicalUrl,
+} from '../data/seo';
+
+const copy = COPY.en;
+const title = 'Terms of Service — Go2China';
+const description =
+  'Terms of Service for Go2China (go2china.space) and the G2C iOS app, covering platform scope, operating entities, Merchant of Record disclosures, booking boundaries and legal contact.';
+const lastUpdated = '2026-12-24';
+const canonical = canonicalUrl('/terms');
+const jsonLd = buildCompliancePageJsonLd({
+  path: '/terms',
+  pageType: 'WebPage',
+  name: 'Terms of Service',
+  title,
+  description,
+  dateModified: lastUpdated,
+});
+---
+<BaseLayout
+  locale="en"
+  title={title}
+  description={description}
+  canonical={canonical}
+  jsonLd={jsonLd}
+>
+  <Header copy={copy} homeHref="/" />
+  <main class="wrap method-shell">
+    <article class="method-card">
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Legal &amp; service terms</span>
+      <h1>Terms of Service</h1>
+      <p style="margin-top:14px;font-size:17px;">
+        <strong>Overview:</strong> Go2China (<code>go2china.space</code> and the iOS app <strong>G2C</strong>) is an AI travel assistant and local-life information platform for international visitors to mainland China, featuring Lio. By accessing or using our website, tools, or mobile app, you agree to these Terms of Service.
+      </p>
+      <p style="font-size:13.5px;color:var(--muted-light);">
+        Last updated: <time datetime={lastUpdated}>{lastUpdated}</time> · Applies to go2china.space &amp; Go2China (G2C) iOS app
+      </p>
+
+      <h2>1. Platform nature and eligibility</h2>
+      <ul>
+        <li>Go2China provides travel guidance, itinerary planning, translation, Chinese address and menu cards, planning calculators, and curated links to local services for international visitors in mainland China.</li>
+        <li>The service is intended for adults aged <strong>18 or older</strong>. By creating an account or submitting a request, you confirm that you meet this minimum age requirement.</li>
+        <li>High-stakes entry, visa, ticketing, payment, and safety information is grounded in primary official sources where available, but official rules can change without notice. Always confirm final terms on the official or supplier channel before travelling or paying.</li>
+      </ul>
+
+      <h2>2. Operating entities and Merchant of Record</h2>
+      <p>
+        Go2China operates across mainland China and international distribution channels with clearly separated legal and payment roles:
+      </p>
+      <div class="method-table-wrap">
+        <table class="method-table">
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Entity &amp; details</th>
+              <th>Scope</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Primary operator &amp; App Store developer</td>
+              <td>
+                <strong>{LEGAL_ENTITY_NAME}</strong><br />
+                {LEGAL_ENTITY_ADDRESS}<br />
+                ICP Filing: {ICP_FILING_NUMBER}
+              </td>
+              <td>Core product, website operations, mainland China local information platform, and the Go2China (G2C) iOS app.</td>
+            </tr>
+            <tr>
+              <td>International distribution &amp; cross-border acquiring</td>
+              <td>Authorized international affiliate (Hong Kong entity currently in registration)</td>
+              <td>Cross-border partner contracts, eligible international digital services (such as Travel eSIM or concierge fees), and international payment acquiring.</td>
+            </tr>
+            <tr>
+              <td>Third-party suppliers (MoR)</td>
+              <td>Licensed travel, hospitality, rail, telecom, or platform suppliers named at checkout</td>
+              <td>Direct fulfilment, ticketing, billing, and supplier-level after-sales where the supplier acts as Merchant of Record.</td>
+            </tr>
+            <tr>
+              <td>iOS in-app subscriptions</td>
+              <td>Apple App Store</td>
+              <td>Billing, renewals, cancellations, and refunds for any subscriptions purchased via Apple In-App Purchase.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="verified-summary" style="margin-top:18px;">
+        <h2>Pre-payment seller disclosure</h2>
+        <p style="margin:0;">
+          Before you complete any paid transaction, the checkout or confirmation screen clearly displays the <strong>actual legal seller / Merchant of Record</strong>, total price, currency, and applicable refund and cancellation rules.
+        </p>
+      </div>
+
+      <h2>3. Key service boundaries and disclosures</h2>
+      <ul>
+        <li><strong>Not a package travel agency:</strong> Go2China is a software and travel information platform, not a licensed package tour operator or travel agency. We do not sell restricted package travel products at a single bundled price. Flights, hotels, train tickets, attraction admissions, and related travel services are supplied and fulfilled by their respective licensed third-party suppliers under each supplier’s own terms.</li>
+        <li><strong>Zero commission bias &amp; Partner disclosure:</strong> Certain links, bookings, or recommended options may generate affiliate or distribution commissions. Commissions <strong>never</strong> affect Lio’s recommendation rankings or decision-card ordering. Commercial partner items are clearly labelled <strong>Partner</strong>.</li>
+        <li><strong>No proxy ticketing for official exclusive venues:</strong> For official heritage sites and museums with exclusive real-name booking systems—such as the Palace Museum (Forbidden City)—Go2China does not act as a ticket agent, broker, or reseller. We only provide official booking instructions, release-window reminders, and links to the venue’s official portal.</li>
+        <li><strong>Medical and emergency disclaimer:</strong> Any medical cards, allergy cards, hospital-navigation aids, or emergency-help features are strictly for information and language-communication assistance. They do <strong>not</strong> constitute medical advice, diagnosis, prescription, or treatment, and they do <strong>not</strong> replace emergency dispatch. In an emergency in mainland China, call <strong>110</strong> (police), <strong>120</strong> (ambulance), or <strong>119</strong> (fire) immediately.</li>
+      </ul>
+
+      <h2>4. Acceptable use and accounts</h2>
+      <ul>
+        <li>You agree to provide accurate information when creating an account or submitting a booking/service request, and to keep your login credentials secure.</li>
+        <li>You may not misuse the platform, attempt unauthorized access, scrape content at scale in a way that disrupts availability, submit unlawful or misleading information, or resell Go2China outputs as official government or agency guarantees.</li>
+        <li>Third-party services linked from Go2China (such as DiDi, Amap, 12306, Trip.com, Klook, or attraction portals) are operated independently under their own terms and privacy policies.</li>
+      </ul>
+
+      <h2>5. Payments, refunds and privacy</h2>
+      <p>
+        Category-specific cancellation rules, refund eligibility, and payout timelines are set out in our <a href="/refund-policy" style="color:var(--plum-deep);font-weight:600;">Refund &amp; Cancellation Policy</a>. Personal information handling, cross-border data transfers, and your privacy rights are described in our <a href="/privacy" style="color:var(--plum-deep);font-weight:600;">Privacy Policy</a>.
+      </p>
+
+      <h2>6. Availability, disclaimers and liability</h2>
+      <p>
+        Go2China is provided on an “as is” and “as available” basis. While we record verification dates and cite official primary sources as described in our <a href="/methodology" style="color:var(--plum-deep);font-weight:600;">Verification Methodology</a>, we do not warrant uninterrupted access or assume liability for third-party supplier performance, policy changes, or carrier outages. To the maximum extent permitted by applicable law, our aggregate liability for any claim relating to the platform is limited to the fees you actually paid to the relevant Go2China operating entity for the service giving rise to the claim during the preceding 12 months.
+      </p>
+      <p>
+        We may update these Terms as Go2China adds features or updates operating entities (including once our Hong Kong affiliate registration is finalized). The latest effective date is always shown at the top of this page.
+      </p>
+
+      <h2>7. Legal and customer support contact</h2>
+      <p>
+        For legal notices, customer support, order questions, refunds, or disputes, email <a href={`mailto:${SUPPORT_EMAIL}`} style="color:var(--plum-deep);font-weight:600;">{SUPPORT_EMAIL}</a>. For commercial partnerships and press enquiries, email <a href={`mailto:${PARTNERSHIP_EMAIL}`} style="color:var(--plum-deep);font-weight:600;">{PARTNERSHIP_EMAIL}</a>.
+      </p>
+      <p style="font-size:14px;">
+        Operator: {LEGAL_ENTITY_NAME} · {LEGAL_ENTITY_ADDRESS} · ICP Filing: {ICP_FILING_NUMBER}
+      </p>
+
+      <div class="guide-cta-actions" style="margin-top:24px;">
+        <a class="btn btn-glass btn-sm" href="/">← Back to home</a>
+        <a class="btn btn-glass btn-sm" href="/refund-policy">Refund Policy</a>
+        <a class="btn btn-glass btn-sm" href="/support">Support &amp; Contact</a>
+        <a class="btn btn-glass btn-sm" href="/privacy">Privacy Policy</a>
+      </div>
+    </article>
+  </main>
+  <Footer copy={copy} />
+</BaseLayout>

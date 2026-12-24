@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { COPY } from '../data/locales';
+import {
+  ICP_FILING_NUMBER,
+  LEGAL_ENTITY_ADDRESS,
+  LEGAL_ENTITY_NAME,
+  buildCompliancePageJsonLd,
+  canonicalUrl,
+} from '../data/seo';
+
+const copy = COPY.en;
+const title = 'Support & Contact — Go2China';
+const description =
+  'Official Go2China customer support, refunds, disputes, partnerships, business-day response expectations, and verified operator details.';
+const lastUpdated = '2026-12-24';
+const canonical = canonicalUrl('/support');
+const jsonLd = buildCompliancePageJsonLd({
+  path: '/support',
+  pageType: 'ContactPage',
+  name: 'Support & Contact',
+  title,
+  description,
+  dateModified: lastUpdated,
+});
+---
+<BaseLayout
+  locale="en"
+  title={title}
+  description={description}
+  canonical={canonical}
+  jsonLd={jsonLd}
+>
+  <Header copy={copy} homeHref="/" />
+  <main class="wrap method-shell">
+    <article class="method-card">
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Help &amp; operator contact</span>
+      <h1>Support &amp; Contact</h1>
+      <p style="margin-top:14px;font-size:17px;">
+        <strong>Need help?</strong> Reach the Go2China team for customer support, order questions, refunds, account issues, privacy requests, or billing disputes using the official contact channels below.
+      </p>
+      <p style="font-size:13.5px;color:var(--muted-light);">
+        Last updated: <time datetime={lastUpdated}>{lastUpdated}</time> · Replies within 24 hours on business days
+      </p>
+
+      <h2>Official contact channels</h2>
+      {/* Literal mailto links inside <td> avoid an @astrojs/compiler 2.13.1 table foster-parenting bug triggered by expressions inside <td><a>. */}
+      <div class="method-table-wrap">
+        <table class="method-table">
+          <thead>
+            <tr>
+              <th>Enquiry type</th>
+              <th>Email</th>
+              <th>Response expectation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Customer support, orders, refunds, account help &amp; disputes</td>
+              <td><a href="mailto:admin@go2china.space" style="color:var(--plum-deep);font-weight:600;">admin@go2china.space</a></td>
+              <td>Within <strong>24 hours on business days</strong> (Mon–Fri, Beijing time UTC+8). Refund eligibility reviews complete within 1–3 business days.</td>
+            </tr>
+            <tr>
+              <td>Business partnerships, media &amp; commercial enquiries</td>
+              <td><a href="mailto:hello@go2china.space" style="color:var(--plum-deep);font-weight:600;">hello@go2china.space</a></td>
+              <td>Within 2–3 business days.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Information to include for order, refund or account requests</h2>
+      <p>
+        To help us resolve your request quickly in a single reply, please include:
+      </p>
+      <ul>
+        <li><strong>Order / booking reference</strong> or your <strong>registered Go2China account email</strong>;</li>
+        <li><strong>Purchase date</strong> and product category (Apple IAP subscription, Travel eSIM, third-party booking, or on-demand local service);</li>
+        <li><strong>Issue description</strong> explaining what happened and whether you are requesting troubleshooting, replacement, cancellation, or a refund;</li>
+        <li><strong>Supporting screenshots or error messages</strong> (plus device model and OS version for eSIM or app issues).</li>
+      </ul>
+      <div class="verified-summary warn-box">
+        <h2>Security &amp; emergency notice</h2>
+        <p style="margin:0;">
+          Never send account passwords, full payment card numbers, CVVs, or passport/ID scans by email. For urgent medical or safety emergencies in mainland China, contact local emergency services directly: <strong>110</strong> (Police), <strong>120</strong> (Ambulance), or <strong>119</strong> (Fire).
+        </p>
+      </div>
+
+      <h2>Operating entity details</h2>
+      <div class="method-table-wrap">
+        <table class="method-table">
+          <tbody>
+            <tr>
+              <th style="width:36%;">Legal operator name</th>
+              <td>{LEGAL_ENTITY_NAME}</td>
+            </tr>
+            <tr>
+              <th>Brand &amp; products</th>
+              <td>Go2China (<code>go2china.space</code> &amp; iOS app <strong>G2C</strong>)</td>
+            </tr>
+            <tr>
+              <th>Physical &amp; registered address</th>
+              <td>{LEGAL_ENTITY_ADDRESS}</td>
+            </tr>
+            <tr>
+              <th>ICP filing number</th>
+              <td>{ICP_FILING_NUMBER}</td>
+            </tr>
+            <tr>
+              <th>Support &amp; dispute email</th>
+              <td><a href="mailto:admin@go2china.space" style="color:var(--plum-deep);font-weight:600;">admin@go2china.space</a></td>
+            </tr>
+            <tr>
+              <th>International commercial role</th>
+              <td>Eligible cross-border distribution and acquiring are handled by an authorized international affiliate (Hong Kong entity currently in registration) or the third-party supplier acting as Merchant of Record. The exact seller and collector are displayed prior to payment.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Legal &amp; policy pages</h2>
+      <ul>
+        <li><a href="/terms" style="color:var(--plum-deep);font-weight:600;">Terms of Service</a> — Platform scope, multi-entity roles, non-package-agency boundary, Partner disclosure, and disclaimers.</li>
+        <li><a href="/refund-policy" style="color:var(--plum-deep);font-weight:600;">Refund &amp; Cancellation Policy</a> — Category-by-category refund eligibility, eSIM rules, timelines, and dispute process.</li>
+        <li><a href="/privacy" style="color:var(--plum-deep);font-weight:600;">Privacy Policy</a> — Data collection, cross-border transfers, retention, and account deletion rights.</li>
+        <li><a href="/methodology" style="color:var(--plum-deep);font-weight:600;">Verification Methodology</a> — How we source, date, and correct travel facts.</li>
+      </ul>
+
+      <div class="guide-cta-actions" style="margin-top:24px;">
+        <a class="btn btn-glass btn-sm" href="/">← Back to home</a>
+        <a class="btn btn-glass btn-sm" href="/terms">Terms of Service</a>
+        <a class="btn btn-glass btn-sm" href="/refund-policy">Refund Policy</a>
+        <a class="btn btn-glass btn-sm" href="/privacy">Privacy Policy</a>
+      </div>
+    </article>
+  </main>
+  <Footer copy={copy} />
+</BaseLayout>

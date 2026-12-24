@@ -25,6 +25,9 @@ const HOME_PAGES = [
 const ALL_PAGES = [
   ...HOME_PAGES.map((p) => ({ ...p, isHome: true })),
   { file: "methodology/index.html", path: "/methodology", htmlLang: "en", hreflang: "en", dir: "ltr", isHome: false },
+  { file: "terms/index.html", path: "/terms", htmlLang: "en", hreflang: "en", dir: "ltr", isHome: false },
+  { file: "refund-policy/index.html", path: "/refund-policy", htmlLang: "en", hreflang: "en", dir: "ltr", isHome: false },
+  { file: "support/index.html", path: "/support", htmlLang: "en", hreflang: "en", dir: "ltr", isHome: false },
 ];
 
 function canonicalOf(p) {
@@ -94,7 +97,29 @@ test("legacy oversized PNG screenshot folder is removed and og.jpg is 1200x630",
   assert.equal(height, 630, `og.jpg height should be 630, got ${height}`);
 });
 
-test("all 8 localized homepages and /methodology have unique title/description, single H1, valid JSON-LD and no broken links", () => {
+function assertNoBrokenAnchors(html, fileLabel) {
+  assert.doesNotMatch(html, /<\/table>\s*<a\b/i, `${fileLabel}: stray <a> directly after </table>`);
+  const scrubbed = html
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "");
+  let depth = 0;
+  for (const m of scrubbed.matchAll(/<(\/?)a(?=[\s>/])([^>]*)>/gi)) {
+    const isClose = m[1] === "/";
+    const attrs = m[2] || "";
+    if (!isClose && /\/\s*$/.test(attrs)) continue;
+    if (isClose) {
+      assert.ok(depth > 0, `${fileLabel}: stray closing </a>`);
+      depth -= 1;
+    } else {
+      assert.equal(depth, 0, `${fileLabel}: nested <a> tag detected (${m[0]})`);
+      depth += 1;
+    }
+  }
+  assert.equal(depth, 0, `${fileLabel}: unclosed <a> tag(s) remaining (${depth})`);
+}
+
+test("all 8 localized homepages, /methodology and compliance pages have unique title/description, single H1, valid JSON-LD and no broken links", () => {
   const titles = new Map();
   const descriptions = new Map();
 
@@ -198,11 +223,29 @@ test("all 8 localized homepages and /methodology have unique title/description, 
       assert.ok(resolveLocalPath(ref, page.file), `${page.file}: broken local reference ${ref}`);
     }
 
+    // Valid anchor nesting (catches Astro table foster-parenting compiler bugs)
+    assertNoBrokenAnchors(html, page.file);
+
     // Brand hygiene and compliance
     assert.doesNotMatch(html, /CJ Agent/i, `${page.file}: legacy CJ Agent codename leaked`);
     assert.doesNotMatch(html, /真人礼宾服务暂未开放|human concierge service isn’t available yet|concierge service isn't available yet/i,
       `${page.file}: negative concierge placeholder left`);
     assert.doesNotMatch(html, /\/Users\/|\/home\/|file:\/\/\//, `${page.file}: local filesystem path leaked`);
+    assert.doesNotMatch(html, /support@go2china\.space/i, `${page.file}: forbidden support@go2china.space email found`);
+    if (page.isHome) {
+      const footer = html.slice(html.indexOf('<footer class="foot">'));
+      for (const href of ["/terms", "/refund-policy", "/support", "/privacy"]) {
+        assert.ok(footer.includes(`href="${href}"`), `${page.file}: footer missing link to ${href}`);
+      }
+      assert.ok(footer.includes("admin@go2china.space"), `${page.file}: footer missing admin@go2china.space`);
+    }
+    if (["/terms", "/refund-policy", "/support"].includes(page.path)) {
+      assert.ok(html.includes("admin@go2china.space"), `${page.file}: missing admin@go2china.space`);
+      assert.ok(html.includes("Guangzhou Chuangjing Technology Co., Ltd."), `${page.file}: missing legal entity name`);
+      assert.ok(html.includes("Room 410A, Tower A, R&amp;F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China"), `${page.file}: missing physical address`);
+      assert.ok(html.includes("粤ICP备2026210160号-2A"), `${page.file}: missing ICP filing number`);
+      assert.ok(html.includes("2026-12-24"), `${page.file}: missing last updated date 2026-12-24`);
+    }
   }
 });
 
