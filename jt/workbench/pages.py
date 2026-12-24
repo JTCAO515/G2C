@@ -37,6 +37,7 @@ STYLE += "\n" + Path(__file__).with_name("content_console.css").read_text(encodi
 STYLE += "\n" + Path(__file__).with_name("app_review.css").read_text(encoding="utf-8")
 STYLE += "\n" + Path(__file__).with_name("picks_console.css").read_text(encoding="utf-8")
 STYLE += "\n" + Path(__file__).with_name("facts_console.css").read_text(encoding="utf-8")
+STYLE += "\n" + Path(__file__).with_name("commerce_console.css").read_text(encoding="utf-8")
 STYLE_HASH = base64.b64encode(hashlib.sha256(STYLE.encode()).digest()).decode()
 CSP = (
     f"default-src 'none'; style-src 'sha256-{STYLE_HASH}'; "
@@ -120,6 +121,7 @@ class NavContext:
     concierge_desk: bool = False
     growth_desk: bool = False
     billing_desk: bool = False
+    commerce_desk: bool = False
     hk_release: bool = False
     content_actors: tuple[str, str] | None = None
     review_visible: Callable[[Session], bool] | None = None
@@ -182,6 +184,8 @@ def _nav_groups(session: Session, ctx: NavContext) -> list[tuple[str, list[tuple
         growth_items.append(("/admin/growth", "增长与归因看板", "Early Access 9 渠道漏斗、明信片 SRC-... 与官网 2.0 聚合快照"))
     if ctx.billing_desk and role in BILLING_READ_ROLES:
         growth_items.append(("/admin/billing", "商业化与售后", "Apple IAP 订阅查询、兑换码哈希登记与四眼退款核验"))
+    if ctx.commerce_desk and role in BILLING_READ_ROLES:
+        growth_items.append(("/admin/commerce", "Commerce 交易台", "三本账对账差异、跨订单异常聚合、停新售与 /redeem 核销入口"))
     if growth_items:
         groups.append(("增长与商业化", growth_items))
 
@@ -235,6 +239,7 @@ def page(
             concierge_desk=base_ctx.concierge_desk,
             growth_desk=base_ctx.growth_desk,
             billing_desk=base_ctx.billing_desk,
+            commerce_desk=base_ctx.commerce_desk,
             hk_release=base_ctx.hk_release,
             content_actors=base_ctx.content_actors,
             review_visible=base_ctx.review_visible,

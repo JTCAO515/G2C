@@ -23,10 +23,11 @@ from jt.common import CaseExecution, Severity
 from jt.playbook.workflow import StaffAction
 from jt.synthetic import generate_dataset
 
-from . import beta_user_pages, beta_users, billing_console, case_pages, concierge_console, daily_questions, dashboard, early_access, facts_console, feedback_console, growth_console, hk_desk_pages, operations_pages, pages, queue_pages, server_switches
+from . import beta_user_pages, beta_users, billing_console, case_pages, commerce_console, concierge_console, daily_questions, dashboard, early_access, facts_console, feedback_console, growth_console, hk_desk_pages, operations_pages, pages, queue_pages, redeem_pages, server_switches
 from .auth import SESSION_LIFETIME, AccessDenied, AccountAction, Auth, AuthenticationRequired, InvalidAccount
 from .billing_console import BillingClient, BillingStore
 from .cases import CaseWorkspace, workbench_audit
+from .commerce_console import CommerceStore
 from .concierge_client import ConciergeAuditStore, ConciergeClient
 from .early_access import EarlyAccessDispatcher, EarlyAccessStore
 from .feedback_client import FeedbackAuditStore, FeedbackClient, FeedbackUnavailable
@@ -45,6 +46,7 @@ from .operations import DemoOperations, EvidenceRequired, OperationConflict, Ope
 from .ops_metrics import OpsMetricsClient, OpsMetricsUnavailable
 from .picks_store import PicksStore
 from .queue import MemoryQueue, QueueItem, QueueStore, Review, display_text
+from .redeem_pages import RedeemStore
 from .rbac import (
     BETA_LOOKUP_ROLES,
     BETA_MANAGE_ROLES,
@@ -226,6 +228,8 @@ def create_app(
     growth_store: GrowthStore | None = None,
     billing_client: BillingClient | None = None,
     billing_store: BillingStore | None = None,
+    commerce_store: CommerceStore | None = None,
+    redeem_store: RedeemStore | None = None,
 ) -> FastAPI:
     if hk_release and (switch_reviews is not None or content_actors is not None or review_rehearsal):
         raise ValueError("HK requests cannot share a rehearsal")
@@ -297,6 +301,18 @@ def create_app(
         billing_console.register_billing_console(
             app, auth, origin, client=billing_client, store=billing_store,
         )
+    active_commerce = commerce_store if commerce_store is not None else CommerceStore(configured=False)
+    active_redeem = redeem_store if redeem_store is not None else RedeemStore(configured=False)
+    app.state.commerce = active_commerce
+    app.state.redeem = active_redeem
+    commerce_console.register_commerce_console(app, auth, origin, store=active_commerce)
+    redeem_pages.register_redeem_routes(
+        app,
+        origin,
+        store=active_redeem,
+        commerce_store=active_commerce,
+        trusted_proxy=proxy is not None,
+    )
     if enable_demo:
         signals = generate_dataset().signals if (queue is None or cases is None) else ()
         work_queue = MemoryQueue(signals) if queue is None else queue
@@ -326,6 +342,7 @@ def create_app(
             concierge_desk=concierge_desk_on,
             growth_desk=growth_desk_on,
             billing_desk=billing_desk_on,
+            commerce_desk=True,
             hk_release=hk_release,
             content_actors=content_actors,
             review_visible=review_visible,
@@ -343,6 +360,7 @@ def create_app(
             elif hosts == [host] and (
                 via_socket and forwarded == ["https"] if proxy else scheme == "https"
             ):
+                request.state.via_socket = bool(proxy and via_socket)
                 if proxy:
                     request.scope["scheme"] = "https"
                 response = await call_next(request)
