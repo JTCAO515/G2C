@@ -31,6 +31,7 @@ struct LioHotelOffersView: View {
 
     let language: LioLanguage
     let finder: LioHotelFinder
+    var commerceHotelEnabled: Bool = LioHotelL2Feature.isEnabled()
     @State private var city = ""
     @State private var landmark = ""
     @State private var checkIn = Date()
@@ -43,20 +44,23 @@ struct LioHotelOffersView: View {
     @State private var driverPlace: LioTaxiPlace?
     @State private var bookingNotice: String?
     @State private var safariTarget: LioSafariDestination?
+    @State private var l2CheckoutTarget: LioHotelOffer?
     /// Back to Hotel (#1573): set only when `G2CShowCardEnabled` is on, so the button is hidden otherwise.
     @Environment(\.lioReturnHotelStore) private var returnHotelStore
     @Environment(\.lioReturnHotelModel) private var returnHotelModel
     @State private var stayMark = LioStayHotelMark()
     @FocusState private var typing: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.dynamicTypeSize) private var typeSize
 
     /// `city` fills the city field when a route opens the page (#1724); `checkIn` and `nights` come from the
     /// travel profile (#1739). Nothing is searched until the traveller taps search.
     init(language: LioLanguage, finder: LioHotelFinder, city: String = "", checkIn: LioTripDay? = nil,
-         nights: Int? = nil) {
+         nights: Int? = nil, commerceHotelEnabled: Bool = LioHotelL2Feature.isEnabled()) {
         self.language = language
         self.finder = finder
+        self.commerceHotelEnabled = commerceHotelEnabled
         _city = State(initialValue: city)
         if let checkIn {
             let start = checkIn.start(in: LioHotelSearch.calendar.timeZone)
@@ -78,6 +82,33 @@ struct LioHotelOffersView: View {
         return false
     }
 
+    private var hasL2Offers: Bool {
+        guard commerceHotelEnabled, case .ready(let found) = phase else { return false }
+        return found.offers.contains { $0.l2Quote != nil }
+    }
+
+    private var hasL1Offers: Bool {
+        guard case .ready(let found) = phase else { return true }
+        return found.offers.contains { !commerceHotelEnabled || $0.l2Quote == nil }
+    }
+
+    private var footerBookingDisclosure: String {
+        if hasL2Offers && hasL1Offers {
+            return language.text(
+                "External bookings happen on Trip.com. In-app reservations are processed by the supplier payment container (App Store 3.1.3(e)), separate from Apple IAP.",
+                "站外预订在 Trip.com 完成；标注“站内预占”的房源由供应商托管支付容器结算（App Store 3.1.3(e)），与 Apple IAP 订阅严格隔离。"
+            )
+        }
+        if hasL2Offers {
+            return language.text(
+                "In-app reservations are processed by the supplier payment container (App Store 3.1.3(e)), separate from Apple IAP.",
+                "站内预占房源由供应商托管支付容器结算（App Store 3.1.3(e)），与 Apple IAP 订阅严格隔离。"
+            )
+        }
+        return language.text("Booking and payment happen on Trip.com, not in Go2China.",
+                             "预订和付款在 Trip.com 完成，不在 Go2China 内进行。")
+    }
+
     var body: some View {
         ScrollViewReader { reader in
             ScrollView {
@@ -86,8 +117,7 @@ struct LioHotelOffersView: View {
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.md) { results }
                         .id(Self.resultsAnchor)
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                        Text(language.text("Booking and payment happen on Trip.com, not in Go2China.",
-                                           "预订和付款在 Trip.com 完成，不在 Go2China 内进行。"))
+                        Text(footerBookingDisclosure)
                         if showsDisclosure {
                             Text(LioHotelResults.disclosure(language))
                                 .accessibilityIdentifier("lio.hotel-search.footer.disclosure")
@@ -127,6 +157,11 @@ struct LioHotelOffersView: View {
         }
         .fullScreenCover(item: $driverPlace) { place in
             LioTaxiDriverCard(language: language, place: place)
+        }
+        .sheet(item: $l2CheckoutTarget) { offer in
+            if let quote = offer.l2Quote {
+                LioHotelL2CheckoutSheet(language: language, offer: offer, initialQuote: quote)
+            }
         }
         .lioInAppSafari(item: $safariTarget, language: language)
     }
@@ -285,31 +320,54 @@ struct LioHotelOffersView: View {
             Label(offer.address(language), systemImage: "mappin")
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
-            foreignGuests(offer.foreignGuests)
+            foreignGuests(offer)
+            let canOpenL2 = commerceHotelEnabled && offer.l2Quote != nil
             (stacked ? AnyLayout(VStackLayout(spacing: LioTheme.Spacing.xs))
                 : AnyLayout(HStackLayout(spacing: LioTheme.Spacing.xs))) {
                 Button(language.text("Show the driver", "给司机看")) { driverPlace = offer.taxiPlace }
                     .buttonStyle(LioSecondaryButtonStyle())
                     .accessibilityIdentifier("lio.hotel-search.driver")
-                Button {
-                    Task { await book(offer) }
-                } label: {
-                    Label(language.text("Book", "去预订"), systemImage: "arrow.up.right")
-                        .labelStyle(.titleAndIcon)
+                if canOpenL2 {
+                    Button {
+                        l2CheckoutTarget = offer
+                    } label: {
+                        Label(language.text("Reserve in-app", "站内预占"), systemImage: "lock.shield")
+                            .labelStyle(.titleAndIcon)
+                    }
+                    .buttonStyle(LioPrimaryButtonStyle())
+                    .accessibilityLabel(language.text("Reserve with supplier payment container", "通过供应商托管支付站内预占"))
+                    .accessibilityIdentifier("lio.hotel-search.book-l2")
+                } else {
+                    Button {
+                        Task { await book(offer) }
+                    } label: {
+                        Label(language.text("Book", "去预订"), systemImage: "arrow.up.right")
+                            .labelStyle(.titleAndIcon)
+                    }
+                    .buttonStyle(LioPrimaryButtonStyle())
+                    .accessibilityLabel(language.text("Book on Trip.com", "去 Trip.com 预订"))
+                    .accessibilityIdentifier("lio.hotel-search.book")
                 }
-                .buttonStyle(LioPrimaryButtonStyle())
-                .accessibilityLabel(language.text("Book on Trip.com", "去 Trip.com 预订"))
-                .accessibilityIdentifier("lio.hotel-search.book")
             }
             .padding(.top, LioTheme.Spacing.xxs)
             HStack {
                 if !stacked { Spacer(minLength: 0) }
-                LioChannelDisclosureBadge(
-                    isOfficial: false,
-                    language: language,
-                    affiliateActive: showsDisclosure
-                )
-                .accessibilityIdentifier("lio.hotel-search.book.badge")
+                if canOpenL2, let quote = offer.l2Quote {
+                    Text(verbatim: "MoR: \(quote.merchantOfRecord) · 3.1.3(e)")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(LioTheme.surfaceSunken, in: Capsule())
+                        .accessibilityIdentifier("lio.hotel-search.book-l2.badge")
+                } else {
+                    LioChannelDisclosureBadge(
+                        isOfficial: false,
+                        language: language,
+                        affiliateActive: showsDisclosure
+                    )
+                    .accessibilityIdentifier("lio.hotel-search.book.badge")
+                }
                 if stacked { Spacer(minLength: 0) }
             }
             if let returnHotelStore {
@@ -340,23 +398,16 @@ struct LioHotelOffersView: View {
         .accessibilityIdentifier("lio.hotel-search.hotel")
     }
 
-    private func foreignGuests(_ answer: LioHotelOffer.ForeignGuests) -> some View {
-        let symbol = switch answer {
-        case .accepted: "checkmark.seal.fill"
-        case .notAccepted: "xmark.octagon.fill"
-        case .unknown: "questionmark.circle"
-        }
-        let tint = switch answer {
-        case .accepted: LioTheme.jade
-        case .notAccepted: LioTheme.vermilion
-        case .unknown: LioTheme.inkSecondary
-        }
-        return Label(answer.label(language), systemImage: symbol)
+    private func foreignGuests(_ offer: LioHotelOffer) -> some View {
+        let verification = offer.foreignGuestVerification
+        let symbol = verification.isVerified ? "checkmark.seal.fill" : "questionmark.circle"
+        let tint = verification.isVerified ? LioTheme.jade : LioTheme.inkSecondary
+        return Label(verification.badgeText(language), systemImage: symbol)
             .font(.footnote.weight(.semibold))
             .foregroundStyle(tint)
             .padding(.horizontal, LioTheme.Spacing.xs)
             .padding(.vertical, LioTheme.Spacing.xxs)
-            .background(LioTheme.surfaceSunken, in: Capsule())
+            .background(reduceTransparency ? LioTheme.surface : LioTheme.surfaceSunken, in: Capsule())
             .accessibilityIdentifier("lio.hotel-search.foreign-guests")
     }
 

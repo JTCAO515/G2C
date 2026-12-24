@@ -102,6 +102,7 @@
 <key>G2CMeLioViewEnabled</key><string>$(G2C_ME_LIO_VIEW_ENABLED)</string>
 <key>G2CMyCardsEnabled</key><string>$(G2C_MY_CARDS_ENABLED)</string>
 <key>G2CCommerceESIMEnabled</key><string>$(G2C_COMMERCE_ESIM_ENABLED)</string>
+<key>G2CCommerceHotelEnabled</key><string>$(G2C_COMMERCE_HOTEL_ENABLED)</string>
 <key>LSApplicationQueriesSchemes</key><array><string>OneTravel</string></array>
 <key>ITSAppUsesNonExemptEncryption</key><false/>
 <key>UISupportedInterfaceOrientations</key><array>
