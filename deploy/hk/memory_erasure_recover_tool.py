@@ -44,7 +44,7 @@ ready (a worker holds the account) nothing is written for that operation and the
 
 Image: ARGUMENTS["image"] (the wrapper's --image, required with --execute) must equal API_IMAGE, the image id of the
 running container, before any file or database access; else REFUSED image_mismatch. The pinned sources are
-checked next (PINNED_SOURCES = S27_5_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
+checked next (PINNED_SOURCES = S27_6_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
 needs this pin re-reviewed (#3304): deploy/release-tools/check-erasure-recover-pins.py compares it with any commit or image.
 
 Dry run (no --execute) is read only: one REPEATABLE READ READ ONLY snapshot per operation as cj_local_cleanup. Row
@@ -275,7 +275,15 @@ S27_5_SOURCES = {
     **S27_4_SOURCES,
     'deploy/hk/configuration.py': '0c94cdf91df14a4593497ea4035dfe078dc34dc637168d91468fc793d2334c46',
 }
-PINNED_SOURCES = S27_5_SOURCES
+# #3304: S27.6 (Refs #3628): Commerce Wave C1 stages commerce_stores outside stores[] in backend/storage-registry.json
+# and registers CommerceOrdersHook in backend/cj_api/local_cleanup.py (default off; stores[] inventory unchanged from S26).
+S27_6_REGISTRY_SHA256 = 'a20ba9f07b8c84ea928013fa9330f68933ec865e5aade389d0e1f6ab9124f7db'
+S27_6_SOURCES = {
+    **S27_5_SOURCES,
+    'backend/cj_api/local_cleanup.py': '7a7813dc00a1f19af6be3f30e4a4677f376eb8b4f3d28e785e18793025252ec0',
+    'backend/storage-registry.json': S27_6_REGISTRY_SHA256,
+}
+PINNED_SOURCES = S27_6_SOURCES
 
 
 class Refused(Exception):

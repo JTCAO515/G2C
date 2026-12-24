@@ -1,5 +1,5 @@
 {
-  "version": "1.30.0",
+  "version": "1.31.0",
   "stores": [
     {
       "id": "business",
@@ -1230,6 +1230,85 @@
       "objects": [
         "cj_roadbook_place_cache"
       ]
+    }
+  ],
+  "commerce_stores": [
+    {
+      "id": "commerce-orders",
+      "owner": "ADR-0018 Wave C1 (#3628) commerce line; cleanup CJ-024",
+      "objects": [
+        "commerce_orders"
+      ],
+      "source": "backend/migrations/0078_commerce_core.sql",
+      "status": "candidate_or_local_only; production_not_provisioned; CJ_COMMERCE_ENABLED default off; staged outside stores[] until Wave C2 activation adds business/commerce-orders to deploy/hk/configuration.py inventory",
+      "principal_binding": "Server-resolved account scope (cj.message_scope) matched against user_id under ENABLE/FORCE RLS; restrictive account_retired policy blocks retired accounts; client_request_id UNIQUE enforces idempotency; PAID != CONFIRMED; UNKNOWN blocks blind retries",
+      "sensitive_fields": [
+        "user_id and subject link the order to an account until erasure; trip_id links to a Trip",
+        "entitlement_payload may hold booking references/voucher metadata (PII guard blocks passport numbers, Luhn-valid payment cards and CVV)",
+        "disclosure_snapshot holds seller, MoR, legal entity, quote freshness window, amounts, currency and cancellation summary (PII guard enforced)",
+        "Statutory financial columns (order_id, client_request_id, legal_entity, mode, mor_entity, supplier_id, supplier_order_id, product_type, gross_amount_minor, currency, payment_status, fulfillment_status, refund_status, created_at) remain anonymized after erasure"
+      ],
+      "retention": "Financial order record retained per statutory tax/accounting obligations across CN_GZ/HK/US_NM; account erasure de-links user_id, subject, trip_id and clears entitlement_payload while preserving the anonymized row",
+      "cleanup_hook": "cj_api.commerce.orders.cleanup.CommerceOrdersHook (registered in backend/cj_api/local_cleanup.py as business/commerce-orders): under the original CLEANUP@1.1 account operation and cj_local_cleanup role (no DELETE grant), clears user_id, subject, trip_id, entitlement_payload and stamps erased_at; trigger prevents re-linking erased rows",
+      "restore_fence": "Replay account erasure de-link before commerce reads; commerce_orders_guard_erased trigger and FORCE RLS prevent re-linking erased orders",
+      "owner_line": "commerce line",
+      "retention_category": "statutory_financial_ledger_with_account_delink",
+      "cleanup_protocol": "CLEANUP@1.1"
+    },
+    {
+      "id": "commerce-commission-ledger",
+      "owner": "ADR-0018 Wave C1 (#3628) commerce line",
+      "objects": [
+        "commerce_commission_ledger"
+      ],
+      "source": "backend/migrations/0078_commerce_core.sql",
+      "status": "candidate_or_local_only; production_not_provisioned; CJ_COMMERCE_ENABLED default off",
+      "principal_binding": "Foreign key to commerce_orders(order_id) ON DELETE RESTRICT; runtime SELECT/INSERT only on own non-retired orders; append-only trigger forbids UPDATE/DELETE/TRUNCATE",
+      "sensitive_fields": [
+        "None (no PII): contract_version, anonymous hex sub_id digest, eligible_base_minor, expected/confirmed commission amounts, currency, status (including non_withdrawable_credit isolated from cash), adjustment_ref"
+      ],
+      "retention": "Statutory partner-earnings audit ledger; strictly append-only (reversals insert negative entries referencing adjustment_ref)",
+      "cleanup_hook": "None needed: contains zero PII; remains intact after account erasure anonymizes parent commerce_orders row",
+      "restore_fence": "Append-only trigger and ON DELETE RESTRICT preserve historical entries on restore",
+      "owner_line": "commerce line",
+      "retention_category": "statutory_financial_ledger",
+      "cleanup_protocol": "CLEANUP@1.1"
+    },
+    {
+      "id": "commerce-settlement-batches",
+      "owner": "ADR-0018 Wave C1 (#3628) commerce line",
+      "objects": [
+        "commerce_settlement_batches"
+      ],
+      "source": "backend/migrations/0078_commerce_core.sql",
+      "status": "candidate_or_local_only; production_not_provisioned; finance/operator only",
+      "principal_binding": "No CJ customer principal; zero privileges granted to cj_m1_runtime or cj_local_cleanup",
+      "sensitive_fields": [
+        "None (no customer PII): receiving_entity, payout_channel, gross/net minor amounts, currency, fx_rate, bank_fee_minor, unique statement_ref, reconciled_at"
+      ],
+      "retention": "Statutory bank reconciliation ledger; TRUNCATE refused",
+      "cleanup_hook": "None: no customer account data",
+      "restore_fence": "Finance/operator access only; FORCE RLS denies runtime roles",
+      "owner_line": "commerce line",
+      "retention_category": "statutory_financial_ledger"
+    },
+    {
+      "id": "commerce-affiliate-clicks",
+      "owner": "ADR-0018 Wave C1 (#3628) commerce line",
+      "objects": [
+        "commerce_affiliate_clicks"
+      ],
+      "source": "backend/migrations/0078_commerce_core.sql",
+      "status": "candidate_or_local_only; production_not_provisioned; CJ_COMMERCE_AFFILIATE_ENABLED default off",
+      "principal_binding": "No account column; runtime SELECT/INSERT only inside an active non-retired cj.message_scope connection (same shape as roadbook-place-cache)",
+      "sensitive_fields": [
+        "None (zero PII): click_id, anonymous HMAC/SHA-256 hex sub_id, partner_id, product_type, SHA-256 destination_url_hash, affiliate_active, created_at"
+      ],
+      "retention": "Anonymous L1 attribution log; retention window to be finalized before Wave C2 activation",
+      "cleanup_hook": "None: holds zero account identifiers or raw URLs",
+      "restore_fence": "Anonymous hashes only; no revocation replay required",
+      "owner_line": "commerce line",
+      "retention_category": "anonymous_attribution"
     }
   ],
   "evidence_tree": "3c52f72daf1d8e2304c0c569b47e68d92a4b323e",
