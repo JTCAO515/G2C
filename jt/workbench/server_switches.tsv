@@ -166,6 +166,8 @@ CJ_NEARBY_INTERNAL_SUBJECTS_JSON	服务端	旅行服务与业务	HK Beta	限定�
 CJ_OPS_CONSOLE_ENABLED	服务端	旅行服务与业务	依宿主	挂载人工服务员工控制台	API	只有 1 开，缺省关	迁移 0058、员工名单、独立数据库角色，按请求校验	不可直接更改	合成员工权限、作业和审计读回	保留原有控制面。经责任人授权，按原入口恢复并复核		backend/service_request/cj_service_request/ops.py:28
 CJ_OPS_STAFF_ROSTER_FILE	服务端	账号与授权	业务 API	限定人工服务员工操作范围	业务 API	可选受控文件。格式由业务组件校验	OPS_CONSOLE_ENABLED 和既有角色。文件路径和成员不展示	不可直接更改	合成员工准入和越权负例	保留原有控制面。经责任人授权，按原入口恢复并复核		backend/service_request/cj_service_request/ops.py:29
 CJ_PLACES_DEV_ENABLED	服务端	旅行服务与业务	依宿主	开发事实包开关	本地事实	只有 1 开，缺省关	指定包与本地边界	不可直接更改	合成开发测试及部署拒绝	保留原有控制面。经责任人授权，按原入口恢复并复核		backend/fact/cj_fact/places_dev.py:22
+CJ_PUBLIC_NOTICE_FILE	服务端	账号与授权	HK Beta	只读公告 JSON 文件路径（GET /v1/notice，#3021）	API	缺省空（返回 notice: null）	仅接受常规 UTF-8 JSON 文件，拒绝软链/超限/损坏；逐请求读取无需重启	不可直接更改	合成有效、未开始、过期、损坏、软链及未登录请求验证	清空环境变量或移除文件并复核返回 notice: null		backend/cj_api/local_notice.py:23
+CJ_PUBLIC_NOTICE_JSON	服务端	账号与授权	HK Beta	内联只读公告 JSON（GET /v1/notice，#3021）	API	缺省空（返回 notice: null）	非空时优先于 CJ_PUBLIC_NOTICE_FILE；JSON 损坏或超期一律 fail-closed 返回 null 且不阻断登录	不可直接更改	合成有效、未开始、过期、损坏及优先级覆盖验证	清空环境变量并复核返回 notice: null		backend/cj_api/local_notice.py:22
 CJ_ROADBOOK_INTERNAL_SUBJECTS_JSON	服务端	旅行服务与业务	HK Beta	限定路书工具启用范围	Worker	受邀账号 JSON 范围。缺省无此配置。具体启用条件见消费端	路书服务启动、地点查询预算。禁止读取或展示名单	不可直接更改	合成范围内外走端点/relay 的可用性。工具注册不是业务成功	保留原有控制面。经责任人授权，按原入口恢复并复核		deploy/hk/roadbook_relay.py:198
 CJ_ROADBOOK_PG_CACHE	服务端	旅行服务与业务	HK Beta	路书地点缓存切换到 PG	Worker	0 / 1。缺省 0 用进程缓存。无效关闭 relay	迁移 0064、账号范围与路书授权	重建服务	合成同 scope 命中、故障及未泄漏	用原批准流程恢复上一配置，重建涉及角色并复核。数据变化另核		deploy/hk/roadbook_relay.py:188
 CJ_SERVICE_REQUEST_ENABLED	服务端	旅行服务与业务	本地或宿主待证	人工服务需求与对话的创建入口	API	只有 1 开，缺省关	服务 composition、业务/法律批准、已有记录可读和受控流转	路径待证	合成新建关断、历史访问、owner 隔离	先证明写入路径和兼容镜像，沿已批准原路径恢复。工作台只读		backend/service_request/cj_service_request/store.py:51
