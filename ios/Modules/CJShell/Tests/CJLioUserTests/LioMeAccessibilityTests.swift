@@ -72,30 +72,34 @@ struct LioMeAccessibilityTests {
         let violetGlow = Self.rgb(0x9466D6)
         let restOpacity = (1.0 + 0.15) / 2.0
 
+        let lightRedMax = Self.blend(redGlow, alpha: 0.58, over: canvasLightBase)
         let lightBackgrounds: [(String, (Double, Double, Double))] = [
             ("paper", Self.rgb(paper.light)),
             ("surface", Self.rgb(surface.light)),
             ("surfaceSunken", Self.rgb(sunken.light)),
             ("canvasBase", canvasLightBase),
             ("canvasRedRest", Self.blend(redGlow, alpha: 0.58 * restOpacity, over: canvasLightBase)),
-            ("canvasRedMax", Self.blend(redGlow, alpha: 0.58, over: canvasLightBase)),
+            ("canvasRedMax", lightRedMax),
             ("canvasVioletRest", Self.blend(violetGlow, alpha: 0.56 * restOpacity, over: canvasLightBase)),
             ("canvasVioletMax", Self.blend(violetGlow, alpha: 0.56, over: canvasLightBase)),
+            ("canvasBothMax", Self.blend(violetGlow, alpha: 0.56, over: lightRedMax)),
         ]
         for (name, bg) in lightBackgrounds {
             let ratio = Self.contrast(Self.rgb(ink.light), bg)
             #expect(ratio >= 4.5, "LioTheme.ink light on \(name) must meet WCAG AA, got \(ratio)")
         }
 
+        let darkRedMax = Self.blend(redGlow, alpha: 0.38, over: canvasDarkBase)
         let darkBackgrounds: [(String, (Double, Double, Double))] = [
             ("paper", Self.rgb(paper.dark)),
             ("surface", Self.rgb(surface.dark)),
             ("surfaceSunken", Self.rgb(sunken.dark)),
             ("canvasBase", canvasDarkBase),
             ("canvasRedRest", Self.blend(redGlow, alpha: 0.38 * restOpacity, over: canvasDarkBase)),
-            ("canvasRedMax", Self.blend(redGlow, alpha: 0.38, over: canvasDarkBase)),
+            ("canvasRedMax", darkRedMax),
             ("canvasVioletRest", Self.blend(violetGlow, alpha: 0.44 * restOpacity, over: canvasDarkBase)),
             ("canvasVioletMax", Self.blend(violetGlow, alpha: 0.44, over: canvasDarkBase)),
+            ("canvasBothMax", Self.blend(violetGlow, alpha: 0.44, over: darkRedMax)),
         ]
         for (name, bg) in darkBackgrounds {
             let ratio = Self.contrast(Self.rgb(ink.dark), bg)
@@ -174,9 +178,23 @@ struct LioMeAccessibilityTests {
         #expect(current.contains("LioSettingsGroupCard"))
         #expect(!current.contains("List {"))
         #expect(!current.contains("LazyVStack"))
+        #expect(current.contains(".buttonStyle(.plain)"))
         #expect(current.contains(#".accessibilityIdentifier("lio.me.memory")"#))
         #expect(current.contains(#".accessibilityIdentifier("lio.me.privacy")"#))
         #expect(current.contains(#".accessibilityIdentifier("lio.me.location")"#))
+
+        let inviteSection = try slice(meView, from: "private var inviteSection: some View {", until: "/// The memory page keeps its own")
+        #expect(inviteSection.contains("LioArrivalInviteEntry(language: language, trailingChevron: true)"))
+        #expect(inviteSection.contains(".buttonStyle(.plain)"))
+
+        let arrivalInvite = try loadSource("Redesign/LioArrivalInvite.swift")
+        let inviteEntry = try slice(arrivalInvite, from: "struct LioArrivalInviteEntry: View {", until: "struct LioArrivalInviteArtwork: View {")
+        #expect(inviteEntry.contains(".foregroundStyle(LioTheme.ink)"))
+        #expect(inviteEntry.contains(".multilineTextAlignment(.leading)"))
+        #expect(inviteEntry.contains(".fixedSize(horizontal: false, vertical: true)"))
+        #expect(inviteEntry.contains(".frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)"))
+        #expect(inviteEntry.contains(".contentShape(Rectangle())"))
+        #expect(inviteEntry.contains(#"Image(systemName: "chevron.forward")"#))
 
         let rowHelper = try slice(meView, from: "private func row(", until: "/// Profile page proposal:")
         #expect(rowHelper.contains(".multilineTextAlignment(.leading)"))

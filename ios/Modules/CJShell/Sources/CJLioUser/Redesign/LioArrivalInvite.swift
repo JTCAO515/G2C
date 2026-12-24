@@ -29,6 +29,8 @@ struct LioArrivalInviteEntry: View {
     var title: (en: String, zh: String)?
     /// Off by default (G2C_RD_POSTCARD_ENABLED): the old card stays until the postcard is switched on.
     var postcard = LioRedesignFlags.current[.postcard]
+    /// Shown when embedded outside a `List` (e.g. `LioSettingsGroupCard`), matching `LioMeView.row`.
+    var trailingChevron = false
 
     var body: some View {
         NavigationLink {
@@ -41,19 +43,33 @@ struct LioArrivalInviteEntry: View {
             // #2683: the same icon well as the other Me rows.
             HStack(spacing: 12) {
                 LioMeRowIcon("envelope")
-                if postcard {
-                    if title != nil {
-                        LioMeBilingual(language, "Make a postcard", "制作明信片")
+                Group {
+                    if postcard {
+                        if title != nil {
+                            LioMeBilingual(language, "Make a postcard", "制作明信片")
+                        } else {
+                            Text(language.text("Make a postcard", "制作明信片")).lioTypeface(.body)
+                        }
+                    } else if let title {
+                        LioMeBilingual(language, title.en, title.zh)
                     } else {
-                        Text(language.text("Make a postcard", "制作明信片")).lioTypeface(.body)
+                        Text(LioArrivalInviteCopy.title(language)).lioTypeface(.body)
                     }
-                } else if let title {
-                    LioMeBilingual(language, title.en, title.zh)
-                } else {
-                    Text(LioArrivalInviteCopy.title(language)).lioTypeface(.body)
+                }
+                .foregroundStyle(LioTheme.ink)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                if trailingChevron {
+                    Image(systemName: "chevron.forward")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .accessibilityHidden(true)
                 }
             }
-            .frame(minHeight: 52)
+            .padding(.vertical, 4)
+            .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+            .contentShape(Rectangle())
         }
         .accessibilityIdentifier(title == nil ? "lio.me.invite" : "lio.me.invite.card")
     }

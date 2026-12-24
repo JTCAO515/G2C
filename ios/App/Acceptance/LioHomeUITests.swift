@@ -1422,8 +1422,7 @@ import CryptoKit
             }
             XCTAssertTrue(plans.exists && plans.frame.maxY <= tabs.frame.minY, "[\(tag)] Go2China plans not clear of tab bar")
             try app.auditOnceSettled(for: .all,
-                                     exemptContrastAboveNavigationBar: config.largest,
-                                     exemptContrastUnderTabBarEdge: config.largest)
+                                     exemptContrastAboveNavigationBar: config.largest)
             let meBottomShot = XCTAttachment(screenshot: app.screenshot())
             meBottomShot.name = "Me-bottom-\(tag)"
             meBottomShot.lifetime = .keepAlways
@@ -1456,8 +1455,7 @@ import CryptoKit
                 }
                 XCTAssertTrue(icp.exists && icp.frame.maxY <= settingsTabs.frame.minY, "[\(tag)] ICP row not clear of tab bar")
                 try app.auditOnceSettled(for: .all,
-                                         exemptContrastAboveNavigationBar: true,
-                                         exemptContrastUnderTabBarEdge: true)
+                                         exemptContrastAboveNavigationBar: true)
                 let settingsBottomShot = XCTAttachment(screenshot: app.screenshot())
                 settingsBottomShot.name = "Settings-bottom-\(tag)"
                 settingsBottomShot.lifetime = .keepAlways
@@ -1477,6 +1475,15 @@ import CryptoKit
         let languagePicker = interactiveApp.buttons["lio.language"]
         XCTAssertTrue(appearancePicker.waitForExistence(timeout: 8))
         XCTAssertTrue(languagePicker.waitForExistence(timeout: 8))
+
+        // Normalize to English first so a prior run leaving cj.ui.language.v1 at zh-Hans doesn't break option lookup.
+        if languagePicker.label != "Language" {
+            languagePicker.tap()
+            let resetEnglish = interactiveApp.buttons["English"]
+            XCTAssertTrue(resetEnglish.waitForExistence(timeout: 4))
+            resetEnglish.tap()
+            XCTAssertTrue(languagePicker.wait(for: \.label, toEqual: "Language", timeout: 5))
+        }
 
         appearancePicker.tap()
         let darkOption = interactiveApp.buttons["Dark"]
@@ -4668,11 +4675,11 @@ extension XCUIApplication {
     /// twice whose element reaches into the status bar's band is kept as evidence instead of failing. Every other
     /// issue still fails.
     ///
-    /// `exemptContrastUnderTabBarEdge` / `exemptContrastAboveNavigationBar` (one helper only, `exerciseTrip` when
-    /// a tall AX5 timeline must be audited in top and bottom viewports): the top pass sets aside contrast on elements
-    /// crossing or below the translucent tab bar's top edge (which the bottom pass then audits in full), and the bottom pass
-    /// sets aside contrast on elements already scrolled completely above the navigation bar (which the top pass
-    /// already audited in full). Both retain evidence; thresholds and every other issue are unchanged.
+    /// `exemptContrastUnderTabBarEdge` / `exemptContrastAboveNavigationBar` (for tall AX5 pages audited in top and
+    /// bottom viewports: `exerciseTrip` and `testMeAndSettingsPassAccessibilityAudit`): the top pass sets aside contrast
+    /// on elements crossing or below the translucent tab bar's top edge (which the bottom pass then audits in full),
+    /// and the bottom pass sets aside contrast on elements already scrolled completely above the navigation bar (which
+    /// the top pass already audited in full). Both retain evidence; thresholds and every other issue are unchanged.
     @MainActor func auditOnceSettled(for types: XCUIAccessibilityAuditType = .all,
                                      exemptContrastUnderStatusBar: Bool = false,
                                      exemptContrastAboveNavigationBar: Bool = false,

@@ -190,9 +190,8 @@ struct LioMeView: View {
 
     private var inviteSection: some View {
         LioSettingsGroupCard {
-            LioArrivalInviteEntry(language: language)
+            LioArrivalInviteEntry(language: language, trailingChevron: true)
                 .buttonStyle(.plain)
-                .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
