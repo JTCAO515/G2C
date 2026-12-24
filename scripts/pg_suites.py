@@ -1238,6 +1238,14 @@ def group_cleanup_complete_stable():
 GROUPS.update(cleanup_complete_stable=group_cleanup_complete_stable)
 
 
+def group_commerce_core():
+    """#3628 (ADR-0018 Wave C1): migration 0078 three-ledger tables, RLS, append-only ledger and erasure de-link."""
+    return script('backend/cj_api/tests/commerce_core_pg.py')
+
+
+GROUPS.update(commerce_core=group_commerce_core)
+
+
 # CI minutes per group: median of ci runs 51124383276, 51136162874 and 51209584425 on
 # 2026-12-22/2026-12-23 (ubuntu-latest, eatmydata, two lanes per runner; all 148 groups measured).
 # Groups under 0.15 minutes (including migrations at 0.04m) stay on DEFAULT_MINUTES = 0.1.

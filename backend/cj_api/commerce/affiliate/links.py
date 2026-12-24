@@ -14,6 +14,7 @@ from dataclasses import dataclass
 import hashlib
 import hmac
 import os
+import re
 import secrets
 import unicodedata
 from urllib.parse import parse_qsl, unquote_plus, urlencode, urlparse, urlunparse
@@ -22,6 +23,9 @@ from typing import Mapping
 from ..registry import CommerceSwitches
 
 ENV_SUB_ID_SECRET = 'CJ_COMMERCE_AFFILIATE_SUB_ID_SECRET'
+_MAX_UNQUOTE_ROUNDS = 8
+_PERCENT_ESCAPE_RE = re.compile(r'%[0-9a-fA-F]{2}')
+_SEPARATOR_FOLD_RE = re.compile(r'[-_./+]+')
 
 
 @dataclass(frozen=True)
@@ -137,7 +141,7 @@ OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
         'National Museum of China',
         '中国国家博物馆',
         'https://www.chnmuseum.cn/',
-        ('国家博物馆', '中国国家博物馆', '国博', 'national museum of china', 'national museum'),
+        ('国家博物馆', '中国国家博物馆', '国博', 'national museum of china'),
         frozenset(('chnmuseum.cn', 'www.chnmuseum.cn', 'pcticket.chnmuseum.cn')),
     ),
     OfficialVenueRule(
@@ -201,6 +205,28 @@ def _normalize_match_text(value: str | None) -> str:
     return unicodedata.normalize('NFKC', value).casefold().strip()
 
 
+def _fold_separators(value: str) -> str:
+    return ' '.join(_SEPARATOR_FOLD_RE.sub(' ', value).split())
+
+
+def _decode_to_fixed_point(value: str) -> str:
+    """Iteratively unquote_plus up to _MAX_UNQUOTE_ROUNDS; fail-closed if escapes remain at cap."""
+    current = value
+    for _ in range(_MAX_UNQUOTE_ROUNDS):
+        decoded = unquote_plus(current)
+        if decoded == current:
+            return current
+        current = decoded
+    if _PERCENT_ESCAPE_RE.search(current):
+        raise UnsafeDestinationError('excessively encoded destination URL rejected')
+    return current
+
+
+def _host_matches_text(text: str, host: str) -> bool:
+    pattern = re.compile(rf'(?<![a-z0-9-]){re.escape(host)}(?![a-z0-9-]|(?:\.[a-z0-9]))')
+    return bool(pattern.search(text))
+
+
 def match_official_only(
     *,
     venue_id: str | None = None,
@@ -210,25 +236,38 @@ def match_official_only(
     """Return the matching OfficialVenueRule if the target must stay strictly official-only."""
     vid = _normalize_match_text(venue_id)
     vname = _normalize_match_text(venue_name)
+    folded_vname = _fold_separators(vname)
     parsed_host = ''
-    parsed_path_query = ''
+    decoded_target = ''
+    folded_target = ''
     if destination_url:
-        parsed = urlparse(destination_url)
-        parsed_host = (parsed.hostname or '').casefold()
-        parsed_path_query = _normalize_match_text(
-            unquote_plus(unquote_plus(f'{parsed.path} {parsed.query}'))
-        )
+        try:
+            parsed = urlparse(destination_url)
+            parsed_host = (parsed.hostname or '').casefold()
+        except ValueError as exc:
+            raise UnsafeDestinationError('malformed destination URL') from exc
+        raw_target = f'{parsed.path} {parsed.query} {parsed.fragment}'
+        decoded_target = _normalize_match_text(_decode_to_fixed_point(raw_target))
+        folded_target = _fold_separators(decoded_target)
 
     for rule in OFFICIAL_ONLY_RULES:
         if vid and vid == rule.venue_id:
             return rule
-        if parsed_host and parsed_host in rule.official_hosts:
-            return rule
+        for official_host in rule.official_hosts:
+            if parsed_host and (parsed_host == official_host or parsed_host.endswith('.' + official_host)):
+                return rule
+            if decoded_target and _host_matches_text(decoded_target, official_host):
+                return rule
         for kw in rule.keywords:
             norm_kw = _normalize_match_text(kw)
-            if vname and norm_kw in vname:
+            folded_kw = _fold_separators(norm_kw)
+            if vname and (norm_kw in vname or (folded_kw and folded_kw in folded_vname)):
                 return rule
-            if parsed_path_query and (norm_kw in parsed_path_query or norm_kw.replace(' ', '-') in parsed_path_query):
+            if decoded_target and (
+                norm_kw in decoded_target
+                or norm_kw.replace(' ', '-') in decoded_target
+                or (folded_kw and folded_kw in folded_target)
+            ):
                 return rule
     return None
 
@@ -240,11 +279,18 @@ def make_anonymous_sub_id(
     *,
     secret: str | None = None,
 ) -> str:
-    """Return a 32-char lowercase hex digest with zero PII (never embeds raw user/session values)."""
-    seed = session_seed if (session_seed and session_seed.strip()) else secrets.token_hex(16)
-    message = f'{partner_id}:{product_type}:{seed}'.encode('utf-8')
-    if secret:
-        return hmac.new(secret.encode('utf-8'), message, hashlib.sha256).hexdigest()[:32]
+    """Return a 32-char lowercase hex digest with zero PII (never embeds raw user/session values).
+
+    When secret is configured, uses HMAC-SHA256. Without a secret, always mixes a fresh random
+    nonce so low-entropy seeds can never be reversed via unsalted deterministic hashing.
+    """
+    clean_secret = (secret or '').strip()
+    if clean_secret:
+        seed = session_seed if (session_seed and session_seed.strip()) else secrets.token_hex(16)
+        message = f'{partner_id}:{product_type}:{seed}'.encode('utf-8')
+        return hmac.new(clean_secret.encode('utf-8'), message, hashlib.sha256).hexdigest()[:32]
+    nonce = secrets.token_hex(16)
+    message = f'{partner_id}:{product_type}:{nonce}'.encode('utf-8')
     return hashlib.sha256(message).hexdigest()[:32]
 
 
@@ -253,8 +299,16 @@ def hash_destination_url(url: str) -> str:
 
 
 def _validate_https_host(url: str, allowed_hosts: frozenset[str]) -> str:
-    parsed = urlparse(url)
+    try:
+        parsed = urlparse(url)
+        port = parsed.port
+    except ValueError as exc:
+        raise UnsafeDestinationError('malformed destination URL') from exc
     host = (parsed.hostname or '').casefold()
+    if parsed.username is not None or parsed.password is not None:
+        raise UnsafeDestinationError('destination URL must not contain userinfo')
+    if port not in (None, 443):
+        raise UnsafeDestinationError('destination URL must use default HTTPS port 443')
     if parsed.scheme != 'https' or not host or host not in allowed_hosts:
         raise UnsafeDestinationError(f'unsafe destination host for partner link: {host or "invalid"}')
     return url

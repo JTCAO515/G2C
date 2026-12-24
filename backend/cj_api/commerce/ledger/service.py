@@ -1,20 +1,20 @@
 """Three-ledger accounting service enforcing ADR-0018 section 5.3 immutability invariants.
 
-1. commerce_orders             — traveler order ledger (referenced for gross order totals)
-2. commerce_commission_ledger  — partner earnings ledger (STRICTLY APPEND-ONLY; reversals write
-                                 negative adjustment entries with adjustment_ref pointing to the
-                                 original entry; in-place updates/deletes are forbidden)
-3. commerce_settlement_batches — bank receipt ledger (tracks FX, fees, net received, statement_ref)
+1. cj_commerce_orders             — traveler order ledger (referenced for gross order totals & legal_entity)
+2. cj_commerce_commission_ledger  — partner earnings ledger (STRICTLY APPEND-ONLY; reversals write
+                                    negative adjustment entries with adjustment_ref pointing to the
+                                    original entry; in-place updates/deletes are forbidden)
+3. cj_commerce_settlement_batches — bank receipt ledger (tracks FX, fees, net received, statement_ref)
 
 Reconciliation always lists `non_withdrawable_credit` separately from cash commissions so
 non-withdrawable supplier rebates/credits can never inflate withdrawable revenue.
 """
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 import re
 import secrets
-from typing import Any, Literal, Protocol, Sequence
+from typing import Any, Literal, Mapping, Protocol, Sequence
 
 from ..registry import LegalEntity
 
@@ -96,7 +96,13 @@ class ReconciliationSummary:
 class LedgerStore(Protocol):
     def insert_commission(self, entry: CommissionEntry) -> CommissionEntry: ...
     def get_commission(self, entry_id: str) -> CommissionEntry | None: ...
-    def list_commissions(self, *, order_id: str | None = None, currency: str | None = None) -> Sequence[CommissionEntry]: ...
+    def list_commissions(
+        self,
+        *,
+        order_id: str | None = None,
+        currency: str | None = None,
+        legal_entity: LegalEntity | None = None,
+    ) -> Sequence[CommissionEntry]: ...
     def insert_settlement(self, batch: SettlementBatch) -> SettlementBatch: ...
     def list_settlements(
         self,
@@ -107,10 +113,16 @@ class LedgerStore(Protocol):
 
 
 class InMemoryLedgerStore:
-    def __init__(self) -> None:
+    def __init__(self, *, order_entities: Mapping[str, LegalEntity] | None = None) -> None:
         self._commissions: dict[str, CommissionEntry] = {}
         self._settlements: dict[str, SettlementBatch] = {}
         self._statement_refs: set[str] = set()
+        self._order_entities: dict[str, LegalEntity] = dict(order_entities or {})
+
+    def register_order_entity(self, order_id: str, legal_entity: LegalEntity) -> None:
+        if legal_entity not in ('CN_GZ', 'HK', 'US_NM'):
+            raise ValueError(f'unsupported legal_entity: {legal_entity}')
+        self._order_entities[order_id] = legal_entity
 
     def insert_commission(self, entry: CommissionEntry) -> CommissionEntry:
         if entry.entry_id in self._commissions:
@@ -121,12 +133,27 @@ class InMemoryLedgerStore:
     def get_commission(self, entry_id: str) -> CommissionEntry | None:
         return self._commissions.get(entry_id)
 
-    def list_commissions(self, *, order_id: str | None = None, currency: str | None = None) -> Sequence[CommissionEntry]:
+    def list_commissions(
+        self,
+        *,
+        order_id: str | None = None,
+        currency: str | None = None,
+        legal_entity: LegalEntity | None = None,
+    ) -> Sequence[CommissionEntry]:
         rows = list(self._commissions.values())
         if order_id is not None:
             rows = [r for r in rows if r.order_id == order_id]
         if currency is not None:
             rows = [r for r in rows if r.currency == currency]
+        if legal_entity is not None:
+            filtered: list[CommissionEntry] = []
+            for r in rows:
+                entity = self._order_entities.get(r.order_id)
+                if entity is None:
+                    raise ValueError(f'legal_entity unknown for order_id: {r.order_id}')
+                if entity == legal_entity:
+                    filtered.append(r)
+            rows = filtered
         return tuple(rows)
 
     def insert_settlement(self, batch: SettlementBatch) -> SettlementBatch:
@@ -159,7 +186,7 @@ class PostgresLedgerStore:
     def insert_commission(self, entry: CommissionEntry) -> CommissionEntry:
         with self._conn.cursor() as cur:
             cur.execute(
-                'INSERT INTO public.commerce_commission_ledger ('
+                'INSERT INTO public.cj_commerce_commission_ledger ('
                 'entry_id, order_id, contract_version, sub_id, eligible_base_minor, currency, '
                 'expected_commission_minor, confirmed_commission_minor, status, adjustment_ref, created_at'
                 ') VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)',
@@ -184,27 +211,38 @@ class PostgresLedgerStore:
             cur.execute(
                 'SELECT entry_id, order_id, contract_version, sub_id, eligible_base_minor, currency, '
                 'expected_commission_minor, confirmed_commission_minor, status, adjustment_ref, created_at '
-                'FROM public.commerce_commission_ledger WHERE entry_id = %s',
+                'FROM public.cj_commerce_commission_ledger WHERE entry_id = %s',
                 (entry_id,),
             )
             row = cur.fetchone()
         return None if row is None else _row_to_commission(row)
 
-    def list_commissions(self, *, order_id: str | None = None, currency: str | None = None) -> Sequence[CommissionEntry]:
+    def list_commissions(
+        self,
+        *,
+        order_id: str | None = None,
+        currency: str | None = None,
+        legal_entity: LegalEntity | None = None,
+    ) -> Sequence[CommissionEntry]:
         clauses: list[str] = []
         params: list[Any] = []
+        join = ''
+        if legal_entity is not None:
+            join = ' JOIN public.cj_commerce_orders o ON o.order_id = c.order_id'
+            clauses.append('o.legal_entity = %s')
+            params.append(legal_entity)
         if order_id is not None:
-            clauses.append('order_id = %s')
+            clauses.append('c.order_id = %s')
             params.append(order_id)
         if currency is not None:
-            clauses.append('currency = %s')
+            clauses.append('c.currency = %s')
             params.append(currency)
         where = (' WHERE ' + ' AND '.join(clauses)) if clauses else ''
         with self._conn.cursor() as cur:
             cur.execute(
-                'SELECT entry_id, order_id, contract_version, sub_id, eligible_base_minor, currency, '
-                'expected_commission_minor, confirmed_commission_minor, status, adjustment_ref, created_at '
-                f'FROM public.commerce_commission_ledger{where} ORDER BY created_at ASC',
+                'SELECT c.entry_id, c.order_id, c.contract_version, c.sub_id, c.eligible_base_minor, c.currency, '
+                'c.expected_commission_minor, c.confirmed_commission_minor, c.status, c.adjustment_ref, c.created_at '
+                f'FROM public.cj_commerce_commission_ledger c{join}{where} ORDER BY c.created_at ASC',
                 tuple(params),
             )
             rows = cur.fetchall()
@@ -213,7 +251,7 @@ class PostgresLedgerStore:
     def insert_settlement(self, batch: SettlementBatch) -> SettlementBatch:
         with self._conn.cursor() as cur:
             cur.execute(
-                'INSERT INTO public.commerce_settlement_batches ('
+                'INSERT INTO public.cj_commerce_settlement_batches ('
                 'batch_id, receiving_entity, payout_channel, gross_payout_minor, currency, '
                 'fx_rate, bank_fee_minor, net_received_minor, statement_ref, reconciled_at, created_at'
                 ') VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)',
@@ -252,7 +290,7 @@ class PostgresLedgerStore:
             cur.execute(
                 'SELECT batch_id, receiving_entity, payout_channel, gross_payout_minor, currency, '
                 'fx_rate, bank_fee_minor, net_received_minor, statement_ref, reconciled_at, created_at '
-                f'FROM public.commerce_settlement_batches{where} ORDER BY created_at ASC',
+                f'FROM public.cj_commerce_settlement_batches{where} ORDER BY created_at ASC',
                 tuple(params),
             )
             rows = cur.fetchall()
@@ -388,16 +426,20 @@ class LedgerService:
         if prior_base + base_abs > original.eligible_base_minor:
             raise ValueError('cumulative reversals exceed original eligible base')
         if confirmed_reversal_minor is not None:
+            if original.confirmed_commission_minor is None:
+                raise ValueError(
+                    'cannot specify confirmed_reversal_minor when original entry has no confirmed commission'
+                )
             if type(confirmed_reversal_minor) is not int or confirmed_reversal_minor < 0:
                 raise ValueError('confirmed_reversal_minor must be a non-negative integer')
-            if original.confirmed_commission_minor is not None:
-                prior_conf = sum(
-                    -(row.confirmed_commission_minor or 0) for row in prior_reversals
-                )
-                if prior_conf + confirmed_reversal_minor > original.confirmed_commission_minor:
-                    raise ValueError('cumulative reversals exceed original confirmed commission')
+            prior_conf = sum(-(row.confirmed_commission_minor or 0) for row in prior_reversals)
+            if prior_conf + confirmed_reversal_minor > original.confirmed_commission_minor:
+                raise ValueError('cumulative reversals exceed original confirmed commission')
             conf_neg: int | None = -confirmed_reversal_minor
         elif original.confirmed_commission_minor is not None:
+            remaining_exp = original.expected_commission_minor - prior_exp
+            if exp_abs < remaining_exp:
+                raise ValueError('confirmed_reversal_minor is required for partial reversal of a confirmed entry')
             prior_conf = sum(-(row.confirmed_commission_minor or 0) for row in prior_reversals)
             remaining_conf = original.confirmed_commission_minor - prior_conf
             if remaining_conf < 0:
@@ -452,9 +494,12 @@ class LedgerService:
         if not statement_ref or len(statement_ref) > 128:
             raise ValueError('invalid statement_ref')
         _validate_currency(currency)
-        rate = Decimal(str(fx_rate))
-        if rate <= 0:
-            raise ValueError('fx_rate must be positive')
+        try:
+            rate = Decimal(str(fx_rate))
+        except (InvalidOperation, ValueError) as exc:
+            raise ValueError('fx_rate must be a finite positive decimal') from exc
+        if not rate.is_finite() or rate <= 0:
+            raise ValueError('fx_rate must be a finite positive decimal')
         if type(gross_payout_minor) is not int or gross_payout_minor < 0:
             raise ValueError('gross_payout_minor must be a non-negative integer')
         if type(bank_fee_minor) is not int or bank_fee_minor < 0:
@@ -484,12 +529,17 @@ class LedgerService:
         currency: str,
         orders_gross_minor: int = 0,
         receiving_entity: LegalEntity | None = None,
+        legal_entity: LegalEntity | None = None,
     ) -> ReconciliationSummary:
-        """Compute three-ledger variance while isolating non_withdrawable_credit."""
+        """Compute three-ledger variance while isolating non_withdrawable_credit and entity scope."""
         _validate_currency(currency)
-        entries = self._store.list_commissions(currency=currency)
-        batches = self._store.list_settlements(currency=currency, receiving_entity=receiving_entity)
+        if receiving_entity is not None and legal_entity is not None and receiving_entity != legal_entity:
+            raise ValueError('legal_entity must match receiving_entity when both are specified')
+        entity_filter = legal_entity if legal_entity is not None else receiving_entity
+        entries = self._store.list_commissions(currency=currency, legal_entity=entity_filter)
+        batches = self._store.list_settlements(currency=currency, receiving_entity=entity_filter)
 
+        status_by_id: dict[str, CommissionStatus] = {entry.entry_id: entry.status for entry in entries}
         estimated = 0
         locked = 0
         payable = 0
@@ -516,8 +566,22 @@ class LedgerService:
                 payable += effective
                 confirmed_cash += effective
             elif entry.status == 'reversed':
+                orig_status = status_by_id.get(entry.adjustment_ref or '')
+                if orig_status is None:
+                    raise ValueError(
+                        f'reversal entry {entry.entry_id} references missing original {entry.adjustment_ref}'
+                    )
                 reversed_total += effective
-                confirmed_cash += effective
+                if orig_status == 'non_withdrawable_credit':
+                    non_withdrawable += effective
+                elif orig_status == 'estimated':
+                    estimated += entry.expected_commission_minor
+                elif orig_status in ('locked', 'payable'):
+                    confirmed_cash += effective
+                else:
+                    raise ValueError(
+                        f'unexpected original status for reversal {entry.entry_id}: {orig_status}'
+                    )
 
         gross_payout = sum(b.gross_payout_minor for b in batches)
         bank_fee = sum(b.bank_fee_minor for b in batches)
@@ -526,7 +590,7 @@ class LedgerService:
 
         return ReconciliationSummary(
             currency=currency,
-            receiving_entity=receiving_entity,
+            receiving_entity=entity_filter,
             orders_gross_minor=orders_gross_minor,
             commission_estimated_minor=estimated,
             commission_locked_minor=locked,

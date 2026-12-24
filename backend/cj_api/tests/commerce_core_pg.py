@@ -68,13 +68,19 @@ def run_against_config(config):
     assert latest >= 78
 
     # 1. Verify down -> up cleanly when empty.
+    tables = (
+        'cj_commerce_orders',
+        'cj_commerce_commission_ledger',
+        'cj_commerce_settlement_batches',
+        'cj_commerce_affiliate_clicks',
+    )
     with owner() as conn:
         conn.autocommit = True
         migrate.down(conn, migrations, 77)
-        for tbl in ('commerce_orders', 'commerce_commission_ledger', 'commerce_settlement_batches', 'commerce_affiliate_clicks'):
+        for tbl in tables:
             assert conn.execute(f"SELECT to_regclass('public.{tbl}')").fetchone()[0] is None
         migrate.up(conn, migrations, latest)
-        for tbl in ('commerce_orders', 'commerce_commission_ledger', 'commerce_settlement_batches', 'commerce_affiliate_clicks'):
+        for tbl in tables:
             assert conn.execute(f"SELECT to_regclass('public.{tbl}')").fetchone()[0] is not None
     print('PASS empty down -> up round-trip')
 
@@ -151,6 +157,23 @@ def run_against_config(config):
         )
         assert c_rev.adjustment_ref == c1.entry_id and c_rev.confirmed_commission_minor == -100
 
+        # Non-withdrawable credit + reversal must never pollute confirmed cash.
+        c_credit = ledger.record_commission_entry(
+            order_id=order.order_id,
+            contract_version='esim-2026-v1',
+            eligible_base_minor=500,
+            currency='USD',
+            expected_commission_minor=100,
+            confirmed_commission_minor=100,
+            status='non_withdrawable_credit',
+            now=NOW,
+        )
+        ledger.reverse_commission_entry(c_credit.entry_id, now=NOW)
+
+        # Entity-filtered commission list on PG joins cj_commerce_orders.legal_entity.
+        assert len(PostgresLedgerStore(conn).list_commissions(currency='USD', legal_entity='HK')) == 4
+        assert len(PostgresLedgerStore(conn).list_commissions(currency='USD', legal_entity='US_NM')) == 0
+
         # Anonymous affiliate click insert.
         PostgresClickRecorder(conn).record(
             AffiliateClickRecord(
@@ -164,38 +187,38 @@ def run_against_config(config):
             )
         )
         conn.commit()
-    print('PASS runtime order lifecycle, idempotency, commission append/reverse, anonymous click')
+    print('PASS runtime order lifecycle, idempotency, commission append/reverse, entity filter, anonymous click')
 
     # 3. Runtime permission negatives (cross-account RLS, no DELETE/TRUNCATE, no settlement access).
     with runtime() as conn:
         conn.execute("SELECT set_config('cj.message_scope', %s, false)", (BOB,))
-        assert conn.execute('SELECT count(*) FROM public.commerce_orders').fetchone()[0] == 0
-        assert conn.execute('SELECT count(*) FROM public.commerce_commission_ledger').fetchone()[0] == 0
-        expect_pg_error(lambda: conn.execute('DELETE FROM public.commerce_orders'), '42501')
+        assert conn.execute('SELECT count(*) FROM public.cj_commerce_orders').fetchone()[0] == 0
+        assert conn.execute('SELECT count(*) FROM public.cj_commerce_commission_ledger').fetchone()[0] == 0
+        expect_pg_error(lambda: conn.execute('DELETE FROM public.cj_commerce_orders'), '42501')
         conn.rollback()
         conn.execute("SELECT set_config('cj.message_scope', %s, false)", (ALICE,))
-        expect_pg_error(lambda: conn.execute("UPDATE public.commerce_commission_ledger SET status='payable'"), '42501')
+        expect_pg_error(lambda: conn.execute("UPDATE public.cj_commerce_commission_ledger SET status='payable'"), '42501')
         conn.rollback()
         conn.execute("SELECT set_config('cj.message_scope', %s, false)", (ALICE,))
-        expect_pg_error(lambda: conn.execute('DELETE FROM public.commerce_commission_ledger'), '42501')
+        expect_pg_error(lambda: conn.execute('DELETE FROM public.cj_commerce_commission_ledger'), '42501')
         conn.rollback()
         conn.execute("SELECT set_config('cj.message_scope', %s, false)", (ALICE,))
-        expect_pg_error(lambda: conn.execute('SELECT * FROM public.commerce_settlement_batches'), '42501')
+        expect_pg_error(lambda: conn.execute('SELECT * FROM public.cj_commerce_settlement_batches'), '42501')
         conn.rollback()
-        expect_pg_error(lambda: conn.execute('TRUNCATE public.commerce_orders'), '42501')
+        expect_pg_error(lambda: conn.execute('TRUNCATE public.cj_commerce_orders'), '42501')
     print('PASS runtime RLS isolation and privilege negatives')
 
-    # 4. Owner-level immutability & CHECK constraints & settlement batch.
+    # 4. Owner-level immutability & CHECK/trigger constraints & settlement batch.
     with owner() as conn:
-        expect_pg_error(lambda: conn.execute("UPDATE public.commerce_commission_ledger SET status='estimated'"), '42501')
+        expect_pg_error(lambda: conn.execute("UPDATE public.cj_commerce_commission_ledger SET status='estimated'"), '42501')
         conn.rollback()
-        expect_pg_error(lambda: conn.execute('DELETE FROM public.commerce_commission_ledger'), '42501')
+        expect_pg_error(lambda: conn.execute('DELETE FROM public.cj_commerce_commission_ledger'), '42501')
         conn.rollback()
-        expect_pg_error(lambda: conn.execute('TRUNCATE public.commerce_commission_ledger'), '42501')
+        expect_pg_error(lambda: conn.execute('TRUNCATE public.cj_commerce_commission_ledger'), '42501')
         conn.rollback()
         expect_pg_error(
             lambda: conn.execute(
-                "INSERT INTO public.commerce_commission_ledger("
+                "INSERT INTO public.cj_commerce_commission_ledger("
                 "entry_id, order_id, contract_version, eligible_base_minor, currency, expected_commission_minor, status"
                 ") VALUES (%s, %s, 'v1', 100, 'USD', 10, 'reversed')",
                 ('cl_' + '9' * 32, order.order_id),
@@ -205,7 +228,39 @@ def run_against_config(config):
         conn.rollback()
         expect_pg_error(
             lambda: conn.execute(
-                "INSERT INTO public.commerce_orders("
+                "INSERT INTO public.cj_commerce_commission_ledger("
+                "entry_id, order_id, contract_version, eligible_base_minor, currency, expected_commission_minor, status"
+                ") VALUES (%s, %s, 'v1', -100, 'USD', 10, 'estimated')",
+                ('cl_' + '7' * 32, order.order_id),
+            ),
+            '23514',
+        )
+        conn.rollback()
+        expect_pg_error(
+            lambda: conn.execute(
+                "INSERT INTO public.cj_commerce_commission_ledger("
+                "entry_id, order_id, contract_version, eligible_base_minor, currency, expected_commission_minor, "
+                "status, adjustment_ref"
+                ") VALUES (%s, %s, 'v1', -10, 'EUR', -5, 'reversed', %s)",
+                ('cl_' + '6' * 32, order.order_id, c1.entry_id),
+            ),
+            '23514',
+        )
+        conn.rollback()
+        expect_pg_error(
+            lambda: conn.execute(
+                "INSERT INTO public.cj_commerce_commission_ledger("
+                "entry_id, order_id, contract_version, eligible_base_minor, currency, expected_commission_minor, "
+                "status, adjustment_ref"
+                ") VALUES (%s, %s, 'v1', -10, 'USD', -5, 'reversed', %s)",
+                ('cl_' + '5' * 32, order.order_id, c_rev.entry_id),
+            ),
+            '23514',
+        )
+        conn.rollback()
+        expect_pg_error(
+            lambda: conn.execute(
+                "INSERT INTO public.cj_commerce_orders("
                 "order_id, client_request_id, user_id, legal_entity, mode, mor_entity, supplier_id, product_type,"
                 "gross_amount_minor, currency, payment_status, fulfillment_status"
                 ") VALUES (%s, 'bad-confirmed', %s, 'HK', 'L3', 'G2C_HK', 'esim_access', 'esim',"
@@ -227,7 +282,7 @@ def run_against_config(config):
             now=NOW,
         )
         conn.commit()
-    print('PASS append-only trigger, CHECK constraints and settlement batch')
+    print('PASS append-only trigger, CHECK constraints, adjustment_ref trigger and settlement batch')
 
     # 5. Account erasure hook (cj_local_cleanup): de-links user PII, keeps anonymous financial rows.
     subject_digest = digest(b'commerce-alice-erasure')
@@ -246,16 +301,16 @@ def run_against_config(config):
     with owner() as conn:
         row = conn.execute(
             'SELECT user_id, subject, trip_id, entitlement_payload, erased_at, gross_amount_minor, payment_status '
-            'FROM public.commerce_orders WHERE order_id = %s',
+            'FROM public.cj_commerce_orders WHERE order_id = %s',
             (order.order_id,),
         ).fetchone()
         assert row[0] is None and row[1] is None and row[2] is None and row[3] == {}
         assert row[4] is not None and row[5] == 1990 and row[6] == 'PAID'
-        assert conn.execute('SELECT count(*) FROM public.commerce_commission_ledger').fetchone()[0] == 2
+        assert conn.execute('SELECT count(*) FROM public.cj_commerce_commission_ledger').fetchone()[0] == 4
         # Erased order cannot be re-linked.
         expect_pg_error(
             lambda: conn.execute(
-                'UPDATE public.commerce_orders SET user_id = %s WHERE order_id = %s',
+                'UPDATE public.cj_commerce_orders SET user_id = %s WHERE order_id = %s',
                 (ALICE, order.order_id),
             ),
             '42501',

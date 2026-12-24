@@ -89,16 +89,33 @@ def build_disclosure_snapshot(
     now: datetime | None = None,
     locale: str = 'en',
 ) -> dict[str, object]:
-    """Generate an immutable, PII-checked disclosure summary for a fresh quote."""
-    validate_quote_freshness(quote, now=now)
+    """Generate an immutable, PII-checked disclosure summary for a fresh quote.
+
+    amount_minor is the tax/fee-inclusive total; taxes_and_fees_minor must lie in [0, amount_minor].
+    """
+    current = datetime.now(timezone.utc) if now is None else _require_aware_utc(now, 'now')
+    validate_quote_freshness(quote, now=current)
+    if type(quote.amount_minor) is not int or quote.amount_minor < 0:
+        raise ValueError('amount_minor must be a non-negative integer')
+    if type(quote.taxes_and_fees_minor) is not int or quote.taxes_and_fees_minor < 0:
+        raise ValueError('taxes_and_fees_minor must be a non-negative integer')
+    if quote.taxes_and_fees_minor > quote.amount_minor:
+        raise ValueError('taxes_and_fees_minor cannot exceed tax-inclusive amount_minor')
     assert_no_sensitive_data(quote.seller_name, context='disclosure.seller_name')
     assert_no_sensitive_data(quote.mor_entity, context='disclosure.mor_entity')
     assert_no_sensitive_data(quote.cancellation_summary, context='disclosure.cancellation_summary')
 
+    verified_at_utc: datetime | None = None
+    if quote.verified_at is not None:
+        verified_at_utc = _require_aware_utc(quote.verified_at, 'verified_at')
+        if verified_at_utc > current:
+            raise ValueError('verified_at cannot be in the future')
+    stripped_source = quote.verified_source.strip() if isinstance(quote.verified_source, str) else ''
+
     is_partner = quote.mode in ('L1', 'L2', 'L3', 'L4') or bool(quote.affiliate_partner)
     partner_label = ('合作' if locale == 'zh' else 'Partner') if is_partner else None
-    # Fail-closed verification: 'verified' requires both source and date.
-    has_proof = bool(quote.verified_source and quote.verified_at is not None)
+    # Fail-closed verification: 'verified' requires both non-blank source and non-future timestamp.
+    has_proof = bool(stripped_source and verified_at_utc is not None)
     effective_verified = 'verified' if (quote.verified_status == 'verified' and has_proof) else 'unknown'
 
     return {
@@ -118,10 +135,10 @@ def build_disclosure_snapshot(
         'currency': quote.currency,
         'cancellation_summary': quote.cancellation_summary,
         'verified_status': effective_verified,
-        'verified_source': quote.verified_source if effective_verified == 'verified' else None,
+        'verified_source': stripped_source if effective_verified == 'verified' else None,
         'verified_at': (
-            _require_aware_utc(quote.verified_at, 'verified_at').isoformat()
-            if (effective_verified == 'verified' and quote.verified_at is not None)
+            verified_at_utc.isoformat()
+            if (effective_verified == 'verified' and verified_at_utc is not None)
             else None
         ),
     }

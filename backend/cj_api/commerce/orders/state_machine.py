@@ -84,7 +84,12 @@ def parse_order_status(value: str | OrderStatus) -> OrderStatus:
     return value if isinstance(value, OrderStatus) else OrderStatus(value)
 
 
-def validate_transition(current: str | OrderStatus, target: str | OrderStatus) -> OrderStatus:
+def validate_transition(
+    current: str | OrderStatus,
+    target: str | OrderStatus,
+    *,
+    payment_status: PaymentStatus | None = None,
+) -> OrderStatus:
     """Validate and return target OrderStatus, or raise an explicit error."""
     src = parse_order_status(current)
     dst = parse_order_status(target)
@@ -94,6 +99,14 @@ def validate_transition(current: str | OrderStatus, target: str | OrderStatus) -
         )
     if dst not in ALLOWED_TRANSITIONS[src]:
         raise InvalidStateTransitionError(f'illegal order transition: {src.value} -> {dst.value}')
+    if (
+        dst is OrderStatus.REFUNDING
+        and payment_status is not None
+        and payment_status in (PaymentStatus.UNPAID, PaymentStatus.PENDING, PaymentStatus.FAILED)
+    ):
+        raise InvalidStateTransitionError(
+            f'cannot transition to REFUNDING when payment_status is {payment_status.value}'
+        )
     return dst
 
 
@@ -144,13 +157,20 @@ def derive_payment_and_refund(
     if target is OrderStatus.UNKNOWN:
         return current_payment, current_refund
     if target is OrderStatus.FAILED:
-        next_payment = (
-            PaymentStatus.FAILED if current_payment in (PaymentStatus.UNPAID, PaymentStatus.PENDING)
-            else current_payment
-        )
+        if current_payment in (PaymentStatus.UNPAID, PaymentStatus.PENDING):
+            next_payment = PaymentStatus.FAILED
+        elif current_payment is PaymentStatus.REFUNDING:
+            # Refund failed after customer payment succeeded; restore PAID instead of leaving REFUNDING.
+            next_payment = PaymentStatus.PAID
+        else:
+            next_payment = current_payment
         next_refund = RefundStatus.FAILED if current_refund is RefundStatus.REFUNDING else current_refund
         return next_payment, next_refund
     if target is OrderStatus.REFUNDING:
+        if current_payment in (PaymentStatus.UNPAID, PaymentStatus.PENDING, PaymentStatus.FAILED):
+            raise InvalidStateTransitionError(
+                f'cannot enter REFUNDING when payment_status is {current_payment.value}'
+            )
         return PaymentStatus.REFUNDING, RefundStatus.REFUNDING
     if target is OrderStatus.PARTIALLY_REFUNDED:
         return PaymentStatus.PARTIALLY_REFUNDED, RefundStatus.PARTIALLY_REFUNDED

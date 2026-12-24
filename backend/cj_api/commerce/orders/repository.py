@@ -228,7 +228,9 @@ class InMemoryOrderRepository:
         order = self._by_id.get(order_id)
         if order is None:
             raise OrderNotFoundError(order_id)
-        dst = validate_transition(order.fulfillment_status, target)
+        dst = validate_transition(order.fulfillment_status, target, payment_status=order.payment_status)
+        if supplier_order_id is not None:
+            assert_no_sensitive_data(supplier_order_id, context='order.supplier_order_id')
         if entitlement_payload is not None:
             assert_no_sensitive_data(entitlement_payload, context='order.entitlement_payload')
         next_payment, next_refund = derive_payment_and_refund(dst, order.payment_status, order.refund_status)
@@ -331,7 +333,7 @@ class PostgresOrderRepository:
         order_id = _new_order_id()
         with self._conn.cursor() as cur:
             cur.execute(
-                f'INSERT INTO public.commerce_orders ({_INSERT_ORDER_COLUMNS}) VALUES ('
+                f'INSERT INTO public.cj_commerce_orders ({_INSERT_ORDER_COLUMNS}) VALUES ('
                 '%s, %s, %s, %s, %s, %s, %s, %s, NULL, %s, %s, %s, %s, %s, %s, %s::jsonb, %s::jsonb, %s, %s, %s'
                 ') ON CONFLICT (client_request_id) DO NOTHING RETURNING ' + _ORDER_COLUMNS,
                 (
@@ -360,7 +362,7 @@ class PostgresOrderRepository:
             if inserted is not None:
                 return _row_to_order(inserted), True
             cur.execute(
-                f'SELECT {_ORDER_COLUMNS} FROM public.commerce_orders WHERE client_request_id = %s',
+                f'SELECT {_ORDER_COLUMNS} FROM public.cj_commerce_orders WHERE client_request_id = %s',
                 (cmd.client_request_id,),
             )
             existing_row = cur.fetchone()
@@ -372,18 +374,51 @@ class PostgresOrderRepository:
 
     def get_order(self, order_id: str) -> CommerceOrder | None:
         with self._conn.cursor() as cur:
-            cur.execute(f'SELECT {_ORDER_COLUMNS} FROM public.commerce_orders WHERE order_id = %s', (order_id,))
+            cur.execute(f'SELECT {_ORDER_COLUMNS} FROM public.cj_commerce_orders WHERE order_id = %s', (order_id,))
             row = cur.fetchone()
         return None if row is None else _row_to_order(row)
 
     def get_by_client_request_id(self, client_request_id: str) -> CommerceOrder | None:
         with self._conn.cursor() as cur:
             cur.execute(
-                f'SELECT {_ORDER_COLUMNS} FROM public.commerce_orders WHERE client_request_id = %s',
+                f'SELECT {_ORDER_COLUMNS} FROM public.cj_commerce_orders WHERE client_request_id = %s',
                 (client_request_id,),
             )
             row = cur.fetchone()
         return None if row is None else _row_to_order(row)
+
+    def _lock_and_update(
+        self,
+        cur: Any,
+        order: CommerceOrder,
+        dst: OrderStatus,
+        *,
+        supplier_order_id: str | None = None,
+        entitlement_payload: Mapping[str, Any] | None = None,
+        now: datetime | None = None,
+    ) -> CommerceOrder:
+        next_payment, next_refund = derive_payment_and_refund(dst, order.payment_status, order.refund_status)
+        next_supplier_order_id = order.supplier_order_id if supplier_order_id is None else supplier_order_id
+        next_entitlement = (
+            order.entitlement_payload if entitlement_payload is None else dict(entitlement_payload)
+        )
+        stamp = _utc_now() if now is None else now
+        cur.execute(
+            'UPDATE public.cj_commerce_orders '
+            'SET supplier_order_id = %s, payment_status = %s, fulfillment_status = %s, '
+            'refund_status = %s, entitlement_payload = %s::jsonb, updated_at = %s '
+            'WHERE order_id = %s RETURNING ' + _ORDER_COLUMNS,
+            (
+                next_supplier_order_id,
+                next_payment.value,
+                dst.value,
+                next_refund.value,
+                json.dumps(next_entitlement),
+                stamp,
+                order.order_id,
+            ),
+        )
+        return _row_to_order(cur.fetchone())
 
     def transition_order(
         self,
@@ -394,47 +429,44 @@ class PostgresOrderRepository:
         entitlement_payload: Mapping[str, Any] | None = None,
         now: datetime | None = None,
     ) -> CommerceOrder:
+        if supplier_order_id is not None:
+            assert_no_sensitive_data(supplier_order_id, context='order.supplier_order_id')
         if entitlement_payload is not None:
             assert_no_sensitive_data(entitlement_payload, context='order.entitlement_payload')
-        stamp = _utc_now() if now is None else now
         with self._conn.cursor() as cur:
             cur.execute(
-                f'SELECT {_ORDER_COLUMNS} FROM public.commerce_orders WHERE order_id = %s FOR UPDATE',
+                f'SELECT {_ORDER_COLUMNS} FROM public.cj_commerce_orders WHERE order_id = %s FOR UPDATE',
                 (order_id,),
             )
             row = cur.fetchone()
             if row is None:
                 raise OrderNotFoundError(order_id)
             order = _row_to_order(row)
-            dst = validate_transition(order.fulfillment_status, target)
-            next_payment, next_refund = derive_payment_and_refund(dst, order.payment_status, order.refund_status)
-            next_supplier_order_id = order.supplier_order_id if supplier_order_id is None else supplier_order_id
-            next_entitlement = (
-                order.entitlement_payload if entitlement_payload is None else dict(entitlement_payload)
+            dst = validate_transition(order.fulfillment_status, target, payment_status=order.payment_status)
+            return self._lock_and_update(
+                cur,
+                order,
+                dst,
+                supplier_order_id=supplier_order_id,
+                entitlement_payload=entitlement_payload,
+                now=now,
             )
-            cur.execute(
-                'UPDATE public.commerce_orders '
-                'SET supplier_order_id = %s, payment_status = %s, fulfillment_status = %s, '
-                'refund_status = %s, entitlement_payload = %s::jsonb, updated_at = %s '
-                'WHERE order_id = %s RETURNING ' + _ORDER_COLUMNS,
-                (
-                    next_supplier_order_id,
-                    next_payment.value,
-                    dst.value,
-                    next_refund.value,
-                    json.dumps(next_entitlement),
-                    stamp,
-                    order_id,
-                ),
-            )
-            return _row_to_order(cur.fetchone())
 
     def attempt_booking(self, order_id: str, *, now: datetime | None = None) -> CommerceOrder:
-        order = self.get_order(order_id)
-        if order is None:
-            raise OrderNotFoundError(order_id)
-        ensure_can_submit_booking(order.fulfillment_status)
-        return self.transition_order(order_id, OrderStatus.BOOKING, now=now)
+        with self._conn.cursor() as cur:
+            cur.execute(
+                f'SELECT {_ORDER_COLUMNS} FROM public.cj_commerce_orders WHERE order_id = %s FOR UPDATE',
+                (order_id,),
+            )
+            row = cur.fetchone()
+            if row is None:
+                raise OrderNotFoundError(order_id)
+            order = _row_to_order(row)
+            ensure_can_submit_booking(order.fulfillment_status)
+            dst = validate_transition(
+                order.fulfillment_status, OrderStatus.BOOKING, payment_status=order.payment_status
+            )
+            return self._lock_and_update(cur, order, dst, now=now)
 
     def reconcile_unknown_order(
         self,
@@ -445,16 +477,28 @@ class PostgresOrderRepository:
         entitlement_payload: Mapping[str, Any] | None = None,
         now: datetime | None = None,
     ) -> CommerceOrder:
-        order = self.get_order(order_id)
-        if order is None:
-            raise OrderNotFoundError(order_id)
-        target = reconcile_unknown(order.fulfillment_status, verdict)
-        if target is OrderStatus.UNKNOWN:
-            return order
-        return self.transition_order(
-            order_id,
-            target,
-            supplier_order_id=supplier_order_id,
-            entitlement_payload=entitlement_payload,
-            now=now,
-        )
+        if supplier_order_id is not None:
+            assert_no_sensitive_data(supplier_order_id, context='order.supplier_order_id')
+        if entitlement_payload is not None:
+            assert_no_sensitive_data(entitlement_payload, context='order.entitlement_payload')
+        with self._conn.cursor() as cur:
+            cur.execute(
+                f'SELECT {_ORDER_COLUMNS} FROM public.cj_commerce_orders WHERE order_id = %s FOR UPDATE',
+                (order_id,),
+            )
+            row = cur.fetchone()
+            if row is None:
+                raise OrderNotFoundError(order_id)
+            order = _row_to_order(row)
+            target = reconcile_unknown(order.fulfillment_status, verdict)
+            if target is OrderStatus.UNKNOWN:
+                return order
+            dst = validate_transition(order.fulfillment_status, target, payment_status=order.payment_status)
+            return self._lock_and_update(
+                cur,
+                order,
+                dst,
+                supplier_order_id=supplier_order_id,
+                entitlement_payload=entitlement_payload,
+                now=now,
+            )

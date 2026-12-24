@@ -40,7 +40,7 @@ class InMemoryClickRecorder:
 
 
 class PostgresClickRecorder:
-    """Inserts anonymous L1 click attribution rows into public.commerce_affiliate_clicks."""
+    """Inserts anonymous L1 click attribution rows into public.cj_commerce_affiliate_clicks."""
 
     def __init__(self, conn: Any) -> None:
         self._conn = conn
@@ -48,7 +48,7 @@ class PostgresClickRecorder:
     def record(self, click: AffiliateClickRecord) -> None:
         with self._conn.cursor() as cur:
             cur.execute(
-                'INSERT INTO public.commerce_affiliate_clicks ('
+                'INSERT INTO public.cj_commerce_affiliate_clicks ('
                 'click_id, sub_id, partner_id, product_type, destination_url_hash, affiliate_active, created_at'
                 ') VALUES (%s, %s, %s, %s, %s, %s, %s)',
                 (

@@ -31,13 +31,26 @@ _SENSITIVE_KEY_NAMES = frozenset((
     'iban',
 ))
 
+_SENSITIVE_KEY_RE = re.compile(
+    r'(?i)(?:^|[_.\s-])(?:'
+    r'passport(?:_(?:no|number|id))?|travel_document_no|id_number|national_id|'
+    r'card_number|primary_account_number|credit_card|debit_card|'
+    r'cvv2?|cvc2?|security_code|card_expiry|bank_account|iban|pan'
+    r')(?:$|[_.\s-])'
+)
+
 # Common passport formats: labeled passport values or letter+7..8 digits standalone tokens.
 _PASSPORT_LABEL_RE = re.compile(
-    r'(?i)\b(?:passport(?:\s*(?:no|number|#))?|护照(?:号|号码)?)\s*[:=#]?\s*([A-Z]{1,2}\d{6,8})\b'
+    r'(?i)(?:\bpassport(?:\s*(?:no|number|#))?|护照(?:号|号码)?)\s*[:=#：]?\s*([A-Z]{1,2}\d{6,8})\b'
 )
-_PASSPORT_TOKEN_RE = re.compile(r'\b([EGDPKSW][0-9]{8}|[A-Z]{2}[0-9]{7})\b')
-_CVV_LABEL_RE = re.compile(r'(?i)\b(?:cvv2?|cvc2?|security\s*code)\s*[:=#]?\s*(\d{3,4})\b')
+_PASSPORT_TOKEN_RE = re.compile(r'(?i)(?<![A-Za-z0-9])([EGDPKSW][0-9]{8}|[A-Z]{2}[0-9]{7})(?![A-Za-z0-9])')
+_CVV_LABEL_RE = re.compile(r'(?i)(?:\b(?:cvv2?|cvc2?|security\s*code)|安全码)\s*[:=#：]?\s*(\d{3,4})\b')
 _CARD_CANDIDATE_RE = re.compile(r'(?<!\d)(\d(?:[ -]?\d){12,18})(?!\d)')
+
+
+def _is_sensitive_key(key_str: str) -> bool:
+    normalized = key_str.strip().lower()
+    return normalized in _SENSITIVE_KEY_NAMES or bool(_SENSITIVE_KEY_RE.search(normalized))
 
 
 class SensitiveDataError(ValueError):
@@ -82,13 +95,20 @@ def assert_no_sensitive_data(value: Any, *, context: str = 'commerce_payload') -
         if reason is not None:
             raise SensitiveDataError(f'sensitive data forbidden in {context}: {reason}')
         return
+    if isinstance(value, (bytes, bytearray, memoryview)):
+        decoded = bytes(value).decode('utf-8', errors='replace')
+        reason = find_sensitive_reason(decoded)
+        if reason is not None:
+            raise SensitiveDataError(f'sensitive data forbidden in {context}: {reason}')
+        return
     if isinstance(value, Mapping):
         for key, item in value.items():
-            key_str = str(key).strip().lower()
-            if key_str in _SENSITIVE_KEY_NAMES:
-                raise SensitiveDataError(f'sensitive key forbidden in {context}: {key_str}')
-            assert_no_sensitive_data(key_str, context=context)
-            assert_no_sensitive_data(item, context=f'{context}.{key_str}')
+            raw_key = str(key).strip()
+            key_lower = raw_key.lower()
+            if _is_sensitive_key(raw_key):
+                raise SensitiveDataError(f'sensitive key forbidden in {context}: {key_lower}')
+            assert_no_sensitive_data(raw_key, context=context)
+            assert_no_sensitive_data(item, context=f'{context}.{key_lower}')
         return
     if isinstance(value, (list, tuple, set, frozenset)):
         for item in value:
@@ -108,11 +128,14 @@ def redact_for_log(value: Any) -> Any:
             return REDACTED if _luhn_valid(digits) else raw
 
         return _CARD_CANDIDATE_RE.sub(_mask_card, text)
+    if isinstance(value, (bytes, bytearray, memoryview)):
+        decoded = bytes(value).decode('utf-8', errors='replace')
+        return redact_for_log(decoded) if find_sensitive_reason(decoded) is not None else value
     if isinstance(value, Mapping):
         result: dict[str, Any] = {}
         for key, item in value.items():
             key_str = str(key)
-            if key_str.strip().lower() in _SENSITIVE_KEY_NAMES:
+            if _is_sensitive_key(key_str):
                 result[key_str] = REDACTED
             else:
                 result[key_str] = redact_for_log(item)

@@ -1,22 +1,22 @@
-"""CLEANUP@1.1 account-erasure hook for commerce_orders (ADR-0018 Wave C1, #3628).
+"""CLEANUP@1.1 account-erasure hook for cj_commerce_orders (ADR-0018 Wave C1, #3628).
 
 Preserves anonymized statutory financial rows (order_id, client_request_id, legal_entity, mode,
 mor_entity, supplier_id, amounts, currency, statuses, disclosure_snapshot, timestamps) and
-leaves append-only commerce_commission_ledger untouched. Clears user-linkable fields only:
+leaves append-only cj_commerce_commission_ledger untouched. Clears user-linkable fields only:
 user_id, subject, trip_id, and entitlement_payload.
 """
 
 DELINK_SQL = (
-    "UPDATE public.commerce_orders "
+    "UPDATE public.cj_commerce_orders "
     "SET user_id = NULL, subject = NULL, trip_id = NULL, entitlement_payload = '{}'::jsonb, "
     "erased_at = clock_timestamp(), updated_at = clock_timestamp() "
     "WHERE user_id = %s"
 )
-LINKED_SQL = 'SELECT 1 FROM public.commerce_orders WHERE user_id = %s LIMIT 1'
+LINKED_SQL = 'SELECT 1 FROM public.cj_commerce_orders WHERE user_id = %s LIMIT 1'
 
 
 class CommerceOrdersHook:
-    """De-links commerce_orders rows belonging to an erased account; deletes zero rows."""
+    """De-links cj_commerce_orders rows belonging to an erased account; deletes zero rows."""
 
     def __init__(self, store, scope):
         self.store, self.scope = store, scope

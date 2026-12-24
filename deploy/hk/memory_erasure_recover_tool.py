@@ -277,7 +277,7 @@ S27_5_SOURCES = {
 }
 # #3304: S27.6 (Refs #3628): Commerce Wave C1 stages commerce_stores outside stores[] in backend/storage-registry.json
 # and registers CommerceOrdersHook in backend/cj_api/local_cleanup.py (default off; stores[] inventory unchanged from S26).
-S27_6_REGISTRY_SHA256 = 'a20ba9f07b8c84ea928013fa9330f68933ec865e5aade389d0e1f6ab9124f7db'
+S27_6_REGISTRY_SHA256 = '27c8ab15920d23268b124bc2f53017b749081d8be0c791584ed587c9ea17b48d'
 S27_6_SOURCES = {
     **S27_5_SOURCES,
     'backend/cj_api/local_cleanup.py': '7a7813dc00a1f19af6be3f30e4a4677f376eb8b4f3d28e785e18793025252ec0',

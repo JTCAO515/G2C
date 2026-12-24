@@ -259,41 +259,86 @@ class OrderStateMachineAndRepositoryTests(unittest.TestCase):
 
     def test_pii_guard_blocks_and_redacts_passport_pan_and_cvv(self):
         fake_passport = 'E' + '12345678'
+        fake_passport_lower = 'e' + '12345678'
         fake_cvv = '842'
         samples = [
             {'passport_no': 'SYNTHETIC'},
+            {'guest_passport_no': 'SYNTHETIC'},
+            {'holder_passport': 'SYNTHETIC'},
             {'note': f'guest passport {fake_passport}'},
+            {'note': fake_passport_lower},
             {'note': f'card {VALID_TEST_PAN}'},
             {'note': f'cvv: {fake_cvv}'},
+            {'note': f'安全码: {fake_cvv}'},
+            {'note': f'安全码：{fake_cvv}'},
             {'cvv': fake_cvv},
+            {'raw': VALID_TEST_PAN.encode('ascii')},
+            {f'note_{fake_passport}': 'ok'},
         ]
         for sample in samples:
             with self.subTest(keys=tuple(sample)):
                 with self.assertRaises(SensitiveDataError) as ctx:
                     assert_no_sensitive_data(sample)
                 self.assertNotIn(fake_passport, str(ctx.exception))
+                self.assertNotIn(fake_passport_lower, str(ctx.exception))
                 self.assertNotIn(VALID_TEST_PAN, str(ctx.exception))
                 self.assertNotIn(fake_cvv, str(ctx.exception))
 
-        # Order creation refuses PII inside entitlement/disclosure snapshots.
+        # Benign keys containing substrings like 'pan' are not false-positived.
+        assert_no_sensitive_data({'company': 'Demo Co', 'participant_count': 2, 'panel': 'main'})
+
+        # Order creation refuses PII inside entitlement/disclosure snapshots; supplier_order_id checked too.
         repo = InMemoryOrderRepository()
         with self.assertRaises(SensitiveDataError):
             repo.create_order(_create_cmd(client_request_id='req-pii', entitlement_payload={'note': fake_passport}))
+        order, _ = repo.create_order(_create_cmd(client_request_id='req-sup-pii'), now=NOW)
+        repo.transition_order(order.order_id, OrderStatus.PAYMENT_PENDING, now=NOW)
+        repo.transition_order(order.order_id, OrderStatus.PAID, now=NOW)
+        repo.attempt_booking(order.order_id, now=NOW)
+        with self.assertRaises(SensitiveDataError):
+            repo.transition_order(order.order_id, OrderStatus.CONFIRMED, supplier_order_id=fake_passport, now=NOW)
 
         # Redaction masks raw secrets cleanly.
-        redacted = redact_for_log({'note': f'pp={fake_passport} card={VALID_TEST_PAN} cvv={fake_cvv}', 'passport': 'X'})
+        redacted = redact_for_log({
+            'note': f'pp={fake_passport_lower} card={VALID_TEST_PAN} 安全码={fake_cvv}',
+            'guest_passport_no': 'X',
+            'raw': VALID_TEST_PAN.encode('ascii'),
+        })
         rendered = json.dumps(redacted)
-        self.assertNotIn(fake_passport, rendered)
+        self.assertNotIn(fake_passport_lower, rendered)
         self.assertNotIn(VALID_TEST_PAN, rendered)
         self.assertNotIn(fake_cvv, rendered)
-        self.assertEqual(redacted['passport'], '[REDACTED]')
+        self.assertEqual(redacted['guest_passport_no'], '[REDACTED]')
+
+    def test_unpaid_failed_cannot_refund_and_refund_failure_restores_paid(self):
+        repo = InMemoryOrderRepository()
+        # Unpaid QUOTED -> FAILED -> REFUNDING must be blocked.
+        unpaid, _ = repo.create_order(_create_cmd(client_request_id='req-unpaid-fail'), now=NOW)
+        unpaid = repo.transition_order(unpaid.order_id, OrderStatus.FAILED, now=NOW)
+        self.assertEqual(unpaid.payment_status, PaymentStatus.FAILED)
+        with self.assertRaises(InvalidStateTransitionError):
+            repo.transition_order(unpaid.order_id, OrderStatus.REFUNDING, now=NOW)
+
+        # Paid order: REFUNDING -> FAILED must not leave dirty payment_status='REFUNDING'.
+        paid, _ = repo.create_order(_create_cmd(client_request_id='req-refund-fail'), now=NOW)
+        repo.transition_order(paid.order_id, OrderStatus.PAYMENT_PENDING, now=NOW)
+        repo.transition_order(paid.order_id, OrderStatus.PAID, now=NOW)
+        repo.attempt_booking(paid.order_id, now=NOW)
+        repo.transition_order(paid.order_id, OrderStatus.CONFIRMED, supplier_order_id='SUP-1', now=NOW)
+        paid = repo.transition_order(paid.order_id, OrderStatus.REFUNDING, now=NOW)
+        self.assertEqual(paid.payment_status, PaymentStatus.REFUNDING)
+        paid = repo.transition_order(paid.order_id, OrderStatus.FAILED, now=NOW)
+        self.assertEqual(paid.payment_status, PaymentStatus.PAID)
+        self.assertEqual(paid.refund_status, RefundStatus.FAILED)
 
 
 class LedgerServiceTests(unittest.TestCase):
     def test_append_only_reversal_and_credit_isolation(self):
-        ledger = LedgerService(InMemoryLedgerStore())
+        order_a = 'co_' + 'a' * 32
+        order_b = 'co_' + 'b' * 32
+        ledger = LedgerService(InMemoryLedgerStore(order_entities={order_a: 'HK', order_b: 'HK'}))
         original = ledger.record_commission_entry(
-            order_id='co_' + 'a' * 32,
+            order_id=order_a,
             contract_version='nuitee-2026-v1',
             eligible_base_minor=10000,
             currency='USD',
@@ -378,6 +423,95 @@ class LedgerServiceTests(unittest.TestCase):
         self.assertEqual(summary.settlement_net_received_minor, 675)
         self.assertEqual(summary.variance_minor, -25)  # exact bank fee gap
 
+    def test_reversal_bucket_isolation_entity_filter_partial_reversal_and_fx_rate(self):
+        hk_order = 'co_' + '1' * 32
+        us_order = 'co_' + '2' * 32
+        store = InMemoryLedgerStore(order_entities={hk_order: 'HK', us_order: 'US_NM'})
+        ledger = LedgerService(store)
+
+        credit = ledger.record_commission_entry(
+            order_id=hk_order,
+            contract_version='esim-2026-v1',
+            eligible_base_minor=5000,
+            currency='USD',
+            expected_commission_minor=500,
+            confirmed_commission_minor=500,
+            status='non_withdrawable_credit',
+            now=NOW,
+        )
+        ledger.reverse_commission_entry(credit.entry_id, now=NOW)
+
+        est = ledger.record_commission_entry(
+            order_id=hk_order,
+            contract_version='esim-2026-v1',
+            eligible_base_minor=10000,
+            currency='USD',
+            expected_commission_minor=1000,
+            confirmed_commission_minor=None,
+            status='estimated',
+            now=NOW,
+        )
+        # Reversing an entry with confirmed=None must reject non-null confirmed_reversal_minor.
+        with self.assertRaises(ValueError):
+            ledger.reverse_commission_entry(est.entry_id, confirmed_reversal_minor=500, now=NOW)
+        ledger.reverse_commission_entry(est.entry_id, now=NOW)
+
+        # US_NM USD commission must NOT bleed into HK reconciliation.
+        ledger.record_commission_entry(
+            order_id=us_order,
+            contract_version='affiliate-2026-v1',
+            eligible_base_minor=8000,
+            currency='USD',
+            expected_commission_minor=800,
+            confirmed_commission_minor=800,
+            status='payable',
+            now=NOW,
+        )
+        hk_summary = ledger.reconcile_summary(currency='USD', receiving_entity='HK')
+        self.assertEqual(hk_summary.commission_confirmed_cash_minor, 0)
+        self.assertEqual(hk_summary.non_withdrawable_credit_minor, 0)
+        self.assertEqual(hk_summary.commission_estimated_minor, 0)
+        self.assertEqual(hk_summary.commission_reversed_minor, -1500)
+        self.assertEqual(hk_summary.variance_minor, 0)
+
+        us_summary = ledger.reconcile_summary(currency='USD', legal_entity='US_NM')
+        self.assertEqual(us_summary.commission_confirmed_cash_minor, 800)
+
+        # Partial reversal omitting confirmed_reversal_minor on a confirmed entry must fail.
+        confirmed = ledger.record_commission_entry(
+            order_id=hk_order,
+            contract_version='hotel-2026-v1',
+            eligible_base_minor=10000,
+            currency='USD',
+            expected_commission_minor=1000,
+            confirmed_commission_minor=800,
+            status='locked',
+            now=NOW,
+        )
+        with self.assertRaises(ValueError):
+            ledger.reverse_commission_entry(
+                confirmed.entry_id,
+                expected_reversal_minor=500,
+                confirmed_reversal_minor=None,
+                now=NOW,
+            )
+
+        # Non-finite fx_rate values (Infinity / NaN) rejected as ValueError.
+        for bad_rate in ('Infinity', 'NaN', '-1', '0', 'not-a-number'):
+            with self.subTest(fx_rate=bad_rate), self.assertRaises(ValueError):
+                ledger.record_settlement_batch(
+                    receiving_entity='HK',
+                    payout_channel='stripe_hk',
+                    gross_payout_minor=100,
+                    currency='USD',
+                    fx_rate=bad_rate,
+                    statement_ref=f'BAD-{bad_rate}',
+                )
+
+        # Mismatched legal_entity vs receiving_entity rejected.
+        with self.assertRaises(ValueError):
+            ledger.reconcile_summary(currency='USD', receiving_entity='HK', legal_entity='US_NM')
+
 
 class DisclosureAndCartSplitTests(unittest.TestCase):
     def test_quote_expiry_and_fail_closed_verification(self):
@@ -402,6 +536,27 @@ class DisclosureAndCartSplitTests(unittest.TestCase):
         snap_ok = build_disclosure_snapshot(proven, now=NOW, locale='en')
         self.assertEqual(snap_ok['verified_status'], 'verified')
         self.assertEqual(snap_ok['partner_label'], 'Partner')
+
+        # Whitespace-only verified_source downgrades to 'unknown'.
+        blank_source = _quote(
+            verified_status='verified',
+            verified_source='   ',
+            verified_at=NOW - timedelta(minutes=2),
+        )
+        snap_blank = build_disclosure_snapshot(blank_source, now=NOW, locale='en')
+        self.assertEqual(snap_blank['verified_status'], 'unknown')
+        self.assertIsNone(snap_blank['verified_source'])
+
+        # Future verified_at and invalid amounts rejected explicitly.
+        with self.assertRaises(ValueError):
+            build_disclosure_snapshot(
+                _quote(verified_status='verified', verified_source='api', verified_at=NOW + timedelta(days=1)),
+                now=NOW,
+            )
+        with self.assertRaises(ValueError):
+            build_disclosure_snapshot(_quote(amount_minor=-100), now=NOW)
+        with self.assertRaises(ValueError):
+            build_disclosure_snapshot(_quote(amount_minor=100, taxes_and_fees_minor=101), now=NOW)
 
     def test_cross_entity_and_anti_unlicensed_bundling_cart_split(self):
         # Same seller/entity/currency, but lodging + tour -> MUST split without travel agency license.
@@ -485,31 +640,44 @@ class AffiliateEngineAndRouterTests(unittest.TestCase):
         self.assertFalse(degraded.affiliate_active)
         self.assertNotIn('EVIL', degraded.url)
 
+        # Without secret, make_anonymous_sub_id uses a fresh random nonce (never deterministic on low-entropy seeds).
+        s1 = make_anonymous_sub_id('user-1', 'klook', 'attraction_ticket', secret=None)
+        s2 = make_anonymous_sub_id('user-1', 'klook', 'attraction_ticket', secret=None)
+        self.assertNotEqual(s1, s2)
+        self.assertEqual(len(s1), 32)
+
     def test_official_only_blocks_palace_museum_and_encoded_bypasses(self):
         env = {
             registry.SWITCH_ENABLED: 'on',
             registry.SWITCH_AFFILIATE_ENABLED: 'on',
-            registry.SWITCH_SUPPLIERS_ENABLED: 'klook_affiliate,tripcom_affiliate',
+            registry.SWITCH_SUPPLIERS_ENABLED: 'klook_affiliate,tripcom_affiliate,travelpayouts',
             'CJ_AFFILIATE_KLOOK_ID': 'KLK-9988',
             'CJ_AFFILIATE_TRIPCOM_ID': 'TRIP-7766',
+            'CJ_AFFILIATE_TRAVELPAYOUTS_MARKER': 'TP-5544',
         }
         cases = [
-            dict(venue_id='beijing.palace-museum'),
-            dict(venue_name='故宫博物院'),
-            dict(venue_name='Forbidden City tour'),
-            dict(destination_url='https://www.trip.com/things-to-do/list?keyword=Palace%20Museum'),
-            dict(destination_url='https://www.klook.com/search/result/?query=%E6%95%85%E5%AE%AB'),
-            dict(venue_id='beijing.national-museum'),
-            dict(venue_name='中国国家博物馆'),
-            dict(venue_name='天安门广场'),
-            dict(venue_name='陕西历史博物馆'),
-            dict(venue_id='xian.shaanxi-history-museum'),
+            dict(partner_id='klook', venue_id='beijing.palace-museum'),
+            dict(partner_id='klook', venue_name='故宫博物院'),
+            dict(partner_id='klook', venue_name='Forbidden City tour'),
+            dict(partner_id='tripcom_ticket', destination_url='https://www.trip.com/things-to-do/list?keyword=Palace%20Museum'),
+            dict(partner_id='klook', destination_url='https://www.klook.com/search/result/?query=%E6%95%85%E5%AE%AB'),
+            dict(partner_id='klook', destination_url='https://www.klook.com/search/result/?query=%2525E6%252595%252585%2525E5%2525AE%2525AB'),
+            dict(partner_id='tripcom_ticket', destination_url='https://www.trip.com/things-to-do/list?keyword=Palace%252520Museum'),
+            dict(partner_id='klook', destination_url='https://www.klook.com/activity/123-palace_museum/'),
+            dict(partner_id='tripcom_ticket', destination_url='https://www.trip.com/things-to-do/list?keyword=forbidden_city'),
+            dict(partner_id='travelpayouts', destination_url='https://tp.media/r?u=https%3A%2F%2Fticket.dpm.org.cn%2F'),
+            dict(partner_id='klook', destination_url='https://www.klook.com/search/result/#palace%20museum'),
+            dict(partner_id='klook', venue_id='beijing.national-museum'),
+            dict(partner_id='klook', venue_name='中国国家博物馆'),
+            dict(partner_id='klook', venue_name='国博'),
+            dict(partner_id='klook', venue_name='天安门广场'),
+            dict(partner_id='klook', venue_name='陕西历史博物馆'),
+            dict(partner_id='klook', venue_id='xian.shaanxi-history-museum'),
         ]
         self.assertIn('beijing.palace-museum', OFFICIAL_ONLY_IDS)
         for case in cases:
             with self.subTest(case=case):
                 res = build_affiliate_link(
-                    partner_id='klook',
                     product_type='attraction_ticket',
                     env=env,
                     **case,
@@ -519,10 +687,33 @@ class AffiliateEngineAndRouterTests(unittest.TestCase):
                 self.assertEqual(res.partner_id, 'official')
                 self.assertNotIn('KLK-9988', res.url)
                 self.assertNotIn('TRIP-7766', res.url)
+                self.assertNotIn('TP-5544', res.url)
                 self.assertIsNotNone(res.official_guidance_zh)
 
-    def test_open_redirect_and_http_rejected(self):
-        for bad_url in ('http://www.klook.com/', 'https://evil.example.com/', 'javascript:alert(1)'):
+        # Foreign national museum is NOT falsely blocked as National Museum of China.
+        korea = build_affiliate_link(
+            partner_id='klook',
+            product_type='attraction_ticket',
+            venue_name='National Museum of Korea',
+            env=env,
+        )
+        self.assertFalse(korea.official_only)
+        self.assertTrue(korea.affiliate_active)
+
+    def test_open_redirect_http_userinfo_port_and_deep_encoding_rejected(self):
+        # 9-layer percent encoding hits the 8-round unquote cap and must fail closed.
+        deep_encoded = 'Palace Museum'
+        for _ in range(9):
+            deep_encoded = deep_encoded.replace('%', '%25').replace(' ', '%20')
+        bad_urls = (
+            'http://www.klook.com/',
+            'https://evil.example.com/',
+            'javascript:alert(1)',
+            'https://user:pass@www.klook.com/search/result/?query=Great+Wall',
+            'https://www.klook.com:8443/search/result/?query=Great+Wall',
+            f'https://www.klook.com/search/result/?query={deep_encoded}',
+        )
+        for bad_url in bad_urls:
             with self.subTest(url=bad_url), self.assertRaises(UnsafeDestinationError):
                 build_affiliate_link(partner_id='klook', product_type='attraction_ticket', destination_url=bad_url, env={})
 

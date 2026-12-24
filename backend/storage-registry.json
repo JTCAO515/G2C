@@ -1237,7 +1237,7 @@
       "id": "commerce-orders",
       "owner": "ADR-0018 Wave C1 (#3628) commerce line; cleanup CJ-024",
       "objects": [
-        "commerce_orders"
+        "cj_commerce_orders"
       ],
       "source": "backend/migrations/0078_commerce_core.sql",
       "status": "candidate_or_local_only; production_not_provisioned; CJ_COMMERCE_ENABLED default off; staged outside stores[] until Wave C2 activation adds business/commerce-orders to deploy/hk/configuration.py inventory",
@@ -1259,16 +1259,16 @@
       "id": "commerce-commission-ledger",
       "owner": "ADR-0018 Wave C1 (#3628) commerce line",
       "objects": [
-        "commerce_commission_ledger"
+        "cj_commerce_commission_ledger"
       ],
       "source": "backend/migrations/0078_commerce_core.sql",
       "status": "candidate_or_local_only; production_not_provisioned; CJ_COMMERCE_ENABLED default off",
-      "principal_binding": "Foreign key to commerce_orders(order_id) ON DELETE RESTRICT; runtime SELECT/INSERT only on own non-retired orders; append-only trigger forbids UPDATE/DELETE/TRUNCATE",
+      "principal_binding": "Foreign key to cj_commerce_orders(order_id) ON DELETE RESTRICT; runtime SELECT/INSERT only on own non-retired orders; append-only trigger forbids UPDATE/DELETE/TRUNCATE",
       "sensitive_fields": [
         "None (no PII): contract_version, anonymous hex sub_id digest, eligible_base_minor, expected/confirmed commission amounts, currency, status (including non_withdrawable_credit isolated from cash), adjustment_ref"
       ],
       "retention": "Statutory partner-earnings audit ledger; strictly append-only (reversals insert negative entries referencing adjustment_ref)",
-      "cleanup_hook": "None needed: contains zero PII; remains intact after account erasure anonymizes parent commerce_orders row",
+      "cleanup_hook": "None needed: contains zero PII; remains intact after account erasure anonymizes parent cj_commerce_orders row",
       "restore_fence": "Append-only trigger and ON DELETE RESTRICT preserve historical entries on restore",
       "owner_line": "commerce line",
       "retention_category": "statutory_financial_ledger",
@@ -1278,7 +1278,7 @@
       "id": "commerce-settlement-batches",
       "owner": "ADR-0018 Wave C1 (#3628) commerce line",
       "objects": [
-        "commerce_settlement_batches"
+        "cj_commerce_settlement_batches"
       ],
       "source": "backend/migrations/0078_commerce_core.sql",
       "status": "candidate_or_local_only; production_not_provisioned; finance/operator only",
@@ -1296,7 +1296,7 @@
       "id": "commerce-affiliate-clicks",
       "owner": "ADR-0018 Wave C1 (#3628) commerce line",
       "objects": [
-        "commerce_affiliate_clicks"
+        "cj_commerce_affiliate_clicks"
       ],
       "source": "backend/migrations/0078_commerce_core.sql",
       "status": "candidate_or_local_only; production_not_provisioned; CJ_COMMERCE_AFFILIATE_ENABLED default off",
