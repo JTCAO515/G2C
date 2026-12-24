@@ -213,13 +213,32 @@ public struct PrivacyNoticeView: View {
     /// By default it follows `showsSupportLink`: Lio's Me opens this page without the Support link and gets the Lio
     /// style; the engineering shell, which links on to Support, keeps the system look.
     let lioStyled: Bool
-    public init(language: ShellLanguage, showsSupportLink: Bool = true, lioStyled: Bool? = nil) {
+    /// Optional release metadata shown when opened from a privacy policy update prompt (#2947).
+    let release: PrivacyPolicyRelease?
+    public init(language: ShellLanguage, showsSupportLink: Bool = true, lioStyled: Bool? = nil,
+                release: PrivacyPolicyRelease? = nil) {
         self.language = language
         self.showsSupportLink = showsSupportLink
         self.lioStyled = lioStyled ?? !showsSupportLink
+        self.release = release
     }
     public var body: some View {
         List {
+            if let release {
+                Section {
+                    Text(PrivacySummary.releaseHeading(language, release: release))
+                        .font(.subheadline.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("privacy.summary.release")
+                    if PrivacySummary.shouldShowReleaseMismatchNote(for: release) {
+                        Text(releaseMismatchText(release))
+                            .font(.footnote)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("privacy.summary.release-note")
+                    }
+                }
+                .modifier(LioPrivacyRow(on: lioStyled))
+            }
             Section {
                 Text(PrivacySummary.operatorLine(language))
                     .fixedSize(horizontal: false, vertical: true)
@@ -270,6 +289,13 @@ public struct PrivacyNoticeView: View {
     private var introText: AttributedString {
         let intro = PrivacySummary.intro(language)
         var text = AttributedString(intro)
+        if let range = text.range(of: PrivacySummary.policyURL), let url = URL(string: PrivacySummary.policyURL) {
+            text[range].link = url
+        }
+        return text
+    }
+    private func releaseMismatchText(_ release: PrivacyPolicyRelease) -> AttributedString {
+        var text = AttributedString(PrivacySummary.releaseMismatchNote(language, release: release))
         if let range = text.range(of: PrivacySummary.policyURL), let url = URL(string: PrivacySummary.policyURL) {
             text[range].link = url
         }

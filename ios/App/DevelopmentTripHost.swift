@@ -2227,6 +2227,9 @@ private func developmentCleanupHash(_ value: Data) -> String {
                 LioNationalityStore.erase(account: scope.account.uuidString)
                 try LioLocationConsentStore.eraseWithdrawal(environment: scope.environment, account: scope.account)
                 LioWakeReceipt().erase(for: .init(environment: scope.environment, account: scope.account))
+                PrivacyPolicyVersionStore().erase(
+                    for: PrivacyPolicyVersionPolicy.accountKey(environment: scope.environment, account: scope.account)
+                )
                 // #1689 / #1922: the sight booking reminders this account set, waiting and shown; other notifications,
                 // other accounts' reminders and reminders set before #1922 stay.
                 // The lists were read asynchronously before this step (`reminderSnapshot`); none read: unknown.
@@ -2276,6 +2279,10 @@ private func developmentCleanupHash(_ value: Data) -> String {
                 let wakeScope = LioWakeReceipt.Scope(environment: scope.environment, account: scope.account)
                 wakeReceipt.erase(for: wakeScope)
                 try wakeReceipt.requireAbsent(for: wakeScope)
+                let privacyPolicyStore = PrivacyPolicyVersionStore()
+                let privacyPolicyKey = PrivacyPolicyVersionPolicy.accountKey(environment: scope.environment, account: scope.account)
+                privacyPolicyStore.erase(for: privacyPolicyKey)
+                try privacyPolicyStore.requireAbsent(for: privacyPolicyKey)
                 // A fresh snapshot (a resumed cleanup) that still lists a sight reminder removes it and leaves
                 // the step unknown, so the next pass reads again; the workflow also re-reads before the receipt.
                 let reminders = LioAttractionReminderScope(account: scope.account.uuidString)
