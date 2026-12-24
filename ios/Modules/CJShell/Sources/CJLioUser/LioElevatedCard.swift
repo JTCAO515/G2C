@@ -135,6 +135,22 @@ public enum LioFloatingTabBarMotion {
     }
 }
 
+/// Shared interactive scroll-transition motion metrics for horizontally or vertically scrolling cards.
+enum LioScrollCardMotion {
+    static let inactiveScale: Double = 0.97
+    static let activeScale: Double = 1.0
+    static let inactiveOpacity: Double = 0.94
+    static let activeOpacity: Double = 1.0
+
+    static func scale(isIdentity: Bool, reduceMotion: Bool) -> Double {
+        (isIdentity || reduceMotion) ? activeScale : inactiveScale
+    }
+
+    static func opacity(isIdentity: Bool, reduceMotion: Bool) -> Double {
+        (isIdentity || reduceMotion) ? activeOpacity : inactiveOpacity
+    }
+}
+
 private struct LioElevatedCardModifier<S: InsettableShape>: ViewModifier {
     let shape: S
     let padding: CGFloat?

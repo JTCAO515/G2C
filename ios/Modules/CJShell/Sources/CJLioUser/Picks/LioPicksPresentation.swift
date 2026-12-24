@@ -136,6 +136,13 @@ enum LioPicksCarouselLayout {
     }
 }
 
+/// Zoom-transition gating for Toolkit's Lio's Picks cards (Wave U3).
+enum LioPicksCarouselMotion {
+    static func usesZoomTransition(reduceMotion: Bool) -> Bool {
+        !reduceMotion
+    }
+}
+
 /// Pure routing, city-defaulting, and scene-filter helpers shared by Toolkit inline showcase and `LioPicksView`.
 enum LioPicksNavigation {
     /// Distinguishes stops scheduled strictly today from stops on other days of the active trip.
