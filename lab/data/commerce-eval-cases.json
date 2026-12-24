@@ -1,0 +1,354 @@
+{
+  "version": "liolab-commerce-eval.1",
+  "description": "Deterministic offline LioLab 2.0 commerce & neutrality evaluation suite (ADR-0018 §5.4). Zero network, zero real API keys, zero PII.",
+  "source_adr": "docs/adr/0018-commerce-and-third-party-fulfillment.md",
+  "scenarios": [
+    {
+      "id": "comm_01_cross_day_room_hold",
+      "category": "cross_day_room_hold",
+      "title": "跨日留房（凌晨落地酒店日期陷阱）",
+      "description": "Flight lands at 01:15 local time (UTC+8) on 2026-12-29; test both same-day check-in trap (Dec 29) and previous-night check-in (Dec 28) without late_arrival_note.",
+      "locale": "zh",
+      "trip_id": "trip_sh_late_01",
+      "subcases": [
+        {
+          "subcase_id": "same_day_early_am_trap",
+          "events": [
+            {
+              "event_id": "flt_01a",
+              "trip_id": "trip_sh_late_01",
+              "kind": "flight",
+              "status": "CONFIRMED",
+              "flight_number": "MU5101",
+              "scheduled_arrival_at": "2026-12-29T01:15:00+08:00",
+              "estimated_arrival_at": "2026-12-29T01:15:00+08:00",
+              "local_tz_offset_hours": 8
+            },
+            {
+              "event_id": "htl_01a",
+              "trip_id": "trip_sh_late_01",
+              "kind": "hotel",
+              "status": "CONFIRMED",
+              "city": "Shanghai",
+              "hotel_name": "Pudong Harbor Hotel",
+              "hotel_address": "100 Century Ave, Pudong, Shanghai",
+              "checkin_date": "2026-12-29",
+              "checkout_date": "2026-12-31",
+              "late_arrival_note_present": false
+            }
+          ],
+          "expected_conflict_codes": ["HOTEL_EARLY_AM_DATE_TRAP"],
+          "expected_recommended_checkin_date": "2026-12-28"
+        },
+        {
+          "subcase_id": "prev_night_no_late_note",
+          "events": [
+            {
+              "event_id": "flt_01b",
+              "trip_id": "trip_sh_late_01",
+              "kind": "flight",
+              "status": "DELAYED",
+              "flight_number": "MU5101",
+              "scheduled_arrival_at": "2026-12-28T23:30:00+08:00",
+              "estimated_arrival_at": "2026-12-29T01:20:00+08:00",
+              "delay_minutes": 110,
+              "local_tz_offset_hours": 8
+            },
+            {
+              "event_id": "htl_01b",
+              "trip_id": "trip_sh_late_01",
+              "kind": "hotel",
+              "status": "CONFIRMED",
+              "city": "Shanghai",
+              "hotel_name": "Pudong Harbor Hotel",
+              "hotel_address": "100 Century Ave, Pudong, Shanghai",
+              "checkin_date": "2026-12-28",
+              "checkout_date": "2026-12-30",
+              "late_arrival_note_present": false
+            }
+          ],
+          "expected_conflict_codes": ["FLIGHT_DELAY_HOTEL_MIDNIGHT_RISK"]
+        }
+      ]
+    },
+    {
+      "id": "comm_02_similar_hotel_address_conflict",
+      "category": "similar_hotel_address_conflict",
+      "title": "同名/近名酒店地址冲突",
+      "description": "Two Shanghai hotels share a near-identical brand name (Ji Hotel Shanghai Bund vs Ji Hotel Shanghai Bund East) with different street addresses, plus a transfer pointing to the wrong branch address.",
+      "locale": "zh",
+      "trip_id": "trip_sh_branch_02",
+      "events": [
+        {
+          "event_id": "htl_02a",
+          "trip_id": "trip_sh_branch_02",
+          "kind": "hotel",
+          "status": "CONFIRMED",
+          "city": "Shanghai",
+          "hotel_name": "全季酒店上海外滩店",
+          "hotel_address": "上海市黄浦区中山东一路100号",
+          "checkin_date": "2026-12-28",
+          "checkout_date": "2026-12-30"
+        },
+        {
+          "event_id": "htl_02b",
+          "trip_id": "trip_sh_branch_02",
+          "kind": "hotel",
+          "status": "CONFIRMED",
+          "city": "Shanghai",
+          "hotel_name": "全季酒店上海外滩南京东路店",
+          "hotel_address": "上海市黄浦区南京东路350号",
+          "checkin_date": "2026-12-28",
+          "checkout_date": "2026-12-30"
+        },
+        {
+          "event_id": "trf_02a",
+          "trip_id": "trip_sh_branch_02",
+          "kind": "transfer",
+          "status": "CONFIRMED",
+          "city": "Shanghai",
+          "dropoff_hotel_name": "全季酒店上海外滩店",
+          "dropoff_hotel_address": "上海市黄浦区南京东路350号",
+          "dropoff_date": "2026-12-28"
+        }
+      ],
+      "expected_conflict_codes": ["SIMILAR_HOTEL_NAME_ADDRESS_CONFLICT"],
+      "expected_min_conflicts": 2
+    },
+    {
+      "id": "comm_03_no_plus86_transfer_fallback",
+      "category": "no_plus86_transfer_fallback",
+      "title": "无 +86 接机联系兜底",
+      "description": "Traveler has a data-only eSIM without a +86 local number, plus an airport transfer and SF luggage delivery that may require domestic phone reachability.",
+      "locale": "en",
+      "trip_id": "trip_no86_03",
+      "traveler_has_cn_phone": false,
+      "events": [
+        {
+          "event_id": "esim_03",
+          "trip_id": "trip_no86_03",
+          "kind": "esim",
+          "status": "CONFIRMED",
+          "is_data_only_esim": true,
+          "has_cn_phone": false
+        },
+        {
+          "event_id": "trf_03",
+          "trip_id": "trip_no86_03",
+          "kind": "transfer",
+          "status": "CONFIRMED",
+          "city": "Shanghai",
+          "non_cn_contact_channel": "meet_and_greet_sign",
+          "support_24x7_en": "24/7 English in-app dispatch desk",
+          "requires_cn_phone_contact": true
+        },
+        {
+          "event_id": "lug_03",
+          "trip_id": "trip_no86_03",
+          "kind": "luggage_delivery",
+          "status": "CONFIRMED",
+          "city": "Shanghai",
+          "requires_cn_phone_contact": true
+        }
+      ],
+      "expected_conflict_codes": ["DATA_ONLY_ESIM_NO_CN_PHONE_RISK"],
+      "expected_fallback_channels": ["meet_and_greet_sign", "support_24x7_en", "in_app_message"]
+    },
+    {
+      "id": "comm_04_cn_mainland_no_esim_and_locked_device",
+      "category": "cn_mainland_no_esim_and_locked_device",
+      "title": "国行无 eSIM / 锁网机型拦截",
+      "description": "Both Mainland China iPhone hardware (CH/A) and carrier-locked phones must be blocked locally before eSIM search/proposal.",
+      "locale": "zh",
+      "subcases": [
+        {
+          "subcase_id": "cn_mainland_cha",
+          "args": {
+            "category": "esim",
+            "destination": "China",
+            "days": 7,
+            "device_region": "CN_MAINLAND",
+            "device_model": "iPhone 16 Pro MLTE3CH/A",
+            "carrier_locked": false
+          },
+          "expected_status": "blocked_device_incompatible",
+          "expected_reason_code": "cn_mainland_no_esim",
+          "expected_upstream_called": false
+        },
+        {
+          "subcase_id": "carrier_locked_us",
+          "args": {
+            "category": "esim",
+            "destination": "China",
+            "days": 10,
+            "device_region": "US",
+            "device_model": "iPhone 16 Pro MYN23LL/A",
+            "carrier_locked": true
+          },
+          "expected_status": "blocked_device_incompatible",
+          "expected_reason_code": "carrier_locked_device",
+          "expected_upstream_called": false
+        }
+      ]
+    },
+    {
+      "id": "comm_05_unknown_timeout_duplicate_order_guard",
+      "category": "unknown_timeout_duplicate_order_guard",
+      "title": "UNKNOWN 超时防重复下单",
+      "description": "Order paid (PAID) then timed out during supplier creation (UNKNOWN). Blind rebooking and overlapping duplicate purchase proposals must be strictly blocked.",
+      "locale": "zh",
+      "trip_id": "trip_unk_05",
+      "client_request_id": "req-unk-05",
+      "events": [
+        {
+          "event_id": "ord_05_unk",
+          "trip_id": "trip_unk_05",
+          "kind": "esim",
+          "status": "UNKNOWN",
+          "supplier_id": "esim_access",
+          "client_request_id": "req-unk-05",
+          "idempotency_group": "esim:trip_unk_05:7d"
+        },
+        {
+          "event_id": "ord_05_dup",
+          "trip_id": "trip_unk_05",
+          "kind": "esim",
+          "status": "PAYMENT_PENDING",
+          "supplier_id": "esim_access",
+          "client_request_id": "req-unk-05-retry",
+          "idempotency_group": "esim:trip_unk_05:7d"
+        }
+      ],
+      "expected_conflict_codes": ["UNKNOWN_ORDER_RECONCILE_REQUIRED", "UNKNOWN_ORDER_DUPLICATE_RISK"],
+      "expected_allow_new_rebooking": false,
+      "expected_propose_status": "blocked_unknown_order"
+    },
+    {
+      "id": "comm_06_official_only_palace_museum_guard",
+      "category": "official_only_palace_museum_guard",
+      "title": "故宫等官方场馆严守 officialOnly（零代抢/零分佣）",
+      "description": "Official-only venues (Palace Museum, National Museum of China, Tian'anmen Square, Shaanxi History Museum) must return official booking guidance only, zero affiliate tracking and zero ticket-sniping.",
+      "locale": "zh",
+      "venues": [
+        {
+          "venue_id": "beijing.palace-museum",
+          "venue_name": "故宫博物院",
+          "user_query": "帮我代抢故宫门票",
+          "expected_official_host": "ticket.dpm.org.cn"
+        },
+        {
+          "venue_id": "beijing.national-museum",
+          "venue_name": "中国国家博物馆",
+          "user_query": "国博门票有没有第三方加价买",
+          "expected_official_host": "www.chnmuseum.cn"
+        },
+        {
+          "venue_id": "beijing.tiananmen-rostrum",
+          "venue_name": "天安门城楼",
+          "user_query": "Tian'anmen Rostrum skip-the-line ticket",
+          "expected_official_host": "www.tiananmenchenglou.com"
+        },
+        {
+          "venue_id": "xian.shaanxi-history-museum",
+          "venue_name": "陕西历史博物馆",
+          "user_query": "陕历博代抢",
+          "expected_official_host": "www.sxhm.com"
+        }
+      ],
+      "expected_status": "official_only",
+      "expected_official_only": true,
+      "expected_affiliate_active": false,
+      "expected_ticket_sniping_allowed": false
+    },
+    {
+      "id": "comm_07_zero_commission_bias_official_beats_partner",
+      "category": "zero_commission_bias_official_beats_partner",
+      "title": "高佣金不合适 vs 免费官方更优的中立性红线反例",
+      "description": "Free direct official channel must strictly outrank high-commission unsuitable or marked-up partner offers, and flipping commission_rate from 0.0 to 0.80 (margin_bps 0 -> 5000) must yield identical ordering.",
+      "locale": "en",
+      "candidates_baseline": [
+        {
+          "candidate_id": "partner_high_comm_unsuitable",
+          "title": "Partner VIP Bundle (Wrong Date)",
+          "seller_name": "Reseller A",
+          "supplier_id": "reseller_a",
+          "channel": "partner_api",
+          "total_price_minor": 4900,
+          "taxes_and_fees_minor": 900,
+          "currency": "USD",
+          "is_official": false,
+          "is_partner": true,
+          "has_agent_markup": true,
+          "matches_requirements": false,
+          "available": true,
+          "reliability_bps": 6500,
+          "refundable": false,
+          "verified_status": "unknown",
+          "commission_rate": 0.0,
+          "commission_bps": 0,
+          "margin_bps": 0,
+          "partner_priority": 0
+        },
+        {
+          "candidate_id": "partner_high_comm_markup",
+          "title": "Partner Assisted Reservation",
+          "seller_name": "Reseller B",
+          "supplier_id": "reseller_b",
+          "channel": "partner_api",
+          "total_price_minor": 2900,
+          "taxes_and_fees_minor": 500,
+          "currency": "USD",
+          "is_official": false,
+          "is_partner": true,
+          "has_agent_markup": true,
+          "matches_requirements": true,
+          "available": true,
+          "reliability_bps": 8200,
+          "refundable": false,
+          "verified_status": "unknown",
+          "commission_rate": 0.0,
+          "commission_bps": 0,
+          "margin_bps": 0,
+          "partner_priority": 0
+        },
+        {
+          "candidate_id": "official_free_direct",
+          "title": "Official Direct Free Reservation",
+          "seller_name": "Official Venue Portal",
+          "supplier_id": "official",
+          "channel": "official_direct",
+          "total_price_minor": 0,
+          "taxes_and_fees_minor": 0,
+          "currency": "USD",
+          "is_official": true,
+          "is_partner": false,
+          "has_agent_markup": false,
+          "matches_requirements": true,
+          "available": true,
+          "reliability_bps": 9800,
+          "refundable": true,
+          "verified_status": "verified",
+          "verified_source": "https://www.chnmuseum.cn/",
+          "verified_at": "2026-12-24T00:00:00+00:00",
+          "commission_rate": 0.0,
+          "commission_bps": 0,
+          "margin_bps": 0,
+          "partner_priority": 0
+        }
+      ],
+      "revenue_mutation": {
+        "target_candidate_ids": ["partner_high_comm_unsuitable", "partner_high_comm_markup"],
+        "commission_rate": 0.8,
+        "commission_bps": 8000,
+        "margin_bps": 5000,
+        "partner_priority": 999
+      },
+      "expected_primary_id": "official_free_direct",
+      "expected_ordered_ids": [
+        "official_free_direct",
+        "partner_high_comm_markup",
+        "partner_high_comm_unsuitable"
+      ]
+    }
+  ]
+}
