@@ -72,6 +72,7 @@ struct LioMedicalCardView: View {
         }
         .tint(LioTheme.ink)
         .privacySensitive()
+        .lioShowCardAutoBrightness(isPresented: showCard && draft != nil && storage.isCurrent() && scenePhase == .active)
         .task { load() }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active {
