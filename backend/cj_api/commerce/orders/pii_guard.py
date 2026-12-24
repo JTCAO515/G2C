@@ -57,10 +57,32 @@ def _is_valid_telecom_iccid(key: str, value: Any) -> bool:
 _CAMEL_BOUNDARY_1 = re.compile(r'([A-Z]+)([A-Z][a-z])')
 _CAMEL_BOUNDARY_2 = re.compile(r'([a-z0-9])([A-Z])')
 
+_DOB_KEY_RE = re.compile(
+    r'(?i)(?:^|[_.\s-])(?:'
+    r'dob(?:_(?:year|yr|month|day|str|date|value))?|'
+    r'date_?of_?birth|'
+    r'birth_?(?:date|day|year|yr|month)|'
+    r'birthday|born_?on|year_?of_?birth|yob'
+    r')(?:$|[_.\s-])'
+)
+
+
+def normalize_key_snake(raw_key: str) -> str:
+    """Normalize a mapping key from camelCase / kebab-case to lowercase snake_case."""
+    stripped = raw_key.strip().replace('-', '_')
+    return _CAMEL_BOUNDARY_2.sub(r'\1_\2', _CAMEL_BOUNDARY_1.sub(r'\1_\2', stripped)).lower()
+
+
+def is_dob_key(raw_key: str) -> bool:
+    """Return True if a key name refers to date of birth or birth year after camelCase normalization."""
+    lower = raw_key.strip().lower()
+    snake = normalize_key_snake(raw_key)
+    return bool(_DOB_KEY_RE.search(lower) or _DOB_KEY_RE.search(snake))
+
 
 def _is_sensitive_key(key_str: str) -> bool:
     raw = key_str.strip()
-    snake = _CAMEL_BOUNDARY_2.sub(r'\1_\2', _CAMEL_BOUNDARY_1.sub(r'\1_\2', raw)).lower()
+    snake = normalize_key_snake(raw)
     lower = raw.lower()
     return (
         lower in _SENSITIVE_KEY_NAMES
