@@ -52,10 +52,10 @@ enum LioHotelForeignGuestVerification: Equatable, Sendable {
         case let .verified(source, date):
             language.text(
                 "Foreign Guests: Verified (\(source), \(date))",
-                "外宾接待：已核实（\(source)，\(date)）"
+                "外宾接待：已确认（\(source)，\(date)）"
             )
         case .unknown:
-            language.text("Foreign Guests: Unknown", "外宾接待：未知")
+            language.text("Foreign Guests: Unconfirmed", "外宾接待：待确认")
         }
     }
 
@@ -416,7 +416,7 @@ struct LioHotelL2CheckoutSheet: View {
                 .fixedSize(horizontal: false, vertical: true)
             Text(language.text(
                 "Go2China does not collect raw payment card numbers or passport numbers in this screen.",
-                "Go2China 不在此界面收集原始银行卡号、CVV 或护照号。"
+                "Go2China 不在此界面收集银行卡号、CVV 或护照号。"
             ))
             .font(.caption2)
             .foregroundStyle(LioTheme.inkSecondary)
@@ -491,18 +491,18 @@ struct LioHotelL2CheckoutSheet: View {
                         isWorking = false
                     }
                 } label: {
-                    Label(language.text("Check booking status", "核实订单状态"), systemImage: "arrow.clockwise")
+                    Label(language.text("Check booking status", "刷新订单状态"), systemImage: "arrow.clockwise")
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(LioSecondaryButtonStyle())
                 .disabled(isWorking)
-                .accessibilityIdentifier("lio.hotel-l2.reconcile")
+                .accessibilityIdentifier("lio.hotel-l2.refresh-status")
             }
         }
         .padding(LioTheme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
-        .accessibilityIdentifier("lio.hotel-l2.unknown-banner")
+        .accessibilityIdentifier("lio.hotel-l2.pending-banner")
     }
 
     private var paidNotConfirmedCard: some View {
@@ -575,7 +575,7 @@ struct LioHotelL2CheckoutSheet: View {
 
     private func submitTitle(expired: Bool) -> String {
         if state.orderStatus.isUnknown {
-            return language.text("Locked while verifying booking", "核实中，已锁定防重复下单")
+            return language.text("Locked while verifying booking", "确认中，已锁定防重复下单")
         }
         if state.orderStatus == .confirmed {
             return language.text("Booking confirmed", "预订已确认")

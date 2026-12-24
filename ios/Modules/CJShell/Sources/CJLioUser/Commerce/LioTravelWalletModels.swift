@@ -14,13 +14,28 @@ enum LioCommerceOrderStatus: String, CaseIterable, Codable, Identifiable, Sendab
     case paid = "PAID"
     case booking = "BOOKING"
     case confirmed = "CONFIRMED"
-    case unknown = "UNKNOWN"
+    case unknown
     case failed = "FAILED"
     case refunding = "REFUNDING"
     case refunded = "REFUNDED"
     case partiallyRefunded = "PARTIALLY_REFUNDED"
 
-    var id: String { rawValue }
+    var wireValue: String { rawValue.uppercased() }
+    var id: String { wireValue }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let raw = try container.decode(String.self).trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        guard let matched = Self.allCases.first(where: { $0.wireValue == raw }) else {
+            throw DecodingError.dataCorruptedError(in: container, debugDescription: "Unsupported order status")
+        }
+        self = matched
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(wireValue)
+    }
 
     /// Strict confirmation check: `PAID`, `PAYMENT_PENDING`, `BOOKING`, and `UNKNOWN` all return `false`.
     var isConfirmed: Bool {
@@ -49,7 +64,7 @@ enum LioCommerceOrderStatus: String, CaseIterable, Codable, Identifiable, Sendab
         case .paid: language.text("Paid (awaiting booking)", "已支付（待供应商确认）")
         case .booking: language.text("Confirming booking", "正在向供应商下单")
         case .confirmed: language.text("Confirmed", "已确认")
-        case .unknown: language.text("Verifying booking", "核实预订中")
+        case .unknown: language.text("Verifying booking", "确认预订中")
         case .failed: language.text("Failed", "未成功")
         case .refunding: language.text("Refunding", "退款中")
         case .refunded: language.text("Refunded", "已退款")
@@ -60,7 +75,7 @@ enum LioCommerceOrderStatus: String, CaseIterable, Codable, Identifiable, Sendab
     static func unknownHoldMessage(_ language: LioLanguage) -> String {
         language.text(
             "Payment received. Verifying your booking — please do not purchase again.",
-            "已收到支付结果，正在核实预订，请勿重复购买。"
+            "已收到支付结果，正在等待供应商确认，请勿重复购买。"
         )
     }
 

@@ -77,7 +77,7 @@ struct LioCommerceC3Tests {
         #expect(verified == .verified(source: "Nuitee Property Policy", date: "2026-12-20"))
         #expect(verified.isVerified)
         #expect(verified.badgeText(.english) == "Foreign Guests: Verified (Nuitee Property Policy, 2026-12-20)")
-        #expect(verified.badgeText(.chinese) == "外宾接待：已核实（Nuitee Property Policy，2026-12-20）")
+        #expect(verified.badgeText(.chinese) == "外宾接待：已确认（Nuitee Property Policy，2026-12-20）")
 
         // Missing source or date unconditionally degrades to Unknown.
         let missingSource = LioHotelForeignGuestVerification.resolve(
@@ -124,7 +124,7 @@ struct LioCommerceC3Tests {
         for candidate in [missingSource, blankSource, missingDate, blankDate, unknownStatus, notAcceptedWithoutProof, notAcceptedWithProof, piiSource] {
             #expect(candidate == .unknown)
             #expect(!candidate.isVerified)
-            #expect(candidate.badgeText(.english) == "Foreign Guests: Unknown")
+            #expect(candidate.badgeText(.english) == "Foreign Guests: Unconfirmed")
             #expect(candidate.badgeText(.chinese) == "外宾接待：未知")
         }
         // Verify backward-compatible LioHotelOffer property and L2 quote attachment.
@@ -546,7 +546,7 @@ struct LioCommerceC3Tests {
         #expect(unknownReceipt.blocksRepurchase)
         #expect(!unknownReceipt.status.isConfirmed)
         #expect(unknownReceipt.allowsRefundLookupWithoutSubscription)
-        #expect(LioCommerceOrderStatus.unknownHoldMessage(.chinese) == "已收到支付结果，正在核实预订，请勿重复购买。")
+        #expect(LioCommerceOrderStatus.unknownHoldMessage(.chinese) == "已收到支付结果，正在等待供应商确认，请勿重复购买。")
 
         let paidReceipt = LioWalletReceiptRecord(
             orderID: "ord-rcpt-paid",

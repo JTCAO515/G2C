@@ -186,7 +186,7 @@ struct LioTravelWalletView: View {
         .padding(LioTheme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .meGlassCard()
-        .accessibilityIdentifier("lio.travel-wallet.unknown-warning")
+        .accessibilityIdentifier("lio.travel-wallet.pending-warning")
     }
 
     // MARK: - 1. My eSIM
@@ -420,7 +420,7 @@ struct LioTravelWalletView: View {
                             .font(.footnote)
                             .foregroundStyle(LioTheme.inkSecondary)
                         Text(language.text(
-                            "Pickup: \(waybill.pickupWindowLabel) · Delivery: \(waybill.promisedDeliveryLabel)",
+                            "Pickup: \(waybill.pickupWindowLabel) · Drop-off: \(waybill.promisedDeliveryLabel)",
                             "取件：\(waybill.pickupWindowLabel) · 预计送达：\(waybill.promisedDeliveryLabel)"
                         ))
                         .font(.footnote)
@@ -428,7 +428,7 @@ struct LioTravelWalletView: View {
                         if !waybill.isDeliveryBeforeCheckoutVerified {
                             Label(
                                 language.text(
-                                    "Warning: Delivery before hotel checkout is not verified.",
+                                    "Warning: Drop-off before hotel checkout is not confirmed.",
                                     "告警：尚未确认可在退房前送达，请核对取送时间。"
                                 ),
                                 systemImage: "exclamationmark.triangle.fill"
@@ -436,7 +436,7 @@ struct LioTravelWalletView: View {
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(LioTheme.vermilion)
                             .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityIdentifier("lio.travel-wallet.waybill.delivery-warning.\(waybill.orderID)")
+                            .accessibilityIdentifier("lio.travel-wallet.waybill.dropoff-warning.\(waybill.orderID)")
                         }
                         if waybill.isPrivacySafe {
                             Label(LioTravelWalletCopy.sfPrivacyNotice(language), systemImage: "lock.shield")
@@ -535,76 +535,76 @@ struct LioTravelWalletView: View {
     private var receiptsSection: some View {
         section(title: language.text("Receipts & refunds", "收据与售后退款"), symbol: "doc.text") {
             VStack(spacing: LioTheme.Spacing.xs) {
-                ForEach(snapshot.receipts) { receipt in
+                ForEach(snapshot.receipts) { entry in
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                         HStack(alignment: .firstTextBaseline) {
-                            Text(verbatim: receipt.title)
+                            Text(verbatim: entry.title)
                                 .font(.headline)
                             Spacer(minLength: 8)
-                            orderStatusChip(receipt.status)
+                            orderStatusChip(entry.status)
                         }
-                        Text(verbatim: "\(receipt.categoryLabel) · \(receipt.formattedGrossAmount)")
+                        Text(verbatim: "\(entry.categoryLabel) · \(entry.formattedGrossAmount)")
                             .font(.subheadline.monospacedDigit())
                         Text(language.text(
-                            "Merchant of Record: \(receipt.merchantOfRecord) · Entity: \(receipt.legalEntity)",
-                            "收款方（MoR）：\(receipt.merchantOfRecord) · 主体：\(receipt.legalEntity)"
+                            "Merchant of Record: \(entry.merchantOfRecord) · Entity: \(entry.legalEntity)",
+                            "收款方（MoR）：\(entry.merchantOfRecord) · 主体：\(entry.legalEntity)"
                         ))
                         .font(.caption)
                         .foregroundStyle(LioTheme.inkSecondary)
-                        Text(language.text("Order ID: \(receipt.orderID)", "订单号：\(receipt.orderID)"))
+                        Text(language.text("Order ID: \(entry.orderID)", "订单号：\(entry.orderID)"))
                             .font(.caption.monospaced())
                             .foregroundStyle(LioTheme.inkSecondary)
-                        if receipt.refundedAmountMinor > 0 {
+                        if entry.refundedAmountMinor > 0 {
                             Text(language.text(
-                                "Refunded: \(receipt.formattedRefundedAmount)",
-                                "已退金额：\(receipt.formattedRefundedAmount)"
+                                "Refunded: \(entry.formattedRefundedAmount)",
+                                "已退金额：\(entry.formattedRefundedAmount)"
                             ))
                             .font(.caption.weight(.semibold).monospacedDigit())
                             .foregroundStyle(LioTheme.jade)
                         }
-                        if receipt.status == .paid {
+                        if entry.status == .paid {
                             Text(verbatim: LioCommerceOrderStatus.paidNotConfirmedNote(language))
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(LioTheme.gold)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
-                        if receipt.requiresUnknownHoldBanner {
+                        if entry.requiresUnknownHoldBanner {
                             Label(LioCommerceOrderStatus.unknownHoldMessage(language), systemImage: "exclamationmark.triangle.fill")
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(LioTheme.vermilion)
                                 .fixedSize(horizontal: false, vertical: true)
-                                .accessibilityIdentifier("lio.travel-wallet.receipt.unknown.\(receipt.orderID)")
+                                .accessibilityIdentifier("lio.travel-wallet.order.pending.\(entry.orderID)")
                             if let onCheckOrderStatus {
                                 Button {
-                                    onCheckOrderStatus(receipt)
+                                    onCheckOrderStatus(entry)
                                 } label: {
-                                    Label(language.text("Check booking status", "核实订单状态"), systemImage: "arrow.clockwise")
+                                    Label(language.text("Check booking status", "刷新订单状态"), systemImage: "arrow.clockwise")
                                         .frame(maxWidth: .infinity, minHeight: 44)
                                 }
                                 .buttonStyle(LioSecondaryButtonStyle())
-                                .accessibilityIdentifier("lio.travel-wallet.receipt.reconcile.\(receipt.orderID)")
+                                .accessibilityIdentifier("lio.travel-wallet.order.refresh-status.\(entry.orderID)")
                             }
                         }
-                        if let note = receipt.refundStatusNote, !note.isEmpty {
+                        if let note = entry.refundStatusNote, !note.isEmpty {
                             Text(verbatim: note)
                                 .font(.caption)
                                 .foregroundStyle(LioTheme.inkSecondary)
                         }
-                        if receipt.allowsRefundLookupWithoutSubscription, let onOpenAfterSales {
+                        if entry.allowsRefundLookupWithoutSubscription, let onOpenAfterSales {
                             Button {
-                                onOpenAfterSales(receipt)
+                                onOpenAfterSales(entry)
                             } label: {
-                                Label(language.text("After-sales & refund help", "售后与退款查询"), systemImage: "lifepreserver")
+                                Label(language.text("After-sales & refund help", "售后与退款帮助"), systemImage: "lifepreserver")
                                     .frame(maxWidth: .infinity, minHeight: 44)
                             }
                             .buttonStyle(LioSecondaryButtonStyle())
-                            .accessibilityIdentifier("lio.travel-wallet.receipt.after-sales.\(receipt.orderID)")
+                            .accessibilityIdentifier("lio.travel-wallet.order.after-sales.\(entry.orderID)")
                         }
                     }
                     .padding(LioTheme.Spacing.md)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .meGlassCard()
-                    .accessibilityIdentifier("lio.travel-wallet.receipt.\(receipt.orderID)")
+                    .accessibilityIdentifier("lio.travel-wallet.order.\(entry.orderID)")
                 }
             }
         }
