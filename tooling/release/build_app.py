@@ -178,12 +178,21 @@ def archive(sha, record, work, rehearsal):
           f"({manifest['release']['build']}) from {sha}" + (' [rehearsal]' if rehearsal else ''))
 
 
+def check_device_family(info):
+    """Ensure the built App targets iPhone only (UIDeviceFamily == [1], #2407)."""
+    family = info.get('UIDeviceFamily')
+    require(isinstance(family, list) and len(family) == 1 and type(family[0]) is int and family[0] == 1,
+            f'UIDeviceFamily must be [1] (iPhone-only), got {family!r}')
+    return family
+
+
 def inspect_app(app, flags):
     """The checks every built Beta App must pass, signed or not."""
     info = plistlib.loads((app / 'Info.plist').read_bytes())
     result = {'bundle_id': info.get('CFBundleIdentifier'), 'version': info.get('CFBundleShortVersionString'),
               'build': info.get('CFBundleVersion'), 'display_name': info.get('CFBundleDisplayName'),
-              'demo_beta': info.get('G2CDemoBeta'), 'flags': check_flags(info, flags)}
+              'demo_beta': info.get('G2CDemoBeta'), 'device_family': check_device_family(info),
+              'flags': check_flags(info, flags)}
     require(result['demo_beta'] is True, 'G2CDemoBeta is not true: not a Beta configuration build')
     require(result['display_name'] == 'Go2China', f"display name is {result['display_name']}")
     exe = app / info['CFBundleExecutable']
