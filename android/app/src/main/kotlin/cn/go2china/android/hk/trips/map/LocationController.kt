@@ -218,6 +218,7 @@ internal class TripLocationController(
 
     private var nextRequestId: Long = 0L
     private var activeToken: LocationRequestToken? = null
+    private var awaitingPermission: Boolean = false
 
     /** In probe mode, always enforce the in-app consent sheet regardless of build flag. */
     val requiresConsent: Boolean get() = consentFeatureEnabled || host.isProbe
@@ -235,6 +236,7 @@ internal class TripLocationController(
         if (host !== newHost) {
             host.cancelPending()
             activeToken = null
+            awaitingPermission = false
             host = newHost
             if (state == TripLocationState.Locating) {
                 transition(TripLocationState.NotAsked)
@@ -246,6 +248,7 @@ internal class TripLocationController(
     fun resetForSession(newScope: String?, sessionCurrent: () -> Boolean) {
         host.cancelPending()
         activeToken = null
+        awaitingPermission = false
         consentAllowed = false
         consentRevision += 1
         consentPromptVisible = false
@@ -265,6 +268,7 @@ internal class TripLocationController(
         if (requiresConsent && !consentAllowed) {
             host.cancelPending()
             activeToken = null
+            awaitingPermission = false
             consentPromptVisible = true
             return
         }
@@ -305,6 +309,7 @@ internal class TripLocationController(
         consentPromptVisible = false
         host.cancelPending()
         activeToken = null
+        awaitingPermission = false
         consentAllowed = false
         consentRevision += 1
         transition(TripLocationState.ConsentDeclined)
@@ -315,6 +320,7 @@ internal class TripLocationController(
         consentPromptVisible = false
         host.cancelPending()
         activeToken = null
+        awaitingPermission = false
         consentAllowed = false
         consentRevision += 1
         val scope = accountScope
@@ -330,10 +336,21 @@ internal class TripLocationController(
         transition(TripLocationState.ConsentDeclined)
     }
 
+    /**
+     * Cancel active hardware location reads on `ON_PAUSE` without dropping an in-flight OS
+     * runtime permission dialog (e.g., translucent permission sheets on HyperOS emit `ON_PAUSE`
+     * instead of `ON_STOP`).
+     */
+    fun onHostPaused() {
+        if (awaitingPermission && isSessionCurrent()) return
+        cancelPendingForLifecycle()
+    }
+
     /** Cancel in-flight reads when going to background or leaving the map screen. */
     fun cancelPendingForLifecycle() {
         host.cancelPending()
         activeToken = null
+        awaitingPermission = false
         if (state == TripLocationState.Locating) {
             transition(TripLocationState.NotAsked)
         }
@@ -350,8 +367,10 @@ internal class TripLocationController(
             LocationPermissionStatus.Granted -> startFixIfServicesEnabled(token)
             LocationPermissionStatus.NotAsked -> {
                 transition(TripLocationState.Locating)
+                awaitingPermission = true
                 host.requestPermission { status ->
                     if (!isTokenCurrent(token)) return@requestPermission
+                    awaitingPermission = false
                     when (status) {
                         LocationPermissionStatus.Granted -> startFixIfServicesEnabled(token)
                         LocationPermissionStatus.Denied -> {
@@ -371,8 +390,10 @@ internal class TripLocationController(
             }
             LocationPermissionStatus.Denied -> {
                 transition(TripLocationState.Locating)
+                awaitingPermission = true
                 host.requestPermission { status ->
                     if (!isTokenCurrent(token)) return@requestPermission
+                    awaitingPermission = false
                     when (status) {
                         LocationPermissionStatus.Granted -> startFixIfServicesEnabled(token)
                         LocationPermissionStatus.PermanentlyDenied -> {
@@ -429,6 +450,7 @@ internal class TripLocationController(
 
     private fun beginRequest(): LocationRequestToken {
         host.cancelPending()
+        awaitingPermission = false
         nextRequestId += 1L
         return LocationRequestToken(accountScope, consentRevision, nextRequestId).also { activeToken = it }
     }
@@ -446,6 +468,7 @@ internal class TripLocationController(
     private fun expireSession() {
         host.cancelPending()
         activeToken = null
+        awaitingPermission = false
         consentAllowed = false
         consentRevision += 1
         consentPromptVisible = false

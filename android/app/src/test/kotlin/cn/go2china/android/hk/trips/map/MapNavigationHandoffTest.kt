@@ -125,6 +125,77 @@ class MapNavigationHandoffTest {
         assertFalse(MapNavigationHandoff.isSafeGeoUri("geo:39.9,116.4?q=39.9,116.4&extra=1"))
         assertFalse(MapNavigationHandoff.isSafeGeoUri("geo:95.0,116.4?q=95.0,116.4"))
         assertFalse(MapNavigationHandoff.isSafeGeoUri("geo:39.9,116.4?q=http://evil"))
+        assertFalse(MapNavigationHandoff.isSafeGeoUri("geo:39.918058,116.397026?q=39.918058,116.397026()"))
+        assertFalse(MapNavigationHandoff.isSafeGeoUri("geo:39.918058,116.397026?q=39.918058,116.397026(a(b))"))
+        assertFalse(MapNavigationHandoff.isSafeGeoUri("geo:39.918058,116.397026?q=39.918058,116.397026(a)b)"))
+        assertFalse(MapNavigationHandoff.isSafeGeoUri("geo:39.918058,116.397026?q=39.918058,116.397026(%E6%95%85)"))
+        assertFalse(MapNavigationHandoff.isSafeGeoUri("geo:39.918058,116.397026?q=39.918058,116.397026(http://evil)"))
+        assertFalse(MapNavigationHandoff.isSafeGeoUri("geo:39.918058,116.397026?q=39.918058,116.397026(a?b=1)"))
+        assertFalse(MapNavigationHandoff.isSafeGeoUri("geo:39.918058,116.397026?q=39.918058,116.397026(a&b=1)"))
+        assertFalse(MapNavigationHandoff.isSafeGeoUri("geo:39.918058,116.397026?q=39.918058,116.397026(a\nb)"))
+        assertFalse(MapNavigationHandoff.isSafeGeoUri("geo:39.918058,116.397026?q=39.918058,116.397026(<b>)"))
+        assertFalse(MapNavigationHandoff.isSafeGeoUri("geo:39.918058,116.397026?q=39.918058,116.397026(\"x\")"))
+        assertFalse(MapNavigationHandoff.isSafeGeoUri("geo:39.918058,116.397026?q=39.918058,116.397026('x')"))
+        assertFalse(MapNavigationHandoff.isSafeGeoUri("geo:39.918058,116.397026?q=39.918058,116.397026(a\\b)"))
         assertTrue(MapNavigationHandoff.isSafeGeoUri("geo:39.916527,116.397128?q=39.916527,116.397128"))
+    }
+
+    @Test fun keepsReadableChineseLabelAndNormalizesNestedAsciiParentheses() {
+        val stop = MapStop(
+            TripMapPoint(
+                id = "poi-1",
+                name = "故宫博物院(故宫)",
+                day = 1,
+                city = "北京",
+                coordinate = TripMapCoordinate("116.397026", "39.918058", "GCJ-02"),
+            ),
+            number = 1,
+        )
+        val target = requireNotNull(MapNavigationHandoff.buildTarget(stop))
+        assertEquals("故宫博物院(故宫)", target.label)
+        assertEquals(
+            "geo:39.918058,116.397026?q=39.918058,116.397026(故宫博物院（故宫）)",
+            target.geoUri,
+        )
+        assertFalse(target.geoUri.contains("%E6"))
+        assertFalse(target.geoUri.contains('%'))
+        assertTrue(MapNavigationHandoff.isSafeGeoUri(target.geoUri))
+    }
+
+    @Test fun keepsEnglishSpacesWithoutPercentEncodingAndSanitizesInjectionPayloads() {
+        val english = MapStop(
+            validStop.point.copy(name = "Forbidden City"),
+            number = 1,
+        )
+        val englishTarget = requireNotNull(MapNavigationHandoff.buildTarget(english))
+        assertEquals(
+            "geo:39.916527,116.397128?q=39.916527,116.397128(Forbidden City)",
+            englishTarget.geoUri,
+        )
+        assertFalse(englishTarget.geoUri.contains("%20"))
+        assertTrue(MapNavigationHandoff.isSafeGeoUri(englishTarget.geoUri))
+
+        val injected = MapStop(
+            validStop.point.copy(name = "故宫&key=1?foo=bar#frag%20\r\nhttp://evil<>\"'\\"),
+            number = 1,
+        )
+        val injectedTarget = requireNotNull(MapNavigationHandoff.buildTarget(injected))
+        assertTrue(MapNavigationHandoff.isSafeGeoUri(injectedTarget.geoUri))
+        assertFalse(injectedTarget.geoUri.contains('&'))
+        assertFalse(injectedTarget.geoUri.contains('#'))
+        assertFalse(injectedTarget.geoUri.contains('%'))
+        assertFalse(injectedTarget.geoUri.contains('\r'))
+        assertFalse(injectedTarget.geoUri.contains('\n'))
+        assertFalse(injectedTarget.geoUri.contains("http://"))
+        assertEquals(1, injectedTarget.geoUri.count { it == '?' })
+        assertEquals(1, injectedTarget.geoUri.count { it == ':' })
+
+        val strippedEmpty = MapStop(
+            validStop.point.copy(name = "###&&&???%%%"),
+            number = 1,
+        )
+        val emptyTarget = requireNotNull(MapNavigationHandoff.buildTarget(strippedEmpty))
+        assertEquals("geo:39.916527,116.397128?q=39.916527,116.397128", emptyTarget.geoUri)
+        assertTrue(MapNavigationHandoff.isSafeGeoUri(emptyTarget.geoUri))
     }
 }

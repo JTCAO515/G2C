@@ -284,4 +284,107 @@ class LocationControllerTest {
         assertTrue(host.cancelCalls > cancelledBefore)
         assertEquals(TripLocationState.NotAsked, controller.state)
     }
+
+    @Test fun pauseDuringPermissionDialogPreservesCallbackAndAutoLocatesWhenGranted() {
+        val host = FakeLocationHost(permission = LocationPermissionStatus.NotAsked)
+        val controller = TripLocationController(host, consentFeatureEnabled = true, accountScope = "acct-a")
+
+        controller.onLocateRequested()
+        controller.allowConsentAndLocate()
+        assertEquals(TripLocationState.Locating, controller.state)
+        assertEquals(1, host.permissionRequests)
+        val permCb = requireNotNull(host.pendingPermCallback)
+        val cancelsBeforePause = host.cancelCalls
+
+        // HyperOS translucent GrantPermissionsActivity emits ON_PAUSE while waiting for user choice.
+        controller.onHostPaused()
+        assertEquals(cancelsBeforePause, host.cancelCalls)
+        assertSame(permCb, host.pendingPermCallback)
+        assertEquals(TripLocationState.Locating, controller.state)
+
+        // Granting permission immediately triggers one foreground fix without a second tap.
+        host.permission = LocationPermissionStatus.Granted
+        permCb.invoke(LocationPermissionStatus.Granted)
+        assertEquals(1, host.fixRequests)
+        host.pendingFix?.invoke(39.918058, 116.397026, 15f)
+        val resolved = controller.state as TripLocationState.Resolved
+        assertEquals(39.918058, resolved.latitude, 1e-6)
+        assertEquals(116.397026, resolved.longitude, 1e-6)
+        assertTrue(controller.showsUserDot)
+
+        // Once permission dialog has returned, a later ON_PAUSE cancels any active hardware fix.
+        controller.onLocateRequested()
+        assertEquals(2, host.fixRequests)
+        val cancelsBeforeSecondPause = host.cancelCalls
+        controller.onHostPaused()
+        assertTrue(host.cancelCalls > cancelsBeforeSecondPause)
+        assertEquals(TripLocationState.NotAsked, controller.state)
+    }
+
+    @Test fun pauseDuringPermissionDialogPreservesCallbackAndTransitionsToDeniedKeepingSelection() {
+        val stops = TripMap(listOf(
+            TripMapPoint("s1", "Palace", 1, "北京", coordinate = TripMapCoordinate("116.397", "39.916", "GCJ-02")),
+            TripMapPoint("s2", "Temple", 1, "北京", coordinate = TripMapCoordinate("116.407", "39.882", "GCJ-02")),
+        )).inRange(MapRange.Trip)
+        val selectedStopId = "s2"
+        val host = FakeLocationHost(permission = LocationPermissionStatus.NotAsked)
+        val controller = TripLocationController(host, consentFeatureEnabled = true, accountScope = "acct-a")
+
+        controller.allowConsentAndLocate()
+        val permCb = requireNotNull(host.pendingPermCallback)
+        val cancelsBeforePause = host.cancelCalls
+
+        controller.onHostPaused()
+        assertEquals(cancelsBeforePause, host.cancelCalls)
+
+        host.permission = LocationPermissionStatus.Denied
+        permCb.invoke(LocationPermissionStatus.Denied)
+        assertEquals(TripLocationState.PermissionDenied, controller.state)
+        assertEquals(0, host.fixRequests)
+        assertFalse(controller.showsUserDot)
+        assertEquals("s2", stops.preferred(selectedStopId)?.point?.id)
+    }
+
+    @Test fun pauseDuringHardwareFixImmediatelyCancelsRequest() {
+        val host = FakeLocationHost(permission = LocationPermissionStatus.Granted)
+        val controller = TripLocationController(host, consentFeatureEnabled = true, accountScope = "acct-a")
+
+        controller.allowConsentAndLocate()
+        assertEquals(TripLocationState.Locating, controller.state)
+        assertEquals(1, host.fixRequests)
+        val staleFix = requireNotNull(host.pendingFix)
+        val cancelsBeforePause = host.cancelCalls
+
+        controller.onHostPaused()
+        assertTrue(host.cancelCalls > cancelsBeforePause)
+        assertNull(host.pendingFix)
+        assertEquals(TripLocationState.NotAsked, controller.state)
+
+        // Late hardware fix delivered after pause must be ignored.
+        staleFix.invoke(39.918058, 116.397026, 12f)
+        assertEquals(TripLocationState.NotAsked, controller.state)
+        assertFalse(controller.showsUserDot)
+    }
+
+    @Test fun stopDuringPermissionDialogCancelsAndDropsLateCallback() {
+        val host = FakeLocationHost(permission = LocationPermissionStatus.NotAsked)
+        val controller = TripLocationController(host, consentFeatureEnabled = true, accountScope = "acct-a")
+
+        controller.allowConsentAndLocate()
+        val stalePermCb = requireNotNull(host.pendingPermCallback)
+        val cancelsBeforeStop = host.cancelCalls
+
+        // ON_STOP always cancels even while waiting for the system permission dialog.
+        controller.cancelPendingForLifecycle()
+        assertTrue(host.cancelCalls > cancelsBeforeStop)
+        assertNull(host.pendingPermCallback)
+        assertEquals(TripLocationState.NotAsked, controller.state)
+
+        // Late callback delivered after ON_STOP must not initiate a fix or change state.
+        host.permission = LocationPermissionStatus.Granted
+        stalePermCb.invoke(LocationPermissionStatus.Granted)
+        assertEquals(0, host.fixRequests)
+        assertEquals(TripLocationState.NotAsked, controller.state)
+        assertFalse(controller.showsUserDot)
+    }
 }
