@@ -12,6 +12,10 @@ from unittest import mock
 
 import pytest
 
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
 from cj_api.lio_harness.failure import CONSERVATIVE
 from cj_api.public_launch_guard import (
     FreeTierQuotaGuard,
