@@ -17,7 +17,7 @@ from typing import Any, Literal, Mapping
 from urllib.parse import quote, urlparse
 
 from ...disclosure import Quote
-from ...orders.pii_guard import SensitiveDataError, assert_no_sensitive_data
+from ...orders.pii_guard import SensitiveDataError, assert_no_sensitive_data, is_dob_key
 from ...orders.state_machine import SupplierVerdict
 from ..esim.base import (
     SupplierAuthError,
@@ -31,8 +31,15 @@ LEGAL_ENTITY: Literal['HK'] = 'HK'
 MODE: Literal['L2'] = 'L2'
 _ISO2_RE = re.compile(r'^[A-Z]{2}$')
 _AGE_BAND_RE = re.compile(r'^\d{1,3}-\d{1,3}$|^\d{1,3}\+$')
-_G2C_UNDERWRITER_TOKENS = ('g2c', 'go2china', 'guangzhou chuangjing', '创竞')
-_DOB_KEY_RE = re.compile(r'(?i)(?:^|[_.\s-])(?:dob|date_?of_?birth|birth_?date|birthday|born_?on)(?:$|[_.\s-])')
+_G2C_UNDERWRITER_TOKENS = (
+    'g2c',
+    'go2china',
+    'go 2 china',
+    'go-2-china',
+    'guangzhou chuangjing',
+    'chuangjing',
+    '创竞',
+)
 
 
 class InsuranceSupplierError(RuntimeError):
@@ -104,15 +111,31 @@ def encode_path_segment(value: str, field_name: str) -> str:
     return quote(cleaned, safe='')
 
 
+def _validate_age_band(raw: object) -> str:
+    band = _require_non_blank(raw, 'age_band', max_len=16)
+    if not _AGE_BAND_RE.fullmatch(band):
+        raise InsuranceValidationError("age_band must be a coarse range such as '18-39' or '65+'")
+    if band.endswith('+'):
+        low = int(band[:-1])
+        if not (0 <= low <= 120):
+            raise InsuranceValidationError('age_band lower bound must be between 0 and 120')
+    else:
+        low_str, high_str = band.split('-', 1)
+        low, high = int(low_str), int(high_str)
+        if not (0 <= low <= high <= 120):
+            raise InsuranceValidationError('age_band must satisfy 0 <= low <= high <= 120')
+    return band
+
+
 def assert_no_insurance_pii(value: Any, *, context: str = 'insurance') -> None:
     """Reject passport numbers, DOB fields, payment card PANs, and CVVs without echoing secrets."""
     assert_no_sensitive_data(value, context=context)
     if isinstance(value, Mapping):
         for key, item in value.items():
-            key_str = str(key).strip()
-            if _DOB_KEY_RE.search(key_str.lower()):
-                raise SensitiveDataError(f'date_of_birth key forbidden in {context}: {key_str.lower()}')
-            assert_no_insurance_pii(item, context=f'{context}.{key_str.lower()}')
+            raw_key = str(key).strip()
+            if is_dob_key(raw_key):
+                raise SensitiveDataError(f'date_of_birth key forbidden in {context}: {raw_key.lower()}')
+            assert_no_insurance_pii(item, context=f'{context}.{raw_key.lower()}')
         return
     if isinstance(value, (list, tuple, set, frozenset)):
         for item in value:
@@ -157,9 +180,7 @@ class InsuranceQuoteRequest:
         if end <= start:
             raise InsuranceValidationError('trip_end must be strictly after trip_start')
         _require_strict_int(self.traveler_count, 'traveler_count', min_value=1, max_value=20)
-        band = _require_non_blank(self.age_band, 'age_band', max_len=16)
-        if not _AGE_BAND_RE.fullmatch(band):
-            raise InsuranceValidationError("age_band must be a coarse range such as '18-39' or '65+'")
+        band = _validate_age_band(self.age_band)
         clean_currency = validate_currency(self.currency)
         if self.extra_fields:
             assert_no_insurance_pii(dict(self.extra_fields), context='insurance_quote_request')
@@ -318,9 +339,7 @@ class InsurancePolicyRequest:
         if '@' not in email:
             raise InsuranceValidationError('policyholder_email must contain @')
         _require_strict_int(self.traveler_count, 'traveler_count', min_value=1, max_value=20)
-        band = _require_non_blank(self.age_band, 'age_band', max_len=16)
-        if not _AGE_BAND_RE.fullmatch(band):
-            raise InsuranceValidationError("age_band must be a coarse range such as '18-39' or '65+'")
+        band = _validate_age_band(self.age_band)
         clean_currency = validate_currency(self.currency)
         scan: dict[str, Any] = {
             'order_id': self.order_id,
@@ -374,7 +393,17 @@ class InsurancePolicyResult:
         if self.certificate_url is not None:
             _validate_https_doc_url(self.certificate_url, 'certificate_url')
         assert_no_insurance_pii(
-            {'policy_id': self.policy_id, 'policy_number': self.policy_number},
+            {
+                'supplier_id': self.supplier_id,
+                'policy_id': self.policy_id,
+                'order_id': self.order_id,
+                'mor_entity': self.mor_entity,
+                'underwriter_name': self.underwriter_name,
+                'status': self.status,
+                'policy_number': self.policy_number,
+                'currency': self.currency,
+                'certificate_url': self.certificate_url,
+            },
             context='insurance_policy_result',
         )
 
@@ -387,6 +416,18 @@ class InsurancePolicyStatusResult:
     raw_status: str
     policy_number: str | None = None
 
+    def __post_init__(self) -> None:
+        assert_no_insurance_pii(
+            {
+                'supplier_id': self.supplier_id,
+                'policy_id': self.policy_id,
+                'verdict': self.verdict,
+                'raw_status': self.raw_status,
+                'policy_number': self.policy_number,
+            },
+            context='insurance_policy_status_result',
+        )
+
 
 @dataclass(frozen=True)
 class InsuranceCancelResult:
@@ -396,6 +437,20 @@ class InsuranceCancelResult:
     refunded_amount_minor: int
     currency: str
     reason: str = ''
+
+    def __post_init__(self) -> None:
+        _require_strict_int(self.refunded_amount_minor, 'refunded_amount_minor', min_value=0)
+        validate_currency(self.currency)
+        assert_no_insurance_pii(
+            {
+                'supplier_id': self.supplier_id,
+                'policy_id': self.policy_id,
+                'status': self.status,
+                'currency': self.currency,
+                'reason': self.reason,
+            },
+            context='insurance_cancel_result',
+        )
 
 
 class InsuranceSupplierAdapter(ABC):
@@ -415,7 +470,7 @@ class InsuranceSupplierAdapter(ABC):
     def get_policy_status(self, policy_id: str) -> InsurancePolicyStatusResult: ...
 
     @abstractmethod
-    def cancel_policy(self, policy_id: str) -> InsuranceCancelResult: ...
+    def cancel_policy(self, policy_id: str, *, idempotency_key: str | None = None) -> InsuranceCancelResult: ...
 
 
 __all__ = (

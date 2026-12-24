@@ -8,6 +8,7 @@ Environment variables (all required; no fabricated default host):
 Compliance: legal_entity='HK', mode='L2', licensed insurer disclosed as MoR & underwriter.
 """
 from datetime import datetime, timedelta, timezone
+import hashlib
 import os
 import time
 from typing import Any, Callable, Literal, Mapping
@@ -289,10 +290,21 @@ class XCoverAdapter(InsuranceSupplierAdapter):
             policy_number=(str(data['policy_number']).strip() if data.get('policy_number') else None),
         )
 
-    def cancel_policy(self, policy_id: str) -> InsuranceCancelResult:
+    def cancel_policy(self, policy_id: str, *, idempotency_key: str | None = None) -> InsuranceCancelResult:
         self._credentials()
         encoded = encode_path_segment(policy_id, 'policy_id')
-        resp = self._request('POST', f'/bookings/{encoded}/cancel', json_body={}, idempotent_read=False)
+        idem_key = (
+            idempotency_key.strip()
+            if isinstance(idempotency_key, str) and idempotency_key.strip()
+            else f'cancel-{hashlib.sha256(f"{self.supplier_id}:{policy_id}".encode("utf-8")).hexdigest()[:32]}'
+        )
+        resp = self._request(
+            'POST',
+            f'/bookings/{encoded}/cancel',
+            json_body={},
+            extra_headers={'Idempotency-Key': idem_key},
+            idempotent_read=False,
+        )
         if resp.status_code in (401, 403):
             raise SupplierAuthError(f'xcover cancel unauthorized (HTTP {resp.status_code})')
         if resp.status_code >= 500:

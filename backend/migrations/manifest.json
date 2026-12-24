@@ -631,7 +631,7 @@
       "version": 79,
       "name": "commerce_p2_foundation",
       "file": "backend/migrations/0079_commerce_p2_foundation.sql",
-      "sha256": "2ebab018069899492b9a355e12d8ca89d98013cbaaad5eee1cec88e3937decb6",
+      "sha256": "d667fd6482254bf58b2c752f9c5c61a0ec2132645161e963e831b7a5d2efe89e",
       "down": "backend/migrations/down/0079_commerce_p2_foundation.down.sql",
       "down_sha256": "411f289a7dabd5899a73588175c6e21dbbee97f323c94d04466317a5ca59bc11"
     }

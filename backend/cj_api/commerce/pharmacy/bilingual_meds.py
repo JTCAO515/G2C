@@ -13,12 +13,12 @@ Non-negotiable medical compliance invariants:
      (including camelCase/hyphen/Chinese equivalents).
   4. Zero passport/DOB/PAN/CVV PII allowed.
 """
-from dataclasses import dataclass
+from dataclasses import InitVar, dataclass
 from datetime import datetime, timezone
 import re
 from typing import Any, Literal, Mapping, Protocol, Sequence
 
-from ..orders.pii_guard import assert_no_sensitive_data
+from ..orders.pii_guard import assert_no_sensitive_data, normalize_key_snake
 from ..suppliers.esim.base import utc_now
 
 OtcClass = Literal['otc_green', 'otc_red', 'rx_reference_only', 'external_only']
@@ -45,30 +45,55 @@ FORBIDDEN_MEDICAL_KEYS: frozenset[str] = frozenset((
     'referral_fee',
 ))
 
-_CAMEL_BOUNDARY_1 = re.compile(r'([A-Z]+)([A-Z][a-z])')
-_CAMEL_BOUNDARY_2 = re.compile(r'([a-z0-9])([A-Z])')
 _MED_ID_RE = re.compile(r'^med_[0-9a-f]{32}$')
 
 _FORBIDDEN_KEY_RE = re.compile(
     r'(?i)(?:^|[_.\s-])(?:'
-    r'dosage_?advice|recommended_?dose|dosage_?instruction|prescription_?dosage|'
-    r'diagnosis|diagnostic_?result|differential_?diagnosis|'
-    r'cure_?claim|guaranteed_?cure|efficacy_?claim|'
-    r'hospital_?commission|hospital_?kickback|referral_?fee|kickback|rebate_?fee'
+    r'(?:dosage|dose)s?_(?:advice|guide|guides|instruction|instructions|recommendation|recommendations|regimen|schedule)|'
+    r'(?:recommended|suggested|prescribed|prescription|daily|starting|max(?:imum)?|standard|adult|child|pediatric)_(?:dosage|dose)s?|'
+    r'(?:dosage|dose)s?|'
+    r'diagnos(?:is|es|tic|tics)|'
+    r'differential_diagnos(?:is|es)|'
+    r'diagnostic_results?|'
+    r'cure_claims?|guaranteed_cures?|efficacy_claims?|'
+    r'hospital_(?:commission|commissions|kickback|kickbacks|kick_back|kick_backs|rebate|rebates|referral_fees?|referral_bonus(?:es)?)|'
+    r'(?:commission|commissions|rebate|rebates|kickback|kickbacks|kick_back|kick_backs)(?:_from)?_hospital|'
+    r'referral_(?:fee|fees|bonus|bonuses|commission|commissions|rebate|rebates)|'
+    r'kickbacks?|kick_backs?|rebate_fees?'
     r')(?:$|[_.\s-])'
 )
 
+_EN_NUM_WORD = r'(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|half|twice|once)'
+_EN_DOSE_UNIT = r'(?:mg|ml|mcg|g|tablet|tablets|pill|pills|capsule|capsules|drop|drops|spoonful|spoonfuls|teaspoon|teaspoons|tablespoon|tablespoons)'
+_ZH_NUM = r'(?:\d+|[一二三四五六七八九十两半]+)'
+_ZH_DOSE_UNIT = r'(?:片|粒|袋|包|颗|丸|滴|支|瓶|毫升|毫克|克|ml|mg|g)'
+
 # Blocks explicit prohibited phrases in values without colliding with ordinary generic drug names.
 _FORBIDDEN_TEXT_RE = re.compile(
-    r'(?i)(?:'
+    rf'(?i)(?:'
     r'\bdosage_advice\b|\bcure_claim\b|\bhospital_commission\b|\breferral_fee\b|'
-    r'\b(?:recommended|suggested|prescribed)\s+dosage\b|'
-    r'\btake\s+\d+\s*(?:mg|ml|tablet|tablets|pill|pills|capsule|capsules)\b|'
-    r'\bdiagnos(?:e|es|ed|ing|is)\s+(?:you|with|your|the\s+patient)\b|'
-    r'\b(?:guaranteed\s+cure|will\s+cure|cures?\s+[a-z]{3,})\b|'
-    r'\bhospital\s+(?:commission|kickback|rebate)\b|'
-    r'\breferral\s+fee\b|'
-    r'剂量建议|用药剂量|每次服[用]?\d+|每日\d+次|诊断结果|确诊为|包治|根治|治愈率|医院返佣|医院回扣|推荐费|返佣|回扣'
+    r'\b(?:dosage|dose)\s+(?:advice|guide|guides|instruction|instructions|recommendation|recommendations|regimen)\b|'
+    r'\b(?:recommended|suggested|prescribed|prescription|daily|starting|adult|child|pediatric)\s+(?:dosage|dose)s?\b|'
+    rf'\btake\s+{_EN_NUM_WORD}\s*{_EN_DOSE_UNIT}\b|'
+    r'\bdiagnos(?:e|es|ed|ing|is)\s*(?:[:\-]|(?:you|with|your|the\s+patient)\b)|'
+    r'\byou\s+(?:may\s+|might\s+|likely\s+|probably\s+)?have\s+(?:a\s+|an\s+|the\s+)?(?:'
+    r'flu|influenza|pneumonia|bronchitis|covid(?:-\d+)?|diabetes|cancer|tumor|asthma|'
+    r'infection|bacterial\s+infection|viral\s+infection|fever|common\s+cold|cold|'
+    r'allergy|allergies|ulcer|migraine|hypertension|hepatitis|tuberculosis|malaria|'
+    r'dengue|stroke|heart\s+disease|disease|syndrome|disorder|condition|rash|eczema|'
+    r'gastritis|arthritis|appendicitis|strep|sinusitis|otitis|conjunctivitis|anemia'
+    r')\b|'
+    r'\b(?:guaranteed?\s+cure|will\s+(?:cure|heal)|cures?\s+[a-z]{3,}|heals?\s+[a-z]{3,}|effective\s+cure|100%\s*(?:effective|cure))\b|'
+    r'\bhospital\s+(?:commission|commissions|kick[\s-]?backs?|rebates?|referral\s+(?:fee|fees|bonus(?:es)?))\b|'
+    r'\b(?:commission|commissions|kick[\s-]?backs?|rebates?|referral\s+(?:fee|fees|bonus(?:es)?))\s+(?:from|with|by)\s+(?:the\s+)?hospital\b|'
+    r'\breferral\s+(?:fee|fees|bonus(?:es)?|commission|commissions|rebates?)\b|'
+    r'\bkick[\s-]?backs?\b|'
+    r'剂量建议|建议剂量|用药剂量|用药指导|用药建议|'
+    rf'每次(?:服用|口服|外用|服|吃|喝|用)?{_ZH_NUM}{_ZH_DOSE_UNIT}|'
+    rf'每日{_ZH_NUM}次|一天{_ZH_NUM}次|'
+    r'诊断结果|医疗诊断|临床诊断|确诊为|'
+    r'包治|根治|治愈率|治愈保证|疗效保证|药到病除|'
+    r'医院返佣|医院回扣|医院提成|转诊费|渠道返点|推荐费|返佣|回扣|提成'
     r')'
 )
 
@@ -82,9 +107,7 @@ class MedicationNotVerifiedError(PermissionError):
 
 
 def _normalize_key(raw_key: str) -> str:
-    stripped = raw_key.strip().replace('-', '_')
-    snake = _CAMEL_BOUNDARY_2.sub(r'\1_\2', _CAMEL_BOUNDARY_1.sub(r'\1_\2', stripped)).lower()
-    return snake
+    return normalize_key_snake(raw_key)
 
 
 def _require_aware_utc(value: datetime, field_name: str) -> datetime:
@@ -209,13 +232,26 @@ class VerifiedMedicationView:
     disclaimer_version: str
     disclaimer_en: str = DISCLAIMER_EN
     disclaimer_zh: str = DISCLAIMER_ZH
+    reference_now: InitVar[datetime | None] = None
 
-    def __post_init__(self) -> None:
+    def __post_init__(self, reference_now: datetime | None) -> None:
         if not isinstance(self.pharmacist_verified_by, str) or not self.pharmacist_verified_by.strip():
             raise MedicationNotVerifiedError('pharmacist_verified_by must be non-blank')
-        if not isinstance(self.verified_at, datetime) or self.verified_at.tzinfo is None:
+        if (
+            not isinstance(self.verified_at, datetime)
+            or self.verified_at.tzinfo is None
+            or self.verified_at.utcoffset() is None
+        ):
             raise MedicationNotVerifiedError('verified_at must be a timezone-aware datetime')
-        object.__setattr__(self, 'verified_at', self.verified_at.astimezone(timezone.utc))
+        if not isinstance(self.disclaimer_version, str) or not self.disclaimer_version.strip():
+            raise MedicationNotVerifiedError('disclaimer_version must be non-blank')
+        verified_utc = self.verified_at.astimezone(timezone.utc)
+        current = utc_now() if reference_now is None else _require_aware_utc(reference_now, 'reference_now')
+        if verified_utc > current:
+            raise MedicationNotVerifiedError('verified_at cannot be in the future')
+        object.__setattr__(self, 'pharmacist_verified_by', self.pharmacist_verified_by.strip())
+        object.__setattr__(self, 'disclaimer_version', self.disclaimer_version.strip())
+        object.__setattr__(self, 'verified_at', verified_utc)
         object.__setattr__(self, 'disclaimer_en', DISCLAIMER_EN)
         object.__setattr__(self, 'disclaimer_zh', DISCLAIMER_ZH)
 
@@ -263,6 +299,7 @@ def gate_verified_medication(
         },
         context='medication_lookup_output',
     )
+    current = utc_now() if now is None else _require_aware_utc(now, 'now')
     return VerifiedMedicationView(
         medication_id=record.medication_id,
         generic_name_en=record.generic_name_en,
@@ -272,6 +309,7 @@ def gate_verified_medication(
         pharmacist_verified_by=record.pharmacist_verified_by.strip(),
         verified_at=record.verified_at.astimezone(timezone.utc),
         disclaimer_version=record.disclaimer_version,
+        reference_now=current,
     )
 
 
@@ -413,13 +451,13 @@ class PostgresBilingualMedicationRepository:
                 f'SELECT {_MED_COLUMNS} FROM public.cj_commerce_bilingual_medications '
                 "WHERE review_status = 'verified' "
                 'AND pharmacist_verified_by IS NOT NULL '
-                "AND btrim(pharmacist_verified_by) <> '' "
+                "AND pharmacist_verified_by ~ '\\S' "
                 'AND verified_at IS NOT NULL '
                 'AND verified_at <= %s '
                 'AND ('
-                '    lower(generic_name_en) = lower(%s) '
-                '    OR lower(generic_name_zh) = lower(%s) '
-                '    OR EXISTS (SELECT 1 FROM unnest(brand_examples_zh) AS b WHERE lower(b) = lower(%s))'
+                '    lower(btrim(generic_name_en)) = lower(btrim(%s)) '
+                '    OR lower(btrim(generic_name_zh)) = lower(btrim(%s)) '
+                '    OR EXISTS (SELECT 1 FROM unnest(brand_examples_zh) AS b WHERE lower(btrim(b)) = lower(btrim(%s)))'
                 ') '
                 'ORDER BY verified_at DESC LIMIT 1',
                 (cutoff, needle, needle, needle),
@@ -436,7 +474,7 @@ class PostgresBilingualMedicationRepository:
                 f'SELECT {_MED_COLUMNS} FROM public.cj_commerce_bilingual_medications '
                 "WHERE review_status = 'verified' "
                 'AND pharmacist_verified_by IS NOT NULL '
-                "AND btrim(pharmacist_verified_by) <> '' "
+                "AND pharmacist_verified_by ~ '\\S' "
                 'AND verified_at IS NOT NULL '
                 'AND verified_at <= %s '
                 'ORDER BY lower(generic_name_en), medication_id',

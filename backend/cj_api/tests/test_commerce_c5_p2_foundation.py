@@ -51,12 +51,15 @@ from cj_api.commerce.receipts.expense_export import (
     ExpenseReceiptError,
     InMemoryExpenseReceiptRepository,
     ReceiptLineItem,
+    ReceiptMetadataRecord,
+    _assert_receipt_safe,
     format_minor_amount,
     generate_expense_receipt,
 )
 from cj_api.commerce.registry import CapabilityRegistry, CommerceSwitches
 from cj_api.commerce.suppliers.experiences.creatrip_deposit import (
     EXPERIENCE_TYPES,
+    ExperienceDepositRecord,
     VoucherAlreadyRedeemedError,
     VoucherCodeError,
     VoucherConflictFrozenError,
@@ -75,9 +78,12 @@ from cj_api.commerce.suppliers.insurance import (
     ENV_XCOVER_API_KEY,
     ENV_XCOVER_BASE_URL,
     ENV_XCOVER_PARTNER_CODE,
+    InsuranceCancelResult,
     InsurancePolicyError,
     InsurancePolicyRejectedError,
     InsurancePolicyRequest,
+    InsurancePolicyResult,
+    InsurancePolicyStatusResult,
     InsuranceQuote,
     InsuranceQuoteRequest,
     InsuranceValidationError,
@@ -88,6 +94,7 @@ from cj_api.commerce.suppliers.insurance import (
     SupplierTimeoutUnknownError,
     XCoverAdapter,
 )
+from cj_api.commerce.suppliers.insurance.base import encode_path_segment
 
 ROOT = Path(__file__).resolve().parents[3]
 NOW = datetime(2026, 12, 25, 10, 0, tzinfo=timezone.utc)
@@ -165,8 +172,9 @@ def test_migration_0079_static_invariants_and_manifest():
         assert f'DROP TABLE public.{table};' in down_sql
 
     assert 'pharmacist_verified_by IS NOT NULL' in up_sql
-    assert "btrim(pharmacist_verified_by) <> ''" in up_sql
+    assert "pharmacist_verified_by ~ '\\S'" in up_sql
     assert 'verified_at IS NOT NULL' in up_sql
+    assert 'verified_at <= clock_timestamp()' in up_sql
     assert 'Service Fee Only — Paid by Traveler; No Hospital Commission' in up_sql
     ddl_only = re.sub(r'--[^\n]*', '', up_sql).lower()
     for forbidden_col in ('passport_no', 'date_of_birth', 'card_number', 'cvv', 'dosage_advice', 'hospital_commission'):
@@ -374,6 +382,111 @@ def test_experience_deposit_redeem_idempotency_and_refund_conflict_freeze():
     assert expired.voucher_status == 'expired'
 
 
+def test_experience_deposit_p2_boundaries_and_pool_tokens():
+    # pay_at_store_direct MUST NOT allow 100% online collection (deposit == total).
+    with pytest.raises(SecondClearingForbiddenError):
+        issue_experience_deposit(
+            order_id=SYNTH_ORDER_ID,
+            user_id=SYNTH_USER,
+            experience_type='tailor_24h',
+            merchant_id='mch_1',
+            city='Guangzhou',
+            total_amount_minor=50000,
+            deposit_amount_minor=50000,
+            settlement_mode='pay_at_store_direct',
+            balance_payable_to_merchant_directly=True,
+        )
+    # Non-CNY currency refused on pilot-city CN_GZ experience deposits.
+    with pytest.raises(SecondClearingForbiddenError):
+        issue_experience_deposit(
+            order_id=SYNTH_ORDER_ID,
+            user_id=SYNTH_USER,
+            experience_type='tailor_24h',
+            merchant_id='mch_1',
+            city='Guangzhou',
+            total_amount_minor=50000,
+            deposit_amount_minor=5000,
+            currency='USD',
+        )
+    # cn_split_pay rejects contradictory balance_payable_to_merchant_directly=True.
+    with pytest.raises(SecondClearingForbiddenError):
+        issue_experience_deposit(
+            order_id=SYNTH_ORDER_ID,
+            user_id=SYNTH_USER,
+            experience_type='bilingual_dining',
+            merchant_id='mch_1',
+            city='Guangzhou',
+            total_amount_minor=60000,
+            deposit_amount_minor=10000,
+            currency='CNY',
+            settlement_mode='cn_split_pay',
+            balance_payable_to_merchant_directly=True,
+            split_channel='wechat_partner_split',
+            licensed_isv_mode=True,
+            split_receivers=(
+                SplitReceiver('mch_1', 'direct_merchant', 'merchant_principal', 45000),
+                SplitReceiver('g2c_isv_fee', 'licensed_isv_fee_account', 'platform_service_fee', 5000),
+            ),
+        )
+    # Expanded G2C pool tokens blocked.
+    for pool_payee in ('Go 2 China Settlement', 'go-2-china-pool', 'chuangjing escrow'):
+        with pytest.raises(SecondClearingForbiddenError):
+            issue_experience_deposit(
+                order_id=SYNTH_ORDER_ID,
+                user_id=SYNTH_USER,
+                experience_type='hanfu_photo',
+                merchant_id='mch_1',
+                city='Beijing',
+                total_amount_minor=40000,
+                deposit_amount_minor=5000,
+                balance_payee=pool_payee,
+            )
+    # Direct ExperienceDepositRecord rejects issued+redeemed_at and frozen+issued.
+    with pytest.raises(ValueError):
+        ExperienceDepositRecord(
+            deposit_id='ed_' + '1' * 32,
+            order_id=SYNTH_ORDER_ID,
+            user_id=SYNTH_USER,
+            experience_type='tailor_24h',
+            merchant_id='mch_1',
+            city='Guangzhou',
+            legal_entity='CN_GZ',
+            settlement_mode='pay_at_store_direct',
+            balance_payable_to_merchant_directly=True,
+            deposit_amount_minor=5000,
+            balance_amount_minor=45000,
+            total_amount_minor=50000,
+            currency='CNY',
+            reservation_slot_at=NOW,
+            voucher_code_salt='a' * 32,
+            voucher_code_hash='b' * 64,
+            voucher_status='issued',
+            redeemed_at=NOW,
+        )
+    with pytest.raises(ValueError):
+        ExperienceDepositRecord(
+            deposit_id='ed_' + '2' * 32,
+            order_id=SYNTH_ORDER_ID,
+            user_id=SYNTH_USER,
+            experience_type='tailor_24h',
+            merchant_id='mch_1',
+            city='Guangzhou',
+            legal_entity='CN_GZ',
+            settlement_mode='pay_at_store_direct',
+            balance_payable_to_merchant_directly=True,
+            deposit_amount_minor=5000,
+            balance_amount_minor=45000,
+            total_amount_minor=50000,
+            currency='CNY',
+            reservation_slot_at=NOW,
+            voucher_code_salt='a' * 32,
+            voucher_code_hash='b' * 64,
+            voucher_status='issued',
+            refund_conflict_frozen=True,
+            conflict_frozen_at=NOW,
+        )
+
+
 # ---------------------------------------------------------------------------
 # 3. Embedded insurance slots (XCover & SafetyWing)
 # ---------------------------------------------------------------------------
@@ -458,6 +571,75 @@ def test_insurance_rejects_g2c_self_underwriting_and_pii_or_dob():
         )
     with pytest.raises(InsuranceValidationError):
         _quote_req(age_band='1990-05-01')
+    # Inverted / out-of-range age bands rejected.
+    for bad_band in ('999-001', '40-18', '0-121', '121+'):
+        with pytest.raises(InsuranceValidationError):
+            _quote_req(age_band=bad_band)
+    # Expanded G2C underwriter tokens rejected.
+    for bad_uw in ('Go 2 China Insurance', 'Chuangjing Mutual'):
+        with pytest.raises(InsurancePolicyError):
+            InsuranceQuote(
+                quote_id='iq_uw',
+                supplier_id='cover_genius',
+                mor_entity='Cover Genius',
+                underwriter_name=bad_uw,
+                product_name='Travel',
+                coverage_summary='Medical',
+                policy_terms_url='https://insurer.example/terms',
+                gross_amount_minor=3000,
+                taxes_and_fees_minor=0,
+                currency='USD',
+                quoted_at=NOW,
+                expires_at=NOW + timedelta(minutes=30),
+                cancellation_summary='14-day cooling off.',
+            )
+    # camelCase DOB keys rejected on both quote and policy requests.
+    for dob_key in ('userDOB', 'travelerDateOfBirth', 'dobYear', 'birthYear'):
+        with pytest.raises(SensitiveDataError):
+            _quote_req(extra_fields={dob_key: '1990-01-01'})
+        with pytest.raises(SensitiveDataError):
+            InsurancePolicyRequest(
+                order_id=SYNTH_ORDER_ID,
+                quote_id='iq_ok',
+                client_request_id='req-dob',
+                policyholder_email='traveler@example.com',
+                traveler_count=1,
+                age_band='18-39',
+                extra_fields={dob_key: '1990'},
+            )
+    # Response models run assert_no_insurance_pii across all fields.
+    with pytest.raises(SensitiveDataError):
+        InsurancePolicyResult(
+            supplier_id='cover_genius',
+            policy_id='pol_1',
+            order_id=SYNTH_ORDER_ID,
+            mor_entity='Cover Genius',
+            underwriter_name='Zurich',
+            status='confirmed',
+            policy_number='E12345678',
+            gross_amount_minor=3000,
+            currency='USD',
+        )
+    with pytest.raises(SensitiveDataError):
+        InsurancePolicyStatusResult(
+            supplier_id='cover_genius',
+            policy_id='pol_1',
+            verdict='confirmed',
+            raw_status=f'card {SYNTH_CARD}',
+        )
+    with pytest.raises(SensitiveDataError):
+        InsuranceCancelResult(
+            supplier_id='safetywing',
+            policy_id='pol_1',
+            status='cancelled',
+            refunded_amount_minor=0,
+            currency='USD',
+            reason='passport E12345678',
+        )
+    # encode_path_segment blocks traversal, slashes, whitespace and control chars.
+    for bad_seg in ('', '..', '.', 'a/b', 'a\\b', ' lead', 'line\nbreak', 'ctl\x00'):
+        with pytest.raises(InsuranceValidationError):
+            encode_path_segment(bad_seg, 'policy_id')
 
 
 def test_xcover_mock_sandbox_full_lifecycle_and_timeout_unknown():
@@ -497,6 +679,7 @@ def test_xcover_mock_sandbox_full_lifecycle_and_timeout_unknown():
         if request.url.path == '/bookings/xc_bk_01':
             return httpx.Response(200, json={'status': 'active', 'policy_number': 'POL-XC-1001'})
         if request.url.path == '/bookings/xc_bk_01/cancel':
+            assert request.headers.get('Idempotency-Key')
             return httpx.Response(200, json={'status': 'cancelled', 'refunded_amount_minor': 4200, 'currency': 'USD'})
         return httpx.Response(404)
 
@@ -604,6 +787,7 @@ def test_safetywing_mock_sandbox_full_lifecycle_and_malformed_response():
         if request.url.path == '/v2/policies/sw_p_01':
             return httpx.Response(200, json={'status': 'active', 'policy_number': 'SW-2026-999'})
         if request.url.path == '/v2/policies/sw_p_01/cancel':
+            assert request.headers.get('Idempotency-Key')
             return httpx.Response(200, json={'status': 'refunded', 'refunded_amount_minor': 5600, 'currency': 'USD'})
         return httpx.Response(404)
 
@@ -638,6 +822,57 @@ def test_safetywing_mock_sandbox_full_lifecycle_and_malformed_response():
     )
     with pytest.raises(SupplierProtocolError):
         bad_adapter.quote_policies(_quote_req())
+
+    # SafetyWing mutating 503 MUST raise SupplierTimeoutUnknownError with NO blind retry (single request).
+    sw_attempts = 0
+
+    def sw_503(_request: httpx.Request) -> httpx.Response:
+        nonlocal sw_attempts
+        sw_attempts += 1
+        return httpx.Response(503)
+
+    sw_503_adapter = SafetyWingAdapter(
+        env=env,
+        http_client=httpx.Client(transport=httpx.MockTransport(sw_503)),
+        backoff_seconds=0,
+    )
+    pol_req = InsurancePolicyRequest(
+        order_id=SYNTH_ORDER_ID,
+        quote_id='sw_q_01',
+        client_request_id='idem-sw-503',
+        policyholder_email='traveler@example.com',
+        traveler_count=1,
+        age_band='18-39',
+    )
+    with pytest.raises(SupplierTimeoutUnknownError):
+        sw_503_adapter.issue_policy(pol_req)
+    assert sw_attempts == 1
+
+    # TimeoutException and NetworkError on mutating calls -> SupplierTimeoutUnknownError (single attempt).
+    for exc_factory in (
+        lambda r: httpx.ReadTimeout('timed out', request=r),
+        lambda r: httpx.NetworkError('reset', request=r),
+    ):
+        net_attempts = 0
+
+        def raise_exc(request: httpx.Request, ef=exc_factory) -> httpx.Response:
+            nonlocal net_attempts
+            net_attempts += 1
+            raise ef(request)
+
+        xc_env = {
+            ENV_XCOVER_API_KEY: 'test-xc-key',
+            ENV_XCOVER_PARTNER_CODE: 'g2c-hk-test',
+            ENV_XCOVER_BASE_URL: 'https://sandbox.xcover.example',
+        }
+        xc_net = XCoverAdapter(
+            env=xc_env,
+            http_client=httpx.Client(transport=httpx.MockTransport(raise_exc)),
+            backoff_seconds=0,
+        )
+        with pytest.raises(SupplierTimeoutUnknownError):
+            xc_net.issue_policy(pol_req)
+        assert net_attempts == 1
 
 
 # ---------------------------------------------------------------------------
@@ -743,18 +978,78 @@ def test_medication_hard_gate_fail_closed():
     assert is_pharmacist_verified(missing_timestamp, now=NOW) is False
     assert gate_verified_medication(pending, now=NOW) is None
 
+    # Direct VerifiedMedicationView construction rejects empty disclaimer_version and future verified_at.
+    with pytest.raises(MedicationNotVerifiedError):
+        VerifiedMedicationView(
+            medication_id=SYNTH_MED_ID,
+            generic_name_en='Acetaminophen',
+            generic_name_zh='对乙酰氨基酚',
+            brand_examples_zh=('泰诺林',),
+            otc_class='otc_green',
+            pharmacist_verified_by='RPh-1',
+            verified_at=datetime.now(timezone.utc) - timedelta(hours=1),
+            disclaimer_version='',
+        )
+    with pytest.raises(MedicationNotVerifiedError):
+        VerifiedMedicationView(
+            medication_id=SYNTH_MED_ID,
+            generic_name_en='Acetaminophen',
+            generic_name_zh='对乙酰氨基酚',
+            brand_examples_zh=('泰诺林',),
+            otc_class='otc_green',
+            pharmacist_verified_by='RPh-1',
+            verified_at=datetime.now(timezone.utc) + timedelta(days=365),
+            disclaimer_version=DISCLAIMER_VERSION,
+        )
+
 
 @pytest.mark.parametrize('bad_payload', [
     {'dosage_advice': '1 tablet'},
     {'dosageAdvice': '2 tablets'},
+    {'dosage_instructions': 'after meal'},
+    {'dosageInstructions': 'after meal'},
+    {'recommended_dosage': '500mg'},
+    {'prescription_dose': '1 pill'},
+    {'doseAdvice': 'take daily'},
+    {'dosage_guide': 'adult'},
     {'diagnosis': 'influenza'},
+    {'diagnoses': ['flu']},
     {'cure_claim': 'fast relief'},
     {'hospital_commission': '10%'},
+    {'hospitalKickbacks': '15%'},
     {'referral_fee': '200 CNY'},
+    {'referralFees': '200 CNY'},
+    {'commission_from_hospital': '10%'},
+    {'rebate_from_hospital': '5%'},
+    {'referral_bonus': '100'},
+    {'note': 'dosage advice: 500mg'},
+    {'note': 'recommended dose: 500mg'},
+    {'note': 'suggested dose is 1 pill'},
+    {'note': 'prescribed dose: 5ml'},
+    {'note': 'daily dose 2 pills'},
+    {'note': 'Take two tablets daily'},
     {'note': 'Take 2 tablets after dinner'},
+    {'note': 'diagnosis: pneumonia'},
+    {'note': 'diagnosis - common cold'},
+    {'note': 'you have influenza'},
+    {'note': 'we receive commission from the hospital'},
+    {'note': 'hospital referral bonus'},
+    {'note': 'hospital kick-back'},
+    {'note': 'will heal cancer'},
+    {'note': '100% effective cure'},
     {'note': 'Guaranteed cure in 2 days'},
     {'note': '包含医院返佣'},
+    {'note': '用药指导'},
+    {'note': '建议剂量'},
+    {'note': '每日三次'},
+    {'note': '每次2粒'},
     {'note': '每次服用2片'},
+    {'note': '转诊费'},
+    {'note': '医院提成'},
+    {'note': '渠道返点'},
+    {'note': '医疗诊断'},
+    {'note': '疗效保证'},
+    {'note': '治愈保证'},
 ])
 def test_medication_blocks_all_redline_keys_and_claims(bad_payload):
     with pytest.raises(MedicalRedlineError):
@@ -872,15 +1167,69 @@ def test_expense_receipt_rejects_pii_dob_kickbacks_and_erased_orders():
     )
     assert 'US_NM' in generate_expense_receipt(us_order, now=NOW).plain_text
 
-    # Passport / PAN / DOB / hospital commission MUST be blocked.
+    # Passport / PAN / DOB (including camelCase) / hospital commission MUST be blocked.
     for bad_snap in (
         {'actual_seller': 'Vendor', 'passport_no': 'E12345678'},
         {'actual_seller': 'Vendor', 'date_of_birth': '1991-02-03'},
+        {'actual_seller': 'Vendor', 'userDOB': '1991-02-03'},
+        {'actual_seller': 'Vendor', 'travelerDateOfBirth': '1991-02-03'},
+        {'actual_seller': 'Vendor', 'dobYear': '1991'},
+        {'actual_seller': 'Vendor', 'birthYear': '1991'},
         {'actual_seller': 'Vendor', 'note': f'Card {SYNTH_CARD}'},
         {'actual_seller': 'Vendor', 'hospital_commission': 500},
     ):
         with pytest.raises((SensitiveDataError, ExpenseReceiptError, MedicalRedlineError)):
             generate_expense_receipt(_make_order(disclosure_snapshot=bad_snap), now=NOW)
+
+    # Uppercase service_code still classifies as cn_medical_escort with mandatory disclosure.
+    upper_med = _make_order(
+        order_id='co_' + '5' * 32,
+        entitlement_payload={'service_code': 'CN_MEDICAL_ESCORT'},
+    )
+    upper_receipt = generate_expense_receipt(upper_med, now=NOW)
+    assert upper_receipt.service_category == MEDICAL_ESCORT_PRODUCT_CODE
+    assert upper_receipt.fee_disclosure == MEDICAL_FEE_DISCLOSURE_EN
+
+    # Re-exporting the same order produces distinct receipt_numbers (no UNIQUE collision).
+    second_export = generate_expense_receipt(
+        _make_order(
+            order_id='co_' + '5' * 32,
+            fulfillment_status=OrderStatus.REFUNDING,
+            refund_status=RefundStatus.REFUNDING,
+            entitlement_payload={'service_code': 'CN_MEDICAL_ESCORT'},
+        ),
+        now=NOW + timedelta(minutes=5),
+    )
+    assert second_export.receipt_number != upper_receipt.receipt_number
+    meta_repo = InMemoryExpenseReceiptRepository()
+    meta_repo.save(upper_receipt.metadata_record())
+    meta_repo.save(second_export.metadata_record())
+
+    # Direct ReceiptMetadataRecord construction rejects PII/DOB/redline in redacted_summary.
+    with pytest.raises((SensitiveDataError, ExpenseReceiptError, MedicalRedlineError)):
+        ReceiptMetadataRecord(
+            receipt_id='er_' + '7' * 32,
+            order_id=SYNTH_ORDER_ID,
+            account_id=SYNTH_USER,
+            receipt_number='G2C-TEST-000001',
+            legal_entity='CN_GZ',
+            service_category='general_commerce',
+            export_format='json',
+            currency='CNY',
+            gross_amount_minor=1000,
+            tax_amount_minor=0,
+            redacted_summary={'userDOB': '1990-01-01'},
+            content_sha256='a' * 64,
+            generated_at=NOW,
+        )
+
+    # Banner stripping uses space ' ' so surrounding words cannot concatenate past regex guards.
+    with pytest.raises(MedicalRedlineError):
+        _assert_receipt_safe(
+            f'hospital{MEDICAL_FEE_DISCLOSURE_EN}commission',
+            context='test_concat',
+            allow_medical_banner=True,
+        )
 
     # Erased order refuses export.
     erased_order = _make_order(user_id=None, erased_at=NOW)

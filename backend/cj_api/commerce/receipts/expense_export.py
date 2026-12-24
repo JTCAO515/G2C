@@ -28,7 +28,7 @@ import re
 import secrets
 from typing import Any, Literal, Mapping, Sequence
 
-from ..orders.pii_guard import assert_no_sensitive_data
+from ..orders.pii_guard import assert_no_sensitive_data, is_dob_key
 from ..orders.repository import CommerceOrder
 from ..pharmacy.bilingual_meds import assert_no_medical_redline
 from ..registry import LegalEntity
@@ -65,7 +65,6 @@ LEGAL_ENTITY_DISPLAY_NAMES: Mapping[LegalEntity, str] = {
 _ZERO_DECIMAL_CURRENCIES: frozenset[str] = frozenset(('JPY', 'KRW', 'VND'))
 _RECEIPT_NUMBER_RE = re.compile(r'^G2C-[A-Z0-9-]{6,64}$')
 _RECEIPT_ID_RE = re.compile(r'^er_[0-9a-f]{32}$')
-_DOB_KEY_RE = re.compile(r'(?i)(?:^|[_.\s-])(?:dob|date_?of_?birth|birth_?date|birthday|born_?on)(?:$|[_.\s-])')
 _SAFE_ENTITLEMENT_KEYS: frozenset[str] = frozenset((
     'service_code',
     'service_date',
@@ -98,22 +97,23 @@ def _assert_receipt_safe(value: Any, *, context: str, allow_medical_banner: bool
     if isinstance(value, str):
         if allow_medical_banner:
             escaped_banner = html.escape(MEDICAL_FEE_DISCLOSURE_EN, quote=True)
-            sanitized = value.replace(MEDICAL_FEE_DISCLOSURE_EN, '').replace(escaped_banner, '')
+            sanitized = value.replace(MEDICAL_FEE_DISCLOSURE_EN, ' ').replace(escaped_banner, ' ')
         else:
             sanitized = value
         assert_no_medical_redline(sanitized, context=context)
         return
     if isinstance(value, Mapping):
         for key, item in value.items():
-            key_str = str(key).strip().lower()
-            if _DOB_KEY_RE.search(key_str):
-                raise ExpenseReceiptError(f'date_of_birth key forbidden in {context}: {key_str}')
+            raw_key = str(key).strip()
+            key_lower = raw_key.lower()
+            if is_dob_key(raw_key):
+                raise ExpenseReceiptError(f'date_of_birth key forbidden in {context}: {key_lower}')
             assert_no_medical_redline({key: None}, context=context)
-            if allow_medical_banner and key_str == 'fee_disclosure' and item == MEDICAL_FEE_DISCLOSURE_EN:
+            if allow_medical_banner and key_lower == 'fee_disclosure' and item == MEDICAL_FEE_DISCLOSURE_EN:
                 continue
             _assert_receipt_safe(
                 item,
-                context=f'{context}.{key_str}',
+                context=f'{context}.{key_lower}',
                 allow_medical_banner=allow_medical_banner,
             )
         return
@@ -212,6 +212,20 @@ class ReceiptMetadataRecord:
             raise ExpenseReceiptError(
                 f'cn_medical_escort receipt requires fee_disclosure={MEDICAL_FEE_DISCLOSURE_EN!r}'
             )
+        _assert_receipt_safe(
+            {
+                'receipt_id': self.receipt_id,
+                'order_id': self.order_id,
+                'receipt_number': self.receipt_number,
+                'account_id': self.account_id,
+            },
+            context='expense_receipt_metadata',
+        )
+        _assert_receipt_safe(
+            dict(self.redacted_summary),
+            context='expense_receipt_metadata.redacted_summary',
+            allow_medical_banner=(self.service_category == MEDICAL_ESCORT_PRODUCT_CODE),
+        )
 
 
 @dataclass(frozen=True)
@@ -284,15 +298,16 @@ def _infer_service_category(
         order.entitlement_payload.get('service_code')
         or order.disclosure_snapshot.get('service_code')
         or ''
-    ).strip()
+    ).strip().lower()
+    product_type = str(order.product_type or '').strip().lower()
     inferred: ServiceCategory
-    if raw_code == MEDICAL_ESCORT_PRODUCT_CODE or order.product_type == MEDICAL_ESCORT_PRODUCT_CODE:
+    if raw_code == MEDICAL_ESCORT_PRODUCT_CODE or product_type == MEDICAL_ESCORT_PRODUCT_CODE:
         inferred = 'cn_medical_escort'
-    elif raw_code == BUSINESS_ESCORT_PRODUCT_CODE or order.product_type == BUSINESS_ESCORT_PRODUCT_CODE:
+    elif raw_code == BUSINESS_ESCORT_PRODUCT_CODE or product_type == BUSINESS_ESCORT_PRODUCT_CODE:
         inferred = 'gz_business_escort_zh_en'
-    elif order.product_type == 'insurance':
+    elif product_type == 'insurance':
         inferred = 'insurance'
-    elif order.product_type == 'voucher' and order.entitlement_payload.get('experience_type'):
+    elif product_type == 'voucher' and order.entitlement_payload.get('experience_type'):
         inferred = 'experience_deposit'
     else:
         inferred = 'general_commerce'
@@ -329,7 +344,13 @@ def _default_line_description(
     return f'Go2China Order Service ({order.product_type})'
 
 
-def _build_receipt_number(order: CommerceOrder, explicit: str | None) -> str:
+def _build_receipt_number(
+    order: CommerceOrder,
+    explicit: str | None,
+    *,
+    export_format: ExportFormat = 'json',
+    revision_seed: str = '',
+) -> str:
     if explicit is not None:
         cleaned = explicit.strip().upper()
         if not _RECEIPT_NUMBER_RE.fullmatch(cleaned):
@@ -337,7 +358,13 @@ def _build_receipt_number(order: CommerceOrder, explicit: str | None) -> str:
         return cleaned
     entity_token = order.legal_entity.replace('_', '')
     suffix = order.order_id.removeprefix('co_')[:12].upper()
-    candidate = f'G2C-{entity_token}-{suffix}'
+    rev_material = (
+        f'{order.order_id}:{order.payment_status.value}:{order.fulfillment_status.value}:'
+        f'{order.refund_status.value}:{order.gross_amount_minor}:{order.currency}:'
+        f'{export_format}:{revision_seed}'
+    ).encode('utf-8')
+    rev_token = hashlib.sha256(rev_material).hexdigest()[:8].upper()
+    candidate = f'G2C-{entity_token}-{suffix}-{rev_token}'
     if not _RECEIPT_NUMBER_RE.fullmatch(candidate):
         raise ExpenseReceiptError('failed to derive valid receipt_number from order_id')
     return candidate
@@ -532,8 +559,13 @@ def generate_expense_receipt(
             _assert_receipt_safe(note, context='expense_receipt.medical_note')
 
     stamp = utc_now() if now is None else _require_aware_utc(now, 'now')
-    resolved_number = _build_receipt_number(order, receipt_number)
     receipt_id = 'er_' + secrets.token_hex(16)
+    resolved_number = _build_receipt_number(
+        order,
+        receipt_number,
+        export_format=export_format,
+        revision_seed=f'{stamp.isoformat()}:{receipt_id}',
+    )
     entity_name = LEGAL_ENTITY_DISPLAY_NAMES[order.legal_entity]
 
     json_payload: dict[str, Any] = {

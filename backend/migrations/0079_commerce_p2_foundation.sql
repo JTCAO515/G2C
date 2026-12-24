@@ -69,6 +69,13 @@ CREATE TABLE public.cj_commerce_experience_deposits (
     CONSTRAINT commerce_exp_deposits_frozen_timestamp CHECK (
         NOT refund_conflict_frozen OR conflict_frozen_at IS NOT NULL
     ),
+    CONSTRAINT commerce_exp_deposits_issued_not_redeemed CHECK (
+        voucher_status <> 'issued'
+        OR (redeemed_at IS NULL AND redeemed_by_merchant_ref IS NULL)
+    ),
+    CONSTRAINT commerce_exp_deposits_frozen_not_issued CHECK (
+        NOT refund_conflict_frozen OR voucher_status <> 'issued'
+    ),
     CONSTRAINT commerce_exp_deposits_erased_delinked CHECK (
         erased_at IS NULL OR (user_id IS NULL AND reservation_slot_at IS NULL)
     )
@@ -103,7 +110,7 @@ CREATE TABLE public.cj_commerce_bilingual_medications (
         review_status <> 'verified'
         OR (
             pharmacist_verified_by IS NOT NULL
-            AND btrim(pharmacist_verified_by) <> ''
+            AND pharmacist_verified_by ~ '\S'
             AND verified_at IS NOT NULL
         )
     ),
@@ -148,7 +155,7 @@ CREATE TABLE public.cj_commerce_expense_receipts (
     ),
     CONSTRAINT commerce_expense_receipts_medical_notice CHECK (
         service_category <> 'cn_medical_escort'
-        OR redacted_summary = '{}'::jsonb
+        OR (erased_at IS NOT NULL AND redacted_summary = '{}'::jsonb)
         OR coalesce(redacted_summary->>'fee_disclosure', '') = 'Service Fee Only — Paid by Traveler; No Hospital Commission'
     )
 );
@@ -192,10 +199,25 @@ BEGIN
             ERRCODE = '42501',
             MESSAGE = 'redeemed experience voucher audit fields are immutable; freeze dispute instead';
     END IF;
-    IF OLD.refund_conflict_frozen = true AND NEW.refund_conflict_frozen = false THEN
+    IF OLD.refund_conflict_frozen = true AND (
+        NEW.refund_conflict_frozen IS DISTINCT FROM true
+        OR NEW.voucher_status IS DISTINCT FROM 'refund_dispute_frozen'
+        OR NEW.conflict_reason IS DISTINCT FROM OLD.conflict_reason
+        OR NEW.conflict_frozen_at IS DISTINCT FROM OLD.conflict_frozen_at
+    ) THEN
         RAISE EXCEPTION USING
             ERRCODE = '42501',
-            MESSAGE = 'refund_conflict_frozen cannot be cleared directly by runtime update';
+            MESSAGE = 'refund_conflict_frozen voucher status, reason and timestamp are immutable';
+    END IF;
+    IF OLD.voucher_status IN ('cancelled', 'expired') AND (
+        NEW.voucher_status IS DISTINCT FROM OLD.voucher_status
+        OR NEW.redeemed_at IS DISTINCT FROM OLD.redeemed_at
+        OR NEW.redeemed_by_merchant_ref IS DISTINCT FROM OLD.redeemed_by_merchant_ref
+        OR NEW.refund_conflict_frozen IS DISTINCT FROM OLD.refund_conflict_frozen
+    ) THEN
+        RAISE EXCEPTION USING
+            ERRCODE = '42501',
+            MESSAGE = 'cancelled or expired experience voucher status cannot be reverted';
     END IF;
     RETURN NEW;
 END $$;
@@ -255,6 +277,13 @@ CREATE POLICY commerce_exp_deposits_runtime ON public.cj_commerce_experience_dep
         user_id IS NOT NULL
         AND user_id = nullif(current_setting('cj.message_scope', true), '')
         AND erased_at IS NULL
+        AND EXISTS (
+            SELECT 1 FROM public.cj_commerce_orders o
+            WHERE o.order_id = cj_commerce_experience_deposits.order_id
+              AND o.user_id IS NOT NULL
+              AND o.user_id = nullif(current_setting('cj.message_scope', true), '')
+              AND public.cj_account_scope_current(o.user_id)
+        )
     );
 CREATE POLICY account_retired ON public.cj_commerce_experience_deposits AS RESTRICTIVE TO cj_m1_runtime
     USING (public.cj_account_scope_current(user_id))
@@ -317,8 +346,9 @@ CREATE POLICY commerce_bilingual_meds_runtime_read ON public.cj_commerce_bilingu
     USING (
         review_status = 'verified'
         AND pharmacist_verified_by IS NOT NULL
-        AND btrim(pharmacist_verified_by) <> ''
+        AND pharmacist_verified_by ~ '\S'
         AND verified_at IS NOT NULL
+        AND verified_at <= clock_timestamp()
         AND nullif(current_setting('cj.message_scope', true), '') IS NOT NULL
         AND public.cj_account_scope_current(nullif(current_setting('cj.message_scope', true), ''))
     );
@@ -331,6 +361,13 @@ CREATE POLICY commerce_expense_receipts_runtime ON public.cj_commerce_expense_re
         account_id IS NOT NULL
         AND account_id = nullif(current_setting('cj.message_scope', true), '')
         AND erased_at IS NULL
+        AND EXISTS (
+            SELECT 1 FROM public.cj_commerce_orders o
+            WHERE o.order_id = cj_commerce_expense_receipts.order_id
+              AND o.user_id IS NOT NULL
+              AND o.user_id = nullif(current_setting('cj.message_scope', true), '')
+              AND public.cj_account_scope_current(o.user_id)
+        )
     );
 CREATE POLICY account_retired ON public.cj_commerce_expense_receipts AS RESTRICTIVE TO cj_m1_runtime
     USING (public.cj_account_scope_current(account_id))

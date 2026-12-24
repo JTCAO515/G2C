@@ -199,7 +199,7 @@ def run_against_config(config):
         )
         conn.execute(
             "UPDATE public.cj_commerce_experience_deposits "
-            "SET voucher_status='redeemed', redeemed_at=%s, redeemed_by_merchant_ref='pos-gz-1', "
+            "SET voucher_status='refund_dispute_frozen', redeemed_at=%s, redeemed_by_merchant_ref='pos-gz-1', "
             "refund_conflict_frozen=true, conflict_reason='dispute', conflict_frozen_at=%s "
             "WHERE deposit_id=%s",
             (NOW + timedelta(hours=1), NOW + timedelta(hours=2), row['deposit_id']),
@@ -227,7 +227,267 @@ def run_against_config(config):
         conn.rollback()
     print('PASS cross-account RLS isolation & dispute-freeze immutability')
 
+    # 3b. Additional P1/P2 deposit & cross-user order_id RLS negative tests.
+    with runtime() as conn:
+        conn.execute("SELECT set_config('cj.message_scope', %s, false)", (BOB,))
+        bob_order_repo = PostgresOrderRepository(conn)
+        bob_order, _ = bob_order_repo.create_order(
+            CreateOrderCommand(
+                client_request_id='pg-c5-bob-1',
+                user_id=BOB,
+                subject='bob-c5',
+                legal_entity='CN_GZ',
+                mode='L4',
+                mor_entity='G2C_CN_GZ',
+                supplier_id='creatrip_deposit',
+                product_type='voucher',
+                gross_amount_minor=40000,
+                currency='CNY',
+                disclosure_snapshot={'actual_seller': 'Pilot Studio', 'taxes_and_fees_minor': 0},
+                entitlement_payload={'city': 'Guangzhou'},
+            ),
+            now=NOW,
+        )
+        # Bob creates an unredeemed frozen deposit and a cancelled deposit.
+        bob_issued = issue_experience_deposit(
+            order_id=bob_order.order_id,
+            user_id=BOB,
+            experience_type='hanfu_photo',
+            merchant_id='mch_hanfu_gz',
+            city='Guangzhou',
+            total_amount_minor=40000,
+            deposit_amount_minor=5000,
+            currency='CNY',
+            voucher_code='135790',
+            now=NOW,
+        )
+        brow = bob_issued.record.to_db_row()
+        # issued with non-null redeemed_at -> CHECK 23514.
+        expect_pg_error(
+            lambda: conn.execute(
+                'INSERT INTO public.cj_commerce_experience_deposits ('
+                'deposit_id, order_id, user_id, experience_type, merchant_id, city, legal_entity, '
+                'settlement_mode, balance_payable_to_merchant_directly, deposit_amount_minor, '
+                'balance_amount_minor, total_amount_minor, currency, voucher_code_salt, '
+                'voucher_code_hash, voucher_status, redeemed_at, created_at, updated_at'
+                ') VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)',
+                (
+                    'ed_' + 'a' * 32, bob_order.order_id, BOB, 'hanfu_photo', 'mch_hanfu_gz', 'Guangzhou',
+                    'CN_GZ', 'pay_at_store_direct', True, 5000, 35000, 40000, 'CNY',
+                    brow['voucher_code_salt'], 'b' * 64, 'issued', NOW, NOW, NOW,
+                ),
+            ),
+            '23514',
+        )
+        conn.rollback()
+        conn.execute("SELECT set_config('cj.message_scope', %s, false)", (BOB,))
+        bob_order, _ = bob_order_repo.create_order(
+            CreateOrderCommand(
+                client_request_id='pg-c5-bob-1',
+                user_id=BOB,
+                subject='bob-c5',
+                legal_entity='CN_GZ',
+                mode='L4',
+                mor_entity='G2C_CN_GZ',
+                supplier_id='creatrip_deposit',
+                product_type='voucher',
+                gross_amount_minor=40000,
+                currency='CNY',
+                disclosure_snapshot={'actual_seller': 'Pilot Studio', 'taxes_and_fees_minor': 0},
+                entitlement_payload={'city': 'Guangzhou'},
+            ),
+            now=NOW,
+        )
+        bob_issued = issue_experience_deposit(
+            order_id=bob_order.order_id,
+            user_id=BOB,
+            experience_type='hanfu_photo',
+            merchant_id='mch_hanfu_gz',
+            city='Guangzhou',
+            total_amount_minor=40000,
+            deposit_amount_minor=5000,
+            currency='CNY',
+            voucher_code='135790',
+            now=NOW,
+        )
+        brow = bob_issued.record.to_db_row()
+        # refund_conflict_frozen=true with voucher_status='issued' -> CHECK 23514.
+        expect_pg_error(
+            lambda: conn.execute(
+                'INSERT INTO public.cj_commerce_experience_deposits ('
+                'deposit_id, order_id, user_id, experience_type, merchant_id, city, legal_entity, '
+                'settlement_mode, balance_payable_to_merchant_directly, deposit_amount_minor, '
+                'balance_amount_minor, total_amount_minor, currency, voucher_code_salt, '
+                'voucher_code_hash, voucher_status, refund_conflict_frozen, conflict_reason, '
+                'conflict_frozen_at, created_at, updated_at'
+                ') VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)',
+                (
+                    'ed_' + 'b' * 32, bob_order.order_id, BOB, 'hanfu_photo', 'mch_hanfu_gz', 'Guangzhou',
+                    'CN_GZ', 'pay_at_store_direct', True, 5000, 35000, 40000, 'CNY',
+                    brow['voucher_code_salt'], 'c' * 64, 'issued', True, 'r', NOW, NOW, NOW,
+                ),
+            ),
+            '23514',
+        )
+        conn.rollback()
+        conn.execute("SELECT set_config('cj.message_scope', %s, false)", (BOB,))
+        bob_order, _ = bob_order_repo.create_order(
+            CreateOrderCommand(
+                client_request_id='pg-c5-bob-1',
+                user_id=BOB,
+                subject='bob-c5',
+                legal_entity='CN_GZ',
+                mode='L4',
+                mor_entity='G2C_CN_GZ',
+                supplier_id='creatrip_deposit',
+                product_type='voucher',
+                gross_amount_minor=40000,
+                currency='CNY',
+                disclosure_snapshot={'actual_seller': 'Pilot Studio', 'taxes_and_fees_minor': 0},
+                entitlement_payload={'city': 'Guangzhou'},
+            ),
+            now=NOW,
+        )
+        conn.commit()
+
+        # Alice cannot insert a deposit or expense receipt referencing Bob's order_id (cross-user FK RLS).
+        conn.execute("SELECT set_config('cj.message_scope', %s, false)", (ALICE,))
+        spoofed = issue_experience_deposit(
+            order_id=bob_order.order_id,
+            user_id=ALICE,
+            experience_type='hanfu_photo',
+            merchant_id='mch_hanfu_gz',
+            city='Guangzhou',
+            total_amount_minor=40000,
+            deposit_amount_minor=5000,
+            currency='CNY',
+            voucher_code='223344',
+            now=NOW,
+        ).record.to_db_row()
+        expect_pg_error(
+            lambda: conn.execute(
+                'INSERT INTO public.cj_commerce_experience_deposits ('
+                'deposit_id, order_id, user_id, experience_type, merchant_id, city, legal_entity, '
+                'settlement_mode, balance_payable_to_merchant_directly, deposit_amount_minor, '
+                'balance_amount_minor, total_amount_minor, currency, voucher_code_salt, '
+                'voucher_code_hash, voucher_status, created_at, updated_at'
+                ') VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)',
+                (
+                    spoofed['deposit_id'], bob_order.order_id, ALICE, 'hanfu_photo', 'mch_hanfu_gz',
+                    'Guangzhou', 'CN_GZ', 'pay_at_store_direct', True, 5000, 35000, 40000, 'CNY',
+                    spoofed['voucher_code_salt'], spoofed['voucher_code_hash'], 'issued', NOW, NOW,
+                ),
+            ),
+            '42501',
+        )
+        conn.rollback()
+        conn.execute("SELECT set_config('cj.message_scope', %s, false)", (ALICE,))
+        expect_pg_error(
+            lambda: conn.execute(
+                'INSERT INTO public.cj_commerce_expense_receipts '
+                '(receipt_id, order_id, account_id, receipt_number, legal_entity, service_category, '
+                'export_format, currency, gross_amount_minor, tax_amount_minor, redacted_summary, content_sha256) '
+                "VALUES (%s, %s, %s, 'G2C-XUSER-001', 'CN_GZ', 'general_commerce', 'json', 'CNY', 1000, 0, '{}'::jsonb, %s)",
+                ('er_' + 'd' * 32, bob_order.order_id, ALICE, 'd' * 64),
+            ),
+            '42501',
+        )
+        conn.rollback()
+
+        # Unredeemed frozen voucher refuses status change, conflict_reason tamper, conflict_frozen_at tamper.
+        conn.execute("SELECT set_config('cj.message_scope', %s, false)", (BOB,))
+        bob_issued2 = issue_experience_deposit(
+            order_id=bob_order.order_id,
+            user_id=BOB,
+            experience_type='hanfu_photo',
+            merchant_id='mch_hanfu_gz',
+            city='Guangzhou',
+            total_amount_minor=40000,
+            deposit_amount_minor=5000,
+            currency='CNY',
+            voucher_code='135790',
+            now=NOW,
+        ).record.to_db_row()
+        conn.execute(
+            'INSERT INTO public.cj_commerce_experience_deposits ('
+            'deposit_id, order_id, user_id, experience_type, merchant_id, city, legal_entity, '
+            'settlement_mode, balance_payable_to_merchant_directly, deposit_amount_minor, '
+            'balance_amount_minor, total_amount_minor, currency, voucher_code_salt, '
+            'voucher_code_hash, voucher_status, refund_conflict_frozen, conflict_reason, '
+            'conflict_frozen_at, created_at, updated_at'
+            ') VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)',
+            (
+                bob_issued2['deposit_id'], bob_order.order_id, BOB, 'hanfu_photo', 'mch_hanfu_gz',
+                'Guangzhou', 'CN_GZ', 'pay_at_store_direct', True, 5000, 35000, 40000, 'CNY',
+                bob_issued2['voucher_code_salt'], bob_issued2['voucher_code_hash'],
+                'refund_dispute_frozen', True, 'orig_reason', NOW, NOW, NOW,
+            ),
+        )
+        for stmt, params in (
+            ("UPDATE public.cj_commerce_experience_deposits SET voucher_status='cancelled' WHERE deposit_id=%s", (bob_issued2['deposit_id'],)),
+            ("UPDATE public.cj_commerce_experience_deposits SET voucher_status='expired' WHERE deposit_id=%s", (bob_issued2['deposit_id'],)),
+            ("UPDATE public.cj_commerce_experience_deposits SET conflict_reason='tampered' WHERE deposit_id=%s", (bob_issued2['deposit_id'],)),
+            ("UPDATE public.cj_commerce_experience_deposits SET conflict_frozen_at=%s WHERE deposit_id=%s", (NOW + timedelta(days=30), bob_issued2['deposit_id'])),
+            ("UPDATE public.cj_commerce_experience_deposits SET refund_conflict_frozen=false WHERE deposit_id=%s", (bob_issued2['deposit_id'],)),
+        ):
+            conn.execute('SAVEPOINT sp_freeze')
+            expect_pg_error(lambda s=stmt, p=params: conn.execute(s, p), '42501')
+            conn.execute('ROLLBACK TO SAVEPOINT sp_freeze')
+        conn.rollback()
+
+        # Cancelled / expired vouchers cannot be reverted.
+        conn.execute("SELECT set_config('cj.message_scope', %s, false)", (BOB,))
+        conn.execute(
+            'INSERT INTO public.cj_commerce_experience_deposits ('
+            'deposit_id, order_id, user_id, experience_type, merchant_id, city, legal_entity, '
+            'settlement_mode, balance_payable_to_merchant_directly, deposit_amount_minor, '
+            'balance_amount_minor, total_amount_minor, currency, voucher_code_salt, '
+            'voucher_code_hash, voucher_status, created_at, updated_at'
+            ') VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)',
+            (
+                bob_issued2['deposit_id'], bob_order.order_id, BOB, 'hanfu_photo', 'mch_hanfu_gz',
+                'Guangzhou', 'CN_GZ', 'pay_at_store_direct', True, 5000, 35000, 40000, 'CNY',
+                bob_issued2['voucher_code_salt'], bob_issued2['voucher_code_hash'],
+                'cancelled', NOW, NOW,
+            ),
+        )
+        expect_pg_error(
+            lambda: conn.execute(
+                "UPDATE public.cj_commerce_experience_deposits SET voucher_status='issued' WHERE deposit_id=%s",
+                (bob_issued2['deposit_id'],),
+            ),
+            '42501',
+        )
+        conn.rollback()
+        conn.execute("SELECT set_config('cj.message_scope', %s, false)", (BOB,))
+        conn.execute(
+            'INSERT INTO public.cj_commerce_experience_deposits ('
+            'deposit_id, order_id, user_id, experience_type, merchant_id, city, legal_entity, '
+            'settlement_mode, balance_payable_to_merchant_directly, deposit_amount_minor, '
+            'balance_amount_minor, total_amount_minor, currency, voucher_code_salt, '
+            'voucher_code_hash, voucher_status, created_at, updated_at'
+            ') VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)',
+            (
+                bob_issued2['deposit_id'], bob_order.order_id, BOB, 'hanfu_photo', 'mch_hanfu_gz',
+                'Guangzhou', 'CN_GZ', 'pay_at_store_direct', True, 5000, 35000, 40000, 'CNY',
+                bob_issued2['voucher_code_salt'], bob_issued2['voucher_code_hash'],
+                'expired', NOW, NOW,
+            ),
+        )
+        expect_pg_error(
+            lambda: conn.execute(
+                "UPDATE public.cj_commerce_experience_deposits SET voucher_status='issued' WHERE deposit_id=%s",
+                (bob_issued2['deposit_id'],),
+            ),
+            '42501',
+        )
+        conn.rollback()
+    print('PASS deposit CHECK/trigger immutability & cross-user order_id RLS guards')
+
     # 4. Bilingual medication hard CHECK + fail-closed RLS visibility.
+    med_now = datetime.now(timezone.utc)
+    med_verified_at = med_now - timedelta(hours=1)
+    med_future_at = med_now + timedelta(days=365)
     with owner() as conn:
         # DB CHECK rejects verified with NULL/blank pharmacist_verified_by or NULL verified_at.
         expect_pg_error(
@@ -265,6 +525,29 @@ def run_against_config(config):
                 'med_' + '4' * 32, NOW, DISCLAIMER_VERSION,
             ),
         )
+        # DB CHECK rejects verified with whitespace-only (\t\n) pharmacist_verified_by.
+        expect_pg_error(
+            lambda: conn.execute(
+                "INSERT INTO public.cj_commerce_bilingual_medications "
+                "(medication_id, generic_name_en, generic_name_zh, otc_class, pharmacist_verified_by, verified_at, review_status, disclaimer_version) "
+                "VALUES (%s, 'TabMed', '空白1', 'otc_green', E'\\t\\n', %s, 'verified', %s)",
+                ('med_' + '0' * 32, med_verified_at, DISCLAIMER_VERSION),
+            ),
+            '23514',
+        )
+        conn.rollback()
+        # DB CHECK rejects non-erased cn_medical_escort receipt with empty {} summary.
+        expect_pg_error(
+            lambda: conn.execute(
+                "INSERT INTO public.cj_commerce_expense_receipts "
+                "(receipt_id, order_id, account_id, receipt_number, legal_entity, service_category, "
+                "export_format, currency, gross_amount_minor, tax_amount_minor, redacted_summary, content_sha256) "
+                "VALUES (%s, %s, %s, 'G2C-BADMED-000', 'CN_GZ', 'cn_medical_escort', 'json', 'CNY', 1000, 0, '{}'::jsonb, %s)",
+                ('er_' + '8' * 32, order.order_id, ALICE, 'a' * 64),
+            ),
+            '23514',
+        )
+        conn.rollback()
         # DB CHECK rejects cn_medical_escort receipt without mandatory banner.
         expect_pg_error(
             lambda: conn.execute(
@@ -277,31 +560,42 @@ def run_against_config(config):
             '23514',
         )
         conn.rollback()
-        # Re-insert medications cleanly.
+        # Re-insert medications cleanly (plus one future-dated verified row that RLS must hide).
         conn.execute(
             "INSERT INTO public.cj_commerce_bilingual_medications "
             "(medication_id, generic_name_en, generic_name_zh, brand_examples_zh, otc_class, pharmacist_verified_by, verified_at, review_status, disclaimer_version) VALUES "
             "(%s, 'Ibuprofen', '布洛芬', ARRAY['芬必得'], 'otc_green', NULL, NULL, 'draft', %s),"
             "(%s, 'Loratadine', '氯雷他定', ARRAY['开瑞坦'], 'otc_green', 'RPh-1', %s, 'pending_review', %s),"
             "(%s, 'Cetirizine', '西替利嗪', ARRAY['仙特明'], 'otc_green', 'RPh-1', %s, 'revoked', %s),"
+            "(%s, 'FutureMed', '未来药', ARRAY['未来'], 'otc_green', 'RPh-1', %s, 'verified', %s),"
             "(%s, 'Acetaminophen', '对乙酰氨基酚', ARRAY['泰诺林'], 'otc_green', 'RPh-1', %s, 'verified', %s)",
             (
                 'med_' + '1' * 32, DISCLAIMER_VERSION,
-                'med_' + '2' * 32, NOW, DISCLAIMER_VERSION,
-                'med_' + '3' * 32, NOW, DISCLAIMER_VERSION,
-                'med_' + '4' * 32, NOW, DISCLAIMER_VERSION,
+                'med_' + '2' * 32, med_verified_at, DISCLAIMER_VERSION,
+                'med_' + '3' * 32, med_verified_at, DISCLAIMER_VERSION,
+                'med_' + '5' * 32, med_future_at, DISCLAIMER_VERSION,
+                'med_' + '4' * 32, med_verified_at, DISCLAIMER_VERSION,
             ),
         )
         conn.commit()
 
     with runtime() as conn:
         conn.execute("SELECT set_config('cj.message_scope', %s, false)", (ALICE,))
+        # Raw SELECT under cj_m1_runtime RLS must hide draft/pending/revoked AND future verified_at.
+        raw_names = [
+            r[0]
+            for r in conn.execute(
+                'SELECT generic_name_en FROM public.cj_commerce_bilingual_medications ORDER BY generic_name_en'
+            ).fetchall()
+        ]
+        assert raw_names == ['Acetaminophen'], raw_names
         med_repo = PostgresBilingualMedicationRepository(conn)
-        assert [m.generic_name_en for m in med_repo.list_verified_medications(now=NOW)] == ['Acetaminophen']
-        assert med_repo.lookup_verified_medication('Ibuprofen', now=NOW) is None
-        assert med_repo.lookup_verified_medication('Loratadine', now=NOW) is None
-        assert med_repo.lookup_verified_medication('Cetirizine', now=NOW) is None
-        assert med_repo.lookup_verified_medication('泰诺林', now=NOW) is not None
+        assert [m.generic_name_en for m in med_repo.list_verified_medications(now=med_now)] == ['Acetaminophen']
+        assert med_repo.lookup_verified_medication('Ibuprofen', now=med_now) is None
+        assert med_repo.lookup_verified_medication('Loratadine', now=med_now) is None
+        assert med_repo.lookup_verified_medication('Cetirizine', now=med_now) is None
+        assert med_repo.lookup_verified_medication('FutureMed', now=med_now) is None
+        assert med_repo.lookup_verified_medication('  泰诺林  ', now=med_now) is not None
         # Runtime cannot INSERT into medications.
         expect_pg_error(
             lambda: conn.execute(

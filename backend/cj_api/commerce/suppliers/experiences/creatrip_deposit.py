@@ -60,7 +60,16 @@ VOUCHER_STATUSES: frozenset[str] = frozenset((
 _VOUCHER_CODE_RE = re.compile(r'^[0-9]{6}$')
 _HEX32_RE = re.compile(r'^[0-9a-f]{32}$')
 _HEX64_RE = re.compile(r'^[0-9a-f]{64}$')
-_G2C_POOL_TOKENS = ('g2c', 'go2china', 'guangzhou chuangjing', '创竞', 'platform_pool')
+_G2C_POOL_TOKENS = (
+    'g2c',
+    'go2china',
+    'go 2 china',
+    'go-2-china',
+    'guangzhou chuangjing',
+    'chuangjing',
+    '创竞',
+    'platform_pool',
+)
 
 
 @dataclass(frozen=True)
@@ -234,13 +243,24 @@ class ExperienceDepositRecord:
         if self.deposit_amount_minor + self.balance_amount_minor != self.total_amount_minor:
             raise ValueError('deposit_amount_minor + balance_amount_minor must equal total_amount_minor')
         clean_currency = validate_currency(self.currency)
-        if self.settlement_mode == 'pay_at_store_direct' and self.balance_payable_to_merchant_directly is not True:
+        if clean_currency != 'CNY':
             raise SecondClearingForbiddenError(
-                'pay_at_store_direct requires balance_payable_to_merchant_directly=True'
+                f'pilot-city experience deposits require currency=CNY, got {clean_currency!r}'
             )
+        if self.settlement_mode == 'pay_at_store_direct':
+            if self.balance_payable_to_merchant_directly is not True:
+                raise SecondClearingForbiddenError(
+                    'pay_at_store_direct requires balance_payable_to_merchant_directly=True'
+                )
+            if self.deposit_amount_minor >= self.total_amount_minor:
+                raise SecondClearingForbiddenError(
+                    'pay_at_store_direct requires deposit_amount_minor < total_amount_minor'
+                )
         if self.settlement_mode == 'cn_split_pay':
-            if clean_currency != 'CNY':
-                raise SecondClearingForbiddenError('cn_split_pay requires currency=CNY')
+            if self.balance_payable_to_merchant_directly is not False:
+                raise SecondClearingForbiddenError(
+                    'cn_split_pay requires balance_payable_to_merchant_directly=False'
+                )
             if self.split_pay_contract is None or self.split_pay_contract.licensed_isv_mode is not True:
                 raise SecondClearingForbiddenError(
                     'cn_split_pay requires a validated licensed-ISV CnSplitPayContract'
@@ -251,12 +271,18 @@ class ExperienceDepositRecord:
             raise ValueError('voucher_code_hash must be 64 lowercase hex chars')
         if self.voucher_status not in VOUCHER_STATUSES:
             raise ValueError(f'unsupported voucher_status: {self.voucher_status!r}')
+        if self.voucher_status == 'issued' and (
+            self.redeemed_at is not None or self.redeemed_by_merchant_ref is not None
+        ):
+            raise ValueError('issued status cannot carry redeemed_at or redeemed_by_merchant_ref')
         if self.voucher_status == 'redeemed' and (
             self.redeemed_at is None or not (self.redeemed_by_merchant_ref and self.redeemed_by_merchant_ref.strip())
         ):
             raise ValueError('redeemed status requires redeemed_at and redeemed_by_merchant_ref')
         if self.voucher_status == 'refund_dispute_frozen' and not self.refund_conflict_frozen:
             raise ValueError('refund_dispute_frozen status requires refund_conflict_frozen=True')
+        if self.refund_conflict_frozen and self.voucher_status == 'issued':
+            raise ValueError('refund_conflict_frozen=True cannot remain in issued status')
         if self.refund_conflict_frozen and self.conflict_frozen_at is None:
             raise ValueError('refund_conflict_frozen=True requires conflict_frozen_at')
         if self.conflict_reason is not None:
@@ -398,6 +424,10 @@ def issue_experience_deposit(
         raise ValueError('deposit_amount_minor cannot exceed total_amount_minor')
     balance_amount_minor = total_amount_minor - deposit_amount_minor
     clean_currency = validate_currency(currency)
+    if clean_currency != 'CNY':
+        raise SecondClearingForbiddenError(
+            f'pilot-city experience deposits require currency=CNY, got {clean_currency!r}'
+        )
     clean_merchant = _require_non_blank(merchant_id, 'merchant_id', max_len=128)
     clean_city = _require_non_blank(city, 'city', max_len=64)
     clean_order_id = _require_non_blank(order_id, 'order_id', max_len=128)
@@ -414,7 +444,16 @@ def issue_experience_deposit(
             raise SecondClearingForbiddenError(
                 'pay_at_store_direct requires balance_payable_to_merchant_directly=True'
             )
+        if deposit_amount_minor >= total_amount_minor:
+            raise SecondClearingForbiddenError(
+                'pay_at_store_direct requires deposit_amount_minor < total_amount_minor '
+                '(100% online collection cannot masquerade as pay-at-store)'
+            )
     else:
+        if balance_payable_to_merchant_directly is not False:
+            raise SecondClearingForbiddenError(
+                'cn_split_pay requires balance_payable_to_merchant_directly=False'
+            )
         if split_channel is None or split_receivers is None:
             raise SecondClearingForbiddenError(
                 'cn_split_pay requires split_channel and split_receivers with licensed_isv_mode=True'
