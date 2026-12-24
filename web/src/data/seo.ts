@@ -1,6 +1,12 @@
 export const SITE_URL = 'https://go2china.space';
 export const BRAND_NAME = 'Go2China';
 export const ASSISTANT_NAME = 'Lio';
+export const LEGAL_ENTITY_NAME = 'Guangzhou Chuangjing Technology Co., Ltd.';
+export const LEGAL_ENTITY_ADDRESS =
+  'Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China';
+export const ICP_FILING_NUMBER = '粤ICP备2026210160号-2A';
+export const SUPPORT_EMAIL = 'admin@go2china.space';
+export const PARTNERSHIP_EMAIL = 'hello@go2china.space';
 
 export const LOCALE_CODES = ['en', 'zh', 'ja', 'ko', 'fr', 'es', 'ru', 'ar'] as const;
 export type LocaleCode = (typeof LOCALE_CODES)[number];
@@ -160,7 +166,7 @@ export function buildHomeJsonLd(params: {
           width: 192,
           height: 192,
         },
-        email: 'hello@go2china.space',
+        email: PARTNERSHIP_EMAIL,
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District',
@@ -171,7 +177,7 @@ export function buildHomeJsonLd(params: {
         description: ENTITY_DEFINITION_EN,
         contactPoint: {
           '@type': 'ContactPoint',
-          email: 'hello@go2china.space',
+          email: SUPPORT_EMAIL,
           contactType: 'customer support',
           availableLanguage: LOCALE_CODES.map((c) => LOCALES[c].htmlLang),
         },
@@ -299,6 +305,83 @@ export function buildMethodologyJsonLd(params: { title: string; description: str
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Go2China', item: `${SITE_URL}/` },
           { '@type': 'ListItem', position: 2, name: 'Verification methodology', item: pageUrl },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildCompliancePageJsonLd(params: {
+  path: '/terms' | '/refund-policy' | '/support';
+  pageType: 'WebPage' | 'ContactPage';
+  name: string;
+  title: string;
+  description: string;
+  dateModified: string;
+}) {
+  const pageUrl = canonicalUrl(params.path);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: 'Go2China',
+        legalName: LEGAL_ENTITY_NAME,
+        url: `${SITE_URL}/`,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${SITE_URL}/assets/g2c-logo.png`,
+          width: 192,
+          height: 192,
+        },
+        email: SUPPORT_EMAIL,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District',
+          addressLocality: 'Guangzhou',
+          addressRegion: 'Guangdong',
+          addressCountry: 'CN',
+        },
+        contactPoint: [
+          {
+            '@type': 'ContactPoint',
+            email: SUPPORT_EMAIL,
+            contactType: 'customer support',
+            availableLanguage: ['en', 'zh-CN'],
+          },
+          {
+            '@type': 'ContactPoint',
+            email: PARTNERSHIP_EMAIL,
+            contactType: 'sales',
+            availableLanguage: ['en', 'zh-CN'],
+          },
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        url: `${SITE_URL}/`,
+        name: 'Go2China',
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      {
+        '@type': params.pageType,
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: params.title,
+        description: params.description,
+        inLanguage: 'en',
+        dateModified: params.dateModified,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Go2China', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: params.name, item: pageUrl },
         ],
       },
     ],

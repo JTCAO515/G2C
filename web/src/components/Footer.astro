@@ -22,7 +22,9 @@ const toolPrefix = copy.code === 'ja' ? '/ja' : copy.code === 'ko' ? '/ko' : '';
     <address>
       <strong data-i18n="companyName">{copy.footer.companyName}</strong>
       <span data-i18n="companyAddress">{copy.footer.companyAddress}</span>
-      <a href="mailto:hello@go2china.space">hello@go2china.space</a>
+      <span>Support: <a href="mailto:admin@go2china.space">admin@go2china.space</a></span>
+      <span>Partnerships: <a href="mailto:hello@go2china.space">hello@go2china.space</a></span>
+      <span>ICP Filing: 粤ICP备2026210160号-2A</span>
     </address>
     <nav class="foot-langs" aria-label={copy.footer.langsLabel}>
       {LOCALE_CODES.map((code) => (
@@ -36,6 +38,6 @@ const toolPrefix = copy.code === 'ja' ? '/ja' : copy.code === 'ko' ? '/ko' : '';
         </a>
       ))}
     </nav>
-    <p class="copy">© <span id="year">2026</span> <span data-i18n="companyName">{copy.footer.companyName}</span> · <a href={`${guidePrefix}/guides`}>{copy.nav.guides}</a> · <a href={`${toolPrefix}/tools`}>{copy.nav.tools}</a> · <a href="/cities">Cities</a> · <a href="/tickets">Tickets</a> · <a href="/compare">Compare</a> · <a href="/methodology">{copy.footer.methodology}</a> · <a href="/credits">{copy.footer.credits}</a> · <a href="/privacy" data-i18n="privacyLink">{copy.footer.privacy}</a></p>
+    <p class="copy">© <span id="year">2026</span> <span data-i18n="companyName">{copy.footer.companyName}</span> · <a href={`${guidePrefix}/guides`}>{copy.nav.guides}</a> · <a href={`${toolPrefix}/tools`}>{copy.nav.tools}</a> · <a href="/cities">Cities</a> · <a href="/tickets">Tickets</a> · <a href="/compare">Compare</a> · <a href="/methodology">{copy.footer.methodology}</a> · <a href="/credits">{copy.footer.credits}</a> · <a href="/terms">Terms</a> · <a href="/refund-policy">Refund Policy</a> · <a href="/support">Support</a> · <a href="/privacy" data-i18n="privacyLink">{copy.footer.privacy}</a></p>
   </div>
 </footer>
