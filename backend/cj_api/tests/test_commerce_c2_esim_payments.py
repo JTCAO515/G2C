@@ -1,7 +1,9 @@
 """Unit & integration tests for ADR-0018 Wave C2a: eSIM adapters, payments, HTTP API, and C1 R2 fixes."""
 from datetime import datetime, timedelta, timezone
 import json
+import math
 import re
+import threading
 import unittest
 
 import httpx
@@ -58,10 +60,12 @@ from cj_api.commerce.suppliers.esim import (
     SupplierAuthError,
     SupplierInsufficientBalanceError,
     SupplierNotConfiguredError,
+    SupplierProtocolError,
     SupplierTimeoutUnknownError,
     assert_neutral_esim_copy,
     build_apple_universal_install_url,
 )
+from cj_api.commerce.suppliers.esim.base import EsimOffer, EsimRefundResult
 from cj_api.commerce.suppliers.esim.esim_access import (
     compute_esim_access_signature,
     verify_esim_access_signature,
@@ -904,7 +908,7 @@ class CommerceApiTests(unittest.TestCase):
         self.assertEqual(ref_resp.json()['fulfillment_status'], OrderStatus.REFUNDED.value)
         self.assertEqual(ref_resp.json()['refund_status'], RefundStatus.REFUNDED.value)
         self.assertEqual(mock.non_withdrawable_credit_minor, bal_before_refund + offer['price_minor'])
-        comm_rows = ledger._store.list_commissions(order_id=order_id)
+        comm_rows = ledger.list_order_commissions(order_id)
         self.assertEqual(len(comm_rows), 2)
         self.assertEqual(comm_rows[1].status, 'reversed')
         self.assertEqual(comm_rows[1].confirmed_commission_minor, -200)
@@ -1004,6 +1008,450 @@ class CommerceApiTests(unittest.TestCase):
         })
         self.assertEqual(limited.status_code, 429)
         self.assertIn('retry-after', {k.lower() for k in limited.headers.keys()})
+
+
+class Review3638RegressionTests(unittest.TestCase):
+    REAL_LUHN_ICCID_19 = '8985200123456789017'
+    VALID_TEST_PAN = '4111' + '1111' + '1111' + '1111'
+
+    def _build_services(self, adapter, env: dict[str, str]):
+        repo = InMemoryOrderRepository()
+        ledger = LedgerService(InMemoryLedgerStore())
+        current_env = dict(env)
+
+        def auth(request):
+            user_hdr = request.headers.get('X-Test-User')
+            return CallerIdentity(user_id=user_hdr, subject=user_hdr) if user_hdr else None
+
+        services = CommerceServices(
+            order_repo=repo,
+            ledger_service=ledger,
+            esim_adapters={adapter.supplier_id: adapter},
+            stripe_client=_fake_stripe_client(current_env),
+            env_provider=lambda: current_env,
+            auth_verifier=auth,
+            clock=lambda: NOW,
+            webhook_clock_ts=lambda: NOW_TS,
+            sandbox_mode=True,
+        )
+        return services, current_env, repo, ledger
+
+    def test_p0_real_19_digit_luhn_iccid_exempt_only_for_exact_iccid_key_and_end_to_end(self):
+        # 1) Exact key 'iccid' with telecom MII 89 (18-20 digits, Luhn-valid) passes & stays unmasked.
+        for iccid in ('898520012345678901', self.REAL_LUHN_ICCID_19, '89852001234567890170'):
+            with self.subTest(iccid=iccid):
+                assert_no_sensitive_data({'iccid': iccid})
+                self.assertEqual(redact_for_log({'iccid': iccid})['iccid'], iccid)
+
+        # 2) Same number under any other key, case variant, padded key, trailing newline, or non-89 prefix is BLOCKED.
+        non_89_luhn_19 = '4985200123456789011'  # Luhn-valid 19-digit number outside telecom MII 89
+        for payload, expected_redacted in (
+            ({'note': self.REAL_LUHN_ICCID_19}, '[REDACTED]'),
+            ({'ICCID': self.REAL_LUHN_ICCID_19}, '[REDACTED]'),
+            ({'iccid ': self.REAL_LUHN_ICCID_19}, '[REDACTED]'),
+            ({'iccid': self.REAL_LUHN_ICCID_19 + '\n'}, '[REDACTED]\n'),
+            ({'iccid': self.VALID_TEST_PAN}, '[REDACTED]'),
+            ({'iccid': non_89_luhn_19}, '[REDACTED]'),
+        ):
+            with self.subTest(payload=payload):
+                with self.assertRaises(SensitiveDataError):
+                    assert_no_sensitive_data(payload)
+                self.assertEqual(redact_for_log(payload)[next(iter(payload))], expected_redacted)
+
+        # 3) End-to-end: order creation -> Stripe webhook (real 19-digit Luhn ICCID) -> reconcile.
+        class _LuhnMock(MockEsimAdapter):
+            def _deterministic_ids(self, idempotency_key: str) -> tuple[str, str, str]:
+                sid, lpa, _ = super()._deterministic_ids(idempotency_key)
+                return sid, lpa, Review3638RegressionTests.REAL_LUHN_ICCID_19
+
+        env = _all_esim_switches_on()
+        adapter = _LuhnMock(sandbox_enabled=True, clock=lambda: NOW)
+        services, current_env, _, _ = self._build_services(adapter, env)
+        client = TestClient(create_commerce_app(services))
+        hdr = {'X-Test-User': 'alice'}
+
+        create_resp = client.post('/v1/commerce/esim/orders', headers=hdr, json={
+            'client_request_id': 'req-luhn-ok',
+            'offer_id': 'mock-cn-7d-5gb-hk',
+            'device_compatibility_acknowledged': True,
+        })
+        self.assertEqual(create_resp.status_code, 201)
+        order_id = create_resp.json()['order_id']
+
+        wh_body = json.dumps({
+            'id': 'evt_luhn_ok',
+            'type': 'payment_intent.succeeded',
+            'data': {'object': {
+                'id': 'pi_synth_001',
+                'amount_received': 1290,
+                'currency': 'usd',
+                'metadata': {'order_id': order_id, 'offer_id': 'mock-cn-7d-5gb-hk'},
+            }},
+        }).encode('utf-8')
+        sig = build_stripe_signature_header(wh_body, current_env[ENV_STRIPE_HK_WEBHOOK_SECRET], NOW_TS)
+        wh_resp = client.post('/v1/commerce/webhooks/stripe/HK', content=wh_body, headers={'Stripe-Signature': sig})
+        self.assertEqual(wh_resp.status_code, 200)
+        self.assertEqual(wh_resp.json()['status'], 'CONFIRMED')
+        self.assertEqual(adapter.provision_call_count, 1)
+
+        got = client.get(f'/v1/commerce/orders/{order_id}', headers=hdr)
+        self.assertEqual(got.status_code, 200)
+        self.assertEqual(got.json()['entitlement_payload']['iccid'], self.REAL_LUHN_ICCID_19)
+        self.assertTrue(got.json()['apple_universal_install_url'].startswith(APPLE_UNIVERSAL_INSTALL_BASE))
+
+        # Also verify UNKNOWN reconcile path succeeds with real 19-digit Luhn ICCID.
+        adapter.set_key_scenario('req-luhn-unk', 'timeout_unknown')
+        c2 = client.post('/v1/commerce/esim/orders', headers=hdr, json={
+            'client_request_id': 'req-luhn-unk',
+            'offer_id': 'mock-cn-7d-5gb-hk',
+            'device_compatibility_acknowledged': True,
+        })
+        order_id_2 = c2.json()['order_id']
+        wh_body_2 = json.dumps({
+            'id': 'evt_luhn_unk',
+            'type': 'payment_intent.succeeded',
+            'data': {'object': {
+                'id': 'pi_synth_001',
+                'amount_received': 1290,
+                'currency': 'usd',
+                'metadata': {'order_id': order_id_2},
+            }},
+        }).encode('utf-8')
+        sig_2 = build_stripe_signature_header(wh_body_2, current_env[ENV_STRIPE_HK_WEBHOOK_SECRET], NOW_TS)
+        self.assertEqual(
+            client.post('/v1/commerce/webhooks/stripe/HK', content=wh_body_2, headers={'Stripe-Signature': sig_2}).json()['status'],
+            'UNKNOWN',
+        )
+        rec = client.get(f'/v1/commerce/orders/{order_id_2}?reconcile=true', headers=hdr)
+        self.assertEqual(rec.status_code, 200)
+        self.assertTrue(rec.json()['is_confirmed'])
+        self.assertEqual(rec.json()['entitlement_payload']['iccid'], self.REAL_LUHN_ICCID_19)
+
+    def test_p1_1_refund_rejected_timeout_zero_amount_pii_and_unknown_lpa_preserved(self):
+        class _ScriptedMock(MockEsimAdapter):
+            def __init__(self, **kwargs):
+                super().__init__(**kwargs)
+                self.refund_behavior: str = 'rejected'
+                self.refund_calls = 0
+
+            def cancel_or_refund(self, supplier_order_id: str) -> EsimRefundResult:
+                self.refund_calls += 1
+                if self.refund_behavior == 'rejected':
+                    return EsimRefundResult(
+                        supplier_id=self.supplier_id,
+                        supplier_order_id=supplier_order_id,
+                        status='rejected',
+                        refunded_amount_minor=0,
+                        currency='USD',
+                        credit_type='non_withdrawable_credit',
+                        reason='eSIM already activated',
+                    )
+                if self.refund_behavior == 'timeout':
+                    raise SupplierTimeoutUnknownError('refund timed out')
+                if self.refund_behavior == 'proto_502':
+                    raise SupplierProtocolError('upstream HTTP 502')
+                if self.refund_behavior == 'cancelled_zero':
+                    return EsimRefundResult(
+                        supplier_id=self.supplier_id,
+                        supplier_order_id=supplier_order_id,
+                        status='cancelled',
+                        refunded_amount_minor=0,
+                        currency='USD',
+                        credit_type='non_withdrawable_credit',
+                        reason='cancelled before debit',
+                    )
+                if self.refund_behavior == 'refunded_zero':
+                    return EsimRefundResult(
+                        supplier_id=self.supplier_id,
+                        supplier_order_id=supplier_order_id,
+                        status='refunded',
+                        refunded_amount_minor=0,
+                        currency='USD',
+                        credit_type='non_withdrawable_credit',
+                        reason='missing amount',
+                    )
+                if self.refund_behavior == 'partial_500':
+                    return EsimRefundResult(
+                        supplier_id=self.supplier_id,
+                        supplier_order_id=supplier_order_id,
+                        status='refunded',
+                        refunded_amount_minor=500,
+                        currency='USD',
+                        credit_type='non_withdrawable_credit',
+                    )
+                return EsimRefundResult(
+                    supplier_id=self.supplier_id,
+                    supplier_order_id=supplier_order_id,
+                    status='refunded',
+                    refunded_amount_minor=1290,
+                    currency='USD',
+                    credit_type='non_withdrawable_credit',
+                )
+
+        def _create_confirmed(req_id: str, scenario: str = 'success'):
+            adapter = _ScriptedMock(sandbox_enabled=True, default_scenario=scenario, clock=lambda: NOW)
+            services, env, repo, ledger = self._build_services(adapter, _all_esim_switches_on())
+            client = TestClient(create_commerce_app(services))
+            hdr = {'X-Test-User': 'alice'}
+            oid = client.post('/v1/commerce/esim/orders', headers=hdr, json={
+                'client_request_id': req_id,
+                'offer_id': 'mock-cn-7d-5gb-hk',
+                'device_compatibility_acknowledged': True,
+            }).json()['order_id']
+            ledger.record_commission_entry(
+                order_id=oid, contract_version='v1', eligible_base_minor=1290, currency='USD',
+                expected_commission_minor=200, confirmed_commission_minor=200, status='payable', now=NOW,
+            )
+            wh = json.dumps({
+                'id': f'evt_{req_id}',
+                'type': 'payment_intent.succeeded',
+                'data': {'object': {
+                    'id': 'pi_synth_001', 'amount_received': 1290, 'currency': 'usd',
+                    'metadata': {'order_id': oid},
+                }},
+            }).encode('utf-8')
+            sig = build_stripe_signature_header(wh, env[ENV_STRIPE_HK_WEBHOOK_SECRET], NOW_TS)
+            client.post('/v1/commerce/webhooks/stripe/HK', content=wh, headers={'Stripe-Signature': sig})
+            return client, hdr, oid, adapter, repo, ledger
+
+        # Rejected refund keeps CONFIRMED (refund_status=FAILED) and second call NEVER bypasses supplier or reverses commission.
+        client, hdr, oid, adapter, repo, ledger = _create_confirmed('req-rej')
+        r1 = client.post(f'/v1/commerce/orders/{oid}/refund', headers=hdr, json={'reason': 'changed mind'})
+        self.assertEqual(r1.status_code, 409)
+        self.assertEqual(r1.json()['fulfillment_status'], OrderStatus.CONFIRMED.value)
+        self.assertTrue(r1.json()['is_confirmed'])
+        self.assertEqual(r1.json()['payment_status'], PaymentStatus.PAID.value)
+        self.assertEqual(r1.json()['refund_status'], RefundStatus.FAILED.value)
+        self.assertEqual(r1.json()['entitlement_payload']['refund_rejected_reason'], 'eSIM already activated')
+        r2 = client.post(f'/v1/commerce/orders/{oid}/refund', headers=hdr, json={'reason': 'retry'})
+        self.assertEqual(r2.status_code, 409)
+        self.assertEqual(adapter.refund_calls, 2)
+        self.assertEqual(len(ledger.list_order_commissions(oid)), 1)
+
+        # Even if a legacy order sits in FAILED with an unconfirmed supplier_order_id, refund still checks supplier!
+        order = repo.get_order(oid)
+        repo.transition_order(oid, OrderStatus.REFUNDING, now=NOW)
+        repo.transition_order(oid, OrderStatus.FAILED, now=NOW)
+        self.assertIsNotNone(order.supplier_order_id)
+        r3 = client.post(f'/v1/commerce/orders/{oid}/refund', headers=hdr, json={'reason': 'after legacy fail'})
+        self.assertEqual(r3.status_code, 409)
+        self.assertEqual(adapter.refund_calls, 3)
+        self.assertEqual(len(ledger.list_order_commissions(oid)), 1)
+
+        # P2-2: PII in reason rejected with 400 BEFORE calling supplier or changing state.
+        client_p, hdr_p, oid_p, adapter_p, _, ledger_p = _create_confirmed('req-pii-ref')
+        bad_pii = client_p.post(f'/v1/commerce/orders/{oid_p}/refund', headers=hdr_p, json={'reason': f'card {self.VALID_TEST_PAN}'})
+        self.assertEqual(bad_pii.status_code, 400)
+        self.assertEqual(adapter_p.refund_calls, 0)
+        self.assertEqual(client_p.get(f'/v1/commerce/orders/{oid_p}', headers=hdr_p).json()['fulfillment_status'], 'CONFIRMED')
+
+        # Timeout & 5xx on cancel_or_refund leave order in REFUNDING (no FAILED fallback, no retry bypass).
+        for label, behavior in (('timeout', 'timeout'), ('proto_502', 'proto_502')):
+            with self.subTest(behavior=label):
+                c_t, h_t, o_t, a_t, _, l_t = _create_confirmed(f'req-{label}')
+                a_t.refund_behavior = behavior
+                resp_t = c_t.post(f'/v1/commerce/orders/{o_t}/refund', headers=h_t)
+                self.assertEqual(resp_t.status_code, 502)
+                self.assertEqual(c_t.get(f'/v1/commerce/orders/{o_t}', headers=h_t).json()['fulfillment_status'], 'REFUNDING')
+                retry_t = c_t.post(f'/v1/commerce/orders/{o_t}/refund', headers=h_t)
+                self.assertEqual(retry_t.status_code, 409)
+                self.assertEqual(a_t.refund_calls, 1)
+                self.assertEqual(len(l_t.list_order_commissions(o_t)), 1)
+
+        # P2-1: cancelled with 0 keeps refunded_amount_minor=0 (no commission reversal); refunded with 0 stays REFUNDING (202).
+        c_cz, h_cz, o_cz, a_cz, _, l_cz = _create_confirmed('req-czero')
+        a_cz.refund_behavior = 'cancelled_zero'
+        r_cz = c_cz.post(f'/v1/commerce/orders/{o_cz}/refund', headers=h_cz)
+        self.assertEqual(r_cz.status_code, 200)
+        self.assertEqual(r_cz.json()['entitlement_payload']['refunded_amount_minor'], 0)
+        self.assertEqual(r_cz.json()['entitlement_payload']['supplier_refund_status'], 'cancelled')
+        self.assertEqual(len(l_cz.list_order_commissions(o_cz)), 1)
+
+        c_rz, h_rz, o_rz, a_rz, _, l_rz = _create_confirmed('req-rzero')
+        a_rz.refund_behavior = 'refunded_zero'
+        r_rz = c_rz.post(f'/v1/commerce/orders/{o_rz}/refund', headers=h_rz)
+        self.assertEqual(r_rz.status_code, 202)
+        self.assertEqual(r_rz.json()['fulfillment_status'], 'REFUNDING')
+        self.assertEqual(len(l_rz.list_order_commissions(o_rz)), 1)
+
+        # P2-3: partial refund followed by full refund calls supplier again and reverses exact remaining commission.
+        c_pf, h_pf, o_pf, a_pf, _, l_pf = _create_confirmed('req-part-full')
+        a_pf.refund_behavior = 'partial_500'
+        rp1 = c_pf.post(f'/v1/commerce/orders/{o_pf}/refund', headers=h_pf)
+        self.assertEqual(rp1.status_code, 200)
+        self.assertEqual(rp1.json()['fulfillment_status'], 'PARTIALLY_REFUNDED')
+        a_pf.refund_behavior = 'full'
+        rp2 = c_pf.post(f'/v1/commerce/orders/{o_pf}/refund', headers=h_pf)
+        self.assertEqual(rp2.status_code, 200)
+        self.assertEqual(rp2.json()['fulfillment_status'], 'REFUNDED')
+        self.assertEqual(a_pf.refund_calls, 2)
+        rows = l_pf.list_order_commissions(o_pf)
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(sum(r.confirmed_commission_minor or 0 for r in rows), 0)
+        self.assertEqual(sum(r.expected_commission_minor for r in rows), 0)
+        self.assertEqual(sum(r.eligible_base_minor for r in rows), 0)
+
+        # P2-4: UNKNOWN order reconciled to confirmed inside /refund preserves LPA even when supplier rejects refund.
+        c_u, h_u, o_u, a_u, _, _ = _create_confirmed('req-unk-lpa', scenario='timeout_unknown')
+        a_u.refund_behavior = 'rejected'
+        ru = c_u.post(f'/v1/commerce/orders/{o_u}/refund', headers=h_u)
+        self.assertEqual(ru.status_code, 409)
+        self.assertEqual(ru.json()['fulfillment_status'], 'CONFIRMED')
+        self.assertTrue(ru.json()['apple_universal_install_url'].startswith(APPLE_UNIVERSAL_INSTALL_BASE))
+
+    def test_p1_2_stripe_webhook_strict_amount_currency_pi_and_offer_validation(self):
+        env = _all_esim_switches_on()
+        adapter = MockEsimAdapter(sandbox_enabled=True, clock=lambda: NOW)
+        services, current_env, _, _ = self._build_services(adapter, env)
+        client = TestClient(create_commerce_app(services))
+        hdr = {'X-Test-User': 'alice'}
+
+        oid = client.post('/v1/commerce/esim/orders', headers=hdr, json={
+            'client_request_id': 'req-wh-strict',
+            'offer_id': 'mock-cn-7d-5gb-hk',
+            'device_compatibility_acknowledged': True,
+        }).json()['order_id']
+
+        def _post(event_id: str, obj: dict):
+            body = json.dumps({
+                'id': event_id,
+                'type': 'payment_intent.succeeded',
+                'data': {'object': obj},
+            }).encode('utf-8')
+            sig = build_stripe_signature_header(body, current_env[ENV_STRIPE_HK_WEBHOOK_SECRET], NOW_TS)
+            return client.post('/v1/commerce/webhooks/stripe/HK', content=body, headers={'Stripe-Signature': sig})
+
+        cases = [
+            ('missing_amount_received', {'id': 'pi_synth_001', 'amount': 1290, 'currency': 'usd', 'metadata': {'order_id': oid}}),
+            ('null_amount_received', {'id': 'pi_synth_001', 'amount_received': None, 'currency': 'usd', 'metadata': {'order_id': oid}}),
+            ('missing_currency', {'id': 'pi_synth_001', 'amount_received': 1290, 'metadata': {'order_id': oid}}),
+            ('wrong_pi', {'id': 'pi_attacker', 'amount_received': 1290, 'currency': 'usd', 'metadata': {'order_id': oid}}),
+            ('wrong_offer', {'id': 'pi_synth_001', 'amount_received': 1290, 'currency': 'usd', 'metadata': {'order_id': oid, 'offer_id': 'mock-cn-30d-20gb-hk'}}),
+        ]
+        for label, obj in cases:
+            with self.subTest(case=label):
+                resp = _post(f'evt_{label}', obj)
+                self.assertEqual(resp.status_code, 400)
+        self.assertEqual(adapter.provision_call_count, 0)
+
+        # Unicode superscript digit in Stripe-Signature timestamp raises WebhookSignatureError, not ValueError.
+        payload = b'{"id":"evt_u","type":"payment_intent.succeeded","data":{"object":{}}}'
+        with self.assertRaises(WebhookSignatureError):
+            verify_stripe_webhook_signature(
+                payload,
+                f't=²,v1={"0" * 64}',
+                legal_entity='HK',
+                env=current_env,
+                now_ts=NOW_TS,
+            )
+
+        # Non-HTTPS Stripe api_base rejected at init.
+        with self.assertRaises(ValueError):
+            StripeCheckoutClient(env=current_env, api_base='http://api.stripe.com')
+
+    def test_p1_3_and_p2_adapter_5xx_unknown_quoting_invalid_json_401_and_mock_lock(self):
+        # Airalo 504 -> SupplierTimeoutUnknownError; malformed expires_in & refund JSON -> SupplierProtocolError; URL-quoted order ID.
+        airalo_env = {
+            'CJ_AIRALO_CLIENT_ID': 'aid',
+            'CJ_AIRALO_CLIENT_SECRET': 'asec',
+            'CJ_AIRALO_BASE_URL': 'https://partners-api.airalo.com',
+        }
+        seen_paths: list[str] = []
+
+        def airalo_504(request: httpx.Request) -> httpx.Response:
+            seen_paths.append(request.url.raw_path.decode('ascii'))
+            if request.url.path == '/v2/token':
+                return httpx.Response(200, json={'data': {'access_token': 't1', 'expires_in': 3600}})
+            if request.url.path == '/v2/orders':
+                return httpx.Response(504, text='gateway timeout')
+            return httpx.Response(200, text='not-json')
+
+        airalo = AiraloAdapter(env=airalo_env, http_client=httpx.Client(transport=httpx.MockTransport(airalo_504)), clock=lambda: NOW)
+        with self.assertRaises(SupplierTimeoutUnknownError):
+            airalo.provision_order('o1', 'pkg-1', 'idem-1')
+        with self.assertRaises(SupplierProtocolError):
+            airalo.cancel_or_refund('ORD/1?x=2')
+        self.assertTrue(any('/v2/orders/ORD%2F1%3Fx%3D2/refund' in p for p in seen_paths))
+
+        # Airalo concurrent 401: stale token invalidation does not wipe a freshly refreshed token.
+        tok_calls = {'n': 0}
+
+        def airalo_tok(request: httpx.Request) -> httpx.Response:
+            tok_calls['n'] += 1
+            return httpx.Response(200, json={'data': {'access_token': f'tok_{tok_calls["n"]}', 'expires_in': 3600}})
+
+        airalo_c = AiraloAdapter(env=airalo_env, http_client=httpx.Client(transport=httpx.MockTransport(airalo_tok)), clock=lambda: NOW)
+        t1, _ = airalo_c._get_access_token()
+        airalo_c._invalidate_token(t1)
+        t2, _ = airalo_c._get_access_token()
+        self.assertNotEqual(t1, t2)
+        airalo_c._invalidate_token(t1)  # stale 401 must NOT clear t2
+        t3, _ = airalo_c._get_access_token()
+        self.assertEqual(t2, t3)
+        self.assertEqual(tok_calls['n'], 2)
+
+        def airalo_bad_exp(request: httpx.Request) -> httpx.Response:
+            return httpx.Response(200, json={'data': {'access_token': 't1', 'expires_in': 'oops'}})
+
+        with self.assertRaises(SupplierProtocolError):
+            AiraloAdapter(env=airalo_env, http_client=httpx.Client(transport=httpx.MockTransport(airalo_bad_exp)), clock=lambda: NOW)._get_access_token()
+
+        # Alphacomm 502 -> SupplierTimeoutUnknownError; malformed JSON & int -> SupplierProtocolError; URL-quoted paths.
+        ac_env = {'CJ_ALPHACOMM_API_KEY': 'k', 'CJ_ALPHACOMM_BASE_URL': 'https://alphacomm.partner.invalid/v1'}
+        ac_paths: list[str] = []
+
+        def ac_handler(request: httpx.Request) -> httpx.Response:
+            ac_paths.append(request.url.raw_path.decode('ascii'))
+            if request.method == 'POST' and request.url.path == '/v1/orders':
+                return httpx.Response(502, text='bad gateway')
+            return httpx.Response(200, text='{bad')
+
+        ac = AlphacommAdapter(env=ac_env, http_client=httpx.Client(transport=httpx.MockTransport(ac_handler)), clock=lambda: NOW)
+        with self.assertRaises(SupplierTimeoutUnknownError):
+            ac.provision_order('o1', 'off-1', 'idem-1')
+        with self.assertRaises(SupplierProtocolError):
+            ac.get_order_status('AC/1?foo=bar')
+        with self.assertRaises(SupplierProtocolError):
+            ac.cancel_or_refund('AC/1?foo=bar')
+        self.assertTrue(any('/v1/orders/AC%2F1%3Ffoo%3Dbar' in p for p in ac_paths))
+
+        # EsimOffer rejects NaN / inf data_gb.
+        for bad_gb in (math.nan, math.inf, -math.inf, True):
+            with self.subTest(data_gb=bad_gb), self.assertRaises(ValueError):
+                EsimOffer(
+                    offer_id='o1', supplier_id='esim_access', mode='L3', mor_entity='G2C_HK',
+                    name='China 5GB', data_gb=bad_gb, days=7, price_minor=1000, currency='USD',
+                    roaming_exit_region='HK', quoted_at=NOW, expires_at=NOW + timedelta(minutes=5),
+                    cancellation_summary='ok',
+                )
+
+        # MockEsimAdapter timeout_unknown replay does not double-debit, and concurrent calls are thread-safe.
+        mock = MockEsimAdapter(sandbox_enabled=True, initial_non_withdrawable_credit_minor=10000, clock=lambda: NOW)
+        mock.set_key_scenario('idem-t1', 'timeout_unknown')
+        with self.assertRaises(SupplierTimeoutUnknownError):
+            mock.provision_order('co_t', 'mock-cn-7d-5gb-hk', 'idem-t1')
+        bal_after_first = mock.non_withdrawable_credit_minor
+        with self.assertRaises(SupplierTimeoutUnknownError):
+            mock.provision_order('co_t', 'mock-cn-7d-5gb-hk', 'idem-t1')
+        self.assertEqual(mock.non_withdrawable_credit_minor, bal_after_first)
+        self.assertEqual(mock.provision_call_count, 1)
+
+        errors: list[Exception] = []
+
+        def worker(idx: int):
+            try:
+                mock.provision_order(f'co_{idx}', 'mock-cn-7d-5gb-hk', 'idem-shared')
+            except Exception as exc:  # pragma: no cover
+                errors.append(exc)
+
+        threads = [threading.Thread(target=worker, args=(i,)) for i in range(8)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        self.assertEqual(errors, [])
+        self.assertEqual(mock.provision_call_count, 2)
+        self.assertEqual(mock.non_withdrawable_credit_minor, bal_after_first - 1290)
 
 
 if __name__ == '__main__':

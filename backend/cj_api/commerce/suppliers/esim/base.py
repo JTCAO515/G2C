@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 import ipaddress
+import math
 import re
 import time
 from typing import Any, Callable, Literal, Mapping
@@ -285,8 +286,13 @@ class EsimOffer:
             raise ValueError('price_minor must be a non-negative integer')
         if type(self.days) is not int or self.days <= 0:
             raise ValueError('days must be a positive integer')
-        if self.data_gb <= 0:
-            raise ValueError('data_gb must be positive')
+        if (
+            not isinstance(self.data_gb, (int, float))
+            or isinstance(self.data_gb, bool)
+            or not math.isfinite(self.data_gb)
+            or self.data_gb <= 0
+        ):
+            raise ValueError('data_gb must be a finite positive number')
 
     @property
     def roaming_exit_label_en(self) -> str | None:
@@ -451,8 +457,13 @@ def filter_offers(
 ) -> list[EsimOffer]:
     if type(days) is not int or days <= 0:
         raise ValueError('days must be a positive integer')
-    if data_gb_min < 0:
-        raise ValueError('data_gb_min must be non-negative')
+    if (
+        not isinstance(data_gb_min, (int, float))
+        or isinstance(data_gb_min, bool)
+        or not math.isfinite(data_gb_min)
+        or data_gb_min < 0
+    ):
+        raise ValueError('data_gb_min must be a finite non-negative number')
     want_currency = validate_currency(currency)
     want_exit = normalize_exit_region(exit_region)
     matched = [

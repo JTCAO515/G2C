@@ -57,6 +57,7 @@ ALLOWED_TRANSITIONS: Mapping[OrderStatus, frozenset[OrderStatus]] = {
     OrderStatus.CONFIRMED: frozenset((OrderStatus.REFUNDING,)),
     OrderStatus.FAILED: frozenset((OrderStatus.REFUNDING,)),
     OrderStatus.REFUNDING: frozenset((
+        OrderStatus.CONFIRMED,
         OrderStatus.REFUNDED,
         OrderStatus.PARTIALLY_REFUNDED,
         OrderStatus.FAILED,
@@ -153,6 +154,9 @@ def derive_payment_and_refund(
     if target is OrderStatus.BOOKING:
         return current_payment, current_refund
     if target is OrderStatus.CONFIRMED:
+        if current_payment is PaymentStatus.REFUNDING or current_refund is RefundStatus.REFUNDING:
+            # Supplier rejected refund on a confirmed order; restore PAID/CONFIRMED and record refund failure.
+            return PaymentStatus.PAID, RefundStatus.FAILED
         return current_payment, current_refund
     if target is OrderStatus.UNKNOWN:
         return current_payment, current_refund

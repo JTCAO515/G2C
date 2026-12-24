@@ -10,6 +10,7 @@ import os
 import threading
 import time
 from typing import Any, Callable, Mapping
+from urllib.parse import quote
 
 import httpx
 
@@ -92,10 +93,11 @@ class AiraloAdapter(EsimSupplierAdapter):
         base_url = validate_base_url(raw_base_url, allow_http_local=self._allow_http_local)
         return client_id, client_secret, base_url
 
-    def _invalidate_token(self) -> None:
+    def _invalidate_token(self, rejected_token: str | None = None) -> None:
         with self._token_lock:
-            self._cached_token = None
-            self._token_expires_at = 0.0
+            if rejected_token is None or self._cached_token == rejected_token:
+                self._cached_token = None
+                self._token_expires_at = 0.0
 
     def _get_access_token(self, *, force_refresh: bool = False) -> tuple[str, str]:
         client_id, client_secret, base_url = self._credentials()
@@ -140,7 +142,11 @@ class AiraloAdapter(EsimSupplierAdapter):
                 raise SupplierProtocolError('airalo token response is not JSON') from exc
             token_data = body.get('data') if isinstance(body, dict) and isinstance(body.get('data'), dict) else body
             access_token = str((token_data or {}).get('access_token') or '').strip()
-            expires_in = int((token_data or {}).get('expires_in') or 3600)
+            raw_expires = (token_data or {}).get('expires_in', 3600)
+            try:
+                expires_in = int(3600 if raw_expires is None or raw_expires == '' else raw_expires)
+            except (TypeError, ValueError) as exc:
+                raise SupplierProtocolError('airalo token response has invalid expires_in') from exc
             if not access_token:
                 raise SupplierAuthError('airalo token response missing access_token')
             self._cached_token = access_token
@@ -200,8 +206,8 @@ class AiraloAdapter(EsimSupplierAdapter):
                 with httpx.Client() as client:
                     resp = _exec(client)
             if resp.status_code == 401 and idempotent_read and attempt == 0:
-                self._invalidate_token()
-                token, base_url = self._get_access_token(force_refresh=True)
+                self._invalidate_token(token)
+                token, base_url = self._get_access_token()
                 continue
             return resp
         raise SupplierAuthError('airalo authentication failed after token refresh')
@@ -238,9 +244,12 @@ class AiraloAdapter(EsimSupplierAdapter):
         offer_id = str(pkg.get('id') or '').strip()
         if not offer_id:
             raise SupplierProtocolError('airalo package missing id')
-        amount_mb = float(pkg.get('amount') or 0)
+        try:
+            amount_mb = float(pkg.get('amount') or 0)
+            days = int(pkg.get('day') or 0)
+        except (TypeError, ValueError) as exc:
+            raise SupplierProtocolError('airalo package contains invalid numeric field') from exc
         data_gb = round(amount_mb / 1024.0, 2) if amount_mb > 0 else 0.0
-        days = int(pkg.get('day') or 0)
         price_minor = decimal_to_minor(pkg.get('net_price', pkg.get('price', 0)))
         currency = validate_currency(str(pkg.get('currency') or default_currency))
         title = str(pkg.get('title') or f'China {data_gb:g}GB {days} Days eSIM').strip()
@@ -329,6 +338,10 @@ class AiraloAdapter(EsimSupplierAdapter):
             raise SupplierAuthError(f'airalo order unauthorized (HTTP {resp.status_code})')
         if resp.status_code == 402:
             raise SupplierInsufficientBalanceError('airalo insufficient partner balance')
+        if resp.status_code >= 500:
+            raise SupplierTimeoutUnknownError(
+                f'airalo order upstream error (HTTP {resp.status_code}); order must enter UNKNOWN for reconciliation'
+            )
         if resp.status_code >= 400:
             try:
                 err_body = resp.json()
@@ -388,7 +401,7 @@ class AiraloAdapter(EsimSupplierAdapter):
     def get_order_status(self, supplier_order_id: str) -> EsimOrderStatusResult:
         if not supplier_order_id:
             raise ValueError('supplier_order_id is required')
-        resp = self._request('GET', f'/v2/orders/{supplier_order_id}', idempotent_read=True)
+        resp = self._request('GET', f'/v2/orders/{quote(supplier_order_id, safe="")}', idempotent_read=True)
         if resp.status_code == 404:
             return EsimOrderStatusResult(
                 supplier_id=self.supplier_id,
@@ -444,7 +457,7 @@ class AiraloAdapter(EsimSupplierAdapter):
     def cancel_or_refund(self, supplier_order_id: str) -> EsimRefundResult:
         if not supplier_order_id:
             raise ValueError('supplier_order_id is required')
-        resp = self._request('POST', f'/v2/orders/{supplier_order_id}/refund', idempotent_read=False)
+        resp = self._request('POST', f'/v2/orders/{quote(supplier_order_id, safe="")}/refund', idempotent_read=False)
         if resp.status_code in (401, 403):
             raise SupplierAuthError(f'airalo refund unauthorized (HTTP {resp.status_code})')
         if resp.status_code in (404, 405, 409, 422):
@@ -461,9 +474,11 @@ class AiraloAdapter(EsimSupplierAdapter):
             raise SupplierProtocolError(f'airalo refund error (HTTP {resp.status_code})')
         try:
             body = resp.json()
-        except ValueError:
-            body = {}
-        data = body.get('data') if isinstance(body, dict) and isinstance(body.get('data'), dict) else {}
+        except ValueError as exc:
+            raise SupplierProtocolError('airalo refund response is not JSON') from exc
+        if not isinstance(body, dict):
+            raise SupplierProtocolError('airalo refund response must be a JSON object')
+        data = body.get('data') if isinstance(body.get('data'), dict) else {}
         return EsimRefundResult(
             supplier_id=self.supplier_id,
             supplier_order_id=supplier_order_id,

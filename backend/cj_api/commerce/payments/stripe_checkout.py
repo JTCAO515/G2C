@@ -19,7 +19,7 @@ import os
 import re
 import time
 from typing import Any, Literal, Mapping, Sequence
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlparse
 
 import httpx
 
@@ -53,6 +53,20 @@ class PaymentPolicyError(ValueError):
 
 class WebhookSignatureError(ValueError):
     """Raised when a webhook signature is missing, malformed, replayed, or invalid."""
+
+
+def _validate_https_api_base(raw_url: str) -> str:
+    cleaned = raw_url.strip().rstrip('/')
+    if not cleaned:
+        raise ValueError('Stripe api_base must not be empty')
+    parsed = urlparse(cleaned)
+    if parsed.scheme != 'https' or not parsed.hostname:
+        raise ValueError('Stripe api_base must use HTTPS with a valid hostname')
+    if parsed.username is not None or parsed.password is not None:
+        raise ValueError('Stripe api_base must not contain userinfo')
+    if parsed.query or parsed.fragment:
+        raise ValueError('Stripe api_base must not contain query or fragment')
+    return cleaned
 
 
 def stripe_env_names(legal_entity: str) -> tuple[str, str]:
@@ -162,7 +176,7 @@ def verify_stripe_webhook_signature(
         key = k.strip()
         val = v.strip()
         if key == 't':
-            if not val.isdigit():
+            if not val.isascii() or not val.isdigit():
                 raise WebhookSignatureError('invalid Stripe-Signature timestamp')
             timestamp = int(val)
         elif key == 'v1':
@@ -203,14 +217,22 @@ def verify_stripe_webhook_signature(
         obj = {}
     metadata = obj.get('metadata') if isinstance(obj.get('metadata'), dict) else {}
 
-    raw_amount = obj.get('amount_received')
-    if raw_amount is None:
-        raw_amount = obj.get('amount')
-    amount_minor = raw_amount if type(raw_amount) is int and raw_amount >= 0 else None
+    if event_type == 'payment_intent.succeeded':
+        raw_amount = obj.get('amount_received')
+        if type(raw_amount) is not int or raw_amount < 0:
+            raise WebhookSignatureError('payment_intent.succeeded missing valid integer amount_received')
+        amount_minor: int | None = raw_amount
+    else:
+        raw_amount = obj.get('amount_received')
+        if raw_amount is None:
+            raw_amount = obj.get('amount')
+        amount_minor = raw_amount if type(raw_amount) is int and raw_amount >= 0 else None
     raw_currency = obj.get('currency')
     currency = raw_currency.strip().upper() if isinstance(raw_currency, str) and raw_currency.strip() else None
     if currency is not None and not _CURRENCY_RE.fullmatch(currency):
         raise WebhookSignatureError('Stripe webhook contains invalid currency code')
+    if event_type == 'payment_intent.succeeded' and currency is None:
+        raise WebhookSignatureError('payment_intent.succeeded missing currency')
 
     # Extract only allowlisted non-PII fields so raw billing/card data never propagates.
     event = StripeWebhookEvent(
@@ -252,7 +274,7 @@ class StripeCheckoutClient:
     ) -> None:
         self._env = os.environ if env is None else env
         self._http_client = http_client
-        self._api_base = api_base.rstrip('/')
+        self._api_base = _validate_https_api_base(api_base)
         self._timeout = timeout_seconds
 
     def _secret_key(self, legal_entity: StripeEntity) -> str:

@@ -10,6 +10,7 @@ Supports simulating:
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 import hashlib
+import threading
 from typing import Callable, Literal
 
 from .base import (
@@ -122,29 +123,36 @@ class MockEsimAdapter(EsimSupplierAdapter):
         self._unknown_verdict: dict[str, Literal['confirmed', 'failed', 'not_found', 'still_unknown']] = {}
         self._orders: dict[str, _MockOrderRecord] = {}
         self._results_by_key: dict[str, EsimProvisionResult] = {}
+        self._timeout_by_key: dict[str, str] = {}
+        self._lock = threading.Lock()
         self._clock = clock
         self.provision_call_count = 0
 
     @property
     def cash_balance_minor(self) -> int:
-        return self._balances['cash']
+        with self._lock:
+            return self._balances['cash']
 
     @property
     def non_withdrawable_credit_minor(self) -> int:
-        return self._balances['non_withdrawable_credit']
+        with self._lock:
+            return self._balances['non_withdrawable_credit']
 
     def set_offer_scenario(self, offer_id: str, scenario: MockScenario) -> None:
-        self._scenario_by_offer[offer_id] = scenario
+        with self._lock:
+            self._scenario_by_offer[offer_id] = scenario
 
     def set_key_scenario(self, idempotency_key: str, scenario: MockScenario) -> None:
-        self._scenario_by_key[idempotency_key] = scenario
+        with self._lock:
+            self._scenario_by_key[idempotency_key] = scenario
 
     def set_unknown_resolution(
         self,
         supplier_order_id: str,
         verdict: Literal['confirmed', 'failed', 'not_found', 'still_unknown'],
     ) -> None:
-        self._unknown_verdict[supplier_order_id] = verdict
+        with self._lock:
+            self._unknown_verdict[supplier_order_id] = verdict
 
     def _to_offer(self, item: _MockCatalogItem, *, now: datetime) -> EsimOffer:
         return EsimOffer(
@@ -210,110 +218,148 @@ class MockEsimAdapter(EsimSupplierAdapter):
     ) -> EsimProvisionResult:
         if not idempotency_key or not order_id or not offer_id:
             raise ValueError('order_id, offer_id, and idempotency_key are required')
-        if idempotency_key in self._results_by_key:
-            return self._results_by_key[idempotency_key]
-        self.provision_call_count += 1
-        item = self._find_item(offer_id)
-        scenario = self._scenario_by_key.get(
-            idempotency_key,
-            self._scenario_by_offer.get(offer_id, self._default_scenario),
-        )
-        supplier_order_id, lpa, iccid = self._deterministic_ids(idempotency_key)
-        install_url = build_apple_universal_install_url(lpa)
-
-        if scenario == 'insufficient_balance' or self._balances[item.credit_type] < item.price_minor:
-            raise SupplierInsufficientBalanceError(
-                f'mock insufficient {item.credit_type} balance'
+        with self._lock:
+            if idempotency_key in self._results_by_key:
+                return self._results_by_key[idempotency_key]
+            if idempotency_key in self._timeout_by_key:
+                prior_sid = self._timeout_by_key[idempotency_key]
+                raise SupplierTimeoutUnknownError(
+                    f'mock timeout after submit (idempotent replay); reconcile supplier_order_id={prior_sid}',
+                    supplier_order_id=prior_sid,
+                )
+            self.provision_call_count += 1
+            item = self._find_item(offer_id)
+            scenario = self._scenario_by_key.get(
+                idempotency_key,
+                self._scenario_by_offer.get(offer_id, self._default_scenario),
             )
+            supplier_order_id, lpa, iccid = self._deterministic_ids(idempotency_key)
+            install_url = build_apple_universal_install_url(lpa)
 
-        if scenario == 'activation_failed':
+            if scenario == 'insufficient_balance' or self._balances[item.credit_type] < item.price_minor:
+                raise SupplierInsufficientBalanceError(
+                    f'mock insufficient {item.credit_type} balance'
+                )
+
+            if scenario == 'activation_failed':
+                record = _MockOrderRecord(
+                    supplier_order_id=supplier_order_id,
+                    order_id=order_id,
+                    offer=item,
+                    status='failed',
+                    lpa_code=None,
+                    install_url=None,
+                    iccid=None,
+                )
+                self._orders[supplier_order_id] = record
+                result = EsimProvisionResult(
+                    supplier_id=self.supplier_id,
+                    supplier_order_id=supplier_order_id,
+                    order_id=order_id,
+                    status='failed',
+                    roaming_exit_region=item.roaming_exit_region,
+                    credit_type=item.credit_type,
+                    credit_used_minor=0,
+                    currency=item.currency,
+                    compatibility=DEFAULT_ESIM_COMPATIBILITY,
+                    raw_status='ACTIVATION_FAILED',
+                    error_code='MOCK_ACTIVATION_FAILED',
+                )
+                self._results_by_key[idempotency_key] = result
+                return result
+
+            # Reserve balance for both confirmed and ambiguous UNKNOWN submissions.
+            self._balances[item.credit_type] -= item.price_minor
+
+            if scenario == 'timeout_unknown':
+                record = _MockOrderRecord(
+                    supplier_order_id=supplier_order_id,
+                    order_id=order_id,
+                    offer=item,
+                    status='unknown',
+                    lpa_code=lpa,
+                    install_url=install_url,
+                    iccid=iccid,
+                    unknown_resolution=self._unknown_verdict.get(supplier_order_id, 'confirmed'),
+                )
+                self._orders[supplier_order_id] = record
+                self._timeout_by_key[idempotency_key] = supplier_order_id
+                raise SupplierTimeoutUnknownError(
+                    f'mock timeout after submit; reconcile supplier_order_id={supplier_order_id}',
+                    supplier_order_id=supplier_order_id,
+                )
+
             record = _MockOrderRecord(
                 supplier_order_id=supplier_order_id,
                 order_id=order_id,
                 offer=item,
-                status='failed',
-                lpa_code=None,
-                install_url=None,
-                iccid=None,
+                status='confirmed',
+                lpa_code=lpa,
+                install_url=install_url,
+                iccid=iccid,
             )
             self._orders[supplier_order_id] = record
             result = EsimProvisionResult(
                 supplier_id=self.supplier_id,
                 supplier_order_id=supplier_order_id,
                 order_id=order_id,
-                status='failed',
+                status='confirmed',
+                lpa_activation_code=lpa,
+                apple_universal_install_url=install_url,
+                iccid=iccid,
                 roaming_exit_region=item.roaming_exit_region,
                 credit_type=item.credit_type,
-                credit_used_minor=0,
+                credit_used_minor=item.price_minor,
                 currency=item.currency,
                 compatibility=DEFAULT_ESIM_COMPATIBILITY,
-                raw_status='ACTIVATION_FAILED',
-                error_code='MOCK_ACTIVATION_FAILED',
+                raw_status='GOT_RESOURCE',
             )
             self._results_by_key[idempotency_key] = result
             return result
 
-        # Reserve balance for both confirmed and ambiguous UNKNOWN submissions.
-        self._balances[item.credit_type] -= item.price_minor
-
-        if scenario == 'timeout_unknown':
-            record = _MockOrderRecord(
-                supplier_order_id=supplier_order_id,
-                order_id=order_id,
-                offer=item,
-                status='unknown',
-                lpa_code=lpa,
-                install_url=install_url,
-                iccid=iccid,
-                unknown_resolution=self._unknown_verdict.get(supplier_order_id, 'confirmed'),
-            )
-            self._orders[supplier_order_id] = record
-            raise SupplierTimeoutUnknownError(
-                f'mock timeout after submit; reconcile supplier_order_id={supplier_order_id}',
-                supplier_order_id=supplier_order_id,
-            )
-
-        record = _MockOrderRecord(
-            supplier_order_id=supplier_order_id,
-            order_id=order_id,
-            offer=item,
-            status='confirmed',
-            lpa_code=lpa,
-            install_url=install_url,
-            iccid=iccid,
-        )
-        self._orders[supplier_order_id] = record
-        result = EsimProvisionResult(
-            supplier_id=self.supplier_id,
-            supplier_order_id=supplier_order_id,
-            order_id=order_id,
-            status='confirmed',
-            lpa_activation_code=lpa,
-            apple_universal_install_url=install_url,
-            iccid=iccid,
-            roaming_exit_region=item.roaming_exit_region,
-            credit_type=item.credit_type,
-            credit_used_minor=item.price_minor,
-            currency=item.currency,
-            compatibility=DEFAULT_ESIM_COMPATIBILITY,
-            raw_status='GOT_RESOURCE',
-        )
-        self._results_by_key[idempotency_key] = result
-        return result
-
     def get_order_status(self, supplier_order_id: str) -> EsimOrderStatusResult:
-        record = self._orders.get(supplier_order_id)
-        if record is None:
-            return EsimOrderStatusResult(
-                supplier_id=self.supplier_id,
-                supplier_order_id=supplier_order_id,
-                verdict='not_found',
-                activation_status='not_found',
-            )
-        if record.status == 'unknown':
-            verdict = self._unknown_verdict.get(supplier_order_id, record.unknown_resolution)
-            if verdict == 'confirmed':
-                record.status = 'confirmed'
+        with self._lock:
+            record = self._orders.get(supplier_order_id)
+            if record is None:
+                return EsimOrderStatusResult(
+                    supplier_id=self.supplier_id,
+                    supplier_order_id=supplier_order_id,
+                    verdict='not_found',
+                    activation_status='not_found',
+                )
+            if record.status == 'unknown':
+                verdict = self._unknown_verdict.get(supplier_order_id, record.unknown_resolution)
+                if verdict == 'confirmed':
+                    record.status = 'confirmed'
+                    return EsimOrderStatusResult(
+                        supplier_id=self.supplier_id,
+                        supplier_order_id=supplier_order_id,
+                        verdict='confirmed',
+                        activation_status='issued',
+                        lpa_activation_code=record.lpa_code,
+                        apple_universal_install_url=record.install_url,
+                        iccid=record.iccid,
+                        data_remaining_mb=int(record.offer.data_gb * 1024),
+                        credit_type=record.offer.credit_type,
+                    )
+                if verdict in ('failed', 'not_found'):
+                    record.status = 'failed'
+                    self._balances[record.offer.credit_type] += record.offer.price_minor
+                    return EsimOrderStatusResult(
+                        supplier_id=self.supplier_id,
+                        supplier_order_id=supplier_order_id,
+                        verdict=verdict,
+                        activation_status='failed',
+                        credit_type=record.offer.credit_type,
+                    )
+                return EsimOrderStatusResult(
+                    supplier_id=self.supplier_id,
+                    supplier_order_id=supplier_order_id,
+                    verdict='still_unknown',
+                    activation_status='pending',
+                    credit_type=record.offer.credit_type,
+                )
+            if record.status == 'confirmed':
                 return EsimOrderStatusResult(
                     supplier_id=self.supplier_id,
                     supplier_order_id=supplier_order_id,
@@ -325,55 +371,48 @@ class MockEsimAdapter(EsimSupplierAdapter):
                     data_remaining_mb=int(record.offer.data_gb * 1024),
                     credit_type=record.offer.credit_type,
                 )
-            if verdict in ('failed', 'not_found'):
-                record.status = 'failed'
-                self._balances[record.offer.credit_type] += record.offer.price_minor
-                return EsimOrderStatusResult(
-                    supplier_id=self.supplier_id,
-                    supplier_order_id=supplier_order_id,
-                    verdict=verdict,
-                    activation_status='failed',
-                    credit_type=record.offer.credit_type,
-                )
             return EsimOrderStatusResult(
                 supplier_id=self.supplier_id,
                 supplier_order_id=supplier_order_id,
-                verdict='still_unknown',
-                activation_status='pending',
+                verdict='failed',
+                activation_status=record.status,
                 credit_type=record.offer.credit_type,
             )
-        if record.status == 'confirmed':
-            return EsimOrderStatusResult(
-                supplier_id=self.supplier_id,
-                supplier_order_id=supplier_order_id,
-                verdict='confirmed',
-                activation_status='issued',
-                lpa_activation_code=record.lpa_code,
-                apple_universal_install_url=record.install_url,
-                iccid=record.iccid,
-                data_remaining_mb=int(record.offer.data_gb * 1024),
-                credit_type=record.offer.credit_type,
-            )
-        return EsimOrderStatusResult(
-            supplier_id=self.supplier_id,
-            supplier_order_id=supplier_order_id,
-            verdict='failed',
-            activation_status=record.status,
-            credit_type=record.offer.credit_type,
-        )
 
     def cancel_or_refund(self, supplier_order_id: str) -> EsimRefundResult:
-        record = self._orders.get(supplier_order_id)
-        if record is None:
-            return EsimRefundResult(
-                supplier_id=self.supplier_id,
-                supplier_order_id=supplier_order_id,
-                status='rejected',
-                refunded_amount_minor=0,
-                currency='USD',
-                reason='Mock supplier order not found.',
-            )
-        if record.status == 'refunded':
+        with self._lock:
+            record = self._orders.get(supplier_order_id)
+            if record is None:
+                return EsimRefundResult(
+                    supplier_id=self.supplier_id,
+                    supplier_order_id=supplier_order_id,
+                    status='rejected',
+                    refunded_amount_minor=0,
+                    currency='USD',
+                    reason='Mock supplier order not found.',
+                )
+            if record.status == 'refunded':
+                return EsimRefundResult(
+                    supplier_id=self.supplier_id,
+                    supplier_order_id=supplier_order_id,
+                    status='refunded',
+                    refunded_amount_minor=record.offer.price_minor,
+                    currency=record.offer.currency,
+                    credit_type=record.offer.credit_type,
+                    reason='Already refunded.',
+                )
+            if record.status == 'failed':
+                return EsimRefundResult(
+                    supplier_id=self.supplier_id,
+                    supplier_order_id=supplier_order_id,
+                    status='cancelled',
+                    refunded_amount_minor=0,
+                    currency=record.offer.currency,
+                    credit_type=record.offer.credit_type,
+                    reason='Order had already failed before debit.',
+                )
+            record.status = 'refunded'
+            self._balances[record.offer.credit_type] += record.offer.price_minor
             return EsimRefundResult(
                 supplier_id=self.supplier_id,
                 supplier_order_id=supplier_order_id,
@@ -381,26 +420,5 @@ class MockEsimAdapter(EsimSupplierAdapter):
                 refunded_amount_minor=record.offer.price_minor,
                 currency=record.offer.currency,
                 credit_type=record.offer.credit_type,
-                reason='Already refunded.',
+                reason=f'Refunded to {record.offer.credit_type} sandbox balance.',
             )
-        if record.status == 'failed':
-            return EsimRefundResult(
-                supplier_id=self.supplier_id,
-                supplier_order_id=supplier_order_id,
-                status='cancelled',
-                refunded_amount_minor=0,
-                currency=record.offer.currency,
-                credit_type=record.offer.credit_type,
-                reason='Order had already failed before debit.',
-            )
-        record.status = 'refunded'
-        self._balances[record.offer.credit_type] += record.offer.price_minor
-        return EsimRefundResult(
-            supplier_id=self.supplier_id,
-            supplier_order_id=supplier_order_id,
-            status='refunded',
-            refunded_amount_minor=record.offer.price_minor,
-            currency=record.offer.currency,
-            credit_type=record.offer.credit_type,
-            reason=f'Refunded to {record.offer.credit_type} sandbox balance.',
-        )

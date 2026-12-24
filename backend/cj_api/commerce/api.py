@@ -299,6 +299,19 @@ def _new_sale_denial_detail(switches: CommerceSwitches, *, category_on: bool, su
     return 'action_not_allowed'
 
 
+def _merge_status_entitlement(order: CommerceOrder, status_res: Any) -> dict[str, Any]:
+    ent = dict(order.entitlement_payload)
+    if status_res.lpa_activation_code:
+        ent['lpa_activation_code'] = status_res.lpa_activation_code
+    if status_res.apple_universal_install_url:
+        ent['apple_universal_install_url'] = status_res.apple_universal_install_url
+    if status_res.iccid:
+        ent['iccid'] = status_res.iccid
+    if status_res.credit_type:
+        ent['credit_type'] = status_res.credit_type
+    return ent
+
+
 def _reverse_order_commissions(
     ledger: LedgerService | None,
     *,
@@ -306,39 +319,49 @@ def _reverse_order_commissions(
     refunded_minor: int,
     now: datetime,
 ) -> None:
-    if ledger is None or refunded_minor <= 0:
+    if ledger is None or refunded_minor <= 0 or order.gross_amount_minor <= 0:
         return
-    entries = ledger._store.list_commissions(order_id=order.order_id, currency=order.currency)
+    entries = ledger.list_order_commissions(order.order_id, currency=order.currency)
+    reversals_by_orig: dict[str, list[Any]] = {}
+    for row in entries:
+        if row.status == 'reversed' and row.adjustment_ref:
+            reversals_by_orig.setdefault(row.adjustment_ref, []).append(row)
+
+    is_full = refunded_minor >= order.gross_amount_minor
     for entry in entries:
         if entry.status == 'reversed':
             continue
-        if entry.eligible_base_minor <= 0 or order.gross_amount_minor <= 0:
+        if entry.eligible_base_minor <= 0:
             continue
-        is_full = refunded_minor >= order.gross_amount_minor
-        exp_rev = (
+        target_exp = (
             entry.expected_commission_minor
             if is_full
             else (entry.expected_commission_minor * refunded_minor) // order.gross_amount_minor
         )
-        base_rev = entry.eligible_base_minor if is_full else min(entry.eligible_base_minor, refunded_minor)
-        conf_rev: int | None = None
+        target_base = entry.eligible_base_minor if is_full else min(entry.eligible_base_minor, refunded_minor)
+        prior = reversals_by_orig.get(entry.entry_id, ())
+        prior_exp = sum(-row.expected_commission_minor for row in prior)
+        prior_base = sum(-row.eligible_base_minor for row in prior)
+        exp_delta = max(0, target_exp - prior_exp)
+        base_delta = max(0, target_base - prior_base)
+        conf_delta: int | None = None
         if entry.confirmed_commission_minor is not None:
-            conf_rev = (
+            target_conf = (
                 entry.confirmed_commission_minor
                 if is_full
                 else (entry.confirmed_commission_minor * refunded_minor) // order.gross_amount_minor
             )
-        try:
-            ledger.reverse_commission_entry(
-                entry.entry_id,
-                expected_reversal_minor=exp_rev,
-                confirmed_reversal_minor=conf_rev,
-                eligible_base_delta_minor=base_rev,
-                now=now,
-            )
-        except ValueError:
-            # Already reversed by an earlier idempotent refund attempt.
+            prior_conf = sum(-(row.confirmed_commission_minor or 0) for row in prior)
+            conf_delta = max(0, target_conf - prior_conf)
+        if exp_delta == 0 and base_delta == 0 and (conf_delta is None or conf_delta == 0):
             continue
+        ledger.reverse_commission_entry(
+            entry.entry_id,
+            expected_reversal_minor=exp_delta,
+            confirmed_reversal_minor=conf_delta,
+            eligible_base_delta_minor=base_delta,
+            now=now,
+        )
 
 
 def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
@@ -639,15 +662,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                 except EsimSupplierError:
                     status_res = None
                 if status_res is not None:
-                    ent = dict(order.entitlement_payload)
-                    if status_res.lpa_activation_code:
-                        ent['lpa_activation_code'] = status_res.lpa_activation_code
-                    if status_res.apple_universal_install_url:
-                        ent['apple_universal_install_url'] = status_res.apple_universal_install_url
-                    if status_res.iccid:
-                        ent['iccid'] = status_res.iccid
-                    if status_res.credit_type:
-                        ent['credit_type'] = status_res.credit_type
+                    ent = _merge_status_entitlement(order, status_res)
                     order = services.order_repo.reconcile_unknown_order(
                         order.order_id,
                         status_res.verdict,
@@ -681,8 +696,21 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         ):
             raise HTTPException(status_code=403, detail='refund_not_supported')
 
+        # Validate caller-supplied refund reason PII up front before any state or supplier mutation.
+        clean_reason: str | None = None
+        if body and body.reason:
+            try:
+                assert_no_sensitive_data(body.reason, context='refund.reason')
+            except SensitiveDataError as exc:
+                raise HTTPException(status_code=400, detail=str(exc)) from exc
+            clean_reason = body.reason
+
         if order.fulfillment_status is OrderStatus.REFUNDED:
             return JSONResponse(status_code=200, content=_serialize_order(order))
+
+        if order.fulfillment_status is OrderStatus.REFUNDING:
+            # Refund is already in progress or timed out ambiguously; forbid blind retry/bypass.
+            raise HTTPException(status_code=409, detail='refund_in_progress_reconcile_required')
 
         if order.payment_status in (PaymentStatus.UNPAID, PaymentStatus.PENDING, PaymentStatus.FAILED):
             raise HTTPException(status_code=409, detail='order_not_paid')
@@ -698,14 +726,23 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                 raise HTTPException(status_code=502, detail='supplier_reconcile_failed') from exc
             if status_res.verdict == 'still_unknown':
                 raise HTTPException(status_code=409, detail='unknown_order_reconcile_required')
+            merged_ent = _merge_status_entitlement(order, status_res)
             order = services.order_repo.reconcile_unknown_order(
                 order.order_id,
                 status_res.verdict,
                 supplier_order_id=status_res.supplier_order_id,
+                entitlement_payload=merged_ent,
                 now=now,
             )
 
-        was_confirmed = order.fulfillment_status is OrderStatus.CONFIRMED
+        pre_refund_status = order.fulfillment_status
+        requires_supplier_check = bool(
+            order.supplier_order_id
+            and not order.entitlement_payload.get('supplier_refund_confirmed')
+        )
+        if requires_supplier_check and adapter is None:
+            raise HTTPException(status_code=503, detail='esim_supplier_not_configured')
+
         try:
             order = services.order_repo.transition_order(order.order_id, OrderStatus.REFUNDING, now=now)
         except InvalidStateTransitionError as exc:
@@ -713,22 +750,51 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
 
         refunded_minor = order.gross_amount_minor
         credit_type = order.entitlement_payload.get('credit_type')
-        if was_confirmed and order.supplier_order_id and adapter is not None:
+        supplier_refund_status: str | None = None
+        supplier_refund_confirmed = False
+        if requires_supplier_check and order.supplier_order_id and adapter is not None:
             try:
                 refund_res = adapter.cancel_or_refund(order.supplier_order_id)
             except EsimSupplierError as exc:
-                order = services.order_repo.transition_order(order.order_id, OrderStatus.FAILED, now=now)
+                # Stay in REFUNDING on timeout/5xx/supplier errors to prevent blind retries and bypasses.
                 raise HTTPException(status_code=502, detail='supplier_refund_failed') from exc
             if refund_res.credit_type:
                 credit_type = refund_res.credit_type
+            supplier_refund_status = refund_res.status
             if refund_res.status == 'rejected':
-                order = services.order_repo.transition_order(order.order_id, OrderStatus.FAILED, now=now)
+                rejected_ent = dict(order.entitlement_payload)
+                if credit_type:
+                    rejected_ent['refund_credit_type'] = credit_type
+                rejected_ent['refund_rejected_reason'] = refund_res.reason
+                if clean_reason is not None:
+                    rejected_ent['refund_reason'] = clean_reason
+                order = services.order_repo.transition_order(
+                    order.order_id,
+                    pre_refund_status,
+                    entitlement_payload=rejected_ent,
+                    now=now,
+                )
                 payload = _serialize_order(order)
                 payload['refund_reason'] = refund_res.reason
                 return JSONResponse(status_code=409, content=payload)
             if refund_res.status == 'pending':
                 return JSONResponse(status_code=202, content=_serialize_order(order))
-            refunded_minor = refund_res.refunded_amount_minor or order.gross_amount_minor
+            if refund_res.status == 'cancelled':
+                # Respect explicit 0 (never rewrite cancelled 0 into gross_amount_minor).
+                refunded_minor = refund_res.refunded_amount_minor
+                supplier_refund_confirmed = True
+            elif refund_res.status == 'refunded':
+                if refund_res.refunded_amount_minor < 0 or refund_res.refunded_amount_minor > order.gross_amount_minor:
+                    raise HTTPException(status_code=502, detail='invalid_supplier_refund_amount')
+                if refund_res.refunded_amount_minor == 0 and order.gross_amount_minor > 0:
+                    payload = _serialize_order(order)
+                    payload['supplier_refund_status'] = 'pending_amount'
+                    payload['refund_reason'] = refund_res.reason or 'supplier_refund_amount_pending'
+                    return JSONResponse(status_code=202, content=payload)
+                refunded_minor = refund_res.refunded_amount_minor
+                supplier_refund_confirmed = True
+            else:
+                raise HTTPException(status_code=502, detail='invalid_supplier_refund_status')
 
         target = (
             OrderStatus.PARTIALLY_REFUNDED
@@ -738,9 +804,13 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         ent = dict(order.entitlement_payload)
         if credit_type:
             ent['refund_credit_type'] = credit_type
-        if body and body.reason:
-            assert_no_sensitive_data(body.reason, context='refund.reason')
-            ent['refund_reason'] = body.reason
+        if clean_reason is not None:
+            ent['refund_reason'] = clean_reason
+        if supplier_refund_status is not None:
+            ent['supplier_refund_status'] = supplier_refund_status
+        if supplier_refund_confirmed and target is OrderStatus.REFUNDED:
+            ent['supplier_refund_confirmed'] = True
+            ent['supplier_refunded_amount_minor'] = refunded_minor
         ent['refunded_amount_minor'] = refunded_minor
         order = services.order_repo.transition_order(order.order_id, target, entitlement_payload=ent, now=now)
         _reverse_order_commissions(services.ledger_service, order=order, refunded_minor=refunded_minor, now=now)
@@ -838,10 +908,22 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
 
         if order.legal_entity != legal_entity:
             raise HTTPException(status_code=400, detail='webhook_entity_mismatch')
-        if event.amount_minor is not None and event.amount_minor != order.gross_amount_minor:
-            raise HTTPException(status_code=400, detail='webhook_amount_mismatch')
-        if event.currency is not None and event.currency != order.currency:
-            raise HTTPException(status_code=400, detail='webhook_currency_mismatch')
+        expected_pi_id = str(order.entitlement_payload.get('payment_intent_id') or '').strip()
+        if expected_pi_id and event.payment_intent_id != expected_pi_id:
+            raise HTTPException(status_code=400, detail='webhook_payment_intent_mismatch')
+        stored_offer_id = str(order.entitlement_payload.get('offer_id') or '').strip()
+        if event.offer_id and stored_offer_id and event.offer_id != stored_offer_id:
+            raise HTTPException(status_code=400, detail='webhook_offer_mismatch')
+        if event.event_type == 'payment_intent.succeeded':
+            if event.amount_minor is None or event.amount_minor != order.gross_amount_minor:
+                raise HTTPException(status_code=400, detail='webhook_amount_mismatch')
+            if event.currency is None or event.currency != order.currency:
+                raise HTTPException(status_code=400, detail='webhook_currency_mismatch')
+        else:
+            if event.amount_minor is not None and event.amount_minor != order.gross_amount_minor:
+                raise HTTPException(status_code=400, detail='webhook_amount_mismatch')
+            if event.currency is not None and event.currency != order.currency:
+                raise HTTPException(status_code=400, detail='webhook_currency_mismatch')
 
         now = services.clock()
         if event.event_type == 'payment_intent.payment_failed':
@@ -887,7 +969,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                 )
 
             adapter = services.esim_adapters.get(order.supplier_id)
-            offer_id = str(event.offer_id or order.entitlement_payload.get('offer_id') or '').strip()
+            offer_id = stored_offer_id
             if adapter is None or not offer_id:
                 order = services.order_repo.transition_order(order.order_id, OrderStatus.UNKNOWN, now=now)
                 services.webhook_events.mark_processed(dedup_key)

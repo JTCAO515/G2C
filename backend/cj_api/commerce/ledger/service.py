@@ -345,6 +345,19 @@ class LedgerService:
     def __init__(self, store: LedgerStore) -> None:
         self._store = store
 
+    def list_order_commissions(
+        self,
+        order_id: str,
+        *,
+        currency: str | None = None,
+    ) -> Sequence[CommissionEntry]:
+        """Return all append-only commission and reversal entries recorded for an order."""
+        if not order_id:
+            raise ValueError('order_id is required')
+        if currency is not None:
+            _validate_currency(currency)
+        return self._store.list_commissions(order_id=order_id, currency=currency)
+
     def record_commission_entry(
         self,
         *,

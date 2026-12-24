@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 import os
 import time
 from typing import Any, Callable, Mapping
+from urllib.parse import quote
 
 import httpx
 
@@ -140,14 +141,19 @@ class AlphacommAdapter(EsimSupplierAdapter):
             if 'price_minor' in item and type(item['price_minor']) is int
             else decimal_to_minor(item.get('price', 0))
         )
+        try:
+            data_gb = float(item.get('data_gb') or 0)
+            days = int(item.get('days') or 0)
+        except (TypeError, ValueError) as exc:
+            raise SupplierProtocolError('alphacomm offer contains invalid numeric field') from exc
         return EsimOffer(
             offer_id=offer_id,
             supplier_id=self.supplier_id,
             mode='L2',
             mor_entity='Alphacomm',
             name=name,
-            data_gb=float(item.get('data_gb') or 0),
-            days=int(item.get('days') or 0),
+            data_gb=data_gb,
+            days=days,
             price_minor=price_minor,
             currency=currency,
             roaming_exit_region=extract_exit_region_from_text(
@@ -189,8 +195,10 @@ class AlphacommAdapter(EsimSupplierAdapter):
         return filter_offers(offers, days=days, data_gb_min=data_gb_min, currency=currency, exit_region=exit_region)
 
     def quote_offer(self, offer_id: str, *, currency: str = 'USD') -> EsimOffer:
+        if not offer_id:
+            raise ValueError('offer_id is required')
         want_currency = validate_currency(currency)
-        resp = self._request('GET', f'/offers/{offer_id}', params={'currency': want_currency}, idempotent_read=True)
+        resp = self._request('GET', f'/offers/{quote(offer_id, safe="")}', params={'currency': want_currency}, idempotent_read=True)
         if resp.status_code == 404:
             raise SupplierOfferNotFoundError(f'offer not found on alphacomm: {offer_id}')
         if resp.status_code in (401, 403):
@@ -220,6 +228,10 @@ class AlphacommAdapter(EsimSupplierAdapter):
         )
         if resp.status_code in (401, 403):
             raise SupplierAuthError(f'alphacomm order unauthorized (HTTP {resp.status_code})')
+        if resp.status_code >= 500:
+            raise SupplierTimeoutUnknownError(
+                f'alphacomm order upstream error (HTTP {resp.status_code}); order must enter UNKNOWN for reconciliation'
+            )
         if resp.status_code >= 400:
             raise SupplierActivationFailedError(f'alphacomm order failed (HTTP {resp.status_code})')
         try:
@@ -253,7 +265,9 @@ class AlphacommAdapter(EsimSupplierAdapter):
         )
 
     def get_order_status(self, supplier_order_id: str) -> EsimOrderStatusResult:
-        resp = self._request('GET', f'/orders/{supplier_order_id}', idempotent_read=True)
+        if not supplier_order_id:
+            raise ValueError('supplier_order_id is required')
+        resp = self._request('GET', f'/orders/{quote(supplier_order_id, safe="")}', idempotent_read=True)
         if resp.status_code == 404:
             return EsimOrderStatusResult(
                 supplier_id=self.supplier_id,
@@ -265,7 +279,12 @@ class AlphacommAdapter(EsimSupplierAdapter):
             raise SupplierAuthError(f'alphacomm status unauthorized (HTTP {resp.status_code})')
         if resp.status_code >= 400:
             raise SupplierProtocolError(f'alphacomm status error (HTTP {resp.status_code})')
-        body = resp.json()
+        try:
+            body = resp.json()
+        except ValueError as exc:
+            raise SupplierProtocolError('alphacomm status response is not JSON') from exc
+        if not isinstance(body, dict):
+            raise SupplierProtocolError('alphacomm status response must be a JSON object')
         raw_status = str(body.get('status') or '').strip().lower()
         lpa_raw = str(body.get('lpa_activation_code') or '').strip()
         lpa = validate_lpa_activation_code(lpa_raw) if lpa_raw else None
@@ -286,7 +305,9 @@ class AlphacommAdapter(EsimSupplierAdapter):
         )
 
     def cancel_or_refund(self, supplier_order_id: str) -> EsimRefundResult:
-        resp = self._request('POST', f'/orders/{supplier_order_id}/refund', idempotent_read=False)
+        if not supplier_order_id:
+            raise ValueError('supplier_order_id is required')
+        resp = self._request('POST', f'/orders/{quote(supplier_order_id, safe="")}/refund', idempotent_read=False)
         if resp.status_code in (401, 403):
             raise SupplierAuthError(f'alphacomm refund unauthorized (HTTP {resp.status_code})')
         if resp.status_code in (404, 409, 422):
@@ -300,12 +321,26 @@ class AlphacommAdapter(EsimSupplierAdapter):
             )
         if resp.status_code >= 400:
             raise SupplierProtocolError(f'alphacomm refund error (HTTP {resp.status_code})')
-        body = resp.json()
+        try:
+            body = resp.json()
+        except ValueError as exc:
+            raise SupplierProtocolError('alphacomm refund response is not JSON') from exc
+        if not isinstance(body, dict):
+            raise SupplierProtocolError('alphacomm refund response must be a JSON object')
+        raw_refund = body.get('refunded_amount_minor', 0)
+        if isinstance(raw_refund, bool):
+            raise SupplierProtocolError('alphacomm refund response has invalid refunded_amount_minor')
+        try:
+            refunded_amount_minor = int(0 if raw_refund is None or raw_refund == '' else raw_refund)
+        except (TypeError, ValueError) as exc:
+            raise SupplierProtocolError('alphacomm refund response has invalid refunded_amount_minor') from exc
+        if refunded_amount_minor < 0:
+            raise SupplierProtocolError('alphacomm refund response has negative refunded_amount_minor')
         return EsimRefundResult(
             supplier_id=self.supplier_id,
             supplier_order_id=supplier_order_id,
             status='refunded',
-            refunded_amount_minor=int(body.get('refunded_amount_minor') or 0),
+            refunded_amount_minor=refunded_amount_minor,
             currency=validate_currency(str(body.get('currency') or 'USD')),
             reason='Refunded by Alphacomm (MoR).',
         )
