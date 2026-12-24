@@ -701,11 +701,14 @@ class Runtime:
             lio_profile_epoch_reader=lio_profile_epoch_reader,
             lio_rich_undo_sources=lio_undo_sources,apple_revocation=self.apple_revocation())
         if self.typed_memory is not None:
+            import logging
+            from cj_api.local_lio_memory import pilot_write_configuration,require_pilot_write_configuration
             from cj_memory.typed_api import register_typed_routes
-            typed_memory=self.typed_memory
-            if self.demo_subjects:
-                from cj_api.local_lio_memory import pilot_write_configuration
-                typed_memory=pilot_write_configuration(typed_memory,self.demo_subjects)
+            typed_memory=pilot_write_configuration(self.typed_memory,self.demo_subjects or None)
+            require_pilot_write_configuration(typed_memory)
+            logging.getLogger('cj_usage.audit').info(
+                'TYPED_MEMORY_WRITE_GATE_ENFORCED profiles=%d unwrapped=0',
+                len(typed_memory.collection.profiles))
             register_typed_routes(app,database=database,auth_dir=self.auth,configuration=typed_memory)
         if planning:
             from cj_trip.local_needs_app import register_local_needs_routes

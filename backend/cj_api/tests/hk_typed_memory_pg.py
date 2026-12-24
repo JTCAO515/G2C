@@ -55,13 +55,15 @@ def exercise(auth,conninfo):
         assert client.get('/v2/memories',params={'limit':100},headers=host.headers[B]).status_code!=200
         contexts=[create(client,B,'hk-typed-travel-'+str(i)) for i in range(2)]
         foreign=create(client,A,'hk-foreign-travel')
-    profile=dict(subjects=['self'],slots={'preference':dict(kind='preference',collection_allowed=True,semantic_resolved=True)},
+    profile=dict(subjects=['self'],slots={'travel.pace':dict(kind='preference',collection_allowed=True,semantic_resolved=True)},
                  extents=['long_term','current'],context_ids=[])
     policy=dict(version='local-memory-typed.1',collection=dict(version='local-memory-policy.1',expires_at='2099-11-30T23:59:59+08:00',profiles={B:profile}),
         travel_contexts={B:[c['id'] for c in [*contexts,foreign]]})
+    texts={'long':'I prefer a slow pace.','current-0':'I prefer a relaxed pace.',
+           'current-1':'I prefer a fast pace.','foreign':'I prefer a slow pace.'}
     def save_raw(tag,travel=None):
         return json.dumps(dict(version='MEMORY-manual.2',operation_id='hk-op-'+tag,item_id='hk-item-'+tag,
-            subject='self',slot='preference',kind='preference',text='Synthetic preference '+tag,
+            subject='self',slot='travel.pace',kind='preference',text=texts[tag],
             extent='long_term' if travel is None else 'current',occurred_at='date unknown',
             context=None if travel is None else dict(kind='travel',id=travel['id'],expected_version=travel['version'])),separators=(',',':')).encode()
     with app(policy) as client:
