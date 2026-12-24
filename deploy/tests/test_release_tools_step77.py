@@ -20,6 +20,14 @@ TOOLS = s25.ROOT / 'deploy/release-tools'
 GATE = (TOOLS / 'step-gate.sh').read_text()
 PROGRAM = s25.PROGRAM_PATH.read_text()
 DIRECTORY = 'probes/step77-release-20261223'
+# Migration 0078_commerce_core (Wave C1, #3628) is appended after S27 while step-release-program.py
+# remains pinned to the S27 (76 -> 77) release manifest. Mirror test_release_tools_step76.py:
+# verify S27's manifest pin against the exact S27 commit and confirm working-tree entries 1..77 are unchanged.
+S27_SOURCE = '380bb37cf59568c9df0143aa8b7abb631e597fb1'
+
+
+def at_s27_bytes(name):
+    return subprocess.check_output(['git', 'show', S27_SOURCE + ':' + name], cwd=s25.ROOT)
 AUDIT = dict(reviews='synthetic', hk_verify='synthetic', range_check='synthetic',
              source_ci='s54-release-verify.py local release-20261119-aaaaaaaa-evidence.json sha256=' + '0' * 64)
 S27_NEW_MERGES = [
@@ -81,10 +89,13 @@ def test_source_single_step_and_operator_pins():
     assert m['CHAIN_EXPECTED'] == [None, [77]]
     assert 'schema_chain.chain_versions(77)' in m['CHAIN_PROGRAM']
 
-    manifest = (s25.ROOT / 'backend/migrations/manifest.json').read_bytes()
+    manifest = at_s27_bytes('backend/migrations/manifest.json')
     assert hashlib.sha256(manifest).hexdigest() == m['MANIFEST_SHA256']
     migrations = json.loads(manifest)['migrations']
     assert [entry['version'] for entry in migrations] == list(range(1, 78))
+    # Working-tree entries 1..77 remain byte-identical to S27.
+    current_migrations = json.loads((s25.ROOT / 'backend/migrations/manifest.json').read_bytes())['migrations']
+    assert current_migrations[:77] == migrations
     # Entries 1..76 remain byte-identical to S26.
     s26_migrations = json.loads(s26.at_s26_bytes('backend/migrations/manifest.json'))['migrations']
     assert migrations[:76] == s26_migrations

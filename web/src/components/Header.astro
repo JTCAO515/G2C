@@ -1,6 +1,7 @@
 ---
 import { LOCALES, SELECT_LOCALE_ORDER } from '../data/seo';
 import type { LocaleCopy } from '../data/types';
+import SiteNoticeBanner from './SiteNoticeBanner.astro';
 
 interface Props {
   copy: LocaleCopy;
@@ -14,7 +15,7 @@ const toolPrefix = copy.code === 'ja' ? '/ja' : copy.code === 'ko' ? '/ko' : '';
 const guidesHref = `${guidePrefix}/guides`;
 const toolsHref = `${toolPrefix}/tools`;
 ---
-<header class="top">
+<SiteNoticeBanner locale={copy.code} /><header class="top">
   <div class="top-in">
     <a class="brand" href={homeHref} aria-label="Go2China home">
       <img src="/assets/g2c-logo.png" width="34" height="34" alt="Go2China Lio logo" />

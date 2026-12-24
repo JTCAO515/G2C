@@ -18,6 +18,7 @@ from cj_cleanup.metadata_hook import MetadataHook
 from cj_feedback.lifecycle import FeedbackHook
 from cj_service_request.lifecycle import ServiceRequestHook, ServiceStaffAuditHook
 from cj_auth.signin_cleanup import SigninIdentityHook, SigninStaffAuditHook
+from .commerce.orders.cleanup import CommerceOrdersHook
 from cj_message.service_session_cleanup import ServiceSessionHook
 from cj_message.needs_binding import needs_scope_for
 from cj_agent.draft import trip_scope_for
@@ -132,7 +133,8 @@ class Runtime:
                'business/service-sessions':ServiceSessionHook(store,owner),
                'business/service-staff-audit':ServiceStaffAuditHook(store,owner),
                'business/signin-identities':SigninIdentityHook(store,owner),
-               'business/signin-staff-audit':SigninStaffAuditHook(store,owner)}
+               'business/signin-staff-audit':SigninStaffAuditHook(store,owner),
+               'business/commerce-orders':CommerceOrdersHook(store,owner)}
         from cj_memory_jobs.cleanup import CleanupHook
         hooks['memory-derived']=CleanupHook(store,owner)
         devices=DeviceHook(GatewayStore(store),self.issuer)

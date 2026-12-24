@@ -1,0 +1,68 @@
+---
+import { getActiveSiteNotice, resolveSiteNoticeCopy, type SiteNotice } from '../data/site-notice';
+import type { LocaleCode } from '../data/seo';
+
+interface Props {
+  locale: LocaleCode;
+  notice?: SiteNotice | null;
+  now?: Date;
+}
+
+const { locale, notice, now = new Date() } = Astro.props;
+const active = getActiveSiteNotice(now, notice);
+const copy = active ? resolveSiteNoticeCopy(active, locale) : null;
+const severity = active?.severity ?? 'info';
+const role = severity === 'warning' ? 'alert' : 'region';
+const label = copy?.lang === 'zh-CN' ? '网站公告' : 'Site notice';
+---
+{active && copy && (
+  <>
+    <style is:inline>
+      .site-notice {
+        position: relative;
+        z-index: 45;
+        padding-block: 10px;
+        padding-inline: var(--gutter, 20px);
+        border-bottom: 1px solid rgba(70, 53, 73, 0.12);
+        font-family: var(--font, system-ui, sans-serif);
+        font-size: 14px;
+        line-height: 1.45;
+        color: var(--plum, #463549);
+        background: #f5eff3;
+      }
+      .site-notice--warning {
+        background: #fff4e8;
+        border-bottom-color: rgba(180, 83, 9, 0.25);
+        color: #5a2a06;
+      }
+      .site-notice-in {
+        max-width: var(--wrap, 1180px);
+        margin-inline: auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px 12px;
+      }
+      .site-notice-title {
+        font-weight: 700;
+      }
+      .site-notice-body {
+        margin: 0;
+        flex: 1 1 260px;
+      }
+    </style>
+    <div
+      class={`site-notice site-notice--${severity}`}
+      role={role}
+      aria-label={label}
+      lang={copy.lang}
+      data-site-notice-id={active.id}
+      data-site-notice-severity={severity}
+    >
+      <div class="site-notice-in">
+        <strong class="site-notice-title">{copy.title}</strong>
+        <p class="site-notice-body">{copy.body}</p>
+      </div>
+    </div>
+  </>
+)}

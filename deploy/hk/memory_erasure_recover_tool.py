@@ -1,7 +1,7 @@
 """Finish the 5 Hong Kong memory erasures stuck at business/message (R lane #3029; plan
 coord/notes/r-recovery-5-erasures-plan.md, approved by the coordinator 1024). B segment.
 
-Runs inside the live g2c-beta-api-1 container on the pinned image (S27.6, Refs #2401; PINNED_SOURCES): deploy/release-tools/memory-erasure-recover.py sends
+Runs inside the live g2c-beta-api-1 container on the pinned image (S27.8, Refs #3021; PINNED_SOURCES): deploy/release-tools/memory-erasure-recover.py sends
 it on stdin to `python -B -` behind a prelude of three assignments built on the host:
 
   API_IMAGE  the image id of g2c-beta-api-1 (printed back, never trusted)
@@ -44,7 +44,7 @@ ready (a worker holds the account) nothing is written for that operation and the
 
 Image: ARGUMENTS["image"] (the wrapper's --image, required with --execute) must equal API_IMAGE, the image id of the
 running container, before any file or database access; else REFUSED image_mismatch. The pinned sources are
-checked next (PINNED_SOURCES = S27_6_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
+checked next (PINNED_SOURCES = S27_8_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
 needs this pin re-reviewed (#3304): deploy/release-tools/check-erasure-recover-pins.py compares it with any commit or image.
 
 Dry run (no --execute) is read only: one REPEATABLE READ READ ONLY snapshot per operation as cj_local_cleanup. Row
@@ -282,7 +282,21 @@ S27_6_SOURCES = {
     **S27_5_SOURCES,
     'deploy/hk/configuration.py': 'f5ccbd0caa1acbefa4a5011233de257369e0c19068175b63607fc71e59f2d1f0',
 }
-PINNED_SOURCES = S27_6_SOURCES
+# #3304: S27.7 (Refs #3628): Commerce Wave C1 stages commerce_stores outside stores[] in backend/storage-registry.json
+# and registers CommerceOrdersHook in backend/cj_api/local_cleanup.py (default off; stores[] inventory unchanged from S26).
+S27_7_REGISTRY_SHA256 = '27c8ab15920d23268b124bc2f53017b749081d8be0c791584ed587c9ea17b48d'
+S27_7_SOURCES = {
+    **S27_6_SOURCES,
+    'backend/cj_api/local_cleanup.py': '7a7813dc00a1f19af6be3f30e4a4677f376eb8b4f3d28e785e18793025252ec0',
+    'backend/storage-registry.json': S27_7_REGISTRY_SHA256,
+}
+# #3304: S27.8 (Refs #3021): backend/cj_api/local_app.py registers the public read-only GET /v1/notice route
+# (unauthenticated, no DB, no cleanup changes); backend/storage-registry.json stays S27_7_REGISTRY_SHA256.
+S27_8_SOURCES = {
+    **S27_7_SOURCES,
+    'backend/cj_api/local_app.py': 'c4096d2ff649cd65039bc3d61e99955032921ed241340728ef686c4b67cdaf3d',
+}
+PINNED_SOURCES = S27_8_SOURCES
 
 
 class Refused(Exception):
