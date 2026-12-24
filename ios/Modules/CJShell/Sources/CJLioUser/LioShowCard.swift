@@ -18,7 +18,6 @@ struct LioShowCardSheet<Accessory: View>: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var priorIdleTimer: Bool?
     @State private var flipped = false
-    @State private var brightness = LioShowCardBrightness()
 
     private var redesignEnabled: Bool {
         #if DEBUG
@@ -48,14 +47,13 @@ struct LioShowCardSheet<Accessory: View>: View {
                     .toolbar(flipped ? .hidden : .visible, for: .navigationBar)
                     .lioHidesTabBar()
                     .statusBarHidden(flipped)
-                    .background(LioShowCardScreenAnchor(brightness: brightness).allowsHitTesting(false))
+                    .lioShowCardAutoBrightness(isPresented: flipped)
                     .onChange(of: scenePhase, initial: true) { _, phase in
-                        brightness.setActive(phase == .active)
                         if phase != .active { setFlipped(false) }
                     }
-                    .onDisappear { brightness.disappear() }
             } else {
                 front(showButton: false)
+                    .lioShowCardAutoBrightness(isPresented: true)
             }
         }
         .tint(LioTheme.vermilion)
@@ -74,7 +72,6 @@ struct LioShowCardSheet<Accessory: View>: View {
 
     private func setFlipped(_ value: Bool) {
         flipped = value
-        brightness.setShowing(value)
     }
 
     @ViewBuilder private func front(showButton: Bool) -> some View {

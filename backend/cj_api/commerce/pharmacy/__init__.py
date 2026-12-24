@@ -1,0 +1,38 @@
+"""ADR-0018 Wave C5 pharmacist-gated bilingual medication lookup (fail-closed)."""
+from .bilingual_meds import (
+    DISCLAIMER_EN,
+    DISCLAIMER_VERSION,
+    DISCLAIMER_ZH,
+    FORBIDDEN_MEDICAL_KEYS,
+    InMemoryBilingualMedicationRepository,
+    MedicalRedlineError,
+    MedicationNotVerifiedError,
+    MedicationRecord,
+    OtcClass,
+    PostgresBilingualMedicationRepository,
+    ReviewStatus,
+    VerifiedMedicationView,
+    assert_medication_verified,
+    assert_no_medical_redline,
+    gate_verified_medication,
+    is_pharmacist_verified,
+)
+
+__all__ = (
+    'DISCLAIMER_EN',
+    'DISCLAIMER_VERSION',
+    'DISCLAIMER_ZH',
+    'FORBIDDEN_MEDICAL_KEYS',
+    'InMemoryBilingualMedicationRepository',
+    'MedicalRedlineError',
+    'MedicationNotVerifiedError',
+    'MedicationRecord',
+    'OtcClass',
+    'PostgresBilingualMedicationRepository',
+    'ReviewStatus',
+    'VerifiedMedicationView',
+    'assert_medication_verified',
+    'assert_no_medical_redline',
+    'gate_verified_medication',
+    'is_pharmacist_verified',
+)

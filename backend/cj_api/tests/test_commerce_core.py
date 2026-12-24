@@ -30,7 +30,12 @@ from cj_api.commerce.ledger.service import (
     InMemoryLedgerStore,
     LedgerService,
 )
-from cj_api.commerce.orders.pii_guard import SensitiveDataError, assert_no_sensitive_data, redact_for_log
+from cj_api.commerce.orders.pii_guard import (
+    SensitiveDataError,
+    assert_no_sensitive_data,
+    is_dob_key,
+    redact_for_log,
+)
 from cj_api.commerce.orders.repository import (
     CreateOrderCommand,
     IdempotencyConflictError,
@@ -309,6 +314,59 @@ class OrderStateMachineAndRepositoryTests(unittest.TestCase):
         self.assertNotIn(VALID_TEST_PAN, rendered)
         self.assertNotIn(fake_cvv, rendered)
         self.assertEqual(redacted['guest_passport_no'], '[REDACTED]')
+
+    def test_pii_guard_exempts_exact_opaque_32hex_internal_ids_only(self):
+        luhn_hex32 = f'{VALID_TEST_PAN}a0b1c2d3e4f50123'
+        # Verify the synthetic ID would otherwise trigger Luhn PAN detection on its raw digits.
+        with self.assertRaises(SensitiveDataError):
+            assert_no_sensitive_data({'order_id': VALID_TEST_PAN})
+
+        for prefix in ('co', 'cl', 'sb', 'ac', 'ed', 'er', 'med'):
+            opaque_id = f'{prefix}_{luhn_hex32}'
+            with self.subTest(prefix=prefix):
+                assert_no_sensitive_data({'order_id': opaque_id})
+                assert_no_sensitive_data(opaque_id)
+                assert_no_sensitive_data({'order_id': opaque_id.encode('ascii')})
+                self.assertEqual(redact_for_log({'order_id': opaque_id})['order_id'], opaque_id)
+
+        # Sensitive keys must always be rejected and redacted even when value matches an opaque ID.
+        sample_co_id = f'co_{luhn_hex32}'
+        for bad_key in ('card_number', 'pan', 'passport_number', 'cvv'):
+            with self.subTest(bad_key=bad_key):
+                with self.assertRaises(SensitiveDataError):
+                    assert_no_sensitive_data({bad_key: sample_co_id})
+                self.assertEqual(redact_for_log({bad_key: sample_co_id})[bad_key], '[REDACTED]')
+
+        # Wrong length, whitespace/newline, uppercase hex, extra text, raw PAN, or unknown prefixes stay blocked.
+        for bad_value in (
+            f'co_{VALID_TEST_PAN}',
+            f'co_{luhn_hex32}0',
+            f'co_{luhn_hex32} {VALID_TEST_PAN}',
+            f' {sample_co_id}',
+            f'{sample_co_id} ',
+            f'{sample_co_id}\n',
+            f'order {sample_co_id}',
+            f'co_{luhn_hex32.upper()}',
+            f'ce_{luhn_hex32}',
+            f'cb_{luhn_hex32}',
+            f'cd_{luhn_hex32}',
+            f'cr_{luhn_hex32}',
+            VALID_TEST_PAN,
+        ):
+            with self.subTest(bad_value=bad_value):
+                with self.assertRaises(SensitiveDataError):
+                    assert_no_sensitive_data({'order_id': bad_value})
+                self.assertIn('[REDACTED]', redact_for_log({'order_id': bad_value})['order_id'])
+
+        # Existing iccid exemption and DOB key detection remain intact.
+        valid_iccid = '8985200123456789017'
+        assert_no_sensitive_data({'iccid': valid_iccid})
+        self.assertEqual(redact_for_log({'iccid': valid_iccid})['iccid'], valid_iccid)
+        with self.assertRaises(SensitiveDataError):
+            assert_no_sensitive_data({'note': valid_iccid})
+        self.assertTrue(is_dob_key('dob'))
+        self.assertTrue(is_dob_key('userDOB'))
+        self.assertFalse(is_dob_key('order_id'))
 
     def test_unpaid_failed_cannot_refund_and_refund_failure_restores_paid(self):
         repo = InMemoryOrderRepository()
