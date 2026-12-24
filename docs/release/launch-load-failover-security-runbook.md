@@ -136,7 +136,7 @@ PYTHONPATH=backend:. .venv/bin/python -B -m tooling.launch_readiness.drills fail
    任何报错（表非空、`DROP SCHEMA`/`TRUNCATE`/`DELETE FROM` 或保留数据未清空）**立即停止并上报 JT**，严禁强行 `down`。
 2. **纯应用镜像回滚**（无 schema 变化）：
    - 确认 `global_pending == 0`、`global_active == 0`、无 `queued/running/publishing` 后台任务、无 `pending/inflight` 记忆任务。
-   - 使用留存的 `compose.before-app-<SOURCE>-<SHA>.env` 恢复 `CJ_BETA_IMAGE=g2c-beta:<OLD_SHA>`（确保文件内仅有唯一一条 `CJ_BETA_IMAGE` 行）。
+   - 使用留存的 `compose.before-app-<SOURCE>-<SHA>.env` 恢复 `CJ_BETA_IMAGE=g2c-beta:<OLD_SHA>`（纯 LF，且文件内仅包含 `CJ_BETA_IMAGE` 与 `CJ_BETA_OPERATOR_IMAGE` 两条选择器；`CJ_MODEL_PROVIDER` 仅归属 `worker.env`）。
    - 执行 `docker compose ... up -d --no-deps api worker`，等待 `api` 健康状态为 `healthy` 且 `worker` 为 `running`。
    - 核对回滚前后账本摘要与 `control/budget/adoption.json` 字节一致。
    - 记录实际回滚耗时（RTO 目标 ≤5 分钟）。

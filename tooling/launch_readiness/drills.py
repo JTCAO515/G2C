@@ -25,7 +25,7 @@ import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from decimal import Decimal
 import hashlib
 from http.client import HTTPConnection, HTTPException, HTTPSConnection
@@ -54,6 +54,7 @@ from cj_api.commerce.orders.pii_guard import (
     assert_no_sensitive_data,
     find_sensitive_reason,
     is_dob_key,
+    normalize_key_snake,
     redact_for_log,
 )
 from cj_api.external_guard import CircuitBreaker
@@ -66,7 +67,6 @@ from cj_api.public_launch_guard import (
     RegistrationAbuseConfig,
     RegistrationAbuseGuard,
     SWITCH_BLOCKED_SUBJECTS_JSON,
-    SWITCH_LLM_DAILY_BUDGET_USD,
     USD_TO_MICRO_USD,
     hash_identifier,
     normalize_email,
@@ -78,10 +78,11 @@ from deploy.hk.lio_log import sanitize as sanitize_lio_line
 
 VERSION = 'G2C-launch-readiness-drills.1'
 DRY_RUN_DEFAULT = True
-LOOPBACK_HOSTS: frozenset[str] = frozenset(('127.0.0.1', 'localhost', '::1'))
 ALLOWED_MODEL_PROVIDERS: frozenset[str] = frozenset(M4_SUPPLIERS.keys())
 DEFAULT_ADMIN_CONNECTION_RESERVE = 10
 MAX_HTTP_DISCARD_BYTES = 65_536
+MAX_LOAD_REQUESTS = 10_000
+MAX_LOAD_CONCURRENCY = 200
 CORE_RLS_MIGRATIONS: tuple[str, ...] = (
     '0011_local_runtime_rls.sql',
     '0015_memory_runtime_rls.sql',
@@ -90,24 +91,30 @@ CORE_RLS_MIGRATIONS: tuple[str, ...] = (
 )
 
 _SHA40_RE = re.compile(r'^[0-9a-f]{40}$', re.ASCII)
-_COMPOSE_IMAGE_RE = re.compile(r'(?m)^CJ_BETA_IMAGE=g2c-beta:([0-9a-f]{40})$')
+_IMAGE_ID_RE = re.compile(r'^sha256:[0-9a-f]{64}$', re.ASCII)
+_COMPOSE_ASSIGNMENT_RE = re.compile(r'^(CJ_BETA_IMAGE|CJ_BETA_OPERATOR_IMAGE)=([^\s]+)$')
+_OPERATOR_IMAGE_RE = re.compile(r'^g2c-beta-operator:[0-9a-f]{40}$', re.ASCII)
+_WORKER_PROVIDER_RE = re.compile(r'(?m)^CJ_MODEL_PROVIDER=([^\s]+)$')
 _OPAQUE_ID_INLINE_RE = re.compile(
     r'(?<![A-Za-z0-9_])(?:co|cl|sb|ac|ed|er|med)_[0-9a-f]{32}(?![A-Za-z0-9_])',
     re.ASCII,
 )
 _EMAIL_RE = re.compile(r'(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?![A-Za-z0-9.-])')
-_CN_MOBILE_RE = re.compile(r'(?<!\d)(?:\+?86[\s-]?)?(1[3-9]\d{9})(?!\d)')
+_CN_MOBILE_RE = re.compile(r'(?<!\d)(?:\+?86[\s-]?)?(1[3-9]\d[\s-]?\d{4}[\s-]?\d{4})(?!\d)')
 _CREDENTIAL_RE = re.compile(
-    r'(?i)(?:\bBearer\s+[A-Za-z0-9._~+/=-]{12,}'
+    r'(?i)(?:\bBearer\s+(?!\[REDACTED\])[A-Za-z0-9._~+/=-]{12,}'
     r'|\bsk-[A-Za-z0-9_-]{16,}'
     r'|\bAIza[0-9A-Za-z_-]{20,}'
     r'|\bCJ_(?:MODEL_API_KEY|DEEPSEEK_API_KEY|AMAP_WEB_KEY|BETA_CONFIRMATION_B64|BETA_HISTORY_B64|'
-    r'BETA_SIGNING_PRIVATE_B64|SUPABASE_RUNTIME_URI|SUPABASE_CLEANUP_URI)\s*[:=]\s*\S+)'
+    r'BETA_SIGNING_PRIVATE_B64|SUPABASE_RUNTIME_URI|SUPABASE_CLEANUP_URI)\s*[:=]\s*(?!\[REDACTED\])\S+'
+    r'|\b(?:[a-z][a-z0-9_]*_)?(?:password|passwd)\s*[:=]\s*(?!\[REDACTED\])\S+)'
 )
+_CREDENTIAL_KEY_RE = re.compile(r'(?i)(?:^|[_.\s-])(?:password|passwd|pwd)(?:$|[_.\s-])')
 _LABELED_IP_RE = re.compile(
     r'(?i)\b(?:ip|client|client_ip|remote|remote_addr|addr|x-forwarded-for)\s*[:=]\s*'
     r'(\d{1,3}(?:\.\d{1,3}){3}|[0-9a-fA-F:]{3,39})'
 )
+_LIO_MARKER_RE = re.compile(r'(?:^|[\s:])(LIO_[A-Z0-9_]+)(?:\s|$)')
 _LIO_FORBIDDEN_TOKEN_RE = re.compile(
     r'(?:^|\s)(?:subject|scope|user|user_id|text|content|prompt|reply|answer|detail|'
     r'[a-z][a-z0-9_]*(?:_subject|_scope|_text|_content|_prompt))=\S+'
@@ -238,9 +245,13 @@ def validate_target_url(
     confirm_drill: bool = False,
 ) -> TargetValidation:
     """Validate load-test target URL under strict dry-run / loopback / double-gate rules."""
+    if type(dry_run) is not bool:
+        raise TargetAuthorizationError('invalid_dry_run_flag')
     if type(url) is not str or not url.strip():
         raise TargetAuthorizationError('invalid_target_url')
-    parsed = urlsplit(url.strip())
+    if any(ord(ch) < 0x20 or ord(ch) == 0x7F or ch.isspace() for ch in url):
+        raise TargetAuthorizationError('control_or_whitespace_in_url_forbidden')
+    parsed = urlsplit(url)
     if parsed.scheme not in ('http', 'https'):
         raise TargetAuthorizationError('unsupported_scheme')
     if parsed.username is not None or parsed.password is not None:
@@ -248,6 +259,8 @@ def validate_target_url(
     hostname = parsed.hostname
     if not hostname or any(ch.isspace() for ch in hostname):
         raise TargetAuthorizationError('missing_target_host')
+    if '%' in hostname:
+        raise TargetAuthorizationError('ipv6_zone_id_forbidden')
     try:
         port = parsed.port
     except ValueError:
@@ -256,6 +269,8 @@ def validate_target_url(
     normalized_host = hostname.lower()
     is_loopback = _is_loopback_host(normalized_host)
     path = parsed.path or '/'
+    if parsed.query:
+        path = f'{path}?{parsed.query}'
 
     if dry_run:
         return TargetValidation(
@@ -449,7 +464,12 @@ def parse_db_checkout_logs(
             bucket['slow_count'] = int(bucket['slow_count']) + 1
             bucket['worst_max_ms'] = round(max(float(bucket['worst_max_ms']), elapsed), 3)
 
-    gate_passed = (summary_count > 0 or slow_count == 0) and worst_p95_ms <= max_p95_ms and slow_count == 0
+    gate_passed = (
+        summary_count > 0
+        and total_checkouts > 0
+        and worst_p95_ms <= max_p95_ms
+        and slow_count == 0
+    )
     return {
         'summary_lines': summary_count,
         'total_checkouts': total_checkouts,
@@ -482,8 +502,7 @@ def make_http_load_invoker(
     if validation.mode == 'dry_run':
         return validation, lambda _idx: LoadSample(elapsed_ms=0.0, ok=True, status_code=200)
 
-    parsed = urlsplit(target_url.strip())
-    request_path = parsed.path or '/'
+    request_path = validation.path
     host = validation.hostname
     port = validation.port
     use_tls = validation.scheme == 'https'
@@ -511,7 +530,7 @@ def make_http_load_invoker(
                 remaining -= len(chunk)
             elapsed_ms = (time.monotonic() - started) * 1000.0
             status = int(resp.status)
-            ok = 200 <= status < 400
+            ok = 200 <= status < 300
             return LoadSample(
                 elapsed_ms=elapsed_ms,
                 ok=ok,
@@ -549,10 +568,10 @@ def run_concurrent_load_drill(
     thresholds: LoadGateThresholds | None = None,
 ) -> dict[str, Any]:
     """Execute bounded concurrent requests via injected invoke callable and gate P95/errors."""
-    if type(total_requests) is not int or total_requests < 1:
-        raise ValueError('total_requests must be a positive int')
-    if type(concurrency) is not int or concurrency < 1:
-        raise ValueError('concurrency must be a positive int')
+    if type(total_requests) is not int or not (1 <= total_requests <= MAX_LOAD_REQUESTS):
+        raise ValueError(f'total_requests must be an int in [1, {MAX_LOAD_REQUESTS}]')
+    if type(concurrency) is not int or not (1 <= concurrency <= MAX_LOAD_CONCURRENCY):
+        raise ValueError(f'concurrency must be an int in [1, {MAX_LOAD_CONCURRENCY}]')
     limits = LoadGateThresholds() if thresholds is None else thresholds
     workers = min(concurrency, total_requests)
 
@@ -826,9 +845,14 @@ def verify_rollback_plan(
     active_count: int = 0,
     background_active: int = 0,
     memory_inflight: int = 0,
+    worker_env_text: str | None = None,
     model_provider_override: str | None = None,
 ) -> dict[str, Any]:
-    """Validate an application_release.py-compatible compose.env rollback without mutating disk."""
+    """Validate an application_release_host.py-compatible compose.env rollback without mutating disk.
+
+    In HK production, compose.env is pure LF and contains only CJ_BETA_IMAGE and
+    CJ_BETA_OPERATOR_IMAGE; CJ_MODEL_PROVIDER lives in worker.env.
+    """
     failures: list[str] = []
     if _SHA40_RE.fullmatch(current_source) is None:
         failures.append('invalid_current_source_sha')
@@ -836,18 +860,60 @@ def verify_rollback_plan(
         failures.append('invalid_target_source_sha')
     if current_source == target_source:
         failures.append('rollback_target_equals_current')
-    if not current_image_id or not rollback_image_id or current_image_id == rollback_image_id:
+    if (
+        _IMAGE_ID_RE.fullmatch(current_image_id) is None
+        or _IMAGE_ID_RE.fullmatch(rollback_image_id) is None
+        or current_image_id == rollback_image_id
+    ):
         failures.append('invalid_or_identical_image_ids')
-    if any(n != 0 for n in (pending_count, active_count, background_active, memory_inflight)):
+    if any(
+        type(n) is not int or n != 0
+        for n in (pending_count, active_count, background_active, memory_inflight)
+    ):
         failures.append('drain_not_empty')
     if model_provider_override is not None and model_provider_override not in ALLOWED_MODEL_PROVIDERS:
         failures.append('invalid_model_provider_override')
 
-    matches = _COMPOSE_IMAGE_RE.findall(env_text)
-    if len(matches) != 1:
-        failures.append(f'expected_single_compose_image_line:found={len(matches)}')
-    elif matches[0] != current_source:
-        failures.append('compose_image_source_mismatch')
+    selectors: dict[str, str] = {}
+    if '\r' in env_text:
+        failures.append('non_lf_compose_env')
+    else:
+        for raw_line in env_text.splitlines():
+            if not raw_line.strip() or raw_line.startswith('#'):
+                continue
+            match = _COMPOSE_ASSIGNMENT_RE.fullmatch(raw_line)
+            if match is None:
+                key_hint = raw_line.split('=', 1)[0].strip()
+                if key_hint == 'CJ_MODEL_PROVIDER':
+                    failures.append('model_provider_forbidden_in_compose_env')
+                else:
+                    failures.append('unexpected_compose_env_line')
+                continue
+            key, value = match.group(1), match.group(2)
+            if key in selectors:
+                failures.append(f'duplicate_compose_selector:{key}')
+                continue
+            selectors[key] = value
+        if set(selectors) != {'CJ_BETA_IMAGE', 'CJ_BETA_OPERATOR_IMAGE'}:
+            failures.append('incomplete_compose_selectors')
+        else:
+            if selectors['CJ_BETA_IMAGE'] != f'g2c-beta:{current_source}':
+                failures.append('compose_image_source_mismatch')
+            if _OPERATOR_IMAGE_RE.fullmatch(selectors['CJ_BETA_OPERATOR_IMAGE']) is None:
+                failures.append('invalid_operator_image_selector')
+
+    worker_provider_before: str | None = None
+    if worker_env_text is not None:
+        if '\r' in worker_env_text:
+            failures.append('non_lf_worker_env')
+        else:
+            provider_matches = _WORKER_PROVIDER_RE.findall(worker_env_text)
+            if len(provider_matches) > 1:
+                failures.append('duplicate_worker_model_provider')
+            elif len(provider_matches) == 1:
+                worker_provider_before = provider_matches[0]
+                if worker_provider_before not in ALLOWED_MODEL_PROVIDERS:
+                    failures.append('invalid_worker_model_provider')
 
     if failures:
         return {
@@ -855,6 +921,7 @@ def verify_rollback_plan(
             'failures': failures,
             'current_source': current_source,
             'target_source': target_source,
+            'model_provider_env_file': 'worker.env',
             'roundtrip_symmetric': False,
         }
 
@@ -871,7 +938,11 @@ def verify_rollback_plan(
     sha_before = hashlib.sha256(env_text.encode('utf-8')).hexdigest()
     sha_after = hashlib.sha256(rolled_back.encode('utf-8')).hexdigest()
     sha_restored = hashlib.sha256(restored.encode('utf-8')).hexdigest()
-    symmetric = sha_before == sha_restored and sha_before != sha_after
+    symmetric = (
+        sha_before == sha_restored
+        and sha_before != sha_after
+        and f'CJ_BETA_OPERATOR_IMAGE={selectors["CJ_BETA_OPERATOR_IMAGE"]}' in rolled_back.splitlines()
+    )
     if not symmetric:
         failures.append('roundtrip_sha_mismatch')
 
@@ -880,6 +951,8 @@ def verify_rollback_plan(
         'failures': failures,
         'current_source': current_source,
         'target_source': target_source,
+        'model_provider_env_file': 'worker.env',
+        'worker_env_model_provider_before': worker_provider_before,
         'model_provider_override': model_provider_override,
         'compose_env_sha256_before': sha_before,
         'compose_env_sha256_after': sha_after,
@@ -970,14 +1043,21 @@ def run_failover_and_rollback_drill() -> FailoverDrillSummary:
         ),
     }
 
-    # 5. Simulated compose.env one-click rollback verification (mirrors application_release.py).
+    # 5. Simulated compose.env one-click rollback verification (mirrors application_release_host.py).
+    # compose.env holds only CJ_BETA_IMAGE / CJ_BETA_OPERATOR_IMAGE (LF); CJ_MODEL_PROVIDER lives in worker.env.
     cur_sha = 'a' * 40
     old_sha = 'b' * 40
-    synthetic_env = f'CJ_BETA_IMAGE=g2c-beta:{cur_sha}\nCJ_MODEL_PROVIDER=deepseek\n'
+    op_sha = 'c' * 40
+    synthetic_compose_env = (
+        f'CJ_BETA_IMAGE=g2c-beta:{cur_sha}\n'
+        f'CJ_BETA_OPERATOR_IMAGE=g2c-beta-operator:{op_sha}\n'
+    )
+    synthetic_worker_env = 'CJ_MODEL_PROVIDER=deepseek\n'
     rollback = verify_rollback_plan(
         current_source=cur_sha,
         target_source=old_sha,
-        env_text=synthetic_env,
+        env_text=synthetic_compose_env,
+        worker_env_text=synthetic_worker_env,
         current_image_id='sha256:' + '1' * 64,
         rollback_image_id='sha256:' + '2' * 64,
         pending_count=0,
@@ -1001,12 +1081,28 @@ def run_failover_and_rollback_drill() -> FailoverDrillSummary:
 # 3. Security, PII Log Scanner & Static RLS / Erasure Policy Audit
 # ---------------------------------------------------------------------------
 
+def _is_credential_key(raw_key: str) -> bool:
+    lower = raw_key.strip().lower()
+    snake = normalize_key_snake(raw_key)
+    return bool(_CREDENTIAL_KEY_RE.search(lower) or _CREDENTIAL_KEY_RE.search(snake))
+
+
+def _has_lio_forbidden_token(text: str) -> bool:
+    for match in _LIO_MARKER_RE.finditer(text):
+        if _LIO_FORBIDDEN_TOKEN_RE.search(text[match.start(1):]):
+            return True
+    return False
+
+
 def _scan_json_keys(obj: Any, *, line_number: int, findings: list[dict[str, Any]]) -> None:
     if isinstance(obj, Mapping):
         for raw_key, value in obj.items():
             key = str(raw_key)
             if is_dob_key(key):
                 findings.append({'line_number': line_number, 'category': 'dob_key_detected', 'source': 'json_key'})
+            if _is_credential_key(key) and value != REDACTED:
+                findings.append({'line_number': line_number, 'category': 'credential_detected', 'source': 'json_key'})
+                continue
             try:
                 assert_no_sensitive_data({key: value}, context='log_json')
             except SensitiveDataError:
@@ -1071,28 +1167,33 @@ def scan_log_lines_for_pii(lines: Iterable[str]) -> dict[str, Any]:
         line_cats: set[str] = set()
 
         stripped = line.lstrip()
-        if stripped.startswith('{') and stripped.endswith('}'):
+        if (stripped.startswith('{') and stripped.endswith('}')) or (
+            stripped.startswith('[') and stripped.endswith(']')
+        ):
             try:
                 parsed = json.loads(stripped)
             except ValueError:
                 parsed = None
-            if isinstance(parsed, dict):
+            if isinstance(parsed, (dict, list)):
                 json_findings: list[dict[str, Any]] = []
                 _scan_json_keys(parsed, line_number=idx, findings=json_findings)
                 for item in json_findings:
                     if item['category'] not in line_cats:
                         line_cats.add(item['category'])
                         findings.append(item)
-                # Inspect nested 'line' inside deploy.hk.lio_log JSONL records if present.
-                nested_line = parsed.get('line')
-                if isinstance(nested_line, str) and nested_line.startswith('LIO_'):
-                    if _LIO_FORBIDDEN_TOKEN_RE.search(nested_line):
-                        findings.append({
-                            'line_number': idx,
-                            'category': 'lio_forbidden_token',
-                            'source': 'lio_log',
-                        })
-                        line_cats.add('lio_forbidden_token')
+                # Inspect nested 'line' inside deploy.hk.lio_log JSONL records (object or array).
+                records = parsed if isinstance(parsed, list) else [parsed]
+                for record in records:
+                    if isinstance(record, dict):
+                        nested_line = record.get('line')
+                        if isinstance(nested_line, str) and _has_lio_forbidden_token(nested_line):
+                            if 'lio_forbidden_token' not in line_cats:
+                                findings.append({
+                                    'line_number': idx,
+                                    'category': 'lio_forbidden_token',
+                                    'source': 'lio_log',
+                                })
+                                line_cats.add('lio_forbidden_token')
 
         for reason in _find_all_sensitive_reasons(scrubbed):
             if reason not in line_cats:
@@ -1103,11 +1204,12 @@ def scan_log_lines_for_pii(lines: Iterable[str]) -> dict[str, Any]:
             findings.append({'line_number': idx, 'category': 'email_detected', 'source': 'text'})
         if _CN_MOBILE_RE.search(scrubbed):
             findings.append({'line_number': idx, 'category': 'phone_detected', 'source': 'text'})
-        if _CREDENTIAL_RE.search(scrubbed):
+        if 'credential_detected' not in line_cats and _CREDENTIAL_RE.search(scrubbed):
+            line_cats.add('credential_detected')
             findings.append({'line_number': idx, 'category': 'credential_detected', 'source': 'text'})
         if _has_non_loopback_labeled_ip(scrubbed):
             findings.append({'line_number': idx, 'category': 'raw_ip_detected', 'source': 'text'})
-        if stripped.startswith('LIO_') and _LIO_FORBIDDEN_TOKEN_RE.search(stripped):
+        if _has_lio_forbidden_token(stripped):
             if 'lio_forbidden_token' not in line_cats:
                 findings.append({
                     'line_number': idx,
@@ -1153,6 +1255,7 @@ def verify_rls_and_erasure_migrations(migrations_dir: Path) -> dict[str, Any]:
     gate_passed = (
         not missing
         and not tables_without_policy
+        and not tables_without_force
         and erasure_tables_covered
         and len(enabled_tables) > 0
     )
@@ -1365,8 +1468,8 @@ def _build_parser() -> argparse.ArgumentParser:
 
     load_p = sub.add_parser('load', help='run concurrent load drill (dry-run by default)')
     load_p.add_argument('--target-url', default='http://127.0.0.1:8765/health/ready')
-    load_p.add_argument('--requests', type=int, default=40)
-    load_p.add_argument('--concurrency', type=int, default=8)
+    load_p.add_argument('--requests', type=int, default=40, help=f'total requests (1..{MAX_LOAD_REQUESTS})')
+    load_p.add_argument('--concurrency', type=int, default=8, help=f'concurrent workers (1..{MAX_LOAD_CONCURRENCY})')
     load_p.add_argument('--live', action='store_true', help='send actual HTTP requests (double-gated for non-loopback)')
     load_p.add_argument('--allow-target-host', default=None, help='exact hostname allowed for non-loopback live drill')
     load_p.add_argument('--confirm-drill', action='store_true', help='explicit confirmation for non-loopback live drill')

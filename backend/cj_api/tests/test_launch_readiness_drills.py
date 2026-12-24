@@ -5,6 +5,8 @@ import json
 import os
 from pathlib import Path
 import stat
+import subprocess
+import sys
 import tempfile
 from unittest import mock
 
@@ -23,6 +25,8 @@ from cj_api.supabase_test_database import LARGE_POOL_MAX, POOL_MAX, XLARGE_POOL_
 from cj_api.travel_provider import SupplierPaymentRequired
 from cj_api.worker_concurrency import PEAK_CONNECTIONS
 from tooling.launch_readiness import (
+    MAX_LOAD_CONCURRENCY,
+    MAX_LOAD_REQUESTS,
     LoadGateThresholds,
     LoadSample,
     ProviderFailoverOrchestrator,
@@ -105,6 +109,57 @@ class TestTargetAuthorizationDoubleGate:
             validate_target_url('https://user:pass@127.0.0.1/health/live', dry_run=True)
         with pytest.raises(TargetAuthorizationError, match='unsupported_scheme'):
             validate_target_url('ftp://127.0.0.1/health/live', dry_run=True)
+
+    def test_credentials_and_bad_schemes_rejected(self):
+        with pytest.raises(TargetAuthorizationError, match='credentials_in_url_forbidden'):
+            validate_target_url('https://user:pass@127.0.0.1/health/live', dry_run=True)
+        with pytest.raises(TargetAuthorizationError, match='unsupported_scheme'):
+            validate_target_url('ftp://127.0.0.1/health/live', dry_run=True)
+
+    @pytest.mark.parametrize(
+        'url,expected_reason',
+        [
+            ('http://127.0.0.1:8765/health HTTP/1.1\r\nX-Injected: 1', 'control_or_whitespace_in_url_forbidden'),
+            ('https://api-beta.go2china.space\n/health', 'control_or_whitespace_in_url_forbidden'),
+            ('http://127.0.0.1:8765/health\r\n', 'control_or_whitespace_in_url_forbidden'),
+            ('http://[::1%25lo0]:8765/health', 'ipv6_zone_id_forbidden'),
+            ('http://[::1%lo0]:8765/health', 'ipv6_zone_id_forbidden'),
+        ],
+    )
+    def test_control_whitespace_and_ipv6_zone_id_rejected(self, url: str, expected_reason: str):
+        with pytest.raises(TargetAuthorizationError, match=expected_reason):
+            validate_target_url(url, dry_run=True)
+
+    def test_dry_run_requires_strict_bool(self):
+        with pytest.raises(TargetAuthorizationError, match='invalid_dry_run_flag'):
+            validate_target_url('http://127.0.0.1:8765/health', dry_run='false')  # type: ignore[arg-type]
+
+    def test_http_invoker_rejects_redirect_and_preserves_query_string(self):
+        fake_resp = mock.MagicMock()
+        fake_resp.status = 302
+        fake_resp.read.return_value = b''
+        fake_conn = mock.MagicMock()
+        fake_conn.getresponse.return_value = fake_resp
+
+        with mock.patch('tooling.launch_readiness.drills.HTTPConnection', return_value=fake_conn) as mock_http:
+            val, invoker = make_http_load_invoker(
+                'http://127.0.0.1:8765/health/ready?full=1&v=2', dry_run=False
+            )
+            assert val.path == '/health/ready?full=1&v=2'
+            sample = invoker(0)
+            mock_http.assert_called_once_with('127.0.0.1', port=8765, timeout=10.0)
+            fake_conn.request.assert_called_once()
+            assert fake_conn.request.call_args.args[:2] == ('GET', '/health/ready?full=1&v=2')
+            assert sample.ok is False
+            assert sample.status_code == 302
+            assert sample.error_code == 'http_302'
+
+        fake_resp.status = 204
+        with mock.patch('tooling.launch_readiness.drills.HTTPConnection', return_value=fake_conn):
+            _, invoker_ok = make_http_load_invoker('http://127.0.0.1:8765/health/live', dry_run=False)
+            ok_sample = invoker_ok(0)
+            assert ok_sample.ok is True
+            assert ok_sample.status_code == 204
 
     def test_non_loopback_exact_double_gate_validates_without_sending_http(self):
         v = validate_target_url(
@@ -200,6 +255,36 @@ class TestLoadAndPostgresPoolBenchmarks:
         assert bad['slow_events'] == 1
         assert bad['worst_p95_ms'] == 88.5
 
+        empty = parse_db_checkout_logs([], max_p95_ms=50.0)
+        assert empty['gate_passed'] is False
+        assert empty['summary_lines'] == 0
+        assert empty['total_checkouts'] == 0
+
+        unrelated = parse_db_checkout_logs(['INFO hello world', 'M4_DB_OTHER status=ok'], max_p95_ms=50.0)
+        assert unrelated['gate_passed'] is False
+        assert unrelated['summary_lines'] == 0
+
+        zero_count = parse_db_checkout_logs(
+            ['M4_DB_CHECKOUT_SUMMARY pooled=true count=0 p50_ms=0.000 p95_ms=0.000 max_ms=0.000'],
+            max_p95_ms=50.0,
+        )
+        assert zero_count['gate_passed'] is False
+        assert zero_count['total_checkouts'] == 0
+
+    def test_concurrent_load_drill_enforces_hard_caps(self):
+        with pytest.raises(ValueError, match='total_requests'):
+            run_concurrent_load_drill(
+                lambda _i: LoadSample(elapsed_ms=1.0, ok=True),
+                total_requests=MAX_LOAD_REQUESTS + 1,
+                concurrency=1,
+            )
+        with pytest.raises(ValueError, match='concurrency'):
+            run_concurrent_load_drill(
+                lambda _i: LoadSample(elapsed_ms=1.0, ok=True),
+                total_requests=10,
+                concurrency=MAX_LOAD_CONCURRENCY + 1,
+            )
+
     def test_pool_contention_benchmark_bounded(self):
         res = run_pool_contention_benchmark(pool_size=4, concurrency=12, total_ops=48, hold_ms=0.0, max_wait_p95_ms=200.0)
         assert res['bounded_invariant_ok'] is True
@@ -257,33 +342,52 @@ class TestProviderFailoverAndRollback:
     def test_rollback_plan_validation_and_negative_cases(self):
         cur = 'a' * 40
         old = 'b' * 40
-        env = f'CJ_BETA_IMAGE=g2c-beta:{cur}\nCJ_MODEL_PROVIDER=deepseek\n'
+        op = 'c' * 40
+        env = f'CJ_BETA_IMAGE=g2c-beta:{cur}\nCJ_BETA_OPERATOR_IMAGE=g2c-beta-operator:{op}\n'
         ok = verify_rollback_plan(
             current_source=cur,
             target_source=old,
             env_text=env,
+            worker_env_text='CJ_MODEL_PROVIDER=deepseek\n',
             current_image_id='sha256:' + '1' * 64,
             rollback_image_id='sha256:' + '2' * 64,
             model_provider_override='dashscope',
         )
         assert ok['gate_passed'] is True
         assert ok['roundtrip_symmetric'] is True
+        assert ok['model_provider_env_file'] == 'worker.env'
+        assert ok['worker_env_model_provider_before'] == 'deepseek'
 
-        # Reject duplicate CJ_BETA_IMAGE lines, active drain, invalid provider, same SHA.
+        # Reject duplicate CJ_BETA_IMAGE, CJ_MODEL_PROVIDER in compose.env, CRLF, bad image ID,
+        # bool drain count, invalid provider, same SHA.
         bad = verify_rollback_plan(
             current_source=cur,
             target_source=cur,
-            env_text=env + f'CJ_BETA_IMAGE=g2c-beta:{cur}\n',
-            current_image_id='sha256:' + '1' * 64,
+            env_text=env + f'CJ_BETA_IMAGE=g2c-beta:{cur}\nCJ_MODEL_PROVIDER=deepseek\n',
+            worker_env_text='CJ_MODEL_PROVIDER=unknown-llm\n',
+            current_image_id='not-a-digest',
             rollback_image_id='sha256:' + '1' * 64,
-            pending_count=1,
+            pending_count=False,  # type: ignore[arg-type]
             model_provider_override='unknown-llm',
         )
         assert bad['gate_passed'] is False
         assert 'rollback_target_equals_current' in bad['failures']
+        assert 'invalid_or_identical_image_ids' in bad['failures']
         assert 'drain_not_empty' in bad['failures']
         assert 'invalid_model_provider_override' in bad['failures']
-        assert any('expected_single_compose_image_line' in f for f in bad['failures'])
+        assert 'duplicate_compose_selector:CJ_BETA_IMAGE' in bad['failures']
+        assert 'model_provider_forbidden_in_compose_env' in bad['failures']
+        assert 'invalid_worker_model_provider' in bad['failures']
+
+        crlf = verify_rollback_plan(
+            current_source=cur,
+            target_source=old,
+            env_text=env.replace('\n', '\r\n'),
+            current_image_id='sha256:' + '1' * 64,
+            rollback_image_id='sha256:' + '2' * 64,
+        )
+        assert crlf['gate_passed'] is False
+        assert 'non_lf_compose_env' in crlf['failures']
 
     def test_full_failover_and_rollback_drill_summary(self):
         summary = run_failover_and_rollback_drill()
@@ -338,9 +442,31 @@ class TestSecurityPiiAndRlsPenetration:
         report = scan_log_lines_for_pii([
             f'order_id={opaque_order} deposit_id={opaque_deposit} ip=127.0.0.1 status=200',
             'M4_DB_CHECKOUT_SUMMARY pooled=true count=20 p50_ms=1.000 p95_ms=4.000 max_ms=8.000',
+            '2026-12-25T00:00:00Z INFO:cj_usage.audit:LIO_OK status=200',
+            'password=[REDACTED]',
+            json.dumps([{'password': '[REDACTED]'}]),
         ])
         assert report['clean'] is True
         assert report['finding_count'] == 0
+
+    def test_pii_scanner_catches_prefixed_lio_segmented_phone_json_array_and_password(self):
+        seg_phone = '+86-139-1234-5678'
+        secret_pw = 'S3cretPass!99'
+        report = scan_log_lines_for_pii([
+            '2026-12-25T00:00:00Z LIO_PIPELINE_ERR subject=alice prompt=hidden_prompt status=500',
+            'INFO:cj_usage.audit:LIO_PIPELINE_ERR subject=bob detail=hidden_detail status=503',
+            f'phone={seg_phone}',
+            json.dumps([{'event': 'auth', 'password': secret_pw}]),
+            json.dumps([{'version': 'G2C-HK-lio-log.1', 'line': '2026-12-25T00:00:00Z LIO_ERR text=hidden_text'}]),
+            f'db_password={secret_pw}',
+        ])
+        serialized = json.dumps(report)
+        assert report['clean'] is False
+        assert report['categories']['lio_forbidden_token'] == 3
+        assert report['categories']['phone_detected'] == 1
+        assert report['categories']['credential_detected'] == 2
+        for secret in ('alice', 'bob', 'hidden_prompt', 'hidden_detail', 'hidden_text', seg_phone, secret_pw):
+            assert secret not in serialized
 
     def test_real_rls_and_erasure_migrations_static_audit(self):
         migrations_dir = Path(__file__).resolve().parents[3] / 'backend' / 'migrations'
@@ -348,8 +474,39 @@ class TestSecurityPiiAndRlsPenetration:
         assert audit['gate_passed'] is True
         assert audit['missing_migrations'] == []
         assert audit['tables_without_policy'] == []
+        assert audit['tables_without_force'] == []
         assert audit['erasure_tables_covered'] is True
         assert audit['db_live_rls_probe_executed'] is False
+
+    def test_rls_audit_rejects_missing_force_row_level_security(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            names = (
+                '0011_local_runtime_rls.sql',
+                '0015_memory_runtime_rls.sql',
+                '0044_memory_item_erasure.sql',
+                '0045_memory_payload_erasure.sql',
+            )
+            for name in names:
+                (tmp_dir / name).write_text('-- empty\n', encoding='utf-8')
+            (tmp_dir / names[0]).write_text(
+                'ALTER TABLE public.cj_t1 ENABLE ROW LEVEL SECURITY;\n'
+                'CREATE POLICY p_t1 ON public.cj_t1 USING (true);\n'
+                'ALTER TABLE public.cj_memory_erasure_fence ENABLE ROW LEVEL SECURITY;\n'
+                'CREATE POLICY p_fence ON public.cj_memory_erasure_fence USING (true);\n'
+                'ALTER TABLE public.cj_memory_erasure_manifest ENABLE ROW LEVEL SECURITY;\n'
+                'CREATE POLICY p_manifest ON public.cj_memory_erasure_manifest USING (true);\n',
+                encoding='utf-8',
+            )
+            audit = verify_rls_and_erasure_migrations(tmp_dir)
+            assert audit['gate_passed'] is False
+            assert audit['tables_without_policy'] == []
+            assert audit['erasure_tables_covered'] is True
+            assert audit['tables_without_force'] == [
+                'cj_memory_erasure_fence',
+                'cj_memory_erasure_manifest',
+                'cj_t1',
+            ]
 
     def test_end_to_end_security_smoke_passes(self):
         smoke = run_security_penetration_smoke()
@@ -417,3 +574,25 @@ class TestCLI:
 
         assert drills_main(['security-smoke']) == 0
         capsys.readouterr()
+
+    def test_cli_load_rejects_excessive_requests_and_concurrency(self, capsys):
+        assert drills_main(['load', '--requests', str(MAX_LOAD_REQUESTS + 1)]) == 2
+        assert json.loads(capsys.readouterr().out)['error'] == 'ValueError'
+        assert drills_main(['load', '--concurrency', str(MAX_LOAD_CONCURRENCY + 1)]) == 2
+        assert json.loads(capsys.readouterr().out)['error'] == 'ValueError'
+
+    def test_module_execution_emits_no_runtime_warning(self):
+        repo_root = Path(__file__).resolve().parents[3]
+        env = dict(os.environ)
+        env['PYTHONPATH'] = f'backend:{repo_root}'
+        proc = subprocess.run(
+            [sys.executable, '-B', '-m', 'tooling.launch_readiness.drills', 'all'],
+            cwd=repo_root,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert proc.returncode == 0
+        assert 'RuntimeWarning' not in proc.stderr
+        assert json.loads(proc.stdout)['gate_passed'] is True
