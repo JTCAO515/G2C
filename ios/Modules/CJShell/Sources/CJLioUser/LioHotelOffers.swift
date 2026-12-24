@@ -359,6 +359,51 @@ struct LioHotelOffer: Identifiable, Hashable, Sendable {
     let metro: Metro?
     let foreignGuests: ForeignGuests
     let booking: URL
+    let verifiedSource: String?
+    let verifiedDate: String?
+    let l2Quote: LioHotelL2Quote?
+
+    init(
+        id: String,
+        nameZH: String,
+        nameEN: String?,
+        addressZH: String,
+        addressEN: String?,
+        coordinate: LioTaxiPlace.Coordinate,
+        rating: String?,
+        price: Price?,
+        metro: Metro?,
+        foreignGuests: ForeignGuests,
+        booking: URL,
+        verifiedSource: String? = nil,
+        verifiedDate: String? = nil,
+        l2Quote: LioHotelL2Quote? = nil
+    ) {
+        self.id = id
+        self.nameZH = nameZH
+        self.nameEN = nameEN
+        self.addressZH = addressZH
+        self.addressEN = addressEN
+        self.coordinate = coordinate
+        self.rating = rating
+        self.price = price
+        self.metro = metro
+        self.foreignGuests = foreignGuests
+        self.booking = booking
+        self.verifiedSource = verifiedSource
+        self.verifiedDate = verifiedDate
+        self.l2Quote = l2Quote
+    }
+
+    /// Fail-closed foreign-guest verification badge (ADR-0018 §4.5):
+    /// missing `verifiedSource` or `verifiedDate` strictly downgrades to `.unknown`.
+    var foreignGuestVerification: LioHotelForeignGuestVerification {
+        LioHotelForeignGuestVerification.resolve(
+            status: foreignGuests,
+            verifiedSource: verifiedSource,
+            verifiedDate: verifiedDate
+        )
+    }
 
     func title(_ language: LioLanguage) -> String {
         language != .chinese ? (nameEN ?? nameZH) : nameZH
@@ -632,6 +677,13 @@ enum LioHotelSearchWire {
         let distanceM: Int
     }
 
+    private struct WireForeignGuestAcceptance: Decodable {
+        let status: String?
+        let source: String?
+        let verifiedDate: String?
+        let verifiedAt: String?
+    }
+
     private struct Item: Decodable {
         let id: String
         let nameZh: String
@@ -646,11 +698,16 @@ enum LioHotelSearchWire {
         let priceKind: String?
         let metro: WireMetro?
         let foreignGuests: String?
+        let foreignGuestsVerifiedSource: String?
+        let foreignGuestsVerifiedDate: String?
+        let foreignGuestsVerifiedAt: String?
+        let foreignGuestAcceptance: WireForeignGuestAcceptance?
         let bookingUrl: String
 
         enum CodingKeys: String, CodingKey {
             case id, nameZh, nameEn, addressZh, addressEn, lat, lng, coordinateSystem, rating, priceCny, priceKind,
-                 metro, foreignGuests, bookingUrl
+                 metro, foreignGuests, foreignGuestsVerifiedSource, foreignGuestsVerifiedDate, foreignGuestsVerifiedAt,
+                 foreignGuestAcceptance, bookingUrl
         }
 
         init(from decoder: Decoder) throws {
@@ -670,6 +727,10 @@ enum LioHotelSearchWire {
             priceKind = try? row.decodeIfPresent(String.self, forKey: .priceKind)
             metro = try? row.decodeIfPresent(WireMetro.self, forKey: .metro)
             foreignGuests = try? row.decodeIfPresent(String.self, forKey: .foreignGuests)
+            foreignGuestsVerifiedSource = try? row.decodeIfPresent(String.self, forKey: .foreignGuestsVerifiedSource)
+            foreignGuestsVerifiedDate = try? row.decodeIfPresent(String.self, forKey: .foreignGuestsVerifiedDate)
+            foreignGuestsVerifiedAt = try? row.decodeIfPresent(String.self, forKey: .foreignGuestsVerifiedAt)
+            foreignGuestAcceptance = try? row.decodeIfPresent(WireForeignGuestAcceptance.self, forKey: .foreignGuestAcceptance)
         }
     }
 
@@ -741,15 +802,33 @@ enum LioHotelSearchWire {
                 return LioHotelOffer.Metro(nameZH: stationName, nameEN: nonEmpty(station.nameEn),
                                            meters: station.distanceM)
             }
+            let rawForeignGuests: LioHotelOffer.ForeignGuests = {
+                if source == .gaode { return .unknown }
+                if let parsed = item.foreignGuests.flatMap(LioHotelOffer.ForeignGuests.init(rawValue:)) {
+                    return parsed
+                }
+                if item.foreignGuestAcceptance?.status?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "verified" {
+                    return .accepted
+                }
+                return .unknown
+            }()
+            let verifiedSource: String? = source == .gaode ? nil
+                : nonEmpty(item.foreignGuestAcceptance?.source ?? item.foreignGuestsVerifiedSource)
+            let verifiedDate: String? = source == .gaode ? nil
+                : normalizeDate(item.foreignGuestAcceptance?.verifiedDate
+                    ?? item.foreignGuestsVerifiedDate
+                    ?? item.foreignGuestAcceptance?.verifiedAt
+                    ?? item.foreignGuestsVerifiedAt)
             return LioHotelOffer(
                 id: item.id, nameZH: name, nameEN: nonEmpty(item.nameEn), addressZH: address,
                 addressEN: nonEmpty(item.addressEn),
                 coordinate: .init(latitude: item.lat, longitude: item.lng, referenceSystem: .gcj02),
                 rating: nonEmpty(item.rating), price: price, metro: metro,
                 // Gaode has no foreign-guest data (#1508 step one): never show a policy it cannot know.
-                foreignGuests: source == .gaode ? .unknown
-                    : item.foreignGuests.flatMap(LioHotelOffer.ForeignGuests.init(rawValue:)) ?? .unknown,
-                booking: booking)
+                foreignGuests: rawForeignGuests,
+                booking: booking,
+                verifiedSource: verifiedSource,
+                verifiedDate: verifiedDate)
         }
         return LioHotelResults(source: source, offers: offers,
                                unappliedFilters: LioHotelResults.Filter.allCases.filter(unapplied.contains),
@@ -771,6 +850,19 @@ enum LioHotelSearchWire {
     private static func nonEmpty(_ value: String?) -> String? {
         guard let value = value?.trimmingCharacters(in: .whitespacesAndNewlines), !value.isEmpty else { return nil }
         return value
+    }
+
+    private static func normalizeDate(_ value: String?) -> String? {
+        guard let cleaned = nonEmpty(value) else { return nil }
+        if cleaned.count >= 10 {
+            let prefix = String(cleaned.prefix(10))
+            let chars = Array(prefix)
+            if chars.count == 10, chars[4] == "-", chars[7] == "-",
+               chars.enumerated().allSatisfy({ idx, ch in idx == 4 || idx == 7 || (ch.isASCII && ch.isNumber) }) {
+                return prefix
+            }
+        }
+        return cleaned
     }
 }
 

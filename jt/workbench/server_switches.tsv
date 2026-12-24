@@ -305,4 +305,5 @@ G2C_REMINDER_MODEL_TEXT_ENABLED	iOS	随包功能	iOS Beta	提醒文案 v2 与模
 G2C_ME_LIO_VIEW_ENABLED	iOS	随包功能	iOS Beta	另一路 Me Lio 视图，候选关闭	G2CMeLioViewEnabled	102 源码选择 · 关，缺省关	账号资料和记忆范围、读取和删除能力	必须随包	现用 Me 继续使用，收到配置也不能开启未验视图	按原发布流程换发兼容构建	待完整消费者验收再随包	tooling/release/app_flags.json
 G2C_MY_CARDS_ENABLED	iOS	随包功能	iOS Beta	Me 内本机 My Cards 卡包，默认关	G2CMyCardsEnabled	104 源码选择 · 关，缺省关	账号隔离消息目录与注销会话失效清理	必须随包	现用 Me 继续使用，未开时不渲染入口且不读写磁盘	按原发布流程换发兼容构建	待完整验收再随包	tooling/release/app_flags.json
 G2C_COMMERCE_ESIM_ENABLED	iOS	随包功能	iOS Beta	原生 eSIM 商店与下单流（ADR-0018 C2b），默认关	G2CCommerceESIMEnabled	107 候选 · 关，缺省关	后端 CJ_COMMERCE_ESIM_ENABLED 与购前 3 项机型锁网自检	必须随包	未开时仅展示信息指引与兼容性自检，不渲染假价格或下单按钮	按原发布流程换发兼容构建	待完整商务与沙盒验收再随包	tooling/release/app_flags.json
+G2C_COMMERCE_HOTEL_ENABLED	iOS	随包功能	iOS Beta	酒店 L2 站内预占/结账容器（ADR-0018 C3b），默认关	G2CCommerceHotelEnabled	107 候选 · 关，缺省关	后端 CJ_COMMERCE_HOTEL_ENABLED、外宾接待 fail-closed 校验与 Nuitee Payment SDK	必须随包	未开时保持原有 L1 内嵌 Safari 体验，不渲染 L2 结账容器	按原发布流程换发兼容构建	待完整商务与沙盒验收再随包	tooling/release/app_flags.json
 G2CDemoBeta	iOS	构建标记	iOS Beta	标识内部测试构建	Beta 包	Beta 分支为 true	构建配置与发行渠道	构建标记	由发布工具核对归档中的标记和完整功能清单	由原发布流程换发验证通过的构建		ios/App/Info.plist:12

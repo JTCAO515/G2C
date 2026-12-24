@@ -64,6 +64,8 @@ struct LioMyCardsView: View {
     let sources: LioMyCardsSources?
     @Environment(\.lioMeSession) private var session
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.lioTravelWalletSnapshot) private var travelWalletSnapshot
+    @Environment(\.lioTravelWalletSubscriptionActive) private var travelWalletSubscriptionActive
 
     @State private var shownCard: PresentedCard?
     @State private var editor: EditorSheet?
@@ -180,6 +182,7 @@ struct LioMyCardsView: View {
                         identifier: "lio.my-cards.save-failed"
                     )
                 }
+                travelWalletSection
                 hotelSection
                 allergySection
                 phrasesSection
@@ -398,6 +401,24 @@ struct LioMyCardsView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .meGlassCard()
         .accessibilityIdentifier(identifier)
+    }
+
+    // MARK: - Travel Wallet & Orders (subscription-independent)
+
+    private var travelWalletSection: some View {
+        NavigationLink {
+            LioTravelWalletView(
+                language: language,
+                snapshot: travelWalletSnapshot,
+                subscriptionActive: travelWalletSubscriptionActive
+            )
+        } label: {
+            LioTravelWalletEntryTile(
+                language: language,
+                itemCount: travelWalletSnapshot.totalItemCount
+            )
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: - Hotel card (read-only)
