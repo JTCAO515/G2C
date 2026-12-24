@@ -125,7 +125,7 @@ struct LioCommerceC3Tests {
             #expect(candidate == .unknown)
             #expect(!candidate.isVerified)
             #expect(candidate.badgeText(.english) == "Foreign Guests: Unconfirmed")
-            #expect(candidate.badgeText(.chinese) == "外宾接待：未知")
+            #expect(candidate.badgeText(.chinese) == "外宾接待：待确认")
         }
         // Verify backward-compatible LioHotelOffer property and L2 quote attachment.
         let offer = sampleHotelOffer(
