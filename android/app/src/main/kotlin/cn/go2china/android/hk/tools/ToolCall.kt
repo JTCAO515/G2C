@@ -14,6 +14,7 @@ internal class Card(
     val text: String, val link: Link? = null, val taxiPoint: String? = null,
     val driverAddress: String? = null, val translation: Translation? = null, val dish: Dish? = null,
     val travelStatus: String? = null,
+    val mapPlaceName: String? = null, val mapCity: String? = null,
 )
 internal class Report(val cards: List<Card>, val pcm: ByteArray? = null)
 internal class Receipt(

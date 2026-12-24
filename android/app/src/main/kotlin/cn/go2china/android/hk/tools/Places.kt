@@ -1,6 +1,8 @@
 package cn.go2china.android.hk.tools
 
 import cn.go2china.android.hk.tools.Field.*
+import cn.go2china.android.hk.trips.map.TripMapCoordinate
+import cn.go2china.android.hk.trips.map.TripMapPoint
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import java.time.LocalDate
@@ -88,11 +90,13 @@ internal fun Form.taxi(): Spec {
             Report(body.rows("items", 20).map { row ->
                 row.expect("city", normalized)
                 val label = row.place(language)
+                val nameZh = row.text("name_zh")
                 val point = listOf("lat", "lng").joinToString(",") { k ->
                     row.field(k).asDouble.toBigDecimal().setScale(6, java.math.RoundingMode.HALF_EVEN).toPlainString()
                 }
                 Card("$label\nGCJ-02 · $point", taxiPoint = point,
-                    driverAddress = listOfNotNull(row.text("name_zh"), row.optional("address_zh")).joinToString("\n"))
+                    driverAddress = listOfNotNull(nameZh, row.optional("address_zh")).joinToString("\n"),
+                    mapPlaceName = nameZh, mapCity = city)
             })
         }
     }
@@ -194,4 +198,32 @@ internal fun Form.roadbook(): Spec {
         }
         Report(listOf(Card("$place\n$text")))
     }
+}
+
+private val decimalCoordinate = Regex("""^[+-]?\d+(?:\.\d+)?$""")
+
+// `taxiPoint` is formatted as "lat,lng" (GCJ-02), whereas TripMapCoordinate takes (longitude, latitude, crs).
+internal fun Card.toVerifiedTripMapPoint(index: Int): TripMapPoint? {
+    val raw = taxiPoint ?: return null
+    val parts = raw.split(',')
+    if (parts.size != 2) return null
+    val latRaw = parts[0].trim()
+    val lngRaw = parts[1].trim()
+    if (!decimalCoordinate.matches(latRaw) || !decimalCoordinate.matches(lngRaw)) return null
+    val lat = latRaw.toDoubleOrNull() ?: return null
+    val lng = lngRaw.toDoubleOrNull() ?: return null
+    if (!lat.isFinite() || !lng.isFinite()) return null
+    if (lat !in -90.0..90.0 || lng !in -180.0..180.0) return null
+    val name = (mapPlaceName ?: text.lineSequence().firstOrNull().orEmpty()).trim()
+    if (name.isEmpty()) return null
+    val coordinate = TripMapCoordinate(longitude = lngRaw, latitude = latRaw, crs = "GCJ-02")
+    if (coordinate.position == null) return null
+    return TripMapPoint(
+        id = "tool-poi-$index",
+        name = name,
+        day = 1,
+        city = mapCity?.trim()?.takeIf { it.isNotEmpty() },
+        coordinate = coordinate,
+        address = null,
+    )
 }

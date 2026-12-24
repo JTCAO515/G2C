@@ -21,6 +21,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import cn.go2china.android.hk.tools.Field.*
+import cn.go2china.android.hk.trips.map.LocationConsentFeature
+import cn.go2china.android.hk.trips.map.TripMapPoint
+import cn.go2china.android.hk.trips.map.TripMapScreen
 import cn.go2china.android.shell.AppDestination
 import kotlinx.coroutines.*
 import java.io.IOException
@@ -378,6 +381,7 @@ internal fun Toolkit.ReceiptView(receipt: Receipt, laterTrain: Boolean = false, 
         report.pcm?.let { PlaySpeech(client, it, zh) }
         if (report.cards.isEmpty() && report.pcm == null) Text(t("没有结果", "No results"))
         var order by remember(report) { mutableStateOf(MenuOrder()) }
+        var mapPoint by remember(client, report) { mutableStateOf<TripMapPoint?>(null) }
         fun adjust(dish: Dish,delta: Int) {
             diet?.cancel()
             order = order.adjust(dish,delta)
@@ -385,7 +389,7 @@ internal fun Toolkit.ReceiptView(receipt: Receipt, laterTrain: Boolean = false, 
         val rideOptions = remember(report) {
             report.cards.mapNotNull { card -> card.taxiPoint?.let { RidePoint(it, card.driverAddress) } }
         }
-        for (card in report.cards) {
+        report.cards.forEachIndexed { index, card ->
             Surface(color = MaterialTheme.colorScheme.surfaceContainerLow, shape = RoundedCornerShape(18.dp)) {
                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     SelectionContainer {
@@ -411,6 +415,7 @@ internal fun Toolkit.ReceiptView(receipt: Receipt, laterTrain: Boolean = false, 
                     }
                     card.driverAddress?.let { DriverCard(it) }
                     card.taxiPoint?.let { point ->
+                        val verifiedMapPoint = remember(card, index) { card.toVerifiedTripMapPoint(index) }
                         val search = path.last()
                         val parent = path.getOrNull(path.size - 2)?.page
                         if (parent == Page.Nearby || parent == Page.Essentials) {
@@ -426,10 +431,30 @@ internal fun Toolkit.ReceiptView(receipt: Receipt, laterTrain: Boolean = false, 
                                 }
                             }
                         }
+                        if (verifiedMapPoint != null) {
+                            OutlinedButton(
+                                onClick = { if (client.isCurrent()) mapPoint = verifiedMapPoint },
+                                modifier = Modifier.heightIn(min = 48.dp),
+                            ) {
+                                Text(t("在地图查看", "View on map"))
+                            }
+                        }
                     }
                     card.link?.let { LinkButton(it) }
                 }
             }
+        }
+        val activePoint = mapPoint
+        if (activePoint != null && client.isCurrent()) key(client, activePoint.id, activePoint.coordinate) {
+            TripMapScreen(
+                points = listOf(activePoint),
+                language = language,
+                onBack = { mapPoint = null },
+                initialDay = 1,
+                accountScope = client.scope,
+                isSessionCurrent = client::isCurrent,
+                consentFeatureEnabled = LocationConsentFeature.DEFAULT_ENABLED,
+            )
         }
         if (rideOptions.isNotEmpty() &&
             path.getOrNull(path.size - 2)?.page !in listOf(Page.Nearby, Page.Essentials)) RideActions(rideOptions)
