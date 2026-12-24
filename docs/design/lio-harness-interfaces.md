@@ -196,7 +196,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 - **分段**：相邻两条旅客消息间隔超过 6 小时切段；一段超过 40 轮或 24000 字符时强制切段。尺寸计数从读取窗口里的第一个空档开始，切点不随读取范围移动。比当前消息晚到的消息不算进来。
 - **按天整理（⑤a）**：纯程序拼接，不用模型。只取段开始那天往前 14 天，每天最多 5 条，每条引文 80 字，总长 2000 字。引文先合并空白成一行、方括号换全角、写成 JSON 字符串，旅客的话拼不出 App 资料的段落或标题。已保存的行程、偏好不写进整理（③④ 有权威版本）。
 - **段快照**：`traveler`、`trip` 取段开始时刻 T 的值（R 的条目按 `changed_at`、P4 的 `read_snapshot(as_of=T)`），之后的变化进 `updates`（P4 的 `changes_since(T)`）。删除、停用、遮盖立即生效，可以打破前缀；`TurnState.stretch.prefix_break` 记下（同一进程内比较 ③④⑤a 的摘要，重启后为 `None`）。
-- **遮盖**：R 线的 `masker(database, scope, turns)` 返回遮盖后的轮次；它返回 `None`（开关关、读失败、判定中 epoch 变了）或还没接上时，账号只要停用、撤回、擦除过记忆，`history` 和 `earlier` 都不送（`stretch.withheld`）。
+- **遮盖**：R 线的 `masker(database, scope, turns)` 返回遮盖后的轮次；它返回 `None`（开关关、读失败、判定中 epoch 变了）或还没接上时，账号只要停用、撤回、擦除过记忆，`history` 和 `earlier` 都不送（`stretch.withheld`）。擦除围栏里的原话（`cj_memory_erasure_fence`）剔除以及存下规划上下文的已解析城市来源核对（#2951/#3030：来源消息未原样交给模型时不传 `city`）不受 `CJ_LIO_MEMORY_MASK` 旧开关控制，总是生效。
 - **S 线**：`safety_extract` 只读按天整理同一窗口里的原话；`id_mask` 用在 history 和 earlier 上，当前这句话由接线 #2687 构造 `TurnRequest.text` 时过同一函数。
 - **任务声明**不抄旅客原话，也不抄 Lio 的回答，只用位置和计数（防冒充，#2661 §2.5）。
 - `TurnState.stretch`（`Stretch`）只有元数据，不进七段、不进 `prefix_key`；`turn.py` 把 `as_trace()` 写进 `trace['stretch']`。`stretch.started_at` 是 P4 `edit_trip` 的 `handles_as_of`。
@@ -362,7 +362,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 - App 上看得见的：回答下方的追问按钮和工具卡片（一屏两个气泡的布局）、地点实体链接、“用了哪些记忆”标记、记忆同意提示、入境按钮；回答整段出现，不再逐字流出。
 - 回答内容上的：入境规则的代码直答（新链路把同一份规则作为事实卡交给模型转述）、过境免签的专门处理、回答里的链接与事实卡来源的核对、开场自我介绍的过滤、“今天、明天”天气的日期改写（模型自己填日期）、独立问题不带历史的处理、任务指导调用。
 - 账号范围：没有原生回合档、没有全国工具的账号，新链路不接，退回旧链路。
-- 记忆遮盖（#2643，`CJ_LIO_MEMORY_MASK`）打开时，新链路照常接（不再退回旧链路）。状态按 R 线的规则读（`lio_harness_host.memory_masker`，底下是 `lio_memory_mask.read_mask`，按会话逐个算）：被擦除的原话整轮去掉；已停用条目的出处换成占位句、它的回答去掉；可能复述它们的回答去掉（这一轮显示为“没有给出回答”）。任何一个会话算不出、各会话的记忆纪元不一致、或读完后记忆又变了，就按旧规则全有或全无。开关关着时，停用过任何记忆的账号照旧整段不给早先内容。
+- 记忆遮盖（#2643，`CJ_LIO_MEMORY_MASK`）打开时，新链路照常接（不再退回旧链路）。状态按 R 线的规则读（`lio_harness_host.memory_masker`，底下是 `lio_memory_mask.read_mask`，按会话逐个算）：被擦除的原话整轮去掉；已停用条目的出处换成占位句、它的回答去掉；可能复述它们的回答去掉（这一轮显示为“没有给出回答”）。任何一个会话算不出、各会话的记忆纪元不一致、或读完后记忆又变了，就按旧规则全有或全无。开关关着时，停用过任何记忆的账号照旧整段不给早先内容。擦除围栏原话剔除与已解析城市来源核对（#2951/#3030，见 `lio_state.py`）不受 `CJ_LIO_MEMORY_MASK` 控制，开关关着时新链路这段也照常生效。
 - 记账（#2643 后续，`lio_context_given`）：`HarnessState.load` 记下交给模型的早先原话和回答（占位也算）；有别的会话的轮次时记成不完整；读到存下的规划上下文时记“派生”。新链路答完时，在回答文字之后、`completed` 之前写这条记录（只在开关打开时），`memory` 为假。**新链路的 RUN 不写 `lio_memory_given`**（R 线的条件：写了会让看过别的会话内容的回答绕过“停用过就扣”的旧规则）。以后接上旅客档案时，跨会话的 RUN 仍不能写它，除非 `read_mask` 先改成按整个账号算。退回旧链路的轮次不写，记账留给 worker 自己的那次写入，两边取并集，只会多扣。
 - 运行范围：这个 RUN 的计量出口必须就是 worker 自己的那一套（`worker.budget_exit.registrations` 与 `worker.tools.registrations` 逐项相同），否则退回旧链路。绑定了运行时候选文本的 RUN、模拟器包过一层的 RUN 都属于这种（冒烟采集原样返回 worker 自己的注册表，不属于，这类 RUN 可以进新链路）：候选文本不在 `worker.tools` 上，而在为那个 RUN 复制出来的工具对象上，RUN 带着的是它自己的注册表（#2814 复审 R-1：原来看 `worker.tools.runtime_fragments`，生产上永远是空的）。同一个账号的普通 RUN 不受影响。
 - 运维：发布工具 `s-worker-flag.sh` 只能写 `CJ_LIO_HARNESS`（只写 `1`）和 `CJ_LIO_HARNESS_SUBJECTS_JSON`（只收试用账号，不收 `all`；先名单、后开关）。另外四个开关名（`_EFFORT`、`_DECLINE`、`_PII_MASK`、`_SAFETY_PROFILE`）它还不能写，要用之前先补（#2657）。

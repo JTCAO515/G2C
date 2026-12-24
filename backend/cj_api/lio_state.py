@@ -237,8 +237,9 @@ class HarnessState:
         same_chat = [turn for turn in prior if turn.conversation_id == current.conversation_id]
         latest = max(same_chat, key=lambda turn: turn.sequence, default=None)
         planning = None if latest is None else contexts.get(latest.message_id)
-        # #2951: the confirmed city only when the message it was resolved from is handed on as written; a city read
-        # from an erased original, or one the mask made a placeholder, is not handed on through the stored context.
+        # #2951 (#3030): not gated by CJ_LIO_MEMORY_MASK — the confirmed city is only handed on when the message it
+        # was resolved from is handed on as written; a city read from an erased original, or one the mask made a
+        # placeholder, is not handed on through the stored context.
         shown_ids = {turn.message_id for turn in (*laid.stretch, *laid.earlier)} & intact
         city = next((_city(contexts[t.message_id]) for t in sorted(same_chat, key=lambda t: t.sequence, reverse=True)
                      if contexts.get(t.message_id) is not None), None)
