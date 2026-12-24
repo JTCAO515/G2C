@@ -702,6 +702,7 @@ enum LioHotelSearchWire {
         let foreignGuestsVerifiedDate: String?
         let foreignGuestsVerifiedAt: String?
         let foreignGuestAcceptance: WireForeignGuestAcceptance?
+        let hasForeignGuestAcceptance: Bool
         let bookingUrl: String
 
         enum CodingKeys: String, CodingKey {
@@ -730,6 +731,8 @@ enum LioHotelSearchWire {
             foreignGuestsVerifiedSource = try? row.decodeIfPresent(String.self, forKey: .foreignGuestsVerifiedSource)
             foreignGuestsVerifiedDate = try? row.decodeIfPresent(String.self, forKey: .foreignGuestsVerifiedDate)
             foreignGuestsVerifiedAt = try? row.decodeIfPresent(String.self, forKey: .foreignGuestsVerifiedAt)
+            hasForeignGuestAcceptance = row.contains(.foreignGuestAcceptance)
+                && (try? row.decodeNil(forKey: .foreignGuestAcceptance)) == false
             foreignGuestAcceptance = try? row.decodeIfPresent(WireForeignGuestAcceptance.self, forKey: .foreignGuestAcceptance)
         }
     }
@@ -802,29 +805,38 @@ enum LioHotelSearchWire {
                 return LioHotelOffer.Metro(nameZH: stationName, nameEN: nonEmpty(station.nameEn),
                                            meters: station.distanceM)
             }
-            let rawForeignGuests: LioHotelOffer.ForeignGuests = {
-                if source == .gaode { return .unknown }
-                if let parsed = item.foreignGuests.flatMap(LioHotelOffer.ForeignGuests.init(rawValue:)) {
-                    return parsed
+            let rawForeignGuests: LioHotelOffer.ForeignGuests
+            let verifiedSource: String?
+            let verifiedDate: String?
+            if source == .gaode {
+                // Gaode has no foreign-guest data (#1508 step one): never show a policy it cannot know.
+                rawForeignGuests = .unknown
+                verifiedSource = nil
+                verifiedDate = nil
+            } else if item.hasForeignGuestAcceptance {
+                // Wave C3a authoritative nested field: never fall back to or mix with legacy top-level fields.
+                let status = item.foreignGuestAcceptance?.status?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+                let candidateSource = nonEmpty(item.foreignGuestAcceptance?.source)
+                let candidateDate = normalizeDate(item.foreignGuestAcceptance?.verifiedDate ?? item.foreignGuestAcceptance?.verifiedAt)
+                if status == "verified", let candidateSource, let candidateDate {
+                    rawForeignGuests = .accepted
+                    verifiedSource = candidateSource
+                    verifiedDate = candidateDate
+                } else {
+                    rawForeignGuests = .unknown
+                    verifiedSource = nil
+                    verifiedDate = nil
                 }
-                if item.foreignGuestAcceptance?.status?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "verified" {
-                    return .accepted
-                }
-                return .unknown
-            }()
-            let verifiedSource: String? = source == .gaode ? nil
-                : nonEmpty(item.foreignGuestAcceptance?.source ?? item.foreignGuestsVerifiedSource)
-            let verifiedDate: String? = source == .gaode ? nil
-                : normalizeDate(item.foreignGuestAcceptance?.verifiedDate
-                    ?? item.foreignGuestsVerifiedDate
-                    ?? item.foreignGuestAcceptance?.verifiedAt
-                    ?? item.foreignGuestsVerifiedAt)
+            } else {
+                rawForeignGuests = item.foreignGuests.flatMap(LioHotelOffer.ForeignGuests.init(rawValue:)) ?? .unknown
+                verifiedSource = nonEmpty(item.foreignGuestsVerifiedSource)
+                verifiedDate = normalizeDate(item.foreignGuestsVerifiedDate ?? item.foreignGuestsVerifiedAt)
+            }
             return LioHotelOffer(
                 id: item.id, nameZH: name, nameEN: nonEmpty(item.nameEn), addressZH: address,
                 addressEN: nonEmpty(item.addressEn),
                 coordinate: .init(latitude: item.lat, longitude: item.lng, referenceSystem: .gcj02),
                 rating: nonEmpty(item.rating), price: price, metro: metro,
-                // Gaode has no foreign-guest data (#1508 step one): never show a policy it cannot know.
                 foreignGuests: rawForeignGuests,
                 booking: booking,
                 verifiedSource: verifiedSource,
@@ -852,17 +864,49 @@ enum LioHotelSearchWire {
         return value
     }
 
-    private static func normalizeDate(_ value: String?) -> String? {
+    static func normalizeDate(_ value: String?) -> String? {
         guard let cleaned = nonEmpty(value) else { return nil }
-        if cleaned.count >= 10 {
-            let prefix = String(cleaned.prefix(10))
-            let chars = Array(prefix)
-            if chars.count == 10, chars[4] == "-", chars[7] == "-",
-               chars.enumerated().allSatisfy({ idx, ch in idx == 4 || idx == 7 || (ch.isASCII && ch.isNumber) }) {
-                return prefix
-            }
+        if matchesASCIIPattern(#"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"#, in: cleaned) {
+            return isValidGregorianDate(cleaned) ? cleaned : nil
         }
-        return cleaned
+        guard matchesASCIIPattern(
+            #"^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\.[0-9]{1,9})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$"#,
+            in: cleaned
+        ) else {
+            return nil
+        }
+        let datePrefix = String(cleaned.prefix(10))
+        guard isValidGregorianDate(datePrefix) else { return nil }
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = cleaned.contains(".")
+            ? [.withInternetDateTime, .withFractionalSeconds]
+            : [.withInternetDateTime]
+        guard formatter.date(from: cleaned) != nil else { return nil }
+        return datePrefix
+    }
+
+    private static func isValidGregorianDate(_ yyyyMMdd: String) -> Bool {
+        let parts = yyyyMMdd.split(separator: "-", omittingEmptySubsequences: false)
+        guard parts.count == 3,
+              let year = Int(parts[0]),
+              let month = Int(parts[1]),
+              let day = Int(parts[2]),
+              (1...9999).contains(year),
+              (1...12).contains(month),
+              (1...31).contains(day) else {
+            return false
+        }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        let components = DateComponents(calendar: calendar, timeZone: calendar.timeZone, year: year, month: month, day: day)
+        guard let date = calendar.date(from: components) else { return false }
+        let roundTrip = calendar.dateComponents([.year, .month, .day], from: date)
+        return roundTrip.year == year && roundTrip.month == month && roundTrip.day == day
+    }
+
+    private static func matchesASCIIPattern(_ pattern: String, in text: String) -> Bool {
+        text.unicodeScalars.allSatisfy(\.isASCII)
+            && text.range(of: pattern, options: .regularExpression) != nil
     }
 }
 

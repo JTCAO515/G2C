@@ -82,6 +82,33 @@ struct LioHotelOffersView: View {
         return false
     }
 
+    private var hasL2Offers: Bool {
+        guard commerceHotelEnabled, case .ready(let found) = phase else { return false }
+        return found.offers.contains { $0.l2Quote != nil }
+    }
+
+    private var hasL1Offers: Bool {
+        guard case .ready(let found) = phase else { return true }
+        return found.offers.contains { !commerceHotelEnabled || $0.l2Quote == nil }
+    }
+
+    private var footerBookingDisclosure: String {
+        if hasL2Offers && hasL1Offers {
+            return language.text(
+                "External bookings happen on Trip.com. In-app reservations are processed by the supplier payment container (App Store 3.1.3(e)), separate from Apple IAP.",
+                "站外预订在 Trip.com 完成；标注“站内预占”的房源由供应商托管支付容器结算（App Store 3.1.3(e)），与 Apple IAP 订阅严格隔离。"
+            )
+        }
+        if hasL2Offers {
+            return language.text(
+                "In-app reservations are processed by the supplier payment container (App Store 3.1.3(e)), separate from Apple IAP.",
+                "站内预占房源由供应商托管支付容器结算（App Store 3.1.3(e)），与 Apple IAP 订阅严格隔离。"
+            )
+        }
+        return language.text("Booking and payment happen on Trip.com, not in Go2China.",
+                             "预订和付款在 Trip.com 完成，不在 Go2China 内进行。")
+    }
+
     var body: some View {
         ScrollViewReader { reader in
             ScrollView {
@@ -90,8 +117,7 @@ struct LioHotelOffersView: View {
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.md) { results }
                         .id(Self.resultsAnchor)
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                        Text(language.text("Booking and payment happen on Trip.com, not in Go2China.",
-                                           "预订和付款在 Trip.com 完成，不在 Go2China 内进行。"))
+                        Text(footerBookingDisclosure)
                         if showsDisclosure {
                             Text(LioHotelResults.disclosure(language))
                                 .accessibilityIdentifier("lio.hotel-search.footer.disclosure")

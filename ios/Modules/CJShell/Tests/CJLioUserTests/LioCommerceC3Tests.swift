@@ -188,6 +188,218 @@ struct LioCommerceC3Tests {
         #expect(gaodeParsed.offers[0].foreignGuestVerification == .unknown)
     }
 
+    @Test func hotelWireForeignGuestAcceptanceIsAuthoritativeAndRejectsInvalidDates() throws {
+        let relay = URL(string: "https://relay.example.invalid")!
+        let payload: [String: Any] = [
+            "version": LioHotelSearchWire.version,
+            "source": "Trip.com",
+            "affiliate_links": false,
+            "applied_filters": ["near", "guests"],
+            "unapplied_filters": ["check_in", "check_out", "price"],
+            "items": [
+                // Conflict: legacy says accepted with source/date, authoritative nested says unknown -> MUST fail closed.
+                [
+                    "id": "h-conflict-unknown",
+                    "name_zh": "冲突酒店一",
+                    "address_zh": "上海市黄浦区10号",
+                    "lat": 31.23,
+                    "lng": 121.47,
+                    "coordinate_system": "GCJ-02",
+                    "foreign_guests": "accepted",
+                    "foreign_guests_verified_source": "Legacy Source",
+                    "foreign_guests_verified_date": "2026-12-20",
+                    "foreign_guest_acceptance": [
+                        "status": "unknown",
+                    ],
+                    "booking_url": "https://relay.example.invalid/v1/tools/hotel/out/fixture_conflict_0001",
+                ],
+                // Nested verified missing source must NOT borrow legacy top-level source.
+                [
+                    "id": "h-nested-no-source",
+                    "name_zh": "冲突酒店二",
+                    "address_zh": "上海市黄浦区11号",
+                    "lat": 31.23,
+                    "lng": 121.47,
+                    "coordinate_system": "GCJ-02",
+                    "foreign_guests": "accepted",
+                    "foreign_guests_verified_source": "Legacy Source",
+                    "foreign_guests_verified_date": "2026-12-20",
+                    "foreign_guest_acceptance": [
+                        "status": "verified",
+                        "verified_date": "2026-12-21",
+                    ],
+                    "booking_url": "https://relay.example.invalid/v1/tools/hotel/out/fixture_nosrc_0000002",
+                ],
+                // Nested verified missing date must NOT borrow legacy top-level date.
+                [
+                    "id": "h-nested-no-date",
+                    "name_zh": "冲突酒店三",
+                    "address_zh": "上海市黄浦区12号",
+                    "lat": 31.23,
+                    "lng": 121.47,
+                    "coordinate_system": "GCJ-02",
+                    "foreign_guests": "accepted",
+                    "foreign_guests_verified_source": "Legacy Source",
+                    "foreign_guests_verified_date": "2026-12-20",
+                    "foreign_guest_acceptance": [
+                        "status": "verified",
+                        "source": "Authoritative Source",
+                    ],
+                    "booking_url": "https://relay.example.invalid/v1/tools/hotel/out/fixture_nodate_000003",
+                ],
+                // Malformed non-null nested field must NOT fall back to legacy accepted.
+                [
+                    "id": "h-nested-malformed",
+                    "name_zh": "冲突酒店四",
+                    "address_zh": "上海市黄浦区13号",
+                    "lat": 31.23,
+                    "lng": 121.47,
+                    "coordinate_system": "GCJ-02",
+                    "foreign_guests": "accepted",
+                    "foreign_guests_verified_source": "Legacy Source",
+                    "foreign_guests_verified_date": "2026-12-20",
+                    "foreign_guest_acceptance": "unexpected-shape",
+                    "booking_url": "https://relay.example.invalid/v1/tools/hotel/out/fixture_badobj_000004",
+                ],
+                // Invalid date tokens must degrade to unknown.
+                [
+                    "id": "h-date-tbd",
+                    "name_zh": "非法日期一",
+                    "address_zh": "上海市黄浦区14号",
+                    "lat": 31.23,
+                    "lng": 121.47,
+                    "coordinate_system": "GCJ-02",
+                    "foreign_guest_acceptance": [
+                        "status": "verified",
+                        "source": "Direct Hotel",
+                        "verified_date": "TBD",
+                    ],
+                    "booking_url": "https://relay.example.invalid/v1/tools/hotel/out/fixture_datetbd_00005",
+                ],
+                [
+                    "id": "h-date-pending",
+                    "name_zh": "非法日期二",
+                    "address_zh": "上海市黄浦区15号",
+                    "lat": 31.23,
+                    "lng": 121.47,
+                    "coordinate_system": "GCJ-02",
+                    "foreign_guest_acceptance": [
+                        "status": "verified",
+                        "source": "Direct Hotel",
+                        "verified_date": "pending",
+                    ],
+                    "booking_url": "https://relay.example.invalid/v1/tools/hotel/out/fixture_datepnd_00006",
+                ],
+                [
+                    "id": "h-date-99",
+                    "name_zh": "非法日期三",
+                    "address_zh": "上海市黄浦区16号",
+                    "lat": 31.23,
+                    "lng": 121.47,
+                    "coordinate_system": "GCJ-02",
+                    "foreign_guest_acceptance": [
+                        "status": "verified",
+                        "source": "Direct Hotel",
+                        "verified_date": "2026-99-99",
+                    ],
+                    "booking_url": "https://relay.example.invalid/v1/tools/hotel/out/fixture_date99_000007",
+                ],
+                [
+                    "id": "h-date-feb30",
+                    "name_zh": "非法日期四",
+                    "address_zh": "上海市黄浦区17号",
+                    "lat": 31.23,
+                    "lng": 121.47,
+                    "coordinate_system": "GCJ-02",
+                    "foreign_guest_acceptance": [
+                        "status": "verified",
+                        "source": "Direct Hotel",
+                        "verified_date": "2026-02-30",
+                    ],
+                    "booking_url": "https://relay.example.invalid/v1/tools/hotel/out/fixture_feb30_000008",
+                ],
+                // Valid leap-year date and timezone timestamp succeed.
+                [
+                    "id": "h-date-leap",
+                    "name_zh": "合法闰年",
+                    "address_zh": "上海市黄浦区18号",
+                    "lat": 31.23,
+                    "lng": 121.47,
+                    "coordinate_system": "GCJ-02",
+                    "foreign_guests": "not_accepted",
+                    "foreign_guest_acceptance": [
+                        "status": "verified",
+                        "source": "Direct Hotel",
+                        "verified_date": "2024-02-29",
+                    ],
+                    "booking_url": "https://relay.example.invalid/v1/tools/hotel/out/fixture_leapok_000009",
+                ],
+                // Timestamp missing timezone must be rejected.
+                [
+                    "id": "h-ts-no-tz",
+                    "name_zh": "缺失时区",
+                    "address_zh": "上海市黄浦区19号",
+                    "lat": 31.23,
+                    "lng": 121.47,
+                    "coordinate_system": "GCJ-02",
+                    "foreign_guest_acceptance": [
+                        "status": "verified",
+                        "source": "Direct Hotel",
+                        "verified_at": "2026-12-19T08:30:00",
+                    ],
+                    "booking_url": "https://relay.example.invalid/v1/tools/hotel/out/fixture_notz_0000010",
+                ],
+                // Timestamp with fractional seconds and offset succeeds.
+                [
+                    "id": "h-ts-offset",
+                    "name_zh": "带偏移时间戳",
+                    "address_zh": "上海市黄浦区20号",
+                    "lat": 31.23,
+                    "lng": 121.47,
+                    "coordinate_system": "GCJ-02",
+                    "foreign_guest_acceptance": [
+                        "status": "verified",
+                        "source": "Direct Hotel",
+                        "verified_at": "2026-12-19T08:30:00.250+08:00",
+                    ],
+                    "booking_url": "https://relay.example.invalid/v1/tools/hotel/out/fixture_tzok_0000011",
+                ],
+            ],
+        ]
+        let data = try JSONSerialization.data(withJSONObject: payload)
+        let parsed = try LioHotelSearchWire.read(data) { LioHotelSearchWire.isRelayHandoff($0, relay: relay) }
+        let byID = Dictionary(uniqueKeysWithValues: parsed.offers.map { ($0.id, $0) })
+
+        for failClosedID in [
+            "h-conflict-unknown",
+            "h-nested-no-source",
+            "h-nested-no-date",
+            "h-nested-malformed",
+            "h-date-tbd",
+            "h-date-pending",
+            "h-date-99",
+            "h-date-feb30",
+            "h-ts-no-tz",
+        ] {
+            let offer = try #require(byID[failClosedID])
+            #expect(offer.foreignGuests == .unknown, "\(failClosedID) must fail closed to .unknown")
+            #expect(offer.foreignGuestVerification == .unknown, "\(failClosedID) badge must be .unknown")
+        }
+
+        let leapOffer = try #require(byID["h-date-leap"])
+        #expect(leapOffer.foreignGuests == .accepted)
+        #expect(leapOffer.foreignGuestVerification == .verified(source: "Direct Hotel", date: "2024-02-29"))
+
+        let offsetOffer = try #require(byID["h-ts-offset"])
+        #expect(offsetOffer.foreignGuests == .accepted)
+        #expect(offsetOffer.foreignGuestVerification == .verified(source: "Direct Hotel", date: "2026-12-19"))
+
+        // Direct model resolver also rejects invalid calendar dates.
+        #expect(LioHotelForeignGuestVerification.resolve(status: .accepted, verifiedSource: "Direct", verifiedDate: "TBD") == .unknown)
+        #expect(LioHotelForeignGuestVerification.resolve(status: .accepted, verifiedSource: "Direct", verifiedDate: "2026-02-30") == .unknown)
+        #expect(LioHotelForeignGuestVerification.resolve(status: .accepted, verifiedSource: "Direct", verifiedDate: "2026-99-99") == .unknown)
+    }
+
     // MARK: - Travel Wallet: 6 Voucher Models, Empty State & Subscription Independence
 
     @Test func travelWalletDefaultsEmptyAndStaysAccessibleAfterUnsubscribing() {
@@ -493,6 +705,144 @@ struct LioCommerceC3Tests {
         state.markConfirmed()
         #expect(state.orderStatus == .confirmed)
         #expect(state.orderStatus.isConfirmed)
+    }
+
+    @Test func hotelL2CheckoutGuardsPreventIllegalTransitionsAndReset() throws {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let initial = sampleL2Quote(now: now, ttl: 120)
+        let fresh = sampleL2Quote(now: now.addingTimeInterval(300), ttl: 600)
+
+        // Direct transitions from .quoted cannot skip to .paid, .booking, .confirmed, .unknown, or .failed.
+        var fromQuoted = LioHotelL2CheckoutState(quote: initial, clientRequestID: "req-guard-quoted")
+        fromQuoted.markPaidAwaitingBooking()
+        #expect(fromQuoted.orderStatus == .quoted)
+        fromQuoted.markBooking()
+        #expect(fromQuoted.orderStatus == .quoted)
+        fromQuoted.markConfirmed()
+        #expect(fromQuoted.orderStatus == .quoted)
+        fromQuoted.markUnknown()
+        #expect(fromQuoted.orderStatus == .quoted)
+        fromQuoted.markFailed("Should be ignored from quoted")
+        #expect(fromQuoted.orderStatus == .quoted)
+        #expect(fromQuoted.submissionError == nil)
+
+        // .paymentPending -> .paid works; .paymentPending -> .booking directly is rejected.
+        fromQuoted.confirmedTerms = true
+        let quotedSubmission = fromQuoted.beginSubmit(at: now)
+        #expect(quotedSubmission != nil)
+        #expect(fromQuoted.orderStatus == .paymentPending)
+        fromQuoted.markBooking()
+        #expect(fromQuoted.orderStatus == .paymentPending)
+        fromQuoted.refreshQuote(fresh, nextClientRequestID: "req-should-not-reset")
+        #expect(fromQuoted.orderStatus == .paymentPending)
+        #expect(fromQuoted.clientRequestID == "req-guard-quoted")
+
+        // .paid cannot be reset via refreshQuote or jump straight to .confirmed.
+        fromQuoted.markPaidAwaitingBooking()
+        #expect(fromQuoted.orderStatus == .paid)
+        fromQuoted.refreshQuote(fresh, nextClientRequestID: "req-paid-reset")
+        #expect(fromQuoted.orderStatus == .paid)
+        #expect(fromQuoted.clientRequestID == "req-guard-quoted")
+        fromQuoted.markConfirmed()
+        #expect(fromQuoted.orderStatus == .paid)
+
+        // .booking cannot be reset via refreshQuote; .confirmed is protected from refreshQuote, markFailed, markUnknown.
+        fromQuoted.markBooking()
+        #expect(fromQuoted.orderStatus == .booking)
+        fromQuoted.refreshQuote(fresh, nextClientRequestID: "req-booking-reset")
+        #expect(fromQuoted.orderStatus == .booking)
+        fromQuoted.markConfirmed()
+        #expect(fromQuoted.orderStatus == .confirmed)
+
+        fromQuoted.refreshQuote(fresh, nextClientRequestID: "req-confirmed-reset")
+        #expect(fromQuoted.orderStatus == .confirmed)
+        #expect(fromQuoted.clientRequestID == "req-guard-quoted")
+        #expect(fromQuoted.quote == initial)
+        fromQuoted.markFailed("Cannot fail confirmed")
+        #expect(fromQuoted.orderStatus == .confirmed)
+        #expect(fromQuoted.submissionError == nil)
+        fromQuoted.markUnknown()
+        #expect(fromQuoted.orderStatus == .confirmed)
+        fromQuoted.markPaidAwaitingBooking()
+        #expect(fromQuoted.orderStatus == .confirmed)
+        fromQuoted.markBooking()
+        #expect(fromQuoted.orderStatus == .confirmed)
+
+        // .unknown blocks refreshQuote, markPaidAwaitingBooking, and markBooking, but allows reconciliation to .failed -> refreshQuote.
+        var fromUnknown = LioHotelL2CheckoutState(quote: initial, clientRequestID: "req-guard-unknown")
+        fromUnknown.confirmedTerms = true
+        let unknownSubmission = fromUnknown.beginSubmit(at: now)
+        #expect(unknownSubmission != nil)
+        fromUnknown.markUnknown()
+        #expect(fromUnknown.orderStatus == .unknown)
+        fromUnknown.refreshQuote(fresh, nextClientRequestID: "req-unknown-reset")
+        #expect(fromUnknown.orderStatus == .unknown)
+        #expect(fromUnknown.clientRequestID == "req-guard-unknown")
+        fromUnknown.markPaidAwaitingBooking()
+        #expect(fromUnknown.orderStatus == .unknown)
+        fromUnknown.markBooking()
+        #expect(fromUnknown.orderStatus == .unknown)
+
+        fromUnknown.markFailed("Supplier confirmed not booked")
+        #expect(fromUnknown.orderStatus == .failed)
+        fromUnknown.refreshQuote(fresh, nextClientRequestID: "req-after-failed")
+        #expect(fromUnknown.orderStatus == .quoted)
+        #expect(fromUnknown.clientRequestID == "req-after-failed")
+        #expect(!fromUnknown.confirmedTerms)
+        #expect(fromUnknown.submissionError == nil)
+    }
+
+    @Test func zeroDecimalCurrenciesAndCrossCategoryUnknownBanner() {
+        #expect(LioWalletReceiptRecord.formatMoney(minor: 15000, currency: "JPY") == "JPY 15000")
+        #expect(LioWalletReceiptRecord.formatMoney(minor: 45000, currency: "krw") == "KRW 45000")
+        #expect(LioWalletReceiptRecord.formatMoney(minor: -500, currency: "VND") == "-VND 500")
+        #expect(LioWalletReceiptRecord.formatMoney(minor: 48300, currency: "USD") == "USD 483.00")
+
+        let esimUnknown = LioWalletESIMVoucher(
+            orderID: "ord-esim-unk",
+            status: .unknown,
+            supplierName: "eSIM Access",
+            coverageLabel: "China 5 GB",
+            lpaPayload: "LPA:1$smdp.example.com$CODE123",
+            remainingDataMB: nil,
+            totalDataMB: nil,
+            expiresAt: nil,
+            renewalAvailable: false
+        )
+        let snapshotWithESIMUnknown = LioTravelWalletSnapshot(esims: [esimUnknown])
+        #expect(snapshotWithESIMUnknown.unknownReceipts.isEmpty)
+        #expect(snapshotWithESIMUnknown.hasAnyUnknownStatus)
+
+        let hotelConfirmed = LioWalletHotelConfirmation(
+            orderID: "ord-h-ok",
+            confirmationCode: "HTL-1",
+            status: .confirmed,
+            hotelNameZH: "测试酒店",
+            hotelNameEN: "Test Hotel",
+            addressZH: "上海市1号",
+            addressEN: "1 Shanghai Rd",
+            checkInDate: "2026-12-26",
+            checkOutDate: "2026-12-27",
+            merchantOfRecord: "Nuitee",
+            sellerName: "Nuitee HK",
+            foreignGuests: .unknown
+        )
+        #expect(!LioTravelWalletSnapshot(hotels: [hotelConfirmed]).hasAnyUnknownStatus)
+
+        let waybillUnknown = LioWalletLuggageWaybill(
+            orderID: "ord-sf-unk",
+            status: .unknown,
+            waybillNumber: "SF100000000003",
+            carrierName: "SF Express",
+            originLabel: "PVG",
+            destinationLabel: "Hotel Desk",
+            pickupWindowLabel: "10:00-12:00",
+            promisedDeliveryLabel: "2026-12-27 12:00",
+            promisedDeliveryAt: nil,
+            hotelCheckoutAt: nil,
+            handoverNote: "Front desk"
+        )
+        #expect(LioTravelWalletSnapshot(waybills: [waybillUnknown]).hasAnyUnknownStatus)
     }
 
     @Test func newCommerceFilesRespectOfflineLoggingAndComplianceHygiene() throws {

@@ -490,10 +490,15 @@ struct LioWalletReceiptRecord: Identifiable, Equatable, Sendable {
         return fields.allSatisfy { !LioWalletPIIGuard.containsForbiddenPII(in: $0) }
     }
 
+    static let zeroDecimalCurrencies: Set<String> = ["JPY", "KRW", "VND"]
+
     static func formatMoney(minor: Int, currency: String) -> String {
         let code = currency.uppercased()
         let sign = minor < 0 ? "-" : ""
         let absMinor = abs(minor)
+        if zeroDecimalCurrencies.contains(code) {
+            return "\(sign)\(code) \(absMinor)"
+        }
         let whole = absMinor / 100
         let cents = absMinor % 100
         return String(format: "%@%@ %d.%02d", sign, code, whole, cents)
@@ -540,6 +545,15 @@ struct LioTravelWalletSnapshot: Equatable, Sendable {
 
     var unknownReceipts: [LioWalletReceiptRecord] {
         receipts.filter(\.requiresUnknownHoldBanner)
+    }
+
+    var hasAnyUnknownStatus: Bool {
+        esims.contains { $0.status.isUnknown }
+            || hotels.contains { $0.status.isUnknown }
+            || pickups.contains { $0.status.isUnknown }
+            || waybills.contains { $0.status.isUnknown }
+            || merchantVouchers.contains { $0.status.isUnknown }
+            || receipts.contains { $0.status.isUnknown }
     }
 
     var hasSubscriptionIndependentAfterSales: Bool {

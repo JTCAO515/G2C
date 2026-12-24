@@ -34,7 +34,7 @@ enum LioHotelForeignGuestVerification: Equatable, Sendable {
     ) -> LioHotelForeignGuestVerification {
         guard status == .accepted,
               let source = cleanToken(verifiedSource),
-              let date = cleanToken(verifiedDate),
+              let date = LioHotelSearchWire.normalizeDate(cleanToken(verifiedDate)),
               !LioWalletPIIGuard.containsForbiddenPII(in: source),
               !LioWalletPIIGuard.containsForbiddenPII(in: date) else {
             return .unknown
@@ -175,7 +175,9 @@ struct LioHotelL2CheckoutState: Equatable, Sendable {
     }
 
     /// Refreshes quote and unconditionally invalidates prior explicit confirmation (ADR-0018 §4.3).
+    /// Only allowed from `.quoted` or `.failed` so in-flight, uncertain, confirmed, or refunded orders are never reset.
     mutating func refreshQuote(_ next: LioHotelL2Quote, nextClientRequestID: String = UUID().uuidString.lowercased()) {
+        guard orderStatus == .quoted || orderStatus == .failed else { return }
         quote = next
         clientRequestID = nextClientRequestID
         confirmedTerms = false
@@ -201,14 +203,17 @@ struct LioHotelL2CheckoutState: Equatable, Sendable {
     }
 
     mutating func markPaidAwaitingBooking() {
+        guard orderStatus == .paymentPending else { return }
         orderStatus = .paid
     }
 
     mutating func markBooking() {
+        guard orderStatus == .paid else { return }
         orderStatus = .booking
     }
 
     mutating func markUnknown() {
+        guard orderStatus == .paymentPending || orderStatus == .paid || orderStatus == .booking || orderStatus == .unknown else { return }
         orderStatus = .unknown
         submissionError = nil
     }
@@ -220,6 +225,7 @@ struct LioHotelL2CheckoutState: Equatable, Sendable {
     }
 
     mutating func markFailed(_ message: String) {
+        guard orderStatus == .paymentPending || orderStatus == .paid || orderStatus == .booking || orderStatus == .unknown else { return }
         orderStatus = .failed
         submissionError = message
     }
@@ -528,7 +534,7 @@ struct LioHotelL2CheckoutSheet: View {
             .fixedSize(horizontal: false, vertical: true)
         }
         .toggleStyle(.switch)
-        .disabled(expired || state.orderStatus.blocksRepurchase || state.orderStatus == .confirmed)
+        .disabled(expired || state.orderStatus != .quoted)
         .padding(LioTheme.Spacing.md)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
         .accessibilityIdentifier("lio.hotel-l2.confirm-terms")
@@ -536,7 +542,7 @@ struct LioHotelL2CheckoutSheet: View {
 
     private func actionButtons(expired: Bool, now: Date) -> some View {
         VStack(spacing: LioTheme.Spacing.xs) {
-            if expired && !state.orderStatus.blocksRepurchase {
+            if expired && (state.orderStatus == .quoted || state.orderStatus == .failed) {
                 Button {
                     Task {
                         guard let onRequestRequote else { return }
@@ -571,11 +577,30 @@ struct LioHotelL2CheckoutSheet: View {
         if state.orderStatus.isUnknown {
             return language.text("Locked while verifying booking", "核实中，已锁定防重复下单")
         }
+        if state.orderStatus == .confirmed {
+            return language.text("Booking confirmed", "预订已确认")
+        }
+        if state.orderStatus.blocksRepurchase {
+            return language.text("Processing — do not resubmit", "处理中，请勿重复提交")
+        }
+        if state.orderStatus == .failed {
+            return language.text("Request a new quote first", "预占未成功，请先重新报价")
+        }
         if expired {
             return language.text("Quote expired", "报价已过期，禁止提交")
         }
         if !state.confirmedTerms {
             return language.text("Confirm terms above to continue", "请先勾选确认卖家与退改规则")
+        }
+        if !state.hasSafeLateArrivalNote {
+            let trimmed = state.lateArrivalNote.trimmingCharacters(in: .whitespacesAndNewlines)
+            if state.quote.lateArrivalNoteRequired && trimmed.isEmpty {
+                return language.text("Add late-arrival note to continue", "请先填写晚到留房说明")
+            }
+            return language.text("Remove sensitive info from note", "晚到说明含敏感信息，请修改")
+        }
+        if onSubmitPrebook == nil {
+            return language.text("Supplier checkout not connected yet", "供应商托管支付暂未接线")
         }
         return language.text("Continue to supplier payment", "前往供应商托管支付")
     }
@@ -593,10 +618,15 @@ struct LioHotelL2CheckoutSheet: View {
         isWorking = true
         let next = await onSubmitPrebook(request)
         switch next {
-        case .unknown: state.markUnknown()
-        case .paid: state.markPaidAwaitingBooking()
-        case .booking: state.markBooking()
+        case .unknown:
+            state.markUnknown()
+        case .paid:
+            state.markPaidAwaitingBooking()
+        case .booking:
+            state.markPaidAwaitingBooking()
+            state.markBooking()
         case .confirmed:
+            state.markPaidAwaitingBooking()
             state.markBooking()
             state.markConfirmed()
         case .failed:

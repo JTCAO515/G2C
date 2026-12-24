@@ -81,7 +81,7 @@ struct LioTravelWalletView: View {
                 if snapshot.isEmpty {
                     emptyStateCard
                 } else {
-                    if !snapshot.unknownReceipts.isEmpty {
+                    if snapshot.hasAnyUnknownStatus {
                         unknownAlertBanner
                     }
                     if !snapshot.esims.isEmpty {
@@ -217,55 +217,66 @@ struct LioTravelWalletView: View {
                     .font(.subheadline.monospacedDigit())
                     .foregroundStyle(LioTheme.ink)
             }
-            if let installURL = esim.oneTapInstallURL {
-                Button {
-                    openURL(installURL)
-                } label: {
-                    Label(LioESIMCopy.oneTapInstallLabel(language), systemImage: "esim")
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                }
-                .buttonStyle(LioPrimaryButtonStyle())
-                .accessibilityIdentifier("lio.travel-wallet.esim.install.\(esim.orderID)")
-            }
-            if let parsed = esim.parsedLPA {
-                Button {
-                    let motion = LioTheme.Motion.animation(LioTheme.Motion.change, reduceMotion: reduceMotion)
-                    withAnimation(motion) {
-                        expandedQRID = expandedQRID == esim.orderID ? nil : esim.orderID
+            if esim.status.isConfirmed {
+                if let installURL = esim.oneTapInstallURL {
+                    Button {
+                        openURL(installURL)
+                    } label: {
+                        Label(LioESIMCopy.oneTapInstallLabel(language), systemImage: "esim")
+                            .frame(maxWidth: .infinity, minHeight: 44)
                     }
-                } label: {
-                    Label(
-                        expandedQRID == esim.orderID
-                            ? language.text("Hide offline QR & manual setup", "收起离线二维码与手工参数")
-                            : language.text("Show offline QR & manual setup", "离线二维码 / 手工参数"),
-                        systemImage: "qrcode"
-                    )
-                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .buttonStyle(LioPrimaryButtonStyle())
+                    .accessibilityIdentifier("lio.travel-wallet.esim.install.\(esim.orderID)")
                 }
-                .buttonStyle(LioSecondaryButtonStyle())
-                .accessibilityIdentifier("lio.travel-wallet.esim.qr-toggle.\(esim.orderID)")
-
-                if expandedQRID == esim.orderID {
-                    LioWalletESIMQRBlock(
-                        lpa: parsed.rawLPA,
-                        smdp: parsed.smdpAddress,
-                        activationCode: parsed.activationCode,
-                        confirmationCode: parsed.confirmationCode,
-                        language: language,
-                        copiedField: $copiedField,
-                        orderID: esim.orderID
-                    )
-                }
-            }
-            if esim.renewalAvailable, let onRenewESIM {
-                Button {
-                    onRenewESIM(esim)
-                } label: {
-                    Label(language.text("Renew data plan", "续费流量包"), systemImage: "arrow.clockwise")
+                if let parsed = esim.parsedLPA {
+                    Button {
+                        let motion = LioTheme.Motion.animation(LioTheme.Motion.change, reduceMotion: reduceMotion)
+                        withAnimation(motion) {
+                            expandedQRID = expandedQRID == esim.orderID ? nil : esim.orderID
+                        }
+                    } label: {
+                        Label(
+                            expandedQRID == esim.orderID
+                                ? language.text("Hide offline QR & manual setup", "收起离线二维码与手工参数")
+                                : language.text("Show offline QR & manual setup", "离线二维码 / 手工参数"),
+                            systemImage: "qrcode"
+                        )
                         .frame(maxWidth: .infinity, minHeight: 44)
+                    }
+                    .buttonStyle(LioSecondaryButtonStyle())
+                    .accessibilityIdentifier("lio.travel-wallet.esim.qr-toggle.\(esim.orderID)")
+
+                    if expandedQRID == esim.orderID {
+                        LioWalletESIMQRBlock(
+                            lpa: parsed.rawLPA,
+                            smdp: parsed.smdpAddress,
+                            activationCode: parsed.activationCode,
+                            confirmationCode: parsed.confirmationCode,
+                            language: language,
+                            copiedField: $copiedField,
+                            orderID: esim.orderID
+                        )
+                    }
                 }
-                .buttonStyle(LioSecondaryButtonStyle())
-                .accessibilityIdentifier("lio.travel-wallet.esim.renew.\(esim.orderID)")
+                if esim.renewalAvailable, let onRenewESIM {
+                    Button {
+                        onRenewESIM(esim)
+                    } label: {
+                        Label(language.text("Renew data plan", "续费流量包"), systemImage: "arrow.clockwise")
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                    }
+                    .buttonStyle(LioSecondaryButtonStyle())
+                    .accessibilityIdentifier("lio.travel-wallet.esim.renew.\(esim.orderID)")
+                }
+            } else {
+                Label(
+                    language.text("Install and renewal unlock after the order is confirmed.", "订单确认出单后开放安装与续费操作。"),
+                    systemImage: "clock.badge.exclamationmark"
+                )
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(LioTheme.gold)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("lio.travel-wallet.esim.pending.\(esim.orderID)")
             }
         }
         .padding(LioTheme.Spacing.md)
@@ -414,11 +425,38 @@ struct LioTravelWalletView: View {
                         ))
                         .font(.footnote)
                         .foregroundStyle(LioTheme.inkSecondary)
-                        Label(LioTravelWalletCopy.sfPrivacyNotice(language), systemImage: "lock.shield")
-                            .font(.caption)
-                            .foregroundStyle(LioTheme.jade)
+                        if !waybill.isDeliveryBeforeCheckoutVerified {
+                            Label(
+                                language.text(
+                                    "Warning: Delivery before hotel checkout is not verified.",
+                                    "告警：尚未确认可在退房前送达，请核对取送时间。"
+                                ),
+                                systemImage: "exclamationmark.triangle.fill"
+                            )
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(LioTheme.vermilion)
                             .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityIdentifier("lio.travel-wallet.waybill.privacy.\(waybill.orderID)")
+                            .accessibilityIdentifier("lio.travel-wallet.waybill.delivery-warning.\(waybill.orderID)")
+                        }
+                        if waybill.isPrivacySafe {
+                            Label(LioTravelWalletCopy.sfPrivacyNotice(language), systemImage: "lock.shield")
+                                .font(.caption)
+                                .foregroundStyle(LioTheme.jade)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .accessibilityIdentifier("lio.travel-wallet.waybill.privacy.\(waybill.orderID)")
+                        } else {
+                            Label(
+                                language.text(
+                                    "Privacy warning: Potential room number or sensitive info detected. Do not share this waybill.",
+                                    "隐私告警：检测到可能包含房号或敏感个人信息（PII），请勿对外分享此运单。"
+                                ),
+                                systemImage: "exclamationmark.shield.fill"
+                            )
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(LioTheme.vermilion)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("lio.travel-wallet.waybill.privacy-warning.\(waybill.orderID)")
+                        }
                     }
                     .padding(LioTheme.Spacing.md)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -447,14 +485,28 @@ struct LioTravelWalletView: View {
                                 .padding(.vertical, 3)
                                 .background(LioTheme.surfaceSunken, in: Capsule())
                         }
-                        Text(verbatim: voucher.formattedCode)
-                            .font(.largeTitle.weight(.heavy).monospacedDigit())
-                            .foregroundStyle(LioTheme.ink)
-                            .tracking(2)
-                            .frame(maxWidth: .infinity, alignment: .center)
-                            .padding(.vertical, LioTheme.Spacing.xs)
-                            .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-                            .accessibilityIdentifier("lio.travel-wallet.voucher.code.\(voucher.orderID)")
+                        VStack(spacing: LioTheme.Spacing.xxs) {
+                            if voucher.hasRedemptionRefundConflict {
+                                Label(language.text("Frozen", "已冻结"), systemImage: "lock.fill")
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(LioTheme.vermilion)
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 2)
+                                    .background(LioTheme.surface, in: Capsule())
+                                    .overlay(Capsule().stroke(LioTheme.vermilion, lineWidth: 1))
+                                    .accessibilityIdentifier("lio.travel-wallet.voucher.frozen.\(voucher.orderID)")
+                            }
+                            Text(verbatim: voucher.formattedCode)
+                                .font(.largeTitle.weight(.heavy).monospacedDigit())
+                                .foregroundStyle(LioTheme.ink)
+                                .strikethrough(voucher.hasRedemptionRefundConflict, color: LioTheme.vermilion)
+                                .opacity(voucher.hasRedemptionRefundConflict ? 0.45 : 1.0)
+                                .tracking(2)
+                                .accessibilityIdentifier("lio.travel-wallet.voucher.code.\(voucher.orderID)")
+                        }
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .padding(.vertical, LioTheme.Spacing.xs)
+                        .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
                         if voucher.hasRedemptionRefundConflict {
                             Label(LioTravelWalletCopy.redemptionConflictNotice(language), systemImage: "exclamationmark.triangle.fill")
                                 .font(.caption.weight(.semibold))
