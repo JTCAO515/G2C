@@ -29,14 +29,80 @@ import cn.go2china.android.hk.trips.ReminderSchedulerHost
 import cn.go2china.android.shell.AppDestination
 import cn.go2china.android.shell.AppNavigation
 import cn.go2china.android.shell.LocalAppNavigation
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 internal fun protectSession(window: Window) {
     window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
 }
 
 private val introShown = AtomicBoolean(false)
+
+internal enum class StartupRoute { INTRO, RESTORING, CONTENT }
+
+internal fun resolveStartupRoute(introVisible: Boolean, restorePending: Boolean): StartupRoute = when {
+    introVisible -> StartupRoute.INTRO
+    restorePending -> StartupRoute.RESTORING
+    else -> StartupRoute.CONTENT
+}
+
+/**
+ * Coordinates one-shot startup session restore for a ViewModel-backed session holder.
+ * Claiming synchronously before `HkAuthScreen` can compose prevents `session.begin()` from
+ * racing ahead of `beginRestore()` on warm reopen (`introShown == true`) or deep-link launches.
+ */
+internal class StartupRestoreCoordinator(
+    private val session: HkSession,
+    private val restore: () -> SessionRestoreResult,
+    private val ioExecutor: (() -> Unit) -> Unit,
+    private val clearExpired: (Long) -> Unit = { ticket -> session.clearPersistedIfUnauthenticated(ticket) },
+) {
+    private val claimed = AtomicBoolean(false)
+    private val dispatched = AtomicBoolean(false)
+    @Volatile private var pendingTicket: Long? = null
+    @Volatile private var finished = false
+
+    fun claim(): Boolean {
+        if (claimed.compareAndSet(false, true)) {
+            val ticket = session.beginRestore()
+            pendingTicket = ticket
+            if (ticket == null) finished = true
+        }
+        return !finished && session.restoring
+    }
+
+    /**
+     * Runs the claimed restore on [ioExecutor] instead of a composition-scoped coroutine so
+     * configuration changes cancelling `LaunchedEffect` cannot drop `completeRestore`.
+     */
+    fun dispatchIfNeeded() {
+        val ticket = pendingTicket ?: return
+        if (!dispatched.compareAndSet(false, true)) return
+        ioExecutor {
+            if (!session.restoring || session.currentGeneration() != ticket) {
+                pendingTicket = null
+                finished = true
+                return@ioExecutor
+            }
+            var completed = false
+            val restored = try {
+                restore()
+            } catch (_: RuntimeException) {
+                SessionRestoreResult.Failed(SessionRestoreResult.FailureReason.STORAGE_ERROR)
+            }
+            try {
+                completed = session.completeRestore(ticket, restored, clearPersistedOnFailure = false)
+            } finally {
+                pendingTicket = null
+                finished = true
+            }
+            if (!completed &&
+                restored is SessionRestoreResult.Restored &&
+                session.restoreFailure == SessionRestoreResult.FailureReason.EXPIRED
+            ) {
+                clearExpired(ticket)
+            }
+        }
+    }
+}
 
 /** Owns the `hk` session with encrypted persistence; onCleared releases memory without wiping Keystore. */
 private class HkPersistentSessionHolder(appContext: Context) : ViewModel() {
@@ -53,7 +119,11 @@ private class HkPersistentSessionHolder(appContext: Context) : ViewModel() {
     private val cleanupExecutor = Executors.newSingleThreadExecutor { runnable ->
         Thread(runnable, "g2c-hk-session-io").apply { isDaemon = true }
     }
-    private val restoreStarted = AtomicBoolean(false)
+    private val restoreCoordinator = StartupRestoreCoordinator(
+        session = session,
+        restore = { sessionStore.restore() },
+        ioExecutor = ::scheduleIo,
+    )
 
     init {
         session.ioExecutor = ::scheduleIo
@@ -68,7 +138,9 @@ private class HkPersistentSessionHolder(appContext: Context) : ViewModel() {
         }
     }
 
-    fun claimRestore(): Boolean = restoreStarted.compareAndSet(false, true)
+    fun ensureRestoreClaimed(): Boolean = restoreCoordinator.claim()
+
+    fun dispatchRestoreIfNeeded() = restoreCoordinator.dispatchIfNeeded()
 
     override fun onCleared() {
         HkActiveSessionRegistry.clear()
@@ -95,6 +167,8 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
         ViewModelProvider(owner, HkPersistentSessionFactory(appContext))[HkPersistentSessionHolder::class.java]
     }
     val session = holder.session
+    // Synchronously claim the startup restore ticket before WelcomeIntro or HkAuthScreen composes.
+    val restorePending = holder.ensureRestoreClaimed()
     var lastScope by remember { mutableStateOf(session.client?.scope) }
 
     fun clearAccountArtifacts(oldScope: String?, ticket: Long? = null) {
@@ -117,13 +191,7 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
 
     // Never run Keystore or disk I/O on the main thread.
     LaunchedEffect(holder) {
-        if (!holder.claimRestore()) return@LaunchedEffect
-        val ticket = session.beginRestore() ?: return@LaunchedEffect
-        val restored = withContext(Dispatchers.IO) { holder.sessionStore.restore() }
-        val completed = session.completeRestore(ticket, restored, clearPersistedOnFailure = false)
-        if (!completed && restored is SessionRestoreResult.Restored && session.restoreFailure == SessionRestoreResult.FailureReason.EXPIRED) {
-            holder.scheduleIo { session.clearPersistedIfUnauthenticated(ticket) }
-        }
+        holder.dispatchRestoreIfNeeded()
     }
 
     // Sync active session registry and clean up notifications/routes on any sign-out, 401, or expiry.
@@ -153,9 +221,16 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
     LaunchedEffect(session.client, hasPendingDeepLink) {
         if (session.client != null || hasPendingDeepLink) intro.value = false
     }
-    if (intro.value) {
-        WelcomeIntro(language == "zh") { intro.value = false }
-        return
+    when (resolveStartupRoute(introVisible = intro.value, restorePending = restorePending)) {
+        StartupRoute.INTRO -> {
+            WelcomeIntro(language == "zh") { intro.value = false }
+            return
+        }
+        StartupRoute.RESTORING -> {
+            RestoringSessionStage(language, ::signOutAndCleanup)
+            return
+        }
+        StartupRoute.CONTENT -> Unit
     }
 
     val notificationPrefs = remember(appContext) {
