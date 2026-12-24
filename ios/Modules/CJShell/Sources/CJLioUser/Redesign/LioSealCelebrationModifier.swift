@@ -9,6 +9,8 @@ public enum LioSealCelebrationMetrics {
     public static let glowDuration: Double = 0.52
     public static let peakGlowOpacity: Double = 0.34
     public static let reducedGlowOpacity: Double = 0.14
+    public static let glowStartRadius: CGFloat = 8
+    public static let glowEndRadius: CGFloat = 46
     public static let hapticEvent: LioHaptics.Event = .pressDone
 
     public static func usesBounce(reduceMotion: Bool) -> Bool {
@@ -100,8 +102,8 @@ private struct LioSealCelebrationModifier<Trigger: Equatable>: ViewModifier {
                                         LioTheme.seal.opacity(0)
                                     ],
                                     center: .center,
-                                    startRadius: 8,
-                                    endRadius: 46
+                                    startRadius: LioSealCelebrationMetrics.glowStartRadius,
+                                    endRadius: LioSealCelebrationMetrics.glowEndRadius
                                 )
                             )
                             .frame(width: 92, height: 92)
