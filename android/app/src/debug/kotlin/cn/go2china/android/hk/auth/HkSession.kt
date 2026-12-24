@@ -218,12 +218,15 @@ internal class HkSession(
         return restoredOk
     }
 
+    /** Reserves a storage-generation ticket for clearing persisted credentials before auth begins. */
+    @Synchronized internal fun reservePersistedClearIfUnauthenticated(expectedGeneration: Long): Long? {
+        if (generation.get() != expectedGeneration || current != null || login != null) return null
+        return storageGeneration.incrementAndGet()
+    }
+
     /** Clears persisted credentials only when the session is still unauthenticated at [expectedGeneration]. */
     fun clearPersistedIfUnauthenticated(expectedGeneration: Long) {
-        val clearTicket = synchronized(this) {
-            if (generation.get() != expectedGeneration || current != null || login != null) return
-            storageGeneration.incrementAndGet()
-        }
+        val clearTicket = reservePersistedClearIfUnauthenticated(expectedGeneration) ?: return
         clearPersistedForTicket(clearTicket, null)
     }
 

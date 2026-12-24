@@ -51,6 +51,19 @@ private fun restoreFailureNotice(reason: SessionRestoreResult.FailureReason, lan
 }
 
 @Composable
+internal fun RestoringSessionStage(language: String, onSignOut: () -> Unit) {
+    SignInStage(language, dense = true, privacy = false, heading = language.copyFor("Restoring session", "正在恢复会话")) {
+        CircularProgressIndicator(color = Color.White)
+        Spacer(Modifier.height(12.dp))
+        Text(language.copyFor("Checking your saved sign-in on this device…", "正在校验本机保存的登录状态…"),
+            color = mist, textAlign = TextAlign.Center)
+        TextButton(onClick = onSignOut) {
+            Text(language.copyFor("Sign out", "退出登录"), color = mist)
+        }
+    }
+}
+
+@Composable
 internal fun HkAuthScreen(
     session: HkSession,
     language: String,
@@ -63,15 +76,7 @@ internal fun HkAuthScreen(
         return
     }
     if (session.restoring) {
-        SignInStage(language, dense = true, privacy = false, heading = language.copyFor("Restoring session", "正在恢复会话")) {
-            CircularProgressIndicator(color = Color.White)
-            Spacer(Modifier.height(12.dp))
-            Text(language.copyFor("Checking your saved sign-in on this device…", "正在校验本机保存的登录状态…"),
-                color = mist, textAlign = TextAlign.Center)
-            TextButton(onClick = { onSignOut?.invoke() ?: session.signOut() }) {
-                Text(language.copyFor("Sign out", "退出登录"), color = mist)
-            }
-        }
+        RestoringSessionStage(language) { onSignOut?.invoke() ?: session.signOut() }
         return
     }
     val login = remember(session) { session.begin() }
