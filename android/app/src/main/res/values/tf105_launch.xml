@@ -1,0 +1,10 @@
+<resources>
+    <color name="tf105_paper">#FAF6EF</color>
+    <style name="TfLaunchBase" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/tf105_launch</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/tf105_paper</item>
+        <item name="android:navigationBarColor">@color/tf105_paper</item>
+    </style>
+    <style name="TfLaunch" parent="@style/TfLaunchBase" />
+</resources>

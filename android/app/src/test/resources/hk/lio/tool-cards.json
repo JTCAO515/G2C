@@ -1,0 +1,53 @@
+{
+  "version": "LIO-answer-rich.2",
+  "cards": [
+    {
+      "type": "taxi",
+      "label": "打车去这里",
+      "open": {
+        "tool": "taxi",
+        "parameters": {
+          "destination": "故宫博物院",
+          "lat": "39.918058",
+          "lng": "116.397026"
+        }
+      }
+    },
+    {
+      "type": "transport",
+      "label": "查火车和航班",
+      "open": {
+        "tool": "transport",
+        "parameters": {
+          "from": "beijing",
+          "to": "shanghai"
+        }
+      },
+      "data": {
+        "from": {
+          "id": "beijing",
+          "zh": "北京",
+          "en": "Beijing"
+        },
+        "to": {
+          "id": "shanghai",
+          "zh": "上海",
+          "en": "Shanghai"
+        }
+      }
+    },
+    {
+      "type": "currency",
+      "label": "汇率换算",
+      "open": {
+        "tool": "currency",
+        "parameters": {}
+      },
+      "data": {
+        "quote": "USD",
+        "cny_per_unit": "7.1234",
+        "as_of": "2026-11-26"
+      }
+    }
+  ]
+}

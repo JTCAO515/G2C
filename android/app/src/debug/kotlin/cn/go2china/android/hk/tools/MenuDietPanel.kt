@@ -1,0 +1,245 @@
+package cn.go2china.android.hk.tools
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.findViewTreeLifecycleOwner
+import cn.go2china.android.hk.me.Food
+import cn.go2china.android.hk.me.MenuDietCards
+import cn.go2china.android.hk.me.WARNING_ZH
+
+private fun Food.label(zh: Boolean): String {
+    val text = if (zh) this.zh else en
+    return if (request != null) text else if (zh) "${text}过敏" else "$text allergy"
+}
+
+private fun MenuChoices.summary(zh: Boolean) =
+    (foods.map { it.label(zh) } + notes.map { if (zh) it.zh else it.en }).joinToString(if (zh) "、" else " · ")
+
+@Composable
+internal fun Toolkit.MenuDietPanel(diet: MenuDiet,enabled: Boolean) {
+    var editing by remember(diet) { mutableStateOf(false) }
+    var walletImportOpen by remember(diet) { mutableStateOf(false) }
+    val lifecycle = LocalView.current.findViewTreeLifecycleOwner()?.lifecycle
+    DisposableEffect(lifecycle,diet) {
+        val listener = LifecycleEventObserver { _,event ->
+            if (event == Lifecycle.Event.ON_STOP) {
+                editing = false
+                walletImportOpen = false
+                diet.clear()
+            }
+        }
+        lifecycle?.addObserver(listener)
+        onDispose {
+            lifecycle?.removeObserver(listener)
+            walletImportOpen = false
+            diet.clear()
+        }
+    }
+    if (!diet.current(client)) return
+    val choices = diet.choices
+    OutlinedButton(onClick = { editing = true },enabled = enabled,modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+        Text(if (choices.empty) t("饮食偏好与过敏 · 选填","Diet & allergies · Optional")
+            else t("修改本餐选择","Edit this meal’s choices"))
+    }
+    OutlinedButton(
+        onClick = { walletImportOpen = true },
+        enabled = enabled,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+    ) {
+        Text(t("从本人卡包显式导入忌口/过敏卡（默认关闭）","Import diet/allergy card from My Cards (off by default)"))
+    }
+    if (!choices.empty) {
+        if (diet.importedFromWallet) {
+            Note(t("已从本人卡包临时导入（仅本餐本地核对，换号或重选图片自动清空）",
+                "Temporarily imported from My Cards (this meal only; cleared on account switch or new photo)"))
+        }
+        Text(choices.summary(zh),fontWeight = FontWeight.Medium)
+        TextButton(onClick = { diet.clear() },enabled = enabled) {
+            Text(if (diet.importedFromWallet) t("取消导入并清空","Clear imported choices")
+                else t("清除本餐选择","Clear meal choices"))
+        }
+    }
+    Note(t("只在本机核对，不随菜单上传，也不会自动读取或回写卡包。","Checked on this device only. Never sent with the menu, auto-read or saved to My Cards."))
+    if (editing) DietEditor(diet) { editing = false }
+    if (walletImportOpen) ChooseDietCard(onCancel = { walletImportOpen = false }) { foods ->
+        diet.importFromWallet(client,foods)
+        walletImportOpen = false
+    }
+}
+
+@Composable
+private fun Toolkit.DietEditor(diet: MenuDiet,close: () -> Unit) {
+    var draft by remember { mutableStateOf(diet.choices) }
+    var wallet by remember { mutableStateOf(false) }
+    if (wallet) {
+        ChooseDietCard(onCancel = { wallet = false }) { foods ->
+            diet.importFromWallet(client,foods)
+            draft = diet.choices
+            wallet = false
+            close()
+        }
+    } else AlertDialog(
+        onDismissRequest = close,
+        title = { Text(t("本餐需要避开什么？","What do you avoid?")) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Note(t("只用于本餐核对。向店员出示前还需确认。","For this meal only. You’ll confirm again before showing staff."))
+                OutlinedButton({ wallet = true }) { Text(t("从我的卡片选择","Choose from My Cards")) }
+                for (allergy in listOf(false,true)) {
+                    Text(if (allergy) t("过敏","Allergies") else t("饮食偏好","Diet"),fontWeight = FontWeight.Bold)
+                    Food.entries.filter { (it.request == null) == allergy }.forEach { food ->
+                        DietToggle(food.label(zh),food in draft.foods) { draft = draft.toggle(food) }
+                    }
+                }
+                Text(t("其他要求","Other requests"),fontWeight = FontWeight.Bold)
+                MenuNote.entries.forEach { note ->
+                    DietToggle(if (zh) note.zh else note.en,note in draft.notes) { draft = draft.toggle(note) }
+                }
+            }
+        },
+        dismissButton = { TextButton(close) { Text(t("取消","Cancel")) } },
+        confirmButton = { TextButton({
+            diet.choose(client,draft)
+            close()
+        }) { Text(t("用于本餐核对","Apply to this meal")) } },
+    )
+}
+
+@Composable
+private fun DietToggle(label: String,selected: Boolean,onToggle: () -> Unit) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(selected) { onToggle() },
+        verticalAlignment = Alignment.CenterVertically) {
+        Checkbox(selected,onCheckedChange = null)
+        Text(label,Modifier.padding(start = 10.dp))
+    }
+}
+
+@Composable
+private fun Toolkit.ChooseDietCard(onCancel: () -> Unit,use: (Set<Food>) -> Unit) {
+    val context = LocalContext.current
+    var permitted by remember { mutableStateOf(false) }
+    var cards by remember { mutableStateOf<List<Set<Food>>?>(null) }
+    var failed by remember { mutableStateOf(false) }
+    var selected by remember { mutableStateOf<Set<Food>?>(null) }
+    if (permitted) LaunchedEffect(client) {
+        val result = MenuDietCards(client,context.noBackupFilesDir).readForThisMeal()
+        if (client.isCurrent()) {
+            cards = result
+            failed = result == null
+        }
+    }
+    AlertDialog(
+        onDismissRequest = onCancel,
+        title = { Text(t("我的饮食卡","My food cards")) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                val options = cards
+                when {
+                    !permitted -> Text(t("允许本次在本机打开我的卡包？只列出本人已确认的饮食选项。选用一张卡将替换本餐选择，不会修改原卡。",
+                        "Open My Cards on this device for this meal? Only confirmed food choices will appear. Using a card replaces this meal’s choices and leaves the card unchanged."))
+                    failed -> Text(t("无法核对本机卡包，请返回手动选择。","Can’t verify this wallet. Go back to choose manually."))
+                    options == null -> LinearProgressIndicator()
+                    options.isEmpty() -> Text(t("暂无已确认的饮食卡。可在「我的 → 我的卡片」中添加。",
+                        "No confirmed food cards. Add one in Me → My Cards."))
+                    else -> options.forEachIndexed { index,foods ->
+                        FilterChip(selected = selected === foods,onClick = { selected = foods },
+                            label = { Text("${index+1} · " + MenuChoices(foods).summary(zh)) },
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp))
+                    }
+                }
+            }
+        },
+        dismissButton = { TextButton(onCancel) { Text(t("取消","Cancel")) } },
+        confirmButton = {
+            if (!permitted) TextButton(onClick = { if (client.isCurrent()) permitted = true }) {
+                Text(t("仅本次打开","Open this time"))
+            } else if (!cards.isNullOrEmpty()) TextButton(onClick = {
+                if (client.isCurrent()) selected?.let(use)
+            },enabled = selected != null) { Text(t("选用此卡","Use this card")) }
+        },
+    )
+}
+
+@Composable
+internal fun Toolkit.MenuDietStaff(diet: MenuDiet,order: MenuOrder) {
+    val choices = diet.choices
+    var review by remember(order,choices) { mutableStateOf<MenuReview?>(null) }
+    var face by remember(order,choices) { mutableStateOf<StaffMenu?>(null) }
+    fun cancel() {
+        diet.cancel()
+        review = null
+        face = null
+    }
+    if (!diet.current(client)) return
+    Note(t("先核对菜名、数量与价格，再请店员确认酱料、高汤、共用锅具和油。不能确认时请另选。",
+        "Check dishes, quantities and prices. Ask about sauces, stock, shared cookware and oil. If uncertain, choose another dish."))
+    OutlinedButton(onClick = { review = diet.review(client,order) }) { Text(t("向店员出示","Show staff")) }
+    review?.let { pending ->
+        AlertDialog(onDismissRequest = ::cancel,title = { Text(t("确认本次出示内容","Review before showing staff")) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(order.chinese)
+                    Text(t("以下个人选择会显示给店员。","Staff will see these personal choices."),fontWeight = FontWeight.Bold)
+                    Text(pending.choices.summary(zh))
+                    Text(t("菜名和配料可能有误，无法排除交叉接触。请直接向店员核实。",
+                        "Menu information can be wrong. Cross-contact is possible. Confirm directly with staff."))
+                }
+            },
+            dismissButton = { TextButton(::cancel) { Text(t("取消","Cancel")) } },
+            confirmButton = { TextButton({
+                face = diet.confirm(client,order,pending)
+                review = null
+            }) { Text(t("确认并出示","Confirm & show")) } })
+    }
+    face?.let { shown ->
+        Dialog(onDismissRequest = ::cancel,properties = DialogProperties(usePlatformDefaultWidth = false)) {
+            Column(Modifier.fillMaxSize().background(Color.White).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                TextButton(::cancel) { Text(t("完成","Done"),color = Color.Black) }
+                if (nav.isProbe) Text("离线演示 · SAMPLE",color = Color(0xff922d32))
+                Text("请帮我确认这些菜和价格，谢谢。",fontSize = 20.sp,color = Color.Black)
+                Text(shown.chinese,fontWeight = FontWeight.Bold,fontSize = 27.sp,lineHeight = 38.sp,color = Color.Black)
+                Text(WARNING_ZH,color = Color(0xff922d32),fontSize = 19.sp,lineHeight = 28.sp)
+                Text("请确认是否会交叉接触。尚未下单或付款。",color = Color.Black)
+            }
+        }
+    }
+}
+
+// Travel-side hints only. Never append inferred ingredients to the confirmed staff card.
+@Composable
+internal fun Toolkit.DishDietCheck(diet: MenuDiet,dish: Dish) {
+    if (!diet.current(client)) return
+    val selected = diet.choices.foods
+    if (selected.isEmpty()) return
+    val groups = selected.groupBy(dish::dietFlag)
+    for (flag in MenuDietFlag.entries) {
+        val foods = groups[flag] ?: continue
+        val message = dish.dietNotice(flag,foods,zh)
+        if (flag == MenuDietFlag.UNVERIFIED) Note(message)
+        else Text(message,color = MaterialTheme.colorScheme.error,
+            fontWeight = if (flag == MenuDietFlag.CHECK) FontWeight.Normal else FontWeight.SemiBold,
+            style = MaterialTheme.typography.bodyMedium)
+    }
+    if (selected.any { it.request == null }) {
+        Note(t("菜单没写也可能含有。请询问调料、酱汁和高汤，以及是否共用锅具或油。",
+            "An ingredient may be unlisted. Ask about seasonings, sauces, stock and shared pans or oil."))
+    }
+}
