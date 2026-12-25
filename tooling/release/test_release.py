@@ -261,8 +261,11 @@ class CheckTests(unittest.TestCase):
                         zf.extractall(cmd[4])
                     return subprocess.CompletedProcess(cmd, 0)
                 if cmd[:2] == ['codesign', '-d']:
-                    ent = plistlib.dumps({'com.apple.developer.team-identifier': build_app.TEAM,
-                                          'get-task-allow': False})
+                    payload = {'com.apple.developer.team-identifier': build_app.TEAM,
+                               'get-task-allow': False}
+                    if str(cmd[-1]).endswith('G2CWidgets.appex'):
+                        payload['com.apple.security.application-groups'] = ['group.g2c.offline']
+                    ent = plistlib.dumps(payload)
                     return subprocess.CompletedProcess(cmd, 0, stdout=ent)
                 if cmd[:2] == ['codesign', '-dvv']:
                     return subprocess.CompletedProcess(cmd, 0, stdout='', stderr='Authority=Apple Distribution: Test\n')
@@ -311,8 +314,14 @@ class CheckTests(unittest.TestCase):
                 ('CFBundleIdentifier', 'space.go2china.other.widgets'),
                 ('UIDeviceFamily', [1, 2]),
                 ('MinimumOSVersion', '16.0'),
+                ('MinimumOSVersion', None),
             ):
-                (appex / 'Info.plist').write_bytes(plistlib.dumps(dict(info, **{key: bad})))
+                mutated = dict(info)
+                if bad is None:
+                    mutated.pop(key, None)
+                else:
+                    mutated[key] = bad
+                (appex / 'Info.plist').write_bytes(plistlib.dumps(mutated))
                 with self.subTest(bad=f'{key}={bad}'), self.assertRaises(build_app.ReleaseError):
                     build_app.inspect_embedded_extensions(
                         app, expected_version='0.1.0', expected_build='107',

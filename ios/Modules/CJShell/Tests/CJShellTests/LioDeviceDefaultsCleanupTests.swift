@@ -21,6 +21,8 @@ struct LioDeviceDefaultsCleanupTests {
         defaults.set(["trip-b|evening|2026-04-12"], forKey: "lio.stageBanner.dismissed.v1.acctB")
         defaults.set(true, forKey: "lio.welcome.dismissed.v1.acctA")
         defaults.set(false, forKey: "lio.welcome.dismissed.v1.acctB")
+        defaults.set("2026-12-20", forKey: "lio.visaStay.arrivalDay")
+        defaults.set("transit240h", forKey: "lio.visaStay.policy")
         defaults.set("en", forKey: "cj.ui.language.v1")
         #expect(throws: LioDeviceDefaultsCleanup.Failure.stillPresent) { try LioDeviceDefaultsCleanup.requireAbsent(in: defaults) }
 
@@ -36,6 +38,8 @@ struct LioDeviceDefaultsCleanupTests {
         #expect(defaults.object(forKey: "lio.stageBanner.dismissed.v1.acctB") == nil)
         #expect(defaults.object(forKey: "lio.welcome.dismissed.v1.acctA") == nil)
         #expect(defaults.object(forKey: "lio.welcome.dismissed.v1.acctB") == nil)
+        #expect(defaults.object(forKey: "lio.visaStay.arrivalDay") == nil)
+        #expect(defaults.object(forKey: "lio.visaStay.policy") == nil)
         // Unrelated preferences such as the language stay.
         #expect(defaults.string(forKey: "cj.ui.language.v1") == "en")
         // Running it again (a resumed cleanup) is harmless.

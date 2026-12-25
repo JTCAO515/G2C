@@ -1245,6 +1245,23 @@ public final class LioJourneyLiveActivityController {
             lastUpdateDate = nil
         }
 
+        // Adopt an existing OS-managed activity after process restart (avoiding duplicate cards)
+        // and immediately dismiss any extra duplicates.
+        if activeActivityID == nil, !runtime.activeActivityIDs.isEmpty {
+            let existingIDs = runtime.activeActivityIDs
+            let adoptedID = existingIDs[0]
+            let generation = lifecycleGeneration
+            if existingIDs.count > 1 {
+                for extraID in existingIDs.dropFirst() {
+                    await runtime.end(activityID: extraID, finalState: nil, immediate: true)
+                    guard generation == lifecycleGeneration else {
+                        return .ended(count: existingIDs.count, immediate: true)
+                    }
+                }
+            }
+            activeActivityID = adoptedID
+        }
+
         if let activeID = activeActivityID {
             if currentSnapshot?.semanticPayloadKey == snapshot.semanticPayloadKey {
                 return record(.deduplicated(activityID: activeID))
@@ -1309,19 +1326,30 @@ public final class LioJourneyLiveActivityController {
         return await endCurrent(immediate: true)
     }
 
-    /// Ends the current Live Activity and clears local tracking state.
+    /// Synchronously invalidates any in-flight start/update requests before an async dismissal runs.
+    public func invalidateAndCancelPending() {
+        lifecycleGeneration &+= 1
+        clearLocalState()
+    }
+
+    /// Ends the current Live Activity (plus any OS-tracked orphan activities after restart)
+    /// and clears local tracking state.
     @discardableResult
     public func endCurrent(immediate: Bool = true) async -> LioLiveActivityOutcome {
         lifecycleGeneration &+= 1
         let existingID = activeActivityID
         let finalState = currentSnapshot?.contentState
-        var count = 0
+        var ids = Set(runtime.activeActivityIDs)
         if let existingID {
+            ids.insert(existingID)
+        }
+        if let existingID, ids == [existingID] {
             await runtime.end(activityID: existingID, finalState: finalState, immediate: immediate)
-            count = 1
+        } else if !ids.isEmpty {
+            await runtime.endAll(immediate: immediate)
         }
         clearLocalState()
-        return record(.ended(count: count, immediate: immediate))
+        return record(.ended(count: ids.count, immediate: immediate))
     }
 
     /// Mandatory cleanup on sign-out: always terminates every active Live Activity immediately,

@@ -198,10 +198,12 @@ struct DemoBetaRootView: View {
             guard !root.finishingDemoCleanup else { return }
             root.accounts.sceneChanged(current)
         }
-        .onChange(of: root.accounts.state) { _, state in
+        .onChange(of: root.accounts.state, initial: true) { _, state in
             switch state {
             case .signedOut, .expired, .rejected:
                 LioLiveActivityRoute.shared.clear()
+                LioVisaStayCountdownStore.clear()
+                liveActivityController?.invalidateAndCancelPending()
                 if let controller = liveActivityController {
                     Task { await controller.handleSignOut() }
                 }
@@ -228,6 +230,8 @@ struct DemoBetaRootView: View {
 
     private func signOut() {
         LioLiveActivityRoute.shared.clear()
+        LioVisaStayCountdownStore.clear()
+        liveActivityController?.invalidateAndCancelPending()
         if let controller = liveActivityController {
             Task { await controller.handleSignOut() }
         }
@@ -338,6 +342,8 @@ private struct LioAccountDeletion: View {
             Text(language.text("Your account was deleted and data on this device was cleared.", "账号已注销，本机数据已清理。"))
             Button(language.text("Done", "完成")) {
                 LioLiveActivityRoute.shared.clear()
+                LioVisaStayCountdownStore.clear()
+                liveActivityController?.invalidateAndCancelPending()
                 if let controller = liveActivityController {
                     Task { await controller.handleAccountDeletion() }
                 }
@@ -346,6 +352,8 @@ private struct LioAccountDeletion: View {
                 .accessibilityIdentifier("demo.cleanup.done")
                 .task(id: value.controlsFinalized) {
                     LioLiveActivityRoute.shared.clear()
+                    LioVisaStayCountdownStore.clear()
+                    liveActivityController?.invalidateAndCancelPending()
                     await liveActivityController?.handleAccountDeletion()
                 }
         } else if value.unavailable || value.unknown {
@@ -356,6 +364,8 @@ private struct LioAccountDeletion: View {
                                "清理期间，暂时无法在本机使用此账号。"))
                 .task(id: value.businessStopped) {
                     LioLiveActivityRoute.shared.clear()
+                    LioVisaStayCountdownStore.clear()
+                    liveActivityController?.invalidateAndCancelPending()
                     await liveActivityController?.handleAccountDeletion()
                 }
         }

@@ -298,7 +298,7 @@ struct LioTripHome: View {
                                       records: reminderBoard?.records.count ?? 0)) {
                 openReminder(proxy)
             }
-            .onChange(of: liveActivityScrollTarget) { _, target in
+            .onChange(of: liveActivityScrollTarget, initial: true) { _, target in
                 guard let target else { return }
                 liveActivityScrollTarget = nil
                 Task { @MainActor in
@@ -937,6 +937,7 @@ struct LioTripHome: View {
             }
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("lio.trip-home.header")
+            .id("lio.trip-home.header")
 
             Button {
                 performLetsGo(next: next, dayNumber: dayNumber)
@@ -1175,6 +1176,7 @@ struct LioTripHome: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("lio.trip-home.header")
+        .id("lio.trip-home.header")
     }
 
     private func preTripPriorityCard(_ now: LioTripNow, _ list: LioTripChecklist) -> some View {
@@ -1255,6 +1257,7 @@ struct LioTripHome: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("lio.trip-home.header")
+        .id("lio.trip-home.header")
     }
 
     @ViewBuilder private func laterStages(_ list: LioTripChecklist) -> some View {
@@ -2159,28 +2162,36 @@ struct LioTripHome: View {
     }
 
     private struct LiveActivitySyncKey: Equatable {
-        let content: LioJourneyLiveActivityContentState?
+        let kind: LioJourneyLiveActivityKind?
+        let primaryTitle: String?
+        let secondarySubtitle: String?
+        let transitCode: String?
+        let progress: Double?
+        let countdownTargetEpoch: TimeInterval?
+        let countdownLabel: String?
+        let remainingStayDays: Int?
+        let isStayOverdue: Bool?
+        let overdueDays: Int?
+        let languageCode: String?
+        let deepLinkPath: String?
         let hasController: Bool
         let sessionCurrent: Bool
     }
 
     private func liveActivitySyncKey(for snapshot: LioJourneyLiveActivitySnapshot?) -> LiveActivitySyncKey {
         LiveActivitySyncKey(
-            content: snapshot.map {
-                LioJourneyLiveActivityContentState(snapshot: LioJourneyLiveActivitySnapshot.redacted(
-                    kind: $0.kind,
-                    primaryTitle: $0.primaryTitle,
-                    secondarySubtitle: $0.secondarySubtitle,
-                    transitCode: $0.transitCode,
-                    progress: $0.progress,
-                    countdownTargetEpoch: $0.countdownTargetEpoch,
-                    countdownLabel: $0.countdownLabel,
-                    rawRemainingStayDays: $0.isStayOverdue ? -$0.overdueDays : $0.remainingStayDays,
-                    language: $0.language,
-                    deepLinkURL: $0.deepLinkURL,
-                    updatedAt: Date(timeIntervalSince1970: 0)
-                ))
-            },
+            kind: snapshot?.kind,
+            primaryTitle: snapshot?.primaryTitle,
+            secondarySubtitle: snapshot?.secondarySubtitle,
+            transitCode: snapshot?.transitCode,
+            progress: snapshot?.progress,
+            countdownTargetEpoch: snapshot?.countdownTargetEpoch,
+            countdownLabel: snapshot?.countdownLabel,
+            remainingStayDays: snapshot?.remainingStayDays,
+            isStayOverdue: snapshot?.isStayOverdue,
+            overdueDays: snapshot?.overdueDays,
+            languageCode: snapshot?.language.wireCode,
+            deepLinkPath: snapshot?.deepLinkURL.absoluteString,
             hasController: liveActivityController != nil,
             sessionCurrent: sessionIsCurrent()
         )
@@ -2229,7 +2240,7 @@ struct LioTripHome: View {
             } != nil
             if hasArrivalTransit, list.phase == .arrivalDay || {
                 if case .departureDay = list.phase { return true }
-                if case .beforeTrip = list.phase { return true }
+                if case .beforeTrip = list.phase { return list.hasTrip }
                 return false
             }() {
                 tabSession.select(.today)
@@ -2364,6 +2375,7 @@ struct LioTripHome: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("lio.trip-home.header")
+        .id("lio.trip-home.header")
     }
 
     private func phaseSymbol(_ phase: LioTripPhase) -> String {

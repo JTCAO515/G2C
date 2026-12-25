@@ -149,9 +149,9 @@ struct LioVisaStayCountdownState: Equatable, Sendable {
 }
 
 /// On-device-only persistence for the stay countdown card (zero uploads, zero PII).
-enum LioVisaStayCountdownStore {
-    static let arrivalKey = "lio.visaStay.arrivalDay"
-    static let policyKey = "lio.visaStay.policy"
+public enum LioVisaStayCountdownStore {
+    public static let arrivalKey = "lio.visaStay.arrivalDay"
+    public static let policyKey = "lio.visaStay.policy"
 
     static func load(defaults: UserDefaults = .standard) -> (arrival: LioArrivalDay?, policy: LioVisaStayPolicy) {
         let rawArrival = defaults.string(forKey: arrivalKey)
@@ -172,6 +172,11 @@ enum LioVisaStayCountdownStore {
             defaults.removeObject(forKey: arrivalKey)
         }
         defaults.set(policy.rawValue, forKey: policyKey)
+    }
+
+    public static func clear(defaults: UserDefaults = .standard) {
+        defaults.removeObject(forKey: arrivalKey)
+        defaults.removeObject(forKey: policyKey)
     }
 }
 

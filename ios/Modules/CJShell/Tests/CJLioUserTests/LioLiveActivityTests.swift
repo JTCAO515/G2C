@@ -955,5 +955,96 @@ struct LioLiveActivityTests {
         #expect(infoPlist.contains("<key>G2CLiveActivityEnabled</key><string>$(G2C_LIVE_ACTIVITY_ENABLED)</string>"))
         #expect(infoPlist.contains("com.googleusercontent.apps.$(G2C_GOOGLE_IOS_CLIENT)"))
         #expect(infoPlist.contains("<string>go2china</string>"))
+        #expect(pbx.contains("CodeSignOnCopy"))
+    }
+
+    // MARK: - 10. R1 Review Regression Tests (P1-1, P1-2, P1-3, P2-8)
+
+    @Test @MainActor func restartedControllerAdoptsExistingActivityDeduplicatesAndEndsOrphans() async throws {
+        let runtime = MockLiveActivityRuntime(areActivitiesEnabled: true)
+        // Simulate two activities left alive by the OS after an app restart.
+        runtime.activeIDs = ["orphan-1", "orphan-2"]
+        let controller = LioJourneyLiveActivityController(
+            runtime: runtime,
+            isFeatureEnabled: { true }
+        )
+        let snapshot = try LioJourneyLiveActivitySnapshot(kind: .nextStop, primaryTitle: "故宫博物院")
+        let outcome = await controller.startOrUpdate(snapshot: snapshot)
+        #expect(outcome == .updated(activityID: "orphan-1"))
+        #expect(runtime.requestCalls.isEmpty)
+        #expect(runtime.updateCalls.count == 1)
+        #expect(runtime.updateCalls[0].activityID == "orphan-1")
+        #expect(runtime.endCalls.contains { $0.activityID == "orphan-2" && $0.immediate })
+        #expect(runtime.activeIDs == ["orphan-1"])
+
+        // Simulate a second restart where the trip is now ended and endCurrent must clean orphan activities.
+        runtime.activeIDs = ["orphan-a", "orphan-b"]
+        let restarted = LioJourneyLiveActivityController(
+            runtime: runtime,
+            isFeatureEnabled: { true }
+        )
+        let ended = await restarted.endCurrent(immediate: true)
+        #expect(ended == .ended(count: 2, immediate: true))
+        #expect(runtime.endAllCalls == [true])
+        #expect(runtime.activeIDs.isEmpty)
+    }
+
+    @Test @MainActor func syncInvalidateCancelsSuspendedRequestBeforeAsyncDismissalRuns() async throws {
+        let runtime = MockLiveActivityRuntime(areActivitiesEnabled: true)
+        let controller = LioJourneyLiveActivityController(
+            runtime: runtime,
+            isFeatureEnabled: { true },
+            idGenerator: { "act-sync-cancel" }
+        )
+        let snapshot = try LioJourneyLiveActivitySnapshot(kind: .nextStop, primaryTitle: "故宫博物院")
+        runtime.onRequestSuspended = {
+            controller.invalidateAndCancelPending()
+        }
+        let outcome = await controller.startOrUpdate(snapshot: snapshot)
+        #expect(outcome == .ended(count: 1, immediate: true))
+        #expect(runtime.endCalls.contains { $0.activityID == "act-sync-cancel" && $0.immediate })
+        #expect(controller.activeActivityID == nil)
+        #expect(controller.currentSnapshot == nil)
+    }
+
+    @Test func visaStayStoreClearPreventsCrossAccountCountdownLeak() throws {
+        let suite = "lio.visaStay.isolation." + UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        LioVisaStayCountdownStore.save(
+            arrival: LioArrivalDay("2026-12-01"),
+            policy: .transit240h,
+            defaults: defaults
+        )
+        #expect(LioVisaStayCountdownStore.load(defaults: defaults).arrival == LioArrivalDay("2026-12-01"))
+
+        LioVisaStayCountdownStore.clear(defaults: defaults)
+        let cleared = LioVisaStayCountdownStore.load(defaults: defaults)
+        #expect(cleared.arrival == nil)
+        #expect(cleared.policy == .visaFree30)
+
+        let nextAccountSnapshot = LioLiveActivitySnapshotBuilder.build(
+            phase: .inChina(day: 1),
+            cityName: "Beijing",
+            nextStopNameZH: nil,
+            nextStopNameEN: nil,
+            nextStopTime: nil,
+            minutesUntilNextStop: nil,
+            arrivalTransitNumber: nil,
+            stayCountdown: cleared.arrival.map {
+                LioVisaStayCountdownState.compute(arrivalDay: $0, policy: cleared.policy, today: LioArrivalDay("2026-12-25")!)
+            },
+            language: .english
+        )
+        #expect(nextAccountSnapshot == nil)
+    }
+
+    @Test func liveActivityLayoutTokensMatchLioTheme() {
+        #expect(LioLiveActivityLayout.Spacing.xxs == Double(LioTheme.Spacing.xxs))
+        #expect(LioLiveActivityLayout.Spacing.xs == Double(LioTheme.Spacing.xs))
+        #expect(LioLiveActivityLayout.Spacing.sm == Double(LioTheme.Spacing.sm))
+        #expect(LioLiveActivityLayout.Spacing.md == Double(LioTheme.Spacing.md))
+        #expect(LioLiveActivityLayout.cardCornerRadius == Double(LioTheme.Radius.card))
     }
 }

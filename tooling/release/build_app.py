@@ -218,9 +218,8 @@ def inspect_embedded_extensions(app, expected_version=None, expected_build=None,
         if expected_build is not None:
             require(ext_build == expected_build,
                     f'extension {appex.name} build is {ext_build!r}, not {expected_build!r}')
-        if ext_min_os is not None:
-            require(ext_min_os == '17.0',
-                    f'extension {appex.name} MinimumOSVersion is {ext_min_os!r}, not "17.0"')
+        require(ext_min_os == '17.0',
+                f'extension {appex.name} MinimumOSVersion is {ext_min_os!r}, not "17.0"')
         exe_name = ext_info.get('CFBundleExecutable')
         if exe_name:
             exe_path = appex / exe_name
@@ -307,6 +306,9 @@ def verify(kind, record):
                                                 capture_output=True, check=True).stdout)
         require(ext_ent['com.apple.developer.team-identifier'] == TEAM,
                 f"extension {ext['name']} team {ext_ent['com.apple.developer.team-identifier']} != {TEAM}")
+        if ext['name'] == 'G2CWidgets.appex':
+            require(ext_ent.get('com.apple.security.application-groups') == ['group.g2c.offline'],
+                    f"extension {ext['name']} app groups are {ext_ent.get('com.apple.security.application-groups')!r}")
         if kind == 'ipa':
             ext_sig = subprocess.run(['codesign', '-dvv', str(ext_appex)], capture_output=True, text=True, check=True)
             require('Authority=Apple Distribution:' in ext_sig.stderr,

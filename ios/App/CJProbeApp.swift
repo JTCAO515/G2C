@@ -163,7 +163,9 @@ struct CJProbeRoot: View {
                             demo.retrySignOut()
                             #if os(iOS)
                             LioLiveActivityRoute.shared.clear()
+                            LioVisaStayCountdownStore.clear()
                             if demo.signOutIssue == nil {
+                                liveActivityController.invalidateAndCancelPending()
                                 Task { await liveActivityController.handleSignOut() }
                             }
                             #endif
@@ -171,6 +173,8 @@ struct CJProbeRoot: View {
                         #if os(iOS)
                         .task {
                             LioLiveActivityRoute.shared.clear()
+                            LioVisaStayCountdownStore.clear()
+                            liveActivityController.invalidateAndCancelPending()
                             await liveActivityController.handleSignOut()
                         }
                         #endif

@@ -86,7 +86,7 @@ objects = {
 000000000000000000000221 = {isa = PBXBuildFile; productRef = 000000000000000000000220; };
 000000000000000000000230 = {isa = PBXContainerItemProxy; containerPortal = 000000000000000000000001; proxyType = 1; remoteGlobalIDString = 000000000000000000000201; remoteInfo = G2CWidgets; };
 000000000000000000000231 = {isa = PBXTargetDependency; target = 000000000000000000000201; targetProxy = 000000000000000000000230; };
-000000000000000000000232 = {isa = PBXBuildFile; fileRef = 000000000000000000000202; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+000000000000000000000232 = {isa = PBXBuildFile; fileRef = 000000000000000000000202; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 000000000000000000000233 = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (000000000000000000000232); name = "Embed Foundation Extensions"; runOnlyForDeploymentPostprocessing = 0; };
 };
 rootObject = 000000000000000000000001;
