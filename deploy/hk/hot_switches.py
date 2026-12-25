@@ -16,19 +16,28 @@ through a container rebuild. A name that is also set by common.env or a secret f
 every switch has exactly one home. A refused file changes nothing: at start-up the container fails as
 for any other configuration error, on SIGHUP the running processes keep their switches and alert.
 """
+from decimal import Decimal,InvalidOperation
+import hashlib
 import json
 import math
 import os
 from pathlib import Path
 import re
 import stat
+import unicodedata
 
-from .configuration import LIO_SWITCHES,PERF_SWITCHES_API,PERF_SWITCHES_WORKER
+from .configuration import (
+    LIO_SWITCHES,PERF_SWITCHES_API,PERF_SWITCHES_WORKER,
+    PUBLIC_LAUNCH_GUARD_API,PUBLIC_LAUNCH_GUARD_WORKER,
+)
 
 PATH=Path('/run/config/switches/switches.env')
 STRUCTURAL=frozenset({'CJ_API_PROCESSES','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE','CJ_BETA_DB_POOL_XLARGE',
                       'CJ_BETA_DB_POOL_SIZE_WORKER','CJ_WORKER_CONCURRENCY_LARGE','CJ_WORKER_SCOPE_CONCURRENCY'})
-HOT={'api':(PERF_SWITCHES_API|LIO_SWITCHES)-STRUCTURAL,'worker':(PERF_SWITCHES_WORKER|LIO_SWITCHES)-STRUCTURAL}
+HOT={
+    'api':(PERF_SWITCHES_API|LIO_SWITCHES|PUBLIC_LAUNCH_GUARD_API)-STRUCTURAL,
+    'worker':(PERF_SWITCHES_WORKER|LIO_SWITCHES|PUBLIC_LAUNCH_GUARD_WORKER)-STRUCTURAL,
+}
 KNOWN=HOT['api']|HOT['worker']
 
 _LOCALES=frozenset({'zh','en','fr','ja','ru','es','ko'})
@@ -59,6 +68,38 @@ def _float_range(low,high):
         parsed=float(value)
         return math.isfinite(parsed) and low<=parsed<=high
     return valid
+
+
+def _decimal_range(low,high,*,allow_low=True):
+    def valid(value):
+        if re.fullmatch(r'[0-9]+(?:\.[0-9]{1,6})?',value,re.ASCII) is None:return False
+        try:parsed=Decimal(value)
+        except InvalidOperation:return False
+        if not parsed.is_finite():return False
+        return (low<=parsed if allow_low else low<parsed) and parsed<=high
+    return valid
+
+
+def _blocked_subjects_json(value):
+    # Pure stdlib mirror of public_launch_guard._parse_blocked_subjects_env so jt/workbench stays decoupled.
+    if len(value.encode('utf-8','replace'))>262144:return False
+    def reject_dups(pairs):
+        keys=[k for k,_ in pairs]
+        if len(keys)!=len(set(keys)):raise ValueError('duplicate')
+        return dict(pairs)
+    try:parsed=json.loads(value,object_pairs_hook=reject_dups)
+    except (ValueError,TypeError,RecursionError):return False
+    if type(parsed) is not list or len(parsed)>10000:return False
+    seen=set()
+    for item in parsed:
+        if type(item) is not str:return False
+        normalized=item.strip()
+        if not normalized or len(normalized)>256 or any(unicodedata.category(ch)=='Cc' for ch in normalized):
+            return False
+        digest=hashlib.sha256(normalized.encode('utf-8')).hexdigest()[:16]
+        if digest in seen:return False
+        seen.add(digest)
+    return True
 
 
 def _subject_list(*,allow_all,allow_empty,unique,pattern=None):
@@ -99,7 +140,8 @@ _OFF_ON_KEYS=(
     'CJ_LIO_MEMORY_FENCE_ONLY','CJ_LIO_MEMORY_GUARD','CJ_LIO_MEMORY_MASK',
     'CJ_LIO_MEMORY_MODEL_V3','CJ_LIO_MEMORY_PROSE','CJ_LIO_MEMORY_SAVE_PROOF',
     'CJ_LIO_MEMORY_STATUS','CJ_LIO_MEMORY_USED','CJ_LIO_OPENING_FILTER','CJ_LIO_PLAN_MEMORY',
-    'CJ_LIO_PRACTICAL_STANDALONE','CJ_ME_AVATAR','CJ_ME_PROFILE',
+    'CJ_LIO_PRACTICAL_STANDALONE','CJ_LLM_COST_BREAKER_FORCE_OPEN','CJ_ME_AVATAR','CJ_ME_PROFILE',
+    'CJ_PUBLIC_LAUNCH_GUARD_ENABLED',
 )
 VALUE_VALIDATORS={
     **dict.fromkeys(_ZERO_ONE_KEYS,_zero_one),
@@ -126,6 +168,15 @@ VALUE_VALIDATORS={
     'CJ_LIO_HARNESS_SUBJECTS_JSON':_subject_list(allow_all=True,allow_empty=True,unique=True),
     'CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON':_subject_list(allow_all=True,allow_empty=True,unique=True),
     'CJ_LIO_PERF_STREAM_SUBJECTS_JSON':_subject_list(allow_all=False,allow_empty=True,unique=False),
+    'CJ_LLM_DAILY_BUDGET_USD':_decimal_range(Decimal('0'),Decimal('100000'),allow_low=True),
+    'CJ_LLM_DAILY_BUDGET_WARN_RATIO':_decimal_range(Decimal('0'),Decimal('1'),allow_low=False),
+    'CJ_PUBLIC_SIGNUP_IP_HOURLY_LIMIT':_int_range(0,1000,r'[0-9]{1,4}'),
+    'CJ_PUBLIC_SIGNUP_IP_DAILY_LIMIT':_int_range(0,10000,r'[0-9]{1,5}'),
+    'CJ_PUBLIC_SIGNUP_EMAIL_COOLDOWN_SECONDS':_int_range(0,86400,r'[0-9]{1,5}'),
+    'CJ_PUBLIC_SIGNUP_EMAIL_DAILY_LIMIT':_int_range(0,1000,r'[0-9]{1,4}'),
+    'CJ_PUBLIC_FREE_DAILY_TURNS_LIMIT':_int_range(0,100000,r'[0-9]{1,6}'),
+    'CJ_PUBLIC_FREE_RPM_LIMIT':_int_range(0,10000,r'[0-9]{1,5}'),
+    'CJ_PUBLIC_BLOCKED_SUBJECTS_JSON':_blocked_subjects_json,
 }
 
 _APPLIED={}
