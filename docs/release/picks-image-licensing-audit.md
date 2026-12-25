@@ -100,7 +100,7 @@
 
 ```bash
 # 1. 校验新增 275 对原 PNG 与合并后 474/474 发布覆盖率
-python3 -B knowledge/places/images/check_images.py check --manifest /Users/jtsm5p/Antigravity/codex-place-images-275/.work/patch.v1.json --files /Users/jtsm5p/Antigravity/codex-place-images-275/raw
+python3 -B knowledge/places/images/check_images.py check --manifest <external-archive>/codex-place-images-275/.work/patch.v1.json --files <external-archive>/codex-place-images-275/raw
 python3 -B knowledge/places/images/check_images.py check --release
 
 # 2. 校验地点库、生成副本与沪京试点包
