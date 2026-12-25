@@ -24,19 +24,21 @@ struct LioLocationDisclosureTests {
         for word in ["打车", "附近", "我们的服务", "高德", "滴滴"] { #expect(chinese.contains(word), "\(word)") }
     }
 
-    @Test func privacyManifestDeclaresPreciseLocationForAppFunctionalityOnly() throws {
+    @Test func privacyManifestDeclaresBothLocationsForAppFunctionalityOnly() throws {
         let data = try Data(contentsOf: Self.app.appendingPathComponent("PrivacyInfo.xcprivacy"))
         let manifest = try #require(try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any])
         #expect(manifest["NSPrivacyTracking"] as? Bool != true)
         let collected = try #require(manifest["NSPrivacyCollectedDataTypes"] as? [[String: Any]])
-        let location = collected.filter {
+        let locations = collected.filter {
             ($0["NSPrivacyCollectedDataType"] as? String)?.hasSuffix("Location") == true
         }
-        #expect(location.count == 1, "only precise location is declared; the device sends precise coordinates")
-        let precise = try #require(location.first)
-        #expect(precise["NSPrivacyCollectedDataType"] as? String == "NSPrivacyCollectedDataTypePreciseLocation")
-        #expect(precise["NSPrivacyCollectedDataTypeLinked"] as? Bool == true)
-        #expect(precise["NSPrivacyCollectedDataTypeTracking"] as? Bool == false)
-        #expect(precise["NSPrivacyCollectedDataTypePurposes"] as? [String] == ["NSPrivacyCollectedDataTypePurposeAppFunctionality"])
+        #expect(locations.count == 2, "both precise (Taxi) and coarse (Nearby / Where am I?) locations are declared")
+        let types = Set(locations.compactMap { $0["NSPrivacyCollectedDataType"] as? String })
+        #expect(types == ["NSPrivacyCollectedDataTypePreciseLocation", "NSPrivacyCollectedDataTypeCoarseLocation"])
+        for entry in locations {
+            #expect(entry["NSPrivacyCollectedDataTypeLinked"] as? Bool == true)
+            #expect(entry["NSPrivacyCollectedDataTypeTracking"] as? Bool == false)
+            #expect(entry["NSPrivacyCollectedDataTypePurposes"] as? [String] == ["NSPrivacyCollectedDataTypePurposeAppFunctionality"])
+        }
     }
 }
