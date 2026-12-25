@@ -118,10 +118,11 @@ def main(config):
         triggers = conn.execute("SELECT t.tgname,p.proname FROM pg_trigger t JOIN pg_proc p ON p.oid=t.tgfoid "
                                 "WHERE t.tgrelid='public.cj_message_scope'::regclass AND NOT t.tgisinternal").fetchall()
         assert ('cj_demo_guard_invitation', 'cj_demo_guard_invitation') in triggers, triggers
-        # No parallel guard: the only function naming the admin role in its body is that one trigger function.
+        # No parallel guard on cj_message_scope; 0081's cj_account_transition also names cj_signin_admin solely to
+        # forbid changing account expiry.
         named = conn.execute("SELECT p.proname,p.prosecdef FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace "
-                             "WHERE n.nspname='public' AND p.prosrc LIKE '%cj_signin_admin%'").fetchall()
-        assert named == [('cj_demo_guard_invitation', False)], named
+                             "WHERE n.nspname='public' AND p.prosrc LIKE '%cj_signin_admin%' ORDER BY 1").fetchall()
+        assert named == [('cj_account_transition', False), ('cj_demo_guard_invitation', False)], named
         policies = set(conn.execute("SELECT tablename,policyname,cmd FROM pg_policies "
                                     "WHERE 'cj_signin_admin'=ANY(roles)").fetchall())
         assert policies == {('cj_signin_pool', 'signin_admin_read', 'SELECT'),
@@ -129,7 +130,9 @@ def main(config):
                             ('cj_message_scope', 'signin_admin_read', 'SELECT'),
                             ('cj_message_scope', 'signin_admin_act', 'UPDATE'),
                             ('cj_signin_staff_audit', 'signin_admin_audit', 'INSERT'),
-                            ('cj_signin_password', 'signin_admin_read', 'SELECT')}, policies
+                            ('cj_signin_password', 'signin_admin_read', 'SELECT'),
+                            ('cj_account', 'account_admin_read', 'SELECT'),
+                            ('cj_account', 'account_admin_state', 'UPDATE')}, policies
     print('PASS 0067 grants: UPDATE(demo_revoked_at, demo_session_floor) and SELECT(scope, updated_at) of passwords, '
           'column grants only; one guard function, no parallel trigger')
 

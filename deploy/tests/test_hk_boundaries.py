@@ -67,7 +67,7 @@ from scripts.m4_budget_transfer import seal,adopt
 from scripts import m4_budget_transfer as transfer
 
 
-@pytest.mark.parametrize('schema',[53,54,55,59,60,61,63,67,71,72,76])
+@pytest.mark.parametrize('schema',[53,54,55,59,60,61,63,67,71,72,76,80,81])
 def test_schema53_readiness_requires_its_completed_signed_anchor_and_keeps_quota_gate(tmp_path,monkeypatch,schema):
     from deploy.hk import demo_quota,entrypoint
     from contextlib import nullcontext
@@ -1003,7 +1003,7 @@ def test_hk_roles_create_ops_console_without_login():
              for line in (migrate.ROOT/m['file']).read_text().splitlines() if line.startswith('CREATE ROLE ')]
     assert [r.split()[2] for r in roles]==['cj_m1_runtime','cj_local_cleanup','cj_ops_console','cj_signin_worker',
                                          'cj_signin_admin','cj_signin_email_match','cj_ops_metrics_ro',
-                                         'cj_ops_feedback_ro']
+                                         'cj_ops_feedback_ro','cj_account_provisioner']
     assert roles[:2]==sources[:2]  # the two existing roles stay exactly as committed
     ops=roles[2]
     assert ' NOLOGIN ' in ops and ' LOGIN ' not in ops and 'NOBYPASSRLS' in ops
@@ -1056,11 +1056,14 @@ def test_hk_roles_create_workbench_ro_without_login(monkeypatch):
     migrate=schema.migrate
     sources=[line for m in migrate.load()
              for line in (migrate.ROOT/m['file']).read_text().splitlines() if line.startswith('CREATE ROLE ')]
-    assert [r.split()[2] for r in roles[6:]]==['cj_ops_metrics_ro','cj_ops_feedback_ro']
-    for role,src in zip(roles[6:],sources[6:],strict=True):
+    assert [r.split()[2] for r in roles[6:8]]==['cj_ops_metrics_ro','cj_ops_feedback_ro']
+    for role,src in zip(roles[6:8],sources[6:8],strict=True):
         assert ' NOLOGIN ' in role and ' LOGIN ' not in role
         assert 'NOSUPERUSER' in role and 'NOINHERIT' in role and 'NOBYPASSRLS' in role
         assert role==src.replace(' LOGIN ',' NOLOGIN ')
+    assert roles[8].split()[2]=='cj_account_provisioner'
+    assert ' NOLOGIN ' in roles[8] and ' LOGIN ' not in roles[8]
+    assert 'NOSUPERUSER' in roles[8] and 'NOINHERIT' in roles[8] and 'NOBYPASSRLS' in roles[8]
     assert set(demo_schema.WORKBENCH_RO_ROLES)<=set(schema.HK_NOLOGIN_ROLES)
     assert set(demo_schema.WORKBENCH_RO_ROLES).isdisjoint(demo_schema.LOGIN_GATED_ROLES)
     full=migrate.load()
@@ -1068,6 +1071,32 @@ def test_hk_roles_create_workbench_ro_without_login(monkeypatch):
     assert [r.split()[2] for r in schema.application_roles()]==['cj_m1_runtime','cj_local_cleanup','cj_ops_console',
                                                                  'cj_signin_worker','cj_signin_admin',
                                                                  'cj_signin_email_match']
+    monkeypatch.setattr(migrate,'load',lambda:[m for m in full if m['version']<=80])  # chains cut before 0081
+    assert [r.split()[2] for r in schema.application_roles()]==['cj_m1_runtime','cj_local_cleanup','cj_ops_console',
+                                                                 'cj_signin_worker','cj_signin_admin',
+                                                                 'cj_signin_email_match','cj_ops_metrics_ro',
+                                                                 'cj_ops_feedback_ro']
+
+
+def test_demo_schema_requires_account_provisioner_nologin():
+    from deploy.hk import checkpoint, demo_schema, schema
+    class Db:
+        def __init__(self,login=False,members=0):self.login,self.members=login,members
+        def execute(self,statement,*args):
+            if 'pg_auth_members' in statement:rows=[(self.members,)]
+            elif 'aclexplode' in statement:
+                rows=[('cj_account_provisioner',False,True,['search_path=pg_catalog, public, pg_temp'],['cj_signin_worker'])]
+            else:rows=[(self.login,)]
+            return SimpleNamespace(fetchall=lambda:rows)
+    demo_schema.require_account_provisioner(Db(False,0))
+    with pytest.raises(ValueError,match='account provisioner role must stay NOLOGIN'):
+        demo_schema.require_account_provisioner(Db(True,0))
+    with pytest.raises(ValueError,match='account provisioner role must have no members'):
+        demo_schema.require_account_provisioner(Db(False,1))
+    assert schema.DEFINER_FUNCTIONS[81]==('public.cj_account_provision_dynamic(text,timestamptz)','cj_account_provisioner','cj_signin_worker')
+    assert "'cj_account_provisioner'" in Path(checkpoint.__file__).read_text()
+    source=Path(demo_schema.__file__).read_text()
+    assert source.count('if target>=ACCOUNT_ROSTER_SCHEMA:require_account_provisioner(db)')==3
 
 
 def test_demo_schema_keeps_workbench_ro_roles_nologin_unless_marked(tmp_path,monkeypatch):

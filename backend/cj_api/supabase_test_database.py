@@ -69,7 +69,10 @@ _checkout_timing=_CheckoutTiming()
 
 
 def hk_demo_enabled():
-    return os.environ.get('CJ_BETA_DB_TARGET')=='hk-local' and bool(json.loads(os.environ.get('CJ_BETA_DEMO_SUBJECTS_JSON','[]')))
+    return os.environ.get('CJ_BETA_DB_TARGET')=='hk-local' and (
+        bool(json.loads(os.environ.get('CJ_BETA_DEMO_SUBJECTS_JSON','[]')))
+        or os.environ.get('CJ_ACCOUNT_ROSTER_ENABLED','off')=='on'
+    )
 
 
 def current_authorization(*,local_socket=False):

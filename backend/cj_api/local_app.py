@@ -417,14 +417,33 @@ def local_confirmation(scope, action, proposal):
 class InvitedSubjects:
     """Server-owned invite list (auth_dir/invited.json); token claims never grant access."""
 
-    def __init__(self, path, selected_subjects=None):
+class InvitedSubjects:
+    def __init__(self, path, selected_subjects=None, *, roster_database=None):
         self.path = Path(path)
         self.selected_subjects = selected_subjects
+        self.roster_database = roster_database
+
+    def _roster_active(self, principal):
+        if self.roster_database is None:
+            return Fact.NO
+        scope = scope_for(principal.issuer, principal.subject)
+        try:
+            with self.roster_database.connect(scope) as conn:
+                row = conn.execute(
+                    "SELECT 1 FROM public.cj_account WHERE scope=%s AND state='active' "
+                    "AND (expires_at IS NULL OR expires_at>clock_timestamp())",
+                    (scope,),
+                ).fetchone()
+        except Exception:
+            return Fact.UNKNOWN
+        return Fact.YES if row is not None else Fact.NO
 
     def evaluate(self, principal):
         invited = (principal.subject in json.loads(self.path.read_text())
                    and (self.selected_subjects is None or principal.subject in self.selected_subjects))
-        return CJAccessFacts(principal, Fact.YES, Fact.YES, Fact.YES if invited else Fact.NO)
+        if invited:
+            return CJAccessFacts(principal, Fact.YES, Fact.YES, Fact.YES)
+        return CJAccessFacts(principal, Fact.YES, Fact.YES, self._roster_active(principal))
 
 
 def trip_configuration(value):
@@ -439,7 +458,7 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
                      existing_display_reads=False,cleanup_subjects=None,demo_dialogue_subjects=None,
                      lio_dialogue_subjects=None,lio_memory_factory=None,lio_calendar_subjects=None,
                      lio_exploration_subjects=None,lio_profile_epoch_reader=None,lio_rich_undo_sources=None,
-                     apple_revocation=None,public_launch_guard=None):
+                     apple_revocation=None,public_launch_guard=None,account_roster=False):
     if os.environ.get('CJ_ENV') != 'local':
         raise CompositionUnavailable('CJ_ENV must explicitly be local')
     if lio_rich_undo_sources is not None and (not lio_exploration_subjects or confirmation_signer is None):
@@ -463,7 +482,8 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
                 raise CompositionUnavailable('local cleanup identity is not approved for the cloud profile')
     keys = StaticPublicKeys({KEY_ID: VerificationKey('RS256', (auth_dir / 'public.pem').read_bytes())})
     config = JWTConfiguration(ISSUER, AUDIENCE, 'RS256', 0)
-    access=base_access=InvitedSubjects(auth_dir/'invited.json')
+    roster_db = database if account_roster else None
+    access=base_access=InvitedSubjects(auth_dir/'invited.json', roster_database=roster_db)
     if account_admission:
         from .local_account_admission_v2 import retired_for
         from cj_auth.account_revocation import AccountRevocationAccess
@@ -494,7 +514,8 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
 
     def message_repository(principal, *, provision=True):
         if message_subjects is not None and principal.subject not in message_subjects:
-            raise CompositionUnavailable('MESSAGE consumer unavailable for this API-only subject')
+            if not (account_roster and base_access._roster_active(principal) is Fact.YES):
+                raise CompositionUnavailable('MESSAGE consumer unavailable for this API-only subject')
         scope = scope_for(principal.issuer, principal.subject)
         connection = (request_scope_connection(database, scope, purpose='legacy_message_preflight')
                       if provision and database.run_context is not None else None)
@@ -647,15 +668,16 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
                                                  max_private_response_bytes=1_000_000),
         resolve_trip=trip, trip_confirmation_validator=local_confirmation if confirmation_signer is None else None,
         trip_confirmation_signer=confirmation_signer)
-    if lio_dialogue_subjects and (not demo_dialogue_subjects or not lio_dialogue_subjects <= demo_dialogue_subjects):
-        raise CompositionUnavailable('Lio subjects must belong to the admitted Demo scope')
-    if lio_calendar_subjects and (type(lio_calendar_subjects) is not frozenset
-            or not lio_dialogue_subjects or not lio_calendar_subjects <= lio_dialogue_subjects):
-        raise CompositionUnavailable('calendar subjects require an explicit admitted Lio consumer')
-    if lio_exploration_subjects and (type(lio_exploration_subjects) is not frozenset
-            or not lio_calendar_subjects or not lio_exploration_subjects<=lio_calendar_subjects):
-        raise CompositionUnavailable('exploration subjects require an explicit calendar/Lio consumer')
-    if demo_dialogue_subjects:
+    if not account_roster:
+        if lio_dialogue_subjects and (not demo_dialogue_subjects or not lio_dialogue_subjects <= demo_dialogue_subjects):
+            raise CompositionUnavailable('Lio subjects must belong to the admitted Demo scope')
+        if lio_calendar_subjects and (type(lio_calendar_subjects) is not frozenset
+                or not lio_dialogue_subjects or not lio_calendar_subjects <= lio_dialogue_subjects):
+            raise CompositionUnavailable('calendar subjects require an explicit admitted Lio consumer')
+        if lio_exploration_subjects and (type(lio_exploration_subjects) is not frozenset
+                or not lio_calendar_subjects or not lio_exploration_subjects<=lio_calendar_subjects):
+            raise CompositionUnavailable('exploration subjects require an explicit calendar/Lio consumer')
+    if demo_dialogue_subjects or account_roster:
         if not account_admission or not database.travel_context or database.run_context is None:
             raise CompositionUnavailable('Demo dialogue requires original Travel and account admission')
         from cj_auth.admission import AdmissionChecker
@@ -672,7 +694,7 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
             return database.message_repository(scope_for(principal.issuer, principal.subject))
 
         def dialogue_binding(subjects):
-            invited = InvitedSubjects(auth_dir/'invited.json', subjects)
+            invited = InvitedSubjects(auth_dir/'invited.json', subjects, roster_database=roster_db)
             checker = AdmissionChecker(verifier, AccountRevocationAccess(invited, retired_for(database)))
 
             def current_checker(tx, scope):
@@ -683,7 +705,7 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
 
         dialogue_boundary, _ = dialogue_binding(demo_dialogue_subjects)
         register_demo_dialogue_routes(app, dialogue_boundary)
-        if lio_dialogue_subjects:
+        if lio_dialogue_subjects or account_roster:
             lio_boundary, lio_checker = dialogue_binding(lio_dialogue_subjects)
             memory_cards = lio_memory_factory(lio_boundary) if lio_memory_factory is not None else None
             if memory_cards is not None:
@@ -692,16 +714,16 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
                 consent_store = ConsentStore(database)
                 memory_cards.consent = consent_store
             calendar_boundary, calendar_checker = (dialogue_binding(lio_calendar_subjects)
-                if lio_calendar_subjects else (None,None))
+                if lio_calendar_subjects or account_roster else (None,None))
             register_lio_dialogue_routes(app, lio_boundary, database.run_repository,
                                          LioTripCards(database, lio_checker), prepare_scope=database._provision_scope,
                                          memory_cards=memory_cards,calendar_boundary=calendar_boundary,
                                          calendar_cards=(LioTripCards(database,calendar_checker,calendar=True)
-                                             if lio_calendar_subjects else None),
+                                             if lio_calendar_subjects or account_roster else None),
                                          # #2657 batch 1: automatic save is abandoned, so the timeline reads no
                                          # `rich.trip_receipt` (what CJ_LIO_TRIP_AUTOSAVE off gave).
                                          trip_receipt_reader=None)
-            if lio_exploration_subjects:
+            if lio_exploration_subjects or account_roster:
                 if lio_profile_epoch_reader is None:
                     raise CompositionUnavailable('native4 requires the current Memory epoch reader')
                 from .lio_exploration_routes import register_lio_exploration_routes
@@ -757,7 +779,7 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
             resolve_run=run_repository,configuration=RunDisplayWireConfiguration(256,200000,400000))
         register_scoped_result_routes(app,reader,history_configuration)
     from .account_cleanup_routes import register_account_cleanup_routes
-    cleanup_access=base_access if cleanup_subjects is None else InvitedSubjects(auth_dir/'invited.json',cleanup_subjects)
+    cleanup_access=base_access if cleanup_subjects is None else InvitedSubjects(auth_dir/'invited.json',cleanup_subjects,roster_database=roster_db)
     register_account_cleanup_routes(app,None if cleanup_runtime is None else cleanup_runtime.gateway(config,keys,cleanup_access),
                                     apple_revocation=apple_revocation)
     from .local_notice import register_public_notice_routes

@@ -83,6 +83,8 @@ def manage(runtime,mode,subject,control,operation,new=None):
                 if pooled is not None and pooled[0]!='retired' and connection.execute(
                         "UPDATE public.cj_signin_pool SET state='retired' WHERE scope=%s",(scope,)).rowcount!=1:
                     raise ValueError('original pool retire unresolved')
+                if connection.execute("SELECT to_regclass('public.cj_account') IS NOT NULL").fetchone()[0]:
+                    connection.execute("UPDATE public.cj_account SET state='erased' WHERE scope=%s AND state<>'erased'",(scope,))
                 target='revoked'
             elif mode=='rotate':
                 if (digest,expiry)==new and revoked is None:return 'active'

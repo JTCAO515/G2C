@@ -46,6 +46,20 @@ ASSEMBLY_MODEL_STREAM_SUBJECTS='CJ_BETA_ASSEMBLY_MODEL_STREAM_SUBJECTS_JSON'
 ASSEMBLY_PROBE_MESSAGE='CJ_BETA_ASSEMBLY_PROBE_MESSAGE_ID'
 DEMO_SUBJECTS='CJ_BETA_DEMO_SUBJECTS_JSON'
 MAX_DEMO_SUBJECTS=256
+# #2563 (ADR-0019, migration 0081): optional DB-backed account roster switch ('off'/'on', default off).
+# Off keeps MAX_DEMO_SUBJECTS=256 and static pool enforcement; on makes public.cj_account authoritative and
+# relegates CJ_BETA_DEMO_SUBJECTS_JSON to an optional internal canary/synthetic override list without the 256 cap.
+ACCOUNT_ROSTER_ENABLED='CJ_ACCOUNT_ROSTER_ENABLED'
+ACCOUNT_ROSTER_SWITCHES=frozenset({ACCOUNT_ROSTER_ENABLED})
+
+
+def account_roster_enabled(environ=None):
+    """True for 'on', False for absent/'off'; any other value raises ValueError (fail closed at load)."""
+    env=os.environ if environ is None else environ
+    value=env.get(ACCOUNT_ROSTER_ENABLED,'off')
+    if value not in ('off','on'):
+        raise ValueError('explicit_account_roster_enabled_on_or_off_required')
+    return value=='on'
 TRANSLATION_INTERNAL_SUBJECTS='CJ_TRANSLATION_INTERNAL_SUBJECTS_JSON'
 NEARBY_INTERNAL_SUBJECTS='CJ_NEARBY_INTERNAL_SUBJECTS_JSON'
 HOTEL_INTERNAL_SUBJECTS='CJ_HOTEL_INTERNAL_SUBJECTS_JSON'
@@ -353,10 +367,10 @@ def load_secret_environment(role,*,root=Path('/run/secrets')):
     expected=SECRET_FILES[role];values={}
     for file,names in expected.items():
         optional=({TYPED_POLICY,TYPED_POLICY_GZIP,TYPED_MESSAGE_SUBJECTS,TAXI_INTERNAL_SUBJECTS,DIDI_MCP_KEY,ECB_INTERNAL_SUBJECTS,
-                   QWEATHER_KEY,VARIFLIGHT_MCP_KEY,'CJ_ME_MEMORY_UPDATES'}|ASSEMBLY_CLEANUP|{CLEANUP_PIN_DESCRIPTIVE_DRIFT}|LIO_SWITCHES|FORMAL_SIGNIN_API|PUBLIC_LAUNCH_GUARD_API if role=='api' and file=='api' else
+                   QWEATHER_KEY,VARIFLIGHT_MCP_KEY,'CJ_ME_MEMORY_UPDATES'}|ASSEMBLY_CLEANUP|{CLEANUP_PIN_DESCRIPTIVE_DRIFT}|LIO_SWITCHES|FORMAL_SIGNIN_API|ACCOUNT_ROSTER_SWITCHES|PUBLIC_LAUNCH_GUARD_API if role=='api' and file=='api' else
                   {MEMORY_RUN_POLICY,MEMORY_RUN_POLICY_GZIP,MODEL_STREAM_SUBJECT,ASSEMBLY_RUN_CREDENTIAL_SUBJECTS,ASSEMBLY_MODEL_STREAM_SUBJECTS,
                    ASSEMBLY_PROBE_MESSAGE,'CJ_BETA_CONFIRMATION_B64',TRANSLATION_INTERNAL_SUBJECTS,
-                   NEARBY_INTERNAL_SUBJECTS,HOTEL_INTERNAL_SUBJECTS,TRANSIT_INTERNAL_SUBJECTS,ROADBOOK_INTERNAL_SUBJECTS,ROADBOOK_PG_CACHE,METRO_NEARBY_INTERNAL_SUBJECTS,MENU_INTERNAL_SUBJECTS,TRANSLATION_TTS_ENABLED,TRANSLATION_IMAGE_LAYOUT_ENABLED}|LIO_SWITCHES|LIO_TRACE_SWITCHES|MODEL_SUPPLIER_KEYS|FORMAL_SIGNIN_WORKER|SIGNIN_ADMIN_WORKER|PUBLIC_LAUNCH_GUARD_WORKER
+                   NEARBY_INTERNAL_SUBJECTS,HOTEL_INTERNAL_SUBJECTS,TRANSIT_INTERNAL_SUBJECTS,ROADBOOK_INTERNAL_SUBJECTS,ROADBOOK_PG_CACHE,METRO_NEARBY_INTERNAL_SUBJECTS,MENU_INTERNAL_SUBJECTS,TRANSLATION_TTS_ENABLED,TRANSLATION_IMAGE_LAYOUT_ENABLED}|LIO_SWITCHES|LIO_TRACE_SWITCHES|MODEL_SUPPLIER_KEYS|FORMAL_SIGNIN_WORKER|SIGNIN_ADMIN_WORKER|ACCOUNT_ROSTER_SWITCHES|PUBLIC_LAUNCH_GUARD_WORKER
                   if role=='worker' and file=='worker' else set())
         perf=PERF_SWITCHES_API if role=='api' and file=='api' else PERF_SWITCHES_WORKER if role=='worker' and file=='worker' else frozenset()
         allowed=names|optional|perf
@@ -497,21 +511,22 @@ def signin_pool_memory():
 
 
 def beta_subjects():
+    roster_on=account_roster_enabled()
     subjects=json.loads(os.environ['CJ_BETA_SUBJECTS_JSON'],object_pairs_hook=reject_duplicates(ValueError,'duplicate_beta_subject_field'))
-    if (type(subjects) is not list or not subjects
+    if (type(subjects) is not list or (not subjects and not roster_on)
             or any(type(s) is not str or re.fullmatch('m4-synthetic-[a-z0-9-]{1,80}',s) is None for s in subjects)
             or len(set(subjects))!=len(subjects)):
         raise ValueError('explicit_unique_beta_synthetic_subjects_required')
     demo=json.loads(os.environ.get(DEMO_SUBJECTS,'[]'))
     # JT's 2026-11-14 P0 regression added one fresh L identity to the existing 205 (206).
-    # #1749: the coordinator raised the bound to 256 on 2026-11-26 under JT's pre-authorization
-    # (external-tester batches, first 5 then 30-50). Not a quota increase: each subject keeps the
-    # existing Demo metering, and only internal-test codes are issued until JT opens external testing.
-    if (type(demo) is not list or len(demo)>MAX_DEMO_SUBJECTS
+    # #1749: the coordinator raised the bound to 256 on 2026-11-26 under JT's pre-authorization.
+    # #2563 (ADR-0019, 0081): when CJ_ACCOUNT_ROSTER_ENABLED=on, public.cj_account is authoritative and
+    # CJ_BETA_DEMO_SUBJECTS_JSON serves only as an internal canary/synthetic override list without the 256 cap.
+    if (type(demo) is not list or (not roster_on and len(demo)>MAX_DEMO_SUBJECTS)
             or any(type(s) is not str or re.fullmatch(r'm4-synthetic-demo-[a-z0-9]{12}',s) is None for s in demo)
             or len(set(demo))!=len(demo)
             or set(demo)!={s for s in subjects if s.startswith('m4-synthetic-demo-')}
-            or demo and not local_database_target()):
+            or (demo or roster_on) and not local_database_target()):
         raise ValueError('explicit HK local demo invitation subjects required')
     return subjects,frozenset(demo)
 
@@ -611,11 +626,11 @@ class Runtime:
         context_path=root/'run.json'
         raw=os.environ['CJ_BETA_RUN_CONTEXT_JSON']
         context_path.write_text(raw)
-        context=load_run_context(context_path,require_active=not demo_subjects)
+        context=load_run_context(context_path,require_active=not (demo_subjects or account_roster_enabled()))
         if context.version!='CJ-LOCAL-RUN@2':raise ValueError('registered_beta_run_context_required')
         next_context=None
         later=()
-        if demo_subjects:
+        if demo_subjects or account_roster_enabled():
             now=datetime.now(timezone.utc).timestamp()
             later=demo_later_periods(context,now);context,next_context=demo_periods(context,now)
         return cls(auth,context,context_path,descriptors,typed_memory,frozenset(subjects),memory_runtime,
@@ -645,14 +660,14 @@ class Runtime:
             ca=None if local else os.environ['CJ_SUPABASE_CA_FILE']
             self._database=SupabaseTestDatabase(os.environ['CJ_SUPABASE_RUNTIME_URI'],ca,run_context=self.context,
                 travel_context=self.typed_memory is not None or self.memory_runtime is not None,
-                needs_context=bool(self.planning_subjects),transaction_guard=runtime_transaction,
+                needs_context=bool(self.planning_subjects) or account_roster_enabled(),transaction_guard=runtime_transaction,
                 pool_size=pool_size,local_socket=local)
         return self._database
 
     def apple_revocation(self):
         """#2408: the confirmed-deletion hook handing an Apple code to the signer, only while the API offers `apple`."""
         from . import formal_signin
-        if not self.demo_subjects or 'apple' not in formal_signin.enabled_methods():return None
+        if not (self.demo_subjects or account_roster_enabled()) or 'apple' not in formal_signin.enabled_methods():return None
         return formal_signin.forward_apple_revocation
 
     def app(self):
@@ -687,9 +702,10 @@ class Runtime:
             cleanup=assembly_cleanup(database)
         elif ASSEMBLY_CLEANUP & os.environ.keys():
             raise ValueError('cleanup_requires_explicit_assembly_pair')
+        roster_on=account_roster_enabled()
         lio_memory_factory=None
         lio_profile_epoch_reader=None
-        if self.demo_subjects:
+        if self.demo_subjects or roster_on:
             from cj_api.lio_memory_routes import LioMemoryCards
             from cj_api.local_lio_memory import lio_candidates
             from cj_memory.epoch_projection import CurrentScopeEpochReader
@@ -719,7 +735,8 @@ class Runtime:
             lio_exploration_subjects=self.demo_subjects or None,
             lio_profile_epoch_reader=lio_profile_epoch_reader,
             lio_rich_undo_sources=lio_undo_sources,apple_revocation=self.apple_revocation(),
-            public_launch_guard=PublicLaunchGuardRuntime(cost_ledger_path=DEFAULT_COST_LEDGER_PATH))
+            public_launch_guard=PublicLaunchGuardRuntime(cost_ledger_path=DEFAULT_COST_LEDGER_PATH),
+            account_roster=roster_on)
         if self.typed_memory is not None:
             import logging
             from cj_api.local_lio_memory import pilot_write_configuration,require_pilot_write_configuration
@@ -741,11 +758,12 @@ class Runtime:
             register_local_structured_read_routes(app,database=database,auth_dir=self.auth,
                 selected_subjects=planning)
             register_assembly_erasure(app,database,self.auth,cleanup,planning)
-        if self.demo_subjects:
+        if self.demo_subjects or roster_on:
             # #2846: the trip reminder read, for the same subjects as the rich trip read; 404 unless
             # CJ_LIO_TRIP_REMINDERS=1 at request time.
             from cj_trip.local_reminder_read import register_local_reminder_routes
-            register_local_reminder_routes(app,database=database,auth_dir=self.auth,selected_subjects=self.demo_subjects)
+            register_local_reminder_routes(app,database=database,auth_dir=self.auth,
+                selected_subjects=None if roster_on else self.demo_subjects)
             from .demo_login import register_demo_login
             register_demo_login(app)
 

@@ -1,7 +1,7 @@
 """Finish the 5 Hong Kong memory erasures stuck at business/message (R lane #3029; plan
 coord/notes/r-recovery-5-erasures-plan.md, approved by the coordinator 1024). B segment.
 
-Runs inside the live g2c-beta-api-1 container on the pinned image (S27.10, Refs #3650; PINNED_SOURCES): deploy/release-tools/memory-erasure-recover.py sends
+Runs inside the live g2c-beta-api-1 container on the pinned image (S27.11, Refs #2563; PINNED_SOURCES): deploy/release-tools/memory-erasure-recover.py sends
 it on stdin to `python -B -` behind a prelude of three assignments built on the host:
 
   API_IMAGE  the image id of g2c-beta-api-1 (printed back, never trusted)
@@ -44,7 +44,7 @@ ready (a worker holds the account) nothing is written for that operation and the
 
 Image: ARGUMENTS["image"] (the wrapper's --image, required with --execute) must equal API_IMAGE, the image id of the
 running container, before any file or database access; else REFUSED image_mismatch. The pinned sources are
-checked next (PINNED_SOURCES = S27_10_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
+checked next (PINNED_SOURCES = S27_11_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
 needs this pin re-reviewed (#3304): deploy/release-tools/check-erasure-recover-pins.py compares it with any commit or image.
 
 Dry run (no --execute) is read only: one REPEATABLE READ READ ONLY snapshot per operation as cj_local_cleanup. Row
@@ -312,7 +312,21 @@ S27_10_SOURCES = {
     **S27_9_SOURCES,
     'deploy/hk/checkpoint.py': '7f7c09b09af9c9075f667db0b1b9d886a1085b775da7bc64fe1c4ae65b2ef723',
 }
-PINNED_SOURCES = S27_10_SOURCES
+# #3304: S27.11 (Refs #2563, ADR-0019, migration 0081): registers cj_account in business/signin-identities (same
+# cleanup target inventory), adds cj_account_provisioner to checkpoint.py clean-cluster check, adds default-off
+# CJ_ACCOUNT_ROSTER_ENABLED support in configuration.py, supabase_test_database.py, local_account_admission_v2.py,
+# and local_app.py.
+S27_11_REGISTRY_SHA256 = 'c665806d187887372ac85a872f2d5fa26a76edb4ce04a6c3be7943e60d65d0ea'
+S27_11_SOURCES = {
+    **S27_10_SOURCES,
+    'backend/storage-registry.json': S27_11_REGISTRY_SHA256,
+    'backend/cj_api/local_account_admission_v2.py': '493d30a5eb63bdd2183cace59c1ef6c4c2a8c49332cfd43d27783aa9e369e802',
+    'backend/cj_api/local_app.py': 'b35bc4daa69064a689a01a6e109ee67f8d5b6f568cabdc7bd1ef1ba57f6eb4e2',
+    'backend/cj_api/supabase_test_database.py': 'ee024c6cab4986f9b12aa2537e9f45867f1414ce7cbb593e32f1750cbc9805f2',
+    'deploy/hk/checkpoint.py': 'a9c04f55ff974928288f3cd886973b4fd51293aa08d9efa6b165284ba727aee5',
+    'deploy/hk/configuration.py': '78bad948dd2c482c398d5f2a4fa9875673d2eadc0171a0dd75fe959791476212',
+}
+PINNED_SOURCES = S27_11_SOURCES
 
 
 class Refused(Exception):

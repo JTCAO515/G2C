@@ -29,7 +29,10 @@ HK_NOLOGIN_ROLES=('cj_ops_console','cj_signin_worker','cj_signin_admin','cj_ops_
 # (function, owner, the one role that may execute it). The image schema is a --no-owner dump, so a restore would
 # leave the function owned by the restoring superuser (RLS bypassed, owner EXECUTE back): apply_data resets owner and
 # ACL in the same transaction and require_definer_functions proves them after every restore and upgrade.
-DEFINER_FUNCTIONS={66:('public.cj_signin_admin_find_email(text)','cj_signin_email_match','cj_signin_admin')}
+DEFINER_FUNCTIONS={
+    66:('public.cj_signin_admin_find_email(text)','cj_signin_email_match','cj_signin_admin'),
+    81:('public.cj_account_provision_dynamic(text,timestamptz)','cj_account_provisioner','cj_signin_worker'),
+}
 DEFINER_SEARCH_PATH=['search_path=pg_catalog, public, pg_temp']
 
 
@@ -59,19 +62,20 @@ def application_roles():
     """
     roles=[];migrations=migrate.load()
     for migration in migrations:
-        roles+=re.findall(r'^CREATE ROLE cj_(?:m1_runtime|local_cleanup|ops_console|signin_worker|signin_admin|signin_email_match|ops_metrics_ro|ops_feedback_ro)\b[^\n]*;', (migrate.ROOT/migration['file']).read_text(),re.M)
+        roles+=re.findall(r'^CREATE ROLE cj_(?:m1_runtime|local_cleanup|ops_console|signin_worker|signin_admin|signin_email_match|ops_metrics_ro|ops_feedback_ro|account_provisioner)\b[^\n]*;', (migrate.ROOT/migration['file']).read_text(),re.M)
     # The expected set follows the migrations actually loaded (a chain cut before 0058 has two).
     versions={m['version'] for m in migrations}
     expected=(['cj_m1_runtime','cj_local_cleanup']+(['cj_ops_console'] if 58 in versions else [])
               +(['cj_signin_worker'] if 63 in versions else [])+(['cj_signin_admin','cj_signin_email_match'] if 66 in versions else [])
-              +(['cj_ops_metrics_ro','cj_ops_feedback_ro'] if 80 in versions else []))
+              +(['cj_ops_metrics_ro','cj_ops_feedback_ro'] if 80 in versions else [])
+              +(['cj_account_provisioner'] if 81 in versions else []))
     if [line.split()[2] for line in roles]!=expected:raise ValueError('exact_committed_application_roles_required')
     out=[]
     for line in roles:
         if line.startswith(tuple(f'CREATE ROLE {role} ' for role in HK_NOLOGIN_ROLES)):
             if line.count(' LOGIN ')!=1:raise ValueError('exact_committed_application_roles_required')
             line=line.replace(' LOGIN ',' NOLOGIN ')
-        elif line.startswith('CREATE ROLE cj_signin_email_match ') and (' NOLOGIN ' not in line or ' LOGIN ' in line):
+        elif line.startswith(('CREATE ROLE cj_signin_email_match ','CREATE ROLE cj_account_provisioner ')) and (' NOLOGIN ' not in line or ' LOGIN ' in line):
             raise ValueError('exact_committed_application_roles_required')
         out.append(line)
     return out

@@ -181,8 +181,13 @@ def load_worker(environ=os.environ,*,connect=None,mailer=None):
         if name not in environ:continue
         if re.fullmatch('[1-9][0-9]{0,5}',environ[name]) is None:raise ValueError('explicit formal sign-in daily cap required')
         daily[field]=int(environ[name])
+    from .configuration import account_roster_enabled
+    from cj_usage.authorization_deadlines import deadline
+    roster_on=account_roster_enabled(environ)
     configuration=core.Configuration(methods,admission,frozenset(allowlist),
-                                     _key(environ,IDENTITY_KEY_ENV),_key(environ,CODE_KEY_ENV),profiles,**daily)
+                                     _key(environ,IDENTITY_KEY_ENV),_key(environ,CODE_KEY_ENV),profiles,
+                                     dynamic_accounts=roster_on,
+                                     account_expires_at=deadline('hk_demo') if roster_on else None,**daily)
     log=lambda line:print(line,file=sys.stderr,flush=True)
     formal=core.FormalSignin(configuration,connect,mailer,log=log)
     formal.apple_revocation=load_revocation(environ,methods,profiles,configuration,connect,log)
@@ -223,13 +228,18 @@ _FORMAL_ACCOUNT="""SELECT demo_invite_digest,
         WHERE p.scope=cj_message_scope.scope AND p.version='message-travel.1') FOR SHARE"""
 
 
-def _session(runtime,scope):
-    """Sign ACCOUNT-session.1 for a bound pool account through the Demo row (expiry, floor, revocation)."""
+def _session(runtime,scope,formal=None):
+    """Sign ACCOUNT-session.1 for a bound pool or active cj_account row through the Demo row (expiry, floor, revocation)."""
     from . import demo_login
+    from .configuration import account_roster_enabled
     subject=scope.rpartition(':')[2]
-    if scope!=scope_for(ISSUER,subject) or subject not in runtime.demo_subjects:
+    if scope!=scope_for(ISSUER,subject):
         print('ACCOUNT_POOL_SUBJECT_NOT_LISTED',file=sys.stderr,flush=True)
         return None
+    if subject not in runtime.demo_subjects:
+        if not account_roster_enabled() or formal is None or not formal.account_active(scope):
+            print('ACCOUNT_POOL_SUBJECT_NOT_LISTED',file=sys.stderr,flush=True)
+            return None
     with runtime.database().connect(scope) as connection:
         row=connection.execute(_FORMAL_ACCOUNT,(scope,)).fetchone()
         if row is None:return None
@@ -272,7 +282,7 @@ def password_command(runtime,formal,value):
     except core.Denied:return dict(outcome='denied')
     except core.NotOpen:return dict(outcome='not_open')
     except core.Unavailable:return dict(outcome='unavailable')
-    grant=_session(runtime,scope)
+    grant=_session(runtime,scope,formal=formal)
     return dict(outcome='grant',grant=grant) if grant is not None else dict(outcome='unavailable')
 
 
@@ -398,7 +408,7 @@ def command(runtime,formal,value):
     except core.NotOpen:return dict(outcome='not_open')
     except core.LinkRequired as link:return dict(outcome='link',challenge_id=link.challenge_id,expires_at=link.expires_at)
     except core.Unavailable:return dict(outcome='unavailable')
-    grant=_session(runtime,scope)
+    grant=_session(runtime,scope,formal=formal)
     return dict(outcome='grant',grant=grant) if grant is not None else dict(outcome='unavailable')
 
 
