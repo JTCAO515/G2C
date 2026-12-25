@@ -32,6 +32,7 @@ struct LioHotelOffersView: View {
     let language: LioLanguage
     let finder: LioHotelFinder
     var commerceHotelEnabled: Bool = LioHotelL2Feature.isEnabled()
+    var previewModeEnabled: Bool = LioCommercePreviewModeFeature.isEnabled()
     @State private var city = ""
     @State private var landmark = ""
     @State private var checkIn = Date()
@@ -45,6 +46,7 @@ struct LioHotelOffersView: View {
     @State private var bookingNotice: String?
     @State private var safariTarget: LioSafariDestination?
     @State private var l2CheckoutTarget: LioHotelOffer?
+    @State private var previewL2Target: LioHotelOffer?
     /// Back to Hotel (#1573): set only when `G2CShowCardEnabled` is on, so the button is hidden otherwise.
     @Environment(\.lioReturnHotelStore) private var returnHotelStore
     @Environment(\.lioReturnHotelModel) private var returnHotelModel
@@ -57,10 +59,12 @@ struct LioHotelOffersView: View {
     /// `city` fills the city field when a route opens the page (#1724); `checkIn` and `nights` come from the
     /// travel profile (#1739). Nothing is searched until the traveller taps search.
     init(language: LioLanguage, finder: LioHotelFinder, city: String = "", checkIn: LioTripDay? = nil,
-         nights: Int? = nil, commerceHotelEnabled: Bool = LioHotelL2Feature.isEnabled()) {
+         nights: Int? = nil, commerceHotelEnabled: Bool = LioHotelL2Feature.isEnabled(),
+         previewModeEnabled: Bool = LioCommercePreviewModeFeature.isEnabled()) {
         self.language = language
         self.finder = finder
         self.commerceHotelEnabled = commerceHotelEnabled
+        self.previewModeEnabled = previewModeEnabled
         _city = State(initialValue: city)
         if let checkIn {
             let start = checkIn.start(in: LioHotelSearch.calendar.timeZone)
@@ -113,6 +117,10 @@ struct LioHotelOffersView: View {
         ScrollViewReader { reader in
             ScrollView {
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
+                    if commerceHotelEnabled && previewModeEnabled {
+                        LioCommercePreviewBanner(language: language)
+                        previewL2EntryCard
+                    }
                     form
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.md) { results }
                         .id(Self.resultsAnchor)
@@ -163,7 +171,43 @@ struct LioHotelOffersView: View {
                 LioHotelL2CheckoutSheet(language: language, offer: offer, initialQuote: quote)
             }
         }
+        .sheet(item: $previewL2Target) { offer in
+            LioHotelL2CheckoutSheet(
+                language: language,
+                offer: offer,
+                initialQuote: LioCommercePreviewData.demoHotelL2Quote(for: offer),
+                isPreviewMode: true
+            )
+        }
         .lioInAppSafari(item: $safariTarget, language: language)
+    }
+
+    private var previewL2EntryCard: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            Text(language.text("Supplier-hosted booking preview", "站内 L2 预订流程预览"))
+                .font(.subheadline.weight(.semibold))
+            Text(language.text(
+                "Inspect the full price breakdown, cancellation terms, App Store 3.1.3(e) MoR notice, and simulated booking confirmation without charging.",
+                "无需实时供应商报价，可完整预览含税明细、退改摘要、App Store 3.1.3(e) 收款披露与模拟确认预订交互。"
+            ))
+            .font(.caption)
+            .foregroundStyle(LioTheme.inkSecondary)
+            .fixedSize(horizontal: false, vertical: true)
+            Button {
+                previewL2Target = LioCommercePreviewData.demoHotelOffer
+            } label: {
+                Label(
+                    language.text("Preview L2 booking flow", "预览 L2 预订流程"),
+                    systemImage: "lock.shield"
+                )
+                .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(LioSecondaryButtonStyle())
+            .accessibilityIdentifier("lio.hotel-search.preview-l2-entry")
+        }
+        .padding(LioTheme.Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
     }
 
     // MARK: - Form
@@ -369,6 +413,18 @@ struct LioHotelOffersView: View {
                     .accessibilityIdentifier("lio.hotel-search.book.badge")
                 }
                 if stacked { Spacer(minLength: 0) }
+            }
+            if commerceHotelEnabled && previewModeEnabled && offer.l2Quote == nil {
+                Button {
+                    previewL2Target = offer
+                } label: {
+                    Label(
+                        language.text("Preview L2 booking", "预览 L2 预订"),
+                        systemImage: "eye"
+                    )
+                }
+                .buttonStyle(LioSecondaryButtonStyle())
+                .accessibilityIdentifier("lio.hotel-search.preview-l2")
             }
             if let returnHotelStore {
                 // Its own row: "Show the driver" and "Book" already fill the width in English (hotel line).
