@@ -751,10 +751,11 @@ class Runtime:
                     return False
 
             def lio_memory_factory(boundary):
-                candidates=lio_candidates(
+                candidates=(lio_candidates(
                     database, boundary, self.demo_subjects, wrapped_typed_memory, scopes=title_scopes,
-                    roster_check=_roster_subject_active if roster_on else None,
-                    template_subject=template)
+                    roster_check=_roster_subject_active, template_subject=template)
+                    if roster_on else
+                    lio_candidates(database, boundary, self.demo_subjects, wrapped_typed_memory, scopes=title_scopes))
                 return LioMemoryCards(candidates.collection,candidates.current,read_present=candidates.messages_with_candidates)
 
         # #2657 batch 1: automatic save is abandoned, so the v4 undo routes for its receipts are never registered

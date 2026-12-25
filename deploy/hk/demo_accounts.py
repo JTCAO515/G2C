@@ -86,8 +86,9 @@ def manage(runtime,mode,subject,control,operation,new=None):
                 if connection.execute("SELECT to_regclass('public.cj_account') IS NOT NULL").fetchone()[0]:
                     row_state=connection.execute("SELECT state FROM public.cj_account WHERE scope=%s FOR UPDATE",(scope,)).fetchone()
                     if row_state is None:
-                        raise ValueError('original account roster row missing')
-                    if row_state[0]!='erased' and connection.execute(
+                        if pooled is not None:
+                            raise ValueError('original account roster row missing')
+                    elif row_state[0]!='erased' and connection.execute(
                             "UPDATE public.cj_account SET state='erased' WHERE scope=%s AND state<>'erased'",(scope,)).rowcount!=1:
                         raise ValueError('original account roster erase unresolved')
                 target='revoked'

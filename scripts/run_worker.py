@@ -529,8 +529,12 @@ def run_once(database, model, auth_dir, *, memory_configuration=None,memory_conf
         if not database.travel_context or not database.trip_context or database.edit_configuration is not None:
             raise CompositionUnavailable('explicit formal/travel worker required, separate from scoped edit')
     active_roster_subjects = roster_subjects if account_roster else None
-    pending_scopes=(scopes(database,auth_dir,roster_subjects=active_roster_subjects) if delivery_scan is None
-                    else delivery_scan.pending(database,auth_dir,roster_subjects=active_roster_subjects))
+    if delivery_scan is None:
+        pending_scopes = (scopes(database,auth_dir) if active_roster_subjects is None
+                          else scopes(database,auth_dir,roster_subjects=active_roster_subjects))
+    else:
+        pending_scopes = (delivery_scan.pending(database,auth_dir) if active_roster_subjects is None
+                          else delivery_scan.pending(database,auth_dir,roster_subjects=active_roster_subjects))
     if not pending_scopes and background_jobs is None: return []
     if database.run_context is None:
         raise CompositionUnavailable('explicit run context required before execution')
@@ -547,10 +551,12 @@ def run_once(database, model, auth_dir, *, memory_configuration=None,memory_conf
     roster_db = database if account_roster else None
     account_checker_builder = None
     if formal_memory_configuration is None and not account_admission:
-        checker = checker_for(Path(auth_dir), roster_database=roster_db)
+        checker = (checker_for(Path(auth_dir)) if roster_db is None
+                   else checker_for(Path(auth_dir), roster_database=roster_db))
     elif real_services is not None and account_admission:
         from cj_api.local_account_admission_v2 import retired_for
-        account_checker_builder = checker_factory_for(Path(auth_dir), roster_database=roster_db)
+        account_checker_builder = (checker_factory_for(Path(auth_dir)) if roster_db is None
+                                   else checker_factory_for(Path(auth_dir), roster_database=roster_db))
         checker = account_checker_builder(retired_for(database))
     else:
         from cj_api.local_account_admission_v2 import account_checker_for

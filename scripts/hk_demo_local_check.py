@@ -295,11 +295,13 @@ def clear_autosave_audit(db):
             signin=('cj_signin_password',)+signin  # 0065: references the pool, cleared first
         if db.execute("SELECT to_regclass('public.cj_signin_staff_audit')").fetchone()[0] is not None:
             signin=('cj_signin_staff_audit',)+signin  # 0066: references the pool, cleared first
+        if db.execute("SELECT to_regclass('public.cj_account')").fetchone()[0] is not None:
+            signin=('cj_account',)+signin  # 0081: non-empty cj_account refuses down/0081
         if any(db.execute(f'SELECT count(*) FROM public.{table}').fetchone()[0] for table in signin):
             try:  # same rule as 0061 below: prove 0063 down refuses before clearing (#1883)
                 with db.transaction():migrate.down(db,migrate.load(),62)
             except psycopg.errors.RaiseException as exc:
-                assert any(f'{name} down refused' in str(exc) for name in ('formal_signin','signin_password','signin_admin','signin_admin_actions'))
+                assert any(f'{name} down refused' in str(exc) for name in ('formal_signin','signin_password','signin_admin','signin_admin_actions','cj_account_roster'))
             else:raise AssertionError('0063/0065 down dropped formal sign-in records or pool accounts')
             assert migrate.applied(db)[-1]>=63
             for table in signin:

@@ -555,7 +555,7 @@ class RealTools:
         if type(buffered_streaming_subjects) is not frozenset or not buffered_streaming_subjects<=services.subjects:
             raise ValueError('explicit invited buffered streaming subjects required')
         self.buffered_streaming_scopes=frozenset(scope_for(ISSUER,subject) for subject in buffered_streaming_subjects)
-        self.account_roster=services.account_roster
+        self.account_roster=bool(getattr(services,'account_roster',False))
         self.controlled_probe=controlled_probe
         self.tool_evidence=tool_evidence
         self.visitor_catalogue_directory=(Path(sys.prefix)/'share/g2c/visitor/entries'
@@ -573,8 +573,17 @@ class RealTools:
 
     def is_buffered_streaming(self,scope):
         return scope in self.buffered_streaming_scopes or (
-            self.account_roster and self.services._roster_demo_scope(scope)
+            bool(getattr(self,'account_roster',False)) and self._is_roster_demo(scope)
         )
+
+    def _is_national(self,scope):
+        if hasattr(self.services,'is_national_scope'):
+            return self.services.is_national_scope(scope)
+        from .local_app import ISSUER,scope_for
+        return scope in {scope_for(ISSUER,s) for s in self.services.national_subjects}
+
+    def _is_roster_demo(self,scope):
+        return hasattr(self.services,'_roster_demo_scope') and self.services._roster_demo_scope(scope)
 
     def _registrations(self):
         model=Registration('model',self._model_input)
@@ -637,7 +646,7 @@ class RealTools:
                            endpoint=ENDPOINT,parameters=PARAMETERS))
         frozen=json.loads(raw);metadata={};budget=self.services.model.authorization
         def bind(operation,guard):
-            if not self.services.is_national_scope(operation.binding.scope):
+            if not self._is_national(operation.binding.scope):
                 raise BudgetUnknown('nationwide resolution is not enabled for this scope')
             def admitted():
                 self.services.require_scope(operation.binding.scope)
@@ -706,7 +715,7 @@ class RealTools:
         # BudgetUnknown; a profile that cannot is skipped here, before any operation.
         limits=getattr(getattr(worker,'budget_exit',None),'output_limits',None)
         eligible=(place_check_enabled(binding.scope)
-                  and self.services.is_national_scope(binding.scope)
+                  and self._is_national(binding.scope)
                   and type(limits) is dict and type(limits.get('tool')) is int and limits['tool']>=PLACE_CHECK_OUTPUT_LIMIT)
         if eligible:
             try:self.services.require_scope(binding.scope)
@@ -1078,7 +1087,7 @@ class RealTools:
         return InvocationInput(raw,None,bind,_receipt(metadata),on_settled=settlement)
 
     def _require_national(self,scope):
-        if not self.services.is_national_scope(scope):
+        if not self._is_national(scope):
             raise BudgetUnknown('national tools not enabled for this original identity')
 
     def _visitor_input(self,argument):
@@ -1394,7 +1403,7 @@ class RealTools:
         messages=list(messages);seen=set()
         city=lio_city
         from .local_app import ISSUER,scope_for
-        national=lio_locale is not None and self.services.is_national_scope(binding.scope)
+        national=lio_locale is not None and self._is_national(binding.scope)
         tool_limit=MAX_TOOLS_PER_RUN-(1 if national and city is not None else 0)
         system = TOOL_SYSTEM
         weather_day = None
@@ -1416,7 +1425,7 @@ class RealTools:
             # W2-1 (#1727): the answer layout is fixed before the first text; off (flat) writes nothing.
             from .lio_answer_layout import answer_layout,prompt_layout
             subject=next((s for s in self.services.demo_subjects if scope_for(ISSUER,s)==binding.scope),None)
-            if subject is None and self.services._roster_demo_scope(binding.scope):
+            if subject is None and self._is_roster_demo(binding.scope):
                 subject=binding.scope.rpartition(':')[2]
             # Only the worker's answer path commits and reads it (`lio_layout=True`); any other caller
             # (the exploration answer) neither receives a LioLayout chunk nor the one-screen prompt.
