@@ -745,7 +745,9 @@ class Runtime:
                             "AND (expires_at IS NULL OR expires_at>clock_timestamp())",
                             (scope,),
                         ).fetchone() is not None
-                except Exception:
+                except Exception as exc:
+                    logging.getLogger('cj_usage.audit').warning(
+                        'ACCOUNT_ROSTER_LOOKUP_FAILED error_type=%s', type(exc).__name__)
                     return False
 
             def lio_memory_factory(boundary):

@@ -195,6 +195,115 @@ def test_real_services_and_tools_accept_empty_roster_with_account_roster(monkeyp
     assert tools.is_buffered_streaming(dyn_scope) is True
     assert tools.is_buffered_streaming(sus_scope) is False
 
+    # R2-P1-2: national checks, city_input bind, place_check, tool limit reservation, and answer_layout for dynamic account.
+    from cj_usage.metered_exit import BudgetUnknown
+    tools._require_national(dyn_scope)
+    with pytest.raises(BudgetUnknown):
+        tools._require_national(sus_scope)
+
+    city_input = tools._city_input({'query': '上海', 'normalized_name': '上海市', 'province': '上海市'})
+    city_input.bind_operation(SimpleNamespace(binding=SimpleNamespace(scope=dyn_scope)), lambda: None)
+    with pytest.raises(BudgetUnknown):
+        city_input.bind_operation(SimpleNamespace(binding=SimpleNamespace(scope=sus_scope)), lambda: None)
+
+    from cj_api import lio_place_check
+    monkeypatch.setattr(lio_place_check, 'place_check_enabled', lambda scope: True)
+    seen_streams = []
+    fake_worker = SimpleNamespace(
+        budget_exit=SimpleNamespace(output_limits={'tool': 4096}),
+        _registered_stream=lambda b, *a: seen_streams.append(b.scope) or iter(('[]',)),
+    )
+    tools.place_check(fake_worker, SimpleNamespace(scope=dyn_scope), ['外滩'], '310000')
+    assert seen_streams == [dyn_scope]
+    tools.place_check(fake_worker, SimpleNamespace(scope=sus_scope), ['外滩'], '310000')
+    assert seen_streams == [dyn_scope]
+
+    # Dynamic subject flows into answer_layout and gets national=True (tool_limit reduced by 1 when city is present).
+    from cj_api import lio_answer_layout
+    seen_layout = []
+    seen_prompts = []
+    seen_inputs = []
+    monkeypatch.setattr(lio_answer_layout, 'answer_layout',
+                        lambda subject, question: seen_layout.append(subject) or None)
+    fake_model.stream = lambda *a, **kw: iter(())
+    fake_worker.lio_planning = None
+    fake_worker.provider = fake_model
+    fake_worker._model_history = lambda b, msgs, sys_text, **kw: seen_prompts.append(sys_text)
+    fake_worker._registered_stream = lambda b, step, prof, arg: seen_inputs.append(arg) or (x for x in ())
+    list(tools.answer(
+        fake_worker,
+        SimpleNamespace(scope=dyn_scope, run_id='r1'),
+        [{'role': 'user', 'content': '上海天气'}],
+        lio_locale='zh',
+        lio_city=SimpleNamespace(name='上海市', adcode='310000'),
+        lio_layout=True,
+    ))
+    assert seen_layout == ['m4-synthetic-demo-dyn000000001']
+    assert seen_inputs[0].national is True
+    # Confirm national=True selects the national no-destination prompt branch when city is None.
+    list(tools.answer(
+        fake_worker,
+        SimpleNamespace(scope=dyn_scope, run_id='r2'),
+        [{'role': 'user', 'content': '你好'}],
+        lio_locale='zh',
+        lio_city=None,
+        lio_layout=False,
+    ))
+    assert seen_inputs[-1].national is True
+    assert 'No destination is confirmed' in seen_prompts[-1]
+
+
+def test_epoch_projection_project_supports_dynamic_template_subject(monkeypatch):
+    from contextlib import nullcontext
+    from cj_memory import epoch_projection
+    from cj_memory.epoch_projection import CurrentScopeEpochReader
+    from cj_memory.runtime import RuntimeDenied
+    from cj_memory.typed_local import TypedConfiguration
+    from cj_message.auth_boundary import HistoryReadContext
+
+    tpl = 'm4-synthetic-demo-template0001'
+    dyn = 'm4-synthetic-demo-dynamic00001'
+    dyn_scope = f'local:https://local.g2c.invalid:{dyn}'
+    profile = dict(subjects=['self'], extents=['long_term'], context_ids=[], slots={
+        'travel.pace': dict(kind='preference', collection_allowed=True, semantic_resolved=True)})
+    typed = TypedConfiguration.from_bytes(json.dumps(dict(
+        version='local-memory-typed.1',
+        collection=dict(version='local-memory-policy.1', expires_at='2099-12-31T00:00:00Z',
+                        profiles={tpl: profile}),
+        travel_contexts={tpl: []},
+    )).encode())
+
+    class FakeRepo:
+        def __init__(self, *a, **kw):
+            pass
+
+        def transaction(self):
+            return nullcontext(SimpleNamespace(lock_scope=lambda: 7))
+
+    monkeypatch.setattr(epoch_projection, 'Repository', FakeRepo)
+    import threading
+    from cj_message import auth_boundary
+    ctx = auth_boundary.HistoryReadContext(
+        _principal(dyn), dyn_scope, None,
+        _guard=lambda: None, _factory=auth_boundary._HISTORY_CONTEXT_FACTORY,
+    )
+    ctx.require_lio_projection = lambda: None
+    receipt = SimpleNamespace(conversation_id='c1', generation='g1', message_id='m1', run_id='r1', sequence=1)
+    ctx.query_lio_message = lambda mid: SimpleNamespace(receipt=receipt)
+    binding = SimpleNamespace(scope=dyn_scope, conversation_id='c1', generation='g1',
+                              message_id='m1', run_id='r1', message_sequence=1)
+    tok = auth_boundary._ACTIVE_HISTORY_CONTEXT.set(ctx)
+    try:
+        reader = CurrentScopeEpochReader.for_api(SimpleNamespace(connect=lambda s: nullcontext(None)),
+                                                 typed, template_subject=tpl)
+        assert reader.project(ctx, binding, lambda epoch: f'epoch:{epoch}'.encode(), max_result_bytes=64) == b'epoch:7'
+
+        no_template = CurrentScopeEpochReader.for_api(SimpleNamespace(connect=lambda s: nullcontext(None)), typed)
+        with pytest.raises(RuntimeDenied):
+            no_template.project(ctx, binding, lambda epoch: b'x', max_result_bytes=64)
+    finally:
+        auth_boundary._ACTIVE_HISTORY_CONTEXT.reset(tok)
+
 
 def test_application_release_host_lifts_256_cap_when_roster_enabled():
     from pathlib import Path

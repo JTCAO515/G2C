@@ -637,9 +637,7 @@ class RealTools:
                            endpoint=ENDPOINT,parameters=PARAMETERS))
         frozen=json.loads(raw);metadata={};budget=self.services.model.authorization
         def bind(operation,guard):
-            from .local_app import ISSUER,scope_for
-            admitted_scopes={scope_for(ISSUER,s) for s in self.services.national_subjects}
-            if operation.binding.scope not in admitted_scopes:
+            if not self.services.is_national_scope(operation.binding.scope):
                 raise BudgetUnknown('nationwide resolution is not enabled for this scope')
             def admitted():
                 self.services.require_scope(operation.binding.scope)
@@ -708,7 +706,7 @@ class RealTools:
         # BudgetUnknown; a profile that cannot is skipped here, before any operation.
         limits=getattr(getattr(worker,'budget_exit',None),'output_limits',None)
         eligible=(place_check_enabled(binding.scope)
-                  and binding.scope in {scope_for(ISSUER,s) for s in self.services.national_subjects}
+                  and self.services.is_national_scope(binding.scope)
                   and type(limits) is dict and type(limits.get('tool')) is int and limits['tool']>=PLACE_CHECK_OUTPUT_LIMIT)
         if eligible:
             try:self.services.require_scope(binding.scope)
@@ -1080,8 +1078,7 @@ class RealTools:
         return InvocationInput(raw,None,bind,_receipt(metadata),on_settled=settlement)
 
     def _require_national(self,scope):
-        from .local_app import ISSUER,scope_for
-        if scope not in {scope_for(ISSUER,s) for s in self.services.national_subjects}:
+        if not self.services.is_national_scope(scope):
             raise BudgetUnknown('national tools not enabled for this original identity')
 
     def _visitor_input(self,argument):
@@ -1397,7 +1394,7 @@ class RealTools:
         messages=list(messages);seen=set()
         city=lio_city
         from .local_app import ISSUER,scope_for
-        national=lio_locale is not None and binding.scope in {scope_for(ISSUER,s) for s in self.services.national_subjects}
+        national=lio_locale is not None and self.services.is_national_scope(binding.scope)
         tool_limit=MAX_TOOLS_PER_RUN-(1 if national and city is not None else 0)
         system = TOOL_SYSTEM
         weather_day = None
@@ -1419,6 +1416,8 @@ class RealTools:
             # W2-1 (#1727): the answer layout is fixed before the first text; off (flat) writes nothing.
             from .lio_answer_layout import answer_layout,prompt_layout
             subject=next((s for s in self.services.demo_subjects if scope_for(ISSUER,s)==binding.scope),None)
+            if subject is None and self.services._roster_demo_scope(binding.scope):
+                subject=binding.scope.rpartition(':')[2]
             # Only the worker's answer path commits and reads it (`lio_layout=True`); any other caller
             # (the exploration answer) neither receives a LioLayout chunk nor the one-screen prompt.
             layout=answer_layout(subject,question) if lio_layout else None

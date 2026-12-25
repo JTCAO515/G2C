@@ -324,7 +324,7 @@ S27_11_SOURCES = {
     'backend/cj_api/local_app.py': '70c0178e525069681af26ace69ca4a4bf4638fa4ab6ec46e4b8e4b9134e5d714',
     'backend/cj_api/supabase_test_database.py': '6d03de7f1c11d6de6a825c59fcc2007f0191c15829cc724de19cb6a174ca417e',
     'deploy/hk/checkpoint.py': 'a9c04f55ff974928288f3cd886973b4fd51293aa08d9efa6b165284ba727aee5',
-    'deploy/hk/configuration.py': '13ff976c085d35294f6730720b22576dbbe4dfd2cc1be1c578f4271e099f66b4',
+    'deploy/hk/configuration.py': '28ce00be5279c10fa48d908decebaf56f22f41afc61195b468c916f40a9f5fa5',
 }
 PINNED_SOURCES = S27_11_SOURCES
 
