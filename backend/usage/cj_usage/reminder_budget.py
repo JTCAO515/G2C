@@ -11,7 +11,7 @@ import re
 from zoneinfo import ZoneInfo
 
 from .authorization_budget import (
-    CNY_SCALE, LIMITS, MODEL_STOP_CNY, MODEL_TOTAL_CNY, _price_receipt, authorization_usage, canonical, m4_limit,
+    CNY_SCALE, LIMITS, MODEL_STOP_CNY, MODEL_TOTAL_CNY, _price_receipt, authorization_usage, canonical, check_model_budget, m4_limit,
 )
 from .metered_exit import BudgetUnknown
 
@@ -53,6 +53,7 @@ class ReminderBudget:
         day = self.authorization.clock().astimezone(BEIJING).date().isoformat()
         attempt = f'{SERVICE}:{day}:{key}'
         record = canonical(dict(service=SERVICE, day=day, model_id=MODEL))
+        check_model_budget()
         with self.authorization.mutation() as db:
             if db.execute('SELECT 1 FROM attempt WHERE id=?', (attempt,)).fetchone():
                 raise ReminderDuplicate('original reminder call already reserved')

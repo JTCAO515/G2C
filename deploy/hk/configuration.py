@@ -273,6 +273,24 @@ FORMAL_SIGNIN_WORKER=frozenset({'CJ_FORMAL_SIGNIN_METHODS','CJ_FORMAL_SIGNIN_ADM
 # #1883 user admin P1: the staff admin socket switch (absent = off) and the cj_signin_admin connection, which JT
 # writes himself; worker only. Kept apart from FORMAL_SIGNIN_WORKER, which the release tool s-signin-flag mirrors.
 SIGNIN_ADMIN_WORKER=frozenset({'CJ_SIGNIN_ADMIN_ENABLED','CJ_SIGNIN_ADMIN_URI'})
+# #3648 public-launch guard runtime switches: default off (CJ_PUBLIC_LAUNCH_GUARD_ENABLED absent/off).
+# Kept apart from LIO_SWITCHES and COMMON_ENV_NAMES so secret/hot-switch ownership stays unambiguous.
+PUBLIC_LAUNCH_GUARD_SHARED=frozenset({
+    'CJ_PUBLIC_LAUNCH_GUARD_ENABLED',
+    'CJ_LLM_DAILY_BUDGET_USD',
+    'CJ_LLM_DAILY_BUDGET_WARN_RATIO',
+    'CJ_LLM_COST_BREAKER_FORCE_OPEN',
+})
+PUBLIC_LAUNCH_GUARD_API=PUBLIC_LAUNCH_GUARD_SHARED|frozenset({
+    'CJ_PUBLIC_SIGNUP_IP_HOURLY_LIMIT',
+    'CJ_PUBLIC_SIGNUP_IP_DAILY_LIMIT',
+    'CJ_PUBLIC_SIGNUP_EMAIL_COOLDOWN_SECONDS',
+    'CJ_PUBLIC_SIGNUP_EMAIL_DAILY_LIMIT',
+    'CJ_PUBLIC_FREE_DAILY_TURNS_LIMIT',
+    'CJ_PUBLIC_FREE_RPM_LIMIT',
+    'CJ_PUBLIC_BLOCKED_SUBJECTS_JSON',
+})
+PUBLIC_LAUNCH_GUARD_WORKER=PUBLIC_LAUNCH_GUARD_SHARED
 
 # 58.2 performance switches (#2210): non-secret, default-off knobs that today reach the containers through
 # common.env (a compose env_file, unchecked). Only the names are registered here; absent means the default and no
@@ -335,10 +353,10 @@ def load_secret_environment(role,*,root=Path('/run/secrets')):
     expected=SECRET_FILES[role];values={}
     for file,names in expected.items():
         optional=({TYPED_POLICY,TYPED_POLICY_GZIP,TYPED_MESSAGE_SUBJECTS,TAXI_INTERNAL_SUBJECTS,DIDI_MCP_KEY,ECB_INTERNAL_SUBJECTS,
-                   QWEATHER_KEY,VARIFLIGHT_MCP_KEY,'CJ_ME_MEMORY_UPDATES'}|ASSEMBLY_CLEANUP|{CLEANUP_PIN_DESCRIPTIVE_DRIFT}|LIO_SWITCHES|FORMAL_SIGNIN_API if role=='api' and file=='api' else
+                   QWEATHER_KEY,VARIFLIGHT_MCP_KEY,'CJ_ME_MEMORY_UPDATES'}|ASSEMBLY_CLEANUP|{CLEANUP_PIN_DESCRIPTIVE_DRIFT}|LIO_SWITCHES|FORMAL_SIGNIN_API|PUBLIC_LAUNCH_GUARD_API if role=='api' and file=='api' else
                   {MEMORY_RUN_POLICY,MEMORY_RUN_POLICY_GZIP,MODEL_STREAM_SUBJECT,ASSEMBLY_RUN_CREDENTIAL_SUBJECTS,ASSEMBLY_MODEL_STREAM_SUBJECTS,
                    ASSEMBLY_PROBE_MESSAGE,'CJ_BETA_CONFIRMATION_B64',TRANSLATION_INTERNAL_SUBJECTS,
-                   NEARBY_INTERNAL_SUBJECTS,HOTEL_INTERNAL_SUBJECTS,TRANSIT_INTERNAL_SUBJECTS,ROADBOOK_INTERNAL_SUBJECTS,ROADBOOK_PG_CACHE,METRO_NEARBY_INTERNAL_SUBJECTS,MENU_INTERNAL_SUBJECTS,TRANSLATION_TTS_ENABLED,TRANSLATION_IMAGE_LAYOUT_ENABLED}|LIO_SWITCHES|LIO_TRACE_SWITCHES|MODEL_SUPPLIER_KEYS|FORMAL_SIGNIN_WORKER|SIGNIN_ADMIN_WORKER
+                   NEARBY_INTERNAL_SUBJECTS,HOTEL_INTERNAL_SUBJECTS,TRANSIT_INTERNAL_SUBJECTS,ROADBOOK_INTERNAL_SUBJECTS,ROADBOOK_PG_CACHE,METRO_NEARBY_INTERNAL_SUBJECTS,MENU_INTERNAL_SUBJECTS,TRANSLATION_TTS_ENABLED,TRANSLATION_IMAGE_LAYOUT_ENABLED}|LIO_SWITCHES|LIO_TRACE_SWITCHES|MODEL_SUPPLIER_KEYS|FORMAL_SIGNIN_WORKER|SIGNIN_ADMIN_WORKER|PUBLIC_LAUNCH_GUARD_WORKER
                   if role=='worker' and file=='worker' else set())
         perf=PERF_SWITCHES_API if role=='api' and file=='api' else PERF_SWITCHES_WORKER if role=='worker' and file=='worker' else frozenset()
         allowed=names|optional|perf
@@ -689,6 +707,7 @@ class Runtime:
 
         # #2657 batch 1: automatic save is abandoned, so the v4 undo routes for its receipts are never registered
         # (what CJ_LIO_TRIP_AUTOSAVE off gave).
+        from cj_api.public_launch_runtime import DEFAULT_COST_LEDGER_PATH,PublicLaunchGuardRuntime
         lio_undo_sources=None
         app=create_local_app(conninfo_path=None,auth_dir=self.auth,database=database,run_context=self.context,
             confirmation_signer=signer,history_configuration=history,
@@ -699,7 +718,8 @@ class Runtime:
             lio_calendar_subjects=self.demo_subjects or None,
             lio_exploration_subjects=self.demo_subjects or None,
             lio_profile_epoch_reader=lio_profile_epoch_reader,
-            lio_rich_undo_sources=lio_undo_sources,apple_revocation=self.apple_revocation())
+            lio_rich_undo_sources=lio_undo_sources,apple_revocation=self.apple_revocation(),
+            public_launch_guard=PublicLaunchGuardRuntime(cost_ledger_path=DEFAULT_COST_LEDGER_PATH))
         if self.typed_memory is not None:
             import logging
             from cj_api.local_lio_memory import pilot_write_configuration,require_pilot_write_configuration

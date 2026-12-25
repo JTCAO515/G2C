@@ -33,6 +33,7 @@ from typing import Callable, Mapping, Protocol
 from cj_strict_json import reject_duplicates
 
 # Registered env switches (mirrored in jt/workbench/server_switches.tsv).
+SWITCH_GUARD_ENABLED = 'CJ_PUBLIC_LAUNCH_GUARD_ENABLED'
 SWITCH_SIGNUP_IP_HOURLY_LIMIT = 'CJ_PUBLIC_SIGNUP_IP_HOURLY_LIMIT'
 SWITCH_SIGNUP_IP_DAILY_LIMIT = 'CJ_PUBLIC_SIGNUP_IP_DAILY_LIMIT'
 SWITCH_SIGNUP_EMAIL_COOLDOWN_SECONDS = 'CJ_PUBLIC_SIGNUP_EMAIL_COOLDOWN_SECONDS'
@@ -56,6 +57,7 @@ ALL_SWITCHES: tuple[str, ...] = (
     SWITCH_LLM_DAILY_BUDGET_WARN_RATIO,
     SWITCH_LLM_COST_BREAKER_FORCE_OPEN,
 )
+ALL_RUNTIME_SWITCHES: tuple[str, ...] = (SWITCH_GUARD_ENABLED, *ALL_SWITCHES)
 
 # Safe default ceilings and hard bounds.
 DEFAULT_SIGNUP_IP_HOURLY_LIMIT = 10
@@ -117,6 +119,8 @@ SUSPENSION_EXEMPT_PATH_PREFIXES: tuple[str, ...] = (
     '/v1/account-cleanup-operations',
     '/v1/account-cleanup-preparations',
     '/v1/account-cleanup-progress',
+    '/v1/memory-erasures',
+    '/v1/memory-erasure-progress',
     '/v1/cleanup-devices',
     '/v1/cleanup-device-calls',
     '/v1/cleanup-device-receipts',
@@ -328,6 +332,18 @@ def _parse_force_open_env(env: Mapping[str, str], name: str) -> tuple[bool, bool
         _audit.warning('PUBLIC_GUARD_SWITCH_INVALID name=%s value_length=%d mode=force_open', name, len(raw))
         return True, False
     return raw == 'on', True
+
+
+def public_launch_guard_enabled(env: Mapping[str, str] | None = None) -> bool:
+    """Master runtime gate ``CJ_PUBLIC_LAUNCH_GUARD_ENABLED`` (default ``off``; invalid fails closed as ``on``)."""
+    source = os.environ if env is None else env
+    raw = source.get(SWITCH_GUARD_ENABLED)
+    if raw is None or raw == 'off':
+        return False
+    if raw == 'on':
+        return True
+    _audit.warning('PUBLIC_GUARD_SWITCH_INVALID name=%s value_length=%d mode=fail_closed', SWITCH_GUARD_ENABLED, len(raw))
+    return True
 
 
 def _sanitize_audit_token(value: object, *, fallback: str = 'unknown', max_len: int = 64) -> str:
