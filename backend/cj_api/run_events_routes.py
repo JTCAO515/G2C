@@ -12,6 +12,7 @@ read per interval (when the reader exposes `read_batch`) and deduplicating share
 `(token, message_id)` streams with strict per-token tenant isolation.
 """
 import asyncio
+from collections.abc import Mapping
 from dataclasses import dataclass
 import hashlib
 import json
@@ -97,10 +98,11 @@ class RunEventsBatchPoller:
     - Automatically stops its background task as soon as active subscriber count reaches 0.
     """
 
-    def __init__(self, poll_interval_seconds: float, read, *, batch_read=None):
+    def __init__(self, poll_interval_seconds: float, read, *, batch_read=None, on_idle=None):
         self.poll_interval_seconds = poll_interval_seconds
         self._read = read
         self._batch_read = batch_read
+        self._on_idle = on_idle
         self._entries: dict[tuple[str, str], _SubscriberState] = {}
         self._task: asyncio.Task | None = None
         self.poll_cycles = 0
@@ -129,29 +131,48 @@ class RunEventsBatchPoller:
         entry.count -= 1
         if entry.count <= 0:
             self._entries.pop(key, None)
-        if not self._entries and self._task is not None and not self._task.done():
-            self._task.cancel()
+        if not self._entries:
+            if self._task is not None and not self._task.done():
+                self._task.cancel()
             self._task = None
+            if callable(self._on_idle):
+                self._on_idle()
 
     def _poll_batch_sync(self, items: list[tuple[tuple[str, str], str, str]]):
         results = {}
         if self._batch_read is not None:
             self.batch_calls += 1
             req_pairs = [(token, mid) for _, token, mid in items]
-            with retirement_read_operation(purpose='sse_snapshot_batch'):
-                batch_out = self._batch_read(req_pairs)
-            for key, token, mid in items:
-                raw = batch_out.get((token, mid))
-                if raw is None:
-                    results[key] = KeyError('missing batch snapshot')
-                elif isinstance(raw, BaseException):
-                    results[key] = raw
-                else:
-                    try:
-                        results[key] = _parse_snapshot_payload(raw)
-                    except Exception as error:
-                        results[key] = error
-            return results
+            batch_out = None
+            batch_error = None
+            try:
+                with retirement_read_operation(purpose='sse_snapshot_batch'):
+                    candidate = self._batch_read(req_pairs)
+                if not isinstance(candidate, Mapping):
+                    raise TypeError('batch_read must return a mapping')
+                batch_out = candidate
+            except Exception as error:
+                batch_error = error
+                _timing_log.warning(
+                    'RUN_EVENTS_BATCH_READ_FALLBACK items=%d error=%s',
+                    len(items),
+                    type(error).__name__,
+                )
+            if batch_out is not None:
+                for key, token, mid in items:
+                    raw = batch_out.get((token, mid))
+                    if raw is None:
+                        results[key] = KeyError('missing batch snapshot')
+                    elif isinstance(raw, BaseException):
+                        results[key] = raw
+                    else:
+                        try:
+                            results[key] = _parse_snapshot_payload(raw)
+                        except Exception as error:
+                            results[key] = error
+                return results
+            if self._read is None:
+                return {key: batch_error for key, _, _ in items}
         for key, token, mid in items:
             self.single_calls += 1
             try:
@@ -232,7 +253,17 @@ def register_run_events_route(app, reader=None, display_configuration=None, conf
         poller_key = (id(owner) if owner is not None else None, id(func))
         poller = by_read.get(poller_key)
         if poller is None:
-            poller = RunEventsBatchPoller(configuration.poll_interval_seconds, read, batch_read=batch_read)
+            def _drop_idle(table=by_read, pkey=poller_key):
+                current = table.get(pkey)
+                if current is not None and not current._entries:
+                    table.pop(pkey, None)
+
+            poller = RunEventsBatchPoller(
+                configuration.poll_interval_seconds,
+                read,
+                batch_read=batch_read,
+                on_idle=_drop_idle,
+            )
             by_read[poller_key] = poller
         return poller
 
@@ -325,12 +356,20 @@ def register_run_events_route(app, reader=None, display_configuration=None, conf
             try:
                 while True:
                     if cursor_mode == 'seq' and isinstance(seq_events, list):
+                        batch_max_seq = last_seq
+                        emitted_matching_status = False
                         for ev_seq, item in _valid_seq_events(seq_events):
                             if ev_seq > last_seq:
-                                yield _sse(item.get('event', 'delta'), item.get('data', {}), f'seq:{ev_seq}')
-                                last_seq = ev_seq
+                                ev_name = item.get('event', 'delta')
+                                ev_data = item.get('data', {})
+                                yield _sse(ev_name, ev_data, f'seq:{ev_seq}')
+                                if ev_seq > batch_max_seq:
+                                    batch_max_seq = ev_seq
+                                if ev_name == 'status' and isinstance(ev_data, dict) and ev_data.get('status') == status:
+                                    emitted_matching_status = True
+                        last_seq = batch_max_seq
                         if status != last_status:
-                            if status in TERMINAL or last_status is not None or not seq_events:
+                            if not emitted_matching_status:
                                 yield _sse('status', {'status': status}, f'seq:{last_seq}')
                             last_status = status
                     else:

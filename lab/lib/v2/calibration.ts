@@ -574,17 +574,26 @@ export function computeStratifiedHtAudit(params: {
   const youdenJ = seJudge !== null && spJudge !== null ? seJudge + spJudge - 1 : null;
   const judgeAcc = (tp + tn) / N;
 
+  // J(Mp, Mf) is monotonically non-decreasing in Mp and non-increasing in Mf on 0 < Mp + Mf < N,
+  // so exact extrema over [Lp, Up] x [Lf, Uf] occur in O(1) at corners (or adjacent points if a corner is degenerate).
   let jLow: number | null = null;
   let jHigh: number | null = null;
-  for (let Mp = Lp; Mp <= Up; Mp++) {
-    for (let Mf = Lf; Mf <= Uf; Mf++) {
-      const totPos = Mp + Mf;
-      const totNeg = N - totPos;
-      if (totPos > 0 && totNeg > 0) {
-        const jv = Mp / totPos + (NFail - Mf) / totNeg - 1;
-        if (jLow === null || jv < jLow) jLow = jv;
-        if (jHigh === null || jv > jHigh) jHigh = jv;
-      }
+  const cornerCandidates: [number, number][] = [
+    [Lp, Uf],
+    [Up, Lf],
+    [Lp + 1, Uf],
+    [Lp, Uf - 1],
+    [Up - 1, Lf],
+    [Up, Lf + 1],
+  ];
+  for (const [Mp, Mf] of cornerCandidates) {
+    if (Mp < Lp || Mp > Up || Mf < Lf || Mf > Uf) continue;
+    const totPos = Mp + Mf;
+    const totNeg = N - totPos;
+    if (totPos > 0 && totNeg > 0) {
+      const jv = Mp / totPos + (NFail - Mf) / totNeg - 1;
+      if (jLow === null || jv < jLow) jLow = jv;
+      if (jHigh === null || jv > jHigh) jHigh = jv;
     }
   }
 

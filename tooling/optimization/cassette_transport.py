@@ -64,8 +64,8 @@ _CANONICAL_CITY_ALIASES: dict[str, str] = {
 _PAGINATION_DEFAULT_VALUES: dict[str, tuple[Any, ...]] = {
     "page": (1, "1"),
     "offset": (0, "0"),
-    "page_size": (5, 10, 20),
-    "limit": (5, 10, 20),
+    "page_size": (10,),
+    "limit": (5,),
 }
 
 

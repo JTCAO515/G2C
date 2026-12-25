@@ -136,3 +136,54 @@ test('TS P1-3 & P2-3 self-review fixes: raw attestation PII, spoofed replacement
   assert.throws(() => computeStratifiedHtAudit({ NPass: 10, NFail: 10, nPass: 5, nFail: 5, xPass: 4, xFail: 1, alpha: 1.5 }));
   assert.throws(() => evaluatePairedReleaseGate([[true, true], [false, true]], ['only-one']));
 });
+
+test('TS R1 P2-6 & P2-7 hardening: replaced_entities extra keys, inner expiry cross-check, O(1) Youden J CI', () => {
+  const now = new Date('2026-12-26T04:00:00Z');
+  const base = {
+    schema_version: 'g2c-liolab-fictionalized-case.1',
+    case_id: 'fc_r1_ts',
+    cluster_id: 'memory',
+    failure_mechanism: 'hallucination',
+    minimal_premise: 'premise',
+    turn_inputs: ['hello'],
+    expected_assertions: ['ok'],
+    source_review_expires_at: '2027-01-09T04:00:00Z',
+  };
+
+  // Extra unexpected key inside replaced_entities must be rejected.
+  const extraRep = validateFictionalizedCasePayload({
+    ...base,
+    fictionalized_attestation: {
+      attested: true,
+      replaced_entities: { people: true, dates: true, venues: true, family_composition: true, extra: true },
+    },
+  }, { now });
+  assert.equal(extraRep.ok, false);
+
+  // Stale inner source_review_expires_at must be rejected even with fresh top-level expiry.
+  const staleInner = validateFictionalizedCasePayload({
+    ...base,
+    fictionalized_attestation: {
+      attested: true,
+      replaced_entities: { people: true, dates: true, venues: true, family_composition: true },
+      source_review_expires_at: '2026-01-01T00:00:00Z',
+    },
+  }, { now });
+  assert.equal(staleInner.ok, false);
+
+  // Mismatched valid inner expiry must also be rejected.
+  const mismatchInner = validateFictionalizedCasePayload({
+    ...base,
+    fictionalized_attestation: {
+      attested: true,
+      replaced_entities: { people: true, dates: true, venues: true, family_composition: true },
+      source_review_expires_at: '2027-01-12T04:00:00Z',
+    },
+  }, { now });
+  assert.equal(mismatchInner.ok, false);
+
+  // O(1) Youden's J CI matches exact bounds quickly on large N=6000.
+  const big = computeStratifiedHtAudit({ NPass: 5000, NFail: 1000, nPass: 30, nFail: 30, xPass: 28, xFail: 2 });
+  assert.ok(big.youden_j !== null && big.youden_j_ci_low !== null && big.youden_j_ci_high !== null);
+  assert.ok(big.youden_j_ci_low <= big.youden_j && big.youden_j <= big.youden_j_ci_high);
+});

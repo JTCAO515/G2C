@@ -643,6 +643,12 @@ def _hypergeom_exact_bounds(N_h: int, n_h: int, x_h: int, alpha_layer: float) ->
     return min(valid), max(valid)
 
 
+def _require_int(name: str, value: Any) -> int:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ValueError(f"{name} must be an integer")
+    return value
+
+
 def compute_stratified_ht_audit(
     *,
     N_pass: int,
@@ -662,6 +668,12 @@ def compute_stratified_ht_audit(
     - Conservative exact Hypergeometric + Bonferroni 95% CI on finite population total M_p + M_f.
     - Bayes-inverted Sensitivity (Se), Specificity (Sp), and Youden's J from the weighted confusion matrix.
     """
+    N_pass = _require_int("N_pass", N_pass)
+    N_fail = _require_int("N_fail", N_fail)
+    n_pass = _require_int("n_pass", n_pass)
+    n_fail = _require_int("n_fail", n_fail)
+    x_pass = _require_int("x_pass", x_pass)
+    x_fail = _require_int("x_fail", x_fail)
     if N_pass < 0 or N_fail < 0 or (N_pass + N_fail) <= 0:
         raise ValueError("N_pass + N_fail must be positive")
     if not (0 <= n_pass <= N_pass) or not (0 <= n_fail <= N_fail):
@@ -670,6 +682,8 @@ def compute_stratified_ht_audit(
         raise ValueError("stratum true-pass counts must satisfy 0 <= x_h <= n_h")
     if not (isinstance(alpha, (int, float)) and not isinstance(alpha, bool) and math.isfinite(alpha) and 0.0 < alpha < 1.0):
         raise ValueError("alpha must be strictly between 0 and 1")
+    if not (isinstance(min_youden_j, (int, float)) and not isinstance(min_youden_j, bool) and math.isfinite(min_youden_j)):
+        raise ValueError("min_youden_j must be a finite number")
     if (N_pass > 0 and n_pass == 0) or (N_fail > 0 and n_fail == 0):
         raise ValueError("every non-empty stratum requires n_h >= 1 for unbiased Horvitz-Thompson estimation")
 
@@ -708,9 +722,19 @@ def compute_stratified_ht_audit(
     youden_j = (se_judge + sp_judge - 1.0) if (se_judge is not None and sp_judge is not None) else None
     judge_acc = (tp + tn) / N
 
+    # J(M_p, M_f) is monotonically non-decreasing in M_p and non-increasing in M_f on 0 < M_p + M_f < N,
+    # so the exact extrema over [L_p, U_p] x [L_f, U_f] occur in O(1) at corners (or adjacent interior points
+    # when a corner hits the degenerate boundary (0, 0) or (N_pass, N_fail)).
     j_vals: list[float] = []
-    for M_p in range(L_p, U_p + 1):
-        for M_f in range(L_f, U_f + 1):
+    for M_p, M_f in (
+        (L_p, U_f),
+        (U_p, L_f),
+        (L_p + 1, U_f),
+        (L_p, U_f - 1),
+        (U_p - 1, L_f),
+        (U_p, L_f + 1),
+    ):
+        if L_p <= M_p <= U_p and L_f <= M_f <= U_f:
             tot_pos = M_p + M_f
             tot_neg = N - tot_pos
             if tot_pos > 0 and tot_neg > 0:
@@ -767,7 +791,14 @@ def compute_discordant_pair_audit(
     Each stratum dict provides `N_g` (total pairs in cell) and `diffs` (list of human d_i = Y_cand - Y_base in {-1,0,1}).
     """
     valid_cells = ("PP", "PF", "FP", "FF")
-    total_N = sum(int(strata.get(c, {}).get("N_g", 0)) for c in valid_cells)
+    cell_N: dict[str, int] = {}
+    for cell in valid_cells:
+        entry = strata.get(cell) or {}
+        N_g = _require_int(f"stratum {cell} N_g", entry.get("N_g", 0))
+        if N_g < 0:
+            raise ValueError(f"invalid stratum {cell}: N_g={N_g}")
+        cell_N[cell] = N_g
+    total_N = sum(cell_N.values())
     if total_N <= 0:
         raise ValueError("total pair count N must be positive")
     delta_hat = 0.0
@@ -776,7 +807,7 @@ def compute_discordant_pair_audit(
     cell_stats: dict[str, dict[str, Any]] = {}
     for cell in valid_cells:
         entry = strata.get(cell) or {}
-        N_g = int(entry.get("N_g", 0))
+        N_g = cell_N[cell]
         raw_diffs = entry.get("diffs") or ()
         diffs: list[float] = []
         for v in raw_diffs:

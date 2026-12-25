@@ -157,40 +157,11 @@ def _local(name, arguments, run):
     return ToolResult(tools.SHOW_CARD_MADE, show=(card,))
 
 
-_DUAL_FORM_STRIP_KEYS = frozenset((
-    'place_id', 'placeId', 'pl_id', 'parent_id', 'navigation_id', 'binding_digest', 'recording_ref',
-    'raw_response_sha256', 'source_sha256', 'image_key', 'media_key', 'thumb_key',
-    'internal_id', 'owner_account_id', 'account_id', 'trace_id', 'request_id',
-    'run_id', 'message_id', 'trip_id', 'op_id', 'operation_id',
-    'raw_headers', 'debug', 'meta_blob',
-))
-
-
-def _compact_dual_payload(node, *, keep_coordinates: bool):
-    if isinstance(node, list):
-        return [_compact_dual_payload(item, keep_coordinates=keep_coordinates) for item in node]
-    if isinstance(node, dict):
-        out = {}
-        for k, v in node.items():
-            if k in _DUAL_FORM_STRIP_KEYS:
-                continue
-            if not keep_coordinates and k in ('coordinate', 'latitude', 'longitude'):
-                continue
-            if v is None or v == '' or v == [] or v == {}:
-                continue
-            sub = _compact_dual_payload(v, keep_coordinates=keep_coordinates)
-            if sub is None or sub == '' or sub == [] or sub == {}:
-                continue
-            out[k] = sub
-        return out
-    return node
-
-
 def build_dual_form(name, registration, body, *, ok=True, sources=(), show=(), sent=True):
     """Wrap a host tool result into a `DualFormResult` keeping full `body` as code-side `evidence` and stripping
     verbose internal metadata from `model_summary` (preserving `provider_id` and coordinates for `place` lookups)."""
     from cj_usage.authorization_budget import canonical
-    compact = _compact_dual_payload(body, keep_coordinates=(registration == 'place'))
+    compact = tools._strip_for_summary(body, keep_coordinates=(registration == 'place'))
     return DualFormResult(
         evidence=body,
         model_summary=canonical(compact).decode(),

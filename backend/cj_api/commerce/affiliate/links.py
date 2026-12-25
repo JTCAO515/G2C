@@ -13,6 +13,7 @@ Design rules (ADR-0018 sections 2.5, 3, 4.1):
 from dataclasses import dataclass
 import hashlib
 import hmac
+import logging
 import os
 import re
 import secrets
@@ -180,6 +181,7 @@ _STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
 )
 
 _GENERIC_GOV_HOSTS = frozenset(('english.beijing.gov.cn', 'cpc.people.com.cn', 'www.gov.cn'))
+_audit = logging.getLogger('cj_usage.audit')
 
 
 def _load_official_only_rules() -> tuple[OfficialVenueRule, ...]:
@@ -188,7 +190,12 @@ def _load_official_only_rules() -> tuple[OfficialVenueRule, ...]:
     try:
         from cj_fact.attraction import load_rules as load_booking_rules
         doc = load_booking_rules()
-    except Exception:
+    except Exception as exc:
+        _audit.warning(
+            'AFFILIATE_OFFICIAL_ONLY_SSOT_UNAVAILABLE error=%s fallback_count=%d',
+            type(exc).__name__,
+            len(_STATIC_OFFICIAL_ONLY_RULES),
+        )
         return _STATIC_OFFICIAL_ONLY_RULES
     rules = doc.get('rules') if isinstance(doc, dict) else None
     if not isinstance(rules, list):

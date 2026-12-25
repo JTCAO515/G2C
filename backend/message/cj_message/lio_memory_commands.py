@@ -421,6 +421,7 @@ class MixedErasure:
     confirmation_text: str
 
 
+# Timing contract: host wiring MUST emit this zero-echo confirmation strictly AFTER durable deletion commits.
 DISCREET_ERASURE_CONFIRMATION = {
     'zh': '好的，已清除相关内容，不会再保留或提及。',
     'en': 'Done — I have cleared that from this chat and will not save it.',
@@ -452,12 +453,12 @@ _ITINERARY_REMOVE = re.compile(
 
 # Clause splitters separating an erasure clause from a follow-up question/request.
 _MIXED_SPLIT_EN = re.compile(
-    r'(?:\s*[\n\r;；]\s*|\s*[,，]\s*(?=(?:also|and\s+also|btw|by\s+the\s+way|plus|and\s+(?:is|are|can|could|do|does|did|what|where|when|how|tell|check|show|let|forget|erase|delete|stop)\b)|can\s+you\b|could\s+you\b|is\s+|are\s+|what\s+|where\s+|when\s+|how\s+|forget\b|erase\b|delete\b|stop\s+remembering\b)|'
+    r'(?:\s*[\n\r;；]\s*|\s*[,，]\s*(?=(?:also|and\s+also|btw|by\s+the\s+way|plus|but|however|please|and\s+(?:is|are|can|could|do|does|did|what|where|when|how|tell|check|show|let|forget|erase|delete|stop)\b)|can\s+you\b|could\s+you\b|is\s+|are\s+|what\s+|where\s+|when\s+|how\s+|forget\b|erase\b|delete\b|stop\s+remembering\b|i(?:\'m|’m|\'ve|’ve|\s+(?:have|am|need|want|would|prefer|like))\b|we(?:\'re|’re|\'ve|’ve|\s+(?:have|are|need|want|would|prefer|like))\b)|'
     r'\s*[.!?。！？]+\s+|\s+\band\s+also\b\s*|\s+\b(?:also|btw|by\s+the\s+way)\b[,\s]+)',
     re.I,
 )
 _MIXED_SPLIT_ZH = re.compile(
-    r'(?:\s*[\n\r;；。！？!?]+\s*|\s*[，,]\s*(?=(?:顺便|另外|还有|对了|再帮我|帮我|请问|看看|查一下|查查|问下|问一下|忘掉|别再提|把.+?(?:忘掉|删掉|删除)))|\s*(?=顺便|另外|对了))'
+    r'(?:\s*[\n\r;；。！？!?]+\s*|\s*[，,]\s*(?=(?:顺便|另外|还有|对了|再帮我|帮我|请问|看看|查一下|查查|问下|问一下|忘掉|别再提|附近|哪里|哪儿|有没有|推荐|把.+?(?:忘掉|删掉|删除)|我(?:们)?(?:对|有|是|需要|想|要|吃|不吃|不能|不能吃|在)))|\s*(?=顺便|另外|对了))'
 )
 
 _LEAD_DISCOURSE_EN = r'(?:(?:also|and|btw|by\s+the\s+way)[,\s]+)*'
@@ -473,12 +474,12 @@ _ERASURE_CLAUSE_EN = re.compile(
 )
 _ERASURE_CLAUSE_ZH = re.compile(
     r'^\s*' + _LEAD_DISCOURSE_ZH + _LIO_ZH + r'(?P<imp>' + _PLEASE_ZH + r')'
-    r'(?:(?P<verb1>忘掉|忘记|删除|删掉|清除|清空|抹掉|别再提|不要再提|别记|别记住|不要记住|别再记)(?:关于)?(?P<target1>.+?)|'
+    r'(?:(?P<verb1>忘掉|忘记|删除|删掉|清除|清空|抹掉|别再提|不要再提|别记|别记住|不要记|不要记住|别再记|不要再记)(?:关于)?(?P<target1>.+?)|'
     r'把(?P<target2>.+?)(?:的?(?:记忆|记录|事|事情))?(?P<verb2>忘掉|忘记|删掉|删除|清除|清空|抹掉)(?:吧|了)?)\s*$',
     re.I,
 )
 _ZH_SELF_LAPSE = re.compile(r'^(?:怎么|如何|去哪|在哪|买|订|预约|带|拿|存|查|关|锁)|了\s*$')
-_EN_DISMISS_THE = re.compile(r'^the\s+[a-z][a-z\s-]{1,40}$')
+_EN_DISMISS_THE = re.compile(r'^the\s+[a-z][a-z\s-]{1,40}$', re.I)
 _EN_PERSONAL_CUE = re.compile(r'\b(?:my|our|i|we|stay|staying|divorce|memory|memories|saved|preference)\b', re.I)
 _TARGET_SPLIT = re.compile(r'\s*(?:&|\band\b|\bor\b|、|和|以及|还有|与)\s*', re.I)
 _TARGET_TRIM_ZH = re.compile(r'(?:的事|的事情|的记忆|的记录|吧|了)+$')
@@ -486,9 +487,25 @@ _TARGET_TRIM_EN = re.compile(r'\s*(?:from\s+(?:my\s+)?memory|in\s+memory|please)
 
 
 def discreet_erasure_confirmation(locale='en'):
-    """Zero-echo confirmation sentence for a processed erasure turn (never echoes erased entities)."""
+    """Zero-echo confirmation sentence for a processed erasure turn (never echoes erased entities).
+
+    Timing contract: callers must emit this sentence strictly AFTER durable deletion commits.
+    """
     code = str(locale or 'en').casefold().split('-')[0].split('_')[0]
     return DISCREET_ERASURE_CONFIRMATION.get(code, DISCREET_ERASURE_CONFIRMATION['en'])
+
+
+def _has_safety_or_allergy_cue(text):
+    """True if `text` contains any emergency, safety, allergy, dietary, mobility, or health/medical cue."""
+    if about_safety(text):
+        return True
+    from cj_api.lio_safety_gate import recognise
+    if recognise(text, acute=True):
+        return True
+    from cj_api.lio_safety_said import said
+    if said(text):
+        return True
+    return _constraint(text)
 
 
 def _clean_erasure_targets(raw_target):
@@ -520,7 +537,7 @@ def extract_mixed_erasure(text, locale='en', *, safety=True):
     lowered = stripped.casefold()
     if any(marker in lowered for marker in _UNTRUSTED_SCREEN_MARKERS):
         return None
-    if safety and about_safety(stripped):
+    if safety and _has_safety_or_allergy_cue(stripped):
         return None
     # Pure whole-memory commands already owned by R-0 `classify()` stay on the existing path.
     pure_cmd = classify(stripped, locale, safety=safety)

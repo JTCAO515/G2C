@@ -396,6 +396,8 @@ _JTADMIN_REPLACED_ENTITY_MAP = (
 )
 
 
+_JTADMIN_ALLOWED_REPLACED_ENTITY_KEYS = frozenset(src for src, _ in _JTADMIN_REPLACED_ENTITY_MAP)
+
 _JTADMIN_ALLOWED_ATTESTATION_KEYS = frozenset((
     "attested",
     "replaced_entities",
@@ -424,9 +426,14 @@ def _normalize_jtadmin_fictionalized_payload(payload: dict[str, Any]) -> dict[st
         unknown_att = sorted(set(att) - _JTADMIN_ALLOWED_ATTESTATION_KEYS)
         if unknown_att:
             raise ValueError(f"fictionalized_attestation_unknown_field:{','.join(unknown_att)}")
+        if "source_review_expires_at" in att and "source_review_expires_at" not in norm:
+            norm["source_review_expires_at"] = att["source_review_expires_at"]
         norm["fictionalized_attestation"] = att.get("attested") is True
         replaced = att.get("replaced_entities")
         if isinstance(replaced, dict):
+            unknown_rep = sorted(set(replaced) - _JTADMIN_ALLOWED_REPLACED_ENTITY_KEYS)
+            if unknown_rep:
+                raise ValueError(f"replaced_entities_unknown_field:{','.join(unknown_rep)}")
             derived = {
                 dst: (replaced.get(src) is True) for src, dst in _JTADMIN_REPLACED_ENTITY_MAP
             }
@@ -495,6 +502,11 @@ def validate_fictionalized_case_payload(
         raise ValueError(f"replacement_confirmation_incomplete:{','.join(missing_repl)}")
 
     expires_at, expires_in_days = _parse_review_expiry(payload.get("source_review_expires_at"), now=now)
+    raw_att = raw_payload.get("fictionalized_attestation")
+    if isinstance(raw_att, dict) and "source_review_expires_at" in raw_att:
+        att_expires_at, _ = _parse_review_expiry(raw_att.get("source_review_expires_at"), now=now)
+        if att_expires_at != expires_at:
+            raise ValueError("source_review_expires_at_conflict_with_attestation")
 
     pii = find_pii_kinds(payload)
     if pii:

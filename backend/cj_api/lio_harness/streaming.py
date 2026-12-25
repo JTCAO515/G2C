@@ -55,7 +55,33 @@ VERIFY_FIRST_INTENTS = frozenset((
     'lost_passport',
     'lost_documents',
 ))
-_SAFETY_ENTRY_TOKENS = ('allergy', 'halal', 'mobility', 'diet', 'wheelchair', 'medical', 'pregnant')
+_SAFETY_ENTRY_TOKENS = (
+    'allergy', 'allergic', 'allerg', 'halal', 'kosher', 'mobility', 'diet', 'wheelchair', 'medical', 'pregnant',
+    'asthma', 'diabet', 'epipen', 'anaphyla', 'gluten', 'celiac', 'lactose', 'peanut', 'shellfish',
+    '过敏', '忌口', '清真', '素食', '吃素', '轮椅', '无障碍', '行动不便', '哮喘', '糖尿病', '怀孕', '孕妇', '医疗', '心脏病',
+)
+_HIGH_RISK_KEY_TOKEN_DOMAINS = {
+    'visa': 'entry',
+    'overstay': 'entry',
+    'xwk': 'entry',
+    'immigration': 'entry',
+    'border': 'entry',
+    'arrival': 'entry',
+    'pay': 'payment',
+    'tax': 'payment',
+    'refund': 'payment',
+    'currency': 'payment',
+    'alipay': 'payment',
+    'wechat': 'payment',
+    '12367': 'emergency',
+    'hotline': 'emergency',
+    'ambulance': 'emergency',
+    'police': 'emergency',
+    'hospital': 'emergency',
+}
+_KNOWN_BENIGN_VISITOR_TOKENS = frozenset((
+    'transport', 'metro', 'rail', 'ride', 'hailing', 'internet', 'sim', 'data', 'booking',
+))
 
 PROGRESS_MESSAGES = {
     'place_search': {'zh': '正在查找符合条件的地点…', 'en': 'Searching matching places…'},
@@ -111,12 +137,19 @@ def _has_active_safety_constraint(state, gate):
     if profile is not None and (getattr(profile, 'keys', ()) or getattr(profile, 'unread_entries', ())):
         return True
     traveler = getattr(state, 'traveler', None)
-    for entry in getattr(traveler, 'entries', ()):
-        if getattr(entry, 'safety', False):
-            return True
-        low_key = (getattr(entry, 'key', '') or '').casefold()
-        if any(token in low_key for token in _SAFETY_ENTRY_TOKENS):
-            return True
+    entries = getattr(traveler, 'entries', ())
+    if entries:
+        from ..lio_memory_preferences import sensitive
+        for entry in entries:
+            if getattr(entry, 'safety', False):
+                return True
+            low_key = (getattr(entry, 'key', '') or '').casefold()
+            raw_text = getattr(entry, 'text', '') or ''
+            low_text = raw_text.casefold()
+            if any(token in low_key or token in low_text for token in _SAFETY_ENTRY_TOKENS):
+                return True
+            if raw_text and sensitive(raw_text):
+                return True
     return False
 
 
@@ -132,7 +165,11 @@ NO_THINK_SAFE_INTENTS = frozenset(('weather', 'city_transport'))
 
 
 def _card_domain(card):
-    """Resolve FactCard domain from dotted key, hyphenated key (e.g. 'entry-rules'), `kind`, or `domain`."""
+    """Resolve FactCard domain across normal F-1 cards and catalogue-degraded fallback blocks.
+
+    Checks `kind`, `domain`, and all dot/hyphen/underscore/colon key segments against high-risk domains
+    and semantic tokens; unrecognized `visitor.*` fallback cards fail closed to `'safety'` (`RISK_R2`).
+    """
     kind = (getattr(card, 'kind', '') or '').casefold()
     if kind in HIGH_RISK_FACT_DOMAINS:
         return kind
@@ -140,6 +177,20 @@ def _card_domain(card):
     if domain in HIGH_RISK_FACT_DOMAINS:
         return domain
     key = (getattr(card, 'key', '') or '').casefold()
+    tokens = tuple(part for part in key.replace('-', '.').replace('_', '.').replace(':', '.').split('.') if part)
+    for token in tokens:
+        if token in HIGH_RISK_FACT_DOMAINS:
+            return token
+    token_set = set(tokens)
+    if 'passport' in token_set and 'loss' in token_set:
+        return 'emergency'
+    for token in tokens:
+        mapped = _HIGH_RISK_KEY_TOKEN_DOMAINS.get(token)
+        if mapped is not None:
+            return mapped
+    if kind == 'visitor' and key.startswith('visitor.'):
+        if not token_set.intersection(_KNOWN_BENIGN_VISITOR_TOKENS):
+            return 'safety'
     if '.' in key:
         return key.split('.', 1)[0]
     if '-' in key:

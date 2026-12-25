@@ -260,8 +260,14 @@ def edit_trip(database, run, call, request, state, *, ops=_ops, mask=None):
             # Once submitted the turn must never fall back to the old chain.
             run.begun += 1
             status = perform(port, action)
+        action_id = 'trip-ops-' + action.key[:32]
+
         def _conflict_suffix():
-            raw = port.last_conflict_lines(locale=getattr(request, 'locale', 'zh')) if hasattr(port, 'last_conflict_lines') else ()
+            raw = (
+                port.last_conflict_lines(locale=getattr(request, 'locale', 'zh'), action_id=action_id)
+                if hasattr(port, 'last_conflict_lines')
+                else ()
+            )
             if not (isinstance(raw, tuple) and raw):
                 return ''
             safe_lines = [
@@ -272,7 +278,7 @@ def edit_trip(database, run, call, request, state, *, ops=_ops, mask=None):
             return ('\n' + '\n'.join(f'! {line}' for line in safe_lines)) if safe_lines else ''
 
         if status.state == 'proposed' and (ask_replace or len(unnamed) >= 2):
-            replaced = _replaced_user_items(journeys, 'trip-ops-' + action.key[:32], mask=mask)
+            replaced = _replaced_user_items(journeys, action_id, mask=mask)
             if len(replaced) >= 2:
                 return ToolResult(proposed_replacing(replaced) + _conflict_suffix())
     except CompositionUnavailable as error:

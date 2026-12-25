@@ -451,6 +451,32 @@ class EntityRefSnapshot:
         epoch = self.scope_epoch if new_scope_epoch is None else new_scope_epoch
         return EntityRefSnapshot(refs=tuple(updated), next_index=self.next_index, scope_epoch=epoch)
 
+    @staticmethod
+    def _term_matches(short: str, long: str) -> bool:
+        """Pure regex-free boundary-aware match: prevents short labels like 'Bar' or 'W' from matching
+        inside unrelated words like 'Barcelona' or 'Rosewood Hotel', while preserving CJK & phrase hits."""
+        if not short or not long:
+            return False
+        if short == long:
+            return True
+        if len(short) < 2:
+            return False
+        if short.isascii():
+            start = 0
+            slen = len(short)
+            llen = len(long)
+            while True:
+                idx = long.find(short, start)
+                if idx < 0:
+                    return False
+                before_ok = idx == 0 or not (long[idx - 1].isascii() and long[idx - 1].isalnum())
+                after_pos = idx + slen
+                after_ok = after_pos == llen or not (long[after_pos].isascii() and long[after_pos].isalnum())
+                if before_ok and after_ok:
+                    return True
+                start = idx + 1
+        return short in long
+
     def tombstone_matching(
         self,
         terms,
@@ -475,7 +501,9 @@ class EntityRefSnapshot:
             hay_label = (item.label or '').casefold()
             hay_id = (item.entity_id or '').casefold()
             hit = any(
-                (needle in hay_label) or (hay_label and hay_label in needle) or (hay_id and needle in hay_id)
+                self._term_matches(needle, hay_label)
+                or self._term_matches(hay_label, needle)
+                or (hay_id and self._term_matches(needle, hay_id))
                 for needle in needles
             )
             if hit:

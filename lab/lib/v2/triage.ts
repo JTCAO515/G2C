@@ -524,6 +524,8 @@ const JTADMIN_REPLACED_ENTITY_MAP: readonly [string, (typeof REQUIRED_REPLACEMEN
   ['family_composition', 'household_composition_replaced'],
 ];
 
+const JTADMIN_ALLOWED_REPLACED_ENTITY_KEYS = new Set(JTADMIN_REPLACED_ENTITY_MAP.map(([srcKey]) => srcKey));
+
 const JTADMIN_ALLOWED_ATTESTATION_KEYS = new Set([
   'attested',
   'replaced_entities',
@@ -556,8 +558,17 @@ function normalizeJtadminFictionalizedPayload(
     if (unknownAtt.length > 0) {
       return { ok: false, error: `fictionalized_attestation_unknown_field:${unknownAtt.join(',')}` };
     }
+    if ('source_review_expires_at' in att && normalized.source_review_expires_at === undefined) {
+      normalized.source_review_expires_at = att.source_review_expires_at;
+    }
     normalized.fictionalized_attestation = att.attested === true;
     if (isPlainObject(att.replaced_entities)) {
+      const unknownRep = Object.keys(att.replaced_entities)
+        .filter((k) => !JTADMIN_ALLOWED_REPLACED_ENTITY_KEYS.has(k))
+        .sort();
+      if (unknownRep.length > 0) {
+        return { ok: false, error: `replaced_entities_unknown_field:${unknownRep.join(',')}` };
+      }
       const rep: Record<string, unknown> = {};
       for (const [srcKey, dstKey] of JTADMIN_REPLACED_ENTITY_MAP) {
         rep[dstKey] = att.replaced_entities[srcKey] === true;
@@ -637,9 +648,19 @@ export function validateFictionalizedCasePayload(
     return { ok: false, error: `replacement_confirmation_incomplete:${missingRepl.join(',')}`, status: 422 };
   }
 
-  const expiryCheck = parseReviewExpiry(body.source_review_expires_at, options.now ?? new Date());
+  const nowDate = options.now ?? new Date();
+  const expiryCheck = parseReviewExpiry(body.source_review_expires_at, nowDate);
   if (!expiryCheck.ok) {
     return { ok: false, error: expiryCheck.error, status: 422 };
+  }
+  if (isPlainObject(rawBody.fictionalized_attestation) && 'source_review_expires_at' in rawBody.fictionalized_attestation) {
+    const attExpiryCheck = parseReviewExpiry(rawBody.fictionalized_attestation.source_review_expires_at, nowDate);
+    if (!attExpiryCheck.ok) {
+      return { ok: false, error: attExpiryCheck.error, status: 422 };
+    }
+    if (attExpiryCheck.expiresAt !== expiryCheck.expiresAt) {
+      return { ok: false, error: 'source_review_expires_at_conflict_with_attestation', status: 422 };
+    }
   }
 
   const pii = findPiiKinds(body);
