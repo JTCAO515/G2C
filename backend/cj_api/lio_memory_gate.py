@@ -227,7 +227,9 @@ def should_skip_extract_for_privacy(text):
                     return True, 'erasure_or_pause_command'
                 if extract_mixed_erasure(cand, safety=False) is not None:
                     return True, 'mixed_erasure_command'
-        if _LONG_MSG_ERASURE_FALLBACK.search(text):
+        from cj_message.lio_memory_commands import _NEGATED_FORGET_EN, _NEGATED_FORGET_ZH
+        cleaned_long = _NEGATED_FORGET_ZH.sub(' ', _NEGATED_FORGET_EN.sub(' ', text))
+        if _LONG_MSG_ERASURE_FALLBACK.search(cleaned_long):
             return True, 'mixed_erasure_command'
     from .lio_memory_preferences import sensitive
     if sensitive(text):

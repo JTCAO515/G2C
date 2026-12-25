@@ -92,3 +92,7 @@ class Ports:
     memory_prose: object = UNSET_PROSE
     # Optional AG-UI style progress event callback (#3588 Milestone B): receives `streaming.StreamEvent`.
     emit_event: Callable | None = None
+    # v3 cross-review: place mutable TripFile snapshot in dynamic Zone-4 (section ⑥) instead of Zone-2 prefix.
+    trip_in_dynamic_tail: bool = False
+    # v3 cross-review: optional memory scope epoch bound into context.prefix_key() for erasure/withdrawal invalidation.
+    scope_epoch: int | None = None

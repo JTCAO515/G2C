@@ -242,6 +242,49 @@ class Repository:
                               'queued_no_dispatch' if state.status == 'queued' else 'terminal')
         return result
 
+    def recover_many(self, bindings, *, require_clean_close=False, borrowed_connection=None, validate_connection=None):
+        """Recover multiple bindings belonging to this repository's scope inside a single transaction.
+
+        Uses per-binding SQL SAVEPOINTs on PostgreSQL cursors so a single binding's SQL or domain error
+        cannot poison the transaction for sibling bindings. Returns `{binding: Recovery | Exception}`.
+        """
+        items = list(dict.fromkeys(bindings))
+        if not items:
+            return {}
+        if any(binding.scope != self.scope for binding in items):
+            raise Denied('scope unavailable')
+        if borrowed_connection is not None:
+            transaction = self.transaction(require_clean_close=require_clean_close,
+                                           borrowed_connection=borrowed_connection,
+                                           validate_connection=validate_connection)
+        else:
+            transaction = self.transaction(require_clean_close=True) if require_clean_close else self.transaction()
+        results = {}
+        with transaction as tx:
+            cur = getattr(tx, 'cur', None)
+            use_savepoint = cur is not None and callable(getattr(cur, 'execute', None))
+            for idx, binding in enumerate(items):
+                sp = f'cj_recover_many_{idx}'
+                if use_savepoint:
+                    cur.execute(f'SAVEPOINT {sp}')
+                try:
+                    state = tx.get(binding)
+                    results[binding] = Recovery(
+                        state,
+                        Cursor(binding, tx.epoch, state.sequence, 0),
+                        'query_only' if state.status in {'running', 'unknown'} else
+                        'queued_no_dispatch' if state.status == 'queued' else 'terminal',
+                    )
+                except Exception as error:
+                    if use_savepoint:
+                        cur.execute(f'ROLLBACK TO SAVEPOINT {sp}')
+                        cur.execute(f'RELEASE SAVEPOINT {sp}')
+                    results[binding] = error
+                else:
+                    if use_savepoint:
+                        cur.execute(f'RELEASE SAVEPOINT {sp}')
+        return results
+
     def events(self, cursor, *, limit):
         if type(cursor) is not Cursor:
             raise ResyncRequired('internal cursor required')

@@ -957,6 +957,19 @@ class RealTools:
             if system is not None:
                 system = mask_model_text(system)
         answering=self.services.model.supplier_for(turn_profile if native_turn else None)
+        # Apply 28KB UTF-8 history trimming only to multi-turn conversational inputs on 32KB-bounded
+        # suppliers, preserving existing 32KB contracts for single-message/structured calls
+        # (memory.lio_extract.1, model.lio_intake.9, model.draft, exploration, tasks, discussion_preview).
+        is_structured_single=(grouped or national_intake or exploration or tasks
+                              or release_after_send or discussion_preview or len(messages)<=1)
+        if answering.input_bound<=32768 and isinstance(messages,(list,tuple)) and not is_structured_single:
+            from . import external_guard
+            try:
+                trimmed=external_guard.trim_messages_utf8(messages,max_bytes=28672)
+            except ValueError:
+                raise ProviderFailed('bounded M4 model input required') from None
+            if len(trimmed)!=len(messages):
+                messages=list(trimmed)
         raw=canonical(dict(messages=messages,system=system,endpoint=answering.base_url,
                            model=answering.model_id,synthetic_only=True,
                            native_tools=selected_tools,
@@ -1009,78 +1022,149 @@ class RealTools:
                 self.services.require_scope(operation.binding.scope)
                 return valid
             def invoke():
+                from . import external_guard
+                from cj_agent import provider as _provider_mod
                 self.services.require_scope(operation.binding.scope)
-                with _external_timing('model',operation,admitted) as checked:
-                    capture_model=self.tool_evidence is not None and self.tool_evidence.captures_model(operation.binding)
-                    capture_intake=national_intake and self.tool_evidence is not None and self.tool_evidence.intake_enabled
-                    capture=({'wire_observer':lambda raw:self.tool_evidence.record_model_input(operation,raw)}
-                             if capture_model else {})
-                    stream=self.services.model.invoke(inputs['messages'],inputs['system'],operation.command.attempt_id,
-                        tools=inputs['native_tools'],receipt=metadata,guard=checked,native_reply=native_reply,
-                        native_turn_profile=inputs.get('native_turn_profile'),final_answer=inputs.get('external_tools_disabled',False),
-                        release_after_send=discussion_handoff or inputs.get('response_mode')=='lio-memory-json.1',
-                        **({'guarded_connect':True} if guarded_connect else {}),
-                        **({'reask_settled':True} if reask_settled else {}),
-                        **({'unsettled_answer_limit':operation.command.output_limit} if retain_unsettled else {}),
-                        **({'discussion_reply':True} if discussion_handoff else {}),
-                        lio_answer=inputs.get('answer_format_profile')=='lio-user.1',
-                        **({'lio_locale':model_locale} if model_locale is not None else {}),
-                        **({'effort':inputs['thinking_effort']} if 'thinking_effort' in inputs else {}),
-                        usage_out=counts,
-                        **({'structured_profile':inputs['structured_profile']} if 'structured_profile' in inputs else {}),
-                        **({'exploration_schema_sha256':inputs['response_format_sha256']} if exploration or tasks else {}),
-                        **({'discussion_preview_days':inputs['discussion_preview_days'],
-                            'discussion_preview_sha256':inputs['response_format_sha256']} if discussion_preview else {}),
-                        **({'intake_source_index':inputs['current_source_index']} if 'current_source_index' in inputs else {}),
-                        **({'draft_profile':inputs['draft_profile'],'draft_schema_sha256':inputs['response_format_sha256']}if 'draft_profile' in inputs else {}),
-                        **capture)
-                    if retain_unsettled:
-                        def qualify_reply(original_stream):
-                            try:
-                                yield from original_stream
-                            except (CompleteUnsettledAnswer, CompleteUnsettledTurn):
-                                lease=provider.memory.hold(operation.binding) if wrapped else nullcontext(None)
+                # v3 external_guard on the 'model' path: consulted BEFORE authorization.begin() writes
+                # an INTENT, so rate-limit / open-breaker refusals are never metered and never UNKNOWN.
+                # No-op while CJ_EXTERNAL_GUARD=0 (the default).
+                try:
+                    probe_token=external_guard.acquire('model')
+                except external_guard.GuardRefused:
+                    raise ProviderFailed('Model guard refused before any request') from None
+
+                # Strict whitelist of genuine upstream transport/server failure reasons; local/tenant
+                # errors (BudgetExceeded, RuntimeDenied, wire_authority, HTTP 200 finish=length/schema
+                # rejections, local wire_observer errors, 4xx client rejections) release the probe
+                # instead of tripping the global 'model' breaker.
+                upstream_outage_reasons=frozenset((
+                    'wire_timeout','wire_tls','wire_io','wire_protocol','wire_deadline',
+                    'wire_status','wire_headers','wire_framing','wire_missing_headers',
+                    'wire_end','wire_incomplete','wire_bound',
+                    'sse_deadline','sse_incomplete_line','httpx_error',
+                ))
+
+                def _is_upstream_model_outage(error):
+                    if not isinstance(error,(ProviderUnknown,ProviderFailed)):
+                        return False
+                    content_filtered_fn=getattr(_provider_mod,'content_filtered',None)
+                    if callable(content_filtered_fn) and content_filtered_fn(error) is True:
+                        return False
+                    reason=getattr(error,'reason',None)
+                    if reason=='wire_authority':
+                        return False
+                    status_code=getattr(error,'http_status',None)
+                    if status_code==200:
+                        # HTTP 200 with length/empty/arguments/native schema rejection is prompt/output
+                        # specific, not a global outage; only mid-stream transport timeouts/truncation count.
+                        return reason in upstream_outage_reasons
+                    if reason in upstream_outage_reasons:
+                        return external_guard.is_breaker_failure_status(status_code)
+                    if status_code is not None:
+                        return external_guard.is_breaker_failure_status(status_code)
+                    return False
+
+                guard_settled=False
+
+                def _guarded_stream(inner):
+                    nonlocal guard_settled
+                    try:
+                        yield from inner
+                        guard_settled=True
+                        external_guard.record('model',True,token=probe_token)
+                    except (CompleteUnsettledAnswer,CompleteUnsettledTurn):
+                        guard_settled=True
+                        external_guard.record('model',True,token=probe_token)
+                        raise
+                    except BaseException as error:
+                        guard_settled=True
+                        if _is_upstream_model_outage(error):
+                            external_guard.record('model',False,status_code=getattr(error,'http_status',None),token=probe_token)
+                        else:
+                            external_guard.release_probe('model',token=probe_token)
+                        raise
+                    finally:
+                        if not guard_settled:
+                            guard_settled=True
+                            external_guard.release_probe('model',token=probe_token)
+
+                try:
+                    with _external_timing('model',operation,admitted) as checked:
+                        capture_model=self.tool_evidence is not None and self.tool_evidence.captures_model(operation.binding)
+                        capture_intake=national_intake and self.tool_evidence is not None and self.tool_evidence.intake_enabled
+                        capture=({'wire_observer':lambda raw:self.tool_evidence.record_model_input(operation,raw)}
+                                 if capture_model else {})
+                        stream=_guarded_stream(self.services.model.invoke(inputs['messages'],inputs['system'],operation.command.attempt_id,
+                            tools=inputs['native_tools'],receipt=metadata,guard=checked,native_reply=native_reply,
+                            native_turn_profile=inputs.get('native_turn_profile'),final_answer=inputs.get('external_tools_disabled',False),
+                            release_after_send=discussion_handoff or inputs.get('response_mode')=='lio-memory-json.1',
+                            **({'guarded_connect':True} if guarded_connect else {}),
+                            **({'reask_settled':True} if reask_settled else {}),
+                            **({'unsettled_answer_limit':operation.command.output_limit} if retain_unsettled else {}),
+                            **({'discussion_reply':True} if discussion_handoff else {}),
+                            lio_answer=inputs.get('answer_format_profile')=='lio-user.1',
+                            **({'lio_locale':model_locale} if model_locale is not None else {}),
+                            **({'effort':inputs['thinking_effort']} if 'thinking_effort' in inputs else {}),
+                            usage_out=counts,
+                            **({'structured_profile':inputs['structured_profile']} if 'structured_profile' in inputs else {}),
+                            **({'exploration_schema_sha256':inputs['response_format_sha256']} if exploration or tasks else {}),
+                            **({'discussion_preview_days':inputs['discussion_preview_days'],
+                                'discussion_preview_sha256':inputs['response_format_sha256']} if discussion_preview else {}),
+                            **({'intake_source_index':inputs['current_source_index']} if 'current_source_index' in inputs else {}),
+                            **({'draft_profile':inputs['draft_profile'],'draft_schema_sha256':inputs['response_format_sha256']}if 'draft_profile' in inputs else {}),
+                            **capture))
+                        if retain_unsettled:
+                            def qualify_reply(original_stream):
+                                try:
+                                    yield from original_stream
+                                except (CompleteUnsettledAnswer, CompleteUnsettledTurn):
+                                    lease=provider.memory.hold(operation.binding) if wrapped else nullcontext(None)
+                                    with lease as memory_check:
+                                        if checked(memory_check=memory_check) is not True:
+                                            raise BudgetUnknown('original read-only reply authority changed') from None
+                                    raise
+                            stream=qualify_reply(stream)
+                        if national_intake and intake_profile=='LIO-planning-intake.9':
+                            from .rejected_intake_capture import observe_stream
+                            @contextmanager
+                            def rejection_lifetime():
+                                lease=rejection_memory.hold(operation.binding)if rejection_memory is not None else nullcontext(None)
                                 with lease as memory_check:
-                                    if checked(memory_check=memory_check) is not True:
-                                        raise BudgetUnknown('original read-only reply authority changed') from None
-                                raise
-                        stream=qualify_reply(stream)
-                    if national_intake and intake_profile=='LIO-planning-intake.9':
-                        from .rejected_intake_capture import observe_stream
-                        @contextmanager
-                        def rejection_lifetime():
-                            lease=rejection_memory.hold(operation.binding)if rejection_memory is not None else nullcontext(None)
+                                    def check():
+                                        if checked(memory_check=memory_check)is not True:
+                                            raise BudgetUnknown('original rejection source authority changed')
+                                    check();yield check;check()
+                            stream=observe_stream(operation,stream,metadata,rejection_lifetime,memory_descriptor)
+                        if capture_model or capture_intake:
+                            # Preserve streaming latency. A complete artifact is
+                            # written only after the original provider completes;
+                            # partial/failed streams retain their original UNKNOWN.
+                            chunks=[]
+                            for part in stream:
+                                if type(part) is str:
+                                    chunks.append(part)
+                                    if not capture_model:continue
+                                yield part
+                            # The worker releases its first-advance Memory lease
+                            # before draining the rest of this original stream.
+                            # Reacquire that same snapshot and source fence for the
+                            # complete artifact, retaining it through the write.
+                            lease=provider.memory.hold(operation.binding) if wrapped else nullcontext(None)
+                            result=''.join(chunks)
                             with lease as memory_check:
-                                def check():
-                                    if checked(memory_check=memory_check)is not True:
-                                        raise BudgetUnknown('original rejection source authority changed')
-                                check();yield check;check()
-                        stream=observe_stream(operation,stream,metadata,rejection_lifetime,memory_descriptor)
-                    if capture_model or capture_intake:
-                        # Preserve streaming latency. A complete artifact is
-                        # written only after the original provider completes;
-                        # partial/failed streams retain their original UNKNOWN.
-                        chunks=[]
-                        for part in stream:
-                            if type(part) is str:
-                                chunks.append(part)
-                                if not capture_model:continue
-                            yield part
-                        # The worker releases its first-advance Memory lease
-                        # before draining the rest of this original stream.
-                        # Reacquire that same snapshot and source fence for the
-                        # complete artifact, retaining it through the write.
-                        lease=provider.memory.hold(operation.binding) if wrapped else nullcontext(None)
-                        result=''.join(chunks)
-                        with lease as memory_check:
-                            if checked(memory_check=memory_check) is not True:
-                                raise BudgetUnknown('original model evidence authority changed')
-                            if capture_model:
-                                self.tool_evidence.record_model(operation,result.encode('utf-8'),metadata)
-                            else:
-                                self.tool_evidence.record_intake(operation,result.encode('utf-8'),metadata)
-                        if not capture_model:yield result
-                    else:yield from stream
+                                if checked(memory_check=memory_check) is not True:
+                                    raise BudgetUnknown('original model evidence authority changed')
+                                if capture_model:
+                                    self.tool_evidence.record_model(operation,result.encode('utf-8'),metadata)
+                                else:
+                                    self.tool_evidence.record_intake(operation,result.encode('utf-8'),metadata)
+                            if not capture_model:yield result
+                        else:yield from stream
+                except BaseException:
+                    if not guard_settled:
+                        guard_settled=True
+                        external_guard.release_probe('model',token=probe_token)
+                    raise
             return invoke
         from .rejected_intake_capture import acknowledge_settlement
         settlement=(acknowledge_settlement if national_intake and intake_profile=='LIO-planning-intake.9'else None)
