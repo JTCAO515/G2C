@@ -217,6 +217,7 @@ struct LioToolsView: View {
                         grid(cards, grouped: false)
                     }
                     travelEssentialsSection
+                    previewServicesSection
                 }
                 .padding(.horizontal, LioTheme.Spacing.md)
                 .padding(.vertical, 18)
@@ -518,7 +519,9 @@ struct LioToolsView: View {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: LioTheme.Spacing.xs), count: columnCount), spacing: LioTheme.Spacing.xs) {
                 essentialLink(
                     title: language.text("eSIM", "上网卡"),
-                    subtitle: language.text("Check & install guide", "兼容性自检与安装"),
+                    subtitle: LioCommercePreviewModeFeature.isEnabled()
+                        ? language.text("Preview plans & setup", "演示套餐与安装预览")
+                        : language.text("Check & install guide", "兼容性自检与安装"),
                     symbol: "esim",
                     id: "lio.tools.essential.esim"
                 ) {
@@ -581,6 +584,36 @@ struct LioToolsView: View {
         }
         .buttonStyle(LioPressableCardStyle(haptic: .lightTap))
         .accessibilityIdentifier(id)
+    }
+
+    @ViewBuilder
+    private var previewServicesSection: some View {
+        if LioCommercePreviewModeFeature.isEnabled() {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                heading(LioCommercePreviewCopy.servicesSectionTitle(language))
+                    .accessibilityIdentifier("lio.tools.preview-services.title")
+                LioCommercePreviewBanner(
+                    language: language,
+                    subtitle: LioCommercePreviewCopy.servicesSectionNote(language)
+                )
+                LazyVGrid(
+                    columns: Array(repeating: GridItem(.flexible(), spacing: LioTheme.Spacing.xs), count: columnCount),
+                    spacing: LioTheme.Spacing.xs
+                ) {
+                    ForEach(LioPreviewServiceKind.allCases) { kind in
+                        essentialLink(
+                            title: kind.title(language),
+                            subtitle: kind.subtitle(language),
+                            symbol: kind.symbol,
+                            id: kind.accessibilityID
+                        ) {
+                            LioPreviewServiceDetailView(kind: kind, language: language)
+                        }
+                    }
+                }
+            }
+            .accessibilityIdentifier("lio.tools.preview-services")
+        }
     }
 
     private func heading(_ title: String) -> some View {
