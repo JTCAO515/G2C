@@ -70,15 +70,27 @@ def pilot_write_configuration(configuration, subjects=None):
     return require_pilot_write_configuration(replace(configuration, collection=collection))
 
 
-def lio_candidates(database, boundary, subjects, configuration, *, scope=None, scopes=None):
+def lio_candidates(database, boundary, subjects, configuration, *, scope=None, scopes=None,
+                   roster_check=None, template_subject=None):
+    def _admitted_subject(subject):
+        return subject in subjects or (roster_check is not None and bool(roster_check(subject)))
+
+    def _profile_subject(subject):
+        if subject in configuration.collection.profiles:
+            return subject
+        if template_subject is not None and template_subject in configuration.collection.profiles:
+            return template_subject
+        return subject
+
     def repository(principal, scope):
-        if principal.subject not in subjects:
+        if not _admitted_subject(principal.subject):
             raise Unavailable('Lio memory owner unavailable')
         return Repository(lambda: database.connect(scope), scope, typed_context=True,
                           transaction_binder=lambda connection, cursor: connection.bind_scope(cursor))
 
     def collection(principal):
-        profile = configuration.collection.profiles[principal.subject]
+        key = _profile_subject(principal.subject)
+        profile = configuration.collection.profiles[key]
         allowed_subjects = profile.subjects & {'self'}
         slots = frozenset(name for name, slot in profile.slots.items()
                           if name in PREFERENCE_SLOTS and slot.collection_allowed and slot.kind == 'preference')
@@ -91,7 +103,7 @@ def lio_candidates(database, boundary, subjects, configuration, *, scope=None, s
         # This channel produces candidates only. An explicit action is the sole
         # authority for promoting an item, even when the quote is verbatim.
         extraction = CollectionPolicy(allowed_subjects, slots, 4, 500, allowed, lambda entry, rows: False)
-        return extraction, configuration.policy(principal.subject), lambda entry: (None, None)
+        return extraction, configuration.policy(key), lambda entry: (None, None)
 
     service = CollectionService(boundary, repository, collection)
 
@@ -106,7 +118,8 @@ def lio_candidates(database, boundary, subjects, configuration, *, scope=None, s
         if scope is not None:
             if scopes is not None or read_scope != scope:
                 return {}
-        elif scopes is None or read_scope not in scopes:
+        elif scopes is None or (read_scope not in scopes and not (
+                roster_check is not None and bool(roster_check(read_scope.rpartition(':')[2])))):
             return {}
         from cj_memory.titles import memory_titles
         return memory_titles(Repository(lambda: database.connect(read_scope), read_scope, typed_context=True,

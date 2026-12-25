@@ -41,6 +41,8 @@ class Cursor:
         elif sql.startswith('UPDATE cj_signin_pool'):
             db.claimed.append(params)
             self.row = None
+        elif "to_regclass('public.cj_account')" in sql:
+            self.row = (False,)
         else:
             raise AssertionError('unexpected statement: ' + sql)
         return self

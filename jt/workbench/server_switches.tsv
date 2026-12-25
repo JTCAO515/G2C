@@ -1,5 +1,6 @@
 key	source	module	environment	purpose	impact	default	dependencies	route	verify	rollback	scope	reference
 CI_RERUN_DRY_RUN	发布工具	发布工具	GitHub	重跑工具的只演练模式	GitHub CI	1 只打印，缺省不演练	CI 工作流与原 GitHub 权限	不可直接更改	合成 GitHub 响应与不发请求对照	保留原有控制面。经责任人授权，按原入口恢复并复核		.github/scripts/ci_rerun.py:106
+CJ_ACCOUNT_ROSTER_ENABLED	服务端	账号与授权	HK Beta	启用数据库账号登记表 cj_account 作为权威名册并解除 256 上限（#2563）	API+Worker	off / on，缺省 off	迁移 0081 与 cj_account_provisioner。开启后 CJ_BETA_DEMO_SUBJECTS_JSON 仅作内部灰度覆盖名单，动态注册经 cj_account_provision_dynamic/ledger 自动完成开户与初始不可重置账本（budget 1..800），worker 经 cj_signin_worker 回调拾取动态账号	条件热更或重建	合成 off/on、off认领→on热切、>256 动态入库、端到端对话+预算扣减、跨账号 RLS 隔离与停用/恢复/注销闭环测试	设为 off 并 HUP 热更恢复既有静态池路径，已建账号数据保留		deploy/hk/configuration.py:52
 CJ_API_ADMIT_WAIT_MS	服务端	运维与性能	HK Beta	请求等待并发槽位	API	0–10000，缺省 500 ms	API_MAX_INFLIGHT 非空	条件热更或重建	合成队列超时	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		deploy/hk/admission.py:30
 CJ_API_BUSY_RETRY_AFTER	服务端	运维与性能	HK Beta	API busy 响应的重试提示	API	1–60，缺省 3 秒	API_MAX_INFLIGHT 非空	条件热更或重建	503 响应头与确认语义	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		deploy/hk/admission.py:30
 CJ_API_MAX_INFLIGHT	服务端	运维与性能	HK Beta	每 API 进程并发上限	API	1–1000，缺省未设即无限流	只套普通请求。健康豁免	条件热更或重建	合成压力查 503、Retry-After 和健康豁免	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		deploy/hk/admission.py:30

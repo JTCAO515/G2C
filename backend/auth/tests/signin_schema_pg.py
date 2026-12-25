@@ -28,7 +28,7 @@ from deploy.hk.beta_users import read_snapshot  # noqa: E402
 
 PREFIX = 'local:https://local.g2c.invalid:m4-synthetic-demo-'
 TABLES = ('cj_signin_pool', 'cj_signin_identity', 'cj_signin_challenge', 'cj_signin_revocation')
-# 0065 (ADR-0013) adds the password table to the worker's grants; its own boundary is proved in signin_password_pg.py.
+# 0065 (ADR-0013) adds the password table to the worker's grants; 0081 (ADR-0019) uses column-level grants only on cj_account.
 GRANTED = TABLES + ('cj_signin_password',)
 
 

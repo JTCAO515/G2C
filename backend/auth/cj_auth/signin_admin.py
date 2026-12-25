@@ -30,7 +30,7 @@ from .formal_signin import _mac, normalize_email
 STAFF = re.compile(r'[a-z0-9][a-z0-9._-]{0,63}')
 PREFIX = 'local:https://local.g2c.invalid:m4-synthetic-demo-'
 ACCOUNT = re.compile(r'[a-z0-9]{12}')
-MAX_ACCOUNTS = 256
+MAX_ACCOUNTS = 10000  # #2563 (ADR-0019): dynamic cj_account rosters exceed the legacy 256 pool bound
 PROVIDERS = ('apple', 'google', 'email')  # identities; the password method (0065) is read from cj_signin_password
 STATES = ('unbound', 'bound', 'retired')
 # The role cannot read identity digests; 0066's definer function matches one verified email's digest.
@@ -57,6 +57,13 @@ WRITES = {
     'suspend': ('UPDATE cj_message_scope SET demo_revoked_at=clock_timestamp(),demo_session_floor=demo_session_floor+1 '
                 'WHERE scope=%s AND demo_revoked_at IS NULL'),
     'resume': 'UPDATE cj_message_scope SET demo_revoked_at=NULL WHERE scope=%s AND demo_revoked_at IS NOT NULL',
+}
+
+
+ACCOUNT_EXISTS = "SELECT to_regclass('public.cj_account') IS NOT NULL"
+ACCOUNT_STATE = {
+    'suspend': "UPDATE cj_account SET state='suspended' WHERE scope=%s AND state='active'",
+    'resume': "UPDATE cj_account SET state='active' WHERE scope=%s AND state='suspended'",
 }
 
 
@@ -165,6 +172,9 @@ class SigninAdmin:
                 raise Conflict('not a bound account')
             if cur.execute(WRITES[action], (scope,)).rowcount != 1:
                 raise Conflict('not a formal account in that state')
+            if action in ACCOUNT_STATE and cur.execute(ACCOUNT_EXISTS).fetchone()[0]:
+                if cur.execute(ACCOUNT_STATE[action], (scope,)).rowcount != 1:
+                    raise Conflict('account roster out of sync')
             return True
         return self._call(staff, 'READ COMMITTED', write)
 

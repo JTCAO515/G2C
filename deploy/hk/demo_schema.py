@@ -127,6 +127,7 @@ LOGIN_GATED_ROLES={'cj_signin_worker':SIGNIN_SCHEMA,'cj_signin_admin':SIGNIN_ADM
 # Hong Kong until JT provisions credentials and records a signed role-login marker via mark_role_login.
 WORKBENCH_RO_SCHEMA=80
 WORKBENCH_RO_ROLES={'cj_ops_metrics_ro':WORKBENCH_RO_SCHEMA,'cj_ops_feedback_ro':WORKBENCH_RO_SCHEMA}
+ACCOUNT_ROSTER_SCHEMA=81
 ROLE_LOGIN_VERSION='g2c-role-login.1'
 
 
@@ -222,6 +223,17 @@ def mark_role_login(control,role):
         opened=db.execute("SELECT to_char(clock_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"')").fetchone()[0]
         checkpoint.atomic(role_login_marker(control,role),
                           dict(version=ROLE_LOGIN_VERSION,role=role,lineage=release['lineage'],opened_at=opened))
+
+
+def require_account_provisioner(db):
+    """0081 (#2563, ADR-0019): cj_account_provisioner is NOLOGIN everywhere with zero members and owns
+    public.cj_account_provision_dynamic(text,timestamptz) with EXECUTE granted to cj_signin_worker alone."""
+    if db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_account_provisioner'").fetchall()!=[(False,)]:
+        raise ValueError('HK account provisioner role must stay NOLOGIN')
+    if db.execute("SELECT count(*) FROM pg_auth_members WHERE roleid='cj_account_provisioner'::regrole "
+                  "OR member='cj_account_provisioner'::regrole").fetchall()!=[(0,)]:
+        raise ValueError('HK account provisioner role must have no members')
+    schema.require_definer_functions(db,{ACCOUNT_ROSTER_SCHEMA})
 
 
 def require_signin_email_match(db):
@@ -464,6 +476,7 @@ def upgrade(control,backups,*,target=49,schema_root=None):
             _login_gated_roles_nologin(db,target,applying=True,control=control,lineage=release['lineage'])
             if target>=SIGNIN_ADMIN_SCHEMA:require_signin_email_match(db)
             _workbench_ro_roles_nologin(db,target,applying=True,control=control,lineage=release['lineage'])
+            if target>=ACCOUNT_ROSTER_SCHEMA:require_account_provisioner(db)
             if target==EXTENSION_SCHEMA:
                 created,existing=demo_period_extension.provision(db)
                 print(f'Demo extension period: {created} ledgers created, {existing} already present')
@@ -580,6 +593,7 @@ def _resume_origin_schema(control,backups,*,target,schema_root):
             _login_gated_roles_nologin(db,target,applying=True,control=control,lineage=release['lineage'])
             if target>=SIGNIN_ADMIN_SCHEMA:require_signin_email_match(db)
             _workbench_ro_roles_nologin(db,target,applying=True,control=control,lineage=release['lineage'])
+            if target>=ACCOUNT_ROSTER_SCHEMA:require_account_provisioner(db)
             if target==EXTENSION_SCHEMA:demo_period_extension.provision(db)
         elif applied!=expected:
             raise ValueError('original wire-origin schema unavailable')
@@ -588,6 +602,7 @@ def _resume_origin_schema(control,backups,*,target,schema_root):
             _login_gated_roles_nologin(db,target,applying=False,control=control,lineage=release['lineage'])
             if target>=SIGNIN_ADMIN_SCHEMA:require_signin_email_match(db)
             _workbench_ro_roles_nologin(db,target,applying=False,control=control,lineage=release['lineage'])
+            if target>=ACCOUNT_ROSTER_SCHEMA:require_account_provisioner(db)
             if target==EXTENSION_SCHEMA:demo_period_extension.verify_applied(db)
         if not original_release:
             manifest=_resume_publication(db,control,destination,intent,release,instance)

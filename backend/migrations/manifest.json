@@ -642,6 +642,14 @@
       "sha256": "396b7ab11f1f15af5c9e46f6f36dc0f820f35761e9b1563e1bb9dc976f5ebf21",
       "down": "backend/migrations/down/0080_workbench_readonly_rls.down.sql",
       "down_sha256": "eef9f77700cfc591f340b3b8477f1c903e09a0db4a2cfabc24c48121ecea18ef"
+    },
+    {
+      "version": 81,
+      "name": "cj_account_roster",
+      "file": "backend/migrations/0081_cj_account_roster.sql",
+      "sha256": "b7740d1aefbc512e30c096ee88f857a5083574d9ee79ea5c7ef72ef47e3d5e03",
+      "down": "backend/migrations/down/0081_cj_account_roster.down.sql",
+      "down_sha256": "fa67dfd67fe5b9ec094233a1ed76cbd98fe5d7921510dede2b2a2b1685dd5cd7"
     }
   ]
 }

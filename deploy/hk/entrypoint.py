@@ -208,11 +208,49 @@ def worker(runtime, *, tool_evidence=None,runtime_manifest=None,app_smoke_manife
                     simulator_manifest=simulator_manifest,start_simulator=start_simulator)
 
 
+def _roster_callbacks():
+    """Worker-only callbacks reading public.cj_account via cj_signin_worker (no message/memory access)."""
+    from .configuration import account_roster_enabled
+    from .formal_signin import DATABASE_ENV
+    if not account_roster_enabled():
+        return False, None, None
+    uri = os.environ.get(DATABASE_ENV)
+    if not uri:
+        raise ValueError('explicit signin worker database required for account roster')
+
+    def _connect():
+        return psycopg.connect(uri, autocommit=True, connect_timeout=3,
+                               options='-c lock_timeout=3000 -c statement_timeout=5000')
+
+    def roster_subjects():
+        with _connect() as conn:
+            rows = conn.execute(
+                "SELECT subject FROM public.cj_account WHERE state='active' "
+                "AND (expires_at IS NULL OR expires_at>clock_timestamp()) ORDER BY subject"
+            ).fetchall()
+        return [row[0] for row in rows]
+
+    def roster_active(subject):
+        if type(subject) is not str or not re.fullmatch(r'm4-synthetic-demo-[a-z0-9]{12}', subject):
+            return False
+        scope = scope_for(ISSUER, subject)
+        with _connect() as conn:
+            return conn.execute(
+                "SELECT 1 FROM public.cj_account WHERE scope=%s AND state='active' "
+                "AND (expires_at IS NULL OR expires_at>clock_timestamp())",
+                (scope,),
+            ).fetchone() is not None
+
+    return True, roster_subjects, roster_active
+
+
 def _run_worker(runtime, *, tool_evidence=None,runtime_manifest=None,app_smoke_manifest=None,simulator_manifest=None,start_simulator=False):
     # Missing transferred journal is a configuration failure, never a new quota.
     if not (Path.home()/'.local/share/g2c/m4-real-services/m4-outflows.sqlite').is_file():
         raise ValueError('original_shared_authorization_journal_required')
-    services=RealServices.from_environment(runtime.auth,authorization_guard=authorization,demo_subjects=runtime.demo_subjects,national_subjects=runtime.demo_subjects)
+    roster_on, roster_subjects, roster_active = _roster_callbacks()
+    services=RealServices.from_environment(runtime.auth,authorization_guard=authorization,demo_subjects=runtime.demo_subjects,national_subjects=runtime.demo_subjects,
+                                           account_roster=roster_on,roster_check=roster_active)
     with services.model.authorization.connect() as journal:services.model.authorization.require_producer(journal)
     probe=os.environ.get(ASSEMBLY_PROBE_MESSAGE)
     binding=None
@@ -229,26 +267,29 @@ def _run_worker(runtime, *, tool_evidence=None,runtime_manifest=None,app_smoke_m
                                      if runtime.demo_subjects else frozenset()),controlled_probe=binding,
         tool_evidence=tool_evidence)
     database=runtime.database()
-    install_lio_trace(database,runtime)
+    install_lio_trace(database,runtime,roster_subjects=roster_subjects)
     from cj_api.public_launch_runtime import DEFAULT_COST_LEDGER_PATH,PublicLaunchGuardRuntime
     public_guard=PublicLaunchGuardRuntime(cost_ledger_path=DEFAULT_COST_LEDGER_PATH)
     public_guard.install_worker_hooks()
     try:
         lio_confirmation = None
-        if runtime.demo_subjects and 'CJ_BETA_CONFIRMATION_B64' in os.environ:
+        if (runtime.demo_subjects or roster_on) and 'CJ_BETA_CONFIRMATION_B64' in os.environ:
             lio_confirmation = ConfirmationSigner(decoded('CJ_BETA_CONFIRMATION_B64', length=32))
         if simulator_manifest is not None:
             from cj_api.runtime_simulator_host import NativeSimulatorHost
             simulator=NativeSimulatorHost(simulator_manifest,runtime,services,tools)
             if start_simulator:simulator.begin()
-            return _worker_loop(runtime,services,tools,database,lio_confirmation,simulator,simulator=simulator)
+            return _worker_loop(runtime,services,tools,database,lio_confirmation,simulator,simulator=simulator,
+                                account_roster=roster_on,roster_subjects=roster_subjects,roster_active=roster_active)
         if app_smoke_manifest is not None:
             from cj_api.app_smoke_capture import AppSmokeCapture
             smoke=AppSmokeCapture(app_smoke_manifest,runtime.demo_subjects,tools.registrations,database,services.model.authorization)
             tools.tool_evidence=smoke.evidence
-            return _worker_loop(runtime,services,tools,database,lio_confirmation,smoke,smoke_capture=smoke)
+            return _worker_loop(runtime,services,tools,database,lio_confirmation,smoke,smoke_capture=smoke,
+                                account_roster=roster_on,roster_subjects=roster_subjects,roster_active=roster_active)
         if runtime_manifest is None:
-            return _worker_loop(runtime,services,tools,database,lio_confirmation)
+            return _worker_loop(runtime,services,tools,database,lio_confirmation,
+                                account_roster=roster_on,roster_subjects=roster_subjects,roster_active=roster_active)
         from cj_api.runtime_worker_bindings import RuntimeWorkerBindings
         from cj_api.runtime_rpc import runtime_socket
         from cj_api.tool_evidence import ToolEvidence
@@ -259,7 +300,8 @@ def _run_worker(runtime, *, tool_evidence=None,runtime_manifest=None,app_smoke_m
             from cj_api.runtime_evidence_windows import EvidenceWindows
             tools.tool_evidence=EvidenceWindows(evidence,tool_evidence)
         with runtime_socket(bindings,Path('/run/g2c-demo/runtime.sock')):
-            return _worker_loop(runtime,services,tools,database,lio_confirmation,bindings)
+            return _worker_loop(runtime,services,tools,database,lio_confirmation,bindings,
+                                account_roster=roster_on,roster_subjects=roster_subjects,roster_active=roster_active)
     finally:
         public_guard.uninstall_worker_hooks()
 
@@ -286,18 +328,22 @@ def idle_sleep(previous,had_work,cap):
     return min(cap,max(1,previous)*2)
 
 
-def install_lio_trace(database,runtime):
+def install_lio_trace(database,runtime,*,roster_subjects=None):
     """#2646: the RUN trace writer on the worker's runtime database. It records nothing until CJ_LIO_TRACE=1 names an
     account; its thread deletes rows past their 30 days once an hour either way, through one invited account's
     runtime connection (the delete policy lets any account remove expired rows), off the worker loop."""
     import cj_trace
     subjects=getattr(runtime,'subjects',None)
-    sink=cj_trace.PgSink(database,purge_scope=scope_for(ISSUER,sorted(subjects)[0]) if subjects else None)
+    purge_scope=scope_for(ISSUER,sorted(subjects)[0]) if subjects else None
+    if purge_scope is None and roster_subjects is not None:
+        listed=roster_subjects()
+        purge_scope=scope_for(ISSUER,listed[0]) if listed else None
+    sink=cj_trace.PgSink(database,purge_scope=purge_scope)
     cj_trace.install(sink,lambda subject:scope_for(ISSUER,subject))
     sink.start()
 
 
-def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,*,smoke_capture=None,simulator=None):
+def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,*,smoke_capture=None,simulator=None,account_roster=False,roster_subjects=None,roster_active=None):
     from cj_api.rejected_intake_capture import RejectedIntakeSink,use_rejected_intake_sink
     rejected=RejectedIntakeSink('/rejected-intakes')
     rejected.prune()
@@ -334,7 +380,10 @@ def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,
                     runtime_reflection=None if bindings is None else bindings.reflection,
                     runtime_exit_observer_for_run=None if bindings is None else bindings.exit_observer,
                     delivery_scan=scan,
-                    on_progress=_mark_worker_progress)
+                    on_progress=_mark_worker_progress,
+                    account_roster=account_roster,
+                    roster_subjects=roster_subjects,
+                    roster_active=roster_active)
                 _mark_worker_progress()
                 if simulator is not None:simulator.completed(outcomes)
             if smoke_capture is not None:
