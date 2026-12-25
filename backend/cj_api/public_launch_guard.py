@@ -119,6 +119,8 @@ SUSPENSION_EXEMPT_PATH_PREFIXES: tuple[str, ...] = (
     '/v1/account-cleanup-operations',
     '/v1/account-cleanup-preparations',
     '/v1/account-cleanup-progress',
+    '/v1/memory-erasures',
+    '/v1/memory-erasure-progress',
     '/v1/cleanup-devices',
     '/v1/cleanup-device-calls',
     '/v1/cleanup-device-receipts',

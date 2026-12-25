@@ -147,6 +147,7 @@ class RoadbookBudget:
 
         `begin` checks again under the ledger lock; this only avoids paying for facts that cannot be used."""
         self.authorization.check_date()
+        check_model_budget()
         with self.authorization.connect() as db:
             db.execute('BEGIN')
             self.authorization.require_producer(db)

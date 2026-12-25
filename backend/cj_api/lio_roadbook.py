@@ -470,9 +470,13 @@ class RoadbookService:
         if todo:
             try:
                 operation = self.budget.operation(scope, UUID(request.request_id), len(todo))
-                allowed = not self.budget.cache_only() and self.budget.admits(operation)
+                allowed = self.budget.admits(operation) and not self.budget.cache_only()
             except RoadbookLimit:
                 allowed = False
+            except BudgetUnknown as error:
+                if str(error) == 'service_budget_paused':
+                    raise PluginError(503, 'service_budget_paused') from None
+                raise PluginError(503, 'unavailable') from None  # nothing was sent
             except Exception:
                 raise PluginError(503, 'unavailable') from None  # nothing was sent
             stopped = None if allowed else 'limited'
@@ -490,6 +494,8 @@ class RoadbookService:
                     results[place.id] = dict(id=place.id, status=stopped)
                     continue
                 except (BudgetUnknown, PluginError) as error:
+                    if isinstance(error, BudgetUnknown) and str(error) == 'service_budget_paused':
+                        raise PluginError(503, 'service_budget_paused') from None
                     # A failed or unknown supplier call keeps its hold; later model stages cannot start.
                     _unavailable(request, index, None, dict(reason='supplier', code=getattr(error, 'code', 'unknown')))
                     stopped = 'unavailable'

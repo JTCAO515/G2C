@@ -180,6 +180,14 @@ def _build_test_app(runtime: PublicLaunchGuardRuntime, verify_subject):
     async def cleanup_ops():
         return JSONResponse({'cleanup': True})
 
+    @app.post('/v1/memory-erasures')
+    async def memory_erasures():
+        return JSONResponse({'erasure': 'accepted'})
+
+    @app.get('/v1/memory-erasure-progress')
+    async def memory_erasure_progress():
+        return JSONResponse({'progress': 'complete'})
+
     @app.get('/v1/commerce/orders/{order_id}')
     async def order_status(order_id: str):
         return JSONResponse({'order_id': order_id, 'status': 'paid'})
@@ -257,6 +265,8 @@ class TestPublicLaunchRuntime(unittest.TestCase):
     def test_signup_anti_abuse_and_client_ip_spoof_protection(self) -> None:
         self.assertEqual(extract_client_ip([('x-forwarded-for', b'203.0.113.5')]), '203.0.113.5')
         self.assertEqual(extract_client_ip([('x-forwarded-for', b'::ffff:203.0.113.5')]), '203.0.113.5')
+        self.assertEqual(extract_client_ip({'X-FORWARDED-FOR': '203.0.113.6'}), '203.0.113.6')
+        self.assertEqual(extract_client_ip({'X-Forwarded-For': ''}), UNATTRIBUTED_IP)
         self.assertEqual(
             extract_client_ip([('x-forwarded-for', b'198.51.100.1, 203.0.113.5')]),
             UNATTRIBUTED_IP,
@@ -297,6 +307,21 @@ class TestPublicLaunchRuntime(unittest.TestCase):
         self.assertEqual(r_cool.json()['code'], 'signup_email_cooldown_active')
         self.assertEqual(r_cool.json()['error']['code'], 'signup_email_cooldown_active')
         self.assertGreater(int(r_cool.headers['Retry-After']), 0)
+
+        # P1-1 regression: OTP cooldown/daily caps on account-email-challenges MUST NOT lock out
+        # password sign-in on POST /v2/account-sessions (same email, same or different IP).
+        pw_same_ip = client.post(
+            '/v2/account-sessions',
+            headers={'X-Forwarded-For': '203.0.113.10'},
+            json={'method': 'password', 'email': 'traveler@example.com', 'password': 'pw'},
+        )
+        pw_other_ip = client.post(
+            '/v2/account-sessions',
+            headers={'X-Forwarded-For': '198.51.100.99'},
+            json={'method': 'password', 'email': 'traveler@example.com', 'password': 'pw'},
+        )
+        self.assertEqual((pw_same_ip.status_code, pw_other_ip.status_code), (200, 200))
+        self.assertEqual(pw_same_ip.json()['method'], 'password')
 
         # Spoofed comma-separated X-Forwarded-For headers collapse to the shared unattributed bucket.
         s1 = client.post(
@@ -386,7 +411,7 @@ class TestPublicLaunchRuntime(unittest.TestCase):
             # New sale route is NOT exempt.
             self.assertEqual(client.post('/v1/commerce/esim/orders', headers=banned_headers).status_code, 403)
 
-            # Health, probe, notice, deletion/cleanup, and order status/refund MUST always pass.
+            # Health, probe, notice, deletion/cleanup, memory erasure, and order status/refund MUST always pass.
             for method, path in (
                 ('GET', '/health/live'),
                 ('GET', '/health/ready'),
@@ -394,11 +419,18 @@ class TestPublicLaunchRuntime(unittest.TestCase):
                 ('GET', '/v1/notice'),
                 ('POST', '/v1/account/delete'),
                 ('POST', '/v1/account-cleanup-operations'),
+                ('POST', '/v1/memory-erasures'),
+                ('GET', '/v1/memory-erasure-progress'),
                 ('GET', '/v1/commerce/orders/ord-123'),
                 ('POST', '/v1/commerce/orders/ord-123/refund'),
             ):
                 resp = client.request(method, path, headers=banned_headers)
                 self.assertEqual(resp.status_code, 200, path)
+
+            # Prefix collision and traversal on memory-erasures MUST remain blocked.
+            for bypass in ('/v1/memory-erasures-evil', '/v1/memory-erasures/../messages'):
+                resp = client.post(bypass, headers=banned_headers)
+                self.assertEqual(resp.status_code, 403, bypass)
 
             # Normal user hits 503 service_budget_paused on LLM routes, reads/exemptions still work.
             paused = client.post('/v2/lio/messages', headers=normal_headers)
@@ -621,6 +653,75 @@ class TestPublicLaunchRuntime(unittest.TestCase):
         sig = inspect.signature(create_local_app)
         self.assertIn('public_launch_guard', sig.parameters)
         self.assertIsNone(sig.parameters['public_launch_guard'].default)
+
+    def test_roadbook_enrich_stops_before_gaode_and_propagates_503_when_budget_paused(self) -> None:
+        from cj_api.lio_roadbook import MemoryRoadbookCache, RoadbookRequest, RoadbookService
+        from cj_api.travel_provider import PluginError
+
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger_path = Path(tmp) / 'cost.json'
+            journal_dir = Path(tmp) / 'journal'
+            budget = AuthorizationBudget(journal_dir, clock=lambda: DEADLINE - timedelta(days=1))
+            runtime = PublicLaunchGuardRuntime(
+                env={
+                    SWITCH_GUARD_ENABLED: 'on',
+                    SWITCH_LLM_DAILY_BUDGET_USD: '20',
+                    SWITCH_LLM_COST_BREAKER_FORCE_OPEN: 'on',
+                },
+                cost_ledger_path=ledger_path,
+                wall_clock=self.wall,
+            )
+            runtime.install_worker_hooks()
+            gaode = mock.MagicMock()
+            model = mock.MagicMock()
+            places = mock.MagicMock()
+            svc = RoadbookService(gaode, model, RoadbookBudget(budget), places, MemoryRoadbookCache())
+            req = RoadbookRequest.model_validate({
+                'version': 'ROADBOOK.1',
+                'request_id': str(UUID(int=1)),
+                'places': [{'id': 'p1', 'name_zh': '故宫博物院', 'city': '北京'}],
+            })
+            with self.assertRaises(PluginError) as ctx:
+                svc.enrich('local:https://local.g2c.invalid:user-1', req, lambda: None)
+            self.assertEqual((ctx.exception.status, ctx.exception.code), (503, 'service_budget_paused'))
+            gaode.query.assert_not_called()
+            places.begin.assert_not_called()
+            model.generate.assert_not_called()
+
+            # Race window: if budget pauses after admits() and before _model(), still propagate 503 (never swallow to 200).
+            class _AllowAdmitsBudget(RoadbookBudget):
+                def admits(self, operation):
+                    return True
+
+                def cache_only(self):
+                    return False
+
+            gaode2 = mock.MagicMock()
+            gaode2.query.side_effect = [
+                ({'status': '1', 'pois': [{'id': 'B000A8UIN8', 'name': '故宫博物院', 'location': '116.397029,39.917839', 'address': '景山前街4号'}]}, b'{}'),
+                ({'status': '1', 'pois': []}, b'{}'),
+            ]
+            places2 = mock.MagicMock()
+            places2.begin.return_value = 'a1'
+            model2 = mock.MagicMock()
+
+            def _trigger_reserve(language, messages, reserve):
+                reserve()
+                return ('s1', {'input_tokens': 1, 'output_tokens': 1}, '{}', 'stop')
+
+            model2.generate.side_effect = _trigger_reserve
+            svc2 = RoadbookService(gaode2, model2, _AllowAdmitsBudget(budget), places2, MemoryRoadbookCache())
+            with self.assertRaises(PluginError) as ctx2:
+                svc2.enrich('local:https://local.g2c.invalid:user-1', req, lambda: None)
+            self.assertEqual((ctx2.exception.status, ctx2.exception.code), (503, 'service_budget_paused'))
+
+    def test_fifo_cost_ledger_fails_closed_without_blocking(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            fifo_path = Path(tmp) / 'fifo-cost.json'
+            os.mkfifo(fifo_path)
+            with self.assertLogs('cj_usage.audit', level='WARNING'):
+                state = FileCostLedgerStore(fifo_path).get_state('2026-12-25')
+            self.assertTrue(state.tripped)
 
 
 if __name__ == '__main__':

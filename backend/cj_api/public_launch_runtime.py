@@ -74,9 +74,10 @@ ALWAYS_EXEMPT_PATH_PREFIXES: tuple[str, ...] = (
 )
 
 # (method, path) -> (audit action, extract email from JSON body when present)
+# Keep POST /v2/account-sessions out of this email-cooldown/signup-IP bucket: it serves password,
+# Apple, Google, email-code, and link sign-ins (and formal_signin.py enforces its own Throttle).
 SIGNUP_ROUTE_ACTIONS: Mapping[tuple[str, str], tuple[str, bool]] = {
     ('POST', '/v2/account-email-challenges'): ('email_challenge', True),
-    ('POST', '/v2/account-sessions'): ('account_session', True),
     ('POST', '/v2/account-signin-nonces'): ('signin_nonce', False),
     ('POST', '/v1/demo-invite-sessions'): ('demo_invite', False),
     ('POST', '/v2/demo-invite-sessions'): ('demo_invite', False),
@@ -270,7 +271,7 @@ class FileCostLedgerStore:
 
     def _read_days(self) -> tuple[dict[str, DailyCostState] | None, bool]:
         """Return ``(days, corrupt)``. Missing file returns ``({}, False)``."""
-        flags = os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0)
+        flags = os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
         try:
             fd = os.open(self.path, flags)
         except FileNotFoundError:
@@ -410,8 +411,12 @@ class FileCostLedgerStore:
 def extract_client_ip(headers: Mapping[str, Any] | list[tuple[bytes, bytes]], client_host: str | None = None) -> str:
     """Extract a canonical client IP without trusting attacker-spoofed multi-hop headers.
 
-    Caddy strips client-supplied ``X-Forwarded-For`` and writes a single peer IP. If multiple
-    header entries or comma-separated values appear, never read the leftmost untrusted address:
+    Current HK architecture: Caddy (``api-beta.go2china.space``) has no ``trusted_proxies``
+    configured, so it strips client-supplied ``X-Forwarded-For`` and writes a single peer IP.
+    Do NOT enable ``trusted_proxies`` in ``deploy/hk/Caddyfile`` (e.g., behind a CDN/SLB) without
+    first updating this helper to peel trusted proxy hops from right to left; otherwise all
+    proxied multi-hop requests will collapse into ``UNATTRIBUTED_IP``. If multiple header
+    entries or comma-separated values appear today, never read the leftmost untrusted address:
     collapse onto ``UNATTRIBUTED_IP`` so spoofers share one conservative bucket instead of
     evading per-IP limits.
     """
@@ -427,9 +432,9 @@ def extract_client_ip(headers: Mapping[str, Any] | list[tuple[bytes, bytes]], cl
         if callable(getlist):
             xff_values = list(getlist('x-forwarded-for'))
         else:
-            value = headers.get('x-forwarded-for') or headers.get('X-Forwarded-For')
-            if value is not None:
-                xff_values = [str(value)]
+            for key, value in headers.items():
+                if str(key).lower() == 'x-forwarded-for':
+                    xff_values.append(str(value))
 
     if xff_values:
         if len(xff_values) != 1 or ',' in xff_values[0]:
@@ -578,8 +583,10 @@ class PublicLaunchGuardRuntime:
         return reg_guard.check_and_record(ip, email, action=action)
 
     def check_request(self, subject: str, *, path: str, is_llm_route: bool) -> GuardDecision:
-        if not self.enabled() or self.is_exempt_path(path):
-            return GuardDecision(allowed=True, status_code=200, code='exempt_path' if self.is_exempt_path(path) else 'guard_disabled')
+        if not self.enabled():
+            return GuardDecision(allowed=True, status_code=200, code='guard_disabled')
+        if self.is_exempt_path(path):
+            return GuardDecision(allowed=True, status_code=200, code='exempt_path')
         _, quota_guard, cost_breaker = self._guards()
         # 1. Check suspension first (without consuming quota).
         suspension = quota_guard.check_and_record(subject, action='request', path=path, consume_quota=False)
