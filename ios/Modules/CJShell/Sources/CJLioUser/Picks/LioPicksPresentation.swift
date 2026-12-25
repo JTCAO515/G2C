@@ -1,15 +1,17 @@
 import Foundation
 
-/// Safe resolver for optional bundled place thumbnails named in `LioPlaces.v1.json` (`place.thumb`).
+/// Safe resolver for bundled place thumbnails named in `LioPlaces.v1.json` (`place.thumb`).
 ///
 /// Facts & red lines:
-/// - `LioPlaces.v1.json` currently stores 199 attraction thumbnail filename strings (`pl_*_thumb.png`),
-///   while the binary PNG assets live outside git until approved asset delivery (`knowledge/places/placeimages.py`).
+/// - `LioPlaces.v1.json` stores manifest thumbnail filename strings (`<id>_thumb.png`) for all 474 places,
+///   while the bundled offline assets under `Resources/PlaceThumbs/` are matching `<id>_thumb.jpg` files.
 /// - This resolver never substitutes unrelated photos (e.g., `SignInPhoto-*` or `MetroTile-*`) for a place.
-/// - It strictly validates filenames against path traversal and unexpected extensions, returning `nil`
-///   whenever the real image file is not present or empty so cards render the refined editorial no-image state.
+/// - It strictly validates manifest filenames against path traversal and unexpected extensions, maps `<stem>.png`
+///   to bundled `<stem>.jpg` (with no `.png` fallback), and returns `nil` whenever the real `.jpg` file is absent
+///   or empty so cards render the refined editorial no-image state.
 struct LioPlaceThumbnailResolver: Sendable {
     static let defaultSubdirectory = "PlaceThumbs"
+    static let bundledExtension = "jpg"
     static let bundled = LioPlaceThumbnailResolver(bundles: defaultBundles, directory: nil)
 
     /// Searches `Bundle.module` and (when distinct) `Bundle.main`, deduplicated by resolved URL.
@@ -33,7 +35,7 @@ struct LioPlaceThumbnailResolver: Sendable {
         self.directory = directory
     }
 
-    /// Strict filename check: lowercase ASCII `[a-z0-9][a-z0-9_-]*\.png`, no path separators or traversal.
+    /// Strict manifest filename check: lowercase ASCII `[a-z0-9][a-z0-9_-]*\.png`, no path separators or traversal.
     static func isValidFilename(_ thumb: String?) -> Bool {
         guard let thumb else { return false }
         let trimmed = thumb.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -54,17 +56,23 @@ struct LioPlaceThumbnailResolver: Sendable {
         return stem.unicodeScalars.allSatisfy { isLowerAlnum($0) || $0 == "_" || $0 == "-" }
     }
 
-    /// Resolves a real local PNG file URL for `place.thumb`, or `nil` when absent, empty, or invalid.
+    /// Maps a validated manifest filename (`<stem>.png`) to its bundled JPEG counterpart (`<stem>.jpg`).
+    static func bundledFilename(for raw: String?) -> String? {
+        guard isValidFilename(raw), let filename = raw else { return nil }
+        return String(filename.dropLast(4)) + "." + bundledExtension
+    }
+
+    /// Resolves a real local JPEG file URL for `place.thumb`, or `nil` when absent, empty, or invalid.
     func url(for place: LioPlace) -> URL? {
         url(forFilename: place.thumb)
     }
 
-    /// Resolves a real local PNG file URL for a raw thumbnail filename string, or `nil` when invalid/absent.
+    /// Resolves a real local JPEG file URL for a manifest thumbnail filename (`<stem>.png`), or `nil` when invalid/absent.
     func url(forFilename raw: String?) -> URL? {
-        guard Self.isValidFilename(raw), let filename = raw else { return nil }
+        guard let jpgFilename = Self.bundledFilename(for: raw) else { return nil }
         if let directory {
             let root = directory.standardizedFileURL.resolvingSymlinksInPath()
-            let candidate = root.appendingPathComponent(filename, isDirectory: false)
+            let candidate = root.appendingPathComponent(jpgFilename, isDirectory: false)
                 .standardizedFileURL
                 .resolvingSymlinksInPath()
             let rootPrefix = root.path.hasSuffix("/") ? root.path : root.path + "/"
@@ -73,10 +81,10 @@ struct LioPlaceThumbnailResolver: Sendable {
             }
             return candidate
         }
-        let stem = String(filename.dropLast(4))
+        let stem = String(jpgFilename.dropLast(Self.bundledExtension.count + 1))
         for bundle in bundles {
             for subdirectory in [Self.defaultSubdirectory, nil] as [String?] {
-                if let found = bundle.url(forResource: stem, withExtension: "png", subdirectory: subdirectory),
+                if let found = bundle.url(forResource: stem, withExtension: Self.bundledExtension, subdirectory: subdirectory),
                    Self.isNonEmptyRegularFile(found) {
                     return found
                 }
