@@ -18,11 +18,11 @@ from deploy.recovery import pg_environment,checksum
 def migration_identity():return [dict(version=m['version'],sha256=m['sha256']) for m in migrate.load()]
 
 
-# Roles a Hong Kong restore recreates NOLOGIN (0058 #1771, 0063 and 0066 #1883). A restore never carries a credential:
+# Roles a Hong Kong restore recreates NOLOGIN (0058 #1771, 0063 and 0066 #1883, 0080 #3650). A restore never carries a credential:
 # JT opens a login again (runbook signin-hk-runbook-open, step 1: s-signin-hk.py open) and C9 writes a new role-login
-# marker (demo_schema.mark_role_login). demo_schema.LOGIN_GATED_ROLES must be a subset of these (a test keeps it so);
-# cj_ops_console is never opened, so it is here and not there (C9 #2549 P3-2).
-HK_NOLOGIN_ROLES=('cj_ops_console','cj_signin_worker','cj_signin_admin')
+# marker (demo_schema.mark_role_login). demo_schema.LOGIN_GATED_ROLES and WORKBENCH_RO_ROLES must be subsets of these
+# (tests keep them so); cj_ops_console is never opened, so it is here and not there (C9 #2549 P3-2).
+HK_NOLOGIN_ROLES=('cj_ops_console','cj_signin_worker','cj_signin_admin','cj_ops_metrics_ro','cj_ops_feedback_ro')
 
 
 # SECURITY DEFINER functions whose owner must be a NOLOGIN non-superuser role (ADR-0011 section 2), by migration:
@@ -59,11 +59,12 @@ def application_roles():
     """
     roles=[];migrations=migrate.load()
     for migration in migrations:
-        roles+=re.findall(r'^CREATE ROLE cj_(?:m1_runtime|local_cleanup|ops_console|signin_worker|signin_admin|signin_email_match)\b[^\n]*;', (migrate.ROOT/migration['file']).read_text(),re.M)
+        roles+=re.findall(r'^CREATE ROLE cj_(?:m1_runtime|local_cleanup|ops_console|signin_worker|signin_admin|signin_email_match|ops_metrics_ro|ops_feedback_ro)\b[^\n]*;', (migrate.ROOT/migration['file']).read_text(),re.M)
     # The expected set follows the migrations actually loaded (a chain cut before 0058 has two).
     versions={m['version'] for m in migrations}
     expected=(['cj_m1_runtime','cj_local_cleanup']+(['cj_ops_console'] if 58 in versions else [])
-              +(['cj_signin_worker'] if 63 in versions else [])+(['cj_signin_admin','cj_signin_email_match'] if 66 in versions else []))
+              +(['cj_signin_worker'] if 63 in versions else [])+(['cj_signin_admin','cj_signin_email_match'] if 66 in versions else [])
+              +(['cj_ops_metrics_ro','cj_ops_feedback_ro'] if 80 in versions else []))
     if [line.split()[2] for line in roles]!=expected:raise ValueError('exact_committed_application_roles_required')
     out=[]
     for line in roles:

@@ -91,7 +91,12 @@ docker compose --env-file jt-workbench/images.env -f deploy/hk/jt-workbench/comp
 - 回滚：审计或 Early Access 表已有数据时 `down --steps 1` 拒绝回滚；空库回滚自动恢复到 schema 版本 7。
 - 香港只读经营与 AI Token 成本通道（默认关闭，不触碰 `SIGNIN-ADMIN.1`）：
   - 宿主机独立进程 `deploy/hk/ops_metrics_socket.py serve` 仅在 `CJ_OPS_METRICS_ENABLED=1` 时启用，需显式配置只读数据库 URI `CJ_OPS_METRICS_URI`；可选挂载 `CJ_OPS_METRICS_ACCESS_LOG_DIR`（只读）、`CJ_OPS_METRICS_BACKUP_STATUS_FILE`（只读）及 `CJ_OPS_METRICS_MODEL_PRICING_JSON`。
-  - **RLS 前置条件**：`public.cj_signin_pool`（迁移 `0063`）、`public.cj_message_receipt`（迁移 `0011`）、`public.cj_lio_turn_trace`（迁移 `0069`）与 `public.cj_lio_chat_review_consent`（迁移 `0070`）均已开启 `FORCE ROW LEVEL SECURITY`。配置 `CJ_OPS_METRICS_URI` 只读角色前，须另立 CJ 数据库迁移创建专用只读角色（`NOINHERIT` / `NOBYPASSRLS`，参考 `backend/migrations/0066_signin_admin.sql`）、授予列级 `SELECT`（对 `cj_lio_turn_trace` 仅授 `scope`、`kind`、`name`、`created_at`、`input_tokens`、`output_tokens`、`cached_tokens` 等数值/元信息列，严禁授 `input`、`output`、`meta`）及对应 `FOR SELECT USING (true)` RLS 策略。
+  - **RLS 前置条件（已由 CJ 迁移 `0080` 落地，#3650 F1-3）**：`backend/migrations/0080_workbench_readonly_rls.sql` 已创建最小权限只读角色 `cj_ops_metrics_ro`（`NOINHERIT` / `NOBYPASSRLS`，零表级授权与零写权限，香港默认 `NOLOGIN`，纳入 `deploy/hk/schema.py` `HK_NOLOGIN_ROLES` 与 `deploy/hk/demo_schema.py` `WORKBENCH_RO_ROLES`）：
+    - `public.cj_signin_pool`：仅 `SELECT(scope, state, bound_at)`，`FOR SELECT USING (true)`；
+    - `public.cj_message_receipt`：仅 `SELECT(scope, demo_question_day, demo_chip_free)`，`FOR SELECT USING (true)`；
+    - `public.cj_lio_turn_trace`：仅 `SELECT(scope, kind, name, created_at, input_tokens, output_tokens, cached_tokens)`，`FOR SELECT USING (kind = 'model')`（严禁授予 `input`、`output`、`meta`；保留已过期/擦除行的数值 token 统计）；
+    - `public.cj_lio_chat_review_consent`：仅 `SELECT(scope, seq, state)`，`FOR SELECT USING (true)`（必须可见最新 `'withdrawn'` 行以免被历史 `'granted'` 掩盖）。
+    - **香港启用前置步骤**：应用迁移 `0080` 后，由 JT 显式执行 `ALTER ROLE cj_ops_metrics_ro LOGIN PASSWORD ...`、添加受限 `pg_hba.conf` SCRAM 行并运行 `python -B -m deploy.hk.demo_schema --mark-role-login cj_ops_metrics_ro` 记录签名 `role-login-cj_ops_metrics_ro.json` 标记，再配置 `CJ_OPS_METRICS_URI` 与 `CJ_OPS_METRICS_ENABLED=1`。
   - 工作台侧通过可选 overlay `deploy/hk/jt-workbench/compose.ops-metrics.yaml`（设置 `JT_WORKBENCH_OPS_METRICS_SOCKET=/run/g2c-ops-metrics/metrics.sock`）接入；未配置时 `/` 首页诚实显示“香港只读指标通道未接入”。
 
 ## 迁移 009 与 OW3 反馈只读通道 / 热开关代理（#3567）
@@ -104,7 +109,11 @@ docker compose --env-file jt-workbench/images.env -f deploy/hk/jt-workbench/comp
 - **真实用户反馈与排障台（`OPS-FEEDBACK.1`，默认关闭）**：
   - 宿主机独立进程 `PYTHONPATH=<源码>:<源码>/backend/trace:<源码>/backend/strict_json python -B -m deploy.hk.ops_feedback_socket serve` 仅在 `CJ_OPS_FEEDBACK_ENABLED=1` 时启动，需显式配置只读数据库 URI `CJ_OPS_FEEDBACK_URI`；Socket 目录必须属当前服务用户、非软链、权限 `0750` 或 `2750`（属组 10031），单进程 `flock`，Socket 权限 `0660`。
   - **0070 同意红线（P0）**：通道层与工作台层双重校验 `public.cj_lio_chat_review_consent`（迁移 `0070`），仅当最新行 `state = 'granted'` 时才读取脱敏反馈文本与未过期/未擦除 `0069` trace 摘要并允许导出 `g2c-liolab-badcase.1` JSON；缺失、撤回或未授权条目 fail-closed 严禁返回原文/trace/导出。
-  - **RLS 前置条件**：`public.cj_feedback_action`（迁移 `0033`）、`public.cj_lio_turn_trace`（迁移 `0069`）与 `public.cj_lio_chat_review_consent`（迁移 `0070`）均开启了 `FORCE ROW LEVEL SECURITY`。接入 `CJ_OPS_FEEDBACK_URI` 前，须另立 CJ 数据库迁移创建专用只读角色（`NOINHERIT` / `NOBYPASSRLS`）、授予最小必要列级 `SELECT` 及对应 `FOR SELECT USING (true)` RLS 策略。
+  - **RLS 前置条件（已由 CJ 迁移 `0080` 落地，#3650 F1-3）**：`backend/migrations/0080_workbench_readonly_rls.sql` 已创建最小权限只读角色 `cj_ops_feedback_ro`（`NOINHERIT` / `NOBYPASSRLS`，零表级授权与零写权限，香港默认 `NOLOGIN`，纳入 `HK_NOLOGIN_ROLES` 与 `WORKBENCH_RO_ROLES`）：
+    - `public.cj_feedback_action`：仅 `SELECT(scope, operation, action_id, original_input, source_reference, submitted_at)`，`FOR SELECT USING (true)`（因 `list_items(consent='all'|'unconsented')`、`detail()/export_*` 返回 `consent_required` 与 `cleanup_expired()` 需读取未授权/过期行元数据，且原生 RLS 按行而非按列掩码，故 `original_input` 的 0070 门禁由 `ops_feedback_socket.py` 的 SQL `CASE WHEN c.state = 'granted' AND f.submitted_at > cutoff` 与 Python fail-closed 双重校验执行）；
+    - `public.cj_lio_chat_review_consent`：仅 `SELECT(scope, seq, state, consent_text_version)`，`FOR SELECT USING (true)`（必须保留最新 `'withdrawn'` 行可见，严禁改为 `state = 'granted'`，否则撤回会被历史授权掩盖）；
+    - `public.cj_lio_turn_trace`：仅 `SELECT(id, scope, run_id, kind, name, status, started_at, duration_ms, input_tokens, output_tokens, input, output, expires_at, erased_at)`（不授 `meta`），并在 RLS 层直接强制 `expires_at > clock_timestamp() AND erased_at IS NULL` 且该 `scope` 按 `seq DESC LIMIT 1` 的最新 0070 同意状态必须为 `'granted'`（缺失或撤回均 fail-closed 返回 0 行）。
+    - **香港启用前置步骤**：应用迁移 `0080` 后，由 JT 显式执行 `ALTER ROLE cj_ops_feedback_ro LOGIN PASSWORD ...`、添加受限 `pg_hba.conf` SCRAM 行并运行 `python -B -m deploy.hk.demo_schema --mark-role-login cj_ops_feedback_ro` 记录签名 `role-login-cj_ops_feedback_ro.json` 标记，再配置 `CJ_OPS_FEEDBACK_URI` 与 `CJ_OPS_FEEDBACK_ENABLED=1`。
   - 工作台侧通过可选 overlay `deploy/hk/jt-workbench/compose.ops-feedback.yaml`（设置 `JT_WORKBENCH_FEEDBACK_SOCKET=/run/g2c-ops-feedback/feedback.sock`）接入；未配置时 `/admin/feedback` 诚实显示“香港反馈只读通道未接入”（零假数据）。
 - **热开关真实在线灰度与紧急熔断台（`HOT-SWITCH-AGENT.1`，默认关闭）**：
   - 宿主机受控代理 `PYTHONPATH=<源码>:<源码>/backend/strict_json python -B -m deploy.hk.hot_switch_agent serve` 仅在 `CJ_HOT_SWITCH_AGENT_ENABLED=1` 时启动，直接复用 `deploy/hk/hot_switches.py` 校验器（零平行校验逻辑）：
@@ -133,7 +142,7 @@ docker compose --env-file jt-workbench/images.env -f deploy/hk/jt-workbench/comp
   - 工作台侧通过可选 overlay `deploy/hk/jt-workbench/compose.ops-concierge.yaml`（设置 `JT_WORKBENCH_CONCIERGE_SOCKET=/run/g2c-ops-concierge/concierge.sock`）接入；未配置时诚实显示「人工礼宾通道未接入 / 暂不可用」（零假工单）。
 - **增长与归因看板（`/admin/growth`）**：实时聚合 `early_access_requests` 9 渠道漏斗及 `growth_postcard_attributions`（`SRC-...`）转化漏斗；官网 2.0 `/guides` 与 4 个免费微工具粗粒度快照仅通过人工/离线 JSON 导入（零用户 PII/邮箱/IP），未导入前诚实显示外部流量统计尚未接入。
 - **Apple IAP 订阅查询与售后（`OPS-BILLING.1`，默认关闭，挂载于 `/admin/billing`）**：
-  - 宿主机只读进程 `PYTHONPATH=<源码>:<源码>/backend/strict_json python -B -m deploy.hk.ops_billing_socket serve` 仅在 `CJ_OPS_BILLING_ENABLED=1` 时启用，需显式配置 `CJ_OPS_BILLING_URI`；若 `public.cj_iap_entitlement` 尚未部署则诚实返回 `source_ready: false`。
+  - 宿主机只读进程 `PYTHONPATH=<源码>:<源码>/backend/strict_json python -B -m deploy.hk.ops_billing_socket serve` 仅在 `CJ_OPS_BILLING_ENABLED=1` 时启用，需显式配置 `CJ_OPS_BILLING_URI`；若 `public.cj_iap_entitlement` 尚未部署则诚实返回 `source_ready: false`。迁移 `0080`（#3650 F1-3）未提前建表或创建悬空 `cj_ops_billing_ro` 角色；待未来 Apple IAP 权益迁移创建 `public.cj_iap_entitlement` 时同步补齐对应最小列级只读角色与 RLS 策略。
   - 工作台侧通过可选 overlay `deploy/hk/jt-workbench/compose.ops-billing.yaml`（设置 `JT_WORKBENCH_BILLING_SOCKET=/run/g2c-ops-billing/billing.sock`）接入；未配置时诚实显示「Apple IAP 账单通道未接入」。
   - 兑换码登记仅存脱敏掩码与 SHA-256 哈希，明文绝不落库或写入审计；客诉退款核验单强制四眼复核（`author != reviewer`）并记录双边不可篡改审计。
 
