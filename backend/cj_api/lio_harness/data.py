@@ -297,6 +297,8 @@ class TurnState:
     memory_toasts: tuple = ()
     # Codex P1 #5: optional draft schedule spec dict for `OR-Tools 9.15` hard-feasibility check in `trip_draft_plan`.
     draft_schedule: object = None
+    # v3 cross-review: optional tombstone-preserving EntityRefSnapshot (section ⑥ only, never prefix_key()).
+    entity_refs: object = None
 
 
 @dataclass(frozen=True)

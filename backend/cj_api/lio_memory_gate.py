@@ -165,3 +165,32 @@ def has_preference_cue(text):
     if _FORM_CUES is None:
         _FORM_CUES = _forms()
     return any(form.search(text) for form in _FORM_CUES)
+
+
+_UNTRUSTED_DATA_MARKERS = ('[screen data', '[visual scan context', 'visual scan context (untrusted')
+
+
+def should_skip_extract_for_privacy(text):
+    """Pre-enqueue privacy filter (NEW-006): blocks sensitive/PII/erasure/untrusted-OCR turns BEFORE they enter
+    `cj_memory_history_job.batch`, regardless of whether MODEL_V3 is enabled.
+
+    Returns `(skip: bool, reason: str | None)`.
+    """
+    if type(text) is not str or not text.strip():
+        return True, 'empty_or_non_string'
+    lowered = text.casefold()
+    if any(marker in lowered for marker in _UNTRUSTED_DATA_MARKERS):
+        return True, 'untrusted_screen_data'
+    from cj_message.lio_memory_commands import classify, extract_mixed_erasure
+    cmd = classify(text, safety=False)
+    if cmd is not None and cmd.kind in ('forget', 'pause'):
+        return True, 'erasure_or_pause_command'
+    if extract_mixed_erasure(text, safety=False) is not None:
+        return True, 'mixed_erasure_command'
+    from .lio_memory_preferences import sensitive
+    if sensitive(text):
+        return True, 'sensitive_health_or_faith'
+    from .lio_memory_quote import has_identifier
+    if has_identifier(text):
+        return True, 'identifier_pii'
+    return False, None
