@@ -819,4 +819,232 @@ struct LioLiveActivityTests {
         #expect(checklist.contains("CFBundleURLTypes"))
         #expect(checklist.contains("<string>go2china</string>"))
     }
+
+    // MARK: - 9. App Wiring Bridge (Feature Flag, Allowlisted Route, Snapshot Builder)
+
+    @Test func featureFlagIsStrictlyYesOnly() {
+        #expect(LioLiveActivityFeature.infoKey == "G2CLiveActivityEnabled")
+        #expect(LioLiveActivityFeature.enabled(infoValue: "YES") == true)
+        for off in [nil, "", "NO", "yes", "true", "1", true, 1] as [Any?] {
+            #expect(LioLiveActivityFeature.enabled(infoValue: off) == false)
+        }
+    }
+
+    @Test @MainActor func liveActivityRouteAcceptsOnlyAllowlistedParameterFreeLinks() {
+        let route = LioLiveActivityRoute()
+        #expect(route.pending == nil)
+
+        #expect(route.open(URL(string: "go2china://show-card/driver")!))
+        #expect(route.pending == .driverCard)
+        #expect(route.take() == .driverCard)
+        #expect(route.pending == nil)
+
+        #expect(route.open(URL(string: "go2china://live-activity/next-stop")!))
+        #expect(route.take() == .nextStop)
+        #expect(route.open(URL(string: "go2china://live-activity/transit")!))
+        #expect(route.take() == .transit)
+        #expect(route.open(URL(string: "go2china://live-activity/visa-stay")!))
+        #expect(route.take() == .visaStay)
+
+        for rejected in [
+            "go2china://show-card/driver?order=123",
+            "go2china://live-activity/next-stop#frag",
+            "go2china://user:pass@show-card/driver",
+            "go2china://show-card:443/driver",
+            "go2china://show-card:/driver",
+            "go2china://tool/taxi",
+            "https://go2china.space/show-card/driver"
+        ] {
+            #expect(route.open(URL(string: rejected)!) == false, "Expected reject for \(rejected)")
+            #expect(route.pending == nil)
+        }
+
+        #expect(route.open(URL(string: "go2china://live-activity/visa-stay")!))
+        route.clear()
+        #expect(route.pending == nil)
+    }
+
+    @Test func snapshotBuilderProjectsRealJourneyStatesWithoutPII() {
+        let arrival = LioArrivalDay("2026-12-20")!
+        let overdueToday = LioArrivalDay("2027-01-01")!
+        let overdueStay = LioVisaStayCountdownState.compute(arrivalDay: arrival, policy: .transit240h, today: overdueToday)
+        let urgent = LioLiveActivitySnapshotBuilder.build(
+            phase: .inChina(day: 13),
+            cityName: "Beijing",
+            nextStopNameZH: "故宫博物院",
+            nextStopNameEN: "Forbidden City",
+            nextStopTime: "10:00",
+            minutesUntilNextStop: 30,
+            arrivalTransitNumber: "MU5101",
+            stayCountdown: overdueStay,
+            language: .english
+        )
+        #expect(urgent?.kind == .visaStayCountdown)
+        #expect(urgent?.isStayOverdue == true)
+        #expect(urgent?.deepLinkURL == LioLiveActivityDeepLink.visaStayCountdown)
+
+        let activeStay = LioVisaStayCountdownState.compute(arrivalDay: arrival, policy: .visaFree30, today: LioArrivalDay("2026-12-25")!)
+        let transit = LioLiveActivitySnapshotBuilder.build(
+            phase: .arrivalDay,
+            cityName: "Shanghai",
+            nextStopNameZH: "外滩",
+            nextStopNameEN: "The Bund",
+            nextStopTime: "15:00",
+            minutesUntilNextStop: 45,
+            arrivalTransitNumber: "MU5101",
+            stayCountdown: activeStay,
+            language: .english
+        )
+        #expect(transit?.kind == .transitCountdown)
+        #expect(transit?.transitCode == "MU5101")
+        #expect(transit?.deepLinkURL == LioLiveActivityDeepLink.transitCountdown)
+
+        let nextStop = LioLiveActivitySnapshotBuilder.build(
+            phase: .inChina(day: 3),
+            cityName: "Beijing",
+            nextStopNameZH: "故宫博物院 Room 802",
+            nextStopNameEN: "Forbidden City",
+            nextStopTime: "14:00",
+            minutesUntilNextStop: 25,
+            arrivalTransitNumber: "MU5101",
+            stayCountdown: activeStay,
+            language: .chinese
+        )
+        #expect(nextStop?.kind == .nextStop)
+        #expect(nextStop?.deepLinkURL == LioLiveActivityDeepLink.driverCard)
+        #expect(nextStop?.primaryTitle.contains("802") == false)
+        #expect(nextStop?.countdownLabel == "25m")
+
+        let ended = LioLiveActivitySnapshotBuilder.build(
+            phase: .ended,
+            cityName: "Beijing",
+            nextStopNameZH: "故宫博物院",
+            nextStopNameEN: "Forbidden City",
+            nextStopTime: "14:00",
+            minutesUntilNextStop: 25,
+            arrivalTransitNumber: "MU5101",
+            stayCountdown: activeStay,
+            language: .english
+        )
+        #expect(ended == nil)
+    }
+
+    @Test func projectAndInfoPlistWireG2CWidgetsAndLiveActivityFlag() throws {
+        let pbx = try String(
+            contentsOf: Self.repoRoot.appendingPathComponent("ios/CJProbeApp.xcodeproj/project.pbxproj"),
+            encoding: .utf8
+        )
+        #expect(pbx.contains("space.go2china.app.widgets"))
+        #expect(pbx.contains("com.apple.product-type.app-extension"))
+        #expect(pbx.contains("Embed Foundation Extensions"))
+        #expect(pbx.contains("Widgets/G2CWidgetsBundle.swift"))
+        #expect(pbx.contains("Widgets/G2CWidgets.entitlements"))
+
+        let entitlements = try String(
+            contentsOf: Self.repoRoot.appendingPathComponent("ios/Widgets/G2CWidgets.entitlements"),
+            encoding: .utf8
+        )
+        #expect(entitlements.contains("com.apple.security.application-groups"))
+        #expect(entitlements.contains("group.g2c.offline"))
+
+        let infoPlist = try String(
+            contentsOf: Self.repoRoot.appendingPathComponent("ios/App/Info.plist"),
+            encoding: .utf8
+        )
+        #expect(infoPlist.contains("<key>NSSupportsLiveActivities</key><true/>"))
+        #expect(infoPlist.contains("<key>G2CLiveActivityEnabled</key><string>$(G2C_LIVE_ACTIVITY_ENABLED)</string>"))
+        #expect(infoPlist.contains("com.googleusercontent.apps.$(G2C_GOOGLE_IOS_CLIENT)"))
+        #expect(infoPlist.contains("<string>go2china</string>"))
+        #expect(pbx.contains("CodeSignOnCopy"))
+    }
+
+    // MARK: - 10. R1 Review Regression Tests (P1-1, P1-2, P1-3, P2-8)
+
+    @Test @MainActor func restartedControllerAdoptsExistingActivityDeduplicatesAndEndsOrphans() async throws {
+        let runtime = MockLiveActivityRuntime(areActivitiesEnabled: true)
+        // Simulate two activities left alive by the OS after an app restart.
+        runtime.activeIDs = ["orphan-1", "orphan-2"]
+        let controller = LioJourneyLiveActivityController(
+            runtime: runtime,
+            isFeatureEnabled: { true }
+        )
+        let snapshot = try LioJourneyLiveActivitySnapshot(kind: .nextStop, primaryTitle: "故宫博物院")
+        let outcome = await controller.startOrUpdate(snapshot: snapshot)
+        #expect(outcome == .updated(activityID: "orphan-1"))
+        #expect(runtime.requestCalls.isEmpty)
+        #expect(runtime.updateCalls.count == 1)
+        #expect(runtime.updateCalls[0].activityID == "orphan-1")
+        #expect(runtime.endCalls.contains { $0.activityID == "orphan-2" && $0.immediate })
+        #expect(runtime.activeIDs == ["orphan-1"])
+
+        // Simulate a second restart where the trip is now ended and endCurrent must clean orphan activities.
+        runtime.activeIDs = ["orphan-a", "orphan-b"]
+        let restarted = LioJourneyLiveActivityController(
+            runtime: runtime,
+            isFeatureEnabled: { true }
+        )
+        let ended = await restarted.endCurrent(immediate: true)
+        #expect(ended == .ended(count: 2, immediate: true))
+        #expect(runtime.endAllCalls == [true])
+        #expect(runtime.activeIDs.isEmpty)
+    }
+
+    @Test @MainActor func syncInvalidateCancelsSuspendedRequestBeforeAsyncDismissalRuns() async throws {
+        let runtime = MockLiveActivityRuntime(areActivitiesEnabled: true)
+        let controller = LioJourneyLiveActivityController(
+            runtime: runtime,
+            isFeatureEnabled: { true },
+            idGenerator: { "act-sync-cancel" }
+        )
+        let snapshot = try LioJourneyLiveActivitySnapshot(kind: .nextStop, primaryTitle: "故宫博物院")
+        runtime.onRequestSuspended = {
+            controller.invalidateAndCancelPending()
+        }
+        let outcome = await controller.startOrUpdate(snapshot: snapshot)
+        #expect(outcome == .ended(count: 1, immediate: true))
+        #expect(runtime.endCalls.contains { $0.activityID == "act-sync-cancel" && $0.immediate })
+        #expect(controller.activeActivityID == nil)
+        #expect(controller.currentSnapshot == nil)
+    }
+
+    @Test func visaStayStoreClearPreventsCrossAccountCountdownLeak() throws {
+        let suite = "lio.visaStay.isolation." + UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        LioVisaStayCountdownStore.save(
+            arrival: LioArrivalDay("2026-12-01"),
+            policy: .transit240h,
+            defaults: defaults
+        )
+        #expect(LioVisaStayCountdownStore.load(defaults: defaults).arrival == LioArrivalDay("2026-12-01"))
+
+        LioVisaStayCountdownStore.clear(defaults: defaults)
+        let cleared = LioVisaStayCountdownStore.load(defaults: defaults)
+        #expect(cleared.arrival == nil)
+        #expect(cleared.policy == .visaFree30)
+
+        let nextAccountSnapshot = LioLiveActivitySnapshotBuilder.build(
+            phase: .inChina(day: 1),
+            cityName: "Beijing",
+            nextStopNameZH: nil,
+            nextStopNameEN: nil,
+            nextStopTime: nil,
+            minutesUntilNextStop: nil,
+            arrivalTransitNumber: nil,
+            stayCountdown: cleared.arrival.map {
+                LioVisaStayCountdownState.compute(arrivalDay: $0, policy: cleared.policy, today: LioArrivalDay("2026-12-25")!)
+            },
+            language: .english
+        )
+        #expect(nextAccountSnapshot == nil)
+    }
+
+    @Test func liveActivityLayoutTokensMatchLioTheme() {
+        #expect(LioLiveActivityLayout.Spacing.xxs == Double(LioTheme.Spacing.xxs))
+        #expect(LioLiveActivityLayout.Spacing.xs == Double(LioTheme.Spacing.xs))
+        #expect(LioLiveActivityLayout.Spacing.sm == Double(LioTheme.Spacing.sm))
+        #expect(LioLiveActivityLayout.Spacing.md == Double(LioTheme.Spacing.md))
+        #expect(LioLiveActivityLayout.cardCornerRadius == Double(LioTheme.Radius.card))
+    }
 }

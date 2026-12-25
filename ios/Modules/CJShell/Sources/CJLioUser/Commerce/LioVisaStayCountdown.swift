@@ -149,9 +149,9 @@ struct LioVisaStayCountdownState: Equatable, Sendable {
 }
 
 /// On-device-only persistence for the stay countdown card (zero uploads, zero PII).
-enum LioVisaStayCountdownStore {
-    static let arrivalKey = "lio.visaStay.arrivalDay"
-    static let policyKey = "lio.visaStay.policy"
+public enum LioVisaStayCountdownStore {
+    public static let arrivalKey = "lio.visaStay.arrivalDay"
+    public static let policyKey = "lio.visaStay.policy"
 
     static func load(defaults: UserDefaults = .standard) -> (arrival: LioArrivalDay?, policy: LioVisaStayPolicy) {
         let rawArrival = defaults.string(forKey: arrivalKey)
@@ -173,6 +173,11 @@ enum LioVisaStayCountdownStore {
         }
         defaults.set(policy.rawValue, forKey: policyKey)
     }
+
+    public static func clear(defaults: UserDefaults = .standard) {
+        defaults.removeObject(forKey: arrivalKey)
+        defaults.removeObject(forKey: policyKey)
+    }
 }
 
 #if os(iOS)
@@ -184,6 +189,7 @@ struct LioVisaStayCountdownCard: View {
     var fixedNow: Date? = nil
     var defaultArrival: LioArrivalDay? = nil
     var defaults: UserDefaults = .standard
+    var expandTrigger: Int = 0
 
     @State private var arrivalDay: LioArrivalDay?
     @State private var policy: LioVisaStayPolicy = .visaFree30
@@ -230,6 +236,9 @@ struct LioVisaStayCountdownCard: View {
         }
         .accessibilityIdentifier("lio.visa-stay.card")
         .onAppear(perform: loadInitial)
+        .onChange(of: expandTrigger) { _, trigger in
+            if trigger > 0 { expanded = true }
+        }
     }
 
     private var headerLabel: some View {

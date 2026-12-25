@@ -1,11 +1,12 @@
 #if os(iOS) && canImport(WidgetKit) && canImport(ActivityKit)
-import CJLioUser
+import CJLioLiveActivity
 import SwiftUI
 import WidgetKit
 
-/// Entry point template for the `space.go2china.app.widgets` Widget Extension target.
-/// Deliberately kept outside `ios/CJProbeApp.xcodeproj/project.pbxproj` until JT registers
-/// the App ID and Provisioning Profile (see `docs/release/live-activity-signing-checklist.md`).
+/// Entry point for the `space.go2china.app.widgets` Widget Extension target.
+/// Links the lightweight, extension-safe `CJLioLiveActivity` library (zero `UIApplication.shared`,
+/// zero app resources) so ActivityKit shares the exact `CJLioLiveActivity.LioJourneyActivityAttributes`
+/// type identity with `CJProbeApp`.
 @available(iOS 17.0, *)
 @main
 struct G2CWidgetsBundle: WidgetBundle {

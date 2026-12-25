@@ -40,6 +40,7 @@ NOTES = 'ios/Modules/CJShell/Sources/CJLioUser/Resources/LioBuildUpdates.v1.json
 REPO = 'JTCAO515/G2C'
 TEAM = 'NLD68762GG'
 BUNDLE_ID = 'space.go2china.app'
+WIDGET_BUNDLE_ID = 'space.go2china.app.widgets'
 BETA_API = b'https://api-beta.go2china.space'
 # RS-1 (#2161): Info.plist's UILaunchScreen reads its image from this build setting. A build that turns
 # the launch flag on also names the seal, so the system launch screen and the first SwiftUI frame match.
@@ -186,6 +187,57 @@ def check_device_family(info):
     return family
 
 
+def inspect_embedded_extensions(app, expected_version=None, expected_build=None,
+                                expected_prefix=None, require_widget=False):
+    """Validate every embedded .appex under PlugIns/ (version parity, iPhone-only, no restricted API)."""
+    plugins = app / 'PlugIns'
+    appexes = sorted(plugins.glob('*.appex')) if plugins.is_dir() else []
+    if require_widget:
+        require(any(p.name == 'G2CWidgets.appex' for p in appexes),
+                'expected PlugIns/G2CWidgets.appex in the built App')
+    results = []
+    for appex in appexes:
+        ext_info = plistlib.loads((appex / 'Info.plist').read_bytes())
+        ext_id = ext_info.get('CFBundleIdentifier')
+        ext_version = ext_info.get('CFBundleShortVersionString')
+        ext_build = ext_info.get('CFBundleVersion')
+        ext_family = check_device_family(ext_info)
+        ext_min_os = ext_info.get('MinimumOSVersion')
+        point = (ext_info.get('NSExtension') or {}).get('NSExtensionPointIdentifier')
+        if require_widget and appex.name == 'G2CWidgets.appex':
+            require(ext_id == WIDGET_BUNDLE_ID,
+                    f'widget bundle id is {ext_id!r}, not {WIDGET_BUNDLE_ID!r}')
+            require(point == 'com.apple.widgetkit-extension',
+                    f'widget extension point is {point!r}')
+        if expected_prefix:
+            require(isinstance(ext_id, str) and ext_id.startswith(expected_prefix + '.'),
+                    f'extension {appex.name} bundle id {ext_id!r} does not start with {expected_prefix + "."!r}')
+        if expected_version is not None:
+            require(ext_version == expected_version,
+                    f'extension {appex.name} version is {ext_version!r}, not {expected_version!r}')
+        if expected_build is not None:
+            require(ext_build == expected_build,
+                    f'extension {appex.name} build is {ext_build!r}, not {expected_build!r}')
+        require(ext_min_os == '17.0',
+                f'extension {appex.name} MinimumOSVersion is {ext_min_os!r}, not "17.0"')
+        exe_name = ext_info.get('CFBundleExecutable')
+        if exe_name:
+            exe_path = appex / exe_name
+            require(exe_path.is_file(), f'extension {appex.name} executable {exe_name!r} is missing')
+            require(b'\x00sharedApplication\x00' not in exe_path.read_bytes(),
+                    f'extension {appex.name} references restricted UIApplication.sharedApplication')
+        results.append({
+            'name': appex.name,
+            'bundle_id': ext_id,
+            'version': ext_version,
+            'build': ext_build,
+            'device_family': ext_family,
+            'minimum_os': ext_min_os,
+            'extension_point': point,
+        })
+    return results
+
+
 def inspect_app(app, flags):
     """The checks every built Beta App must pass, signed or not."""
     info = plistlib.loads((app / 'Info.plist').read_bytes())
@@ -197,6 +249,14 @@ def inspect_app(app, flags):
     require(result['display_name'] == 'Go2China', f"display name is {result['display_name']}")
     exe = app / info['CFBundleExecutable']
     require(BETA_API in exe.read_bytes(), 'the executable does not carry the Beta API host')
+    extensions = inspect_embedded_extensions(
+        app,
+        expected_version=result['version'],
+        expected_build=result['build'],
+        expected_prefix=result['bundle_id'],
+    )
+    if extensions:
+        result['extensions'] = extensions
     return info, result
 
 
@@ -233,6 +293,30 @@ def verify(kind, record):
               'location_usage': bool(info.get('NSLocationWhenInUseUsageDescription'))})
     require(r['bundle_id'] == BUNDLE_ID and r['version'] == release['marketing_version']
             and r['build'] == str(release['build']), f"identity is {r['bundle_id']} {r['version']} ({r['build']})")
+    r['extensions'] = inspect_embedded_extensions(
+        app,
+        expected_version=release['marketing_version'],
+        expected_build=str(release['build']),
+        expected_prefix=BUNDLE_ID,
+        require_widget=True,
+    )
+    for ext in r['extensions']:
+        ext_appex = app / 'PlugIns' / ext['name']
+        ext_ent = plistlib.loads(subprocess.run(['codesign', '-d', '--entitlements', ':-', str(ext_appex)],
+                                                capture_output=True, check=True).stdout)
+        require(ext_ent['com.apple.developer.team-identifier'] == TEAM,
+                f"extension {ext['name']} team {ext_ent['com.apple.developer.team-identifier']} != {TEAM}")
+        if ext['name'] == 'G2CWidgets.appex':
+            require(ext_ent.get('com.apple.security.application-groups') == ['group.g2c.offline'],
+                    f"extension {ext['name']} app groups are {ext_ent.get('com.apple.security.application-groups')!r}")
+        if kind == 'ipa':
+            ext_sig = subprocess.run(['codesign', '-dvv', str(ext_appex)], capture_output=True, text=True, check=True)
+            require('Authority=Apple Distribution:' in ext_sig.stderr,
+                    f"extension {ext['name']} is not signed for distribution")
+            require(ext_ent.get('get-task-allow', False) is False,
+                    f"extension {ext['name']} has get-task-allow set")
+            ext['get_task_allow'] = False
+        ext['team'] = ext_ent['com.apple.developer.team-identifier']
     require(r['team'] == TEAM and r['minimum_os'] == '17.0', f"team {r['team']}, minimum iOS {r['minimum_os']}")
     require(r['amap_linkage'] == 0 and r['amap_symbols'] == 0 and r['mapkit_linked'], 'map linkage changed')
     require(r['nonexempt_encryption'] is False and r['mic_usage'] and r['camera_usage'] and r['location_usage'],

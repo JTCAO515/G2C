@@ -134,14 +134,14 @@ import Foundation
         project = self.directory / 'G2CAcceptance.xcodeproj'; project.mkdir(exist_ok=True)
         pbx = (ROOT / 'ios/CJProbeApp.xcodeproj/project.pbxproj').read_text()
         quote = lambda value: json.dumps(str(value))
-        pbx = re.sub(r'path = (App/[^;]+);', lambda m: 'path = ' + quote(ROOT / 'ios' / m[1]) + ';', pbx)
+        pbx = re.sub(r'path = ((?:App|Widgets)/[^;]+);', lambda m: 'path = ' + quote(ROOT / 'ios' / m[1]) + ';', pbx)
         pbx = re.sub(r'path = "(Branding/[^"]+)";', lambda m: 'path = ' + quote(ROOT / 'ios' / m[1]) + ';', pbx)
         pbx = pbx.replace('relativePath = Modules/CJShell;', 'relativePath = ' + quote(ROOT / 'ios/Modules/CJShell') + ';')
-        for key, path in [('INFOPLIST_FILE', 'App/Info.plist'), ('\"CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]\"', 'App/Development.entitlements')]:
+        for key, path in [('INFOPLIST_FILE', 'App/Info.plist'), ('INFOPLIST_FILE', 'Widgets/Info.plist'), ('\"CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]\"', 'App/Development.entitlements')]:
             pbx = pbx.replace(f'{key} = {path};', f'{key} = ' + quote(ROOT / 'ios' / path) + ';')
         ids = {i: f'A{i:023X}' for i in range(1, 12)}
         app = '000000000000000000000004'; root = '000000000000000000000001'
-        pbx = pbx.replace(f'targets = ({app});', f'targets = ({app}, {ids[1]});')
+        pbx = re.sub(r'targets = \(([^)]*)\);', lambda m: f'targets = ({m[1]}, {ids[1]});', pbx, count=1)
         pbx = pbx.replace('isa = PBXProject;', f'isa = PBXProject; attributes = {{ TargetAttributes = {{ {ids[1]} = {{ TestTargetID = {app}; }}; }}; }};')
         entries = f'''
 {ids[1]} = {{isa = PBXNativeTarget; name = G2CControl; productName = G2CControl; productType = "com.apple.product-type.bundle.ui-testing"; productReference = {ids[2]}; buildConfigurationList = {ids[3]}; buildPhases = ({ids[7]}, {ids[8]}, {ids[9]}); buildRules = (); dependencies = ({ids[10]}); }};

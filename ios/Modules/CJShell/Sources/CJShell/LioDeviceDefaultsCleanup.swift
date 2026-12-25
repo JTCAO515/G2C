@@ -11,6 +11,8 @@ public enum LioDeviceDefaultsCleanup {
         "lio.local-support.nationality",
         "lio.arrival.progress.v1",
         "lio.toolkit.arrival.dismissed.v1",
+        "lio.visaStay.arrivalDay",
+        "lio.visaStay.policy",
     ]
 
     /// Scoped UserDefaults key prefixes (carrying `<scope>` hashes) cleared on account deletion.
