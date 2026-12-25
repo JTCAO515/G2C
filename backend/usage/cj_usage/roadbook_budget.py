@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 from .authorization_budget import (
     CNY_SCALE, LIMITS, MODEL_INPUT_PRICE, MODEL_OUTPUT_PRICE, MODEL_STOP_CNY, MODEL_TOTAL_CNY, TOOL_STOP_CNY,
-    TOOL_TOTAL_CNY, authorization_usage, canonical, m4_limit, unit_hold,
+    TOOL_TOTAL_CNY, authorization_usage, canonical, check_model_budget, m4_limit, unit_hold,
 )
 from .metered_exit import BudgetUnknown
 from .sublimits import scope_hash
@@ -147,6 +147,7 @@ class RoadbookBudget:
 
         `begin` checks again under the ledger lock; this only avoids paying for facts that cannot be used."""
         self.authorization.check_date()
+        check_model_budget()
         with self.authorization.connect() as db:
             db.execute('BEGIN')
             self.authorization.require_producer(db)
@@ -162,6 +163,7 @@ class RoadbookBudget:
             raise BudgetUnknown('invalid roadbook stage')
         attempt = operation.identifier(stage)
         metadata = operation.metadata(stage)
+        check_model_budget()
         with self.authorization.mutation() as db:
             if db.execute('SELECT 1 FROM attempt WHERE id=?', (attempt,)).fetchone():
                 raise RoadbookDuplicate('original roadbook call already reserved')

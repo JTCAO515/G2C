@@ -439,7 +439,7 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
                      existing_display_reads=False,cleanup_subjects=None,demo_dialogue_subjects=None,
                      lio_dialogue_subjects=None,lio_memory_factory=None,lio_calendar_subjects=None,
                      lio_exploration_subjects=None,lio_profile_epoch_reader=None,lio_rich_undo_sources=None,
-                     apple_revocation=None):
+                     apple_revocation=None,public_launch_guard=None):
     if os.environ.get('CJ_ENV') != 'local':
         raise CompositionUnavailable('CJ_ENV must explicitly be local')
     if lio_rich_undo_sources is not None and (not lio_exploration_subjects or confirmation_signer is None):
@@ -762,6 +762,18 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
                                     apple_revocation=apple_revocation)
     from .local_notice import register_public_notice_routes
     register_public_notice_routes(app)
+    from cj_auth.interfaces import VerificationStatus
+    from cj_auth.jwt_adapter import PyJWTVerifier
+    from .public_launch_runtime import install_public_launch_guard
+    guard_verifier = PyJWTVerifier(config, keys)
+
+    def verify_guard_subject(token):
+        result = guard_verifier.verify(token)
+        if result.status is VerificationStatus.VALID and result.principal is not None:
+            return result.principal.subject
+        return None
+
+    install_public_launch_guard(app, runtime=public_launch_guard, verify_subject=verify_guard_subject)
     return app
 
 

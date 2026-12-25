@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 from .authorization_budget import (
     CNY_SCALE, LIMITS, MODEL_INPUT_PRICE, MODEL_OUTPUT_PRICE, MODEL_STOP_CNY, MODEL_TOTAL_CNY,
-    authorization_usage, canonical, m4_limit,
+    authorization_usage, canonical, check_model_budget, m4_limit,
 )
 from .metered_exit import BudgetUnknown
 from .sublimits import scope_hash
@@ -141,6 +141,7 @@ class MenuBudget:
             raise BudgetUnknown('invalid menu stage')
         attempt = operation.identifier(stage)
         metadata = operation.metadata(stage)
+        check_model_budget()
         with self.authorization.mutation() as db:
             if db.execute('SELECT 1 FROM attempt WHERE id=?', (attempt,)).fetchone():
                 raise MenuDuplicate('original menu call already reserved')

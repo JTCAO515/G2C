@@ -230,32 +230,38 @@ def _run_worker(runtime, *, tool_evidence=None,runtime_manifest=None,app_smoke_m
         tool_evidence=tool_evidence)
     database=runtime.database()
     install_lio_trace(database,runtime)
-    lio_confirmation = None
-    if runtime.demo_subjects and 'CJ_BETA_CONFIRMATION_B64' in os.environ:
-        lio_confirmation = ConfirmationSigner(decoded('CJ_BETA_CONFIRMATION_B64', length=32))
-    if simulator_manifest is not None:
-        from cj_api.runtime_simulator_host import NativeSimulatorHost
-        simulator=NativeSimulatorHost(simulator_manifest,runtime,services,tools)
-        if start_simulator:simulator.begin()
-        return _worker_loop(runtime,services,tools,database,lio_confirmation,simulator,simulator=simulator)
-    if app_smoke_manifest is not None:
-        from cj_api.app_smoke_capture import AppSmokeCapture
-        smoke=AppSmokeCapture(app_smoke_manifest,runtime.demo_subjects,tools.registrations,database,services.model.authorization)
-        tools.tool_evidence=smoke.evidence
-        return _worker_loop(runtime,services,tools,database,lio_confirmation,smoke,smoke_capture=smoke)
-    if runtime_manifest is None:
-        return _worker_loop(runtime,services,tools,database,lio_confirmation)
-    from cj_api.runtime_worker_bindings import RuntimeWorkerBindings
-    from cj_api.runtime_rpc import runtime_socket
-    from cj_api.tool_evidence import ToolEvidence
-    bindings=RuntimeWorkerBindings(runtime_manifest,runtime,services,tools,confirmation_signer=lio_confirmation)
-    evidence=ToolEvidence.load(bindings.evidence_manifest,runtime.demo_subjects,runtime_selection=bindings.selects)
-    bindings.attach_evidence(evidence)
-    if tool_evidence is not None:
-        from cj_api.runtime_evidence_windows import EvidenceWindows
-        tools.tool_evidence=EvidenceWindows(evidence,tool_evidence)
-    with runtime_socket(bindings,Path('/run/g2c-demo/runtime.sock')):
-        return _worker_loop(runtime,services,tools,database,lio_confirmation,bindings)
+    from cj_api.public_launch_runtime import DEFAULT_COST_LEDGER_PATH,PublicLaunchGuardRuntime
+    public_guard=PublicLaunchGuardRuntime(cost_ledger_path=DEFAULT_COST_LEDGER_PATH)
+    public_guard.install_worker_hooks()
+    try:
+        lio_confirmation = None
+        if runtime.demo_subjects and 'CJ_BETA_CONFIRMATION_B64' in os.environ:
+            lio_confirmation = ConfirmationSigner(decoded('CJ_BETA_CONFIRMATION_B64', length=32))
+        if simulator_manifest is not None:
+            from cj_api.runtime_simulator_host import NativeSimulatorHost
+            simulator=NativeSimulatorHost(simulator_manifest,runtime,services,tools)
+            if start_simulator:simulator.begin()
+            return _worker_loop(runtime,services,tools,database,lio_confirmation,simulator,simulator=simulator)
+        if app_smoke_manifest is not None:
+            from cj_api.app_smoke_capture import AppSmokeCapture
+            smoke=AppSmokeCapture(app_smoke_manifest,runtime.demo_subjects,tools.registrations,database,services.model.authorization)
+            tools.tool_evidence=smoke.evidence
+            return _worker_loop(runtime,services,tools,database,lio_confirmation,smoke,smoke_capture=smoke)
+        if runtime_manifest is None:
+            return _worker_loop(runtime,services,tools,database,lio_confirmation)
+        from cj_api.runtime_worker_bindings import RuntimeWorkerBindings
+        from cj_api.runtime_rpc import runtime_socket
+        from cj_api.tool_evidence import ToolEvidence
+        bindings=RuntimeWorkerBindings(runtime_manifest,runtime,services,tools,confirmation_signer=lio_confirmation)
+        evidence=ToolEvidence.load(bindings.evidence_manifest,runtime.demo_subjects,runtime_selection=bindings.selects)
+        bindings.attach_evidence(evidence)
+        if tool_evidence is not None:
+            from cj_api.runtime_evidence_windows import EvidenceWindows
+            tools.tool_evidence=EvidenceWindows(evidence,tool_evidence)
+        with runtime_socket(bindings,Path('/run/g2c-demo/runtime.sock')):
+            return _worker_loop(runtime,services,tools,database,lio_confirmation,bindings)
+    finally:
+        public_guard.uninstall_worker_hooks()
 
 
 def _run_once_isolating(run_once,*args,**kwargs):

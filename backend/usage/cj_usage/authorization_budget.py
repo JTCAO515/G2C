@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 import re
 import sqlite3
+import threading
 import uuid
 from zoneinfo import ZoneInfo
 
@@ -156,6 +157,34 @@ MAC_PRODUCER='codex-mac'
 HK_PRODUCER='hk-beta-47.83.147.176'
 HK_JOURNAL_ROOT=Path('/home/cj/.local/share/g2c/m4-real-services')
 HK_ANCHOR=Path('/control/budget/adoption.json')
+
+# Optional runtime hooks for #3648 global daily LLM cost breaker (unset/None by default).
+_MODEL_COST_HOOKS_LOCK=threading.Lock()
+_before_model_begin=None
+_after_model_finish=None
+
+
+def set_model_cost_hooks(*,before_begin=None,after_finish=None):
+    """Register optional worker-level model budget gate and post-finish cost observer."""
+    global _before_model_begin,_after_model_finish
+    with _MODEL_COST_HOOKS_LOCK:
+        _before_model_begin=before_begin
+        _after_model_finish=after_finish
+
+
+def check_model_budget():
+    """Invoke the optional pre-call model budget gate (no-op when unregistered)."""
+    with _MODEL_COST_HOOKS_LOCK:
+        hook=_before_model_begin
+    if hook is not None:
+        hook()
+
+
+def _notify_model_finished(attempt,raw_receipt):
+    with _MODEL_COST_HOOKS_LOCK:
+        hook=_after_model_finish
+    if hook is not None:
+        hook(attempt,raw_receipt)
 
 
 def canonical(value):
@@ -354,6 +383,8 @@ class AuthorizationBudget:
         self.check_date()
         if kind not in LIMITS or type(attempt) is not str or not 1<=len(attempt)<=128:
             raise BudgetUnknown('M4 original attempt unavailable')
+        if kind=='model':
+            check_model_budget()
         with self.mutation() as db:
             if db.execute('SELECT 1 FROM attempt WHERE id=?',(attempt,)).fetchone():
                 raise BudgetUnknown('M4 original attempt is read only')
@@ -379,12 +410,20 @@ class AuthorizationBudget:
 
     def finish(self,attempt,receipt):
         # The producer supplies bounded metadata only; keys/body/text never enter.
+        raw_receipt=canonical(receipt).decode()
+        is_model=False
         with self.mutation() as db:
             if 'receipt_sha256' in receipt and db.execute("SELECT 1 FROM attempt WHERE id<>? AND kind='model' AND json_extract(receipt,'$.receipt_sha256')=?",(attempt,receipt['receipt_sha256'])).fetchone():
                 raise BudgetUnknown('M4 supplier receipt identity reused; original outcome unknown')
-            if db.execute('UPDATE attempt SET state=\'RECEIVED\',receipt=? WHERE id=? AND state=\'INTENT\'',
-                          (canonical(receipt).decode(),attempt)).rowcount!=1:
+            row=db.execute('SELECT kind FROM attempt WHERE id=? AND state=\'INTENT\'',(attempt,)).fetchone()
+            if row is None:
                 raise BudgetUnknown('M4 original receipt unavailable')
+            is_model=row[0]=='model'
+            if db.execute('UPDATE attempt SET state=\'RECEIVED\',receipt=? WHERE id=? AND state=\'INTENT\'',
+                          (raw_receipt,attempt)).rowcount!=1:
+                raise BudgetUnknown('M4 original receipt unavailable')
+        if is_model:
+            _notify_model_finished(attempt,raw_receipt)
 
     def inspect(self):
         with self.connect() as db:

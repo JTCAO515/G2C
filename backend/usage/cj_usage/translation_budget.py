@@ -8,7 +8,7 @@ from uuid import UUID
 from zoneinfo import ZoneInfo
 
 from .authorization_budget import (
-    CNY_SCALE, LIMITS, MODEL_STOP_CNY, MODEL_TOTAL_CNY, authorization_usage, canonical, m4_limit,
+    CNY_SCALE, LIMITS, MODEL_STOP_CNY, MODEL_TOTAL_CNY, authorization_usage, canonical, check_model_budget, m4_limit,
 )
 from .metered_exit import BudgetUnknown
 from .sublimits import scope_hash
@@ -111,6 +111,7 @@ class TranslationBudget:
         attempt = operation.identifier(stage)
         metadata = operation.metadata(stage, model)
         reserve = LIMITS['model'][1] * CNY_SCALE
+        check_model_budget()
         with self.authorization.mutation() as db:
             if db.execute('SELECT 1 FROM attempt WHERE id=?', (attempt,)).fetchone():
                 raise TranslationDuplicate('original translation already reserved')
