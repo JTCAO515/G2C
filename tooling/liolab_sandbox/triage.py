@@ -388,8 +388,41 @@ def validate_badcase_payload(
     }
 
 
+_JTADMIN_REPLACED_ENTITY_MAP = (
+    ("people", "people_replaced"),
+    ("dates", "dates_replaced"),
+    ("venues", "venues_replaced"),
+    ("family_composition", "household_composition_replaced"),
+)
+
+
+def _normalize_jtadmin_fictionalized_payload(payload: dict[str, Any]) -> dict[str, Any]:
+    """Normalize jtadmin / HK ops_feedback_socket `g2c-liolab-fictionalized-case.1` exports into canonical
+    LioLab v2 shape without relaxing any fail-closed attestation, PII, or expiry check (BUG-7)."""
+    if "version" in payload or payload.get("schema_version") != FICTIONALIZED_CASE_SCHEMA_VERSION:
+        return payload
+    norm = dict(payload)
+    norm["version"] = payload["schema_version"]
+    if "scenario_family" not in norm and isinstance(payload.get("cluster_id"), str):
+        norm["scenario_family"] = payload["cluster_id"]
+    premise = payload.get("minimal_premise")
+    if "minimal_preconditions" not in norm and isinstance(premise, str) and premise.strip():
+        norm["minimal_preconditions"] = [premise.strip()]
+    if "turns" not in norm and isinstance(payload.get("turn_inputs"), list):
+        norm["turns"] = payload["turn_inputs"]
+    att = payload.get("fictionalized_attestation")
+    if isinstance(att, dict):
+        norm["fictionalized_attestation"] = att.get("attested") is True
+        replaced = att.get("replaced_entities")
+        if "replacement_confirmation" not in norm and isinstance(replaced, dict):
+            norm["replacement_confirmation"] = {
+                dst: (replaced.get(src) is True) for src, dst in _JTADMIN_REPLACED_ENTITY_MAP
+            }
+    return norm
+
+
 def validate_fictionalized_case_payload(
-    payload: Any,
+    raw_payload: Any,
     *,
     existing_hashes: set[str] | None = None,
     now: datetime | None = None,
@@ -397,7 +430,7 @@ def validate_fictionalized_case_payload(
     """Validate strict `g2c-liolab-fictionalized-case.1` import contract (Fail-Closed).
 
     Requires:
-    - `version == "g2c-liolab-fictionalized-case.1"`
+    - `version == "g2c-liolab-fictionalized-case.1"` (also accepts jtadmin `schema_version` shape)
     - `fictionalized_attestation is True`
     - `replacement_confirmation` with all 4 booleans strictly True
       (`people_replaced`, `dates_replaced`, `venues_replaced`, `household_composition_replaced`)
@@ -407,13 +440,15 @@ def validate_fictionalized_case_payload(
     - Distilled fields: `failure_mechanism`, `minimal_preconditions`, `turns`,
       `expected_assertions`, `scenario_family`
     """
-    if not isinstance(payload, dict):
+    if not isinstance(raw_payload, dict):
         raise ValueError("Payload must be a JSON object")
 
     # Reject forbidden real-user fields first even if version or other fields are malformed.
-    forbidden_raw = find_forbidden_raw_fields(payload)
+    forbidden_raw = find_forbidden_raw_fields(raw_payload)
     if forbidden_raw:
         raise ValueError(f"forbidden_raw_field:{','.join(forbidden_raw)}")
+
+    payload = _normalize_jtadmin_fictionalized_payload(raw_payload)
 
     if payload.get("version") != FICTIONALIZED_CASE_SCHEMA_VERSION:
         raise ValueError(f"version must be {FICTIONALIZED_CASE_SCHEMA_VERSION!r}")

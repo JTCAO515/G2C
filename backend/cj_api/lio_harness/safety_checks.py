@@ -530,7 +530,10 @@ def _run(keys_of, draft, request, state):
     from .safety_items import item_problems
     from .safety_profile import for_turn
     constraints = load()
-    keys = keys_of(constraints, for_turn(request, state).keys)
+    profile = getattr(state, 'safety_profile', None)
+    if profile is None:
+        profile = for_turn(request, state)
+    keys = keys_of(constraints, profile.keys)
     if not keys:
         return ()  # no constraint of this check: nothing to read
     problems, seen = [], set()

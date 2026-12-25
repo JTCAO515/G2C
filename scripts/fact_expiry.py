@@ -35,6 +35,9 @@ VISITOR_DIRS = ('knowledge/visitor/entries', 'knowledge/visitor/entries-v2', 'kn
                 'knowledge/visitor/names')
 # The single source since #1730; the App and server copies are generated from it (knowledge/arrival/sync_copies.py).
 ARRIVAL_RULES = 'knowledge/arrival/arrival-rules.v1.json'
+BUSINESS_RULES = ('knowledge/business/guangzhou.v1.json',)
+TRAVEL_RULES = ('knowledge/travel/national.v1.json',)
+ATTRACTION_RULES = 'knowledge/attractions/booking-rules.v1.json'
 
 
 class DataError(Exception):
@@ -106,8 +109,59 @@ def arrival_items(root):
     return items
 
 
+def entry_file_items(root, rels):
+    """Collect checked_on/expires_on entries from business and travel knowledge files when present."""
+    items = []
+    for rel in rels:
+        if not (root / rel).exists():
+            continue
+        data = read_json(root, rel)
+        entries = data.get('entries') if isinstance(data, dict) else None
+        if not isinstance(entries, list):
+            raise DataError(f'{rel}: expected an object with an entries array')
+        for index, record in enumerate(entries):
+            where = f'{rel} entry {index}'
+            if not isinstance(record, dict) or not isinstance(record.get('id'), str):
+                raise DataError(f'{where}: no id')
+            expires = day(record.get('expires_on'), where)
+            checked = day(record.get('checked_on'), where)
+            items.append(Item(rel, record['id'], 'expires', expires.isoformat(), (expires - checked).days))
+    return items
+
+
+def attraction_items(root):
+    """Collect attraction booking rule review dates from knowledge/attractions/booking-rules.v1.json when present."""
+    if not (root / ATTRACTION_RULES).exists():
+        return []
+    data = read_json(root, ATTRACTION_RULES)
+    default_days = data.get('review_days', 30)
+    if not isinstance(default_days, int) or isinstance(default_days, bool) or default_days <= 0:
+        raise DataError(f'{ATTRACTION_RULES}: review_days must be a positive integer')
+    rules = data.get('rules')
+    if not isinstance(rules, list):
+        raise DataError(f'{ATTRACTION_RULES}: expected a rules array')
+    items = []
+    for index, rule in enumerate(rules):
+        where = f'{ATTRACTION_RULES} rule {index}'
+        if not isinstance(rule, dict) or not isinstance(rule.get('id'), str):
+            raise DataError(f'{where}: no id')
+        checked = day(rule.get('checked_on'), where)
+        period = rule.get('review_days', default_days)
+        if not isinstance(period, int) or isinstance(period, bool) or period <= 0:
+            raise DataError(f'{where}: review_days must be a positive integer')
+        due = (checked + timedelta(days=period)).isoformat()
+        items.append(Item(ATTRACTION_RULES, rule['id'], 'review', due, period))
+    return items
+
+
 def collect(root=ROOT):
-    return visitor_items(root) + arrival_items(root)
+    return (
+        visitor_items(root)
+        + arrival_items(root)
+        + entry_file_items(root, BUSINESS_RULES)
+        + entry_file_items(root, TRAVEL_RULES)
+        + attraction_items(root)
+    )
 
 
 def lead_days(item, window=WINDOW_DAYS):
@@ -158,6 +212,7 @@ def main(argv=None, root=ROOT):
     parser.add_argument('--as-of', help='test clock YYYY-MM-DD; default is today in Asia/Shanghai')
     parser.add_argument('--window', type=int, default=WINDOW_DAYS, help='longest warning lead in days')
     parser.add_argument('--json', action='store_true', help='print the lists as JSON instead of annotations')
+    parser.add_argument('--strict', action='store_true', help='exit non-zero (2) when any expired item is present')
     args = parser.parse_args(argv)
     try:
         as_of = day(args.as_of, '--as-of') if args.as_of else datetime.now(ZoneInfo('Asia/Shanghai')).date()
@@ -169,7 +224,7 @@ def main(argv=None, root=ROOT):
         print(json.dumps({'as_of': as_of.isoformat(), 'window_days': args.window,
                           'expired': [asdict(i) for i in expired], 'due_soon': [asdict(i) for i in soon]},
                          ensure_ascii=False, indent=2))
-        return 0
+        return 2 if (args.strict and expired) else 0
     for line in annotations(expired, soon, as_of=as_of):
         print(line)
     print(f'fact expiry: {len(expired)} expired, {len(soon)} in their warning lead (at most {args.window} days; as of {as_of})')
@@ -177,7 +232,7 @@ def main(argv=None, root=ROOT):
     if target:
         with open(target, 'a', encoding='utf-8') as handle:
             handle.write(summary(expired, soon, as_of=as_of, window=args.window))
-    return 0
+    return 2 if (args.strict and expired) else 0
 
 
 if __name__ == '__main__':

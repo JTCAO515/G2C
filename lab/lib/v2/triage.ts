@@ -517,17 +517,56 @@ export function validateBadcasePayload(
   };
 }
 
+const JTADMIN_REPLACED_ENTITY_MAP: readonly [string, (typeof REQUIRED_REPLACEMENT_FIELDS)[number]][] = [
+  ['people', 'people_replaced'],
+  ['dates', 'dates_replaced'],
+  ['venues', 'venues_replaced'],
+  ['family_composition', 'household_composition_replaced'],
+];
+
+function normalizeJtadminFictionalizedPayload(body: Record<string, unknown>): Record<string, unknown> {
+  // Accept jtadmin / HK ops_feedback_socket `g2c-liolab-fictionalized-case.1` emitter shape seamlessly while
+  // preserving fail-closed attestation, replacement, PII, and 30-day review expiry invariants (BUG-7).
+  if (body.version !== undefined || body.schema_version !== FICTIONALIZED_CASE_SCHEMA_VERSION) {
+    return body;
+  }
+  const normalized: Record<string, unknown> = { ...body, version: body.schema_version };
+  if (normalized.scenario_family === undefined && typeof body.cluster_id === 'string') {
+    normalized.scenario_family = body.cluster_id;
+  }
+  if (normalized.minimal_preconditions === undefined && typeof body.minimal_premise === 'string' && body.minimal_premise.trim()) {
+    normalized.minimal_preconditions = [body.minimal_premise.trim()];
+  }
+  if (normalized.turns === undefined && Array.isArray(body.turn_inputs)) {
+    normalized.turns = body.turn_inputs;
+  }
+  if (isPlainObject(body.fictionalized_attestation)) {
+    const att = body.fictionalized_attestation;
+    normalized.fictionalized_attestation = att.attested === true;
+    if (normalized.replacement_confirmation === undefined && isPlainObject(att.replaced_entities)) {
+      const rep: Record<string, unknown> = {};
+      for (const [srcKey, dstKey] of JTADMIN_REPLACED_ENTITY_MAP) {
+        rep[dstKey] = att.replaced_entities[srcKey] === true;
+      }
+      normalized.replacement_confirmation = rep;
+    }
+  }
+  return normalized;
+}
+
 export function validateFictionalizedCasePayload(
-  body: unknown,
+  rawBody: unknown,
   options: { now?: Date } = {},
 ): { ok: true; fictionalized: V2FictionalizedCaseNormalized } | { ok: false; error: string; status: number } {
-  if (!isPlainObject(body)) return { ok: false, error: 'Payload must be a JSON object', status: 400 };
+  if (!isPlainObject(rawBody)) return { ok: false, error: 'Payload must be a JSON object', status: 400 };
 
   // Fail-closed: reject raw_transcript / saved_memory / production_transcript anywhere in payload first.
-  const forbiddenRaw = findForbiddenRawFields(body);
+  const forbiddenRaw = findForbiddenRawFields(rawBody);
   if (forbiddenRaw.length > 0) {
     return { ok: false, error: `forbidden_raw_field:${forbiddenRaw.join(',')}`, status: 422 };
   }
+
+  const body = normalizeJtadminFictionalizedPayload(rawBody);
 
   if (body.version !== FICTIONALIZED_CASE_SCHEMA_VERSION) {
     return { ok: false, error: `version must be ${FICTIONALIZED_CASE_SCHEMA_VERSION}`, status: 422 };

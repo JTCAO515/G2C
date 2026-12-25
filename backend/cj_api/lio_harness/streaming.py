@@ -27,6 +27,23 @@ VERIFY_BEFORE_EMIT = 'verify_before_emit'
 STREAMING_MODES = (STREAM_TEXT, VERIFY_BEFORE_EMIT)
 EVENT_KINDS = ('status', 'block_ready', 'text_delta', 'done')
 
+# Decoupled SLA metrics (cross-review Q2: never count status/loading frames as semantic TTFU).
+SLA_METRICS = ('TTFS', 'TTFC', 'TTLC')
+
+# Monotonic Risk Plane (R0 < R1 < R2 < R3): risk can only escalate, never downgrade by regex label.
+RISK_R0 = 'R0'  # casual chat / discovery
+RISK_R1 = 'R1'  # single-fact read-only (weather, city transport, currency)
+RISK_R2 = 'R2'  # visa/entry, allergy/safety, payment, or high-risk fact card injected
+RISK_R3 = 'R3'  # trip write/edit, erasure/memory mutation, visual/untrusted screen input, emergency
+RISK_ORDER = {RISK_R0: 0, RISK_R1: 1, RISK_R2: 2, RISK_R3: 3}
+
+HIGH_RISK_FACT_DOMAINS = frozenset(('entry', 'payment', 'emergency', 'safety', 'medical'))
+R1_READ_ONLY_INTENTS = frozenset(('weather', 'city_transport', 'general', 'food'))
+R2_INTENTS = frozenset(('entry_policy', 'payment', 'lost_passport', 'lost_documents'))
+R3_INTENTS = frozenset(('trip_draft_plan', 'trip_edit', 'memory_command', 'memory_query', 'emergency', 'overstay', 'decline'))
+# Locales that have passed deterministic safety/routing regression for no-think fast path.
+NO_THINK_VERIFIED_LOCALES = frozenset(('zh', 'en'))
+
 VERIFY_FIRST_INTENTS = frozenset((
     'entry_policy',
     'trip_draft_plan',
@@ -103,7 +120,78 @@ def _has_active_safety_constraint(state, gate):
     return False
 
 
-def streaming_policy(route, state=None, *, gate=None):
+def _max_risk(*levels):
+    best = RISK_R0
+    for level in levels:
+        if level in RISK_ORDER and RISK_ORDER[level] > RISK_ORDER[best]:
+            best = level
+    return best
+
+
+def _card_domain(card):
+    key = getattr(card, 'key', '') or ''
+    if '.' in key:
+        return key.split('.', 1)[0].casefold()
+    return (getattr(card, 'domain', '') or '').casefold()
+
+
+def turn_risk_level(route, state=None, *, gate=None, cards=(), visual_input=None):
+    """Monotonic Risk Plane (R0..R3) decoupled from intent routing.
+
+    Emission safety depends on injected fact domains, active safety profile, visual input, and write intents —
+    never solely on regex route labels (Opus §2.3 / GPT §2.2).
+    """
+    level = RISK_R0
+    intent = getattr(route, 'intent', None)
+    if intent is None:
+        return RISK_R3
+    if intent.key in R3_INTENTS or intent.channel in ('fixed', 'fixed_only'):
+        level = _max_risk(level, RISK_R3)
+    elif intent.key in R2_INTENTS or intent.contract in HIGH_RISK_CONTRACTS:
+        level = _max_risk(level, RISK_R2)
+    elif intent.key in R1_READ_ONLY_INTENTS:
+        level = _max_risk(level, RISK_R1)
+    if gate is not None:
+        if gate.risk is not None:
+            level = _max_risk(level, RISK_R3)
+        elif gate.keys or gate.notice or gate.allergy:
+            level = _max_risk(level, RISK_R2)
+    if _has_active_safety_constraint(state, gate):
+        level = _max_risk(level, RISK_R2)
+    if state is not None and getattr(state, 'writes', ()):
+        level = _max_risk(level, RISK_R3)
+    if visual_input is not None:
+        level = _max_risk(level, RISK_R3)
+    for card in cards or ():
+        if _card_domain(card) in HIGH_RISK_FACT_DOMAINS:
+            level = _max_risk(level, RISK_R2)
+    return level
+
+
+def no_think_admissible(route, state=None, *, gate=None, cards=(), visual_input=None, locale='en'):
+    """Strict fail-closed allowlist for `thinking=disabled` (D = L ∧ I ∧ R ∧ S ∧ F ∧ V ∧ ¬H).
+
+    Any unknown or unverified dimension evaluates to False so turns default safely to `thinking=low`.
+    """
+    norm_locale = (locale or '').split('-', 1)[0].casefold()
+    if norm_locale not in NO_THINK_VERIFIED_LOCALES:
+        return False
+    intent = getattr(route, 'intent', None)
+    if intent is None or intent.channel != 'model':
+        return False
+    if getattr(route, 'missing', ()):
+        return False
+    if getattr(route, 'posture', None) == 'decide':
+        return False
+    risk = turn_risk_level(route, state, gate=gate, cards=cards, visual_input=visual_input)
+    if RISK_ORDER[risk] >= RISK_ORDER[RISK_R2]:
+        return False
+    if state is not None and getattr(state, 'active_decision', None) is not None:
+        return False
+    return True
+
+
+def streaming_policy(route, state=None, *, gate=None, cards=(), visual_input=None):
     """Decide Option B streaming mode for a turn (`stream_text` vs `verify_before_emit`)."""
     intent = getattr(route, 'intent', None)
     if intent is None:
@@ -115,6 +203,9 @@ def streaming_policy(route, state=None, *, gate=None):
     if _has_active_safety_constraint(state, gate):
         return VERIFY_BEFORE_EMIT
     if state is not None and getattr(state, 'writes', ()):
+        return VERIFY_BEFORE_EMIT
+    risk = turn_risk_level(route, state, gate=gate, cards=cards, visual_input=visual_input)
+    if RISK_ORDER[risk] >= RISK_ORDER[RISK_R2]:
         return VERIFY_BEFORE_EMIT
     return STREAM_TEXT
 

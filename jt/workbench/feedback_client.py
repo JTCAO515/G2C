@@ -595,6 +595,43 @@ def validate_fictionalized_case_payload(
     return payload
 
 
+def to_liolab_fictionalized_payload(
+    validated_export: dict[str, Any],
+    *,
+    target_split: str = "dev",
+    locale: str = "zh",
+    risk: str = "normal",
+) -> dict[str, Any]:
+    """Convert a validated jtadmin `g2c-liolab-fictionalized-case.1` export into canonical LioLab v2 wire shape (BUG-7)."""
+    att = validated_export.get("fictionalized_attestation") or {}
+    replaced = att.get("replaced_entities") or {}
+    if att.get("attested") is not True or any(replaced.get(k) is not True for k in REQUIRED_REPLACED_ENTITIES):
+        raise FeedbackExportRejected("missing_attestation")
+    premise = str(validated_export.get("minimal_premise") or "").strip()
+    if not premise:
+        raise FeedbackExportRejected("empty_required_field")
+    return {
+        "version": FICTIONALIZED_SCHEMA_VERSION,
+        "case_id": validated_export["case_id"],
+        "scenario_family": validated_export["cluster_id"],
+        "failure_mechanism": validated_export["failure_mechanism"],
+        "minimal_preconditions": [premise],
+        "turns": list(validated_export["turn_inputs"]),
+        "expected_assertions": list(validated_export["expected_assertions"]),
+        "fictionalized_attestation": True,
+        "replacement_confirmation": {
+            "people_replaced": True,
+            "dates_replaced": True,
+            "venues_replaced": True,
+            "household_composition_replaced": True,
+        },
+        "source_review_expires_at": validated_export["source_review_expires_at"],
+        "target_split": target_split,
+        "locale": locale,
+        "risk": risk,
+    }
+
+
 def validate_badcase_payload(doc: object, *, expected_feedback_id: str, expected_tag: str) -> dict:
     """Legacy raw bad-case export (`g2c-liolab-badcase.1`) is permanently disabled (fail-closed)."""
     _require_redactor()

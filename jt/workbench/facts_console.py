@@ -139,8 +139,9 @@ def load_facts_snapshot(today: date, *, visitor_dir: Path | None = None) -> Fact
         risk = card_keys.RISK[domain]
         grace = card_keys.GRACE_DAYS[risk]
         days_remaining = (card.review_on - today).days
-        past_hard = today > card.hard_deadline
-        if card.review_on < today:
+        # Match runtime cj_fact.card.state() inclusive cutoff (`today >= hard_deadline` / `today >= review_on`).
+        past_hard = today >= card.hard_deadline
+        if today >= card.review_on:
             state = "expired"
             counts["expired"] += 1
             if past_hard:

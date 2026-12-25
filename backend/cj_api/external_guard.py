@@ -182,15 +182,95 @@ def acquire(name, *, wait=0.0):
         raise GuardRefused(name, 'rate_limited')
 
 
-def record(name, ok):
-    """Report the provider outcome of a call that passed ``acquire``. No-op while the guard is off."""
+def is_breaker_failure_status(status_code):
+    """Only transport errors (status_code=None), timeouts (408), rate limits (429), and 5xx count against a
+    circuit breaker. Client 4xx errors (400/401/403/404/422) from one user must never trip the global breaker
+    and degrade all other travelers (cross-review Opus F1)."""
+    if status_code is None:
+        return True
+    try:
+        code = int(status_code)
+    except (TypeError, ValueError):
+        return True
+    return code >= 500 or code in (408, 429)
+
+
+def record(name, ok, *, status_code=None):
+    """Report the provider outcome of a call that passed ``acquire``. No-op while the guard is off.
+
+    When ``ok`` is False and ``status_code`` is a non-breaker 4xx (e.g. 400/422), release any half-open probe
+    without counting it as a provider outage.
+    """
     if not guard_enabled():
         return
     guard = _guard(name)
+    if not ok and status_code is not None and not is_breaker_failure_status(status_code):
+        guard.breaker.release_probe()
+        return
     before = guard.breaker.state
     guard.breaker.record(ok)
     if guard.breaker.state != before:
         _log.info('LIO_EXTERNAL_GUARD bucket=%s breaker=%s', name, guard.breaker.state)
+
+
+_SAFETY_PROTECTED_MARKERS = (
+    'safety, applies to every suggestion',
+    'allergy', 'allergen', 'anaphylax', 'peanut', 'sesame', 'shellfish', 'halal', 'kosher',
+    '过敏', '花生', '芝麻', '清真', '轮椅', '孕妇', 'safety', 'fence', 'erasure',
+    'This turn changed nothing',
+)
+
+
+def _message_utf8_bytes(message):
+    import json
+    return len(json.dumps(message, ensure_ascii=False, separators=(',', ':')).encode('utf-8'))
+
+
+def _is_protected_message(message, index, total):
+    if not isinstance(message, dict):
+        return True
+    role = message.get('role')
+    if role == 'system':
+        return True
+    # Protect trailing current traveler turn + [This turn — ...] wrapper (last 2 messages).
+    if index >= total - 2:
+        return True
+    content = message.get('content')
+    if not isinstance(content, str):
+        return True
+    if content.startswith(('[Traveler file — ', '[This turn — ', '[App check — ')):
+        return True
+    lowered = content.casefold()
+    return any(marker in lowered for marker in _SAFETY_PROTECTED_MARKERS)
+
+
+def trim_messages_utf8(messages, *, max_bytes=28672):
+    """Trim oldest non-protected history turns to fit a fallback provider's UTF-8 byte cap (e.g. DashScope 32KB).
+
+    NEVER drops system instructions, safety/allergy/fence constraints, [Traveler file], or the active user turn.
+    Raises ValueError (fail-closed) if even protected messages exceed ``max_bytes`` (cross-review Opus F2 / GPT §3.8).
+    """
+    if max_bytes <= 0:
+        raise ValueError('max_bytes must be positive')
+    seq = list(messages)
+    total_bytes = lambda items: sum(_message_utf8_bytes(m) for m in items) + max(0, len(items) - 1) + 2
+    if total_bytes(seq) <= max_bytes:
+        return tuple(seq)
+    protected_indices = {i for i, m in enumerate(seq) if _is_protected_message(m, i, len(seq))}
+    kept = list(seq)
+    kept_indices = list(range(len(seq)))
+    # Drop oldest unprotected messages first until within UTF-8 byte budget.
+    for idx in range(len(seq)):
+        if total_bytes(kept) <= max_bytes:
+            break
+        if idx in protected_indices:
+            continue
+        pos = kept_indices.index(idx)
+        kept.pop(pos)
+        kept_indices.pop(pos)
+    if total_bytes(kept) > max_bytes:
+        raise ValueError(f'protected safety/prompt context ({total_bytes(kept)} B) exceeds fallback budget ({max_bytes} B)')
+    return tuple(kept)
 
 
 class TTLCache:

@@ -26,7 +26,8 @@ from .policy_source import with_source
 from .packs import PACKS
 from .prompt import PROMPT_VERSION
 from .router import route_intent
-from .streaming import (block_ready_event, done_event, emit, streaming_policy, text_delta_event)
+from .streaming import (VERIFY_BEFORE_EMIT, block_ready_event, done_event, emit, no_think_admissible,
+                        streaming_policy, text_delta_event, turn_risk_level)
 from .switch import decision_enabled, safety_profile_enabled
 from .data import EvidenceStore, Reply, TurnResult, pick_localized
 from .verify import enforced, trace_entry, verify
@@ -97,8 +98,11 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                          trip_edit=ports.trip_edit,
                          classify_ambiguous=bool(getattr(ports, 'classify_ambiguous', False)))
     trace = dict(_trace(request, gate, route), stretch=None if state.stretch is None else state.stretch.as_trace())
-    policy = streaming_policy(route, state, gate=gate)
+    visual_in = getattr(request, 'visual_input', None)
+    policy = streaming_policy(route, state, gate=gate, visual_input=visual_in)
+    risk_level = turn_risk_level(route, state, gate=gate, visual_input=visual_in)
     trace['streaming_policy'] = policy
+    trace['risk_level'] = risk_level
     if getattr(state, 'active_decision', None) is not None:
         resolved_active, invalidated_reason = active_decision_module.resolve_active_decision(state, request)
         if invalidated_reason is not None:
@@ -145,6 +149,16 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                                         if ports.shows_cards and channel == 'fixed' and local_help_card_enabled() else None,)
                       if card is not None)
     cards, cards_dropped = collect_cards_and_dropped(request, state, route, without_domains=card_domains_to_leave_out(gate))
+    # Monotonic risk escalation after real fact cards are injected (Opus §2.3: emission mode follows injected domains).
+    post_card_policy = streaming_policy(route, state, gate=gate, cards=cards, visual_input=visual_in)
+    if post_card_policy == VERIFY_BEFORE_EMIT:
+        policy = VERIFY_BEFORE_EMIT
+    risk_level = turn_risk_level(route, state, gate=gate, cards=cards, visual_input=visual_in)
+    trace['streaming_policy'] = policy
+    trace['risk_level'] = risk_level
+    trace['no_think_admissible'] = no_think_admissible(
+        route, state, gate=gate, cards=cards, visual_input=visual_in, locale=request.locale,
+    )
     draft_feasibility = None
     if route.intent.key == 'trip_draft_plan':
         draft_meta = dict(adr='ADR-0014', persisted=False)

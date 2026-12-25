@@ -619,6 +619,231 @@ def compute_calibration_metrics(
     }
 
 
+def _hypergeom_pmf(N_h: int, M_h: int, n_h: int, x: int) -> float:
+    if x < 0 or x > n_h or x > M_h or (n_h - x) > (N_h - M_h):
+        return 0.0
+    return (math.comb(M_h, x) * math.comb(N_h - M_h, n_h - x)) / math.comb(N_h, n_h)
+
+
+def _hypergeom_exact_bounds(N_h: int, n_h: int, x_h: int, alpha_layer: float) -> tuple[int, int]:
+    """Two-sided finite-population Clopper-Pearson style exact inversion over M_h in [x_h, N_h-(n_h-x_h)]."""
+    if n_h == N_h:
+        return x_h, x_h
+    lo_m = x_h
+    hi_m = N_h - (n_h - x_h)
+    valid: list[int] = []
+    half = alpha_layer / 2.0
+    for M_h in range(lo_m, hi_m + 1):
+        p_le = sum(_hypergeom_pmf(N_h, M_h, n_h, k) for k in range(0, x_h + 1))
+        p_ge = sum(_hypergeom_pmf(N_h, M_h, n_h, k) for k in range(x_h, n_h + 1))
+        if p_le >= half - 1e-12 and p_ge >= half - 1e-12:
+            valid.append(M_h)
+    if not valid:
+        return lo_m, hi_m
+    return min(valid), max(valid)
+
+
+def compute_stratified_ht_audit(
+    *,
+    N_pass: int,
+    N_fail: int,
+    n_pass: int,
+    n_fail: int,
+    x_pass: int,
+    x_fail: int,
+    alpha: float = 0.05,
+    min_youden_j: float = 0.60,
+) -> dict[str, Any]:
+    """Direct Stratified Horvitz-Thompson audit on Judge-stratified RC samples (Opus §4 / GPT §4).
+
+    Replaces circular/biased Rogan-Gladen substitution on Judge-stratified samples:
+    - True pass rate: theta_HT = W_p * (x_p/n_p) + W_f * (x_f/n_f) (design-unbiased).
+    - Exact finite-population unbiased design variance with FPC (census stratum contributes 0).
+    - Conservative exact Hypergeometric + Bonferroni 95% CI on finite population total M_p + M_f.
+    - Bayes-inverted Sensitivity (Se), Specificity (Sp), and Youden's J from the weighted confusion matrix.
+    """
+    if N_pass < 0 or N_fail < 0 or (N_pass + N_fail) <= 0:
+        raise ValueError("N_pass + N_fail must be positive")
+    if not (0 <= n_pass <= N_pass) or not (0 <= n_fail <= N_fail):
+        raise ValueError("stratum sample sizes must satisfy 0 <= n_h <= N_h")
+    if not (0 <= x_pass <= n_pass) or not (0 <= x_fail <= n_fail):
+        raise ValueError("stratum true-pass counts must satisfy 0 <= x_h <= n_h")
+    if (N_pass > 0 and n_pass == 0) or (N_fail > 0 and n_fail == 0):
+        raise ValueError("every non-empty stratum requires n_h >= 1 for unbiased Horvitz-Thompson estimation")
+
+    N = N_pass + N_fail
+    W_p = N_pass / N
+    W_f = N_fail / N
+    p_p = (x_pass / n_pass) if n_pass > 0 else 0.0
+    p_f = (x_fail / n_fail) if n_fail > 0 else 0.0
+    theta_ht = W_p * p_p + W_f * p_f
+
+    def _stratum_var(W_h: float, N_h: int, n_h: int, p_h: float) -> float | None:
+        if N_h == 0 or n_h == N_h:
+            return 0.0
+        if n_h < 2:
+            return None
+        return (W_h ** 2) * (1.0 - n_h / N_h) * (p_h * (1.0 - p_h) / (n_h - 1))
+
+    vp = _stratum_var(W_p, N_pass, n_pass, p_p)
+    vf = _stratum_var(W_f, N_fail, n_fail, p_f)
+    se_ht = math.sqrt(max(0.0, vp + vf)) if (vp is not None and vf is not None) else None
+
+    non_census = int(0 < n_pass < N_pass) + int(0 < n_fail < N_fail)
+    alpha_layer = alpha / max(non_census, 1)
+    L_p, U_p = (0, 0) if N_pass == 0 else _hypergeom_exact_bounds(N_pass, n_pass, x_pass, alpha_layer)
+    L_f, U_f = (0, 0) if N_fail == 0 else _hypergeom_exact_bounds(N_fail, n_fail, x_fail, alpha_layer)
+    ci_low_exact = (L_p + L_f) / N
+    ci_high_exact = (U_p + U_f) / N
+
+    # Weighted confusion matrix (strictly inverse-probability weighted)
+    tp = N_pass * p_p
+    fp = N_pass * (1.0 - p_p)
+    fn = N_fail * p_f
+    tn = N_fail * (1.0 - p_f)
+    se_judge = (tp / (tp + fn)) if (tp + fn) > 0 else None
+    sp_judge = (tn / (tn + fp)) if (tn + fp) > 0 else None
+    youden_j = (se_judge + sp_judge - 1.0) if (se_judge is not None and sp_judge is not None) else None
+    judge_acc = (tp + tn) / N
+
+    j_vals: list[float] = []
+    for M_p in range(L_p, U_p + 1):
+        for M_f in range(L_f, U_f + 1):
+            tot_pos = M_p + M_f
+            tot_neg = N - tot_pos
+            if tot_pos > 0 and tot_neg > 0:
+                j_vals.append((M_p / tot_pos) + ((N_fail - M_f) / tot_neg) - 1.0)
+    j_ci_low = min(j_vals) if j_vals else None
+    j_ci_high = max(j_vals) if j_vals else None
+
+    if youden_j is None:
+        judge_gate = "insufficient_evidence"
+    elif youden_j < min_youden_j:
+        judge_gate = "fail"
+    elif j_ci_low is not None and j_ci_low < min_youden_j:
+        judge_gate = "insufficient_evidence"
+    else:
+        judge_gate = "pass"
+
+    return {
+        "method": "stratified_horvitz_thompson",
+        "N": N,
+        "N_pass": N_pass,
+        "N_fail": N_fail,
+        "n_pass": n_pass,
+        "n_fail": n_fail,
+        "x_pass": x_pass,
+        "x_fail": x_fail,
+        "theta_hat": round(theta_ht, 6),
+        "se_hat": round(se_ht, 6) if se_ht is not None else None,
+        "ci_exact_low": round(ci_low_exact, 6),
+        "ci_exact_high": round(ci_high_exact, 6),
+        "ppv": round(p_p, 6) if n_pass > 0 else None,
+        "npv": round(1.0 - p_f, 6) if n_fail > 0 else None,
+        "weighted_confusion": {
+            "tp": round(tp, 4),
+            "fp": round(fp, 4),
+            "fn": round(fn, 4),
+            "tn": round(tn, 4),
+        },
+        "judge_accuracy": round(judge_acc, 6),
+        "sensitivity": round(se_judge, 6) if se_judge is not None else None,
+        "specificity": round(sp_judge, 6) if sp_judge is not None else None,
+        "youden_j": round(youden_j, 6) if youden_j is not None else None,
+        "youden_j_ci_low": round(j_ci_low, 6) if j_ci_low is not None else None,
+        "youden_j_ci_high": round(j_ci_high, 6) if j_ci_high is not None else None,
+        "min_youden_j": min_youden_j,
+        "judge_gate_status": judge_gate,
+    }
+
+
+def compute_discordant_pair_audit(
+    strata: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Stratified Horvitz-Thompson estimator for true paired delta over {PP, PF, FP, FF} judge strata (Opus §4.5).
+
+    Each stratum dict provides `N_g` (total pairs in cell) and `diffs` (list of human d_i = Y_cand - Y_base in {-1,0,1}).
+    """
+    valid_cells = ("PP", "PF", "FP", "FF")
+    total_N = sum(int(strata.get(c, {}).get("N_g", 0)) for c in valid_cells)
+    if total_N <= 0:
+        raise ValueError("total pair count N must be positive")
+    delta_hat = 0.0
+    var_hat = 0.0
+    var_defined = True
+    cell_stats: dict[str, dict[str, Any]] = {}
+    for cell in valid_cells:
+        entry = strata.get(cell) or {}
+        N_g = int(entry.get("N_g", 0))
+        diffs = [float(v) for v in (entry.get("diffs") or ())]
+        n_g = len(diffs)
+        if N_g < 0 or n_g > N_g:
+            raise ValueError(f"invalid stratum {cell}: N_g={N_g}, n_g={n_g}")
+        if N_g == 0:
+            cell_stats[cell] = {"N_g": 0, "n_g": 0, "mean_d": 0.0}
+            continue
+        if n_g == 0:
+            raise ValueError(f"non-empty stratum {cell} requires at least 1 labeled sample")
+        w_g = N_g / total_N
+        mean_d = sum(diffs) / n_g
+        delta_hat += w_g * mean_d
+        if n_g < N_g:
+            if n_g < 2:
+                var_defined = False
+            else:
+                s2 = sum((d - mean_d) ** 2 for d in diffs) / (n_g - 1)
+                var_hat += (w_g ** 2) * (1.0 - n_g / N_g) * (s2 / n_g)
+        cell_stats[cell] = {"N_g": N_g, "n_g": n_g, "mean_d": round(mean_d, 6)}
+    se = math.sqrt(max(0.0, var_hat)) if var_defined else None
+    return {
+        "method": "stratified_discordant_pair_delta",
+        "N": total_N,
+        "delta_hat": round(delta_hat, 6),
+        "se_hat": round(se, 6) if se is not None else None,
+        "ci95_low": round(delta_hat - 1.96 * se, 6) if se is not None else None,
+        "ci95_high": round(delta_hat + 1.96 * se, 6) if se is not None else None,
+        "strata": cell_stats,
+    }
+
+
+def evaluate_paired_release_gate(
+    pairs: list[tuple[bool, bool]],
+    cluster_ids: list[str] | None = None,
+    *,
+    alpha: float = 0.05,
+    min_delta: float = 0.0,
+) -> dict[str, Any]:
+    """Tri-state paired release gate (`pass` / `fail` / `insufficient_evidence`) requiring agreement between
+    exact two-sided McNemar and scenario-clustered paired bootstrap (prevents N=40 4W/0L false-pass; GPT §4.7)."""
+    mcnemar = exact_paired_mcnemar(pairs, alpha=alpha)
+    obs = [
+        {"cluster_id": (cluster_ids[i] if cluster_ids is not None else f"pair_{i}"), "a": 1.0 if a else 0.0, "b": 1.0 if b else 0.0}
+        for i, (a, b) in enumerate(pairs)
+    ]
+    boot = cluster_paired_bootstrap(obs, confidence=1.0 - alpha)
+    delta = mcnemar.get("rate_diff")
+    mc_sig = bool(mcnemar.get("significant"))
+    boot_lo = boot.get("ci_low")
+    boot_hi = boot.get("ci_high")
+    boot_pos = isinstance(boot_lo, (int, float)) and boot_lo > 0
+    boot_neg = isinstance(boot_hi, (int, float)) and boot_hi < 0
+
+    if delta is None:
+        verdict = "insufficient_evidence"
+    elif mc_sig and boot_pos and delta >= min_delta:
+        verdict = "pass"
+    elif (mc_sig and delta < 0) or boot_neg:
+        verdict = "fail"
+    else:
+        verdict = "insufficient_evidence"
+    return {
+        "verdict": verdict,
+        "rate_diff": delta,
+        "mcnemar": mcnemar,
+        "cluster_bootstrap": boot,
+    }
+
+
 def build_demo_calibration_set() -> list[dict[str, Any]]:
     """
     Realistic synthetic demo seed strictly sourced from dev/val cases.

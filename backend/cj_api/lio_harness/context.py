@@ -322,11 +322,13 @@ def task_text(request, state, route, safety_lead=False, *, has_memory_prose=Fals
     if answer_lang:
         lines.append(answer_lang)
     from .safety_profile import profile as safety_profile_for, safety_line
-    prof = safety_profile_for(
-        getattr(request, 'text', ''),
-        getattr(state, 'history', ()),
-        getattr(getattr(state, 'traveler', None), 'entries', ()),
-    )
+    prof = getattr(state, 'safety_profile', None)
+    if prof is None:
+        prof = safety_profile_for(
+            getattr(request, 'text', ''),
+            getattr(state, 'history', ()),
+            getattr(getattr(state, 'traveler', None), 'entries', ()),
+        )
     line = safety_line(prof, locale=getattr(request, 'locale', 'zh'))
     if line:
         lines.append(line)
