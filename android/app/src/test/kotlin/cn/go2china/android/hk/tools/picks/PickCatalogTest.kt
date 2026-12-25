@@ -17,28 +17,37 @@ class PickCatalogTest {
         assertEquals(14, picks.map { it.city }.distinct().size)
         assertEquals(mapOf(Category.Hotels to 39, Category.Food to 45, Category.Sights to 251),
             picks.groupingBy { it.category }.eachCount())
-        assertEquals(199, files.size)
-        assertEquals(files, picks.mapNotNull { it.thumbnail }.toSet())
+        assertEquals(474, files.size)
+        val resolvedThumbs = picks.mapNotNull { it.thumbnail }.toSet()
+        assertEquals(335, resolvedThumbs.size)
+        assertTrue(files.containsAll(resolvedThumbs))
+        val dimensions = mutableMapOf<Pair<Int, Int>, Int>()
         for (file in files) {
             DataInputStream(File(artwork, file).inputStream().buffered()).use { jpg ->
                 assertEquals(file, 0xffd8, jpg.readUnsignedShort())
-                // Skip metadata until the baseline JPEG frame header.
-                while (jpg.readUnsignedShort() != 0xffc0) {
+                // Skip metadata until the baseline (0xFFC0) or progressive (0xFFC2) JPEG frame header.
+                var marker = jpg.readUnsignedShort()
+                while (marker != 0xffc0 && marker != 0xffc2) {
                     val length = jpg.readUnsignedShort() - 2
                     assertTrue(file, length >= 0)
                     assertEquals(file, length, jpg.skipBytes(length))
+                    marker = jpg.readUnsignedShort()
                 }
                 jpg.skipBytes(3)
-                assertEquals(file, 384, jpg.readUnsignedShort())
-                assertEquals(file, 384, jpg.readUnsignedShort())
+                val height = jpg.readUnsignedShort()
+                val width = jpg.readUnsignedShort()
+                val dim = width to height
+                assertTrue(file, dim == (384 to 384) || dim == (512 to 512))
+                dimensions[dim] = (dimensions[dim] ?: 0) + 1
             }
         }
+        assertEquals(mapOf((384 to 384) to 199, (512 to 512) to 275), dimensions)
     }
 
     @Test fun beijingPreviewUsesRealNamesAndAnExactArtworkMatch() {
         val beijing = Selection(Category.Sights, "beijing").results(picks, false)
         assertEquals("北京奥林匹克公园", beijing.first().name.zh)
-        assertNull(beijing.first().thumbnail)
+        assertEquals("pl_bj_aolinpike_thumb.jpg", beijing.first().thumbnail)
         val wall = beijing[2]
         assertEquals("pl_bj_badaling_thumb.jpg", wall.thumbnail)
         assertTrue(wall.question(true).contains("八达岭长城"))

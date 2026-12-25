@@ -87,45 +87,68 @@ struct LioPicksShowcaseTests {
         ) == nil)
     }
 
-    // MARK: - 199 Attraction Thumb Parsing & Safe Fallback
+    // MARK: - 474 Bundled Place Thumbnails (.png manifest -> .jpg asset) & Safe Fallback
 
-    @Test func all199BundledAttractionThumbsPassValidationAndFallbackSafelyWhenUnbundled() {
+    @Test func all474BundledPlaceThumbsResolveToNonEmptyBundledJpegs() throws {
         let catalog = LioPicksCatalog(base: .current, overlay: nil)
-        let withThumb = catalog.base.entries.filter { $0.place.thumb != nil }
-        #expect(withThumb.count == 199)
-        #expect(withThumb.allSatisfy { $0.place.category == .attraction })
-        #expect(withThumb.allSatisfy { LioPlaceThumbnailResolver.isValidFilename($0.place.thumb) })
+        let entries = catalog.base.entries
+        #expect(entries.count == 474)
+        #expect(entries.allSatisfy { LioPlaceThumbnailResolver.isValidFilename($0.place.thumb) })
 
-        // In the current repo, PNG binaries live outside git; resolver must honestly return nil (no fake image).
-        for entry in withThumb {
-            #expect(LioPlaceThumbnailResolver.bundled.url(for: entry.place) == nil)
+        for entry in entries {
+            let resolved = try #require(
+                LioPlaceThumbnailResolver.bundled.url(for: entry.place),
+                "missing bundled JPEG thumbnail for \(entry.place.id)"
+            )
+            #expect(resolved.lastPathComponent == "\(entry.place.id)_thumb.jpg")
+            #expect(resolved.pathExtension == "jpg")
+            let header = try Data(contentsOf: resolved).prefix(2)
+            #expect(header == Data([0xFF, 0xD8]), "not a JPEG: \(resolved.lastPathComponent)")
         }
-        // Non-attractions have no thumbs.
-        #expect(catalog.base.hotels.allSatisfy { $0.place.thumb == nil })
-        #expect(catalog.items(category: .food).allSatisfy { $0.place.thumb == nil })
+
+        // Core Picks categories all resolve to bundled illustrations offline.
+        #expect(catalog.base.hotels.count == 39)
+        #expect(catalog.items(category: .food).count == 45)
+        #expect(catalog.items(category: .sights).count == 251)
+
+        // Missing or unbundled filename still safely falls back to nil.
+        #expect(LioPlaceThumbnailResolver.bundled.url(forFilename: "pl_zz_missing_thumb.png") == nil)
     }
 
-    @Test func thumbnailResolverLoadsValidFileAndRejectsTraversalOrInvalidAssets() throws {
+    @Test func thumbnailResolverMapsPngManifestToJpgAndRejectsTraversalOrInvalidAssets() throws {
         let tempRoot = FileManager.default.temporaryDirectory
             .appendingPathComponent("g2c-picks-thumb-tests-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: tempRoot, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: tempRoot) }
 
-        // Minimal 1x1 PNG header bytes (non-empty regular file)
-        let pngBytes = Data([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D])
-        let validURL = tempRoot.appendingPathComponent("pl_bj_badaling_thumb.png")
-        try pngBytes.write(to: validURL)
+        // Minimal JPEG header bytes (non-empty regular file)
+        let jpegBytes = Data([0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x10, 0x4A, 0x46, 0x49, 0x46, 0x00, 0x01])
+        let validURL = tempRoot.appendingPathComponent("pl_bj_badaling_thumb.jpg")
+        try jpegBytes.write(to: validURL)
 
-        let emptyURL = tempRoot.appendingPathComponent("pl_bj_empty_thumb.png")
+        let emptyURL = tempRoot.appendingPathComponent("pl_bj_empty_thumb.jpg")
         try Data().write(to: emptyURL)
 
+        let pngOnlyURL = tempRoot.appendingPathComponent("pl_bj_png_only_thumb.png")
+        try Data([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]).write(to: pngOnlyURL)
+
+        let outsideFile = tempRoot.deletingLastPathComponent()
+            .appendingPathComponent("g2c-picks-outside-\(UUID().uuidString).jpg")
+        try jpegBytes.write(to: outsideFile)
+        defer { try? FileManager.default.removeItem(at: outsideFile) }
+        let escapingLink = tempRoot.appendingPathComponent("pl_bj_escape_thumb.jpg")
+        try FileManager.default.createSymbolicLink(at: escapingLink, withDestinationURL: outsideFile)
+
         let resolver = LioPlaceThumbnailResolver(bundles: [], directory: tempRoot)
+        #expect(LioPlaceThumbnailResolver.bundledFilename(for: "pl_bj_badaling_thumb.png") == "pl_bj_badaling_thumb.jpg")
         let hit = try #require(resolver.url(forFilename: "pl_bj_badaling_thumb.png"))
-        #expect(hit.lastPathComponent == "pl_bj_badaling_thumb.png")
+        #expect(hit.lastPathComponent == "pl_bj_badaling_thumb.jpg")
         #expect(resolver.url(forFilename: "pl_bj_empty_thumb.png") == nil)
         #expect(resolver.url(forFilename: "pl_bj_missing_thumb.png") == nil)
+        #expect(resolver.url(forFilename: "pl_bj_png_only_thumb.png") == nil)
+        #expect(resolver.url(forFilename: "pl_bj_escape_thumb.png") == nil)
 
-        // Rejects path traversal, absolute paths, uppercase/spaces, hidden files, and non-PNG extensions.
+        // Rejects path traversal, absolute paths, uppercase/spaces, hidden files, and non-PNG manifest inputs.
         for bad in [
             "",
             "   ",
@@ -139,6 +162,7 @@ struct LioPicksShowcaseTests {
             "pl bj badaling.png",
         ] {
             #expect(!LioPlaceThumbnailResolver.isValidFilename(bad), "expected invalid: \(bad)")
+            #expect(LioPlaceThumbnailResolver.bundledFilename(for: bad) == nil, "expected nil mapped name: \(bad)")
             #expect(resolver.url(forFilename: bad) == nil, "expected nil URL: \(bad)")
         }
     }
@@ -227,7 +251,7 @@ struct LioPicksShowcaseTests {
             #expect(model.verifiedFacts.isEmpty)
             #expect(model.personalMatch == nil)
             #expect(model.tradeOffLine == nil)
-            #expect(model.thumbnailURL == nil)
+            #expect(model.thumbnailURL?.lastPathComponent == "\(item.place.id)_thumb.jpg")
         }
     }
 
