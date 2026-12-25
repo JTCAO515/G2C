@@ -19,9 +19,14 @@
 --  * Dedicated NOLOGIN non-superuser role cj_account_provisioner (zero members; Hong Kong keeps it NOLOGIN everywhere,
 --    matching cj_signin_email_match in 0066) owns the single SECURITY DEFINER function
 --    public.cj_account_provision_dynamic(p_scope, p_expires_at), fixed search_path, EXECUTE granted solely to
---    cj_signin_worker. It initializes cj_message_scope (no digest, floor 0, expiry <= 2027-02-01) and
---    cj_message_context_profile ('message-travel.1') for a bound, active, dynamic cj_account row only.
---    It does NOT touch cj_usage_ledger_candidate or billing ledgers.
+--    cj_signin_worker. It initializes cj_message_scope (no digest, floor 0, expiry <= 2027-02-01), marker tables
+--    cj_local_run_protection / cj_local_metered_profile, and cj_message_context_profile ('message-travel.1') for a
+--    bound, active, dynamic cj_account row only.
+--  * The same NOLOGIN role owns public.cj_account_provision_ledger(...) (EXECUTE granted solely to cj_m1_runtime),
+--    which lazily creates an initial immutable cj_usage_ledger_candidate row (and cj_native4_usage_profile row on
+--    format-2 creation) for the caller's own bound cj.message_scope / cj.usage_scope when source='dynamic',
+--    state='active', and budget/limits are within approved bounds (budget 1..800). It NEVER refills, resets, or
+--    upgrades an existing ledger.
 --
 -- Idempotent backfill inside this migration:
 --  * Bound/retired rows in cj_signin_pool -> source='pool_backfill' (unbound slots are NOT users and are skipped).
@@ -137,7 +142,7 @@ REVOKE ALL ON public.cj_account FROM PUBLIC;
 -- Runtime: strict single-account read only (no enumeration, no writes).
 CREATE POLICY account_runtime_read ON public.cj_account FOR SELECT TO cj_m1_runtime
  USING (scope = nullif(current_setting('cj.message_scope', true), ''));
-GRANT SELECT(scope, subject, state, expires_at) ON public.cj_account TO cj_m1_runtime;
+GRANT SELECT(scope, subject, source, state, expires_at) ON public.cj_account TO cj_m1_runtime;
 
 -- Signing worker: read and register dynamic accounts (or backfill an already-existing pool row); no UPDATE/DELETE.
 CREATE POLICY account_worker_read ON public.cj_account FOR SELECT TO cj_signin_worker USING (true);
@@ -181,10 +186,12 @@ GRANT SELECT(scope, subject, source, state, created_at, updated_at, suspended_at
 -- Dynamic account scope/profile initializer (0066 SECURITY DEFINER pattern, NOLOGIN owner, fixed search_path).
 CREATE POLICY account_provisioner_read ON public.cj_account FOR SELECT TO cj_account_provisioner
  USING (source='dynamic');
-GRANT SELECT(scope, source, state) ON public.cj_account TO cj_account_provisioner;
+GRANT SELECT(scope, source, state, expires_at) ON public.cj_account TO cj_account_provisioner;
 
 CREATE POLICY account_provisioner_read ON public.cj_signin_pool FOR SELECT TO cj_account_provisioner
- USING (state='bound');
+ USING (state='bound'
+  AND EXISTS (SELECT 1 FROM public.cj_account a
+   WHERE a.scope=cj_signin_pool.scope AND a.source='dynamic' AND a.state='active'));
 GRANT SELECT(scope, state) ON public.cj_signin_pool TO cj_account_provisioner;
 
 CREATE POLICY account_provisioner_read ON public.cj_message_scope FOR SELECT TO cj_account_provisioner
@@ -233,6 +240,40 @@ CREATE POLICY account_provisioner_insert ON public.cj_message_context_profile FO
   AND EXISTS (SELECT 1 FROM public.cj_account a
    WHERE a.scope=cj_message_context_profile.scope AND a.source='dynamic' AND a.state='active'));
 GRANT SELECT(scope, version), INSERT(scope, version) ON public.cj_message_context_profile TO cj_account_provisioner;
+
+CREATE POLICY account_provisioner_read ON public.cj_usage_ledger_candidate FOR SELECT TO cj_account_provisioner
+ USING (scope_id=nullif(current_setting('cj.usage_scope', true), '')
+  AND EXISTS (SELECT 1 FROM public.cj_account a
+   WHERE a.scope=nullif(current_setting('cj.message_scope', true), '')
+     AND a.source='dynamic' AND a.state='active'));
+CREATE POLICY account_provisioner_insert ON public.cj_usage_ledger_candidate FOR INSERT TO cj_account_provisioner
+ WITH CHECK (revision=0 AND format_version IN (1, 2)
+  AND scope_id=nullif(current_setting('cj.usage_scope', true), '')
+  AND EXISTS (SELECT 1 FROM public.cj_account a
+   WHERE a.scope=nullif(current_setting('cj.message_scope', true), '')
+     AND a.source='dynamic' AND a.state='active'));
+GRANT SELECT(scope_id, format_version, ledger),
+ INSERT(scope_id, revision, format_version, ledger) ON public.cj_usage_ledger_candidate TO cj_account_provisioner;
+
+CREATE POLICY account_provisioner_read ON public.cj_native4_usage_profile FOR SELECT TO cj_account_provisioner
+ USING (scope=nullif(current_setting('cj.message_scope', true), '')
+  AND ledger_scope=nullif(current_setting('cj.usage_scope', true), '')
+  AND EXISTS (SELECT 1 FROM public.cj_account a
+   WHERE a.scope=cj_native4_usage_profile.scope AND a.source='dynamic' AND a.state='active'));
+CREATE POLICY account_provisioner_insert ON public.cj_native4_usage_profile FOR INSERT TO cj_account_provisioner
+ WITH CHECK (policy='lio-native4.1'
+  AND scope=nullif(current_setting('cj.message_scope', true), '')
+  AND ledger_scope=nullif(current_setting('cj.usage_scope', true), '')
+  AND EXISTS (SELECT 1 FROM public.cj_account a
+   WHERE a.scope=cj_native4_usage_profile.scope AND a.source='dynamic' AND a.state='active'));
+GRANT SELECT(scope, ledger_scope, policy),
+ INSERT(scope, ledger_scope, policy) ON public.cj_native4_usage_profile TO cj_account_provisioner;
+
+CREATE POLICY account_provisioner_read ON public.cj_account_fence FOR SELECT TO cj_account_provisioner
+ USING (owner_digest=encode(pg_catalog.sha256(convert_to(nullif(current_setting('cj.message_scope', true), ''), 'UTF8')), 'hex')
+  OR namespace_digests ? encode(pg_catalog.sha256(convert_to(nullif(current_setting('cj.message_scope', true), ''), 'UTF8')), 'hex')
+  OR namespace_digests ? encode(pg_catalog.sha256(convert_to(nullif(current_setting('cj.usage_scope', true), ''), 'UTF8')), 'hex'));
+GRANT SELECT(owner_digest, namespace_digests) ON public.cj_account_fence TO cj_account_provisioner;
 
 -- Required solely by cj_message_context_activation_guard() (SECURITY INVOKER) on cj_message_context_profile INSERT.
 CREATE POLICY account_provisioner_read ON public.cj_message_delivery FOR SELECT TO cj_account_provisioner
@@ -314,7 +355,9 @@ BEGIN
        OR p_expires_at > '2027-02-01T00:00:00+08:00'::timestamptz THEN
         RAISE EXCEPTION USING ERRCODE='42501', MESSAGE='bounded dynamic account scope and expiry required';
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM public.cj_account WHERE scope=p_scope AND source='dynamic' AND state='active')
+    IF NOT EXISTS (SELECT 1 FROM public.cj_account
+                   WHERE scope=p_scope AND source='dynamic' AND state='active'
+                     AND (expires_at IS NULL OR p_expires_at <= expires_at))
        OR NOT EXISTS (SELECT 1 FROM public.cj_signin_pool WHERE scope=p_scope AND state='bound') THEN
         RAISE EXCEPTION USING ERRCODE='42501', MESSAGE='active bound dynamic account required';
     END IF;
@@ -323,7 +366,9 @@ BEGIN
     ON CONFLICT (scope) DO NOTHING;
     IF NOT EXISTS (SELECT 1 FROM public.cj_message_scope
                    WHERE scope=p_scope AND demo_invite_digest IS NULL
-                     AND demo_invite_expires_at IS NOT NULL AND demo_session_floor IS NOT NULL) THEN
+                     AND demo_revoked_at IS NULL
+                     AND demo_invite_expires_at IS NOT NULL AND demo_invite_expires_at > clock_timestamp()
+                     AND demo_session_floor IS NOT NULL) THEN
         RAISE EXCEPTION USING ERRCODE='42501', MESSAGE='dynamic formal account scope unavailable';
     END IF;
     INSERT INTO public.cj_local_run_protection(scope, version)
@@ -345,3 +390,99 @@ REVOKE ALL ON FUNCTION public.cj_account_provision_dynamic(text, timestamptz) FR
 ALTER FUNCTION public.cj_account_provision_dynamic(text, timestamptz) OWNER TO cj_account_provisioner;
 REVOKE ALL ON FUNCTION public.cj_account_provision_dynamic(text, timestamptz) FROM cj_account_provisioner;
 GRANT EXECUTE ON FUNCTION public.cj_account_provision_dynamic(text, timestamptz) TO cj_signin_worker;
+
+CREATE FUNCTION public.cj_account_provision_ledger(
+    p_scope text,
+    p_ledger_scope text,
+    p_period_start bigint,
+    p_period_end bigint,
+    p_budget integer,
+    p_max_steps integer,
+    p_max_tools integer,
+    p_max_output integer,
+    p_max_seconds integer,
+    p_native4 boolean
+) RETURNS void
+ LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public,pg_temp AS $$
+DECLARE
+    v_expected_ledger text;
+    v_format integer;
+    v_ledger jsonb;
+    v_inserted text;
+BEGIN
+    IF p_scope IS NULL OR p_ledger_scope IS NULL OR p_native4 IS NULL
+       OR p_scope IS DISTINCT FROM nullif(current_setting('cj.message_scope', true), '')
+       OR p_ledger_scope IS DISTINCT FROM nullif(current_setting('cj.usage_scope', true), '')
+       OR p_scope !~ '^local:https://local[.]g2c[.]invalid:m4-synthetic-demo-[a-z0-9]{12}$'
+       OR p_period_start IS NULL OR p_period_start < 0
+       OR p_period_end IS NULL OR p_period_end <= p_period_start
+       OR p_budget IS NULL OR p_budget NOT BETWEEN 1 AND 800
+       OR p_max_steps IS NULL OR p_max_steps NOT BETWEEN 1 AND 64
+       OR p_max_tools IS NULL OR p_max_tools NOT BETWEEN 1 AND 64
+       OR p_max_output IS NULL OR p_max_output NOT BETWEEN 1 AND 131072
+       OR p_max_seconds IS NULL OR p_max_seconds NOT BETWEEN 1 AND 600 THEN
+        RAISE EXCEPTION USING ERRCODE='42501', MESSAGE='bounded dynamic ledger parameters required';
+    END IF;
+    v_expected_ledger := 'u' || encode(
+        pg_catalog.sha256(
+            convert_to(
+                '[' || to_json(p_scope)::text || ',"provider_call",' || p_period_start::text || ',' || p_period_end::text || ']',
+                'UTF8'
+            )
+        ),
+        'hex'
+    );
+    IF p_ledger_scope IS DISTINCT FROM v_expected_ledger THEN
+        RAISE EXCEPTION USING ERRCODE='42501', MESSAGE='dynamic ledger scope mismatch';
+    END IF;
+    IF EXISTS (SELECT 1 FROM public.cj_account_fence
+               WHERE owner_digest=encode(pg_catalog.sha256(convert_to(p_scope, 'UTF8')), 'hex')
+                  OR namespace_digests ? encode(pg_catalog.sha256(convert_to(p_scope, 'UTF8')), 'hex')
+                  OR namespace_digests ? encode(pg_catalog.sha256(convert_to(p_ledger_scope, 'UTF8')), 'hex'))
+       OR NOT EXISTS (SELECT 1 FROM public.cj_account
+                      WHERE scope=p_scope AND source='dynamic' AND state='active'
+                        AND (expires_at IS NULL OR expires_at > clock_timestamp()))
+       OR NOT EXISTS (SELECT 1 FROM public.cj_signin_pool WHERE scope=p_scope AND state='bound')
+       OR NOT EXISTS (SELECT 1 FROM public.cj_message_scope
+                      WHERE scope=p_scope AND demo_invite_digest IS NULL AND demo_revoked_at IS NULL
+                        AND demo_invite_expires_at > clock_timestamp())
+       OR NOT EXISTS (SELECT 1 FROM public.cj_local_run_protection
+                      WHERE scope=p_scope AND version='local-budget-needs.1')
+       OR NOT EXISTS (SELECT 1 FROM public.cj_local_metered_profile
+                      WHERE scope=p_scope AND version='registered-exit.1') THEN
+        RAISE EXCEPTION USING ERRCODE='42501', MESSAGE='active dynamic account required for ledger';
+    END IF;
+    v_format := CASE WHEN p_native4 THEN 2 ELSE 1 END;
+    v_ledger := jsonb_build_object(
+        'config', jsonb_build_object(
+            'unit', 'provider_call',
+            'budget', p_budget,
+            'period_start', p_period_start,
+            'period_end', p_period_end,
+            'max_steps', p_max_steps,
+            'max_tools', p_max_tools,
+            'max_output', p_max_output,
+            'max_seconds', p_max_seconds
+        ),
+        'attempts', '{}'::jsonb,
+        'runs', '{}'::jsonb,
+        'last_clock', NULL
+    );
+    IF p_native4 THEN
+        v_ledger := v_ledger || jsonb_build_object('run_profiles', '{}'::jsonb, 'attempt_providers', '{}'::jsonb);
+    END IF;
+    INSERT INTO public.cj_usage_ledger_candidate(scope_id, revision, format_version, ledger)
+    VALUES (p_ledger_scope, 0, v_format, v_ledger)
+    ON CONFLICT (scope_id) DO NOTHING
+    RETURNING scope_id INTO v_inserted;
+    IF v_inserted IS NOT NULL AND p_native4 THEN
+        INSERT INTO public.cj_native4_usage_profile(scope, ledger_scope, policy)
+        VALUES (p_scope, p_ledger_scope, 'lio-native4.1')
+        ON CONFLICT (scope, ledger_scope) DO NOTHING;
+    END IF;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.cj_account_provision_ledger(text, text, bigint, bigint, integer, integer, integer, integer, integer, boolean) FROM PUBLIC;
+ALTER FUNCTION public.cj_account_provision_ledger(text, text, bigint, bigint, integer, integer, integer, integer, integer, boolean) OWNER TO cj_account_provisioner;
+REVOKE ALL ON FUNCTION public.cj_account_provision_ledger(text, text, bigint, bigint, integer, integer, integer, integer, integer, boolean) FROM cj_account_provisioner;
+GRANT EXECUTE ON FUNCTION public.cj_account_provision_ledger(text, text, bigint, bigint, integer, integer, integer, integer, integer, boolean) TO cj_m1_runtime;

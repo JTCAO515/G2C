@@ -105,10 +105,11 @@ def main(config):
         assert granted == COLUMNS, granted ^ COLUMNS
         # The one SECURITY DEFINER function: the email match, owned by a NOLOGIN non-superuser role that reads
         # verified-email digests only; fixed search_path; EXECUTE for cj_signin_admin alone.
-        # 0066 email match and 0081 dynamic account provisioner are the only SECURITY DEFINER functions in public.
+        # 0066 email match and 0081 dynamic account provisioners are the only SECURITY DEFINER functions in public.
         assert conn.execute("SELECT p.oid::regprocedure::text FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace "
                             "WHERE n.nspname='public' AND p.prosecdef ORDER BY 1").fetchall() == [
             ('cj_account_provision_dynamic(text,timestamp with time zone)',),
+            ('cj_account_provision_ledger(text,text,bigint,bigint,integer,integer,integer,integer,integer,boolean)',),
             ('cj_signin_admin_find_email(text)',)]
         assert conn.execute("SELECT r.rolname,r.rolsuper,r.rolcanlogin,r.rolbypassrls,r.rolinherit,p.proconfig "
                             "FROM pg_proc p JOIN pg_roles r ON r.oid=p.proowner "

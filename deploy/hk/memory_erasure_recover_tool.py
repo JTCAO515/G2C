@@ -320,11 +320,11 @@ S27_11_REGISTRY_SHA256 = 'c665806d187887372ac85a872f2d5fa26a76edb4ce04a6c3be7943
 S27_11_SOURCES = {
     **S27_10_SOURCES,
     'backend/storage-registry.json': S27_11_REGISTRY_SHA256,
-    'backend/cj_api/local_account_admission_v2.py': '493d30a5eb63bdd2183cace59c1ef6c4c2a8c49332cfd43d27783aa9e369e802',
-    'backend/cj_api/local_app.py': 'b35bc4daa69064a689a01a6e109ee67f8d5b6f568cabdc7bd1ef1ba57f6eb4e2',
-    'backend/cj_api/supabase_test_database.py': 'ee024c6cab4986f9b12aa2537e9f45867f1414ce7cbb593e32f1750cbc9805f2',
+    'backend/cj_api/local_account_admission_v2.py': '4a3914d20b316d0a03ea6198e2b8de8e644720963a852f2d9caf52496767de0f',
+    'backend/cj_api/local_app.py': '70c0178e525069681af26ace69ca4a4bf4638fa4ab6ec46e4b8e4b9134e5d714',
+    'backend/cj_api/supabase_test_database.py': '6d03de7f1c11d6de6a825c59fcc2007f0191c15829cc724de19cb6a174ca417e',
     'deploy/hk/checkpoint.py': 'a9c04f55ff974928288f3cd886973b4fd51293aa08d9efa6b165284ba727aee5',
-    'deploy/hk/configuration.py': '78bad948dd2c482c398d5f2a4fa9875673d2eadc0171a0dd75fe959791476212',
+    'deploy/hk/configuration.py': '13ff976c085d35294f6730720b22576dbbe4dfd2cc1be1c578f4271e099f66b4',
 }
 PINNED_SOURCES = S27_11_SOURCES
 

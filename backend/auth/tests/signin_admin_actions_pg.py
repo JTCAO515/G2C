@@ -99,6 +99,12 @@ def main(config):
             conn.execute('INSERT INTO cj_signin_pool(scope) VALUES (%s)', (scope,))
         conn.execute("UPDATE cj_signin_pool SET state='bound' WHERE scope<>%s", (fresh,))
         conn.execute("UPDATE cj_signin_pool SET state='retired' WHERE scope=%s", (retired,))
+        if conn.execute("SELECT to_regclass('public.cj_account') IS NOT NULL").fetchone()[0]:
+            for scope in (bound, other, racer, lagger, retired):
+                conn.execute("INSERT INTO cj_account(scope,subject,source,expires_at) "
+                             "VALUES (%s,%s,'pool_backfill','2027-01-31T00:00:00+08:00')",
+                             (scope, scope.rpartition(':')[2]))
+            conn.execute("UPDATE cj_account SET state='erased' WHERE scope=%s", (retired,))
         conn.execute("INSERT INTO cj_message_scope(scope,demo_invite_digest,demo_invite_expires_at,demo_session_floor) "
                      "VALUES (%s,%s,'2027-01-31T00:00:00+08:00',5)", (invited, h('invite')))
         for scope in (bound, racer, lagger):
@@ -354,6 +360,15 @@ def main(config):
 
     # 6. Down refuses while write rows exist; once only list/lookup rows remain it restores 0066 (0065's guard).
     with psycopg.connect(**config, autocommit=True) as conn:
+        if conn.execute("SELECT to_regclass('public.cj_account') IS NOT NULL").fetchone()[0]:
+            try:
+                with conn.transaction():
+                    migrate.down(conn, migrate.load(), 66)
+            except psycopg.errors.RaiseException as exc:
+                assert 'cj_account_roster down refused' in str(exc)
+            else:
+                raise AssertionError('0081 down dropped cj_account rows')
+            conn.execute('DELETE FROM cj_account')
         try:
             migrate.down(conn, migrate.load(), 66)
         except psycopg.errors.RaiseException as exc:

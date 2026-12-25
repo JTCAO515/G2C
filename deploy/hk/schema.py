@@ -31,22 +31,33 @@ HK_NOLOGIN_ROLES=('cj_ops_console','cj_signin_worker','cj_signin_admin','cj_ops_
 # ACL in the same transaction and require_definer_functions proves them after every restore and upgrade.
 DEFINER_FUNCTIONS={
     66:('public.cj_signin_admin_find_email(text)','cj_signin_email_match','cj_signin_admin'),
-    81:('public.cj_account_provision_dynamic(text,timestamptz)','cj_account_provisioner','cj_signin_worker'),
+    81:(
+        ('public.cj_account_provision_dynamic(text,timestamptz)','cj_account_provisioner','cj_signin_worker'),
+        ('public.cj_account_provision_ledger(text,text,bigint,bigint,integer,integer,integer,integer,integer,boolean)',
+         'cj_account_provisioner','cj_m1_runtime'),
+    ),
 }
 DEFINER_SEARCH_PATH=['search_path=pg_catalog, public, pg_temp']
 
 
+def _iter_definer_functions(versions):
+    for version,entry in sorted(DEFINER_FUNCTIONS.items()):
+        if version not in versions:continue
+        items=entry if isinstance(entry[0],tuple) else (entry,)
+        for item in items:
+            yield item
+
+
 def definer_statements(versions):
     out=[]
-    for version,(function,owner,_caller) in sorted(DEFINER_FUNCTIONS.items()):
-        if version in versions:  # ALTER OWNER moves the old owner's ACL entry to the new owner, so revoke after it
-            out+=[f'ALTER FUNCTION {function} OWNER TO {owner}',f'REVOKE ALL ON FUNCTION {function} FROM {owner}']
+    for function,owner,_caller in _iter_definer_functions(versions):
+        # ALTER OWNER moves the old owner's ACL entry to the new owner, so revoke after it
+        out+=[f'ALTER FUNCTION {function} OWNER TO {owner}',f'REVOKE ALL ON FUNCTION {function} FROM {owner}']
     return out
 
 
 def require_definer_functions(db,versions):
-    for version,(function,owner,caller) in sorted(DEFINER_FUNCTIONS.items()):
-        if version not in versions:continue
+    for function,owner,caller in _iter_definer_functions(versions):
         found=db.execute("SELECT r.rolname,r.rolsuper,p.prosecdef,p.proconfig,(SELECT array_agg(CASE WHEN a.grantee=0 "
             "THEN 'PUBLIC' ELSE a.grantee::regrole::text END ORDER BY a.grantee) FROM aclexplode(p.proacl) a) "
             "FROM pg_proc p JOIN pg_roles r ON r.oid=p.proowner WHERE p.oid=%s::regprocedure",(function,)).fetchall()

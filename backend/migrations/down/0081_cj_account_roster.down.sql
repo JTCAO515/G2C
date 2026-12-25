@@ -1,13 +1,20 @@
 -- local runtime only: refuse while any cj_account row exists; then restore 0080 (#2563, ADR-0019).
 LOCK TABLE public.cj_account, public.cj_signin_pool, public.cj_message_scope,
  public.cj_local_run_protection, public.cj_local_metered_profile,
- public.cj_message_context_profile, public.cj_message_delivery, public.cj_run_record IN ACCESS EXCLUSIVE MODE;
+ public.cj_message_context_profile, public.cj_message_delivery, public.cj_run_record,
+ public.cj_usage_ledger_candidate, public.cj_native4_usage_profile IN ACCESS EXCLUSIVE MODE;
 DO $$ BEGIN
+    IF row_security_active('public.cj_account')
+       OR current_setting('transaction_isolation') NOT IN ('read committed', 'read uncommitted') THEN
+        RAISE EXCEPTION '0081 down requires complete visibility and a fresh snapshot';
+    END IF;
     IF EXISTS (SELECT 1 FROM public.cj_account) THEN
         RAISE EXCEPTION 'cj_account_roster down refused: cj_account rows exist';
     END IF;
 END $$;
 
+REVOKE EXECUTE ON FUNCTION public.cj_account_provision_ledger(text, text, bigint, bigint, integer, integer, integer, integer, integer, boolean) FROM cj_m1_runtime;
+DROP FUNCTION public.cj_account_provision_ledger(text, text, bigint, bigint, integer, integer, integer, integer, integer, boolean);
 REVOKE EXECUTE ON FUNCTION public.cj_account_provision_dynamic(text, timestamptz) FROM cj_signin_worker;
 DROP FUNCTION public.cj_account_provision_dynamic(text, timestamptz);
 
@@ -57,6 +64,16 @@ END;
 $$;
 REVOKE EXECUTE ON FUNCTION public.cj_demo_guard_invitation() FROM PUBLIC;
 
+DROP POLICY account_provisioner_read ON public.cj_account_fence;
+REVOKE SELECT(owner_digest, namespace_digests) ON public.cj_account_fence FROM cj_account_provisioner;
+DROP POLICY account_provisioner_insert ON public.cj_native4_usage_profile;
+DROP POLICY account_provisioner_read ON public.cj_native4_usage_profile;
+REVOKE SELECT(scope, ledger_scope, policy),
+ INSERT(scope, ledger_scope, policy) ON public.cj_native4_usage_profile FROM cj_account_provisioner;
+DROP POLICY account_provisioner_insert ON public.cj_usage_ledger_candidate;
+DROP POLICY account_provisioner_read ON public.cj_usage_ledger_candidate;
+REVOKE SELECT(scope_id, format_version, ledger),
+ INSERT(scope_id, revision, format_version, ledger) ON public.cj_usage_ledger_candidate FROM cj_account_provisioner;
 DROP POLICY account_provisioner_read ON public.cj_run_record;
 REVOKE SELECT(scope, status) ON public.cj_run_record FROM cj_account_provisioner;
 DROP POLICY account_provisioner_read ON public.cj_message_delivery;

@@ -151,3 +151,53 @@ def test_invited_subjects_env_canary_and_roster_fallback(tmp_path):
 
     failing = InvitedSubjects(invited_file, roster_database=SimpleNamespace(connect=lambda s: (_ for _ in ()).throw(RuntimeError('down'))))
     assert failing.evaluate(_principal('m4-synthetic-demo-dynamic00001')).invited is Fact.UNKNOWN
+
+    # P1-3: selected_subjects is always a strict ceiling, never bypassed by active cj_account rows.
+    scoped = InvitedSubjects(invited_file, selected_subjects=frozenset({'m4-synthetic-demo-canary000001'}),
+                             roster_database=db)
+    assert scoped.evaluate(_principal('m4-synthetic-demo-canary000001')).invited is Fact.YES
+    assert scoped.evaluate(_principal('m4-synthetic-demo-dynamic00001')).invited is Fact.NO
+
+
+def test_fail_closed_switch_parsing_across_runtime_helpers(monkeypatch):
+    from cj_api.local_account_admission_v2 import account_roster_enabled as api_enabled
+    monkeypatch.setenv('CJ_BETA_DB_TARGET', 'hk-local')
+    monkeypatch.setenv('CJ_BETA_DEMO_SUBJECTS_JSON', '[]')
+    for bad in ('', '1', 'true', 'yes', 'ON'):
+        with pytest.raises(ValueError, match='explicit_account_roster_enabled_on_or_off_required'):
+            api_enabled({'CJ_ACCOUNT_ROSTER_ENABLED': bad})
+        monkeypatch.setenv('CJ_ACCOUNT_ROSTER_ENABLED', bad)
+        with pytest.raises(ValueError, match='explicit_account_roster_enabled_on_or_off_required'):
+            hk_demo_enabled()
+
+
+def test_real_services_and_tools_accept_empty_roster_with_account_roster(monkeypatch):
+    from cj_api.real_services import MeteredDashScopeProvider, RealServices, RealTools
+    fake_model = object.__new__(MeteredDashScopeProvider)
+    fake_model.authorization = SimpleNamespace(check_date=lambda: None, clock=lambda: datetime(2026, 12, 1, tzinfo=timezone.utc))
+    key = 'A' * 32
+    dyn_scope = 'local:https://local.g2c.invalid:m4-synthetic-demo-dyn000000001'
+    sus_scope = 'local:https://local.g2c.invalid:m4-synthetic-demo-sus000000001'
+    # Legacy (account_roster=False) still rejects empty subjects.
+    with pytest.raises(ValueError):
+        RealServices(fake_model, key, frozenset())
+    # Dynamic roster accepts empty static subjects and checks roster_check fail-closed.
+    services = RealServices(
+        fake_model, key, frozenset(), account_roster=True,
+        roster_check=lambda sub: sub == 'm4-synthetic-demo-dyn000000001',
+    )
+    services.require_scope(dyn_scope)
+    assert services.is_national_scope(dyn_scope) is True
+    assert services.is_national_scope(sus_scope) is False
+    with pytest.raises(Exception):
+        services.require_scope(sus_scope)
+    tools = RealTools(services)
+    assert tools.is_buffered_streaming(dyn_scope) is True
+    assert tools.is_buffered_streaming(sus_scope) is False
+
+
+def test_application_release_host_lifts_256_cap_when_roster_enabled():
+    from pathlib import Path
+    text = Path(__file__).resolve().parents[2].joinpath('deploy/hk/application_release_host.py').read_text()
+    assert 'not reply["account_roster"] and not 1 <= reply["demo_subjects"] <= 256' in text
+    assert 'reply["account_roster"] and reply["demo_subjects"] < 0' in text

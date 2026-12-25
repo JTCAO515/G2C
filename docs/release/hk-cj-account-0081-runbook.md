@@ -3,7 +3,7 @@
 > 审批依据：JT 2026-12-25 正式签字批准 #2563（ADR-0019，迁移 `0081`）。  
 > 适用范围：香港本地 PG17 实例（`CJ_BETA_DB_TARGET=hk-local`），目标 schema `80 -> 81`。  
 > 默认安全态：迁移完成后 `CJ_ACCOUNT_ROSTER_ENABLED` 默认仍为 `off`（未写入），仅在独立核验通过后按灰度开启。  
-> 不在本执行单范围：`deploy/hk/plugin_roster.py`（G2C@01–99 插件名单）、`docs/adr/0006`、Apple IAP / ADR-0018 开关、动态新号的计费账本（`cj_usage_ledger_candidate`）自动开户授权。
+> 不在本执行单范围：`deploy/hk/plugin_roster.py`（G2C@01–99 插件名单）、`docs/adr/0006`、Apple IAP / ADR-0018 开关。
 
 ---
 
@@ -19,7 +19,10 @@
    - `cj_signin_identity`、`cj_signin_password`、`cj_account_fence` 总行数；
    - `cj_message_delivery WHERE NOT acknowledged` 与 `cj_run_record WHERE status IN ('queued','running')` 确认为 `0`。
 3. 检查 `CJ_FORMAL_SIGNIN_DAILY_ACCOUNTS`（默认 20，范围 1–1000）与 `CJ_FORMAL_SIGNIN_DAILY_MAILS`（默认 300，范围 1–10000）现值，确认是否满足扩容后预期。
-4. **注意计费账本边界**：`0081` 中的 `cj_account_provision_dynamic` 只负责原子创建 `cj_message_scope`、无计费数据标记表 `cj_local_run_protection` / `cj_local_metered_profile` 与 `cj_message_context_profile`（`message-travel.1`），**不**写 `cj_usage_ledger_candidate`。在开放大量动态新号进入需要计费的 LLM 对话前，须确认已具备对应计费账本供给方案或单独授权 PR。
+4. **计费账本与 `hk_demo` 截止耦合说明**：
+   - `0081` 中的 `cj_account_provision_dynamic` 初始化 `cj_message_scope`、无计费数据标记表 `cj_local_run_protection` / `cj_local_metered_profile` 与 `cj_message_context_profile`（`message-travel.1`）；
+   - `cj_account_provision_ledger(...)`（属主 `cj_account_provisioner`，仅 `cj_m1_runtime` 可执行）在动态新号首次发消息/执行时惰性创建初始不可重置的 `cj_usage_ledger_candidate`（`budget 1..800`；`CJ-LOCAL-RUN@2` 创建 format-2 并登记 `cj_native4_usage_profile`），永不重置/补额/升级既有账本；
+   - `cj_account_provision_dynamic` 中 SQL 截止上界为 `'2027-02-01T00:00:00+08:00'`（与 `backend/usage/cj_usage/authorization_deadlines.json` 的 `hk_demo` 一致），**后续续期 `hk_demo` 时须同步新增迁移更新该上界**。
 
 ## 1. 签名备份（执行前强制）
 
@@ -53,17 +56,30 @@
    - `cj_account WHERE source='pool_backfill'` 总数 == `cj_signin_pool WHERE state IN ('bound','retired')` 总数；
    - `cj_account WHERE source='pool_backfill' AND state='erased'` 总数 == `cj_signin_pool WHERE state='retired'` 总数；
    - `cj_account WHERE source='invite_backfill'` 总数 == `cj_message_scope WHERE demo_invite_digest IS NOT NULL` 且不在 `cj_signin_pool` 的数量；
-   - `cj_account WHERE source='dynamic'` 在开关未打开前 == `0`。
+   - `cj_account WHERE source='dynamic'` 在开关未打开前 == `0`；
+   - **零缺口核验（必须为 `0`）**：
+     ```sql
+     SELECT count(*) FROM public.cj_signin_pool p
+     WHERE p.state IN ('bound','retired')
+       AND NOT EXISTS (SELECT 1 FROM public.cj_account a WHERE a.scope = p.scope);
+     ```
 2. 角色与 `SECURITY DEFINER` 核对：
    - `cj_account_provisioner`：`rolcanlogin = false`、`rolsuper = false`、`rolbypassrls = false`、`pg_auth_members` 成员数 `0`；
    - `public.cj_account_provision_dynamic(text, timestamptz)`：属主 `cj_account_provisioner`、`prosecdef = true`、`proconfig = '{search_path=pg_catalog, public, pg_temp}'`、ACL 仅 `cj_signin_worker=X/cj_account_provisioner`（无 `PUBLIC`、无属主自身）；
+   - `public.cj_account_provision_ledger(text,text,bigint,bigint,integer,integer,integer,integer,integer,boolean)`：属主 `cj_account_provisioner`、`prosecdef = true`、`proconfig = '{search_path=pg_catalog, public, pg_temp}'`、ACL 仅 `cj_m1_runtime=X/cj_account_provisioner`（无 `PUBLIC`、无属主自身）；
    - `cj_signin_worker` / `cj_m1_runtime` / `cj_local_cleanup` / `cj_signin_admin` 对 `public.cj_account` 无 `DELETE`、无 `TRUNCATE`、无表级授权；
    - 既有 `cj_signin_worker` 对 `cj_message_scope` 仍仅有 `SELECT(scope, demo_session_floor)` 与 `UPDATE(demo_session_floor)`。
 3. `CJ_ACCOUNT_ROSTER_ENABLED` 仍为 `off` 状态下，验证既有邀请码登录、既有正式号登录、续期与对话 smoke 全绿。
 
 ## 4. 灰度启用（不停服热切换）
 
-1. 先确认新镜像已在 `g2c-beta-api-1` 与 `g2c-beta-worker-1` 运行（回滚镜像也需至少能识别 `CJ_ACCOUNT_ROSTER_ENABLED` 字段名或回滚前先从 `switches.env` 移除该行）。
+1. 先确认新镜像已在 `g2c-beta-api-1` 与 `g2c-beta-worker-1` 运行（回滚镜像也需至少能识别 `CJ_ACCOUNT_ROSTER_ENABLED` 字段名或回滚前先从 `switches.env` 移除该行），且再次执行零缺口只读核验确认结果为 `0`（`0081` 上线后 `off` 期间认领旧号池也会双写 `cj_account`）：
+   ```sql
+   SELECT count(*) FROM public.cj_signin_pool p
+   WHERE p.state IN ('bound','retired')
+     AND NOT EXISTS (SELECT 1 FROM public.cj_account a WHERE a.scope = p.scope);
+   ```
+   > 另注意：`worker.env` 必须配置 `CJ_SIGNIN_WORKER_URI`，供 worker 在 `CJ_ACCOUNT_ROSTER_ENABLED=on` 时只读枚举活跃 `cj_account` 主体并驱动待处理投递扫描。
 2. 在 `/srv/g2c-beta/switches/switches.env`（root 0644/0600，仅热更文件持有该键，不得同时写入 `common.env`/`api.env`/`worker.env`）加入：
    ```text
    CJ_ACCOUNT_ROSTER_ENABLED=on
@@ -72,7 +88,7 @@
 4. 保持既有 `CJ_BETA_DEMO_SUBJECTS_JSON` 原样作为内部灰度/兼容名单（无需删空）。
 5. 灰度验收：
    - 既有邀请码与既有正式号登录、续期、对话、记忆读取全部正常；
-   - 用内部测试身份在 `cj_signin_pool` 无未绑定槽位条件下完成一次新账号注册（及密码 `password-setup`），验证 `cj_account` 新增 `source='dynamic', state='active'`、`cj_signin_pool` 对应 `bound`、`cj_message_scope` 与 `cj_message_context_profile` 就绪；
+   - 用内部测试身份在 `cj_signin_pool` 无未绑定槽位条件下完成一次新账号注册（及密码 `password-setup`），验证 `cj_account` 新增 `source='dynamic', state='active'`、`cj_signin_pool` 对应 `bound`、`cj_message_scope`、`cj_local_run_protection`、`cj_local_metered_profile` 与 `cj_message_context_profile` 就绪；随后用该新号完成一次真实发消息、worker 拾取执行、初始不可重置账本（`cj_usage_ledger_candidate` format-2 + `cj_native4_usage_profile`）扣减与回复闭环；
    - 用测试账号执行 `suspend` → 验证请求与续期被拒 → `resume` → 验证恢复；
    - 用测试账号完成注销 → 验证 `cj_account.state='erased'`（不可逆）、`cj_signin_pool.state='retired'`、身份/密码/关联码清除；
    - 观察 1 小时 worker 日志无异常 `ACCOUNT_POOL_EXHAUSTED`（若有 `ACCOUNT_POOL_DAILY_CAP` 属 ADR-0017 日上限正常触发）。

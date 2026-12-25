@@ -879,7 +879,12 @@ class HarnessDispatch:
         from cj_agent.provider import M4_NATIVE_TURN_BUFFERED, M4_NATIVE_TURN_STREAM
         from .local_app import ISSUER, scope_for
         tools = worker.tools
-        if tools is None or binding.scope not in {scope_for(ISSUER, subject) for subject in tools.services.national_subjects}:
+        is_national = (tools is not None and (
+            tools.services.is_national_scope(binding.scope)
+            if hasattr(tools.services, 'is_national_scope')
+            else binding.scope in {scope_for(ISSUER, subject) for subject in tools.services.national_subjects}
+        ))
+        if not is_national:
             return None
         # A RUN bound to runtime candidate text has its answer prompt rewritten from the old prompt's own anchors; the
         # new prompt has none of them and every call would end unknown. The candidate is not on worker.tools: it is on
@@ -892,7 +897,8 @@ class HarnessDispatch:
         if (registry is None or own is None or dict(registry) != dict(own)
                 or getattr(tools, 'runtime_fragments', None) is not None):
             return None
-        if binding.scope in tools.buffered_streaming_scopes:
+        if (tools.is_buffered_streaming(binding.scope) if hasattr(tools, 'is_buffered_streaming')
+                else binding.scope in tools.buffered_streaming_scopes):
             return M4_NATIVE_TURN_BUFFERED
         if binding.scope in tools.streaming_scopes:
             return M4_NATIVE_TURN_STREAM

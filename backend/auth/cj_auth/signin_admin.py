@@ -173,7 +173,8 @@ class SigninAdmin:
             if cur.execute(WRITES[action], (scope,)).rowcount != 1:
                 raise Conflict('not a formal account in that state')
             if action in ACCOUNT_STATE and cur.execute(ACCOUNT_EXISTS).fetchone()[0]:
-                cur.execute(ACCOUNT_STATE[action], (scope,))
+                if cur.execute(ACCOUNT_STATE[action], (scope,)).rowcount != 1:
+                    raise Conflict('account roster out of sync')
             return True
         return self._call(staff, 'READ COMMITTED', write)
 

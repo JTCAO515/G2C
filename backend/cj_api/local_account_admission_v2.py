@@ -112,9 +112,21 @@ def _retirement_fact(row):
     return Fact.NO if row[0] else Fact.YES
 
 
-def _account_roster_enabled():
+ACCOUNT_ROSTER_ENABLED = 'CJ_ACCOUNT_ROSTER_ENABLED'
+
+
+def account_roster_enabled(environ=None):
+    """True for 'on', False for absent/'off'; any other value raises ValueError (fail closed)."""
     import os
-    return os.environ.get('CJ_ACCOUNT_ROSTER_ENABLED', 'off') == 'on'
+    env = os.environ if environ is None else environ
+    value = env.get(ACCOUNT_ROSTER_ENABLED, 'off')
+    if value not in ('off', 'on'):
+        raise ValueError('explicit_account_roster_enabled_on_or_off_required')
+    return value == 'on'
+
+
+def _account_roster_enabled():
+    return account_roster_enabled()
 
 
 def _current_account(connection,scope,issued_at):

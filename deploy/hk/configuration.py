@@ -55,11 +55,8 @@ ACCOUNT_ROSTER_SWITCHES=frozenset({ACCOUNT_ROSTER_ENABLED})
 
 def account_roster_enabled(environ=None):
     """True for 'on', False for absent/'off'; any other value raises ValueError (fail closed at load)."""
-    env=os.environ if environ is None else environ
-    value=env.get(ACCOUNT_ROSTER_ENABLED,'off')
-    if value not in ('off','on'):
-        raise ValueError('explicit_account_roster_enabled_on_or_off_required')
-    return value=='on'
+    from cj_api.local_account_admission_v2 import account_roster_enabled as _enabled
+    return _enabled(environ)
 TRANSLATION_INTERNAL_SUBJECTS='CJ_TRANSLATION_INTERNAL_SUBJECTS_JSON'
 NEARBY_INTERNAL_SUBJECTS='CJ_NEARBY_INTERNAL_SUBJECTS_JSON'
 HOTEL_INTERNAL_SUBJECTS='CJ_HOTEL_INTERNAL_SUBJECTS_JSON'
@@ -579,7 +576,7 @@ class Runtime:
             if worker:raise ValueError('typed_memory_policy_is_API_only')
             from cj_memory.typed_local import TypedConfiguration
             typed_memory=TypedConfiguration.from_bytes(typed_policy_bytes())
-            if not frozenset(typed_memory.collection.profiles)<=frozenset(subjects):
+            if not account_roster_enabled() and not frozenset(typed_memory.collection.profiles)<=frozenset(subjects):
                 raise ValueError('typed_memory_policy_outside_beta_invites')
         memory_runtime=None
         if MEMORY_RUN_POLICY in os.environ or MEMORY_RUN_POLICY_GZIP in os.environ:
@@ -588,7 +585,7 @@ class Runtime:
             memory_runtime=TypedRuntimeConfiguration.from_bytes(memory_run_policy_bytes())
             selected=frozenset(memory_runtime.selections)
             if (selected!=frozenset(memory_runtime.collection.collection.profiles)
-                    or not selected<=frozenset(subjects)):
+                    or (not account_roster_enabled() and not selected<=frozenset(subjects))):
                 raise ValueError('explicit_memory_run_selection_for_beta_invites_required')
         planning=assembly_subjects|demo_subjects
         if worker and planning and (memory_runtime is None
@@ -642,9 +639,14 @@ class Runtime:
         return self.assembly_subjects|self.demo_subjects
 
     def memory_configuration_for_scope(self,scope):
-        if self.memory_runtime is not None and scope in {
-                scope_for(ISSUER,subject) for subject in self.memory_runtime.selections}:
+        if self.memory_runtime is None:
+            return None
+        if scope in {scope_for(ISSUER,subject) for subject in self.memory_runtime.selections}:
             return self.memory_runtime
+        if account_roster_enabled() and scope.startswith('local:'+ISSUER+':m4-synthetic-demo-'):
+            template=_template_subject(self.memory_runtime.selections)
+            if template is not None:
+                return self.memory_runtime.with_template(template)
         return None
 
     def database(self):
@@ -661,7 +663,7 @@ class Runtime:
             self._database=SupabaseTestDatabase(os.environ['CJ_SUPABASE_RUNTIME_URI'],ca,run_context=self.context,
                 travel_context=self.typed_memory is not None or self.memory_runtime is not None,
                 needs_context=bool(self.planning_subjects) or account_roster_enabled(),transaction_guard=runtime_transaction,
-                pool_size=pool_size,local_socket=local)
+                pool_size=pool_size,local_socket=local,account_roster=account_roster_enabled())
         return self._database
 
     def apple_revocation(self):
@@ -694,70 +696,99 @@ class Runtime:
                           self.subjects-(frozenset(self.typed_memory.collection.profiles)-self.typed_message_subjects))
         needs_profile=os.environ.get('CJ_LOCAL_NEEDS_PROFILE')
         signer=ConfirmationSigner(decoded('CJ_BETA_CONFIRMATION_B64',length=32))
+        roster_on=account_roster_enabled()
         cleanup=None
         planning=self.planning_subjects
         if planning:
             if not planning<=self.typed_message_subjects or needs_profile!='manual-v1':
                 raise ValueError('assembly_requires_original_typed_message_and_manual_needs')
             cleanup=assembly_cleanup(database)
+        elif roster_on and needs_profile=='manual-v1' and 'CJ_BETA_CLEANUP_B64' in os.environ:
+            cleanup=assembly_cleanup(database)
         elif ASSEMBLY_CLEANUP & os.environ.keys():
             raise ValueError('cleanup_requires_explicit_assembly_pair')
-        roster_on=account_roster_enabled()
+        wrapped_typed_memory=None
+        if self.typed_memory is not None:
+            import logging
+            from cj_api.local_lio_memory import pilot_write_configuration,require_pilot_write_configuration
+            wrapped_typed_memory=pilot_write_configuration(
+                self.typed_memory, None if roster_on else (self.demo_subjects or None))
+            require_pilot_write_configuration(wrapped_typed_memory)
+            logging.getLogger('cj_usage.audit').info(
+                'TYPED_MEMORY_WRITE_GATE_ENFORCED profiles=%d unwrapped=0',
+                len(wrapped_typed_memory.collection.profiles))
         lio_memory_factory=None
         lio_profile_epoch_reader=None
-        if self.demo_subjects or roster_on:
+        if (self.demo_subjects or roster_on) and wrapped_typed_memory is not None:
             from cj_api.lio_memory_routes import LioMemoryCards
             from cj_api.local_lio_memory import lio_candidates
             from cj_memory.epoch_projection import CurrentScopeEpochReader
 
-            lio_profile_epoch_reader=CurrentScopeEpochReader.for_api(database,self.typed_memory)
+            template=_template_subject(wrapped_typed_memory.collection.profiles) if roster_on else None
+            lio_profile_epoch_reader=(CurrentScopeEpochReader.for_api(
+                database, wrapped_typed_memory, template_subject=template)
+                if roster_on else CurrentScopeEpochReader.for_api(database, self.typed_memory))
 
             # #2519: M-3 titles (rich.memory.used) are read for the request's own scope, only for an account on both rosters
             # the API collects for (demo and typed memory); without this set the reader returned no title at all.
             title_scopes=frozenset(scope_for(ISSUER,subject) for subject in self.demo_subjects
-                                   if self.typed_memory is not None and subject in self.typed_memory.collection.profiles)
+                                   if subject in wrapped_typed_memory.collection.profiles)
+
+            def _roster_subject_active(subject):
+                if not roster_on:
+                    return False
+                scope=scope_for(ISSUER,subject)
+                try:
+                    with database.connect(scope) as connection:
+                        return connection.execute(
+                            "SELECT 1 FROM public.cj_account WHERE scope=%s AND state='active' "
+                            "AND (expires_at IS NULL OR expires_at>clock_timestamp())",
+                            (scope,),
+                        ).fetchone() is not None
+                except Exception:
+                    return False
 
             def lio_memory_factory(boundary):
-                candidates=lio_candidates(database,boundary,self.demo_subjects,self.typed_memory,scopes=title_scopes)
+                candidates=lio_candidates(
+                    database, boundary, self.demo_subjects, wrapped_typed_memory, scopes=title_scopes,
+                    roster_check=_roster_subject_active if roster_on else None,
+                    template_subject=template)
                 return LioMemoryCards(candidates.collection,candidates.current,read_present=candidates.messages_with_candidates)
 
         # #2657 batch 1: automatic save is abandoned, so the v4 undo routes for its receipts are never registered
         # (what CJ_LIO_TRIP_AUTOSAVE off gave).
         from cj_api.public_launch_runtime import DEFAULT_COST_LEDGER_PATH,PublicLaunchGuardRuntime
         lio_undo_sources=None
+        selected_roster=None if roster_on else (self.demo_subjects or None)
         app=create_local_app(conninfo_path=None,auth_dir=self.auth,database=database,run_context=self.context,
             confirmation_signer=signer,history_configuration=history,
             account_admission=True,needs_profile=needs_profile,message_subjects=message_subjects,
             existing_display_reads=True,cleanup_configuration=cleanup,
-            cleanup_subjects=planning or None,demo_dialogue_subjects=planning or None,
-            lio_dialogue_subjects=self.demo_subjects or None,lio_memory_factory=lio_memory_factory,
-            lio_calendar_subjects=self.demo_subjects or None,
-            lio_exploration_subjects=self.demo_subjects or None,
+            cleanup_subjects=None if roster_on else (planning or None),
+            demo_dialogue_subjects=None if roster_on else (planning or None),
+            lio_dialogue_subjects=selected_roster,lio_memory_factory=lio_memory_factory,
+            lio_calendar_subjects=selected_roster,
+            lio_exploration_subjects=selected_roster,
             lio_profile_epoch_reader=lio_profile_epoch_reader,
             lio_rich_undo_sources=lio_undo_sources,apple_revocation=self.apple_revocation(),
             public_launch_guard=PublicLaunchGuardRuntime(cost_ledger_path=DEFAULT_COST_LEDGER_PATH),
             account_roster=roster_on)
-        if self.typed_memory is not None:
-            import logging
-            from cj_api.local_lio_memory import pilot_write_configuration,require_pilot_write_configuration
+        if wrapped_typed_memory is not None:
             from cj_memory.typed_api import register_typed_routes
-            typed_memory=pilot_write_configuration(self.typed_memory,self.demo_subjects or None)
-            require_pilot_write_configuration(typed_memory)
-            logging.getLogger('cj_usage.audit').info(
-                'TYPED_MEMORY_WRITE_GATE_ENFORCED profiles=%d unwrapped=0',
-                len(typed_memory.collection.profiles))
-            register_typed_routes(app,database=database,auth_dir=self.auth,configuration=typed_memory)
-        if planning:
+            register_typed_routes(app,database=database,auth_dir=self.auth,configuration=wrapped_typed_memory)
+        if planning or (roster_on and needs_profile=='manual-v1'):
             from cj_trip.local_needs_app import register_local_needs_routes
             from cj_trip.local_manual_app import register_local_manual_routes
             from cj_trip.local_structured_read import register_local_structured_read_routes
+            route_subjects=None if roster_on else planning
             register_local_needs_routes(app,database=database,auth_dir=self.auth,confirmation_signer=signer,
-                planning_only=True,selected_subjects=planning)
+                planning_only=True,selected_subjects=route_subjects)
             register_local_manual_routes(app,database=database,auth_dir=self.auth,confirmation_signer=signer,
-                editing_only=True,selected_subjects=planning)
+                editing_only=True,selected_subjects=route_subjects)
             register_local_structured_read_routes(app,database=database,auth_dir=self.auth,
-                selected_subjects=planning)
-            register_assembly_erasure(app,database,self.auth,cleanup,planning)
+                selected_subjects=route_subjects)
+            if cleanup is not None:
+                register_assembly_erasure(app,database,self.auth,cleanup,route_subjects)
         if self.demo_subjects or roster_on:
             # #2846: the trip reminder read, for the same subjects as the rich trip read; 404 unless
             # CJ_LIO_TRIP_REMINDERS=1 at request time.
@@ -794,6 +825,17 @@ class Runtime:
 
 
 LIO_READ_PATHS=frozenset({'/v1/lio/timeline','/v2/lio/timeline','/v3/lio/timeline','/v2/lio/messages','/v3/lio/messages'})
+
+
+def _template_subject(profiles):
+    """Pick a deterministic template profile key for dynamic cj_account entries (demo prefix preferred)."""
+    keys=sorted(profiles)
+    if not keys:
+        return None
+    for key in keys:
+        if key.startswith('m4-synthetic-demo-'):
+            return key
+    return keys[0]
 
 
 def lio_read_lease_paths():

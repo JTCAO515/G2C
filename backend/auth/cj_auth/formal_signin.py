@@ -507,7 +507,7 @@ class FormalSignin:
                           'LIMIT 1 FOR UPDATE SKIP LOCKED').fetchone()
         if row is not None:
             cur.execute("UPDATE cj_signin_pool SET state='bound' WHERE scope=%s", (row[0],))
-            if self.c.dynamic_accounts:
+            if cur.execute("SELECT to_regclass('public.cj_account') IS NOT NULL").fetchone()[0]:
                 subject = row[0].rpartition(':')[2]
                 cur.execute("INSERT INTO cj_account(scope,subject,source,expires_at) "
                             "VALUES (%s,%s,'pool_backfill',%s) ON CONFLICT (scope) DO NOTHING",

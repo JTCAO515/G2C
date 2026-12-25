@@ -11,6 +11,7 @@ from collections.abc import Mapping
 from contextlib import contextmanager
 from functools import partial
 import json
+import logging
 import os
 import re
 from pathlib import Path
@@ -45,6 +46,7 @@ ISSUER = 'https://local.g2c.invalid'
 AUDIENCE = 'g2c-local'
 KEY_ID = 'local-dev'
 RUN_RETENTION = timedelta(days=30)
+_LOGGER = logging.getLogger(__name__)
 
 
 def scope_for(issuer, subject):
@@ -194,16 +196,19 @@ def local_conninfo(conninfo_path):
 
 
 class LocalDatabase:
-    def __init__(self, conninfo_path, *, run_context=None, travel_context=False, needs_context=False, trip_context=False,edit_configuration=None):
+    def __init__(self, conninfo_path, *, run_context=None, travel_context=False, needs_context=False, trip_context=False,edit_configuration=None,account_roster=False):
         config = local_conninfo(conninfo_path)
         self._configure(run_context=run_context,travel_context=travel_context,needs_context=needs_context,
-                        trip_context=trip_context,edit_configuration=edit_configuration)
+                        trip_context=trip_context,edit_configuration=edit_configuration,account_roster=account_roster)
         # The initialization identity is never used for application/worker SQL.
         self._empty_passfile = tempfile.NamedTemporaryFile(prefix='cj-m1-runtime-', suffix='.pgpass')
         self.conninfo = dict(config, user='cj_m1_runtime', passfile=self._empty_passfile.name)
         self.conninfo.pop('password', None)
 
-    def _configure(self,*,run_context,travel_context,needs_context,trip_context,edit_configuration):
+    def _configure(self,*,run_context,travel_context,needs_context,trip_context,edit_configuration,account_roster=False):
+        if type(account_roster) is not bool:
+            raise CompositionUnavailable('explicit account roster flag required')
+        self.account_roster=account_roster
         self.edit_configuration=edit_configuration
         if edit_configuration is not None:
             from cj_message.edit_reference import configured
@@ -274,6 +279,8 @@ class LocalDatabase:
         if self.run_context is None: return
         profile=self.run_context.current if profile is None else profile
         with self.connect(scope,usage_profile=profile) as conn:
+            if self.account_roster:
+                return self._ensure_dynamic_budget_account(conn, scope, profile)
             return self._check_budget_account(conn, scope, profile)
 
     def _check_budget_account(self, executor, scope, profile):
@@ -285,6 +292,30 @@ class LocalDatabase:
         if decode_stored(row[0],row[1]).config != profile.meter:
             raise CompositionUnavailable('original budget account unavailable or changed')
         return row[0]
+
+    def _ensure_dynamic_budget_account(self, executor, scope, profile):
+        account = ledger_scope_for(scope, profile.meter)
+        row = executor.execute('SELECT format_version,ledger FROM cj_usage_ledger_candidate WHERE scope_id=%s',
+                               (account,)).fetchone()
+        if row is not None:
+            if decode_stored(row[0], row[1]).config != profile.meter:
+                raise CompositionUnavailable('original budget account unavailable or changed')
+            return row[0]
+        dynamic = executor.execute(
+            "SELECT 1 FROM public.cj_account WHERE scope=%s AND source='dynamic' AND state='active' "
+            "AND (expires_at IS NULL OR expires_at>clock_timestamp())",
+            (scope,),
+        ).fetchone()
+        if dynamic is None:
+            raise CompositionUnavailable('original budget account unavailable or changed')
+        meter = profile.meter
+        native4 = self.run_context.version == 'CJ-LOCAL-RUN@2'
+        executor.execute(
+            'SELECT public.cj_account_provision_ledger(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)',
+            (scope, account, meter.period_start, meter.period_end, meter.budget,
+             meter.max_steps, meter.max_tools, meter.max_output, meter.max_seconds, native4),
+        )
+        return self._check_budget_account(executor, scope, profile)
 
     def provision(self, scope):
         """Trusted, idempotent scope provisioning for the local host only."""
@@ -318,7 +349,10 @@ class LocalDatabase:
     def prepare_legacy_message_scope(self, connection, scope):
         # Preserve the budget read commit before provisioning and the separate MESSAGE writer.
         with self.scoped_cursor(scope, connection=connection) as cursor:
-            self._check_budget_account(cursor, scope, self.run_context.current)
+            if self.account_roster:
+                self._ensure_dynamic_budget_account(cursor, scope, self.run_context.current)
+            else:
+                self._check_budget_account(cursor, scope, self.run_context.current)
         with self.scoped_cursor(scope, connection=connection) as cursor:
             self._provision_scope(cursor, scope)
 
@@ -415,9 +449,12 @@ def local_confirmation(scope, action, proposal):
 
 
 class InvitedSubjects:
-    """Server-owned invite list (auth_dir/invited.json); token claims never grant access."""
+    """Server-owned invite list (auth_dir/invited.json); token claims never grant access.
 
-class InvitedSubjects:
+    When selected_subjects is supplied, it is always a strict ceiling (even when roster_database is set).
+    When selected_subjects is None and roster_database is set, active public.cj_account rows are admitted too.
+    """
+
     def __init__(self, path, selected_subjects=None, *, roster_database=None):
         self.path = Path(path)
         self.selected_subjects = selected_subjects
@@ -434,14 +471,15 @@ class InvitedSubjects:
                     "AND (expires_at IS NULL OR expires_at>clock_timestamp())",
                     (scope,),
                 ).fetchone()
-        except Exception:
+        except Exception as exc:
+            _LOGGER.warning('ACCOUNT_ROSTER_LOOKUP_FAILED error_type=%s', type(exc).__name__)
             return Fact.UNKNOWN
         return Fact.YES if row is not None else Fact.NO
 
     def evaluate(self, principal):
-        invited = (principal.subject in json.loads(self.path.read_text())
-                   and (self.selected_subjects is None or principal.subject in self.selected_subjects))
-        if invited:
+        if self.selected_subjects is not None and principal.subject not in self.selected_subjects:
+            return CJAccessFacts(principal, Fact.YES, Fact.YES, Fact.NO)
+        if principal.subject in json.loads(self.path.read_text()):
             return CJAccessFacts(principal, Fact.YES, Fact.YES, Fact.YES)
         return CJAccessFacts(principal, Fact.YES, Fact.YES, self._roster_active(principal))
 
@@ -471,7 +509,8 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
         raise CompositionUnavailable('explicit MESSAGE subject selection required')
     if database is None:
         database = LocalDatabase(conninfo_path,run_context=run_context,travel_context=travel_context,
-                                 needs_context=needs_profile is not None,trip_context=trip_context,edit_configuration=edit_configuration)
+                                 needs_context=needs_profile is not None,trip_context=trip_context,
+                                 edit_configuration=edit_configuration,account_roster=account_roster)
     else:
         from .supabase_test_database import SupabaseTestDatabase
         if type(database) not in (LocalDatabase,SupabaseTestDatabase):
@@ -723,7 +762,7 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
                                          # #2657 batch 1: automatic save is abandoned, so the timeline reads no
                                          # `rich.trip_receipt` (what CJ_LIO_TRIP_AUTOSAVE off gave).
                                          trip_receipt_reader=None)
-            if lio_exploration_subjects or account_roster:
+            if lio_exploration_subjects or (account_roster and lio_profile_epoch_reader is not None):
                 if lio_profile_epoch_reader is None:
                     raise CompositionUnavailable('native4 requires the current Memory epoch reader')
                 from .lio_exploration_routes import register_lio_exploration_routes
@@ -760,17 +799,17 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
             if confirmation_signer is not None:
                 from .lio_trip_routes import LioTripBoundary, register_lio_trip_routes
                 register_lio_trip_routes(app, LioTripBoundary(database, lio_checker, confirmation_signer))
-                if lio_calendar_subjects:
+                if lio_calendar_subjects or account_roster:
                     from .lio_calendar_trip_routes import register_lio_calendar_trip_routes
                     from cj_trip.local_calendar_read import register_local_calendar_read_routes
                     register_lio_calendar_trip_routes(app,LioTripBoundary(database,calendar_checker,confirmation_signer,calendar=True))
                     register_local_calendar_read_routes(app,database=database,auth_dir=auth_dir,
-                                                       selected_subjects=lio_calendar_subjects)
-                    if lio_exploration_subjects:
+                                                       selected_subjects=None if account_roster else lio_calendar_subjects)
+                    if lio_exploration_subjects or account_roster:
                         # Native rich saves (structured.4) come only from exploration; read.2 rejects them.
                         from cj_trip.local_rich_read import register_local_rich_read_routes
                         register_local_rich_read_routes(app,database=database,auth_dir=auth_dir,
-                                                       selected_subjects=lio_exploration_subjects)
+                                                       selected_subjects=None if account_roster else lio_exploration_subjects)
     if database.edit_results:
         from .run_display_composition import build_run_display_reader
         from .scoped_result_routes import register_scoped_result_routes

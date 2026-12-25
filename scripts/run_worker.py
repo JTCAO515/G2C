@@ -74,11 +74,19 @@ def invited_subjects(auth_dir):
     return set(subjects)
 
 
-def scopes(database, auth_dir):
-    # Enumerate only the operator-owned invitation source, never all tenants via
-    # an initialization/superuser connection. Each query has its own scoped role.
+def _all_subjects(auth_dir, roster_subjects=None):
+    subjects = invited_subjects(auth_dir)
+    if roster_subjects is not None:
+        subjects = subjects | set(roster_subjects())
+    return sorted(subjects)
+
+
+def scopes(database, auth_dir, *, roster_subjects=None):
+    # Enumerate only the operator-owned invitation source (and, when account_roster is enabled,
+    # active cj_account subjects supplied by the worker's cj_signin_worker callback), never all
+    # tenants via a superuser connection. Each query has its own scoped cj_m1_runtime role.
     result = []
-    for subject in sorted(invited_subjects(auth_dir)):
+    for subject in _all_subjects(auth_dir, roster_subjects):
         scope = scope_for(ISSUER, subject)
         with database.connect(scope) as conn:
             if conn.execute(PENDING_QUERY).fetchone():
@@ -139,8 +147,8 @@ class DeliveryScan:
     def full_next(self):
         return self._full_next
 
-    def pending(self, database, auth_dir):
-        invited = [scope_for(ISSUER, subject) for subject in sorted(invited_subjects(auth_dir))]
+    def pending(self, database, auth_dir, *, roster_subjects=None):
+        invited = [scope_for(ISSUER, subject) for subject in _all_subjects(auth_dir, roster_subjects)]
         pool = getattr(database, 'pool_max_size', None)
         width = 1 if pool is None or self._quiet else max(1, min(self.width, pool))
         recent_first = self._woken and not self._full_next
@@ -174,13 +182,16 @@ class DeliveryScan:
 
 
 class InvitedProvider:
-    def __init__(self, model, auth_dir, subject):
-        self.model, self.auth_dir, self.subject = model, auth_dir, subject
+    def __init__(self, model, auth_dir, subject, *, roster_active=None):
+        self.model, self.auth_dir, self.subject, self.roster_active = model, auth_dir, subject, roster_active
 
     def stream(self, *args, **kwargs):
         # Repeat at each model outflow, including structured-draft generation.
         # A failed/unknown invitation read raises before calling the provider.
-        if self.subject not in invited_subjects(self.auth_dir):
+        admitted = self.subject in invited_subjects(self.auth_dir)
+        if not admitted and self.roster_active is not None:
+            admitted = bool(self.roster_active(self.subject))
+        if not admitted:
             raise ProviderFailed('local invitation denied before dispatch')
         yield from self.model.stream(*args, **kwargs)
 
@@ -437,7 +448,8 @@ def _worker_for_scope(database,model,auth_dir,scope,checker, *, memory_configura
             return database.message_repository(scope_for(principal.issuer, principal.subject))
 
         boundary = Boundary(checker, resolve_memory_owner, lambda: None)
-        candidates = lio_candidates(database, boundary, frozenset({subject}), memory_configuration.collection)
+        candidates = lio_candidates(database, boundary, frozenset({subject}), memory_configuration.collection,
+                                    template_subject=getattr(memory_configuration, 'template_subject', None))
         lio_memory = LioMemoryExtraction(database, candidates, memory_credential)
     if demo_planning:
         from functools import partial
@@ -495,7 +507,7 @@ def _worker_for_scope(database,model,auth_dir,scope,checker, *, memory_configura
                                        registrations_for_run=runtime_registrations_for_run,exit_observer_for_run=runtime_exit_observer_for_run)))
 
 
-def run_once(database, model, auth_dir, *, memory_configuration=None,memory_configuration_for_scope=None,tools_configuration=None,draft_profile=None,place_draft_configuration=None,background_jobs=None,formal_memory_configuration=None,real_services=None,account_admission=False,hk_beta_b_run_credential=False,hk_assembly_scopes=frozenset(),hk_assembly_run_credential_scopes=frozenset(),hk_demo_scopes=frozenset(),lio_confirmation=None,runtime_registrations_for_run=None,runtime_reflection=None,runtime_exit_observer_for_run=None,lio_generation_factory=_lio_generation,delivery_scan=None,on_progress=None):
+def run_once(database, model, auth_dir, *, memory_configuration=None,memory_configuration_for_scope=None,tools_configuration=None,draft_profile=None,place_draft_configuration=None,background_jobs=None,formal_memory_configuration=None,real_services=None,account_admission=False,hk_beta_b_run_credential=False,hk_assembly_scopes=frozenset(),hk_assembly_run_credential_scopes=frozenset(),hk_demo_scopes=frozenset(),lio_confirmation=None,runtime_registrations_for_run=None,runtime_reflection=None,runtime_exit_observer_for_run=None,lio_generation_factory=_lio_generation,delivery_scan=None,on_progress=None,account_roster=False,roster_subjects=None,roster_active=None):
     if memory_configuration_for_scope is not None and (memory_configuration is not None or formal_memory_configuration is not None):
         raise ValueError('select one explicit Memory configuration source')
     if runtime_registrations_for_run is not None and (tools_configuration is None or real_services is None):
@@ -516,7 +528,9 @@ def run_once(database, model, auth_dir, *, memory_configuration=None,memory_conf
         formal_memory_configuration=configuration(formal_memory_configuration)
         if not database.travel_context or not database.trip_context or database.edit_configuration is not None:
             raise CompositionUnavailable('explicit formal/travel worker required, separate from scoped edit')
-    pending_scopes=scopes(database,auth_dir) if delivery_scan is None else delivery_scan.pending(database,auth_dir)
+    active_roster_subjects = roster_subjects if account_roster else None
+    pending_scopes=(scopes(database,auth_dir,roster_subjects=active_roster_subjects) if delivery_scan is None
+                    else delivery_scan.pending(database,auth_dir,roster_subjects=active_roster_subjects))
     if not pending_scopes and background_jobs is None: return []
     if database.run_context is None:
         raise CompositionUnavailable('explicit run context required before execution')
@@ -530,12 +544,13 @@ def run_once(database, model, auth_dir, *, memory_configuration=None,memory_conf
             raise ProviderFailed('explicit registered M4 real composition required')
         pending_scopes=real_services.dispatch_scopes(pending_scopes)
         for scope in pending_scopes:real_services.require_scope(scope)
+    roster_db = database if account_roster else None
     account_checker_builder = None
     if formal_memory_configuration is None and not account_admission:
-        checker = checker_for(Path(auth_dir))
+        checker = checker_for(Path(auth_dir), roster_database=roster_db)
     elif real_services is not None and account_admission:
         from cj_api.local_account_admission_v2 import retired_for
-        account_checker_builder = checker_factory_for(Path(auth_dir))
+        account_checker_builder = checker_factory_for(Path(auth_dir), roster_database=roster_db)
         checker = account_checker_builder(retired_for(database))
     else:
         from cj_api.local_account_admission_v2 import account_checker_for
@@ -545,29 +560,44 @@ def run_once(database, model, auth_dir, *, memory_configuration=None,memory_conf
     run_credential_scopes=hk_assembly_run_credential_scopes
     if hk_beta_b_run_credential:
         run_credential_scopes=run_credential_scopes|{scope_for(ISSUER,'m4-synthetic-beta-b')}
+    def _is_dynamic_demo(scope):
+        if not account_roster:
+            return False
+        subject = scope.removeprefix('local:' + ISSUER + ':')
+        return subject.startswith('m4-synthetic-demo-') and (
+            roster_active is None or bool(roster_active(subject))
+        )
     def run_scope(scope):
         selected_memory=(memory_configuration if memory_configuration_for_scope is None
                          else memory_configuration_for_scope(scope))
-        assembly_planning=scope in planning_scopes
+        dynamic_demo = _is_dynamic_demo(scope)
+        is_demo = scope in hk_demo_scopes or (
+            dynamic_demo and type(selected_memory) is TypedRuntimeConfiguration and real_services is not None
+        )
+        assembly_planning = scope in planning_scopes or is_demo
         if assembly_planning and type(selected_memory) is not TypedRuntimeConfiguration:
             raise CompositionUnavailable('assembly planning requires original Typed runtime')
         run_credential = (scope in run_credential_scopes and account_checker_builder is not None
             and type(selected_memory) is TypedRuntimeConfiguration
             and database.run_context.current.meter.max_seconds == 600)
+        national_plan = real_services is not None and (
+            real_services.is_national_scope(scope)
+            if hasattr(real_services, 'is_national_scope')
+            else scope in {scope_for(ISSUER, s) for s in real_services.national_subjects}
+        )
         return _worker_for_scope(database,model,auth_dir,scope,checker,
                                  memory_configuration=selected_memory,tools_configuration=tools_configuration,
                                  draft_profile='needs-structured.1' if assembly_planning else draft_profile,
                                  place_draft_configuration=place_draft_configuration,formal_memory_configuration=formal_memory_configuration,
                                  account_checker_builder=account_checker_builder,run_credential=run_credential,
-                                 assembly_planning=assembly_planning,demo_planning=scope in hk_demo_scopes,
+                                 assembly_planning=assembly_planning,demo_planning=is_demo,
                                  lio_confirmation=lio_confirmation,
                                  lio_generation_factory=lio_generation_factory,
                                  runtime_registrations_for_run=runtime_registrations_for_run,
                                  runtime_reflection=runtime_reflection,
                                  runtime_exit_observer_for_run=runtime_exit_observer_for_run,
-                                 lio_memory_enabled=scope in hk_demo_scopes,
-                                 national_planning=real_services is not None and scope in {
-                                     scope_for(ISSUER,s) for s in real_services.national_subjects}).process()
+                                 lio_memory_enabled=is_demo,
+                                 national_planning=national_plan).process()
     # One scope's unreconciled run (for example an unresolved original quota
     # period) must not starve every later scope; it is still raised below.
     # W4-6 (#1750): CJ_WORKER_SCOPE_CONCURRENCY>1 runs different scopes at once,

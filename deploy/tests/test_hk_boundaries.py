@@ -1085,7 +1085,8 @@ def test_demo_schema_requires_account_provisioner_nologin():
         def execute(self,statement,*args):
             if 'pg_auth_members' in statement:rows=[(self.members,)]
             elif 'aclexplode' in statement:
-                rows=[('cj_account_provisioner',False,True,['search_path=pg_catalog, public, pg_temp'],['cj_signin_worker'])]
+                caller='cj_m1_runtime' if args and args[0] and 'provision_ledger' in args[0][0] else 'cj_signin_worker'
+                rows=[('cj_account_provisioner',False,True,['search_path=pg_catalog, public, pg_temp'],[caller])]
             else:rows=[(self.login,)]
             return SimpleNamespace(fetchall=lambda:rows)
     demo_schema.require_account_provisioner(Db(False,0))
@@ -1093,7 +1094,11 @@ def test_demo_schema_requires_account_provisioner_nologin():
         demo_schema.require_account_provisioner(Db(True,0))
     with pytest.raises(ValueError,match='account provisioner role must have no members'):
         demo_schema.require_account_provisioner(Db(False,1))
-    assert schema.DEFINER_FUNCTIONS[81]==('public.cj_account_provision_dynamic(text,timestamptz)','cj_account_provisioner','cj_signin_worker')
+    assert schema.DEFINER_FUNCTIONS[81]==(
+        ('public.cj_account_provision_dynamic(text,timestamptz)','cj_account_provisioner','cj_signin_worker'),
+        ('public.cj_account_provision_ledger(text,text,bigint,bigint,integer,integer,integer,integer,integer,boolean)',
+         'cj_account_provisioner','cj_m1_runtime'),
+    )
     assert "'cj_account_provisioner'" in Path(checkpoint.__file__).read_text()
     source=Path(demo_schema.__file__).read_text()
     assert source.count('if target>=ACCOUNT_ROSTER_SCHEMA:require_account_provisioner(db)')==3

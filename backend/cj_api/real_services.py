@@ -453,34 +453,57 @@ class RealServices:
     subjects:frozenset
     demo_subjects:frozenset=frozenset()
     national_subjects:frozenset=frozenset()
+    account_roster:bool=False
+    roster_check:object=None
 
     def __post_init__(self):
         if (type(self.model) is not MeteredDashScopeProvider or type(self.amap_key) is not str
                 or re.fullmatch(r'[A-Za-z0-9_-]{16,256}',self.amap_key) is None
-                or type(self.subjects) is not frozenset or not self.subjects
+                or type(self.account_roster) is not bool
+                or (self.roster_check is not None and not callable(self.roster_check))
+                or type(self.subjects) is not frozenset or (not self.subjects and not self.account_roster)
                 or any(type(s) is not str or re.fullmatch(r'm4-synthetic-[a-z0-9-]{1,80}',s) is None for s in self.subjects)
                 or type(self.demo_subjects) is not frozenset or not self.demo_subjects<=self.subjects
                 or type(self.national_subjects) is not frozenset or not self.national_subjects<=self.demo_subjects):
             raise ValueError('explicit M4 synthetic real service configuration required')
 
+    def _roster_demo_scope(self,scope):
+        from .local_app import ISSUER
+        if not self.account_roster or self.roster_check is None:
+            return False
+        prefix='local:'+ISSUER+':'
+        if type(scope) is not str or not scope.startswith(prefix):
+            return False
+        subject=scope.removeprefix(prefix)
+        if re.fullmatch(r'm4-synthetic-demo-[a-z0-9]{12}',subject) is None:
+            return False
+        return bool(self.roster_check(subject))
+
+    def is_national_scope(self,scope):
+        from .local_app import ISSUER,scope_for
+        if scope in {scope_for(ISSUER,s) for s in self.national_subjects}:
+            return True
+        return self._roster_demo_scope(scope)
+
     def require_scope(self,scope):
         from .local_app import ISSUER,scope_for
-        if scope not in {scope_for(ISSUER,s) for s in self.subjects}:
+        if scope not in {scope_for(ISSUER,s) for s in self.subjects} and not self._roster_demo_scope(scope):
             raise BudgetUnknown('M4 synthetic subject not admitted')
         self.model.authorization.check_date()
-        if self.demo_subjects and self.model.authorization.clock()>=DEADLINE and scope not in {
-                scope_for(ISSUER,s) for s in self.demo_subjects}:
-            raise BudgetUnknown('only Demo subjects authorized after original expiry')
+        if (self.demo_subjects or self.account_roster) and self.model.authorization.clock()>=DEADLINE:
+            if scope not in {scope_for(ISSUER,s) for s in self.demo_subjects} and not self._roster_demo_scope(scope):
+                raise BudgetUnknown('only Demo subjects authorized after original expiry')
 
     def dispatch_scopes(self,scopes):
-        if not self.demo_subjects or self.model.authorization.clock()<DEADLINE:
+        if (not self.demo_subjects and not self.account_roster) or self.model.authorization.clock()<DEADLINE:
             return scopes
         from .local_app import ISSUER,scope_for
         eligible={scope_for(ISSUER,subject) for subject in self.demo_subjects}
-        return [scope for scope in scopes if scope in eligible]
+        return [scope for scope in scopes if scope in eligible or self._roster_demo_scope(scope)]
 
     @classmethod
-    def from_environment(cls,auth_dir,*,authorization_guard=None,demo_subjects=frozenset(),national_subjects=frozenset()):
+    def from_environment(cls,auth_dir,*,authorization_guard=None,demo_subjects=frozenset(),national_subjects=frozenset(),
+                         account_roster=False,roster_check=None):
         # Keys enter via explicit files or environment; never run security from a
         # request/worker. The Mac operator exports Keychain values privately.
         def secret(name):
@@ -494,7 +517,7 @@ class RealServices:
         if os.environ.get('CJ_M4_SYNTHETIC_ONLY')!='1':raise ValueError('M4 synthetic-only activation required')
         subjects=frozenset(json.loads((Path(auth_dir)/'invited.json').read_text()))
         root=Path.home()/'.local/share/g2c/m4-real-services'
-        budget=AuthorizationBudget(root,authorization_guard=authorization_guard,demo=bool(demo_subjects))
+        budget=AuthorizationBudget(root,authorization_guard=authorization_guard,demo=bool(demo_subjects) or account_roster)
         # JT 2026-12-03 (#2299 option A): CJ_MODEL_PROVIDER=deepseek hands only the free-text STREAM@2
         # answer turns to DeepSeek Flash (low thinking) on the same journal; every structured call stays
         # on DashScope. Absent means dashscope.
@@ -506,7 +529,8 @@ class RealServices:
             if supplier=='deepseek' else None)
         model=MeteredDashScopeProvider(DashScopeConfig(
             M4_BASE,M4_MODEL,secret('CJ_MODEL_API_KEY'),max_output_tokens=M4_REAL_OUTPUT_TOKENS),budget,answer=answer)
-        return cls(model,secret('CJ_AMAP_WEB_KEY'),subjects,demo_subjects,national_subjects)
+        return cls(model,secret('CJ_AMAP_WEB_KEY'),subjects,demo_subjects,national_subjects,
+                   account_roster=account_roster,roster_check=roster_check)
 
 
 # #3076 (coordinator 1209): told to the worker's answer when a safety lead answers the message.
@@ -531,6 +555,7 @@ class RealTools:
         if type(buffered_streaming_subjects) is not frozenset or not buffered_streaming_subjects<=services.subjects:
             raise ValueError('explicit invited buffered streaming subjects required')
         self.buffered_streaming_scopes=frozenset(scope_for(ISSUER,subject) for subject in buffered_streaming_subjects)
+        self.account_roster=services.account_roster
         self.controlled_probe=controlled_probe
         self.tool_evidence=tool_evidence
         self.visitor_catalogue_directory=(Path(sys.prefix)/'share/g2c/visitor/entries'
@@ -545,6 +570,11 @@ class RealTools:
         self.runtime_profile=None
         self._ecb_cache={}   # {window: (snapshot, raw sha256)}: one supplier read per ECB publication window
         self.registrations=self._registrations()
+
+    def is_buffered_streaming(self,scope):
+        return scope in self.buffered_streaming_scopes or (
+            self.account_roster and self.services._roster_demo_scope(scope)
+        )
 
     def _registrations(self):
         model=Registration('model',self._model_input)
@@ -1465,7 +1495,7 @@ class RealTools:
                 month=planned_travel_month(messages[-1]['content'],lio_question_day)
                 if month is not None:system+=travel_month_text(month)
                 system+=route_facts_text(messages[-1]['content'],city_name=city.name if city is not None else None)
-        if binding.scope in self.buffered_streaming_scopes:profile=M4_NATIVE_TURN_BUFFERED
+        if self.is_buffered_streaming(binding.scope):profile=M4_NATIVE_TURN_BUFFERED
         elif binding.scope in self.streaming_scopes:profile=M4_NATIVE_TURN_STREAM
         else:profile=M4_NATIVE_TURN_PROFILE_V2
         incremental=profile!=M4_NATIVE_TURN_PROFILE_V2

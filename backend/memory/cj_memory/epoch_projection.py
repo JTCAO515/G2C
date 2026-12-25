@@ -24,7 +24,7 @@ class CurrentScopeEpochReader:
         self.selections=configuration.selections
 
     @classmethod
-    def for_api(cls,database,configuration: TypedConfiguration):
+    def for_api(cls,database,configuration: TypedConfiguration,*,template_subject=None):
         """Use the API's real policy; no worker policy or fake slot selection.
 
         Only the owning scope version is displayed, not selected Memory items.
@@ -36,6 +36,7 @@ class CurrentScopeEpochReader:
         reader.configuration=configuration
         reader.collection=configuration
         reader.selections=None
+        reader.template_subject=template_subject
         return reader
 
     def project(self,context: HistoryReadContext,binding,encode,*,max_result_bytes):
@@ -58,8 +59,13 @@ class CurrentScopeEpochReader:
         collection=self.collection
         selections=self.selections
         selected=None if selections is None else selections.get(principal.subject)
+        template=getattr(self,'template_subject',None) or getattr(configuration,'template_subject',None)
+        if selections is not None and selected is None and template is not None:
+            selected=selections.get(template)
         if selections is not None and selected is None:raise RuntimeDenied('original runtime selection unavailable')
         profile=collection.collection.profiles.get(principal.subject)
+        if profile is None and template is not None:
+            profile=collection.collection.profiles.get(template)
         if profile is None:raise RuntimeDenied('original API Memory profile unavailable')
         original=context.query_lio_message(binding.message_id)
         if original is None:raise RuntimeDenied('original Lio message unavailable')

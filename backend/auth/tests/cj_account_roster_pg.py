@@ -180,6 +180,17 @@ def _main():
                 'cj_account_provisioner', False, True,
                 ['search_path=pg_catalog, public, pg_temp'], ['cj_signin_worker']
             ), fn_row
+            ledger_fn_row = conn.execute(
+                "SELECT r.rolname,r.rolsuper,p.prosecdef,p.proconfig,"
+                "(SELECT array_agg(a.grantee::regrole::text ORDER BY a.grantee)"
+                " FROM aclexplode(p.proacl) a WHERE a.privilege_type='EXECUTE') "
+                "FROM pg_proc p JOIN pg_roles r ON r.oid=p.proowner "
+                "WHERE p.oid='public.cj_account_provision_ledger(text,text,bigint,bigint,integer,integer,integer,integer,integer,boolean)'::regprocedure"
+            ).fetchone()
+            assert ledger_fn_row == (
+                'cj_account_provisioner', False, True,
+                ['search_path=pg_catalog, public, pg_temp'], ['cj_m1_runtime']
+            ), ledger_fn_row
             assert conn.execute(
                 "SELECT relrowsecurity AND relforcerowsecurity FROM pg_class WHERE relname='cj_account'"
             ).fetchone() == (True,)
@@ -201,22 +212,44 @@ def _main():
             ).fetchall() == [('SELECT', 'demo_session_floor'), ('SELECT', 'scope'), ('UPDATE', 'demo_session_floor')]
         print('PASS 0081 schema boundary: FORCE RLS, column-only grants, zero DELETE/TRUNCATE, provisioner NOLOGIN & exact ACL')
 
-        # 3. Legacy unbound pool slot drained first, then 265 dynamic accounts (>256!) created with NO static pool.
+        # 2b. P0-2 regression: claim an unbound pool row while dynamic_accounts=False (off window after 0081),
+        # confirm cj_account is written as pool_backfill immediately, then hot-flip dynamic_accounts=True with zero lockout.
         mail = CapturingMail()
         keys = lambda kid: KEY.public_key() if kid == 'k1' else None
         profiles = dict(apple=ProviderProfile('apple', APPLE_AUD, keys), google=ProviderProfile('google', GOOGLE_AUD, keys))
+        off_claimed_slot = PREFIX + 'offclaim0001'
+        with owner() as conn:
+            conn.execute('INSERT INTO cj_signin_pool(scope) VALUES (%s)', (off_claimed_slot,))
+        conf_off = Configuration(('apple', 'google', 'email', 'password'), 'open', frozenset(),
+                                 b'i' * 32, b'c' * 32, profiles,
+                                 daily_accounts=500, daily_mails=1000,
+                                 dynamic_accounts=False, account_expires_at=None)
+        svc_off = FormalSignin(conf_off, worker, mail)
+        n_off = svc_off.issue_nonce('apple')
+        claimed_off = svc_off.sign_in_token('apple', n_off['nonce_id'], n_off['nonce'],
+                                            _token('apple', 'off-claim-0', n_off['nonce']))
+        assert claimed_off in (unbound_legacy, off_claimed_slot)
+        with owner() as conn:
+            assert conn.execute('SELECT source, state FROM cj_account WHERE scope=%s', (claimed_off,)).fetchone() == (
+                'pool_backfill', 'active')
+        remaining_unbound = off_claimed_slot if claimed_off == unbound_legacy else unbound_legacy
+
+        # 3. Remaining legacy unbound pool slot drained first, then 265 dynamic accounts (>256!) created with NO static pool.
         conf = Configuration(('apple', 'google', 'email', 'password'), 'open', frozenset(),
                              b'i' * 32, b'c' * 32, profiles,
                              daily_accounts=500, daily_mails=1000,
                              dynamic_accounts=True, account_expires_at=EXPIRES)
         svc = FormalSignin(conf, worker, mail)
+        # Hot-flipped account claimed during off window stays active and signs in seamlessly.
+        assert svc.account_active(claimed_off) is True
 
         def apple(sub, **kw):
             n = svc.issue_nonce('apple')
             return svc.sign_in_token('apple', n['nonce_id'], n['nonce'], _token('apple', sub, n['nonce'], **kw))
 
+        assert apple('off-claim-0') == claimed_off
         drained = apple('drain-unbound-0')
-        assert drained == unbound_legacy, (drained, unbound_legacy)
+        assert drained == remaining_unbound, (drained, remaining_unbound)
         with owner() as conn:
             assert conn.execute('SELECT source, state FROM cj_account WHERE scope=%s', (drained,)).fetchone() == (
                 'pool_backfill', 'active')
@@ -241,8 +274,8 @@ def _main():
                 "SELECT count(*) FROM cj_message_context_profile p JOIN cj_account a USING (scope) "
                 "WHERE a.source='dynamic' AND p.version='message-travel.1'"
             ).fetchone() == (265,)
-            assert conn.execute("SELECT count(*) FROM cj_signin_pool WHERE state='bound'").fetchone() == (268,)
-        print('PASS >256 dynamic accounts: unbound pool slot drained first, then 265 dynamic accounts provisioned with scope & profile')
+            assert conn.execute("SELECT count(*) FROM cj_signin_pool WHERE state='bound'").fetchone() == (269,)
+        print('PASS off-claim->on hot-flip & >256 dynamic accounts provisioned with scope & profile')
 
         # 4. Password setup on a brand-new dynamic account (no pre-built pool or scope row!).
         ch = svc.email_challenge('dyn-pass@example.invalid', 'en')
@@ -358,6 +391,69 @@ def _main():
                         acct_b, datetime(2026, 1, 1, 0, 0, tzinfo=timezone.utc))
         for bad_connect in (runtime, admin, cleanup):
             assert _refused(bad_connect, 'SELECT public.cj_account_provision_dynamic(%s,%s)', acct_b, EXPIRES)
+        # Negative tests for cj_account_provision_ledger: role restrictions, scope binding, hash check, bounds, non-dynamic.
+        from cj_run.step_usage import ledger_scope_for
+        from cj_usage.core import Config
+        test_now = int(time.time())
+        test_meter = Config('provider_call', 800, test_now - 60, test_now + 3600, 8, 2, 10000, 600)
+        acct_b_ledger = ledger_scope_for(acct_b, test_meter)
+        for bad_connect in (worker, admin, cleanup):
+            assert _refused(bad_connect,
+                            'SELECT public.cj_account_provision_ledger(%s,%s,%s,%s,800,8,2,10000,600,true)',
+                            acct_b, acct_b_ledger, test_meter.period_start, test_meter.period_end)
+        with runtime() as conn:
+            conn.execute("SELECT set_config('cj.message_scope',%s,true)", (acct_b,))
+            conn.execute("SELECT set_config('cj.usage_scope',%s,true)", (acct_b_ledger,))
+            for args in (
+                (acct_a, acct_b_ledger, test_meter.period_start, test_meter.period_end, 800, 8, 2, 10000, 600, True),
+                (acct_b, 'u' + '0' * 64, test_meter.period_start, test_meter.period_end, 800, 8, 2, 10000, 600, True),
+                (acct_b, acct_b_ledger, test_meter.period_start, test_meter.period_end, 801, 8, 2, 10000, 600, True),
+            ):
+                try:
+                    with conn.transaction():
+                        conn.execute('SELECT public.cj_account_provision_ledger(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)', args)
+                except psycopg.Error:
+                    pass
+                else:
+                    raise AssertionError('ledger provision accepted invalid args')
+        # Non-dynamic pool_backfill account refused by cj_account_provision_ledger.
+        legacy_ledger = ledger_scope_for(bound_legacy, test_meter)
+        with runtime() as conn:
+            conn.execute("SELECT set_config('cj.message_scope',%s,true)", (bound_legacy,))
+            conn.execute("SELECT set_config('cj.usage_scope',%s,true)", (legacy_ledger,))
+            try:
+                with conn.transaction():
+                    conn.execute('SELECT public.cj_account_provision_ledger(%s,%s,%s,%s,800,8,2,10000,600,true)',
+                                 (bound_legacy, legacy_ledger, test_meter.period_start, test_meter.period_end))
+            except psycopg.Error:
+                pass
+            else:
+                raise AssertionError('non-dynamic account provisioned ledger')
+        # --no-owner replay rehearsal for both 0081 SECURITY DEFINER functions.
+        from deploy.hk import schema as hk_schema
+        with owner() as conn:
+            with conn.transaction():
+                hk_schema.require_definer_functions(conn, (81,))
+                conn.execute('ALTER FUNCTION public.cj_account_provision_dynamic(text,timestamptz) OWNER TO current_user')
+                try:
+                    hk_schema.require_definer_functions(conn, (81,))
+                except ValueError:
+                    pass
+                else:
+                    raise AssertionError('require_definer_functions missed superuser owner on provision_dynamic')
+                for stmt in hk_schema.definer_statements((81,)):
+                    conn.execute(stmt)
+                hk_schema.require_definer_functions(conn, (81,))
+                conn.execute('ALTER FUNCTION public.cj_account_provision_ledger(text,text,bigint,bigint,integer,integer,integer,integer,integer,boolean) OWNER TO current_user')
+                try:
+                    hk_schema.require_definer_functions(conn, (81,))
+                except ValueError:
+                    pass
+                else:
+                    raise AssertionError('require_definer_functions missed superuser owner on provision_ledger')
+                for stmt in hk_schema.definer_statements((81,)):
+                    conn.execute(stmt)
+                hk_schema.require_definer_functions(conn, (81,))
         assert _refused(admin, "UPDATE cj_account SET state='erased' WHERE scope=%s", acct_b)
         assert _refused(admin, "INSERT INTO cj_account(scope,subject,source) VALUES (%s,%s,'dynamic')",
                         PREFIX + 'adm000000001', 'm4-synthetic-demo-adm000000001')
@@ -366,12 +462,123 @@ def _main():
             assert conn.execute("UPDATE cj_account SET state='erased' WHERE scope=%s", (acct_b,)).rowcount == 0
         with owner() as conn:
             assert conn.execute('SELECT state FROM cj_account WHERE scope=%s', (acct_b,)).fetchone() == ('active',)
-        print('PASS negative security checks: worker/admin/cleanup/runtime and provisioner function refuse abuse')
+        print('PASS negative security checks & --no-owner definer replay rehearsal for both 0081 functions')
 
-        # 9. Down migration refuses while cj_account holds rows.
+        # 8b. P0-1 end-to-end dynamic account flow: empty invited.json, API send -> auto ledger (format-2 + native4) ->
+        # worker pickup (via cj_signin_worker roster callback) -> FakeProvider reply -> budget deducted (revision > 0).
+        from cryptography.hazmat.primitives import serialization
+        from fastapi.testclient import TestClient
+        import run_worker
+        from cj_agent.provider import FakeProvider
+        from cj_api.local_app import LocalDatabase, create_local_app
+        from cj_api.local_run_context import LocalRunContext, RunProfile
+        from cj_api.local_account_admission_v2 import ACCOUNT_ROSTER_ENABLED
+        from types import MappingProxyType
+        prev_env = (os.environ.get('CJ_ENV'), os.environ.get(ACCOUNT_ROSTER_ENABLED))
+        os.environ['CJ_ENV'] = 'local'
+        os.environ[ACCOUNT_ROSTER_ENABLED] = 'on'
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                tmp_path = Path(tmp)
+                auth_dir = tmp_path / 'auth'
+                auth_dir.mkdir()
+                (auth_dir / 'invited.json').write_text('[]')
+                (auth_dir / 'public.pem').write_bytes(KEY.public_key().public_bytes(
+                    serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
+                conn_file = tmp_path / 'conn.json'
+                conn_file.write_text(json.dumps({k: v for k, v in config.items() if k != 'password'}))
+                run_ctx = LocalRunContext(
+                    RunProfile(test_meter, MappingProxyType({'model': 2000, 'tool': 2000, 'memory': 1000})),
+                    (),
+                    'CJ-LOCAL-RUN@2',
+                )
+                db = LocalDatabase(conn_file, run_context=run_ctx, travel_context=True, account_roster=True)
+                app = create_local_app(conninfo_path=None, database=db, auth_dir=auth_dir,
+                                       run_context=run_ctx, account_admission=True, account_roster=True)
+                dyn_subject = acct_b.rpartition(':')[2]
+                iat = int(time.time())
+                jwt_tok = jwt.encode(
+                    dict(iss=ISSUER, aud='g2c-local', sub=dyn_subject, iat=iat, nbf=iat, exp=iat + 600, jti='e2e-dyn-1'),
+                    KEY, algorithm='RS256', headers={'kid': 'local-dev'},
+                )
+                headers = {'Authorization': 'Bearer ' + jwt_tok}
+                with TestClient(app) as client:
+                    body = json.dumps(dict(
+                        version='LIO-message.1', message_id='dyn-msg-1',
+                        text='Hello from dynamic cj_account!', locale='en',
+                    )).encode()
+                    sent = client.post('/v1/lio/messages', content=body,
+                                       headers={**headers, 'Content-Type': 'application/octet-stream'})
+                    assert sent.status_code == 200, sent.text
+                    # Also verify legacy /v1/conversations accepts the dynamic account with zero static invite.
+                    chat = client.put('/v1/conversations', params={'conversation_id': 'dyn-chat'}, headers=headers)
+                    assert chat.status_code == 200, chat.text
+                # Worker picks up dynamic account via cj_signin_worker callback (invited.json stays []),
+                # auto-provisions the immutable format-2 budget ledger + native4 profile, replies, and deducts budget.
+                def roster_subjects():
+                    with worker() as wconn:
+                        return [r[0] for r in wconn.execute(
+                            "SELECT subject FROM public.cj_account WHERE state='active' "
+                            "AND (expires_at IS NULL OR expires_at>clock_timestamp()) ORDER BY subject"
+                        ).fetchall()]
+                def roster_active(sub):
+                    with worker() as wconn:
+                        return wconn.execute(
+                            "SELECT 1 FROM public.cj_account WHERE scope=%s AND state='active' "
+                            "AND (expires_at IS NULL OR expires_at>clock_timestamp())",
+                            (scope_for(ISSUER, sub),),
+                        ).fetchone() is not None
+                (auth_dir / 'private.pem').write_bytes(KEY.private_bytes(
+                    serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
+                outcomes = run_worker.run_once(
+                    db, FakeProvider(), auth_dir, account_admission=True,
+                    account_roster=True, roster_subjects=roster_subjects, roster_active=roster_active,
+                )
+                assert any(o.status == 'completed' for o in outcomes), outcomes
+                with owner() as conn:
+                    ledger_row = conn.execute(
+                        'SELECT revision, format_version, ledger FROM cj_usage_ledger_candidate WHERE scope_id=%s',
+                        (acct_b_ledger,),
+                    ).fetchone()
+                    assert ledger_row is not None and ledger_row[0] > 0 and ledger_row[1] == 2, ledger_row
+                    assert ledger_row[2]['config']['budget'] == 800
+                    assert conn.execute(
+                        'SELECT policy FROM cj_native4_usage_profile WHERE scope=%s AND ledger_scope=%s',
+                        (acct_b, acct_b_ledger),
+                    ).fetchone() == ('lio-native4.1',)
+                    rev_after = ledger_row[0]
+                # Repeat call must NOT overwrite, refill, or reset ledger.
+                with runtime() as conn:
+                    conn.execute("SELECT set_config('cj.message_scope',%s,true)", (acct_b,))
+                    conn.execute("SELECT set_config('cj.usage_scope',%s,true)", (acct_b_ledger,))
+                    conn.execute('SELECT public.cj_account_provision_ledger(%s,%s,%s,%s,50,8,2,10000,600,true)',
+                                 (acct_b, acct_b_ledger, test_meter.period_start, test_meter.period_end))
+                with owner() as conn:
+                    assert conn.execute(
+                        "SELECT revision, (ledger->'config'->>'budget')::int FROM cj_usage_ledger_candidate WHERE scope_id=%s",
+                        (acct_b_ledger,),
+                    ).fetchone() == (rev_after, 800)
+        finally:
+            for key, val in (('CJ_ENV', prev_env[0]), (ACCOUNT_ROSTER_ENABLED, prev_env[1])):
+                if val is None:
+                    os.environ.pop(key, None)
+                else:
+                    os.environ[key] = val
+        print('PASS E2E dynamic account (invited.json=[]): message -> auto ledger -> worker pickup -> reply & budget deduction')
+
+        # 9. Down migration refuses while cj_account holds rows AND under non-read-committed isolation.
         down_sql = (ROOT / 'backend/migrations/down/0081_cj_account_roster.down.sql').read_text()
         assert _refused(owner, down_sql)
-        print('PASS down/0081 refuses while cj_account holds rows')
+        with owner() as conn:
+            try:
+                with conn.transaction():
+                    conn.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
+                    conn.execute(down_sql)
+            except psycopg.Error as exc:
+                assert 'complete visibility and a fresh snapshot' in str(exc), exc
+            else:
+                raise AssertionError('down/0081 accepted REPEATABLE READ snapshot')
+        print('PASS down/0081 refuses while cj_account holds rows and under REPEATABLE READ snapshot')
 
 
 if __name__ == '__main__':

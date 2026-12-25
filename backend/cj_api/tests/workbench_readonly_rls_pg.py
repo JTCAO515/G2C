@@ -207,12 +207,15 @@ def run_against_config(config):
                 "WHERE grantee=%s AND privilege_type<>'SELECT'",
                 (role,),
             ).fetchone() == (0,), role
-        # Confirm 0080 introduces no SECURITY DEFINER function (0066 email match and 0081 dynamic account provisioner only).
+        # Confirm 0080 introduces no SECURITY DEFINER function (0066 email match and 0081 dynamic account provisioners only).
         assert conn.execute(
             "SELECT p.oid::regprocedure::text FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace "
             "WHERE n.nspname='public' AND p.prosecdef ORDER BY 1"
-        ).fetchall() == [('cj_account_provision_dynamic(text,timestamp with time zone)',),
-                         ('cj_signin_admin_find_email(text)',)]
+        ).fetchall() == [
+            ('cj_account_provision_dynamic(text,timestamp with time zone)',),
+            ('cj_account_provision_ledger(text,text,bigint,bigint,integer,integer,integer,integer,integer,boolean)',),
+            ('cj_signin_admin_find_email(text)',),
+        ]
         # Confirm PUBLIC has no SELECT grant on any of the five tables.
         assert conn.execute(
             "SELECT count(*) FROM information_schema.role_table_grants "

@@ -647,9 +647,9 @@
       "version": 81,
       "name": "cj_account_roster",
       "file": "backend/migrations/0081_cj_account_roster.sql",
-      "sha256": "01e84f013afc5746ea451f40672d99f45a0cd146525251dcd67518f2ba431afc",
+      "sha256": "b7740d1aefbc512e30c096ee88f857a5083574d9ee79ea5c7ef72ef47e3d5e03",
       "down": "backend/migrations/down/0081_cj_account_roster.down.sql",
-      "down_sha256": "207f1ec01188776d2563e316e95d241a6584e9d2b9e40e8781292fbafe644f48"
+      "down_sha256": "fa67dfd67fe5b9ec094233a1ed76cbd98fe5d7921510dede2b2a2b1685dd5cd7"
     }
   ]
 }
