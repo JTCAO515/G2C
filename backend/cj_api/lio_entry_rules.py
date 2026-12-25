@@ -36,10 +36,14 @@ _VISA = re.compile(r'签证|免签|入境(?:政策|要求|条件|规定|材料|�
 # local public-transit fare card/pass ("24-hour transit card", "metro transit pass").
 _TRANSIT = re.compile(r'过境|转机|中转|\btransit\b|\blayover\b|\bstopover\b|トランジット|乗り継ぎ|경유|환승|транзит', re.I)
 _TRANSIT_LOCAL_CARD = re.compile(
-    r'\b(?:metro|subway|bus|public|city|local|daily|day|24[- ]?hour|48[- ]?hour|72[- ]?hour)\s+transit\s+(?:card|pass|ticket)s?\b'
+    r'\b(?:metro|subway|bus|public|city|local|rail|daily|day|24[- ]?hour|48[- ]?hour|72[- ]?hour)\s+transit\s+(?:card|pass|ticket)s?\b'
     r'|\btransit\s+(?:card|pass|ticket)s?\b'
-    r'|\b(?:metro|subway|bus)\s+transit\b'
+    r'|\b(?:metro|subway|bus|public|city|local|rail)\s+transit\b'
     r'|公交卡|交通卡|地铁卡|一卡通',
+    re.I,
+)
+_STRONG_TRANSIT_BORDER = re.compile(
+    r'240|出机场|出关|过境免签|\bleave the airport\b|\bimmigration\b|\bvisa[- ]free\s+transit\b',
     re.I,
 )
 _TRANSIT_ENTRY = re.compile(
@@ -218,7 +222,9 @@ def entry_question(text):
         return None
     if _VISA.search(text):
         return 'visa'
-    if _TRANSIT.search(text) and _TRANSIT_ENTRY.search(text) and not _TRANSIT_LOCAL_CARD.search(text):
+    if _TRANSIT.search(text) and _TRANSIT_ENTRY.search(text) and (
+        not _TRANSIT_LOCAL_CARD.search(text) or _STRONG_TRANSIT_BORDER.search(text)
+    ):
         return 'visa'
     return None
 

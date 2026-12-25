@@ -528,6 +528,14 @@ export function computeStratifiedHtAudit(params: {
   const { NPass, NFail, nPass, nFail, xPass, xFail } = params;
   const alpha = params.alpha ?? 0.05;
   const minYoudenJ = params.minYoudenJ ?? 0.6;
+  if (!Number.isFinite(alpha) || alpha <= 0 || alpha >= 1) {
+    throw new Error('alpha must be strictly between 0 and 1');
+  }
+  for (const [label, val] of [
+    ['NPass', NPass], ['NFail', NFail], ['nPass', nPass], ['nFail', nFail], ['xPass', xPass], ['xFail', xFail],
+  ] as const) {
+    if (!Number.isInteger(val)) throw new Error(`${label} must be an integer`);
+  }
   const N = NPass + NFail;
   if (NPass < 0 || NFail < 0 || N <= 0) throw new Error('NPass + NFail must be positive');
   if (nPass < 0 || nPass > NPass || nFail < 0 || nFail > NFail) throw new Error('stratum sample size out of bounds');
@@ -618,6 +626,77 @@ export function computeStratifiedHtAudit(params: {
   };
 }
 
+export interface DiscordantPairAuditResult {
+  method: 'stratified_discordant_pair_delta';
+  N: number;
+  delta_hat: number;
+  se_hat: number | null;
+  ci95_low: number | null;
+  ci95_high: number | null;
+  strata: Record<'PP' | 'PF' | 'FP' | 'FF', { N_g: number; n_g: number; mean_d: number }>;
+}
+
+export function computeDiscordantPairAudit(
+  strata: Partial<Record<'PP' | 'PF' | 'FP' | 'FF', { N_g: number; diffs?: number[] }>>,
+): DiscordantPairAuditResult {
+  const validCells = ['PP', 'PF', 'FP', 'FF'] as const;
+  let totalN = 0;
+  for (const cell of validCells) {
+    const N_g = strata[cell]?.N_g ?? 0;
+    if (!Number.isInteger(N_g) || N_g < 0) throw new Error(`invalid stratum ${cell}: N_g=${N_g}`);
+    totalN += N_g;
+  }
+  if (totalN <= 0) throw new Error('total pair count N must be positive');
+
+  const r6 = (v: number) => Math.round(v * 1_000_000) / 1_000_000;
+  let deltaHat = 0;
+  let varHat = 0;
+  let varDefined = true;
+  const cellStats = {} as Record<'PP' | 'PF' | 'FP' | 'FF', { N_g: number; n_g: number; mean_d: number }>;
+
+  for (const cell of validCells) {
+    const entry = strata[cell];
+    const N_g = entry?.N_g ?? 0;
+    const rawDiffs = entry?.diffs ?? [];
+    for (const d of rawDiffs) {
+      if (typeof d !== 'number' || !Number.isFinite(d)) {
+        throw new Error(`invalid non-finite diff value in stratum ${cell}`);
+      }
+    }
+    const n_g = rawDiffs.length;
+    if (n_g > N_g) throw new Error(`invalid stratum ${cell}: n_g=${n_g} > N_g=${N_g}`);
+    if (N_g === 0) {
+      cellStats[cell] = { N_g: 0, n_g: 0, mean_d: 0 };
+      continue;
+    }
+    if (n_g === 0) throw new Error(`non-empty stratum ${cell} requires at least 1 labeled sample`);
+    const wg = N_g / totalN;
+    const meanD = rawDiffs.reduce((acc, v) => acc + v, 0) / n_g;
+    deltaHat += wg * meanD;
+    if (n_g < N_g) {
+      if (n_g < 2) {
+        varDefined = false;
+      } else {
+        const s2 = rawDiffs.reduce((acc, d) => acc + (d - meanD) ** 2, 0) / (n_g - 1);
+        varHat += wg * wg * (1 - n_g / N_g) * (s2 / n_g);
+      }
+    }
+    cellStats[cell] = { N_g, n_g, mean_d: r6(meanD) };
+  }
+
+  const se = varDefined ? Math.sqrt(Math.max(0, varHat)) : null;
+  const z95 = 1.959963984540054;
+  return {
+    method: 'stratified_discordant_pair_delta',
+    N: totalN,
+    delta_hat: r6(deltaHat),
+    se_hat: se !== null ? r6(se) : null,
+    ci95_low: se !== null ? r6(Math.max(-1, deltaHat - z95 * se)) : null,
+    ci95_high: se !== null ? r6(Math.min(1, deltaHat + z95 * se)) : null,
+    strata: cellStats,
+  };
+}
+
 export function evaluatePairedReleaseGate(
   pairs: [boolean, boolean][],
   clusterIds?: string[],
@@ -630,6 +709,12 @@ export function evaluatePairedReleaseGate(
 } {
   const alpha = options.alpha ?? 0.05;
   const minDelta = options.minDelta ?? 0;
+  if (!Number.isFinite(alpha) || alpha <= 0 || alpha >= 1) {
+    throw new Error('alpha must be strictly between 0 and 1');
+  }
+  if (clusterIds !== undefined && clusterIds.length !== pairs.length) {
+    throw new Error('clusterIds length must match pairs length');
+  }
   const mcnemar = exactPairedMcNemar(pairs, alpha);
   const obs = pairs.map(([a, b], i) => ({
     cluster_id: clusterIds ? clusterIds[i] : `pair_${i}`,

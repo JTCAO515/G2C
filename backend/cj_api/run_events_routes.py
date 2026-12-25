@@ -168,17 +168,24 @@ class RunEventsBatchPoller:
                 if not self._entries:
                     return
                 snapshot_items = [
-                    (key, entry.token, entry.mid)
+                    (key, entry, entry.token, entry.mid)
                     for key, entry in list(self._entries.items())
                 ]
                 self.poll_cycles += 1
                 try:
-                    outcomes = await run_in_threadpool(self._poll_batch_sync, snapshot_items)
+                    outcomes = await run_in_threadpool(
+                        self._poll_batch_sync,
+                        [(key, token, mid) for key, _, token, mid in snapshot_items],
+                    )
                 except Exception as fatal_error:
-                    outcomes = {key: fatal_error for key, _, _ in snapshot_items}
-                for key, outcome in outcomes.items():
+                    outcomes = {key: fatal_error for key, _, _, _ in snapshot_items}
+                for key, expected_entry, _, _ in snapshot_items:
+                    outcome = outcomes.get(key)
+                    if outcome is None:
+                        continue
                     entry = self._entries.get(key)
-                    if entry is None:
+                    # Guard against unsubscribe + immediate re-subscribe while poll ran in threadpool.
+                    if entry is None or entry is not expected_entry:
                         continue
                     if isinstance(outcome, BaseException):
                         entry.error = outcome
@@ -219,10 +226,14 @@ def register_run_events_route(app, reader=None, display_configuration=None, conf
             return None
         loop = asyncio.get_running_loop()
         by_read = loop_pollers.setdefault(loop, {})
-        poller = by_read.get(id(read))
+        # Key by stable (source_obj identity, underlying function) — never transient bound-method id(read)!
+        owner = source_obj if source_obj is not None else getattr(read, '__self__', None)
+        func = getattr(read, '__func__', read)
+        poller_key = (id(owner) if owner is not None else None, id(func))
+        poller = by_read.get(poller_key)
         if poller is None:
             poller = RunEventsBatchPoller(configuration.poll_interval_seconds, read, batch_read=batch_read)
-            by_read[id(read)] = poller
+            by_read[poller_key] = poller
         return poller
 
     def unavailable(request):
@@ -260,6 +271,25 @@ def register_run_events_route(app, reader=None, display_configuration=None, conf
             _timing_log.info('M4_SSE_INITIAL_TIMING request_id=%s elapsed_ms=%.3f outcome=read',
                              request.state.request_id, (time.monotonic() - initial_read) * 1000)
 
+        def _valid_seq_events(raw_events):
+            if not isinstance(raw_events, list):
+                return []
+            parsed = []
+            for ev in raw_events:
+                if not isinstance(ev, dict) or 'seq' not in ev:
+                    continue
+                raw_seq = ev['seq']
+                if isinstance(raw_seq, bool):
+                    continue
+                try:
+                    ev_seq = int(raw_seq)
+                except (TypeError, ValueError):
+                    continue
+                if ev_seq >= 1:
+                    parsed.append((ev_seq, ev))
+            parsed.sort(key=lambda pair: pair[0])
+            return parsed
+
         if cursor_mode == 'bytes':
             if offset > len(text):
                 return _error(request, 409, 'RESYNC_REQUIRED', 'input', 'failed', 'retry_safe_read')
@@ -268,12 +298,15 @@ def register_run_events_route(app, reader=None, display_configuration=None, conf
             except UnicodeDecodeError:
                 return _error(request, 400, 'INVALID_INPUT', 'input', 'failed', 'do_not_retry')
         else:
-            max_seq = max((int(ev['seq']) for ev in (seq_events or ()) if isinstance(ev, dict) and 'seq' in ev), default=0)
             if seq_events is None:
-                # Legacy snapshot payload without explicit event list: seq=0 is start, seq=1 is current text/status.
-                max_seq = 1 if (text or status in TERMINAL) else 0
-            if offset > max_seq:
-                return _error(request, 409, 'RESYNC_REQUIRED', 'input', 'failed', 'retry_safe_read')
+                # Legacy byte-only snapshots carry no sequence index; resume > 0 must resync cleanly (409).
+                if offset > 0:
+                    return _error(request, 409, 'RESYNC_REQUIRED', 'input', 'failed', 'retry_safe_read')
+            else:
+                sorted_initial = _valid_seq_events(seq_events)
+                max_seq = sorted_initial[-1][0] if sorted_initial else 0
+                if offset > max_seq:
+                    return _error(request, 409, 'RESYNC_REQUIRED', 'input', 'failed', 'retry_safe_read')
 
         poller = get_poller(read, source_obj)
 
@@ -292,10 +325,7 @@ def register_run_events_route(app, reader=None, display_configuration=None, conf
             try:
                 while True:
                     if cursor_mode == 'seq' and isinstance(seq_events, list):
-                        for item in seq_events:
-                            if not isinstance(item, dict) or 'seq' not in item:
-                                continue
-                            ev_seq = int(item['seq'])
+                        for ev_seq, item in _valid_seq_events(seq_events):
                             if ev_seq > last_seq:
                                 yield _sse(item.get('event', 'delta'), item.get('data', {}), f'seq:{ev_seq}')
                                 last_seq = ev_seq

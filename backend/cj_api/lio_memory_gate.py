@@ -168,11 +168,17 @@ def has_preference_cue(text):
 
 
 _UNTRUSTED_DATA_MARKERS = ('[screen data', '[visual scan context', 'visual scan context (untrusted')
+_EMAIL_PII = re.compile(r'(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?![A-Za-z])')
+_LONG_MSG_ERASURE_FALLBACK = re.compile(
+    r'(?:\b(?:forget|erase|delete|wipe|stop\s+remembering|don[\'’]t\s+remember|do\s+not\s+remember)\b'
+    r'|忘掉|删掉.{0,12}(?:记忆|记录)|别再提|暂停记忆|关掉记忆)',
+    re.I,
+)
 
 
 def should_skip_extract_for_privacy(text):
-    """Pre-enqueue privacy filter (NEW-006): blocks sensitive/PII/erasure/untrusted-OCR turns BEFORE they enter
-    `cj_memory_history_job.batch`, regardless of whether MODEL_V3 is enabled.
+    """Pre-enqueue privacy filter (NEW-006 / P1-4 fix): blocks sensitive/PII/email/erasure/untrusted-OCR turns
+    BEFORE they enter `cj_memory_history_job.batch`, regardless of whether MODEL_V3 is enabled or message length.
 
     Returns `(skip: bool, reason: str | None)`.
     """
@@ -185,12 +191,28 @@ def should_skip_extract_for_privacy(text):
     cmd = classify(text, safety=False)
     if cmd is not None and cmd.kind in ('forget', 'pause'):
         return True, 'erasure_or_pause_command'
+    # Check each line individually so multiline messages ("Forget all my memories\nThanks") never bypass classify().
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        line_cmd = classify(line, safety=False)
+        if line_cmd is not None and line_cmd.kind in ('forget', 'pause'):
+            return True, 'erasure_or_pause_command'
     if extract_mixed_erasure(text, safety=False) is not None:
         return True, 'mixed_erasure_command'
+    # Check trailing/chunked segments if message exceeds extract_mixed_erasure length limit.
+    if len(text) > 500:
+        for line in re.split(r'[\n\r.!?。！？]+', text):
+            piece = line.strip()
+            if piece and extract_mixed_erasure(piece[-500:], safety=False) is not None:
+                return True, 'mixed_erasure_command'
+        if _LONG_MSG_ERASURE_FALLBACK.search(text):
+            return True, 'mixed_erasure_command'
     from .lio_memory_preferences import sensitive
     if sensitive(text):
         return True, 'sensitive_health_or_faith'
     from .lio_memory_quote import has_identifier
-    if has_identifier(text):
+    if has_identifier(text) or _EMAIL_PII.search(text):
         return True, 'identifier_pii'
     return False, None

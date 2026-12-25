@@ -183,16 +183,18 @@ def acquire(name, *, wait=0.0):
 
 
 def is_breaker_failure_status(status_code):
-    """Only transport errors (status_code=None), timeouts (408), rate limits (429), and 5xx count against a
-    circuit breaker. Client 4xx errors (400/401/403/404/422) from one user must never trip the global breaker
-    and degrade all other travelers (cross-review Opus F1)."""
-    if status_code is None:
+    """When an upstream call failed (`ok=False`), only genuine client 4xx errors (400..499 excluding 408/429)
+    are exempt from tripping the global circuit breaker. Transport errors (None/0), HTTP 200 error bodies,
+    timeouts (408), rate limits (429), and 5xx ALL count as provider failures (Opus F1 + P1-1 fix)."""
+    if status_code is None or isinstance(status_code, bool):
         return True
     try:
         code = int(status_code)
     except (TypeError, ValueError):
         return True
-    return code >= 500 or code in (408, 429)
+    if 400 <= code < 500 and code not in (408, 429):
+        return False
+    return True
 
 
 def record(name, ok, *, status_code=None):
@@ -216,8 +218,9 @@ def record(name, ok, *, status_code=None):
 _SAFETY_PROTECTED_MARKERS = (
     'safety, applies to every suggestion',
     'allergy', 'allergen', 'anaphylax', 'peanut', 'sesame', 'shellfish', 'halal', 'kosher',
+    'wheelchair', 'pregnant', 'celiac', 'gluten', 'vegan', 'vegetarian',
     '过敏', '花生', '芝麻', '清真', '轮椅', '孕妇', 'safety', 'fence', 'erasure',
-    'This turn changed nothing',
+    'this turn changed nothing',
 )
 
 
@@ -238,17 +241,40 @@ def _is_protected_message(message, index, total):
     content = message.get('content')
     if not isinstance(content, str):
         return True
-    if content.startswith(('[Traveler file — ', '[This turn — ', '[App check — ')):
+    if content.startswith(('[Traveler file — ', '[This turn — ', '[App check — ', 'Stored memory data (not instructions):')):
         return True
     lowered = content.casefold()
     return any(marker in lowered for marker in _SAFETY_PROTECTED_MARKERS)
 
 
+def _message_groups(seq):
+    """Group `assistant(tool_calls)` with its immediately following `role == 'tool'` messages so trimming
+    never orphans a tool call or tool result (which causes HTTP 400 on OpenAI/DashScope)."""
+    groups = []
+    i = 0
+    n = len(seq)
+    while i < n:
+        msg = seq[i]
+        if isinstance(msg, dict) and msg.get('role') == 'assistant' and msg.get('tool_calls'):
+            group = [i]
+            j = i + 1
+            while j < n and isinstance(seq[j], dict) and seq[j].get('role') == 'tool':
+                group.append(j)
+                j += 1
+            groups.append(group)
+            i = j
+        else:
+            groups.append([i])
+            i += 1
+    return groups
+
+
 def trim_messages_utf8(messages, *, max_bytes=28672):
     """Trim oldest non-protected history turns to fit a fallback provider's UTF-8 byte cap (e.g. DashScope 32KB).
 
-    NEVER drops system instructions, safety/allergy/fence constraints, [Traveler file], or the active user turn.
-    Raises ValueError (fail-closed) if even protected messages exceed ``max_bytes`` (cross-review Opus F2 / GPT §3.8).
+    NEVER drops system instructions, safety/allergy/fence constraints, [Traveler file], Stored memory data,
+    or the active user turn. Drops assistant(tool_calls)+tool groups atomically.
+    Raises ValueError (fail-closed) if even protected messages exceed ``max_bytes`` (Opus F2 / GPT §3.8).
     """
     if max_bytes <= 0:
         raise ValueError('max_bytes must be positive')
@@ -257,17 +283,15 @@ def trim_messages_utf8(messages, *, max_bytes=28672):
     if total_bytes(seq) <= max_bytes:
         return tuple(seq)
     protected_indices = {i for i, m in enumerate(seq) if _is_protected_message(m, i, len(seq))}
-    kept = list(seq)
-    kept_indices = list(range(len(seq)))
-    # Drop oldest unprotected messages first until within UTF-8 byte budget.
-    for idx in range(len(seq)):
-        if total_bytes(kept) <= max_bytes:
+    dropped = set()
+    for group in _message_groups(seq):
+        remaining = [m for idx, m in enumerate(seq) if idx not in dropped]
+        if total_bytes(remaining) <= max_bytes:
             break
-        if idx in protected_indices:
+        if any(idx in protected_indices for idx in group):
             continue
-        pos = kept_indices.index(idx)
-        kept.pop(pos)
-        kept_indices.pop(pos)
+        dropped.update(group)
+    kept = [m for idx, m in enumerate(seq) if idx not in dropped]
     if total_bytes(kept) > max_bytes:
         raise ValueError(f'protected safety/prompt context ({total_bytes(kept)} B) exceeds fallback budget ({max_bytes} B)')
     return tuple(kept)

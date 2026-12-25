@@ -61,12 +61,18 @@ _CANONICAL_CITY_ALIASES: dict[str, str] = {
     "杭州": "hangzhou", "杭州市": "hangzhou",
     "苏州": "suzhou", "苏州市": "suzhou",
 }
-_DEFAULT_STRIP_ARG_KEYS: frozenset[str] = frozenset(("page_size", "limit", "page", "offset"))
+_PAGINATION_DEFAULT_VALUES: dict[str, tuple[Any, ...]] = {
+    "page": (1, "1"),
+    "offset": (0, "0"),
+    "page_size": (5, 10, 20),
+    "limit": (5, 10, 20),
+}
 
 
 def canonicalize_tool_args(tool_name: str, arguments: Any) -> dict[str, Any]:
-    """Deterministic argument canonicalizer (NO fuzzy matching): trims whitespace, strips None/pagination
-    defaults, and normalizes known canonical city aliases so real LLM calls hit exact recorded cassettes."""
+    """Deterministic argument canonicalizer (NO fuzzy matching): trims whitespace, strips None and
+    canonical pagination defaults only (never collides non-default page=2 with page=1), and normalizes
+    known canonical city aliases so real LLM calls hit exact recorded cassettes (P2-4 fix)."""
     del tool_name
     if isinstance(arguments, str):
         try:
@@ -81,7 +87,9 @@ def canonicalize_tool_args(tool_name: str, arguments: Any) -> dict[str, Any]:
         return {"_value": parsed}
     out: dict[str, Any] = {}
     for k, v in sorted(parsed.items()):
-        if v is None or k in _DEFAULT_STRIP_ARG_KEYS:
+        if v is None:
+            continue
+        if k in _PAGINATION_DEFAULT_VALUES and not isinstance(v, bool) and v in _PAGINATION_DEFAULT_VALUES[k]:
             continue
         if isinstance(v, str):
             cleaned = " ".join(v.split()).strip()
@@ -257,23 +265,33 @@ class RealModelHttpAdapter:
         if self.active_candidate_slots:
             if self.preserve_static_system_prefix:
                 # Keep §1 system prompt strictly static (protect KV-cache prefix):
-                # bind tool_descriptions to tool schemas and append dynamic slot guidance to Zone-4 tail.
-                tool_desc_override = self.active_candidate_slots.get("tool_descriptions", "").strip()
+                # bind tool_descriptions to tool schemas and append dynamic slot guidance to the last user message
+                # (NEVER appending a user message after a `tool` role message during multi-step tool loops).
+                tool_desc_override = str(self.active_candidate_slots.get("tool_descriptions") or "").strip()
                 if tool_desc_override and raw_tools:
                     for tool_def in raw_tools:
                         fn = tool_def.get("function") if isinstance(tool_def, dict) else None
                         if isinstance(fn, dict) and isinstance(fn.get("description"), str):
                             fn["description"] = fn["description"].rstrip() + " " + tool_desc_override
                 dynamic_slots = {
-                    k: v for k, v in sorted(self.active_candidate_slots.items())
-                    if k != "tool_descriptions" and str(v).strip()
+                    k: str(v).strip() for k, v in sorted(self.active_candidate_slots.items())
+                    if k != "tool_descriptions" and v is not None and str(v).strip()
                 }
                 if dynamic_slots:
                     slot_note = "[Dynamic slot guidance]\n" + "\n".join(f"{k}: {v}" for k, v in dynamic_slots.items())
-                    if raw_messages and raw_messages[-1].get("role") == "user" and isinstance(raw_messages[-1].get("content"), str):
-                        raw_messages[-1] = {
-                            **raw_messages[-1],
-                            "content": raw_messages[-1]["content"] + "\n\n" + slot_note,
+                    last_user_idx = next(
+                        (
+                            idx for idx in range(len(raw_messages) - 1, -1, -1)
+                            if isinstance(raw_messages[idx], dict)
+                            and raw_messages[idx].get("role") == "user"
+                            and isinstance(raw_messages[idx].get("content"), str)
+                        ),
+                        None,
+                    )
+                    if last_user_idx is not None:
+                        raw_messages[last_user_idx] = {
+                            **raw_messages[last_user_idx],
+                            "content": raw_messages[last_user_idx]["content"] + "\n\n" + slot_note,
                         }
                     else:
                         raw_messages.append({"role": "user", "content": slot_note})

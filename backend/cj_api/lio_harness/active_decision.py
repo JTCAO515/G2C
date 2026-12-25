@@ -431,8 +431,8 @@ class EntityRefSnapshot:
         updated = []
         for item in self.refs:
             matched = (
-                (isinstance(ref_id_or_index, int) and item.index == ref_id_or_index)
-                or (isinstance(ref_id_or_index, str) and item.ref_id == ref_id_or_index)
+                (type(ref_id_or_index) is int and item.index == ref_id_or_index)
+                or (type(ref_id_or_index) is str and item.ref_id == ref_id_or_index)
             )
             if matched:
                 updated.append(

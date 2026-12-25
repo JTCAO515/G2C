@@ -668,6 +668,8 @@ def compute_stratified_ht_audit(
         raise ValueError("stratum sample sizes must satisfy 0 <= n_h <= N_h")
     if not (0 <= x_pass <= n_pass) or not (0 <= x_fail <= n_fail):
         raise ValueError("stratum true-pass counts must satisfy 0 <= x_h <= n_h")
+    if not (isinstance(alpha, (int, float)) and not isinstance(alpha, bool) and math.isfinite(alpha) and 0.0 < alpha < 1.0):
+        raise ValueError("alpha must be strictly between 0 and 1")
     if (N_pass > 0 and n_pass == 0) or (N_fail > 0 and n_fail == 0):
         raise ValueError("every non-empty stratum requires n_h >= 1 for unbiased Horvitz-Thompson estimation")
 
@@ -775,7 +777,12 @@ def compute_discordant_pair_audit(
     for cell in valid_cells:
         entry = strata.get(cell) or {}
         N_g = int(entry.get("N_g", 0))
-        diffs = [float(v) for v in (entry.get("diffs") or ())]
+        raw_diffs = entry.get("diffs") or ()
+        diffs: list[float] = []
+        for v in raw_diffs:
+            if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(float(v)):
+                raise ValueError(f"invalid non-finite or boolean diff value in stratum {cell}")
+            diffs.append(float(v))
         n_g = len(diffs)
         if N_g < 0 or n_g > N_g:
             raise ValueError(f"invalid stratum {cell}: N_g={N_g}, n_g={n_g}")
@@ -795,13 +802,14 @@ def compute_discordant_pair_audit(
                 var_hat += (w_g ** 2) * (1.0 - n_g / N_g) * (s2 / n_g)
         cell_stats[cell] = {"N_g": N_g, "n_g": n_g, "mean_d": round(mean_d, 6)}
     se = math.sqrt(max(0.0, var_hat)) if var_defined else None
+    z95 = 1.959963984540054
     return {
         "method": "stratified_discordant_pair_delta",
         "N": total_N,
         "delta_hat": round(delta_hat, 6),
         "se_hat": round(se, 6) if se is not None else None,
-        "ci95_low": round(delta_hat - 1.96 * se, 6) if se is not None else None,
-        "ci95_high": round(delta_hat + 1.96 * se, 6) if se is not None else None,
+        "ci95_low": round(max(-1.0, delta_hat - z95 * se), 6) if se is not None else None,
+        "ci95_high": round(min(1.0, delta_hat + z95 * se), 6) if se is not None else None,
         "strata": cell_stats,
     }
 
@@ -815,6 +823,10 @@ def evaluate_paired_release_gate(
 ) -> dict[str, Any]:
     """Tri-state paired release gate (`pass` / `fail` / `insufficient_evidence`) requiring agreement between
     exact two-sided McNemar and scenario-clustered paired bootstrap (prevents N=40 4W/0L false-pass; GPT §4.7)."""
+    if not (isinstance(alpha, (int, float)) and not isinstance(alpha, bool) and math.isfinite(alpha) and 0.0 < alpha < 1.0):
+        raise ValueError("alpha must be strictly between 0 and 1")
+    if cluster_ids is not None and len(cluster_ids) != len(pairs):
+        raise ValueError("cluster_ids length must match pairs length")
     mcnemar = exact_paired_mcnemar(pairs, alpha=alpha)
     obs = [
         {"cluster_id": (cluster_ids[i] if cluster_ids is not None else f"pair_{i}"), "a": 1.0 if a else 0.0, "b": 1.0 if b else 0.0}

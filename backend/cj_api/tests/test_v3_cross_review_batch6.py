@@ -168,7 +168,7 @@ class Zone4TripAndScopeEpochContextTests(unittest.TestCase):
         snap_after = snap.tombstone(1, new_scope_epoch=2)
         ctx_after = self._assemble_turn(['Day 1: Forbidden City'], epoch=2, tail=True, entity_refs=snap_after)
         self.assertNotEqual(ctx_before.prefix_key(), ctx_after.prefix_key())
-        self.assertIn('ref_1 (hotel): [removed]', ctx_after.messages[-1]['content'])
+        self.assertIn('ref_1 (hotel): ［removed］', ctx_after.messages[-1]['content'])
         self.assertNotIn('Rosewood', ctx_after.messages[-1]['content'])
 
 

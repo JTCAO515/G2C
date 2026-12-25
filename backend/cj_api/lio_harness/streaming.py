@@ -128,18 +128,30 @@ def _max_risk(*levels):
     return best
 
 
+NO_THINK_SAFE_INTENTS = frozenset(('weather', 'city_transport'))
+
+
 def _card_domain(card):
-    key = getattr(card, 'key', '') or ''
+    """Resolve FactCard domain from dotted key, hyphenated key (e.g. 'entry-rules'), `kind`, or `domain`."""
+    kind = (getattr(card, 'kind', '') or '').casefold()
+    if kind in HIGH_RISK_FACT_DOMAINS:
+        return kind
+    domain = (getattr(card, 'domain', '') or '').casefold()
+    if domain in HIGH_RISK_FACT_DOMAINS:
+        return domain
+    key = (getattr(card, 'key', '') or '').casefold()
     if '.' in key:
-        return key.split('.', 1)[0].casefold()
-    return (getattr(card, 'domain', '') or '').casefold()
+        return key.split('.', 1)[0]
+    if '-' in key:
+        return key.split('-', 1)[0]
+    return domain or kind
 
 
 def turn_risk_level(route, state=None, *, gate=None, cards=(), visual_input=None):
     """Monotonic Risk Plane (R0..R3) decoupled from intent routing.
 
-    Emission safety depends on injected fact domains, active safety profile, visual input, and write intents —
-    never solely on regex route labels (Opus §2.3 / GPT §2.2).
+    Emission safety depends on injected fact domains, active safety profile, visual input, intent effort/risk,
+    and write intents — never solely on regex route labels (Opus §2.3 / GPT §2.2 + P1-2 fix).
     """
     level = RISK_R0
     intent = getattr(route, 'intent', None)
@@ -147,10 +159,18 @@ def turn_risk_level(route, state=None, *, gate=None, cards=(), visual_input=None
         return RISK_R3
     if intent.key in R3_INTENTS or intent.channel in ('fixed', 'fixed_only'):
         level = _max_risk(level, RISK_R3)
-    elif intent.key in R2_INTENTS or intent.contract in HIGH_RISK_CONTRACTS:
+    elif (
+        intent.key in R2_INTENTS
+        or intent.contract in HIGH_RISK_CONTRACTS
+        or getattr(intent, 'risk', None) == 'high'
+        or getattr(intent, 'effort', 'low') != 'low'
+    ):
         level = _max_risk(level, RISK_R2)
     elif intent.key in R1_READ_ONLY_INTENTS:
         level = _max_risk(level, RISK_R1)
+    elif intent.key not in ('about_lio', 'general'):
+        # Unknown/unclassified intent fails closed to R2 rather than silently R0.
+        level = _max_risk(level, RISK_R2)
     if gate is not None:
         if gate.risk is not None:
             level = _max_risk(level, RISK_R3)
@@ -171,7 +191,9 @@ def turn_risk_level(route, state=None, *, gate=None, cards=(), visual_input=None
 def no_think_admissible(route, state=None, *, gate=None, cards=(), visual_input=None, locale='en'):
     """Strict fail-closed allowlist for `thinking=disabled` (D = L ∧ I ∧ R ∧ S ∧ F ∧ V ∧ ¬H).
 
-    Any unknown or unverified dimension evaluates to False so turns default safely to `thinking=low`.
+    Requires verified locale (zh/en), explicit low-risk single-turn read-only intent allowlist (`weather`,
+    `city_transport`), low effort, no missing slots, no multi-turn history (`¬H`), no decision posture,
+    and risk below R2.
     """
     norm_locale = (locale or '').split('-', 1)[0].casefold()
     if norm_locale not in NO_THINK_VERIFIED_LOCALES:
@@ -179,9 +201,15 @@ def no_think_admissible(route, state=None, *, gate=None, cards=(), visual_input=
     intent = getattr(route, 'intent', None)
     if intent is None or intent.channel != 'model':
         return False
+    if intent.key not in NO_THINK_SAFE_INTENTS:
+        return False
+    if getattr(intent, 'effort', 'low') != 'low' or getattr(intent, 'risk', None) == 'high':
+        return False
     if getattr(route, 'missing', ()):
         return False
     if getattr(route, 'posture', None) == 'decide':
+        return False
+    if state is not None and getattr(state, 'history', ()):
         return False
     risk = turn_risk_level(route, state, gate=gate, cards=cards, visual_input=visual_input)
     if RISK_ORDER[risk] >= RISK_ORDER[RISK_R2]:

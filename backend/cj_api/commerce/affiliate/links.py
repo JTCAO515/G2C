@@ -200,14 +200,21 @@ def _load_official_only_rules() -> tuple[OfficialVenueRule, ...]:
         vid = str(item.get('id') or '').strip()
         if not vid or vid in by_id:
             continue
-        names = item.get('names') or {}
+        names = item.get('name') or item.get('names') or {}
+        if not isinstance(names, dict):
+            names = {}
         name_zh = str(names.get('zh') or vid).strip()
         name_en = str(names.get('en') or name_zh).strip()
-        official = item.get('official') or {}
-        url = str(official.get('url') or '').strip()
-        if not url:
-            sources = item.get('sources') or ()
-            url = str(sources[0]).strip() if sources else ''
+        official = item.get('official_channel') or item.get('official') or {}
+        if not isinstance(official, dict):
+            official = {}
+        candidate_urls = [official.get('url'), *(item.get('sources') or ())]
+        url = ''
+        for raw_candidate in candidate_urls:
+            cand = str(raw_candidate or '').strip()
+            if cand.startswith('https://'):
+                url = cand
+                break
         if not url:
             continue
         kw_list: list[str] = []
@@ -216,8 +223,8 @@ def _load_official_only_rules() -> tuple[OfficialVenueRule, ...]:
             if text and text not in kw_list:
                 kw_list.append(text)
         hosts: set[str] = set()
-        for raw_u in (url, *(item.get('sources') or ())):
-            host = (urlparse(str(raw_u)).hostname or '').casefold()
+        for raw_u in candidate_urls:
+            host = (urlparse(str(raw_u or '')).hostname or '').casefold()
             if host and host not in _GENERIC_GOV_HOSTS:
                 hosts.add(host)
                 if host.startswith('www.'):

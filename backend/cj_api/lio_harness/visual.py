@@ -10,6 +10,7 @@ Supports `image_crop`, `barcode`, and `manual_quote` structured Scan payloads ac
 Pure and regex-free (respects the `lio_harness` single-table rule).
 """
 from dataclasses import dataclass
+import unicodedata
 
 from . import cards as catalogue
 from .data import VisualInput
@@ -50,6 +51,10 @@ class SanitizedOcrResult:
     stripped_injection_lines: int = 0
 
 
+def _is_ascii_alnum(ch: str) -> bool:
+    return ch.isascii() and ch.isalnum()
+
+
 def _is_hex_32(token: str) -> bool:
     """#3663 exemption: 32-char hexadecimal IDs (UUIDs/hashes) are never treated as cards/phones."""
     return len(token) == 32 and all(ch in _HEX_CHARS for ch in token)
@@ -78,6 +83,10 @@ def _cn_mobile_valid(digits: str) -> bool:
     return len(digits) == 11 and digits[0] == '1' and digits[1] in '3456789' and digits.isdigit()
 
 
+def _intl_phone_valid(span: str, digits: str) -> bool:
+    return span.startswith('+') and 9 <= len(digits) <= 15 and digits[0] != '0'
+
+
 def _passport_valid(token: str) -> bool:
     if not (8 <= len(token) <= 10) or not token.isascii() or _is_hex_32(token):
         return False
@@ -86,6 +95,22 @@ def _passport_valid(token: str) -> bool:
         letters += 1
     digits = token[letters:]
     return 1 <= letters <= 2 and 7 <= len(digits) <= 8 and digits.isdigit()
+
+
+def _normalize_ocr_unicode(text: str) -> str:
+    """NFKC-normalize and strip invisible format/control chars (Cc/Cf except newlines) BEFORE marker checks
+    so zero-width / full-width evasion cannot bypass prompt-injection filtering (P1-5 fix)."""
+    out = []
+    for ch in text:
+        if ch in '\n\r':
+            out.append(ch)
+            continue
+        cat = unicodedata.category(ch)
+        if cat in ('Cc', 'Cf'):
+            continue
+        out.append(ch)
+    nfkc = unicodedata.normalize('NFKC', ''.join(out))
+    return ''.join(ch for ch in nfkc if ch in '\n\r' or unicodedata.category(ch) not in ('Cc', 'Cf'))
 
 
 def _split_clauses_pure(text: str) -> list[str]:
@@ -113,50 +138,62 @@ def _has_card_cue(text: str, start: int) -> bool:
 
 
 def _scrub_numeric_runs(text: str, redactions: list[str]) -> str:
-    """Scrub Luhn card numbers (plus cued 13–19 digit non-Luhn debit cards), CN 18-char IDs, and CN mobile numbers."""
+    """Scrub Luhn/cued card numbers, CN 18-char IDs (contiguous or spaced), CN mobiles, and +intl phones.
+    Never merges decimal prices ('.' is not a phone/card separator), preserves 13-digit EAN-13 retail
+    barcodes (690-699) unless card-cued, and preserves CJK-prefixed 32-hex IDs (#3663)."""
     out = []
     i = 0
     n = len(text)
     while i < n:
         ch = text[i]
-        # Skip 32-hex IDs untouched (#3663).
-        if ch in _HEX_CHARS and (i == 0 or not text[i - 1].isalnum()):
+        # Skip 32-hex IDs untouched (#3663), including immediately after CJK characters (ASCII alnum boundary).
+        if ch in _HEX_CHARS and (i == 0 or not _is_ascii_alnum(text[i - 1])):
             j = i
             while j < n and text[j] in _HEX_CHARS:
                 j += 1
-            if j - i == 32 and (j == n or not text[j].isalnum()):
+            if j - i == 32 and (j == n or not _is_ascii_alnum(text[j])):
                 out.append(text[i:j])
                 i = j
                 continue
         if ch.isdigit() or (ch == '+' and i + 1 < n and text[i + 1].isdigit()):
             j = i + 1
-            while j < n and (text[j].isdigit() or text[j] in ' -.'):
+            while j < n and (text[j].isdigit() or text[j] in ' -'):
                 j += 1
             # Trim trailing separators.
             end = j
-            while end > i and text[end - 1] in ' -.':
+            while end > i and text[end - 1] in ' -':
                 end -= 1
             span = text[i:end]
             digits = ''.join(c for c in span if c.isdigit())
-            # Also peek if this is an 18-char CN ID ending in X/x.
-            if end < n and text[end] in 'Xx' and (end + 1 == n or not text[end + 1].isalnum()):
-                cand = span + text[end]
-                if len(cand) == 18 and _cn_id_valid(cand):
+            # 18-char CN ID (contiguous or spaced) ending in X/x.
+            if end < n and text[end] in 'Xx' and (end + 1 == n or not _is_ascii_alnum(text[end + 1])):
+                cand_digits = digits + text[end]
+                if len(cand_digits) == 18 and _cn_id_valid(cand_digits):
                     out.append('***')
                     redactions.append('cn_id')
                     i = end + 1
                     continue
-            if len(digits) == 18 and span.isdigit() and _cn_id_valid(digits):
+            if len(digits) == 18 and _cn_id_valid(digits):
                 out.append('***')
                 redactions.append('cn_id')
                 i = end
                 continue
-            if _luhn_valid(digits) or (13 <= len(digits) <= 19 and digits[0] in '23456' and _has_card_cue(text, i)):
+            cued_card = _has_card_cue(text, i)
+            is_ean13_cn = len(digits) == 13 and digits.startswith('69') and not cued_card
+            if not is_ean13_cn and (
+                (_luhn_valid(digits) and (len(digits) >= 15 or cued_card))
+                or (13 <= len(digits) <= 19 and digits[0] in '23456' and cued_card)
+            ):
                 out.append('***')
                 redactions.append('card')
                 i = end
                 continue
             if _cn_mobile_valid(digits) and (span.startswith('+') or len(digits) == 11 or span.startswith('86')):
+                out.append('***')
+                redactions.append('phone')
+                i = end
+                continue
+            if _intl_phone_valid(span, digits):
                 out.append('***')
                 redactions.append('phone')
                 i = end
@@ -204,9 +241,10 @@ def sanitize_screen_ocr(text: str | None) -> SanitizedOcrResult:
     """Deterministically scrub PII (card/CN-ID/phone/passport/email) and indirect prompt-injection lines from OCR."""
     if not isinstance(text, str) or not text.strip():
         return SanitizedOcrResult(text='', redactions=(), stripped_injection_lines=0)
+    normalized = _normalize_ocr_unicode(text)
     kept_clauses = []
     stripped_count = 0
-    for clause in _split_clauses_pure(text):
+    for clause in _split_clauses_pure(normalized):
         folded = ' '.join(clause.casefold().split())
         if any(marker in folded for marker in _INJECTION_MARKERS):
             stripped_count += 1

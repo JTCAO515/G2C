@@ -21,7 +21,7 @@ registerHooks({
 });
 
 const { validateFictionalizedCasePayload } = await import('../lib/v2/triage.ts');
-const { computeStratifiedHtAudit, evaluatePairedReleaseGate } = await import('../lib/v2/calibration.ts');
+const { computeDiscordantPairAudit, computeStratifiedHtAudit, evaluatePairedReleaseGate } = await import('../lib/v2/calibration.ts');
 
 test('jtadmin g2c-liolab-fictionalized-case.1 emitter payload imports cleanly into TS triage validator (BUG-7)', () => {
   const now = new Date('2026-12-26T04:00:00Z');
@@ -86,4 +86,53 @@ test('TS evaluatePairedReleaseGate blocks N=40 4W/0L bootstrap-vs-McNemar contra
   const g6 = evaluatePairedReleaseGate(pairs6);
   assert.equal(g6.mcnemar.significant, true);
   assert.equal(g6.verdict, 'pass');
+});
+
+test('TS P1-3 & P2-3 self-review fixes: raw attestation PII, spoofed replacement, discordant pair parity, validation', () => {
+  const now = new Date('2026-12-26T04:00:00Z');
+  const base = {
+    schema_version: 'g2c-liolab-fictionalized-case.1',
+    case_id: 'fc_p13_ts',
+    cluster_id: 'memory',
+    failure_mechanism: 'hallucination',
+    minimal_premise: 'premise',
+    turn_inputs: ['hello'],
+    expected_assertions: ['ok'],
+    source_review_expires_at: '2027-01-09T04:00:00Z',
+  };
+  const piiRes = validateFictionalizedCasePayload({
+    ...base,
+    fictionalized_attestation: {
+      attested: true,
+      confirmed_by: 'alice@example.com',
+      replaced_entities: { people: true, dates: true, venues: true, family_composition: true },
+    },
+  }, { now });
+  assert.equal(piiRes.ok, false);
+
+  const spoofRes = validateFictionalizedCasePayload({
+    ...base,
+    fictionalized_attestation: {
+      attested: true,
+      replaced_entities: { people: false, dates: true, venues: true, family_composition: true },
+    },
+    replacement_confirmation: {
+      people_replaced: true,
+      dates_replaced: true,
+      venues_replaced: true,
+      household_composition_replaced: true,
+    },
+  }, { now });
+  assert.equal(spoofRes.ok, false);
+
+  const disc = computeDiscordantPairAudit({
+    PP: { N_g: 90, diffs: [0, 0, 0] },
+    PF: { N_g: 10, diffs: [-1, -1, 0, 0] },
+    FP: { N_g: 15, diffs: [1, 1, 1, 0, 0] },
+    FF: { N_g: 5, diffs: [0, 0] },
+  });
+  assert.equal(disc.N, 120);
+  assert.ok(Math.abs(disc.delta_hat - ((15 * 0.6 - 10 * 0.5) / 120)) < 1e-5);
+  assert.throws(() => computeStratifiedHtAudit({ NPass: 10, NFail: 10, nPass: 5, nFail: 5, xPass: 4, xFail: 1, alpha: 1.5 }));
+  assert.throws(() => evaluatePairedReleaseGate([[true, true], [false, true]], ['only-one']));
 });

@@ -396,9 +396,18 @@ _JTADMIN_REPLACED_ENTITY_MAP = (
 )
 
 
+_JTADMIN_ALLOWED_ATTESTATION_KEYS = frozenset((
+    "attested",
+    "replaced_entities",
+    "confirmed_by",
+    "attested_at",
+    "source_review_expires_at",
+))
+
+
 def _normalize_jtadmin_fictionalized_payload(payload: dict[str, Any]) -> dict[str, Any]:
     """Normalize jtadmin / HK ops_feedback_socket `g2c-liolab-fictionalized-case.1` exports into canonical
-    LioLab v2 shape without relaxing any fail-closed attestation, PII, or expiry check (BUG-7)."""
+    LioLab v2 shape without relaxing any fail-closed attestation, PII, or expiry check (BUG-7 / P1-3 fix)."""
     if "version" in payload or payload.get("schema_version") != FICTIONALIZED_CASE_SCHEMA_VERSION:
         return payload
     norm = dict(payload)
@@ -412,12 +421,24 @@ def _normalize_jtadmin_fictionalized_payload(payload: dict[str, Any]) -> dict[st
         norm["turns"] = payload["turn_inputs"]
     att = payload.get("fictionalized_attestation")
     if isinstance(att, dict):
+        unknown_att = sorted(set(att) - _JTADMIN_ALLOWED_ATTESTATION_KEYS)
+        if unknown_att:
+            raise ValueError(f"fictionalized_attestation_unknown_field:{','.join(unknown_att)}")
         norm["fictionalized_attestation"] = att.get("attested") is True
         replaced = att.get("replaced_entities")
-        if "replacement_confirmation" not in norm and isinstance(replaced, dict):
-            norm["replacement_confirmation"] = {
+        if isinstance(replaced, dict):
+            derived = {
                 dst: (replaced.get(src) is True) for src, dst in _JTADMIN_REPLACED_ENTITY_MAP
             }
+            existing_rep = payload.get("replacement_confirmation")
+            if isinstance(existing_rep, dict):
+                # Reject spoofed top-level replacement_confirmation contradicting replaced_entities.
+                for dst, val in derived.items():
+                    if existing_rep.get(dst) is not val:
+                        raise ValueError("replacement_confirmation_conflict_with_attestation")
+            norm["replacement_confirmation"] = derived
+        elif "replacement_confirmation" in norm:
+            raise ValueError("fictionalized_attestation_missing_replaced_entities")
     return norm
 
 
@@ -436,17 +457,20 @@ def validate_fictionalized_case_payload(
       (`people_replaced`, `dates_replaced`, `venues_replaced`, `household_composition_replaced`)
     - `source_review_expires_at` valid ISO-8601 date/timestamp in [0, 30] days
     - Zero forbidden raw fields (`raw_transcript`, `saved_memory`, etc.) anywhere in payload
-    - Zero unredacted PII
+    - Zero unredacted PII (checked on BOTH raw and normalized payloads)
     - Distilled fields: `failure_mechanism`, `minimal_preconditions`, `turns`,
       `expected_assertions`, `scenario_family`
     """
     if not isinstance(raw_payload, dict):
         raise ValueError("Payload must be a JSON object")
 
-    # Reject forbidden real-user fields first even if version or other fields are malformed.
+    # Reject forbidden real-user fields and raw PII BEFORE normalization so nothing can be stripped past checks.
     forbidden_raw = find_forbidden_raw_fields(raw_payload)
     if forbidden_raw:
         raise ValueError(f"forbidden_raw_field:{','.join(forbidden_raw)}")
+    raw_pii = find_pii_kinds(raw_payload)
+    if raw_pii:
+        raise ValueError(f"pii_detected:{','.join(raw_pii)}")
 
     payload = _normalize_jtadmin_fictionalized_payload(raw_payload)
 

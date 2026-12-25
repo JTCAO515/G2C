@@ -203,7 +203,7 @@ def _situational_lines(request, state):
     if entity_refs is not None and hasattr(entity_refs, 'context_summary'):
         summary = entity_refs.context_summary()
         if summary:
-            lines.append(summary)
+            lines.append(_safe_situational_text(summary, mask_pii=False))
     return lines
 
 

@@ -16,16 +16,48 @@ _audit = logging.getLogger('cj_usage.audit')
 
 
 def _default_plan_facts(today=None):
-    """Best-effort cj_fact attraction booking/closed facts adapter for JourneyOps plan_check (Batch 5)."""
+    """Build a real `plan_facts(topic, subject) -> FactValues | None` callable for `cj_feasibility.plan_check`
+    backed by `cj_fact.card_lookup.card_for_place` and `cj_fact.card.values_on` (P0-3 fix)."""
     try:
-        from cj_trip.local_reminder_read import rule_facts
+        from cj_fact.card import values_on
+        from cj_fact.card_lookup import card_for_place
+        from cj_feasibility.plan_check import FactValues
         if today is None:
             from datetime import datetime
             from zoneinfo import ZoneInfo
             today = datetime.now(ZoneInfo('Asia/Shanghai')).date()
-        return rule_facts(today)
     except Exception:
         return None
+
+    def lookup_facts(topic, subject):
+        if topic not in ('hours', 'booking', 'closed') or not isinstance(subject, dict):
+            return None
+        city = subject.get('city')
+        if isinstance(city, dict):
+            city = city.get('name') or city.get('en') or city.get('zh') or city.get('adcode')
+        place = subject.get('place') if isinstance(subject.get('place'), dict) else {}
+        names = [
+            subject.get('title'),
+            subject.get('name'),
+            place.get('name_zh'),
+            place.get('name_en'),
+            place.get('name'),
+        ]
+        names = [n for n in names if isinstance(n, str) and n.strip()]
+        if not names:
+            return None
+        try:
+            card = card_for_place(city, *names)
+            if card is None:
+                return None
+            vals = values_on(card, today)
+            if not vals:
+                return None
+            return FactValues(key=card.key, values=dict(vals))
+        except Exception:
+            return None
+
+    return lookup_facts
 
 
 def _ops(database, scope, *, observed_records=None, today=None):
@@ -228,10 +260,21 @@ def edit_trip(database, run, call, request, state, *, ops=_ops, mask=None):
             # Once submitted the turn must never fall back to the old chain.
             run.begun += 1
             status = perform(port, action)
+        def _conflict_suffix():
+            raw = port.last_conflict_lines(locale=getattr(request, 'locale', 'zh')) if hasattr(port, 'last_conflict_lines') else ()
+            if not (isinstance(raw, tuple) and raw):
+                return ''
+            safe_lines = [
+                ' '.join((line if mask is None else mask(line)).split())
+                for line in raw
+                if isinstance(line, str) and line.strip()
+            ]
+            return ('\n' + '\n'.join(f'! {line}' for line in safe_lines)) if safe_lines else ''
+
         if status.state == 'proposed' and (ask_replace or len(unnamed) >= 2):
             replaced = _replaced_user_items(journeys, 'trip-ops-' + action.key[:32], mask=mask)
             if len(replaced) >= 2:
-                return ToolResult(proposed_replacing(replaced))
+                return ToolResult(proposed_replacing(replaced) + _conflict_suffix())
     except CompositionUnavailable as error:
         _failed('edit', error)   # raised before anything is stored (0073 not applied)
         return ToolResult(UNAVAILABLE, ok=False)
@@ -239,10 +282,7 @@ def edit_trip(database, run, call, request, state, *, ops=_ops, mask=None):
         _failed('edit', error)
         return ToolResult(UNKNOWN, ok=False)
     if status.state == 'proposed':
-        conflicts = port.last_conflict_lines() if hasattr(port, 'last_conflict_lines') else ()
-        if isinstance(conflicts, tuple) and conflicts:
-            return ToolResult(PROPOSED + '\n' + '\n'.join(f'! {line}' for line in conflicts))
-        return ToolResult(PROPOSED)
+        return ToolResult(PROPOSED + _conflict_suffix())
     if status.state == 'done':
         return ToolResult(ACCEPTED)
     if status.state == 'failed':

@@ -46,28 +46,67 @@ class TripSavePort:
         if self.journey.scope != trip_scope_for(owner) or self.journey.needs_scope not in (None, needs_scope_for(owner)):
             raise Denied('trip_save scope mismatch')
 
-    def last_conflict_lines(self) -> tuple[str, ...]:
-        """Return deterministic code-formatted feasibility conflict lines from the most recent propose() result."""
+    def last_conflict_lines(self, *, locale: str = 'zh') -> tuple[str, ...]:
+        """Return deterministic code-formatted feasibility conflict lines from the most recent propose() result.
+
+        Supports real `JourneyOps.plan_feasibility()` dicts (`{'state': 'checked', 'findings': (Finding(level='conflict'),),
+        'notes': {'zh': ..., 'en': ...}, 'model_lines': ...}`) as well as object-style feasibility stubs.
+        """
         if not self._feasibility_box:
             return ()
         feas = self._feasibility_box[-1]
         if feas is None:
             return ()
-        findings = getattr(feas, 'findings', ()) or ()
-        lines: list[str] = []
-        has_conflict = False
+        is_dict = isinstance(feas, dict)
+        findings = (feas.get('findings') if is_dict else getattr(feas, 'findings', None)) or ()
+        notes_map = (feas.get('notes') if is_dict else getattr(feas, 'notes', None))
+        model_lines = (feas.get('model_lines') if is_dict else getattr(feas, 'model_lines', None)) or ()
+
+        conflict_findings = []
         for finding in findings:
-            severity = getattr(finding, 'severity', None) or (finding.get('severity') if isinstance(finding, dict) else None)
-            code = getattr(finding, 'code', None) or (finding.get('code') if isinstance(finding, dict) else None)
-            if str(severity).upper() == 'CONFLICT' or code in ('closed_on_date', 'after_last_service', 'window_conflict', 'overlap'):
-                has_conflict = True
-                note = getattr(finding, 'message', None) or getattr(finding, 'detail', None) or str(code or 'conflict')
+            f_is_dict = isinstance(finding, dict)
+            level = (finding.get('level') if f_is_dict else getattr(finding, 'level', None))
+            severity = (finding.get('severity') if f_is_dict else getattr(finding, 'severity', None))
+            code = (finding.get('code') if f_is_dict else getattr(finding, 'code', None))
+            is_conflict = (
+                str(level or '').casefold() == 'conflict'
+                or str(severity or '').upper() == 'CONFLICT'
+                or code in ('closed_on_date', 'closed_weekday', 'after_last_service', 'window_conflict', 'overlap')
+            )
+            if is_conflict:
+                conflict_findings.append(finding)
+
+        if not conflict_findings:
+            return ()
+
+        lines: list[str] = []
+        # 1. Prefer real localized notes from JourneyOps.plan_feasibility()['notes'][lang] when present.
+        if isinstance(notes_map, dict):
+            lang = 'zh' if str(locale or '').casefold().startswith('zh') else 'en'
+            for note in (notes_map.get(lang) or notes_map.get('en') or notes_map.get('zh') or ()):
                 clean = ' '.join(str(note).split())[:160]
                 if clean and clean not in lines:
                     lines.append(clean)
-        if has_conflict and not lines:
-            for ml in (getattr(feas, 'model_lines', ()) or ()):
+        # 2. Fall back to model_lines (real JourneyOps check output).
+        if not lines and model_lines:
+            for ml in model_lines:
                 clean = ' '.join(str(ml).split())[:160]
+                if clean and clean not in lines:
+                    lines.append(clean)
+        # 3. Fall back to finding message/detail or check:code.
+        if not lines:
+            for finding in conflict_findings:
+                f_is_dict = isinstance(finding, dict)
+                msg = (
+                    (finding.get('message') or finding.get('detail'))
+                    if f_is_dict
+                    else (getattr(finding, 'message', None) or getattr(finding, 'detail', None))
+                )
+                if not msg:
+                    chk = finding.get('check') if f_is_dict else getattr(finding, 'check', None)
+                    cd = finding.get('code') if f_is_dict else getattr(finding, 'code', None)
+                    msg = f'{chk}:{cd}' if (chk and cd) else str(cd or chk or 'conflict')
+                clean = ' '.join(str(msg).split())[:160]
                 if clean and clean not in lines:
                     lines.append(clean)
         return tuple(lines[:4])
