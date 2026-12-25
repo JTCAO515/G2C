@@ -21,6 +21,12 @@ Disallow: /api/
 Disallow: /chat
 Disallow: /login
 
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /chat
+Disallow: /login
+
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /api/
@@ -39,7 +45,25 @@ Disallow: /api/
 Disallow: /chat
 Disallow: /login
 
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /chat
+Disallow: /login
+
 User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /chat
+Disallow: /login
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /chat
+Disallow: /login
+
+User-agent: Google-Extended
 Allow: /
 Disallow: /api/
 Disallow: /chat

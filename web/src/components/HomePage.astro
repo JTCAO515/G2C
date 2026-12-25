@@ -9,6 +9,7 @@ import TrustAndBoundaries from './TrustAndBoundaries.astro';
 import EarlyAccessAndFaq from './EarlyAccessAndFaq.astro';
 import Footer from './Footer.astro';
 import { COPY } from '../data/locales';
+import { PAIN_POINT_FAQS } from '../data/hero-demo';
 import { LOCALES, alternateLinksForHome, buildHomeJsonLd, canonicalUrl, type LocaleCode } from '../data/seo';
 
 interface Props {
@@ -17,13 +18,15 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = COPY[locale];
+const extraFaqs = PAIN_POINT_FAQS[locale];
+const allFaqs = [...copy.faq.items, ...extraFaqs];
 const canonical = canonicalUrl(LOCALES[locale].path);
 const alternates = alternateLinksForHome();
 const jsonLd = buildHomeJsonLd({
   locale,
   title: copy.seo.title,
   description: copy.seo.description,
-  faqs: copy.faq.items,
+  faqs: allFaqs,
 });
 ---
 <BaseLayout
@@ -44,7 +47,7 @@ const jsonLd = buildHomeJsonLd({
     <InteractiveWorkbench copy={copy} />
     <ToolkitAndPicks copy={copy} />
     <TrustAndBoundaries copy={copy} />
-    <EarlyAccessAndFaq copy={copy} />
+    <EarlyAccessAndFaq copy={copy} extraFaqs={extraFaqs} />
   </main>
   <Footer copy={copy} />
 </BaseLayout>

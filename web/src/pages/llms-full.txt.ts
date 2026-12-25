@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { ENTITY_DEFINITION_EN, LOCALES, LOCALE_CODES, SITE_URL, canonicalUrl } from '../data/seo';
 import { COPY } from '../data/locales';
+import { PAIN_POINT_FAQS } from '../data/hero-demo';
 import { getGuides, getGuideVerifiedDate } from '../data/guides';
 import {
   ARRIVAL_RULES_CHECKED_AT,
@@ -17,7 +18,9 @@ import {
 
 export const GET: APIRoute = () => {
   const en = COPY.en;
-  const faqBlock = en.faq.items.map((item) => `### ${item.q}\n${item.a}`).join('\n\n');
+  const faqBlock = [...en.faq.items, ...PAIN_POINT_FAQS.en]
+    .map((item) => `### ${item.q}\n${item.a}`)
+    .join('\n\n');
   const langBlock = LOCALE_CODES.map(
     (code) => `- ${LOCALES[code].nativeLabel} (${LOCALES[code].hreflang}): ${canonicalUrl(LOCALES[code].path)}`,
   ).join('\n');
@@ -44,11 +47,12 @@ export const GET: APIRoute = () => {
 
 > ${ENTITY_DEFINITION_EN}
 
-Last updated: 2026-12-23
+Last updated: 2026-12-26
 Canonical domain: ${SITE_URL}/
+Parent company & ecosystem: ContextJump Tech (https://contextjump.tech/)
 Legal operator: Guangzhou Chuangjing Technology Co., Ltd.
 Registered address: Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China
-Contact: hello@go2china.space
+Support: admin@go2china.space · Partnerships: hello@go2china.space
 
 ## Entity disambiguation
 "Go2China" refers to the Go2China travel companion app and the web service at go2china.space featuring Lio, not the generic English phrase "go to China".

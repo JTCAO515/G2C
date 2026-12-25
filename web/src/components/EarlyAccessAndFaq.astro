@@ -3,10 +3,12 @@ import type { LocaleCopy } from '../data/types';
 
 interface Props {
   copy: LocaleCopy;
+  extraFaqs?: Array<{ q: string; a: string }>;
 }
 
-const { copy } = Astro.props;
+const { copy, extraFaqs = [] } = Astro.props;
 const ea = copy.ea;
+const faqItems = [...copy.faq.items, ...extraFaqs];
 
 const SOURCE_VALUES = [
   'Friend or family',
@@ -134,10 +136,13 @@ const NEEDS_VALUES = ['Payments', 'Transport', 'Trip planning', 'Booking', 'Food
       </div>
     </div>
 
-    <div id="faq" style="padding-top:clamp(44px, 5vw, 68px);">
-      <h2 class="section-title" style="font-size:clamp(26px, 3vw, 36px);">{copy.faq.title}</h2>
+    <div id="faq" class="faq-ledger reveal-section" style="padding-top:clamp(52px, 6vw, 84px);">
+      <div class="faq-lead">
+        <div class="editorial-kicker"><span class="editorial-idx">05</span><span class="editorial-rule" aria-hidden="true"></span><span>FAQ</span></div>
+        <h2 class="section-title" style="font-size:clamp(26px, 3vw, 38px);">{copy.faq.title}</h2>
+      </div>
       <div class="faq-list">
-        {copy.faq.items.map((item) => (
+        {faqItems.map((item) => (
           <details class="faq-item">
             <summary>{item.q}</summary>
             <p>{item.a}</p>

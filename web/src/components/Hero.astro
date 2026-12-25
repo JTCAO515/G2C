@@ -1,18 +1,59 @@
 ---
 import type { LocaleCopy } from '../data/types';
+import { HERO_DEMO_DATA } from '../data/hero-demo';
 
 interface Props {
   copy: LocaleCopy;
 }
 
 const { copy } = Astro.props;
+const demo = HERO_DEMO_DATA[copy.code];
+const orderedCards = demo.cardOrder.map((id) => demo.cards[id]);
 ---
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{copy.hero.eyebrow}</span>
+      <div class="editorial-kicker">
+        <span class="editorial-idx">{demo.eyebrowIndex}</span>
+        <span class="editorial-rule" aria-hidden="true"></span>
+        <span>{copy.hero.eyebrow}</span>
+      </div>
       <h1 class="hero-title">{copy.hero.title}</h1>
       <p class="hero-lede">{copy.hero.lede}</p>
+
+      <!-- Zero-login natural language prompt bar (Mindtrip / Layla inspired) -->
+      <div class="lio-prompt-shell" aria-label={demo.promptLabel}>
+        <div class="lio-prompt-form" id="lio-prompt-form" role="search" data-fallback-note={demo.fallbackNote} data-streaming-label={demo.streamingLabel} data-ready-label={demo.readyLabel}>
+          <img class="lio-prompt-avatar" src="/assets/g2c-logo.png" width="28" height="28" alt="" aria-hidden="true" />
+          <label class="sr" for="lio-prompt-input">{demo.promptLabel}</label>
+          <input
+            id="lio-prompt-input"
+            class="lio-prompt-input"
+            type="text"
+            placeholder={demo.promptPlaceholder}
+            autocomplete="off"
+            maxlength="120"
+          />
+          <button class="lio-prompt-send" id="lio-prompt-send" type="button" aria-label={demo.askBtn}>
+            <span>{demo.askBtn}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+          </button>
+        </div>
+        <div class="lio-prompt-chips" role="group" aria-label={demo.tryLabel}>
+          {orderedCards.map((card, idx) => (
+            <button
+              class="prompt-chip"
+              type="button"
+              data-prompt-chip={card.id}
+              data-prompt-text={card.promptText}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {card.chipLabel}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div class="hero-actions">
         <a class="btn btn-primary" href="#early-access">
           <span>{copy.hero.primaryCta}</span>
@@ -20,51 +61,113 @@ const { copy } = Astro.props;
         </a>
         <a class="btn btn-glass" href="/login">{copy.hero.secondaryCta}</a>
       </div>
-      <p class="hero-note"><span class="dot-ok" aria-hidden="true"></span>{copy.hero.note}</p>
-      <div class="hero-brand-line">
-        <img src="/assets/logo.webp" width="44" height="44" alt="Lio the lion-dance mascot for Go2China" />
-        <span>{copy.hero.definition}</span>
-      </div>
+      <p class="hero-note">
+        <span class="dot-ok" aria-hidden="true"></span>
+        <span>{copy.hero.note}</span>
+      </p>
+      <p class="hero-definition-line">{copy.hero.definition}</p>
     </div>
 
-    <div class="hero-stage">
+    <div class="hero-stage" id="hero-stage">
       <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-phone" aria-label="Interactive product preview">
+      <div class="hero-stack" aria-hidden="true">
+        <div class="hero-stack-back hero-stack-back--2"></div>
+        <div class="hero-stack-back hero-stack-back--1"></div>
+      </div>
+      <div class="hero-phone" aria-label="Interactive Lio card preview" data-active-card="itinerary">
         <div class="hero-stage-bar">
-          <div class="hero-stage-pills" role="tablist" aria-label="Preview mode">
-            <button class="hero-pill" type="button" role="tab" aria-selected="true" data-hero-tab="0">{copy.hero.tabDecide}</button>
-            <button class="hero-pill" type="button" role="tab" aria-selected="false" data-hero-tab="1">{copy.hero.tabDriver}</button>
+          <div class="hero-stage-pills" role="tablist" aria-label="Lio card mode">
+            {orderedCards.map((card, idx) => (
+              <button
+                class="hero-pill"
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                aria-controls={`hero-panel-${card.id}`}
+                data-hero-tab={card.id}
+              >
+                {card.tabLabel}
+              </button>
+            ))}
           </div>
-          <img class="hero-lio-avatar" src="/assets/g2c-logo.png" width="34" height="34" alt="Lio" />
+          <img class="hero-lio-avatar" src="/assets/g2c-logo.png" width="32" height="32" alt="Lio" />
         </div>
 
-        <article class="hero-card" role="tabpanel" data-hero-panel="0">
-          <img class="hero-card-art" src="/assets/v2/westlake-art.jpg" width="640" height="480" alt="Hangzhou West Lake watercolor illustration" fetchpriority="high" />
-          <span class="card-kicker">{copy.hero.decideKicker}</span>
-          <h3>{copy.hero.decideTitle}</h3>
-          <p>{copy.hero.decideSummary}</p>
-          <ul class="reason-list">
-            {copy.hero.decideReasons.map((reason) => (
-              <li><span class="ic" aria-hidden="true">✓</span><span>{reason}</span></li>
-            ))}
-          </ul>
-          <div class="tradeoff-box">{copy.hero.decideTradeoff}</div>
-          <div class="hero-card-footer">
-            <span>{copy.hero.decideMeta}</span>
-          </div>
-        </article>
+        <div class="lio-stream-bar" id="lio-stream-bar" aria-live="polite">
+          <span class="lio-stream-badge" id="lio-stream-badge">{demo.readyLabel}</span>
+          <p class="lio-stream-text" id="lio-stream-text">{orderedCards[0].streamLead}</p>
+        </div>
 
-        <article class="hero-card" role="tabpanel" data-hero-panel="1" hidden>
-          <div class="driver-preview-zh" lang="zh-CN">
-            <div class="driver-preview-label">{copy.hero.driverLabel}</div>
-            <p class="driver-preview-big">{copy.hero.driverBig}</p>
-            <p class="driver-preview-addr">{copy.hero.driverAddr}</p>
-            <div class="driver-preview-en" lang="en">{copy.hero.driverEn}</div>
-          </div>
-          <div class="hero-card-footer">
-            <span>{copy.hero.driverMeta}</span>
-          </div>
-        </article>
+        <div class="hero-card-deck">
+          {orderedCards.map((card, idx) => (
+            <article
+              class="hero-card"
+              id={`hero-panel-${card.id}`}
+              role="tabpanel"
+              data-hero-panel={card.id}
+              data-stream-lead={card.streamLead}
+              data-active={idx === 0 ? 'true' : 'false'}
+              hidden={idx !== 0}
+            >
+              {card.image && (
+                <img
+                  class="hero-card-art"
+                  src={card.image}
+                  width="640"
+                  height="480"
+                  alt={card.imageAlt || card.title}
+                  fetchpriority={idx === 0 ? 'high' : undefined}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                />
+              )}
+
+              <span class={`card-kicker kicker--${card.kickerTone}`}>{card.kicker}</span>
+              <h3>{card.title}</h3>
+              <p>{card.summary}</p>
+
+              {card.zhBig && (
+                <div class={`driver-preview-zh ${card.id === 'menu' ? 'menu-card-surface' : ''}`} lang="zh-CN">
+                  <p class="driver-preview-big">{card.zhBig}</p>
+                  {card.zhSub && <p class="driver-preview-addr">{card.zhSub}</p>}
+                  {card.enSub && <div class="driver-preview-en" lang={copy.code === 'zh' ? 'zh-CN' : copy.code}>{card.enSub}</div>}
+                </div>
+              )}
+
+              {card.stats && (
+                <div class="hero-stat-grid">
+                  {card.stats.map((st) => (
+                    <div class={`hero-stat hero-stat--${st.tone || 'neutral'}`}>
+                      <span class="hero-stat-label">{st.label}</span>
+                      <strong class="hero-stat-val">{st.value}</strong>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {card.bullets && (
+                <ul class="reason-list">
+                  {card.bullets.map((line) => (
+                    <li><span class="ic" aria-hidden="true">✓</span><span>{line}</span></li>
+                  ))}
+                </ul>
+              )}
+
+              {card.note && <div class="tradeoff-box">{card.note}</div>}
+
+              <div class="hero-card-footer">
+                <span>{card.meta}</span>
+                {card.actionHref && card.actionLabel && (
+                  <a class="hero-card-action" href={card.actionHref}>{card.actionLabel} <span aria-hidden="true">{copy.code === 'ar' ? '←' : '→'}</span></a>
+                )}
+                {card.openDriverModal && (
+                  <button class="hero-card-action hero-card-action--btn" type="button" data-open-driver-hero>
+                    {demo.openFullCardLabel} <span aria-hidden="true">{copy.code === 'ar' ? '←' : '→'}</span>
+                  </button>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </div>
   </div>
