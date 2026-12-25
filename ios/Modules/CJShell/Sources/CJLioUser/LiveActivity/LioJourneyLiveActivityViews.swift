@@ -197,8 +197,8 @@ public struct LioJourneyLockScreenBannerView: View {
         let accent = state.statusAccentColor(for: colorScheme)
         let badgeFG = state.badgeForegroundColor(for: colorScheme)
 
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            HStack(spacing: LioTheme.Spacing.xs) {
+        VStack(alignment: .leading, spacing: LioLiveActivityLayout.Spacing.xs) {
+            HStack(spacing: LioLiveActivityLayout.Spacing.xs) {
                 LioLiveActivitySealMark(colorScheme: colorScheme, size: 22)
                 Text(LioLiveActivityCopy.kindLabel(state.kind, language: state.language))
                     .font(.caption.weight(.semibold))
@@ -214,7 +214,7 @@ public struct LioJourneyLockScreenBannerView: View {
                         .lineLimit(1)
                 }
 
-                Spacer(minLength: LioTheme.Spacing.xs)
+                Spacer(minLength: LioLiveActivityLayout.Spacing.xs)
 
                 Text(state.statusBadgeText())
                     .font(.caption2.weight(.semibold))
@@ -226,7 +226,7 @@ public struct LioJourneyLockScreenBannerView: View {
                     .minimumScaleFactor(0.75)
             }
 
-            HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.sm) {
+            HStack(alignment: .firstTextBaseline, spacing: LioLiveActivityLayout.Spacing.sm) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(state.primaryTitle)
                         .font(.system(.title3, design: .serif).weight(.semibold))
@@ -245,7 +245,7 @@ public struct LioJourneyLockScreenBannerView: View {
                     }
                 }
 
-                Spacer(minLength: LioTheme.Spacing.xs)
+                Spacer(minLength: LioLiveActivityLayout.Spacing.xs)
 
                 metricReadout(color: accent)
             }
@@ -258,7 +258,7 @@ public struct LioJourneyLockScreenBannerView: View {
                 symbolName: state.resolvedSymbolName
             )
 
-            HStack(spacing: LioTheme.Spacing.sm) {
+            HStack(spacing: LioLiveActivityLayout.Spacing.sm) {
                 if state.kind != .visaStayCountdown && (state.remainingStayDays > 0 || state.isStayOverdue) {
                     Label {
                         Text(LioLiveActivityCopy.staySummary(for: state))
@@ -272,7 +272,7 @@ public struct LioJourneyLockScreenBannerView: View {
                     .foregroundStyle(state.isStayOverdue ? accent : inkSecondary)
                 }
 
-                Spacer(minLength: LioTheme.Spacing.xxs)
+                Spacer(minLength: LioLiveActivityLayout.Spacing.xxs)
 
                 Link(destination: state.deepLinkURL) {
                     HStack(spacing: 4) {
@@ -290,9 +290,9 @@ public struct LioJourneyLockScreenBannerView: View {
                 .accessibilityIdentifier("lio.live-activity.action-link")
             }
         }
-        .padding(.horizontal, LioTheme.Spacing.md)
-        .padding(.vertical, LioTheme.Spacing.sm)
-        .background(surface, in: RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+        .padding(.horizontal, LioLiveActivityLayout.Spacing.md)
+        .padding(.vertical, LioLiveActivityLayout.Spacing.sm)
+        .background(surface, in: RoundedRectangle(cornerRadius: LioLiveActivityLayout.cardCornerRadius, style: .continuous))
         .accessibilityElement(children: .contain)
         .accessibilityLabel(LioLiveActivityCopy.accessibilitySummary(for: state))
         .accessibilityHint(
@@ -414,7 +414,7 @@ public struct LioDynamicIslandExpandedContentView: View {
         let accent = state.statusAccentColor(for: .dark)
 
         VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.xs) {
+            HStack(alignment: .firstTextBaseline, spacing: LioLiveActivityLayout.Spacing.xs) {
                 Text(state.primaryTitle)
                     .font(.system(.headline, design: .serif).weight(.semibold))
                     .foregroundStyle(ink)

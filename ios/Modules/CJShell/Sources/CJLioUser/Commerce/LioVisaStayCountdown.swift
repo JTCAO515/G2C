@@ -184,6 +184,7 @@ struct LioVisaStayCountdownCard: View {
     var fixedNow: Date? = nil
     var defaultArrival: LioArrivalDay? = nil
     var defaults: UserDefaults = .standard
+    var expandTrigger: Int = 0
 
     @State private var arrivalDay: LioArrivalDay?
     @State private var policy: LioVisaStayPolicy = .visaFree30
@@ -230,6 +231,9 @@ struct LioVisaStayCountdownCard: View {
         }
         .accessibilityIdentifier("lio.visa-stay.card")
         .onAppear(perform: loadInitial)
+        .onChange(of: expandTrigger) { _, trigger in
+            if trigger > 0 { expanded = true }
+        }
     }
 
     private var headerLabel: some View {

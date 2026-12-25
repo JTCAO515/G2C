@@ -61,8 +61,11 @@ struct LioTripHome: View {
     @Environment(\.lioLocalSupportDraft) private var localSupportDraft
     @Environment(\.lioLocationConsent) private var locationConsent
     @Environment(\.lioConsentSessionIsCurrent) private var sessionIsCurrent
+    @Environment(\.lioJourneyLiveActivityController) private var liveActivityController
     /// The reminder card a notification opened (its `dedupe_key`).
     @State private var openedReminder: String?
+    @State private var visaStayExpandTrigger = 0
+    @State private var liveActivityScrollTarget: String?
     /// Fixed three-view state (`Today / Itinerary / Map`) kept across refreshes for the current trip & account.
     @State private var tabSession = LioTripsTabSession()
     /// Journey proposal change cards surfaced at the top level of `Itinerary`.
@@ -206,6 +209,31 @@ struct LioTripHome: View {
             get: { activeSegment },
             set: { tabSession.select($0) }
         )
+        let journeyActive = isJourneyTrip(list)
+        let projection = LioTripsTodayProjection.make(
+            checklist: list,
+            journeySnapshot: journeyActive ? journey?.visibleSnapshot : nil,
+            profileCityID: model.profile?.cityID,
+            hotel: effectiveHotel,
+            language: language
+        )
+        let defaultArrivalDay = list.arrival.flatMap {
+            LioArrivalDay(String(format: "%04d-%02d-%02d", $0.year, $0.month, $0.day))
+        }
+        let stayCountdown = liveStayCountdown(defaultArrival: defaultArrivalDay, nowDate: nowDate)
+        let nextMinutes = LioLiveJourneyHeroModel.minutesUntil(time: projection.nextStop?.time, now: nowDate, timeZone: timeZone)
+        let liveSnapshot = LioLiveActivitySnapshotBuilder.build(
+            phase: list.phase,
+            cityName: projection.activeCityName ?? currentCityName(),
+            nextStopNameZH: projection.nextStop?.nameZH,
+            nextStopNameEN: projection.nextStop?.nameEN,
+            nextStopTime: projection.nextStop?.time,
+            minutesUntilNextStop: nextMinutes,
+            arrivalTransitNumber: model.profile?.arrivalNumber,
+            stayCountdown: stayCountdown,
+            language: language,
+            now: nowDate
+        )
         return VStack(spacing: 0) {
             tripsHeader(list: list)
             LioTripsSegmentPicker(language: language, selection: segmentBinding)
@@ -221,6 +249,13 @@ struct LioTripHome: View {
         }
         .onAppear { syncTabSession(identity) }
         .onChange(of: identity) { _, next in syncTabSession(next) }
+        .task(id: liveActivitySyncKey(for: liveSnapshot)) {
+            await syncLiveActivity(liveSnapshot, now: nowDate)
+        }
+        .onChange(of: LioLiveActivityRoute.shared.pending, initial: true) { _, destination in
+            guard let destination else { return }
+            routeLiveActivityDestination(destination, list: list, projection: projection)
+        }
     }
 
     private func nonMapScrollContent(list: LioTripChecklist, activeSegment: LioTripsSegment, nowDate: Date) -> some View {
@@ -262,6 +297,16 @@ struct LioTripHome: View {
             .task(id: ReminderOpening(pending: LioReminderRoute.shared.pending, settled: reminderBoard?.settled ?? true,
                                       records: reminderBoard?.records.count ?? 0)) {
                 openReminder(proxy)
+            }
+            .onChange(of: liveActivityScrollTarget) { _, target in
+                guard let target else { return }
+                liveActivityScrollTarget = nil
+                Task { @MainActor in
+                    await Task.yield()
+                    withAnimation(reduceMotion ? nil : .easeOut(duration: 0.25)) {
+                        proxy.scrollTo(target, anchor: .top)
+                    }
+                }
             }
         }
     }
@@ -644,6 +689,7 @@ struct LioTripHome: View {
         if let number = model.profile?.arrivalNumber,
            let transit = LioFlightyTransitModel.infer(id: "arrival", description: number) {
             LioFlightyTransitBar(model: transit, language: language)
+                .id("lio.trip-home.arrival-transit")
         }
     }
 
@@ -667,7 +713,8 @@ struct LioTripHome: View {
         case .arrivalDay:
             liveJourneyHero(list: list, projection: projection, defaultArrivalDay: defaultArrivalDay, nowDate: nowDate)
             arrivalTransitBar()
-            LioVisaStayCountdownCard(language: language, fixedNow: fixedNow, defaultArrival: defaultArrivalDay)
+            LioVisaStayCountdownCard(language: language, fixedNow: fixedNow, defaultArrival: defaultArrivalDay, expandTrigger: visaStayExpandTrigger)
+                .id("lio.visa-stay.card")
             if tools.hotelStore != nil {
                 LioArrivalHotelCard(language: language, hotel: effectiveHotel.map(LioArrivalHotel.init(myHotel:)),
                                     showDriver: { sheet = .arrivalDriver }, chooseHotel: { path.append(.hotel) })
@@ -692,7 +739,8 @@ struct LioTripHome: View {
         case .inChina, .departureDay:
             liveJourneyHero(list: list, projection: projection, defaultArrivalDay: defaultArrivalDay, nowDate: nowDate)
             if case .departureDay = list.phase { arrivalTransitBar() }
-            LioVisaStayCountdownCard(language: language, fixedNow: fixedNow, defaultArrival: defaultArrivalDay)
+            LioVisaStayCountdownCard(language: language, fixedNow: fixedNow, defaultArrival: defaultArrivalDay, expandTrigger: visaStayExpandTrigger)
+                .id("lio.visa-stay.card")
             #if os(iOS)
             if LioRedesignFlags.current[.todayMap], let map = LioTodayMap(list: list, language: language) {
                 todayMapCard(map, nextStopName: projection.nextStop.map { nextDisplayName($0).primary })
@@ -720,7 +768,8 @@ struct LioTripHome: View {
                 liveJourneyHero(list: list, projection: projection, defaultArrivalDay: defaultArrivalDay, nowDate: nowDate)
                 arrivalTransitBar()
             }
-            LioVisaStayCountdownCard(language: language, fixedNow: fixedNow, defaultArrival: defaultArrivalDay)
+            LioVisaStayCountdownCard(language: language, fixedNow: fixedNow, defaultArrival: defaultArrivalDay, expandTrigger: visaStayExpandTrigger)
+                .id("lio.visa-stay.card")
             if list.hasTrip {
                 preTripCountdownHeader(list, daysToGo: daysToGo, cityName: projection.activeCityName)
                 if let now = list.now {
@@ -904,6 +953,7 @@ struct LioTripHome: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("lio.trip-home.now")
+        .id("lio.trip-home.now")
     }
 
     @ViewBuilder
@@ -1188,6 +1238,7 @@ struct LioTripHome: View {
         .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("lio.trip-home.now")
+        .id("lio.trip-home.now")
     }
 
     private func noTripCalmHeader(_ list: LioTripChecklist) -> some View {
@@ -1554,6 +1605,7 @@ struct LioTripHome: View {
         .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("lio.trips.itinerary.booked")
+        .id("lio.trips.itinerary.booked")
     }
 
     @ViewBuilder private func legacyItinerarySection(list: LioTripChecklist, journeyActive: Bool) -> some View {
@@ -2106,6 +2158,93 @@ struct LioTripHome: View {
         }
     }
 
+    private struct LiveActivitySyncKey: Equatable {
+        let content: LioJourneyLiveActivityContentState?
+        let hasController: Bool
+        let sessionCurrent: Bool
+    }
+
+    private func liveActivitySyncKey(for snapshot: LioJourneyLiveActivitySnapshot?) -> LiveActivitySyncKey {
+        LiveActivitySyncKey(
+            content: snapshot.map {
+                LioJourneyLiveActivityContentState(snapshot: LioJourneyLiveActivitySnapshot.redacted(
+                    kind: $0.kind,
+                    primaryTitle: $0.primaryTitle,
+                    secondarySubtitle: $0.secondarySubtitle,
+                    transitCode: $0.transitCode,
+                    progress: $0.progress,
+                    countdownTargetEpoch: $0.countdownTargetEpoch,
+                    countdownLabel: $0.countdownLabel,
+                    rawRemainingStayDays: $0.isStayOverdue ? -$0.overdueDays : $0.remainingStayDays,
+                    language: $0.language,
+                    deepLinkURL: $0.deepLinkURL,
+                    updatedAt: Date(timeIntervalSince1970: 0)
+                ))
+            },
+            hasController: liveActivityController != nil,
+            sessionCurrent: sessionIsCurrent()
+        )
+    }
+
+    private func syncLiveActivity(_ snapshot: LioJourneyLiveActivitySnapshot?, now: Date) async {
+        guard let liveActivityController else { return }
+        guard sessionIsCurrent() else {
+            if liveActivityController.hasActiveActivity {
+                _ = await liveActivityController.handleSignOut()
+            }
+            return
+        }
+        guard let snapshot else {
+            if liveActivityController.hasActiveActivity {
+                _ = await liveActivityController.endCurrent(immediate: true)
+            }
+            return
+        }
+        _ = await liveActivityController.startOrUpdate(snapshot: snapshot, now: now)
+    }
+
+    private func routeLiveActivityDestination(
+        _ destination: LioLiveActivityDestination,
+        list: LioTripChecklist,
+        projection: LioTripsTodayProjection
+    ) {
+        _ = LioLiveActivityRoute.shared.take()
+        path = []
+        switch destination {
+        case .driverCard:
+            tabSession.select(.today)
+            if tools.showCards, let next = projection.nextStop, !next.nameZH.isEmpty {
+                nextStopDriver = next
+            } else if tools.showCards, effectiveHotel != nil {
+                sheet = .driver
+            } else {
+                liveActivityScrollTarget = "lio.trip-home.now"
+            }
+        case .nextStop:
+            tabSession.select(.today)
+            liveActivityScrollTarget = projection.nextStop != nil ? "lio.trip-home.now" : "lio.trip-home.header"
+        case .transit:
+            let hasArrivalTransit = model.profile?.arrivalNumber.flatMap {
+                LioFlightyTransitModel.infer(id: "arrival", description: $0)
+            } != nil
+            if hasArrivalTransit, list.phase == .arrivalDay || {
+                if case .departureDay = list.phase { return true }
+                if case .beforeTrip = list.phase { return true }
+                return false
+            }() {
+                tabSession.select(.today)
+                liveActivityScrollTarget = "lio.trip-home.arrival-transit"
+            } else {
+                tabSession.select(.itinerary)
+                liveActivityScrollTarget = "lio.trips.itinerary.booked"
+            }
+        case .visaStay:
+            tabSession.select(.today)
+            visaStayExpandTrigger &+= 1
+            liveActivityScrollTarget = "lio.visa-stay.card"
+        }
+    }
+
     // MARK: - State
 
     private func checklist(at date: Date) -> LioTripChecklist {
@@ -2299,6 +2438,7 @@ struct LioTripHome: View {
         .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("lio.trip-home.now")
+        .id("lio.trip-home.now")
     }
 
     @ViewBuilder private func todayCard(day: Int, next: LioTripStopRef?, remaining: Int, list: LioTripChecklist) -> some View {

@@ -819,4 +819,141 @@ struct LioLiveActivityTests {
         #expect(checklist.contains("CFBundleURLTypes"))
         #expect(checklist.contains("<string>go2china</string>"))
     }
+
+    // MARK: - 9. App Wiring Bridge (Feature Flag, Allowlisted Route, Snapshot Builder)
+
+    @Test func featureFlagIsStrictlyYesOnly() {
+        #expect(LioLiveActivityFeature.infoKey == "G2CLiveActivityEnabled")
+        #expect(LioLiveActivityFeature.enabled(infoValue: "YES") == true)
+        for off in [nil, "", "NO", "yes", "true", "1", true, 1] as [Any?] {
+            #expect(LioLiveActivityFeature.enabled(infoValue: off) == false)
+        }
+    }
+
+    @Test @MainActor func liveActivityRouteAcceptsOnlyAllowlistedParameterFreeLinks() {
+        let route = LioLiveActivityRoute()
+        #expect(route.pending == nil)
+
+        #expect(route.open(URL(string: "go2china://show-card/driver")!))
+        #expect(route.pending == .driverCard)
+        #expect(route.take() == .driverCard)
+        #expect(route.pending == nil)
+
+        #expect(route.open(URL(string: "go2china://live-activity/next-stop")!))
+        #expect(route.take() == .nextStop)
+        #expect(route.open(URL(string: "go2china://live-activity/transit")!))
+        #expect(route.take() == .transit)
+        #expect(route.open(URL(string: "go2china://live-activity/visa-stay")!))
+        #expect(route.take() == .visaStay)
+
+        for rejected in [
+            "go2china://show-card/driver?order=123",
+            "go2china://live-activity/next-stop#frag",
+            "go2china://user:pass@show-card/driver",
+            "go2china://show-card:443/driver",
+            "go2china://show-card:/driver",
+            "go2china://tool/taxi",
+            "https://go2china.space/show-card/driver"
+        ] {
+            #expect(route.open(URL(string: rejected)!) == false, "Expected reject for \(rejected)")
+            #expect(route.pending == nil)
+        }
+
+        #expect(route.open(URL(string: "go2china://live-activity/visa-stay")!))
+        route.clear()
+        #expect(route.pending == nil)
+    }
+
+    @Test func snapshotBuilderProjectsRealJourneyStatesWithoutPII() {
+        let arrival = LioArrivalDay("2026-12-20")!
+        let overdueToday = LioArrivalDay("2027-01-01")!
+        let overdueStay = LioVisaStayCountdownState.compute(arrivalDay: arrival, policy: .transit240h, today: overdueToday)
+        let urgent = LioLiveActivitySnapshotBuilder.build(
+            phase: .inChina(day: 13),
+            cityName: "Beijing",
+            nextStopNameZH: "故宫博物院",
+            nextStopNameEN: "Forbidden City",
+            nextStopTime: "10:00",
+            minutesUntilNextStop: 30,
+            arrivalTransitNumber: "MU5101",
+            stayCountdown: overdueStay,
+            language: .english
+        )
+        #expect(urgent?.kind == .visaStayCountdown)
+        #expect(urgent?.isStayOverdue == true)
+        #expect(urgent?.deepLinkURL == LioLiveActivityDeepLink.visaStayCountdown)
+
+        let activeStay = LioVisaStayCountdownState.compute(arrivalDay: arrival, policy: .visaFree30, today: LioArrivalDay("2026-12-25")!)
+        let transit = LioLiveActivitySnapshotBuilder.build(
+            phase: .arrivalDay,
+            cityName: "Shanghai",
+            nextStopNameZH: "外滩",
+            nextStopNameEN: "The Bund",
+            nextStopTime: "15:00",
+            minutesUntilNextStop: 45,
+            arrivalTransitNumber: "MU5101",
+            stayCountdown: activeStay,
+            language: .english
+        )
+        #expect(transit?.kind == .transitCountdown)
+        #expect(transit?.transitCode == "MU5101")
+        #expect(transit?.deepLinkURL == LioLiveActivityDeepLink.transitCountdown)
+
+        let nextStop = LioLiveActivitySnapshotBuilder.build(
+            phase: .inChina(day: 3),
+            cityName: "Beijing",
+            nextStopNameZH: "故宫博物院 Room 802",
+            nextStopNameEN: "Forbidden City",
+            nextStopTime: "14:00",
+            minutesUntilNextStop: 25,
+            arrivalTransitNumber: "MU5101",
+            stayCountdown: activeStay,
+            language: .chinese
+        )
+        #expect(nextStop?.kind == .nextStop)
+        #expect(nextStop?.deepLinkURL == LioLiveActivityDeepLink.driverCard)
+        #expect(nextStop?.primaryTitle.contains("802") == false)
+        #expect(nextStop?.countdownLabel == "25m")
+
+        let ended = LioLiveActivitySnapshotBuilder.build(
+            phase: .ended,
+            cityName: "Beijing",
+            nextStopNameZH: "故宫博物院",
+            nextStopNameEN: "Forbidden City",
+            nextStopTime: "14:00",
+            minutesUntilNextStop: 25,
+            arrivalTransitNumber: "MU5101",
+            stayCountdown: activeStay,
+            language: .english
+        )
+        #expect(ended == nil)
+    }
+
+    @Test func projectAndInfoPlistWireG2CWidgetsAndLiveActivityFlag() throws {
+        let pbx = try String(
+            contentsOf: Self.repoRoot.appendingPathComponent("ios/CJProbeApp.xcodeproj/project.pbxproj"),
+            encoding: .utf8
+        )
+        #expect(pbx.contains("space.go2china.app.widgets"))
+        #expect(pbx.contains("com.apple.product-type.app-extension"))
+        #expect(pbx.contains("Embed Foundation Extensions"))
+        #expect(pbx.contains("Widgets/G2CWidgetsBundle.swift"))
+        #expect(pbx.contains("Widgets/G2CWidgets.entitlements"))
+
+        let entitlements = try String(
+            contentsOf: Self.repoRoot.appendingPathComponent("ios/Widgets/G2CWidgets.entitlements"),
+            encoding: .utf8
+        )
+        #expect(entitlements.contains("com.apple.security.application-groups"))
+        #expect(entitlements.contains("group.g2c.offline"))
+
+        let infoPlist = try String(
+            contentsOf: Self.repoRoot.appendingPathComponent("ios/App/Info.plist"),
+            encoding: .utf8
+        )
+        #expect(infoPlist.contains("<key>NSSupportsLiveActivities</key><true/>"))
+        #expect(infoPlist.contains("<key>G2CLiveActivityEnabled</key><string>$(G2C_LIVE_ACTIVITY_ENABLED)</string>"))
+        #expect(infoPlist.contains("com.googleusercontent.apps.$(G2C_GOOGLE_IOS_CLIENT)"))
+        #expect(infoPlist.contains("<string>go2china</string>"))
+    }
 }

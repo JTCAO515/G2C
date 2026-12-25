@@ -83,6 +83,14 @@ struct CJProbeRoot: View {
     @Environment(\.scenePhase) private var betaPhase
     @State private var demo: DevelopmentAccountRoot?
     @State private var launchFailed = false
+    #if os(iOS)
+    @State private var liveActivityController = LioJourneyLiveActivityController(
+        runtime: LioSystemLiveActivityRuntime(),
+        isFeatureEnabled: {
+            Bundle.main.object(forInfoDictionaryKey: "G2CLiveActivityEnabled") as? String == "YES"
+        }
+    )
+    #endif
 
     private func openBeta() {
         guard demo == nil, betaPhase == .active, UIApplication.shared.isProtectedDataAvailable else { return }
@@ -151,7 +159,21 @@ struct CJProbeRoot: View {
                 #if G2C_DEMO_BETA
                 if let demo {
                     if let issue = demo.signOutIssue {
-                        BetaSignOutRecovery(language: shell.language, issue: issue, retry: demo.retrySignOut)
+                        BetaSignOutRecovery(language: shell.language, issue: issue) {
+                            demo.retrySignOut()
+                            #if os(iOS)
+                            LioLiveActivityRoute.shared.clear()
+                            if demo.signOutIssue == nil {
+                                Task { await liveActivityController.handleSignOut() }
+                            }
+                            #endif
+                        }
+                        #if os(iOS)
+                        .task {
+                            LioLiveActivityRoute.shared.clear()
+                            await liveActivityController.handleSignOut()
+                        }
+                        #endif
                     } else {
                         DemoBetaRootView(shell: shell, root: demo)
                     }
@@ -219,6 +241,12 @@ struct CJProbeRoot: View {
             #if G2C_LIO_APP
             #if !G2C_DEMO_BETA
             .modifier(LioInformationHost(shell: shell))
+            #endif
+            #if G2C_DEMO_BETA && os(iOS)
+            .environment(\.lioJourneyLiveActivityController, liveActivityController)
+            .onOpenURL { url in
+                _ = LioLiveActivityRoute.shared.open(url)
+            }
             #endif
             .preferredColorScheme(appearance.colorScheme)
             #endif

@@ -588,6 +588,12 @@ public struct LioHome<MenuContent: View>: View {
             tab = .trips
             showsAllTrips = false
         }
+        // Wave U4 (#3644): an allowlisted Live Activity deep link brings Trips → Today forward for handling.
+        .onChange(of: LioLiveActivityRoute.shared.pending, initial: true) { _, opened in
+            guard opened != nil else { return }
+            tab = .trips
+            showsAllTrips = false
+        }
         .environment(\.lioMissingTripDetails, missingTripDetails)
         .environment(\.lioJourneyAccessRefused, journeySource.accessRefused(for: journeyClient))
         .environment(\.lioTaxiSelectedScope, selected?.scope)

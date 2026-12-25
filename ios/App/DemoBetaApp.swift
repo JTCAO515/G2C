@@ -7,6 +7,7 @@ struct DemoBetaRootView: View {
     let shell: ShellState
     let root: DevelopmentAccountRoot
     @Environment(\.scenePhase) private var phase
+    @Environment(\.lioJourneyLiveActivityController) private var liveActivityController
     @State private var draftClearFailed = false
     @State private var contentUpdates: LioBetaContent?
     @State private var medicalCardCleanupFailure: DevelopmentAccountRoot.LocalSupportSignOutFailure?
@@ -197,6 +198,17 @@ struct DemoBetaRootView: View {
             guard !root.finishingDemoCleanup else { return }
             root.accounts.sceneChanged(current)
         }
+        .onChange(of: root.accounts.state) { _, state in
+            switch state {
+            case .signedOut, .expired, .rejected:
+                LioLiveActivityRoute.shared.clear()
+                if let controller = liveActivityController {
+                    Task { await controller.handleSignOut() }
+                }
+            default:
+                break
+            }
+        }
         // A-8 (#2852): Go2China's reminders also show while the app is open.
         .task { LioReminderPresentation.install() }
         .task(id: phase) {
@@ -215,6 +227,10 @@ struct DemoBetaRootView: View {
     }
 
     private func signOut() {
+        LioLiveActivityRoute.shared.clear()
+        if let controller = liveActivityController {
+            Task { await controller.handleSignOut() }
+        }
         do { try root.signOutWithLocalSupportCleanup() }
         catch let failure as DevelopmentAccountRoot.LocalSupportSignOutFailure { medicalCardCleanupFailure = failure }
         catch { draftClearFailed = true }
@@ -295,6 +311,7 @@ private struct LioAccountDeletion: View {
     let shell: ShellState
     let root: DevelopmentAccountRoot
     @Environment(\.scenePhase) private var phase
+    @Environment(\.lioJourneyLiveActivityController) private var liveActivityController
     @State private var confirmed = false
 
     private var language: ShellLanguage { shell.language }
@@ -319,14 +336,28 @@ private struct LioAccountDeletion: View {
         let value = host.presentation
         if value.controlsFinalized {
             Text(language.text("Your account was deleted and data on this device was cleared.", "账号已注销，本机数据已清理。"))
-            Button(language.text("Done", "完成")) { root.finishDemoCleanup() }
+            Button(language.text("Done", "完成")) {
+                LioLiveActivityRoute.shared.clear()
+                if let controller = liveActivityController {
+                    Task { await controller.handleAccountDeletion() }
+                }
+                root.finishDemoCleanup()
+            }
                 .accessibilityIdentifier("demo.cleanup.done")
+                .task(id: value.controlsFinalized) {
+                    LioLiveActivityRoute.shared.clear()
+                    await liveActivityController?.handleAccountDeletion()
+                }
         } else if value.unavailable || value.unknown {
             Text(language.text("Account deletion information is temporarily unavailable. Keep this device connected.",
                                "暂时无法显示注销信息，请保持联网。"))
         } else if value.businessStopped {
             Text(language.text("You can’t use this account on this device while cleanup continues.",
                                "清理期间，暂时无法在本机使用此账号。"))
+                .task(id: value.businessStopped) {
+                    LioLiveActivityRoute.shared.clear()
+                    await liveActivityController?.handleAccountDeletion()
+                }
         }
         if host.busy || value.preparing { ProgressView() }
         if value.canReview {

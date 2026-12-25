@@ -232,6 +232,18 @@ class CheckTests(unittest.TestCase):
             (app_stage / 'CJProbeApp').write_bytes(b'\0' + build_app.BETA_API + b'\0')
             (app_stage / Path(build_app.NOTES).name).write_bytes(notes_bytes)
 
+            widget_stage = app_stage / 'PlugIns' / 'G2CWidgets.appex'
+            widget_stage.mkdir(parents=True)
+            widget_info = {'CFBundleIdentifier': build_app.WIDGET_BUNDLE_ID,
+                           'CFBundleShortVersionString': release['marketing_version'],
+                           'CFBundleVersion': str(release['build']),
+                           'CFBundleExecutable': 'G2CWidgets',
+                           'MinimumOSVersion': '17.0',
+                           'UIDeviceFamily': [1],
+                           'NSExtension': {'NSExtensionPointIdentifier': 'com.apple.widgetkit-extension'}}
+            (widget_stage / 'Info.plist').write_bytes(plistlib.dumps(widget_info))
+            (widget_stage / 'G2CWidgets').write_bytes(b'\0widget\0')
+
             ipa_path = export_dir / 'Go2China.ipa'
             with zipfile.ZipFile(ipa_path, 'w') as zf:
                 for p in app_stage.rglob('*'):
@@ -267,9 +279,52 @@ class CheckTests(unittest.TestCase):
     def test_verify_ipa_requires_iphone_only_device_family(self):
         verified = self._run_verify_ipa_with_family([1])
         self.assertEqual(verified['device_family'], [1])
+        self.assertEqual(verified['extensions'][0]['bundle_id'], build_app.WIDGET_BUNDLE_ID)
         for wrong in ([1, 2], [2], None):
             with self.subTest(family=wrong), self.assertRaises(build_app.ReleaseError):
                 self._run_verify_ipa_with_family(wrong)
+
+    def test_inspect_embedded_extensions_enforces_parity_and_rejects_restricted_api(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = Path(tmp) / 'CJProbeApp.app'
+            appex = app / 'PlugIns' / 'G2CWidgets.appex'
+            appex.mkdir(parents=True)
+            info = {
+                'CFBundleIdentifier': build_app.WIDGET_BUNDLE_ID,
+                'CFBundleShortVersionString': '0.1.0',
+                'CFBundleVersion': '107',
+                'CFBundleExecutable': 'G2CWidgets',
+                'MinimumOSVersion': '17.0',
+                'UIDeviceFamily': [1],
+                'NSExtension': {'NSExtensionPointIdentifier': 'com.apple.widgetkit-extension'},
+            }
+            (appex / 'Info.plist').write_bytes(plistlib.dumps(info))
+            (appex / 'G2CWidgets').write_bytes(b'\0clean-widget\0')
+            exts = build_app.inspect_embedded_extensions(
+                app, expected_version='0.1.0', expected_build='107',
+                expected_prefix=build_app.BUNDLE_ID, require_widget=True,
+            )
+            self.assertEqual(len(exts), 1)
+            for key, bad in (
+                ('CFBundleVersion', '106'),
+                ('CFBundleShortVersionString', '0.2.0'),
+                ('CFBundleIdentifier', 'space.go2china.other.widgets'),
+                ('UIDeviceFamily', [1, 2]),
+                ('MinimumOSVersion', '16.0'),
+            ):
+                (appex / 'Info.plist').write_bytes(plistlib.dumps(dict(info, **{key: bad})))
+                with self.subTest(bad=f'{key}={bad}'), self.assertRaises(build_app.ReleaseError):
+                    build_app.inspect_embedded_extensions(
+                        app, expected_version='0.1.0', expected_build='107',
+                        expected_prefix=build_app.BUNDLE_ID, require_widget=True,
+                    )
+            (appex / 'Info.plist').write_bytes(plistlib.dumps(info))
+            (appex / 'G2CWidgets').write_bytes(b'\0sharedApplication\0')
+            with self.assertRaises(build_app.ReleaseError):
+                build_app.inspect_embedded_extensions(
+                    app, expected_version='0.1.0', expected_build='107',
+                    expected_prefix=build_app.BUNDLE_ID, require_widget=True,
+                )
 
     def test_record_dir_must_be_outside_the_repository(self):
         with self.assertRaises(build_app.ReleaseError):
