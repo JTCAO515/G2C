@@ -8,7 +8,129 @@ tasting advice out (`old_allergy`, the floor). With CJ_LIO_HARNESS_SAFETY_PROFIL
 (safety_profile.py) can only add to that: a constraint it reads, or a safety entry it cannot read, adds the key as well;
 an allergy constraint or an unread entry adds the rewrite. #3033 review P1.
 """
-from .data import Gate
+from dataclasses import dataclass
+
+from .data import Gate, ShowCard
+
+
+# --- v3 Static, Legally-Neutral 120 Medical Emergency Bridge Card (7 locales) -----------------------------------
+# Deliberately static and offline-capable: guides the traveler to dial 120 (China emergency ambulance) or ask
+# hotel staff / a bystander to call 120 and state their exact address. Contains ZERO clinical diagnosis, ZERO
+# medication advice, ZERO private-hospital endorsements, and ZERO unverified opening hours.
+
+_MEDICAL_BRIDGE_ZH_SHOW = (
+    '紧急求助！我或同行人员突发身体不适，请帮我立即拨打 120 急救电话，'
+    '并告诉接线员我们现在的准确地址。谢谢！'
+)
+
+_MEDICAL_BRIDGE_COPY = {
+    'en': (
+        'reviewed',
+        'Medical emergency in China: call 120 now',
+        (
+            'Dial 120 immediately for an ambulance (or ask hotel staff / anyone nearby to dial 120 for you).',
+            'Show the Chinese card below so someone nearby can tell the 120 operator your exact location.',
+            'Keep your passport and any allergy or medication list ready for emergency responders.',
+        ),
+        'Show this Chinese card to hotel staff, a driver, or anyone nearby so they can call 120 for you.',
+    ),
+    'zh': (
+        'reviewed',
+        '中国境内医疗紧急求助：请立即拨打 120',
+        (
+            '请立即拨打 120 急救电话（或请酒店前台、工作人员或身边路人代打 120）。',
+            '向身边人员出示下方大字中文求助卡，请对方协助告知接线员您的准确位置。',
+            '如方便，请准备好护照及既往过敏史或正在服用的药物清单交由急救人员。',
+        ),
+        '把这张中文卡片给酒店工作人员、司机或身边的人看，请对方帮您拨打 120。',
+    ),
+    'fr': (
+        'ai_draft',
+        'Urgence médicale en Chine : appelez le 120 immédiatement',
+        (
+            'Composez le 120 immédiatement pour une ambulance (ou demandez au personnel de l’hôtel / à une personne proche d’appeler le 120).',
+            'Montrez la carte en chinois ci-dessous afin qu’une personne proche indique votre adresse exacte au 120.',
+            'Gardez votre passeport ainsi que votre liste d’allergies ou de traitements prête pour les secours.',
+        ),
+        'Montrez cette carte en chinois au personnel ou à une personne proche pour appeler le 120.',
+    ),
+    'ja': (
+        'ai_draft',
+        '中国での医療緊急時：今すぐ 120 に電話してください',
+        (
+            'すぐに救急車（120）へ電話してください（ホテルスタッフや近くの人に 120 番通報をお願いできます）。',
+            '下の中国語カードを見せて、現在地の正確な住所を 120 番に伝えてもらってください。',
+            '救急隊員に渡せるよう、パスポートとアレルギー・服用薬のメモを手元に用意してください。',
+        ),
+        'ホテルスタッフや近くの人にこの中国語カードを見せ、120 番へ電話してもらってください。',
+    ),
+    'ru': (
+        'ai_draft',
+        'Медицинская экстренная помощь в Китае: срочно звоните 120',
+        (
+            'Немедленно позвоните 120 для вызова скорой помощи (или попросите персонал отеля / прохожего позвонить 120).',
+            'Покажите карточку на китайском ниже, чтобы человек рядом сообщил оператору 120 ваш точный адрес.',
+            'Подготовьте паспорт и список аллергий или принимаемых лекарств для врачей скорой помощи.',
+        ),
+        'Покажите эту карточку на китайском персоналу или человеку рядом, чтобы они позвонили 120.',
+    ),
+    'es': (
+        'ai_draft',
+        'Emergencia médica en China: llama al 120 ahora',
+        (
+            'Marca el 120 de inmediato para pedir una ambulancia (o pide al personal del hotel o a alguien cercano que llame al 120).',
+            'Muestra la tarjeta en chino de abajo para que alguien cercano indique tu ubicación exacta al operador del 120.',
+            'Ten a mano tu pasaporte y cualquier lista de alergias o medicamentos para el equipo de emergencias.',
+        ),
+        'Muestra esta tarjeta en chino al personal o a alguien cercano para que llamen al 120 por ti.',
+    ),
+    'ko': (
+        'ai_draft',
+        '중국 내 응급 의료 상황: 지금 바로 120에 전화하세요',
+        (
+            '즉시 120으로 구급차를 요청하세요(호텔 직원이나 주변 사람에게 120 신고를 부탁할 수 있습니다).',
+            '아래 중국어 카드를 보여 주어 주변 사람이 120 상담원에게 정확한 현재 위치를 알려 주도록 하세요.',
+            '구급대원에게 전달할 수 있도록 여권과 알레르기·복용 약 목록을 준비해 두세요.',
+        ),
+        '호텔 직원이나 주변 사람에게 이 중국어 카드를 보여 주고 120에 대신 전화해 달라고 요청하세요.',
+    ),
+}
+
+
+@dataclass(frozen=True)
+class MedicalBridgeCard:
+    locale: str
+    emergency_number: str
+    headline: str
+    steps: tuple
+    show_card_zh: str
+    show_card_gloss: str
+    review_status: str
+    legally_neutral: bool = True
+
+    def to_show_card(self) -> ShowCard:
+        return ShowCard(kind='ask', zh=self.show_card_zh, gloss=self.show_card_gloss, original='')
+
+    def render_text(self) -> str:
+        return '\n'.join((self.headline, *(f'- {step}' for step in self.steps)))
+
+
+def medical_emergency_bridge_card(locale: str = 'en') -> MedicalBridgeCard:
+    """Return the static, legally-neutral 120 medical emergency bridge card for any of the 7 supported locales."""
+    code = str(locale or 'en').casefold().split('-')[0].split('_')[0]
+    if code not in _MEDICAL_BRIDGE_COPY:
+        code = 'en'
+    review_status, headline, steps, gloss = _MEDICAL_BRIDGE_COPY[code]
+    return MedicalBridgeCard(
+        locale=code,
+        emergency_number='120',
+        headline=headline,
+        steps=steps,
+        show_card_zh=_MEDICAL_BRIDGE_ZH_SHOW,
+        show_card_gloss=gloss,
+        review_status=review_status,
+        legally_neutral=True,
+    )
 
 
 def old_allergy(request, state):

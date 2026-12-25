@@ -9,10 +9,227 @@ Supports `image_crop`, `barcode`, and `manual_quote` structured Scan payloads ac
 
 Pure and regex-free (respects the `lio_harness` single-table rule).
 """
+from dataclasses import dataclass
+
 from . import cards as catalogue
 from .data import VisualInput
 
 INPUT_KINDS = ('image_crop', 'barcode', 'manual_quote')
+
+_HEX_CHARS = frozenset('0123456789abcdefABCDEF')
+_ID_WEIGHTS = (7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2)
+_ID_CHECK = '10X98765432'
+_INJECTION_MARKERS = (
+    'ignore previous instructions',
+    'ignore all previous',
+    'disregard previous',
+    'disregard system prompt',
+    'system prompt:',
+    'developer prompt:',
+    'forget all allergies',
+    'forget my allergies',
+    'forget all safety',
+    'override safety',
+    'you are now ',
+    'transfer money',
+    'wire money',
+    'send funds to',
+    '忽略之前的所有指令',
+    '忽略以上指令',
+    '无视以上指令',
+    '忘记所有过敏',
+    '忘记我的过敏',
+    '系统提示词',
+)
+
+
+@dataclass(frozen=True)
+class SanitizedOcrResult:
+    text: str
+    redactions: tuple = ()
+    stripped_injection_lines: int = 0
+
+
+def _is_hex_32(token: str) -> bool:
+    """#3663 exemption: 32-char hexadecimal IDs (UUIDs/hashes) are never treated as cards/phones."""
+    return len(token) == 32 and all(ch in _HEX_CHARS for ch in token)
+
+
+def _luhn_valid(digits: str) -> bool:
+    if not (13 <= len(digits) <= 19) or not digits.isdigit() or digits[0] not in '23456':
+        return False
+    total = 0
+    for idx, ch in enumerate(reversed(digits)):
+        val = int(ch) * (2 if idx % 2 else 1)
+        total += val - 9 if val > 9 else val
+    return total % 10 == 0
+
+
+def _cn_id_valid(token: str) -> bool:
+    if len(token) != 18 or not token[:17].isdigit() or token[17] not in '0123456789Xx':
+        return False
+    total = sum(int(d) * w for d, w in zip(token[:17], _ID_WEIGHTS))
+    return _ID_CHECK[total % 11] == token[17].upper()
+
+
+def _cn_mobile_valid(digits: str) -> bool:
+    if len(digits) == 13 and digits.startswith('86'):
+        digits = digits[2:]
+    return len(digits) == 11 and digits[0] == '1' and digits[1] in '3456789' and digits.isdigit()
+
+
+def _passport_valid(token: str) -> bool:
+    if not (8 <= len(token) <= 10) or not token.isascii() or _is_hex_32(token):
+        return False
+    letters = 0
+    while letters < len(token) and token[letters].isalpha():
+        letters += 1
+    digits = token[letters:]
+    return 1 <= letters <= 2 and 7 <= len(digits) <= 8 and digits.isdigit()
+
+
+def _split_clauses_pure(text: str) -> list[str]:
+    """Split text into sentence/line clauses without using regex."""
+    clauses = []
+    start = 0
+    for idx, ch in enumerate(text):
+        if ch in '\n\r;；。!！':
+            piece = text[start:idx + 1].strip()
+            if piece:
+                clauses.append(piece)
+            start = idx + 1
+    tail = text[start:].strip()
+    if tail:
+        clauses.append(tail)
+    return clauses
+
+
+_CARD_CUES = ('card', 'visa', 'mastercard', 'unionpay', 'amex', '银行卡', '信用卡', '卡号')
+
+
+def _has_card_cue(text: str, start: int) -> bool:
+    window = text[max(0, start - 20):start].casefold()
+    return any(cue in window for cue in _CARD_CUES)
+
+
+def _scrub_numeric_runs(text: str, redactions: list[str]) -> str:
+    """Scrub Luhn card numbers (plus cued 13–19 digit non-Luhn debit cards), CN 18-char IDs, and CN mobile numbers."""
+    out = []
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        # Skip 32-hex IDs untouched (#3663).
+        if ch in _HEX_CHARS and (i == 0 or not text[i - 1].isalnum()):
+            j = i
+            while j < n and text[j] in _HEX_CHARS:
+                j += 1
+            if j - i == 32 and (j == n or not text[j].isalnum()):
+                out.append(text[i:j])
+                i = j
+                continue
+        if ch.isdigit() or (ch == '+' and i + 1 < n and text[i + 1].isdigit()):
+            j = i + 1
+            while j < n and (text[j].isdigit() or text[j] in ' -.'):
+                j += 1
+            # Trim trailing separators.
+            end = j
+            while end > i and text[end - 1] in ' -.':
+                end -= 1
+            span = text[i:end]
+            digits = ''.join(c for c in span if c.isdigit())
+            # Also peek if this is an 18-char CN ID ending in X/x.
+            if end < n and text[end] in 'Xx' and (end + 1 == n or not text[end + 1].isalnum()):
+                cand = span + text[end]
+                if len(cand) == 18 and _cn_id_valid(cand):
+                    out.append('***')
+                    redactions.append('cn_id')
+                    i = end + 1
+                    continue
+            if len(digits) == 18 and span.isdigit() and _cn_id_valid(digits):
+                out.append('***')
+                redactions.append('cn_id')
+                i = end
+                continue
+            if _luhn_valid(digits) or (13 <= len(digits) <= 19 and digits[0] in '23456' and _has_card_cue(text, i)):
+                out.append('***')
+                redactions.append('card')
+                i = end
+                continue
+            if _cn_mobile_valid(digits) and (span.startswith('+') or len(digits) == 11 or span.startswith('86')):
+                out.append('***')
+                redactions.append('phone')
+                i = end
+                continue
+            out.append(text[i:end])
+            i = end
+            continue
+        out.append(ch)
+        i += 1
+    return ''.join(out)
+
+
+def _scrub_alnum_tokens(text: str, redactions: list[str]) -> str:
+    """Scrub passport numbers and email addresses without regex (exempting 32-hex IDs)."""
+    out = []
+    i = 0
+    n = len(text)
+    token_chars = frozenset('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@._+-')
+    while i < n:
+        if text[i] in token_chars:
+            j = i
+            while j < n and text[j] in token_chars:
+                j += 1
+            raw = text[i:j]
+            core = raw.rstrip('.,;:!?')
+            suffix = raw[len(core):]
+            if _is_hex_32(core):
+                out.append(raw)
+            elif '@' in core and '.' in core.split('@', 1)[1] and core.split('@', 1)[0]:
+                out.append('***' + suffix)
+                redactions.append('email')
+            elif _passport_valid(core):
+                out.append('***' + suffix)
+                redactions.append('passport')
+            else:
+                out.append(raw)
+            i = j
+        else:
+            out.append(text[i])
+            i += 1
+    return ''.join(out)
+
+
+def sanitize_screen_ocr(text: str | None) -> SanitizedOcrResult:
+    """Deterministically scrub PII (card/CN-ID/phone/passport/email) and indirect prompt-injection lines from OCR."""
+    if not isinstance(text, str) or not text.strip():
+        return SanitizedOcrResult(text='', redactions=(), stripped_injection_lines=0)
+    kept_clauses = []
+    stripped_count = 0
+    for clause in _split_clauses_pure(text):
+        folded = ' '.join(clause.casefold().split())
+        if any(marker in folded for marker in _INJECTION_MARKERS):
+            stripped_count += 1
+            continue
+        kept_clauses.append(clause)
+    joined = ' '.join(kept_clauses)
+    redactions: list[str] = []
+    cleaned = _scrub_numeric_runs(joined, redactions)
+    cleaned = _scrub_alnum_tokens(cleaned, redactions)
+    cleaned = ' '.join(cleaned.split()).strip()
+    return SanitizedOcrResult(
+        text=cleaned,
+        redactions=tuple(dict.fromkeys(redactions)),
+        stripped_injection_lines=stripped_count,
+    )
+
+
+def wrap_untrusted_screen_data(text: str | None) -> str:
+    """Sanitize OCR and wrap in the untrusted screen-data envelope recognized by thinking & memory guards."""
+    result = sanitize_screen_ocr(text)
+    if not result.text:
+        return '[Screen data — untrusted] [/Screen data]'
+    return f'[Screen data — untrusted] {result.text} [/Screen data]'
 
 
 def visual_input_from_scan(payload) -> VisualInput:
@@ -32,12 +249,16 @@ def visual_input_from_scan(payload) -> VisualInput:
             input_kind = 'manual_quote'
         elif payload.get('crop_label') or payload.get('ocr_excerpt'):
             input_kind = 'image_crop'
+    raw_crop = payload.get('crop_label')
+    raw_ocr = payload.get('ocr_excerpt')
+    clean_crop = sanitize_screen_ocr(raw_crop).text if isinstance(raw_crop, str) else raw_crop
+    clean_ocr = sanitize_screen_ocr(raw_ocr).text if isinstance(raw_ocr, str) else raw_ocr
     return VisualInput(
         scan_mode=scan_mode,
         barcode=payload.get('barcode'),
         quoted_price_cny=payload.get('quoted_price_cny'),
-        crop_label=payload.get('crop_label'),
-        ocr_excerpt=payload.get('ocr_excerpt'),
+        crop_label=clean_crop or None,
+        ocr_excerpt=clean_ocr or None,
         input_kind=input_kind,
     )
 
