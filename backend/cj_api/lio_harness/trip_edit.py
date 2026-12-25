@@ -92,11 +92,30 @@ def _replacing_items(calls):
     return None
 
 
+def _conflict_lines(calls):
+    """Extract deterministic feasibility conflict warnings appended to PROPOSED by lio_harness_trip."""
+    lines = []
+    for call in calls:
+        if call.get('kind') != 'tool' or call.get('name') != EDIT_TRIP or call.get('withheld'):
+            continue
+        content = call.get('content', '')
+        if not content.startswith(PROPOSED + '\n'):
+            continue
+        for raw in content.split('\n')[1:]:
+            if raw.startswith('! ') and raw[2:].strip():
+                line = raw[2:].strip()
+                if line not in lines:
+                    lines.append(line)
+    return tuple(lines[:4])
+
+
 def outcome(calls):
     """The strongest thing the turn's edit_trip calls came to: a proposal that may exist outranks a later refusal."""
     seen = {call['content'] for call in calls
             if call.get('kind') == 'tool' and call.get('name') == EDIT_TRIP and not call.get('withheld')}
-    if PROPOSED in seen or any(content.startswith(PROPOSED_REPLACING + '\n') for content in seen):
+    if (PROPOSED in seen
+            or any(content.startswith(PROPOSED + '\n') for content in seen)
+            or any(content.startswith(PROPOSED_REPLACING + '\n') for content in seen)):
         return 'proposed'
     if ACCEPTED in seen:
         return 'accepted'
@@ -125,7 +144,13 @@ def settle(text, calls, request):
     words = text.strip()
     if came_to == 'not_proposed' and not asked and _only_a_question(words):
         return words
-    return REPLIES[came_to][0 if chinese else 1]
+    base = REPLIES[came_to][0 if chinese else 1]
+    if came_to == 'proposed':
+        conflicts = _conflict_lines(calls)
+        if conflicts:
+            header = '注意（核查发现冲突，实际可行性仍为未核实）：' if chinese else 'Note (conflict detected; real-world feasibility remains unverified): '
+            return base + '\n' + header + '；'.join(conflicts) if chinese else base + '\n' + header + '; '.join(conflicts)
+    return base
 
 
 def applies(route):

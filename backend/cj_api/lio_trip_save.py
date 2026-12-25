@@ -3,7 +3,7 @@
 The host supplies its guarded JourneyOps and the snapshot time used for edit_trip handles. Only the App
 can decide a proposal. After an uncertain submission, use query with the original turn and action.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 import json
 
@@ -39,11 +39,38 @@ class TripSavePort:
     journey: JourneyOps
     n: int
     handles_as_of: datetime | None
+    _feasibility_box: list = field(default_factory=list, repr=False, compare=False, hash=False)
 
     def __post_init__(self):
         owner = self.request.account
         if self.journey.scope != trip_scope_for(owner) or self.journey.needs_scope not in (None, needs_scope_for(owner)):
             raise Denied('trip_save scope mismatch')
+
+    def last_conflict_lines(self) -> tuple[str, ...]:
+        """Return deterministic code-formatted feasibility conflict lines from the most recent propose() result."""
+        if not self._feasibility_box:
+            return ()
+        feas = self._feasibility_box[-1]
+        if feas is None:
+            return ()
+        findings = getattr(feas, 'findings', ()) or ()
+        lines: list[str] = []
+        has_conflict = False
+        for finding in findings:
+            severity = getattr(finding, 'severity', None) or (finding.get('severity') if isinstance(finding, dict) else None)
+            code = getattr(finding, 'code', None) or (finding.get('code') if isinstance(finding, dict) else None)
+            if str(severity).upper() == 'CONFLICT' or code in ('closed_on_date', 'after_last_service', 'window_conflict', 'overlap'):
+                has_conflict = True
+                note = getattr(finding, 'message', None) or getattr(finding, 'detail', None) or str(code or 'conflict')
+                clean = ' '.join(str(note).split())[:160]
+                if clean and clean not in lines:
+                    lines.append(clean)
+        if has_conflict and not lines:
+            for ml in (getattr(feas, 'model_lines', ()) or ()):
+                clean = ' '.join(str(ml).split())[:160]
+                if clean and clean not in lines:
+                    lines.append(clean)
+        return tuple(lines[:4])
 
     def _action_id(self, action):
         # WriteAction carries no principal. Bind both reads and writes to the original account and message.
@@ -93,6 +120,9 @@ class TripSavePort:
             refusal = WriteStatus('trip_save', '行程修改建议', 'failed', json.loads(tool_result(result))['reason'])
             return self._read(action_id, missing=refusal)
         if result.state == 'proposed':
+            feas = getattr(result, 'feasibility', None)
+            if feas is not None:
+                self._feasibility_box.append(feas)
             return self._read(action_id, result.proposal_ref)
         return _UNKNOWN
 

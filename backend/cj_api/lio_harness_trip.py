@@ -15,7 +15,20 @@ from .lio_harness.trip_edit import ACCEPTED, EDIT_TARGET, NOT_SAVED, PROPOSED, U
 _audit = logging.getLogger('cj_usage.audit')
 
 
-def _ops(database, scope):
+def _default_plan_facts(today=None):
+    """Best-effort cj_fact attraction booking/closed facts adapter for JourneyOps plan_check (Batch 5)."""
+    try:
+        from cj_trip.local_reminder_read import rule_facts
+        if today is None:
+            from datetime import datetime
+            from zoneinfo import ZoneInfo
+            today = datetime.now(ZoneInfo('Asia/Shanghai')).date()
+        return rule_facts(today)
+    except Exception:
+        return None
+
+
+def _ops(database, scope, *, observed_records=None, today=None):
     from cj_agent.draft import trip_scope_for
     from cj_message.needs_binding import needs_scope_for
     from cj_trip.journey import JourneyConfirm, JourneyStore
@@ -24,9 +37,21 @@ def _ops(database, scope):
 
     repository = Repository(lambda: database.connect(scope), trip_scope_for(scope), confirm=JourneyConfirm(),
                             structured=True, calendar=True, rich=True)
+    verify_place = None
+    if observed_records:
+        try:
+            from cj_trip.journey_places import observed_place_verifier
+            verify_place = observed_place_verifier(observed_records)
+        except Exception:
+            verify_place = None
     # The key signs confirmations; this object never issues or checks one.
-    return JourneyOps(JourneyStore(repository), key=b'read-only: no confirmation is made here',
-                      needs_scope=needs_scope_for(scope))
+    return JourneyOps(
+        JourneyStore(repository),
+        key=b'read-only: no confirmation is made here',
+        needs_scope=needs_scope_for(scope),
+        verify_place=verify_place,
+        plan_facts=_default_plan_facts(today),
+    )
 
 
 def _failed(what, error):
@@ -186,7 +211,11 @@ def edit_trip(database, run, call, request, state, *, ops=_ops, mask=None):
     if state.stretch is None:
         return ToolResult(UNAVAILABLE, ok=False)
     try:
-        journeys = ops(database, request.account)
+        observed = getattr(run, 'observed_place_records', None)
+        if ops is _ops:
+            journeys = _ops(database, request.account, observed_records=observed, today=getattr(request, 'today', None))
+        else:
+            journeys = ops(database, request.account)
         port = TripSavePort(request, journeys, n=1, handles_as_of=state.stretch.started_at)
         action = write_action(request, 'trip_save', _LABEL, EDIT_TARGET, {'ops': proposed})
         unnamed = _unnamed_user_items(journeys, proposed, request, state)
@@ -210,6 +239,9 @@ def edit_trip(database, run, call, request, state, *, ops=_ops, mask=None):
         _failed('edit', error)
         return ToolResult(UNKNOWN, ok=False)
     if status.state == 'proposed':
+        conflicts = port.last_conflict_lines() if hasattr(port, 'last_conflict_lines') else ()
+        if isinstance(conflicts, tuple) and conflicts:
+            return ToolResult(PROPOSED + '\n' + '\n'.join(f'! {line}' for line in conflicts))
         return ToolResult(PROPOSED)
     if status.state == 'done':
         return ToolResult(ACCEPTED)
