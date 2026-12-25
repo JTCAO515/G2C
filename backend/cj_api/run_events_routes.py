@@ -13,8 +13,10 @@ read per interval (when the reader exposes `read_batch`) and deduplicating share
 """
 import asyncio
 from collections.abc import Mapping
+import contextvars
 from dataclasses import dataclass
 import hashlib
+import inspect
 import json
 import logging
 import time
@@ -27,7 +29,8 @@ from cj_run.display_snapshot import RunSnapshotAdvanced
 from cj_run.postgres import RunScopeBusy
 
 from .history_routes import _query
-from .local_account_admission_v2 import retirement_read_operation
+from .local_account_admission_v2 import (_retirement_lease, _retirement_permission,
+                                         retirement_read_operation)
 from .message_routes import _error, _token
 
 TERMINAL = frozenset({'completed', 'failed', 'cancelled', 'context_invalid', 'unknown'})
@@ -102,6 +105,16 @@ class RunEventsBatchPoller:
         self.poll_interval_seconds = poll_interval_seconds
         self._read = read
         self._batch_read = batch_read
+        self._batch_accepts_scope_lease = False
+        if callable(batch_read):
+            try:
+                sig = inspect.signature(batch_read)
+                self._batch_accepts_scope_lease = (
+                    'scope_lease' in sig.parameters
+                    or any(p.kind is inspect.Parameter.VAR_KEYWORD for p in sig.parameters.values())
+                )
+            except (TypeError, ValueError):
+                self._batch_accepts_scope_lease = False
         self._on_idle = on_idle
         self._entries: dict[tuple[str, str], _SubscriberState] = {}
         self._task: asyncio.Task | None = None
@@ -121,7 +134,11 @@ class RunEventsBatchPoller:
             self._entries[key] = entry
         entry.count += 1
         if self._task is None or self._task.done():
-            self._task = asyncio.create_task(self._loop())
+            # Inherit only the app-scoped retirement permission (if active) while clearing any
+            # transient per-request lease so the poller task never captures a dying lease.
+            ctx = contextvars.copy_context()
+            ctx.run(_retirement_lease.set, None)
+            self._task = asyncio.create_task(self._loop(), context=ctx)
         return key, entry
 
     def unsubscribe(self, key: tuple[str, str]) -> None:
@@ -141,38 +158,122 @@ class RunEventsBatchPoller:
     def _poll_batch_sync(self, items: list[tuple[tuple[str, str], str, str]]):
         results = {}
         if self._batch_read is not None:
-            self.batch_calls += 1
-            req_pairs = [(token, mid) for _, token, mid in items]
-            batch_out = None
-            batch_error = None
-            try:
-                with retirement_read_operation(purpose='sse_snapshot_batch'):
-                    candidate = self._batch_read(req_pairs)
-                if not isinstance(candidate, Mapping):
-                    raise TypeError('batch_read must return a mapping')
-                batch_out = candidate
-            except Exception as error:
-                batch_error = error
-                _timing_log.warning(
-                    'RUN_EVENTS_BATCH_READ_FALLBACK items=%d error=%s',
-                    len(items),
-                    type(error).__name__,
-                )
-            if batch_out is not None:
-                for key, token, mid in items:
-                    raw = batch_out.get((token, mid))
-                    if raw is None:
-                        results[key] = KeyError('missing batch snapshot')
-                    elif isinstance(raw, BaseException):
-                        results[key] = raw
+            lease_permitted = _retirement_permission.get() is not None
+            if self._batch_accepts_scope_lease:
+                # Single batch call where the reader opens & closes an isolated per-token
+                # `retirement_read_operation(purpose='sse_snapshot')` for each tenant.
+                self.batch_calls += 1
+                req_pairs = [(token, mid) for _, token, mid in items]
+                batch_out = None
+                batch_error = None
+                try:
+                    candidate = self._batch_read(
+                        req_pairs,
+                        scope_lease=lambda: retirement_read_operation(purpose='sse_snapshot'),
+                    )
+                    if not isinstance(candidate, Mapping):
+                        raise TypeError('batch_read must return a mapping')
+                    batch_out = candidate
+                except Exception as error:
+                    batch_error = error
+                    _timing_log.warning(
+                        'RUN_EVENTS_BATCH_READ_FALLBACK items=%d error=%s',
+                        len(items),
+                        type(error).__name__,
+                    )
+                if batch_out is not None:
+                    for key, token, mid in items:
+                        raw = batch_out.get((token, mid))
+                        if raw is None:
+                            results[key] = KeyError('missing batch snapshot')
+                        elif isinstance(raw, BaseException):
+                            results[key] = raw
+                        else:
+                            try:
+                                results[key] = _parse_snapshot_payload(raw)
+                            except Exception as error:
+                                results[key] = error
+                    return results
+                if self._read is None:
+                    return {key: batch_error for key, _, _ in items}
+            elif lease_permitted:
+                # Custom batch_read without per-token scope_lease hook while a single-tenant
+                # retirement lease is active: partition by token so each tenant gets its own
+                # `retirement_read_operation(purpose='sse_snapshot')` and never collides on owner.
+                by_token: dict[str, list[tuple[tuple[str, str], str, str]]] = {}
+                for item in items:
+                    by_token.setdefault(item[1], []).append(item)
+                fallback_items = []
+                for token, token_items in by_token.items():
+                    self.batch_calls += 1
+                    req_pairs = [(t, m) for _, t, m in token_items]
+                    batch_out = None
+                    batch_error = None
+                    try:
+                        with retirement_read_operation(purpose='sse_snapshot'):
+                            candidate = self._batch_read(req_pairs)
+                        if not isinstance(candidate, Mapping):
+                            raise TypeError('batch_read must return a mapping')
+                        batch_out = candidate
+                    except Exception as error:
+                        batch_error = error
+                        _timing_log.warning(
+                            'RUN_EVENTS_BATCH_READ_FALLBACK items=%d error=%s',
+                            len(token_items),
+                            type(error).__name__,
+                        )
+                    if batch_out is not None:
+                        for key, t, m in token_items:
+                            raw = batch_out.get((t, m))
+                            if raw is None:
+                                results[key] = KeyError('missing batch snapshot')
+                            elif isinstance(raw, BaseException):
+                                results[key] = raw
+                            else:
+                                try:
+                                    results[key] = _parse_snapshot_payload(raw)
+                                except Exception as error:
+                                    results[key] = error
+                    elif self._read is None:
+                        for key, _, _ in token_items:
+                            results[key] = batch_error
                     else:
-                        try:
-                            results[key] = _parse_snapshot_payload(raw)
-                        except Exception as error:
-                            results[key] = error
-                return results
-            if self._read is None:
-                return {key: batch_error for key, _, _ in items}
+                        fallback_items.extend(token_items)
+                if not fallback_items:
+                    return results
+                items = fallback_items
+            else:
+                self.batch_calls += 1
+                req_pairs = [(token, mid) for _, token, mid in items]
+                batch_out = None
+                batch_error = None
+                try:
+                    candidate = self._batch_read(req_pairs)
+                    if not isinstance(candidate, Mapping):
+                        raise TypeError('batch_read must return a mapping')
+                    batch_out = candidate
+                except Exception as error:
+                    batch_error = error
+                    _timing_log.warning(
+                        'RUN_EVENTS_BATCH_READ_FALLBACK items=%d error=%s',
+                        len(items),
+                        type(error).__name__,
+                    )
+                if batch_out is not None:
+                    for key, token, mid in items:
+                        raw = batch_out.get((token, mid))
+                        if raw is None:
+                            results[key] = KeyError('missing batch snapshot')
+                        elif isinstance(raw, BaseException):
+                            results[key] = raw
+                        else:
+                            try:
+                                results[key] = _parse_snapshot_payload(raw)
+                            except Exception as error:
+                                results[key] = error
+                    return results
+                if self._read is None:
+                    return {key: batch_error for key, _, _ in items}
         for key, token, mid in items:
             self.single_calls += 1
             try:

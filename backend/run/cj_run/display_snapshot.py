@@ -4,6 +4,7 @@ Consumes MESSAGE bf79's real synchronous context and a trusted host RUN resolver
 No caller run ID/scope, cached admission boolean or second principal is accepted.
 """
 from cj_strict_json import compact
+from contextlib import nullcontext
 from dataclasses import dataclass
 import inspect
 import json
@@ -81,25 +82,27 @@ class DisplaySnapshotReader:
         """
         return self.read_projected(token, message_id, lambda encoded: encoded)
 
-    def read_batch(self, pairs) -> dict:
+    def read_batch(self, pairs, *, scope_lease=None) -> dict:
         """Batched display snapshot read for `RunEventsBatchPoller` (/v1/run-events).
 
-        Strictly isolates distinct bearer tokens: each token enters its own protected
-        `message_boundary.with_history_context(token, ...)`, shares one context/repository
-        lookup across multiple message_ids of that same token, and uses `recover_many`
-        when the repository exposes it. Per-pair failures are returned as exception values
-        keyed by `(token, message_id)` so one failing tenant or message never affects others.
+        Strictly isolates distinct bearer tokens: each token enters its own optional
+        `scope_lease()` (e.g. per-tenant `retirement_read_operation(purpose='sse_snapshot')`)
+        and its own protected `message_boundary.with_history_context(token, ...)`, shares one
+        context/repository lookup across multiple message_ids of that same token, and uses
+        `recover_many` when the repository exposes it. Per-pair failures are returned as
+        exception values keyed by `(token, message_id)` so one failing tenant or message never
+        affects others.
         """
-        return self._read_batch(pairs, travel=False)
+        return self._read_batch(pairs, travel=False, scope_lease=scope_lease)
 
-    def read_travel_events_batch(self, pairs) -> dict:
+    def read_travel_events_batch(self, pairs, *, scope_lease=None) -> dict:
         """Batched travel-events snapshot read for `RunEventsBatchPoller` (/v2/run-events).
 
         Enforces the exact `travel=True` and `MESSAGE-send.2` boundary of `read_travel_events`.
         """
-        return self._read_batch(pairs, travel=True)
+        return self._read_batch(pairs, travel=True, scope_lease=scope_lease)
 
-    def _read_batch(self, pairs, *, travel: bool) -> dict:
+    def _read_batch(self, pairs, *, travel: bool, scope_lease=None) -> dict:
         grouped = {}
         for token, message_id in pairs:
             mids = grouped.setdefault(token, [])
@@ -114,12 +117,14 @@ class DisplaySnapshotReader:
             return _encode_snapshot(state, configuration)
 
         for token, mids in grouped.items():
+            lease_cm = scope_lease() if scope_lease is not None else nullcontext()
             if len(mids) == 1:
                 mid = mids[0]
                 try:
-                    results[(token, mid)] = (
-                        self.read_travel_events(token, mid) if travel else self.read(token, mid)
-                    )
+                    with lease_cm:
+                        results[(token, mid)] = (
+                            self.read_travel_events(token, mid) if travel else self.read(token, mid)
+                        )
                 except Exception as error:
                     results[(token, mid)] = error
                 continue
@@ -247,7 +252,8 @@ class DisplaySnapshotReader:
                 return group_out
 
             try:
-                per_mid = self.message_boundary.with_history_context(token, group_operation)
+                with lease_cm:
+                    per_mid = self.message_boundary.with_history_context(token, group_operation)
                 for mid in mids:
                     results[(token, mid)] = per_mid[mid]
             except Exception as error:

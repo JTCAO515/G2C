@@ -957,7 +957,12 @@ class RealTools:
             if system is not None:
                 system = mask_model_text(system)
         answering=self.services.model.supplier_for(turn_profile if native_turn else None)
-        if answering.input_bound<=32768 and isinstance(messages,(list,tuple)) and messages:
+        # Apply 28KB UTF-8 history trimming only to multi-turn conversational inputs on 32KB-bounded
+        # suppliers, preserving existing 32KB contracts for single-message/structured calls
+        # (memory.lio_extract.1, model.lio_intake.9, model.draft, exploration, tasks, discussion_preview).
+        is_structured_single=(grouped or national_intake or exploration or tasks
+                              or release_after_send or discussion_preview or len(messages)<=1)
+        if answering.input_bound<=32768 and isinstance(messages,(list,tuple)) and not is_structured_single:
             from . import external_guard
             try:
                 trimmed=external_guard.trim_messages_utf8(messages,max_bytes=28672)
@@ -1024,9 +1029,40 @@ class RealTools:
                 # an INTENT, so rate-limit / open-breaker refusals are never metered and never UNKNOWN.
                 # No-op while CJ_EXTERNAL_GUARD=0 (the default).
                 try:
-                    external_guard.acquire('model')
+                    probe_token=external_guard.acquire('model')
                 except external_guard.GuardRefused:
                     raise ProviderFailed('Model guard refused before any request') from None
+
+                # Strict whitelist of genuine upstream transport/server failure reasons; local/tenant
+                # errors (BudgetExceeded, RuntimeDenied, wire_authority, HTTP 200 finish=length/schema
+                # rejections, local wire_observer errors, 4xx client rejections) release the probe
+                # instead of tripping the global 'model' breaker.
+                upstream_outage_reasons=frozenset((
+                    'wire_timeout','wire_tls','wire_io','wire_protocol','wire_deadline',
+                    'wire_status','wire_headers','wire_framing','wire_missing_headers',
+                    'wire_end','wire_incomplete','wire_bound',
+                    'sse_deadline','sse_incomplete_line','httpx_error',
+                ))
+
+                def _is_upstream_model_outage(error):
+                    if not isinstance(error,(ProviderUnknown,ProviderFailed)):
+                        return False
+                    content_filtered_fn=getattr(_provider_mod,'content_filtered',None)
+                    if callable(content_filtered_fn) and content_filtered_fn(error) is True:
+                        return False
+                    reason=getattr(error,'reason',None)
+                    if reason=='wire_authority':
+                        return False
+                    status_code=getattr(error,'http_status',None)
+                    if status_code==200:
+                        # HTTP 200 with length/empty/arguments/native schema rejection is prompt/output
+                        # specific, not a global outage; only mid-stream transport timeouts/truncation count.
+                        return reason in upstream_outage_reasons
+                    if reason in upstream_outage_reasons:
+                        return external_guard.is_breaker_failure_status(status_code)
+                    if status_code is not None:
+                        return external_guard.is_breaker_failure_status(status_code)
+                    return False
 
                 guard_settled=False
 
@@ -1035,37 +1071,22 @@ class RealTools:
                     try:
                         yield from inner
                         guard_settled=True
-                        external_guard.record('model',True)
+                        external_guard.record('model',True,token=probe_token)
                     except (CompleteUnsettledAnswer,CompleteUnsettledTurn):
                         guard_settled=True
-                        external_guard.record('model',True)
-                        raise
-                    except (BudgetUnknown,ModelMaskFailed):
-                        guard_settled=True
-                        external_guard.release_probe('model')
-                        raise
-                    except ProviderFailed as error:
-                        guard_settled=True
-                        status_code=getattr(error,'http_status',None)
-                        if status_code is not None:
-                            external_guard.record('model',False,status_code=status_code)
-                        else:
-                            external_guard.release_probe('model')
+                        external_guard.record('model',True,token=probe_token)
                         raise
                     except BaseException as error:
                         guard_settled=True
-                        content_filtered_fn=getattr(_provider_mod,'content_filtered',None)
-                        if (isinstance(error,GeneratorExit)
-                                or getattr(error,'reason',None)=='wire_authority'
-                                or (callable(content_filtered_fn) and content_filtered_fn(error) is True)):
-                            external_guard.release_probe('model')
+                        if _is_upstream_model_outage(error):
+                            external_guard.record('model',False,status_code=getattr(error,'http_status',None),token=probe_token)
                         else:
-                            external_guard.record('model',False,status_code=getattr(error,'http_status',None))
+                            external_guard.release_probe('model',token=probe_token)
                         raise
                     finally:
                         if not guard_settled:
                             guard_settled=True
-                            external_guard.release_probe('model')
+                            external_guard.release_probe('model',token=probe_token)
 
                 try:
                     with _external_timing('model',operation,admitted) as checked:
@@ -1142,7 +1163,7 @@ class RealTools:
                 except BaseException:
                     if not guard_settled:
                         guard_settled=True
-                        external_guard.release_probe('model')
+                        external_guard.release_probe('model',token=probe_token)
                     raise
             return invoke
         from .rejected_intake_capture import acknowledge_settlement

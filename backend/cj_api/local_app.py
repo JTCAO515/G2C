@@ -615,6 +615,8 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
             scope=scope,
             recover=partial(repository.recover, borrowed_connection=connection,
                             validate_connection=database._check_execution_connection),
+            recover_many=partial(repository.recover_many, borrowed_connection=connection,
+                                 validate_connection=database._check_execution_connection),
         )
 
     def feedback_resolver(principal):

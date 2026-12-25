@@ -368,7 +368,7 @@ _INTERNAL_SUMMARY_KEYS = frozenset((
 ))
 _COORDINATE_SUMMARY_KEYS = frozenset(('coordinate', 'latitude', 'longitude', 'lat', 'lng', 'lon'))
 # Result-collection keys whose explicit empty list (`[]`) carries semantic no-match meaning for the model.
-_KEEP_EMPTY_LIST_KEYS = frozenset(('entries', 'places', 'forecasts', 'excerpts', 'routes'))
+_KEEP_EMPTY_LIST_KEYS = frozenset(('entries', 'places', 'forecasts', 'excerpts', 'routes', 'rides', 'cards'))
 
 
 def _strip_for_summary(node, *, keep_coordinates: bool = False):

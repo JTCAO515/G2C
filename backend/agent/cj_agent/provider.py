@@ -746,7 +746,7 @@ class MeteredDashScopeProvider:
             # Explicit offline HTTP fixture only; installed environment profiles
             # cannot select a transport. iter_raw never decompresses before bounds.
             with httpx.Client(transport=self.transport,timeout=config.timeout_seconds,follow_redirects=False,trust_env=False) as client:
-                if guard() is not True:raise ProviderUnknown('original M4 authority no longer valid')
+                if guard() is not True:raise _M4Rejection('wire_authority','original M4 authority no longer valid')
                 with client.stream('POST',self.supplier.base_url+'/chat/completions',content=raw,headers={
                         'Authorization':'Bearer '+self.config.api_key,'Content-Type':'application/json'}) as response:
                     observation['http_status']=response.status_code
@@ -1025,7 +1025,7 @@ class MeteredDashScopeProvider:
         # first byte. No implicit retry, alternate region or replacement attempt.
         self.authorization.check_date()
         if wire_observer is not None:
-            if guard() is not True:raise ProviderUnknown('original wire capture authority changed')
+            if guard() is not True:raise _M4Rejection('wire_authority','original wire capture authority changed')
             wire_observer(raw)
         self.calls+=1
         finished=False;done=False;response_ids=set();usage=None;calls={};texts=[];pending='';first_output=None
@@ -1379,7 +1379,7 @@ class MeteredDashScopeProvider:
             raise
         except (httpx.HTTPError,httpx.StreamError):
             failure_reason='httpx_error'
-            raise ProviderUnknown('M4 original model outcome unknown') from None
+            raise _M4Rejection('httpx_error','M4 original model outcome unknown') from None
         except (ValueError,TypeError,KeyError,UnicodeError) as error:
             failure_reason='parse_error'
             unknown=ProviderUnknown('M4 original model outcome unknown')

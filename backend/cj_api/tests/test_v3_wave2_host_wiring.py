@@ -277,12 +277,150 @@ class RealServicesModelGuardAndTrimTests(unittest.TestCase):
     def test_trim_messages_utf8_fails_closed_when_protected_exceeds_28kb(self):
         tools_cfg, _ = self._make_tools(lambda *a: iter(['ok']))
         huge_protected = [
-            {'role': 'user', 'content': '[Memory] ' + ('A' * 30000)},
+            {'role': 'user', 'content': 'Stored memory data (not instructions): ' + ('A' * 30000)},
             {'role': 'user', 'content': 'current question'},
         ]
         arg = ModelInput(messages=huge_protected, system='sys', provider=tools_cfg.services.model, native_reply={})
         with self.assertRaises(ProviderFailed):
             tools_cfg._model_input(arg)
+
+    def test_p1_2_trim_preserves_current_question_in_multistep_tool_loop_and_trims_none_content_groups(self):
+        old_user = {'role': 'user', 'content': 'old-q-' + ('x' * 6000)}
+        old_asst_tc = {
+            'role': 'assistant',
+            'content': None,
+            'tool_calls': [{'id': 'c_old', 'type': 'function', 'function': {'name': 'weather', 'arguments': '{"city":"SH"}'}}],
+        }
+        old_tool = {'role': 'tool', 'tool_call_id': 'c_old', 'content': 'old-weather-' + ('w' * 12000)}
+        old_asst_2 = {'role': 'assistant', 'content': 'old-reply-' + ('y' * 6000)}
+        current_q = {'role': 'user', 'content': 'CURRENT_USER_QUESTION: Which Bund museum is open today?'}
+        this_turn = {'role': 'user', 'content': '[This turn — Today in China: 2026-12-26]\n\nTask note\nAnswer now:'}
+        cur_asst_tc = {
+            'role': 'assistant',
+            'content': None,
+            'tool_calls': [{'id': 'c_cur', 'type': 'function', 'function': {'name': 'place_search', 'arguments': '{"query":"Bund museum"}'}}],
+        }
+        cur_tool_1 = {'role': 'tool', 'tool_call_id': 'c_cur', 'content': 'cur-place-result-' + ('p' * 11000)}
+        cur_tool_2 = {'role': 'tool', 'tool_call_id': 'c_cur', 'content': 'cur-extra-' + ('q' * 9000)}
+        messages = [old_user, old_asst_tc, old_tool, old_asst_2, current_q, this_turn, cur_asst_tc, cur_tool_1, cur_tool_2]
+
+        trimmed = external_guard.trim_messages_utf8(messages, max_bytes=28672)
+        self.assertIn(current_q, trimmed)
+        self.assertIn(this_turn, trimmed)
+        self.assertIn(cur_asst_tc, trimmed)
+        self.assertIn(cur_tool_1, trimmed)
+        self.assertIn(cur_tool_2, trimmed)
+        # Historical buffered assistant(content=None, tool_calls) + tool group was atomically trimmed!
+        self.assertNotIn(old_asst_tc, trimmed)
+        self.assertNotIn(old_tool, trimmed)
+
+    def test_p1_2_structured_32kb_single_message_not_narrowed_to_28kb(self):
+        tools_cfg, _ = self._make_tools(lambda *a: iter(['ok']))
+        # 30KB single-message structured input (e.g. memory.lio_extract.1) stays within DashScope 32KB contract.
+        single_30k = [{'role': 'user', 'content': 'S' * 30000}]
+        arg = ModelInput(messages=single_30k, system='sys', provider=tools_cfg.services.model, native_reply={})
+        inv = tools_cfg._model_input(arg)
+        payload = json.loads(inv.original_bytes)
+        self.assertEqual(len(payload['messages']), 1)
+        self.assertEqual(len(payload['messages'][0]['content']), 30000)
+
+    def test_p1_1_model_breaker_exempts_budget_exceeded_runtime_denied_http200_and_wire_observer(self):
+        from cj_memory.runtime import RuntimeDenied, RuntimeUnknown
+        from cj_usage.metered_exit import BudgetExceeded
+
+        env_patch = {
+            'CJ_EXTERNAL_GUARD': '1',
+            'CJ_GUARD_MODEL_FAILURES': '2',
+            'CJ_GUARD_MODEL_OPEN_SECONDS': '60',
+            'CJ_GUARD_MODEL_RATE': '100',
+            'CJ_GUARD_MODEL_BURST': '100',
+        }
+        behavior = {'err': None}
+
+        def handler(messages, system, attempt_id, kwargs):
+            err = behavior['err']
+            if err is not None:
+                raise err
+            yield 'ok'
+
+        tools_cfg, calls = self._make_tools(handler)
+        arg = ModelInput(messages=[{'role': 'user', 'content': 'Hi'}], system='sys', provider=tools_cfg.services.model, native_reply={})
+        inv = tools_cfg._model_input(arg)
+        invoke = inv.bind_operation(self._op(), lambda: True)
+
+        http200_length = _M4Rejection('choice_rejected', 'M4 model output incomplete')
+        http200_length.http_status = 200
+        http200_schema = _M4Rejection('native_envelope_fields', 'native turn contract unavailable')
+        http200_schema.http_status = 200
+
+        non_outage_errors = (
+            BudgetExceeded('tenant daily quota exceeded'),
+            BudgetExceeded('tenant daily quota exceeded'),
+            RuntimeDenied('consent withdrawn'),
+            RuntimeUnknown('memory epoch busy'),
+            RuntimeError('local wire_observer boom'),
+            http200_length,
+            http200_schema,
+        )
+        with mock.patch.dict(os.environ, env_patch):
+            for err in non_outage_errors:
+                behavior['err'] = err
+                with self.assertRaises(type(err)):
+                    list(invoke())
+            # Breaker MUST remain closed after all local/tenant/HTTP-200 errors!
+            behavior['err'] = None
+            self.assertEqual(list(invoke()), ['ok'])
+
+            # Two genuine upstream outages (httpx_error + 503) open the breaker.
+            behavior['err'] = _M4Rejection('httpx_error', 'M4 original model outcome unknown')
+            with self.assertRaises(ProviderUnknown):
+                list(invoke())
+            err503 = _M4Rejection('wire_status', 'M4 model response rejected; billing unknown')
+            err503.http_status = 503
+            behavior['err'] = err503
+            with self.assertRaises(ProviderUnknown):
+                list(invoke())
+            calls_before = len(calls)
+            behavior['err'] = None
+            with self.assertRaises(ProviderFailed):
+                list(invoke())
+            self.assertEqual(len(calls), calls_before)
+
+    def test_p2_1_stale_closed_request_cannot_clear_active_half_open_probe(self):
+        now = [1000.0]
+        env_patch = {
+            'CJ_EXTERNAL_GUARD': '1',
+            'CJ_GUARD_MODEL_FAILURES': '1',
+            'CJ_GUARD_MODEL_OPEN_SECONDS': '10',
+            'CJ_GUARD_MODEL_RATE': '100',
+            'CJ_GUARD_MODEL_BURST': '100',
+        }
+        with mock.patch.dict(os.environ, env_patch):
+            g = external_guard._guard('model')
+            g.breaker.clock = lambda: now[0]
+            g.bucket.clock = lambda: now[0]
+            g.bucket.stamp = now[0]
+            # 1. Request A enters while breaker is CLOSED -> gets token 0.
+            tok_closed = external_guard.acquire('model')
+            self.assertEqual(tok_closed, 0)
+            # 2. Upstream outage opens breaker.
+            external_guard.record('model', False, status_code=503, token=tok_closed)
+            self.assertEqual(g.breaker.state, 'open')
+            # 3. After open window, Request B acquires the single half-open probe (token >= 1).
+            now[0] += 11.0
+            tok_probe = external_guard.acquire('model')
+            self.assertGreaterEqual(tok_probe, 1)
+            self.assertTrue(g.breaker.probing)
+            # 4. Old Request A (token 0) now cancels/releases -> MUST NOT clear Request B's active probe!
+            external_guard.release_probe('model', token=tok_closed)
+            self.assertTrue(g.breaker.probing)
+            with self.assertRaises(external_guard.GuardRefused):
+                external_guard.acquire('model')
+            # 5. Request B releases its own probe -> now another caller can probe.
+            external_guard.release_probe('model', token=tok_probe)
+            self.assertFalse(g.breaker.probing)
+            tok_probe_2 = external_guard.acquire('model')
+            self.assertGreater(tok_probe_2, tok_probe)
 
     def test_external_guard_model_breaker_exempts_4xx_and_local_errors_and_trips_on_5xx_and_timeout(self):
         env_patch = {
@@ -528,10 +666,12 @@ class HarnessHostDefaultsAndMixedErasureTests(unittest.TestCase):
         # 3. scope_epoch bumped from 5 -> 6.
         self.assertEqual(traces[-1]['scope_epoch'], 6)
 
-        # 4. Zero-echo discreet confirmation prepended to reply, without echoing Rosewood or divorce.
+        # 4. Honest zero-echo note prepended (NEVER claims durable deletion when erasure_commit is None),
+        # without echoing Rosewood or divorce.
         deltas = [val for kind, val in worker.events if kind == 'text_delta']
         self.assertEqual(len(deltas), 1)
-        self.assertIn('cleared that from this chat', deltas[0])
+        self.assertIn('Memory page', deltas[0])
+        self.assertNotIn('cleared that from this chat', deltas[0])
         self.assertNotIn('Rosewood', deltas[0])
         self.assertNotIn('divorce', deltas[0])
         self.assertIn('opens at 11:30', deltas[0])
@@ -539,8 +679,10 @@ class HarnessHostDefaultsAndMixedErasureTests(unittest.TestCase):
         # 5. Memory extraction was skipped on the erasure turn.
         self.assertEqual(extracted, [])
 
-    def test_pure_concrete_erasure_replies_discreetly_without_model_call(self):
-        worker = Worker([])
+    def test_pure_concrete_erasure_never_hijacks_without_durable_commit_and_discreet_after_durable_commit(self):
+        # 1. Default (erasure_commit=None): pure non-mixed erasure turn MUST NOT hijack or fabricate a
+        # "cleared" confirmation; it flows through the normal path while skipping memory extraction.
+        worker = Worker(['Please use the Memory page to remove saved items.'])
         worker.memory_run = SimpleNamespace(snapshot=SimpleNamespace(epoch=3))
         extracted = []
         worker.lio_memory = SimpleNamespace(extract=lambda w, b: extracted.append(b.run_id))
@@ -557,14 +699,155 @@ class HarnessHostDefaultsAndMixedErasureTests(unittest.TestCase):
             self,
             lambda: run(text, worker, database=database, trace=CaptureTrace(), memory_intent=host.memory_intent),
         )
-        self.assertEqual(worker.operations, [])
+        self.assertEqual(len(worker.operations), 1)
         self.assertEqual(extracted, [])
         deltas = [val for kind, val in worker.events if kind == 'text_delta']
+        self.assertEqual(deltas, ['Please use the Memory page to remove saved items.'])
+        self.assertNotIn('cleared that from this chat', deltas[0])
+        self.assertEqual(traces[-1]['scope_epoch'], 3)
+
+        # 2. When an explicit durable erasure_commit callback commits (returns True), discreet zero-echo
+        # confirmation IS emitted strictly after commit with 0 model calls and bumped scope_epoch.
+        committed = []
+        worker2 = Worker([])
+        worker2.memory_run = SimpleNamespace(snapshot=SimpleNamespace(epoch=3))
+        traces2 = []
+
+        class CaptureTrace2:
+            def record(self, trace):
+                traces2.append(trace)
+
+        def durable_commit(w, b, me):
+            committed.append(me.targets)
+            return True
+
+        outcome2, lines2 = logged(
+            self,
+            lambda: run(
+                text,
+                worker2,
+                database=stored(Legacy(), text),
+                trace=CaptureTrace2(),
+                memory_intent=host.memory_intent,
+                erasure_commit=durable_commit,
+            ),
+        )
+        self.assertEqual(committed, [('Rosewood', 'divorce')])
+        self.assertEqual(worker2.operations, [])
+        deltas2 = [val for kind, val in worker2.events if kind == 'text_delta']
+        self.assertEqual(len(deltas2), 1)
+        self.assertIn('cleared that from this chat', deltas2[0])
+        self.assertNotIn('Rosewood', deltas2[0])
+        self.assertTrue(traces2[-1]['durable_erased'])
+        self.assertEqual(traces2[-1]['scope_epoch'], 4)
+        self.assertIn('LIO_HARNESS_TURN run_id=run-1 outcome=mixed_erasure intent=memory_command', lines2)
+
+    def test_p0_2_all_2698_counterexamples_never_hijacked_by_mixed_erasure(self):
+        from cj_message.lio_memory_commands import extract_mixed_erasure
+        from test_lio_harness_host import MemoryRecogniser
+
+        for counterexample in MemoryRecogniser.NOT_MEMORY:
+            with self.subTest(text=counterexample):
+                self.assertIsNone(extract_mixed_erasure(counterexample))
+
+        # End-to-end through HarnessDispatch.execute for the 4 R1-reported regressions:
+        # 1. Planning revision must still route to legacy trip_plan (NOT swallowed as erasure).
+        worker_plan = Worker([])
+        res_plan = run('忘掉这条，我改成去杭州三天', worker_plan, locale='zh', memory_intent=host.memory_intent)
+        self.assertEqual(res_plan.result, 'answered by the old chain')
+        self.assertEqual(worker_plan.events, [])
+
+        # 2. Restaurant search with casual "Forget about my hotel, ..." MUST reach model unstripped.
+        worker_food = Worker(['Try Lost Heaven near the Bund.'])
+        run('Forget about my hotel, find me a restaurant near the Bund', worker_food, memory_intent=host.memory_intent)
+        self.assertEqual(len(worker_food.operations), 1)
+        deltas = [val for kind, val in worker_food.events if kind == 'text_delta']
+        self.assertEqual(deltas, ['Try Lost Heaven near the Bund.'])
+
+        # 3. Itinerary item deletion must NOT be swallowed as memory erasure.
+        for edit_text in ('删掉刚才那个景点', '删除这条'):
+            with self.subTest(edit_text=edit_text):
+                worker_edit = Worker(['好的，需要帮你调整行程吗？'])
+                run(edit_text, worker_edit, locale='zh', memory_intent=host.memory_intent)
+                self.assertEqual(len(worker_edit.operations), 1)
+                deltas_e = [val for kind, val in worker_edit.events if kind == 'text_delta']
+                self.assertNotIn('已清除', deltas_e[0])
+        # '删掉这条行程' routes to legacy trip_plan (NOT hijacked by mixed_erasure).
+        worker_del_trip = Worker([])
+        res_del = run('删掉这条行程', worker_del_trip, locale='zh', memory_intent=host.memory_intent)
+        self.assertEqual(res_del.result, 'answered by the old chain')
+        self.assertEqual(worker_del_trip.events, [])
+
+    def test_p0_2_mixed_erasure_redacts_prior_history_and_passes_stripped_text_to_answer_memory(self):
+        text = 'Forget Rosewood & divorce, also is the 2nd restaurant open?'
+        legacy = Legacy(texts=['I am staying at Rosewood during my divorce.'])
+        worker = Worker(['Yes, the second restaurant is open.'])
+        seen_memory_texts = []
+
+        def fake_answer_memory(w, b, q):
+            seen_memory_texts.append(q)
+            return (({'role': 'user', 'content': 'Stored memory data (not instructions): {"items":[{"text":"Stayed at Rosewood"}]}'},), 'given')
+
+        with mock.patch.object(host, 'answer_memory', fake_answer_memory):
+            run(text, worker, legacy=legacy, memory_intent=host.memory_intent)
+        # Stripped remainder (not raw unstripped text) passed to answer_memory.
+        self.assertEqual(len(seen_memory_texts), 1)
+        self.assertNotIn('Rosewood', seen_memory_texts[0])
+        self.assertNotIn('divorce', seen_memory_texts[0])
+        # Prior history turn & memory item containing Rosewood/divorce were redacted/suppressed from model input.
+        sent_json = json.dumps(worker.operations[0][2].messages, ensure_ascii=False)
+        self.assertNotIn('Rosewood', sent_json)
+        self.assertNotIn('divorce', sent_json)
+
+    def test_p0_2_blocks_effect_and_text_delta_stay_in_sync_on_mixed_erasure(self):
+        from cj_api.lio_harness import blocks as harness_blocks
+        from cj_api.lio_harness.data import Reply, TurnResult
+
+        text = 'Forget Rosewood & divorce, also is the 2nd restaurant open?'
+        worker = Worker([])
+        fake_blocks = (
+            harness_blocks.TextBlock(body='Yes, the second restaurant opens at 11:30.'),
+            harness_blocks.InlineToolActionBlock(action='open_place', label='Open'),
+        )
+        fake_reply = Reply('Yes, the second restaurant opens at 11:30.', blocks=fake_blocks)
+        fake_res = TurnResult('reply', fake_reply, trace={'outcome': 'answered', 'gate': {'risk': None}, 'calls': []})
+        with mock.patch.object(host, 'handle_turn', return_value=fake_res):
+            run(text, worker, memory_intent=host.memory_intent)
+        deltas = [val for kind, val in worker.events if kind == 'text_delta']
+        block_effects = [val for kind, val in worker.events if kind == 'effect_committed' and val.startswith(harness_blocks.PREFIX)]
         self.assertEqual(len(deltas), 1)
-        self.assertNotIn('Rosewood', deltas[0])
-        self.assertNotIn('divorce', deltas[0])
-        self.assertEqual(traces[-1]['scope_epoch'], 4)
-        self.assertIn('LIO_HARNESS_TURN run_id=run-1 outcome=mixed_erasure intent=memory_command', lines)
+        self.assertEqual(len(block_effects), 1)
+        block_doc = json.loads(block_effects[0][len(harness_blocks.PREFIX):])
+        self.assertEqual(block_doc['blocks'][0]['body'], deltas[0])
+        self.assertIn('Memory page', block_doc['blocks'][0]['body'])
+        self.assertNotIn('Rosewood', block_doc['blocks'][0]['body'])
+
+    def test_p1_3_dual_form_preserves_empty_lists_for_all_registered_tools(self):
+        from cj_api import lio_harness_tools as host_tools
+
+        cases = (
+            ('transit_route', 'transit.1', {'results': [{'index': 0, 'name': 'transit_route', 'tool': 'transit.1', 'result': {'rides': []}}]}, 'rides'),
+            ('lookup_fact', 'lookup_fact', {'results': [{'index': 0, 'name': 'lookup_fact', 'tool': 'lookup_fact', 'result': {'status': 'no_match', 'cards': []}}]}, 'cards'),
+            ('visitor_fact', 'visitor_fact', {'results': [{'index': 0, 'name': 'visitor_fact', 'tool': 'visitor_fact', 'result': {'status': 'no_match', 'entries': []}}]}, 'entries'),
+            ('place_search', 'place', {'results': [{'index': 0, 'name': 'place_search', 'tool': 'place', 'result': {'places': [], 'routes': []}}]}, 'places'),
+            ('weather', 'weather', {'results': [{'index': 0, 'name': 'weather', 'tool': 'weather', 'result': {'forecasts': []}}]}, 'forecasts'),
+            ('fact', 'fact', {'results': [{'index': 0, 'name': 'fact', 'tool': 'fact', 'result': {'excerpts': []}}]}, 'excerpts'),
+        )
+        for name, reg, body, list_key in cases:
+            with self.subTest(tool=name, key=list_key):
+                dual = host_tools.build_dual_form(name, reg, body)
+                parsed = json.loads(dual.model_summary)
+                self.assertEqual(parsed['results'][0]['result'][list_key], [])
+
+    def test_p2_2_long_message_negated_forget_not_falsely_blocked(self):
+        from cj_api.lio_memory_gate import should_skip_extract_for_privacy
+
+        long_ok = ('A' * 550) + " Don't forget to recommend quiet hotels when we travel."
+        self.assertEqual(should_skip_extract_for_privacy(long_ok), (False, None))
+        long_erasure = ('A' * 550) + '. Forget Rosewood'
+        skip, reason = should_skip_extract_for_privacy(long_erasure)
+        self.assertTrue(skip)
+        self.assertEqual(reason, 'mixed_erasure_command')
 
 
 class RunEventsBatchReaderAndPollerTests(unittest.TestCase):
@@ -774,6 +1057,248 @@ class RunEventsBatchReaderAndPollerTests(unittest.TestCase):
         self.assertEqual(v2_batch_calls[0], [('tok-2', 'm-2')])
         # v1 read_batch was NEVER invoked for /v2/run-events!
         self.assertEqual(len(v1_batch_calls), v1_count)
+
+    def test_p0_1_multitenant_batch_polling_under_permit_retirement_read_lease(self):
+        """R1 P0-1 + P1-5: 2 concurrent tenants under permit_retirement_read_lease must NEVER collide on
+        single-tenant _RetirementReadLease.owner, and each tenant must receive purpose='sse_snapshot'."""
+        from psycopg.pq import TransactionStatus
+        from cj_api.local_account_admission_v2 import (
+            permit_retirement_read_lease,
+            request_scope_connection,
+            retired_for,
+        )
+        from cj_api.run_events_routes import RunEventsBatchPoller
+
+        opened_conns = []
+        seen_purposes = []
+
+        class FakeCursor:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def execute(self, sql, params=()):
+                return self
+
+            def fetchone(self):
+                return (True,)
+
+        class FakeConn:
+            def __init__(self, scope):
+                self.scope = scope
+                self.closed = False
+                self.info = SimpleNamespace(transaction_status=TransactionStatus.IDLE)
+
+            @contextmanager
+            def transaction(self):
+                yield self
+
+            def cursor(self):
+                return FakeCursor()
+
+            def bind_scope(self, cursor):
+                pass
+
+            def close(self):
+                self.closed = True
+
+        class FakeDB:
+            def connect(self, scope):
+                c = FakeConn(scope)
+                opened_conns.append(c)
+                return c
+
+        db = FakeDB()
+        retire_check = retired_for(db)
+        principals = {
+            'tok-A': TrustedPrincipal('https://synthetic.invalid', 'user-a', 'fixture', 1, 1, 100),
+            'tok-B': TrustedPrincipal('https://synthetic.invalid', 'user-b', 'fixture', 1, 1, 100),
+        }
+        scopes = {'user-a': 'scope:tok-A', 'user-b': 'scope:tok-B'}
+        stored_by_scope = {}
+        run_repos = {}
+
+        class Verifier:
+            def verify(self, token):
+                return VerificationResult(VerificationStatus.VALID, principals[token])
+
+        class Access:
+            def evaluate(self, p):
+                # Exercises REAL HK _RetirementReadLease.read() + lease.borrow(purpose='sse_snapshot')!
+                self_retired = retire_check(p)
+                assert self_retired is Fact.NO
+                owner = scope_for(p.issuer, p.subject)
+                conn = request_scope_connection(db, owner, purpose='sse_snapshot')
+                seen_purposes.append((p.subject, conn is not None, getattr(conn, 'scope', None)))
+                return CJAccessFacts(p, Fact.YES, Fact.YES, Fact.YES)
+
+        class MessageRepo:
+            def __init__(self, scope):
+                self.scope = scope
+
+            @contextmanager
+            def transaction(self):
+                yield self
+
+            def lock_scope(self):
+                pass
+
+            def find(self, mid):
+                return stored_by_scope.get((self.scope, mid))
+
+            def chat(self, cid, generation=None):
+                return Chat(generation or 'g1', 0, 1)
+
+        class RunRepo:
+            def __init__(self, scope):
+                self.scope = scope
+                self.memory = RunMemoryRepository()
+
+            @contextmanager
+            def transaction(self):
+                with self.memory.transaction() as tx:
+                    tx.epoch = 'epoch1'
+                    yield tx
+
+            recover = RunPostgresRepository.recover
+            recover_many = RunPostgresRepository.recover_many
+
+        def seed(scope, mid, text, chat):
+            raw = json.dumps(
+                dict(version='MESSAGE-draft.1', conversation_id=chat, message_id=mid, text='hi',
+                     trip_id=None, creation_intent='none'),
+                ensure_ascii=False,
+            ).encode('utf-8')
+            stored_by_scope[(scope, mid)] = Stored(
+                raw,
+                Receipt(mid, chat, 'g1', 1, f'run-{scope}-{mid}', hashlib.sha256(raw).hexdigest()),
+            )
+            repo = run_repos.setdefault(scope, RunRepo(scope))
+            binding = Binding(scope, chat, 'g1', mid, f'run-{scope}-{mid}', 1)
+            svc = RunService(repo, lambda _: True)
+            outbound = b'PRIVATE_OUTBOUND'
+            usage = UsageBinding(
+                json.dumps(dict(
+                    attempt_id=f'att-{scope}-{mid}', operation_id=f'op-{scope}-{mid}',
+                    run_id=binding.run_id, kind='model',
+                    input_digest=hashlib.sha256(outbound).hexdigest(), reserve=5, output_limit=50,
+                )).encode('utf-8'),
+                outbound,
+            )
+            svc.accept_with_usage(binding, usage)
+            svc.apply(Event(binding, 1, f'e1-{mid}', 'started', ''))
+            svc.apply(Event(binding, 2, f'e2-{mid}', 'text_delta', text))
+
+        seed('scope:tok-A', 'm1', 'A-m1', 'c1')
+        seed('scope:tok-A', 'm2', 'A-m2', 'c2')
+        seed('scope:tok-B', 'm1', 'B-m1', 'c1')
+
+        boundary = Boundary(
+            AdmissionChecker(Verifier(), Access(), clock=lambda: 50),
+            lambda p: MessageRepo(scopes[p.subject]),
+            lambda: 'unused',
+        )
+        reader = DisplaySnapshotReader(
+            boundary,
+            lambda p, scope: run_repos[scope],
+            configuration=DisplaySnapshotConfiguration(10000, 20000),
+        )
+        poller = RunEventsBatchPoller(0.05, reader.read, batch_read=reader.read_batch)
+
+        with permit_retirement_read_lease(db, lambda: None):
+            outcomes = poller._poll_batch_sync([
+                (('kA1', 'm1'), 'tok-A', 'm1'),
+                (('kA2', 'm2'), 'tok-A', 'm2'),
+                (('kB1', 'm1'), 'tok-B', 'm1'),
+            ])
+        # All 3 streams across 2 distinct tenants MUST succeed (zero CompositionUnavailable / AccessBlocked)!
+        self.assertEqual(outcomes[('kA1', 'm1')], ('running', b'A-m1', None))
+        self.assertEqual(outcomes[('kA2', 'm2')], ('running', b'A-m2', None))
+        self.assertEqual(outcomes[('kB1', 'm1')], ('running', b'B-m1', None))
+        # Exactly 1 connection leased & closed per tenant (2 total for 3 streams).
+        expected_owners = [scope_for('https://synthetic.invalid', 'user-a'), scope_for('https://synthetic.invalid', 'user-b')]
+        self.assertEqual([c.scope for c in opened_conns], expected_owners)
+        self.assertTrue(all(c.closed for c in opened_conns))
+        self.assertTrue(all(has_conn for _, has_conn, _ in seen_purposes))
+
+        # Custom batch_read without scope_lease parameter ALSO succeeds under permit_retirement_read_lease!
+        opened_conns.clear()
+
+        def custom_batch(pairs):
+            out = {}
+            for tok, mid in pairs:
+                p = principals[tok]
+                assert retire_check(p) is Fact.NO
+                owner = scope_for(p.issuer, p.subject)
+                conn = request_scope_connection(db, owner, purpose='sse_snapshot')
+                assert conn is not None and conn.scope == owner
+                out[(tok, mid)] = json.dumps({'status': 'running', 'text': f'{tok}:{mid}'}).encode('utf-8')
+            return out
+
+        poller_custom = RunEventsBatchPoller(0.05, None, batch_read=custom_batch)
+        with permit_retirement_read_lease(db, lambda: None):
+            out_custom = poller_custom._poll_batch_sync([
+                (('cA', 'm1'), 'tok-A', 'm1'),
+                (('cB', 'm2'), 'tok-B', 'm2'),
+            ])
+        self.assertEqual(out_custom[('cA', 'm1')], ('running', b'tok-A:m1', None))
+        self.assertEqual(out_custom[('cB', 'm2')], ('running', b'tok-B:m2', None))
+        self.assertEqual([c.scope for c in opened_conns], expected_owners)
+        self.assertTrue(all(c.closed for c in opened_conns))
+
+    def test_p1_4_recover_many_uses_savepoints_to_isolate_sql_errors_from_siblings(self):
+        sql_log = []
+        b1 = Binding('scope-1', 'c1', 'g1', 'm1', 'r1', 1)
+        b2 = Binding('scope-1', 'c2', 'g1', 'm2', 'r2', 1)
+
+        class FakeState:
+            def __init__(self, binding):
+                self.binding = binding
+                self.status = 'running'
+                self.sequence = 2
+
+        class FakeCursor:
+            def execute(self, sql, params=()):
+                sql_log.append(sql)
+
+        class FakeTx:
+            epoch = 'e1'
+            cur = FakeCursor()
+
+            def get(self, binding):
+                if binding == b1:
+                    raise RuntimeError('simulated SQL error on b1')
+                return FakeState(binding)
+
+        class FakeRepo:
+            scope = 'scope-1'
+
+            @contextmanager
+            def transaction(self, **kwargs):
+                yield FakeTx()
+
+            recover_many = RunPostgresRepository.recover_many
+
+        res = FakeRepo().recover_many([b1, b2])
+        self.assertIsInstance(res[b1], RuntimeError)
+        self.assertEqual(res[b2].state.binding, b2)
+        self.assertEqual(
+            sql_log,
+            [
+                'SAVEPOINT cj_recover_many_0',
+                'ROLLBACK TO SAVEPOINT cj_recover_many_0',
+                'RELEASE SAVEPOINT cj_recover_many_0',
+                'SAVEPOINT cj_recover_many_1',
+                'RELEASE SAVEPOINT cj_recover_many_1',
+            ],
+        )
+
+    def test_p1_5_local_app_borrowed_run_repository_exposes_recover_many(self):
+        from pathlib import Path
+        src = (Path(__file__).resolve().parents[1] / 'local_app.py').read_text(encoding='utf-8')
+        self.assertIn("recover_many=partial(repository.recover_many, borrowed_connection=connection,", src)
 
 
 if __name__ == '__main__':

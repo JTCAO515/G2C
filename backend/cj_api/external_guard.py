@@ -102,21 +102,27 @@ class CircuitBreaker:
         self.opened_at = None
         self.probing = False
         self.probe_started = None
+        self.probe_token = 0
         self.lock = threading.Lock()
 
-    def allow(self):
+    def allow_with_token(self):
+        """Return `(allowed, probe_token)`: `probe_token == 0` when closed, `>= 1` when half-open probe."""
         with self.lock:
             if self.opened_at is None:
-                return True
+                return True, 0
             now = self.clock()
             if now - self.opened_at < self.open_seconds:
-                return False
+                return False, None
             # A probe that never reported (its caller failed before the request, or the stream was closed) expires
             # after another open period, so the breaker cannot stay half-open until a restart.
             if self.probing and now - self.probe_started < self.open_seconds:
-                return False
+                return False, None
+            self.probe_token += 1
             self.probing, self.probe_started = True, now   # exactly one caller probes the provider
-            return True
+            return True, self.probe_token
+
+    def allow(self):
+        return self.allow_with_token()[0]
 
     def record(self, ok):
         with self.lock:
@@ -127,9 +133,13 @@ class CircuitBreaker:
             if self.probing or self.consecutive >= self.failures:
                 self.opened_at, self.probing = self.clock(), False
 
-    def release_probe(self):
+    def release_probe(self, token=None):
+        """Release a half-open probe only when owned by `token` (`token == 0` is a closed-state no-op)."""
+        if token == 0:
+            return
         with self.lock:
-            self.probing = False
+            if token is None or (self.probing and self.probe_token == token):
+                self.probing = False
 
     @property
     def state(self):
@@ -165,21 +175,26 @@ def _guard(name):
 def acquire(name, *, wait=0.0):
     """Call before the journal INTENT. No-op while CJ_EXTERNAL_GUARD is off.
 
+    Returns a probe ownership token (`None` when guard is off, `0` when acquired while closed,
+    positive integer when acquired as the single half-open probe) to pass to `record` / `release_probe`.
+
     ``wait`` > 0 lets a caller that has already reserved its own quota (the planning pipeline) queue briefly instead
     of failing; ordinary tool calls use 0 and take the existing degraded path on refusal.
     """
     if not guard_enabled():
-        return
+        return None
     guard = _guard(name)
-    if not guard.breaker.allow():
+    allowed, probe_token = guard.breaker.allow_with_token()
+    if not allowed:
         guard.refused += 1
         _log.info('LIO_EXTERNAL_GUARD bucket=%s outcome=breaker_open refused=%d', name, guard.refused)
         raise GuardRefused(name, 'breaker_open')
     if not guard.bucket.take(wait):
-        guard.breaker.release_probe()   # a probe that never reached the provider must not wedge half-open
+        guard.breaker.release_probe(probe_token)   # a probe that never reached the provider must not wedge half-open
         guard.refused += 1
         _log.info('LIO_EXTERNAL_GUARD bucket=%s outcome=rate_limited refused=%d', name, guard.refused)
         raise GuardRefused(name, 'rate_limited')
+    return probe_token
 
 
 def is_breaker_failure_status(status_code):
@@ -197,28 +212,32 @@ def is_breaker_failure_status(status_code):
     return True
 
 
-def release_probe(name):
+def release_probe(name, *, token=None):
     """Release an in-flight half-open probe when a call failed locally before or outside provider outage
-    (e.g. local ledger/authority/masking error or generator cancellation), without mutating failure counts."""
-    if not guard_enabled():
+    (e.g. local ledger/authority/masking error or generator cancellation), without mutating failure counts.
+
+    Pass the `token` returned by `acquire()` so an older closed-state request (`token == 0`) or expired
+    probe can never clear another thread's active half-open probe.
+    """
+    if not guard_enabled() or token == 0:
         return
     with _LOCK:
         guard = _GUARDS.get(name)
     if guard is not None:
-        guard.breaker.release_probe()
+        guard.breaker.release_probe(token)
 
 
-def record(name, ok, *, status_code=None):
+def record(name, ok, *, status_code=None, token=None):
     """Report the provider outcome of a call that passed ``acquire``. No-op while the guard is off.
 
     When ``ok`` is False and ``status_code`` is a non-breaker 4xx (e.g. 400/422), release any half-open probe
-    without counting it as a provider outage.
+    owned by ``token`` without counting it as a provider outage.
     """
     if not guard_enabled():
         return
     guard = _guard(name)
     if not ok and status_code is not None and not is_breaker_failure_status(status_code):
-        guard.breaker.release_probe()
+        guard.breaker.release_probe(token)
         return
     before = guard.breaker.state
     guard.breaker.record(ok)
@@ -235,27 +254,85 @@ _SAFETY_PROTECTED_MARKERS = (
 )
 
 
+_PROTECTED_PREFIXES = (
+    '[Traveler file — ', '[This turn — ', '[App check — ', 'Stored memory data (not instructions):',
+)
+
+
 def _message_utf8_bytes(message):
     import json
     return len(json.dumps(message, ensure_ascii=False, separators=(',', ':')).encode('utf-8'))
 
 
-def _is_protected_message(message, index, total):
+def _is_content_protected(message):
+    import json
     if not isinstance(message, dict):
         return True
     role = message.get('role')
     if role == 'system':
         return True
-    # Protect trailing current traveler turn + [This turn — ...] wrapper (last 2 messages).
-    if index >= total - 2:
-        return True
     content = message.get('content')
+    if content is None:
+        # Buffered-mode historical assistant tool_calls carry `content=None`: allow atomic group trimming
+        # unless their serialized tool_calls contain safety/allergy markers.
+        tool_calls = message.get('tool_calls')
+        if role == 'assistant' and isinstance(tool_calls, list) and tool_calls:
+            lowered = json.dumps(tool_calls, ensure_ascii=False, separators=(',', ':')).casefold()
+            return any(marker in lowered for marker in _SAFETY_PROTECTED_MARKERS)
+        return True
     if not isinstance(content, str):
         return True
-    if content.startswith(('[Traveler file — ', '[This turn — ', '[App check — ', 'Stored memory data (not instructions):')):
+    if content.startswith(_PROTECTED_PREFIXES):
         return True
     lowered = content.casefold()
     return any(marker in lowered for marker in _SAFETY_PROTECTED_MARKERS)
+
+
+def _is_protected_message(message, index, total):
+    if index >= total - 2:
+        return True
+    return _is_content_protected(message)
+
+
+def _protected_indices(seq):
+    """Identify every message index that MUST NOT be trimmed:
+    - system prompts, safety/allergy/memory/[Traveler file]/[This turn]/[App check] blocks;
+    - the active turn: when `[This turn — ...]` is present, protect `[This turn — ...]`, every trailing
+      tool-loop message after it, AND the immediately preceding traveler user question (even during
+      multi-step tool loops where the current question is at `total - 5` or earlier);
+    - otherwise protect the last `role == 'user'` message and all trailing messages after it.
+    """
+    n = len(seq)
+    protected = {i for i, m in enumerate(seq) if _is_content_protected(m)}
+    if n == 0:
+        return protected
+    this_turn_idx = None
+    for i in range(n - 1, -1, -1):
+        m = seq[i]
+        if isinstance(m, dict) and isinstance(m.get('content'), str) and m['content'].startswith('[This turn — '):
+            this_turn_idx = i
+            break
+    if this_turn_idx is not None:
+        protected.update(range(this_turn_idx, n))
+        for i in range(this_turn_idx - 1, -1, -1):
+            m = seq[i]
+            if isinstance(m, dict) and m.get('role') == 'user':
+                c = m.get('content')
+                if not (isinstance(c, str) and c.startswith(_PROTECTED_PREFIXES)):
+                    protected.add(i)
+                    break
+    else:
+        last_user_idx = None
+        for i in range(n - 1, -1, -1):
+            m = seq[i]
+            if isinstance(m, dict) and m.get('role') == 'user':
+                last_user_idx = i
+                break
+        if last_user_idx is not None:
+            protected.update(range(last_user_idx, n))
+        else:
+            protected.add(n - 1)
+    return protected
 
 
 def _message_groups(seq):
@@ -284,7 +361,7 @@ def trim_messages_utf8(messages, *, max_bytes=28672):
     """Trim oldest non-protected history turns to fit a fallback provider's UTF-8 byte cap (e.g. DashScope 32KB).
 
     NEVER drops system instructions, safety/allergy/fence constraints, [Traveler file], Stored memory data,
-    or the active user turn. Drops assistant(tool_calls)+tool groups atomically.
+    or the active user turn (including in multi-step tool loops). Drops assistant(tool_calls)+tool groups atomically.
     Raises ValueError (fail-closed) if even protected messages exceed ``max_bytes`` (Opus F2 / GPT §3.8).
     """
     if max_bytes <= 0:
@@ -293,7 +370,7 @@ def trim_messages_utf8(messages, *, max_bytes=28672):
     total_bytes = lambda items: sum(_message_utf8_bytes(m) for m in items) + max(0, len(items) - 1) + 2
     if total_bytes(seq) <= max_bytes:
         return tuple(seq)
-    protected_indices = {i for i, m in enumerate(seq) if _is_protected_message(m, i, len(seq))}
+    protected_indices = _protected_indices(seq)
     dropped = set()
     for group in _message_groups(seq):
         remaining = [m for idx, m in enumerate(seq) if idx not in dropped]

@@ -795,17 +795,63 @@ def _effective_locale(text, stored_locale):
 
 
 _ENTITY_REFS_KEPT = 256
+# R-0 honest zero-echo notes when no durable in-chat deletion backend committed (lio_memory_commands.py:326,440).
+_HONEST_MIXED_ERASURE_NOTE = {
+    'zh': '本轮对话已跳过相关内容且不会存入记忆；如需停用或删除已保存的记忆，请在「记忆」页操作。',
+    'en': "I won't save that from this turn and left it out of this reply; to stop or delete saved memories, please use the Memory page.",
+}
+_OMITTED_HISTORY_PLACEHOLDER = {
+    'zh': '（本轮已跳过相关内容）',
+    'en': '[omitted from this turn]',
+}
+
+
+def _text_mentions_target(text, targets):
+    """Conservative boundary match (mirrors EntityRefSnapshot.tombstone_matching) to redact erased targets
+    from current-turn history/memory without false-matching tiny substrings."""
+    if not isinstance(text, str) or not text or not targets:
+        return False
+    lowered = text.casefold()
+    for raw in targets:
+        token = str(raw or '').strip().casefold()
+        if not token:
+            continue
+        has_cjk = any('\u4e00' <= ch <= '\u9fff' for ch in token)
+        if has_cjk:
+            if len(token) >= 2 and token in lowered:
+                return True
+        else:
+            if len(token) >= 3 and re.search(r'(?<![a-z0-9])' + re.escape(token) + r'(?![a-z0-9])', lowered):
+                return True
+    return False
+
+
+def _redact_erased_history(history, targets, locale):
+    if not history or not targets:
+        return history
+    placeholder = _OMITTED_HISTORY_PLACEHOLDER['zh' if locale == 'zh' else 'en']
+    changed = False
+    out = []
+    for turn in history:
+        if _text_mentions_target(getattr(turn, 'text', None), targets):
+            out.append(replace(turn, text=placeholder))
+            changed = True
+        else:
+            out.append(turn)
+    return tuple(out) if changed else history
 
 
 class HarnessDispatch:
     def __init__(self, legacy, database, *, enabled=harness_enabled, mask=None, memory_intent=None, programs=None, trace=None,
-                 state=None, classify=None, classify_ambiguous=False, trip_in_dynamic_tail=True, dual_form=True):
+                 state=None, classify=None, classify_ambiguous=False, trip_in_dynamic_tail=True, dual_form=True,
+                 erasure_commit=None):
         self._old, self.database = legacy, database
         self._enabled, self._mask = enabled, mask
         self._memory_intent, self._programs, self._trace = memory_intent, dict(programs or {}), trace
         self._classify, self._classify_ambiguous = classify, bool(classify_ambiguous)
         self._trip_in_dynamic_tail = bool(trip_in_dynamic_tail)
         self._dual_form = bool(dual_form)
+        self._erasure_commit = erasure_commit
         self._entity_refs = OrderedDict()
         self._erasure_epochs = OrderedDict()
         self._entity_refs_lock = threading.Lock()
@@ -1054,7 +1100,10 @@ class HarnessDispatch:
         # v3 cross-review: evaluate R-0 memory_intent first so recogniser errors fail closed to the old chain
         # (#2698 review P2-8) and R-0 pure memory commands/queries keep ownership; otherwise run mixed-intent
         # erasure extraction + tombstone-preserving EntityRefSnapshot + scope_epoch binding.
-        from cj_message.lio_memory_commands import extract_mixed_erasure
+        # Timing/honesty contract (lio_memory_commands.py:326,440): NEVER emit DISCREET_ERASURE_CONFIRMATION
+        # ("cleared ... will not keep or mention") unless an explicit durable `erasure_commit` callback actually
+        # committed durable deletion; otherwise emit the honest R-0 zero-echo notice pointing to the Memory page.
+        from cj_message.lio_memory_commands import REPLIES as MEMORY_REPLIES, extract_mixed_erasure
         from .lio_harness.data import Reply, TurnResult
         pre_memory = self._memory_intent(request, state) if self._memory_intent is not None else None
         stretch_key = (
@@ -1064,6 +1113,26 @@ class HarnessDispatch:
         entity_refs = state.entity_refs if state.entity_refs is not None else self._get_entity_refs(stretch_key)
         mixed_erasure = None if pre_memory is not None else extract_mixed_erasure(masked_text, locale=locale)
         skip_memory_extract = mixed_erasure is not None
+        durable_erased = False
+        erasure_note = None
+        if mixed_erasure is not None:
+            erasure_commit = getattr(self, '_erasure_commit', None)
+            if not mixed_erasure.remainder and not callable(erasure_commit):
+                # Pure erasure request without a follow-up question and without a durable in-chat
+                # deletion backend: never hijack or fabricate a "cleared" confirmation; keep
+                # skip_memory_extract=True and let the existing R-0 / harness flow handle it.
+                mixed_erasure = None
+        if mixed_erasure is not None:
+            erasure_commit = getattr(self, '_erasure_commit', None)
+            if callable(erasure_commit) and erasure_commit(worker, binding, mixed_erasure) is True:
+                durable_erased = True
+                erasure_note = mixed_erasure.confirmation_text
+            elif not mixed_erasure.remainder:
+                # Durable callback declined/failed for a pure erasure turn: do not emit false confirmation.
+                mixed_erasure = None
+            else:
+                erasure_lang = 'zh' if mixed_erasure.locale == 'zh' else 'en'
+                erasure_note = _HONEST_MIXED_ERASURE_NOTE[erasure_lang]
         if mixed_erasure is not None:
             self._bump_erasure_epoch(binding.scope)
             scope_epoch = self._scope_epoch(worker, binding, entity_refs=entity_refs)
@@ -1074,25 +1143,36 @@ class HarnessDispatch:
                     new_scope_epoch=scope_epoch,
                 )
                 self._set_entity_refs(stretch_key, entity_refs)
+            redacted_history = _redact_erased_history(getattr(state, 'history', ()), mixed_erasure.targets, locale)
+            state_updates = {}
             if entity_refs is not None:
-                state = replace(state, entity_refs=entity_refs)
+                state_updates['entity_refs'] = entity_refs
+            if redacted_history is not getattr(state, 'history', ()):
+                state_updates['history'] = redacted_history
+            if state_updates:
+                state = replace(state, **state_updates)
             if not mixed_erasure.remainder:
-                # Pure concrete-entity erasure with no follow-up question: zero-echo discreet confirmation,
-                # zero model calls, zero memory extraction, and bumped scope_epoch invalidating prefixes.
-                run.event('text_delta', mixed_erasure.confirmation_text)
+                # Pure concrete-entity erasure with no follow-up question: zero model calls, zero memory
+                # extraction, honest zero-echo reply (discreet confirmation ONLY if durable_erased is True),
+                # clear pre-route context notes (no prior turn reached any model), and bumped scope_epoch.
+                from cj_message.lio_context_given import clear_notes
+                clear_notes(run.binding.run_id)
+                run.event('text_delta', erasure_note)
                 self._record_given(run)
                 self._record_memory(run)
                 run.event('completed')
+                outcome_name = 'mixed_erasure' if durable_erased else 'mixed_erasure_honest'
                 erasure_trace = dict(
-                    outcome='mixed_erasure',
+                    outcome=outcome_name,
                     mixed_erasure=True,
+                    durable_erased=durable_erased,
                     scope_epoch=scope_epoch,
                 )
                 trace_port = self._trace if self._trace is not None else TraceStore(binding)
                 if trace_port is not None:
                     trace_port.record(erasure_trace)
-                self._log(binding, 'mixed_erasure', 'memory_command')
-                return TurnResult('reply', Reply(mixed_erasure.confirmation_text), trace=erasure_trace)
+                self._log(binding, outcome_name, 'memory_command')
+                return TurnResult('reply', Reply(erasure_note), trace=erasure_trace)
             # Strip erased target clause before routing, city resolution, or model dispatch so erased terms
             # never enter prompts or tool arguments.
             request = replace(request, text=mixed_erasure.remainder)
@@ -1129,27 +1209,42 @@ class HarnessDispatch:
         if channel == 'legacy' or channel == 'program' and route.intent.key not in programs:
             if mixed_erasure is not None:
                 # Never fall back to the legacy chain with unstripped erased targets in raw `text`.
-                run.event('text_delta', mixed_erasure.confirmation_text)
+                from cj_message.lio_context_given import clear_notes
+                clear_notes(run.binding.run_id)
+                run.event('text_delta', erasure_note)
                 self._record_given(run)
                 self._record_memory(run)
                 run.event('completed')
+                outcome_name = 'mixed_erasure' if durable_erased else 'mixed_erasure_honest'
                 erasure_trace = dict(
-                    outcome='mixed_erasure',
+                    outcome=outcome_name,
                     mixed_erasure=True,
+                    durable_erased=durable_erased,
                     scope_epoch=scope_epoch,
                 )
                 trace_port = self._trace if self._trace is not None else TraceStore(binding)
                 if trace_port is not None:
                     trace_port.record(erasure_trace)
-                self._log(binding, 'mixed_erasure', route.intent.key)
-                return TurnResult('reply', Reply(mixed_erasure.confirmation_text), trace=erasure_trace)
+                self._log(binding, outcome_name, route.intent.key)
+                return TurnResult('reply', Reply(erasure_note), trace=erasure_trace)
             self._log(binding, 'declined:' + ('legacy_intent' if channel == 'legacy' else 'no_program'), route.intent.key)
             return None
         turn_prose = None
         if channel in ('model', 'fixed'):
-            # Read once for the turn; every model call of it starts with these messages (WorkerModel.complete).
-            run.memory, held = answer_memory(worker, binding, text)
-            state = replace(state, memory=held, memory_filtered=memory_filtered(worker, text, run.memory))
+            # Read once for the turn using stripped `request.text` (never unstripped erased text);
+            # every model call of it starts with these messages (WorkerModel.complete).
+            run.memory, held = answer_memory(worker, binding, request.text)
+            if mixed_erasure is not None and run.memory and any(
+                isinstance(msg, dict) and _text_mentions_target(msg.get('content'), mixed_erasure.targets)
+                for msg in run.memory
+            ):
+                # Do not hand stored memory containing erased targets to this turn's model call;
+                # keep `memory='empty'` + `memory_filtered=True` per TurnState (#3326 P2-1).
+                run.memory = ()
+                held = 'empty'
+                state = replace(state, memory=held, memory_filtered=True, memory_items=())
+            else:
+                state = replace(state, memory=held, memory_filtered=memory_filtered(worker, request.text, run.memory))
             # Evaluate prose_enabled() and render @3 at most once per turn; pass the fixed result to handle_turn
             # so a hot-switch flip mid-turn can never silently drop memory or double-inject @1 and @3.
             from .lio_memory_prose import prose_enabled, render_memory_prose
@@ -1220,12 +1315,25 @@ class HarnessDispatch:
             if run.begun or run.state is not run.first:
                 raise RuntimeError('the new chain declined after it had begun')
             if mixed_erasure is not None:
-                run.event('text_delta', mixed_erasure.confirmation_text)
+                from cj_message.lio_context_given import clear_notes
+                clear_notes(run.binding.run_id)
+                run.event('text_delta', erasure_note)
                 self._record_given(run)
                 self._record_memory(run)
                 run.event('completed')
-                self._log(binding, 'mixed_erasure', route.intent.key)
-                return TurnResult('reply', Reply(mixed_erasure.confirmation_text), trace=dict(result.trace, mixed_erasure=True))
+                outcome_name = 'mixed_erasure' if durable_erased else 'mixed_erasure_honest'
+                erasure_trace = dict(
+                    result.trace,
+                    outcome=outcome_name,
+                    mixed_erasure=True,
+                    durable_erased=durable_erased,
+                    scope_epoch=scope_epoch,
+                )
+                trace_port = self._trace if self._trace is not None else TraceStore(binding)
+                if trace_port is not None:
+                    trace_port.record(erasure_trace)
+                self._log(binding, outcome_name, route.intent.key)
+                return TurnResult('reply', Reply(erasure_note), trace=erasure_trace)
             self._log(binding, 'declined:' + str(result.reason), route.intent.key)
             return None
         place_refs = getattr(run, 'place_refs', None)
@@ -1240,17 +1348,7 @@ class HarnessDispatch:
             if any(source is unverified for unverified in run.mismatched_place_sources):
                 continue
             run.event('effect_committed', LioCitation(source.key, source.title, source.url, source.observed_at).effect())
-        # LIO-answer-rich.2 (#2836): the reply's catalogue cards, one effect, after the sources and before the text, so a
-        # reader never sees the text of a reply whose cards are still to come. Written whatever App reads it later; a
-        # reply with no card that passes the catalogue writes none. Older images ignore the prefix.
-        shown = show_effect(result.reply.cards)
-        if shown is not None:
-            run.event('effect_committed', shown)
-        reply_blocks = getattr(result.reply, 'blocks', ())
-        if reply_blocks and needs_blocks_effect(reply_blocks, shown=shown):
-            encoded_blocks = blocks_effect(reply_blocks)
-            if encoded_blocks is not None:
-                run.event('effect_committed', encoded_blocks)
+        # Compute final_text BEFORE emitting blocks_effect so text_delta and blocks_effect stay 100% in sync.
         reply_text = result.reply.text
         noticed = result.trace.get('notice_lead')
         if noticed and getattr(worker, 'lio_notice_led', None) == binding.run_id and reply_text.startswith(noticed.strip()):
@@ -1264,8 +1362,32 @@ class HarnessDispatch:
         else:
             high_risk = True
         final_text = reply_text if reply_text.strip() else conservative_text(request, high_risk=high_risk)
-        if mixed_erasure is not None and not final_text.startswith(mixed_erasure.confirmation_text):
-            final_text = mixed_erasure.confirmation_text + '\n\n' + final_text
+        prepended_erasure = False
+        if erasure_note is not None and not final_text.startswith(erasure_note):
+            final_text = erasure_note + '\n\n' + final_text
+            prepended_erasure = True
+        # LIO-answer-rich.2 (#2836): the reply's catalogue cards, one effect, after the sources and before the text, so a
+        # reader never sees the text of a reply whose cards are still to come. Written whatever App reads it later; a
+        # reply with no card that passes the catalogue writes none. Older images ignore the prefix.
+        shown = show_effect(result.reply.cards)
+        if shown is not None:
+            run.event('effect_committed', shown)
+        reply_blocks = getattr(result.reply, 'blocks', ())
+        if reply_blocks and prepended_erasure:
+            synced_blocks = []
+            patched = False
+            for blk in reply_blocks:
+                if not patched and getattr(blk, 'type', None) == 'text' and isinstance(getattr(blk, 'body', None), str):
+                    body = blk.body
+                    if not body.startswith(erasure_note):
+                        blk = replace(blk, body=erasure_note + '\n\n' + body)
+                    patched = True
+                synced_blocks.append(blk)
+            reply_blocks = tuple(synced_blocks)
+        if reply_blocks and needs_blocks_effect(reply_blocks, shown=shown):
+            encoded_blocks = blocks_effect(reply_blocks)
+            if encoded_blocks is not None:
+                run.event('effect_committed', encoded_blocks)
         run.event('text_delta', final_text)
         if run.model_calls:
             self._record_save_proof(run, locale)
