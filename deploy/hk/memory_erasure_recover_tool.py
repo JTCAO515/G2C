@@ -1,7 +1,7 @@
 """Finish the 5 Hong Kong memory erasures stuck at business/message (R lane #3029; plan
 coord/notes/r-recovery-5-erasures-plan.md, approved by the coordinator 1024). B segment.
 
-Runs inside the live g2c-beta-api-1 container on the pinned image (S27.9, Refs #3648; PINNED_SOURCES): deploy/release-tools/memory-erasure-recover.py sends
+Runs inside the live g2c-beta-api-1 container on the pinned image (S27.10, Refs #3650; PINNED_SOURCES): deploy/release-tools/memory-erasure-recover.py sends
 it on stdin to `python -B -` behind a prelude of three assignments built on the host:
 
   API_IMAGE  the image id of g2c-beta-api-1 (printed back, never trusted)
@@ -44,7 +44,7 @@ ready (a worker holds the account) nothing is written for that operation and the
 
 Image: ARGUMENTS["image"] (the wrapper's --image, required with --execute) must equal API_IMAGE, the image id of the
 running container, before any file or database access; else REFUSED image_mismatch. The pinned sources are
-checked next (PINNED_SOURCES = S27_9_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
+checked next (PINNED_SOURCES = S27_10_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
 needs this pin re-reviewed (#3304): deploy/release-tools/check-erasure-recover-pins.py compares it with any commit or image.
 
 Dry run (no --execute) is read only: one REPEATABLE READ READ ONLY snapshot per operation as cj_local_cleanup. Row
@@ -305,7 +305,14 @@ S27_9_SOURCES = {
     'backend/cj_api/local_app.py': '9104dde04d265be07aeef4dfcb82d1da0c36242c8567f9e47322adab73ea4dae',
     'deploy/hk/configuration.py': '31c2aadd420de32a6e040a01cf253633608b6f059f88e6ba1247d346aa0c5ed8',
 }
-PINNED_SOURCES = S27_9_SOURCES
+# #3304: S27.10 (Refs #3650 F1-3): deploy/hk/checkpoint.py adds 0080's read-only workbench roles
+# ('cj_ops_metrics_ro', 'cj_ops_feedback_ro') to restore's clean-cluster role check (no cleanup, erasure,
+# or storage-registry change; backend/storage-registry.json stays S27_7_REGISTRY_SHA256).
+S27_10_SOURCES = {
+    **S27_9_SOURCES,
+    'deploy/hk/checkpoint.py': '7f7c09b09af9c9075f667db0b1b9d886a1085b775da7bc64fe1c4ae65b2ef723',
+}
+PINNED_SOURCES = S27_10_SOURCES
 
 
 class Refused(Exception):
