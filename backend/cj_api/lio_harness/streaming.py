@@ -27,6 +27,23 @@ VERIFY_BEFORE_EMIT = 'verify_before_emit'
 STREAMING_MODES = (STREAM_TEXT, VERIFY_BEFORE_EMIT)
 EVENT_KINDS = ('status', 'block_ready', 'text_delta', 'done')
 
+# Decoupled SLA metrics (cross-review Q2: never count status/loading frames as semantic TTFU).
+SLA_METRICS = ('TTFS', 'TTFC', 'TTLC')
+
+# Monotonic Risk Plane (R0 < R1 < R2 < R3): risk can only escalate, never downgrade by regex label.
+RISK_R0 = 'R0'  # casual chat / discovery
+RISK_R1 = 'R1'  # single-fact read-only (weather, city transport, currency)
+RISK_R2 = 'R2'  # visa/entry, allergy/safety, payment, or high-risk fact card injected
+RISK_R3 = 'R3'  # trip write/edit, erasure/memory mutation, visual/untrusted screen input, emergency
+RISK_ORDER = {RISK_R0: 0, RISK_R1: 1, RISK_R2: 2, RISK_R3: 3}
+
+HIGH_RISK_FACT_DOMAINS = frozenset(('entry', 'payment', 'emergency', 'safety', 'medical'))
+R1_READ_ONLY_INTENTS = frozenset(('weather', 'city_transport', 'general', 'food'))
+R2_INTENTS = frozenset(('entry_policy', 'payment', 'lost_passport', 'lost_documents'))
+R3_INTENTS = frozenset(('trip_draft_plan', 'trip_edit', 'memory_command', 'memory_query', 'emergency', 'overstay', 'decline'))
+# Locales that have passed deterministic safety/routing regression for no-think fast path.
+NO_THINK_VERIFIED_LOCALES = frozenset(('zh', 'en'))
+
 VERIFY_FIRST_INTENTS = frozenset((
     'entry_policy',
     'trip_draft_plan',
@@ -38,7 +55,33 @@ VERIFY_FIRST_INTENTS = frozenset((
     'lost_passport',
     'lost_documents',
 ))
-_SAFETY_ENTRY_TOKENS = ('allergy', 'halal', 'mobility', 'diet', 'wheelchair', 'medical', 'pregnant')
+_SAFETY_ENTRY_TOKENS = (
+    'allergy', 'allergic', 'allerg', 'halal', 'kosher', 'mobility', 'diet', 'wheelchair', 'medical', 'pregnant',
+    'asthma', 'diabet', 'epipen', 'anaphyla', 'gluten', 'celiac', 'lactose', 'peanut', 'shellfish',
+    '过敏', '忌口', '清真', '素食', '吃素', '轮椅', '无障碍', '行动不便', '哮喘', '糖尿病', '怀孕', '孕妇', '医疗', '心脏病',
+)
+_HIGH_RISK_KEY_TOKEN_DOMAINS = {
+    'visa': 'entry',
+    'overstay': 'entry',
+    'xwk': 'entry',
+    'immigration': 'entry',
+    'border': 'entry',
+    'arrival': 'entry',
+    'pay': 'payment',
+    'tax': 'payment',
+    'refund': 'payment',
+    'currency': 'payment',
+    'alipay': 'payment',
+    'wechat': 'payment',
+    '12367': 'emergency',
+    'hotline': 'emergency',
+    'ambulance': 'emergency',
+    'police': 'emergency',
+    'hospital': 'emergency',
+}
+_KNOWN_BENIGN_VISITOR_TOKENS = frozenset((
+    'transport', 'metro', 'rail', 'ride', 'hailing', 'internet', 'sim', 'data', 'booking',
+))
 
 PROGRESS_MESSAGES = {
     'place_search': {'zh': '正在查找符合条件的地点…', 'en': 'Searching matching places…'},
@@ -94,16 +137,140 @@ def _has_active_safety_constraint(state, gate):
     if profile is not None and (getattr(profile, 'keys', ()) or getattr(profile, 'unread_entries', ())):
         return True
     traveler = getattr(state, 'traveler', None)
-    for entry in getattr(traveler, 'entries', ()):
-        if getattr(entry, 'safety', False):
-            return True
-        low_key = (getattr(entry, 'key', '') or '').casefold()
-        if any(token in low_key for token in _SAFETY_ENTRY_TOKENS):
-            return True
+    entries = getattr(traveler, 'entries', ())
+    if entries:
+        from ..lio_memory_preferences import sensitive
+        for entry in entries:
+            if getattr(entry, 'safety', False):
+                return True
+            low_key = (getattr(entry, 'key', '') or '').casefold()
+            raw_text = getattr(entry, 'text', '') or ''
+            low_text = raw_text.casefold()
+            if any(token in low_key or token in low_text for token in _SAFETY_ENTRY_TOKENS):
+                return True
+            if raw_text and sensitive(raw_text):
+                return True
     return False
 
 
-def streaming_policy(route, state=None, *, gate=None):
+def _max_risk(*levels):
+    best = RISK_R0
+    for level in levels:
+        if level in RISK_ORDER and RISK_ORDER[level] > RISK_ORDER[best]:
+            best = level
+    return best
+
+
+NO_THINK_SAFE_INTENTS = frozenset(('weather', 'city_transport'))
+
+
+def _card_domain(card):
+    """Resolve FactCard domain across normal F-1 cards and catalogue-degraded fallback blocks.
+
+    Checks `kind`, `domain`, and all dot/hyphen/underscore/colon key segments against high-risk domains
+    and semantic tokens; unrecognized `visitor.*` fallback cards fail closed to `'safety'` (`RISK_R2`).
+    """
+    kind = (getattr(card, 'kind', '') or '').casefold()
+    if kind in HIGH_RISK_FACT_DOMAINS:
+        return kind
+    domain = (getattr(card, 'domain', '') or '').casefold()
+    if domain in HIGH_RISK_FACT_DOMAINS:
+        return domain
+    key = (getattr(card, 'key', '') or '').casefold()
+    tokens = tuple(part for part in key.replace('-', '.').replace('_', '.').replace(':', '.').split('.') if part)
+    for token in tokens:
+        if token in HIGH_RISK_FACT_DOMAINS:
+            return token
+    token_set = set(tokens)
+    if 'passport' in token_set and 'loss' in token_set:
+        return 'emergency'
+    for token in tokens:
+        mapped = _HIGH_RISK_KEY_TOKEN_DOMAINS.get(token)
+        if mapped is not None:
+            return mapped
+    if kind == 'visitor' and key.startswith('visitor.'):
+        if not token_set.intersection(_KNOWN_BENIGN_VISITOR_TOKENS):
+            return 'safety'
+    if '.' in key:
+        return key.split('.', 1)[0]
+    if '-' in key:
+        return key.split('-', 1)[0]
+    return domain or kind
+
+
+def turn_risk_level(route, state=None, *, gate=None, cards=(), visual_input=None):
+    """Monotonic Risk Plane (R0..R3) decoupled from intent routing.
+
+    Emission safety depends on injected fact domains, active safety profile, visual input, intent effort/risk,
+    and write intents — never solely on regex route labels (Opus §2.3 / GPT §2.2 + P1-2 fix).
+    """
+    level = RISK_R0
+    intent = getattr(route, 'intent', None)
+    if intent is None:
+        return RISK_R3
+    if intent.key in R3_INTENTS or intent.channel in ('fixed', 'fixed_only'):
+        level = _max_risk(level, RISK_R3)
+    elif (
+        intent.key in R2_INTENTS
+        or intent.contract in HIGH_RISK_CONTRACTS
+        or getattr(intent, 'risk', None) == 'high'
+        or getattr(intent, 'effort', 'low') != 'low'
+    ):
+        level = _max_risk(level, RISK_R2)
+    elif intent.key in R1_READ_ONLY_INTENTS:
+        level = _max_risk(level, RISK_R1)
+    elif intent.key not in ('about_lio', 'general'):
+        # Unknown/unclassified intent fails closed to R2 rather than silently R0.
+        level = _max_risk(level, RISK_R2)
+    if gate is not None:
+        if gate.risk is not None:
+            level = _max_risk(level, RISK_R3)
+        elif gate.keys or gate.notice or gate.allergy:
+            level = _max_risk(level, RISK_R2)
+    if _has_active_safety_constraint(state, gate):
+        level = _max_risk(level, RISK_R2)
+    if state is not None and getattr(state, 'writes', ()):
+        level = _max_risk(level, RISK_R3)
+    if visual_input is not None:
+        level = _max_risk(level, RISK_R3)
+    for card in cards or ():
+        if _card_domain(card) in HIGH_RISK_FACT_DOMAINS:
+            level = _max_risk(level, RISK_R2)
+    return level
+
+
+def no_think_admissible(route, state=None, *, gate=None, cards=(), visual_input=None, locale='en'):
+    """Strict fail-closed allowlist for `thinking=disabled` (D = L ∧ I ∧ R ∧ S ∧ F ∧ V ∧ ¬H).
+
+    Requires verified locale (zh/en), explicit low-risk single-turn read-only intent allowlist (`weather`,
+    `city_transport`), low effort, no missing slots, no multi-turn history (`¬H`), no decision posture,
+    and risk below R2.
+    """
+    norm_locale = (locale or '').split('-', 1)[0].casefold()
+    if norm_locale not in NO_THINK_VERIFIED_LOCALES:
+        return False
+    intent = getattr(route, 'intent', None)
+    if intent is None or intent.channel != 'model':
+        return False
+    if intent.key not in NO_THINK_SAFE_INTENTS:
+        return False
+    if getattr(intent, 'effort', 'low') != 'low' or getattr(intent, 'risk', None) == 'high':
+        return False
+    if getattr(route, 'missing', ()):
+        return False
+    if getattr(route, 'posture', None) == 'decide':
+        return False
+    if state is not None and getattr(state, 'history', ()):
+        return False
+    risk = turn_risk_level(route, state, gate=gate, cards=cards, visual_input=visual_input)
+    if RISK_ORDER[risk] >= RISK_ORDER[RISK_R2]:
+        return False
+    if state is not None and getattr(state, 'active_decision', None) is not None:
+        return False
+    return True
+
+
+def streaming_policy(route, state=None, *, gate=None, cards=(), visual_input=None):
     """Decide Option B streaming mode for a turn (`stream_text` vs `verify_before_emit`)."""
     intent = getattr(route, 'intent', None)
     if intent is None:
@@ -115,6 +282,9 @@ def streaming_policy(route, state=None, *, gate=None):
     if _has_active_safety_constraint(state, gate):
         return VERIFY_BEFORE_EMIT
     if state is not None and getattr(state, 'writes', ()):
+        return VERIFY_BEFORE_EMIT
+    risk = turn_risk_level(route, state, gate=gate, cards=cards, visual_input=visual_input)
+    if RISK_ORDER[risk] >= RISK_ORDER[RISK_R2]:
         return VERIFY_BEFORE_EMIT
     return STREAM_TEXT
 

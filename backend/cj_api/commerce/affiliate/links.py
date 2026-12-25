@@ -13,6 +13,7 @@ Design rules (ADR-0018 sections 2.5, 3, 4.1):
 from dataclasses import dataclass
 import hashlib
 import hmac
+import logging
 import os
 import re
 import secrets
@@ -126,8 +127,9 @@ class OfficialVenueRule:
     official_hosts: frozenset[str]
 
 
-# Mirrors ios/Modules/CJShell/Sources/CJLioUser/LioAttractionBookingPartner.swift officialOnly.
-OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
+# Core static official-only venue rules (with curated aliases/hosts), merged below with the
+# single-source-of-truth `cj_fact` attraction booking rules (`partner_links: false`, NEW-004).
+_STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
     OfficialVenueRule(
         'beijing.palace-museum',
         'The Palace Museum',
@@ -177,6 +179,77 @@ OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
         frozenset(('sxhm.com', 'www.sxhm.com', 'en.sxhm.com')),
     ),
 )
+
+_GENERIC_GOV_HOSTS = frozenset(('english.beijing.gov.cn', 'cpc.people.com.cn', 'www.gov.cn'))
+_audit = logging.getLogger('cj_usage.audit')
+
+
+def _load_official_only_rules() -> tuple[OfficialVenueRule, ...]:
+    """Merge static rules with all `partner_links: false` venues from `cj_fact` booking rules SSOT."""
+    by_id: dict[str, OfficialVenueRule] = {rule.venue_id: rule for rule in _STATIC_OFFICIAL_ONLY_RULES}
+    try:
+        from cj_fact.attraction import load_rules as load_booking_rules
+        doc = load_booking_rules()
+    except Exception as exc:
+        _audit.warning(
+            'AFFILIATE_OFFICIAL_ONLY_SSOT_UNAVAILABLE error=%s fallback_count=%d',
+            type(exc).__name__,
+            len(_STATIC_OFFICIAL_ONLY_RULES),
+        )
+        return _STATIC_OFFICIAL_ONLY_RULES
+    rules = doc.get('rules') if isinstance(doc, dict) else None
+    if not isinstance(rules, list):
+        return _STATIC_OFFICIAL_ONLY_RULES
+    merged: list[OfficialVenueRule] = list(_STATIC_OFFICIAL_ONLY_RULES)
+    for item in rules:
+        if not isinstance(item, dict) or item.get('partner_links', True) is not False:
+            continue
+        vid = str(item.get('id') or '').strip()
+        if not vid or vid in by_id:
+            continue
+        names = item.get('name') or item.get('names') or {}
+        if not isinstance(names, dict):
+            names = {}
+        name_zh = str(names.get('zh') or vid).strip()
+        name_en = str(names.get('en') or name_zh).strip()
+        official = item.get('official_channel') or item.get('official') or {}
+        if not isinstance(official, dict):
+            official = {}
+        candidate_urls = [official.get('url'), *(item.get('sources') or ())]
+        url = ''
+        for raw_candidate in candidate_urls:
+            cand = str(raw_candidate or '').strip()
+            if cand.startswith('https://'):
+                url = cand
+                break
+        if not url:
+            continue
+        kw_list: list[str] = []
+        for candidate in (name_zh, name_en, *(item.get('aliases') or ()), *(item.get('match') or ())):
+            text = str(candidate or '').strip()
+            if text and text not in kw_list:
+                kw_list.append(text)
+        hosts: set[str] = set()
+        for raw_u in candidate_urls:
+            host = (urlparse(str(raw_u or '')).hostname or '').casefold()
+            if host and host not in _GENERIC_GOV_HOSTS:
+                hosts.add(host)
+                if host.startswith('www.'):
+                    hosts.add(host[4:])
+        new_rule = OfficialVenueRule(
+            vid,
+            name_en,
+            name_zh,
+            url,
+            tuple(kw_list),
+            frozenset(hosts),
+        )
+        by_id[vid] = new_rule
+        merged.append(new_rule)
+    return tuple(merged)
+
+
+OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = _load_official_only_rules()
 
 OFFICIAL_ONLY_IDS: frozenset[str] = frozenset(rule.venue_id for rule in OFFICIAL_ONLY_RULES)
 

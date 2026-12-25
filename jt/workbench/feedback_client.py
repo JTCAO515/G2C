@@ -595,6 +595,87 @@ def validate_fictionalized_case_payload(
     return payload
 
 
+def to_liolab_fictionalized_payload(
+    validated_export: dict[str, Any],
+    *,
+    target_split: str = "dev",
+    locale: str = "zh",
+    risk: str = "normal",
+    source_consent_verified: bool = True,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Convert a validated jtadmin `g2c-liolab-fictionalized-case.1` export into canonical LioLab v2 wire shape (BUG-7).
+
+    Callers should pass the output of `validate_fictionalized_case_payload()`. Independently enforces consent,
+    strict schema keys, complete attestation, valid review expiry (and retention bounds when `now` is supplied),
+    and zero unredacted PII so unvalidated dicts cannot slip through.
+    """
+    _require_redactor()
+    if source_consent_verified is not True:
+        raise FeedbackConsentRequired("consent_0070_not_granted")
+    if type(validated_export) is not dict:
+        raise FeedbackExportRejected("invalid_schema")
+    bad_key = find_forbidden_export_key(validated_export)
+    if bad_key is not None:
+        raise FeedbackExportRejected(f"forbidden_field:{bad_key}")
+    if set(validated_export) != FICTIONALIZED_EXPORT_KEYS:
+        raise FeedbackExportRejected("invalid_schema")
+    if validated_export.get("schema_version") != FICTIONALIZED_SCHEMA_VERSION:
+        raise FeedbackExportRejected("invalid_schema_version")
+    if target_split not in ("dev", "val"):
+        raise FeedbackExportRejected("invalid_target_split")
+    if risk not in ("normal", "high"):
+        raise FeedbackExportRejected("invalid_risk")
+    att = validated_export.get("fictionalized_attestation")
+    if type(att) is not dict or att.get("attested") is not True:
+        raise FeedbackExportRejected("missing_attestation")
+    replaced = att.get("replaced_entities")
+    if (type(replaced) is not dict
+            or set(replaced) != set(REQUIRED_REPLACED_ENTITIES)
+            or any(replaced.get(k) is not True for k in REQUIRED_REPLACED_ENTITIES)):
+        raise FeedbackExportRejected("missing_attestation")
+    try:
+        exp_dt = _parse_instant(validated_export.get("source_review_expires_at"))
+    except FeedbackUnavailable:
+        raise FeedbackExportRejected("invalid_expiry") from None
+    if now is not None:
+        now_utc = now.astimezone(UTC)
+        if exp_dt <= now_utc:
+            raise FeedbackReviewExpired("review_expired")
+        if exp_dt > now_utc + timedelta(days=REVIEW_RETENTION_MAX_DAYS):
+            raise FeedbackExportRejected("retention_limit_exceeded")
+    premise = str(validated_export.get("minimal_premise") or "").strip()
+    turns = validated_export.get("turn_inputs")
+    assertions = validated_export.get("expected_assertions")
+    if (not premise
+            or type(turns) is not list or not turns or any(type(t) is not str or not t.strip() for t in turns)
+            or type(assertions) is not list or not assertions or any(type(a) is not str or not a.strip() for a in assertions)):
+        raise FeedbackExportRejected("empty_required_field")
+    for line in (premise, *turns, *assertions):
+        if contains_unredacted_pii(line):
+            raise FeedbackExportRejected("unredacted_pii_detected")
+    return {
+        "version": FICTIONALIZED_SCHEMA_VERSION,
+        "case_id": validated_export["case_id"],
+        "scenario_family": validated_export["cluster_id"],
+        "failure_mechanism": validated_export["failure_mechanism"],
+        "minimal_preconditions": [premise],
+        "turns": [t.strip() for t in turns],
+        "expected_assertions": [a.strip() for a in assertions],
+        "fictionalized_attestation": True,
+        "replacement_confirmation": {
+            "people_replaced": True,
+            "dates_replaced": True,
+            "venues_replaced": True,
+            "household_composition_replaced": True,
+        },
+        "source_review_expires_at": exp_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "target_split": target_split,
+        "locale": locale,
+        "risk": risk,
+    }
+
+
 def validate_badcase_payload(doc: object, *, expected_feedback_id: str, expected_tag: str) -> dict:
     """Legacy raw bad-case export (`g2c-liolab-badcase.1`) is permanently disabled (fail-closed)."""
     _require_redactor()

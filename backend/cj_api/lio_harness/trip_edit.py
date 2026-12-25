@@ -92,11 +92,41 @@ def _replacing_items(calls):
     return None
 
 
+def _conflict_lines(calls):
+    """Extract deterministic feasibility conflict warnings appended to PROPOSED or PROPOSED_REPLACING."""
+    lines = []
+    for call in calls:
+        if call.get('kind') != 'tool' or call.get('name') != EDIT_TRIP or call.get('withheld'):
+            continue
+        content = call.get('content', '')
+        if not (content.startswith(PROPOSED + '\n') or content.startswith(PROPOSED_REPLACING + '\n')):
+            continue
+        for raw in content.split('\n')[1:]:
+            if raw.startswith('! ') and raw[2:].strip():
+                line = raw[2:].strip()
+                if line not in lines:
+                    lines.append(line)
+    return tuple(lines[:4])
+
+
+def _with_conflicts(base, calls, chinese):
+    conflicts = _conflict_lines(calls)
+    if not conflicts:
+        return base
+    if chinese:
+        header = '注意（核查发现冲突，实际可行性仍为未核实）：'
+        return base + '\n' + header + '；'.join(conflicts)
+    header = 'Note (conflict detected; real-world feasibility remains unverified): '
+    return base + '\n' + header + '; '.join(conflicts)
+
+
 def outcome(calls):
     """The strongest thing the turn's edit_trip calls came to: a proposal that may exist outranks a later refusal."""
     seen = {call['content'] for call in calls
             if call.get('kind') == 'tool' and call.get('name') == EDIT_TRIP and not call.get('withheld')}
-    if PROPOSED in seen or any(content.startswith(PROPOSED_REPLACING + '\n') for content in seen):
+    if (PROPOSED in seen
+            or any(content.startswith(PROPOSED + '\n') for content in seen)
+            or any(content.startswith(PROPOSED_REPLACING + '\n') for content in seen)):
         return 'proposed'
     if ACCEPTED in seen:
         return 'accepted'
@@ -116,16 +146,21 @@ def settle(text, calls, request):
             names, more = replacing
             if chinese:
                 listed = '、'.join(names) + (f'等共 {len(names) + more} 项' if more else '')
-                return (f'我准备了一份修改建议，会替换或删掉你已确认的安排：{listed}。'
+                base = (f'我准备了一份修改建议，会替换或删掉你已确认的安排：{listed}。'
                         '请在 App 的行程页里查看并确认一次；你确认之前，行程不会变。')
-            listed = ', '.join(names) + (f' (and {more} more)' if more else '')
-            return ('There is a suggested change to your trip that would replace or remove stops you already '
-                    f'confirmed: {listed}. Please review and confirm it once in the Trip tab. '
-                    'Your trip stays as it is until you confirm it there.')
+            else:
+                listed = ', '.join(names) + (f' (and {more} more)' if more else '')
+                base = ('There is a suggested change to your trip that would replace or remove stops you already '
+                        f'confirmed: {listed}. Please review and confirm it once in the Trip tab. '
+                        'Your trip stays as it is until you confirm it there.')
+            return _with_conflicts(base, calls, chinese)
     words = text.strip()
     if came_to == 'not_proposed' and not asked and _only_a_question(words):
         return words
-    return REPLIES[came_to][0 if chinese else 1]
+    base = REPLIES[came_to][0 if chinese else 1]
+    if came_to == 'proposed':
+        return _with_conflicts(base, calls, chinese)
+    return base
 
 
 def applies(route):

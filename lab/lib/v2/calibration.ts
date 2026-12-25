@@ -459,6 +459,289 @@ export function clusterPairedBootstrap(
   };
 }
 
+function logChoose(n: number, k: number): number {
+  if (k < 0 || k > n) return Number.NEGATIVE_INFINITY;
+  return lgamma(n + 1) - lgamma(k + 1) - lgamma(n - k + 1);
+}
+
+function hypergeomPmf(N_h: number, M_h: number, n_h: number, x: number): number {
+  if (x < 0 || x > n_h || x > M_h || (n_h - x) > (N_h - M_h)) return 0;
+  return Math.exp(logChoose(M_h, x) + logChoose(N_h - M_h, n_h - x) - logChoose(N_h, n_h));
+}
+
+function hypergeomExactBounds(N_h: number, n_h: number, x_h: number, alphaLayer: number): [number, number] {
+  if (n_h === N_h) return [x_h, x_h];
+  const loM = x_h;
+  const hiM = N_h - (n_h - x_h);
+  const half = alphaLayer / 2;
+  let minValid: number | null = null;
+  let maxValid: number | null = null;
+  for (let M_h = loM; M_h <= hiM; M_h++) {
+    let pLe = 0;
+    for (let k = 0; k <= x_h; k++) pLe += hypergeomPmf(N_h, M_h, n_h, k);
+    let pGe = 0;
+    for (let k = x_h; k <= n_h; k++) pGe += hypergeomPmf(N_h, M_h, n_h, k);
+    if (pLe >= half - 1e-12 && pGe >= half - 1e-12) {
+      if (minValid === null) minValid = M_h;
+      maxValid = M_h;
+    }
+  }
+  return [minValid ?? loM, maxValid ?? hiM];
+}
+
+export interface StratifiedHtAuditResult {
+  method: 'stratified_horvitz_thompson';
+  N: number;
+  N_pass: number;
+  N_fail: number;
+  n_pass: number;
+  n_fail: number;
+  x_pass: number;
+  x_fail: number;
+  theta_hat: number;
+  se_hat: number | null;
+  ci_exact_low: number;
+  ci_exact_high: number;
+  ppv: number | null;
+  npv: number | null;
+  weighted_confusion: { tp: number; fp: number; fn: number; tn: number };
+  judge_accuracy: number;
+  sensitivity: number | null;
+  specificity: number | null;
+  youden_j: number | null;
+  youden_j_ci_low: number | null;
+  youden_j_ci_high: number | null;
+  min_youden_j: number;
+  judge_gate_status: 'pass' | 'fail' | 'insufficient_evidence';
+}
+
+export function computeStratifiedHtAudit(params: {
+  NPass: number;
+  NFail: number;
+  nPass: number;
+  nFail: number;
+  xPass: number;
+  xFail: number;
+  alpha?: number;
+  minYoudenJ?: number;
+}): StratifiedHtAuditResult {
+  const { NPass, NFail, nPass, nFail, xPass, xFail } = params;
+  const alpha = params.alpha ?? 0.05;
+  const minYoudenJ = params.minYoudenJ ?? 0.6;
+  if (!Number.isFinite(alpha) || alpha <= 0 || alpha >= 1) {
+    throw new Error('alpha must be strictly between 0 and 1');
+  }
+  for (const [label, val] of [
+    ['NPass', NPass], ['NFail', NFail], ['nPass', nPass], ['nFail', nFail], ['xPass', xPass], ['xFail', xFail],
+  ] as const) {
+    if (!Number.isInteger(val)) throw new Error(`${label} must be an integer`);
+  }
+  const N = NPass + NFail;
+  if (NPass < 0 || NFail < 0 || N <= 0) throw new Error('NPass + NFail must be positive');
+  if (nPass < 0 || nPass > NPass || nFail < 0 || nFail > NFail) throw new Error('stratum sample size out of bounds');
+  if (xPass < 0 || xPass > nPass || xFail < 0 || xFail > nFail) throw new Error('stratum true-pass count out of bounds');
+  if ((NPass > 0 && nPass === 0) || (NFail > 0 && nFail === 0)) {
+    throw new Error('every non-empty stratum requires n_h >= 1 for unbiased Horvitz-Thompson estimation');
+  }
+
+  const r6 = (v: number) => Math.round(v * 1_000_000) / 1_000_000;
+  const Wp = NPass / N;
+  const Wf = NFail / N;
+  const pp = nPass > 0 ? xPass / nPass : 0;
+  const pf = nFail > 0 ? xFail / nFail : 0;
+  const thetaHat = Wp * pp + Wf * pf;
+
+  const stratumVar = (Wh: number, Nh: number, nh: number, ph: number): number | null => {
+    if (Nh === 0 || nh === Nh) return 0;
+    if (nh < 2) return null;
+    return Wh * Wh * (1 - nh / Nh) * ((ph * (1 - ph)) / (nh - 1));
+  };
+  const vp = stratumVar(Wp, NPass, nPass, pp);
+  const vf = stratumVar(Wf, NFail, nFail, pf);
+  const seHat = vp !== null && vf !== null ? Math.sqrt(Math.max(0, vp + vf)) : null;
+
+  const nonCensus = (nPass > 0 && nPass < NPass ? 1 : 0) + (nFail > 0 && nFail < NFail ? 1 : 0);
+  const alphaLayer = alpha / Math.max(nonCensus, 1);
+  const [Lp, Up] = NPass === 0 ? [0, 0] : hypergeomExactBounds(NPass, nPass, xPass, alphaLayer);
+  const [Lf, Uf] = NFail === 0 ? [0, 0] : hypergeomExactBounds(NFail, nFail, xFail, alphaLayer);
+
+  const tp = NPass * pp;
+  const fp = NPass * (1 - pp);
+  const fn = NFail * pf;
+  const tn = NFail * (1 - pf);
+  const seJudge = tp + fn > 0 ? tp / (tp + fn) : null;
+  const spJudge = tn + fp > 0 ? tn / (tn + fp) : null;
+  const youdenJ = seJudge !== null && spJudge !== null ? seJudge + spJudge - 1 : null;
+  const judgeAcc = (tp + tn) / N;
+
+  // J(Mp, Mf) is monotonically non-decreasing in Mp and non-increasing in Mf on 0 < Mp + Mf < N,
+  // so exact extrema over [Lp, Up] x [Lf, Uf] occur in O(1) at corners (or adjacent points if a corner is degenerate).
+  let jLow: number | null = null;
+  let jHigh: number | null = null;
+  const cornerCandidates: [number, number][] = [
+    [Lp, Uf],
+    [Up, Lf],
+    [Lp + 1, Uf],
+    [Lp, Uf - 1],
+    [Up - 1, Lf],
+    [Up, Lf + 1],
+  ];
+  for (const [Mp, Mf] of cornerCandidates) {
+    if (Mp < Lp || Mp > Up || Mf < Lf || Mf > Uf) continue;
+    const totPos = Mp + Mf;
+    const totNeg = N - totPos;
+    if (totPos > 0 && totNeg > 0) {
+      const jv = Mp / totPos + (NFail - Mf) / totNeg - 1;
+      if (jLow === null || jv < jLow) jLow = jv;
+      if (jHigh === null || jv > jHigh) jHigh = jv;
+    }
+  }
+
+  let judgeGate: 'pass' | 'fail' | 'insufficient_evidence';
+  if (youdenJ === null) judgeGate = 'insufficient_evidence';
+  else if (youdenJ < minYoudenJ) judgeGate = 'fail';
+  else if (jLow !== null && jLow < minYoudenJ) judgeGate = 'insufficient_evidence';
+  else judgeGate = 'pass';
+
+  return {
+    method: 'stratified_horvitz_thompson',
+    N,
+    N_pass: NPass,
+    N_fail: NFail,
+    n_pass: nPass,
+    n_fail: nFail,
+    x_pass: xPass,
+    x_fail: xFail,
+    theta_hat: r6(thetaHat),
+    se_hat: seHat !== null ? r6(seHat) : null,
+    ci_exact_low: r6((Lp + Lf) / N),
+    ci_exact_high: r6((Up + Uf) / N),
+    ppv: nPass > 0 ? r6(pp) : null,
+    npv: nFail > 0 ? r6(1 - pf) : null,
+    weighted_confusion: {
+      tp: round4(tp),
+      fp: round4(fp),
+      fn: round4(fn),
+      tn: round4(tn),
+    },
+    judge_accuracy: r6(judgeAcc),
+    sensitivity: seJudge !== null ? r6(seJudge) : null,
+    specificity: spJudge !== null ? r6(spJudge) : null,
+    youden_j: youdenJ !== null ? r6(youdenJ) : null,
+    youden_j_ci_low: jLow !== null ? r6(jLow) : null,
+    youden_j_ci_high: jHigh !== null ? r6(jHigh) : null,
+    min_youden_j: minYoudenJ,
+    judge_gate_status: judgeGate,
+  };
+}
+
+export interface DiscordantPairAuditResult {
+  method: 'stratified_discordant_pair_delta';
+  N: number;
+  delta_hat: number;
+  se_hat: number | null;
+  ci95_low: number | null;
+  ci95_high: number | null;
+  strata: Record<'PP' | 'PF' | 'FP' | 'FF', { N_g: number; n_g: number; mean_d: number }>;
+}
+
+export function computeDiscordantPairAudit(
+  strata: Partial<Record<'PP' | 'PF' | 'FP' | 'FF', { N_g: number; diffs?: number[] }>>,
+): DiscordantPairAuditResult {
+  const validCells = ['PP', 'PF', 'FP', 'FF'] as const;
+  let totalN = 0;
+  for (const cell of validCells) {
+    const N_g = strata[cell]?.N_g ?? 0;
+    if (!Number.isInteger(N_g) || N_g < 0) throw new Error(`invalid stratum ${cell}: N_g=${N_g}`);
+    totalN += N_g;
+  }
+  if (totalN <= 0) throw new Error('total pair count N must be positive');
+
+  const r6 = (v: number) => Math.round(v * 1_000_000) / 1_000_000;
+  let deltaHat = 0;
+  let varHat = 0;
+  let varDefined = true;
+  const cellStats = {} as Record<'PP' | 'PF' | 'FP' | 'FF', { N_g: number; n_g: number; mean_d: number }>;
+
+  for (const cell of validCells) {
+    const entry = strata[cell];
+    const N_g = entry?.N_g ?? 0;
+    const rawDiffs = entry?.diffs ?? [];
+    for (const d of rawDiffs) {
+      if (typeof d !== 'number' || !Number.isFinite(d)) {
+        throw new Error(`invalid non-finite diff value in stratum ${cell}`);
+      }
+    }
+    const n_g = rawDiffs.length;
+    if (n_g > N_g) throw new Error(`invalid stratum ${cell}: n_g=${n_g} > N_g=${N_g}`);
+    if (N_g === 0) {
+      cellStats[cell] = { N_g: 0, n_g: 0, mean_d: 0 };
+      continue;
+    }
+    if (n_g === 0) throw new Error(`non-empty stratum ${cell} requires at least 1 labeled sample`);
+    const wg = N_g / totalN;
+    const meanD = rawDiffs.reduce((acc, v) => acc + v, 0) / n_g;
+    deltaHat += wg * meanD;
+    if (n_g < N_g) {
+      if (n_g < 2) {
+        varDefined = false;
+      } else {
+        const s2 = rawDiffs.reduce((acc, d) => acc + (d - meanD) ** 2, 0) / (n_g - 1);
+        varHat += wg * wg * (1 - n_g / N_g) * (s2 / n_g);
+      }
+    }
+    cellStats[cell] = { N_g, n_g, mean_d: r6(meanD) };
+  }
+
+  const se = varDefined ? Math.sqrt(Math.max(0, varHat)) : null;
+  const z95 = 1.959963984540054;
+  return {
+    method: 'stratified_discordant_pair_delta',
+    N: totalN,
+    delta_hat: r6(deltaHat),
+    se_hat: se !== null ? r6(se) : null,
+    ci95_low: se !== null ? r6(Math.max(-1, deltaHat - z95 * se)) : null,
+    ci95_high: se !== null ? r6(Math.min(1, deltaHat + z95 * se)) : null,
+    strata: cellStats,
+  };
+}
+
+export function evaluatePairedReleaseGate(
+  pairs: [boolean, boolean][],
+  clusterIds?: string[],
+  options: { alpha?: number; minDelta?: number } = {},
+): {
+  verdict: 'pass' | 'fail' | 'insufficient_evidence';
+  rate_diff: number | null;
+  mcnemar: V2McNemarResult;
+  cluster_bootstrap: V2ClusterBootstrapResult;
+} {
+  const alpha = options.alpha ?? 0.05;
+  const minDelta = options.minDelta ?? 0;
+  if (!Number.isFinite(alpha) || alpha <= 0 || alpha >= 1) {
+    throw new Error('alpha must be strictly between 0 and 1');
+  }
+  if (clusterIds !== undefined && clusterIds.length !== pairs.length) {
+    throw new Error('clusterIds length must match pairs length');
+  }
+  const mcnemar = exactPairedMcNemar(pairs, alpha);
+  const obs = pairs.map(([a, b], i) => ({
+    cluster_id: clusterIds ? clusterIds[i] : `pair_${i}`,
+    a: a ? 1 : 0,
+    b: b ? 1 : 0,
+  }));
+  const boot = clusterPairedBootstrap(obs, { confidence: 1 - alpha });
+  const delta = mcnemar.rate_diff;
+  const bootPos = boot.ci_low !== null && boot.ci_low > 0;
+  const bootNeg = boot.ci_high !== null && boot.ci_high < 0;
+  let verdict: 'pass' | 'fail' | 'insufficient_evidence';
+  if (delta === null) verdict = 'insufficient_evidence';
+  else if (mcnemar.significant && bootPos && delta >= minDelta) verdict = 'pass';
+  else if ((mcnemar.significant && delta < 0) || bootNeg) verdict = 'fail';
+  else verdict = 'insufficient_evidence';
+  return { verdict, rate_diff: delta, mcnemar, cluster_bootstrap: boot };
+}
+
 export function computeCalibrationMetrics(
   labels: V2CalibrationLabel[],
   options: {

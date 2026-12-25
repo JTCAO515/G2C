@@ -51,16 +51,59 @@ EXECUTION_MODE_REAL_MOCK_TRANSPORT = "real_model_mock_transport"
 CASSETTE_VERSION = "g2c-tool-cassette.1"
 
 
-def _cassette_key(tool_name: str, arguments: Any) -> str:
+_CANONICAL_CITY_ALIASES: dict[str, str] = {
+    "北京": "beijing", "北京市": "beijing", "peking": "beijing",
+    "上海": "shanghai", "上海市": "shanghai",
+    "西安": "xi'an", "西安市": "xi'an", "xian": "xi'an",
+    "成都": "chengdu", "成都市": "chengdu",
+    "广州": "guangzhou", "广州市": "guangzhou",
+    "深圳": "shenzhen", "深圳市": "shenzhen",
+    "杭州": "hangzhou", "杭州市": "hangzhou",
+    "苏州": "suzhou", "苏州市": "suzhou",
+}
+_PAGINATION_DEFAULT_VALUES: dict[str, tuple[Any, ...]] = {
+    "page": (1, "1"),
+    "offset": (0, "0"),
+    "page_size": (10,),
+    "limit": (5,),
+}
+
+
+def canonicalize_tool_args(tool_name: str, arguments: Any) -> dict[str, Any]:
+    """Deterministic argument canonicalizer (NO fuzzy matching): trims whitespace, strips None and
+    canonical pagination defaults only (never collides non-default page=2 with page=1), and normalizes
+    known canonical city aliases so real LLM calls hit exact recorded cassettes (P2-4 fix)."""
+    del tool_name
     if isinstance(arguments, str):
         try:
             parsed = json.loads(arguments) if arguments.strip() else {}
         except ValueError:
-            parsed = {"_raw": arguments}
+            return {"_raw": arguments.strip()}
     elif isinstance(arguments, dict):
         parsed = arguments
     else:
-        parsed = {}
+        return {}
+    if not isinstance(parsed, dict):
+        return {"_value": parsed}
+    out: dict[str, Any] = {}
+    for k, v in sorted(parsed.items()):
+        if v is None:
+            continue
+        if k in _PAGINATION_DEFAULT_VALUES and not isinstance(v, bool) and v in _PAGINATION_DEFAULT_VALUES[k]:
+            continue
+        if isinstance(v, str):
+            cleaned = " ".join(v.split()).strip()
+            if k == "city":
+                low = cleaned.casefold()
+                cleaned = _CANONICAL_CITY_ALIASES.get(low, low)
+            out[k] = cleaned
+        else:
+            out[k] = v
+    return out
+
+
+def _cassette_key(tool_name: str, arguments: Any) -> str:
+    parsed = canonicalize_tool_args(tool_name, arguments)
     return digest({"tool": str(tool_name), "args": parsed})
 
 
@@ -191,12 +234,14 @@ class RealModelHttpAdapter:
         api_key: str = "offline-mock-key",
         transport: httpx.BaseTransport | None = None,
         timeout: float = 30.0,
+        preserve_static_system_prefix: bool = False,
     ):
         if not model or not str(model).strip():
             raise ValueError("RealModelHttpAdapter requires a non-empty model identifier")
         self.model = str(model).strip()
         self.base_url = base_url.rstrip("/")
         self._api_key = api_key
+        self.preserve_static_system_prefix = bool(preserve_static_system_prefix)
         self._client = httpx.Client(
             base_url=self.base_url,
             transport=transport,
@@ -214,25 +259,54 @@ class RealModelHttpAdapter:
 
     def complete(self, request) -> ModelTurn:
         raw_messages = [dict(m) if isinstance(m, dict) else m for m in (getattr(request, "messages", ()) or ())]
-        system_parts: list[str] = []
         raw_system = str(getattr(request, "system", "") or "").strip()
-        if raw_system:
-            system_parts.append(raw_system)
+        raw_tools = [deepcopy(t) for t in (getattr(request, "tools", ()) or ())]
+        system_text = raw_system
         if self.active_candidate_slots:
-            slot_block = "\n".join(
-                f"{k}: {v}" for k, v in sorted(self.active_candidate_slots.items())
-            )
-            system_parts.append(f"[EVOLVED_SLOTS]\n{slot_block}")
+            if self.preserve_static_system_prefix:
+                # Keep §1 system prompt strictly static (protect KV-cache prefix):
+                # bind tool_descriptions to tool schemas and append dynamic slot guidance to the last user message
+                # (NEVER appending a user message after a `tool` role message during multi-step tool loops).
+                tool_desc_override = str(self.active_candidate_slots.get("tool_descriptions") or "").strip()
+                if tool_desc_override and raw_tools:
+                    for tool_def in raw_tools:
+                        fn = tool_def.get("function") if isinstance(tool_def, dict) else None
+                        if isinstance(fn, dict) and isinstance(fn.get("description"), str):
+                            fn["description"] = fn["description"].rstrip() + " " + tool_desc_override
+                dynamic_slots = {
+                    k: str(v).strip() for k, v in sorted(self.active_candidate_slots.items())
+                    if k != "tool_descriptions" and v is not None and str(v).strip()
+                }
+                if dynamic_slots:
+                    slot_note = "[Dynamic slot guidance]\n" + "\n".join(f"{k}: {v}" for k, v in dynamic_slots.items())
+                    last_user_idx = next(
+                        (
+                            idx for idx in range(len(raw_messages) - 1, -1, -1)
+                            if isinstance(raw_messages[idx], dict)
+                            and raw_messages[idx].get("role") == "user"
+                            and isinstance(raw_messages[idx].get("content"), str)
+                        ),
+                        None,
+                    )
+                    if last_user_idx is not None:
+                        raw_messages[last_user_idx] = {
+                            **raw_messages[last_user_idx],
+                            "content": raw_messages[last_user_idx]["content"] + "\n\n" + slot_note,
+                        }
+                    else:
+                        raw_messages.append({"role": "user", "content": slot_note})
+            else:
+                slot_block = "\n".join(f"{k}: {v}" for k, v in sorted(self.active_candidate_slots.items()))
+                system_text = (f"{raw_system}\n\n[EVOLVED_SLOTS]\n{slot_block}" if raw_system else f"[EVOLVED_SLOTS]\n{slot_block}")
         messages = (
-            [{"role": "system", "content": "\n\n".join(system_parts)}, *raw_messages]
-            if system_parts
+            [{"role": "system", "content": system_text}, *raw_messages]
+            if system_text
             else raw_messages
         )
         payload: dict[str, Any] = {
             "model": self.model,
             "messages": messages,
         }
-        raw_tools = list(getattr(request, "tools", ()) or ())
         allow_tools = bool(getattr(request, "allow_tools", True))
         if raw_tools:
             payload["tools"] = raw_tools

@@ -364,21 +364,24 @@ _INTERNAL_SUMMARY_KEYS = frozenset((
     'raw_response_sha256', 'source_sha256', 'image_key', 'media_key', 'thumb_key',
     'internal_id', 'owner_account_id', 'account_id', 'trace_id', 'request_id',
     'run_id', 'message_id', 'trip_id', 'op_id', 'operation_id',
-    'coordinate', 'latitude', 'longitude', 'raw_headers', 'debug', 'meta_blob',
+    'raw_headers', 'debug', 'meta_blob',
 ))
+_COORDINATE_SUMMARY_KEYS = frozenset(('coordinate', 'latitude', 'longitude', 'lat', 'lng', 'lon'))
 
 
-def _strip_for_summary(node):
+def _strip_for_summary(node, *, keep_coordinates: bool = False):
     if isinstance(node, list):
-        return [_strip_for_summary(item) for item in node]
+        return [_strip_for_summary(item, keep_coordinates=keep_coordinates) for item in node]
     if isinstance(node, dict):
         cleaned = {}
         for key, value in node.items():
             if key in _INTERNAL_SUMMARY_KEYS or value is None or value == '' or value == [] or value == {}:
                 continue
+            if not keep_coordinates and key in _COORDINATE_SUMMARY_KEYS:
+                continue
             if key == 'id' and isinstance(value, str) and (value.startswith('pl_') or value.startswith('op-')):
                 continue
-            sub = _strip_for_summary(value)
+            sub = _strip_for_summary(value, keep_coordinates=keep_coordinates)
             if sub is None or sub == '' or sub == [] or sub == {}:
                 continue
             cleaned[key] = sub

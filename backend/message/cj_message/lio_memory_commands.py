@@ -403,3 +403,202 @@ def constraint_hint(text, locale, earlier):
     if any(eat_or_play(previous) or _constraint(previous) for previous in earlier):
         return None
     return HINT[_reply_lang(locale)]
+
+
+# --- v3 mixed-intent erasure & zero-echo discreet confirmation --------------------------------------------------
+# High-precision extractor for mixed-intent erasure turns such as:
+#   "Forget Rosewood & divorce, also is the 2nd restaurant open?"
+#   "忘掉我住瑰丽酒店和离婚的事，顺便看看第二家店开没开"
+# Strictly rejects idioms ("Forget it"), reminders ("Don't forget to book..."), past-tense lapses
+# ("I forgot my passport"), itinerary removals ("Delete Day 2 from my itinerary"), safety/emergency turns,
+# and untrusted screen-OCR blocks. Confirmations NEVER echo the erased target terms.
+
+@dataclass(frozen=True)
+class MixedErasure:
+    targets: tuple
+    remainder: str
+    locale: str
+    confirmation_text: str
+
+
+# Timing contract: host wiring MUST emit this zero-echo confirmation strictly AFTER durable deletion commits.
+DISCREET_ERASURE_CONFIRMATION = {
+    'zh': '好的，已清除相关内容，不会再保留或提及。',
+    'en': 'Done — I have cleared that from this chat and will not save it.',
+    'fr': 'C’est fait — j’ai effacé cela de cette discussion et je ne l’enregistrerai pas.',
+    'ja': '承知しました。該当する内容はこのチャットから消去し、保存しません。',
+    'ru': 'Готово — я удалил это из этого чата и не буду сохранять.',
+    'es': 'Listo — borré eso de este chat y no lo guardaré.',
+    'ko': '완료했습니다. 해당 내용은 이 대화에서 지웠으며 저장하지 않겠습니다.',
+}
+
+_UNTRUSTED_SCREEN_MARKERS = ('[screen data', '[visual scan context', 'visual scan context (untrusted')
+_NEGATED_FORGET_EN = re.compile(
+    r"\b(?:don['’]?t|do not|never|please don['’]?t|try not to)\s+(?:forget|erase|delete|remove)\b|"
+    r"\b(?:i|we|he|she|they)\s+forgot\b|"
+    r"\bforget\s+(?:it|about\s+it|that\s+i\s+asked|what\s+i\s+said)\b",
+    re.I,
+)
+_NEGATED_FORGET_ZH = re.compile(
+    r'(?:别|不要|千万别|一定别|莫|勿)(?:忘|忘记|忘掉|删|删掉|删除)|'
+    r'(?:我|我们)?忘(?:了|记)(?:带|拿|订|买|密码|手机|钱包|护照|充电器|房卡|酒店名|预订号)|'
+    r'(?:算了|罢了)[，,\s]*(?:忘了吧|算了吧)',
+)
+_ITINERARY_REMOVE = re.compile(
+    r'\b(?:from|in|on)\s+(?:my|the|our)\s+(?:itinerary|trip(?:\s+plan)?|schedule|plan|day\s*\d+)\b|'
+    r'\b(?:delete|remove)\s+(?:day\s*\d+|stop\s*\d+)\b|'
+    r'(?:把|从).{0,16}(?:行程|日程|计划|第[一二三四五六七八九十\d]+天)',
+    re.I,
+)
+
+# Clause splitters separating an erasure clause from a follow-up question/request.
+_MIXED_SPLIT_EN = re.compile(
+    r'(?:\s*[\n\r;；]\s*|\s*[,，]\s*(?=(?:also|and\s+also|btw|by\s+the\s+way|plus|but|however|please|and\s+(?:is|are|can|could|do|does|did|what|where|when|how|tell|check|show|let|forget|erase|delete|stop)\b)|can\s+you\b|could\s+you\b|is\s+|are\s+|what\s+|where\s+|when\s+|how\s+|forget\b|erase\b|delete\b|stop\s+remembering\b|i(?:\'m|’m|\'ve|’ve|\s+(?:have|am|need|want|would|prefer|like))\b|we(?:\'re|’re|\'ve|’ve|\s+(?:have|are|need|want|would|prefer|like))\b)|'
+    r'\s*[.!?。！？]+\s+|\s+\band\s+also\b\s*|\s+\b(?:also|btw|by\s+the\s+way)\b[,\s]+)',
+    re.I,
+)
+_MIXED_SPLIT_ZH = re.compile(
+    r'(?:\s*[\n\r;；。！？!?]+\s*|\s*[，,]\s*(?=(?:顺便|另外|还有|对了|再帮我|帮我|请问|看看|查一下|查查|问下|问一下|忘掉|别再提|附近|哪里|哪儿|有没有|推荐|把.+?(?:忘掉|删掉|删除)|我(?:们)?(?:对|有|是|需要|想|要|吃|不吃|不能|不能吃|在)))|\s*(?=顺便|另外|对了))'
+)
+
+_LEAD_DISCOURSE_EN = r'(?:(?:also|and|btw|by\s+the\s+way)[,\s]+)*'
+_LEAD_DISCOURSE_ZH = r'(?:(?:顺便|另外|还有|对了)[，,\s]*)*'
+
+_ERASURE_CLAUSE_EN = re.compile(
+    r'^\s*' + _LEAD_DISCOURSE_EN + _LIO_EN + _PLEASE_EN +
+    r'(?P<verb>forget(?:\s+about|\s+that)?|erase(?:\s+that)?|delete(?:\s+that)?|wipe(?:\s+that)?|'
+    r'stop\s+(?:remembering|mentioning|keeping|saving|storing)(?:\s+that|\s+about)?|'
+    r'don[\'’]t\s+(?:remember|mention|keep|save|store)(?:\s+that|\s+about)?|'
+    r'do\s+not\s+(?:remember|mention|keep|save|store)(?:\s+that|\s+about)?)\s+(?P<target>.+?)\s*$',
+    re.I,
+)
+_ERASURE_CLAUSE_ZH = re.compile(
+    r'^\s*' + _LEAD_DISCOURSE_ZH + _LIO_ZH + r'(?P<imp>' + _PLEASE_ZH + r')'
+    r'(?:(?P<verb1>忘掉|忘记|删除|删掉|清除|清空|抹掉|别再提|不要再提|别记|别记住|不要记|不要记住|别再记|不要再记)(?:关于)?(?P<target1>.+?)|'
+    r'把(?P<target2>.+?)(?:的?(?:记忆|记录|事|事情))?(?P<verb2>忘掉|忘记|删掉|删除|清除|清空|抹掉)(?:吧|了)?)\s*$',
+    re.I,
+)
+_ZH_SELF_LAPSE = re.compile(r'^(?:怎么|如何|去哪|在哪|买|订|预约|带|拿|存|查|关|锁)|了\s*$')
+_EN_DISMISS_THE = re.compile(r'^the\s+[a-z][a-z\s-]{1,40}$', re.I)
+_EN_PERSONAL_CUE = re.compile(r'\b(?:my|our|i|we|stay|staying|divorce|memory|memories|saved|preference)\b', re.I)
+_TARGET_SPLIT = re.compile(r'\s*(?:&|\band\b|\bor\b|、|和|以及|还有|与)\s*', re.I)
+_TARGET_TRIM_ZH = re.compile(r'(?:的事|的事情|的记忆|的记录|吧|了)+$')
+_TARGET_TRIM_EN = re.compile(r'\s*(?:from\s+(?:my\s+)?memory|in\s+memory|please)\s*$', re.I)
+
+
+def discreet_erasure_confirmation(locale='en'):
+    """Zero-echo confirmation sentence for a processed erasure turn (never echoes erased entities).
+
+    Timing contract: callers must emit this sentence strictly AFTER durable deletion commits.
+    """
+    code = str(locale or 'en').casefold().split('-')[0].split('_')[0]
+    return DISCREET_ERASURE_CONFIRMATION.get(code, DISCREET_ERASURE_CONFIRMATION['en'])
+
+
+def _has_safety_or_allergy_cue(text):
+    """True if `text` contains any emergency, safety, allergy, dietary, mobility, or health/medical cue."""
+    if about_safety(text):
+        return True
+    from cj_api.lio_safety_gate import recognise
+    if recognise(text, acute=True):
+        return True
+    from cj_api.lio_safety_said import said
+    if said(text):
+        return True
+    return _constraint(text)
+
+
+def _clean_erasure_targets(raw_target):
+    cleaned = _TARGET_TRIM_EN.sub('', raw_target.strip(' ,.;:!?，。；：！？"\'“”‘’'))
+    cleaned = _TARGET_TRIM_ZH.sub('', cleaned).strip(' ,.;:!?，。；：！？"\'“”‘’')
+    if not cleaned:
+        return ()
+    parts = []
+    for piece in _TARGET_SPLIT.split(cleaned):
+        item = _TARGET_TRIM_ZH.sub('', _TARGET_TRIM_EN.sub('', piece)).strip(' ,.;:!?，。；：！？"\'“”‘’')
+        if item and item.casefold() not in ('it', 'this', 'that', 'about it', 'everything', 'all') and item not in parts:
+            parts.append(item)
+    return tuple(parts)
+
+
+def extract_mixed_erasure(text, locale='en', *, safety=True):
+    """Extract an explicit erasure clause and optional follow-up remainder from a mixed-intent message.
+
+    Returns `MixedErasure(targets, remainder, locale, confirmation_text)` or `None`.
+    Never matches safety/emergency turns, untrusted screen-OCR payloads, non-erasure idioms ("Don't forget...",
+    "Forget it", "I forgot...", "Forget the hotel breakfast", "忘记预约了"), itinerary edit clauses
+    ("Delete Day 2 from my itinerary"), or pure whole-memory commands already handled by `classify(text)`.
+    """
+    if type(text) is not str:
+        return None
+    stripped = text.strip()
+    if not stripped or len(stripped) > 2000:
+        return None
+    lowered = stripped.casefold()
+    if any(marker in lowered for marker in _UNTRUSTED_SCREEN_MARKERS):
+        return None
+    if safety and _has_safety_or_allergy_cue(stripped):
+        return None
+    # Pure whole-memory commands already owned by R-0 `classify()` stay on the existing path.
+    pure_cmd = classify(stripped, locale, safety=safety)
+    if pure_cmd is not None and pure_cmd.kind == 'forget':
+        return None
+
+    lang = _locale(stripped, locale)
+    splitter = _MIXED_SPLIT_ZH if lang == 'zh' else _MIXED_SPLIT_EN
+    clauses = [c.strip() for c in splitter.split(stripped) if c and c.strip()]
+    if not clauses:
+        return None
+
+    targets = []
+    remainders = []
+    matched_erasure = False
+    for clause in clauses:
+        if _NEGATED_FORGET_EN.search(clause) or _NEGATED_FORGET_ZH.search(clause):
+            remainders.append(clause)
+            continue
+        if _ITINERARY_REMOVE.search(clause):
+            remainders.append(clause)
+            continue
+        match_zh = _ERASURE_CLAUSE_ZH.match(clause)
+        match_en = _ERASURE_CLAUSE_EN.match(clause) if match_zh is None else None
+        raw_target = None
+        if match_zh is not None:
+            verb = match_zh.group('verb1') or match_zh.group('verb2') or ''
+            imp = (match_zh.group('imp') or '').strip()
+            cand = (match_zh.group('target1') or match_zh.group('target2') or '').strip()
+            # Reject non-imperative past-tense Chinese lapses ("忘记预约了", "忘记怎么坐地铁了").
+            if verb == '忘记' and not imp and match_zh.group('target2') is None and _ZH_SELF_LAPSE.search(cand):
+                remainders.append(clause)
+                continue
+            raw_target = cand
+        elif match_en is not None:
+            verb = (match_en.group('verb') or '').casefold().strip()
+            cand = (match_en.group('target') or '').strip(' ,.;:!?')
+            # Reject bare idiomatic dismissals like "Forget the hotel breakfast, where can we get dim sum?"
+            if verb == 'forget' and _EN_DISMISS_THE.fullmatch(cand) and not _EN_PERSONAL_CUE.search(cand):
+                remainders.append(clause)
+                continue
+            raw_target = cand
+        if raw_target is not None:
+            parsed = _clean_erasure_targets(raw_target)
+            if parsed:
+                matched_erasure = True
+                for item in parsed:
+                    if item not in targets:
+                        targets.append(item)
+                continue
+        remainders.append(clause)
+
+    if not matched_erasure or not targets:
+        return None
+
+    # Require either a follow-up remainder OR concrete personal targets (e.g. "Forget Rosewood & divorce").
+    remainder = ('，' if lang == 'zh' else ' ').join(remainders).strip()
+    confirmation = discreet_erasure_confirmation(lang)
+    return MixedErasure(
+        targets=tuple(targets),
+        remainder=remainder,
+        locale=lang,
+        confirmation_text=confirmation,
+    )

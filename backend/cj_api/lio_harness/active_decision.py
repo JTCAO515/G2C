@@ -332,3 +332,222 @@ def format_recommendation(
         execution_status=execution_status,
         booking_completed=False,
     )
+
+
+# --- v3 Tombstone-Preserving Entity Reference Snapshot ----------------------------------------------------------
+# Erasing or removing `ref_1` (e.g. a hotel the traveler wants forgotten) MUST leave a tombstone at index 1 and
+# NEVER compact or renumber `ref_2` ("the 2nd restaurant") onto `ref_3`. Pure and regex-free.
+
+@dataclass(frozen=True)
+class EntityRef:
+    ref_id: str
+    index: int
+    kind: str
+    label: str | None = None
+    entity_id: str | None = None
+    tombstoned: bool = False
+    tombstoned_reason: str | None = None
+
+    def __post_init__(self):
+        if type(self.index) is not int or self.index < 1:
+            raise ValueError('EntityRef.index must be an int >= 1')
+        if not isinstance(self.ref_id, str) or not self.ref_id.strip():
+            raise ValueError('EntityRef.ref_id must be a non-empty string')
+        if not isinstance(self.kind, str) or not self.kind.strip():
+            raise ValueError('EntityRef.kind must be a non-empty string')
+        if self.tombstoned:
+            # Zero-echo invariant: a tombstoned slot holds neither label nor entity_id.
+            object.__setattr__(self, 'label', None)
+            object.__setattr__(self, 'entity_id', None)
+        else:
+            cleaned = _clean_text(self.label, 'label', 120)
+            if not cleaned:
+                raise ValueError('active EntityRef requires a non-empty label')
+            object.__setattr__(self, 'label', cleaned)
+            object.__setattr__(self, 'entity_id', _clean_text(self.entity_id, 'entity_id', 80))
+
+
+@dataclass(frozen=True)
+class EntityRefSnapshot:
+    """Stable ordinal reference map (`ref_1`, `ref_2`, ...) with non-shifting tombstones for erasure turns."""
+    refs: tuple = ()
+    next_index: int = 1
+    scope_epoch: int | None = None
+
+    def __post_init__(self):
+        refs = tuple(self.refs)
+        seen_ids = set()
+        seen_indices = set()
+        max_idx = 0
+        for item in refs:
+            if not isinstance(item, EntityRef):
+                raise TypeError('EntityRefSnapshot.refs must contain EntityRef instances')
+            if item.ref_id in seen_ids or item.index in seen_indices:
+                raise ValueError('duplicate ref_id or index in EntityRefSnapshot')
+            seen_ids.add(item.ref_id)
+            seen_indices.add(item.index)
+            if item.index > max_idx:
+                max_idx = item.index
+        if self.next_index <= max_idx:
+            object.__setattr__(self, 'next_index', max_idx + 1)
+
+    @classmethod
+    def from_entities(cls, entities, *, default_kind='place', scope_epoch=None) -> 'EntityRefSnapshot':
+        """Create a snapshot from labels or `(label, kind[, entity_id])` tuples."""
+        refs = []
+        idx = 1
+        for entry in entities:
+            if isinstance(entry, EntityRef):
+                refs.append(entry)
+                idx = max(idx, entry.index + 1)
+                continue
+            if isinstance(entry, dict):
+                label = entry.get('label')
+                kind = entry.get('kind', default_kind)
+                eid = entry.get('entity_id')
+            elif isinstance(entry, tuple):
+                label = entry[0]
+                kind = entry[1] if len(entry) > 1 else default_kind
+                eid = entry[2] if len(entry) > 2 else None
+            else:
+                label, kind, eid = str(entry), default_kind, None
+            refs.append(EntityRef(ref_id=f'ref_{idx}', index=idx, kind=kind, label=label, entity_id=eid))
+            idx += 1
+        return cls(refs=tuple(refs), next_index=idx, scope_epoch=scope_epoch)
+
+    def append(self, label: str, *, kind: str = 'place', entity_id: str | None = None) -> 'EntityRefSnapshot':
+        idx = self.next_index
+        new_ref = EntityRef(ref_id=f'ref_{idx}', index=idx, kind=kind, label=label, entity_id=entity_id)
+        return EntityRefSnapshot(refs=(*self.refs, new_ref), next_index=idx + 1, scope_epoch=self.scope_epoch)
+
+    def tombstone(
+        self,
+        ref_id_or_index,
+        *,
+        reason: str = 'erased',
+        new_scope_epoch: int | None = None,
+    ) -> 'EntityRefSnapshot':
+        """Mark a reference slot as tombstoned in place without renumbering any other reference."""
+        updated = []
+        for item in self.refs:
+            matched = (
+                (type(ref_id_or_index) is int and item.index == ref_id_or_index)
+                or (type(ref_id_or_index) is str and item.ref_id == ref_id_or_index)
+            )
+            if matched:
+                updated.append(
+                    EntityRef(
+                        ref_id=item.ref_id,
+                        index=item.index,
+                        kind=item.kind,
+                        label=None,
+                        entity_id=None,
+                        tombstoned=True,
+                        tombstoned_reason=_clean_text(reason, 'reason', 64) or 'erased',
+                    )
+                )
+            else:
+                updated.append(item)
+        epoch = self.scope_epoch if new_scope_epoch is None else new_scope_epoch
+        return EntityRefSnapshot(refs=tuple(updated), next_index=self.next_index, scope_epoch=epoch)
+
+    @staticmethod
+    def _term_matches(short: str, long: str) -> bool:
+        """Pure regex-free boundary-aware match: prevents short labels like 'Bar' or 'W' from matching
+        inside unrelated words like 'Barcelona' or 'Rosewood Hotel', while preserving CJK & phrase hits."""
+        if not short or not long:
+            return False
+        if short == long:
+            return True
+        if len(short) < 2:
+            return False
+        if short.isascii():
+            start = 0
+            slen = len(short)
+            llen = len(long)
+            while True:
+                idx = long.find(short, start)
+                if idx < 0:
+                    return False
+                before_ok = idx == 0 or not (long[idx - 1].isascii() and long[idx - 1].isalnum())
+                after_pos = idx + slen
+                after_ok = after_pos == llen or not (long[after_pos].isascii() and long[after_pos].isalnum())
+                if before_ok and after_ok:
+                    return True
+                start = idx + 1
+        return short in long
+
+    def tombstone_matching(
+        self,
+        terms,
+        *,
+        reason: str = 'erased',
+        new_scope_epoch: int | None = None,
+    ) -> 'EntityRefSnapshot':
+        """Tombstone every active ref whose label or entity_id matches any erased target phrase (case-insensitive)."""
+        needles = tuple(
+            cleaned.casefold()
+            for term in terms
+            if isinstance(term, str) and (cleaned := ' '.join(term.split()).strip())
+        )
+        if not needles:
+            return self
+        updated = []
+        changed = False
+        for item in self.refs:
+            if item.tombstoned:
+                updated.append(item)
+                continue
+            hay_label = (item.label or '').casefold()
+            hay_id = (item.entity_id or '').casefold()
+            hit = any(
+                self._term_matches(needle, hay_label)
+                or self._term_matches(hay_label, needle)
+                or (hay_id and self._term_matches(needle, hay_id))
+                for needle in needles
+            )
+            if hit:
+                changed = True
+                updated.append(
+                    EntityRef(
+                        ref_id=item.ref_id,
+                        index=item.index,
+                        kind=item.kind,
+                        label=None,
+                        entity_id=None,
+                        tombstoned=True,
+                        tombstoned_reason=_clean_text(reason, 'reason', 64) or 'erased',
+                    )
+                )
+            else:
+                updated.append(item)
+        if not changed and new_scope_epoch is None:
+            return self
+        epoch = self.scope_epoch if new_scope_epoch is None else new_scope_epoch
+        return EntityRefSnapshot(refs=tuple(updated), next_index=self.next_index, scope_epoch=epoch)
+
+    def get_ordinal(self, ordinal: int) -> EntityRef | None:
+        """Return the slot (active or tombstoned) at its original 1-based ordinal without shifting."""
+        for item in self.refs:
+            if item.index == ordinal:
+                return item
+        return None
+
+    def resolve_ordinal(self, ordinal: int) -> EntityRef | None:
+        """Return the active `EntityRef` at its original 1-based ordinal, or `None` if tombstoned/absent."""
+        item = self.get_ordinal(ordinal)
+        if item is None or item.tombstoned:
+            return None
+        return item
+
+    def context_summary(self) -> str:
+        """Section-⑥ summary preserving original ordinals and hiding erased labels."""
+        if not self.refs:
+            return ''
+        parts = []
+        for item in self.refs:
+            if item.tombstoned:
+                parts.append(f'{item.ref_id} ({item.kind}): [removed]')
+            else:
+                parts.append(f'{item.ref_id} ({item.kind}): {item.label}')
+        return 'Session entity refs (stable ordinals; do not renumber removed slots): ' + '; '.join(parts) + '.'

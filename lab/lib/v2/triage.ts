@@ -517,17 +517,98 @@ export function validateBadcasePayload(
   };
 }
 
+const JTADMIN_REPLACED_ENTITY_MAP: readonly [string, (typeof REQUIRED_REPLACEMENT_FIELDS)[number]][] = [
+  ['people', 'people_replaced'],
+  ['dates', 'dates_replaced'],
+  ['venues', 'venues_replaced'],
+  ['family_composition', 'household_composition_replaced'],
+];
+
+const JTADMIN_ALLOWED_REPLACED_ENTITY_KEYS = new Set(JTADMIN_REPLACED_ENTITY_MAP.map(([srcKey]) => srcKey));
+
+const JTADMIN_ALLOWED_ATTESTATION_KEYS = new Set([
+  'attested',
+  'replaced_entities',
+  'confirmed_by',
+  'attested_at',
+  'source_review_expires_at',
+]);
+
+function normalizeJtadminFictionalizedPayload(
+  body: Record<string, unknown>,
+): { ok: true; value: Record<string, unknown> } | { ok: false; error: string } {
+  // Accept jtadmin / HK ops_feedback_socket `g2c-liolab-fictionalized-case.1` emitter shape seamlessly while
+  // preserving fail-closed attestation, replacement, PII, and 30-day review expiry invariants (BUG-7 / P1-3 fix).
+  if (body.version !== undefined || body.schema_version !== FICTIONALIZED_CASE_SCHEMA_VERSION) {
+    return { ok: true, value: body };
+  }
+  const normalized: Record<string, unknown> = { ...body, version: body.schema_version };
+  if (normalized.scenario_family === undefined && typeof body.cluster_id === 'string') {
+    normalized.scenario_family = body.cluster_id;
+  }
+  if (normalized.minimal_preconditions === undefined && typeof body.minimal_premise === 'string' && body.minimal_premise.trim()) {
+    normalized.minimal_preconditions = [body.minimal_premise.trim()];
+  }
+  if (normalized.turns === undefined && Array.isArray(body.turn_inputs)) {
+    normalized.turns = body.turn_inputs;
+  }
+  if (isPlainObject(body.fictionalized_attestation)) {
+    const att = body.fictionalized_attestation;
+    const unknownAtt = Object.keys(att).filter((k) => !JTADMIN_ALLOWED_ATTESTATION_KEYS.has(k)).sort();
+    if (unknownAtt.length > 0) {
+      return { ok: false, error: `fictionalized_attestation_unknown_field:${unknownAtt.join(',')}` };
+    }
+    if ('source_review_expires_at' in att && normalized.source_review_expires_at === undefined) {
+      normalized.source_review_expires_at = att.source_review_expires_at;
+    }
+    normalized.fictionalized_attestation = att.attested === true;
+    if (isPlainObject(att.replaced_entities)) {
+      const unknownRep = Object.keys(att.replaced_entities)
+        .filter((k) => !JTADMIN_ALLOWED_REPLACED_ENTITY_KEYS.has(k))
+        .sort();
+      if (unknownRep.length > 0) {
+        return { ok: false, error: `replaced_entities_unknown_field:${unknownRep.join(',')}` };
+      }
+      const rep: Record<string, unknown> = {};
+      for (const [srcKey, dstKey] of JTADMIN_REPLACED_ENTITY_MAP) {
+        rep[dstKey] = att.replaced_entities[srcKey] === true;
+      }
+      if (isPlainObject(body.replacement_confirmation)) {
+        for (const [, dstKey] of JTADMIN_REPLACED_ENTITY_MAP) {
+          if (body.replacement_confirmation[dstKey] !== rep[dstKey]) {
+            return { ok: false, error: 'replacement_confirmation_conflict_with_attestation' };
+          }
+        }
+      }
+      normalized.replacement_confirmation = rep;
+    } else if (body.replacement_confirmation !== undefined) {
+      return { ok: false, error: 'fictionalized_attestation_missing_replaced_entities' };
+    }
+  }
+  return { ok: true, value: normalized };
+}
+
 export function validateFictionalizedCasePayload(
-  body: unknown,
+  rawBody: unknown,
   options: { now?: Date } = {},
 ): { ok: true; fictionalized: V2FictionalizedCaseNormalized } | { ok: false; error: string; status: number } {
-  if (!isPlainObject(body)) return { ok: false, error: 'Payload must be a JSON object', status: 400 };
+  if (!isPlainObject(rawBody)) return { ok: false, error: 'Payload must be a JSON object', status: 400 };
 
-  // Fail-closed: reject raw_transcript / saved_memory / production_transcript anywhere in payload first.
-  const forbiddenRaw = findForbiddenRawFields(body);
+  // Fail-closed: reject raw_transcript / saved_memory and raw PII BEFORE normalization.
+  const forbiddenRaw = findForbiddenRawFields(rawBody);
   if (forbiddenRaw.length > 0) {
     return { ok: false, error: `forbidden_raw_field:${forbiddenRaw.join(',')}`, status: 422 };
   }
+  const rawPii = findPiiKinds(rawBody);
+  if (rawPii.length > 0) {
+    return { ok: false, error: `pii_detected:${rawPii.join(',')}`, status: 422 };
+  }
+
+  const normResult = normalizeJtadminFictionalizedPayload(rawBody);
+  if (!normResult.ok) {
+    return { ok: false, error: normResult.error, status: 422 };
+  }
+  const body = normResult.value;
 
   if (body.version !== FICTIONALIZED_CASE_SCHEMA_VERSION) {
     return { ok: false, error: `version must be ${FICTIONALIZED_CASE_SCHEMA_VERSION}`, status: 422 };
@@ -567,9 +648,19 @@ export function validateFictionalizedCasePayload(
     return { ok: false, error: `replacement_confirmation_incomplete:${missingRepl.join(',')}`, status: 422 };
   }
 
-  const expiryCheck = parseReviewExpiry(body.source_review_expires_at, options.now ?? new Date());
+  const nowDate = options.now ?? new Date();
+  const expiryCheck = parseReviewExpiry(body.source_review_expires_at, nowDate);
   if (!expiryCheck.ok) {
     return { ok: false, error: expiryCheck.error, status: 422 };
+  }
+  if (isPlainObject(rawBody.fictionalized_attestation) && 'source_review_expires_at' in rawBody.fictionalized_attestation) {
+    const attExpiryCheck = parseReviewExpiry(rawBody.fictionalized_attestation.source_review_expires_at, nowDate);
+    if (!attExpiryCheck.ok) {
+      return { ok: false, error: attExpiryCheck.error, status: 422 };
+    }
+    if (attExpiryCheck.expiresAt !== expiryCheck.expiresAt) {
+      return { ok: false, error: 'source_review_expires_at_conflict_with_attestation', status: 422 };
+    }
   }
 
   const pii = findPiiKinds(body);

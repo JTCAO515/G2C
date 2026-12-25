@@ -15,7 +15,52 @@ from .lio_harness.trip_edit import ACCEPTED, EDIT_TARGET, NOT_SAVED, PROPOSED, U
 _audit = logging.getLogger('cj_usage.audit')
 
 
-def _ops(database, scope):
+def _default_plan_facts(today=None):
+    """Build a real `plan_facts(topic, subject) -> FactValues | None` callable for `cj_feasibility.plan_check`
+    backed by `cj_fact.card_lookup.card_for_place` and `cj_fact.card.values_on` (P0-3 fix)."""
+    try:
+        from cj_fact.card import values_on
+        from cj_fact.card_lookup import card_for_place
+        from cj_feasibility.plan_check import FactValues
+        if today is None:
+            from datetime import datetime
+            from zoneinfo import ZoneInfo
+            today = datetime.now(ZoneInfo('Asia/Shanghai')).date()
+    except Exception:
+        return None
+
+    def lookup_facts(topic, subject):
+        if topic not in ('hours', 'booking', 'closed') or not isinstance(subject, dict):
+            return None
+        city = subject.get('city')
+        if isinstance(city, dict):
+            city = city.get('name') or city.get('en') or city.get('zh') or city.get('adcode')
+        place = subject.get('place') if isinstance(subject.get('place'), dict) else {}
+        names = [
+            subject.get('title'),
+            subject.get('name'),
+            place.get('name_zh'),
+            place.get('name_en'),
+            place.get('name'),
+        ]
+        names = [n for n in names if isinstance(n, str) and n.strip()]
+        if not names:
+            return None
+        try:
+            card = card_for_place(city, *names)
+            if card is None:
+                return None
+            vals = values_on(card, today)
+            if not vals:
+                return None
+            return FactValues(key=card.key, values=dict(vals))
+        except Exception:
+            return None
+
+    return lookup_facts
+
+
+def _ops(database, scope, *, observed_records=None, today=None):
     from cj_agent.draft import trip_scope_for
     from cj_message.needs_binding import needs_scope_for
     from cj_trip.journey import JourneyConfirm, JourneyStore
@@ -24,9 +69,21 @@ def _ops(database, scope):
 
     repository = Repository(lambda: database.connect(scope), trip_scope_for(scope), confirm=JourneyConfirm(),
                             structured=True, calendar=True, rich=True)
+    verify_place = None
+    if observed_records:
+        try:
+            from cj_trip.journey_places import observed_place_verifier
+            verify_place = observed_place_verifier(observed_records)
+        except Exception:
+            verify_place = None
     # The key signs confirmations; this object never issues or checks one.
-    return JourneyOps(JourneyStore(repository), key=b'read-only: no confirmation is made here',
-                      needs_scope=needs_scope_for(scope))
+    return JourneyOps(
+        JourneyStore(repository),
+        key=b'read-only: no confirmation is made here',
+        needs_scope=needs_scope_for(scope),
+        verify_place=verify_place,
+        plan_facts=_default_plan_facts(today),
+    )
 
 
 def _failed(what, error):
@@ -186,7 +243,11 @@ def edit_trip(database, run, call, request, state, *, ops=_ops, mask=None):
     if state.stretch is None:
         return ToolResult(UNAVAILABLE, ok=False)
     try:
-        journeys = ops(database, request.account)
+        observed = getattr(run, 'observed_place_records', None)
+        if ops is _ops:
+            journeys = _ops(database, request.account, observed_records=observed, today=getattr(request, 'today', None))
+        else:
+            journeys = ops(database, request.account)
         port = TripSavePort(request, journeys, n=1, handles_as_of=state.stretch.started_at)
         action = write_action(request, 'trip_save', _LABEL, EDIT_TARGET, {'ops': proposed})
         unnamed = _unnamed_user_items(journeys, proposed, request, state)
@@ -199,10 +260,27 @@ def edit_trip(database, run, call, request, state, *, ops=_ops, mask=None):
             # Once submitted the turn must never fall back to the old chain.
             run.begun += 1
             status = perform(port, action)
+        action_id = 'trip-ops-' + action.key[:32]
+
+        def _conflict_suffix():
+            raw = (
+                port.last_conflict_lines(locale=getattr(request, 'locale', 'zh'), action_id=action_id)
+                if hasattr(port, 'last_conflict_lines')
+                else ()
+            )
+            if not (isinstance(raw, tuple) and raw):
+                return ''
+            safe_lines = [
+                ' '.join((line if mask is None else mask(line)).split())
+                for line in raw
+                if isinstance(line, str) and line.strip()
+            ]
+            return ('\n' + '\n'.join(f'! {line}' for line in safe_lines)) if safe_lines else ''
+
         if status.state == 'proposed' and (ask_replace or len(unnamed) >= 2):
-            replaced = _replaced_user_items(journeys, 'trip-ops-' + action.key[:32], mask=mask)
+            replaced = _replaced_user_items(journeys, action_id, mask=mask)
             if len(replaced) >= 2:
-                return ToolResult(proposed_replacing(replaced))
+                return ToolResult(proposed_replacing(replaced) + _conflict_suffix())
     except CompositionUnavailable as error:
         _failed('edit', error)   # raised before anything is stored (0073 not applied)
         return ToolResult(UNAVAILABLE, ok=False)
@@ -210,7 +288,7 @@ def edit_trip(database, run, call, request, state, *, ops=_ops, mask=None):
         _failed('edit', error)
         return ToolResult(UNKNOWN, ok=False)
     if status.state == 'proposed':
-        return ToolResult(PROPOSED)
+        return ToolResult(PROPOSED + _conflict_suffix())
     if status.state == 'done':
         return ToolResult(ACCEPTED)
     if status.state == 'failed':

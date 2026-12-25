@@ -165,3 +165,74 @@ def has_preference_cue(text):
     if _FORM_CUES is None:
         _FORM_CUES = _forms()
     return any(form.search(text) for form in _FORM_CUES)
+
+
+_UNTRUSTED_DATA_MARKERS = ('[screen data', '[visual scan context', 'visual scan context (untrusted')
+_EMAIL_PII = re.compile(r'(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?![A-Za-z])')
+_LONG_MSG_ERASURE_FALLBACK = re.compile(
+    r'(?:\b(?:forget|erase|delete|wipe|'
+    r'stop\s+(?:remembering|mentioning|saving|storing|keeping)|'
+    r'(?:don[\'’]?t|do\s+not)\s+(?:remember|mention|save|store|keep)|'
+    r'(?:clear|remove)\s+(?:all\s+(?:of\s+)?)?(?:my\s+|the\s+|your\s+)?(?:saved\s+|remembered\s+)?(?:memory|memories|preferences?)|'
+    r'pause\s+(?:memory|remembering|saving)|off\s+the\s+record)\b'
+    r'|忘掉'
+    r'|忘记(?!带|拿|订|买|密码|手机|钱包|护照|充电器|房卡|怎么|如何|预约)'
+    r'|(?:清除|清空|抹掉)(?:.{0,12}(?:记忆|记录|偏好|信息|内容|这些|这个|上述))?'
+    r'|(?:删除|删掉).{0,12}(?:记忆|记录|偏好|信息|内容|酒店|住宿)'
+    r'|把.{1,20}(?:忘掉|忘记|删掉|删除|清除|清空|抹掉)'
+    r'|别再提|不要再提|别再?记住?|不要再?记住?|暂停记忆|关掉记忆|停止记忆|停止记录)',
+    re.I,
+)
+
+
+def should_skip_extract_for_privacy(text):
+    """Pre-enqueue privacy filter (NEW-006 / P1-4 fix): blocks sensitive/PII/email/erasure/untrusted-OCR turns
+    BEFORE they enter `cj_memory_history_job.batch`, regardless of whether MODEL_V3 is enabled or message length.
+
+    Returns `(skip: bool, reason: str | None)`.
+    """
+    if type(text) is not str or not text.strip():
+        return True, 'empty_or_non_string'
+    lowered = text.casefold()
+    if any(marker in lowered for marker in _UNTRUSTED_DATA_MARKERS):
+        return True, 'untrusted_screen_data'
+    from cj_message.lio_memory_commands import classify, extract_mixed_erasure
+    cmd = classify(text, safety=False)
+    if cmd is not None and cmd.kind in ('forget', 'pause'):
+        return True, 'erasure_or_pause_command'
+    # Check each line individually so multiline messages ("Forget all my memories\nThanks") never bypass classify().
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        line_cmd = classify(line, safety=False)
+        if line_cmd is not None and line_cmd.kind in ('forget', 'pause'):
+            return True, 'erasure_or_pause_command'
+    if extract_mixed_erasure(text, safety=False) is not None:
+        return True, 'mixed_erasure_command'
+    # Check trailing/chunked segments if message exceeds extract_mixed_erasure length limit.
+    if len(text) > 500:
+        for line in re.split(r'[\n\r.!?。！？,，;；]+', text):
+            piece = line.strip()
+            if not piece:
+                continue
+            candidates = [piece[-500:]]
+            if ' ' in piece:
+                tail = piece.rsplit(None, 1)[-1].strip()
+                if tail and tail not in candidates:
+                    candidates.append(tail)
+            for cand in candidates:
+                line_cmd = classify(cand[-200:], safety=False)
+                if line_cmd is not None and line_cmd.kind in ('forget', 'pause'):
+                    return True, 'erasure_or_pause_command'
+                if extract_mixed_erasure(cand, safety=False) is not None:
+                    return True, 'mixed_erasure_command'
+        if _LONG_MSG_ERASURE_FALLBACK.search(text):
+            return True, 'mixed_erasure_command'
+    from .lio_memory_preferences import sensitive
+    if sensitive(text):
+        return True, 'sensitive_health_or_faith'
+    from .lio_memory_quote import has_identifier
+    if has_identifier(text) or _EMAIL_PII.search(text):
+        return True, 'identifier_pii'
+    return False, None
