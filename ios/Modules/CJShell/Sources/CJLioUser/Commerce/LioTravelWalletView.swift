@@ -7,6 +7,7 @@ import UIKit
 struct LioTravelWalletEntryTile: View {
     let language: LioLanguage
     let itemCount: Int
+    var previewModeEnabled: Bool = LioCommercePreviewModeFeature.isEnabled()
 
     var body: some View {
         let title = LioTravelWalletCopy.title(language)
@@ -30,6 +31,13 @@ struct LioTravelWalletEntryTile: View {
                     .monospacedDigit()
                     .foregroundStyle(LioGlassPalette.muted)
                     .accessibilityIdentifier("lio.my-cards.travel-wallet.count")
+            } else if previewModeEnabled {
+                Text(verbatim: language.text("Preview", "预览"))
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(LioTheme.gold)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(LioTheme.surfaceSunken, in: Capsule())
             }
             Image(systemName: "chevron.forward")
                 .font(.footnote.weight(.semibold))
@@ -55,6 +63,7 @@ struct LioTravelWalletView: View {
     let language: LioLanguage
     let snapshot: LioTravelWalletSnapshot
     var subscriptionActive: Bool = false
+    var previewModeEnabled: Bool = LioCommercePreviewModeFeature.isEnabled()
     var onRenewESIM: ((LioWalletESIMVoucher) -> Void)? = nil
     var onCheckOrderStatus: ((LioWalletReceiptRecord) -> Void)? = nil
     var onOpenAfterSales: ((LioWalletReceiptRecord) -> Void)? = nil
@@ -62,8 +71,16 @@ struct LioTravelWalletView: View {
     @State private var shownCard: WalletPresentedCard?
     @State private var copiedField: String?
     @State private var expandedQRID: String?
+    @State private var showingDemoSnapshot = false
+    @State private var previewNotice: String?
     @Environment(\.openURL) private var openURL
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var displayedSnapshot: LioTravelWalletSnapshot {
+        (previewModeEnabled && showingDemoSnapshot)
+            ? LioCommercePreviewData.demoWalletSnapshot()
+            : snapshot
+    }
 
     private struct WalletPresentedCard: Identifiable {
         let id = UUID()
@@ -76,30 +93,42 @@ struct LioTravelWalletView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
                 header
+                if previewModeEnabled {
+                    LioCommercePreviewBanner(language: language)
+                    previewToggleCard
+                }
+                if let previewNotice {
+                    Text(verbatim: previewNotice)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(LioTheme.gold)
+                        .padding(LioTheme.Spacing.sm)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .meGlassCard()
+                }
                 afterSalesIndependenceBanner
 
-                if snapshot.isEmpty {
+                if displayedSnapshot.isEmpty {
                     emptyStateCard
                 } else {
-                    if snapshot.hasAnyUnknownStatus {
+                    if displayedSnapshot.hasAnyUnknownStatus {
                         unknownAlertBanner
                     }
-                    if !snapshot.esims.isEmpty {
+                    if !displayedSnapshot.esims.isEmpty {
                         esimSection
                     }
-                    if !snapshot.hotels.isEmpty {
+                    if !displayedSnapshot.hotels.isEmpty {
                         hotelSection
                     }
-                    if !snapshot.pickups.isEmpty {
+                    if !displayedSnapshot.pickups.isEmpty {
                         pickupSection
                     }
-                    if !snapshot.waybills.isEmpty {
+                    if !displayedSnapshot.waybills.isEmpty {
                         waybillSection
                     }
-                    if !snapshot.merchantVouchers.isEmpty {
+                    if !displayedSnapshot.merchantVouchers.isEmpty {
                         merchantVoucherSection
                     }
-                    if !snapshot.receipts.isEmpty {
+                    if !displayedSnapshot.receipts.isEmpty {
                         receiptsSection
                     }
                 }
@@ -156,6 +185,31 @@ struct LioTravelWalletView: View {
         .accessibilityIdentifier("lio.travel-wallet.after-sales-policy")
     }
 
+    private var previewToggleCard: some View {
+        Button {
+            let motion = LioTheme.Motion.animation(LioTheme.Motion.change, reduceMotion: reduceMotion)
+            withAnimation(motion) {
+                showingDemoSnapshot.toggle()
+                previewNotice = nil
+                expandedQRID = nil
+            }
+        } label: {
+            Label(
+                showingDemoSnapshot
+                    ? language.text("Exit demo · restore real state", "退出演示恢复真实状态")
+                    : language.text("Load 6 demo vouchers", "一键加载 6 类演示凭证"),
+                systemImage: showingDemoSnapshot ? "arrow.uturn.backward.circle" : "sparkles"
+            )
+            .frame(maxWidth: .infinity, minHeight: 44)
+        }
+        .buttonStyle(LioSecondaryButtonStyle())
+        .accessibilityIdentifier(
+            showingDemoSnapshot
+                ? "lio.travel-wallet.preview.exit"
+                : "lio.travel-wallet.preview.load"
+        )
+    }
+
     private var emptyStateCard: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             Label(LioTravelWalletCopy.emptyTitle(language), systemImage: "wallet.pass")
@@ -165,6 +219,22 @@ struct LioTravelWalletView: View {
                 .font(.subheadline)
                 .foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
+            if previewModeEnabled && !showingDemoSnapshot {
+                Button {
+                    let motion = LioTheme.Motion.animation(LioTheme.Motion.change, reduceMotion: reduceMotion)
+                    withAnimation(motion) {
+                        showingDemoSnapshot = true
+                    }
+                } label: {
+                    Label(
+                        language.text("Load 6 demo vouchers", "一键加载 6 类演示凭证"),
+                        systemImage: "sparkles"
+                    )
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(LioPrimaryButtonStyle())
+                .accessibilityIdentifier("lio.travel-wallet.empty.load-demo")
+            }
         }
         .padding(LioTheme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -194,7 +264,7 @@ struct LioTravelWalletView: View {
     private var esimSection: some View {
         section(title: language.text("My eSIM", "我的 eSIM"), symbol: "esim") {
             VStack(spacing: LioTheme.Spacing.xs) {
-                ForEach(snapshot.esims) { esim in
+                ForEach(displayedSnapshot.esims) { esim in
                     esimCard(esim)
                 }
             }
@@ -267,6 +337,14 @@ struct LioTravelWalletView: View {
                     }
                     .buttonStyle(LioSecondaryButtonStyle())
                     .accessibilityIdentifier("lio.travel-wallet.esim.renew.\(esim.orderID)")
+                } else if esim.renewalAvailable && previewModeEnabled && showingDemoSnapshot {
+                    Button {
+                        previewNotice = LioCommercePreviewCopy.simulatedNotice(language)
+                    } label: {
+                        Label(language.text("Preview renewal (no charge)", "预览续费（不扣款）"), systemImage: "arrow.clockwise")
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                    }
+                    .buttonStyle(LioSecondaryButtonStyle())
                 }
             } else {
                 Label(
@@ -290,7 +368,7 @@ struct LioTravelWalletView: View {
     private var hotelSection: some View {
         section(title: language.text("Hotel confirmations", "酒店确认单"), symbol: "bed.double") {
             VStack(spacing: LioTheme.Spacing.xs) {
-                ForEach(snapshot.hotels) { hotel in
+                ForEach(displayedSnapshot.hotels) { hotel in
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                         HStack(alignment: .firstTextBaseline) {
                             Text(verbatim: language == .chinese ? hotel.hotelNameZH : (hotel.hotelNameEN ?? hotel.hotelNameZH))
@@ -347,7 +425,7 @@ struct LioTravelWalletView: View {
     private var pickupSection: some View {
         section(title: language.text("Airport pickup signs", "接机举牌卡"), symbol: "car.side") {
             VStack(spacing: LioTheme.Spacing.xs) {
-                ForEach(snapshot.pickups) { pickup in
+                ForEach(displayedSnapshot.pickups) { pickup in
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                         HStack(alignment: .firstTextBaseline) {
                             Text(verbatim: pickup.flightNumber)
@@ -405,7 +483,7 @@ struct LioTravelWalletView: View {
     private var waybillSection: some View {
         section(title: language.text("SF Express luggage waybills", "顺丰行李运单"), symbol: "shippingbox") {
             VStack(spacing: LioTheme.Spacing.xs) {
-                ForEach(snapshot.waybills) { waybill in
+                ForEach(displayedSnapshot.waybills) { waybill in
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                         HStack(alignment: .firstTextBaseline) {
                             Text(verbatim: waybill.carrierName)
@@ -472,7 +550,7 @@ struct LioTravelWalletView: View {
     private var merchantVoucherSection: some View {
         section(title: language.text("Partner redemption codes", "合作商户核销码"), symbol: "number.square") {
             VStack(spacing: LioTheme.Spacing.xs) {
-                ForEach(snapshot.merchantVouchers) { voucher in
+                ForEach(displayedSnapshot.merchantVouchers) { voucher in
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                         HStack(alignment: .firstTextBaseline) {
                             Text(verbatim: language == .chinese ? voucher.merchantNameZH : (voucher.merchantNameEN ?? voucher.merchantNameZH))
@@ -535,7 +613,7 @@ struct LioTravelWalletView: View {
     private var receiptsSection: some View {
         section(title: language.text("Receipts & refunds", "收据与售后退款"), symbol: "doc.text") {
             VStack(spacing: LioTheme.Spacing.xs) {
-                ForEach(snapshot.receipts) { entry in
+                ForEach(displayedSnapshot.receipts) { entry in
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                         HStack(alignment: .firstTextBaseline) {
                             Text(verbatim: entry.title)

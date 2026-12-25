@@ -109,6 +109,7 @@
 <key>G2CCommerceHotelEnabled</key><string>$(G2C_COMMERCE_HOTEL_ENABLED)</string>
 <key>NSSupportsLiveActivities</key><true/>
 <key>G2CLiveActivityEnabled</key><string>$(G2C_LIVE_ACTIVITY_ENABLED)</string>
+<key>G2CCommercePreviewModeEnabled</key><string>$(G2C_COMMERCE_PREVIEW_MODE_ENABLED)</string>
 <key>LSApplicationQueriesSchemes</key><array><string>OneTravel</string></array>
 <key>ITSAppUsesNonExemptEncryption</key><false/>
 <key>UISupportedInterfaceOrientations</key><array>

@@ -14,16 +14,16 @@
           },
           "items": {
             "zh": [
-              "107（内部测试组）接入锁屏与灵动岛「实时活动」（G2CWidgets 小组件扩展），在开启实时活动时可同步展示当前行程节点。",
-              "全面打磨界面质感与交互：升级轻玻璃分层导航与底栏、按压反馈、Ask Lio 流式输出节流与回到顶部/底部按钮，以及实时行程卡、交通进度条、精选缩放和出示卡高亮。",
-              "补齐提审合规与稳定体验：Production 构建配置纳入 PrivacyInfo.xcprivacy 与 Info.plist 预编译定义，隐私清单对齐全部 15 项 App Privacy 声明，并完善冷启动权限提示、离线/限流恢复与「我的 / 设置」AA 对比度和大字缩放。",
-              "本版仅支持 iPhone（TARGETED_DEVICE_FAMILY = 1）；新增隐私政策说明更新提示与公共通知栏，eSIM 仅保留兼容性自查指南，不含任何在线下单或支付。"
+              "107（内部测试组）开启全部 87/87 项客户端功能开关，并接入锁屏与灵动岛「实时活动」（G2CWidgets 小组件扩展）展示当前行程节点。",
+              "新增可一键回关的「预览演示模式」（G2C_COMMERCE_PREVIEW_MODE_ENABLED）：在不开启任何服务端支付或发起真实扣款的前提下，完整展示 eSIM 演示套餐与模拟安装二维码、酒店站内 L2 预订弹窗、旅行卡包 6 类演示凭证，以及工具箱 5 项旅华增值服务交互预览。",
+              "全面打磨界面质感与提审合规：升级轻玻璃导航底栏、按压反馈、Ask Lio 流式节流与回到底部按钮，Production 配置补齐 PrivacyInfo.xcprivacy 并对齐全部 15 项 App Privacy 声明。",
+              "本版仅支持 iPhone（TARGETED_DEVICE_FAMILY = 1）；所有演示界面均带明确提示，仅做交互与视觉验收，不产生真实扣款或真实订单。"
             ],
             "en": [
-              "107 (internal testing group) wires Lock Screen and Dynamic Island Live Activities through the G2CWidgets extension to display active journey steps when enabled.",
-              "Refines visual polish and responsiveness: layered glass tab bar and surfaces, press feedback, smoother Ask Lio streaming with scroll-to-bottom control, Live Journey hero and transit progress bar, Picks zoom/snap, and show-card brightness.",
-              "Completes release compliance and stability polish: Production configuration now bundles PrivacyInfo.xcprivacy and preprocessed Info.plist keys, the privacy manifest matches all 15 published App Privacy types, and cold-start permission guidance, offline/rate-limit recovery, and Me/Settings AA contrast and large-text scaling are tightened.",
-              "This build is iPhone-only (TARGETED_DEVICE_FAMILY = 1) and adds privacy policy update notices and the public notice banner. eSIM stays in compatibility guide mode with no live checkout or payments."
+              "107 (internal testing group) turns on all 87/87 client feature flags and wires Lock Screen and Dynamic Island Live Activities through the G2CWidgets extension to show active journey steps.",
+              "Adds a one-flag revertible Preview Mode (G2C_COMMERCE_PREVIEW_MODE_ENABLED): with all server-side payment switches off and zero real charges, you can explore demo eSIM plans with sample LPA QR install, the hotel L2 checkout sheet, 6 demo Travel Wallet vouchers, and 5 interactive Toolkit travel service previews.",
+              "Refines visual polish and release compliance: layered glass tab bar, press feedback, smoother Ask Lio streaming with scroll-to-bottom control, and a Production configuration with PrivacyInfo.xcprivacy aligned to all 15 published App Privacy types.",
+              "This build is iPhone-only (TARGETED_DEVICE_FAMILY = 1). Every preview screen carries a clear banner and simulates UI interactions only, with no real payments or live bookings."
             ]
           }
         },
@@ -35,12 +35,12 @@
           },
           "items": {
             "zh": [
-              "与 106 相比，开启的功能开关从 80 项增至 81 项（新增开启 G2C_LIVE_ACTIVITY_ENABLED）；所有商业化开关继续保持关闭，不含在线下单、酒店预订付款或 eSIM 结账。",
-              "隐私清单从 11 项补齐至 15 项，与 App Store Connect 已发布声明保持一致；Production 配置补齐 PrivacyInfo.xcprivacy、AppIcon 资源与 G2C_DEMO_BETA_PLIST=1。"
+              "与 106 相比，开启的客户端功能开关从 80 项增至 87 项（补开 G2C_LIVE_ACTIVITY_ENABLED、G2C_SHOW_CARD_PINS_ENABLED、G2C_PLACE_DRAWERS_ENABLED、G2C_ME_LIO_VIEW_ENABLED、G2C_COMMERCE_ESIM_ENABLED、G2C_COMMERCE_HOTEL_ENABLED 及新增总闸 G2C_COMMERCE_PREVIEW_MODE_ENABLED）。",
+              "服务端商业化开关继续保持关闭；提审前只需移除预览总闸开关即可 100% 干净回关演示模式，不影响真实业务。隐私清单从 11 项补齐至 15 项。"
             ],
             "en": [
-              "Compared with 106, enabled feature flags move from 80 to 81 (turning on G2C_LIVE_ACTIVITY_ENABLED). All commerce flags remain off, with no live checkout, hotel payment, or eSIM purchase.",
-              "The privacy manifest expands from 11 to 15 types to match the published App Store Connect labels, and the Production configuration adds PrivacyInfo.xcprivacy, AppIcon assets, and G2C_DEMO_BETA_PLIST=1."
+              "Compared with 106, enabled client feature flags move from 80 to 87 (turning on G2C_LIVE_ACTIVITY_ENABLED, G2C_SHOW_CARD_PINS_ENABLED, G2C_PLACE_DRAWERS_ENABLED, G2C_ME_LIO_VIEW_ENABLED, G2C_COMMERCE_ESIM_ENABLED, G2C_COMMERCE_HOTEL_ENABLED, and the new G2C_COMMERCE_PREVIEW_MODE_ENABLED master flag).",
+              "Server-side commerce switches stay off; removing the single preview master flag cleanly disables all demo UI before App Store review. The privacy manifest expands from 11 to 15 types."
             ]
           }
         },
@@ -52,16 +52,16 @@
           },
           "items": {
             "zh": [
-              "在有进行中行程的 iPhone 上检查锁屏与灵动岛实时活动展示，点击卡片确认能跳回对应行程页面。",
-              "在 Ask Lio 发起多段对话，体验流式输出流畅度、底栏玻璃效果与回到底部按钮；切换「今天 / 行程 / 地图」确认卡片与缩放自然。",
-              "在「我的 / 设置」切换深浅色与大字号（AX5），检查文字对比度、图标缩放、隐私说明入口与公共通知条。",
-              "断开网络或触发冷启动权限弹窗后返回，确认恢复提示清晰；打开 eSIM 页面确认仅为兼容性自查模式且无付款入口。"
+              "打开「工具箱 → 上网卡（eSIM）」体验演示套餐推荐、3 项自检勾选与模拟安装二维码及 SM-DP+ 复制交互，确认不产生真实扣款。",
+              "在「酒店」打开「预览 L2 预订流程」体验明细、退改摘要、3.1.3(e) 说明与模拟确认；在「工具箱 → 旅华增值服务（预览）」逐项体验 5 项服务详情页。",
+              "进入「我的 → 中文出示卡 → 旅行卡包与订单」，点击「一键加载 6 类演示凭证」查看 6 大类凭证与全屏出示卡，再点击「退出演示恢复真实状态」确认不污染本机数据。",
+              "在有进行中行程的 iPhone 上检查锁屏与灵动岛实时活动，并在 Ask Lio、「我的 / 设置」检查玻璃底栏、深浅色与大字号（AX5）对比度。"
             ],
             "en": [
-              "On an iPhone with an active journey, check the Lock Screen and Dynamic Island Live Activity and tap it to confirm it returns to the matching trip screen.",
-              "Send multi-turn prompts in Ask Lio to check streaming smoothness, the glass tab bar, and scroll-to-bottom behavior; switch across Today, Itinerary, and Map to confirm cards and zoom feel steady.",
-              "In Me and Settings, test Light/Dark modes and large text (AX5) to inspect AA contrast, icon scaling, privacy notice links, and the public notice banner.",
-              "Test offline mode and cold-start permission prompts for clear recovery states, and open eSIM to confirm guide-only compatibility checking with no checkout."
+              "Open Toolkit → eSIM to test demo plan recommendations, the 3-item check, and the sample LPA QR code and SM-DP+ copy interaction with no real charge.",
+              "In Hotels, tap Preview L2 booking flow to inspect price breakdown, cancellation terms, 3.1.3(e) notice, and simulated booking; explore all 5 services under China travel services (Preview) in Toolkit.",
+              "Open Me → Chinese Cards → Travel Wallet & Orders, load the 6 demo vouchers to check each card and full-screen show card, then exit demo to confirm local storage stays untouched.",
+              "Check Lock Screen and Dynamic Island Live Activities on an active journey, plus the glass tab bar, Light/Dark modes, and large text (AX5) in Ask Lio and Me/Settings."
             ]
           }
         },
@@ -73,12 +73,12 @@
           },
           "items": {
             "zh": [
-              "只发内部组，不发外部测试员。请使用测试资料，不要输入真实证件号码或个人住址。",
-              "多语言扩展开关与全部商业化开关继续关闭，未开放前主要使用中英文界面；请勿尝试真实付款或预订操作。"
+              "只发内部组，不发外部测试员。请使用测试资料，不要输入真实证件号码、银行卡号或个人住址。",
+              "全部商业化演示数据均为明显虚构示例（如 SAMPLE-0001），服务端交易开关保持关闭，请勿将其视为真实报价或真实凭证。"
             ],
             "en": [
-              "This build goes to the internal group, not to external testers. Use test details and do not enter real ID numbers or home addresses.",
-              "Additional language flags and all commerce flags stay off; test mainly in English and Chinese and do not attempt real payments or bookings."
+              "This build goes to the internal group, not to external testers. Use test details and do not enter real ID numbers, card numbers, or home addresses.",
+              "All commerce preview entries are clearly synthetic samples (such as SAMPLE-0001), and server-side transaction switches remain off. Do not treat preview items as live rates or valid vouchers."
             ]
           }
         },
@@ -90,12 +90,12 @@
           },
           "items": {
             "zh": [
-              "线上服务继续使用现有内测环境。103 专用远程内容通道不对 107 开放；实时活动依赖设备系统设置与本机共享容器 group.g2c.offline。",
-              "云端行程与通知取决于服务端可用性，未联网时无法刷新；「中文出示卡」与输入草稿仍按现有策略仅保存在本机。"
+              "线上服务继续使用现有内测环境。全部服务端商业化/支付开关（CJ_COMMERCE_*）保持关闭；103 专用远程内容通道不对 107 开放。",
+              "实时活动依赖设备系统设置与本机共享容器 group.g2c.offline；「中文出示卡」与预览演示状态仅留在本机内存中，不上传云端。"
             ],
             "en": [
-              "The app uses the existing beta service. The build 103 remote content channel is inactive in 107, and Live Activities rely on device settings and the local group.g2c.offline container.",
-              "Cloud journeys and notices depend on service availability and cannot refresh offline; Chinese Cards and chat drafts stay on device under existing policy."
+              "The app uses the existing beta service. All server-side commerce and payment switches (CJ_COMMERCE_*) stay off, and the build 103 remote content channel is inactive in 107.",
+              "Live Activities rely on device settings and the local group.g2c.offline container; Chinese Cards stay on device and preview demo states live strictly in memory."
             ]
           }
         }

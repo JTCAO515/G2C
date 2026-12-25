@@ -10,6 +10,7 @@ import UIKit
 struct LioESIMStoreView: View {
     let language: LioLanguage
     var isEnabled: Bool = LioESIMFeature.isEnabled()
+    var previewModeEnabled: Bool = LioCommercePreviewModeFeature.isEnabled()
     var plans: [LioESIMPlan] = []
     var initialTripDays: Int = 7
     var activeLPAPayload: String? = nil
@@ -22,12 +23,14 @@ struct LioESIMStoreView: View {
     @State private var copiedField: String?
     @State private var cachedQRLPA: String = ""
     @State private var cachedQRImage: UIImage?
+    @State private var previewOrderPlan: LioESIMPlan?
     @State private var now: Date = .now
     @Environment(\.openURL) private var openURL
 
     init(
         language: LioLanguage,
         isEnabled: Bool = LioESIMFeature.isEnabled(),
+        previewModeEnabled: Bool = LioCommercePreviewModeFeature.isEnabled(),
         plans: [LioESIMPlan] = [],
         initialTripDays: Int = 7,
         activeLPAPayload: String? = nil,
@@ -35,6 +38,7 @@ struct LioESIMStoreView: View {
     ) {
         self.language = language
         self.isEnabled = isEnabled
+        self.previewModeEnabled = previewModeEnabled
         self.plans = plans
         self.initialTripDays = max(1, min(60, initialTripDays))
         self.activeLPAPayload = activeLPAPayload
@@ -43,12 +47,20 @@ struct LioESIMStoreView: View {
         _manualLPAInput = State(initialValue: activeLPAPayload ?? "")
     }
 
+    private var isUsingPreviewPlans: Bool {
+        isEnabled && previewModeEnabled && plans.isEmpty
+    }
+
+    private var effectivePlans: [LioESIMPlan] {
+        isUsingPreviewPlans ? LioCommercePreviewData.demoESIMPlans(now: now) : plans
+    }
+
     private var matchingPlans: [LioESIMPlan] {
-        LioESIMStoreLogic.availablePlans(for: coverage, from: plans, now: now)
+        LioESIMStoreLogic.availablePlans(for: coverage, from: effectivePlans, now: now)
     }
 
     private var recommendedID: String? {
-        LioESIMStoreLogic.recommendedPlanID(for: tripDays, coverage: coverage, plans: plans, now: now)
+        LioESIMStoreLogic.recommendedPlanID(for: tripDays, coverage: coverage, plans: effectivePlans, now: now)
     }
 
     private var hasLiveStore: Bool {
@@ -62,6 +74,9 @@ struct LioESIMStoreView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
+                if isUsingPreviewPlans {
+                    LioCommercePreviewBanner(language: language)
+                }
                 if !isEnabled {
                     infoOnlyBanner
                 } else if matchingPlans.isEmpty {
@@ -95,6 +110,9 @@ struct LioESIMStoreView: View {
         }
         .onChange(of: manualLPAInput) { _, _ in
             refreshCachedQR()
+        }
+        .sheet(item: $previewOrderPlan) { plan in
+            previewOrderSheet(plan)
         }
     }
 
@@ -256,6 +274,14 @@ struct LioESIMStoreView: View {
                         Text(language.text("Supplier: \(plan.supplierName)", "供应商：\(plan.supplierName)"))
                             .font(.caption)
                             .foregroundStyle(LioTheme.inkSecondary)
+                        if isUsingPreviewPlans {
+                            Text(verbatim: LioCommercePreviewCopy.demoPlanBadge(language))
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(LioTheme.gold)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 2)
+                                .background(LioTheme.surfaceSunken, in: Capsule())
+                        }
                         if isRecommended {
                             Text(language.text("Matches your trip", "按行程天数推荐"))
                                 .font(.caption2.weight(.semibold))
@@ -279,11 +305,17 @@ struct LioESIMStoreView: View {
                         let currentNow = Date.now
                         now = currentNow
                         guard checklist.canProceedToCheckout, !plan.isExpired(at: currentNow) else { return }
-                        onCheckout?(plan)
+                        if isUsingPreviewPlans {
+                            previewOrderPlan = plan
+                        } else {
+                            onCheckout?(plan)
+                        }
                     } label: {
                         Text(
                             checklist.canProceedToCheckout
-                                ? language.text("Continue to checkout", "继续下单")
+                                ? (isUsingPreviewPlans
+                                    ? language.text("Preview checkout (no charge)", "模拟下单预览（不扣款）")
+                                    : language.text("Continue to checkout", "继续下单"))
                                 : language.text(
                                     "Confirm all 3 checks first (\(checklist.completedCount)/3)",
                                     "请先完成 3 项购前确认（\(checklist.completedCount)/3）"
@@ -292,7 +324,7 @@ struct LioESIMStoreView: View {
                         .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(LioPrimaryButtonStyle())
-                    .disabled(!checklist.canProceedToCheckout || onCheckout == nil)
+                    .disabled(!checklist.canProceedToCheckout || (!isUsingPreviewPlans && onCheckout == nil))
                     .accessibilityIdentifier("lio.esim.buy.\(plan.id)")
                 }
                 .padding(LioTheme.Spacing.md)
@@ -457,6 +489,91 @@ struct LioESIMStoreView: View {
         .padding(LioTheme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+    }
+
+    // MARK: - Preview Simulated Order Confirmation & Demo QR Sheet
+
+    private func previewOrderSheet(_ plan: LioESIMPlan) -> some View {
+        let demoLPA = LioCommercePreviewData.demoLPA
+        let demoParsed = LioESIMInstallHelper.parseLPA(demoLPA)
+        let demoQR = LioESIMInstallHelper.qrCodeImage(for: demoLPA)
+        return NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
+                    LioCommercePreviewBanner(language: language)
+
+                    VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                        Label(
+                            language.text("Simulated order confirmed", "模拟下单确认（演示）"),
+                            systemImage: "checkmark.seal.fill"
+                        )
+                        .font(.headline)
+                        .foregroundStyle(LioTheme.jade)
+                        Text(verbatim: "\(plan.coverage.title(language)) · \(plan.days)d · \(plan.gigabytes) GB · \(plan.formattedPriceUSD)")
+                            .font(.subheadline.monospacedDigit())
+                        Text(verbatim: LioCommercePreviewCopy.simulatedNotice(language))
+                            .font(.footnote)
+                            .foregroundStyle(LioTheme.inkSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .padding(LioTheme.Spacing.md)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+
+                    VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                        Text(language.text("Sample LPA QR & manual setup", "演示 LPA 二维码与手工参数"))
+                            .font(.headline)
+                        if let demoQR {
+                            Image(uiImage: demoQR)
+                                .interpolation(.none)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(maxWidth: 180, maxHeight: 180)
+                                .padding(LioTheme.Spacing.sm)
+                                .background(Color.white, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                                .frame(maxWidth: .infinity, alignment: .center)
+                                .accessibilityLabel(language.text("Sample preview eSIM QR code", "演示预览 eSIM 二维码"))
+                                .accessibilityIdentifier("lio.esim.preview-sheet.qr")
+                        }
+                        if let demoParsed {
+                            copyRow(label: "SM-DP+ Address", value: demoParsed.smdpAddress, id: "preview-smdp")
+                            copyRow(
+                                label: language.text("Activation Code", "激活码"),
+                                value: demoParsed.activationCode,
+                                id: "preview-activation"
+                            )
+                        }
+                        Button {
+                            manualLPAInput = demoLPA
+                            previewOrderPlan = nil
+                        } label: {
+                            Label(
+                                language.text("Load sample LPA into install helper", "填入安装工具预览"),
+                                systemImage: "arrow.down.doc"
+                            )
+                            .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(LioSecondaryButtonStyle())
+                    }
+                    .padding(LioTheme.Spacing.md)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+                }
+                .padding(LioTheme.Spacing.md)
+            }
+            .foregroundStyle(LioTheme.ink)
+            .tint(LioTheme.vermilion)
+            .lioPageCanvas()
+            .navigationTitle(language.text("Preview checkout", "模拟下单预览"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(language.text("Close", "关闭")) { previewOrderPlan = nil }
+                        .frame(minHeight: 44)
+                }
+            }
+        }
+        .accessibilityIdentifier("lio.esim.preview-sheet")
     }
 }
 #endif
