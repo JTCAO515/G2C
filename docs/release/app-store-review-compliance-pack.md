@@ -26,21 +26,22 @@
 | **Privacy Policy URL** | `https://go2china.space/privacy` | `PrivacySummary.policyURL`；与 `docs/privacy/privacy-policy.md` 同源 |
 | **Support URL / Email** | `hello@go2china.space`（页面 `https://go2china.space`） | 隐私政策 1.8 §1、§8 |
 
-> [!WARNING]
-> **提审前必改工程阻断项（代码核查发现）**：
-> 在 `ios/CJProbeApp.xcodeproj/project.pbxproj` 第 23 行（`000000000000000000000017`，`Production` build configuration）中，当前存在两处缺失/排除：
-> 1. `EXCLUDED_SOURCE_FILE_NAMES = "PrivacyInfo.xcprivacy BetaAssets.xcassets";`（`Debug`/`Release` 同理排除了 `PrivacyInfo.xcprivacy`）；
-> 2. **缺失 `INFOPLIST_PREPROCESSOR_DEFINITIONS = "$(inherited) G2C_DEMO_BETA_PLIST=1"`**（导致 `ios/App/Info.plist` 中受 `#if G2C_DEMO_BETA_PLIST` 保护的 `ITSAppUsesNonExemptEncryption`、定位/相机/麦克风/相册用途描述以及全部 `G2C*Enabled` 开关在 `Production` 构建下不会编译进去）。
-> 相比之下，第 25 行（`000000000000000000000019`，`Beta` build configuration）已同时包含 `PrivacyInfo.xcprivacy` 与 `G2C_DEMO_BETA_PLIST=1`。**正式归档 App Store 上传包前，必须明确正式提审采用 `Beta` 配置还是先补齐 `Production` 配置，确保最终包同时打包 `PrivacyInfo.xcprivacy` 且编译入 `ITSAppUsesNonExemptEncryption` 及全部用途描述。**
+> [!NOTE]
+> **工程构建配置已补齐（#3649 C1）**：
+> `ios/CJProbeApp.xcodeproj/project.pbxproj` 第 23 行（`000000000000000000000017`，`CJProbeApp` `Production`）现已补齐与提审一致的资源与 Info.plist 预编译配置：
+> 1. `EXCLUDED_SOURCE_FILE_NAMES = "AppIcon*.png";`（不再排除 `PrivacyInfo.xcprivacy` 与 `BetaAssets.xcassets`，并设置 `ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;`）；
+> 2. 新增 `INFOPLIST_PREPROCESSOR_DEFINITIONS = "$(inherited) G2C_DEMO_BETA_PLIST=1"`、`G2C_GOOGLE_IOS_CLIENT`、`MARKETING_VERSION = 0.1.0`、`CURRENT_PROJECT_VERSION = 2` 与 `"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = App/Beta.entitlements`（确保 `ITSAppUsesNonExemptEncryption=false`、`NSSupportsLiveActivities=true` 与全部权限用途描述编入 `Production` 包）；
+> 3. `G2CWidgets` 的 `Production` 配置（`000000000000000000000213`）同步补齐 `"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = Widgets/G2CWidgets.entitlements`（`group.g2c.offline`），与 `Beta` 对齐。
+> 注：Swift 编译宏 `-D G2C_DEMO_BETA` 仍仅在 `Beta` 配置定义，TestFlight 归档（Build 107）继续使用 `G2CBeta` / `Beta`。
 
 ### 1.2 逐项 Nutrition Labels 对齐矩阵
 
 | Apple Data Type 分类 | Apple 子项 | `PrivacyInfo.xcprivacy` 现状 | 隐私政策 1.8 对应条款 | Linked to You | Used to Track You | ASC 勾选 Purpose | 核对结论与待办 |
 |---|---|---|---|---|---|---|---|
 | **Contact Info** | **Email Address** | 已声明（`NSPrivacyCollectedDataTypeEmailAddress`） | §3「账号 / 登录方式」：仅保存加密摘要用于登录与发验证码；邮箱+密码及用户来信 `hello@go2china.space` | **Yes** | No | App Functionality | 一致（注：仅在允许用户邮箱登录/注册的构建下适用） |
-| **Contact Info** | **Name** | **未声明** | §3「设置资料」：称呼（display name，必填，随账号保存于香港） | **Yes** | No | App Functionality | **`[提审前确认补齐]`**：若开启 `G2COnboardingProfileEnabled`，需在 ASC 与 `PrivacyInfo.xcprivacy` 补充 `Name`（Linked = Yes，App Functionality） |
-| **Location** | **Precise Location** | 已声明（`NSPrivacyCollectedDataTypePreciseLocation`） | §4「位置」：打车选「当前位置」发送精确上车点至香港→滴滴；驾车路线预览直接发两端坐标至 Apple Maps | **Yes** | No | App Functionality | 一致（技术上不与账号落盘绑定，保守按 `Linked = Yes` 声明；`Info.plist` `NSLocationWhenInUseUsageDescription` 已覆盖打车和附近） |
-| **Location** | **Coarse Location** | **未单列** | §4「附近和『我在哪』」：降到约 100 m 精度发给高德 | **Yes**（或按实际无账号关联评估为 No，建议保守对齐 Precise） | No | App Functionality | **`[提审前确认]`**：虽已声明更严格的 `PreciseLocation`，仍建议核对 ASC 是否一并勾选 `Coarse Location` 与实际说明一致 |
+| **Contact Info** | **Name** | 已声明（`NSPrivacyCollectedDataTypeName`） | §3「设置资料」：称呼（display name，必填，随账号保存于香港） | **Yes** | No | App Functionality | **`[已对齐 ASC Published · #3649 C1]`** |
+| **Location** | **Precise Location** | 已声明（`NSPrivacyCollectedDataTypePreciseLocation`） | §4「位置」：打车选「当前位置」发送精确上车点至香港→滴滴；驾车路线预览直接发两端坐标至 Apple Maps | **Yes** | No | App Functionality | **`[已对齐 ASC Published]`**（`Info.plist` `NSLocationWhenInUseUsageDescription` 已覆盖打车和附近） |
+| **Location** | **Coarse Location** | 已声明（`NSPrivacyCollectedDataTypeCoarseLocation`） | §4「附近和『我在哪』」：降到约 100 m 精度发给高德 | **Yes** | No | App Functionality | **`[已对齐 ASC Published · #3649 C1]`** |
 | **User Content** | **Photos or Videos** | 已声明（`NSPrivacyCollectedDataTypePhotosorVideos`） | §3「翻译 / 点餐」：上传前剥离 EXIF/GPS；菜单照片服务器不落盘 | **Yes** | No | App Functionality | 一致 |
 | **User Content** | **Audio Data** | 已声明（`NSPrivacyCollectedDataTypeAudioData`） | §3「翻译」：语音翻译录音（≤60s） | **Yes** | No | App Functionality | 一致 |
 | **User Content** | **Customer Support** | 已声明（`NSPrivacyCollectedDataTypeCustomerSupport`） | §3「问题反馈」：反馈内容、提问编号、补充说明（`POST /v1/feedback`）及后续 AI 举报说明 | **Yes** | No | App Functionality | 一致（新增 `LioAIContentReport` 同样归入此项） |
@@ -50,8 +51,8 @@
 | **Identifiers** | **Device ID** | 已声明（`NSPrivacyCollectedDataTypeDeviceID`） | 清理绑定与设备注册（`CLEANUP-DEVICE@1..@4` `device_id`） | **Yes** | No | App Functionality | 一致 |
 | **Usage Data** | **Other Usage Data** | 已声明（`NSPrivacyCollectedDataTypeOtherUsageData`） | §3「用量与诊断」：用量计数、额度控制 | **Yes** | No | App Functionality | 一致；若线上开启对话审阅抽样（`G2CChatReviewConsentEnabled`），同步评估是否增勾 `Product Interaction` / `Analytics` |
 | **Diagnostics** | **Other Diagnostic Data** | 已声明（`NSPrivacyCollectedDataTypeOtherDiagnosticData`） | §3「用量与诊断」：错误记录与排查故障（不含正文/密钥） | **Yes** | No | App Functionality | 一致（`Crash Data` 若未接入第三方崩溃 SDK，仅依赖 Apple TestFlight/Xcode Organizer 系统报表，按 Apple 规则可不勾选） |
-| **Sensitive Info / Health** | **Sensitive Info / Health** | **未声明** | §3「设置资料」：可选勾选项（清真可能反映宗教信仰，过敏与行动不便属于健康信息，带小孩/老人及一句话说明），**单独同意后保存在香港服务器** | **Yes** | No | App Functionality | **`[提审前必核]`**：出示卡、医疗卡、过敏卡内容**仅存本机不上云**（按 Apple 规则不触发收集声明）；但**「设置资料」中勾选并上传香港服务器的项**须按 `Sensitive Info` / `Health` 评估补充声明（若该版本开启 `G2COnboardingProfileEnabled`） |
-| **Other Data** | **Other Data Types** | **未声明** | §3「设置资料」：出生年月（仅年和月，验证 18+）、可选预设头像 ID | **Yes** | No | App Functionality | **`[提审前确认]`**：与 `Name` / `Sensitive Info` 一并复核 |
+| **Sensitive Info** | **Sensitive Info** | 已声明（`NSPrivacyCollectedDataTypeSensitiveInfo`） | §3「设置资料」：可选勾选项（清真可能反映宗教信仰，过敏与行动不便属于健康信息，带小孩/老人及一句话说明），**单独同意后保存在香港服务器** | **Yes** | No | App Functionality | **`[已对齐 ASC Published · #3649 C1]`**（出示卡、医疗卡、过敏卡仅存本机不上云；ASC 已发布 `Sensitive Info` 1 项，不单列 `Health`） |
+| **Other Data** | **Other Data Types** | 已声明（`NSPrivacyCollectedDataTypeOtherDataTypes`） | §3「设置资料」：出生年月（仅年和月，验证 18+）、可选预设头像 ID | **Yes** | No | App Functionality | **`[已对齐 ASC Published · #3649 C1]`** |
 | **Financial Info / Contacts / Browsing / Purchases** | 全部未收集 | 未声明 | §3「我们不收集护照号等证件号码、支付卡号和你的通讯录；App 内不付款」 | — | — | 不勾选 | 一致（若未来开启 IAP 或 L3 外部交易，须同步更新本表、隐私政策及 `PrivacyInfo.xcprivacy`） |
 
 ### 1.3 第三方 AI 提供方与跨境处理披露（Guideline 5.1.1(i) / 5.1.2(i)）
@@ -184,7 +185,7 @@
 > 1. **Wave U2** 已在 Ask Lio 及 AI 规划结果页挂载 `LioAIContentReportSheet` 与 `LioAIDisclaimerNote`；
 > 2. **后端举报端点** 已上线并替换默认的 `OfflineQueueAIContentReportSubmitter`；
 > 3. **生产 `worker.env`** 已显式配置 `CJ_LIO_SAFETY_FIRST=1`（当前代码默认为 `'0'`）；
-> 4. **提审构建配置** 已确认打包 `ios/App/PrivacyInfo.xcprivacy` 且定义 `G2C_DEMO_BETA_PLIST=1`（确保 `Info.plist` 中 `ITSAppUsesNonExemptEncryption=false` 及全部权限用途描述生效；见 §1.1 警告）。
+> 4. **提审构建配置** 已修复 `Production` 与 `Beta` 均打包 `ios/App/PrivacyInfo.xcprivacy` 且定义 `G2C_DEMO_BETA_PLIST=1`（确保 `Info.plist` 中 `ITSAppUsesNonExemptEncryption=false` 及全部权限用途描述生效；见 §1.1）。
 
 ```text
 Go2China (space.go2china.app) is a travel assistant for adults (18+) visiting mainland China.
@@ -298,8 +299,8 @@ dig +short MX go2china.space
 
 | # | 门禁项 | 负责方 | 阻断等级 | 状态 |
 |---|---|---|---|---|
-| 1 | `project.pbxproj` 提审构建配置同时包含 `PrivacyInfo.xcprivacy` 与 `G2C_DEMO_BETA_PLIST=1`（明确用 `Beta` 还是修复 `Production`） | iOS / 发布线 | **P0 阻断** | `[待修]` |
-| 2 | Nutrition Labels 与 `PrivacyInfo.xcprivacy` 完成 `Name` / `Sensitive Info` / `Coarse Location` / `Other Data` 最终对齐并在 ASC 填表 | JT / 法务 | **P0 阻断** | `[待确认]` |
+| 1 | `project.pbxproj` `Production` 与 `Beta` 均包含 `PrivacyInfo.xcprivacy`、`BetaAssets.xcassets`（`AppIcon`）与 `G2C_DEMO_BETA_PLIST=1`，且 `G2CWidgets` `Production` 对齐 `Widgets/G2CWidgets.entitlements` | iOS / 发布线 | **P0 阻断** | `[已修（#3649 C1）]` |
+| 2 | `ios/App/PrivacyInfo.xcprivacy` 与 ASC 已发布（Published）的全部 15 项 Nutrition Labels 零差异对齐（均 Linked=true、Tracking=false；仅 `Other User Content` 含 `ProductPersonalization`） | JT / 法务 | **P0 阻断** | `[已对齐（#3649 C1）]` |
 | 3 | `G2CAIDisclosureEnabled=YES` 启用；Wave U2 完成 `LioAIContentReportSheet` 与 `LioAIDisclaimerNote` 挂载及后端举报端点接入；`CJ_LIO_SAFETY_FIRST=1` 确认上线 | Wave U2 / 后端 / 运维 | **P0 阻断** | `[进行中]` |
 | 4 | 完成 §3 账号 A/B/C（含 Sign in with Apple 撤销）L3 一键注销实测并归档脱敏证据至 `JTCAO515/g2c-compliance` | JT / 运维 | **P0 阻断** | `[待实测]` |
 | 5 | 确认法律意见 #2664 / B-8 对 AI 处理默认开启与跨境依据的最终结论（与 `consent-screens.md` 一致） | JT / 法务 | **P0 阻断** | `[待确认]` |

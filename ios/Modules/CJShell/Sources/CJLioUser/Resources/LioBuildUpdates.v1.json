@@ -1,7 +1,106 @@
 {
   "schema": 1,
-  "currentBuild": 106,
+  "currentBuild": 107,
   "releases": [
+    {
+      "build": 107,
+      "previousBuild": 106,
+      "sections": [
+        {
+          "id": "changes",
+          "title": {
+            "en": "New and improved",
+            "zh": "本版新增和修改"
+          },
+          "items": {
+            "zh": [
+              "107（内部测试组）接入锁屏与灵动岛「实时活动」（G2CWidgets 小组件扩展），在开启实时活动时可同步展示当前行程节点。",
+              "全面打磨界面质感与交互：升级轻玻璃分层导航与底栏、按压反馈、Ask Lio 流式输出节流与回到顶部/底部按钮，以及实时行程卡、交通进度条、精选缩放和出示卡高亮。",
+              "补齐提审合规与稳定体验：Production 构建配置纳入 PrivacyInfo.xcprivacy 与 Info.plist 预编译定义，隐私清单对齐全部 15 项 App Privacy 声明，并完善冷启动权限提示、离线/限流恢复与「我的 / 设置」AA 对比度和大字缩放。",
+              "本版仅支持 iPhone（TARGETED_DEVICE_FAMILY = 1）；新增隐私政策说明更新提示与公共通知栏，eSIM 仅保留兼容性自查指南，不含任何在线下单或支付。"
+            ],
+            "en": [
+              "107 (internal testing group) wires Lock Screen and Dynamic Island Live Activities through the G2CWidgets extension to display active journey steps when enabled.",
+              "Refines visual polish and responsiveness: layered glass tab bar and surfaces, press feedback, smoother Ask Lio streaming with scroll-to-bottom control, Live Journey hero and transit progress bar, Picks zoom/snap, and show-card brightness.",
+              "Completes release compliance and stability polish: Production configuration now bundles PrivacyInfo.xcprivacy and preprocessed Info.plist keys, the privacy manifest matches all 15 published App Privacy types, and cold-start permission guidance, offline/rate-limit recovery, and Me/Settings AA contrast and large-text scaling are tightened.",
+              "This build is iPhone-only (TARGETED_DEVICE_FAMILY = 1) and adds privacy policy update notices and the public notice banner. eSIM stays in compatibility guide mode with no live checkout or payments."
+            ]
+          }
+        },
+        {
+          "id": "comparison",
+          "title": {
+            "en": "Changes since the previous build",
+            "zh": "与上一版的区别"
+          },
+          "items": {
+            "zh": [
+              "与 106 相比，开启的功能开关从 80 项增至 81 项（新增开启 G2C_LIVE_ACTIVITY_ENABLED）；所有商业化开关继续保持关闭，不含在线下单、酒店预订付款或 eSIM 结账。",
+              "隐私清单从 11 项补齐至 15 项，与 App Store Connect 已发布声明保持一致；Production 配置补齐 PrivacyInfo.xcprivacy、AppIcon 资源与 G2C_DEMO_BETA_PLIST=1。"
+            ],
+            "en": [
+              "Compared with 106, enabled feature flags move from 80 to 81 (turning on G2C_LIVE_ACTIVITY_ENABLED). All commerce flags remain off, with no live checkout, hotel payment, or eSIM purchase.",
+              "The privacy manifest expands from 11 to 15 types to match the published App Store Connect labels, and the Production configuration adds PrivacyInfo.xcprivacy, AppIcon assets, and G2C_DEMO_BETA_PLIST=1."
+            ]
+          }
+        },
+        {
+          "id": "testing",
+          "title": {
+            "en": "Suggested checks",
+            "zh": "建议怎么测"
+          },
+          "items": {
+            "zh": [
+              "在有进行中行程的 iPhone 上检查锁屏与灵动岛实时活动展示，点击卡片确认能跳回对应行程页面。",
+              "在 Ask Lio 发起多段对话，体验流式输出流畅度、底栏玻璃效果与回到底部按钮；切换「今天 / 行程 / 地图」确认卡片与缩放自然。",
+              "在「我的 / 设置」切换深浅色与大字号（AX5），检查文字对比度、图标缩放、隐私说明入口与公共通知条。",
+              "断开网络或触发冷启动权限弹窗后返回，确认恢复提示清晰；打开 eSIM 页面确认仅为兼容性自查模式且无付款入口。"
+            ],
+            "en": [
+              "On an iPhone with an active journey, check the Lock Screen and Dynamic Island Live Activity and tap it to confirm it returns to the matching trip screen.",
+              "Send multi-turn prompts in Ask Lio to check streaming smoothness, the glass tab bar, and scroll-to-bottom behavior; switch across Today, Itinerary, and Map to confirm cards and zoom feel steady.",
+              "In Me and Settings, test Light/Dark modes and large text (AX5) to inspect AA contrast, icon scaling, privacy notice links, and the public notice banner.",
+              "Test offline mode and cold-start permission prompts for clear recovery states, and open eSIM to confirm guide-only compatibility checking with no checkout."
+            ]
+          }
+        },
+        {
+          "id": "known",
+          "title": {
+            "en": "Known issues and checks to avoid",
+            "zh": "已知问题和暂不测试内容"
+          },
+          "items": {
+            "zh": [
+              "只发内部组，不发外部测试员。请使用测试资料，不要输入真实证件号码或个人住址。",
+              "多语言扩展开关与全部商业化开关继续关闭，未开放前主要使用中英文界面；请勿尝试真实付款或预订操作。"
+            ],
+            "en": [
+              "This build goes to the internal group, not to external testers. Use test details and do not enter real ID numbers or home addresses.",
+              "Additional language flags and all commerce flags stay off; test mainly in English and Chinese and do not attempt real payments or bookings."
+            ]
+          }
+        },
+        {
+          "id": "service",
+          "title": {
+            "en": "Online service changes",
+            "zh": "在线服务变化"
+          },
+          "items": {
+            "zh": [
+              "线上服务继续使用现有内测环境。103 专用远程内容通道不对 107 开放；实时活动依赖设备系统设置与本机共享容器 group.g2c.offline。",
+              "云端行程与通知取决于服务端可用性，未联网时无法刷新；「中文出示卡」与输入草稿仍按现有策略仅保存在本机。"
+            ],
+            "en": [
+              "The app uses the existing beta service. The build 103 remote content channel is inactive in 107, and Live Activities rely on device settings and the local group.g2c.offline container.",
+              "Cloud journeys and notices depend on service availability and cannot refresh offline; Chinese Cards and chat drafts stay on device under existing policy."
+            ]
+          }
+        }
+      ]
+    },
     {
       "build": 106,
       "previousBuild": 105,
@@ -96,105 +195,6 @@
             "en": [
               "The app uses the existing beta service. The build 103 remote content channel is inactive in 106, and remote Picks overrides take effect only after signed configuration is enabled.",
               "Cloud journeys depend on service availability and cannot refresh offline; Chinese Cards and chat drafts continue to stay on device under existing policy."
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "build": 105,
-      "previousBuild": 104,
-      "sections": [
-        {
-          "id": "changes",
-          "title": {
-            "en": "New and improved",
-            "zh": "本版新增和修改"
-          },
-          "items": {
-            "zh": [
-              "105（内部测试组）深度升级「行程」体验：顶部磨砂胶囊切换栏融入画布，地图独立展开为全屏交互视图（含范围切换、定位按钮与底部停靠卡片）。",
-              "「今天 / 行程」页完成重构并收口至 Journey 单一数据源：今天页聚焦下一站、快捷工具与当日时间线，行程页采用按城市展开的折叠卡片与住宿行。",
-              "「工具箱」首页内联展示「Lio's Picks」精选橱窗（支持城市切换与酒店/餐饮/景点横向预览），并升级精选卡片；无图时自动使用精致编辑风降级卡片，有本地示意图时标注「示意图」。",
-              "「明信片」修复城市邮票点击串位并优化预览防抖与热门城市置顶；同时完成输入草稿防抖落盘、卡片点击热区加固、异步照片加载取消与图片解码优化。"
-            ],
-            "en": [
-              "105 (internal testing group) upgrades Trips: the frosted-glass capsule header blends into the canvas, and Map opens as a full-viewport interactive view with a trip/city/day menu, locate button, and bottom stop card.",
-              "Today and Itinerary are redesigned on Journey as the single source of truth: Today highlights your next stop, quick tools, and later timeline, while Itinerary groups days into expandable city cards with an accommodation row.",
-              "Toolkit adds an inline Lio's Picks showcase (city switcher plus Hotels, Food, and Sights preview carousel) and upgraded Picks cards, showing refined editorial cards when artwork is absent and an Illustration tag on local artwork.",
-              "Invitation fixes city stamp tap overlap, debounces postcard previews, and pins popular cities first; chat drafts debounce saves with immediate flush, hit areas are tightened, stale photo loads cancel cleanly, and image decode leaves view layout."
-            ]
-          }
-        },
-        {
-          "id": "comparison",
-          "title": {
-            "en": "Changes since the previous build",
-            "zh": "与上一版的区别"
-          },
-          "items": {
-            "zh": [
-              "与 104 相比，功能开关保持完全一致（80 项开启，无新增默认开启项），重点交付行程重构、工具箱内联精选、明信片点击修复与流畅度打磨。",
-              "103 专用的远程内容通道仍仅绑定 103；上海/北京精选试点内容包已在仓库准备就绪，远程覆盖与多语言扩展开关继续按现行策略受控开放。"
-            ],
-            "en": [
-              "Compared with 104, enabled feature flags stay identical (80 on, no new flags turned on). This build focuses on the Trips redesign, inline Toolkit Picks showcase, postcard tap fix, and responsiveness polish.",
-              "The build 103 remote content channel remains locked to 103. Shanghai and Beijing Picks pilot packs are prepared offline, and remote overrides plus additional language flags remain gated under current policy."
-            ]
-          }
-        },
-        {
-          "id": "testing",
-          "title": {
-            "en": "Suggested checks",
-            "zh": "建议怎么测"
-          },
-          "items": {
-            "zh": [
-              "打开「行程」切换「今天 / 行程 / 地图」，检查磨砂胶囊顶栏与全屏地图交互，展开城市折叠卡并从今天页小地图跳到当日全屏地图。",
-              "打开「工具箱」顶部「Lio's Picks」橱窗，切换城市与酒店/餐饮/景点分类并点进详情页，检查有图示意图角标与无图编辑风卡片排版。",
-              "在「我的」打开明信片邀请页，快速连续切换多座城市邮票，确认热门城市置顶、点击不会串位且预览与分享图一致。",
-              "在「Lio」连续输入草稿后快速切页、切后台或返回，确认草稿保留不丢；在弱网或相册快换图片场景检查页面流畅与响应。"
-            ],
-            "en": [
-              "Switch between Today, Itinerary, and Map in Trips; check the frosted-glass capsule bar, full-viewport map, expandable city cards, and expanding the Today mini-map into Map.",
-              "In Toolkit, use the inline Lio's Picks showcase to switch cities and Hotels, Food, or Sights, open Picks details, and check Illustration tags alongside editorial no-image cards.",
-              "Open the Invitation postcard in Me and tap rapidly across city stamps to confirm popular cities appear first, taps never hit adjacent stamps, and the preview matches the exported card.",
-              "Type a draft in Lio and switch tabs or background the app right away to confirm the draft stays saved; try quick photo switches in menu/scan tools and check overall smoothness."
-            ]
-          }
-        },
-        {
-          "id": "known",
-          "title": {
-            "en": "Known issues and checks to avoid",
-            "zh": "已知问题和暂不测试内容"
-          },
-          "items": {
-            "zh": [
-              "只发内部组，不发外部测试员。请使用测试资料，不要输入真实证件号码或个人住址。",
-              "多语言扩展开关与远程内容覆盖仍按现行策略受控，未开放前请主要用中英文测试；未复核门店事实不会标为已验证，参考价位档不是实时房价。"
-            ],
-            "en": [
-              "This build goes to the internal group, not to external testers. Use test details and do not enter real ID numbers or home addresses.",
-              "Additional language flags and remote overrides remain gated under current policy; test mainly in English and Chinese. Unchecked venue facts are not marked verified, and reference price bands are not live rates."
-            ]
-          }
-        },
-        {
-          "id": "service",
-          "title": {
-            "en": "Online service changes",
-            "zh": "在线服务变化"
-          },
-          "items": {
-            "zh": [
-              "线上服务继续使用现有内测环境。103 专用远程内容通道不对 105 开放，上海/北京精选试点覆盖包需经签名配置启用后才会生效。",
-              "云端行程取决于服务端可用性，未联网时无法刷新；「我的卡包」与输入草稿仍按现有策略仅保存在本机。"
-            ],
-            "en": [
-              "The app uses the existing beta service. The build 103 remote content channel is inactive in 105, and Shanghai/Beijing Picks pilot overrides take effect only after signed configuration is enabled.",
-              "Cloud journeys depend on service availability and cannot refresh offline; My Cards and chat drafts continue to stay on device under existing policy."
             ]
           }
         }

@@ -66,6 +66,25 @@ class FlagListTests(unittest.TestCase):
             self.assertIn('TARGETED_DEVICE_FAMILY = 1;', target[0],
                           f'{config} must stay iPhone-only (TARGETED_DEVICE_FAMILY = 1)')
 
+    def test_production_configuration_bundles_privacy_manifest_and_plist_defs(self):
+        pbx = PBXPROJ.read_text(encoding='utf-8')
+        matches = re.findall(r'name = Production; buildSettings = \{(.*?)\}; \};', pbx)
+        app_cfg = [m for m in matches if 'PRODUCT_BUNDLE_IDENTIFIER = space.go2china.app;' in m]
+        widget_cfg = [m for m in matches if 'PRODUCT_BUNDLE_IDENTIFIER = space.go2china.app.widgets;' in m]
+        self.assertEqual(len(app_cfg), 1)
+        self.assertEqual(len(widget_cfg), 1)
+        self.assertNotIn('PrivacyInfo.xcprivacy', app_cfg[0])
+        self.assertNotIn('BetaAssets.xcassets', app_cfg[0])
+        self.assertIn('EXCLUDED_SOURCE_FILE_NAMES = "AppIcon*.png";', app_cfg[0])
+        self.assertIn('ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;', app_cfg[0])
+        self.assertIn('G2C_DEMO_BETA_PLIST=1', app_cfg[0])
+        self.assertIn('G2C_GOOGLE_IOS_CLIENT = "492785181830-u58gffmuk5jd841hhmkk5ppjii05ftug";', app_cfg[0])
+        self.assertIn('MARKETING_VERSION = 0.1.0;', app_cfg[0])
+        self.assertIn('CURRENT_PROJECT_VERSION = 2;', app_cfg[0])
+        self.assertIn('"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = App/Beta.entitlements;', app_cfg[0])
+        self.assertIn('TARGETED_DEVICE_FAMILY = 1;', widget_cfg[0])
+        self.assertIn('"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = Widgets/G2CWidgets.entitlements;', widget_cfg[0])
+
 
 class ManifestValidationTests(unittest.TestCase):
     def write(self, manifest):
