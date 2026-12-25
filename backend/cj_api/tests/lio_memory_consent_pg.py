@@ -224,6 +224,57 @@ def main(config, conninfo):
     assert scope_rows(dave) == 1 and store.granted(dave) is True
     print('PASS routes: GET and PUT over the real store, retry idempotent, reused request id 409, strict bodies 400, no token 401, new account PUT 200')
 
+    # --- v3.0 Wave 2: atomic cj_memory_scope.epoch increment closes consent-withdrawal TOCTOU under cj_m1_runtime RLS ---
+    from cj_memory.domain import Conflict as MemoryConflict, Service as MemoryService
+    from cj_memory.postgres import Repository as MemoryRepository
+
+    def memory_scope_state(scope):
+        with owner() as conn:
+            return conn.execute('SELECT epoch, memory_updated_at FROM cj_memory_scope WHERE scope=%s', (scope,)).fetchone()
+
+    # Accounts without a cj_memory_scope row never get a phantom row created by consent changes.
+    assert memory_scope_state(carol) is None and memory_scope_state(dave) is None
+
+    frank = scope_for(ISSUER, 'm4-synthetic-demo-ffffffffffff')
+    with owner() as conn:
+        conn.execute('INSERT INTO cj_message_scope(scope) VALUES(%s)', (frank,))
+        conn.execute('INSERT INTO cj_memory_scope(scope) VALUES(%s)', (frank,))
+    assert memory_scope_state(frank) == (1, None)
+    # Grant advances epoch by +1 without falsely stamping memory_updated_at (0076 trigger skips epoch-only updates).
+    assert store.record(frank, 'granted', TEXT, 'f1')['state'] == 'granted'
+    assert memory_scope_state(frank) == (2, None)
+    # No-op repeat and idempotent replay do NOT bump epoch.
+    assert store.record(frank, 'granted', TEXT, 'f2')['state'] == 'granted'
+    assert store.record(frank, 'granted', TEXT, 'f1')['state'] == 'granted'
+    assert memory_scope_state(frank) == (2, None)
+    # In-flight memory fence check captured at epoch=2 succeeds before withdrawal, then fails with Conflict after withdrawal.
+    mem_repo = MemoryRepository(
+        lambda: database.connect(frank),
+        frank,
+        typed_context=True,
+        transaction_binder=lambda connection, cursor: connection.bind_scope(cursor),
+    )
+    mem_service = MemoryService(mem_repo)
+    with mem_repo.transaction() as tx:
+        captured_epoch = tx.lock_scope()
+    assert captured_epoch == 2
+    mem_service.check_fence(captured_epoch)
+    assert store.record(frank, 'withdrawn', TEXT, 'f3')['state'] == 'withdrawn'
+    assert memory_scope_state(frank) == (3, None)
+    try:
+        mem_service.check_fence(captured_epoch)
+    except MemoryConflict:
+        pass
+    else:
+        raise AssertionError('stale memory epoch fence passed after consent withdrawal')
+    # Re-grant also bumps epoch to 4 and leaves memory_updated_at untouched.
+    assert store.record(frank, 'granted', TEXT, 'f4')['state'] == 'granted'
+    assert memory_scope_state(frank) == (4, None)
+    with owner() as conn:
+        conn.execute('DELETE FROM cj_memory_scope WHERE scope=%s', (frank,))
+        conn.execute('DELETE FROM cj_message_scope WHERE scope=%s', (frank,))
+    print('PASS v3.0 consent epoch: atomic epoch+1 under cj_m1_runtime RLS, no phantom scope row, no false memory_updated_at stamp, stale fence Conflict after withdrawal')
+
     # --- erasure and down ----------------------------------------------------------------------------------------------------
     with owner() as conn:
         assert {r[1] for r in conn.execute("SELECT conname,confdeltype FROM pg_constraint WHERE conrelid='cj_lio_memory_consent'::regclass AND contype='f'")} == {'c'}

@@ -197,6 +197,17 @@ def is_breaker_failure_status(status_code):
     return True
 
 
+def release_probe(name):
+    """Release an in-flight half-open probe when a call failed locally before or outside provider outage
+    (e.g. local ledger/authority/masking error or generator cancellation), without mutating failure counts."""
+    if not guard_enabled():
+        return
+    with _LOCK:
+        guard = _GUARDS.get(name)
+    if guard is not None:
+        guard.breaker.release_probe()
+
+
 def record(name, ok, *, status_code=None):
     """Report the provider outcome of a call that passed ``acquire``. No-op while the guard is off.
 

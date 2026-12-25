@@ -81,6 +81,180 @@ class DisplaySnapshotReader:
         """
         return self.read_projected(token, message_id, lambda encoded: encoded)
 
+    def read_batch(self, pairs) -> dict:
+        """Batched display snapshot read for `RunEventsBatchPoller` (/v1/run-events).
+
+        Strictly isolates distinct bearer tokens: each token enters its own protected
+        `message_boundary.with_history_context(token, ...)`, shares one context/repository
+        lookup across multiple message_ids of that same token, and uses `recover_many`
+        when the repository exposes it. Per-pair failures are returned as exception values
+        keyed by `(token, message_id)` so one failing tenant or message never affects others.
+        """
+        return self._read_batch(pairs, travel=False)
+
+    def read_travel_events_batch(self, pairs) -> dict:
+        """Batched travel-events snapshot read for `RunEventsBatchPoller` (/v2/run-events).
+
+        Enforces the exact `travel=True` and `MESSAGE-send.2` boundary of `read_travel_events`.
+        """
+        return self._read_batch(pairs, travel=True)
+
+    def _read_batch(self, pairs, *, travel: bool) -> dict:
+        grouped = {}
+        for token, message_id in pairs:
+            mids = grouped.setdefault(token, [])
+            if message_id not in mids:
+                mids.append(message_id)
+        results = {}
+        configuration = self.configuration
+
+        def encode_one(state, original, reference=None):
+            if travel and reference.message_version != 'MESSAGE-send.2':
+                raise SnapshotUnavailable('travel stream requires original send.2')
+            return _encode_snapshot(state, configuration)
+
+        for token, mids in grouped.items():
+            if len(mids) == 1:
+                mid = mids[0]
+                try:
+                    results[(token, mid)] = (
+                        self.read_travel_events(token, mid) if travel else self.read(token, mid)
+                    )
+                except Exception as error:
+                    results[(token, mid)] = error
+                continue
+
+            def group_operation(ctx, *, _mids=mids):
+                if type(ctx) is not HistoryReadContext:
+                    raise SnapshotUnavailable('MESSAGE context unavailable')
+                principal, scope = ctx.principal, ctx.scope
+                query = ctx.query_travel_message if travel else ctx.query_message
+                group_out = {}
+                valid_entries = []
+                for mid in _mids:
+                    if type(mid) is not str or not mid.strip():
+                        group_out[mid] = ValueError('original message ID required')
+                        continue
+                    try:
+                        record = query(mid)
+                        if record is None:
+                            raise SnapshotUnavailable('original message unavailable')
+                        original = record.stored if travel else record
+                        r = original.receipt
+                        binding = Binding(scope, r.conversation_id, r.generation, r.message_id, r.run_id, r.sequence)
+                        valid_entries.append((mid, record, original, binding))
+                    except Exception as error:
+                        group_out[mid] = error
+                if not valid_entries:
+                    return group_out
+
+                repository = self.resolve_run_repository(principal, scope)
+                if ctx.principal != principal or ctx.scope != scope or repository.scope != scope:
+                    raise SnapshotChanged('original source changed')
+
+                use_many = callable(getattr(repository, 'recover_many', None))
+                if use_many:
+                    bindings = [entry[3] for entry in valid_entries]
+                    first_map = repository.recover_many(bindings)
+                    encoded_entries = []
+                    for mid, record, original, binding in valid_entries:
+                        try:
+                            if query(mid) != record:
+                                raise SnapshotChanged('original source changed')
+                            first = first_map[binding]
+                            if isinstance(first, BaseException):
+                                raise first
+                            if first.state.binding != binding or first.cursor.binding != binding:
+                                raise SnapshotUnavailable('invalid RUN snapshot boundary')
+                            if first.state.scoped_result is not None:
+                                raise SnapshotUnavailable('scoped result requires appended read version')
+                            encoded = (
+                                encode_one(first.state, original, record.reference)
+                                if travel else encode_one(first.state, original)
+                            )
+                            if type(encoded) is not bytes:
+                                if inspect.iscoroutine(encoded):
+                                    encoded.close()
+                                raise SnapshotUnavailable('projection must return materialized bytes')
+                            if len(encoded) > configuration.max_response_bytes:
+                                raise SnapshotTooLarge('projected envelope exceeds configured bound')
+                            encoded_entries.append((mid, record, binding, first, encoded))
+                        except Exception as error:
+                            group_out[mid] = error
+                    if encoded_entries:
+                        final_map = repository.recover_many([entry[2] for entry in encoded_entries])
+                        for mid, record, binding, first, encoded in encoded_entries:
+                            try:
+                                if ctx.principal != principal or ctx.scope != scope or repository.scope != scope:
+                                    raise SnapshotChanged('original source changed')
+                                final = final_map[binding]
+                                if isinstance(final, BaseException):
+                                    raise final
+                                if final.state.binding != binding or final.cursor.binding != binding:
+                                    raise SnapshotUnavailable('invalid RUN snapshot boundary')
+                                if final.state != first.state or final.cursor != first.cursor:
+                                    if (final.cursor.epoch == first.cursor.epoch
+                                            and final.cursor.after == first.cursor.after
+                                            and final.state.usage == first.state.usage
+                                            and final.state.sequence > first.state.sequence
+                                            and final.state.events[:first.state.sequence] == first.state.events):
+                                        if query(mid) != record:
+                                            raise SnapshotChanged('original source changed')
+                                        raise RunSnapshotAdvanced('RUN changed during snapshot projection')
+                                    raise SnapshotChanged('RUN changed during snapshot projection')
+                                if query(mid) != record:
+                                    raise SnapshotChanged('original source changed')
+                                group_out[mid] = encoded
+                            except Exception as error:
+                                group_out[mid] = error
+                else:
+                    for mid, record, original, binding in valid_entries:
+                        try:
+                            if (ctx.principal != principal or ctx.scope != scope or repository.scope != scope
+                                    or query(mid) != record):
+                                raise SnapshotChanged('original source changed')
+                            first = _checked_recovery(repository, binding)
+                            if first.state.scoped_result is not None:
+                                raise SnapshotUnavailable('scoped result requires appended read version')
+                            encoded = (
+                                encode_one(first.state, original, record.reference)
+                                if travel else encode_one(first.state, original)
+                            )
+                            if type(encoded) is not bytes:
+                                if inspect.iscoroutine(encoded):
+                                    encoded.close()
+                                raise SnapshotUnavailable('projection must return materialized bytes')
+                            if len(encoded) > configuration.max_response_bytes:
+                                raise SnapshotTooLarge('projected envelope exceeds configured bound')
+                            final = _checked_recovery(repository, binding)
+                            if final.state != first.state or final.cursor != first.cursor:
+                                if (final.cursor.epoch == first.cursor.epoch
+                                        and final.cursor.after == first.cursor.after
+                                        and final.state.usage == first.state.usage
+                                        and final.state.sequence > first.state.sequence
+                                        and final.state.events[:first.state.sequence] == first.state.events):
+                                    if (ctx.principal != principal or ctx.scope != scope
+                                            or repository.scope != scope or query(mid) != record):
+                                        raise SnapshotChanged('original source changed')
+                                    raise RunSnapshotAdvanced('RUN changed during snapshot projection')
+                                raise SnapshotChanged('RUN changed during snapshot projection')
+                            if (ctx.principal != principal or ctx.scope != scope or repository.scope != scope
+                                    or query(mid) != record):
+                                raise SnapshotChanged('original source changed')
+                            group_out[mid] = encoded
+                        except Exception as error:
+                            group_out[mid] = error
+                return group_out
+
+            try:
+                per_mid = self.message_boundary.with_history_context(token, group_operation)
+                for mid in mids:
+                    results[(token, mid)] = per_mid[mid]
+            except Exception as error:
+                for mid in mids:
+                    results[(token, mid)] = error
+        return results
+
     def read_projected(self, token: str, message_id: str, project) -> bytes:
         """Run a trusted synchronous bytes-to-bytes wire projection under the owner guard.
 

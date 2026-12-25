@@ -192,8 +192,15 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                 )
     else:
         resolved_prose = pre_resolved
-    context = assemble(request, state, route, ports.tools.definitions(), cards, safety_lead=bool(lead),
-                       memory_prose=resolved_prose, draft_feasibility=draft_feasibility)
+    trip_in_dynamic_tail = bool(getattr(ports, 'trip_in_dynamic_tail', False))
+    scope_epoch = getattr(ports, 'scope_epoch', None)
+    context = assemble(
+        request, state, route, ports.tools.definitions(), cards, safety_lead=bool(lead),
+        memory_prose=resolved_prose, draft_feasibility=draft_feasibility,
+        trip_in_dynamic_tail=trip_in_dynamic_tail, scope_epoch=scope_epoch,
+    )
+    if scope_epoch is not None:
+        trace['scope_epoch'] = scope_epoch
     if resolved_prose is not None:
         from ..lio_memory_prose import PROSE_VERSION
         trace['memory_prose'] = dict(

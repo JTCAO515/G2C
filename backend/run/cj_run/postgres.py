@@ -242,6 +242,32 @@ class Repository:
                               'queued_no_dispatch' if state.status == 'queued' else 'terminal')
         return result
 
+    def recover_many(self, bindings, *, require_clean_close=False):
+        """Recover multiple bindings belonging to this repository's scope inside a single transaction.
+
+        Returns `{binding: Recovery | Exception}` so one missing/conflicting run never masks siblings.
+        """
+        items = list(dict.fromkeys(bindings))
+        if not items:
+            return {}
+        if any(binding.scope != self.scope for binding in items):
+            raise Denied('scope unavailable')
+        transaction = self.transaction(require_clean_close=True) if require_clean_close else self.transaction()
+        results = {}
+        with transaction as tx:
+            for binding in items:
+                try:
+                    state = tx.get(binding)
+                    results[binding] = Recovery(
+                        state,
+                        Cursor(binding, tx.epoch, state.sequence, 0),
+                        'query_only' if state.status in {'running', 'unknown'} else
+                        'queued_no_dispatch' if state.status == 'queued' else 'terminal',
+                    )
+                except Exception as error:
+                    results[binding] = error
+        return results
+
     def events(self, cursor, *, limit):
         if type(cursor) is not Cursor:
             raise ResyncRequired('internal cursor required')

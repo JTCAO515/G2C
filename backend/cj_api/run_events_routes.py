@@ -237,20 +237,26 @@ def register_run_events_route(app, reader=None, display_configuration=None, conf
 
     loop_pollers: weakref.WeakKeyDictionary = weakref.WeakKeyDictionary()
 
-    def get_poller(read, source_obj):
+    def get_poller(read, source_obj, *, batch_attr='read_batch'):
         if configuration is None or not configuration.enable_batch_poller:
             return None
-        batch_read = getattr(source_obj, 'read_batch', None) if source_obj is not None else None
+        batch_read = getattr(source_obj, batch_attr, None) if source_obj is not None else None
+        if not callable(batch_read) and batch_attr != 'read_batch':
+            # Only fall back to generic `read_batch` on custom stubs that do not distinguish travel vs legacy;
+            # never call non-travel `DisplaySnapshotReader.read_batch` on /v2/run-events.
+            from cj_run.display_snapshot import DisplaySnapshotReader
+            if not isinstance(source_obj, DisplaySnapshotReader):
+                batch_read = getattr(source_obj, 'read_batch', None) if source_obj is not None else None
         if not callable(batch_read):
-            batch_read = getattr(read, 'read_batch', None)
+            batch_read = getattr(read, batch_attr, None) or getattr(read, 'read_batch', None)
         if not callable(batch_read):
             return None
         loop = asyncio.get_running_loop()
         by_read = loop_pollers.setdefault(loop, {})
-        # Key by stable (source_obj identity, underlying function) — never transient bound-method id(read)!
+        # Key by stable (source_obj identity, underlying function, batch_attr) — never transient bound-method id(read)!
         owner = source_obj if source_obj is not None else getattr(read, '__self__', None)
         func = getattr(read, '__func__', read)
-        poller_key = (id(owner) if owner is not None else None, id(func))
+        poller_key = (id(owner) if owner is not None else None, id(func), batch_attr)
         poller = by_read.get(poller_key)
         if poller is None:
             def _drop_idle(table=by_read, pkey=poller_key):
@@ -270,7 +276,7 @@ def register_run_events_route(app, reader=None, display_configuration=None, conf
     def unavailable(request):
         return _error(request, 503, 'RUN_EVENTS_UNAVAILABLE', 'dependency', 'unknown', 'retry_safe_read')
 
-    async def stream(request: Request, read, *, timing=False, source_obj=None):
+    async def stream(request: Request, read, *, timing=False, source_obj=None, batch_attr='read_batch'):
         if read is None or configuration is None:
             return unavailable(request)
         token = _token(request)
@@ -339,7 +345,7 @@ def register_run_events_route(app, reader=None, display_configuration=None, conf
                 if offset > max_seq:
                     return _error(request, 409, 'RESYNC_REQUIRED', 'input', 'failed', 'retry_safe_read')
 
-        poller = get_poller(read, source_obj)
+        poller = get_poller(read, source_obj, batch_attr=batch_attr)
 
         async def events():
             nonlocal status, text, seq_events
@@ -428,4 +434,4 @@ def register_run_events_route(app, reader=None, display_configuration=None, conf
     @app.get('/v2/run-events')
     async def travel_events(request: Request):
         return await stream(request, travel_reader.read_travel_events if travel_reader is not None else None,
-                            timing=True, source_obj=travel_reader)
+                            timing=True, source_obj=travel_reader, batch_attr='read_travel_events_batch')

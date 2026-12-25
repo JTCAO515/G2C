@@ -1366,11 +1366,17 @@ class MeteredDashScopeProvider:
                 elif pending:yield pending
                 phase='complete'
         except _M4Rejection as error:
-            failure_reason=error.reason;raise
+            failure_reason=error.reason
+            if observation['http_status'] is not None:
+                error.http_status=observation['http_status']
+            raise
         except (CompleteUnsettledAnswer, CompleteUnsettledTurn):
             raise
-        except (ProviderFailed,ProviderUnknown):
-            failure_reason='provider_rejected';raise
+        except (ProviderFailed,ProviderUnknown) as error:
+            failure_reason='provider_rejected'
+            if observation['http_status'] is not None:
+                error.http_status=observation['http_status']
+            raise
         except (httpx.HTTPError,httpx.StreamError):
             failure_reason='httpx_error'
             raise ProviderUnknown('M4 original model outcome unknown') from None
