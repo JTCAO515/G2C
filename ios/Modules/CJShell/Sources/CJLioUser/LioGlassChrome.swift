@@ -161,14 +161,12 @@ struct LioAskLioBackground: View {
         reduceMotion: Bool,
         scenePhase: ScenePhase,
         isTyping: Bool,
-        isScrolling: Bool,
         isOccluded: Bool
     ) -> Bool {
         LioBackgroundPlaybackController.shouldPause(
             reduceMotion: reduceMotion,
             scenePhase: scenePhase,
             isTyping: isTyping,
-            isScrolling: isScrolling,
             isOccluded: isOccluded
         )
     }
@@ -179,10 +177,9 @@ struct LioAskLioBackground: View {
             reduceMotion: reduceMotion,
             scenePhase: scenePhase,
             isTyping: playback?.isTyping ?? false,
-            isScrolling: playback?.isScrolling ?? false,
             isOccluded: playback?.isOccluded ?? false
         )
-        LioAskLioCanvasRepresentable(paused: paused, restAtMidpoint: restAtMidpoint)
+        LioAskLioCanvasRepresentable(paused: paused, restAtMidpoint: restAtMidpoint, playback: playback)
             .ignoresSafeArea()
             .accessibilityHidden(true)
             .allowsHitTesting(false)
@@ -192,14 +189,17 @@ struct LioAskLioBackground: View {
 private struct LioAskLioCanvasRepresentable: UIViewRepresentable {
     let paused: Bool
     let restAtMidpoint: Bool
+    let playback: LioBackgroundPlaybackController?
 
     func makeUIView(context: Context) -> LioAskLioCanvasUIView {
         let view = LioAskLioCanvasUIView(animated: true)
+        view.playback = playback
         view.updatePlayback(paused: paused, restAtMidpoint: restAtMidpoint)
         return view
     }
 
     func updateUIView(_ view: LioAskLioCanvasUIView, context: Context) {
+        view.playback = playback
         view.updatePlayback(paused: paused, restAtMidpoint: restAtMidpoint)
     }
 }
@@ -209,6 +209,7 @@ private struct LioAskLioCanvasRepresentable: UIViewRepresentable {
 /// and statically (`animated: false`, zero timers) behind pushed `NavigationStack` pages and modal sheets.
 final class LioAskLioCanvasUIView: UIView {
     private let animated: Bool
+    weak var playback: LioBackgroundPlaybackController?
     private let redGlowLayer = CAGradientLayer()
     private let violetGlowLayer = CAGradientLayer()
     private let ambientLayer = CAGradientLayer()
@@ -217,13 +218,15 @@ final class LioAskLioCanvasUIView: UIView {
     private var isPaused = false
     private var restAtMidpoint = false
     private var animationClock: TimeInterval = Date.timeIntervalSinceReferenceDate
+    private var staticClockTime: TimeInterval?
     private var lastTickTimestamp: CFTimeInterval?
     private var lastAppliedSize: CGSize = .zero
 
     var isDisplayLinkRunning: Bool { displayLinkBox.isRunning }
 
-    init(animated: Bool) {
+    init(animated: Bool, staticClockTime: TimeInterval? = nil) {
         self.animated = animated
+        self.staticClockTime = staticClockTime
         super.init(frame: .zero)
         isOpaque = true
         clipsToBounds = true
@@ -255,6 +258,12 @@ final class LioAskLioCanvasUIView: UIView {
         glow.startPoint = CGPoint(x: 0.5, y: 0.5)
         glow.endPoint = CGPoint(x: 1.0, y: 1.0)
         glow.locations = LioAskLioBackground.glowStops.map { NSNumber(value: $0.location) }
+    }
+
+    func applyStaticClock(_ time: TimeInterval?) {
+        guard !animated else { return }
+        staticClockTime = time
+        applyPoses(time: time)
     }
 
     func updatePlayback(paused: Bool, restAtMidpoint: Bool) {
@@ -301,7 +310,7 @@ final class LioAskLioCanvasUIView: UIView {
         let glowBounds = CGRect(x: 0, y: 0, width: size.width * 0.7 * 1.4, height: size.height * 0.45 * 1.4)
         redGlowLayer.bounds = glowBounds
         violetGlowLayer.bounds = glowBounds
-        let time: TimeInterval? = (!animated || restAtMidpoint) ? nil : animationClock
+        let time: TimeInterval? = animated ? (restAtMidpoint ? nil : animationClock) : staticClockTime
         applyPosesWithoutTransaction(time: time, in: size)
         CATransaction.commit()
     }
@@ -341,6 +350,9 @@ final class LioAskLioCanvasUIView: UIView {
     }
 
     private func applyPosesWithoutTransaction(time: TimeInterval?, in size: CGSize) {
+        if animated {
+            playback?.latestClockSnapshot = time
+        }
         apply(
             pose: LioAskLioBackground.Motion.red(at: time),
             anchor: LioAskLioBackground.Motion.redAnchor,
@@ -414,8 +426,8 @@ final class LioAskLioCanvasUIView: UIView {
                 maximum: LioBackgroundPlaybackController.maxPreferredFPS,
                 preferred: LioBackgroundPlaybackController.preferredFPS
             )
-            // `.default` mode only: UIKit switches to `.tracking` during any UIScrollView drag/deceleration,
-            // automatically pausing background ticks during scrolling with zero per-scrollView plumbing.
+            // `.default` mode only: UIKit enters `.tracking` while the user drags a `UIScrollView`,
+            // automatically pausing background ticks during interactive scroll tracking without per-scrollView plumbing.
             displayLink.add(to: .main, forMode: .default)
             link = displayLink
         }
@@ -473,23 +485,22 @@ private struct LioPageCanvasBackdrop: UIViewRepresentable {
 }
 
 /// Resolves whether a `.lioPageCanvas()` site sits directly on a tab root (transparent pass-through to the single root
-/// `LioAskLioBackground`) or inside a pushed destination / modal sheet (0-fps static canvas + root occlusion pause).
+/// `LioAskLioBackground`) or inside a pushed destination / modal sheet (0-fps static canvas + async root occlusion pause).
 final class LioPageCanvasBackdropView: UIView {
     weak var playback: LioBackgroundPlaybackController? {
         didSet {
-            if oldValue !== playback {
-                if isRegisteredOccluding {
-                    oldValue?.endOcclusion(occlusionToken)
-                    isRegisteredOccluding = false
-                }
-                syncBackdropMode()
-            }
+            guard oldValue !== playback else { return }
+            occlusionLease.set(playback: playback, occluding: isResolvedOccluding)
         }
     }
 
-    private let occlusionToken = UUID()
-    private var isRegisteredOccluding = false
+    private let occlusionLease = LioBackgroundOcclusionLease()
+    private var isResolvedOccluding = false
+    private var hasResolvedAttachment = false
+    private weak var resolvedWindow: UIWindow?
+    private weak var resolvedSuperview: UIView?
     private var staticCanvasView: LioAskLioCanvasUIView?
+    private(set) var hierarchyResolutionCount = 0
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -502,56 +513,77 @@ final class LioPageCanvasBackdropView: UIView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError() }
 
+    override func didMoveToSuperview() {
+        super.didMoveToSuperview()
+        hasResolvedAttachment = false
+        syncBackdropModeIfNeeded()
+    }
+
     override func willMove(toWindow newWindow: UIWindow?) {
         super.willMove(toWindow: newWindow)
         if newWindow == nil {
-            endOcclusionIfNeeded()
+            isResolvedOccluding = false
+            hasResolvedAttachment = false
+            resolvedWindow = nil
+            occlusionLease.set(playback: playback, occluding: false)
         }
     }
 
     override func didMoveToWindow() {
         super.didMoveToWindow()
-        syncBackdropMode()
+        hasResolvedAttachment = false
+        syncBackdropModeIfNeeded()
     }
 
     override func layoutSubviews() {
         super.layoutSubviews()
-        syncBackdropMode()
-        if let staticCanvasView, !staticCanvasView.isHidden {
+        syncBackdropModeIfNeeded()
+        if let staticCanvasView, !staticCanvasView.isHidden, staticCanvasView.frame != bounds {
             staticCanvasView.frame = bounds
         }
     }
 
-    private func endOcclusionIfNeeded() {
-        guard isRegisteredOccluding else { return }
-        playback?.endOcclusion(occlusionToken)
-        isRegisteredOccluding = false
-    }
-
-    private func syncBackdropMode() {
+    private func syncBackdropModeIfNeeded() {
         guard window != nil else {
-            endOcclusionIfNeeded()
+            isResolvedOccluding = false
+            resolvedWindow = nil
+            resolvedSuperview = superview
+            hasResolvedAttachment = false
+            occlusionLease.set(playback: playback, occluding: false)
             return
         }
+        guard !hasResolvedAttachment || resolvedWindow !== window || resolvedSuperview !== superview else {
+            return
+        }
+        hasResolvedAttachment = true
+        resolvedWindow = window
+        resolvedSuperview = superview
+        hierarchyResolutionCount += 1
+
         if let tabController = Self.directTabBarController(for: self) {
             clearTabRootContainers(upTo: tabController.view)
             staticCanvasView?.isHidden = true
-            endOcclusionIfNeeded()
+            isResolvedOccluding = false
+            occlusionLease.set(playback: playback, occluding: false)
         } else {
+            let snapshotClock = playback?.latestClockSnapshot
             let canvas = staticCanvasView ?? {
-                let created = LioAskLioCanvasUIView(animated: false)
+                let created = LioAskLioCanvasUIView(animated: false, staticClockTime: snapshotClock)
                 created.frame = bounds
                 created.autoresizingMask = [.flexibleWidth, .flexibleHeight]
                 addSubview(created)
                 staticCanvasView = created
                 return created
             }()
-            canvas.isHidden = false
-            canvas.frame = bounds
-            if !isRegisteredOccluding {
-                playback?.beginOcclusion(occlusionToken)
-                isRegisteredOccluding = true
+            if canvas.isHidden {
+                canvas.applyStaticClock(snapshotClock)
+                canvas.isHidden = false
             }
+            if canvas.frame != bounds {
+                canvas.frame = bounds
+            }
+            isResolvedOccluding = true
+            occlusionLease.set(playback: playback, occluding: true)
         }
     }
 
@@ -897,6 +929,9 @@ struct LioTabBarHost: UIViewRepresentable {
         }
 
         func applyVisibility(_ isVisible: Bool) {
+            if isHidden != !isVisible {
+                isHidden = !isVisible
+            }
             if isUserInteractionEnabled != isVisible {
                 isUserInteractionEnabled = isVisible
             }

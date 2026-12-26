@@ -16,19 +16,18 @@ final class LioBackgroundPlaybackController {
     nonisolated static let frameInterval: TimeInterval = 1.0 / 15.0
 
     private(set) var isTyping = false
-    private(set) var isScrolling = false
     private(set) var occlusionTokens: Set<UUID> = []
+
+    /// Latest aurora clock value rendered by the single root canvas (`nil` when resting at midpoint).
+    /// Intentionally `@ObservationIgnored` so 15 fps updates never trigger SwiftUI body invalidations;
+    /// pushed pages and modal sheets read it once to seed their 0 fps static backdrop without a pose seam.
+    @ObservationIgnored var latestClockSnapshot: TimeInterval?
 
     var isOccluded: Bool { !occlusionTokens.isEmpty }
 
     func setTyping(_ typing: Bool) {
         guard isTyping != typing else { return }
         isTyping = typing
-    }
-
-    func setScrolling(_ scrolling: Bool) {
-        guard isScrolling != scrolling else { return }
-        isScrolling = scrolling
     }
 
     func beginOcclusion(_ token: UUID) {
@@ -45,17 +44,15 @@ final class LioBackgroundPlaybackController {
     }
 
     /// True whenever the root aurora should stop ticking frames (resting or temporarily frozen while
-    /// typing, scrolling, or occluded by a pushed navigation page / modal presentation).
+    /// typing or occluded by a pushed navigation page / modal presentation).
     static func shouldPause(
         reduceMotion: Bool,
         scenePhase: ScenePhase,
         isTyping: Bool = false,
-        isScrolling: Bool = false,
         isOccluded: Bool = false
     ) -> Bool {
         shouldRestAtMidpoint(reduceMotion: reduceMotion, scenePhase: scenePhase)
             || isTyping
-            || isScrolling
             || isOccluded
     }
 
@@ -64,9 +61,86 @@ final class LioBackgroundPlaybackController {
             reduceMotion: reduceMotion,
             scenePhase: scenePhase,
             isTyping: isTyping,
-            isScrolling: isScrolling,
             isOccluded: isOccluded
         )
+    }
+}
+
+/// Coalesced async occlusion lease for `LioBackgroundPlaybackController`.
+/// Never mutates `@Observable` `occlusionTokens` synchronously during SwiftUI `updateUIView` or UIKit
+/// `layoutSubviews`; instead coalesces the target state onto the next `@MainActor` turn and releases
+/// its token in `deinit` if the owning view is torn down without `willMove(toWindow: nil)`.
+final class LioBackgroundOcclusionLease: @unchecked Sendable {
+    let token: UUID
+    private let lock = NSLock()
+    private weak var targetController: LioBackgroundPlaybackController?
+    private weak var activeController: LioBackgroundPlaybackController?
+    private var desiredOccluding = false
+    private var flushScheduled = false
+
+    init(token: UUID = UUID()) {
+        self.token = token
+    }
+
+    @MainActor
+    func set(playback: LioBackgroundPlaybackController?, occluding: Bool) {
+        let needsSchedule: Bool
+        lock.lock()
+        let desiredActive: LioBackgroundPlaybackController? = occluding ? playback : nil
+        if !flushScheduled && targetController === playback && desiredOccluding == occluding && activeController === desiredActive {
+            lock.unlock()
+            return
+        }
+        targetController = playback
+        desiredOccluding = occluding
+        if !flushScheduled {
+            flushScheduled = true
+            needsSchedule = true
+        } else {
+            needsSchedule = false
+        }
+        lock.unlock()
+
+        guard needsSchedule else { return }
+        Task { @MainActor [weak self] in
+            self?.flush()
+        }
+    }
+
+    @MainActor
+    private func flush() {
+        lock.lock()
+        flushScheduled = false
+        let nextActive: LioBackgroundPlaybackController? = desiredOccluding ? targetController : nil
+        let previous = activeController
+        activeController = nextActive
+        lock.unlock()
+
+        if let previous, previous !== nextActive {
+            previous.endOcclusion(token)
+        }
+        if let nextActive, nextActive !== previous {
+            nextActive.beginOcclusion(token)
+        }
+    }
+
+    deinit {
+        lock.lock()
+        let previous = activeController
+        let pendingTarget = targetController
+        activeController = nil
+        targetController = nil
+        desiredOccluding = false
+        lock.unlock()
+
+        guard previous != nil || pendingTarget != nil else { return }
+        let token = self.token
+        Task { @MainActor in
+            previous?.endOcclusion(token)
+            if let pendingTarget, pendingTarget !== previous {
+                pendingTarget.endOcclusion(token)
+            }
+        }
     }
 }
 
@@ -88,13 +162,19 @@ enum LioPortraitDownsampler {
         if source.width <= targetPixelSide && source.height <= targetPixelSide {
             return source
         }
+        let colorSpace: CGColorSpace = {
+            if let sourceSpace = source.colorSpace, sourceSpace.model == .rgb {
+                return sourceSpace
+            }
+            return CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB()
+        }()
         guard let context = CGContext(
             data: nil,
             width: targetPixelSide,
             height: targetPixelSide,
             bitsPerComponent: 8,
             bytesPerRow: 0,
-            space: CGColorSpaceCreateDeviceRGB(),
+            space: colorSpace,
             bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
         ) else {
             return nil

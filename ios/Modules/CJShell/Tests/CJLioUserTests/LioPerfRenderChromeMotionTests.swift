@@ -6,11 +6,11 @@ import Testing
 
 /// Build 108 performance PR-B verification (Refs #3653):
 /// 1. Single root `LioAskLioBackground` (CALayer @ 12–15 fps, zero `TimelineView`/`GeometryReader`,
-///    auto-pausing on Reduce Motion, `.background`, typing, scrolling, and pushed/modal occlusion).
-/// 2. Zero dual-offscreen FBO shadow in `LioFloatingSurface` + cached downsampling for 28pt/22pt `LioPortrait`.
+///    auto-pausing on Reduce Motion, `.background`, typing, and async/coalesced pushed/modal occlusion).
+/// 2. Zero dual-offscreen FBO shadow in `LioFloatingSurface` + cached color-space-preserving downsampling for 28pt/22pt `LioPortrait`.
 /// 3. Instant tab switching (`Transaction(disablesAnimations: true)`), 0.22s local capsule spring,
 ///    direct `@Observable` router observation (no `hosting.rootView` overwrite in `updateUIView`),
-///    and non-destructive keyboard hiding for `LioFloatingTabBar`.
+///    and non-destructive keyboard hiding (`isHidden`, `.opacity`, `.allowsHitTesting`, accessibility) for `LioFloatingTabBar`.
 /// 4. `LioMotionPortrait` pause-without-destroy on tab switch, still frame on idle/typing, zero `AVAudioSession` IPC.
 struct LioPerfRenderChromeMotionTests {
     private static var sourcesURL: URL {
@@ -32,25 +32,29 @@ struct LioPerfRenderChromeMotionTests {
         return String(rest[..<end.lowerBound])
     }
 
-    private static func makeTestCGImage(width: Int, height: Int) throws -> CGImage {
+    private static func makeTestCGImage(
+        width: Int,
+        height: Int,
+        colorSpace: CGColorSpace = CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB()
+    ) throws -> CGImage {
         let context = try #require(CGContext(
             data: nil,
             width: width,
             height: height,
             bitsPerComponent: 8,
             bytesPerRow: 0,
-            space: CGColorSpaceCreateDeviceRGB(),
+            space: colorSpace,
             bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
         ))
-        context.setFillColor(CGColor(red: 0.75, green: 0.25, blue: 0.20, alpha: 1.0))
+        context.setFillColor(CGColor(colorSpace: colorSpace, components: [0.75, 0.25, 0.20, 1.0])!)
         context.fill(CGRect(x: 0, y: 0, width: width, height: height))
         return try #require(context.makeImage())
     }
 
-    // MARK: - 1. Single Root Background & Auto-Pause State Machine
+    // MARK: - 1. Single Root Background, Async Coalesced Occlusion Lease & Auto-Pause State Machine
 
     @MainActor
-    @Test func backgroundPlaybackControllerPausesOnReduceMotionBackgroundTypingScrollingAndNestedOcclusion() {
+    @Test func backgroundPlaybackControllerPausesOnReduceMotionBackgroundTypingAndNestedOcclusion() {
         #expect(LioBackgroundPlaybackController.minPreferredFPS == 12)
         #expect(LioBackgroundPlaybackController.maxPreferredFPS == 15)
         #expect(LioBackgroundPlaybackController.preferredFPS == 15)
@@ -58,8 +62,8 @@ struct LioPerfRenderChromeMotionTests {
 
         let controller = LioBackgroundPlaybackController()
         #expect(!controller.isTyping)
-        #expect(!controller.isScrolling)
         #expect(!controller.isOccluded)
+        #expect(controller.latestClockSnapshot == nil)
         #expect(!controller.isPaused(reduceMotion: false, scenePhase: .active))
 
         // Reduce Motion and `.background` settle at resting midpoint; brief `.inactive` does not jump.
@@ -78,13 +82,6 @@ struct LioPerfRenderChromeMotionTests {
         #expect(!controller.isTyping)
         #expect(!controller.isPaused(reduceMotion: false, scenePhase: .active))
 
-        // Explicit scrolling pauses and resumes cleanly.
-        controller.setScrolling(true)
-        #expect(controller.isScrolling)
-        #expect(controller.isPaused(reduceMotion: false, scenePhase: .active))
-        controller.setScrolling(false)
-        #expect(!controller.isPaused(reduceMotion: false, scenePhase: .active))
-
         // Nested pushed pages / modal sheets reference-count occlusion tokens.
         let pushedPageToken = UUID()
         let modalSheetToken = UUID()
@@ -100,9 +97,55 @@ struct LioPerfRenderChromeMotionTests {
         #expect(!controller.isPaused(reduceMotion: false, scenePhase: .active))
     }
 
+    @MainActor
+    @Test func occlusionLeaseDefersMutationCoalescesRapidFlipsSwapsControllersAndReleasesOnDeinit() async {
+        let first = LioBackgroundPlaybackController()
+        let second = LioBackgroundPlaybackController()
+
+        // 1. Rapid flip true -> false in the same turn coalesces to no-op without synchronous mutation.
+        do {
+            let lease = LioBackgroundOcclusionLease()
+            lease.set(playback: first, occluding: true)
+            #expect(!first.isOccluded, "Must not synchronously mutate @Observable during view update/layout")
+            lease.set(playback: first, occluding: false)
+            await Task.yield()
+            await Task.yield()
+            #expect(!first.isOccluded)
+        }
+
+        // 2. Async begin, controller handoff, and deinit fallback release.
+        do {
+            var lease: LioBackgroundOcclusionLease? = LioBackgroundOcclusionLease()
+            lease?.set(playback: first, occluding: true)
+            #expect(!first.isOccluded, "Begin occlusion must be deferred asynchronously")
+            await Task.yield()
+            await Task.yield()
+            #expect(first.isOccluded)
+
+            // Switching playback controller migrates the token cleanly off `first` onto `second`.
+            lease?.set(playback: second, occluding: true)
+            await Task.yield()
+            await Task.yield()
+            #expect(!first.isOccluded)
+            #expect(second.isOccluded)
+
+            // Dropping the lease without calling `set(..., occluding: false)` releases via `deinit`.
+            lease = nil
+            await Task.yield()
+            await Task.yield()
+            #expect(!second.isOccluded)
+        }
+    }
+
     @Test func singleRootBackgroundArchitectureEliminatesPerTabAndPageCanvasDuplication() throws {
         let tabContainer = try loadSource("LioTabContainer.swift")
         let chrome = try loadSource("LioGlassChrome.swift")
+        let perf = try loadSource("LioRenderPerformance.swift")
+
+        // No dead `isScrolling` / `setScrolling` code.
+        #expect(!perf.contains("isScrolling"))
+        #expect(!perf.contains("setScrolling"))
+        #expect(!chrome.contains("isScrolling"))
 
         // Exactly ONE root `LioAskLioBackground()` in `LioTabContainer.body`, zero inside `page(_:_:)`.
         let pageMethod = try slice(tabContainer, from: "private func page<Content: View>", until: "var body: some View {")
@@ -113,16 +156,20 @@ struct LioPerfRenderChromeMotionTests {
         #expect(tabBody.contains("backgroundPlayback.setTyping(false)"))
         #expect(tabBody.contains(".environment(\\.lioBackgroundPlayback, backgroundPlayback)"))
 
-        // `LioPageCanvas` must NEVER instantiate `LioAskLioBackground()`.
+        // `LioPageCanvas` must NEVER instantiate `LioAskLioBackground()`, must NEVER synchronously call
+        // `beginOcclusion`/`endOcclusion` inside `updateUIView`/`layoutSubviews`, and must cache hierarchy resolution.
         let pageCanvas = try slice(chrome, from: "struct LioPageCanvas: View {", until: "/// On `paper`, the navigation bar")
         #expect(!pageCanvas.contains("LioAskLioBackground("))
+        #expect(!pageCanvas.contains("playback?.beginOcclusion("))
+        #expect(!pageCanvas.contains("playback?.endOcclusion("))
         #expect(pageCanvas.contains("LioPageCanvasBackdrop("))
-        #expect(pageCanvas.contains("LioAskLioCanvasUIView(animated: false)"))
-        #expect(pageCanvas.contains("playback?.beginOcclusion("))
-        #expect(pageCanvas.contains("playback?.endOcclusion("))
+        #expect(pageCanvas.contains("LioBackgroundOcclusionLease()"))
+        #expect(pageCanvas.contains("occlusionLease.set(playback: playback, occluding:"))
+        #expect(pageCanvas.contains("LioAskLioCanvasUIView(animated: false, staticClockTime: snapshotClock)"))
+        #expect(pageCanvas.contains("guard !hasResolvedAttachment || resolvedWindow !== window || resolvedSuperview !== superview else"))
 
         // `LioAskLioBackground` uses lightweight CALayer + 12–15 fps CADisplayLink on `.default` mode,
-        // with ZERO `TimelineView` and ZERO `GeometryReader`.
+        // with ZERO `TimelineView` and ZERO `GeometryReader`, and publishes non-observed clock snapshots.
         let backgroundSlice = try slice(chrome, from: "struct LioAskLioBackground: View {", until: "// MARK: - Page canvas")
         #expect(!backgroundSlice.contains("TimelineView"))
         #expect(!backgroundSlice.contains("GeometryReader"))
@@ -131,6 +178,7 @@ struct LioPerfRenderChromeMotionTests {
         #expect(backgroundSlice.contains("forMode: .default"))
         #expect(backgroundSlice.contains("CAFrameRateRange("))
         #expect(backgroundSlice.contains("frameInterval: TimeInterval = 1.0 / 15.0"))
+        #expect(backgroundSlice.contains("playback?.latestClockSnapshot = time"))
     }
 
     // MARK: - 2. Floating Surface Zero Offscreen FBO + Portrait Downsampling Cache
@@ -148,19 +196,21 @@ struct LioPerfRenderChromeMotionTests {
     }
 
     @MainActor
-    @Test func portraitDownsamplerScales1024MasterTo28ptAnd22ptAndCachesPerPixelBucket() throws {
+    @Test func portraitDownsamplerScales1024MasterPreservesColorSpaceAndCachesPerPixelBucket() throws {
         #expect(LioPortraitDownsampler.targetPixelSide(pointSize: 28, displayScale: 1) == 28)
         #expect(LioPortraitDownsampler.targetPixelSide(pointSize: 28, displayScale: 2) == 56)
         #expect(LioPortraitDownsampler.targetPixelSide(pointSize: 28, displayScale: 3) == 84)
         #expect(LioPortraitDownsampler.targetPixelSide(pointSize: 22, displayScale: 3) == 66)
 
-        let master1024 = try Self.makeTestCGImage(width: 1024, height: 1024)
+        let displayP3 = try #require(CGColorSpace(name: CGColorSpace.displayP3))
+        let master1024 = try Self.makeTestCGImage(width: 1024, height: 1024, colorSpace: displayP3)
         let cache = LioPortraitCGImageCache { master1024 }
 
-        // 28pt @ 3x -> exact 84×84 thumbnail (148× fewer pixels than 1024×1024).
+        // 28pt @ 3x -> exact 84×84 thumbnail (148× fewer pixels than 1024×1024) preserving Display P3 color space.
         let thumb28First = try #require(cache.image(pointSize: 28, displayScale: 3))
         #expect(thumb28First.width == 84)
         #expect(thumb28First.height == 84)
+        #expect(thumb28First.colorSpace?.name == CGColorSpace.displayP3)
         #expect(cache.sourceLoadCount == 1)
         #expect(cache.downsampleCount == 1)
 
@@ -216,6 +266,7 @@ struct LioPerfRenderChromeMotionTests {
         let host = try slice(chrome, from: "struct LioTabBarHost: UIViewRepresentable {", until: "/// Trips, Toolkit and Me")
         #expect(!host.contains("hosting.rootView ="))
         #expect(host.contains("let router: LioRouter"))
+        #expect(host.contains("if isHidden != !isVisible"))
         #expect(host.contains("accessibilityElementsHidden = !isVisible"))
         #expect(host.contains("isUserInteractionEnabled = isVisible"))
 
