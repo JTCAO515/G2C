@@ -1,15 +1,18 @@
-"""Aliyun DirectMail mailer for formal sign-in email codes (#1883, ACCOUNT-SIGNIN@1.1).
+"""Aliyun DirectMail mailer and decoupled 7-language templates (#1883, #3649, ACCOUNT-SIGNIN@1.1).
 
 No real credentials and no network: every request goes to an httpx.MockTransport. The key id and secret below are
 fixture strings, not Aliyun keys.
 """
+import ast
 import asyncio
 import base64
+from dataclasses import FrozenInstanceError, fields
 import hashlib
 import hmac
 from html.parser import HTMLParser
 import json
 import logging
+from pathlib import Path
 import re
 import time
 from urllib.parse import parse_qsl, quote
@@ -17,8 +20,14 @@ from urllib.parse import parse_qsl, quote
 import httpx
 import pytest
 
-from cj_auth import directmail
+from cj_auth import directmail, verification_email_templates
 from cj_auth.directmail import DirectMail, MailBadResponse, MailFailure, MailRejected, MailTransportFailed
+from cj_auth.verification_email_templates import (
+    LEGAL_ENTITY_FOOTER,
+    REPLY_TO_ALIAS,
+    RenderedVerificationEmail,
+    build_verification_email,
+)
 
 KEY_ID = 'fixtureKeyId0001'
 SECRET = 'fixtureSecretValue0000000000001'
@@ -26,6 +35,16 @@ SENDER = 'no-reply@mail.example.test'
 EMAIL = 'traveller@example.com'
 CODE = '048213'
 ALL_LANGUAGES = ('en', 'zh', 'fr', 'ja', 'ru', 'es', 'ko')
+EXPECTED_SUBJECTS = {
+    'en': 'Go To China — Your verification code',
+    'zh': 'Go To China 验证码',
+    'fr': 'Go To China — Votre code de vérification',
+    'ja': 'Go To China 認証コードのお知らせ',
+    'ru': 'Go To China — Ваш код подтверждения',
+    'es': 'Go To China — Tu código de verificación',
+    'ko': 'Go To China 인증 코드 안내',
+}
+ALIYUN_REPLY_ADDRESS_RE = re.compile(r'^[A-Za-z0-9_.-]+@[A-Za-z0-9_.-]+$')
 
 
 def _encode(value):
@@ -50,6 +69,12 @@ def _visible_text(html_doc):
     parser.feed(html_doc)
     parser.close()
     return ''.join(chunks)
+
+
+def _html_title(html_doc):
+    match = re.search(r'<title>(.*?)</title>', html_doc, flags=re.S)
+    assert match is not None
+    return match.group(1)
 
 
 class Recorder:
@@ -77,9 +102,23 @@ def mailer(recorder, *, log=None):
 
 
 @pytest.mark.parametrize('language', ALL_LANGUAGES)
+def test_exact_digit_free_branded_subjects_for_all_seven_languages(language):
+    expected = EXPECTED_SUBJECTS[language]
+    assert verification_email_templates.SUBJECTS[language] == expected
+    assert directmail.SUBJECTS[language] == expected
+    assert re.search(r'\d', expected) is None
+    assert len(expected) <= 100
+    rendered = build_verification_email(CODE, language)
+    assert rendered.subject == expected
+    assert _html_title(rendered.html_body) == expected
+    assert re.search(r'\d', _html_title(rendered.html_body)) is None
+
+
+@pytest.mark.parametrize('language', ALL_LANGUAGES)
 def test_the_code_is_the_first_number_a_reader_or_device_sees(language):
-    # iOS AutoFill hard lock: the subject has zero digits, and in BOTH TextBody and HtmlBody (visible text and
-    # raw HTML ordering against brand/support), the 6-digit code strictly precedes "Go2China" and any other digit.
+    # iOS AutoFill hard lock: Subject and <title> have zero digits, and in BOTH TextBody and HtmlBody (visible text
+    # and raw HTML ordering against brand/domain/support), the 6-digit code strictly precedes "Go2China", "10",
+    # "go2china.space", and SUPPORT_EMAIL, with zero digits ahead of the code.
     recorder = Recorder()
     mailer(recorder).send_code(EMAIL, CODE, language)
     params = recorder.params()
@@ -90,26 +129,29 @@ def test_the_code_is_the_first_number_a_reader_or_device_sees(language):
 
     assert params['FromAlias'] == 'Go2China'
     assert re.search(r'\d', subject) is None and CODE not in subject
+    assert re.search(r'\d', _html_title(html_body)) is None
 
     assert text_body.startswith(directmail.BODIES[language].split('{code}')[0] + CODE + '\n')
-    assert CODE in text_body and 'Go2China' in text_body and directmail.SUPPORT_EMAIL in text_body
-    assert text_body.index(CODE) < text_body.index('Go2China')
-    assert text_body.index(CODE) < text_body.index(directmail.SUPPORT_EMAIL)
+    assert text_body.startswith('Go To China\n\n')
+    for marker in ('Go2China', '10', 'go2china.space', directmail.SUPPORT_EMAIL, LEGAL_ENTITY_FOOTER):
+        assert marker in text_body
+        assert text_body.index(CODE) < text_body.index(marker)
     assert re.search(r'\d', text_body[:text_body.index(CODE)]) is None
     assert re.findall(r'\d+', text_body)[0] == CODE
 
-    assert CODE in visible_html and 'Go2China' in visible_html and directmail.SUPPORT_EMAIL in visible_html
-    assert visible_html.index(CODE) < visible_html.index('Go2China')
-    assert visible_html.index(CODE) < visible_html.index(directmail.SUPPORT_EMAIL)
+    assert 'Go To China' in visible_html[:visible_html.index(CODE)]
+    for marker in ('Go2China', '10', 'go2china.space', directmail.SUPPORT_EMAIL, LEGAL_ENTITY_FOOTER):
+        assert marker in visible_html
+        assert visible_html.index(CODE) < visible_html.index(marker)
     assert re.search(r'\d', visible_html[:visible_html.index(CODE)]) is None
     assert re.findall(r'\d+', visible_html)[0] == CODE
     assert re.findall(r'\d+', re.sub(r'\s+', '', visible_html))[0] == CODE
-    assert html_body.index(CODE) < html_body.index('Go2China')
-    assert html_body.index(CODE) < html_body.index(directmail.SUPPORT_EMAIL)
+    for marker in ('Go2China', 'go2china.space', directmail.SUPPORT_EMAIL, LEGAL_ENTITY_FOOTER):
+        assert html_body.index(CODE) < html_body.index(marker)
 
 
 @pytest.mark.parametrize('language', ALL_LANGUAGES)
-def test_html_and_text_dual_channel_strict_inline_zero_external_compliance(language):
+def test_html_and_text_dual_channel_compact_strict_inline_zero_external_compliance(language):
     recorder = Recorder()
     mailer(recorder).send_code(EMAIL, CODE, language)
     params = recorder.params()
@@ -117,23 +159,32 @@ def test_html_and_text_dual_channel_strict_inline_zero_external_compliance(langu
     text_body = params['TextBody']
     lower_html = html_body.lower()
 
-    # 100% inline CSS only; zero external images/resources; zero links; zero JS; ClickTrace off.
+    # 100% inline CSS only; zero external images/resources; zero links; zero JS; ClickTrace off; no List-Unsubscribe.
     assert 'style="' in html_body
     assert '<style' not in lower_html and '<link' not in lower_html
+    assert '<table' not in lower_html
     assert '<img' not in lower_html and '<svg' not in lower_html
     assert re.search(r'<a\b', lower_html) is None and 'href=' not in lower_html
     assert '<script' not in lower_html and 'javascript:' not in lower_html
     assert re.search(r'\bon[a-z]+\s*=', lower_html) is None
-    for forbidden in ('http://', 'https://', 'url('):
+    for forbidden in ('http://', 'https://', 'url(', 'list-unsubscribe'):
         assert forbidden not in lower_html and forbidden not in text_body.lower()
-    assert params['ClickTrace'] == '0' and 'TagName' not in params
+    assert params['ClickTrace'] == '0'
+    for forbidden_param in ('TagName', 'UnSubscribeLinkType', 'UnSubscribeFilterLevel', 'Headers'):
+        assert forbidden_param not in params
 
-    # Go2China warm cream/ivory card palette + monospace code box + 10-minute label + official support address.
+    # Go2China warm cream/ivory card palette + monospace code box + 10-minute label + official support & entity footer.
     for token in ('#FAF6EF', '#FFFFFF', '#E4DACB', '#C0352B', '#1F1A15', 'monospace', 'font-weight:700'):
         assert token in html_body
     assert '10' in html_body and '10' in text_body
     assert 'admin@go2china.space' in html_body and 'admin@go2china.space' in text_body
-    assert len(html_body.encode('utf-8')) < 80 * 1024
+    assert LEGAL_ENTITY_FOOTER in html_body and LEGAL_ENTITY_FOOTER in text_body
+
+    # Compact HTML footprint & healthy HTML-to-Text byte ratio (baseline was 3010-3290 B / 5.3x-9.5x).
+    html_bytes = len(html_body.encode('utf-8'))
+    text_bytes = len(text_body.encode('utf-8'))
+    assert html_bytes < 2200
+    assert html_bytes / text_bytes < 5.0
 
 
 @pytest.mark.parametrize('language', ALL_LANGUAGES)
@@ -154,7 +205,45 @@ def test_one_wording_covers_sign_in_password_setup_and_link(language):
     }[language]
     for surface in (text_body, html_text):
         assert all(word in surface for word in words)
-    assert 'sign-in code' not in directmail.SUBJECTS[language] + text_body and '登录验证码' not in text_body
+    for surface in (directmail.SUBJECTS[language], text_body, html_text):
+        assert 'sign-in code' not in surface.lower() and '登录验证码' not in surface
+
+
+def test_verification_email_templates_are_pure_immutable_and_decoupled_from_transport():
+    # Pure module check: zero httpx / DirectMail / network transport imports so Plan B (Resend) can reuse cleanly.
+    source_path = Path(verification_email_templates.__file__)
+    tree = ast.parse(source_path.read_text(encoding='utf-8'))
+    imported = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            imported.update(alias.name.split('.')[0] for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            imported.add(node.module.split('.')[0])
+    assert imported <= {'dataclasses', 'html', 're'}
+
+    rendered = build_verification_email(CODE, 'zh-CN')
+    assert type(rendered) is RenderedVerificationEmail
+    assert tuple(f.name for f in fields(RenderedVerificationEmail)) == (
+        'subject', 'text_body', 'html_body', 'support_email', 'reply_to_alias',
+    )
+    assert rendered.subject == EXPECTED_SUBJECTS['zh']
+    assert rendered.text_body == verification_email_templates.render_text_body(CODE, 'zh')
+    assert rendered.html_body == verification_email_templates.render_html_body(CODE, 'zh')
+    assert rendered.support_email == 'admin@go2china.space'
+    assert rendered.reply_to_alias == 'Go To China'
+    assert ALIYUN_REPLY_ADDRESS_RE.fullmatch(rendered.support_email) is not None
+    assert len(rendered.reply_to_alias) < 15 and re.search(r'\d', rendered.reply_to_alias) is None
+    with pytest.raises(FrozenInstanceError):
+        rendered.subject = 'mutated'
+
+    # Backwards-compatible re-exports on cj_auth.directmail stay wired to the exact same objects.
+    assert directmail.TEMPLATES is verification_email_templates.TEMPLATES
+    assert directmail.SUBJECTS is verification_email_templates.SUBJECTS
+    assert directmail.BODIES is verification_email_templates.BODIES
+    assert directmail.build_verification_email is verification_email_templates.build_verification_email
+    assert directmail.normalize_language is verification_email_templates.normalize_language
+    assert directmail.render_text_body is verification_email_templates.render_text_body
+    assert directmail.render_html_body is verification_email_templates.render_html_body
 
 
 @pytest.mark.parametrize('raw_language,expected', [
@@ -170,12 +259,13 @@ def test_one_wording_covers_sign_in_password_setup_and_link(language):
 ])
 def test_language_normalization_and_unknown_fallback_to_en(raw_language, expected):
     assert directmail.normalize_language(raw_language) == expected
+    rendered = build_verification_email(CODE, raw_language)
     recorder = Recorder()
     mailer(recorder).send_code(EMAIL, CODE, raw_language)
     params = recorder.params()
-    assert params['Subject'] == directmail.SUBJECTS[expected]
-    assert params['TextBody'] == directmail.render_text_body(CODE, expected)
-    assert params['HtmlBody'] == directmail.render_html_body(CODE, expected)
+    assert params['Subject'] == directmail.SUBJECTS[expected] == rendered.subject
+    assert params['TextBody'] == directmail.render_text_body(CODE, expected) == rendered.text_body
+    assert params['HtmlBody'] == directmail.render_html_body(CODE, expected) == rendered.html_body
 
 
 def test_signature_matches_the_official_sample():
@@ -200,12 +290,22 @@ def test_one_signed_single_send_mail_to_singapore(language):
     assert 'authorization' not in request.headers and 'cookie' not in request.headers
     params = recorder.params()
     signature = params.pop('Signature')
-    assert set(params) == {'Action', 'AccountName', 'AddressType', 'ReplyToAddress', 'ClickTrace', 'ToAddress',
-                           'FromAlias', 'Subject', 'HtmlBody', 'TextBody', 'Format', 'Version', 'AccessKeyId',
-                           'SignatureMethod', 'SignatureVersion', 'SignatureNonce', 'Timestamp', 'RegionId'}
+    assert set(params) == {
+        'Action', 'AccountName', 'AddressType', 'ReplyToAddress', 'ReplyAddress', 'ReplyAddressAlias',
+        'ClickTrace', 'ToAddress', 'FromAlias', 'Subject', 'HtmlBody', 'TextBody', 'Format', 'Version',
+        'AccessKeyId', 'SignatureMethod', 'SignatureVersion', 'SignatureNonce', 'Timestamp', 'RegionId',
+    }
     assert params['Action'] == 'SingleSendMail' and params['Version'] == '2015-11-23'
     assert params['RegionId'] == 'ap-southeast-1' and params['Format'] == 'JSON'
-    assert params['AccountName'] == SENDER and params['AddressType'] == '1' and params['ReplyToAddress'] == 'false'
+    assert params['AccountName'] == SENDER and params['AddressType'] == '1'
+    # Official DirectMail SingleSendMail safety: ReplyToAddress='false' avoids requiring a console-verified reply-to
+    # on AccountName (404 InvalidMailAddressReplyName.Malformed), while ReplyAddress + ReplyAddressAlias supply the
+    # per-request Reply-To header within Aliyun's documented format/length rules.
+    assert params['ReplyToAddress'] == 'false'
+    assert params['ReplyAddress'] == directmail.SUPPORT_EMAIL
+    assert ALIYUN_REPLY_ADDRESS_RE.fullmatch(params['ReplyAddress']) is not None
+    assert params['ReplyAddressAlias'] == REPLY_TO_ALIAS == 'Go To China'
+    assert len(params['ReplyAddressAlias']) < 15 and re.search(r'\d', params['ReplyAddressAlias']) is None
     assert params['ClickTrace'] == '0'
     assert params['ToAddress'] == EMAIL and params['FromAlias'] == 'Go2China'
     assert params['Subject'] == directmail.SUBJECTS[language]
