@@ -47,6 +47,7 @@ public struct LioV4PureShowCardView: View {
 
     @Environment(\.dismiss) private var dismiss
     @State private var highContrast = true
+    @State private var notificationSuppressionToken = UUID()
 
     public init(
         content: LioV4PureShowCardContent,
@@ -137,6 +138,13 @@ public struct LioV4PureShowCardView: View {
                 }
             }
             .accessibilityIdentifier("lio.v4.showcard.pure")
+        }
+        .lioV4BackgroundOcclusion()
+        .onAppear {
+            LioReminderPresentation.shared.beginPureShowCardSuppression(notificationSuppressionToken)
+        }
+        .onDisappear {
+            LioReminderPresentation.shared.endPureShowCardSuppression(notificationSuppressionToken)
         }
     }
 }

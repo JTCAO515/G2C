@@ -191,6 +191,7 @@ struct LioTripsView: View {
     @State private var listAttempt = 0
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.lioOpenOfflineEmergencyCard) private var openOfflineEmergencyCard
     private struct ListRead: Equatable {
         let attempt: Int
         let session: UUID?
@@ -209,14 +210,32 @@ struct LioTripsView: View {
     var body: some View {
         NavigationStack(path: $path) {
             VStack(alignment: .leading, spacing: 0) {
-                Text(language.text("Trips", "行程"))
-                    .font(LioTheme.display(.largeTitle))
-                    .foregroundStyle(LioTheme.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityAddTraits(.isHeader)
-                    .padding(.horizontal, 16)
-                    .padding(.top, 12)
-                    .padding(.bottom, 8)
+                HStack(alignment: .center, spacing: LioTheme.Spacing.sm) {
+                    Text(language.text("Trips", "行程"))
+                        .font(LioTheme.display(.largeTitle))
+                        .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                    Spacer(minLength: 8)
+                    if let openOfflineEmergencyCard {
+                        Button {
+                            openOfflineEmergencyCard()
+                        } label: {
+                            Image(systemName: "sos.circle")
+                                .font(.system(size: 20, weight: .regular))
+                                .foregroundStyle(LioGlassPalette.sos)
+                                .frame(width: 44, height: 44)
+                                .contentShape(Circle())
+                        }
+                        .buttonStyle(.plain)
+                        .lioFloatingSurface(Circle(), interactive: true, style: .clear)
+                        .accessibilityLabel(LioV4FocusCopy.emergencyTitle(language))
+                        .accessibilityIdentifier("lio.v4.trips.sos")
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 12)
+                .padding(.bottom, 8)
                 Group {
                 if library != nil {
                     if listUnavailable {

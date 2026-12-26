@@ -110,17 +110,26 @@ public struct LioV4TurnMetrics: Equatable, Sendable {
            ["status", "skeleton", "clarify", "clarification", "help", "emergency", "thinking"].contains(kind) {
             return false
         }
-        // Reject empty/whitespace-only text blocks when a text field is present without other structured payload.
-        if let text = payload["text"]?.stringValue {
-            let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-            if trimmed.isEmpty && payload.count == 1 {
+        // P1-5: Reject empty/whitespace-only or null `text`/`content` regardless of extra metadata keys
+        // (e.g. `{"block_id": "b1", "verified": true, "text": "   "}` MUST NOT pollute `T_useful` / `T_text`).
+        if let textVal = payload["text"] {
+            switch textVal {
+            case .null:
                 return false
+            case .string(let text) where text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty:
+                return false
+            default:
+                break
             }
         }
-        if let content = payload["content"]?.stringValue {
-            let trimmed = content.trimmingCharacters(in: .whitespacesAndNewlines)
-            if trimmed.isEmpty && payload.count == 1 {
+        if let contentVal = payload["content"] {
+            switch contentVal {
+            case .null:
                 return false
+            case .string(let content) where content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty:
+                return false
+            default:
+                break
             }
         }
         return true
@@ -163,16 +172,25 @@ public struct LioV4CursorIngestResult: Equatable, Sendable {
 
 public struct LioV4SnapshotReconcileResult: Equatable, Sendable {
     public let reconciledPreWindowEvents: [LioV4TurnWireEvent]
-    public let snapshotAppliedOrUpdated: [LioV4TurnWireEvent]
+    /// Events already applied whose contents were overwritten (e.g. tombstoned/redacted) by the snapshot.
+    public let snapshotOverwrittenEvents: [LioV4TurnWireEvent]
+    /// Brand-new sequence events added by the snapshot (never previously applied).
+    public let snapshotNewlyAppliedEvents: [LioV4TurnWireEvent]
     public let preWindowFailClosedTriggered: Bool
+
+    public var snapshotAppliedOrUpdated: [LioV4TurnWireEvent] {
+        snapshotOverwrittenEvents + snapshotNewlyAppliedEvents
+    }
 
     public init(
         reconciledPreWindowEvents: [LioV4TurnWireEvent],
-        snapshotAppliedOrUpdated: [LioV4TurnWireEvent],
+        snapshotOverwrittenEvents: [LioV4TurnWireEvent],
+        snapshotNewlyAppliedEvents: [LioV4TurnWireEvent],
         preWindowFailClosedTriggered: Bool
     ) {
         self.reconciledPreWindowEvents = reconciledPreWindowEvents
-        self.snapshotAppliedOrUpdated = snapshotAppliedOrUpdated
+        self.snapshotOverwrittenEvents = snapshotOverwrittenEvents
+        self.snapshotNewlyAppliedEvents = snapshotNewlyAppliedEvents
         self.preWindowFailClosedTriggered = preWindowFailClosedTriggered
     }
 }
@@ -225,7 +243,10 @@ public struct LioV4CursorReconciler: Equatable, Sendable {
             return LioV4CursorIngestResult()
         }
 
-        // Cross-platform pitfall #2: NEVER drop tombstones or redacted receipts on already-applied/buffered seqs!
+        // Cross-platform pitfall #2 + P1-5:
+        // - Already applied (`appliedIndexBySeq`): overwrite in-place AND emit via `overwrittenEvents` immediately!
+        // - Already buffered (`buffered`): overwrite in-place WITHOUT emitting early out-of-order so it is
+        //   delivered strictly once when the sequence gap closes (zero out-of-order double-delivery!).
         if event.tombstone || event.redacted {
             if let existingIdx = appliedIndexBySeq[event.seq] {
                 appliedEvents[existingIdx] = event
@@ -238,7 +259,7 @@ public struct LioV4CursorReconciler: Equatable, Sendable {
             if buffered[event.seq] != nil {
                 buffered[event.seq] = event
                 revocationOverwriteCount += 1
-                return LioV4CursorIngestResult(overwrittenEvents: [event])
+                return LioV4CursorIngestResult(wasBufferedOutOfOrder: true)
             }
         }
 
@@ -278,7 +299,8 @@ public struct LioV4CursorReconciler: Equatable, Sendable {
         guard snapshot.turnId == turnId else {
             return LioV4SnapshotReconcileResult(
                 reconciledPreWindowEvents: [],
-                snapshotAppliedOrUpdated: [],
+                snapshotOverwrittenEvents: [],
+                snapshotNewlyAppliedEvents: [],
                 preWindowFailClosedTriggered: false
             )
         }
@@ -312,19 +334,20 @@ public struct LioV4CursorReconciler: Equatable, Sendable {
             }
         }
 
-        var updatedFromSnapshot: [LioV4TurnWireEvent] = []
+        var overwrittenFromSnapshot: [LioV4TurnWireEvent] = []
+        var newlyAppliedFromSnapshot: [LioV4TurnWireEvent] = []
         for ev in sortedSnapshotEvents {
             if let existingIdx = appliedIndexBySeq[ev.seq] {
                 if appliedEvents[existingIdx] != ev {
                     appliedEvents[existingIdx] = ev
-                    updatedFromSnapshot.append(ev)
+                    overwrittenFromSnapshot.append(ev)
                     if ev.tombstone || ev.redacted {
                         revocationOverwriteCount += 1
                     }
                 }
             } else {
                 appliedEvents.append(ev)
-                updatedFromSnapshot.append(ev)
+                newlyAppliedFromSnapshot.append(ev)
             }
             if ev.eventType.isTerminal {
                 terminalReached = true
@@ -342,7 +365,8 @@ public struct LioV4CursorReconciler: Equatable, Sendable {
 
         return LioV4SnapshotReconcileResult(
             reconciledPreWindowEvents: reconciledPreWindow,
-            snapshotAppliedOrUpdated: updatedFromSnapshot,
+            snapshotOverwrittenEvents: overwrittenFromSnapshot,
+            snapshotNewlyAppliedEvents: newlyAppliedFromSnapshot,
             preWindowFailClosedTriggered: triggerFailClosed
         )
     }
@@ -463,6 +487,60 @@ public struct LioV4SSELineParser: Sendable {
     }
 }
 
+/// Live raw-byte SSE framing decoder that preserves empty lines (`\n\n`, `\r\n\r\n`, `\r\r`),
+/// avoiding Foundation `AsyncBytes.lines` silently dropping blank lines and coalescing entire streams until EOF (P0-1).
+public struct LioV4SSEByteStreamDecoder: Sendable {
+    private var lineBytes: [UInt8] = []
+    private var sawCR: Bool = false
+    private var parser = LioV4SSELineParser()
+
+    public init() {}
+
+    public mutating func appendByte(_ byte: UInt8) -> [LioV4SSEParsedFrame] {
+        if byte == 0x0D { // '\r'
+            sawCR = true
+            return emitCurrentLine()
+        }
+        if byte == 0x0A { // '\n'
+            if sawCR {
+                // Second byte of CRLF; line was already emitted on CR.
+                sawCR = false
+                return []
+            }
+            return emitCurrentLine()
+        }
+        sawCR = false
+        lineBytes.append(byte)
+        return []
+    }
+
+    public mutating func appendBytes<S: Sequence>(_ bytes: S) -> [LioV4SSEParsedFrame] where S.Element == UInt8 {
+        var frames: [LioV4SSEParsedFrame] = []
+        for byte in bytes {
+            let emitted = appendByte(byte)
+            if !emitted.isEmpty {
+                frames.append(contentsOf: emitted)
+            }
+        }
+        return frames
+    }
+
+    public mutating func finish() -> [LioV4SSEParsedFrame] {
+        var frames: [LioV4SSEParsedFrame] = []
+        if !lineBytes.isEmpty {
+            frames.append(contentsOf: emitCurrentLine())
+        }
+        frames.append(contentsOf: parser.finish())
+        return frames
+    }
+
+    private mutating func emitCurrentLine() -> [LioV4SSEParsedFrame] {
+        let line = String(decoding: lineBytes, as: UTF8.self)
+        lineBytes.removeAll(keepingCapacity: true)
+        return parser.feed(line + "\n")
+    }
+}
+
 // MARK: - SSE v2 Transport & Streaming Client (Cases #06/#16/#24/#25/#28)
 
 public protocol LioV4SSETransport: Sendable {
@@ -549,7 +627,7 @@ public final class LioV4SSEClient: Sendable {
 
     public func executeTurn(
         request: LioV4TurnCreateRequest,
-        activeViewGeneration: @escaping @Sendable () async -> (viewId: String, activeRevision: Int),
+        activeViewGeneration: @escaping @Sendable () async -> (deviceAlias: String, viewId: String, activeRevision: Int),
         onDelivery: @escaping @Sendable (LioV4StreamDelivery) async -> Void,
         onStaleSession: (@Sendable () async -> Void)? = nil
     ) async throws -> LioV4TurnStreamResult {
@@ -575,7 +653,12 @@ public final class LioV4SSEClient: Sendable {
 
         @Sendable func resolveRoute() async -> LioV4ChunkRoute {
             let live = await activeViewGeneration()
-            guard live.viewId == request.view.viewId else {
+            guard live.deviceAlias == request.view.deviceAlias,
+                  live.viewId == request.view.viewId else {
+                return .droppedStaleView
+            }
+            // P0-3: Reject forged future or negative revisions strictly!
+            guard request.view.revision >= 0 && request.view.revision <= live.activeRevision else {
                 return .droppedStaleView
             }
             if request.view.revision < live.activeRevision {
@@ -683,14 +766,26 @@ public final class LioV4SSEClient: Sendable {
                         )
                     )
                 }
-                for ev in snapResult.snapshotAppliedOrUpdated {
+                for ev in snapResult.snapshotOverwrittenEvents {
                     metrics.recordAppliedEvent(ev, atMonoMs: nowMono)
                     let route = await resolveRoute()
                     await onDelivery(
                         LioV4StreamDelivery(
                             event: ev,
                             route: route,
-                            isRevocationOverwrite: ev.tombstone || ev.redacted,
+                            isRevocationOverwrite: true,
+                            metrics: metrics
+                        )
+                    )
+                }
+                for ev in snapResult.snapshotNewlyAppliedEvents {
+                    metrics.recordAppliedEvent(ev, atMonoMs: nowMono)
+                    let route = await resolveRoute()
+                    await onDelivery(
+                        LioV4StreamDelivery(
+                            event: ev,
+                            route: route,
+                            isRevocationOverwrite: false,
                             metrics: metrics
                         )
                     )
@@ -809,16 +904,19 @@ public final class LioV4URLSessionTransport: LioV4SSETransport, Sendable {
 
         return AsyncThrowingStream { continuation in
             let task = Task {
-                var parser = LioV4SSELineParser()
+                // P0-1: Read raw bytes preserving every empty line (`\n\n` / `\r\n\r\n`) so frames
+                // flush immediately upon arrival rather than being swallowed by `bytes.lines` until EOF!
+                var byteDecoder = LioV4SSEByteStreamDecoder()
                 do {
-                    for try await line in bytes.lines {
+                    for try await byte in bytes {
                         try Task.checkCancellation()
-                        for frame in parser.feed(line + "\n") {
+                        let frames = byteDecoder.appendByte(byte)
+                        for frame in frames {
                             let wire = try LioV4SSELineParser.decodeWireEvent(from: frame)
                             continuation.yield(wire)
                         }
                     }
-                    for frame in parser.finish() {
+                    for frame in byteDecoder.finish() {
                         let wire = try LioV4SSELineParser.decodeWireEvent(from: frame)
                         continuation.yield(wire)
                     }

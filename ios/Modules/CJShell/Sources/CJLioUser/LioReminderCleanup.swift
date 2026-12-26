@@ -63,18 +63,48 @@ import UserNotifications
 public final class LioReminderPresentation: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable {
     public static let shared = LioReminderPresentation()
 
+    private let suppressionLock = NSLock()
+    private var pureShowCardTokens: Set<UUID> = []
+
     /// Becomes the notification centre's delegate unless something else already is.
     @MainActor public static func install(_ center: UNUserNotificationCenter = .current()) {
         if center.delegate == nil { center.delegate = shared }
+    }
+
+    /// Reference-counted foreground banner suppression gate held while `LioV4PureShowCardView` is visible (P1-3).
+    @discardableResult
+    public func beginPureShowCardSuppression(_ token: UUID = UUID()) -> UUID {
+        suppressionLock.lock()
+        pureShowCardTokens.insert(token)
+        suppressionLock.unlock()
+        return token
+    }
+
+    public func endPureShowCardSuppression(_ token: UUID) {
+        suppressionLock.lock()
+        pureShowCardTokens.remove(token)
+        suppressionLock.unlock()
+    }
+
+    public var isSuppressingForegroundBanners: Bool {
+        suppressionLock.lock()
+        let active = !pureShowCardTokens.isEmpty
+        suppressionLock.unlock()
+        return active
     }
 
     static func showsInForeground(_ identifier: String) -> Bool {
         identifier.hasPrefix(LioAttractionReminderItem.prefix)
     }
 
+    func foregroundPresentationOptions(for identifier: String) -> UNNotificationPresentationOptions {
+        guard !isSuppressingForegroundBanners else { return [] }
+        return Self.showsInForeground(identifier) ? [.banner, .list, .sound] : []
+    }
+
     public func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification)
         async -> UNNotificationPresentationOptions {
-        Self.showsInForeground(notification.request.identifier) ? [.banner, .list, .sound] : []
+        foregroundPresentationOptions(for: notification.request.identifier)
     }
 
     /// A reminder opened from the notification: the trip home shows its card (A-8). The app may be starting from this

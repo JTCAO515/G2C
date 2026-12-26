@@ -32,15 +32,16 @@ public enum LioV4FocusCopy {
     public static func capsuleTitle(for frame: LioV4FocusFrame, language: LioLanguage) -> String {
         switch frame.capsuleKind {
         case .previewCity(let cityName):
+            let displayCity = localizedCityDisplay(cityKeyOrName: cityName, language: language)
             return pick(
                 language,
-                en: "\(cityName) · Preview only",
-                zh: "\(cityName) · 仅预览",
-                fr: "\(cityName) · Aperçu seul",
-                ja: "\(cityName) · プレビューのみ",
-                ru: "\(cityName) · Только просмотр",
-                es: "\(cityName) · Solo vista previa",
-                ko: "\(cityName) · 미리보기만"
+                en: "\(displayCity) · Preview only",
+                zh: "\(displayCity) · 仅预览",
+                fr: "\(displayCity) · Aperçu seul",
+                ja: "\(displayCity) · プレビューのみ",
+                ru: "\(displayCity) · Только просмотр",
+                es: "\(displayCity) · Solo vista previa",
+                ko: "\(displayCity) · 미리보기만"
             )
 
         case .viewedMenu(let venueName, let dishCount):
@@ -189,6 +190,140 @@ public enum LioV4FocusCopy {
             ru: "Показаны только категории текущей задачи. Личные детали скрыты.",
             es: "Solo se muestran categorías de esta tarea. Los detalles privados permanecen ocultos.",
             ko: "현재 작업 범주만 표시되며 민감한 개인 내용은 숨겨집니다."
+        )
+    }
+
+    // MARK: Canonical City Key -> 7-Language Display & Disambiguation Option Copy (P1-2)
+
+    public static func localizedCityDisplay(cityKeyOrName: String, language: LioLanguage) -> String {
+        switch cityKeyOrName {
+        case "CN_110000":
+            return pick(language, en: "Beijing", zh: "北京", fr: "Pékin", ja: "北京", ru: "Пекин", es: "Pekín", ko: "베이징")
+        case "CN_310000":
+            return pick(language, en: "Shanghai", zh: "上海", fr: "Shanghai", ja: "上海", ru: "Шанхай", es: "Shanghái", ko: "상하이")
+        case "CN_440100":
+            return pick(language, en: "Guangzhou", zh: "广州", fr: "Canton", ja: "広州", ru: "Гуанчжоу", es: "Cantón", ko: "광저우")
+        case "CN_440300":
+            return pick(language, en: "Shenzhen", zh: "深圳", fr: "Shenzhen", ja: "深セン", ru: "Шэньчжэнь", es: "Shenzhen", ko: "선전")
+        case "CN_510100":
+            return pick(language, en: "Chengdu", zh: "成都", fr: "Chengdu", ja: "成都", ru: "Чэнду", es: "Chengdu", ko: "청두")
+        case "CN_500000":
+            return pick(language, en: "Chongqing", zh: "重庆", fr: "Chongqing", ja: "重慶", ru: "Чунцин", es: "Chongqing", ko: "충칭")
+        case "CN_330100":
+            return pick(language, en: "Hangzhou", zh: "杭州", fr: "Hangzhou", ja: "杭州", ru: "Ханчжоу", es: "Hangzhou", ko: "항저우")
+        case "CN_320100":
+            return pick(language, en: "Nanjing", zh: "南京", fr: "Nankin", ja: "南京", ru: "Нанкин", es: "Nankín", ko: "난징")
+        case "CN_320500":
+            return pick(language, en: "Suzhou", zh: "苏州", fr: "Suzhou", ja: "蘇州", ru: "Сучжоу", es: "Suzhou", ko: "쑤저우")
+        case "CN_350200":
+            return pick(language, en: "Xiamen", zh: "厦门", fr: "Xiamen", ja: "アモイ", ru: "Сямэнь", es: "Xiamen", ko: "샤먼")
+        case "CN_370200":
+            return pick(language, en: "Qingdao", zh: "青岛", fr: "Qingdao", ja: "青島", ru: "Циндао", es: "Qingdao", ko: "칭다오")
+        case "CN_450300":
+            return pick(language, en: "Guilin", zh: "桂林", fr: "Guilin", ja: "桂林", ru: "Гуйлинь", es: "Guilin", ko: "구이린")
+        case "CN_530100":
+            return pick(language, en: "Kunming", zh: "昆明", fr: "Kunming", ja: "昆明", ru: "Куньмин", es: "Kunming", ko: "쿤밍")
+        case "CN_610100":
+            return pick(language, en: "Xi’an", zh: "西安", fr: "Xi’an", ja: "西安", ru: "Сиань", es: "Xi’an", ko: "시안")
+        default:
+            if cityKeyOrName.hasPrefix("CN_") {
+                return pick(
+                    language,
+                    en: "Current city",
+                    zh: "当前城市",
+                    fr: "Ville actuelle",
+                    ja: "現在の都市",
+                    ru: "Текущий город",
+                    es: "Ciudad actual",
+                    ko: "현재 도시"
+                )
+            }
+            return cityKeyOrName
+        }
+    }
+
+    public static func disambiguationOptionLabel(_ option: LioV4DisambiguationOption, language: LioLanguage) -> String {
+        switch option.title {
+        case .venue(let name):
+            return name
+        case let .listItem(ordinal, venueName):
+            return pick(
+                language,
+                en: "#\(ordinal) · \(venueName)",
+                zh: "第 \(ordinal) 家 · \(venueName)",
+                fr: "N° \(ordinal) · \(venueName)",
+                ja: "\(ordinal)番目 · \(venueName)",
+                ru: "№ \(ordinal) · \(venueName)",
+                es: "N.º \(ordinal) · \(venueName)",
+                ko: "\(ordinal)번 · \(venueName)"
+            )
+        case let .city(cityKey, displayName):
+            let resolved = (displayName?.isEmpty == false)
+                ? displayName!
+                : localizedCityDisplay(cityKeyOrName: cityKey, language: language)
+            return resolved
+        case let .switchToActiveCity(cityKey, displayName):
+            let resolved = (displayName?.isEmpty == false)
+                ? displayName!
+                : localizedCityDisplay(cityKeyOrName: cityKey, language: language)
+            return pick(
+                language,
+                en: "Use \(resolved)",
+                zh: "改看 \(resolved)",
+                fr: "Utiliser \(resolved)",
+                ja: "\(resolved) に切り替え",
+                ru: "Выбрать: \(resolved)",
+                es: "Usar \(resolved)",
+                ko: "\(resolved) 선택"
+            )
+        case .chooseAnotherBranch:
+            return pick(
+                language,
+                en: "Choose another branch",
+                zh: "改选其他分店",
+                fr: "Choisir une autre succursale",
+                ja: "別の支店を選ぶ",
+                ru: "Выбрать другой филиал",
+                es: "Elegir otra sucursal",
+                ko: "다른 지점 선택"
+            )
+        case .refreshOptions:
+            return pick(
+                language,
+                en: "Refresh options",
+                zh: "重新获取选项",
+                fr: "Actualiser les choix",
+                ja: "選択肢を更新",
+                ru: "Обновить варианты",
+                es: "Actualizar opciones",
+                ko: "옵션 새로 보기"
+            )
+        case .pickAnotherArea:
+            return pick(
+                language,
+                en: "Pick another area",
+                zh: "换个区域看看",
+                fr: "Choisir un autre quartier",
+                ja: "別のエリアを選ぶ",
+                ru: "Выбрать другой район",
+                es: "Elegir otra zona",
+                ko: "다른 지역 선택"
+            )
+        case .custom(let text):
+            return text
+        }
+    }
+
+    public static func emergencyMoreDirectoryTitle(_ language: LioLanguage) -> String {
+        pick(
+            language,
+            en: "Directory",
+            zh: "更多协助",
+            fr: "Annuaire",
+            ja: "連絡先一覧",
+            ru: "Справочник",
+            es: "Directorio",
+            ko: "더 보기"
         )
     }
 
@@ -363,7 +498,7 @@ public enum LioV4FocusCopy {
     public static func emergencyNumbersSection(_ language: LioLanguage) -> String {
         pick(
             language,
-            en: "China Emergency & Consular Numbers",
+            en: "Emergency numbers",
             zh: "中国紧急求助与领保电话",
             fr: "Numéros d’urgence en Chine",
             ja: "中国の緊急連絡先・領事保護",

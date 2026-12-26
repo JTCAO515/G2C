@@ -33,14 +33,20 @@ public extension EnvironmentValues {
 public struct LioV4OfflineEmergencyCardView: View {
     public let language: LioLanguage
     public let onDismiss: (() -> Void)?
+    private let moreDirectoryAction: (() -> Void)?
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var selectedShowCard: LioV4PureShowCardContent?
 
-    public init(language: LioLanguage, onDismiss: (() -> Void)? = nil) {
+    public init(
+        language: LioLanguage,
+        onDismiss: (() -> Void)? = nil,
+        moreDirectoryAction: (() -> Void)? = nil
+    ) {
         self.language = language
         self.onDismiss = onDismiss
+        self.moreDirectoryAction = moreDirectoryAction
     }
 
     public var body: some View {
@@ -67,12 +73,22 @@ public struct LioV4OfflineEmergencyCardView: View {
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("lio.v4.emergency.close")
                 }
+                if let moreDirectoryAction {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button(LioV4FocusCopy.emergencyMoreDirectoryTitle(language)) {
+                            moreDirectoryAction()
+                        }
+                        .frame(minHeight: 44)
+                        .accessibilityIdentifier("lio.v4.emergency.more-directory")
+                    }
+                }
             }
             .sheet(item: $selectedShowCard) { card in
                 LioV4PureShowCardView(content: card, language: language)
             }
             .accessibilityIdentifier("lio.v4.emergency.card")
         }
+        .lioV4BackgroundOcclusion()
     }
 
     private var instantOfflineHeader: some View {

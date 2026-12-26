@@ -261,7 +261,7 @@ import Testing
         _ = try await client.executeTurn(
             request: reqA,
             activeViewGeneration: { @MainActor in
-                (controller.viewId, controller.revision)
+                (controller.deviceAlias, controller.viewId, controller.revision)
             },
             onDelivery: { delivery in
                 await collector.append(delivery.event.seq, delivery.route)
@@ -508,10 +508,13 @@ import Testing
         #expect(ooo.wasBufferedOutOfOrder && rec.pendingBufferedSeqs == [4])
         #expect(rec.resumeAfterSeq == 2)
 
-        // Pitfall fix #2: Receiving a tombstone on buffered seq=4 MUST overwrite in-place and fire callback!
+        // Pitfall fix #2 + P1-5: Receiving a tombstone on buffered seq=4 overwrites IN-PLACE in buffer
+        // WITHOUT firing an out-of-order callback (zero double-delivery!).
         let e4Tomb = e4.asFailClosedTombstone()
         let tombOnBuffered = rec.ingest(e4Tomb)
-        #expect(tombOnBuffered.overwrittenEvents == [e4Tomb])
+        #expect(tombOnBuffered.wasBufferedOutOfOrder)
+        #expect(tombOnBuffered.overwrittenEvents.isEmpty)
+        #expect(tombOnBuffered.newlyApplied.isEmpty)
 
         // Pitfall fix #1: Reconnect MUST clear `_buffered` before resuming from after_seq=2!
         rec.prepareForReconnect()
@@ -694,7 +697,7 @@ import Testing
         let client = LioV4SSEClient(transport: transport, clock: clock)
         let result = try await client.executeTurn(
             request: req,
-            activeViewGeneration: { @MainActor in (controller.viewId, controller.revision) },
+            activeViewGeneration: { @MainActor in (controller.deviceAlias, controller.viewId, controller.revision) },
             onDelivery: { _ in }
         )
 
@@ -901,7 +904,7 @@ import Testing
         let client410 = LioV4SSEClient(transport: transport410, clock: ManualMonoClock(100))
         let res410 = try await client410.executeTurn(
             request: req,
-            activeViewGeneration: { @MainActor in (controller.viewId, controller.revision) },
+            activeViewGeneration: { @MainActor in (controller.deviceAlias, controller.viewId, controller.revision) },
             onDelivery: { await rec410.add($0) }
         )
         #expect(res410.snapshotFallbackCount == 1)
@@ -920,7 +923,7 @@ import Testing
         let clientStale = LioV4SSEClient(transport: transportStale, clock: ManualMonoClock(200))
         let resStale = try await clientStale.executeTurn(
             request: req,
-            activeViewGeneration: { @MainActor in (controller.viewId, controller.revision) },
+            activeViewGeneration: { @MainActor in (controller.deviceAlias, controller.viewId, controller.revision) },
             onDelivery: { _ in },
             onStaleSession: { @MainActor in controller.handleStaleSession() }
         )
@@ -1047,6 +1050,552 @@ import Testing
         } else {
             Issue.record("Expected missingBranchEvidence disambiguation")
         }
+    }
+
+    // MARK: - R1 P0-1: Real `URLProtocol` Integration Test (Streaming Before EOF, Last-Event-ID, 409, 410)
+
+    private final class MockV4URLProtocol: URLProtocol, @unchecked Sendable {
+        nonisolated(unsafe) static var handler: (@Sendable (URLRequest, URLProtocol, any URLProtocolClient) -> Void)?
+
+        override class func canInit(with request: URLRequest) -> Bool { true }
+        override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+
+        override func startLoading() {
+            guard let client, let handler = Self.handler else { return }
+            handler(request, self, client)
+        }
+
+        override func stopLoading() {}
+    }
+
+    @Test func p0_1RealURLProtocolStreamsSSEFramesBeforeEOFWithLastEventID409And410() async throws {
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [MockV4URLProtocol.self]
+        let session = URLSession(configuration: config)
+        let baseURL = URL(string: "https://v4-test.go2china.local")!
+        let transport = LioV4URLSessionTransport(baseURL: baseURL, session: session) { "test-token" }
+
+        final class RequestLog: @unchecked Sendable {
+            private let lock = NSLock()
+            var eventsCallCount = 0
+            var receivedLastEventIDs: [String?] = []
+            var receivedQueries: [String?] = []
+            var snapshotCount = 0
+            var eofGate = DispatchSemaphore(value: 0)
+
+            func recordEventsCall(lastEventId: String?, query: String?) -> Int {
+                lock.lock()
+                defer { lock.unlock() }
+                eventsCallCount += 1
+                receivedLastEventIDs.append(lastEventId)
+                receivedQueries.append(query)
+                return eventsCallCount
+            }
+
+            func recordSnapshot() {
+                lock.lock()
+                snapshotCount += 1
+                lock.unlock()
+            }
+        }
+
+        let log = RequestLog()
+        let deliveredSeqs = LockedSeqCollector()
+        let firstTwoArrivedBeforeEOF = LockedFlag()
+
+        MockV4URLProtocol.handler = { req, proto, client in
+            let path = req.url?.path ?? ""
+            let url = req.url ?? baseURL
+
+            if path.hasSuffix("/v2/turns") && req.httpMethod == "POST" {
+                let body = """
+                {"turn_id":"t_real","run_ref":"run_real","request_id":"req_real","episode_id":"ep_real","idempotent_replay":false,"focus_frame_id":"fid_real","focus_applied":true,"routed_to_origin_task":false,"active_view_revision":1,"active_focus_frame_id":"fid_real","status":"accepted","memory_epoch":1,"timing":{"accepted_mono_ms":10.0,"has_useful_output":false,"status_events_count":0,"verified_block_count":0}}
+                """
+                let resp = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "application/json"])!
+                client.urlProtocol(proto, didReceive: resp, cacheStoragePolicy: .notAllowed)
+                client.urlProtocol(proto, didLoad: Data(body.utf8))
+                client.urlProtocolDidFinishLoading(proto)
+                return
+            }
+
+            if path.hasSuffix("/v2/turns/t_real/events") {
+                let callIndex = log.recordEventsCall(
+                    lastEventId: req.value(forHTTPHeaderField: "Last-Event-ID"),
+                    query: req.url?.query
+                )
+                if callIndex == 1 {
+                    let resp = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "text/event-stream"])!
+                    client.urlProtocol(proto, didReceive: resp, cacheStoragePolicy: .notAllowed)
+                    // Send frame 1 (LF\n\n) and frame 2 (CRLF\r\n\r\n) on a background queue, then WAIT on eofGate!
+                    // Frame 1 & 2 MUST be parsed and delivered BEFORE urlProtocolDidFinishLoading fires!
+                    DispatchQueue.global().async {
+                        let f1 = "event: verified_block\nid: seq:1\ndata: {\"turn_id\":\"t_real\",\"seq\":1,\"event_type\":\"verified_block\",\"cursor\":\"seq:1\",\"tombstone\":false,\"redacted\":false,\"payload\":{\"text\":\"Live chunk 1\"}}\n\n"
+                        let f2 = "event: verified_block\r\nid: seq:2\r\ndata: {\"turn_id\":\"t_real\",\"seq\":2,\"event_type\":\"verified_block\",\"cursor\":\"seq:2\",\"tombstone\":false,\"redacted\":false,\"payload\":{\"text\":\"Live chunk 2\"}}\r\n\r\n"
+                        client.urlProtocol(proto, didLoad: Data(f1.utf8))
+                        client.urlProtocol(proto, didLoad: Data(f2.utf8))
+                        _ = log.eofGate.wait(timeout: .now() + 5)
+                        // Close stream early without terminal event to force reconnect with Last-Event-ID: seq:2!
+                        client.urlProtocolDidFinishLoading(proto)
+                    }
+                    return
+                } else {
+                    // Second call (reconnect with Last-Event-ID: seq:2) returns 410 CURSOR_EXPIRED!
+                    let errBody = #"{"error":{"code":"CURSOR_EXPIRED","min_retained_seq":3,"snapshot_url":"/v2/turns/t_real/snapshot"}}"#
+                    let resp = HTTPURLResponse(url: url, statusCode: 410, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "application/json"])!
+                    client.urlProtocol(proto, didReceive: resp, cacheStoragePolicy: .notAllowed)
+                    client.urlProtocol(proto, didLoad: Data(errBody.utf8))
+                    client.urlProtocolDidFinishLoading(proto)
+                    return
+                }
+            }
+
+            if path.hasSuffix("/v2/turns/t_real/snapshot") {
+                log.recordSnapshot()
+                let snapBody = """
+                {"turn_id":"t_real","run_ref":"run_real","episode_id":"ep_real","status":"completed","last_seq":3,"memory_epoch":2,"events":[{"turn_id":"t_real","seq":3,"event_type":"end","cursor":"seq:3","tombstone":false,"redacted":false,"payload":{"outcome":"done"}}],"timing":{"accepted_mono_ms":10.0,"has_useful_output":true,"status_events_count":0,"verified_block_count":2}}
+                """
+                let resp = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "application/json"])!
+                client.urlProtocol(proto, didReceive: resp, cacheStoragePolicy: .notAllowed)
+                client.urlProtocol(proto, didLoad: Data(snapBody.utf8))
+                client.urlProtocolDidFinishLoading(proto)
+                return
+            }
+
+            // 409 FOCUS_REVISION_CONFLICT check on a separate path
+            let resp = HTTPURLResponse(url: url, statusCode: 409, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "application/json"])!
+            client.urlProtocol(proto, didReceive: resp, cacheStoragePolicy: .notAllowed)
+            client.urlProtocol(proto, didLoad: Data(#"{"error":{"code":"FOCUS_REVISION_CONFLICT"}}"#.utf8))
+            client.urlProtocolDidFinishLoading(proto)
+        }
+        defer { MockV4URLProtocol.handler = nil }
+
+        let controller = LioV4FocusController(deviceAlias: "ios_u", accountScope: "acct:u", initialMemoryEpoch: 1)
+        _ = try controller.focusPreviewCity(episodeId: "ep_real", cityKey: "CN_440100", cityName: "广州")
+        let req = try controller.buildTurnCreatePayload(requestId: "req_real", locale: "zh", inputRef: "in_real")
+
+        let client = LioV4SSEClient(transport: transport, clock: ManualMonoClock(100))
+        let result = try await client.executeTurn(
+            request: req,
+            activeViewGeneration: { @MainActor in (controller.deviceAlias, controller.viewId, controller.revision) },
+            onDelivery: { delivery in
+                deliveredSeqs.append(delivery.event.seq)
+                if deliveredSeqs.snapshot() == [1, 2] {
+                    // Proves seq 1 & seq 2 flushed and decoded BEFORE EOF!
+                    firstTwoArrivedBeforeEOF.mark()
+                    log.eofGate.signal()
+                }
+            }
+        )
+
+        #expect(firstTwoArrivedBeforeEOF.value)
+        #expect(log.receivedLastEventIDs == [nil, "seq:2"])
+        #expect(log.receivedQueries == ["after_seq=0", "after_seq=2"])
+        #expect(log.snapshotCount == 1)
+        #expect(result.snapshotFallbackCount == 1)
+        #expect(result.finalMemoryEpoch == 2)
+        // Because epoch drifted 1 -> 2 and minSnapSeq == 3 > 1, pre-window seq 1 & 2 were fail-closed tombstoned!
+        #expect(result.appliedEvents.count == 3)
+        #expect(result.appliedEvents[0].tombstone && result.appliedEvents[0].payload == nil)
+        #expect(result.appliedEvents[1].tombstone && result.appliedEvents[1].payload == nil)
+        #expect(result.appliedEvents[2].eventType == .end)
+
+        // Verify real HTTP 409 FOCUS_REVISION_CONFLICT over URLSession transport
+        MockV4URLProtocol.handler = { req, proto, client in
+            let url = req.url ?? baseURL
+            let resp = HTTPURLResponse(url: url, statusCode: 409, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "application/json"])!
+            client.urlProtocol(proto, didReceive: resp, cacheStoragePolicy: .notAllowed)
+            client.urlProtocol(proto, didLoad: Data(#"{"error":{"code":"FOCUS_REVISION_CONFLICT"}}"#.utf8))
+            client.urlProtocolDidFinishLoading(proto)
+        }
+        await #expect(throws: LioV4ServerError.focusRevisionConflict) {
+            _ = try await transport.createTurn(req)
+        }
+    }
+
+    // MARK: - R1 P0-2: Zero Revoked Venue Name / Menu Category Residual on Revocation & TTL Expiry
+
+    @Test func p0_2RevocationAndMenuExpiryLeaveZeroResidualVenueNameOrCategory() throws {
+        let now = Self.fixedClockDate
+        let controller = LioV4FocusController(deviceAlias: "ios_u", accountScope: "acct:u", initialMemoryEpoch: 1)
+        _ = try controller.focusPreviewCity(episodeId: "ep_bj", cityKey: "CN_110000", cityName: "北京")
+
+        let secretVenue = "Rosewood Private Kitchen"
+        let secretBranch = "Rosewood Private Kitchen (Chaoyang)"
+        let handle = try #require(
+            LioV4MenuHandle(
+                handleId: "r_secret_rosewood",
+                venueId: "v_rosewood",
+                venueName: secretVenue,
+                branchLabel: secretBranch,
+                cityKey: "CN_110000",
+                cityDisplayName: "北京",
+                menuVersion: "M4",
+                dishes: [LioV4MenuDishRef(dishId: "d1", nameZH: "烤鸭", nameLocalized: "Roast Duck", allergenEvidence: .unknownRequiresStaffCheck)],
+                evidenceSource: .verifiedScan,
+                verificationStatus: .verified,
+                rootIDs: ["root_rosewood"],
+                ownerAccountScope: "acct:u",
+                renderedToUser: true,
+                createdAt: now
+            )
+        )
+        let attached = try #require(try controller.attachRenderedMenuHandle(handle))
+        // Leg displayName must NEVER store venueName!
+        #expect(attached.legs.first?.displayName == "北京")
+        #expect(attached.legs.first?.displayName != secretVenue)
+        #expect(attached.basis.preferenceCategories.contains(.allergenCheckNeeded))
+
+        // 1. Privacy revocation MUST switch `.inspect` -> `.preview`, clear `expiresAt`, strip venueName/branchLabel
+        //    from `capsuleKind`/`legs`/`basis.objectLabel`, and strip menu-introduced `.allergenCheckNeeded`!
+        controller.applyPrivacyRevocation(deniedRootIDs: ["root_rosewood"], newMemoryEpoch: 2)
+        let postRevoke = try #require(controller.activeFrame)
+        #expect(postRevoke.mode == .preview)
+        #expect(postRevoke.expiresAt == nil)
+        #expect(postRevoke.focusRefs.subject == nil)
+        #expect(postRevoke.memoryEpoch == 2)
+        #expect(postRevoke.capsuleKind == .previewCity(cityName: "北京"))
+        #expect(postRevoke.legs.allSatisfy { ($0.displayName ?? "").contains("Rosewood") == false })
+        #expect(postRevoke.basis.objectLabel == "北京")
+        #expect(!postRevoke.basis.preferenceCategories.contains(.allergenCheckNeeded))
+
+        // 2. Same zero-residual guarantee after 10-min TTL expiry!
+        let handle2 = try #require(
+            LioV4MenuHandle(
+                handleId: "r_ttl_venue",
+                venueId: "v_ttl",
+                venueName: "Secret Bistro TTL",
+                branchLabel: "Secret Bistro TTL Branch",
+                cityKey: "CN_440100",
+                cityDisplayName: "广州",
+                menuVersion: "M5",
+                dishes: [LioV4MenuDishRef(dishId: "d2", nameZH: "肠粉", nameLocalized: "Rice Roll", allergenEvidence: .unknownRequiresStaffCheck)],
+                evidenceSource: .verifiedScan,
+                verificationStatus: .verified,
+                ownerAccountScope: "acct:u",
+                renderedToUser: true,
+                createdAt: now
+            )
+        )
+        _ = try controller.attachRenderedMenuHandle(handle2)
+        #expect(controller.sweepExpiredMenuHandle(now: now.addingTimeInterval(601)))
+        let postTTL = try #require(controller.activeFrame)
+        #expect(postTTL.mode == .preview)
+        #expect(postTTL.expiresAt == nil)
+        #expect(postTTL.focusRefs.subject == nil)
+        #expect(postTTL.capsuleKind == .previewCity(cityName: "广州"))
+        #expect(postTTL.basis.objectLabel == "广州")
+        #expect(!postTTL.basis.preferenceCategories.contains(.allergenCheckNeeded))
+    }
+
+    // MARK: - R1 P0-3: Forged Future Revision Rejection & Post-Switch/Detach In-Place Revocation Overwrite
+
+    @Test func p0_3RejectsForgedFutureRevisionAndOverwritesRevocationsAcrossSwitchAndDetach() throws {
+        let controller = LioV4FocusController(deviceAlias: "ios_u", accountScope: "acct:u", initialMemoryEpoch: 1)
+        let frameA = try controller.focusPreviewCity(episodeId: "ep_A", cityKey: "CN_110000", cityName: "北京")
+        #expect(frameA.revision == 1)
+
+        // 1. Forged future revision (> revision), negative revision, and wrong deviceAlias MUST be dropped!
+        let forgedEv = try LioV4TurnWireEvent(turnId: "t_spoof", seq: 1, eventType: .verifiedBlock, payload: ["text": .string("Spoofed")])
+        #expect(controller.receiveStreamEvent(turnId: "t_spoof", originEpisodeId: "ep_X", originDeviceAlias: "ios_u", originViewId: frameA.viewId, originRevision: 999, event: forgedEv) == .droppedStaleView)
+        #expect(controller.receiveStreamEvent(turnId: "t_spoof", originEpisodeId: "ep_X", originDeviceAlias: "ios_u", originViewId: frameA.viewId, originRevision: -1, event: forgedEv) == .droppedStaleView)
+        #expect(controller.receiveStreamEvent(turnId: "t_spoof", originEpisodeId: "ep_X", originDeviceAlias: "web_other", originViewId: frameA.viewId, originRevision: 1, event: forgedEv) == .droppedStaleView)
+        #expect(controller.activeEpisodeEvents.isEmpty)
+        #expect(controller.originRoutedLog.isEmpty)
+
+        // 2. Plain chunk 1 arrives while on A (rev 1) -> lands in activeEpisodeEvents.
+        let ev1 = try LioV4TurnWireEvent(turnId: "t_A", seq: 1, eventType: .verifiedBlock, payload: ["text": .string("Secret hotel A")])
+        #expect(controller.receiveStreamEvent(turnId: "t_A", originEpisodeId: "ep_A", originDeviceAlias: "ios_u", originViewId: frameA.viewId, originRevision: 1, event: ev1) == .appliedToActiveFocus)
+
+        // User switches to B (rev 2); late chunk 2 of A lands in originRoutedLog.
+        _ = try controller.focusPreviewCity(episodeId: "ep_B", cityKey: "CN_440100", cityName: "广州")
+        let ev2 = try LioV4TurnWireEvent(turnId: "t_A", seq: 2, eventType: .receipt, payload: ["outcome": .string("SAVED"), "display_note": .string("Secret divorce note")])
+        #expect(controller.receiveStreamEvent(turnId: "t_A", originEpisodeId: "ep_A", originDeviceAlias: "ios_u", originViewId: frameA.viewId, originRevision: 1, event: ev2) == .routedToOriginTask(originEpisodeId: "ep_A"))
+
+        // User even detaches focus (`×` -> rev 3)!
+        controller.detachFocus()
+        #expect(controller.revision == 3)
+
+        // Now server sends revocation tombstone for (t_A, seq 1) and redacted receipt for (t_A, seq 2):
+        // BOTH activeEpisodeEvents AND originRoutedLog MUST be overwritten in-place -> ZERO residual prose!
+        let ev1Tomb = ev1.asFailClosedTombstone()
+        let ev2Redacted = ev2.asRedactedCommittedReceipt()
+        _ = controller.receiveStreamEvent(turnId: "t_A", originEpisodeId: "ep_A", originDeviceAlias: "ios_u", originViewId: frameA.viewId, originRevision: 1, event: ev1Tomb, isRevocationOverwrite: true)
+        _ = controller.receiveStreamEvent(turnId: "t_A", originEpisodeId: "ep_A", originDeviceAlias: "ios_u", originViewId: frameA.viewId, originRevision: 1, event: ev2Redacted, isRevocationOverwrite: true)
+
+        #expect(controller.activeEpisodeEvents.count == 1)
+        #expect(controller.activeEpisodeEvents[0].tombstone && controller.activeEpisodeEvents[0].payload == nil)
+        #expect(controller.originRoutedLog.count == 1)
+        #expect(controller.originRoutedLog[0].event.redacted)
+        #expect(controller.originRoutedLog[0].event.payload?["outcome"] == .string("SAVED"))
+        #expect(controller.originRoutedLog[0].event.payload?["display_note"] == nil)
+    }
+
+    // MARK: - R1 P1-1: `buildTurnCreatePayload` 409-Immunity, `focusTripSlot` Trip Switch & Complete `selectDisambiguationOption`
+
+    @Test func p1_1BuildTurnPayloadPrevents409TripSwitchInvalidatesHandlesAndDisambiguationUpdatesState() throws {
+        let now = Self.fixedClockDate
+        let controller = LioV4FocusController(deviceAlias: "ios_u", accountScope: "acct:u", initialMemoryEpoch: nil)
+
+        // 1. Empty focus -> buildTurnCreatePayload auto-mints rev 1 cleanly with memory_epoch = nil.
+        let req1 = try controller.buildTurnCreatePayload(requestId: "r1", locale: "zh", inputRef: "in1", now: now)
+        #expect(req1.view.revision == 1)
+        #expect(req1.memoryEpoch == nil)
+
+        // 2. Attach menu handle R on J1 (rev 2) + publish list L_J1 on J1.
+        _ = controller.publishDecisionList(
+            listId: "L_J1",
+            journeyId: "J1",
+            items: [LioV4DecisionSlotInput(itemRef: "i1", venueId: "v1", venueName: "V1", cityKey: "CN_110000")],
+            now: now
+        )
+        let handleJ1 = try #require(
+            LioV4MenuHandle(
+                handleId: "r_j1",
+                venueId: "v1",
+                venueName: "J1 Restaurant",
+                branchLabel: "Branch 1",
+                cityKey: "CN_110000",
+                cityDisplayName: "北京",
+                menuVersion: "M1",
+                dishes: [LioV4MenuDishRef(dishId: "d1", nameZH: "菜1", nameLocalized: "Dish 1")],
+                evidenceSource: .verifiedScan,
+                verificationStatus: .verified,
+                ownerAccountScope: "acct:u",
+                journeyId: "J1",
+                renderedToUser: true,
+                createdAt: now
+            )
+        )
+        _ = try controller.attachRenderedMenuHandle(handleJ1, episodeId: "ep_j1", journeyId: "J1")
+        let req2 = try controller.buildTurnCreatePayload(requestId: "r2", locale: "zh", inputRef: "in2", now: now)
+        #expect(req2.view.revision == 2)
+        #expect(req2.focusRefs.subject == "r_j1")
+
+        // 3. After R TTL expires (now + 601s), buildTurnCreatePayload MUST bump revision (2 -> 3) BEFORE returning!
+        let req3 = try controller.buildTurnCreatePayload(requestId: "r3", locale: "zh", inputRef: "in3", now: now.addingTimeInterval(601))
+        #expect(req3.view.revision == 3)
+        #expect(req3.focusRefs.subject == nil)
+
+        // 4. Switching journey J1 -> J2 in `focusTripSlot` MUST invalidate J1's R & L (never copy into J2)!
+        _ = try controller.attachRenderedMenuHandle(handleJ1, episodeId: "ep_j1", journeyId: "J1")
+        let j2Frame = try controller.focusTripSlot(
+            episodeId: "ep_j2",
+            journeyId: "J2",
+            cityKey: "CN_440100",
+            cityName: "广州",
+            dateSlotLabel: "12月28日晚",
+            now: now
+        )
+        #expect(j2Frame.journeyId == "J2")
+        #expect(j2Frame.focusRefs.subject == nil)
+        #expect(j2Frame.focusRefs.list == nil)
+        #expect(controller.decisionLists.snapshot(listId: "L_J1") == nil)
+
+        // 5. `selectDisambiguationOption` handles (a) R == nil venue choice AND (b) multi-list L choice!
+        let beforeSelectRev = controller.revision
+        controller.selectDisambiguationOption(
+            LioV4DisambiguationOption(id: "opt_v", title: .venue("Explicit Venue X"), venueId: "venue_x")
+        )
+        #expect(controller.revision == beforeSelectRev + 1)
+        #expect(controller.activeFrame?.focusRefs.selection == "venue_x")
+
+        _ = controller.publishDecisionList(
+            listId: "L_J2",
+            journeyId: "J2",
+            items: [
+                LioV4DecisionSlotInput(itemRef: "i_a", venueId: "v_gz_1", venueName: "点都德", cityKey: "CN_440100"),
+                LioV4DecisionSlotInput(itemRef: "i_b", venueId: "v_gz_2", venueName: "陶陶居", cityKey: "CN_440100"),
+            ],
+            now: now
+        )
+        let beforeListRev = controller.revision
+        controller.selectDisambiguationOption(
+            LioV4DisambiguationOption(id: "opt_list", title: .listItem(ordinal: 2, venueName: "陶陶居"), venueId: "v_gz_2", listId: "L_J2", ordinal: 2),
+            now: now
+        )
+        #expect(controller.revision == beforeListRev + 1)
+        #expect(controller.activeFrame?.focusRefs.list == "L_J2")
+        #expect(controller.activeFrame?.focusRefs.selection == "v_gz_2")
+    }
+
+    // MARK: - R1 P1-2: `LioV4ReferenceResolver` Validity Gate, `.thoseDishes` Conflicts & Multi-List Filtering
+
+    @Test func p1_2ReferenceResolverGatesValidityFirstChecksDishesConflictsAndFiltersMultiLists() throws {
+        let now = Self.fixedClockDate
+        let expiredHandle = try #require(
+            LioV4MenuHandle(
+                handleId: "r_exp",
+                venueId: "v_secret",
+                venueName: "Expired Secret Venue",
+                branchLabel: "Branch",
+                cityKey: "CN_110000",
+                menuVersion: "M1",
+                dishes: [LioV4MenuDishRef(dishId: "d1", nameZH: "菜", nameLocalized: "Dish")],
+                evidenceSource: .verifiedScan,
+                verificationStatus: .verified,
+                rootIDs: ["root_exp"],
+                ownerAccountScope: "acct:u",
+                journeyId: "J1",
+                renderedToUser: true,
+                createdAt: now.addingTimeInterval(-900) // Already expired!
+            )
+        )
+        let lists = LioV4DecisionListStore()
+
+        // 1. Expired/revoked/cross-account `R` MUST NEVER leak into disambiguation against explicitFocusedVenue!
+        let expiredRes = LioV4ReferenceResolver.resolve(
+            query: .thisVenue,
+            accountScope: "acct:u",
+            activeCityKey: "CN_110000",
+            activeJourneyId: "J1",
+            menuHandle: expiredHandle,
+            explicitFocusedVenue: (venueId: "v_explicit", venueName: "Active Venue B"),
+            decisionLists: lists,
+            now: now
+        )
+        #expect(expiredRes == .resolvedVenue(venueId: "v_explicit", venueName: "Active Venue B", fromHandleId: nil))
+
+        // 2. `.thoseDishes` catches BOTH `otherDeviceVenue` AND `missingBranchEvidence` conflicts!
+        let validNoBranch = try #require(
+            LioV4MenuHandle(
+                handleId: "r_nb",
+                venueId: "v_a",
+                venueName: "Venue A",
+                branchLabel: nil,
+                cityKey: "CN_110000",
+                menuVersion: "M2",
+                dishes: [LioV4MenuDishRef(dishId: "d1", nameZH: "菜", nameLocalized: "Dish")],
+                evidenceSource: .verifiedScan,
+                verificationStatus: .partialBranchMissing,
+                ownerAccountScope: "acct:u",
+                journeyId: "J1",
+                renderedToUser: true,
+                createdAt: now
+            )
+        )
+        if case .needsDisambiguation(let p) = LioV4ReferenceResolver.resolve(
+            query: .thoseDishes,
+            accountScope: "acct:u",
+            activeCityKey: "CN_110000",
+            activeJourneyId: "J1",
+            menuHandle: validNoBranch,
+            otherDeviceVenue: (venueId: "v_other", venueName: "Other Device Place"),
+            decisionLists: lists,
+            now: now
+        ) {
+            #expect(p.reason == .crossDeviceOtherVenue)
+        } else {
+            Issue.record("Expected crossDeviceOtherVenue for .thoseDishes")
+        }
+        if case .needsDisambiguation(let p) = LioV4ReferenceResolver.resolve(
+            query: .thoseDishes,
+            accountScope: "acct:u",
+            activeCityKey: "CN_110000",
+            activeJourneyId: "J1",
+            menuHandle: validNoBranch,
+            decisionLists: lists,
+            now: now
+        ) {
+            #expect(p.reason == .missingBranchEvidence)
+            #expect(p.secondOption.title == .chooseAnotherBranch)
+        } else {
+            Issue.record("Expected missingBranchEvidence for .thoseDishes")
+        }
+
+        // 3. Multi-list `.listOrdinal` filters by `activeJourneyId` AND `deniedRoots` (never leaks revoked venue or raw listId!).
+        var multiLists = LioV4DecisionListStore()
+        _ = multiLists.publishRenderedList(
+            listId: "L_denied",
+            ownerAccountScope: "acct:u",
+            journeyId: "J1",
+            items: [LioV4DecisionSlotInput(itemRef: "i1", venueId: "v_revoked", venueName: "Revoked Venue", cityKey: "CN_110000", itemRootIDs: ["root_denied"])],
+            now: now
+        )
+        _ = multiLists.publishRenderedList(
+            listId: "L_other_trip",
+            ownerAccountScope: "acct:u",
+            journeyId: "J_OLD",
+            items: [LioV4DecisionSlotInput(itemRef: "i2", venueId: "v_old", venueName: "Old Trip Venue", cityKey: "CN_110000")],
+            now: now
+        )
+        _ = multiLists.publishRenderedList(
+            listId: "L_valid_j1",
+            ownerAccountScope: "acct:u",
+            journeyId: "J1",
+            items: [LioV4DecisionSlotInput(itemRef: "i3", venueId: "v_clean", venueName: "Clean J1 Venue", cityKey: "CN_110000")],
+            now: now
+        )
+        let filtered = LioV4ReferenceResolver.resolve(
+            query: .listOrdinal(listId: nil, ordinal: 1),
+            accountScope: "acct:u",
+            activeCityKey: "CN_110000",
+            activeJourneyId: "J1",
+            menuHandle: nil,
+            decisionLists: multiLists,
+            deniedRoots: ["root_denied"],
+            now: now
+        )
+        if case .resolvedListSlot(let slot) = filtered {
+            #expect(slot.venueId == "v_clean")
+        } else {
+            Issue.record("Expected single clean J1 list slot after filtering deniedRoots & other journey")
+        }
+    }
+
+    // MARK: - R1 P1-5 & P2-3: Multi-Key Blank Text, Buffered Tombstone Single Delivery, Locale & Redacted Receipt Guard
+
+    @Test func p1_5AndP2_3BlankTextBufferedTombstoneSnapshotSplitLocaleValidationAndRedactedReceiptWhitelist() throws {
+        // 1. P1-5: Multi-key payload with whitespace `text` MUST NOT count toward T_useful / T_text!
+        var metrics = LioV4TurnMetrics(sentMonoMs: 100.0)
+        let blankMultiKey = try LioV4TurnWireEvent(
+            turnId: "t_blank",
+            seq: 1,
+            eventType: .verifiedBlock,
+            payload: ["block_id": .string("b1"), "verified": .bool(true), "text": .string("   \n\t  ")]
+        )
+        metrics.recordAppliedEvent(blankMultiKey, atMonoMs: 250.0)
+        #expect(metrics.tUsefulMs == nil)
+        #expect(metrics.tTextMs == nil)
+        #expect(metrics.verifiedBlockCount == 0)
+
+        // 2. P1-5: Buffered seq=3 overwritten by tombstone emits ZERO early callbacks and delivers ONCE when seq=2 arrives!
+        var rec = LioV4CursorReconciler(turnId: "t_buf", initialMemoryEpoch: 1)
+        let b1 = try LioV4TurnWireEvent(turnId: "t_buf", seq: 1, eventType: .verifiedBlock, payload: ["text": .string("1")])
+        let b2 = try LioV4TurnWireEvent(turnId: "t_buf", seq: 2, eventType: .verifiedBlock, payload: ["text": .string("2")])
+        let b3 = try LioV4TurnWireEvent(turnId: "t_buf", seq: 3, eventType: .verifiedBlock, payload: ["text": .string("3")])
+        #expect(rec.ingest(b1).newlyApplied.map(\.seq) == [1])
+        #expect(rec.ingest(b3).wasBufferedOutOfOrder)
+        let bufTomb = rec.ingest(b3.asFailClosedTombstone())
+        #expect(bufTomb.overwrittenEvents.isEmpty && bufTomb.newlyApplied.isEmpty)
+        let drained = rec.ingest(b2)
+        #expect(drained.newlyApplied.map(\.seq) == [2, 3])
+        #expect(drained.newlyApplied[1].tombstone && drained.newlyApplied[1].payload == nil)
+
+        // 3. P2-3: `locale` length validation (2...16) on `LioV4TurnCreateRequest`.
+        let view = try LioV4ViewGeneration(deviceAlias: "ios", viewId: "v1", revision: 1)
+        #expect(throws: LioV4ContractError.invalidField("locale")) {
+            _ = try LioV4TurnCreateRequest(requestId: "req1", episodeId: "ep1", mode: .preview, view: view, locale: "z", inputRef: "in1")
+        }
+        #expect(throws: LioV4ContractError.invalidField("locale")) {
+            _ = try LioV4TurnCreateRequest(requestId: "req2", episodeId: "ep1", mode: .preview, view: view, locale: String(repeating: "a", count: 17), inputRef: "in1")
+        }
+
+        // 4. P2-3: Decoding `receipt && redacted == true` strips non-whitelisted sensitive display fields!
+        let leakedWireJSON = Data(#"{"turn_id":"t_r","seq":1,"event_type":"receipt","cursor":"seq:1","tombstone":false,"redacted":true,"payload":{"action_id":"a1","outcome":"SAVED","journey_version":8,"leaked_secret":"Rosewood divorce note","hotel_name":"Rosewood"}}"#.utf8)
+        let decodedReceipt = try JSONDecoder().decode(LioV4TurnWireEvent.self, from: leakedWireJSON)
+        #expect(decodedReceipt.redacted)
+        #expect(decodedReceipt.payload?["outcome"] == .string("SAVED"))
+        #expect(decodedReceipt.payload?["action_id"] == .string("a1"))
+        #expect(decodedReceipt.payload?["leaked_secret"] == nil)
+        #expect(decodedReceipt.payload?["hotel_name"] == nil)
+        #expect(decodedReceipt.payload?["display_redacted"] == .bool(true))
+    }
+
+    private final class LockedSeqCollector: @unchecked Sendable {
+        private let lock = NSLock()
+        private var seqs: [Int] = []
+        func append(_ s: Int) { lock.lock(); seqs.append(s); lock.unlock() }
+        func snapshot() -> [Int] { lock.lock(); defer { lock.unlock() }; return seqs }
     }
 
     private final class LockedFlag: @unchecked Sendable {

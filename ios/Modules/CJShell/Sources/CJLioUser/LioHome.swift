@@ -1395,7 +1395,7 @@ public struct LioHome<MenuContent: View>: View {
             }
         }
         .overlay(alignment: .topTrailing) {
-            if showsTools && tab == .chat && chatControlsSuspended {
+            if chatControlsSuspended {
                 LioEmergencySupportButton(language: language, headerCircle: true) {
                     showsEmergencySupport = true
                 }
@@ -2318,10 +2318,10 @@ public struct LioHome<MenuContent: View>: View {
         .lioFloatingGroup()
     }
 
-    /// SOS keeps its rule: shown when the build has tools, and while the chat is suspended it is drawn above the page
-    /// instead (see `body`), so the header keeps an empty place of the same size.
+    /// SOS keeps its rule: always 1-tap reachable (even when `showsTools == false`) to open the zero-I/O
+    /// `LioV4OfflineEmergencyCardView`; while suspended, the undisabled root overlay draws it instead.
     @ViewBuilder private var chatRightControls: some View {
-        if showsTools && !chatControlsSuspended {
+        if !chatControlsSuspended {
             LioEmergencySupportButton(language: language, headerCircle: true) {
                 composerState.dismissKeyboard()
                 showsEmergencySupport = true

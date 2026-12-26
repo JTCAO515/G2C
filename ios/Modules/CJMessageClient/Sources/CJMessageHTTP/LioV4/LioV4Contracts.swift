@@ -473,6 +473,9 @@ public struct LioV4TurnCreateRequest: Equatable, Encodable, Sendable {
         guard !inputRef.isEmpty, inputRef.utf8.count <= 128 else {
             throw LioV4ContractError.invalidField("input_ref")
         }
+        guard (2...16).contains(locale.utf8.count) else {
+            throw LioV4ContractError.invalidField("locale")
+        }
         if let epoch = memoryEpoch, epoch < 0 {
             throw LioV4ContractError.invalidMemoryEpoch(epoch)
         }
@@ -775,7 +778,37 @@ public struct LioV4TurnWireEvent: Equatable, Codable, Sendable {
         self.cursor = cursor ?? "seq:\(seq)"
         self.tombstone = tombstone
         self.redacted = redacted
-        self.payload = payload
+        if eventType == .receipt && redacted, let rawPayload = payload {
+            self.payload = Self.sanitizeRedactedReceiptPayload(rawPayload)
+        } else {
+            self.payload = payload
+        }
+    }
+
+    /// Defense-in-depth whitelist filter for redacted receipts (`eventType == .receipt && redacted == true`),
+    /// stripping any non-authoritative sensitive display fields even if leaked on the wire (Case #28 / P2-3).
+    public static func sanitizeRedactedReceiptPayload(
+        _ payload: [String: LioV4JSONValue]
+    ) -> [String: LioV4JSONValue] {
+        let allowedKeys: Set<String> = [
+            "action_id",
+            "outcome",
+            "journey_id",
+            "journey_version",
+            "basis_id",
+            "committed_at",
+            "display_redacted",
+            "display_summary",
+        ]
+        var safe: [String: LioV4JSONValue] = [:]
+        for (key, value) in payload where allowedKeys.contains(key) {
+            safe[key] = value
+        }
+        safe["display_redacted"] = .bool(true)
+        if safe["display_summary"] == nil {
+            safe["display_summary"] = .string("[redacted by privacy fence]")
+        }
+        return safe
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -823,24 +856,7 @@ public struct LioV4TurnWireEvent: Equatable, Codable, Sendable {
 
     /// Preserves authoritative `SAVED` receipt fields while redacting withdrawn display fields (Case #28).
     public func asRedactedCommittedReceipt() -> LioV4TurnWireEvent {
-        let authoritativeKeys: Set<String> = [
-            "action_id",
-            "outcome",
-            "journey_id",
-            "journey_version",
-            "basis_id",
-            "committed_at",
-        ]
-        var safePayload: [String: LioV4JSONValue] = [:]
-        if let payload {
-            for key in authoritativeKeys {
-                if let val = payload[key] {
-                    safePayload[key] = val
-                }
-            }
-        }
-        safePayload["display_redacted"] = .bool(true)
-        safePayload["display_summary"] = .string("[redacted by privacy fence]")
+        let safePayload = Self.sanitizeRedactedReceiptPayload(payload ?? [:])
         return try! LioV4TurnWireEvent(
             turnId: turnId,
             seq: seq,

@@ -427,6 +427,8 @@ public struct LioV4MenuHandle: Equatable, Hashable, Sendable {
     public let venueName: String
     public let branchLabel: String?
     public let cityKey: String
+    /// Optional traveler-facing city name (NEVER the venue name!) used if focus falls back to city preview.
+    public let cityDisplayName: String?
     public let menuVersion: String
     public let dishes: [LioV4MenuDishRef]
     public let evidenceSource: LioV4MenuEvidenceSource
@@ -449,6 +451,7 @@ public struct LioV4MenuHandle: Equatable, Hashable, Sendable {
         venueName: String,
         branchLabel: String?,
         cityKey: String,
+        cityDisplayName: String? = nil,
         menuVersion: String,
         dishes: [LioV4MenuDishRef],
         evidenceSource: LioV4MenuEvidenceSource,
@@ -477,6 +480,8 @@ public struct LioV4MenuHandle: Equatable, Hashable, Sendable {
         self.venueName = venueName
         self.branchLabel = branchLabel
         self.cityKey = cityKey
+        let trimmedCity = cityDisplayName?.trimmingCharacters(in: .whitespacesAndNewlines)
+        self.cityDisplayName = (trimmedCity?.isEmpty == false && trimmedCity != venueName) ? trimmedCity : nil
         self.menuVersion = menuVersion
         self.dishes = dishes
         self.evidenceSource = evidenceSource
@@ -662,13 +667,46 @@ public struct LioV4MenuHandleStore: Equatable, Sendable {
 
 // MARK: - 2-Button Disambiguation & Safe Dining Proposal (spec §1.2, Cases #05/#06/#09)
 
+/// Typed semantic title for 2-button disambiguation options so the UI localizes across all 7 languages
+/// without hardcoded English strings or raw `CN_xxxxxx` codes (P1-2).
+public enum LioV4DisambiguationOptionTitle: Equatable, Hashable, Sendable {
+    case venue(String)
+    case listItem(ordinal: Int, venueName: String)
+    case city(cityKey: String, displayName: String?)
+    case chooseAnotherBranch
+    case refreshOptions
+    case pickAnotherArea
+    case switchToActiveCity(cityKey: String, displayName: String?)
+    case custom(String)
+}
+
 public struct LioV4DisambiguationOption: Equatable, Hashable, Identifiable, Sendable {
     public let id: String
+    public let title: LioV4DisambiguationOptionTitle
+    /// Non-empty fallback label for non-UI diagnostics; UI layers render `title` via `LioV4FocusCopy`.
     public let label: String
     public let venueId: String?
     public let handleId: String?
     public let listId: String?
     public let ordinal: Int?
+
+    public init(
+        id: String,
+        title: LioV4DisambiguationOptionTitle,
+        label: String? = nil,
+        venueId: String? = nil,
+        handleId: String? = nil,
+        listId: String? = nil,
+        ordinal: Int? = nil
+    ) {
+        self.id = id
+        self.title = title
+        self.label = label ?? Self.fallbackLabel(for: title)
+        self.venueId = venueId
+        self.handleId = handleId
+        self.listId = listId
+        self.ordinal = ordinal
+    }
 
     public init(
         id: String,
@@ -678,12 +716,28 @@ public struct LioV4DisambiguationOption: Equatable, Hashable, Identifiable, Send
         listId: String? = nil,
         ordinal: Int? = nil
     ) {
-        self.id = id
-        self.label = label
-        self.venueId = venueId
-        self.handleId = handleId
-        self.listId = listId
-        self.ordinal = ordinal
+        self.init(
+            id: id,
+            title: .custom(label),
+            label: label,
+            venueId: venueId,
+            handleId: handleId,
+            listId: listId,
+            ordinal: ordinal
+        )
+    }
+
+    private static func fallbackLabel(for title: LioV4DisambiguationOptionTitle) -> String {
+        switch title {
+        case .venue(let name): return name
+        case .listItem(_, let venueName): return venueName
+        case .city(let key, let name): return name ?? key
+        case .chooseAnotherBranch: return "choose_another_branch"
+        case .refreshOptions: return "refresh_options"
+        case .pickAnotherArea: return "pick_another_area"
+        case .switchToActiveCity(let key, let name): return name ?? key
+        case .custom(let text): return text
+        }
     }
 }
 
@@ -739,13 +793,17 @@ public enum LioV4ReferenceResolution: Equatable, Sendable {
 }
 
 /// Deterministic anaphora & conflict disambiguator enforcing spec §1.2:
-/// - Explicit selection > implicit back-reference (`R`)
-/// - Never silently guesses on conflict, multi-list ambiguity, cross-device venue, missing branch, city mismatch, or rank invalidation.
+/// - Validates `menuHandle.isValid(...)` FIRST so expired, revoked, cross-account, or wrong-trip `R`
+///   never leaks into any disambiguation option (P1-2).
+/// - Explicit selection > implicit back-reference (`R`).
+/// - Never silently guesses on conflict, multi-list ambiguity, cross-device venue, missing branch,
+///   city mismatch, or rank invalidation.
 public enum LioV4ReferenceResolver {
     public static func resolve(
         query: LioV4AnaphoraQuery,
         accountScope: String,
         activeCityKey: String?,
+        activeCityDisplayName: String? = nil,
         activeJourneyId: String?,
         menuHandle: LioV4MenuHandle?,
         otherDeviceVenue: (venueId: String, venueName: String)? = nil,
@@ -754,54 +812,67 @@ public enum LioV4ReferenceResolver {
         deniedRoots: Set<String> = [],
         now: Date = Date()
     ) -> LioV4ReferenceResolution {
+        // P1-2: Gate `R` strictly by validity BEFORE any conflict or disambiguation check!
+        let validHandle: LioV4MenuHandle? = {
+            guard let handle = menuHandle,
+                  handle.isValid(
+                    at: now,
+                    accountScope: accountScope,
+                    journeyId: activeJourneyId,
+                    deniedRoots: deniedRoots
+                  ) else {
+                return nil
+            }
+            return handle
+        }()
+
         switch query {
         case let .explicitVenue(venueId, venueName):
             // Explicit selection always wins over implicit handle.
             return .resolvedVenue(venueId: venueId, venueName: venueName, fromHandleId: nil)
 
         case .thisVenue:
-            if let explicit = explicitFocusedVenue, let handle = menuHandle, explicit.venueId != handle.venueId {
+            guard let handle = validHandle else {
+                if let explicit = explicitFocusedVenue {
+                    return .resolvedVenue(venueId: explicit.venueId, venueName: explicit.venueName, fromHandleId: nil)
+                }
+                return .unavailable(reason: "no_active_venue_handle")
+            }
+            if let explicit = explicitFocusedVenue, explicit.venueId != handle.venueId {
                 return .needsDisambiguation(
                     LioV4DisambiguationPrompt(
                         reason: .explicitVsImplicitConflict,
                         firstOption: LioV4DisambiguationOption(
                             id: "opt_explicit_\(explicit.venueId)",
-                            label: explicit.venueName,
+                            title: .venue(explicit.venueName),
                             venueId: explicit.venueId
                         ),
                         secondOption: LioV4DisambiguationOption(
                             id: "opt_handle_\(handle.venueId)",
-                            label: handle.venueName,
+                            title: .venue(handle.venueName),
                             venueId: handle.venueId,
                             handleId: handle.handleId
                         )
                     )
                 )
             }
-            if let other = otherDeviceVenue, let handle = menuHandle, other.venueId != handle.venueId {
+            if let other = otherDeviceVenue, other.venueId != handle.venueId {
                 return .needsDisambiguation(
                     LioV4DisambiguationPrompt(
                         reason: .crossDeviceOtherVenue,
                         firstOption: LioV4DisambiguationOption(
                             id: "opt_this_device_\(handle.venueId)",
-                            label: handle.venueName,
+                            title: .venue(handle.venueName),
                             venueId: handle.venueId,
                             handleId: handle.handleId
                         ),
                         secondOption: LioV4DisambiguationOption(
                             id: "opt_other_device_\(other.venueId)",
-                            label: other.venueName,
+                            title: .venue(other.venueName),
                             venueId: other.venueId
                         )
                     )
                 )
-            }
-            guard let handle = menuHandle,
-                  handle.isValid(at: now, accountScope: accountScope, journeyId: activeJourneyId, deniedRoots: deniedRoots) else {
-                if let explicit = explicitFocusedVenue {
-                    return .resolvedVenue(venueId: explicit.venueId, venueName: explicit.venueName, fromHandleId: nil)
-                }
-                return .unavailable(reason: "no_active_venue_handle")
             }
             if let activeCityKey, handle.cityKey != activeCityKey {
                 return .needsDisambiguation(
@@ -809,13 +880,13 @@ public enum LioV4ReferenceResolver {
                         reason: .cityMismatch,
                         firstOption: LioV4DisambiguationOption(
                             id: "opt_keep_handle_city",
-                            label: handle.venueName,
+                            title: .venue(handle.venueName),
                             venueId: handle.venueId,
                             handleId: handle.handleId
                         ),
                         secondOption: LioV4DisambiguationOption(
                             id: "opt_switch_active_city",
-                            label: activeCityKey
+                            title: .switchToActiveCity(cityKey: activeCityKey, displayName: activeCityDisplayName)
                         )
                     )
                 )
@@ -826,13 +897,13 @@ public enum LioV4ReferenceResolver {
                         reason: .missingBranchEvidence,
                         firstOption: LioV4DisambiguationOption(
                             id: "opt_confirm_branch_\(handle.venueId)",
-                            label: handle.venueName,
+                            title: .venue(handle.venueName),
                             venueId: handle.venueId,
                             handleId: handle.handleId
                         ),
                         secondOption: LioV4DisambiguationOption(
                             id: "opt_choose_other_branch",
-                            label: "Choose another branch"
+                            title: .chooseAnotherBranch
                         )
                     )
                 )
@@ -840,8 +911,7 @@ public enum LioV4ReferenceResolver {
             return .resolvedVenue(venueId: handle.venueId, venueName: handle.venueName, fromHandleId: handle.handleId)
 
         case .thoseDishes:
-            guard let handle = menuHandle,
-                  handle.isValid(at: now, accountScope: accountScope, journeyId: activeJourneyId, deniedRoots: deniedRoots) else {
+            guard let handle = validHandle else {
                 return .unavailable(reason: "menu_handle_expired_or_invalid")
             }
             if let explicit = explicitFocusedVenue, explicit.venueId != handle.venueId {
@@ -850,14 +920,32 @@ public enum LioV4ReferenceResolver {
                         reason: .explicitVsImplicitConflict,
                         firstOption: LioV4DisambiguationOption(
                             id: "opt_dishes_handle_\(handle.venueId)",
-                            label: handle.venueName,
+                            title: .venue(handle.venueName),
                             venueId: handle.venueId,
                             handleId: handle.handleId
                         ),
                         secondOption: LioV4DisambiguationOption(
                             id: "opt_stay_explicit_\(explicit.venueId)",
-                            label: explicit.venueName,
+                            title: .venue(explicit.venueName),
                             venueId: explicit.venueId
+                        )
+                    )
+                )
+            }
+            if let other = otherDeviceVenue, other.venueId != handle.venueId {
+                return .needsDisambiguation(
+                    LioV4DisambiguationPrompt(
+                        reason: .crossDeviceOtherVenue,
+                        firstOption: LioV4DisambiguationOption(
+                            id: "opt_dishes_this_device_\(handle.venueId)",
+                            title: .venue(handle.venueName),
+                            venueId: handle.venueId,
+                            handleId: handle.handleId
+                        ),
+                        secondOption: LioV4DisambiguationOption(
+                            id: "opt_dishes_other_device_\(other.venueId)",
+                            title: .venue(other.venueName),
+                            venueId: other.venueId
                         )
                     )
                 )
@@ -868,13 +956,30 @@ public enum LioV4ReferenceResolver {
                         reason: .cityMismatch,
                         firstOption: LioV4DisambiguationOption(
                             id: "opt_dishes_handle_city",
-                            label: handle.venueName,
+                            title: .venue(handle.venueName),
                             venueId: handle.venueId,
                             handleId: handle.handleId
                         ),
                         secondOption: LioV4DisambiguationOption(
                             id: "opt_clear_dishes_for_city",
-                            label: activeCityKey
+                            title: .switchToActiveCity(cityKey: activeCityKey, displayName: activeCityDisplayName)
+                        )
+                    )
+                )
+            }
+            if handle.hasMissingBranchEvidence {
+                return .needsDisambiguation(
+                    LioV4DisambiguationPrompt(
+                        reason: .missingBranchEvidence,
+                        firstOption: LioV4DisambiguationOption(
+                            id: "opt_dishes_confirm_branch_\(handle.venueId)",
+                            title: .venue(handle.venueName),
+                            venueId: handle.venueId,
+                            handleId: handle.handleId
+                        ),
+                        secondOption: LioV4DisambiguationOption(
+                            id: "opt_dishes_choose_other_branch",
+                            title: .chooseAnotherBranch
                         )
                     )
                 )
@@ -888,71 +993,129 @@ public enum LioV4ReferenceResolver {
             )
 
         case let .listOrdinal(explicitListId, ordinal):
-            let resolvedListId: String
             if let explicitListId {
-                resolvedListId = explicitListId
-            } else {
-                let activeIds = decisionLists.validListIds(for: accountScope, now: now)
-                if activeIds.count > 1 {
-                    let firstId = activeIds[activeIds.count - 1]
-                    let secondId = activeIds[activeIds.count - 2]
-                    let firstName = decisionLists.snapshot(listId: firstId)?.slot(at: ordinal)?.venueName ?? firstId
-                    let secondName = decisionLists.snapshot(listId: secondId)?.slot(at: ordinal)?.venueName ?? secondId
-                    return .needsDisambiguation(
-                        LioV4DisambiguationPrompt(
-                            reason: .multipleListsAmbiguous,
-                            firstOption: LioV4DisambiguationOption(
-                                id: "opt_list_\(firstId)_\(ordinal)",
-                                label: firstName.isEmpty ? firstId : firstName,
-                                listId: firstId,
-                                ordinal: ordinal
-                            ),
-                            secondOption: LioV4DisambiguationOption(
-                                id: "opt_list_\(secondId)_\(ordinal)",
-                                label: secondName.isEmpty ? secondId : secondName,
-                                listId: secondId,
-                                ordinal: ordinal
-                            )
-                        )
-                    )
+                if let snap = decisionLists.snapshot(listId: explicitListId),
+                   let boundJourney = snap.journeyId,
+                   let activeJourneyId,
+                   boundJourney != activeJourneyId {
+                    return .unavailable(reason: "list_journey_mismatch")
                 }
-                guard let only = activeIds.first else {
-                    return .unavailable(reason: "no_active_list")
-                }
-                resolvedListId = only
+                return resolveOneListSlot(
+                    listId: explicitListId,
+                    ordinal: ordinal,
+                    accountScope: accountScope,
+                    decisionLists: decisionLists,
+                    deniedRoots: deniedRoots,
+                    now: now
+                )
             }
 
-            switch decisionLists.resolveSlot(
-                listId: resolvedListId,
-                ordinal: ordinal,
-                accountScope: accountScope,
-                deniedRoots: deniedRoots,
-                now: now
-            ) {
-            case .valid(let slot):
-                return .resolvedListSlot(slot)
-            case .tombstoned(_, let reason):
-                if reason == .rankDenied {
-                    // Case #09: ranking invalidated by deleted root -> force re-pick, never silently use old B!
-                    return .needsDisambiguation(
-                        LioV4DisambiguationPrompt(
-                            reason: .rankInvalidatedRepick,
-                            firstOption: LioV4DisambiguationOption(
-                                id: "opt_refresh_search",
-                                label: "Refresh options"
-                            ),
-                            secondOption: LioV4DisambiguationOption(
-                                id: "opt_pick_new_area",
-                                label: "Pick another area"
-                            )
+            // Filter candidate lists by activeJourneyId AND validate slots against deniedRoots/provenance!
+            let matchingJourneyLists = decisionLists.validListIds(for: accountScope, now: now).filter { id in
+                guard let snap = decisionLists.snapshot(listId: id) else { return false }
+                if let activeJourneyId, let listJourney = snap.journeyId, listJourney != activeJourneyId {
+                    return false
+                }
+                return true
+            }
+            guard !matchingJourneyLists.isEmpty else {
+                return .unavailable(reason: "no_active_list")
+            }
+
+            var validCandidates: [(listId: String, slot: LioV4DecisionSlot)] = []
+            var sawRankDenied = false
+            var lastTombstoneReason: LioV4SlotInvalidationReason?
+
+            for id in matchingJourneyLists {
+                switch decisionLists.resolveSlot(
+                    listId: id,
+                    ordinal: ordinal,
+                    accountScope: accountScope,
+                    deniedRoots: deniedRoots,
+                    now: now
+                ) {
+                case .valid(let slot):
+                    validCandidates.append((listId: id, slot: slot))
+                case .tombstoned(_, let reason):
+                    if reason == .rankDenied { sawRankDenied = true }
+                    lastTombstoneReason = reason
+                case .notFound:
+                    break
+                }
+            }
+
+            if validCandidates.count >= 2 {
+                let first = validCandidates[validCandidates.count - 1]
+                let second = validCandidates[validCandidates.count - 2]
+                return .needsDisambiguation(
+                    LioV4DisambiguationPrompt(
+                        reason: .multipleListsAmbiguous,
+                        firstOption: LioV4DisambiguationOption(
+                            id: "opt_list_\(first.listId)_\(ordinal)",
+                            title: .listItem(ordinal: ordinal, venueName: first.slot.venueName),
+                            venueId: first.slot.venueId,
+                            listId: first.listId,
+                            ordinal: ordinal
+                        ),
+                        secondOption: LioV4DisambiguationOption(
+                            id: "opt_list_\(second.listId)_\(ordinal)",
+                            title: .listItem(ordinal: ordinal, venueName: second.slot.venueName),
+                            venueId: second.slot.venueId,
+                            listId: second.listId,
+                            ordinal: ordinal
                         )
                     )
-                }
-                return .unavailable(reason: reason.rawValue)
-            case .notFound:
-                return .unavailable(reason: "slot_not_found")
+                )
             }
+            if let only = validCandidates.first {
+                return .resolvedListSlot(only.slot)
+            }
+            if sawRankDenied {
+                return .needsDisambiguation(rankInvalidatedPrompt())
+            }
+            return .unavailable(reason: lastTombstoneReason?.rawValue ?? "slot_not_found")
         }
+    }
+
+    private static func resolveOneListSlot(
+        listId: String,
+        ordinal: Int,
+        accountScope: String,
+        decisionLists: LioV4DecisionListStore,
+        deniedRoots: Set<String>,
+        now: Date
+    ) -> LioV4ReferenceResolution {
+        switch decisionLists.resolveSlot(
+            listId: listId,
+            ordinal: ordinal,
+            accountScope: accountScope,
+            deniedRoots: deniedRoots,
+            now: now
+        ) {
+        case .valid(let slot):
+            return .resolvedListSlot(slot)
+        case .tombstoned(_, let reason):
+            if reason == .rankDenied {
+                return .needsDisambiguation(rankInvalidatedPrompt())
+            }
+            return .unavailable(reason: reason.rawValue)
+        case .notFound:
+            return .unavailable(reason: "slot_not_found")
+        }
+    }
+
+    private static func rankInvalidatedPrompt() -> LioV4DisambiguationPrompt {
+        LioV4DisambiguationPrompt(
+            reason: .rankInvalidatedRepick,
+            firstOption: LioV4DisambiguationOption(
+                id: "opt_refresh_search",
+                title: .refreshOptions
+            ),
+            secondOption: LioV4DisambiguationOption(
+                id: "opt_pick_new_area",
+                title: .pickAnotherArea
+            )
+        )
     }
 }
 

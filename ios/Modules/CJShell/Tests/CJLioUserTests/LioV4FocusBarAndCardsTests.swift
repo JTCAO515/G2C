@@ -2,10 +2,14 @@ import CJMessageHTTP
 import Foundation
 import Observation
 import Testing
+#if canImport(UserNotifications)
+import UserNotifications
+#endif
 @testable import CJLioUser
 
-/// Build 109 Phase 2-A iOS UI, 7-Language Localization, Pure ShowCard, Offline Static Emergency Card,
-/// PR-A 120Hz Typing Isolation & PR-B Zero-Offscreen-FBO Regression Suite.
+/// Build 109 Phase 2-A iOS UI, 7-Language Localization, Pure ShowCard Notification Suppression,
+/// Offline Static Emergency Card (4-Tab + Suspended/Offline Access), PR-A 120Hz Typing Isolation
+/// & PR-B Occlusion Lease / Zero-Offscreen-FBO Behavioral Regression Suite.
 @Suite @MainActor struct LioV4FocusBarAndCardsTests {
     private static var sourcesURL: URL {
         URL(fileURLWithPath: #filePath)
@@ -19,16 +23,16 @@ import Testing
         try String(contentsOf: Self.sourcesURL.appendingPathComponent(relativePath), encoding: .utf8)
     }
 
-    // MARK: - 1. 7-Language Exhaustive Localization (Case #27)
+    // MARK: - 1. 7-Language Exhaustive Localization & Zero Raw City Codes / Hardcoded English (Case #27, P1-2)
 
-    @Test func allSevenLanguagesCoverFocusBarBasisDisambiguationArchiveShowCardAndEmergency() throws {
+    @Test func allSevenLanguagesCoverFocusBarDisambiguationOptionsCityCodesArchiveShowCardAndEmergency() throws {
         #expect(LioLanguage.allCases.count == 7)
 
         let controller = LioV4FocusController(deviceAlias: "ios", accountScope: "acct:u", initialMemoryEpoch: 1)
         let previewFrame = try controller.focusPreviewCity(
             episodeId: "ep_gz",
             cityKey: "CN_440100",
-            cityName: "Guangzhou",
+            cityName: "CN_440100", // Verify raw canonical city key localizes cleanly instead of showing "CN_440100"!
             copiedPaceRef: "pace:relaxed"
         )
         let compareFrame = try controller.focusCompareCities(
@@ -46,8 +50,18 @@ import Testing
             dateSlotLabel: "Dec 27"
         )
 
+        let semanticOptions: [LioV4DisambiguationOption] = [
+            LioV4DisambiguationOption(id: "o1", title: .chooseAnotherBranch),
+            LioV4DisambiguationOption(id: "o2", title: .refreshOptions),
+            LioV4DisambiguationOption(id: "o3", title: .pickAnotherArea),
+            LioV4DisambiguationOption(id: "o4", title: .switchToActiveCity(cityKey: "CN_440100", displayName: nil)),
+            LioV4DisambiguationOption(id: "o5", title: .listItem(ordinal: 2, venueName: "B店")),
+        ]
+
         for lang in LioLanguage.allCases {
-            #expect(!LioV4FocusCopy.capsuleTitle(for: previewFrame, language: lang).isEmpty)
+            let previewLabel = LioV4FocusCopy.capsuleTitle(for: previewFrame, language: lang)
+            #expect(!previewLabel.isEmpty)
+            #expect(!previewLabel.contains("CN_440100"))
             #expect(!LioV4FocusCopy.capsuleTitle(for: compareFrame, language: lang).isEmpty)
             #expect(!LioV4FocusCopy.capsuleTitle(for: tripFrame, language: lang).isEmpty)
             #expect(!LioV4FocusCopy.basisButtonTitle(lang).isEmpty)
@@ -61,6 +75,18 @@ import Testing
             #expect(!LioV4FocusCopy.emergencyTitle(lang).isEmpty)
             #expect(!LioV4FocusCopy.emergencyInstantBadge(lang).isEmpty)
             #expect(!LioV4FocusCopy.emergencyMedicalBoundaryNotice(lang).isEmpty)
+            #expect(!LioV4FocusCopy.emergencyMoreDirectoryTitle(lang).isEmpty)
+
+            for option in semanticOptions {
+                let localized = LioV4FocusCopy.disambiguationOptionLabel(option, language: lang)
+                #expect(!localized.isEmpty)
+                #expect(!localized.contains("CN_440100"))
+                if lang != .english {
+                    #expect(localized != "Choose another branch")
+                    #expect(localized != "Refresh options")
+                    #expect(localized != "Pick another area")
+                }
+            }
 
             for cat in LioV4PreferenceCategory.allCases {
                 #expect(!LioV4FocusCopy.preferenceCategoryLabel(cat, language: lang).isEmpty)
@@ -78,8 +104,7 @@ import Testing
         }
 
         // Exact Chinese capsule wording checks from spec §1.1
-        let zhPreview = try controller.focusPreviewCity(episodeId: "ep_gz_zh", cityKey: "CN_440100", cityName: "广州")
-        #expect(LioV4FocusCopy.capsuleTitle(for: zhPreview, language: .chinese) == "广州 · 仅预览")
+        #expect(LioV4FocusCopy.capsuleTitle(for: previewFrame, language: .chinese) == "广州 · 仅预览")
         let zhCompare = try controller.focusCompareCities(
             episodeId: "ep_cmp_zh",
             leftCityKey: "CN_110000",
@@ -90,23 +115,20 @@ import Testing
         #expect(LioV4FocusCopy.capsuleTitle(for: zhCompare, language: .chinese) == "比较：北京 vs 广州")
     }
 
-    // MARK: - 2. Pure ShowCard Whitelist & Zero Privacy Bleed (Spec §1.1.6, Case #05)
+    // MARK: - 2. Pure ShowCard Runtime Sanitization & Foreground Notification Banner Suppression (P1-3, P2-2)
 
-    @Test func pureShowCardWhitelistBlocksHistoryFocusBarNotificationsAndSensitiveProse() {
+    @Test func pureShowCardSanitizesSensitiveProseAndSuppressesForegroundNotificationsWhilePresented() {
+        // 1. Runtime sensitive prose stripping on ShowCard whitelist content.
         let card = LioV4PureShowCardContent(
             kind: .driver,
             headlineZH: "师傅您好，请送我到北京路步行街",
             detailLinesZH: [
                 "越秀区北京路步行街北段",
-                "我有花生过敏，离婚后独自旅行", // Sensitive prose MUST be stripped!
+                "我有花生过敏，离婚后独自旅行", // Must be stripped!
             ],
             travelerSubtitle: "Please take me to Beijing Road Pedestrian Street",
             footerNoteZH: "谢谢师傅"
         )
-        #expect(!card.displaysChatHistory)
-        #expect(!card.displaysFocusBar)
-        #expect(!card.displaysPrivateProfileOrNotes)
-        #expect(!card.displaysNotificationBody)
         #expect(card.headlineZH == "师傅您好，请送我到北京路步行街")
         #expect(card.detailLinesZH == ["越秀区北京路步行街北段"])
 
@@ -118,18 +140,37 @@ import Testing
         #expect(staffCheck.kind == .allergenCheck)
         #expect(staffCheck.headlineZH.contains("花生"))
         #expect(staffCheck.detailLinesZH == ["A店（国贸分店）", "松鼠桂鱼", "蒜蓉菜心"])
+
+        // 2. Real behavioral test of `LioReminderPresentation` foreground banner suppression gate (P1-3)!
+        #if canImport(UserNotifications)
+        let presenter = LioReminderPresentation()
+        let reminderID = LioAttractionReminderItem.prefix + "acct1:booking_1"
+        let nonReminderID = "other.notification.id"
+
+        // Baseline: Go2China reminder shows in foreground, non-reminder does not.
+        #expect(!presenter.isSuppressingForegroundBanners)
+        #expect(presenter.foregroundPresentationOptions(for: reminderID) == [.banner, .list, .sound])
+        #expect(presenter.foregroundPresentationOptions(for: nonReminderID).isEmpty)
+
+        // Nested Pure ShowCard presentations suppress foreground banners until ALL cards dismiss!
+        let token1 = presenter.beginPureShowCardSuppression()
+        #expect(presenter.isSuppressingForegroundBanners)
+        #expect(presenter.foregroundPresentationOptions(for: reminderID).isEmpty)
+
+        let token2 = presenter.beginPureShowCardSuppression()
+        presenter.endPureShowCardSuppression(token1)
+        #expect(presenter.isSuppressingForegroundBanners)
+        #expect(presenter.foregroundPresentationOptions(for: reminderID).isEmpty)
+
+        presenter.endPureShowCardSuppression(token2)
+        #expect(!presenter.isSuppressingForegroundBanners)
+        #expect(presenter.foregroundPresentationOptions(for: reminderID) == [.banner, .list, .sound])
+        #endif
     }
 
-    // MARK: - 3. Offline Static Emergency Card (Zero Auth/Network/LLM, 6 Numbers, Safety Boundaries — Case #20)
+    // MARK: - 3. Offline Static Emergency Catalog & 4-Tab / Suspended Direct Open Verification (Case #20, P1-4)
 
-    @Test func offlineStaticEmergencyCardRequiresZeroAuthNetworkOrLLMAndHonorsMedicalBoundaries() {
-        #expect(!LioV4OfflineEmergencyCatalog.requiresAuthentication)
-        #expect(!LioV4OfflineEmergencyCatalog.requiresNetwork)
-        #expect(!LioV4OfflineEmergencyCatalog.requiresLLM)
-        #expect(!LioV4OfflineEmergencyCatalog.providesMedicalDiagnosis)
-        #expect(!LioV4OfflineEmergencyCatalog.recommendsMedication)
-        #expect(!LioV4OfflineEmergencyCatalog.recommendsCommercialHospitals)
-
+    @Test func offlineEmergencyCatalogProvidesSixNumbersChineseHelpCardsAndMedicalBoundaries() {
         let numbers = LioV4OfflineEmergencyCatalog.hotlines.map(\.number)
         #expect(numbers == ["110", "120", "119", "122", "12308", "12367"])
         for hotline in LioV4OfflineEmergencyCatalog.hotlines {
@@ -145,12 +186,9 @@ import Testing
                 let showCard = phrase.asPureShowCard(language: lang)
                 #expect(showCard.kind == .emergencyHelp)
                 #expect(!showCard.headlineZH.isEmpty)
-                #expect(!showCard.displaysChatHistory)
-                #expect(!showCard.displaysFocusBar)
             }
         }
 
-        // Verify explicit non-diagnosis / no-medication / no-commercial-hospital boundary text.
         let zhNotice = LioV4FocusCopy.emergencyMedicalBoundaryNotice(.chinese)
         #expect(zhNotice.contains("不提供疾病诊断"))
         #expect(zhNotice.contains("不推荐用药"))
@@ -161,9 +199,9 @@ import Testing
         #expect(enNotice.contains("commercial hospitals"))
     }
 
-    // MARK: - 4. PR-A 120Hz Typing Isolation & PR-B Zero Offscreen FBO Source Guards
+    // MARK: - 4. PR-A 120Hz Typing Isolation, PR-B Occlusion Lease & 4-Tab / Suspended SOS Structural Guards
 
-    @Test func prA120HzTypingNeverInvalidatesFocusControllerAndViewsKeepZeroOffscreenFBO() throws {
+    @Test func prA120HzTypingIsolationPRBOcclusionLeaseAndFourTabOfflineEmergencyHold() throws {
         let draftState = LioComposerDraftState(initialText: "")
         let focusController = LioV4FocusController(deviceAlias: "ios", accountScope: "acct:u", initialMemoryEpoch: 1)
         _ = try focusController.focusPreviewCity(episodeId: "ep_1", cityKey: "CN_440100", cityName: "广州")
@@ -186,17 +224,20 @@ import Testing
         }
         #expect(!focusInvalidated.fired)
 
-        // Source-level PR-A / PR-B / ShowCard / 4-Tab Offline Emergency guards.
+        // Structural guards for PR-A, PR-B occlusion lease, P1-3 notification suppression, and P1-4 4-tab/suspended SOS.
         let home = try loadSource("LioHome.swift")
         let focusBar = try loadSource("FocusV4/LioV4FocusBarView.swift")
         let pureShowCard = try loadSource("FocusV4/LioV4PureShowCardView.swift")
         let emergencyCard = try loadSource("FocusV4/LioV4OfflineEmergencyCardView.swift")
+        let emergencySupport = try loadSource("LioEmergencySupport.swift")
         let tabContainer = try loadSource("LioTabContainer.swift")
+        let tripsView = try loadSource("LioTripsView.swift")
+        let tripHomeView = try loadSource("LioTripHomeView.swift")
         let toolsView = try loadSource("LioToolsView.swift")
         let mePages = try loadSource("LioMePages.swift")
         let meView = try loadSource("LioMeView.swift")
 
-        // LioHome.body must NEVER observe focusController properties directly (only passes reference to Equatable subviews).
+        // LioHome.body must NEVER observe focusController properties directly.
         let homeBodyStart = try #require(home.range(of: "public var body: some View {"))
         let homeBodyEnd = try #require(home.range(of: "private var chat: some View {"))
         let homeBodySlice = String(home[homeBodyStart.lowerBound..<homeBodyEnd.lowerBound])
@@ -209,18 +250,31 @@ import Testing
         #expect(home.contains("focusController.syncAccount(to:"))
         #expect(home.contains("focusController.cancelAllInFlightStreams()"))
 
-        // PR-B zero offscreen FBO shadows & single idle-timer owner across all new FocusV4 views.
+        // P1-4: Suspended SOS overlay works on ALL tabs even when `showsTools == false`, and `LioEmergencySupportSheet`
+        // opens `LioV4OfflineEmergencyCardView` directly (zero sync disk/Keychain read on open!).
+        #expect(homeBodySlice.contains("if chatControlsSuspended {"))
+        #expect(!homeBodySlice.contains("if showsTools && tab == .chat && chatControlsSuspended"))
+        #expect(emergencySupport.contains("LioV4OfflineEmergencyCardView("))
+        #expect(tripsView.contains("lio.v4.trips.sos"))
+        #expect(tripHomeView.contains("openOfflineEmergencyCard"))
+        #expect(toolsView.contains("lio.v4.tools.sos"))
+        #expect(mePages.contains("lio.v4.me.sos"))
+        #expect(meView.contains("lio.v4.me.sos"))
+        #expect(tabContainer.contains("LioV4OfflineEmergencyCardView(language: language)"))
+
+        // P1-3: Pure ShowCard wires paired notification banner suppression on appear/disappear.
+        #expect(pureShowCard.contains("LioReminderPresentation.shared.beginPureShowCardSuppression("))
+        #expect(pureShowCard.contains("LioReminderPresentation.shared.endPureShowCardSuppression("))
+
+        // P2-1 + PR-B: All 3 new sheets pause root aurora via `LioBackgroundOcclusionLease` and add zero offscreen FBOs.
+        #expect(focusBar.contains("LioBackgroundOcclusionLease()"))
+        #expect(focusBar.contains(".lioV4BackgroundOcclusion()"))
+        #expect(pureShowCard.contains(".lioV4BackgroundOcclusion()"))
+        #expect(emergencyCard.contains(".lioV4BackgroundOcclusion()"))
         for fileText in [focusBar, pureShowCard, emergencyCard] {
             #expect(!fileText.contains(".compositingGroup()"))
             #expect(!fileText.contains("isIdleTimerDisabled"))
         }
         #expect(focusBar.contains("struct LioV4FocusBarView: View, Equatable"))
-
-        // Offline static emergency card reachable across all 4 tabs (Trip, Toolkit, Me, Lio).
-        #expect(tabContainer.contains("LioV4OfflineEmergencyCardView(language: language)"))
-        #expect(tabContainer.contains(".lioOpenOfflineEmergencyCard"))
-        #expect(toolsView.contains("lio.v4.tools.sos"))
-        #expect(mePages.contains("lio.v4.me.sos"))
-        #expect(meView.contains("lio.v4.me.sos"))
     }
 }

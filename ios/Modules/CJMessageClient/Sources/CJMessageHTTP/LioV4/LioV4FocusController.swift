@@ -161,6 +161,9 @@ public final class LioV4FocusController {
 
     /// History of all immutable frames issued under the current `viewId`, keyed by `revision`.
     @ObservationIgnored private var framesByRevision: [Int: LioV4FocusFrame] = [:]
+    /// Preference categories that were introduced solely by the currently attached menu handle `R`,
+    /// stripped immediately if `R` is revoked or expires (P0-2).
+    @ObservationIgnored private var menuDerivedCategories: Set<LioV4PreferenceCategory> = []
     /// In-flight SSE stream tasks cancelled immediately on account switch, sign-out, or `409 stale_session`.
     @ObservationIgnored private var inFlightStreamTasks: [UUID: Task<Void, Never>] = [:]
     @ObservationIgnored private let viewIdGenerator: @Sendable () -> String
@@ -303,6 +306,7 @@ public final class LioV4FocusController {
     }
 
     /// `[这趟 · 12月27日晚 ×]`
+    /// P1-1: Invalidates prior trip's `R` and `L` when switching `journeyId`, never copying `J1`'s handles into `J2`.
     @discardableResult
     public func focusTripSlot(
         episodeId: String,
@@ -311,12 +315,46 @@ public final class LioV4FocusController {
         cityName: String,
         dateSlotLabel: String,
         mode: LioV4FocusMode = .edit,
-        preferenceCategories: [LioV4PreferenceCategory] = []
+        preferenceCategories: [LioV4PreferenceCategory] = [],
+        now: Date = Date()
     ) throws -> LioV4FocusFrame {
+        let switchedJourney = (activeFrame?.journeyId != nil && activeFrame?.journeyId != journeyId)
+        if switchedJourney {
+            _ = menuHandles.invalidateOnTripChange()
+            menuDerivedCategories.removeAll()
+        }
+        decisionLists.invalidateForJourneyChange(activeJourneyId: journeyId)
+
+        let inheritedSubject: String? = {
+            guard !switchedJourney,
+                  let scope = boundAccountScope,
+                  let activeSubject = activeFrame?.focusRefs.subject,
+                  let handle = menuHandles.peekHandle(
+                    now: now,
+                    accountScope: scope,
+                    journeyId: journeyId,
+                    deniedRoots: deniedRoots
+                  ),
+                  handle.handleId == activeSubject else {
+                return nil
+            }
+            return activeSubject
+        }()
+
+        let inheritedList: String? = {
+            guard !switchedJourney,
+                  let listId = activeFrame?.focusRefs.list,
+                  let snap = decisionLists.snapshot(listId: listId),
+                  snap.journeyId == nil || snap.journeyId == journeyId else {
+                return nil
+            }
+            return listId
+        }()
+
         let leg = try LioV4FocusLeg(legNo: 1, cityKey: cityKey, displayName: cityName)
         let refs = try LioV4FocusRefs(
-            subject: activeFrame?.focusRefs.subject,
-            list: activeFrame?.focusRefs.list
+            subject: inheritedSubject,
+            list: inheritedList
         )
         return try transitionFocus(
             episodeId: episodeId,
@@ -361,23 +399,39 @@ public final class LioV4FocusController {
 
     /// `[刚看过 A 店 · 2 道菜 ×]`: attaches a rendered menu handle `R` onto a NEW immutable frame
     /// while preserving any rendered decision list `L` independently.
+    /// P0-2: `LioV4FocusLeg.displayName` stores ONLY a city display name (NEVER `registered.venueName`)
+    /// so privacy revocation or TTL expiry can never leak a revoked venue name back into the capsule or basis!
     @discardableResult
     public func attachRenderedMenuHandle(
         _ handle: LioV4MenuHandle,
         episodeId: String? = nil,
-        journeyId: String? = nil
+        journeyId: String? = nil,
+        cityDisplayName: String? = nil
     ) throws -> LioV4FocusFrame? {
         guard let registered = menuHandles.registerRenderedHandle(handle) else { return nil }
         let targetEpisode = episodeId ?? activeFrame?.episodeId ?? "ep_\(registered.handleId)"
-        let leg = try LioV4FocusLeg(legNo: 1, cityKey: registered.cityKey, displayName: registered.venueName)
+        let existingCityName = activeFrame?.legs.first(where: { $0.cityKey == registered.cityKey })?.displayName
+        let candidateCityName = cityDisplayName ?? registered.cityDisplayName ?? existingCityName
+        let safeCityName: String? = {
+            guard let trimmed = candidateCityName?.trimmingCharacters(in: .whitespacesAndNewlines),
+                  !trimmed.isEmpty,
+                  trimmed != registered.venueName,
+                  trimmed != registered.branchLabel else {
+                return nil
+            }
+            return trimmed
+        }()
+        let leg = try LioV4FocusLeg(legNo: 1, cityKey: registered.cityKey, displayName: safeCityName)
         let existingList = activeFrame?.focusRefs.list ?? decisionLists.latestListId
         let refs = try LioV4FocusRefs(
             subject: registered.handleId,
             list: existingList
         )
         var categories: [LioV4PreferenceCategory] = []
+        menuDerivedCategories.removeAll()
         if registered.requiresAllergenStaffCheck {
             categories.append(.allergenCheckNeeded)
+            menuDerivedCategories.insert(.allergenCheckNeeded)
         }
         return try transitionFocus(
             episodeId: targetEpisode,
@@ -395,11 +449,109 @@ public final class LioV4FocusController {
         )
     }
 
+    /// Builds a wire-safe `LioV4TurnCreateRequest` guaranteed never to reuse an existing `(deviceAlias, viewId, revision)`
+    /// with mutated `episode_id`, `mode`, `legs`, `focus_refs`, or `memory_epoch` (`409 FOCUS_REVISION_CONFLICT` immunity, P1-1).
+    public func buildTurnCreatePayload(
+        requestId: String,
+        locale: String,
+        inputRef: String,
+        actionId: String? = nil,
+        expectedJourneyVersion: Int? = nil,
+        clientSentMonoMs: Double? = nil,
+        defaultEpisodeId: String? = nil,
+        defaultMode: LioV4FocusMode = .preview,
+        now: Date = Date()
+    ) throws -> LioV4TurnCreateRequest {
+        // 1. Automatically sweep expired/invalidated `R` first (bumps immutable revision if needed).
+        _ = sweepExpiredMenuHandle(now: now)
+
+        // 2. Ensure an up-to-date immutable activeFrame exists and matches live `currentMemoryEpoch` & validity.
+        let resolvedFrame: LioV4FocusFrame
+        if let current = activeFrame {
+            let needsEpochBump = !LioV4Epoch.equal(current.memoryEpoch, currentMemoryEpoch)
+            let frameExpired = current.isExpired(at: now)
+            let staleSubject: Bool = {
+                guard let subject = current.focusRefs.subject else { return false }
+                guard let scope = boundAccountScope,
+                      let liveR = menuHandles.peekHandle(
+                        now: now,
+                        accountScope: scope,
+                        journeyId: current.journeyId,
+                        deniedRoots: deniedRoots
+                      ) else {
+                    return true
+                }
+                return liveR.handleId != subject
+            }()
+
+            if needsEpochBump || frameExpired || staleSubject {
+                let nextSubject: String? = staleSubject ? nil : current.focusRefs.subject
+                let nextRefs = try current.focusRefs.updating(subject: .some(nextSubject))
+                let nextMode: LioV4FocusMode = (staleSubject && current.mode == .inspect) ? .preview : current.mode
+                let nextCapsule: LioV4FocusCapsuleKind
+                let nextBasis: LioV4FocusBasis
+                if staleSubject {
+                    let safeCity = current.legs.first?.displayName
+                    nextCapsule = safeCity.map { .previewCity(cityName: $0) }
+                        ?? .previewCity(cityName: current.legs.first?.cityKey ?? "")
+                    let cleanCats = current.basis.preferenceCategories.filter { !menuDerivedCategories.contains($0) }
+                    menuDerivedCategories.removeAll()
+                    nextBasis = LioV4FocusBasis(
+                        tripDateLabel: current.basis.tripDateLabel,
+                        objectLabel: safeCity,
+                        preferenceCategories: cleanCats,
+                        copiedPaceOnly: current.basis.copiedPaceOnly
+                    )
+                } else {
+                    nextCapsule = current.capsuleKind
+                    nextBasis = current.basis
+                }
+                resolvedFrame = try transitionFocus(
+                    episodeId: current.episodeId,
+                    journeyId: current.journeyId,
+                    mode: nextMode,
+                    legs: current.legs,
+                    focusRefs: nextRefs,
+                    memoryEpoch: .some(currentMemoryEpoch),
+                    expiresAt: (frameExpired || staleSubject) ? nil : current.expiresAt,
+                    capsuleKind: nextCapsule,
+                    basis: nextBasis
+                )
+            } else {
+                resolvedFrame = current
+            }
+        } else {
+            let epId = defaultEpisodeId ?? "ep_\(requestId)"
+            resolvedFrame = try transitionFocus(
+                episodeId: epId,
+                journeyId: nil,
+                mode: defaultMode,
+                legs: [],
+                focusRefs: .empty,
+                memoryEpoch: .some(currentMemoryEpoch),
+                expiresAt: nil,
+                capsuleKind: .custom(label: ""),
+                basis: .empty
+            )
+        }
+
+        return try LioV4TurnCreateRequest(
+            requestId: requestId,
+            frame: resolvedFrame,
+            locale: locale,
+            inputRef: inputRef,
+            actionId: actionId,
+            expectedJourneyVersion: expectedJourneyVersion,
+            clientSentMonoMs: clientSentMonoMs
+        )
+    }
+
     /// One-tap `×` detach on Focus Bar:
     /// Immediately clears active focus capsule & menu attachment, advances `revision`,
     /// NEVER auto-saves any draft, and NEVER deletes the underlying formal Journey!
     public func detachFocus() {
         _ = menuHandles.detachByUser()
+        menuDerivedCategories.removeAll()
         revision += 1
         activeFrame = nil
         isBasisExpanded = false
@@ -407,7 +559,8 @@ public final class LioV4FocusController {
     }
 
     /// Reconciles expired/invalidated menu handle `R`: if the active frame referenced it in `focusRefs.subject`,
-    /// mints a fresh immutable frame at `revision + 1` with `subject = nil` (never mutates the old revision!).
+    /// mints a fresh immutable frame at `revision + 1` with `subject = nil`, `.preview` mode, `expiresAt = nil`,
+    /// and zero residual venue/branch name or menu-derived categories in `capsuleKind`/`basis` (P0-2).
     @discardableResult
     public func sweepExpiredMenuHandle(now: Date = Date()) -> Bool {
         guard let scope = boundAccountScope else { return false }
@@ -422,28 +575,41 @@ public final class LioV4FocusController {
               current.focusRefs.subject != nil else {
             return false
         }
-        if let strippedRefs = try? current.focusRefs.updating(subject: .some(nil)) {
-            if let fallbackLeg = current.legs.first {
-                _ = try? transitionFocus(
-                    episodeId: current.episodeId,
-                    journeyId: current.journeyId,
-                    mode: current.mode == .inspect ? .preview : current.mode,
-                    legs: current.legs,
-                    focusRefs: strippedRefs,
-                    expiresAt: nil,
-                    capsuleKind: .previewCity(cityName: fallbackLeg.displayName ?? fallbackLeg.cityKey),
-                    basis: LioV4FocusBasis(
-                        tripDateLabel: current.basis.tripDateLabel,
-                        objectLabel: fallbackLeg.displayName ?? fallbackLeg.cityKey,
-                        preferenceCategories: current.basis.preferenceCategories,
-                        copiedPaceOnly: current.basis.copiedPaceOnly
-                    )
+        return transitionAfterMenuDetached(from: current, memoryEpoch: currentMemoryEpoch)
+    }
+
+    @discardableResult
+    private func transitionAfterMenuDetached(
+        from current: LioV4FocusFrame,
+        memoryEpoch: Int?
+    ) -> Bool {
+        let strippedCategories = current.basis.preferenceCategories.filter { !menuDerivedCategories.contains($0) }
+        menuDerivedCategories.removeAll()
+        if let strippedRefs = try? current.focusRefs.updating(subject: .some(nil)),
+           let fallbackLeg = current.legs.first {
+            let safeCity = fallbackLeg.displayName
+            _ = try? transitionFocus(
+                episodeId: current.episodeId,
+                journeyId: current.journeyId,
+                mode: current.mode == .inspect ? .preview : current.mode,
+                legs: current.legs,
+                focusRefs: strippedRefs,
+                memoryEpoch: .some(memoryEpoch),
+                expiresAt: nil,
+                capsuleKind: .previewCity(cityName: safeCity ?? fallbackLeg.cityKey),
+                basis: LioV4FocusBasis(
+                    tripDateLabel: current.basis.tripDateLabel,
+                    objectLabel: safeCity,
+                    preferenceCategories: strippedCategories,
+                    copiedPaceOnly: current.basis.copiedPaceOnly
                 )
-            } else {
-                detachFocus()
-            }
+            )
         } else {
-            detachFocus()
+            revision += 1
+            currentMemoryEpoch = memoryEpoch
+            activeFrame = nil
+            isBasisExpanded = false
+            disambiguationPrompt = nil
         }
         return true
     }
@@ -457,22 +623,71 @@ public final class LioV4FocusController {
         isBasisExpanded.toggle()
     }
 
-    // MARK: - Per-View Generation Anti-Hijacking (Case #06)
+    // MARK: - Per-View Generation Anti-Hijacking (Case #06 / P0-3)
 
-    /// Dynamically checks EVERY arriving streaming event/chunk against live `(viewId, revision)`.
-    /// Late responses from an earlier revision NEVER overwrite the newer active focus!
+    /// Dynamically checks EVERY arriving streaming event/chunk against live `(deviceAlias, viewId, revision)`.
+    /// - Rejects mismatched `deviceAlias`, mismatched `viewId`, negative revisions, or forged future `originRevision > revision`.
+    /// - Late responses (`originRevision < revision`) NEVER hijack the newer active focus.
+    /// - Revocation overwrites (`isRevocationOverwrite || event.tombstone || event.redacted`) for the same `(deviceAlias, viewId)`
+    ///   ALWAYS overwrite matching `(turnId, seq)` in-place across BOTH `activeEpisodeEvents` AND `originRoutedLog`,
+    ///   even after focus switched or detached, guaranteeing zero residual revoked prose!
     @discardableResult
     public func receiveStreamEvent(
         turnId: String,
         originEpisodeId: String,
+        originDeviceAlias: String? = nil,
         originViewId: String,
         originRevision: Int,
         event: LioV4TurnWireEvent,
         isRevocationOverwrite: Bool = false
     ) -> LioV4ChunkRoute {
+        if let originDeviceAlias, originDeviceAlias != deviceAlias {
+            return .droppedStaleView
+        }
         guard originViewId == viewId else {
             return .droppedStaleView
         }
+        guard originRevision >= 0 && originRevision <= revision else {
+            return .droppedStaleView
+        }
+
+        let mustOverwriteInPlace = isRevocationOverwrite || event.tombstone || event.redacted
+        if mustOverwriteInPlace {
+            var replacedExisting = false
+            for idx in activeEpisodeEvents.indices
+                where activeEpisodeEvents[idx].turnId == event.turnId && activeEpisodeEvents[idx].seq == event.seq {
+                activeEpisodeEvents[idx] = event
+                replacedExisting = true
+            }
+            for idx in originRoutedLog.indices
+                where originRoutedLog[idx].event.turnId == event.turnId && originRoutedLog[idx].event.seq == event.seq {
+                originRoutedLog[idx] = LioV4OriginTaskLogEntry(
+                    turnId: originRoutedLog[idx].turnId,
+                    episodeId: originRoutedLog[idx].episodeId,
+                    originRevision: originRoutedLog[idx].originRevision,
+                    event: event
+                )
+                replacedExisting = true
+            }
+            if !replacedExisting {
+                if originRevision < revision {
+                    originRoutedLog.append(
+                        LioV4OriginTaskLogEntry(
+                            turnId: turnId,
+                            episodeId: originEpisodeId,
+                            originRevision: originRevision,
+                            event: event
+                        )
+                    )
+                } else {
+                    activeEpisodeEvents.append(event)
+                }
+            }
+            return originRevision < revision
+                ? .routedToOriginTask(originEpisodeId: originEpisodeId)
+                : .appliedToActiveFocus
+        }
+
         if originRevision < revision {
             // Route strictly to origin task record; active focus B stays 100% untouched!
             originRoutedLog.append(
@@ -485,12 +700,7 @@ public final class LioV4FocusController {
             )
             return .routedToOriginTask(originEpisodeId: originEpisodeId)
         }
-        if isRevocationOverwrite,
-           let idx = activeEpisodeEvents.firstIndex(where: { $0.turnId == event.turnId && $0.seq == event.seq }) {
-            activeEpisodeEvents[idx] = event
-        } else {
-            activeEpisodeEvents.append(event)
-        }
+        activeEpisodeEvents.append(event)
         return .appliedToActiveFocus
     }
 
@@ -571,26 +781,126 @@ public final class LioV4FocusController {
         disambiguationPrompt = nil
     }
 
-    public func selectDisambiguationOption(_ option: LioV4DisambiguationOption) {
+    public func selectDisambiguationOption(_ option: LioV4DisambiguationOption, now: Date = Date()) {
         disambiguationPrompt = nil
-        if let venueId = option.venueId {
-            let invalidatedHandle = menuHandles.invalidateOnManualVenueSwitch(selectedVenueId: venueId)
-            if invalidatedHandle != nil, let current = activeFrame {
-                let updatedRefs = (try? current.focusRefs.updating(subject: .some(nil), selection: .some(venueId))) ?? .empty
+
+        // Case A: Multi-list slot disambiguation (`L[ordinal]`).
+        if let listId = option.listId, let ordinal = option.ordinal, let scope = boundAccountScope {
+            if case .valid(let slot) = decisionLists.resolveSlot(
+                listId: listId,
+                ordinal: ordinal,
+                accountScope: scope,
+                deniedRoots: deniedRoots,
+                now: now
+            ) {
+                let invalidated = menuHandles.invalidateOnManualVenueSwitch(selectedVenueId: slot.venueId)
+                if invalidated != nil { menuDerivedCategories.removeAll() }
+                let episodeId = activeFrame?.episodeId ?? "ep_\(listId)_\(ordinal)"
+                let journeyId = activeFrame?.journeyId
+                let mode: LioV4FocusMode = activeFrame?.mode == .inspect ? .preview : (activeFrame?.mode ?? .preview)
+                let leg = (try? LioV4FocusLeg(
+                    legNo: 1,
+                    cityKey: slot.cityKey,
+                    displayName: activeFrame?.legs.first(where: { $0.cityKey == slot.cityKey })?.displayName
+                ))
+                let refs = (try? LioV4FocusRefs(
+                    subject: invalidated == nil ? activeFrame?.focusRefs.subject : nil,
+                    selection: slot.venueId,
+                    list: listId,
+                    pace: activeFrame?.focusRefs.pace,
+                    route: activeFrame?.focusRefs.route
+                )) ?? .empty
                 _ = try? transitionFocus(
-                    episodeId: current.episodeId,
-                    journeyId: current.journeyId,
-                    mode: current.mode,
-                    legs: current.legs,
-                    focusRefs: updatedRefs,
-                    capsuleKind: .custom(label: option.label),
-                    basis: LioV4FocusBasis(objectLabel: option.label)
+                    episodeId: episodeId,
+                    journeyId: journeyId,
+                    mode: mode,
+                    legs: leg.map { [$0] } ?? (activeFrame?.legs ?? []),
+                    focusRefs: refs,
+                    expiresAt: nil,
+                    capsuleKind: .custom(label: slot.venueName),
+                    basis: LioV4FocusBasis(
+                        tripDateLabel: activeFrame?.basis.tripDateLabel,
+                        objectLabel: slot.venueName,
+                        preferenceCategories: activeFrame?.basis.preferenceCategories.filter { !menuDerivedCategories.contains($0) } ?? []
+                    )
+                )
+                return
+            }
+        }
+
+        // Case B: Explicit venue choice (works whether `R` was active OR `R == nil`!).
+        if let venueId = option.venueId {
+            let keepSubject = (option.handleId != nil && option.handleId == activeFrame?.focusRefs.subject)
+            if !keepSubject {
+                _ = menuHandles.invalidateOnManualVenueSwitch(selectedVenueId: venueId)
+                menuDerivedCategories.removeAll()
+            }
+            let current = activeFrame
+            let episodeId = current?.episodeId ?? "ep_select_\(venueId)"
+            let nextRefs = (try? LioV4FocusRefs(
+                subject: keepSubject ? current?.focusRefs.subject : nil,
+                selection: venueId,
+                list: current?.focusRefs.list,
+                pace: current?.focusRefs.pace,
+                route: current?.focusRefs.route
+            )) ?? .empty
+            let venueDisplay: String
+            switch option.title {
+            case .venue(let name): venueDisplay = name
+            case .listItem(_, let name): venueDisplay = name
+            default: venueDisplay = option.label
+            }
+            let nextMode: LioV4FocusMode = keepSubject ? (current?.mode ?? .inspect) : (current?.mode == .inspect ? .preview : (current?.mode ?? .preview))
+            _ = try? transitionFocus(
+                episodeId: episodeId,
+                journeyId: current?.journeyId,
+                mode: nextMode,
+                legs: current?.legs ?? [],
+                focusRefs: nextRefs,
+                expiresAt: keepSubject ? current?.expiresAt : nil,
+                capsuleKind: .custom(label: venueDisplay),
+                basis: LioV4FocusBasis(
+                    tripDateLabel: current?.basis.tripDateLabel,
+                    objectLabel: venueDisplay,
+                    preferenceCategories: keepSubject
+                        ? (current?.basis.preferenceCategories ?? [])
+                        : (current?.basis.preferenceCategories.filter { !menuDerivedCategories.contains($0) } ?? [])
+                )
+            )
+            return
+        }
+
+        // Case C: Semantic action option (e.g. switch to active city / refresh options / choose another branch).
+        switch option.title {
+        case let .switchToActiveCity(cityKey, displayName):
+            _ = menuHandles.detachByUser()
+            menuDerivedCategories.removeAll()
+            if let leg = try? LioV4FocusLeg(legNo: 1, cityKey: cityKey, displayName: displayName) {
+                let episodeId = activeFrame?.episodeId ?? "ep_city_\(cityKey)"
+                _ = try? transitionFocus(
+                    episodeId: episodeId,
+                    journeyId: nil,
+                    mode: .preview,
+                    legs: [leg],
+                    focusRefs: .empty,
+                    expiresAt: nil,
+                    capsuleKind: .previewCity(cityName: displayName ?? cityKey),
+                    basis: LioV4FocusBasis(objectLabel: displayName)
                 )
             }
+        case .chooseAnotherBranch, .refreshOptions, .pickAnotherArea:
+            _ = menuHandles.detachByUser()
+            if let current = activeFrame {
+                _ = transitionAfterMenuDetached(from: current, memoryEpoch: currentMemoryEpoch)
+            } else {
+                revision += 1
+            }
+        default:
+            break
         }
     }
 
-    // MARK: - Privacy Revocation & Fence Propagation (Cases #07/#09/#28)
+    // MARK: - Privacy Revocation & Fence Propagation (Cases #07/#09/#28, P0-2)
 
     public func applyPrivacyRevocation(deniedRootIDs: Set<String>, newMemoryEpoch: Int) {
         deniedRoots.formUnion(deniedRootIDs)
@@ -598,28 +908,23 @@ public final class LioV4FocusController {
         decisionLists.applyDeniedRoots(deniedRoots)
         let invalidatedR = menuHandles.invalidateOnRevocation(deniedRoots: deniedRoots)
         if let current = activeFrame {
-            let nextSubject: String? = (invalidatedR != nil && current.focusRefs.subject == invalidatedR)
-                ? nil
-                : current.focusRefs.subject
-            let nextRefs = (try? current.focusRefs.updating(subject: .some(nextSubject))) ?? .empty
-            let nextCapsule: LioV4FocusCapsuleKind
-            if invalidatedR != nil && current.focusRefs.subject == invalidatedR {
-                let city = current.legs.first?.displayName ?? current.legs.first?.cityKey ?? ""
-                nextCapsule = .previewCity(cityName: city)
+            if let invalidatedR, current.focusRefs.subject == invalidatedR {
+                // P0-2: Cleanly drop mode `.inspect` -> `.preview`, clear `expiresAt`, strip revoked
+                // venueName/branchLabel from `capsuleKind` & `basis.objectLabel`, and remove menu-derived categories!
+                _ = transitionAfterMenuDetached(from: current, memoryEpoch: newMemoryEpoch)
             } else {
-                nextCapsule = current.capsuleKind
+                _ = try? transitionFocus(
+                    episodeId: current.episodeId,
+                    journeyId: current.journeyId,
+                    mode: current.mode,
+                    legs: current.legs,
+                    focusRefs: current.focusRefs,
+                    memoryEpoch: .some(newMemoryEpoch),
+                    expiresAt: current.expiresAt,
+                    capsuleKind: current.capsuleKind,
+                    basis: current.basis
+                )
             }
-            _ = try? transitionFocus(
-                episodeId: current.episodeId,
-                journeyId: current.journeyId,
-                mode: current.mode,
-                legs: current.legs,
-                focusRefs: nextRefs,
-                memoryEpoch: .some(newMemoryEpoch),
-                expiresAt: current.expiresAt,
-                capsuleKind: nextCapsule,
-                basis: current.basis
-            )
         }
     }
 
@@ -721,5 +1026,6 @@ public final class LioV4FocusController {
         activeEpisodeEvents.removeAll()
         originRoutedLog.removeAll()
         framesByRevision.removeAll()
+        menuDerivedCategories.removeAll()
     }
 }

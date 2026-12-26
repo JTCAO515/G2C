@@ -67,43 +67,38 @@ public struct LioEmergencySupportSheet: View {
     private let language: LioLanguage
     private let draftStorage: LocalSupportDraftStorage?
     @Environment(\.dismiss) private var dismiss
-    @State private var showsOfflineCard = false
+    @State private var showsFullDirectory = false
 
     public init(language: LioLanguage, draftStorage: LocalSupportDraftStorage? = nil) {
         self.language = language
         self.draftStorage = draftStorage
     }
 
+    /// P1-4: Opens directly onto the zero-auth / zero-network / zero-disk / zero-Keychain static
+    /// `LioV4OfflineEmergencyCardView` in one tap; the full directory + draft sheet loads lazily only if tapped.
     public var body: some View {
-        NavigationStack {
-            LioLocalSupportView(language: language, compactEmergencyCards: true)
-                .environment(\.lioLocalSupportDraft, draftStorage)
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button(action: { dismiss() }) {
-                            Image(systemName: "xmark")
-                                .frame(minWidth: 44, minHeight: 44)
-                                .contentShape(Rectangle())
+        LioV4OfflineEmergencyCardView(
+            language: language,
+            onDismiss: { dismiss() },
+            moreDirectoryAction: { showsFullDirectory = true }
+        )
+        .sheet(isPresented: $showsFullDirectory) {
+            NavigationStack {
+                LioLocalSupportView(language: language, compactEmergencyCards: true)
+                    .environment(\.lioLocalSupportDraft, draftStorage)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(action: { showsFullDirectory = false }) {
+                                Image(systemName: "xmark")
+                                    .frame(minWidth: 44, minHeight: 44)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(language.text("Close", "关闭"))
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(language.text("Close", "关闭"))
                     }
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button {
-                            showsOfflineCard = true
-                        } label: {
-                            Label(LioV4FocusCopy.emergencyTitle(language), systemImage: "bolt.shield")
-                                .font(.footnote.weight(.semibold))
-                                .foregroundStyle(LioTheme.vermilion)
-                                .frame(minHeight: 44)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("lio.v4.emergency.offline")
-                    }
-                }
-        }
-        .sheet(isPresented: $showsOfflineCard) {
-            LioV4OfflineEmergencyCardView(language: language)
+            }
+            .lioV4BackgroundOcclusion()
         }
     }
 }

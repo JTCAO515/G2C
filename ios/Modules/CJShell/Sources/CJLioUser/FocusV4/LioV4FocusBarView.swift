@@ -183,7 +183,7 @@ struct LioV4FocusBarView: View, Equatable {
         Button {
             controller.selectDisambiguationOption(option)
         } label: {
-            Text(option.label)
+            Text(LioV4FocusCopy.disambiguationOptionLabel(option, language: language))
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(LioTheme.ink)
                 .lineLimit(2)
@@ -195,6 +195,30 @@ struct LioV4FocusBarView: View, Equatable {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(identifier)
+    }
+}
+
+/// PR-B background aurora occlusion lease for FocusV4 modal sheets (P2-1).
+/// Acquires an async coalesced token on appear and releases on disappear/deinit so the root aurora
+/// never ticks behind full-screen or modal overlays.
+struct LioV4BackgroundOcclusionModifier: ViewModifier {
+    @Environment(\.lioBackgroundPlayback) private var playback
+    @State private var occlusionLease = LioBackgroundOcclusionLease()
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear {
+                occlusionLease.set(playback: playback, occluding: true)
+            }
+            .onDisappear {
+                occlusionLease.set(playback: playback, occluding: false)
+            }
+    }
+}
+
+extension View {
+    func lioV4BackgroundOcclusion() -> some View {
+        modifier(LioV4BackgroundOcclusionModifier())
     }
 }
 
@@ -309,6 +333,7 @@ struct LioV4ArchivedHistorySheet: View {
                 }
             }
         }
+        .lioV4BackgroundOcclusion()
     }
 }
 #endif
