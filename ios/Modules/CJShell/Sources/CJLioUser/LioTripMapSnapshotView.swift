@@ -1,5 +1,6 @@
 import CoreGraphics
 import Foundation
+import os
 
 /// Deterministic cache key for static `MKMapSnapshotter` thumbnails rendered inside scrolling `Trips → Today` cards.
 /// Separating light/dark appearance and quantized dimensions keeps both color schemes crisp without cache thrash.
@@ -86,6 +87,67 @@ struct LioTripMapSnapshotKey: Hashable, Sendable {
 
     private static func quantizeCoord(_ value: Double) -> Int {
         Int((value * 100_000).rounded())
+    }
+}
+
+/// Lock-protected lifecycle state machine coordinating `MKMapSnapshotter.start(...)` and Swift task cancellation.
+/// Guarantees:
+/// - If cancelled before `beginStart()`, `beginStart()` returns `false` so `start()` is never invoked and the caller
+///   resumes its continuation immediately with `nil`.
+/// - `cancel()` returns `true` (meaning `snapshotter.cancel()` must be invoked) ONLY when `state == .started`.
+/// - `canRenderOverlay()` / `finishIfActive()` re-check cancellation before and after off-main-thread drawing.
+final class LioTripMapSnapshotLifecycle: @unchecked Sendable {
+    enum State: Equatable, Sendable {
+        case idle
+        case started
+        case cancelled
+        case completed
+    }
+
+    private let lock = OSAllocatedUnfairLock<State>(initialState: .idle)
+
+    var state: State {
+        lock.withLock { $0 }
+    }
+
+    /// Transitions `.idle -> .started`. Returns `false` if already cancelled (caller must not call `start()`).
+    func beginStart() -> Bool {
+        lock.withLock { state in
+            guard state == .idle else { return false }
+            state = .started
+            return true
+        }
+    }
+
+    /// Transitions `.idle/.started -> .cancelled`. Returns `true` ONLY when transitioning from `.started`
+    /// (signaling the caller to invoke `snapshotter.cancel()`).
+    func cancel() -> Bool {
+        lock.withLock { state in
+            switch state {
+            case .idle:
+                state = .cancelled
+                return false
+            case .started:
+                state = .cancelled
+                return true
+            case .cancelled, .completed:
+                return false
+            }
+        }
+    }
+
+    /// Checks whether the snapshot is still active before performing CoreGraphics overlay drawing.
+    func canRenderOverlay() -> Bool {
+        lock.withLock { $0 == .started }
+    }
+
+    /// Transitions `.started -> .completed`. Returns `true` if still active, or `false` if cancelled mid-render.
+    func finishIfActive() -> Bool {
+        lock.withLock { state in
+            guard state == .started else { return false }
+            state = .completed
+            return true
+        }
     }
 }
 
@@ -344,16 +406,13 @@ struct LioTripMapSnapshotView: View {
     @State private var renderedKey: LioTripMapSnapshotKey?
     @State private var snapshot: UIImage?
 
-    private var effectiveSize: CGSize {
-        let width = measuredSize.width > 1 ? measuredSize.width : 358
-        let height = measuredSize.height > 1 ? measuredSize.height : defaultHeight
-        return LioTripMapSnapshotKey.quantizedSize(CGSize(width: width, height: height))
-    }
-
-    private var snapshotKey: LioTripMapSnapshotKey {
-        LioTripMapSnapshotKey(
+    /// Nil until `.onGeometryChange` reports the card's actual laid-out dimensions so no throwaway default-width
+    /// `MKMapSnapshotter` request fires on frame 0 before real geometry arrives.
+    private var snapshotKey: LioTripMapSnapshotKey? {
+        guard measuredSize.width > 1, measuredSize.height > 1 else { return nil }
+        return LioTripMapSnapshotKey(
             scene: scene,
-            size: effectiveSize,
+            size: measuredSize,
             scale: displayScale,
             isDark: colorScheme == .dark
         )
@@ -361,7 +420,8 @@ struct LioTripMapSnapshotView: View {
 
     var body: some View {
         let key = snapshotKey
-        let displayed = LioTripMapSnapshotCache.image(for: key) ?? (renderedKey == key ? snapshot : nil)
+        let displayed = key.flatMap { LioTripMapSnapshotCache.image(for: $0) }
+            ?? (key != nil && renderedKey == key ? snapshot : nil)
         ZStack {
             if let image = displayed {
                 Image(uiImage: image)
@@ -375,13 +435,14 @@ struct LioTripMapSnapshotView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onGeometryChange(for: CGSize.self) { proxy in
-            LioTripMapSnapshotKey.quantizedSize(proxy.size)
+            guard proxy.size.width > 1, proxy.size.height > 1 else { return .zero }
+            return LioTripMapSnapshotKey.quantizedSize(proxy.size)
         } action: { newSize in
-            if newSize != measuredSize {
-                measuredSize = newSize
-            }
+            guard newSize.width > 1, newSize.height > 1, newSize != measuredSize else { return }
+            measuredSize = newSize
         }
         .task(id: key) {
+            guard let key else { return }
             if let cached = LioTripMapSnapshotCache.image(for: key) {
                 renderedKey = key
                 snapshot = cached
@@ -418,8 +479,21 @@ struct LioTripMapSnapshotView: View {
 
     private final class SnapshotterCancelHandle: @unchecked Sendable {
         let snapshotter: MKMapSnapshotter
-        init(_ snapshotter: MKMapSnapshotter) { self.snapshotter = snapshotter }
-        func cancel() { snapshotter.cancel() }
+        let lifecycle = LioTripMapSnapshotLifecycle()
+
+        init(_ snapshotter: MKMapSnapshotter) {
+            self.snapshotter = snapshotter
+        }
+
+        func beginStart() -> Bool { lifecycle.beginStart() }
+        func canRenderOverlay() -> Bool { lifecycle.canRenderOverlay() }
+        func finishIfActive() -> Bool { lifecycle.finishIfActive() }
+
+        func cancel() {
+            if lifecycle.cancel() {
+                snapshotter.cancel()
+            }
+        }
     }
 
     private func renderSnapshot(key: LioTripMapSnapshotKey) async -> UIImage? {
@@ -438,8 +512,14 @@ struct LioTripMapSnapshotView: View {
         let currentScene = scene
         return await withTaskCancellationHandler {
             await withCheckedContinuation { continuation in
+                guard !Task.isCancelled, handle.beginStart() else {
+                    handle.cancel()
+                    continuation.resume(returning: nil)
+                    return
+                }
                 snapshotter.start(with: DispatchQueue.global(qos: .userInitiated)) { result, _ in
-                    guard let result else {
+                    guard handle.canRenderOverlay(), let result else {
+                        _ = handle.finishIfActive()
                         continuation.resume(returning: nil)
                         return
                     }
@@ -452,6 +532,10 @@ struct LioTripMapSnapshotView: View {
                         palette: palette,
                         pointForCoordinate: { result.point(for: $0) }
                     )
+                    guard handle.finishIfActive() else {
+                        continuation.resume(returning: nil)
+                        return
+                    }
                     continuation.resume(returning: composite)
                 }
             }

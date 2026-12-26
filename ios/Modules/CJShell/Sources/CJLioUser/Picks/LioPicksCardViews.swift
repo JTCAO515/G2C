@@ -132,13 +132,14 @@ struct LioPlaceArtworkView: View {
     var fallbackCategory: LioPlace.Category = .attraction
     var fallbackSymbol: String = "photo"
 
-    @State private var loadedURL: URL?
+    @State private var loadedKey: String?
     @State private var loaded: UIImage?
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
+        let cacheKey = LioPlaceThumbnailCache.cacheKey(for: url, maxPixelSize: maxPixelSize) as String
         let cached = LioPlaceThumbnailCache.image(for: url, maxPixelSize: maxPixelSize)
-        let displayed = cached ?? (loadedURL == url ? loaded : nil)
+        let displayed = cached ?? (loadedKey == cacheKey ? loaded : nil)
         ZStack(alignment: .bottomLeading) {
             if let image = displayed {
                 Image(uiImage: image)
@@ -166,15 +167,15 @@ struct LioPlaceArtworkView: View {
                     }
             }
         }
-        .task(id: url) {
+        .task(id: cacheKey) {
             if let hit = LioPlaceThumbnailCache.image(for: url, maxPixelSize: maxPixelSize) {
-                loadedURL = url
+                loadedKey = cacheKey
                 loaded = hit
                 return
             }
             let decoded = await LioPlaceThumbnailCache.decode(url: url, maxPixelSize: maxPixelSize)
             guard !Task.isCancelled else { return }
-            loadedURL = url
+            loadedKey = cacheKey
             loaded = decoded
         }
     }

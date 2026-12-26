@@ -220,8 +220,38 @@ final class LioTravelProfileStore {
     @ObservationIgnored private var hotelsOrder: [String] = []
     @ObservationIgnored private var showCards: [String: Slot<LioShowCardDetails>] = [:]
     @ObservationIgnored private var showCardsOrder: [String] = []
+    /// Monotonic invalidation generations per slot category so an in-flight `warm()` read that started before
+    /// an `invalidate*()` / sign-out / eviction can never resurrect stale pre-invalidation data on `@MainActor`.
+    @ObservationIgnored private var tripHomeInvalidationGeneration: UInt64 = 0
+    @ObservationIgnored private var savedPlansInvalidationGeneration: UInt64 = 0
+    @ObservationIgnored private var hotelInvalidationGeneration: UInt64 = 0
+    @ObservationIgnored private var showCardInvalidationGeneration: UInt64 = 0
     @ObservationIgnored private var nextGeneration: UInt64 = 0
-    @ObservationIgnored private var inFlightWarmKeys: Set<String> = []
+    @ObservationIgnored private var inFlightWarmEpoch: [String: UInt64] = [:]
+
+    /// Pre-normalized directory keys for a single account so `cachedProfile` executes with 0 filesystem syscalls.
+    struct DirectoryKeys: Sendable {
+        let tripHome: String
+        let savedPlans: String
+        let hotel: String
+        let showCard: String
+
+        var warmKey: String { "\(tripHome)|\(savedPlans)|\(hotel)|\(showCard)" }
+
+        init(tripHomeDirectory: URL, savedPlansDirectory: URL, hotelDirectory: URL, showCardDirectory: URL) {
+            tripHome = LioTravelProfileStore.normalizedKey(tripHomeDirectory)
+            savedPlans = LioTravelProfileStore.normalizedKey(savedPlansDirectory)
+            hotel = LioTravelProfileStore.normalizedKey(hotelDirectory)
+            showCard = LioTravelProfileStore.normalizedKey(showCardDirectory)
+        }
+    }
+
+    struct Directories: Sendable {
+        let tripHome: URL
+        let savedPlans: URL
+        let hotel: URL
+        let showCard: URL
+    }
 
     /// Number of disk read + decode operations performed per normalized directory key (for parallel-safe unit tests).
     @ObservationIgnored private var diskReadsByDirectory: [String: Int] = [:]
@@ -247,8 +277,8 @@ final class LioTravelProfileStore {
         showCards = showCards.filter { !matches($0.key) }
         showCardsOrder.removeAll(where: matches)
         diskReadsByDirectory = diskReadsByDirectory.filter { !matches($0.key) }
-        nextGeneration &+= 1
-        revision &+= 1
+        inFlightWarmEpoch = inFlightWarmEpoch.filter { !$0.key.contains(prefix) }
+        advanceAllInvalidationGenerations()
     }
 
     nonisolated static func normalizedKey(_ directory: URL) -> String {
@@ -313,26 +343,43 @@ final class LioTravelProfileStore {
         if changed { revision &+= 1 }
     }
 
-    // MARK: - Invalidation (account cleanup / tests)
+    // MARK: - Invalidation (sign-out / account cleanup / tests)
+
+    func invalidateAll() {
+        tripHomes.removeAll(); tripHomeOrder.removeAll()
+        savedPlans.removeAll(); savedPlansOrder.removeAll()
+        hotels.removeAll(); hotelsOrder.removeAll()
+        showCards.removeAll(); showCardsOrder.removeAll()
+        inFlightWarmEpoch.removeAll()
+        advanceAllInvalidationGenerations()
+    }
 
     func invalidateTripHome() {
         tripHomes.removeAll(); tripHomeOrder.removeAll()
-        nextGeneration &+= 1; revision &+= 1
+        nextGeneration &+= 1
+        tripHomeInvalidationGeneration = nextGeneration
+        revision &+= 1
     }
 
     func invalidateSavedPlans() {
         savedPlans.removeAll(); savedPlansOrder.removeAll()
-        nextGeneration &+= 1; revision &+= 1
+        nextGeneration &+= 1
+        savedPlansInvalidationGeneration = nextGeneration
+        revision &+= 1
     }
 
     func invalidateHotels() {
         hotels.removeAll(); hotelsOrder.removeAll()
-        nextGeneration &+= 1; revision &+= 1
+        nextGeneration &+= 1
+        hotelInvalidationGeneration = nextGeneration
+        revision &+= 1
     }
 
     func invalidateShowCards() {
         showCards.removeAll(); showCardsOrder.removeAll()
-        nextGeneration &+= 1; revision &+= 1
+        nextGeneration &+= 1
+        showCardInvalidationGeneration = nextGeneration
+        revision &+= 1
     }
 
     func resetForTesting() {
@@ -340,30 +387,43 @@ final class LioTravelProfileStore {
         savedPlans.removeAll(); savedPlansOrder.removeAll()
         hotels.removeAll(); hotelsOrder.removeAll()
         showCards.removeAll(); showCardsOrder.removeAll()
-        inFlightWarmKeys.removeAll()
+        inFlightWarmEpoch.removeAll()
         diskReadsByDirectory.removeAll()
+        advanceAllInvalidationGenerations()
+    }
+
+    private func advanceAllInvalidationGenerations() {
         nextGeneration &+= 1
+        tripHomeInvalidationGeneration = nextGeneration
+        savedPlansInvalidationGeneration = nextGeneration
+        hotelInvalidationGeneration = nextGeneration
+        showCardInvalidationGeneration = nextGeneration
         revision &+= 1
+    }
+
+    private var currentInvalidationEpoch: UInt64 {
+        max(
+            max(tripHomeInvalidationGeneration, savedPlansInvalidationGeneration),
+            max(hotelInvalidationGeneration, showCardInvalidationGeneration)
+        )
     }
 
     // MARK: - Reading
 
-    /// Memory-only snapshot for SwiftUI `body`: registers `@Observable` tracking via `revision` and NEVER touches
-    /// the filesystem or `JSONDecoder`. Unhydrated slots read as empty until `warm(...)` finishes off-main-thread.
+    /// Memory-only snapshot for SwiftUI `body`: registers `@Observable` tracking via `revision` and performs
+    /// 0 filesystem syscalls (pre-normalized keys) and 0 `JSONDecoder` calls. Unhydrated slots read as empty until
+    /// `warm(...)` finishes off-main-thread.
     func cachedProfile(
-        tripHomeDirectory: URL,
-        savedPlansDirectory: URL,
-        hotelDirectory: URL,
-        showCardDirectory: URL,
+        keys: DirectoryKeys,
         nationality: String?,
         today: LioTripDay,
         adjust: LioTravelProfileSource.PlanAdjustment?
     ) -> LioTravelProfile {
         _ = revision
-        let home = tripHomes[Self.normalizedKey(tripHomeDirectory)]?.value
-        let plans = savedPlans[Self.normalizedKey(savedPlansDirectory)]?.value ?? []
-        let hotel = hotels[Self.normalizedKey(hotelDirectory)]?.value ?? nil
-        let showCard = showCards[Self.normalizedKey(showCardDirectory)]?.value
+        let home = tripHomes[keys.tripHome]?.value
+        let plans = savedPlans[keys.savedPlans]?.value ?? []
+        let hotel = hotels[keys.hotel]?.value ?? nil
+        let showCard = showCards[keys.showCard]?.value
         return LioTravelProfile.aggregate(
             tripHome: home,
             plans: (adjust ?? { $0 })(plans),
@@ -377,19 +437,17 @@ final class LioTravelProfileStore {
     /// Synchronous read for imperative callers and tests: serves all cached slots straight from memory (0 disk I/O),
     /// and on a cold cache miss reads & caches each unhydrated slot at most once.
     func readProfile(
-        tripHomeDirectory: URL,
-        savedPlansDirectory: URL,
-        hotelDirectory: URL,
-        showCardDirectory: URL,
+        directories: Directories,
+        keys: DirectoryKeys,
         nationality: String?,
         today: LioTripDay,
         adjust: LioTravelProfileSource.PlanAdjustment?
     ) -> LioTravelProfile {
         _ = revision
-        let homeKey = Self.normalizedKey(tripHomeDirectory)
-        let plansKey = Self.normalizedKey(savedPlansDirectory)
-        let hotelKey = Self.normalizedKey(hotelDirectory)
-        let showCardKey = Self.normalizedKey(showCardDirectory)
+        let homeKey = keys.tripHome
+        let plansKey = keys.savedPlans
+        let hotelKey = keys.hotel
+        let showCardKey = keys.showCard
 
         var didPopulate = false
 
@@ -398,7 +456,7 @@ final class LioTravelProfileStore {
             home = cached.value
         } else {
             diskReadsByDirectory[homeKey, default: 0] += 1
-            if let loaded = try? LioTripHomeStore.readFromDisk(in: tripHomeDirectory) {
+            if let loaded = try? LioTripHomeStore.readFromDisk(in: directories.tripHome) {
                 store(loaded, key: homeKey, into: &tripHomes, order: &tripHomeOrder)
                 home = loaded
                 didPopulate = true
@@ -412,7 +470,7 @@ final class LioTravelProfileStore {
             plans = cached.value
         } else {
             diskReadsByDirectory[plansKey, default: 0] += 1
-            if let loaded = try? LioSavedPlans.readFromDisk(in: savedPlansDirectory) {
+            if let loaded = try? LioSavedPlans.readFromDisk(in: directories.savedPlans) {
                 store(loaded, key: plansKey, into: &savedPlans, order: &savedPlansOrder)
                 plans = loaded
                 didPopulate = true
@@ -426,7 +484,7 @@ final class LioTravelProfileStore {
             hotel = cached.value
         } else {
             diskReadsByDirectory[hotelKey, default: 0] += 1
-            if let loaded = try? LioReturnHotelStore.readFromDisk(in: hotelDirectory) {
+            if let loaded = try? LioReturnHotelStore.readFromDisk(in: directories.hotel) {
                 store(loaded, key: hotelKey, into: &hotels, order: &hotelsOrder)
                 hotel = loaded
                 didPopulate = true
@@ -440,7 +498,7 @@ final class LioTravelProfileStore {
             showCard = cached.value
         } else {
             diskReadsByDirectory[showCardKey, default: 0] += 1
-            if let loaded = try? LioShowCardDetailsStore.readFromDisk(in: showCardDirectory) {
+            if let loaded = try? LioShowCardDetailsStore.readFromDisk(in: directories.showCard) {
                 store(loaded, key: showCardKey, into: &showCards, order: &showCardsOrder)
                 showCard = loaded
                 didPopulate = true
@@ -462,19 +520,19 @@ final class LioTravelProfileStore {
     }
 
     /// Hydrates any unhydrated account files off `@MainActor` and publishes into the `@Observable` cache once done.
-    /// Concurrent writes supersede in-flight reads via per-slot generation counters so fresh saves are never clobbered.
+    /// Both concurrent writes (`slot != nil`) and concurrent invalidations (`*InvalidationGeneration > startGeneration`)
+    /// supersede in-flight reads so fresh saves are never clobbered and cleared/signed-out snapshots never resurrect.
     func warm(
-        tripHomeDirectory: URL,
-        savedPlansDirectory: URL,
-        hotelDirectory: URL,
-        showCardDirectory: URL,
-        isCurrent: @escaping @MainActor @Sendable () -> Bool
+        directories: Directories,
+        keys: DirectoryKeys,
+        isCurrent: @escaping @MainActor @Sendable () -> Bool,
+        beforeCommitForTesting: (@MainActor @Sendable () async -> Void)? = nil
     ) async {
         guard isCurrent() else { return }
-        let homeKey = Self.normalizedKey(tripHomeDirectory)
-        let plansKey = Self.normalizedKey(savedPlansDirectory)
-        let hotelKey = Self.normalizedKey(hotelDirectory)
-        let showCardKey = Self.normalizedKey(showCardDirectory)
+        let homeKey = keys.tripHome
+        let plansKey = keys.savedPlans
+        let hotelKey = keys.hotel
+        let showCardKey = keys.showCard
 
         let needsHome = tripHomes[homeKey] == nil
         let needsPlans = savedPlans[plansKey] == nil
@@ -482,9 +540,17 @@ final class LioTravelProfileStore {
         let needsShowCard = showCards[showCardKey] == nil
         guard needsHome || needsPlans || needsHotel || needsShowCard else { return }
 
-        let warmKey = "\(homeKey)|\(plansKey)|\(hotelKey)|\(showCardKey)"
-        guard inFlightWarmKeys.insert(warmKey).inserted else { return }
-        defer { inFlightWarmKeys.remove(warmKey) }
+        let warmKey = keys.warmKey
+        let epoch = currentInvalidationEpoch
+        if let existingEpoch = inFlightWarmEpoch[warmKey], existingEpoch == epoch {
+            return
+        }
+        inFlightWarmEpoch[warmKey] = epoch
+        defer {
+            if inFlightWarmEpoch[warmKey] == epoch {
+                inFlightWarmEpoch.removeValue(forKey: warmKey)
+            }
+        }
 
         let startGeneration = nextGeneration
 
@@ -496,17 +562,21 @@ final class LioTravelProfileStore {
         }
 
         let decoded: DecodedBundle = await Task.detached(priority: .userInitiated) {
-            let home: LioTripHomeStore.Snapshot? = needsHome ? (try? LioTripHomeStore.readFromDisk(in: tripHomeDirectory)) : nil
-            let plans: [LioPlanSummary]? = needsPlans ? (try? LioSavedPlans.readFromDisk(in: savedPlansDirectory)) : nil
+            let home: LioTripHomeStore.Snapshot? = needsHome ? (try? LioTripHomeStore.readFromDisk(in: directories.tripHome)) : nil
+            let plans: [LioPlanSummary]? = needsPlans ? (try? LioSavedPlans.readFromDisk(in: directories.savedPlans)) : nil
             let hotel: LioStayHotel?? = needsHotel ? {
-                if let loaded = try? LioReturnHotelStore.readFromDisk(in: hotelDirectory) {
+                if let loaded = try? LioReturnHotelStore.readFromDisk(in: directories.hotel) {
                     return .some(loaded)
                 }
                 return nil
             }() : nil
-            let showCard: LioShowCardDetails? = needsShowCard ? (try? LioShowCardDetailsStore.readFromDisk(in: showCardDirectory)) : nil
+            let showCard: LioShowCardDetails? = needsShowCard ? (try? LioShowCardDetailsStore.readFromDisk(in: directories.showCard)) : nil
             return DecodedBundle(home: home, plans: plans, hotel: hotel, showCard: showCard)
         }.value
+
+        if let beforeCommitForTesting {
+            await beforeCommitForTesting()
+        }
 
         if needsHome { diskReadsByDirectory[homeKey, default: 0] += 1 }
         if needsPlans { diskReadsByDirectory[plansKey, default: 0] += 1 }
@@ -515,19 +585,27 @@ final class LioTravelProfileStore {
         guard isCurrent(), !Task.isCancelled else { return }
 
         var changed = false
-        if let home = decoded.home, (tripHomes[homeKey]?.generation ?? 0) <= startGeneration, tripHomes[homeKey] == nil {
+        if let home = decoded.home,
+           tripHomeInvalidationGeneration <= startGeneration,
+           tripHomes[homeKey] == nil {
             store(home, key: homeKey, into: &tripHomes, order: &tripHomeOrder)
             changed = true
         }
-        if let plans = decoded.plans, (savedPlans[plansKey]?.generation ?? 0) <= startGeneration, savedPlans[plansKey] == nil {
+        if let plans = decoded.plans,
+           savedPlansInvalidationGeneration <= startGeneration,
+           savedPlans[plansKey] == nil {
             store(plans, key: plansKey, into: &savedPlans, order: &savedPlansOrder)
             changed = true
         }
-        if let hotelBox = decoded.hotel, (hotels[hotelKey]?.generation ?? 0) <= startGeneration, hotels[hotelKey] == nil {
+        if let hotelBox = decoded.hotel,
+           hotelInvalidationGeneration <= startGeneration,
+           hotels[hotelKey] == nil {
             store(hotelBox, key: hotelKey, into: &hotels, order: &hotelsOrder)
             changed = true
         }
-        if let showCard = decoded.showCard, (showCards[showCardKey]?.generation ?? 0) <= startGeneration, showCards[showCardKey] == nil {
+        if let showCard = decoded.showCard,
+           showCardInvalidationGeneration <= startGeneration,
+           showCards[showCardKey] == nil {
             store(showCard, key: showCardKey, into: &showCards, order: &showCardsOrder)
             changed = true
         }
@@ -586,6 +664,12 @@ public struct LioTravelProfileSource: Sendable {
     /// Hydrates any unhydrated account files off `@MainActor` and triggers `@Observable` view updates once ready.
     @MainActor public func warm() async { await warmStore() }
 
+    /// Clears all in-memory travel profile caches across all four account stores (call on sign-out, session expiry/
+    /// rejection, and sign-out recovery so no prior account's trip, hotel, or card details remain resident in RAM).
+    @MainActor public static func invalidateMemoryCache() {
+        LioTravelProfileStore.shared.invalidateAll()
+    }
+
     /// #2853: the show-card details the menu page keeps in step with.
     @MainActor func showCardDetails() -> LioShowCardDetailsStore? { detailsStore?() }
 
@@ -603,19 +687,26 @@ public struct LioTravelProfileSource: Sendable {
                               defaults: UserDefaults = .standard,
                               isCurrent: @escaping @MainActor @Sendable () -> Bool) -> Self {
         let defaults = UncheckedDefaults(value: defaults)
-        let tripHomeDir = tripHome.directory
-        let savedPlansDir = savedPlans.directory
-        let hotelDir = LioReturnHotelStore.storageDirectory(inMessageDirectory: messageDirectory)
-        let showCardDir = LioShowCardDetailsStore.storageDirectory(inMessageDirectory: messageDirectory)
+        let directories = LioTravelProfileStore.Directories(
+            tripHome: tripHome.directory,
+            savedPlans: savedPlans.directory,
+            hotel: LioReturnHotelStore.storageDirectory(inMessageDirectory: messageDirectory),
+            showCard: LioShowCardDetailsStore.storageDirectory(inMessageDirectory: messageDirectory)
+        )
+        // Pre-normalize directory keys once at source construction so `cached(_:)` runs with 0 syscalls in `body`.
+        let keys = LioTravelProfileStore.DirectoryKeys(
+            tripHomeDirectory: directories.tripHome,
+            savedPlansDirectory: directories.savedPlans,
+            hotelDirectory: directories.hotel,
+            showCardDirectory: directories.showCard
+        )
 
         var source = Self(
             load: { today, adjust in
                 guard isCurrent() else { return LioTravelProfile() }
                 return LioTravelProfileStore.shared.readProfile(
-                    tripHomeDirectory: tripHomeDir,
-                    savedPlansDirectory: savedPlansDir,
-                    hotelDirectory: hotelDir,
-                    showCardDirectory: showCardDir,
+                    directories: directories,
+                    keys: keys,
                     nationality: defaults.value.string(forKey: LioArrivalTrip.nationalityStorageKey),
                     today: today,
                     adjust: adjust
@@ -624,10 +715,7 @@ public struct LioTravelProfileSource: Sendable {
             loadCached: { today, adjust in
                 guard isCurrent() else { return LioTravelProfile() }
                 return LioTravelProfileStore.shared.cachedProfile(
-                    tripHomeDirectory: tripHomeDir,
-                    savedPlansDirectory: savedPlansDir,
-                    hotelDirectory: hotelDir,
-                    showCardDirectory: showCardDir,
+                    keys: keys,
                     nationality: defaults.value.string(forKey: LioArrivalTrip.nationalityStorageKey),
                     today: today,
                     adjust: adjust
@@ -635,16 +723,14 @@ public struct LioTravelProfileSource: Sendable {
             },
             warmStore: {
                 await LioTravelProfileStore.shared.warm(
-                    tripHomeDirectory: tripHomeDir,
-                    savedPlansDirectory: savedPlansDir,
-                    hotelDirectory: hotelDir,
-                    showCardDirectory: showCardDir,
+                    directories: directories,
+                    keys: keys,
                     isCurrent: isCurrent
                 )
             }
         )
         source.detailsStore = {
-            LioShowCardDetailsStore(directory: showCardDir, isCurrent: isCurrent)
+            LioShowCardDetailsStore(directory: directories.showCard, isCurrent: isCurrent)
         }
         return source
     }

@@ -10,7 +10,7 @@ import UIKit
 /// PR-C performance & correctness regression suite:
 /// 1. `LioTravelProfileStore` in-memory `@Observable` aggregation (zero repeated disk reads / JSON decodes).
 /// 2. `LioPicksView` lazy loading + `PlaceThumbs` single pre-scan (474/474 hits) + `NSCache`.
-/// 3. Metro ~3.5 KB lightweight city index (41/41 parity) + on-demand per-city cache + single-parse `LioPlaces.v1.json` + `bundled()` static caches.
+/// 3. Metro ~1.5 KB lightweight city index (41/41 parity) + on-demand per-city cache + single-parse `LioPlaces.v1.json` + `bundled()` static caches.
 /// 4. `Trips → Today` static `MKMapSnapshotter` cache & Dark Mode renderer + `LioCachedFormatters` reuse + `LioMeStory` weight reduction.
 @Suite(.serialized)
 struct LioPerfPRCTests {
@@ -155,6 +155,139 @@ struct LioPerfPRCTests {
         #expect(source.cached(today).city == nil)
         #expect(source.cached(today).hotel == nil)
         #expect(source.cached(today).dietary.isEmpty)
+
+        // Sign-out invalidation (`LioTravelProfileSource.invalidateMemoryCache()`) wipes all 4 slots in RAM,
+        // and same-account re-sign-in rehydrates cleanly on the next `warm()`.
+        await source.warm()
+        #expect(LioTravelProfileStore.shared.diskReadCount(under: root) == 8)
+        #expect(source.cached(today).city?.id == "shanghai")
+        #expect(source.cached(today).hotel == hotel)
+        #expect(source.cached(today).dietary == [.peanut, .dairy])
+
+        let revisionBeforeSignOut = LioTravelProfileStore.shared.revision
+        LioTravelProfileSource.invalidateMemoryCache()
+        #expect(LioTravelProfileStore.shared.revision > revisionBeforeSignOut)
+        let afterSignOut = source.cached(today)
+        #expect(afterSignOut.city == nil)
+        #expect(afterSignOut.arrival == nil)
+        #expect(afterSignOut.stayDays == nil)
+        #expect(afterSignOut.hotel == nil)
+        #expect(afterSignOut.dietary.isEmpty)
+
+        // Same-account re-sign-in rehydrates cleanly from disk and returns to 0-disk-read memory hits.
+        await source.warm()
+        #expect(LioTravelProfileStore.shared.diskReadCount(under: root) == 12)
+        let rehydrated = source.cached(today)
+        #expect(rehydrated.city?.id == "shanghai")
+        #expect(rehydrated.hotel == hotel)
+        #expect(rehydrated.dietary == [.peanut, .dairy])
+        #expect(source.read(today) == rehydrated)
+        #expect(LioTravelProfileStore.shared.diskReadCount(under: root) == 12)
+    }
+
+    @MainActor @Test func warmNeverResurrectsStaleSnapshotAcrossConcurrentInvalidation() async throws {
+        let root = try makeTempDir("perf-prc-toctou")
+        defer {
+            LioTravelProfileStore.shared.evictForTesting(under: root)
+            try? FileManager.default.removeItem(at: root)
+        }
+
+        let directories = LioTravelProfileStore.Directories(
+            tripHome: LioTripHomeStore.storageDirectory(inMessageDirectory: root),
+            savedPlans: LioSavedPlans.storageDirectory(inMessageDirectory: root),
+            hotel: LioReturnHotelStore.storageDirectory(inMessageDirectory: root),
+            showCard: LioShowCardDetailsStore.storageDirectory(inMessageDirectory: root)
+        )
+        let keys = LioTravelProfileStore.DirectoryKeys(
+            tripHomeDirectory: directories.tripHome,
+            savedPlansDirectory: directories.savedPlans,
+            hotelDirectory: directories.hotel,
+            showCardDirectory: directories.showCard
+        )
+        let today = LioTripDay("2026-12-01")!
+
+        let plans = LioSavedPlans(directory: directories.savedPlans, isCurrent: { true })
+        let home = LioTripHomeStore(directory: directories.tripHome, isCurrent: { true })
+        let hotelStore = LioReturnHotelStore(directory: directories.hotel, isCurrent: { true })
+        let showCardStore = LioShowCardDetailsStore(directory: directories.showCard, isCurrent: { true })
+
+        try plans.save(LioPlanSummary(
+            tripID: "p-race",
+            tripVersion: 1,
+            title: "Beijing",
+            startDate: "2026-12-10",
+            undated: false,
+            days: [LioPlanSummary.Day(number: 1, date: nil, items: [])]
+        ))
+        try home.save(LioTripHomeStore.Snapshot(
+            profile: LioTripProfile(arrival: LioTripDay("2026-12-10"), stayDays: 3, cityID: "beijing", startedAt: .distantPast)
+        ))
+        let hotel = LioStayHotel(
+            place: LioTaxiPlace(
+                nameZH: "上海静安香格里拉",
+                nameEN: "Jing An Shangri-La",
+                addressZH: "上海市静安区延安中路1218号",
+                addressEN: "1218 Middle Yan'an Rd",
+                coordinate: .init(latitude: 31.2244, longitude: 121.4517, referenceSystem: .gcj02)
+            ),
+            roomNumber: "2105",
+            source: .manual
+        )
+        try hotelStore.save(hotel)
+        var card = LioShowCardDetails()
+        card.foodAllergies = [.peanut]
+        try showCardStore.save(card)
+
+        // Start from a cold cache, then simulate a full sign-out invalidation racing while `warm()` is in flight.
+        LioTravelProfileStore.shared.evictForTesting(under: root)
+        await LioTravelProfileStore.shared.warm(
+            directories: directories,
+            keys: keys,
+            isCurrent: { true },
+            beforeCommitForTesting: {
+                LioTravelProfileSource.invalidateMemoryCache()
+            }
+        )
+        let afterFullRace = LioTravelProfileStore.shared.cachedProfile(
+            keys: keys,
+            nationality: nil,
+            today: today,
+            adjust: nil
+        )
+        #expect(afterFullRace.city == nil)
+        #expect(afterFullRace.arrival == nil)
+        #expect(afterFullRace.hotel == nil)
+        #expect(afterFullRace.dietary.isEmpty)
+
+        // Simulate a single-slot invalidation (`invalidateHotels()`) racing with `warm()`:
+        // hotel must not resurrect, while unaffected slots still hydrate.
+        await LioTravelProfileStore.shared.warm(
+            directories: directories,
+            keys: keys,
+            isCurrent: { true },
+            beforeCommitForTesting: {
+                LioReturnHotelStore.invalidateMemoryCache()
+            }
+        )
+        let afterPartialRace = LioTravelProfileStore.shared.cachedProfile(
+            keys: keys,
+            nationality: nil,
+            today: today,
+            adjust: nil
+        )
+        #expect(afterPartialRace.hotel == nil)
+        #expect(afterPartialRace.city?.id == "beijing")
+        #expect(afterPartialRace.dietary == [.peanut])
+
+        // A subsequent clean `warm()` after invalidation hydrates the remaining hotel slot normally.
+        await LioTravelProfileStore.shared.warm(directories: directories, keys: keys, isCurrent: { true })
+        let settled = LioTravelProfileStore.shared.cachedProfile(
+            keys: keys,
+            nationality: nil,
+            today: today,
+            adjust: nil
+        )
+        #expect(settled.hotel == hotel)
     }
 
     // MARK: - 2. PlaceThumbs single pre-scan (474/474) + LazyVStack + NSCache
@@ -210,8 +343,8 @@ struct LioPerfPRCTests {
     @Test func metroLightweightIndexIsSmallAndMatchesAll41BundledMapFilesExactly() throws {
         let indexURL = try #require(LioMetroCity.indexURL)
         let indexData = try Data(contentsOf: indexURL)
-        // Must stay lightweight (~3.5 KB vs 1.09 MB full map JSONs).
-        #expect(indexData.count < 8_192, "LioMetroCities.v1.json unexpectedly large: \(indexData.count) bytes")
+        // Must stay lightweight (~1.5 KB vs 1.09 MB full map JSONs).
+        #expect(indexData.count < 8_192, "LioMetroCities.v1.tsv unexpectedly large: \(indexData.count) bytes")
 
         let fromIndex = try LioMetroCity.readIndex(indexData)
         let fromAllFiles = LioMetroCity.catalogueFromMapFiles()
@@ -390,6 +523,56 @@ struct LioPerfPRCTests {
         #expect(clamped.width >= 120 && clamped.height >= 80)
     }
 
+    @Test func tripMapSnapshotLifecycleStateMachinePreventsCancelBeforeStartRace() async {
+        // 1. Cancel before start: `cancel()` must not trigger `snapshotter.cancel()`, and `beginStart()` must decline.
+        let preCancelled = LioTripMapSnapshotLifecycle()
+        #expect(preCancelled.state == .idle)
+        #expect(!preCancelled.cancel())
+        #expect(preCancelled.state == .cancelled)
+        #expect(!preCancelled.beginStart())
+        #expect(!preCancelled.canRenderOverlay())
+        #expect(!preCancelled.finishIfActive())
+
+        // 2. Cancel while in flight: `cancel()` returns true once so `snapshotter.cancel()` fires, and overlay skips.
+        let midCancelled = LioTripMapSnapshotLifecycle()
+        #expect(midCancelled.beginStart())
+        #expect(midCancelled.state == .started)
+        #expect(midCancelled.canRenderOverlay())
+        #expect(midCancelled.cancel())
+        #expect(midCancelled.state == .cancelled)
+        #expect(!midCancelled.cancel())
+        #expect(!midCancelled.canRenderOverlay())
+        #expect(!midCancelled.finishIfActive())
+
+        // 3. Normal completion: `finishIfActive()` transitions `.started -> .completed` and later `cancel()` is a no-op.
+        let completed = LioTripMapSnapshotLifecycle()
+        #expect(completed.beginStart())
+        #expect(completed.canRenderOverlay())
+        #expect(completed.finishIfActive())
+        #expect(completed.state == .completed)
+        #expect(!completed.cancel())
+        #expect(!completed.finishIfActive())
+
+        // 4. Concurrent race stress: exactly one side wins the `.idle` transition with zero invalid states.
+        for _ in 0..<32 {
+            let gate = LioTripMapSnapshotLifecycle()
+            let (started, cancelledActive) = await withTaskGroup(of: (Bool, Bool).self) { group in
+                group.addTask { (gate.beginStart(), false) }
+                group.addTask { (false, gate.cancel()) }
+                var didStart = false
+                var didCancelActive = false
+                for await (s, c) in group {
+                    didStart = didStart || s
+                    didCancelActive = didCancelActive || c
+                }
+                return (didStart, didCancelActive)
+            }
+            // If `beginStart()` won, `cancel()` must have returned true; if `cancel()` won, `beginStart()` must be false.
+            #expect(started == cancelledActive)
+            #expect(gate.state == .cancelled)
+        }
+    }
+
     #if os(iOS)
     @MainActor @Test func tripMapSnapshotCacheAndOverlayRendererSupportLightAndDarkMode() throws {
         LioTripMapSnapshotCache.removeAll()
@@ -494,6 +677,22 @@ struct LioPerfPRCTests {
 
         let picksCards = try read("Picks/LioPicksCardViews.swift")
         #expect(picksCards.contains("NSCache<NSString, UIImage>"))
+        #expect(picksCards.contains(".task(id: cacheKey)"))
+
+        // 2b. Sign-out / expiry / recovery paths must clear `LioTravelProfileSource` memory cache, and
+        // `cachedProfile` must use pre-normalized keys (0 syscalls in body).
+        let travelProfile = try read("LioTravelProfile.swift")
+        let cachedProfileStart = try #require(travelProfile.range(of: "func cachedProfile("))
+        let readProfileStart = try #require(travelProfile.range(of: "func readProfile("))
+        let cachedProfileSlice = String(travelProfile[cachedProfileStart.lowerBound..<readProfileStart.lowerBound])
+        #expect(!cachedProfileSlice.contains("normalizedKey("))
+        #expect(!cachedProfileSlice.contains("resolvingSymlinksInPath"))
+
+        let appRoot = Self.shellRoot.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("App")
+        let demoBetaApp = try String(contentsOf: appRoot.appendingPathComponent("DemoBetaApp.swift"), encoding: .utf8)
+        #expect(demoBetaApp.components(separatedBy: "LioTravelProfileSource.invalidateMemoryCache()").count - 1 >= 2)
+        let probeApp = try String(contentsOf: appRoot.appendingPathComponent("CJProbeApp.swift"), encoding: .utf8)
+        #expect(probeApp.components(separatedBy: "LioTravelProfileSource.invalidateMemoryCache()").count - 1 >= 2)
 
         // 3. Trips -> Today scrolling cards must use static snapshot view instead of live MapKit layer.
         let tripHome = try read("LioTripHomeView.swift")
@@ -515,6 +714,9 @@ struct LioPerfPRCTests {
         #expect(snapshotView.contains("NSCache<NSString, UIImage>"))
         #expect(snapshotView.contains("pointOfInterestFilter = .excludingAll"))
         #expect(snapshotView.contains("UITraitCollection(userInterfaceStyle:"))
+        #expect(snapshotView.contains("LioTripMapSnapshotLifecycle"))
+        #expect(snapshotView.contains("guard measuredSize.width > 1, measuredSize.height > 1 else { return nil }"))
+        #expect(snapshotView.contains("guard let key else { return }"))
 
         // 4. LioMeStory must not nest GeometryReader + ViewThatFits + .mask.
         let meStory = try read("LioMeStory.swift")
@@ -527,7 +729,7 @@ struct LioPerfPRCTests {
         #expect(try read("LioTripBusiness.swift").components(separatedBy: "private static let cachedBundled").count - 1 == 3)
         #expect(try read("LioTransportHubs.swift").contains("private static let cachedBundled"))
 
-        // 5. No inline DateFormatter()/ISO8601DateFormatter()/NumberFormatter() outside LioCachedFormatters.swift.
+        // 6. No inline DateFormatter()/ISO8601DateFormatter()/NumberFormatter() outside LioCachedFormatters.swift.
         let enumerator = try #require(FileManager.default.enumerator(at: Self.sourcesRoot, includingPropertiesForKeys: nil))
         var inlineFormatterHits: [String] = []
         let patterns = ["DateFormatter()", "ISO8601DateFormatter()", "NumberFormatter()"]

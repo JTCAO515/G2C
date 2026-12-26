@@ -162,6 +162,7 @@ struct CJProbeRoot: View {
                         BetaSignOutRecovery(language: shell.language, issue: issue) {
                             demo.retrySignOut()
                             #if os(iOS)
+                            LioTravelProfileSource.invalidateMemoryCache()
                             LioLiveActivityRoute.shared.clear()
                             LioVisaStayCountdownStore.clear()
                             if demo.signOutIssue == nil {
@@ -172,6 +173,7 @@ struct CJProbeRoot: View {
                         }
                         #if os(iOS)
                         .task {
+                            LioTravelProfileSource.invalidateMemoryCache()
                             LioLiveActivityRoute.shared.clear()
                             LioVisaStayCountdownStore.clear()
                             liveActivityController.invalidateAndCancelPending()

@@ -1,5 +1,4 @@
 import Foundation
-import os
 
 /// The places the Stay and Explore tools offer (#2004, #2005): only what we have collected (the place library),
 /// never a web-wide search. It adds to `LioPlace` (#1992) the few fields those tools sort and filter by and

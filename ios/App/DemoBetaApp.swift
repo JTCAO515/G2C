@@ -207,6 +207,7 @@ struct DemoBetaRootView: View {
         .onChange(of: root.accounts.state, initial: true) { _, state in
             switch state {
             case .signedOut, .expired, .rejected:
+                LioTravelProfileSource.invalidateMemoryCache()
                 LioLiveActivityRoute.shared.clear()
                 LioVisaStayCountdownStore.clear()
                 liveActivityController?.invalidateAndCancelPending()
@@ -235,6 +236,7 @@ struct DemoBetaRootView: View {
     }
 
     private func signOut() {
+        LioTravelProfileSource.invalidateMemoryCache()
         LioLiveActivityRoute.shared.clear()
         LioVisaStayCountdownStore.clear()
         liveActivityController?.invalidateAndCancelPending()
