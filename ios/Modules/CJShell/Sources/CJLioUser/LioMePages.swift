@@ -1237,6 +1237,7 @@ struct LioMeHomePage: View {
     @Environment(\.lioRoadbookDirectory) private var roadbookDirectory
     @Environment(\.scenePhase) private var phase
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.lioOpenOfflineEmergencyCard) private var openOfflineEmergencyCard
     @State private var myCardsModel = LioMyCardsModel()
 
     private struct DeletionSheet: Identifiable {
@@ -1507,6 +1508,22 @@ struct LioMeHomePage: View {
                     .disabled(editingDisabled)
                     .accessibilityLabel(LioMePagesCopy.changeNameLabel(language))
                     .accessibilityIdentifier("lio.me.name")
+                }
+                Spacer(minLength: 4)
+                if let openOfflineEmergencyCard {
+                    Button {
+                        openOfflineEmergencyCard()
+                    } label: {
+                        Image(systemName: "sos.circle")
+                            .font(.system(size: 20, weight: .regular))
+                            .foregroundStyle(LioGlassPalette.sos)
+                            .frame(width: 44, height: 44)
+                            .contentShape(Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .lioFloatingSurface(Circle(), interactive: true, style: .clear)
+                    .accessibilityLabel(LioV4FocusCopy.emergencyTitle(language))
+                    .accessibilityIdentifier("lio.v4.me.sos")
                 }
             }
             .foregroundStyle(LioGlassPalette.selected)

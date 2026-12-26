@@ -25,6 +25,9 @@ struct LioTabContainer<Chat: View, Trips: View, Tools: View, Me: View>: View {
     @State private var homeInset: CGFloat = 0
     /// Counts taps on the tab that is already selected; each one returns that tab to its root page.
     @State private var reselection = LioTabReselection()
+    /// Build 109 zero-auth / zero-network / zero-LLM offline static emergency card accessible from any tab.
+    @State private var showsOfflineEmergencyCard = false
+    @State private var offlineEmergencyActionID = UUID()
 
     init(language: LioLanguage, router: LioRouter, prefillTripDraft: (@MainActor (String) -> Void)? = nil,
          @ViewBuilder chat: () -> Chat, @ViewBuilder trips: () -> Trips,
@@ -145,9 +148,18 @@ struct LioTabContainer<Chat: View, Trips: View, Tools: View, Me: View>: View {
             keyboardShown = false
             backgroundPlayback.setTyping(false)
         }
+        .sheet(isPresented: $showsOfflineEmergencyCard) {
+            LioV4OfflineEmergencyCardView(language: language)
+        }
         .environment(\.lioAskLioCanvas, true)
         .environment(\.lioBackgroundPlayback, backgroundPlayback)
         .environment(\.lioTabBarVisibility, visibility)
+        .environment(
+            \.lioOpenOfflineEmergencyCard,
+            LioOpenOfflineEmergencyAction(id: offlineEmergencyActionID) {
+                showsOfflineEmergencyCard = true
+            }
+        )
         .environment(router)
     }
 }

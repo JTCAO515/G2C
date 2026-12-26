@@ -27,6 +27,7 @@ struct LioToolsView: View {
     @Environment(LioPicksOverlayStore.self) private var picksOverlayStore: LioPicksOverlayStore?
     @Environment(LioAppContent.self) private var appContent: LioAppContent?
     @Environment(LioRouter.self) private var router: LioRouter?
+    @Environment(\.lioOpenOfflineEmergencyCard) private var openOfflineEmergencyCard
     /// Pages open when no router is present (previews).
     @State private var localPath: [LioRoute] = []
     @AppStorage(LioArrivalProgress.storageKey) private var storedArrivalProgress = ""
@@ -389,15 +390,45 @@ struct LioToolsView: View {
                     headingText
                     Spacer(minLength: 8)
                     cityPill
+                    if let openOfflineEmergencyCard {
+                        offlineEmergencyButton(openOfflineEmergencyCard)
+                    }
                 }
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-                    headingText
+                    HStack(alignment: .center, spacing: LioTheme.Spacing.sm) {
+                        headingText
+                        Spacer(minLength: 8)
+                        if let openOfflineEmergencyCard {
+                            offlineEmergencyButton(openOfflineEmergencyCard)
+                        }
+                    }
                     cityPill
                 }
             }
         } else {
-            headingText.frame(maxWidth: .infinity, alignment: .leading)
+            HStack(alignment: .center, spacing: LioTheme.Spacing.sm) {
+                headingText.frame(maxWidth: .infinity, alignment: .leading)
+                if let openOfflineEmergencyCard {
+                    offlineEmergencyButton(openOfflineEmergencyCard)
+                }
+            }
         }
+    }
+
+    private func offlineEmergencyButton(_ action: LioOpenOfflineEmergencyAction) -> some View {
+        Button {
+            action()
+        } label: {
+            Image(systemName: "sos.circle")
+                .font(.system(size: 20, weight: .regular))
+                .foregroundStyle(LioGlassPalette.sos)
+                .frame(width: 44, height: 44)
+                .contentShape(Circle())
+        }
+        .buttonStyle(LioPressableCardStyle(haptic: .lightTap))
+        .lioFloatingSurface(Circle(), interactive: true, style: .clear)
+        .accessibilityLabel(LioV4FocusCopy.emergencyTitle(language))
+        .accessibilityIdentifier("lio.v4.tools.sos")
     }
 
     private func picksSection(

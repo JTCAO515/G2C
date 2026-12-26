@@ -67,6 +67,7 @@ public struct LioEmergencySupportSheet: View {
     private let language: LioLanguage
     private let draftStorage: LocalSupportDraftStorage?
     @Environment(\.dismiss) private var dismiss
+    @State private var showsOfflineCard = false
 
     public init(language: LioLanguage, draftStorage: LocalSupportDraftStorage? = nil) {
         self.language = language
@@ -87,7 +88,22 @@ public struct LioEmergencySupportSheet: View {
                         .buttonStyle(.plain)
                         .accessibilityLabel(language.text("Close", "关闭"))
                     }
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            showsOfflineCard = true
+                        } label: {
+                            Label(LioV4FocusCopy.emergencyTitle(language), systemImage: "bolt.shield")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(LioTheme.vermilion)
+                                .frame(minHeight: 44)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("lio.v4.emergency.offline")
+                    }
                 }
+        }
+        .sheet(isPresented: $showsOfflineCard) {
+            LioV4OfflineEmergencyCardView(language: language)
         }
     }
 }

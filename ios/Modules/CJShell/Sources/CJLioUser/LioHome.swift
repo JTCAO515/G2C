@@ -759,6 +759,7 @@ public struct LioHome<MenuContent: View>: View {
     @State private var stableEnv = LioHomeStableEnv()
     @State private var replyMarkdownBlockCache = LioReplyMarkdownBlockCache()
     @State private var contextChipStore = LioComposerContextChipStore()
+    @State private var focusController = LioV4FocusController()
     @Environment(\.lioSavePhraseToMyCards) private var hostSavePhrase
     @State private var questionDrafts: [Data: LioQuestionDraft] = [:]
     @State private var profileEdit: ProfileEdit?
@@ -1496,6 +1497,7 @@ public struct LioHome<MenuContent: View>: View {
             flushPositionForBackground()
             scrollThrottle.cancel()
             replyMarkdownBlockCache.reset()
+            focusController.cancelAllInFlightStreams()
         }
         .task(id: Observation(active: canObserve, request: refreshRequest)) {
             if canObserve { await currentConversation.refreshTimeline() }
@@ -1555,6 +1557,7 @@ public struct LioHome<MenuContent: View>: View {
             showsPendingFeedback = false
             pendingFeedback = []
             feedbackDetails = nil
+            focusController.syncAccount(to: currentComposerAccountID)
         }
         .onChange(of: chatControlsSuspended) { _, suspended in
             if suspended {
@@ -1809,6 +1812,7 @@ public struct LioHome<MenuContent: View>: View {
 
     @ViewBuilder
     private func chatMessages(_ scroll: ScrollViewProxy) -> some View {
+        LioV4ArchivedHistoryCapsule(controller: focusController, language: language).equatable()
         let pending = conversation.pending
         let earlierID = conversation.nextBefore.map { Data($0.utf8) }
         if let chatID, let retained = chatLibrary?.continuity?.retainedUnsent[chatID] {
@@ -2081,6 +2085,9 @@ public struct LioHome<MenuContent: View>: View {
             }
         }
         .lioRedesignLaunch(enabled: redesignLaunch, language: language, tripHome: tripHomeStore)
+        .background {
+            LioV4PureShowCardHost(controller: focusController, language: language).equatable()
+        }
         // #2790: asked once, only once the server has said
         // whether this account already chose.
         .sheet(isPresented: Binding(get: { chatReviewAsking }, set: { _ in })) {
@@ -2588,6 +2595,7 @@ public struct LioHome<MenuContent: View>: View {
         return LioComposerView(
             state: composerState,
             contextChipStore: contextChipStore,
+            focusController: focusController,
             scrollFollowState: scrollFollowState,
             language: language,
             activeAccountID: activeAccountID,
@@ -3445,6 +3453,7 @@ struct LioComposerView: View {
 
     let state: LioComposerDraftState
     let contextChipStore: LioComposerContextChipStore
+    let focusController: LioV4FocusController
     let scrollFollowState: LioScrollFollowState
     let language: LioLanguage
     let activeAccountID: String?
@@ -3474,6 +3483,7 @@ struct LioComposerView: View {
     init(
         state: LioComposerDraftState,
         contextChipStore: LioComposerContextChipStore,
+        focusController: LioV4FocusController,
         scrollFollowState: LioScrollFollowState,
         language: LioLanguage,
         activeAccountID: String?,
@@ -3493,6 +3503,7 @@ struct LioComposerView: View {
     ) {
         self.state = state
         self.contextChipStore = contextChipStore
+        self.focusController = focusController
         self.scrollFollowState = scrollFollowState
         self.language = language
         self.activeAccountID = activeAccountID
@@ -3522,6 +3533,7 @@ struct LioComposerView: View {
         let sendAnimation = LioTheme.Motion.animation(.spring(response: 0.28, dampingFraction: 0.72), reduceMotion: reduceMotion)
 
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            LioV4FocusBarView(controller: focusController, language: language).equatable()
             if let visibleChip {
                 LioComposerContextChipBar(chip: visibleChip, language: language) {
                     contextChipStore.remove()
@@ -3628,6 +3640,7 @@ struct LioComposerView: View {
         }
         .onChange(of: activeAccountID, initial: true) { _, next in
             contextChipStore.syncAccount(to: next)
+            focusController.syncAccount(to: next)
         }
         .onChange(of: typing) { _, isTyping in
             state.setFocused(isTyping && isChatTab && !settingsOpen && scenePhase == .active)
