@@ -97,4 +97,94 @@
 
 - [x] `NEW-001` 微基准压测与安全红线评估完成并落盘本文档；
 - [x] `authorization_budget.py` 计量红线 100% 保持原样，未削弱 `flock` / `synchronous=FULL` / `attempts_sha256`；
-- [x] `provider.py` 保持单请求单连接 + `Connection: close` + `writer.transport.abort()`，未引入有计量风险的 Keep-Alive 连接池（仅在异常路径附带只读 `http_status` 供 `external_guard` 区分 4xx/5xx，并同步更新 `c0.source.json`）。
+- [x] `provider.py` 保持单请求单连接 + `Connection: close` + `writer.transport.abort()`，未引入有计量风险的 Keep-Alive 连接池（仅在异常路径附带只读 `http_status` 供 `external_guard` 区分 4xx/5xx，并同步更新 `c0.source.json`）；
+- [x] **Phase 1 专项落地（2026-12-26，`perf/new-001-budget-phase1-index-reuse`）**：零协议变更读复用 + `attempt_model_receipt_sha` 局部表达式索引 + 无感 `sublimits` 热路径去冗余 + 经审批旧账本安全归档轮转工具与 Runbook（见第六节）。
+
+---
+
+## 六、Phase 1 落地优化与前后实测对比（2026-12-26）
+
+### 6.1 香港 2C8G 实盘触发背景与 Phase 1 改动范围
+
+2026-12-26 香港线上 `m4-outflows.sqlite` 实测已累积 **`5,608` 行**（`ADOPTED_SUBLIMITS_1` 模式），在 HK 2C8G ESSD 隔离副本上单次 `journal_state() = 20.34 ms`、`authorization_usage() = 52.56 ms`、单对 `begin+finish p50 = 144.4 ms`、`c=12` p95 飙升至 **`2,302.4 ms`**（吞吐锁死 `~6.0–6.7 pairs/s`）。
+
+本 Phase 1 专项改动在 **100% 保留 `fcntl.flock(LOCK_EX)`、`PRAGMA synchronous=FULL`、`WRITE_INTENT → SQLite COMMIT → ADOPTED / ADOPTED_SUBLIMITS_1` 双存储锚点协议与 `attempts_sha256` / `sublimits_sha256` 逐字节等价性** 的前提下，落地四项零协议变更优化：
+
+1. **同事务读复用（`backend/usage/cj_usage/authorization_budget.py`）**：`mutation()` 内 `require_producer(db)` 调用 `_read_journal_state(db)` 读取 `attempt` 全表后，经线程局部快照（绑定 `(db, db.total_changes)`）将 `rows` 传递给 `begin()` 中的 `authorization_usage(db, rows=rows)` 复用（并向后兼容原 `authorization_usage(db)` 签名，同时自动惠及 8 个子服务 `*_budget.py` 模块），彻底消除 `begin()` 中的第二次全表扫描；
+2. **`journal_state` 与 `_price_receipt` 零语义变更热路径优化**：
+   - 对只读不可变的 `(id, kind, input_sha, state, receipt)` 5-元组字符串行使用严格有界 LRU 编码缓存（`maxsize=12_288`），拼接 `b'[' + b','.join(parts) + b']'` 后全量 SHA-256，与 `canonical(rows)` 逐字节完全等价；
+   - `_price_receipt` 预编译 64-hex 正则、消除每行 5 次模块 `import` 与字典重建，并对默认不可变费率表下的 `(kind, raw)` 计价结果启用有界 LRU 缓存（`maxsize=12_288`；任意定价常量 monkeypatch 自动绕过）；
+   - `backend/usage/cj_usage/sublimits.py` 新增 O(1) `is_active(db)` 消除 `begin()` 内冗余 `snapshot(db)` 全表扫描；对无独立线额（全部策略字段为 `None`）的 `A`/`B` 线在 `admit()` 中跳过未使用的 `usage(db, line)` JOIN 扫描（`C`/`L`/`E`/`F` 等有限额线路逻辑 100% 不变）；
+3. **`attempt_model_receipt_sha` 局部表达式索引（零数据/零哈希变更）**：
+   - 在可写初始化路径幂等创建（对既有 HK 账本在 `adoption.lock` + `BEGIN IMMEDIATE` + `require_producer(db)` 下创建，对已封存 `transfer.json` 的 Mac 账本绝不写入）：
+     ```sql
+     CREATE INDEX IF NOT EXISTS attempt_model_receipt_sha
+     ON attempt(json_extract(receipt, '$.receipt_sha256'))
+     WHERE kind='model' AND receipt IS NOT NULL
+     ```
+   - `finish()` 查重 SQL 显式补齐 `AND receipt IS NOT NULL`（与原语义 100% 等价，使 SQLite 查询规划器证明局部索引谓词），彻底消灭全表 `json_extract` 扫描；
+4. **经审批的旧账本安全归档轮转工具与 Runbook**：
+   - 新增 `deploy/hk/budget_ledger_archive.py`（`plan` / `rotate` / `verify`）、单测 `deploy/tests/test_budget_ledger_archive.py` 与运维手册 [`docs/release/hk-budget-ledger-archive-runbook.md`](./hk-budget-ledger-archive-runbook.md)，支持在停 `worker` 维护窗口、经 JT 审批后先备份再归档将活跃账本安全控制在 `< 1,000` 行（默认 `800` 行），并通过 `CJ_M4_LIMITS_JSON` 保守收紧累计上限，确保 ADR-0003 冻结与 `sublimits` 精确守恒、绝不在生产静默删行。
+
+### 6.2 `EXPLAIN QUERY PLAN` 与 `attempts_sha256` 逐字节一致性证明
+
+测试环境：macOS（Apple Silicon NVMe）, CPython `3.14.7`, SQLite `3.53.4`, `origin/main @ 4ebba2980`（Baseline）vs `perf/new-001-budget-phase1-index-reuse`（Phase 1）同数据集对照：
+
+- **`finish()` 查重 `EXPLAIN QUERY PLAN`**：
+  - 优化前：`SCAN attempt`（`N=5,608` 耗时 **`1.4267 ms`**）
+  - 优化后：`SEARCH attempt USING INDEX attempt_model_receipt_sha (<expr>=?)`（`N=5,608` 耗时 **`0.0043 ms`**，**331× 加速**）
+- **哈希逐字节一致性（`hashes_byte_identical = true`）**：
+  - `N=800`：`attempts_sha256 = ff19c59c3ad019ef...`、`sublimits_sha256 = 9c20bc8e16a02e7a...`（前后完全一致）
+  - `N=1,000`：`attempts_sha256 = 152a4bc59d16717e...`、`sublimits_sha256 = bae4dee7d9b7b9c0...`（前后完全一致）
+  - `N=5,608`：`attempts_sha256 = 64e45a20b3030ed7...`、`sublimits_sha256 = f0482fffdfcca7ee...`（前后完全一致）
+
+### 6.3 单对操作前后对比（`HK_PRODUCER`, 串行 $C=1$）
+
+| 场景（账本行数 / 锚点模式） | `journal_state` (1×) 前 → 后 | `authorization_usage` (1×) 前 → 后 | `finish` 查重 前 → 后 | `begin()` p50 前 → 后 | `finish()` p50 前 → 后 | **`begin+finish` p50 前 → 后** | 降幅 / 倍数 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `N=1,000`（`ADOPTED`） | 1.29 → **0.77 ms** | 2.64 → **0.45 ms** | 0.193 → **0.0043 ms** | 6.01 → **2.63 ms** | 3.58 → **2.43 ms** | 9.59 → **5.10 ms** | **-46.8%（1.88×）** |
+| `N=1,000`（`ADOPTED_SUBLIMITS_1`） | 1.34 → **0.77 ms** | 2.64 → **0.46 ms** | 0.228 → **0.0044 ms** | 10.84 → **3.37 ms** | 4.80 → **3.19 ms** | 15.74 → **6.58 ms** | **-58.2%（2.39×）** |
+| `N=5,608`（`ADOPTED`） | 8.08 → **5.13 ms** | 14.45 → **2.80 ms** | 1.332 → **0.0041 ms** | 33.34 → **12.42 ms** | 19.20 → **11.68 ms** | 52.87 → **24.07 ms** | **-54.5%（2.20×）** |
+| **`N=5,608`（`ADOPTED_SUBLIMITS_1`，香港实盘态）** | 8.41 → **5.20 ms** | 14.30 → **2.80 ms** | 1.427 → **0.0043 ms** | 59.94 → **17.23 ms** | 26.24 → **16.13 ms** | **86.02 → 33.43 ms** | **-61.1%（2.57×）** |
+| **归档轮转后 `N=800`（`ADOPTED_SUBLIMITS_1`）** | 8.41 → **0.62 ms** | 14.30 → **0.38 ms** | 1.427 → **0.0042 ms** | 59.94 → **2.89 ms** | 26.24 → **2.70 ms** | **86.02 → 5.57 ms** | **-93.5%（15.4×）** |
+
+> 注：表中 `authorization_usage` 列为独立调用 `authorization_usage(db)`（含一次 SQL 读）的耗时；在 `begin()` 内部因直接复用 `require_producer(db)` 已读取的 `rows`，实际零 SQL 全表扫描（单测 `test_begin_reuses_require_producer_rows_without_second_attempt_full_scan` 通过 SQLite `set_trace_callback` 验证 `SELECT kind,state,receipt FROM attempt` 执行次数为 `0`）。
+
+### 6.4 并发阶梯前后对比（$C \in \{1, 6, 8, 10, 12\}$，每线程 3 对 `begin+finish`）
+
+#### A. 香港实盘态 `ADOPTED_SUBLIMITS_1`（`N=5,608`、`N=1,000` 及归档后 `N=800`）
+
+| 场景 | 并发 $C$ | 吞吐（pairs/s）前 → 后 | p50 延迟 前 → 后 | p95 延迟 前 → 后 | Max 延迟 前 → 后 |
+|---|---:|---:|---:|---:|---:|
+| `N=5,608`（实盘不归档） | 1 | 11.72 → **29.46**（2.51×） | 84.95 → **33.87 ms** | 85.89 → **33.87 ms** | 85.89 → **33.87 ms** |
+| `N=5,608`（实盘不归档） | 6 | 11.67 → **30.06**（2.58×） | 509.77 → **198.81 ms** | 518.73 → **200.40 ms** | 518.73 → **200.40 ms** |
+| `N=5,608`（实盘不归档） | 8 | 11.70 → **29.94**（2.56×） | 682.29 → **266.15 ms** | 685.22 → **268.15 ms** | 685.64 → **268.44 ms** |
+| `N=5,608`（实盘不归档） | 10 | 11.70 → **26.66**（2.28×） | 854.51 → **368.35 ms** | 855.83 → **379.40 ms** | 856.81 → **379.56 ms** |
+| **`N=5,608`（实盘不归档）** | **12** | **11.71 → 27.83（2.38×）** | **1,026.21 → 430.42 ms** | **1,027.62 → 431.68 ms** | **1,027.87 → 431.71 ms** |
+| `N=1,000` | 1 | 66.38 → **150.24**（2.26×） | 14.81 → **6.61 ms** | 15.41 → **6.64 ms** | 15.41 → **6.64 ms** |
+| `N=1,000` | 6 | 63.93 → **148.20**（2.32×） | 90.99 → **40.09 ms** | 97.85 → **40.52 ms** | 97.85 → **40.52 ms** |
+| `N=1,000` | 8 | 65.38 → **148.51**（2.27×） | 120.29 → **53.26 ms** | 125.62 → **54.20 ms** | 125.69 → **54.28 ms** |
+| `N=1,000` | 10 | 64.22 → **135.08**（2.10×） | 155.08 → **70.63 ms** | 155.67 → **76.34 ms** | 155.95 → **78.62 ms** |
+| **`N=1,000`** | **12** | **63.70 → 146.01（2.29×）** | **188.14 → 80.08 ms** | **188.98 → 81.63 ms** | **189.05 → 85.01 ms** |
+| **归档后 `N=800` vs 原 `N=5,608`** | **1** | **11.72 → 178.92（15.3×）** | **84.95 → 5.45 ms** | **85.89 → 5.74 ms** | **85.89 → 5.74 ms** |
+| **归档后 `N=800` vs 原 `N=5,608`** | **6** | **11.67 → 177.96（15.2×）** | **509.77 → 33.42 ms** | **518.73 → 33.73 ms** | **518.73 → 33.73 ms** |
+| **归档后 `N=800` vs 原 `N=5,608`** | **8** | **11.70 → 176.34（15.1×）** | **682.29 → 44.74 ms** | **685.22 → 46.48 ms** | **685.64 → 46.56 ms** |
+| **归档后 `N=800` vs 原 `N=5,608`** | **10** | **11.70 → 172.28（14.7×）** | **854.51 → 57.05 ms** | **855.83 → 59.17 ms** | **856.81 → 59.39 ms** |
+| **归档后 `N=800` vs 原 `N=5,608`** | **12** | **11.71 → 173.58（14.8×）** | **1,026.21 → 68.46 ms** | **1,027.62 → 69.01 ms** | **1,027.87 → 69.03 ms** |
+
+#### B. 基础模式 `ADOPTED`（无 `sublimits`，同第三节基线口径对照）
+
+| 场景 | 并发 $C$ | 吞吐（pairs/s）前 → 后 | p50 延迟 前 → 后 | p95 延迟 前 → 后 | Max 延迟 前 → 后 |
+|---|---:|---:|---:|---:|---:|
+| `N=5,608` | 1 | 20.31 → **41.30**（2.03×） | 49.51 → **24.06 ms** | 49.72 → **24.41 ms** | 49.72 → **24.41 ms** |
+| `N=5,608` | 6 | 20.06 → **39.70**（1.98×） | 293.86 → **145.13 ms** | 301.73 → **162.97 ms** | 301.73 → **162.97 ms** |
+| `N=5,608` | 8 | 19.97 → **41.23**（2.06×） | 397.72 → **193.08 ms** | 406.80 → **194.10 ms** | 407.53 → **194.57 ms** |
+| `N=5,608` | 10 | 19.41 → **40.58**（2.09×） | 507.16 → **246.06 ms** | 522.48 → **248.39 ms** | 522.66 → **248.78 ms** |
+| **`N=5,608`** | **12** | **18.94 → 40.97（2.16×）** | **621.29 → 290.97 ms** | **658.61 → 294.11 ms** | **659.12 → 294.21 ms** |
+| `N=1,000` | 1 | 101.30 → **194.08**（1.92×） | 9.80 → **5.09 ms** | 9.82 → **5.20 ms** | 9.82 → **5.20 ms** |
+| `N=1,000` | 6 | 99.89 → **195.23**（1.95×） | 59.56 → **30.43 ms** | 61.42 → **31.00 ms** | 61.42 → **31.00 ms** |
+| `N=1,000` | 8 | 100.28 → **194.39**（1.94×） | 78.81 → **40.92 ms** | 79.30 → **41.08 ms** | 80.90 → **41.16 ms** |
+| `N=1,000` | 10 | 99.51 → **196.07**（1.97×） | 99.87 → **50.31 ms** | 100.90 → **51.26 ms** | 101.43 → **51.29 ms** |
+| **`N=1,000`** | **12** | **100.86 → 195.06（1.93×）** | **116.86 → 60.99 ms** | **119.59 → 61.71 ms** | **119.77 → 61.71 ms** |
+
+> **香港 2C8G ESSD 推算收益**：在 HK 2C8G 上仅部署 Phase 1 代码（不归档、`N=5,608`）预计可将 `begin+finish` 串行 CPU 耗时削减约 **58%–61%**；在维护窗口经审批完成旧账本归档轮转（`N=5,608 → 800`）后，CPU 全表扫描开销再降 ~85%，叠加云盘 ESSD 6 次 `fsync` 固定开销（约 `6–15 ms`），单对 `begin+finish` 预计从 `144.4 ms` 降至 **`~18–30 ms`**，`c=12` 吞吐由 `~6.0–6.7 pairs/s` 提升至 **`~33–55 pairs/s`**，彻底解除 2C8G 调高并发的账本硬瓶颈。

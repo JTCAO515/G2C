@@ -8,6 +8,7 @@ The operator keeps this journal across releases/restores, outside database dumps
 from cj_strict_json import compact
 from contextlib import contextmanager,nullcontext
 from datetime import datetime
+from functools import lru_cache
 import hashlib
 import fcntl
 import json
@@ -187,16 +188,93 @@ def _notify_model_finished(attempt,raw_receipt):
         hook(attempt,raw_receipt)
 
 
+_RECEIPT_INDEX_NAME='attempt_model_receipt_sha'
+_RECEIPT_INDEX_SQL=(
+    "CREATE INDEX IF NOT EXISTS attempt_model_receipt_sha "
+    "ON attempt(json_extract(receipt, '$.receipt_sha256')) "
+    "WHERE kind='model' AND receipt IS NOT NULL"
+)
+_HEX64_RE=re.compile(r'[0-9a-f]{64}')
+_ROW_CACHE_MAXSIZE=12_288
+_PRICE_CACHE_MAXSIZE=12_288
+_MUTATION_STATE=threading.local()
+_DEFAULT_MODEL_PRICES=MODEL_PRICES
+_DEFAULT_MODEL_INPUT_PRICE=MODEL_INPUT_PRICE
+_DEFAULT_MODEL_OUTPUT_PRICE=MODEL_OUTPUT_PRICE
+_DEFAULT_AMAP_PRICE=AMAP_PRICE
+_DEFAULT_AMAP_ENDPOINTS=AMAP_ENDPOINTS
+_SHARED_TOOL_SERVICES_CACHE=None
+_MODEL_SERVICE_PRICERS_CACHE=None
+
+
 def canonical(value):
     return compact(value, sort_keys=True)
 
 
-def journal_state(db):
+@lru_cache(maxsize=_ROW_CACHE_MAXSIZE)
+def _encode_attempt_row(attempt_id,kind,input_sha,state,receipt):
+    return canonical((attempt_id,kind,input_sha,state,receipt))
+
+
+def _journal_digest(rows):
+    if not rows:
+        return 0,hashlib.sha256(b'[]').hexdigest()
+    encode=_encode_attempt_row
+    parts=[]
+    append=parts.append
+    for row in rows:
+        attempt_id,kind,input_sha,state,receipt=row
+        if (type(attempt_id) is str and type(kind) is str and type(input_sha) is str
+                and type(state) is str and (receipt is None or type(receipt) is str)):
+            append(encode(attempt_id,kind,input_sha,state,receipt))
+        else:
+            append(canonical(row))
+    return len(rows),hashlib.sha256(b'['+b','.join(parts)+b']').hexdigest()
+
+
+def _read_journal_state(db):
     rows=db.execute('SELECT id,kind,input_sha,state,receipt FROM attempt ORDER BY id').fetchall()
-    return len(rows),hashlib.sha256(canonical(rows)).hexdigest()
+    count,digest=_journal_digest(rows)
+    return rows,count,digest
 
 
-def _price_receipt(kind, raw):
+def journal_state(db):
+    _,count,digest=_read_journal_state(db)
+    return count,digest
+
+
+_default_journal_state=journal_state
+
+
+def _model_service_pricers():
+    global _MODEL_SERVICE_PRICERS_CACHE
+    if _MODEL_SERVICE_PRICERS_CACHE is None:
+        from .menu_budget import menu_price
+        from .roadbook_budget import roadbook_price
+        from .translation_budget import translation_price
+        _MODEL_SERVICE_PRICERS_CACHE={
+            'translation.1':translation_price,
+            'roadbook.1':roadbook_price,
+            'menu.1':menu_price,
+        }
+    return _MODEL_SERVICE_PRICERS_CACHE
+
+
+def _cached_shared_tool_services():
+    global _SHARED_TOOL_SERVICES_CACHE
+    if _SHARED_TOOL_SERVICES_CACHE is None:
+        from . import hotel_budget,metro_nearby_budget,nearby_budget,roadbook_budget,transit_budget
+        _SHARED_TOOL_SERVICES_CACHE={
+            nearby_budget.SERVICE:('place',nearby_budget.ORIGIN,nearby_budget.OPERATIONS,True),
+            metro_nearby_budget.SERVICE:('place',metro_nearby_budget.ORIGIN,metro_nearby_budget.OPERATIONS,True),
+            hotel_budget.SERVICE:('place',hotel_budget.ORIGIN,hotel_budget.OPERATIONS,True),
+            roadbook_budget.AMAP_SERVICE:('place',roadbook_budget.AMAP_ORIGIN,roadbook_budget.AMAP_OPERATIONS,True),
+            transit_budget.SERVICE:(transit_budget.KIND,transit_budget.ORIGIN,transit_budget.OPERATIONS,True),
+        }
+    return _SHARED_TOOL_SERVICES_CACHE
+
+
+def _price_receipt_uncached(kind, raw, services=None):
     if raw is None:
         return None
     try:
@@ -206,43 +284,74 @@ def _price_receipt(kind, raw):
     if type(receipt) is not dict:
         return None
     digest=receipt.get('receipt_sha256' if kind=='model' else 'response_sha256')
-    if type(digest) is not str or re.fullmatch('[0-9a-f]{64}',digest) is None:
+    if type(digest) is not str or _HEX64_RE.fullmatch(digest) is None:
         return None
     if kind=='model':
-        if receipt.get('service') == 'translation.1':
-            from .translation_budget import translation_price
-            return translation_price(receipt)
-        if receipt.get('service') == 'roadbook.1':
-            from .roadbook_budget import roadbook_price
-            return roadbook_price(receipt)
-        if receipt.get('service') == 'menu.1':
-            from .menu_budget import menu_price
-            return menu_price(receipt)
+        service=receipt.get('service')
+        if type(service) is str:
+            pricer=_model_service_pricers().get(service)
+            if pricer is not None:
+                return pricer(receipt)
         supplier=(receipt.get('model_id'),receipt.get('region'),receipt.get('endpoint'))
-        prices=MODEL_PRICES.get(supplier) if all(type(value) is str for value in supplier) else None
+        prices=(MODEL_PRICES.get(supplier)
+                if (type(supplier[0]) is str and type(supplier[1]) is str and type(supplier[2]) is str)
+                else None)
         if prices is None:
             return None
         usage=receipt.get('usage')
         if type(usage) is not dict:
             return None
-        prompt,completion,total=(usage.get(key) for key in ('prompt_tokens','completion_tokens','total_tokens'))
-        if (any(type(value) is not int or not 0<=value<=1_000_000 for value in (prompt,completion,total))
-                or not 0<total==prompt+completion):
+        prompt=usage.get('prompt_tokens')
+        completion=usage.get('completion_tokens')
+        total=usage.get('total_tokens')
+        if (type(prompt) is not int or type(completion) is not int or type(total) is not int
+                or not (0<=prompt<=1_000_000 and 0<=completion<=1_000_000 and 0<total<=1_000_000)
+                or total!=prompt+completion):
             return None
         return prompt*prices[0]+completion*prices[1]
     endpoint=receipt.get('endpoint')
-    services=shared_tool_services()
-    if receipt.get('service') in services:
+    if services is None:
+        services=(_cached_shared_tool_services() if shared_tool_services is _default_shared_tool_services
+                  else shared_tool_services())
+    service=receipt.get('service')
+    if type(service) is str and service in services:
         # Only on a row of the registered kind; a mismatched kind never falls back to AMAP_ENDPOINTS.
-        registered,origin,operations,_=services[receipt.get('service')]
+        registered,origin,operations,_=services[service]
         operation=receipt.get('operation')
         if (registered==kind and type(operation) is str and operation in operations
                 and endpoint==origin+operations[operation]):
             return AMAP_PRICE
         return None
-    if kind in AMAP_ENDPOINTS and type(endpoint) is str and endpoint in AMAP_ENDPOINTS[kind]:
+    endpoints=AMAP_ENDPOINTS.get(kind)
+    if endpoints is not None and type(endpoint) is str and endpoint in endpoints:
         return AMAP_PRICE
     return None
+
+
+@lru_cache(maxsize=_PRICE_CACHE_MAXSIZE)
+def _price_receipt_cached(kind, raw):
+    return _price_receipt_uncached(kind, raw, _cached_shared_tool_services())
+
+
+def _default_pricing_active():
+    return (MODEL_PRICES is _DEFAULT_MODEL_PRICES
+            and MODEL_INPUT_PRICE==_DEFAULT_MODEL_INPUT_PRICE
+            and MODEL_OUTPUT_PRICE==_DEFAULT_MODEL_OUTPUT_PRICE
+            and AMAP_PRICE==_DEFAULT_AMAP_PRICE
+            and AMAP_ENDPOINTS is _DEFAULT_AMAP_ENDPOINTS
+            and shared_tool_services is _default_shared_tool_services
+            and _price_receipt is _default_price_receipt)
+
+
+def _price_receipt(kind, raw):
+    if raw is None:
+        return None
+    if type(kind) is str and type(raw) is str and _default_pricing_active():
+        return _price_receipt_cached(kind, raw)
+    return _price_receipt_uncached(kind, raw)
+
+
+_default_price_receipt=_price_receipt
 
 
 def shared_tool_services():
@@ -253,12 +362,32 @@ def shared_tool_services():
     #1577) and roadbook places (entry 18) are place calls; intercity trains (item 4, #1520) are route calls.
     Each has its own count.
     """
-    from . import hotel_budget,metro_nearby_budget,nearby_budget,roadbook_budget,transit_budget
-    return {nearby_budget.SERVICE:('place',nearby_budget.ORIGIN,nearby_budget.OPERATIONS,True),
-            metro_nearby_budget.SERVICE:('place',metro_nearby_budget.ORIGIN,metro_nearby_budget.OPERATIONS,True),
-            hotel_budget.SERVICE:('place',hotel_budget.ORIGIN,hotel_budget.OPERATIONS,True),
-            roadbook_budget.AMAP_SERVICE:('place',roadbook_budget.AMAP_ORIGIN,roadbook_budget.AMAP_OPERATIONS,True),
-            transit_budget.SERVICE:(transit_budget.KIND,transit_budget.ORIGIN,transit_budget.OPERATIONS,True)}
+    return dict(_cached_shared_tool_services())
+
+
+_default_shared_tool_services=shared_tool_services
+
+
+def _has_receipt_index(db):
+    return db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='index' AND name=?",
+        (_RECEIPT_INDEX_NAME,),
+    ).fetchone() is not None
+
+
+def _ensure_receipt_index(db):
+    if not _has_receipt_index(db):
+        db.execute(_RECEIPT_INDEX_SQL)
+
+
+def _active_mutation_snapshot(db):
+    stack=getattr(_MUTATION_STATE,'stack',None)
+    if not stack:
+        return None,None
+    entry_db,entry_changes,rows,has_sublimits=stack[-1]
+    if entry_db is db and entry_changes is not None and getattr(db,'total_changes',None)==entry_changes:
+        return rows,has_sublimits
+    return None,None
 
 
 def shared_place_services():
@@ -278,16 +407,47 @@ def separately_counted_place(db):
     return separately_counted(db,'place')
 
 
-def authorization_usage(db):
-    """Read-only totals over original rows, in fixed-point CNY for each category."""
+def authorization_usage(db=None, *, rows=None):
+    """Read-only totals over original rows, in fixed-point CNY for each category.
+
+    Accepts either `db` (backward-compatible default) or pre-fetched `rows`
+    (`(id, kind, input_sha, state, receipt)` or `(kind, state, receipt)` tuples)
+    to avoid a second full scan of `attempt` inside `mutation()`.
+    """
     counts=dict.fromkeys(LIMITS,0)
     estimates=dict.fromkeys(LIMITS,0)
     holds=dict.fromkeys(LIMITS,0)
-    for kind,state,receipt in db.execute('SELECT kind,state,receipt FROM attempt'):
+    if rows is None:
+        if db is None:
+            raise TypeError('authorization_usage requires db or rows')
+        rows,_=_active_mutation_snapshot(db)
+    unit_holds={kind:unit_hold(kind) for kind in LIMITS}
+    use_cache=_default_pricing_active()
+    price_cached=_price_receipt_cached
+    price_fn=_price_receipt
+    default_price=_price_receipt is _default_price_receipt
+    services=None
+    if not use_cache and default_price:
+        services=(_cached_shared_tool_services() if shared_tool_services is _default_shared_tool_services
+                  else shared_tool_services())
+    source=db.execute('SELECT kind,state,receipt FROM attempt') if rows is None else rows
+    for row in source:
+        if len(row)==5:
+            _,kind,_,state,receipt=row
+        else:
+            kind,state,receipt=row
         counts[kind]+=1
-        estimate=_price_receipt(kind,receipt) if state=='RECEIVED' else None
+        if state=='RECEIVED' and receipt is not None:
+            if use_cache and type(kind) is str and type(receipt) is str:
+                estimate=price_cached(kind,receipt)
+            elif default_price:
+                estimate=_price_receipt_uncached(kind,receipt,services)
+            else:
+                estimate=price_fn(kind,receipt)
+        else:
+            estimate=None
         if estimate is None:
-            holds[kind]+=unit_hold(kind)
+            holds[kind]+=unit_holds[kind]
         else:
             estimates[kind]+=estimate
     estimates['model']+=M1_ESTIMATED
@@ -322,8 +482,21 @@ class AuthorizationBudget:
                 db.execute('CREATE TABLE IF NOT EXISTS attempt(id TEXT PRIMARY KEY,kind TEXT NOT NULL,input_sha TEXT NOT NULL,state TEXT NOT NULL,receipt TEXT)')
                 db.execute('CREATE TABLE IF NOT EXISTS producer(singleton INTEGER PRIMARY KEY CHECK(singleton=1),identity TEXT NOT NULL,ledger_id TEXT NOT NULL)')
                 db.execute('INSERT OR IGNORE INTO producer VALUES(1,?,?)',(MAC_PRODUCER,uuid.uuid4().hex))
+                if (not (self.root/'transfer.json').exists()
+                        and db.execute('SELECT identity FROM producer WHERE singleton=1').fetchone()==(MAC_PRODUCER,)):
+                    _ensure_receipt_index(db)
             self.ledger_id=db.execute('SELECT ledger_id FROM producer WHERE singleton=1').fetchone()[0]
-            if self.producer==HK_PRODUCER:self.require_producer(db)
+            needs_hk_index=False
+            if self.producer==HK_PRODUCER:
+                self.require_producer(db)
+                needs_hk_index=not _has_receipt_index(db)
+        if needs_hk_index:
+            with (HK_ANCHOR.parent/'adoption.lock').open('a') as handle:
+                fcntl.flock(handle,fcntl.LOCK_EX)
+                with self.connect() as db:
+                    db.execute('BEGIN IMMEDIATE')
+                    self.require_producer(db)
+                    _ensure_receipt_index(db)
         self.path.chmod(0o600)
 
     @contextmanager
@@ -339,7 +512,7 @@ class AuthorizationBudget:
         if now.tzinfo is None or now>=self.deadline:raise BudgetUnknown('M4 authorization expired')
         if self.authorization_guard is not None:self.authorization_guard()
 
-    def require_producer(self,db):
+    def _require_producer_snapshot(self,db):
         if db.execute('SELECT identity,ledger_id FROM producer WHERE singleton=1').fetchone()!=(self.producer,self.ledger_id):
             raise BudgetUnknown('M4 journal moved; original producer is read only')
         if self.producer==MAC_PRODUCER and (self.root/'transfer.json').exists():
@@ -347,14 +520,24 @@ class AuthorizationBudget:
         if self.producer==HK_PRODUCER:
             from .sublimits import ADOPTED,snapshot
             anchor=json.loads(HK_ANCHOR.read_bytes())
+            if journal_state is _default_journal_state:
+                rows,count,digest=_read_journal_state(db)
+            else:
+                rows=None
+                count,digest=journal_state(db)
             if (anchor['state'] not in ('ADOPTED',ADOPTED) or anchor['ledger_id']!=self.ledger_id
-                    or journal_state(db)!=(anchor['attempt_count'],anchor['attempts_sha256'])):
+                    or (count,digest)!=(anchor['attempt_count'],anchor['attempts_sha256'])):
                 raise BudgetUnknown('M4 non-restored adoption control differs')
             allocations=snapshot(db)
             if ((anchor['state']==ADOPTED)!=(allocations is not None) or
                     allocations is not None and anchor.get('sublimits_sha256')!=allocations):
                 raise BudgetUnknown('M4 non-restored sublimit control differs')
-            return anchor
+            return anchor,rows,allocations is not None
+        return None,None,None
+
+    def require_producer(self,db):
+        anchor,_,_=self._require_producer_snapshot(db)
+        return anchor
 
     @contextmanager
     def mutation(self):
@@ -366,8 +549,20 @@ class AuthorizationBudget:
             intent=None
             with self.connect() as db:
                 db.execute('BEGIN IMMEDIATE')
-                anchor=self.require_producer(db)
-                yield db
+                if (type(self).require_producer is AuthorizationBudget.require_producer
+                        and 'require_producer' not in self.__dict__):
+                    anchor,rows,has_sublimits=self._require_producer_snapshot(db)
+                else:
+                    anchor=self.require_producer(db)
+                    rows=None;has_sublimits=None
+                stack=getattr(_MUTATION_STATE,'stack',None)
+                if stack is None:
+                    stack=[];_MUTATION_STATE.stack=stack
+                stack.append((db,getattr(db,'total_changes',None),rows,has_sublimits))
+                try:
+                    yield db
+                finally:
+                    stack.pop()
                 if self.producer==HK_PRODUCER:
                     from .sublimits import snapshot
                     count,digest=journal_state(db)
@@ -388,7 +583,8 @@ class AuthorizationBudget:
         with self.mutation() as db:
             if db.execute('SELECT 1 FROM attempt WHERE id=?',(attempt,)).fetchone():
                 raise BudgetUnknown('M4 original attempt is read only')
-            counts,estimates,holds=authorization_usage(db)
+            rows,has_sublimits=_active_mutation_snapshot(db)
+            counts,estimates,holds=authorization_usage(db,rows=rows)
             count=counts[kind]
             if kind in ('place','route'):
                 # Separately authorized services (Nearby, hotel search, intercity trains)
@@ -402,8 +598,10 @@ class AuthorizationBudget:
                     raise BudgetUnknown('M4 model authorization ceiling')
             elif sum(estimates[k]+holds[k] for k in LIMITS if k!='model')+reserve>tool_ceiling():
                 raise BudgetUnknown('M4 tool authorization ceiling')
-            from .sublimits import snapshot,admit
-            line=admit(db,attempt,kind) if snapshot(db) is not None else None
+            from .sublimits import admit,is_active
+            if has_sublimits is None:
+                has_sublimits=is_active(db)
+            line=admit(db,attempt,kind) if has_sublimits else None
             db.execute('INSERT INTO attempt VALUES(?,?,?,\'INTENT\',NULL)',
                        (attempt,kind,hashlib.sha256(raw).hexdigest()))
             if line is not None:db.execute('INSERT INTO attempt_sublimit VALUES(?,?)',(attempt,line))
@@ -413,7 +611,10 @@ class AuthorizationBudget:
         raw_receipt=canonical(receipt).decode()
         is_model=False
         with self.mutation() as db:
-            if 'receipt_sha256' in receipt and db.execute("SELECT 1 FROM attempt WHERE id<>? AND kind='model' AND json_extract(receipt,'$.receipt_sha256')=?",(attempt,receipt['receipt_sha256'])).fetchone():
+            if 'receipt_sha256' in receipt and db.execute(
+                    "SELECT 1 FROM attempt WHERE id<>? AND kind='model' AND receipt IS NOT NULL AND json_extract(receipt,'$.receipt_sha256')=?",
+                    (attempt,receipt['receipt_sha256']),
+            ).fetchone():
                 raise BudgetUnknown('M4 supplier receipt identity reused; original outcome unknown')
             row=db.execute('SELECT kind FROM attempt WHERE id=? AND state=\'INTENT\'',(attempt,)).fetchone()
             if row is None:
