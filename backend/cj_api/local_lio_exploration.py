@@ -281,7 +281,12 @@ class ExplorationPlanning:
         if self.generation is not None:
             return self.generation.plan(self,worker,binding,view,locale=locale,effective=effective,
                 prior_model_calls=prior_model_calls)
-        raw=self._model(worker,binding,view,RESPONSE,RESPONSE_SYSTEM,dict(scene='plan_now_preview',locale=locale,
+        plan_system=RESPONSE_SYSTEM
+        city_val=effective.get('city')
+        if type(city_val) is str and city_val.strip():
+            from .lio_city_guard import destination_constraint_prompt
+            plan_system=destination_constraint_prompt(city_val)+plan_system
+        raw=self._model(worker,binding,view,RESPONSE,plan_system,dict(scene='plan_now_preview',locale=locale,
             groups=0,duration_days=days,effective=effective,prior_model_calls=prior_model_calls))
         value=decode(raw.encode())
         if not isinstance(value,dict) or value.keys()!={'version','body','groups'} or value['version']!=RESPONSE or value['groups']!=[] or not isinstance(value['body'],str):

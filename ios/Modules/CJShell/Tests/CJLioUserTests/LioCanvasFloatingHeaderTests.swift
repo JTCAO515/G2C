@@ -106,4 +106,36 @@ struct LioCanvasFloatingHeaderTests {
         #expect(!uiTests.contains(#"app.staticTexts["Lio"]"#))
         #expect(!uiTests.contains(#"app.staticTexts["lio.name"]"#))
     }
+
+    @Test func chatTopHeaderVeilMasksScrolledContentWithReduceTransparencyAndSafeAreaCoverage() throws {
+        let home = try loadSource("LioHome.swift")
+        let chrome = try loadSource("LioGlassChrome.swift")
+
+        let chat = try slice(
+            home,
+            from: "private var chat: some View {",
+            until: "private var archive: LioChatArchive? {"
+        )
+        #expect(chat.contains("let headerTopMargin = LioGlassMetrics.portrait + LioGlassMetrics.headerBottomSpacing"))
+        #expect(chat.contains("LioStatusBarSoftener()"))
+
+        let softener = try slice(
+            home,
+            from: "private struct LioStatusBarSoftener: View {",
+            until: "private extension View {"
+        )
+        #expect(softener.contains("@Environment(\\.accessibilityReduceTransparency)"))
+        #expect(softener.contains("@Environment(\\.lioAskLioCanvas)"))
+        #expect(softener.contains("LioGlassPalette.headerVeil"))
+        #expect(softener.contains("LioGlassMetrics.headerVeilSolidBand"))
+        #expect(softener.contains("LioGlassMetrics.headerVeilFadeBand"))
+        #expect(softener.contains("ignoresSafeAreaEdges: .top"))
+        #expect(softener.contains(".allowsHitTesting(false)"))
+        #expect(softener.contains(".accessibilityHidden(true)"))
+
+        #expect(chrome.contains("static let headerVeil = dynamic("))
+        #expect(chrome.contains("static let headerBottomSpacing: CGFloat"))
+        #expect(chrome.contains("static let headerVeilSolidBand: CGFloat"))
+        #expect(chrome.contains("static let headerVeilFadeBand: CGFloat"))
+    }
 }
