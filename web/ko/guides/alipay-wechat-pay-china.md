@@ -3,7 +3,7 @@
 > 출국 전 해외카드를 등록하고, 위챗페이 공식 200위안/3% 수수료 기준과 현금 백업, 200위안부터 가능한 출국 세금 환급 기준을 확인하세요.
 
 - Canonical HTML: https://go2china.space/ko/guides/alipay-wechat-pay-china
-- 최종 확인일: 2026-12-18
+- 최종 확인일: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -33,7 +33,7 @@ WeChat(위챗페이)·Alipay·UnionPay는 해외 또는 중국 휴대폰 번호�
 
 ## 검증된 해외카드 수수료와 한도는 어떻게 되나요?
 
-Go2China는 공식 원문에서 확인된 기준만 숫자로 표시합니다. 2026-12-18 기준 현행 해외카드 수수료 페이지가 확인된 곳은 텐페이(위챗페이)입니다.
+Go2China는 공식 원문에서 확인된 기준만 숫자로 표시합니다. 2026-12-26 기준 현행 해외카드 수수료 페이지가 확인된 곳은 텐페이(위챗페이)입니다.
 
 | 항목 | 위챗페이(텐페이 공식) | 알리페이(현행 규정) | 실물 카드·위안화 현금 |
 | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ Go2China는 공식 원문에서 확인된 기준만 숫자로 표시합니다. 2
 | 결제 한도 수치 | 약관에 숫자 미기재(앱·카드사 확인) | 앱·카드사 확인 | 카드사·ATM 한도 |
 | 지원 브랜드 | Visa/Mastercard/UnionPay/Amex/JCB/Diners/Discover | Visa/Mastercard/UnionPay/Amex/JCB/Diners/Discover | 매장 로고 확인 |
 
-_결제 수단별 검증 현황 (확인일: 2026-12-18)_
+_결제 수단별 검증 현황 (확인일: 2026-12-26)_
 
 ## 위안화 현금 환전과 출국 세금 환급(Tax Refund) 조건은?
 

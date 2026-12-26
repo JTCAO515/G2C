@@ -3,7 +3,7 @@
 > 디디 국제판·알리페이·위챗으로 쉽게 호출하고, 도시별로 다른 지하철 해외카드 결제 방식을 출발 전에 확인하세요.
 
 - Canonical HTML: https://go2china.space/ko/guides/didi-taxi-metro-china
-- 최종 확인일: 2026-12-23
+- 최종 확인일: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -34,7 +34,7 @@ Alipay(Transport→Taxi), WeChat(Me→Services→Mobility) 또는 해외 번호�
 | 도시 | 검증된 규정 | 확인일 |
 | --- | --- | --- |
 | 베이징 | 지원 로고가 있는 해외카드로 개찰구 태깅 및 발매기 구매 가능 | 2026-12-23 |
-| 청두 | 해외카드 연결 알리페이로 지하철·시내버스 결제 가능 | 2026-12-16 |
+| 청두 | 해외카드 연결 알리페이로 지하철·시내버스 결제 가능 | 2026-12-26 |
 | 상하이 | 서비스센터 소액 환전·해외카드 티켓 구매 가능(개찰구 태깅과 별도) | 2026-12-23 |
 | 충칭 | 매표소 현금/POS 카드로 실물 기간권 구매 가능(비퉁선 제외) | 2026-12-23 |
 | 선전 | 고객센터 POS로 해외카드 티켓 구매 가능(개찰구 태깅과 별도) | 2026-12-23 |

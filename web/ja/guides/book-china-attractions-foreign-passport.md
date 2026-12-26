@@ -3,7 +3,7 @@
 > 検証済み15施設の事前予約開始日・北京時間の発売時刻・休館日・パスポート対応状況を一覧で解説します。
 
 - Canonical HTML: https://go2china.space/ja/guides/book-china-attractions-foreign-passport
-- 最終確認日: 2026-12-16
+- 最終確認日: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 

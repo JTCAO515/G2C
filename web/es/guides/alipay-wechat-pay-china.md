@@ -3,7 +3,7 @@
 > Vincula tu tarjeta antes de volar, conoce la regla oficial de 200 RMB / 3 % de Weixin Pay y guarda algo de efectivo RMB como respaldo.
 
 - Canonical HTML: https://go2china.space/es/guides/alipay-wechat-pay-china
-- Última verificación: 2026-12-18
+- Última verificación: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -30,7 +30,7 @@ La validación depende de tu banco emisor; conviene probarlo antes del viaje.
 
 ## ¿Cuáles son las comisiones verificadas y sus límites?
 
-A fecha 2026-12-18 solo está verificada en esta base la regla oficial de Tenpay (Weixin Pay).
+A fecha 2026-12-26 solo está verificada en esta base la regla oficial de Tenpay (Weixin Pay).
 
 | Concepto | Weixin Pay (Tenpay oficial) | Alipay (regla en vivo) | Tarjeta física y efectivo RMB |
 | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ A fecha 2026-12-18 solo está verificada en esta base la regla oficial de Tenpay
 | Límites numéricos | No publicados en el acuerdo — ver app/banco | Ver app Alipay y banco | Según tu banco / cajero ATM |
 | Marcas aceptadas | Visa, Mastercard, UnionPay, Amex, JCB, Diners, Discover | Visa, Mastercard, UnionPay, Amex, JCB, Diners, Discover | Comprobar logos visibles |
 
-_Reglas de pago verificadas (2026-12-18)_
+_Reglas de pago verificadas (2026-12-26)_
 
 ## ¿Cómo conseguir efectivo RMB y pedir la devolución de impuestos?
 

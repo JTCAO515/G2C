@@ -3,7 +3,7 @@
 //
 // Factual honesty rule:
 // - Weixin Pay: Tenpay waives the international card fee on purchases <= RMB 200 and charges
-//   3% of the FULL purchase amount above RMB 200 (checked 2026-12-18).
+//   3% of the FULL purchase amount above RMB 200 (checked 2026-12-26).
 // - Alipay: live overseas-card fee schedule is NOT verified in Go2China's dataset. Only compute
 //   an Alipay scenario when the caller explicitly passes a user-entered custom rate/threshold.
 

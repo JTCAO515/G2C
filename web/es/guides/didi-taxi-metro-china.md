@@ -3,7 +3,7 @@
 > Pide coche desde Alipay, WeChat o Didi-Greater China y revisa cómo paga cada ciudad en el metro.
 
 - Canonical HTML: https://go2china.space/es/guides/didi-taxi-metro-china
-- Última verificación: 2026-12-23
+- Última verificación: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -30,7 +30,7 @@ Cada ciudad aplica su propia regla verificada.
 | Ciudad | Regla verificada | Fecha |
 | --- | --- | --- |
 | Pekín | Tarjetas extranjeras compatibles pueden tocar directamente en tornos o máquinas | 2026-12-23 |
-| Chengdu | Alipay con tarjeta extranjera sirve en todo el metro y autobuses | 2026-12-16 |
+| Chengdu | Alipay con tarjeta extranjera sirve en todo el metro y autobuses | 2026-12-26 |
 | Shanghai | Centros de servicio cambian moneda y venden billetes con tarjeta (distinto del torno) | 2026-12-23 |
 | Chongqing | Taquillas venden abonos físicos con efectivo o POS (excluye línea Bitong) | 2026-12-23 |
 | Shenzhen | Atención al cliente acepta tarjetas extranjeras vía POS (distinto del torno) | 2026-12-23 |
