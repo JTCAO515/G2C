@@ -109,13 +109,15 @@ def exchange(runtime,code,*,version=VERSION):
 
 def renew(runtime,token,formal=None):
     from .configuration import account_roster_enabled
-    decision=checker_for(runtime.auth).check(token)
+    roster_on=account_roster_enabled()
+    decision=(checker_for(runtime.auth,roster_database=runtime.database())
+              if roster_on else checker_for(runtime.auth)).check(token)
     if decision.status is AdmissionStatus.UNKNOWN:
         raise ValueError('original session identity unavailable')
     if decision.status is not AdmissionStatus.ALLOWED:
         return None
     principal=decision.principal
-    if principal.subject not in runtime.demo_subjects and not account_roster_enabled():
+    if principal.subject not in runtime.demo_subjects and not roster_on:
         return None
     scope=scope_for(ISSUER,principal.subject)
     with runtime.database().connect(scope) as connection:

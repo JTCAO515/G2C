@@ -717,6 +717,7 @@ class Runtime:
             logging.getLogger('cj_usage.audit').info(
                 'TYPED_MEMORY_WRITE_GATE_ENFORCED profiles=%d unwrapped=0',
                 len(wrapped_typed_memory.collection.profiles))
+        template=_template_subject(wrapped_typed_memory.collection.profiles) if roster_on and wrapped_typed_memory is not None else None
         lio_memory_factory=None
         lio_profile_epoch_reader=None
         if (self.demo_subjects or roster_on) and wrapped_typed_memory is not None:
@@ -724,7 +725,6 @@ class Runtime:
             from cj_api.local_lio_memory import lio_candidates
             from cj_memory.epoch_projection import CurrentScopeEpochReader
 
-            template=_template_subject(wrapped_typed_memory.collection.profiles) if roster_on else None
             lio_profile_epoch_reader=(CurrentScopeEpochReader.for_api(
                 database, wrapped_typed_memory, template_subject=template)
                 if roster_on else CurrentScopeEpochReader.for_api(database, self.typed_memory))
@@ -762,13 +762,14 @@ class Runtime:
         # (what CJ_LIO_TRIP_AUTOSAVE off gave).
         from cj_api.public_launch_runtime import DEFAULT_COST_LEDGER_PATH,PublicLaunchGuardRuntime
         lio_undo_sources=None
-        selected_roster=None if roster_on else (self.demo_subjects or None)
+        selected_roster=self.demo_subjects if roster_on else (self.demo_subjects or None)
+        planning_roster=planning if roster_on else (planning or None)
         app=create_local_app(conninfo_path=None,auth_dir=self.auth,database=database,run_context=self.context,
             confirmation_signer=signer,history_configuration=history,
             account_admission=True,needs_profile=needs_profile,message_subjects=message_subjects,
             existing_display_reads=True,cleanup_configuration=cleanup,
-            cleanup_subjects=None if roster_on else (planning or None),
-            demo_dialogue_subjects=None if roster_on else (planning or None),
+            cleanup_subjects=planning_roster,
+            demo_dialogue_subjects=planning_roster,
             lio_dialogue_subjects=selected_roster,lio_memory_factory=lio_memory_factory,
             lio_calendar_subjects=selected_roster,
             lio_exploration_subjects=selected_roster,
@@ -778,26 +779,27 @@ class Runtime:
             account_roster=roster_on)
         if wrapped_typed_memory is not None:
             from cj_memory.typed_api import register_typed_routes
-            register_typed_routes(app,database=database,auth_dir=self.auth,configuration=wrapped_typed_memory)
+            register_typed_routes(app,database=database,auth_dir=self.auth,configuration=wrapped_typed_memory,
+                **({'account_roster':True,'template_subject':template} if roster_on else {}))
         if planning or (roster_on and needs_profile=='manual-v1'):
             from cj_trip.local_needs_app import register_local_needs_routes
             from cj_trip.local_manual_app import register_local_manual_routes
             from cj_trip.local_structured_read import register_local_structured_read_routes
-            route_subjects=None if roster_on else planning
+            roster_kw={'roster_fallback':True} if roster_on else {}
             register_local_needs_routes(app,database=database,auth_dir=self.auth,confirmation_signer=signer,
-                planning_only=True,selected_subjects=route_subjects)
+                planning_only=True,selected_subjects=planning,**roster_kw)
             register_local_manual_routes(app,database=database,auth_dir=self.auth,confirmation_signer=signer,
-                editing_only=True,selected_subjects=route_subjects)
+                editing_only=True,selected_subjects=planning,**roster_kw)
             register_local_structured_read_routes(app,database=database,auth_dir=self.auth,
-                selected_subjects=route_subjects)
+                selected_subjects=planning,**roster_kw)
             if cleanup is not None:
-                register_assembly_erasure(app,database,self.auth,cleanup,route_subjects)
+                register_assembly_erasure(app,database,self.auth,cleanup,planning,**roster_kw)
         if self.demo_subjects or roster_on:
             # #2846: the trip reminder read, for the same subjects as the rich trip read; 404 unless
             # CJ_LIO_TRIP_REMINDERS=1 at request time.
             from cj_trip.local_reminder_read import register_local_reminder_routes
             register_local_reminder_routes(app,database=database,auth_dir=self.auth,
-                selected_subjects=None if roster_on else self.demo_subjects)
+                selected_subjects=self.demo_subjects,**({'roster_fallback':True} if roster_on else {}))
             from .demo_login import register_demo_login
             register_demo_login(app)
 
@@ -892,7 +894,7 @@ def assembly_cleanup(database):
         lambda cursor:cleanup_transaction(cursor,database),local_socket=local)
 
 
-def register_assembly_erasure(app,database,auth_dir,configuration,subjects):
+def register_assembly_erasure(app,database,auth_dir,configuration,subjects,*,roster_fallback=False):
     import uuid
     from cj_api.local_account_admission_v2 import account_checker_for
     from cj_api.supabase_cleanup import SupabaseCleanupRuntime
@@ -903,7 +905,8 @@ def register_assembly_erasure(app,database,auth_dir,configuration,subjects):
     from cj_memory_withdrawal.erasure_driver_v2 import ErasureServiceV2
     from cj_message.auth_boundary import Boundary
 
-    checker=account_checker_for(auth_dir,database,selected_subjects=subjects)
+    checker=(account_checker_for(auth_dir,database,selected_subjects=subjects,roster_fallback=True)
+             if roster_fallback else account_checker_for(auth_dir,database,selected_subjects=subjects))
     boundary=Boundary(checker,lambda principal:database.message_repository(scope_for(principal.issuer,principal.subject)),
         lambda:uuid.uuid4().hex)
 

@@ -15,6 +15,7 @@ def create_local_rich_read_app(*, conninfo_path, auth_dir, run_context, max_resp
 
 
 def register_local_rich_read_routes(app, *, database, auth_dir,
-                                   max_response_bytes=1_000_000, selected_subjects=None):
+                                   max_response_bytes=1_000_000, selected_subjects=None, roster_fallback=False):
     return _register_calendar_read_routes(app,database=database,auth_dir=auth_dir,
-        max_response_bytes=max_response_bytes,selected_subjects=selected_subjects,rich=True)
+        max_response_bytes=max_response_bytes,selected_subjects=selected_subjects,rich=True,
+        roster_fallback=roster_fallback)

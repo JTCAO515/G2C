@@ -56,8 +56,8 @@ class LioCandidates(DemoCandidates):
     """Explicit deployment wiring only; no consent for broader history."""
     job_batch_version = lio_batch.VERSION
 
-    def __init__(self, collection, selected_subjects, *, original_allows=None):
-        super().__init__(collection, selected_subjects)
+    def __init__(self, collection, selected_subjects, *, original_allows=None, roster_check=None):
+        super().__init__(collection, selected_subjects, roster_check=roster_check)
         self.original_allows = original_allows
 
     def _query_message(self, context, message_id):

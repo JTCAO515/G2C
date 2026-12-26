@@ -18,7 +18,7 @@ from cj_api.local_app import (LocalDatabase,scope_for,ISSUER,AUDIENCE,KEY_ID,Inv
 from cj_api.memory_boundary import (MemoryBoundary,MemoryBinding,MemoryAccessBlocked,
                                     MemorySourceRejected,build_memory_boundary)
 from cj_api.message_routes import BodyError,_body_error,_error,_require_octets,_stream_octets,_token
-from cj_auth.interfaces import AdmissionStatus,AdmissionReason
+from cj_auth.interfaces import AdmissionStatus,AdmissionReason,Fact
 from cj_auth.jwt_adapter import JWTConfiguration,StaticPublicKeys,VerificationKey
 from cj_auth.account_revocation import AccountRevocationAccess
 from cj_api.local_account_admission_v2 import retired_for
@@ -99,7 +99,8 @@ def create_local_typed_app(*,conninfo_path,auth_dir,configuration,max_body_bytes
 
 
 def register_typed_routes(app,*,database:LocalDatabase,auth_dir,configuration:TypedConfiguration,
-                          max_body_bytes=32768,max_response_bytes=1_000_000):
+                          max_body_bytes=32768,max_response_bytes=1_000_000,
+                          account_roster=False,template_subject=None):
     """Install existing v2 routes using the trusted host's scoped runtime database.
 
     The host constructs the database with travel capability and its original
@@ -107,16 +108,33 @@ def register_typed_routes(app,*,database:LocalDatabase,auth_dir,configuration:Ty
     AUTH, account retirement, source policy and current leases stay route-owned.
     """
     _require_typed_host(configuration,max_body_bytes,max_response_bytes)
+    if type(account_roster) is not bool:
+        raise CompositionUnavailable('explicit account roster flag required')
     _register_typed_routes(app,database=database,auth_dir=auth_dir,configuration=configuration,
-        max_body_bytes=max_body_bytes,max_response_bytes=max_response_bytes)
+        max_body_bytes=max_body_bytes,max_response_bytes=max_response_bytes,
+        account_roster=account_roster,template_subject=template_subject)
 
 
-def _register_typed_routes(app,*,database,auth_dir,configuration,max_body_bytes,max_response_bytes):
+def _register_typed_routes(app,*,database,auth_dir,configuration,max_body_bytes,max_response_bytes,
+                           account_roster=False,template_subject=None):
     auth_dir=Path(auth_dir)
     keys=StaticPublicKeys({KEY_ID:VerificationKey('RS256',(auth_dir/'public.pem').read_bytes())})
+    roster_db=database if account_roster else None
+    invited=(InvitedSubjects(auth_dir/'invited.json') if roster_db is None
+             else InvitedSubjects(auth_dir/'invited.json',roster_database=roster_db))
+
+    def _profile_subject(principal):
+        if principal.subject in configuration.collection.profiles:
+            return principal.subject
+        if (account_roster and template_subject is not None
+                and template_subject in configuration.collection.profiles
+                and invited._roster_active(principal) is Fact.YES):
+            return template_subject
+        return None
 
     def resolve(principal, *, provision=True):
-        if principal.subject not in configuration.collection.profiles:
+        key=_profile_subject(principal)
+        if key is None:
             raise MemorySourceRejected()
         scope=scope_for(principal.issuer,principal.subject)
         if provision:
@@ -125,7 +143,7 @@ def _register_typed_routes(app,*,database,auth_dir,configuration,max_body_bytes,
                     conn.execute('INSERT INTO cj_memory_scope(scope) VALUES(%s) ON CONFLICT DO NOTHING',(scope,))
         repository=Repository(lambda:database.connect(scope),scope,
             transaction_binder=lambda conn,cur:conn.bind_scope(cur),typed_context=True)
-        return MemoryBinding(scope,Service(repository,manual_policy=configuration.policy(principal.subject)))
+        return MemoryBinding(scope,Service(repository,manual_policy=configuration.policy(key)))
 
     def policy(principal,scope,kind,command,raw,stage):
         if command is None:return True
@@ -133,10 +151,12 @@ def _register_typed_routes(app,*,database,auth_dir,configuration,max_body_bytes,
             stored=conn.execute('SELECT original_input FROM cj_memory_operation WHERE scope=%s AND operation_id=%s',
                                 (scope,command.operation_id)).fetchone()
         if stored is not None and bytes(stored[0])==raw:return True
-        return configuration.collection.profiles[principal.subject].expires_at>datetime.now(timezone.utc)
+        key=_profile_subject(principal)
+        if key is None:return False
+        return configuration.collection.profiles[key].expires_at>datetime.now(timezone.utc)
 
     boundary=build_memory_boundary(environment='local',jwt_configuration=JWTConfiguration(ISSUER,AUDIENCE,'RS256',0),
-        verification_keys=keys,access_provider=AccountRevocationAccess(InvitedSubjects(auth_dir/'invited.json'),retired_for(database)),
+        verification_keys=keys,access_provider=AccountRevocationAccess(invited,retired_for(database)),
         resolve_binding=resolve,source_policy=policy)
 
     def query(request,fields):
