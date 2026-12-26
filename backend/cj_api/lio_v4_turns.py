@@ -8,33 +8,33 @@ Implements spec §1.1, §3.2 (`cj_turn_binding` / `cj_turn_event` / `cj_focus_fr
   - Strict 1:1 `turn_id <-> run_ref` binding (never creates a second state machine).
   - Per-view generation anti-hijacking `(device_alias, view_id, revision)`: late responses for an older
     revision fall back strictly to their original task record and NEVER overwrite the higher-revision
-    active focus frame (Case #06).
+    active focus frame (Case #06). Immutable frame conflict checks include `memory_epoch` (`None` vs `0`).
   - `memory_epoch` preserves `None` (`NULL` = unobserved `cj_memory_scope` row) distinct from `0`
-    (`IS NOT DISTINCT FROM` comparison semantics, Case #12).
+    (`IS NOT DISTINCT FROM` comparison semantics, Case #12) and rejects `bool` coercion.
   - `focus_refs` permits only minimal opaque handles (rejects raw chat/POI/OCR/allergy prose).
 - **`GET /v2/turns/{turn_id}/events?after_seq=<n>`**:
   - Strictly monotonic `seq` cursor resume (`after_seq` or `Last-Event-ID: seq:<n>`).
-  - Re-authorizes every replayed event through the current fence / denied-roots set & short-lived
-    dispatch permit:
+  - Re-authorizes every replayed event through the current fence / denied-roots set & ref-counted
+    short-lived dispatch permit (with bounded timeout + same-thread reentrancy guard, running in
+    Starlette worker threadpool so the asyncio event loop NEVER blocks):
     - Withdrawn content or `provenance_complete=False` emits an empty tombstone
-      (`tombstone=True, payload=None`, fail-closed, Cases #07/#09/#10).
+      (`tombstone=True, payload=None`, fail-closed, Cases #07/#09/#10) and NEVER pollutes `T_useful`.
     - Committed `'receipt'` events retain authoritative `SAVED` status while redacting withdrawn
       display fields (`redacted=True`, Case #28).
     - Expired/evicted cursors return **`410 Gone`** with a pointer to refetch an authorized snapshot
       (`GET /v2/turns/{turn_id}/snapshot`, Case #16).
   - Single terminal event constraint per `turn_id` (at most 1 `'end'` or `'stop'`).
-  - Zero cross-tenant existence oracle: unauthorized scopes see identical not-found/denied failure
-    (Case #22).
+  - Fail-closed default scope resolver: reads ONLY trusted middleware `request.state.account_scope`
+    (never trusts client-spoofable HTTP headers); cross-tenant accesses see uniform 404 (zero oracle).
 - **Unified monotonic clock timing (`TurnTimingBreakdown`)**:
-  - Explicitly distinguishes `T_useful`, `T_text`, `T_model`, `T_complete`, `T_save` and segmented
-    server/proxy latencies. Strictly forbids counting `'status'` progress events toward `T_useful`
-    (Case #24).
-- **Standalone FastAPI `APIRouter`**:
-  - Mountable in one line during Phase 1 merge without touching `app.py` now.
+  - Explicitly distinguishes `T_useful`, `T_text`, `T_model`, `T_complete`, `T_save`, plus informational
+    `client_sent_mono_ms` and segmented server/proxy latencies. Strictly forbids counting `'status'`,
+    fenced, or `provenance_complete=False` events toward `T_useful` (Case #24).
 """
 from __future__ import annotations
 
 from contextlib import contextmanager
+import copy
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import hashlib
@@ -44,12 +44,12 @@ import re
 import secrets
 import threading
 import time
-from typing import Any, Callable, Iterator, Literal, Mapping, Protocol, Sequence
+from typing import Any, Callable, Iterable, Iterator, Literal, Mapping, Protocol
 from uuid import uuid4
 
 from fastapi import APIRouter, Header, Query, Request
 from fastapi.responses import JSONResponse, StreamingResponse
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator, model_validator
 
 FocusMode = Literal['preview', 'append', 'replace', 'inspect', 'compare', 'edit', 'clarify', 'help']
 TurnEventType = Literal['status', 'verified_block', 'proposal', 'receipt', 'end', 'stop']
@@ -85,7 +85,7 @@ class RequestIdConflictError(TurnEngineError):
 
 
 class FocusRevisionConflictError(TurnEngineError):
-    """Attempt to mutate an immutable (scope, device_alias, view_id, revision) frame."""
+    """Attempt to mutate an immutable (scope, device_alias, view_id, revision) frame or spoof binding."""
 
 
 class CursorExpiredError(TurnEngineError):
@@ -106,6 +106,14 @@ class DispatchBlockedError(TurnEngineError):
     """Outbound dispatch blocked by epoch/fence re-check under short-lived dispatch permit."""
 
 
+class PermitTimeoutError(TurnEngineError):
+    """Bounded wait for short-lived dispatch permit timed out -> 503 Service Busy."""
+
+
+class PermitReentrancyError(TurnEngineError):
+    """Same-thread nested permit acquisition attempted (fail-closed self-deadlock guard)."""
+
+
 class ServiceGateClosedError(TurnEngineError):
     """Restore fence / pin verification failed; serving traffic is fail-closed (Case #23)."""
 
@@ -117,7 +125,7 @@ class ServiceGateClosedError(TurnEngineError):
 class FocusLegInput(BaseModel):
     model_config = ConfigDict(extra='forbid')
 
-    leg_no: int = Field(..., ge=1)
+    leg_no: StrictInt = Field(..., ge=1)
     city_key: str = Field(..., min_length=1, max_length=32)
 
     @field_validator('city_key')
@@ -156,7 +164,7 @@ class ViewGenerationInput(BaseModel):
 
     device_alias: str = Field(..., min_length=1, max_length=64)
     view_id: str = Field(..., min_length=1, max_length=64)
-    revision: int = Field(..., ge=0)
+    revision: StrictInt = Field(..., ge=0)
 
     @field_validator('device_alias', 'view_id')
     @classmethod
@@ -167,7 +175,7 @@ class ViewGenerationInput(BaseModel):
 
 
 class TurnCreateRequest(BaseModel):
-    """`POST /v2/turns` request contract."""
+    """`POST /v2/turns` request contract (StrictInt rejects bool coercion on epoch/revision)."""
     model_config = ConfigDict(extra='forbid')
 
     request_id: str = Field(..., min_length=1, max_length=128)
@@ -177,11 +185,11 @@ class TurnCreateRequest(BaseModel):
     view: ViewGenerationInput
     legs: list[FocusLegInput] = Field(default_factory=list)
     focus_refs: FocusRefsInput = Field(default_factory=FocusRefsInput)
-    memory_epoch: int | None = Field(default=None, ge=0)
+    memory_epoch: StrictInt | None = Field(default=None, ge=0)
     locale: str = Field(default='zh', min_length=2, max_length=16)
     input_ref: str = Field(..., min_length=1, max_length=128)
     action_id: str | None = Field(default=None, max_length=128)
-    expected_journey_version: int | None = Field(default=None, ge=0)
+    expected_journey_version: StrictInt | None = Field(default=None, ge=0)
     client_sent_mono_ms: float | None = Field(default=None, ge=0.0)
 
     @field_validator('legs')
@@ -191,6 +199,13 @@ class TurnCreateRequest(BaseModel):
             if leg.leg_no != idx:
                 raise ValueError(f'legs must have sequential leg_no starting at 1; index {idx} had {leg.leg_no}')
         return legs
+
+    @field_validator('client_sent_mono_ms', mode='before')
+    @classmethod
+    def _reject_bool_mono_ms(cls, value: Any) -> Any:
+        if isinstance(value, bool):
+            raise ValueError('client_sent_mono_ms must be numeric, not bool')
+        return value
 
     @model_validator(mode='after')
     def _validate_journey_binding_for_mutating_modes(self) -> 'TurnCreateRequest':
@@ -202,13 +217,14 @@ class TurnCreateRequest(BaseModel):
 class TurnTimingBreakdown(BaseModel):
     """Unified monotonic-clock end-to-end latency breakdown (spec §5).
 
-    IRON RULE: `status` events, skeletons, and unverified/failed outputs NEVER set `t_useful_ms`
-    or `t_text_ms`. Missing useful output stays `None` (`has_useful_output=False`) and is never
-    silently dropped from SLA denominators.
+    IRON RULE: `status` events, skeletons, fenced events, and `provenance_complete=False` events
+    NEVER set `t_useful_ms` or `t_text_ms`. Server timings are computed strictly on server
+    monotonic clock (never subtracting uncalibrated `client_sent_mono_ms`).
     """
     model_config = ConfigDict(extra='forbid')
 
     accepted_mono_ms: float
+    client_sent_mono_ms: float | None = None
     # Core traveler-facing monotonic milestones (ms elapsed from accepted_mono_ms)
     t_useful_ms: float | None = None
     t_text_ms: float | None = None
@@ -256,7 +272,7 @@ class TurnWireEvent(BaseModel):
     model_config = ConfigDict(extra='forbid')
 
     turn_id: str
-    seq: int = Field(..., ge=1)
+    seq: StrictInt = Field(..., ge=1)
     event_type: TurnEventType
     cursor: str
     tombstone: bool = False
@@ -276,8 +292,8 @@ class TurnEventsReplayResponse(BaseModel):
     model_config = ConfigDict(extra='forbid')
 
     turn_id: str
-    after_seq: int = Field(..., ge=0)
-    last_seq: int = Field(..., ge=0)
+    after_seq: StrictInt = Field(..., ge=0)
+    last_seq: StrictInt = Field(..., ge=0)
     terminal: bool
     events: list[TurnWireEvent]
     timing: TurnTimingBreakdown
@@ -291,90 +307,147 @@ class TurnSnapshotResponse(BaseModel):
     run_ref: str
     episode_id: str
     status: TurnStatus
-    last_seq: int
+    last_seq: StrictInt
     memory_epoch: int | None
     events: list[TurnWireEvent]
     timing: TurnTimingBreakdown
 
 
 # ---------------------------------------------------------------------------
-# Short-Lived Dispatch Permit & Fence Re-Authorization Protocol
+# Ref-Counted Short-Lived Dispatch Permit & Fence Re-Authorization Protocol
 # ---------------------------------------------------------------------------
+
+@dataclass
+class _ScopeEntry:
+    lock: '_ScopePermitLock'
+    refcount: int = 0
+
 
 class DispatchPermitCoordinator:
     """Per-scope readers-writer short-lived dispatch permit (spec §3.3).
 
-    - Outbound dispatch (LLM, tools, SSE first-emit/replay, async extraction) acquires a SHARED permit
-      only for the bounded check+hand-off step (never held across slow model inference or I/O).
-    - Privacy withdrawal / erasure acquires an EXCLUSIVE permit for the same scope, guaranteeing no
-      stale pre-withdrawal dispatch slips out concurrently with fence installation.
+    Hardening:
+    - Reference-counted `_scopes` map evicts idle scopes when `refcount == 0` (zero memory leak).
+    - Bounded wait timeout (`default_timeout_seconds`) raises `PermitTimeoutError` instead of hanging.
+    - Same-thread nested acquisition guard raises `PermitReentrancyError` (prevents self-deadlock).
     """
 
-    def __init__(self) -> None:
+    def __init__(self, *, default_timeout_seconds: float = 5.0) -> None:
+        if default_timeout_seconds <= 0:
+            raise ValueError('default_timeout_seconds must be > 0')
+        self._default_timeout = float(default_timeout_seconds)
         self._guard = threading.Lock()
-        self._scopes: dict[str, _ScopePermitLock] = {}
+        self._scopes: dict[str, _ScopeEntry] = {}
 
-    def _for_scope(self, scope: str) -> '_ScopePermitLock':
+    @property
+    def active_scope_count(self) -> int:
         with self._guard:
-            lock = self._scopes.get(scope)
-            if lock is None:
-                lock = _ScopePermitLock()
-                self._scopes[scope] = lock
-            return lock
+            return len(self._scopes)
+
+    def _checkout(self, scope: str) -> '_ScopePermitLock':
+        with self._guard:
+            entry = self._scopes.get(scope)
+            if entry is None:
+                entry = _ScopeEntry(lock=_ScopePermitLock())
+                self._scopes[scope] = entry
+            entry.refcount += 1
+            return entry.lock
+
+    def _checkin(self, scope: str) -> None:
+        with self._guard:
+            entry = self._scopes.get(scope)
+            if entry is None:
+                return
+            entry.refcount -= 1
+            if entry.refcount <= 0:
+                self._scopes.pop(scope, None)
 
     @contextmanager
-    def shared(self, scope: str) -> Iterator[None]:
-        sl = self._for_scope(scope)
-        sl.acquire_shared()
+    def shared(self, scope: str, *, timeout: float | None = None) -> Iterator[None]:
+        eff_timeout = self._default_timeout if timeout is None else float(timeout)
+        sl = self._checkout(scope)
+        acquired = False
         try:
+            sl.acquire_shared(timeout=eff_timeout)
+            acquired = True
             yield
         finally:
-            sl.release_shared()
+            if acquired:
+                sl.release_shared()
+            self._checkin(scope)
 
     @contextmanager
-    def exclusive(self, scope: str) -> Iterator[None]:
-        sl = self._for_scope(scope)
-        sl.acquire_exclusive()
+    def exclusive(self, scope: str, *, timeout: float | None = None) -> Iterator[None]:
+        eff_timeout = self._default_timeout if timeout is None else float(timeout)
+        sl = self._checkout(scope)
+        acquired = False
         try:
+            sl.acquire_exclusive(timeout=eff_timeout)
+            acquired = True
             yield
         finally:
-            sl.release_exclusive()
+            if acquired:
+                sl.release_exclusive()
+            self._checkin(scope)
 
 
 class _ScopePermitLock:
-    """Writer-preferring RWLock so privacy withdrawals are never starved by SSE readers."""
+    """Writer-preferring RWLock with bounded timeout and same-thread reentrancy guard."""
 
     def __init__(self) -> None:
         self._cond = threading.Condition()
         self._readers = 0
+        self._reader_threads: set[int] = set()
         self._writers_waiting = 0
         self._writer_active = False
+        self._writer_thread: int | None = None
 
-    def acquire_shared(self) -> None:
+    def acquire_shared(self, *, timeout: float) -> None:
+        tid = threading.get_ident()
+        deadline = time.monotonic() + timeout
         with self._cond:
+            if self._writer_thread == tid or tid in self._reader_threads:
+                raise PermitReentrancyError('same-thread nested permit acquisition forbidden')
             while self._writer_active or self._writers_waiting > 0:
-                self._cond.wait()
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise PermitTimeoutError('timed out waiting for shared dispatch permit')
+                self._cond.wait(timeout=remaining)
             self._readers += 1
+            self._reader_threads.add(tid)
 
     def release_shared(self) -> None:
+        tid = threading.get_ident()
         with self._cond:
             self._readers -= 1
+            self._reader_threads.discard(tid)
             if self._readers == 0:
                 self._cond.notify_all()
 
-    def acquire_exclusive(self) -> None:
+    def acquire_exclusive(self, *, timeout: float) -> None:
+        tid = threading.get_ident()
+        deadline = time.monotonic() + timeout
         with self._cond:
+            if self._writer_thread == tid or tid in self._reader_threads:
+                raise PermitReentrancyError('same-thread nested/upgraded exclusive permit acquisition forbidden')
             self._writers_waiting += 1
             try:
                 while self._writer_active or self._readers > 0:
-                    self._cond.wait()
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise PermitTimeoutError('timed out waiting for exclusive withdrawal permit')
+                    self._cond.wait(timeout=remaining)
                 self._writer_active = True
+                self._writer_thread = tid
             finally:
                 self._writers_waiting -= 1
+                if not self._writer_active and self._writers_waiting == 0:
+                    self._cond.notify_all()
 
     def release_exclusive(self) -> None:
         with self._cond:
             self._writer_active = False
+            self._writer_thread = None
             self._cond.notify_all()
 
 
@@ -462,7 +535,7 @@ class InMemoryFenceAuthorizer:
         )
         for key in authoritative_keys:
             if key in payload:
-                safe[key] = payload[key]
+                safe[key] = copy.deepcopy(payload[key])
         safe['display_redacted'] = True
         safe['display_summary'] = '[redacted by privacy fence]'
         return safe, True
@@ -533,6 +606,7 @@ class _TurnRuntimeState:
     binding: TurnBindingRecord
     status: TurnStatus
     accepted_mono_ms: float
+    client_sent_mono_ms: float | None = None
     events: list[StoredTurnEvent] = field(default_factory=list)
     min_retained_seq: int = 1
     cursor_expires_mono_ms: float | None = None
@@ -551,6 +625,7 @@ class _TurnRuntimeState:
     def build_timing(self) -> TurnTimingBreakdown:
         return TurnTimingBreakdown(
             accepted_mono_ms=self.accepted_mono_ms,
+            client_sent_mono_ms=self.client_sent_mono_ms,
             t_useful_ms=self.t_useful_ms,
             t_text_ms=self.t_text_ms,
             t_model_ms=self.t_model_ms,
@@ -607,7 +682,6 @@ class CursorStreamReconciler:
 
     @property
     def resume_after_seq(self) -> int:
-        """Exact `after_seq` cursor to send on reconnect so missing gaps are filled without re-applying."""
         return self.last_applied_seq
 
     @property
@@ -636,7 +710,6 @@ def compute_request_mac(mac_key: bytes, scope: str, req: TurnCreateRequest) -> b
         },
         'legs': [[leg.leg_no, leg.city_key] for leg in req.legs],
         'focus_refs': req.focus_refs.model_dump(by_alias=True),
-        # Explicitly distinguish None (unobserved row) from 0!
         'memory_epoch': None if req.memory_epoch is None else int(req.memory_epoch),
         'locale': req.locale,
         'input_ref': req.input_ref,
@@ -657,6 +730,11 @@ def _default_utc_now() -> datetime:
     return datetime.now(timezone.utc)
 
 
+def _epochs_equal(a: int | None, b: int | None) -> bool:
+    """SQL `IS NOT DISTINCT FROM` equality for `memory_epoch` (None != 0)."""
+    return (a is None and b is None) or (type(a) is int and type(b) is int and a == b)
+
+
 class V4TurnEngine:
     """Protocol-agnostic Build 109 `/v2/turns` state & event engine."""
 
@@ -673,7 +751,18 @@ class V4TurnEngine:
         self._mac_key: bytes = mac_key if mac_key is not None else secrets.token_bytes(32)
         if len(self._mac_key) < 32:
             raise ValueError('mac_key must be at least 32 bytes')
-        self._permits = permits or DispatchPermitCoordinator()
+
+        # P1-3: Never silently split permit coordinators between fence_authorizer and engine!
+        fence_permits = getattr(fence_authorizer, 'permits', None) if fence_authorizer is not None else None
+        if permits is not None and fence_permits is not None and permits is not fence_permits:
+            raise ValueError('explicit permits must be the same instance as fence_authorizer.permits')
+        if permits is not None:
+            self._permits = permits
+        elif isinstance(fence_permits, DispatchPermitCoordinator):
+            self._permits = fence_permits
+        else:
+            self._permits = DispatchPermitCoordinator()
+
         self._fence: FenceAuthorizer = (
             fence_authorizer if fence_authorizer is not None else InMemoryFenceAuthorizer(self._permits)
         )
@@ -682,17 +771,11 @@ class V4TurnEngine:
         self._default_cursor_ttl_ms = default_cursor_ttl_ms
 
         self._lock = threading.Lock()
-        # (scope, request_id) -> TurnBindingRecord
         self._bindings_by_req: dict[tuple[str, str], TurnBindingRecord] = {}
-        # (scope, run_ref) -> turn_id (enforces 1:1 UNIQUE (scope, run_ref))
         self._turn_by_run: dict[tuple[str, str], str] = {}
-        # turn_id -> _TurnRuntimeState (always scope-checked on access!)
         self._turns: dict[str, _TurnRuntimeState] = {}
-        # Opaque erasable payload store: (scope, payload_ref) -> dict
         self._payloads: dict[tuple[str, str], dict[str, Any]] = {}
-        # Immutable focus frames: (scope, device_alias, view_id, revision) -> FocusFrameRecord
         self._focus_frames: dict[tuple[str, str, str, int], FocusFrameRecord] = {}
-        # Active highest revision per view: (scope, device_alias, view_id) -> FocusFrameRecord
         self._active_view_focus: dict[tuple[str, str, str], FocusFrameRecord] = {}
 
     @property
@@ -735,6 +818,9 @@ class V4TurnEngine:
         now_mono = self._mono_ms()
         now_iso = self._wall_clock().isoformat()
 
+        replay_tuple: tuple[TurnBindingRecord, _TurnRuntimeState, int, str] | None = None
+        created_resp: TurnCreateResponse | None = None
+
         with self._lock:
             req_key = (scope, req.request_id)
             existing = self._bindings_by_req.get(req_key)
@@ -749,147 +835,170 @@ class V4TurnEngine:
                 )
                 active_rev = active_frame.revision if active_frame is not None else existing.view_revision
                 active_fid = active_frame.fid if active_frame is not None else existing.focus_frame_id
-                return TurnCreateResponse(
-                    turn_id=existing.turn_id,
-                    run_ref=existing.run_ref,
-                    request_id=existing.request_id,
-                    episode_id=existing.episode_id,
-                    idempotent_replay=True,
-                    focus_frame_id=existing.focus_frame_id,
-                    focus_applied=existing.focus_applied,
-                    routed_to_origin_task=existing.routed_to_origin_task,
-                    active_view_revision=active_rev,
-                    active_focus_frame_id=active_fid,
+                # P1-3: defer reading mutable rt.status/timing until AFTER self._lock is released
+                replay_tuple = (existing, rt, active_rev, active_fid)
+            else:
+                view_key = (scope, req.view.device_alias, req.view.view_id)
+                frame_key = (scope, req.view.device_alias, req.view.view_id, req.view.revision)
+                legs_tuple = tuple((leg.leg_no, leg.city_key) for leg in req.legs)
+                refs_dict = {
+                    k: v for k, v in req.focus_refs.model_dump(by_alias=True).items() if v is not None
+                }
+
+                existing_frame = self._focus_frames.get(frame_key)
+                if existing_frame is not None:
+                    # P1-5: immutable frame conflict check includes memory_epoch (strict None vs 0!)
+                    if (
+                        existing_frame.eid != req.episode_id
+                        or existing_frame.mode != req.mode
+                        or existing_frame.legs != legs_tuple
+                        or dict(existing_frame.focus_refs) != refs_dict
+                        or not _epochs_equal(existing_frame.memory_epoch, req.memory_epoch)
+                    ):
+                        raise FocusRevisionConflictError(
+                            f'immutable focus frame already exists for revision {req.view.revision}'
+                        )
+                    frame = existing_frame
+                else:
+                    frame = FocusFrameRecord(
+                        scope=scope,
+                        fid=f'fid_{uuid4().hex[:16]}',
+                        eid=req.episode_id,
+                        device_alias=req.view.device_alias,
+                        view_id=req.view.view_id,
+                        revision=req.view.revision,
+                        mode=req.mode,
+                        memory_epoch=req.memory_epoch,
+                        legs=legs_tuple,
+                        focus_refs=refs_dict,
+                        created_at=now_iso,
+                    )
+                    self._focus_frames[frame_key] = frame
+
+                current_active = self._active_view_focus.get(view_key)
+                if current_active is None or frame.revision >= current_active.revision:
+                    self._active_view_focus[view_key] = frame
+                    focus_applied = True
+                    routed_to_origin_task = False
+                    active_frame = frame
+                else:
+                    focus_applied = False
+                    routed_to_origin_task = True
+                    active_frame = current_active
+
+                turn_id = f'turn_{uuid4().hex[:16]}'
+                run_ref = f'run_{uuid4().hex[:16]}'
+                while (scope, run_ref) in self._turn_by_run:
+                    run_ref = f'run_{uuid4().hex[:16]}'
+
+                binding = TurnBindingRecord(
+                    scope=scope,
+                    turn_id=turn_id,
+                    run_ref=run_ref,
+                    request_id=req.request_id,
+                    request_mac=incoming_mac,
+                    episode_id=req.episode_id,
+                    journey_id=req.journey_id,
+                    focus_frame_id=frame.fid,
+                    focus_applied=focus_applied,
+                    routed_to_origin_task=routed_to_origin_task,
+                    view_device_alias=req.view.device_alias,
+                    view_id=req.view.view_id,
+                    view_revision=req.view.revision,
+                    memory_epoch=req.memory_epoch,
+                    locale=req.locale,
+                    created_at=now_iso,
+                )
+                cursor_expires = (
+                    now_mono + self._default_cursor_ttl_ms
+                    if self._default_cursor_ttl_ms is not None
+                    else None
+                )
+                rt = _TurnRuntimeState(
+                    binding=binding,
+                    status='accepted',
+                    accepted_mono_ms=now_mono,
+                    client_sent_mono_ms=req.client_sent_mono_ms,
+                    cursor_expires_mono_ms=cursor_expires,
+                )
+                self._bindings_by_req[req_key] = binding
+                self._turn_by_run[(scope, run_ref)] = turn_id
+                self._turns[turn_id] = rt
+
+                created_resp = TurnCreateResponse(
+                    turn_id=turn_id,
+                    run_ref=run_ref,
+                    request_id=req.request_id,
+                    episode_id=req.episode_id,
+                    idempotent_replay=False,
+                    focus_frame_id=frame.fid,
+                    focus_applied=focus_applied,
+                    routed_to_origin_task=routed_to_origin_task,
+                    active_view_revision=active_frame.revision,
+                    active_focus_frame_id=active_frame.fid,
                     status=rt.status,
-                    memory_epoch=existing.memory_epoch,
+                    memory_epoch=binding.memory_epoch,
                     timing=rt.build_timing(),
                 )
 
-            # Per-view generation anti-hijack check: (scope, device_alias, view_id, revision)
-            view_key = (scope, req.view.device_alias, req.view.view_id)
-            frame_key = (scope, req.view.device_alias, req.view.view_id, req.view.revision)
-            legs_tuple = tuple((leg.leg_no, leg.city_key) for leg in req.legs)
-            refs_dict = {
-                k: v for k, v in req.focus_refs.model_dump(by_alias=True).items() if v is not None
-            }
-
-            existing_frame = self._focus_frames.get(frame_key)
-            if existing_frame is not None:
-                # Identical immutable frame allowed for another turn on the same view revision,
-                # but mutating legs/mode/refs at the same revision is forbidden!
-                if (
-                    existing_frame.eid != req.episode_id
-                    or existing_frame.mode != req.mode
-                    or existing_frame.legs != legs_tuple
-                    or dict(existing_frame.focus_refs) != refs_dict
-                ):
-                    raise FocusRevisionConflictError(
-                        f'immutable focus frame already exists for revision {req.view.revision}'
-                    )
-                frame = existing_frame
-            else:
-                frame = FocusFrameRecord(
-                    scope=scope,
-                    fid=f'fid_{uuid4().hex[:16]}',
-                    eid=req.episode_id,
-                    device_alias=req.view.device_alias,
-                    view_id=req.view.view_id,
-                    revision=req.view.revision,
-                    mode=req.mode,
-                    memory_epoch=req.memory_epoch,
-                    legs=legs_tuple,
-                    focus_refs=refs_dict,
-                    created_at=now_iso,
-                )
-                self._focus_frames[frame_key] = frame
-
-            current_active = self._active_view_focus.get(view_key)
-            if current_active is None or frame.revision >= current_active.revision:
-                self._active_view_focus[view_key] = frame
-                focus_applied = True
-                routed_to_origin_task = False
-                active_frame = frame
-            else:
-                # Late/stale revision: NEVER hijack the newer active focus! Route back to origin task only.
-                focus_applied = False
-                routed_to_origin_task = True
-                active_frame = current_active
-
-            turn_id = f'turn_{uuid4().hex[:16]}'
-            run_ref = f'run_{uuid4().hex[:16]}'
-            while (scope, run_ref) in self._turn_by_run:
-                run_ref = f'run_{uuid4().hex[:16]}'
-
-            binding = TurnBindingRecord(
-                scope=scope,
-                turn_id=turn_id,
-                run_ref=run_ref,
-                request_id=req.request_id,
-                request_mac=incoming_mac,
-                episode_id=req.episode_id,
-                journey_id=req.journey_id,
-                focus_frame_id=frame.fid,
-                focus_applied=focus_applied,
-                routed_to_origin_task=routed_to_origin_task,
-                view_device_alias=req.view.device_alias,
-                view_id=req.view.view_id,
-                view_revision=req.view.revision,
-                memory_epoch=req.memory_epoch,
-                locale=req.locale,
-                created_at=now_iso,
-            )
-            cursor_expires = (
-                now_mono + self._default_cursor_ttl_ms
-                if self._default_cursor_ttl_ms is not None
-                else None
-            )
-            rt = _TurnRuntimeState(
-                binding=binding,
-                status='accepted',
-                accepted_mono_ms=now_mono,
-                cursor_expires_mono_ms=cursor_expires,
-            )
-            self._bindings_by_req[req_key] = binding
-            self._turn_by_run[(scope, run_ref)] = turn_id
-            self._turns[turn_id] = rt
-
+        if replay_tuple is not None:
+            existing, rt, active_rev, active_fid = replay_tuple
+            # Acquire rt.writer_lock outside self._lock for tear-free status/timing snapshot
+            with rt.writer_lock:
+                snap_status = rt.status
+                snap_timing = rt.build_timing()
             return TurnCreateResponse(
-                turn_id=turn_id,
-                run_ref=run_ref,
-                request_id=req.request_id,
-                episode_id=req.episode_id,
-                idempotent_replay=False,
-                focus_frame_id=frame.fid,
-                focus_applied=focus_applied,
-                routed_to_origin_task=routed_to_origin_task,
-                active_view_revision=active_frame.revision,
-                active_focus_frame_id=active_frame.fid,
-                status=rt.status,
-                memory_epoch=binding.memory_epoch,
-                timing=rt.build_timing(),
+                turn_id=existing.turn_id,
+                run_ref=existing.run_ref,
+                request_id=existing.request_id,
+                episode_id=existing.episode_id,
+                idempotent_replay=True,
+                focus_frame_id=existing.focus_frame_id,
+                focus_applied=existing.focus_applied,
+                routed_to_origin_task=existing.routed_to_origin_task,
+                active_view_revision=active_rev,
+                active_focus_frame_id=active_fid,
+                status=snap_status,
+                memory_epoch=existing.memory_epoch,
+                timing=snap_timing,
             )
+
+        assert created_resp is not None
+        return created_resp
 
     def resolve_late_response(
         self,
         scope: str,
         *,
-        device_alias: str,
-        view_id: str,
-        response_revision: int,
         turn_id: str,
+        device_alias: str | None = None,
+        view_id: str | None = None,
+        response_revision: int | None = None,
     ) -> dict[str, Any]:
-        """Decide whether a slow response may update active UI focus or must fall back to origin task."""
+        """Authoritatively decide whether a response may update active focus using `rt.binding`.
+
+        P1-5: NEVER trusts caller-supplied `(device_alias, view_id, response_revision)` over the
+        stored binding; any supplied value mismatching `rt.binding` raises `FocusRevisionConflictError`.
+        """
         scope = self._require_scope(scope)
         with self._lock:
             rt = self._turns.get(turn_id)
             if rt is None or rt.binding.scope != scope:
                 raise TurnAccessDeniedError('turn unavailable')
-            active = self._active_view_focus.get((scope, device_alias, view_id))
-            if active is not None and response_revision < active.revision:
+            b = rt.binding
+            if device_alias is not None and device_alias != b.view_device_alias:
+                raise FocusRevisionConflictError('device_alias disagrees with authoritative turn binding')
+            if view_id is not None and view_id != b.view_id:
+                raise FocusRevisionConflictError('view_id disagrees with authoritative turn binding')
+            if response_revision is not None and (type(response_revision) is not int or response_revision != b.view_revision):
+                raise FocusRevisionConflictError('response_revision disagrees with authoritative turn binding')
+
+            active = self._active_view_focus.get((scope, b.view_device_alias, b.view_id))
+            if active is not None and b.view_revision < active.revision:
                 return {
                     'focus_applied': False,
                     'routed_to_origin_task': True,
-                    'origin_episode_id': rt.binding.episode_id,
+                    'origin_episode_id': b.episode_id,
                     'active_focus_frame_id': active.fid,
                     'active_revision': active.revision,
                     'active_episode_id': active.eid,
@@ -897,10 +1006,10 @@ class V4TurnEngine:
             return {
                 'focus_applied': True,
                 'routed_to_origin_task': False,
-                'origin_episode_id': rt.binding.episode_id,
-                'active_focus_frame_id': active.fid if active else rt.binding.focus_frame_id,
-                'active_revision': active.revision if active else response_revision,
-                'active_episode_id': active.eid if active else rt.binding.episode_id,
+                'origin_episode_id': b.episode_id,
+                'active_focus_frame_id': active.fid if active else b.focus_frame_id,
+                'active_revision': active.revision if active else b.view_revision,
+                'active_episode_id': active.eid if active else b.episode_id,
             }
 
     def record_timing_segments(
@@ -945,8 +1054,9 @@ class V4TurnEngine:
 
         Enforces:
         - Single terminal constraint (`end` or `stop` at most once; nothing after terminal).
-        - `status` events NEVER count toward `T_useful` or `T_text`.
-        - Opaque `payload_ref` stored separately from event index.
+        - `status`, fenced, empty-payload, or `provenance_complete=False` events NEVER count toward
+          `T_useful`, `T_text`, or `verified_block_count` (P1-5).
+        - Deep-copied opaque `payload_ref` stored separately from event index (P2-3).
         - Optional short-lived dispatch permit epoch check (`IS NOT DISTINCT FROM` semantics).
         """
         scope = self._require_scope(scope)
@@ -959,17 +1069,18 @@ class V4TurnEngine:
 
         with self._permits.shared(scope):
             snap = self._check_service_open(scope)
-            if require_epoch_match and snap.memory_epoch != expected_epoch:
+            if require_epoch_match and not _epochs_equal(snap.memory_epoch, expected_epoch):
                 raise DispatchBlockedError(
                     f'dispatch blocked: memory_epoch drifted ({expected_epoch!r} -> {snap.memory_epoch!r})'
                 )
             item_roots = frozenset(item_root_ids)
             rank_roots = frozenset(rank_root_ids)
-            if require_epoch_match and (
+            fenced_now = (
                 not provenance_complete
                 or bool(item_roots & snap.denied_roots)
                 or bool(rank_roots & snap.denied_roots)
-            ):
+            )
+            if require_epoch_match and fenced_now:
                 raise DispatchBlockedError('dispatch blocked by active privacy fence or incomplete provenance')
 
             with rt.writer_lock:
@@ -984,8 +1095,10 @@ class V4TurnEngine:
                 payload_ref: str | None = None
                 if payload is not None:
                     payload_ref = f'plref_{uuid4().hex[:16]}'
+                    # P2-3: deep copy on write so post-call nested dict mutation cannot corrupt stored event
+                    stored_payload = copy.deepcopy(dict(payload))
                     with self._lock:
-                        self._payloads[(scope, payload_ref)] = dict(payload)
+                        self._payloads[(scope, payload_ref)] = stored_payload
 
                 stored = StoredTurnEvent(
                     scope=scope,
@@ -1002,21 +1115,22 @@ class V4TurnEngine:
                 )
                 rt.events.append(stored)
 
-                # Update status & monotonic timing milestones
                 if event_type == 'status':
                     rt.status = 'running'
                     rt.status_events_count += 1
-                    # IRON RULE: status NEVER sets t_useful_ms or t_text_ms!
                 elif event_type in USEFUL_EVENT_TYPES:
                     rt.status = 'running'
-                    if event_type == 'verified_block':
-                        rt.verified_block_count += 1
-                    if rt.t_useful_ms is None:
-                        rt.t_useful_ms = elapsed
-                    if rt.t_text_ms is None and event_type in ('verified_block', 'proposal'):
-                        rt.t_text_ms = elapsed
-                    if event_type == 'receipt' and rt.t_save_ms is None:
-                        rt.t_save_ms = elapsed
+                    # P1-5: only genuinely emittable (provenance_complete, non-fenced, non-empty) counts as useful!
+                    is_actually_useful = (not fenced_now) and (payload is not None)
+                    if is_actually_useful:
+                        if event_type == 'verified_block':
+                            rt.verified_block_count += 1
+                        if rt.t_useful_ms is None:
+                            rt.t_useful_ms = elapsed
+                        if rt.t_text_ms is None and event_type in ('verified_block', 'proposal'):
+                            rt.t_text_ms = elapsed
+                        if event_type == 'receipt' and rt.t_save_ms is None:
+                            rt.t_save_ms = elapsed
                 elif event_type in TERMINAL_EVENT_TYPES:
                     rt.terminal_emitted = True
                     rt.status = 'completed' if event_type == 'end' else 'stopped'
@@ -1033,14 +1147,11 @@ class V4TurnEngine:
         item_root_ids: Iterable[str] = (),
         rank_root_ids: Iterable[str] = (),
         provenance_complete: bool = True,
+        require_epoch_match: bool = False,
+        expected_epoch: int | None = None,
         finalize: bool = True,
     ) -> list[StoredTurnEvent]:
-        """Bridge whole-plan `VERIFY_BEFORE_EMIT` validation into turn events.
-
-        - If `validation.verified` is True: emits `verified_block` for each emittable block, then `end`.
-        - If `validation.verified` is False: emits ZERO `verified_block` events (never leaks Day 1,
-          never marks `T_useful`), and emits terminal `stop` with violation codes only.
-        """
+        """Bridge whole-plan `VERIFY_BEFORE_EMIT` validation into turn events with epoch fence pass-through."""
         emitted: list[StoredTurnEvent] = []
         if getattr(validation, 'verified', False) and getattr(validation, 'emittable_blocks', ()):
             for blk in validation.emittable_blocks:
@@ -1053,10 +1164,21 @@ class V4TurnEngine:
                         item_root_ids=item_root_ids,
                         rank_root_ids=rank_root_ids,
                         provenance_complete=provenance_complete,
+                        require_epoch_match=require_epoch_match,
+                        expected_epoch=expected_epoch,
                     )
                 )
             if finalize:
-                emitted.append(self.append_event(scope, turn_id, 'end', {'outcome': 'verified'}))
+                emitted.append(
+                    self.append_event(
+                        scope,
+                        turn_id,
+                        'end',
+                        {'outcome': 'verified'},
+                        require_epoch_match=require_epoch_match,
+                        expected_epoch=expected_epoch,
+                    )
+                )
         else:
             codes = [getattr(v, 'code', 'VERIFICATION_FAILED') for v in getattr(validation, 'violations', ())]
             if finalize:
@@ -1071,6 +1193,8 @@ class V4TurnEngine:
                             'verified_block_count': 0,
                             'violation_codes': codes,
                         },
+                        require_epoch_match=require_epoch_match,
+                        expected_epoch=expected_epoch,
                     )
                 )
         return emitted
@@ -1091,8 +1215,8 @@ class V4TurnEngine:
                 raise TurnAccessDeniedError('turn unavailable')
         with rt.writer_lock:
             if new_min_retained_seq is not None:
-                if new_min_retained_seq < 1:
-                    raise ValueError('new_min_retained_seq must be >= 1')
+                if type(new_min_retained_seq) is not int or new_min_retained_seq < 1:
+                    raise ValueError('new_min_retained_seq must be int >= 1')
                 rt.min_retained_seq = max(rt.min_retained_seq, new_min_retained_seq)
             if force_expired:
                 rt.cursor_expires_mono_ms = self._mono_ms() - 1.0
@@ -1117,15 +1241,15 @@ class V4TurnEngine:
             or bool(ev.rank_root_ids & snap.denied_roots)
         )
         with self._lock:
+            # P2-3: deep copy on read so caller mutation never corrupts internal store
             raw_payload = (
-                dict(self._payloads[(scope, ev.payload_ref)])
+                copy.deepcopy(self._payloads[(scope, ev.payload_ref)])
                 if (ev.payload_ref is not None and (scope, ev.payload_ref) in self._payloads)
                 else None
             )
 
         if denied_hit:
             if ev.event_type == 'receipt' and raw_payload is not None and ev.provenance_complete:
-                # Case #28: Server save succeeded before withdrawal -> keep SAVED true, redact display.
                 redacted_payload, was_redacted = self._fence.redact_committed_receipt(
                     scope, raw_payload, snap.denied_roots
                 )
@@ -1138,7 +1262,6 @@ class V4TurnEngine:
                     redacted=was_redacted,
                     payload=redacted_payload,
                 )
-            # All other fenced / incomplete-provenance slots emit an empty tombstone!
             return TurnWireEvent(
                 turn_id=ev.turn_id,
                 seq=ev.seq,
@@ -1149,7 +1272,6 @@ class V4TurnEngine:
                 payload=None,
             )
 
-        # If authoritative payload was physically erased after creation, emit empty tombstone.
         if ev.payload_ref is not None and raw_payload is None:
             return TurnWireEvent(
                 turn_id=ev.turn_id,
@@ -1269,13 +1391,14 @@ ScopeResolver = Callable[[Request], str | None]
 
 
 def _default_scope_resolver(request: Request) -> str | None:
-    """Resolve authenticated tenant scope from request state or explicit test/gateway header."""
+    """P0-1 Fail-closed default scope resolver: trusts ONLY auth-middleware `request.state.account_scope`.
+
+    Never reads client-supplied HTTP headers (such as `X-CJ-Account-Scope`), preventing header-spoofing
+    tenant takeover when mounted without a custom auth resolver.
+    """
     state_scope = getattr(request.state, 'account_scope', None)
     if isinstance(state_scope, str) and state_scope.strip():
         return state_scope.strip()
-    header_scope = request.headers.get('X-CJ-Account-Scope')
-    if isinstance(header_scope, str) and header_scope.strip():
-        return header_scope.strip()
     return None
 
 
@@ -1293,13 +1416,13 @@ def create_v2_turns_router(
 ) -> APIRouter:
     """Build a standalone FastAPI `APIRouter` for `/v2/turns` & `/v2/turns/{turn_id}/events`.
 
-    Intentionally decoupled from `app.py` for zero-conflict parallel development; Phase 1 merge
-    mounts it via `app.include_router(create_v2_turns_router(engine))`.
+    P0-3: Endpoints are plain synchronous `def` handlers so Starlette dispatches them onto AnyIO's
+    worker threadpool, ensuring blocking permit waits NEVER freeze the process asyncio event loop.
     """
     router = APIRouter(prefix='/v2', tags=['v2-turns'])
 
     @router.post('/turns', response_model=TurnCreateResponse)
-    async def post_v2_turns(request: Request, body: TurnCreateRequest) -> Any:
+    def post_v2_turns(request: Request, body: TurnCreateRequest) -> Any:
         scope = scope_resolver(request)
         if not scope:
             return _v2_error(401, 'ACCESS_DENIED', 'Authenticated account scope required.')
@@ -1317,6 +1440,8 @@ def create_v2_turns_router(
                 'FOCUS_REVISION_CONFLICT',
                 'Immutable focus frame conflict for view revision.',
             )
+        except PermitTimeoutError:
+            return _v2_error(503, 'PERMIT_TIMEOUT', 'Dispatch permit busy; retry shortly.')
         except ServiceGateClosedError:
             return _v2_error(503, 'SERVICE_FAIL_CLOSED', 'Service closed pending fence/pin reconciliation.')
         return JSONResponse(
@@ -1326,7 +1451,7 @@ def create_v2_turns_router(
         )
 
     @router.get('/turns/{turn_id}/events')
-    async def get_v2_turn_events(
+    def get_v2_turn_events(
         request: Request,
         turn_id: str,
         after_seq: int | None = Query(default=None, ge=0),
@@ -1356,6 +1481,8 @@ def create_v2_turns_router(
                     'min_retained_seq': exc.min_retained_seq,
                 },
             )
+        except PermitTimeoutError:
+            return _v2_error(503, 'PERMIT_TIMEOUT', 'Dispatch permit busy; retry shortly.')
         except ServiceGateClosedError:
             return _v2_error(503, 'SERVICE_FAIL_CLOSED', 'Service closed pending fence/pin reconciliation.')
 
@@ -1382,7 +1509,7 @@ def create_v2_turns_router(
         )
 
     @router.get('/turns/{turn_id}/snapshot', response_model=TurnSnapshotResponse)
-    async def get_v2_turn_snapshot(request: Request, turn_id: str) -> Any:
+    def get_v2_turn_snapshot(request: Request, turn_id: str) -> Any:
         scope = scope_resolver(request)
         if not scope:
             return _v2_error(401, 'ACCESS_DENIED', 'Authenticated account scope required.')
@@ -1390,6 +1517,8 @@ def create_v2_turns_router(
             snap = engine.authorized_snapshot(scope, turn_id)
         except TurnAccessDeniedError:
             return _v2_error(404, 'TURN_NOT_FOUND', 'Turn not found.')
+        except PermitTimeoutError:
+            return _v2_error(503, 'PERMIT_TIMEOUT', 'Dispatch permit busy; retry shortly.')
         except ServiceGateClosedError:
             return _v2_error(503, 'SERVICE_FAIL_CLOSED', 'Service closed pending fence/pin reconciliation.')
         return JSONResponse(

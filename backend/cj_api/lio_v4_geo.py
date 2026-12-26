@@ -8,39 +8,45 @@ Implements spec §2.1, §2.2, and §8 (#01, #03, #21, #24, #27):
   - Tier 1: All 14 curated cities (639 verified places) loaded from `knowledge/places/*.v1.json`
     plus bounding-box cross-checks from `knowledge/places/city-boxes.amap.json`.
   - Tier 2: Dynamic per-turn Amap POI canonical whitelist derived strictly from verified 6-digit
-    PRC `adcode` + coordinates (never trusting unverified free-text city labels).
+    PRC GB/T 2260 `adcode` + finite coordinates inside China bounds and city bounding boxes (with
+    anti-collision cross-checks against other cities' core urban bboxes when unboxed).
 - **Administrative parent-chain ownership validation (`validate_plan_projection`)**:
   - Single-city / per-leg validation verifies `leg.city_key in entity.admin_parent_chain`:
     Guangzhou's "北京路步行街" (`pl_gz_beijinglu`, 越秀区 `440104` -> 广州 `CN_440100`) passes;
     Beijing's "故宫博物院" (`pl_bj_gugong`, 东城区 `110101` -> 北京 `CN_110000`) is strictly blocked.
   - Multi-leg itineraries (`leg 1 -> intercity transit -> leg 2`, including return-city legs)
     validate each leg independently; transit nodes may only reference endpoints of strictly
-    adjacent legs (`to_leg_no == from_leg_no + 1`) and may not fabricate unverified train numbers.
-  - Compare slots (`kind="compare"`) remain strictly side-by-side and can never be scheduled as
-    playable itinerary stops.
+    adjacent legs (`to_leg_no == from_leg_no + 1`), must fall on a day belonging to one of those
+    adjacent legs, and may only render verified train numbers matching `^[GDCZTKYLDS][0-9]{1,4}$`.
+  - Compare mode (`mode="compare"`) rejects all non-compare nodes (including `visit`/`transit`);
+    compare slots remain strictly side-by-side and can never be scheduled as playable stops.
 - **Whole-plan `VERIFY_BEFORE_EMIT` atomicity (Case #24)**:
   - If Day 1 is valid while Day 3 violates cross-city parent-chain rules or a supplier stream drops,
     the ENTIRE plan fails (`verified=False`, `verified_block_count=0`, `rendered=None`), emitting
     zero partial blocks and never leaking Day 1.
 - **Single-Source Verified Render**:
   - Title, body, map markers, alternatives, share card, and offline card are all rendered strictly
-    from the exact same verified `CanonicalGeoEntity` set across App 7 locales (`zh`, `en`, `ja`,
-    `ko`, `fr`, `es`, `ru`) + web German (`de`). No post-verification free-text smuggling.
+    from the exact same verified `CanonicalGeoEntity` set + closed-enum localized slot/pace labels
+    across App 7 locales (`zh`, `en`, `ja`, `ko`, `fr`, `es`, `ru`) + web German (`de`). Zero
+    free-text smuggling via `slot`, `pace`, `train_no`, or `unverified_free_text`.
 - **Official-Exclusive 10-Venue Neutrality Gate (Case #21)**:
   - Loads all `partner_links: false` venues from `knowledge/attractions/booking-rules.v1.json` (10
-    venues). Strips/blocks any third-party affiliate, commission, ticket-sniping, or proxy-pay link
-    regardless of commission magnitude or sold-out queries; ranking and URLs are 100% invariant to
-    commission rates.
+    venues). Distinguishes shared multi-rule hosts (e.g. `shanghaimuseum.cn`,
+    `english.beijing.gov.cn`, `cpc.people.com.cn`) from exclusive hosts via URL path-prefix checks
+    so partner-allowed venues (`pl_sh_shangbo_renmin`) are never misclassified or hijacked, while
+    matching Tier 1 & Tier 2 entities across `canonical_id`, `name_zh`, `name_en`, `aliases`, and
+    `official_url`.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
 from hashlib import sha256
 import json
+import math
 from pathlib import Path
 import re
 import unicodedata
-from typing import Any, Iterable, Literal, Mapping, Sequence
+from typing import Any, Literal, Mapping, Sequence
 from urllib.parse import parse_qsl, unquote_plus, urlparse
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -50,9 +56,34 @@ BOOKING_RULES_PATH = REPO_ROOT / 'knowledge' / 'attractions' / 'booking-rules.v1
 
 CITY_KEY_PATTERN = re.compile(r'^[A-Z0-9_-]{1,32}$')
 ADCODE_PATTERN = re.compile(r'^[0-9]{6}$')
+TRAIN_NO_PATTERN = re.compile(r'^[GDCZTKYLDS][0-9]{1,4}$')
+OPAQUE_ID_PATTERN = re.compile(r'^[A-Za-z0-9_.:-]{1,96}$')
 
 SUPPORTED_LOCALES: frozenset[str] = frozenset({'zh', 'en', 'ja', 'ko', 'fr', 'es', 'ru', 'de'})
 MUNICIPALITY_PROVINCE_PREFIXES: frozenset[str] = frozenset({'11', '12', '31', '50', '81', '82'})
+
+# Authoritative GB/T 2260 2-digit provincial prefixes (PRC mainland + HK/MO/TW).
+VALID_PRC_PROVINCE_PREFIXES: frozenset[str] = frozenset({
+    '11', '12', '13', '14', '15',
+    '21', '22', '23',
+    '31', '32', '33', '34', '35', '36', '37',
+    '41', '42', '43', '44', '45', '46',
+    '50', '51', '52', '53', '54',
+    '61', '62', '63', '64', '65',
+    '71', '81', '82',
+})
+
+# National China geographic envelope for Tier 2 Amap POI sanity check.
+CHINA_LAT_BOUNDS: tuple[float, float] = (18.0, 54.0)
+CHINA_LNG_BOUNDS: tuple[float, float] = (73.0, 135.5)
+
+# Closed allowlists for Single-Source Verified Render (prevents free-text smuggling).
+SlotName = Literal['morning', 'lunch', 'afternoon', 'dinner', 'evening', 'night', 'lodging', 'intercity', 'compare']
+PaceLevel = Literal['relaxed', 'balanced', 'packed']
+ALLOWED_SLOTS: frozenset[str] = frozenset({
+    'morning', 'lunch', 'afternoon', 'dinner', 'evening', 'night', 'lodging', 'intercity', 'compare',
+})
+ALLOWED_PACES: frozenset[str] = frozenset({'relaxed', 'balanced', 'packed'})
 
 
 @dataclass(frozen=True)
@@ -62,7 +93,8 @@ class CityAdminMeta:
     city_adcode: str
     province_adcode: str
     names: Mapping[str, str]
-    bbox: tuple[float, float, float, float] | None = None  # (min_lat, max_lat, min_lng, max_lng)
+    bbox: tuple[float, float, float, float] | None = None       # outer city bbox (min_lat, max_lat, min_lng, max_lng)
+    core_bbox: tuple[float, float, float, float] | None = None  # tight urban-core bbox for unboxed anti-collision
 
 
 # Canonical administrative metadata for the 14 Tier 1 curated cities + major Tier 2 destinations.
@@ -71,94 +103,122 @@ _CITY_ADMIN_LIST: tuple[CityAdminMeta, ...] = (
         'beijing', 'CN_110000', '110000', '110000',
         {'zh': '北京', 'en': 'Beijing', 'ja': '北京', 'ko': '베이징', 'fr': 'Pékin', 'es': 'Pekín', 'ru': 'Пекин', 'de': 'Peking'},
         (39.40, 41.10, 115.40, 117.60),
+        (39.80, 40.02, 116.25, 116.52),
     ),
     CityAdminMeta(
         'shanghai', 'CN_310000', '310000', '310000',
         {'zh': '上海', 'en': 'Shanghai', 'ja': '上海', 'ko': '상하이', 'fr': 'Shanghai', 'es': 'Shanghái', 'ru': 'Шанхай', 'de': 'Shanghai'},
         (30.65, 31.90, 120.85, 122.05),
+        (31.14, 31.32, 121.38, 121.58),
     ),
     CityAdminMeta(
         'guangzhou', 'CN_440100', '440100', '440000',
         {'zh': '广州', 'en': 'Guangzhou', 'ja': '広州', 'ko': '광저우', 'fr': 'Canton', 'es': 'Cantón', 'ru': 'Гуанчжоу', 'de': 'Guangzhou'},
         (22.55, 23.95, 112.90, 114.10),
+        (23.07, 23.20, 113.21, 113.38),
     ),
     CityAdminMeta(
         'shenzhen', 'CN_440300', '440300', '440000',
         {'zh': '深圳', 'en': 'Shenzhen', 'ja': '深圳', 'ko': '선전', 'fr': 'Shenzhen', 'es': 'Shenzhen', 'ru': 'Шэньчжэнь', 'de': 'Shenzhen'},
         (22.40, 22.90, 113.70, 114.65),
+        (22.49, 22.60, 113.90, 114.15),
     ),
     CityAdminMeta(
         'chengdu', 'CN_510100', '510100', '510000',
         {'zh': '成都', 'en': 'Chengdu', 'ja': '成都', 'ko': '청두', 'fr': 'Chengdu', 'es': 'Chengdu', 'ru': 'Чэнду', 'de': 'Chengdu'},
         (30.05, 31.45, 102.90, 104.90),
+        (30.58, 30.73, 103.98, 104.16),
     ),
     CityAdminMeta(
         'chongqing', 'CN_500000', '500000', '500000',
         {'zh': '重庆', 'en': 'Chongqing', 'ja': '重慶', 'ko': '충칭', 'fr': 'Chongqing', 'es': 'Chongqing', 'ru': 'Чунцин', 'de': 'Chongqing'},
         (28.15, 32.25, 105.25, 110.20),
+        (29.50, 29.62, 106.48, 106.62),
     ),
     CityAdminMeta(
         'hangzhou', 'CN_330100', '330100', '330000',
         {'zh': '杭州', 'en': 'Hangzhou', 'ja': '杭州', 'ko': '항저우', 'fr': 'Hangzhou', 'es': 'Hangzhou', 'ru': 'Ханчжоу', 'de': 'Hangzhou'},
+        None,
+        (30.20, 30.33, 120.10, 120.24),
     ),
     CityAdminMeta(
         'nanjing', 'CN_320100', '320100', '320000',
         {'zh': '南京', 'en': 'Nanjing', 'ja': '南京', 'ko': '난징', 'fr': 'Nankin', 'es': 'Nankín', 'ru': 'Нанкин', 'de': 'Nanjing'},
+        None,
+        (32.00, 32.10, 118.74, 118.86),
     ),
     CityAdminMeta(
         'suzhou', 'CN_320500', '320500', '320000',
         {'zh': '苏州', 'en': 'Suzhou', 'ja': '蘇州', 'ko': '쑤저우', 'fr': 'Suzhou', 'es': 'Suzhou', 'ru': 'Сучжоу', 'de': 'Suzhou'},
+        None,
+        (31.26, 31.36, 120.56, 120.68),
     ),
     CityAdminMeta(
         'xiamen', 'CN_350200', '350200', '350000',
         {'zh': '厦门', 'en': 'Xiamen', 'ja': 'アモイ', 'ko': '샤먼', 'fr': 'Xiamen', 'es': 'Xiamen', 'ru': 'Сямэнь', 'de': 'Xiamen'},
+        None,
+        (24.43, 24.53, 118.06, 118.17),
     ),
     CityAdminMeta(
         'qingdao', 'CN_370200', '370200', '370000',
         {'zh': '青岛', 'en': 'Qingdao', 'ja': '青島', 'ko': '칭다오', 'fr': 'Qingdao', 'es': 'Qingdao', 'ru': 'Циндао', 'de': 'Qingdao'},
+        None,
+        (36.04, 36.13, 120.30, 120.43),
     ),
     CityAdminMeta(
         'guilin', 'CN_450300', '450300', '450000',
         {'zh': '桂林', 'en': 'Guilin', 'ja': '桂林', 'ko': '구이린', 'fr': 'Guilin', 'es': 'Guilin', 'ru': 'Гуйлинь', 'de': 'Guilin'},
+        None,
+        (25.23, 25.32, 110.25, 110.34),
     ),
     CityAdminMeta(
         'kunming', 'CN_530100', '530100', '530000',
         {'zh': '昆明', 'en': 'Kunming', 'ja': '昆明', 'ko': '쿤밍', 'fr': 'Kunming', 'es': 'Kunming', 'ru': 'Куньмин', 'de': 'Kunming'},
+        None,
+        (25.00, 25.09, 102.67, 102.77),
     ),
     CityAdminMeta(
         'xian', 'CN_610100', '610100', '610000',
         {'zh': '西安', 'en': "Xi'an", 'ja': '西安', 'ko': '시안', 'fr': "Xi'an", 'es': "Xi'an", 'ru': 'Сиань', 'de': "Xi'an"},
+        None,
+        (34.21, 34.31, 108.90, 109.00),
     ),
     # Major Tier 2 cities for dynamic Amap POI support
     CityAdminMeta(
         'zhangjiajie', 'CN_430800', '430800', '430000',
         {'zh': '张家界', 'en': 'Zhangjiajie', 'ja': '張家界', 'ko': '장자제', 'fr': 'Zhangjiajie', 'es': 'Zhangjiajie', 'ru': 'Чжанцзяцзе', 'de': 'Zhangjiajie'},
         (28.85, 29.85, 109.65, 111.35),
+        (29.04, 29.18, 110.42, 110.55),
     ),
     CityAdminMeta(
         'dali', 'CN_532900', '532900', '530000',
         {'zh': '大理', 'en': 'Dali', 'ja': '大理', 'ko': '다리', 'fr': 'Dali', 'es': 'Dali', 'ru': 'Дали', 'de': 'Dali'},
         (24.90, 26.75, 98.85, 101.20),
+        (25.58, 25.73, 100.14, 100.28),
     ),
     CityAdminMeta(
         'lijiang', 'CN_530700', '530700', '530000',
         {'zh': '丽江', 'en': 'Lijiang', 'ja': '麗江', 'ko': '리장', 'fr': 'Lijiang', 'es': 'Lijiang', 'ru': 'Лицзян', 'de': 'Lijiang'},
         (26.35, 27.95, 99.35, 101.55),
+        (26.84, 26.92, 100.19, 100.28),
     ),
     CityAdminMeta(
         'harbin', 'CN_230100', '230100', '230000',
         {'zh': '哈尔滨', 'en': 'Harbin', 'ja': 'ハルビン', 'ko': '하얼빈', 'fr': 'Harbin', 'es': 'Harbin', 'ru': 'Харбин', 'de': 'Harbin'},
         (44.05, 46.70, 125.70, 130.20),
+        (45.70, 45.82, 126.56, 126.72),
     ),
     CityAdminMeta(
         'sanya', 'CN_460200', '460200', '460000',
         {'zh': '三亚', 'en': 'Sanya', 'ja': '三亜', 'ko': '싼야', 'fr': 'Sanya', 'es': 'Sanya', 'ru': 'Санья', 'de': 'Sanya'},
         (18.10, 18.65, 108.90, 109.85),
+        (18.21, 18.30, 109.47, 109.58),
     ),
     CityAdminMeta(
         'lhasa', 'CN_540100', '540100', '540000',
         {'zh': '拉萨', 'en': 'Lhasa', 'ja': 'ラサ', 'ko': '라싸', 'fr': 'Lhassa', 'es': 'Lhasa', 'ru': 'Лхаса', 'de': 'Lhasa'},
         (29.20, 31.10, 89.70, 92.65),
+        (29.62, 29.69, 91.08, 91.18),
     ),
 )
 
@@ -252,7 +312,11 @@ def normalize_locale(locale: str | None) -> str:
 
 
 def derive_admin_parent_chain(adcode: str) -> tuple[str, tuple[str, ...]]:
-    """Deterministically derive `(city_key, admin_parent_chain)` from a 6-digit PRC adcode.
+    """Deterministically derive `(city_key, admin_parent_chain)` from a valid 6-digit GB/T 2260 PRC adcode.
+
+    Rejects:
+    - Non-6-digit strings or invalid provincial prefixes (e.g., '000000', '999999').
+    - Non-municipality province-level codes `XX0000` (e.g., '440000') or invalid `XX00ZZ`.
 
     Examples:
     - '440104' (越秀区) -> ('CN_440100', ('CN', 'CN_440000', 'CN_440100', 'CN_440104'))
@@ -263,6 +327,8 @@ def derive_admin_parent_chain(adcode: str) -> tuple[str, tuple[str, ...]]:
     if not isinstance(adcode, str) or not ADCODE_PATTERN.fullmatch(adcode):
         raise ValueError(f'invalid 6-digit PRC adcode: {adcode!r}')
     prov_prefix = adcode[:2]
+    if prov_prefix not in VALID_PRC_PROVINCE_PREFIXES:
+        raise ValueError(f'invalid PRC province prefix in adcode: {adcode!r}')
     province_code = f'{prov_prefix}0000'
     if prov_prefix in MUNICIPALITY_PROVINCE_PREFIXES:
         city_code = province_code
@@ -270,17 +336,22 @@ def derive_admin_parent_chain(adcode: str) -> tuple[str, tuple[str, ...]]:
         if adcode != city_code:
             chain.append(f'CN_{adcode}')
         return f'CN_{city_code}', tuple(chain)
+    # Non-municipality adcodes MUST specify a city/prefecture (XXYYZZ with YY != '00')
+    if adcode[2:4] == '00':
+        raise ValueError(f'province-level or malformed non-municipality adcode rejected: {adcode!r}')
     # Provincial-administered county-level city (XX90ZZ) keeps its own 6-digit city key
     if adcode[2:4] == '90' and adcode[4:] != '00':
         city_code = adcode
     else:
         city_code = f'{adcode[:4]}00'
-    chain = ['CN', f'CN_{province_code}']
-    if city_code != province_code:
-        chain.append(f'CN_{city_code}')
-    if adcode != city_code and adcode != province_code:
+    chain = ['CN', f'CN_{province_code}', f'CN_{city_code}']
+    if adcode != city_code:
         chain.append(f'CN_{adcode}')
     return f'CN_{city_code}', tuple(chain)
+
+
+def _is_finite_coord(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(float(value))
 
 
 def city_key_for_slug(slug_or_key: str) -> str:
@@ -334,6 +405,8 @@ class CanonicalGeoEntity:
     def __post_init__(self) -> None:
         if not self.canonical_id or not isinstance(self.canonical_id, str):
             raise ValueError('canonical_id must be a non-empty string')
+        if not isinstance(self.name_zh, str) or not self.name_zh.strip():
+            raise ValueError('name_zh must be a non-empty string')
         if not CITY_KEY_PATTERN.fullmatch(self.city_key):
             raise ValueError(f'invalid city_key: {self.city_key!r}')
         if not ADCODE_PATTERN.fullmatch(self.adcode):
@@ -363,13 +436,14 @@ class Tier2AmapPoiInput:
     amap_id: str
     name_zh: str
     adcode: str
+    lat: float
+    lng: float
     category: str = 'attraction'
     name_en: str | None = None
     district_zh: str | None = None
     address_zh: str | None = None
-    lat: float | None = None
-    lng: float | None = None
     official_url: str | None = None
+    aliases: tuple[str, ...] = ()
     poi_epoch: str = 'amap-poi2.1'
 
 
@@ -381,9 +455,15 @@ class CanonicalGeoRegistry:
         entities: Mapping[str, CanonicalGeoEntity],
         city_boxes: Mapping[str, tuple[float, float, float, float]],
         geo_version: str,
+        core_city_boxes: Mapping[str, tuple[float, float, float, float]] | None = None,
     ) -> None:
         self._entities: dict[str, CanonicalGeoEntity] = dict(entities)
         self._city_boxes: dict[str, tuple[float, float, float, float]] = dict(city_boxes)
+        self._core_city_boxes: dict[str, tuple[float, float, float, float]] = (
+            dict(core_city_boxes)
+            if core_city_boxes is not None
+            else {m.city_key: m.core_bbox for m in _CITY_ADMIN_LIST if m.core_bbox is not None}
+        )
         self.geo_version: str = geo_version
         by_city: dict[str, list[CanonicalGeoEntity]] = {}
         for entity in self._entities.values():
@@ -400,9 +480,12 @@ class CanonicalGeoRegistry:
     ) -> 'CanonicalGeoRegistry':
         """Load all 14 Tier 1 `knowledge/places/*.v1.json` packs and city bounding boxes."""
         city_boxes: dict[str, tuple[float, float, float, float]] = {}
+        core_boxes: dict[str, tuple[float, float, float, float]] = {}
         for meta in _CITY_ADMIN_LIST:
             if meta.bbox is not None:
                 city_boxes[meta.city_key] = meta.bbox
+            if meta.core_bbox is not None:
+                core_boxes[meta.city_key] = meta.core_bbox
         if city_boxes_path.is_file():
             raw_boxes = json.loads(city_boxes_path.read_text(encoding='utf-8'))
             for slug, coords in raw_boxes.items():
@@ -477,7 +560,12 @@ class CanonicalGeoRegistry:
                     raise ValueError(f'Duplicate canonical_id {pid!r} across place packs')
                 entities[pid] = entity
 
-        return cls(entities=entities, city_boxes=city_boxes, geo_version=geo_version)
+        return cls(
+            entities=entities,
+            city_boxes=city_boxes,
+            geo_version=geo_version,
+            core_city_boxes=core_boxes,
+        )
 
     @property
     def entity_count(self) -> int:
@@ -501,15 +589,32 @@ class CanonicalGeoRegistry:
         key = city_key_for_slug(city_key_or_slug)
         return self._city_boxes.get(key)
 
-    def coords_within_city_box(self, city_key: str, lat: float | None, lng: float | None) -> bool:
-        """If both coordinates and city bbox exist, assert coordinates sit inside the city box."""
+    def coords_within_city_box(
+        self,
+        city_key: str,
+        lat: float | None,
+        lng: float | None,
+        *,
+        require_coords: bool = False,
+    ) -> bool:
+        """Validate coordinates against China national bounds, known city bbox, and other cities' core bboxes."""
         if lat is None or lng is None:
-            return True
+            return not require_coords
+        if not (_is_finite_coord(lat) and _is_finite_coord(lng)):
+            return False
+        f_lat = float(lat)
+        f_lng = float(lng)
+        if not (CHINA_LAT_BOUNDS[0] <= f_lat <= CHINA_LAT_BOUNDS[1] and CHINA_LNG_BOUNDS[0] <= f_lng <= CHINA_LNG_BOUNDS[1]):
+            return False
         box = self._city_boxes.get(city_key)
-        if box is None:
-            return True
-        min_lat, max_lat, min_lng, max_lng = box
-        return (min_lat <= lat <= max_lat) and (min_lng <= lng <= max_lng)
+        if box is not None:
+            min_lat, max_lat, min_lng, max_lng = box
+            return (min_lat <= f_lat <= max_lat) and (min_lng <= f_lng <= max_lng)
+        # Unboxed Tier 2 city: reject if coordinates collide with any OTHER known city's tight urban core!
+        for other_key, (c_min_lat, c_max_lat, c_min_lng, c_max_lng) in self._core_city_boxes.items():
+            if other_key != city_key and (c_min_lat <= f_lat <= c_max_lat) and (c_min_lng <= f_lng <= c_max_lng):
+                return False
+        return True
 
     def belongs_to_city(self, entity_or_id: CanonicalGeoEntity | str, target_city_key: str) -> bool:
         entity = self.get(entity_or_id) if isinstance(entity_or_id, str) else entity_or_id
@@ -520,24 +625,35 @@ class CanonicalGeoRegistry:
     def with_tier2_amap_pois(self, pois: Sequence[Tier2AmapPoiInput]) -> 'CanonicalGeoRegistry':
         """Return a new scoped registry augmented with validated Tier 2 Amap POI whitelist entries.
 
-        Does NOT mutate the base immutable Tier 1 catalog. Every Tier 2 POI's city_key and
-        admin_parent_chain are derived strictly from its 6-digit adcode, and coordinates are
-        cross-checked against the city bounding box when known (fail-closed on mismatch).
+        Does NOT mutate the base immutable Tier 1 catalog. Strictly requires:
+        - non-empty `amap_id` and `name_zh.strip()`;
+        - valid 6-digit GB/T 2260 `adcode` (rejecting non-municipality province codes);
+        - finite non-bool `(lat, lng)` inside China geographic envelope and city bounding box
+          (or non-colliding with any other city's urban core box for unboxed cities).
         """
         merged = dict(self._entities)
         for poi in pois:
-            amap_id = str(poi.amap_id).strip()
+            amap_id = str(poi.amap_id).strip() if isinstance(poi.amap_id, str) else ''
             if not amap_id:
                 raise ValueError('Tier 2 Amap POI requires non-empty amap_id')
+            if not isinstance(poi.name_zh, str) or not poi.name_zh.strip():
+                raise ValueError(f'Tier 2 Amap POI {amap_id} requires non-empty name_zh')
+            if not (_is_finite_coord(poi.lat) and _is_finite_coord(poi.lng)):
+                raise ValueError(
+                    f'Tier 2 Amap POI {amap_id} requires finite numeric (lat, lng), got ({poi.lat!r}, {poi.lng!r})'
+                )
             city_key, parent_chain = derive_admin_parent_chain(poi.adcode)
-            if not self.coords_within_city_box(city_key, poi.lat, poi.lng):
+            if not self.coords_within_city_box(city_key, float(poi.lat), float(poi.lng), require_coords=True):
                 raise ValueError(
                     f'Tier 2 Amap POI {amap_id} coordinates ({poi.lat}, {poi.lng}) '
-                    f'fall outside bounding box for {city_key}'
+                    f'fall outside allowed bounding box for {city_key}'
                 )
             canonical_id = amap_id if amap_id.startswith('amap:') else f'amap:{amap_id}'
             meta = CITY_META_BY_KEY.get(city_key)
             slug = meta.slug if meta is not None else city_key.lower()
+            clean_aliases = tuple(
+                dict.fromkeys(str(a).strip() for a in (poi.aliases or ()) if isinstance(a, str) and a.strip())
+            )
             entity = CanonicalGeoEntity(
                 canonical_id=canonical_id,
                 city_key=city_key,
@@ -548,16 +664,22 @@ class CanonicalGeoRegistry:
                 tier='tier2_amap',
                 category=poi.category,
                 name_zh=poi.name_zh.strip(),
-                name_en=(poi.name_en or poi.name_zh).strip(),
+                name_en=(poi.name_en.strip() if isinstance(poi.name_en, str) and poi.name_en.strip() else poi.name_zh.strip()),
                 district_zh=poi.district_zh,
                 address_zh=poi.address_zh,
-                lat=poi.lat,
-                lng=poi.lng,
+                lat=float(poi.lat),
+                lng=float(poi.lng),
                 amap_id=amap_id,
                 official_url=poi.official_url,
+                aliases=clean_aliases,
             )
             merged[canonical_id] = entity
-        return CanonicalGeoRegistry(entities=merged, city_boxes=self._city_boxes, geo_version=self.geo_version)
+        return CanonicalGeoRegistry(
+            entities=merged,
+            city_boxes=self._city_boxes,
+            geo_version=self.geo_version,
+            core_city_boxes=self._core_city_boxes,
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -579,6 +701,37 @@ _FORBIDDEN_SNIPING_MARKERS: tuple[str, ...] = (
 )
 
 _EXPECTED_OFFICIAL_EXCLUSIVE_COUNT = 10
+_PAREN_SUFFIX_RE = re.compile(r'[（(][^）)]{1,24}[）)]\s*$')
+
+# Hosts shared across unrelated government pages or across partner/non-partner museum branches:
+# NEVER matched by bare host alone (must match explicit URL path prefix instead).
+_SHARED_OR_GENERIC_HOSTS: frozenset[str] = frozenset({
+    'english.beijing.gov.cn',
+    'cpc.people.com.cn',
+    'gov.cn',
+    'shanghaimuseum.cn',
+    'shanghaimuseum.net',
+})
+
+# Safe unambiguous entrance/gate suffix patterns for Tier 2 POI sub-entrances of exclusive venues
+# (e.g. "紫禁城午门", "Forbidden City Meridian Gate") while NEVER catching "故宫角楼咖啡" / "沈阳故宫" / "台北故宫".
+_UNAMBIGUOUS_SUBENTRANCE_PREFIXES: Mapping[str, tuple[str, ...]] = {
+    'beijing.palace-museum': ('紫禁城', '故宫博物院', 'forbidden city'),
+    'beijing.national-museum': ('中国国家博物馆', 'national museum of china'),
+    'beijing.mao-mausoleum': ('毛主席纪念堂', 'chairman mao memorial hall'),
+    'beijing.tiananmen-rostrum': ('天安门城楼', "tian'anmen rostrum", 'tiananmen rostrum'),
+    'beijing.tiananmen-square': ('天安门广场', "tian'anmen square", 'tiananmen square'),
+    'beijing.prince-gong-mansion': ('恭王府博物馆', '恭王府', "prince gong's mansion"),
+    'xian.shaanxi-history-museum': ('陕西历史博物馆', 'shaanxi history museum'),
+    'xian.beilin-museum': ('西安碑林博物馆', "xi'an beilin museum"),
+    'chengdu.museum': ('成都博物馆', 'chengdu museum'),
+    'shanghai.museum-east': ('上海博物馆东馆', '上博东馆', 'shanghai museum east'),
+}
+_GATE_OR_TICKET_SUFFIXES: tuple[str, ...] = (
+    '午门', '神武门', '东华门', '西华门', '正门', '南门', '北门', '东门', '西门',
+    '入口', '出口', '检票口', '售票处', '门票', '预约', '本馆', '小寨馆',
+    'gate', 'entrance', 'ticket', 'booking', 'meridian',
+)
 
 
 @dataclass(frozen=True)
@@ -591,7 +744,9 @@ class OfficialExclusiveVenue:
     official_url: str
     official_channel_name_en: str
     official_channel_name_zh: str
-    official_hosts: frozenset[str]
+    exclusive_hosts: frozenset[str]                  # unique hosts usable for bare host reverse-match
+    allowed_official_hosts: frozenset[str]           # all official hosts valid for channel verification
+    official_url_prefixes: tuple[tuple[str, str], ...]  # (canonical_host, normalized_path_prefix)
     aliases: tuple[str, ...]
     canonical_place_ids: tuple[str, ...] = ()
     window_days: int | None = None
@@ -616,18 +771,36 @@ class NeutralChannelDecision:
     venue_id: str
     official_exclusive: bool
     allowed_channels: tuple[VenueChannelCandidate, ...]
-    blocked_candidates: tuple[tuple[str, str], ...]  # (provider_id, reason)
+    blocked_candidates: tuple[tuple[str, str], ...]
     commission_influence: float
     sold_out_guidance_zh: str | None = None
     sold_out_guidance_en: str | None = None
 
 
-_PAREN_SUFFIX_RE = re.compile(r'[（(][^）)]{1,20}[）)]\s*$')
-_GENERIC_GOV_HOSTS: frozenset[str] = frozenset({'english.beijing.gov.cn', 'cpc.people.com.cn', 'www.gov.cn'})
+def _canon_host(url: str) -> str:
+    try:
+        host = (urlparse(url).hostname or '').casefold()
+    except ValueError:
+        return ''
+    return host[4:] if host.startswith('www.') else host
+
+
+def _norm_url_prefix(url: str) -> tuple[str, str] | None:
+    try:
+        parsed = urlparse(url)
+    except ValueError:
+        return None
+    host = (parsed.hostname or '').casefold()
+    if not host:
+        return None
+    if host.startswith('www.'):
+        host = host[4:]
+    path = (parsed.path or '/').casefold()
+    return host, path
 
 
 def _norm_venue_text(text: str | None) -> str:
-    if not text:
+    if not text or not isinstance(text, str):
         return ''
     s = unicodedata.normalize('NFKC', text).casefold().strip()
     if s.startswith('the '):
@@ -677,6 +850,20 @@ class OfficialExclusiveNeutralityGate:
     ) -> 'OfficialExclusiveNeutralityGate':
         raw = json.loads(booking_rules_path.read_text(encoding='utf-8'))
         rules = raw.get('rules') or []
+
+        # Pass 1: identify hosts shared across >1 booking rule (including partner_links=true rules!).
+        host_rule_owners: dict[str, set[str]] = {}
+        for rule in rules:
+            rid = str(rule['id']).strip()
+            urls = [rule['official_channel']['url'], *(rule.get('sources') or ())]
+            for u in urls:
+                chost = _canon_host(str(u))
+                if chost:
+                    host_rule_owners.setdefault(chost, set()).add(rid)
+        shared_hosts = {
+            h for h, owners in host_rule_owners.items() if len(owners) > 1
+        } | set(_SHARED_OR_GENERIC_HOSTS)
+
         all_entities: Sequence[CanonicalGeoEntity] = (
             tuple(registry._entities.values()) if registry is not None else ()
         )
@@ -689,13 +876,25 @@ class OfficialExclusiveNeutralityGate:
             name_en = str(rule['name']['en']).strip()
             official = rule['official_channel']
             official_url = str(official['url']).strip()
-            hosts: set[str] = set()
-            for u in (official_url, *(rule.get('sources') or ())):
-                host = (urlparse(str(u)).hostname or '').casefold()
-                if host:
-                    hosts.add(host)
-                    if host.startswith('www.'):
-                        hosts.add(host[4:])
+            urls_for_rule = [official_url, *(str(u) for u in (rule.get('sources') or ()))]
+
+            allowed_hosts: set[str] = set()
+            exclusive_hosts: set[str] = set()
+            url_prefixes: list[tuple[str, str]] = []
+            for u in urls_for_rule:
+                chost = _canon_host(u)
+                if not chost:
+                    continue
+                allowed_hosts.add(chost)
+                raw_host = (urlparse(u).hostname or '').casefold()
+                if raw_host:
+                    allowed_hosts.add(raw_host)
+                if chost not in shared_hosts:
+                    exclusive_hosts.add(chost)
+                pref = _norm_url_prefix(u)
+                if pref is not None and pref[1] not in ('', '/') and pref not in url_prefixes:
+                    url_prefixes.append(pref)
+
             aliases = tuple(
                 dict.fromkeys(
                     s for s in (name_zh, name_en, *(str(a).strip() for a in rule.get('aliases') or ())) if s
@@ -706,11 +905,16 @@ class OfficialExclusiveNeutralityGate:
             for entity in all_entities:
                 e_names = {
                     _norm_venue_text(entity.name_zh),
+                    _norm_venue_text(_strip_paren_suffix(entity.name_zh)),
                     _norm_venue_text(entity.name_en),
                     *(_norm_venue_text(a) for a in entity.aliases),
                 }
                 if norm_aliases & e_names:
                     matched_place_ids.append(entity.canonical_id)
+                    if entity.official_url:
+                        epref = _norm_url_prefix(entity.official_url)
+                        if epref is not None and epref[1] not in ('', '/') and epref not in url_prefixes:
+                            url_prefixes.append(epref)
             venues.append(
                 OfficialExclusiveVenue(
                     rule_id=rule_id,
@@ -721,7 +925,9 @@ class OfficialExclusiveNeutralityGate:
                     official_url=official_url,
                     official_channel_name_en=str(official['name']['en']).strip(),
                     official_channel_name_zh=str(official['name']['zh']).strip(),
-                    official_hosts=frozenset(hosts),
+                    exclusive_hosts=frozenset(exclusive_hosts),
+                    allowed_official_hosts=frozenset(allowed_hosts),
+                    official_url_prefixes=tuple(url_prefixes),
                     aliases=aliases,
                     canonical_place_ids=tuple(sorted(matched_place_ids)),
                     window_days=rule.get('window_days'),
@@ -743,35 +949,68 @@ class OfficialExclusiveNeutralityGate:
     def venue_ids(self) -> frozenset[str]:
         return frozenset(self._by_rule_id.keys())
 
+    def _match_single_name(self, raw_name: str) -> OfficialExclusiveVenue | None:
+        norm = _norm_venue_text(raw_name)
+        if not norm:
+            return None
+        norm_base = _norm_venue_text(_strip_paren_suffix(raw_name))
+        # Pass 1: exact normalized alias match (including stripping trailing parenthetical branch name)
+        for v in self._venues:
+            alias_set = {_norm_venue_text(alias) for alias in v.aliases}
+            if norm in alias_set or (norm_base and norm_base in alias_set):
+                return v
+        # Pass 2: safe unambiguous sub-entrance match (e.g. "紫禁城午门", "Forbidden City Meridian Gate")
+        # Never matches unrelated nearby cafés or homonymous cities ("故宫角楼咖啡", "沈阳故宫", "台北故宫博物院").
+        for v in self._venues:
+            prefixes = _UNAMBIGUOUS_SUBENTRANCE_PREFIXES.get(v.rule_id, ())
+            for pref in prefixes:
+                if norm.startswith(pref) and len(norm) > len(pref):
+                    tail = norm[len(pref):].strip(' -·—:：/()（）')
+                    if tail and any(tok in tail for tok in _GATE_OR_TICKET_SUFFIXES):
+                        return v
+        return None
+
+    def _match_single_url(self, raw_url: str) -> OfficialExclusiveVenue | None:
+        pref = _norm_url_prefix(raw_url)
+        if pref is None:
+            return None
+        host, path = pref
+        # 1. Exact exclusive host match (excludes shared hosts like shanghaimuseum.cn / english.beijing.gov.cn)
+        for v in self._venues:
+            if host in v.exclusive_hosts:
+                return v
+        # 2. Full (host, path_prefix) match for shared/generic hosts (e.g. visit-east vs visit-west!)
+        for v in self._venues:
+            for p_host, p_path in v.official_url_prefixes:
+                if host == p_host and path.startswith(p_path):
+                    return v
+        return None
+
     def match(
         self,
         *,
         rule_id: str | None = None,
         canonical_id: str | None = None,
         name: str | None = None,
+        names: Sequence[str | None] = (),
         destination_url: str | None = None,
+        urls: Sequence[str | None] = (),
     ) -> OfficialExclusiveVenue | None:
-        """Exact canonical/alias/official-host match (never falsely catches nearby cafés or homonymous cities)."""
+        """Match official-exclusive venue via rule_id, canonical_id, names/aliases, or exclusive/prefixed URLs."""
         if rule_id and rule_id in self._by_rule_id:
             return self._by_rule_id[rule_id]
         if canonical_id and canonical_id in self._by_place_id:
             return self._by_place_id[canonical_id]
-        norm = _norm_venue_text(name)
-        norm_base = _norm_venue_text(_strip_paren_suffix(name)) if name else ''
-        if norm:
-            for v in self._venues:
-                alias_set = {_norm_venue_text(alias) for alias in v.aliases}
-                if norm in alias_set or (norm_base and norm_base in alias_set):
-                    return v
-        if destination_url:
-            try:
-                host = (urlparse(destination_url).hostname or '').casefold()
-            except ValueError:
-                host = ''
-            if host and host not in _GENERIC_GOV_HOSTS:
-                for v in self._venues:
-                    if host in v.official_hosts:
-                        return v
+        for candidate_name in (name, *names):
+            if isinstance(candidate_name, str) and candidate_name.strip():
+                matched = self._match_single_name(candidate_name)
+                if matched is not None:
+                    return matched
+        for candidate_url in (destination_url, *urls):
+            if isinstance(candidate_url, str) and candidate_url.strip():
+                matched = self._match_single_url(candidate_url)
+                if matched is not None:
+                    return matched
         return None
 
     def evaluate_channels(
@@ -780,16 +1019,20 @@ class OfficialExclusiveNeutralityGate:
         rule_id: str | None = None,
         canonical_id: str | None = None,
         name: str | None = None,
+        names: Sequence[str | None] = (),
+        urls: Sequence[str | None] = (),
         candidates: Sequence[VenueChannelCandidate] = (),
         sold_out: bool = False,
     ) -> NeutralChannelDecision:
         """Filter & rank channels neutrally; for the 10 official-exclusive venues ONLY official survives."""
-        venue = self.match(rule_id=rule_id, canonical_id=canonical_id, name=name)
-        if venue is None:
-            for cand in candidates:
-                venue = self.match(destination_url=cand.url)
-                if venue is not None:
-                    break
+        all_urls = [*(u for u in urls if u), *(c.url for c in candidates if c.url)]
+        venue = self.match(
+            rule_id=rule_id,
+            canonical_id=canonical_id,
+            name=name,
+            names=names,
+            urls=all_urls,
+        )
         if venue is None:
             # Non-exclusive venues still block sniping/proxy-pay and ignore commission for ranking.
             kept: list[VenueChannelCandidate] = []
@@ -799,7 +1042,6 @@ class OfficialExclusiveNeutralityGate:
                     blocked.append((cand.provider_id, 'FORBIDDEN_SNIPING_OR_PROXY_PAY'))
                 else:
                     kept.append(cand)
-            # Commission is strictly excluded from sort key!
             kept.sort(key=lambda c: (not c.is_official, -c.base_rank_score, c.provider_id))
             return NeutralChannelDecision(
                 venue_id=rule_id or canonical_id or (name or 'unknown'),
@@ -818,8 +1060,8 @@ class OfficialExclusiveNeutralityGate:
             elif not cand.is_official or cand.commission_rate > 0.0:
                 blocked_list.append((cand.provider_id, 'OFFICIAL_EXCLUSIVE_THIRD_PARTY_BLOCKED'))
             else:
-                host = (urlparse(cand.url).hostname or '').casefold()
-                if host not in venue.official_hosts:
+                chost = _canon_host(cand.url)
+                if chost not in venue.allowed_official_hosts:
                     blocked_list.append((cand.provider_id, 'NON_OFFICIAL_HOST_BLOCKED'))
 
         official_only = VenueChannelCandidate(
@@ -862,7 +1104,6 @@ class OfficialExclusiveNeutralityGate:
         commission_rates: Mapping[str, float] | None = None,
     ) -> tuple[str, ...]:
         """Deterministic neutral venue ranking completely invariant to commission_rates."""
-        # Deliberately ignore commission_rates so mutations 0% -> 99% never change order.
         _ = commission_rates
         return tuple(vid for vid, _ in sorted(venues, key=lambda pair: (-pair[1], pair[0])))
 
@@ -918,6 +1159,10 @@ class PlanNodeSpec:
     # Optional candidate booking channels (checked by official-exclusive gate)
     channels: tuple[VenueChannelCandidate, ...] = ()
     sold_out: bool = False
+
+    def __post_init__(self) -> None:
+        if type(self.day) is not int or self.day < 1:
+            raise ValueError(f'day must be int >= 1, got {self.day!r}')
 
 
 @dataclass(frozen=True)
@@ -1012,6 +1257,50 @@ _DAY_LABELS: Mapping[str, str] = {
     'ru': 'День {day}',
     'de': 'Tag {day}',
 }
+_SLOT_LABELS: Mapping[str, Mapping[str, str]] = {
+    'zh': {
+        'morning': '上午', 'lunch': '午餐', 'afternoon': '下午', 'dinner': '晚餐',
+        'evening': '傍晚', 'night': '夜间', 'lodging': '住宿', 'intercity': '城际交通', 'compare': '比较',
+    },
+    'en': {
+        'morning': 'Morning', 'lunch': 'Lunch', 'afternoon': 'Afternoon', 'dinner': 'Dinner',
+        'evening': 'Evening', 'night': 'Night', 'lodging': 'Lodging', 'intercity': 'Intercity', 'compare': 'Compare',
+    },
+    'ja': {
+        'morning': '午前', 'lunch': '昼食', 'afternoon': '午後', 'dinner': '夕食',
+        'evening': '夕方', 'night': '夜', 'lodging': '宿泊', 'intercity': '都市間移動', 'compare': '比較',
+    },
+    'ko': {
+        'morning': '오전', 'lunch': '점심', 'afternoon': '오후', 'dinner': '저녁',
+        'evening': '저녁', 'night': '야간', 'lodging': '숙소', 'intercity': '도시간 이동', 'compare': '비교',
+    },
+    'fr': {
+        'morning': 'Matin', 'lunch': 'Déjeuner', 'afternoon': 'Après-midi', 'dinner': 'Dîner',
+        'evening': 'Soirée', 'night': 'Nuit', 'lodging': 'Hébergement', 'intercity': 'Intercité', 'compare': 'Comparer',
+    },
+    'es': {
+        'morning': 'Mañana', 'lunch': 'Almuerzo', 'afternoon': 'Tarde', 'dinner': 'Cena',
+        'evening': 'Noche', 'night': 'Noche', 'lodging': 'Alojamiento', 'intercity': 'Interurbano', 'compare': 'Comparar',
+    },
+    'ru': {
+        'morning': 'Утро', 'lunch': 'Обед', 'afternoon': 'День', 'dinner': 'Ужин',
+        'evening': 'Вечер', 'night': 'Ночь', 'lodging': 'Отель', 'intercity': 'Межгород', 'compare': 'Сравнение',
+    },
+    'de': {
+        'morning': 'Vormittag', 'lunch': 'Mittagessen', 'afternoon': 'Nachmittag', 'dinner': 'Abendessen',
+        'evening': 'Abend', 'night': 'Nacht', 'lodging': 'Unterkunft', 'intercity': 'Fernverkehr', 'compare': 'Vergleich',
+    },
+}
+_PACE_LABELS: Mapping[str, Mapping[str, str]] = {
+    'zh': {'relaxed': '轻松节奏', 'balanced': '均衡节奏', 'packed': '紧凑节奏'},
+    'en': {'relaxed': 'Relaxed pace', 'balanced': 'Balanced pace', 'packed': 'Packed pace'},
+    'ja': {'relaxed': 'ゆったりペース', 'balanced': '標準ペース', 'packed': '充実ペース'},
+    'ko': {'relaxed': '여유로운 일정', 'balanced': '균형 일정', 'packed': '알찬 일정'},
+    'fr': {'relaxed': 'Rythme détendu', 'balanced': 'Rythme équilibré', 'packed': 'Rythme soutenu'},
+    'es': {'relaxed': 'Ritmo tranquilo', 'balanced': 'Ritmo equilibrado', 'packed': 'Ritmo intenso'},
+    'ru': {'relaxed': 'Спокойный темп', 'balanced': 'Сбалансированный темп', 'packed': 'Насыщенный темп'},
+    'de': {'relaxed': 'Entspanntes Tempo', 'balanced': 'Ausgewogenes Tempo', 'packed': 'Dichtes Programm'},
+}
 
 
 def _localized_city_name(city_key: str, locale: str) -> str:
@@ -1028,10 +1317,19 @@ def render_verified_plan(
     registry: CanonicalGeoRegistry,
     channel_decisions: Mapping[str, NeutralChannelDecision],
 ) -> VerifiedPlanRender:
-    """Single-Source Verified Render: produce title/body/map/alternatives/share/offline solely from verified entities."""
+    """Single-Source Verified Render: produce title/body/map/alternatives/share/offline solely from verified entities.
+
+    Defense-in-depth: strictly resolves `node.slot` and `proposal.pace` through closed allowlist
+    localized tables and validates `node.train_no` against `TRAIN_NO_PATTERN` — never interpolating
+    raw untrusted strings.
+    """
     locale = normalize_locale(proposal.locale)
-    # Preserve full leg city sequence (including return-city legs such as BJ -> GZ -> BJ) for title,
-    # while keeping unique ordered cities for deduplicated backup alternatives.
+    slot_table = _SLOT_LABELS[locale]
+    pace_table = _PACE_LABELS[locale]
+
+    if proposal.pace is not None and proposal.pace not in ALLOWED_PACES:
+        raise ValueError(f'unallowed pace value in render_verified_plan: {proposal.pace!r}')
+
     ordered_leg_city_keys = tuple(leg.city_key for leg in proposal.legs)
     unique_leg_city_keys = tuple(dict.fromkeys(ordered_leg_city_keys))
     cities_str = ' → '.join(_localized_city_name(ck, locale) for ck in ordered_leg_city_keys)
@@ -1059,6 +1357,10 @@ def render_verified_plan(
     seen_marker_keys: set[tuple[str, int | None]] = set()
 
     for node, ents in verified_node_entities:
+        if node.slot not in ALLOWED_SLOTS:
+            raise ValueError(f'unallowed slot value in render_verified_plan: {node.slot!r}')
+        slot_label = slot_table[node.slot]
+
         for ent in ents:
             verified_by_id[ent.canonical_id] = ent
         if node.kind == 'compare':
@@ -1080,10 +1382,12 @@ def render_verified_plan(
         if node.kind == 'transit' and len(ents) == 2:
             src, dst = ents
             line = (
-                f"- [{node.slot}] {src.localized_name(locale)} ({src.city_key}) -> "
-                f"{dst.localized_name(locale)} ({dst.city_key})"
+                f'- [{slot_label}] {src.localized_name(locale)} ({src.city_key}) -> '
+                f'{dst.localized_name(locale)} ({dst.city_key})'
             )
             if node.train_no and node.train_evidence_verified:
+                if not TRAIN_NO_PATTERN.fullmatch(node.train_no):
+                    raise ValueError(f'invalid train_no in render_verified_plan: {node.train_no!r}')
                 line += f' [{node.train_no}]'
             day_lines.setdefault(node.day, []).append(line)
             for ep in (src, dst):
@@ -1105,11 +1409,16 @@ def render_verified_plan(
         # visit / dining / lodging
         ent = ents[0]
         decision = channel_decisions.get(node.node_id)
-        entry_line = f'- [{node.slot}] {ent.localized_name(locale)}'
-        if ent.district_zh:
+        entry_line = f'- [{slot_label}] {ent.localized_name(locale)}'
+        # Only append Chinese district suffix on zh locale (P2-2: keep non-zh prose clean)
+        if locale == 'zh' and ent.district_zh:
             entry_line += f' ({ent.district_zh})'
         if decision is not None and decision.allowed_channels:
             entry_line += f' | {decision.allowed_channels[0].url}'
+        if decision is not None and node.sold_out:
+            guidance = decision.sold_out_guidance_zh if locale == 'zh' else decision.sold_out_guidance_en
+            if guidance:
+                entry_line += f' — {guidance}'
         day_lines.setdefault(node.day, []).append(entry_line)
         mkey = (ent.canonical_id, ent.leg_no)
         if mkey not in seen_marker_keys:
@@ -1126,8 +1435,9 @@ def render_verified_plan(
             })
 
     body_parts: list[str] = [f'# {title}']
-    if proposal.pace:
-        body_parts.append(f'pace={proposal.pace}')
+    if proposal.pace is not None:
+        # Render closed-enum pace label only (never raw untrusted text)
+        body_parts.append(f'pace={proposal.pace} ({pace_table[proposal.pace]})')
     for day in sorted(day_lines.keys()):
         body_parts.append(f'## {_DAY_LABELS[locale].format(day=day)}')
         body_parts.extend(day_lines[day])
@@ -1156,7 +1466,6 @@ def render_verified_plan(
                 'category': alt.category,
             })
 
-    # Share card & Offline card strictly projected from verified_by_id (zero raw chat / unverified names).
     share_stops = [
         {
             'canonical_id': m['canonical_id'],
@@ -1213,17 +1522,7 @@ def validate_plan_projection(
     *,
     official_gate: OfficialExclusiveNeutralityGate | None = None,
 ) -> PlanValidationResult:
-    """Validate an entire plan atomically under VERIFY_BEFORE_EMIT before rendering a single block.
-
-    Guarantees:
-    - Administrative parent-chain ownership check on every visit/dining/lodging node per leg.
-    - Adjacent-leg endpoint check and no-fabricated-train check on intercity transit nodes.
-    - Compare slots cannot be scheduled as playable visits.
-    - Official-exclusive 10-venue neutrality applied to all matching nodes.
-    - Zero unverified free-text place injection.
-    - Whole-plan atomicity: ANY violation on ANY day (or broken supplier stream) yields
-      `verified=False`, `verified_block_count=0`, `rendered=None`, `emittable_blocks=()`.
-    """
+    """Validate an entire plan atomically under VERIFY_BEFORE_EMIT before rendering a single block."""
     violations: list[GeoViolation] = []
     gate = official_gate if official_gate is not None else OfficialExclusiveNeutralityGate.load_default(registry=registry)
 
@@ -1234,6 +1533,22 @@ def validate_plan_projection(
                 code='SUPPLIER_STREAM_BROKEN',
                 day=proposal.provider_error_day,
                 detail='Upstream supplier stream disconnected before full-plan verification completed.',
+            )
+        )
+
+    # 1b. Closed-enum pace & opaque plan_id validation (P0-2: prevents free-text smuggling)
+    if not isinstance(proposal.plan_id, str) or not OPAQUE_ID_PATTERN.fullmatch(proposal.plan_id):
+        violations.append(
+            GeoViolation(
+                code='INVALID_PLAN_ID_FORMAT',
+                detail=f'plan_id must be a compact opaque identifier, got {proposal.plan_id!r}.',
+            )
+        )
+    if proposal.pace is not None and proposal.pace not in ALLOWED_PACES:
+        violations.append(
+            GeoViolation(
+                code='INVALID_PACE_ENUM',
+                detail=f'Pace must be one of {sorted(ALLOWED_PACES)}, got {proposal.pace!r}.',
             )
         )
 
@@ -1270,7 +1585,17 @@ def validate_plan_projection(
     channel_decisions: dict[str, NeutralChannelDecision] = {}
 
     for node in proposal.nodes:
-        # Reject free-text place smuggling outside canonical projection
+        # Reject free-text place smuggling via node_id, unverified_free_text, or invalid slot enum (P0-2)
+        if not isinstance(node.node_id, str) or not OPAQUE_ID_PATTERN.fullmatch(node.node_id):
+            violations.append(
+                GeoViolation(
+                    code='INVALID_NODE_ID_FORMAT',
+                    day=node.day,
+                    leg_no=node.leg_no,
+                    detail=f'node_id must be a compact opaque identifier, got {node.node_id!r}.',
+                )
+            )
+            continue
         if node.unverified_free_text and node.unverified_free_text.strip():
             violations.append(
                 GeoViolation(
@@ -1279,6 +1604,31 @@ def validate_plan_projection(
                     leg_no=node.leg_no,
                     node_id=node.node_id,
                     detail='Free-text place injection outside canonical entity projection is forbidden.',
+                )
+            )
+            continue
+        if node.slot not in ALLOWED_SLOTS:
+            violations.append(
+                GeoViolation(
+                    code='INVALID_SLOT_ENUM',
+                    day=node.day,
+                    leg_no=node.leg_no,
+                    node_id=node.node_id,
+                    detail=f'Slot must be one of {sorted(ALLOWED_SLOTS)}, got {node.slot!r}.',
+                )
+            )
+            continue
+
+        # Compare mode strictly rejects ALL non-compare nodes, including transit (P1-4)
+        if proposal.mode == 'compare' and node.kind != 'compare':
+            violations.append(
+                GeoViolation(
+                    code='NON_COMPARE_NODE_IN_COMPARE_MODE',
+                    day=node.day,
+                    leg_no=node.leg_no,
+                    node_id=node.node_id,
+                    canonical_id=node.canonical_id,
+                    detail=f'Compare mode forbids {node.kind!r} nodes; only side-by-side compare slots allowed.',
                 )
             )
             continue
@@ -1373,6 +1723,19 @@ def validate_plan_projection(
                     )
                 )
                 continue
+            if node.day not in src_leg.days and node.day not in dst_leg.days:
+                violations.append(
+                    GeoViolation(
+                        code='TRANSIT_DAY_OUTSIDE_ADJACENT_LEGS',
+                        day=node.day,
+                        node_id=node.node_id,
+                        detail=(
+                            f'Transit day {node.day} must fall in adjacent leg {src_leg.leg_no} '
+                            f'({src_leg.days}) or leg {dst_leg.leg_no} ({dst_leg.days}).'
+                        ),
+                    )
+                )
+                continue
             src_ent = registry.get(node.from_canonical_id or '')
             dst_ent = registry.get(node.to_canonical_id or '')
             if src_ent is None or dst_ent is None:
@@ -1409,34 +1772,33 @@ def validate_plan_projection(
                     )
                 )
                 continue
-            if node.train_no and not node.train_evidence_verified:
-                violations.append(
-                    GeoViolation(
-                        code='UNVERIFIED_TRAIN_FABRICATION',
-                        day=node.day,
-                        node_id=node.node_id,
-                        detail=f'Unverified train number {node.train_no!r} must not be fabricated.',
+            if node.train_no is not None:
+                if not isinstance(node.train_no, str) or not TRAIN_NO_PATTERN.fullmatch(node.train_no):
+                    violations.append(
+                        GeoViolation(
+                            code='INVALID_TRAIN_NO_FORMAT',
+                            day=node.day,
+                            node_id=node.node_id,
+                            detail=f'train_no must match ^[GDCZTKYLDS][0-9]{{1,4}}$, got {node.train_no!r}.',
+                        )
                     )
-                )
-                continue
+                    continue
+                if not node.train_evidence_verified:
+                    violations.append(
+                        GeoViolation(
+                            code='UNVERIFIED_TRAIN_FABRICATION',
+                            day=node.day,
+                            node_id=node.node_id,
+                            detail=f'Unverified train number {node.train_no!r} must not be fabricated.',
+                        )
+                    )
+                    continue
             verified_node_entities.append(
                 (node, (src_ent.with_leg(src_leg.leg_no), dst_ent.with_leg(dst_leg.leg_no)))
             )
             continue
 
         # Playable nodes: visit / dining / lodging
-        if proposal.mode == 'compare':
-            violations.append(
-                GeoViolation(
-                    code='PLAYABLE_NODE_IN_COMPARE_MODE',
-                    day=node.day,
-                    leg_no=node.leg_no,
-                    node_id=node.node_id,
-                    canonical_id=node.canonical_id,
-                    detail='Compare mode may not emit playable visit/dining/lodging nodes.',
-                )
-            )
-            continue
         if node.leg_no is None or node.leg_no not in legs_by_no:
             violations.append(
                 GeoViolation(
@@ -1486,7 +1848,6 @@ def validate_plan_projection(
                 )
             )
             continue
-        # Detect spoofed geo claims disagreeing with authoritative registry
         if node.claimed_city_key is not None and node.claimed_city_key != entity.city_key:
             violations.append(
                 GeoViolation(
@@ -1540,12 +1901,19 @@ def validate_plan_projection(
             )
             continue
 
-        # Official-exclusive 10-venue neutrality enforcement
-        matched_official = gate.match(canonical_id=entity.canonical_id, name=entity.name_zh)
+        # Official-exclusive 10-venue neutrality enforcement across name_zh, name_en, aliases, official_url (P1-2)
+        entity_names = (entity.name_zh, entity.name_en, *entity.aliases)
+        entity_urls = (entity.official_url,) if entity.official_url else ()
+        matched_official = gate.match(
+            canonical_id=entity.canonical_id,
+            names=entity_names,
+            urls=entity_urls,
+        )
         if matched_official is not None or node.channels:
             decision = gate.evaluate_channels(
                 canonical_id=entity.canonical_id,
-                name=entity.name_zh,
+                names=entity_names,
+                urls=entity_urls,
                 candidates=node.channels,
                 sold_out=node.sold_out,
             )
@@ -1567,8 +1935,7 @@ def validate_plan_projection(
 
     rendered = render_verified_plan(proposal, verified_node_entities, registry, channel_decisions)
 
-    # Defense-in-depth post-render single-source invariant: every rendered stop/alternative ID must
-    # come strictly from verified_entity_ids and belong to a declared city of this plan.
+    # Defense-in-depth post-render single-source invariant
     allowed_cities = {leg.city_key for leg in proposal.legs}
     for node, _ in verified_node_entities:
         if node.kind == 'compare':
@@ -1594,6 +1961,12 @@ def validate_plan_projection(
                 seen_ids.add(e.canonical_id)
                 flat_entities.append(e)
 
+    locale = rendered.locale
+    sold_out_notices = {
+        nid: (dec.sold_out_guidance_zh if locale == 'zh' else dec.sold_out_guidance_en)
+        for nid, dec in channel_decisions.items()
+        if (dec.sold_out_guidance_zh if locale == 'zh' else dec.sold_out_guidance_en)
+    }
     emittable_blocks: list[dict[str, Any]] = [
         {
             'block_kind': 'verified_plan',
@@ -1607,6 +1980,7 @@ def validate_plan_projection(
             'compare_panels': list(rendered.compare_panels),
             'verified_entity_ids': sorted(rendered.verified_entity_ids),
             'geo_version': rendered.geo_version,
+            'sold_out_notices': sold_out_notices,
         }
     ]
     return PlanValidationResult(
