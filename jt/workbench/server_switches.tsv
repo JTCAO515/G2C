@@ -114,6 +114,7 @@ CJ_LIO_MEMORY_SAVE_PROOF	服务端	记忆、隐私与擦除	HK Beta	仅有同 RU
 CJ_LIO_MEMORY_STATUS	服务端	记忆、隐私与擦除	HK Beta	共享记忆状态措辞和 API 改写	API+Worker	off / on，缺省 off	两角色一致，同时核对模型与渲染	条件热更或重建	新旧链输出和 API 展示各自读回	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/message/cj_message/lio_plan_memory.py:123
 CJ_LIO_MEMORY_USED	服务端	记忆、隐私与擦除	HK Beta	产出本轮使用过的记忆标签	API+Worker	off / on，缺省 off	有效读取、响应客户端与隐私限制	条件热更或重建	只用合成条目查 wire 和删除后不再出现	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/memory/cj_memory/titles.py:31
 CJ_LIO_MUTED_REMINDERS	服务端	行程与提醒	HK Beta	随消息保存已静音提醒类型	API+Worker	只有 1 开，缺省关	迁移 0074、隐私披露和客户端	条件热更或重建	已静音/未静音读回及历史兼容	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/message/cj_message/lio_muted_reminders.py:28
+CJ_LIO_NO_THINK	服务端	模型与工具	HK Beta	严格白名单简单问答关闭 DeepSeek 思考	Worker	0 / 1，缺省 0	DeepSeek answer 路径、安全与过敏门控优先、计量与额度	条件热更或重建	白名单正反例 payload 与 LIO_THINKING_MODE 脱敏审计	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/agent/cj_agent/lio_thinking.py:55
 CJ_LIO_NO_TRAILING_QUESTION	服务端	对话与呈现	HK Beta	平面回答不附可选结尾问句	Worker	0 / 1，缺省 0	PROMPT_TEMPLATE=1 是发布工具前置。对应平面答复模板	条件热更或重建	有效追问仍可出现。可选问句移除	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/message/cj_message/lio_prompt.py:337
 CJ_LIO_OPENING_FILTER	服务端	对话与呈现	HK Beta	清理回答开头套话	Worker	off / on，缺省 off	旧链/实际使用的流式组装路径	条件热更或重建	开头过滤和保留正文	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/message/cj_message/lio_opening.py:33
 CJ_LIO_PERF_STREAM	服务端	运维与性能	HK Beta	启用提前发流提升延迟	Worker	0 / 1，缺省 0	可选名单、现有结算与终态不可弱化	条件热更或重建	chunk 时序和最终回执	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/agent/cj_agent/worker.py:47
@@ -123,6 +124,7 @@ CJ_LIO_PLACE_CHECK_SUBJECTS_JSON	服务端	旅行服务与业务	依宿主	限�
 CJ_LIO_PLANNING_CONSULT_ANSWER	服务端	对话与呈现	HK Beta	规划中的事实问答转走回答路径	Worker	0 / 1，缺省 0	在途规划且本轮为咨询。确认不变	条件热更或重建	路由和规划状态读回	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_planning_consult.py:318
 CJ_LIO_PLAN_DEGRADED_SAVE	服务端	对话与呈现	HK Beta	允许合格的降级规划成果保存	Worker	0 / 1，缺省 0	来源、授权、发布 hold 保持	条件热更或重建	资格正负例与写后回执	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_plan_understanding.py:910
 CJ_LIO_PLAN_MEMORY	服务端	记忆、隐私与擦除	HK Beta	将已批准的记忆附到规划上下文	Worker	off / on，缺省 off	已有同意/作用域/标签	条件热更或重建	有无批准条目的实际上下文	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/message/cj_message/lio_plan_memory.py:27
+CJ_LIO_PLAN_STREAM	服务端	运维与性能	HK Beta	plan 讨论首段安全流式早出与草稿进度提示	Worker	0 / 1，缺省 0	安全与过敏门控、display_answer 净化及预览一致性	条件热更或重建	first_text_ms 提前与终态字节一致、LIO_PLAN_STREAM 审计	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_plan_stream.py:39
 CJ_LIO_PRACTICAL_STANDALONE	服务端	对话与呈现	HK Beta	实用问题走单独回答	Worker	off / on，缺省 off	实际咨询语义。不覆盖高风险或明确规划	条件热更或重建	新旧路由及高风险对照	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_practical_question.py:58
 CJ_LIO_PROMPT_TEMPLATE	服务端	对话与呈现	HK Beta	启用对话提示模板	Worker	0 / 1，缺省 0	共享配置 有登记。热更表未登记	重建服务	有效提示版本的脱敏标签	用原批准流程恢复上一配置，重建涉及角色并复核。数据变化另核		backend/message/cj_message/lio_prompt.py:310
 CJ_LIO_PROMPT_V2	服务端	对话与呈现	HK Beta	详细平面回答使用 Lab 版提示	Worker	0 / 1，缺省 0	选择有效回答链。项目现有模型与灰度批准	条件热更或重建	模版版本标记及合成回合	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/message/cj_message/lio_prompt.py:319

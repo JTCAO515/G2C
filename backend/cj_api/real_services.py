@@ -213,6 +213,12 @@ class ModelInput:
     harness_extra_tools:tuple=()
     # Optional canonical answer locale for 7-lang tool-turn schemas; never a serialized cleanup envelope field.
     lio_locale:str|None=None
+    # #2505: strict fail-closed no-think verdict from harness (True/False) or None for legacy answer turns.
+    # Never a serialized cleanup envelope field.
+    no_think:bool|None=None
+    # #2505 P1-1: optional output dict filled by provider.py with effective {'mode', 'source'} so harness trace
+    # matches LIO_THINKING_MODE 100%. Never a serialized cleanup envelope field.
+    thinking_out:dict|None=None
 
 
 def _taxi_destination(data):
@@ -1094,6 +1100,9 @@ class RealTools:
                         capture_intake=national_intake and self.tool_evidence is not None and self.tool_evidence.intake_enabled
                         capture=({'wire_observer':lambda raw:self.tool_evidence.record_model_input(operation,raw)}
                                  if capture_model else {})
+                        from .lio_plan_stream import plan_stream_enabled
+                        use_discussion_stream=(discussion_handoff and operation.operation_key=='model.lio_discussion.0'
+                                               and not capture_model and plan_stream_enabled())
                         stream=_guarded_stream(self.services.model.invoke(inputs['messages'],inputs['system'],operation.command.attempt_id,
                             tools=inputs['native_tools'],receipt=metadata,guard=checked,native_reply=native_reply,
                             native_turn_profile=inputs.get('native_turn_profile'),final_answer=inputs.get('external_tools_disabled',False),
@@ -1102,9 +1111,12 @@ class RealTools:
                             **({'reask_settled':True} if reask_settled else {}),
                             **({'unsettled_answer_limit':operation.command.output_limit} if retain_unsettled else {}),
                             **({'discussion_reply':True} if discussion_handoff else {}),
+                            **({'discussion_stream':True} if use_discussion_stream else {}),
                             lio_answer=inputs.get('answer_format_profile')=='lio-user.1',
                             **({'lio_locale':model_locale} if model_locale is not None else {}),
                             **({'effort':inputs['thinking_effort']} if 'thinking_effort' in inputs else {}),
+                            **({'no_think':argument.no_think} if native_turn and argument.no_think is not None else {}),
+                            **({'thinking_out':argument.thinking_out} if native_turn and argument.thinking_out is not None else {}),
                             usage_out=counts,
                             **({'structured_profile':inputs['structured_profile']} if 'structured_profile' in inputs else {}),
                             **({'exploration_schema_sha256':inputs['response_format_sha256']} if exploration or tasks else {}),

@@ -1,7 +1,7 @@
 """Finish the 5 Hong Kong memory erasures stuck at business/message (R lane #3029; plan
 coord/notes/r-recovery-5-erasures-plan.md, approved by the coordinator 1024). B segment.
 
-Runs inside the live g2c-beta-api-1 container on the pinned image (S27.13, Refs #2563; PINNED_SOURCES): deploy/release-tools/memory-erasure-recover.py sends
+Runs inside the live g2c-beta-api-1 container on the pinned image (S27.14, Refs #2505/#3653; PINNED_SOURCES): deploy/release-tools/memory-erasure-recover.py sends
 it on stdin to `python -B -` behind a prelude of three assignments built on the host:
 
   API_IMAGE  the image id of g2c-beta-api-1 (printed back, never trusted)
@@ -44,7 +44,7 @@ ready (a worker holds the account) nothing is written for that operation and the
 
 Image: ARGUMENTS["image"] (the wrapper's --image, required with --execute) must equal API_IMAGE, the image id of the
 running container, before any file or database access; else REFUSED image_mismatch. The pinned sources are
-checked next (PINNED_SOURCES = S27_13_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
+checked next (PINNED_SOURCES = S27_14_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
 needs this pin re-reviewed (#3304): deploy/release-tools/check-erasure-recover-pins.py compares it with any commit or image.
 
 Dry run (no --execute) is read only: one REPEATABLE READ READ ONLY snapshot per operation as cj_local_cleanup. Row
@@ -344,7 +344,14 @@ S27_13_SOURCES = {
     'backend/cj_api/local_app.py': '14778a6a5471f52d0b9c8e8c5018f3b34f616e4e3587ae77e3b8ef20e21949c7',
     'deploy/hk/configuration.py': '0672e4ace8337cc7596252ba43f6a3d039fd95a0246b575963470841728312cf',
 }
-PINNED_SOURCES = S27_13_SOURCES
+# #3304: S27.14 (Refs #2505, #3653): deploy/hk/configuration.py registers default-off worker switches
+# CJ_LIO_NO_THINK and CJ_LIO_PLAN_STREAM in LIO_SWITCHES (zero cleanup, erasure, RLS, or storage-registry change;
+# backend/storage-registry.json stays S27_11_REGISTRY_SHA256).
+S27_14_SOURCES = {
+    **S27_13_SOURCES,
+    'deploy/hk/configuration.py': 'eed255165d6adf99a79f4c63514c87a8ec85f1336974579b1922457bcec52df4',
+}
+PINNED_SOURCES = S27_14_SOURCES
 
 
 class Refused(Exception):
