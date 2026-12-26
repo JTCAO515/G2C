@@ -26,12 +26,14 @@ def create_local_structured_read_app(*,conninfo_path,auth_dir,run_context,max_re
     return app
 
 
-def register_local_structured_read_routes(app,*,database,auth_dir,max_response_bytes=1_000_000,selected_subjects=None):
+def register_local_structured_read_routes(app,*,database,auth_dir,max_response_bytes=1_000_000,
+                                          selected_subjects=None,roster_fallback=False):
     run_context=database.run_context
     if os.environ.get('CJ_ENV')!='local' or run_context is None or type(max_response_bytes) is not int or max_response_bytes<1:
         raise CompositionUnavailable('explicit local structured read host required')
     resolve=trip_resolver(database,provision=True)
-    checker=account_checker_for(Path(auth_dir),database,selected_subjects=selected_subjects)
+    checker=(account_checker_for(Path(auth_dir),database,selected_subjects=selected_subjects,roster_fallback=True)
+             if roster_fallback else account_checker_for(Path(auth_dir),database,selected_subjects=selected_subjects))
     boundary=Boundary(checker,resolve,structured=True)
 
     def structured(trip):

@@ -48,14 +48,23 @@ class DemoCandidates:
     """Use only from the trusted internal assembly with an explicit subject roster."""
     job_batch_version = None
 
-    def __init__(self, collection, selected_subjects):
-        if not isinstance(selected_subjects, frozenset) or not selected_subjects:
+    def __init__(self, collection, selected_subjects, *, roster_check=None):
+        if not isinstance(selected_subjects, frozenset):
+            raise ValueError('explicit internal Demo subjects required')
+        if roster_check is None:
+            if not selected_subjects:
+                raise ValueError('explicit internal Demo subjects required')
+        elif not callable(roster_check):
             raise ValueError('explicit internal Demo subjects required')
         self.collection = collection
         self.selected_subjects = selected_subjects
+        self._roster_check = roster_check
+
+    def _admitted_subject(self, subject):
+        return subject in self.selected_subjects or (self._roster_check is not None and bool(self._roster_check(subject)))
 
     def _lookup(self, context, message_id, run_id):
-        if context.principal.subject not in self.selected_subjects:
+        if not self._admitted_subject(context.principal.subject):
             raise Unavailable('Demo candidate scope unavailable')
         stored = self._query_message(context, message_id)
         if stored is None or stored.receipt.run_id != run_id:
@@ -118,7 +127,7 @@ class DemoCandidates:
         conditions but not the per-message job, origin-equality or kind filters. A timeline page uses it to skip the
         per-message projection (and its separate admission checks and connections) where nothing can be shown.
         """
-        if context.principal.subject not in self.selected_subjects:
+        if not self._admitted_subject(context.principal.subject):
             raise Unavailable('Demo candidate scope unavailable')
         repository, _, guard = self.collection._binding(context, token)
         with repository.transaction() as memory:

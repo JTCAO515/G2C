@@ -165,8 +165,11 @@ def retired_in_transaction(cursor, scope):
     return retired
 
 
-def account_checker_for(auth_dir,database,*,selected_subjects=None):
+def account_checker_for(auth_dir,database,*,selected_subjects=None,roster_fallback=False):
     from .local_worker_context import checker_for
     roster_db = database if _account_roster_enabled() else None
+    if roster_fallback:
+        return checker_for(auth_dir,account_retired=retired_for(database),selected_subjects=selected_subjects,
+                           roster_database=roster_db,roster_fallback=True)
     return checker_for(auth_dir,account_retired=retired_for(database),selected_subjects=selected_subjects,
                        roster_database=roster_db)

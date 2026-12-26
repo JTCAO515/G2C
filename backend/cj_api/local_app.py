@@ -451,14 +451,19 @@ def local_confirmation(scope, action, proposal):
 class InvitedSubjects:
     """Server-owned invite list (auth_dir/invited.json); token claims never grant access.
 
-    When selected_subjects is supplied, it is always a strict ceiling (even when roster_database is set).
+    When selected_subjects is supplied and roster_fallback is False, selected_subjects is a strict ceiling
+    (even when roster_database is set). When roster_fallback is True and roster_database is set, invited.json
+    entries remain bounded by selected_subjects while active public.cj_account rows are admitted too.
     When selected_subjects is None and roster_database is set, active public.cj_account rows are admitted too.
     """
 
-    def __init__(self, path, selected_subjects=None, *, roster_database=None):
+    def __init__(self, path, selected_subjects=None, *, roster_database=None, roster_fallback=False):
+        if type(roster_fallback) is not bool:
+            raise ValueError('explicit roster fallback flag required')
         self.path = Path(path)
         self.selected_subjects = selected_subjects
         self.roster_database = roster_database
+        self.roster_fallback = roster_fallback
 
     def _roster_active(self, principal):
         if self.roster_database is None:
@@ -478,6 +483,8 @@ class InvitedSubjects:
 
     def evaluate(self, principal):
         if self.selected_subjects is not None and principal.subject not in self.selected_subjects:
+            if self.roster_fallback and self.roster_database is not None:
+                return CJAccessFacts(principal, Fact.YES, Fact.YES, self._roster_active(principal))
             return CJAccessFacts(principal, Fact.YES, Fact.YES, Fact.NO)
         if principal.subject in json.loads(self.path.read_text()):
             return CJAccessFacts(principal, Fact.YES, Fact.YES, Fact.YES)
@@ -499,6 +506,8 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
                      apple_revocation=None,public_launch_guard=None,account_roster=False):
     if os.environ.get('CJ_ENV') != 'local':
         raise CompositionUnavailable('CJ_ENV must explicitly be local')
+    if type(account_roster) is not bool:
+        raise CompositionUnavailable('explicit account roster flag required')
     if lio_rich_undo_sources is not None and (not lio_exploration_subjects or confirmation_signer is None):
         raise CompositionUnavailable('native4 undo requires explicit subjects and the original Trip signer')
     auth_dir = Path(auth_dir)
@@ -579,7 +588,7 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
 
     display_boundary = None
     if existing_display_reads:
-        if not account_admission or (cleanup_runtime is not None and cleanup_subjects is None):
+        if not account_admission or (cleanup_runtime is not None and cleanup_subjects is None and not account_roster):
             raise CompositionUnavailable('existing display reads require runtime retirement checks')
         from cj_auth.admission import AdmissionChecker
         from cj_auth.jwt_adapter import PyJWTVerifier
@@ -735,7 +744,8 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
             return database.message_repository(scope_for(principal.issuer, principal.subject))
 
         def dialogue_binding(subjects):
-            invited = InvitedSubjects(auth_dir/'invited.json', subjects, roster_database=roster_db)
+            invited = InvitedSubjects(auth_dir/'invited.json', subjects, roster_database=roster_db,
+                                      roster_fallback=account_roster)
             checker = AdmissionChecker(verifier, AccountRevocationAccess(invited, retired_for(database)))
 
             def current_checker(tx, scope):
@@ -804,14 +814,15 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
                 if lio_calendar_subjects or account_roster:
                     from .lio_calendar_trip_routes import register_lio_calendar_trip_routes
                     from cj_trip.local_calendar_read import register_local_calendar_read_routes
+                    roster_kw = {'roster_fallback': True} if account_roster else {}
                     register_lio_calendar_trip_routes(app,LioTripBoundary(database,calendar_checker,confirmation_signer,calendar=True))
                     register_local_calendar_read_routes(app,database=database,auth_dir=auth_dir,
-                                                       selected_subjects=None if account_roster else lio_calendar_subjects)
+                                                       selected_subjects=lio_calendar_subjects,**roster_kw)
                     if lio_exploration_subjects or account_roster:
                         # Native rich saves (structured.4) come only from exploration; read.2 rejects them.
                         from cj_trip.local_rich_read import register_local_rich_read_routes
                         register_local_rich_read_routes(app,database=database,auth_dir=auth_dir,
-                                                       selected_subjects=None if account_roster else lio_exploration_subjects)
+                                                       selected_subjects=lio_exploration_subjects,**roster_kw)
     if database.edit_results:
         from .run_display_composition import build_run_display_reader
         from .scoped_result_routes import register_scoped_result_routes
@@ -820,7 +831,9 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
             resolve_run=run_repository,configuration=RunDisplayWireConfiguration(256,200000,400000))
         register_scoped_result_routes(app,reader,history_configuration)
     from .account_cleanup_routes import register_account_cleanup_routes
-    cleanup_access=base_access if cleanup_subjects is None else InvitedSubjects(auth_dir/'invited.json',cleanup_subjects,roster_database=roster_db)
+    cleanup_access=(base_access if cleanup_subjects is None
+                    else InvitedSubjects(auth_dir/'invited.json',cleanup_subjects,
+                                         roster_database=roster_db,roster_fallback=account_roster))
     register_account_cleanup_routes(app,None if cleanup_runtime is None else cleanup_runtime.gateway(config,keys,cleanup_access),
                                     apple_revocation=apple_revocation)
     from .local_notice import register_public_notice_routes

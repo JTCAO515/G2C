@@ -260,13 +260,14 @@ def create_local_reminder_app(*, conninfo_path, auth_dir, run_context, max_respo
 
 
 def register_local_reminder_routes(app, *, database, auth_dir, max_response_bytes=1_000_000, selected_subjects=None,
-                                   clock=None, facts=None):
+                                   clock=None, facts=None, roster_fallback=False):
     """clock: `() -> aware datetime` (tests); facts: a facts callable (tests); both default to the real ones."""
     if (os.environ.get('CJ_ENV') != 'local' or database.run_context is None
             or type(max_response_bytes) is not int or max_response_bytes < 1):
         raise CompositionUnavailable('explicit local reminder read host required')
     resolve = trip_resolver(database, provision=True)
-    checker = account_checker_for(Path(auth_dir), database, selected_subjects=selected_subjects)
+    checker = (account_checker_for(Path(auth_dir), database, selected_subjects=selected_subjects, roster_fallback=True)
+               if roster_fallback else account_checker_for(Path(auth_dir), database, selected_subjects=selected_subjects))
     boundary = Boundary(checker, resolve, structured=True, calendar=True, rich=True)
     return _routes(app, boundary, max_response_bytes=max_response_bytes, clock=clock, facts=facts)
 

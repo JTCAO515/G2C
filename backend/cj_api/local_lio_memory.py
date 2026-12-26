@@ -90,7 +90,9 @@ def lio_candidates(database, boundary, subjects, configuration, *, scope=None, s
 
     def collection(principal):
         key = _profile_subject(principal.subject)
-        profile = configuration.collection.profiles[key]
+        profile = configuration.collection.profiles.get(key)
+        if profile is None:
+            raise Unavailable('Lio memory collection unavailable')
         allowed_subjects = profile.subjects & {'self'}
         slots = frozenset(name for name, slot in profile.slots.items()
                           if name in PREFERENCE_SLOTS and slot.collection_allowed and slot.kind == 'preference')
@@ -126,7 +128,7 @@ def lio_candidates(database, boundary, subjects, configuration, *, scope=None, s
                                         transaction_binder=lambda connection, cursor: connection.bind_scope(cursor)), item_ids)
 
     service.titles = titles
-    return LioCandidates(service, subjects, original_allows=allows)
+    return LioCandidates(service, subjects, original_allows=allows, roster_check=roster_check)
 
 
 def _local_preference_result(payload):
