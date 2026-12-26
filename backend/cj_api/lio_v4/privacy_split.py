@@ -144,7 +144,7 @@ DEFAULT_ALIAS_GROUPS: tuple[tuple[str, ...], ...] = (
     ('安缦', '安缦酒店', '安縵', '安縵酒店', 'Aman'),
     ('香格里拉', '香格里拉酒店', 'Shangri-La', 'Shangri La'),
     ('宝格丽酒店', '宝格丽', '寶格麗酒店', '寶格麗', 'Bulgari Hotel', 'Bvlgari Hotel'),
-    ('瑞吉酒店', '瑞吉', 'St. Regis', 'St Regis'),
+    ('瑞吉酒店', '瑞吉', 'St. Regis Hotel', 'St Regis Hotel', 'St. Regis', 'St Regis'),
     ('离婚', '离异', '離婚', '離異', 'divorce', 'divorced', 'divorcing'),
     ('分手', 'breakup', 'break up', 'broke up'),
     ('怀孕', '孕妇', '懷孕', '孕婦', 'pregnant', 'pregnancy'),
@@ -238,17 +238,46 @@ _ITINERARY_REMOVE = re.compile(
     re.I,
 )
 
-# Unified bilingual clause splitter (runs on NFKC + Trad->Simp text, where '，' is already ',').
-# Splits on ALL commas, sentence boundaries, and unpunctuated bilingual discourse/erasure pivots
-# so residual intents NEVER depend on a brittle verb whitelist.
-_UNIFIED_CLAUSE_SPLIT = re.compile(
+# Negative lookbehinds excluding common English abbreviations from ASCII period sentence breaks.
+_ABBREV_SAFE_PERIOD = (
+    r'(?<!\d)'
+    r'(?<!\bSt)(?<!\bMr)(?<!\bMs)(?<!\bDr)(?<!\bMt)(?<!\bJr)(?<!\bSr)(?<!\bvs)'
+    r'(?<!\bMrs)(?<!\betc)(?<!\bProf)'
+    r'\.(?:\s+|$)'
+)
+
+# Hard sentence boundaries reset comma-list continuation state.
+_HARD_CLAUSE_SPLIT = re.compile(
     r'(?:\s*[\n\r;。!?]+\s*'
-    r'|\s*(?<!\d)\.(?:\s+|$)'
-    r'|\s*,\s*'
+    r'|\s*' + _ABBREV_SAFE_PERIOD + r')',
+    re.I,
+)
+
+# Soft clause boundaries within a sentence (comma or unpunctuated bilingual discourse/erasure pivot).
+_SOFT_CLAUSE_SPLIT = re.compile(
+    r'(?:\s*,\s*'
     r'|\s*(?=顺便|另外|对了)'
     r'|\s+\band\s+(?=(?:switch|change|pick|choose|move|select|recommend|find|book|tell|check|show|also|then|'
     r'forget|erase|delete|wipe|stop|don[\'’]?t|do\s+not)\b)'
     r'|\s+\b(?:also|btw|by\s+the\s+way)\b[,\s]+)',
+    re.I,
+)
+
+_SOFT_CONT_CONJUNCTION = re.compile(r'^(?:(?:and|&|or)\s+|(?:和|以及|还有|与|及))', re.I)
+_SOFT_CONT_DISCOURSE_PIVOT = re.compile(
+    r'^(?:顺便|另外|对了|然后|再|但是|但|不过|其实|麻烦|请|'
+    r'(?:please|also|btw|by\s+the\s+way|then|but|however|so|actually|and\s+(?:also|then))\b)',
+    re.I,
+)
+_SOFT_CONT_NON_ENTITY_CUE = re.compile(
+    r'[?？]'
+    r'|\b(?:switch|change|pick|choose|move|select|recommend|suggest|find|book|tell|check|show|help|plan|'
+    r'give|make|let|go|use|try|keep|add|open|close|search|look|is|are|was|were|can|could|would|should|'
+    r'do|does|did|will|what|where|when|how|which|who|why|please|thanks|thank|sorry|i|we|you)\b'
+    r'|\b(?:first|second|third|fourth|fifth|\d+(?:st|nd|rd|th))\s+(?:one|option|place|restaurant|hotel|choice)\b'
+    r'|#\d+|第[一二三四五六七八九十两\d]+(?:家|个|条|项|位|间)'
+    r'|(?:改到|改为|改成|换成|换到|推荐|帮我|帮忙|请问|查一下|查查|查询|看看|看一下|问下|问一下|找|选|挑|订|预订|预约|'
+    r'规划|安排|计划|想去|要去|去哪|在哪|哪里|哪儿|怎么|什么|多少|几点|开没开|有没有|能不能|可以吗|吗|呢|我想|我要|我们|给我)',
     re.I,
 )
 
@@ -873,8 +902,8 @@ _CASUAL_DISMISSAL_RE = re.compile(
 
 _CONSTRAINT_CLAUSE_SPLIT_RE = re.compile(
     r'[,;。!?\n\r]+'
-    r'|(?<!\d)\.(?:\s+|$)'
-    r'|\s+(?:and|but|while)\s+(?=(?:i\b|i[\'’]m\b|my\b|myself\b|we\b|our\b|she\b|he\b|they\b|mom\b|mum\b|mother\b|dad\b|father\b|'
+    r'|' + _ABBREV_SAFE_PERIOD
+    + r'|\s+(?:and|but|while)\s+(?=(?:i\b|i[\'’]m\b|my\b|myself\b|we\b|our\b|she\b|he\b|they\b|mom\b|mum\b|mother\b|dad\b|father\b|'
     r'parents?\b|wife\b|husband\b|partner\b|child\b|children\b|kid\b|kids\b|son\b|daughter\b))'
     r'|(?:而且|但是|但|并且|不过|另外)(?=(?:我|本人|她|他|妈妈|爸爸|爸妈|父母|爷爷|奶奶|孩子|老人))',
     re.I,
@@ -1121,6 +1150,39 @@ def _has_embedded_ocr_envelope(text: str) -> bool:
     return any(marker in compact_lower for marker in _UNTRUSTED_OCR_ENVELOPE_MARKERS)
 
 
+def _is_soft_comma_erasure_continuation(
+    clause: str,
+    *,
+    inventory: TargetMatchInventory | None,
+    extra_alias_groups: tuple[tuple[str, ...], ...],
+) -> tuple[str, ...] | None:
+    """Return parsed continuation targets if ``clause`` continues an immediately preceding soft-comma erasure list."""
+    stripped = clause.strip(' ,.;:!?，。；：！？')
+    if not stripped or _FILLER_REMAINDER.fullmatch(stripped):
+        return None
+    if _SOFT_CONT_DISCOURSE_PIVOT.match(stripped):
+        return None
+    candidate = _SOFT_CONT_CONJUNCTION.sub('', stripped).strip(' ,.;:!?，。；：！？')
+    if not candidate or _FILLER_REMAINDER.fullmatch(candidate):
+        return None
+    if _SOFT_CONT_NON_ENTITY_CUE.search(candidate):
+        return None
+    parsed = _clean_targets(candidate)
+    if not parsed:
+        return None
+    # Accept when it hits known aliases/inventory OR is a concise pure noun/entity phrase (<= 60 chars, <= 8 words).
+    aliases = expand_multilingual_aliases(parsed, extra_alias_groups=extra_alias_groups)
+    hits_inventory = False
+    if inventory is not None:
+        m_ids, s_roots = inventory.resolve_for_aliases(aliases)
+        hits_inventory = bool(m_ids or s_roots)
+    hits_alias_group = len(aliases) > len(parsed)
+    is_concise_np = len(candidate) <= 60 and len(candidate.split()) <= 8
+    if hits_inventory or hits_alias_group or is_concise_np:
+        return parsed
+    return None
+
+
 class MixedPrivacyCommandSplitter:
     """Pre-model trusted-boundary splitter for mixed privacy erasure + residual intent turns."""
 
@@ -1174,50 +1236,75 @@ class MixedPrivacyCommandSplitter:
 
         normalized = _normalize_for_matching(raw_stripped)
         lang = locale if locale in ('zh', 'en') else _detect_locale(normalized)
-        clauses = [c.strip() for c in _UNIFIED_CLAUSE_SPLIT.split(normalized) if c and c.strip()]
+        hard_segments = [seg.strip() for seg in _HARD_CLAUSE_SPLIT.split(normalized) if seg and seg.strip()]
 
         extracted_targets: list[str] = []
         erasure_clauses: list[str] = []
         residual_clauses: list[str] = []
 
-        for clause in clauses:
-            if _NEGATED_FORGET_EN.search(clause) or _NEGATED_FORGET_ZH.search(clause):
-                residual_clauses.append(clause)
-                continue
-            if _ITINERARY_REMOVE.search(clause):
-                residual_clauses.append(clause)
-                continue
-            match_zh = _ERASURE_CLAUSE_ZH.match(clause)
-            match_en = _ERASURE_CLAUSE_EN.match(clause) if match_zh is None else None
-            raw_target: str | None = None
-            if match_zh is not None:
-                verb = match_zh.group('verb1') or match_zh.group('verb2') or ''
-                imp = (match_zh.group('imp') or '').strip()
-                cand = (match_zh.group('target1') or match_zh.group('target2') or '').strip()
-                if verb == '忘记' and not imp and match_zh.group('target2') is None and _ZH_SELF_LAPSE.search(cand):
+        for segment in hard_segments:
+            soft_clauses = [c.strip() for c in _SOFT_CLAUSE_SPLIT.split(segment) if c and c.strip()]
+            in_erasure_list = False
+            for clause in soft_clauses:
+                if _NEGATED_FORGET_EN.search(clause) or _NEGATED_FORGET_ZH.search(clause):
+                    in_erasure_list = False
                     residual_clauses.append(clause)
                     continue
-                raw_target = cand
-            elif match_en is not None:
-                verb = (match_en.group('verb') or '').casefold().strip()
-                cand = (match_en.group('target') or '').strip(' ,.;:!?')
-                if verb == 'forget' and _EN_BENIGN_DISMISS_THE.fullmatch(cand):
+                if _ITINERARY_REMOVE.search(clause):
+                    in_erasure_list = False
                     residual_clauses.append(clause)
                     continue
-                if verb in ('forget', 'forget about') and _EN_DISMISS_TOPIC.fullmatch(cand):
-                    residual_clauses.append(clause)
-                    continue
-                raw_target = cand
+                match_zh = _ERASURE_CLAUSE_ZH.match(clause)
+                match_en = _ERASURE_CLAUSE_EN.match(clause) if match_zh is None else None
+                raw_target: str | None = None
+                if match_zh is not None:
+                    verb = match_zh.group('verb1') or match_zh.group('verb2') or ''
+                    imp = (match_zh.group('imp') or '').strip()
+                    cand = (match_zh.group('target1') or match_zh.group('target2') or '').strip()
+                    if verb == '忘记' and not imp and match_zh.group('target2') is None and _ZH_SELF_LAPSE.search(cand):
+                        in_erasure_list = False
+                        residual_clauses.append(clause)
+                        continue
+                    raw_target = cand
+                elif match_en is not None:
+                    verb = (match_en.group('verb') or '').casefold().strip()
+                    cand = (match_en.group('target') or '').strip(' ,.;:!?')
+                    if verb == 'forget' and _EN_BENIGN_DISMISS_THE.fullmatch(cand):
+                        in_erasure_list = False
+                        residual_clauses.append(clause)
+                        continue
+                    if verb in ('forget', 'forget about') and _EN_DISMISS_TOPIC.fullmatch(cand):
+                        in_erasure_list = False
+                        residual_clauses.append(clause)
+                        continue
+                    raw_target = cand
 
-            if raw_target is not None:
-                parsed = _clean_targets(raw_target)
-                if parsed:
-                    erasure_clauses.append(clause)
-                    for item in parsed:
-                        if item not in extracted_targets:
-                            extracted_targets.append(item)
-                    continue
-            residual_clauses.append(clause)
+                if raw_target is not None:
+                    parsed = _clean_targets(raw_target)
+                    if parsed:
+                        erasure_clauses.append(clause)
+                        in_erasure_list = True
+                        for item in parsed:
+                            if item not in extracted_targets:
+                                extracted_targets.append(item)
+                        continue
+
+                # Soft-comma continuation right after an erasure clause: absorb pure entity lists!
+                if in_erasure_list:
+                    cont_targets = _is_soft_comma_erasure_continuation(
+                        clause,
+                        inventory=inventory,
+                        extra_alias_groups=self._extra_alias_groups,
+                    )
+                    if cont_targets:
+                        erasure_clauses.append(clause)
+                        for item in cont_targets:
+                            if item not in extracted_targets:
+                                extracted_targets.append(item)
+                        continue
+                    in_erasure_list = False
+
+                residual_clauses.append(clause)
 
         if not extracted_targets:
             constraints = classify_sensitive_constraints(

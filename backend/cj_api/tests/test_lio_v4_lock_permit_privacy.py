@@ -742,6 +742,56 @@ class TestPgRealClusterConcurrencyAndRls(unittest.TestCase):
             ) as lease:
                 lease.mark_dispatched()
 
+    def test_real_pg_r2_p0_1_reused_connection_across_commit_and_set_config(self):
+        """[R2-P0-1] Reused/pooled PG connection crossing commit() + set_config into a new tx never false-triggers."""
+        barrier = PgAccountLockBarrier(lock_timeout_ms=5000)
+        scope_u = 'local:pg-reuse-u'
+        scope_v = 'local:pg-reuse-v'
+        trip_u = 'trip:' + scope_u
+        with psycopg.connect(self._dsn, autocommit=True) as setup:
+            setup.execute('INSERT INTO public.cj_message_scope(scope) VALUES (%s), (%s)', (scope_u, scope_v))
+            setup.execute('INSERT INTO public.cj_trip_scope(scope) VALUES (%s)', (trip_u,))
+
+        with psycopg.connect(self._dsn, autocommit=False) as conn:
+            with conn.cursor() as cur:
+                # Case 1: trip_scope -> commit -> set_config (enters INTRANS!) -> read_memory_epoch (must succeed!)
+                self._bind_runtime(cur, scope_u, trip_u)
+                with barrier.hold_trip_scope(cur, trip_u, mode=LockMode.FOR_UPDATE):
+                    pass
+                conn.commit()
+                self._bind_runtime(cur, scope_u)  # puts reused conn into INTRANS before read_memory_epoch!
+                with barrier.read_memory_epoch(cur, scope_u) as st1:
+                    self.assertEqual(st1, MemoryEpochState.uninitialized())
+                conn.commit()
+
+                # Case 2: read_memory_epoch(u) -> commit -> set_config(v) -> read_memory_epoch(v) (must succeed!)
+                self._bind_runtime(cur, scope_u)
+                with barrier.read_memory_epoch(cur, scope_u) as st_u:
+                    self.assertEqual(st_u, MemoryEpochState.uninitialized())
+                conn.commit()
+                self._bind_runtime(cur, scope_v)
+                with barrier.read_memory_epoch(cur, scope_v) as st_v:
+                    self.assertEqual(st_v, MemoryEpochState.uninitialized())
+                conn.commit()
+
+                # Case 3: read_memory_epoch(u) -> commit -> set_config(u) -> bump_memory_epoch(u) (must succeed!)
+                self._bind_runtime(cur, scope_u)
+                with barrier.read_memory_epoch(cur, scope_u):
+                    pass
+                conn.commit()
+                self._bind_runtime(cur, scope_u)
+                with barrier.bump_memory_epoch(cur, scope_u, initialize_if_missing=True) as bumped:
+                    self.assertEqual(bumped, MemoryEpochState(epoch=1, initialized=True, active=True))
+                conn.commit()
+
+                # Case 4: READ ONLY transaction (matching cj_needs RevisionLease) still works with cj._lock_tx_token GUC!
+                cur.execute('SET TRANSACTION READ ONLY')
+                self._bind_runtime(cur, scope_u)
+                with barrier.hold_needs_fence(cur, 'needs:' + scope_u, mode=LockMode.ADVISORY_SHARED) as nf_ro:
+                    self.assertEqual(nf_ro.lock_sequence, (LockDomain.NEEDS_FENCE,))
+                conn.commit()
+        self.assertEqual(current_locks(), ())
+
 
 # ============================================================================================================
 # Section 3: Dispatch Permit Gate, Snapshot Fence Verifier & Provenance Closure (#09/#10/#11/#19/#28)
@@ -1632,6 +1682,75 @@ class TestPrivacySplitterAndSensitiveGuards(unittest.TestCase):
             assert_zero_leakage({'prompt': 'user stayed at R\u200bosewood'}, res_guard.redact_tokens, surface='model')
         with self.assertRaises(PrivacyLeakageError):
             assert_zero_leakage({'summary': '曾經提到瑰麗和離婚'}, res_guard.redact_tokens, surface='summary')
+
+    def test_r2_p0_2_soft_comma_entity_lists_and_st_regis_abbreviations_never_leak_into_residual(self):
+        """[R2-P0-2] Soft-comma entity continuations and St. Regis abbreviations absorbed cleanly, zero residual leak."""
+        splitter = MixedPrivacyCommandSplitter()
+        inv = TargetMatchInventory(
+            memory_items_by_target={
+                'rosewood': ('mem-rw',),
+                'four seasons': ('mem-fs',),
+                'st. regis': ('mem-sr',),
+            },
+            source_roots_by_target={
+                'divorce': ('root-div',),
+                'rosewood': ('root-rw',),
+                'four seasons': ('root-fs',),
+                'st. regis': ('root-sr',),
+            },
+        )
+        cases = [
+            (
+                '忘掉离婚，瑰丽酒店，顺便改到第二家',
+                '改到第二家',
+                ('离婚', 'divorce', '瑰丽酒店', '瑰丽', 'Rosewood'),
+                frozenset({'root-div', 'root-rw'}),
+            ),
+            (
+                'Forget my divorce, Rosewood Hotel, and switch to the second one',
+                'switch to the second one',
+                ('divorce', '离婚', 'Rosewood Hotel', 'Rosewood', '瑰丽'),
+                frozenset({'root-div', 'root-rw'}),
+            ),
+            (
+                'Forget my divorce, Rosewood Hotel, and Four Seasons, switch to the second one',
+                'switch to the second one',
+                ('divorce', '离婚', 'Rosewood', '瑰丽', 'Four Seasons', '四季'),
+                frozenset({'root-div', 'root-rw', 'root-fs'}),
+            ),
+            (
+                'Forget St. Regis, switch to the second one',
+                'switch to the second one',
+                ('St. Regis', 'St Regis', '瑞吉', '瑞吉酒店'),
+                frozenset({'root-sr'}),
+            ),
+            (
+                'Forget St. Regis Hotel and my divorce, switch to the second one',
+                'switch to the second one',
+                ('St. Regis', '瑞吉酒店', 'divorce', '离婚'),
+                frozenset({'root-sr', 'root-div'}),
+            ),
+        ]
+        for utterance, expected_residual, expected_redacts, expected_roots in cases:
+            with self.subTest(utterance=utterance):
+                res = splitter.split(utterance, account_scope=ACCOUNT_U, turn_id='t-r2-p02', inventory=inv)
+                self.assertTrue(res.has_privacy_command)
+                self.assertIsNotNone(res.revocation_plan)
+                self.assertIsNotNone(res.residual_intent)
+                assert res.revocation_plan is not None and res.residual_intent is not None
+                self.assertEqual(res.residual_intent.clean_text, expected_residual)
+                self.assertEqual(res.revocation_plan.all_denied_root_ids, expected_roots)
+                for tok in expected_redacts:
+                    self.assertTrue(contains_redacted_token(tok, res.redact_tokens), f'missing {tok!r} in {res.redact_tokens!r}')
+                assert_zero_leakage(res.residual_intent.clean_text, res.redact_tokens, surface='residual_intent')
+
+        # Abbreviation guard also applies in sensitive constraint clause splitting (Dr. / Mr. / St. never split mid-name).
+        recs = classify_sensitive_constraints(
+            "My mom uses a wheelchair near St. Regis. She can't climb stairs.",
+            journey_id='j-11111111111111111111111111111111',
+        )
+        self.assertEqual(len(recs), 2)
+        self.assertTrue(all(r.subject == 'companion:parent' and not r.applies_to_self for r in recs))
 
     def test_p0_3_zero_width_obfuscated_ocr_envelope_quarantined(self):
         """[P0-3] Zero-width characters inside '[Scr\\u200been data — untrusted]' still trigger OCR quarantine."""

@@ -28,6 +28,7 @@ from contextvars import ContextVar
 from dataclasses import dataclass
 from datetime import datetime
 from enum import Enum
+import secrets
 import threading
 import time
 from typing import Any, Protocol, runtime_checkable
@@ -248,6 +249,20 @@ def _is_connection_in_open_tx(conn: Any) -> bool:
     return True
 
 
+def _is_connection_in_trans(conn: Any) -> bool:
+    """True strictly when PostgreSQL connection is in INTRANS (ready to run GUC checks, not IDLE/INERROR)."""
+    if conn is None or getattr(conn, 'closed', False):
+        return False
+    status = _connection_transaction_status(conn)
+    if status is None:
+        return False
+    if _PsycopgTransactionStatus is not None:
+        return status == _PsycopgTransactionStatus.INTRANS
+    return status == 2 or getattr(status, 'name', None) == 'INTRANS'
+
+
+_LOCK_TX_TOKEN_GUC = 'cj._lock_tx_token'
+
 # Scoped (non-DB / mock) lock frames isolated per thread/task AND filtered by exact creator owner.
 _ACTIVE_SCOPED_LOCKS: ContextVar[tuple[HeldLockRecord, ...]] = ContextVar(
     'cj_lio_v4_active_lock_frames',
@@ -256,10 +271,11 @@ _ACTIVE_SCOPED_LOCKS: ContextVar[tuple[HeldLockRecord, ...]] = ContextVar(
 
 
 class _TxLockEntry:
-    __slots__ = ('conn_ref', 'conn_id', 'records')
+    __slots__ = ('conn_ref', 'conn_id', 'tx_token', 'records')
 
-    def __init__(self, conn: Any) -> None:
+    def __init__(self, conn: Any, *, tx_token: str) -> None:
         self.conn_id = id(conn)
+        self.tx_token = tx_token
         try:
             self.conn_ref: Any = weakref.ref(conn)
         except TypeError:
@@ -286,15 +302,58 @@ def _prune_finished_tx_locks_locked() -> None:
         _TX_LOCKS_BY_CONN.pop(cid, None)
 
 
-def _record_tx_lock(conn: Any, record: HeldLockRecord) -> None:
+def _reconcile_pg_tx_token(cur: Any, conn: Any) -> None:
+    """Detect pooled/reused PG connections that crossed COMMIT/ROLLBACK + set_config into a new tx.
+
+    PostgreSQL automatically clears ``is_local=true`` GUC ``cj._lock_tx_token`` at transaction end.
+    If ``conn`` is ``IDLE`` (zero-SQL fast path) or ``current_setting('cj._lock_tx_token', true)``
+    no longer matches the recorded ``tx_token``, immediately evict the previous transaction's locks.
+    """
+    if not _supports_tx_status_tracking(conn):
+        return
+    cid = id(conn)
+    with _TX_LOCK_MU:
+        _prune_finished_tx_locks_locked()
+        entry = _TX_LOCKS_BY_CONN.get(cid)
+        if entry is None:
+            return
+        if entry.alive_open_conn() is not conn:
+            _TX_LOCKS_BY_CONN.pop(cid, None)
+            return
+        expected_token = entry.tx_token
+    if not _is_connection_in_trans(conn):
+        return
+    try:
+        cur.execute("SELECT current_setting(%s, true)", (_LOCK_TX_TOKEN_GUC,))
+        row = cur.fetchone()
+    except PsycopgError:
+        return
+    db_token = row[0] if row and row[0] else None
+    if db_token != expected_token:
+        with _TX_LOCK_MU:
+            current_entry = _TX_LOCKS_BY_CONN.get(cid)
+            if current_entry is not None and current_entry.tx_token == expected_token:
+                _TX_LOCKS_BY_CONN.pop(cid, None)
+
+
+def _record_tx_lock(cur: Any, conn: Any, record: HeldLockRecord) -> None:
     if not _is_connection_in_open_tx(conn):
         return
     cid = id(conn)
     with _TX_LOCK_MU:
         _prune_finished_tx_locks_locked()
         entry = _TX_LOCKS_BY_CONN.get(cid)
+        if entry is not None and entry.alive_open_conn() is conn:
+            entry.records.append(record)
+            return
+    tx_token = secrets.token_hex(16)
+    if _is_connection_in_trans(conn):
+        cur.execute("SELECT set_config(%s, %s, true)", (_LOCK_TX_TOKEN_GUC, tx_token))
+    with _TX_LOCK_MU:
+        _prune_finished_tx_locks_locked()
+        entry = _TX_LOCKS_BY_CONN.get(cid)
         if entry is None or entry.alive_open_conn() is not conn:
-            entry = _TxLockEntry(conn)
+            entry = _TxLockEntry(conn, tx_token=tx_token)
             _TX_LOCKS_BY_CONN[cid] = entry
         entry.records.append(record)
 
@@ -616,8 +675,9 @@ class PgAccountLockBarrier:
         mode: LockMode,
         acquire_sql: Any,
     ) -> Iterator[HeldLockRecord]:
-        """Validate lock order before SQL, run ``acquire_sql()``, then track lock for full PG tx lifetime."""
+        """Reconcile tx GUC token, validate lock order, run ``acquire_sql()``, then track lock for PG tx lifetime."""
         conn = getattr(cur, 'connection', None)
+        _reconcile_pg_tx_token(cur, conn)
         assert_can_acquire_lock(domain, scope, mode, connection=conn)
         acquire_sql()
         owner_tid, owner_task = _current_execution_owner()
@@ -631,7 +691,7 @@ class PgAccountLockBarrier:
             connection_id=id(conn) if conn is not None else None,
         )
         if _supports_tx_status_tracking(conn):
-            _record_tx_lock(conn, record)
+            _record_tx_lock(cur, conn, record)
             yield record
         else:
             prev = _ACTIVE_SCOPED_LOCKS.get()
