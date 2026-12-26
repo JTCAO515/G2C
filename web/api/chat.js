@@ -26,6 +26,8 @@ const GET = new Set([
   "action",
   "trip",
   "preview",
+  "v2-events",
+  "v2-snapshot",
 ]);
 const POST = new Set([
   "nonce",
@@ -42,6 +44,7 @@ const POST = new Set([
   "accept",
   "decline",
   "undo",
+  "v2-turns",
 ]);
 const ACCOUNT = new Set(["nonce", "provider", "link", "login", "setup", "email-code", "challenge"]);
 const TRIP_WRITES = {
@@ -339,6 +342,177 @@ async function account(req, res, op, key) {
 }
 
 const isLioID = (value) => typeof value === "string" && /^lio-dialogue-[a-f0-9]{32}$/.test(value);
+const V2_TURN_ID_RE = /^[a-zA-Z0-9_-]{1,128}$/;
+const V2_OPAQUE_RE = /^[A-Za-z0-9_.:/-]{1,96}$/;
+const V2_CITY_KEY_RE = /^[A-Z0-9_-]{1,32}$/;
+const V2_CURSOR_RE = /^(?:seq:)?[0-9]{1,12}$/;
+const V2_MODES = new Set(["preview", "append", "replace", "inspect", "compare", "edit", "clarify", "help"]);
+const V2_LOCALES = new Set(["en", "zh", "fr", "ja", "ru", "es", "ko", "de"]);
+const V2_TURN_ALLOWED_KEYS = new Set([
+  "request_id",
+  "episode_id",
+  "journey_id",
+  "mode",
+  "view",
+  "legs",
+  "focus_refs",
+  "memory_epoch",
+  "locale",
+  "input_ref",
+  "action_id",
+  "expected_journey_version",
+  "client_sent_mono_ms",
+]);
+
+function validateV2TurnBody(value) {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) invalid();
+  for (const k of Object.keys(value)) {
+    if (!V2_TURN_ALLOWED_KEYS.has(k)) invalid();
+  }
+  if (
+    typeof value.request_id !== "string" ||
+    !V2_TURN_ID_RE.test(value.request_id) ||
+    typeof value.episode_id !== "string" ||
+    !V2_TURN_ID_RE.test(value.episode_id) ||
+    typeof value.input_ref !== "string" ||
+    !V2_TURN_ID_RE.test(value.input_ref) ||
+    !V2_MODES.has(value.mode)
+  )
+    invalid();
+  if (value.journey_id !== undefined && value.journey_id !== null && (typeof value.journey_id !== "string" || !V2_TURN_ID_RE.test(value.journey_id)))
+    invalid();
+  if (value.action_id !== undefined && value.action_id !== null && (typeof value.action_id !== "string" || !V2_TURN_ID_RE.test(value.action_id)))
+    invalid();
+  if (["append", "replace", "edit"].includes(value.mode) && !value.journey_id) invalid();
+  if (value.locale !== undefined && !V2_LOCALES.has(value.locale)) invalid();
+  if (
+    value.memory_epoch !== undefined &&
+    value.memory_epoch !== null &&
+    (typeof value.memory_epoch === "boolean" || !Number.isSafeInteger(value.memory_epoch) || value.memory_epoch < 0)
+  )
+    invalid();
+  if (
+    value.expected_journey_version !== undefined &&
+    value.expected_journey_version !== null &&
+    (typeof value.expected_journey_version === "boolean" ||
+      !Number.isSafeInteger(value.expected_journey_version) ||
+      value.expected_journey_version < 0)
+  )
+    invalid();
+  if (
+    value.client_sent_mono_ms !== undefined &&
+    value.client_sent_mono_ms !== null &&
+    (typeof value.client_sent_mono_ms !== "number" ||
+      !Number.isFinite(value.client_sent_mono_ms) ||
+      value.client_sent_mono_ms < 0)
+  )
+    invalid();
+  const v = value.view;
+  if (
+    !v ||
+    typeof v !== "object" ||
+    Array.isArray(v) ||
+    Object.keys(v).length !== 3 ||
+    typeof v.device_alias !== "string" ||
+    !V2_OPAQUE_RE.test(v.device_alias) ||
+    typeof v.view_id !== "string" ||
+    !V2_OPAQUE_RE.test(v.view_id) ||
+    typeof v.revision === "boolean" ||
+    !Number.isSafeInteger(v.revision) ||
+    v.revision < 0
+  )
+    invalid();
+  if (value.legs !== undefined) {
+    if (!Array.isArray(value.legs) || value.legs.length > 20) invalid();
+    for (let i = 0; i < value.legs.length; i++) {
+      const leg = value.legs[i];
+      if (
+        !leg ||
+        typeof leg !== "object" ||
+        Array.isArray(leg) ||
+        Object.keys(leg).length !== 2 ||
+        leg.leg_no !== i + 1 ||
+        typeof leg.city_key !== "string" ||
+        !V2_CITY_KEY_RE.test(leg.city_key)
+      )
+        invalid();
+    }
+  }
+  if (value.focus_refs !== undefined) {
+    if (!value.focus_refs || typeof value.focus_refs !== "object" || Array.isArray(value.focus_refs)) invalid();
+    const allowedRefs = new Set(["subject", "selection", "list", "pace", "route"]);
+    for (const [rk, rv] of Object.entries(value.focus_refs)) {
+      if (!allowedRefs.has(rk)) invalid();
+      if (rv !== null && rv !== undefined && (typeof rv !== "string" || !V2_OPAQUE_RE.test(rv))) invalid();
+    }
+  }
+}
+
+async function relayV2Events(req, res, session, url) {
+  const q = query(url, ["turn_id"], ["after_seq"]);
+  const turnId = q.get("turn_id");
+  if (!V2_TURN_ID_RE.test(turnId)) invalid();
+  const afterSeq = q.get("after_seq");
+  if (afterSeq !== null && !/^[0-9]{1,12}$/.test(afterSeq)) invalid();
+  const lastEventId = req.headers["last-event-id"];
+  if (lastEventId !== undefined && (typeof lastEventId !== "string" || !V2_CURSOR_RE.test(lastEventId.trim())))
+    invalid();
+
+  const wantsSse = String(req.headers.accept || "").toLowerCase().includes("text/event-stream");
+  const headers = {
+    Accept: wantsSse ? "text/event-stream, application/json" : "application/json",
+    Authorization: "Bearer " + session.token,
+  };
+  if (lastEventId) headers["Last-Event-ID"] = lastEventId.trim();
+
+  const upstreamPath =
+    "/v2/turns/" + encodeURIComponent(turnId) + "/events" + (afterSeq !== null ? "?after_seq=" + afterSeq : "");
+  const response = await fetch(HK + upstreamPath, {
+    method: "GET",
+    headers,
+    cache: "no-store",
+    redirect: "error",
+    signal: AbortSignal.timeout(60000),
+  });
+  const mediaType = (response.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+  if (response.ok && mediaType === "text/event-stream") {
+    res.statusCode = 200;
+    res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
+    res.setHeader("Cache-Control", "private, no-store, no-transform");
+    res.setHeader("X-Accel-Buffering", "no");
+    res.setHeader("Vercel-CDN-Cache-Control", "no-store");
+    if (response.body && typeof res.write === "function") {
+      for await (const chunk of response.body) {
+        if (res.writableEnded || res.destroyed) {
+          await response.body.cancel?.();
+          return;
+        }
+        res.write(chunk);
+      }
+      return res.end();
+    }
+    const text = await response.text();
+    return res.end(text);
+  }
+  if (mediaType !== "application/json") {
+    await response.body?.cancel();
+    if (!response.ok) return respond(res, response.status, { error: "upstream_unavailable" });
+    throw new Problem(502, "invalid_upstream_response");
+  }
+  if (Number(response.headers.get("content-length")) > 4_500_000)
+    throw new Problem(502, "invalid_upstream_response");
+  const parts = [];
+  let count = 0;
+  if (response.body) {
+    for await (const part of response.body) {
+      count += part.byteLength;
+      if (count > 4_500_000) throw new Problem(502, "invalid_upstream_response");
+      parts.push(part);
+    }
+  }
+  const data = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(parts)));
+  return relay(res, { response, data });
+}
 
 function message(value) {
   const cid = value?.conversation_id;
@@ -381,7 +555,10 @@ async function handle(req, res) {
     (req.headers.origin && req.headers.origin !== "https://" + host)
   )
     throw new Problem(403, "origin_denied");
-  if (!["conversations", "timeline", "lookup", "trip", "preview", "action"].includes(op)) query(url);
+  if (
+    !["conversations", "timeline", "lookup", "trip", "preview", "action", "v2-events", "v2-snapshot"].includes(op)
+  )
+    query(url);
   if (op === "options") {
     const r = await upstream("/v2/account-signin-options");
     if (!r.response.ok) return authError(res, r);
@@ -474,6 +651,19 @@ async function handle(req, res) {
     bytes = input.bytes;
     media = "application/octet-stream";
     path = "/v4/lio/messages";
+  } else if (op === "v2-events") {
+    return relayV2Events(req, res, session, url);
+  } else if (op === "v2-snapshot") {
+    const q = query(url, ["turn_id"]);
+    const turnId = q.get("turn_id");
+    if (!V2_TURN_ID_RE.test(turnId)) invalid();
+    path = "/v2/turns/" + encodeURIComponent(turnId) + "/snapshot";
+  } else if (op === "v2-turns") {
+    const input = await body(req, "application/json", 32768);
+    validateV2TurnBody(input.value);
+    bytes = input.bytes;
+    media = "application/json";
+    path = "/v2/turns";
   } else if (op === "journey") {
     path = "/v1/journey";
   } else if (op === "action") {
