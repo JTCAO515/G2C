@@ -30,7 +30,8 @@ def create_app(*, _message_boundary=None, _max_body_bytes=None, _history_configu
                _cleanup_progress_configuration=None, _cleanup_progress_dependencies=None,
                _memory_management_boundary=None, _memory_management_configuration=None,
                _feasibility_dependencies=None, _run_events_configuration=None, _run_events_reader=None,
-               _v4_turns_engine=None, _v4_turns_auth_checker=None, _v4_turns_scope_resolver=None):
+               _v4_turns_engine=None, _v4_turns_auth_checker=None, _v4_turns_scope_resolver=None,
+               _v4_turns_execution_bridge=None, _v4_turns_plan_request_factory=None):
     if os.environ.get("CJ_ENV") != "local":
         raise RuntimeError("CJ_ENV must explicitly be local; other environments are not configured")
     # Load the required native solver before creating/serving the API. Fail-fast
@@ -109,5 +110,7 @@ def create_app(*, _message_boundary=None, _max_body_bytes=None, _history_configu
         auth_checker=_v4_turns_auth_checker,
         message_boundary=_message_boundary,
         scope_resolver=_v4_turns_scope_resolver,
+        execution_bridge=_v4_turns_execution_bridge,
+        plan_request_factory=_v4_turns_plan_request_factory,
     )
     return app

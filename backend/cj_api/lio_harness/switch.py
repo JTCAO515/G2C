@@ -56,13 +56,18 @@ TRIP_PLAN = 'CJ_LIO_HARNESS_TRIP_PLAN'
 # Milestone B (#3588): promote hard-fact `_sourced` verification (prices, phones, URLs, opening/release times,
 # visa/stay days, train/flight numbers) from observe to enforce. Only '0' or '1'; off keeps `_sourced` in observe.
 SOURCED_ENFORCE = 'CJ_LIO_HARNESS_SOURCED_ENFORCE'
+# Build 109 Phase 3-B (#2969, Spec §6.2 / Case #26): lock all new planning RUNs (compare/draft/edit, including open
+# planning flows) onto v4_harness with zero fallback to legacy local_lio_planning / local_lio_national on any failure.
+# Only '0' or '1'; off preserves legacy drain-window compatibility for older tests and in-flight legacy RUNs.
+V4_NO_LEGACY_FALLBACK = 'CJ_LIO_HARNESS_V4_NO_LEGACY_FALLBACK'
 EVERYONE = 'all'
+_LOCAL_ISSUER = 'https://local.g2c.invalid'
 _audit = logging.getLogger('cj_usage.audit')
 
 
 def _scopes(subjects):
-    from ..local_app import ISSUER, scope_for
-    return {scope_for(ISSUER, subject) for subject in subjects}
+    # Pure account-scope formatter matching local_app.scope_for(ISSUER, subject) with zero legacy transitive imports.
+    return {f'local:{_LOCAL_ISSUER}:{subject}' for subject in subjects}
 
 
 def _on(name, environ):
@@ -108,6 +113,10 @@ def trip_plan_enabled(*, environ=None):
 
 def sourced_enforce_enabled(*, environ=None):
     return _on(SOURCED_ENFORCE, environ)
+
+
+def v4_no_legacy_fallback_enabled(*, environ=None):
+    return _on(V4_NO_LEGACY_FALLBACK, environ)
 
 
 def safety_profile_enabled(*, environ=None):

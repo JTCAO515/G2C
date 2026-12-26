@@ -41,8 +41,8 @@ class TableTools:
 
     def __init__(self, definitions=None, table=None):
         if definitions is None:
-            from ..real_services import NATIONAL_TOOLS
-            definitions = NATIONAL_TOOLS
+            from .tools import TOOLS
+            definitions = TOOLS
         self._definitions = tuple(definitions)
         self.table = dict(table or {})
         self.calls = []

@@ -48,6 +48,7 @@ from ..lio_v4_turns import (
     USEFUL_EVENT_TYPES,
     CursorExpiredError,
     DispatchBlockedError,
+    FenceSnapshot,
     FocusFrameRecord,
     FocusRevisionConflictError,
     MemoryScopeInactiveError,
@@ -120,6 +121,7 @@ _V4_TOKEN_128_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$')
 _JOURNEY_ID_RE = re.compile(r'^j-[0-9a-f]{32}$')
 _HEX_64_RE = re.compile(r'^[0-9a-f]{64}$')
 _PG_MAX_ROOT_ARRAY_LEN = 1024
+_PG_REVOKE_BATCH_SIZE = 512
 _STORAGE_REGISTRY_PATH = Path(__file__).resolve().parents[3] / 'backend/storage-registry.json'
 
 _RECEIPT_AUTHORITATIVE_KEYS = (
@@ -231,6 +233,18 @@ def _coerce_root_uuids(root_ids: Iterable[str | uuid.UUID]) -> tuple[list[uuid.U
     """Convert root identifiers to a deduplicated 1-D list of UUIDs; flag overflow > MAX_PROVENANCE_SCAN."""
     _pairs, pg_uuids, overflow = _collect_root_candidates(root_ids)
     return pg_uuids, overflow
+
+
+def _coerce_all_root_uuids(root_ids: Iterable[str | uuid.UUID]) -> list[uuid.UUID]:
+    """Convert ALL root identifiers to a deduplicated ordered UUID list with ZERO silent truncation."""
+    seen: set[uuid.UUID] = set()
+    out: list[uuid.UUID] = []
+    for raw in root_ids:
+        uid = coerce_v4_uuid(raw)
+        if uid not in seen:
+            seen.add(uid)
+            out.append(uid)
+    return out
 
 
 def _query_0044_fenced_roots(
@@ -390,6 +404,8 @@ class PgV4TurnStore:
         default_cursor_ttl: timedelta = timedelta(hours=2),
         default_payload_ttl: timedelta = timedelta(hours=24),
         mono_clock_ms: Callable[[], float] = _default_mono_ms,
+        execution_bridge: Any | None = None,
+        planner: Any | None = None,
     ) -> None:
         """Initialize the PG17 v4 store with a host-owned runtime connection source.
 
@@ -434,6 +450,8 @@ class PgV4TurnStore:
         self._default_cursor_ttl = default_cursor_ttl
         self._default_payload_ttl = default_payload_ttl
         self._mono_ms = mono_clock_ms
+        self._execution_bridge: Any | None = execution_bridge
+        self._planner: Any | None = planner
 
         self._pool: Any = None
         self._connect_fn: Callable[[], psycopg.Connection[Any]] | None = None
@@ -475,6 +493,54 @@ class PgV4TurnStore:
     @property
     def expected_registry_sha256(self) -> str | None:
         return self._expected_registry_sha256
+
+    @property
+    def execution_bridge(self) -> Any | None:
+        return self._execution_bridge
+
+    def attach_execution_bridge(self, bridge: Any) -> None:
+        """Inject a `V4ExecutionBridge` orchestrating dual-track planning & `T_useful` telemetry."""
+        self._execution_bridge = bridge
+
+    def read_fence_snapshot(self, message_scope: str) -> FenceSnapshot:
+        """Read current live PG17 fence snapshot (common protocol shared with `V4TurnEngine`)."""
+        state = self.fetch_current_fence_state(message_scope)
+        return FenceSnapshot(
+            scope=message_scope,
+            memory_epoch=state.memory_epoch_state.epoch,
+            denied_roots=state.denied_root_ids,
+            service_open=bool(state.erasure_fence_complete and state.account_active),
+        )
+
+    def _resolve_execution_bridge(self) -> Any:
+        if self._execution_bridge is not None:
+            return self._execution_bridge
+        from .execution_bridge import V4ExecutionBridge
+        bridge = V4ExecutionBridge(planner=self._planner)
+        self._execution_bridge = bridge
+        return bridge
+
+    def execute_plan_for_turn(
+        self,
+        scope: str,
+        turn_id: str,
+        plan_request: Any,
+        **kwargs: Any,
+    ) -> Any:
+        """Run dual-track planning through the injected `V4ExecutionBridge` for an existing PG turn."""
+        bridge = self._resolve_execution_bridge()
+        return bridge.execute_plan_for_turn(self, scope, turn_id, plan_request, **kwargs)
+
+    def create_and_execute_plan_turn(
+        self,
+        scope: str,
+        req: TurnCreateRequest,
+        plan_request: Any = None,
+        **kwargs: Any,
+    ) -> tuple[TurnCreateResponse, Any]:
+        """Idempotently create a PG turn and execute dual-track planning through `V4ExecutionBridge`."""
+        bridge = self._resolve_execution_bridge()
+        return bridge.create_and_execute_plan_turn(self, scope, req, plan_request=plan_request, **kwargs)
 
     def set_expected_registry_sha256(self, digest: str) -> None:
         """Pin a new 64-hex storage-registry SHA-256 (never accepts None to weaken fail-closed protection)."""
@@ -1141,14 +1207,33 @@ class PgV4TurnStore:
         redact_tokens: Iterable[str] = (),
         target_dispatch_ids: Iterable[str] = (),
     ) -> tuple[MemoryEpochState, AlreadyDispatchedBoundary]:
-        """Atomically install `cj_v4_revoked_root` + bump `cj_memory_scope.epoch` under exclusive permit."""
+        """Atomically install `cj_v4_revoked_root` + bump `cj_memory_scope.epoch` under exclusive permit.
+
+        Large revocations (>1024 roots) are explicitly written in bounded batches inside the single
+        atomic transaction with ZERO silent truncation.
+        """
         if reason not in ('memory_erasure', 'stop_source', 'consent_withdrawn', 'account_erasure', 'menu_invalidated'):
             raise ValueError(f'invalid revocation reason: {reason!r}')
-        root_uuids, _ = _coerce_root_uuids(root_ids)
+        root_uuids = _coerce_all_root_uuids(root_ids)
         root_strs = frozenset(str(u) for u in root_uuids)
         if redact_tokens:
             with self._meta_lock:
                 self._redact_tokens_by_scope.setdefault(message_scope, set()).update(redact_tokens)
+
+        def _insert_revoked_batches(
+            cur: psycopg.Cursor[Any],
+            trip_sc: str,
+            revoked_epoch: int | None,
+        ) -> None:
+            for offset in range(0, len(root_uuids), _PG_REVOKE_BATCH_SIZE):
+                batch = root_uuids[offset:offset + _PG_REVOKE_BATCH_SIZE]
+                cur.execute(
+                    'INSERT INTO public.cj_v4_revoked_root('
+                    'scope, root_id, reason, revoked_epoch, operation_ref'
+                    ') SELECT %s, u, %s, %s, %s FROM pg_catalog.unnest(%s::uuid[]) AS u '
+                    'ON CONFLICT (scope, root_id) DO NOTHING',
+                    (trip_sc, reason, revoked_epoch, operation_ref, batch),
+                )
 
         with self._track_thread_permit(message_scope):
             with self._permit_gate.exclusive_permit(message_scope, reason=reason) as excl:
@@ -1164,13 +1249,7 @@ class PgV4TurnStore:
                             initialize_if_missing=True,
                             ensure_message_scope=self._auto_provision_scopes,
                         ) as epoch_state:
-                            for uid in root_uuids:
-                                cur.execute(
-                                    'INSERT INTO public.cj_v4_revoked_root('
-                                    'scope, root_id, reason, revoked_epoch, operation_ref'
-                                    ') VALUES (%s, %s, %s, %s, %s) ON CONFLICT (scope, root_id) DO NOTHING',
-                                    (trip_sc, uid, reason, epoch_state.epoch, operation_ref),
-                                )
+                            _insert_revoked_batches(cur, trip_sc, epoch_state.epoch)
                             return epoch_state, boundary
                     else:
                         with self._lock_barrier.read_memory_epoch(
@@ -1179,13 +1258,7 @@ class PgV4TurnStore:
                             barrier_mode=LockMode.FOR_UPDATE,
                             ensure_message_scope=self._auto_provision_scopes,
                         ) as epoch_state:
-                            for uid in root_uuids:
-                                cur.execute(
-                                    'INSERT INTO public.cj_v4_revoked_root('
-                                    'scope, root_id, reason, revoked_epoch, operation_ref'
-                                    ') VALUES (%s, %s, %s, %s, %s) ON CONFLICT (scope, root_id) DO NOTHING',
-                                    (trip_sc, uid, reason, epoch_state.epoch, operation_ref),
-                                )
+                            _insert_revoked_batches(cur, trip_sc, epoch_state.epoch)
                             return epoch_state, boundary
 
     def execute_mixed_privacy_turn(
@@ -1446,17 +1519,22 @@ class PgV4TurnStore:
         root_ids: Iterable[str | uuid.UUID],
     ) -> list[tuple[str, int]]:
         """Reverse GIN lookup of all `(list_id, ordinal)` slots referencing any root in `item` or `rank` closures."""
-        root_uuids, _ = _coerce_root_uuids(root_ids)
+        root_uuids = _coerce_all_root_uuids(root_ids)
         if not root_uuids:
             return []
+        found: set[tuple[str, int]] = set()
         with self._scoped_tx(message_scope, read_only=True) as (_conn, cur, _msg_sc, trip_sc):
-            rows = cur.execute(
-                'SELECT list_id::text, ordinal FROM public.cj_decision_slot '
-                ' WHERE scope = %s AND (item_root_ids && %s::uuid[] OR rank_root_ids && %s::uuid[]) '
-                ' ORDER BY list_id, ordinal',
-                (trip_sc, root_uuids, root_uuids),
-            ).fetchall()
-            return [(r[0], r[1]) for r in rows]
+            for offset in range(0, len(root_uuids), _PG_REVOKE_BATCH_SIZE):
+                batch = root_uuids[offset:offset + _PG_REVOKE_BATCH_SIZE]
+                rows = cur.execute(
+                    'SELECT list_id::text, ordinal FROM public.cj_decision_slot '
+                    ' WHERE scope = %s AND (item_root_ids && %s::uuid[] OR rank_root_ids && %s::uuid[]) '
+                    ' ORDER BY list_id, ordinal',
+                    (trip_sc, batch, batch),
+                ).fetchall()
+                for r in rows:
+                    found.add((r[0], r[1]))
+        return sorted(found)
 
     # ------------------------------------------------------------------
     # `/v2/turns` Engine Interface (100% compatible with create_v2_turns_router)

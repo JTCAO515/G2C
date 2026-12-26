@@ -781,6 +781,8 @@ class V4TurnEngine:
         mono_clock_ms: Callable[[], float] = _default_mono_ms,
         wall_clock: Callable[[], datetime] = _default_utc_now,
         default_cursor_ttl_ms: float | None = None,
+        execution_bridge: Any | None = None,
+        planner: Any | None = None,
     ) -> None:
         self._mac_key: bytes = mac_key if mac_key is not None else secrets.token_bytes(32)
         if len(self._mac_key) < 32:
@@ -803,6 +805,8 @@ class V4TurnEngine:
         self._mono_ms = mono_clock_ms
         self._wall_clock = wall_clock
         self._default_cursor_ttl_ms = default_cursor_ttl_ms
+        self._execution_bridge: Any | None = execution_bridge
+        self._planner: Any | None = planner
 
         self._lock = threading.Lock()
         self._bindings_by_req: dict[tuple[str, str], TurnBindingRecord] = {}
@@ -819,6 +823,48 @@ class V4TurnEngine:
     @property
     def fence(self) -> FenceAuthorizer:
         return self._fence
+
+    @property
+    def execution_bridge(self) -> Any | None:
+        return self._execution_bridge
+
+    def attach_execution_bridge(self, bridge: Any) -> None:
+        """Inject a `V4ExecutionBridge` orchestrating dual-track planning & `T_useful` telemetry."""
+        self._execution_bridge = bridge
+
+    def read_fence_snapshot(self, scope: str) -> FenceSnapshot:
+        """Read current live fence snapshot (common protocol shared with `PgV4TurnStore`)."""
+        return self._fence.snapshot(self._require_scope(scope))
+
+    def _resolve_execution_bridge(self) -> Any:
+        if self._execution_bridge is not None:
+            return self._execution_bridge
+        from .lio_v4.execution_bridge import V4ExecutionBridge
+        bridge = V4ExecutionBridge(planner=self._planner)
+        self._execution_bridge = bridge
+        return bridge
+
+    def execute_plan_for_turn(
+        self,
+        scope: str,
+        turn_id: str,
+        plan_request: Any,
+        **kwargs: Any,
+    ) -> Any:
+        """Run dual-track planning through the injected `V4ExecutionBridge` for an existing turn."""
+        bridge = self._resolve_execution_bridge()
+        return bridge.execute_plan_for_turn(self, scope, turn_id, plan_request, **kwargs)
+
+    def create_and_execute_plan_turn(
+        self,
+        scope: str,
+        req: TurnCreateRequest,
+        plan_request: Any = None,
+        **kwargs: Any,
+    ) -> tuple[TurnCreateResponse, Any]:
+        """Idempotently create a turn and execute dual-track planning through `V4ExecutionBridge`."""
+        bridge = self._resolve_execution_bridge()
+        return bridge.create_and_execute_plan_turn(self, scope, req, plan_request=plan_request, **kwargs)
 
     def _require_scope(self, scope: str | None) -> str:
         if not scope or not isinstance(scope, str) or not scope.strip():
@@ -1481,29 +1527,46 @@ def _default_scope_resolver(request: Request) -> str | None:
 MAX_V2_TURN_BODY_BYTES = 65536
 
 
+def _extract_bearer_token(request: Request) -> str | None:
+    """Strict single-header Bearer token extractor (identical to `message_routes._token`, zero legacy imports)."""
+    values = request.headers.getlist('authorization')
+    if len(values) != 1:
+        return None
+    scheme, separator, token = values[0].partition(' ')
+    if (
+        scheme.lower() != 'bearer'
+        or not separator
+        or not token
+        or ',' in token
+        or any(c.isspace() for c in token)
+    ):
+        return None
+    return token
+
+
+def _default_account_scope(principal: Any) -> str:
+    """Canonical account scope formatter matching `local_app.scope_for(issuer, subject)` with zero legacy imports."""
+    return f'local:{principal.issuer}:{principal.subject}'
+
+
 def create_admission_scope_resolver(
     checker: Any,
     *,
     scope_mapper: Callable[[Any], str] | None = None,
 ) -> ScopeResolver:
-    """Reuse `cj_api`'s canonical `AdmissionChecker` + `_token(request)` to resolve `account_scope`.
+    """Reuse `cj_api`'s canonical `AdmissionChecker` + strict Bearer extraction to resolve `account_scope`.
 
     IRON SECURITY RULE:
-    - Extracts ONLY a single signed `Authorization: Bearer <token>` header via `message_routes._token`.
+    - Extracts ONLY a single signed `Authorization: Bearer <token>` header.
     - NEVER reads or trusts client-supplied `X-CJ-Account-Scope`, query params, or request body scope fields.
     - Maps `IDENTITY_INVALID` -> 401, non-invited/retired -> 403, `UNKNOWN` -> 503 fail-closed.
     """
     from cj_auth.interfaces import AdmissionReason, AdmissionStatus
-    from .message_routes import _token
 
-    if scope_mapper is None:
-        from .local_app import scope_for
-        mapper: Callable[[Any], str] = lambda principal: scope_for(principal.issuer, principal.subject)
-    else:
-        mapper = scope_mapper
+    mapper: Callable[[Any], str] = _default_account_scope if scope_mapper is None else scope_mapper
 
     def _resolve(request: Request) -> str | None:
-        token = _token(request)
+        token = _extract_bearer_token(request)
         if token is None:
             raise AuthResolutionError(401, 'ACCESS_DENIED', 'Authenticated bearer token required.')
         try:
@@ -1551,14 +1614,41 @@ def _v2_error(status_code: int, code: str, message: str, *, extra: Mapping[str, 
     return JSONResponse(status_code=status_code, content=body, headers={'Cache-Control': 'no-store'})
 
 
+PlanRequestFactory = Callable[[str, TurnCreateRequest, TurnCreateResponse], Any]
+
+
 def _mount_v2_turn_handlers(
     target: Any,
     engine: Any,
     *,
     scope_resolver: ScopeResolver,
     path_prefix: str,
+    execution_bridge: Any | None = None,
+    plan_request_factory: PlanRequestFactory | None = None,
 ) -> None:
     """Attach `/v2/turns`, `/v2/turns/{turn_id}/events`, and `/v2/turns/{turn_id}/snapshot` handlers."""
+
+    def _run_optional_bridge(scope: str, body: TurnCreateRequest, created: TurnCreateResponse) -> TurnCreateResponse:
+        if created.idempotent_replay:
+            # Never re-execute or double-bill on idempotent request_id replay (Spec §6.2 / Case #14/#26).
+            return created
+        bridge = execution_bridge if execution_bridge is not None else getattr(engine, 'execution_bridge', None)
+        if bridge is None or plan_request_factory is None:
+            return created
+        plan_req = plan_request_factory(scope, body, created)
+        if plan_req is None:
+            return created
+        bridge.execute_plan_for_turn(
+            engine,
+            scope,
+            created.turn_id,
+            plan_req,
+            mode=body.mode,
+            require_epoch_match=(body.memory_epoch is not None),
+            expected_epoch=body.memory_epoch,
+        )
+        snap = engine.authorized_snapshot(scope, created.turn_id)
+        return created.model_copy(update={'status': snap.status, 'timing': snap.timing})
 
     @target.post(f'{path_prefix}/turns', response_model=TurnCreateResponse)
     async def post_v2_turns(request: Request) -> Any:
@@ -1597,6 +1687,8 @@ def _mount_v2_turn_handlers(
 
         try:
             resp = await run_in_threadpool(engine.create_turn, scope, body)
+            if not resp.idempotent_replay and plan_request_factory is not None:
+                resp = await run_in_threadpool(_run_optional_bridge, scope, body, resp)
         except RequestIdConflictError:
             return _v2_error(
                 409,
@@ -1744,6 +1836,8 @@ def create_v2_turns_router(
     engine: Any,
     *,
     scope_resolver: ScopeResolver = _default_scope_resolver,
+    execution_bridge: Any | None = None,
+    plan_request_factory: PlanRequestFactory | None = None,
 ) -> APIRouter:
     """Build a standalone FastAPI `APIRouter` for `/v2/turns`, `/events` & `/snapshot`.
 
@@ -1752,7 +1846,14 @@ def create_v2_turns_router(
     freeze the process asyncio event loop (P0-3).
     """
     router = APIRouter(prefix='/v2', tags=['v2-turns'])
-    _mount_v2_turn_handlers(router, engine, scope_resolver=scope_resolver, path_prefix='')
+    _mount_v2_turn_handlers(
+        router,
+        engine,
+        scope_resolver=scope_resolver,
+        path_prefix='',
+        execution_bridge=execution_bridge,
+        plan_request_factory=plan_request_factory,
+    )
     return router
 
 
@@ -1764,6 +1865,8 @@ def register_v2_turns_routes(
     message_boundary: Any = None,
     scope_resolver: ScopeResolver | None = None,
     scope_mapper: Callable[[Any], str] | None = None,
+    execution_bridge: Any | None = None,
+    plan_request_factory: PlanRequestFactory | None = None,
 ) -> None:
     """Mount `/v2/turns`, `/v2/turns/{turn_id}/events`, and `/v2/turns/{turn_id}/snapshot` directly on `app`.
 
@@ -1786,4 +1889,11 @@ def register_v2_turns_routes(
     else:
         effective_resolver = _default_scope_resolver
 
-    _mount_v2_turn_handlers(app, engine, scope_resolver=effective_resolver, path_prefix='/v2')
+    _mount_v2_turn_handlers(
+        app,
+        engine,
+        scope_resolver=effective_resolver,
+        path_prefix='/v2',
+        execution_bridge=execution_bridge,
+        plan_request_factory=plan_request_factory,
+    )
