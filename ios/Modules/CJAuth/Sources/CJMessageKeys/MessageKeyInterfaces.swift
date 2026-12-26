@@ -61,9 +61,16 @@ public struct MessageEncryptionKey: Sendable, CustomStringConvertible, CustomDeb
     func begin(_ action: MessageKeyAction) throws -> MessageKeyOperation
     func isCurrent(_ operation: MessageKeyOperation) -> Bool
     func existing(expectedID: UUID?, for operation: MessageKeyOperation) throws -> MessageEncryptionKey?
+    func existingAsync(expectedID: UUID?, for operation: MessageKeyOperation) async throws -> MessageEncryptionKey?
     func create(storageState: EncryptedStorageState, for operation: MessageKeyOperation) throws -> MessageEncryptionKey
     func reconcileCreation(for operation: MessageKeyOperation) throws -> MessageEncryptionKey
     func clear(expectedID: UUID, storageState: EncryptedStorageState, for operation: MessageKeyOperation) throws
     func reconcileClear(for operation: MessageKeyOperation) throws -> Bool
     func invalidate()
+}
+
+public extension MessageEncryptionKeyProvider {
+    func existingAsync(expectedID: UUID?, for operation: MessageKeyOperation) async throws -> MessageEncryptionKey? {
+        try existing(expectedID: expectedID, for: operation)
+    }
 }

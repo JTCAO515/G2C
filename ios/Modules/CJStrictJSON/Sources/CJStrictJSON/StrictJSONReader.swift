@@ -26,6 +26,10 @@ public extension StrictJSONPolicy {
     static var preservesUnboundedNumberTokens: Bool { false }
 }
 
+private enum StrictJSONPatterns {
+    static let number = try! NSRegularExpression(pattern: #"-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?"#)
+}
+
 /// Generic JSON grammar with a duplicate-key check Foundation does not perform.
 public struct StrictJSONReader<Policy: StrictJSONPolicy> {
     private let bytes: [UInt8]
@@ -58,7 +62,7 @@ public struct StrictJSONReader<Policy: StrictJSONPolicy> {
     /// numeric lexemes are replaced in this private grammar probe; `value` still
     /// traverses the actual original bytes, retaining every token and byte range.
     private func foundationGrammarInput() throws -> Data {
-        let number = try NSRegularExpression(pattern: #"-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?"#)
+        let number = StrictJSONPatterns.number
         var probe: [UInt8] = []
         probe.reserveCapacity(bytes.count)
         var cursor = 0
@@ -76,7 +80,7 @@ public struct StrictJSONReader<Policy: StrictJSONPolicy> {
                 }
             } else if byte == 45 || (48...57).contains(byte) {
                 let start = cursor
-                while cursor < bytes.count, ![9, 10, 13, 32, 44, 93, 125].contains(bytes[cursor]) { cursor += 1 }
+                while cursor < bytes.count, !Self.isDelimiter(bytes[cursor]) { cursor += 1 }
                 let token = String(decoding: bytes[start..<cursor], as: UTF8.self)
                 let range = NSRange(location: 0, length: token.utf16.count)
                 guard number.firstMatch(in: token, range: range)?.range == range else { throw Policy.failure }
@@ -88,17 +92,131 @@ public struct StrictJSONReader<Policy: StrictJSONPolicy> {
         return Data(probe)
     }
 
-    private mutating func whitespace() { while index < bytes.count && [9, 10, 13, 32].contains(bytes[index]) { index += 1 } }
+    @inline(__always)
+    private static func isWhitespace(_ byte: UInt8) -> Bool {
+        byte == 32 || byte == 9 || byte == 10 || byte == 13
+    }
 
+    @inline(__always)
+    private static func isDelimiter(_ byte: UInt8) -> Bool {
+        byte == 32 || byte == 9 || byte == 10 || byte == 13 || byte == 44 || byte == 93 || byte == 125
+    }
+
+    @inline(__always)
+    private static func hexDigit(_ byte: UInt8) -> UInt32? {
+        switch byte {
+        case 48...57: UInt32(byte - 48)
+        case 65...70: UInt32(byte - 55)
+        case 97...102: UInt32(byte - 87)
+        default: nil
+        }
+    }
+
+    private mutating func parseHex4() throws -> UInt32 {
+        guard index + 4 <= bytes.count,
+              let h0 = Self.hexDigit(bytes[index]),
+              let h1 = Self.hexDigit(bytes[index + 1]),
+              let h2 = Self.hexDigit(bytes[index + 2]),
+              let h3 = Self.hexDigit(bytes[index + 3]) else {
+            throw Policy.failure
+        }
+        index += 4
+        return (h0 << 12) | (h1 << 8) | (h2 << 4) | h3
+    }
+
+    private mutating func whitespace() {
+        while index < bytes.count && Self.isWhitespace(bytes[index]) { index += 1 }
+    }
+
+    /// RFC 8259 §7 strict UTF-8 string decoder without allocating a `JSONDecoder` per literal.
     private mutating func string() throws -> String {
-        let start = index; index += 1
+        guard index < bytes.count, bytes[index] == 34 else { throw Policy.failure }
+        index += 1
+        let contentStart = index
+        // Fast path: unescaped strings (most keys and values) slice directly from validated UTF-8 bytes.
         while index < bytes.count {
-            if bytes[index] == 92 { index += 2; continue }
-            if bytes[index] == 34 {
+            let byte = bytes[index]
+            if byte == 34 {
+                let decoded = String(decoding: bytes[contentStart..<index], as: UTF8.self)
                 index += 1
-                return try JSONDecoder().decode(String.self, from: Data(bytes[start..<index]))
+                return decoded
+            }
+            if byte == 92 {
+                break
+            }
+            if byte < 0x20 {
+                throw Policy.failure
             }
             index += 1
+        }
+        guard index < bytes.count else { throw Policy.failure }
+
+        // Slow path: string contains at least one backslash escape.
+        var out: [UInt8] = []
+        out.reserveCapacity((index - contentStart) + 16)
+        if index > contentStart {
+            out.append(contentsOf: bytes[contentStart..<index])
+        }
+        while index < bytes.count {
+            let byte = bytes[index]
+            if byte == 34 {
+                index += 1
+                guard let decoded = String(bytes: out, encoding: .utf8) else { throw Policy.failure }
+                return decoded
+            }
+            if byte == 92 {
+                index += 1
+                guard index < bytes.count else { throw Policy.failure }
+                switch bytes[index] {
+                case 34: out.append(34); index += 1      // \"
+                case 92: out.append(92); index += 1      // \\
+                case 47: out.append(47); index += 1      // \/
+                case 98: out.append(0x08); index += 1    // \b
+                case 102: out.append(0x0C); index += 1   // \f
+                case 110: out.append(0x0A); index += 1   // \n
+                case 114: out.append(0x0D); index += 1   // \r
+                case 116: out.append(0x09); index += 1   // \t
+                case 117:                                // \uXXXX
+                    index += 1
+                    let first = try parseHex4()
+                    let scalar: Unicode.Scalar
+                    if (0xD800...0xDBFF).contains(first) {
+                        guard index + 2 <= bytes.count,
+                              bytes[index] == 92, bytes[index + 1] == 117 else {
+                            throw Policy.failure
+                        }
+                        index += 2
+                        let second = try parseHex4()
+                        guard (0xDC00...0xDFFF).contains(second) else {
+                            throw Policy.failure
+                        }
+                        let codePoint = 0x10000 + ((first - 0xD800) << 10) + (second - 0xDC00)
+                        guard let combined = Unicode.Scalar(codePoint) else { throw Policy.failure }
+                        scalar = combined
+                    } else if (0xDC00...0xDFFF).contains(first) {
+                        throw Policy.failure
+                    } else {
+                        guard let bmp = Unicode.Scalar(first) else { throw Policy.failure }
+                        scalar = bmp
+                    }
+                    for utf8Byte in scalar.utf8 {
+                        out.append(utf8Byte)
+                    }
+                default:
+                    throw Policy.failure
+                }
+            } else if byte < 0x20 {
+                throw Policy.failure
+            } else {
+                let runStart = index
+                index += 1
+                while index < bytes.count {
+                    let next = bytes[index]
+                    if next == 34 || next == 92 || next < 0x20 { break }
+                    index += 1
+                }
+                out.append(contentsOf: bytes[runStart..<index])
+            }
         }
         throw Policy.failure
     }
@@ -135,7 +253,7 @@ public struct StrictJSONReader<Policy: StrictJSONPolicy> {
         case 34: return .string(try string())
         default:
             let start = index
-            while index < bytes.count && ![9, 10, 13, 32, 44, 93, 125].contains(bytes[index]) { index += 1 }
+            while index < bytes.count && !Self.isDelimiter(bytes[index]) { index += 1 }
             let token = String(decoding: bytes[start..<index], as: UTF8.self)
             // Foundation permits a trailing array comma. A missing element is never a number.
             guard !token.isEmpty else { throw Policy.failure }

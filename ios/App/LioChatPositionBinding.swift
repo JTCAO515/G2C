@@ -5,6 +5,9 @@ import CJLioUser
                                      previous: LioChatContinuity? = nil) throws {
     if let bytes = try store.load() { try position.restorePosition(bytes) }
     if let previous { position.inherit(previous) }
-    position.bindPositionWriter { try store.save($0) }
+    position.bindAsyncPositionWriter(
+        { try await store.saveAsync($0) },
+        synchronousFallback: { try store.save($0) }
+    )
     position.retryKeepingPosition()
 }

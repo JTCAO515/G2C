@@ -225,11 +225,14 @@ public final class LioTimelineHTTP {
         let bytes = try await json(response, body, limit: 65_536)
         switch response.status.code {
         case 200:
-            guard let result = try original.confirmLookup(bytes) else { return .missing }
+            guard let result = try await Self.decodeOffMainActor({ try original.confirmLookup(bytes) }) else { return .missing }
             return .confirmed(result.id, result.receipt)
         case 409:
-            try validateUnambiguousJSON(bytes)
-            guard try JSONDecoder().decode(Failure.self, from: bytes).failure == "unavailable" else {
+            let failure = try await Self.decodeOffMainActor {
+                try validateUnambiguousJSON(bytes)
+                return try JSONDecoder().decode(Failure.self, from: bytes).failure
+            }
+            guard failure == "unavailable" else {
                 throw MessageHTTPFailure.invalidResponse
             }
             return .conflict
@@ -331,18 +334,20 @@ public final class LioTimelineHTTP {
         // failures can also come from reconciling an earlier uncertain commit.
         if status == 429 || (status == 400 && original.startsNewChat) {
             let expected = status == 429 ? "quota" : "unavailable"
-            if original.version == .v4 {
-                try LioNative4Envelope.rejection(bytes, expected: expected)
-            } else {
-                try validateUnambiguousJSON(bytes)
-                guard try JSONDecoder().decode(Failure.self, from: bytes).failure == expected else {
-                    throw MessageHTTPFailure.invalidResponse
+            try await Self.decodeOffMainActor {
+                if original.version == .v4 {
+                    try LioNative4Envelope.rejection(bytes, expected: expected)
+                } else {
+                    try validateUnambiguousJSON(bytes)
+                    guard try JSONDecoder().decode(Failure.self, from: bytes).failure == expected else {
+                        throw MessageHTTPFailure.invalidResponse
+                    }
                 }
             }
             return .rejected(status, bytes)
         }
         guard status == 200 else { throw MessageHTTPFailure.exchangeUnknown }
-        let id = try original.confirm(bytes)
+        let id = try await Self.decodeOffMainActor { try original.confirm(bytes) }
         if original.version == .v3, original.conversationID == nil, !original.startsNewChat {
             try bindDefaultCalendarConversation(id)
         }
@@ -387,7 +392,9 @@ public final class LioTimelineHTTP {
         }
         guard response.status.code == 200 else { throw MessageHTTPFailure.invalidResponse }
         let bytes = try await json(response, body, limit: 4_500_000)
-        let page = try LioTimelineWire.decodePage(bytes, for: conversationID, version: version)
+        let page = try await Self.decodeOffMainActor {
+            try LioTimelineWire.decodePage(bytes, for: conversationID, version: version)
+        }
         if version == .v3, conversationID == nil, let id = page.conversationID {
             try bindDefaultCalendarConversation(id)
         }
@@ -407,7 +414,9 @@ public final class LioTimelineHTTP {
         switch response.status.code {
         case 200:
             let bytes = try await json(response, body, limit: LioTimelineStatusWire.maximumBytes)
-            return try LioTimelineStatusWire.decode(bytes, for: conversationID)
+            return try await Self.decodeOffMainActor {
+                try LioTimelineStatusWire.decode(bytes, for: conversationID)
+            }
         case 404: throw LioTimelineStatusFailure.unavailable
         case 429: throw LioTimelineStatusFailure.rateLimited
         case 401, 403: throw LioTimelineStatusFailure.sessionInvalid
@@ -425,7 +434,9 @@ public final class LioTimelineHTTP {
         observe(.exploration, response)
         guard response.status.code == 200 else { throw MessageHTTPFailure.invalidResponse }
         let bytes = try await json(response, body, limit: 4_500_000)
-        let page = try LioExplorationWire.decodePage(bytes, for: conversationID)
+        let page = try await Self.decodeOffMainActor {
+            try LioExplorationWire.decodePage(bytes, for: conversationID)
+        }
         if let before, page.messages.contains(where: { $0.id.utf8.elementsEqual(before.utf8) }) {
             throw MessageHTTPFailure.invalidResponse
         }
@@ -436,7 +447,9 @@ public final class LioTimelineHTTP {
                       version: LioTimelineWire.Version? = nil) async throws -> LioTripHistoryWire.Page {
         guard version != .v4 else { throw MessageHTTPFailure.invalidConfiguration }
         let bytes = try await historyBytes(before: before, conversationID: conversationID, version: version)
-        return try LioTripHistoryWire.decodePage(bytes, before: before, conversationID: conversationID, version: version)
+        return try await Self.decodeOffMainActor {
+            try LioTripHistoryWire.decodePage(bytes, before: before, conversationID: conversationID, version: version)
+        }
     }
 
     /// Explicit v4 read. The original account lease must still own the response after all awaits
@@ -446,7 +459,11 @@ public final class LioTimelineHTTP {
         try recovery.validateScope(scope, lease: lease)
         let bytes = try await historyBytes(before: before, conversationID: conversationID, version: .v4)
         try recovery.validateScope(scope, lease: lease)
-        return try LioTripHistoryWire.decodeV4(bytes, before: before, conversationID: conversationID)
+        let page = try await Self.decodeOffMainActor {
+            try LioTripHistoryWire.decodeV4(bytes, before: before, conversationID: conversationID)
+        }
+        try recovery.validateScope(scope, lease: lease)
+        return page
     }
 
     private func historyBytes(before: String?, conversationID: String?, version: LioTimelineWire.Version?) async throws -> Data {
@@ -493,11 +510,15 @@ public final class LioTimelineHTTP {
         let bytes = try await json(response, body, limit: 65_536)
         switch response.status.code {
         case 200:
-            guard try undo.committed(bytes) else { throw MessageHTTPFailure.exchangeUnknown }
+            let committed = try await Self.decodeOffMainActor { try undo.committed(bytes) }
+            guard committed else { throw MessageHTTPFailure.exchangeUnknown }
             return .committed(bytes)
         case 409:
-            try validateUnambiguousJSON(bytes)
-            guard try JSONDecoder().decode(Failure.self, from: bytes).failure == "unavailable" else {
+            let failure = try await Self.decodeOffMainActor {
+                try validateUnambiguousJSON(bytes)
+                return try JSONDecoder().decode(Failure.self, from: bytes).failure
+            }
+            guard failure == "unavailable" else {
                 throw MessageHTTPFailure.exchangeUnknown
             }
             return .conflict(bytes)
@@ -513,7 +534,7 @@ public final class LioTimelineHTTP {
         observe(.undo, response)
         guard response.status.code == 200 else { throw MessageHTTPFailure.exchangeUnknown }
         let bytes = try await json(response, body, limit: 65_536)
-        return try undo.committed(bytes) ? bytes : nil
+        return try await Self.decodeOffMainActor { try undo.committed(bytes) } ? bytes : nil
     }
 
     /// The undo of an automatic save (#1994). Nothing is observed or logged here: the request and the answer hold ids
@@ -536,7 +557,7 @@ public final class LioTimelineHTTP {
         switch response.status.code {
         case 200:
             guard let bytes = try? await json(response, body, limit: 65_536),
-                  let committed = try? LioTripUndoWire.committed(bytes, for: undo) else { return .other }
+                  let committed = try? await Self.decodeOffMainActor({ try LioTripUndoWire.committed(bytes, for: undo) }) else { return .other }
             return committed ? .committed : .notCommitted
         case 409: return .changed
         case 403: return .refused
@@ -553,8 +574,11 @@ public final class LioTimelineHTTP {
         switch response.status.code {
         case 200: return .receipt(bytes)
         case 409:
-            try validateUnambiguousJSON(bytes)
-            guard try JSONDecoder().decode(Failure.self, from: bytes).failure == "unavailable" else {
+            let failure = try await Self.decodeOffMainActor {
+                try validateUnambiguousJSON(bytes)
+                return try JSONDecoder().decode(Failure.self, from: bytes).failure
+            }
+            guard failure == "unavailable" else {
                 throw MessageHTTPFailure.exchangeUnknown
             }
             return .conflict(bytes)
@@ -611,7 +635,8 @@ public final class LioTimelineHTTP {
     private func chatReviewConsentOutcome(_ response: HTTPResponse, _ body: HTTPBody?) async throws -> LioChatReviewConsentClient.Outcome {
         switch response.status.code {
         case 200:
-            return .accepted(try LioChatReviewConsentWire.decodeReceipt(try await json(response, body, limit: 65_536)))
+            let bytes = try await json(response, body, limit: 65_536)
+            return .accepted(try await Self.decodeOffMainActor { try LioChatReviewConsentWire.decodeReceipt(bytes) })
         case 400, 401, 403, 409:
             return .refused(status: response.status.code)
         default:
@@ -622,11 +647,30 @@ public final class LioTimelineHTTP {
     private func memoryConsentOutcome(_ response: HTTPResponse, _ body: HTTPBody?) async throws -> LioMemoryConsentClient.Outcome {
         switch response.status.code {
         case 200:
-            return .accepted(try LioMemoryConsentWire.decodeReceipt(try await json(response, body, limit: 65_536)))
+            let bytes = try await json(response, body, limit: 65_536)
+            return .accepted(try await Self.decodeOffMainActor { try LioMemoryConsentWire.decodeReceipt(bytes) })
         case 400, 401, 403, 409:
             return .refused(status: response.status.code)
         default:
             throw MessageHTTPFailure.exchangeUnknown
+        }
+    }
+
+    /// Runs strict JSON parsing and decoding off `@MainActor` while propagating parent task cancellation.
+    nonisolated static func decodeOffMainActor<T: Sendable>(
+        _ decode: @escaping @Sendable () throws -> T
+    ) async throws -> T {
+        try Task.checkCancellation()
+        let task = Task.detached(priority: .userInitiated) {
+            try Task.checkCancellation()
+            return try decode()
+        }
+        return try await withTaskCancellationHandler {
+            let result = try await task.value
+            try Task.checkCancellation()
+            return result
+        } onCancel: {
+            task.cancel()
         }
     }
 

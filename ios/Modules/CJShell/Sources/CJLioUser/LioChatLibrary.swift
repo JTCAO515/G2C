@@ -41,12 +41,22 @@ final class LioChatTrips {
     var localIDs: [Data: String] = [:] { didSet { positionChanged() } }
     var blankIDs: Set<Data> = [] { didSet { positionChanged() } }
     private(set) var positionIssue: LioPositionSaveIssue?
-    static let draftDebounceDuration: Duration = .milliseconds(300)
-    @ObservationIgnored private var positionWriter: (@MainActor (Data) throws -> Void)?
+    static let draftDebounceDuration: Duration = .milliseconds(1500)
+    private enum PositionWriter {
+        case sync(@MainActor (Data) throws -> Void)
+        case async(
+            asynchronous: @Sendable (Data) async throws -> Void,
+            synchronousFallback: (@MainActor (Data) throws -> Void)?
+        )
+    }
+    @ObservationIgnored private var positionWriter: PositionWriter?
     @ObservationIgnored private var replacingPosition = false
     @ObservationIgnored private let draftDebounce: Duration
     @ObservationIgnored private var draftFlushTask: Task<Void, Never>?
     @ObservationIgnored private var hasPendingDraftWrite = false
+    @ObservationIgnored private var pendingAsyncPayload: Data?
+    @ObservationIgnored private var asyncWriteTask: Task<Void, Never>?
+    @ObservationIgnored private var writeGeneration: UInt64 = 0
 
     public init() {
         self.draftDebounce = Self.draftDebounceDuration
@@ -57,7 +67,20 @@ final class LioChatTrips {
     }
 
     /// The authenticated App root supplies the existing owner-bound encrypted store.
-    public func bindPositionWriter(_ writer: @escaping @MainActor (Data) throws -> Void) { positionWriter = writer }
+    public func bindPositionWriter(_ writer: @escaping @MainActor (Data) throws -> Void) {
+        pendingAsyncPayload = nil
+        positionWriter = .sync(writer)
+    }
+
+    /// Binds an off-main-actor serial persistence writer so draft/position encryption and disk I/O
+    /// never block `@MainActor` during typing or background flushes.
+    public func bindAsyncPositionWriter(
+        _ writer: @escaping @Sendable (Data) async throws -> Void,
+        synchronousFallback: (@MainActor (Data) throws -> Void)? = nil
+    ) {
+        pendingAsyncPayload = nil
+        positionWriter = .async(asynchronous: writer, synchronousFallback: synchronousFallback)
+    }
 
     public func flushPosition() {
         guard !replacingPosition, hasPendingDraftWrite else { return }
@@ -67,17 +90,60 @@ final class LioChatTrips {
     /// Awaits any currently scheduled draft debounce write (used by deterministic tests).
     func awaitPendingDraftFlush() async {
         await draftFlushTask?.value
+        await asyncWriteTask?.value
+    }
+
+    /// Awaits both debounced draft flushes and any in-flight serial background writes.
+    public func awaitPendingPositionWrites() async {
+        await draftFlushTask?.value
+        while let task = asyncWriteTask {
+            await task.value
+        }
     }
 
     public func retryKeepingPosition() {
         cancelPendingDraftFlush()
         hasPendingDraftWrite = false
         guard let positionWriter else { return }
-        do {
-            try positionWriter(encodedPosition())
-            positionIssue = nil
-        } catch {
-            positionIssue = .init(problem: LioRequestProblem(error, stage: .localRecord), at: Date())
+        switch positionWriter {
+        case .sync(let writer):
+            do {
+                try writer(encodedPosition())
+                positionIssue = nil
+            } catch {
+                positionIssue = .init(problem: LioRequestProblem(error, stage: .localRecord), at: Date())
+            }
+        case .async:
+            do {
+                let payload = try encodedPosition()
+                enqueueAsyncWrite(payload)
+            } catch {
+                positionIssue = .init(problem: LioRequestProblem(error, stage: .localRecord), at: Date())
+            }
+        }
+    }
+
+    private func enqueueAsyncWrite(_ payload: Data) {
+        writeGeneration &+= 1
+        pendingAsyncPayload = payload
+        guard asyncWriteTask == nil else { return }
+        asyncWriteTask = Task { @MainActor [weak self] in
+            while let self, let nextPayload = self.pendingAsyncPayload {
+                self.pendingAsyncPayload = nil
+                let generation = self.writeGeneration
+                guard case .async(let writer, _) = self.positionWriter else { break }
+                do {
+                    try await writer(nextPayload)
+                    if self.writeGeneration == generation {
+                        self.positionIssue = nil
+                    }
+                } catch {
+                    if self.writeGeneration == generation {
+                        self.positionIssue = .init(problem: LioRequestProblem(error, stage: .localRecord), at: Date())
+                    }
+                }
+            }
+            self?.asyncWriteTask = nil
         }
     }
 
@@ -156,9 +222,14 @@ final class LioChatTrips {
         let next = LioChatContinuity()
         next.inherit(self)
         _ = next.switchChat(to: target, leaving: blank, currentDraft: draft)
-        if let positionWriter {
+        let syncWriter: (@MainActor (Data) throws -> Void)? = switch positionWriter {
+        case .sync(let writer): writer
+        case .async(_, let fallback): fallback
+        case nil: nil
+        }
+        if let syncWriter {
             do {
-                try positionWriter(next.encodedPosition())
+                try syncWriter(next.encodedPosition())
             } catch {
                 positionIssue = .init(problem: LioRequestProblem(error, stage: .localRecord), at: Date())
                 throw error
@@ -342,7 +413,9 @@ private final class LioSignedChatSessions {
     }
 
     private func blank(_ localID: String, restoredUnsentFirst: LioQuestion? = nil) -> LioChatSession {
-        continuity.blankIDs.insert(Data(localID.utf8))
+        continuity.withPositionChange {
+            continuity.blankIDs.insert(Data(localID.utf8))
+        }
         let trips = LioChatTrips()
         let service = conversationService(.newChat) { [weak self] id in
             await self?.bind(id, localID: localID, trips: trips)

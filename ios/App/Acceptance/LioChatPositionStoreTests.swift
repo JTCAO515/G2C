@@ -51,7 +51,7 @@ import Testing
         #expect(throws: RecoveryError.unsafeDirectory) { _ = try store.load() }
         #expect(DispatchTime.now().uptimeNanoseconds - start < 100_000_000)
     }
-    @Test func authenticatedBindingLoadsTheOldPositionAndKeepsLaterDraftChanges() throws {
+    @Test func authenticatedBindingLoadsTheOldPositionAndKeepsLaterDraftChanges() async throws {
         let f = try PositionFixture(); defer { f.cleanup() }
         let original = LioChatContinuity()
         original.draft = "  北京三天原草稿\n "
@@ -62,6 +62,7 @@ import Testing
         try restoreLioChatPosition(current, store: store)
         #expect(current.draft == original.draft && current.selectedID == original.selectedID)
         current.draft = "  最后一个字符也保留。 "
+        await current.awaitPendingPositionWrites()
         let reopened = LioChatContinuity()
         try reopened.restorePosition(try #require(try store.load()))
         #expect(reopened.draft.utf8.elementsEqual(current.draft.utf8))
@@ -153,14 +154,54 @@ import Testing
         #expect(!FileManager.default.fileExists(atPath: f.directory.appendingPathComponent(LioChatPositionStore.filename).path))
         #expect(try Data(contentsOf: journal) == original)
     }
-    @Test func retiredOwnerCannotReadOrOverwriteTheDraft() throws {
+    @Test func retiredOwnerCannotReadOrOverwriteTheDraft() async throws {
         let f = try PositionFixture(); defer { f.cleanup() }
         let store = try f.store()
         try store.save(Data("synthetic preserved draft".utf8))
         f.active = false
         #expect(throws: RecoveryError.inactive) { _ = try store.load() }
         #expect(throws: RecoveryError.inactive) { try store.save(Data("replacement".utf8)) }
+        await #expect(throws: RecoveryError.inactive) { try await store.saveAsync(Data("replacement".utf8)) }
         f.active = true
         #expect(try store.load() == Data("synthetic preserved draft".utf8))
+    }
+
+    @Test func asyncBackgroundActorSerializesConcurrentSavesWithoutDataLossOrMainThreadBlocking() async throws {
+        let f = try PositionFixture(); defer { f.cleanup() }
+        let store = try f.store()
+        let payloads = (1...20).map { Data("synthetic-serial-draft-\($0)".utf8) }
+        try await withThrowingTaskGroup(of: Void.self) { group in
+            for payload in payloads {
+                group.addTask {
+                    try await store.saveAsync(payload)
+                }
+            }
+            try await group.waitForAll()
+        }
+        let persisted = try #require(try store.load())
+        #expect(payloads.contains(persisted))
+
+        // Final sequential write always lands intact after concurrent bursts.
+        let finalDraft = Data("synthetic-final-draft-北京行程".utf8)
+        try await store.saveAsync(finalDraft)
+        #expect(try store.load() == finalDraft)
+
+        // File remains ciphertext-only with strict 0600 permissions.
+        let file = f.directory.appendingPathComponent(LioChatPositionStore.filename)
+        let encrypted = try Data(contentsOf: file)
+        #expect(encrypted.range(of: finalDraft) == nil)
+        #expect((try FileManager.default.attributesOfItem(atPath: file.path)[.posixPermissions] as? NSNumber)?.intValue == 0o600)
+    }
+
+    @Test func asyncSavePreservesCorruptedCiphertextAndRejectsSymlinks() async throws {
+        let f = try PositionFixture(); defer { f.cleanup() }
+        let store = try f.store()
+        try await store.saveAsync(Data("synthetic original async draft".utf8))
+        let file = f.directory.appendingPathComponent(LioChatPositionStore.filename)
+        var damaged = try Data(contentsOf: file)
+        damaged[damaged.count - 1] ^= 1
+        try damaged.write(to: file)
+        await #expect(throws: (any Error).self) { try await store.saveAsync(Data("replacement".utf8)) }
+        #expect(try Data(contentsOf: file) == damaged)
     }
 }

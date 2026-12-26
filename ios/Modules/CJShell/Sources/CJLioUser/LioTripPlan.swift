@@ -19,7 +19,7 @@ extension LioTripHistoryClient: LioTripPlanning {}
 
 @MainActor @Observable
 final class LioTripPlan {
-    enum Notice {
+    enum Notice: Equatable {
         case latestUnavailable, earlierUnavailable, changed, undoUnavailable
 
         func text(_ language: LioLanguage) -> String {

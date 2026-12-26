@@ -24,22 +24,23 @@ private struct LioQuoteCardMenu: ViewModifier {
     private var title: String { language.text("Make a card", "做成卡片") }
 
     func body(content: Content) -> some View {
-        if enabled, let answer, let displayed = LioReplyMarkdown.render(answer), !displayed.characters.isEmpty {
-            let text = String(displayed.characters)
+        if enabled, let answer, LioQuoteCopy.hasMenuCandidate(answer) {
             content
                 .contentShape(Rectangle())
                 .contextMenu {
                     Button {
-                        UIPasteboard.general.string = text
+                        if let text = LioQuoteCopy.renderableText(answer) {
+                            UIPasteboard.general.string = text
+                        }
                     } label: {
                         Label(language.text("Copy", "复制"), systemImage: "doc.on.doc")
                     }
-                    Button { makeCard(text) } label: {
+                    Button { makeCard(from: answer) } label: {
                         Label(title, systemImage: "rectangle.portrait")
                     }
                     .accessibilityIdentifier("lio.answer.make-card")
                 }
-                .accessibilityAction(named: Text(title)) { makeCard(text) }
+                .accessibilityAction(named: Text(title)) { makeCard(from: answer) }
                 .sheet(item: $share) { LioShareSheet($0).ignoresSafeArea() }
                 // #2340: with the share lions on, the card opens as a preview first so the lion's pose can be changed.
                 .sheet(item: $preview) { LioQuoteCardSheet(text: $0.text, language: language) }
@@ -49,6 +50,14 @@ private struct LioQuoteCardMenu: ViewModifier {
         } else {
             content
         }
+    }
+
+    private func makeCard(from rawAnswer: String) {
+        guard let text = LioQuoteCopy.renderableText(rawAnswer) else {
+            failed = true
+            return
+        }
+        makeCard(text)
     }
 
     private func makeCard(_ text: String) {

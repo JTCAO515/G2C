@@ -71,6 +71,102 @@ public struct LioScrollFollowState: Equatable, Sendable {
     }
 }
 
+/// Throttles streaming `scrollTo("lio.bottom")` requests to at most 12Hz (default 85ms)
+/// with leading-edge responsiveness and a single coalesced trailing-edge flush so final
+/// content always settles at the bottom without flooding ScrollView layout at 50Hz.
+@MainActor
+public final class LioScrollToBottomThrottle {
+    /// 85ms (~11.76Hz) keeps streaming scroll-follow strictly at or below 12Hz.
+    public static let defaultMinimumInterval: Duration = .milliseconds(85)
+
+    public let minimumInterval: Duration
+    private let nowProvider: @MainActor () -> ContinuousClock.Instant
+    private let autoSchedule: Bool
+    private var lastScrollInstant: ContinuousClock.Instant?
+    private var pendingAction: (@MainActor () -> Void)?
+    private var trailingTask: Task<Void, Never>?
+
+    public var hasPendingScroll: Bool { pendingAction != nil }
+
+    public init(
+        minimumInterval: Duration = LioScrollToBottomThrottle.defaultMinimumInterval,
+        autoSchedule: Bool = true,
+        now: @escaping @MainActor () -> ContinuousClock.Instant = { ContinuousClock.now }
+    ) {
+        self.minimumInterval = minimumInterval
+        self.autoSchedule = autoSchedule
+        self.nowProvider = now
+    }
+
+    /// Requests a scroll-to-bottom action. Runs immediately when `immediate == true` or
+    /// when at least `minimumInterval` has elapsed since the previous scroll; otherwise
+    /// coalesces onto one trailing-edge execution.
+    public func request(immediate: Bool = false, perform: @escaping @MainActor () -> Void) {
+        let now = nowProvider()
+        if immediate {
+            cancel()
+            lastScrollInstant = now
+            perform()
+            return
+        }
+        if let last = lastScrollInstant, now - last < minimumInterval {
+            pendingAction = perform
+            scheduleTrailingIfNeeded(remaining: minimumInterval - (now - last))
+            return
+        }
+        cancel()
+        lastScrollInstant = now
+        perform()
+    }
+
+    /// Flushes a coalesced trailing action when the interval has elapsed (for deterministic tests).
+    @discardableResult
+    public func flushIfDue() -> Bool {
+        guard let action = pendingAction else { return false }
+        let now = nowProvider()
+        if let last = lastScrollInstant, now - last < minimumInterval {
+            return false
+        }
+        trailingTask?.cancel()
+        trailingTask = nil
+        pendingAction = nil
+        lastScrollInstant = now
+        action()
+        return true
+    }
+
+    /// Cancels any pending trailing scroll (e.g., when the traveler scrolls up or leaves the view).
+    public func cancel() {
+        trailingTask?.cancel()
+        trailingTask = nil
+        pendingAction = nil
+    }
+
+    public func reset() {
+        cancel()
+        lastScrollInstant = nil
+    }
+
+    private func scheduleTrailingIfNeeded(remaining: Duration) {
+        guard autoSchedule, trailingTask == nil else { return }
+        trailingTask = Task { @MainActor [weak self] in
+            if remaining > .zero {
+                do {
+                    try await Task.sleep(for: remaining)
+                } catch {
+                    return
+                }
+            }
+            guard !Task.isCancelled, let self else { return }
+            self.trailingTask = nil
+            guard let action = self.pendingAction else { return }
+            self.pendingAction = nil
+            self.lastScrollInstant = self.nowProvider()
+            action()
+        }
+    }
+}
+
 /// Shared geometry, accessibility, and motion tokens for `LioScrollToBottomPill`.
 public enum LioScrollToBottomMetrics {
     public static let defaultIdentifier = "lio.chat.scrollToBottom"
