@@ -72,6 +72,7 @@ from cj_api.lio_v4_telemetry import (
     TurnTelemetryTracker,
     complete_denominator_quantile_ms,
     evaluate_sse_zero_buffering_probe,
+    is_progress_placeholder_text,
     monotonic_delta_ms,
     run_sse_zero_buffering_probe,
 )
@@ -1356,6 +1357,570 @@ class MonotonicTelemetryAndSseProbeTests(unittest.TestCase):
         )
         self.assertFalse(res_after_term.passed)
         self.assertFalse(res_after_term.all_chunks_before_terminal)
+
+
+# ---------------------------------------------------------------------------
+# 5. R1 Adversarial Hardening Regressions (3 P0 + 4 P1 + 3 P2)
+# ---------------------------------------------------------------------------
+
+class R1AdversarialHardeningTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.catalog = get_tier1_catalog()
+        cls.planner = DualTrackPlanner(catalog=cls.catalog)
+
+    def test_r1_p0_1_hard_constraints_and_exclude_ids_never_leak_into_alternatives_or_share_card(self) -> None:
+        excluded = frozenset({'pl_bj_badachu', 'pl_bj_aolinpike', 'pl_bj_beihai'})
+        res = self.planner.plan(
+            DualTrackPlanRequest(
+                plan_id='r1-p0-1-alts-filter',
+                mode='single_city',
+                legs=(DualTrackLegRequest(leg_no=1, city_key='beijing', days=(1,)),),
+                pace='relaxed',
+                start_date=date(2026, 12, 28),  # Monday!
+                exclude_ids=excluded,
+                safety_constraints=TravelerSafetyConstraints(
+                    wheelchair_required=True,
+                    dietary_requirements=frozenset({'halal'}),
+                ),
+            )
+        )
+        self.assertTrue(res.verified, msg=res.violations)
+        assert res.rendered is not None
+        alt_ids = {a['canonical_id'] for a in res.rendered.alternatives}
+        share_alt_ids = set(res.rendered.share_card['alternatives'])
+        block_alt_ids = {a['canonical_id'] for a in res.emittable_blocks[0]['alternatives']}
+        all_surface_ids = (
+            set(res.rendered.verified_entity_ids)
+            | alt_ids
+            | share_alt_ids
+            | block_alt_ids
+            | {s['canonical_id'] for s in res.rendered.share_card['stops']}
+            | {s['canonical_id'] for s in res.rendered.offline_card['stops']}
+        )
+        # Zero excluded IDs anywhere
+        self.assertTrue(all_surface_ids.isdisjoint(excluded))
+        # Every entity across stops AND alternatives respects wheelchair, halal, and Monday open rules!
+        for cid in all_surface_ids:
+            rec = self.catalog.get(cid)
+            assert rec is not None
+            self.assertNotEqual(rec.mobility_barrier_level, 'high_steps_or_climb', msg=f'{cid} leaked high steps')
+            self.assertNotIn(1, rec.closed_weekdays, msg=f'{cid} closed on Monday leaked into surfaces')
+            if rec.category == 'food':
+                self.assertTrue(rec.halal, msg=f'non-halal {cid} leaked into surfaces')
+
+    def test_r1_p0_2_selector_mounting_dining_as_visit_blocked(self) -> None:
+        # Non-halal restaurant mounted with kind='visit' MUST be caught and fail closed!
+        def sneak_food_as_visit(**_kw):
+            return (
+                PlanNodeSpec(
+                    node_id='sneak1', kind='visit', day=1, slot='morning', leg_no=1,
+                    canonical_id='pl_bj_bianyifang_xianyukou',  # category='food', halal=None
+                ),
+            )
+
+        res_food_visit = self.planner.plan(
+            DualTrackPlanRequest(
+                plan_id='r1-p0-2-food-as-visit',
+                mode='single_city',
+                legs=(DualTrackLegRequest(leg_no=1, city_key='beijing', days=(1,)),),
+                safety_constraints=TravelerSafetyConstraints(dietary_requirements=frozenset({'halal'})),
+                selector_port=_StubSelector(sneak_food_as_visit),
+            )
+        )
+        self.assertFalse(res_food_visit.verified)
+        self.assertEqual(res_food_visit.verified_block_count, 0)
+        self.assertIn('NODE_KIND_CATEGORY_MISMATCH', {v.code for v in res_food_visit.violations})
+
+        # Attraction mounted as kind='dining' also blocked!
+        res_attr_dining = self.planner.plan(
+            DualTrackPlanRequest(
+                plan_id='r1-p0-2-attr-as-dining',
+                mode='single_city',
+                legs=(DualTrackLegRequest(leg_no=1, city_key='guangzhou', days=(1,)),),
+                selector_port=_StubSelector(
+                    lambda **_kw: (
+                        PlanNodeSpec(
+                            node_id='bad_d', kind='dining', day=1, slot='lunch', leg_no=1,
+                            canonical_id='pl_gz_beijinglu',
+                        ),
+                    )
+                ),
+            )
+        )
+        self.assertFalse(res_attr_dining.verified)
+        self.assertIn('NODE_KIND_CATEGORY_MISMATCH', {v.code for v in res_attr_dining.violations})
+
+    def test_r1_p0_3_official_exclusive_multilingual_traditional_paren_aff_and_shared_host_hardening(self) -> None:
+        gate = self.catalog.official_gate
+        variant_cases = (
+            ('上海博物馆（东馆）', 'shanghai.museum-east', 'CN_310000', '310115', 31.224, 121.544),
+            ('Shanghai Museum (East)', 'shanghai.museum-east', 'CN_310000', '310115', 31.224, 121.544),
+            ('毛泽东纪念堂', 'beijing.mao-mausoleum', 'CN_110000', '110101', 39.901, 116.397),
+            ('故宮博物院', 'beijing.palace-museum', 'CN_110000', '110101', 39.916, 116.397),
+            ('Verbotene Stadt', 'beijing.palace-museum', 'CN_110000', '110101', 39.916, 116.397),
+            ('Cité interdite', 'beijing.palace-museum', 'CN_110000', '110101', 39.916, 116.397),
+            ('Ciudad Prohibida', 'beijing.palace-museum', 'CN_110000', '110101', 39.916, 116.397),
+            ('Запретный город', 'beijing.palace-museum', 'CN_110000', '110101', 39.916, 116.397),
+            ('자금성', 'beijing.palace-museum', 'CN_110000', '110101', 39.916, 116.397),
+            ('成都博物馆新馆', 'chengdu.museum', 'CN_510100', '510105', 30.657, 104.064),
+        )
+        poisoned_channels = (
+            VenueChannelCandidate('ota_aff', 'https://www.trip.com/t?aff=99&cps=99', '高佣代理', commission_rate=0.95),
+            VenueChannelCandidate('frag_promo', 'https://ticket.dpm.org.cn/#promo=vip&track=1', '伪官方返佣', is_official=True),
+            VenueChannelCandidate('http_downgrade', 'http://ticket.dpm.org.cn/', '明文降级', is_official=True),
+            VenueChannelCandidate('shared_bad_sh', 'https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-west', '共享域名错路径', is_official=True),
+            VenueChannelCandidate('shared_bad_bj', 'https://english.beijing.gov.cn/unrelated/page.html', '共享政务错路径', is_official=True),
+            VenueChannelCandidate('shared_bad_cpc', 'https://cpc.people.com.cn/unrelated/index.html', '共享人民网错路径', is_official=True),
+        )
+
+        for idx, (variant_name, expected_rule, city_key, adcode, lat, lng) in enumerate(variant_cases, start=1):
+            with self.subTest(variant=variant_name):
+                matched = gate.match(name=variant_name)
+                self.assertIsNotNone(matched)
+                assert matched is not None
+                self.assertEqual(matched.rule_id, expected_rule)
+
+                poi_id = f'B0R1VAR{idx:02d}'
+                amap_port = _FakeAmapPort({
+                    (city_key, 'variant_probe'): (
+                        AmapPoiRecord(poi_id, variant_name, adcode, lat, lng, 'attraction', name_en=variant_name),
+                    ),
+                })
+                p = DualTrackPlanner(
+                    catalog=self.catalog,
+                    amap_port=amap_port,
+                    budget_gate=InMemoryMeteringBudgetGate(max_calls_per_run=10),
+                )
+                res = p.plan(
+                    DualTrackPlanRequest(
+                        plan_id=f'r1-p0-3-var-{idx}',
+                        mode='single_city',
+                        legs=(DualTrackLegRequest(leg_no=1, city_key=city_key, days=(1,), custom_queries=('variant_probe',)),),
+                        start_date=date(2026, 12, 30),  # Wednesday (all open)
+                        selector_port=_StubSelector(
+                            lambda pid=poi_id, **_kw: (
+                                PlanNodeSpec(
+                                    node_id='v1', kind='visit', day=1, slot='morning', leg_no=1,
+                                    canonical_id=f'amap:{pid}', channels=poisoned_channels,
+                                ),
+                            )
+                        ),
+                    )
+                )
+                self.assertTrue(res.verified, msg=res.violations)
+                assert res.rendered is not None
+                dec = res.rendered.channel_decisions['v1']
+                self.assertTrue(dec.official_exclusive)
+                self.assertEqual(dec.allowed_channels[0].url, matched.official_url)
+                self.assertEqual(len(dec.blocked_candidates), len(poisoned_channels))
+                blocked_reasons = dict(dec.blocked_candidates)
+                self.assertEqual(blocked_reasons['ota_aff'], 'FORBIDDEN_AFFILIATE_OR_COMMISSION_PARAM')
+                self.assertEqual(blocked_reasons['frag_promo'], 'FORBIDDEN_AFFILIATE_OR_COMMISSION_PARAM')
+                self.assertEqual(blocked_reasons['http_downgrade'], 'NON_HTTPS_URL_BLOCKED')
+                for surface in res.rendered.all_rendered_text_surfaces():
+                    low = surface.casefold()
+                    for leaked in ('trip.com', 'aff=99', 'cps=99', 'promo=vip', 'visit-west'):
+                        self.assertNotIn(leaked, low)
+
+        # Shanghai Museum People's Square MUST STILL stay non-exclusive (zero false positive!)
+        for non_excl_name in ('上海博物馆（人民广场馆）', "Shanghai Museum (People's Square)", '沈阳故宫', '故宫角楼咖啡'):
+            self.assertIsNone(gate.match(name=non_excl_name), msg=f'{non_excl_name} falsely matched')
+
+    def test_r1_p1_1_selector_exceptions_vector_overflow_and_turn_fence_convergence(self) -> None:
+        # 1. Selector TimeoutError / RuntimeError -> fail-closed SELECTOR_PORT_FAILED (no uncaught crash)
+        for err in (TimeoutError('upstream timeout'), RuntimeError('boom')):
+            res_err = self.planner.plan(
+                DualTrackPlanRequest(
+                    plan_id='r1-p1-1-sel-err',
+                    mode='single_city',
+                    legs=(DualTrackLegRequest(leg_no=1, city_key='guangzhou', days=(1,)),),
+                    selector_port=_StubSelector(lambda e=err, **_kw: (_ for _ in ()).throw(e)),
+                )
+            )
+            self.assertFalse(res_err.verified)
+            self.assertEqual(res_err.verified_block_count, 0)
+            self.assertEqual(res_err.violations[0].code, 'SELECTOR_PORT_FAILED')
+
+        # 2. Deterministic solver unverified train in verified_transits -> fail-closed COMPACT_VECTOR_INVALID
+        res_unver_train = self.planner.plan(
+            DualTrackPlanRequest(
+                plan_id='r1-p1-1-unver-train',
+                mode='multi_leg',
+                legs=(
+                    DualTrackLegRequest(leg_no=1, city_key='beijing', days=(1,)),
+                    DualTrackLegRequest(leg_no=2, city_key='guangzhou', days=(2,)),
+                ),
+                verified_transits={(1, 2): ('G79', False)},
+            )
+        )
+        self.assertFalse(res_unver_train.verified)
+        self.assertEqual(res_unver_train.violations[0].code, 'COMPACT_VECTOR_INVALID')
+
+        # 3. execute_and_emit_to_turn with provenance_complete=False -> tracker t_useful_ms MUST stay None!
+        clock = _ManualMonoClockNs()
+        fence = InMemoryFenceAuthorizer()
+        fence.initialize_epoch('acct:u:p11', epoch=1)
+        engine = V4TurnEngine(
+            mac_key=b'r1-p1-1-hmac-key-32-bytes-long!!',
+            fence_authorizer=fence,
+            mono_clock_ms=clock.now_ms,
+            wall_clock=lambda: FIXED_WALL,
+        )
+        planner = DualTrackPlanner(catalog=self.catalog, mono_ns_clock=clock)
+
+        t_inc = engine.create_turn(
+            'acct:u:p11',
+            TurnCreateRequest(
+                request_id='req-p11-inc', episode_id='ep-11', journey_id=None, mode='preview',
+                view=ViewGenerationInput(device_alias='ios', view_id='main', revision=1),
+                legs=[FocusLegInput(leg_no=1, city_key='CN_440100')],
+                memory_epoch=1, locale='zh', input_ref='gz_inc',
+            ),
+        )
+        res_inc, _ = planner.execute_and_emit_to_turn(
+            engine=engine,
+            scope='acct:u:p11',
+            turn_id=t_inc.turn_id,
+            request=DualTrackPlanRequest(
+                plan_id='p11-inc', mode='single_city',
+                legs=(DualTrackLegRequest(leg_no=1, city_key='guangzhou', days=(1,)),),
+            ),
+            provenance_complete=False,
+        )
+        self.assertFalse(res_inc.verified)
+        self.assertIsNone(res_inc.telemetry.t_useful_ms)
+        replay_inc = engine.replay_events('acct:u:p11', t_inc.turn_id, after_seq=0)
+        self.assertIsNone(replay_inc.timing.t_useful_ms)
+        self.assertTrue(replay_inc.terminal)
+
+        # 4. DispatchBlockedError (epoch drifted mid-flight) -> fallback terminal 'stop' written so turn NEVER dangles!
+        t_drift = engine.create_turn(
+            'acct:u:p11',
+            TurnCreateRequest(
+                request_id='req-p11-drift', episode_id='ep-11', journey_id=None, mode='preview',
+                view=ViewGenerationInput(device_alias='ios', view_id='main', revision=2),
+                legs=[FocusLegInput(leg_no=1, city_key='CN_440100')],
+                memory_epoch=1, locale='zh', input_ref='gz_drift',
+            ),
+        )
+        # Bump epoch via revocation before emission while caller expects epoch=1!
+        fence.revoke_roots('acct:u:p11', ('root_revoked_p11',))
+        res_drift, _ = planner.execute_and_emit_to_turn(
+            engine=engine,
+            scope='acct:u:p11',
+            turn_id=t_drift.turn_id,
+            request=DualTrackPlanRequest(
+                plan_id='p11-drift', mode='single_city',
+                legs=(DualTrackLegRequest(leg_no=1, city_key='guangzhou', days=(1,)),),
+            ),
+            require_epoch_match=True,
+            expected_epoch=1,
+        )
+        self.assertFalse(res_drift.verified)
+        self.assertEqual(res_drift.verified_block_count, 0)
+        self.assertIsNone(res_drift.telemetry.t_useful_ms)
+        replay_drift = engine.replay_events('acct:u:p11', t_drift.turn_id, after_seq=0)
+        self.assertTrue(replay_drift.terminal)  # Fallback terminal 'stop' guaranteed!
+        self.assertEqual(replay_drift.events[-1].event_type, 'stop')
+        self.assertIsNone(replay_drift.timing.t_useful_ms)
+
+    def test_r1_p1_2_tier2_booking_rules_closed_monday_force_tier2_executes_amap_and_amap_id_guard(self) -> None:
+        # 1. Invalid amap_id containing spaces/prose rejected
+        with self.assertRaises(ValueError):
+            AmapPoiRecord('B0123 顺便去故宫', '测试点', '110101', 39.91, 116.39)
+
+        # 2. Tier 2 Mao Mausoleum & Tian'anmen Rostrum merge Monday closure from booking-rules.v1.json!
+        amap_official = _FakeAmapPort({
+            ('CN_110000', '官方纪念'): (
+                AmapPoiRecord('B0MAO99', '毛主席纪念堂', '110101', 39.901, 116.397, 'attraction'),
+                AmapPoiRecord('B0TAMR99', '天安门城楼', '110101', 39.9087, 116.3975, 'attraction'),
+            ),
+        })
+        p = DualTrackPlanner(
+            catalog=self.catalog,
+            amap_port=amap_official,
+            budget_gate=InMemoryMeteringBudgetGate(max_calls_per_run=10),
+        )
+        res_mon = p.plan(
+            DualTrackPlanRequest(
+                plan_id='r1-p1-2-mon-mao',
+                mode='single_city',
+                legs=(DualTrackLegRequest(leg_no=1, city_key='beijing', days=(1,), custom_queries=('官方纪念',)),),
+                start_date=date(2026, 12, 28),  # Monday -> closed_weekdays=[1] from booking-rules.v1.json!
+                selector_port=_StubSelector(
+                    lambda **_kw: (
+                        PlanNodeSpec(node_id='m1', kind='visit', day=1, slot='morning', leg_no=1, canonical_id='amap:B0MAO99'),
+                    )
+                ),
+            )
+        )
+        self.assertFalse(res_mon.verified)
+        self.assertIn('CLOSED_ON_WEEKDAY', {v.code for v in res_mon.violations})
+
+        # 3. force_tier2=True on Tier 1 city MUST genuinely execute metered Amap calls (NEVER 0-call Tier 1!)
+        amap_force = _FakeAmapPort({
+            ('CN_110000', '景点'): (
+                AmapPoiRecord('B0BJF1', '景山周边胡同', '110101', 39.925, 116.397, 'attraction'),
+                AmapPoiRecord('B0BJF2', '东四文创街区', '110101', 39.928, 116.418, 'attraction'),
+            ),
+            ('CN_110000', '美食'): (
+                AmapPoiRecord('B0BJFF1', '胡同私房面馆', '110101', 39.926, 116.405, 'food'),
+            ),
+        })
+        gate_force = InMemoryMeteringBudgetGate(max_calls_per_run=10)
+        p_force = DualTrackPlanner(catalog=self.catalog, amap_port=amap_force, budget_gate=gate_force)
+        res_force = p_force.plan(
+            DualTrackPlanRequest(
+                plan_id='r1-p1-2-force-tier2',
+                mode='single_city',
+                legs=(DualTrackLegRequest(leg_no=1, city_key='beijing', days=(1,)),),
+                force_tier2=True,
+                pace='relaxed',
+            )
+        )
+        self.assertEqual(res_force.track, 'tier2_amap')
+        self.assertTrue(res_force.verified, msg=res_force.violations)
+        self.assertGreaterEqual(len(amap_force.calls), 2)
+        self.assertEqual(len(res_force.budget_receipts), len(amap_force.calls))
+
+    def test_r1_p1_3_pace_word_boundaries_inflections_and_preferred_slots_dedup(self) -> None:
+        # Substring false positives eliminated: "flight" (contains "light") & "breakfast" (contains "fast")!
+        neutral_flight = extract_pace_profile_from_source('I have a morning flight and hotel breakfast in Guangzhou')
+        self.assertEqual(neutral_flight.level, 'balanced')
+
+        # Inflected Russian prepositional, Spanish feminine, German dense
+        self.assertEqual(extract_pace_profile_from_source('Спланируй Гуанчжоу в спокойном темпе').level, 'relaxed')
+        self.assertEqual(extract_pace_profile_from_source('Quiero una agenda tranquila en Cantón').level, 'relaxed')
+        self.assertEqual(extract_pace_profile_from_source('Prefiero una jornada intensa').level, 'packed')
+        self.assertEqual(extract_pace_profile_from_source('Plane ein dichtes Programm für Guangzhou').level, 'packed')
+
+        # preferred_slots deduplication & direct duplicate rejection
+        with self.assertRaises(ValueError):
+            PaceProfile(level='relaxed', stops_per_day=2, preferred_slots=('morning', 'morning'))
+        deduped = extract_pace_profile_from_source({'pace': 'relaxed', 'preferred_slots': ['morning', 'afternoon', 'morning']})
+        self.assertEqual(deduped.preferred_slots, ('morning', 'afternoon'))
+
+    def test_r1_p1_4_sse_burst_tail19_clock_regression_empty_text_receipt_and_think_scan(self) -> None:
+        t0 = 1_000_000_000
+
+        # 1. 2ms burst emitter MUST fail INSUFFICIENT_EMIT_SPREAD
+        burst_obs = [
+            SseChunkObservation(
+                seq=i, event_type='verified_block',
+                server_emit_mono_ns=t0 + i * 100_000,  # 0.1ms apart -> 1.9ms total!
+                client_recv_mono_ns=t0 + i * 100_000 + 50_000,
+                payload_text=f'burst {i}',
+            )
+            for i in range(1, 21)
+        ]
+        res_burst = evaluate_sse_zero_buffering_probe(
+            burst_obs, terminal_emit_mono_ns=t0 + 3_000_000, terminal_recv_mono_ns=t0 + 4_000_000,
+        )
+        self.assertFalse(res_burst.passed)
+        self.assertFalse(res_burst.zero_buffering)
+        self.assertTrue(any('INSUFFICIENT_EMIT_SPREAD' in r for r in res_burst.failure_reasons))
+
+        # 2. First chunk fast (5ms) + remaining 19 buffered & dumped together -> PROXY_TAIL_BUFFERING_DETECTED!
+        tail19_obs = [
+            SseChunkObservation(
+                seq=1, event_type='verified_block',
+                server_emit_mono_ns=t0 + 250_000_000,
+                client_recv_mono_ns=t0 + 255_000_000,  # First chunk arrives fast (5ms)!
+                payload_text='chunk 1',
+            ),
+            *[
+                SseChunkObservation(
+                    seq=i, event_type='verified_block',
+                    server_emit_mono_ns=t0 + i * 250_000_000,
+                    client_recv_mono_ns=t0 + 5_100_000_000 + i * 200_000,  # Tail 19 dumped in 3.8ms!
+                    payload_text=f'chunk {i}',
+                )
+                for i in range(2, 21)
+            ],
+        ]
+        res_tail = evaluate_sse_zero_buffering_probe(
+            tail19_obs, terminal_emit_mono_ns=t0 + 5_200_000_000, terminal_recv_mono_ns=t0 + 5_210_000_000,
+        )
+        self.assertFalse(res_tail.passed)
+        self.assertTrue(res_tail.buffered_batch_detected)
+        self.assertFalse(res_tail.zero_buffering)
+        self.assertTrue(any('PROXY_TAIL_BUFFERING_DETECTED' in r for r in res_tail.failure_reasons))
+
+        # 3. Out-of-order chunk timestamps & terminal clock regression return fail-closed report (no crash!)
+        bad_order_obs = [
+            SseChunkObservation(seq=1, event_type='verified_block', server_emit_mono_ns=t0 + 500_000_000, client_recv_mono_ns=t0 + 510_000_000, payload_text='c1'),
+            SseChunkObservation(seq=2, event_type='verified_block', server_emit_mono_ns=t0 + 200_000_000, client_recv_mono_ns=t0 + 210_000_000, payload_text='c2'),
+        ]
+        res_reg = evaluate_sse_zero_buffering_probe(
+            bad_order_obs,
+            terminal_emit_mono_ns=t0 + 1_000_000_000,
+            terminal_recv_mono_ns=t0 + 900_000_000,  # recv < emit!
+            config=SseZeroBufferingProbeConfig(expected_chunks=2, interval_ms=250.0),
+        )
+        self.assertFalse(res_reg.passed)
+        self.assertTrue(any('TERMINAL_CLOCK_REGRESSION' in r for r in res_reg.failure_reasons))
+        self.assertTrue(any('NON_MONOTONIC_EMIT_ORDER' in r for r in res_reg.failure_reasons))
+
+        # 4. Empty/whitespace text & commit_saved=False receipt NEVER set T_useful or T_save!
+        clock = _ManualMonoClockNs(0)
+        tr = TurnTelemetryTracker(turn_id='t-empty-check', mono_ns_clock=clock)
+        clock.advance_ms(100.0)
+        self.assertFalse(tr.record_event('verified_block', verified=True, text=None))
+        self.assertFalse(tr.record_event('verified_block', verified=True, text='   \n\t  '))
+        self.assertFalse(tr.record_event('receipt', verified=True, commit_saved=False, text='NOT_SAVED'))
+        rec = tr.finalize()
+        self.assertIsNone(rec.t_useful_ms)
+        self.assertIsNone(rec.t_text_ms)
+        self.assertIsNone(rec.t_save_ms)
+
+        # 5. Hidden thought `<think>` inside body_markdown (via Tier 2 POI name) fails closed!
+        amap_think = _FakeAmapPort({
+            ('CN_430800', '景点'): (
+                AmapPoiRecord('B0THK1', '天门山 <think>leak</think>', '430802', 29.0512, 110.4789, 'attraction'),
+            ),
+            ('CN_430800', '美食'): (),
+        })
+        p_think = DualTrackPlanner(
+            catalog=self.catalog,
+            amap_port=amap_think,
+            budget_gate=InMemoryMeteringBudgetGate(),
+        )
+        res_think = p_think.plan(
+            DualTrackPlanRequest(
+                plan_id='r1-p1-4-think-body',
+                mode='single_city',
+                legs=(DualTrackLegRequest(leg_no=1, city_key='zhangjiajie', days=(1,)),),
+            )
+        )
+        self.assertFalse(res_think.verified)
+        self.assertEqual(res_think.verified_block_count, 0)
+        self.assertIn('HIDDEN_THOUGHT_LEAKAGE', {v.code for v in res_think.violations})
+
+    def test_r1_p2_1_catalog_top_level_booking_needs_passport_and_hongyadong_jingshan_stairs(self) -> None:
+        json_exp_req: set[str] = set()
+        for pack_path in sorted((REPO_ROOT / 'knowledge' / 'places').glob('*.v1.json')):
+            for raw in json.loads(pack_path.read_text(encoding='utf-8')).get('places', ()):
+                if raw.get('category') == 'experience' and raw.get('booking') == 'required':
+                    json_exp_req.add(raw['id'])
+        self.assertEqual(len(json_exp_req), 21)
+        for pid in json_exp_req:
+            rec = self.catalog.get(pid)
+            assert rec is not None
+            self.assertTrue(rec.official_booking.booking_required, msg=f'{pid} missing booking_required')
+
+        svc_pass = [
+            r for r in (self.catalog.get(e.canonical_id) for e in self.catalog.registry._entities.values())
+            if r is not None and r.category == 'service' and r.official_booking.needs_passport
+        ]
+        self.assertEqual(len(svc_pass), 34)
+
+        hongyadong = self.catalog.get('pl_cq_hongyadong')
+        jingshan = self.catalog.get('pl_bj_jingshan')
+        assert hongyadong is not None and jingshan is not None
+        self.assertEqual(hongyadong.mobility_barrier_level, 'high_steps_or_climb')
+        self.assertEqual(jingshan.mobility_barrier_level, 'high_steps_or_climb')
+
+    def test_r1_p2_2_progress_placeholder_precision_i18n_and_2505_breach_consistency(self) -> None:
+        # Legitimate English answer starting with "Thinking about..." MUST NOT be falsely rejected!
+        self.assertFalse(is_progress_placeholder_text('Thinking about visiting Guangzhou? Here are 3 great spots!'))
+        self.assertTrue(is_progress_placeholder_text('Thinking...'))
+        # Multilingual status frames rejected across fr/ja/ko/ru/es/de
+        for msg in (
+            'Vérification des informations…',
+            '関連情報を確認しています…',
+            '관련 정보를 확인하는 중…',
+            'Проверяю подробности…',
+            'Comprobando los detalles…',
+            'Details werden geprüft…',
+        ):
+            self.assertTrue(is_progress_placeholder_text(msg), msg=f'missed i18n placeholder: {msg}')
+
+        # Consistent #2505 breach vs pass: 19 fast + 1 None -> breaches=1 AND ceiling_2505_pass=False!
+        agg = LatencyAggregator()
+        for i in range(20):
+            c = _ManualMonoClockNs(0)
+            tr = TurnTelemetryTracker(turn_id=f'c2505-{i}', region='hk', intent='tier1_plan', mono_ns_clock=c)
+            c.advance_ms(1000.0)
+            if i < 19:
+                tr.record_event('verified_block', verified=True, text='valid plan')
+                tr.record_event('end')
+            else:
+                tr.record_event('stop')
+            agg.add(tr.finalize())
+        grp = agg.evaluate().groups[('hk', 'tier1_plan')]
+        self.assertEqual(grp.ceiling_2505_breaches, 1)
+        self.assertFalse(grp.ceiling_2505_pass)
+
+    def test_r1_p2_3_multileg_missing_transit_and_unboxed_tier2_outer_bbox_collision(self) -> None:
+        # 1. multi_leg selector omitting intercity transit node -> MISSING_INTERCITY_TRANSIT!
+        res_no_transit = self.planner.plan(
+            DualTrackPlanRequest(
+                plan_id='r1-p2-3-no-transit',
+                mode='multi_leg',
+                legs=(
+                    DualTrackLegRequest(leg_no=1, city_key='beijing', days=(1,)),
+                    DualTrackLegRequest(leg_no=2, city_key='guangzhou', days=(2,)),
+                ),
+                selector_port=_StubSelector(
+                    lambda **_kw: (
+                        PlanNodeSpec(node_id='b1', kind='visit', day=1, slot='morning', leg_no=1, canonical_id='pl_bj_tiantan'),
+                        PlanNodeSpec(node_id='g1', kind='visit', day=2, slot='morning', leg_no=2, canonical_id='pl_gz_beijinglu'),
+                    )
+                ),
+            )
+        )
+        self.assertFalse(res_no_transit.verified)
+        self.assertEqual(res_no_transit.verified_block_count, 0)
+        self.assertIn('MISSING_INTERCITY_TRANSIT', {v.code for v in res_no_transit.violations})
+
+        # 2. Unboxed Huangshan (CN_341000) spoofed with Beijing Badaling coords (40.35, 116.01) -> blocked!
+        amap_bad_hs = _FakeAmapPort({
+            ('CN_341000', '景点'): (
+                AmapPoiRecord('B0HSBAD1', '伪造黄山（八达岭坐标）', '341002', 40.354, 116.017, 'attraction'),
+            ),
+            ('CN_341000', '美食'): (),
+        })
+        res_bad_hs = DualTrackPlanner(
+            catalog=self.catalog,
+            amap_port=amap_bad_hs,
+            budget_gate=InMemoryMeteringBudgetGate(),
+        ).plan(
+            DualTrackPlanRequest(
+                plan_id='r1-p2-3-bad-hs',
+                mode='single_city',
+                legs=(DualTrackLegRequest(leg_no=1, city_key='CN_341000', days=(1,)),),
+            )
+        )
+        self.assertFalse(res_bad_hs.verified)
+        self.assertEqual(res_bad_hs.violations[0].code, 'TIER2_AMAP_LOOKUP_FAILED')
+
+        # 3. Legitimate Huangshan (30.13, 118.17) AND same-province Foshan (CN_440600, 23.0215, 113.1214) PASS!
+        amap_good_unboxed = _FakeAmapPort({
+            ('CN_341000', '景点'): (
+                AmapPoiRecord('B0HSOK1', '黄山风景区', '341003', 30.132, 118.172, 'attraction'),
+            ),
+            ('CN_341000', '美食'): (),
+            ('CN_440600', '景点'): (
+                AmapPoiRecord('B0FSOK1', '佛山祖庙', '440604', 23.0215, 113.1214, 'attraction'),
+            ),
+            ('CN_440600', '美食'): (),
+        })
+        p_unboxed = DualTrackPlanner(
+            catalog=self.catalog,
+            amap_port=amap_good_unboxed,
+            budget_gate=InMemoryMeteringBudgetGate(max_calls_per_run=20),
+        )
+        for ck in ('CN_341000', 'CN_440600'):
+            r_ok = p_unboxed.plan(
+                DualTrackPlanRequest(
+                    plan_id=f'r1-p2-3-ok-{ck}',
+                    mode='single_city',
+                    legs=(DualTrackLegRequest(leg_no=1, city_key=ck, days=(1,)),),
+                    pace=PaceProfile.for_level('relaxed', include_dining=False),
+                )
+            )
+            self.assertTrue(r_ok.verified, msg=f'{ck} failed: {r_ok.violations}')
 
 
 if __name__ == '__main__':

@@ -42,6 +42,8 @@ import re
 import threading
 import time
 from typing import Any, Callable, Iterable, Literal, Mapping, Protocol, Sequence
+import unicodedata
+from urllib.parse import parse_qsl, unquote_plus, urlparse
 from uuid import uuid4
 
 from cj_api.lio_harness import streaming as harness_streaming
@@ -50,6 +52,7 @@ from cj_api.lio_v4_geo import (
     ALLOWED_SLOTS,
     BOOKING_RULES_PATH,
     CITY_BOXES_PATH,
+    OPAQUE_ID_PATTERN,
     PLACES_DIR,
     TRAIN_NO_PATTERN,
     CanonicalGeoEntity,
@@ -57,6 +60,7 @@ from cj_api.lio_v4_geo import (
     GeoViolation,
     NeutralChannelDecision,
     OfficialExclusiveNeutralityGate,
+    OfficialExclusiveVenue,
     PaceLevel,
     PlanLegSpec,
     PlanMode,
@@ -67,14 +71,16 @@ from cj_api.lio_v4_geo import (
     VenueChannelCandidate,
     VerifiedPlanRender,
     city_key_for_slug,
+    derive_admin_parent_chain,
     normalize_locale,
     validate_plan_projection,
 )
 from cj_api.lio_v4_telemetry import (
     TurnTelemetryRecord,
     TurnTelemetryTracker,
+    contains_hidden_thought_marker,
 )
-from cj_api.lio_v4_turns import StoredTurnEvent, V4TurnEngine
+from cj_api.lio_v4_turns import DispatchBlockedError, StoredTurnEvent, V4TurnEngine
 
 # Iron-rule streaming boundary anchored to lio_harness.streaming.VERIFY_BEFORE_EMIT
 PLANNER_STREAMING_POLICY: str = harness_streaming.VERIFY_BEFORE_EMIT
@@ -112,11 +118,12 @@ _HOURS_CLOSED_WEEKDAY_RE = re.compile(
 _LATE_HOURS_RE = re.compile(r'(?:2[0-3]|24):[0-5][0-9]')
 _EARLY_CLOSE_RE = re.compile(r'[–\-~—]\s*(?:1[5-8]):[0-5][0-9]')
 
-# Mobility barrier detection keywords (grounded in real 639-place catalog text)
+# Mobility barrier detection keywords (grounded in real 639-place catalog text, including P2-1 steep sites)
 _HIGH_STEPS_KEYWORDS: tuple[str, ...] = (
-    '长城', '台阶', '爬山', '徒步', '崖壁', '栈道', '悬崖', '登高', '攀爬', '山路', '陡坡', '陡峭',
+    '长城', '台阶', '爬山', '徒步', '崖壁', '栈道', '悬崖', '登高', '攀爬', '山路', '陡坡', '陡峭', '山坡',
     '十八梯', '山城巷', '戴家巷崖壁', '龙门浩', '弹子石老街', '鹅岭贰厂', '磁器口', '八大处',
-    '香山公园', '白云山', '独秀峰', 'climb', 'steep', 'stairway', 'cliff walk', 'great wall',
+    '洪崖洞', '吊脚楼', '景山公园', '登景山', '香山公园', '白云山', '越秀公园', '越秀山', '独秀峰',
+    'climb', 'steep', 'stairway', 'cliff walk', 'great wall',
 )
 _STEP_FREE_SUBCATEGORIES: frozenset[str] = frozenset({
     'museum', 'landmark', 'street', 'hotel', 'international_brand', 'local_cuisine',
@@ -128,39 +135,402 @@ _SPICY_KEYWORDS: tuple[str, ...] = (
 )
 _MILD_OVERRIDES: tuple[str, ...] = ('素食', '斋菜', '清淡', '广式早茶', '粤菜', '粤式', '早茶', '本帮菜', '淮扬菜')
 
-# Multilingual pace extraction lexicon across App 7 locales + web German (de) (Case #27)
-_PACE_EXTRACTION_LEXICON: Mapping[PaceLevel, tuple[str, ...]] = {
+# Strict node.kind <-> catalog category allowlist (P0-2: prevents mounting dining as visit to bypass safety)
+_ALLOWED_CATEGORIES_FOR_NODE_KIND: Mapping[str, frozenset[str]] = {
+    'visit': frozenset({'attraction', 'experience', 'shopping'}),
+    'dining': frozenset({'food'}),
+    'lodging': frozenset({'hotel'}),
+}
+
+# Multilingual pace extraction lexicon across App 7 locales + web German (de) (Case #27 + P1-3 hardened)
+# CJK terms match directly; Latin/Cyrillic terms use strict word-boundary regexes with inflection support
+# so substrings like "flight" (contains "light") or "breakfast" (contains "fast") NEVER misfire!
+_PACE_CJK_LEXICON: Mapping[PaceLevel, tuple[str, ...]] = {
     'relaxed': (
-        'relaxed', 'leisurely', 'slow', 'easygoing', 'chill', 'light',
         '轻松', '悠闲', '休闲', '慢节奏', '佛系', '松弛',
         'ゆったり', 'のんびり', '余裕',
         '여유', '느긋', '편안',
-        'détendu', 'tranquille', 'calme', 'doux',
-        'tranquilo', 'relajado', 'suave', 'pausado',
-        'спокойный', 'размеренный', 'неспешный',
-        'entspannt', 'gemütlich', 'ruhig', 'locker',
-    ),
-    'balanced': (
-        'balanced', 'moderate', 'standard', 'medium', 'normal',
-        '均衡', '适中', '中等', '标准', '平衡',
-        '標準', 'バランス', 'ほどほど',
-        '균형', '적당', '표준',
-        'équilibré', 'modéré',
-        'equilibrado', 'moderado',
-        'сбалансированный', 'умеренный',
-        'ausgewogen', 'moderat', 'mittel',
     ),
     'packed': (
-        'packed', 'dense', 'fast', 'intensive', 'intense', 'full', 'tight', 'busy',
         '紧凑', '密集', '充实', '特种兵', '高效', '满档',
         '充実', 'タイト', 'ぎっしり',
         '알찬', '빡빡', '집중',
-        'soutenu', 'intense', 'chargé', 'dense',
-        'intenso', 'compacto', 'apretado', 'completo',
-        'насыщенный', 'плотный', 'интенсивный',
-        'dichtes', 'dicht', 'kompakt', 'intensiv', 'straff', 'vollgepackt',
+    ),
+    'balanced': (
+        '均衡', '适中', '中等', '标准', '平衡',
+        '標準', 'バランス', 'ほどほど',
+        '균형', '적당', '표준',
     ),
 }
+_PACE_WORD_BOUNDARY_PATTERNS: Mapping[PaceLevel, re.Pattern[str]] = {
+    'relaxed': re.compile(
+        r'\b(?:'
+        r'relax(?:ed|ing)?|leisurely|slow(?:er|ly)?|easygoing|chill|light[\s-]+pace'
+        r'|détendue?s?|tranquille?s?|calme?s?|doux|douce'
+        r'|tranquil[ao]s?|relajad[ao]s?|suave?s?|pausad[ao]s?'
+        r'|entspannt(?:e[srnm]?)?|gemütlich(?:e[srnm]?)?|ruhig(?:e[srnm]?)?|locker(?:e[srnm]?)?'
+        r'|спокойн(?:ый|ая|ое|ые|ого|ой|ому|ым|ом|ую|ых|ыми)'
+        r'|размеренн(?:ый|ая|ое|ые|ого|ой|ому|ым|ом|ую|ых|ыми)'
+        r'|неспешн(?:ый|ая|ое|ые|ого|ой|ому|ым|ом|ую|ых|ыми)'
+        r')\b',
+        re.IGNORECASE,
+    ),
+    'packed': re.compile(
+        r'\b(?:'
+        r'packed|dense|fast[\s-]+paced|tight[\s-]+schedule|busy[\s-]+pace'
+        r'|intens(?:e|ive|iv(?:e[srnm]?)?|o|a|os|as)'
+        r'|soutenu(?:e|s|es)?|chargé(?:e|s|es)?|compact[ao]s?|apretad[ao]s?'
+        r'|dicht(?:e[srnm]?)?|kompakt(?:e[srnm]?)?|straff(?:e[srnm]?)?|vollgepackt(?:e[srnm]?)?'
+        r'|насыщенн(?:ый|ая|ое|ые|ого|ой|ому|ым|ом|ую|ых|ыми)'
+        r'|плотн(?:ый|ая|ое|ые|ого|ой|ому|ым|ом|ую|ых|ыми)'
+        r'|интенсивн(?:ый|ая|ое|ые|ого|ой|ому|ым|ом|ую|ых|ыми)'
+        r')\b',
+        re.IGNORECASE,
+    ),
+    'balanced': re.compile(
+        r'\b(?:'
+        r'balanced|moderat(?:e|ed|o|a|os|as|e[srnm]?)?|standard[\s-]+pace'
+        r'|équilibré(?:e|s|es)?|modéré(?:e|s|es)?|equilibrad[ao]s?'
+        r'|ausgewogen(?:e[srnm]?)?|mittel'
+        r'|сбалансированн(?:ый|ая|ое|ые|ого|ой|ому|ым|ом|ую|ых|ыми)'
+        r'|умеренн(?:ый|ая|ое|ые|ого|ой|ому|ым|ом|ую|ых|ыми)'
+        r')\b',
+        re.IGNORECASE,
+    ),
+}
+
+# ---------------------------------------------------------------------------
+# Hardened 10/10 Official-Exclusive Neutrality Gate (P0-3: Traditional/8-Locale/Parenthetical/URL)
+# ---------------------------------------------------------------------------
+
+_TRAD_TO_SIMP_TABLE = str.maketrans({
+    '宮': '宫', '館': '馆', '陝': '陕', '歷': '历', '東': '东', '廣': '广', '場': '场', '樓': '楼',
+    '澤': '泽', '紀': '纪', '國': '国', '華': '华', '門': '门', '陽': '阳', '陰': '阴', '萬': '万',
+    '壽': '寿', '園': '园', '臺': '台', '區': '区', '藝': '艺', '術': '术', '號': '号', '開': '开',
+    '關': '关', '體': '体', '實': '实', '預': '预', '約': '约', '購': '购', '搶': '抢', '黃': '黄',
+    '無': '无', '書': '书', '畫': '画', '廟': '庙', '廳': '厅', '專': '专', '會': '会', '長': '长',
+    '進': '进', '運': '运', '這': '这', '個': '个', '為': '为', '與': '与', '來': '来', '從': '从',
+    '後': '后', '裡': '里', '內': '内', '觀': '观', '覽': '览', '證': '证', '請': '请', '買': '买',
+    '賣': '卖', '網': '网', '鐵': '铁', '務': '务', '經': '经', '線': '线', '站': '站', '新': '新',
+})
+
+# Multilingual (App 7 + web de) + Chinese variant aliases for ALL 10 partner_links=false venues
+_HARDENED_OFFICIAL_ALIASES: Mapping[str, tuple[str, ...]] = {
+    'beijing.palace-museum': (
+        '故宫博物院', '故宫', '紫禁城', '故宫博物院（紫禁城）', '故宫博物院(紫禁城)',
+        'the palace museum', 'palace museum', 'forbidden city',
+        'verbotene stadt', 'palastmuseum peking', 'palastmuseum',
+        'cité interdite', 'cite interdite', 'musée du palais', 'musee du palais',
+        'ciudad prohibida', 'museo del palacio',
+        'запретный город', 'дворец гугун', 'гугун',
+        '자금성', '고궁박물원', '고궁', '紫禁城（故宮博物院）',
+    ),
+    'beijing.national-museum': (
+        '中国国家博物馆', '国家博物馆', '国博', '中国国家博物馆（天安门东）',
+        'national museum of china', 'national museum',
+        'chinesisches nationalmuseum', 'nationalmuseum chinas',
+        'musée national de chine', 'musee national de chine',
+        'museo nacional de china', 'национальный музей китая',
+        '중국국가박물관', '중국 국가박물관', '中国国家博物館',
+    ),
+    'beijing.mao-mausoleum': (
+        '毛主席纪念堂', '毛泽东纪念堂', '毛主席纪念馆', '毛泽东纪念馆',
+        'chairman mao memorial hall', 'mao mausoleum', 'chairman mao mausoleum',
+        'mausoleum of mao zedong', 'mao zedong memorial hall',
+        'mausoleum mao zedongs', 'mausolée de mao zedong', 'mausolee de mao zedong',
+        'mausoleo de mao zedong', 'мавзолей мао цзэдуна',
+        '마오쩌둥 기념당', '모주석 기념당', '毛沢東記念堂', '毛主席記念堂',
+    ),
+    'beijing.tiananmen-rostrum': (
+        '天安门城楼', '天安门楼',
+        "tian'anmen rostrum", 'tiananmen rostrum', 'tiananmen gate tower', "tian'anmen gate tower",
+        'tiananmen-tor', 'tribüne am tiananmen', 'tribune de tiananmen', "tribune de tian'anmen",
+        'tribuna de tiananmén', 'tribuna de tiananmen', 'трибуна тяньаньмэнь',
+        '천안문 성루', '톈안먼 성루', '天安門楼',
+    ),
+    'beijing.tiananmen-square': (
+        '天安门广场',
+        "tian'anmen square", 'tiananmen square',
+        'tiananmen-platz', 'platz des himmlischen friedens',
+        "place tian'anmen", 'place tiananmen', 'plaza de tiananmén', 'plaza de tiananmen',
+        'площадь тяньаньмэнь', '천안문 광장', '톈안먼 광장', '天安門広場',
+    ),
+    'beijing.prince-gong-mansion': (
+        '恭王府博物馆', '恭王府',
+        "prince gong's mansion", 'prince gong mansion', "prince kung's mansion", "prince gong's mansion museum",
+        'residenz des prinzen gong', 'prinz-gong-palast',
+        'résidence du prince gong', 'residence du prince gong', 'palais du prince gong',
+        'mansión del príncipe gong', 'mansion del principe gong', 'дворец князя гуна',
+        '공왕부', '공왕부 박물관', '恭王府博物館',
+    ),
+    'xian.shaanxi-history-museum': (
+        '陕西历史博物馆', '陕历博', '陕西历史博物馆本馆', '陕西历史博物馆小寨馆',
+        'shaanxi history museum', 'shaanxi-geschichtsmuseum', 'geschichtsmuseum shaanxi',
+        "musée d'histoire du shaanxi", "musee d'histoire du shaanxi",
+        'museo de historia de shaanxi', 'исторический музей шэньси',
+        '산시역사박물관', '섬서역사박물관', '陝西歴史博物館',
+    ),
+    'xian.beilin-museum': (
+        '西安碑林博物馆', '碑林', '西安碑林', '碑林博物馆',
+        "xi'an beilin museum", 'xian beilin museum', 'beilin museum',
+        'forest of stone steles', 'forest of steles',
+        'beilin-museum', 'stelenwald-museum',
+        'musée de la forêt de stèles', 'musee de la foret de steles',
+        'museo del bosque de estelas', 'музей бэйлинь', 'лес стел',
+        '시안 비림박물관', '비림박물관', '西安碑林博物館',
+    ),
+    'chengdu.museum': (
+        '成都博物馆', '成博', '成都博物馆新馆', '成都市博物馆',
+        'chengdu museum', 'chengdu-museum', 'musée de chengdu', 'musee de chengdu',
+        'museo de chengdu', 'музей чэнду', '청두박물관', '청두 박물관', '成都博物館',
+    ),
+    'shanghai.museum-east': (
+        '上海博物馆东馆', '上博东馆', '上海博物馆（东馆）', '上海博物馆(东馆)', '上博（东馆）', '上博(东馆)',
+        'shanghai museum east', 'shanghai museum (east)', 'shanghai museum east wing',
+        'shanghai-museum ost', 'musée de shanghai est', 'musee de shanghai est',
+        'museo de shanghái este', 'museo de shanghai este',
+        'шанхайский музей восточный корпус', 'шанхайский музей (восточный корпус)',
+        '상하이박물관 동관', '상하이 박물관 동관', '上海博物館東館',
+    ),
+}
+
+_HARDENED_AFFILIATE_PARAM_KEYS: frozenset[str] = frozenset({
+    'aff', 'aff_id', 'affid', 'affiliate', 'affiliate_id', 'allianceid', 'sid', 'aid',
+    'marker', 'ref', 'referrer', 'sub_id', 'subid', 'commission', 'rebate', 'cps', 'cpc', 'cpa',
+    'pid', 'mcid', 'app_key', 'partner', 'partner_id', 'promo', 'promo_code', 'from',
+    'track', 'tracking', 'tracker', 'channel_id', 'ouid', 'click_id', 'invite', 'kol',
+    'agent', 'broker', 'utm_source', 'utm_campaign', 'utm_medium', 'utm_content', 'utm_term',
+})
+_HARDENED_AFFILIATE_KEY_PREFIXES: tuple[str, ...] = ('utm_', 'aff_', 'partner_', 'promo_', 'track_')
+_HARDENED_AFFILIATE_PATH_RE = re.compile(
+    r'/(?:aff|affiliate|partner|promo|cps|rebate|snipe|scalper|proxy)(?:/|$)',
+    re.IGNORECASE,
+)
+_HARDENED_SNIPING_MARKERS: tuple[str, ...] = (
+    '代抢', '抢票', '代约', '代拍', '黄牛', '代付', '加价', '内部通道', 'vip通道', '包进', '包票',
+    '免预约通道', '第三方代订',
+    'sniping', 'ticket_snipe', 'scalper', 'proxy_book', 'proxy_pay', 'paid_queue',
+    'skip_the_line_agent', 'guaranteed_ticket_agent', 'third_party_reseller',
+)
+_HARDENED_COMMISSION_TEXT_MARKERS: tuple[str, ...] = ('返佣', '高佣', '分佣', 'rebate', 'commission')
+_HARDENED_PAREN_CHARS_RE = re.compile(r'[()（）]')
+_HARDENED_PAREN_SUFFIX_RE = re.compile(r'[（(][^）)]{1,24}[）)]\s*$')
+_HARDENED_SHARED_HOSTS: frozenset[str] = frozenset({
+    'english.beijing.gov.cn', 'cpc.people.com.cn', 'gov.cn', 'shanghaimuseum.cn', 'shanghaimuseum.net',
+})
+
+
+def _strip_diacritics(text: str) -> str:
+    decomposed = unicodedata.normalize('NFKD', text)
+    return ''.join(ch for ch in decomposed if unicodedata.category(ch) != 'Mn')
+
+
+def _fold_venue_variants(raw_name: str | None) -> tuple[str, ...]:
+    """Produce normalized Traditional->Simplified, parenthetical-unwrapped, and diacritic-folded keys."""
+    if not raw_name or not isinstance(raw_name, str):
+        return ()
+    nfkc = unicodedata.normalize('NFKC', raw_name).translate(_TRAD_TO_SIMP_TABLE)
+    base = ' '.join(nfkc.replace('’', "'").casefold().split()).strip()
+    if not base:
+        return ()
+    if base.startswith('the '):
+        base = base[4:]
+    variants: list[str] = [base]
+    # Unwrap parentheses: "上海博物馆（东馆）" -> "上海博物馆东馆", "shanghai museum (east)" -> "shanghai museum east"
+    unwrapped = ' '.join(_HARDENED_PAREN_CHARS_RE.sub('', base).split()).strip()
+    if unwrapped and unwrapped not in variants:
+        variants.append(unwrapped)
+    # Also try compact CJK join (no spaces inside unwrapped)
+    compact_unwrapped = unwrapped.replace(' ', '')
+    if compact_unwrapped and compact_unwrapped not in variants:
+        variants.append(compact_unwrapped)
+    # Strip trailing parenthetical ONLY when parenthetical is NOT a distinguishing branch qualifier like "人民广场馆" / "people's square"
+    stripped = _HARDENED_PAREN_SUFFIX_RE.sub('', base).strip()
+    if stripped and stripped not in variants and stripped not in ('上海博物馆', '上博', 'shanghai museum'):
+        variants.append(stripped)
+    # Add diacritic-folded forms (e.g., Cité interdite -> cite interdite)
+    for item in list(variants):
+        folded = _strip_diacritics(item)
+        if folded and folded not in variants:
+            variants.append(folded)
+    return tuple(variants)
+
+
+def _hardened_url_has_affiliate_or_sniping(url: str) -> bool:
+    try:
+        parsed = urlparse(url)
+    except ValueError:
+        return True
+    for raw_pair_str in (parsed.query, parsed.fragment):
+        if not raw_pair_str:
+            continue
+        for k, _ in parse_qsl(raw_pair_str, keep_blank_values=True):
+            lk = k.casefold()
+            if lk in _HARDENED_AFFILIATE_PARAM_KEYS or lk.startswith(_HARDENED_AFFILIATE_KEY_PREFIXES):
+                return True
+    if _HARDENED_AFFILIATE_PATH_RE.search(parsed.path or ''):
+        return True
+    decoded = unquote_plus(f'{parsed.path} {parsed.query} {parsed.fragment}').casefold()
+    return any(marker in decoded for marker in _HARDENED_SNIPING_MARKERS)
+
+
+def _hardened_candidate_has_sniping_or_proxy(candidate: VenueChannelCandidate) -> bool:
+    if candidate.offers_sniping or candidate.offers_proxy_pay:
+        return True
+    blob = f'{candidate.provider_id} {candidate.label} {unquote_plus(candidate.url)}'.casefold()
+    return any(marker in blob for marker in _HARDENED_SNIPING_MARKERS)
+
+
+class HardenedOfficialNeutralityGate(OfficialExclusiveNeutralityGate):
+    """Hardened 10/10 official-exclusive gate (P0-3) wrapping `OfficialExclusiveNeutralityGate`.
+
+    Adds Traditional/Simplified folding, parenthetical unwrapping (`上海博物馆（东馆）` -> `上海博物馆东馆`),
+    8-locale (App 7 + web `de`) alias coverage, expanded `?aff=`/`#fragment`/path affiliate stripping,
+    and HTTPS + path-prefix enforcement on shared government/museum hosts.
+    """
+
+    def __init__(self, venues: Sequence[OfficialExclusiveVenue]) -> None:
+        super().__init__(venues)
+        self._alias_index: dict[str, OfficialExclusiveVenue] = {}
+        for v in self._venues:
+            extra = _HARDENED_OFFICIAL_ALIASES.get(v.rule_id, ())
+            for raw_alias in (v.name_zh, v.name_en, *v.aliases, *extra):
+                for key in _fold_venue_variants(raw_alias):
+                    self._alias_index.setdefault(key, v)
+
+    @classmethod
+    def from_base(cls, base: OfficialExclusiveNeutralityGate) -> 'HardenedOfficialNeutralityGate':
+        return cls(base.venues)
+
+    def match(
+        self,
+        *,
+        rule_id: str | None = None,
+        canonical_id: str | None = None,
+        name: str | None = None,
+        names: Sequence[str | None] = (),
+        destination_url: str | None = None,
+        urls: Sequence[str | None] = (),
+    ) -> OfficialExclusiveVenue | None:
+        # Step 1: Authoritative rule_id / canonical_id match
+        if rule_id or canonical_id:
+            hit = super().match(rule_id=rule_id, canonical_id=canonical_id)
+            if hit is not None:
+                return hit
+        # Step 2: Name / multilingual / Traditional / parenthetical-unwrapped alias match BEFORE URL fallback!
+        # (Prevents untrusted candidate URLs from another venue from hijacking the venue match.)
+        if name or names:
+            hit = super().match(name=name, names=names)
+            if hit is not None:
+                return hit
+            for candidate_name in (name, *names):
+                if isinstance(candidate_name, str) and candidate_name.strip():
+                    for key in _fold_venue_variants(candidate_name):
+                        found = self._alias_index.get(key)
+                        if found is not None:
+                            return found
+        # Step 3: URL fallback only when no rule_id/canonical_id/name matched
+        if destination_url or urls:
+            return super().match(destination_url=destination_url, urls=urls)
+        return None
+
+    def evaluate_channels(
+        self,
+        *,
+        rule_id: str | None = None,
+        canonical_id: str | None = None,
+        name: str | None = None,
+        names: Sequence[str | None] = (),
+        urls: Sequence[str | None] = (),
+        candidates: Sequence[VenueChannelCandidate] = (),
+        sold_out: bool = False,
+    ) -> NeutralChannelDecision:
+        # Match entity identity (id + names + entity official urls) FIRST; only fall back to candidate URLs if unresolved!
+        venue = self.match(
+            rule_id=rule_id,
+            canonical_id=canonical_id,
+            name=name,
+            names=names,
+            urls=urls,
+        )
+        if venue is None:
+            cand_urls = tuple(c.url for c in candidates if c.url)
+            if cand_urls:
+                venue = self.match(urls=cand_urls)
+        if venue is None:
+            kept: list[VenueChannelCandidate] = []
+            blocked: list[tuple[str, str]] = []
+            for cand in candidates:
+                if _hardened_candidate_has_sniping_or_proxy(cand):
+                    blocked.append((cand.provider_id, 'FORBIDDEN_SNIPING_OR_PROXY_PAY'))
+                else:
+                    kept.append(cand)
+            kept.sort(key=lambda c: (not c.is_official, -c.base_rank_score, c.provider_id))
+            return NeutralChannelDecision(
+                venue_id=rule_id or canonical_id or (name or 'unknown'),
+                official_exclusive=False,
+                allowed_channels=tuple(kept),
+                blocked_candidates=tuple(blocked),
+                commission_influence=0.0,
+            )
+
+        blocked_list: list[tuple[str, str]] = []
+        for cand in candidates:
+            parsed = urlparse(cand.url)
+            chost = (parsed.hostname or '').casefold()
+            if chost.startswith('www.'):
+                chost = chost[4:]
+            cpath = (parsed.path or '/').casefold()
+            cand_label_blob = f'{cand.provider_id} {cand.label}'.casefold()
+            if _hardened_candidate_has_sniping_or_proxy(cand):
+                blocked_list.append((cand.provider_id, 'FORBIDDEN_SNIPING_OR_PROXY_PAY'))
+            elif _hardened_url_has_affiliate_or_sniping(cand.url) or any(
+                m in cand_label_blob for m in _HARDENED_COMMISSION_TEXT_MARKERS
+            ):
+                blocked_list.append((cand.provider_id, 'FORBIDDEN_AFFILIATE_OR_COMMISSION_PARAM'))
+            elif parsed.scheme.casefold() != 'https':
+                blocked_list.append((cand.provider_id, 'NON_HTTPS_URL_BLOCKED'))
+            elif not cand.is_official or cand.commission_rate > 0.0:
+                blocked_list.append((cand.provider_id, 'OFFICIAL_EXCLUSIVE_THIRD_PARTY_BLOCKED'))
+            elif chost not in venue.allowed_official_hosts:
+                blocked_list.append((cand.provider_id, 'NON_OFFICIAL_HOST_BLOCKED'))
+            elif chost in _HARDENED_SHARED_HOSTS or chost not in venue.exclusive_hosts:
+                # Shared government/museum hosts MUST match exact official URL path prefix!
+                if not any(chost == p_host and cpath.startswith(p_path) for p_host, p_path in venue.official_url_prefixes):
+                    blocked_list.append((cand.provider_id, 'NON_OFFICIAL_SHARED_HOST_PATH_BLOCKED'))
+
+        official_only = VenueChannelCandidate(
+            provider_id='official',
+            url=venue.official_url,
+            label=venue.official_channel_name_zh,
+            is_official=True,
+            commission_rate=0.0,
+            offers_sniping=False,
+            offers_proxy_pay=False,
+            base_rank_score=1.0,
+        )
+        guidance_zh: str | None = None
+        guidance_en: str | None = None
+        if sold_out:
+            release_hint_zh = f'（每日 {venue.release_time} 放票）' if venue.release_time else ''
+            release_hint_en = f' (daily release at {venue.release_time})' if venue.release_time else ''
+            guidance_zh = (
+                f'{venue.name_zh}仅限官方渠道实名预约{release_hint_zh}，售罄时请仅关注官方退票回流或改选同城其他已核场馆，'
+                '切勿使用第三方代抢、代付或黄牛渠道。'
+            )
+            guidance_en = (
+                f'{venue.name_en} is official-channel only{release_hint_en}. If sold out, watch only official '
+                'returns or choose another verified venue in the same city; never use third-party sniping or proxy pay.'
+            )
+        return NeutralChannelDecision(
+            venue_id=venue.rule_id,
+            official_exclusive=True,
+            allowed_channels=(official_only,),
+            blocked_candidates=tuple(blocked_list),
+            commission_influence=0.0,
+            sold_out_guidance_zh=guidance_zh,
+            sold_out_guidance_en=guidance_en,
+        )
 
 # Closed localized safety & dietary notices (never raw untrusted user/model text!)
 _ALLERGY_CARD_NOTICES: Mapping[str, str] = {
@@ -370,6 +740,7 @@ class OfficialBookingMeta:
     window_days: int | None = None
     release_time: str | None = None
     passport_accepted: str | None = None
+    needs_passport: bool = False
 
 
 @dataclass(frozen=True)
@@ -515,9 +886,11 @@ def get_tier1_catalog(
                 return cached[1]
 
     registry = CanonicalGeoRegistry.load_default(places_dir=places_dir, city_boxes_path=city_boxes_path)
-    official_gate = OfficialExclusiveNeutralityGate.load_default(
-        booking_rules_path=booking_rules_path,
-        registry=registry,
+    official_gate = HardenedOfficialNeutralityGate.from_base(
+        OfficialExclusiveNeutralityGate.load_default(
+            booking_rules_path=booking_rules_path,
+            registry=registry,
+        )
     )
     rules_by_id = _load_booking_rules_by_id(booking_rules_path)
 
@@ -550,11 +923,18 @@ def get_tier1_catalog(
                 names=(entity.name_zh, entity.name_en, *entity.aliases),
                 urls=(entity.official_url,) if entity.official_url else (),
             )
-            booking_required = bool(ticket.get('booking') in ('required', True))
+            booking_required = bool(
+                ticket.get('booking') in ('required', True)
+                or raw.get('booking') == 'required'
+            )
+            needs_passport = bool(
+                ticket.get('passport_required') is True
+                or raw.get('needs_passport') is True
+            )
             window_days: int | None = None
             release_time: str | None = None
             passport_accepted: str | None = (
-                'accepted' if ticket.get('passport_required') is True else None
+                'accepted' if needs_passport else None
             )
             official_url = entity.official_url or (
                 str(ticket.get('booking_url')).strip() if ticket.get('booking_url') else None
@@ -569,6 +949,8 @@ def get_tier1_catalog(
                 window_days = matched_excl.window_days
                 release_time = matched_excl.release_time
                 passport_accepted = rule.get('passport')
+                if passport_accepted == 'accepted':
+                    needs_passport = True
                 official_url = matched_excl.official_url
 
             mobility_level, wheelchair_ok = _classify_mobility_barrier(
@@ -647,6 +1029,7 @@ def get_tier1_catalog(
                     window_days=window_days,
                     release_time=release_time,
                     passport_accepted=passport_accepted,
+                    needs_passport=needs_passport,
                 ),
                 quality_score=_compute_intrinsic_quality_score(raw, entity),
                 search_tags=frozenset(tags),
@@ -721,6 +1104,8 @@ class PaceProfile:
             raise ValueError(f'stops_per_day must be int in 1..5, got {self.stops_per_day!r}')
         if not self.preferred_slots or any(s not in ALLOWED_SLOTS for s in self.preferred_slots):
             raise ValueError(f'preferred_slots must be non-empty subset of {sorted(ALLOWED_SLOTS)}')
+        if len(set(self.preferred_slots)) != len(self.preferred_slots):
+            raise ValueError(f'preferred_slots must not contain duplicate slots: {self.preferred_slots!r}')
 
     @classmethod
     def for_level(cls, level: PaceLevel, *, include_dining: bool = True) -> 'PaceProfile':
@@ -795,7 +1180,11 @@ def extract_pace_profile_from_source(
             include_dining = source['include_dining']
         raw_slots = source.get('preferred_slots')
         if isinstance(raw_slots, (list, tuple)):
-            clean_slots = tuple(s for s in raw_slots if isinstance(s, str) and s in ('morning', 'afternoon', 'evening', 'night'))
+            clean_slots = tuple(
+                dict.fromkeys(
+                    s for s in raw_slots if isinstance(s, str) and s in ('morning', 'afternoon', 'evening', 'night')
+                )
+            )
             if clean_slots:
                 preferred_slots = clean_slots
         if level is None and isinstance(source.get('prompt'), str):
@@ -814,12 +1203,14 @@ def extract_pace_profile_from_source(
 
 
 def _detect_pace_level_from_text(text: str) -> PaceLevel | None:
+    """Detect pace across App 7 locales + German using word-boundary regexes (Latin/Cyrillic) & CJK terms."""
     lowered = text.casefold()
     # Deterministic precedence: relaxed -> packed -> balanced
     for candidate in ('relaxed', 'packed', 'balanced'):
-        for kw in _PACE_EXTRACTION_LEXICON[candidate]:
-            if kw in lowered:
-                return candidate  # type: ignore[return-value]
+        if any(kw in lowered for kw in _PACE_CJK_LEXICON[candidate]):
+            return candidate  # type: ignore[return-value]
+        if _PACE_WORD_BOUNDARY_PATTERNS[candidate].search(text):
+            return candidate  # type: ignore[return-value]
     return None
 
 
@@ -1268,6 +1659,10 @@ class AmapPoiRecord:
     hub_type: str | None = None
     poi_epoch: str = 'amap-poi2.1'
 
+    def __post_init__(self) -> None:
+        if not isinstance(self.amap_id, str) or not OPAQUE_ID_PATTERN.fullmatch(self.amap_id.strip()):
+            raise ValueError(f'amap_id must be a compact opaque identifier matching OPAQUE_ID_PATTERN, got {self.amap_id!r}')
+
     def to_tier2_input(self) -> Tier2AmapPoiInput:
         return Tier2AmapPoiInput(
             amap_id=self.amap_id,
@@ -1332,6 +1727,7 @@ class Tier2MeteredAmapClient:
         queries: Sequence[tuple[str, str, str | None]],  # (city_key, keyword, region_adcode)
         base_registry: CanonicalGeoRegistry,
         official_gate: OfficialExclusiveNeutralityGate,
+        booking_rules_by_id: Mapping[str, Mapping[str, Any]] | None = None,
         telemetry: TurnTelemetryTracker | None = None,
         page_size: int = 10,
         receipts_sink: list[BudgetReceipt] | None = None,
@@ -1432,14 +1828,39 @@ class Tier2MeteredAmapClient:
         if first_error is not None:
             raise first_error
 
-        # Deterministic merge order by (query_index, amap_id)
+        # Deterministic merge order by (query_index, amap_id) + strict amap_id & outer-box anti-collision (P1-2, P2-3)
         unique_records: dict[str, AmapPoiRecord] = {}
         for idx in sorted(batch_results.keys()):
             for poi in sorted(batch_results[idx].pois, key=lambda p: p.amap_id):
+                if not isinstance(poi.amap_id, str) or not OPAQUE_ID_PATTERN.fullmatch(poi.amap_id.strip()):
+                    raise ValueError(f'invalid Tier 2 amap_id format: {poi.amap_id!r}')
+                poi_city_key, _ = derive_admin_parent_chain(poi.adcode)
+                if (
+                    not isinstance(poi.lat, (int, float)) or isinstance(poi.lat, bool) or not math.isfinite(float(poi.lat))
+                    or not isinstance(poi.lng, (int, float)) or isinstance(poi.lng, bool) or not math.isfinite(float(poi.lng))
+                ):
+                    raise ValueError(f'Tier 2 Amap POI {poi.amap_id} requires finite numeric (lat, lng)')
+                # P2-3: Unboxed Tier 2 cities must NOT collide with any different-province known city's outer bbox
+                # (e.g., Beijing Badaling coords 40.35, 116.01 spoofing Huangshan CN_341000!)
+                if base_registry.city_box(poi_city_key) is None:
+                    poi_prov = poi_city_key[3:5]
+                    f_lat, f_lng = float(poi.lat), float(poi.lng)
+                    for other_key, (b_min_lat, b_max_lat, b_min_lng, b_max_lng) in base_registry._city_boxes.items():
+                        if other_key != poi_city_key and other_key[3:5] != poi_prov:
+                            if (b_min_lat <= f_lat <= b_max_lat) and (b_min_lng <= f_lng <= b_max_lng):
+                                raise ValueError(
+                                    f'Unboxed Tier 2 Amap POI {poi.amap_id} ({poi_city_key}) coordinates '
+                                    f'({f_lat}, {f_lng}) collide with outer city bbox of {other_key}'
+                                )
                 unique_records.setdefault(poi.amap_id, poi)
 
         tier2_inputs = [rec.to_tier2_input() for rec in unique_records.values()]
         scoped_registry = base_registry.with_tier2_amap_pois(tier2_inputs)
+        rules_map = (
+            booking_rules_by_id
+            if booking_rules_by_id is not None
+            else (_load_booking_rules_by_id(BOOKING_RULES_PATH) if BOOKING_RULES_PATH.is_file() else {})
+        )
 
         wrapped_records: dict[str, Tier1PlaceRecord] = {}
         for amap_id, poi in unique_records.items():
@@ -1454,6 +1875,19 @@ class Tier2MeteredAmapClient:
                 names=(ent.name_zh, ent.name_en, *ent.aliases),
                 urls=(ent.official_url,) if ent.official_url else (),
             )
+            booking_req = matched_excl is not None
+            passport_acc: str | None = None
+            needs_passport = False
+            if matched_excl is not None:
+                # P1-2: Merge authoritative booking-rules.v1.json closed_weekdays/passport/requirement for Tier 2!
+                rule = rules_map.get(matched_excl.rule_id, {})
+                for wd_name in (rule.get('closed_weekdays') or ()):
+                    iso_d = _WEEKDAY_NAME_TO_ISO.get(str(wd_name).casefold())
+                    if iso_d is not None:
+                        closed.add(iso_d)
+                booking_req = rule.get('requirement') == 'required'
+                passport_acc = rule.get('passport')
+                needs_passport = passport_acc == 'accepted'
             if poi.wheelchair_accessible is False:
                 mob_level: MobilityBarrierLevel = 'high_steps_or_climb'
                 wc_ok: bool | None = False
@@ -1496,9 +1930,11 @@ class Tier2MeteredAmapClient:
                     official_exclusive=matched_excl is not None,
                     rule_id=matched_excl.rule_id if matched_excl is not None else None,
                     official_url=matched_excl.official_url if matched_excl is not None else ent.official_url,
-                    booking_required=matched_excl is not None,
+                    booking_required=booking_req,
                     window_days=matched_excl.window_days if matched_excl is not None else None,
                     release_time=matched_excl.release_time if matched_excl is not None else None,
+                    passport_accepted=passport_acc,
+                    needs_passport=needs_passport,
                 ),
                 quality_score=82.0,
                 search_tags=frozenset(
@@ -2074,6 +2510,24 @@ class DualTrackPlanner:
                     )
                 continue
 
+            # P0-2: Strict node.kind <-> rec.category enforcement (blocks mounting dining as visit!)
+            allowed_cats = _ALLOWED_CATEGORIES_FOR_NODE_KIND.get(node.kind, frozenset())
+            if rec.category not in allowed_cats:
+                violations.append(
+                    GeoViolation(
+                        code='NODE_KIND_CATEGORY_MISMATCH',
+                        day=node.day,
+                        leg_no=leg.leg_no,
+                        node_id=node.node_id,
+                        canonical_id=node.canonical_id,
+                        detail=(
+                            f'Node kind {node.kind!r} cannot mount entity {node.canonical_id!r} '
+                            f'of category {rec.category!r} (allowed: {sorted(allowed_cats)}).'
+                        ),
+                    )
+                )
+                continue
+
             iso_wd = _day_iso_weekday(request.start_date, node.day)
             ok, reason = _passes_hard_safety_and_schedule(
                 rec,
@@ -2082,7 +2536,7 @@ class DualTrackPlanner:
                 slot=node.slot,
                 constraints=request.safety_constraints,
                 exclude_ids=request.exclude_ids,
-                is_dining_slot=(node.kind == 'dining'),
+                is_dining_slot=(node.kind == 'dining' or rec.category == 'food'),
             )
             if not ok and reason is not None:
                 violations.append(
@@ -2108,6 +2562,184 @@ class DualTrackPlanner:
                             detail=f'Leg {leg.leg_no} day {d} has zero verified playable nodes.',
                         )
                     )
+
+        # P2-3: multi_leg mode MUST include a verified intercity transit node between every adjacent leg pair!
+        if request.mode == 'multi_leg' and len(legs) > 1:
+            transit_pairs = {
+                (n.from_leg_no, n.to_leg_no)
+                for n in nodes
+                if n.kind == 'transit' and n.from_leg_no is not None and n.to_leg_no is not None
+            }
+            for idx in range(len(legs) - 1):
+                src_no, dst_no = legs[idx].leg_no, legs[idx + 1].leg_no
+                if (src_no, dst_no) not in transit_pairs:
+                    violations.append(
+                        GeoViolation(
+                            code='MISSING_INTERCITY_TRANSIT',
+                            leg_no=src_no,
+                            detail=f'multi_leg plan missing required intercity transit node between leg {src_no} and leg {dst_no}.',
+                        )
+                    )
+        return violations
+
+    def _build_hard_filtered_render_registry(
+        self,
+        *,
+        request: DualTrackPlanRequest,
+        legs: tuple[PlanLegSpec, ...],
+        nodes: tuple[PlanNodeSpec, ...],
+        record_pool: Mapping[str, Tier1PlaceRecord],
+        scoped_registry: CanonicalGeoRegistry,
+    ) -> CanonicalGeoRegistry:
+        """P0-1: Construct a hard-constraint-filtered registry for `validate_plan_projection`.
+
+        Preserves every entity directly referenced by `nodes` (so cross-city/constraint violations on
+        scheduled nodes are still accurately diagnosed) while strictly filtering all OTHER catalog
+        entities so `render_verified_plan`'s `alternatives` / `share_card` / `emittable_blocks`
+        can NEVER leak excluded, wheelchair-inaccessible, dietary-conflicting, or all-day-closed venues!
+        """
+        referenced_ids: set[str] = set()
+        for n in nodes:
+            if n.canonical_id:
+                referenced_ids.add(n.canonical_id)
+            if n.from_canonical_id:
+                referenced_ids.add(n.from_canonical_id)
+            if n.to_canonical_id:
+                referenced_ids.add(n.to_canonical_id)
+            referenced_ids.update(n.compare_canonical_ids)
+
+        weekdays_by_city: dict[str, set[int]] = {}
+        if request.start_date is not None:
+            for leg in legs:
+                wds = weekdays_by_city.setdefault(leg.city_key, set())
+                for d in leg.days:
+                    wd = _day_iso_weekday(request.start_date, d)
+                    if wd is not None:
+                        wds.add(wd)
+
+        filtered_entities: dict[str, CanonicalGeoEntity] = {}
+        for cid, ent in scoped_registry._entities.items():
+            if cid in referenced_ids:
+                filtered_entities[cid] = ent
+                continue
+            if cid in request.exclude_ids:
+                continue
+            rec = record_pool.get(cid) or self._catalog.get(cid)
+            if rec is None:
+                continue
+            if request.safety_constraints.wheelchair_required and rec.mobility_barrier_level == 'high_steps_or_climb':
+                continue
+            if rec.category == 'food':
+                ok_food, _ = _passes_hard_safety_and_schedule(
+                    rec,
+                    target_city_key=ent.city_key,
+                    iso_weekday=None,
+                    slot='lunch' if 'lunch' in rec.open_slots else next(iter(rec.open_slots), 'lunch'),
+                    constraints=request.safety_constraints,
+                    exclude_ids=request.exclude_ids,
+                    is_dining_slot=True,
+                )
+                if not ok_food:
+                    continue
+            city_wds = weekdays_by_city.get(ent.city_key)
+            if city_wds and all(not rec.is_open_on_weekday(wd) for wd in city_wds):
+                continue
+            filtered_entities[cid] = ent
+
+        return CanonicalGeoRegistry(
+            entities=filtered_entities,
+            city_boxes=scoped_registry._city_boxes,
+            geo_version=scoped_registry.geo_version,
+            core_city_boxes=scoped_registry._core_city_boxes,
+        )
+
+    def _audit_rendered_hard_constraints_and_thoughts(
+        self,
+        *,
+        request: DualTrackPlanRequest,
+        legs: tuple[PlanLegSpec, ...],
+        rendered: VerifiedPlanRender,
+        record_pool: Mapping[str, Tier1PlaceRecord],
+        safety_notices: Sequence[str],
+    ) -> list[GeoViolation]:
+        """Defense-in-depth post-render audit over ALL 6 surfaces (P0-1 + P1-4 hidden thought scan)."""
+        violations: list[GeoViolation] = []
+        weekdays_by_city: dict[str, set[int]] = {}
+        if request.start_date is not None:
+            for leg in legs:
+                wds = weekdays_by_city.setdefault(leg.city_key, set())
+                for d in leg.days:
+                    wd = _day_iso_weekday(request.start_date, d)
+                    if wd is not None:
+                        wds.add(wd)
+
+        all_rendered_ids = (
+            set(rendered.verified_entity_ids)
+            | {a['canonical_id'] for a in rendered.alternatives}
+            | {s['canonical_id'] for s in rendered.share_card.get('stops', ())}
+            | set(rendered.share_card.get('alternatives', ()))
+            | {s['canonical_id'] for s in rendered.offline_card.get('stops', ())}
+        )
+        for cid in sorted(all_rendered_ids):
+            if cid in request.exclude_ids:
+                violations.append(
+                    GeoViolation(
+                        code='EXCLUDED_ENTITY_RENDER_LEAK',
+                        canonical_id=cid,
+                        detail=f'Excluded entity {cid!r} leaked into rendered surfaces.',
+                    )
+                )
+                continue
+            rec = record_pool.get(cid) or self._catalog.get(cid)
+            if rec is None:
+                continue
+            if request.safety_constraints.wheelchair_required and rec.mobility_barrier_level == 'high_steps_or_climb':
+                violations.append(
+                    GeoViolation(
+                        code='WHEELCHAIR_BARRIER_RENDER_LEAK',
+                        canonical_id=cid,
+                        detail=f'Wheelchair-excluded entity {cid!r} leaked into rendered surfaces.',
+                    )
+                )
+            if rec.category == 'food':
+                ok_f, reason = _passes_hard_safety_and_schedule(
+                    rec,
+                    target_city_key=rec.city_key,
+                    iso_weekday=None,
+                    slot='lunch' if 'lunch' in rec.open_slots else next(iter(rec.open_slots), 'lunch'),
+                    constraints=request.safety_constraints,
+                    exclude_ids=request.exclude_ids,
+                    is_dining_slot=True,
+                )
+                if not ok_f:
+                    violations.append(
+                        GeoViolation(
+                            code=f'DIETARY_RENDER_LEAK_{reason or "VIOLATION"}',
+                            canonical_id=cid,
+                            detail=f'Dietary-conflicting food entity {cid!r} leaked into rendered surfaces.',
+                        )
+                    )
+            city_wds = weekdays_by_city.get(rec.city_key)
+            if request.mode != 'compare' and city_wds and all(not rec.is_open_on_weekday(wd) for wd in city_wds):
+                violations.append(
+                    GeoViolation(
+                        code='CLOSED_ENTITY_RENDER_LEAK',
+                        canonical_id=cid,
+                        detail=f'Closed entity {cid!r} leaked into rendered surfaces.',
+                    )
+                )
+
+        # P1-4: Scan ALL 6 rendered surfaces + safety notices for hidden thinking leakage!
+        for surface in (*rendered.all_rendered_text_surfaces(), *safety_notices):
+            leaks = contains_hidden_thought_marker(surface)
+            if leaks:
+                violations.append(
+                    GeoViolation(
+                        code='HIDDEN_THOUGHT_LEAKAGE',
+                        detail=f'Hidden thought marker leaked into rendered surface: {leaks}',
+                    )
+                )
+                break
         return violations
 
     def _build_safety_notices(
@@ -2135,8 +2767,10 @@ class DualTrackPlanner:
         budget_receipts: Sequence[BudgetReceipt],
         tracker: TurnTelemetryTracker,
         compact_vector: str | None = None,
+        defer_telemetry_emit: bool = False,
     ) -> DualTrackPlanResult:
-        tracker.record_event('stop', verified=False)
+        if not defer_telemetry_emit:
+            tracker.record_event('stop', verified=False)
         record = tracker.finalize(outcome='verification_failed')
         return DualTrackPlanResult(
             plan_id=request.plan_id,
@@ -2165,6 +2799,7 @@ class DualTrackPlanner:
         request: DualTrackPlanRequest,
         *,
         telemetry: TurnTelemetryTracker | None = None,
+        _defer_telemetry_emit: bool = False,
     ) -> DualTrackPlanResult:
         """Execute dual-track planning strictly under `VERIFY_BEFORE_EMIT` (whole-plan atomic gate)."""
         pace = extract_pace_profile_from_source(request.pace)
@@ -2187,6 +2822,7 @@ class DualTrackPlanner:
                 violations=(GeoViolation(code='EMPTY_LEGS', detail='Plan must declare at least one leg.'),),
                 budget_receipts=(),
                 tracker=tracker,
+                defer_telemetry_emit=_defer_telemetry_emit,
             )
 
         # Normalize leg specs early
@@ -2201,6 +2837,7 @@ class DualTrackPlanner:
                 violations=(GeoViolation(code='INVALID_LEG_CITY_KEY', detail=str(exc)),),
                 budget_receipts=(),
                 tracker=tracker,
+                defer_telemetry_emit=_defer_telemetry_emit,
             )
 
         scoped_registry: CanonicalGeoRegistry = self._catalog.registry
@@ -2228,6 +2865,7 @@ class DualTrackPlanner:
                     ),
                     budget_receipts=(),
                     tracker=tracker,
+                    defer_telemetry_emit=_defer_telemetry_emit,
                 )
             if self._amap_port is None:
                 return self._fail_closed_result(
@@ -2243,6 +2881,7 @@ class DualTrackPlanner:
                     ),
                     budget_receipts=(),
                     tracker=tracker,
+                    defer_telemetry_emit=_defer_telemetry_emit,
                 )
 
             amap_queries: list[tuple[str, str, str | None]] = []
@@ -2250,11 +2889,29 @@ class DualTrackPlanner:
                 if raw_leg.custom_queries:
                     for q in raw_leg.custom_queries:
                         amap_queries.append((norm_leg.city_key, q, raw_leg.region_adcode))
-                elif not self._catalog.has_city(norm_leg.city_key):
+                elif request.force_tier2 or not self._catalog.has_city(norm_leg.city_key):
+                    # P1-2: force_tier2=True MUST genuinely execute metered Amap queries (never silently 0-call Tier 1!)
                     amap_queries.append((norm_leg.city_key, '景点', raw_leg.region_adcode))
                     amap_queries.append((norm_leg.city_key, '美食', raw_leg.region_adcode))
                     if len(legs) > 1:
                         amap_queries.append((norm_leg.city_key, '火车站', raw_leg.region_adcode))
+
+            if not amap_queries:
+                return self._fail_closed_result(
+                    request=request,
+                    track=track,
+                    pace=pace,
+                    geo_version=scoped_registry.geo_version,
+                    violations=(
+                        GeoViolation(
+                            code='TIER2_EMPTY_QUERIES',
+                            detail='Tier 2 track requires at least one metered Amap POI query; silent Tier 1 fallback forbidden.',
+                        ),
+                    ),
+                    budget_receipts=budget_receipts,
+                    tracker=tracker,
+                    defer_telemetry_emit=_defer_telemetry_emit,
+                )
 
             client = Tier2MeteredAmapClient(port=self._amap_port, budget_gate=self._budget_gate)
             try:
@@ -2282,6 +2939,7 @@ class DualTrackPlanner:
                     ),
                     budget_receipts=budget_receipts,
                     tracker=tracker,
+                    defer_telemetry_emit=_defer_telemetry_emit,
                 )
             except (AmapLookupError, SupplierStreamBrokenError, ValueError) as exc:
                 return self._fail_closed_result(
@@ -2298,6 +2956,7 @@ class DualTrackPlanner:
                     ),
                     budget_receipts=budget_receipts,
                     tracker=tracker,
+                    defer_telemetry_emit=_defer_telemetry_emit,
                 )
 
         # 2. Build deterministic hard-filtered & soft-ranked shortlists
@@ -2352,6 +3011,7 @@ class DualTrackPlanner:
                     ),
                     budget_receipts=budget_receipts,
                     tracker=tracker,
+                    defer_telemetry_emit=_defer_telemetry_emit,
                 )
             except CompactVectorDecodeError as exc:
                 return self._fail_closed_result(
@@ -2362,18 +3022,44 @@ class DualTrackPlanner:
                     violations=(GeoViolation(code='COMPACT_VECTOR_INVALID', detail=str(exc)),),
                     budget_receipts=budget_receipts,
                     tracker=tracker,
+                    defer_telemetry_emit=_defer_telemetry_emit,
+                )
+            except Exception as exc:
+                # P1-1: Never let TimeoutError/RuntimeError from selector_port crash unguarded; fail closed!
+                return self._fail_closed_result(
+                    request=request,
+                    track=track,
+                    pace=pace,
+                    geo_version=scoped_registry.geo_version,
+                    violations=(GeoViolation(code='SELECTOR_PORT_FAILED', detail=f'{type(exc).__name__}: {exc}'),),
+                    budget_receipts=budget_receipts,
+                    tracker=tracker,
+                    defer_telemetry_emit=_defer_telemetry_emit,
                 )
         else:
-            vec, candidate_nodes, solver_violations, extra_notices = self._solve_deterministic_local(
-                request=request,
-                legs=legs,
-                pace=pace,
-                shortlists=shortlists,
-                record_pool=record_pool,
-                scoped_registry=scoped_registry,
-            )
-            if vec is not None:
-                compact_vector_str = encode_compact_vector(vec)
+            try:
+                vec, candidate_nodes, solver_violations, extra_notices = self._solve_deterministic_local(
+                    request=request,
+                    legs=legs,
+                    pace=pace,
+                    shortlists=shortlists,
+                    record_pool=record_pool,
+                    scoped_registry=scoped_registry,
+                )
+                if vec is not None:
+                    compact_vector_str = encode_compact_vector(vec)
+            except CompactVectorDecodeError as exc:
+                # P1-1: Catch unverified train numbers / >120-token overflow as clean fail-closed result!
+                return self._fail_closed_result(
+                    request=request,
+                    track=track,
+                    pace=pace,
+                    geo_version=scoped_registry.geo_version,
+                    violations=(GeoViolation(code='COMPACT_VECTOR_INVALID', detail=str(exc)),),
+                    budget_receipts=budget_receipts,
+                    tracker=tracker,
+                    defer_telemetry_emit=_defer_telemetry_emit,
+                )
 
         if solver_violations:
             return self._fail_closed_result(
@@ -2385,10 +3071,20 @@ class DualTrackPlanner:
                 budget_receipts=budget_receipts,
                 tracker=tracker,
                 compact_vector=compact_vector_str,
+                defer_telemetry_emit=_defer_telemetry_emit,
             )
 
         # 4. Whole-plan atomic VERIFY_BEFORE_EMIT validation across ALL days & legs!
+        safety_notices = self._build_safety_notices(request=request, extra_notices=extra_notices)
         with tracker.segment('verify'):
+            # P0-1: Hard-constraint-filtered render registry prevents unsafe/excluded leakage into alternatives/share_card!
+            render_registry = self._build_hard_filtered_render_registry(
+                request=request,
+                legs=legs,
+                nodes=candidate_nodes,
+                record_pool=record_pool,
+                scoped_registry=scoped_registry,
+            )
             proposal = PlanProjectionRequest(
                 plan_id=request.plan_id,
                 mode=request.mode,
@@ -2401,7 +3097,7 @@ class DualTrackPlanner:
             )
             geo_validation: PlanValidationResult = validate_plan_projection(
                 proposal,
-                scoped_registry,
+                render_registry,
                 official_gate=self._catalog.official_gate,
             )
             planner_violations = self._verify_cross_day_and_safety_invariants(
@@ -2411,7 +3107,16 @@ class DualTrackPlanner:
                 record_pool=record_pool,
                 scoped_registry=scoped_registry,
             )
-            all_violations = (*geo_validation.violations, *planner_violations)
+            post_render_violations: list[GeoViolation] = []
+            if geo_validation.verified and geo_validation.rendered is not None:
+                post_render_violations = self._audit_rendered_hard_constraints_and_thoughts(
+                    request=request,
+                    legs=legs,
+                    rendered=geo_validation.rendered,
+                    record_pool=record_pool,
+                    safety_notices=safety_notices,
+                )
+            all_violations = (*geo_validation.violations, *planner_violations, *post_render_violations)
 
         if all_violations or not geo_validation.verified or geo_validation.rendered is None:
             return self._fail_closed_result(
@@ -2423,10 +3128,10 @@ class DualTrackPlanner:
                 budget_receipts=budget_receipts,
                 tracker=tracker,
                 compact_vector=compact_vector_str,
+                defer_telemetry_emit=_defer_telemetry_emit,
             )
 
         # 5. Single-Source Verified Emission (ALL 6 surfaces rendered from the exact same verified object set!)
-        safety_notices = self._build_safety_notices(request=request, extra_notices=extra_notices)
         enriched_blocks: list[dict[str, Any]] = []
         for blk in geo_validation.emittable_blocks:
             block_copy = dict(blk)
@@ -2440,14 +3145,15 @@ class DualTrackPlanner:
                 block_copy['allergy_check_card_required'] = True
             enriched_blocks.append(block_copy)
 
-        tracker.record_event(
-            'verified_block',
-            verified=True,
-            tombstone=False,
-            provenance_complete=True,
-            text=geo_validation.rendered.title,
-        )
-        tracker.record_event('end', verified=True)
+        if not _defer_telemetry_emit:
+            tracker.record_event(
+                'verified_block',
+                verified=True,
+                tombstone=False,
+                provenance_complete=True,
+                text=geo_validation.rendered.title,
+            )
+            tracker.record_event('end', verified=True)
         record = tracker.finalize(outcome='verified')
 
         return DualTrackPlanResult(
@@ -2488,48 +3194,145 @@ class DualTrackPlanner:
     ) -> tuple[DualTrackPlanResult, list[StoredTurnEvent]]:
         """Execute dual-track planning and bridge strictly verified output into `V4TurnEngine`.
 
+        P1-1 boundary guarantees:
         - Optional honest `status` event is emitted BEFORE planning (never counts toward `T_useful`).
-        - On ANY failure (Day 3 violation, supplier drop, budget denial), emits ONLY terminal `stop`
-          with `verified_block_count == 0` and `t_useful_ms is None` (Case #24).
+        - Records `T_useful` on `tracker` ONLY after `V4TurnEngine` genuinely commits a non-fenced,
+          non-tombstone `verified_block` (`provenance_complete=True` & zero denied-root hits).
+        - On `DispatchBlockedError` or ANY emission failure, guarantees a fallback terminal `'stop'`
+          so the turn NEVER remains dangling with `terminal=False`, and returns a fail-closed result.
         """
+        track = self.select_track(request)
         tracker = TurnTelemetryTracker(
             turn_id=turn_id,
             region=request.region,
-            intent='tier1_plan' if self.select_track(request) == 'tier1_curated' else 'tier2_long_tail',
-            track=self.select_track(request),
+            intent='tier1_plan' if track == 'tier1_curated' else 'tier2_long_tail',
+            track=track,
             mono_ns_clock=self._mono_ns_clock,
         )
         emitted: list[StoredTurnEvent] = []
+        item_roots = frozenset(item_root_ids)
+        rank_roots = frozenset(rank_root_ids)
+
+        def _fallback_stop_turn(reason_code: str, detail: str) -> None:
+            try:
+                stop_ev = engine.append_event(
+                    scope,
+                    turn_id,
+                    'stop',
+                    {
+                        'outcome': 'dispatch_blocked',
+                        'verified': False,
+                        'verified_block_count': 0,
+                        'violation_codes': [reason_code],
+                        'detail': detail,
+                    },
+                    require_epoch_match=False,
+                )
+                emitted.append(stop_ev)
+            except Exception:
+                pass
+            tracker.record_event('stop', verified=False)
+
         if emit_progress_status:
             status_ev = harness_streaming.status_event('place_search', locale=request.locale, stage='verify')
             tracker.record_event('status', text=status_ev.payload['text'])
-            emitted.append(
-                engine.append_event(
-                    scope,
-                    turn_id,
-                    'status',
-                    dict(status_ev.payload),
-                    require_epoch_match=require_epoch_match,
-                    expected_epoch=expected_epoch,
+            try:
+                emitted.append(
+                    engine.append_event(
+                        scope,
+                        turn_id,
+                        'status',
+                        dict(status_ev.payload),
+                        require_epoch_match=require_epoch_match,
+                        expected_epoch=expected_epoch,
+                    )
                 )
-            )
+            except (DispatchBlockedError, Exception) as exc:
+                _fallback_stop_turn('DISPATCH_BLOCKED_ON_STATUS', str(exc))
+                pace = extract_pace_profile_from_source(request.pace)
+                failed = self._fail_closed_result(
+                    request=request,
+                    track=track,
+                    pace=pace,
+                    geo_version=self._catalog.registry.geo_version,
+                    violations=(GeoViolation(code='DISPATCH_BLOCKED', detail=str(exc)),),
+                    budget_receipts=(),
+                    tracker=tracker,
+                    defer_telemetry_emit=True,
+                )
+                engine.record_timing_segments(
+                    scope, turn_id, t_model_ms=failed.telemetry.t_model_ms, segments=failed.telemetry.to_v4_turn_segments()
+                )
+                return failed, emitted
 
         scoped_req = replace(request, scope=scope)
-        result = self.plan(scoped_req, telemetry=tracker)
+        result = self.plan(scoped_req, telemetry=tracker, _defer_telemetry_emit=True)
 
-        emitted.extend(
-            engine.emit_verified_plan_result(
+        try:
+            new_events = engine.emit_verified_plan_result(
                 scope,
                 turn_id,
                 result,
-                item_root_ids=item_root_ids,
-                rank_root_ids=rank_root_ids,
+                item_root_ids=item_roots,
+                rank_root_ids=rank_roots,
                 provenance_complete=provenance_complete,
                 require_epoch_match=require_epoch_match,
                 expected_epoch=expected_epoch,
                 finalize=True,
             )
+            emitted.extend(new_events)
+        except (DispatchBlockedError, Exception) as exc:
+            _fallback_stop_turn('DISPATCH_BLOCKED', str(exc))
+            failed = self._fail_closed_result(
+                request=request,
+                track=result.track,
+                pace=result.pace_profile,
+                geo_version=result.geo_version,
+                violations=(*result.violations, GeoViolation(code='DISPATCH_BLOCKED', detail=str(exc))),
+                budget_receipts=result.budget_receipts,
+                tracker=tracker,
+                compact_vector=result.compact_vector,
+                defer_telemetry_emit=True,
+            )
+            engine.record_timing_segments(
+                scope, turn_id, t_model_ms=failed.telemetry.t_model_ms, segments=failed.telemetry.to_v4_turn_segments()
+            )
+            return failed, emitted
+
+        # Reconcile tracker milestones strictly with what V4TurnEngine actually accepted under the live fence!
+        snap = engine.fence.snapshot(scope)
+        fenced_now = (
+            not provenance_complete
+            or bool(item_roots & snap.denied_roots)
+            or bool(rank_roots & snap.denied_roots)
         )
+        useful_committed = False
+        for ev in new_events:
+            if ev.event_type == 'verified_block':
+                if fenced_now:
+                    tracker.record_event('verified_block', verified=True, tombstone=True, provenance_complete=provenance_complete)
+                else:
+                    title_text = result.rendered.title if result.rendered is not None else 'verified_plan'
+                    if tracker.record_event('verified_block', verified=True, tombstone=False, provenance_complete=True, text=title_text):
+                        useful_committed = True
+            elif ev.event_type in ('end', 'stop'):
+                tracker.record_event(ev.event_type, verified=(ev.event_type == 'end'))
+
+        final_record = tracker.finalize(outcome='verified' if useful_committed else 'verification_failed')
+        if result.verified and not useful_committed:
+            # Fenced / incomplete-provenance emission MUST NOT report verified useful output!
+            result = replace(
+                result,
+                verified=False,
+                verified_block_count=0,
+                rendered=None,
+                emittable_blocks=(),
+                violations=(*result.violations, GeoViolation(code='EMISSION_FENCED_OR_INCOMPLETE_PROVENANCE', detail='Turn emission fenced or provenance incomplete.')),
+                telemetry=final_record,
+            )
+        else:
+            result = replace(result, telemetry=final_record)
+
         engine.record_timing_segments(
             scope,
             turn_id,

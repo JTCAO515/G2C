@@ -74,18 +74,32 @@ DEFAULT_SSE_PROBE_CHUNKS: int = 20
 DEFAULT_SSE_PROBE_INTERVAL_MS: float = 250.0
 DEFAULT_MAX_PROXY_DELTA_P95_MS: float = 100.0
 
-# Progress-placeholder prefixes/phrases that MUST NEVER masquerade as useful first answer text
+# Exact standalone placeholder phrases (matched strictly by equality after stripping punctuation)
+_PROGRESS_PLACEHOLDER_EXACT: frozenset[str] = frozenset({
+    'thinking', 'loading', 'searching', 'working', 'checking', 'please wait',
+    '正在思考', '正在查询', '正在查找', '正在核对', '请稍候', '加载中',
+    '確認中', '検索中', '확인 중', '검색 중', 'поиск', 'buscando', 'chargement', 'laden',
+})
+
+# Multi-word / unambiguous status prefixes (App 7 locales + web German)
 _PROGRESS_PLACEHOLDER_PREFIXES: tuple[str, ...] = (
     '正在查询', '正在思考', '正在查找', '正在核对', '正在校验', '正在计算', '正在生成', '请稍候',
     'checking the details', 'searching matching places', 'checking place details',
     'checking the route', 'looking up metro', 'checking the weather',
     'checking official policy', 'checking reviewed', 'looking up the reference exchange rate',
-    'preparing a trip change draft', 'thinking', 'loading', 'searching',
+    'preparing a trip change draft', 'vérification des informations', 'recherche en cours',
+    '関連情報を確認しています', '関連情報を検索しています', '관련 정보를 확인하는 중',
+    'проверяю подробности', 'идёт поиск', 'comprobando los detalles', 'buscando lugares',
+    'details werden geprüft', 'suche läuft',
 )
 
 
 def is_progress_placeholder_text(text: str | None) -> bool:
-    """Return True if text is a short status/loading placeholder rather than a real verified answer."""
+    """Return True iff text is a short progress/loading placeholder rather than a real verified answer.
+
+    Avoids false-rejecting real answers like "Thinking about visiting Guangzhou? Here are 3 stops."
+    while catching multilingual status frames across zh/en/fr/ja/ko/ru/es/de.
+    """
     if not text or not isinstance(text, str):
         return False
     stripped = ' '.join(text.split()).strip()
@@ -94,6 +108,8 @@ def is_progress_placeholder_text(text: str | None) -> bool:
     lowered = stripped.casefold().rstrip('….。!！ ')
     if not lowered:
         return False
+    if lowered in _PROGRESS_PLACEHOLDER_EXACT:
+        return True
     return any(
         lowered == prefix or lowered.startswith(prefix)
         for prefix in _PROGRESS_PLACEHOLDER_PREFIXES
@@ -461,14 +477,29 @@ class TurnTelemetryTracker:
                 self._rejected_useful_attempts += 1
                 return False
 
+            # Text-bearing useful events MUST supply non-empty verified text (reject None / whitespace!)
+            if kind in ('verified_block', 'proposal'):
+                if not isinstance(text, str) or not text.strip():
+                    self._rejected_useful_attempts += 1
+                    return False
+
+            # Receipt events ONLY qualify as saved / useful when commit_saved is explicitly True!
+            if kind == 'receipt':
+                if not commit_saved:
+                    self._rejected_useful_attempts += 1
+                    return False
+                if self._t_useful_ms is None:
+                    self._t_useful_ms = elapsed
+                if self._t_save_ms is None:
+                    self._t_save_ms = elapsed
+                return True
+
             if kind == 'verified_block':
                 self._verified_block_count += 1
             if self._t_useful_ms is None:
                 self._t_useful_ms = elapsed
             if self._t_text_ms is None and kind in ('verified_block', 'proposal'):
                 self._t_text_ms = elapsed
-            if kind == 'receipt' and (commit_saved or verified) and self._t_save_ms is None:
-                self._t_save_ms = elapsed
             return True
 
     def finalize(self, *, outcome: str | None = None, at_mono_ns: int | None = None) -> TurnTelemetryRecord:
@@ -663,13 +694,8 @@ class LatencyAggregator:
 
         p50_pass = (total > 0) and (not p50_unbounded) and (p50_ms is not None) and (p50_ms <= th.p50_target_ms)
         p95_pass = (total > 0) and (not p95_unbounded) and (p95_ms is not None) and (p95_ms <= th.p95_target_ms)
-        ceiling_pass = (
-            (total > 0)
-            and (not p95_unbounded)
-            and (p95_ms is not None)
-            and (p95_ms <= th.ceiling_2505_ms)
-            and all(v <= th.ceiling_2505_ms for v in observed_useful)
-        )
+        # Consistent #2505 ceiling口径: passes iff total > 0 AND zero breaches (neither missing useful nor >15s)
+        ceiling_pass = (total > 0) and (breaches == 0)
         completion_pass = (total > 0) and (completion_rate >= th.min_useful_completion_rate)
         overall_pass = (
             (ceiling_pass and completion_pass)
@@ -762,6 +788,7 @@ class SseZeroBufferingProbeConfig:
     max_proxy_delta_p95_ms: float = DEFAULT_MAX_PROXY_DELTA_P95_MS
     max_first_chunk_delta_ms: float = DEFAULT_MAX_PROXY_DELTA_P95_MS
     min_arrival_spread_ratio: float = 0.50
+    min_emit_spread_ratio: float = 0.50
 
     def __post_init__(self) -> None:
         if self.expected_chunks < 1:
@@ -772,6 +799,8 @@ class SseZeroBufferingProbeConfig:
             raise ValueError('max proxy delta bounds must be > 0')
         if not (0.0 < self.min_arrival_spread_ratio <= 1.0):
             raise ValueError('min_arrival_spread_ratio must be in (0, 1]')
+        if not (0.0 < self.min_emit_spread_ratio <= 1.0):
+            raise ValueError('min_emit_spread_ratio must be in (0, 1]')
 
 
 @dataclass(frozen=True)
@@ -803,11 +832,26 @@ def evaluate_sse_zero_buffering_probe(
     response_headers: Mapping[str, str] | None = None,
     config: SseZeroBufferingProbeConfig | None = None,
 ) -> SseZeroBufferingProbeResult:
-    """Validate 20x250ms SSE stream for zero buffering, proxy delta p95 <= 100ms, and zero thought leakage."""
+    """Validate 20x250ms SSE stream for zero buffering, proxy delta p95 <= 100ms, and zero thought leakage.
+
+    Fail-closed on clock regressions, out-of-order timestamps, burst/fake emitters, tail-19 buffering,
+    proxy delta > 100ms, hidden thought leakage, or missing anti-buffering headers (never raises uncaught ValueError).
+    """
     cfg = config or SseZeroBufferingProbeConfig()
-    _validate_int_ns(terminal_emit_mono_ns, 'terminal_emit_mono_ns')
-    _validate_int_ns(terminal_recv_mono_ns, 'terminal_recv_mono_ns')
     reasons: list[str] = []
+
+    if type(terminal_emit_mono_ns) is not int or terminal_emit_mono_ns < 0:
+        reasons.append(f'INVALID_TERMINAL_EMIT_NS: {terminal_emit_mono_ns!r}')
+    if type(terminal_recv_mono_ns) is not int or terminal_recv_mono_ns < 0:
+        reasons.append(f'INVALID_TERMINAL_RECV_NS: {terminal_recv_mono_ns!r}')
+    if (
+        type(terminal_emit_mono_ns) is int
+        and type(terminal_recv_mono_ns) is int
+        and terminal_recv_mono_ns < terminal_emit_mono_ns
+    ):
+        reasons.append(
+            f'TERMINAL_CLOCK_REGRESSION: recv={terminal_recv_mono_ns} < emit={terminal_emit_mono_ns}'
+        )
 
     obs = list(observations)
     observed_chunks = len(obs)
@@ -822,62 +866,116 @@ def evaluate_sse_zero_buffering_probe(
         reasons.append(f'CURSOR_DISCONTINUITY: expected {expected_seqs[:5]}.., got {actual_seqs[:5]}..')
 
     # 2. Every chunk must arrive strictly BEFORE terminal event
-    chunks_before_terminal = sum(1 for o in obs if o.client_recv_mono_ns < terminal_recv_mono_ns)
+    chunks_before_terminal = sum(
+        1 for o in obs
+        if type(o.client_recv_mono_ns) is int and type(terminal_recv_mono_ns) is int
+        and o.client_recv_mono_ns < terminal_recv_mono_ns
+    )
     all_before_terminal = (observed_chunks == cfg.expected_chunks) and (chunks_before_terminal == observed_chunks)
     if not all_before_terminal:
         reasons.append(
             f'CHUNKS_NOT_BEFORE_TERMINAL: {chunks_before_terminal}/{cfg.expected_chunks} arrived before end'
         )
 
-    # 3. Proxy added delta per chunk (same-host monotonic clock)
+    # 3. Monotonicity across consecutive emit/recv timestamps + per-chunk proxy delta
+    clock_regression_seen = False
+    for idx in range(1, observed_chunks):
+        if obs[idx].server_emit_mono_ns < obs[idx - 1].server_emit_mono_ns:
+            clock_regression_seen = True
+            reasons.append(
+                f'NON_MONOTONIC_EMIT_ORDER: seq {obs[idx].seq} ({obs[idx].server_emit_mono_ns}) '
+                f'< seq {obs[idx - 1].seq} ({obs[idx - 1].server_emit_mono_ns})'
+            )
+        if obs[idx].client_recv_mono_ns < obs[idx - 1].client_recv_mono_ns:
+            clock_regression_seen = True
+            reasons.append(
+                f'NON_MONOTONIC_RECV_ORDER: seq {obs[idx].seq} ({obs[idx].client_recv_mono_ns}) '
+                f'< seq {obs[idx - 1].seq} ({obs[idx - 1].client_recv_mono_ns})'
+            )
+
     deltas_ms: list[float] = []
     for o in obs:
         try:
             deltas_ms.append(o.proxy_delta_ms())
         except ValueError as exc:
+            clock_regression_seen = True
             reasons.append(f'CLOCK_REGRESSION_SEQ_{o.seq}: {exc}')
 
-    first_delta = deltas_ms[0] if deltas_ms else None
-    p50_delta = _observed_only_quantile_ms(deltas_ms, 0.50) if deltas_ms else None
-    p95_delta = _observed_only_quantile_ms(deltas_ms, 0.95) if deltas_ms else None
-    max_delta = max(deltas_ms) if deltas_ms else None
+    first_delta = deltas_ms[0] if (deltas_ms and not clock_regression_seen) else None
+    p50_delta = _observed_only_quantile_ms(deltas_ms, 0.50) if (deltas_ms and not clock_regression_seen) else None
+    p95_delta = _observed_only_quantile_ms(deltas_ms, 0.95) if (deltas_ms and not clock_regression_seen) else None
+    max_delta = max(deltas_ms) if (deltas_ms and not clock_regression_seen) else None
 
-    if first_delta is None or first_delta > cfg.max_first_chunk_delta_ms:
+    first_delta_ok = (first_delta is not None) and (first_delta <= cfg.max_first_chunk_delta_ms)
+    p95_delta_ok = (p95_delta is not None) and (p95_delta <= cfg.max_proxy_delta_p95_ms)
+    if not first_delta_ok:
         reasons.append(
             f'FIRST_CHUNK_DELTA_EXCEEDED: {first_delta}ms > {cfg.max_first_chunk_delta_ms}ms'
         )
-    if p95_delta is None or p95_delta > cfg.max_proxy_delta_p95_ms:
+    if not p95_delta_ok:
         reasons.append(
             f'PROXY_DELTA_P95_EXCEEDED: {p95_delta}ms > {cfg.max_proxy_delta_p95_ms}ms'
         )
 
-    # 4. Zero-buffering / zero-bunching spread check:
-    # If upstream emits chunks across ~4750ms (20x250ms) but proxy buffers and dumps them in 10ms,
-    # recv_spread_ms / emit_spread_ms collapses far below min_arrival_spread_ratio!
+    # 4. Real emission pacing + zero-buffering (catches BOTH full-batching AND first-fast + tail-19 batching!)
     emit_spread_ms = 0.0
     recv_spread_ms = 0.0
+    emit_spread_ok = True
     buffered_batch_detected = False
-    if observed_chunks >= 2:
-        emit_spread_ms = monotonic_delta_ms(
-            obs[0].server_emit_mono_ns,
-            obs[-1].server_emit_mono_ns,
-            start_domain='server_mono',
-            end_domain='server_mono',
-        )
-        recv_spread_ms = monotonic_delta_ms(
-            obs[0].client_recv_mono_ns,
-            obs[-1].client_recv_mono_ns,
-            start_domain='server_mono',
-            end_domain='server_mono',
-        )
+    if observed_chunks >= 2 and not clock_regression_seen:
+        emit_spread_ms = (obs[-1].server_emit_mono_ns - obs[0].server_emit_mono_ns) / 1_000_000.0
+        recv_spread_ms = (obs[-1].client_recv_mono_ns - obs[0].client_recv_mono_ns) / 1_000_000.0
+
+        # Require genuine emission spread matching configured interval_ms (blocks 2ms burst emitters!)
+        if cfg.interval_ms > 0:
+            min_expected_emit_spread = (cfg.expected_chunks - 1) * cfg.interval_ms * cfg.min_emit_spread_ratio
+            if emit_spread_ms < min_expected_emit_spread:
+                emit_spread_ok = False
+                reasons.append(
+                    f'INSUFFICIENT_EMIT_SPREAD: emit_spread={emit_spread_ms:.1f}ms '
+                    f'< required {min_expected_emit_spread:.1f}ms'
+                )
+
         if emit_spread_ms >= max(cfg.interval_ms, 100.0):
+            # Check A: overall arrival spread collapse
             if recv_spread_ms < emit_spread_ms * cfg.min_arrival_spread_ratio:
                 buffered_batch_detected = True
                 reasons.append(
                     f'PROXY_BUFFERING_DETECTED: recv_spread={recv_spread_ms:.1f}ms '
                     f'<< emit_spread={emit_spread_ms:.1f}ms'
                 )
-    zero_buffering = all_before_terminal and (not buffered_batch_detected)
+            # Check B: tail-bunching ("first chunk fast + remaining N-1 chunks buffered & flushed together")
+            if observed_chunks >= 3:
+                tail_emit_ms = (obs[-1].server_emit_mono_ns - obs[1].server_emit_mono_ns) / 1_000_000.0
+                tail_recv_ms = (obs[-1].client_recv_mono_ns - obs[1].client_recv_mono_ns) / 1_000_000.0
+                emit_gaps = [
+                    (obs[i].server_emit_mono_ns - obs[i - 1].server_emit_mono_ns) / 1_000_000.0
+                    for i in range(1, observed_chunks)
+                ]
+                recv_gaps = [
+                    (obs[i].client_recv_mono_ns - obs[i - 1].client_recv_mono_ns) / 1_000_000.0
+                    for i in range(1, observed_chunks)
+                ]
+                med_emit_gap = _observed_only_quantile_ms(emit_gaps, 0.50) or 0.0
+                collapsed_gaps = sum(1 for g in recv_gaps if med_emit_gap > 0 and g < med_emit_gap * 0.20)
+                if (
+                    (tail_emit_ms >= max(cfg.interval_ms, 100.0) and tail_recv_ms < tail_emit_ms * cfg.min_arrival_spread_ratio)
+                    or (med_emit_gap >= 50.0 and collapsed_gaps >= math.ceil(len(recv_gaps) * 0.50))
+                ):
+                    buffered_batch_detected = True
+                    reasons.append(
+                        f'PROXY_TAIL_BUFFERING_DETECTED: tail_recv={tail_recv_ms:.1f}ms vs tail_emit={tail_emit_ms:.1f}ms, '
+                        f'collapsed_gaps={collapsed_gaps}/{len(recv_gaps)}'
+                    )
+
+    zero_buffering = (
+        all_before_terminal
+        and (not buffered_batch_detected)
+        and (not clock_regression_seen)
+        and emit_spread_ok
+        and first_delta_ok
+        and p95_delta_ok
+    )
 
     # 5. Zero hidden thinking leakage across every chunk
     leaks: list[str] = []
