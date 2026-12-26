@@ -71,8 +71,8 @@ enum LioGlassMetrics {
     static let headerBottomSpacing: CGFloat = LioTheme.Spacing.sm
     /// Full-strength veil band below the top safe area (also extends upward across the status bar / Dynamic Island).
     static let headerVeilSolidBand: CGFloat = 44
-    /// Smooth multi-stop fade band below `headerVeilSolidBand`, dissolving scrolled messages beneath the floating controls.
-    static let headerVeilFadeBand: CGFloat = 46
+    /// Smooth multi-stop fade band below `headerVeilSolidBand`, ending cleanly above the first message (44 + 38 = 82pt < 84pt).
+    static let headerVeilFadeBand: CGFloat = 38
     static let tabHeight: CGFloat = 52
     static let askWidth: CGFloat = 64
     static let tabGap: CGFloat = 10

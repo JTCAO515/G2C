@@ -135,7 +135,7 @@ struct LioCanvasFloatingHeaderTests {
 
         #expect(chrome.contains("static let headerVeil = dynamic("))
         #expect(chrome.contains("static let headerBottomSpacing: CGFloat"))
-        #expect(chrome.contains("static let headerVeilSolidBand: CGFloat"))
-        #expect(chrome.contains("static let headerVeilFadeBand: CGFloat"))
+        #expect(chrome.contains("static let headerVeilSolidBand: CGFloat = 44"))
+        #expect(chrome.contains("static let headerVeilFadeBand: CGFloat = 38"))
     }
 }

@@ -9,7 +9,6 @@ from zoneinfo import ZoneInfo
 
 from psycopg import Error as DatabaseError
 from cj_agent.provider import CompleteUnsettledAnswer, ProviderFailed, ProviderUnknown
-from cj_usage.local_provider_exit import BudgetExceeded
 from cj_draft.lio_plan import LioPlanPublisher
 from cj_draft.rich_schema import GENERATION_PROFILES as RICH_GENERATION_PROFILES
 from cj_message.demo_dialogue import LIO_VERSION
@@ -330,7 +329,12 @@ def discuss(worker, binding, state, locale, turns, references, *, day_count=None
     # Neutralize any hardcoded Beijing example inherited from the frozen template/v2 answer prompt.
     system = system.replace('Forbidden City (**故宫**)', '<Place> (**<中文名>**)')
     if target_destination is not None and target_destination.strip():
-        resolved_name = next((h for h in target_hints if type(h) is str and h.strip()), None)
+        clean_target = ' '.join(target_destination.split()).casefold()
+        resolved_name = next(
+            (h for h in target_hints if type(h) is str and h.strip()
+             and ' '.join(h.split()).casefold() != clean_target),
+            None,
+        )
         system = destination_constraint_prompt(target_destination, resolved_name=resolved_name) + system
     if remembered:
         system += lio_plan_memory.GUIDANCE
@@ -390,7 +394,9 @@ def discuss(worker, binding, state, locale, turns, references, *, day_count=None
                     traveler_texts=traveler_texts, target_hints=target_hints) is not None:
                 logging.getLogger('cj_usage.audit').warning(
                     'LIO_DISCUSSION_CITY_CONFLICT run_id=%s action=block_unsettled', run_id)
-                raise InvalidDiscussionAnswer('Lio discussion reply conflicted with destination') from error
+                # ADR-0003: raise plain ProviderUnknown (never InvalidDiscussionAnswer) so the RUN
+                # settles directly as `unknown` without falling back to a second paid answer call.
+                raise ProviderUnknown('Lio unsettled discussion reply conflicted with destination') from error
             raise CompleteUnsettledAnswer(present(error.complete_answer)) from error
         envelope, structured, reply = _decode_discussion_envelope(
             raw, preview_requested=preview_requested, run_id=run_id)
@@ -437,7 +443,10 @@ def discuss(worker, binding, state, locale, turns, references, *, day_count=None
                     'LIO_DISCUSSION_CITY_CONFLICT run_id=%s target=%s foreign=%s matches=%d action=fallback',
                     run_id, retry_conflict.target_code, ','.join(retry_conflict.foreign_cities),
                     retry_conflict.match_count)
-        except (InvalidDiscussionAnswer, ProviderFailed, ProviderUnknown, BudgetExceeded) as error:
+        except (InvalidDiscussionAnswer, ProviderFailed) as error:
+            # ADR-0003: only definite pre-send failures or invalid settled JSON envelopes degrade to
+            # a safe fallback; BudgetExceeded, BudgetUnknown, ProviderUnknown and clean
+            # CompleteUnsettledAnswer must propagate to RunWorker._execute() / _owned().
             logging.getLogger('cj_usage.audit').warning(
                 'LIO_DISCUSSION_CITY_CONFLICT run_id=%s target=%s action=fallback error=%s',
                 run_id, conflict.target_code, type(error).__name__)

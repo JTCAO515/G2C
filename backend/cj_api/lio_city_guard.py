@@ -21,17 +21,34 @@ class CrossCityConflict:
     matches: tuple[tuple[str, str], ...] = ()
 
 
+@dataclass(frozen=True)
+class _HomonymousAnchor:
+    foreign_city: str
+    anchor_cities: frozenset[str]
+    qualified: re.Pattern
+    short_match: re.Pattern
+
+
 def _rx(pattern: str) -> re.Pattern:
     return re.compile(pattern, re.I)
 
 
-# Generic "长城" / "Great Wall" is valid not only in Beijing but also in Great Wall border cities.
+# Generic "长城" / "Great Wall" is valid not only in Beijing but also in Great Wall border cities
+# and in named non-Beijing Great Wall sections (e.g., 敦煌汉长城, 丹东虎山长城, 嘉峪关长城).
 # Specific Beijing sections (八达岭/慕田峪/司马台/居庸关) remain strictly Beijing.
 _GREAT_WALL_GENERIC = _rx(
-    r'(?<!汽车)(?<!葡萄酒)(?<!保险)(?<!宽带)(?<!证券)(?<!基金)长城(?!汽车|葡萄酒|保险|宽带|证券|基金|街|路|大厦|广场|酒店|宾馆)'
-    r'|\bGreat\s+Wall(?:\s+of\s+China)?\b'
+    r'(?<!汽车)(?<!葡萄酒)(?<!保险)(?<!宽带)(?<!证券)(?<!基金)'
+    r'(?<!汉)(?<!虎山)(?<!敦煌)(?<!丹东)(?<!嘉峪关)(?<!山海关)(?<!老龙头)(?<!九门口)'
+    r'(?<!玉门关)(?<!阳关)(?<!悬壁)(?<!齐)(?<!楚)(?<!雁门关)(?<!镇北台)'
+    r'长城(?!汽车|葡萄酒|保险|宽带|证券|基金|街|路|大厦|广场|酒店|宾馆)'
+    r'|(?<!Han\s)(?<!Hushan\s)(?<!Dunhuang\s)(?<!Dandong\s)(?<!Jiayuguan\s)(?<!Shanhaiguan\s)(?<!Qi\s)'
+    r'\bGreat\s+Wall(?:\s+of\s+China)?\b'
 )
-_GREAT_WALL_CITIES = frozenset({'beijing', 'tianjin', 'chengde', 'qinhuangdao', 'zhangjiakou', 'jiayuguan', 'datong'})
+_GREAT_WALL_CITIES = frozenset({
+    'beijing', 'tianjin', 'chengde', 'qinhuangdao', 'zhangjiakou', 'jiayuguan', 'datong',
+    'dunhuang', 'dandong', 'jiuquan', 'zhangye', 'wuwei', 'yinchuan', 'yulin', 'xinzhou',
+    'huludao', 'tangshan', 'baoding', 'jinan', 'zibo',
+})
 
 CITY_PROFILES: tuple[CityProfile, ...] = (
     CityProfile(
@@ -53,7 +70,10 @@ CITY_PROFILES: tuple[CityProfile, ...] = (
             _rx(r'景山公园|(?<![夜风全观风海山])景山(?!路|街|大道|区|镇|村|酒店)'),
             _rx(r'南锣鼓巷|什刹海|雍和宫|前门大街|恭王府|北海公园|北京奥林匹克公园|水立方'),
             _rx(r'\bForbidden\s+City\b'),
-            _rx(r'(?<!Taipei\s)(?<!Hong\sKong\s)(?<!Shenyang\s)\b(?:The\s+)?Palace\s+Museum\b'),
+            _rx(
+                r'(?<!Taipei\s)(?<!National\s)(?<!Hong\sKong\s)(?<!Shenyang\s)'
+                r'\b(?:The\s+)?Palace\s+Museum\b(?!\s+(?:in|of)\s+(?:Taipei|Hong\s+Kong|Shenyang)\b)'
+            ),
             _rx(r'\bTiananmen(?:\s+Square)?\b'),
             _rx(r'\b(?:Badaling|Mutianyu|Simatai|Juyongguan)(?:\s+Great\s+Wall)?\b'),
             _rx(r'\b(?:Old\s+)?Summer\s+Palace\b|\bYuanmingyuan\b'),
@@ -88,10 +108,11 @@ CITY_PROFILES: tuple[CityProfile, ...] = (
             _rx(r'广州塔|小蛮腰'),
             _rx(r'陈家祠|沙面岛|(?<![长白金])沙面(?!包|条|馆|粉)'),
             _rx(r'永庆坊|上下九步行街|上下九|北京路步行街'),
-            _rx(r'珠江夜游|珠江新城|白云山|广州长隆|长隆野生动物世界|越秀公园|南越王博物院|南越王墓|石室圣心大教堂|东山口|花城广场|广东省博物馆'),
+            _rx(r'(?<!洛阳)(?<!嵩县)(?<!河南)(?<!佳县)(?<!丽水)(?<!屏南)白云山'),
+            _rx(r'珠江夜游|珠江新城|广州长隆|长隆野生动物世界|越秀公园|南越王博物院|南越王墓|石室圣心大教堂|东山口|花城广场|广东省博物馆'),
             _rx(r'\bCanton\s+Tower\b|\bChen\s+Clan\s+Ancestral\s+Hall\b'),
             _rx(r'\bShamian(?:\s+Island)?\b|\bYongqing\s*Fang\b|\bShangxiajiu\b'),
-            _rx(r'\bPearl\s+River\s+Night\s+Cruise\b|\bZhujiang\s+New\s+Town\b|\bBaiyun\s+Mountain\b'),
+            _rx(r'\bPearl\s+River\s+Night\s+Cruise\b|\bZhujiang\s+New\s+Town\b|(?<!Luoyang\s)(?<!Henan\s)\bBaiyun\s+Mountain\b'),
             _rx(r'\bChimelong\s+Safari\s+Park\b|\bYuexiu\s+Park\b|\bNanyue\s+King\b|\bHuacheng\s+Square\b'),
         ),
     ),
@@ -141,8 +162,9 @@ CITY_PROFILES: tuple[CityProfile, ...] = (
         zh_city_names=('杭州',),
         en_city_names=('Hangzhou',),
         landmarks=(
-            _rx(r'(?<![瘦小])(?<!惠州)(?<!福州)(?<!颍州)(?<!许昌)西湖(?!路|街|区|醋鱼|龙井|牛肉羹)'),
-            _rx(r'灵隐寺|雷峰塔|断桥残雪|苏堤|白堤|三潭印月|西溪(?:国家)?湿地(?:公园)?|河坊街|清河坊|龙井村|飞来峰|九溪烟树|钱塘江'),
+            _rx(r'(?<![瘦小])(?<!惠州)(?<!福州)(?<!颍州)(?<!许昌)(?<!潮州)西湖(?!路|街|区|醋鱼|龙井|牛肉羹)'),
+            _rx(r'灵隐寺|雷峰塔|断桥残雪|苏堤|白堤|三潭印月|西溪(?:国家)?湿地(?:公园)?|河坊街|清河坊|龙井村|飞来峰|九溪烟树'),
+            _rx(r'(?<!海宁)(?<!盐官)(?<!嘉兴)(?<!绍兴)钱塘江'),
             _rx(r'(?<!Slender\s)(?<!Huizhou\s)(?<!Fuzhou\s)\bWest\s+Lake\b'),
             _rx(r'\bLingyin\s+Temple\b|\bLeifeng\s+Pagoda\b|\bSu\s+Causeway\b|\bXixi\s+Wetland\b'),
             _rx(r'\bHefang\s+Street\b|\bLongjing\s+Village\b|\bFeilai\s+Feng\b'),
@@ -154,8 +176,9 @@ CITY_PROFILES: tuple[CityProfile, ...] = (
         zh_city_names=('深圳',),
         en_city_names=('Shenzhen',),
         landmarks=(
-            _rx(r'世界之窗|深圳湾公园|大梅沙|小梅沙|莲花山公园|华侨城创意文化园|东部华侨城|平安金融中心|锦绣中华'),
-            _rx(r'\bWindow\s+of\s+the\s+World\b|\bShenzhen\s+Bay\s+Park\b|\bDameisha\b|\bLianhuashan\s+Park\b'),
+            _rx(r'(?<!长沙)世界之窗'),
+            _rx(r'深圳湾公园|大梅沙|小梅沙|莲花山公园|华侨城创意文化园|东部华侨城|平安金融中心|锦绣中华'),
+            _rx(r'(?<!Changsha\s)\bWindow\s+of\s+the\s+World\b|\bShenzhen\s+Bay\s+Park\b|\bDameisha\b|\bLianhuashan\s+Park\b'),
             _rx(r'\bOCT\s+Loft\b|\bPing\s+An\s+Finance\s+Cent(?:re|er)\b|\bSplendid\s+China\b'),
         ),
     ),
@@ -336,14 +359,135 @@ CITY_PROFILES: tuple[CityProfile, ...] = (
     ),
 )
 
-# Extra city-name aliases that allow Great Wall mentions without being Beijing.
+# Known cities beyond CITY_PROFILES (Great Wall cities, homonymous-landmark cities, and major destinations)
+# so canonical_city resolves them cleanly without falling into the unresolved-region bucket.
 _EXTRA_CITY_ALIASES: dict[str, str] = {
+    # Great Wall border cities
     '承德': 'chengde', '承德市': 'chengde', 'chengde': 'chengde',
     '秦皇岛': 'qinhuangdao', '秦皇岛市': 'qinhuangdao', 'qinhuangdao': 'qinhuangdao',
     '张家口': 'zhangjiakou', '张家口市': 'zhangjiakou', 'zhangjiakou': 'zhangjiakou',
     '嘉峪关': 'jiayuguan', '嘉峪关市': 'jiayuguan', 'jiayuguan': 'jiayuguan',
     '大同': 'datong', '大同市': 'datong', 'datong': 'datong',
+    '敦煌': 'dunhuang', '敦煌市': 'dunhuang', 'dunhuang': 'dunhuang',
+    '丹东': 'dandong', '丹东市': 'dandong', 'dandong': 'dandong',
+    '酒泉': 'jiuquan', '酒泉市': 'jiuquan', 'jiuquan': 'jiuquan',
+    '张掖': 'zhangye', '张掖市': 'zhangye', 'zhangye': 'zhangye',
+    '武威': 'wuwei', '武威市': 'wuwei', 'wuwei': 'wuwei',
+    '银川': 'yinchuan', '银川市': 'yinchuan', 'yinchuan': 'yinchuan',
+    '榆林': 'yulin', '榆林市': 'yulin', 'yulin': 'yulin',
+    '忻州': 'xinzhou', '忻州市': 'xinzhou', 'xinzhou': 'xinzhou',
+    '葫芦岛': 'huludao', '葫芦岛市': 'huludao', 'huludao': 'huludao',
+    '唐山': 'tangshan', '唐山市': 'tangshan', 'tangshan': 'tangshan',
+    '保定': 'baoding', '保定市': 'baoding', 'baoding': 'baoding',
+    '济南': 'jinan', '济南市': 'jinan', 'jinan': 'jinan',
+    '淄博': 'zibo', '淄博市': 'zibo', 'zibo': 'zibo',
+    # Homonymous-landmark cities (故宫/西湖/白云山/钱塘江)
+    '沈阳': 'shenyang', '沈阳市': 'shenyang', 'shenyang': 'shenyang',
+    '台北': 'taipei', '台北市': 'taipei', 'taipei': 'taipei',
+    '惠州': 'huizhou', '惠州市': 'huizhou', 'huizhou': 'huizhou',
+    '福州': 'fuzhou', '福州市': 'fuzhou', 'fuzhou': 'fuzhou',
+    '扬州': 'yangzhou', '扬州市': 'yangzhou', 'yangzhou': 'yangzhou',
+    '洛阳': 'luoyang', '洛阳市': 'luoyang', 'luoyang': 'luoyang',
+    '海宁': 'haining', '海宁市': 'haining', 'haining': 'haining',
+    '嘉兴': 'jiaxing', '嘉兴市': 'jiaxing', 'jiaxing': 'jiaxing',
+    '绍兴': 'shaoxing', '绍兴市': 'shaoxing', 'shaoxing': 'shaoxing',
+    '潮州': 'chaozhou', '潮州市': 'chaozhou', 'chaozhou': 'chaozhou',
+    '丽水': 'lishui', '丽水市': 'lishui', 'lishui': 'lishui',
+    '阜阳': 'fuyang', '阜阳市': 'fuyang', 'fuyang': 'fuyang',
+    '许昌': 'xuchang', '许昌市': 'xuchang', 'xuchang': 'xuchang',
+    '南昌': 'nanchang', '南昌市': 'nanchang', 'nanchang': 'nanchang',
+    # Other major cities
+    '佛山': 'foshan', '佛山市': 'foshan', 'foshan': 'foshan',
+    '珠海': 'zhuhai', '珠海市': 'zhuhai', 'zhuhai': 'zhuhai',
+    '东莞': 'dongguan', '东莞市': 'dongguan', 'dongguan': 'dongguan',
+    '中山': 'zhongshan', '中山市': 'zhongshan', 'zhongshan': 'zhongshan',
+    '汕头': 'shantou', '汕头市': 'shantou', 'shantou': 'shantou',
+    '宁波': 'ningbo', '宁波市': 'ningbo', 'ningbo': 'ningbo',
+    '温州': 'wenzhou', '温州市': 'wenzhou', 'wenzhou': 'wenzhou',
+    '无锡': 'wuxi', '无锡市': 'wuxi', 'wuxi': 'wuxi',
+    '常州': 'changzhou', '常州市': 'changzhou', 'changzhou': 'changzhou',
+    '泉州': 'quanzhou', '泉州市': 'quanzhou', 'quanzhou': 'quanzhou',
+    '郑州': 'zhengzhou', '郑州市': 'zhengzhou', 'zhengzhou': 'zhengzhou',
+    '开封': 'kaifeng', '开封市': 'kaifeng', 'kaifeng': 'kaifeng',
+    '大连': 'dalian', '大连市': 'dalian', 'dalian': 'dalian',
+    '长春': 'changchun', '长春市': 'changchun', 'changchun': 'changchun',
+    '合肥': 'hefei', '合肥市': 'hefei', 'hefei': 'hefei',
+    '黄山': 'huangshan', '黄山市': 'huangshan', 'huangshan': 'huangshan',
+    '太原': 'taiyuan', '太原市': 'taiyuan', 'taiyuan': 'taiyuan',
+    '平遥': 'pingyao', '平遥县': 'pingyao', 'pingyao': 'pingyao',
+    '石家庄': 'shijiazhuang', '石家庄市': 'shijiazhuang', 'shijiazhuang': 'shijiazhuang',
+    '呼和浩特': 'hohhot', '呼和浩特市': 'hohhot', 'hohhot': 'hohhot',
+    '乌鲁木齐': 'urumqi', '乌鲁木齐市': 'urumqi', 'urumqi': 'urumqi',
+    '喀什': 'kashgar', '喀什市': 'kashgar', 'kashgar': 'kashgar',
+    '西宁': 'xining', '西宁市': 'xining', 'xining': 'xining',
+    '兰州': 'lanzhou', '兰州市': 'lanzhou', 'lanzhou': 'lanzhou',
+    '贵阳': 'guiyang', '贵阳市': 'guiyang', 'guiyang': 'guiyang',
+    '南宁': 'nanning', '南宁市': 'nanning', 'nanning': 'nanning',
+    '北海': 'beihai', '北海市': 'beihai', 'beihai': 'beihai',
+    '海口': 'haikou', '海口市': 'haikou', 'haikou': 'haikou',
+    '乐山': 'leshan', '乐山市': 'leshan', 'leshan': 'leshan',
+    '九寨沟': 'jiuzhaigou', '九寨沟县': 'jiuzhaigou', 'jiuzhaigou': 'jiuzhaigou',
+    '西双版纳': 'xishuangbanna', 'xishuangbanna': 'xishuangbanna',
+    '香格里拉': 'shangrila', '香格里拉市': 'shangrila', 'shangrila': 'shangrila', 'shangri-la': 'shangrila',
+    '腾冲': 'tengchong', '腾冲市': 'tengchong', 'tengchong': 'tengchong',
+    '景德镇': 'jingdezhen', '景德镇市': 'jingdezhen', 'jingdezhen': 'jingdezhen',
+    '烟台': 'yantai', '烟台市': 'yantai', 'yantai': 'yantai',
+    '威海': 'weihai', '威海市': 'weihai', 'weihai': 'weihai',
+    '高雄': 'kaohsiung', '高雄市': 'kaohsiung', 'kaohsiung': 'kaohsiung',
+    '台中': 'taichung', '台中市': 'taichung', 'taichung': 'taichung',
+    '台南': 'tainan', '台南市': 'tainan', 'tainan': 'tainan',
+    '花莲': 'hualien', '花莲县': 'hualien', 'hualien': 'hualien',
 }
+
+# Homonymous landmarks that can legitimately be shortened on second mention once anchored
+# (e.g., "沈阳故宫 ... 故宫周边", "惠州西湖 ... 西湖边", "Taipei National Palace Museum ... the Palace Museum").
+_HOMONYMOUS_ANCHORS: tuple[_HomonymousAnchor, ...] = (
+    _HomonymousAnchor(
+        foreign_city='beijing',
+        anchor_cities=frozenset({'shenyang', 'taipei', 'hongkong'}),
+        qualified=_rx(
+            r'(?:沈阳|台北|香港)故宫(?:博物院|文化博物馆)?'
+            r'|\b(?:Taipei\s+National|National|Hong\s+Kong|Shenyang)\s+Palace\s+Museum\b'
+        ),
+        short_match=_rx(r'^(?:故宫博物院|故宫|(?:The\s+)?Palace\s+Museum)$'),
+    ),
+    _HomonymousAnchor(
+        foreign_city='hangzhou',
+        anchor_cities=frozenset({'huizhou', 'fuzhou', 'yangzhou', 'fuyang', 'xuchang', 'chaozhou', 'nanchang', 'guilin'}),
+        qualified=_rx(
+            r'(?:惠州|福州|颍州|许昌|潮州|瘦|小)西湖'
+            r'|\b(?:Huizhou|Fuzhou|Slender)\s+West\s+Lake\b'
+        ),
+        short_match=_rx(r'^(?:西湖|West\s+Lake)$'),
+    ),
+    _HomonymousAnchor(
+        foreign_city='shenzhen',
+        anchor_cities=frozenset({'changsha'}),
+        qualified=_rx(r'长沙世界之窗|\bChangsha\s+Window\s+of\s+the\s+World\b'),
+        short_match=_rx(r'^(?:世界之窗|Window\s+of\s+the\s+World)$'),
+    ),
+    _HomonymousAnchor(
+        foreign_city='guangzhou',
+        anchor_cities=frozenset({'luoyang', 'lishui', 'yulin'}),
+        qualified=_rx(r'(?:洛阳|嵩县|河南|佳县|丽水|屏南)白云山|\b(?:Luoyang|Henan)\s+Baiyun\s+Mountain\b'),
+        short_match=_rx(r'^(?:白云山|Baiyun\s+Mountain)$'),
+    ),
+    _HomonymousAnchor(
+        foreign_city='hangzhou',
+        anchor_cities=frozenset({'haining', 'jiaxing', 'shaoxing'}),
+        qualified=_rx(r'(?:海宁|盐官|嘉兴|绍兴)钱塘江|\b(?:Haining|Yanguan|Jiaxing|Shaoxing)\s+Qiantang\b'),
+        short_match=_rx(r'^钱塘江$'),
+    ),
+    _HomonymousAnchor(
+        foreign_city='beijing',
+        anchor_cities=_GREAT_WALL_CITIES,
+        qualified=_rx(
+            r'(?:敦煌|汉|虎山|丹东|嘉峪关|山海关|老龙头|九门口|玉门关|阳关|悬壁|齐|楚|雁门关|镇北台)长城'
+            r'|\b(?:Han|Hushan|Dunhuang|Dandong|Jiayuguan|Shanhaiguan|Qi)\s+Great\s+Wall\b'
+        ),
+        short_match=_rx(r'^(?:长城|Great\s+Wall(?:\s+of\s+China)?)$'),
+    ),
+)
 
 _PROFILES_BY_CODE: dict[str, CityProfile] = {p.code: p for p in CITY_PROFILES}
 _ALIAS_TO_CODE: dict[str, str] = {}
@@ -359,10 +503,110 @@ for _profile in CITY_PROFILES:
 for _alias, _code in _EXTRA_CITY_ALIASES.items():
     _ALIAS_TO_CODE[_norm_key(_alias)] = _code
 
-_CITY_SUFFIXES = ('特别行政区', '白族自治州', '自治州', '地区', '市')
+_ALL_KNOWN_CODES: frozenset[str] = frozenset(_ALIAS_TO_CODE.values())
+
+# Province / tourism-region scopes so regional destinations (e.g., 广东, 云南, 四川, 大湾区, 江浙沪)
+# allow all constituent cities while still blocking out-of-region bleed (e.g., Beijing into Guangdong).
+_RAW_REGION_SCOPES: tuple[tuple[tuple[str, ...], frozenset[str]], ...] = (
+    (('广东', '广东省', 'guangdong'),
+     frozenset({'guangzhou', 'shenzhen', 'huizhou', 'foshan', 'zhuhai', 'dongguan', 'zhongshan', 'shantou', 'chaozhou'})),
+    (('粤港澳大湾区', '大湾区', '粤港澳', '珠三角', '珠江三角洲', 'greater bay area', 'gba', 'pearl river delta'),
+     frozenset({'guangzhou', 'shenzhen', 'hongkong', 'macau', 'huizhou', 'foshan', 'zhuhai', 'dongguan', 'zhongshan'})),
+    (('云南', '云南省', 'yunnan'),
+     frozenset({'kunming', 'dali', 'lijiang', 'xishuangbanna', 'shangrila', 'tengchong'})),
+    (('四川', '四川省', 'sichuan'),
+     frozenset({'chengdu', 'leshan', 'jiuzhaigou'})),
+    (('川渝', 'sichuan-chongqing'),
+     frozenset({'chengdu', 'chongqing', 'leshan', 'jiuzhaigou'})),
+    (('浙江', '浙江省', 'zhejiang'),
+     frozenset({'hangzhou', 'haining', 'jiaxing', 'shaoxing', 'ningbo', 'wenzhou', 'lishui'})),
+    (('江苏', '江苏省', 'jiangsu'),
+     frozenset({'nanjing', 'suzhou', 'yangzhou', 'wuxi', 'changzhou'})),
+    (('江浙沪', '长三角', '江南', 'yangtze river delta', 'jiangnan'),
+     frozenset({'shanghai', 'hangzhou', 'suzhou', 'nanjing', 'yangzhou', 'wuxi', 'changzhou',
+                'haining', 'jiaxing', 'shaoxing', 'ningbo', 'wenzhou'})),
+    (('湖南', '湖南省', 'hunan'),
+     frozenset({'changsha', 'zhangjiajie'})),
+    (('广西', '广西壮族自治区', 'guangxi'),
+     frozenset({'guilin', 'nanning', 'beihai'})),
+    (('福建', '福建省', 'fujian'),
+     frozenset({'xiamen', 'fuzhou', 'quanzhou'})),
+    (('湖北', '湖北省', 'hubei'),
+     frozenset({'wuhan'})),
+    (('陕西', '陕西省', 'shaanxi'),
+     frozenset({'xian', 'yulin'})),
+    (('山东', '山东省', 'shandong'),
+     frozenset({'qingdao', 'jinan', 'zibo', 'yantai', 'weihai'})),
+    (('黑龙江', '黑龙江省', 'heilongjiang'),
+     frozenset({'harbin'})),
+    (('辽宁', '辽宁省', 'liaoning'),
+     frozenset({'shenyang', 'dalian', 'dandong', 'huludao'})),
+    (('吉林', '吉林省', 'jilin'),
+     frozenset({'changchun'})),
+    (('东北', '东三省', 'northeast china'),
+     frozenset({'harbin', 'shenyang', 'dalian', 'dandong', 'changchun', 'huludao'})),
+    (('海南', '海南省', 'hainan'),
+     frozenset({'sanya', 'haikou'})),
+    (('西藏', '西藏自治区', 'tibet', 'xizang'),
+     frozenset({'lhasa'})),
+    (('河北', '河北省', 'hebei'),
+     frozenset({'chengde', 'qinhuangdao', 'zhangjiakou', 'tangshan', 'baoding', 'shijiazhuang'})),
+    (('京津冀', 'jingjinji'),
+     frozenset({'beijing', 'tianjin', 'chengde', 'qinhuangdao', 'zhangjiakou', 'tangshan', 'baoding', 'shijiazhuang'})),
+    (('甘肃', '甘肃省', 'gansu', '河西走廊'),
+     frozenset({'lanzhou', 'jiayuguan', 'dunhuang', 'jiuquan', 'zhangye', 'wuwei'})),
+    (('山西', '山西省', 'shanxi'),
+     frozenset({'taiyuan', 'datong', 'pingyao', 'xinzhou'})),
+    (('河南', '河南省', 'henan'),
+     frozenset({'zhengzhou', 'luoyang', 'kaifeng', 'xuchang'})),
+    (('安徽', '安徽省', 'anhui'),
+     frozenset({'hefei', 'huangshan', 'fuyang'})),
+    (('江西', '江西省', 'jiangxi'),
+     frozenset({'nanchang', 'jingdezhen'})),
+    (('台湾', '台湾省', 'taiwan'),
+     frozenset({'taipei', 'kaohsiung', 'taichung', 'tainan', 'hualien'})),
+    (('贵州', '贵州省', 'guizhou'),
+     frozenset({'guiyang'})),
+    (('内蒙古', '内蒙古自治区', 'inner mongolia'),
+     frozenset({'hohhot'})),
+    (('新疆', '新疆维吾尔自治区', 'xinjiang'),
+     frozenset({'urumqi', 'kashgar'})),
+    (('宁夏', '宁夏回族自治区', 'ningxia'),
+     frozenset({'yinchuan'})),
+    (('青海', '青海省', 'qinghai'),
+     frozenset({'xining'})),
+    (('华南', 'south china'),
+     frozenset({'guangzhou', 'shenzhen', 'hongkong', 'macau', 'huizhou', 'foshan', 'zhuhai',
+                'dongguan', 'zhongshan', 'shantou', 'chaozhou', 'guilin', 'nanning', 'beihai', 'sanya', 'haikou'})),
+    (('西南', 'southwest china'),
+     frozenset({'chengdu', 'chongqing', 'kunming', 'dali', 'lijiang', 'lhasa', 'guiyang',
+                'leshan', 'jiuzhaigou', 'xishuangbanna', 'shangrila', 'tengchong'})),
+    (('华东', 'east china'),
+     frozenset({'shanghai', 'hangzhou', 'suzhou', 'nanjing', 'xiamen', 'qingdao', 'fuzhou', 'yangzhou',
+                'haining', 'jiaxing', 'shaoxing', 'ningbo', 'wenzhou', 'wuxi', 'changzhou', 'quanzhou',
+                'jinan', 'zibo', 'yantai', 'weihai', 'hefei', 'huangshan', 'nanchang', 'jingdezhen', 'taipei'})),
+    (('西北', 'northwest china'),
+     frozenset({'xian', 'lanzhou', 'jiayuguan', 'dunhuang', 'jiuquan', 'zhangye', 'wuwei',
+                'yinchuan', 'xining', 'urumqi', 'kashgar', 'yulin'})),
+    (('华北', 'north china'),
+     frozenset({'beijing', 'tianjin', 'chengde', 'qinhuangdao', 'zhangjiakou', 'tangshan', 'baoding',
+                'shijiazhuang', 'taiyuan', 'datong', 'pingyao', 'xinzhou', 'hohhot'})),
+    (('华中', 'central china'),
+     frozenset({'wuhan', 'changsha', 'zhangjiajie', 'zhengzhou', 'luoyang', 'kaifeng', 'xuchang'})),
+    (('中国', '全国', '国内', 'china'),
+     _ALL_KNOWN_CODES),
+)
+
+_REGION_TO_CITIES: dict[str, tuple[str, frozenset[str]]] = {}
+for _region_aliases, _region_cities in _RAW_REGION_SCOPES:
+    _region_id = 'region:' + _region_aliases[0]
+    for _region_alias in _region_aliases:
+        _REGION_TO_CITIES[_norm_key(_region_alias)] = (_region_id, _region_cities)
+
+_CITY_SUFFIXES = ('特别行政区', '白族自治州', '壮族自治区', '维吾尔自治区', '回族自治区', '自治区', '自治州', '地区', '市', '省')
 
 # Mask street / venue / food names named after another city (e.g. Guangzhou's 北京路步行街,
-# Shanghai's 南京路, 北京烤鸭, 重庆火锅, 杭州小笼包) when scanning for city-name mentions.
+# Shanghai's 南京路, 北京烤鸭, 重庆小面, 重庆火锅, 杭州小笼包) when scanning for city-name mentions.
 _ALL_ZH_CITIES = '|'.join(
     re.escape(name)
     for name in sorted({n for p in CITY_PROFILES for n in p.zh_city_names}, key=len, reverse=True)
@@ -372,25 +616,111 @@ _ALL_EN_CITIES = '|'.join(
     for name in sorted({n for p in CITY_PROFILES for n in p.en_city_names}, key=len, reverse=True)
 )
 _STREET_OR_DISH_ZH = re.compile(
-    rf'(?:{_ALL_ZH_CITIES})(?:[东西南北中])?(?:路步行街|步行街|大街|大道|路|街|巷|胡同|桥|广场|饭店|餐厅|菜馆|菜|烤鸭|火锅|小笼包|早茶|拉面|米粉|小吃|啤酒)'
+    rf'(?:{_ALL_ZH_CITIES})(?:[东西南北中])?'
+    r'(?:路步行街|步行街|大街|大道|路|街|巷|胡同|桥|广场|饭店|餐厅|菜馆|菜|烤鸭|火锅|老火锅|'
+    r'小面|牛肉面|刀削面|热干面|炸酱面|担担面|沙茶面|肠旺面|葱油拌面|拉面|米线|过桥米线|米粉|螺蛳粉|酸辣粉|'
+    r'小笼包|小笼|生煎|早茶|点心|茶餐厅|煲仔饭|肠粉|烧鹅|白切鸡|小吃|啤酒|肉夹馍|凉皮|烤鱼|串串|冒菜|钵钵鸡|'
+    r'臭豆腐|红肠|锅包肉|风味|特色菜|私房菜|烤肉|烧烤)'
+)
+_FOOD_VERB_CITY_ZH = re.compile(
+    rf'(?:不想吃|不吃|别吃|爱吃|喜欢吃|想吃|忌口)\s*(?:{_ALL_ZH_CITIES})[^\n，,。！？!?;；]{{0,6}}'
 )
 _STREET_OR_DISH_EN = re.compile(
-    rf'\b(?:{_ALL_EN_CITIES})\s+(?:Road|Rd|Street|St|Avenue|Ave|Square|Duck|Hotpot|Cuisine|Food|Style|Beer|Noodles?)\b',
+    rf'\b(?:{_ALL_EN_CITIES})\s+(?:Road|Rd|Street|St|Avenue|Ave|Square|Duck|Roast\s+Duck|Hotpot|'
+    r'Cuisine|Food|Style|Beer|Noodles?|Dim\s+Sum|Snacks?|Dishes?|Dumplings?|BBQ)\b',
     re.I,
 )
 _ORIGIN_ZH = re.compile(
-    rf'(?:(?:从|由)\s*(?:{_ALL_ZH_CITIES})(?:市)?(?:\s*(?:出发|飞|直飞|坐|乘|过来|过去|到|去|启程))?'
-    rf'|(?:{_ALL_ZH_CITIES})(?:市)?\s*(?:出发|直飞|飞往|飞到|飞来|高铁到|高铁去|动车到|启程))'
+    rf'(?:(?:从|由)\s*(?:{_ALL_ZH_CITIES})(?:市)?(?:\s*(?:出发|飞|直飞|坐|乘|过来|过去|到|去|启程|回来|返回|回程))?'
+    rf'|(?:{_ALL_ZH_CITIES})(?:市)?\s*(?:出发|直飞|飞往|飞到|飞来|高铁到|高铁去|动车到|启程|回来|返回|回程))'
 )
 _ORIGIN_EN = re.compile(
-    rf'\b(?:from|departing(?:\s+from)?|flying\s+from|leaving)\s+(?:{_ALL_EN_CITIES})\b',
+    rf'\b(?:from|departing(?:\s+from)?|flying\s+from|leaving|returning\s+to|back\s+to)\s+(?:{_ALL_EN_CITIES})\b',
+    re.I,
+)
+_TRANSIT_ZH = re.compile(
+    rf'(?:(?:在|经|经由|从)?\s*(?:{_ALL_ZH_CITIES})(?:市)?'
+    r'(?:[^\n，,。！？!?;；]{0,12})?(?:国际机场|机场|火车站|高铁站|动车站|站|口岸|码头)'
+    r'(?:\s*(?:中转|转机|转车|换乘|经停|过境|候机|停留\d+小时))?'
+    rf'|(?:在|经|经由)\s*(?:{_ALL_ZH_CITIES})(?:市)?\s*(?:中转|转机|转车|换乘|经停|过境)'
+    rf'|(?:中转|转机|转车|换乘|经停|过境)\s*(?:在|经)?\s*(?:{_ALL_ZH_CITIES})(?:市)?(?:[^\n，,。！？!?;；]{{0,10}})?(?:机场|站)?)'
+)
+_TRANSIT_EN = re.compile(
+    rf'\b(?:(?:layover|transit(?:ing)?|transfer(?:ring)?|connecting|stopover)\s+(?:in|at|via|through)\s+'
+    rf'(?:{_ALL_EN_CITIES})(?:\s+[A-Za-z]+\s+(?:International\s+)?(?:Airport|Station))?'
+    rf'|(?:via|through|at)\s+(?:{_ALL_EN_CITIES})\s+(?:[A-Za-z]+\s+)?(?:International\s+)?(?:Airport|Station))\b',
+    re.I,
+)
+_BACKGROUND_IDENTITY_ZH = re.compile(
+    rf'(?:我|我们|本人|家里|家人|同伴|朋友)?\s*'
+    rf'(?:是|老家(?:在|是)?|来自|住在|定居(?:在)?|常住(?:在)?|工作在|生活在|出生在|长在|平时在|人在)\s*'
+    rf'(?:{_ALL_ZH_CITIES})(?:市)?(?:人|本地人|居民)?'
+)
+_BACKGROUND_IDENTITY_EN = re.compile(
+    rf"\b(?:(?:i(?:'m|\s+am)|we(?:'re|\s+are))\s+(?:from|in|based\s+in|living\s+in|a\s+local\s+(?:of|in))|"
+    rf"(?:live|living|based|born|raised|reside|residing)\s+in|originally\s+from)\s+(?:{_ALL_EN_CITIES})\b",
+    re.I,
+)
+_PAST_TRAVEL_ZH = re.compile(
+    r'(?:(?:我|我们)?(?:(?:之前|以前|上次|去年|前年|曾经|已经|早就|前阵子|上个月|今年初|刚刚|刚)(?:已经|也|都)?)?'
+    r'(?<!没)(?<!没有)(?<!从没)(?<!未)(?:去过|玩过|游过|到过|待过|住过|逛过|爬过|看过|打卡过|去玩过|旅游过)'
+    r'|(?:我|我们)?刚从)'
+    r'(?:(?!(?:这次|这回|现在|想规划|打算|准备|计划|规划|帮我|给我|改去|换成|还是|不过|但是|但))[^\n，,。！？!?;；]){1,24}'
+)
+_PAST_TRAVEL_EN = re.compile(
+    r"\b(?:(?:i(?:'ve|'d)?|we(?:'ve|'d)?)\s+)?(?:previously|already|just|recently|before|last\s+(?:year|month|week|time))\s+"
+    r"(?:visited|been\s+to|went\s+to|toured|came\s+back\s+from|returned\s+from|got\s+back\s+from)\s+[^.!?;,\n]{1,45}"
+    rf"|\b(?:just\s+(?:got|came)\s+back\s+from|coming\s+from|been\s+to|already\s+visited)\s+(?:{_ALL_EN_CITIES})\b",
+    re.I,
+)
+_COMPARATIVE_CITY_ZH = re.compile(
+    r'(?:不要|别|不想|不用|不希望|避免)?(?:像|不像|相比|比起|对比|不同于)\s*'
+    r'(?:(?!(?:这次|这回|规划|安排|帮我|给我))[^\n，,。！？!?;；]){1,20}'
+)
+_COMPARATIVE_CITY_EN = re.compile(
+    r'\b(?:not\s+like|unlike|compared\s+(?:to|with)|rather\s+than|instead\s+of)\s+[^.!?;,\n]{1,35}',
     re.I,
 )
 _NEGATED_CITY_ZH = re.compile(
-    rf'(?:不要|别(?:再)?|不用|不是|不去|不想去|换掉|先?不管|先?别管|除了|别给我(?:推荐|安排|规划)?)\s*(?:去|在|到)?\s*(?:{_ALL_ZH_CITIES})(?:市)?'
+    rf'(?:不要|别(?:再)?|不用|不是|不去|不想去|不想吃|不吃|换掉|先?不管|先?别管|除了|别给我(?:推荐|安排|规划)?)\s*'
+    rf'(?:去|在|到|吃|安排|推荐|规划)?\s*(?:{_ALL_ZH_CITIES})(?:市)?'
 )
 _NEGATED_CITY_EN = re.compile(
-    rf"\b(?:not|no|don'?t|do\s+not|instead\s+of|rather\s+than|skip|forget|cancel)\s+(?:to\s+|in\s+|for\s+|visiting\s+)?(?:{_ALL_EN_CITIES})\b",
+    rf"\b(?:not|no|don'?t|do\s+not|instead\s+of|rather\s+than|skip|forget|cancel)\s+"
+    rf"(?:to\s+|in\s+|for\s+|visiting\s+|going\s+to\s+)?(?:{_ALL_EN_CITIES})\b",
+    re.I,
+)
+
+# Explicit multi-city / side-trip / excursion cues in traveler turns (only these allow secondary cities).
+_EXCURSION_PREFIX_ZH = re.compile(
+    r'(?:顺便|顺道|顺路|加上|加一天|加半天|抽一天|抽半天|安排一天|安排半天|留一天|留半天|'
+    r'再去|也去|还去|也想去|还想去|一起去|第[一二三四五六七八九十\d]+天(?:去|到|安排|游|逛|玩|乘?高铁去|坐?车去)?|'
+    r'周边游|联游|连游|串联)\s*(?:去|到|游|玩|逛|看|打卡)?\s*([^\n，,。！？!?;；]{1,24})'
+)
+_EXCURSION_SUFFIX_ZH = re.compile(
+    rf'((?:{_ALL_ZH_CITIES})(?:市)?)\s*(?:一日游|半日游|两日游|联游|连游|也想去|也要去|一起玩)'
+)
+_COMBO_CONNECTOR_ZH = re.compile(
+    rf'((?:{_ALL_ZH_CITIES})(?:市)?)\s*(?:\+|＋|&|和|与|及|跟|、|/|—|->|→)\s*((?:{_ALL_ZH_CITIES})(?:市)?)'
+)
+_EXCURSION_PREFIX_EN = re.compile(
+    r'\b(?:side\s+trip\s+to|day\s+trip\s+to|excursion\s+to|also\s+visit(?:ing)?|stop\s+(?:by|in)|'
+    r'add(?:ing)?|include|combine(?:d)?\s+with|plus|and\s+(?:also\s+)?(?:visit|go\s+to|head\s+to)|'
+    r'day\s+\d+[^.!?;,\n]{0,20}\b(?:to|in|visit))\s+([^.!?;,\n]{1,36})',
+    re.I,
+)
+_COMBO_CONNECTOR_EN = re.compile(
+    rf'\b({_ALL_EN_CITIES})\s*(?:\+|&|/|\band\b|\bplus\b|\bwith\b)\s*({_ALL_EN_CITIES})\b',
+    re.I,
+)
+
+# Explicit city-switch phrasing used only when already inside a target-city conversation segment.
+_EXPLICIT_SWITCH_ZH = re.compile(
+    r'(?:改去|改成|改为|换成|换去|换个城市|改规划|重新规划|算了|不去了|先不看|'
+    r'(?:帮我|给我)?(?:规划|安排|做)(?:一个|一份)?[^\n，,。！？!?;；]{0,12}(?:游|行程|路线|攻略))'
+)
+_EXPLICIT_SWITCH_EN = re.compile(
+    r'\b(?:switch\s+to|change\s+(?:destination\s+)?to|instead\s+plan|forget\s+that|plan\s+(?:a\s+)?(?:\d+-day\s+)?trip\s+to)\b',
     re.I,
 )
 
@@ -431,6 +761,42 @@ def canonical_city(name: str | None, *, hints: tuple[str | None, ...] = ()) -> s
     return None
 
 
+def _resolve_region(name: str | None, *, hints: tuple[str | None, ...] = ()) -> tuple[str, frozenset[str]] | None:
+    for candidate in (name, *hints):
+        if type(candidate) is not str or not candidate.strip():
+            continue
+        cleaned = candidate.strip()
+        key = _norm_key(cleaned)
+        if key in _REGION_TO_CITIES:
+            return _REGION_TO_CITIES[key]
+        for suffix in _CITY_SUFFIXES:
+            if cleaned.endswith(suffix) and len(cleaned) > len(suffix):
+                subkey = _norm_key(cleaned[:-len(suffix)])
+                if subkey in _REGION_TO_CITIES:
+                    return _REGION_TO_CITIES[subkey]
+    return None
+
+
+def _resolve_destination_scope(
+    destination: str | None,
+    *,
+    hints: tuple[str | None, ...] = (),
+) -> tuple[str | None, set[str] | None]:
+    """Return `(scope_id, allowed_city_codes)` for a city or provincial/regional destination.
+
+    Returns `(None, None)` when neither the destination nor its hints can be resolved to a known
+    city or known province/region, so unresolved administrative areas never trigger blanket blocks.
+    """
+    city_code = canonical_city(destination, hints=hints)
+    if city_code is not None:
+        return city_code, {city_code}
+    region = _resolve_region(destination, hints=hints)
+    if region is not None:
+        region_id, region_cities = region
+        return region_id, set(region_cities)
+    return None, None
+
+
 def destination_constraint_prompt(destination: str, *, resolved_name: str | None = None) -> str:
     """Strong destination lock injected at the very top of planning/discussion system prompts."""
     clean = ' '.join(destination.split())
@@ -439,8 +805,10 @@ def destination_constraint_prompt(destination: str, *, resolved_name: str | None
         resolved_clean = ' '.join(resolved_name.split())
         dest_code = canonical_city(clean)
         resolved_code = canonical_city(resolved_clean)
-        compatible = dest_code is None or resolved_code is None or dest_code == resolved_code
-        if (compatible and resolved_clean and resolved_clean.casefold() != clean.casefold()
+        resolved_is_region = _resolve_region(resolved_clean) is not None and resolved_code is None
+        compatible = dest_code is None or resolved_code == dest_code
+        if (compatible and not (dest_code is not None and resolved_is_region)
+                and resolved_clean and resolved_clean.casefold() != clean.casefold()
                 and clean not in resolved_clean):
             label = f'{clean} ({resolved_clean})'
     return (
@@ -454,37 +822,104 @@ def destination_constraint_prompt(destination: str, *, resolved_name: str | None
     )
 
 
-def _strip_non_destination_city_mentions(text: str, *, strip_negated: bool = False) -> str:
-    """Blank out street/dish names and origin/departure phrases so they are not mistaken for target cities."""
+def _strip_non_destination_city_mentions(
+    text: str,
+    *,
+    strip_negated: bool = False,
+    strip_background: bool = False,
+) -> str:
+    """Blank out street/dish names, origins, transit hubs, and optional background/negation phrases."""
     cleaned = _STREET_OR_DISH_ZH.sub(' ', text)
+    cleaned = _FOOD_VERB_CITY_ZH.sub(' ', cleaned)
     cleaned = _STREET_OR_DISH_EN.sub(' ', cleaned)
     cleaned = _ORIGIN_ZH.sub(' ', cleaned)
     cleaned = _ORIGIN_EN.sub(' ', cleaned)
+    cleaned = _TRANSIT_ZH.sub(' ', cleaned)
+    cleaned = _TRANSIT_EN.sub(' ', cleaned)
+    if strip_background:
+        cleaned = _PAST_TRAVEL_ZH.sub(' ', cleaned)
+        cleaned = _PAST_TRAVEL_EN.sub(' ', cleaned)
+        cleaned = _BACKGROUND_IDENTITY_ZH.sub(' ', cleaned)
+        cleaned = _BACKGROUND_IDENTITY_EN.sub(' ', cleaned)
+        cleaned = _COMPARATIVE_CITY_ZH.sub(' ', cleaned)
+        cleaned = _COMPARATIVE_CITY_EN.sub(' ', cleaned)
     if strip_negated:
         cleaned = _NEGATED_CITY_ZH.sub(' ', cleaned)
         cleaned = _NEGATED_CITY_EN.sub(' ', cleaned)
     return cleaned
 
 
-def _mentioned_cities_in_text(text: str, *, include_landmarks: bool = True, strip_negated: bool = False) -> set[str]:
+def _cities_in_cleaned_text(cleaned: str, *, include_landmarks: bool = True) -> set[str]:
     cities: set[str] = set()
-    cleaned = _strip_non_destination_city_mentions(text, strip_negated=strip_negated)
     for code, patterns in _CITY_NAME_PATTERNS.items():
         if any(p.search(cleaned) for p in patterns):
             cities.add(code)
     if include_landmarks:
         for profile in CITY_PROFILES:
-            if any(p.search(text) for p in profile.landmarks):
+            if any(p.search(cleaned) for p in profile.landmarks):
                 cities.add(profile.code)
-        if _GREAT_WALL_GENERIC.search(text):
+        if _GREAT_WALL_GENERIC.search(cleaned):
             cities.add('beijing')
     return cities
 
 
-def _mentions_target(text: str, target_code: str | None, raw_terms: tuple[str, ...]) -> bool:
-    if target_code is not None:
-        if target_code in _mentioned_cities_in_text(text, include_landmarks=True):
-            return True
+def _active_foreign_cities(text: str, allowed_target_cities: set[str] | None) -> set[str]:
+    cleaned = _strip_non_destination_city_mentions(text, strip_negated=True, strip_background=True)
+    mentioned = _cities_in_cleaned_text(cleaned, include_landmarks=True)
+    if not allowed_target_cities:
+        return mentioned
+    return mentioned - allowed_target_cities
+
+
+def _is_explicit_city_switch(text: str) -> bool:
+    return bool(_EXPLICIT_SWITCH_ZH.search(text) or _EXPLICIT_SWITCH_EN.search(text))
+
+
+def _requested_secondary_cities(text: str, base_allowed: set[str]) -> set[str]:
+    """Extract secondary cities ONLY when the traveler explicitly requests a side trip or multi-city combo."""
+    cleaned = _strip_non_destination_city_mentions(text, strip_negated=True, strip_background=True)
+    added: set[str] = set()
+    for pattern in (_EXCURSION_PREFIX_ZH, _EXCURSION_PREFIX_EN):
+        for match in pattern.finditer(cleaned):
+            added.update(_cities_in_cleaned_text(match[1], include_landmarks=True))
+    for match in _EXCURSION_SUFFIX_ZH.finditer(cleaned):
+        code = canonical_city(match[1])
+        if code is not None:
+            added.add(code)
+    # Multi-city combos ("广州+深圳", "Shanghai and Suzhou") only propagate from already-allowed cities.
+    known = set(base_allowed) | added
+    pairs: list[tuple[str, str]] = []
+    for pattern in (_COMBO_CONNECTOR_ZH, _COMBO_CONNECTOR_EN):
+        for match in pattern.finditer(cleaned):
+            left = canonical_city(match[1])
+            right = canonical_city(match[2])
+            if left and right and left != right:
+                pairs.append((left, right))
+    changed = True
+    while changed:
+        changed = False
+        for left, right in pairs:
+            if left in known and right not in known:
+                known.add(right)
+                added.add(right)
+                changed = True
+            elif right in known and left not in known:
+                known.add(left)
+                added.add(left)
+                changed = True
+    return added
+
+
+def _mentions_target(text: str, target_cities: set[str] | None, raw_terms: tuple[str, ...]) -> bool:
+    if target_cities:
+        cleaned = _strip_non_destination_city_mentions(text, strip_negated=False, strip_background=False)
+        for code in target_cities:
+            patterns = _CITY_NAME_PATTERNS.get(code)
+            if patterns and any(p.search(cleaned) for p in patterns):
+                return True
+            profile = _PROFILES_BY_CODE.get(code)
+            if profile and any(p.search(text) for p in profile.landmarks):
+                return True
     folded = unicodedata.normalize('NFKC', text).casefold()
     for term in raw_terms:
         if term and term in folded:
@@ -515,6 +950,9 @@ def isolate_destination_turns(
 ) -> tuple[tuple, tuple]:
     """Prune prior-city turns when switching destinations while preserving same-city follow-up history.
 
+    Once the conversation has entered the target-city segment, incidental mentions of other cities
+    (comparisons, negations, past travel, hometowns, transit airports, regional dishes) never prune
+    earlier target-city turns (preserving allergies, budget, and mobility constraints).
     Always retains `turns[-1]` (the current traveler message). When `references` aligns with
     `turns[:-1]`, slices `references` with the exact same start index so provenance stays aligned.
     """
@@ -522,44 +960,75 @@ def isolate_destination_turns(
         return turns, references
     start = max(0, min(min_start_index, len(turns) - 1))
     if destination and destination.strip():
-        target_code = canonical_city(destination, hints=target_hints)
+        _, target_cities = _resolve_destination_scope(destination, hints=target_hints)
         raw_terms = _raw_target_terms(destination, target_hints)
+        first_target = next(
+            (i for i in range(start, len(turns)) if _mentions_target(turns[i].text, target_cities, raw_terms)),
+            None,
+        )
         last_foreign: int | None = None
         for idx in range(start, len(turns) - 1):
             text = turns[idx].text
-            if _mentions_target(text, target_code, raw_terms):
+            if _mentions_target(text, target_cities, raw_terms):
                 continue
-            mentioned = _mentioned_cities_in_text(text, include_landmarks=True, strip_negated=False)
-            foreign = {c for c in mentioned if c != target_code}
-            if foreign:
-                last_foreign = idx
+            foreign = _active_foreign_cities(text, target_cities)
+            if not foreign:
+                continue
+            if first_target is not None and idx > first_target:
+                # Inside the confirmed target-city segment: do not discard earlier target turns unless
+                # this turn explicitly switches to another city AND a later turn re-enters the target.
+                has_later_target = any(
+                    _mentions_target(turns[k].text, target_cities, raw_terms)
+                    for k in range(idx + 1, len(turns))
+                )
+                if not (has_later_target and _is_explicit_city_switch(text)):
+                    continue
+            last_foreign = idx
         if last_foreign is not None:
-            # Start from the first turn after the last foreign-city turn that introduces the target
-            # destination (or right after `last_foreign` if none explicitly names it).
-            next_target = next(
-                (k for k in range(last_foreign + 1, len(turns))
-                 if _mentions_target(turns[k].text, target_code, raw_terms)),
-                None,
-            )
-            start = max(start, next_target if next_target is not None else last_foreign + 1)
+            start = max(start, last_foreign + 1)
     kept_turns = turns[start:]
     kept_refs = references[start:] if len(references) == len(turns) - 1 else references
     return kept_turns, kept_refs
 
 
-def _scan_landmarks(text: str, allowed_cities: set[str]) -> list[tuple[str, str]]:
+def _active_homonymous_anchors(
+    allowed_cities: set[str],
+    non_comparative_texts: list[str],
+) -> tuple[_HomonymousAnchor, ...]:
+    active: list[_HomonymousAnchor] = []
+    combined = '\n'.join(non_comparative_texts)
+    for anchor in _HOMONYMOUS_ANCHORS:
+        if (allowed_cities & anchor.anchor_cities) or (combined and anchor.qualified.search(combined)):
+            active.append(anchor)
+    return tuple(active)
+
+
+def _scan_landmarks(
+    text: str,
+    allowed_cities: set[str],
+    active_anchors: tuple[_HomonymousAnchor, ...] = (),
+) -> list[tuple[str, str]]:
     hits: list[tuple[str, str]] = []
     if not text:
         return hits
+
+    def _exempted(city_code: str, matched: str) -> bool:
+        return any(
+            anchor.foreign_city == city_code and anchor.short_match.fullmatch(matched) is not None
+            for anchor in active_anchors
+        )
+
     for profile in CITY_PROFILES:
         if profile.code in allowed_cities:
             continue
         for pattern in profile.landmarks:
             for match in pattern.finditer(text):
-                hits.append((profile.code, match[0]))
+                if not _exempted(profile.code, match[0]):
+                    hits.append((profile.code, match[0]))
     if not (allowed_cities & _GREAT_WALL_CITIES):
         for match in _GREAT_WALL_GENERIC.finditer(text):
-            hits.append(('beijing', match[0]))
+            if not _exempted('beijing', match[0]):
+                hits.append(('beijing', match[0]))
     return hits
 
 
@@ -579,17 +1048,17 @@ def detect_cross_city_conflict(
     """
     if not destination or not destination.strip():
         return None
-    target_code = canonical_city(destination, hints=target_hints)
-    allowed: set[str] = set()
-    if target_code is not None:
-        allowed.add(target_code)
-    # Allow secondary cities explicitly requested as excursions in the traveler's own isolated turns
-    # (excluding departure origins and negated cities).
+    scope_id, allowed = _resolve_destination_scope(destination, hints=target_hints)
+    if scope_id is None or allowed is None:
+        # Unresolved administrative/regional destination: never blanket-block with an empty allow set.
+        return None
+    # Allow secondary cities ONLY when explicitly requested as side trips / multi-city combos in
+    # the traveler's isolated turns (background mentions such as "之前去过北京" are stripped).
     for traveler_text in traveler_texts:
         if type(traveler_text) is str and traveler_text.strip():
-            allowed.update(_mentioned_cities_in_text(traveler_text, include_landmarks=True, strip_negated=True))
+            allowed.update(_requested_secondary_cities(traveler_text, allowed))
 
-    hits: list[tuple[str, str]] = []
+    place_names: list[str] = []
     if isinstance(days, list):
         for day in days:
             if not isinstance(day, dict):
@@ -602,8 +1071,9 @@ def detect_cross_city_conflict(
                     continue
                 place = activity.get('place_name')
                 if type(place) is str and place.strip():
-                    hits.extend(_scan_landmarks(place, allowed))
+                    place_names.append(place)
 
+    non_comparative_clauses: list[str] = []
     if type(answer_text) is str and answer_text.strip():
         for clause in _CLAUSE_SPLIT.split(answer_text):
             piece = clause.strip()
@@ -611,13 +1081,21 @@ def detect_cross_city_conflict(
                 continue
             if _COMPARATIVE_CLAUSE.search(piece):
                 continue
-            hits.extend(_scan_landmarks(piece, allowed))
+            non_comparative_clauses.append(piece)
+
+    active_anchors = _active_homonymous_anchors(allowed, [*place_names, *non_comparative_clauses])
+
+    hits: list[tuple[str, str]] = []
+    for place in place_names:
+        hits.extend(_scan_landmarks(place, allowed, active_anchors))
+    for piece in non_comparative_clauses:
+        hits.extend(_scan_landmarks(piece, allowed, active_anchors))
 
     if not hits:
         return None
     foreign_cities = tuple(sorted({city for city, _ in hits}))
     return CrossCityConflict(
-        target_code=target_code or 'other',
+        target_code=scope_id,
         foreign_cities=foreign_cities,
         match_count=len(hits),
         matches=tuple(hits),

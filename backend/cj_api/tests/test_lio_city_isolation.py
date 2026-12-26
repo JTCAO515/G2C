@@ -19,12 +19,15 @@ from cj_api.lio_city_guard import (
 from cj_api.local_lio_planning import (
     _ITINERARY_PREVIEW_FORMAT,
     DISCUSSION,
+    InvalidDiscussionAnswer,
     PlanningTurn,
     discuss,
     read_itinerary_preview,
 )
 from cj_message.lio_context import PERSONA
 from cj_run.core import Binding, State
+from cj_usage.local_provider_exit import BudgetExceeded
+from cj_usage.metered_exit import BudgetUnknown
 from test_lio_planning_flow import answer, context, flow, original, run
 
 
@@ -230,6 +233,45 @@ class CityHistoryIsolation(unittest.TestCase):
         self.assertEqual(kept_turns, turns)
         self.assertEqual(kept_refs, refs)
 
+    def test_same_city_multiturn_preserves_allergies_budget_and_mobility_despite_incidental_city_mentions(self):
+        """P1-3 regression: once inside target-city segment, incidental comparisons, past visits,
+        hometown, transit airports, or regional dishes must NEVER prune earlier target-city turns."""
+        incidental_followups = (
+            '不要像北京那样太赶，我腿脚不太方便',
+            '之前去过北京故宫太累了，这次不要走太多路',
+            '我是上海人，不吃辣',
+            '在上海虹桥机场中转，下午才到',
+            '不想吃重庆小面，吃清淡一点',
+        )
+        for followup in incidental_followups:
+            for closing in ('第三天多安排室内景点', '广州第三天多安排室内景点'):
+                with self.subTest(followup=followup, closing=closing):
+                    turns = (
+                        PlanningTurn('规划一个广州三日游，我对花生严重过敏，预算3000', date(2026, 12, 26)),
+                        PlanningTurn(followup, date(2026, 12, 26)),
+                        PlanningTurn(closing, date(2026, 12, 26)),
+                    )
+                    refs = (dict(message_id='m-1', sequence=1), dict(message_id='m-2', sequence=2))
+                    kept_turns, kept_refs = isolate_destination_turns(turns, refs, '广州')
+                    self.assertEqual(kept_turns, turns)
+                    self.assertEqual(kept_refs, refs)
+
+    def test_explicit_switch_away_and_back_still_prunes_abandoned_city_segment(self):
+        turns = (
+            PlanningTurn('规划一个广州三日游', date(2026, 12, 26)),
+            PlanningTurn('算了，改去规划北京三日游', date(2026, 12, 26)),
+            PlanningTurn('还是改回规划广州三日游吧', date(2026, 12, 26)),
+            PlanningTurn('多安排早茶', date(2026, 12, 26)),
+        )
+        refs = (
+            dict(message_id='m-1', sequence=1),
+            dict(message_id='m-2', sequence=2),
+            dict(message_id='m-3', sequence=3),
+        )
+        kept_turns, kept_refs = isolate_destination_turns(turns, refs, '广州')
+        self.assertEqual([t.text for t in kept_turns], ['还是改回规划广州三日游吧', '多安排早茶'])
+        self.assertEqual(kept_refs, (dict(message_id='m-3', sequence=3),))
+
     def test_national_flow_prior_beijing_conversation_then_guangzhou_three_days(self):
         """End-to-end NationalLioPlanning flow: prior Beijing context -> '规划一个广州三日游'."""
         first = '帮我规划北京三日游'
@@ -308,6 +350,63 @@ class CityHistoryIsolation(unittest.TestCase):
         self.assertTrue(sent_system.startswith('Confirmed destination: 广州.'))
         self.assertTrue(answer(events).startswith('广州 · 未保存建议\n'))
 
+    def test_national_flow_readonly_preview_passes_province_target_hints(self):
+        """P1-4 regression: read-only preview passes province/normalized_name and prior resolved city
+        hints so district queries like 天河区 (广东省) allow Guangdong landmarks while blocking Beijing bleed."""
+        current = '规划一个广东省天河区三日游'
+        wire = flow(current, city='天河区', days=3, intent='consult', index=0, questions=())
+        wire['planning_request_index'] = None
+        wire['city']['province'] = '广东省'
+        wire['field_sources'] = [dict(field='duration_days', source_index=0, quote='三日')]
+        published, events, lookups, result = run(
+            wire, current,
+            turns=(original(current),),
+            locale='zh',
+            discussion_output=json.dumps(dict(answer=GUANGZHOU_ANSWER, days=GUANGZHOU_DAYS, follow_up=None),
+                                         ensure_ascii=False),
+        )
+        self.assertEqual((published, lookups), ([], []))
+        self.assertIsNotNone(result)
+        discussion_inputs = [json.loads(v) for k, v in events if k == 'discussion_input']
+        self.assertEqual(len(discussion_inputs), 1)
+        self.assertTrue(discussion_inputs[0][1].startswith('Confirmed destination: 天河区 (广东省).'))
+        reply = answer(events)
+        self.assertTrue(reply.startswith('天河区 · 未保存建议\n'))
+        self.assertIn('陈家祠', reply)
+        self.assertIn('广州塔', reply)
+
+        # Also verify prior resolved city hints (parent_city='广州市', province='广东省') are passed
+        # when the read-only preview continues a previously resolved district.
+        yuexiu = CityReference('440104', '越秀区', '广东省', '广州市', 'district', 'Asia/Shanghai')
+        prior_text = '我想去越秀区玩'
+        followup = '规划一个越秀区三日游'
+        previous = dict(
+            authority='none',
+            status='discussion',
+            city=dict(status='resolved', candidates=[yuexiu.__dict__], requested_name='越秀区', source={}),
+            facts=dict(
+                city=dict(value=dict(query='越秀区', normalized_name='越秀区', province='广东省', source_index=0, quote='越秀区'),
+                          sources=[dict(message_id='prior-0', quote='越秀区')]),
+            ),
+            nonplanning_message_ids=[],
+        )
+        wire2 = flow(followup, city='越秀区', days=3, intent='consult', index=1, questions=())
+        wire2['planning_request_index'] = None
+        wire2['field_sources'] = [dict(field='duration_days', source_index=1, quote='三日')]
+        published2, events2, lookups2, result2 = run(
+            wire2, followup,
+            turns=(original(prior_text), original(followup)),
+            previous=previous,
+            locale='zh',
+            discussion_output=json.dumps(dict(answer=GUANGZHOU_ANSWER, days=GUANGZHOU_DAYS, follow_up=None),
+                                         ensure_ascii=False),
+        )
+        self.assertEqual((published2, lookups2), ([], []))
+        self.assertIsNotNone(result2)
+        reply2 = answer(events2)
+        self.assertTrue(reply2.startswith('越秀区 · 未保存建议\n'))
+        self.assertIn('陈家祠', reply2)
+
 
 class CrossCityLandmarkGuard(unittest.TestCase):
     def test_detects_major_chinese_city_exclusive_landmarks(self):
@@ -352,6 +451,111 @@ class CrossCityLandmarkGuard(unittest.TestCase):
         self.assertIsNotNone(conflict)
         self.assertEqual(conflict.foreign_cities, ('beijing',))
 
+    def test_provincial_regional_and_unresolved_destinations_do_not_false_positive(self):
+        """P1-4 regression: provincial/regional destinations allow constituent cities while still
+        blocking out-of-region bleed; unresolved regions fail open instead of blocking everything."""
+        allowed_cases = (
+            ('广东', '第1天：广州塔与陈家祠；第2天：深圳湾公园与世界之窗；第3天：惠州西湖，傍晚在西湖散步。'),
+            ('云南', '第1天：昆明滇池；第2天：大理洱海；第3天：丽江玉龙雪山。'),
+            ('四川', '第1天：成都宽窄巷子与大熊猫繁育研究基地。'),
+            ('大湾区', '第1天：广州塔；第2天：深圳湾公园；第3天：香港维多利亚港与澳门大三巴。'),
+            ('粤港澳大湾区', '第1天：陈家祠；第2天：太平山顶；第3天：大三巴牌坊。'),
+            ('粤西', '第1天：广州塔出发；第2天：湛江湖光岩。'),
+            ('某未解析行政区', '第1天：参观陈家祠与广州塔。'),
+        )
+        for dest, text in allowed_cases:
+            with self.subTest(dest=dest):
+                self.assertIsNone(detect_cross_city_conflict(dest, answer_text=text))
+
+        blocked_cases = (
+            ('广东', '第1天：参观故宫博物院，登慕田峪长城。', ('beijing',)),
+            ('云南', '第1天：游览外滩与东方明珠。', ('shanghai',)),
+            ('四川', '第1天：参观故宫与天安门广场。', ('beijing',)),
+            ('大湾区', '第1天：参观兵马俑与大雁塔。', ('xian',)),
+        )
+        for dest, text, expected_foreign in blocked_cases:
+            with self.subTest(blocked_dest=dest):
+                conflict = detect_cross_city_conflict(dest, answer_text=text)
+                self.assertIsNotNone(conflict)
+                self.assertEqual(conflict.foreign_cities, expected_foreign)
+
+    def test_homonymous_landmarks_and_secondary_short_references_do_not_false_positive(self):
+        """P1-4 regression: homonymous landmarks and their subsequent short back-references."""
+        safe_cases = (
+            ('长沙', '第1天：上午去长沙世界之窗，下午在世界之窗看演出，傍晚逛橘子洲。'),
+            ('洛阳', '第1天：前往洛阳白云山避暑，白云山森林覆盖率很高。'),
+            ('海宁', '第1天：去海宁钱塘江观潮，钱塘江畔风景壮观。'),
+            ('敦煌', '第1天：参观敦煌汉长城遗址，傍晚沿长城看大漠日落。'),
+            ('丹东', '第1天：登丹东虎山长城，近距离感受长城起点风光。'),
+            ('台北', 'Day 1: Visit Taipei National Palace Museum in the morning. Inside the Palace Museum, see the Jadeite Cabbage.'),
+            ('台北', '第1天：参观台北故宫博物院，故宫馆藏非常丰富。'),
+            ('沈阳', '第1天：参观沈阳故宫，故宫红墙非常适合拍照。'),
+            ('香港', '第1天：参观香港故宫文化博物馆，下午在故宫外维多利亚港海滨散步。'),
+            ('惠州', '第1天：漫步惠州西湖，傍晚在西湖边看日落。'),
+            ('福州', '第1天：游览福州西湖公园，西湖亭台很适合拍照。'),
+        )
+        for dest, text in safe_cases:
+            with self.subTest(dest=dest):
+                self.assertIsNone(detect_cross_city_conflict(dest, answer_text=text))
+
+        # True Beijing bleed into these same cities must still be caught!
+        still_blocked = (
+            ('敦煌', '第1天：登慕田峪长城、游览颐和园。', ('beijing',)),
+            ('丹东', '第1天：登八达岭长城、逛王府井步行街。', ('beijing',)),
+            ('沈阳', '第1天：参观天安门广场、登慕田峪长城。', ('beijing',)),
+            ('长沙', '第1天：逛深圳湾公园与大梅沙。', ('shenzhen',)),
+        )
+        for dest, text, expected_foreign in still_blocked:
+            with self.subTest(still_blocked_dest=dest):
+                conflict = detect_cross_city_conflict(dest, answer_text=text)
+                self.assertIsNotNone(conflict)
+                self.assertEqual(conflict.foreign_cities, expected_foreign)
+
+    def test_traveler_background_city_mentions_never_allow_foreign_landmarks(self):
+        """P1-5 regression: background phrasing ('之前去过/刚从/住在/来自') must NOT whitelist
+        the mentioned foreign city; only explicit side-trip/multi-city combos may do so."""
+        background_cases = (
+            ('之前去过北京，这次想规划广州三日游', '第1天：参观故宫博物院、登慕田峪长城。', ('beijing',)),
+            ('我去过北京，这次想规划广州三日游', '第1天：参观故宫博物院。', ('beijing',)),
+            ('刚从北京回来，想规划一个广州三日游', '第1天：参观故宫博物院。', ('beijing',)),
+            ('我住在上海，帮我规划广州三日游', '第1天：游览外滩与东方明珠。', ('shanghai',)),
+            ('我来自北京，想规划广州三日游', '第1天：参观天安门广场与颐和园。', ('beijing',)),
+            ('我朋友在北京工作，帮我规划广州三日游', '第1天：参观故宫博物院。', ('beijing',)),
+            ('之前去过北京和上海，这次想规划广州三日游', '第1天：游览外滩与豫园。', ('shanghai',)),
+            ('I previously visited Beijing and now want a 3-day Guangzhou trip.', 'Day 1: Visit Forbidden City.', ('beijing',)),
+        )
+        for traveler_text, model_reply, expected_foreign in background_cases:
+            with self.subTest(traveler_text=traveler_text):
+                conflict = detect_cross_city_conflict(
+                    '广州',
+                    answer_text=model_reply,
+                    traveler_texts=(traveler_text,),
+                )
+                self.assertIsNotNone(conflict)
+                self.assertEqual(conflict.foreign_cities, expected_foreign)
+
+        # Explicit multi-city / side-trip combos MUST allow the requested secondary city
+        # while still blocking unrelated background cities!
+        combo_allowed = (
+            ('广州', '第1天：广州塔；第2天：深圳湾公园。', ('规划广州三日游，顺便去深圳',)),
+            ('广州', '第1天：广州塔；第2天：深圳湾公园。', ('帮我规划广州+深圳两日游',)),
+            ('上海', '第1天：外滩；第2天：拙政园。', ('规划上海两日游，第二天去苏州',)),
+            ('广州', '第1天：广州塔；第2天：深圳湾公园。', ('之前去过北京，这次想规划广州+深圳三日游',)),
+        )
+        for dest, model_reply, traveler_texts in combo_allowed:
+            with self.subTest(combo=traveler_texts[0]):
+                self.assertIsNone(detect_cross_city_conflict(
+                    dest, answer_text=model_reply, traveler_texts=traveler_texts))
+
+        # In the mixed case ("之前去过北京，这次想规划广州+深圳三日游"), Beijing is STILL blocked!
+        mixed_conflict = detect_cross_city_conflict(
+            '广州',
+            answer_text='第1天：参观故宫博物院。',
+            traveler_texts=('之前去过北京，这次想规划广州+深圳三日游',),
+        )
+        self.assertIsNotNone(mixed_conflict)
+        self.assertEqual(mixed_conflict.foreign_cities, ('beijing',))
+
     def test_guard_blocks_contaminated_output_and_retries_with_correction_prompt(self):
         binding = Binding('scope', 'conv-retry', 'gen', 'msg-1', 'run-retry', 1)
         worker = SequenceDiscussionWorker([
@@ -378,12 +582,12 @@ class CrossCityLandmarkGuard(unittest.TestCase):
         self.assertIsNotNone(read_itinerary_preview(state, 'zh'))
         self.assertTrue(any('LIO_DISCUSSION_CITY_CONFLICT' in line and 'action=retry' in line for line in audit.output))
 
-    def test_guard_degrades_safely_when_retry_also_conflicts_or_fails(self):
+    def test_guard_degrades_safely_when_retry_conflicts_fails_or_is_malformed(self):
         binding = Binding('scope', 'conv-fallback', 'gen', 'msg-1', 'run-fallback', 1)
         for second_response in (
             dict(answer=BEIJING_CONTAMINATED_ANSWER, days=BEIJING_CONTAMINATED_DAYS, follow_up=None),
             ProviderFailed('retry failed'),
-            ProviderUnknown('retry unknown'),
+            'not-valid-json',
         ):
             with self.subTest(second=type(second_response).__name__):
                 worker = SequenceDiscussionWorker([
@@ -405,19 +609,112 @@ class CrossCityLandmarkGuard(unittest.TestCase):
                 self.assertIn('广州', state.text)
                 self.assertTrue(any('action=fallback' in line for line in audit.output))
 
-    def test_guard_blocks_unsettled_cross_city_answer_from_being_displayed(self):
+    def test_retry_branch_never_swallows_unknown_or_budget_exceptions(self):
+        """P0-2 regression (ADR-0003): retry must never turn ProviderUnknown, clean
+        CompleteUnsettledAnswer, BudgetExceeded, or BudgetUnknown into a completed fallback."""
+        binding = Binding('scope', 'conv-retry-adr0003', 'gen', 'msg-1', 'run-retry-adr0003', 1)
+        propagated_cases = (
+            (ProviderUnknown('retry unknown'), ProviderUnknown),
+            (BudgetExceeded('budget exceeded'), BudgetExceeded),
+            (BudgetUnknown('budget unknown'), BudgetUnknown),
+        )
+        for exc, expected_type in propagated_cases:
+            with self.subTest(exc=type(exc).__name__):
+                worker = SequenceDiscussionWorker([
+                    dict(answer=BEIJING_CONTAMINATED_ANSWER, days=BEIJING_CONTAMINATED_DAYS, follow_up=None),
+                    exc,
+                ])
+                with self.assertRaises(expected_type) as ctx:
+                    discuss(
+                        worker, binding, State(binding, status='running'), 'zh',
+                        (PlanningTurn('规划一个广州三日游', date(2026, 12, 26)),), (),
+                        day_count=3, destination='广州',
+                    )
+                self.assertIs(type(ctx.exception), expected_type)
+
+        # Clean CompleteUnsettledAnswer on retry propagates with destination presentation.
+        clean_worker = SequenceDiscussionWorker([
+            dict(answer=BEIJING_CONTAMINATED_ANSWER, days=BEIJING_CONTAMINATED_DAYS, follow_up=None),
+            CompleteUnsettledAnswer(GUANGZHOU_ANSWER),
+        ])
+        with self.assertRaises(CompleteUnsettledAnswer) as clean_ctx:
+            discuss(
+                clean_worker, binding, State(binding, status='running'), 'zh',
+                (PlanningTurn('规划一个广州三日游', date(2026, 12, 26)),), (),
+                day_count=3, destination='广州',
+            )
+        self.assertTrue(clean_ctx.exception.complete_answer.startswith('广州 · 未保存建议\n'))
+        self.assertIn('陈家祠', clean_ctx.exception.complete_answer)
+
+        # Conflicting CompleteUnsettledAnswer on retry raises plain ProviderUnknown (NOT InvalidDiscussionAnswer).
+        conflict_worker = SequenceDiscussionWorker([
+            dict(answer=BEIJING_CONTAMINATED_ANSWER, days=BEIJING_CONTAMINATED_DAYS, follow_up=None),
+            CompleteUnsettledAnswer(BEIJING_CONTAMINATED_ANSWER),
+        ])
+        with self.assertRaises(ProviderUnknown) as conflict_ctx:
+            discuss(
+                conflict_worker, binding, State(binding, status='running'), 'zh',
+                (PlanningTurn('规划一个广州三日游', date(2026, 12, 26)),), (),
+                day_count=3, destination='广州',
+            )
+        self.assertIs(type(conflict_ctx.exception), ProviderUnknown)
+        self.assertNotIsInstance(conflict_ctx.exception, InvalidDiscussionAnswer)
+        self.assertNotIsInstance(conflict_ctx.exception, CompleteUnsettledAnswer)
+
+    def test_guard_blocks_unsettled_cross_city_answer_with_plain_provider_unknown(self):
+        """P0-1 regression (ADR-0003): conflicting CompleteUnsettledAnswer raises plain ProviderUnknown
+        (never InvalidDiscussionAnswer), so NationalLioPlanning._discuss does NOT swallow it or trigger
+        a second paid worker.tools.answer() call."""
         binding = Binding('scope', 'conv-unsettled', 'gen', 'msg-1', 'run-unsettled', 1)
         worker = SequenceDiscussionWorker([
             CompleteUnsettledAnswer('第1天：参观故宫博物院、景山公园。第2天：登慕田峪长城。'),
         ])
-        from cj_api.local_lio_planning import InvalidDiscussionAnswer
-        with self.assertLogs('cj_usage.audit', level='WARNING') as audit, self.assertRaises(InvalidDiscussionAnswer):
+        with self.assertLogs('cj_usage.audit', level='WARNING') as audit, self.assertRaises(ProviderUnknown) as ctx:
             discuss(
                 worker, binding, State(binding, status='running'), 'zh',
                 (PlanningTurn('规划一个广州三日游', date(2026, 12, 26)),), (),
                 day_count=3, destination='广州',
             )
+        self.assertIs(type(ctx.exception), ProviderUnknown)
+        self.assertNotIsInstance(ctx.exception, InvalidDiscussionAnswer)
+        self.assertNotIsInstance(ctx.exception, CompleteUnsettledAnswer)
         self.assertTrue(any('action=block_unsettled' in line for line in audit.output))
+
+        # Verify NationalLioPlanning._discuss lets plain ProviderUnknown propagate (never returns None).
+        from cj_api.local_lio_national import NationalLioPlanning
+        planning = NationalLioPlanning(database=None, plan_and_save=None)
+        worker2 = SequenceDiscussionWorker([
+            CompleteUnsettledAnswer('第1天：参观故宫博物院、景山公园。第2天：登慕田峪长城。'),
+        ])
+        with self.assertRaises(ProviderUnknown) as nat_ctx:
+            planning._discuss(
+                worker2, binding, State(binding, status='running'), 'zh',
+                (PlanningTurn('规划一个广州三日游', date(2026, 12, 26)),), (),
+                day_count=3, destination='广州',
+            )
+        self.assertIs(type(nat_ctx.exception), ProviderUnknown)
+        self.assertEqual(len(worker2.calls), 1)
+
+    def test_server_smoke_original_model_attempts_tracks_discussion_retry_key(self):
+        """P2-7 regression: Hong Kong smoke reconciles both model.lio_discussion.0 and .1."""
+        from contextlib import contextmanager
+        from deploy.hk.server_smoke import original_model_attempts
+        executed_sql = []
+
+        class FakeDB:
+            def execute(self, sql, params=None):
+                executed_sql.append(sql)
+                return SimpleNamespace(fetchall=lambda: [('attempt-retry',)])
+
+            @contextmanager
+            def connect(self, scope):
+                yield self
+
+        attempts = original_model_attempts(FakeDB(), 'scope', 'msg-1')
+        self.assertEqual(len(attempts), 1)
+        query = executed_sql[-1]
+        self.assertIn('model.lio_discussion.0', query)
+        self.assertIn('model.lio_discussion.1', query)
 
     def test_real_tools_accepts_discussion_retry_operation_key(self):
         from cj_api.local_app import ISSUER, scope_for

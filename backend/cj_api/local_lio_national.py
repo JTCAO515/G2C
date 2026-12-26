@@ -1762,9 +1762,16 @@ class NationalLioPlanning:
             state=context(worker,binding,state,dict(authority='none',status='plan_preview'))
             ro_start=(city['source_index'] if previous is not None and not self._same_prior_city(read_only,previous)
                       and (previous.get('city') is not None or previous.get('facts',{}).get('city') is not None) else 0)
+            ro_hints=[]
+            if previous is not None and self._same_prior_city(read_only,previous):
+                old_city=previous.get('city')
+                if old_city is not None and old_city.get('status')=='resolved' and len(old_city.get('candidates',[]))==1:
+                    c=old_city['candidates'][0]
+                    ro_hints.extend(h for h in (c.get('name'),c.get('parent_city'),c.get('province')) if h)
+            ro_hints.extend(h for h in (city.get('normalized_name'),city.get('province')) if h)
             return self._discuss(worker,binding,state,original.locale,turns,refs,
                 day_count=read_only.duration_days,planning_window=window,destination=city['query'],
-                history_start_index=ro_start)
+                target_hints=tuple(dict.fromkeys(ro_hints)),history_start_index=ro_start)
         if intake.publication_hold or held or not planning and intake.intent=='discuss':
             state=context(worker,binding,state,dict(authority='none',status='discussion'))
             # P0-A: with CJ_LIO_DIALOGUE_HISTORY the answer model writes the reply, never the intake model. Memory is
