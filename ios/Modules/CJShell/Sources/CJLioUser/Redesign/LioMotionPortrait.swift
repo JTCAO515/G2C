@@ -55,17 +55,43 @@ enum LioMotionPortraitState: String, CaseIterable, Sendable, Equatable {
         }
     }
 
-    /// Determines whether the single muted video player may exist and play.
+    /// Idle stays on the crisp static still frame; only active conversation phases animate video.
+    var playsVideo: Bool {
+        self != .idle
+    }
+
+    /// Determines whether an existing muted video player may stay alive (warm/paused) rather than being released.
+    static func mayRetainPlayer(
+        enabled: Bool,
+        reduceMotion: Bool,
+        isSceneActive: Bool,
+        settingsOpen: Bool,
+        sessionSuspended: Bool
+    ) -> Bool {
+        enabled && !reduceMotion && isSceneActive && !settingsOpen && !sessionSuspended
+    }
+
+    /// Determines whether the single muted video player should actively play right now.
+    /// Switching tabs, leaving the screen, idling, or typing pause on the static still frame without
+    /// destroying and recreating the `AVPlayer`.
     static func shouldPlayVideo(
+        state: LioMotionPortraitState = .thinking,
         enabled: Bool,
         reduceMotion: Bool,
         isSceneActive: Bool,
         settingsOpen: Bool,
         sessionSuspended: Bool,
         isChatTabVisible: Bool = true,
-        isOnScreen: Bool = true
+        isOnScreen: Bool = true,
+        isTyping: Bool = false
     ) -> Bool {
-        enabled && !reduceMotion && isSceneActive && !settingsOpen && !sessionSuspended && isChatTabVisible && isOnScreen
+        mayRetainPlayer(
+            enabled: enabled,
+            reduceMotion: reduceMotion,
+            isSceneActive: isSceneActive,
+            settingsOpen: settingsOpen,
+            sessionSuspended: sessionSuspended
+        ) && state.playsVideo && isChatTabVisible && isOnScreen && !isTyping
     }
 }
 
@@ -77,12 +103,13 @@ protocol LioMotionVideoPlayer: AnyObject {
     var isPlaying: Bool { get }
     func load(state: LioMotionPortraitState, url: URL)
     func play()
+    func pause()
     func stopAndRelease()
 }
 
 /// Owns at most one muted video player for the Lio chat portrait.
-/// Releases the player whenever the flag is off, Reduce Motion is on, the app leaves `.active`,
-/// Settings is open, the session is suspended, or the portrait leaves the screen.
+/// Pauses without destroying the player on tab switches, idle, or typing; hard-releases when
+/// the flag is off, Reduce Motion is on, the app leaves `.active`, Settings is open, or the session is suspended.
 @MainActor @Observable
 final class LioMotionPortraitController {
     private(set) var displayedState: LioMotionPortraitState = .idle
@@ -118,20 +145,34 @@ final class LioMotionPortraitController {
         settingsOpen: Bool,
         sessionSuspended: Bool,
         isChatTabVisible: Bool = true,
-        isOnScreen: Bool = true
+        isOnScreen: Bool = true,
+        isTyping: Bool = false
     ) {
         displayedState = state
+        let mayRetain = LioMotionPortraitState.mayRetainPlayer(
+            enabled: enabled,
+            reduceMotion: reduceMotion,
+            isSceneActive: isSceneActive,
+            settingsOpen: settingsOpen,
+            sessionSuspended: sessionSuspended
+        )
+        guard mayRetain else {
+            release()
+            return
+        }
         let canPlay = LioMotionPortraitState.shouldPlayVideo(
+            state: state,
             enabled: enabled,
             reduceMotion: reduceMotion,
             isSceneActive: isSceneActive,
             settingsOpen: settingsOpen,
             sessionSuspended: sessionSuspended,
             isChatTabVisible: isChatTabVisible,
-            isOnScreen: isOnScreen
+            isOnScreen: isOnScreen,
+            isTyping: isTyping
         )
         guard canPlay, let url = resolveVideoURL(state) else {
-            release()
+            pause()
             return
         }
         let activePlayer: any LioMotionVideoPlayer
@@ -152,6 +193,12 @@ final class LioMotionPortraitController {
             activePlayer.play()
         }
         isUsingVideo = true
+    }
+
+    /// Pauses playback and shows the static still frame while keeping the `AVPlayer` warm across tab switches.
+    func pause() {
+        player?.pause()
+        isUsingVideo = false
     }
 
     func release() {
@@ -181,6 +228,10 @@ private final class LioNoopMotionVideoPlayer: LioMotionVideoPlayer {
         isPlaying = currentState != nil
     }
 
+    func pause() {
+        isPlaying = false
+    }
+
     func stopAndRelease() {
         isPlaying = false
         currentState = nil
@@ -193,8 +244,9 @@ import AVFoundation
 import SwiftUI
 import UIKit
 
-/// Single muted AVPlayer wrapper. Never interrupts other apps' audio: leaves non-`.soloAmbient` categories untouched,
-/// only temporarily switches `.soloAmbient` to `.ambient` without calling `setActive`, and restores it on release.
+/// Single muted AVPlayer wrapper for video-only (trackless-audio) H.264 clips.
+/// Never touches the system audio session on the main thread, so it causes zero `mediaserverd` IPC stalls
+/// and never interrupts the traveler's background music or podcasts.
 @MainActor
 final class LioAVMotionVideoPlayer: LioMotionVideoPlayer {
     private(set) var player: AVPlayer?
@@ -205,7 +257,6 @@ final class LioAVMotionVideoPlayer: LioMotionVideoPlayer {
     }
 
     private var endObserver = EndObserverBox()
-    private var restoreCategory: AVAudioSession.Category?
 
     func load(state: LioMotionPortraitState, url: URL) {
         endObserver.clear()
@@ -241,10 +292,15 @@ final class LioAVMotionVideoPlayer: LioMotionVideoPlayer {
 
     func play() {
         guard let player, currentState != nil else { return }
-        configureAmbientAudioIfNeeded()
         player.isMuted = true
         player.play()
         isPlaying = true
+    }
+
+    func pause() {
+        guard isPlaying else { return }
+        player?.pause()
+        isPlaying = false
     }
 
     func stopAndRelease() {
@@ -254,28 +310,12 @@ final class LioAVMotionVideoPlayer: LioMotionVideoPlayer {
         player = nil
         currentState = nil
         isPlaying = false
-        restoreAudioIfNeeded()
     }
 
     private func replayFromStart() {
         guard isPlaying, let player else { return }
         player.seek(to: .zero)
         player.play()
-    }
-
-    private func configureAmbientAudioIfNeeded() {
-        let session = AVAudioSession.sharedInstance()
-        if session.category == .soloAmbient, (try? session.setCategory(.ambient)) != nil {
-            restoreCategory = .soloAmbient
-        }
-    }
-
-    private func restoreAudioIfNeeded() {
-        guard let restoreCategory else { return }
-        if AVAudioSession.sharedInstance().category == .ambient {
-            try? AVAudioSession.sharedInstance().setCategory(restoreCategory)
-        }
-        self.restoreCategory = nil
     }
 }
 
@@ -369,9 +409,15 @@ struct LioMotionPortraitView: View {
     let sessionSuspended: Bool
     let isChatTabVisible: Bool
     let enabled: Bool
+    var isTyping: Bool? = nil
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.lioBackgroundPlayback) private var playback
     @State private var onScreen = false
+
+    private var effectiveIsTyping: Bool {
+        isTyping ?? (playback?.isTyping ?? false)
+    }
 
     private struct SyncKey: Equatable {
         let state: LioMotionPortraitState
@@ -382,6 +428,7 @@ struct LioMotionPortraitView: View {
         let sessionSuspended: Bool
         let isChatTabVisible: Bool
         let onScreen: Bool
+        let isTyping: Bool
     }
 
     private var syncKey: SyncKey {
@@ -393,7 +440,8 @@ struct LioMotionPortraitView: View {
             settingsOpen: settingsOpen,
             sessionSuspended: sessionSuspended,
             isChatTabVisible: isChatTabVisible,
-            onScreen: onScreen
+            onScreen: onScreen,
+            isTyping: effectiveIsTyping
         )
     }
 
@@ -416,7 +464,7 @@ struct LioMotionPortraitView: View {
         }
         .onDisappear {
             onScreen = false
-            controller.release()
+            controller.pause()
         }
         .onChange(of: syncKey) { _, _ in
             sync()
@@ -443,7 +491,8 @@ struct LioMotionPortraitView: View {
             settingsOpen: settingsOpen,
             sessionSuspended: sessionSuspended,
             isChatTabVisible: isChatTabVisible,
-            isOnScreen: onScreen
+            isOnScreen: onScreen,
+            isTyping: effectiveIsTyping
         )
     }
 }

@@ -1,19 +1,60 @@
 #if os(iOS)
 import SwiftUI
+import UIKit
 import CJRunClient
+
+@MainActor
+private enum LioPortraitCache {
+    private struct Key: Hashable {
+        let pixelSide: Int
+        let scaleTenths: Int
+    }
+
+    private static let cgCache = LioPortraitCGImageCache {
+        UIImage(named: "LioAvatar", in: .module, compatibleWith: nil)?.cgImage
+    }
+    private static var uiCache: [Key: UIImage] = [:]
+
+    static func image(pointSize: CGFloat, displayScale: CGFloat) -> UIImage? {
+        let scale = max(displayScale, 1)
+        let pixelSide = LioPortraitDownsampler.targetPixelSide(pointSize: pointSize, displayScale: scale)
+        let key = Key(pixelSide: pixelSide, scaleTenths: Int((scale * 10).rounded()))
+        if let cached = uiCache[key] {
+            return cached
+        }
+        guard let cgImage = cgCache.image(pointSize: pointSize, displayScale: scale) else {
+            return nil
+        }
+        let uiImage = UIImage(cgImage: cgImage, scale: scale, orientation: .up)
+        if uiCache.count >= 24 {
+            uiCache.removeAll(keepingCapacity: true)
+        }
+        uiCache[key] = uiImage
+        return uiImage
+    }
+}
 
 public struct LioPortrait: View {
     let size: CGFloat
+    @Environment(\.displayScale) private var displayScale
 
     public init(size: CGFloat) { self.size = size }
 
     public var body: some View {
-        Image("LioAvatar", bundle: .module)
-            .resizable()
-            .scaledToFill()
-            .frame(width: size, height: size)
-            .clipShape(Circle())
-            .accessibilityHidden(true)
+        Group {
+            if let downsampled = LioPortraitCache.image(pointSize: size, displayScale: displayScale) {
+                Image(uiImage: downsampled)
+                    .resizable()
+                    .scaledToFill()
+            } else {
+                Image("LioAvatar", bundle: .module)
+                    .resizable()
+                    .scaledToFill()
+            }
+        }
+        .frame(width: size, height: size)
+        .clipShape(Circle())
+        .accessibilityHidden(true)
     }
 }
 

@@ -1,10 +1,13 @@
 #if os(iOS)
 import Foundation
+import SwiftUI
 import Testing
+import UIKit
 @testable import CJLioUser
 
-/// The page background's glows (JT 2026-12-08): one movement for light and dark mode, eased at both ends, resting
-/// halfway when still.
+/// The page background's glows (JT 2026-12-08) and PR-B 15 fps CALayer playback pause guards:
+/// one movement for light and dark mode, eased at both ends, resting halfway when still, and
+/// pausing cleanly on Reduce Motion, `.background`, typing, scrolling, or occlusion.
 struct LioAskLioBackgroundTests {
     private typealias Motion = LioAskLioBackground.Motion
 
@@ -30,6 +33,36 @@ struct LioAskLioBackgroundTests {
         #expect(Motion.violetTo.y > Motion.violetFrom.y && Motion.violetTo.opacity > Motion.violetFrom.opacity)
         // Round trips of 9 s and 11 s.
         #expect(Motion.redHalfCycle * 2 == 9 && Motion.violetHalfCycle * 2 == 11)
+    }
+
+    @Test func frameIntervalTargets15FpsAndPausesOnInteractionAndOcclusion() {
+        #expect(LioAskLioBackground.frameInterval == 1.0 / 15.0)
+        #expect(!LioAskLioBackground.shouldPause(reduceMotion: false, scenePhase: .active))
+        #expect(LioAskLioBackground.shouldPause(reduceMotion: true, scenePhase: .active))
+        #expect(LioAskLioBackground.shouldPause(reduceMotion: false, scenePhase: .background))
+        #expect(!LioAskLioBackground.shouldPause(reduceMotion: false, scenePhase: .inactive))
+
+        #expect(!LioAskLioBackground.shouldPause(reduceMotion: false, scenePhase: .active, isTyping: false, isScrolling: false, isOccluded: false))
+        #expect(LioAskLioBackground.shouldPause(reduceMotion: false, scenePhase: .active, isTyping: true, isScrolling: false, isOccluded: false))
+        #expect(LioAskLioBackground.shouldPause(reduceMotion: false, scenePhase: .active, isTyping: false, isScrolling: true, isOccluded: false))
+        #expect(LioAskLioBackground.shouldPause(reduceMotion: false, scenePhase: .active, isTyping: false, isScrolling: false, isOccluded: true))
+    }
+
+    @MainActor @Test func staticCanvasNeverStartsDisplayLinkAndAnimatedCanvasStopsWhenPaused() {
+        let staticView = LioAskLioCanvasUIView(animated: false)
+        staticView.frame = CGRect(x: 0, y: 0, width: 390, height: 844)
+        staticView.layoutIfNeeded()
+        #expect(!staticView.isDisplayLinkRunning)
+
+        let animatedView = LioAskLioCanvasUIView(animated: true)
+        animatedView.frame = CGRect(x: 0, y: 0, width: 390, height: 844)
+        animatedView.layoutIfNeeded()
+        // Detached from window -> display link stays stopped.
+        #expect(!animatedView.isDisplayLinkRunning)
+        animatedView.updatePlayback(paused: true, restAtMidpoint: false)
+        #expect(!animatedView.isDisplayLinkRunning)
+        animatedView.updatePlayback(paused: true, restAtMidpoint: true)
+        #expect(!animatedView.isDisplayLinkRunning)
     }
 }
 #endif

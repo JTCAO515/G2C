@@ -102,7 +102,8 @@ public enum LioElevatedCardPalette {
 /// Shared motion and styling constants for `LioFloatingTabBar` (Wave U1), kept cross-platform for unit testing.
 public enum LioFloatingTabBarMotion {
     public static let activePillID = "lio.tab.active"
-    public static let springResponse: Double = 0.32
+    /// Snappy local capsule glide (`0.22s`) while `router.tab` switches instantaneously with animations disabled.
+    public static let springResponse: Double = 0.22
     public static let springDamping: Double = 0.78
     public static let activeRimWidth: CGFloat = 0.5
     public static let activeShadowBlur: CGFloat = 5
@@ -118,6 +119,14 @@ public enum LioFloatingTabBarMotion {
 
     public static var haloBreathing: Animation {
         .easeInOut(duration: haloBreathingCycle / 2).repeatForever(autoreverses: true)
+    }
+
+    /// Transaction used when changing `$router.tab` so `TabView` switches pages instantaneously
+    /// instead of leaking spring animations across the 4-tab hierarchy.
+    public static func instantTabTransaction() -> Transaction {
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        return transaction
     }
 
     public static func usesMatchedGeometry(reduceMotion: Bool) -> Bool {

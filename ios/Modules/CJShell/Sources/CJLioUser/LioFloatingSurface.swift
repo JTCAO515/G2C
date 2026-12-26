@@ -57,28 +57,28 @@ private struct LioFloatingSurface<S: Shape>: ViewModifier {
             .accessibilityHidden(true)
     }
 
-    private var shadow: some View {
-        shape.fill(LioGlassPalette.solid)
-            .shadow(color: LioGlassPalette.shadow, radius: LioGlassMetrics.surfaceShadowBlur, y: 4)
-            .mask { Rectangle().padding(-40).overlay { shape.blendMode(.destinationOut) }.compositingGroup() }
-            .allowsHitTesting(false)
-            .accessibilityHidden(true)
-    }
-
     @ViewBuilder
     private func clear(_ content: Content) -> some View {
         if reduceTransparency {
-            content.background { shape.fill(LioGlassPalette.solid) }
-                .background { shadow }
+            content
+                .background {
+                    shape.fill(LioGlassPalette.solid)
+                        .shadow(color: LioGlassPalette.shadow, radius: LioGlassMetrics.surfaceShadowBlur, y: 4)
+                }
                 .overlay { shape.stroke(LioGlassPalette.ring, lineWidth: 0.5).allowsHitTesting(false).accessibilityHidden(true) }
         } else if #available(iOS 26, *) {
-            content.glassEffect(.regular.tint(LioGlassPalette.tint).interactive(interactive), in: shape)
-                .background { shadow }
+            // Native Liquid Glass supplies its own elevation shadow in a single GPU pass;
+            // avoid dual offscreen shadow mask cutouts behind translucent glass.
+            content
+                .glassEffect(.regular.tint(LioGlassPalette.tint).interactive(interactive), in: shape)
                 .overlay { rim }
         } else {
-            content.background { shape.fill(LioGlassPalette.fill) }
-                .background(.ultraThinMaterial, in: shape)
-                .background { shadow }
+            content
+                .background { shape.fill(LioGlassPalette.fill) }
+                .background {
+                    shape.fill(.ultraThinMaterial)
+                        .shadow(color: LioGlassPalette.shadow, radius: LioGlassMetrics.surfaceShadowBlur, y: 4)
+                }
                 .overlay { rim }
         }
     }
