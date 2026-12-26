@@ -7,5 +7,6 @@ import CJLioUser
         let hotel = try capturedTripDirectory.child(LioReturnHotelStore.directoryName)
         try hotel.removeOwnedFile(named: LioReturnHotelStore.fileName)
         try hotel.removeEmptyChild()
+        LioReturnHotelStore.invalidateMemoryCache()
     }
 }

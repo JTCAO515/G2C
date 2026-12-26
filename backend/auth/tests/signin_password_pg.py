@@ -469,7 +469,17 @@ def main(config):
             assert 'leaky' not in repr(exc) and 'leaky' not in str(exc.args)
     print('PASS no password in the worker log or in any exception')
 
-    # 15. Down refuses while a hash exists; empty -> down to 64 and back up exactly.
+    # 15. Down refuses while a hash (or 0081 dual-written cj_account row) exists; empty -> down to 64 and back up.
+    with owner() as conn:
+        if conn.execute("SELECT to_regclass('public.cj_account') IS NOT NULL").fetchone()[0]:
+            try:
+                with conn.transaction():
+                    migrate.down(conn, migrate.load(), 64)
+            except psycopg.Error as exc:
+                assert 'cj_account_roster down refused' in str(exc), exc
+            else:
+                raise AssertionError('0081 down dropped cj_account rows')
+            conn.execute('DELETE FROM cj_account')
     try:
         with psycopg.connect(**config, autocommit=True) as conn:
             migrate.down(conn, migrate.load(), 64)

@@ -3,7 +3,7 @@
 > Liez votre carte bancaire avant le départ, connaissez la règle vérifiée de 200 RMB / 3 % de Weixin Pay, gardez un peu de liquide et demandez la détaxe dès 200 RMB.
 
 - Canonical HTML: https://go2china.space/fr/guides/alipay-wechat-pay-china
-- Dernière vérification: 2026-12-18
+- Dernière vérification: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -33,7 +33,7 @@ La liaison nécessite une vérification par votre banque émettrice. En cas d’
 
 ## Quels sont les frais et plafonds officiellement vérifiés ?
 
-Seule la page officielle de Tenpay (Weixin Pay) est vérifiée dans notre base au 2026-12-18.
+Seule la page officielle de Tenpay (Weixin Pay) est vérifiée dans notre base au 2026-12-26.
 
 | Critère | Weixin Pay (Tenpay officiel) | Alipay (règle en direct) | Carte physique et espèces RMB |
 | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ Seule la page officielle de Tenpay (Weixin Pay) est vérifiée dans notre base a
 | Plafonds numériques | Non chiffrés dans l’accord — voir app/banque | Voir app Alipay et banque | Selon banque / distributeur ATM |
 | Réseaux acceptés | Visa, Mastercard, UnionPay, Amex, JCB, Diners, Discover | Visa, Mastercard, UnionPay, Amex, JCB, Diners, Discover | Selon logos affichés |
 
-_Règles de paiement vérifiées et limites connues (vérifié le 2026-12-18)_
+_Règles de paiement vérifiées et limites connues (vérifié le 2026-12-26)_
 
 ## Comment obtenir du cash RMB et demander la détaxe ?
 
@@ -58,7 +58,7 @@ Les visiteurs séjournant moins de 183 jours consécutifs peuvent demander le re
 | Contrôle douanier | Depuis le 1er juillet 2026 : aléatoire sous 10 000 RMB, systématique dès 10 000 RMB |
 | Mode de versement | RMB espèces ou virement ≤ 20 000 RMB ; virement seul > 20 000 RMB |
 
-_Seuils de détaxe au départ (vérifié le 2026-12-08)_
+_Seuils de détaxe au départ (vérifié le 2026-12-26)_
 
 ## Outil interactif gratuit
 

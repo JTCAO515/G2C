@@ -7,8 +7,102 @@ checks are never presented as guaranteed real-world feasibility.
 Pure and regex-free (respects the `lio_harness` single-table rule).
 """
 from dataclasses import dataclass
-from datetime import date
-from threading import Event
+from datetime import date, datetime
+import hashlib
+import json
+from threading import Event, Semaphore
+import time
+
+# Process-local serialization for CP-SAT so concurrent planning calls cannot saturate both vCPUs on 2C8G ECS
+# (cross-review Opus C5 / GPT §3.6). Wait time is deducted from the per-turn solve budget.
+_CPSAT_SEMAPHORE = Semaphore(1)
+_MIN_SOLVE_REMAINING_SECONDS = 0.02
+
+
+@dataclass(frozen=True)
+class FactDependency:
+    """BDG-lite revision pin binding a verified trip/proposal to an underlying FactCard version (Opus §1.3 / GPT §1.1)."""
+    fact_key: str
+    fact_sha256: str
+    hard_deadline: str | None = None  # ISO YYYY-MM-DD when known
+    place_id: str | None = None
+
+
+def _coerce_date(value) -> date | None:
+    if value is None:
+        return None
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    if isinstance(value, str) and value.strip():
+        return date.fromisoformat(value.strip()[:10])
+    raise ValueError('unsupported date value')
+
+
+def fact_card_revision_sha256(card) -> str:
+    """Stable content revision digest for a FactCard (covers values, review/deadline, text, summary, conditions,
+    unknowns, and sources so any prose or rule update invalidates cached feasibility)."""
+    payload = {
+        'key': getattr(card, 'key', ''),
+        'verified_on': str(getattr(card, 'verified_on', '') or ''),
+        'review_on': str(getattr(card, 'review_on', '') or ''),
+        'hard_deadline': str(getattr(card, 'hard_deadline', '') or ''),
+        'values': getattr(card, 'values', None),
+        'text': getattr(card, 'text', None),
+        'summary': getattr(card, 'summary', None),
+        'conditions': getattr(card, 'conditions', None),
+        'unknowns': getattr(card, 'unknowns', None),
+        'sources': getattr(card, 'sources', None),
+    }
+    return hashlib.sha256(json.dumps(payload, ensure_ascii=False, sort_keys=True, default=str).encode('utf-8')).hexdigest()
+
+
+def check_fact_dependencies(dependencies, current_cards_by_key, *, today: date | None = None) -> dict:
+    """Detect stale, expired, or removed FactCard dependencies for a previously checked/signed trip.
+
+    Returns {'status': 'VALID' | 'STALE', 'real_feasibility': 'UNKNOWN', 'stale_keys': [...], 'reasons': {...}}.
+    """
+    stale_keys: list[str] = []
+    reasons: dict[str, str] = {}
+    today_date = _coerce_date(today) if today is not None else None
+    for dep in dependencies or ():
+        card = current_cards_by_key.get(dep.fact_key)
+        if card is None:
+            stale_keys.append(dep.fact_key)
+            reasons[dep.fact_key] = 'fact_missing'
+            continue
+        current_sha = fact_card_revision_sha256(card)
+        if current_sha != dep.fact_sha256:
+            stale_keys.append(dep.fact_key)
+            reasons[dep.fact_key] = 'fact_revision_changed'
+            continue
+        if today_date is not None and dep.hard_deadline:
+            try:
+                if today_date >= _coerce_date(dep.hard_deadline):
+                    stale_keys.append(dep.fact_key)
+                    reasons[dep.fact_key] = 'fact_hard_expired'
+                    continue
+            except ValueError:
+                stale_keys.append(dep.fact_key)
+                reasons[dep.fact_key] = 'invalid_deadline'
+                continue
+        card_deadline = getattr(card, 'hard_deadline', None)
+        if today_date is not None and card_deadline is not None:
+            try:
+                parsed_deadline = _coerce_date(card_deadline)
+                if parsed_deadline is not None and today_date >= parsed_deadline:
+                    stale_keys.append(dep.fact_key)
+                    reasons[dep.fact_key] = 'fact_hard_expired'
+            except ValueError:
+                stale_keys.append(dep.fact_key)
+                reasons[dep.fact_key] = 'invalid_deadline'
+    return {
+        'status': 'STALE' if stale_keys else 'VALID',
+        'real_feasibility': 'UNKNOWN',
+        'stale_keys': tuple(sorted(set(stale_keys))),
+        'reasons': reasons,
+    }
 
 
 @dataclass(frozen=True)
@@ -119,11 +213,33 @@ def check_draft_feasibility(
         transfers=solver_transfers,
         time_quantum=time_quantum,
     )
-    limits = rich_solver.Limits(
-        max_seconds=max_seconds,
-        max_deterministic_seconds=min(0.1, max_seconds),
-    )
-    result = rich_solver.solve(problem, limits, stop=Event() if stop is None else stop)
+    queue_start = time.monotonic()
+    wait_budget = max(0.0, float(max_seconds))
+    acquired = _CPSAT_SEMAPHORE.acquire(timeout=wait_budget)
+    if not acquired:
+        return DraftFeasibilityResult(
+            status='TIMEOUT',
+            reason='QUEUE_BUDGET_EXHAUSTED',
+            solver_version='cpsat_semaphore_guard',
+            real_feasibility='UNKNOWN',
+        )
+    try:
+        elapsed = time.monotonic() - queue_start
+        remaining = wait_budget - elapsed
+        if remaining < _MIN_SOLVE_REMAINING_SECONDS:
+            return DraftFeasibilityResult(
+                status='TIMEOUT',
+                reason='QUEUE_BUDGET_EXHAUSTED',
+                solver_version='cpsat_semaphore_guard',
+                real_feasibility='UNKNOWN',
+            )
+        limits = rich_solver.Limits(
+            max_seconds=remaining,
+            max_deterministic_seconds=min(0.1, remaining),
+        )
+        result = rich_solver.solve(problem, limits, stop=Event() if stop is None else stop)
+    finally:
+        _CPSAT_SEMAPHORE.release()
     return DraftFeasibilityResult(
         status=result.status,
         reason=result.reason,

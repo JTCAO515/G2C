@@ -108,13 +108,14 @@ struct LioPlaceRepository: Sendable {
     /// The development samples in every build; `bundled` includes them in Debug builds only.
     static let samples = LioPlaceRepository(places: resource(sampleResource).map { places(in: $0) } ?? [])
 
-    /// The repository this build shows (see the type's comment).
+    /// The repository this build shows (see the type's comment). Reuses the single shared parse of
+    /// `LioPlaces.v1.json` (`LioBundledPlaces.places`) instead of re-reading and re-decoding the 242 KB file.
     static let bundled: LioPlaceRepository = {
-        let library = resource(libraryResource)
+        let libraryPlaces = LioBundledPlaces.places
         #if DEBUG
-        return debugRepository(library: library, samples: resource(sampleResource))
+        return debugRepository(libraryPlaces: libraryPlaces, samples: resource(sampleResource))
         #else
-        return LioPlaceRepository(places: library.map { places(in: $0) } ?? [])
+        return LioPlaceRepository(places: libraryPlaces)
         #endif
     }()
 
@@ -125,8 +126,14 @@ struct LioPlaceRepository: Sendable {
     static func debugRepository(library: Data?, samples: Data?,
                                 arguments: [String] = ProcessInfo.processInfo.arguments,
                                 environment: [String: String] = ProcessInfo.processInfo.environment) -> LioPlaceRepository {
-        var entries: [(place: LioPlace, development: Bool)] = []
-        if let library { entries += places(in: library).map { ($0, false) } }
+        debugRepository(libraryPlaces: library.map { places(in: $0) } ?? [], samples: samples,
+                        arguments: arguments, environment: environment)
+    }
+
+    static func debugRepository(libraryPlaces: [LioPlace], samples: Data?,
+                                arguments: [String] = ProcessInfo.processInfo.arguments,
+                                environment: [String: String] = ProcessInfo.processInfo.environment) -> LioPlaceRepository {
+        var entries: [(place: LioPlace, development: Bool)] = libraryPlaces.map { ($0, false) }
         if let pack = LioDevPlacesPack.load(arguments: arguments, environment: environment) {
             entries += places(in: pack.data).map { ($0, true) }
         } else if let samples {

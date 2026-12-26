@@ -181,8 +181,10 @@ def test_migration_0079_static_invariants_and_manifest():
         assert forbidden_col not in ddl_only
 
     manifest = json.loads((ROOT / 'backend/migrations/manifest.json').read_text(encoding='utf-8'))
-    entry = manifest['migrations'][-1]
-    assert entry['version'] == 79
+    migrations = manifest['migrations']
+    assert migrations[-1]['version'] >= 79
+    entry = next((m for m in migrations if m['version'] == 79), None)
+    assert entry is not None
     assert entry['name'] == 'commerce_p2_foundation'
     assert entry['sha256'] == hashlib.sha256(up_path.read_bytes()).hexdigest()
     assert entry['down_sha256'] == hashlib.sha256(down_path.read_bytes()).hexdigest()

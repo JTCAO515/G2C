@@ -35,6 +35,7 @@ class TypedRuntimeMemory(RuntimeMemory):
 class TypedRuntimeConfiguration:
     collection: TypedConfiguration
     selections: object
+    template_subject: str | None = None
 
     @classmethod
     def from_bytes(cls,raw):
@@ -45,6 +46,11 @@ class TypedRuntimeConfiguration:
         legacy=RuntimeConfiguration.from_bytes(packed(dict(version='local-memory-run.1',
             collection=value['collection']['collection'],selections=value['selections'])))
         return cls(collection,legacy.selections)
+
+    def with_template(self, template_subject):
+        if template_subject not in self.selections or template_subject not in self.collection.collection.profiles:
+            raise InvalidInput('explicit runtime template identity required')
+        return TypedRuntimeConfiguration(self.collection, self.selections, template_subject)
 
     def bind(self,database,scope,identity,admit,*,message_context):
         if type(message_context) is not MessageContextAuthority or message_context.repository.scope!=scope:
@@ -67,8 +73,12 @@ class TypedRuntimeConfiguration:
 
 def _bind_runtime(configuration,runtime_type,database,scope,identity,admit,message_context,*,provision=True):
     selection=configuration.selections.get(identity)
-    if selection is None:raise RuntimeDenied('typed runtime identity not configured')
-    profile=configuration.collection.collection.profiles[identity]
+    profile=configuration.collection.collection.profiles.get(identity)
+    template=getattr(configuration,'template_subject',None)
+    if (selection is None or profile is None) and template is not None:
+        selection=configuration.selections.get(template)
+        profile=configuration.collection.collection.profiles.get(template)
+    if selection is None or profile is None:raise RuntimeDenied('typed runtime identity not configured')
     def guard(stage):
         principal=admit()
         if principal.subject!=identity or profile.expires_at<=datetime.now(timezone.utc):

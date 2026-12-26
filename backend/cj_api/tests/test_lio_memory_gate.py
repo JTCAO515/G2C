@@ -284,19 +284,36 @@ class Extract(unittest.TestCase):
         self.assertFalse(any('Pudong' in line or 'Bund' in line for line in logs.output))   # the text never reaches the log
 
     def test_on_with_a_cue_takes_the_existing_path(self):
-        for text in ('我不吃辣，成都有什么好吃的？', "I'm vegetarian", '我喜欢博物馆'):
+        for text in ('我不吃辣，成都有什么好吃的？', 'I prefer quiet hotels', '我喜欢博物馆'):
             with self.subTest(text=text), self.assertRaises(Reached):
                 self.run_extract(text)
-        self.assertEqual(len(self.prepared), 3)
-
-    def test_off_or_another_account_takes_the_existing_path_and_reads_nothing(self):
-        unread = Messages(error=AssertionError('the message was read'))
-        for options in (dict(switch='0'), dict(switch='bogus'), dict(subjects=(BOB,)), dict(subjects=())):
-            with self.subTest(**{k: str(v) for k, v in options.items()}), self.assertRaises(Reached):
-                self.run_extract('What is the weather tomorrow?', messages=unread, **options)
             self.patch.stop()
             self.patch = None
-        self.assertEqual(unread.asked, [])
+        self.assertEqual(len(self.prepared), 3)
+        # NEW-006 always-on privacy filter blocks sensitive health/faith/diet turns pre-enqueue
+        # even when they match a preference cue.
+        result, messages = self.run_extract("I'm vegetarian")
+        self.assertIsNone(result)
+        self.assertEqual(len(self.prepared), 3)
+        self.assertEqual(messages.asked, ['m1'])
+
+    def test_off_or_another_account_takes_the_existing_path_and_reads_nothing(self):
+        # Preference gate off or unlisted account: ordinary non-sensitive turns still reach prepare(),
+        # reading the original at most once for the always-on NEW-006 privacy filter.
+        for options in (dict(switch='0'), dict(switch='bogus'), dict(subjects=(BOB,)), dict(subjects=())):
+            seen = Messages('What is the weather tomorrow?')
+            with self.subTest(**{k: str(v) for k, v in options.items()}), self.assertRaises(Reached):
+                self.run_extract('What is the weather tomorrow?', messages=seen, **options)
+            self.assertEqual(seen.asked, ['m1'])
+            self.patch.stop()
+            self.patch = None
+        # Sensitive/PII turns are still blocked pre-enqueue even when the preference gate is off.
+        for sensitive_text in ("I'm vegetarian", 'My email is traveler@example.com'):
+            result, seen = self.run_extract(sensitive_text, switch='0')
+            self.assertIsNone(result)
+            self.assertEqual(seen.asked, ['m1'])
+            self.patch.stop()
+            self.patch = None
 
     def test_a_message_that_cannot_be_read_is_never_gated(self):
         for messages in (Messages(error=Unavailable('down')), Messages(text=None), SimpleNamespace()):

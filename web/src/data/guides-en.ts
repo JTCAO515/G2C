@@ -39,7 +39,7 @@ export const GUIDES_EN: GuideEntry[] = [
           'We distinguish strictly between verified official rules and unverified third-party summaries. Only Tenpay’s Weixin Pay international card rule page states a current verified fee schedule in our source set.',
         ],
         table: {
-          caption: 'Verified payment rules & honest coverage gaps (checked 2026-12-18)',
+          caption: 'Verified payment rules & honest coverage gaps (checked 2026-12-26)',
           headers: ['Item', 'Weixin Pay (Tenpay official)', 'Alipay (current live rule)', 'Bank cards & RMB cash'],
           rows: [
             ['Single purchase ≤ RMB 200', 'International card fee waived', 'Check Alipay app checkout page (not verified here)', 'No app surcharge; check bank FX fee'],
@@ -52,7 +52,7 @@ export const GUIDES_EN: GuideEntry[] = [
           {
             heading: 'Why does Go2China not quote an Alipay fee table?',
             paragraphs: [
-              'Many travel blogs repeat RMB 200 / 3% figures for Alipay as well, but during our 2026-12-18 source review we did not locate an active, live Alipay rule page explicitly publishing overseas-card mainland consumer fees and limits. Always read the checkout fee line inside Alipay before confirming.',
+              'Many travel blogs repeat RMB 200 / 3% figures for Alipay as well, but during our 2026-12-26 source review we did not locate an active, live Alipay rule page explicitly publishing overseas-card mainland consumer fees and limits. Always read the checkout fee line inside Alipay before confirming.',
             ],
           },
         ],
@@ -64,7 +64,7 @@ export const GUIDES_EN: GuideEntry[] = [
           'Overseas visitors who have stayed in mainland China for no more than 183 consecutive days can claim a departure tax refund on unused goods bought at registered tax-refund shops.',
         ],
         table: {
-          caption: 'Departure tax refund thresholds (checked 2026-12-08)',
+          caption: 'Departure tax refund thresholds (checked 2026-12-26)',
           headers: ['Rule', 'Verified threshold or requirement'],
           rows: [
             ['Minimum daily spend (same shop)', 'RMB 200 (lowered from RMB 500 on 26 April 2025)'],
@@ -124,7 +124,7 @@ export const GUIDES_EN: GuideEntry[] = [
           'These are two separate policies with different country lists, clocks and movement rules. Official documents do not allow you to add the two stay lengths together yourself.',
         ],
         table: {
-          caption: 'Official policy comparison (checked 2026-12-09)',
+          caption: 'Official policy comparison (checked 2026-12-26)',
           headers: ['Policy', 'Countries', 'Max stay', 'Clock starts', 'Regional limit', 'Onward ticket required?'],
           rows: [
             ['Unilateral visa-free (extended)', '49 (incl. UK & Canada from 17 Feb 2026)', '30 days per entry', 'Day after entry', 'None stated in notice', 'No'],
@@ -249,7 +249,7 @@ export const GUIDES_EN: GuideEntry[] = [
       },
       {
         q: 'What is the daily visitor cap at Terracotta Warriors and Chengdu Panda Base?',
-        a: 'Verified limits state 65,000 visitors per day at Emperor Qinshihuang’s Mausoleum Site Museum (Terracotta Warriors) and 85,000 visitors per day at Chengdu Panda Base.',
+        a: 'Verified limits state 65,000 visitors per day at Emperor Qinshihuang’s Mausoleum Site Museum (Terracotta Warriors) and 80,000 visitors per day at Chengdu Panda Base.',
       },
       {
         q: 'Can visitors over 60 skip booking at Chengdu Panda Base or Chengdu Museum?',
@@ -292,7 +292,7 @@ export const GUIDES_EN: GuideEntry[] = [
           'Luggage limits are strictly enforced at station security and boarding. Folding wheelchairs and folding baby strollers travel free and do not count toward your allowance.',
         ],
         table: {
-          caption: 'Official China Railway luggage limits (checked 2026-12-07)',
+          caption: 'Official China Railway luggage limits (checked 2026-12-26)',
           headers: ['Train type', 'Free weight (Adult / Child / Diplomat)', 'Max item size (L+W+H)', 'Checked baggage / overweight'],
           rows: [
             ['Mainland high-speed (EMU)', '20 kg / 10 kg / 35 kg', '130 cm (max 20 kg per item)', 'Follow station prohibited-items notice'],
@@ -368,7 +368,7 @@ export const GUIDES_EN: GuideEntry[] = [
           headers: ['City', 'Verified foreign-visitor metro payment rule', 'Checked'],
           rows: [
             ['Beijing', 'Supported overseas bank cards can tap directly at rail gates or buy single-journey tickets at machines (check logos)', '2026-12-23'],
-            ['Chengdu', 'Alipay linked to an overseas bank card pays rides across metro stations and city buses', '2026-12-16'],
+            ['Chengdu', 'Alipay linked to an overseas bank card pays rides across metro stations and city buses', '2026-12-26'],
             ['Shanghai', 'Metro service centers offer small-change exchange & domestic/overseas card ticket purchase (separate from gate tap)', '2026-12-23'],
             ['Chongqing', 'Ticket booths offer cash or accepted POS card payment for physical period passes (excludes Bitong Line)', '2026-12-23'],
             ['Shenzhen', 'Customer service centers accept supported overseas bank cards via POS for tickets (separate from gate tap)', '2026-12-23'],

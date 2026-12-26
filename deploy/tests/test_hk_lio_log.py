@@ -113,3 +113,18 @@ def test_real_refusal_lines_keep_their_schema_locations():
                           'message_sha256=abc123 cause=ValidationError cause_errors='+locations+' cause_error_count=8')
     assert 'cause_errors='+locations in line and 'cause_error_count=8' in line and len(locations)>200
     assert 'redacted' not in line
+
+
+def test_2505_thinking_mode_and_plan_stream_lines_and_switch_registration():
+    from deploy.hk import configuration, hot_switch_agent, hot_switches
+    for key in ('CJ_LIO_NO_THINK', 'CJ_LIO_PLAN_STREAM'):
+        assert key in configuration.LIO_SWITCHES
+        assert key in hot_switches._ZERO_ONE_KEYS
+        assert key in hot_switch_agent.DEFAULT_KILLABLE_SWITCHES
+    thinking_line = 'LIO_THINKING_MODE attempt_sha256=0123456789abcdef thinking_mode=disabled call=1 source=allowlist'
+    assert lio_log.sanitize(thinking_line) == thinking_line
+    plan_line = 'LIO_PLAN_STREAM run_id=run-1-zh streamed=yes chunks=2 first_para_ms=18 first_para_chars=120 total_chars=240 reason=ok'
+    sanitized_plan = lio_log.sanitize(plan_line)
+    assert sanitized_plan is not None and 'redacted' not in sanitized_plan
+    assert 'streamed=yes' in sanitized_plan and 'first_para_ms=18' in sanitized_plan
+    assert 'run-1-zh' not in sanitized_plan  # run_id is hashed to 12 hex by lio_log.sanitize

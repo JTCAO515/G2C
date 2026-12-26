@@ -3,6 +3,7 @@
 No second balance/fee store. Usage is derived from original attempts/receipts;
 unpriced/unknown attempts keep the same full hold as the parent ceiling.
 """
+from functools import lru_cache
 import hashlib
 import json
 import re
@@ -13,6 +14,7 @@ from .metered_exit import BudgetUnknown
 
 ADOPTED='ADOPTED_SUBLIMITS_1'  # Older financial binaries reject this control state.
 TABLES=('sublimit','scope_sublimit','attempt_sublimit')
+_SUBLIMIT_ROW_CACHE_MAXSIZE=12_288
 
 
 def scope_hash(scope):return hashlib.sha256(scope.encode()).hexdigest()[:32]
@@ -21,13 +23,37 @@ def scope_hash(scope):return hashlib.sha256(scope.encode()).hexdigest()[:32]
 def operation_id(scope):return 'g2c1-'+scope_hash(scope)+'-'+uuid.uuid4().hex
 
 
-def snapshot(db):
+def is_active(db):
     tables={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     present=set(TABLES)&tables
-    if not present:return None
+    if not present:return False
     if present!=set(TABLES):raise BudgetUnknown('incomplete original sublimit schema')
-    rows=[db.execute('SELECT * FROM '+table+' ORDER BY 1').fetchall() for table in TABLES]
-    return hashlib.sha256(compact(rows,sort_keys=True)).hexdigest()
+    return True
+
+
+@lru_cache(maxsize=_SUBLIMIT_ROW_CACHE_MAXSIZE)
+def _encode_pair_row(first,second):
+    return compact((first,second),sort_keys=True)
+
+
+def _encode_table_rows(rows):
+    if not rows:
+        return b'[]'
+    encode=_encode_pair_row
+    parts=[]
+    append=parts.append
+    for row in rows:
+        if len(row)==2 and type(row[0]) is str and type(row[1]) is str:
+            append(encode(row[0],row[1]))
+        else:
+            append(compact(row,sort_keys=True))
+    return b'['+b','.join(parts)+b']'
+
+
+def snapshot(db):
+    if not is_active(db):return None
+    table_bytes=[_encode_table_rows(db.execute('SELECT * FROM '+table+' ORDER BY 1').fetchall()) for table in TABLES]
+    return hashlib.sha256(b'['+b','.join(table_bytes)+b']').hexdigest()
 
 
 def policy(value):
@@ -81,12 +107,15 @@ def admit(db,attempt,kind):
     if row is None:raise BudgetUnknown('original scope has no line allocation')
     line=row[0];limits=json.loads(db.execute('SELECT policy FROM sublimit WHERE line=?',(line,)).fetchone()[0])
     policy(limits)
+    category='model' if kind=='model' else 'tool'
+    if (limits['max_calls'] is None and limits['active_cap'] is None
+            and limits[category+'_calls'] is None and limits[category+'_cap'] is None):
+        return line
     used=usage(db,line);reserve=LIMITS[kind][1]*CNY_SCALE
     if limits['max_calls'] is not None and used['calls']>=limits['max_calls']:
         raise BudgetUnknown('line provider call allowance exhausted')
     if limits['active_cap'] is not None and used['total']+reserve>limits['active_cap']:
         raise BudgetUnknown('line authorization ceiling')
-    category='model' if kind=='model' else 'tool'
     if limits[category+'_calls'] is not None and used[category+'_calls']>=limits[category+'_calls']:
         raise BudgetUnknown('line category call allowance exhausted')
     if limits[category+'_cap'] is not None and used['model' if kind=='model' else 'tools']+reserve>limits[category+'_cap']:

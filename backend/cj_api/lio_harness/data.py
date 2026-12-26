@@ -297,6 +297,8 @@ class TurnState:
     memory_toasts: tuple = ()
     # Codex P1 #5: optional draft schedule spec dict for `OR-Tools 9.15` hard-feasibility check in `trip_draft_plan`.
     draft_schedule: object = None
+    # v3 cross-review: optional tombstone-preserving EntityRefSnapshot (section ⑥ only, never prefix_key()).
+    entity_refs: object = None
 
 
 @dataclass(frozen=True)
@@ -491,6 +493,7 @@ class ModelRequest:
     allow_tools: bool = True
     step: int = 0
     purpose: str = 'answer'  # 'answer' | 'route'
+    no_think: bool = False  # #2505: True only when strict allowlist no_think_admissible + CJ_LIO_NO_THINK=1 on attempt 0
 
 
 @dataclass(frozen=True)
@@ -500,6 +503,7 @@ class ModelTurn:
     message: dict | None = None  # the assistant message to send back verbatim (keeps reasoning_content)
     finish: str = 'stop'
     usage: Usage = Usage()
+    thinking_mode: str | None = None  # #2505 P1-1: effective provider thinking mode ('disabled'|'low'|'high'|'max')
 
     def assistant_message(self):
         if self.message is not None:

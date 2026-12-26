@@ -177,7 +177,8 @@ def sockets():
         out[name]=dict(socket=stat.S_ISSOCK(st.st_mode),mode=oct(stat.S_IMODE(st.st_mode)),owner='%%d:%%d'%%(st.st_uid,st.st_gid))
     return out
 # Counted in the worker's log since it started; lines are never printed (runbook steps 2-5).
-KEYWORDS=('ACCOUNT_SIGNIN_MAIL_FAILED','ACCOUNT_SIGNIN_MAIL_BUSY','ACCOUNT_SIGNIN_LINK_NO_MAILER','Traceback','explicit formal sign-in',
+KEYWORDS=('ACCOUNT_SIGNIN_MAIL_FAILED','ACCOUNT_SIGNIN_MAIL_SKIPPED','ACCOUNT_SIGNIN_MAIL_BUSY',
+          'ACCOUNT_SIGNIN_LINK_NO_MAILER','DIRECTMAIL_SEND_FAILED','Traceback','explicit formal sign-in',
           # ADR-0017: the pool and the two site-wide daily caps
           'ACCOUNT_POOL_EXHAUSTED','ACCOUNT_POOL_DAILY_CAP','ACCOUNT_SIGNIN_MAIL_DAILY_CAP',
           # #2408: Apple revocation outcomes (fixed words only, never a code or a token); 'RETRY done=' counts retry rounds

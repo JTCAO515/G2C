@@ -76,7 +76,7 @@ struct LioPicksView: View {
     }
 
     private var tripStops: [LioTravelProfile.Stop] {
-        toolServices.get(LioTravelProfileSource.self)?.read(LioTripDay(date: effectiveDate)).stops ?? []
+        toolServices.get(LioTravelProfileSource.self)?.cached(LioTripDay(date: effectiveDate)).stops ?? []
     }
 
     var body: some View {
@@ -85,7 +85,7 @@ struct LioPicksView: View {
         let stops = tripStops
 
         ScrollView {
-            VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
+            LazyVStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
                 cityHeader(for: resolvedCatalog)
                 categoryBar
                 categoryContent(resolvedCatalog: resolvedCatalog, checkDate: checkDate, tripStops: stops)
@@ -94,6 +94,9 @@ struct LioPicksView: View {
             .padding(.top, LioTheme.Spacing.xs)
             .padding(.bottom, LioTheme.Spacing.xl)
             .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .task {
+            await toolServices.get(LioTravelProfileSource.self)?.warm()
         }
         .lioPageCanvas()
         .foregroundStyle(LioTheme.ink)
@@ -337,7 +340,7 @@ struct LioPicksView: View {
 
             let alternatives = Array(items.dropFirst())
             if !alternatives.isEmpty {
-                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                LazyVStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                     if category == .forYou {
                         Text(LioPicksCopy.moreToExplore(language))
                             .font(.subheadline.weight(.semibold))

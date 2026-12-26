@@ -29,7 +29,7 @@ export const GUIDE_LAST_VERIFIED: Record<GuideSlug, string> = {
       reviewByKey.get('payment.mainland-mobile-pay-foreign-card'),
       visitorById.get('visitor.mainland.mobile-pay-foreign-card'),
     ],
-    '2026-12-18',
+    '2026-12-26',
   ),
   'china-visa-free-240-hour-transit': latestDate(
     [
@@ -37,7 +37,7 @@ export const GUIDE_LAST_VERIFIED: Record<GuideSlug, string> = {
       travelById.get('travel.visa-free-stay-periods'),
       travelById.get('travel.stay-overstay'),
     ],
-    '2026-12-10',
+    '2026-12-26',
   ),
   'book-china-attractions-foreign-passport': latestDate(
     [
@@ -45,7 +45,7 @@ export const GUIDE_LAST_VERIFIED: Record<GuideSlug, string> = {
       reviewByKey.get('attraction.booking.beijing-palace-museum'),
       reviewByKey.get('booking.passport_booking.beijing-badaling-passport'),
     ],
-    '2026-12-16',
+    '2026-12-26',
   ),
   'china-high-speed-train-12306': latestDate(
     [
@@ -85,7 +85,7 @@ export const GUIDE_LAST_VERIFIED: Record<GuideSlug, string> = {
 };
 
 export const PAYMENT_CARD_REVIEW_DATE =
-  reviewByKey.get('payment.mainland-mobile-pay-foreign-card') || '2026-12-18';
+  reviewByKey.get('payment.mainland-mobile-pay-foreign-card') || '2026-12-26';
 export const ARRIVAL_RULES_CHECKED_AT = arrivalRules.checked_at;
 export const ATTRACTION_RULES_LATEST_CHECKED = attractionLatest;
 export const CARD_REVIEWS_COUNT = cardReviews.reviews.length;

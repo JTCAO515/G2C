@@ -93,6 +93,12 @@ class ConsentStore:
                 tx.cur.execute('INSERT INTO cj_lio_memory_consent(scope,seq,state,consent_text_version,request_id) '
                                'VALUES(%s,%s,%s,%s,%s)',
                                (scope, 1 if last is None else last['seq'] + 1, state, consent_text_version, request_id))
+                # Close the narrow consent-withdrawal TOCTOU window (NEW-006): advance the account's
+                # memory scope epoch in the same transaction (after locking cj_message_scope, matching
+                # SourcePolicy.hold's cj_message_scope -> cj_memory_scope lock order). Existing schema
+                # (0009 + 0015 UPDATE(epoch) grant + 0076 WHEN NEW.epoch=OLD.epoch guard) supports this
+                # natively; accounts without a cj_memory_scope row match 0 rows and remain unprovisioned.
+                tx.cur.execute('UPDATE cj_memory_scope SET epoch=epoch+1 WHERE scope=%s AND active', (scope,))
                 last = self._current(tx.cur, scope)
             return self._shape(last)
 

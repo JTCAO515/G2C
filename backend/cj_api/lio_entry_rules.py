@@ -32,9 +32,25 @@ from cj_fact.policy import FactFailure
 _VISA = re.compile(r'签证|免签|入境(?:政策|要求|条件|规定|材料|手续|需要|要带|要准备|要办)|能不能入境|怎么入境|能入境吗|'
                    r'\bvisas?\b|visa[- ]free|\bentry (?:requirements?|rules?|polic(?:y|ies))\b|'
                    r'\b(?:need|require|allowed|can I|how (?:do|can) I)\b[^.?!]{0,30}\benter China\b|\bto enter China\b', re.I)
-# A transit or layover only counts together with an entry or visa word.
-_TRANSIT = re.compile(r'过境|转机|中转|\btransit\b|\blayover\b|\bstopover\b', re.I)
-_TRANSIT_ENTRY = re.compile(r'签|入境|出机场|出关|\bvisa|\bimmigration\b|\bleave the airport\b|\b24[- ]?hour|\b240\b', re.I)
+# A transit or layover only counts together with an entry/visa/passport word, and never when referring to a
+# local public-transit fare card/pass ("24-hour transit card", "metro transit pass").
+_TRANSIT = re.compile(r'过境|转机|中转|\btransit\b|\blayover\b|\bstopover\b|トランジット|乗り継ぎ|경유|환승|транзит', re.I)
+_TRANSIT_LOCAL_CARD = re.compile(
+    r'\b(?:metro|subway|bus|public|city|local|rail|daily|day|24[- ]?hour|48[- ]?hour|72[- ]?hour)\s+transit\s+(?:card|pass|ticket)s?\b'
+    r'|\btransit\s+(?:card|pass|ticket)s?\b'
+    r'|\b(?:metro|subway|bus|public|city|local|rail)\s+transit\b'
+    r'|公交卡|交通卡|地铁卡|一卡通',
+    re.I,
+)
+_STRONG_TRANSIT_BORDER = re.compile(
+    r'240|出机场|出关|过境免签|\bleave the airport\b|\bimmigration\b|\bvisa[- ]free\s+transit\b',
+    re.I,
+)
+_TRANSIT_ENTRY = re.compile(
+    r'签|入境|出机场|出关|护照|\bvisa|\bimmigration\b|\bleave the airport\b|\b24[- ]?hour|\b240\b'
+    r'|\bpassports?\b|パスポート|ビザ|여권|비자|паспорт|виз|passeport|pasaporte',
+    re.I,
+)
 # A card payment brand is not a visa.
 _PAYMENT_VISA = re.compile(r'\bVisa\b\s*(?:card|credit|debit|or Mastercard)|\b(?:pay|paying|paid|accept\w*|use|using|with)\b[^.?!]{0,15}\bVisa\b|'
                            r'\bMastercard\b|\bAmex\b', re.I)
@@ -204,7 +220,11 @@ def entry_question(text):
         return 'card'
     if _PAYMENT_VISA.search(text) and not re.search(r'签证|免签|visa[- ]free|\bvisas\b|\btourist visa\b|\bvisa (?:on arrival|application|requirement)', text, re.I):
         return None
-    if _VISA.search(text) or (_TRANSIT.search(text) and _TRANSIT_ENTRY.search(text)):
+    if _VISA.search(text):
+        return 'visa'
+    if _TRANSIT.search(text) and _TRANSIT_ENTRY.search(text) and (
+        not _TRANSIT_LOCAL_CARD.search(text) or _STRONG_TRANSIT_BORDER.search(text)
+    ):
         return 'visa'
     return None
 

@@ -266,11 +266,16 @@ class M4Supplier:
     sse_bound:int
     input_bound:int  # canonical request bytes; DeepSeek carries each tool round's thinking back
 
-    def thinking(self,messages=()):
+    def thinking(self,messages=(),*,effort=None,no_think=None):
         if self.strict_schema:return dict(enable_thinking=False)
-        # Low unless CJ_LIO_TARGETED_MAX is on and the latest traveler message is a targeted class (#2439).
-        from .lio_thinking import effort
-        return dict(thinking=dict(type='enabled'),reasoning_effort=effort(messages))
+        # Descriptor calls (no messages) stay low so pinned/configured descriptors stay stable.
+        if not messages and effort is None and no_think is None:
+            return dict(thinking=dict(type='enabled'),reasoning_effort='low')
+        # Strict allowlist disabled (CJ_LIO_NO_THINK), targeted max (CJ_LIO_TARGETED_MAX), or low default.
+        from .lio_thinking import resolve_thinking
+        mode,_=resolve_thinking(messages,explicit_effort=effort,harness_admissible=no_think)
+        if mode=='disabled':return dict(thinking=dict(type='disabled'))
+        return dict(thinking=dict(type='enabled'),reasoning_effort=mode)
 
 
 M4_SUPPLIERS={
@@ -297,6 +302,9 @@ M4_NATIVE_TURN_BUFFERED='MODEL-TOOL-TURN-STREAM@2'
 # Publish one early fragment; further synchronous RUN writes would pause reads
 # of the same provider stream before terminal usage can arrive.
 _M4_STREAM_FIRST_CHARS=24
+# Coarse aggregation threshold for discussion_stream=True (#2505 P1-2): flushes immediately on JSON paragraph
+# breaks (`\n\n`) or field closes (`","`) or every 160 safe chars so CJ_LIO_PERF_STREAM=0 avoids per-token DB reads.
+_M4_DISCUSSION_STREAM_CHUNK_CHARS=160
 M4_TURN_FUNCTION_V2='m4_tool_turn_v2'
 _M4_TURN_FIELDS=('version','kind','answer','calls')
 _M4_REQUEST_SENT=object()
@@ -353,6 +361,8 @@ def output_unusable(error):
 
 # Thinking efforts a caller may name for a DeepSeek answer turn (#2687). None: lio_thinking decides, as before.
 THINKING_EFFORTS=('low','high','max')
+# Effective DeepSeek thinking modes logged in LIO_THINKING_MODE and trace (#2505).
+THINKING_MODES=('disabled','low','high','max')
 # Token counts handed back to a native-turn caller in native_reply['usage'], named as the trace table names them
 # (#2646): cached_tokens are cache hits within the input, reasoning_tokens thinking within the output; either is None
 # when the supplier did not report it. A call of any kind gets the same four in the dict it passes as usage_out. The
@@ -396,35 +406,42 @@ def _deepseek_schema(node):
     return out
 
 
-def _deepseek_body(body,supplier,effort=None):
+def _deepseek_body(body,supplier,effort=None,*,no_think=None):
     """Rewrite one STREAM@2 DashScope body for DeepSeek thinking (option A).
 
     Only auto/none tool_choice and plain-text answers reach here; anything that
     needs strict structured output stays on DashScope and is refused.
+    Returns `(rewritten_body, thinking_mode, thinking_source)`.
     """
     if ('response_format' in body or body.get('tool_choice') not in ('auto','none')
             or any(tool.get('function',{}).get('strict') for tool in body.get('tools',[]))):
         raise ProviderFailed('DeepSeek serves only free-text STREAM@2 turns')
+    from .lio_thinking import resolve_thinking
     body=dict(body)
     del body['enable_thinking']
     # effort is given for the low retry of a failed turn (its traveler question was classified already) and when the
-    # caller names one (#2687); otherwise lio_thinking decides. Any effort above low gets the larger thinking allowance.
-    thinking=(supplier.thinking(body['messages']) if effort is None
-              else dict(thinking=dict(type='enabled'),reasoning_effort=effort))
-    body.update(thinking)
-    body['max_tokens']+=(supplier.reasoning_tokens if thinking['reasoning_effort']=='low' else DEEPSEEK_REASONING_TOKENS_MAX)
+    # caller names one (#2687); otherwise lio_thinking decides. Strict allowlist may disable thinking when
+    # CJ_LIO_NO_THINK=1 (#2505). Any effort above low gets the larger thinking allowance.
+    mode,source=resolve_thinking(body['messages'],explicit_effort=effort,harness_admissible=no_think)
+    if mode=='disabled':
+        body['thinking']=dict(type='disabled')
+    else:
+        body.update(thinking=dict(type='enabled'),reasoning_effort=mode)
+        body['max_tokens']+=(supplier.reasoning_tokens if mode=='low' else DEEPSEEK_REASONING_TOKENS_MAX)
     body.pop('parallel_tool_calls',None)
     messages=[dict(message) for message in body['messages']]
     for message in messages:
-        # With tools, DeepSeek wants reasoning_content on every earlier assistant message (400 otherwise);
-        # history answers and rounds without recorded thinking carry an empty one.
-        if message.get('role')=='assistant' and 'reasoning_content' not in message:
+        if mode=='disabled':
+            message.pop('reasoning_content',None)
+        # With tools and thinking enabled, DeepSeek wants reasoning_content on every earlier assistant message
+        # (400 otherwise); history answers and rounds without recorded thinking carry an empty one.
+        elif message.get('role')=='assistant' and 'reasoning_content' not in message:
             message['reasoning_content']=''
     body['messages']=messages
     if 'tools' in body:
         body['tools']=[dict(type=tool['type'],function={key:(_deepseek_schema(value) if key=='parameters' else value)
                        for key,value in tool['function'].items()}) for tool in body['tools']]
-    return body
+    return body,mode,source
 
 
 def _m4_answer_locales(locale=None):
@@ -746,7 +763,7 @@ class MeteredDashScopeProvider:
             # Explicit offline HTTP fixture only; installed environment profiles
             # cannot select a transport. iter_raw never decompresses before bounds.
             with httpx.Client(transport=self.transport,timeout=config.timeout_seconds,follow_redirects=False,trust_env=False) as client:
-                if guard() is not True:raise ProviderUnknown('original M4 authority no longer valid')
+                if guard() is not True:raise _M4Rejection('wire_authority','original M4 authority no longer valid')
                 with client.stream('POST',self.supplier.base_url+'/chat/completions',content=raw,headers={
                         'Authorization':'Bearer '+self.config.api_key,'Content-Type':'application/json'}) as response:
                     observation['http_status']=response.status_code
@@ -844,7 +861,8 @@ class MeteredDashScopeProvider:
             return
         except ProviderUnknown as error:
             reason=trial.get('empty')
-            if (isinstance(error,(CompleteUnsettledAnswer,CompleteUnsettledTurn)) or trial.get('effort') in (None,'low')
+            if (isinstance(error,(CompleteUnsettledAnswer,CompleteUnsettledTurn))
+                    or trial.get('effort') in (None,'low','disabled')
                     or reason is None):
                 raise
             spent=time.monotonic()-started
@@ -872,11 +890,13 @@ class MeteredDashScopeProvider:
                native_turn_profile=None,final_answer=False,release_after_send=False,lio_answer=False,lio_locale=None,structured_profile=None,intake_source_index=None,wire_observer=None,
                draft_profile=None,draft_schema_sha256=None,exploration_schema_sha256=None,
                unsettled_answer_limit=None,guarded_connect=False,discussion_reply=False,
-               discussion_preview_days=None,discussion_preview_sha256=None,effort=None,usage_out=None,reask_settled=False,_trial=None,_effort=None,_timeout=None):
+               discussion_preview_days=None,discussion_preview_sha256=None,discussion_stream=False,
+               effort=None,no_think=None,usage_out=None,thinking_out=None,reask_settled=False,_trial=None,_effort=None,_timeout=None):
         from cj_usage.authorization_budget import canonical
         # #2687: a caller may name the thinking effort of a DeepSeek answer turn. Absent, nothing changes; the low
         # retry's own _effort still wins. DashScope calls do not think and ignore it.
         if effort is not None and effort not in THINKING_EFFORTS:raise ProviderFailed('explicit thinking effort required')
+        if no_think is not None and type(no_think) is not bool:raise ProviderFailed('explicit no_think flag required')
         native_tools=tools or []
         answer_target,_=_m4_answer_locales(lio_locale)
         buffered=native_turn_profile==M4_NATIVE_TURN_BUFFERED
@@ -884,9 +904,14 @@ class MeteredDashScopeProvider:
         if reask_settled and not (incremental and lio_answer and guarded_connect and native_reply is not None
                                    and unsettled_answer_limit is None):
             raise ProviderFailed('settled reask requires a harness answer')
-        # Captured originals retain their existing strict output contract. No local retry either.
+        # Captured originals retain their existing strict output contract. No local retry or discussion streaming either.
         if wire_observer is not None:
             reask_settled=False
+            discussion_stream=False
+        if discussion_stream and (not discussion_reply or not release_after_send or native_tools or system is None
+                                  or native_turn_profile is not None or structured_profile is not None
+                                  or draft_profile is not None):
+            raise ProviderFailed('explicit original discussion stream mode required')
         stream_text=incremental and (not buffered or final_answer)
         proxy=native_turn_profile in (M4_NATIVE_TURN_PROFILE,M4_NATIVE_TURN_PROFILE_V2)
         compact=native_turn_profile==M4_NATIVE_TURN_PROFILE_V2
@@ -1008,24 +1033,36 @@ class MeteredDashScopeProvider:
                 from .lio_intake_optional_schema import response_format
                 body['response_format']=response_format(intake_source_index)
             else:body['response_format']={'type':'json_object'}
+        thinking_mode=None;thinking_source=None
         if not self.supplier.strict_schema:
             if native_turn_profile!=M4_NATIVE_TURN_BUFFERED or wire_observer is not None:
                 # Structured calls and captured-wire hosts are pinned to DashScope.
                 raise ProviderFailed('DeepSeek serves only free-text STREAM@2 turns')
-            body=_deepseek_body(body,self.supplier,effort=_effort if _effort is not None else effort)
-            if _trial is not None:_trial['effort']=body['reasoning_effort']
-        # Only a targeted (not low) thinking turn gets the longer deadline, on both wire and stream clocks.
-        call_config=(self.config if self.supplier.strict_schema or body.get('reasoning_effort')=='low'
+            effective_effort=_effort if _effort is not None else effort
+            effective_no_think=False if _effort is not None else no_think
+            body,thinking_mode,thinking_source=_deepseek_body(body,self.supplier,effort=effective_effort,no_think=effective_no_think)
+            if _trial is not None:_trial['effort']=thinking_mode
+            if thinking_out is not None:
+                thinking_out['mode']=thinking_mode
+                thinking_out['source']=thinking_source
+        # Only a targeted (high/max) thinking turn gets the longer deadline, on both wire and stream clocks.
+        call_config=(self.config if self.supplier.strict_schema or thinking_mode in ('disabled','low')
                      else replace(self.config,timeout_seconds=DEEPSEEK_TARGETED_TIMEOUT_SECONDS))
         if _timeout is not None:call_config=replace(self.config,timeout_seconds=_timeout)
         raw=canonical(body)
         if len(raw)>self.supplier.input_bound:raise ProviderFailed('bounded M4 model input required')
         self.authorization.begin(attempt,'model',raw)
+        if thinking_mode is not None:
+            from .lio_thinking import call_in_run
+            logging.getLogger('cj_usage.audit').info(
+                'LIO_THINKING_MODE attempt_sha256=%s thinking_mode=%s call=%d source=%s',
+                hashlib.sha256(attempt.encode()).hexdigest()[:16],thinking_mode,
+                call_in_run(body['messages']),thinking_source)
         # A durable INTENT remains after any crash/cancel/timeout, even before the
         # first byte. No implicit retry, alternate region or replacement attempt.
         self.authorization.check_date()
         if wire_observer is not None:
-            if guard() is not True:raise ProviderUnknown('original wire capture authority changed')
+            if guard() is not True:raise _M4Rejection('wire_authority','original wire capture authority changed')
             wire_observer(raw)
         self.calls+=1
         finished=False;done=False;response_ids=set();usage=None;calls={};texts=[];pending='';first_output=None
@@ -1172,7 +1209,18 @@ class MeteredDashScopeProvider:
                             if type(text) is not str:raise ProviderUnknown('M4 stream content invalid')
                             texts.append(text)
                             if self.config.api_key in ''.join(texts):raise ProviderUnknown('M4 model secret echo rejected')
-                            if stream_text or not native_tools and system is None:
+                            if discussion_stream:
+                                pending+=text
+                                keep=len(self.config.api_key)-1
+                                stop=len(pending)-keep
+                                if stop>=_M4_STREAM_FIRST_CHARS:
+                                    safe=pending[:stop]
+                                    if (stop>=_M4_DISCUSSION_STREAM_CHUNK_CHARS or '\\n\\n' in safe
+                                            or (first_output is not None and '","' in safe)):
+                                        if first_output is None:first_output=time.monotonic()
+                                        yield safe
+                                        pending=pending[stop:]
+                            elif stream_text or not native_tools and system is None:
                                 pending+=text
                                 keep=len(self.config.api_key)-1
                                 stop=len(pending)-keep
@@ -1321,8 +1369,8 @@ class MeteredDashScopeProvider:
                         native_calls.append(dict(id=call['id'],type='function',function=dict(name=call['name'],arguments=call['arguments'])))
                     if len({c['id'] for c in native_calls})!=len(native_calls):raise ProviderUnknown('native tool identity duplicated')
                     assistant=dict(role='assistant',content=None if buffered else ''.join(texts) or None,tool_calls=native_calls)
-                    if not self.supplier.strict_schema:
-                        # DeepSeek requires this round's thinking back on every later request.
+                    if not self.supplier.strict_schema and thinking_mode!='disabled':
+                        # DeepSeek requires this round's thinking back on every later request when thinking is enabled.
                         assistant['reasoning_content']=''.join(reasoning)
                     if self.config.api_key in json.dumps(assistant,ensure_ascii=False):raise ProviderUnknown('native tool identity secret echo rejected')
                     if incomplete_receipt:
@@ -1362,18 +1410,26 @@ class MeteredDashScopeProvider:
                     elif not stream_text:yield ''.join(texts)
                     elif pending:yield pending
                 elif native_tools:yield encoded
+                elif discussion_stream:
+                    if pending:yield pending
                 elif system is not None:yield ''.join(texts)
                 elif pending:yield pending
                 phase='complete'
         except _M4Rejection as error:
-            failure_reason=error.reason;raise
+            failure_reason=error.reason
+            if observation['http_status'] is not None:
+                error.http_status=observation['http_status']
+            raise
         except (CompleteUnsettledAnswer, CompleteUnsettledTurn):
             raise
-        except (ProviderFailed,ProviderUnknown):
-            failure_reason='provider_rejected';raise
+        except (ProviderFailed,ProviderUnknown) as error:
+            failure_reason='provider_rejected'
+            if observation['http_status'] is not None:
+                error.http_status=observation['http_status']
+            raise
         except (httpx.HTTPError,httpx.StreamError):
             failure_reason='httpx_error'
-            raise ProviderUnknown('M4 original model outcome unknown') from None
+            raise _M4Rejection('httpx_error','M4 original model outcome unknown') from None
         except (ValueError,TypeError,KeyError,UnicodeError) as error:
             failure_reason='parse_error'
             unknown=ProviderUnknown('M4 original model outcome unknown')

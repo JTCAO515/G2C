@@ -122,6 +122,12 @@ SIGNIN_SCHEMA=63
 # migration; require_login_gated_roles and the release program then cover it.
 SIGNIN_ADMIN_SCHEMA=66
 LOGIN_GATED_ROLES={'cj_signin_worker':SIGNIN_SCHEMA,'cj_signin_admin':SIGNIN_ADMIN_SCHEMA}
+# #3650 F1-3 (0080): read-only workbench host-socket roles kept separate from LOGIN_GATED_ROLES so formal sign-in
+# worker tools (s-signin-hk.py / signin_db_tool.py) stay strictly scoped to worker.env roles. Both stay NOLOGIN in
+# Hong Kong until JT provisions credentials and records a signed role-login marker via mark_role_login.
+WORKBENCH_RO_SCHEMA=80
+WORKBENCH_RO_ROLES={'cj_ops_metrics_ro':WORKBENCH_RO_SCHEMA,'cj_ops_feedback_ro':WORKBENCH_RO_SCHEMA}
+ACCOUNT_ROSTER_SCHEMA=81
 ROLE_LOGIN_VERSION='g2c-role-login.1'
 
 
@@ -139,15 +145,36 @@ def _role_login_opened(control,role,lineage):
     return value['lineage']==lineage
 
 
-def _gated_role_nologin(db,role,*,apply,control=None,lineage=None):
+def _check_nologin_or_marked(db,role,*,apply,control=None,lineage=None,registry):
     """A gated role stays NOLOGIN in Hong Kong unless JT opened it: then a signed marker for this role and lineage
     (mark_role_login) lets later upgrades accept LOGIN too. Applying the migration that creates it forces NOLOGIN."""
-    if role not in LOGIN_GATED_ROLES:raise ValueError('login-gated role required')
-    if apply:db.execute(f'ALTER ROLE {role} NOLOGIN')  # role is one of the fixed LOGIN_GATED_ROLES names
+    if role not in registry:raise ValueError('login-gated role required')
+    if apply:db.execute(f'ALTER ROLE {role} NOLOGIN')  # role is one of the fixed registry names
     login=db.execute('SELECT rolcanlogin FROM pg_roles WHERE rolname=%s',(role,)).fetchall()
     if login==[(False,)]:return
     if not apply and login==[(True,)] and _role_login_opened(control,role,lineage):return
     raise ValueError(f'HK role {role} must stay NOLOGIN')
+
+
+def _gated_role_nologin(db,role,*,apply,control=None,lineage=None):
+    _check_nologin_or_marked(db,role,apply=apply,control=control,lineage=lineage,registry=LOGIN_GATED_ROLES)
+
+
+def _workbench_ro_roles_nologin(db,target,*,applying,control,lineage):
+    """0080 (#3650 F1-3): force cj_ops_metrics_ro and cj_ops_feedback_ro NOLOGIN when applying 0080; otherwise
+    require NOLOGIN or LOGIN with a signed role-login marker for this lineage."""
+    applied=chain_versions(target)
+    for role,created in sorted(WORKBENCH_RO_ROLES.items()):
+        if target>=created:
+            _check_nologin_or_marked(db,role,apply=applying and created in applied,
+                                     control=control,lineage=lineage,registry=WORKBENCH_RO_ROLES)
+
+
+def require_workbench_ro_roles(db,control,lineage):
+    """Check every existing 0080 read-only workbench role stays NOLOGIN or has a valid marker for this lineage."""
+    for role in sorted(WORKBENCH_RO_ROLES):
+        if db.execute('SELECT 1 FROM pg_roles WHERE rolname=%s',(role,)).fetchone() is not None:
+            _check_nologin_or_marked(db,role,apply=False,control=control,lineage=lineage,registry=WORKBENCH_RO_ROLES)
 
 
 def _signin_worker_nologin(db,*,apply,control=None,lineage=None):
@@ -180,7 +207,8 @@ def require_login_gated_roles(db,control,lineage):
 
 def mark_role_login(control,role):
     """Record JT's login step for a gated role (after ALTER ROLE ... LOGIN) for the current release lineage."""
-    if role not in LOGIN_GATED_ROLES:raise ValueError('login-gated role required')
+    registry={**LOGIN_GATED_ROLES,**WORKBENCH_RO_ROLES}
+    if role not in registry:raise ValueError('login-gated role required')
     if not local_database_target():raise ValueError('HK local Demo database required')
     control=Path(control)
     with checkpoint.lock(control),checkpoint.operator() as (db,_),db.transaction():
@@ -188,13 +216,24 @@ def mark_role_login(control,role):
         release=checkpoint.verified(control/'release.json')
         if (release.get('version')!='g2c-beta-release.1'
                 or checkpoint.identity(db)!=(release['instance'],release['lineage'])
-                or LOGIN_GATED_ROLES[role] not in migrate.applied(db)):
+                or registry[role] not in migrate.applied(db)):
             raise ValueError('original release with the role migration required')
         if db.execute('SELECT rolcanlogin FROM pg_roles WHERE rolname=%s',(role,)).fetchall()!=[(True,)]:
             raise ValueError('JT login step for the role required first')
         opened=db.execute("SELECT to_char(clock_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"')").fetchone()[0]
         checkpoint.atomic(role_login_marker(control,role),
                           dict(version=ROLE_LOGIN_VERSION,role=role,lineage=release['lineage'],opened_at=opened))
+
+
+def require_account_provisioner(db):
+    """0081 (#2563, ADR-0019): cj_account_provisioner is NOLOGIN everywhere with zero members and owns
+    public.cj_account_provision_dynamic(text,timestamptz) with EXECUTE granted to cj_signin_worker alone."""
+    if db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_account_provisioner'").fetchall()!=[(False,)]:
+        raise ValueError('HK account provisioner role must stay NOLOGIN')
+    if db.execute("SELECT count(*) FROM pg_auth_members WHERE roleid='cj_account_provisioner'::regrole "
+                  "OR member='cj_account_provisioner'::regrole").fetchall()!=[(0,)]:
+        raise ValueError('HK account provisioner role must have no members')
+    schema.require_definer_functions(db,{ACCOUNT_ROSTER_SCHEMA})
 
 
 def require_signin_email_match(db):
@@ -436,6 +475,8 @@ def upgrade(control,backups,*,target=49,schema_root=None):
             if target>=59:_ops_console_nologin(db,apply=target==59)
             _login_gated_roles_nologin(db,target,applying=True,control=control,lineage=release['lineage'])
             if target>=SIGNIN_ADMIN_SCHEMA:require_signin_email_match(db)
+            _workbench_ro_roles_nologin(db,target,applying=True,control=control,lineage=release['lineage'])
+            if target>=ACCOUNT_ROSTER_SCHEMA:require_account_provisioner(db)
             if target==EXTENSION_SCHEMA:
                 created,existing=demo_period_extension.provision(db)
                 print(f'Demo extension period: {created} ledgers created, {existing} already present')
@@ -551,6 +592,8 @@ def _resume_origin_schema(control,backups,*,target,schema_root):
             if target>=59:_ops_console_nologin(db,apply=target==59)
             _login_gated_roles_nologin(db,target,applying=True,control=control,lineage=release['lineage'])
             if target>=SIGNIN_ADMIN_SCHEMA:require_signin_email_match(db)
+            _workbench_ro_roles_nologin(db,target,applying=True,control=control,lineage=release['lineage'])
+            if target>=ACCOUNT_ROSTER_SCHEMA:require_account_provisioner(db)
             if target==EXTENSION_SCHEMA:demo_period_extension.provision(db)
         elif applied!=expected:
             raise ValueError('original wire-origin schema unavailable')
@@ -558,6 +601,8 @@ def _resume_origin_schema(control,backups,*,target,schema_root):
             if target>=59:_ops_console_nologin(db,apply=False)
             _login_gated_roles_nologin(db,target,applying=False,control=control,lineage=release['lineage'])
             if target>=SIGNIN_ADMIN_SCHEMA:require_signin_email_match(db)
+            _workbench_ro_roles_nologin(db,target,applying=False,control=control,lineage=release['lineage'])
+            if target>=ACCOUNT_ROSTER_SCHEMA:require_account_provisioner(db)
             if target==EXTENSION_SCHEMA:demo_period_extension.verify_applied(db)
         if not original_release:
             manifest=_resume_publication(db,control,destination,intent,release,instance)

@@ -8,7 +8,7 @@ from cj_fact import card_lookup
 from cj_fact.card_lookup import card_for_place, definition, lookup, topics
 from cj_fact.policy import FactFailure
 
-TODAY = date(2026, 12, 9)
+TODAY = date(2026, 12, 26)
 
 
 def call(locale='zh', today=TODAY, **arguments):
@@ -43,10 +43,12 @@ def test_errors_the_model_can_act_on(arguments, message):
 
 
 def test_entry_rules_one_policy_type_at_a_time():
+    unilateral = next(card for card in card_lookup._catalogue()[0] if card.key == 'entry.visa_free.unilateral')
+    checked = unilateral.verified_on.isoformat()
     result, body = call(topic='entry.visa_free', passport='Chile')
     assert [card['key'] for card in body['cards']] == ['entry.visa_free.unilateral']
-    assert '30 天' in body['cards'][0]['text'] and '核实于 2026-12-08' in body['cards'][0]['text']
-    assert all(url.startswith('https://') and title.endswith('（2026-12-08核对）') for _, title, url in result.sources)
+    assert '30 天' in body['cards'][0]['text'] and f'核实于 {checked}' in body['cards'][0]['text']
+    assert all(url.startswith('https://') and title.endswith(f'（{checked}核对）') for _, title, url in result.sources)
     _, body = call(topic='entry.transit', passport='智利')
     assert [card['key'] for card in body['cards']] == ['entry.transit.240h']
     # Not on this policy's list: the passport's own card, never a bare "does not apply" (#2821 review B1).
@@ -118,7 +120,11 @@ def test_a_bad_call_from_code_is_an_error():
 def test_call_never_raises_and_returns_plain_data():
     ok, payload = card_lookup.call({'topic': 'payment', 'city': 'Beijing'}, TODAY)
     assert ok and payload['status'] == 'found' and json.loads(json.dumps(payload)) == payload
-    assert payload['sources'] and all(source['title'].endswith('(checked 2026-12-07)') for source in payload['sources'])
+    checked_by_key = {row['key']: row['checked_on'] for row in payload['cards']}
+    assert payload['sources'] and all(
+        source['title'].endswith(f"(checked {checked_by_key[source['key'].split(':', 1)[0]]})")
+        for source in payload['sources']
+    )
     for bad in ('payment', None, {'topic': 'nope'}, {'topic': 'payment', 'city': ['x']}):
         ok, payload = card_lookup.call(bad, TODAY, 'zh')
         assert not ok and 'error' in payload

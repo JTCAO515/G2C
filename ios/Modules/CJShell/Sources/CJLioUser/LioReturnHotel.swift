@@ -167,22 +167,24 @@ enum LioShowCardFeature {
         self.isCurrent = isCurrent
     }
 
-    private struct Archive: Codable {
-        let version: Int
-        let hotel: LioStayHotel?
-    }
-
     /// A damaged or newer file reads as no hotel by default, so display callers can let the traveller set it again.
     /// Write paths pass `requiresReadableArchive: true` so a corrupt or newer file is never silently overwritten.
     func load(requiresReadableArchive: Bool = false) throws -> LioStayHotel? {
         guard isCurrent() else { throw CancellationError() }
+        let hotel = try Self.readFromDisk(in: directory, requiresReadableArchive: requiresReadableArchive)
+        LioTravelProfileStore.shared.didReadHotel(hotel, directory: directory)
+        return hotel
+    }
+
+    nonisolated static func readFromDisk(in directory: URL, requiresReadableArchive: Bool = false) throws -> LioStayHotel? {
+        let file = directory.appendingPathComponent(Self.fileName)
         let data: Data
         do {
             data = try Data(contentsOf: file)
         } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
             return nil
         }
-        if let archive = try? JSONDecoder().decode(Archive.self, from: data), archive.version == 1 {
+        if let archive = try? JSONDecoder().decode(LioReturnHotelDiskArchive.self, from: data), archive.version == 1 {
             return archive.hotel
         }
         if requiresReadableArchive { throw CocoaError(.fileReadCorruptFile) }
@@ -190,7 +192,8 @@ enum LioShowCardFeature {
     }
 
     func save(_ hotel: LioStayHotel) throws {
-        try write(Archive(version: 1, hotel: hotel))
+        try write(LioReturnHotelDiskArchive(version: 1, hotel: hotel))
+        LioTravelProfileStore.shared.didWriteHotel(hotel, directory: directory)
     }
 
     func clear() throws {
@@ -198,11 +201,17 @@ enum LioShowCardFeature {
         do {
             try FileManager.default.removeItem(at: file)
         } catch let error as CocoaError where error.code == .fileNoSuchFile {
+            LioTravelProfileStore.shared.didWriteHotel(nil, directory: directory)
             return
         }
+        LioTravelProfileStore.shared.didWriteHotel(nil, directory: directory)
     }
 
-    private func write(_ archive: Archive) throws {
+    public static func invalidateMemoryCache() {
+        LioTravelProfileStore.shared.invalidateHotels()
+    }
+
+    private func write(_ archive: LioReturnHotelDiskArchive) throws {
         guard isCurrent() else { throw CancellationError() }
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
                                                 attributes: [.posixPermissions: 0o700])
@@ -217,6 +226,11 @@ enum LioShowCardFeature {
         try data.write(to: file, options: .atomic)
         #endif
     }
+}
+
+private struct LioReturnHotelDiskArchive: Codable, Sendable {
+    let version: Int
+    let hotel: LioStayHotel?
 }
 
 /// What the Tools tab needs for Back to Hotel (#1574), so its entry stays a few lines.

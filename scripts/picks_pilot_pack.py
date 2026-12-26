@@ -39,7 +39,7 @@ CANDIDATES_DIR = ROOT / "knowledge/places/candidates"
 IMAGE_MANIFEST_PATH = ROOT / "knowledge/places/images/manifest.v1.json"
 CANDIDATES_MANIFEST_PATH = PICKS_DIR / "pilot-sh-bj-candidates.v1.json"
 PILOT_CITIES: tuple[str, ...] = ("shanghai", "beijing")
-EXPECTED_FROZEN_PLACES_SHA256 = "fa2156717e3da37b63a5967efd3d7dbb3ace44a747c604e6e520d275ffa8eabe"
+EXPECTED_FROZEN_PLACES_SHA256 = "7308b34ee6d3605841141ccaf73a48642c86b0fb1ec807d62b3ccf988ce4c159"
 DEFAULT_OVERLAY_GENERATED_ON = "2026-12-23"
 
 # Mirrors LioCopyTests.swift banned vocabulary so overlay editorial copy stays traveler-safe.

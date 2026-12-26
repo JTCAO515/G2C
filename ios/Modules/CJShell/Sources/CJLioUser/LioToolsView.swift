@@ -98,7 +98,7 @@ struct LioToolsView: View {
 
     private func arrivalBannerSection(_ context: LioToolContext, visible: [LioTool]) -> some View {
         TimelineView(.everyMinute) { clock in
-            let (profile, today) = context.travelProfile(now: clock.date)
+            let (profile, today) = context.cachedTravelProfile(now: clock.date)
             let phase = profile.tripPhase
                 ?? LioTripChecklist.phase(arrival: profile.arrival, lastDay: profile.lastDay, today: today)
             let tripKey = LioArrivalBannerDismissal.tripKey(tripID: profile.currentTrip?.id, arrival: profile.arrival)
@@ -185,7 +185,7 @@ struct LioToolsView: View {
     var body: some View {
         let checkDate = picksOverlayStore?.currentDate ?? .now
         let resolvedCatalog = LioPicksCatalog.current.resolved(using: picksOverlayStore, asOf: checkDate)
-        let tripCityID = context.travelProfile(now: checkDate).profile.city?.id
+        let tripCityID = context.cachedTravelProfile(now: checkDate).profile.city?.id
         let activeCity = LioPicksNavigation.defaultShowcaseCity(
             manualCity: manualPicksCity,
             hasManualSelection: hasManualPicksCity,
@@ -217,6 +217,7 @@ struct LioToolsView: View {
                         grid(cards, grouped: false)
                     }
                     travelEssentialsSection
+                    previewServicesSection
                 }
                 .padding(.horizontal, LioTheme.Spacing.md)
                 .padding(.vertical, 18)
@@ -246,6 +247,9 @@ struct LioToolsView: View {
             dismissedArrivalScope = newScope
             dismissedArrivalKeys = LioArrivalBannerDismissal.dismissedKeys(scope: newScope)
             manuallyExpandedArrival = false
+        }
+        .task(id: arrivalDismissScope) {
+            await context.warmTravelProfile()
         }
         .sheet(item: $openedPick) { entry in
             let resolvedCatalog = LioPicksCatalog.current.resolved(
@@ -518,7 +522,9 @@ struct LioToolsView: View {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: LioTheme.Spacing.xs), count: columnCount), spacing: LioTheme.Spacing.xs) {
                 essentialLink(
                     title: language.text("eSIM", "上网卡"),
-                    subtitle: language.text("Check & install guide", "兼容性自检与安装"),
+                    subtitle: LioCommercePreviewModeFeature.isEnabled()
+                        ? language.text("Preview plans & setup", "演示套餐与安装预览")
+                        : language.text("Check & install guide", "兼容性自检与安装"),
                     symbol: "esim",
                     id: "lio.tools.essential.esim"
                 ) {
@@ -581,6 +587,36 @@ struct LioToolsView: View {
         }
         .buttonStyle(LioPressableCardStyle(haptic: .lightTap))
         .accessibilityIdentifier(id)
+    }
+
+    @ViewBuilder
+    private var previewServicesSection: some View {
+        if LioCommercePreviewModeFeature.isEnabled() {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                heading(LioCommercePreviewCopy.servicesSectionTitle(language))
+                    .accessibilityIdentifier("lio.tools.preview-services.title")
+                LioCommercePreviewBanner(
+                    language: language,
+                    subtitle: LioCommercePreviewCopy.servicesSectionNote(language)
+                )
+                LazyVGrid(
+                    columns: Array(repeating: GridItem(.flexible(), spacing: LioTheme.Spacing.xs), count: columnCount),
+                    spacing: LioTheme.Spacing.xs
+                ) {
+                    ForEach(LioPreviewServiceKind.allCases) { kind in
+                        essentialLink(
+                            title: kind.title(language),
+                            subtitle: kind.subtitle(language),
+                            symbol: kind.symbol,
+                            id: kind.accessibilityID
+                        ) {
+                            LioPreviewServiceDetailView(kind: kind, language: language)
+                        }
+                    }
+                }
+            }
+            .accessibilityIdentifier("lio.tools.preview-services")
+        }
     }
 
     private func heading(_ title: String) -> some View {

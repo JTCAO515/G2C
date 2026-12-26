@@ -14,8 +14,8 @@
         "https://www.gov.cn/xinwen/2017-12/28/content_5251070.htm",
         "https://kyfw.12306.cn/otn/gonggao/gsgcc.html"
       ],
-      "checked_on": "2026-12-07",
-      "expires_on": "2027-01-06"
+      "checked_on": "2026-12-26",
+      "expires_on": "2027-01-25"
     },
     {
       "id": "travel.departure-tax-refund",
@@ -33,8 +33,8 @@
         "https://www.gov.cn/zhengce/zhengceku/202607/content_7075798.htm",
         "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5239603/content.html"
       ],
-      "checked_on": "2026-12-08",
-      "expires_on": "2027-01-07"
+      "checked_on": "2026-12-26",
+      "expires_on": "2027-01-25"
     },
     {
       "id": "travel.rail-luggage",
@@ -50,8 +50,8 @@
         "https://kyfw.12306.cn/otn/gonggao/gsgxdp.html",
         "https://www.highspeed.mtr.com.hk/tc/guide/carriage-of-luggage.html"
       ],
-      "checked_on": "2026-12-07",
-      "expires_on": "2027-01-06"
+      "checked_on": "2026-12-26",
+      "expires_on": "2027-01-25"
     },
     {
       "id": "travel.visa-free-stay-periods",
@@ -67,8 +67,8 @@
         "https://www.nia.gov.cn/n741440/n741577/c1829939/content.html",
         "https://www.gov.cn/zhengce/zhengceku/202511/content_7046910.htm"
       ],
-      "checked_on": "2026-12-08",
-      "expires_on": "2027-01-07"
+      "checked_on": "2026-12-26",
+      "expires_on": "2027-01-25"
     },
     {
       "id": "travel.stay-overstay",
@@ -86,8 +86,8 @@
         "https://www.nia.gov.cn/n741440/n741547/c1014161/content.html",
         "https://www.nia.gov.cn/n897453/c1402193/content.html"
       ],
-      "checked_on": "2026-12-10",
-      "expires_on": "2027-01-09"
+      "checked_on": "2026-12-26",
+      "expires_on": "2027-01-25"
     }
   ]
 }

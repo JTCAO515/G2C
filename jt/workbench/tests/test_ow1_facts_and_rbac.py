@@ -8,9 +8,10 @@ import base64
 import hashlib
 import json
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
+from zoneinfo import ZoneInfo
 
 import pytest
 from fastapi.testclient import TestClient
@@ -29,13 +30,13 @@ TODAY = date(2026, 12, 23)
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
-def _make_clients(app, store: MemoryStore) -> dict[Role, tuple[TestClient, str]]:
+def _make_clients(app, store: MemoryStore, *, now: int = NOW) -> dict[Role, tuple[TestClient, str]]:
     clients: dict[Role, tuple[TestClient, str]] = {}
     for role in Role:
         username = f"u-{role.value}"
         store.save_account(Account(username, role))
         tok, csrf = new_token(), new_token()
-        store.save_session(token_digest(tok), Session(username, role, csrf, NOW + 7200, NOW + 900))
+        store.save_session(token_digest(tok), Session(username, role, csrf, now + 7200, now + 900))
         client = TestClient(app, base_url=ORIGIN, follow_redirects=False)
         client.cookies.set(SESSION_COOKIE, tok)
         clients[role] = (client, csrf)
@@ -56,7 +57,14 @@ def rbac_env():
 
 
 def test_facts_dashboard_loads_real_reviews_sorts_filters_and_escapes():
-    snap = facts_console.load_facts_snapshot(TODAY)
+    # Probe 3 days before the earliest upcoming review date so expired, expiring (<=7d),
+    # and fresh buckets are all exercised even after upcoming cards are renewed (#3653).
+    base = facts_console.load_facts_snapshot(TODAY)
+    next_due = min(row.review_on for row in base.rows if row.review_on > TODAY)
+    probe_day = max(TODAY, next_due - timedelta(days=3))
+    probe_now = int(datetime(probe_day.year, probe_day.month, probe_day.day, 12, 0, tzinfo=ZoneInfo("Asia/Shanghai")).timestamp())
+
+    snap = facts_console.load_facts_snapshot(probe_day)
     assert snap.review_version == "g2c-fact-card-reviews.1"
     assert snap.review_count >= 1
     assert snap.counts["total"] == len(snap.rows)
@@ -71,9 +79,9 @@ def test_facts_dashboard_loads_real_reviews_sorts_filters_and_escapes():
     assert ranks == sorted(ranks)
 
     store = MemoryStore()
-    auth = Auth(store, clock=lambda: NOW, monotonic=lambda: NOW)
+    auth = Auth(store, clock=lambda: probe_now, monotonic=lambda: probe_now)
     app = create_app(auth, facts_desk=True)
-    clients = _make_clients(app, store)
+    clients = _make_clients(app, store, now=probe_now)
     try:
         admin, _ = clients[Role.ADMIN]
         res = admin.get(facts_console.PATH)

@@ -3,7 +3,7 @@
 > 渡航前に海外カードを連携し、Weixin Pay公式の200元/3%手数料ルールと現金バックアップ、さらに200元から申請できる離境退税を押さえましょう。
 
 - Canonical HTML: https://go2china.space/ja/guides/alipay-wechat-pay-china
-- 最終確認日: 2026-12-18
+- 最終確認日: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -33,7 +33,7 @@ WeChat（Weixin Pay）・Alipay・UnionPayは海外または中国の携帯番�
 
 ## 確認済みの手数料ルールと利用上限はどうなっていますか？
 
-本ページでは公式一次ソースで確認できる規則のみを数値で記載しています。2026-12-18時点で現行の海外カード手数料ルールが確認できているのはTenpay（Weixin Pay）のみです。
+本ページでは公式一次ソースで確認できる規則のみを数値で記載しています。2026-12-26時点で現行の海外カード手数料ルールが確認できているのはTenpay（Weixin Pay）のみです。
 
 | 項目 | Weixin Pay（Tenpay公式） | Alipay（現行公式規定） | クレジットカード・人民元現金 |
 | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ WeChat（Weixin Pay）・Alipay・UnionPayは海外または中国の携帯番�
 | 決済上限額 | 規約に数値記載なし（アプリ・発行会社で確認） | アプリ・発行会社で確認 | カード会社・ATMの上限 |
 | 対応ブランド | Visa / Mastercard / UnionPay / Amex / JCB / Diners / Discover | Visa / Mastercard / UnionPay / Amex / JCB / Diners / Discover | 店舗掲示のロゴを確認 |
 
-_決済手段別の確認状況（最終確認: 2026-12-18）_
+_決済手段別の確認状況（最終確認: 2026-12-26）_
 
 ## 人民元現金の入手方法と離境退税（税金還付）の条件は？
 
@@ -58,7 +58,7 @@ _決済手段別の確認状況（最終確認: 2026-12-18）_
 | 税関検査 | 2026年7月1日以降：1万元未満はランダム、1万元以上は全件検査（先に荷物を預けない） |
 | 受取方法 | 人民元。2万元以下は現金または振込、2万元超は振込のみ |
 
-_離境退税の主要条件（確認日: 2026-12-08）_
+_離境退税の主要条件（確認日: 2026-12-26）_
 
 ## 無料インタラクティブツール
 

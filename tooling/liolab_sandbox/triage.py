@@ -388,8 +388,69 @@ def validate_badcase_payload(
     }
 
 
+_JTADMIN_REPLACED_ENTITY_MAP = (
+    ("people", "people_replaced"),
+    ("dates", "dates_replaced"),
+    ("venues", "venues_replaced"),
+    ("family_composition", "household_composition_replaced"),
+)
+
+
+_JTADMIN_ALLOWED_REPLACED_ENTITY_KEYS = frozenset(src for src, _ in _JTADMIN_REPLACED_ENTITY_MAP)
+
+_JTADMIN_ALLOWED_ATTESTATION_KEYS = frozenset((
+    "attested",
+    "replaced_entities",
+    "confirmed_by",
+    "attested_at",
+    "source_review_expires_at",
+))
+
+
+def _normalize_jtadmin_fictionalized_payload(payload: dict[str, Any]) -> dict[str, Any]:
+    """Normalize jtadmin / HK ops_feedback_socket `g2c-liolab-fictionalized-case.1` exports into canonical
+    LioLab v2 shape without relaxing any fail-closed attestation, PII, or expiry check (BUG-7 / P1-3 fix)."""
+    if "version" in payload or payload.get("schema_version") != FICTIONALIZED_CASE_SCHEMA_VERSION:
+        return payload
+    norm = dict(payload)
+    norm["version"] = payload["schema_version"]
+    if "scenario_family" not in norm and isinstance(payload.get("cluster_id"), str):
+        norm["scenario_family"] = payload["cluster_id"]
+    premise = payload.get("minimal_premise")
+    if "minimal_preconditions" not in norm and isinstance(premise, str) and premise.strip():
+        norm["minimal_preconditions"] = [premise.strip()]
+    if "turns" not in norm and isinstance(payload.get("turn_inputs"), list):
+        norm["turns"] = payload["turn_inputs"]
+    att = payload.get("fictionalized_attestation")
+    if isinstance(att, dict):
+        unknown_att = sorted(set(att) - _JTADMIN_ALLOWED_ATTESTATION_KEYS)
+        if unknown_att:
+            raise ValueError(f"fictionalized_attestation_unknown_field:{','.join(unknown_att)}")
+        if "source_review_expires_at" in att and "source_review_expires_at" not in norm:
+            norm["source_review_expires_at"] = att["source_review_expires_at"]
+        norm["fictionalized_attestation"] = att.get("attested") is True
+        replaced = att.get("replaced_entities")
+        if isinstance(replaced, dict):
+            unknown_rep = sorted(set(replaced) - _JTADMIN_ALLOWED_REPLACED_ENTITY_KEYS)
+            if unknown_rep:
+                raise ValueError(f"replaced_entities_unknown_field:{','.join(unknown_rep)}")
+            derived = {
+                dst: (replaced.get(src) is True) for src, dst in _JTADMIN_REPLACED_ENTITY_MAP
+            }
+            existing_rep = payload.get("replacement_confirmation")
+            if isinstance(existing_rep, dict):
+                # Reject spoofed top-level replacement_confirmation contradicting replaced_entities.
+                for dst, val in derived.items():
+                    if existing_rep.get(dst) is not val:
+                        raise ValueError("replacement_confirmation_conflict_with_attestation")
+            norm["replacement_confirmation"] = derived
+        elif "replacement_confirmation" in norm:
+            raise ValueError("fictionalized_attestation_missing_replaced_entities")
+    return norm
+
+
 def validate_fictionalized_case_payload(
-    payload: Any,
+    raw_payload: Any,
     *,
     existing_hashes: set[str] | None = None,
     now: datetime | None = None,
@@ -397,23 +458,28 @@ def validate_fictionalized_case_payload(
     """Validate strict `g2c-liolab-fictionalized-case.1` import contract (Fail-Closed).
 
     Requires:
-    - `version == "g2c-liolab-fictionalized-case.1"`
+    - `version == "g2c-liolab-fictionalized-case.1"` (also accepts jtadmin `schema_version` shape)
     - `fictionalized_attestation is True`
     - `replacement_confirmation` with all 4 booleans strictly True
       (`people_replaced`, `dates_replaced`, `venues_replaced`, `household_composition_replaced`)
     - `source_review_expires_at` valid ISO-8601 date/timestamp in [0, 30] days
     - Zero forbidden raw fields (`raw_transcript`, `saved_memory`, etc.) anywhere in payload
-    - Zero unredacted PII
+    - Zero unredacted PII (checked on BOTH raw and normalized payloads)
     - Distilled fields: `failure_mechanism`, `minimal_preconditions`, `turns`,
       `expected_assertions`, `scenario_family`
     """
-    if not isinstance(payload, dict):
+    if not isinstance(raw_payload, dict):
         raise ValueError("Payload must be a JSON object")
 
-    # Reject forbidden real-user fields first even if version or other fields are malformed.
-    forbidden_raw = find_forbidden_raw_fields(payload)
+    # Reject forbidden real-user fields and raw PII BEFORE normalization so nothing can be stripped past checks.
+    forbidden_raw = find_forbidden_raw_fields(raw_payload)
     if forbidden_raw:
         raise ValueError(f"forbidden_raw_field:{','.join(forbidden_raw)}")
+    raw_pii = find_pii_kinds(raw_payload)
+    if raw_pii:
+        raise ValueError(f"pii_detected:{','.join(raw_pii)}")
+
+    payload = _normalize_jtadmin_fictionalized_payload(raw_payload)
 
     if payload.get("version") != FICTIONALIZED_CASE_SCHEMA_VERSION:
         raise ValueError(f"version must be {FICTIONALIZED_CASE_SCHEMA_VERSION!r}")
@@ -436,6 +502,11 @@ def validate_fictionalized_case_payload(
         raise ValueError(f"replacement_confirmation_incomplete:{','.join(missing_repl)}")
 
     expires_at, expires_in_days = _parse_review_expiry(payload.get("source_review_expires_at"), now=now)
+    raw_att = raw_payload.get("fictionalized_attestation")
+    if isinstance(raw_att, dict) and "source_review_expires_at" in raw_att:
+        att_expires_at, _ = _parse_review_expiry(raw_att.get("source_review_expires_at"), now=now)
+        if att_expires_at != expires_at:
+            raise ValueError("source_review_expires_at_conflict_with_attestation")
 
     pii = find_pii_kinds(payload)
     if pii:

@@ -83,7 +83,7 @@ export const TOOLS_W3_UI: Record<ToolLocale, { fee: FeeToolUi; transit: TransitT
       eyebrow: 'Free fee calculator',
       heading: 'Alipay & Weixin Pay foreign-card fee calculator',
       answerFirst:
-        'Under Tenpay’s verified rule for Weixin Pay (checked 2026-12-18), linked overseas bank cards pay zero international card fee on single purchases of RMB 200 or less, and 3% of the FULL purchase amount above RMB 200. Go2China has not verified a live public Alipay overseas-card fee page in its current source set, so Alipay fees stay unverified unless you enter a custom what-if simulation rate below.',
+        'Under Tenpay’s verified rule for Weixin Pay (checked 2026-12-26), linked overseas bank cards pay zero international card fee on single purchases of RMB 200 or less, and 3% of the FULL purchase amount above RMB 200. Go2China has not verified a live public Alipay overseas-card fee page in its current source set, so Alipay fees stay unverified unless you enter a custom what-if simulation rate below.',
       lastVerifiedLabel: 'Weixin Pay rule verified',
       amountLabel: 'Single purchase amount (RMB ¥)',
       bankFxLabel: 'Your card issuer’s foreign-transaction fee (%) — optional',
@@ -130,7 +130,7 @@ export const TOOLS_W3_UI: Record<ToolLocale, { fee: FeeToolUi; transit: TransitT
         },
         {
           q: 'Why does Go2China not pre-fill a 3% fee for Alipay?',
-          a: 'During our 2026-12-18 review, Go2China did not locate a live public Alipay rule page explicitly publishing mainland overseas-card consumer fees and limits. Instead of stating an unverified rate as fact, we let you enter your own simulation rate.',
+          a: 'During our 2026-12-26 review, Go2China did not locate a live public Alipay rule page explicitly publishing mainland overseas-card consumer fees and limits. Instead of stating an unverified rate as fact, we let you enter your own simulation rate.',
         },
         {
           q: 'Is RMB 200 the maximum payment limit on Weixin Pay?',
@@ -196,7 +196,7 @@ export const TOOLS_W3_UI: Record<ToolLocale, { fee: FeeToolUi; transit: TransitT
       eyebrow: '無料手数料計算ツール',
       heading: 'Alipay・Weixin Pay 海外カード手数料計算機',
       answerFirst:
-        'Tenpay公式規定（2026-12-18確認）では、Weixin Payに連携した海外カードは1回200元以下なら手数料免除、200元を超えると決済総額の3%がかかります。Alipayの現行公式手数料は本データセットで未検証のため、下では任意のカスタム試算としてのみ表示します。',
+        'Tenpay公式規定（2026-12-26確認）では、Weixin Payに連携した海外カードは1回200元以下なら手数料免除、200元を超えると決済総額の3%がかかります。Alipayの現行公式手数料は本データセットで未検証のため、下では任意のカスタム試算としてのみ表示します。',
       lastVerifiedLabel: 'Weixin Pay規定確認日',
       amountLabel: '1回の決済金額（人民元 ¥）',
       bankFxLabel: 'カード会社の海外事務手数料（%・任意）',
@@ -243,7 +243,7 @@ export const TOOLS_W3_UI: Record<ToolLocale, { fee: FeeToolUi; transit: TransitT
         },
         {
           q: 'なぜAlipayの料率を最初から3%で入れていないのですか？',
-          a: '2026-12-18の確認時点で現行の公式公開ページを確認できていないため、未検証の数字を公式事実のように表示しない方針です。',
+          a: '2026-12-26の確認時点で現行の公式公開ページを確認できていないため、未検証の数字を公式事実のように表示しない方針です。',
         },
         {
           q: '200元は1回あたりの決済上限ですか？',
@@ -309,7 +309,7 @@ export const TOOLS_W3_UI: Record<ToolLocale, { fee: FeeToolUi; transit: TransitT
       eyebrow: '무료 수수료 계산기',
       heading: '알리페이 · 위챗페이 해외카드 수수료 계산기',
       answerFirst:
-        'Tenpay 공식 규정(2026-12-18 확인) 기준 위챗페이에 등록한 해외카드는 1회 200위안 이하 수수료 면제, 200위안 초과 시 결제 전액의 3%가 부과됩니다. 알리페이의 최신 해외카드 수수료 페이지는 현재 검증 데이터셋에 없으므로 아래에서 사용자 입력 시뮬레이션으로만 비교합니다.',
+        'Tenpay 공식 규정(2026-12-26 확인) 기준 위챗페이에 등록한 해외카드는 1회 200위안 이하 수수료 면제, 200위안 초과 시 결제 전액의 3%가 부과됩니다. 알리페이의 최신 해외카드 수수료 페이지는 현재 검증 데이터셋에 없으므로 아래에서 사용자 입력 시뮬레이션으로만 비교합니다.',
       lastVerifiedLabel: '위챗페이 규정 확인일',
       amountLabel: '1회 결제 금액 (위안 RMB ¥)',
       bankFxLabel: '카드사 해외결제 수수료 (%) — 선택',
@@ -356,7 +356,7 @@ export const TOOLS_W3_UI: Record<ToolLocale, { fee: FeeToolUi; transit: TransitT
         },
         {
           q: '왜 알리페이 기본값으로 3%를 넣지 않나요?',
-          a: '2026-12-18 검토 시점에 최신 공식 공개 수수료 페이지를 확인하지 못해, 미검증 수치를 사실처럼 제시하지 않기 위함입니다.',
+          a: '2026-12-26 검토 시점에 최신 공식 공개 수수료 페이지를 확인하지 못해, 미검증 수치를 사실처럼 제시하지 않기 위함입니다.',
         },
         {
           q: '200위안이 1회 결제 한도인가요?',

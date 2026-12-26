@@ -93,11 +93,13 @@ struct LioHubPack: Decodable, Equatable, Sendable {
         return pack
     }
 
-    static func bundled() -> LioHubPack {
+    private static let cachedBundled: LioHubPack = {
         guard let url = Bundle.module.url(forResource: "LioTransportHubs.v1", withExtension: "json"),
               let data = try? Data(contentsOf: url), let pack = decode(data) else { return .empty }
         return pack
-    }
+    }()
+
+    static func bundled() -> LioHubPack { cachedBundled }
 
     static let draftInfoKey = "G2CTransportHubsDraftEnabled"
 

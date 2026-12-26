@@ -14,8 +14,8 @@ KEY = 'payment.mainland-mobile-pay-foreign-card'
 GUIDE = 'https://english.www.gov.cn/2025special/bizexpatsinchina2025'
 RULE = 'https://posts.tenpay.com/posts/9e70c66564910e6002958e997eabb18b.html'
 AGREEMENT = 'https://posts.tenpay.com/posts/cbddf0af6088c4080432b952163ea238.html'
-CHECKED = date(2026, 12, 18)
-CHANGE = date(2026, 12, 31)  # the entry's expires_on; the Tenpay agreement change of 12-24 leaves appendix 2 as it is
+CHECKED = date(2026, 12, 26)
+CHANGE = date(2027, 1, 9)  # the entry's expires_on; post-2026-12-24 Tenpay check confirmed appendix 2 unchanged
 ENTRY = next(row for row in json.loads((DIRECTORY / 'mainland-basics.json').read_text()) if row['id'] == IDENTIFIER)
 
 
@@ -39,13 +39,13 @@ def test_only_reviewed_payment_entry_and_exact_pages():
 
 @pytest.mark.parametrize('query', [visitor.Query('payment', '北京'), visitor.Query('payment', None, visitor.QUERY_VERSION_3)])
 def test_visitor_omits_only_this_entry_at_beijing_midnight(query, tmp_path):
-    other = dict(ENTRY, id='visitor.fixture.payment', source_urls=[GUIDE], checked_on='2026-12-07', expires_on='2027-01-06',
+    other = dict(ENTRY, id='visitor.fixture.payment', source_urls=[GUIDE], checked_on='2026-12-07', expires_on='2027-01-20',
                  text_zh='合成测试条目', text_en='Synthetic control')
     (tmp_path / 'payment.json').write_text(json.dumps([ENTRY, other]))
-    before = datetime(2026, 12, 17, 15, 59, 59, tzinfo=timezone.utc)
+    before = datetime(2026, 12, 25, 15, 59, 59, tzinfo=timezone.utc)
     with pytest.raises(FactFailure, match='invalid_visitor_review_range'):
         visitor.lookup(tmp_path, query, evaluated_at=before, request_ref='payment-test')
-    cutover = datetime(2026, 12, 30, 16, tzinfo=timezone.utc)
+    cutover = datetime(2027, 1, 8, 16, tzinfo=timezone.utc)
     for instant, expected in ((cutover - timedelta(microseconds=1), [other, ENTRY]), (cutover, [other])):
         result = json.loads(visitor.lookup(tmp_path, query, evaluated_at=instant, request_ref='payment-test'))
         assert result['entries'] == expected
@@ -82,17 +82,20 @@ def test_fee_scope_and_no_grace_in_tool_result(locale, terms):
 @pytest.mark.parametrize('locale', ['zh', 'en'])
 @pytest.mark.parametrize('query', [{'topic': 'payment'}, {'topic': 'payment', 'city': 'Beijing'}])
 def test_each_payment_source_uses_its_own_review_day_and_never_a_future_one(locale, query):
-    old = date(2026, 12, 7)
+    by_id = {row['id']: date.fromisoformat(row['checked_on'])
+             for row in json.loads((DIRECTORY / 'mainland-basics.json').read_text())}
     expected = {
-        'payment.mainland-payment-options': (old, ['https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html']),
+        'payment.mainland-payment-options': (by_id['visitor.mainland.payment-options'],
+                                             ['https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html']),
         KEY: (CHECKED, [GUIDE, RULE, AGREEMENT]),
-        'payment.mainland-currency-exchange': (old, [GUIDE]),
+        'payment.mainland-currency-exchange': (by_id['visitor.mainland.currency-exchange'], [GUIDE]),
     }
+    earliest = min(checked for checked, _ in expected.values())
     # Rewind after reading the newest review: a cached catalogue must still respect each query day.
-    for day in (CHECKED, CHECKED - timedelta(days=1), date(2026, 12, 9), old, old - timedelta(days=1)):
+    for day in (CHECKED, CHECKED - timedelta(days=1), date(2026, 12, 9), earliest, earliest - timedelta(days=1)):
         ok, payload = card_lookup.call(query, day, locale)
         assert ok
-        if day < old:
+        if day < earliest:
             assert payload['status'] == 'not_found' and not payload['sources'] and 'cards' not in payload
             continue
         assert payload['status'] == 'found' and payload['more'] == 0

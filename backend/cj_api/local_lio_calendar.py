@@ -85,12 +85,21 @@ class LioCalendar:
                     and details.pace is not None and details.pace.value is not None)
         publisher = self._publisher(worker, binding, original, context, source,
                                     pace=details.pace.value if rich_first else None)
+        from cj_message.lio_context import LioToolProgress
+        from .lio_plan_stream import plan_stream_enabled
+        progress = plan_stream_enabled()
+        if progress:
+            state = worker._event(binding, state, 'effect_committed',
+                                  LioToolProgress('model.draft', 'checking_places').effect())
         previous = worker.drafts
         worker.drafts = publisher
         try:
             state, committed = worker._draft(binding, state, json.loads(original.raw)['text'], original)
         finally:
             worker.drafts = previous
+        if progress:
+            state = worker._event(binding, state, 'effect_committed',
+                                  LioToolProgress('model.draft', None).effect())
         if committed is not None:
             state = worker._event(binding,state,'text_delta',saved_summary(locale,day_count,
                 details.pace,dated=start_date is not None,retained=context is not None,

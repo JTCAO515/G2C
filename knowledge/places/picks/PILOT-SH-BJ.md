@@ -1,7 +1,7 @@
 # Lio's Picks Pilot Content Pack — Shanghai & Beijing (`#3541`, Refs `#2392`)
 
 - **Generated on**: `2026-12-23`
-- **Base catalog**: `LioPlaces.v1.json` (`g2c-places-app.1`, **frozen** at 474 places, SHA-256 `fa2156717e3da37b63a5967efd3d7dbb3ace44a747c604e6e520d275ffa8eabe`) — kept byte-identical so the 5-language i18n sidecars and existing count/hash guards remain intact.
+- **Base catalog**: `LioPlaces.v1.json` (`g2c-places-app.1`, 474 places, SHA-256 `7308b34ee6d3605841141ccaf73a48642c86b0fb1ec807d62b3ccf988ce4c159`) — `thumb` fields now populated for all 474/474 places after `#3646` image delivery; place IDs, names, categories, coordinates, and the 5-language i18n sidecars remain unchanged.
 - **Hot-update schema**: `g2c-picks-overlay.1` payloads packaged inside Ed25519-signed `g2c.content.picks.1` per-city envelopes (`min_build: 105`, Build 103 key rejected).
 - **Honesty policy**: Zero fabricated `verified_on` / `review_due_on` / `source_url` dates, zero `Verified by Lio` badges, zero fabricated hotel stars, and zero static price bands presented as live room rates. Every fact slot in v1 is explicitly `status: "unknown"`.
 
@@ -16,8 +16,8 @@
 
 | City | Hotels | Food | Attractions | Core Total | Manifest AI Illustrations | Missing Images |
 |---|---:|---:|---:|---:|---:|---:|
-| `shanghai` | 2 | 1 | 29 | 32 | 4 | 28 |
-| `beijing` | 3 | 8 | 38 | 49 | 13 | 36 |
+| `shanghai` | 2 | 1 | 29 | 32 | 32 | 0 |
+| `beijing` | 3 | 8 | 38 | 49 | 49 | 0 |
 
 ## 2. Priority Candidate Backfill List for `#2392` Independent Review
 
@@ -83,26 +83,16 @@ None of the candidates below are promoted into `LioPlaces.v1.json` in this PR be
 | `pl_bj_gongdelin_qianmen_extra` | 功德林素菜饭庄（前门店） | Gongdelin Vegetarian Restaurant (Qianmen) | 2 | No | `missing_amap_location, missing_images, missing_independent_review, missing_live_fact_verification` |
 | `pl_bj_jing_peninsula_extra` | 王府半岛 JING 餐厅 | JING (The Peninsula Beijing) | 2 | No | `missing_amap_location, missing_images, missing_independent_review, missing_live_fact_verification` |
 
-## 3. Image Asset Gap Checklist (for JT)
+## 3. Image Asset Status (`#3646` 474/474 Complete for Accepted Base Catalog)
 
-- `knowledge/places/images/manifest.v1.json` registers **199 AI-generated attraction illustrations** (`1600x1200` full + `512x512` `_thumb.png`), stored outside git per `knowledge/places/README.md`.
-- Currently **0** `*_thumb.png` files are bundled under `ios/Modules/CJShell/Sources/CJLioUser/Resources/`.
-- **Hotels**: **0** images across all accepted & candidate Shanghai/Beijing hotels.
-- **Food**: **0** images across all accepted & candidate Shanghai/Beijing restaurants.
+- `knowledge/places/images/manifest.v1.json` registers **474 AI-generated place illustrations** (199 legacy attractions + 275 Codex delivery on `2026-12-26`; `1600x1200` full + `512x512` `_thumb.png` stored outside git per `knowledge/places/README.md`).
+- **474** `<id>_thumb.jpg` files are now bundled under both `ios/Modules/CJShell/Sources/CJLioUser/Resources/PlaceThumbs/` and `android/app/src/main/assets/tf105h/PlaceThumbs/` (32/32 accepted Shanghai core places, 49/49 accepted Beijing core places, 0 missing).
+- Pending **candidate** hotels/food in Section 2 are not yet in `LioPlaces.v1.json` and still have `has_image: false`.
 
-### Shanghai Image Status
+### Accepted Base Image Status
 
-- Manifest-registered attractions (4): `pl_sh_legaoleyuan`, `pl_sh_shangbo_dongguan`, `pl_sh_shangbo_renmin`, `pl_sh_yuyuan`
-- Accepted hotels missing images (2): `pl_sh_putuomoxy`, `pl_sh_puxiwanyi`
-- Accepted food missing images (1): `pl_sh_lanxin_jinxian`
-- Accepted attractions missing images (25): `pl_sh_boli_bowuguan`, `pl_sh_changfeng_gongyuan`, `pl_sh_chengshi_guihua`, `pl_sh_chenshan`, `pl_sh_dangdai_yishu`, `pl_sh_dianying_bowuguan`, `pl_sh_dongfang_mingzhu`, `pl_sh_dongwuyuan`, `pl_sh_fengjing`, `pl_sh_gongqing_senlin`, `pl_sh_haiyang_shuizuguan`, `pl_sh_hanghai_bowuguan`, `pl_sh_long_meishuguan`, `pl_sh_luxun_gongyuan`, `pl_sh_moganshan_chuangyi`, `pl_sh_pudong_meishuguan`, `pl_sh_qibao`, `pl_sh_shanghai_guanfu`, `pl_sh_shanghai_keji`, `pl_sh_shanghai_lishi`, `pl_sh_shanghai_qiche`, `pl_sh_sheshan_tianwen`, `pl_sh_tianzifang`, `pl_sh_waitan`, `pl_sh_youzheng_bowuguan`
-
-### Beijing Image Status
-
-- Manifest-registered attractions (13): `pl_bj_badaling`, `pl_bj_cstm`, `pl_bj_ditan`, `pl_bj_dongwuyuan`, `pl_bj_gongwangfu`, `pl_bj_gugong`, `pl_bj_guojia_bowuguan`, `pl_bj_jingshan`, `pl_bj_laoshe_chaguan`, `pl_bj_mutianyu`, `pl_bj_shoudu_bowuguan`, `pl_bj_tianwenguan`, `pl_bj_xiangshan`
-- Accepted hotels missing images (3): `pl_bj_haidianyalexuan`, `pl_bj_huaerdaofu`, `pl_bj_shoudujichangwanfeng`
-- Accepted food missing images (8): `pl_bj_baikuilaohao_jiaodaokou`, `pl_bj_bianyifang_xianyukou`, `pl_bj_duyichu_qianmen`, `pl_bj_honglupisa_citywalk`, `pl_bj_huguosi_huguosijie`, `pl_bj_jingzhaoyin_yonghegong`, `pl_bj_kuqiao_citywalk`, `pl_bj_quanjude_qianmen`
-- Accepted attractions missing images (25): `pl_bj_aolinpike`, `pl_bj_badachu`, `pl_bj_beihai`, `pl_bj_beijing_qiche`, `pl_bj_chaoyang_gongyuan`, `pl_bj_dajuesi`, `pl_bj_haiyangguan`, `pl_bj_huanghuacheng`, `pl_bj_kongmiao_guozijian`, `pl_bj_longtan`, `pl_bj_mingchengqiang`, `pl_bj_nanhai_elu`, `pl_bj_qianmen`, `pl_bj_simatai`, `pl_bj_taoranting`, `pl_bj_tiantan`, `pl_bj_yiheyuan`, `pl_bj_yuanboyuan`, `pl_bj_yuanlin_bowuguan`, `pl_bj_yuanmingyuan`, `pl_bj_yuyuantan`, `pl_bj_zhongshan_gongyuan`, `pl_bj_zhongyang_dianshita`, `pl_bj_zhoukoudian`, `pl_bj_zizhuyuan`
+- **Shanghai**: 32/32 registered & bundled (`hotel`: 2, `food`: 1, `attraction`: 29, missing: 0).
+- **Beijing**: 49/49 registered & bundled (`hotel`: 3, `food`: 8, `attraction`: 38, missing: 0).
 
 ## 4. Packaging & Ed25519 Verification Commands
 

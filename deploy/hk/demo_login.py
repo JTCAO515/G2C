@@ -108,13 +108,16 @@ def exchange(runtime,code,*,version=VERSION):
 
 
 def renew(runtime,token,formal=None):
-    decision=checker_for(runtime.auth).check(token)
+    from .configuration import account_roster_enabled
+    roster_on=account_roster_enabled()
+    decision=(checker_for(runtime.auth,roster_database=runtime.database())
+              if roster_on else checker_for(runtime.auth)).check(token)
     if decision.status is AdmissionStatus.UNKNOWN:
         raise ValueError('original session identity unavailable')
     if decision.status is not AdmissionStatus.ALLOWED:
         return None
     principal=decision.principal
-    if principal.subject not in runtime.demo_subjects:
+    if principal.subject not in runtime.demo_subjects and not roster_on:
         return None
     scope=scope_for(ISSUER,principal.subject)
     with runtime.database().connect(scope) as connection:
@@ -151,7 +154,8 @@ def _valid_token(token):
 
 @contextmanager
 def signing_socket(runtime):
-    if not runtime.demo_subjects:
+    from .configuration import account_roster_enabled
+    if not runtime.demo_subjects and not account_roster_enabled():
         yield
         return
     formal=formal_signin.load_worker()  # None while CJ_FORMAL_SIGNIN_METHODS is empty

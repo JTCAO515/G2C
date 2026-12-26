@@ -63,17 +63,22 @@ struct LioAttractionReminderTests {
     }
 
     @Test func reminderThatWouldFireAfterTheRuleIsDueForReviewIsNotSet() {
-        // Checked 2026-12-07, due for review 30 days later; a February visit would remind in late January.
+        // Due for review after `reviewDays`; a visit whose release day falls past the review date must not schedule.
         let palace = rule("beijing.palace-museum")
-        #expect(LioAttractionReminder.plan(for: palace, visit: beijing(2027, 2, 1), now: beijing(2026, 12, 7, 9)) == .stale)
-        #expect(LioAttractionReminder.request(for: palace, visit: beijing(2027, 2, 1), now: beijing(2026, 12, 7, 9),
+        let checked = LioAttractionBookingRule.day(palace.checkedOn)!
+        let now = calendar.date(bySettingHour: 9, minute: 0, second: 0, of: checked)!
+        let visit = calendar.date(byAdding: .day, value: LioAttractionBookingRule.reviewDays + (palace.windowDays ?? 0) + 5, to: checked)!
+        #expect(LioAttractionReminder.plan(for: palace, visit: visit, now: now) == .stale)
+        #expect(LioAttractionReminder.request(for: palace, visit: visit, now: now,
                                               language: .chinese, scope: scope) == nil)
     }
 
     @Test func firstDayReminderAfterTheReviewDateIsNotSetEither() {
-        // Mao Memorial Hall: window only, no release time; a January visit would remind after the review date.
-        #expect(LioAttractionReminder.plan(for: rule("beijing.mao-mausoleum"),
-                                           visit: beijing(2027, 1, 20), now: beijing(2026, 12, 7)) == .stale)
+        // Mao Memorial Hall: window only, no release time; a visit whose first bookable day falls after the review date is stale.
+        let mao = rule("beijing.mao-mausoleum")
+        let checked = LioAttractionBookingRule.day(mao.checkedOn)!
+        let visit = calendar.date(byAdding: .day, value: LioAttractionBookingRule.reviewDays + (mao.windowDays ?? 0) + 5, to: checked)!
+        #expect(LioAttractionReminder.plan(for: mao, visit: visit, now: checked) == .stale)
     }
 
     @Test func inTheTenMinutesBeforeReleaseItSaysTicketsOpenSoonNotAlreadyOpen() {

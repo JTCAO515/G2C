@@ -3,7 +3,7 @@
 > 일반 여권 30일 일방 무비자(50개국)와 240시간 경유 무비자(57개국) 조건, 단순 왕복 불가 주의, 무료 온라인 입국카드 작성 방법을 정리했습니다.
 
 - Canonical HTML: https://go2china.space/ko/guides/china-visa-free-240-hour-transit
-- 최종 확인일: 2026-12-10
+- 최종 확인일: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -32,7 +32,7 @@
 | 일방 무비자(브루나이) | 1 (종료일 미정) | 회당 30일 | 입국 다음 날 | 공지상 제한 없음 | 불필요 |
 | 240시간 경유 무비자 | 57 (미·싱가포르 등 포함) | 240시간(10일) | 입국 다음 날 00:00 | 있음 (24개 성 65항만, 6개 성 지정도시만) | 필수 (제3지역 확정 티켓) |
 
-_공식 정책 비교 (확인일: 2026-12-09)_
+_공식 정책 비교 (확인일: 2026-12-26)_
 
 ## 240시간 경유 무비자에서 자주 실패하는 조건은?
 

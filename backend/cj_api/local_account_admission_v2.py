@@ -112,12 +112,38 @@ def _retirement_fact(row):
     return Fact.NO if row[0] else Fact.YES
 
 
+ACCOUNT_ROSTER_ENABLED = 'CJ_ACCOUNT_ROSTER_ENABLED'
+
+
+def account_roster_enabled(environ=None):
+    """True for 'on', False for absent/'off'; any other value raises ValueError (fail closed)."""
+    import os
+    env = os.environ if environ is None else environ
+    value = env.get(ACCOUNT_ROSTER_ENABLED, 'off')
+    if value not in ('off', 'on'):
+        raise ValueError('explicit_account_roster_enabled_on_or_off_required')
+    return value == 'on'
+
+
+def _account_roster_enabled():
+    return account_roster_enabled()
+
+
 def _current_account(connection,scope,issued_at):
     if scope.startswith('local:https://local.g2c.invalid:m4-synthetic-demo-'):
-        row=connection.execute("""SELECT public.cj_account_scope_current(%s) AND EXISTS (
-            SELECT 1 FROM public.cj_message_scope WHERE scope=%s
-            AND demo_invite_expires_at>clock_timestamp() AND demo_revoked_at IS NULL
-            AND demo_session_floor<=%s)""",(scope,scope,issued_at)).fetchone()
+        if _account_roster_enabled():
+            row=connection.execute("""SELECT public.cj_account_scope_current(%s) AND EXISTS (
+                SELECT 1 FROM public.cj_message_scope WHERE scope=%s
+                AND demo_invite_expires_at>clock_timestamp() AND demo_revoked_at IS NULL
+                AND demo_session_floor<=%s) AND EXISTS (
+                SELECT 1 FROM public.cj_account a WHERE a.scope=%s AND a.state='active'
+                AND (a.expires_at IS NULL OR a.expires_at>clock_timestamp()))""",
+                (scope,scope,issued_at,scope)).fetchone()
+        else:
+            row=connection.execute("""SELECT public.cj_account_scope_current(%s) AND EXISTS (
+                SELECT 1 FROM public.cj_message_scope WHERE scope=%s
+                AND demo_invite_expires_at>clock_timestamp() AND demo_revoked_at IS NULL
+                AND demo_session_floor<=%s)""",(scope,scope,issued_at)).fetchone()
     else:
         from .supabase_test_database import current_authorization,hk_demo_enabled
         if hk_demo_enabled():
@@ -139,6 +165,11 @@ def retired_in_transaction(cursor, scope):
     return retired
 
 
-def account_checker_for(auth_dir,database,*,selected_subjects=None):
+def account_checker_for(auth_dir,database,*,selected_subjects=None,roster_fallback=False):
     from .local_worker_context import checker_for
-    return checker_for(auth_dir,account_retired=retired_for(database),selected_subjects=selected_subjects)
+    roster_db = database if _account_roster_enabled() else None
+    if roster_fallback:
+        return checker_for(auth_dir,account_retired=retired_for(database),selected_subjects=selected_subjects,
+                           roster_database=roster_db,roster_fallback=True)
+    return checker_for(auth_dir,account_retired=retired_for(database),selected_subjects=selected_subjects,
+                       roster_database=roster_db)

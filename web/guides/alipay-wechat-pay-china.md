@@ -3,7 +3,7 @@
 > Link an overseas bank card before you fly, know Weixin Pay’s verified RMB 200 fee rule, keep cash and a card as backup, and claim departure tax refunds from RMB 200.
 
 - Canonical HTML: https://go2china.space/guides/alipay-wechat-pay-china
-- Last verified: 2026-12-18
+- Last verified: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -40,11 +40,11 @@ We distinguish strictly between verified official rules and unverified third-par
 | Numeric spending limits | Not published in Tenpay’s agreement — check app & issuer | Check Alipay app & issuer | Set by your issuing bank / ATM |
 | Card logos supported | Visa, Mastercard, UnionPay, Amex, JCB, Diners, Discover | Visa, Mastercard, UnionPay, Amex, JCB, Diners, Discover | Check displayed acceptance logos |
 
-_Verified payment rules & honest coverage gaps (checked 2026-12-18)_
+_Verified payment rules & honest coverage gaps (checked 2026-12-26)_
 
 ### Why does Go2China not quote an Alipay fee table?
 
-Many travel blogs repeat RMB 200 / 3% figures for Alipay as well, but during our 2026-12-18 source review we did not locate an active, live Alipay rule page explicitly publishing overseas-card mainland consumer fees and limits. Always read the checkout fee line inside Alipay before confirming.
+Many travel blogs repeat RMB 200 / 3% figures for Alipay as well, but during our 2026-12-26 source review we did not locate an active, live Alipay rule page explicitly publishing overseas-card mainland consumer fees and limits. Always read the checkout fee line inside Alipay before confirming.
 
 ## How can I get RMB cash or claim departure tax refunds?
 
@@ -60,7 +60,7 @@ Overseas visitors who have stayed in mainland China for no more than 183 consecu
 | Customs physical inspection | Since 1 July 2026: random under RMB 10,000; every claim RMB 10,000+ (do not check bags first) |
 | Payout format | RMB cash or bank transfer up to RMB 20,000; bank transfer only above RMB 20,000 |
 
-_Departure tax refund thresholds (checked 2026-12-08)_
+_Departure tax refund thresholds (checked 2026-12-26)_
 
 ## Free interactive tool
 

@@ -17,6 +17,10 @@ REMAINING = ('SELECT 1 FROM cj_signin_identity WHERE scope=%s LIMIT 1',
              'SELECT 1 FROM cj_signin_password WHERE scope=%s LIMIT 1',
              'SELECT 1 FROM cj_signin_challenge WHERE link_scope=%s LIMIT 1')
 POOL_STATE = 'SELECT state FROM cj_signin_pool WHERE scope=%s'
+# Account roster (0081, ADR-0019): mark the account irreversibly erased on account cleanup (skipped before 0081).
+ACCOUNT_EXISTS = "SELECT to_regclass('public.cj_account') IS NOT NULL"
+ACCOUNT_ERASE = "UPDATE cj_account SET state='erased' WHERE scope=%s AND state<>'erased'"
+ACCOUNT_STATE = 'SELECT state FROM cj_account WHERE scope=%s'
 # Same order as the worker's password-setup (identity, password, challenge): ADR-0013 section 10.
 LOCK = 'LOCK TABLE cj_signin_identity, cj_signin_password, cj_signin_challenge IN SHARE MODE'
 # Staff audit (0066), taken first: a staff lookup that already wrote its row commits before the erasure reads it,
@@ -61,6 +65,9 @@ class SigninIdentityHook:
                 cur.execute(AUDIT_LOCK)
             # Retire first: the row lock waits for a sign-in that is binding this account right now.
             cur.execute(RETIRE, (self.scope,))
+            account_table = cur.execute(ACCOUNT_EXISTS).fetchone()[0]
+            if account_table:
+                cur.execute(ACCOUNT_ERASE, (self.scope,))
             # A binding or link code inserted concurrently saw the account still bound (its foreign key takes
             # only KEY SHARE, which the retirement does not conflict with). SHARE waits for those inserters to
             # commit, so the deletes below see their rows, and blocks new ones until this transaction ends,
@@ -74,6 +81,8 @@ class SigninIdentityHook:
                 raise Denied('formal sign-in staff audit cleanup unconfirmed')
             if cur.execute(POOL_STATE, (self.scope,)).fetchone() not in (None, ('retired',)):
                 raise Denied('formal sign-in pool retirement unconfirmed')
+            if account_table and cur.execute(ACCOUNT_STATE, (self.scope,)).fetchone() not in (None, ('erased',)):
+                raise Denied('formal account roster erasure unconfirmed')
             return record_result(cur, request, 'confirmed')
 
     def reconcile(self, request):

@@ -237,6 +237,7 @@ struct LioHotelL2CheckoutSheet: View {
     let language: LioLanguage
     let offer: LioHotelOffer
     let initialQuote: LioHotelL2Quote
+    var isPreviewMode: Bool = false
     var onRequestRequote: ((LioHotelOffer) async -> LioHotelL2Quote?)? = nil
     var onSubmitPrebook: ((LioHotelL2PrebookRequest) async -> LioCommerceOrderStatus)? = nil
     var onReconcileUnknown: ((String) async -> LioCommerceOrderStatus)? = nil
@@ -250,6 +251,7 @@ struct LioHotelL2CheckoutSheet: View {
         language: LioLanguage,
         offer: LioHotelOffer,
         initialQuote: LioHotelL2Quote,
+        isPreviewMode: Bool = false,
         onRequestRequote: ((LioHotelOffer) async -> LioHotelL2Quote?)? = nil,
         onSubmitPrebook: ((LioHotelL2PrebookRequest) async -> LioCommerceOrderStatus)? = nil,
         onReconcileUnknown: ((String) async -> LioCommerceOrderStatus)? = nil
@@ -257,6 +259,7 @@ struct LioHotelL2CheckoutSheet: View {
         self.language = language
         self.offer = offer
         self.initialQuote = initialQuote
+        self.isPreviewMode = isPreviewMode
         self.onRequestRequote = onRequestRequote
         self.onSubmitPrebook = onSubmitPrebook
         self.onReconcileUnknown = onReconcileUnknown
@@ -271,6 +274,9 @@ struct LioHotelL2CheckoutSheet: View {
                 let remaining = state.quote.remainingSeconds(at: now)
                 ScrollView {
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
+                        if isPreviewMode {
+                            LioCommercePreviewBanner(language: language)
+                        }
                         hotelSummaryCard
                         priceBreakdownCard(expired: expired, remainingSeconds: remaining)
                         merchantOfRecordCard
@@ -515,13 +521,26 @@ struct LioHotelL2CheckoutSheet: View {
     }
 
     private var confirmedCard: some View {
-        Label(language.text("Booking confirmed by supplier.", "供应商已确认预订。"), systemImage: "checkmark.seal.fill")
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+            Label(
+                isPreviewMode
+                    ? language.text("Simulated booking confirmed (Preview).", "模拟确认预订完成（演示 · 不扣款）。")
+                    : language.text("Booking confirmed by supplier.", "供应商已确认预订。"),
+                systemImage: "checkmark.seal.fill"
+            )
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(LioTheme.jade)
-            .padding(LioTheme.Spacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
-            .accessibilityIdentifier("lio.hotel-l2.confirmed")
+            if isPreviewMode {
+                Text(verbatim: LioCommercePreviewCopy.simulatedNotice(language))
+                    .font(.caption)
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(LioTheme.Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+        .accessibilityIdentifier("lio.hotel-l2.confirmed")
     }
 
     private func confirmationToggle(expired: Bool) -> some View {
@@ -568,7 +587,7 @@ struct LioHotelL2CheckoutSheet: View {
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(LioPrimaryButtonStyle())
-            .disabled(isWorking || !state.canSubmit(at: now) || onSubmitPrebook == nil)
+            .disabled(isWorking || !state.canSubmit(at: now) || (!isPreviewMode && onSubmitPrebook == nil))
             .accessibilityIdentifier("lio.hotel-l2.submit")
         }
     }
@@ -599,6 +618,9 @@ struct LioHotelL2CheckoutSheet: View {
             }
             return language.text("Remove sensitive info from note", "晚到说明含敏感信息，请修改")
         }
+        if isPreviewMode && onSubmitPrebook == nil {
+            return language.text("Simulate booking (Preview · No charge)", "模拟确认预订（演示 · 不扣款）")
+        }
         if onSubmitPrebook == nil {
             return language.text("Supplier checkout not connected yet", "供应商托管支付暂未接线")
         }
@@ -614,7 +636,14 @@ struct LioHotelL2CheckoutSheet: View {
     }
 
     private func submit(at now: Date) async {
-        guard let onSubmitPrebook, let request = state.beginSubmit(at: now) else { return }
+        guard let request = state.beginSubmit(at: now) else { return }
+        if isPreviewMode && onSubmitPrebook == nil {
+            state.markPaidAwaitingBooking()
+            state.markBooking()
+            state.markConfirmed()
+            return
+        }
+        guard let onSubmitPrebook else { return }
         isWorking = true
         let next = await onSubmitPrebook(request)
         switch next {

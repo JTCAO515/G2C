@@ -70,15 +70,29 @@ def pilot_write_configuration(configuration, subjects=None):
     return require_pilot_write_configuration(replace(configuration, collection=collection))
 
 
-def lio_candidates(database, boundary, subjects, configuration, *, scope=None, scopes=None):
+def lio_candidates(database, boundary, subjects, configuration, *, scope=None, scopes=None,
+                   roster_check=None, template_subject=None):
+    def _admitted_subject(subject):
+        return subject in subjects or (roster_check is not None and bool(roster_check(subject)))
+
+    def _profile_subject(subject):
+        if subject in configuration.collection.profiles:
+            return subject
+        if template_subject is not None and template_subject in configuration.collection.profiles:
+            return template_subject
+        return subject
+
     def repository(principal, scope):
-        if principal.subject not in subjects:
+        if not _admitted_subject(principal.subject):
             raise Unavailable('Lio memory owner unavailable')
         return Repository(lambda: database.connect(scope), scope, typed_context=True,
                           transaction_binder=lambda connection, cursor: connection.bind_scope(cursor))
 
     def collection(principal):
-        profile = configuration.collection.profiles[principal.subject]
+        key = _profile_subject(principal.subject)
+        profile = configuration.collection.profiles.get(key)
+        if profile is None:
+            raise Unavailable('Lio memory collection unavailable')
         allowed_subjects = profile.subjects & {'self'}
         slots = frozenset(name for name, slot in profile.slots.items()
                           if name in PREFERENCE_SLOTS and slot.collection_allowed and slot.kind == 'preference')
@@ -91,7 +105,7 @@ def lio_candidates(database, boundary, subjects, configuration, *, scope=None, s
         # This channel produces candidates only. An explicit action is the sole
         # authority for promoting an item, even when the quote is verbatim.
         extraction = CollectionPolicy(allowed_subjects, slots, 4, 500, allowed, lambda entry, rows: False)
-        return extraction, configuration.policy(principal.subject), lambda entry: (None, None)
+        return extraction, configuration.policy(key), lambda entry: (None, None)
 
     service = CollectionService(boundary, repository, collection)
 
@@ -106,14 +120,15 @@ def lio_candidates(database, boundary, subjects, configuration, *, scope=None, s
         if scope is not None:
             if scopes is not None or read_scope != scope:
                 return {}
-        elif scopes is None or read_scope not in scopes:
+        elif scopes is None or (read_scope not in scopes and not (
+                roster_check is not None and bool(roster_check(read_scope.rpartition(':')[2])))):
             return {}
         from cj_memory.titles import memory_titles
         return memory_titles(Repository(lambda: database.connect(read_scope), read_scope, typed_context=True,
                                         transaction_binder=lambda connection, cursor: connection.bind_scope(cursor)), item_ids)
 
     service.titles = titles
-    return LioCandidates(service, subjects, original_allows=allows)
+    return LioCandidates(service, subjects, original_allows=allows, roster_check=roster_check)
 
 
 def _local_preference_result(payload):
@@ -220,16 +235,24 @@ class LioMemoryExtraction:
         if not self._consented(binding.scope):
             _record_hold('consent', Unavailable('memory consent not granted'))
             return None, 'not_granted'
+        # Read original text at most once for all pre-enqueue privacy/gate/v3 checks.
+        loaded = _read_original_text(worker, binding)
+        # NEW-006 pre-enqueue privacy filter: regardless of MODEL_V3 / EXTRACT_GATE switches, block
+        # sensitive health/faith, identifier/email PII, erasure/pause commands, and untrusted OCR
+        # turns before they can enter cj_memory_history_job.batch or reach any model.
+        if _extract_privacy_withheld(worker, binding, loaded=loaded):
+            logging.getLogger('cj_usage.audit').info('LIO_MEMORY_EXTRACT_GATED run_id=%s', binding.run_id)
+            return None, 'gated'
         # CJ_LIO_MEMORY_EXTRACT_GATE (`lio_memory_gate`): for a listed account, a turn with no preference cue is held
         # the same way, before anything is prepared, any model is called or anything is written. Off (the default)
-        # this reads nothing; the text never reaches the log.
-        if _extract_gated(worker, binding):
+        # only the always-on privacy pre-filter above runs; the text never reaches the log.
+        if _extract_gated(worker, binding, loaded=loaded):
             logging.getLogger('cj_usage.audit').info('LIO_MEMORY_EXTRACT_GATED run_id=%s', binding.run_id)
             return None, 'gated'
         # CJ_LIO_MEMORY_MODEL_V3 (#2666): a private turn, or one with an id or card number, is not enqueued at all; an
         # original that cannot be read is not enqueued either. Same outcome and log line as the gate above, so the log
-        # does not say which turns were private. Off (the default) this reads nothing.
-        if _extract_withheld(worker, binding):
+        # does not say which turns were private.
+        if _extract_withheld(worker, binding, loaded=loaded):
             logging.getLogger('cj_usage.audit').info('LIO_MEMORY_EXTRACT_GATED run_id=%s', binding.run_id)
             return None, 'gated'
         token = self.credential()
@@ -397,46 +420,76 @@ def _outcome(payload, output):
         return 'rejected'
 
 
-def _extract_gated(worker, binding):
+def _read_original_text(worker, binding):
+    """Read the original message text at most once for pre-enqueue privacy/gate/v3 checks."""
+    messages = getattr(worker, 'messages', None)
+    if messages is None or not hasattr(messages, 'query'):
+        return False, None, AttributeError('messages.query unavailable')
+    try:
+        text = json.loads(messages.query(binding.message_id).raw)['text']
+    except (AttributeError, KeyError, TypeError, ValueError, MessageUnavailable, Conflict, Unavailable,
+            OperationWithheld, MemoryCommitUnknown, MessageCommitUnknown, DatabaseError) as error:
+        return False, None, error
+    if not isinstance(text, str):
+        return False, None, TypeError('original text missing')
+    return True, text, None
+
+
+def _extract_gated(worker, binding, *, loaded=None):
     """True only while the gate is on for this account and the original message has no preference cue. A message that
     cannot be read is never gated: the existing path then runs exactly as before."""
     from .lio_memory_gate import gate_for, has_preference_cue
     if not gate_for(getattr(binding, 'scope', None)):
         return False
-    try:
-        text = json.loads(worker.messages.query(binding.message_id).raw)['text']
-    except (AttributeError, KeyError, TypeError, ValueError, MessageUnavailable, Conflict, Unavailable,
-            OperationWithheld, MemoryCommitUnknown, MessageCommitUnknown, DatabaseError) as error:
+    ok, text, error = _read_original_text(worker, binding) if loaded is None else loaded
+    if not ok:
         logging.getLogger('cj_usage.audit').info('LIO_MEMORY_EXTRACT_GATE_UNREAD run_id=%s error=%s',
                                                  binding.run_id, type(error).__name__)
         return False
     return not has_preference_cue(text)
 
 
-def _payload_withheld(payload):
-    """True only while CJ_LIO_MEMORY_MODEL_V3 is on and the prepared source text may not be sent to the model."""
-    from .lio_memory_v3 import enabled, turn_may_be_stored
-    if not enabled():
+def _extract_privacy_withheld(worker, binding, *, loaded=None):
+    """Always-on pre-enqueue privacy filter (NEW-006): skips sensitive/PII/erasure/untrusted-OCR turns
+    before prepare() writes cj_memory_history_job.batch, regardless of CJ_LIO_MEMORY_MODEL_V3."""
+    from .lio_memory_gate import should_skip_extract_for_privacy
+    ok, text, _ = _read_original_text(worker, binding) if loaded is None else loaded
+    if not ok:
         return False
+    skip, _ = should_skip_extract_for_privacy(text)
+    return skip
+
+
+def _payload_withheld(payload):
+    """True when the prepared source text fails the always-on privacy filter (NEW-006) or, while
+    CJ_LIO_MEMORY_MODEL_V3 is on, fails strict duplicate-key/turn_may_be_stored checks."""
+    from .lio_memory_gate import should_skip_extract_for_privacy
+    from .lio_memory_v3 import enabled, turn_may_be_stored
+    v3_on = enabled()
     try:
         (_, content), = payload.messages
-        parsed = json.loads(content, object_pairs_hook=reject_duplicates(ValueError, 'duplicate payload field'))
+        if v3_on:
+            parsed = json.loads(content, object_pairs_hook=reject_duplicates(ValueError, 'duplicate payload field'))
+        else:
+            parsed = json.loads(content)
         source, = parsed['messages']
         text = source['text']
     except (AttributeError, KeyError, TypeError, ValueError, RecursionError):
+        return True if v3_on else False
+    if should_skip_extract_for_privacy(text)[0]:
         return True
+    if not v3_on:
+        return False
     return not turn_may_be_stored(text)
 
 
-def _extract_withheld(worker, binding):
+def _extract_withheld(worker, binding, *, loaded=None):
     """True only while CJ_LIO_MEMORY_MODEL_V3 is on and the original turn may not be copied into an extraction job."""
     from .lio_memory_v3 import enabled, turn_may_be_stored
     if not enabled():
         return False
-    try:
-        text = json.loads(worker.messages.query(binding.message_id).raw)['text']
-    except (AttributeError, KeyError, TypeError, ValueError, MessageUnavailable, Conflict, Unavailable,
-            OperationWithheld, MemoryCommitUnknown, MessageCommitUnknown, DatabaseError):
+    ok, text, _ = _read_original_text(worker, binding) if loaded is None else loaded
+    if not ok:
         return True
     return not turn_may_be_stored(text)
 

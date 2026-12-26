@@ -85,11 +85,10 @@ import Foundation
     /// Plain lines for a screenshot or copy; English codes keep notes comparable across languages.
     public func text(_ language: LioLanguage) -> String {
         guard !entries.isEmpty else { return language.text("No problems noted.", "暂无问题记录。") }
-        let formatter = ISO8601DateFormatter()
-        formatter.formatOptions = [.withInternetDateTime]
-        formatter.timeZone = .current
+        let timeZone = TimeZone.current
         return entries.map { entry in
-            var fields = [formatter.string(from: entry.time), language.text("build", "构建") + " " + entry.build,
+            let timestamp = LioCachedFormatters.formatISO8601InternetDateTime(entry.time, timeZone: timeZone)
+            var fields = [timestamp, language.text("build", "构建") + " " + entry.build,
              entry.category.rawValue, entry.stage.rawValue, entry.request ?? "-",
              "HTTP " + (entry.httpStatus.map(String.init) ?? "-"),
              "ref " + (entry.reference ?? "-")]

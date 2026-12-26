@@ -19,6 +19,7 @@ struct LioTabContainer<Chat: View, Trips: View, Tools: View, Me: View>: View {
     let me: Me
     private let prefillTripDraft: (@MainActor (String) -> Void)?
     @State private var visibility = LioTabBarVisibility()
+    @State private var backgroundPlayback = LioBackgroundPlaybackController()
     @State private var keyboardShown = false
     /// The bottom safe area without the keyboard: the home indicator's height, or 0 on Touch ID phones.
     @State private var homeInset: CGFloat = 0
@@ -41,8 +42,23 @@ struct LioTabContainer<Chat: View, Trips: View, Tools: View, Me: View>: View {
         guard let prefillTripDraft else { return nil }
         return { prefix in
             prefillTripDraft(prefix)
-            router.tab = .chat
+            withTransaction(LioFloatingTabBarMotion.instantTabTransaction()) {
+                router.tab = .chat
+            }
         }
+    }
+
+    /// Binding for `TabView(selection:)` that disables animations on tab changes so page swaps happen immediately.
+    private var tabSelectionBinding: Binding<LioTab> {
+        Binding(
+            get: { router.tab },
+            set: { newTab in
+                guard router.tab != newTab else { return }
+                withTransaction(LioFloatingTabBarMotion.instantTabTransaction()) {
+                    router.tab = newTab
+                }
+            }
+        )
     }
 
     private var barShown: Bool { !keyboardShown && !visibility.hidden }
@@ -59,9 +75,7 @@ struct LioTabContainer<Chat: View, Trips: View, Tools: View, Me: View>: View {
     }
 
     /// One tab's page: no system bar, and a bottom safe area that ends above the floating bar.
-    /// Every tab sits on the Ask Lio background (Ask Lio since 2026-12-07, the others since JT 2026-12-08). It is drawn here,
-    /// under the reserved band too, so nothing blank shows behind the bar; the pages' own backgrounds
-    /// (`lioPageCanvas`, `lioPage`) draw the same picture because `lioAskLioCanvas` is on.
+    /// All tabs share the single root `LioAskLioBackground` mounted behind `TabView` (no per-tab duplicates).
     private func page<Content: View>(_ content: Content, _ tab: LioTab) -> some View {
         content
             .toolbar(.hidden, for: .tabBar)
@@ -70,23 +84,26 @@ struct LioTabContainer<Chat: View, Trips: View, Tools: View, Me: View>: View {
                                      reselected: reselection.tab == tab ? reselection.count : 0)
                     .accessibilityHidden(true)
             }
-            .background { LioAskLioBackground().ignoresSafeArea() }
-            .environment(\.lioAskLioCanvas, true)
     }
 
     var body: some View {
-        TabView(selection: $router.tab) {
-            page(chat, .chat)
-                .tag(LioTab.chat)
-            page(trips.environment(\.lioTripCanvasDraft, tripDraftAction), .trips)
-                .tag(LioTab.trips)
-            if let tools {
-                page(tools, .tools)
-                    .tag(LioTab.tools)
+        ZStack {
+            // Single root background for the entire tab app: never duplicated per tab or per page.
+            LioAskLioBackground()
+                .ignoresSafeArea()
+            TabView(selection: tabSelectionBinding) {
+                page(chat, .chat)
+                    .tag(LioTab.chat)
+                page(trips.environment(\.lioTripCanvasDraft, tripDraftAction), .trips)
+                    .tag(LioTab.trips)
+                if let tools {
+                    page(tools, .tools)
+                        .tag(LioTab.tools)
+                }
+                // #1452: Memory moves into Me, together with the settings and account rows from the chat menu.
+                page(me, .me)
+                    .tag(LioTab.me)
             }
-            // #1452: Memory moves into Me, together with the settings and account rows from the chat menu.
-            page(me, .me)
-                .tag(LioTab.me)
         }
         .background {
             GeometryReader { proxy in
@@ -97,35 +114,39 @@ struct LioTabContainer<Chat: View, Trips: View, Tools: View, Me: View>: View {
             .ignoresSafeArea(.keyboard)
             .accessibilityHidden(true)
         }
-        // The reader reaches the screen's bottom edge, so the bar can sit partly over the home-indicator area.
+        // Keep `LioTabBarHost` permanently mounted so keyboard show/hide never tears down and rebuilds
+        // its `UIHostingController`; hide cleanly with opacity, hit-testing, and accessibility gating.
         .overlay {
-            GeometryReader { proxy in
-                VStack(spacing: 0) {
-                    Spacer(minLength: 0)
-                    if barShown {
-                        LioTabBarHost(language: language, toolsShown: tools != nil, selection: $router.tab,
-                                      reselect: { tab in
-                                          router.reselect(tab)
-                                          reselection.request(tab)
-                                      })
-                            .frame(maxWidth: LioGlassMetrics.maxBarWidth)
-                            .frame(height: LioGlassMetrics.tabHeight)
-                            .padding(.horizontal, LioGlassMetrics.edge)
-                            .padding(.bottom, barBottom)
-                            .transition(.opacity)
-                    }
-                }
-                .frame(width: proxy.size.width, height: proxy.size.height)
+            VStack(spacing: 0) {
+                Spacer(minLength: 0)
+                LioTabBarHost(router: router, language: language, toolsShown: tools != nil,
+                              isVisible: barShown,
+                              reselect: { tab in
+                                  router.reselect(tab)
+                                  reselection.request(tab)
+                              })
+                    .frame(maxWidth: LioGlassMetrics.maxBarWidth)
+                    .frame(height: LioGlassMetrics.tabHeight)
+                    .padding(.horizontal, LioGlassMetrics.edge)
+                    .padding(.bottom, barBottom)
+                    .opacity(barShown ? 1 : 0)
+                    .allowsHitTesting(barShown)
+                    .accessibilityHidden(!barShown)
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .ignoresSafeArea(.container, edges: .bottom)
             .ignoresSafeArea(.keyboard)
         }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
             keyboardShown = true
+            backgroundPlayback.setTyping(true)
         }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
             keyboardShown = false
+            backgroundPlayback.setTyping(false)
         }
+        .environment(\.lioAskLioCanvas, true)
+        .environment(\.lioBackgroundPlayback, backgroundPlayback)
         .environment(\.lioTabBarVisibility, visibility)
         .environment(router)
     }
@@ -200,8 +221,41 @@ struct LioTabBarReservation: UIViewControllerRepresentable {
         }
 
         private func apply() {
-            guard let root = tabRoot, root.additionalSafeAreaInsets.bottom != bottom else { return }
-            root.additionalSafeAreaInsets.bottom = bottom
+            guard let root = tabRoot else { return }
+            if root.additionalSafeAreaInsets.bottom != bottom {
+                root.additionalSafeAreaInsets.bottom = bottom
+            }
+            clearContainerBackgrounds(from: root)
+        }
+
+        /// Keeps the tab's hosting chain transparent so the single root `LioAskLioBackground` behind
+        /// `TabView` shows through without duplicating animated canvases per tab.
+        private func clearContainerBackgrounds(from root: UIViewController) {
+            if let tabController = root.parent as? UITabBarController {
+                if tabController.view.backgroundColor != .clear {
+                    tabController.view.backgroundColor = .clear
+                }
+                if tabController.view.isOpaque {
+                    tabController.view.isOpaque = false
+                }
+            }
+            var node: UIView? = view.superview
+            while let current = node {
+                if current.backgroundColor != .clear {
+                    current.backgroundColor = .clear
+                }
+                if current.isOpaque {
+                    current.isOpaque = false
+                }
+                if current === root.parent?.view { break }
+                node = current.superview
+            }
+            if root.view.backgroundColor != .clear {
+                root.view.backgroundColor = .clear
+            }
+            if root.view.isOpaque {
+                root.view.isOpaque = false
+            }
         }
 
         func popToRoot() {

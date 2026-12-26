@@ -24,7 +24,7 @@ class CurrentScopeEpochReader:
         self.selections=configuration.selections
 
     @classmethod
-    def for_api(cls,database,configuration: TypedConfiguration):
+    def for_api(cls,database,configuration: TypedConfiguration,*,template_subject=None):
         """Use the API's real policy; no worker policy or fake slot selection.
 
         Only the owning scope version is displayed, not selected Memory items.
@@ -36,6 +36,7 @@ class CurrentScopeEpochReader:
         reader.configuration=configuration
         reader.collection=configuration
         reader.selections=None
+        reader.template_subject=template_subject
         return reader
 
     def project(self,context: HistoryReadContext,binding,encode,*,max_result_bytes):
@@ -57,9 +58,12 @@ class CurrentScopeEpochReader:
         configuration=self.configuration
         collection=self.collection
         selections=self.selections
-        selected=None if selections is None else selections.get(principal.subject)
+        template=getattr(self,'template_subject',None) or getattr(configuration,'template_subject',None)
+        selection_key=(principal.subject if selections is not None and principal.subject in selections else template)
+        selected=None if selections is None or selection_key is None else selections.get(selection_key)
         if selections is not None and selected is None:raise RuntimeDenied('original runtime selection unavailable')
-        profile=collection.collection.profiles.get(principal.subject)
+        profile_key=principal.subject if principal.subject in collection.collection.profiles else template
+        profile=None if profile_key is None else collection.collection.profiles.get(profile_key)
         if profile is None:raise RuntimeDenied('original API Memory profile unavailable')
         original=context.query_lio_message(binding.message_id)
         if original is None:raise RuntimeDenied('original Lio message unavailable')
@@ -72,8 +76,8 @@ class CurrentScopeEpochReader:
             context.require_lio_projection()
             if (context.principal!=principal or context.scope!=scope or self.configuration is not configuration
                     or self.collection is not collection or self.selections is not selections
-                    or collection.collection.profiles.get(principal.subject) is not profile
-                    or selections is not None and selections.get(principal.subject)!=selected
+                    or collection.collection.profiles.get(profile_key) is not profile
+                    or selections is not None and selections.get(selection_key)!=selected
                     or profile.expires_at<=datetime.now(timezone.utc)
                     or context.query_lio_message(binding.message_id)!=original):
                 raise RuntimeDenied('epoch view binding changed')

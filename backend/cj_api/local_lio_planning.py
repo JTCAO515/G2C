@@ -8,7 +8,7 @@ import re
 from zoneinfo import ZoneInfo
 
 from psycopg import Error as DatabaseError
-from cj_agent.provider import CompleteUnsettledAnswer, ProviderUnknown
+from cj_agent.provider import CompleteUnsettledAnswer, ProviderFailed, ProviderUnknown
 from cj_draft.lio_plan import LioPlanPublisher
 from cj_draft.rich_schema import GENERATION_PROFILES as RICH_GENERATION_PROFILES
 from cj_message.demo_dialogue import LIO_VERSION
@@ -20,6 +20,13 @@ from cj_message.needs_binding import needs_scope_for
 from cj_needs.domain import InvalidInput, decode, exact
 from cj_needs.preview import encode, preview
 from . import lio_place_check
+from .lio_city_guard import (
+    city_conflict_correction_prompt,
+    city_conflict_fallback_reply,
+    destination_constraint_prompt,
+    detect_cross_city_conflict,
+    isolate_destination_turns,
+)
 from .lio_dialogue_history import traveler_message
 from .lio_plan_pace import PlanPace,saved_summary
 from cj_run.postgres import CommitUnknown
@@ -144,8 +151,8 @@ _ITINERARY_PREVIEW_FORMAT = (
     'verb (visit, explore, walk, eat, shop or relax), and period (morning, afternoon, evening or null). '
     'Only include suggested visits you would actually show to the traveler. '
     'Give at least two different named activities per day unless the traveler asks for fewer. Keep them compact. '
-    'Name the venue, branch, station or section when you can. For a Great Wall visit, name the chosen section '
-    'when known, for example Badaling Great Wall (八达岭长城) or Mutianyu Great Wall (慕田峪长城). '
+    'Name the specific venue, branch, station, or section when known '
+    '(for example, "<Attraction Name> (<Section or Branch>)" / "〈景点名〉（〈具体片区或分馆〉）"). '
     'Follow_up is one useful adjustment question in the answer language. '
     'Use null for days only if you cannot provide a complete structured plan. '
     'In that case keep the useful standalone answer and set follow_up to null.'
@@ -273,11 +280,38 @@ class InvalidDiscussionAnswer(ProviderUnknown):
     """A settled model response failed the discussion envelope validation."""
 
 
-def discuss(worker, binding, state, locale, turns, references, *, day_count=None, planning_window=None, introduction=None, destination=None):
-    messages = [traveler_message(turn.text) for turn in turns]
+class StreamedDiscussionAborted(ProviderUnknown):
+    """Early `text_delta` was already committed; caller MUST NOT fall back or reuse prior RUN state."""
+
+
+def _decode_discussion_envelope(raw, *, preview_requested, run_id):
+    try:
+        envelope = decode(raw.encode('utf-8'))
+        if not preview_requested or type(envelope) is not dict or 'answer' not in envelope:
+            exact(envelope, ('answer',))
+        structured = (preview_requested
+                      and envelope.keys() in ({'answer', 'days'}, {'answer', 'days', 'follow_up'}))
+        reply = envelope['answer']
+        if type(reply) is not str or not reply.strip():
+            raise InvalidInput('discussion answer must be nonblank text')
+        reply.encode('utf-8')
+    except (InvalidInput, UnicodeError) as exc:
+        _LOGGER.warning('lio_planning_discussion_invalid run_id=%s', run_id)
+        raise InvalidDiscussionAnswer('Lio discussion reply unavailable') from exc
+    return envelope, structured, reply
+
+
+def discuss(worker, binding, state, locale, turns, references, *, day_count=None, planning_window=None, introduction=None, destination=None, constraint_destination=None, target_hints=(), history_start_index=0, segment_validator=None):
+    target_destination = destination or constraint_destination
+    if target_destination is not None and target_destination.strip():
+        isolated_turns, isolated_refs = isolate_destination_turns(
+            turns, references, target_destination, target_hints=target_hints, min_start_index=history_start_index)
+    else:
+        isolated_turns, isolated_refs = turns, references
+    messages = [traveler_message(turn.text) for turn in isolated_turns]
     remembered = False
     if worker.memory_run is not None:
-        current = worker.memory_run.messages(turns[-1].text)
+        current = worker.memory_run.messages(isolated_turns[-1].text)
         from cj_message import lio_plan_memory
         if lio_plan_memory.enabled():
             # #2010 (M-5): only memory this account may use, without health or religion items, plus one guidance sentence.
@@ -296,6 +330,16 @@ def discuss(worker, binding, state, locale, turns, references, *, day_count=None
     if worker.message_context is not None:
         messages = worker.message_context.answer_messages(binding, messages)
     system = answer_prompt(locale, turns[-1].text, detailed=True) + DISCUSSION_PROMPT
+    # Neutralize any hardcoded Beijing example inherited from the frozen template/v2 answer prompt.
+    system = system.replace('Forbidden City (**故宫**)', '<Place> (**<中文名>**)')
+    if target_destination is not None and target_destination.strip():
+        clean_target = ' '.join(target_destination.split()).casefold()
+        resolved_name = next(
+            (h for h in target_hints if type(h) is str and h.strip()
+             and ' '.join(h.split()).casefold() != clean_target),
+            None,
+        )
+        system = destination_constraint_prompt(target_destination, resolved_name=resolved_name) + system
     if remembered:
         system += lio_plan_memory.GUIDANCE
     preview_requested = (day_count is not None and 1 <= day_count <= DISCUSSION_MAX_PREVIEW_DAYS
@@ -338,42 +382,184 @@ def discuss(worker, binding, state, locale, turns, references, *, day_count=None
             reply=destination+(' · 未保存建议'if locale=='zh'else' · Unsaved suggestion')+'\n'+reply
         return reply if introduction is None else introduction+'\n\n'+reply
 
-    argument = (DiscussionPreviewInput(messages,system,worker.provider,day_count) if preview_requested
-                else (messages,system,worker.provider))
-    try:
-        raw = ''.join(worker._registered_stream(
-            binding, 'model.lio_discussion.0', 'model.answer', argument,
-            message_refs=references))
-    except CompleteUnsettledAnswer as error:
-        raise CompleteUnsettledAnswer(present(error.complete_answer)) from error
-    try:
-        envelope = decode(raw.encode('utf-8'))
-        if not preview_requested or type(envelope) is not dict or 'answer' not in envelope:
-            exact(envelope, ('answer',))
-        structured = (preview_requested
-                      and envelope.keys() in ({'answer', 'days'}, {'answer', 'days', 'follow_up'}))
-        reply = envelope['answer']
-        if type(reply) is not str or not reply.strip():
-            raise InvalidInput('discussion answer must be nonblank text')
-        reply.encode('utf-8')
-    except (InvalidInput, UnicodeError) as exc:
-        _LOGGER.warning('lio_planning_discussion_invalid run_id=%s', binding.run_id)
-        raise InvalidDiscussionAnswer('Lio discussion reply unavailable') from exc
-    preview = (_render_itinerary_preview(envelope['days'], day_count, envelope.get('follow_up'), locale)
-               if structured else None)
+    from .lio_plan_stream import PlanFirstParaStreamer, can_stream_early
+
+    traveler_texts = tuple(turn.text for turn in isolated_turns)
+    run_id = getattr(binding, 'run_id', None)
+    stream_prefix = present('')
+
+    def _effective_segment_validator(segment, accumulated):
+        if target_destination:
+            model_so_far = accumulated[len(stream_prefix):] if accumulated.startswith(stream_prefix) else accumulated
+            if detect_cross_city_conflict(
+                target_destination,
+                answer_text=model_so_far,
+                traveler_texts=traveler_texts,
+                target_hints=target_hints,
+            ) is not None:
+                return False
+        if segment_validator is not None:
+            return bool(segment_validator(segment, accumulated))
+        return True
+
+    combined_validator = _effective_segment_validator if (target_destination or segment_validator is not None) else None
+
+    def _run_attempt(operation_key, attempt_system, *, allow_stream=False):
+        nonlocal state
+        argument = (DiscussionPreviewInput(messages, attempt_system, worker.provider, day_count) if preview_requested
+                    else (messages, attempt_system, worker.provider))
+        streamer = None
+        if allow_stream:
+            early_allowed, _early_reason = can_stream_early(worker, binding, turns, locale, messages=messages)
+            if early_allowed:
+                streamer = PlanFirstParaStreamer(
+                    locale, prefix=stream_prefix, segment_validator=combined_validator,
+                )
+        try:
+            chunks = worker._registered_stream(
+                binding, operation_key, 'model.answer', argument,
+                message_refs=isolated_refs)
+            if streamer is None:
+                raw = ''.join(chunks)
+            else:
+                raw_parts = []
+                for chunk in chunks:
+                    raw_parts.append(chunk)
+                    delta = streamer.feed(chunk)
+                    if delta:
+                        state = worker._event(binding, state, 'text_delta', delta)
+                raw = ''.join(raw_parts)
+        except CompleteUnsettledAnswer as error:
+            complete = error.complete_answer
+            if target_destination and detect_cross_city_conflict(
+                    target_destination, answer_text=complete,
+                    traveler_texts=traveler_texts, target_hints=target_hints) is not None:
+                logging.getLogger('cj_usage.audit').warning(
+                    'LIO_DISCUSSION_CITY_CONFLICT run_id=%s action=block_unsettled', run_id)
+                if streamer is not None and streamer.emitted:
+                    streamer.log_summary(binding, total_chars=len(streamer.emitted), reason='unsettled_city_conflict')
+                    raise StreamedDiscussionAborted('Lio unsettled discussion reply conflicted with destination') from error
+                # ADR-0003: raise plain ProviderUnknown (never InvalidDiscussionAnswer) so the RUN
+                # settles directly as `unknown` without falling back to a second paid answer call.
+                raise ProviderUnknown('Lio unsettled discussion reply conflicted with destination') from error
+            if streamer is not None and streamer.emitted:
+                safe_complete = display_answer(complete, locale)
+                if (safe_complete is None or display_answer(safe_complete, locale) != safe_complete
+                        or not present(safe_complete).startswith(streamer.emitted)):
+                    streamer.log_summary(binding, total_chars=len(streamer.emitted), reason='unsettled_unsafe_or_unaligned')
+                    _LOGGER.warning('lio_planning_discussion_stream_aborted run_id=%s reason=unsettled', run_id)
+                    raise StreamedDiscussionAborted('Lio streamed discussion reply unavailable') from error
+                complete = safe_complete
+            raise CompleteUnsettledAnswer(present(complete)) from error
+        try:
+            envelope, structured, reply = _decode_discussion_envelope(
+                raw, preview_requested=preview_requested, run_id=run_id)
+        except InvalidDiscussionAnswer as exc:
+            if streamer is not None and streamer.emitted:
+                streamer.log_summary(binding, total_chars=len(streamer.emitted), reason='invalid_envelope_after_emit')
+                raise StreamedDiscussionAborted('Lio streamed discussion reply unavailable') from exc
+            raise
+        preview = (_render_itinerary_preview(envelope['days'], day_count, envelope.get('follow_up'), locale)
+                   if structured else None)
+        detailed = None
+        if preview is not None:
+            detailed, withheld = _detailed_answer(reply, preview[1], locale)
+            if withheld is not None:
+                # Fixed reason code only; never log model text.
+                logging.getLogger('cj_usage.audit').info(
+                    'LIO_DISCUSSION_DETAIL_WITHHELD run_id=%s reason=%s', run_id, withheld)
+        body = reply if preview is None else detailed or preview[0]
+        return envelope, structured, preview, reply, body, streamer
+
+    envelope, structured, preview, reply, body, streamer = _run_attempt(
+        'model.lio_discussion.0', system, allow_stream=True)
+    conflict = (detect_cross_city_conflict(
+        target_destination,
+        answer_text=body,
+        days=preview[1] if preview is not None else (envelope.get('days') if structured else None),
+        traveler_texts=traveler_texts,
+        target_hints=target_hints,
+    ) if target_destination else None)
+    if conflict is not None:
+        if streamer is not None and streamer.emitted:
+            logging.getLogger('cj_usage.audit').warning(
+                'LIO_DISCUSSION_CITY_CONFLICT run_id=%s target=%s foreign=%s matches=%d action=abort_streamed',
+                run_id, conflict.target_code, ','.join(conflict.foreign_cities), conflict.match_count)
+            streamer.log_summary(binding, total_chars=len(streamer.emitted), reason='late_city_conflict')
+            raise StreamedDiscussionAborted('Lio streamed discussion reply conflicted with destination')
+        logging.getLogger('cj_usage.audit').warning(
+            'LIO_DISCUSSION_CITY_CONFLICT run_id=%s target=%s foreign=%s matches=%d action=retry',
+            run_id, conflict.target_code, ','.join(conflict.foreign_cities), conflict.match_count)
+        retry_system = city_conflict_correction_prompt(target_destination, conflict, locale) + system
+        retried_ok = False
+        try:
+            r_envelope, r_structured, r_preview, r_reply, r_body, _r_streamer = _run_attempt(
+                'model.lio_discussion.1', retry_system, allow_stream=False)
+            retry_conflict = detect_cross_city_conflict(
+                target_destination,
+                answer_text=r_body,
+                days=r_preview[1] if r_preview is not None else (r_envelope.get('days') if r_structured else None),
+                traveler_texts=traveler_texts,
+                target_hints=target_hints,
+            )
+            if retry_conflict is None:
+                envelope, structured, preview, reply, body, streamer = (
+                    r_envelope, r_structured, r_preview, r_reply, r_body, None)
+                retried_ok = True
+            else:
+                logging.getLogger('cj_usage.audit').warning(
+                    'LIO_DISCUSSION_CITY_CONFLICT run_id=%s target=%s foreign=%s matches=%d action=fallback',
+                    run_id, retry_conflict.target_code, ','.join(retry_conflict.foreign_cities),
+                    retry_conflict.match_count)
+        except (InvalidDiscussionAnswer, ProviderFailed) as error:
+            # ADR-0003: only definite pre-send failures or invalid settled JSON envelopes degrade to
+            # a safe fallback; BudgetExceeded, BudgetUnknown, ProviderUnknown and clean
+            # CompleteUnsettledAnswer must propagate to RunWorker._execute() / _owned().
+            logging.getLogger('cj_usage.audit').warning(
+                'LIO_DISCUSSION_CITY_CONFLICT run_id=%s target=%s action=fallback error=%s',
+                run_id, conflict.target_code, type(error).__name__)
+        if not retried_ok:
+            # Never emit a wrong-city itinerary under the confirmed destination header.
+            shown = city_conflict_fallback_reply(target_destination, locale)
+            state = worker._event(binding, state, 'text_delta', shown)
+            state = worker._event(binding, state, 'effect_committed', DISCUSSION)
+            return worker._event(binding, state, 'completed')
+
     if preview_requested and preview is None:
         reason = 'missing_days' if envelope.get('days') is None else 'invalid_days'
         logging.getLogger('cj_usage.audit').warning(
-            'LIO_DISCUSSION_PREVIEW_WITHHELD run_id=%s reason=%s', binding.run_id, reason)
-    detailed = None
-    if preview is not None:
-        detailed, withheld = _detailed_answer(reply, preview[1], locale)
-        if withheld is not None:
-            # Fixed reason code only; never log model text.
-            logging.getLogger('cj_usage.audit').info(
-                'LIO_DISCUSSION_DETAIL_WITHHELD run_id=%s reason=%s', binding.run_id, withheld)
-    shown = present(reply if preview is None else detailed or preview[0])
-    state = worker._event(binding, state, 'text_delta', shown)
+            'LIO_DISCUSSION_PREVIEW_WITHHELD run_id=%s reason=%s', run_id, reason)
+    shown = present(body)
+    if streamer is not None:
+        reconciled = streamer.reconcile(shown, reply=reply, preview=preview, present=present, run_id=run_id)
+        if reconciled is None:
+            streamer.log_summary(binding, total_chars=len(shown), reason='late_unsafe_reply')
+            _LOGGER.warning('lio_planning_discussion_invalid run_id=%s', run_id)
+            if streamer.emitted:
+                raise StreamedDiscussionAborted('Lio streamed discussion reply unavailable')
+            raise InvalidDiscussionAnswer('Lio discussion reply unavailable')
+        tail, keep_preview, shown = reconciled
+        if streamer.emitted and target_destination and not keep_preview:
+            model_final = shown[len(stream_prefix):] if shown.startswith(stream_prefix) else shown
+            late_conflict = detect_cross_city_conflict(
+                target_destination,
+                answer_text=model_final,
+                traveler_texts=traveler_texts,
+                target_hints=target_hints,
+            )
+            if late_conflict is not None:
+                logging.getLogger('cj_usage.audit').warning(
+                    'LIO_DISCUSSION_CITY_CONFLICT run_id=%s target=%s foreign=%s matches=%d action=abort_streamed',
+                    run_id, late_conflict.target_code, ','.join(late_conflict.foreign_cities), late_conflict.match_count)
+                streamer.log_summary(binding, total_chars=len(streamer.emitted), reason='late_city_conflict')
+                raise StreamedDiscussionAborted('Lio streamed discussion reply conflicted with destination')
+        if not keep_preview:
+            preview = None
+        if tail:
+            state = worker._event(binding, state, 'text_delta', tail)
+        streamer.log_summary(binding, total_chars=len(shown), reason='ok')
+    else:
+        state = worker._event(binding, state, 'text_delta', shown)
     if preview is not None:
         state = worker._event(binding, state, 'effect_committed', _itinerary_preview_effect(shown, preview[1]))
     if remembered:
@@ -385,7 +571,7 @@ def discuss(worker, binding, state, locale, turns, references, *, day_count=None
             if used is not None:
                 state = worker._event(binding, state, 'effect_committed', used)
         except Exception as error:
-            logging.getLogger('cj_usage.audit').info('LIO_PLAN_MEMORY_USED_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
+            logging.getLogger('cj_usage.audit').info('LIO_PLAN_MEMORY_USED_UNAVAILABLE run_id=%s error=%s', run_id, type(error).__name__)
     state = worker._event(binding, state, 'effect_committed', DISCUSSION)
     return worker._event(binding, state, 'completed')
 
@@ -578,6 +764,12 @@ class LioPlanSave:
         else:
             publisher = publisher_class(self.context_publisher, self.confirmation,
                                          original_needs, check_original, draft_guidance=grouped_draft_guidance(details.fields) if self.grouped else NATIONAL_COMPACT_DRAFT if self.source_window else COMPACT_DRAFT)
+        from cj_message.lio_context import LioToolProgress
+        from .lio_plan_stream import plan_stream_enabled
+        progress = plan_stream_enabled()
+        if progress:
+            state = worker._event(binding, state, 'effect_committed',
+                                  LioToolProgress('model.draft', 'checking_places').effect())
         previous = worker.drafts
         worker.drafts = publisher
         try:
@@ -585,6 +777,9 @@ class LioPlanSave:
             state, committed = worker._draft(binding, state, text, original)
         finally:
             worker.drafts = previous
+        if progress:
+            state = worker._event(binding, state, 'effect_committed',
+                                  LioToolProgress('model.draft', None).effect())
         if committed is not None:
             answer = '行程已经保存好了。' if locale == 'zh' else 'I saved your itinerary.'
             if self.source_window:

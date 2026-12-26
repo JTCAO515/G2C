@@ -3,7 +3,7 @@
 > Utilisez DiDi Greater China ou les mini-programmes Alipay/WeChat et vérifiez les règles métro propres à chaque ville.
 
 - Canonical HTML: https://go2china.space/fr/guides/didi-taxi-metro-china
-- Dernière vérification: 2026-12-23
+- Dernière vérification: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -34,7 +34,7 @@ Les règles varient selon les villes : ne confondez pas terminal POS au comptoir
 | Ville | Règle vérifiée pour les cartes/visiteurs étrangers | Vérifié le |
 | --- | --- | --- |
 | Pékin | Cartes étrangères compatibles en sans contact aux portiques ou bornes | 2026-12-23 |
-| Chengdu | Alipay lié à une carte étrangère accepté dans tout le métro et bus | 2026-12-16 |
+| Chengdu | Alipay lié à une carte étrangère accepté dans tout le métro et bus | 2026-12-26 |
 | Shanghai | Comptoirs service : change petite monnaie et achat billet CB (distinct du portique) | 2026-12-23 |
 | Chongqing | Guichets : espèces ou CB POS pour forfaits physiques (hors ligne Bitong) | 2026-12-23 |
 | Shenzhen | Centres clients : CB étrangères acceptées en POS pour billets (distinct du portique) | 2026-12-23 |

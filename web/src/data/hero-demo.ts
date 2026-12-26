@@ -1,4 +1,5 @@
 import type { LocaleCode } from './seo';
+import { PAYMENT_CARD_REVIEW_DATE } from './guides-fact-meta';
 
 export type HeroCardId = 'itinerary' | 'alipay' | 'menu' | 'taxi';
 
@@ -91,7 +92,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
           { label: 'Weixin Pay > RMB 200', value: '3% full bill', tone: 'gold' },
           { label: 'Alipay live fee', value: 'Check checkout', tone: 'neutral' },
         ],
-        note: 'Source: Tenpay official notice (verified 2026-12-18). Live Alipay fee pages are not mirrored here—confirm directly at checkout.',
+        note: `Source: Tenpay official notice (verified ${PAYMENT_CARD_REVIEW_DATE}). Live Alipay fee pages are not mirrored here—confirm directly at checkout.`,
         actionLabel: 'Open fee calculator',
         actionHref: '/tools/alipay-wechat-fee-calculator',
         meta: 'Zero-login sample · Official Tenpay rule',
@@ -181,7 +182,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
           { label: '微信单笔 > ¥200', value: '全额 3%', tone: 'gold' },
           { label: '支付宝实时费率', value: '以收银台为准', tone: 'neutral' },
         ],
-        note: '出处：财付通官方公告（核实于 2026-12-18）。支付宝最新费率页未在本站镜像，请付款前直接确认。',
+        note: `出处：财付通官方公告（核实于 ${PAYMENT_CARD_REVIEW_DATE}）。支付宝最新费率页未在本站镜像，请付款前直接确认。`,
         actionLabel: '打开手续费计算器',
         actionHref: '/tools/alipay-wechat-fee-calculator',
         meta: '免登录示例 · 财付通官方规则',
@@ -271,7 +272,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
           { label: 'Weixin Pay > 200元', value: '全額 3%', tone: 'gold' },
           { label: 'Alipay 最新手数料', value: '決済画面で確認', tone: 'neutral' },
         ],
-        note: '出典：Tenpay公式案内（2026-12-18確認）。Alipay最新料金は決済画面でご確認ください。',
+        note: `出典：Tenpay公式案内（${PAYMENT_CARD_REVIEW_DATE}確認）。Alipay最新料金は決済画面でご確認ください。`,
         actionLabel: '手数料計算ツールを開く',
         actionHref: '/tools/alipay-wechat-fee-calculator',
         meta: 'ログイン不要 · Tenpay公式規則',
@@ -361,7 +362,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
           { label: 'Weixin Pay > 200위안', value: '전체 3%', tone: 'gold' },
           { label: 'Alipay 현재 수수료', value: '결제창 확인', tone: 'neutral' },
         ],
-        note: '출처: Tenpay 공식 공지(2026-12-18 확인). Alipay 수수료는 결제 시 직접 확인하세요.',
+        note: `출처: Tenpay 공식 공지(${PAYMENT_CARD_REVIEW_DATE} 확인). Alipay 수수료는 결제 시 직접 확인하세요.`,
         actionLabel: '수수료 계산기 열기',
         actionHref: '/tools/alipay-wechat-fee-calculator',
         meta: '로그인 불필요 · Tenpay 공식 규정',
@@ -451,7 +452,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
           { label: 'Weixin Pay > 200 RMB', value: '3 % total', tone: 'gold' },
           { label: 'Frais Alipay en direct', value: 'Voir paiement', tone: 'neutral' },
         ],
-        note: 'Source : Tenpay (vérifié 2026-12-18). Vérifiez les frais Alipay directement à la caisse.',
+        note: `Source : Tenpay (vérifié ${PAYMENT_CARD_REVIEW_DATE}). Vérifiez les frais Alipay directement à la caisse.`,
         actionLabel: 'Calculateur de frais',
         actionHref: '/tools/alipay-wechat-fee-calculator',
         meta: 'Sans connexion · Règle Tenpay',
@@ -541,7 +542,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
           { label: 'Weixin Pay > 200 RMB', value: '3 % total', tone: 'gold' },
           { label: 'Comisión Alipay', value: 'Ver al pagar', tone: 'neutral' },
         ],
-        note: 'Fuente: Tenpay (verificado 2026-12-18). Confirma la comisión actual de Alipay al pagar.',
+        note: `Fuente: Tenpay (verificado ${PAYMENT_CARD_REVIEW_DATE}). Confirma la comisión actual de Alipay al pagar.`,
         actionLabel: 'Calculadora de comisiones',
         actionHref: '/tools/alipay-wechat-fee-calculator',
         meta: 'Sin registro · Regla Tenpay',
@@ -631,7 +632,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
           { label: 'Weixin Pay > 200 ¥', value: '3% от суммы', tone: 'gold' },
           { label: 'Комиссия Alipay', value: 'На кассе', tone: 'neutral' },
         ],
-        note: 'Источник: Tenpay (проверено 2026-12-18). Уточняйте комиссию Alipay перед оплатой.',
+        note: `Источник: Tenpay (проверено ${PAYMENT_CARD_REVIEW_DATE}). Уточняйте комиссию Alipay перед оплатой.`,
         actionLabel: 'Калькулятор комиссий',
         actionHref: '/tools/alipay-wechat-fee-calculator',
         meta: 'Без входа · Правило Tenpay',
@@ -721,7 +722,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
           { label: 'Weixin Pay > 200 يوان', value: '3% كامل', tone: 'gold' },
           { label: 'رسوم Alipay الحية', value: 'عند الدفع', tone: 'neutral' },
         ],
-        note: 'المصدر: Tenpay (مؤكد 2026-12-18). راجع رسوم Alipay عند شاشة الدفع.',
+        note: `المصدر: Tenpay (مؤكد ${PAYMENT_CARD_REVIEW_DATE}). راجع رسوم Alipay عند شاشة الدفع.`,
         actionLabel: 'حاسبة الرسوم',
         actionHref: '/tools/alipay-wechat-fee-calculator',
         meta: 'بدون تسجيل · قاعدة Tenpay',
@@ -773,7 +774,7 @@ export const PAIN_POINT_FAQS: Record<LocaleCode, Array<{ q: string; a: string }>
   en: [
     {
       q: 'Can foreigners link Visa or Mastercard to Alipay and WeChat Pay?',
-      a: 'Yes. International visitors can register on Alipay, Weixin Pay (WeChat) or UnionPay with a foreign or Chinese phone number and link Visa, Mastercard, American Express, JCB, Diners Club or Discover cards. Under Tenpay’s verified rule (checked 2026-12-18), Weixin Pay waives the international card fee on single purchases of RMB 200 or less and charges 3% of the full amount above RMB 200. Confirm Alipay’s live fee directly at checkout before paying.',
+      a: `Yes. International visitors can register on Alipay, Weixin Pay (WeChat) or UnionPay with a foreign or Chinese phone number and link Visa, Mastercard, American Express, JCB, Diners Club or Discover cards. Under Tenpay’s verified rule (checked ${PAYMENT_CARD_REVIEW_DATE}), Weixin Pay waives the international card fee on single purchases of RMB 200 or less and charges 3% of the full amount above RMB 200. Confirm Alipay’s live fee directly at checkout before paying.`,
     },
     {
       q: 'How do I book China high-speed trains on 12306 with a foreign passport?',
@@ -791,7 +792,7 @@ export const PAIN_POINT_FAQS: Record<LocaleCode, Array<{ q: string; a: string }>
   zh: [
     {
       q: '外国游客可以把 Visa / Mastercard 绑定到支付宝和微信支付吗？',
-      a: '可以。国际旅客可使用海外或中国手机号注册支付宝、微信支付（Weixin Pay）或云闪付，并绑定 Visa、Mastercard、Amex、JCB、Diners Club 或 Discover 卡。根据财付通已核实规则（2026-12-18），微信支付单笔 ≤ RMB 200 免国际卡手续费，超过 RMB 200 按全额收取 3%；支付宝最新费率请于付款前在收银台确认。',
+      a: `可以。国际旅客可使用海外或中国手机号注册支付宝、微信支付（Weixin Pay）或云闪付，并绑定 Visa、Mastercard、Amex、JCB、Diners Club 或 Discover 卡。根据财付通已核实规则（${PAYMENT_CARD_REVIEW_DATE}），微信支付单笔 ≤ RMB 200 免国际卡手续费，超过 RMB 200 按全额收取 3%；支付宝最新费率请于付款前在收银台确认。`,
     },
     {
       q: '持外国护照如何在 12306 购买中国高铁票？',
@@ -809,7 +810,7 @@ export const PAIN_POINT_FAQS: Record<LocaleCode, Array<{ q: string; a: string }>
   ja: [
     {
       q: '外国人は Visa や Mastercard を Alipay や WeChat Pay に登録できますか？',
-      a: 'はい。海外または中国の電話番号で Alipay・Weixin Pay・UnionPay に登録し、Visa・Mastercard・Amex・JCB・Diners Club・Discover を連携できます。Tenpay の確認済規則（2026-12-18）では、Weixin Pay は1回 200元以下が手数料無料、200元超は全額に3%かかります。Alipay の最新手数料は決済画面で確認してください。',
+      a: `はい。海外または中国の電話番号で Alipay・Weixin Pay・UnionPay に登録し、Visa・Mastercard・Amex・JCB・Diners Club・Discover を連携できます。Tenpay の確認済規則（${PAYMENT_CARD_REVIEW_DATE}）では、Weixin Pay は1回 200元以下が手数料無料、200元超は全額に3%かかります。Alipay の最新手数料は決済画面で確認してください。`,
     },
     {
       q: '外国パスポートで 12306 の中国高速鉄道を予約する方法は？',
@@ -827,7 +828,7 @@ export const PAIN_POINT_FAQS: Record<LocaleCode, Array<{ q: string; a: string }>
   ko: [
     {
       q: '외국인도 Visa·Mastercard를 Alipay나 WeChat Pay에 연결할 수 있나요?',
-      a: '네. 해외·중국 번호로 가입해 Visa, Mastercard, Amex, JCB, Diners Club, Discover 카드를 연결할 수 있습니다. Tenpay 확인 기준(2026-12-18) Weixin Pay는 건당 200위안 이하 수수료 면제, 초과 시 전체 금액의 3%가 부과됩니다. Alipay 수수료는 결제창에서 직접 확인하세요.',
+      a: `네. 해외·중국 번호로 가입해 Visa, Mastercard, Amex, JCB, Diners Club, Discover 카드를 연결할 수 있습니다. Tenpay 확인 기준(${PAYMENT_CARD_REVIEW_DATE}) Weixin Pay는 건당 200위안 이하 수수료 면제, 초과 시 전체 금액의 3%가 부과됩니다. Alipay 수수료는 결제창에서 직접 확인하세요.`,
     },
     {
       q: '외국 여권으로 12306 중국 고속철도를 예매하는 방법은?',
@@ -845,7 +846,7 @@ export const PAIN_POINT_FAQS: Record<LocaleCode, Array<{ q: string; a: string }>
   fr: [
     {
       q: 'Peut-on lier une carte Visa ou Mastercard à Alipay et WeChat Pay ?',
-      a: 'Oui, avec un numéro étranger ou chinois sur Alipay, Weixin Pay ou UnionPay (Visa, Mastercard, Amex, JCB, Diners Club, Discover). Selon la règle Tenpay vérifiée (2026-12-18), Weixin Pay exonère les frais jusqu’à 200 RMB et applique 3 % au-delà. Vérifiez les frais Alipay au paiement.',
+      a: `Oui, avec un numéro étranger ou chinois sur Alipay, Weixin Pay ou UnionPay (Visa, Mastercard, Amex, JCB, Diners Club, Discover). Selon la règle Tenpay vérifiée (${PAYMENT_CARD_REVIEW_DATE}), Weixin Pay exonère les frais jusqu’à 200 RMB et applique 3 % au-delà. Vérifiez les frais Alipay au paiement.`,
     },
     {
       q: 'Comment réserver un TGV chinois sur 12306 avec un passeport étranger ?',
@@ -863,7 +864,7 @@ export const PAIN_POINT_FAQS: Record<LocaleCode, Array<{ q: string; a: string }>
   es: [
     {
       q: '¿Se puede vincular Visa o Mastercard a Alipay y WeChat Pay?',
-      a: 'Sí, usando un número extranjero o chino en Alipay, Weixin Pay o UnionPay (Visa, Mastercard, Amex, JCB, Diners Club, Discover). Según Tenpay (verificado 2026-12-18), Weixin Pay no cobra comisión hasta 200 RMB y cobra 3 % sobre el total si supera 200 RMB. Revisa la comisión de Alipay al pagar.',
+      a: `Sí, usando un número extranjero o chino en Alipay, Weixin Pay o UnionPay (Visa, Mastercard, Amex, JCB, Diners Club, Discover). Según Tenpay (verificado ${PAYMENT_CARD_REVIEW_DATE}), Weixin Pay no cobra comisión hasta 200 RMB y cobra 3 % sobre el total si supera 200 RMB. Revisa la comisión de Alipay al pagar.`,
     },
     {
       q: '¿Cómo reservo trenes de alta velocidad en 12306 con pasaporte extranjero?',
@@ -881,7 +882,7 @@ export const PAIN_POINT_FAQS: Record<LocaleCode, Array<{ q: string; a: string }>
   ru: [
     {
       q: 'Можно ли привязать Visa или Mastercard к Alipay и WeChat Pay?',
-      a: 'Да. Иностранцы могут зарегистрироваться в Alipay, Weixin Pay и UnionPay и привязать Visa, Mastercard, Amex, JCB, Diners Club или Discover. По правилу Tenpay (2026-12-18), в Weixin Pay покупки до 200 юаней идут без комиссии, выше 200 юаней — 3% со всей суммы. Комиссию Alipay проверяйте при оплате.',
+      a: `Да. Иностранцы могут зарегистрироваться в Alipay, Weixin Pay и UnionPay и привязать Visa, Mastercard, Amex, JCB, Diners Club или Discover. По правилу Tenpay (${PAYMENT_CARD_REVIEW_DATE}), в Weixin Pay покупки до 200 юаней идут без комиссии, выше 200 юаней — 3% со всей суммы. Комиссию Alipay проверяйте при оплате.`,
     },
     {
       q: 'Как купить билет на скоростной поезд в 12306 по загранпаспорту?',
@@ -899,7 +900,7 @@ export const PAIN_POINT_FAQS: Record<LocaleCode, Array<{ q: string; a: string }>
   ar: [
     {
       q: 'هل يمكن ربط بطاقة Visa أو Mastercard بتطبيقي Alipay وWeChat Pay؟',
-      a: 'نعم، يمكن للمسافرين التسجيل في Alipay أو Weixin Pay أو UnionPay وربط Visa وMastercard وAmex وJCB وDiners Club وDiscover. حسب قاعدة Tenpay الموثّقة (2026-12-18)، تُعفى مدفوعات Weixin Pay حتى 200 يوان، وتُفرض رسوم 3% على المبلغ الكامل فوق 200 يوان. تحقق من رسوم Alipay عند الدفع.',
+      a: `نعم، يمكن للمسافرين التسجيل في Alipay أو Weixin Pay أو UnionPay وربط Visa وMastercard وAmex وJCB وDiners Club وDiscover. حسب قاعدة Tenpay الموثّقة (${PAYMENT_CARD_REVIEW_DATE})، تُعفى مدفوعات Weixin Pay حتى 200 يوان، وتُفرض رسوم 3% على المبلغ الكامل فوق 200 يوان. تحقق من رسوم Alipay عند الدفع.`,
     },
     {
       q: 'كيف أحجز القطارات السريعة عبر 12306 بجواز سفر أجنبي؟',

@@ -188,7 +188,8 @@
     { "setting": "G2C_MY_CARDS_ENABLED", "plist": "G2CMyCardsEnabled" },
     { "setting": "G2C_COMMERCE_ESIM_ENABLED", "plist": "G2CCommerceESIMEnabled" },
     { "setting": "G2C_COMMERCE_HOTEL_ENABLED", "plist": "G2CCommerceHotelEnabled" },
-    { "setting": "G2C_LIVE_ACTIVITY_ENABLED", "plist": "G2CLiveActivityEnabled" }
+    { "setting": "G2C_LIVE_ACTIVITY_ENABLED", "plist": "G2CLiveActivityEnabled" },
+    { "setting": "G2C_COMMERCE_PREVIEW_MODE_ENABLED", "plist": "G2CCommercePreviewModeEnabled" }
   ],
   "release": {
     "about": "The TestFlight build tooling/release/build_app.py makes. The coordinating thread updates build, previous and on before each release; turning a flag on for a build is JT's decision.",
@@ -276,7 +277,13 @@
       "G2C_MY_CARDS_ENABLED",
       "G2C_JOURNEY_ENABLED",
       "G2C_RD_MOTION_PORTRAIT_ENABLED",
-      "G2C_LIVE_ACTIVITY_ENABLED"
+      "G2C_LIVE_ACTIVITY_ENABLED",
+      "G2C_SHOW_CARD_PINS_ENABLED",
+      "G2C_PLACE_DRAWERS_ENABLED",
+      "G2C_ME_LIO_VIEW_ENABLED",
+      "G2C_COMMERCE_ESIM_ENABLED",
+      "G2C_COMMERCE_HOTEL_ENABLED",
+      "G2C_COMMERCE_PREVIEW_MODE_ENABLED"
     ]
   }
 }

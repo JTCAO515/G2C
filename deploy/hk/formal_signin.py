@@ -152,6 +152,7 @@ def load_worker(environ=os.environ,*,connect=None,mailer=None):
             if not audience:raise ValueError('explicit provider audience required')
             keys=ProviderKeys(provider,audience)  # the provider's published key set, warmed off the signer lock
         profiles[provider]=core.ProviderProfile(provider,audience,keys,web_audience=environ.get(WEB_AUDIENCE_ENV[provider]))
+    log=lambda line:print(line,file=sys.stderr,flush=True)
     real_mail=environ.get(MAILER_ENV,'')
     if real_mail not in ('','directmail'):raise ValueError('explicit formal sign-in mailer required')
     # A configured mailer is built for every method set: Apple/Google need it for link codes (@1.1 Gate). Codes for
@@ -162,7 +163,7 @@ def load_worker(environ=os.environ,*,connect=None,mailer=None):
             from cj_auth.directmail import DirectMail
             if any(name not in environ for name in DIRECTMAIL_ENV):
                 raise ValueError('explicit DirectMail credentials required')
-            mailer=DirectMail(*(environ[name] for name in DIRECTMAIL_ENV))
+            mailer=DirectMail(*(environ[name] for name in DIRECTMAIL_ENV),log=log)
         elif not hk and environ.get(TEST_MAILER_ENV)=='log':
             mailer=LogMailer()
         elif any(m in methods for m in CODE_METHODS):
@@ -181,9 +182,13 @@ def load_worker(environ=os.environ,*,connect=None,mailer=None):
         if name not in environ:continue
         if re.fullmatch('[1-9][0-9]{0,5}',environ[name]) is None:raise ValueError('explicit formal sign-in daily cap required')
         daily[field]=int(environ[name])
+    from .configuration import account_roster_enabled
+    from cj_usage.authorization_deadlines import deadline
+    roster_on=account_roster_enabled(environ)
     configuration=core.Configuration(methods,admission,frozenset(allowlist),
-                                     _key(environ,IDENTITY_KEY_ENV),_key(environ,CODE_KEY_ENV),profiles,**daily)
-    log=lambda line:print(line,file=sys.stderr,flush=True)
+                                     _key(environ,IDENTITY_KEY_ENV),_key(environ,CODE_KEY_ENV),profiles,
+                                     dynamic_accounts=roster_on,
+                                     account_expires_at=deadline('hk_demo') if roster_on else None,**daily)
     formal=core.FormalSignin(configuration,connect,mailer,log=log)
     formal.apple_revocation=load_revocation(environ,methods,profiles,configuration,connect,log)
     return formal
@@ -223,13 +228,18 @@ _FORMAL_ACCOUNT="""SELECT demo_invite_digest,
         WHERE p.scope=cj_message_scope.scope AND p.version='message-travel.1') FOR SHARE"""
 
 
-def _session(runtime,scope):
-    """Sign ACCOUNT-session.1 for a bound pool account through the Demo row (expiry, floor, revocation)."""
+def _session(runtime,scope,formal=None):
+    """Sign ACCOUNT-session.1 for a bound pool or active cj_account row through the Demo row (expiry, floor, revocation)."""
     from . import demo_login
+    from .configuration import account_roster_enabled
     subject=scope.rpartition(':')[2]
-    if scope!=scope_for(ISSUER,subject) or subject not in runtime.demo_subjects:
+    if scope!=scope_for(ISSUER,subject):
         print('ACCOUNT_POOL_SUBJECT_NOT_LISTED',file=sys.stderr,flush=True)
         return None
+    if subject not in runtime.demo_subjects:
+        if not account_roster_enabled() or formal is None or not formal.account_active(scope):
+            print('ACCOUNT_POOL_SUBJECT_NOT_LISTED',file=sys.stderr,flush=True)
+            return None
     with runtime.database().connect(scope) as connection:
         row=connection.execute(_FORMAL_ACCOUNT,(scope,)).fetchone()
         if row is None:return None
@@ -272,7 +282,7 @@ def password_command(runtime,formal,value):
     except core.Denied:return dict(outcome='denied')
     except core.NotOpen:return dict(outcome='not_open')
     except core.Unavailable:return dict(outcome='unavailable')
-    grant=_session(runtime,scope)
+    grant=_session(runtime,scope,formal=formal)
     return dict(outcome='grant',grant=grant) if grant is not None else dict(outcome='unavailable')
 
 
@@ -398,7 +408,7 @@ def command(runtime,formal,value):
     except core.NotOpen:return dict(outcome='not_open')
     except core.LinkRequired as link:return dict(outcome='link',challenge_id=link.challenge_id,expires_at=link.expires_at)
     except core.Unavailable:return dict(outcome='unavailable')
-    grant=_session(runtime,scope)
+    grant=_session(runtime,scope,formal=formal)
     return dict(outcome='grant',grant=grant) if grant is not None else dict(outcome='unavailable')
 
 
@@ -517,11 +527,12 @@ def register_formal_signin(app,*,throttle,failure,read_command,environ=os.enviro
         try:
             value=await read_command(request,EMAIL_VERSION,{'version','email','language'},MAX_REQUEST)
             if (not any(m in methods for m in CODE_METHODS) or type(value['email']) is not str
-                    or not 1<=len(value['email'])<=254
-                    or value['language'] not in ('en','zh')):
+                    or not 1<=len(value['email'])<=254):
                 raise ValueError
+            from cj_auth.directmail import normalize_language
             from cj_auth.formal_signin import normalize_email
             normalize_email(value['email'])  # an address shape is 400 here, never 503 (P2 review P3-1)
+            value=dict(value,language=normalize_language(value['language']))
         except (BodyError,ValueError,UnicodeError,KeyError,TypeError):return invalid(request)
         return await forward(request,value,granted={'challenge'})
 

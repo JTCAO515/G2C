@@ -69,7 +69,11 @@ _checkout_timing=_CheckoutTiming()
 
 
 def hk_demo_enabled():
-    return os.environ.get('CJ_BETA_DB_TARGET')=='hk-local' and bool(json.loads(os.environ.get('CJ_BETA_DEMO_SUBJECTS_JSON','[]')))
+    from .local_account_admission_v2 import account_roster_enabled
+    return os.environ.get('CJ_BETA_DB_TARGET')=='hk-local' and (
+        bool(json.loads(os.environ.get('CJ_BETA_DEMO_SUBJECTS_JSON','[]')))
+        or account_roster_enabled()
+    )
 
 
 def current_authorization(*,local_socket=False):
@@ -275,7 +279,7 @@ class SupabaseTestDatabase(LocalDatabase):
     _pool:ConnectionPool|None=None
     _local_socket=False
 
-    def __init__(self,uri,ca_file,*,run_context=None,travel_context=False,needs_context=False,trip_context=False,edit_configuration=None,transaction_guard=None,pool_size=None,local_socket=False):
+    def __init__(self,uri,ca_file,*,run_context=None,travel_context=False,needs_context=False,trip_context=False,edit_configuration=None,transaction_guard=None,pool_size=None,local_socket=False,account_roster=False):
         self._ca=None;self._empty_passfile=None;self._transaction_guard=transaction_guard
         self._local_socket=local_socket
         if local_socket:
@@ -285,7 +289,7 @@ class SupabaseTestDatabase(LocalDatabase):
             self._ca=pin_ca(ca_file)
             config=dict(config,sslrootcert=self._ca.name)
         self._configure(run_context=run_context,travel_context=travel_context,needs_context=needs_context,
-                        trip_context=trip_context,edit_configuration=edit_configuration)
+                        trip_context=trip_context,edit_configuration=edit_configuration,account_roster=account_roster)
         self.conninfo=config
         if pool_size is not None:
             if type(pool_size) is not int or not 1 <= pool_size <= pool_limit():

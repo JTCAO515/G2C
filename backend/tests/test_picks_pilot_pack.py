@@ -122,20 +122,20 @@ def test_candidates_manifest_and_frozen_places_hash_match_repo():
     assert summary["ok"] is True
     assert summary["base_places_sha256"] == pilot.EXPECTED_FROZEN_PLACES_SHA256
     assert summary["base_places_total"] == 474
-    assert summary["image_manifest_total"] == 199
+    assert summary["image_manifest_total"] == 474
     assert summary["cities"]["shanghai"] == {
         "accepted": {"hotel": 2, "food": 1, "attraction": 29},
         "priority_hotels": 10,
         "priority_food": 10,
-        "images_registered": 4,
-        "images_missing": 28,
+        "images_registered": 32,
+        "images_missing": 0,
     }
     assert summary["cities"]["beijing"] == {
         "accepted": {"hotel": 3, "food": 8, "attraction": 38},
         "priority_hotels": 10,
         "priority_food": 10,
-        "images_registered": 13,
-        "images_missing": 36,
+        "images_registered": 49,
+        "images_missing": 0,
     }
     # Confirm report file mentions image gaps cleanly with zero local host paths.
     report_text = (pilot.PICKS_DIR / "PILOT-SH-BJ.md").read_text(encoding="utf-8")

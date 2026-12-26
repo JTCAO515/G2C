@@ -48,11 +48,15 @@ struct LioBusinessCatalogue: Decodable, Equatable, Sendable {
 
     func entry(topic: String) -> Entry? { entries.first { $0.topic == topic } }
 
-    static func bundled() throws -> Self {
+    private static let cachedBundled: Result<Self, Error> = Result {
         guard let url = Bundle.module.url(forResource: "LioBusinessGuangzhou.v1", withExtension: "json") else {
             throw CocoaError(.fileNoSuchFile)
         }
         return try decode(Data(contentsOf: url))
+    }
+
+    static func bundled() throws -> Self {
+        try cachedBundled.get()
     }
 
     /// Rejected as a whole unless every entry has its texts, an https official page and a check day before its review day.
@@ -96,11 +100,15 @@ struct LioBusinessFlows: Decodable, Equatable, Sendable {
 
     func flow(_ id: String) -> Flow? { flows.first { $0.id == id } }
 
-    static func bundled() throws -> Self {
+    private static let cachedBundled: Result<Self, Error> = Result {
         guard let url = Bundle.module.url(forResource: "LioBusinessFlows.v1", withExtension: "json") else {
             throw CocoaError(.fileNoSuchFile)
         }
         return try decode(Data(contentsOf: url))
+    }
+
+    static func bundled() throws -> Self {
+        try cachedBundled.get()
     }
 
     static func decode(_ data: Data) throws -> Self {
@@ -123,10 +131,12 @@ struct LioTripBusinessGuide: Equatable, Sendable {
     let catalogue: LioBusinessCatalogue
     let flows: LioBusinessFlows
 
-    static func bundled() -> Self? {
+    private static let cachedBundled: Self? = {
         guard let catalogue = try? LioBusinessCatalogue.bundled(), let flows = try? LioBusinessFlows.bundled() else { return nil }
         return Self(catalogue: catalogue, flows: flows)
-    }
+    }()
+
+    static func bundled() -> Self? { cachedBundled }
 
     /// The trade fair preparation step the item reuses, by its position in the scene pack (1-based).
     func step(_ number: Int) -> LioTripText? {

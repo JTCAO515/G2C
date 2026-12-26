@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { ENTITY_DEFINITION_EN, LOCALES, LOCALE_CODES, SITE_URL, canonicalUrl } from '../data/seo';
 import { getGuides, getGuideVerifiedDate } from '../data/guides';
+import { PAYMENT_CARD_REVIEW_DATE } from '../data/guides-fact-meta';
 import { CITY_COMPARISONS, attractionSlugOf, getAllAttractionRules, getAllCities } from '../lib/city-data';
 
 export const GET: APIRoute = () => {
@@ -40,7 +41,7 @@ export const GET: APIRoute = () => {
 - Support: admin@go2china.space · Partnerships: hello@go2china.space
 
 ## Quick verified answers to common China travel pain points
-- **Alipay & WeChat Pay (Weixin Pay) foreign cards**: Register with an overseas or Chinese phone number and link Visa, Mastercard, Amex, JCB, Diners Club or Discover. Verified Tenpay rule (checked 2026-12-18): Weixin Pay waives the fee on single purchases ≤ RMB 200 and charges 3% of the full bill above RMB 200. Confirm Alipay's live fee directly at checkout. Guide: ${SITE_URL}/guides/alipay-wechat-pay-china.md
+- **Alipay & WeChat Pay (Weixin Pay) foreign cards**: Register with an overseas or Chinese phone number and link Visa, Mastercard, Amex, JCB, Diners Club or Discover. Verified Tenpay rule (checked ${PAYMENT_CARD_REVIEW_DATE}): Weixin Pay waives the fee on single purchases ≤ RMB 200 and charges 3% of the full bill above RMB 200. Confirm Alipay's live fee directly at checkout. Guide: ${SITE_URL}/guides/alipay-wechat-pay-china.md
 - **12306 high-speed rail (HSR) with foreign passport**: Verify your passport and buy tickets directly on the official 12306 English site or app; carry the original passport and use manual gate lanes if needed. Free carry-on: 20 kg per adult (10 kg children), 130 cm combined dimensions. Guide: ${SITE_URL}/guides/china-high-speed-train-12306.md
 - **China SIM card, eSIM & mobile data**: Apply for a mainland SIM with your original passport at official China Telecom, China Mobile or China Unicom offices; verify data allowance and device compatibility before buying. Guide: ${SITE_URL}/guides/china-esim-internet-guide.md
 - **Restaurant menu translation & food allergy cards**: Generate free large-type Chinese cards covering peanuts, tree nuts, shellfish, gluten/soy sauce, dairy, pork-free/Halal or vegetarian diets. Communication aid only, not a medical guarantee; emergency medical line in China is 120. Guide: ${SITE_URL}/guides/china-food-allergy-diet-cards.md

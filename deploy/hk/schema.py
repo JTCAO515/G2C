@@ -18,32 +18,46 @@ from deploy.recovery import pg_environment,checksum
 def migration_identity():return [dict(version=m['version'],sha256=m['sha256']) for m in migrate.load()]
 
 
-# Roles a Hong Kong restore recreates NOLOGIN (0058 #1771, 0063 and 0066 #1883). A restore never carries a credential:
+# Roles a Hong Kong restore recreates NOLOGIN (0058 #1771, 0063 and 0066 #1883, 0080 #3650). A restore never carries a credential:
 # JT opens a login again (runbook signin-hk-runbook-open, step 1: s-signin-hk.py open) and C9 writes a new role-login
-# marker (demo_schema.mark_role_login). demo_schema.LOGIN_GATED_ROLES must be a subset of these (a test keeps it so);
-# cj_ops_console is never opened, so it is here and not there (C9 #2549 P3-2).
-HK_NOLOGIN_ROLES=('cj_ops_console','cj_signin_worker','cj_signin_admin')
+# marker (demo_schema.mark_role_login). demo_schema.LOGIN_GATED_ROLES and WORKBENCH_RO_ROLES must be subsets of these
+# (tests keep them so); cj_ops_console is never opened, so it is here and not there (C9 #2549 P3-2).
+HK_NOLOGIN_ROLES=('cj_ops_console','cj_signin_worker','cj_signin_admin','cj_ops_metrics_ro','cj_ops_feedback_ro')
 
 
 # SECURITY DEFINER functions whose owner must be a NOLOGIN non-superuser role (ADR-0011 section 2), by migration:
 # (function, owner, the one role that may execute it). The image schema is a --no-owner dump, so a restore would
 # leave the function owned by the restoring superuser (RLS bypassed, owner EXECUTE back): apply_data resets owner and
 # ACL in the same transaction and require_definer_functions proves them after every restore and upgrade.
-DEFINER_FUNCTIONS={66:('public.cj_signin_admin_find_email(text)','cj_signin_email_match','cj_signin_admin')}
+DEFINER_FUNCTIONS={
+    66:('public.cj_signin_admin_find_email(text)','cj_signin_email_match','cj_signin_admin'),
+    81:(
+        ('public.cj_account_provision_dynamic(text,timestamptz)','cj_account_provisioner','cj_signin_worker'),
+        ('public.cj_account_provision_ledger(text,text,bigint,bigint,integer,integer,integer,integer,integer,boolean)',
+         'cj_account_provisioner','cj_m1_runtime'),
+    ),
+}
 DEFINER_SEARCH_PATH=['search_path=pg_catalog, public, pg_temp']
+
+
+def _iter_definer_functions(versions):
+    for version,entry in sorted(DEFINER_FUNCTIONS.items()):
+        if version not in versions:continue
+        items=entry if isinstance(entry[0],tuple) else (entry,)
+        for item in items:
+            yield item
 
 
 def definer_statements(versions):
     out=[]
-    for version,(function,owner,_caller) in sorted(DEFINER_FUNCTIONS.items()):
-        if version in versions:  # ALTER OWNER moves the old owner's ACL entry to the new owner, so revoke after it
-            out+=[f'ALTER FUNCTION {function} OWNER TO {owner}',f'REVOKE ALL ON FUNCTION {function} FROM {owner}']
+    for function,owner,_caller in _iter_definer_functions(versions):
+        # ALTER OWNER moves the old owner's ACL entry to the new owner, so revoke after it
+        out+=[f'ALTER FUNCTION {function} OWNER TO {owner}',f'REVOKE ALL ON FUNCTION {function} FROM {owner}']
     return out
 
 
 def require_definer_functions(db,versions):
-    for version,(function,owner,caller) in sorted(DEFINER_FUNCTIONS.items()):
-        if version not in versions:continue
+    for function,owner,caller in _iter_definer_functions(versions):
         found=db.execute("SELECT r.rolname,r.rolsuper,p.prosecdef,p.proconfig,(SELECT array_agg(CASE WHEN a.grantee=0 "
             "THEN 'PUBLIC' ELSE a.grantee::regrole::text END ORDER BY a.grantee) FROM aclexplode(p.proacl) a) "
             "FROM pg_proc p JOIN pg_roles r ON r.oid=p.proowner WHERE p.oid=%s::regprocedure",(function,)).fetchall()
@@ -59,18 +73,20 @@ def application_roles():
     """
     roles=[];migrations=migrate.load()
     for migration in migrations:
-        roles+=re.findall(r'^CREATE ROLE cj_(?:m1_runtime|local_cleanup|ops_console|signin_worker|signin_admin|signin_email_match)\b[^\n]*;', (migrate.ROOT/migration['file']).read_text(),re.M)
+        roles+=re.findall(r'^CREATE ROLE cj_(?:m1_runtime|local_cleanup|ops_console|signin_worker|signin_admin|signin_email_match|ops_metrics_ro|ops_feedback_ro|account_provisioner)\b[^\n]*;', (migrate.ROOT/migration['file']).read_text(),re.M)
     # The expected set follows the migrations actually loaded (a chain cut before 0058 has two).
     versions={m['version'] for m in migrations}
     expected=(['cj_m1_runtime','cj_local_cleanup']+(['cj_ops_console'] if 58 in versions else [])
-              +(['cj_signin_worker'] if 63 in versions else [])+(['cj_signin_admin','cj_signin_email_match'] if 66 in versions else []))
+              +(['cj_signin_worker'] if 63 in versions else [])+(['cj_signin_admin','cj_signin_email_match'] if 66 in versions else [])
+              +(['cj_ops_metrics_ro','cj_ops_feedback_ro'] if 80 in versions else [])
+              +(['cj_account_provisioner'] if 81 in versions else []))
     if [line.split()[2] for line in roles]!=expected:raise ValueError('exact_committed_application_roles_required')
     out=[]
     for line in roles:
         if line.startswith(tuple(f'CREATE ROLE {role} ' for role in HK_NOLOGIN_ROLES)):
             if line.count(' LOGIN ')!=1:raise ValueError('exact_committed_application_roles_required')
             line=line.replace(' LOGIN ',' NOLOGIN ')
-        elif line.startswith('CREATE ROLE cj_signin_email_match ') and (' NOLOGIN ' not in line or ' LOGIN ' in line):
+        elif line.startswith(('CREATE ROLE cj_signin_email_match ','CREATE ROLE cj_account_provisioner ')) and (' NOLOGIN ' not in line or ' LOGIN ' in line):
             raise ValueError('exact_committed_application_roles_required')
         out.append(line)
     return out

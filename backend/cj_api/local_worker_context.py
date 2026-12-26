@@ -19,8 +19,9 @@ class _Native4QualificationRequired(BudgetUnknown):
     pass
 
 
-def checker_factory_for(auth_dir, *, selected_subjects=None):
-    invitations = InvitedSubjects(auth_dir / 'invited.json', selected_subjects)
+def checker_factory_for(auth_dir, *, selected_subjects=None, roster_database=None, roster_fallback=False):
+    invitations = InvitedSubjects(auth_dir / 'invited.json', selected_subjects,
+                                  roster_database=roster_database, roster_fallback=roster_fallback)
     verifier = PyJWTVerifier(
         JWTConfiguration(ISSUER, AUDIENCE, 'RS256', 0),
         StaticPublicKeys({KEY_ID: VerificationKey('RS256', (auth_dir / 'public.pem').read_bytes())}),
@@ -35,8 +36,9 @@ def checker_factory_for(auth_dir, *, selected_subjects=None):
     return build
 
 
-def checker_for(auth_dir, *, account_retired=None, selected_subjects=None):
-    return checker_factory_for(auth_dir, selected_subjects=selected_subjects)(account_retired)
+def checker_for(auth_dir, *, account_retired=None, selected_subjects=None, roster_database=None, roster_fallback=False):
+    return checker_factory_for(auth_dir, selected_subjects=selected_subjects,
+                               roster_database=roster_database, roster_fallback=roster_fallback)(account_retired)
 
 
 class LocalBudgetRouter:

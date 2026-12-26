@@ -95,12 +95,17 @@ def check_prefix(api, _headers, database, auth, _subject, _scope, memory, root):
             assert packet['tools'] == list(TOOLS)
             assert file['role'] == 'user'
             text = file['content']
-            saved = text.index('Saved trip:\n- Day 1: Bund')
-            assert text.index('pace: slow mornings') < saved < text.index('Preview, not saved:\n- Day 2: museum')
+            assert 'pace: slow mornings' in text
+            # v3.0 Wave 2 host default (`trip_in_dynamic_tail=True`): mutable TripFile moves to Zone 4
+            # so Zone 2 stays byte-stable across trip edits while Zone 4 carries the authoritative snapshot.
+            assert 'Saved trip:' not in text and 'Preview, not saved:' not in text
             assert prior == history and current == dict(role='user', content=question)
             assert tail['role'] == 'user' and tail['content'].startswith('[This turn — ')
             dynamic, task = tail['content'].split('\n\nTask note\n')
             assert 'Today in China:' in dynamic and task.startswith('Answer now:')
+            assert 'Current trip snapshot (authoritative for this turn):' in dynamic
+            saved = dynamic.index('Saved trip:\n- Day 1: Bund')
+            assert saved < dynamic.index('Preview, not saved:\n- Day 2: museum')
             assert ('Day 2: park' in dynamic) == bool(index)
             assert 'Day 2: park' not in text
             history.extend((current, dict(role='assistant', content=answer)))

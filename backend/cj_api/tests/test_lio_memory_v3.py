@@ -627,7 +627,12 @@ class Enqueue(unittest.TestCase):
         return outcome
 
     def test_off_enqueues_as_before_without_reading_the_turn(self):
-        self.assertEqual(self.run_turn('off', error=AssertionError('not read')), 'enqueue')
+        # Ordinary non-sensitive turns (and unreadable originals when V3 is off) still enqueue;
+        # always-on NEW-006 privacy filter blocks sensitive/PII turns pre-enqueue even when V3 is off.
+        self.assertEqual(self.run_turn('off', 'I prefer quiet hotels'), 'enqueue')
+        self.assertEqual(self.run_turn('off', error=ValueError('unreadable')), 'enqueue')
+        self.assertEqual(self.run_turn('off', '我有糖尿病，喜欢安静的酒店'), (None, 'gated'))
+        self.assertEqual(self.run_turn('off', '我的电话是13800138000，我喜欢坐高铁'), (None, 'gated'))
 
     def test_on_skips_private_and_identifier_turns(self):
         for text in ('我有糖尿病，喜欢安静的酒店', 'I am muslim and I like trains', '我的电话是13800138000，我喜欢坐高铁'):

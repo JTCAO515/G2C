@@ -32,12 +32,15 @@ import unicodedata
 import jwt
 import psycopg
 
+from .directmail import SUPPORTED_LANGUAGES as EMAIL_LANGUAGES, normalize_language as normalize_email_language
+
 PROVIDERS = ('apple', 'google')
 METHODS = ('apple', 'google', 'email', 'password')
 CODE_METHODS = ('email', 'password')  # either one opens the email-challenge route (password needs it for setup)
 ADMISSIONS = ('closed', 'allowlist', 'open')
 SCOPE_PREFIX = 'local:https://local.g2c.invalid:'
 SUBJECT = re.compile(r'm4-synthetic-demo-[a-z0-9]{12}')
+DYNAMIC_ALPHABET = 'abcdefghijklmnopqrstuvwxyz0123456789'
 CHALLENGE_ID = re.compile(r'[A-Za-z0-9_-]{22,64}')
 NONCE = re.compile(r'[A-Za-z0-9_-]{43}')
 CODE = re.compile(r'[0-9]{6}')
@@ -275,6 +278,10 @@ class Configuration:
     profiles: dict
     daily_accounts: int = DAILY_ACCOUNTS
     daily_mails: int = DAILY_MAILS
+    # #2563 (ADR-0019, migration 0081): when True, _claim falls back to dynamic cj_account + cj_signin_pool creation
+    # once no unbound pool slot remains, removing the static pool exhaustion cap.
+    dynamic_accounts: bool = False
+    account_expires_at: datetime | None = None
 
     def __post_init__(self):
         if (type(self.methods) is not tuple or len(set(self.methods)) != len(self.methods)
@@ -286,7 +293,11 @@ class Configuration:
                 or hmac.compare_digest(self.identity_key, self.code_key)
                 or any(p not in self.profiles for p in self.methods if p in PROVIDERS)
                 or type(self.daily_accounts) is not int or not 1 <= self.daily_accounts <= DAILY_ACCOUNTS_MAX
-                or type(self.daily_mails) is not int or not 1 <= self.daily_mails <= DAILY_MAILS_MAX):
+                or type(self.daily_mails) is not int or not 1 <= self.daily_mails <= DAILY_MAILS_MAX
+                or type(self.dynamic_accounts) is not bool
+                or (self.dynamic_accounts and (not isinstance(self.account_expires_at, datetime)
+                                              or self.account_expires_at.tzinfo is None))
+                or (not self.dynamic_accounts and self.account_expires_at is not None)):
             raise ValueError('explicit formal sign-in configuration required')
 
 
@@ -332,8 +343,9 @@ class FormalSignin:
     # Email code -----------------------------------------------------------------------------
     def email_challenge(self, email, language):
         """Always returns a challenge id; sends only when admitted or held, and under the per-email limits."""
-        if not any(m in self.c.methods for m in CODE_METHODS) or language not in ('en', 'zh'):
+        if not any(m in self.c.methods for m in CODE_METHODS):
             raise ValueError('method not enabled')
+        resolved_language = normalize_email_language(language)
         normalized = normalize_email(email)
         digest = self.email_digest(normalized)
         challenge_id, code = secrets.token_urlsafe(16), f'{secrets.randbelow(10**6):06d}'
@@ -341,7 +353,14 @@ class FormalSignin:
             cur.execute('SELECT pg_advisory_xact_lock(hashtextextended(%s,0))', (digest,))
             held = cur.execute("SELECT 1 FROM cj_signin_identity WHERE provider='email' AND identity_digest=%s",
                                (digest,)).fetchone() is not None
-            send = (held or self._admitted(digest)) and self._under_limit(cur, digest) and self._under_daily_mails(cur)
+            skip_reason = None
+            if not (held or self._admitted(digest)):
+                skip_reason = 'admission_' + self.c.admission
+            elif not self._under_limit(cur, digest):
+                skip_reason = 'email_rate_limit'
+            elif not self._under_daily_mails(cur):
+                skip_reason = 'daily_cap'  # _under_daily_mails already logged ACCOUNT_SIGNIN_MAIL_DAILY_CAP
+            send = skip_reason is None
             if send:
                 expires = cur.execute(
                     "INSERT INTO cj_signin_challenge(challenge_id,kind,secret_digest,email_digest,expires_at) "
@@ -349,8 +368,10 @@ class FormalSignin:
                     (challenge_id, self._secret('code', challenge_id, code), digest, VALIDITY)).fetchone()[0]
             else:  # same answer, no row: the id matches nothing, so any code for it is denied
                 expires = cur.execute('SELECT clock_timestamp()+%s', (VALIDITY,)).fetchone()[0]
+        if skip_reason is not None and skip_reason != 'daily_cap':
+            self.log('ACCOUNT_SIGNIN_MAIL_SKIPPED ' + skip_reason)
         if send:  # off the request path: the answer time must not say whether a code was sent (P2 review P2-4)
-            self._queue_send(normalized, code, language)
+            self._queue_send(normalized, code, resolved_language)
         return dict(challenge_id=challenge_id, expires_at=_iso(expires))
 
     def _queue_send(self, email, code, language):
@@ -412,6 +433,14 @@ class FormalSignin:
                 if attempt:
                     raise Unavailable('identity race')  # the second read finds the winner's binding
 
+    def _require_roster_active(self, cur, scope):
+        if not self.c.dynamic_accounts:
+            return
+        row = cur.execute('SELECT state, expires_at IS NULL OR expires_at > clock_timestamp() '
+                          'FROM cj_account WHERE scope=%s', (scope,)).fetchone()
+        if row != ('active', True):
+            raise Denied('account unavailable')
+
     def _resolve(self, cur, provider, identity, email_digest):
         # One statement reads the identity and its account state together: two separate reads could straddle a
         # concurrent first sign-in's commit and take a fresh binding for a retired one.
@@ -420,6 +449,7 @@ class FormalSignin:
         if bound is not None and bound[1] != 'bound':
             raise Denied('account retired')  # bound to a revoked account: never a second account
         if bound is not None:
+            self._require_roster_active(cur, bound[0])
             # An erasure that committed after the read leaves nothing to touch: no session (P2 review P2-2).
             if cur.execute('UPDATE cj_signin_identity SET last_signin_at=clock_timestamp() '
                            'WHERE provider=%s AND identity_digest=%s', (provider, identity)).rowcount != 1:
@@ -431,6 +461,7 @@ class FormalSignin:
             if holder is not None:
                 if holder[1] != 'bound':
                     raise Denied('account retired')
+                self._require_roster_active(cur, holder[0])
                 return self._link_code(cur, provider, identity, email_digest, holder[0])
         if not self._admitted(email_digest):
             raise NotOpen()
@@ -450,7 +481,11 @@ class FormalSignin:
         challenge_id, code = secrets.token_urlsafe(16), f'{secrets.randbelow(10**6):06d}'
         cur.execute('SELECT pg_advisory_xact_lock(hashtextextended(%s,0))', (email_digest,))
         # same per-address limits as email codes (P2 review P2-5), and the same site-wide daily cap (ADR-0017)
-        if not self._under_limit(cur, email_digest) or not self._under_daily_mails(cur):
+        if not self._under_limit(cur, email_digest):
+            self.log('ACCOUNT_SIGNIN_MAIL_SKIPPED link_email_rate_limit')
+            expires = cur.execute('SELECT clock_timestamp()+%s', (VALIDITY,)).fetchone()[0]
+            return LinkRequired(challenge_id, _iso(expires)), None
+        if not self._under_daily_mails(cur):
             expires = cur.execute('SELECT clock_timestamp()+%s', (VALIDITY,)).fetchone()[0]
             return LinkRequired(challenge_id, _iso(expires)), None
         expires = cur.execute(
@@ -486,11 +521,37 @@ class FormalSignin:
             raise Unavailable('daily account cap')
         row = cur.execute("SELECT scope FROM cj_signin_pool WHERE state='unbound' ORDER BY created_at "
                           'LIMIT 1 FOR UPDATE SKIP LOCKED').fetchone()
-        if row is None:
+        if row is not None:
+            cur.execute("UPDATE cj_signin_pool SET state='bound' WHERE scope=%s", (row[0],))
+            if cur.execute("SELECT to_regclass('public.cj_account') IS NOT NULL").fetchone()[0]:
+                subject = row[0].rpartition(':')[2]
+                cur.execute("INSERT INTO cj_account(scope,subject,source,expires_at) "
+                            "VALUES (%s,%s,'pool_backfill',%s) ON CONFLICT (scope) DO NOTHING",
+                            (row[0], subject, self.c.account_expires_at))
+            return row[0]
+        if not self.c.dynamic_accounts:
             self.log('ACCOUNT_POOL_EXHAUSTED')
             raise Unavailable('pool exhausted')
-        cur.execute("UPDATE cj_signin_pool SET state='bound' WHERE scope=%s", (row[0],))
-        return row[0]
+        return self._provision_dynamic(cur)
+
+    def _provision_dynamic(self, cur):
+        for attempt in range(5):
+            subject = 'm4-synthetic-demo-' + ''.join(secrets.choice(DYNAMIC_ALPHABET) for _ in range(12))
+            scope = SCOPE_PREFIX + subject
+            cur.execute('SAVEPOINT cj_dynamic_account')
+            try:
+                cur.execute("INSERT INTO cj_account(scope,subject,source,expires_at) VALUES (%s,%s,'dynamic',%s)",
+                            (scope, subject, self.c.account_expires_at))
+                cur.execute('INSERT INTO cj_signin_pool(scope) VALUES (%s)', (scope,))
+                cur.execute("UPDATE cj_signin_pool SET state='bound' WHERE scope=%s", (scope,))
+                cur.execute('SELECT public.cj_account_provision_dynamic(%s,%s)', (scope, self.c.account_expires_at))
+                cur.execute('RELEASE SAVEPOINT cj_dynamic_account')
+                return scope
+            except psycopg.errors.UniqueViolation:
+                cur.execute('ROLLBACK TO SAVEPOINT cj_dynamic_account')
+                cur.execute('RELEASE SAVEPOINT cj_dynamic_account')
+                if attempt == 4:
+                    raise Unavailable('dynamic subject collision')
 
     def sign_in_code(self, method, challenge_id, code):
         """method email: sign in (or open) the account holding the email; method link: bind and sign in."""
@@ -539,6 +600,7 @@ class FormalSignin:
         if held is not None and held[1] != 'bound':
             raise Denied('account retired')  # one statement: see _resolve
         if held is not None:
+            self._require_roster_active(cur, held[0])
             if cur.execute("UPDATE cj_signin_identity SET last_signin_at=clock_timestamp() "
                            "WHERE provider='email' AND identity_digest=%s", (email_digest,)).rowcount != 1:
                 raise Denied('identity gone')
@@ -553,6 +615,7 @@ class FormalSignin:
     def _bind_link(self, cur, provider, identity, scope):
         if cur.execute("SELECT state FROM cj_signin_pool WHERE scope=%s", (scope,)).fetchone() != ('bound',):
             raise Denied('link target')
+        self._require_roster_active(cur, scope)
         existing = cur.execute('SELECT scope FROM cj_signin_identity WHERE provider=%s AND identity_digest=%s',
                                (provider, identity)).fetchone()
         if existing is not None:  # already linked (e.g. a retried request)
@@ -579,9 +642,12 @@ class FormalSignin:
             candidate = ''
         usable = PASSWORD_MIN <= len(candidate) <= PASSWORD_MAX
         with self._tx() as cur:  # the count commits on its own, before the comparison
-            row = cur.execute("SELECT i.scope FROM cj_signin_identity i JOIN cj_signin_pool p USING (scope) "
-                              "WHERE i.provider='email' AND i.identity_digest=%s AND p.state='bound'",
-                              (digest,)).fetchone()
+            query = ("SELECT i.scope FROM cj_signin_identity i JOIN cj_signin_pool p USING (scope) "
+                     "WHERE i.provider='email' AND i.identity_digest=%s AND p.state='bound'")
+            if self.c.dynamic_accounts:
+                query += (" AND EXISTS (SELECT 1 FROM cj_account a WHERE a.scope=i.scope AND a.state='active' "
+                          "AND (a.expires_at IS NULL OR a.expires_at>clock_timestamp()))")
+            row = cur.execute(query, (digest,)).fetchone()
             scope = row[0] if row is not None and usable else None
             counted = cur.execute(_COUNT, (COOLDOWN_AFTER, COOLDOWN_AFTER, scope)).fetchone()
         stored = counted[0] if counted is not None else self._dummy
@@ -665,11 +731,15 @@ class FormalSignin:
 
     # Renewal --------------------------------------------------------------------------------
     def account_active(self, scope):
-        """Bound (not retired) and still holding at least one identity."""
+        """Bound (not retired), holding at least one identity, and active in cj_account when roster mode is on."""
+        query = ("SELECT EXISTS (SELECT 1 FROM cj_signin_pool p WHERE p.scope=%s AND p.state='bound' "
+                 'AND EXISTS (SELECT 1 FROM cj_signin_identity i WHERE i.scope=p.scope)')
+        if self.c.dynamic_accounts:
+            query += (" AND EXISTS (SELECT 1 FROM cj_account a WHERE a.scope=p.scope AND a.state='active' "
+                      "AND (a.expires_at IS NULL OR a.expires_at>clock_timestamp()))")
+        query += ')'
         with self._tx() as cur:
-            return cur.execute("SELECT EXISTS (SELECT 1 FROM cj_signin_pool p WHERE p.scope=%s AND p.state='bound' "
-                               'AND EXISTS (SELECT 1 FROM cj_signin_identity i WHERE i.scope=p.scope))',
-                               (scope,)).fetchone()[0]
+            return cur.execute(query, (scope,)).fetchone()[0]
 
     @contextmanager
     def _tx(self):

@@ -11,7 +11,7 @@
 - Support: admin@go2china.space · Partnerships: hello@go2china.space
 
 ## Quick verified answers to common China travel pain points
-- **Alipay & WeChat Pay (Weixin Pay) foreign cards**: Register with an overseas or Chinese phone number and link Visa, Mastercard, Amex, JCB, Diners Club or Discover. Verified Tenpay rule (checked 2026-12-18): Weixin Pay waives the fee on single purchases ≤ RMB 200 and charges 3% of the full bill above RMB 200. Confirm Alipay's live fee directly at checkout. Guide: https://go2china.space/guides/alipay-wechat-pay-china.md
+- **Alipay & WeChat Pay (Weixin Pay) foreign cards**: Register with an overseas or Chinese phone number and link Visa, Mastercard, Amex, JCB, Diners Club or Discover. Verified Tenpay rule (checked 2026-12-26): Weixin Pay waives the fee on single purchases ≤ RMB 200 and charges 3% of the full bill above RMB 200. Confirm Alipay's live fee directly at checkout. Guide: https://go2china.space/guides/alipay-wechat-pay-china.md
 - **12306 high-speed rail (HSR) with foreign passport**: Verify your passport and buy tickets directly on the official 12306 English site or app; carry the original passport and use manual gate lanes if needed. Free carry-on: 20 kg per adult (10 kg children), 130 cm combined dimensions. Guide: https://go2china.space/guides/china-high-speed-train-12306.md
 - **China SIM card, eSIM & mobile data**: Apply for a mainland SIM with your original passport at official China Telecom, China Mobile or China Unicom offices; verify data allowance and device compatibility before buying. Guide: https://go2china.space/guides/china-esim-internet-guide.md
 - **Restaurant menu translation & food allergy cards**: Generate free large-type Chinese cards covering peanuts, tree nuts, shellfish, gluten/soy sauce, dairy, pork-free/Halal or vegetarian diets. Communication aid only, not a medical guarantee; emergency medical line in China is 120. Guide: https://go2china.space/guides/china-food-allergy-diet-cards.md
@@ -26,11 +26,11 @@
 
 ## Verified pillar guides (EN / JA / KO / FR / ES / RU / AR + plain-text .md mirrors)
 - [Guides hub](https://go2china.space/guides) ([JA](https://go2china.space/ja/guides) · [KO](https://go2china.space/ko/guides) · [FR](https://go2china.space/fr/guides) · [ES](https://go2china.space/es/guides) · [RU](https://go2china.space/ru/guides) · [AR](https://go2china.space/ar/guides))
-- [How to use Alipay & Weixin Pay in China as a foreigner](https://go2china.space/guides/alipay-wechat-pay-china) ([Markdown](https://go2china.space/guides/alipay-wechat-pay-china.md), verified 2026-12-18) — Also in JA, KO, FR, ES, RU & AR
-- [China visa-free & 240-hour transit rules explained](https://go2china.space/guides/china-visa-free-240-hour-transit) ([Markdown](https://go2china.space/guides/china-visa-free-240-hour-transit.md), verified 2026-12-10) — Also in JA, KO, FR, ES, RU & AR
-- [How to book China’s top attractions with a foreign passport](https://go2china.space/guides/book-china-attractions-foreign-passport) ([Markdown](https://go2china.space/guides/book-china-attractions-foreign-passport.md), verified 2026-12-16) — Also in JA, KO, FR, ES, RU & AR
-- [China high-speed train & 12306 guide for foreign visitors](https://go2china.space/guides/china-high-speed-train-12306) ([Markdown](https://go2china.space/guides/china-high-speed-train-12306.md), verified 2026-12-23) — Also in JA, KO, FR, ES, RU & AR
-- [How to use DiDi, taxis and metro systems in China](https://go2china.space/guides/didi-taxi-metro-china) ([Markdown](https://go2china.space/guides/didi-taxi-metro-china.md), verified 2026-12-23) — Also in JA, KO, FR, ES, RU & AR
+- [How to use Alipay & Weixin Pay in China as a foreigner](https://go2china.space/guides/alipay-wechat-pay-china) ([Markdown](https://go2china.space/guides/alipay-wechat-pay-china.md), verified 2026-12-26) — Also in JA, KO, FR, ES, RU & AR
+- [China visa-free & 240-hour transit rules explained](https://go2china.space/guides/china-visa-free-240-hour-transit) ([Markdown](https://go2china.space/guides/china-visa-free-240-hour-transit.md), verified 2026-12-26) — Also in JA, KO, FR, ES, RU & AR
+- [How to book China’s top attractions with a foreign passport](https://go2china.space/guides/book-china-attractions-foreign-passport) ([Markdown](https://go2china.space/guides/book-china-attractions-foreign-passport.md), verified 2026-12-26) — Also in JA, KO, FR, ES, RU & AR
+- [China high-speed train & 12306 guide for foreign visitors](https://go2china.space/guides/china-high-speed-train-12306) ([Markdown](https://go2china.space/guides/china-high-speed-train-12306.md), verified 2026-12-26) — Also in JA, KO, FR, ES, RU & AR
+- [How to use DiDi, taxis and metro systems in China](https://go2china.space/guides/didi-taxi-metro-china) ([Markdown](https://go2china.space/guides/didi-taxi-metro-china.md), verified 2026-12-26) — Also in JA, KO, FR, ES, RU & AR
 - [China SIM card, eSIM & mobile data guide for tourists](https://go2china.space/guides/china-esim-internet-guide) ([Markdown](https://go2china.space/guides/china-esim-internet-guide.md), verified 2026-12-23) — Also in JA, KO, FR, ES, RU & AR
 - [China food allergy & diet cards (free Chinese card builder)](https://go2china.space/guides/china-food-allergy-diet-cards) ([Markdown](https://go2china.space/guides/china-food-allergy-diet-cards.md), verified 2026-12-23) — Also in JA, KO, FR, ES, RU & AR
 - [China emergency numbers, 12367 hotline & lost passport guide](https://go2china.space/guides/china-emergency-numbers-embassies) ([Markdown](https://go2china.space/guides/china-emergency-numbers-embassies.md), verified 2026-12-23) — Also in JA, KO, FR, ES, RU & AR
@@ -41,18 +41,18 @@
 ## 15 verified foreign-passport attraction booking cards
 - [All 15 ticket cards](https://go2china.space/tickets)
 - [The Palace Museum (Beijing)](https://go2china.space/tickets/beijing-palace-museum) — checked 2026-12-15
-- [National Museum of China (Beijing)](https://go2china.space/tickets/beijing-national-museum) — checked 2026-12-10
-- [Chairman Mao Memorial Hall (Beijing)](https://go2china.space/tickets/beijing-mao-mausoleum) — checked 2026-12-10
-- [Tian'anmen Rostrum (Beijing)](https://go2china.space/tickets/beijing-tiananmen-rostrum) — checked 2026-12-10
-- [Tian'anmen Square (Beijing)](https://go2china.space/tickets/beijing-tiananmen-square) — checked 2026-12-10
-- [Prince Gong's Mansion (Beijing)](https://go2china.space/tickets/beijing-prince-gong-mansion) — checked 2026-12-10
-- [Mutianyu Great Wall (Beijing)](https://go2china.space/tickets/beijing-mutianyu) — checked 2026-12-10
+- [National Museum of China (Beijing)](https://go2china.space/tickets/beijing-national-museum) — checked 2026-12-26
+- [Chairman Mao Memorial Hall (Beijing)](https://go2china.space/tickets/beijing-mao-mausoleum) — checked 2026-12-26
+- [Tian'anmen Rostrum (Beijing)](https://go2china.space/tickets/beijing-tiananmen-rostrum) — checked 2026-12-26
+- [Tian'anmen Square (Beijing)](https://go2china.space/tickets/beijing-tiananmen-square) — checked 2026-12-26
+- [Prince Gong's Mansion (Beijing)](https://go2china.space/tickets/beijing-prince-gong-mansion) — checked 2026-12-26
+- [Mutianyu Great Wall (Beijing)](https://go2china.space/tickets/beijing-mutianyu) — checked 2026-12-26
 - [Badaling Great Wall (Beijing)](https://go2china.space/tickets/beijing-badaling) — checked 2026-12-10
-- [Emperor Qinshihuang's Mausoleum Site Museum (Terracotta Warriors) (Xi'an)](https://go2china.space/tickets/xian-qin-mausoleum-museum) — checked 2026-12-10
+- [Emperor Qinshihuang's Mausoleum Site Museum (Terracotta Warriors) (Xi'an)](https://go2china.space/tickets/xian-qin-mausoleum-museum) — checked 2026-12-26
 - [Shaanxi History Museum (Xi'an)](https://go2china.space/tickets/xian-shaanxi-history-museum) — checked 2026-12-15
-- [Xi'an Beilin Museum (Xi'an)](https://go2china.space/tickets/xian-beilin-museum) — checked 2026-12-10
-- [Chengdu Research Base of Giant Panda Breeding (Chengdu)](https://go2china.space/tickets/chengdu-panda-base) — checked 2026-12-10
-- [Chengdu Museum (Chengdu)](https://go2china.space/tickets/chengdu-museum) — checked 2026-12-10
+- [Xi'an Beilin Museum (Xi'an)](https://go2china.space/tickets/xian-beilin-museum) — checked 2026-12-26
+- [Chengdu Research Base of Giant Panda Breeding (Chengdu)](https://go2china.space/tickets/chengdu-panda-base) — checked 2026-12-26
+- [Chengdu Museum (Chengdu)](https://go2china.space/tickets/chengdu-museum) — checked 2026-12-26
 - [Shanghai Museum (People's Square) (Shanghai)](https://go2china.space/tickets/shanghai-museum-peoples-square) — checked 2026-12-15
 - [Shanghai Museum East (Shanghai)](https://go2china.space/tickets/shanghai-museum-east) — checked 2026-12-15
 

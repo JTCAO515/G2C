@@ -105,21 +105,23 @@ struct LioShowCardDetails: Codable, Equatable, Sendable {
         self.isCurrent = isCurrent
     }
 
-    private struct Archive: Codable {
-        let version: Int
-        let details: LioShowCardDetails?
-    }
-
     /// A missing file starts empty. A read that will authorize a replacement must also understand the archive.
     func load(requiresReadableArchive: Bool = false) throws -> LioShowCardDetails {
         guard isCurrent() else { throw CancellationError() }
+        let details = try Self.readFromDisk(in: directory, requiresReadableArchive: requiresReadableArchive)
+        LioTravelProfileStore.shared.didReadShowCard(details, directory: directory)
+        return details
+    }
+
+    nonisolated static func readFromDisk(in directory: URL, requiresReadableArchive: Bool = false) throws -> LioShowCardDetails {
+        let file = directory.appendingPathComponent(Self.fileName)
         let data: Data
         do {
             data = try Data(contentsOf: file)
         } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
             return LioShowCardDetails()
         }
-        guard let archive = try? JSONDecoder().decode(Archive.self, from: data), archive.version == 1,
+        guard let archive = try? JSONDecoder().decode(LioShowCardDiskArchive.self, from: data), archive.version == 1,
               let details = archive.details else {
             if requiresReadableArchive { throw CocoaError(.fileReadCorruptFile) }
             return LioShowCardDetails()
@@ -135,12 +137,13 @@ struct LioShowCardDetails: Codable, Equatable, Sendable {
         var attributes = URLResourceValues()
         attributes.isExcludedFromBackup = true
         try storedDirectory.setResourceValues(attributes)
-        let data = try JSONEncoder().encode(Archive(version: 1, details: details))
+        let data = try JSONEncoder().encode(LioShowCardDiskArchive(version: 1, details: details))
         #if os(iOS)
         try data.write(to: file, options: [.atomic, .completeFileProtection])
         #else
         try data.write(to: file, options: .atomic)
         #endif
+        LioTravelProfileStore.shared.didWriteShowCard(details, directory: directory)
     }
 
     func clear() throws {
@@ -148,7 +151,18 @@ struct LioShowCardDetails: Codable, Equatable, Sendable {
         do {
             try FileManager.default.removeItem(at: file)
         } catch let error as CocoaError where error.code == .fileNoSuchFile {
+            LioTravelProfileStore.shared.didWriteShowCard(LioShowCardDetails(), directory: directory)
             return
         }
+        LioTravelProfileStore.shared.didWriteShowCard(LioShowCardDetails(), directory: directory)
     }
+
+    public static func invalidateMemoryCache() {
+        LioTravelProfileStore.shared.invalidateShowCards()
+    }
+}
+
+private struct LioShowCardDiskArchive: Codable, Sendable {
+    let version: Int
+    let details: LioShowCardDetails?
 }

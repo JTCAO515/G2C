@@ -80,12 +80,15 @@ struct LioTodayMapCard: View {
                         .font(.subheadline)
                         .foregroundStyle(LioTheme.inkSecondary)
                 }
-                LioMapKitTripLayer()
-                    .content(scene: LioTripMapScene(map.today, language: language), selectedID: nil) { _ in }
-                    .frame(height: min(mapHeight, 240))
-                    .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
+                let height = min(mapHeight, 240)
+                LioTripMapSnapshotView(
+                    scene: LioTripMapScene(map.today, language: language),
+                    defaultHeight: height
+                )
+                .frame(height: height)
+                .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
             }
             .padding(LioTheme.Spacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)

@@ -926,12 +926,7 @@ enum LioMeUnderstanding {
 
     /// `2026-12-15 14:32`, in the device's time zone.
     static func timestamp(_ date: Date, timeZone: TimeZone = .current) -> String {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.calendar = Calendar(identifier: .gregorian)
-        formatter.timeZone = timeZone
-        formatter.dateFormat = "yyyy-MM-dd HH:mm"
-        return formatter.string(from: date)
+        LioCachedFormatters.formatTimestamp(date, timeZone: timeZone)
     }
 
     static func birthComponents(_ value: String) -> (year: Int, month: Int)? {

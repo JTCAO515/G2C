@@ -3,7 +3,7 @@
 > 検証済み15施設の事前予約開始日・北京時間の発売時刻・休館日・パスポート対応状況を一覧で解説します。
 
 - Canonical HTML: https://go2china.space/ja/guides/book-china-attractions-foreign-passport
-- 最終確認日: 2026-12-16
+- 最終確認日: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -62,7 +62,7 @@ _主要施設の公式予約ルール（時刻は北京時間 UTC+8、日本は+
 
 ### 兵馬俑と成都パンダ基地の1日入場上限は？
 
-公式データ上、兵馬俑は1日6.5万人、成都パンダ基地は1日8.5万人で上限到達時に販売終了となります。
+公式データ上、兵馬俑は1日6.5万人、成都パンダ基地は1日8万人で上限到達時に販売終了となります。
 
 ### WeChatがなくても成都博物館を予約できますか？
 

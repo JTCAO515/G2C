@@ -15,7 +15,7 @@ import json
 import logging
 
 from .lio_harness import tools
-from .lio_harness.data import DriverCard, Source, StepsCard, ToolResult
+from .lio_harness.data import DriverCard, DualFormResult, Source, StepsCard, ToolResult
 from .lio_harness.switch import tool_enabled
 
 _audit = logging.getLogger('cj_usage.audit')
@@ -157,7 +157,22 @@ def _local(name, arguments, run):
     return ToolResult(tools.SHOW_CARD_MADE, show=(card,))
 
 
-def call(name, arguments, ctx):
+def build_dual_form(name, registration, body, *, ok=True, sources=(), show=(), sent=True):
+    """Wrap a host tool result into a `DualFormResult` keeping full `body` as code-side `evidence` and stripping
+    verbose internal metadata from `model_summary` (preserving `provider_id` and coordinates for `place` lookups)."""
+    from cj_usage.authorization_budget import canonical
+    compact = tools._strip_for_summary(body, keep_coordinates=(registration == 'place'))
+    return DualFormResult(
+        evidence=body,
+        model_summary=canonical(compact).decode(),
+        ok=ok,
+        sources=sources,
+        show=show,
+        sent=sent,
+    )
+
+
+def call(name, arguments, ctx, *, dual_form=False):
     """Run the call `name(arguments)`; `arguments` is what `tools.parse` returned for it."""
     from cj_agent.provider import ProviderFailed, ProviderUnknown
     from cj_message.lio_context import LioToolProgress
@@ -229,6 +244,8 @@ def call(name, arguments, ctx):
     next_step = _next_step(name, registration, data)
     if next_step is not None:
         body['next_step'] = next_step
+    if dual_form:
+        return build_dual_form(name, registration, body, ok=True, sources=sources, show=show)
     return ToolResult(canonical(body).decode(), sources=sources, show=show)
 
 

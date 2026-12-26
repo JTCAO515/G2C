@@ -1174,7 +1174,7 @@ public struct LioHome<MenuContent: View>: View {
     private var chat: some View {
         let pending = conversation.pending
         let latest = conversation.turns.last
-        let headerTopMargin = LioGlassMetrics.portrait + LioTheme.Spacing.xs
+        let headerTopMargin = LioGlassMetrics.portrait + LioGlassMetrics.headerBottomSpacing
         return ScrollViewReader { scroll in
             VStack(spacing: 0) {
                 ZStack(alignment: .top) {
@@ -1483,7 +1483,7 @@ public struct LioHome<MenuContent: View>: View {
             .frame(height: LioGlassMetrics.portrait)
         }
         .padding(.horizontal, LioGlassMetrics.edge)
-        .padding(.bottom, LioTheme.Spacing.xs)
+        .padding(.bottom, LioGlassMetrics.headerBottomSpacing)
         .lioFloatingGroup()
     }
 
@@ -2848,21 +2848,40 @@ private struct LioTripHomeTab: View {
     }
 }
 
-/// Frameless top status-bar veil so scrolling text softens gently behind the clock/signal
-/// without adding a solid white strip or border (Option A floating header, Wave U2).
+/// Frameless top header veil covering the status bar and floating header controls so scrolled
+/// chat footers and text dissolve cleanly behind the settings button and Lio avatar without
+/// overlapping text or adding a hard strip/border (Light/Dark + Reduce Transparency aware).
 private struct LioStatusBarSoftener: View {
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.lioAskLioCanvas) private var askLioCanvas
+
     var body: some View {
-        LinearGradient(
-            stops: [
-                .init(color: LioGlassPalette.canvasBase.opacity(0.58), location: 0),
-                .init(color: LioGlassPalette.canvasBase.opacity(0.24), location: 0.55),
-                .init(color: .clear, location: 1)
-            ],
-            startPoint: .top,
-            endPoint: .bottom
-        )
-        .frame(height: 72)
-        .ignoresSafeArea(edges: .top)
+        let veil = askLioCanvas ? LioGlassPalette.headerVeil : LioTheme.paper
+        let topOpacity: Double = reduceTransparency ? 1.0 : 0.96
+        let controlBottomOpacity: Double = reduceTransparency ? 0.95 : 0.86
+        let portraitBottomOpacity: Double = reduceTransparency ? 0.68 : 0.52
+        let marginTailOpacity: Double = reduceTransparency ? 0.22 : 0.14
+
+        VStack(spacing: 0) {
+            // Single-layer veil from the top edge of the screen through the upper header controls
+            // (no double-compositing seam at the safe-area boundary).
+            Color.clear
+                .frame(height: LioGlassMetrics.headerVeilSolidBand)
+                .background(veil.opacity(topOpacity), ignoresSafeAreaEdges: .top)
+            LinearGradient(
+                stops: [
+                    .init(color: veil.opacity(topOpacity), location: 0.0),
+                    .init(color: veil.opacity(controlBottomOpacity), location: 0.30),
+                    .init(color: veil.opacity(portraitBottomOpacity), location: 0.55),
+                    .init(color: veil.opacity(marginTailOpacity), location: 0.80),
+                    .init(color: .clear, location: 1.0)
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .frame(height: LioGlassMetrics.headerVeilFadeBand)
+        }
+        .frame(maxWidth: .infinity)
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }

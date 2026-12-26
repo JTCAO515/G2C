@@ -130,9 +130,9 @@ extension LioRichItinerary {
 /// Plans the user saved on this device (#1453), newest first, in the signed-in account's message folder.
 /// One file per account; account cleanup removes it. A newer version of a trip replaces the older copy.
 @MainActor public struct LioSavedPlans {
-    public static let directoryName = "saved-plans"
-    public static let fileName = "saved-plans.json"
-    static let maximumCount = 50
+    nonisolated public static let directoryName = "saved-plans"
+    nonisolated public static let fileName = "saved-plans.json"
+    nonisolated static let maximumCount = 50
 
     public static func storageDirectory(inMessageDirectory directory: URL) -> URL {
         directory.appendingPathComponent(directoryName, isDirectory: true)
@@ -151,95 +151,25 @@ extension LioRichItinerary {
 
     var current: Bool { isCurrent() }
 
-    /// v1 (#1453): the summary only. Read so nothing saved earlier is lost; its places are unconfirmed.
-    private struct RecordV1: Codable {
-        struct Plan: Codable {
-            let tripID: String
-            let tripVersion: Int64
-            let title: String
-            let startDate: String?
-            let undated: Bool
-            let days: [LioPlanSummary.Day]
-        }
-        let savedAt: Date
-        let plan: Plan
-    }
-    /// v2 (#1723): the whole trip, in the roadbook copy's place, stop and day encoding.
-    private struct Record: Codable {
-        struct Trip: Codable {
-            let title: String
-            let undated: Bool
-            let days: [LioRoadbookArchive.Day]
-            let lodgingArea: String
-            let hotels: [LioRoadbookArchive.Hotel]
-        }
-        let savedAt: Date
-        let tripID: String
-        let tripVersion: Int64
-        let source: LioPlanSummary.Source
-        let startDate: String?
-        let trip: Trip
-        /// #2010: absent in every file written before, and left out when the plan has none, so such a file is
-        /// byte-for-byte what it was. Read on its own: a damaged value costs the label, never the trip.
-        let memoryUsed: LenientMemoryUsed?
-
-        init(savedAt: Date, plan: LioPlanSummary) {
-            self.savedAt = savedAt
-            memoryUsed = plan.memoryUsed.map { LenientMemoryUsed(value: MemoryUsedRecord($0)) }
-            tripID = plan.tripID; tripVersion = plan.tripVersion; source = plan.source; startDate = plan.startDate
-            let itinerary = plan.itinerary
-            trip = Trip(title: itinerary.title, undated: itinerary.undated, days: LioRoadbookArchive.days(itinerary),
-                        lodgingArea: itinerary.lodgingArea, hotels: LioRoadbookArchive.hotels(itinerary))
-        }
-
-        func plan() throws -> LioPlanSummary {
-            guard !tripID.isEmpty else { throw LioRoadbookArchive.Failure.invalidValue }
-            var plan = LioPlanSummary(tripID: tripID, tripVersion: tripVersion, source: source, startDate: startDate,
-                                      itinerary: try LioRoadbookArchive.itinerary(title: trip.title, undated: trip.undated,
-                                                                                  days: trip.days, lodgingArea: trip.lodgingArea,
-                                                                                  hotels: trip.hotels))
-            plan.memoryUsed = memoryUsed?.value?.memoryUsed
-            return plan
-        }
-    }
-    /// #2010: the stored form of `LioPlanSummary.memoryUsed`. Read again through the wire's rules, so a file edited
-    /// by hand (or from a newer app) cannot put a longer list or a bad id on the screen.
-    private struct MemoryUsedRecord: Codable {
-        struct Item: Codable { let itemID: String; let title: String }
-        let items: [Item]
-        let total: Int
-
-        init(_ used: LioTimelineWire.MemoryUsed) {
-            items = used.items.map { Item(itemID: $0.itemID, title: $0.title) }
-            total = used.total
-        }
-
-        var memoryUsed: LioTimelineWire.MemoryUsed? {
-            LioTimelineWire.MemoryUsed.validated(items.map { .init(itemID: $0.itemID, title: $0.title) }, total: total)
-        }
-    }
-    private struct LenientMemoryUsed: Codable {
-        let value: MemoryUsedRecord?
-        init(value: MemoryUsedRecord?) { self.value = value }
-        init(from decoder: Decoder) throws { value = try? MemoryUsedRecord(from: decoder) }
-        func encode(to encoder: Encoder) throws { try value?.encode(to: encoder) }
-    }
-    private struct Header: Codable { let version: Int }
-    private struct ArchiveV1: Codable { let version: Int; let records: [RecordV1] }
-    /// A record that cannot be read is skipped rather than hiding every other saved trip.
-    private struct Lenient<Value: Decodable>: Decodable {
-        let value: Value?
-        init(from decoder: Decoder) throws { value = try? Value(from: decoder) }
-    }
-    private struct ArchiveV2Read: Decodable { let version: Int; let records: [Lenient<Record>] }
-    private struct Archive: Encodable { let version: Int; let records: [Record] }
-    static let currentVersion = 2
+    nonisolated static let currentVersion = 2
 
     /// The file was written by a newer app (a version this build does not know). It is never rewritten:
     /// reading throws this, so saving and removing stop before they write, and the newer trips stay on disk.
-    struct UnsupportedVersion: Error, Equatable { let version: Int }
+    struct UnsupportedVersion: Error, Equatable, Sendable { let version: Int }
 
-    func load() throws -> [LioPlanSummary] { try records().map(\.plan) }
+    func load() throws -> [LioPlanSummary] {
+        let plans = try records().map(\.plan)
+        LioTravelProfileStore.shared.didReadSavedPlans(plans, directory: directory)
+        return plans
+    }
+
+    nonisolated static func readFromDisk(in directory: URL) throws -> [LioPlanSummary] {
+        try LioSavedPlansDiskReader.records(in: directory, requireIntact: false).map(\.plan)
+    }
+
+    public static func invalidateMemoryCache() {
+        LioTravelProfileStore.shared.invalidateSavedPlans()
+    }
 
     /// Keeps one copy per trip, the highest version; an older version never replaces a newer one.
     func save(_ plan: LioPlanSummary, at date: Date = Date()) throws {
@@ -315,6 +245,114 @@ extension LioRichItinerary {
 
     private func records(requireIntact: Bool = false) throws -> [(savedAt: Date, plan: LioPlanSummary)] {
         guard isCurrent() else { throw CancellationError() }
+        return try LioSavedPlansDiskReader.records(in: directory, requireIntact: requireIntact)
+    }
+
+    private func write(_ records: [(savedAt: Date, plan: LioPlanSummary)], willWrite: () -> Void = {}) throws {
+        guard isCurrent() else { throw CancellationError() }
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
+                                                attributes: [.posixPermissions: 0o700])
+        var storedDirectory = directory
+        var attributes = URLResourceValues()
+        attributes.isExcludedFromBackup = true
+        try storedDirectory.setResourceValues(attributes)
+        let data = try JSONEncoder().encode(LioSavedPlansDiskReader.Archive(
+            version: Self.currentVersion,
+            records: records.map { LioSavedPlansDiskReader.Record(savedAt: $0.savedAt, plan: $0.plan) }
+        ))
+        willWrite()
+        #if os(iOS)
+        try data.write(to: file, options: [.atomic, .completeFileProtection])
+        #else
+        try data.write(to: file, options: .atomic)
+        #endif
+        LioTravelProfileStore.shared.didWriteSavedPlans(records.map(\.plan), directory: directory)
+    }
+}
+
+private enum LioSavedPlansDiskReader {
+    struct RecordV1: Codable {
+        struct Plan: Codable {
+            let tripID: String
+            let tripVersion: Int64
+            let title: String
+            let startDate: String?
+            let undated: Bool
+            let days: [LioPlanSummary.Day]
+        }
+        let savedAt: Date
+        let plan: Plan
+    }
+
+    struct Record: Codable {
+        struct Trip: Codable {
+            let title: String
+            let undated: Bool
+            let days: [LioRoadbookArchive.Day]
+            let lodgingArea: String
+            let hotels: [LioRoadbookArchive.Hotel]
+        }
+        let savedAt: Date
+        let tripID: String
+        let tripVersion: Int64
+        let source: LioPlanSummary.Source
+        let startDate: String?
+        let trip: Trip
+        let memoryUsed: LenientMemoryUsed?
+
+        init(savedAt: Date, plan: LioPlanSummary) {
+            self.savedAt = savedAt
+            memoryUsed = plan.memoryUsed.map { LenientMemoryUsed(value: MemoryUsedRecord($0)) }
+            tripID = plan.tripID; tripVersion = plan.tripVersion; source = plan.source; startDate = plan.startDate
+            let itinerary = plan.itinerary
+            trip = Trip(title: itinerary.title, undated: itinerary.undated, days: LioRoadbookArchive.days(itinerary),
+                        lodgingArea: itinerary.lodgingArea, hotels: LioRoadbookArchive.hotels(itinerary))
+        }
+
+        func plan() throws -> LioPlanSummary {
+            guard !tripID.isEmpty else { throw LioRoadbookArchive.Failure.invalidValue }
+            var plan = LioPlanSummary(tripID: tripID, tripVersion: tripVersion, source: source, startDate: startDate,
+                                      itinerary: try LioRoadbookArchive.itinerary(title: trip.title, undated: trip.undated,
+                                                                                  days: trip.days, lodgingArea: trip.lodgingArea,
+                                                                                  hotels: trip.hotels))
+            plan.memoryUsed = memoryUsed?.value?.memoryUsed
+            return plan
+        }
+    }
+
+    struct MemoryUsedRecord: Codable {
+        struct Item: Codable { let itemID: String; let title: String }
+        let items: [Item]
+        let total: Int
+
+        init(_ used: LioTimelineWire.MemoryUsed) {
+            items = used.items.map { Item(itemID: $0.itemID, title: $0.title) }
+            total = used.total
+        }
+
+        var memoryUsed: LioTimelineWire.MemoryUsed? {
+            LioTimelineWire.MemoryUsed.validated(items.map { .init(itemID: $0.itemID, title: $0.title) }, total: total)
+        }
+    }
+
+    struct LenientMemoryUsed: Codable {
+        let value: MemoryUsedRecord?
+        init(value: MemoryUsedRecord?) { self.value = value }
+        init(from decoder: Decoder) throws { value = try? MemoryUsedRecord(from: decoder) }
+        func encode(to encoder: Encoder) throws { try value?.encode(to: encoder) }
+    }
+
+    struct Header: Codable { let version: Int }
+    struct ArchiveV1: Codable { let version: Int; let records: [RecordV1] }
+    struct Lenient<Value: Decodable>: Decodable {
+        let value: Value?
+        init(from decoder: Decoder) throws { value = try? Value(from: decoder) }
+    }
+    struct ArchiveV2Read: Decodable { let version: Int; let records: [Lenient<Record>] }
+    struct Archive: Encodable { let version: Int; let records: [Record] }
+
+    static func records(in directory: URL, requireIntact: Bool) throws -> [(savedAt: Date, plan: LioPlanSummary)] {
+        let file = directory.appendingPathComponent(LioSavedPlans.fileName)
         let data: Data
         do {
             data = try Data(contentsOf: file)
@@ -330,7 +368,7 @@ extension LioRichItinerary {
                 return (record.savedAt, LioPlanSummary(tripID: plan.tripID, tripVersion: plan.tripVersion, title: plan.title,
                                                        startDate: plan.startDate, undated: plan.undated, days: plan.days))
             }
-        case Self.currentVersion:
+        case LioSavedPlans.currentVersion:
             let entries = try decoder.decode(ArchiveV2Read.self, from: data).records
             found = entries.compactMap { entry in
                 guard let record = entry.value, let plan = try? record.plan() else { return nil }
@@ -339,7 +377,7 @@ extension LioRichItinerary {
             // A place edit must not drop an unrelated record that the list skipped.
             if requireIntact && found.count != entries.count { throw LioRoadbookArchive.Failure.invalidValue }
         case let unknown:
-            throw UnsupportedVersion(version: unknown)
+            throw LioSavedPlans.UnsupportedVersion(version: unknown)
         }
         // One copy per trip, the highest version (newest saved on a tie).
         var best: [String: (savedAt: Date, plan: LioPlanSummary)] = [:]
@@ -350,24 +388,6 @@ extension LioRichItinerary {
         }
         if requireIntact && best.count != found.count { throw LioRoadbookArchive.Failure.invalidValue }
         return best.values.sorted { $0.savedAt != $1.savedAt ? $0.savedAt > $1.savedAt : $0.plan.tripID < $1.plan.tripID }
-    }
-
-    private func write(_ records: [(savedAt: Date, plan: LioPlanSummary)], willWrite: () -> Void = {}) throws {
-        guard isCurrent() else { throw CancellationError() }
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
-                                                attributes: [.posixPermissions: 0o700])
-        var storedDirectory = directory
-        var attributes = URLResourceValues()
-        attributes.isExcludedFromBackup = true
-        try storedDirectory.setResourceValues(attributes)
-        let data = try JSONEncoder().encode(Archive(version: Self.currentVersion,
-                                                                records: records.map { Record(savedAt: $0.savedAt, plan: $0.plan) }))
-        willWrite()
-        #if os(iOS)
-        try data.write(to: file, options: [.atomic, .completeFileProtection])
-        #else
-        try data.write(to: file, options: .atomic)
-        #endif
     }
 }
 

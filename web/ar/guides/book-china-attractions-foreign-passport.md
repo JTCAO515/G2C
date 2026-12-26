@@ -3,7 +3,7 @@
 > نوافذ الحجز الرسمية بتوقيت بكين (UTC+8) وإغلاقات الاثنين/الثلاثاء لـ 15 موقعاً موثقاً.
 
 - Canonical HTML: https://go2china.space/ar/guides/book-china-attractions-foreign-passport
-- آخر تحقق: 2026-12-16
+- آخر تحقق: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -54,7 +54,7 @@ _قواعد الحجز الموثقة (توقيت بكين، UTC+8)_
 
 ### كم الطاقة الاستيعابية اليومية لتيراكوتا وقاعدة الباندا؟
 
-65,000 زائر يومياً لتيراكوتا و85,000 زائر يومياً لقاعدة الباندا في تشنغدو.
+65,000 زائر يومياً لتيراكوتا و80,000 زائر يومياً لقاعدة الباندا في تشنغدو.
 
 ### هل يمكن الحجز في متحف تشنغدو دون WeChat؟
 

@@ -3,7 +3,7 @@
 > Exact advance booking windows, Beijing-time drop hours, weekly closures and passport acceptance across 15 verified museums, walls and heritage sites.
 
 - Canonical HTML: https://go2china.space/guides/book-china-attractions-foreign-passport
-- Last verified: 2026-12-16
+- Last verified: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -66,7 +66,7 @@ No. The Palace Museum sells no same-day tickets and does not authorize third-par
 
 ### What is the daily visitor cap at Terracotta Warriors and Chengdu Panda Base?
 
-Verified limits state 65,000 visitors per day at Emperor Qinshihuang’s Mausoleum Site Museum (Terracotta Warriors) and 85,000 visitors per day at Chengdu Panda Base.
+Verified limits state 65,000 visitors per day at Emperor Qinshihuang’s Mausoleum Site Museum (Terracotta Warriors) and 80,000 visitors per day at Chengdu Panda Base.
 
 ### Can visitors over 60 skip booking at Chengdu Panda Base or Chengdu Museum?
 

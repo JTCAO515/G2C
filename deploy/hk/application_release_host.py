@@ -306,13 +306,13 @@ def main(argv=None):
 
     def configuration(image, role):
         program = (
-            "import json;from deploy.hk.configuration import Runtime,load_secret_environment;load_secret_environment("
+            "import json;from deploy.hk import configuration as c;c.load_secret_environment("
             + repr(role)
-            + ");r=Runtime.load('/tmp/release-config',worker="
+            + ");r=c.Runtime.load('/tmp/release-config',worker="
             + repr(role == "worker")
             + ");print(json.dumps(dict(status='CONFIGURATION_VALID',role="
             + repr(role)
-            + ",demo_subjects=len(r.demo_subjects))));r.close()"
+            + ",demo_subjects=len(r.demo_subjects),account_roster=bool(getattr(c,'account_roster_enabled',lambda:False)()))));r.close()"
         )
         reply = json.loads(
             command(
@@ -341,12 +341,15 @@ def main(argv=None):
         )
         if (
             type(reply) is not dict
-            or set(reply) != {"status", "role", "demo_subjects"}
+            or set(reply) != {"status", "role", "demo_subjects", "account_roster"}
             or reply["status"] != "CONFIGURATION_VALID"
             or (reply["role"] != role)
             or (type(reply["demo_subjects"]) is not int)
+            or (type(reply["account_roster"]) is not bool)
             # Same bound as deploy/hk/configuration.py MAX_DEMO_SUBJECTS (#1749); a test keeps them equal.
-            or (not 1 <= reply["demo_subjects"] <= 256)
+            # #2563 (ADR-0019): lifted only when CJ_ACCOUNT_ROSTER_ENABLED=on.
+            or (not reply["account_roster"] and not 1 <= reply["demo_subjects"] <= 256)
+            or (reply["account_roster"] and reply["demo_subjects"] < 0)
         ):
             raise ValueError("actual role configuration qualification required")
 

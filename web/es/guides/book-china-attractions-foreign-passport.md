@@ -3,7 +3,7 @@
 > Ventanas exactas de salida en hora de Pekín (UTC+8), cierres de lunes/martes y reglas de pasaporte en 15 recintos verificados.
 
 - Canonical HTML: https://go2china.space/es/guides/book-china-attractions-foreign-passport
-- Última verificación: 2026-12-16
+- Última verificación: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -54,7 +54,7 @@ No, y no autoriza agentes terceros. Reserva 7 días antes a las 20:00 (Pekín) e
 
 ### ¿Cuál es el aforo diario en Terracota y Pandas?
 
-65 000 visitantes/día en los Guerreros de Terracota y 85 000/día en la Base de Pandas de Chengdu.
+65 000 visitantes/día en los Guerreros de Terracota y 80 000/día en la Base de Pandas de Chengdu.
 
 ### ¿Puedo reservar el Museo de Chengdu sin WeChat?
 

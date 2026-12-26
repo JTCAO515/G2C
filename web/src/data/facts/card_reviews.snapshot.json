@@ -9,58 +9,568 @@
       "record": "knowledge/attractions/reviews/2026-12-10.md"
     },
     {
+      "key": "attraction.booking.beijing-mao-mausoleum",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/attractions/reviews/2026-12-26.md"
+    },
+    {
+      "key": "attraction.booking.beijing-mutianyu",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/attractions/reviews/2026-12-26.md"
+    },
+    {
+      "key": "attraction.booking.beijing-national-museum",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/attractions/reviews/2026-12-26.md"
+    },
+    {
       "key": "attraction.booking.beijing-palace-museum",
       "verified_on": "2026-12-15",
       "by": "事实与工具线",
       "record": "knowledge/attractions/reviews/2026-12-15.md"
     },
     {
-      "key": "booking.passport_booking.beijing-badaling-passport",
-      "verified_on": "2026-12-16",
+      "key": "attraction.booking.beijing-prince-gong-mansion",
+      "verified_on": "2026-12-26",
       "by": "事实与工具线",
-      "record": "knowledge/visitor/reviews/2026-12-16.md"
+      "record": "knowledge/attractions/reviews/2026-12-26.md"
+    },
+    {
+      "key": "attraction.booking.beijing-tiananmen-rostrum",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/attractions/reviews/2026-12-26.md"
+    },
+    {
+      "key": "attraction.booking.beijing-tiananmen-square",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/attractions/reviews/2026-12-26.md"
+    },
+    {
+      "key": "attraction.booking.chengdu-museum",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/attractions/reviews/2026-12-26.md"
+    },
+    {
+      "key": "attraction.booking.chengdu-panda-base",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/attractions/reviews/2026-12-26.md"
+    },
+    {
+      "key": "attraction.booking.xian-beilin-museum",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/attractions/reviews/2026-12-26.md"
+    },
+    {
+      "key": "attraction.booking.xian-qin-mausoleum-museum",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/attractions/reviews/2026-12-26.md"
+    },
+    {
+      "key": "booking.passport_booking.beijing-badaling-passport",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/visitor/reviews/2026-12-26.md"
     },
     {
       "key": "booking.passport_booking.chongqing-three-gorges-passport",
-      "verified_on": "2026-12-17",
-      "by": "101 规范线",
-      "record": "knowledge/visitor/reviews/2026-12-17.md"
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/visitor/reviews/2026-12-26.md"
     },
     {
       "key": "business.trade_fair_registration.guangzhou-canton-fair-buyer-preregistration",
-      "verified_on": "2026-12-07",
-      "by": "内容 A",
-      "record": "knowledge/business/reviews/2026-12-07.md"
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/business/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.arrival_card",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.ad",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.ae",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.al",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.ar",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.at",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.au",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.ba",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.be",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.bg",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.bh",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.bn",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.br",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.by",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.ca",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.ch",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.cl",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.cy",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.cz",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.de",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.dk",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.ee",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.es",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.fi",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.fr",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.gb",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.gr",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.hr",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.hu",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.id",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.ie",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.is",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.it",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.jp",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.kg",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.kr",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.kw",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.li",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.lt",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.lu",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.lv",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.mc",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.me",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.mk",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.mt",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.mx",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.nl",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.no",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.nz",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.om",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.pe",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.pl",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.pt",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.qa",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.ro",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.rs",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.ru",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.sa",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.se",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.sg",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.si",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.sk",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.ua",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.us",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.uy",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.country.vn",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
     },
     {
       "key": "entry.cross_border_rail_immigration.xwk-co-location",
-      "verified_on": "2026-12-07",
-      "by": "内容线 C7",
-      "record": "knowledge/travel/reviews/2026-12-07.md"
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/travel/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.stay_overstay.stay-overstay",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/travel/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.transit.240h",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
     },
     {
       "key": "entry.visa_channel.guangzhou-visa-channel",
-      "verified_on": "2026-12-07",
-      "by": "内容 A",
-      "record": "knowledge/business/reviews/2026-12-07.md"
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/business/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.visa_free.brunei",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.visa_free.uk-canada",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.visa_free.unilateral",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/arrival/reviews/2026-12-26.md"
+    },
+    {
+      "key": "entry.visa_free_stay_period.visa-free-stay-periods",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/travel/reviews/2026-12-26.md"
+    },
+    {
+      "key": "payment.departure_tax_refund.departure-tax-refund",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/travel/reviews/2026-12-26.md"
+    },
+    {
+      "key": "payment.mainland-currency-exchange",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/visitor/reviews/2026-12-26.md"
     },
     {
       "key": "payment.mainland-mobile-pay-foreign-card",
-      "verified_on": "2026-12-18",
+      "verified_on": "2026-12-26",
       "by": "事实与工具线",
-      "record": "knowledge/visitor/reviews/payment/2026-12-18.md"
+      "record": "knowledge/visitor/reviews/2026-12-26.md"
+    },
+    {
+      "key": "payment.mainland-payment-options",
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/visitor/reviews/2026-12-26.md"
     },
     {
       "key": "transport.chengdu-metro-qr",
-      "verified_on": "2026-12-16",
+      "verified_on": "2026-12-26",
       "by": "事实与工具线",
-      "record": "knowledge/visitor/reviews/2026-12-16.md"
+      "record": "knowledge/visitor/reviews/2026-12-26.md"
     },
     {
       "key": "travel.rail_luggage.rail-luggage",
-      "verified_on": "2026-12-07",
-      "by": "内容线 C7",
-      "record": "knowledge/travel/reviews/2026-12-07.md"
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/travel/reviews/2026-12-26.md"
     }
   ]
 }

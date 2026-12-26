@@ -3,7 +3,7 @@
 > 검증된 15곳의 사전 예약 일수, 베이징 기준 오픈 시각, 정기 휴관 요일 및 여권 예매 안내를 한눈에 확인하세요.
 
 - Canonical HTML: https://go2china.space/ko/guides/book-china-attractions-foreign-passport
-- 최종 확인일: 2026-12-16
+- 최종 확인일: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -62,7 +62,7 @@ _주요 관광지 공식 예매 규칙 (베이징 시간 UTC+8, 한국은 +1시�
 
 ### 병마용·청두 판다기지 일일 입장 제한 인원은?
 
-공식 기준 병마용 하루 6.5만 명, 청두 판다기지 하루 8.5만 명 도달 시 판매가 종료됩니다.
+공식 기준 병마용 하루 6.5만 명, 청두 판다기지 하루 8만 명 도달 시 판매가 종료됩니다.
 
 ### 위챗이 없어도 청두박물관 예약이 되나요?
 

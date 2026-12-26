@@ -504,7 +504,7 @@ def original_model_attempts(database, scope, message_id):
             "SELECT o.attempt_id FROM cj_message_delivery d "
             "JOIN cj_run_metered_operation o ON (o.scope,o.run_id)=(d.scope,d.run_id) "
             "WHERE d.scope=%s AND d.message_id=%s AND o.kind='model' "
-            "AND ((o.registration_id='model.answer' AND o.operation_key='model.lio_discussion.0') "
+            "AND ((o.registration_id='model.answer' AND o.operation_key IN ('model.lio_discussion.0','model.lio_discussion.1')) "
             "OR (o.registration_id='model.tool_turn' AND o.operation_key ~ '^model[.]tool_turn[.][0-9]+$') "
             "OR (o.registration_id='model.draft' AND o.operation_key='model.draft'))",
             (scope, message_id),

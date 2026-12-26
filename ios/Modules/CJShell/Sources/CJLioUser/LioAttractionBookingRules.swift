@@ -37,7 +37,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://www.chnmuseum.cn/")!),
               partnerLinks: false,
               sources: [URL(string: "https://www.chnmuseum.cn/gbgg/202507/t20250725_272247.shtml")!, URL(string: "https://pcticket.chnmuseum.cn/museum-en/")!],
-              checkedOn: "2026-12-10"),
+              checkedOn: "2026-12-26"),
 
         .init(id: "beijing.mao-mausoleum",
               nameEN: "Chairman Mao Memorial Hall", nameZH: "毛主席纪念堂",
@@ -53,7 +53,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://cpc.people.com.cn/GB/143527/143528/index.html")!),
               partnerLinks: false,
               sources: [URL(string: "https://cpc.people.com.cn/GB/143527/143528/index.html")!, URL(string: "http://cpc.people.com.cn/n1/2023/1118/c143528-40121116.html")!],
-              checkedOn: "2026-12-10"),
+              checkedOn: "2026-12-26"),
 
         .init(id: "beijing.tiananmen-rostrum",
               nameEN: "Tian'anmen Rostrum", nameZH: "天安门城楼",
@@ -69,7 +69,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://www.tiananmenchenglou.com/")!),
               partnerLinks: false,
               sources: [URL(string: "https://english.beijing.gov.cn/latest/news/202509/t20250906_4192380.html")!],
-              checkedOn: "2026-12-10"),
+              checkedOn: "2026-12-26"),
 
         .init(id: "beijing.tiananmen-square",
               nameEN: "Tian'anmen Square", nameZH: "天安门广场",
@@ -85,7 +85,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://english.beijing.gov.cn/latest/news/202409/t20240923_3903395.html")!),
               partnerLinks: false,
               sources: [URL(string: "https://english.beijing.gov.cn/latest/news/202409/t20240923_3903395.html")!, URL(string: "https://tamgw.beijing.gov.cn/zhengwugongkai/tzgg/202111/t20211119_2541156.html")!],
-              checkedOn: "2026-12-10"),
+              checkedOn: "2026-12-26"),
 
         .init(id: "beijing.prince-gong-mansion",
               nameEN: "Prince Gong's Mansion", nameZH: "恭王府博物馆",
@@ -101,7 +101,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://www.pgm.org.cn/")!),
               partnerLinks: false,
               sources: [URL(string: "https://www.pgm.org.cn/")!, URL(string: "https://www.pgm.org.cn/pgm/pwfw/202307/3cbdbeee2c9d4c6584c6a8afbab7b21a.shtml")!],
-              checkedOn: "2026-12-10"),
+              checkedOn: "2026-12-26"),
 
         .init(id: "beijing.mutianyu",
               nameEN: "Mutianyu Great Wall", nameZH: "慕田峪长城",
@@ -117,7 +117,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://www.mutianyugreatwall.com/")!),
               partnerLinks: true,
               sources: [URL(string: "https://www.mutianyugreatwall.com/")!, URL(string: "https://www.mutianyugreatwall.com/cnInformation")!, URL(string: "https://www.mutianyugreatwall.com/cndetailcon3450")!],
-              checkedOn: "2026-12-10"),
+              checkedOn: "2026-12-26"),
 
         .init(id: "beijing.badaling",
               nameEN: "Badaling Great Wall", nameZH: "八达岭长城",
@@ -149,7 +149,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://www.bmy.com.cn/guide.html")!),
               partnerLinks: true,
               sources: [URL(string: "https://www.bmy.com.cn/guide.html")!, URL(string: "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html")!],
-              checkedOn: "2026-12-10"),
+              checkedOn: "2026-12-26"),
 
         .init(id: "xian.shaanxi-history-museum",
               nameEN: "Shaanxi History Museum", nameZH: "陕西历史博物馆",
@@ -181,7 +181,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://www.beilin-museum.com/")!),
               partnerLinks: false,
               sources: [URL(string: "http://www.beilin-museum.com/")!, URL(string: "https://www.beilin-museum.com/index.php?m=home&c=Lists&a=index&tid=68")!, URL(string: "https://pcticket.xablbwg.cn/museum/")!],
-              checkedOn: "2026-12-10"),
+              checkedOn: "2026-12-26"),
 
         .init(id: "chengdu.panda-base",
               nameEN: "Chengdu Research Base of Giant Panda Breeding", nameZH: "成都大熊猫繁育研究基地",
@@ -189,15 +189,15 @@ extension LioAttractionBookingRule {
               aliases: ["熊猫基地", "大熊猫基地", "成都熊猫基地", "成都大熊猫基地", "Chengdu Panda Base", "Giant Panda Base", "Panda Base"],
               requirement: .required, windowDays: 14, releaseTime: nil,
               passport: .accepted, closedWeekdays: nil, openOnPublicHolidays: false,
-              limitsEN: ["Capped at 85,000 visitors a day; tickets stop when sold out", "One ticket per person, tied to one ID"],
-              limitsZH: ["每日最大接待 8.5 万人次，当日门票售完即止", "一人一证一票"],
-              notesEN: ["Visitors aged 60 and over, and children under 6 or under 1.3 m, need no booking and enter with their ID", "Bring the original ID used for booking; passports are accepted", "The No. 6 Panda Villa area (on a trial basis) and the Panda Art Museum (for maintenance) close on Mondays, except on national public holidays", "The Panda Tower closes in bad weather"],
-              notesZH: ["60 周岁及以上老人、6 周岁或 1.3 米以下儿童免预约，凭本人证件入园", "凭预约时用的身份证件实物入园，证件含护照", "六号别墅区域试行每周一闭馆、熊猫美术馆周一闭馆维护（国家法定节假日除外）", "熊猫塔遇特殊天气暂停开放"],
+              limitsEN: ["Capped at 80,000 visitors a day; tickets stop when sold out", "One ticket per person, tied to one ID"],
+              limitsZH: ["每日最大限流 8 万人次，当日门票售完即止", "一人一证一票"],
+              notesEN: ["Visitors aged 60 and over, and children under 6 or under 1.3 m, need no booking and enter with their ID", "Bring the original ID used for booking; passports are accepted", "Some busy habitat areas close on Mondays under a trial animal-rotation scheme, and the Panda Art Museum closes on Mondays for maintenance, except on national public holidays", "The Panda Tower closes in bad weather"],
+              notesZH: ["60 周岁及以上老人、6 周岁或 1.3 米以下儿童免预约，凭本人证件入园", "凭预约时用的身份证件实物入园，证件含护照", "部分客流量较大的活动场区域试行动物轮休每周一暂停开放，熊猫美术馆周一闭馆维护（国家法定节假日除外）", "熊猫塔遇特殊天气暂停开放"],
               officialChannel: .init(nameEN: "Chengdu Panda Base", nameZH: "成都大熊猫繁育研究基地官网",
                                      url: URL(string: "https://www.panda.org.cn/")!),
               partnerLinks: true,
               sources: [URL(string: "https://www.panda.org.cn/cn/service/ticket/")!, URL(string: "https://www.panda.org.cn/cn/service/notice/")!],
-              checkedOn: "2026-12-10"),
+              checkedOn: "2026-12-26"),
 
         .init(id: "chengdu.museum",
               nameEN: "Chengdu Museum", nameZH: "成都博物馆",
@@ -213,7 +213,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://www.cdmuseum.com/zhinan/")!),
               partnerLinks: false,
               sources: [URL(string: "https://www.cdmuseum.com/zhinan/")!, URL(string: "https://www.cdmuseum.com/xinwen/202407/3690.html")!, URL(string: "https://www.cdmuseum.com/xinwen/202602/4250.html")!, URL(string: "https://www.cdmuseum.com/gonggao/202508/4061.html")!],
-              checkedOn: "2026-12-10"),
+              checkedOn: "2026-12-26"),
 
         .init(id: "shanghai.museum-peoples-square",
               nameEN: "Shanghai Museum (People's Square)", nameZH: "上海博物馆人民广场馆",

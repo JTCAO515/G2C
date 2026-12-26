@@ -26,7 +26,8 @@ from .policy_source import with_source
 from .packs import PACKS
 from .prompt import PROMPT_VERSION
 from .router import route_intent
-from .streaming import (block_ready_event, done_event, emit, streaming_policy, text_delta_event)
+from .streaming import (VERIFY_BEFORE_EMIT, block_ready_event, done_event, emit, no_think_admissible,
+                        streaming_policy, text_delta_event, turn_risk_level)
 from .switch import decision_enabled, safety_profile_enabled
 from .data import EvidenceStore, Reply, TurnResult, pick_localized
 from .verify import enforced, trace_entry, verify
@@ -97,8 +98,11 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                          trip_edit=ports.trip_edit,
                          classify_ambiguous=bool(getattr(ports, 'classify_ambiguous', False)))
     trace = dict(_trace(request, gate, route), stretch=None if state.stretch is None else state.stretch.as_trace())
-    policy = streaming_policy(route, state, gate=gate)
+    visual_in = getattr(request, 'visual_input', None)
+    policy = streaming_policy(route, state, gate=gate, visual_input=visual_in)
+    risk_level = turn_risk_level(route, state, gate=gate, visual_input=visual_in)
     trace['streaming_policy'] = policy
+    trace['risk_level'] = risk_level
     if getattr(state, 'active_decision', None) is not None:
         resolved_active, invalidated_reason = active_decision_module.resolve_active_decision(state, request)
         if invalidated_reason is not None:
@@ -145,6 +149,17 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                                         if ports.shows_cards and channel == 'fixed' and local_help_card_enabled() else None,)
                       if card is not None)
     cards, cards_dropped = collect_cards_and_dropped(request, state, route, without_domains=card_domains_to_leave_out(gate))
+    # Monotonic risk escalation after real fact cards are injected (Opus §2.3: emission mode follows injected domains).
+    post_card_policy = streaming_policy(route, state, gate=gate, cards=cards, visual_input=visual_in)
+    if post_card_policy == VERIFY_BEFORE_EMIT:
+        policy = VERIFY_BEFORE_EMIT
+    risk_level = turn_risk_level(route, state, gate=gate, cards=cards, visual_input=visual_in)
+    trace['streaming_policy'] = policy
+    trace['risk_level'] = risk_level
+    admissible_no_think = no_think_admissible(
+        route, state, gate=gate, cards=cards, visual_input=visual_in, locale=request.locale,
+    )
+    trace['no_think_admissible'] = admissible_no_think
     draft_feasibility = None
     if route.intent.key == 'trip_draft_plan':
         draft_meta = dict(adr='ADR-0014', persisted=False)
@@ -178,8 +193,15 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                 )
     else:
         resolved_prose = pre_resolved
-    context = assemble(request, state, route, ports.tools.definitions(), cards, safety_lead=bool(lead),
-                       memory_prose=resolved_prose, draft_feasibility=draft_feasibility)
+    trip_in_dynamic_tail = bool(getattr(ports, 'trip_in_dynamic_tail', False))
+    scope_epoch = getattr(ports, 'scope_epoch', None)
+    context = assemble(
+        request, state, route, ports.tools.definitions(), cards, safety_lead=bool(lead),
+        memory_prose=resolved_prose, draft_feasibility=draft_feasibility,
+        trip_in_dynamic_tail=trip_in_dynamic_tail, scope_epoch=scope_epoch,
+    )
+    if scope_epoch is not None:
+        trace['scope_epoch'] = scope_epoch
     if resolved_prose is not None:
         from ..lio_memory_prose import PROSE_VERSION
         trace['memory_prose'] = dict(
@@ -197,6 +219,8 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     from cj_message.lio_safety import no_guarantee_enabled
     from ..lio_allergy_offer import active_allergy
     protect = no_guarantee_enabled() and active_allergy(request, state)
+    from cj_agent.lio_thinking import no_think_enabled
+    no_think_on = admissible_no_think and no_think_enabled()
     attempt, effort, ran, failed, found, sources = 0, None, [], [], [], []
     evidence_store = EvidenceStore()
     if getattr(request, 'visual_input', None) is not None:
@@ -204,8 +228,16 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     made = ()  # the cards tools made in this turn (make_show_card): a retry does not make them again
     pending_phrase_hint = None
     while True:
-        draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran,
+        step_no_think = bool(no_think_on and attempt == 0)
+        draft = run_loop(context, route, ports, request, state, effort=effort, no_think=step_no_think,
+                         calls=trace['calls'], ran=ran,
                          failed=failed, found=found, evidence_store=evidence_store)
+        last_model_call = next((c for c in reversed(trace['calls']) if c.get('kind') == 'model'), None)
+        trace['thinking_mode'] = (
+            last_model_call['thinking_mode']
+            if last_model_call is not None and last_model_call.get('thinking_mode') is not None
+            else ('disabled' if step_no_think else (effort or route.intent.effort))
+        )
         # Tasting advice is out before anything weighs the draft (the checks, the retry feedback, the conservative tiers).
         stripped = strip_unsafe(draft.text, request, gate, active_allergy=protect)
         if stripped != draft.text:
