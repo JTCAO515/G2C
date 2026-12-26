@@ -32,6 +32,8 @@ import unicodedata
 import jwt
 import psycopg
 
+from .directmail import SUPPORTED_LANGUAGES as EMAIL_LANGUAGES, normalize_language as normalize_email_language
+
 PROVIDERS = ('apple', 'google')
 METHODS = ('apple', 'google', 'email', 'password')
 CODE_METHODS = ('email', 'password')  # either one opens the email-challenge route (password needs it for setup)
@@ -341,8 +343,9 @@ class FormalSignin:
     # Email code -----------------------------------------------------------------------------
     def email_challenge(self, email, language):
         """Always returns a challenge id; sends only when admitted or held, and under the per-email limits."""
-        if not any(m in self.c.methods for m in CODE_METHODS) or language not in ('en', 'zh'):
+        if not any(m in self.c.methods for m in CODE_METHODS):
             raise ValueError('method not enabled')
+        resolved_language = normalize_email_language(language)
         normalized = normalize_email(email)
         digest = self.email_digest(normalized)
         challenge_id, code = secrets.token_urlsafe(16), f'{secrets.randbelow(10**6):06d}'
@@ -350,7 +353,14 @@ class FormalSignin:
             cur.execute('SELECT pg_advisory_xact_lock(hashtextextended(%s,0))', (digest,))
             held = cur.execute("SELECT 1 FROM cj_signin_identity WHERE provider='email' AND identity_digest=%s",
                                (digest,)).fetchone() is not None
-            send = (held or self._admitted(digest)) and self._under_limit(cur, digest) and self._under_daily_mails(cur)
+            skip_reason = None
+            if not (held or self._admitted(digest)):
+                skip_reason = 'admission_' + self.c.admission
+            elif not self._under_limit(cur, digest):
+                skip_reason = 'email_rate_limit'
+            elif not self._under_daily_mails(cur):
+                skip_reason = 'daily_cap'  # _under_daily_mails already logged ACCOUNT_SIGNIN_MAIL_DAILY_CAP
+            send = skip_reason is None
             if send:
                 expires = cur.execute(
                     "INSERT INTO cj_signin_challenge(challenge_id,kind,secret_digest,email_digest,expires_at) "
@@ -358,8 +368,10 @@ class FormalSignin:
                     (challenge_id, self._secret('code', challenge_id, code), digest, VALIDITY)).fetchone()[0]
             else:  # same answer, no row: the id matches nothing, so any code for it is denied
                 expires = cur.execute('SELECT clock_timestamp()+%s', (VALIDITY,)).fetchone()[0]
+        if skip_reason is not None and skip_reason != 'daily_cap':
+            self.log('ACCOUNT_SIGNIN_MAIL_SKIPPED ' + skip_reason)
         if send:  # off the request path: the answer time must not say whether a code was sent (P2 review P2-4)
-            self._queue_send(normalized, code, language)
+            self._queue_send(normalized, code, resolved_language)
         return dict(challenge_id=challenge_id, expires_at=_iso(expires))
 
     def _queue_send(self, email, code, language):
@@ -469,7 +481,11 @@ class FormalSignin:
         challenge_id, code = secrets.token_urlsafe(16), f'{secrets.randbelow(10**6):06d}'
         cur.execute('SELECT pg_advisory_xact_lock(hashtextextended(%s,0))', (email_digest,))
         # same per-address limits as email codes (P2 review P2-5), and the same site-wide daily cap (ADR-0017)
-        if not self._under_limit(cur, email_digest) or not self._under_daily_mails(cur):
+        if not self._under_limit(cur, email_digest):
+            self.log('ACCOUNT_SIGNIN_MAIL_SKIPPED link_email_rate_limit')
+            expires = cur.execute('SELECT clock_timestamp()+%s', (VALIDITY,)).fetchone()[0]
+            return LinkRequired(challenge_id, _iso(expires)), None
+        if not self._under_daily_mails(cur):
             expires = cur.execute('SELECT clock_timestamp()+%s', (VALIDITY,)).fetchone()[0]
             return LinkRequired(challenge_id, _iso(expires)), None
         expires = cur.execute(

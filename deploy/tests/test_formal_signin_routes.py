@@ -168,7 +168,20 @@ def test_nonce_and_email_challenge_shapes(world):
                dict(version='ACCOUNT-email-challenge.1',email='Ünïcode@Example.com',language='zh'))
     assert email.status_code==202 and email.json()['challenge_id']==CHALLENGE
     assert ('email','Ünïcode@Example.com','zh') in world.core.calls
-    for bad in (dict(version='ACCOUNT-email-challenge.1',email='a@b.c',language='fr'),
+    for lang in ('en','zh','fr','ja','ru','es','ko'):
+        res=post(world.api,'/v2/account-email-challenges',
+                 dict(version='ACCOUNT-email-challenge.1',email='traveller@example.com',language=lang))
+        assert res.status_code==202 and ('email','traveller@example.com',lang) in world.core.calls
+    for raw_lang,expected_lang in (('zh-Hans','zh'),('fr-FR','fr'),('ja-JP','ja'),('de','en'),('pt-BR','en'),('zh-Hant','en')):
+        res=post(world.api,'/v2/account-email-challenges',
+                 dict(version='ACCOUNT-email-challenge.1',email='fallback@example.com',language=raw_lang))
+        assert res.status_code==202 and world.core.calls[-1]==('email','fallback@example.com',expected_lang)
+    for bad in (dict(version='ACCOUNT-email-challenge.1',email='a@b.c',language=''),
+                dict(version='ACCOUNT-email-challenge.1',email='a@b.c',language='   '),
+                dict(version='ACCOUNT-email-challenge.1',email='a@b.c',language='en\r\n'),
+                dict(version='ACCOUNT-email-challenge.1',email='a@b.c',language='a'*40),
+                dict(version='ACCOUNT-email-challenge.1',email='a@b.c',language=None),
+                dict(version='ACCOUNT-email-challenge.1',email='a@b.c',language=123),
                 dict(version='ACCOUNT-email-challenge.1',email='',language='en'),
                 dict(version='ACCOUNT-email-challenge.1',email='no-at-sign',language='en'),
                 dict(version='ACCOUNT-email-challenge.1',email='a@b@c.d',language='en'),
@@ -344,7 +357,7 @@ def test_directmail_is_built_only_behind_its_own_switch():
     with pytest.raises(ValueError):  # credentials alone send nothing: the switch is off
         formal_signin.load_worker(dict(hk,**DIRECTMAIL),connect=connect)
     signin=formal_signin.load_worker(dict(hk,CJ_FORMAL_SIGNIN_MAILER='directmail',**DIRECTMAIL),connect=connect)
-    assert type(signin.mailer) is DirectMail
+    assert type(signin.mailer) is DirectMail and callable(signin.mailer._log)
     local=keys_env(CJ_FORMAL_SIGNIN_METHODS='email')
     assert type(formal_signin.load_worker(dict(local,CJ_FORMAL_SIGNIN_MAILER='directmail',**DIRECTMAIL),
                                           connect=connect).mailer) is DirectMail

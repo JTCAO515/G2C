@@ -72,10 +72,11 @@ class Database:
 
 class Mail:
     def __init__(self):
-        self.sent, self.done = [], threading.Event()
+        self.sent, self.calls, self.done = [], [], threading.Event()
 
     def send_code(self, email, code, language):
         self.sent.append(email)
+        self.calls.append((email, code, language))
         self.done.set()
 
 
@@ -118,8 +119,93 @@ def test_mail_cap_answers_like_an_unsent_code_and_alerts():
 def test_mail_cap_is_not_counted_or_logged_for_an_address_that_gets_no_code_anyway():
     db = Database(mails_today=300)
     svc, mail, log = service(db, admission='allowlist')
-    svc.email_challenge('stranger@example.invalid', 'en')
-    assert log == [] and db.inserted == [] and not any('link_code' in s for s in db.statements)
+    answer = svc.email_challenge('stranger@example.invalid', 'en')
+    assert CHALLENGE_ID.fullmatch(answer['challenge_id'])
+    assert log == ['ACCOUNT_SIGNIN_MAIL_SKIPPED admission_allowlist']
+    assert 'ACCOUNT_SIGNIN_MAIL_DAILY_CAP' not in log
+    assert 'stranger@example.invalid' not in ' '.join(log)
+    assert db.inserted == [] and mail.sent == [] and not any('link_code' in s for s in db.statements)
+
+
+def test_skip_and_directmail_failure_logs_are_redacted_and_preserve_anti_enumeration():
+    import json
+    import httpx
+    from cj_auth.directmail import DirectMail
+
+    # closed admission skip
+    db_closed = Database()
+    svc_closed, mail_closed, log_closed = service(db_closed, admission='closed')
+    ans_closed = svc_closed.email_challenge('newcomer@example.invalid', 'fr')
+    assert CHALLENGE_ID.fullmatch(ans_closed['challenge_id']) and db_closed.inserted == [] and mail_closed.sent == []
+    assert log_closed == ['ACCOUNT_SIGNIN_MAIL_SKIPPED admission_closed']
+    assert 'newcomer@example.invalid' not in ' '.join(log_closed)
+
+    # per-email rate limit skip (email_challenge + _link_code)
+    db_rate = Database()
+    db_rate.per_email_hour = core.EMAIL_PER_HOUR
+    svc_rate, mail_rate, log_rate = service(db_rate, admission='open')
+    ans_rate = svc_rate.email_challenge('busy@example.invalid', 'ja')
+    assert CHALLENGE_ID.fullmatch(ans_rate['challenge_id']) and db_rate.inserted == [] and mail_rate.sent == []
+    assert log_rate == ['ACCOUNT_SIGNIN_MAIL_SKIPPED email_rate_limit']
+    outcome, link_code = svc_rate._link_code(db_rate.cursor(), 'apple', 'd' * 64, 'e' * 64, 'scope-1')
+    assert isinstance(outcome, LinkRequired) and link_code is None
+    assert log_rate[-1] == 'ACCOUNT_SIGNIN_MAIL_SKIPPED link_email_rate_limit'
+    assert 'busy@example.invalid' not in ' '.join(log_rate)
+
+    # DirectMail rejection logs both redacted structured DIRECTMAIL_SEND_FAILED and ACCOUNT_SIGNIN_MAIL_FAILED
+    done = threading.Event()
+    logs = []
+
+    def record(line):
+        logs.append(line)
+        if line.startswith('ACCOUNT_SIGNIN_MAIL_FAILED '):
+            done.set()
+
+    def reject(request):
+        return httpx.Response(
+            400,
+            content=b'{"Code":"InvalidToAddress","RequestId":"req-err-1","Message":"victim@example.invalid"}',
+            headers={'content-type': 'application/json'},
+        )
+
+    dm = DirectMail('fixtureKeyId0001', 'fixtureSecretValue0000000000001', 'no-reply@mail.example.test',
+                    transport=httpx.MockTransport(reject), log=record)
+    conf = Configuration(('email',), 'open', frozenset(), b'i' * 32, b'c' * 32, {})
+    svc_fail = FormalSignin(conf, Database().connect, dm, log=record)
+    ans = svc_fail.email_challenge('victim@example.invalid', 'ko')
+    assert CHALLENGE_ID.fullmatch(ans['challenge_id'])
+    assert done.wait(5)
+    assert len(logs) == 2
+    assert logs[0].startswith('DIRECTMAIL_SEND_FAILED ')
+    assert json.loads(logs[0].split(' ', 1)[1]) == dict(
+        error_type='MailRejected', http_status=400, aliyun_code='InvalidToAddress',
+        request_id='req-err-1', cause_type=None)
+    assert logs[1] == 'ACCOUNT_SIGNIN_MAIL_FAILED MailRejected'
+    combined = '\n'.join(logs)
+    for secret in ('victim@example.invalid', 'fixtureKeyId0001', 'fixtureSecretValue0000000000001'):
+        assert secret not in combined
+
+
+@pytest.mark.parametrize('raw_language,expected', [
+    ('en', 'en'), ('zh', 'zh'), ('fr', 'fr'), ('ja', 'ja'), ('ru', 'ru'), ('es', 'es'), ('ko', 'ko'),
+    ('zh-Hans', 'zh'), ('fr-FR', 'fr'), ('ko-KR', 'ko'),
+    ('de', 'en'), ('pt-BR', 'en'), ('zh-Hant', 'en'), ('unknown', 'en'),
+])
+def test_email_challenge_supports_7_languages_and_falls_back_unknown_to_en(raw_language, expected):
+    svc, mail, log = service(Database(), admission='open')
+    answer = svc.email_challenge('traveller@example.invalid', raw_language)
+    assert CHALLENGE_ID.fullmatch(answer['challenge_id'])
+    assert mail.done.wait(5)
+    assert mail.calls[-1][0] == 'traveller@example.invalid'
+    assert mail.calls[-1][2] == expected
+    assert log == []
+
+
+@pytest.mark.parametrize('bad_language', (None, 123, '', '   ', 'en\r\n', 'a' * 40))
+def test_email_challenge_rejects_malformed_language_values(bad_language):
+    svc, _, _ = service(Database(), admission='open')
+    with pytest.raises(ValueError):
+        svc.email_challenge('traveller@example.invalid', bad_language)
 
 
 def test_link_code_at_the_mail_cap_is_409_without_a_code():
