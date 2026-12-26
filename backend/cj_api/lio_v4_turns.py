@@ -93,11 +93,19 @@ class FocusRevisionConflictError(TurnEngineError):
 class CursorExpiredError(TurnEngineError):
     """Requested after_seq is older than retained cursor window -> 410 Gone."""
 
-    def __init__(self, turn_id: str, after_seq: int, min_retained_seq: int) -> None:
+    def __init__(
+        self,
+        turn_id: str,
+        after_seq: int,
+        min_retained_seq: int,
+        *,
+        memory_epoch: int | None = None,
+    ) -> None:
         super().__init__(f'cursor expired for turn {turn_id}: after_seq={after_seq}, min={min_retained_seq}')
         self.turn_id = turn_id
         self.after_seq = after_seq
         self.min_retained_seq = min_retained_seq
+        self.memory_epoch = memory_epoch
 
 
 class TerminalStateViolationError(TurnEngineError):
@@ -106,6 +114,10 @@ class TerminalStateViolationError(TurnEngineError):
 
 class DispatchBlockedError(TurnEngineError):
     """Outbound dispatch blocked by epoch/fence re-check under short-lived dispatch permit."""
+
+
+class MemoryScopeInactiveError(DispatchBlockedError):
+    """Account cj_memory_scope row exists with active=false -> fail-closed 403."""
 
 
 class PermitTimeoutError(TurnEngineError):
@@ -176,7 +188,7 @@ class ViewGenerationInput(BaseModel):
 
     device_alias: str = Field(..., min_length=1, max_length=64)
     view_id: str = Field(..., min_length=1, max_length=64)
-    revision: StrictInt = Field(..., ge=0)
+    revision: StrictInt = Field(..., ge=1)
 
     @field_validator('device_alias', 'view_id')
     @classmethod
@@ -195,7 +207,7 @@ class TurnCreateRequest(BaseModel):
     journey_id: str | None = Field(default=None, max_length=128)
     mode: FocusMode
     view: ViewGenerationInput
-    legs: list[FocusLegInput] = Field(default_factory=list)
+    legs: list[FocusLegInput] = Field(default_factory=list, max_length=16)
     focus_refs: FocusRefsInput = Field(default_factory=FocusRefsInput)
     memory_epoch: StrictInt | None = Field(default=None, ge=0)
     locale: str = Field(default='zh', min_length=2, max_length=16)
@@ -207,9 +219,17 @@ class TurnCreateRequest(BaseModel):
     @field_validator('legs')
     @classmethod
     def _validate_legs_sequential(cls, legs: list[FocusLegInput]) -> list[FocusLegInput]:
+        if len(legs) > 16:
+            raise ValueError('legs must contain at most 16 items')
         for idx, leg in enumerate(legs, start=1):
             if leg.leg_no != idx:
                 raise ValueError(f'legs must have sequential leg_no starting at 1; index {idx} had {leg.leg_no}')
+        serialized = json.dumps(
+            [{'leg_no': leg.leg_no, 'city_key': leg.city_key} for leg in legs],
+            separators=(',', ':'),
+        ).encode('utf-8')
+        if len(serialized) > 4096:
+            raise ValueError('legs serialized JSON must not exceed 4096 bytes')
         return legs
 
     @field_validator('client_sent_mono_ms', mode='before')
@@ -320,6 +340,7 @@ class TurnSnapshotResponse(BaseModel):
     episode_id: str
     status: TurnStatus
     last_seq: StrictInt
+    min_retained_seq: StrictInt = Field(default=1, ge=1)
     memory_epoch: int | None
     events: list[TurnWireEvent]
     timing: TurnTimingBreakdown
@@ -1328,9 +1349,19 @@ class V4TurnEngine:
             with rt.writer_lock:
                 now_mono = self._mono_ms()
                 if rt.cursor_expires_mono_ms is not None and now_mono > rt.cursor_expires_mono_ms:
-                    raise CursorExpiredError(turn_id, after_seq, rt.min_retained_seq)
+                    raise CursorExpiredError(
+                        turn_id,
+                        after_seq,
+                        rt.min_retained_seq,
+                        memory_epoch=snap.memory_epoch,
+                    )
                 if after_seq < rt.min_retained_seq - 1:
-                    raise CursorExpiredError(turn_id, after_seq, rt.min_retained_seq)
+                    raise CursorExpiredError(
+                        turn_id,
+                        after_seq,
+                        rt.min_retained_seq,
+                        memory_epoch=snap.memory_epoch,
+                    )
                 selected = [ev for ev in rt.events if ev.seq > after_seq]
                 last_seq = rt.events[-1].seq if rt.events else 0
                 terminal = rt.terminal_emitted
@@ -1363,7 +1394,8 @@ class V4TurnEngine:
         with self._permits.shared(scope):
             snap = self._check_service_open(scope)
             with rt.writer_lock:
-                retained = [ev for ev in rt.events if ev.seq >= rt.min_retained_seq]
+                min_retained = rt.min_retained_seq
+                retained = [ev for ev in rt.events if ev.seq >= min_retained]
                 last_seq = rt.events[-1].seq if rt.events else 0
                 status = rt.status
                 terminal = rt.terminal_emitted
@@ -1398,6 +1430,7 @@ class V4TurnEngine:
                 episode_id=binding.episode_id,
                 status=status,
                 last_seq=last_seq,
+                min_retained_seq=min_retained,
                 memory_epoch=snap.memory_epoch,
                 events=wire_events,
                 timing=timing,
@@ -1538,7 +1571,10 @@ def _mount_v2_turn_handlers(
 
         media_headers = request.headers.getlist('content-type')
         media = (media_headers[0] if len(media_headers) == 1 else ('application/json' if not media_headers else '')).split(';', 1)[0].strip().lower()
-        encoding = (request.headers.get('content-encoding') or 'identity').strip().lower()
+        enc_headers = request.headers.getlist('content-encoding')
+        if len(enc_headers) > 1:
+            return _v2_error(415, 'UNSUPPORTED_MEDIA_TYPE', 'Duplicate Content-Encoding headers are not permitted.')
+        encoding = (enc_headers[0] if len(enc_headers) == 1 else 'identity').strip().lower()
         if media not in ('application/json', 'application/octet-stream') or encoding != 'identity':
             return _v2_error(415, 'UNSUPPORTED_MEDIA_TYPE', 'application/json or application/octet-stream with identity encoding required.')
 
@@ -1573,6 +1609,8 @@ def _mount_v2_turn_handlers(
                 'FOCUS_REVISION_CONFLICT',
                 'Immutable focus frame conflict for view revision.',
             )
+        except MemoryScopeInactiveError:
+            return _v2_error(403, 'MEMORY_SCOPE_INACTIVE', 'Account memory scope is inactive.')
         except TurnAccessDeniedError:
             return _v2_error(403, 'ACCESS_DENIED', 'Referenced scope or journey unavailable.')
         except ValueError:
@@ -1602,13 +1640,31 @@ def _mount_v2_turn_handlers(
             scope = await run_in_threadpool(_resolve_request_scope, request, scope_resolver)
         except AuthResolutionError as exc:
             return _v2_error(exc.status_code, exc.code, exc.message)
-        try:
-            effective_after = after_seq if after_seq is not None else parse_last_event_id(last_event_id)
-        except ValueError:
-            return _v2_error(400, 'INVALID_CURSOR', 'Invalid Last-Event-ID or after_seq cursor.')
+        raw_last_ids = request.headers.getlist('last-event-id')
+        if len(raw_last_ids) > 1:
+            return _v2_error(400, 'INVALID_CURSOR', 'Duplicate Last-Event-ID headers are not permitted.')
+        header_cursor = raw_last_ids[0] if len(raw_last_ids) == 1 else last_event_id
+        parsed_last_id: int | None = None
+        if header_cursor is not None:
+            if not header_cursor.strip():
+                return _v2_error(400, 'INVALID_CURSOR', 'Invalid empty Last-Event-ID cursor.')
+            try:
+                parsed_last_id = parse_last_event_id(header_cursor)
+            except ValueError:
+                return _v2_error(400, 'INVALID_CURSOR', 'Invalid Last-Event-ID or after_seq cursor.')
+        if after_seq is not None and parsed_last_id is not None:
+            effective_after = max(after_seq, parsed_last_id)
+        elif after_seq is not None:
+            effective_after = after_seq
+        elif parsed_last_id is not None:
+            effective_after = parsed_last_id
+        else:
+            effective_after = 0
 
         try:
             replay = await run_in_threadpool(lambda: engine.replay_events(scope, turn_id, after_seq=effective_after))
+        except MemoryScopeInactiveError:
+            return _v2_error(403, 'MEMORY_SCOPE_INACTIVE', 'Account memory scope is inactive.')
         except TurnAccessDeniedError:
             # Uniform 404 prevents cross-tenant existence oracle (Case #22)
             return _v2_error(404, 'TURN_NOT_FOUND', 'Turn not found.')
@@ -1621,6 +1677,7 @@ def _mount_v2_turn_handlers(
                     'recovery': 'refetch_authorized_snapshot',
                     'snapshot_url': f'/v2/turns/{turn_id}/snapshot',
                     'min_retained_seq': exc.min_retained_seq,
+                    'memory_epoch': exc.memory_epoch,
                 },
             )
         except PermitTimeoutError:
@@ -1666,6 +1723,8 @@ def _mount_v2_turn_handlers(
             return _v2_error(exc.status_code, exc.code, exc.message)
         try:
             snap = await run_in_threadpool(lambda: engine.authorized_snapshot(scope, turn_id, action_id=action_id))
+        except MemoryScopeInactiveError:
+            return _v2_error(403, 'MEMORY_SCOPE_INACTIVE', 'Account memory scope is inactive.')
         except TurnAccessDeniedError:
             return _v2_error(404, 'TURN_NOT_FOUND', 'Turn not found.')
         except PermitTimeoutError:

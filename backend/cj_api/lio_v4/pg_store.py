@@ -30,6 +30,7 @@ from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import hmac
 import json
+from pathlib import Path
 import re
 import secrets
 import threading
@@ -49,6 +50,8 @@ from ..lio_v4_turns import (
     DispatchBlockedError,
     FocusFrameRecord,
     FocusRevisionConflictError,
+    MemoryScopeInactiveError,
+    PermitReentrancyError,
     PermitTimeoutError,
     RequestIdConflictError,
     ScopeRequiredError,
@@ -78,12 +81,14 @@ from .dispatch_permit import (
     DispatchDeniedError,
     DispatchPermitTimeoutError,
     DispatchSnapshot,
+    DispatchedBoundaryEntry,
     ExtractEnqueueRef,
     ProjectedCommittedReceipt,
     ProvenanceClosure,
     ReceiptDisplayField,
     SharedPermitLease,
     _assert_no_db_locks_held,
+    _assert_not_in_running_event_loop,
     project_committed_receipt_for_outbound,
 )
 from .lock_barrier import (
@@ -101,7 +106,9 @@ from .privacy_split import (
     PrivacyRevocationPlan,
     RevocationActionKind,
     RevocationExecutionResult,
+    RevocationTargetAction,
     TargetMatchInventory,
+    contains_redacted_token,
     execute_privacy_revocation_plan,
 )
 
@@ -111,7 +118,9 @@ G2C_V4_UUID_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, 'https://go2china.space/n
 _V4_TOKEN_64_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$')
 _V4_TOKEN_128_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$')
 _JOURNEY_ID_RE = re.compile(r'^j-[0-9a-f]{32}$')
+_HEX_64_RE = re.compile(r'^[0-9a-f]{64}$')
 _PG_MAX_ROOT_ARRAY_LEN = 1024
+_STORAGE_REGISTRY_PATH = Path(__file__).resolve().parents[3] / 'backend/storage-registry.json'
 
 _RECEIPT_AUTHORITATIVE_KEYS = (
     'action_id',
@@ -162,22 +171,114 @@ def _parse_strict_uuid(value: str) -> uuid.UUID | None:
         return None
 
 
-def _coerce_root_uuids(root_ids: Iterable[str | uuid.UUID]) -> tuple[list[uuid.UUID], bool]:
-    """Convert root identifiers to a deduplicated 1-D list of UUIDs; flag overflow > MAX_PROVENANCE_SCAN."""
-    seen: set[uuid.UUID] = set()
-    out: list[uuid.UUID] = []
+def _validate_registry_sha256(digest: Any) -> str:
+    if type(digest) is not str or _HEX_64_RE.fullmatch(digest) is None:
+        raise ValueError('expected_registry_sha256 must be a 64-char lowercase hex SHA-256 string')
+    return digest
+
+
+def load_repo_storage_registry_sha256() -> str:
+    """Compute the canonical SHA-256 digest of `backend/storage-registry.json` for fail-closed restore pins."""
+    if not _STORAGE_REGISTRY_PATH.is_file():
+        raise FileNotFoundError(f'storage registry not found at {_STORAGE_REGISTRY_PATH}')
+    return _validate_registry_sha256(sha256(_STORAGE_REGISTRY_PATH.read_bytes()).hexdigest())
+
+
+def _episode_meta_ref(trip_scope: str, eid_uuid: uuid.UUID) -> uuid.UUID:
+    return uuid.uuid5(G2C_V4_UUID_NAMESPACE, f'episode-meta:{trip_scope}:{eid_uuid}')
+
+
+def _turn_meta_ref(trip_scope: str, turn_uuid: uuid.UUID) -> uuid.UUID:
+    return uuid.uuid5(G2C_V4_UUID_NAMESPACE, f'turn-meta:{trip_scope}:{turn_uuid}')
+
+
+def _collect_root_candidates(
+    root_ids: Iterable[str | uuid.UUID],
+) -> tuple[list[tuple[str, uuid.UUID]], list[uuid.UUID], bool]:
+    """Normalize roots while retaining exact raw strings alongside coerced UUIDs.
+
+    Returns ``(pairs, pg_uuids, overflow)`` where ``overflow=True`` whenever unique root count
+    exceeds ``MAX_PROVENANCE_SCAN`` (1000). Callers MUST fail closed whenever ``overflow`` is True.
+    """
+    seen_pairs: set[tuple[str, uuid.UUID]] = set()
+    seen_uuids: set[uuid.UUID] = set()
+    seen_raws: set[str] = set()
+    pairs: list[tuple[str, uuid.UUID]] = []
+    pg_uuids: list[uuid.UUID] = []
     overflow = False
     for raw in root_ids:
         uid = coerce_v4_uuid(raw)
-        if uid in seen:
-            continue
-        seen.add(uid)
-        if len(out) >= MAX_PROVENANCE_SCAN:
-            overflow = True
-            if len(out) >= _PG_MAX_ROOT_ARRAY_LEN:
-                break
-        out.append(uid)
-    return out, overflow
+        raw_str = str(uid) if isinstance(raw, uuid.UUID) else raw.strip()
+        if uid not in seen_uuids:
+            seen_uuids.add(uid)
+            if len(seen_uuids) > MAX_PROVENANCE_SCAN:
+                overflow = True
+            if len(pg_uuids) < _PG_MAX_ROOT_ARRAY_LEN:
+                pg_uuids.append(uid)
+        if raw_str not in seen_raws:
+            seen_raws.add(raw_str)
+            if len(seen_raws) > MAX_PROVENANCE_SCAN:
+                overflow = True
+        pair = (raw_str, uid)
+        if pair not in seen_pairs:
+            seen_pairs.add(pair)
+            if len(pairs) < _PG_MAX_ROOT_ARRAY_LEN * 2:
+                pairs.append(pair)
+    return pairs, pg_uuids, overflow
+
+
+def _coerce_root_uuids(root_ids: Iterable[str | uuid.UUID]) -> tuple[list[uuid.UUID], bool]:
+    """Convert root identifiers to a deduplicated 1-D list of UUIDs; flag overflow > MAX_PROVENANCE_SCAN."""
+    _pairs, pg_uuids, overflow = _collect_root_candidates(root_ids)
+    return pg_uuids, overflow
+
+
+def _query_0044_fenced_roots(
+    cur: psycopg.Cursor[Any],
+    msg_sc: str,
+    candidates: list[tuple[str, uuid.UUID]],
+) -> set[str]:
+    """Check BOTH raw string SHA-256 and coerced UUID SHA-256 against 0044 `cj_memory_erasure_fence`."""
+    if not candidates:
+        return set()
+    scope_digest = sha256(msg_sc.encode('utf-8')).hexdigest()
+    hash_to_matches: dict[str, set[str]] = {}
+    for raw_str, uid in candidates:
+        uid_str = str(uid)
+        uid_hash = sha256(uid_str.encode('utf-8')).hexdigest()
+        raw_hash = sha256(raw_str.encode('utf-8')).hexdigest()
+        hash_to_matches.setdefault(uid_hash, set()).update((uid_str, raw_str))
+        hash_to_matches.setdefault(raw_hash, set()).update((uid_str, raw_str))
+    fenced_rows = cur.execute(
+        "SELECT reference_sha256 FROM public.cj_memory_erasure_fence "
+        " WHERE scope_digest = %s "
+        "   AND kind IN ('item', 'source', 'operation', 'message', 'decision') "
+        "   AND reference_sha256 = ANY(%s::text[])",
+        (scope_digest, list(hash_to_matches.keys())),
+    ).fetchall()
+    hits: set[str] = set()
+    for (ref_sha,) in fenced_rows:
+        matched = hash_to_matches.get(ref_sha)
+        if matched:
+            hits.update(matched)
+    return hits
+
+
+def _mapping_hits_redact_tokens(node: Any, tokens: Iterable[str]) -> bool:
+    token_tuple = tuple(tokens)
+    if not token_tuple:
+        return False
+
+    def _walk(val: Any) -> bool:
+        if isinstance(val, str):
+            return contains_redacted_token(val, token_tuple)
+        if isinstance(val, Mapping):
+            return any(_walk(k) or _walk(v) for k, v in val.items())
+        if isinstance(val, (list, tuple, set, frozenset)):
+            return any(_walk(item) for item in val)
+        return False
+
+    return _walk(node)
 
 
 def _canonical_json_bytes(payload: Mapping[str, Any]) -> tuple[bytes, str]:
@@ -282,6 +383,7 @@ class PgV4TurnStore:
         lock_barrier: PgAccountLockBarrier | None = None,
         splitter: MixedPrivacyCommandSplitter | None = None,
         expected_registry_sha256: str | None = None,
+        require_restore_pin: bool = True,
         auto_provision_scopes: bool = False,
         default_episode_ttl: timedelta = timedelta(hours=24),
         default_frame_ttl: timedelta = timedelta(hours=24),
@@ -295,10 +397,16 @@ class PgV4TurnStore:
         running as `cj_m1_runtime`), `database` (e.g. `LocalDatabase` / `SupabaseTestDatabase`
         exposing `_open_runtime_connection`), or `connect_fn` — never opened ad-hoc here so
         connection pooling and worker noting-cursor instrumentation stay host-controlled.
+
+        By default (`require_restore_pin=True`), serving fails closed (Case #23) unless the live
+        PG17 `cj_v4_restore_fence_pin` matches `cj.deployment_identity.instance` and the pinned
+        `backend/storage-registry.json` SHA-256.
         """
         sources = sum(1 for s in (pool, connect_fn, database) if s is not None)
         if sources != 1:
             raise ValueError('provide exactly one of pool, connect_fn, or database')
+        if type(require_restore_pin) is not bool:
+            raise ValueError('require_restore_pin must be bool')
         self._mac_key = mac_key if mac_key is not None else secrets.token_bytes(32)
         if not isinstance(self._mac_key, bytes) or len(self._mac_key) < 32:
             raise ValueError('mac_key must be bytes of length >= 32')
@@ -306,7 +414,20 @@ class PgV4TurnStore:
         self._permit_gate = permit_gate if permit_gate is not None else AccountDispatchPermitGate()
         self._lock_barrier = lock_barrier if lock_barrier is not None else PgAccountLockBarrier()
         self._splitter = splitter if splitter is not None else MixedPrivacyCommandSplitter()
-        self._expected_registry_sha256 = expected_registry_sha256
+        self._require_restore_pin = require_restore_pin
+        if require_restore_pin:
+            resolved_digest = (
+                expected_registry_sha256
+                if expected_registry_sha256 is not None
+                else load_repo_storage_registry_sha256()
+            )
+            self._expected_registry_sha256: str | None = _validate_registry_sha256(resolved_digest)
+        else:
+            self._expected_registry_sha256 = (
+                _validate_registry_sha256(expected_registry_sha256)
+                if expected_registry_sha256 is not None
+                else None
+            )
         self._auto_provision_scopes = bool(auto_provision_scopes)
         self._default_episode_ttl = default_episode_ttl
         self._default_frame_ttl = default_frame_ttl
@@ -335,6 +456,7 @@ class PgV4TurnStore:
             self._connect_fn = connect_fn
 
         self._meta_lock = threading.Lock()
+        self._held_permits_tls = threading.local()
         self._overlays: dict[tuple[str, str], _TurnProcessOverlay] = {}
         self._redact_tokens_by_scope: dict[str, set[str]] = {}
 
@@ -354,8 +476,10 @@ class PgV4TurnStore:
     def expected_registry_sha256(self) -> str | None:
         return self._expected_registry_sha256
 
-    def set_expected_registry_sha256(self, digest: str | None) -> None:
-        self._expected_registry_sha256 = digest
+    def set_expected_registry_sha256(self, digest: str) -> None:
+        """Pin a new 64-hex storage-registry SHA-256 (never accepts None to weaken fail-closed protection)."""
+        self._expected_registry_sha256 = _validate_registry_sha256(digest)
+        self._require_restore_pin = True
 
     def close(self) -> None:
         return None
@@ -392,17 +516,31 @@ class PgV4TurnStore:
 
     def _verify_clean_runtime_connection(self, cur: psycopg.Cursor[Any], conn: psycopg.Connection[Any]) -> None:
         row = cur.execute(
-            "SELECT current_user, r.rolsuper, r.rolbypassrls, "
-            "nullif(pg_catalog.current_setting('cj.message_scope', true), ''), "
-            "nullif(pg_catalog.current_setting('cj.trip_scope', true), '') "
-            "FROM pg_catalog.pg_roles r WHERE r.rolname = current_user"
+            "SELECT current_user, r.rolsuper, r.rolbypassrls, r.rolcreatedb, "
+            "       r.rolcreaterole, r.rolreplication, "
+            "       EXISTS (SELECT 1 FROM pg_catalog.pg_auth_members m WHERE m.member = r.oid), "
+            "       EXISTS ("
+            "           SELECT 1 FROM pg_catalog.pg_class c "
+            "           JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace "
+            "           WHERE n.nspname = 'public' AND c.relowner = r.oid AND c.relname LIKE 'cj_%'"
+            "       ), "
+            "       nullif(pg_catalog.current_setting('cj.message_scope', true), ''), "
+            "       nullif(pg_catalog.current_setting('cj.trip_scope', true), ''), "
+            "       nullif(pg_catalog.current_setting('cj.needs_scope', true), ''), "
+            "       nullif(pg_catalog.current_setting('cj.usage_scope', true), ''), "
+            "       nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '') "
+            "  FROM pg_catalog.pg_roles r WHERE r.rolname = current_user"
         ).fetchone()
-        if row is None or row[0] != 'cj_m1_runtime' or row[1] is not False or row[2] is not False:
+        if (
+            row is None
+            or row[0] != 'cj_m1_runtime'
+            or any(flag is not False for flag in row[1:8])
+        ):
             conn.close()
             raise ScopeRequiredError('v4 store requires least-privilege non-superuser cj_m1_runtime role')
-        if row[3] is not None or row[4] is not None:
+        if any(guc is not None for guc in row[8:13]):
             conn.close()
-            raise ScopeRequiredError('dirty pooled connection already has bound tenant scope')
+            raise ScopeRequiredError('dirty pooled connection already has bound tenant or cleanup scope')
 
     @contextmanager
     def _scoped_tx(
@@ -438,7 +576,11 @@ class PgV4TurnStore:
                         "pg_catalog.set_config('cj.trip_scope', %s, true)",
                         (message_scope, trip_scope),
                     )
-                    if check_restore_pin and self._expected_registry_sha256 is not None:
+                    if check_restore_pin and (self._require_restore_pin or self._expected_registry_sha256 is not None):
+                        if self._expected_registry_sha256 is None:
+                            raise ServiceGateClosedError(
+                                'service fail-closed: restore fence pin digest missing'
+                            )
                         ready = cur.execute(
                             'SELECT public.cj_v4_restore_fence_ready(%s, 84)',
                             (self._expected_registry_sha256,),
@@ -449,30 +591,215 @@ class PgV4TurnStore:
                             )
                     yield conn, cur, message_scope, trip_scope
                 conn.commit()
-            except BaseException:
+            except BaseException as exc:
                 if not conn.closed and conn.info.transaction_status != TransactionStatus.IDLE:
                     try:
                         conn.rollback()
                     except Exception:
                         pass
+                if isinstance(exc, PsycopgError) and exc.sqlstate in ('40001', '55P03'):
+                    raise PermitTimeoutError(
+                        'v4 scope cleanup or serialization barrier active; retry shortly'
+                    ) from exc
+                if (
+                    isinstance(exc, BarrierUnavailableError)
+                    and isinstance(exc.__cause__, PsycopgError)
+                    and exc.__cause__.sqlstate in ('40001', '55P03')
+                ):
+                    raise PermitTimeoutError(
+                        'v4 lock barrier timed out or serialization retry required'
+                    ) from exc
                 raise
             finally:
                 release_connection_locks(conn)
 
     @contextmanager
-    def _shared_gate(self, message_scope: str, *, timeout_seconds: float | None = None) -> Iterator[None]:
-        """Acquire a short-lived shared permit on `AccountDispatchPermitGate` (never with DB locks held)."""
-        _assert_no_db_locks_held()
-        timeout = self._permit_gate._resolve_timeout(timeout_seconds)
-        slot = self._permit_gate._slot(message_scope)
-        try:
-            slot.acquire_shared_sync(timeout)
-        except DispatchPermitTimeoutError as exc:
-            raise PermitTimeoutError(str(exc)) from exc
+    def _track_thread_permit(self, message_scope: str) -> Iterator[None]:
+        held = getattr(self._held_permits_tls, 'scopes', None)
+        if held is None:
+            held = set()
+            self._held_permits_tls.scopes = held
+        if message_scope in held:
+            raise PermitReentrancyError('same-thread nested permit acquisition forbidden')
+        held.add(message_scope)
         try:
             yield
         finally:
-            slot.release_shared()
+            held.discard(message_scope)
+
+    @contextmanager
+    def _shared_gate(self, message_scope: str, *, timeout_seconds: float | None = None) -> Iterator[Any]:
+        """Acquire a short-lived shared permit on `AccountDispatchPermitGate` (never in loop or nested)."""
+        _assert_not_in_running_event_loop('_shared_gate')
+        _assert_no_db_locks_held()
+        timeout = self._permit_gate._resolve_timeout(timeout_seconds)
+        slot = self._permit_gate._slot(message_scope)
+        with self._track_thread_permit(message_scope):
+            try:
+                slot.acquire_shared_sync(timeout)
+            except DispatchPermitTimeoutError as exc:
+                raise PermitTimeoutError(str(exc)) from exc
+            try:
+                yield slot
+            finally:
+                slot.release_shared()
+
+    def _read_memory_epoch_under_barrier(
+        self,
+        cur: psycopg.Cursor[Any],
+        msg_sc: str,
+        *,
+        barrier_mode: LockMode = LockMode.FOR_KEY_SHARE,
+    ) -> MemoryEpochState:
+        """Read `cj_memory_scope` under `cj_message_scope` barrier, preserving `active=False` explicitly."""
+        try:
+            with self._lock_barrier.read_memory_epoch(
+                cur,
+                msg_sc,
+                barrier_mode=barrier_mode,
+                ensure_message_scope=False,
+            ) as epoch_state:
+                return epoch_state
+        except BarrierUnavailableError as exc:
+            if exc.code == 'message_scope_missing':
+                return MemoryEpochState.uninitialized()
+            if exc.code == 'memory_scope_inactive':
+                row = cur.execute(
+                    "SELECT s.active, s.epoch, (to_jsonb(s)->>'memory_updated_at') "
+                    'FROM public.cj_memory_scope s WHERE s.scope = %s',
+                    (msg_sc,),
+                ).fetchone()
+                if row is not None and row[0] is False and type(row[1]) is int and row[1] >= 0:
+                    updated_raw = row[2]
+                    updated_at: datetime | None = None
+                    if isinstance(updated_raw, datetime):
+                        updated_at = updated_raw
+                    elif isinstance(updated_raw, str) and updated_raw:
+                        updated_at = datetime.fromisoformat(updated_raw)
+                    return MemoryEpochState(
+                        epoch=row[1],
+                        initialized=True,
+                        active=False,
+                        memory_updated_at=updated_at,
+                    )
+                raise MemoryScopeInactiveError('account memory scope is inactive') from exc
+            raise
+
+    @staticmethod
+    def _store_episode_meta(
+        cur: psycopg.Cursor[Any],
+        trip_sc: str,
+        eid_uuid: uuid.UUID,
+        external_episode_id: str,
+        ttl: timedelta,
+    ) -> None:
+        meta_ref = _episode_meta_ref(trip_sc, eid_uuid)
+        meta_bytes, meta_sha = _canonical_json_bytes(
+            {'_v4_episode_meta': 1, 'external_episode_id': external_episode_id}
+        )
+        cur.execute(
+            'INSERT INTO public.cj_v4_payload_registry('
+            'scope, payload_ref, payload_kind, item_root_ids, rank_root_ids, '
+            'provenance_complete, payload_bytes, payload_sha256, expires_at'
+            ") VALUES (%s, %s, 'focus_object', ARRAY[]::uuid[], ARRAY[]::uuid[], true, %s, %s, "
+            'pg_catalog.clock_timestamp() + %s) '
+            'ON CONFLICT (scope, payload_ref) DO NOTHING',
+            (trip_sc, meta_ref, meta_bytes, meta_sha, ttl),
+        )
+
+    @staticmethod
+    def _read_episode_meta(
+        cur: psycopg.Cursor[Any],
+        trip_sc: str,
+        eid_uuid: uuid.UUID,
+    ) -> str | None:
+        row = cur.execute(
+            'SELECT payload_bytes FROM public.cj_v4_payload_registry '
+            ' WHERE scope = %s AND payload_ref = %s AND payload_bytes IS NOT NULL',
+            (trip_sc, _episode_meta_ref(trip_sc, eid_uuid)),
+        ).fetchone()
+        if row is None or row[0] is None:
+            return None
+        decoded = json.loads(bytes(row[0]).decode('utf-8'))
+        if isinstance(decoded, dict) and decoded.get('_v4_episode_meta') == 1:
+            ext = decoded.get('external_episode_id')
+            if isinstance(ext, str) and ext:
+                return ext
+        return None
+
+    @staticmethod
+    def _resolve_external_episode_ids(
+        cur: psycopg.Cursor[Any],
+        trip_sc: str,
+        eids: Iterable[uuid.UUID],
+    ) -> dict[uuid.UUID, str]:
+        unique_eids = list(dict.fromkeys(eids))
+        out = {eid: str(eid) for eid in unique_eids}
+        if not unique_eids:
+            return out
+        ref_to_eid = {_episode_meta_ref(trip_sc, eid): eid for eid in unique_eids}
+        rows = cur.execute(
+            'SELECT payload_ref, payload_bytes FROM public.cj_v4_payload_registry '
+            ' WHERE scope = %s AND payload_ref = ANY(%s::uuid[]) AND payload_bytes IS NOT NULL',
+            (trip_sc, list(ref_to_eid.keys())),
+        ).fetchall()
+        for pref, pbytes in rows:
+            eid = ref_to_eid.get(pref)
+            if eid is None or pbytes is None:
+                continue
+            decoded = json.loads(bytes(pbytes).decode('utf-8'))
+            if isinstance(decoded, dict) and decoded.get('_v4_episode_meta') == 1:
+                ext = decoded.get('external_episode_id')
+                if isinstance(ext, str) and ext:
+                    out[eid] = ext
+        return out
+
+    @staticmethod
+    def _store_turn_meta(
+        cur: psycopg.Cursor[Any],
+        trip_sc: str,
+        turn_uuid: uuid.UUID,
+        external_episode_id: str,
+        locale: str,
+        ttl: timedelta,
+    ) -> None:
+        meta_ref = _turn_meta_ref(trip_sc, turn_uuid)
+        meta_bytes, meta_sha = _canonical_json_bytes(
+            {'_v4_turn_meta': 1, 'external_episode_id': external_episode_id, 'locale': locale}
+        )
+        cur.execute(
+            'INSERT INTO public.cj_v4_payload_registry('
+            'scope, payload_ref, payload_kind, item_root_ids, rank_root_ids, '
+            'provenance_complete, payload_bytes, payload_sha256, expires_at'
+            ") VALUES (%s, %s, 'focus_object', ARRAY[]::uuid[], ARRAY[]::uuid[], true, %s, %s, "
+            'pg_catalog.clock_timestamp() + %s) '
+            'ON CONFLICT (scope, payload_ref) DO NOTHING',
+            (trip_sc, meta_ref, meta_bytes, meta_sha, ttl),
+        )
+
+    @classmethod
+    def _resolve_turn_meta(
+        cls,
+        cur: psycopg.Cursor[Any],
+        trip_sc: str,
+        turn_uuid: uuid.UUID,
+        fallback_eid: uuid.UUID,
+    ) -> tuple[str, str]:
+        row = cur.execute(
+            'SELECT payload_bytes FROM public.cj_v4_payload_registry '
+            ' WHERE scope = %s AND payload_ref = %s AND payload_bytes IS NOT NULL',
+            (trip_sc, _turn_meta_ref(trip_sc, turn_uuid)),
+        ).fetchone()
+        if row is not None and row[0] is not None:
+            decoded = json.loads(bytes(row[0]).decode('utf-8'))
+            if isinstance(decoded, dict) and decoded.get('_v4_turn_meta') == 1:
+                ext = decoded.get('external_episode_id')
+                loc = decoded.get('locale')
+                ext_str = ext if isinstance(ext, str) and ext else str(fallback_eid)
+                loc_str = loc if isinstance(loc, str) and loc else 'zh'
+                return ext_str, loc_str
+        ext_ep = cls._read_episode_meta(cur, trip_sc, fallback_eid) or str(fallback_eid)
+        return ext_ep, 'zh'
 
     # ------------------------------------------------------------------
     # Restore Fence Pin & Account Scope Helpers (#12, #22, #23)
@@ -568,52 +895,34 @@ class PgV4TurnStore:
     ) -> CurrentAccountFenceState:
         """Fetch fresh authoritative fence state in a short PG tx (releases DB locks before return)."""
         eff_principal = principal_id or message_scope
-        candidate_uuids, _ = _coerce_root_uuids(check_roots)
+        candidates, _pg_uuids, roots_overflow = _collect_root_candidates(check_roots)
         with self._scoped_tx(message_scope, read_only=False, check_restore_pin=False) as (_conn, cur, msg_sc, trip_sc):
             active_row = cur.execute('SELECT public.cj_account_scope_current(%s)', (trip_sc,)).fetchone()
             account_active = active_row == (True,)
             restore_ok = True
-            if self._expected_registry_sha256 is not None:
-                ready_row = cur.execute(
-                    'SELECT public.cj_v4_restore_fence_ready(%s, 84)',
-                    (self._expected_registry_sha256,),
-                ).fetchone()
-                restore_ok = ready_row == (True,)
+            if self._require_restore_pin or self._expected_registry_sha256 is not None:
+                if self._expected_registry_sha256 is None:
+                    restore_ok = False
+                else:
+                    ready_row = cur.execute(
+                        'SELECT public.cj_v4_restore_fence_ready(%s, 84)',
+                        (self._expected_registry_sha256,),
+                    ).fetchone()
+                    restore_ok = ready_row == (True,)
 
             if account_active:
-                try:
-                    with self._lock_barrier.read_memory_epoch(
-                        cur,
-                        msg_sc,
-                        barrier_mode=LockMode.FOR_KEY_SHARE,
-                        ensure_message_scope=False,
-                    ) as epoch_state:
-                        mem_state = epoch_state
-                except BarrierUnavailableError as exc:
-                    if exc.code == 'message_scope_missing':
-                        mem_state = MemoryEpochState.uninitialized()
-                    else:
-                        raise
+                mem_state = self._read_memory_epoch_under_barrier(cur, msg_sc)
                 revoked_rows = cur.execute(
                     'SELECT root_id::text FROM public.cj_v4_revoked_root WHERE scope = %s',
                     (trip_sc,),
                 ).fetchall()
                 denied_set = {r[0] for r in revoked_rows}
-                # Also detect any candidate root fenced in 0044 cj_memory_erasure_fence!
-                if candidate_uuids:
-                    scope_digest = sha256(msg_sc.encode('utf-8')).hexdigest()
-                    hash_to_root = {sha256(str(u).encode('utf-8')).hexdigest(): str(u) for u in candidate_uuids}
-                    fenced_rows = cur.execute(
-                        "SELECT reference_sha256 FROM public.cj_memory_erasure_fence "
-                        " WHERE scope_digest = %s "
-                        "   AND kind IN ('item', 'source', 'operation', 'message', 'decision') "
-                        "   AND reference_sha256 = ANY(%s::text[])",
-                        (scope_digest, list(hash_to_root.keys())),
-                    ).fetchall()
-                    for (ref_sha,) in fenced_rows:
-                        matched_root = hash_to_root.get(ref_sha)
-                        if matched_root is not None:
-                            denied_set.add(matched_root)
+                for raw_str, uid in candidates:
+                    if str(uid) in denied_set:
+                        denied_set.add(raw_str)
+                # Detect ANY candidate root (raw string OR coerced UUID) fenced in 0044 cj_memory_erasure_fence!
+                if candidates:
+                    denied_set.update(_query_0044_fenced_roots(cur, msg_sc, candidates))
                 denied_roots = frozenset(denied_set)
                 fence_epoch = len(denied_roots) + (mem_state.epoch or 0)
             else:
@@ -630,7 +939,7 @@ class PgV4TurnStore:
             denied_root_ids=denied_roots,
             fence_epoch=fence_epoch,
             account_active=account_active,
-            erasure_fence_complete=restore_ok,
+            erasure_fence_complete=bool(restore_ok and not roots_overflow),
         )
 
     # ------------------------------------------------------------------
@@ -648,11 +957,19 @@ class PgV4TurnStore:
         timeout_seconds: float | None = None,
     ) -> Iterator[SharedPermitLease]:
         """Acquire a short-lived shared permit re-verifying fresh PG17 fence/epoch/root closures."""
+        raw_items = list(snapshot.provenance.item_root_ids)
+        raw_ranks = list(snapshot.provenance.rank_root_ids)
+        norm_items = frozenset(str(coerce_v4_uuid(r)) for r in raw_items)
+        norm_ranks = frozenset(str(coerce_v4_uuid(r)) for r in raw_ranks)
+        within_bound = (
+            len(norm_items) + len(norm_ranks) <= MAX_PROVENANCE_SCAN
+            and len(raw_items) + len(raw_ranks) <= MAX_PROVENANCE_SCAN
+        )
         normalized_prov = ProvenanceClosure(
-            item_root_ids=frozenset(str(coerce_v4_uuid(r)) for r in snapshot.provenance.item_root_ids),
-            rank_root_ids=frozenset(str(coerce_v4_uuid(r)) for r in snapshot.provenance.rank_root_ids),
-            provenance_complete=snapshot.provenance.provenance_complete,
-            scanned_nodes=snapshot.provenance.scanned_nodes,
+            item_root_ids=norm_items,
+            rank_root_ids=norm_ranks,
+            provenance_complete=bool(snapshot.provenance.provenance_complete and within_bound),
+            scanned_nodes=max(snapshot.provenance.scanned_nodes, len(norm_items | norm_ranks)),
             max_scan=snapshot.provenance.max_scan,
         )
         normalized_snap = DispatchSnapshot(
@@ -665,19 +982,21 @@ class PgV4TurnStore:
             requires_consent=snapshot.requires_consent,
             external_target=snapshot.external_target,
         )
-        with self._permit_gate.shared_permit(
-            message_scope,
-            channel,
-            snapshot=normalized_snap,
-            fetch_current_state=lambda: self.fetch_current_fence_state(
+        raw_check_roots = raw_items + raw_ranks
+        with self._track_thread_permit(message_scope):
+            with self._permit_gate.shared_permit(
                 message_scope,
-                principal_id=snapshot.principal_id,
-                consent_state=consent_state,
-                check_roots=normalized_prov.item_root_ids | normalized_prov.rank_root_ids,
-            ),
-            timeout_seconds=timeout_seconds,
-        ) as lease:
-            yield lease
+                channel,
+                snapshot=normalized_snap,
+                fetch_current_state=lambda: self.fetch_current_fence_state(
+                    message_scope,
+                    principal_id=snapshot.principal_id,
+                    consent_state=consent_state,
+                    check_roots=raw_check_roots,
+                ),
+                timeout_seconds=timeout_seconds,
+            ) as lease:
+                yield lease
 
     def enqueue_memory_extraction(
         self,
@@ -689,6 +1008,14 @@ class PgV4TurnStore:
         timeout_seconds: float | None = None,
     ) -> Any:
         """Gate async `memory.extract` enqueue with handle-only `ExtractEnqueueRef` + fresh PG17 fence."""
+        raw_items = list(snapshot.provenance.item_root_ids)
+        raw_ranks = list(snapshot.provenance.rank_root_ids)
+        norm_items = frozenset(str(coerce_v4_uuid(r)) for r in raw_items)
+        norm_ranks = frozenset(str(coerce_v4_uuid(r)) for r in raw_ranks)
+        within_bound = (
+            len(norm_items) + len(norm_ranks) <= MAX_PROVENANCE_SCAN
+            and len(raw_items) + len(raw_ranks) <= MAX_PROVENANCE_SCAN
+        )
         normalized_ref = ExtractEnqueueRef(
             account_scope=ref.account_scope,
             run_id=ref.run_id,
@@ -700,10 +1027,10 @@ class PgV4TurnStore:
             item_root_ids=tuple(str(coerce_v4_uuid(r)) for r in ref.item_root_ids),
         )
         normalized_prov = ProvenanceClosure(
-            item_root_ids=frozenset(str(coerce_v4_uuid(r)) for r in snapshot.provenance.item_root_ids),
-            rank_root_ids=frozenset(str(coerce_v4_uuid(r)) for r in snapshot.provenance.rank_root_ids),
-            provenance_complete=snapshot.provenance.provenance_complete,
-            scanned_nodes=snapshot.provenance.scanned_nodes,
+            item_root_ids=norm_items,
+            rank_root_ids=norm_ranks,
+            provenance_complete=bool(snapshot.provenance.provenance_complete and within_bound),
+            scanned_nodes=max(snapshot.provenance.scanned_nodes, len(norm_items | norm_ranks)),
             max_scan=snapshot.provenance.max_scan,
         )
         normalized_snap = DispatchSnapshot(
@@ -716,22 +1043,20 @@ class PgV4TurnStore:
             requires_consent=snapshot.requires_consent,
             external_target=snapshot.external_target,
         )
-        return self._permit_gate.enqueue_extraction(
-            normalized_ref,
-            snapshot=normalized_snap,
-            fetch_current_state=lambda: self.fetch_current_fence_state(
-                ref.account_scope,
-                principal_id=snapshot.principal_id,
-                consent_state=consent_state,
-                check_roots=(
-                    normalized_prov.item_root_ids
-                    | normalized_prov.rank_root_ids
-                    | {normalized_ref.source_handle}
+        raw_check_roots = raw_items + raw_ranks + [ref.source_handle] + list(ref.item_root_ids)
+        with self._track_thread_permit(ref.account_scope):
+            return self._permit_gate.enqueue_extraction(
+                normalized_ref,
+                snapshot=normalized_snap,
+                fetch_current_state=lambda: self.fetch_current_fence_state(
+                    ref.account_scope,
+                    principal_id=snapshot.principal_id,
+                    consent_state=consent_state,
+                    check_roots=raw_check_roots,
                 ),
-            ),
-            enqueue_fn=enqueue_fn,
-            timeout_seconds=timeout_seconds,
-        )
+                enqueue_fn=enqueue_fn,
+                timeout_seconds=timeout_seconds,
+            )
 
     def dispatch_committed_receipt(
         self,
@@ -745,45 +1070,61 @@ class PgV4TurnStore:
         timeout_seconds: float | None = None,
     ) -> ProjectedCommittedReceipt:
         """Emit/replay a committed `SAVED` receipt under fresh PG17 fence without denying `SAVED` (#28)."""
-        normalized_fields = tuple(
-            ReceiptDisplayField(
-                key=f.key,
-                text=f.text,
-                provenance=ProvenanceClosure(
-                    item_root_ids=frozenset(str(coerce_v4_uuid(r)) for r in f.provenance.item_root_ids),
-                    rank_root_ids=frozenset(str(coerce_v4_uuid(r)) for r in f.provenance.rank_root_ids),
-                    provenance_complete=f.provenance.provenance_complete,
-                    scanned_nodes=f.provenance.scanned_nodes,
-                    max_scan=f.provenance.max_scan,
-                ),
-                redacted_fallback=f.redacted_fallback,
+        normalized_field_list: list[ReceiptDisplayField] = []
+        raw_check_roots: list[str] = []
+        for f in receipt.display_fields:
+            raw_items = list(f.provenance.item_root_ids)
+            raw_ranks = list(f.provenance.rank_root_ids)
+            norm_items = frozenset(str(coerce_v4_uuid(r)) for r in raw_items)
+            norm_ranks = frozenset(str(coerce_v4_uuid(r)) for r in raw_ranks)
+            within_bound = (
+                len(norm_items) + len(norm_ranks) <= MAX_PROVENANCE_SCAN
+                and len(raw_items) + len(raw_ranks) <= MAX_PROVENANCE_SCAN
             )
-            for f in receipt.display_fields
-        )
+            field_complete = bool(f.provenance.provenance_complete and within_bound)
+            if field_complete:
+                raw_check_roots.extend(raw_items)
+                raw_check_roots.extend(raw_ranks)
+            normalized_field_list.append(
+                ReceiptDisplayField(
+                    key=f.key,
+                    text=f.text,
+                    provenance=ProvenanceClosure(
+                        item_root_ids=norm_items,
+                        rank_root_ids=norm_ranks,
+                        provenance_complete=field_complete,
+                        scanned_nodes=max(f.provenance.scanned_nodes, len(norm_items | norm_ranks)),
+                        max_scan=f.provenance.max_scan,
+                    ),
+                    redacted_fallback=f.redacted_fallback,
+                )
+            )
         normalized_receipt = CommittedReceipt(
             action_id=receipt.action_id,
             status=receipt.status,
             trip_version=receipt.trip_version,
             basis_id=receipt.basis_id,
-            display_fields=normalized_fields,
+            display_fields=tuple(normalized_field_list),
             snapshot_memory_epoch=receipt.snapshot_memory_epoch,
         )
         with self._meta_lock:
             scope_tokens = set(self._redact_tokens_by_scope.get(message_scope, ()))
         combined_tokens = tuple(scope_tokens | set(redact_tokens))
-        return self._permit_gate.dispatch_committed_receipt(
-            message_scope,
-            principal_id,
-            channel,
-            normalized_receipt,
-            fetch_current_state=lambda: self.fetch_current_fence_state(
+        with self._track_thread_permit(message_scope):
+            return self._permit_gate.dispatch_committed_receipt(
                 message_scope,
-                principal_id=principal_id,
-            ),
-            redact_tokens=combined_tokens,
-            placeholder=placeholder,
-            timeout_seconds=timeout_seconds,
-        )
+                principal_id,
+                channel,
+                normalized_receipt,
+                fetch_current_state=lambda: self.fetch_current_fence_state(
+                    message_scope,
+                    principal_id=principal_id,
+                    check_roots=raw_check_roots,
+                ),
+                redact_tokens=combined_tokens,
+                placeholder=placeholder,
+                timeout_seconds=timeout_seconds,
+            )
 
     # ------------------------------------------------------------------
     # Mixed Privacy Command Split & Atomic Revocation (#08/#09/#11/#28)
@@ -809,42 +1150,43 @@ class PgV4TurnStore:
             with self._meta_lock:
                 self._redact_tokens_by_scope.setdefault(message_scope, set()).update(redact_tokens)
 
-        with self._permit_gate.exclusive_permit(message_scope, reason=reason) as excl:
-            boundary = excl.assess_already_dispatched(
-                revoked_root_ids=root_strs,
-                target_dispatch_ids=target_dispatch_ids,
-            )
-            with self._scoped_tx(message_scope, read_only=False) as (_conn, cur, msg_sc, trip_sc):
-                if bump_epoch:
-                    with self._lock_barrier.bump_memory_epoch(
-                        cur,
-                        msg_sc,
-                        initialize_if_missing=True,
-                        ensure_message_scope=self._auto_provision_scopes,
-                    ) as epoch_state:
-                        for uid in root_uuids:
-                            cur.execute(
-                                'INSERT INTO public.cj_v4_revoked_root('
-                                'scope, root_id, reason, revoked_epoch, operation_ref'
-                                ') VALUES (%s, %s, %s, %s, %s) ON CONFLICT (scope, root_id) DO NOTHING',
-                                (trip_sc, uid, reason, epoch_state.epoch, operation_ref),
-                            )
-                        return epoch_state, boundary
-                else:
-                    with self._lock_barrier.read_memory_epoch(
-                        cur,
-                        msg_sc,
-                        barrier_mode=LockMode.FOR_UPDATE,
-                        ensure_message_scope=self._auto_provision_scopes,
-                    ) as epoch_state:
-                        for uid in root_uuids:
-                            cur.execute(
-                                'INSERT INTO public.cj_v4_revoked_root('
-                                'scope, root_id, reason, revoked_epoch, operation_ref'
-                                ') VALUES (%s, %s, %s, %s, %s) ON CONFLICT (scope, root_id) DO NOTHING',
-                                (trip_sc, uid, reason, epoch_state.epoch, operation_ref),
-                            )
-                        return epoch_state, boundary
+        with self._track_thread_permit(message_scope):
+            with self._permit_gate.exclusive_permit(message_scope, reason=reason) as excl:
+                boundary = excl.assess_already_dispatched(
+                    revoked_root_ids=root_strs,
+                    target_dispatch_ids=target_dispatch_ids,
+                )
+                with self._scoped_tx(message_scope, read_only=False) as (_conn, cur, msg_sc, trip_sc):
+                    if bump_epoch:
+                        with self._lock_barrier.bump_memory_epoch(
+                            cur,
+                            msg_sc,
+                            initialize_if_missing=True,
+                            ensure_message_scope=self._auto_provision_scopes,
+                        ) as epoch_state:
+                            for uid in root_uuids:
+                                cur.execute(
+                                    'INSERT INTO public.cj_v4_revoked_root('
+                                    'scope, root_id, reason, revoked_epoch, operation_ref'
+                                    ') VALUES (%s, %s, %s, %s, %s) ON CONFLICT (scope, root_id) DO NOTHING',
+                                    (trip_sc, uid, reason, epoch_state.epoch, operation_ref),
+                                )
+                            return epoch_state, boundary
+                    else:
+                        with self._lock_barrier.read_memory_epoch(
+                            cur,
+                            msg_sc,
+                            barrier_mode=LockMode.FOR_UPDATE,
+                            ensure_message_scope=self._auto_provision_scopes,
+                        ) as epoch_state:
+                            for uid in root_uuids:
+                                cur.execute(
+                                    'INSERT INTO public.cj_v4_revoked_root('
+                                    'scope, root_id, reason, revoked_epoch, operation_ref'
+                                    ') VALUES (%s, %s, %s, %s, %s) ON CONFLICT (scope, root_id) DO NOTHING',
+                                    (trip_sc, uid, reason, epoch_state.epoch, operation_ref),
+                                )
+                            return epoch_state, boundary
 
     def execute_mixed_privacy_turn(
         self,
@@ -878,6 +1220,31 @@ class PgV4TurnStore:
             with self._meta_lock:
                 self._redact_tokens_by_scope.setdefault(message_scope, set()).update(plan.redact_tokens)
 
+        # Normalize all denied_root_ids to canonical PG UUID strings so Case #11 boundary assessment
+        # matches coerced UUIDs recorded in _dispatched_ledger and cj_v4_revoked_root.root_id!
+        normalized_actions = tuple(
+            RevocationTargetAction(
+                target_digest=action.target_digest,
+                action_kind=action.action_kind,
+                memory_item_ids=action.memory_item_ids,
+                denied_root_ids=frozenset(str(coerce_v4_uuid(r)) for r in action.denied_root_ids),
+                cleanup_intent_id=action.cleanup_intent_id,
+                claims_memory_erased=action.claims_memory_erased,
+            )
+            for action in plan.actions
+        )
+        normalized_plan = PrivacyRevocationPlan(
+            account_scope=plan.account_scope,
+            turn_id=plan.turn_id,
+            locale=plan.locale,
+            actions=normalized_actions,
+            all_denied_root_ids=frozenset(str(coerce_v4_uuid(r)) for r in plan.all_denied_root_ids),
+            redact_tokens=plan.redact_tokens,
+            bump_memory_epoch=plan.bump_memory_epoch,
+            single_short_transaction=plan.single_short_transaction,
+            honest_confirmation=plan.honest_confirmation,
+        )
+
         @contextmanager
         def _tx_factory() -> Iterator[psycopg.Cursor[Any]]:
             with self._scoped_tx(message_scope, read_only=False) as (_conn, cur, _msg_sc, _trip_sc):
@@ -910,16 +1277,17 @@ class PgV4TurnStore:
             ).fetchone()
             return (count_row[0] if count_row else 0) + (new_epoch_state.epoch or 0)
 
-        exec_result = execute_privacy_revocation_plan(
-            plan,
-            residual_intent=split_result.residual_intent,
-            permit_gate=self._permit_gate,
-            lock_barrier=self._lock_barrier,
-            tx_factory=_tx_factory,
-            install_prohibition_in_tx=_install_in_tx,
-            ensure_message_scope=self._auto_provision_scopes,
-            target_dispatch_ids=target_dispatch_ids,
-        )
+        with self._track_thread_permit(message_scope):
+            exec_result = execute_privacy_revocation_plan(
+                normalized_plan,
+                residual_intent=split_result.residual_intent,
+                permit_gate=self._permit_gate,
+                lock_barrier=self._lock_barrier,
+                tx_factory=_tx_factory,
+                install_prohibition_in_tx=_install_in_tx,
+                ensure_message_scope=self._auto_provision_scopes,
+                target_dispatch_ids=target_dispatch_ids,
+            )
         return split_result, exec_result
 
     # ------------------------------------------------------------------
@@ -941,12 +1309,14 @@ class PgV4TurnStore:
         if not slot_list:
             return []
 
-        with self._scoped_tx(message_scope, read_only=False) as (_conn, cur, _msg_sc, trip_sc):
+        with self._scoped_tx(message_scope, read_only=False) as (_conn, cur, msg_sc, trip_sc):
             created_views: list[DecisionSlotView] = []
             for slot in slot_list:
                 item_uuid = coerce_v4_uuid(slot.item_ref) if slot.item_ref is not None else uuid.uuid4()
-                item_roots, item_ovf = _coerce_root_uuids(slot.item_root_ids)
-                rank_roots, rank_ovf = _coerce_root_uuids(slot.rank_root_ids)
+                item_pairs, item_roots, item_ovf = _collect_root_candidates(slot.item_root_ids)
+                rank_pairs, rank_roots, rank_ovf = _collect_root_candidates(slot.rank_root_ids)
+                if _query_0044_fenced_roots(cur, msg_sc, item_pairs + rank_pairs):
+                    raise DispatchBlockedError('decision slot write blocked by 0044 erasure fence')
                 complete = bool(
                     slot.provenance_complete
                     and not item_ovf
@@ -1101,7 +1471,7 @@ class PgV4TurnStore:
         if not _V4_TOKEN_64_RE.fullmatch(req.view.view_id):
             raise ValueError('view.view_id must match ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$')
         if req.view.revision < 1:
-            raise FocusRevisionConflictError('view.revision must be >= 1 for PG v4 focus frame')
+            raise ValueError('view.revision must be >= 1 for PG v4 focus frame')
         if req.journey_id is not None and not _JOURNEY_ID_RE.fullmatch(req.journey_id):
             raise ValueError('journey_id must match ^j-[0-9a-f]{32}$')
         refs = {k: v for k, v in req.focus_refs.model_dump(by_alias=True).items() if v is not None}
@@ -1224,10 +1594,11 @@ class PgV4TurnStore:
             ).fetchone()
             if row is None:
                 return None
+            ext_eid = self._read_episode_meta(cur, trip_sc, row[1]) or str(row[1])
             return FocusFrameRecord(
                 scope=scope,
                 fid=str(row[0]),
-                eid=str(row[1]),
+                eid=ext_eid,
                 device_alias=row[2],
                 view_id=row[3],
                 revision=row[4],
@@ -1261,13 +1632,14 @@ class PgV4TurnStore:
                 (trip_sc, row[7], row[8]),
             ).fetchone()
             active_rev = active_row[0] if active_row is not None else row[9]
+            ext_episode_id, saved_locale = self._resolve_turn_meta(cur, trip_sc, row[0], row[6])
             return TurnBindingRecord(
                 scope=scope,
                 turn_id=str(row[0]),
                 run_ref=row[1],
                 request_id=row[2],
                 request_mac=bytes(row[3]),
-                episode_id=str(row[6]),
+                episode_id=ext_episode_id,
                 journey_id=row[11],
                 focus_frame_id=str(row[4]),
                 focus_applied=(row[9] >= active_rev),
@@ -1276,7 +1648,7 @@ class PgV4TurnStore:
                 view_id=row[8],
                 view_revision=row[9],
                 memory_epoch=row[10],
-                locale='zh',
+                locale=saved_locale,
                 created_at=row[5].isoformat(),
             )
 
@@ -1295,6 +1667,7 @@ class PgV4TurnStore:
         legs_payload = [{'leg_no': leg.leg_no, 'city_key': leg.city_key} for leg in req.legs]
         refs_payload = {k: v for k, v in req.focus_refs.model_dump(by_alias=True).items() if v is not None}
         eff_cursor_ttl = cursor_ttl if cursor_ttl is not None else self._default_cursor_ttl
+        meta_ttl = max(self._default_episode_ttl, self._default_frame_ttl, self._default_payload_ttl, eff_cursor_ttl)
         now_mono = self._mono_ms()
 
         with self._scoped_tx(scope, read_only=False) as (_conn, cur, msg_sc, trip_sc):
@@ -1311,6 +1684,10 @@ class PgV4TurnStore:
                     'INSERT INTO public.cj_trip_scope(scope) VALUES (%s) ON CONFLICT (scope) DO NOTHING',
                     (trip_sc,),
                 )
+
+            mem_state = self._read_memory_epoch_under_barrier(cur, msg_sc)
+            if mem_state.initialized and mem_state.active is not True:
+                raise MemoryScopeInactiveError('account memory scope is inactive')
 
             # Serialize concurrent same-(scope, request_id) calls so conflicting inputs leave zero orphans (#14).
             cur.execute(
@@ -1334,6 +1711,7 @@ class PgV4TurnStore:
                         f'request_id {req.request_id!r} already bound to different input'
                     )
                 ex_turn_id = str(existing[0])
+                ext_episode_id, _saved_locale = self._resolve_turn_meta(cur, trip_sc, existing[0], existing[6])
                 active_row = cur.execute(
                     'SELECT fid, revision FROM public.cj_focus_frame '
                     ' WHERE scope = %s AND device_alias = %s AND view_id = %s '
@@ -1346,7 +1724,9 @@ class PgV4TurnStore:
                     'SELECT e.seq, e.event_type, e.payload_ref, e.created_at, '
                     '       p.provenance_complete, p.payload_bytes, p.erased_at, '
                     '       CASE WHEN e.payload_ref IS NULL THEN TRUE '
-                    '            ELSE public.cj_v4_payload_visible(p.scope, p.payload_ref) END '
+                    '            ELSE public.cj_v4_payload_visible(p.scope, p.payload_ref) END, '
+                    '       CASE WHEN e.payload_ref IS NULL THEN TRUE '
+                    '            ELSE (p.expires_at > pg_catalog.clock_timestamp()) END '
                     '  FROM public.cj_turn_event e '
                     '  LEFT JOIN public.cj_v4_payload_registry p '
                     '    ON (p.scope, p.payload_ref) = (e.scope, e.payload_ref) '
@@ -1360,7 +1740,7 @@ class PgV4TurnStore:
                     turn_id=ex_turn_id,
                     run_ref=existing[4],
                     request_id=existing[2],
-                    episode_id=str(existing[6]),
+                    episode_id=ext_episode_id,
                     idempotent_replay=True,
                     focus_frame_id=str(existing[1]),
                     focus_applied=(existing[9] >= active_rev),
@@ -1381,16 +1761,44 @@ class PgV4TurnStore:
                 if j_row is None:
                     raise TurnAccessDeniedError('referenced journey unavailable in current scope')
             try:
-                cur.execute(
+                ins_ep = cur.execute(
                     'INSERT INTO public.cj_dialogue_episode(scope, eid, journey_id, kind, expires_at) '
                     'VALUES (%s, %s, %s, %s, pg_catalog.clock_timestamp() + %s) '
-                    'ON CONFLICT (scope, eid) DO NOTHING',
+                    'ON CONFLICT (scope, eid) DO NOTHING RETURNING eid',
                     (trip_sc, eid_uuid, req.journey_id, episode_kind, self._default_episode_ttl),
-                )
+                ).fetchone()
             except PsycopgError as exc:
                 if exc.sqlstate in ('23503', '42501'):
                     raise TurnAccessDeniedError('referenced journey unavailable in current scope') from exc
                 raise
+
+            if ins_ep is not None:
+                self._store_episode_meta(cur, trip_sc, eid_uuid, req.episode_id, meta_ttl)
+            else:
+                ex_ep = cur.execute(
+                    'SELECT journey_id, kind, (expires_at > pg_catalog.clock_timestamp()) '
+                    '  FROM public.cj_dialogue_episode '
+                    ' WHERE scope = %s AND eid = %s',
+                    (trip_sc, eid_uuid),
+                ).fetchone()
+                if ex_ep is None:
+                    raise TurnAccessDeniedError('referenced episode unavailable in current scope')
+                ex_journey_id, ex_kind, not_expired = ex_ep
+                if not not_expired:
+                    raise FocusRevisionConflictError('cannot reuse expired dialogue episode')
+                if ex_kind != episode_kind:
+                    raise FocusRevisionConflictError(
+                        f'dialogue episode kind mismatch: existing={ex_kind!r}, requested={episode_kind!r}'
+                    )
+                if ex_journey_id != req.journey_id:
+                    raise FocusRevisionConflictError(
+                        'dialogue episode journey_id conflicts with existing episode binding'
+                    )
+                stored_ext_ep = self._read_episode_meta(cur, trip_sc, eid_uuid)
+                if stored_ext_ep is not None and stored_ext_ep != req.episode_id:
+                    raise FocusRevisionConflictError('episode_id alias conflicts with existing episode')
+                if stored_ext_ep is None:
+                    self._store_episode_meta(cur, trip_sc, eid_uuid, req.episode_id, meta_ttl)
 
             # Serialize per-view revision creation / active focus calculation (#06).
             cur.execute(
@@ -1459,6 +1867,7 @@ class PgV4TurnStore:
                 ') VALUES (%s, %s, %s, %s, %s, %s, pg_catalog.clock_timestamp() + %s)',
                 (trip_sc, turn_uuid, fid_uuid, req.request_id, incoming_mac, run_ref, eff_cursor_ttl),
             )
+            self._store_turn_meta(cur, trip_sc, turn_uuid, req.episode_id, req.locale, meta_ttl)
 
         turn_id_str = str(turn_uuid)
         ov = self._get_or_init_overlay(
@@ -1475,7 +1884,7 @@ class PgV4TurnStore:
             turn_id=turn_id_str,
             run_ref=run_ref,
             request_id=req.request_id,
-            episode_id=str(eid_uuid),
+            episode_id=req.episode_id,
             idempotent_replay=False,
             focus_frame_id=str(fid_uuid),
             focus_applied=focus_applied,
@@ -1526,22 +1935,23 @@ class PgV4TurnStore:
             ).fetchone()
             assert active is not None
             a_fid, a_rev, a_eid = active
+            ext_map = self._resolve_external_episode_ids(cur, trip_sc, (b_eid, a_eid))
             if b_rev < a_rev:
                 return {
                     'focus_applied': False,
                     'routed_to_origin_task': True,
-                    'origin_episode_id': str(b_eid),
+                    'origin_episode_id': ext_map[b_eid],
                     'active_focus_frame_id': str(a_fid),
                     'active_revision': a_rev,
-                    'active_episode_id': str(a_eid),
+                    'active_episode_id': ext_map[a_eid],
                 }
             return {
                 'focus_applied': True,
                 'routed_to_origin_task': False,
-                'origin_episode_id': str(b_eid),
+                'origin_episode_id': ext_map[b_eid],
                 'active_focus_frame_id': str(a_fid),
                 'active_revision': a_rev,
-                'active_episode_id': str(a_eid),
+                'active_episode_id': ext_map[a_eid],
             }
 
     def record_timing_segments(
@@ -1591,8 +2001,8 @@ class PgV4TurnStore:
         if turn_uuid is None:
             raise TurnAccessDeniedError('turn unavailable')
 
-        item_uuids, item_ovf = _coerce_root_uuids(item_root_ids)
-        rank_uuids, rank_ovf = _coerce_root_uuids(rank_root_ids)
+        item_pairs, item_uuids, item_ovf = _collect_root_candidates(item_root_ids)
+        rank_pairs, rank_uuids, rank_ovf = _collect_root_candidates(rank_root_ids)
         eff_complete = bool(
             provenance_complete
             and not item_ovf
@@ -1600,9 +2010,10 @@ class PgV4TurnStore:
             and (len(item_uuids) + len(rank_uuids) <= MAX_PROVENANCE_SCAN)
         )
         eff_payload_ttl = payload_ttl if payload_ttl is not None else self._default_payload_ttl
+        event_is_useful = False
 
         with self._shared_gate(scope):
-            with self._scoped_tx(scope, read_only=False) as (_conn, cur, msg_sc, trip_sc):
+            with self._scoped_tx(scope, read_only=False) as (conn, cur, msg_sc, trip_sc):
                 binding_row = cur.execute(
                     'SELECT turn_id FROM public.cj_turn_binding WHERE scope = %s AND turn_id = %s',
                     (trip_sc, turn_uuid),
@@ -1611,19 +2022,10 @@ class PgV4TurnStore:
                     raise TurnAccessDeniedError('turn unavailable')
 
                 # Observe authoritative memory_epoch via PgAccountLockBarrier (never empty-row FOR SHARE).
-                try:
-                    with self._lock_barrier.read_memory_epoch(
-                        cur,
-                        msg_sc,
-                        barrier_mode=LockMode.FOR_KEY_SHARE,
-                        ensure_message_scope=False,
-                    ) as epoch_state:
-                        observed_epoch = epoch_state.epoch
-                except BarrierUnavailableError as exc:
-                    if exc.code == 'message_scope_missing':
-                        observed_epoch = None
-                    else:
-                        raise
+                mem_state = self._read_memory_epoch_under_barrier(cur, msg_sc)
+                if mem_state.initialized and mem_state.active is not True:
+                    raise MemoryScopeInactiveError('account memory scope is inactive')
+                observed_epoch = mem_state.epoch
 
                 if require_epoch_match and not epochs_match(observed_epoch, expected_epoch):
                     raise DispatchBlockedError(
@@ -1634,9 +2036,12 @@ class PgV4TurnStore:
                     'SELECT public.cj_v4_slot_visible(%s, %s::uuid[], %s::uuid[], %s)',
                     (trip_sc, item_uuids, rank_uuids, eff_complete),
                 ).fetchone()
-                fenced_now = vis_row != (True,)
+                fenced_0044 = bool(_query_0044_fenced_roots(cur, msg_sc, item_pairs + rank_pairs))
+                fenced_now = (vis_row != (True,)) or fenced_0044
                 if require_epoch_match and fenced_now:
                     raise DispatchBlockedError('dispatch blocked by active privacy fence or incomplete provenance')
+                if event_type != 'receipt' and fenced_0044:
+                    raise DispatchBlockedError('event payload write blocked by 0044 erasure fence')
 
                 # Acquire the same advisory lock key as 0082 cj_v4_turn_event_order to compute contiguous seq.
                 cur.execute(
@@ -1659,31 +2064,127 @@ class PgV4TurnStore:
 
                 payload_ref_uuid: uuid.UUID | None = None
                 if payload is not None:
-                    payload_ref_uuid = uuid.uuid4()
-                    payload_bytes, payload_sha = _canonical_json_bytes(payload)
-                    try:
-                        cur.execute(
-                            'INSERT INTO public.cj_v4_payload_registry('
-                            'scope, payload_ref, payload_kind, item_root_ids, rank_root_ids, '
-                            'provenance_complete, payload_bytes, payload_sha256, expires_at'
-                            ") VALUES (%s, %s, 'turn_event', %s, %s, %s, %s, %s, pg_catalog.clock_timestamp() + %s)",
-                            (
-                                trip_sc,
-                                payload_ref_uuid,
-                                item_uuids,
-                                rank_uuids,
-                                eff_complete,
-                                payload_bytes,
-                                payload_sha,
-                                eff_payload_ttl,
-                            ),
-                        )
-                    except PsycopgError as exc:
-                        if exc.sqlstate == '42501':
-                            raise DispatchBlockedError(
-                                'event payload write blocked by revoked root or 0044 erasure fence'
-                            ) from exc
-                        raise
+                    if event_type == 'receipt' and eff_complete:
+                        # Two-carrier receipt persistence (Case #28):
+                        # - Carrier 2 (non-PII authoritative commitment envelope) has empty roots so
+                        #   late writes after revocation succeed AND survive cj_v4_cleanup_erase_roots.
+                        # - Carrier 1 (erasable display payload, focus_object) holds sensitive display
+                        #   fields tagged with item/rank roots so revocation/cleanup physically blanks it.
+                        authoritative = {
+                            k: copy.deepcopy(payload[k])
+                            for k in _RECEIPT_AUTHORITATIVE_KEYS
+                            if k in payload
+                        }
+                        display_only = {
+                            k: copy.deepcopy(v)
+                            for k, v in payload.items()
+                            if k not in _RECEIPT_AUTHORITATIVE_KEYS
+                        }
+                        already_redacted = payload.get('display_redacted') is True
+                        with self._meta_lock:
+                            scope_tokens = tuple(self._redact_tokens_by_scope.get(scope, ()))
+                        token_fenced = bool(display_only) and _mapping_hits_redact_tokens(display_only, scope_tokens)
+
+                        if fenced_now or already_redacted or token_fenced:
+                            envelope_ref = uuid.uuid4()
+                            env_bytes, env_sha = _canonical_json_bytes(
+                                {
+                                    '_v4_receipt_envelope': 1,
+                                    'authoritative': authoritative,
+                                    'display_ref': None,
+                                    'pre_redacted': True,
+                                }
+                            )
+                            cur.execute(
+                                'INSERT INTO public.cj_v4_payload_registry('
+                                'scope, payload_ref, payload_kind, item_root_ids, rank_root_ids, '
+                                'provenance_complete, payload_bytes, payload_sha256, expires_at'
+                                ") VALUES (%s, %s, 'turn_event', ARRAY[]::uuid[], ARRAY[]::uuid[], true, %s, %s, "
+                                'pg_catalog.clock_timestamp() + %s)',
+                                (trip_sc, envelope_ref, env_bytes, env_sha, eff_payload_ttl),
+                            )
+                            payload_ref_uuid = envelope_ref
+                            event_is_useful = True
+                        elif item_uuids or rank_uuids:
+                            display_ref = uuid.uuid4()
+                            disp_bytes, disp_sha = _canonical_json_bytes(
+                                {'_v4_receipt_display': 1, 'display': display_only}
+                            )
+                            try:
+                                with conn.transaction():
+                                    cur.execute(
+                                        'INSERT INTO public.cj_v4_payload_registry('
+                                        'scope, payload_ref, payload_kind, item_root_ids, rank_root_ids, '
+                                        'provenance_complete, payload_bytes, payload_sha256, expires_at'
+                                        ") VALUES (%s, %s, 'focus_object', %s, %s, true, %s, %s, "
+                                        'pg_catalog.clock_timestamp() + %s)',
+                                        (trip_sc, display_ref, item_uuids, rank_uuids, disp_bytes, disp_sha, eff_payload_ttl),
+                                    )
+                            except PsycopgError as exc:
+                                if exc.sqlstate == '42501':
+                                    # Concurrent revocation landed between check and insert: savepoint rolled back;
+                                    # fall back to pre-redacted authoritative SAVED envelope with zero sensitive bytes!
+                                    display_ref = None
+                                else:
+                                    raise
+                            envelope_ref = uuid.uuid4()
+                            env_bytes, env_sha = _canonical_json_bytes(
+                                {
+                                    '_v4_receipt_envelope': 1,
+                                    'authoritative': authoritative,
+                                    'display_ref': str(display_ref) if display_ref is not None else None,
+                                    'pre_redacted': display_ref is None,
+                                }
+                            )
+                            cur.execute(
+                                'INSERT INTO public.cj_v4_payload_registry('
+                                'scope, payload_ref, payload_kind, item_root_ids, rank_root_ids, '
+                                'provenance_complete, payload_bytes, payload_sha256, expires_at'
+                                ") VALUES (%s, %s, 'turn_event', ARRAY[]::uuid[], ARRAY[]::uuid[], true, %s, %s, "
+                                'pg_catalog.clock_timestamp() + %s)',
+                                (trip_sc, envelope_ref, env_bytes, env_sha, eff_payload_ttl),
+                            )
+                            payload_ref_uuid = envelope_ref
+                            event_is_useful = True
+                        else:
+                            payload_ref_uuid = uuid.uuid4()
+                            payload_bytes, payload_sha = _canonical_json_bytes(payload)
+                            cur.execute(
+                                'INSERT INTO public.cj_v4_payload_registry('
+                                'scope, payload_ref, payload_kind, item_root_ids, rank_root_ids, '
+                                'provenance_complete, payload_bytes, payload_sha256, expires_at'
+                                ") VALUES (%s, %s, 'turn_event', ARRAY[]::uuid[], ARRAY[]::uuid[], true, %s, %s, "
+                                'pg_catalog.clock_timestamp() + %s)',
+                                (trip_sc, payload_ref_uuid, payload_bytes, payload_sha, eff_payload_ttl),
+                            )
+                            event_is_useful = True
+                    else:
+                        payload_ref_uuid = uuid.uuid4()
+                        payload_bytes, payload_sha = _canonical_json_bytes(payload)
+                        try:
+                            cur.execute(
+                                'INSERT INTO public.cj_v4_payload_registry('
+                                'scope, payload_ref, payload_kind, item_root_ids, rank_root_ids, '
+                                'provenance_complete, payload_bytes, payload_sha256, expires_at'
+                                ") VALUES (%s, %s, 'turn_event', %s, %s, %s, %s, %s, pg_catalog.clock_timestamp() + %s)",
+                                (
+                                    trip_sc,
+                                    payload_ref_uuid,
+                                    item_uuids,
+                                    rank_uuids,
+                                    eff_complete,
+                                    payload_bytes,
+                                    payload_sha,
+                                    eff_payload_ttl,
+                                ),
+                            )
+                        except PsycopgError as exc:
+                            if exc.sqlstate == '42501':
+                                raise DispatchBlockedError(
+                                    'event payload write blocked by revoked root or 0044 erasure fence'
+                                ) from exc
+                            raise
+                        event_is_useful = (event_type in USEFUL_EVENT_TYPES) and (not fenced_now) and eff_complete
 
                 try:
                     ev_row = cur.execute(
@@ -1704,7 +2205,7 @@ class PgV4TurnStore:
         ov = self._get_or_init_overlay(trip_sc, str(turn_uuid))
         elapsed = max(0.0, now_mono - ov.accepted_mono_ms)
         with self._meta_lock:
-            if event_type in USEFUL_EVENT_TYPES and (not fenced_now) and (payload is not None):
+            if event_is_useful:
                 if ov.t_useful_ms is None:
                     ov.t_useful_ms = elapsed
                 if ov.t_text_ms is None and event_type in ('verified_block', 'proposal'):
@@ -1823,61 +2324,231 @@ class PgV4TurnStore:
         safe['display_summary'] = '[redacted by privacy fence]'
         return safe
 
-    def _project_db_event(
+    @staticmethod
+    def _fetch_receipt_display_map(
+        cur: psycopg.Cursor[Any],
+        trip_sc: str,
+        ev_rows: list[tuple[Any, ...]],
+    ) -> dict[str, tuple[Any, ...]]:
+        """Batch-fetch Carrier 1 display payloads referenced by Carrier 2 receipt envelopes in the same tx."""
+        display_uuids: list[uuid.UUID] = []
+        seen: set[uuid.UUID] = set()
+        for row in ev_rows:
+            ev_type, payload_bytes = row[1], row[5]
+            if ev_type != 'receipt' or payload_bytes is None:
+                continue
+            try:
+                decoded = json.loads(bytes(payload_bytes).decode('utf-8'))
+            except Exception:
+                continue
+            if isinstance(decoded, dict) and decoded.get('_v4_receipt_envelope') == 1:
+                disp_ref = decoded.get('display_ref')
+                disp_uuid = _parse_strict_uuid(disp_ref) if isinstance(disp_ref, str) else None
+                if disp_uuid is not None and disp_uuid not in seen:
+                    seen.add(disp_uuid)
+                    display_uuids.append(disp_uuid)
+        if not display_uuids:
+            return {}
+        rows = cur.execute(
+            'SELECT p.payload_ref::text, p.payload_bytes, p.erased_at, '
+            '       p.item_root_ids, p.rank_root_ids, '
+            '       public.cj_v4_payload_visible(p.scope, p.payload_ref), '
+            '       (p.expires_at > pg_catalog.clock_timestamp()) '
+            '  FROM public.cj_v4_payload_registry p '
+            ' WHERE p.scope = %s AND p.payload_ref = ANY(%s::uuid[])',
+            (trip_sc, display_uuids),
+        ).fetchall()
+        return {r[0]: r for r in rows}
+
+    def _project_db_event_with_provenance(
         self,
         scope: str,
         turn_id: str,
         row: tuple[Any, ...],
-    ) -> TurnWireEvent:
+        *,
+        display_map: Mapping[str, tuple[Any, ...]],
+        scope_redact_tokens: tuple[str, ...],
+    ) -> tuple[TurnWireEvent, tuple[str, ...], tuple[str, ...]]:
         seq, ev_type, payload_ref, _created_at, prov_complete, payload_bytes, _erased_at, payload_vis = row[:8]
         payload_not_expired = row[8] if len(row) > 8 else True
+        item_roots = tuple(str(u) for u in (row[9] or ())) if len(row) > 9 else ()
+        rank_roots = tuple(str(u) for u in (row[10] or ())) if len(row) > 10 else ()
         cursor = f'seq:{seq}'
         if payload_ref is None:
-            return TurnWireEvent(
-                turn_id=turn_id,
-                seq=seq,
-                event_type=ev_type,
-                cursor=cursor,
-                tombstone=False,
-                redacted=False,
-                payload=None,
+            return (
+                TurnWireEvent(
+                    turn_id=turn_id,
+                    seq=seq,
+                    event_type=ev_type,
+                    cursor=cursor,
+                    tombstone=False,
+                    redacted=False,
+                    payload=None,
+                ),
+                (),
+                (),
             )
+
+        if ev_type == 'receipt' and payload_not_expired is True and payload_bytes is not None:
+            decoded = json.loads(bytes(payload_bytes).decode('utf-8'))
+            if isinstance(decoded, dict) and decoded.get('_v4_receipt_envelope') == 1:
+                authoritative = copy.deepcopy(decoded.get('authoritative') or {})
+                pre_redacted = bool(decoded.get('pre_redacted'))
+                display_ref_str = decoded.get('display_ref')
+                if pre_redacted or payload_vis is not True:
+                    redacted = self._redact_committed_receipt_payload(scope, authoritative)
+                    return (
+                        TurnWireEvent(
+                            turn_id=turn_id,
+                            seq=seq,
+                            event_type=ev_type,
+                            cursor=cursor,
+                            tombstone=False,
+                            redacted=True,
+                            payload=redacted,
+                        ),
+                        (),
+                        (),
+                    )
+                if isinstance(display_ref_str, str) and display_ref_str:
+                    drow = display_map.get(display_ref_str)
+                    d_visible = bool(
+                        drow is not None
+                        and drow[1] is not None
+                        and drow[2] is None
+                        and drow[5] is True
+                        and drow[6] is True
+                    )
+                    if d_visible:
+                        assert drow is not None
+                        d_obj = json.loads(bytes(drow[1]).decode('utf-8'))
+                        d_fields = d_obj.get('display') if isinstance(d_obj, dict) else {}
+                        if isinstance(d_fields, dict) and not _mapping_hits_redact_tokens(d_fields, scope_redact_tokens):
+                            merged = {**authoritative, **d_fields}
+                            d_items = tuple(str(u) for u in (drow[3] or ()))
+                            d_ranks = tuple(str(u) for u in (drow[4] or ()))
+                            return (
+                                TurnWireEvent(
+                                    turn_id=turn_id,
+                                    seq=seq,
+                                    event_type=ev_type,
+                                    cursor=cursor,
+                                    tombstone=False,
+                                    redacted=False,
+                                    payload=merged,
+                                ),
+                                d_items,
+                                d_ranks,
+                            )
+                    redacted = self._redact_committed_receipt_payload(scope, authoritative)
+                    return (
+                        TurnWireEvent(
+                            turn_id=turn_id,
+                            seq=seq,
+                            event_type=ev_type,
+                            cursor=cursor,
+                            tombstone=False,
+                            redacted=True,
+                            payload=redacted,
+                        ),
+                        (),
+                        (),
+                    )
+                return (
+                    TurnWireEvent(
+                        turn_id=turn_id,
+                        seq=seq,
+                        event_type=ev_type,
+                        cursor=cursor,
+                        tombstone=False,
+                        redacted=False,
+                        payload=authoritative,
+                    ),
+                    (),
+                    (),
+                )
+
+            # Legacy single-carrier receipt fallback
+            if payload_vis is True:
+                already_red = isinstance(decoded, dict) and decoded.get('display_redacted') is True
+                non_auth = (
+                    {k: v for k, v in decoded.items() if k not in _RECEIPT_AUTHORITATIVE_KEYS}
+                    if isinstance(decoded, dict)
+                    else {}
+                )
+                if not already_red and _mapping_hits_redact_tokens(non_auth, scope_redact_tokens):
+                    redacted = self._redact_committed_receipt_payload(scope, decoded)
+                    return (
+                        TurnWireEvent(
+                            turn_id=turn_id,
+                            seq=seq,
+                            event_type=ev_type,
+                            cursor=cursor,
+                            tombstone=False,
+                            redacted=True,
+                            payload=redacted,
+                        ),
+                        (),
+                        (),
+                    )
+                return (
+                    TurnWireEvent(
+                        turn_id=turn_id,
+                        seq=seq,
+                        event_type=ev_type,
+                        cursor=cursor,
+                        tombstone=False,
+                        redacted=already_red,
+                        payload=decoded,
+                    ),
+                    () if already_red else item_roots,
+                    () if already_red else rank_roots,
+                )
+            if prov_complete is True:
+                redacted = self._redact_committed_receipt_payload(scope, decoded)
+                return (
+                    TurnWireEvent(
+                        turn_id=turn_id,
+                        seq=seq,
+                        event_type=ev_type,
+                        cursor=cursor,
+                        tombstone=False,
+                        redacted=True,
+                        payload=redacted,
+                    ),
+                    (),
+                    (),
+                )
 
         if payload_vis is True and payload_not_expired is True and payload_bytes is not None:
             decoded = json.loads(bytes(payload_bytes).decode('utf-8'))
-            return TurnWireEvent(
-                turn_id=turn_id,
-                seq=seq,
-                event_type=ev_type,
-                cursor=cursor,
-                tombstone=False,
-                redacted=False,
-                payload=decoded,
-            )
-
-        # Case #28: committed receipt retains authoritative SAVED status while redacting revoked display fields.
-        if ev_type == 'receipt' and prov_complete is True and payload_not_expired is True and payload_bytes is not None:
-            decoded = json.loads(bytes(payload_bytes).decode('utf-8'))
-            redacted = self._redact_committed_receipt_payload(scope, decoded)
-            return TurnWireEvent(
-                turn_id=turn_id,
-                seq=seq,
-                event_type=ev_type,
-                cursor=cursor,
-                tombstone=False,
-                redacted=True,
-                payload=redacted,
+            return (
+                TurnWireEvent(
+                    turn_id=turn_id,
+                    seq=seq,
+                    event_type=ev_type,
+                    cursor=cursor,
+                    tombstone=False,
+                    redacted=False,
+                    payload=decoded,
+                ),
+                item_roots,
+                rank_roots,
             )
 
         # Fail-closed empty tombstone (revoked root, 0044 erasure fence, incomplete provenance, erased/expired).
-        return TurnWireEvent(
-            turn_id=turn_id,
-            seq=seq,
-            event_type=ev_type,
-            cursor=cursor,
-            tombstone=True,
-            redacted=False,
-            payload=None,
+        return (
+            TurnWireEvent(
+                turn_id=turn_id,
+                seq=seq,
+                event_type=ev_type,
+                cursor=cursor,
+                tombstone=True,
+                redacted=False,
+                payload=None,
+            ),
+            (),
+            (),
         )
 
     def replay_events(
@@ -1894,8 +2565,12 @@ class PgV4TurnStore:
         if turn_uuid is None:
             raise TurnAccessDeniedError('turn unavailable')
 
-        with self._shared_gate(scope):
-            with self._scoped_tx(scope, read_only=True) as (_conn, cur, _msg_sc, trip_sc):
+        with self._shared_gate(scope) as slot:
+            with self._scoped_tx(scope, read_only=False) as (_conn, cur, msg_sc, trip_sc):
+                mem_state = self._read_memory_epoch_under_barrier(cur, msg_sc)
+                if mem_state.initialized and mem_state.active is not True:
+                    raise MemoryScopeInactiveError('account memory scope is inactive')
+
                 b_row = cur.execute(
                     'SELECT b.turn_id, b.created_at, b.expires_at, pg_catalog.clock_timestamp() AS db_now '
                     '  FROM public.cj_turn_binding b '
@@ -1911,11 +2586,22 @@ class PgV4TurnStore:
                     ov = self._overlays.get((trip_sc, turn_id_str))
                     min_retained = ov.min_retained_seq if ov is not None else 1
                     force_expired = ov.force_cursor_expired if ov is not None else False
+                    scope_redact_tokens = tuple(self._redact_tokens_by_scope.get(scope, ()))
 
                 if force_expired or binding_expires_at <= db_now:
-                    raise CursorExpiredError(turn_id_str, after_seq, min_retained)
+                    raise CursorExpiredError(
+                        turn_id_str,
+                        after_seq,
+                        min_retained,
+                        memory_epoch=mem_state.epoch,
+                    )
                 if after_seq < min_retained - 1:
-                    raise CursorExpiredError(turn_id_str, after_seq, min_retained)
+                    raise CursorExpiredError(
+                        turn_id_str,
+                        after_seq,
+                        min_retained,
+                        memory_epoch=mem_state.epoch,
+                    )
 
                 ev_rows = cur.execute(
                     'SELECT e.seq, e.event_type, e.payload_ref, e.created_at, '
@@ -1923,7 +2609,8 @@ class PgV4TurnStore:
                     '       CASE WHEN e.payload_ref IS NULL THEN TRUE '
                     '            ELSE public.cj_v4_payload_visible(p.scope, p.payload_ref) END, '
                     '       CASE WHEN e.payload_ref IS NULL THEN TRUE '
-                    '            ELSE (p.expires_at > pg_catalog.clock_timestamp()) END '
+                    '            ELSE (p.expires_at > pg_catalog.clock_timestamp()) END, '
+                    '       p.item_root_ids, p.rank_root_ids '
                     '  FROM public.cj_turn_event e '
                     '  LEFT JOIN public.cj_v4_payload_registry p '
                     '    ON (p.scope, p.payload_ref) = (e.scope, e.payload_ref) '
@@ -1931,15 +2618,49 @@ class PgV4TurnStore:
                     ' ORDER BY e.seq ASC',
                     (trip_sc, turn_uuid),
                 ).fetchall()
+                display_map = self._fetch_receipt_display_map(cur, trip_sc, ev_rows)
+                rev_cnt_row = cur.execute(
+                    'SELECT count(*)::integer FROM public.cj_v4_revoked_root WHERE scope = %s',
+                    (trip_sc,),
+                ).fetchone()
+                fence_epoch = (int(rev_cnt_row[0]) if rev_cnt_row else 0) + (mem_state.epoch or 0)
 
-        timing, _status, terminal, last_seq = self._build_timing_from_db(
-            trip_sc, turn_id_str, binding_created_at, ev_rows
-        )
-        wire_events = [
-            self._project_db_event(scope, turn_id_str, row)
-            for row in ev_rows
-            if row[0] > after_seq
-        ]
+            timing, _status, terminal, last_seq = self._build_timing_from_db(
+                trip_sc, turn_id_str, binding_created_at, ev_rows
+            )
+            wire_events: list[TurnWireEvent] = []
+            emitted_items: set[str] = set()
+            emitted_ranks: set[str] = set()
+            for row in ev_rows:
+                if row[0] <= after_seq:
+                    continue
+                we, e_items, e_ranks = self._project_db_event_with_provenance(
+                    scope,
+                    turn_id_str,
+                    row,
+                    display_map=display_map,
+                    scope_redact_tokens=scope_redact_tokens,
+                )
+                wire_events.append(we)
+                if not we.tombstone:
+                    emitted_items.update(e_items)
+                    emitted_ranks.update(e_ranks)
+
+            # Record emitted non-tombstone provenance in boundary ledger before releasing shared permit (#11).
+            if any(not ev.tombstone for ev in wire_events):
+                slot.record_dispatched(
+                    DispatchedBoundaryEntry(
+                        dispatch_id=f'replay:{turn_id_str}:{after_seq}:{last_seq}',
+                        channel=DispatchChannel.SSE_REPLAY,
+                        memory_epoch=mem_state.epoch,
+                        fence_epoch=fence_epoch,
+                        item_root_ids=frozenset(emitted_items),
+                        rank_root_ids=frozenset(emitted_ranks),
+                        dispatched_at_mono=time.monotonic(),
+                        external_target='http_v2_turns_events',
+                    )
+                )
+
         return TurnEventsReplayResponse(
             turn_id=turn_id_str,
             after_seq=after_seq,
@@ -1961,8 +2682,12 @@ class PgV4TurnStore:
         if turn_uuid is None:
             raise TurnAccessDeniedError('turn unavailable')
 
-        with self._shared_gate(scope):
-            with self._scoped_tx(scope, read_only=True) as (_conn, cur, msg_sc, trip_sc):
+        with self._shared_gate(scope) as slot:
+            with self._scoped_tx(scope, read_only=False) as (_conn, cur, msg_sc, trip_sc):
+                mem_state = self._read_memory_epoch_under_barrier(cur, msg_sc)
+                if mem_state.initialized and mem_state.active is not True:
+                    raise MemoryScopeInactiveError('account memory scope is inactive')
+
                 b_row = cur.execute(
                     'SELECT b.turn_id, b.run_ref, b.created_at, f.eid '
                     '  FROM public.cj_turn_binding b '
@@ -1973,12 +2698,9 @@ class PgV4TurnStore:
                 if b_row is None:
                     raise TurnAccessDeniedError('turn unavailable')
 
-                turn_id_str, run_ref, binding_created_at, eid = str(b_row[0]), b_row[1], b_row[2], str(b_row[3])
-                mem_row = cur.execute(
-                    'SELECT epoch FROM public.cj_memory_scope WHERE scope = %s AND active',
-                    (msg_sc,),
-                ).fetchone()
-                live_epoch = int(mem_row[0]) if mem_row is not None else None
+                turn_id_str, run_ref, binding_created_at, eid_uuid = str(b_row[0]), b_row[1], b_row[2], b_row[3]
+                ext_episode_id, _saved_locale = self._resolve_turn_meta(cur, trip_sc, b_row[0], eid_uuid)
+                live_epoch = mem_state.epoch
 
                 ev_rows = cur.execute(
                     'SELECT e.seq, e.event_type, e.payload_ref, e.created_at, '
@@ -1986,7 +2708,8 @@ class PgV4TurnStore:
                     '       CASE WHEN e.payload_ref IS NULL THEN TRUE '
                     '            ELSE public.cj_v4_payload_visible(p.scope, p.payload_ref) END, '
                     '       CASE WHEN e.payload_ref IS NULL THEN TRUE '
-                    '            ELSE (p.expires_at > pg_catalog.clock_timestamp()) END '
+                    '            ELSE (p.expires_at > pg_catalog.clock_timestamp()) END, '
+                    '       p.item_root_ids, p.rank_root_ids '
                     '  FROM public.cj_turn_event e '
                     '  LEFT JOIN public.cj_v4_payload_registry p '
                     '    ON (p.scope, p.payload_ref) = (e.scope, e.payload_ref) '
@@ -1994,26 +2717,62 @@ class PgV4TurnStore:
                     ' ORDER BY e.seq ASC',
                     (trip_sc, turn_uuid),
                 ).fetchall()
+                display_map = self._fetch_receipt_display_map(cur, trip_sc, ev_rows)
+                rev_cnt_row = cur.execute(
+                    'SELECT count(*)::integer FROM public.cj_v4_revoked_root WHERE scope = %s',
+                    (trip_sc,),
+                ).fetchone()
+                fence_epoch = (int(rev_cnt_row[0]) if rev_cnt_row else 0) + (live_epoch or 0)
 
-        with self._meta_lock:
-            ov = self._overlays.get((trip_sc, turn_id_str))
-            min_retained = ov.min_retained_seq if ov is not None else 1
+            with self._meta_lock:
+                ov = self._overlays.get((trip_sc, turn_id_str))
+                min_retained = ov.min_retained_seq if ov is not None else 1
+                scope_redact_tokens = tuple(self._redact_tokens_by_scope.get(scope, ()))
 
-        timing, status, terminal, last_seq = self._build_timing_from_db(
-            trip_sc, turn_id_str, binding_created_at, ev_rows
-        )
-        wire_events = [
-            self._project_db_event(scope, turn_id_str, row)
-            for row in ev_rows
-            if row[0] >= min_retained
-        ]
+            timing, status, terminal, last_seq = self._build_timing_from_db(
+                trip_sc, turn_id_str, binding_created_at, ev_rows
+            )
+            wire_events: list[TurnWireEvent] = []
+            emitted_items: set[str] = set()
+            emitted_ranks: set[str] = set()
+            for row in ev_rows:
+                if row[0] < min_retained:
+                    continue
+                we, e_items, e_ranks = self._project_db_event_with_provenance(
+                    scope,
+                    turn_id_str,
+                    row,
+                    display_map=display_map,
+                    scope_redact_tokens=scope_redact_tokens,
+                )
+                wire_events.append(we)
+                if not we.tombstone:
+                    emitted_items.update(e_items)
+                    emitted_ranks.update(e_ranks)
+
+            # Record emitted non-tombstone provenance in boundary ledger before releasing shared permit (#11).
+            if any(not ev.tombstone for ev in wire_events):
+                slot.record_dispatched(
+                    DispatchedBoundaryEntry(
+                        dispatch_id=f'snapshot:{turn_id_str}:{last_seq}',
+                        channel=DispatchChannel.SSE_REPLAY,
+                        memory_epoch=live_epoch,
+                        fence_epoch=fence_epoch,
+                        item_root_ids=frozenset(emitted_items),
+                        rank_root_ids=frozenset(emitted_ranks),
+                        dispatched_at_mono=time.monotonic(),
+                        external_target='http_v2_turns_snapshot',
+                    )
+                )
+
         reconciliation = _reconcile_action_from_events(wire_events, action_id, terminal=terminal)
         return TurnSnapshotResponse(
             turn_id=turn_id_str,
             run_ref=run_ref,
-            episode_id=eid,
+            episode_id=ext_episode_id,
             status=status,
             last_seq=last_seq,
+            min_retained_seq=min_retained,
             memory_epoch=live_epoch,
             events=wire_events,
             timing=timing,

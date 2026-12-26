@@ -39,6 +39,7 @@ End-to-end assertions covered on real PG 17.11:
 """
 from __future__ import annotations
 
+import asyncio
 import atexit
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -69,6 +70,7 @@ from cj_api.lio_v4 import (  # noqa: E402
     CommittedReceipt,
     DispatchChannel,
     DispatchDeniedError,
+    DispatchPermitError,
     DispatchSnapshot,
     ExtractEnqueueRef,
     MemoryEpochState,
@@ -80,6 +82,8 @@ from cj_api.lio_v4.pg_store import (  # noqa: E402
     DecisionSlotInput,
     PgV4TurnStore,
     _reset_pooled_connection,
+    coerce_v4_uuid,
+    load_repo_storage_registry_sha256,
     v4_trip_scope_for,
 )
 from cj_api.lio_v4_geo import (  # noqa: E402
@@ -94,7 +98,11 @@ from cj_api.lio_v4_turns import (  # noqa: E402
     CursorStreamReconciler,
     DispatchBlockedError,
     FocusRevisionConflictError,
+    MemoryScopeInactiveError,
+    PermitReentrancyError,
+    PermitTimeoutError,
     TerminalStateViolationError,
+    TurnCreateRequest,
     TurnWireEvent,
 )
 from cj_api.local_account_admission_v2 import retired_for  # noqa: E402
@@ -263,7 +271,16 @@ def _main() -> None:
         )
         try:
             mac_key = b'b109-pg17-integration-hmac-key32'
+            # [P0-3] Default PgV4TurnStore(pool=...) MUST fail closed (require_restore_pin=True) before pin stamp!
             store = PgV4TurnStore(pool=shared_pool, mac_key=mac_key)
+            assert store.expected_registry_sha256 == registry_sha == load_repo_storage_registry_sha256()
+            assert store.check_restore_fence_ready() is False
+            try:
+                store.set_expected_registry_sha256(None)  # type: ignore[arg-type]
+            except ValueError:
+                pass
+            else:
+                raise AssertionError('set_expected_registry_sha256(None) MUST raise ValueError')
             concurrent_store = PgV4TurnStore(pool=concurrent_pool, mac_key=mac_key)
 
             # Mount real FastAPI app via cj_api.app.create_app(...) with real AdmissionChecker.
@@ -276,21 +293,51 @@ def _main() -> None:
                     h.update(extra)
                 return h
 
-            # ---------------------------------------------------------------- 1. Auth & /v1/* Zero Regression
+            # ---------------------------------------------------------------- 0. Case #23 [P0-3] Default Fail-Closed Restore Pin Gate
+            r_unpinned = client.post(
+                '/v2/turns',
+                json={
+                    'request_id': 'req-23-default-closed',
+                    'episode_id': 'ep_unpinned_23',
+                    'journey_id': J_U,
+                    'mode': 'preview',
+                    'view': {'device_alias': 'ios-u-23', 'view_id': 'home', 'revision': 1},
+                    'legs': [{'leg_no': 1, 'city_key': 'CN_440100'}],
+                    'memory_epoch': 1,
+                    'locale': 'zh',
+                    'input_ref': 'msg-23',
+                },
+                headers=auth_hdr(SUB_U),
+            )
+            assert r_unpinned.status_code == 503 and r_unpinned.json()['error']['code'] == 'SERVICE_FAIL_CLOSED', r_unpinned.text
+            # Stamp live deployment_instance + registry_sha into cj_v4_restore_fence_pin -> gate opens!
+            with owner() as conn:
+                live_inst = conn.execute('SELECT instance FROM cj.deployment_identity WHERE singleton').fetchone()[0]
+                conn.execute(
+                    'INSERT INTO public.cj_v4_restore_fence_pin('
+                    'singleton, deployment_instance, registry_sha256, schema_version, required_fence_tables'
+                    ") VALUES (true, %s, %s, 84, ARRAY['cj_account_fence','cj_memory_erasure_fence','cj_memory_history_fence','cj_run_payload_erasure','cj_v4_revoked_root'])",
+                    (live_inst, registry_sha),
+                )
+                conn.commit()
+            assert store.check_restore_fence_ready() is True
+            print('PASS 0: [P0-3] Case #23 default fail-closed restore pin (503 before stamp, None rejected, open after stamp) OK')
+
+            # ---------------------------------------------------------------- 1. Auth & /v1/* Zero Regression & [P1-1]/[P2-3] Wire Guards
             probe = client.get('/v1/probe')
             assert probe.status_code == 200 and probe.headers['cache-control'] == 'no-store', probe.text
             assert client.post('/v1/messages', content=b'{}', headers=auth_hdr(SUB_U)).status_code == 503
 
             base_body = {
                 'request_id': 'req-e2e-u-1',
-                'episode_id': str(uuid.uuid4()),
+                'episode_id': 'ep_a1b2c3d4e5f67890',
                 'journey_id': J_U,
                 'mode': 'preview',
                 'view': {'device_alias': 'ios-u-1', 'view_id': 'lio-home', 'revision': 1},
                 'legs': [{'leg_no': 1, 'city_key': 'CN_440100'}],
                 'focus_refs': {'subject': 'pl_gz_beijinglu', 'pace': 'relaxed'},
                 'memory_epoch': 1,
-                'locale': 'zh',
+                'locale': 'de',
                 'input_ref': 'msg-u-1',
             }
             # Missing token & spoofed X-CJ-Account-Scope MUST be 401!
@@ -308,13 +355,36 @@ def _main() -> None:
             # Uninvited & retired accounts MUST be 403!
             assert client.post('/v2/turns', json=base_body, headers=auth_hdr(SUB_UNINVITED)).status_code == 403
             assert client.post('/v2/turns', json=base_body, headers=auth_hdr(SUB_W)).status_code == 403
-            print('PASS 1: FastAPI real AdmissionChecker auth (401/403, spoofed header ignored) & /v1/probe regression clean')
+            # [P1-1] 17 legs -> 422; revision=0 -> 422; [P2-3] duplicate Content-Encoding -> 415!
+            assert client.post(
+                '/v2/turns',
+                json=dict(base_body, request_id='req-17-legs', legs=[{'leg_no': i, 'city_key': 'CN_440100'} for i in range(1, 18)]),
+                headers=auth_hdr(SUB_U),
+            ).status_code == 422
+            assert client.post(
+                '/v2/turns',
+                json=dict(base_body, request_id='req-rev-zero', view={'device_alias': 'ios-u-1', 'view_id': 'lio-home', 'revision': 0}),
+                headers=auth_hdr(SUB_U),
+            ).status_code == 422
+            r_dup_enc = client.post(
+                '/v2/turns',
+                content=json.dumps(dict(base_body, request_id='req-dup-enc')).encode('utf-8'),
+                headers=[
+                    ('Authorization', 'Bearer ' + dev_auth.token(auth_dir, SUB_U, 300)),
+                    ('Content-Type', 'application/json'),
+                    ('Content-Encoding', 'identity'),
+                    ('Content-Encoding', 'gzip'),
+                ],
+            )
+            assert r_dup_enc.status_code == 415 and r_dup_enc.json()['error']['code'] == 'UNSUPPORTED_MEDIA_TYPE'
+            print('PASS 1: FastAPI real AdmissionChecker auth, /v1/probe, [P1-1] 422 legs/rev0 & [P2-3] dup Content-Encoding 415 OK')
 
             # ---------------------------------------------------------------- 2. Full /v2/turns -> PG17 -> SSE -> Resume -> 410 -> /snapshot
             r_create = client.post('/v2/turns', json=base_body, headers=auth_hdr(SUB_U))
             assert r_create.status_code == 200, r_create.text
             d_create = r_create.json()
             assert d_create['idempotent_replay'] is False
+            assert d_create['episode_id'] == 'ep_a1b2c3d4e5f67890'
             assert d_create['focus_applied'] is True
             assert d_create['routed_to_origin_task'] is False
             assert d_create['active_view_revision'] == 1
@@ -322,11 +392,23 @@ def _main() -> None:
             turn_u1 = d_create['turn_id']
             uuid.UUID(turn_u1)  # real PG uuid
 
+            # [P1-1]/[P2-2] Brand-new PgV4TurnStore instance restores exact opaque episode_id AND 8-locale 'de' from PG!
+            fresh_store = PgV4TurnStore(pool=shared_pool, mac_key=mac_key)
+            fresh_binding = fresh_store.get_binding(USER_U, turn_u1)
+            assert fresh_binding.episode_id == 'ep_a1b2c3d4e5f67890', fresh_binding
+            assert fresh_binding.locale == 'de', fresh_binding
+            fresh_focus = fresh_store.active_focus(USER_U, 'ios-u-1', 'lio-home')
+            assert fresh_focus is not None and fresh_focus.eid == 'ep_a1b2c3d4e5f67890'
+            r_replay_create = client.post('/v2/turns', json=base_body, headers=auth_hdr(SUB_U))
+            assert r_replay_create.status_code == 200
+            assert r_replay_create.json()['idempotent_replay'] is True
+            assert r_replay_create.json()['episode_id'] == 'ep_a1b2c3d4e5f67890'
+
             # Verify rows physically landed in 0082 tables under TRIP_U.
             with owner() as conn:
                 assert conn.execute(
                     'SELECT count(*) FROM public.cj_dialogue_episode WHERE scope=%s AND eid=%s',
-                    (TRIP_U, uuid.UUID(base_body['episode_id'])),
+                    (TRIP_U, coerce_v4_uuid(base_body['episode_id'])),
                 ).fetchone() == (1,)
                 assert conn.execute(
                     'SELECT revision, memory_epoch FROM public.cj_focus_frame WHERE scope=%s AND fid=%s',
@@ -338,7 +420,7 @@ def _main() -> None:
                 ).fetchone()
                 assert mac_len == (32,), mac_len
 
-            # Emit events: status (no T_useful), 2 verified blocks, 1 end; verify single-terminal PG refusal!
+            # Emit events: status (no T_useful), 2 verified blocks, 1 receipt, 1 end; verify single-terminal PG refusal!
             store.append_event(USER_U, turn_u1, 'status', {'label': 'Checking places'})
             replay_status = client.get(f'/v2/turns/{turn_u1}/events?after_seq=0', headers=auth_hdr(SUB_U))
             assert replay_status.status_code == 200
@@ -371,6 +453,21 @@ def _main() -> None:
                 pass
             else:
                 raise AssertionError('expected TerminalStateViolationError on duplicate terminal')
+
+            # [P1-1] Invalid Last-Event-ID MUST fail 400 even when ?after_seq=0 is provided;
+            # valid Last-Event-ID + ?after_seq takes max(after_seq, Last-Event-ID)!
+            r_bad_last = client.get(
+                f'/v2/turns/{turn_u1}/events?after_seq=0',
+                headers=auth_hdr(SUB_U, {'Last-Event-ID': 'not-a-cursor'}),
+            )
+            assert r_bad_last.status_code == 400 and r_bad_last.json()['error']['code'] == 'INVALID_CURSOR'
+            r_max_cursor = client.get(
+                f'/v2/turns/{turn_u1}/events?after_seq=1',
+                headers=auth_hdr(SUB_U, {'Last-Event-ID': 'seq:3'}),
+            )
+            assert r_max_cursor.status_code == 200
+            assert r_max_cursor.json()['after_seq'] == 3
+            assert [e['seq'] for e in r_max_cursor.json()['events']] == [4, 5]
 
             # Real SSE streaming with X-Accel-Buffering: no & Cache-Control: no-store, no-transform!
             r_sse_all = client.get(
@@ -405,12 +502,10 @@ def _main() -> None:
                 reconciler.ingest(TurnWireEvent.model_validate(fr['data']))
             assert [e.seq for e in reconciler.applied_events] == [1, 2, 3, 4, 5]
 
-            # Real DB-clock 410 Gone cursor expiry (short binding TTL) + /snapshot recovery!
+            # Real DB-clock 410 Gone cursor expiry (short binding TTL) + memory_epoch + /snapshot recovery & min_retained_seq!
             short_req = store.create_turn(
                 USER_U,
-                type(
-                    __import__('cj_api.lio_v4_turns', fromlist=['TurnCreateRequest']).TurnCreateRequest
-                ) if False else __import__('cj_api.lio_v4_turns', fromlist=['TurnCreateRequest']).TurnCreateRequest(
+                TurnCreateRequest(
                     request_id='req-u-short-cursor',
                     episode_id=base_body['episode_id'],
                     journey_id=J_U,
@@ -435,14 +530,17 @@ def _main() -> None:
             r_410_db = client.get(f'/v2/turns/{short_req.turn_id}/events?after_seq=0', headers=auth_hdr(SUB_U))
             assert r_410_db.status_code == 410, r_410_db.text
             assert r_410_db.json()['error']['code'] == 'CURSOR_EXPIRED'
+            assert r_410_db.json()['error']['memory_epoch'] == 1
             snap_url = r_410_db.json()['error']['snapshot_url']
             r_snap_db = client.get(f'{snap_url}?action_id=act-short-410', headers=auth_hdr(SUB_U))
             assert r_snap_db.status_code == 200, r_snap_db.text
             snap_data = r_snap_db.json()
+            assert snap_data['episode_id'] == 'ep_a1b2c3d4e5f67890'
+            assert snap_data['min_retained_seq'] == 1
             assert [e['seq'] for e in snap_data['events']] == [1, 2]
             assert snap_data['action_reconciliation']['found'] is True
             assert snap_data['action_reconciliation']['outcome'] == 'SAVED'
-            print('PASS 2: /v2/turns -> PG17 0082..0084 -> SSE + Last-Event-ID + DB-clock 410 + /snapshot?action_id OK')
+            print('PASS 2: /v2/turns -> PG17 -> SSE + Last-Event-ID + DB-clock 410(memory_epoch) + /snapshot(min_retained_seq, opaque ep) OK')
 
             # ---------------------------------------------------------------- 3. Case #22 Cross-Account U vs V + 1-Conn Pool Reuse
             # On the EXACT same 1-connection pool (just used by U!):
@@ -556,20 +654,21 @@ def _main() -> None:
             })
             assert v_steal.state == 'not_saved', v_steal
 
-            # (e) Dirty pooled connection (simulated session-level GUC leak) is caught, closed, and fails closed!
-            dirty_conn = psycopg.connect(**dict(runtime_cfg, autocommit=False))
-            dirty_conn.execute("SELECT set_config('cj.message_scope', %s, false)", (USER_U,))
-            dirty_conn.commit()
-            dirty_store = PgV4TurnStore(connect_fn=lambda: dirty_conn, mac_key=mac_key)
-            dirty_app = create_app(_v4_turns_engine=dirty_store, _v4_turns_auth_checker=checker)
-            r_dirty = TestClient(dirty_app).get(f'/v2/turns/{turn_u1}/events?after_seq=0', headers=auth_hdr(SUB_V))
-            assert r_dirty.status_code == 503 and r_dirty.json()['error']['code'] == 'SCOPE_BINDING_FAILED', r_dirty.text
-            assert dirty_conn.closed is True
+            # (e) Dirty pooled connections (cj.message_scope, cj.needs_scope, cj.cleanup_scope) caught, closed, fail-closed!
+            for dirty_guc in ('cj.message_scope', 'cj.needs_scope', 'cj.cleanup_scope'):
+                dirty_conn = psycopg.connect(**dict(runtime_cfg, autocommit=False))
+                dirty_conn.execute('SELECT set_config(%s, %s, false)', (dirty_guc, USER_U))
+                dirty_conn.commit()
+                dirty_store = PgV4TurnStore(connect_fn=lambda c=dirty_conn: c, mac_key=mac_key)
+                dirty_app = create_app(_v4_turns_engine=dirty_store, _v4_turns_auth_checker=checker)
+                r_dirty = TestClient(dirty_app).get(f'/v2/turns/{turn_u1}/events?after_seq=0', headers=auth_hdr(SUB_V))
+                assert r_dirty.status_code == 503 and r_dirty.json()['error']['code'] == 'SCOPE_BINDING_FAILED', (dirty_guc, r_dirty.text)
+                assert dirty_conn.closed is True, dirty_guc
 
             # (f) PgV4TurnStore(database=LocalDatabase) also works with host-instrumented cj_m1_runtime connections!
             db_store = PgV4TurnStore(database=database, mac_key=mac_key)
             assert db_store.get_binding(USER_U, turn_u1).turn_id == turn_u1
-            print('PASS 3: Case #22 cross-account U/V, 1-conn pool hygiene, dirty-conn close, LocalDatabase adapter, uniform 404 & real jc1 isolation OK')
+            print('PASS 3: Case #22 cross-account U/V, 1-conn pool hygiene, [P2-2] dirty-conn close, LocalDatabase, 404 & jc1 OK')
 
             # ---------------------------------------------------------------- 4. Case #12 Empty cj_memory_scope Barrier (NULL != 0)
             with owner() as conn:
@@ -944,7 +1043,248 @@ def _main() -> None:
             assert proj_rcpt.status == 'SAVED' and proj_rcpt.any_redacted is True
             assert proj_rcpt.field_map()['date'] == '12月27日晚餐'
             assert '瑰丽' not in proj_rcpt.field_map()['note'] and 'Rosewood' not in proj_rcpt.field_map()['note']
-            print('PASS 5: Cases #07/#08/#09/#10/#11/#19/#28 mixed privacy split, rank invalidation, permits & SAVED redaction OK')
+
+            # [P0-1] Dual-hash 0044 check for non-UUID raw root strings & >1000 root overflow fail-closed!
+            raw_non_uuid_0044 = 'mem-0044-nonuuid-raw-rosewood'
+            with owner() as conn:
+                conn.execute(
+                    "INSERT INTO public.cj_memory_erasure_fence(scope_digest, kind, reference_sha256) "
+                    "VALUES (%s, 'item', %s)",
+                    (_h(USER_U), _h(raw_non_uuid_0044)),
+                )
+                conn.commit()
+            # (a) shared_dispatch_permit blocked by raw 0044 hash
+            try:
+                with store.shared_dispatch_permit(
+                    USER_U,
+                    DispatchChannel.LLM_REQUEST,
+                    snapshot=DispatchSnapshot(
+                        dispatch_id='disp-0044-raw-nonuuid',
+                        account_scope=USER_U,
+                        principal_id=SUB_U,
+                        memory_epoch=2,
+                        provenance=ProvenanceClosure.complete(item_root_ids=(raw_non_uuid_0044,)),
+                    ),
+                ):
+                    raise AssertionError('non-UUID raw root in 0044 must deny shared_dispatch_permit')
+            except DispatchDeniedError as exc:
+                assert exc.reason == 'item_root_denied', exc.reason
+            # (b) enqueue_memory_extraction blocked by raw 0044 hash
+            try:
+                store.enqueue_memory_extraction(
+                    ExtractEnqueueRef(
+                        account_scope=USER_U,
+                        run_id='run-0044-raw',
+                        message_id='msg-0044-raw',
+                        source_handle=raw_non_uuid_0044,
+                        source_version=1,
+                        memory_epoch=2,
+                        item_root_ids=(raw_non_uuid_0044,),
+                    ),
+                    snapshot=DispatchSnapshot(
+                        dispatch_id='disp-0044-raw-extract',
+                        account_scope=USER_U,
+                        principal_id=SUB_U,
+                        memory_epoch=2,
+                        provenance=ProvenanceClosure.complete(item_root_ids=(raw_non_uuid_0044,)),
+                        requires_consent=True,
+                    ),
+                    enqueue_fn=enqueued_writes.append,
+                )
+            except DispatchDeniedError as exc:
+                assert exc.reason == 'source_handle_denied', exc.reason
+            else:
+                raise AssertionError('non-UUID raw root in 0044 must deny enqueue_memory_extraction')
+            # (c) dispatch_committed_receipt redacts display field backed ONLY by raw 0044 hash while keeping SAVED!
+            proj_0044 = store.dispatch_committed_receipt(
+                USER_U,
+                SUB_U,
+                DispatchChannel.SSE_REPLAY,
+                CommittedReceipt(
+                    action_id='act-0044-raw-rcpt',
+                    status='SAVED',
+                    trip_version=9,
+                    basis_id='basis-0044-raw',
+                    display_fields=(
+                        ReceiptDisplayField(
+                            key='venue',
+                            text='0044隐藏秘境餐厅',
+                            provenance=ProvenanceClosure.complete(item_root_ids=(raw_non_uuid_0044,)),
+                        ),
+                    ),
+                ),
+            )
+            assert proj_0044.status == 'SAVED' and proj_0044.any_redacted is True
+            assert '0044隐藏秘境餐厅' not in proj_0044.field_map()['venue']
+            # (d) >1000 roots (1001) fails closed without silent truncation!
+            roots_1001 = tuple(f'root-ovf-{i}' for i in range(1001))
+            ovf_fence = store.fetch_current_fence_state(USER_U, check_roots=roots_1001)
+            assert ovf_fence.erasure_fence_complete is False
+            try:
+                with store.shared_dispatch_permit(
+                    USER_U,
+                    DispatchChannel.TOOL_CALL,
+                    snapshot=DispatchSnapshot(
+                        dispatch_id='disp-ovf-1001',
+                        account_scope=USER_U,
+                        principal_id=SUB_U,
+                        memory_epoch=2,
+                        provenance=ProvenanceClosure(
+                            item_root_ids=frozenset(roots_1001),
+                            provenance_complete=True,
+                            scanned_nodes=0,
+                            max_scan=2000,
+                        ),
+                    ),
+                ):
+                    raise AssertionError('1001-root closure MUST fail closed')
+            except DispatchDeniedError as exc:
+                assert exc.reason in ('erasure_fence_incomplete', 'provenance_incomplete', 'provenance_root_limit_exceeded'), exc.reason
+
+            # [P0-2] Case #28 (a): Appending a receipt AFTER root_hotel is revoked succeeds pre-redacted (zero 42501, zero PII)!
+            r_late_rcpt_turn = client.post(
+                '/v2/turns',
+                json=dict(
+                    base_body,
+                    request_id='req-28-late-rcpt',
+                    episode_id='ep_28_late_receipt',
+                    view={'device_alias': 'ios-u-28late', 'view_id': 'v-28late', 'revision': 1},
+                    memory_epoch=2,
+                ),
+                headers=auth_hdr(SUB_U),
+            )
+            assert r_late_rcpt_turn.status_code == 200
+            tid_late_rcpt = r_late_rcpt_turn.json()['turn_id']
+            store.append_event(
+                USER_U,
+                tid_late_rcpt,
+                'receipt',
+                {
+                    'action_id': 'act-28-post-revoke',
+                    'outcome': 'SAVED',
+                    'journey_id': J_U,
+                    'journey_version': 9,
+                    'basis_id': 'basis-28-post',
+                    'display_summary': '瑰丽酒店 Rosewood 旁晚餐',
+                },
+                item_root_ids=(root_hotel,),
+            )
+            store.append_event(USER_U, tid_late_rcpt, 'end', {'outcome': 'done'})
+            r_late_ev = client.get(f'/v2/turns/{tid_late_rcpt}/events?after_seq=0', headers=auth_hdr(SUB_U))
+            r_late_snap = client.get(f'/v2/turns/{tid_late_rcpt}/snapshot?action_id=act-28-post-revoke', headers=auth_hdr(SUB_U))
+            assert r_late_ev.status_code == 200 and r_late_snap.status_code == 200
+            assert '瑰丽' not in r_late_ev.text and 'rosewood' not in r_late_ev.text.casefold()
+            assert r_late_ev.json()['events'][0]['redacted'] is True
+            assert r_late_ev.json()['events'][0]['payload']['outcome'] == 'SAVED'
+            assert r_late_snap.json()['action_reconciliation']['found'] is True
+            assert r_late_snap.json()['action_reconciliation']['outcome'] == 'SAVED'
+            assert r_late_snap.json()['action_reconciliation']['redacted'] is True
+
+            # [P0-2] Case #28 (b): Real cj_local_cleanup running cj_v4_cleanup_erase_roots physically blanks Carrier 1,
+            # YET Carrier 2 preserves SAVED receipt & action_reconciliation with zero sensitive bytes!
+            sub_u_clean = _h('v4-int-cleanup-u')
+            op_mem_u = 'op-v4-int-mem-u'
+            plan_bytes_u = json.dumps(
+                {'business/trip-authoritative': {'domain_scope': TRIP_U, 'selection': {'kind': 'memory'}}},
+                separators=(',', ':'),
+                sort_keys=True,
+            ).encode('utf-8')
+            req_bytes_u = json.dumps({'op': op_mem_u, 'scope': TRIP_U}, separators=(',', ':')).encode('utf-8')
+            with owner() as conn:
+                conn.execute(
+                    'INSERT INTO public.cj_cleanup_operation('
+                    'subject_digest, operation_id, confirmation_digest, purpose, plan_digest, plan_bytes,'
+                    'registry_bytes, inventory, protocol_versions, targets, blocked'
+                    ") VALUES (%s, %s, %s, 'memory', %s, %s, %s, '[\"business/trip-authoritative\"]'::jsonb,"
+                    "'[\"CLEANUP@1.1\"]'::jsonb, '[\"business/trip-authoritative\"]'::jsonb, false)",
+                    (sub_u_clean, op_mem_u, _h('conf-' + op_mem_u), sha256(plan_bytes_u).hexdigest(), plan_bytes_u, b'{}'),
+                )
+                conn.execute(
+                    'INSERT INTO public.cj_cleanup_step('
+                    'subject_digest, operation_id, target, invocation_id, request_digest, request_bytes, state'
+                    ") VALUES (%s, %s, 'business/trip-authoritative', 'inv-mem-u', %s, %s, 'in_progress')",
+                    (sub_u_clean, op_mem_u, sha256(req_bytes_u).hexdigest(), req_bytes_u),
+                )
+                conn.commit()
+            cleanup_cfg = dict(config, user='cj_local_cleanup')
+            cleanup_cfg.pop('password', None)
+            with psycopg.connect(**dict(cleanup_cfg, autocommit=False)) as cconn:
+                cconn.execute('SET TRANSACTION ISOLATION LEVEL READ COMMITTED')
+                cconn.execute(
+                    "SELECT set_config('cj.cleanup_scope', %s, true),"
+                    " set_config('cj.cleanup_subject', %s, true),"
+                    " set_config('cj.cleanup_operation', %s, true),"
+                    " set_config('cj.cleanup_purpose', 'memory', true)",
+                    (TRIP_U, sub_u_clean, op_mem_u),
+                )
+                erase_stats = cconn.execute(
+                    'SELECT public.cj_v4_cleanup_erase_roots(%s, %s)',
+                    (TRIP_U, [root_hotel]),
+                ).fetchone()[0]
+                cconn.commit()
+            assert erase_stats['payloads_erased'] >= 1, erase_stats
+            # Verify Carrier 1 bytes referencing root_hotel are PHYSICALLY NULL in PG17!
+            with owner() as conn:
+                unerased = conn.execute(
+                    'SELECT count(*) FROM public.cj_v4_payload_registry '
+                    ' WHERE scope = %s AND (item_root_ids && %s::uuid[] OR rank_root_ids && %s::uuid[]) '
+                    '   AND (payload_bytes IS NOT NULL OR erased_at IS NULL)',
+                    (TRIP_U, [root_hotel], [root_hotel]),
+                ).fetchone()
+                assert unerased == (0,), unerased
+            # Replay & /snapshot STILL report SAVED + redacted=True after physical erasure!
+            r_post_erase_ev = client.get(f'/v2/turns/{tid_priv}/events?after_seq=0', headers=auth_hdr(SUB_U))
+            r_post_erase_snap = client.get(f'/v2/turns/{tid_priv}/snapshot?action_id=act-28-pg', headers=auth_hdr(SUB_U))
+            assert r_post_erase_ev.status_code == 200 and r_post_erase_snap.status_code == 200
+            for raw_txt in (r_post_erase_ev.text, r_post_erase_snap.text):
+                assert '瑰丽' not in raw_txt and 'rosewood' not in raw_txt.casefold()
+            rcpt_after_erase = {ev['seq']: ev for ev in r_post_erase_ev.json()['events']}[6]
+            assert rcpt_after_erase['tombstone'] is False and rcpt_after_erase['redacted'] is True
+            assert rcpt_after_erase['payload']['outcome'] == 'SAVED'
+            assert r_post_erase_snap.json()['action_reconciliation']['found'] is True
+            assert r_post_erase_snap.json()['action_reconciliation']['outcome'] == 'SAVED'
+            assert r_post_erase_snap.json()['action_reconciliation']['redacted'] is True
+
+            # [P0-4] Case #11 Reverse-Timing Honest Boundary: HTTP replay leaves boundary BEFORE non-UUID revocation!
+            raw_rev_11_root = 'src-reverse-11-peninsula'
+            r_rev11_turn = client.post(
+                '/v2/turns',
+                json=dict(
+                    base_body,
+                    request_id='req-11-reverse-timing',
+                    episode_id='ep_11_reverse_timing',
+                    view={'device_alias': 'ios-u-11', 'view_id': 'v-11', 'revision': 1},
+                    memory_epoch=2,
+                ),
+                headers=auth_hdr(SUB_U),
+            )
+            assert r_rev11_turn.status_code == 200
+            tid_rev11 = r_rev11_turn.json()['turn_id']
+            store.append_event(
+                USER_U,
+                tid_rev11,
+                'verified_block',
+                {'text': '半岛酒店下午茶'},
+                item_root_ids=(raw_rev_11_root,),
+            )
+            # Client actually receives the event over HTTP -> crosses outbound boundary!
+            r_rev11_seen = client.get(f'/v2/turns/{tid_rev11}/events?after_seq=0', headers=auth_hdr(SUB_U))
+            assert r_rev11_seen.status_code == 200 and '半岛酒店' in r_rev11_seen.text
+            # Now user revokes Peninsula Hotel with non-UUID root string -> MUST report already_dispatched honestly!
+            _sp11, rev11_exec = store.execute_mixed_privacy_turn(
+                USER_U,
+                '忘掉半岛酒店，顺便推荐一家茶楼',
+                turn_id=tid_rev11,
+                locale='zh',
+                inventory=TargetMatchInventory(source_roots_by_target={'半岛酒店': (raw_rev_11_root,)}),
+            )
+            assert rev11_exec is not None
+            assert rev11_exec.already_dispatched_boundary.already_left_boundary is True
+            assert rev11_exec.already_dispatched_boundary.recallable is False
+            assert rev11_exec.already_dispatched_boundary.honest_status == 'already_dispatched_cannot_recall'
+            assert len(rev11_exec.already_dispatched_boundary.dispatched_records) >= 1
+            assert str(coerce_v4_uuid(raw_rev_11_root)) in rev11_exec.installed_denied_root_ids
+            print('PASS 5: Cases #07/#08/#09/#10/#11/#19/#28 + [P0-1] 0044 dual-hash/overflow + [P0-2] cleanup survival + [P0-4] reverse-timing OK')
 
             # ---------------------------------------------------------------- 6. Case #14 Concurrent request_id Idempotency & 409
             conc_app = create_app(_v4_turns_engine=concurrent_store, _v4_turns_auth_checker=checker)
@@ -1062,33 +1402,230 @@ def _main() -> None:
                 raise AssertionError('spoofed response_revision was not rejected')
             print('PASS 7: Case #06 per-view (device_alias, view_id, revision) uniqueness, NULL!=0 & anti-hijack OK')
 
-            # ---------------------------------------------------------------- 8. Case #23 Restore Fence Pin Fail-Closed Gate
-            store.set_expected_registry_sha256(registry_sha)
-            assert store.check_restore_fence_ready() is False
-            r_closed = client.post(
+            # ---------------------------------------------------------------- 8. Case #23 [P0-3] Pin Tamper Re-Closes Gate + R1 Hardening Suite ([P1-2]/[P1-3]/[P1-4]/[P2-1])
+            # 8a. [P1-2] authorized_snapshot serializes behind cj_message_scope FOR UPDATE & cj_memory_scope.active=false fails closed 403!
+            n_tid = r_n_turn.json()['turn_id']
+            snap_done = threading.Event()
+            snap_res: dict[str, object] = {}
+            with owner() as lock_conn:
+                lock_conn.execute('SELECT scope FROM public.cj_message_scope WHERE scope = %s FOR UPDATE', (USER_N,))
+
+                def _run_snap():
+                    snap_res['snap'] = concurrent_store.authorized_snapshot(USER_N, n_tid)
+                    snap_done.set()
+
+                ts = threading.Thread(target=_run_snap)
+                ts.start()
+                assert not snap_done.wait(0.2), '[P1-2] authorized_snapshot bypassed cj_message_scope lock barrier!'
+                lock_conn.rollback()
+                ts.join(5)
+                assert snap_done.is_set() and snap_res['snap'].memory_epoch == 1
+
+            with owner() as conn:
+                conn.execute('UPDATE public.cj_memory_scope SET active = false WHERE scope = %s', (USER_N,))
+                conn.commit()
+            try:
+                try:
+                    with store.shared_dispatch_permit(
+                        USER_N,
+                        DispatchChannel.LLM_REQUEST,
+                        snapshot=DispatchSnapshot(
+                            dispatch_id='disp-n-inactive',
+                            account_scope=USER_N,
+                            principal_id=SUB_N,
+                            memory_epoch=1,
+                            provenance=ProvenanceClosure.complete(item_root_ids=(str(uuid.uuid4()),)),
+                        ),
+                    ):
+                        raise AssertionError('inactive memory_scope must deny shared_dispatch_permit')
+                except DispatchDeniedError as exc:
+                    assert exc.reason == 'memory_scope_inactive', exc.reason
+
+                r_inact_ev = client.get(f'/v2/turns/{n_tid}/events?after_seq=0', headers=auth_hdr(SUB_N))
+                r_inact_snap = client.get(f'/v2/turns/{n_tid}/snapshot', headers=auth_hdr(SUB_N))
+                r_inact_post = client.post(
+                    '/v2/turns',
+                    json={
+                        'request_id': 'req-n-inactive-post',
+                        'episode_id': 'ep_n_inactive',
+                        'journey_id': None,
+                        'mode': 'preview',
+                        'view': {'device_alias': 'ios-n-inact', 'view_id': 'home', 'revision': 1},
+                        'legs': [{'leg_no': 1, 'city_key': 'CN_440100'}],
+                        'memory_epoch': 1,
+                        'locale': 'zh',
+                        'input_ref': 'msg-inact',
+                    },
+                    headers=auth_hdr(SUB_N),
+                )
+                for resp in (r_inact_ev, r_inact_snap, r_inact_post):
+                    assert resp.status_code == 403 and resp.json()['error']['code'] == 'MEMORY_SCOPE_INACTIVE', (resp.status_code, resp.text)
+            finally:
+                with owner() as conn:
+                    conn.execute('UPDATE public.cj_memory_scope SET active = true WHERE scope = %s', (USER_N,))
+                    conn.commit()
+
+            # 8b. [P1-3] Reusing existing episode_id with mismatched journey_id, kind, or expired episode -> 409!
+            ep_p13 = 'ep_p13_conflict_guard'
+            r_p13_init = client.post(
                 '/v2/turns',
-                json=dict(base_body, request_id='req-23-closed', view={'device_alias': 'ios-23', 'view_id': 'v23', 'revision': 1}),
+                json=dict(
+                    base_body,
+                    request_id='req-p13-init',
+                    episode_id=ep_p13,
+                    journey_id=None,
+                    mode='preview',
+                    view={'device_alias': 'ios-p13', 'view_id': 'v13', 'revision': 1},
+                    memory_epoch=3,
+                ),
                 headers=auth_hdr(SUB_U),
             )
-            assert r_closed.status_code == 503 and r_closed.json()['error']['code'] == 'SERVICE_FAIL_CLOSED'
+            assert r_p13_init.status_code == 200, r_p13_init.text
+            # Wrong journey_id on existing explore episode (journey_id=None -> J_U) -> 409
+            r_p13_j = client.post(
+                '/v2/turns',
+                json=dict(
+                    base_body,
+                    request_id='req-p13-j-mismatch',
+                    episode_id=ep_p13,
+                    journey_id=J_U,
+                    mode='preview',
+                    view={'device_alias': 'ios-p13', 'view_id': 'v13', 'revision': 2},
+                    memory_epoch=3,
+                ),
+                headers=auth_hdr(SUB_U),
+            )
+            assert r_p13_j.status_code == 409 and r_p13_j.json()['error']['code'] == 'FOCUS_REVISION_CONFLICT', r_p13_j.text
+            # Wrong kind (explore reused as plan/edit) -> 409
+            r_p13_kind = client.post(
+                '/v2/turns',
+                json=dict(
+                    base_body,
+                    request_id='req-p13-kind-mismatch',
+                    episode_id=ep_p13,
+                    journey_id=J_U,
+                    mode='edit',
+                    view={'device_alias': 'ios-p13', 'view_id': 'v13', 'revision': 3},
+                    memory_epoch=3,
+                ),
+                headers=auth_hdr(SUB_U),
+            )
+            assert r_p13_kind.status_code == 409 and r_p13_kind.json()['error']['code'] == 'FOCUS_REVISION_CONFLICT', r_p13_kind.text
+            # Expired episode reused -> 409
+            ep_p13_exp = 'ep_p13_expired_guard'
+            exp_store = PgV4TurnStore(pool=shared_pool, mac_key=mac_key, default_episode_ttl=timedelta(milliseconds=80))
+            exp_store.create_turn(
+                USER_U,
+                TurnCreateRequest(
+                    request_id='req-p13-exp-1',
+                    episode_id=ep_p13_exp,
+                    journey_id=None,
+                    mode='preview',
+                    view={'device_alias': 'ios-p13e', 'view_id': 'v13e', 'revision': 1},
+                    legs=[{'leg_no': 1, 'city_key': 'CN_440100'}],
+                    memory_epoch=3,
+                    locale='zh',
+                    input_ref='in-exp-1',
+                ),
+            )
+            time.sleep(0.15)
+            r_p13_exp = client.post(
+                '/v2/turns',
+                json=dict(
+                    base_body,
+                    request_id='req-p13-exp-2',
+                    episode_id=ep_p13_exp,
+                    journey_id=None,
+                    mode='preview',
+                    view={'device_alias': 'ios-p13e', 'view_id': 'v13e', 'revision': 2},
+                    memory_epoch=3,
+                ),
+                headers=auth_hdr(SUB_U),
+            )
+            assert r_p13_exp.status_code == 409 and r_p13_exp.json()['error']['code'] == 'FOCUS_REVISION_CONFLICT', r_p13_exp.text
 
+            # 8c. [P1-4] Cleanup exclusive barrier PG SQLSTATE 40001 -> HTTP 503 PERMIT_TIMEOUT (never 500)!
+            with owner() as barrier_conn:
+                barrier_conn.execute(
+                    "SELECT pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('cj-v4-scope-barrier:' || %s, 0))",
+                    (TRIP_U,),
+                )
+                r_503_barrier = client.post(
+                    '/v2/turns',
+                    json=dict(
+                        base_body,
+                        request_id='req-p14-cleanup-40001',
+                        episode_id='ep_p14_cleanup_40001',
+                        view={'device_alias': 'ios-p14', 'view_id': 'v14', 'revision': 1},
+                        memory_epoch=3,
+                    ),
+                    headers=auth_hdr(SUB_U),
+                )
+                assert r_503_barrier.status_code == 503 and r_503_barrier.json()['error']['code'] == 'PERMIT_TIMEOUT', (
+                    r_503_barrier.status_code,
+                    r_503_barrier.text,
+                )
+                try:
+                    store.put_decision_slots(USER_U, uuid.uuid4(), [DecisionSlotInput(1, {'k': 'v'})])
+                except PermitTimeoutError:
+                    pass
+                else:
+                    raise AssertionError('[P1-4] put_decision_slots under cleanup barrier must raise PermitTimeoutError')
+                try:
+                    store.append_event(USER_U, tid_rev11, 'status', {'label': 'blocked'})
+                except PermitTimeoutError:
+                    pass
+                else:
+                    raise AssertionError('[P1-4] append_event under cleanup barrier must raise PermitTimeoutError')
+                barrier_conn.rollback()
+
+            # 8d. [P2-1] _shared_gate same-thread reentrancy -> PermitReentrancyError & running event-loop rejected!
+            with store._shared_gate(USER_U):
+                try:
+                    with store._shared_gate(USER_U):
+                        raise AssertionError('nested _shared_gate MUST raise PermitReentrancyError')
+                except PermitReentrancyError:
+                    pass
+
+            async def _check_loop_guard() -> None:
+                try:
+                    with store._shared_gate(USER_U):
+                        raise AssertionError('_shared_gate inside running event loop MUST fail')
+                except DispatchPermitError as exc:
+                    assert exc.code == 'sync_wait_in_event_loop_forbidden', exc.code
+
+            asyncio.run(_check_loop_guard())
+
+            # 8e. [P0-3] Tampering with cj_v4_restore_fence_pin (e.g. post-restore instance drift) re-closes gate 503!
+            with owner() as conn:
+                conn.execute(
+                    'UPDATE public.cj_v4_restore_fence_pin SET deployment_instance = %s WHERE singleton = true',
+                    (uuid.uuid4(),),
+                )
+                conn.commit()
+            assert store.check_restore_fence_ready() is False
+            r_tampered = client.post(
+                '/v2/turns',
+                json=dict(base_body, request_id='req-23-tampered', episode_id='ep_23_tampered', view={'device_alias': 'ios-23', 'view_id': 'v23', 'revision': 1}),
+                headers=auth_hdr(SUB_U),
+            )
+            assert r_tampered.status_code == 503 and r_tampered.json()['error']['code'] == 'SERVICE_FAIL_CLOSED'
+            # Restore live instance so Block 9 passes cleanly
             with owner() as conn:
                 live_inst = conn.execute('SELECT instance FROM cj.deployment_identity WHERE singleton').fetchone()[0]
                 conn.execute(
-                    'INSERT INTO public.cj_v4_restore_fence_pin('
-                    'singleton, deployment_instance, registry_sha256, schema_version, required_fence_tables'
-                    ") VALUES (true, %s, %s, 84, ARRAY['cj_account_fence','cj_memory_erasure_fence','cj_memory_history_fence','cj_run_payload_erasure','cj_v4_revoked_root'])",
-                    (live_inst, registry_sha),
+                    'UPDATE public.cj_v4_restore_fence_pin SET deployment_instance = %s WHERE singleton = true',
+                    (live_inst,),
                 )
                 conn.commit()
             assert store.check_restore_fence_ready() is True
             r_open = client.post(
                 '/v2/turns',
-                json=dict(base_body, request_id='req-23-open', view={'device_alias': 'ios-23', 'view_id': 'v23', 'revision': 1}),
+                json=dict(base_body, request_id='req-23-open', episode_id='ep_23_open', view={'device_alias': 'ios-23', 'view_id': 'v23', 'revision': 1}),
                 headers=auth_hdr(SUB_U),
             )
             assert r_open.status_code == 200, r_open.text
-            print('PASS 8: Case #23 cj_v4_restore_fence_ready fail-closed 503 -> reconciled 200 OK')
+            print('PASS 8: [P1-2] active=false/lock-barrier, [P1-3] ep conflict/expiry, [P1-4] 40001->503, [P2-1] gate guards & [P0-3] pin tamper OK')
 
             # ---------------------------------------------------------------- 9. lio_v4_geo -> PgV4TurnStore VERIFY_BEFORE_EMIT (#01/#24)
             geo_reg = CanonicalGeoRegistry.load_default()

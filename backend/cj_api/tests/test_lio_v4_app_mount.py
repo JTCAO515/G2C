@@ -200,6 +200,115 @@ class TestAppV2TurnsMountAndAuth(unittest.TestCase):
             )
             self.assertEqual(r.status_code, 401)
 
+    def test_wire_alignment_validation_and_duplicate_content_encoding_guards(self) -> None:
+        fence = InMemoryFenceAuthorizer()
+        scope_u = scope_for(self.issuer, 'user-u')
+        fence.initialize_epoch(scope_u, epoch=7)
+        engine = V4TurnEngine(mac_key=b'w' * 32, fence_authorizer=fence)
+        app = create_app(_v4_turns_engine=engine, _v4_turns_auth_checker=self.checker)
+        tok_u = self._mint('user-u')
+
+        with TestClient(app) as client:
+            # [P1-1] 17 legs -> 422; view.revision=0 -> 422
+            legs_17 = [{'leg_no': i, 'city_key': 'CN_440100'} for i in range(1, 18)]
+            r_legs = client.post(
+                '/v2/turns',
+                json=self._turn_body(request_id='req-17-legs', legs=legs_17),
+                headers={'Authorization': f'Bearer {tok_u}'},
+            )
+            self.assertEqual(r_legs.status_code, 422)
+
+            r_rev0 = client.post(
+                '/v2/turns',
+                json=self._turn_body(
+                    request_id='req-rev-0',
+                    view={'device_alias': 'ios-u', 'view_id': 'main', 'revision': 0},
+                ),
+                headers={'Authorization': f'Bearer {tok_u}'},
+            )
+            self.assertEqual(r_rev0.status_code, 422)
+
+            # [P2-3] Duplicate Content-Encoding header -> 415 UNSUPPORTED_MEDIA_TYPE
+            r_dup_enc = client.post(
+                '/v2/turns',
+                content=json.dumps(self._turn_body(request_id='req-dup-enc')).encode('utf-8'),
+                headers=[
+                    ('Authorization', f'Bearer {tok_u}'),
+                    ('Content-Type', 'application/json'),
+                    ('Content-Encoding', 'identity'),
+                    ('Content-Encoding', 'gzip'),
+                ],
+            )
+            self.assertEqual(r_dup_enc.status_code, 415)
+            self.assertEqual(r_dup_enc.json()['error']['code'], 'UNSUPPORTED_MEDIA_TYPE')
+
+            # Valid turn with opaque episode_id
+            r_ok = client.post(
+                '/v2/turns',
+                json=self._turn_body(
+                    request_id='req-cursor-wire',
+                    episode_id='ep_a1b2c3d4e5f67890',
+                    memory_epoch=7,
+                ),
+                headers={'Authorization': f'Bearer {tok_u}'},
+            )
+            self.assertEqual(r_ok.status_code, 200, r_ok.text)
+            tid = r_ok.json()['turn_id']
+            self.assertEqual(r_ok.json()['episode_id'], 'ep_a1b2c3d4e5f67890')
+            for i in range(1, 6):
+                engine.append_event(scope_u, tid, 'verified_block', {'n': i})
+
+            # [P1-1] Invalid Last-Event-ID rejected even when after_seq is set; empty/duplicate rejected;
+            # valid Last-Event-ID + after_seq takes max(after_seq, last_event_id)!
+            r_bad_hdr = client.get(
+                f'/v2/turns/{tid}/events?after_seq=0',
+                headers={'Authorization': f'Bearer {tok_u}', 'Last-Event-ID': 'garbage'},
+            )
+            self.assertEqual(r_bad_hdr.status_code, 400)
+            self.assertEqual(r_bad_hdr.json()['error']['code'], 'INVALID_CURSOR')
+
+            r_empty_hdr = client.get(
+                f'/v2/turns/{tid}/events?after_seq=0',
+                headers={'Authorization': f'Bearer {tok_u}', 'Last-Event-ID': ''},
+            )
+            self.assertEqual(r_empty_hdr.status_code, 400)
+
+            r_dup_hdr = client.get(
+                f'/v2/turns/{tid}/events',
+                headers=[
+                    ('Authorization', f'Bearer {tok_u}'),
+                    ('Last-Event-ID', 'seq:1'),
+                    ('Last-Event-ID', 'seq:2'),
+                ],
+            )
+            self.assertEqual(r_dup_hdr.status_code, 400)
+
+            r_max = client.get(
+                f'/v2/turns/{tid}/events?after_seq=1',
+                headers={'Authorization': f'Bearer {tok_u}', 'Last-Event-ID': 'seq:3'},
+            )
+            self.assertEqual(r_max.status_code, 200)
+            self.assertEqual(r_max.json()['after_seq'], 3)
+            self.assertEqual([e['seq'] for e in r_max.json()['events']], [4, 5])
+
+            # [P1-1] 410 Gone includes memory_epoch; /snapshot includes min_retained_seq
+            engine.expire_cursor(scope_u, tid, new_min_retained_seq=4)
+            r_410 = client.get(
+                f'/v2/turns/{tid}/events?after_seq=1',
+                headers={'Authorization': f'Bearer {tok_u}'},
+            )
+            self.assertEqual(r_410.status_code, 410)
+            self.assertEqual(r_410.json()['error']['memory_epoch'], 7)
+            self.assertEqual(r_410.json()['error']['min_retained_seq'], 4)
+
+            r_snap = client.get(
+                f'/v2/turns/{tid}/snapshot',
+                headers={'Authorization': f'Bearer {tok_u}'},
+            )
+            self.assertEqual(r_snap.status_code, 200)
+            self.assertEqual(r_snap.json()['min_retained_seq'], 4)
+            self.assertEqual(r_snap.json()['memory_epoch'], 7)
+
     def test_admission_scope_resolver_helper_exports(self) -> None:
         resolver = create_admission_scope_resolver(self.checker)
         self.assertTrue(callable(resolver))
