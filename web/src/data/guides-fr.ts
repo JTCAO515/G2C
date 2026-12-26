@@ -36,10 +36,10 @@ export const GUIDES_FR: GuideEntry[] = [
       {
         heading: 'Quels sont les frais et plafonds officiellement vérifiés ?',
         paragraphs: [
-          'Seule la page officielle de Tenpay (Weixin Pay) est vérifiée dans notre base au 2026-12-18.',
+          'Seule la page officielle de Tenpay (Weixin Pay) est vérifiée dans notre base au 2026-12-26.',
         ],
         table: {
-          caption: 'Règles de paiement vérifiées et limites connues (vérifié le 2026-12-18)',
+          caption: 'Règles de paiement vérifiées et limites connues (vérifié le 2026-12-26)',
           headers: ['Critère', 'Weixin Pay (Tenpay officiel)', 'Alipay (règle en direct)', 'Carte physique et espèces RMB'],
           rows: [
             ['Achat ≤ 200 RMB', 'Frais carte internationale offerts', 'Vérifier dans Alipay (non vérifié ici)', 'Sans frais d’app (voir frais bancaires FX)'],
@@ -339,7 +339,7 @@ export const GUIDES_FR: GuideEntry[] = [
           headers: ['Ville', 'Règle vérifiée pour les cartes/visiteurs étrangers', 'Vérifié le'],
           rows: [
             ['Pékin', 'Cartes étrangères compatibles en sans contact aux portiques ou bornes', '2026-12-23'],
-            ['Chengdu', 'Alipay lié à une carte étrangère accepté dans tout le métro et bus', '2026-12-16'],
+            ['Chengdu', 'Alipay lié à une carte étrangère accepté dans tout le métro et bus', '2026-12-26'],
             ['Shanghai', 'Comptoirs service : change petite monnaie et achat billet CB (distinct du portique)', '2026-12-23'],
             ['Chongqing', 'Guichets : espèces ou CB POS pour forfaits physiques (hors ligne Bitong)', '2026-12-23'],
             ['Shenzhen', 'Centres clients : CB étrangères acceptées en POS pour billets (distinct du portique)', '2026-12-23'],

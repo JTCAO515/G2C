@@ -3,7 +3,7 @@
 > Exact advance booking windows, Beijing-time drop hours, weekly closures and passport acceptance across 15 verified museums, walls and heritage sites.
 
 - Canonical HTML: https://go2china.space/guides/book-china-attractions-foreign-passport
-- Last verified: 2026-12-16
+- Last verified: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 

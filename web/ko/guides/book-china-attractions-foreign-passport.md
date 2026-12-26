@@ -3,7 +3,7 @@
 > 검증된 15곳의 사전 예약 일수, 베이징 기준 오픈 시각, 정기 휴관 요일 및 여권 예매 안내를 한눈에 확인하세요.
 
 - Canonical HTML: https://go2china.space/ko/guides/book-china-attractions-foreign-passport
-- 최종 확인일: 2026-12-16
+- 최종 확인일: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 

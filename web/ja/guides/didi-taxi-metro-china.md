@@ -3,7 +3,7 @@
 > DiDi国際版またはAlipay/WeChat経由で配車可能。地下鉄での海外カードタッチ決済可否は都市ごとに異なるため注意が必要です。
 
 - Canonical HTML: https://go2china.space/ja/guides/didi-taxi-metro-china
-- 最終確認日: 2026-12-23
+- 最終確認日: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -34,7 +34,7 @@
 | 都市 | 確認済みルール | 確認日 |
 | --- | --- | --- |
 | 北京 | 対応マークのある海外カードは改札タッチおよび券売機購入に対応 | 2026-12-23 |
-| 成都 | 海外カード連携済みAlipayで地下鉄・路線バス全線利用可能 | 2026-12-16 |
+| 成都 | 海外カード連携済みAlipayで地下鉄・路線バス全線利用可能 | 2026-12-26 |
 | 上海 | サービスセンターで両替・海外カード切符購入可（改札タッチとは別） | 2026-12-23 |
 | 重慶 | 窓口で現金／POSカードによる期間乗車券購入可（璧銅線除く） | 2026-12-23 |
 | 深圳 | 顧客サービスセンターのPOSで海外カード購入可（改札タッチとは別） | 2026-12-23 |

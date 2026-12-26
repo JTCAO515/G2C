@@ -31,9 +31,9 @@ export const GUIDES_ES: GuideEntry[] = [
       },
       {
         heading: '¿Cuáles son las comisiones verificadas y sus límites?',
-        paragraphs: ['A fecha 2026-12-18 solo está verificada en esta base la regla oficial de Tenpay (Weixin Pay).'],
+        paragraphs: ['A fecha 2026-12-26 solo está verificada en esta base la regla oficial de Tenpay (Weixin Pay).'],
         table: {
-          caption: 'Reglas de pago verificadas (2026-12-18)',
+          caption: 'Reglas de pago verificadas (2026-12-26)',
           headers: ['Concepto', 'Weixin Pay (Tenpay oficial)', 'Alipay (regla en vivo)', 'Tarjeta física y efectivo RMB'],
           rows: [
             ['Compra ≤ 200 RMB', 'Comisión internacional exenta', 'Revisar en Alipay (no verificado aquí)', 'Sin comisión de app (ver comisión FX bancaria)'],
@@ -304,7 +304,7 @@ export const GUIDES_ES: GuideEntry[] = [
           headers: ['Ciudad', 'Regla verificada', 'Fecha'],
           rows: [
             ['Pekín', 'Tarjetas extranjeras compatibles pueden tocar directamente en tornos o máquinas', '2026-12-23'],
-            ['Chengdu', 'Alipay con tarjeta extranjera sirve en todo el metro y autobuses', '2026-12-16'],
+            ['Chengdu', 'Alipay con tarjeta extranjera sirve en todo el metro y autobuses', '2026-12-26'],
             ['Shanghai', 'Centros de servicio cambian moneda y venden billetes con tarjeta (distinto del torno)', '2026-12-23'],
             ['Chongqing', 'Taquillas venden abonos físicos con efectivo o POS (excluye línea Bitong)', '2026-12-23'],
             ['Shenzhen', 'Atención al cliente acepta tarjetas extranjeras vía POS (distinto del torno)', '2026-12-23'],

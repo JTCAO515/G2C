@@ -3,7 +3,7 @@
 > Use DiDi Greater China or Alipay/WeChat mini-programs for ride-hailing, and check verified city-by-city metro payment differences before tapping your card.
 
 - Canonical HTML: https://go2china.space/guides/didi-taxi-metro-china
-- Last verified: 2026-12-23
+- Last verified: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -34,7 +34,7 @@ Rules differ city by city. Buying a ticket with a foreign card at a counter is N
 | City | Verified foreign-visitor metro payment rule | Checked |
 | --- | --- | --- |
 | Beijing | Supported overseas bank cards can tap directly at rail gates or buy single-journey tickets at machines (check logos) | 2026-12-23 |
-| Chengdu | Alipay linked to an overseas bank card pays rides across metro stations and city buses | 2026-12-16 |
+| Chengdu | Alipay linked to an overseas bank card pays rides across metro stations and city buses | 2026-12-26 |
 | Shanghai | Metro service centers offer small-change exchange & domestic/overseas card ticket purchase (separate from gate tap) | 2026-12-23 |
 | Chongqing | Ticket booths offer cash or accepted POS card payment for physical period passes (excludes Bitong Line) | 2026-12-23 |
 | Shenzhen | Customer service centers accept supported overseas bank cards via POS for tickets (separate from gate tap) | 2026-12-23 |

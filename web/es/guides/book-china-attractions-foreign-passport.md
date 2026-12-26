@@ -3,7 +3,7 @@
 > Ventanas exactas de salida en hora de Pekín (UTC+8), cierres de lunes/martes y reglas de pasaporte en 15 recintos verificados.
 
 - Canonical HTML: https://go2china.space/es/guides/book-china-attractions-foreign-passport
-- Última verificación: 2026-12-16
+- Última verificación: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 

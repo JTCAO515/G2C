@@ -3,7 +3,7 @@
 > اربط بطاقتك المصرفية قبل السفر، وتعرّف على قاعدة 200 يوان / 3% الموثقة في Weixin Pay، واحتفظ ببعض النقد باليوان.
 
 - Canonical HTML: https://go2china.space/ar/guides/alipay-wechat-pay-china
-- آخر تحقق: 2026-12-18
+- آخر تحقق: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -28,7 +28,7 @@
 
 ## ما الرسوم والحدود الموثقة رسمياً؟
 
-حتى تاريخ 2026-12-18، القاعدة الرسمية الوحيدة الموثقة في مصادرنا هي قاعدة Tenpay لتطبيق Weixin Pay.
+حتى تاريخ 2026-12-26، القاعدة الرسمية الوحيدة الموثقة في مصادرنا هي قاعدة Tenpay لتطبيق Weixin Pay.
 
 | البند | Weixin Pay (Tenpay رسمي) | Alipay (الحالي) | البطاقة المادية والنقد |
 | --- | --- | --- | --- |
@@ -37,7 +37,7 @@
 | حدود الصرف الرقمية | غير منشورة رقمياً — راجع التطبيق والبنك | راجع التطبيق والبنك | حسب البنك / الصراف |
 | الشبكات المدعومة | Visa, Mastercard, UnionPay, Amex, JCB, Diners, Discover | Visa, Mastercard, UnionPay, Amex, JCB, Diners, Discover | حسب شعارات القبول |
 
-_قواعد الدفع الموثقة (2026-12-18)_
+_قواعد الدفع الموثقة (2026-12-26)_
 
 ## شروط استرداد ضريبة المغادرة (Tax Refund)
 

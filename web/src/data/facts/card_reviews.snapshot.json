@@ -16,15 +16,15 @@
     },
     {
       "key": "booking.passport_booking.beijing-badaling-passport",
-      "verified_on": "2026-12-16",
+      "verified_on": "2026-12-26",
       "by": "事实与工具线",
-      "record": "knowledge/visitor/reviews/2026-12-16.md"
+      "record": "knowledge/visitor/reviews/2026-12-26.md"
     },
     {
       "key": "booking.passport_booking.chongqing-three-gorges-passport",
-      "verified_on": "2026-12-17",
-      "by": "101 规范线",
-      "record": "knowledge/visitor/reviews/2026-12-17.md"
+      "verified_on": "2026-12-26",
+      "by": "事实与工具线",
+      "record": "knowledge/visitor/reviews/2026-12-26.md"
     },
     {
       "key": "business.trade_fair_registration.guangzhou-canton-fair-buyer-preregistration",
@@ -46,15 +46,15 @@
     },
     {
       "key": "payment.mainland-mobile-pay-foreign-card",
-      "verified_on": "2026-12-18",
+      "verified_on": "2026-12-26",
       "by": "事实与工具线",
-      "record": "knowledge/visitor/reviews/payment/2026-12-18.md"
+      "record": "knowledge/visitor/reviews/2026-12-26.md"
     },
     {
       "key": "transport.chengdu-metro-qr",
-      "verified_on": "2026-12-16",
+      "verified_on": "2026-12-26",
       "by": "事实与工具线",
-      "record": "knowledge/visitor/reviews/2026-12-16.md"
+      "record": "knowledge/visitor/reviews/2026-12-26.md"
     },
     {
       "key": "travel.rail_luggage.rail-luggage",

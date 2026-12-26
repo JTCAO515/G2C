@@ -3,7 +3,7 @@
 > Точные окна открытия продаж (UTC+8), закрытие по понедельникам/вторникам и правила паспортов для 15 проверенных мест.
 
 - Canonical HTML: https://go2china.space/ru/guides/book-china-attractions-foreign-passport
-- Дата проверки: 2026-12-16
+- Дата проверки: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
