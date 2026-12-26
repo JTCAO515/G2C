@@ -118,6 +118,12 @@ LIO_SWITCHES=frozenset({
     'CJ_LIO_PROMPT_V2',
     # #2439: targeted max thinking on DeepSeek answer turns (worker; opened with DeepSeek, JT 12-07).
     'CJ_LIO_TARGETED_MAX',
+    # #2505: strict fail-closed no-think allowlist (`thinking={'type':'disabled'}`) for simple low-risk DeepSeek
+    # answer turns (worker; only '0' or '1', default off; never bypasses safety, allergy, or targeted max).
+    'CJ_LIO_NO_THINK',
+    # #2505: safe first-paragraph incremental streaming for `plan` discussion replies and honest draft progress
+    # (worker; only '0' or '1', default off; fails closed to full buffering on safety/allergy/unsafe segments).
+    'CJ_LIO_PLAN_STREAM',
     # #2435: reviewed fact blocks in the answer prompt (worker; C9 opens it after step 16).
     'CJ_LIO_FACT_BLOCKS',
     # #1595: the Arrival Mode button under entry and landing answers (worker; only 'off' or 'on'). Turn it on only

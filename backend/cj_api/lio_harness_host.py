@@ -423,7 +423,13 @@ class WorkerModel:
         from .real_services import ModelInput
         run = self.run
         # Only with the provider part of #2687 on main does ModelInput take an effort; only with the switch on is it sent.
-        named = ({'effort': request.effort} if effort_enabled() and any(f.name == 'effort' for f in fields(ModelInput)) else {})
+        model_fields = {f.name for f in fields(ModelInput)}
+        named = ({'effort': request.effort} if effort_enabled() and 'effort' in model_fields else {})
+        # #2505: always pass explicit bool verdict (`True` only when harness no_think_admissible + CJ_LIO_NO_THINK=1
+        # on attempt 0; `False` prevents legacy allowlist from overriding a harness rejection).
+        no_think_opt = ({'no_think': bool(getattr(request, 'no_think', False))} if 'no_think' in model_fields else {})
+        thinking_out = {}
+        thinking_opt = ({'thinking_out': thinking_out} if 'thinking_out' in model_fields else {})
         filtered = getattr(provider, 'content_filtered', None)
         # First, as on the old chain, and before the fence below reads them. Added here and not in the harness context, so
         # every call of the turn has them and the turn's own trace never holds them.
@@ -454,7 +460,7 @@ class WorkerModel:
             messages, request.system, run.worker.provider, native_reply, final_answer=not request.allow_tools,
             turn_profile=self.profile, lio_answer=True, national=True, confirmed_destination=True,
             harness_place_labels=True, reask_settled=empty_reask_enabled(),
-            **({'harness_trip_edit': True} if self.trip_edit else {}), **optional, **named))
+            **({'harness_trip_edit': True} if self.trip_edit else {}), **optional, **named, **no_think_opt, **thinking_opt))
         text, called = [], False
         try:
             with closing(chunks):
@@ -471,23 +477,24 @@ class WorkerModel:
             # The supplier withheld the output for its content. The attempt stays unknown in the usage journal, as it
             # always did; the turn goes on to its fixed lead or the conservative answer (#2661).
             _audit.info('LIO_HARNESS_MODEL_FILTERED run_id=%s step=%d', run.binding.run_id, request.step)
-            return ModelTurn(finish='content_filter')
+            return ModelTurn(finish='content_filter', thinking_mode=thinking_out.get('mode'))
         counts = native_reply.get('usage') or {}
         # By name (#2814 review P2-U: by position the reasoning count landed in cache_miss_tokens). The misses are the
         # input the cache did not cover; unknown when the provider gave no cache count. Reasoning tokens are not kept.
         prompt, cached = counts.get('input_tokens') or 0, counts.get('cached_tokens')
         usage = Usage(prompt_tokens=prompt, completion_tokens=counts.get('output_tokens') or 0, cache_hit_tokens=cached,
                       cache_miss_tokens=None if cached is None else max(prompt - cached, 0))
+        actual_mode = thinking_out.get('mode')
         # Exhausting the registered stream includes Meter.settle and the completion guard.
         # Never inspect this marker on the exception path, even if provider metadata exists.
         kind = native_reply.get('unusable')
         if kind is not None:
             _audit.info('LIO_HARNESS_MODEL_UNUSABLE run_id=%s step=%d kind=%s', run.binding.run_id, request.step, kind)
-            return ModelTurn(finish=_UNUSABLE_FINISH[kind], usage=usage)
+            return ModelTurn(finish=_UNUSABLE_FINISH[kind], usage=usage, thinking_mode=actual_mode)
         if not called:
-            return ModelTurn(''.join(text), usage=usage)
+            return ModelTurn(''.join(text), usage=usage, thinking_mode=actual_mode)
         assistant = native_reply['assistant']
-        return ModelTurn(message=assistant, usage=usage, tool_calls=tuple(
+        return ModelTurn(message=assistant, usage=usage, thinking_mode=actual_mode, tool_calls=tuple(
             ToolCall(call['id'], call['function']['name'], call['function']['arguments']) for call in assistant['tool_calls']))
 
 
@@ -748,6 +755,7 @@ def slim_trace(trace):
         if call['kind'] == 'model':
             model_index, tool_index = model_index + 1, 0
             calls.append(dict(kind='model', key='model.tool_turn.' + str(model_index), step=call['step'], effort=call['effort'],
+                              **({'thinking_mode': call['thinking_mode']} if 'thinking_mode' in call else {}),
                               allow_tools=call['allow_tools'], finish=call['finish'], text_chars=len(call['text']),
                               tool_calls=call['tool_calls'], prompt_tokens=call['prompt_tokens'],
                               completion_tokens=call['completion_tokens'], cache_hit_tokens=call['cache_hit_tokens'],

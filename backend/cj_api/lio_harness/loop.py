@@ -82,7 +82,7 @@ def malformed(call):
         return BAD_ARGUMENTS
 
 
-def run_loop(context, route, ports, request, state, *, effort=None, calls=None, ran=None, failed=None, found=None,
+def run_loop(context, route, ports, request, state, *, effort=None, no_think=False, calls=None, ran=None, failed=None, found=None,
              evidence_store=None):
     """Returns the Draft. `calls` collects one trace record per model call and tool call. `ran` is the list of lookups
     already made in this turn; a retry passes the same list on, so the allowance and the no-repeat rule hold per turn.
@@ -99,14 +99,20 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
     query = getattr(ports.tools, 'query', None) or query_of
     for step in range(route.intent.step_limit):
         last = step == route.intent.step_limit - 1
-        asked = ModelRequest(context.system, context.tools, tuple(messages), effort=effort, allow_tools=not last, step=step)
+        step_no_think = bool(no_think and step < 2)
+        asked = ModelRequest(context.system, context.tools, tuple(messages), effort=effort, allow_tools=not last,
+                             step=step, no_think=step_no_think)
         turn = ports.model.complete(asked)
         empty_reason = diagnose_model_turn(turn)
         draft_finish = ('content_filter' if turn.finish == 'content_filter'
                         else (turn.finish if not turn.tool_calls or not last else 'step_limit'))
         step_limit_hit = bool(last and turn.tool_calls and turn.finish != 'content_filter')
         if calls is not None:
-            entry = dict(kind='model', step=step, effort=effort, allow_tools=not last, messages=list(messages),
+            effective_mode = (turn.thinking_mode if getattr(turn, 'thinking_mode', None) is not None
+                              else ('disabled' if asked.no_think else (effort or route.intent.effort)))
+            entry = dict(kind='model', step=step, effort=effort,
+                         thinking_mode=effective_mode,
+                         allow_tools=not last, messages=list(messages),
                          text=turn.text, tool_calls=[dict(name=c.name, arguments=c.arguments) for c in turn.tool_calls],
                          finish=turn.finish, prompt_tokens=turn.usage.prompt_tokens,
                          completion_tokens=turn.usage.completion_tokens, cache_hit_tokens=turn.usage.cache_hit_tokens,

@@ -156,9 +156,10 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     risk_level = turn_risk_level(route, state, gate=gate, cards=cards, visual_input=visual_in)
     trace['streaming_policy'] = policy
     trace['risk_level'] = risk_level
-    trace['no_think_admissible'] = no_think_admissible(
+    admissible_no_think = no_think_admissible(
         route, state, gate=gate, cards=cards, visual_input=visual_in, locale=request.locale,
     )
+    trace['no_think_admissible'] = admissible_no_think
     draft_feasibility = None
     if route.intent.key == 'trip_draft_plan':
         draft_meta = dict(adr='ADR-0014', persisted=False)
@@ -218,6 +219,8 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     from cj_message.lio_safety import no_guarantee_enabled
     from ..lio_allergy_offer import active_allergy
     protect = no_guarantee_enabled() and active_allergy(request, state)
+    from cj_agent.lio_thinking import no_think_enabled
+    no_think_on = admissible_no_think and no_think_enabled()
     attempt, effort, ran, failed, found, sources = 0, None, [], [], [], []
     evidence_store = EvidenceStore()
     if getattr(request, 'visual_input', None) is not None:
@@ -225,8 +228,16 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     made = ()  # the cards tools made in this turn (make_show_card): a retry does not make them again
     pending_phrase_hint = None
     while True:
-        draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran,
+        step_no_think = bool(no_think_on and attempt == 0)
+        draft = run_loop(context, route, ports, request, state, effort=effort, no_think=step_no_think,
+                         calls=trace['calls'], ran=ran,
                          failed=failed, found=found, evidence_store=evidence_store)
+        last_model_call = next((c for c in reversed(trace['calls']) if c.get('kind') == 'model'), None)
+        trace['thinking_mode'] = (
+            last_model_call['thinking_mode']
+            if last_model_call is not None and last_model_call.get('thinking_mode') is not None
+            else ('disabled' if step_no_think else (effort or route.intent.effort))
+        )
         # Tasting advice is out before anything weighs the draft (the checks, the retry feedback, the conservative tiers).
         stripped = strip_unsafe(draft.text, request, gate, active_allergy=protect)
         if stripped != draft.text:
