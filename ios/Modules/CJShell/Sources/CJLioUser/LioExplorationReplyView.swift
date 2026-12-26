@@ -205,8 +205,11 @@ private struct LioExplorationCachedReplyText: View, Equatable {
     }
 
     var body: some View {
-        let renderedBlocks = cache?.blocks(for: text)
-            ?? LioReplyMarkdown.render(text).map(LioReplyTextBlock.make(from:))
+        let renderedBlocks = if let cache {
+            cache.blocks(for: text)
+        } else {
+            LioReplyMarkdown.render(text).map(LioReplyTextBlock.make(from:))
+        }
         if let blocks = renderedBlocks {
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(blocks.indices, id: \.self) { index in

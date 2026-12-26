@@ -33,7 +33,6 @@ func platformMessageKeyBytes() throws -> Data {
     private var active = true
     private var current: MessageKeyOperation?
     private var consumed = false
-    private var unconsumedLookups: Set<UUID> = []
     private var uncertainCreation: MessageKeyRecord?
     private var uncertainClear: UUID?
     public var canUseRestrictedBusiness: Bool { false }
@@ -45,41 +44,13 @@ func platformMessageKeyBytes() throws -> Data {
     public func begin(_ action: MessageKeyAction) throws -> MessageKeyOperation {
         guard active else { throw MessageKeyFailure.inactiveNamespace }
         let operation = MessageKeyOperation(instance: instance, generation: generation, action: action)
-        if action == .lookup {
-            // A read-only lookup still retires any pending mutating operation while allowing
-            // concurrent/overlapping lookups within the same generation.
-            if current?.action != .lookup {
-                current = nil
-                consumed = false
-            }
-            unconsumedLookups.insert(operation.id)
-        } else {
-            current = operation
-            consumed = false
-            unconsumedLookups.removeAll()
-        }
+        current = operation; consumed = false
         return operation
     }
-    public func isCurrent(_ operation: MessageKeyOperation) -> Bool {
-        guard active else { return false }
-        if operation.action == .lookup {
-            return operation.belongs(to: instance, generation: generation, action: .lookup)
-        }
-        return current == operation
-    }
+    public func isCurrent(_ operation: MessageKeyOperation) -> Bool { active && current == operation }
     private func consume(_ operation: MessageKeyOperation, action: MessageKeyAction) throws {
-        if action == .lookup {
-            guard active,
-                  operation.belongs(to: instance, generation: generation, action: .lookup),
-                  unconsumedLookups.remove(operation.id) != nil else {
-                throw MessageKeyFailure.staleOperation
-            }
-            return
-        }
         guard isCurrent(operation), !consumed,
-              operation.belongs(to: instance, generation: generation, action: action) else {
-            throw MessageKeyFailure.staleOperation
-        }
+              operation.belongs(to: instance, generation: generation, action: action) else { throw MessageKeyFailure.staleOperation }
         consumed = true
     }
     private func permitMutation(_ storageState: EncryptedStorageState) throws {
@@ -108,9 +79,7 @@ func platformMessageKeyBytes() throws -> Data {
         } else {
             record = try persistence.read()
         }
-        guard active, operation.belongs(to: instance, generation: generation, action: .lookup) else {
-            throw MessageKeyFailure.staleOperation
-        }
+        guard active, current == operation else { throw MessageKeyFailure.staleOperation }
         guard uncertainCreation == nil else { throw MessageKeyFailure.creationUnconfirmed }
         guard uncertainClear == nil else { throw MessageKeyFailure.clearUnconfirmed }
         guard let record else { return nil }
@@ -132,9 +101,6 @@ func platformMessageKeyBytes() throws -> Data {
     public func create(storageState: EncryptedStorageState, for operation: MessageKeyOperation) throws -> MessageEncryptionKey {
         try consume(operation, action: .create)
         try permitMutation(storageState)
-        // Advance generation before mutating so any suspended lookup from before create() fails as stale.
-        generation = UUID()
-        unconsumedLookups.removeAll()
         guard try persistence.read() == nil else { throw MessageKeyFailure.alreadyExists }
         let record = MessageKeyRecord(id: UUID(), bytes: try randomBytes())
         let candidate = try key(record) // validates 256-bit material before any write
@@ -154,9 +120,6 @@ func platformMessageKeyBytes() throws -> Data {
     public func clear(expectedID: UUID, storageState: EncryptedStorageState, for operation: MessageKeyOperation) throws {
         try consume(operation, action: .clear)
         try permitMutation(storageState)
-        // Advance generation before clearing so any suspended lookup from before clear() fails as stale.
-        generation = UUID()
-        unconsumedLookups.removeAll()
         guard let original = try persistence.read() else { return }
         guard original.id == expectedID else { throw MessageKeyFailure.keyMismatch }
         uncertainClear = expectedID
@@ -172,7 +135,6 @@ func platformMessageKeyBytes() throws -> Data {
     }
     public func invalidate() {
         active = false; generation = UUID(); current = nil
-        unconsumedLookups.removeAll()
         // No deletion: account switch must not destroy another account's encrypted data.
         uncertainCreation = nil
     }

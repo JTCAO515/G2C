@@ -257,10 +257,14 @@ private actor BackgroundLookupGate {
         await gate.waitForEntry(count: 1)
 
         // Start save #2 while save #1 is suspended; FIFO coordinator must hold save #2 until save #1 finishes
-        // (eliminating Swift actor reentrancy).
+        // (eliminating Swift actor reentrancy and single-slot key-provider collisions).
         let task2 = Task { @MainActor in try await store.saveAsync(second) }
-        // Overlapping synchronous existing() lookup during suspended saveAsync must NOT fail with staleOperation.
-        let overlappedKey = try f.keys.existing(expectedID: f.records.record?.id, for: f.keys.begin(.lookup))
+
+        // A sibling ScopedMessageKeyProvider on the same namespace/key record (mirroring ExistingMessageKeyAdapter
+        // running beside LioChatPositionStore's dedicated lioPositionKeys) overlaps saveAsync cleanly.
+        let siblingRecords = PositionKeys(); siblingRecords.record = f.records.record
+        let siblingKeys = ScopedMessageKeyProvider(namespace: f.namespace, persistence: siblingRecords)
+        let overlappedKey = try siblingKeys.existing(expectedID: f.records.record?.id, for: siblingKeys.begin(.lookup))
         #expect(overlappedKey?.id == f.records.record?.id)
 
         // Release save #1, wait for save #2 to enter, then release save #2.
@@ -358,9 +362,11 @@ private actor BackgroundLookupGate {
         #expect(continuity.selectedID == targetID)
         #expect(continuity.draft == "")
 
-        // Resume the earlier in-flight async save: it must NOT overwrite the committed leaveBlank snapshot.
+        // Resume the earlier in-flight async save: it must NOT overwrite the committed leaveBlank snapshot
+        // and must NOT surface a false "Draft isn't saved" positionIssue banner.
         await gate.releaseAll()
         await continuity.awaitPendingPositionWrites()
+        #expect(continuity.positionIssue == nil)
 
         let reopened = LioChatContinuity()
         try reopened.restorePosition(try #require(try store.load()))
@@ -375,20 +381,40 @@ private actor BackgroundLookupGate {
         let store = try f.store()
         try store.save(Data("synthetic-v0".utf8))
 
+        // 1. Separate store with its own dedicated provider (so staleAsync's key lookup still succeeds):
+        //    proves the process-wide per-directory writeEpoch fence blocks stale overwrites with RecoveryError.inactive.
         let staleAsync = Task { @MainActor in
             try await store.saveAsync(Data("synthetic-stale-async".utf8))
         }
         await gate.waitForEntry(count: 1)
 
-        // Commit a newer synchronous write while staleAsync is suspended and NOT cancelled.
+        let siblingRecords = PositionKeys(); siblingRecords.record = f.records.record
+        let siblingKeys = ScopedMessageKeyProvider(namespace: f.namespace, persistence: siblingRecords)
+        let siblingStore = try f.store(keys: siblingKeys)
         let newer = Data("synthetic-newer-sync-leaveBlank".utf8)
-        try store.save(newer)
+        try siblingStore.save(newer)
 
         await gate.releaseAll()
         await #expect(throws: RecoveryError.inactive) {
             try await staleAsync.value
         }
         #expect(try store.load() == newer)
+
+        // 2. Same store / same strict single-slot provider: synchronous save immediately fences the suspended
+        //    saveAsync with staleOperation and never allows stale overwrite.
+        let gate2 = BackgroundLookupGate()
+        f.records.gate = gate2
+        let staleSameStore = Task { @MainActor in
+            try await store.saveAsync(Data("synthetic-stale-same-store".utf8))
+        }
+        await gate2.waitForEntry(count: 1)
+        let newest = Data("synthetic-newest-same-store".utf8)
+        try store.save(newest)
+        await gate2.releaseAll()
+        await #expect(throws: MessageKeyFailure.staleOperation) {
+            try await staleSameStore.value
+        }
+        #expect(try store.load() == newest)
     }
 
     @Test func suspendedSaveAsyncFailsCleanlyWhenKeyProviderInvalidatesMidFlight() async throws {

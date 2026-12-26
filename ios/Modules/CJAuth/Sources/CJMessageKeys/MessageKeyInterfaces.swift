@@ -31,8 +31,8 @@ public enum MessageKeyAction: Sendable { case lookup, create, reconcileCreation,
 public struct MessageKeyOperation: Equatable, Sendable {
     fileprivate let instance: UUID
     fileprivate let generation: UUID
-    let id = UUID()
-    let action: MessageKeyAction
+    fileprivate let id = UUID()
+    fileprivate let action: MessageKeyAction
     init(instance: UUID, generation: UUID, action: MessageKeyAction) {
         self.instance = instance; self.generation = generation; self.action = action
     }

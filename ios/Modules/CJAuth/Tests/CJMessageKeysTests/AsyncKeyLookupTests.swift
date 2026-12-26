@@ -115,51 +115,70 @@ private actor LookupGate {
         }
     }
 
-    @Test func suspendedExistingAsyncSurvivesOverlappingSyncExistingAndConcurrentAsyncLookups() async throws {
+    @Test func independentScopedProvidersForSameNamespaceDoNotCollideDuringSuspendedAsyncLookup() async throws {
         let ns = MessageKeyNamespace(environment: UUID(), account: UUID(), purpose: .localMessageStorageV1)
         let record = MessageKeyRecord(id: UUID(), bytes: Data(repeating: 17, count: 32))
+        let gate = LookupGate()
+        let positionStorage = BackgroundReaderStorage(record: record, gate: gate)
+        let messageStorage = BackgroundReaderStorage(record: record)
+        let positionProvider = ScopedMessageKeyProvider(namespace: ns, persistence: positionStorage)
+        let messageProvider = ScopedMessageKeyProvider(namespace: ns, persistence: messageStorage)
+
+        // Mirrors DevelopmentMessageHost: LioChatPositionStore uses its own dedicated provider
+        // while ExistingMessageKeyAdapter performs synchronous lookups on a separate provider instance.
+        let asyncOp = try positionProvider.begin(.lookup)
+        let asyncTask = Task { @MainActor in
+            try await positionProvider.existingAsync(expectedID: record.id, for: asyncOp)
+        }
+        await gate.waitForEntry(count: 1)
+
+        let syncOp = try messageProvider.begin(.lookup)
+        let syncKey = try messageProvider.existing(expectedID: record.id, for: syncOp)
+        #expect(syncKey?.id == record.id)
+        #expect(positionProvider.isCurrent(asyncOp))
+
+        await gate.releaseAll()
+        let asyncKey = try await asyncTask.value
+        #expect(asyncKey?.id == record.id)
+        #expect(positionStorage.ranOffMain)
+    }
+
+    @Test func reentrantBeginLookupOnSameProviderStrictlyInvalidatesSuspendedExistingAsync() async throws {
+        let ns = MessageKeyNamespace(environment: UUID(), account: UUID(), purpose: .localMessageStorageV1)
+        let record = MessageKeyRecord(id: UUID(), bytes: Data(repeating: 23, count: 32))
         let gate = LookupGate()
         let storage = BackgroundReaderStorage(record: record, gate: gate)
         let provider = ScopedMessageKeyProvider(namespace: ns, persistence: storage)
 
+        // Strict single-slot `current == operation` security fence (required by CJOfflineTrip CanonicalKeyTests):
+        // any re-entrant begin(.lookup) on the SAME provider must immediately retire the earlier operation.
         let op1 = try provider.begin(.lookup)
         let task1 = Task { @MainActor in
             try await provider.existingAsync(expectedID: record.id, for: op1)
         }
         await gate.waitForEntry(count: 1)
 
-        // Start a second concurrent async lookup while the first is suspended on CheckedContinuation.
-        let op2 = try provider.begin(.lookup)
-        let task2 = Task { @MainActor in
-            try await provider.existingAsync(expectedID: record.id, for: op2)
-        }
-        await gate.waitForEntry(count: 2)
-
-        // Synchronous existing() lookup overlaps both suspended async lookups without breaking them.
         let syncOp = try provider.begin(.lookup)
+        #expect(!provider.isCurrent(op1))
         let syncKey = try provider.existing(expectedID: record.id, for: syncOp)
         #expect(syncKey?.id == record.id)
-        #expect(provider.isCurrent(op1))
-        #expect(provider.isCurrent(op2))
 
-        // Reusing an already-consumed lookup operation must still fail as stale.
+        // Reusing an already-consumed lookup operation also fails as stale.
         #expect(throws: MessageKeyFailure.staleOperation) {
             _ = try provider.existing(expectedID: record.id, for: syncOp)
         }
 
         await gate.releaseAll()
-        let asyncKey1 = try await task1.value
-        let asyncKey2 = try await task2.value
-        #expect(asyncKey1?.id == record.id)
-        #expect(asyncKey2?.id == record.id)
-        #expect(storage.ranOffMain)
+        await #expect(throws: MessageKeyFailure.staleOperation) {
+            _ = try await task1.value
+        }
     }
 
-    @Test func suspendedExistingAsyncFailsAsStaleWhenInvalidatedOrClearedMidFlight() async throws {
+    @Test func suspendedExistingAsyncFailsAsStaleWhenInvalidatedOrMutatedMidFlight() async throws {
         let ns = MessageKeyNamespace(environment: UUID(), account: UUID(), purpose: .localMessageStorageV1)
         let record = MessageKeyRecord(id: UUID(), bytes: Data(repeating: 9, count: 32))
 
-        // 1. Invalidate while suspended in CheckedContinuation-gated backgroundReader.
+        // 1. invalidate() while suspended in CheckedContinuation-gated backgroundReader.
         let gate1 = LookupGate()
         let storage1 = BackgroundReaderStorage(record: record, gate: gate1)
         let provider1 = ScopedMessageKeyProvider(namespace: ns, persistence: storage1)
@@ -175,7 +194,7 @@ private actor LookupGate {
             _ = try await task1.value
         }
 
-        // 2. clear() advances generation while lookup is suspended, failing the in-flight lookup as stale.
+        // 2. clear() supersedes current while lookup is suspended, failing the in-flight lookup as stale.
         let gate2 = LookupGate()
         let storage2 = BackgroundReaderStorage(record: record, gate: gate2)
         let provider2 = ScopedMessageKeyProvider(namespace: ns, persistence: storage2)
@@ -191,7 +210,7 @@ private actor LookupGate {
             _ = try await task2.value
         }
 
-        // 3. create() advances generation while lookup is suspended, failing the in-flight lookup as stale.
+        // 3. create() supersedes current while lookup is suspended, failing the in-flight lookup as stale.
         let gate3 = LookupGate()
         let storage3 = BackgroundReaderStorage(record: nil, gate: gate3)
         let provider3 = ScopedMessageKeyProvider(namespace: ns, persistence: storage3, randomBytes: { Data(repeating: 3, count: 32) })
