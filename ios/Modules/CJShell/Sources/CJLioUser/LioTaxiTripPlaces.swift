@@ -8,11 +8,31 @@ import Observation
 enum LioTaxiTripPlaces {
     /// Host supplies the live projection for one session and conversation generation.
     /// A retired scope stays retired. Never capture a copied array as the current list.
-    @MainActor struct SelectedScope {
+    @MainActor struct SelectedScope: Equatable {
         let generation: UUID
         let session: UUID
         let storeID: UUID
+        let ready: Bool
+        let conversationID: String?
         let project: @MainActor (LioSavedPlansModel) -> [LioPlanSummary]?
+
+        init(generation: UUID, session: UUID, storeID: UUID, ready: Bool = true, conversationID: String? = nil,
+             project: @escaping @MainActor (LioSavedPlansModel) -> [LioPlanSummary]?) {
+            self.generation = generation
+            self.session = session
+            self.storeID = storeID
+            self.ready = ready
+            self.conversationID = conversationID
+            self.project = project
+        }
+
+        nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
+            lhs.generation == rhs.generation
+                && lhs.session == rhs.session
+                && lhs.storeID == rhs.storeID
+                && lhs.ready == rhs.ready
+                && lhs.conversationID == rhs.conversationID
+        }
 
         func plans(_ saved: LioSavedPlansModel) -> [LioPlanSummary] {
             guard saved.storeID == storeID, saved.available, !saved.unreadable else { return [] }

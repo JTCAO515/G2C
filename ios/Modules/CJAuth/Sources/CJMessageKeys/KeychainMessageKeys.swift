@@ -15,13 +15,15 @@ public enum MessageKeyProtection: Sendable {
     var read: ([String: Any]) -> (OSStatus, [String: Any]?)
     var add: ([String: Any]) -> OSStatus
     var delete: ([String: Any]) -> OSStatus
+    var isSystemKeychain = false
     #if os(iOS)
     static var system: Self {
         Self(read: { query in
             var result: CFTypeRef?
             let status = SecItemCopyMatching(query as CFDictionary, &result)
             return (status, result as? [String: Any])
-        }, add: { SecItemAdd($0 as CFDictionary, nil) }, delete: { SecItemDelete($0 as CFDictionary) })
+        }, add: { SecItemAdd($0 as CFDictionary, nil) }, delete: { SecItemDelete($0 as CFDictionary) },
+           isSystemKeychain: true)
     }
     #endif
 }
@@ -31,7 +33,8 @@ public enum MessageKeyProtection: Sendable {
     let applicationIdentifier: String
     let protection: MessageKeyProtection
     let operations: MessageKeychainOperations
-    private let prefix = Data("CJMKEY1".utf8)
+    nonisolated private static let recordPrefix = Data("CJMKEY1".utf8)
+    private var prefix: Data { Self.recordPrefix }
 
     init(namespace: MessageKeyNamespace, applicationIdentifier: String,
          protection: MessageKeyProtection, operations: MessageKeychainOperations) throws {
@@ -43,9 +46,43 @@ public enum MessageKeyProtection: Sendable {
         self.protection = protection; self.operations = operations
     }
     var query: [String: Any] {
+        Self.baseQuery(service: namespace.service, slot: namespace.slot, applicationIdentifier: applicationIdentifier)
+    }
+    private nonisolated static func baseQuery(service: String, slot: String, applicationIdentifier: String) -> [String: Any] {
         [kSecClass as String: kSecClassGenericPassword,
-         kSecAttrService as String: namespace.service, kSecAttrAccount as String: namespace.slot,
+         kSecAttrService as String: service, kSecAttrAccount as String: slot,
          kSecAttrAccessGroup as String: applicationIdentifier, kSecAttrSynchronizable as String: false]
+    }
+    private nonisolated static func decodeRecord(status: OSStatus, result: [String: Any]?) throws -> MessageKeyRecord? {
+        if status == errSecItemNotFound { return nil }
+        guard status == errSecSuccess else { throw MessageKeyFailure.keychain(status) }
+        guard let data = result?[kSecValueData as String] as? Data,
+              data.count == recordPrefix.count + 36 + 32, data.starts(with: recordPrefix),
+              let idText = String(data: data.dropFirst(recordPrefix.count).prefix(36), encoding: .utf8),
+              let id = UUID(uuidString: idText),
+              result?[kSecAttrGeneric as String] as? Data == Data(id.uuidString.utf8) else {
+            throw MessageKeyFailure.malformedRecord
+        }
+        return MessageKeyRecord(id: id, bytes: Data(data.suffix(32)))
+    }
+    var backgroundReader: (@Sendable () async throws -> MessageKeyRecord?)? {
+        #if os(iOS)
+        guard operations.isSystemKeychain else { return nil }
+        let service = namespace.service
+        let slot = namespace.slot
+        let appID = applicationIdentifier
+        return {
+            var request = Self.baseQuery(service: service, slot: slot, applicationIdentifier: appID)
+            request[kSecReturnData as String] = true
+            request[kSecReturnAttributes as String] = true
+            request[kSecMatchLimit as String] = kSecMatchLimitOne
+            var result: CFTypeRef?
+            let status = SecItemCopyMatching(request as CFDictionary, &result)
+            return try Self.decodeRecord(status: status, result: result as? [String: Any])
+        }
+        #else
+        return nil
+        #endif
     }
     func read() throws -> MessageKeyRecord? {
         var request = query
@@ -53,16 +90,7 @@ public enum MessageKeyProtection: Sendable {
         request[kSecReturnAttributes as String] = true
         request[kSecMatchLimit as String] = kSecMatchLimitOne
         let (status, result) = operations.read(request)
-        if status == errSecItemNotFound { return nil }
-        guard status == errSecSuccess else { throw MessageKeyFailure.keychain(status) }
-        guard let data = result?[kSecValueData as String] as? Data,
-              data.count == prefix.count + 36 + 32, data.starts(with: prefix),
-              let idText = String(data: data.dropFirst(prefix.count).prefix(36), encoding: .utf8),
-              let id = UUID(uuidString: idText),
-              result?[kSecAttrGeneric as String] as? Data == Data(id.uuidString.utf8) else {
-            throw MessageKeyFailure.malformedRecord
-        }
-        return MessageKeyRecord(id: id, bytes: Data(data.suffix(32)))
+        return try Self.decodeRecord(status: status, result: result)
     }
     func add(_ record: MessageKeyRecord) throws {
         guard record.bytes.count == 32 else { throw MessageKeyFailure.malformedRecord }

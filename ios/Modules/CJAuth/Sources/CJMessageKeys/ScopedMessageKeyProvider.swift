@@ -1,14 +1,19 @@
 import Foundation
 import Security
 
-struct MessageKeyRecord: Equatable {
+struct MessageKeyRecord: Equatable, Sendable {
     let id: UUID
     let bytes: Data
 }
 @MainActor protocol MessageKeyPersistence {
     func read() throws -> MessageKeyRecord?
+    var backgroundReader: (@Sendable () async throws -> MessageKeyRecord?)? { get }
     func add(_ record: MessageKeyRecord) throws
     func remove(expectedID: UUID) throws
+}
+
+extension MessageKeyPersistence {
+    var backgroundReader: (@Sendable () async throws -> MessageKeyRecord?)? { nil }
 }
 
 func platformMessageKeyBytes() throws -> Data {
@@ -63,6 +68,35 @@ func platformMessageKeyBytes() throws -> Data {
         guard let record = try persistence.read() else { return nil }
         if let expectedID, record.id != expectedID { throw MessageKeyFailure.keyMismatch }
         return try key(record)
+    }
+    public func existingAsync(expectedID: UUID?, for operation: MessageKeyOperation) async throws -> MessageEncryptionKey? {
+        try consume(operation, action: .lookup)
+        guard uncertainCreation == nil else { throw MessageKeyFailure.creationUnconfirmed }
+        guard uncertainClear == nil else { throw MessageKeyFailure.clearUnconfirmed }
+        let record: MessageKeyRecord?
+        if let reader = persistence.backgroundReader {
+            record = try await Self.readOffMainActor(reader)
+        } else {
+            record = try persistence.read()
+        }
+        guard active, current == operation else { throw MessageKeyFailure.staleOperation }
+        guard uncertainCreation == nil else { throw MessageKeyFailure.creationUnconfirmed }
+        guard uncertainClear == nil else { throw MessageKeyFailure.clearUnconfirmed }
+        guard let record else { return nil }
+        if let expectedID, record.id != expectedID { throw MessageKeyFailure.keyMismatch }
+        return try key(record)
+    }
+    private nonisolated static func readOffMainActor(
+        _ reader: @escaping @Sendable () async throws -> MessageKeyRecord?
+    ) async throws -> MessageKeyRecord? {
+        let task = Task.detached(priority: .userInitiated) {
+            try await reader()
+        }
+        return try await withTaskCancellationHandler {
+            try await task.value
+        } onCancel: {
+            task.cancel()
+        }
     }
     public func create(storageState: EncryptedStorageState, for operation: MessageKeyOperation) throws -> MessageEncryptionKey {
         try consume(operation, action: .create)

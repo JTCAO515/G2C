@@ -3,6 +3,11 @@ import Foundation
 import SwiftUI
 
 enum LioReplyMarkdown {
+    private static let dayHeadingRegex = try! NSRegularExpression(
+        pattern: #"^(?:Day [0-9]{1,2}|第[0-9一二三四五六七八九十]{1,3}天)[ \t]*[:：–—]"#,
+        options: [.caseInsensitive]
+    )
+
     /// `places` (LIO-answer-rich.1, #1991) are words of `source` the server named as places: each becomes a link that
     /// only this call can make (a fresh nonce in its scheme; see `LioPlaceLinkMarker`). Every other `g2c-place` link,
     /// such as one the model wrote, is removed with the other links that are not plain https.
@@ -78,8 +83,8 @@ enum LioReplyMarkdown {
                 .trimmingCharacters(in: .whitespacesAndNewlines)
             guard !text.isEmpty, text.count <= 90, !text.contains("•"), !text.contains("\n") else { return nil }
             let bold = runs.allSatisfy { $0.inlinePresentationIntent?.contains(.stronglyEmphasized) == true }
-            let day = text.range(of: #"^(?:Day [0-9]{1,2}|第[0-9一二三四五六七八九十]{1,3}天)[ \t]*[:：–—]"#,
-                                 options: [.regularExpression, .caseInsensitive]) != nil
+            let range = NSRange(text.startIndex..<text.endIndex, in: text)
+            let day = dayHeadingRegex.firstMatch(in: text, range: range) != nil
             return bold || day ? identity : nil
         })
     }

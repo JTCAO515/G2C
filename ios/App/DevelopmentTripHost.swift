@@ -952,6 +952,7 @@ private var developmentHostEnvironment: [String: String] {
     /// #1922: the sight booking reminders this account sets carry its (hashed) id; account deletion removes only those.
     let lioReminderScope: LioAttractionReminderScope
     private let lioPosition: LioChatContinuity
+    private let lioPositionKeys: ScopedMessageKeyProvider
     private let lioPositionStore: LioChatPositionStore
     #endif
     private let lifetime: DevelopmentMessageLifetime
@@ -1030,8 +1031,14 @@ private var developmentHostEnvironment: [String: String] {
         })
         lio = lioService
         let position = LioChatContinuity()
+        let positionKeys = try ScopedMessageKeyProvider(
+            namespace: namespace,
+            applicationIdentifier: applicationID,
+            protection: .whenUnlockedThisDeviceOnly
+        )
         lioPosition = position
-        lioPositionStore = try LioChatPositionStore(directory: root, namespace: namespace, keys: keys,
+        lioPositionKeys = positionKeys
+        lioPositionStore = try LioChatPositionStore(directory: root, namespace: namespace, keys: positionKeys,
                                                    validate: { try lifetime.validate() })
         lioChats = .signed(client: lioClient, defaultService: lioService, language: { shell.language.lio }, continuity: position,
                            tripHistory: { conversationID in
@@ -1074,10 +1081,24 @@ private var developmentHostEnvironment: [String: String] {
             }
         } else { needsForBinding=currentNeeds }
         let messages = AssistantMessageHost(shell: shell), history = ServerHistoryHost(shell: shell)
+        #if G2C_DEMO_BETA
+        let positionForInvalidation = lioPosition
+        let positionStoreForInvalidation = lioPositionStore
+        let positionKeysForInvalidation = lioPositionKeys
+        #endif
         guard messages.bind(AssistantMessageBinding(recovery: recovery, scope: scope, lease: lease,
             generation: shell.generation, synthetic: false,
             isCurrent: { lifetime.current },
-            invalidateResources: { lifetime.active = false;selectedTravel?.invalidate();keyAdapter.invalidate() },sendClient:client,travelSelection:selectedTravel,
+            invalidateResources: {
+                lifetime.active = false
+                #if G2C_DEMO_BETA
+                positionForInvalidation.invalidate()
+                positionStoreForInvalidation.invalidate()
+                positionKeysForInvalidation.invalidate()
+                #endif
+                selectedTravel?.invalidate()
+                keyAdapter.invalidate()
+            },sendClient:client,travelSelection:selectedTravel,
             currentNeeds:needsForBinding,tripDiscussions:tripDiscussions,scopedEdits:scopedEdits)) else {
             throw RecoveryError.inactive
         }
@@ -1118,10 +1139,19 @@ private var developmentHostEnvironment: [String: String] {
         try restoreLioChatPosition(lioPosition, store: lioPositionStore, previous: previous)
         return lioPosition
     }
+
+    func invalidateLioPosition() {
+        lioPosition.invalidate()
+        lioPositionStore.invalidate()
+        lioPositionKeys.invalidate()
+    }
     #endif
 
     func invalidate() {
         lifetime.active = false
+        #if G2C_DEMO_BETA
+        invalidateLioPosition()
+        #endif
         travelSelection?.invalidate()
         runs.invalidate(); history.invalidate(); messages.invalidate(); keyAdapter.invalidate()
     }
@@ -1290,6 +1320,8 @@ private var developmentHostEnvironment: [String: String] {
     /// Retain no account display across explicit identity change or cleanup.
     /// Background suspension only invalidates clients and keeps this same-owner RAM view.
     private func clearLioPresentation() {
+        lioChatContinuity?.invalidate()
+        lioRetainedTrip?.messages.invalidateLioPosition()
         lioRetainedTrip = nil
         lioPresentationOwner = nil
         lioPresentationID = UUID()

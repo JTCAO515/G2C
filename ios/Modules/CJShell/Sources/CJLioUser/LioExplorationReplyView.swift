@@ -16,6 +16,7 @@ struct LioExplorationReplyView: View {
     @State private var editing: LioExplorationPresentation.ProfileEntry?
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.openURL) private var openURL
+    @Environment(\.lioReplyMarkdownBlockCache) private var replyBlockCache
 
     private var usesQuestionPager: Bool {
         redesignFlags[.questionCards] && !typeSize.isAccessibilitySize && !questions.questions.isEmpty
@@ -188,15 +189,34 @@ struct LioExplorationReplyView: View {
     }
 
     @ViewBuilder private func replyText(_ text: String) -> some View {
-        if let rendered = LioReplyMarkdown.render(text) {
-            let blocks = LioReplyTextBlock.make(from: rendered)
+        LioExplorationCachedReplyText(text: text, language: language, cache: replyBlockCache).equatable()
+    }
+}
+
+private struct LioExplorationCachedReplyText: View, Equatable {
+    let text: String
+    let language: LioLanguage
+    let cache: LioReplyMarkdownBlockCache?
+
+    nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.language == rhs.language
+            && lhs.cache === rhs.cache
+            && lhs.text.utf8.elementsEqual(rhs.text.utf8)
+    }
+
+    var body: some View {
+        let renderedBlocks = if let cache {
+            cache.blocks(for: text)
+        } else {
+            LioReplyMarkdown.render(text).map(LioReplyTextBlock.make(from:))
+        }
+        if let blocks = renderedBlocks {
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(blocks.indices, id: \.self) { index in
                     Text(blocks[index].text).textSelection(.enabled)
                         .font(blocks[index].font ?? .body)
                         .foregroundStyle(LioTheme.ink)
                         .lineSpacing(4)
-
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(blocks[index].font == nil ? [] : .isHeader)
                         .padding(.top, CGFloat(max(0, blocks[index].leadingSeparator.count - 1)) * LioTheme.Spacing.sm)

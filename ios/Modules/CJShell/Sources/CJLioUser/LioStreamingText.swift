@@ -23,13 +23,30 @@ enum LioStreamingMarkdown {
             let text = String(line.characters)
             let trimmed = text.trimmingCharacters(in: .whitespaces)
             let heading = line.runs.contains { $0.font != nil }
-            let list = trimmed.hasPrefix("• ") || trimmed.range(of: #"^[0-9]+\. "#, options: .regularExpression) != nil
+            let list = trimmed.hasPrefix("• ") || isOrderedListItem(trimmed)
             result.append(.init(text: text, atomic: heading || list,
                                 sealed: newline != nil || completed || sourceEndsLine))
             start = end
         }
         return result
     }
+
+    /// Zero-regex check for an ordered list prefix (`^[0-9]+\. `).
+    private static func isOrderedListItem(_ trimmed: String) -> Bool {
+        let utf8 = trimmed.utf8
+        var i = utf8.startIndex
+        var digits = 0
+        while i < utf8.endIndex, (48...57).contains(utf8[i]) {
+            digits += 1
+            utf8.formIndex(after: &i)
+        }
+        guard digits > 0, i < utf8.endIndex, utf8[i] == 46 else { return false }
+        utf8.formIndex(after: &i)
+        return i < utf8.endIndex && utf8[i] == 32
+    }
+
+    /// Minimum interval between full Markdown reparses while streaming is active (>= 100ms).
+    static let streamingMarkdownReparseInterval: Duration = .milliseconds(100)
 }
 
 #if os(iOS)
@@ -221,7 +238,9 @@ struct LioStreamingText: View {
         let candidate = activeSource
         guard sourceChanged || places != parsedPlaces || (!streaming && !parsedCompleted) else { return }
         let now = ContinuousClock.now
-        if !force, let lastParse, now - lastParse < LioTheme.Motion.markdownStep { return }
+        let firstRender = parsedSource == nil
+        let minInterval = max(LioTheme.Motion.markdownStep, LioStreamingMarkdown.streamingMarkdownReparseInterval)
+        if !force, !firstRender, let lastParse, now - lastParse < minInterval { return }
         lastParse = now
         parsedSource = candidate
         parsedPlaces = places

@@ -1,4 +1,200 @@
+import CJMessageHTTP
 import Foundation
+import Observation
+
+/// Isolated typing & focus state shared between `LioHome` (imperative commands only) and
+/// `LioComposerView` (which owns `@State draft` and `@FocusState typing`).
+/// `LioHome.body` never reads any property of this object, so every keystroke causes
+/// zero `LioHome.body` or background-tab invalidations.
+@MainActor @Observable
+final class LioComposerDraftState {
+    /// Latest composer text readable imperatively by `LioHome` without registering Observation dependencies.
+    @ObservationIgnored var currentText: String
+    /// Incremented only when `LioHome` programmatically replaces the draft (restore, prefill, send clear, ask-again).
+    private(set) var externalTextRevision: Int = 0
+    /// Monotonic focus/blur requests observed exclusively by `LioComposerView`.
+    private(set) var focusRequest: Int = 0
+    private(set) var dismissFocusRequest: Int = 0
+    var focusesAskedDraft: Bool = false
+    var showsAttachments: Bool = false
+    var sendBounceCount: Int = 0
+
+    init(initialText: String = "") {
+        self.currentText = initialText
+    }
+
+    /// Mirrors interactive typing from `LioComposerView` without emitting any Observation change.
+    func syncFromComposer(_ value: String) {
+        currentText = value
+    }
+
+    /// Applies an external/programmatic draft change so `LioComposerView` syncs its `@State draft`.
+    func setProgrammaticDraft(_ value: String) {
+        currentText = value
+        externalTextRevision &+= 1
+    }
+
+    func requestFocus() {
+        focusRequest &+= 1
+    }
+
+    func dismissKeyboard() {
+        dismissFocusRequest &+= 1
+    }
+
+    func requestFocusOnChatAppear() {
+        focusesAskedDraft = true
+    }
+
+    func bumpSendBounce() {
+        sendBounceCount &+= 1
+    }
+
+    func dismissAttachments() {
+        if showsAttachments { showsAttachments = false }
+    }
+}
+
+/// Equatable sync key for composer trip-state context chips (deliberately independent of `tab`
+/// so tab switches never re-trigger chip sync or disk reloads).
+struct LioComposerTripSyncKey: Equatable, Sendable {
+    let accountID: String?
+    let storeID: UUID?
+    let active: Bool
+    let hasProfile: Bool
+    let endedPlanIDs: Set<String>
+    let planIDs: [String]
+    let journeyID: String?
+    let journeyTripID: String?
+}
+
+/// Per-turn bitmask mirroring `LioEntranceKey.Part` so entrance mutations on one turn
+/// never invalidate `Equatable` historical `LioTurnRow` siblings.
+struct LioTurnEntranceMask: OptionSet, Equatable, Sendable {
+    let rawValue: UInt8
+    static let question = Self(rawValue: 1 << 0)
+    static let answer = Self(rawValue: 1 << 1)
+    static let answerTail = Self(rawValue: 1 << 2)
+    static let card = Self(rawValue: 1 << 3)
+    static let memory = Self(rawValue: 1 << 4)
+}
+
+/// Cross-platform Equatable snapshot of one chat turn's display inputs for `LioTurnRow`.
+struct LioTurnRowCoreProps: Equatable {
+    let turn: LioTurn
+    let language: LioLanguage
+    let selectedBlank: Bool
+    let allowsAIProcessing: Bool
+    let hasPending: Bool
+    let isLatest: Bool
+    let canRespond: Bool
+    let showsEarlier: Bool
+    let loadingEarlier: Bool
+    let earlierUnavailable: Bool
+    let showsOpeningBefore: Bool
+    let entering: LioTurnEntranceMask
+    let bodyCompleted: Bool
+    let isPaused: Bool
+    let presentationActive: Bool
+    let isSceneActive: Bool
+    let sessionRevision: UUID?
+    let conversationToken: ObjectIdentifier?
+    let showsAIDisclosure: Bool
+    let answerLayoutOn: Bool
+    let answerRichOn: Bool
+    let placeImagesEnabled: Bool
+    let hasPlaceAdder: Bool
+    let hasSavedMemory: Bool
+    let hasMemoryActions: Bool
+    let hasTripLibrary: Bool
+    let canReconnect: Bool
+    let hasFeedbackHost: Bool
+    let feedbackPhase: LioAnswerFeedbackPhase?
+    let feedbackBusy: Bool
+    let feedbackRetryText: String?
+    let hasPendingFeedback: Bool
+    let memoryGate: LioMemoryCandidateGate
+    let isMemoryAskTurn: Bool
+    let visibleMemoryTags: [LioMemoryWire.Tag]
+    let seenMemoryTags: Set<LioMemoryWire.Tag>
+    let memoryDisabled: Bool
+    let activeMemoryTag: LioMemoryWire.Tag?
+    let isLatestTripCard: Bool
+    let latestTripCurrent: LioItinerary?
+    let latestTripCanUndo: Bool
+    let latestTripBusy: Bool
+    let latestTripPending: Bool
+    let latestTripNotice: LioTripPlan.Notice?
+    let questionDraft: LioQuestionDraft?
+    let savePhraseHandler: LioSavePhraseAction?
+    let routableTools: Set<LioTool>
+    let tripUnrollEnabled: Bool
+}
+
+/// Complete dependency fingerprint for `LioHomeStableEnv.taxiEntry`, covering every input read
+/// by `LioTaxiTripPlaces.forTools` / `plansForTools` (server trips, withdrawn IDs, saved-plan
+/// availability/liveness, journey state, and session validity).
+struct LioTaxiEntryCacheKey: Equatable {
+    let hasRelay: Bool
+    let recentDirectory: URL?
+    let consentID: ObjectIdentifier?
+    let toolsSessionCurrent: Bool
+    let savedStoreID: UUID?
+    let savedAvailable: Bool
+    let savedUnreadable: Bool
+    let savedPlans: [LioPlanSummary]
+    let liveStoreID: UUID?
+    let liveStoreCurrent: Bool?
+    let hasJourneyClient: Bool
+    let journeyOwner: LioJourneyClient.Owner?
+    let journeyStoreID: ObjectIdentifier?
+    let journeyIdentity: LioJourneyStore.DisplayIdentity?
+    let journeyAdoptedFromTripID: String?
+    let journeyWithdrawnTripIDs: Set<String>
+    let journeyAccessRefused: Bool
+    let sessionRevision: UUID?
+    let sessionAvailable: Bool?
+    let selectedScope: LioTaxiTripPlaces.SelectedScope?
+    let selectedScopePlans: [LioPlanSummary]?
+    let serverPlans: [LioPlanSummary]
+    let serverMissingDetails: Set<String>
+    let serverSelectedRead: LioServerTripPlans.SelectedRead?
+}
+
+/// Caches `LioSavePhraseAction` by `(featureEnabled, messageDirectory, hostHandler)` so cache hits
+/// reuse the exact same instance/UUID while every cache miss generates a fresh `UUID()` (preventing
+/// stale identity collisions across account/directory switches).
+@MainActor
+final class LioSavePhraseActionCache {
+    private struct Key: Equatable {
+        let featureEnabled: Bool
+        let messageDirectory: URL?
+        let hostHandler: LioSavePhraseAction?
+    }
+
+    private var cachedKey: Key?
+    private var cachedAction: LioSavePhraseAction?
+
+    func action(
+        featureEnabled: Bool,
+        messageDirectory: URL?,
+        hostHandler: LioSavePhraseAction?,
+        isSessionValid: @escaping @MainActor () -> Bool
+    ) -> LioSavePhraseAction? {
+        let key = Key(featureEnabled: featureEnabled, messageDirectory: messageDirectory, hostHandler: hostHandler)
+        if cachedKey == key { return cachedAction }
+        let resolved = LioMyCardsPhraseSaver.action(
+            featureEnabled: featureEnabled,
+            messageDirectory: messageDirectory,
+            hostHandler: hostHandler,
+            id: UUID(),
+            isSessionValid: isSessionValid
+        )
+        cachedKey = key
+        cachedAction = resolved
+        return resolved
+    }
+}
 
 /// One selection feeds the trip home, canvas, roadbooks and Tools. The account lease
 /// outlives a chat selection, but a captured page must never follow a later selection.
@@ -48,7 +244,7 @@ struct LioSelectedTripRead {
         } else {
             key = nil
         }
-        scope = .init(generation: generation, session: revision, storeID: store.id) { [weak saved, weak conversation, weak server] model in
+        scope = .init(generation: generation, session: revision, storeID: store.id, ready: ready, conversationID: cid) { [weak saved, weak conversation, weak server] model in
             guard account(), let saved, saved === model, let conversation, let server else { return nil }
             guard conversation.tripSelection == generation else { return nil }
             // A trusted CID can arrive one render before the root task binds the model.
@@ -77,17 +273,18 @@ struct LioSelectedTripRead {
         featureEnabled: Bool,
         messageDirectory: URL?,
         hostHandler: LioSavePhraseAction?,
+        id: UUID = UUID(),
         isSessionValid: @escaping @MainActor () -> Bool
     ) -> LioSavePhraseAction? {
         if let hostHandler {
-            return LioSavePhraseAction.guarded(isSessionValid: isSessionValid, handler: hostHandler)
+            return LioSavePhraseAction.guarded(id: id, isSessionValid: isSessionValid, handler: hostHandler)
         }
         guard featureEnabled, let messageDirectory else { return nil }
         let store = LioMyCardsStore(
             directory: LioMyCardsStore.storageDirectory(inMessageDirectory: messageDirectory),
             isCurrent: isSessionValid
         )
-        return LioSavePhraseAction.guarded(isSessionValid: isSessionValid, handler: LioSavePhraseAction { request in
+        return LioSavePhraseAction.guarded(id: id, isSessionValid: isSessionValid, handler: LioSavePhraseAction(id: id) { request in
             guard isSessionValid() else { return false }
             // Refuse to overwrite unreadable, corrupt, or higher-version archives.
             guard (try? store.load(requiresReadableArchive: true)) != nil else { return false }
@@ -111,9 +308,375 @@ struct LioSelectedTripRead {
 #if os(iOS)
 import SwiftUI
 import UIKit
-import CJMessageHTTP
 import CJRunClient
 import CJTripClient
+
+/// File-scoped guard managing one `UIBackgroundTaskIdentifier` for background position flushes
+/// (kept at file scope because `LioHome<MenuContent>` is generic).
+@MainActor
+private final class LioBackgroundPositionFlushGuard {
+    private var id: UIBackgroundTaskIdentifier = .invalid
+    private var ended = false
+
+    func assign(_ identifier: UIBackgroundTaskIdentifier) {
+        id = identifier
+    }
+
+    func endIfNeeded() {
+        guard !ended, id != .invalid else { return }
+        ended = true
+        let current = id
+        id = .invalid
+        UIApplication.shared.endBackgroundTask(current)
+    }
+}
+
+/// Dynamic main-actor turn action router owned by `LioHomeStableEnv` and refreshed on every
+/// `LioHome.body` pass. Ensures skipped `Equatable` `LioTurnRow` instances always invoke live
+/// `LioHome` state (`tripHomePlans`, `tripPlan`, `memoryActions`, `session`, etc.) instead of
+/// frozen struct copies or expired clients.
+@MainActor
+private final class LioTurnActionRouter {
+    var scrollProxy: ScrollViewProxy?
+    var onResend: ((Data) -> Void)?
+    var onRemoveEntrance: ((Data, LioEntranceKey.Part) -> Void)?
+    var onOpenPlan: ((LioPlanSummary, Data?) -> Void)?
+    var onFirstText: ((Data, ObjectIdentifier) -> Void)?
+    var onBodyComplete: ((Data, ObjectIdentifier) -> Void)?
+    var onStreamingLayout: ((Data, ObjectIdentifier) -> Void)?
+    var onOpenCard: ((LioRoute) -> Void)?
+    var onOpenMemoryNotePage: (() -> Void)?
+    var onOpenFollowup: ((LioTimelineWire.Followup) -> Void)?
+    var onAskChip: ((LioTimelineWire.Chip) -> Void)?
+    var onResumePausedReads: (() -> Void)?
+    var onFeedbackControl: ((LioTurn) -> LioAnswerFooter.Feedback?)?
+    var onFooterAppear: ((LioTurn) -> Void)?
+    var onAnswerMemoryQuestion: ((Bool) -> Void)?
+    var onChooseMemory: ((LioMemoryWire.Choice, LioMemoryWire.Tag, Data) -> Void)?
+    var onMarkMemoryTagSeen: ((LioMemoryWire.Tag, ObjectIdentifier) -> Void)?
+    var onDismissMemoryFeedback: ((LioMemoryWire.Tag) -> Void)?
+    var onCardShown: ((Data, ObjectIdentifier) -> Void)?
+    var onOpenItinerary: ((LioItinerary) -> Void)?
+    var onUndoItinerary: ((LioTripCard) -> Void)?
+    var onUpdateQuestionDraft: ((Data, ObjectIdentifier, LioQuestionDraft) -> Void)?
+    var onEditExplorationProfile: ((Data, ObjectIdentifier, LioExplorationPresentation.ProfileEntry) -> Void)?
+    var onSendExplorationText: ((Data, ObjectIdentifier, String) -> Void)?
+    var onExplorationDisplayChange: ((LioTurn, ObjectIdentifier, LioExplorationDisplay) -> Void)?
+    var onExplorationStatusChange: ((LioTurn, ObjectIdentifier, LioExplorationPresentation) -> Void)?
+    var onIndicatorStart: ((Data) -> Date)?
+    var onMarkIndicatorVisible: ((Data) -> Void)?
+    var onRetryReadFailure: ((Bool) -> Void)?
+    var onShowProblemNotes: (() -> Void)?
+    var onAskAgainDraft: ((String) -> Void)?
+    var onAskAgainUnfinished: ((Data) -> Void)?
+}
+
+/// Session-stable environment/action bridge owned by `LioHome` via `@State` (deliberately NOT `@Observable`).
+/// Preserves stable `UUID` identities and closure/service references across renders so child tabs
+/// and views do not invalidate when unrelated chat state updates.
+@MainActor
+private final class LioHomeStableEnv {
+    let attachComposerChipID = UUID()
+    let turnRouter = LioTurnActionRouter()
+    private let savePhraseCache = LioSavePhraseActionCache()
+
+    var onAttachChip: (@MainActor (LioComposerContextChip) -> Void)?
+    var onAskDraft: (@MainActor (String) -> Void)?
+    var onPrefillTripDraft: (@MainActor (String) -> Void)?
+    var onCheckToolsSession: @MainActor () -> Bool = { true }
+    var onCheckSessionValid: @MainActor () -> Bool = { true }
+    var onAddPlaceFromTools: (@MainActor (LioPlace) -> Bool)?
+    var onAddPlaceFromChat: (@MainActor @Sendable (LioPlace) -> LioPlaceTripAdd)?
+    var onTripSuggestionTools: (@MainActor () -> Set<LioTool>)?
+    var onAdjustTravelProfilePlans: (@MainActor @Sendable ([LioPlanSummary]) -> [LioPlanSummary])?
+
+    private(set) lazy var attachComposerChip: LioAttachContextChipAction = LioAttachContextChipAction(id: attachComposerChipID) { [weak self] chip in
+        self?.onAttachChip?(chip)
+    }
+    private(set) lazy var askDraft: @MainActor (String) -> Void = { [weak self] prefix in
+        self?.onAskDraft?(prefix)
+    }
+    private(set) lazy var prefillTripDraft: @MainActor (String) -> Void = { [weak self] prefix in
+        self?.onPrefillTripDraft?(prefix)
+    }
+    private(set) lazy var isToolsSessionCurrent: @MainActor () -> Bool = { [weak self] in
+        self?.onCheckToolsSession() ?? false
+    }
+    private(set) lazy var toolsPlaceAdder: @MainActor (LioPlace) -> Bool = { [weak self] place in
+        self?.onAddPlaceFromTools?(place) ?? false
+    }
+    private(set) lazy var chatPlaceAdder: @MainActor @Sendable (LioPlace) -> LioPlaceTripAdd = { [weak self] place in
+        self?.onAddPlaceFromChat?(place) ?? .failed
+    }
+    private(set) lazy var tripSuggestionTools: @MainActor () -> Set<LioTool> = { [weak self] in
+        self?.onTripSuggestionTools?() ?? []
+    }
+    private(set) lazy var travelProfilePlanAdjustment: LioTravelProfileSource.PlanAdjustment = { [weak self] local in
+        self?.onAdjustTravelProfilePlans?(local) ?? local
+    }
+
+    func savePhrase(
+        featureEnabled: Bool,
+        messageDirectory: URL?,
+        hostHandler: LioSavePhraseAction?
+    ) -> LioSavePhraseAction? {
+        savePhraseCache.action(
+            featureEnabled: featureEnabled,
+            messageDirectory: messageDirectory,
+            hostHandler: hostHandler,
+            isSessionValid: { [weak self] in self?.onCheckSessionValid() ?? false }
+        )
+    }
+
+    private struct MyCardsKey: Equatable {
+        let available: Bool
+        let ownerKey: String?
+        let roadbookDirectory: URL?
+        let currentCity: String?
+    }
+    private var cachedMyCardsKey: MyCardsKey?
+    private var cachedMyCards: LioMyCardsSources?
+
+    func myCardsSources(
+        available: Bool,
+        ownerKey: String?,
+        roadbookDirectory: URL?,
+        currentCity: String?
+    ) -> LioMyCardsSources? {
+        let key = MyCardsKey(available: available, ownerKey: ownerKey, roadbookDirectory: roadbookDirectory, currentCity: currentCity)
+        if cachedMyCardsKey == key { return cachedMyCards }
+        let resolved: LioMyCardsSources?
+        if available, let ownerKey {
+            resolved = LioMyCardsSources.resolve(
+                explicit: nil,
+                roadbookDirectory: roadbookDirectory,
+                ownerKey: ownerKey,
+                currentCity: currentCity,
+                isCurrent: isToolsSessionCurrent
+            )
+        } else {
+            resolved = nil
+        }
+        cachedMyCardsKey = key
+        cachedMyCards = resolved
+        return resolved
+    }
+
+    private struct NearbyKey: Equatable {
+        let hasRelay: Bool
+        let sessionRevision: UUID?
+        let consentID: ObjectIdentifier?
+    }
+    private var cachedNearbyKey: NearbyKey?
+    private var cachedNearby: LioNearbyService?
+
+    func nearbyService(
+        relay: LioNearbyRelayClient?,
+        sessionRevision: UUID?,
+        locationConsent: LioLocationConsent?
+    ) -> LioNearbyService? {
+        // Only cache relay-backed services when bound to an explicit session revision so
+        // un-sessioned preview/test hosts swapping relays never hit stale cached clients.
+        let canCache = relay == nil || sessionRevision != nil
+        let key = NearbyKey(
+            hasRelay: relay != nil,
+            sessionRevision: sessionRevision,
+            consentID: locationConsent.map(ObjectIdentifier.init)
+        )
+        if canCache, cachedNearbyKey == key { return cachedNearby }
+        let value: LioNearbyService?
+        if let relay {
+            value = LioNearbyService.internalBeta(relay: relay).requiringLocationConsent(locationConsent)
+        } else {
+            #if DEBUG
+            value = LioNearbyService.previewFromArguments?.requiringLocationConsent(locationConsent)
+            #else
+            value = nil
+            #endif
+        }
+        if canCache {
+            cachedNearbyKey = key
+            cachedNearby = value
+        } else {
+            cachedNearbyKey = nil
+            cachedNearby = nil
+        }
+        return value
+    }
+
+    private struct MetroKey: Equatable {
+        let hasRelay: Bool
+        let sessionRevision: UUID?
+    }
+    private var cachedMetroKey: MetroKey?
+    private var cachedMetro: LioMetroNearbyService?
+
+    func metroNearby(relay: LioNearbyRelayClient?, sessionRevision: UUID?) -> LioMetroNearbyService? {
+        let canCache = relay == nil || sessionRevision != nil
+        let key = MetroKey(hasRelay: relay != nil, sessionRevision: sessionRevision)
+        if canCache, cachedMetroKey == key { return cachedMetro }
+        let value: LioMetroNearbyService?
+        if let relay {
+            value = .internalBeta(relay: relay)
+        } else {
+            #if DEBUG
+            value = LioMetroNearbyService.previewFromArguments
+            #else
+            value = nil
+            #endif
+        }
+        if canCache {
+            cachedMetroKey = key
+            cachedMetro = value
+        } else {
+            cachedMetroKey = nil
+            cachedMetro = nil
+        }
+        return value
+    }
+
+    private struct HotelKey: Equatable {
+        let hasRelay: Bool
+        let sessionRevision: UUID?
+    }
+    private var cachedHotelKey: HotelKey?
+    private var cachedHotelFinder: LioHotelFinder?
+
+    func hotelFinder(relay: LioHotelRelayClient?, sessionRevision: UUID?) -> LioHotelFinder? {
+        let canCache = relay == nil || sessionRevision != nil
+        let key = HotelKey(hasRelay: relay != nil, sessionRevision: sessionRevision)
+        if canCache, cachedHotelKey == key { return cachedHotelFinder }
+        let value = relay.map { LioHotelFinder.internalBeta(relay: $0) }
+        if canCache {
+            cachedHotelKey = key
+            cachedHotelFinder = value
+        } else {
+            cachedHotelKey = nil
+            cachedHotelFinder = nil
+        }
+        return value
+    }
+
+    private struct RoadbookKey: Equatable {
+        let allowsAI: Bool
+        let hasRelay: Bool
+        let sessionRevision: UUID?
+    }
+    private var cachedRoadbookKey: RoadbookKey?
+    private var cachedRoadbook: LioRoadbookEnricherBox?
+
+    func roadbookEnricher(allowsAI: Bool, relay: LioRoadbookRelayClient?, sessionRevision: UUID?) -> LioRoadbookEnricherBox? {
+        let activeRelay = allowsAI ? relay : nil
+        let canCache = activeRelay == nil || sessionRevision != nil
+        let key = RoadbookKey(allowsAI: allowsAI, hasRelay: relay != nil, sessionRevision: sessionRevision)
+        if canCache, cachedRoadbookKey == key { return cachedRoadbook }
+        let value = activeRelay.map { LioRoadbookEnricher.internalBeta(relay: $0) }
+        if canCache {
+            cachedRoadbookKey = key
+            cachedRoadbook = value
+        } else {
+            cachedRoadbookKey = nil
+            cachedRoadbook = nil
+        }
+        return value
+    }
+
+    private var cachedTaxiKey: LioTaxiEntryCacheKey?
+    private var cachedTaxi: LioTaxiEntry?
+
+    func taxiEntry(
+        relay: LioTaxiRelayClient?,
+        recentDirectory: URL?,
+        locationConsent: LioLocationConsent?,
+        savedPlans: LioSavedPlansModel,
+        savedPlansStore: LioSavedPlans?,
+        serverTripPlans: LioServerTripPlans,
+        journeySource: LioJourneySource,
+        journeyClient: LioJourneyClient?,
+        session: LioSessionAvailability?,
+        selectedScope: LioTaxiTripPlaces.SelectedScope?
+    ) -> LioTaxiEntry? {
+        let canCache = relay == nil || session?.revision != nil
+        let toolsCurrent = isToolsSessionCurrent()
+        let journeyStore = journeySource.displayStore(client: journeyClient, session: session?.revision)
+        let journeyWithdrawn = journeyClient.map { journeySource.withdrawnTripIDs(for: $0) } ?? []
+        let journeyRefused = journeySource.accessRefused(for: journeyClient)
+        let selectedScopePlans: [LioPlanSummary]? = if journeyClient == nil, let selectedScope {
+            if toolsCurrent, session?.available == true, session?.revision == selectedScope.session,
+               savedPlansStore?.id == selectedScope.storeID, savedPlansStore?.current == true {
+                selectedScope.plans(savedPlans)
+            } else {
+                []
+            }
+        } else {
+            nil
+        }
+        let serverPlans = journeyClient == nil ? serverTripPlans.plans : []
+        let serverMissing = journeyClient == nil ? serverTripPlans.missingDetails(for: session?.revision) : []
+        let serverRead = journeyClient == nil
+            ? selectedScope.map { serverTripPlans.selectedRead(session: session?.revision, conversationID: $0.conversationID) }
+            : nil
+
+        let key = LioTaxiEntryCacheKey(
+            hasRelay: relay != nil,
+            recentDirectory: recentDirectory,
+            consentID: locationConsent.map(ObjectIdentifier.init),
+            toolsSessionCurrent: toolsCurrent,
+            savedStoreID: savedPlans.storeID,
+            savedAvailable: savedPlans.available,
+            savedUnreadable: savedPlans.unreadable,
+            savedPlans: savedPlans.plans,
+            liveStoreID: savedPlansStore?.id,
+            liveStoreCurrent: savedPlansStore?.current,
+            hasJourneyClient: journeyClient != nil,
+            journeyOwner: journeyClient?.owner,
+            journeyStoreID: journeyStore.map(ObjectIdentifier.init),
+            journeyIdentity: journeyStore?.displayIdentity,
+            journeyAdoptedFromTripID: journeyStore?.visibleSnapshot?.journey?.adoptedFrom?.tripID,
+            journeyWithdrawnTripIDs: journeyWithdrawn,
+            journeyAccessRefused: journeyRefused,
+            sessionRevision: session?.revision,
+            sessionAvailable: session?.available,
+            selectedScope: selectedScope,
+            selectedScopePlans: selectedScopePlans,
+            serverPlans: serverPlans,
+            serverMissingDetails: serverMissing,
+            serverSelectedRead: serverRead
+        )
+        if canCache, cachedTaxiKey == key { return cachedTaxi }
+        let value: LioTaxiEntry?
+        if let relay, let recentDirectory {
+            let places = LioTaxiTripPlaces.forTools(
+                saved: savedPlans,
+                store: savedPlansStore,
+                source: journeySource,
+                client: journeyClient,
+                session: session,
+                selectedScope: selectedScope,
+                isCurrent: isToolsSessionCurrent
+            )
+            value = LioTaxiEntry.internalBeta(
+                relay: relay,
+                recentDirectory: recentDirectory,
+                tripPlaces: places
+            ).requiringLocationConsent(locationConsent)
+        } else {
+            #if DEBUG
+            value = LioTaxiEntry.previewFromArguments?.requiringLocationConsent(locationConsent)
+            #else
+            value = nil
+            #endif
+        }
+        if canCache {
+            cachedTaxiKey = key
+            cachedTaxi = value
+        } else {
+            cachedTaxiKey = nil
+            cachedTaxi = nil
+        }
+        return value
+    }
+}
 
 public struct LioHome<MenuContent: View>: View {
     private let language: LioLanguage
@@ -181,10 +744,11 @@ public struct LioHome<MenuContent: View>: View {
     @State private var restoreChatRequest = 0
     @State private var showsProblemNotes = false
     @State private var showsEmergencySupport = false
-    @State private var draft = ""
+    @State private var composerState: LioComposerDraftState
+    @State private var stableEnv = LioHomeStableEnv()
+    @State private var replyMarkdownBlockCache = LioReplyMarkdownBlockCache()
     @State private var contextChipStore = LioComposerContextChipStore()
     @Environment(\.lioSavePhraseToMyCards) private var hostSavePhrase
-    @State private var focusesAskedDraft = false
     @State private var questionDrafts: [Data: LioQuestionDraft] = [:]
     @State private var profileEdit: ProfileEdit?
     /// #1453: the open day-by-day plan, plans saved on this device, and what the composer gets after the plan closes.
@@ -198,8 +762,7 @@ public struct LioHome<MenuContent: View>: View {
     @State private var meProfile = LioMeProfileModel()
     @Environment(\.verticalSizeClass) private var verticalSize
     @State private var scrollFollowState = LioScrollFollowState()
-    @State private var showsAttachments = false
-    @State private var sendBounceCount = 0
+    @State private var scrollThrottle = LioScrollToBottomThrottle()
     @Environment(\.lioHaptics) private var haptics
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @State private var opening = Opening.beforeNext
@@ -315,7 +878,6 @@ public struct LioHome<MenuContent: View>: View {
         let turnID: Data
         let entry: LioExplorationPresentation.ProfileEntry
     }
-    @FocusState private var typing: Bool
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -429,7 +991,7 @@ public struct LioHome<MenuContent: View>: View {
         self.recordedMap = recordedMap
         _conversation = State(initialValue: LioConversation(service: service))
         _defaultTripPlan = State(initialValue: tripHistory.map { LioTripPlan(client: $0) })
-        _draft = State(initialValue: chatLibrary?.continuity?.draft ?? "")
+        _composerState = State(initialValue: LioComposerDraftState(initialText: chatLibrary?.continuity?.draft ?? ""))
         _restoringChat = State(initialValue: chatLibrary?.continuity?.selectedID != nil)
         _opening = State(initialValue: chatLibrary?.continuity?.selectedID == nil ? .beforeNext : .hidden)
     }
@@ -480,45 +1042,207 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     private var nearbyService: LioNearbyService? {
-        if let nearbyRelay { return LioNearbyService.internalBeta(relay: nearbyRelay).requiringLocationConsent(locationConsent) }
-        #if DEBUG
-        return LioNearbyService.previewFromArguments?.requiringLocationConsent(locationConsent)
-        #else
-        return nil
-        #endif
+        stableEnv.nearbyService(relay: nearbyRelay, sessionRevision: session?.revision, locationConsent: locationConsent)
     }
 
     /// Metro station surroundings (#1450): the signed-in Nearby relay, when the build enables them.
     private var metroNearby: LioMetroNearbyService? {
-        if let nearbyRelay { return .internalBeta(relay: nearbyRelay) }
-        #if DEBUG
-        return LioMetroNearbyService.previewFromArguments
-        #else
-        return nil
-        #endif
+        stableEnv.metroNearby(relay: nearbyRelay, sessionRevision: session?.revision)
     }
 
     private var selectedTrip: LioSelectedTripRead? {
         LioSelectedTripRead(server: serverTripPlans, places: chatTripPlaces, session: session,
                             store: savedPlansStore, saved: savedPlans, conversation: conversation,
                             boundRuntime: boundRuntime, restoring: restoringChat, journey: journeyClient != nil,
-                            serverEnabled: LioTripHomeServerTripsFeature.enabledInBuild, isCurrent: toolsSessionIsCurrent)
+                            serverEnabled: LioTripHomeServerTripsFeature.enabledInBuild, isCurrent: stableEnv.isToolsSessionCurrent)
     }
 
     private var taxiEntry: LioTaxiEntry? {
-        if let taxiRelay, let taxiRecentDirectory {
-            // #1741: the formal saved trip's confirmed places, not the chat's draft itineraries.
-            let places = LioTaxiTripPlaces.forTools(saved: savedPlans, store: savedPlansStore,
-                                                   source: journeySource, client: journeyClient,
-                                                   session: session, selectedScope: selectedTrip?.scope, isCurrent: toolsSessionIsCurrent)
-            return LioTaxiEntry.internalBeta(relay: taxiRelay, recentDirectory: taxiRecentDirectory,
-                                             tripPlaces: places).requiringLocationConsent(locationConsent)
+        stableEnv.taxiEntry(
+            relay: taxiRelay,
+            recentDirectory: taxiRecentDirectory,
+            locationConsent: locationConsent,
+            savedPlans: savedPlans,
+            savedPlansStore: savedPlansStore,
+            serverTripPlans: serverTripPlans,
+            journeySource: journeySource,
+            journeyClient: journeyClient,
+            session: session,
+            selectedScope: selectedTrip?.scope
+        )
+    }
+
+    private func refreshStableEnv(selected: LioSelectedTripRead?, hasProfilePlans: Bool) {
+        stableEnv.onCheckToolsSession = toolsSessionIsCurrent
+        stableEnv.onCheckSessionValid = { session?.available != false && toolsSessionIsCurrent() }
+        stableEnv.onAttachChip = { chip in
+            guard contextChipStore.attach(chip, currentAccountID: currentComposerAccountID) else { return }
+            composerState.requestFocusOnChatAppear()
+            tab = .chat
         }
-        #if DEBUG
-        return LioTaxiEntry.previewFromArguments?.requiringLocationConsent(locationConsent)
-        #else
-        return nil
-        #endif
+        stableEnv.onAskDraft = { prefix in askLioDraft(prefix) }
+        stableEnv.onPrefillTripDraft = { prefix in
+            setDraft(LioTripCanvasCopy.prefill(prefix, keeping: composerState.currentText))
+        }
+        stableEnv.onAddPlaceFromTools = { place in
+            LioPlaceTripAdd.toolAdder(
+                canvasOn: LioTripCanvasFeature.enabledInBuild,
+                store: LioTripCanvasStore(tripHome: tripHomeStore),
+                plans: tripHomePlans
+            )?(place) ?? false
+        }
+        stableEnv.onAddPlaceFromChat = { place in
+            LioPlaceTripAdd.adder(
+                canvasOn: LioTripCanvasFeature.enabledInBuild,
+                store: LioTripCanvasStore(tripHome: tripHomeStore),
+                plans: tripHomePlans
+            )?(place) ?? .failed
+        }
+        stableEnv.onTripSuggestionTools = { chatRoutableTools }
+        if hasProfilePlans {
+            let capturedAdjustment = travelProfilePlans
+            stableEnv.onAdjustTravelProfilePlans = capturedAdjustment
+        } else {
+            stableEnv.onAdjustTravelProfilePlans = nil
+        }
+
+        let router = stableEnv.turnRouter
+        router.onResend = { turnID in
+            if turnID == conversation.turns.last?.id { scrollFollowState.jumpToBottom() }
+            conversation.resend(turnID)
+            timing.start(turnID, language: timingLanguage)
+            preparePendingQuestion()
+        }
+        router.onRemoveEntrance = { turnID, part in
+            entering.remove(LioEntranceKey(turn: turnID, part: part))
+        }
+        router.onOpenPlan = { plan, zoomID in
+            planZoomSource = zoomID
+            planSheet = plan
+        }
+        router.onFirstText = { turnID, expectedConversation in
+            guard ObjectIdentifier(conversation) == expectedConversation, !settingsOpen else { return }
+            timing.mark(.firstText, turnID)
+        }
+        router.onBodyComplete = { turnID, expectedConversation in
+            guard ObjectIdentifier(conversation) == expectedConversation, !settingsOpen else { return }
+            timing.mark(.finished, turnID)
+            completedBodies.insert(turnID)
+        }
+        router.onStreamingLayout = { turnID, expectedConversation in
+            guard ObjectIdentifier(conversation) == expectedConversation, scenePhase == .active, tab == .chat,
+                  scrollFollowState.shouldAutoScroll, conversation.turns.last?.id == turnID else { return }
+            scrollThrottle.request(immediate: false) {
+                guard ObjectIdentifier(conversation) == expectedConversation, scenePhase == .active, tab == .chat,
+                      scrollFollowState.shouldAutoScroll, conversation.turns.last?.id == turnID else { return }
+                stableEnv.turnRouter.scrollProxy?.scrollTo("lio.bottom", anchor: .bottom)
+            }
+        }
+        router.onOpenCard = { openCard($0) }
+        router.onOpenMemoryNotePage = { showsMemoryNotePage = true }
+        router.onOpenFollowup = { openFollowup($0) }
+        router.onAskChip = { chip in _ = sendQuestion(chip.label, chipTicket: chip.ticket) }
+        router.onResumePausedReads = {
+            conversation.resumePausedReads()
+            refreshRequest += 1
+        }
+        router.onFeedbackControl = { turn in feedbackControl(turn) }
+        router.onFooterAppear = { turn in
+            guard LioAnswerFooterFollow.shouldFollow(follows: scrollFollowState.shouldAutoScroll,
+                                                     isLatest: conversation.turns.last?.id == turn.id,
+                                                     exploration: turn.exploration != nil, onChat: tab == .chat,
+                                                     active: scenePhase == .active) else { return }
+            scrollThrottle.request(immediate: true) {
+                guard scrollFollowState.shouldAutoScroll else { return }
+                stableEnv.turnRouter.scrollProxy?.scrollTo("lio.bottom", anchor: .bottom)
+            }
+        }
+        router.onAnswerMemoryQuestion = { answerMemoryQuestion($0) }
+        router.onChooseMemory = { choice, tag, turnID in
+            guard let memoryActions else { return }
+            Task { await chooseMemory(choice, tag: tag, turnID: turnID, client: memoryActions) }
+        }
+        router.onMarkMemoryTagSeen = { tag, expectedConversation in
+            if ObjectIdentifier(conversation) == expectedConversation { seenMemoryTags.insert(tag) }
+        }
+        router.onDismissMemoryFeedback = { tag in
+            memoryFeedback.removeValue(forKey: tag)
+        }
+        router.onCardShown = { turnID, expectedConversation in
+            guard ObjectIdentifier(conversation) == expectedConversation else { return }
+            entering.remove(LioEntranceKey(turn: turnID, part: .card))
+            if scenePhase == .active, !settingsOpen, tab == .chat {
+                savedCelebrations += 1
+                if scrollFollowState.shouldAutoScroll, conversation.turns.last?.id == turnID {
+                    scrollThrottle.request(immediate: true) {
+                        guard scrollFollowState.shouldAutoScroll else { return }
+                        stableEnv.turnRouter.scrollProxy?.scrollTo("lio.bottom", anchor: .bottom)
+                    }
+                }
+            }
+        }
+        router.onOpenItinerary = { itinerary in
+            if tripLibrary != nil { tripPath = [LioTripRoute(id: itinerary.id, visit: UUID())] }
+            showsAllTrips = true
+            tab = .trips
+        }
+        router.onUndoItinerary = { card in
+            guard let tripPlan, let target = tripPlan.target else { return }
+            Task {
+                guard latestTripCard == card, conversation.pending == nil else { return }
+                await tripPlan.undo(target)
+            }
+        }
+        router.onUpdateQuestionDraft = { turnID, expectedConversation, value in
+            if ObjectIdentifier(conversation) == expectedConversation { questionDrafts[turnID] = value }
+        }
+        router.onEditExplorationProfile = { turnID, expectedConversation, entry in
+            guard ObjectIdentifier(conversation) == expectedConversation,
+                  canRespond(to: turnID, in: conversation) else { return }
+            profileEdit = ProfileEdit(owner: conversation, turnID: turnID, entry: entry)
+        }
+        router.onSendExplorationText = { turnID, expectedConversation, text in
+            guard ObjectIdentifier(conversation) == expectedConversation,
+                  canRespond(to: turnID, in: conversation) else { return }
+            _ = sendQuestion(text)
+        }
+        router.onExplorationDisplayChange = { turn, expectedConversation, value in
+            guard ObjectIdentifier(conversation) == expectedConversation else { return }
+            var selection = questionDrafts[turn.id] ?? value.draft()
+            selection.apply(messageID: value.messageID, questions: value.questions)
+            questionDrafts[turn.id] = selection
+            if !value.presentation.segments.isEmpty || !value.presentation.answer.isEmpty {
+                recordExplorationBody(turn, presentation: value.presentation)
+                if scrollFollowState.shouldAutoScroll, conversation.turns.last?.id == turn.id,
+                   let scroll = stableEnv.turnRouter.scrollProxy {
+                    followReply(turn, scroll: scroll, immediate: true)
+                }
+            }
+        }
+        router.onExplorationStatusChange = { turn, expectedConversation, presentation in
+            guard ObjectIdentifier(conversation) == expectedConversation else { return }
+            recordExplorationBody(turn, presentation: presentation)
+        }
+        router.onIndicatorStart = { turnID in timing.indicatorStart(turnID) }
+        router.onMarkIndicatorVisible = { turnID in timing.mark(.indicator, turnID) }
+        router.onRetryReadFailure = { canReconnect in
+            if canReconnect { reconnect?() }
+            else { refreshRequest += 1 }
+        }
+        router.onShowProblemNotes = { showsProblemNotes = true }
+        router.onAskAgainDraft = { questionText in
+            if let text = LioAskAgainDraft.draft(question: questionText, current: composerState.currentText) { setDraft(text) }
+            scrollFollowState.jumpToBottom()
+            composerState.requestFocus()
+        }
+        router.onAskAgainUnfinished = { turnID in
+            scrollFollowState.jumpToBottom()
+            conversation.askAgain(turnID)
+            if let pending = conversation.pending {
+                timing.start(pending.id, language: timingLanguage)
+            }
+            preparePendingQuestion()
+        }
     }
 
     public var body: some View {
@@ -531,7 +1255,8 @@ public struct LioHome<MenuContent: View>: View {
         let tripPlan = tripPlan
         let _ = LioLaunchMotion.skipOutsideChat(enabled: redesignLaunch, tab: tab)
         let selected = selectedTrip
-        let profilePlans = travelProfilePlans
+        let hasProfilePlans = journeyClient != nil || LioTripHomeServerTripsFeature.enabledInBuild
+        let _ = refreshStableEnv(selected: selected, hasProfilePlans: hasProfilePlans)
         let rebuiltPages = LioMePages.rebuilt(hostPages, language: language)
         let canDeleteMemory = rebuiltPages == nil ? savedMemory != nil : hostPages?.memoryDeletion != nil
         let privacyPaths = LioPrivacyPaths(
@@ -555,7 +1280,7 @@ public struct LioHome<MenuContent: View>: View {
             LioToolsView(language: language, history: toolsHistory, relay: toolsRelay,
                          currencyRelay: currencyRelay,
                          enabled: !restoringChat && session?.available != false && scenePhase != .background,
-                         sessionIsCurrent: toolsSessionIsCurrent)
+                         sessionIsCurrent: stableEnv.isToolsSessionCurrent)
                 .environment(\.lioLocalSupportDraft, activeSupportDraft)
                 // Roadbooks (Tools) read the account's saved plans and keep copies in its folder.
                 .environment(\.lioSavedPlans, savedPlans.available ? savedPlans : nil)
@@ -563,8 +1288,9 @@ public struct LioHome<MenuContent: View>: View {
                 .environment(\.lioAddPlaceToTrip, toolsPlaceAdder)
         } me: {
             LioMeView(language: language,
-                      memory: savedMemory.map { AnyView($0.environment(\.lioMemorySuggestions, memorySuggestions)) },
+                      memory: savedMemory,
                       pages: hostPages)
+                .environment(\.lioMemorySuggestions, memorySuggestions)
                 .environment(\.lioRoadbookDirectory, roadbookDirectory)
                 .environment(\.lioMyCardsSources, currentMyCardsSources)
         }
@@ -573,14 +1299,15 @@ public struct LioHome<MenuContent: View>: View {
         .environment(\.lioAskLioDraft, askDraftHandler)
         .environment(\.lioAttachComposerChip, attachComposerChipHandler)
         .environment(\.lioReturnHotelModel, returnHotelModel)
+        .environment(\.lioReplyMarkdownBlockCache, replyMarkdownBlockCache)
         // A-8 (#2852): the server's reminder records, read at launch, in the foreground and when the trip changes.
         // Inside the services transform below, so it reads the same current trip as the trip home (server trips and
         // the journey included).
         .background { if let reminderClient { LioReminderRefresher(board: reminderBoard, client: reminderClient, language: language) } }
         // #2305: the tools pick the current trip from the same list as the trip home (server trips included).
         .transformEnvironment(\.lioToolServices) { services in
-            guard let profilePlans, let source = services.get(LioTravelProfileSource.self) else { return }
-            services = services.with(source.adjustingPlans(profilePlans))
+            guard hasProfilePlans, let source = services.get(LioTravelProfileSource.self) else { return }
+            services = services.with(source.adjustingPlans(stableEnv.travelProfilePlanAdjustment))
         }
         // A-8 (#2852): a reminder notification opened brings the trip home forward (the home shows its card).
         .onChange(of: LioReminderRoute.shared.pending, initial: true) { _, opened in
@@ -603,14 +1330,14 @@ public struct LioHome<MenuContent: View>: View {
         .environment(\.lioChatReviewConsent, chatReview)
         // The latest check, not the one from when this screen was first made: the app going to the background and
         // coming back builds a new session for the same account without rebuilding this screen.
-        .environment(\.lioConsentSessionIsCurrent, toolsSessionIsCurrent)
+        .environment(\.lioConsentSessionIsCurrent, stableEnv.isToolsSessionCurrent)
         .environment(\.lioTripSuggestionTools, tripSuggestionTools)
         .environment(\.lioNearbyService, nearbyService)
         .environment(\.lioMetroNearby, metroNearby)
-        .environment(\.lioHotelFinder, hotelRelay.map { .internalBeta(relay: $0) })
+        .environment(\.lioHotelFinder, stableEnv.hotelFinder(relay: hotelRelay, sessionRevision: session?.revision))
         .environment(\.lioTransportRelay, transportRelay)
         // #1747: with AI processing off nothing is sent to the model, so the roadbook's extra place details are not asked for.
-        .lioRoadbookEnricher((consent.allowsAIProcessing ? roadbookRelay : nil).map { LioRoadbookEnricher.internalBeta(relay: $0) })
+        .lioRoadbookEnricher(stableEnv.roadbookEnricher(allowsAI: consent.allowsAIProcessing, relay: roadbookRelay, sessionRevision: session?.revision))
         // Menu ordering (#1606): the signed-in relay when the build enables it, or Debug's `--lio-menu-preview`.
         .environment(\.lioMenuService, menuService)
         .tint(LioTheme.vermilion)
@@ -717,8 +1444,9 @@ public struct LioHome<MenuContent: View>: View {
                     selectedChat = chat
                     conversation = LioConversation(service: chat.service)
                     opening = .hidden
+                    scrollThrottle.cancel()
                     scrollFollowState.reset()
-                    showsAttachments = false
+                    composerState.dismissAttachments()
                 }
                 if !warmRestoration, let continuity = chatLibrary?.continuity { setDraft(continuity.draft) }
                 boundRuntime = session?.revision
@@ -739,21 +1467,24 @@ public struct LioHome<MenuContent: View>: View {
         .onChange(of: tab) { _, selection in
             if selection != .chat {
                 chatLibrary?.continuity?.flushPosition()
-                focusesAskedDraft = false
+                composerState.focusesAskedDraft = false
+                composerState.dismissAttachments()
                 settingsOpen = false
                 cancelBlankRecovery()
             }
-            if !focusesAskedDraft { typing = false }
+            if !composerState.focusesAskedDraft { composerState.dismissKeyboard() }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active {
-                chatLibrary?.continuity?.flushPosition()
-                typing = false
+                flushPositionForBackground()
+                composerState.dismissKeyboard()
                 cancelBlankRecovery()
             }
         }
         .onDisappear {
-            chatLibrary?.continuity?.flushPosition()
+            flushPositionForBackground()
+            scrollThrottle.cancel()
+            replyMarkdownBlockCache.reset()
         }
         .task(id: Observation(active: canObserve, request: refreshRequest)) {
             if canObserve { await currentConversation.refreshTimeline() }
@@ -989,19 +1720,19 @@ public struct LioHome<MenuContent: View>: View {
     /// sentence waits in the message box.
     private func askFromTrips(_ sentence: String) {
         tab = .chat
-        if case .draft(let text) = LioTodoChipAsk.run(sentence, currentDraft: draft, send: { sendQuestion($0) }) { setDraft(text) }
+        if case .draft(let text) = LioTodoChipAsk.run(sentence, currentDraft: composerState.currentText, send: { sendQuestion($0) }) { setDraft(text) }
     }
 
     private var askDraftHandler: ((String) -> Void)? {
         guard LioAskLioBar.enabled else { return nil }
-        return { prefix in askLioDraft(prefix) }
+        return stableEnv.askDraft
     }
 
     private func askLioDraft(_ prefix: String) {
-        if case .draft(let text) = LioTodoChipAsk.run(prefix, currentDraft: draft, send: { _ in false }) {
+        if case .draft(let text) = LioTodoChipAsk.run(prefix, currentDraft: composerState.currentText, send: { _ in false }) {
             setDraft(text)
         }
-        focusesAskedDraft = true
+        composerState.requestFocusOnChatAppear()
         tab = .chat
     }
 
@@ -1054,10 +1785,10 @@ public struct LioHome<MenuContent: View>: View {
     private func continuePlanInChat() {
         guard let followUp = planFollowUp else { return }
         planFollowUp = nil
-        if draft.isEmpty { draft = followUp }
+        if composerState.currentText.isEmpty { setDraft(followUp) }
         // From the chat the composer is focused; from Trips the chat opens with the text ready (switching tabs
         // ends typing, and focusing during that transition is not reliable).
-        if tab == .chat { typing = true } else { tab = .chat }
+        if tab == .chat { composerState.requestFocus() } else { tab = .chat }
     }
 
     private var showsRedesignedChatHome: Bool {
@@ -1091,7 +1822,7 @@ public struct LioHome<MenuContent: View>: View {
                 .accessibilityIdentifier("lio.chat.unconfirmed-draft")
             if canRecoverBlank {
                 Button(language.text("Continue an existing chat", "继续已有对话")) {
-                    typing = false
+                    composerState.dismissKeyboard()
                     blankRecovery = chatLibrary?.blankRecovery(session: session, bound: boundRuntime, active: chatID,
                                                               isCurrent: toolsSessionIsCurrent)
                 }
@@ -1110,7 +1841,7 @@ public struct LioHome<MenuContent: View>: View {
                                     },
                                     useDraft: {
                                         setDraft($0)
-                                        typing = true
+                                        composerState.requestFocus()
                                     },
                                     hasRestoredHistory: selectedChat != nil || conversation.nextBefore != nil || opening != .beforeNext,
                                     urgentActive: showsEmergencySupport,
@@ -1131,14 +1862,45 @@ public struct LioHome<MenuContent: View>: View {
                 ProgressView().accessibilityLabel(language.text("Opening your conversation…", "正在打开你的对话…"))
             }
         }
+        let lastTurnID = conversation.turns.last?.id
+        let latestCard = latestTripCard
+        let askTurnID = memoryGate == .ask ? memoryAskTurnID : nil
+        let currentSavePhrase = savePhraseHandler
+        let currentHasPlaceAdder = placeAdder != nil
+        let placeImagesOn = LioRedesignFlags.current[.placeImages]
+        let hasPendingTurn = pending != nil
+        let canRespondNow = canRespondToChat
+        let feedbackBusyNow = feedbackBusy
+        let hasPendingFeedbackNow = pendingFeedback?.isEmpty != true
+        let memoryDisabledNow = memoryBusy || memoryPending
+        let tripUnrollOn = redesignTripFlags[.unroll]
+        let _ = (stableEnv.turnRouter.scrollProxy = scroll)
         ForEach(conversation.turns) { turn in
-            VStack(alignment: .leading, spacing: 22) {
-                // SPEC §10: earlier messages come in as one block with the greeting bubble (0.17); the greeting
-                // carries its own entrance, so it is left out here.
-                if turn.id == earlierID { earlierMessages(scroll).lioHandoffEntrance(.greetingBubble) }
-                if opening == .before(turn.id) { openingMessage }
-                turnView(turn, scroll: scroll).lioHandoffEntrance(.greetingBubble)
-            }
+            let rowProps = makeTurnRowProps(
+                turn: turn,
+                earlierID: earlierID,
+                lastTurnID: lastTurnID,
+                latestCard: latestCard,
+                memoryAskTurnID: askTurnID,
+                hasPending: hasPendingTurn,
+                canRespondToChat: canRespondNow,
+                feedbackBusy: feedbackBusyNow,
+                hasPendingFeedback: hasPendingFeedbackNow,
+                memoryDisabled: memoryDisabledNow,
+                savePhraseHandler: currentSavePhrase,
+                hasPlaceAdder: currentHasPlaceAdder,
+                placeImagesEnabled: placeImagesOn,
+                tripUnrollEnabled: tripUnrollOn
+            )
+            LioTurnRow(
+                props: rowProps,
+                tripZoomNamespace: tripZoomNamespace,
+                router: stableEnv.turnRouter,
+                chatPlaceAdder: stableEnv.chatPlaceAdder,
+                openingContent: { openingMessage },
+                earlierContent: { earlierMessages(scroll) }
+            )
+            .equatable()
         }
         // A-8 (#2852): the reminder proposals, off unless the build turns them on.
         if LioReminderChatCards.shows(enabled: LioReminderChatCards.enabledInBuild, hasClient: reminderClient != nil,
@@ -1188,63 +1950,91 @@ public struct LioHome<MenuContent: View>: View {
                             .padding(.top, showsRedesignedChatHome ? LioTheme.Spacing.xs : 12)
                             .padding(.bottom, 12)
                             .frame(maxWidth: .infinity)
+                            .lioLegacyBottomScrollDetach(
+                                onInteractionChange: { interacting in
+                                    if interacting { scrollThrottle.cancel() }
+                                    scrollFollowState.setUserInteracting(interacting)
+                                },
+                                onUserScrolledUp: {
+                                    scrollThrottle.cancel()
+                                    scrollFollowState.userScrolledUp()
+                                },
+                                onNearBottomChange: { isNearBottom, isUserDriven in
+                                    if isNearBottom {
+                                        scrollFollowState.updateScrollGeometry(distanceFromBottom: 0, allowDetach: false)
+                                    } else if isUserDriven {
+                                        scrollThrottle.cancel()
+                                        scrollFollowState.userScrolledUp()
+                                    }
+                                }
+                            )
                     }
                     .contentMargins(.top, headerTopMargin, for: .scrollContent)
                     .contentMargins(.top, headerTopMargin, for: .scrollIndicators)
                     .scrollContentBackground(.hidden)
                     .contentShape(Rectangle())
                     .scrollDismissesKeyboard(.interactively)
-                    .simultaneousGesture(DragGesture(minimumDistance: 12).onChanged { value in
-                        if value.translation.height > 8 {
+                    .lioBottomScrollTracking(
+                        onInteractionChange: { interacting in
+                            if interacting { scrollThrottle.cancel() }
+                            scrollFollowState.setUserInteracting(interacting)
+                        },
+                        onUserScrolledUp: {
+                            scrollThrottle.cancel()
                             scrollFollowState.userScrolledUp()
+                        },
+                        onNearBottomChange: { isNearBottom, isUserDriven in
+                            if isNearBottom {
+                                scrollFollowState.updateScrollGeometry(
+                                    distanceFromBottom: 0,
+                                    allowDetach: false
+                                )
+                            } else if isUserDriven {
+                                scrollThrottle.cancel()
+                                scrollFollowState.userScrolledUp()
+                            } else {
+                                scrollFollowState.updateScrollGeometry(
+                                    distanceFromBottom: LioScrollFollowState.defaultBottomThreshold + 1,
+                                    allowDetach: false
+                                )
+                            }
                         }
-                    })
-                    .lioBottomScrollTracking { distanceFromBottom in
-                        scrollFollowState.updateScrollGeometry(
-                            distanceFromBottom: distanceFromBottom,
-                            allowDetach: false
-                        )
-                    }
+                    )
                     .onChange(of: latest?.id) { _, nextID in
                         guard nextID != nil else { return }
-                        if scrollFollowState.isFollowing {
-                            if reduceMotion { scroll.scrollTo("lio.bottom", anchor: .bottom) }
-                            else { withAnimation(LioTheme.Motion.change) { scroll.scrollTo("lio.bottom", anchor: .bottom) } }
-                        } else {
+                        if scrollFollowState.shouldAutoScroll {
+                            scrollThrottle.request(immediate: true) {
+                                guard scrollFollowState.shouldAutoScroll else { return }
+                                if reduceMotion { scroll.scrollTo("lio.bottom", anchor: .bottom) }
+                                else { withAnimation(LioTheme.Motion.change) { scroll.scrollTo("lio.bottom", anchor: .bottom) } }
+                            }
+                        } else if !scrollFollowState.isFollowing {
                             scrollFollowState.receiveNewTurn()
                         }
                     }
                     .onChange(of: latest?.answer) { _, nextAnswer in
-                        if scrollFollowState.isFollowing,
+                        if scrollFollowState.shouldAutoScroll,
                            let pending, let latest, latest.id == pending.id {
-                            followReply(latest, scroll: scroll)
+                            followReply(latest, scroll: scroll, immediate: false)
                         } else if let nextAnswer, !nextAnswer.isEmpty, !scrollFollowState.isFollowing {
                             scrollFollowState.receiveStreamingChunk()
                         }
                     }
                     .onChange(of: latest?.status) { _, status in
                         if status == .finished, let latest, latest.answer.isEmpty { timing.mark(.finished, latest.id) }
-                        if scrollFollowState.isFollowing, status == .finished, let latest { followReply(latest, scroll: scroll) }
+                        if scrollFollowState.isFollowing, status == .finished, let latest { followReply(latest, scroll: scroll, immediate: true) }
                     }
                     .onChange(of: jumpRequest) { _, _ in
                         scrollFollowState.jumpToBottom()
-                        withAnimation(LioScrollToBottomMetrics.presentationAnimation(reduceMotion: reduceMotion)) {
-                            scroll.scrollTo("lio.bottom", anchor: .bottom)
+                        scrollThrottle.request(immediate: true) {
+                            withAnimation(LioScrollToBottomMetrics.presentationAnimation(reduceMotion: reduceMotion)) {
+                                scroll.scrollTo("lio.bottom", anchor: .bottom)
+                            }
                         }
                     }
                     .lioRedesignLaunchBlock(1, enabled: redesignLaunch)
                     LioStatusBarSoftener()
-                    if showsAttachments {
-                        Color.clear
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .contentShape(Rectangle())
-                            .onTapGesture {
-                                withAnimation(LioTheme.Motion.animation(.spring(response: 0.28, dampingFraction: 0.76), reduceMotion: reduceMotion)) {
-                                    showsAttachments = false
-                                }
-                            }
-                            .accessibilityHidden(true)
-                    }
+                    LioAttachmentsDismissScrim(composerState: composerState, reduceMotion: reduceMotion)
                     floatingControls
                         .lioRedesignLaunchBlock(0, enabled: redesignLaunch)
                 }
@@ -1297,18 +2087,19 @@ public struct LioHome<MenuContent: View>: View {
         guard blankRecovery === recovery, canRecoverBlank, let position = chatLibrary?.continuity else {
             throw SessionRefreshFailure.changedConversation
         }
-        let chat = try recovery.confirm(review, session: session, currentDraft: draft)
+        let chat = try recovery.confirm(review, session: session, currentDraft: composerState.currentText)
         conversation.suspendForSessionRefresh()
         selectedChat = chat
         conversation = LioConversation(service: chat.service)
-        draft = position.draft
+        composerState.setProgrammaticDraft(position.draft)
         questionDrafts = [:]
         profileEdit = nil
         opening = .hidden
         tripPath = []
         memoryNotice = nil
+        scrollThrottle.cancel()
         scrollFollowState.reset()
-        showsAttachments = false
+        composerState.dismissAttachments()
         entering = []
         completedBodies = []
         seenMemoryTags = []
@@ -1408,6 +2199,7 @@ public struct LioHome<MenuContent: View>: View {
     private func earlierMessages(_ scroll: ScrollViewProxy) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Button(language.text("Earlier messages", "更早的消息")) {
+                scrollThrottle.cancel()
                 scrollFollowState.userScrolledUp()
                 Task {
                     if let id = await conversation.loadEarlier() {
@@ -1459,7 +2251,7 @@ public struct LioHome<MenuContent: View>: View {
             .accessibilityIdentifier("lio.name")
             HStack(spacing: 0) {
                 Button {
-                    typing = false
+                    composerState.dismissKeyboard()
                     settingsOpen = true
                 } label: {
                     Image(systemName: "gearshape")
@@ -1492,7 +2284,7 @@ public struct LioHome<MenuContent: View>: View {
     @ViewBuilder private var chatRightControls: some View {
         if showsTools && !chatControlsSuspended {
             LioEmergencySupportButton(language: language, headerCircle: true) {
-                typing = false
+                composerState.dismissKeyboard()
                 showsEmergencySupport = true
             }
         } else {
@@ -1598,9 +2390,9 @@ public struct LioHome<MenuContent: View>: View {
         guard conversation.send(text, language: language, chipTicket: chipTicket) else { return false }
         scrollFollowState.jumpToBottom()
         sendCount += 1
-        if !reduceMotion { sendBounceCount += 1 }
+        if !reduceMotion { composerState.bumpSendBounce() }
         haptics.play(.sent)
-        showsAttachments = false
+        composerState.dismissAttachments()
         if let id = conversation.pending?.id {
             timing.start(id, language: timingLanguage)
             entering.formUnion([LioEntranceKey(turn: id, part: .question), LioEntranceKey(turn: id, part: .answer),
@@ -1610,17 +2402,36 @@ public struct LioHome<MenuContent: View>: View {
         chatLibrary?.continuity?.flushPosition()
         if showedWelcome, let id = conversation.pending?.id { opening = .before(id) }
         else if opening == .beforeNext { opening = .hidden }
-        typing = false
+        composerState.dismissKeyboard()
         return true
     }
 
-    private func prefillTripDraft(_ prefix: String) {
-        setDraft(LioTripCanvasCopy.prefill(prefix, keeping: draft))
+    private var prefillTripDraft: @MainActor (String) -> Void {
+        stableEnv.prefillTripDraft
     }
 
     private func setDraft(_ value: String) {
-        draft = value
+        composerState.setProgrammaticDraft(value)
         chatLibrary?.continuity?.updateDraft(value, for: chatID)
+    }
+
+    private func submitComposerMessage(_ outgoing: String) -> Bool {
+        if let continuity = chatLibrary?.continuity {
+            var sent = false
+            continuity.withPositionChange {
+                if sendQuestion(outgoing) {
+                    setDraft("")
+                    contextChipStore.remove()
+                    sent = true
+                }
+            }
+            return sent
+        } else if sendQuestion(outgoing) {
+            setDraft("")
+            contextChipStore.remove()
+            return true
+        }
+        return false
     }
 
     private func positionSaveNotice(_ position: LioChatContinuity) -> some View {
@@ -1658,11 +2469,7 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     private var attachComposerChipHandler: LioAttachContextChipAction {
-        LioAttachContextChipAction { chip in
-            guard contextChipStore.attach(chip, currentAccountID: currentComposerAccountID) else { return }
-            focusesAskedDraft = true
-            tab = .chat
-        }
+        stableEnv.attachComposerChip
     }
 
     private var currentTripCity: String? {
@@ -1693,38 +2500,25 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     private var currentMyCardsSources: LioMyCardsSources? {
-        guard session?.available != false, toolsSessionIsCurrent() else { return nil }
-        guard let owner = hostPages?.profile?.owner else { return nil }
-        let ownerKey = "\(owner.environment.uuidString)/\(owner.account.uuidString)"
+        let available = session?.available != false && toolsSessionIsCurrent()
+        let ownerKey = hostPages?.profile?.owner.map { "\($0.environment.uuidString)/\($0.account.uuidString)" }
         let resolvedRoadbook = roadbookDirectory ?? messageDirectory.map {
             LioAccountFolders.roadbooks(inMessageDirectory: $0)
         }
-        return LioMyCardsSources.resolve(
-            explicit: nil,
-            roadbookDirectory: resolvedRoadbook,
+        return stableEnv.myCardsSources(
+            available: available,
             ownerKey: ownerKey,
-            currentCity: currentTripCity,
-            isCurrent: toolsSessionIsCurrent
+            roadbookDirectory: resolvedRoadbook,
+            currentCity: available && ownerKey != nil ? currentTripCity : nil
         )
     }
 
     private var savePhraseHandler: LioSavePhraseAction? {
-        LioMyCardsPhraseSaver.action(
+        stableEnv.savePhrase(
             featureEnabled: LioMyCardsFeature.enabledInBuild,
             messageDirectory: messageDirectory ?? LioReturnHotelTools.messageDirectory(roadbookDirectory: roadbookDirectory),
-            hostHandler: hostSavePhrase,
-            isSessionValid: { session?.available != false && toolsSessionIsCurrent() }
+            hostHandler: hostSavePhrase
         )
-    }
-
-    private struct ComposerTripSyncKey: Equatable {
-        let accountID: String?
-        let storeID: UUID?
-        let tab: LioTab
-        let active: Bool
-        let planIDs: [String]
-        let journeyID: String?
-        let journeyTripID: String?
     }
 
     private func syncComposerTripState() {
@@ -1744,368 +2538,51 @@ public struct LioHome<MenuContent: View>: View {
         )
     }
 
-    /// The Ask Lio composer (2026-12-07): one flat clear-glass capsule above the tab bar, with the same outer edges.
+    /// The Ask Lio composer (2026-12-07): hosted in an independent `LioComposerView` so `@State draft`
+    /// and `@FocusState typing` never invalidate `LioHome.body` or background tabs on each keystroke.
     private var composer: some View {
         let owner = conversation
         let activeAccountID = currentComposerAccountID
-        let visibleChip = contextChipStore.visibleChip(forAccountID: activeAccountID)
-        let placeholder = language.text("Ask Lio…", "问 Lio…")
-        let empty = draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        let canSend = !selectedBlank && !empty && conversation.pending == nil && !settingsOpen && consent.allowsAIProcessing
-        let showsJump = !showsAttachments && scrollFollowState.showsPill(hasMessages: !conversation.turns.isEmpty)
-        let sendAnimation = LioTheme.Motion.animation(.spring(response: 0.28, dampingFraction: 0.72), reduceMotion: reduceMotion)
-        let tripSyncKey = ComposerTripSyncKey(
+        let tripSyncKey = LioComposerTripSyncKey(
             accountID: activeAccountID,
             storeID: tripHomeStore?.id,
-            tab: tab,
             active: scenePhase == .active,
+            hasProfile: tripHomeModel.profile != nil,
+            endedPlanIDs: tripHomeModel.endedPlanIDs,
             planIDs: tripHomePlans.map(\.tripID),
             journeyID: currentJourneyStore?.visibleSnapshot?.journey?.journeyID,
             journeyTripID: currentJourneyStore?.visibleSnapshot?.trip?.tripID
         )
-        return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            if let visibleChip {
-                LioComposerContextChipBar(chip: visibleChip, language: language) {
-                    contextChipStore.remove()
+        return LioComposerView(
+            state: composerState,
+            contextChipStore: contextChipStore,
+            scrollFollowState: scrollFollowState,
+            language: language,
+            activeAccountID: activeAccountID,
+            selectedBlank: selectedBlank,
+            hasPending: conversation.pending != nil,
+            hasMessages: !conversation.turns.isEmpty,
+            settingsOpen: settingsOpen,
+            allowsAIProcessing: consent.allowsAIProcessing,
+            isChatTab: tab == .chat,
+            tripSyncKey: tripSyncKey,
+            routableTools: { chatRoutableTools },
+            onDraftChange: { value in
+                if conversation === owner {
+                    chatLibrary?.continuity?.updateDraft(value, for: chatID)
                 }
-                .transition(.opacity)
-            }
-            HStack(alignment: .bottom, spacing: 0) {
-                composerAttachmentButton
-                TextField(placeholder, text: Binding(get: { draft }, set: {
-                    if conversation === owner { setDraft($0) }
-                }),
-                          prompt: Text(placeholder).foregroundStyle(LioGlassPalette.muted), axis: .vertical)
-                    .font(.body)
-                    .foregroundStyle(LioTheme.ink)
-                    .tint(LioGlassPalette.selected)
-                    // Scroll longer drafts inside the field when the keyboard leaves little vertical space.
-                    .lineLimit(1...(typing && (dynamicTypeSize.isAccessibilitySize || verticalSize == .compact) ? 2 : 5))
-                    .padding(.vertical, 8)
-                    .frame(minHeight: 44)
-                    .padding(.leading, 4)
-                    .padding(.trailing, 4)
-                    .contentShape(Rectangle())
-                    .focused($typing)
-                    .task(id: focusesAskedDraft) {
-                        guard focusesAskedDraft, tab == .chat, scenePhase == .active else { return }
-                        await Task.yield()
-                        guard !Task.isCancelled, tab == .chat, scenePhase == .active else { return }
-                        typing = true
-                        focusesAskedDraft = false
-                    }
-                    .accessibilityIdentifier("lio.composer")
-                if empty {
-                    keyboardButton
-                } else {
-                    Button {
-                        let outgoing = contextChipStore.composedMessage(
-                            draft: draft,
-                            language: language,
-                            currentAccountID: currentComposerAccountID
-                        )
-                        if let continuity = chatLibrary?.continuity {
-                            continuity.withPositionChange {
-                                if sendQuestion(outgoing) {
-                                    setDraft("")
-                                    contextChipStore.remove()
-                                }
-                            }
-                        } else if sendQuestion(outgoing) {
-                            setDraft("")
-                            contextChipStore.remove()
-                        }
-                    } label: {
-                        composerRing(filled: canSend, vermilion: canSend) {
-                            composerSendSymbol(canSend: canSend)
-                        }
-                    }
-                    .disabled(!canSend)
-                    .buttonStyle(ComposerSendStyle())
-                    .animation(sendAnimation, value: canSend)
-                    .accessibilityLabel(language.text("Send", "发送"))
-                    .accessibilityIdentifier("lio.send")
+            },
+            onSend: { outgoing in
+                submitComposerMessage(outgoing)
+            },
+            onOpenTool: { tool in
+                if let route = LioRoute(tool: tool) {
+                    _ = router.open(route)
                 }
-            }
-            .padding(.horizontal, LioGlassMetrics.ringInset - 22)
-            .padding(.vertical, (LioGlassMetrics.composerHeight - 44) / 2)
-            .lioFloatingSurface(RoundedRectangle(cornerRadius: LioGlassMetrics.composerHeight / 2, style: .continuous),
-                                style: .clear)
-        }
-        .overlay(alignment: .topLeading) {
-            if showsAttachments {
-                Color.clear
-                    .frame(height: 0)
-                    .overlay(alignment: .bottomLeading) {
-                        Color.clear
-                            .frame(width: 248, height: composerMenuMaxHeight)
-                            .overlay(alignment: .bottomLeading) {
-                                composerAttachmentMenu
-                            }
-                            .padding(.bottom, LioTheme.Spacing.sm)
-                    }
-                    .transition(reduceMotion
-                        ? .opacity
-                        : .scale(scale: 0.90, anchor: .bottomLeading).combined(with: .opacity))
-            }
-        }
-        .lioFloatingGroup()
-        .onChange(of: canSend) { wasReady, isReady in
-            if !wasReady && isReady && !reduceMotion {
-                sendBounceCount += 1
-            }
-        }
-        .onChange(of: activeAccountID, initial: true) { _, next in
-            contextChipStore.syncAccount(to: next)
-        }
-        .onChange(of: typing) { _, isTyping in
-            if isTyping && showsAttachments {
-                withAnimation(sendAnimation) { showsAttachments = false }
-            }
-        }
-        .onChange(of: settingsOpen) { _, open in
-            if open && showsAttachments { showsAttachments = false }
-        }
-        .onChange(of: tab) { _, next in
-            if next != .chat && showsAttachments { showsAttachments = false }
-        }
-        .task(id: tripSyncKey) {
-            syncComposerTripState()
-        }
-        .overlay(alignment: .topTrailing) {
-            if showsJump {
-                ZStack {
-                    LioScrollToBottomPill(
-                        unreadCount: scrollFollowState.unreadCount,
-                        language: language,
-                        accessibilityIdentifier: "lio.jumpToLatest",
-                        action: { jumpRequest += 1 }
-                    )
-                }
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier(LioScrollToBottomMetrics.defaultIdentifier)
-                .offset(y: -(LioScrollToBottomMetrics.diameter + LioTheme.Spacing.sm))
-                .transition(reduceMotion
-                    ? .opacity
-                    : .scale(scale: 0.85, anchor: .bottomTrailing).combined(with: .opacity))
-            }
-        }
-        .animation(LioScrollToBottomMetrics.presentationAnimation(reduceMotion: reduceMotion), value: showsJump)
-        .animation(sendAnimation, value: showsAttachments)
-        .frame(maxWidth: LioGlassMetrics.maxBarWidth)
-        .padding(.horizontal, LioGlassMetrics.edge)
-        .padding(.top, LioTheme.Spacing.xs)
-        // The chat is always a tab: the band its tab reserves already ends 12pt above the floating bar.
-        .padding(.bottom, typing ? LioTheme.Spacing.xs : 0)
-        .frame(maxWidth: .infinity)
-    }
-
-    // The unfilled ring denotes disabled. PlainButtonStyle also dims the arrow against the glass.
-    private struct ComposerSendStyle: ButtonStyle {
-        func makeBody(configuration: Configuration) -> some View {
-            configuration.label.opacity(configuration.isPressed ? 0.8 : 1)
-        }
-    }
-
-    /// A 31pt thin ring (or a filled vermilion circle for Send) inside a 44pt touch target.
-    private func composerRing<Content: View>(filled: Bool = false,
-                                            vermilion: Bool = false,
-                                            activeTint: Bool = false,
-                                            @ViewBuilder content: () -> Content) -> some View {
-        let fill: Color = if filled {
-            vermilion ? LioTheme.vermilion : LioGlassPalette.selected
-        } else if activeTint {
-            LioGlassPalette.ringActive
-        } else {
-            .clear
-        }
-        return content()
-            .frame(width: LioGlassMetrics.ring, height: LioGlassMetrics.ring)
-            .background {
-                Circle().fill(fill)
-            }
-            .overlay {
-                Circle().stroke(LioGlassPalette.ring, lineWidth: LioGlassMetrics.ringLine)
-                    .opacity(filled || activeTint ? 0 : 1)
-            }
-            .frame(width: 44, height: 44)
-            .contentShape(Rectangle())
-    }
-
-    @ViewBuilder
-    private func composerSendSymbol(canSend: Bool) -> some View {
-        let icon = Image(systemName: "arrow.up")
-            .font(.system(size: 15, weight: .semibold))
-            .foregroundStyle(canSend ? LioTheme.onVermilion : LioGlassPalette.muted)
-        if reduceMotion {
-            icon
-        } else {
-            icon.symbolEffect(.bounce, value: sendBounceCount)
-        }
-    }
-
-    @ViewBuilder
-    private var composerAttachmentButton: some View {
-        let toggleAnimation = LioTheme.Motion.animation(.spring(response: 0.28, dampingFraction: 0.76), reduceMotion: reduceMotion)
-        Button {
-            haptics.play(.selection)
-            typing = false
-            withAnimation(toggleAnimation) {
-                showsAttachments.toggle()
-            }
-        } label: {
-            composerRing(activeTint: showsAttachments) {
-                Image(systemName: "plus")
-                    .font(.system(size: 15, weight: .medium))
-                    .foregroundStyle(LioGlassPalette.ink)
-                    .rotationEffect(.degrees(showsAttachments && !reduceMotion ? 45 : 0))
-            }
-        }
-        .buttonStyle(.plain)
-        .disabled(!consent.allowsAIProcessing || settingsOpen)
-        .accessibilityLabel(language.text("Quick actions", "快捷操作"))
-        .accessibilityValue(showsAttachments ? language.text("Expanded", "已展开") : language.text("Collapsed", "已收起"))
-        .accessibilityIdentifier("lio.chat.attachments")
-    }
-
-    private var composerMenuItems: [(id: String, title: String, symbol: String, action: () -> Void)] {
-        var items: [(id: String, title: String, symbol: String, action: () -> Void)] = [
-            (
-                id: "plan",
-                title: language.text("Plan my day", "帮我排一天行程"),
-                symbol: "calendar.badge.plus",
-                action: {
-                    setDraft(language.text("Plan a relaxed day in ", "帮我安排一天轻松的行程："))
-                    typing = true
-                }
-            ),
-            (
-                id: "food",
-                title: language.text("Find food nearby", "找附近美食"),
-                symbol: "fork.knife",
-                action: {
-                    setDraft(language.text("Good food near ", "附近有什么好吃的："))
-                    typing = true
-                }
-            ),
-            (
-                id: "phrase",
-                title: language.text("Phrase for locals", "翻译给当地人看"),
-                symbol: "text.bubble",
-                action: {
-                    setDraft(language.text("How do I ask a local in Chinese: ", "用中文怎么问当地人："))
-                    typing = true
-                }
-            )
-        ]
-        let quickTools: [(LioTool, String, String)] = [
-            (.translation, language.text("Translate", "翻译"), "bubble.left.and.text.bubble.right"),
-            (.currency, language.text("Currency", "汇率"), "yensign.circle"),
-            (.metro, language.text("Metro", "地铁"), "tram.fill"),
-            (.taxi, language.ride("Ride there", "打车"), "car.fill")
-        ]
-        let routable = chatRoutableTools
-        for (tool, title, symbol) in quickTools where routable.contains(tool) {
-            items.append((
-                id: tool.rawValue,
-                title: title,
-                symbol: symbol,
-                action: {
-                    if let route = LioRoute(tool: tool) {
-                        _ = router.open(route)
-                    }
-                }
-            ))
-        }
-        return items
-    }
-
-    private var composerMenuMaxHeight: CGFloat {
-        verticalSize == .compact ? 220 : 340
-    }
-
-    @ViewBuilder
-    private var composerAttachmentMenu: some View {
-        let shape = RoundedRectangle(cornerRadius: LioGlassMetrics.menuCorner, style: .continuous)
-        let menuList = VStack(alignment: .leading, spacing: 2) {
-            ForEach(composerMenuItems, id: \.id) { item in
-                Button {
-                    haptics.play(.lightTap)
-                    showsAttachments = false
-                    item.action()
-                } label: {
-                    HStack(spacing: LioTheme.Spacing.sm) {
-                        Image(systemName: item.symbol)
-                            .font(.subheadline.weight(.medium))
-                            .foregroundStyle(LioTheme.vermilion)
-                            .frame(width: 22)
-                            .accessibilityHidden(true)
-                        Text(verbatim: item.title)
-                            .font(.subheadline.weight(.medium))
-                            .foregroundStyle(LioTheme.ink)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Spacer(minLength: LioTheme.Spacing.xs)
-                    }
-                    .padding(.horizontal, LioTheme.Spacing.md)
-                    .frame(minHeight: 44, alignment: .leading)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("lio.chat.attachments.\(item.id)")
-            }
-        }
-        .padding(.vertical, LioTheme.Spacing.xs)
-
-        let menu = ViewThatFits(in: .vertical) {
-            menuList
-            ScrollView {
-                menuList
-            }
-            .scrollIndicators(.visible)
-        }
-        .frame(width: 248, alignment: .leading)
-        .clipShape(shape)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("lio.chat.attachments.menu")
-
-        if reduceTransparency {
-            menu
-                .background(LioGlassPalette.solid, in: shape)
-                .overlay {
-                    shape.strokeBorder(LioGlassPalette.ring, lineWidth: 0.75)
-                        .allowsHitTesting(false)
-                        .accessibilityHidden(true)
-                }
-        } else if #available(iOS 26, *) {
-            menu
-                .glassEffect(.regular.tint(LioGlassPalette.tint).interactive(), in: shape)
-        } else {
-            menu
-                .background(.ultraThinMaterial, in: shape)
-                .overlay {
-                    shape.strokeBorder(LioGlassPalette.rimTop, lineWidth: 0.75)
-                        .allowsHitTesting(false)
-                        .accessibilityHidden(true)
-                }
-        }
-    }
-
-    private var keyboardButton: some View {
-        Button {
-            typing = true
-        } label: {
-            composerRing {
-                Image(systemName: "keyboard")
-                    .font(.system(size: 16, weight: .regular))
-                    .foregroundStyle(LioGlassPalette.ink)
-            }
-        }
-        .buttonStyle(.plain)
-        .disabled(!consent.allowsAIProcessing || settingsOpen)
-        .accessibilityLabel(language.text("Open keyboard", "打开键盘"))
-        .accessibilityHint(language.text("To dictate, use the dictation key on your keyboard if available.",
-                                         "如键盘上有听写键，轻点即可听写。"))
-        .accessibilityIdentifier("lio.voice")
+            },
+            onJumpToLatest: { jumpRequest += 1 },
+            onSyncTripState: { syncComposerTripState() }
+        )
     }
 
     private func chooseMemory(_ choice: LioMemoryWire.Choice, tag: LioMemoryWire.Tag, turnID: Data,
@@ -2192,238 +2669,130 @@ public struct LioHome<MenuContent: View>: View {
         }
     }
 
-    private func turnView(_ turn: LioTurn, scroll: ScrollViewProxy) -> some View {
-        let owner = conversation
-        return VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .top, spacing: 4) {
-                Spacer(minLength: dynamicTypeSize.isAccessibilitySize ? 12 : 64)
-                if !selectedBlank, turn.status == .failed(.notSent) || turn.status == .failed(.busy), consent.allowsAIProcessing {
-                    Button {
-                        if turn.id == conversation.turns.last?.id { scrollFollowState.jumpToBottom() }
-                        conversation.resend(turn.id)
-                        timing.start(turn.id, language: timingLanguage)
-                        preparePendingQuestion()
-                    } label: {
-                        Image(systemName: "exclamationmark.circle.fill")
-                            .foregroundStyle(LioTheme.danger)
-                            .frame(width: 44, height: 44)
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(conversation.pending != nil)
-                    .accessibilityLabel(language.text("Send again", "重新发送"))
-                    .accessibilityIdentifier("lio.resend")
-                }
-                RunSelectableText(text: turn.question.text, color: LioTheme.ink, fitsContentWidth: true)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 10)
-                    .background(LioTheme.surfaceSunken,
-                                in: UnevenRoundedRectangle(topLeadingRadius: LioTheme.Radius.card, bottomLeadingRadius: LioTheme.Radius.card,
-                                                           bottomTrailingRadius: LioTheme.Radius.tail, topTrailingRadius: LioTheme.Radius.card))
-                    .accessibilityIdentifier("lio.question")
-                    .lioEntrance(.rise, active: entering.contains(LioEntranceKey(turn: turn.id, part: .question))) {
-                        entering.remove(LioEntranceKey(turn: turn.id, part: .question))
-                    }
-            }
-            if case .failed = turn.status {
-                EmptyView()
-            } else if let display = turn.exploration {
-                explorationReply(turn, display: display, scroll: scroll)
-                if let trip = display.trip {
-                    let plan = LioPlanSummary(trip)
-                    let zoomID = redesignTripFlags[.unroll] ? turn.id : nil
-                    LioPlanCard(plan: plan, language: language) {
-                        planZoomSource = zoomID
-                        planSheet = plan
-                    }
-                    .lioChatPlanZoomSource(zoomID, in: tripZoomNamespace, reduceMotion: reduceMotion)
-                }
-            } else if !turn.answer.isEmpty {
-                let answerKey = LioEntranceKey(turn: turn.id, part: .answer)
-                // #1727: with the build's flag on and the server's `split`, two bubbles cut at the first blank line.
-                let parts = (answerLayoutOn && turn.layout == .split) ? LioAnswerParts(turn.answer) : LioAnswerParts(whole: turn.answer)
-                let tailKey = LioEntranceKey(turn: turn.id, part: .answerTail)
-                // #1991: the server's place ranges count the whole answer; each bubble gets its own.
-                let spans = answerRichOn ? parts.places(turn.places) : (head: [], tail: [])
-                let answerText: (String, [LioPlaceSpan], String, Bool, LioEntranceKey) -> LioStreamingText = { source, places, identifier, completes, key in
-                    LioStreamingText(source: source, places: places, streaming: turn.status == .answering,
-                                     animate: entering.contains(key), language: language,
-                                     presentationActive: !settingsOpen && tab == .chat,
-                                     identifier: identifier,
-                                     onFirstVisible: {
-                        guard conversation === owner, !settingsOpen else { return }
-                        timing.mark(.firstText, turn.id)
-                    }, onComplete: {
-                        guard completes, conversation === owner, !settingsOpen else { return }
-                        timing.mark(.finished, turn.id)
-                        completedBodies.insert(turn.id)
-                    }, onLayout: {
-                        guard conversation === owner, scenePhase == .active, tab == .chat,
-                              scrollFollowState.isFollowing, conversation.turns.last?.id == turn.id else { return }
-                        scroll.scrollTo("lio.bottom", anchor: .bottom)
-                    })
-                }
-                let quote = answerShown(turn) ? turn.answer : nil
-                lioReply { placeHosted(spans.head) { answerText(parts.head, spans.head, "lio.answer", parts.tail == nil, answerKey) } }
-                    .lioQuoteCardMenu(quote, language: language)
-                    .lioEntrance(.fade, active: entering.contains(answerKey)) { entering.remove(answerKey) }
-                if let tail = parts.tail {
-                    lioReply(byline: false) { placeHosted(spans.tail) { answerText(tail, spans.tail, "lio.answer.2", true, tailKey) } }
-                        .lioQuoteCardMenu(quote, language: language)
-                        .lioEntrance(.fade, active: entering.contains(tailKey)) { entering.remove(tailKey) }
-                }
-                if answerRichOn, LioRedesignFlags.current[.placeImages] {
-                    LioAnswerPlaceCards(spans: spans.head + spans.tail, language: language, finished: turn.status == .finished,
-                                        animateImages: entering.contains(answerKey), addToTrip: placeAdder)
-                }
-                // #1993: the server's tool cards; a tap opens the card's tool with the card's parameters.
-                if answerRichOn, turn.status == .finished, !turn.cards.isEmpty {
-                    LioAnswerCards(cards: turn.cards, language: language, routable: chatRoutableTools,
-                                   open: { openCard($0) })
-                }
-                // #2836: the new chain's catalogue cards.
-                if answerRichOn, turn.status == .finished, !LioCatalogCard.renderableCards(turn.showCards).isEmpty {
-                    LioCatalogCards(cards: turn.showCards, language: language, onSavePhrase: savePhraseHandler)
-                }
-                if turn.status == .finished, !turn.sources.isEmpty {
-                    LioHarnessSourcesBadge(sources: turn.sources, language: language)
-                }
-                if turn.status == .finished, let note = turn.memoryNote {
-                    LioMemoryNoteLine(note: note, language: language,
-                                      open: savedMemory == nil ? nil : { showsMemoryNotePage = true })
-                }
-                if answerLayoutOn, turn.status == .finished, !(turn.followups.isEmpty && turn.chips.isEmpty) {
-                    LioAnswerFollowups(actions: turn.followups, chips: turn.chips, open: { openFollowup($0) },
-                                       ask: { chip in _ = sendQuestion(chip.label, chipTicket: chip.ticket) })
-                }
-            }
-            messageStatus(turn)
-            if conversation.pausedIDs.contains(turn.id) { pausedReadsRow }
-            if answerShown(turn) {
-                LioAnswerFooter(language: language, showsDisclosure: showsAIDisclosure, feedback: feedbackControl(turn))
-                    .id(session?.revision)
-                    .onAppear {
-                        // Build 60 feedback (#2323): the footer appears after the answer has already been followed to
-                        // the bottom, so its own height stayed under the message box. Follow once more for it.
-                        guard LioAnswerFooterFollow.shouldFollow(follows: scrollFollowState.isFollowing, isLatest: conversation.turns.last?.id == turn.id,
-                                                                 exploration: turn.exploration != nil, onChat: tab == .chat,
-                                                                 active: scenePhase == .active) else { return }
-                        scroll.scrollTo("lio.bottom", anchor: .bottom)
-                    }
-            }
-            if let memoryActions {
-                if memoryGate == .ask, turn.id == memoryAskTurnID {
-                    LioMemoryConsentCard(language: language,
-                                         turnOn: { answerMemoryQuestion(true) },
-                                         notNow: { answerMemoryQuestion(false) })
-                }
-                ForEach(memoryGate == .show ? visibleMemoryTags(turn) : []) { tag in
-                    memorySuggestion(tag, turnID: turn.id, client: memoryActions)
-                        .lioEntrance(.rise, active: entering.contains(LioEntranceKey(turn: turn.id, part: .memory))
-                            && !seenMemoryTags.contains(tag) && scenePhase == .active)
-                        .onAppear { if conversation === owner { seenMemoryTags.insert(tag) } }
-                }
-                ForEach(memoryFeedback.values.filter {
-                    $0.turnID == turn.id && ($0.kind.replacesPrompt || !turn.memoryTags.contains($0.tag))
-                }.sorted { $0.tag.id < $1.tag.id }) { feedback in
-                    LioMemoryFeedbackView(feedback: feedback, language: language) {
-                        memoryFeedback.removeValue(forKey: feedback.tag)
-                    }
-                    .transition(.opacity)
-                }
-                .animation(LioTheme.Motion.animation(LioTheme.Motion.change, reduceMotion: reduceMotion),
-                           value: memoryFeedback.count)
-            }
-            if let itinerary = turn.itinerary {
-                let entrance = LioEntranceKey(turn: turn.id, part: .card)
-                let fresh = entering.contains(entrance)
-                let card = LioTripCard(turnID: turn.id, itinerary: itinerary)
-                let isLatest = card == latestTripCard
-                let current = isLatest ? tripPlan?.current(in: card) : nil
-                if !fresh || cardBodyReady(turn) {
-                    LioResultEntrance(fresh: fresh, presentationActive: !settingsOpen && tab == .chat, onShown: {
-                        guard conversation === owner else { return }
-                        entering.remove(entrance)
-                        if scenePhase == .active, !settingsOpen, tab == .chat {
-                            savedCelebrations += 1
-                            if scrollFollowState.isFollowing, conversation.turns.last?.id == turn.id { scroll.scrollTo("lio.bottom", anchor: .bottom) }
-                        }
-                    }) { celebrate in
-                        let existingCard = LioItineraryCard(itinerary: current ?? itinerary, language: language, celebrate: celebrate) {
-                            if tripLibrary != nil { tripPath = [LioTripRoute(id: itinerary.id, visit: UUID())] }
-                            showsAllTrips = true
-                            tab = .trips
-                        } actions: {
-                            if isLatest, let tripPlan {
-                                if current != nil, let target = tripPlan.target {
-                                    Button(language.text("Undo", "撤销")) {
-                                        Task {
-                                            guard latestTripCard == card, conversation.pending == nil else { return }
-                                            await tripPlan.undo(target)
-                                        }
-                                    }
-                                    .buttonStyle(.bordered)
-                                    .disabled(tripPlan.busy || tripPlan.pending || conversation.pending != nil || scenePhase != .active)
-                                    .accessibilityIdentifier("lio.chat.trip.undo")
-                                }
-                                if tripPlan.pending {
-                                    Text(language.text("Waiting for the trip to update…", "正在等行程更新…"))
-                                        .font(.footnote)
-                                }
-                                if let notice = tripPlan.notice {
-                                    Text(notice.text(language)).font(.footnote)
-                                }
-                            }
-                        }
-                        LioChatTripCard(title: itinerary.title, days: itinerary.days.count,
-                                        dates: itinerary.days.compactMap(\.date), language: language,
-                                        animateSeal: fresh && celebrate) {
-                            existingCard
-                        }
-                    }
-                }
-            }
-        }
+    private func entranceMask(for turnID: Data) -> LioTurnEntranceMask {
+        var mask: LioTurnEntranceMask = []
+        if entering.contains(LioEntranceKey(turn: turnID, part: .question)) { mask.insert(.question) }
+        if entering.contains(LioEntranceKey(turn: turnID, part: .answer)) { mask.insert(.answer) }
+        if entering.contains(LioEntranceKey(turn: turnID, part: .answerTail)) { mask.insert(.answerTail) }
+        if entering.contains(LioEntranceKey(turn: turnID, part: .card)) { mask.insert(.card) }
+        if entering.contains(LioEntranceKey(turn: turnID, part: .memory)) { mask.insert(.memory) }
+        return mask
     }
 
-    @ViewBuilder
-    private func explorationReply(_ turn: LioTurn, display: LioExplorationDisplay, scroll: ScrollViewProxy) -> some View {
-        let presentation = display.presentation
-        if !presentation.segments.isEmpty || !presentation.profile.isEmpty || !presentation.notices.isEmpty
-            || !presentation.exits.isEmpty || !presentation.answer.isEmpty || !display.questions.isEmpty {
-            let owner = conversation
-            let questions = Binding<LioQuestionDraft> {
-                var value = questionDrafts[turn.id] ?? display.draft()
-                value.apply(messageID: display.messageID, questions: display.questions)
-                return value
-            } set: { value in
-                if conversation === owner { questionDrafts[turn.id] = value }
+    private func makeTurnRowProps(
+        turn: LioTurn,
+        earlierID: Data?,
+        lastTurnID: Data?,
+        latestCard: LioTripCard?,
+        memoryAskTurnID: Data?,
+        hasPending: Bool,
+        canRespondToChat: Bool,
+        feedbackBusy: Bool,
+        hasPendingFeedback: Bool,
+        memoryDisabled: Bool,
+        savePhraseHandler: LioSavePhraseAction?,
+        hasPlaceAdder: Bool,
+        placeImagesEnabled: Bool,
+        tripUnrollEnabled: Bool
+    ) -> LioTurnRowProps {
+        let isLatest = lastTurnID == turn.id
+        let shown = answerShown(turn)
+        let showsEarlier = turn.id == earlierID
+        let turnMemoryTags = (memoryActions != nil && memoryGate == .show) ? visibleMemoryTags(turn) : []
+        let turnSeenTags: Set<LioMemoryWire.Tag> = turnMemoryTags.isEmpty ? [] : seenMemoryTags.intersection(turnMemoryTags)
+        let allTurnMemoryFeedback: [LioMemoryFeedback] = memoryActions == nil ? [] : memoryFeedback.values
+            .filter { $0.turnID == turn.id }
+            .sorted { $0.tag.id < $1.tag.id }
+        let standaloneMemoryFeedback = allTurnMemoryFeedback.filter {
+            $0.kind.replacesPrompt || !turn.memoryTags.contains($0.tag)
+        }
+        let inlineTagNotices: [LioMemoryWire.Tag: LioMemoryFeedbackKind] = turnMemoryTags.isEmpty ? [:] : Dictionary(
+            uniqueKeysWithValues: turnMemoryTags.compactMap { tag in
+                memoryFeedback[tag].map { (tag, $0.kind) }
             }
-            LioExplorationReplyView(presentation: presentation, questions: questions, language: language,
-                                    canSend: canRespond(to: turn.id, in: owner), offersQuoteCard: answerShown(turn),
-                                    editProfile: { entry in
-                guard canRespond(to: turn.id, in: owner) else { return }
-                profileEdit = ProfileEdit(owner: owner, turnID: turn.id, entry: entry)
-            }) { text in
-                guard canRespond(to: turn.id, in: owner) else { return }
-                _ = sendQuestion(text)
+        )
+        let card = turn.itinerary.map { LioTripCard(turnID: turn.id, itinerary: $0) }
+        let isLatestCard = card != nil && card == latestCard
+        let latestCurrent = isLatestCard ? tripPlan?.current(in: card!) : nil
+        let latestCanUndo = isLatestCard && latestCurrent != nil && tripPlan?.target != nil
+        let latestBusy = isLatestCard && tripPlan?.busy == true
+        let latestPending = isLatestCard && tripPlan?.pending == true
+        let latestNotice = isLatestCard ? tripPlan?.notice : nil
+        let hasFeedback = answerFeedback != nil && shown
+        let turnRoutableTools: Set<LioTool> = (answerRichOn && turn.status == .finished && !turn.cards.isEmpty) ? chatRoutableTools : []
+        let turnSavePhrase: LioSavePhraseAction? = (answerRichOn && turn.status == .finished && !turn.showCards.isEmpty) ? savePhraseHandler : nil
+        let core = LioTurnRowCoreProps(
+            turn: turn,
+            language: language,
+            selectedBlank: selectedBlank,
+            allowsAIProcessing: consent.allowsAIProcessing,
+            hasPending: hasPending,
+            isLatest: isLatest,
+            canRespond: isLatest && canRespondToChat,
+            showsEarlier: showsEarlier,
+            loadingEarlier: showsEarlier && conversation.loadingEarlier,
+            earlierUnavailable: showsEarlier && conversation.earlierUnavailable,
+            showsOpeningBefore: opening == .before(turn.id),
+            entering: entranceMask(for: turn.id),
+            bodyCompleted: completedBodies.contains(turn.id),
+            isPaused: conversation.pausedIDs.contains(turn.id),
+            presentationActive: !settingsOpen && tab == .chat,
+            isSceneActive: scenePhase == .active,
+            sessionRevision: session?.revision,
+            conversationToken: ObjectIdentifier(conversation),
+            showsAIDisclosure: showsAIDisclosure,
+            answerLayoutOn: answerLayoutOn,
+            answerRichOn: answerRichOn,
+            placeImagesEnabled: placeImagesEnabled,
+            hasPlaceAdder: hasPlaceAdder,
+            hasSavedMemory: savedMemory != nil,
+            hasMemoryActions: memoryActions != nil,
+            hasTripLibrary: tripLibrary != nil,
+            canReconnect: turn.readFailure?.needsReconnect == true && reconnect != nil,
+            hasFeedbackHost: hasFeedback,
+            feedbackPhase: hasFeedback ? (feedbackPhases[turn.id] ?? .ready) : nil,
+            feedbackBusy: hasFeedback && feedbackBusy,
+            feedbackRetryText: hasFeedback ? feedbackRetryText(turn.id) : nil,
+            hasPendingFeedback: hasFeedback && hasPendingFeedback,
+            memoryGate: memoryActions != nil ? memoryGate : .hide,
+            isMemoryAskTurn: memoryActions != nil && memoryGate == .ask && turn.id == memoryAskTurnID,
+            visibleMemoryTags: turnMemoryTags,
+            seenMemoryTags: turnSeenTags,
+            memoryDisabled: !turnMemoryTags.isEmpty && memoryDisabled,
+            activeMemoryTag: activeMemoryTurn == turn.id ? activeMemory : nil,
+            isLatestTripCard: isLatestCard,
+            latestTripCurrent: latestCurrent,
+            latestTripCanUndo: latestCanUndo,
+            latestTripBusy: latestBusy,
+            latestTripPending: latestPending,
+            latestTripNotice: latestNotice,
+            questionDraft: turn.exploration != nil ? questionDrafts[turn.id] : nil,
+            savePhraseHandler: turnSavePhrase,
+            routableTools: turnRoutableTools,
+            tripUnrollEnabled: tripUnrollEnabled
+        )
+        return LioTurnRowProps(core: core, memoryFeedback: standaloneMemoryFeedback, inlineTagNotices: inlineTagNotices)
+    }
+
+    private func flushPositionForBackground() {
+        guard let continuity = chatLibrary?.continuity else { return }
+        continuity.flushPosition()
+        guard continuity.hasPendingPositionWork else { return }
+        let taskGuard = LioBackgroundPositionFlushGuard()
+        let taskID = UIApplication.shared.beginBackgroundTask(withName: "LioChatPositionFlush") {
+            MainActor.assumeIsolated {
+                continuity.flushPositionSynchronouslyIfNeeded()
+                taskGuard.endIfNeeded()
             }
-            .accessibilityIdentifier("lio.exploration.\(display.messageID)")
-            .id(LioEntranceKey(turn: turn.id, part: .answer))
-            .onChange(of: display, initial: true) { _, value in
-                guard conversation === owner else { return }
-                var selection = questionDrafts[turn.id] ?? value.draft()
-                selection.apply(messageID: value.messageID, questions: value.questions)
-                questionDrafts[turn.id] = selection
-                if !value.presentation.segments.isEmpty || !value.presentation.answer.isEmpty {
-                    recordExplorationBody(turn, presentation: value.presentation)
-                    if scrollFollowState.isFollowing, owner.turns.last?.id == turn.id { followReply(turn, scroll: scroll) }
-                }
-            }
-            .onChange(of: turn.status) { _, _ in
-                guard conversation === owner else { return }
-                recordExplorationBody(turn, presentation: presentation)
-            }
+        }
+        guard taskID != .invalid else {
+            continuity.flushPositionSynchronouslyIfNeeded()
+            return
+        }
+        taskGuard.assign(taskID)
+        Task { @MainActor in
+            await continuity.awaitPendingPositionWrites()
+            taskGuard.endIfNeeded()
         }
     }
 
@@ -2434,11 +2803,17 @@ public struct LioHome<MenuContent: View>: View {
         if turn.status == .finished { timing.mark(.finished, turn.id) }
     }
 
-    private func followReply(_ turn: LioTurn, scroll: ScrollViewProxy) {
-        if turn.exploration != nil {
-            scroll.scrollTo(LioEntranceKey(turn: turn.id, part: .answer), anchor: .top)
-        } else {
-            scroll.scrollTo("lio.bottom", anchor: .bottom)
+    private func followReply(_ turn: LioTurn, scroll: ScrollViewProxy, immediate: Bool) {
+        guard scrollFollowState.shouldAutoScroll else { return }
+        let targetIsExploration = turn.exploration != nil
+        let turnID = turn.id
+        scrollThrottle.request(immediate: immediate) {
+            guard scrollFollowState.shouldAutoScroll else { return }
+            if targetIsExploration {
+                scroll.scrollTo(LioEntranceKey(turn: turnID, part: .answer), anchor: .top)
+            } else {
+                scroll.scrollTo("lio.bottom", anchor: .bottom)
+            }
         }
     }
 
@@ -2471,16 +2846,6 @@ public struct LioHome<MenuContent: View>: View {
         })
     }
 
-    /// #1991: the bubble's words are tappable places when the build asks for them; otherwise the text as it was.
-    @ViewBuilder
-    private func placeHosted<Content: View>(_ spans: [LioPlaceSpan], @ViewBuilder _ content: () -> Content) -> some View {
-        if answerRichOn {
-            LioPlaceMentionHost(spans: spans, language: language, addToTrip: placeAdder, content: content)
-        } else {
-            content()
-        }
-    }
-
     /// "Add to trip" on a place card: the trip canvas's "Want to go" list of the current plan, only when the canvas
     /// is on in this build (`G2CTripCanvasEnabled`) and the phone has a trip folder.
     private var placeAdder: (@MainActor @Sendable (LioPlace) -> LioPlaceTripAdd)? {
@@ -2490,13 +2855,13 @@ public struct LioHome<MenuContent: View>: View {
 
     /// #2004, #2005: "Add to trip" in Stay and Explore, the same add as the place card's.
     private var toolsPlaceAdder: (@MainActor (LioPlace) -> Bool)? {
-        LioPlaceTripAdd.toolAdder(canvasOn: LioTripCanvasFeature.enabledInBuild, store: LioTripCanvasStore(tripHome: tripHomeStore),
-                                  plans: tripHomePlans)
+        guard LioTripCanvasFeature.enabledInBuild, tripHomeStore != nil else { return nil }
+        return stableEnv.toolsPlaceAdder
     }
 
     private var tripSuggestionTools: (@MainActor () -> Set<LioTool>)? {
         guard LioRedesignFlags.current[.tripHome] else { return nil }
-        return { chatRoutableTools }
+        return stableEnv.tripSuggestionTools
     }
 
     /// The tools a card or a button can open from the chat: the router must show the Tools tab, and this build must show
@@ -2615,15 +2980,6 @@ public struct LioHome<MenuContent: View>: View {
         }
     }
 
-    private func memorySuggestion(_ tag: LioMemoryWire.Tag, turnID: Data,
-                                  client: LioMemoryActionsClient) -> some View {
-        LioMemoryConfirmation(text: tag.text, language: language, disabled: memoryBusy || memoryPending,
-                              waiting: memoryPending && activeMemory == tag,
-                              notice: memoryFeedback[tag]?.kind.text(language),
-                              remember: { Task { await chooseMemory(.remember, tag: tag, turnID: turnID, client: client) } },
-                              dismiss: { Task { await chooseMemory(.dismiss, tag: tag, turnID: turnID, client: client) } })
-    }
-
     private var problemNotesSheet: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
@@ -2666,118 +3022,6 @@ public struct LioHome<MenuContent: View>: View {
                     .frame(minHeight: 44)
             }
             .accessibilityIdentifier("lio.read.problems")
-        }
-    }
-
-    /// #2632: automatic reads of this answer stopped after a long time without any progress (or a message that never showed);
-    /// reading again is the person's call.
-    private var pausedReadsRow: some View {
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            Text(language.text("No progress for a while. Auto-refresh paused.", "很久没有新进展，已暂停自动刷新。"))
-                .font(.footnote)
-                .foregroundStyle(LioTheme.inkSecondary)
-            Button {
-                conversation.resumePausedReads()
-                refreshRequest += 1
-            } label: {
-                Text(language.text("Tap to refresh", "点此刷新"))
-                    .foregroundStyle(LioTheme.ink)
-                    .frame(minHeight: 44, alignment: .leading)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.bordered)
-            .disabled(scenePhase != .active || conversation.pending != nil)
-            .accessibilityIdentifier("lio.paused.refresh")
-        }
-        .accessibilityIdentifier("lio.paused")
-    }
-
-    @ViewBuilder
-    private func messageStatus(_ turn: LioTurn) -> some View {
-        switch turn.status {
-        case .working(.queued):
-            Text(language.text("It’s busy right now. You’re in the queue.", "人有点多，正在排队"))
-                .font(.footnote)
-                .foregroundStyle(LioTheme.inkSecondary)
-                .accessibilityIdentifier("lio.queued")
-        case .thinking, .working:
-            let input = LioThinkingInput(turn.exploration?.progress)
-            LioThinkingIndicator(since: timing.indicatorStart(turn.id), progress: input.progress, planningDays: input.planningDays,
-                                 language: language, onVisible: { timing.mark(.indicator, turn.id) },
-                                 redesignCategory: LioThinkingCategory(status: turn.status))
-        case .failed(let failure):
-            if let readFailure = turn.readFailure {
-                readFailureMessage(readFailure)
-            } else {
-            let message = switch failure {
-            case .notSent: language.text("Message couldn’t be sent. Check your connection and tap to try again.",
-                                         "消息没发出去。检查网络后，点感叹号重发。")
-            case .busy: language.text("It’s still busy. The message wasn’t sent; tap to try again.",
-                                      "人还是有点多，消息没发出去。点感叹号再试一次。")
-            case .invalidInput: language.text("This message couldn’t be sent. Please try a different message.",
-                                              "这条消息没发出去，请换个说法再试。")
-            case .dailyLimit: language.text("You’ve used all your questions for today. Try again tomorrow.",
-                                            "今天的问题额度已用完，明天再来聊吧。")
-            case .serviceLimit: language.text("Lio couldn’t finish this request within the current limit.",
-                                              "这次没能在限额内答完。")
-            case .unfinished: language.text("I couldn’t finish this one.", "这次没答完。")
-            case .waiting: language.text("I don’t have an answer for this yet.", "这条消息暂时还没有回答。")
-            // #2317: the server's failed row (a run that ended unknown with nothing shown reads the same).
-            case .unavailable where turn.fromTimeline: LioAskAgainDraft.message(language)
-            case .unavailable: language.text("Chat isn’t available right now.", "现在暂时不能聊天。")
-            }
-            Text(message)
-                .font(.footnote)
-                .foregroundStyle(LioTheme.inkSecondary)
-                .accessibilityIdentifier("lio.failure")
-            if failure == .unavailable, turn.fromTimeline, consent.allowsAIProcessing {
-                // #2317: puts the question back in the box only; the traveller sends it as a new question.
-                Button {
-                    if let text = LioAskAgainDraft.draft(question: turn.question.text, current: draft) { setDraft(text) }
-                    scrollFollowState.jumpToBottom()
-                    typing = true
-                } label: {
-                    RunReadableText(text: LioAskAgainDraft.button(language), color: LioTheme.ink)
-                        .frame(minHeight: 44, alignment: .leading)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.bordered)
-                .accessibilityIdentifier("lio.failure.ask-again")
-            }
-            if failure == .serviceLimit || (failure == .unavailable && turn.fromTimeline) {
-                Text(language.text(
-                    "If this keeps happening, view problem notes and contact the demo organiser.",
-                    "如果持续失败，请查看问题记录并联系内测负责人。"))
-                    .font(.caption)
-                    .foregroundStyle(LioTheme.inkSecondary)
-                    .accessibilityIdentifier("lio.failure.next-step")
-                Button { showsProblemNotes = true } label: {
-                    RunReadableText(text: language.text("View problem notes", "查看问题记录"), color: LioTheme.ink)
-                        .frame(minHeight: 44, alignment: .leading)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.bordered)
-                .accessibilityIdentifier("lio.failure.problems")
-            }
-            if !selectedBlank, failure == .unfinished, consent.allowsAIProcessing {
-                Button(language.text("Ask again", "重新问")) {
-                    scrollFollowState.jumpToBottom()
-                    conversation.askAgain(turn.id)
-                    if let pending = conversation.pending {
-                        timing.start(pending.id, language: timingLanguage)
-                    }
-                    preparePendingQuestion()
-                }
-                    .buttonStyle(.borderedProminent)
-                    .tint(LioTheme.vermilion)
-                    .foregroundStyle(LioTheme.onVermilion)
-                    .controlSize(.large)
-                    .disabled(conversation.pending != nil)
-                    .accessibilityIdentifier("lio.askAgain")
-            }
-            }
-        case .answering, .finished:
-            EmptyView()
         }
     }
 }
@@ -2888,17 +3132,1154 @@ private struct LioStatusBarSoftener: View {
 }
 
 private extension View {
-    /// Reports distance from the bottom edge of the scroll content on iOS 18+.
+    /// Reports user scroll interaction, upward drag detach (including slow upward drags inside
+    /// the 0–64pt bottom band), and bottom-proximity threshold crossings (`<= 64pt`) on iOS 18+,
+    /// firing only on phase/threshold transitions instead of every 60–120Hz scroll frame.
     @ViewBuilder
-    func lioBottomScrollTracking(_ onDistanceChange: @escaping (CGFloat) -> Void) -> some View {
+    func lioBottomScrollTracking(
+        threshold: CGFloat = LioScrollFollowState.defaultBottomThreshold,
+        onInteractionChange: @escaping @MainActor (_ isInteracting: Bool) -> Void,
+        onUserScrolledUp: @escaping @MainActor () -> Void,
+        onNearBottomChange: @escaping @MainActor (_ isNearBottom: Bool, _ isUserDriven: Bool) -> Void
+    ) -> some View {
         if #available(iOS 18, *) {
-            onScrollGeometryChange(for: CGFloat.self) { geo in
-                max(0, (geo.contentSize.height + geo.contentInsets.bottom) - geo.visibleRect.maxY)
-            } action: { _, distance in
-                onDistanceChange(distance)
-            }
+            modifier(LioBottomScrollTrackingModifier(
+                threshold: threshold,
+                onInteractionChange: onInteractionChange,
+                onUserScrolledUp: onUserScrolledUp,
+                onNearBottomChange: onNearBottomChange
+            ))
         } else {
             self
+        }
+    }
+
+    /// Lightweight iOS 17 fallback attached inside `ScrollView` content: observes the enclosing
+    /// `UIScrollView.panGestureRecognizer` directly without conflicting with SwiftUI gestures so
+    /// travelers on iOS 17 retain upward-drag detach during streaming.
+    @ViewBuilder
+    func lioLegacyBottomScrollDetach(
+        threshold: CGFloat = LioScrollFollowState.defaultBottomThreshold,
+        onInteractionChange: @escaping @MainActor (_ isInteracting: Bool) -> Void,
+        onUserScrolledUp: @escaping @MainActor () -> Void,
+        onNearBottomChange: @escaping @MainActor (_ isNearBottom: Bool, _ isUserDriven: Bool) -> Void
+    ) -> some View {
+        if #available(iOS 18, *) {
+            self
+        } else {
+            background(
+                LioLegacyScrollDetachObserver(
+                    threshold: threshold,
+                    onInteractionChange: onInteractionChange,
+                    onUserScrolledUp: onUserScrolledUp,
+                    onNearBottomChange: onNearBottomChange
+                )
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+            )
+        }
+    }
+}
+
+@available(iOS 18, *)
+private struct LioBottomScrollTrackingModifier: ViewModifier {
+    private final class TrackingState {
+        var isUserScrolling = false
+        var isNearBottom = true
+        var interactionStartOffsetY: CGFloat?
+        var lastPhaseOffsetY: CGFloat?
+    }
+
+    let threshold: CGFloat
+    let onInteractionChange: @MainActor (_ isInteracting: Bool) -> Void
+    let onUserScrolledUp: @MainActor () -> Void
+    let onNearBottomChange: @MainActor (_ isNearBottom: Bool, _ isUserDriven: Bool) -> Void
+    @State private var tracking = TrackingState()
+
+    private static func distanceFromBottom(_ geometry: ScrollGeometry) -> CGFloat {
+        max(0, (geometry.contentSize.height + geometry.contentInsets.bottom) - geometry.visibleRect.maxY)
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .onScrollPhaseChange { oldPhase, newPhase, context in
+                let distance = Self.distanceFromBottom(context.geometry)
+                let offsetY = context.geometry.contentOffset.y
+                let userDriven = newPhase == .interacting || newPhase == .decelerating
+                tracking.isUserScrolling = userDriven
+
+                if newPhase == .interacting {
+                    tracking.interactionStartOffsetY = offsetY
+                    tracking.lastPhaseOffsetY = offsetY
+                    onInteractionChange(true)
+                    if !tracking.isNearBottom || distance > threshold {
+                        onUserScrolledUp()
+                    }
+                    return
+                }
+
+                if oldPhase == .interacting {
+                    let startY = tracking.interactionStartOffsetY ?? offsetY
+                    let draggedUp = offsetY < startY - 8
+                    tracking.lastPhaseOffsetY = offsetY
+                    if distance > threshold || (draggedUp && distance > 12) {
+                        onUserScrolledUp()
+                    } else if !draggedUp && distance <= threshold {
+                        onNearBottomChange(true, true)
+                    }
+                    if newPhase != .decelerating {
+                        tracking.interactionStartOffsetY = nil
+                        onInteractionChange(false)
+                    }
+                    return
+                }
+
+                if oldPhase == .decelerating && !userDriven {
+                    let prevY = tracking.lastPhaseOffsetY ?? offsetY
+                    let driftedUp = offsetY < prevY - 8
+                    tracking.interactionStartOffsetY = nil
+                    tracking.lastPhaseOffsetY = nil
+                    if distance > threshold || (driftedUp && distance > 12) {
+                        onUserScrolledUp()
+                    } else if distance <= threshold {
+                        onNearBottomChange(true, true)
+                    }
+                    onInteractionChange(false)
+                } else if !userDriven {
+                    tracking.interactionStartOffsetY = nil
+                    tracking.lastPhaseOffsetY = nil
+                    onInteractionChange(false)
+                }
+            }
+            .onScrollGeometryChange(for: Bool.self) { geo in
+                Self.distanceFromBottom(geo) <= threshold
+            } action: { _, nearBottom in
+                tracking.isNearBottom = nearBottom
+                onNearBottomChange(nearBottom, tracking.isUserScrolling)
+            }
+    }
+}
+
+private struct LioLegacyScrollDetachObserver: UIViewRepresentable {
+    let threshold: CGFloat
+    let onInteractionChange: @MainActor (_ isInteracting: Bool) -> Void
+    let onUserScrolledUp: @MainActor () -> Void
+    let onNearBottomChange: @MainActor (_ isNearBottom: Bool, _ isUserDriven: Bool) -> Void
+
+    final class Coordinator: NSObject {
+        var threshold: CGFloat
+        var onInteractionChange: @MainActor (_ isInteracting: Bool) -> Void
+        var onUserScrolledUp: @MainActor () -> Void
+        var onNearBottomChange: @MainActor (_ isNearBottom: Bool, _ isUserDriven: Bool) -> Void
+        weak var attachedScrollView: UIScrollView?
+
+        init(
+            threshold: CGFloat,
+            onInteractionChange: @escaping @MainActor (_ isInteracting: Bool) -> Void,
+            onUserScrolledUp: @escaping @MainActor () -> Void,
+            onNearBottomChange: @escaping @MainActor (_ isNearBottom: Bool, _ isUserDriven: Bool) -> Void
+        ) {
+            self.threshold = threshold
+            self.onInteractionChange = onInteractionChange
+            self.onUserScrolledUp = onUserScrolledUp
+            self.onNearBottomChange = onNearBottomChange
+        }
+
+        @MainActor func attach(from view: UIView) {
+            guard let scrollView = Self.findEnclosingScrollView(from: view) else { return }
+            guard attachedScrollView !== scrollView else { return }
+            detach()
+            scrollView.panGestureRecognizer.addTarget(self, action: #selector(handlePan(_:)))
+            attachedScrollView = scrollView
+        }
+
+        @MainActor func detach() {
+            attachedScrollView?.panGestureRecognizer.removeTarget(self, action: #selector(handlePan(_:)))
+            attachedScrollView = nil
+        }
+
+        @MainActor @objc private func handlePan(_ pan: UIPanGestureRecognizer) {
+            guard let scrollView = pan.view as? UIScrollView else { return }
+            let distance = max(
+                0,
+                (scrollView.contentSize.height + scrollView.adjustedContentInset.bottom)
+                    - (scrollView.contentOffset.y + scrollView.bounds.height)
+            )
+            let translationY = pan.translation(in: scrollView).y
+            switch pan.state {
+            case .began:
+                onInteractionChange(true)
+                if distance > threshold { onUserScrolledUp() }
+            case .changed:
+                if translationY > 8 {
+                    onUserScrolledUp()
+                }
+            case .ended, .cancelled, .failed:
+                let draggedUp = translationY > 8
+                if distance > threshold || (draggedUp && distance > 12) {
+                    onUserScrolledUp()
+                } else if !draggedUp && distance <= threshold {
+                    onNearBottomChange(true, true)
+                }
+                onInteractionChange(false)
+            default:
+                break
+            }
+        }
+
+        @MainActor private static func findEnclosingScrollView(from view: UIView) -> UIScrollView? {
+            var cursor = view.superview
+            while let current = cursor {
+                if let scroll = current as? UIScrollView { return scroll }
+                cursor = current.superview
+            }
+            return nil
+        }
+    }
+
+    final class ProbeView: UIView {
+        weak var coordinator: Coordinator?
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            if window != nil {
+                coordinator?.attach(from: self)
+            } else {
+                coordinator?.detach()
+            }
+        }
+    }
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(
+            threshold: threshold,
+            onInteractionChange: onInteractionChange,
+            onUserScrolledUp: onUserScrolledUp,
+            onNearBottomChange: onNearBottomChange
+        )
+    }
+
+    func makeUIView(context: Context) -> ProbeView {
+        let view = ProbeView(frame: .zero)
+        view.backgroundColor = .clear
+        view.isUserInteractionEnabled = false
+        view.coordinator = context.coordinator
+        return view
+    }
+
+    func updateUIView(_ uiView: ProbeView, context: Context) {
+        context.coordinator.threshold = threshold
+        context.coordinator.onInteractionChange = onInteractionChange
+        context.coordinator.onUserScrolledUp = onUserScrolledUp
+        context.coordinator.onNearBottomChange = onNearBottomChange
+        uiView.coordinator = context.coordinator
+        if uiView.window != nil {
+            context.coordinator.attach(from: uiView)
+        }
+    }
+
+    static func dismantleUIView(_ uiView: ProbeView, coordinator: Coordinator) {
+        coordinator.detach()
+    }
+}
+
+/// Dismiss scrim that observes `composerState.showsAttachments` independently of `LioHome.body`.
+private struct LioAttachmentsDismissScrim: View {
+    let composerState: LioComposerDraftState
+    let reduceMotion: Bool
+
+    var body: some View {
+        if composerState.showsAttachments {
+            Color.clear
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    withAnimation(LioTheme.Motion.animation(.spring(response: 0.28, dampingFraction: 0.76), reduceMotion: reduceMotion)) {
+                        composerState.showsAttachments = false
+                    }
+                }
+                .accessibilityHidden(true)
+        }
+    }
+}
+
+/// Independent Ask Lio composer owning `@State draft` and `@FocusState typing` so keystrokes
+/// never invalidate `LioHome.body`, chat history bubbles, or background tabs.
+struct LioComposerView: View {
+    private struct FocusAskedKey: Equatable {
+        let requested: Bool
+        let isChatTab: Bool
+        let active: Bool
+    }
+
+    let state: LioComposerDraftState
+    let contextChipStore: LioComposerContextChipStore
+    let scrollFollowState: LioScrollFollowState
+    let language: LioLanguage
+    let activeAccountID: String?
+    let selectedBlank: Bool
+    let hasPending: Bool
+    let hasMessages: Bool
+    let settingsOpen: Bool
+    let allowsAIProcessing: Bool
+    let isChatTab: Bool
+    let tripSyncKey: LioComposerTripSyncKey
+    let routableTools: @MainActor () -> Set<LioTool>
+    let onDraftChange: @MainActor (String) -> Void
+    let onSend: @MainActor (String) -> Bool
+    let onOpenTool: @MainActor (LioTool) -> Void
+    let onJumpToLatest: @MainActor () -> Void
+    let onSyncTripState: @MainActor () -> Void
+
+    @State private var draft: String
+    @FocusState private var typing: Bool
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.verticalSizeClass) private var verticalSize
+    @Environment(\.lioHaptics) private var haptics
+
+    init(
+        state: LioComposerDraftState,
+        contextChipStore: LioComposerContextChipStore,
+        scrollFollowState: LioScrollFollowState,
+        language: LioLanguage,
+        activeAccountID: String?,
+        selectedBlank: Bool,
+        hasPending: Bool,
+        hasMessages: Bool,
+        settingsOpen: Bool,
+        allowsAIProcessing: Bool,
+        isChatTab: Bool,
+        tripSyncKey: LioComposerTripSyncKey,
+        routableTools: @escaping @MainActor () -> Set<LioTool>,
+        onDraftChange: @escaping @MainActor (String) -> Void,
+        onSend: @escaping @MainActor (String) -> Bool,
+        onOpenTool: @escaping @MainActor (LioTool) -> Void,
+        onJumpToLatest: @escaping @MainActor () -> Void,
+        onSyncTripState: @escaping @MainActor () -> Void
+    ) {
+        self.state = state
+        self.contextChipStore = contextChipStore
+        self.scrollFollowState = scrollFollowState
+        self.language = language
+        self.activeAccountID = activeAccountID
+        self.selectedBlank = selectedBlank
+        self.hasPending = hasPending
+        self.hasMessages = hasMessages
+        self.settingsOpen = settingsOpen
+        self.allowsAIProcessing = allowsAIProcessing
+        self.isChatTab = isChatTab
+        self.tripSyncKey = tripSyncKey
+        self.routableTools = routableTools
+        self.onDraftChange = onDraftChange
+        self.onSend = onSend
+        self.onOpenTool = onOpenTool
+        self.onJumpToLatest = onJumpToLatest
+        self.onSyncTripState = onSyncTripState
+        _draft = State(initialValue: state.currentText)
+    }
+
+    var body: some View {
+        let visibleChip = contextChipStore.visibleChip(forAccountID: activeAccountID)
+        let placeholder = language.text("Ask Lio…", "问 Lio…")
+        let empty = draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let canSend = !selectedBlank && !empty && !hasPending && !settingsOpen && allowsAIProcessing
+        let showsAttachments = state.showsAttachments
+        let showsJump = !showsAttachments && scrollFollowState.showsPill(hasMessages: hasMessages)
+        let sendAnimation = LioTheme.Motion.animation(.spring(response: 0.28, dampingFraction: 0.72), reduceMotion: reduceMotion)
+
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            if let visibleChip {
+                LioComposerContextChipBar(chip: visibleChip, language: language) {
+                    contextChipStore.remove()
+                }
+                .transition(.opacity)
+            }
+            HStack(alignment: .bottom, spacing: 0) {
+                composerAttachmentButton(showsAttachments: showsAttachments)
+                TextField(placeholder, text: Binding(get: { draft }, set: { next in
+                    draft = next
+                    state.syncFromComposer(next)
+                    onDraftChange(next)
+                }),
+                          prompt: Text(placeholder).foregroundStyle(LioGlassPalette.muted), axis: .vertical)
+                    .font(.body)
+                    .foregroundStyle(LioTheme.ink)
+                    .tint(LioGlassPalette.selected)
+                    // Scroll longer drafts inside the field when the keyboard leaves little vertical space.
+                    .lineLimit(1...(typing && (dynamicTypeSize.isAccessibilitySize || verticalSize == .compact) ? 2 : 5))
+                    .padding(.vertical, 8)
+                    .frame(minHeight: 44)
+                    .padding(.leading, 4)
+                    .padding(.trailing, 4)
+                    .contentShape(Rectangle())
+                    .focused($typing)
+                    .task(id: FocusAskedKey(requested: state.focusesAskedDraft, isChatTab: isChatTab, active: scenePhase == .active)) {
+                        guard state.focusesAskedDraft, isChatTab, scenePhase == .active else { return }
+                        await Task.yield()
+                        guard !Task.isCancelled, isChatTab, scenePhase == .active else { return }
+                        typing = true
+                        state.focusesAskedDraft = false
+                    }
+                    .accessibilityIdentifier("lio.composer")
+                if empty {
+                    keyboardButton
+                } else {
+                    Button {
+                        let outgoing = contextChipStore.composedMessage(
+                            draft: draft,
+                            language: language,
+                            currentAccountID: activeAccountID
+                        )
+                        if onSend(outgoing) {
+                            draft = ""
+                            state.syncFromComposer("")
+                        }
+                    } label: {
+                        composerRing(filled: canSend, vermilion: canSend) {
+                            composerSendSymbol(canSend: canSend)
+                        }
+                    }
+                    .disabled(!canSend)
+                    .buttonStyle(ComposerSendStyle())
+                    .animation(sendAnimation, value: canSend)
+                    .accessibilityLabel(language.text("Send", "发送"))
+                    .accessibilityIdentifier("lio.send")
+                }
+            }
+            .padding(.horizontal, LioGlassMetrics.ringInset - 22)
+            .padding(.vertical, (LioGlassMetrics.composerHeight - 44) / 2)
+            .lioFloatingSurface(RoundedRectangle(cornerRadius: LioGlassMetrics.composerHeight / 2, style: .continuous),
+                                style: .clear)
+        }
+        .overlay(alignment: .topLeading) {
+            if showsAttachments {
+                Color.clear
+                    .frame(height: 0)
+                    .overlay(alignment: .bottomLeading) {
+                        Color.clear
+                            .frame(width: 248, height: composerMenuMaxHeight)
+                            .overlay(alignment: .bottomLeading) {
+                                composerAttachmentMenu
+                            }
+                            .padding(.bottom, LioTheme.Spacing.sm)
+                    }
+                    .transition(reduceMotion
+                        ? .opacity
+                        : .scale(scale: 0.90, anchor: .bottomLeading).combined(with: .opacity))
+            }
+        }
+        .lioFloatingGroup()
+        .onChange(of: state.externalTextRevision, initial: true) { _, _ in
+            if !draft.utf8.elementsEqual(state.currentText.utf8) {
+                draft = state.currentText
+            }
+        }
+        .onAppear {
+            if !draft.utf8.elementsEqual(state.currentText.utf8) {
+                draft = state.currentText
+            }
+        }
+        .onChange(of: state.focusRequest) { _, _ in
+            typing = true
+        }
+        .onChange(of: state.dismissFocusRequest) { _, _ in
+            typing = false
+        }
+        .onChange(of: canSend) { wasReady, isReady in
+            if !wasReady && isReady && !reduceMotion {
+                state.bumpSendBounce()
+            }
+        }
+        .onChange(of: activeAccountID, initial: true) { _, next in
+            contextChipStore.syncAccount(to: next)
+        }
+        .onChange(of: typing) { _, isTyping in
+            if isTyping && state.showsAttachments {
+                withAnimation(sendAnimation) { state.showsAttachments = false }
+            }
+        }
+        .onChange(of: settingsOpen) { _, open in
+            if open && state.showsAttachments { state.showsAttachments = false }
+        }
+        .onChange(of: isChatTab) { _, onChat in
+            if !onChat && state.showsAttachments { state.showsAttachments = false }
+        }
+        .task(id: tripSyncKey) {
+            onSyncTripState()
+        }
+        .overlay(alignment: .topTrailing) {
+            if showsJump {
+                ZStack {
+                    LioScrollToBottomPill(
+                        unreadCount: scrollFollowState.unreadCount,
+                        language: language,
+                        accessibilityIdentifier: "lio.jumpToLatest",
+                        action: onJumpToLatest
+                    )
+                }
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier(LioScrollToBottomMetrics.defaultIdentifier)
+                .offset(y: -(LioScrollToBottomMetrics.diameter + LioTheme.Spacing.sm))
+                .transition(reduceMotion
+                    ? .opacity
+                    : .scale(scale: 0.85, anchor: .bottomTrailing).combined(with: .opacity))
+            }
+        }
+        .animation(LioScrollToBottomMetrics.presentationAnimation(reduceMotion: reduceMotion), value: showsJump)
+        .animation(sendAnimation, value: showsAttachments)
+        .frame(maxWidth: LioGlassMetrics.maxBarWidth)
+        .padding(.horizontal, LioGlassMetrics.edge)
+        .padding(.top, LioTheme.Spacing.xs)
+        // The chat is always a tab: the band its tab reserves already ends 12pt above the floating bar.
+        .padding(.bottom, typing ? LioTheme.Spacing.xs : 0)
+        .frame(maxWidth: .infinity)
+    }
+
+    // The unfilled ring denotes disabled. PlainButtonStyle also dims the arrow against the glass.
+    private struct ComposerSendStyle: ButtonStyle {
+        func makeBody(configuration: Configuration) -> some View {
+            configuration.label.opacity(configuration.isPressed ? 0.8 : 1)
+        }
+    }
+
+    /// A 31pt thin ring (or a filled vermilion circle for Send) inside a 44pt touch target.
+    private func composerRing<Content: View>(filled: Bool = false,
+                                            vermilion: Bool = false,
+                                            activeTint: Bool = false,
+                                            @ViewBuilder content: () -> Content) -> some View {
+        let fill: Color = if filled {
+            vermilion ? LioTheme.vermilion : LioGlassPalette.selected
+        } else if activeTint {
+            LioGlassPalette.ringActive
+        } else {
+            .clear
+        }
+        return content()
+            .frame(width: LioGlassMetrics.ring, height: LioGlassMetrics.ring)
+            .background {
+                Circle().fill(fill)
+            }
+            .overlay {
+                Circle().stroke(LioGlassPalette.ring, lineWidth: LioGlassMetrics.ringLine)
+                    .opacity(filled || activeTint ? 0 : 1)
+            }
+            .frame(width: 44, height: 44)
+            .contentShape(Rectangle())
+    }
+
+    @ViewBuilder
+    private func composerSendSymbol(canSend: Bool) -> some View {
+        let icon = Image(systemName: "arrow.up")
+            .font(.system(size: 15, weight: .semibold))
+            .foregroundStyle(canSend ? LioTheme.onVermilion : LioGlassPalette.muted)
+        if reduceMotion {
+            icon
+        } else {
+            icon.symbolEffect(.bounce, value: state.sendBounceCount)
+        }
+    }
+
+    @ViewBuilder
+    private func composerAttachmentButton(showsAttachments: Bool) -> some View {
+        let toggleAnimation = LioTheme.Motion.animation(.spring(response: 0.28, dampingFraction: 0.76), reduceMotion: reduceMotion)
+        Button {
+            haptics.play(.selection)
+            typing = false
+            withAnimation(toggleAnimation) {
+                state.showsAttachments.toggle()
+            }
+        } label: {
+            composerRing(activeTint: showsAttachments) {
+                Image(systemName: "plus")
+                    .font(.system(size: 15, weight: .medium))
+                    .foregroundStyle(LioGlassPalette.ink)
+                    .rotationEffect(.degrees(showsAttachments && !reduceMotion ? 45 : 0))
+            }
+        }
+        .buttonStyle(.plain)
+        .disabled(!allowsAIProcessing || settingsOpen)
+        .accessibilityLabel(language.text("Quick actions", "快捷操作"))
+        .accessibilityValue(showsAttachments ? language.text("Expanded", "已展开") : language.text("Collapsed", "已收起"))
+        .accessibilityIdentifier("lio.chat.attachments")
+    }
+
+    private func setDraftFromMenu(_ text: String) {
+        draft = text
+        state.syncFromComposer(text)
+        onDraftChange(text)
+        typing = true
+    }
+
+    private var composerMenuItems: [(id: String, title: String, symbol: String, action: () -> Void)] {
+        var items: [(id: String, title: String, symbol: String, action: () -> Void)] = [
+            (
+                id: "plan",
+                title: language.text("Plan my day", "帮我排一天行程"),
+                symbol: "calendar.badge.plus",
+                action: {
+                    setDraftFromMenu(language.text("Plan a relaxed day in ", "帮我安排一天轻松的行程："))
+                }
+            ),
+            (
+                id: "food",
+                title: language.text("Find food nearby", "找附近美食"),
+                symbol: "fork.knife",
+                action: {
+                    setDraftFromMenu(language.text("Good food near ", "附近有什么好吃的："))
+                }
+            ),
+            (
+                id: "phrase",
+                title: language.text("Phrase for locals", "翻译给当地人看"),
+                symbol: "text.bubble",
+                action: {
+                    setDraftFromMenu(language.text("How do I ask a local in Chinese: ", "用中文怎么问当地人："))
+                }
+            )
+        ]
+        let quickTools: [(LioTool, String, String)] = [
+            (.translation, language.text("Translate", "翻译"), "bubble.left.and.text.bubble.right"),
+            (.currency, language.text("Currency", "汇率"), "yensign.circle"),
+            (.metro, language.text("Metro", "地铁"), "tram.fill"),
+            (.taxi, language.ride("Ride there", "打车"), "car.fill")
+        ]
+        let routable = routableTools()
+        for (tool, title, symbol) in quickTools where routable.contains(tool) {
+            items.append((
+                id: tool.rawValue,
+                title: title,
+                symbol: symbol,
+                action: {
+                    onOpenTool(tool)
+                }
+            ))
+        }
+        return items
+    }
+
+    private var composerMenuMaxHeight: CGFloat {
+        verticalSize == .compact ? 220 : 340
+    }
+
+    @ViewBuilder
+    private var composerAttachmentMenu: some View {
+        let shape = RoundedRectangle(cornerRadius: LioGlassMetrics.menuCorner, style: .continuous)
+        let menuList = VStack(alignment: .leading, spacing: 2) {
+            ForEach(composerMenuItems, id: \.id) { item in
+                Button {
+                    haptics.play(.lightTap)
+                    state.showsAttachments = false
+                    item.action()
+                } label: {
+                    HStack(spacing: LioTheme.Spacing.sm) {
+                        Image(systemName: item.symbol)
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(LioTheme.vermilion)
+                            .frame(width: 22)
+                            .accessibilityHidden(true)
+                        Text(verbatim: item.title)
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(LioTheme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: LioTheme.Spacing.xs)
+                    }
+                    .padding(.horizontal, LioTheme.Spacing.md)
+                    .frame(minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("lio.chat.attachments.\(item.id)")
+            }
+        }
+        .padding(.vertical, LioTheme.Spacing.xs)
+
+        let menu = ViewThatFits(in: .vertical) {
+            menuList
+            ScrollView {
+                menuList
+            }
+            .scrollIndicators(.visible)
+        }
+        .frame(width: 248, alignment: .leading)
+        .clipShape(shape)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("lio.chat.attachments.menu")
+
+        if reduceTransparency {
+            menu
+                .background(LioGlassPalette.solid, in: shape)
+                .overlay {
+                    shape.strokeBorder(LioGlassPalette.ring, lineWidth: 0.75)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+        } else if #available(iOS 26, *) {
+            menu
+                .glassEffect(.regular.tint(LioGlassPalette.tint).interactive(), in: shape)
+        } else {
+            menu
+                .background(.ultraThinMaterial, in: shape)
+                .overlay {
+                    shape.strokeBorder(LioGlassPalette.rimTop, lineWidth: 0.75)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+        }
+    }
+
+    private var keyboardButton: some View {
+        Button {
+            typing = true
+        } label: {
+            composerRing {
+                Image(systemName: "keyboard")
+                    .font(.system(size: 16, weight: .regular))
+                    .foregroundStyle(LioGlassPalette.ink)
+            }
+        }
+        .buttonStyle(.plain)
+        .disabled(!allowsAIProcessing || settingsOpen)
+        .accessibilityLabel(language.text("Open keyboard", "打开键盘"))
+        .accessibilityHint(language.text("To dictate, use the dictation key on your keyboard if available.",
+                                         "如键盘上有听写键，轻点即可听写。"))
+        .accessibilityIdentifier("lio.voice")
+    }
+}
+
+private struct LioTurnRowProps: Equatable {
+    let core: LioTurnRowCoreProps
+    let memoryFeedback: [LioMemoryFeedback]
+    let inlineTagNotices: [LioMemoryWire.Tag: LioMemoryFeedbackKind]
+}
+
+/// Equatable wrapper around a single conversation turn so SwiftUI skips diffing unchanged
+/// historical bubbles when a newer turn streams or updates. All user actions delegate through
+/// `router` / `chatPlaceAdder` (refreshed on every `LioHome.body` pass) so skipped rows never
+/// execute against stale `LioHome` state or expired clients.
+private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equatable {
+    let props: LioTurnRowProps
+    let tripZoomNamespace: Namespace.ID
+    let router: LioTurnActionRouter
+    let chatPlaceAdder: @MainActor @Sendable (LioPlace) -> LioPlaceTripAdd
+    let openingContent: () -> OpeningContent
+    let earlierContent: () -> EarlierContent
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.props == rhs.props
+    }
+
+    private var core: LioTurnRowCoreProps { props.core }
+    private var turn: LioTurn { core.turn }
+    private var language: LioLanguage { core.language }
+    private var activePlaceAdder: (@MainActor @Sendable (LioPlace) -> LioPlaceTripAdd)? {
+        core.hasPlaceAdder ? chatPlaceAdder : nil
+    }
+
+    private var cardBodyReady: Bool {
+        switch turn.status {
+        case .finished: turn.exploration != nil || turn.answer.isEmpty || core.bodyCompleted
+        case .failed: true
+        case .thinking, .working, .answering: false
+        }
+    }
+
+    private var answerShown: Bool {
+        guard turn.status == .finished, turn.exploration != nil || !turn.answer.isEmpty else { return false }
+        return cardBodyReady
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 22) {
+            // SPEC §10: earlier messages come in as one block with the greeting bubble (0.17); the greeting
+            // carries its own entrance, so it is left out here.
+            if core.showsEarlier { earlierContent().lioHandoffEntrance(.greetingBubble) }
+            if core.showsOpeningBefore { openingContent() }
+            turnContent.lioHandoffEntrance(.greetingBubble)
+        }
+    }
+
+    private var turnContent: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .top, spacing: 4) {
+                Spacer(minLength: dynamicTypeSize.isAccessibilitySize ? 12 : 64)
+                if !core.selectedBlank, turn.status == .failed(.notSent) || turn.status == .failed(.busy), core.allowsAIProcessing {
+                    Button { router.onResend?(turn.id) } label: {
+                        Image(systemName: "exclamationmark.circle.fill")
+                            .foregroundStyle(LioTheme.danger)
+                            .frame(width: 44, height: 44)
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(core.hasPending)
+                    .accessibilityLabel(language.text("Send again", "重新发送"))
+                    .accessibilityIdentifier("lio.resend")
+                }
+                RunSelectableText(text: turn.question.text, color: LioTheme.ink, fitsContentWidth: true)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
+                    .background(LioTheme.surfaceSunken,
+                                in: UnevenRoundedRectangle(topLeadingRadius: LioTheme.Radius.card, bottomLeadingRadius: LioTheme.Radius.card,
+                                                           bottomTrailingRadius: LioTheme.Radius.tail, topTrailingRadius: LioTheme.Radius.card))
+                    .accessibilityIdentifier("lio.question")
+                    .lioEntrance(.rise, active: core.entering.contains(.question)) {
+                        router.onRemoveEntrance?(turn.id, .question)
+                    }
+            }
+            if case .failed = turn.status {
+                EmptyView()
+            } else if let display = turn.exploration {
+                explorationReply(display: display)
+                if let trip = display.trip {
+                    let plan = LioPlanSummary(trip)
+                    let zoomID = core.tripUnrollEnabled ? turn.id : nil
+                    LioPlanCard(plan: plan, language: language) {
+                        router.onOpenPlan?(plan, zoomID)
+                    }
+                    .lioChatPlanZoomSource(zoomID, in: tripZoomNamespace, reduceMotion: reduceMotion)
+                }
+            } else if !turn.answer.isEmpty {
+                let parts = (core.answerLayoutOn && turn.layout == .split) ? LioAnswerParts(turn.answer) : LioAnswerParts(whole: turn.answer)
+                let spans = core.answerRichOn ? parts.places(turn.places) : (head: [], tail: [])
+                let quote = answerShown ? turn.answer : nil
+                lioReply {
+                    placeHosted(spans.head) {
+                        LioStreamingText(source: parts.head, places: spans.head, streaming: turn.status == .answering,
+                                         animate: core.entering.contains(.answer), language: language,
+                                         presentationActive: core.presentationActive,
+                                         identifier: "lio.answer",
+                                         onFirstVisible: {
+                                             if let token = core.conversationToken { router.onFirstText?(turn.id, token) }
+                                         },
+                                         onComplete: {
+                                             if parts.tail == nil, let token = core.conversationToken {
+                                                 router.onBodyComplete?(turn.id, token)
+                                             }
+                                         },
+                                         onLayout: {
+                                             if let token = core.conversationToken { router.onStreamingLayout?(turn.id, token) }
+                                         })
+                    }
+                }
+                .lioQuoteCardMenu(quote, language: language)
+                .lioEntrance(.fade, active: core.entering.contains(.answer)) { router.onRemoveEntrance?(turn.id, .answer) }
+                if let tail = parts.tail {
+                    lioReply(byline: false) {
+                        placeHosted(spans.tail) {
+                            LioStreamingText(source: tail, places: spans.tail, streaming: turn.status == .answering,
+                                             animate: core.entering.contains(.answerTail), language: language,
+                                             presentationActive: core.presentationActive,
+                                             identifier: "lio.answer.2",
+                                             onFirstVisible: {
+                                                 if let token = core.conversationToken { router.onFirstText?(turn.id, token) }
+                                             },
+                                             onComplete: {
+                                                 if let token = core.conversationToken { router.onBodyComplete?(turn.id, token) }
+                                             },
+                                             onLayout: {
+                                                 if let token = core.conversationToken { router.onStreamingLayout?(turn.id, token) }
+                                             })
+                        }
+                    }
+                    .lioQuoteCardMenu(quote, language: language)
+                    .lioEntrance(.fade, active: core.entering.contains(.answerTail)) { router.onRemoveEntrance?(turn.id, .answerTail) }
+                }
+                if core.answerRichOn, core.placeImagesEnabled {
+                    LioAnswerPlaceCards(spans: spans.head + spans.tail, language: language, finished: turn.status == .finished,
+                                        animateImages: core.entering.contains(.answer), addToTrip: activePlaceAdder)
+                }
+                if core.answerRichOn, turn.status == .finished, !turn.cards.isEmpty {
+                    LioAnswerCards(cards: turn.cards, language: language, routable: core.routableTools,
+                                   open: { router.onOpenCard?($0) })
+                }
+                if core.answerRichOn, turn.status == .finished, !LioCatalogCard.renderableCards(turn.showCards).isEmpty {
+                    LioCatalogCards(cards: turn.showCards, language: language, onSavePhrase: core.savePhraseHandler)
+                }
+                if turn.status == .finished, !turn.sources.isEmpty {
+                    LioHarnessSourcesBadge(sources: turn.sources, language: language)
+                }
+                if turn.status == .finished, let note = turn.memoryNote {
+                    LioMemoryNoteLine(note: note, language: language,
+                                      open: core.hasSavedMemory ? { router.onOpenMemoryNotePage?() } : nil)
+                }
+                if core.answerLayoutOn, turn.status == .finished, !(turn.followups.isEmpty && turn.chips.isEmpty) {
+                    LioAnswerFollowups(actions: turn.followups, chips: turn.chips,
+                                       open: { router.onOpenFollowup?($0) },
+                                       ask: { router.onAskChip?($0) })
+                }
+            }
+            messageStatus
+            if core.isPaused { pausedReadsRow }
+            if answerShown {
+                LioAnswerFooter(language: language, showsDisclosure: core.showsAIDisclosure,
+                                feedback: router.onFeedbackControl?(turn))
+                    .id(core.sessionRevision)
+                    .onAppear { router.onFooterAppear?(turn) }
+            }
+            if core.hasMemoryActions {
+                if core.isMemoryAskTurn {
+                    LioMemoryConsentCard(language: language,
+                                         turnOn: { router.onAnswerMemoryQuestion?(true) },
+                                         notNow: { router.onAnswerMemoryQuestion?(false) })
+                }
+                ForEach(core.visibleMemoryTags) { tag in
+                    LioMemoryConfirmation(text: tag.text, language: language, disabled: core.memoryDisabled,
+                                          waiting: core.memoryDisabled && core.activeMemoryTag == tag,
+                                          notice: props.inlineTagNotices[tag]?.text(language),
+                                          remember: { router.onChooseMemory?(.remember, tag, turn.id) },
+                                          dismiss: { router.onChooseMemory?(.dismiss, tag, turn.id) })
+                        .lioEntrance(.rise, active: core.entering.contains(.memory)
+                            && !core.seenMemoryTags.contains(tag) && core.isSceneActive)
+                        .onAppear {
+                            if let token = core.conversationToken { router.onMarkMemoryTagSeen?(tag, token) }
+                        }
+                }
+                ForEach(props.memoryFeedback) { feedback in
+                    LioMemoryFeedbackView(feedback: feedback, language: language) {
+                        router.onDismissMemoryFeedback?(feedback.tag)
+                    }
+                    .transition(.opacity)
+                }
+                .animation(LioTheme.Motion.animation(LioTheme.Motion.change, reduceMotion: reduceMotion),
+                           value: props.memoryFeedback.count)
+            }
+            if let itinerary = turn.itinerary {
+                let fresh = core.entering.contains(.card)
+                let card = LioTripCard(turnID: turn.id, itinerary: itinerary)
+                if !fresh || cardBodyReady {
+                    LioResultEntrance(fresh: fresh, presentationActive: core.presentationActive, onShown: {
+                        if let token = core.conversationToken { router.onCardShown?(turn.id, token) }
+                    }) { celebrate in
+                        let existingCard = LioItineraryCard(itinerary: core.latestTripCurrent ?? itinerary, language: language, celebrate: celebrate) {
+                            router.onOpenItinerary?(itinerary)
+                        } actions: {
+                            if core.isLatestTripCard {
+                                if core.latestTripCanUndo {
+                                    Button(language.text("Undo", "撤销")) {
+                                        router.onUndoItinerary?(card)
+                                    }
+                                    .buttonStyle(.bordered)
+                                    .disabled(core.latestTripBusy || core.latestTripPending || core.hasPending || !core.isSceneActive)
+                                    .accessibilityIdentifier("lio.chat.trip.undo")
+                                }
+                                if core.latestTripPending {
+                                    Text(language.text("Waiting for the trip to update…", "正在等行程更新…"))
+                                        .font(.footnote)
+                                }
+                                if let notice = core.latestTripNotice {
+                                    Text(notice.text(language)).font(.footnote)
+                                }
+                            }
+                        }
+                        LioChatTripCard(title: itinerary.title, days: itinerary.days.count,
+                                        dates: itinerary.days.compactMap(\.date), language: language,
+                                        animateSeal: fresh && celebrate) {
+                            existingCard
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func explorationReply(display: LioExplorationDisplay) -> some View {
+        let presentation = display.presentation
+        if !presentation.segments.isEmpty || !presentation.profile.isEmpty || !presentation.notices.isEmpty
+            || !presentation.exits.isEmpty || !presentation.answer.isEmpty || !display.questions.isEmpty {
+            let questions = Binding<LioQuestionDraft> {
+                var value = core.questionDraft ?? display.draft()
+                value.apply(messageID: display.messageID, questions: display.questions)
+                return value
+            } set: { value in
+                if let token = core.conversationToken { router.onUpdateQuestionDraft?(turn.id, token, value) }
+            }
+            LioExplorationReplyView(presentation: presentation, questions: questions, language: language,
+                                    canSend: core.canRespond, offersQuoteCard: answerShown,
+                                    editProfile: { entry in
+                                        if let token = core.conversationToken {
+                                            router.onEditExplorationProfile?(turn.id, token, entry)
+                                        }
+                                    },
+                                    onSend: { text in
+                                        if let token = core.conversationToken {
+                                            router.onSendExplorationText?(turn.id, token, text)
+                                        }
+                                    })
+            .accessibilityIdentifier("lio.exploration.\(display.messageID)")
+            .id(LioEntranceKey(turn: turn.id, part: .answer))
+            .onChange(of: display, initial: true) { _, value in
+                if let token = core.conversationToken {
+                    router.onExplorationDisplayChange?(turn, token, value)
+                }
+            }
+            .onChange(of: turn.status) { _, _ in
+                if let token = core.conversationToken {
+                    router.onExplorationStatusChange?(turn, token, presentation)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func placeHosted<Content: View>(_ spans: [LioPlaceSpan], @ViewBuilder _ content: () -> Content) -> some View {
+        if core.answerRichOn {
+            LioPlaceMentionHost(spans: spans, language: language, addToTrip: activePlaceAdder, content: content)
+        } else {
+            content()
+        }
+    }
+
+    @ViewBuilder
+    private func lioReply<Content: View>(byline: Bool = true, @ViewBuilder _ content: () -> Content) -> some View {
+        let replyShape = UnevenRoundedRectangle(
+            topLeadingRadius: LioTheme.Radius.tail,
+            bottomLeadingRadius: LioTheme.Radius.card,
+            bottomTrailingRadius: LioTheme.Radius.card,
+            topTrailingRadius: LioTheme.Radius.card
+        )
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            if byline {
+                HStack(spacing: 6) {
+                    LioPortrait(size: 22)
+                    Text("Lio")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(LioTheme.ink)
+                }
+                .accessibilityHidden(true)
+            }
+            content()
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+                .lioElevatedCard(replyShape)
+                .padding(.trailing, dynamicTypeSize.isAccessibilitySize ? 0 : LioTheme.Spacing.xl)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var pausedReadsRow: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            Text(language.text("No progress for a while. Auto-refresh paused.", "很久没有新进展，已暂停自动刷新。"))
+                .font(.footnote)
+                .foregroundStyle(LioTheme.inkSecondary)
+            Button { router.onResumePausedReads?() } label: {
+                Text(language.text("Tap to refresh", "点此刷新"))
+                    .foregroundStyle(LioTheme.ink)
+                    .frame(minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.bordered)
+            .disabled(!core.isSceneActive || core.hasPending)
+            .accessibilityIdentifier("lio.paused.refresh")
+        }
+        .accessibilityIdentifier("lio.paused")
+    }
+
+    private func readFailureMessage(_ failure: LioRequestProblem) -> some View {
+        let canReconnect = core.canReconnect
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            RunReadableText(text: failure.message(language), color: LioTheme.ink)
+                .accessibilityIdentifier("lio.read.failure")
+            RunReadableText(text: failure.nextStep(language), color: LioTheme.inkSecondary)
+            Button {
+                router.onRetryReadFailure?(canReconnect)
+            } label: {
+                Text(canReconnect ? language.text("Reconnect", "重新连接") : language.text("Try reading again", "再次查看"))
+                    .foregroundStyle(LioTheme.ink)
+                    .frame(minHeight: 44)
+            }
+            .disabled(!core.isSceneActive || (core.hasPending && !canReconnect))
+            .accessibilityIdentifier("lio.read.retry")
+            Button { router.onShowProblemNotes?() } label: {
+                Text(language.text("View problem notes", "查看问题记录"))
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("lio.read.problems")
+        }
+    }
+
+    @ViewBuilder
+    private var messageStatus: some View {
+        switch turn.status {
+        case .working(.queued):
+            Text(language.text("It’s busy right now. You’re in the queue.", "人有点多，正在排队"))
+                .font(.footnote)
+                .foregroundStyle(LioTheme.inkSecondary)
+                .accessibilityIdentifier("lio.queued")
+        case .thinking, .working:
+            let input = LioThinkingInput(turn.exploration?.progress)
+            LioThinkingIndicator(since: router.onIndicatorStart?(turn.id) ?? Date(), progress: input.progress, planningDays: input.planningDays,
+                                 language: language, onVisible: { router.onMarkIndicatorVisible?(turn.id) },
+                                 redesignCategory: LioThinkingCategory(status: turn.status))
+        case .failed(let failure):
+            if let readFailure = turn.readFailure {
+                readFailureMessage(readFailure)
+            } else {
+                let message = switch failure {
+                case .notSent: language.text("Message couldn’t be sent. Check your connection and tap to try again.",
+                                             "消息没发出去。检查网络后，点感叹号重发。")
+                case .busy: language.text("It’s still busy. The message wasn’t sent; tap to try again.",
+                                          "人还是有点多，消息没发出去。点感叹号再试一次。")
+                case .invalidInput: language.text("This message couldn’t be sent. Please try a different message.",
+                                                  "这条消息没发出去，请换个说法再试。")
+                case .dailyLimit: language.text("You’ve used all your questions for today. Try again tomorrow.",
+                                                "今天的问题额度已用完，明天再来聊吧。")
+                case .serviceLimit: language.text("Lio couldn’t finish this request within the current limit.",
+                                                  "这次没能在限额内答完。")
+                case .unfinished: language.text("I couldn’t finish this one.", "这次没答完。")
+                case .waiting: language.text("I don’t have an answer for this yet.", "这条消息暂时还没有回答。")
+                case .unavailable where turn.fromTimeline: LioAskAgainDraft.message(language)
+                case .unavailable: language.text("Chat isn’t available right now.", "现在暂时不能聊天。")
+                }
+                Text(message)
+                    .font(.footnote)
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .accessibilityIdentifier("lio.failure")
+                if failure == .unavailable, turn.fromTimeline, core.allowsAIProcessing {
+                    Button {
+                        router.onAskAgainDraft?(turn.question.text)
+                    } label: {
+                        RunReadableText(text: LioAskAgainDraft.button(language), color: LioTheme.ink)
+                            .frame(minHeight: 44, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("lio.failure.ask-again")
+                }
+                if failure == .serviceLimit || (failure == .unavailable && turn.fromTimeline) {
+                    Text(language.text(
+                        "If this keeps happening, view problem notes and contact the demo organiser.",
+                        "如果持续失败，请查看问题记录并联系内测负责人。"))
+                        .font(.caption)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .accessibilityIdentifier("lio.failure.next-step")
+                    Button { router.onShowProblemNotes?() } label: {
+                        RunReadableText(text: language.text("View problem notes", "查看问题记录"), color: LioTheme.ink)
+                            .frame(minHeight: 44, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("lio.failure.problems")
+                }
+                if !core.selectedBlank, failure == .unfinished, core.allowsAIProcessing {
+                    Button(language.text("Ask again", "重新问")) {
+                        router.onAskAgainUnfinished?(turn.id)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(LioTheme.vermilion)
+                    .foregroundStyle(LioTheme.onVermilion)
+                    .controlSize(.large)
+                    .disabled(core.hasPending)
+                    .accessibilityIdentifier("lio.askAgain")
+                }
+            }
+        case .answering, .finished:
+            EmptyView()
         }
     }
 }

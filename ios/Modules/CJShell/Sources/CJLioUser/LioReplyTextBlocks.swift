@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Layout the existing Markdown result with one text style per native Text view.
 /// Inline emphasis, links and list indentation stay in the attributed content.
-struct LioReplyTextBlock {
+struct LioReplyTextBlock: Equatable {
     var text: AttributedString
     let font: Font?
     let leadingSeparator: String
@@ -47,4 +47,56 @@ struct LioReplyTextBlock {
         }
         return result
     }
+}
+
+/// Presentation-scoped main-actor cache of parsed Markdown reply blocks so exploration segments
+/// and notices do not re-run CommonMark parsing and display-guard checks on every parent re-render.
+/// Intentionally NOT a process-wide singleton: each `LioHome` presentation owns its own instance
+/// via `@State` + Environment and resets it on disappear, preventing any cross-account plaintext retention.
+@MainActor final class LioReplyMarkdownBlockCache {
+    private enum Entry {
+        case rendered([LioReplyTextBlock])
+        case rejected
+    }
+
+    private let capacity: Int
+    private var entries: [String: Entry] = [:]
+    private var order: [String] = []
+    private(set) var parseCount = 0
+    private(set) var hitCount = 0
+    var entryCount: Int { entries.count }
+
+    init(capacity: Int = 128) {
+        self.capacity = max(1, capacity)
+    }
+
+    func blocks(for source: String) -> [LioReplyTextBlock]? {
+        if let cached = entries[source] {
+            hitCount += 1
+            switch cached {
+            case .rendered(let blocks): return blocks
+            case .rejected: return nil
+            }
+        }
+        parseCount += 1
+        let parsed = LioReplyMarkdown.render(source).map(LioReplyTextBlock.make(from:))
+        if entries.count >= capacity, let oldest = order.first {
+            order.removeFirst()
+            entries.removeValue(forKey: oldest)
+        }
+        entries[source] = parsed.map(Entry.rendered) ?? .rejected
+        order.append(source)
+        return parsed
+    }
+
+    func reset() {
+        entries.removeAll(keepingCapacity: false)
+        order.removeAll(keepingCapacity: false)
+        parseCount = 0
+        hitCount = 0
+    }
+}
+
+extension EnvironmentValues {
+    @Entry var lioReplyMarkdownBlockCache: LioReplyMarkdownBlockCache? = nil
 }

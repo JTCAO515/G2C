@@ -30,7 +30,7 @@ enum LioMemoryFeedbackKind: Equatable {
     }
 }
 
-struct LioMemoryFeedback: Identifiable {
+struct LioMemoryFeedback: Identifiable, Equatable {
     let tag: LioMemoryWire.Tag
     let turnID: Data
     let kind: LioMemoryFeedbackKind

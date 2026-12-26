@@ -81,7 +81,7 @@ public struct LioService: Sendable {
     }
 }
 
-struct LioTurn: Identifiable {
+struct LioTurn: Identifiable, Equatable, Sendable {
     enum Status: Equatable, Sendable {
         case thinking, working(LioActivity), answering, finished, failed(LioFailure)
     }
@@ -313,8 +313,8 @@ final class LioConversation {
     func refreshTimeline() async {
         guard !sessionSuspended, pending == nil, let updates = service.updates else { return }
         let generation = sendGeneration
-        timelineUnavailable = false
-        timelineFailure = nil
+        if timelineUnavailable { timelineUnavailable = false }
+        if timelineFailure != nil { timelineFailure = nil }
         let waiting = turns.compactMap { turn -> Data? in
             switch turn.status {
             case .thinking, .working, .answering, .failed(.waiting): turn.id
@@ -365,7 +365,8 @@ final class LioConversation {
                     let turn = turns[existing]
                     if turn.fromTimeline {
                         if !turn.hasTimelineResult || row.exploration != nil {
-                            turns[existing] = makeTurn(row, question: turn.question)
+                            let updated = makeTurn(row, question: turn.question)
+                            if turns[existing] != updated { turns[existing] = updated }
                         }
                         insertion = existing
                     } else {
@@ -379,7 +380,7 @@ final class LioConversation {
                     firstInserted = row.id
                 }
             }
-            nextBefore = page.nextBefore
+            if nextBefore != page.nextBefore { nextBefore = page.nextBefore }
             return firstInserted
         } catch is CancellationError {
             return nil
@@ -393,19 +394,22 @@ final class LioConversation {
     private func display(_ page: LioTimelinePage) {
         let previousTrip = turns.last { $0.itinerary != nil || $0.exploration?.trip != nil }
         let changedConversation = conversationID != page.conversationID
-        conversationID = page.conversationID
-        hasLoadedTimeline = true
-        timelineUnavailable = false
-        timelineFailure = nil
+        if changedConversation { conversationID = page.conversationID }
+        if !hasLoadedTimeline { hasLoadedTimeline = true }
+        if timelineUnavailable { timelineUnavailable = false }
+        if timelineFailure != nil { timelineFailure = nil }
         let visibleIDs = Set(page.turns.map(\.id))
         let existing = Dictionary(uniqueKeysWithValues: turns.map { ($0.id, $0.question) })
         let previous = turns.filter { $0.fromTimeline && !visibleIDs.contains($0.id) }
         let local = turns.filter { !$0.fromTimeline && !visibleIDs.contains($0.id) }
         let overlaps = turns.contains { $0.fromTimeline && visibleIDs.contains($0.id) }
         if previous.isEmpty || (!visibleIDs.isEmpty && !overlaps) {
-            nextBefore = page.nextBefore
+            if nextBefore != page.nextBefore { nextBefore = page.nextBefore }
         }
-        turns = previous + page.turns.map { makeTurn($0, question: existing[$0.id]) } + local
+        let nextTurns = previous + page.turns.map { makeTurn($0, question: existing[$0.id]) } + local
+        if turns != nextTurns {
+            turns = nextTurns
+        }
         let latestTrip = turns.last { $0.itinerary != nil || $0.exploration?.trip != nil }
         if changedConversation || previousTrip?.id != latestTrip?.id || previousTrip?.itinerary != latestTrip?.itinerary
             || previousTrip?.exploration?.trip != latestTrip?.exploration?.trip {
@@ -413,7 +417,9 @@ final class LioConversation {
         }
         if !pausedIDs.isEmpty {
             let settled = Set(page.turns.filter { !$0.isActive }.map(\.id))
-            pausedIDs.subtract(settled)
+            if !pausedIDs.isDisjoint(with: settled) {
+                pausedIDs.subtract(settled)
+            }
         }
     }
 

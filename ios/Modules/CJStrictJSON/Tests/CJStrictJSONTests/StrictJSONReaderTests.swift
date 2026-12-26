@@ -92,4 +92,67 @@ private func nested(_ depth: Int) -> String { String(repeating: "[", count: dept
         _ = try? value.check()
         #expect(value.unsignedIntegers.isEmpty)
     }
+
+    @Test func stringDecoderHandlesAllRFC8259EscapesUnicodeAndSurrogatePairsEquivalentlyToJSONDecoder() throws {
+        let literals: [String] = [
+            #""""#,
+            #""plain ascii key""#,
+            #""北京三天行程 🏯""#,
+            #""quote:\" slash:\/ backslash:\\""#,
+            #""ctrl:\b\f\n\r\t""#,
+            #""bmp:\u0041\u00e9\u4e2d\u6587\u0000end""#,
+            #""upperHex:\u004A\u004F\u00FF""#,
+            #""surrogate:\uD83D\uDE00\uD834\uDD1E""#,
+            #""mixed:前缀\uD83C\uDDE8\uD83C\uDDF3\nline2\t\"ok\"\\""#,
+            #""trailingBackslash:\\""#,
+            #""escapedQuoteOnly:\"""#
+        ]
+        let decoder = JSONDecoder()
+        for raw in literals {
+            let expected = try decoder.decode(String.self, from: Data(raw.utf8))
+            var strict = reader(Fragments.self, raw)
+            guard case .string(let actual) = try strict.document() else {
+                Issue.record("Expected string for \(raw)")
+                return
+            }
+            #expect(actual == expected, "Mismatch for \(raw)")
+            #expect(Array(actual.utf8) == Array(expected.utf8), "UTF-8 mismatch for \(raw)")
+        }
+    }
+
+    @Test(arguments: [
+        #"{"s":"\a"}"#,
+        #"{"s":"\x41"}"#,
+        #"{"s":"\'}"#,
+        #"{"s":"\0"}"#,
+        #"{"s":"\u123"}"#,
+        #"{"s":"\u123G"}"#,
+        #"{"s":"\uD800"}"#,
+        #"{"s":"\uDBFF"}"#,
+        #"{"s":"\uDC00"}"#,
+        #"{"s":"\uDFFF"}"#,
+        #"{"s":"\uD83D\u0041"}"#,
+        #"{"s":"\uD83D\uD83D"}"#,
+        #"{"s":"\uD83Dabc"}"#,
+        #"{"s":"unterminated\""#,
+        "{\"s\":\"raw\nnewline\"}",
+        "{\"s\":\"raw\ttab\"}",
+        "{\"s\":\"raw\u{01}ctrl\"}",
+        "{\"s\":\"raw\u{1F}ctrl\"}"
+    ])
+    func stringDecoderRefusesMalformedEscapesLoneSurrogatesAndRawControls(_ text: String) {
+        #expect(!accepted(Default.self, text))
+        #expect(!accepted(Fragments.self, text))
+    }
+
+    @Test(arguments: [
+        #"{"a":1,"\u0061":2}"#,
+        #"{"\u0061":1,"a":2}"#,
+        #"{"😀":1,"\uD83D\uDE00":2}"#,
+        #"{"a\nb":1,"a\u000Ab":2}"#
+    ])
+    func duplicateKeysFormedThroughUnicodeEscapesAreStillRefused(_ text: String) {
+        var value = reader(Default.self, text)
+        #expect(throws: Refused.self) { try value.check() }
+    }
 }

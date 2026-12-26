@@ -10,11 +10,22 @@ public struct LioScrollFollowState: Equatable, Sendable {
     public private(set) var isFollowing: Bool = true
     public private(set) var isNearBottom: Bool = true
     public private(set) var unreadCount: Int = 0
+    public private(set) var isUserInteracting: Bool = false
 
-    public init(isFollowing: Bool = true, isNearBottom: Bool = true, unreadCount: Int = 0) {
+    /// True only when auto-follow is active AND the traveler is not actively touching/scrolling the list.
+    public var shouldAutoScroll: Bool { isFollowing && !isUserInteracting }
+
+    public init(isFollowing: Bool = true, isNearBottom: Bool = true, unreadCount: Int = 0, isUserInteracting: Bool = false) {
         self.isFollowing = isFollowing
         self.isNearBottom = isNearBottom
         self.unreadCount = max(0, unreadCount)
+        self.isUserInteracting = isUserInteracting
+    }
+
+    /// Pauses or resumes streaming auto-scroll while the traveler's finger is touching or decelerating
+    /// the scroll view so slow upward drags inside the 0–64pt bottom band never fight `scrollTo`.
+    public mutating func setUserInteracting(_ interacting: Bool) {
+        isUserInteracting = interacting
     }
 
     /// Whether the floating scroll-to-bottom pill should be visible.
@@ -64,10 +75,148 @@ public struct LioScrollFollowState: Equatable, Sendable {
         isFollowing = true
         isNearBottom = true
         unreadCount = 0
+        isUserInteracting = false
     }
 
     public mutating func reset() {
         self = LioScrollFollowState()
+    }
+}
+
+/// Thread-safe handle allowing `@MainActor` `LioScrollToBottomThrottle.deinit` to cancel any pending
+/// trailing-edge sleep task without violating Swift 6 concurrency isolation.
+private final class LioTrailingScrollTaskHandle: @unchecked Sendable {
+    private let lock = NSLock()
+    private var task: Task<Void, Never>?
+
+    var isScheduled: Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return task != nil
+    }
+
+    func installIfEmpty(_ makeTask: () -> Task<Void, Never>) {
+        lock.lock()
+        defer { lock.unlock() }
+        guard task == nil else { return }
+        task = makeTask()
+    }
+
+    func clear() {
+        lock.lock()
+        task = nil
+        lock.unlock()
+    }
+
+    func cancel() {
+        let old: Task<Void, Never>? = {
+            lock.lock()
+            defer { lock.unlock() }
+            let existing = task
+            task = nil
+            return existing
+        }()
+        old?.cancel()
+    }
+}
+
+/// Throttles streaming `scrollTo("lio.bottom")` requests to at most 12Hz (default 85ms)
+/// with leading-edge responsiveness and a single coalesced trailing-edge flush so final
+/// content always settles at the bottom without flooding ScrollView layout at 50Hz.
+@MainActor
+public final class LioScrollToBottomThrottle {
+    /// 85ms (~11.76Hz) keeps streaming scroll-follow strictly at or below 12Hz.
+    public static let defaultMinimumInterval: Duration = .milliseconds(85)
+
+    public let minimumInterval: Duration
+    private let nowProvider: @MainActor () -> ContinuousClock.Instant
+    private let autoSchedule: Bool
+    private var lastScrollInstant: ContinuousClock.Instant?
+    private var pendingAction: (@MainActor () -> Void)?
+    private let trailingTask = LioTrailingScrollTaskHandle()
+
+    public var hasPendingScroll: Bool { pendingAction != nil }
+
+    public init(
+        minimumInterval: Duration = LioScrollToBottomThrottle.defaultMinimumInterval,
+        autoSchedule: Bool = true,
+        now: @escaping @MainActor () -> ContinuousClock.Instant = { ContinuousClock.now }
+    ) {
+        self.minimumInterval = minimumInterval
+        self.autoSchedule = autoSchedule
+        self.nowProvider = now
+    }
+
+    deinit {
+        trailingTask.cancel()
+    }
+
+    /// Requests a scroll-to-bottom action. Runs immediately when `immediate == true` or
+    /// when at least `minimumInterval` has elapsed since the previous scroll; otherwise
+    /// coalesces onto one trailing-edge execution.
+    public func request(immediate: Bool = false, perform: @escaping @MainActor () -> Void) {
+        let now = nowProvider()
+        if immediate {
+            cancel()
+            lastScrollInstant = now
+            perform()
+            return
+        }
+        if let last = lastScrollInstant, now - last < minimumInterval {
+            pendingAction = perform
+            scheduleTrailingIfNeeded(remaining: minimumInterval - (now - last))
+            return
+        }
+        cancel()
+        lastScrollInstant = now
+        perform()
+    }
+
+    /// Flushes a coalesced trailing action when the interval has elapsed (for deterministic tests).
+    @discardableResult
+    public func flushIfDue() -> Bool {
+        guard let action = pendingAction else { return false }
+        let now = nowProvider()
+        if let last = lastScrollInstant, now - last < minimumInterval {
+            return false
+        }
+        trailingTask.cancel()
+        pendingAction = nil
+        lastScrollInstant = now
+        action()
+        return true
+    }
+
+    /// Cancels any pending trailing scroll (e.g., when the traveler scrolls up or leaves the view).
+    public func cancel() {
+        trailingTask.cancel()
+        pendingAction = nil
+    }
+
+    public func reset() {
+        cancel()
+        lastScrollInstant = nil
+    }
+
+    private func scheduleTrailingIfNeeded(remaining: Duration) {
+        guard autoSchedule, !trailingTask.isScheduled else { return }
+        trailingTask.installIfEmpty {
+            Task { @MainActor [weak self] in
+                if remaining > .zero {
+                    do {
+                        try await Task.sleep(for: remaining)
+                    } catch {
+                        return
+                    }
+                }
+                guard !Task.isCancelled, let self else { return }
+                self.trailingTask.clear()
+                guard let action = self.pendingAction else { return }
+                self.pendingAction = nil
+                self.lastScrollInstant = self.nowProvider()
+                action()
+            }
+        }
     }
 }
 

@@ -644,11 +644,12 @@ struct LioSavePhraseAction: Equatable {
     /// Returns `nil` when no host handler is installed so the Save button stays hidden.
     /// When installed, gates every invocation on `isSessionValid()` and returns `false` without calling the host if stale.
     static func guarded(
+        id: UUID = UUID(),
         isSessionValid: @escaping @MainActor () -> Bool,
         handler: LioSavePhraseAction?
     ) -> LioSavePhraseAction? {
         guard let handler else { return nil }
-        return LioSavePhraseAction { request in
+        return LioSavePhraseAction(id: id) { request in
             guard isSessionValid() else { return false }
             return handler(request)
         }

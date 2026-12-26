@@ -41,12 +41,23 @@ final class LioChatTrips {
     var localIDs: [Data: String] = [:] { didSet { positionChanged() } }
     var blankIDs: Set<Data> = [] { didSet { positionChanged() } }
     private(set) var positionIssue: LioPositionSaveIssue?
-    static let draftDebounceDuration: Duration = .milliseconds(300)
-    @ObservationIgnored private var positionWriter: (@MainActor (Data) throws -> Void)?
+    static let draftDebounceDuration: Duration = .milliseconds(1500)
+    private enum PositionWriter {
+        case sync(@MainActor (Data) throws -> Void)
+        case async(
+            asynchronous: @Sendable (Data) async throws -> Void,
+            synchronousFallback: (@MainActor (Data) throws -> Void)?
+        )
+    }
+    @ObservationIgnored private var positionWriter: PositionWriter?
     @ObservationIgnored private var replacingPosition = false
     @ObservationIgnored private let draftDebounce: Duration
     @ObservationIgnored private var draftFlushTask: Task<Void, Never>?
     @ObservationIgnored private var hasPendingDraftWrite = false
+    @ObservationIgnored private var pendingAsyncPayload: Data?
+    @ObservationIgnored private var asyncWriteTask: Task<Void, Never>?
+    @ObservationIgnored private var asyncWriteLoopID: UUID?
+    @ObservationIgnored private var writeGeneration: UInt64 = 0
 
     public init() {
         self.draftDebounce = Self.draftDebounceDuration
@@ -57,27 +68,139 @@ final class LioChatTrips {
     }
 
     /// The authenticated App root supplies the existing owner-bound encrypted store.
-    public func bindPositionWriter(_ writer: @escaping @MainActor (Data) throws -> Void) { positionWriter = writer }
+    public func bindPositionWriter(_ writer: @escaping @MainActor (Data) throws -> Void) {
+        cancelInFlightAsyncWrites()
+        positionWriter = .sync(writer)
+    }
+
+    /// Binds an off-main-actor serial persistence writer so draft/position encryption and disk I/O
+    /// never block `@MainActor` during typing or background flushes.
+    public func bindAsyncPositionWriter(
+        _ writer: @escaping @Sendable (Data) async throws -> Void,
+        synchronousFallback: (@MainActor (Data) throws -> Void)? = nil
+    ) {
+        cancelInFlightAsyncWrites()
+        positionWriter = .async(asynchronous: writer, synchronousFallback: synchronousFallback)
+    }
+
+    /// Cancels all pending debounced flushes and in-flight background writes and detaches the writer.
+    /// Must be called on sign-out, account switch, or session/host invalidation.
+    public func invalidate() {
+        cancelPendingDraftFlush()
+        hasPendingDraftWrite = false
+        cancelInFlightAsyncWrites()
+        positionWriter = nil
+    }
+
+    /// True when a debounced draft write, queued payload, or in-flight async write has not yet settled.
+    public var hasPendingPositionWork: Bool {
+        hasPendingDraftWrite || pendingAsyncPayload != nil || asyncWriteTask != nil
+    }
 
     public func flushPosition() {
         guard !replacingPosition, hasPendingDraftWrite else { return }
         retryKeepingPosition()
     }
 
+    /// Last-resort synchronous persistence invoked if iOS expires a background task before the
+    /// off-main-actor write settles.
+    public func flushPositionSynchronouslyIfNeeded() {
+        guard !replacingPosition, hasPendingPositionWork else { return }
+        cancelPendingDraftFlush()
+        let fallback: (@MainActor (Data) throws -> Void)? = switch positionWriter {
+        case .sync(let writer): writer
+        case .async(_, let synchronousFallback): synchronousFallback
+        case nil: nil
+        }
+        guard let fallback else {
+            if hasPendingDraftWrite { retryKeepingPosition() }
+            return
+        }
+        hasPendingDraftWrite = false
+        cancelInFlightAsyncWrites()
+        do {
+            try fallback(encodedPosition())
+            positionIssue = nil
+        } catch {
+            positionIssue = .init(problem: LioRequestProblem(error, stage: .localRecord), at: Date())
+        }
+    }
+
     /// Awaits any currently scheduled draft debounce write (used by deterministic tests).
     func awaitPendingDraftFlush() async {
         await draftFlushTask?.value
+        await asyncWriteTask?.value
+    }
+
+    /// Awaits both debounced draft flushes and any in-flight serial background writes.
+    public func awaitPendingPositionWrites() async {
+        await draftFlushTask?.value
+        while let task = asyncWriteTask {
+            await task.value
+        }
     }
 
     public func retryKeepingPosition() {
         cancelPendingDraftFlush()
         hasPendingDraftWrite = false
         guard let positionWriter else { return }
-        do {
-            try positionWriter(encodedPosition())
-            positionIssue = nil
-        } catch {
-            positionIssue = .init(problem: LioRequestProblem(error, stage: .localRecord), at: Date())
+        switch positionWriter {
+        case .sync(let writer):
+            do {
+                try writer(encodedPosition())
+                positionIssue = nil
+            } catch {
+                positionIssue = .init(problem: LioRequestProblem(error, stage: .localRecord), at: Date())
+            }
+        case .async:
+            do {
+                let payload = try encodedPosition()
+                enqueueAsyncWrite(payload)
+            } catch {
+                positionIssue = .init(problem: LioRequestProblem(error, stage: .localRecord), at: Date())
+            }
+        }
+    }
+
+    private func cancelInFlightAsyncWrites() {
+        writeGeneration &+= 1
+        pendingAsyncPayload = nil
+        asyncWriteTask?.cancel()
+        asyncWriteTask = nil
+        asyncWriteLoopID = nil
+    }
+
+    private func enqueueAsyncWrite(_ payload: Data) {
+        writeGeneration &+= 1
+        pendingAsyncPayload = payload
+        guard asyncWriteTask == nil else { return }
+        let loopID = UUID()
+        asyncWriteLoopID = loopID
+        asyncWriteTask = Task { @MainActor [weak self] in
+            defer {
+                if let self, self.asyncWriteLoopID == loopID {
+                    self.asyncWriteTask = nil
+                    self.asyncWriteLoopID = nil
+                }
+            }
+            while let self, !Task.isCancelled, self.asyncWriteLoopID == loopID,
+                  let nextPayload = self.pendingAsyncPayload {
+                self.pendingAsyncPayload = nil
+                let generation = self.writeGeneration
+                guard case .async(let writer, _) = self.positionWriter else { break }
+                do {
+                    try await writer(nextPayload)
+                    if !Task.isCancelled, self.writeGeneration == generation {
+                        self.positionIssue = nil
+                    }
+                } catch is CancellationError {
+                    break
+                } catch {
+                    if !Task.isCancelled, self.writeGeneration == generation {
+                        self.positionIssue = .init(problem: LioRequestProblem(error, stage: .localRecord), at: Date())
+                    }
+                }
+            }
         }
     }
 
@@ -152,18 +275,31 @@ final class LioChatTrips {
     }
 
     /// Publish the change only after the account-bound position store accepts the whole snapshot.
+    /// Strictly cancels any debounced or in-flight async writes and bumps `writeGeneration` so
+    /// an earlier async save can never overwrite the committed `leaveBlank` snapshot.
     func leaveBlank(_ blank: Data, for target: Data) throws {
         let next = LioChatContinuity()
         next.inherit(self)
         _ = next.switchChat(to: target, leaving: blank, currentDraft: draft)
-        if let positionWriter {
+        let hadPendingDraft = hasPendingDraftWrite
+        cancelPendingDraftFlush()
+        cancelInFlightAsyncWrites()
+        let syncWriter: (@MainActor (Data) throws -> Void)? = switch positionWriter {
+        case .sync(let writer): writer
+        case .async(_, let fallback): fallback
+        case nil: nil
+        }
+        if let syncWriter {
             do {
-                try positionWriter(next.encodedPosition())
+                try syncWriter(next.encodedPosition())
             } catch {
+                hasPendingDraftWrite = hadPendingDraft
                 positionIssue = .init(problem: LioRequestProblem(error, stage: .localRecord), at: Date())
                 throw error
             }
         }
+        hasPendingDraftWrite = false
+        positionIssue = nil
         replacingPosition = true
         defer { replacingPosition = false }
         inherit(next)
@@ -342,7 +478,9 @@ private final class LioSignedChatSessions {
     }
 
     private func blank(_ localID: String, restoredUnsentFirst: LioQuestion? = nil) -> LioChatSession {
-        continuity.blankIDs.insert(Data(localID.utf8))
+        continuity.withPositionChange {
+            continuity.blankIDs.insert(Data(localID.utf8))
+        }
         let trips = LioChatTrips()
         let service = conversationService(.newChat) { [weak self] id in
             await self?.bind(id, localID: localID, trips: trips)

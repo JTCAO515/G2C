@@ -1,4 +1,4 @@
-import CJMessageHTTP
+@testable import CJMessageHTTP
 import Foundation
 import Testing
 
@@ -90,5 +90,35 @@ struct LioPublicDisplayTests {
         #expect(LioPublicDisplay.permitsText("请看（https://ma%C3%B1ana.example）天气"))
         #expect(!LioPublicDisplay.permitsSource(try #require(URL(string: "https://restapi.amap.com/v3/weather/weatherInfo"))))
         #expect(!LioPublicDisplay.permitsSource(try #require(URL(string: "https://api-beta.go2china.space/v1/lio/timeline"))))
+    }
+
+    @Test func precompiledRegexesMatchRepeatedlyAcrossProseAndMultipleURLs() {
+        for _ in 0..<50 {
+            #expect(LioPublicDisplay.permitsText("Walk along the Bund, then take Metro Line 2 to Jing'an Temple."))
+            #expect(LioPublicDisplay.permitsText("Links: https://example.com/a and http://weather.com.cn/beijing"))
+            #expect(!LioPublicDisplay.permitsText("Links: https://example.com/a and https://api-beta.go2china.space/v1/lio"))
+            #expect(!LioPublicDisplay.permitsText("Debug <TOOL_CALL>amap_weather</TOOL_CALL>"))
+            #expect(!LioPublicDisplay.permitsText("Mixed case Invoking Amap now"))
+        }
+    }
+
+    @MainActor
+    @Test func timelineDecodeOffMainActorRunsOnBackgroundThreadAndRespectsCancellation() async throws {
+        let ranOffMainThread = try await LioTimelineHTTP.decodeOffMainActor {
+            !Thread.isMainThread
+        }
+        #expect(ranOffMainThread)
+
+        let cancelledTask = Task {
+            try await LioTimelineHTTP.decodeOffMainActor { () -> Int in
+                Thread.sleep(forTimeInterval: 0.05)
+                try Task.checkCancellation()
+                return 1
+            }
+        }
+        cancelledTask.cancel()
+        await #expect(throws: CancellationError.self) {
+            _ = try await cancelledTask.value
+        }
     }
 }
