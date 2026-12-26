@@ -1,6 +1,15 @@
-import { createJourney } from '/chat/journey.js';
-import { mountProviders, tripStarter } from '/chat/providers.js';
-import { permitsText, publicSource } from '/chat/public-display.js';
+import { createJourney } from './journey.js';
+import { mountProviders, tripStarter } from './providers.js';
+import { permitsText, publicSource } from './public-display.js';
+import {
+  HTML_LANG_MAP,
+  normalizeV4Locale,
+  toLegacyWireLocale,
+  v4t,
+} from './v4_i18n.js';
+import { ViewGenerationController, mountFocusBarUI, safeGlobalStorage } from './v4_focus_bar.js';
+import { createEmergencyCardController, createShowCardController } from './v4_showcard.js';
+import { ActionReconciler, CursorStreamReconciler, TurnMetricsTracker, V4SseClient } from './v4_sse_client.js';
 
 const copy = {
   en: {
@@ -213,9 +222,9 @@ const node = (tag, cls, value) => {
   if (value !== undefined) el.textContent = value;
   return el;
 };
-// Ask Lio currently keeps UI and LIO-message.4 wire locales on en/zh (web/api/chat.js enforces ["en", "zh"]);
-// other site languages (fr/ja/ru/es/ko/ar) safely fall back to en here without altering the stored preference.
-const resolveLocale = (value) => (typeof value === 'string' && value.toLowerCase().split('-')[0] === 'zh' ? 'zh' : 'en');
+// Support all 7 App languages (en/zh/fr/ja/ru/es/ko) + website German (de) across the v4 Focus Bar,
+// ShowCard, Offline Emergency Card, and /v2/turns wire contract. Legacy LIO-message.4 falls back via toLegacyWireLocale().
+const resolveLocale = (value) => normalizeV4Locale(value);
 let locale = resolveLocale(navigator.language || 'en');
 try {
   const saved = localStorage.getItem('g2c-lang');
@@ -224,6 +233,100 @@ try {
   /* Language preference is optional. */
 }
 const t = (key) => (Object.hasOwn(copy, locale) ? copy[locale] : copy.en)[key] ?? copy.en[key];
+const STARTER_CITY_KEYS = Object.freeze({
+  hangzhou: 'CN_330100',
+  shanghai: 'CN_310000',
+  chengdu: 'CN_510100',
+});
+// Offline Static Emergency Card is mounted & bound FIRST with ZERO Web Storage / Auth / Network dependency
+// so privacy-locked browsers and offline travelers can open it instantaneously.
+const emergencyCard = createEmergencyCardController({
+  dialogEl: $('emergency-dialog'),
+  getLocale: () => locale,
+});
+$('emergency-open')?.addEventListener('click', () => {
+  emergencyCard.open();
+});
+
+const focusController = new ViewGenerationController();
+const showCard = createShowCardController({
+  dialogEl: $('showcard-dialog'),
+  noticeEl: $('notice'),
+  backgroundRootEl: document.querySelector('main'),
+  getLocale: () => locale,
+});
+// ActionReconciler is strictly scoped per session_id in startSession() so page refreshes preserve
+// pending UNKNOWN actions while explicit logout or account switches clear the prior session cleanly.
+let actionReconciler = null;
+let activeActionSessionId = null;
+const sseClient = new V4SseClient({ locale: () => locale });
+const focusBarUI = mountFocusBarUI({
+  controller: focusController,
+  focusBarEl: $('focus-bar'),
+  capsulesEl: $('focus-capsules'),
+  basisToggleEl: $('focus-basis-toggle'),
+  basisPanelEl: $('focus-basis-panel'),
+  clarifyPanelEl: $('focus-clarify-panel'),
+  noteEl: $('focus-note'),
+  historyBarEl: $('history-capsule-bar'),
+  historyDrawerEl: $('history-archive-drawer'),
+  getLocale: () => locale,
+  onClarifyChoice: (choice) => {
+    const cur = focusController.activeFrame;
+    if (choice?.source === 'focus_city') {
+      focusController.menuHandles.invalidate('user_stayed_focus_city');
+      focusBarUI.render();
+      return;
+    }
+    if (choice?.venueId) {
+      focusController.transitionFocus({
+        episodeId: cur?.episodeId || 'ep-clarified',
+        journeyId: cur?.journeyId || null,
+        mode: 'inspect',
+        legs: cur?.legs || [],
+        focusRefs: { selection: choice.venueId },
+        memoryEpoch: cur?.memoryEpoch ?? null,
+        venueLabel: choice.label,
+      });
+    }
+  },
+  onArchiveToggle: () => {
+    syncCompose();
+  },
+});
+
+// Pure ShowCard surface: zero history, zero focus bar, zero personal privacy quotes, zero background notifications.
+$('showcard-open')?.addEventListener('click', () => {
+  const activeR = focusController.menuHandles.getActive({
+    journeyId: focusController.activeFrame?.journeyId ?? null,
+  });
+  if (activeR) {
+    showCard.open({
+      kind: 'restaurant',
+      venueName: activeR.venueName,
+      zhHeadline: activeR.venueName || '请帮我查看这份菜单信息，谢谢。',
+      zhSubline: activeR.dishLabels.length ? activeR.dishLabels.join('、') : '',
+      userSubtitle: v4t(locale, 'showCardTitle'),
+    });
+    return;
+  }
+  showCard.open({
+    kind: 'taxi',
+    zhHeadline: '您好，请带我去这个地址，谢谢！',
+    zhSubline: '如需核对目的地，请直接查看地图导航。',
+    userSubtitle: v4t(locale, 'showCardTitle'),
+  });
+});
+
+// Keep Focus Bar + composer visible above mobile virtual keyboards without inline styles.
+if (window.visualViewport) {
+  const syncViewportClass = () => {
+    const compact = window.visualViewport.height < 520;
+    document.body.classList.toggle('keyboard-open', compact);
+  };
+  window.visualViewport.addEventListener('resize', syncViewportClass);
+  syncViewportClass();
+}
 function button(label, action, cls = 'text-btn') {
   const result = node('button', cls, label);
   result.type = 'button';
@@ -331,19 +434,24 @@ function errorText(err) {
 }
 const current = (n) => n === generation;
 function notify(key = '') {
-  $('notice').hidden = !key;
   $('notice').textContent = key ? t(key) : '';
+  if (showCard.isOpen) {
+    // Never surface background notices while ShowCard (full or half screen) is open.
+    showCard.syncSuppressedNotice(Boolean(key));
+    return;
+  }
+  $('notice').hidden = !key;
 }
 function sessionLost(err, n) {
   if (!current(n) || !(err?.status === 401 || err?.data?.error === 'stale_session')) return false;
-  resetAccount();
+  resetAccount({ clearActionHistory: true });
   notify('sessionEnd');
   // A still-unexpired browser cookie can outlive its server grant. Go directly
   // to formal sign-in after a 401; a stale-tab 409 can find the new session.
   boot(err.status === 401);
   return true;
 }
-function resetAccount() {
+function resetAccount({ clearActionHistory = false } = {}) {
   generation++;
   rendered = '';
   requestSerial++;
@@ -353,6 +461,13 @@ function resetAccount() {
   providerCleanup = null;
   journey?.destroy();
   journey = null;
+  focusController.resetForAccountChange();
+  if (clearActionHistory) {
+    actionReconciler?.clear();
+    activeActionSessionId = null;
+  }
+  actionReconciler = null;
+  showCard.close();
   session = null;
   pending = null;
   sending = false;
@@ -616,8 +731,14 @@ function startSession(value) {
   if (!value?.authenticated || typeof value.session_id !== 'string' || !value.session_id)
     throw new ApiError(502, {});
   const trip = !$('message').value && tripStarter();
-  resetAccount();
+  const switchedSession = Boolean(activeActionSessionId && activeActionSessionId !== value.session_id);
+  resetAccount({ clearActionHistory: switchedSession });
   session = value;
+  activeActionSessionId = value.session_id;
+  actionReconciler = new ActionReconciler({
+    storage: safeGlobalStorage('sessionStorage'),
+    storageKey: 'g2c.v4.pending_actions:' + value.session_id,
+  });
   authLoading = false;
   const n = generation;
   if (location.pathname.startsWith('/login') || new URLSearchParams(location.search).has('trip'))
@@ -637,7 +758,19 @@ function startSession(value) {
     return;
   }
   // Consume the landing-page suggestion once. A pending send takes precedence.
-  if (trip && !pending) $('message').value = t('starters')[trip][1];
+  if (trip && !pending) {
+    $('message').value = t('starters')[trip][1];
+    const cityKey = STARTER_CITY_KEYS[trip];
+    if (cityKey) {
+      focusController.transitionFocus({
+        episodeId: 'ep-starter-' + trip,
+        journeyId: null,
+        mode: 'preview',
+        legs: [{ leg_no: 1, city_key: cityKey }],
+        memoryEpoch: null,
+      });
+    }
+  }
   mountJourney(n);
   setTrip(window.matchMedia('(min-width: 1000px)').matches);
   paintChat();
@@ -676,7 +809,7 @@ $('logout').addEventListener('click', async () => {
   try {
     await request('logout', { method: 'POST', body: {} });
     if (current(n)) {
-      resetAccount();
+      resetAccount({ clearActionHistory: true });
       accountNotifications?.postMessage('session changed');
       history.replaceState(null, '', '/login');
       boot();
@@ -786,6 +919,7 @@ function canCompose() {
     !sending &&
     !pending &&
     !readError &&
+    !focusController.archives.isViewingReadOnly &&
     !thread.some((m) => m.status === 'sending' || m.status === 'answering')
   );
 }
@@ -850,6 +984,16 @@ function paintChat(force = false) {
           '',
           () => {
             if (!canCompose()) return;
+            const cityKey = STARTER_CITY_KEYS[trip];
+            if (cityKey) {
+              focusController.transitionFocus({
+                episodeId: 'ep-starter-' + trip,
+                journeyId: null,
+                mode: 'preview',
+                legs: [{ leg_no: 1, city_key: cityKey }],
+                memoryEpoch: null,
+              });
+            }
             $('message').value = prompt;
             $('message').focus();
             syncCompose();
@@ -1019,11 +1163,12 @@ async function sendText(text) {
   let submitted = false;
   try {
     const id = 'web-' + crypto.randomUUID();
-    const raw = sendBytes(id, text, locale, selectedChat);
+    const wireLocale = toLegacyWireLocale(locale);
+    const raw = sendBytes(id, text, wireLocale, selectedChat);
     const digest = await digestOf(raw);
     if (!current(n)) return;
-    sessionStorage.setItem(pendingKey(), JSON.stringify({ id, digest, locale, cid: selectedChat }));
-    pending = { id, digest, text, raw, locale, cid: selectedChat };
+    sessionStorage.setItem(pendingKey(), JSON.stringify({ id, digest, locale: wireLocale, cid: selectedChat }));
+    pending = { id, digest, text, raw, locale: wireLocale, cid: selectedChat };
     $('message').value = '';
     paintChat();
     submitted = true;
@@ -1061,10 +1206,107 @@ function sendBytes(id, text, language, cid) {
     version: 'LIO-message.4',
     message_id: id,
     text,
-    locale: language,
+    locale: toLegacyWireLocale(language),
     ...(cid ? { conversation_id: cid } : {}),
   });
 }
+
+// SSE v2 turn consumer hooked to same-origin /api/chat?op=v2-turns|v2-events|v2-snapshot.
+// Enforces monotonic cursor dedup, empty tombstones, redacted receipts, 410 snapshot fallback,
+// per-view anti-hijack revision guard (re-checked live per streamed chunk), logout AbortController,
+// strict same-session renewal (never silently switches accounts on 409 stale_session), and
+// performance.now() T_useful tracking.
+async function streamV2Turn({ inputRef, requestId, actionId = null, expectedJourneyVersion = null, onEvent = null }) {
+  if (!session) throw new ApiError(401, {});
+  const n = generation;
+  const metrics = new TurnMetricsTracker();
+  const sentMono = metrics.markSent();
+  const turnBody = focusController.buildTurnCreatePayload({
+    requestId: requestId || 'req-' + crypto.randomUUID(),
+    inputRef,
+    locale,
+    actionId,
+    expectedJourneyVersion,
+    clientSentMonoMs: sentMono,
+  });
+  const created = await request('v2-turns', { method: 'POST', body: turnBody });
+  if (!current(n)) return null;
+
+  const decision = focusController.applyIncomingResponse({
+    turnId: created.turn_id,
+    deviceAlias: turnBody.view.device_alias,
+    viewId: turnBody.view.view_id,
+    revision: turnBody.view.revision,
+    originEpisodeId: created.episode_id,
+    serverFocusApplied: created.focus_applied,
+  });
+
+  const reconciler = new CursorStreamReconciler({
+    locale,
+    initialMemoryEpoch: created.memory_epoch,
+  });
+  const streamCtrl = new AbortController();
+  inflight.add(streamCtrl);
+  try {
+    const result = await sseClient.consumeTurn({
+      turnId: created.turn_id,
+      initialMemoryEpoch: created.memory_epoch,
+      reconciler,
+      metrics,
+      signal: streamCtrl.signal,
+      buildEventsUrl: (tid, afterSeq) =>
+        `/api/chat?op=v2-events&turn_id=${encodeURIComponent(tid)}&after_seq=${afterSeq}`,
+      buildSnapshotUrl: (tid) => `/api/chat?op=v2-snapshot&turn_id=${encodeURIComponent(tid)}`,
+      getHeaders: () => (session ? { 'X-Chat-Session': session.session_id } : {}),
+      onEvent: (ev, rec, met) => {
+        if (!current(n)) return;
+        // Dynamically re-check view generation on EVERY streamed chunk so switching focus mid-stream
+        // routes late chunks to the origin task instead of hijacking the new active focus (Case #06).
+        const stillActive =
+          focusController.viewId === turnBody.view.view_id &&
+          focusController.activeRevision === turnBody.view.revision;
+        const liveDecision = stillActive
+          ? decision
+          : focusController.applyIncomingResponse({
+              turnId: created.turn_id,
+              deviceAlias: turnBody.view.device_alias,
+              viewId: turnBody.view.view_id,
+              revision: turnBody.view.revision,
+              originEpisodeId: created.episode_id,
+              payload: ev.payload,
+            });
+        onEvent?.(ev, rec, met, liveDecision);
+      },
+      onAuthRefresh: async (statusCode, errBody) => {
+        if (!current(n) || !session) return false;
+        // 409 stale_session MUST NEVER silently overwrite session; force full account reset & abort.
+        if (statusCode === 409 && errBody?.error === 'stale_session') {
+          sessionLost({ status: 409, data: { error: 'stale_session' } }, n);
+          return false;
+        }
+        if (statusCode === 401) {
+          const priorSessionId = session.session_id;
+          try {
+            const renewed = await request('renew', { method: 'POST', body: {} });
+            if (current(n) && renewed?.authenticated && renewed.session_id === priorSessionId) {
+              session = renewed;
+              return true;
+            }
+          } catch {
+            /* fall through to sessionLost */
+          }
+          sessionLost({ status: 401 }, n);
+          return false;
+        }
+        return false;
+      },
+    });
+    return { created, decision, ...result };
+  } finally {
+    inflight.delete(streamCtrl);
+  }
+}
+void streamV2Turn;
 async function digestOf(raw) {
   const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw)));
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
@@ -1146,10 +1388,13 @@ function selectChat(id) {
       $('list-status').textContent = t('storage');
       return;
     }
-    // Invalidate late timeline / itinerary reads before showing the new conversation.
+    // Invalidate late timeline / itinerary reads and short-lived handles before showing the new conversation.
     ++requestSerial;
     historyBusy = false;
     clearTimeout(timer);
+    focusController.menuHandles.onJourneySwitch();
+    focusController.archives.closeReadOnly();
+    focusBarUI.render();
     journey?.destroy();
     selectedChat = id;
     conversation = null;
@@ -1235,7 +1480,7 @@ $('chats-close').addEventListener('click', () => {
 });
 $('list-more').addEventListener('click', () => listChats(directoryError));
 function applyLanguage() {
-  document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en';
+  document.documentElement.lang = HTML_LANG_MAP[locale] || 'en';
   document.title = t('welcome') + ' · Go2China';
   $('language').value = locale;
   $('previous-photo').setAttribute('aria-label', t('previousPhoto'));
@@ -1244,13 +1489,18 @@ function applyLanguage() {
   document.querySelectorAll('[data-copy]').forEach((e) => {
     e.textContent = t(e.dataset.copy);
   });
+  if ($('emergency-open-label')) $('emergency-open-label').textContent = v4t(locale, 'emergencyBtn');
+  if ($('showcard-open-label')) $('showcard-open-label').textContent = v4t(locale, 'showCardBtn');
   $('message').placeholder = t('placeholder');
   $('send').setAttribute('aria-label', t('send'));
   $('send').title = t('send');
-  $('notice').hidden = true;
+  notify();
   paintAuth();
   paintChat(true);
   journey?.render();
+  focusBarUI.render();
+  showCard.render();
+  emergencyCard.render();
 }
 $('language').addEventListener('change', () => {
   locale = resolveLocale($('language').value);
@@ -1272,7 +1522,7 @@ const accountNotifications =
   typeof BroadcastChannel === 'function' ? new BroadcastChannel('g2c-account-events') : null;
 if (accountNotifications)
   accountNotifications.onmessage = () => {
-    resetAccount();
+    resetAccount({ clearActionHistory: true });
     boot();
   };
 window.addEventListener('pageshow', (e) => {
