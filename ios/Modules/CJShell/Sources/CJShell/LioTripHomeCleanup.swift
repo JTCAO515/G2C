@@ -12,5 +12,6 @@ import CJLioUser
         for name in LioTripCanvasStore.damagedCopyNames { try tripHome.removeOwnedFile(named: name) }   // copies of a damaged canvas file
         try tripHome.removeOwnedFile(named: "autosave-notice.json")   // the removed autosave notice's record
         try tripHome.removeEmptyChild()
+        LioTripHomeStore.invalidateMemoryCache()
     }
 }

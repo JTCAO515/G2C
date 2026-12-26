@@ -698,15 +698,7 @@ struct LioMenuSubtotal: Equatable, Sendable {
         NSDecimalRound(&rounded, &value, 2, .plain)
         var truncated = Decimal()
         NSDecimalRound(&truncated, &rounded, 0, .down)
-        let whole = truncated == rounded
-        let formatter = NumberFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.numberStyle = .decimal
-        formatter.usesGroupingSeparator = false
-        formatter.minimumFractionDigits = whole ? 0 : 2
-        formatter.maximumFractionDigits = 2
-        let digits = formatter.string(from: NSDecimalNumber(decimal: rounded)) ?? "\(rounded)"
-        return "¥" + digits
+        return LioCachedFormatters.formatCNY(rounded: rounded, whole: truncated == rounded)
     }
 
     /// Parses only unambiguous single-amount positive CNY prices (e.g. `¥38`, `￥12.50`, `CNY 28`, `38元`).

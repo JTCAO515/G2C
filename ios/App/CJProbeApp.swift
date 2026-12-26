@@ -162,6 +162,7 @@ struct CJProbeRoot: View {
                         BetaSignOutRecovery(language: shell.language, issue: issue) {
                             demo.retrySignOut()
                             #if os(iOS)
+                            LioTravelProfileSource.invalidateMemoryCache()
                             LioLiveActivityRoute.shared.clear()
                             LioVisaStayCountdownStore.clear()
                             if demo.signOutIssue == nil {
@@ -172,6 +173,7 @@ struct CJProbeRoot: View {
                         }
                         #if os(iOS)
                         .task {
+                            LioTravelProfileSource.invalidateMemoryCache()
                             LioLiveActivityRoute.shared.clear()
                             LioVisaStayCountdownStore.clear()
                             liveActivityController.invalidateAndCancelPending()
@@ -275,6 +277,10 @@ struct CJProbeRoot: View {
                 Text(shell.language.text("Sample trip unavailable.", "示例行程暂不可用。"))
             }
         } else {
+            let previewProfileSource = travelProfilePreview.map {
+                LioTravelProfileSource.device(messageDirectory: $0.messageDirectory, savedPlans: $0.savedPlans,
+                                              tripHome: $0.tripHome, isCurrent: { true })
+            }
             let home = LioHome(language: shell.language.lio, service: .demo, isDemo: true,
                                showsTools: ProcessInfo.processInfo.arguments.contains("--lio-tools-preview"),
                                toolsRelay: translationRelayPreview,
@@ -287,10 +293,11 @@ struct CJProbeRoot: View {
                 LioMenuSettings(shell: shell)
             }
             .lioMedicalCardStorage(localMedicalCardPreview)
-            .lioToolServices(LioToolServices().with(travelProfilePreview.map {
-                LioTravelProfileSource.device(messageDirectory: $0.messageDirectory, savedPlans: $0.savedPlans,
-                                              tripHome: $0.tripHome, isCurrent: { true })
-            }))
+            .lioToolServices(LioToolServices().with(previewProfileSource))
+            .task {
+                LioContentPrewarmer.startBackgroundPrewarm()
+                await previewProfileSource?.warm()
+            }
             .modifier(LioReminderTapProbe())
             if ProcessInfo.processInfo.arguments.contains("--lio-support-dial-preview"),
                let number = ProcessInfo.processInfo.environment["G2C_LOCAL_SUPPORT_TEST_PHONE"] {

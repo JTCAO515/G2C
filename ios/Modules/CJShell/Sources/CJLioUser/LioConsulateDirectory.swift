@@ -78,7 +78,7 @@ enum LioConsulateDirectory {
         return key
     }
 
-    static func bundled() throws -> [LioConsulate] {
+    private static let cachedBundled: Result<[LioConsulate], Error> = Result {
         guard let url = Bundle.module.url(forResource: "LioConsulateDirectory.v1", withExtension: "json") else {
             throw CocoaError(.fileNoSuchFile)
         }
@@ -93,5 +93,9 @@ enum LioConsulateDirectory {
                       && entry.source.path.hasPrefix(allowedPath)
               }) else { throw CocoaError(.fileReadCorruptFile) }
         return entries
+    }
+
+    static func bundled() throws -> [LioConsulate] {
+        try cachedBundled.get()
     }
 }

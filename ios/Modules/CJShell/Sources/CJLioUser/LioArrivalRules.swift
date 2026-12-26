@@ -167,9 +167,13 @@ struct LioArrivalRules: Decodable, Equatable, Sendable {
 
     static var bundledURL: URL? { Bundle.module.url(forResource: "LioArrivalRules.v1", withExtension: "json") }
 
-    static func bundled() throws -> Self {
+    private static let cachedBundled: Result<Self, Error> = Result {
         guard let url = bundledURL else { throw CocoaError(.fileNoSuchFile) }
         return try decode(Data(contentsOf: url))
+    }
+
+    static func bundled() throws -> Self {
+        try cachedBundled.get()
     }
 
     static func decode(_ data: Data) throws -> Self {

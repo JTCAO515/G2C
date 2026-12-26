@@ -7,5 +7,6 @@ import CJLioUser
         let plans = try capturedTripDirectory.child(LioSavedPlans.directoryName)
         try plans.removeOwnedFile(named: LioSavedPlans.fileName)
         try plans.removeEmptyChild()
+        LioSavedPlans.invalidateMemoryCache()
     }
 }

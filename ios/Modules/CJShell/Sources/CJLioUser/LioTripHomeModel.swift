@@ -184,8 +184,8 @@ struct LioTripTicks: Codable, Equatable, Sendable {
 /// The trip home's file in the signed-in account's message folder. Account cleanup removes it
 /// (`LioTripHomeCleanup`); another account can neither read nor write it.
 @MainActor public struct LioTripHomeStore {
-    public static let directoryName = "trip-home"
-    public static let fileName = "trip-home.json"
+    nonisolated public static let directoryName = "trip-home"
+    nonisolated public static let fileName = "trip-home.json"
 
     public static func storageDirectory(inMessageDirectory directory: URL) -> URL {
         directory.appendingPathComponent(directoryName, isDirectory: true)
@@ -215,21 +215,23 @@ struct LioTripTicks: Codable, Equatable, Sendable {
 
     var current: Bool { isCurrent() }
 
-    private struct Archive: Codable {
-        let version: Int
-        let snapshot: Snapshot?
-    }
-
     /// A damaged or newer file reads as an empty trip home, so the traveller can start again.
     func load(requiresReadableArchive: Bool = false) throws -> Snapshot {
         guard isCurrent() else { throw CancellationError() }
+        let snapshot = try Self.readFromDisk(in: directory, requiresReadableArchive: requiresReadableArchive)
+        LioTravelProfileStore.shared.didReadTripHome(snapshot, directory: directory)
+        return snapshot
+    }
+
+    nonisolated static func readFromDisk(in directory: URL, requiresReadableArchive: Bool = false) throws -> Snapshot {
+        let file = directory.appendingPathComponent(Self.fileName)
         let data: Data
         do {
             data = try Data(contentsOf: file)
         } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
             return Snapshot()
         }
-        if let archive = try? JSONDecoder().decode(Archive.self, from: data), archive.version == 1 {
+        if let archive = try? JSONDecoder().decode(LioTripHomeDiskArchive.self, from: data), archive.version == 1 {
             return archive.snapshot ?? Snapshot()
         }
         if requiresReadableArchive { throw CocoaError(.fileReadCorruptFile) }
@@ -244,12 +246,13 @@ struct LioTripTicks: Codable, Equatable, Sendable {
         var attributes = URLResourceValues()
         attributes.isExcludedFromBackup = true
         try storedDirectory.setResourceValues(attributes)
-        let data = try JSONEncoder().encode(Archive(version: 1, snapshot: snapshot))
+        let data = try JSONEncoder().encode(LioTripHomeDiskArchive(version: 1, snapshot: snapshot))
         #if os(iOS)
         try data.write(to: file, options: [.atomic, .completeFileProtection])
         #else
         try data.write(to: file, options: .atomic)
         #endif
+        LioTravelProfileStore.shared.didWriteTripHome(snapshot, directory: directory)
     }
 
     func clear() throws {
@@ -257,9 +260,20 @@ struct LioTripTicks: Codable, Equatable, Sendable {
         do {
             try FileManager.default.removeItem(at: file)
         } catch let error as CocoaError where error.code == .fileNoSuchFile {
+            LioTravelProfileStore.shared.didWriteTripHome(Snapshot(), directory: directory)
             return
         }
+        LioTravelProfileStore.shared.didWriteTripHome(Snapshot(), directory: directory)
     }
+
+    public static func invalidateMemoryCache() {
+        LioTravelProfileStore.shared.invalidateTripHome()
+    }
+}
+
+private struct LioTripHomeDiskArchive: Codable, Sendable {
+    let version: Int
+    let snapshot: LioTripHomeStore.Snapshot?
 }
 
 /// The trip home's profile and ticks for the current account. Nothing shows once the account is no longer

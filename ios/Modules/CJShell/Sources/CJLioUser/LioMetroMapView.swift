@@ -99,7 +99,20 @@ struct LioMetroMapScreen: View {
         }
         .task {
             guard map == nil else { return }
-            do { map = try LioMetroMap.bundled(city) } catch { failed = true }
+            if let cached = LioMetroMap.cachedBundled(city) {
+                map = cached
+                return
+            }
+            let targetCity = city
+            do {
+                let loaded = try await Task.detached(priority: .userInitiated) {
+                    try LioMetroMap.bundled(targetCity)
+                }.value
+                guard !Task.isCancelled else { return }
+                map = loaded
+            } catch {
+                if !Task.isCancelled { failed = true }
+            }
         }
     }
 

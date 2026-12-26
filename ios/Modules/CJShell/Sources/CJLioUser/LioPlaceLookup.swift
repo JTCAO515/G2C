@@ -52,7 +52,15 @@ enum LioPlaceLookups {
     /// used here: their coordinates are approximate and a canvas keeps what it is given.
     static var standard: any LioPlaceLookup { LioRepositoryPlaceLookup(repository: bundledCanvasRepository) }
 
-    private static let bundledCanvasRepository = makeCanvasRepository(library: LioPlaceRepository.resource(LioPlaceRepository.libraryResource))
+    private static let bundledCanvasRepository: LioPlaceRepository = {
+        let libraryPlaces = LioBundledPlaces.places
+        #if DEBUG
+        if LioDevPlacesPack.load() != nil {
+            return LioPlaceRepository.debugRepository(libraryPlaces: libraryPlaces, samples: nil)
+        }
+        #endif
+        return LioPlaceRepository(places: libraryPlaces)
+    }()
 
     /// The places the canvas may look in. The inputs are parameters so a test can point it at a small library and pack.
     static func makeCanvasRepository(library: Data?, arguments: [String] = ProcessInfo.processInfo.arguments,

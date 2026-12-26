@@ -103,11 +103,15 @@ struct LocalSupportDirectory: Sendable {
     let verifiedAt: String
     let embassies: [Embassy]
 
-    static func bundled() throws -> Self {
+    private static let cachedBundled: Result<Self, Error> = Result {
         guard let file = Bundle.module.url(forResource: "LocalSupportDirectory.v1", withExtension: "json") else {
             throw Failure.missingResource
         }
         return try decode(Data(contentsOf: file))
+    }
+
+    static func bundled() throws -> Self {
+        try cachedBundled.get()
     }
 
     static func decode(_ data: Data) throws -> Self {
@@ -116,10 +120,9 @@ struct LocalSupportDirectory: Sendable {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         let file = try decoder.decode(EmbassyFile.self, from: data)
-        let date = ISO8601DateFormatter()
-        date.formatOptions = [.withFullDate]
-        guard file.dataVersion == 1, let verified = date.date(from: file.verifiedAt),
-              date.string(from: verified) == file.verifiedAt else { throw Failure.invalidMetadata }
+        guard file.dataVersion == 1, LioCachedFormatters.isValidISO8601FullDate(file.verifiedAt) else {
+            throw Failure.invalidMetadata
+        }
         guard file.embassies.allSatisfy(\.isValid) else { throw Failure.invalidEmbassy }
         guard Set(file.embassies.map(\.countryCode)).count == file.embassies.count else {
             throw Failure.duplicateCountry

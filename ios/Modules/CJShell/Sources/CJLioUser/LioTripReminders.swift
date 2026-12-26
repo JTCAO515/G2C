@@ -71,9 +71,7 @@ extension LioReminderTrigger {
     }
 
     static func time(_ text: String) -> Date? {
-        let format = ISO8601DateFormatter()
-        format.formatOptions = [.withInternetDateTime]
-        return format.date(from: text)
+        LioCachedFormatters.parseISO8601InternetDateTime(text)
     }
 
     var reminderKind: LioReminderKind? { LioReminderKind.allCases.first { $0.key == kind } }
