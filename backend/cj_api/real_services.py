@@ -1101,7 +1101,8 @@ class RealTools:
                         capture=({'wire_observer':lambda raw:self.tool_evidence.record_model_input(operation,raw)}
                                  if capture_model else {})
                         from .lio_plan_stream import plan_stream_enabled
-                        use_discussion_stream=discussion_handoff and not capture_model and plan_stream_enabled()
+                        use_discussion_stream=(discussion_handoff and operation.operation_key=='model.lio_discussion.0'
+                                               and not capture_model and plan_stream_enabled())
                         stream=_guarded_stream(self.services.model.invoke(inputs['messages'],inputs['system'],operation.command.attempt_id,
                             tools=inputs['native_tools'],receipt=metadata,guard=checked,native_reply=native_reply,
                             native_turn_profile=inputs.get('native_turn_profile'),final_answer=inputs.get('external_tools_disabled',False),

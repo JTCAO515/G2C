@@ -687,6 +687,140 @@ class PlanStreamEndToEndTimingTests(unittest.TestCase):
         self.assertEqual(len(deltas), 1)
         self.assertIn('**第1天', state.text)
 
+    def test_cross_city_day1_bleed_in_guangzhou_plan_suppresses_early_emit_and_recovers_via_retry_or_fallback(self):
+        """#2505 P0-4 / PR #3682 bridge: Guangzhou plan streaming Beijing Day 1 must suppress early emit and never write wrong-city text."""
+        os.environ[SWITCH] = '1'
+        beijing_bleed_answer = (
+            '**第1天：参观故宫博物院和天安门广场**\n'
+            '- 上午：故宫博物院，地铁 1 号线天安门东站；提前在官方渠道预约。\n'
+            '- 下午：八达岭长城，感受雄伟城墙。\n\n'
+            '**第2天：游览颐和园和天坛公园**\n'
+            '- 上午：颐和园；下午：天坛公园。'
+        )
+        beijing_bleed_days = [
+            dict(day_index=1, activities=[
+                dict(place_name='故宫博物院', verb='visit', period='morning'),
+                dict(place_name='八达岭长城', verb='visit', period='afternoon'),
+            ]),
+            dict(day_index=2, activities=[
+                dict(place_name='颐和园', verb='visit', period='morning'),
+                dict(place_name='天坛公园', verb='visit', period='afternoon'),
+            ]),
+        ]
+        guangzhou_clean_answer = (
+            '**第1天：参观陈家祠，漫步沙面岛**\n'
+            '- 上午：陈家祠，地铁 1 号线陈家祠站，欣赏岭南灰塑木雕。\n'
+            '- 下午：沙面岛和永庆坊散步喝早茶。\n\n'
+            '**第2天：登广州塔，夜游珠江**\n'
+            '- 上午：越秀公园；晚上：广州塔看珠江夜景。'
+        )
+        guangzhou_clean_days = [
+            dict(day_index=1, activities=[
+                dict(place_name='陈家祠', verb='visit', period='morning'),
+                dict(place_name='沙面岛', verb='walk', period='afternoon'),
+            ]),
+            dict(day_index=2, activities=[
+                dict(place_name='越秀公园', verb='visit', period='morning'),
+                dict(place_name='广州塔', verb='visit', period='evening'),
+            ]),
+        ]
+        raw_bleed = json.dumps({'answer': beijing_bleed_answer, 'days': beijing_bleed_days, 'follow_up': None}, ensure_ascii=False)
+        cut_bleed = raw_bleed.index('\\n\\n') + 4
+        raw_clean = json.dumps({'answer': guangzhou_clean_answer, 'days': guangzhou_clean_days, 'follow_up': None}, ensure_ascii=False)
+
+        # Case A: Attempt 0 streams Beijing Day 1 -> suppressed (0 text_delta written!); Attempt 1 retries cleanly with Guangzhou.
+        calls_a = []
+        deltas_before_retry = []
+
+        def stream_a(binding, key, registration, argument, **kwargs):
+            calls_a.append(key)
+            if key == 'model.lio_discussion.0':
+                yield raw_bleed[:cut_bleed]
+                yield raw_bleed[cut_bleed:]
+            else:
+                deltas_before_retry.extend(v for _, k, v in worker_a.events if k == 'text_delta')
+                yield raw_clean
+
+        worker_a = TimedWorker(stream_a)
+        binding_a = _binding('run-gz-retry')
+        state_a = discuss(
+            worker_a, binding_a, State(binding_a, status='running'), 'zh',
+            (PlanningTurn('广州两天怎么玩', date(2026, 12, 26)),), (), day_count=2, destination='广州',
+        )
+        self.assertEqual(calls_a, ['model.lio_discussion.0', 'model.lio_discussion.1'])
+        self.assertEqual(deltas_before_retry, [])  # ZERO wrong-city Day 1 written to cj_run_event!
+        emitted_all_a = ''.join(v for _, k, v in worker_a.events if k == 'text_delta')
+        self.assertNotIn('故宫', emitted_all_a)
+        self.assertNotIn('长城', emitted_all_a)
+        self.assertIn('陈家祠', state_a.text)
+        self.assertIn('广州塔', state_a.text)
+        self.assertIsNotNone(read_itinerary_preview(state_a, 'zh'))
+
+        # Case B: Both Attempt 0 and Attempt 1 bleed Beijing -> ZERO wrong-city text ever written, degrades to safe Guangzhou fallback!
+        calls_b = []
+
+        def stream_b(binding, key, registration, argument, **kwargs):
+            calls_b.append(key)
+            yield raw_bleed[:cut_bleed]
+            yield raw_bleed[cut_bleed:]
+
+        worker_b = TimedWorker(stream_b)
+        binding_b = _binding('run-gz-fallback')
+        state_b = discuss(
+            worker_b, binding_b, State(binding_b, status='running'), 'zh',
+            (PlanningTurn('广州两天怎么玩', date(2026, 12, 26)),), (), day_count=2, destination='广州',
+        )
+        self.assertEqual(calls_b, ['model.lio_discussion.0', 'model.lio_discussion.1'])
+        emitted_all_b = ''.join(v for _, k, v in worker_b.events if k == 'text_delta')
+        self.assertNotIn('故宫', emitted_all_b)
+        self.assertNotIn('长城', emitted_all_b)
+        self.assertIn('广州', state_b.text)
+        self.assertEqual(state_b.status, 'completed')
+
+    def test_cross_city_late_day2_bleed_after_clean_day1_aborts_cleanly_without_double_itinerary(self):
+        """#2505 P0-4 + P0-1: if clean Guangzhou Day 1 streamed early and Day 2 bleeds Beijing, block Day 2 & abort cleanly without retry/double-emit."""
+        os.environ[SWITCH] = '1'
+        mixed_answer = (
+            '**第1天：参观陈家祠，漫步沙面岛**\n'
+            '- 上午：陈家祠，地铁 1 号线陈家祠站，欣赏岭南建筑。\n'
+            '- 下午：沙面岛和永庆坊喝早茶。\n\n'
+            '**第2天：参观故宫博物院和八达岭长城**\n'
+            '- 上午：故宫博物院；下午：八达岭长城。'
+        )
+        mixed_days = [
+            dict(day_index=1, activities=[
+                dict(place_name='陈家祠', verb='visit', period='morning'),
+                dict(place_name='沙面岛', verb='walk', period='afternoon'),
+            ]),
+            dict(day_index=2, activities=[
+                dict(place_name='故宫博物院', verb='visit', period='morning'),
+                dict(place_name='八达岭长城', verb='visit', period='afternoon'),
+            ]),
+        ]
+        raw_mixed = json.dumps({'answer': mixed_answer, 'days': mixed_days, 'follow_up': None}, ensure_ascii=False)
+        cut = raw_mixed.index('\\n\\n') + 4
+        calls = []
+
+        def stream_mixed(binding, key, registration, argument, **kwargs):
+            calls.append(key)
+            yield raw_mixed[:cut]
+            yield raw_mixed[cut:]
+
+        worker = TimedWorker(stream_mixed)
+        binding = _binding('run-gz-late-day2')
+        with self.assertRaises(StreamedDiscussionAborted) as raised:
+            discuss(
+                worker, binding, State(binding, status='running'), 'zh',
+                (PlanningTurn('广州两天怎么玩', date(2026, 12, 26)),), (), day_count=2, destination='广州',
+            )
+        self.assertIsInstance(raised.exception, ProviderUnknown)
+        self.assertNotIsInstance(raised.exception, InvalidDiscussionAnswer)
+        self.assertEqual(calls, ['model.lio_discussion.0'])  # MUST NOT invoke retry after early emit!
+        emitted_all = ''.join(v for _, k, v in worker.events if k == 'text_delta')
+        self.assertIn('陈家祠', emitted_all)
+        self.assertNotIn('故宫', emitted_all)
+        self.assertNotIn('长城', emitted_all)
+
 
 class DraftHonestProgressTests(unittest.TestCase):
     def setUp(self):

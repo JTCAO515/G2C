@@ -109,13 +109,13 @@
     "backend/cj_api/local_lio_exploration.py": "796aec24801d64bc0810b6bd53ff6dd30701fe252eed40319bc84b439ba346be",
     "backend/cj_api/local_lio_exploration_profile.py": "41b8eb9c8195551324a3abef56014dc63114ef4eb3366cd99e88a690f3ea8bfa",
     "backend/cj_api/local_lio_national.py": "67c875bbefd56de63af9ca64744c3708468591d75573c0c83a4900b0e1ff5039",
-    "backend/cj_api/local_lio_planning.py": "16e6ae0dce4fc6ac0ccef3e8c51036237fd2d4fa25d8a819fbe17ea092413eb6",
+    "backend/cj_api/local_lio_planning.py": "b6d93b20d40157ab3819bb2258ade9e64453eb40d0b00c859a5b02bcbbf0e13b",
     "backend/cj_api/local_lio_provider_sources.py": "e660b41217d461c7dba4dbf29221829a3f7dfb0b8870d76080d0aeb35296a9b9",
     "backend/cj_api/local_lio_rich_calendar_source.py": "0c2a8d2595eb4368d5ea7002fc92ee40164a699229f38e09f9f8d839d27604e2",
     "backend/cj_api/local_lio_rich_checks.py": "9be1935d74b241f67a5d37dad3d835e0ebff1f318fdf540615ca98707f7f7321",
     "backend/cj_api/local_lio_rich_source.py": "48d7d5268805aa606a156687f05c549719234d0d1bc1da7e6027b1dd13e1c9da",
     "backend/cj_api/local_memory_history.py": "c7bbe834c80b004aea4c5d31a51a9e77cbeaa197806a5b41e2b0b8c22acd5674",
-    "backend/cj_api/real_services.py": "af067d06df69b832f7a1decc5095d59b833228845e85a8614b16e6c8fae1814c",
+    "backend/cj_api/real_services.py": "c98fc9d35a1150a06dd71298b5fc7e8c353b7607ca1c5d52cfe5fd39ff534791",
     "backend/cj_api/tool_evidence.py": "3d650666a63247c93dc1bdb4a55feade2bf162e236a8508cde976f49089ffaa4",
     "backend/draft/cj_draft/grouped_plan.py": "fbedd755c9af56ef000db62561e9202fdcb2fbf3244f2104d84d5bb8c2d06a93",
     "backend/draft/cj_draft/lio_plan.py": "03d4ffdc6b14b10048bbbf429aa1205757fcc6e56fb8e7be869e859211fa2609",
@@ -139,10 +139,10 @@
     "eval/optimization/score_v2.py": "015fa9f21b418fe49a5ac07a5fb3027e0422620a6616029f2ba6438bfa1e9322",
     "tooling/optimization/uv.lock": "c3729fbcd04627cb07bde4f5f21b9c4fbfa4748b3d7468d550c7fc2af62bc343"
   },
-  "system_prompt_sha256": "9ed421b920d0839064e768f9af02cc563256637b0db93759cb2b9981ce08e728",
+  "system_prompt_sha256": "64a3bfd885df7d9c9202de33be655a8cfb4c7fe5c18e903b467248073ab47cd4",
   "task_sha256": "9d4376ba7512d6f3c0741036ae1bd0dda99752bbc9f8b8fb8dd7025c61a530ec",
   "task_version": "G2C-dialogue-cases.2",
-  "tool_implementation_sha256": "af067d06df69b832f7a1decc5095d59b833228845e85a8614b16e6c8fae1814c",
+  "tool_implementation_sha256": "c98fc9d35a1150a06dd71298b5fc7e8c353b7607ca1c5d52cfe5fd39ff534791",
   "tool_schema_sha256": "e08e14ac24ec89a18222c1546a57112c8daeb28b725e91aa98ab4cab0b47ec0a",
   "version": "G2C-runtime-adapter.1"
 }

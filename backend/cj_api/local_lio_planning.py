@@ -386,6 +386,23 @@ def discuss(worker, binding, state, locale, turns, references, *, day_count=None
 
     traveler_texts = tuple(turn.text for turn in isolated_turns)
     run_id = getattr(binding, 'run_id', None)
+    stream_prefix = present('')
+
+    def _effective_segment_validator(segment, accumulated):
+        if target_destination:
+            model_so_far = accumulated[len(stream_prefix):] if accumulated.startswith(stream_prefix) else accumulated
+            if detect_cross_city_conflict(
+                target_destination,
+                answer_text=model_so_far,
+                traveler_texts=traveler_texts,
+                target_hints=target_hints,
+            ) is not None:
+                return False
+        if segment_validator is not None:
+            return bool(segment_validator(segment, accumulated))
+        return True
+
+    combined_validator = _effective_segment_validator if (target_destination or segment_validator is not None) else None
 
     def _run_attempt(operation_key, attempt_system, *, allow_stream=False):
         nonlocal state
@@ -396,7 +413,7 @@ def discuss(worker, binding, state, locale, turns, references, *, day_count=None
             early_allowed, _early_reason = can_stream_early(worker, binding, turns, locale, messages=messages)
             if early_allowed:
                 streamer = PlanFirstParaStreamer(
-                    locale, prefix=present(''), segment_validator=segment_validator,
+                    locale, prefix=stream_prefix, segment_validator=combined_validator,
                 )
         try:
             chunks = worker._registered_stream(
@@ -522,6 +539,20 @@ def discuss(worker, binding, state, locale, turns, references, *, day_count=None
                 raise StreamedDiscussionAborted('Lio streamed discussion reply unavailable')
             raise InvalidDiscussionAnswer('Lio discussion reply unavailable')
         tail, keep_preview, shown = reconciled
+        if streamer.emitted and target_destination and not keep_preview:
+            model_final = shown[len(stream_prefix):] if shown.startswith(stream_prefix) else shown
+            late_conflict = detect_cross_city_conflict(
+                target_destination,
+                answer_text=model_final,
+                traveler_texts=traveler_texts,
+                target_hints=target_hints,
+            )
+            if late_conflict is not None:
+                logging.getLogger('cj_usage.audit').warning(
+                    'LIO_DISCUSSION_CITY_CONFLICT run_id=%s target=%s foreign=%s matches=%d action=abort_streamed',
+                    run_id, late_conflict.target_code, ','.join(late_conflict.foreign_cities), late_conflict.match_count)
+                streamer.log_summary(binding, total_chars=len(streamer.emitted), reason='late_city_conflict')
+                raise StreamedDiscussionAborted('Lio streamed discussion reply conflicted with destination')
         if not keep_preview:
             preview = None
         if tail:
