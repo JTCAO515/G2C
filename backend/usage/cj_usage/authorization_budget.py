@@ -430,42 +430,26 @@ def authorization_usage(db=None, *, rows=None):
     if not use_cache and default_price:
         services=(_cached_shared_tool_services() if shared_tool_services is _default_shared_tool_services
                   else shared_tool_services())
-    if rows is None:
-        for kind,state,receipt in db.execute('SELECT kind,state,receipt FROM attempt'):
-            counts[kind]+=1
-            if state=='RECEIVED' and receipt is not None:
-                if use_cache and type(kind) is str and type(receipt) is str:
-                    estimate=price_cached(kind,receipt)
-                elif default_price:
-                    estimate=_price_receipt_uncached(kind,receipt,services)
-                else:
-                    estimate=price_fn(kind,receipt)
+    source=db.execute('SELECT kind,state,receipt FROM attempt') if rows is None else rows
+    for row in source:
+        if len(row)==5:
+            _,kind,_,state,receipt=row
+        else:
+            kind,state,receipt=row
+        counts[kind]+=1
+        if state=='RECEIVED' and receipt is not None:
+            if use_cache and type(kind) is str and type(receipt) is str:
+                estimate=price_cached(kind,receipt)
+            elif default_price:
+                estimate=_price_receipt_uncached(kind,receipt,services)
             else:
-                estimate=None
-            if estimate is None:
-                holds[kind]+=unit_holds[kind]
-            else:
-                estimates[kind]+=estimate
-    else:
-        for row in rows:
-            if len(row)==5:
-                _,kind,_,state,receipt=row
-            else:
-                kind,state,receipt=row
-            counts[kind]+=1
-            if state=='RECEIVED' and receipt is not None:
-                if use_cache and type(kind) is str and type(receipt) is str:
-                    estimate=price_cached(kind,receipt)
-                elif default_price:
-                    estimate=_price_receipt_uncached(kind,receipt,services)
-                else:
-                    estimate=price_fn(kind,receipt)
-            else:
-                estimate=None
-            if estimate is None:
-                holds[kind]+=unit_holds[kind]
-            else:
-                estimates[kind]+=estimate
+                estimate=price_fn(kind,receipt)
+        else:
+            estimate=None
+        if estimate is None:
+            holds[kind]+=unit_holds[kind]
+        else:
+            estimates[kind]+=estimate
     estimates['model']+=M1_ESTIMATED
     holds['model']+=M1_UNRESOLVED_CNY*CNY_SCALE
     return counts,estimates,holds
@@ -498,7 +482,8 @@ class AuthorizationBudget:
                 db.execute('CREATE TABLE IF NOT EXISTS attempt(id TEXT PRIMARY KEY,kind TEXT NOT NULL,input_sha TEXT NOT NULL,state TEXT NOT NULL,receipt TEXT)')
                 db.execute('CREATE TABLE IF NOT EXISTS producer(singleton INTEGER PRIMARY KEY CHECK(singleton=1),identity TEXT NOT NULL,ledger_id TEXT NOT NULL)')
                 db.execute('INSERT OR IGNORE INTO producer VALUES(1,?,?)',(MAC_PRODUCER,uuid.uuid4().hex))
-                if not (self.root/'transfer.json').exists():
+                if (not (self.root/'transfer.json').exists()
+                        and db.execute('SELECT identity FROM producer WHERE singleton=1').fetchone()==(MAC_PRODUCER,)):
                     _ensure_receipt_index(db)
             self.ledger_id=db.execute('SELECT ledger_id FROM producer WHERE singleton=1').fetchone()[0]
             needs_hk_index=False

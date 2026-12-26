@@ -258,12 +258,17 @@ def test_plan_is_strictly_readonly_and_rotate_conserves_all_invariants(tmp_path,
     assert db_file.read_bytes() == before_db_bytes
     assert anchor.read_bytes() == before_anchor_bytes
 
-    # 2. Rotation without apply or approval_ref fails closed.
+    # 2. Rotation without apply, approval_ref, or explicit current_limits_raw fails closed.
     archive_dir = tmp_path / 'archives' / 'rot-001'
     with pytest.raises(ValueError, match='explicit_apply_flag_required'):
-        arch.rotate(root, anchor, archive_dir, approval_ref='JT-2026-12-26', apply=False, today_beijing=date(2026, 12, 26))
+        arch.rotate(root, anchor, archive_dir, approval_ref='JT-2026-12-26', apply=False,
+                    today_beijing=date(2026, 12, 26), current_limits_raw='{}')
     with pytest.raises(ValueError, match='explicit_approval_ref_required'):
-        arch.rotate(root, anchor, archive_dir, approval_ref='   ', apply=True, today_beijing=date(2026, 12, 26))
+        arch.rotate(root, anchor, archive_dir, approval_ref='   ', apply=True,
+                    today_beijing=date(2026, 12, 26), current_limits_raw='{}')
+    with pytest.raises(ValueError, match='explicit_current_limits_json_required'):
+        arch.rotate(root, anchor, archive_dir, approval_ref='JT-2026-12-26', apply=True,
+                    today_beijing=date(2026, 12, 26), current_limits_raw=None)
     assert not archive_dir.exists()
 
     # 3. Execute approved rotation.
@@ -276,12 +281,15 @@ def test_plan_is_strictly_readonly_and_rotate_conserves_all_invariants(tmp_path,
         today_beijing=date(2026, 12, 26),
         target_max_rows=800,
         min_keep_recent=200,
+        current_limits_raw='{}',
     )
     assert res['status'] == 'ROTATED_AND_VERIFIED'
     assert res['post_attempt_count'] == 800
     assert res['within_target'] is True
     assert res['verification']['result'] == 'BUDGET_ARCHIVE_VERIFY_OK'
     assert res['verification']['live_matches_post_anchor_exactly'] is True
+    manifest_data = json.loads((archive_dir / 'archive-manifest.json').read_bytes())
+    assert manifest_data['accounting']['current_overrides'] == {}
 
     # 4. Verify adoption.json kept exact existing schema (zero protocol upgrade).
     live_anchor = json.loads(anchor.read_bytes())
@@ -341,7 +349,8 @@ def test_plan_is_strictly_readonly_and_rotate_conserves_all_invariants(tmp_path,
 
     # 9. Existing archive_dir cannot be overwritten.
     with pytest.raises(ValueError, match='archive_dir_must_not_exist'):
-        arch.rotate(root, anchor, archive_dir, approval_ref='JT-2026-12-26-DUP', apply=True, today_beijing=date(2026, 12, 26))
+        arch.rotate(root, anchor, archive_dir, approval_ref='JT-2026-12-26-DUP', apply=True,
+                    today_beijing=date(2026, 12, 26), current_limits_raw=rec_raw)
 
     # 10. Live HK AuthorizationBudget seamlessly resumes after rotation (begin + finish + settle old INTENT),
     # and independent verify() still succeeds afterward!
@@ -371,6 +380,7 @@ def test_rotate_fails_closed_when_adoption_lock_held(tmp_path, monkeypatch):
                 approval_ref='JT-TEST',
                 apply=True,
                 today_beijing=date(2026, 12, 26),
+                current_limits_raw='{}',
             )
     assert not (tmp_path / 'archives' / 'blocked').exists()
 
@@ -386,6 +396,7 @@ def test_verify_detects_tampered_archive_or_reinjected_row(tmp_path, monkeypatch
         apply=True,
         today_beijing=date(2026, 12, 26),
         target_max_rows=800,
+        current_limits_raw='{}',
     )
     # Tamper with pre-rotation backup -> checksum mismatch
     backup_file = archive_dir / 'pre-rotation-m4-outflows.sqlite'
@@ -395,6 +406,68 @@ def test_verify_detects_tampered_archive_or_reinjected_row(tmp_path, monkeypatch
         arch.verify(root, anchor, archive_dir)
     backup_file.write_bytes(saved)
     assert arch.verify(root, anchor, archive_dir)['result'] == 'BUDGET_ARCHIVE_VERIFY_OK'
+
+    # Tamper with manifest filename -> path traversal rejected before opening file
+    manifest_path = archive_dir / 'archive-manifest.json'
+    orig_manifest = manifest_path.read_bytes()
+    bad_manifest = json.loads(orig_manifest)
+    bad_manifest['files']['pre_rotation_sqlite'] = '../escape.sqlite'
+    manifest_path.write_text(json.dumps(bad_manifest))
+    with pytest.raises(ValueError, match='unsafe_manifest_filename:pre_rotation_sqlite'):
+        arch.verify(root, anchor, archive_dir)
+
+    # Tamper with manifest cutoff_day so an archived 2026-12-01 row violates cutoff -> rejected
+    bad_cutoff = json.loads(orig_manifest)
+    bad_cutoff['cutoff_day'] = '2026-12-01'
+    manifest_path.write_text(json.dumps(bad_cutoff))
+    with pytest.raises(ValueError, match='archived_contains_recent_day_row'):
+        arch.verify(root, anchor, archive_dir)
+    manifest_path.write_bytes(orig_manifest)
+    assert arch.verify(root, anchor, archive_dir)['result'] == 'BUDGET_ARCHIVE_VERIFY_OK'
+
+
+def test_verify_detects_split_translation_group(tmp_path, monkeypatch):
+    root, anchor, _, _ = _build_realistic_hk_ledger(tmp_path, monkeypatch, n_old_lio=1000)
+    archive_dir = tmp_path / 'archives' / 'rot-split'
+    arch.rotate(
+        root,
+        anchor,
+        archive_dir,
+        approval_ref='JT-SPLIT-TEST',
+        apply=True,
+        today_beijing=date(2026, 12, 26),
+        target_max_rows=800,
+        current_limits_raw='{}',
+    )
+    # Synthesize a split translation.1 group by moving stage 01 from archived-attempts.sqlite back into live
+    # and updating manifest/anchors accordingly to isolate the translation-group invariant check in verify().
+    arch_db_path = archive_dir / 'archived-attempts.sqlite'
+    live_db_path = root / 'm4-outflows.sqlite'
+    with sqlite3.connect(arch_db_path) as adb:
+        stage1 = adb.execute("SELECT id,kind,input_sha,state,receipt FROM attempt WHERE id GLOB 'translation.1:*:01'").fetchone()
+        assert stage1 is not None
+        adb.execute('DELETE FROM attempt WHERE id=?', (stage1[0],))
+        new_arch_count, new_arch_sha = ab.journal_state(adb)
+    with sqlite3.connect(live_db_path) as ldb:
+        ldb.execute('INSERT INTO attempt VALUES(?,?,?,?,?)', stage1)
+        new_live_count, new_live_sha = ab.journal_state(ldb)
+        new_live_sub = sublimits.snapshot(ldb)
+    live_anchor = json.loads(anchor.read_bytes())
+    live_anchor['attempt_count'] = new_live_count
+    live_anchor['attempts_sha256'] = new_live_sha
+    live_anchor['sublimits_sha256'] = new_live_sub
+    anchor.write_text(json.dumps(live_anchor))
+    manifest_path = archive_dir / 'archive-manifest.json'
+    manifest = json.loads(manifest_path.read_bytes())
+    manifest['archived']['attempt_count'] = new_arch_count
+    manifest['archived']['attempts_sha256'] = new_arch_sha
+    manifest['files']['archived_sqlite_sha256'] = arch._file_sha256(arch_db_path)
+    manifest['post_anchor']['attempt_count'] = new_live_count
+    manifest['post_anchor']['attempts_sha256'] = new_live_sha
+    manifest['post_anchor']['sublimits_sha256'] = new_live_sub
+    manifest_path.write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match='archived_splits_translation_group'):
+        arch.verify(root, anchor, archive_dir)
 
 
 def test_interrupted_anchor_ack_halts_fail_closed_and_backup_allows_lossless_rollback(tmp_path, monkeypatch):
@@ -419,6 +492,7 @@ def test_interrupted_anchor_ack_halts_fail_closed_and_backup_allows_lossless_rol
             apply=True,
             today_beijing=date(2026, 12, 26),
             target_max_rows=800,
+            current_limits_raw='{}',
         )
     # Anchor left at WRITE_INTENT -> AuthorizationBudget fails closed (ADR-0003).
     assert json.loads(anchor.read_bytes())['state'] == 'WRITE_INTENT'
@@ -434,21 +508,123 @@ def test_interrupted_anchor_ack_halts_fail_closed_and_backup_allows_lossless_rol
             assert sublimits.snapshot(bconn) == sublimits.snapshot(oconn)
 
 
+def test_two_consecutive_rotations_monotonically_tighten_limits_and_verify_catches_dropped_prior_key(tmp_path, monkeypatch, capsys):
+    root, anchor, now, _ = _build_realistic_hk_ledger(tmp_path, monkeypatch, n_old_lio=1000)
+    common_env = tmp_path / 'common.env'
+    common_env.write_text('CJ_ENV=local\n# no CJ_M4_LIMITS_JSON yet\n')
+    common_env.chmod(0o600)
+
+    # CLI rotate without --current-limits-json or --common-env fails closed (argparse exit 2).
+    with pytest.raises(SystemExit) as excinfo:
+        arch.main([
+            'rotate', '--journal-root', str(root), '--anchor', str(anchor),
+            '--archive-dir', str(tmp_path / 'archives' / 'missing-limits'),
+            '--approval-ref', 'JT-NO-LIMITS', '--apply',
+        ])
+    assert excinfo.value.code == 2
+
+    # Round 1 via --common-env (archives old hotel/nearby/metro/transit/roadbook_amap/translation/lio rows).
+    rot1_dir = tmp_path / 'archives' / 'rot-1'
+    assert arch.main([
+        'rotate', '--journal-root', str(root), '--anchor', str(anchor),
+        '--archive-dir', str(rot1_dir), '--approval-ref', 'JT-ROT-1',
+        '--common-env', str(common_env), '--apply',
+        '--today', '2026-12-26', '--target-max-rows', '800',
+    ]) == 0
+    rot1_out = json.loads(capsys.readouterr().out)
+    rot1_limits = rot1_out['recommended_m4_limits_json']
+    assert rot1_limits['hotel'] == hotel_budget.M4_OPERATION_LIMIT - 10
+    assert rot1_limits['nearby'] == nearby_budget.M4_OPERATION_LIMIT - 10
+
+    # Write rot-1 tightened limits into common.env and verify rot-1 via --common-env.
+    common_env.write_text('CJ_ENV=local\nCJ_M4_LIMITS_JSON=' + json.dumps(rot1_limits, sort_keys=True) + '\n')
+    assert arch.main([
+        'verify', '--journal-root', str(root), '--anchor', str(anchor),
+        '--archive-dir', str(rot1_dir), '--common-env', str(common_env),
+    ]) == 0
+    assert json.loads(capsys.readouterr().out)['limits_tightening_verified'] is True
+
+    # Append 400 new settled Lio model rows (ZERO hotel/nearby rows) to trigger Round 2.
+    owner_a = sublimits.scope_hash('owner-A')
+    with sqlite3.connect(root / 'm4-outflows.sqlite') as ldb:
+        extra_rows = [
+            (f'g2c1-{owner_a}-{500000 + i:032x}', 'model', sha256(f'r2-{i}'.encode()).hexdigest(),
+             'RECEIVED', _model_rec(f'r2-rec-{i}'))
+            for i in range(400)
+        ]
+        ldb.executemany('INSERT INTO attempt VALUES(?,?,?,?,?)', extra_rows)
+        ldb.executemany('INSERT INTO attempt_sublimit VALUES(?,?)', [(r[0], 'A') for r in extra_rows])
+        c2, d2 = ab.journal_state(ldb)
+        s2 = sublimits.snapshot(ldb)
+    anc = json.loads(anchor.read_bytes())
+    anc.update(attempt_count=c2, attempts_sha256=d2, sublimits_sha256=s2)
+    anchor.write_text(json.dumps(anc))
+
+    # Round 2 reads rot-1's already-tightened limits from common.env and monotonically tightens further!
+    rot2_dir = tmp_path / 'archives' / 'rot-2'
+    assert arch.main([
+        'rotate', '--journal-root', str(root), '--anchor', str(anchor),
+        '--archive-dir', str(rot2_dir), '--approval-ref', 'JT-ROT-2',
+        '--common-env', str(common_env), '--apply',
+        '--today', '2026-12-27', '--target-max-rows', '800',
+    ]) == 0
+    rot2_out = json.loads(capsys.readouterr().out)
+    rot2_limits = rot2_out['recommended_m4_limits_json']
+    rot2_manifest = json.loads((rot2_dir / 'archive-manifest.json').read_bytes())
+    assert rot2_manifest['accounting']['current_overrides'] == rot1_limits
+    # Previously tightened keys (hotel, nearby) must NOT revert to defaults even though rot-2 archived 0 of them!
+    assert 'hotel' not in rot2_manifest['accounting']['limit_deductions']
+    assert rot2_limits['hotel'] == rot1_limits['hotel']
+    assert rot2_limits['nearby'] == rot1_limits['nearby']
+    # Monotonic tightening on model_calls across rot-1 -> rot-2.
+    assert rot2_limits['model_calls'] < rot1_limits['model_calls']
+
+    # P1-2 regression: dropping previously tightened 'hotel' key MUST be rejected by verify() on rot-2!
+    loosened = dict(rot2_limits)
+    del loosened['hotel']
+    with pytest.raises(ValueError, match='active_m4_limit_not_tightened:hotel'):
+        arch.verify(root, anchor, rot2_dir, current_limits_raw=json.dumps(loosened))
+
+    # Updating common.env with full rot2_limits passes verify().
+    common_env.write_text('CJ_ENV=local\nCJ_M4_LIMITS_JSON=' + json.dumps(rot2_limits, sort_keys=True) + '\n')
+    assert arch.verify(root, anchor, rot2_dir, current_limits_raw=arch.read_limits_from_common_env(common_env))[
+        'limits_tightening_verified'
+    ] is True
+
+
+def test_common_env_reader_fails_closed_on_symlink_duplicate_or_malformed(tmp_path):
+    bad = tmp_path / 'dup.env'
+    bad.write_text('CJ_M4_LIMITS_JSON={}\nCJ_M4_LIMITS_JSON={"hotel":1}\n')
+    with pytest.raises(ValueError, match='duplicate_m4_limits_in_common_env'):
+        arch.read_limits_from_common_env(bad)
+
+    link = tmp_path / 'link.env'
+    link.symlink_to(bad)
+    with pytest.raises(ValueError, match='common_env_must_be_regular_file'):
+        arch.read_limits_from_common_env(link)
+
+    malformed = tmp_path / 'malformed.env'
+    malformed.write_text('CJ_M4_LIMITS_JSON={"unknown_key":1}\n')
+    with pytest.raises(BudgetUnknown):
+        arch.read_limits_from_common_env(malformed)
+
+
 def test_cli_plan_rotate_verify_roundtrip(tmp_path, monkeypatch, capsys):
     root, anchor, _, _ = _build_realistic_hk_ledger(tmp_path, monkeypatch, n_old_lio=1000)
     archive_dir = tmp_path / 'archives' / 'rot-cli'
 
     assert arch.main([
         'plan', '--journal-root', str(root), '--anchor', str(anchor),
-        '--today', '2026-12-26', '--target-max-rows', '800',
+        '--today', '2026-12-26', '--target-max-rows', '800', '--current-limits-json', '{}',
     ]) == 0
     plan_out = json.loads(capsys.readouterr().out)
     assert plan_out['status'] == 'READY_FOR_APPROVED_ROTATION'
+    assert plan_out['accounting']['current_overrides'] == {}
 
     assert arch.main([
         'rotate', '--journal-root', str(root), '--anchor', str(anchor),
         '--archive-dir', str(archive_dir), '--approval-ref', 'JT-CLI-DRILL',
-        '--apply', '--today', '2026-12-26', '--target-max-rows', '800',
+        '--current-limits-json', '{}', '--apply', '--today', '2026-12-26', '--target-max-rows', '800',
     ]) == 0
     rot_out = json.loads(capsys.readouterr().out)
     assert rot_out['status'] == 'ROTATED_AND_VERIFIED'

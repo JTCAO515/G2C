@@ -119,6 +119,48 @@ def _atomic_write_json(path: Path, value: dict, *, exclusive: bool = False) -> N
         raise
 
 
+_MAX_COMMON_ENV_BYTES = 256 * 1024
+
+
+def _safe_manifest_filename(name: object, label: str) -> str:
+    if (type(name) is not str or not name or '/' in name or '\\' in name
+            or name in ('.', '..') or Path(name).name != name):
+        raise ValueError(f'unsafe_manifest_filename:{label}')
+    return name
+
+
+def read_limits_from_common_env(common_env_path: Path) -> str:
+    """Read CJ_M4_LIMITS_JSON from a host common.env file fail-closed.
+
+    Returns the exact JSON string when present, or '{}' when the file genuinely
+    contains no CJ_M4_LIMITS_JSON key. Rejects symlinks, oversize files,
+    duplicate CJ_M4_LIMITS_JSON entries, and malformed JSON values.
+    """
+    path = Path(common_env_path)
+    _check_regular_file(path, 'common_env')
+    raw_bytes = path.read_bytes()
+    if len(raw_bytes) > _MAX_COMMON_ENV_BYTES:
+        raise ValueError('common_env_oversize')
+    text = raw_bytes.decode('utf-8')
+    found: str | None = None
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith('#'):
+            continue
+        key, sep, value = stripped.partition('=')
+        if not sep:
+            continue
+        if key.strip() == budget_mod.M4_LIMITS_ENV:
+            if found is not None:
+                raise ValueError('duplicate_m4_limits_in_common_env')
+            found = value.strip()
+    if found is None:
+        return '{}'
+    # Validate strictly using runtime parser before returning.
+    budget_mod.m4_limit_overrides(found)
+    return found
+
+
 def _check_regular_file(path: Path, label: str) -> None:
     try:
         meta = path.lstat()
@@ -574,8 +616,10 @@ def plan(
             'archived': details['archived_summary'],
             'retained': details['retained_summary'],
             'capped_lines_preserved': details['capped_lines'],
+            'current_overrides': details['current_overrides'],
             'limit_deductions': details['deductions'],
             'recommended_m4_limits_json': details['recommended_m4_limits_json'],
+            'recommended_effective_limits': details['recommended_effective_limits'],
         },
     }
     result['plan_sha256'] = hashlib.sha256(compact(result, sort_keys=True)).hexdigest()
@@ -663,7 +707,11 @@ def rotate(
         raise ValueError('explicit_apply_flag_required_for_rotation')
     if type(approval_ref) is not str or not 1 <= len(approval_ref.strip()) <= 128:
         raise ValueError('explicit_approval_ref_required')
+    if type(current_limits_raw) is not str or not current_limits_raw.strip():
+        raise ValueError('explicit_current_limits_json_required')
     approval_ref = approval_ref.strip()
+    # Validate current_limits_raw immediately before acquiring lock or touching files.
+    budget_mod.m4_limit_overrides(current_limits_raw)
     archive_dir = Path(archive_dir)
     if archive_dir.exists() or archive_dir.is_symlink():
         raise ValueError('archive_dir_must_not_exist')
@@ -759,6 +807,7 @@ def rotate(
                     'pre_attempts_sha256': pre_digest,
                     'archived_count': archived_count_exp,
                     'archived_sha256': archived_sha_exp,
+                    'current_overrides': details['current_overrides'],
                     'recommended_m4_limits_json': details['recommended_m4_limits_json'],
                 },
             )
@@ -806,6 +855,7 @@ def rotate(
                     'archived': details['archived_summary'],
                     'retained': details['retained_summary'],
                     'capped_lines_preserved': details['capped_lines'],
+                    'current_overrides': details['current_overrides'],
                     'limit_deductions': details['deductions'],
                     'recommended_m4_limits_json': details['recommended_m4_limits_json'],
                     'recommended_effective_limits': details['recommended_effective_limits'],
@@ -912,10 +962,17 @@ def verify(
         raise ValueError('archive_manifest_not_complete')
 
     files = manifest['files']
-    pre_db_path = archive_dir / files['pre_rotation_sqlite']
-    pre_anchor_path = archive_dir / files['pre_rotation_anchor']
-    archived_db_path = archive_dir / files['archived_sqlite']
+    if type(files) is not dict:
+        raise ValueError('invalid_archive_manifest_files')
+    pre_db_path = archive_dir / _safe_manifest_filename(files.get('pre_rotation_sqlite'), 'pre_rotation_sqlite')
+    pre_anchor_path = archive_dir / _safe_manifest_filename(files.get('pre_rotation_anchor'), 'pre_rotation_anchor')
+    archived_db_path = archive_dir / _safe_manifest_filename(files.get('archived_sqlite'), 'archived_sqlite')
     live_db_path = journal_root / 'm4-outflows.sqlite'
+
+    raw_cutoff = manifest.get('cutoff_day')
+    if type(raw_cutoff) is not str or not _DAY_RE.fullmatch(raw_cutoff):
+        raise ValueError('invalid_manifest_cutoff_day')
+    cutoff_day = date.fromisoformat(raw_cutoff)
 
     if _file_sha256(pre_db_path) != files['pre_rotation_sqlite_sha256']:
         raise ValueError('pre_rotation_sqlite_checksum_mismatch')
@@ -964,7 +1021,7 @@ def verify(
     if pre_sublimits != manifest['pre_anchor']['sublimits_sha256']:
         raise ValueError('pre_sublimits_mismatch')
 
-    # Verify archived rows violate zero ADR-0003 / sublimits pinning rules.
+    # Verify archived rows violate zero ADR-0003 / sublimits / cutoff-day pinning rules.
     for attempt_id, kind, _, state, raw_receipt in arch_rows:
         if state != 'RECEIVED':
             raise ValueError('archived_contains_unresolved_intent')
@@ -978,6 +1035,9 @@ def verify(
         svc = receipt_obj.get('service') if type(receipt_obj) is dict else None
         if attempt_id.startswith(_PINNED_SERVICE_PREFIXES) or (type(svc) is str and svc in _PINNED_SERVICES):
             raise ValueError('archived_contains_non_overridable_service')
+        row_day = _extract_row_day(attempt_id, receipt_obj)
+        if row_day is not None and row_day >= cutoff_day:
+            raise ValueError('archived_contains_recent_day_row')
 
     # Verify disjointness & exact union identity against pre-rotation snapshot.
     pre_map = {row[0]: row for row in pre_rows}
@@ -992,6 +1052,14 @@ def verify(
             raise ValueError('archived_sublimit_attribution_mismatch')
 
     expected_retained = {aid: row for aid, row in pre_map.items() if aid not in arch_map}
+    archived_tr_groups = {
+        _translation_request_key(aid) for aid in arch_map if _translation_request_key(aid) is not None
+    }
+    retained_tr_groups = {
+        _translation_request_key(aid) for aid in expected_retained if _translation_request_key(aid) is not None
+    }
+    if archived_tr_groups & retained_tr_groups:
+        raise ValueError('archived_splits_translation_group')
     exact_post_match = (live_state == (manifest['post_anchor']['attempt_count'], manifest['post_anchor']['attempts_sha256'])
                         and live_sublimits == manifest['post_anchor']['sublimits_sha256'])
     for aid, row in expected_retained.items():
@@ -1032,8 +1100,10 @@ def verify(
         current_overrides = budget_mod.m4_limit_overrides(current_limits_raw)
         current_effective = _effective_limits(current_overrides)
         recommended_effective = manifest['accounting']['recommended_effective_limits']
-        for key in manifest['accounting']['limit_deductions']:
-            if current_effective[key] > recommended_effective[key]:
+        if type(recommended_effective) is not dict or set(recommended_effective) != set(budget_mod.M4_LIMIT_BOUNDS):
+            raise ValueError('invalid_manifest_recommended_effective_limits')
+        for key, rec_val in sorted(recommended_effective.items()):
+            if type(rec_val) is not int or current_effective[key] > rec_val:
                 raise ValueError(f'active_m4_limit_not_tightened:{key}')
         limits_checked = True
 
@@ -1057,20 +1127,31 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     sub = parser.add_subparsers(dest='command', required=True)
 
-    def add_common(p: argparse.ArgumentParser) -> None:
+    def add_common(p: argparse.ArgumentParser, *, require_limits: bool = False) -> None:
         p.add_argument('--journal-root', type=Path, required=True, help='Directory holding m4-outflows.sqlite')
         p.add_argument('--anchor', type=Path, required=True, help='Path to control/budget/adoption.json')
-        p.add_argument('--current-limits-json', default=None, help='Current CJ_M4_LIMITS_JSON string (optional)')
+        limits_group = p.add_mutually_exclusive_group(required=require_limits)
+        limits_group.add_argument(
+            '--current-limits-json',
+            default=None,
+            help="Explicit current CJ_M4_LIMITS_JSON string (pass '{}' when unset on host)",
+        )
+        limits_group.add_argument(
+            '--common-env',
+            type=Path,
+            default=None,
+            help='Read CJ_M4_LIMITS_JSON fail-closed from host common.env',
+        )
 
     p_plan = sub.add_parser('plan', help='Read-only dry-run archive plan and conservation preview')
-    add_common(p_plan)
+    add_common(p_plan, require_limits=False)
     p_plan.add_argument('--target-max-rows', type=int, default=DEFAULT_TARGET_MAX_ROWS)
     p_plan.add_argument('--min-keep-recent', type=int, default=DEFAULT_MIN_KEEP_RECENT)
     p_plan.add_argument('--keep-days', type=int, default=DEFAULT_KEEP_DAYS)
     p_plan.add_argument('--today', default=None, help='Override Beijing date YYYY-MM-DD (for drills/tests)')
 
     p_rot = sub.add_parser('rotate', help='Execute approved backup-first archive rotation')
-    add_common(p_rot)
+    add_common(p_rot, require_limits=True)
     p_rot.add_argument('--archive-dir', type=Path, required=True, help='New non-existent directory for immutable archive')
     p_rot.add_argument('--approval-ref', required=True, help='JT approval / issue reference')
     p_rot.add_argument('--apply', action='store_true', help='Required explicit mutation confirmation flag')
@@ -1080,10 +1161,15 @@ def main(argv: list[str] | None = None) -> int:
     p_rot.add_argument('--today', default=None, help='Override Beijing date YYYY-MM-DD (for drills/tests)')
 
     p_ver = sub.add_parser('verify', help='Read-only independent audit of a completed archive directory')
-    add_common(p_ver)
+    add_common(p_ver, require_limits=False)
     p_ver.add_argument('--archive-dir', type=Path, required=True)
 
     args = parser.parse_args(argv)
+    resolved_limits = (
+        read_limits_from_common_env(args.common_env)
+        if args.common_env is not None
+        else args.current_limits_json
+    )
     if args.command == 'plan':
         today = date.fromisoformat(args.today) if args.today else None
         out = plan(
@@ -1093,7 +1179,7 @@ def main(argv: list[str] | None = None) -> int:
             keep_days=args.keep_days,
             target_max_rows=args.target_max_rows,
             min_keep_recent=args.min_keep_recent,
-            current_limits_raw=args.current_limits_json,
+            current_limits_raw=resolved_limits,
         )
     elif args.command == 'rotate':
         today = date.fromisoformat(args.today) if args.today else None
@@ -1107,14 +1193,14 @@ def main(argv: list[str] | None = None) -> int:
             keep_days=args.keep_days,
             target_max_rows=args.target_max_rows,
             min_keep_recent=args.min_keep_recent,
-            current_limits_raw=args.current_limits_json,
+            current_limits_raw=resolved_limits,
         )
     else:
         out = verify(
             args.journal_root,
             args.anchor,
             args.archive_dir,
-            current_limits_raw=args.current_limits_json,
+            current_limits_raw=resolved_limits,
         )
     print(json.dumps(out, ensure_ascii=False, sort_keys=True))
     return 0

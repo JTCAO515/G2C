@@ -217,6 +217,15 @@ def test_sealed_mac_journal_is_not_modified_by_index_creation(tmp_path, monkeypa
     assert reopened.ledger_id == mac.ledger_id
     assert (tmp_path / 'mac' / 'm4-outflows.sqlite').read_bytes() == before_bytes
 
+    # Even without transfer.json, a non-MAC producer identity must not be mutated.
+    (tmp_path / 'mac' / 'transfer.json').unlink()
+    with sqlite3.connect(tmp_path / 'mac' / 'm4-outflows.sqlite') as raw_db:
+        raw_db.execute("UPDATE producer SET identity='sealed-for-hk-beta-47.83.147.176' WHERE singleton=1")
+    before_sealed_identity_bytes = (tmp_path / 'mac' / 'm4-outflows.sqlite').read_bytes()
+    reopened2 = ab.AuthorizationBudget(tmp_path / 'mac', clock=now)
+    assert reopened2.ledger_id == mac.ledger_id
+    assert (tmp_path / 'mac' / 'm4-outflows.sqlite').read_bytes() == before_sealed_identity_bytes
+
 
 def test_pricing_monkeypatch_bypasses_price_cache(monkeypatch):
     rec = ab.canonical({
