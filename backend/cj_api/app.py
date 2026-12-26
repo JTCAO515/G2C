@@ -29,7 +29,8 @@ def create_app(*, _message_boundary=None, _max_body_bytes=None, _history_configu
                _original_usage_reader=None, _original_usage_configuration=None, _original_usage_modules=None,
                _cleanup_progress_configuration=None, _cleanup_progress_dependencies=None,
                _memory_management_boundary=None, _memory_management_configuration=None,
-               _feasibility_dependencies=None, _run_events_configuration=None, _run_events_reader=None):
+               _feasibility_dependencies=None, _run_events_configuration=None, _run_events_reader=None,
+               _v4_turns_engine=None, _v4_turns_auth_checker=None, _v4_turns_scope_resolver=None):
     if os.environ.get("CJ_ENV") != "local":
         raise RuntimeError("CJ_ENV must explicitly be local; other environments are not configured")
     # Load the required native solver before creating/serving the API. Fail-fast
@@ -48,7 +49,8 @@ def create_app(*, _message_boundary=None, _max_body_bytes=None, _history_configu
             response = JSONResponse(error_body(request.state.request_id, "INTERNAL_ERROR", "internal",
                                                "Request failed", "请求失败"), status_code=500)
         response.headers["X-Request-ID"] = request.state.request_id
-        response.headers["Cache-Control"] = "no-store"
+        if "no-store" not in (response.headers.get("Cache-Control") or ""):
+            response.headers["Cache-Control"] = "no-store"
         return response
 
     @app.exception_handler(HTTPException)
@@ -100,4 +102,12 @@ def create_app(*, _message_boundary=None, _max_body_bytes=None, _history_configu
     events_reader = _run_display_reader if _run_events_reader is None else _run_events_reader
     register_run_events_route(app, events_reader, _run_display_configuration, _run_events_configuration,
                               travel_reader=_run_display_reader,legacy_reader=_run_display_reader)
+    from .lio_v4_turns import register_v2_turns_routes
+    register_v2_turns_routes(
+        app,
+        _v4_turns_engine,
+        auth_checker=_v4_turns_auth_checker,
+        message_boundary=_message_boundary,
+        scope_resolver=_v4_turns_scope_resolver,
+    )
     return app

@@ -47,9 +47,11 @@ import time
 from typing import Any, Callable, Iterable, Iterator, Literal, Mapping, Protocol
 from uuid import uuid4
 
-from fastapi import APIRouter, Header, Query, Request
+from fastapi import APIRouter, FastAPI, Header, Query, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, ValidationError, field_validator, model_validator
+from starlette.concurrency import run_in_threadpool
 
 FocusMode = Literal['preview', 'append', 'replace', 'inspect', 'compare', 'edit', 'clarify', 'help']
 TurnEventType = Literal['status', 'verified_block', 'proposal', 'receipt', 'end', 'stop']
@@ -116,6 +118,16 @@ class PermitReentrancyError(TurnEngineError):
 
 class ServiceGateClosedError(TurnEngineError):
     """Restore fence / pin verification failed; serving traffic is fail-closed (Case #23)."""
+
+
+class AuthResolutionError(TurnEngineError):
+    """Authenticated scope resolution failure with exact fail-closed HTTP mapping (401/403/503)."""
+
+    def __init__(self, status_code: int, code: str, message: str) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+        self.code = code
+        self.message = message
 
 
 # ---------------------------------------------------------------------------
@@ -300,7 +312,7 @@ class TurnEventsReplayResponse(BaseModel):
 
 
 class TurnSnapshotResponse(BaseModel):
-    """Authorized snapshot fallback returned after 410 Gone cursor expiry."""
+    """Authorized snapshot fallback returned after 410 Gone cursor expiry or UNKNOWN action reconciliation."""
     model_config = ConfigDict(extra='forbid')
 
     turn_id: str
@@ -311,6 +323,7 @@ class TurnSnapshotResponse(BaseModel):
     memory_epoch: int | None
     events: list[TurnWireEvent]
     timing: TurnTimingBreakdown
+    action_reconciliation: dict[str, Any] | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -1333,8 +1346,14 @@ class V4TurnEngine:
                 timing=timing,
             )
 
-    def authorized_snapshot(self, scope: str, turn_id: str) -> TurnSnapshotResponse:
-        """Return a freshly fence-authorized snapshot for clients recovering from 410 Gone."""
+    def authorized_snapshot(
+        self,
+        scope: str,
+        turn_id: str,
+        *,
+        action_id: str | None = None,
+    ) -> TurnSnapshotResponse:
+        """Return a freshly fence-authorized snapshot for clients recovering from 410 Gone or UNKNOWN action."""
         scope = self._require_scope(scope)
         with self._lock:
             rt = self._turns.get(turn_id)
@@ -1347,9 +1366,32 @@ class V4TurnEngine:
                 retained = [ev for ev in rt.events if ev.seq >= rt.min_retained_seq]
                 last_seq = rt.events[-1].seq if rt.events else 0
                 status = rt.status
+                terminal = rt.terminal_emitted
                 timing = rt.build_timing()
                 binding = rt.binding
             wire_events = [self._project_event_under_fence(scope, ev, snap) for ev in retained]
+            reconciliation: dict[str, Any] | None = None
+            if action_id:
+                matched = None
+                for ev in reversed(wire_events):
+                    if ev.event_type == 'receipt' and ev.payload is not None and ev.payload.get('action_id') == action_id:
+                        matched = ev
+                        break
+                if matched is not None and matched.payload is not None:
+                    reconciliation = {
+                        'action_id': action_id,
+                        'found': True,
+                        'outcome': matched.payload.get('outcome'),
+                        'redacted': matched.redacted,
+                        'seq': matched.seq,
+                        'receipt': copy.deepcopy(matched.payload),
+                    }
+                else:
+                    reconciliation = {
+                        'action_id': action_id,
+                        'found': False,
+                        'outcome': 'not_found' if terminal else 'pending',
+                    }
             return TurnSnapshotResponse(
                 turn_id=binding.turn_id,
                 run_ref=binding.run_ref,
@@ -1359,6 +1401,7 @@ class V4TurnEngine:
                 memory_epoch=snap.memory_epoch,
                 events=wire_events,
                 timing=timing,
+                action_reconciliation=reconciliation,
             )
 
 
@@ -1402,6 +1445,72 @@ def _default_scope_resolver(request: Request) -> str | None:
     return None
 
 
+MAX_V2_TURN_BODY_BYTES = 65536
+
+
+def create_admission_scope_resolver(
+    checker: Any,
+    *,
+    scope_mapper: Callable[[Any], str] | None = None,
+) -> ScopeResolver:
+    """Reuse `cj_api`'s canonical `AdmissionChecker` + `_token(request)` to resolve `account_scope`.
+
+    IRON SECURITY RULE:
+    - Extracts ONLY a single signed `Authorization: Bearer <token>` header via `message_routes._token`.
+    - NEVER reads or trusts client-supplied `X-CJ-Account-Scope`, query params, or request body scope fields.
+    - Maps `IDENTITY_INVALID` -> 401, non-invited/retired -> 403, `UNKNOWN` -> 503 fail-closed.
+    """
+    from cj_auth.interfaces import AdmissionReason, AdmissionStatus
+    from .message_routes import _token
+
+    if scope_mapper is None:
+        from .local_app import scope_for
+        mapper: Callable[[Any], str] = lambda principal: scope_for(principal.issuer, principal.subject)
+    else:
+        mapper = scope_mapper
+
+    def _resolve(request: Request) -> str | None:
+        token = _token(request)
+        if token is None:
+            raise AuthResolutionError(401, 'ACCESS_DENIED', 'Authenticated bearer token required.')
+        try:
+            decision = checker.check(token)
+        except Exception as exc:
+            raise AuthResolutionError(503, 'ACCESS_UNKNOWN', 'Authentication check unavailable.') from exc
+        if decision.status is AdmissionStatus.ALLOWED and decision.principal is not None:
+            account_scope = mapper(decision.principal)
+            if not isinstance(account_scope, str) or not account_scope.strip():
+                raise AuthResolutionError(503, 'ACCESS_UNKNOWN', 'Resolved account scope invalid.')
+            request.state.account_scope = account_scope.strip()
+            request.state.principal = decision.principal
+            return account_scope.strip()
+        if decision.status is AdmissionStatus.DENIED:
+            status = 401 if decision.reason is AdmissionReason.IDENTITY_INVALID else 403
+            raise AuthResolutionError(status, 'ACCESS_DENIED', 'Access denied.')
+        raise AuthResolutionError(503, 'ACCESS_UNKNOWN', 'Authentication state unknown.')
+
+    return _resolve
+
+
+def _resolve_request_scope(request: Request, scope_resolver: ScopeResolver) -> str:
+    scope = scope_resolver(request)
+    if not scope or not isinstance(scope, str) or not scope.strip():
+        raise AuthResolutionError(401, 'ACCESS_DENIED', 'Authenticated account scope required.')
+    return scope.strip()
+
+
+def _parse_json_no_duplicates(raw: bytes) -> Any:
+    def _reject_dups(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        for k, v in pairs:
+            if k in out:
+                raise ValueError(f'duplicate JSON key: {k!r}')
+            out[k] = v
+        return out
+
+    return json.loads(raw.decode('utf-8'), object_pairs_hook=_reject_dups)
+
+
 def _v2_error(status_code: int, code: str, message: str, *, extra: Mapping[str, Any] | None = None) -> JSONResponse:
     body: dict[str, Any] = {'error': {'code': code, 'message': message}}
     if extra:
@@ -1409,25 +1518,49 @@ def _v2_error(status_code: int, code: str, message: str, *, extra: Mapping[str, 
     return JSONResponse(status_code=status_code, content=body, headers={'Cache-Control': 'no-store'})
 
 
-def create_v2_turns_router(
-    engine: V4TurnEngine,
+def _mount_v2_turn_handlers(
+    target: Any,
+    engine: Any,
     *,
-    scope_resolver: ScopeResolver = _default_scope_resolver,
-) -> APIRouter:
-    """Build a standalone FastAPI `APIRouter` for `/v2/turns` & `/v2/turns/{turn_id}/events`.
+    scope_resolver: ScopeResolver,
+    path_prefix: str,
+) -> None:
+    """Attach `/v2/turns`, `/v2/turns/{turn_id}/events`, and `/v2/turns/{turn_id}/snapshot` handlers."""
 
-    P0-3: Endpoints are plain synchronous `def` handlers so Starlette dispatches them onto AnyIO's
-    worker threadpool, ensuring blocking permit waits NEVER freeze the process asyncio event loop.
-    """
-    router = APIRouter(prefix='/v2', tags=['v2-turns'])
-
-    @router.post('/turns', response_model=TurnCreateResponse)
-    def post_v2_turns(request: Request, body: TurnCreateRequest) -> Any:
-        scope = scope_resolver(request)
-        if not scope:
-            return _v2_error(401, 'ACCESS_DENIED', 'Authenticated account scope required.')
+    @target.post(f'{path_prefix}/turns', response_model=TurnCreateResponse)
+    async def post_v2_turns(request: Request) -> Any:
+        if engine is None:
+            return _v2_error(503, 'V2_TURNS_UNAVAILABLE', 'v2 turns engine is not configured.')
         try:
-            resp = engine.create_turn(scope, body)
+            scope = await run_in_threadpool(_resolve_request_scope, request, scope_resolver)
+        except AuthResolutionError as exc:
+            return _v2_error(exc.status_code, exc.code, exc.message)
+
+        media_headers = request.headers.getlist('content-type')
+        media = (media_headers[0] if len(media_headers) == 1 else ('application/json' if not media_headers else '')).split(';', 1)[0].strip().lower()
+        encoding = (request.headers.get('content-encoding') or 'identity').strip().lower()
+        if media not in ('application/json', 'application/octet-stream') or encoding != 'identity':
+            return _v2_error(415, 'UNSUPPORTED_MEDIA_TYPE', 'application/json or application/octet-stream with identity encoding required.')
+
+        chunks: list[bytes] = []
+        total = 0
+        async for chunk in request.stream():
+            total += len(chunk)
+            if total > MAX_V2_TURN_BODY_BYTES:
+                return _v2_error(413, 'BODY_TOO_LARGE', 'Request body exceeds maximum size.')
+            chunks.append(chunk)
+        raw = b''.join(chunks)
+        try:
+            parsed = _parse_json_no_duplicates(raw)
+        except (UnicodeError, ValueError, RecursionError):
+            raise RequestValidationError([{'loc': ('body',), 'msg': 'invalid JSON body', 'type': 'json_invalid'}])
+        try:
+            body = TurnCreateRequest.model_validate(parsed)
+        except ValidationError as exc:
+            raise RequestValidationError(exc.errors())
+
+        try:
+            resp = await run_in_threadpool(engine.create_turn, scope, body)
         except RequestIdConflictError:
             return _v2_error(
                 409,
@@ -1440,33 +1573,42 @@ def create_v2_turns_router(
                 'FOCUS_REVISION_CONFLICT',
                 'Immutable focus frame conflict for view revision.',
             )
+        except TurnAccessDeniedError:
+            return _v2_error(403, 'ACCESS_DENIED', 'Referenced scope or journey unavailable.')
+        except ValueError:
+            raise RequestValidationError([{'loc': ('body',), 'msg': 'invalid turn parameters', 'type': 'value_error'}])
         except PermitTimeoutError:
             return _v2_error(503, 'PERMIT_TIMEOUT', 'Dispatch permit busy; retry shortly.')
         except ServiceGateClosedError:
             return _v2_error(503, 'SERVICE_FAIL_CLOSED', 'Service closed pending fence/pin reconciliation.')
+        except ScopeRequiredError:
+            return _v2_error(503, 'SCOPE_BINDING_FAILED', 'Runtime scope binding invariant failed.')
         return JSONResponse(
             status_code=200,
             content=resp.model_dump(mode='json'),
             headers={'Cache-Control': 'no-store'},
         )
 
-    @router.get('/turns/{turn_id}/events')
-    def get_v2_turn_events(
+    @target.get(f'{path_prefix}/turns/{{turn_id}}/events')
+    async def get_v2_turn_events(
         request: Request,
         turn_id: str,
         after_seq: int | None = Query(default=None, ge=0),
         last_event_id: str | None = Header(default=None, alias='Last-Event-ID'),
     ) -> Any:
-        scope = scope_resolver(request)
-        if not scope:
-            return _v2_error(401, 'ACCESS_DENIED', 'Authenticated account scope required.')
+        if engine is None:
+            return _v2_error(503, 'V2_TURNS_UNAVAILABLE', 'v2 turns engine is not configured.')
+        try:
+            scope = await run_in_threadpool(_resolve_request_scope, request, scope_resolver)
+        except AuthResolutionError as exc:
+            return _v2_error(exc.status_code, exc.code, exc.message)
         try:
             effective_after = after_seq if after_seq is not None else parse_last_event_id(last_event_id)
         except ValueError:
             return _v2_error(400, 'INVALID_CURSOR', 'Invalid Last-Event-ID or after_seq cursor.')
 
         try:
-            replay = engine.replay_events(scope, turn_id, after_seq=effective_after)
+            replay = await run_in_threadpool(lambda: engine.replay_events(scope, turn_id, after_seq=effective_after))
         except TurnAccessDeniedError:
             # Uniform 404 prevents cross-tenant existence oracle (Case #22)
             return _v2_error(404, 'TURN_NOT_FOUND', 'Turn not found.')
@@ -1485,6 +1627,8 @@ def create_v2_turns_router(
             return _v2_error(503, 'PERMIT_TIMEOUT', 'Dispatch permit busy; retry shortly.')
         except ServiceGateClosedError:
             return _v2_error(503, 'SERVICE_FAIL_CLOSED', 'Service closed pending fence/pin reconciliation.')
+        except ScopeRequiredError:
+            return _v2_error(503, 'SCOPE_BINDING_FAILED', 'Runtime scope binding invariant failed.')
 
         accept = (request.headers.get('accept') or '').casefold()
         if 'text/event-stream' in accept:
@@ -1508,23 +1652,79 @@ def create_v2_turns_router(
             headers={'Cache-Control': 'no-store'},
         )
 
-    @router.get('/turns/{turn_id}/snapshot', response_model=TurnSnapshotResponse)
-    def get_v2_turn_snapshot(request: Request, turn_id: str) -> Any:
-        scope = scope_resolver(request)
-        if not scope:
-            return _v2_error(401, 'ACCESS_DENIED', 'Authenticated account scope required.')
+    @target.get(f'{path_prefix}/turns/{{turn_id}}/snapshot', response_model=TurnSnapshotResponse)
+    async def get_v2_turn_snapshot(
+        request: Request,
+        turn_id: str,
+        action_id: str | None = Query(default=None, min_length=1, max_length=128),
+    ) -> Any:
+        if engine is None:
+            return _v2_error(503, 'V2_TURNS_UNAVAILABLE', 'v2 turns engine is not configured.')
         try:
-            snap = engine.authorized_snapshot(scope, turn_id)
+            scope = await run_in_threadpool(_resolve_request_scope, request, scope_resolver)
+        except AuthResolutionError as exc:
+            return _v2_error(exc.status_code, exc.code, exc.message)
+        try:
+            snap = await run_in_threadpool(lambda: engine.authorized_snapshot(scope, turn_id, action_id=action_id))
         except TurnAccessDeniedError:
             return _v2_error(404, 'TURN_NOT_FOUND', 'Turn not found.')
         except PermitTimeoutError:
             return _v2_error(503, 'PERMIT_TIMEOUT', 'Dispatch permit busy; retry shortly.')
         except ServiceGateClosedError:
             return _v2_error(503, 'SERVICE_FAIL_CLOSED', 'Service closed pending fence/pin reconciliation.')
+        except ScopeRequiredError:
+            return _v2_error(503, 'SCOPE_BINDING_FAILED', 'Runtime scope binding invariant failed.')
         return JSONResponse(
             status_code=200,
             content=snap.model_dump(mode='json'),
             headers={'Cache-Control': 'no-store'},
         )
 
+
+def create_v2_turns_router(
+    engine: Any,
+    *,
+    scope_resolver: ScopeResolver = _default_scope_resolver,
+) -> APIRouter:
+    """Build a standalone FastAPI `APIRouter` for `/v2/turns`, `/events` & `/snapshot`.
+
+    Compatible with both `V4TurnEngine` and PG-backed `PgV4TurnStore`. All auth/permit/storage work
+    runs in Starlette's worker threadpool (`run_in_threadpool`), so blocking permits or PG I/O NEVER
+    freeze the process asyncio event loop (P0-3).
+    """
+    router = APIRouter(prefix='/v2', tags=['v2-turns'])
+    _mount_v2_turn_handlers(router, engine, scope_resolver=scope_resolver, path_prefix='')
     return router
+
+
+def register_v2_turns_routes(
+    app: FastAPI,
+    engine: Any = None,
+    *,
+    auth_checker: Any = None,
+    message_boundary: Any = None,
+    scope_resolver: ScopeResolver | None = None,
+    scope_mapper: Callable[[Any], str] | None = None,
+) -> None:
+    """Mount `/v2/turns`, `/v2/turns/{turn_id}/events`, and `/v2/turns/{turn_id}/snapshot` directly on `app`.
+
+    Registers routes directly via `@app.post`/`@app.get` (consistent with every other `cj_api` route
+    registrar so `app.routes` contains flat `APIRoute` entries with `.path`).
+
+    Authentication resolution precedence (strictly fail-closed, never trusts unsigned client headers):
+    1. Explicit `auth_checker` (canonical `cj_auth.admission.AdmissionChecker`) -> `create_admission_scope_resolver`.
+    2. Reused `message_boundary.checker` (from `cj_api`'s composed MESSAGE boundary).
+    3. Explicit `scope_resolver` callable (if explicitly injected by host).
+    4. Default `_default_scope_resolver` (`request.state.account_scope` only; rejects `X-CJ-Account-Scope`).
+    """
+    checker = auth_checker if auth_checker is not None else getattr(message_boundary, 'checker', None)
+    if checker is not None:
+        effective_resolver = create_admission_scope_resolver(checker, scope_mapper=scope_mapper)
+    elif scope_resolver is not None:
+        if not callable(scope_resolver):
+            raise ValueError('scope_resolver must be callable')
+        effective_resolver = scope_resolver
+    else:
+        effective_resolver = _default_scope_resolver
+
+    _mount_v2_turn_handlers(app, engine, scope_resolver=effective_resolver, path_prefix='/v2')

@@ -1278,6 +1278,14 @@ def group_v4_focus_schema_rls():
 GROUPS.update(v4_focus_schema_rls=group_v4_focus_schema_rls)
 
 
+def group_lio_v4_pg_integration():
+    """#2969 (Build 109 Phase 1 Integration): real PG 17.11 E2E integration of 0082..0084, lio_v4 barriers/permits/privacy & /v2/turns."""
+    return script('backend/cj_api/tests/lio_v4_pg_integration_pg.py')
+
+
+GROUPS.update(lio_v4_pg_integration=group_lio_v4_pg_integration)
+
+
 # CI minutes per group: median of ci runs 51124383276, 51136162874 and 51209584425 on
 # 2026-12-22/2026-12-23 (ubuntu-latest, eatmydata, two lanes per runner; all 148 groups measured).
 # Groups under 0.15 minutes (including migrations at 0.04m) stay on DEFAULT_MINUTES = 0.1.
