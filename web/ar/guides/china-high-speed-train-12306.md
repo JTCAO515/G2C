@@ -3,7 +3,7 @@
 > احجز بجواز سفرك عبر 12306 الإنجليزي، والتزم بحد 20 كجم / 130 سم وتعرّف على إجراءات ويست كولون.
 
 - Canonical HTML: https://go2china.space/ar/guides/china-high-speed-train-12306
-- آخر تحقق: 2026-12-23
+- آخر تحقق: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -32,7 +32,7 @@
 | قطار تقليدي | 20 / 10 / 35 كجم | 160 سم (المطولة 200 سم) | قواعد الأمتعة القياسية |
 | خط هونغ كونغ West Kowloon | 20 / 10 / 35 كجم | 130 سم | دون شحن أمتعة؛ 20 يوان/كجم زائد |
 
-_حدود 12306 الرسمية (2026-12-07)_
+_حدود 12306 الرسمية (2026-12-26)_
 
 ## أداة تفاعلية مجانية
 

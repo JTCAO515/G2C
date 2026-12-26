@@ -3,7 +3,7 @@
 > 12306 영문 웹·앱에서 여권 인증 후 바로 예매할 수 있으며, 무료 수하물은 성인 20kg·삼면 합 130cm 이내입니다.
 
 - Canonical HTML: https://go2china.space/ko/guides/china-high-speed-train-12306
-- 최종 확인일: 2026-12-23
+- 최종 확인일: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -36,7 +36,7 @@
 | 일반 열차 | 20kg / 10kg / 35kg | 160cm (막대형 200cm) | 일반 수하물 규정 |
 | 홍콩 서구룡 직통 | 20kg / 10kg / 35kg | 130cm | 수하물 위탁 불가 · 초과 20위안/kg |
 
-_12306 공식 수하물 기준 (확인일: 2026-12-07)_
+_12306 공식 수하물 기준 (확인일: 2026-12-26)_
 
 ## 홍콩행 고속철도 출입국 심사는 어디서 받나요?
 

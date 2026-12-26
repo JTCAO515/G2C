@@ -2,6 +2,7 @@
 from datetime import date, timedelta
 import importlib.util
 from pathlib import Path
+import re
 
 import pytest
 
@@ -88,8 +89,8 @@ def test_bad_arguments_fail_closed(call):
     lambda raw: raw.replace(b'"g2c-travel-knowledge.1"', b'"g2c-travel-knowledge.2"', 1),
     lambda raw: raw.replace(b'{', b'{"version": "g2c-travel-knowledge.1", ', 1),  # duplicate key
     lambda raw: raw.replace(b'"checked_on": "', b'"checked_on": "x', 1),
-    lambda raw: raw.replace(b'"expires_on": "2027-01-06"', b'"expires_on": "2026-12-01"', 1),
-    lambda raw: raw.replace(b'"expires_on": "2027-01-06"', b'"expires_on": "2027-06-01"', 1),
+    lambda raw: re.sub(rb'"expires_on": "\d{4}-\d{2}-\d{2}"', b'"expires_on": "2026-12-01"', raw, count=1),
+    lambda raw: re.sub(rb'"expires_on": "\d{4}-\d{2}-\d{2}"', b'"expires_on": "2027-06-01"', raw, count=1),
     lambda raw: raw.replace(b'"topic": "', b'"topic": "x', 1),
     lambda raw: raw.replace(b'"source_urls": [', b'"source_urls": ["http://www.gov.cn/a", ', 1),
     lambda raw: raw.replace(b'"source_urls": [', b'"source_urls": ["https://www.gov.cn/", ', 1),

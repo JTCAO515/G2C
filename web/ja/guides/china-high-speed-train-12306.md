@@ -3,7 +3,7 @@
 > 12306公式英語サイト／アプリでパスポート予約ができ、無料手荷物は大人20kg・3辺合計130cmまで。香港直通列車は西九龍駅でまとめて出入国審査を行います。
 
 - Canonical HTML: https://go2china.space/ja/guides/china-high-speed-train-12306
-- 最終確認日: 2026-12-23
+- 最終確認日: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -36,7 +36,7 @@
 | 在来線列車 | 20kg / 10kg / 35kg | 160cm（棒状200cm） | 通常鉄道規定 |
 | 香港西九龍 直通列車 | 20kg / 10kg / 35kg | 130cm | 預け入れ不可・超過20元/kg |
 
-_12306公式 手荷物上限（確認日: 2026-12-07）_
+_12306公式 手荷物上限（確認日: 2026-12-26）_
 
 ## 香港直通新幹線の出入国審査はどこで行いますか？
 

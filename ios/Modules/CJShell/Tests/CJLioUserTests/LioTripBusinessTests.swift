@@ -154,8 +154,8 @@ struct LioTripBusinessTests {
         let list = LioTripChecklist(Self.input(Self.profile(purpose: .business), business: guide))
         let topics: [LioTripBusinessTask.Item: String] = [.registration: "trade_fair_registration", .visa: "visa_channel",
                                                           .venue: "venue_transport"]
-        // Each entry's own review day: the pre-registration and visa entries were re-checked on 7 Dec (content A and B), the venue one on 26 Nov.
-        let checkedText: [LioTripBusinessTask.Item: String] = [.registration: "核对于 12月7日", .visa: "核对于 12月7日",
+        // Each entry's own review day: the pre-registration and visa entries were re-checked on 26 Dec (batch 2, #3653), the venue one on 26 Nov.
+        let checkedText: [LioTripBusinessTask.Item: String] = [.registration: "核对于 12月26日", .visa: "核对于 12月26日",
                                                               .venue: "核对于 11月26日"]
         for (item, topic) in topics {
             let entry = try #require(guide.catalogue.entry(topic: topic))
@@ -204,7 +204,9 @@ struct LioTripBusinessTests {
                                                      now: registration.expiresOn.start(in: Self.shanghai),
                                                      timeZone: Self.losAngeles))
         #expect(try Self.task(.registration, losAngeles).source?.officialOnly == true)
-        let visaDue = LioTripChecklist(Self.input(Self.profile(purpose: .business), business: guide, now: Self.at("2027-01-06 09:00")))
+        let visa = try #require(guide.catalogue.entry(topic: "visa_channel"))
+        let visaDue = LioTripChecklist(Self.input(Self.profile(purpose: .business), business: guide,
+                                                  now: visa.expiresOn.start(in: Self.shanghai)))
         #expect(try Self.task(.visa, visaDue).text == nil)
     }
 

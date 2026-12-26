@@ -3,7 +3,7 @@
 > Réservez directement sur 12306 en anglais avec votre passeport, respectez le plafond de 20 kg / 130 cm et comprenez le contrôle à West Kowloon.
 
 - Canonical HTML: https://go2china.space/fr/guides/china-high-speed-train-12306
-- Dernière vérification: 2026-12-23
+- Dernière vérification: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -36,7 +36,7 @@ Fauteuils roulants pliants et poussettes pliantes voyagent gratuitement hors fra
 | Train classique | 20 kg / 10 kg / 35 kg | 160 cm (objets longs 200 cm) | Règles ferroviaires standard |
 | Transfrontalier HK West Kowloon | 20 kg / 10 kg / 35 kg | 130 cm | Pas d’enregistrement ; 20 RMB/kg excédent |
 
-_Franchises bagages vérifiées (vérifié le 2026-12-07)_
+_Franchises bagages vérifiées (vérifié le 2026-12-26)_
 
 ## Où se passe l’immigration vers Hong Kong ?
 

@@ -248,7 +248,10 @@ class Business(unittest.TestCase):
             self.assertEqual(blocks.business_blocks('广交会怎么预登记', 'zh', today=date(2027, 6, 1)), [])
 
 
-TRAVEL_DAY = date(2026, 12, 8)
+TRAVEL_CATALOGUE = blocks.travel.load_catalogue()['entries']
+TRAVEL_DAY = max(date.fromisoformat(entry['checked_on']) for entry in TRAVEL_CATALOGUE)
+TRAVEL_CHECKED = {entry['id']: entry['checked_on'] for entry in TRAVEL_CATALOGUE}
+TRAVEL_EXPIRES = {entry['id']: date.fromisoformat(entry['expires_on']) for entry in TRAVEL_CATALOGUE}
 
 
 class Travel(unittest.TestCase):
@@ -301,8 +304,7 @@ class Travel(unittest.TestCase):
                 found = blocks.travel_blocks(question, locale, today=TRAVEL_DAY)
                 self.assertIn(key, [block.key for block in found])
                 block = next(block for block in found if block.key == key)
-                # each card's own check day: the tax-refund and stay-period cards were re-read on 8 Dec (#2526)
-                checked = {'travel.departure-tax-refund': '2026-12-08', 'travel.visa-free-stay-periods': '2026-12-08'}.get(key, '2026-12-07')
+                checked = TRAVEL_CHECKED[key]
                 self.assertRegex(block.text, r'G2C checked (this source|these sources) on ' + checked + r'; next G2C review by \d{4}-\d{2}-\d{2}\.')
                 self.assertNotIn('Checked on', block.text)
                 self.assertTrue(block.sources and all(url.startswith('https://') for _, _, url in block.sources))
@@ -344,8 +346,8 @@ class Travel(unittest.TestCase):
                 self.assertEqual(self.keys(question, locale), ['travel.visa-free-stay-periods'])
 
     def test_a_card_past_its_review_date_is_left_out(self):
-        self.assertEqual(self.keys('免签能待多久？', today=date(2027, 1, 7)), [])
-        self.assertEqual(self.keys('高铁行李能带多重？', today=date(2027, 1, 6)), [])
+        self.assertEqual(self.keys('免签能待多久？', today=TRAVEL_EXPIRES['travel.visa-free-stay-periods']), [])
+        self.assertEqual(self.keys('高铁行李能带多重？', today=TRAVEL_EXPIRES['travel.rail-luggage']), [])
 
     def test_collect_adds_travel_cards_after_attraction_blocks_up_to_three(self):
         found = blocks.collect('北京故宫要预约吗？坐高铁带行李去香港在哪里过关，离境退税怎么办？', 'zh', today=TRAVEL_DAY)

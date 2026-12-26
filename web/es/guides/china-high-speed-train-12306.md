@@ -3,7 +3,7 @@
 > Reserva con tu pasaporte en 12306, respeta 20 kg / 130 cm de equipaje y conoce el cruce conjunto de West Kowloon.
 
 - Canonical HTML: https://go2china.space/es/guides/china-high-speed-train-12306
-- Última verificación: 2026-12-23
+- Última verificación: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -32,7 +32,7 @@ Sillas de ruedas plegables y carritos plegables no cuentan contra la franquicia.
 | Tren convencional | 20 kg / 10 kg / 35 kg | 160 cm (varas 200 cm) | Normativa ferroviaria estándar |
 | Transfronterizo HK West Kowloon | 20 kg / 10 kg / 35 kg | 130 cm | Sin facturación; 20 RMB/kg exceso |
 
-_Franquicias ferroviarias oficiales (2026-12-07)_
+_Franquicias ferroviarias oficiales (2026-12-26)_
 
 ## ¿Dónde se pasa inmigración hacia Hong Kong?
 

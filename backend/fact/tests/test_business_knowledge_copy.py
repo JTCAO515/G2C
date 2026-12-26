@@ -91,11 +91,13 @@ def test_the_server_reads_what_the_validator_accepts():
 
 def test_entries_by_topic_carry_official_sources_and_check_day():
     doc = load_catalogue()
-    today = checked_day(doc)
+    by_entry_topic = {entry['topic']: date.fromisoformat(entry['checked_on']) for entry in doc['entries']}
     for topic in ('trade_fair_registration', 'venue_transport', 'visa_channel'):
-        entries = by_topic(doc, topic, today=today)
+        day = by_entry_topic[topic]
+        entries = by_topic(doc, topic, today=day)
         assert [entry['topic'] for entry in entries] == [topic], topic
-        assert entries[0]['source_urls'] and entries[0]['checked_on'] <= today.isoformat()
+        assert entries[0]['source_urls'] and entries[0]['checked_on'] <= day.isoformat()
+    today = checked_day(doc)
     # Fair payment has no S1 source yet (#1759), so the topic exists but nothing official is returned.
     assert by_topic(doc, 'business_payment', today=today) == []
     assert by_id(doc, 'business.guangzhou.visa-channel', today=today)['topic'] == 'visa_channel'

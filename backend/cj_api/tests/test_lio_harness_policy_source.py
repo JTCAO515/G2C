@@ -11,7 +11,7 @@ from cj_api.lio_harness.testing import ports
 from cj_fact.arrival import load_rules
 from test_lio_rich_show_row import SPLIT, row
 
-DAY = date(2026, 12, 12)
+DAY = date(2026, 12, 26)
 URL = 'https://wb.beijing.gov.cn/en/express/202512/t20251231_4383257.html'
 
 
@@ -34,7 +34,7 @@ class PolicySource(unittest.TestCase):
                 self.assertEqual((reply.sources[0].key, reply.sources[0].url), ('entry-card:0', URL))
                 effect = cards.effect(reply.cards)
                 expected = dict(kind='source', url=URL, title=title, publisher=publisher,
-                                published_on='2025-12-31', observed_at='2026-12-12')
+                                published_on='2025-12-31', observed_at='2026-12-26')
                 with patch.dict('os.environ', CJ_LIO_ANSWER_RICH='on'):
                     self.assertEqual(row('rich2', effect, text=reply.text)['rich']['show'],
                                      dict(version='cards.1', cards=[expected]))
@@ -124,9 +124,9 @@ class PolicySource(unittest.TestCase):
                     self.assertEqual((missing.text, missing.cards), (text, ()))
 
     def test_review_window_and_official_fallback(self):
-        self.assertEqual(answer(today=date(2026, 12, 11)).cards, ())
-        self.assertEqual(len(answer(today=date(2027, 1, 7)).cards), 1)
-        expired = answer(today=date(2027, 1, 8), draft='Please check the official sources.')
+        self.assertEqual(answer(today=date(2026, 12, 25)).cards, ())
+        self.assertEqual(len(answer(today=date(2027, 1, 24)).cards), 1)
+        expired = answer(today=date(2027, 1, 25), draft='Please check the official sources.')
         self.assertEqual(expired.cards, ())
         self.assertTrue(expired.sources)
         self.assertTrue(all(s.key.startswith('entry-official:') for s in expired.sources))

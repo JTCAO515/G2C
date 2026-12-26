@@ -3,7 +3,7 @@
 > Comprueba si tu pasaporte califica para 30 días sin visado (50 países) o tránsito 240h (57 países) y evita webs falsas de pago.
 
 - Canonical HTML: https://go2china.space/es/guides/china-visa-free-240-hour-transit
-- Última verificación: 2026-12-10
+- Última verificación: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -32,7 +32,7 @@ Son políticas separadas y no pueden sumarse entre sí por cuenta propia.
 | Exención unilateral (Brunéi) | 1 (sin fecha de fin) | 30 días / entrada | Día siguiente | No indicado en el aviso | No |
 | Tránsito sin visado 240h | 57 (EE. UU., Singapur, México…) | 240 horas (10 días) | 00:00 día siguiente | 24 provincias / 65 puertos (6 limitadas a ciudades) | Sí — confirmado |
 
-_Comparación oficial (2026-12-09)_
+_Comparación oficial (2026-12-26)_
 
 ## ¿Qué errores impiden usar el tránsito de 240 horas?
 

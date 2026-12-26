@@ -58,7 +58,7 @@ Non. Aucun billet jour même n’est vendu et aucun agent tiers n’est autoris�
 
 ### Quelle est la jauge quotidienne à Xi’an et Chengdu ?
 
-65 000 visiteurs par jour pour l’Armée de terre cuite et 85 000 par jour pour la Base des pandas de Chengdu.
+65 000 visiteurs par jour pour l’Armée de terre cuite et 80 000 par jour pour la Base des pandas de Chengdu.
 
 ### Y a-t-il des pénalités en cas d’absence (no-show) ?
 

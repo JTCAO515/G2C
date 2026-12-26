@@ -82,17 +82,20 @@ def test_fee_scope_and_no_grace_in_tool_result(locale, terms):
 @pytest.mark.parametrize('locale', ['zh', 'en'])
 @pytest.mark.parametrize('query', [{'topic': 'payment'}, {'topic': 'payment', 'city': 'Beijing'}])
 def test_each_payment_source_uses_its_own_review_day_and_never_a_future_one(locale, query):
-    old = date(2026, 12, 7)
+    by_id = {row['id']: date.fromisoformat(row['checked_on'])
+             for row in json.loads((DIRECTORY / 'mainland-basics.json').read_text())}
     expected = {
-        'payment.mainland-payment-options': (old, ['https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html']),
+        'payment.mainland-payment-options': (by_id['visitor.mainland.payment-options'],
+                                             ['https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html']),
         KEY: (CHECKED, [GUIDE, RULE, AGREEMENT]),
-        'payment.mainland-currency-exchange': (old, [GUIDE]),
+        'payment.mainland-currency-exchange': (by_id['visitor.mainland.currency-exchange'], [GUIDE]),
     }
+    earliest = min(checked for checked, _ in expected.values())
     # Rewind after reading the newest review: a cached catalogue must still respect each query day.
-    for day in (CHECKED, CHECKED - timedelta(days=1), date(2026, 12, 9), old, old - timedelta(days=1)):
+    for day in (CHECKED, CHECKED - timedelta(days=1), date(2026, 12, 9), earliest, earliest - timedelta(days=1)):
         ok, payload = card_lookup.call(query, day, locale)
         assert ok
-        if day < old:
+        if day < earliest:
             assert payload['status'] == 'not_found' and not payload['sources'] and 'cards' not in payload
             continue
         assert payload['status'] == 'found' and payload['more'] == 0

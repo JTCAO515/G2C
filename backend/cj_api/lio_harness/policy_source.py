@@ -76,14 +76,13 @@ class PolicyCardFact(FactCard):
 
 
 # F01 A8: the Beijing Foreign Affairs Office's English republication, not the NIA original.
-# Checked against the free filing channels and scam warning on 2026-12-12. A later
-# refresh of the rules must not silently extend this independent page review.
-# F01 A8 reviewed the arrival_card object at 5160afc15, including both summaries and
-# the complete source row. Renew the digest only after reviewing a changed record.
-_A8_DIGEST = '30f7e4674483edb3b11ec96f64ceaebcc4b2b60a4b298c816d777381fa8580c6'
+# Re-checked against the free filing channels and scam warning (both Beijing FAO republication and
+# NIA original c1755806) on 2026-12-26 (batch 2, #3653). A later refresh of the rules must not
+# silently extend this independent page review. Renew the digest only after reviewing a changed record.
+_A8_DIGEST = '6c45ee2d878b84209fa208b63400dd284c1033361a468adbbb31ebc634517e18'
 _PAGE = 'https://wb.beijing.gov.cn/en/express/202512/t20251231_4383257.html'
-_CHECKED = date(2026, 12, 12)
-_REVIEW = date(2027, 1, 8)
+_CHECKED = date(2026, 12, 26)
+_REVIEW = date(2027, 1, 25)
 
 
 _TITLE_MAX = next(field.max_chars for field in KINDS['source'].fields if field.name == 'title')
@@ -260,7 +259,7 @@ def entry_fact(text, sources, rules, locale, today):
     row = fact['sources'][0]
     page = None
     if (sources[0].url == _PAGE and row.get('published') == '2025-12-31'
-            and fact.get('checked_at') == '2026-12-08' and _CHECKED <= today < _REVIEW
+            and fact.get('checked_at') == '2026-12-26' and _CHECKED <= today < _REVIEW
             and sha256(compact(fact, sort_keys=True, ensure_ascii=True, allow_nan=False)).hexdigest() == _A8_DIGEST
             and row['publisher'][source_locale] == sources[0].title):
         title, publisher = (('警惕假冒外国人入境卡填报网站', '北京市人民政府外事办公室') if source_locale == 'zh' else

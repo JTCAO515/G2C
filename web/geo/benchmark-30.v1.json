@@ -168,7 +168,7 @@
       "locale": "en",
       "query": "How do foreign passport holders book Chengdu Panda Base tickets and what is the daily cap?",
       "targetUrl": "/tickets/chengdu-panda-base",
-      "expectedEntities": ["Chengdu Research Base of Giant Panda Breeding", "14 days", "85,000", "passport"],
+      "expectedEntities": ["Chengdu Research Base of Giant Panda Breeding", "14 days", "80,000", "passport"],
       "factKeys": ["chengdu.panda-base"]
     },
     {
@@ -177,7 +177,7 @@
       "locale": "fr",
       "query": "Comment réserver la Cité interdite et les grands musées de Chine avec un passeport étranger ?",
       "targetUrl": "/fr/guides/book-china-attractions-foreign-passport",
-      "expectedEntities": ["Cité interdite", "20:00", "65 000", "85 000"],
+      "expectedEntities": ["Cité interdite", "20:00", "65 000", "80 000"],
       "factKeys": ["beijing.palace-museum", "xian.qin-mausoleum-museum", "chengdu.panda-base"]
     },
     {
