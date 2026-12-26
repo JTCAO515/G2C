@@ -65,6 +65,8 @@ NOT_MODEL = {
     'backend/cj_api/lio_exploration_routes.py': 'App route (API process)',
     'backend/cj_api/lio_memory_routes.py': 'App route (API process)',
     'backend/cj_api/lio_profile_cards.py': 'profile cards shown in the App',
+    'backend/cj_api/lio_v4/dispatch_permit.py': ('outbound dispatch permit & fence gate (raw_input appears only in '
+                                                 'ExtractEnqueueRef field denylist; never reads or feeds text to a model)'),
     'backend/cj_api/local_lio_calendar_source.py': 'calendar compiler: quote checks against the current and cited originals',
     'backend/cj_api/local_lio_rich_source.py': 'plan trigger capture of the current original; no model inside',
     'backend/cj_api/local_lio_memory.py': ('R-0 earlier_originals: the pause and the one-time hint are decided by code, '
