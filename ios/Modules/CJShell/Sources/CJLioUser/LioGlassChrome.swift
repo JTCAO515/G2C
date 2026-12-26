@@ -97,15 +97,14 @@ enum LioGlassMetrics {
 /// `LioGlassPalette` (`canvasBase`, `canvasRedGlow`, `canvasVioletGlow`) differ, so switching appearance changes the
 /// colours and never where a glow is or how it moves.
 ///
-/// The movement (`Motion`): the glows drift up and down their edges, swelling and fading as they go, in turn. The red
-/// one rises, grows and fades while the violet one sinks, shrinks and brightens, then back. Red takes 9 s for a round
-/// trip, violet 11 s, so they never fall into step. With Reduce Motion, or while the app is in the background, both rest
-/// halfway, where they look like the still design. Every copy of the background reads the same clock, so a pushed
-/// page's background matches the one behind it. Drawn, not a picture, so it fits every screen size from the top of the
-/// screen to behind the home indicator.
+/// Rendered by a single CoreAnimation `CAGradientLayer` stack at 12–15 fps (no `TimelineView`, no `GeometryReader`,
+/// no SwiftUI per-frame layout). The `CADisplayLink` runs strictly on `RunLoop.Mode.default` so any scroll gesture
+/// pauses updates automatically, and `LioBackgroundPlaybackController` pauses frames while typing, scrolling, or
+/// occluded by a pushed page or modal sheet. Under Reduce Motion or `.background`, both glows settle halfway.
 struct LioAskLioBackground: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.lioBackgroundPlayback) private var playback
 
     /// Where a glow is in its movement. The offset is in fractions of the screen; opacity scales the glow's colour.
     struct Pose: Equatable {
@@ -116,6 +115,19 @@ struct LioAskLioBackground: View {
                  scale: a.scale + (b.scale - a.scale) * t, opacity: a.opacity + (b.opacity - a.opacity) * Double(t))
         }
     }
+
+    /// Radial glow stop definition (shared by animated root and static pushed/sheet backdrop).
+    struct GlowStop: Equatable {
+        let location: Double
+        let alphaFactor: CGFloat
+    }
+
+    static let glowStops: [GlowStop] = [
+        GlowStop(location: 0.0, alphaFactor: 1.0),
+        GlowStop(location: 0.36, alphaFactor: 0.50),
+        GlowStop(location: 0.68, alphaFactor: 0.12),
+        GlowStop(location: 1.0, alphaFactor: 0.0),
+    ]
 
     /// The one movement both appearances use. Each glow eases from `from` to `to` in a half cycle and back in the next.
     enum Motion {
@@ -145,60 +157,297 @@ struct LioAskLioBackground: View {
         }
     }
 
-    /// 30 fps keeps soft aurora drift silky while staying power-efficient.
-    static let frameInterval: TimeInterval = 1.0 / 30.0
+    /// 15 fps (12–15 fps range) keeps the 9 s / 11 s aurora drift silky while cutting GPU/Liquid Glass re-blur load.
+    static let frameInterval: TimeInterval = 1.0 / 15.0
 
     static func shouldPause(reduceMotion: Bool, scenePhase: ScenePhase) -> Bool {
-        // Only pause on `.background`: a brief `.inactive` (Control Center, a system alert) would jump the glows.
+        // Only rest at midpoint on Reduce Motion or `.background` so transient `.inactive` overlays never jump glows.
         reduceMotion || scenePhase == .background
     }
 
-    var body: some View {
-        let still = Self.shouldPause(reduceMotion: reduceMotion, scenePhase: scenePhase)
-        TimelineView(.animation(minimumInterval: Self.frameInterval, paused: still)) { context in
-            let time = still ? nil : context.date.timeIntervalSinceReferenceDate
-            GeometryReader { proxy in
-                ZStack {
-                    LioGlassPalette.canvasBase
-                    Self.glow(LioGlassPalette.canvasRedGlow, pose: Motion.red(at: time), anchor: Motion.redAnchor,
-                              in: proxy.size)
-                    Self.glow(LioGlassPalette.canvasVioletGlow, pose: Motion.violet(at: time),
-                              anchor: Motion.violetAnchor, in: proxy.size)
-                    LinearGradient(
-                        stops: [
-                            .init(color: LioGlassPalette.canvasAmbientTop, location: 0),
-                            .init(color: .clear, location: 0.48),
-                            .init(color: LioGlassPalette.canvasAmbientBottom, location: 1)
-                        ],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                }
-            }
-        }
-        .ignoresSafeArea()
-        .accessibilityHidden(true)
-        .allowsHitTesting(false)
+    static func shouldPause(
+        reduceMotion: Bool,
+        scenePhase: ScenePhase,
+        isTyping: Bool,
+        isOccluded: Bool
+    ) -> Bool {
+        LioBackgroundPlaybackController.shouldPause(
+            reduceMotion: reduceMotion,
+            scenePhase: scenePhase,
+            isTyping: isTyping,
+            isOccluded: isOccluded
+        )
     }
 
-    private static func glow(_ color: Color, pose: Pose, anchor: UnitPoint, in size: CGSize) -> some View {
-        let radiusX = size.width * 0.7
-        let radiusY = size.height * 0.45
-        return RadialGradient(
-            stops: [
-                .init(color: color, location: 0),
-                .init(color: color.opacity(0.50), location: 0.36),
-                .init(color: color.opacity(0.12), location: 0.68),
-                .init(color: color.opacity(0), location: 1)
-            ],
-            center: .center,
-            startRadius: .zero,
-            endRadius: radiusX * 0.7
+    var body: some View {
+        let restAtMidpoint = Self.shouldPause(reduceMotion: reduceMotion, scenePhase: scenePhase)
+        let paused = Self.shouldPause(
+            reduceMotion: reduceMotion,
+            scenePhase: scenePhase,
+            isTyping: playback?.isTyping ?? false,
+            isOccluded: playback?.isOccluded ?? false
         )
-        .frame(width: radiusX * 2, height: radiusX * 2)
-        .scaleEffect(x: pose.scale, y: pose.scale * radiusY / radiusX)
-        .opacity(pose.opacity)
-        .position(x: (anchor.x + pose.x) * size.width, y: (anchor.y + pose.y) * size.height)
+        LioAskLioCanvasRepresentable(paused: paused, restAtMidpoint: restAtMidpoint, playback: playback)
+            .ignoresSafeArea()
+            .accessibilityHidden(true)
+            .allowsHitTesting(false)
+    }
+}
+
+private struct LioAskLioCanvasRepresentable: UIViewRepresentable {
+    let paused: Bool
+    let restAtMidpoint: Bool
+    let playback: LioBackgroundPlaybackController?
+
+    func makeUIView(context: Context) -> LioAskLioCanvasUIView {
+        let view = LioAskLioCanvasUIView(animated: true)
+        view.playback = playback
+        view.updatePlayback(paused: paused, restAtMidpoint: restAtMidpoint)
+        return view
+    }
+
+    func updateUIView(_ view: LioAskLioCanvasUIView, context: Context) {
+        view.playback = playback
+        view.updatePlayback(paused: paused, restAtMidpoint: restAtMidpoint)
+    }
+}
+
+/// Pure `CALayer` / `CAGradientLayer` implementation of the Ask Lio aurora backdrop.
+/// Used once at the `LioTabContainer` root (`animated: true`, 12–15 fps `CADisplayLink` on `.default` RunLoop mode)
+/// and statically (`animated: false`, zero timers) behind pushed `NavigationStack` pages and modal sheets.
+final class LioAskLioCanvasUIView: UIView {
+    private let animated: Bool
+    weak var playback: LioBackgroundPlaybackController?
+    private let redGlowLayer = CAGradientLayer()
+    private let violetGlowLayer = CAGradientLayer()
+    private let ambientLayer = CAGradientLayer()
+
+    private let displayLinkBox = DisplayLinkBox()
+    private var isPaused = false
+    private var restAtMidpoint = false
+    private var animationClock: TimeInterval = Date.timeIntervalSinceReferenceDate
+    private var staticClockTime: TimeInterval?
+    private var lastTickTimestamp: CFTimeInterval?
+    private var lastAppliedSize: CGSize = .zero
+
+    var isDisplayLinkRunning: Bool { displayLinkBox.isRunning }
+
+    init(animated: Bool, staticClockTime: TimeInterval? = nil) {
+        self.animated = animated
+        self.staticClockTime = staticClockTime
+        super.init(frame: .zero)
+        isOpaque = true
+        clipsToBounds = true
+        isUserInteractionEnabled = false
+        isAccessibilityElement = false
+
+        configureGlowLayer(redGlowLayer)
+        configureGlowLayer(violetGlowLayer)
+        ambientLayer.type = .axial
+        ambientLayer.startPoint = CGPoint(x: 0.5, y: 0)
+        ambientLayer.endPoint = CGPoint(x: 0.5, y: 1)
+        ambientLayer.locations = [0, 0.48, 1]
+
+        layer.addSublayer(redGlowLayer)
+        layer.addSublayer(violetGlowLayer)
+        layer.addSublayer(ambientLayer)
+
+        registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (self: Self, _) in
+            self.applyColors()
+        }
+        applyColors()
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError() }
+
+    private func configureGlowLayer(_ glow: CAGradientLayer) {
+        glow.type = .radial
+        glow.startPoint = CGPoint(x: 0.5, y: 0.5)
+        glow.endPoint = CGPoint(x: 1.0, y: 1.0)
+        glow.locations = LioAskLioBackground.glowStops.map { NSNumber(value: $0.location) }
+    }
+
+    func applyStaticClock(_ time: TimeInterval?) {
+        guard !animated else { return }
+        staticClockTime = time
+        applyPoses(time: time)
+    }
+
+    func updatePlayback(paused: Bool, restAtMidpoint: Bool) {
+        guard animated else { return }
+        let changed = (isPaused != paused) || (self.restAtMidpoint != restAtMidpoint)
+        isPaused = paused
+        self.restAtMidpoint = restAtMidpoint
+        if restAtMidpoint {
+            applyPoses(time: nil)
+        } else if changed && !paused {
+            lastTickTimestamp = nil
+        }
+        syncDisplayLink()
+    }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window == nil {
+            displayLinkBox.stop()
+            lastTickTimestamp = nil
+        } else {
+            applyColors()
+            applyLayoutIfNeeded(force: true)
+            syncDisplayLink()
+        }
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        applyLayoutIfNeeded(force: false)
+    }
+
+    private func applyLayoutIfNeeded(force: Bool) {
+        let size = bounds.size
+        guard size.width > 0, size.height > 0 else { return }
+        guard force || size != lastAppliedSize else { return }
+        lastAppliedSize = size
+
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        ambientLayer.frame = bounds
+        // Visual ellipse where radial alpha reaches 0 is 70% of (radiusX, radiusY) on each side:
+        // diameter = 2 * 0.7 * radius = 1.4 * radius.
+        let glowBounds = CGRect(x: 0, y: 0, width: size.width * 0.7 * 1.4, height: size.height * 0.45 * 1.4)
+        redGlowLayer.bounds = glowBounds
+        violetGlowLayer.bounds = glowBounds
+        let time: TimeInterval? = animated ? (restAtMidpoint ? nil : animationClock) : staticClockTime
+        applyPosesWithoutTransaction(time: time, in: size)
+        CATransaction.commit()
+    }
+
+    private func applyColors() {
+        let traits = traitCollection
+        let base = UIColor(LioGlassPalette.canvasBase).resolvedColor(with: traits)
+        let red = UIColor(LioGlassPalette.canvasRedGlow).resolvedColor(with: traits)
+        let violet = UIColor(LioGlassPalette.canvasVioletGlow).resolvedColor(with: traits)
+        let ambientTop = UIColor(LioGlassPalette.canvasAmbientTop).resolvedColor(with: traits)
+        let ambientBottom = UIColor(LioGlassPalette.canvasAmbientBottom).resolvedColor(with: traits)
+
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        layer.backgroundColor = base.cgColor
+        redGlowLayer.colors = Self.glowCGColors(for: red)
+        violetGlowLayer.colors = Self.glowCGColors(for: violet)
+        ambientLayer.colors = [ambientTop.cgColor, UIColor.clear.cgColor, ambientBottom.cgColor]
+        CATransaction.commit()
+    }
+
+    private static func glowCGColors(for resolved: UIColor) -> [CGColor] {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        resolved.getRed(&r, green: &g, blue: &b, alpha: &a)
+        return LioAskLioBackground.glowStops.map { stop in
+            UIColor(red: r, green: g, blue: b, alpha: a * stop.alphaFactor).cgColor
+        }
+    }
+
+    private func applyPoses(time: TimeInterval?) {
+        let size = bounds.size
+        guard size.width > 0, size.height > 0 else { return }
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        applyPosesWithoutTransaction(time: time, in: size)
+        CATransaction.commit()
+    }
+
+    private func applyPosesWithoutTransaction(time: TimeInterval?, in size: CGSize) {
+        if animated {
+            playback?.latestClockSnapshot = time
+        }
+        apply(
+            pose: LioAskLioBackground.Motion.red(at: time),
+            anchor: LioAskLioBackground.Motion.redAnchor,
+            to: redGlowLayer,
+            in: size
+        )
+        apply(
+            pose: LioAskLioBackground.Motion.violet(at: time),
+            anchor: LioAskLioBackground.Motion.violetAnchor,
+            to: violetGlowLayer,
+            in: size
+        )
+    }
+
+    private func apply(pose: LioAskLioBackground.Pose, anchor: UnitPoint, to glow: CAGradientLayer, in size: CGSize) {
+        glow.position = CGPoint(
+            x: (anchor.x + pose.x) * size.width,
+            y: (anchor.y + pose.y) * size.height
+        )
+        glow.transform = CATransform3DMakeScale(pose.scale, pose.scale, 1)
+        glow.opacity = Float(pose.opacity)
+    }
+
+    private func syncDisplayLink() {
+        guard animated, window != nil, !isPaused, !restAtMidpoint else {
+            displayLinkBox.stop()
+            lastTickTimestamp = nil
+            return
+        }
+        guard !displayLinkBox.isRunning else { return }
+        let proxy = DisplayLinkProxy(owner: self)
+        displayLinkBox.start(target: proxy, selector: #selector(DisplayLinkProxy.tick(_:)))
+    }
+
+    fileprivate func handleDisplayLinkTick(_ link: CADisplayLink) {
+        guard animated, !isPaused, !restAtMidpoint else {
+            displayLinkBox.stop()
+            return
+        }
+        let now = link.timestamp
+        if let last = lastTickTimestamp {
+            let dt = now - last
+            if dt < LioAskLioBackground.frameInterval - 0.002 {
+                return
+            }
+            animationClock += min(max(dt, 0), 0.25)
+        }
+        lastTickTimestamp = now
+        applyPoses(time: animationClock)
+    }
+
+    @MainActor
+    private final class DisplayLinkProxy: NSObject {
+        weak var owner: LioAskLioCanvasUIView?
+        init(owner: LioAskLioCanvasUIView) { self.owner = owner }
+
+        @objc func tick(_ link: CADisplayLink) {
+            owner?.handleDisplayLinkTick(link)
+        }
+    }
+
+    private final class DisplayLinkBox {
+        private var link: CADisplayLink?
+        @MainActor var isRunning: Bool { link != nil }
+
+        @MainActor func start(target: AnyObject, selector: Selector) {
+            stop()
+            let displayLink = CADisplayLink(target: target, selector: selector)
+            displayLink.preferredFrameRateRange = CAFrameRateRange(
+                minimum: LioBackgroundPlaybackController.minPreferredFPS,
+                maximum: LioBackgroundPlaybackController.maxPreferredFPS,
+                preferred: LioBackgroundPlaybackController.preferredFPS
+            )
+            // `.default` mode only: UIKit enters `.tracking` while the user drags a `UIScrollView`,
+            // automatically pausing background ticks during interactive scroll tracking without per-scrollView plumbing.
+            displayLink.add(to: .main, forMode: .default)
+            link = displayLink
+        }
+
+        @MainActor func stop() {
+            link?.invalidate()
+            link = nil
+        }
+
+        deinit {
+            link?.invalidate()
+        }
     }
 }
 
@@ -210,16 +459,182 @@ extension EnvironmentValues {
     @Entry public var lioAskLioCanvas = false
 }
 
-/// The page background: the Ask Lio background inside the tab app, `paper` elsewhere. Both reach the screen edges.
+/// The page background: inside the tab app, tab root pages stay transparent so the single root `LioAskLioBackground`
+/// shines through with zero duplicate layers; pushed `NavigationStack` pages and modal sheets use a 0-fps static
+/// resting backdrop (preventing push ghosting and pausing the occluded root canvas). Outside the tab app, keeps `paper`.
 struct LioPageCanvas: View {
     @Environment(\.lioAskLioCanvas) private var askLioCanvas
+    @Environment(\.lioBackgroundPlayback) private var playback
 
     var body: some View {
         if askLioCanvas {
-            LioAskLioBackground()
+            LioPageCanvasBackdrop(playback: playback)
+                .ignoresSafeArea()
+                .accessibilityHidden(true)
+                .allowsHitTesting(false)
         } else {
             LioTheme.paper.ignoresSafeArea().accessibilityHidden(true)
         }
+    }
+}
+
+private struct LioPageCanvasBackdrop: UIViewRepresentable {
+    let playback: LioBackgroundPlaybackController?
+
+    func makeUIView(context: Context) -> LioPageCanvasBackdropView {
+        let view = LioPageCanvasBackdropView()
+        view.playback = playback
+        return view
+    }
+
+    func updateUIView(_ view: LioPageCanvasBackdropView, context: Context) {
+        view.playback = playback
+    }
+}
+
+/// Resolves whether a `.lioPageCanvas()` site sits directly on a tab root (transparent pass-through to the single root
+/// `LioAskLioBackground`) or inside a pushed destination / modal sheet (0-fps static canvas + async root occlusion pause).
+final class LioPageCanvasBackdropView: UIView {
+    weak var playback: LioBackgroundPlaybackController? {
+        didSet {
+            guard oldValue !== playback else { return }
+            occlusionLease.set(playback: playback, occluding: isResolvedOccluding)
+        }
+    }
+
+    private let occlusionLease = LioBackgroundOcclusionLease()
+    private var isResolvedOccluding = false
+    private var hasResolvedAttachment = false
+    private weak var resolvedWindow: UIWindow?
+    private weak var resolvedSuperview: UIView?
+    private var staticCanvasView: LioAskLioCanvasUIView?
+    private(set) var hierarchyResolutionCount = 0
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        isOpaque = false
+        backgroundColor = .clear
+        isUserInteractionEnabled = false
+        isAccessibilityElement = false
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError() }
+
+    override func didMoveToSuperview() {
+        super.didMoveToSuperview()
+        hasResolvedAttachment = false
+        syncBackdropModeIfNeeded()
+    }
+
+    override func willMove(toWindow newWindow: UIWindow?) {
+        super.willMove(toWindow: newWindow)
+        if newWindow == nil {
+            isResolvedOccluding = false
+            hasResolvedAttachment = false
+            resolvedWindow = nil
+            occlusionLease.set(playback: playback, occluding: false)
+        }
+    }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        hasResolvedAttachment = false
+        syncBackdropModeIfNeeded()
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        syncBackdropModeIfNeeded()
+        if let staticCanvasView, !staticCanvasView.isHidden, staticCanvasView.frame != bounds {
+            staticCanvasView.frame = bounds
+        }
+    }
+
+    private func syncBackdropModeIfNeeded() {
+        guard window != nil else {
+            isResolvedOccluding = false
+            resolvedWindow = nil
+            resolvedSuperview = superview
+            hasResolvedAttachment = false
+            occlusionLease.set(playback: playback, occluding: false)
+            return
+        }
+        guard !hasResolvedAttachment || resolvedWindow !== window || resolvedSuperview !== superview else {
+            return
+        }
+        hasResolvedAttachment = true
+        resolvedWindow = window
+        resolvedSuperview = superview
+        hierarchyResolutionCount += 1
+
+        if let tabController = Self.directTabBarController(for: self) {
+            clearTabRootContainers(upTo: tabController.view)
+            staticCanvasView?.isHidden = true
+            isResolvedOccluding = false
+            occlusionLease.set(playback: playback, occluding: false)
+        } else {
+            let snapshotClock = playback?.latestClockSnapshot
+            let canvas = staticCanvasView ?? {
+                let created = LioAskLioCanvasUIView(animated: false, staticClockTime: snapshotClock)
+                created.frame = bounds
+                created.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+                addSubview(created)
+                staticCanvasView = created
+                return created
+            }()
+            if canvas.isHidden {
+                canvas.applyStaticClock(snapshotClock)
+                canvas.isHidden = false
+            }
+            if canvas.frame != bounds {
+                canvas.frame = bounds
+            }
+            isResolvedOccluding = true
+            occlusionLease.set(playback: playback, occluding: true)
+        }
+    }
+
+    private func clearTabRootContainers(upTo stopView: UIView) {
+        var node: UIView? = superview
+        while let current = node {
+            if current.backgroundColor != .clear {
+                current.backgroundColor = .clear
+            }
+            if current.isOpaque {
+                current.isOpaque = false
+            }
+            if current === stopView { break }
+            node = current.superview
+        }
+    }
+
+    /// Returns the enclosing `UITabBarController` when `view` belongs directly to a tab's root screen
+    /// (not a pushed `UINavigationController` destination and not a modally presented sheet/cover).
+    private static func directTabBarController(for view: UIView) -> UITabBarController? {
+        var responder: UIResponder? = view.next
+        var hostVC: UIViewController?
+        while let current = responder {
+            if let vc = current as? UIViewController {
+                hostVC = vc
+                break
+            }
+            responder = current.next
+        }
+        var current = hostVC
+        while let vc = current {
+            if let tabController = vc as? UITabBarController {
+                return tabController
+            }
+            if vc.presentingViewController != nil {
+                return nil
+            }
+            if let nav = vc.parent as? UINavigationController, nav.viewControllers.first !== vc {
+                return nil
+            }
+            current = vc.parent
+        }
+        return nil
     }
 }
 
@@ -395,25 +810,77 @@ private struct LioTabCaption: View {
     }
 }
 
+/// Observable model bridged into `LioTabBarHost`'s single `UIHostingController` so `LioFloatingTabBar`
+/// observes `router` and chrome props directly without overwriting `hosting.rootView` on every parent update.
+@MainActor @Observable
+final class LioTabBarModel {
+    var router: LioRouter
+    var language: LioLanguage
+    var toolsShown: Bool
+    var isVisible: Bool
+    var handoff: LioHandoffFrame?
+    @ObservationIgnored var haptics: LioHaptics
+    @ObservationIgnored var reselect: (LioTab) -> Void
+
+    init(
+        router: LioRouter,
+        language: LioLanguage,
+        toolsShown: Bool,
+        isVisible: Bool,
+        handoff: LioHandoffFrame?,
+        haptics: LioHaptics,
+        reselect: @escaping (LioTab) -> Void
+    ) {
+        self.router = router
+        self.language = language
+        self.toolsShown = toolsShown
+        self.isVisible = isVisible
+        self.handoff = handoff
+        self.haptics = haptics
+        self.reselect = reselect
+    }
+}
+
 /// Hosts the floating bar in a UIKit view with the tab bar trait, so VoiceOver and UI tests find it as a tab bar
 /// (`app.tabBars`), as they did the system one. The hosting view takes no safe area: the bar is placed by its parent.
+/// Never overwrites `hosting.rootView` in `updateUIView`; `LioFloatingTabBar` observes `@Observable` `router` and `model`.
 struct LioTabBarHost: UIViewRepresentable {
+    let router: LioRouter
     let language: LioLanguage
     let toolsShown: Bool
-    @Binding var selection: LioTab
+    let isVisible: Bool
     let reselect: (LioTab) -> Void
     /// The sign-in hand-off's clock (SPEC §10) and haptics driver. The bar lives in its own hosting controller,
     /// which does not inherit SwiftUI's environment, so both are handed over explicitly.
     @Environment(\.lioHandoffFrame) private var handoff
     @Environment(\.lioHaptics) private var haptics
 
-    private var bar: LioFloatingTabBar {
-        LioFloatingTabBar(language: language, toolsShown: toolsShown, selection: $selection, reselect: reselect,
-                          handoff: handoff, haptics: haptics)
+    func makeUIView(context: Context) -> Container {
+        let model = LioTabBarModel(
+            router: router,
+            language: language,
+            toolsShown: toolsShown,
+            isVisible: isVisible,
+            handoff: handoff,
+            haptics: haptics,
+            reselect: reselect
+        )
+        let container = Container(model: model)
+        container.applyVisibility(isVisible)
+        return container
     }
 
-    func makeUIView(context: Context) -> Container { Container(rootView: bar) }
-    func updateUIView(_ view: Container, context: Context) { view.hosting.rootView = bar }
+    func updateUIView(_ view: Container, context: Context) {
+        view.update(
+            router: router,
+            language: language,
+            toolsShown: toolsShown,
+            isVisible: isVisible,
+            handoff: handoff,
+            haptics: haptics,
+            reselect: reselect
+        )
+    }
 
     func sizeThatFits(_ proposal: ProposedViewSize, uiView: Container, context: Context) -> CGSize? {
         CGSize(width: proposal.width ?? LioGlassMetrics.maxBarWidth, height: LioGlassMetrics.tabHeight)
@@ -421,10 +888,12 @@ struct LioTabBarHost: UIViewRepresentable {
 
     /// An empty, transparent `UITabBar`: it draws nothing itself and only gives the hosted bar its tab bar role.
     final class Container: UITabBar {
+        let model: LioTabBarModel
         let hosting: UIHostingController<LioFloatingTabBar>
 
-        init(rootView: LioFloatingTabBar) {
-            hosting = UIHostingController(rootView: rootView)
+        init(model: LioTabBarModel) {
+            self.model = model
+            hosting = UIHostingController(rootView: LioFloatingTabBar(model: model))
             super.init(frame: .zero)
             hosting.safeAreaRegions = []
             hosting.view.backgroundColor = .clear
@@ -448,8 +917,42 @@ struct LioTabBarHost: UIViewRepresentable {
             accessibilityIdentifier = "lio.tabBar"
         }
 
+        func update(
+            router: LioRouter,
+            language: LioLanguage,
+            toolsShown: Bool,
+            isVisible: Bool,
+            handoff: LioHandoffFrame?,
+            haptics: LioHaptics,
+            reselect: @escaping (LioTab) -> Void
+        ) {
+            if model.router !== router { model.router = router }
+            if model.language != language { model.language = language }
+            if model.toolsShown != toolsShown { model.toolsShown = toolsShown }
+            if model.isVisible != isVisible { model.isVisible = isVisible }
+            if model.handoff != handoff { model.handoff = handoff }
+            model.haptics = haptics
+            model.reselect = reselect
+            applyVisibility(isVisible)
+        }
+
+        func applyVisibility(_ isVisible: Bool) {
+            if isHidden != !isVisible {
+                isHidden = !isVisible
+            }
+            if isUserInteractionEnabled != isVisible {
+                isUserInteractionEnabled = isVisible
+            }
+            if hosting.view.isUserInteractionEnabled != isVisible {
+                hosting.view.isUserInteractionEnabled = isVisible
+            }
+            if accessibilityElementsHidden != !isVisible {
+                accessibilityElementsHidden = !isVisible
+            }
+        }
+
         override var accessibilityElements: [Any]? {
-            get { [hosting.view as Any] }
+            get { accessibilityElementsHidden ? [] : [hosting.view as Any] }
             set {}
         }
 
@@ -462,8 +965,8 @@ struct LioTabBarHost: UIViewRepresentable {
 
         override func didMoveToWindow() {
             super.didMoveToWindow()
-            // Keep the hosting controller in the view-controller tree so its SwiftUI content updates normally, and take it
-            // out again when the bar leaves the window: the bar is rebuilt each time it steps aside for the keyboard.
+            // Keep the hosting controller attached for the lifetime of `LioTabContainer`; keyboard show/hide
+            // hides the bar via opacity/hit-testing instead of tearing down and rebuilding this controller.
             guard window != nil else {
                 if hosting.parent != nil {
                     hosting.willMove(toParent: nil)
@@ -488,38 +991,40 @@ struct LioTabBarHost: UIViewRepresentable {
 }
 
 /// Trips, Toolkit and Me in one slim glass pill, Lio in a companion pill on the right. Both are 52pt high
-/// (≥44pt touch target); the router's selected tab drives the look and labels refresh immediately on language switch.
+/// (≥44pt touch target); observes `@Observable` `router` directly, switches `router.tab` instantaneously with
+/// `Transaction(disablesAnimations: true)`, and animates only the local sliding capsule pill (`0.22s` spring).
 struct LioFloatingTabBar: View {
-    let language: LioLanguage
-    let toolsShown: Bool
-    @Binding var selection: LioTab
-    /// A tap on the tab that is already selected.
-    var reselect: (LioTab) -> Void = { _ in }
-    /// SPEC §10: after signing in the tabs come in at 0.40 and the round Ask Lio button at 0.44.
-    var handoff: LioHandoffFrame? = nil
-    var haptics: LioHaptics = .system
+    let model: LioTabBarModel
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.scenePhase) private var scenePhase
     @Namespace private var tabNamespace
+    @State private var indicatorTab: LioTab
     @State private var iconBounceCounts: [LioTab: Int] = [:]
     @State private var haloExpanded = false
     @State private var haloTask: Task<Void, Never>?
 
+    init(model: LioTabBarModel) {
+        self.model = model
+        _indicatorTab = State(initialValue: model.router.tab)
+    }
+
+    private var selectedTab: LioTab { model.router.tab }
+
     var body: some View {
         let breathingActive = LioFloatingTabBarMotion.shouldBreatheHalo(
-            selected: selection == .chat,
+            selected: selectedTab == .chat,
             reduceMotion: reduceMotion,
-            isAppActive: scenePhase == .active
+            isAppActive: scenePhase == .active && model.isVisible
         )
         HStack(spacing: LioGlassMetrics.tabGap) {
             HStack(spacing: 2) {
-                item(.trips, title: LioTabCopy.title(.trips, language: language), symbol: LioTabCopy.symbol(.trips))
-                if toolsShown {
-                    item(.tools, title: LioTabCopy.title(.tools, language: language), symbol: LioTabCopy.symbol(.tools))
+                item(.trips, title: LioTabCopy.title(.trips, language: model.language), symbol: LioTabCopy.symbol(.trips))
+                if model.toolsShown {
+                    item(.tools, title: LioTabCopy.title(.tools, language: model.language), symbol: LioTabCopy.symbol(.tools))
                 }
-                item(.me, title: LioTabCopy.title(.me, language: language), symbol: LioTabCopy.symbol(.me))
+                item(.me, title: LioTabCopy.title(.me, language: model.language), symbol: LioTabCopy.symbol(.me))
             }
             .padding(.horizontal, 4)
             .frame(maxWidth: .infinity)
@@ -533,8 +1038,17 @@ struct LioFloatingTabBar: View {
         }
         .lioFloatingGroup()
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
-        .environment(\.lioHandoffFrame, handoff)
-        .onAppear { syncHalo(active: breathingActive) }
+        .environment(\.lioHandoffFrame, model.handoff)
+        .onAppear {
+            if indicatorTab != selectedTab { indicatorTab = selectedTab }
+            syncHalo(active: breathingActive)
+        }
+        .onChange(of: selectedTab) { _, newTab in
+            guard indicatorTab != newTab else { return }
+            withAnimation(LioFloatingTabBarMotion.selectionAnimation(reduceMotion: reduceMotion)) {
+                indicatorTab = newTab
+            }
+        }
         .onChange(of: breathingActive) { _, active in syncHalo(active: active) }
         .onDisappear {
             haloTask?.cancel()
@@ -553,9 +1067,9 @@ struct LioFloatingTabBar: View {
             await Task.yield()
             guard !Task.isCancelled,
                   LioFloatingTabBarMotion.shouldBreatheHalo(
-                      selected: selection == .chat,
+                      selected: selectedTab == .chat,
                       reduceMotion: reduceMotion,
-                      isAppActive: scenePhase == .active
+                      isAppActive: scenePhase == .active && model.isVisible
                   ) else { return }
             withAnimation(LioFloatingTabBarMotion.haloBreathing) {
                 haloExpanded = true
@@ -564,13 +1078,18 @@ struct LioFloatingTabBar: View {
     }
 
     private func select(_ tab: LioTab) {
-        haptics.play(.selection)
+        model.haptics.play(.selection)
         if !reduceMotion {
             iconBounceCounts[tab, default: 0] += 1
         }
-        guard selection != tab else { return reselect(tab) }
+        guard model.router.tab != tab else { return model.reselect(tab) }
+        // Instant `router.tab` flip so `TabView` never inherits spring animation lag;
+        // only the local `indicatorTab` capsule glides with the 0.22s spring.
+        withTransaction(LioFloatingTabBarMotion.instantTabTransaction()) {
+            model.router.tab = tab
+        }
         withAnimation(LioFloatingTabBarMotion.selectionAnimation(reduceMotion: reduceMotion)) {
-            selection = tab
+            indicatorTab = tab
         }
     }
 
@@ -630,7 +1149,8 @@ struct LioFloatingTabBar: View {
     }
 
     private func item(_ tab: LioTab, title: String, symbol: String) -> some View {
-        let selected = selection == tab
+        let selected = selectedTab == tab
+        let pillSelected = indicatorTab == tab
         let color = selected ? LioGlassPalette.selected : LioGlassPalette.muted
         return Button { select(tab) } label: {
             VStack(spacing: 0) {
@@ -648,13 +1168,13 @@ struct LioFloatingTabBar: View {
             .foregroundStyle(color)
             .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity)
             .background {
-                if selected {
+                if pillSelected {
                     activeTabCapsule
                 }
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(LioTabPressPrepareStyle { haptics.prepare(.selection) })
+        .buttonStyle(LioTabPressPrepareStyle { model.haptics.prepare(.selection) })
         .accessibilityLabel(title)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityShowsLargeContentViewer()
@@ -662,8 +1182,9 @@ struct LioFloatingTabBar: View {
     }
 
     private func lioPill(breathingActive: Bool) -> some View {
-        let selected = selection == .chat
-        let title = LioTabCopy.title(.chat, language: language)
+        let selected = selectedTab == .chat
+        let pillSelected = indicatorTab == .chat
+        let title = LioTabCopy.title(.chat, language: model.language)
         let haloScale = breathingActive && haloExpanded
             ? LioFloatingTabBarMotion.haloPeakScale
             : LioFloatingTabBarMotion.haloRestingScale
@@ -701,13 +1222,13 @@ struct LioFloatingTabBar: View {
             .foregroundStyle(selected ? LioGlassPalette.selected : LioGlassPalette.muted)
             .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity)
             .background {
-                if selected {
+                if pillSelected {
                     selectedPillSurface(horizontalInset: 4)
                 }
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(LioTabPressPrepareStyle { haptics.prepare(.selection) })
+        .buttonStyle(LioTabPressPrepareStyle { model.haptics.prepare(.selection) })
         .accessibilityLabel(title)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityShowsLargeContentViewer()

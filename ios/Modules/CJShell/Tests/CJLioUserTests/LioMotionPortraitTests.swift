@@ -110,12 +110,14 @@ struct LioMotionPortraitTests {
     // MARK: - Single muted player lifecycle & Reduce Motion
 
     @MainActor
-    @Test func controllerMaintainsSingleMutedPlayerAndReleasesOnDisableReduceMotionBackgroundSettingsAndSuspend() {
+    @Test func controllerMaintainsSingleMutedPlayerPausesOnTabSwitchIdleTypingAndReleasesOnHardStop() {
         final class FakePlayer: LioMotionVideoPlayer {
             var isMuted = false
             private(set) var currentState: LioMotionPortraitState?
             private(set) var isPlaying = false
             var loadCount = 0
+            var playCount = 0
+            var pauseCount = 0
             var releaseCount = 0
 
             func load(state: LioMotionPortraitState, url: URL) {
@@ -125,6 +127,12 @@ struct LioMotionPortraitTests {
 
             func play() {
                 isPlaying = true
+                playCount += 1
+            }
+
+            func pause() {
+                isPlaying = false
+                pauseCount += 1
             }
 
             func stopAndRelease() {
@@ -156,8 +164,21 @@ struct LioMotionPortraitTests {
         #expect(controller.createdPlayerCount == 0)
         #expect(!controller.isUsingVideo)
 
-        // Active sequence across all 4 states -> reuses ONE muted player; redundant updates do not reload.
-        for state in [LioMotionPortraitState.idle, .thinking, .searching, .speaking, .idle] {
+        // Idle stays on static still image -> never creates or decodes video.
+        controller.update(state: .idle, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false)
+        #expect(controller.displayedState == .idle)
+        #expect(controller.createdPlayerCount == 0)
+        #expect(controller.player == nil)
+        #expect(!controller.isUsingVideo)
+
+        // Typing while active stays on static still image -> never creates player.
+        controller.update(state: .thinking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: true)
+        #expect(controller.createdPlayerCount == 0)
+        #expect(!controller.isUsingVideo)
+
+        // Active conversation sequence (.thinking -> .searching -> .speaking) reuses ONE muted player;
+        // redundant same-state updates (e.g. streamed chunks while speaking) do not reload.
+        for state in [LioMotionPortraitState.thinking, .searching, .speaking, .speaking] {
             controller.update(state: state, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false)
         }
         #expect(controller.createdPlayerCount == 1)
@@ -165,12 +186,38 @@ struct LioMotionPortraitTests {
         let first = players[0]
         #expect(first.isMuted)
         #expect(first.isPlaying)
-        #expect(first.currentState == .idle)
-        #expect(first.loadCount == 5)
+        #expect(first.currentState == .speaking)
+        #expect(first.loadCount == 3)
+        #expect(controller.isUsingVideo)
 
-        // Same state update (e.g. streamed chunk while speaking) does not reload.
+        // Leaving Chat tab or going off-screen pauses WITHOUT destroying/recreating AVPlayer.
+        controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isChatTabVisible: false, isOnScreen: false)
+        #expect(controller.player === first)
+        #expect(!first.isPlaying)
+        #expect(!controller.isUsingVideo)
+        #expect(first.releaseCount == 0)
+        #expect(controller.releasedPlayerCount == 0)
+        #expect(first.pauseCount == 1)
+
+        // Returning to Chat tab resumes the exact same player without reloading or recreating.
+        controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isChatTabVisible: true, isOnScreen: true)
+        #expect(controller.createdPlayerCount == 1)
+        #expect(controller.player === first)
+        #expect(first.isPlaying)
+        #expect(controller.isUsingVideo)
+        #expect(first.loadCount == 3)
+
+        // Typing while speaking pauses on static still frame without destroying player, then resumes cleanly.
+        controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: true)
+        #expect(controller.player === first)
+        #expect(!first.isPlaying && !controller.isUsingVideo && first.releaseCount == 0)
+        controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: false)
+        #expect(controller.createdPlayerCount == 1 && first.isPlaying && controller.isUsingVideo)
+
+        // Returning to idle pauses on static still frame without destroying player.
         controller.update(state: .idle, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false)
-        #expect(first.loadCount == 5)
+        #expect(controller.player === first)
+        #expect(!first.isPlaying && !controller.isUsingVideo && first.releaseCount == 0)
 
         // Background / inactive stops and releases.
         controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: false, settingsOpen: false, sessionSuspended: false)
@@ -199,17 +246,11 @@ struct LioMotionPortraitTests {
         #expect(fourth.isPlaying)
         controller.update(state: .speaking, enabled: true, reduceMotion: true, isSceneActive: true, settingsOpen: false, sessionSuspended: false)
         #expect(controller.player == nil && fourth.releaseCount == 1 && !controller.isUsingVideo)
-
-        // Leaving Chat tab stops and releases.
-        controller.update(state: .idle, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isChatTabVisible: true)
-        let fifth = players[4]
-        controller.update(state: .idle, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isChatTabVisible: false)
-        #expect(controller.player == nil && fifth.releaseCount == 1)
     }
 
-    // MARK: - No timer-faked state transitions
+    // MARK: - No timer-faked state transitions & no main-thread AVAudioSession IPC
 
-    @Test func sourceContainsNoTimersAndHidesMotionFromVoiceOver() throws {
+    @Test func sourceContainsNoTimersNoAudioSessionIPCAndHidesMotionFromVoiceOver() throws {
         let source = try String(
             contentsOf: Self.shell.appendingPathComponent("Sources/CJLioUser/Redesign/LioMotionPortrait.swift"),
             encoding: .utf8
@@ -221,6 +262,10 @@ struct LioMotionPortraitTests {
         #expect(source.contains(".accessibilityHidden(true)"))
         #expect(source.contains("isMuted = true"))
         #expect(!source.contains(".setActive("))
+        #expect(!source.contains("AVAudioSession"))
+        #expect(!source.contains("setCategory"))
+        #expect(source.contains("controller.pause()"))
+        #expect(!source.contains("controller.release()"))
     }
 
     // MARK: - Bundled resources exist, are silent H.264, and total <= 5 MB

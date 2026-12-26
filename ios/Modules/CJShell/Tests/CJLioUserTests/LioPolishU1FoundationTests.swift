@@ -172,8 +172,9 @@ struct LioPolishU1FoundationTests {
 
     @Test func floatingTabBarMotionConstantsAndGuards() {
         #expect(LioFloatingTabBarMotion.activePillID == "lio.tab.active")
-        #expect(LioFloatingTabBarMotion.springResponse == 0.32)
+        #expect(LioFloatingTabBarMotion.springResponse == 0.22)
         #expect(LioFloatingTabBarMotion.springDamping == 0.78)
+        #expect(LioFloatingTabBarMotion.instantTabTransaction().disablesAnimations)
         #expect(LioFloatingTabBarMotion.usesMatchedGeometry(reduceMotion: false))
         #expect(!LioFloatingTabBarMotion.usesMatchedGeometry(reduceMotion: true))
         #expect(LioFloatingTabBarMotion.selectionAnimation(reduceMotion: false) != nil)
@@ -190,14 +191,14 @@ struct LioPolishU1FoundationTests {
     @Test func floatingTabBarStructurePreservesIdentifiersAndMotionGuards() throws {
         let chrome = try loadSource("LioGlassChrome.swift")
 
-        // Aurora background refinements and background auto-pause.
+        // Aurora background refinements and background auto-pause (PR-B: 15 fps CALayer, zero TimelineView/GeometryReader).
         let bg = try slice(chrome, from: "struct LioAskLioBackground: View {", until: "// MARK: - Page canvas")
         #expect(bg.contains("reduceMotion || scenePhase == .background"))
         #expect(bg.contains("canvasAmbientTop"))
         #expect(bg.contains("canvasAmbientBottom"))
         #expect(bg.contains("location: 0.36"))
         #expect(bg.contains("location: 0.68"))
-        #expect(bg.contains("frameInterval: TimeInterval = 1.0 / 30.0"))
+        #expect(bg.contains("frameInterval: TimeInterval = 1.0 / 15.0"))
 
         // Floating tab bar liquid capsule, symbol bounce, selection haptics, halo & transparency fallback.
         let bar = try slice(chrome, from: "struct LioFloatingTabBar: View {", until: "#endif")
