@@ -28,6 +28,12 @@ struct DemoBetaRootView: View {
             if root.finishingDemoCleanup {
                 NavigationStack { LioAccountDeletion(shell: shell, root: root) }
             } else if let trip = root.lioRetainedTrip {
+                let profileSource = LioTravelProfileSource.device(
+                    messageDirectory: trip.messages.lioMessageDirectory, savedPlans: trip.messages.lioSavedPlans,
+                    tripHome: trip.messages.lioTripHomeStore, isCurrent: {
+                        guard case .signedIn = root.accounts.state else { return false }
+                        return root.trip === trip
+                    })
                 LioHome(language: shell.language.lio, service: trip.messages.lio, isDemo: false,
                         chatLibrary: trip.messages.lioChats, tripLibrary: trip.lioTripLibrary,
                         tripHistory: trip.messages.lioTripHistory,
@@ -90,12 +96,11 @@ struct DemoBetaRootView: View {
                 .lioPassport(stamps: trip.messages.lioPassportStamps)
                 // #1922: sight booking reminders are set and read under this account's own identifier prefix.
                 .lioReminderScope(trip.messages.lioReminderScope)
-                .lioToolServices(LioToolServices().with(LioTravelProfileSource.device(
-                    messageDirectory: trip.messages.lioMessageDirectory, savedPlans: trip.messages.lioSavedPlans,
-                    tripHome: trip.messages.lioTripHomeStore, isCurrent: {
-                        guard case .signedIn = root.accounts.state else { return false }
-                        return root.trip === trip
-                    })))
+                .lioToolServices(LioToolServices().with(profileSource))
+                .task(id: trip.messages.lioMessageDirectory) {
+                    LioContentPrewarmer.startBackgroundPrewarm()
+                    await profileSource.warm()
+                }
                 .safeAreaInset(edge: .top, spacing: 0) {
                     PrivacyUpdateNotice(language: shell.language,
                                         store: privacyPolicyStore,
@@ -153,6 +158,7 @@ struct DemoBetaRootView: View {
         }
         .task(id: phase) {
             guard phase == .active else { return }
+            LioContentPrewarmer.startBackgroundPrewarm()
             await publicNotice.refresh()
         }
         .lioSignInHandoff(handoff, signedIn: root.lioRetainedTrip != nil, ceremony: wakeCeremonyShows)

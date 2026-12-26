@@ -34,10 +34,8 @@ struct LioCurrencyRates: Decodable {
         let source = try data.decode(String.self, forKey: .source)
         let date = try data.decode(String.self, forKey: .date)
         let rawRates = try data.decode([String: String].self, forKey: .rates)
-        let calendar = ISO8601DateFormatter()
-        calendar.formatOptions = .withFullDate
         guard version == "CURRENCY.1", base == "EUR", source == "ECB",
-              let day = calendar.date(from: date), calendar.string(from: day) == date
+              LioCachedFormatters.isValidISO8601FullDate(date)
         else {
             throw DecodingError.dataCorruptedError(forKey: .version, in: data, debugDescription: "Invalid rate snapshot")
         }

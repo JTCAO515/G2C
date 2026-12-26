@@ -54,16 +54,9 @@ struct LioReminderTrigger: Equatable, Sendable {
     }
 
     /// `yyyy-MM-ddTHH:mm:ss+08:00`.
-    static func instantText(_ date: Date) -> String { formatter.string(from: date) }
-
-    private static let formatter: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.calendar = LioAttractionBookingRule.calendar
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.timeZone = LioAttractionBookingRule.calendar.timeZone
-        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ssxxx"
-        return formatter
-    }()
+    static func instantText(_ date: Date) -> String {
+        LioCachedFormatters.bookingInstantShanghai.withFormatter { $0.string(from: date) }
+    }
 }
 
 extension LioReminderPlanner {

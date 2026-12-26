@@ -734,11 +734,20 @@ private struct LioBigTransportMetroTab: View {
         }
         .task(id: city.id) {
             failed = false
+            if let cached = LioMetroMap.cachedBundled(city) {
+                map = cached
+                return
+            }
             map = nil
+            let targetCity = city
             do {
-                map = try LioMetroMap.bundled(city)
+                let loaded = try await Task.detached(priority: .userInitiated) {
+                    try LioMetroMap.bundled(targetCity)
+                }.value
+                guard !Task.isCancelled else { return }
+                map = loaded
             } catch {
-                failed = true
+                if !Task.isCancelled { failed = true }
             }
         }
         .sheet(item: $sheet, onDismiss: {

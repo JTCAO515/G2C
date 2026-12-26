@@ -47,12 +47,7 @@ extension LioTripHomePreview {
     static let beijing = LioTripChecklist.beijing
 
     private static func at(_ text: String) -> Date {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.calendar = Calendar(identifier: .gregorian)
-        formatter.timeZone = beijing
-        formatter.dateFormat = "yyyy-MM-dd HH:mm"
-        return formatter.date(from: text) ?? .now
+        LioCachedFormatters.timestampShanghai.withFormatter { $0.date(from: text) } ?? .now
     }
 
     static func now(_ scene: Scene) -> Date {

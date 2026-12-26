@@ -4,9 +4,8 @@ import Foundation
 /// Explicit acceptance fixture only. Never change the normal catalog's library-first rule.
 enum LioStayCandidatePreview {
     static func load(arguments: [String] = ProcessInfo.processInfo.arguments) -> LioPlaceCatalog? {
-        guard let pack = LioDevPlacesPack.load(arguments: arguments, environment: [:]),
-              let library = LioPlaceRepository.resource(LioPlaceCatalog.libraryResource) else { return nil }
-        let baseline = LioPlaceCatalog(library: library)
+        guard let pack = LioDevPlacesPack.load(arguments: arguments, environment: [:]) else { return nil }
+        let baseline = LioPlaceCatalog(entries: LioBundledPlaces.entries)
         guard !baseline.hotels.isEmpty else { return nil }
         let preview = LioPlaceCatalog(library: nil, developmentPack: pack.data)
         let cities = Set(LioStayFilter.cities.map(\.id))

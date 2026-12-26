@@ -458,9 +458,8 @@ final class LioTripChangeFlow {
     /// Both the immediate and reviewed paths use the same check at the write boundary.
     private func submitConfirmed() async {
         guard !ended, let pending, let issued = pending.issued else { return }
-        let format = ISO8601DateFormatter()
-        guard let expiry = format.date(from: issued.expiresAt),
-              let proposalExpiry = format.date(from: proposal.expiresAt),
+        guard let expiry = LioCachedFormatters.parseISO8601InternetDateTime(issued.expiresAt),
+              let proposalExpiry = LioCachedFormatters.parseISO8601InternetDateTime(proposal.expiresAt),
               min(expiry, proposalExpiry) > journey.confirmationNow else {
             // A lapsed confirmation is not evidence of the outcome of an earlier write.
             if status != .unknown { settleFailure(.reason(.confirmation), for: .accept) }

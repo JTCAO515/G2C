@@ -877,11 +877,9 @@ enum LioHotelSearchWire {
         }
         let datePrefix = String(cleaned.prefix(10))
         guard isValidGregorianDate(datePrefix) else { return nil }
-        let formatter = ISO8601DateFormatter()
-        formatter.formatOptions = cleaned.contains(".")
-            ? [.withInternetDateTime, .withFractionalSeconds]
-            : [.withInternetDateTime]
-        guard formatter.date(from: cleaned) != nil else { return nil }
+        guard LioCachedFormatters.parseISO8601InternetDateTime(cleaned, allowFractionalSeconds: cleaned.contains(".")) != nil else {
+            return nil
+        }
         return datePrefix
     }
 

@@ -1,0 +1,42 @@
+schema=lio.metro.cities.v1
+beijing	北京	Beijing	北京市	1
+shanghai	上海	Shanghai	上海市	2
+guangzhou	广州	Guangzhou	广东省	3
+shenzhen	深圳	Shenzhen	广东省	4
+chengdu	成都	Chengdu	四川省	5
+hangzhou	杭州	Hangzhou	浙江省	6
+xian	西安	Xi'an	陕西省	7
+chongqing	重庆	Chongqing	重庆市	8
+changchun	长春	Changchun	吉林省	
+changsha	长沙	Changsha	湖南省	
+changzhou	常州	Changzhou	江苏省	
+dalian	大连	Dalian	辽宁省	
+dongguan	东莞	Dongguan	广东省	
+foshan	佛山	Foshan	广东省	
+fuzhou	福州	Fuzhou	福建省	
+guiyang	贵阳	Guiyang	贵州省	
+haerbin	哈尔滨	Harbin	黑龙江省	
+hefei	合肥	Hefei	安徽省	
+huhehaote	呼和浩特	Hohhot	内蒙古自治区	
+jinan	济南	Jinan	山东省	
+kunming	昆明	Kunming	云南省	
+lanzhou	兰州	Lanzhou	甘肃省	
+luoyang	洛阳	Luoyang	河南省	
+nanchang	南昌	Nanchang	江西省	
+nanjing	南京	Nanjing	江苏省	
+nanning	南宁	Nanning	广西壮族自治区	
+nantong	南通	Nantong	江苏省	
+ningbo	宁波	Ningbo	浙江省	
+qingdao	青岛	Qingdao	山东省	
+shaoxing	绍兴	Shaoxing	浙江省	
+shenyang	沈阳	Shenyang	辽宁省	
+shijiazhuang	石家庄	Shijiazhuang	河北省	
+suzhou	苏州	Suzhou	江苏省	
+taiyuan	太原	Taiyuan	山西省	
+tianjin	天津	Tianjin	天津市	
+wuhan	武汉	Wuhan	湖北省	
+wulumuqi	乌鲁木齐	Ürümqi	新疆维吾尔自治区	
+wuxi	无锡	Wuxi	江苏省	
+xiamen	厦门	Xiamen	福建省	
+xuzhou	徐州	Xuzhou	江苏省	
+zhengzhou	郑州	Zhengzhou	河南省	

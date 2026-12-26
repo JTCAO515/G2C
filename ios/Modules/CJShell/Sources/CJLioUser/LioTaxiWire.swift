@@ -157,10 +157,8 @@ enum LioTaxiWire {
 
     static func readFares(_ data: Data) throws -> [LioTaxiFare] {
         let estimate = try decoder.decode(Estimate.self, from: data)
-        let formatter = ISO8601DateFormatter()
-        let standardDate = formatter.date(from: estimate.observedAt)
-        formatter.formatOptions.insert(.withFractionalSeconds)
-        guard estimate.version == version, standardDate != nil || formatter.date(from: estimate.observedAt) != nil,
+        guard estimate.version == version,
+              LioCachedFormatters.parseISO8601InternetDateTime(estimate.observedAt, allowFractionalSeconds: true) != nil,
               Set(estimate.vehicles.map(\.category)).count == estimate.vehicles.count else {
             throw LioTaxiFailure.unavailable
         }

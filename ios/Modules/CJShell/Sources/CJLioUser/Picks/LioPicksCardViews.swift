@@ -54,30 +54,55 @@ enum LioPicksEditorialPalette {
     }
 }
 
-/// Main-actor cache for decoded local place thumbnails so scrolling stays crisp without repeated disk reads.
-@MainActor
-private enum LioPlaceThumbnailCache {
-    private static var images: [URL: UIImage] = [:]
-    private static var order: [URL] = []
-    private static let maxEntries = 96
+/// Thread-safe `NSCache`-backed cache for decoded local place thumbnails so scrolling stays crisp without
+/// repeated disk reads and memory is evicted automatically under system memory pressure.
+enum LioPlaceThumbnailCache {
+    static let defaultCountLimit = 128
+    static let defaultTotalCostLimit = 32 * 1024 * 1024
 
-    static func image(for url: URL) -> UIImage? { images[url] }
-
-    static func store(_ image: UIImage, for url: URL) {
-        if images[url] == nil {
-            order.append(url)
-            if order.count > maxEntries, let evicted = order.first {
-                order.removeFirst()
-                images.removeValue(forKey: evicted)
-            }
+    private final class CacheStorage: @unchecked Sendable {
+        let cache: NSCache<NSString, UIImage>
+        init() {
+            let cache = NSCache<NSString, UIImage>()
+            cache.countLimit = LioPlaceThumbnailCache.defaultCountLimit
+            cache.totalCostLimit = LioPlaceThumbnailCache.defaultTotalCostLimit
+            self.cache = cache
         }
-        images[url] = image
+    }
+
+    private static let storage = CacheStorage()
+
+    static var countLimit: Int { storage.cache.countLimit }
+    static var totalCostLimit: Int { storage.cache.totalCostLimit }
+
+    static func cacheKey(for url: URL, maxPixelSize: CGFloat) -> NSString {
+        let limit = max(128, Int(maxPixelSize.rounded(.up)))
+        return "\(url.absoluteString)#\(limit)" as NSString
+    }
+
+    static func image(for url: URL, maxPixelSize: CGFloat = 640) -> UIImage? {
+        storage.cache.object(forKey: cacheKey(for: url, maxPixelSize: maxPixelSize))
+    }
+
+    static func store(_ image: UIImage, for url: URL, maxPixelSize: CGFloat = 640) {
+        let cost: Int
+        if let cgImage = image.cgImage {
+            cost = max(1, cgImage.bytesPerRow * cgImage.height)
+        } else {
+            cost = max(1, Int(image.size.width * image.size.height * image.scale * image.scale * 4))
+        }
+        storage.cache.setObject(image, forKey: cacheKey(for: url, maxPixelSize: maxPixelSize), cost: cost)
+    }
+
+    static func removeAll() {
+        storage.cache.removeAllObjects()
     }
 
     static func decode(url: URL, maxPixelSize: CGFloat) async -> UIImage? {
-        if let cached = image(for: url) { return cached }
+        if let cached = image(for: url, maxPixelSize: maxPixelSize) { return cached }
         let limit = max(128, Int(maxPixelSize.rounded(.up)))
         let cgImage: CGImage? = await Task.detached(priority: .utility) {
+            guard !Task.isCancelled else { return nil }
             let options: [CFString: Any] = [kCGImageSourceShouldCache: false]
             guard let source = CGImageSourceCreateWithURL(url as CFURL, options as CFDictionary) else {
                 return nil
@@ -90,9 +115,9 @@ private enum LioPlaceThumbnailCache {
             ]
             return CGImageSourceCreateThumbnailAtIndex(source, 0, thumbOptions as CFDictionary)
         }.value
-        guard let cgImage else { return nil }
+        guard !Task.isCancelled, let cgImage else { return nil }
         let uiImage = UIImage(cgImage: cgImage)
-        store(uiImage, for: url)
+        store(uiImage, for: url, maxPixelSize: maxPixelSize)
         return uiImage
     }
 }
@@ -107,12 +132,15 @@ struct LioPlaceArtworkView: View {
     var fallbackCategory: LioPlace.Category = .attraction
     var fallbackSymbol: String = "photo"
 
+    @State private var loadedURL: URL?
     @State private var loaded: UIImage?
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
+        let cached = LioPlaceThumbnailCache.image(for: url, maxPixelSize: maxPixelSize)
+        let displayed = cached ?? (loadedURL == url ? loaded : nil)
         ZStack(alignment: .bottomLeading) {
-            if let image = loaded ?? LioPlaceThumbnailCache.image(for: url) {
+            if let image = displayed {
                 Image(uiImage: image)
                     .resizable()
                     .scaledToFill()
@@ -139,7 +167,15 @@ struct LioPlaceArtworkView: View {
             }
         }
         .task(id: url) {
-            loaded = await LioPlaceThumbnailCache.decode(url: url, maxPixelSize: maxPixelSize)
+            if let hit = LioPlaceThumbnailCache.image(for: url, maxPixelSize: maxPixelSize) {
+                loadedURL = url
+                loaded = hit
+                return
+            }
+            let decoded = await LioPlaceThumbnailCache.decode(url: url, maxPixelSize: maxPixelSize)
+            guard !Task.isCancelled else { return }
+            loadedURL = url
+            loaded = decoded
         }
     }
 }

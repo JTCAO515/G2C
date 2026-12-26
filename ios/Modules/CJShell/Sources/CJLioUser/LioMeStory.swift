@@ -31,7 +31,13 @@ struct LioMeStory: View {
     let status: String?
     let preview: Bool
     @ScaledMetric private var previewHeight: CGFloat = 228
+    @ScaledMetric private var previewMinHeight: CGFloat = 155
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var previewLineLimit: Int {
+        typeSize.isAccessibilitySize ? 5 : 7
+    }
 
     var body: some View {
         let paragraphs = LioMeUnderstanding.paragraphs(profile: profile, memories: state.items, language: language)
@@ -49,22 +55,16 @@ struct LioMeStory: View {
             }
             Divider().padding(.vertical, 16)
             if preview {
-                // Short stories stay fully opaque. Only overflowing text fades at the bottom.
-                GeometryReader { bounds in
-                    ViewThatFits(in: .vertical) {
-                        prose(paragraphs).fixedSize(horizontal: false, vertical: true)
-                        prose(paragraphs).fixedSize(horizontal: false, vertical: true)
-                            .frame(height: bounds.size.height, alignment: .top).clipped()
-                            .mask(LinearGradient(stops: [.init(color: .black, location: 0.74),
-                                                         .init(color: .clear, location: 1)],
-                                                 startPoint: .top, endPoint: .bottom))
-                    }
-                    .frame(height: bounds.size.height, alignment: .top)
-                }
-                .containerRelativeFrame(.vertical, alignment: .top) { length, _ in
-                    min(previewHeight, max(155, length * 0.26))
-                }
-                .clipped()
+                // Single-pass bounded text layout without offscreen alpha-mask passes:
+                // short stories stay crisp and complete; overflowing stories truncate cleanly at a line boundary.
+                prose(paragraphs, lineLimit: previewLineLimit)
+                    .frame(
+                        maxWidth: .infinity,
+                        minHeight: min(previewMinHeight, previewHeight),
+                        maxHeight: previewHeight,
+                        alignment: .topLeading
+                    )
+                    .clipped()
                 HStack(spacing: 8) {
                     Text(language.text("Read more", "阅读全文"))
                     Image(systemName: "chevron.forward").font(.subheadline.bold())
@@ -73,7 +73,7 @@ struct LioMeStory: View {
                 .foregroundStyle(scheme == .dark ? LioTheme.jade : Color(red: 0, green: 0.4, blue: 0.44))
                 .padding(.top, 14)
             } else {
-                prose(paragraphs)
+                prose(paragraphs, lineLimit: nil)
                 if profile != nil {
                     Text(language.text("Lio doesn’t use your profile details when answering.", "Lio 回答时不会使用你填写的个人资料。"))
                         .font(.footnote).foregroundStyle(LioGlassPalette.muted)
@@ -86,11 +86,13 @@ struct LioMeStory: View {
         .padding(.horizontal, 20).padding(.vertical, 18)
     }
 
-    private func prose(_ paragraphs: [String]) -> some View {
+    private func prose(_ paragraphs: [String], lineLimit: Int?) -> some View {
         VStack(alignment: .leading, spacing: 16) {
             if !paragraphs.isEmpty {
                 Text(verbatim: paragraphs.joined(separator: "\n\n"))
                     .lioScaledFont(19).lineSpacing(2)
+                    .lineLimit(lineLimit)
+                    .truncationMode(.tail)
             }
             if let status {
                 Text(verbatim: status).font(.subheadline)

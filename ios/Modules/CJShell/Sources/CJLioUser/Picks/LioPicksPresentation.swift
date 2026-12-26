@@ -22,17 +22,35 @@ struct LioPlaceThumbnailResolver: Sendable {
         return [.module, .main]
     }
 
+    private static let defaultBundleURLs: [URL] = defaultBundles.map(\.bundleURL.standardizedFileURL)
+
+    /// Single-pass static map `<stem>.jpg -> file URL` scanned once for `defaultBundles` (1 directory scan
+    /// replaces 474–1,896 per-card `Bundle.url` + `stat()` calls).
+    static let bundledIndex: [String: URL] = scanBundles(defaultBundles)
+
+    /// Forces the one-time `PlaceThumbs` directory scan on a background thread during startup prewarm.
+    static func prewarm() {
+        _ = bundledIndex
+    }
+
     let bundles: [Bundle]
     let directory: URL?
+    private let preindexed: [String: URL]?
 
     init(bundle: Bundle? = .module, directory: URL? = nil) {
-        self.bundles = bundle.map { [$0] } ?? []
-        self.directory = directory
+        self.init(bundles: bundle.map { [$0] } ?? [], directory: directory)
     }
 
     init(bundles: [Bundle], directory: URL? = nil) {
         self.bundles = bundles
         self.directory = directory
+        if directory != nil {
+            self.preindexed = nil
+        } else if bundles.map(\.bundleURL.standardizedFileURL) == Self.defaultBundleURLs {
+            self.preindexed = Self.bundledIndex
+        } else {
+            self.preindexed = Self.scanBundles(bundles)
+        }
     }
 
     /// Strict manifest filename check: lowercase ASCII `[a-z0-9][a-z0-9_-]*\.png`, no path separators or traversal.
@@ -81,20 +99,68 @@ struct LioPlaceThumbnailResolver: Sendable {
             }
             return candidate
         }
-        let stem = String(jpgFilename.dropLast(Self.bundledExtension.count + 1))
-        for bundle in bundles {
-            for subdirectory in [Self.defaultSubdirectory, nil] as [String?] {
-                if let found = bundle.url(forResource: stem, withExtension: Self.bundledExtension, subdirectory: subdirectory),
-                   Self.isNonEmptyRegularFile(found) {
-                    return found
-                }
-            }
-        }
-        return nil
+        return preindexed?[jpgFilename]
     }
 
     static func illustrationLabel(_ language: LioLanguage) -> String {
         LioPicksCopy.illustration(language)
+    }
+
+    /// Scans `PlaceThumbs/` (and flat bundle fallback) once per bundle with prefetched file metadata.
+    private static func scanBundles(_ bundles: [Bundle]) -> [String: URL] {
+        var index: [String: URL] = [:]
+        let keys: [URLResourceKey] = [.isRegularFileKey, .fileSizeKey]
+        let fileManager = FileManager.default
+
+        for bundle in bundles {
+            if let folder = bundle.url(forResource: defaultSubdirectory, withExtension: nil),
+               let contents = try? fileManager.contentsOfDirectory(
+                   at: folder,
+                   includingPropertiesForKeys: keys,
+                   options: [.skipsHiddenFiles]
+               ) {
+                for url in contents {
+                    let filename = url.lastPathComponent
+                    guard index[filename] == nil,
+                          isValidBundledFilename(filename),
+                          isNonEmptyRegularFile(url) else {
+                        continue
+                    }
+                    index[filename] = url
+                }
+            } else if let urls = bundle.urls(forResourcesWithExtension: bundledExtension, subdirectory: defaultSubdirectory) {
+                for url in urls {
+                    let filename = url.lastPathComponent
+                    guard index[filename] == nil,
+                          isValidBundledFilename(filename),
+                          isNonEmptyRegularFile(url) else {
+                        continue
+                    }
+                    index[filename] = url
+                }
+            }
+
+            if let flatURLs = bundle.urls(forResourcesWithExtension: bundledExtension, subdirectory: nil) {
+                for url in flatURLs {
+                    let filename = url.lastPathComponent
+                    guard index[filename] == nil,
+                          isValidBundledFilename(filename),
+                          isNonEmptyRegularFile(url) else {
+                        continue
+                    }
+                    index[filename] = url
+                }
+            }
+        }
+        return index
+    }
+
+    private static func isValidBundledFilename(_ filename: String) -> Bool {
+        let suffix = "." + bundledExtension
+        guard filename.hasSuffix(suffix), filename.count <= 128 else { return false }
+        let stem = String(filename.dropLast(suffix.count))
+        guard let first = stem.unicodeScalars.first, isLowerAlnum(first) else { return false }
+        return stem.unicodeScalars.allSatisfy { isLowerAlnum($0) || $0 == "_" || $0 == "-" }
     }
 
     private static func isLowerAlnum(_ scalar: Unicode.Scalar) -> Bool {

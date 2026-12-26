@@ -137,12 +137,43 @@ enum LioMetroMapFailure: Error, Equatable {
 extension LioMetroMap {
     static let schema = "lio.metro.v1"
 
+    private final class CacheBox: NSObject {
+        let map: LioMetroMap
+        init(_ map: LioMetroMap) { self.map = map }
+    }
+
+    private final class BundledCacheStorage: @unchecked Sendable {
+        let cache: NSCache<NSString, CacheBox>
+        init() {
+            let cache = NSCache<NSString, CacheBox>()
+            cache.countLimit = 12
+            self.cache = cache
+        }
+    }
+
+    private static let bundledCache = BundledCacheStorage()
+
+    static func cachedBundled(_ city: LioMetroCity) -> LioMetroMap? {
+        guard let cached = bundledCache.cache.object(forKey: city.id as NSString)?.map,
+              cached.city == city else {
+            return nil
+        }
+        return cached
+    }
+
+    static func clearBundledCache() {
+        bundledCache.cache.removeAllObjects()
+    }
+
     static func bundled(_ city: LioMetroCity) throws -> LioMetroMap {
+        if let cached = cachedBundled(city) { return cached }
         guard let name = city.mapResource,
               let url = Bundle.module.url(forResource: name, withExtension: "json", subdirectory: "Metro") else {
             throw LioMetroMapFailure.missing
         }
-        return try read(Data(contentsOf: url), city: city)
+        let decoded = try read(Data(contentsOf: url), city: city)
+        bundledCache.cache.setObject(CacheBox(decoded), forKey: city.id as NSString)
+        return decoded
     }
 
     private struct File: Decodable {
@@ -267,11 +298,7 @@ extension LioMetroMap {
     private static func isDay(_ value: String) -> Bool { day(value) != nil }
 
     private static func day(_ value: String) -> Date? {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.timeZone = TimeZone(identifier: "Asia/Shanghai")
-        formatter.dateFormat = "yyyy-MM-dd"
-        return formatter.date(from: value)
+        LioCachedFormatters.isoDayShanghai.withFormatter { $0.date(from: value) }
     }
 
     /// "Source: Beijing Subway official site, checked 24 Nov 2026" in the reader's language.

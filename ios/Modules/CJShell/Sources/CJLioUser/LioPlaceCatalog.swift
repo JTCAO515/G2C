@@ -1,4 +1,5 @@
 import Foundation
+import os
 
 /// The places the Stay and Explore tools offer (#2004, #2005): only what we have collected (the place library),
 /// never a web-wide search. It adds to `LioPlace` (#1992) the few fields those tools sort and filter by and
@@ -59,15 +60,83 @@ struct LioPlaceCatalog: Sendable {
         var entries: [Entry] = []
         for (data, isDevelopment) in [(library, false), (developmentPack, true)] {
             guard let data else { continue }
-            let extras = Self.extras(in: data)
-            for place in LioPlaceRepository.places(in: data) where seen.insert(place.id).inserted {
-                entries.append(Entry(place: place, extras: extras[place.id] ?? .none, isDevelopment: isDevelopment))
+            for entry in Self.decodeEntries(in: data, isDevelopment: isDevelopment) where seen.insert(entry.id).inserted {
+                entries.append(entry)
             }
         }
         self.entries = entries
     }
 
     init(entries: [Entry]) { self.entries = entries }
+
+    /// Single-pass `JSONDecoder` decoding of both `LioPlace` and `Extras` from `data` (no second `JSONSerialization` pass).
+    static func decodeEntries(in data: Data, isDevelopment: Bool = false) -> [Entry] {
+        let decoder = JSONDecoder()
+        let decoded: [DecodedRow]
+        if let document = try? decoder.decode(DecodedDocument.self, from: data) {
+            decoded = document.places.compactMap(\.value)
+        } else if let bare = try? decoder.decode([Lossy<DecodedRow>].self, from: data) {
+            decoded = bare.compactMap(\.value)
+        } else {
+            return []
+        }
+        var seen = Set<String>()
+        var result: [Entry] = []
+        result.reserveCapacity(decoded.count)
+        for row in decoded where seen.insert(row.place.id).inserted {
+            result.append(Entry(place: row.place, extras: row.extras, isDevelopment: isDevelopment))
+        }
+        return result
+    }
+
+    private struct DecodedDocument: Decodable {
+        let places: [Lossy<DecodedRow>]
+    }
+
+    private struct DecodedRow: Decodable {
+        private struct Key: CodingKey {
+            let stringValue: String
+            let intValue: Int? = nil
+            init(_ value: String) { stringValue = value }
+            init?(stringValue: String) { self.stringValue = stringValue }
+            init?(intValue: Int) { nil }
+        }
+
+        private struct LocationAmap: Decodable {
+            let amapID: String?
+            init(from decoder: Decoder) throws {
+                let c = try decoder.container(keyedBy: Key.self)
+                amapID = try? c.decodeIfPresent(String.self, forKey: Key("amap_id"))
+            }
+        }
+
+        let place: LioPlace
+        let extras: Extras
+
+        init(from decoder: Decoder) throws {
+            let place = try LioPlace(from: decoder)
+            let c = try decoder.container(keyedBy: Key.self)
+            let tier = try? c.decodeIfPresent(String.self, forKey: Key("tier"))
+            let rank = (try? c.decodeIfPresent(Int.self, forKey: Key("rank"))).flatMap { $0 > 0 ? $0 : nil }
+            let star = (try? c.decodeIfPresent(Int.self, forKey: Key("star"))).flatMap { (1...5).contains($0) ? $0 : nil }
+            let priceBand = (try? c.decodeIfPresent(String.self, forKey: Key("price_band"))).flatMap(PriceBand.init(rawValue:))
+            let acceptsForeigners = try? c.decodeIfPresent(Bool.self, forKey: Key("accepts_foreigners"))
+            let locationAmap = (try? c.decodeIfPresent(LocationAmap.self, forKey: Key("location")))?.amapID
+            let topAmap = try? c.decodeIfPresent(String.self, forKey: Key("amap_id"))
+            let amapID = [locationAmap, topAmap].lazy
+                .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
+                .first { !$0.isEmpty }
+            self.place = place
+            self.extras = Extras(
+                isMainTier: tier != "backup",
+                rank: rank,
+                star: star,
+                priceBand: priceBand,
+                acceptsForeigners: acceptsForeigners,
+                amapID: amapID
+            )
+        }
+    }
 
     func entry(id: String) -> Entry? { entries.first { $0.id == id } }
 
@@ -107,14 +176,18 @@ struct LioPlaceCatalog: Sendable {
 
     static let libraryResource = LioPlaceRepository.libraryResource
 
-    /// The catalog this build shows: the library, plus in Debug builds the development pack when one was asked for.
+    /// The catalog this build shows: the single shared parsed `LioPlaces.v1.json`, plus in Debug builds the
+    /// development pack when one was asked for.
     static let current: LioPlaceCatalog = {
-        let library = LioPlaceRepository.resource(libraryResource)
+        let baseEntries = LioBundledPlaces.entries
         #if DEBUG
-        return LioPlaceCatalog(library: library, developmentPack: developmentPackData())
-        #else
-        return LioPlaceCatalog(library: library)
+        if let devData = developmentPackData() {
+            var seen = Set(baseEntries.map(\.id))
+            let extra = decodeEntries(in: devData, isDevelopment: true).filter { seen.insert($0.id).inserted }
+            return LioPlaceCatalog(entries: baseEntries + extra)
+        }
         #endif
+        return LioPlaceCatalog(entries: baseEntries)
     }()
 
     #if DEBUG

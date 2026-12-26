@@ -55,14 +55,9 @@ struct LioRoadbook: Identifiable, Sendable {
     }
 
     static func shortDate(_ value: String, _ language: LioLanguage) -> String {
-        let parser = DateFormatter()
-        parser.calendar = Calendar(identifier: .gregorian)
-        parser.locale = Locale(identifier: "en_US_POSIX")
-        parser.timeZone = TimeZone(identifier: "UTC")
-        parser.dateFormat = "yyyy-MM-dd"
-        guard let date = parser.date(from: value) else { return value }
-        parser.dateFormat = language == .chinese ? "M月d日" : "MMM d"
-        return parser.string(from: date)
+        guard let date = LioCachedFormatters.isoDayUTC.withFormatter({ $0.date(from: value) }) else { return value }
+        let output = language == .chinese ? LioCachedFormatters.shortDateChineseUTC : LioCachedFormatters.shortDateEnglishUTC
+        return output.withFormatter { $0.string(from: date) }
     }
 
     /// Shown with every reminder: opening hours, bookings and prices are never live data here.

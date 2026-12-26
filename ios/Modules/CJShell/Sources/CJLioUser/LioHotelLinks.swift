@@ -43,13 +43,11 @@ struct LioHotelSearch: Sendable {
         }
         guard guests > 0 else { throw .invalidGuestCount }
 
-        let formatter = DateFormatter()
-        formatter.calendar = Self.calendar
-        formatter.timeZone = Self.calendar.timeZone
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = "yyyy-MM-dd"
-        self.checkIn = formatter.string(from: checkIn)
-        self.checkOut = formatter.string(from: checkOut)
+        let (formattedCheckIn, formattedCheckOut) = LioCachedFormatters.hotelLinkDay.withFormatter { formatter in
+            (formatter.string(from: checkIn), formatter.string(from: checkOut))
+        }
+        self.checkIn = formattedCheckIn
+        self.checkOut = formattedCheckOut
         self.guests = guests
         self.language = language
     }

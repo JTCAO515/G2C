@@ -7,5 +7,6 @@ import CJLioUser
         let details = try capturedTripDirectory.child(LioShowCardDetailsStore.directoryName)
         try details.removeOwnedFile(named: LioShowCardDetailsStore.fileName)
         try details.removeEmptyChild()
+        LioShowCardDetailsStore.invalidateMemoryCache()
     }
 }

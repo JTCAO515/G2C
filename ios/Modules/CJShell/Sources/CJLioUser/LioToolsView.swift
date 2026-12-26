@@ -98,7 +98,7 @@ struct LioToolsView: View {
 
     private func arrivalBannerSection(_ context: LioToolContext, visible: [LioTool]) -> some View {
         TimelineView(.everyMinute) { clock in
-            let (profile, today) = context.travelProfile(now: clock.date)
+            let (profile, today) = context.cachedTravelProfile(now: clock.date)
             let phase = profile.tripPhase
                 ?? LioTripChecklist.phase(arrival: profile.arrival, lastDay: profile.lastDay, today: today)
             let tripKey = LioArrivalBannerDismissal.tripKey(tripID: profile.currentTrip?.id, arrival: profile.arrival)
@@ -185,7 +185,7 @@ struct LioToolsView: View {
     var body: some View {
         let checkDate = picksOverlayStore?.currentDate ?? .now
         let resolvedCatalog = LioPicksCatalog.current.resolved(using: picksOverlayStore, asOf: checkDate)
-        let tripCityID = context.travelProfile(now: checkDate).profile.city?.id
+        let tripCityID = context.cachedTravelProfile(now: checkDate).profile.city?.id
         let activeCity = LioPicksNavigation.defaultShowcaseCity(
             manualCity: manualPicksCity,
             hasManualSelection: hasManualPicksCity,
@@ -247,6 +247,9 @@ struct LioToolsView: View {
             dismissedArrivalScope = newScope
             dismissedArrivalKeys = LioArrivalBannerDismissal.dismissedKeys(scope: newScope)
             manuallyExpandedArrival = false
+        }
+        .task(id: arrivalDismissScope) {
+            await context.warmTravelProfile()
         }
         .sheet(item: $openedPick) { entry in
             let resolvedCatalog = LioPicksCatalog.current.resolved(

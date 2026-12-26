@@ -814,12 +814,15 @@ struct LioTripHome: View {
             tabSession.openMap(day: map.dayNumber)
             selectedMapPointID = nil
         } label: {
+            let mapHeight = min(todayMapCardHeight, 220)
             ZStack {
-                LioMapKitTripLayer()
-                    .content(scene: LioTripMapScene(map.today, language: language), selectedID: nil) { _ in }
-                    .frame(height: min(todayMapCardHeight, 220))
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
+                LioTripMapSnapshotView(
+                    scene: LioTripMapScene(map.today, language: language),
+                    defaultHeight: mapHeight
+                )
+                .frame(height: mapHeight)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
                 VStack {
                     HStack {
                         Spacer(minLength: 0)

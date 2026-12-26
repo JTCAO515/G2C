@@ -185,14 +185,10 @@ enum LioTravelNumberReminders {
     /// A full supplier time, `yyyy-MM-dd HH:mm[:ss]`, read on a fixed clock; nil for anything else (a bare `HH:mm`
     /// cannot be compared across midnight, so it never makes a change).
     static func supplierTime(_ text: String) -> Date? {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.timeZone = TimeZone(identifier: "UTC")
-        for format in ["yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm"] {
-            formatter.dateFormat = format
-            if let date = formatter.date(from: text) { return date }
+        if let date = LioCachedFormatters.supplierTimeWithSecondsUTC.withFormatter({ $0.date(from: text) }) {
+            return date
         }
-        return nil
+        return LioCachedFormatters.supplierTimeMinutesUTC.withFormatter { $0.date(from: text) }
     }
 
     private static func minutes(_ from: Date, _ to: Date) -> Int { Int((to.timeIntervalSince(from) / 60).rounded()) }
