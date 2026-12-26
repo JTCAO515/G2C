@@ -650,6 +650,30 @@
       "sha256": "b7740d1aefbc512e30c096ee88f857a5083574d9ee79ea5c7ef72ef47e3d5e03",
       "down": "backend/migrations/down/0081_cj_account_roster.down.sql",
       "down_sha256": "fa67dfd67fe5b9ec094233a1ed76cbd98fe5d7921510dede2b2a2b1685dd5cd7"
+    },
+    {
+      "version": 82,
+      "name": "v4_focus_tables_rls",
+      "file": "backend/migrations/0082_v4_focus_tables_rls.sql",
+      "sha256": "269eb3ada837359d5858391fa3db6d04e3e4e3accfe39fed7ef56598ba9df66b",
+      "down": "backend/migrations/down/0082_v4_focus_tables_rls.down.sql",
+      "down_sha256": "b017327c7491b107dfd25d4befc15fcc854bbbf50c21a39d1af5f34d6c3a86bc"
+    },
+    {
+      "version": 83,
+      "name": "v4_focus_provenance_cleanup",
+      "file": "backend/migrations/0083_v4_focus_provenance_cleanup.sql",
+      "sha256": "553c1a09f6436110ae1b6ab607b9c973258b86fad97c74058b89861a15641cd6",
+      "down": "backend/migrations/down/0083_v4_focus_provenance_cleanup.down.sql",
+      "down_sha256": "060c65cbc08d2614833c41a9aa2bb6b3475ad86fac9dfd24c09858f9622077a7"
+    },
+    {
+      "version": 84,
+      "name": "v4_focus_pins_and_registry",
+      "file": "backend/migrations/0084_v4_focus_pins_and_registry.sql",
+      "sha256": "842fdb4a035abe8f27bd9ac0098bb30daff7411dfb6aacc611fc5071e81f3647",
+      "down": "backend/migrations/down/0084_v4_focus_pins_and_registry.down.sql",
+      "down_sha256": "932f7d334cbd7ea38295b436b706a75b3cf8fb5f07237a7d9a8b20bcc5daa0e2"
     }
   ]
 }

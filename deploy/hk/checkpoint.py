@@ -279,8 +279,7 @@ def export(destination,control,*,base=None,schema_root=None):
                 connection.execute(sql.SQL('LOCK TABLE {} IN SHARE MODE').format(sql.Identifier(*table.split('.'))))
             fences=local.fence_state(connection)
             if prior is not None:
-                for table in ('cj_account_fence','cj_memory_erasure_fence','cj_run_payload_erasure'):
-                    if not set(prior['fences'][table])<=set(fences[table]):raise ValueError('irreversible_fence_regressed')
+                local.verify_irreversible_fences(connection,prior['fences'],fences)
             dump=destination/'database.dump'
             row_state,sequences=staging.dump(connection,tables,dump,schema_root)
             authorization()
@@ -323,8 +322,7 @@ def export_online(destination,control,*,base=None,schema_root=None):
                     instance,family=identity(connection)
                     fences=local.fence_state(connection)
                     if prior is not None:
-                        for table in ('cj_account_fence','cj_memory_erasure_fence','cj_run_payload_erasure'):
-                            if not set(prior['fences'][table])<=set(fences[table]):raise ValueError('irreversible_fence_regressed')
+                        local.verify_irreversible_fences(connection,prior['fences'],fences)
                     dump=destination/'database.dump'
                     row_state,sequences=staging.dump(connection,tables,dump,schema_root,prepared=stage)
                     authorization()
@@ -388,7 +386,12 @@ def restore(target,base,safety,source_control,target_control,*,schema_root=None)
         authority['consumed']=True;atomic(source_control/'latest.json',authority)
         listing=subprocess.check_output(['pg_restore','--list',str(Path(safety)/'database.dump')],text=True)
         lines=listing.splitlines()
-        proofs=[line for line in lines if ' TABLE DATA public ' in line and line.split(' TABLE DATA public ',1)[1].split()[0] in local.FENCES]
+        expected_fences=tuple(table for table in local.FENCES if table in latest['fences'])
+        if not set(local.BASE_FENCES)<=set(expected_fences) or (83 in latest['schema'] and 'cj_v4_revoked_root' not in expected_fences):
+            raise ValueError('complete_fence_archive_required')
+        proofs=[line for line in lines if ' TABLE DATA public ' in line and line.split(' TABLE DATA public ',1)[1].split()[0] in expected_fences]
+        if len(proofs)!=len(expected_fences):
+            raise ValueError('complete_fence_archive_required')
         lines=proofs+[line for line in lines if line not in proofs]
         with tempfile_order(target_control,lines) as order:
             schema.apply_data(target,Path(safety)/'database.dump',order,schema_root)

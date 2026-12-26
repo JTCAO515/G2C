@@ -36,6 +36,9 @@ class _AccountHook:
                 # canonical row lock/physical audit. Bootstrap uses shared locks.
                 cursor.execute('SELECT pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(%s,0))',
                                ('cj-c-account-scope:'+self.scope_table+':'+self.domain_scope,))
+                if self.target=='business/trip-authoritative':
+                    cursor.execute('SELECT pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(%s,0))',
+                                   ('cj-v4-scope-barrier:'+self.domain_scope,))
                 # The same canonical scope row precedes every C write. The
                 # cleanup role's local column grant permits locking, not rename.
                 cursor.execute(f'SELECT scope FROM {self.scope_table} WHERE scope=%s FOR UPDATE',(self.domain_scope,))
@@ -75,7 +78,11 @@ class MemoryAuthorityAccountHook(_AccountHook):
 class TripAuthorityAccountHook(_AccountHook):
     target='business/trip-authoritative'
     scope_table='cj_trip_scope'
-    content_tables=('cj_trip_ops_basis','cj_trip_ops_proposal','cj_journey_wish','cj_journey','cj_trip_withdrawal','cj_trip_commit_time','cj_trip_item_tombstone','cj_trip_item_origin','cj_trip_scoped_action','cj_trip_scoped_result','cj_trip_scoped_basis',
+    content_tables=('cj_turn_event','cj_turn_binding','cj_decision_slot','cj_focus_frame',
+        'cj_dialogue_episode','cj_v4_payload_registry','cj_v4_revoked_root',
+        'cj_trip_ops_basis','cj_trip_ops_proposal','cj_journey_wish','cj_journey',
+        'cj_trip_withdrawal','cj_trip_commit_time','cj_trip_item_tombstone','cj_trip_item_origin',
+        'cj_trip_scoped_action','cj_trip_scoped_result','cj_trip_scoped_basis',
         'cj_trip_needs_edit','cj_trip_needs_plan_context','cj_trip_needs_current','cj_trip_needs_action',
         'cj_trip_needs_basis','cj_trip_manual_intent','cj_trip_manual_basis',
         'cj_trip_receipt','cj_trip_record','cj_trip_proposal','cj_trip_scope')

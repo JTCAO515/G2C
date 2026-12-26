@@ -1127,8 +1127,13 @@ def verify_upgrade(root, blueprint, target, *, direct=False):
                         assert any(row[2]['attempts'].get('original-attempt',{}).get('state')=='unknown'
                                    for row in prior_quota)
             old=checkpoint.verified(control/'release.json')
-            checkpoint.atomic(prior/'manifest.json',dict(schema=demo_schema._previous(target),
-                lineage=old['lineage'],fences=original))
+            prior_versions=demo_schema._previous(target)
+            prior_fences=demo_schema._expected_upgrade_fences(
+                original,list(range(1,52 if chained(target) else target)),prior_versions)
+            with operator() as (db,_):
+                assert checkpoint.local.fence_state(db)==prior_fences
+            checkpoint.atomic(prior/'manifest.json',dict(schema=prior_versions,
+                lineage=old['lineage'],fences=prior_fences))
             if not direct and target>=demo_schema.FIRST_SINGLE and target in schema_chain.CHAIN_FROM:
                 check_chain_start(control,backups,operator,schema_root,target)
             if target==76:
@@ -1169,7 +1174,11 @@ def verify_upgrade(root, blueprint, target, *, direct=False):
             base=demo_schema.daily_base(control,backups,'previous')
             assert base==backups/f'demo-schema{target}'
             result=checkpoint.verified(base/'manifest.json')
-            assert result['fences']==original and result['lineage']==old['lineage']
+            expected_fences=demo_schema._expected_upgrade_fences(
+                prior_fences,prior_versions,list(range(1,target+1)))
+            if target==83:
+                assert expected_fences=={**original,'cj_v4_revoked_root':[]}
+            assert result['fences']==expected_fences and result['lineage']==old['lineage']
             with operator() as (db,_):
                 checkpoint.require_release(db,control)
                 if target==52:

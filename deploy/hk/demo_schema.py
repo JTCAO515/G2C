@@ -24,8 +24,38 @@ def _require_idle(db):
         raise ValueError('original application work still in flight')
 
 
-def _complete(marker,manifest,intent):
-    if manifest['fences']!=intent['original_fences'] or manifest['lineage']!=intent['lineage']:
+V4_REVOKED_ROOT_SCHEMA=83
+
+
+def _expected_upgrade_fences(original_fences,prior_versions,target_versions):
+    """Expected post-upgrade fence state: identical bytes on every pre-existing fence, plus an empty
+    cj_v4_revoked_root key ONLY when this upgrade newly applies migration 0083."""
+    expected=dict(original_fences)
+    if (V4_REVOKED_ROOT_SCHEMA not in prior_versions
+            and V4_REVOKED_ROOT_SCHEMA in target_versions
+            and 'cj_v4_revoked_root' not in expected):
+        expected['cj_v4_revoked_root']=[]
+    return expected
+
+
+def _daily_base_fences_valid(prior_fences,manifest_fences,prior_schema,current_schema):
+    prior_keys=set(prior_fences)
+    manifest_keys=set(manifest_fences)
+    if not prior_keys<=manifest_keys:
+        return False
+    allowed_extra=({'cj_v4_revoked_root'}-prior_keys
+                   if V4_REVOKED_ROOT_SCHEMA not in prior_schema and V4_REVOKED_ROOT_SCHEMA in current_schema
+                   else set())
+    if manifest_keys-prior_keys!=allowed_extra:
+        return False
+    return all(set(prior_fences[name])<=set(manifest_fences[name]) for name in prior_keys)
+
+
+def _complete(marker,manifest,intent,*,prior_versions=None,target_versions=None):
+    target_versions=manifest['schema'] if target_versions is None else target_versions
+    prior_versions=_previous(target_versions[-1]) if prior_versions is None else prior_versions
+    expected_fences=_expected_upgrade_fences(intent['original_fences'],prior_versions,target_versions)
+    if manifest['fences']!=expected_fences or manifest['lineage']!=intent['lineage']:
         raise ValueError('Demo upgrade fence state changed')
     complete=dict(state='COMPLETE',lineage=manifest['lineage'],
         dump_sha256=manifest['dump_sha256'],original_fences=intent['original_fences'])
@@ -385,13 +415,16 @@ def _migrate_quota_schema(db):
     db.execute('INSERT INTO public.cj_demo_quota_upgrade VALUES (true)')
 
 
-def _resume_publication(db,control,destination,intent,release,instance):
+def _resume_publication(db,control,destination,intent,release,instance,*,prior_versions=None,target_versions=None):
     manifest=checkpoint.verified(destination/'manifest.json')
     digest=manifest['dump_sha256']
     lineage=intent['lineage']
+    expected_versions=checkpoint.versions() if target_versions is None else target_versions
+    base_versions=_previous(expected_versions[-1]) if prior_versions is None else prior_versions
+    expected_fences=_expected_upgrade_fences(intent['original_fences'],base_versions,expected_versions)
     if (manifest['version']!='g2c-beta-data-checkpoint.1'
-            or manifest['schema']!=checkpoint.versions() or manifest['archived_instance']!=intent['original_instance']
-            or manifest['lineage']!=lineage or manifest['fences']!=intent['original_fences']
+            or manifest['schema']!=expected_versions or manifest['archived_instance']!=intent['original_instance']
+            or manifest['lineage']!=lineage or manifest['fences']!=expected_fences
             or checkpoint.local.checksum(destination/'database.dump')!=digest):
         raise ValueError('original quota backup mismatch')
     latest=control/'latest.json'
@@ -481,7 +514,7 @@ def upgrade(control,backups,*,target=49,schema_root=None):
                 created,existing=demo_period_extension.provision(db)
                 print(f'Demo extension period: {created} ledgers created, {existing} already present')
     manifest=checkpoint.export(destination,control,schema_root=schema_root)
-    _complete(marker,manifest,intent)
+    _complete(marker,manifest,intent,prior_versions=_previous(target),target_versions=expected)
     if target==52:
         print(f'Quota raised for {current_count} current and {next_count} next-period ledgers')
     print(f'PASS exact additive {target} with original deletion fences and new signed local backup base')
@@ -575,16 +608,24 @@ def _resume_origin_schema(control,backups,*,target,schema_root):
         if target>=FIRST_SINGLE:_require_original_schema(control,lineage,target)
         applied=migrate.applied(db)
         expected=checkpoint.versions()
+        prior=_previous(target)
         if (intent['state']!='INTENT' or release['version']!='g2c-beta-release.1'
-                or release['lineage']!=lineage or lineage!=intent['lineage']
-                or checkpoint.local.fence_state(db)!=intent['original_fences']):
+                or release['lineage']!=lineage or lineage!=intent['lineage']):
+            raise ValueError('original wire-origin upgrade state unavailable')
+        if applied==prior:
+            expected_db_fences=intent['original_fences']
+        elif applied==expected:
+            expected_db_fences=_expected_upgrade_fences(intent['original_fences'],prior,expected)
+        else:
+            raise ValueError('original wire-origin schema unavailable')
+        if checkpoint.local.fence_state(db)!=expected_db_fences:
             raise ValueError('original wire-origin upgrade state unavailable')
         _require_idle(db)
         original_release=(instance,release['instance'],release['checkpoint'])==(
             intent['original_instance'],intent['original_instance'],intent['original_checkpoint'])
         if target in CHAIN_FROM and intent.get('from_version')!=CHAIN_FROM[target]:
             raise ValueError('original wire-origin upgrade state unavailable')
-        if applied==_previous(target):
+        if applied==prior:
             if not original_release or destination.exists() or _original_latest(control)!=intent['original_latest']:
                 raise ValueError('original rolled-back wire-origin state unavailable')
             _migration_session(db)
@@ -605,14 +646,15 @@ def _resume_origin_schema(control,backups,*,target,schema_root):
             if target>=ACCOUNT_ROSTER_SCHEMA:require_account_provisioner(db)
             if target==EXTENSION_SCHEMA:demo_period_extension.verify_applied(db)
         if not original_release:
-            manifest=_resume_publication(db,control,destination,intent,release,instance)
+            manifest=_resume_publication(db,control,destination,intent,release,instance,
+                                         prior_versions=prior,target_versions=expected)
             pending=marker.with_suffix('.tmp')
             if pending.exists():_preserve_unpublished(pending)
-            _complete(marker,manifest,intent)
+            _complete(marker,manifest,intent,prior_versions=prior,target_versions=expected)
             return
         if destination.exists():_preserve_unpublished(destination)
     manifest=checkpoint.export(destination,control,schema_root=schema_root)
-    _complete(marker,manifest,intent)
+    _complete(marker,manifest,intent,prior_versions=_previous(target),target_versions=checkpoint.versions())
 
 
 def daily_base(control,root,previous):
@@ -629,7 +671,7 @@ def daily_base(control,root,previous):
             or marker.get('from_version')!=CHAIN_FROM.get(current[-1])
             or prior['lineage']!=manifest['lineage'] or marker['lineage']!=manifest['lineage']
             or manifest['schema']!=current or marker['dump_sha256']!=manifest['dump_sha256']
-            or any(not set(prior['fences'][name])<=set(rows) for name,rows in manifest['fences'].items())):
+            or not _daily_base_fences_valid(prior['fences'],manifest['fences'],prior['schema'],current)):
         raise ValueError('original signed Demo backup base required')
     return base
 

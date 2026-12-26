@@ -1270,6 +1270,14 @@ def group_cj_account_roster():
 GROUPS.update(cj_account_roster=group_cj_account_roster)
 
 
+def group_v4_focus_schema_rls():
+    """#3653 (Build 109 Phase 1-A): migrations 0082..0084 v4 Focus-First schema, RLS, provenance closure, cleanup & restore pins."""
+    return script('backend/storage/tests/v4_focus_schema_rls_pg.py')
+
+
+GROUPS.update(v4_focus_schema_rls=group_v4_focus_schema_rls)
+
+
 # CI minutes per group: median of ci runs 51124383276, 51136162874 and 51209584425 on
 # 2026-12-22/2026-12-23 (ubuntu-latest, eatmydata, two lanes per runner; all 148 groups measured).
 # Groups under 0.15 minutes (including migrations at 0.04m) stay on DEFAULT_MINUTES = 0.1.
