@@ -49,11 +49,11 @@ struct LioReplyTextBlock: Equatable {
     }
 }
 
-/// Bounded main-actor cache of parsed Markdown reply blocks so exploration segments and notices
-/// do not re-run CommonMark parsing and display-guard checks on every parent re-render.
+/// Presentation-scoped main-actor cache of parsed Markdown reply blocks so exploration segments
+/// and notices do not re-run CommonMark parsing and display-guard checks on every parent re-render.
+/// Intentionally NOT a process-wide singleton: each `LioHome` presentation owns its own instance
+/// via `@State` + Environment and resets it on disappear, preventing any cross-account plaintext retention.
 @MainActor final class LioReplyMarkdownBlockCache {
-    static let shared = LioReplyMarkdownBlockCache()
-
     private enum Entry {
         case rendered([LioReplyTextBlock])
         case rejected
@@ -64,6 +64,7 @@ struct LioReplyTextBlock: Equatable {
     private var order: [String] = []
     private(set) var parseCount = 0
     private(set) var hitCount = 0
+    var entryCount: Int { entries.count }
 
     init(capacity: Int = 128) {
         self.capacity = max(1, capacity)
@@ -94,4 +95,8 @@ struct LioReplyTextBlock: Equatable {
         parseCount = 0
         hitCount = 0
     }
+}
+
+extension EnvironmentValues {
+    @Entry var lioReplyMarkdownBlockCache: LioReplyMarkdownBlockCache? = nil
 }

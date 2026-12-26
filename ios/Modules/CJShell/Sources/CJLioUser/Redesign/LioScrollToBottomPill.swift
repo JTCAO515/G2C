@@ -10,11 +10,22 @@ public struct LioScrollFollowState: Equatable, Sendable {
     public private(set) var isFollowing: Bool = true
     public private(set) var isNearBottom: Bool = true
     public private(set) var unreadCount: Int = 0
+    public private(set) var isUserInteracting: Bool = false
 
-    public init(isFollowing: Bool = true, isNearBottom: Bool = true, unreadCount: Int = 0) {
+    /// True only when auto-follow is active AND the traveler is not actively touching/scrolling the list.
+    public var shouldAutoScroll: Bool { isFollowing && !isUserInteracting }
+
+    public init(isFollowing: Bool = true, isNearBottom: Bool = true, unreadCount: Int = 0, isUserInteracting: Bool = false) {
         self.isFollowing = isFollowing
         self.isNearBottom = isNearBottom
         self.unreadCount = max(0, unreadCount)
+        self.isUserInteracting = isUserInteracting
+    }
+
+    /// Pauses or resumes streaming auto-scroll while the traveler's finger is touching or decelerating
+    /// the scroll view so slow upward drags inside the 0–64pt bottom band never fight `scrollTo`.
+    public mutating func setUserInteracting(_ interacting: Bool) {
+        isUserInteracting = interacting
     }
 
     /// Whether the floating scroll-to-bottom pill should be visible.
@@ -64,10 +75,48 @@ public struct LioScrollFollowState: Equatable, Sendable {
         isFollowing = true
         isNearBottom = true
         unreadCount = 0
+        isUserInteracting = false
     }
 
     public mutating func reset() {
         self = LioScrollFollowState()
+    }
+}
+
+/// Thread-safe handle allowing `@MainActor` `LioScrollToBottomThrottle.deinit` to cancel any pending
+/// trailing-edge sleep task without violating Swift 6 concurrency isolation.
+private final class LioTrailingScrollTaskHandle: @unchecked Sendable {
+    private let lock = NSLock()
+    private var task: Task<Void, Never>?
+
+    var isScheduled: Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return task != nil
+    }
+
+    func installIfEmpty(_ makeTask: () -> Task<Void, Never>) {
+        lock.lock()
+        defer { lock.unlock() }
+        guard task == nil else { return }
+        task = makeTask()
+    }
+
+    func clear() {
+        lock.lock()
+        task = nil
+        lock.unlock()
+    }
+
+    func cancel() {
+        let old: Task<Void, Never>? = {
+            lock.lock()
+            defer { lock.unlock() }
+            let existing = task
+            task = nil
+            return existing
+        }()
+        old?.cancel()
     }
 }
 
@@ -84,7 +133,7 @@ public final class LioScrollToBottomThrottle {
     private let autoSchedule: Bool
     private var lastScrollInstant: ContinuousClock.Instant?
     private var pendingAction: (@MainActor () -> Void)?
-    private var trailingTask: Task<Void, Never>?
+    private let trailingTask = LioTrailingScrollTaskHandle()
 
     public var hasPendingScroll: Bool { pendingAction != nil }
 
@@ -96,6 +145,10 @@ public final class LioScrollToBottomThrottle {
         self.minimumInterval = minimumInterval
         self.autoSchedule = autoSchedule
         self.nowProvider = now
+    }
+
+    deinit {
+        trailingTask.cancel()
     }
 
     /// Requests a scroll-to-bottom action. Runs immediately when `immediate == true` or
@@ -127,8 +180,7 @@ public final class LioScrollToBottomThrottle {
         if let last = lastScrollInstant, now - last < minimumInterval {
             return false
         }
-        trailingTask?.cancel()
-        trailingTask = nil
+        trailingTask.cancel()
         pendingAction = nil
         lastScrollInstant = now
         action()
@@ -137,8 +189,7 @@ public final class LioScrollToBottomThrottle {
 
     /// Cancels any pending trailing scroll (e.g., when the traveler scrolls up or leaves the view).
     public func cancel() {
-        trailingTask?.cancel()
-        trailingTask = nil
+        trailingTask.cancel()
         pendingAction = nil
     }
 
@@ -148,21 +199,23 @@ public final class LioScrollToBottomThrottle {
     }
 
     private func scheduleTrailingIfNeeded(remaining: Duration) {
-        guard autoSchedule, trailingTask == nil else { return }
-        trailingTask = Task { @MainActor [weak self] in
-            if remaining > .zero {
-                do {
-                    try await Task.sleep(for: remaining)
-                } catch {
-                    return
+        guard autoSchedule, !trailingTask.isScheduled else { return }
+        trailingTask.installIfEmpty {
+            Task { @MainActor [weak self] in
+                if remaining > .zero {
+                    do {
+                        try await Task.sleep(for: remaining)
+                    } catch {
+                        return
+                    }
                 }
+                guard !Task.isCancelled, let self else { return }
+                self.trailingTask.clear()
+                guard let action = self.pendingAction else { return }
+                self.pendingAction = nil
+                self.lastScrollInstant = self.nowProvider()
+                action()
             }
-            guard !Task.isCancelled, let self else { return }
-            self.trailingTask = nil
-            guard let action = self.pendingAction else { return }
-            self.pendingAction = nil
-            self.lastScrollInstant = self.nowProvider()
-            action()
         }
     }
 }

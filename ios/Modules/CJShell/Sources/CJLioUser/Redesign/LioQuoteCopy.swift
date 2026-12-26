@@ -1,3 +1,5 @@
+import CJMessageHTTP
+
 enum LioQuoteCopy {
     static func answer(_ display: LioExplorationPresentation, questionCount: Int) -> String? {
         if !display.segments.isEmpty {
@@ -6,11 +8,13 @@ enum LioQuoteCopy {
         return display.plainAnswer(questionCount: questionCount)
     }
 
-    /// Cheap structural guard used in SwiftUI `body` so attaching a quote context menu
-    /// never triggers CommonMark parsing or display-guard regexes until the user actually invokes an action.
+    /// Cheap display-guard check used in SwiftUI `body` so attaching a quote context menu
+    /// hides invalid actions for `LioPublicDisplay`-rejected replies without running full CommonMark
+    /// parsing until the user actually invokes "Copy" or "Make a card".
     static func hasMenuCandidate(_ answer: String?) -> Bool {
         guard let answer else { return false }
-        return !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        guard !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
+        return LioPublicDisplay.permitsText(answer)
     }
 
     /// Deferred rendering invoked only when the traveler taps "Copy" or "Make a card".

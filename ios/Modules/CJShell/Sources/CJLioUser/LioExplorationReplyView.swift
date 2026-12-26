@@ -16,6 +16,7 @@ struct LioExplorationReplyView: View {
     @State private var editing: LioExplorationPresentation.ProfileEntry?
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.openURL) private var openURL
+    @Environment(\.lioReplyMarkdownBlockCache) private var replyBlockCache
 
     private var usesQuestionPager: Bool {
         redesignFlags[.questionCards] && !typeSize.isAccessibilitySize && !questions.questions.isEmpty
@@ -188,20 +189,25 @@ struct LioExplorationReplyView: View {
     }
 
     @ViewBuilder private func replyText(_ text: String) -> some View {
-        LioExplorationCachedReplyText(text: text, language: language).equatable()
+        LioExplorationCachedReplyText(text: text, language: language, cache: replyBlockCache).equatable()
     }
 }
 
 private struct LioExplorationCachedReplyText: View, Equatable {
     let text: String
     let language: LioLanguage
+    let cache: LioReplyMarkdownBlockCache?
 
     nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
-        lhs.language == rhs.language && lhs.text.utf8.elementsEqual(rhs.text.utf8)
+        lhs.language == rhs.language
+            && lhs.cache === rhs.cache
+            && lhs.text.utf8.elementsEqual(rhs.text.utf8)
     }
 
     var body: some View {
-        if let blocks = LioReplyMarkdownBlockCache.shared.blocks(for: text) {
+        let renderedBlocks = cache?.blocks(for: text)
+            ?? LioReplyMarkdown.render(text).map(LioReplyTextBlock.make(from:))
+        if let blocks = renderedBlocks {
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(blocks.indices, id: \.self) { index in
                     Text(blocks[index].text).textSelection(.enabled)

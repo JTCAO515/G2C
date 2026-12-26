@@ -65,7 +65,7 @@ public enum MessageKeyProtection: Sendable {
         }
         return MessageKeyRecord(id: id, bytes: Data(data.suffix(32)))
     }
-    var backgroundReader: (@Sendable () throws -> MessageKeyRecord?)? {
+    var backgroundReader: (@Sendable () async throws -> MessageKeyRecord?)? {
         #if os(iOS)
         guard operations.isSystemKeychain else { return nil }
         let service = namespace.service

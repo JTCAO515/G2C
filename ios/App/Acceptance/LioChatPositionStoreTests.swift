@@ -7,36 +7,115 @@ import Testing
 @testable import CJMessageKeys
 @testable import LioPositionStoreAcceptance
 
+private actor BackgroundLookupGate {
+    private var enteredWaiters: [CheckedContinuation<Void, Never>] = []
+    private var releaseWaiters: [CheckedContinuation<Void, Never>] = []
+    private var enteredCount = 0
+    private var releasedCount = 0
+
+    func waitForEntry(count target: Int = 1) async {
+        while enteredCount < target {
+            await withCheckedContinuation { continuation in
+                if enteredCount >= target {
+                    continuation.resume()
+                } else {
+                    enteredWaiters.append(continuation)
+                }
+            }
+        }
+    }
+
+    func pause() async {
+        enteredCount += 1
+        let waiters = enteredWaiters
+        enteredWaiters.removeAll()
+        for waiter in waiters { waiter.resume() }
+        if releasedCount > 0 {
+            releasedCount -= 1
+            return
+        }
+        await withCheckedContinuation { continuation in
+            releaseWaiters.append(continuation)
+        }
+    }
+
+    func releaseOne() {
+        if !releaseWaiters.isEmpty {
+            releaseWaiters.removeFirst().resume()
+        } else {
+            releasedCount += 1
+        }
+    }
+
+    func releaseAll() {
+        let waiters = releaseWaiters
+        releaseWaiters.removeAll()
+        for waiter in waiters { waiter.resume() }
+    }
+}
+
 @MainActor private final class PositionKeys: MessageKeyPersistence {
     var record: MessageKeyRecord?
     var additions = 0
+    var gate: BackgroundLookupGate?
+    private let offMainFlag = OffMainFlag()
+
+    private final class OffMainFlag: @unchecked Sendable {
+        let lock = NSLock()
+        var value = false
+        func set(_ next: Bool) { lock.lock(); value = next; lock.unlock() }
+        func get() -> Bool { lock.lock(); defer { lock.unlock() }; return value }
+    }
+
+    var backgroundReaderRanOffMain: Bool { offMainFlag.get() }
+
+    private nonisolated static func isOffMainThread() -> Bool {
+        !Thread.isMainThread
+    }
+
+    var backgroundReader: (@Sendable () async throws -> MessageKeyRecord?)? {
+        guard let gate else { return nil }
+        let snapshotRecord = record
+        let flag = offMainFlag
+        return {
+            flag.set(Self.isOffMainThread())
+            await gate.pause()
+            return snapshotRecord
+        }
+    }
+
     func read() throws -> MessageKeyRecord? { record }
     func add(_ value: MessageKeyRecord) throws { additions += 1; record = value }
     func remove(expectedID: UUID) throws { record = nil }
 }
+
 @MainActor private final class PositionFixture {
     let directory: URL
     let namespace: MessageKeyNamespace
     let records = PositionKeys()
     let keys: ScopedMessageKeyProvider
     var active = true
-    init() throws {
+    init(gate: BackgroundLookupGate? = nil) throws {
         directory = FileManager.default.temporaryDirectory.appendingPathComponent("synthetic-lio-position-" + UUID().uuidString)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
         namespace = .init(environment: UUID(), account: UUID(), purpose: .localMessageStorageV1)
+        records.gate = gate
         keys = ScopedMessageKeyProvider(namespace: namespace, persistence: records, randomBytes: { Data(repeating: 7, count: 32) })
         _ = try keys.create(storageState: .confirmedEmpty, for: keys.begin(.create))
     }
-    func store() throws -> LioChatPositionStore {
-        try .init(directory: directory, namespace: namespace, keys: keys, validate: { [self] in
+    func store(keys overrideKeys: ScopedMessageKeyProvider? = nil, validate overrideValidate: (@MainActor @Sendable () throws -> Void)? = nil) throws -> LioChatPositionStore {
+        let provider = overrideKeys ?? keys
+        let validator = overrideValidate ?? { [self] in
             guard active else { throw RecoveryError.inactive }
-        })
+        }
+        return try .init(directory: directory, namespace: namespace, keys: provider, validate: validator)
     }
     func cleanup() {
         do { try FileManager.default.removeItem(at: directory) }
         catch { Issue.record("Synthetic position directory cleanup failed") }
     }
 }
+
 @MainActor struct LioChatPositionStoreTests {
     @Test func nonRegularPositionIsRejectedWithoutWaitingForAWriter() throws {
         let f = try PositionFixture(); defer { f.cleanup() }
@@ -166,31 +245,173 @@ import Testing
         #expect(try store.load() == Data("synthetic preserved draft".utf8))
     }
 
-    @Test func asyncBackgroundActorSerializesConcurrentSavesWithoutDataLossOrMainThreadBlocking() async throws {
-        let f = try PositionFixture(); defer { f.cleanup() }
+    @Test func asyncBackgroundCoordinatorSerializesConcurrentSavesInStrictFIFOOrderWithRealSuspendedKeychain() async throws {
+        let gate = BackgroundLookupGate()
+        let f = try PositionFixture(gate: gate); defer { f.cleanup() }
         let store = try f.store()
-        let payloads = (1...20).map { Data("synthetic-serial-draft-\($0)".utf8) }
-        try await withThrowingTaskGroup(of: Void.self) { group in
-            for payload in payloads {
-                group.addTask {
-                    try await store.saveAsync(payload)
-                }
-            }
-            try await group.waitForAll()
-        }
-        let persisted = try #require(try store.load())
-        #expect(payloads.contains(persisted))
+        let first = Data("synthetic-older-draft-1".utf8)
+        let second = Data("synthetic-newer-draft-2".utf8)
 
-        // Final sequential write always lands intact after concurrent bursts.
-        let finalDraft = Data("synthetic-final-draft-北京行程".utf8)
-        try await store.saveAsync(finalDraft)
-        #expect(try store.load() == finalDraft)
+        // Start save #1 and wait until it suspends inside the real CheckedContinuation-gated backgroundReader.
+        let task1 = Task { @MainActor in try await store.saveAsync(first) }
+        await gate.waitForEntry(count: 1)
 
-        // File remains ciphertext-only with strict 0600 permissions.
+        // Start save #2 while save #1 is suspended; FIFO coordinator must hold save #2 until save #1 finishes
+        // (eliminating Swift actor reentrancy).
+        let task2 = Task { @MainActor in try await store.saveAsync(second) }
+        // Overlapping synchronous existing() lookup during suspended saveAsync must NOT fail with staleOperation.
+        let overlappedKey = try f.keys.existing(expectedID: f.records.record?.id, for: f.keys.begin(.lookup))
+        #expect(overlappedKey?.id == f.records.record?.id)
+
+        // Release save #1, wait for save #2 to enter, then release save #2.
+        await gate.releaseOne()
+        try await task1.value
+        await gate.waitForEntry(count: 2)
+        await gate.releaseOne()
+        try await task2.value
+
+        #expect(f.records.backgroundReaderRanOffMain)
+        #expect(try store.load() == second)
         let file = f.directory.appendingPathComponent(LioChatPositionStore.filename)
         let encrypted = try Data(contentsOf: file)
-        #expect(encrypted.range(of: finalDraft) == nil)
+        #expect(encrypted.range(of: second) == nil)
         #expect((try FileManager.default.attributesOfItem(atPath: file.path)[.posixPermissions] as? NSNumber)?.intValue == 0o600)
+    }
+
+    @Test func suspendedSaveAsyncCannotResurrectFileAfterInvalidateAndClearRetiredPosition() async throws {
+        let gate = BackgroundLookupGate()
+        let f = try PositionFixture(gate: gate); defer { f.cleanup() }
+        let store = try f.store()
+        let file = f.directory.appendingPathComponent(LioChatPositionStore.filename)
+        try store.save(Data("synthetic-initial-draft".utf8))
+        #expect(FileManager.default.fileExists(atPath: file.path))
+
+        // Suspend an in-flight saveAsync right before key resolution / disk commit.
+        let inFlight = Task { @MainActor in
+            try await store.saveAsync(Data("synthetic-stale-resurrected-draft".utf8))
+        }
+        await gate.waitForEntry(count: 1)
+
+        // Simulate sign-out / account cleanup: invalidate active store and run clearRetiredPosition on a separate
+        // cleanup store instance targeting the same directory.
+        store.invalidate()
+        let cleanupStore = try f.store(validate: { throw RecoveryError.inactive })
+        try cleanupStore.clearRetiredPosition()
+        #expect(!FileManager.default.fileExists(atPath: file.path))
+
+        // Release the suspended backgroundReader: the stale saveAsync must abort and NEVER resurrect the file.
+        await gate.releaseAll()
+        await #expect(throws: RecoveryError.inactive) {
+            try await inFlight.value
+        }
+        #expect(!FileManager.default.fileExists(atPath: file.path))
+    }
+
+    @Test func suspendedSaveAsyncCannotResurrectFileEvenWhenOnlyClearRetiredPositionRunsOnSeparateStore() async throws {
+        let gate = BackgroundLookupGate()
+        let f = try PositionFixture(gate: gate); defer { f.cleanup() }
+        let store = try f.store()
+        let file = f.directory.appendingPathComponent(LioChatPositionStore.filename)
+        try store.save(Data("synthetic-before-cleanup".utf8))
+
+        let inFlight = Task { @MainActor in
+            try await store.saveAsync(Data("synthetic-late-write".utf8))
+        }
+        await gate.waitForEntry(count: 1)
+
+        // Even if only a separate cleanup store calls clearRetiredPosition() (without invalidating `store`),
+        // the process-wide per-directory epoch fence blocks resurrection.
+        let cleanupStore = try f.store(validate: { throw RecoveryError.inactive })
+        try cleanupStore.clearRetiredPosition()
+        #expect(!FileManager.default.fileExists(atPath: file.path))
+
+        await gate.releaseAll()
+        await #expect(throws: RecoveryError.inactive) {
+            try await inFlight.value
+        }
+        #expect(!FileManager.default.fileExists(atPath: file.path))
+    }
+
+    @Test func suspendedSaveAsyncCannotOverwriteNewerSynchronousLeaveBlankSave() async throws {
+        let gate = BackgroundLookupGate()
+        let f = try PositionFixture(); defer { f.cleanup() }
+        let store = try f.store()
+
+        let blankID = Data("synthetic-blank".utf8)
+        let targetID = Data("synthetic-existing".utf8)
+        let continuity = LioChatContinuity(draftDebounce: .milliseconds(20))
+        continuity.blankIDs = [blankID]
+        continuity.selectedID = blankID
+        continuity.draft = "pre-leave-draft"
+        try store.save(continuity.encodedPosition())
+        try restoreLioChatPosition(continuity, store: store)
+        await continuity.awaitPendingPositionWrites()
+
+        // Arm CheckedContinuation gate now and pause an in-flight async draft save inside backgroundReader.
+        f.records.gate = gate
+        continuity.updateDraft("in-flight-old-draft", for: blankID)
+        continuity.flushPosition()
+        await gate.waitForEntry(count: 1)
+
+        // While the async write is suspended, commit leaveBlank synchronously via synchronousFallback.
+        try continuity.leaveBlank(blankID, for: targetID)
+        #expect(continuity.selectedID == targetID)
+        #expect(continuity.draft == "")
+
+        // Resume the earlier in-flight async save: it must NOT overwrite the committed leaveBlank snapshot.
+        await gate.releaseAll()
+        await continuity.awaitPendingPositionWrites()
+
+        let reopened = LioChatContinuity()
+        try reopened.restorePosition(try #require(try store.load()))
+        #expect(reopened.selectedID == targetID)
+        #expect(reopened.draft == "")
+        #expect(reopened.drafts[blankID] == "in-flight-old-draft")
+    }
+
+    @Test func uncancelledSuspendedSaveAsyncCannotOverwriteNewerSynchronousSaveViaDirectoryEpochFence() async throws {
+        let gate = BackgroundLookupGate()
+        let f = try PositionFixture(gate: gate); defer { f.cleanup() }
+        let store = try f.store()
+        try store.save(Data("synthetic-v0".utf8))
+
+        let staleAsync = Task { @MainActor in
+            try await store.saveAsync(Data("synthetic-stale-async".utf8))
+        }
+        await gate.waitForEntry(count: 1)
+
+        // Commit a newer synchronous write while staleAsync is suspended and NOT cancelled.
+        let newer = Data("synthetic-newer-sync-leaveBlank".utf8)
+        try store.save(newer)
+
+        await gate.releaseAll()
+        await #expect(throws: RecoveryError.inactive) {
+            try await staleAsync.value
+        }
+        #expect(try store.load() == newer)
+    }
+
+    @Test func suspendedSaveAsyncFailsCleanlyWhenKeyProviderInvalidatesMidFlight() async throws {
+        let gate = BackgroundLookupGate()
+        let f = try PositionFixture(gate: gate); defer { f.cleanup() }
+        let store = try f.store()
+        let initial = Data("synthetic-intact-before-invalidate".utf8)
+        try store.save(initial)
+
+        let inFlight = Task { @MainActor in
+            try await store.saveAsync(Data("synthetic-should-fail".utf8))
+        }
+        await gate.waitForEntry(count: 1)
+        f.keys.invalidate()
+        await gate.releaseAll()
+        await #expect(throws: MessageKeyFailure.staleOperation) {
+            try await inFlight.value
+        }
+
+        // Verify original ciphertext remained untouched using a fresh provider on the same key record.
+        let verifierKeys = ScopedMessageKeyProvider(namespace: f.namespace, persistence: f.records)
+        let verifierStore = try f.store(keys: verifierKeys)
+        #expect(try verifierStore.load() == initial)
     }
 
     @Test func asyncSavePreservesCorruptedCiphertextAndRejectsSymlinks() async throws {
