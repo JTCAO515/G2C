@@ -33,6 +33,7 @@ struct LioMeView: View {
     @Environment(\.lioLocationConsent) private var locationConsent
     @Environment(\.lioChatReviewConsent) private var chatReviewConsent
     @Environment(\.lioConsent) private var consent
+    @Environment(\.lioOpenOfflineEmergencyCard) private var openOfflineEmergencyCard
 
     var body: some View {
         Group {
@@ -260,6 +261,21 @@ struct LioMeView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
+            if let openOfflineEmergencyCard {
+                Button {
+                    openOfflineEmergencyCard()
+                } label: {
+                    Image(systemName: "sos.circle")
+                        .font(.system(size: 20, weight: .regular))
+                        .foregroundStyle(LioGlassPalette.sos)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Circle())
+                }
+                .buttonStyle(.plain)
+                .lioFloatingSurface(Circle(), interactive: true, style: .clear)
+                .accessibilityLabel(LioV4FocusCopy.emergencyTitle(language))
+                .accessibilityIdentifier("lio.v4.me.sos")
+            }
         }
         .padding(.vertical, LioTheme.Spacing.sm)
     }

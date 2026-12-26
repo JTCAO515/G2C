@@ -89,6 +89,7 @@ struct LioTripHome: View {
     @State private var journeyDeleteBusy = false
     @State private var journeyDeleteStatus: String?
     @State private var showsEmergencySupport = false
+    @Environment(\.lioOpenOfflineEmergencyCard) private var openOfflineEmergencyCard
     @State private var showsLaterStages = false
     @State private var path: [Page] = []
     @State private var refresh = 0
@@ -570,7 +571,11 @@ struct LioTripHome: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             LioEmergencySupportButton(language: language, headerCircle: true) {
-                showsEmergencySupport = true
+                if let openOfflineEmergencyCard {
+                    openOfflineEmergencyCard()
+                } else {
+                    showsEmergencySupport = true
+                }
             }
         }
         .padding(.horizontal, LioTheme.Spacing.md)
