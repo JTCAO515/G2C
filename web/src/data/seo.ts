@@ -4,6 +4,15 @@ export const ASSISTANT_NAME = 'Lio';
 export const LEGAL_ENTITY_NAME = 'Guangzhou Chuangjing Technology Co., Ltd.';
 export const LEGAL_ENTITY_ADDRESS =
   'Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China';
+export const PARENT_ORG_ID = 'https://contextjump.tech/#organization';
+export const PARENT_ORG_NAME = 'ContextJump Tech';
+export const PARENT_ORG_URL = 'https://contextjump.tech/';
+export const ECOSYSTEM_SAME_AS = [
+  'https://contextjump.tech/',
+  'https://ipjump.space/',
+  'https://tokenjump.space/',
+  'https://cjtech.space/',
+];
 export const ICP_FILING_NUMBER = '粤ICP备2026210160号-2A';
 export const SUPPORT_EMAIL = 'admin@go2china.space';
 export const PARTNERSHIP_EMAIL = 'hello@go2china.space';
@@ -167,6 +176,14 @@ export function buildHomeJsonLd(params: {
           height: 192,
         },
         email: SUPPORT_EMAIL,
+        parentOrganization: {
+          '@type': 'Organization',
+          '@id': PARENT_ORG_ID,
+          name: PARENT_ORG_NAME,
+          legalName: LEGAL_ENTITY_NAME,
+          url: PARENT_ORG_URL,
+        },
+        sameAs: ECOSYSTEM_SAME_AS,
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District',
@@ -175,12 +192,20 @@ export function buildHomeJsonLd(params: {
           addressCountry: 'CN',
         },
         description: ENTITY_DEFINITION_EN,
-        contactPoint: {
-          '@type': 'ContactPoint',
-          email: SUPPORT_EMAIL,
-          contactType: 'customer support',
-          availableLanguage: LOCALE_CODES.map((c) => LOCALES[c].htmlLang),
-        },
+        contactPoint: [
+          {
+            '@type': 'ContactPoint',
+            email: SUPPORT_EMAIL,
+            contactType: 'customer support',
+            availableLanguage: LOCALE_CODES.map((c) => LOCALES[c].htmlLang),
+          },
+          {
+            '@type': 'ContactPoint',
+            email: PARTNERSHIP_EMAIL,
+            contactType: 'sales',
+            availableLanguage: ['en', 'zh-CN'],
+          },
+        ],
       },
       {
         '@type': 'WebSite',
@@ -193,7 +218,7 @@ export function buildHomeJsonLd(params: {
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       {
-        '@type': 'SoftwareApplication',
+        '@type': ['SoftwareApplication', 'MobileApplication'],
         '@id': `${SITE_URL}/#app`,
         name: 'Go2China',
         alternateName: 'Go2China app with Lio',
@@ -205,11 +230,18 @@ export function buildHomeJsonLd(params: {
         // The iOS App currently ships 7 languages (en, zh-Hans, ja, ko, fr, es, ru);
         // the website includes Arabic (ar) as an 8th localized landing route.
         inLanguage: ['en', 'zh-Hans', 'ja', 'ko', 'fr', 'es', 'ru'],
+        creator: {
+          '@type': 'Organization',
+          '@id': PARENT_ORG_ID,
+          name: PARENT_ORG_NAME,
+          url: PARENT_ORG_URL,
+        },
         publisher: { '@id': `${SITE_URL}/#organization` },
         featureList: [
           'Decision cards with one recommendation, two reasons and one trade-off',
           'Trip planner with Today, Itinerary and Map views',
           'Chinese driver address cards and menu ordering cards',
+          'Verified Alipay & Weixin Pay foreign-card fee calculator and 12306 rail guides',
           'Translation and scanning tools',
           'User-controlled travel memory separating personal allergies and companion preferences',
           'Links to DiDi, Amap, 12306 and Trip.com where bookings and payments happen',
@@ -395,6 +427,12 @@ function sharedGraphNodes() {
       '@id': `${SITE_URL}/#organization`,
       name: 'Go2China',
       url: `${SITE_URL}/`,
+      parentOrganization: {
+        '@type': 'Organization',
+        '@id': PARENT_ORG_ID,
+        name: PARENT_ORG_NAME,
+        url: PARENT_ORG_URL,
+      },
       logo: {
         '@type': 'ImageObject',
         url: `${SITE_URL}/assets/g2c-logo.png`,

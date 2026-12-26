@@ -5,8 +5,16 @@
 ## Product overview
 - Brand and app: Go2China (https://go2china.space/)
 - AI travel adviser: Lio
-- Operator: Guangzhou Chuangjing Technology Co., Ltd. (Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China)
-- Contact: hello@go2china.space
+- Parent company & ecosystem: ContextJump Tech (Guangzhou Chuangjing Technology Co., Ltd.) — https://contextjump.tech/ (siblings: https://ipjump.space/, https://tokenjump.space/, https://cjtech.space/)
+- Registered address: Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China
+- Languages: 8 localized website entry routes (en, zh-Hans, ja, ko, fr, es, ru, ar); 7 languages in the iOS beta (en, zh-Hans, ja, ko, fr, es, ru)
+- Support: admin@go2china.space · Partnerships: hello@go2china.space
+
+## Quick verified answers to common China travel pain points
+- **Alipay & WeChat Pay (Weixin Pay) foreign cards**: Register with an overseas or Chinese phone number and link Visa, Mastercard, Amex, JCB, Diners Club or Discover. Verified Tenpay rule (checked 2026-12-26): Weixin Pay waives the fee on single purchases ≤ RMB 200 and charges 3% of the full bill above RMB 200. Confirm Alipay's live fee directly at checkout. Guide: https://go2china.space/guides/alipay-wechat-pay-china.md
+- **12306 high-speed rail (HSR) with foreign passport**: Verify your passport and buy tickets directly on the official 12306 English site or app; carry the original passport and use manual gate lanes if needed. Free carry-on: 20 kg per adult (10 kg children), 130 cm combined dimensions. Guide: https://go2china.space/guides/china-high-speed-train-12306.md
+- **China SIM card, eSIM & mobile data**: Apply for a mainland SIM with your original passport at official China Telecom, China Mobile or China Unicom offices; verify data allowance and device compatibility before buying. Guide: https://go2china.space/guides/china-esim-internet-guide.md
+- **Restaurant menu translation & food allergy cards**: Generate free large-type Chinese cards covering peanuts, tree nuts, shellfish, gluten/soy sauce, dairy, pork-free/Halal or vegetarian diets. Communication aid only, not a medical guarantee; emergency medical line in China is 120. Guide: https://go2china.space/guides/china-food-allergy-diet-cards.md
 
 ## Free interactive planning tools (EN / JA / KO)
 - [Tools hub](https://go2china.space/tools) ([JA](https://go2china.space/ja/tools) · [KO](https://go2china.space/ko/tools))

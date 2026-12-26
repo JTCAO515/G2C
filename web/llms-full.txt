@@ -2,11 +2,12 @@
 
 > Go2China (go2china.space) is a travel companion app and web service for international visitors to mainland China, featuring Lio, an AI travel adviser that helps travellers decide before they go, follow day-by-day plans, handle taxis, menus and translation on the street, and control what is remembered.
 
-Last updated: 2026-12-23
+Last updated: 2026-12-26
 Canonical domain: https://go2china.space/
+Parent company & ecosystem: ContextJump Tech (https://contextjump.tech/)
 Legal operator: Guangzhou Chuangjing Technology Co., Ltd.
 Registered address: Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China
-Contact: hello@go2china.space
+Support: admin@go2china.space · Partnerships: hello@go2china.space
 
 ## Entity disambiguation
 "Go2China" refers to the Go2China travel companion app and the web service at go2china.space featuring Lio, not the generic English phrase "go to China".
@@ -143,3 +144,15 @@ Yes. All HTML, styles, scripts, icons and webfonts on go2china.space are self-ho
 
 ### What if I already have a beta account?
 Use the Sign in button at the top of the page to open the Ask Lio web companion with your existing invited account.
+
+### Can foreigners link Visa or Mastercard to Alipay and WeChat Pay?
+Yes. International visitors can register on Alipay, Weixin Pay (WeChat) or UnionPay with a foreign or Chinese phone number and link Visa, Mastercard, American Express, JCB, Diners Club or Discover cards. Under Tenpay’s verified rule (checked 2026-12-26), Weixin Pay waives the international card fee on single purchases of RMB 200 or less and charges 3% of the full amount above RMB 200. Confirm Alipay’s live fee directly at checkout before paying.
+
+### How do I book China high-speed trains on 12306 with a foreign passport?
+Verify your passport and book mainland high-speed rail directly on the official 12306 English website or app. Carry the original passport used for booking and use manual inspection lanes at station gates if needed. Free carry-on allowance is 20 kg per adult (10 kg children) and 130 cm combined dimensions (L+W+H) per item.
+
+### How do China SIM cards, eSIMs and mobile data work for tourists?
+Visitors can purchase a mainland Chinese SIM card with their original passport at official China Telecom, China Mobile or China Unicom offices. Confirm data allowance, device compatibility and roaming needs directly before buying, as tourist plans vary widely in data caps.
+
+### How can I translate restaurant menus or show food allergies in Chinese?
+Use Go2China’s free Chinese Food Allergy & Diet Card Builder (/guides/china-food-allergy-diet-cards) or Lio’s Scan & ordering cards to generate large Chinese text for peanuts, tree nuts, shellfish, gluten/soy sauce, dairy, pork-free/Halal or vegetarian diets. Phrase cards aid communication but are not a medical guarantee; dial 120 for medical emergencies in mainland China.

@@ -8,12 +8,26 @@ interface Props {
 const { copy } = Astro.props;
 const wb = copy.workbench;
 ---
-<section class="section" id="workbench">
+<section class="section reveal-section" id="workbench">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{wb.eyebrow}</span>
+      <div class="editorial-kicker">
+        <span class="editorial-idx">02</span>
+        <span class="editorial-rule" aria-hidden="true"></span>
+        <span>{wb.eyebrow}</span>
+      </div>
       <h2 class="section-title">{wb.title}</h2>
       <p class="section-lede">{wb.lede}</p>
+    </div>
+
+    <div class="story-rail" aria-hidden="true">
+      <span class="story-step" data-story-step="decide" data-active="true"><strong>01</strong> {wb.tabs.decide}</span>
+      <span class="story-line"></span>
+      <span class="story-step" data-story-step="trips" data-active="false"><strong>02</strong> {wb.tabs.trips}</span>
+      <span class="story-line"></span>
+      <span class="story-step" data-story-step="street" data-active="false"><strong>03</strong> {wb.tabs.street}</span>
+      <span class="story-line"></span>
+      <span class="story-step" data-story-step="memory" data-active="false"><strong>04</strong> {wb.tabs.memory}</span>
     </div>
 
     <div class="workbench-shell">

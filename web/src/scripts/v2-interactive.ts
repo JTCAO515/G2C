@@ -142,33 +142,146 @@ function initWebsiteV2() {
   }
   const refChannel = classifyReferrer(validRef);
 
-  // Hero dynamic card preview (Decide <-> Driver card)
+  // Hero interactive prompt bar + streaming Lio card deck (zero-login, 100% SSR-backed)
+  const heroPhone = document.querySelector<HTMLElement>('.hero-phone');
   const heroTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hero-tab]'));
   const heroPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-panel]'));
+  const promptChips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-prompt-chip]'));
+  const promptForm = document.querySelector<HTMLElement>('#lio-prompt-form');
+  const promptInput = document.querySelector<HTMLInputElement>('#lio-prompt-input');
+  const promptSend = document.querySelector<HTMLButtonElement>('#lio-prompt-send');
+  const streamBadge = document.querySelector<HTMLElement>('#lio-stream-badge');
+  const streamText = document.querySelector<HTMLElement>('#lio-stream-text');
+
   if (heroTabs.length && heroPanels.length) {
-    let heroIndex = 0;
     let heroPaused = false;
-    const showHero = (idx: number) => {
-      heroIndex = idx;
-      heroTabs.forEach((tab, i) => tab.setAttribute('aria-selected', String(i === idx)));
-      heroPanels.forEach((panel, i) => {
-        panel.hidden = i !== idx;
-      });
+    let streamTimer: number | undefined;
+    let activeCardId = heroTabs[0].dataset.heroTab || 'itinerary';
+    const streamingLabel = promptForm?.dataset.streamingLabel || 'Lio · Streaming preview';
+    const readyLabel = promptForm?.dataset.readyLabel || 'Lio · Instant card';
+    const fallbackNote = promptForm?.dataset.fallbackNote || '';
+
+    const stopStream = () => {
+      if (streamTimer !== undefined) {
+        window.clearInterval(streamTimer);
+        streamTimer = undefined;
+      }
+      streamText?.classList.remove('is-streaming');
     };
-    heroTabs.forEach((tab, idx) => {
+
+    const runStream = (text: string, prefix = '') => {
+      stopStream();
+      if (!streamText) return;
+      const full = prefix ? `${prefix} ${text}` : text;
+      if (reduced) {
+        streamText.textContent = full;
+        if (streamBadge) streamBadge.textContent = readyLabel;
+        return;
+      }
+      if (streamBadge) streamBadge.textContent = streamingLabel;
+      streamText.textContent = '';
+      streamText.classList.add('is-streaming');
+      const chars = Array.from(full);
+      const step = Math.max(2, Math.ceil(chars.length / 28));
+      let cursor = 0;
+      streamTimer = window.setInterval(() => {
+        cursor = Math.min(chars.length, cursor + step);
+        streamText.textContent = chars.slice(0, cursor).join('');
+        if (cursor >= chars.length) {
+          stopStream();
+          if (streamBadge) streamBadge.textContent = readyLabel;
+        }
+      }, 22);
+    };
+
+    const showHeroCard = (cardId: string, opts?: { stream?: boolean; prefix?: string }) => {
+      const targetPanel = heroPanels.find((p) => p.dataset.heroPanel === cardId) || heroPanels[0];
+      const resolvedId = targetPanel.dataset.heroPanel || 'itinerary';
+      activeCardId = resolvedId;
+      if (heroPhone) heroPhone.dataset.activeCard = resolvedId;
+      heroTabs.forEach((tab) => {
+        tab.setAttribute('aria-selected', String(tab.dataset.heroTab === resolvedId));
+      });
+      promptChips.forEach((chip) => {
+        chip.setAttribute('aria-pressed', String(chip.dataset.promptChip === resolvedId));
+      });
+      heroPanels.forEach((panel) => {
+        const isTarget = panel.dataset.heroPanel === resolvedId;
+        panel.hidden = !isTarget;
+        panel.dataset.active = String(isTarget);
+      });
+      const lead = targetPanel.dataset.streamLead || '';
+      if (opts?.stream && lead) {
+        runStream(lead, opts.prefix);
+      } else if (streamText && lead) {
+        stopStream();
+        streamText.textContent = opts?.prefix ? `${opts.prefix} ${lead}` : lead;
+        if (streamBadge) streamBadge.textContent = readyLabel;
+      }
+    };
+
+    const matchPromptToCard = (raw: string): { id: string; fallback: boolean } => {
+      const q = raw.toLowerCase();
+      if (/alipay|wechat|weixin|visa|mastercard|card|pay|fee|amex|jcb|支付宝|微信|绑卡|手续|支付|결제|카드|登録|決済|carte|tarjeta|comisi|карт|оплат|دفع|بطاق/.test(q)) {
+        return { id: 'alipay', fallback: false };
+      }
+      if (/menu|allerg|peanut|cilantro|coriander|halal|pork|veg|gluten|diet|food|eat|dish|菜单|过敏|花生|香菜|点单|清真|素食|알레르기|고수|메뉴|アレルギー|パクチー|注文|allerg|coriandre|arachide|cacahuete|арахис|кинз|меню|حساسية|كزبرة|سوداني/.test(q)) {
+        return { id: 'menu', fallback: false };
+      }
+      if (/taxi|driver|cab|didi|bund|address|ride|airport|打车|司机|外滩|地址|滴滴|택시|기사|와이탄|タクシー|運転|外灘|chauffeur|taxista|такси|вайтань|تاكسي|سائق|بوند/.test(q)) {
+        return { id: 'taxi', fallback: false };
+      }
+      if (/48|shanghai|suzhou|hsr|train|rail|12306|itinerary|plan|day|hangzhou|高铁|上海|苏州|行程|火车|기차|상하이|쑤저우|高速鉄道|新幹線|上海|蘇州|tgv|tren|поезд|шаньхай|قطار|شنغهاي|سوتشو/.test(q)) {
+        return { id: 'itinerary', fallback: false };
+      }
+      return { id: 'itinerary', fallback: true };
+    };
+
+    heroTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         heroPaused = true;
-        showHero(idx);
+        showHeroCard(tab.dataset.heroTab || 'itinerary', { stream: true });
       });
     });
-    const heroPhone = document.querySelector<HTMLElement>('.hero-phone');
+
+    promptChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        heroPaused = true;
+        if (promptInput && chip.dataset.promptText) {
+          promptInput.value = chip.dataset.promptText;
+        }
+        showHeroCard(chip.dataset.promptChip || 'itinerary', { stream: true });
+      });
+    });
+
+    const handlePromptAsk = () => {
+      heroPaused = true;
+      const query = (promptInput?.value || '').trim();
+      if (!query) {
+        promptInput?.focus();
+        return;
+      }
+      const match = matchPromptToCard(query);
+      showHeroCard(match.id, { stream: true, prefix: match.fallback ? fallbackNote : '' });
+    };
+
+    promptSend?.addEventListener('click', handlePromptAsk);
+    promptInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handlePromptAsk();
+      }
+    });
+
     heroPhone?.addEventListener('pointerenter', () => { heroPaused = true; });
     if (!reduced) {
+      const order = heroTabs.map((t) => t.dataset.heroTab || 'itinerary');
       window.setInterval(() => {
         if (!heroPaused && !document.hidden) {
-          showHero((heroIndex + 1) % heroPanels.length);
+          const nextIdx = (order.indexOf(activeCardId) + 1) % order.length;
+          showHeroCard(order[nextIdx], { stream: false });
         }
-      }, 5200);
+      }, 6200);
     }
   }
 
@@ -177,13 +290,17 @@ function initWebsiteV2() {
   if (wbRoot) {
     wbRoot.classList.add('wb-js');
 
-    // Top 4-scenario tabs
+    // Top 4-scenario tabs + story rail sync
     const wbTabs = Array.from(wbRoot.querySelectorAll<HTMLButtonElement>('[data-wb-tab]'));
     const wbPanels = Array.from(wbRoot.querySelectorAll<HTMLElement>('[data-wb-panel]'));
+    const storySteps = Array.from(wbRoot.querySelectorAll<HTMLElement>('[data-story-step]'));
     const activateWb = (id: string) => {
       wbTabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.wbTab === id)));
       wbPanels.forEach((p) => {
         p.dataset.active = String(p.dataset.wbPanel === id);
+      });
+      storySteps.forEach((s) => {
+        s.dataset.active = String(s.dataset.storyStep === id);
       });
     };
     wbTabs.forEach((t) => t.addEventListener('click', () => activateWb(t.dataset.wbTab || 'decide')));
@@ -261,12 +378,35 @@ function initWebsiteV2() {
       });
     }
 
-    // Driver full-screen modal
+    // Driver full-screen modal (shared by Workbench Yu Garden & Hero The Bund card)
     const driverOpen = wbRoot.querySelector<HTMLButtonElement>('[data-open-driver]');
+    const driverOpenHero = document.querySelector<HTMLButtonElement>('[data-open-driver-hero]');
     const driverModal = document.querySelector<HTMLDialogElement>('#driver-modal');
     const driverClose = document.querySelector<HTMLButtonElement>('#driver-modal-close');
-    if (driverOpen && driverModal) {
-      driverOpen.addEventListener('click', () => driverModal.showModal());
+    const modalZh = driverModal?.querySelector<HTMLElement>('.modal-zh');
+    const modalAddr = driverModal?.querySelector<HTMLElement>('.modal-addr');
+    const modalSub = driverModal?.querySelector<HTMLElement>('p:last-of-type');
+    const defaultZh = modalZh?.textContent || '';
+    const defaultAddr = modalAddr?.textContent || '';
+    const defaultSub = modalSub?.textContent || '';
+
+    if (driverModal) {
+      driverOpen?.addEventListener('click', () => {
+        if (modalZh) modalZh.textContent = defaultZh;
+        if (modalAddr) modalAddr.textContent = defaultAddr;
+        if (modalSub) modalSub.textContent = defaultSub;
+        driverModal.showModal();
+      });
+      driverOpenHero?.addEventListener('click', () => {
+        const taxiPanel = document.querySelector<HTMLElement>('#hero-panel-taxi');
+        const heroZh = taxiPanel?.querySelector<HTMLElement>('.driver-preview-big')?.textContent?.trim();
+        const heroAddr = taxiPanel?.querySelector<HTMLElement>('.driver-preview-addr')?.textContent?.trim();
+        const heroEn = taxiPanel?.querySelector<HTMLElement>('.driver-preview-en')?.textContent?.trim();
+        if (modalZh && heroZh) modalZh.textContent = heroZh;
+        if (modalAddr && heroAddr) modalAddr.textContent = heroAddr;
+        if (modalSub && heroEn) modalSub.textContent = heroEn;
+        driverModal.showModal();
+      });
       driverClose?.addEventListener('click', () => driverModal.close());
       driverModal.addEventListener('click', (e) => {
         if (e.target === driverModal) driverModal.close();
@@ -460,6 +600,36 @@ function initWebsiteV2() {
       sendForm();
     });
     submitNowBtn?.addEventListener('click', () => sendForm());
+  }
+
+  // Scroll-driven editorial reveal (opt-in when JS + IntersectionObserver available and motion enabled)
+  const revealTargets = Array.from(document.querySelectorAll<HTMLElement>('.reveal-section'));
+  if (revealTargets.length && !reduced && 'IntersectionObserver' in window) {
+    root.classList.add('js-reveal-ready');
+    const vh = window.innerHeight || 900;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px 40px 0px', threshold: 0.01 },
+    );
+    revealTargets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 1.15) {
+        el.classList.add('is-revealed');
+      } else {
+        io.observe(el);
+      }
+    });
+    // Ensure hash-anchor jumps never leave an intermediate section hidden
+    window.addEventListener('hashchange', () => {
+      revealTargets.forEach((el) => el.classList.add('is-revealed'));
+    });
   }
 
   // Smooth year update

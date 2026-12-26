@@ -21,7 +21,7 @@ import {
   getAllCities,
 } from '../lib/city-data';
 
-const LASTMOD = '2026-12-23';
+const LASTMOD = '2026-12-26';
 
 function renderLocalizedGroup(
   subpath: string,
