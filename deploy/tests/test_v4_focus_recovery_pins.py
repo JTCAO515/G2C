@@ -88,3 +88,81 @@ def test_v4_recovery_fences_cleanup_hook_and_ci_wiring():
         assert v4_tbl in tables and tables.index(v4_tbl) < journey_idx, v4_tbl
     assert 'v4_focus_schema_rls' in pg_suites.GROUPS
     assert 'storage' in test_entry.DOMAINS
+
+
+def test_demo_schema_82_to_83_fence_key_evolution_and_daily_base(tmp_path, monkeypatch):
+    base4 = {
+        'cj_account_fence': ['a' * 64],
+        'cj_memory_erasure_fence': ['b' * 64],
+        'cj_memory_history_fence': [],
+        'cj_run_payload_erasure': [],
+    }
+    base5 = {**base4, 'cj_v4_revoked_root': []}
+
+    # _expected_upgrade_fences: only 82->83 adds empty cj_v4_revoked_root; all other steps require exact equality.
+    assert demo_schema._expected_upgrade_fences(base4, list(range(1, 82)), list(range(1, 83))) == base4
+    assert demo_schema._expected_upgrade_fences(base4, list(range(1, 83)), list(range(1, 84))) == base5
+    assert demo_schema._expected_upgrade_fences(base5, list(range(1, 84)), list(range(1, 85))) == base5
+
+    # _complete accepts exact 82->83 empty cj_v4_revoked_root and refuses non-empty, missing, extra, or mutated fences.
+    written = {}
+    monkeypatch.setattr(demo_schema.checkpoint, 'atomic', lambda path, value: written.__setitem__(path, value))
+    marker = tmp_path / 'demo-schema83.json'
+    intent = dict(state='INTENT', lineage='lin-1', original_fences=base4)
+    good_manifest = dict(schema=list(range(1, 84)), lineage='lin-1', dump_sha256='d' * 64, fences=base5)
+    demo_schema._complete(marker, good_manifest, intent, prior_versions=list(range(1, 83)), target_versions=list(range(1, 84)))
+    assert written[marker]['state'] == 'COMPLETE'
+
+    for bad_fences in (
+        base4,  # missing new cj_v4_revoked_root key after 0083
+        {**base4, 'cj_v4_revoked_root': ['c' * 64 + ':' + 'e' * 64]},  # non-empty new fence on additive upgrade
+        {**base5, 'rogue_fence': []},  # unexpected extra key
+        {**base5, 'cj_account_fence': []},  # regressed original fence
+    ):
+        with pytest.raises(ValueError, match='Demo upgrade fence state changed'):
+            demo_schema._complete(
+                marker,
+                dict(good_manifest, fences=bad_fences),
+                intent,
+                prior_versions=list(range(1, 83)),
+                target_versions=list(range(1, 84)),
+            )
+
+    # daily_base: accepts 82->83 with empty/new cj_v4_revoked_root; refuses missing key, rogue key, or regression.
+    control = tmp_path / 'control'
+    backups = tmp_path / 'backups'
+    v82 = list(range(1, 83))
+    v83 = list(range(1, 84))
+    v84 = list(range(1, 85))
+    monkeypatch.setattr(demo_schema, 'local_database_target', lambda: True)
+    monkeypatch.setattr(demo_schema.checkpoint, 'versions', lambda: v83)
+    signed = {
+        backups / 'previous' / 'manifest.json': dict(schema=v82, lineage='lin-1', fences=base4),
+        backups / 'demo-schema83' / 'manifest.json': dict(schema=v83, lineage='lin-1', dump_sha256='d' * 64, fences=base5),
+        control / 'demo-schema83.json': dict(state='COMPLETE', lineage='lin-1', dump_sha256='d' * 64),
+    }
+    monkeypatch.setattr(demo_schema.checkpoint, 'verified', signed.__getitem__)
+    assert demo_schema.daily_base(control, backups, 'previous') == backups / 'demo-schema83'
+
+    for bad_fences in (
+        base4,  # missing cj_v4_revoked_root when crossing 82->83
+        {**base5, 'extra': []},  # rogue extra key
+        {k: v for k, v in base5.items() if k != 'cj_run_payload_erasure'},  # dropped base fence key
+        {**base5, 'cj_account_fence': []},  # regressed prior fence
+    ):
+        signed[backups / 'demo-schema83' / 'manifest.json'] = dict(
+            schema=v83, lineage='lin-1', dump_sha256='d' * 64, fences=bad_fences
+        )
+        with pytest.raises(ValueError, match='original signed Demo backup base required'):
+            demo_schema.daily_base(control, backups, 'previous')
+
+    # daily_base on 83->84 refuses extra key or missing cj_v4_revoked_root in prior.
+    monkeypatch.setattr(demo_schema.checkpoint, 'versions', lambda: v84)
+    signed[backups / 'previous' / 'manifest.json'] = dict(schema=v83, lineage='lin-1', fences=base5)
+    signed[backups / 'demo-schema84' / 'manifest.json'] = dict(schema=v84, lineage='lin-1', dump_sha256='f' * 64, fences=base5)
+    signed[control / 'demo-schema84.json'] = dict(state='COMPLETE', lineage='lin-1', dump_sha256='f' * 64)
+    assert demo_schema.daily_base(control, backups, 'previous') == backups / 'demo-schema84'
+
+    signed[backups / 'previous' / 'manifest.json'] = dict(schema=v83, lineage='lin-1', fences=base4)
+    with pytest.raises(ValueError, match='original signed Demo backup base required'):
+        demo_schema.daily_base(control, backups, 'previous')

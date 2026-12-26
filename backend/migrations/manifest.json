@@ -671,7 +671,7 @@
       "version": 84,
       "name": "v4_focus_pins_and_registry",
       "file": "backend/migrations/0084_v4_focus_pins_and_registry.sql",
-      "sha256": "0f98c245f7f80ac86e9c4ac4cc3d8516a54c0834214b421ec593cdba0908f5df",
+      "sha256": "842fdb4a035abe8f27bd9ac0098bb30daff7411dfb6aacc611fc5071e81f3647",
       "down": "backend/migrations/down/0084_v4_focus_pins_and_registry.down.sql",
       "down_sha256": "932f7d334cbd7ea38295b436b706a75b3cf8fb5f07237a7d9a8b20bcc5daa0e2"
     }

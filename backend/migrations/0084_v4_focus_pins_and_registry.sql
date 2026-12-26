@@ -63,6 +63,7 @@ DECLARE
     v_role text;
     v_rls_forced boolean;
     v_role_safe boolean;
+    v_other_role_count integer;
     v_fence_tables CONSTANT text[] := ARRAY[
         'cj_account_fence',
         'cj_memory_erasure_fence',
@@ -89,29 +90,10 @@ DECLARE
         'cj_v4_revoked_root',
         'cj_v4_restore_fence_pin'
     ];
-    v_zero_access_roles CONSTANT text[] := ARRAY[
-        'cj_ops_console',
-        'cj_ops_metrics_ro',
-        'cj_ops_feedback_ro',
-        'cj_signin_worker',
-        'cj_signin_admin',
-        'cj_signin_email_match',
-        'cj_account_provisioner'
-    ];
-    v_all_app_roles CONSTANT text[] := ARRAY[
-        'cj_m1_runtime',
-        'cj_local_cleanup',
-        'cj_ops_console',
-        'cj_ops_metrics_ro',
-        'cj_ops_feedback_ro',
-        'cj_signin_worker',
-        'cj_signin_admin',
-        'cj_signin_email_match',
-        'cj_account_provisioner'
-    ];
 BEGIN
-    -- 1. Every application role must exist and hold neither SUPERUSER nor BYPASSRLS.
-    FOREACH v_role IN ARRAY v_all_app_roles LOOP
+    -- 1. Core runtime/cleanup roles and every cj_ops_*/cj_signin_*/cj_account_* role must exist
+    --    and hold neither SUPERUSER nor BYPASSRLS.
+    FOREACH v_role IN ARRAY ARRAY['cj_m1_runtime', 'cj_local_cleanup'] LOOP
         SELECT (NOT r.rolsuper AND NOT r.rolbypassrls)
           INTO v_role_safe
           FROM pg_catalog.pg_roles r
@@ -120,6 +102,15 @@ BEGIN
             RETURN FALSE;
         END IF;
     END LOOP;
+
+    SELECT pg_catalog.count(*)::integer,
+           coalesce(pg_catalog.bool_and(NOT r.rolsuper AND NOT r.rolbypassrls), FALSE)
+      INTO v_other_role_count, v_role_safe
+      FROM pg_catalog.pg_roles r
+     WHERE r.rolname ~ '^cj_(ops_|signin_|account_)';
+    IF v_other_role_count < 7 OR v_role_safe IS DISTINCT FROM TRUE THEN
+        RETURN FALSE;
+    END IF;
 
     -- 2. All fence tables must exist with ENABLE + FORCE ROW LEVEL SECURITY.
     FOREACH v_table IN ARRAY v_fence_tables LOOP
@@ -209,8 +200,12 @@ BEGIN
             RETURN FALSE;
         END IF;
 
-        -- Unrelated ops/signin/provisioner roles must hold zero table or column privileges on any v4 table.
-        FOREACH v_role IN ARRAY v_zero_access_roles LOOP
+        -- Unrelated ops/signin/account roles (present and future) must hold zero table or column privileges.
+        FOR v_role IN
+            SELECT r.rolname
+              FROM pg_catalog.pg_roles r
+             WHERE r.rolname ~ '^cj_(ops_|signin_|account_)'
+        LOOP
             IF pg_catalog.has_any_column_privilege(v_role, 'public.' || v_table, 'SELECT')
                OR pg_catalog.has_any_column_privilege(v_role, 'public.' || v_table, 'INSERT')
                OR pg_catalog.has_any_column_privilege(v_role, 'public.' || v_table, 'UPDATE')
