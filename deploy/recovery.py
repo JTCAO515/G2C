@@ -23,7 +23,10 @@ from cj_strict_json import reject_duplicates
 from cj_api.composition import CompositionUnavailable
 import migrate
 
-FENCES = ('cj_account_fence', 'cj_memory_erasure_fence', 'cj_memory_history_fence', 'cj_run_payload_erasure')
+BASE_FENCES = ('cj_account_fence', 'cj_memory_erasure_fence', 'cj_memory_history_fence', 'cj_run_payload_erasure')
+OPTIONAL_FENCES = ('cj_v4_revoked_root',)
+FENCES = BASE_FENCES + OPTIONAL_FENCES
+IRREVERSIBLE_BASE_FENCES = ('cj_account_fence', 'cj_memory_erasure_fence', 'cj_run_payload_erasure')
 
 
 def canonical(value):
@@ -120,12 +123,62 @@ def rotate(conn):
     return conn.execute('UPDATE cj.deployment_identity SET instance=gen_random_uuid() WHERE singleton RETURNING instance::text').fetchone()[0]
 
 
+def active_fences(conn):
+    present = {
+        row[0]
+        for row in conn.execute(
+            "SELECT c.relname FROM pg_catalog.pg_class c "
+            "JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace "
+            "WHERE n.nspname = 'public' AND c.relkind = 'r' AND c.relname = ANY(%s)",
+            (list(FENCES),),
+        )
+    }
+    if not set(BASE_FENCES) <= present:
+        raise ValueError('required_base_fences_missing')
+    return tuple(table for table in FENCES if table in present)
+
+
 def fence_state(conn):
     # Code-owned tables only, from the accepted migration chain. No content in
     # the manifest; json hashes cover every column including permanent fences.
-    return {table: sorted(row[0] for row in conn.execute(
-        f"SELECT encode(sha256(convert_to(row_to_json(t)::text,'UTF8')),'hex') FROM {table} t"))
-        for table in FENCES}
+    state = {}
+    for table in active_fences(conn):
+        if table == 'cj_v4_revoked_root':
+            query = (
+                "SELECT encode(sha256(convert_to(t.scope,'UTF8')),'hex') || ':' || "
+                "encode(sha256(convert_to(row_to_json(t)::text,'UTF8')),'hex') "
+                "FROM public.cj_v4_revoked_root t"
+            )
+        else:
+            query = f"SELECT encode(sha256(convert_to(row_to_json(t)::text,'UTF8')),'hex') FROM public.{table} t"
+        state[table] = sorted(row[0] for row in conn.execute(query))
+    return state
+
+
+def verify_irreversible_fences(conn, prior_fences, current_fences):
+    # Account and item/run fences are strictly monotonic; history fence erased
+    # may change false->true and is checked through the complete snapshot.
+    for table in IRREVERSIBLE_BASE_FENCES:
+        if not set(prior_fences[table]) <= set(current_fences[table]):
+            raise ValueError('irreversible_fence_regressed')
+    # Build 109 v4 root revocations (migration 0083+) are irreversible for active
+    # accounts; a row may only disappear after cj_account_fence permanently retires
+    # that scope's digest.
+    if 'cj_v4_revoked_root' in prior_fences or 'cj_v4_revoked_root' in current_fences:
+        if 'cj_v4_revoked_root' not in prior_fences or 'cj_v4_revoked_root' not in current_fences:
+            raise ValueError('irreversible_fence_regressed')
+        missing = set(prior_fences['cj_v4_revoked_root']) - set(current_fences['cj_v4_revoked_root'])
+        if missing:
+            retired = {
+                row[0]
+                for row in conn.execute(
+                    "SELECT jsonb_array_elements_text(namespace_digests) FROM public.cj_account_fence"
+                )
+            }
+            for entry in missing:
+                scope_digest = entry.split(':', 1)[0] if ':' in entry else ''
+                if len(scope_digest) != 64 or scope_digest not in retired:
+                    raise ValueError('irreversible_fence_regressed')
 
 
 def pg_environment(config):
@@ -168,11 +221,7 @@ def _backup(config, destination, control, *, base=None):
         if prior is not None:
             if prior['source'] != fingerprint(config) or prior['lineage'] != family or prior['schema'] != versions:
                 raise ValueError('safety_source_or_schema_differs')
-            # Account and item/run fences are immutable; history fence erased
-            # may change false->true and is checked through the complete snapshot.
-            for table in ('cj_account_fence', 'cj_memory_erasure_fence', 'cj_run_payload_erasure'):
-                if not set(prior['fences'][table]) <= set(fences[table]):
-                    raise ValueError('irreversible_fence_regressed')
+            verify_irreversible_fences(conn, prior['fences'], fences)
         snapshot = conn.execute('SELECT pg_export_snapshot()').fetchone()[0]
         dump = destination / 'database.dump'
         with dump.open('xb') as output:
@@ -276,9 +325,12 @@ def _restore(config,base,safety,control):
     # Load those proofs first, retaining every archive entry and constraint.
     listing = subprocess.check_output(['pg_restore', '--list', str(safety / 'database.dump')], text=True)
     lines = listing.splitlines()
+    expected_fences = tuple(table for table in FENCES if table in checkpoint['fences'])
+    if not set(BASE_FENCES) <= set(expected_fences) or (83 in checkpoint['schema'] and 'cj_v4_revoked_root' not in expected_fences):
+        raise ValueError('complete_fence_archive_required')
     proofs = [line for line in lines if ' TABLE DATA public ' in line
-              and line.split(' TABLE DATA public ', 1)[1].split()[0] in FENCES]
-    if len(proofs) != len(FENCES):
+              and line.split(' TABLE DATA public ', 1)[1].split()[0] in expected_fences]
+    if len(proofs) != len(expected_fences):
         raise ValueError('complete_fence_archive_required')
     ordered = [line for line in lines if line not in proofs]
     first = next(i for i, line in enumerate(ordered) if ' TABLE DATA ' in line)

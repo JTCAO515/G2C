@@ -1,6 +1,6 @@
 """#3029: the memory-erasure recovery tool without a database (the PG suite memory_erasure_recover runs it for real).
 
-Registry difference table against git's own S21/S22 text, whitelist rules, output without identifiers, the pinned S27.11
+Registry difference table against git's own S21/S22 text, whitelist rules, output without identifiers, the pinned S27.15
 sources, the A segment's statements and the release-tool wrapper.
 """
 import ast
@@ -167,7 +167,11 @@ CHANGED_S27_13 = {
     'deploy/hk/configuration.py',
 }
 CHANGED_S27_14 = {'deploy/hk/configuration.py'}
-CHANGED_S27_15 = {'backend/storage-registry.json'}
+CHANGED_S27_15 = {
+    'backend/memory_withdrawal/cj_memory_withdrawal/account_cleanup.py',
+    'backend/storage-registry.json',
+    'deploy/hk/checkpoint.py',
+}
 
 
 def test_pinned_sources_are_s27_3():

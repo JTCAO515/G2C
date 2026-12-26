@@ -1,7 +1,8 @@
 -- local runtime only: Build 109 (G2C v4 Focus-First Architecture, Phase 1-A, Batch 1).
 -- Flat-closure 5-table core schema with strict constraints, indexes, immutability triggers,
--- double-GUC (cj.message_scope + cj.trip_scope) ENABLE + FORCE ROW LEVEL SECURITY,
--- account_retired RESTRICTIVE policy, and least-privilege grants.
+-- MVCC write-skew barrier triggers, DB clock enforcement, double-GUC (cj.message_scope +
+-- cj.trip_scope) ENABLE + FORCE ROW LEVEL SECURITY, account_retired RESTRICTIVE policy,
+-- frozen-plan & step-digest & account-fence bound cleanup policies, and least-privilege grants.
 --
 -- Tables:
 --   1. public.cj_dialogue_episode  (task boundary; optional journey_id except kind='plan')
@@ -43,6 +44,24 @@ CREATE FUNCTION public.cj_v4_scope_matches(p_scope text) RETURNS boolean
 $$;
 REVOKE ALL ON FUNCTION public.cj_v4_scope_matches(text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.cj_v4_scope_matches(text) TO cj_m1_runtime;
+
+-- Multi-dimensional-safe 1-D uuid[] validator (avoids 0A000 FeatureNotSupported in array_position).
+CREATE FUNCTION public.cj_v4_is_1d_uuid_array(
+    p_arr uuid[],
+    p_max_len integer DEFAULT 1024
+) RETURNS boolean
+ LANGUAGE sql IMMUTABLE SECURITY INVOKER SET search_path = '' AS $$
+ SELECT CASE
+     WHEN p_arr IS NULL OR p_max_len IS NULL OR p_max_len < 0 THEN FALSE
+     WHEN pg_catalog.array_ndims(p_arr) IS NULL THEN TRUE
+     WHEN pg_catalog.array_ndims(p_arr) <> 1 THEN FALSE
+     WHEN pg_catalog.array_length(p_arr, 1) > p_max_len THEN FALSE
+     WHEN pg_catalog.array_position(p_arr, NULL::uuid) IS NOT NULL THEN FALSE
+     ELSE TRUE
+ END
+$$;
+REVOKE ALL ON FUNCTION public.cj_v4_is_1d_uuid_array(uuid[], integer) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.cj_v4_is_1d_uuid_array(uuid[], integer) TO cj_m1_runtime, cj_local_cleanup;
 
 -- Validates ordered legs_json array: [{leg_no: 1..N, city_key: '^[A-Z0-9_-]{1,32}$'}, ...].
 -- Supports empty array (help/clarify), multi-city, and repeat return visits; rejects extra keys or prose.
@@ -193,7 +212,99 @@ $$;
 REVOKE ALL ON FUNCTION public.cj_v4_valid_focus_refs_json(jsonb) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.cj_v4_valid_focus_refs_json(jsonb) TO cj_m1_runtime, cj_local_cleanup;
 
--- Shared append-only / no-truncate guard for all 5 v4 focus-first core tables.
+-- Cleanup authorization helpers aligned with 0041/0044:
+-- Bind cj_local_cleanup access cryptographically to the frozen plan_bytes domain_scope for
+-- 'business/trip-authoritative', active in_progress step with verified request_digest, and
+-- (for account DELETE) an installed cj_account_fence covering the scope digest.
+CREATE FUNCTION public.cj_v4_cleanup_plan_matches(
+    p_scope text,
+    p_allowed_purposes text[]
+) RETURNS boolean
+ LANGUAGE sql STABLE SECURITY INVOKER SET search_path = '' AS $$
+ SELECT coalesce(
+     p_scope IS NOT NULL
+     AND p_allowed_purposes IS NOT NULL
+     AND p_scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
+     AND pg_catalog.current_setting('cj.cleanup_purpose', true) = ANY(p_allowed_purposes)
+     AND EXISTS (
+         SELECT 1
+           FROM public.cj_cleanup_operation o
+          WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
+            AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
+            AND o.purpose = pg_catalog.current_setting('cj.cleanup_purpose', true)
+            AND NOT o.blocked
+            AND o.plan_bytes IS NOT NULL
+            AND CASE
+                WHEN o.plan_bytes IS NOT NULL THEN
+                    pg_catalog.convert_from(o.plan_bytes, 'UTF8')::jsonb
+                        -> 'business/trip-authoritative' ->> 'domain_scope' = p_scope
+                ELSE FALSE
+            END
+     ),
+     FALSE
+ )
+$$;
+REVOKE ALL ON FUNCTION public.cj_v4_cleanup_plan_matches(text, text[]) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.cj_v4_cleanup_plan_matches(text, text[]) TO cj_local_cleanup;
+
+CREATE FUNCTION public.cj_v4_cleanup_step_active(
+    p_scope text,
+    p_allowed_purposes text[]
+) RETURNS boolean
+ LANGUAGE sql STABLE SECURITY INVOKER SET search_path = '' AS $$
+ SELECT coalesce(
+     p_scope IS NOT NULL
+     AND p_allowed_purposes IS NOT NULL
+     AND p_scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
+     AND pg_catalog.current_setting('cj.cleanup_purpose', true) = ANY(p_allowed_purposes)
+     AND EXISTS (
+         SELECT 1
+           FROM public.cj_cleanup_operation o
+           JOIN public.cj_cleanup_step s
+             ON (s.subject_digest, s.operation_id) = (o.subject_digest, o.operation_id)
+          WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
+            AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
+            AND o.purpose = pg_catalog.current_setting('cj.cleanup_purpose', true)
+            AND NOT o.blocked
+            AND o.plan_bytes IS NOT NULL
+            AND CASE
+                WHEN o.plan_bytes IS NOT NULL THEN
+                    pg_catalog.convert_from(o.plan_bytes, 'UTF8')::jsonb
+                        -> 'business/trip-authoritative' ->> 'domain_scope' = p_scope
+                ELSE FALSE
+            END
+            AND s.target = 'business/trip-authoritative'
+            AND s.state = 'in_progress'
+            AND s.request_bytes IS NOT NULL
+            AND s.request_digest = pg_catalog.encode(pg_catalog.sha256(s.request_bytes), 'hex')
+     ),
+     FALSE
+ )
+$$;
+REVOKE ALL ON FUNCTION public.cj_v4_cleanup_step_active(text, text[]) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.cj_v4_cleanup_step_active(text, text[]) TO cj_local_cleanup;
+
+CREATE FUNCTION public.cj_v4_cleanup_account_delete_allowed(p_scope text) RETURNS boolean
+ LANGUAGE sql STABLE SECURITY INVOKER SET search_path = '' AS $$
+ SELECT coalesce(
+     public.cj_v4_cleanup_step_active(p_scope, ARRAY['account']::text[])
+     AND EXISTS (
+         SELECT 1
+           FROM public.cj_account_fence f
+          WHERE f.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
+            AND f.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
+            AND f.namespace_digests ? pg_catalog.encode(
+                pg_catalog.sha256(pg_catalog.convert_to(p_scope, 'UTF8')),
+                'hex'
+            )
+     ),
+     FALSE
+ )
+$$;
+REVOKE ALL ON FUNCTION public.cj_v4_cleanup_account_delete_allowed(text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.cj_v4_cleanup_account_delete_allowed(text) TO cj_local_cleanup;
+
+-- Shared append-only / no-truncate guard for all v4 focus-first core tables.
 CREATE FUNCTION public.cj_v4_focus_immutable() RETURNS trigger
  LANGUAGE plpgsql SECURITY INVOKER SET search_path = '' AS $$
 BEGIN
@@ -203,6 +314,83 @@ BEGIN
 END;
 $$;
 REVOKE ALL ON FUNCTION public.cj_v4_focus_immutable() FROM PUBLIC;
+
+-- MVCC write-skew barrier trigger for cj_m1_runtime across all 7 v4 account-scoped tables:
+-- Verifies double-GUC scope match BEFORE acquiring any advisory lock (no cross-tenant lock probing),
+-- enforces read committed isolation (prevents stale REPEATABLE READ snapshot resurrection),
+-- takes non-blocking shared locks in canonical order (cj-c-account-scope -> cj-v4-scope-barrier),
+-- and re-verifies cj_account_scope_current(NEW.scope) on a fresh snapshot after lock acquisition.
+CREATE FUNCTION public.cj_v4_runtime_write_barrier() RETURNS trigger
+ LANGUAGE plpgsql VOLATILE SECURITY INVOKER SET search_path = '' AS $$
+BEGIN
+    IF current_user = 'cj_m1_runtime' THEN
+        IF public.cj_v4_scope_matches(NEW.scope) IS DISTINCT FROM TRUE THEN
+            RAISE EXCEPTION USING
+                ERRCODE = '42501',
+                MESSAGE = 'v4 runtime scope binding mismatch';
+        END IF;
+        IF pg_catalog.current_setting('transaction_isolation') <> 'read committed' THEN
+            RAISE EXCEPTION USING
+                ERRCODE = '40001',
+                MESSAGE = 'v4 runtime writes require read committed isolation';
+        END IF;
+        IF NOT pg_catalog.pg_try_advisory_xact_lock_shared(
+            pg_catalog.hashtextextended('cj-c-account-scope:cj_trip_scope:' || NEW.scope, 0)
+        ) THEN
+            RAISE EXCEPTION USING
+                ERRCODE = '40001',
+                MESSAGE = 'v4 account scope cleanup in progress';
+        END IF;
+        IF NOT pg_catalog.pg_try_advisory_xact_lock_shared(
+            pg_catalog.hashtextextended('cj-v4-scope-barrier:' || NEW.scope, 0)
+        ) THEN
+            RAISE EXCEPTION USING
+                ERRCODE = '40001',
+                MESSAGE = 'v4 scope cleanup in progress';
+        END IF;
+        IF public.cj_account_scope_current(NEW.scope) IS DISTINCT FROM TRUE THEN
+            RAISE EXCEPTION USING
+                ERRCODE = '42501',
+                MESSAGE = 'v4 account scope retired';
+        END IF;
+    END IF;
+    RETURN NEW;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.cj_v4_runtime_write_barrier() FROM PUBLIC;
+
+-- Database-clock timestamp enforcement triggers (aligned with 0068_journey.sql: never trust caller clock).
+CREATE FUNCTION public.cj_v4_stamp_opened_expires() RETURNS trigger
+ LANGUAGE plpgsql VOLATILE SECURITY INVOKER SET search_path = '' AS $$
+BEGIN
+    NEW.opened_at := pg_catalog.clock_timestamp();
+    IF NEW.expires_at IS NULL
+       OR NOT pg_catalog.isfinite(NEW.expires_at)
+       OR NEW.expires_at <= NEW.opened_at THEN
+        RAISE EXCEPTION USING
+            ERRCODE = '23514',
+            MESSAGE = 'expires_at must be finite and after database opened_at';
+    END IF;
+    RETURN NEW;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.cj_v4_stamp_opened_expires() FROM PUBLIC;
+
+CREATE FUNCTION public.cj_v4_stamp_created_expires() RETURNS trigger
+ LANGUAGE plpgsql VOLATILE SECURITY INVOKER SET search_path = '' AS $$
+BEGIN
+    NEW.created_at := pg_catalog.clock_timestamp();
+    IF NEW.expires_at IS NULL
+       OR NOT pg_catalog.isfinite(NEW.expires_at)
+       OR NEW.expires_at <= NEW.created_at THEN
+        RAISE EXCEPTION USING
+            ERRCODE = '23514',
+            MESSAGE = 'expires_at must be finite and after database created_at';
+    END IF;
+    RETURN NEW;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.cj_v4_stamp_created_expires() FROM PUBLIC;
 
 -- 1. Dialogue episode boundary (allows NULL journey_id for non-plan tasks).
 CREATE TABLE public.cj_dialogue_episode (
@@ -258,12 +446,8 @@ CREATE TABLE public.cj_decision_slot (
     expires_at timestamptz NOT NULL,
     PRIMARY KEY (scope, list_id, ordinal),
     CHECK (pg_catalog.isfinite(created_at) AND pg_catalog.isfinite(expires_at) AND expires_at > created_at),
-    CHECK (pg_catalog.array_position(item_root_ids, NULL::uuid) IS NULL
-           AND (pg_catalog.array_ndims(item_root_ids) IS NULL OR pg_catalog.array_ndims(item_root_ids) = 1)
-           AND coalesce(pg_catalog.array_length(item_root_ids, 1), 0) <= 1024),
-    CHECK (pg_catalog.array_position(rank_root_ids, NULL::uuid) IS NULL
-           AND (pg_catalog.array_ndims(rank_root_ids) IS NULL OR pg_catalog.array_ndims(rank_root_ids) = 1)
-           AND coalesce(pg_catalog.array_length(rank_root_ids, 1), 0) <= 1024)
+    CHECK (public.cj_v4_is_1d_uuid_array(item_root_ids, 1024)),
+    CHECK (public.cj_v4_is_1d_uuid_array(rank_root_ids, 1024))
 );
 CREATE INDEX cj_decision_slot_item_roots_gin
     ON public.cj_decision_slot USING gin (item_root_ids);
@@ -310,14 +494,24 @@ CREATE INDEX cj_turn_event_scope_payload_ref
     ON public.cj_turn_event (scope, payload_ref)
     WHERE payload_ref IS NOT NULL;
 
--- Enforces contiguous sequence numbers (no gaps) and refuses non-terminal appends after end/stop.
+-- Enforces pre-lock scope/account authorization (eliminates cross-tenant lock-wait side-channel),
+-- contiguous sequence numbers (no gaps), post-terminal refusal, and database clock timestamp.
 -- Duplicate seq hits PK (23505) and second end/stop hits cj_turn_event_one_terminal (23505).
 CREATE FUNCTION public.cj_v4_turn_event_order() RETURNS trigger
- LANGUAGE plpgsql SECURITY INVOKER SET search_path = '' AS $$
+ LANGUAGE plpgsql VOLATILE SECURITY INVOKER SET search_path = '' AS $$
 DECLARE
     v_max_seq bigint;
     v_has_terminal boolean;
 BEGIN
+    IF current_user = 'cj_m1_runtime' THEN
+        IF public.cj_v4_scope_matches(NEW.scope) IS DISTINCT FROM TRUE
+           OR public.cj_account_scope_current(NEW.scope) IS DISTINCT FROM TRUE THEN
+            RAISE EXCEPTION USING
+                ERRCODE = '42501',
+                MESSAGE = 'v4 turn event scope or account fence check failed';
+        END IF;
+    END IF;
+    NEW.created_at := pg_catalog.clock_timestamp();
     PERFORM pg_catalog.pg_advisory_xact_lock(
         pg_catalog.hashtextextended('cj-v4-turn-event:' || NEW.scope || ':' || NEW.turn_id::text, 0)
     );
@@ -342,10 +536,13 @@ END;
 $$;
 REVOKE ALL ON FUNCTION public.cj_v4_turn_event_order() FROM PUBLIC;
 
-CREATE TRIGGER cj_turn_event_order
-    BEFORE INSERT ON public.cj_turn_event
-    FOR EACH ROW EXECUTE FUNCTION public.cj_v4_turn_event_order();
-
+-- Triggers (alphabetical order: cj_a_v4_scope_barrier -> cj_b_v4_clock_stamp -> domain order/guards).
+CREATE TRIGGER cj_a_v4_scope_barrier
+    BEFORE INSERT ON public.cj_dialogue_episode
+    FOR EACH ROW EXECUTE FUNCTION public.cj_v4_runtime_write_barrier();
+CREATE TRIGGER cj_b_v4_clock_stamp
+    BEFORE INSERT ON public.cj_dialogue_episode
+    FOR EACH ROW EXECUTE FUNCTION public.cj_v4_stamp_opened_expires();
 CREATE TRIGGER cj_dialogue_episode_no_update
     BEFORE UPDATE ON public.cj_dialogue_episode
     FOR EACH ROW EXECUTE FUNCTION public.cj_v4_focus_immutable();
@@ -353,6 +550,12 @@ CREATE TRIGGER cj_dialogue_episode_no_truncate
     BEFORE TRUNCATE ON public.cj_dialogue_episode
     FOR EACH STATEMENT EXECUTE FUNCTION public.cj_v4_focus_immutable();
 
+CREATE TRIGGER cj_a_v4_scope_barrier
+    BEFORE INSERT ON public.cj_focus_frame
+    FOR EACH ROW EXECUTE FUNCTION public.cj_v4_runtime_write_barrier();
+CREATE TRIGGER cj_b_v4_clock_stamp
+    BEFORE INSERT ON public.cj_focus_frame
+    FOR EACH ROW EXECUTE FUNCTION public.cj_v4_stamp_created_expires();
 CREATE TRIGGER cj_focus_frame_no_update
     BEFORE UPDATE ON public.cj_focus_frame
     FOR EACH ROW EXECUTE FUNCTION public.cj_v4_focus_immutable();
@@ -360,6 +563,12 @@ CREATE TRIGGER cj_focus_frame_no_truncate
     BEFORE TRUNCATE ON public.cj_focus_frame
     FOR EACH STATEMENT EXECUTE FUNCTION public.cj_v4_focus_immutable();
 
+CREATE TRIGGER cj_a_v4_scope_barrier
+    BEFORE INSERT ON public.cj_decision_slot
+    FOR EACH ROW EXECUTE FUNCTION public.cj_v4_runtime_write_barrier();
+CREATE TRIGGER cj_b_v4_clock_stamp
+    BEFORE INSERT ON public.cj_decision_slot
+    FOR EACH ROW EXECUTE FUNCTION public.cj_v4_stamp_created_expires();
 CREATE TRIGGER cj_decision_slot_no_update
     BEFORE UPDATE ON public.cj_decision_slot
     FOR EACH ROW EXECUTE FUNCTION public.cj_v4_focus_immutable();
@@ -367,6 +576,12 @@ CREATE TRIGGER cj_decision_slot_no_truncate
     BEFORE TRUNCATE ON public.cj_decision_slot
     FOR EACH STATEMENT EXECUTE FUNCTION public.cj_v4_focus_immutable();
 
+CREATE TRIGGER cj_a_v4_scope_barrier
+    BEFORE INSERT ON public.cj_turn_binding
+    FOR EACH ROW EXECUTE FUNCTION public.cj_v4_runtime_write_barrier();
+CREATE TRIGGER cj_b_v4_clock_stamp
+    BEFORE INSERT ON public.cj_turn_binding
+    FOR EACH ROW EXECUTE FUNCTION public.cj_v4_stamp_created_expires();
 CREATE TRIGGER cj_turn_binding_no_update
     BEFORE UPDATE ON public.cj_turn_binding
     FOR EACH ROW EXECUTE FUNCTION public.cj_v4_focus_immutable();
@@ -374,6 +589,12 @@ CREATE TRIGGER cj_turn_binding_no_truncate
     BEFORE TRUNCATE ON public.cj_turn_binding
     FOR EACH STATEMENT EXECUTE FUNCTION public.cj_v4_focus_immutable();
 
+CREATE TRIGGER cj_a_v4_scope_barrier
+    BEFORE INSERT ON public.cj_turn_event
+    FOR EACH ROW EXECUTE FUNCTION public.cj_v4_runtime_write_barrier();
+CREATE TRIGGER cj_turn_event_order
+    BEFORE INSERT ON public.cj_turn_event
+    FOR EACH ROW EXECUTE FUNCTION public.cj_v4_turn_event_order();
 CREATE TRIGGER cj_turn_event_no_update
     BEFORE UPDATE ON public.cj_turn_event
     FOR EACH ROW EXECUTE FUNCTION public.cj_v4_focus_immutable();
@@ -470,132 +691,32 @@ GRANT SELECT, INSERT ON public.cj_dialogue_episode,
                         public.cj_turn_event
     TO cj_m1_runtime;
 
--- Account erasure only (same predicate as 0068_journey.sql): cj_local_cleanup SELECT, DELETE under
--- an active unblocked 'account' cleanup operation.
+-- Account erasure only: cj_local_cleanup SELECT bound to frozen plan_bytes domain_scope, and
+-- DELETE additionally bound to in_progress step with verified request_digest and cj_account_fence.
 CREATE POLICY cj_cleanup_owner ON public.cj_dialogue_episode FOR SELECT TO cj_local_cleanup
-    USING (
-        scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
-        AND pg_catalog.current_setting('cj.cleanup_purpose', true) = 'account'
-        AND EXISTS (
-            SELECT 1 FROM public.cj_cleanup_operation o
-            WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
-              AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
-              AND o.purpose = 'account'
-              AND NOT o.blocked
-        )
-    );
+    USING (public.cj_v4_cleanup_plan_matches(scope, ARRAY['account']::text[]));
 CREATE POLICY cj_cleanup_delete ON public.cj_dialogue_episode FOR DELETE TO cj_local_cleanup
-    USING (
-        scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
-        AND pg_catalog.current_setting('cj.cleanup_purpose', true) = 'account'
-        AND EXISTS (
-            SELECT 1 FROM public.cj_cleanup_operation o
-            WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
-              AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
-              AND o.purpose = 'account'
-              AND NOT o.blocked
-        )
-    );
+    USING (public.cj_v4_cleanup_account_delete_allowed(scope));
 
 CREATE POLICY cj_cleanup_owner ON public.cj_focus_frame FOR SELECT TO cj_local_cleanup
-    USING (
-        scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
-        AND pg_catalog.current_setting('cj.cleanup_purpose', true) = 'account'
-        AND EXISTS (
-            SELECT 1 FROM public.cj_cleanup_operation o
-            WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
-              AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
-              AND o.purpose = 'account'
-              AND NOT o.blocked
-        )
-    );
+    USING (public.cj_v4_cleanup_plan_matches(scope, ARRAY['account']::text[]));
 CREATE POLICY cj_cleanup_delete ON public.cj_focus_frame FOR DELETE TO cj_local_cleanup
-    USING (
-        scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
-        AND pg_catalog.current_setting('cj.cleanup_purpose', true) = 'account'
-        AND EXISTS (
-            SELECT 1 FROM public.cj_cleanup_operation o
-            WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
-              AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
-              AND o.purpose = 'account'
-              AND NOT o.blocked
-        )
-    );
+    USING (public.cj_v4_cleanup_account_delete_allowed(scope));
 
 CREATE POLICY cj_cleanup_owner ON public.cj_decision_slot FOR SELECT TO cj_local_cleanup
-    USING (
-        scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
-        AND pg_catalog.current_setting('cj.cleanup_purpose', true) = 'account'
-        AND EXISTS (
-            SELECT 1 FROM public.cj_cleanup_operation o
-            WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
-              AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
-              AND o.purpose = 'account'
-              AND NOT o.blocked
-        )
-    );
+    USING (public.cj_v4_cleanup_plan_matches(scope, ARRAY['account']::text[]));
 CREATE POLICY cj_cleanup_delete ON public.cj_decision_slot FOR DELETE TO cj_local_cleanup
-    USING (
-        scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
-        AND pg_catalog.current_setting('cj.cleanup_purpose', true) = 'account'
-        AND EXISTS (
-            SELECT 1 FROM public.cj_cleanup_operation o
-            WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
-              AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
-              AND o.purpose = 'account'
-              AND NOT o.blocked
-        )
-    );
+    USING (public.cj_v4_cleanup_account_delete_allowed(scope));
 
 CREATE POLICY cj_cleanup_owner ON public.cj_turn_binding FOR SELECT TO cj_local_cleanup
-    USING (
-        scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
-        AND pg_catalog.current_setting('cj.cleanup_purpose', true) = 'account'
-        AND EXISTS (
-            SELECT 1 FROM public.cj_cleanup_operation o
-            WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
-              AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
-              AND o.purpose = 'account'
-              AND NOT o.blocked
-        )
-    );
+    USING (public.cj_v4_cleanup_plan_matches(scope, ARRAY['account']::text[]));
 CREATE POLICY cj_cleanup_delete ON public.cj_turn_binding FOR DELETE TO cj_local_cleanup
-    USING (
-        scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
-        AND pg_catalog.current_setting('cj.cleanup_purpose', true) = 'account'
-        AND EXISTS (
-            SELECT 1 FROM public.cj_cleanup_operation o
-            WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
-              AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
-              AND o.purpose = 'account'
-              AND NOT o.blocked
-        )
-    );
+    USING (public.cj_v4_cleanup_account_delete_allowed(scope));
 
 CREATE POLICY cj_cleanup_owner ON public.cj_turn_event FOR SELECT TO cj_local_cleanup
-    USING (
-        scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
-        AND pg_catalog.current_setting('cj.cleanup_purpose', true) = 'account'
-        AND EXISTS (
-            SELECT 1 FROM public.cj_cleanup_operation o
-            WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
-              AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
-              AND o.purpose = 'account'
-              AND NOT o.blocked
-        )
-    );
+    USING (public.cj_v4_cleanup_plan_matches(scope, ARRAY['account']::text[]));
 CREATE POLICY cj_cleanup_delete ON public.cj_turn_event FOR DELETE TO cj_local_cleanup
-    USING (
-        scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
-        AND pg_catalog.current_setting('cj.cleanup_purpose', true) = 'account'
-        AND EXISTS (
-            SELECT 1 FROM public.cj_cleanup_operation o
-            WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
-              AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
-              AND o.purpose = 'account'
-              AND NOT o.blocked
-        )
-    );
+    USING (public.cj_v4_cleanup_account_delete_allowed(scope));
 
 GRANT SELECT, DELETE ON public.cj_dialogue_episode,
                         public.cj_focus_frame,

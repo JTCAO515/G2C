@@ -354,11 +354,16 @@ S27_14_SOURCES = {
 # #3304: S27.15 (Refs #3653, Build 109 Phase 1-A, migrations 0082..0084): registers the Build 109 v4 Focus-First
 # flat-closure tables (cj_dialogue_episode, cj_focus_frame, cj_decision_slot, cj_turn_binding, cj_turn_event,
 # cj_v4_payload_registry, cj_v4_revoked_root) in business/trip-authoritative (same cleanup target inventory) and
-# the singleton non-PII cj_v4_restore_fence_pin in public_stores.
-S27_15_REGISTRY_SHA256 = '8c46d5f16955db2cacc464e7aa84994ca6933b0644832e33504bedaf383ee482'
+# the singleton non-PII cj_v4_restore_fence_pin in public_stores; wires TripAuthorityAccountHook to delete all 7
+# v4 tables under the cj-v4-scope-barrier lock before cj_journey; includes cj_v4_revoked_root in recovery/checkpoint
+# irreversible fence verification.
+S27_15_REGISTRY_SHA256 = '6abb5efa0b2fbee2a60cc03b1b37551f87d7e6e26c7cd4bdcbff50df47b04c6d'
 S27_15_SOURCES = {
     **S27_14_SOURCES,
     'backend/storage-registry.json': S27_15_REGISTRY_SHA256,
+    'backend/memory_withdrawal/cj_memory_withdrawal/account_cleanup.py':
+        'fbf539fd0c72e8897561be204c73daac2a5134b5d11f4a3e28a03d999df868f9',
+    'deploy/hk/checkpoint.py': '2846e927458ab20a8067a2d0271cb77b77a4222ccd79b8826bd85ec8e0168dcd',
 }
 PINNED_SOURCES = S27_15_SOURCES
 

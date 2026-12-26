@@ -1,18 +1,22 @@
 -- local runtime only: Build 109 (G2C v4 Focus-First Architecture, Phase 1-A, Batch 2).
--- Authoritative erasable payload registry, irreversible root revocation ledger, fail-closed
+-- Authoritative erasable payload registry, irreversible root revocation ledger, referential
+-- integrity FKs from cj_decision_slot and cj_turn_event, MVCC write-skew barriers, fail-closed
 -- provenance visibility helpers, and per-item / account cleanup functions for cj_local_cleanup.
 --
 -- Security model:
 --   * All functions are SECURITY INVOKER with SET search_path = '' (zero new SECURITY DEFINER
 --     attack surface, zero new roles, FORCE RLS remains active for every caller).
 --   * public.cj_v4_revoked_root is irreversible (no UPDATE/TRUNCATE for any role; runtime holds
---     SELECT/INSERT only; cleanup may DELETE only under an active unblocked 'account' operation).
+--     SELECT/INSERT only; cleanup INSERT requires frozen plan_bytes + active in_progress step,
+--     and DELETE additionally requires an installed cj_account_fence under purpose='account').
 --   * public.cj_v4_payload_registry supports one-way payload blanking (payload_bytes -> NULL,
---     erased_at -> clock_timestamp()) under an active unblocked 'memory' cleanup operation while
---     retaining tombstones so revoked payload_refs can never be resurrected.
---   * public.cj_v4_slot_visible(...) fails closed on NULL inputs, provenance_complete=false,
---     unbound/mismatched double-GUC scope, retired account fence, cj_v4_revoked_root overlap,
---     or 0044 cj_memory_erasure_fence overlap.
+--     erased_at -> clock_timestamp()) under frozen plan_bytes + active in_progress 'memory' step
+--     while retaining tombstones so revoked payload_refs can never be resurrected.
+--   * BEFORE INSERT guards on cj_v4_payload_registry and cj_decision_slot run AFTER
+--     cj_a_v4_scope_barrier and enforce BOTH cj_v4_revoked_root AND 0044 cj_memory_erasure_fence.
+--   * public.cj_v4_slot_visible(...) and public.cj_v4_payload_visible(...) are granted ONLY to
+--     cj_m1_runtime (never cj_local_cleanup) and fail closed whenever row_security_active(...)
+--     is true for any non-runtime caller or double-GUC / fence verification is incomplete.
 
 CREATE TABLE public.cj_v4_revoked_root (
     scope text NOT NULL CHECK (scope ~ '^t[0-9a-f]{40}$'),
@@ -53,12 +57,8 @@ CREATE TABLE public.cj_v4_payload_registry (
         pg_catalog.octet_length(payload_bytes) BETWEEN 1 AND 262144
         AND payload_sha256 = pg_catalog.encode(pg_catalog.sha256(payload_bytes), 'hex')
     )),
-    CHECK (pg_catalog.array_position(item_root_ids, NULL::uuid) IS NULL
-           AND (pg_catalog.array_ndims(item_root_ids) IS NULL OR pg_catalog.array_ndims(item_root_ids) = 1)
-           AND coalesce(pg_catalog.array_length(item_root_ids, 1), 0) <= 1024),
-    CHECK (pg_catalog.array_position(rank_root_ids, NULL::uuid) IS NULL
-           AND (pg_catalog.array_ndims(rank_root_ids) IS NULL OR pg_catalog.array_ndims(rank_root_ids) = 1)
-           AND coalesce(pg_catalog.array_length(rank_root_ids, 1), 0) <= 1024)
+    CHECK (public.cj_v4_is_1d_uuid_array(item_root_ids, 1024)),
+    CHECK (public.cj_v4_is_1d_uuid_array(rank_root_ids, 1024))
 );
 CREATE INDEX cj_v4_payload_registry_item_roots_gin
     ON public.cj_v4_payload_registry USING gin (item_root_ids);
@@ -67,7 +67,18 @@ CREATE INDEX cj_v4_payload_registry_rank_roots_gin
 CREATE INDEX cj_v4_payload_registry_scope_expires
     ON public.cj_v4_payload_registry (scope, expires_at);
 
--- Revocation ledger immutability guard (UPDATE and TRUNCATE always refused).
+-- Bind slot item_ref and non-NULL turn_event payload_ref directly to authoritative payload registry.
+ALTER TABLE public.cj_decision_slot
+    ADD CONSTRAINT cj_decision_slot_item_ref_fkey
+    FOREIGN KEY (scope, item_ref)
+    REFERENCES public.cj_v4_payload_registry (scope, payload_ref);
+
+ALTER TABLE public.cj_turn_event
+    ADD CONSTRAINT cj_turn_event_payload_ref_fkey
+    FOREIGN KEY (scope, payload_ref)
+    REFERENCES public.cj_v4_payload_registry (scope, payload_ref);
+
+-- Revocation ledger immutability and database-clock timestamp guards.
 CREATE FUNCTION public.cj_v4_revoked_root_immutable() RETURNS trigger
  LANGUAGE plpgsql SECURITY INVOKER SET search_path = '' AS $$
 BEGIN
@@ -78,6 +89,21 @@ END;
 $$;
 REVOKE ALL ON FUNCTION public.cj_v4_revoked_root_immutable() FROM PUBLIC;
 
+CREATE FUNCTION public.cj_v4_stamp_revoked_at() RETURNS trigger
+ LANGUAGE plpgsql VOLATILE SECURITY INVOKER SET search_path = '' AS $$
+BEGIN
+    NEW.revoked_at := pg_catalog.clock_timestamp();
+    RETURN NEW;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.cj_v4_stamp_revoked_at() FROM PUBLIC;
+
+CREATE TRIGGER cj_a_v4_scope_barrier
+    BEFORE INSERT ON public.cj_v4_revoked_root
+    FOR EACH ROW EXECUTE FUNCTION public.cj_v4_runtime_write_barrier();
+CREATE TRIGGER cj_b_v4_clock_stamp
+    BEFORE INSERT ON public.cj_v4_revoked_root
+    FOR EACH ROW EXECUTE FUNCTION public.cj_v4_stamp_revoked_at();
 CREATE TRIGGER cj_v4_revoked_root_no_update
     BEFORE UPDATE ON public.cj_v4_revoked_root
     FOR EACH ROW EXECUTE FUNCTION public.cj_v4_revoked_root_immutable();
@@ -85,30 +111,100 @@ CREATE TRIGGER cj_v4_revoked_root_no_truncate
     BEFORE TRUNCATE ON public.cj_v4_revoked_root
     FOR EACH STATEMENT EXECUTE FUNCTION public.cj_v4_revoked_root_immutable();
 
--- Payload registry guard:
---   INSERT: must start unerased and cannot reference any root already in cj_v4_revoked_root (Case #19).
---   UPDATE: one-way blanking only (payload_bytes -> NULL, erased_at -> non-NULL), identity immutable.
+-- Payload registry guard (fires AFTER cj_a_v4_scope_barrier):
+--   INSERT: enforces 1-D arrays, DB created_at & expires_at > created_at, unerased start,
+--           and rejects roots revoked in EITHER cj_v4_revoked_root OR 0044 cj_memory_erasure_fence.
+--   UPDATE: one-way blanking only (payload_bytes -> NULL, erased_at -> DB clock_timestamp()), metadata immutable.
 CREATE FUNCTION public.cj_v4_payload_registry_guard() RETURNS trigger
- LANGUAGE plpgsql SECURITY INVOKER SET search_path = '' AS $$
+ LANGUAGE plpgsql VOLATILE SECURITY INVOKER SET search_path = '' AS $$
+DECLARE
+    v_all_roots uuid[];
+    v_msg_scope text;
+    v_scope_digest text;
 BEGIN
     IF TG_OP = 'INSERT' THEN
+        IF NOT public.cj_v4_is_1d_uuid_array(NEW.item_root_ids, 1024)
+           OR NOT public.cj_v4_is_1d_uuid_array(NEW.rank_root_ids, 1024) THEN
+            RAISE EXCEPTION USING
+                ERRCODE = '23514',
+                MESSAGE = 'v4 payload root_ids must be 1-D uuid arrays without NULL elements';
+        END IF;
+        NEW.created_at := pg_catalog.clock_timestamp();
+        IF NEW.expires_at IS NULL
+           OR NOT pg_catalog.isfinite(NEW.expires_at)
+           OR NEW.expires_at <= NEW.created_at THEN
+            RAISE EXCEPTION USING
+                ERRCODE = '23514',
+                MESSAGE = 'expires_at must be finite and after database created_at';
+        END IF;
         IF NEW.erased_at IS NOT NULL OR NEW.payload_bytes IS NULL THEN
             RAISE EXCEPTION USING
                 ERRCODE = '42501',
                 MESSAGE = 'new v4 payload must start unerased with payload bytes';
         END IF;
-        IF EXISTS (
-            SELECT 1
-              FROM public.cj_v4_revoked_root r
-             WHERE r.scope = NEW.scope
-               AND (r.root_id = ANY(NEW.item_root_ids) OR r.root_id = ANY(NEW.rank_root_ids))
-        ) THEN
-            RAISE EXCEPTION USING
-                ERRCODE = '42501',
-                MESSAGE = 'v4 payload references revoked root';
+
+        v_all_roots := NEW.item_root_ids || NEW.rank_root_ids;
+        IF current_user = 'cj_m1_runtime' THEN
+            v_msg_scope := nullif(pg_catalog.current_setting('cj.message_scope', true), '');
+            IF v_msg_scope IS NULL OR public.cj_v4_trip_scope_for(v_msg_scope) IS DISTINCT FROM NEW.scope THEN
+                RAISE EXCEPTION USING
+                    ERRCODE = '42501',
+                    MESSAGE = 'v4 message_scope binding required for 0044 erasure fence check';
+            END IF;
+            v_scope_digest := pg_catalog.encode(
+                pg_catalog.sha256(pg_catalog.convert_to(v_msg_scope, 'UTF8')),
+                'hex'
+            );
+        ELSE
+            IF pg_catalog.row_security_active('public.cj_memory_erasure_fence'::regclass)
+               OR pg_catalog.row_security_active('public.cj_v4_revoked_root'::regclass) THEN
+                RAISE EXCEPTION USING
+                    ERRCODE = '42501',
+                    MESSAGE = 'restricted role cannot bypass v4 erasure fence check';
+            END IF;
+            v_msg_scope := nullif(pg_catalog.current_setting('cj.message_scope', true), '');
+            IF v_msg_scope IS NOT NULL AND public.cj_v4_trip_scope_for(v_msg_scope) = NEW.scope THEN
+                v_scope_digest := pg_catalog.encode(
+                    pg_catalog.sha256(pg_catalog.convert_to(v_msg_scope, 'UTF8')),
+                    'hex'
+                );
+            END IF;
+        END IF;
+
+        IF coalesce(pg_catalog.array_length(v_all_roots, 1), 0) > 0 THEN
+            IF EXISTS (
+                SELECT 1
+                  FROM public.cj_v4_revoked_root r
+                 WHERE r.scope = NEW.scope
+                   AND r.root_id = ANY(v_all_roots)
+            ) THEN
+                RAISE EXCEPTION USING
+                    ERRCODE = '42501',
+                    MESSAGE = 'v4 payload references revoked root';
+            END IF;
+            IF v_scope_digest IS NOT NULL AND EXISTS (
+                SELECT 1
+                  FROM public.cj_memory_erasure_fence f
+                 WHERE f.scope_digest = v_scope_digest
+                   AND f.kind IN ('item', 'source', 'operation', 'message', 'decision')
+                   AND f.reference_sha256 = ANY(
+                       ARRAY(
+                           SELECT pg_catalog.encode(
+                               pg_catalog.sha256(pg_catalog.convert_to(u::text, 'UTF8')),
+                               'hex'
+                           )
+                           FROM pg_catalog.unnest(v_all_roots) AS u
+                       )
+                   )
+            ) THEN
+                RAISE EXCEPTION USING
+                    ERRCODE = '42501',
+                    MESSAGE = 'v4 payload references 0044 erased root';
+            END IF;
         END IF;
         RETURN NEW;
     END IF;
+
     IF OLD.erased_at IS NOT NULL THEN
         RAISE EXCEPTION USING
             ERRCODE = '42501',
@@ -134,6 +230,9 @@ END;
 $$;
 REVOKE ALL ON FUNCTION public.cj_v4_payload_registry_guard() FROM PUBLIC;
 
+CREATE TRIGGER cj_a_v4_scope_barrier
+    BEFORE INSERT ON public.cj_v4_payload_registry
+    FOR EACH ROW EXECUTE FUNCTION public.cj_v4_runtime_write_barrier();
 CREATE TRIGGER cj_v4_payload_registry_guard
     BEFORE INSERT OR UPDATE ON public.cj_v4_payload_registry
     FOR EACH ROW EXECUTE FUNCTION public.cj_v4_payload_registry_guard();
@@ -141,19 +240,80 @@ CREATE TRIGGER cj_v4_payload_registry_no_truncate
     BEFORE TRUNCATE ON public.cj_v4_payload_registry
     FOR EACH STATEMENT EXECUTE FUNCTION public.cj_v4_focus_immutable();
 
--- Prevent late/stale writers from inserting new decision slots referencing already-revoked roots (Cases #11, #19).
+-- Prevent late/stale writers from inserting new decision slots referencing roots revoked in
+-- EITHER cj_v4_revoked_root OR 0044 cj_memory_erasure_fence (fires AFTER cj_a_v4_scope_barrier).
 CREATE FUNCTION public.cj_v4_decision_slot_revocation_guard() RETURNS trigger
- LANGUAGE plpgsql SECURITY INVOKER SET search_path = '' AS $$
+ LANGUAGE plpgsql VOLATILE SECURITY INVOKER SET search_path = '' AS $$
+DECLARE
+    v_all_roots uuid[];
+    v_msg_scope text;
+    v_scope_digest text;
 BEGIN
-    IF EXISTS (
-        SELECT 1
-          FROM public.cj_v4_revoked_root r
-         WHERE r.scope = NEW.scope
-           AND (r.root_id = ANY(NEW.item_root_ids) OR r.root_id = ANY(NEW.rank_root_ids))
-    ) THEN
+    IF NOT public.cj_v4_is_1d_uuid_array(NEW.item_root_ids, 1024)
+       OR NOT public.cj_v4_is_1d_uuid_array(NEW.rank_root_ids, 1024) THEN
         RAISE EXCEPTION USING
-            ERRCODE = '42501',
-            MESSAGE = 'v4 decision slot references revoked root';
+            ERRCODE = '23514',
+            MESSAGE = 'v4 decision slot root_ids must be 1-D uuid arrays without NULL elements';
+    END IF;
+
+    v_all_roots := NEW.item_root_ids || NEW.rank_root_ids;
+    IF current_user = 'cj_m1_runtime' THEN
+        v_msg_scope := nullif(pg_catalog.current_setting('cj.message_scope', true), '');
+        IF v_msg_scope IS NULL OR public.cj_v4_trip_scope_for(v_msg_scope) IS DISTINCT FROM NEW.scope THEN
+            RAISE EXCEPTION USING
+                ERRCODE = '42501',
+                MESSAGE = 'v4 message_scope binding required for 0044 erasure fence check';
+        END IF;
+        v_scope_digest := pg_catalog.encode(
+            pg_catalog.sha256(pg_catalog.convert_to(v_msg_scope, 'UTF8')),
+            'hex'
+        );
+    ELSE
+        IF pg_catalog.row_security_active('public.cj_memory_erasure_fence'::regclass)
+           OR pg_catalog.row_security_active('public.cj_v4_revoked_root'::regclass) THEN
+            RAISE EXCEPTION USING
+                ERRCODE = '42501',
+                MESSAGE = 'restricted role cannot bypass v4 erasure fence check';
+        END IF;
+        v_msg_scope := nullif(pg_catalog.current_setting('cj.message_scope', true), '');
+        IF v_msg_scope IS NOT NULL AND public.cj_v4_trip_scope_for(v_msg_scope) = NEW.scope THEN
+            v_scope_digest := pg_catalog.encode(
+                pg_catalog.sha256(pg_catalog.convert_to(v_msg_scope, 'UTF8')),
+                'hex'
+            );
+        END IF;
+    END IF;
+
+    IF coalesce(pg_catalog.array_length(v_all_roots, 1), 0) > 0 THEN
+        IF EXISTS (
+            SELECT 1
+              FROM public.cj_v4_revoked_root r
+             WHERE r.scope = NEW.scope
+               AND r.root_id = ANY(v_all_roots)
+        ) THEN
+            RAISE EXCEPTION USING
+                ERRCODE = '42501',
+                MESSAGE = 'v4 decision slot references revoked root';
+        END IF;
+        IF v_scope_digest IS NOT NULL AND EXISTS (
+            SELECT 1
+              FROM public.cj_memory_erasure_fence f
+             WHERE f.scope_digest = v_scope_digest
+               AND f.kind IN ('item', 'source', 'operation', 'message', 'decision')
+               AND f.reference_sha256 = ANY(
+                   ARRAY(
+                       SELECT pg_catalog.encode(
+                           pg_catalog.sha256(pg_catalog.convert_to(u::text, 'UTF8')),
+                           'hex'
+                       )
+                       FROM pg_catalog.unnest(v_all_roots) AS u
+                   )
+               )
+        ) THEN
+            RAISE EXCEPTION USING
+                ERRCODE = '42501',
+                MESSAGE = 'v4 decision slot references 0044 erased root';
+        END IF;
     END IF;
     RETURN NEW;
 END;
@@ -205,106 +365,34 @@ GRANT SELECT, INSERT ON public.cj_v4_revoked_root,
                         public.cj_v4_payload_registry
     TO cj_m1_runtime;
 
--- Cleanup policies on cj_v4_revoked_root:
---   SELECT/INSERT for active unblocked 'account' or 'memory' operations; DELETE for 'account' only.
+-- Cleanup policies on cj_v4_revoked_root (bound to frozen plan_bytes, step digest, and account fence).
 CREATE POLICY cj_cleanup_owner ON public.cj_v4_revoked_root FOR SELECT TO cj_local_cleanup
-    USING (
-        scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
-        AND pg_catalog.current_setting('cj.cleanup_purpose', true) IN ('account', 'memory')
-        AND EXISTS (
-            SELECT 1 FROM public.cj_cleanup_operation o
-            WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
-              AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
-              AND o.purpose = pg_catalog.current_setting('cj.cleanup_purpose', true)
-              AND NOT o.blocked
-        )
-    );
+    USING (public.cj_v4_cleanup_plan_matches(scope, ARRAY['account', 'memory']::text[]));
 CREATE POLICY cj_cleanup_insert ON public.cj_v4_revoked_root FOR INSERT TO cj_local_cleanup
-    WITH CHECK (
-        scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
-        AND pg_catalog.current_setting('cj.cleanup_purpose', true) IN ('account', 'memory')
-        AND EXISTS (
-            SELECT 1 FROM public.cj_cleanup_operation o
-            WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
-              AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
-              AND o.purpose = pg_catalog.current_setting('cj.cleanup_purpose', true)
-              AND NOT o.blocked
-        )
-    );
+    WITH CHECK (public.cj_v4_cleanup_step_active(scope, ARRAY['account', 'memory']::text[]));
 CREATE POLICY cj_cleanup_delete ON public.cj_v4_revoked_root FOR DELETE TO cj_local_cleanup
-    USING (
-        scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
-        AND pg_catalog.current_setting('cj.cleanup_purpose', true) = 'account'
-        AND EXISTS (
-            SELECT 1 FROM public.cj_cleanup_operation o
-            WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
-              AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
-              AND o.purpose = 'account'
-              AND NOT o.blocked
-        )
-    );
+    USING (public.cj_v4_cleanup_account_delete_allowed(scope));
 GRANT SELECT, INSERT, DELETE ON public.cj_v4_revoked_root TO cj_local_cleanup;
 
--- Cleanup policies on cj_v4_payload_registry:
---   SELECT for 'account'/'memory'; UPDATE(payload_bytes, erased_at) for 'memory' blanking; DELETE for 'account'.
+-- Cleanup policies on cj_v4_payload_registry (bound to frozen plan_bytes, step digest, and account fence).
 CREATE POLICY cj_cleanup_owner ON public.cj_v4_payload_registry FOR SELECT TO cj_local_cleanup
-    USING (
-        scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
-        AND pg_catalog.current_setting('cj.cleanup_purpose', true) IN ('account', 'memory')
-        AND EXISTS (
-            SELECT 1 FROM public.cj_cleanup_operation o
-            WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
-              AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
-              AND o.purpose = pg_catalog.current_setting('cj.cleanup_purpose', true)
-              AND NOT o.blocked
-        )
-    );
+    USING (public.cj_v4_cleanup_plan_matches(scope, ARRAY['account', 'memory']::text[]));
 CREATE POLICY cj_cleanup_memory_erase ON public.cj_v4_payload_registry FOR UPDATE TO cj_local_cleanup
-    USING (
-        scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
-        AND pg_catalog.current_setting('cj.cleanup_purpose', true) = 'memory'
-        AND EXISTS (
-            SELECT 1 FROM public.cj_cleanup_operation o
-            WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
-              AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
-              AND o.purpose = 'memory'
-              AND NOT o.blocked
-        )
-    )
+    USING (public.cj_v4_cleanup_step_active(scope, ARRAY['memory']::text[]))
     WITH CHECK (
-        scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
+        public.cj_v4_cleanup_step_active(scope, ARRAY['memory']::text[])
         AND payload_bytes IS NULL
         AND erased_at IS NOT NULL
     );
 CREATE POLICY cj_cleanup_delete ON public.cj_v4_payload_registry FOR DELETE TO cj_local_cleanup
-    USING (
-        scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
-        AND pg_catalog.current_setting('cj.cleanup_purpose', true) = 'account'
-        AND EXISTS (
-            SELECT 1 FROM public.cj_cleanup_operation o
-            WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
-              AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
-              AND o.purpose = 'account'
-              AND NOT o.blocked
-        )
-    );
+    USING (public.cj_v4_cleanup_account_delete_allowed(scope));
 GRANT SELECT, DELETE ON public.cj_v4_payload_registry TO cj_local_cleanup;
 GRANT UPDATE (payload_bytes, erased_at) ON public.cj_v4_payload_registry TO cj_local_cleanup;
 
 -- Allow cj_local_cleanup read-only inspection of cj_decision_slot during 'memory' erasure
 -- (still zero DELETE and zero UPDATE on cj_decision_slot under purpose='memory': tombstones stay immutable).
 CREATE POLICY cj_cleanup_memory_read ON public.cj_decision_slot FOR SELECT TO cj_local_cleanup
-    USING (
-        scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
-        AND pg_catalog.current_setting('cj.cleanup_purpose', true) = 'memory'
-        AND EXISTS (
-            SELECT 1 FROM public.cj_cleanup_operation o
-            WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
-              AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
-              AND o.purpose = 'memory'
-              AND NOT o.blocked
-        )
-    );
+    USING (public.cj_v4_cleanup_plan_matches(scope, ARRAY['memory']::text[]));
 
 -- Pure O(1) array-overlap fail-closed visibility helper against an explicit denied_roots set.
 CREATE FUNCTION public.cj_v4_slot_visible_against(
@@ -314,26 +402,24 @@ CREATE FUNCTION public.cj_v4_slot_visible_against(
     p_denied_roots uuid[]
 ) RETURNS boolean
  LANGUAGE sql IMMUTABLE SECURITY INVOKER SET search_path = '' AS $$
- SELECT coalesce(
-     p_provenance_complete IS TRUE
-     AND p_item_root_ids IS NOT NULL
-     AND p_rank_root_ids IS NOT NULL
-     AND p_denied_roots IS NOT NULL
-     AND pg_catalog.array_position(p_item_root_ids, NULL::uuid) IS NULL
-     AND pg_catalog.array_position(p_rank_root_ids, NULL::uuid) IS NULL
-     AND pg_catalog.array_position(p_denied_roots, NULL::uuid) IS NULL
-     AND NOT (p_item_root_ids && p_denied_roots)
-     AND NOT (p_rank_root_ids && p_denied_roots),
-     FALSE
- )
+ SELECT CASE
+     WHEN p_provenance_complete IS DISTINCT FROM TRUE THEN FALSE
+     WHEN NOT public.cj_v4_is_1d_uuid_array(p_item_root_ids, 1024) THEN FALSE
+     WHEN NOT public.cj_v4_is_1d_uuid_array(p_rank_root_ids, 1024) THEN FALSE
+     WHEN NOT public.cj_v4_is_1d_uuid_array(p_denied_roots, 1048576) THEN FALSE
+     WHEN p_item_root_ids && p_denied_roots THEN FALSE
+     WHEN p_rank_root_ids && p_denied_roots THEN FALSE
+     ELSE TRUE
+ END
 $$;
 REVOKE ALL ON FUNCTION public.cj_v4_slot_visible_against(uuid[], uuid[], boolean, uuid[]) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.cj_v4_slot_visible_against(uuid[], uuid[], boolean, uuid[])
     TO cj_m1_runtime, cj_local_cleanup;
 
 -- Authoritative fail-closed visibility helper checking:
---   1. non-NULL inputs & provenance_complete = true (Case #10)
---   2. double-GUC scope match & active account fence (Case #22)
+--   1. non-NULL 1-D inputs & provenance_complete = true (Case #10, P1-2)
+--   2. double-GUC scope match & active account fence (Case #22); non-runtime callers fail closed
+--      whenever row_security_active(...) is true on any fence table or message_scope is unbound (P0-2)
 --   3. item_root_ids / rank_root_ids disjoint from cj_v4_revoked_root (Cases #07, #08, #09, #19)
 --   4. item_root_ids / rank_root_ids disjoint from 0044 cj_memory_erasure_fence (Case #19)
 CREATE FUNCTION public.cj_v4_slot_visible(
@@ -349,13 +435,9 @@ DECLARE
     v_all_roots uuid[];
 BEGIN
     IF p_scope IS NULL
-       OR p_item_root_ids IS NULL
-       OR p_rank_root_ids IS NULL
-       OR p_provenance_complete IS DISTINCT FROM TRUE THEN
-        RETURN FALSE;
-    END IF;
-    IF pg_catalog.array_position(p_item_root_ids, NULL::uuid) IS NOT NULL
-       OR pg_catalog.array_position(p_rank_root_ids, NULL::uuid) IS NOT NULL THEN
+       OR p_provenance_complete IS DISTINCT FROM TRUE
+       OR NOT public.cj_v4_is_1d_uuid_array(p_item_root_ids, 1024)
+       OR NOT public.cj_v4_is_1d_uuid_array(p_rank_root_ids, 1024) THEN
         RETURN FALSE;
     END IF;
 
@@ -375,6 +457,17 @@ BEGIN
             'hex'
         );
     ELSE
+        -- Fail-closed for any restricted role (including cj_local_cleanup or non-BYPASSRLS roles)
+        -- where RLS could hide rows in any fence table.
+        IF pg_catalog.row_security_active('public.cj_account_fence'::regclass)
+           OR pg_catalog.row_security_active('public.cj_v4_revoked_root'::regclass)
+           OR pg_catalog.row_security_active('public.cj_memory_erasure_fence'::regclass) THEN
+            RETURN FALSE;
+        END IF;
+        v_msg_scope := nullif(pg_catalog.current_setting('cj.message_scope', true), '');
+        IF v_msg_scope IS NULL OR public.cj_v4_trip_scope_for(v_msg_scope) IS DISTINCT FROM p_scope THEN
+            RETURN FALSE;
+        END IF;
         IF EXISTS (
             SELECT 1 FROM public.cj_account_fence f
              WHERE f.namespace_digests ? pg_catalog.encode(
@@ -384,13 +477,10 @@ BEGIN
         ) THEN
             RETURN FALSE;
         END IF;
-        v_msg_scope := nullif(pg_catalog.current_setting('cj.message_scope', true), '');
-        IF v_msg_scope IS NOT NULL AND public.cj_v4_trip_scope_for(v_msg_scope) = p_scope THEN
-            v_scope_digest := pg_catalog.encode(
-                pg_catalog.sha256(pg_catalog.convert_to(v_msg_scope, 'UTF8')),
-                'hex'
-            );
-        END IF;
+        v_scope_digest := pg_catalog.encode(
+            pg_catalog.sha256(pg_catalog.convert_to(v_msg_scope, 'UTF8')),
+            'hex'
+        );
     END IF;
 
     v_all_roots := p_item_root_ids || p_rank_root_ids;
@@ -407,7 +497,7 @@ BEGIN
         RETURN FALSE;
     END IF;
 
-    IF v_scope_digest IS NOT NULL AND EXISTS (
+    IF EXISTS (
         SELECT 1
           FROM public.cj_memory_erasure_fence f
          WHERE f.scope_digest = v_scope_digest
@@ -429,11 +519,9 @@ BEGIN
 END;
 $$;
 REVOKE ALL ON FUNCTION public.cj_v4_slot_visible(text, uuid[], uuid[], boolean) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.cj_v4_slot_visible(text, uuid[], uuid[], boolean)
-    TO cj_m1_runtime, cj_local_cleanup;
+GRANT EXECUTE ON FUNCTION public.cj_v4_slot_visible(text, uuid[], uuid[], boolean) TO cj_m1_runtime;
 
--- Fail-closed payload replay visibility check: requires unerased, unexpired registered payload
--- whose provenance closure passes cj_v4_slot_visible.
+-- Fail-closed payload replay visibility check: granted ONLY to cj_m1_runtime.
 CREATE FUNCTION public.cj_v4_payload_visible(
     p_scope text,
     p_payload_ref uuid
@@ -456,11 +544,13 @@ CREATE FUNCTION public.cj_v4_payload_visible(
  )
 $$;
 REVOKE ALL ON FUNCTION public.cj_v4_payload_visible(text, uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.cj_v4_payload_visible(text, uuid) TO cj_m1_runtime, cj_local_cleanup;
+GRANT EXECUTE ON FUNCTION public.cj_v4_payload_visible(text, uuid) TO cj_m1_runtime;
 
 -- Per-item ('memory') cleanup function for cj_local_cleanup:
--- Records irreversible root revocations, blanks matching registered payloads, and preserves
--- cj_decision_slot tombstones without deleting or renumbering ordinals (Cases #07, #08, #09, #19).
+-- Enforces frozen plan_bytes + active in_progress step digest + read committed isolation,
+-- takes exclusive cj-v4-scope-barrier lock to drain/block concurrent writers (P0-3), records
+-- irreversible root revocations, blanks matching registered payloads, verifies zero unerased
+-- matches remain, and preserves cj_decision_slot tombstones without deleting or renumbering.
 CREATE FUNCTION public.cj_v4_cleanup_erase_roots(
     p_scope text,
     p_root_ids uuid[],
@@ -476,26 +566,22 @@ BEGIN
     IF current_user <> 'cj_local_cleanup' THEN
         RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'dedicated cleanup role required';
     END IF;
-    IF p_scope IS NULL
-       OR p_scope IS DISTINCT FROM nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
-       OR pg_catalog.current_setting('cj.cleanup_purpose', true) IS DISTINCT FROM 'memory' THEN
-        RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'v4 memory cleanup scope binding required';
+    IF pg_catalog.current_setting('transaction_isolation') <> 'read committed' THEN
+        RAISE EXCEPTION USING ERRCODE = '40001', MESSAGE = 'v4 cleanup requires read committed isolation';
+    END IF;
+    IF public.cj_v4_cleanup_step_active(p_scope, ARRAY['memory']::text[]) IS DISTINCT FROM TRUE THEN
+        RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'active frozen-plan memory cleanup step required';
     END IF;
     v_op_id := nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '');
-    IF v_op_id IS NULL OR NOT EXISTS (
-        SELECT 1 FROM public.cj_cleanup_operation o
-         WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
-           AND o.operation_id = v_op_id
-           AND o.purpose = 'memory'
-           AND NOT o.blocked
-    ) THEN
-        RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'active unblocked memory cleanup operation required';
+    IF NOT public.cj_v4_is_1d_uuid_array(p_root_ids, 1024)
+       OR coalesce(pg_catalog.array_length(p_root_ids, 1), 0) = 0 THEN
+        RAISE EXCEPTION USING ERRCODE = '22023', MESSAGE = 'non-empty 1-D root_ids without NULL required';
     END IF;
-    IF p_root_ids IS NULL
-       OR coalesce(pg_catalog.array_length(p_root_ids, 1), 0) = 0
-       OR pg_catalog.array_position(p_root_ids, NULL::uuid) IS NOT NULL THEN
-        RAISE EXCEPTION USING ERRCODE = '22023', MESSAGE = 'non-empty root_ids without NULL required';
-    END IF;
+
+    -- Exclusive barrier drains all in-flight shared runtime writers before revoking & blanking.
+    PERFORM pg_catalog.pg_advisory_xact_lock(
+        pg_catalog.hashtextextended('cj-v4-scope-barrier:' || p_scope, 0)
+    );
 
     INSERT INTO public.cj_v4_revoked_root (scope, root_id, reason, operation_ref)
     SELECT p_scope, u, p_reason, v_op_id
@@ -510,6 +596,16 @@ BEGIN
        AND erased_at IS NULL
        AND (item_root_ids && p_root_ids OR rank_root_ids && p_root_ids);
     GET DIAGNOSTICS v_payloads_erased = ROW_COUNT;
+
+    IF EXISTS (
+        SELECT 1
+          FROM public.cj_v4_payload_registry
+         WHERE scope = p_scope
+           AND (erased_at IS NULL OR payload_bytes IS NOT NULL)
+           AND (item_root_ids && p_root_ids OR rank_root_ids && p_root_ids)
+    ) THEN
+        RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'v4 payload blanking incomplete';
+    END IF;
 
     SELECT pg_catalog.count(*)::integer
       INTO v_slots_invalidated
@@ -528,14 +624,13 @@ REVOKE ALL ON FUNCTION public.cj_v4_cleanup_erase_roots(text, uuid[], text) FROM
 GRANT EXECUTE ON FUNCTION public.cj_v4_cleanup_erase_roots(text, uuid[], text) TO cj_local_cleanup;
 
 -- Full account ('account') physical cleanup function for cj_local_cleanup:
--- Requires an active unblocked 'account' cleanup operation AND an installed cj_account_fence
--- covering p_scope before deleting all 7 v4 account-scoped tables in FK child-to-parent order
--- and verifying physical emptiness.
+-- Enforces frozen plan_bytes + active in_progress step digest + installed cj_account_fence +
+-- read committed isolation, takes canonical exclusive advisory locks (cj-c-account-scope ->
+-- cj-v4-scope-barrier) to drain/block concurrent writers (P0-3), deletes all 7 v4 account-scoped
+-- tables in FK child-to-parent order, and verifies physical emptiness.
 CREATE FUNCTION public.cj_v4_cleanup_purge_account(p_scope text) RETURNS jsonb
  LANGUAGE plpgsql VOLATILE SECURITY INVOKER SET search_path = '' AS $$
 DECLARE
-    v_op_id text;
-    v_subject text;
     v_events integer := 0;
     v_bindings integer := 0;
     v_slots integer := 0;
@@ -547,33 +642,22 @@ BEGIN
     IF current_user <> 'cj_local_cleanup' THEN
         RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'dedicated cleanup role required';
     END IF;
-    IF p_scope IS NULL
-       OR p_scope IS DISTINCT FROM nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
-       OR pg_catalog.current_setting('cj.cleanup_purpose', true) IS DISTINCT FROM 'account' THEN
-        RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'v4 account cleanup scope binding required';
+    IF pg_catalog.current_setting('transaction_isolation') <> 'read committed' THEN
+        RAISE EXCEPTION USING ERRCODE = '40001', MESSAGE = 'v4 cleanup requires read committed isolation';
     END IF;
-    v_subject := nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '');
-    v_op_id := nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '');
-    IF v_subject IS NULL OR v_op_id IS NULL OR NOT EXISTS (
-        SELECT 1 FROM public.cj_cleanup_operation o
-         WHERE o.subject_digest = v_subject
-           AND o.operation_id = v_op_id
-           AND o.purpose = 'account'
-           AND NOT o.blocked
-    ) THEN
-        RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'active unblocked account cleanup operation required';
+    IF public.cj_v4_cleanup_account_delete_allowed(p_scope) IS DISTINCT FROM TRUE THEN
+        RAISE EXCEPTION USING
+            ERRCODE = '42501',
+            MESSAGE = 'active frozen-plan account cleanup step and account retirement fence required';
     END IF;
-    IF NOT EXISTS (
-        SELECT 1 FROM public.cj_account_fence f
-         WHERE f.subject_digest = v_subject
-           AND f.operation_id = v_op_id
-           AND f.namespace_digests ? pg_catalog.encode(
-               pg_catalog.sha256(pg_catalog.convert_to(p_scope, 'UTF8')),
-               'hex'
-           )
-    ) THEN
-        RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'account retirement fence required before v4 purge';
-    END IF;
+
+    -- Canonical lock order: C trip scope barrier first, then v4 scope barrier (matches runtime & account_cleanup.py).
+    PERFORM pg_catalog.pg_advisory_xact_lock(
+        pg_catalog.hashtextextended('cj-c-account-scope:cj_trip_scope:' || p_scope, 0)
+    );
+    PERFORM pg_catalog.pg_advisory_xact_lock(
+        pg_catalog.hashtextextended('cj-v4-scope-barrier:' || p_scope, 0)
+    );
 
     DELETE FROM public.cj_turn_event WHERE scope = p_scope;
     GET DIAGNOSTICS v_events = ROW_COUNT;
@@ -603,7 +687,7 @@ BEGIN
        OR EXISTS (SELECT 1 FROM public.cj_dialogue_episode WHERE scope = p_scope)
        OR EXISTS (SELECT 1 FROM public.cj_v4_payload_registry WHERE scope = p_scope)
        OR EXISTS (SELECT 1 FROM public.cj_v4_revoked_root WHERE scope = p_scope) THEN
-        RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'v4 focus physical cleanup unconfirmed';
+        RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'v4 account physical erasure incomplete';
     END IF;
 
     RETURN pg_catalog.jsonb_build_object(

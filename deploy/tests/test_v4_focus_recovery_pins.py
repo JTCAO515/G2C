@@ -65,3 +65,26 @@ def test_v4_pin_check_passes_and_fails_closed_on_single_pin_tamper(tmp_path):
     assert sha256(frozen_bad.raw).hexdigest() != recover_tool.S27_15_REGISTRY_SHA256
     with pytest.raises(recover_tool.Refused, match='^image_registry_not_pinned$'):
         recover_tool.pinned_registry(frozen_bad)
+
+
+def test_v4_recovery_fences_cleanup_hook_and_ci_wiring():
+    from cj_memory_withdrawal.account_cleanup import TripAuthorityAccountHook
+    from deploy import recovery
+    import pg_suites
+    import test as test_entry
+
+    assert 'cj_v4_revoked_root' in recovery.FENCES
+    tables = TripAuthorityAccountHook.content_tables
+    journey_idx = tables.index('cj_journey')
+    for v4_tbl in (
+        'cj_turn_event',
+        'cj_turn_binding',
+        'cj_decision_slot',
+        'cj_focus_frame',
+        'cj_dialogue_episode',
+        'cj_v4_payload_registry',
+        'cj_v4_revoked_root',
+    ):
+        assert v4_tbl in tables and tables.index(v4_tbl) < journey_idx, v4_tbl
+    assert 'v4_focus_schema_rls' in pg_suites.GROUPS
+    assert 'storage' in test_entry.DOMAINS

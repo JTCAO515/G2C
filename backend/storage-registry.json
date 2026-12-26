@@ -1246,10 +1246,10 @@
       "owner": "Build 109 v4 Focus-First (#3653) / S line (roles, RLS, recovery)",
       "status": "local_only; production_not_provisioned",
       "principal_binding": "No user principal is stored. Singleton operator-reconciled restore-fence pin row; cj_m1_runtime and cj_local_cleanup hold SELECT only under FORCE RLS (zero INSERT/UPDATE/DELETE/TRUNCATE).",
-      "sensitive_fields": "None. cj_v4_restore_fence_pin (#3653, migration 0084): singleton boolean, 64-hex pinned storage-registry SHA-256, schema_version (>= 84), required_fence_tables list, and reconciled_at timestamp. Zero user identifiers or content.",
-      "retention": "Operator-managed singleton deployment/restore control record; starts empty on fresh clusters and is stamped only after post-restore fence reconciliation.",
+      "sensitive_fields": "None. cj_v4_restore_fence_pin (#3653, migration 0084): singleton boolean, deployment_instance UUID bound to cj.deployment_identity.instance, 64-hex pinned storage-registry SHA-256, schema_version (>= 84), required_fence_tables list, and reconciled_at timestamp. Zero user identifiers or content.",
+      "retention": "Operator-managed singleton deployment/restore control record; starts empty on fresh clusters and is stamped only after post-restore fence reconciliation on the live database instance.",
       "cleanup_hook": "None for accounts: holds no account data, so it is not a CJ account cleanup target.",
-      "restore_fence": "Self-enforcing fail-closed gate: cj_v4_restore_fence_ready(expected_registry_sha256, min_schema_version) refuses (returns FALSE) whenever the pin row is absent, registry_sha256 differs, any fence or v4 table lacks FORCE RLS, or any least-privilege grant invariant fails.",
+      "restore_fence": "Self-enforcing fail-closed gate: cj_v4_restore_fence_ready(expected_registry_sha256, min_schema_version) refuses (returns FALSE) whenever the pin row is absent, deployment_instance differs from cj.deployment_identity.instance, registry_sha256 differs, any role has SUPERUSER/BYPASSRLS, any fence or v4 table lacks FORCE RLS or required pg_policies, or any table/column/function least-privilege invariant fails.",
       "owner_line": "B / recovery",
       "retention_category": "recovery_control_metadata",
       "objects": [
