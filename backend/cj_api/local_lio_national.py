@@ -1760,8 +1760,18 @@ class NationalLioPlanning:
                 if field in values:facts[field]=dict(value=values[field],sources=[dict(message_id=source_ids[ref['source_index']],quote=ref['quote'])for ref in sources])
             readonly_data.append(binding.message_id)
             state=context(worker,binding,state,dict(authority='none',status='plan_preview'))
+            ro_start=(city['source_index'] if previous is not None and not self._same_prior_city(read_only,previous)
+                      and (previous.get('city') is not None or previous.get('facts',{}).get('city') is not None) else 0)
+            ro_hints=[]
+            if previous is not None and self._same_prior_city(read_only,previous):
+                old_city=previous.get('city')
+                if old_city is not None and old_city.get('status')=='resolved' and len(old_city.get('candidates',[]))==1:
+                    c=old_city['candidates'][0]
+                    ro_hints.extend(h for h in (c.get('name'),c.get('parent_city'),c.get('province')) if h)
+            ro_hints.extend(h for h in (city.get('normalized_name'),city.get('province')) if h)
             return self._discuss(worker,binding,state,original.locale,turns,refs,
-                day_count=read_only.duration_days,planning_window=window,destination=city['query'])
+                day_count=read_only.duration_days,planning_window=window,destination=city['query'],
+                target_hints=tuple(dict.fromkeys(ro_hints)),history_start_index=ro_start)
         if intake.publication_hold or held or not planning and intake.intent=='discuss':
             state=context(worker,binding,state,dict(authority='none',status='discussion'))
             # P0-A: with CJ_LIO_DIALOGUE_HISTORY the answer model writes the reply, never the intake model. Memory is
@@ -1940,10 +1950,12 @@ class NationalLioPlanning:
         # the model reuses an older homonymous city quote.
         date_boundary=intake.city['source_index']
         prior_city=None if previous is None else previous.get('city')
+        city_switched=False
         if prior_city is not None:
             same_target=any(candidate['adcode']==city.adcode or
                 candidate['level']=='province' and candidate['name']==city.province
                 for candidate in prior_city['candidates'])
+            city_switched=not same_target
             date_boundary=0 if same_target else (source_ids.index(boundary_mid)if boundary_mid is not None else len(turns)-1)
         elif previous is not None and (previous.get('status')=='needs_city' or (
                 planning and previous.get('status')=='needs_details' and previous.get('authority')in ('plan','save')
@@ -1963,10 +1975,12 @@ class NationalLioPlanning:
                     fields[edge]['date']=dict(state='missing')
         undated=intake.duration_days is not None and (intake.start_date is None
                 or intake.start_date['state']!='known' or fields['arrival']['date']['state']!='known')
+        target_hints=tuple(h for h in (city.name,city.parent_city,city.province) if h)
+        discuss_start=date_boundary if city_switched else 0
         if undated and calendar is None:
             state=context(worker,binding,state,dict(authority=authority,status='plan_preview',city=resolution))
             return self._discuss(worker,binding,state,original.locale,turns,refs,day_count=intake.duration_days,
-                           destination=intake.city['query'])
+                           destination=intake.city['query'],target_hints=target_hints,history_start_index=discuss_start)
         missing=[]
         if calendar is None and intake.start_date is not None and intake.start_date['state']!='known':missing.append('start_date')
         for edge in ('arrival','departure'):
@@ -1979,7 +1993,9 @@ class NationalLioPlanning:
             introduction=('新日期与已有行程的安排冲突，原行程和锁定安排先保留。这个对话目前只能对应一份正式行程；下面先讨论另一趟方案，不保存或替换原行程。'
                 if original.locale=='zh'else 'These dates conflict with the saved itinerary, so I will keep it and its locked arrangements unchanged. This conversation currently supports one saved itinerary; the following is another proposal for discussion, without saving or replacing the original.')
             return self._discuss(worker,binding,state,original.locale,turns,refs,day_count=days,
-                           planning_window=window,introduction=introduction)
+                           planning_window=window,introduction=introduction,
+                           constraint_destination=intake.city['query'],target_hints=target_hints,
+                           history_start_index=discuss_start)
         questions=[q for q in checked.get('questions',[]) if q['field']=='fixed_items']
         ordinal_days=intake.duration_days if calendar is not None and undated else None
         complete_fixed=fixed_sources_complete(intake,fields,turns,city,ordinal_days=ordinal_days,bind_unbooked_self=True)

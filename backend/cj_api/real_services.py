@@ -1005,7 +1005,7 @@ class RealTools:
             # Choose the handoff from the bound original operation, not from
             # the discussion prompt or user text. The prepared input stays fixed.
             discussion_handoff = (answer_preparation and not native_turn
-                                  and operation.operation_key == 'model.lio_discussion.0'
+                                  and operation.operation_key in ('model.lio_discussion.0', 'model.lio_discussion.1')
                                   and operation.registration_id == 'model.answer')
             if discussion_preview and not discussion_handoff:
                 raise BudgetUnknown('original discussion preview operation required')

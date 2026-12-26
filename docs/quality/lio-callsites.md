@@ -75,7 +75,7 @@
 | 1d | [LocalFactTools](../../backend/cj_api/local_fact_tools.py) 继承 1c 的循环 | `model.tool_turn`（从 `model.tool_turn.0` 起） | 本地 `TOOL_SYSTEM`、消息，后续追加事实结果 | `MODEL-tool-turn.1` JSON，fact 调用或中英回答 | SyntheticFactModel | `--tools-profile synthetic-fact-v1` | 本地模拟 |
 | 2 | 全国意图收集 | `model.lio_intake.9`（`model.lio_intake.0`） | 系统：`local_lio_national.intake_prompt`，即 `answer_prompt` 加 `lio_intake_optional_schema.SYSTEM`。用户侧：记忆、带编号的原话、引用上下文 | json_schema strict `lio_optional_planning_v8` | 千问，关 | 全国规划名单；`CJ_LIO_SKIP_INTAKE*` 可用代码替代 | 由规则加 `route` 取代；行程类保留到 P4 |
 | 3 | 旧北京版意图收集 | `model.answer`（`model.lio_intake.0`） | 系统：`local_lio_planning.SYSTEM` 加当天日期。用户侧：原话 | json_object | 千问，关 | 非全国规划时 | 清退，不评 |
-| 4 | 讨论与讨论预览 | `model.answer`（`model.lio_discussion.0`） | 系统：`answer_prompt` 加 `local_lio_planning.DISCUSSION_PROMPT`，再加按天数拼的段落。用户侧：原话，有记忆时带记忆 | 有天数：json_schema strict `LIO_discussion_preview_1`；否则 json_object `{"answer"}` | 千问，关 | 意图收集判为讨论或只读计划时 | P4 |
+| 4 | 讨论与讨论预览 | `model.answer`（`model.lio_discussion.0`，跨城地标冲突纠偏重试 `model.lio_discussion.1`） | 系统：Confirmed destination 强约束（有确认目的地时置顶）+ `answer_prompt` 加 `local_lio_planning.DISCUSSION_PROMPT`，再加按天数拼的段落；纠偏重试时另前置纠偏指令。用户侧：按当前目的地隔离后的原话，有记忆时带记忆 | 有天数：json_schema strict `LIO_discussion_preview_1`；否则 json_object `{"answer"}` | 千问，关 | 意图收集判为讨论或只读计划时 | P4 |
 | 5 | 任务理解（场景包分类） | `model.lio_tasks.1`（`lio.tasks.0`） | 系统：`lio_tasks.SYSTEM`。用户侧：原话，加各场景包流程的 JSON | json_schema strict（profile `LIO-tasks.1`，发出时 schema 名为 `LIO_tasks_1`） | 千问，关 | `CJ_LIO_TASKS=1`，默认关 | 计划由 `route` 取代，未评 |
 | 6 | 探索理解 | `model.lio_exploration.1`（`model.lio4.LIO-exploration-understanding.1`） | 系统：`local_lio_exploration.UNDERSTANDING_SYSTEM`。用户侧：对话档案 JSON、记忆 | json_schema strict | 千问，关 | `CJ_LIO_EXPLORATION_ENABLED` 且协议 V4 | P4 |
 | 7 | 探索回复（含点餐建议） | `model.lio_exploration.1`（`…response.1`） | 系统：`RESPONSE_SYSTEM`；点餐建议用 `_FOOD_PROMPT`。用户侧：理解结果和档案 | json_schema strict | 千问，关 | 同上 | P4 |
@@ -238,6 +238,7 @@ id model.draft
 id model.lio_intake.0
 id model.lio_intake.9
 id model.lio_discussion.0
+id model.lio_discussion.1
 id model.lio_exploration.1
 id model.lio_tasks.1
 id lio.tasks.0

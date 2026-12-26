@@ -550,6 +550,7 @@ def test_c0_source_cannot_mint_live_image_or_authority():
     material=freeze_pins(dict(code_sha='a'*40,image_digest='sha256:'+'b'*64,model=reference['model']))
     assert material.c0()['runtime_eligible'] is False
     assert material.c0()['fragments']==C0
+    assert 'backend/cj_api/lio_city_guard.py' in reference['source_hashes']
     assert decode((ROOT/'backend/runtime_adapter/c0.source.json').read_bytes())==reference
 
 

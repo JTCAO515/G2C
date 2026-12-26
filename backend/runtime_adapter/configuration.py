@@ -63,6 +63,7 @@ def source_c0(*,resource_root=None):
              'backend/cj_api/lio_profile_cards.py',
              'backend/cj_api/lio_positive_trip.py',
              'backend/cj_api/lio_city.py',
+             'backend/cj_api/lio_city_guard.py',
              'backend/cj_api/lio_exploration_routes.py',
              'backend/message/cj_message/lio_exploration_schema.py',
              'backend/cj_api/local_lio_rich_source.py',

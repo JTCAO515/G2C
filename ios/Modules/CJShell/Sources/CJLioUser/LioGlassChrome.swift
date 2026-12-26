@@ -43,6 +43,8 @@ enum LioGlassPalette {
     /// Soft vertical ambient sheen giving both appearances velvety depth without banding or losing brightness balance.
     static let canvasAmbientTop = dynamic(light: 0xFCF7FB, dark: 0x261B36, alpha: 0.22, darkAlpha: 0.20)
     static let canvasAmbientBottom = dynamic(light: 0xF2E9F3, dark: 0x130E1A, alpha: 0.14, darkAlpha: 0.24)
+    /// Soft top-header fade veil tint matching the upper blush-lavender / deep-violet aurora zone.
+    static let headerVeil = dynamic(light: 0xF8F2F6, dark: 0x1D1626)
 
     private static func dynamic(light: UInt32, dark: UInt32, alpha: CGFloat = 1, darkAlpha: CGFloat? = nil) -> Color {
         Color(uiColor: UIColor { traits in
@@ -65,6 +67,12 @@ enum LioGlassMetrics {
     static let maxBarWidth: CGFloat = 560
     static let headerCircle: CGFloat = 48
     static let portrait: CGFloat = 64
+    /// Cushion beneath the floating chat header controls before scroll content and scroll indicators start.
+    static let headerBottomSpacing: CGFloat = LioTheme.Spacing.sm
+    /// Full-strength veil band below the top safe area (also extends upward across the status bar / Dynamic Island).
+    static let headerVeilSolidBand: CGFloat = 44
+    /// Smooth multi-stop fade band below `headerVeilSolidBand`, ending cleanly above the first message (44 + 38 = 82pt < 84pt).
+    static let headerVeilFadeBand: CGFloat = 38
     static let tabHeight: CGFloat = 52
     static let askWidth: CGFloat = 64
     static let tabGap: CGFloat = 10
