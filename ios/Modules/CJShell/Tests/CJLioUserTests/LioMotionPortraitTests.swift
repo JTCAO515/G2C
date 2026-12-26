@@ -346,6 +346,104 @@ struct LioMotionPortraitTests {
         #expect(controller.player == nil && fourth.releaseCount == 1 && !controller.isUsingVideo)
     }
 
+    @MainActor
+    @Test func controllerTracksAsyncReadinessAndRejectsStaleCallbacksAfterStateSwitchAndRelease() {
+        final class AsyncFakePlayer: LioMotionVideoPlayer {
+            var isMuted = false
+            private(set) var currentState: LioMotionPortraitState?
+            private(set) var isPlaying = false
+            private(set) var isReadyForDisplay = false
+            private(set) var loadGeneration = 0
+            var onReadyForDisplayChange: (@MainActor (Bool) -> Void)?
+
+            func load(state: LioMotionPortraitState, url: URL) {
+                loadGeneration += 1
+                currentState = state
+                isReadyForDisplay = false
+                onReadyForDisplayChange?(false)
+            }
+
+            func completeAsyncReadiness(forGeneration generation: Int, ready: Bool) {
+                guard loadGeneration == generation else { return }
+                isReadyForDisplay = ready
+                onReadyForDisplayChange?(ready)
+            }
+
+            func play() { isPlaying = true }
+            func pause() { isPlaying = false }
+
+            func stopAndRelease() {
+                loadGeneration += 1
+                isPlaying = false
+                isReadyForDisplay = false
+                currentState = nil
+            }
+        }
+
+        var players: [AsyncFakePlayer] = []
+        let controller = LioMotionPortraitController(
+            makePlayer: {
+                let player = AsyncFakePlayer()
+                players.append(player)
+                return player
+            },
+            resolveVideoURL: { URL(fileURLWithPath: "/tmp/\($0.videoResourceName).mp4") }
+        )
+
+        // 1. Newly loaded clip is not ready yet: controller uses video slot but hides layer until ready.
+        controller.update(state: .listening, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: true)
+        #expect(players.count == 1)
+        let first = players[0]
+        let listeningGen = first.loadGeneration
+        #expect(controller.isUsingVideo)
+        #expect(!controller.isVideoReadyForDisplay)
+        #expect(!controller.showsVideoLayer)
+
+        // 2. Async readiness resolves for the active generation -> showsVideoLayer turns true.
+        first.completeAsyncReadiness(forGeneration: listeningGen, ready: true)
+        #expect(controller.isVideoReadyForDisplay)
+        #expect(controller.showsVideoLayer)
+
+        // 3. Switching state resets readiness immediately; stale generation callback is ignored.
+        controller.update(state: .thinking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false)
+        let thinkingGen = first.loadGeneration
+        #expect(thinkingGen > listeningGen)
+        #expect(controller.isUsingVideo)
+        #expect(!controller.isVideoReadyForDisplay)
+        #expect(!controller.showsVideoLayer)
+
+        first.completeAsyncReadiness(forGeneration: listeningGen, ready: true)
+        #expect(!controller.isVideoReadyForDisplay)
+        #expect(!controller.showsVideoLayer)
+
+        first.completeAsyncReadiness(forGeneration: thinkingGen, ready: true)
+        #expect(controller.isVideoReadyForDisplay)
+        #expect(controller.showsVideoLayer)
+
+        // 4. Capturing an in-flight callback before release(): stale delivery after release OR
+        // after a brand new unready player is mounted must never pollute current showsVideoLayer.
+        let staleCapturedCallback = first.onReadyForDisplayChange
+        controller.update(state: .thinking, enabled: true, reduceMotion: false, isSceneActive: false, settingsOpen: false, sessionSuspended: false)
+        #expect(controller.player == nil)
+        #expect(first.onReadyForDisplayChange == nil)
+        #expect(!controller.isVideoReadyForDisplay && !controller.showsVideoLayer)
+
+        staleCapturedCallback?(true)
+        #expect(!controller.isVideoReadyForDisplay && !controller.showsVideoLayer)
+
+        controller.update(state: .searching, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false)
+        #expect(players.count == 2)
+        let second = players[1]
+        #expect(controller.isUsingVideo && !controller.isVideoReadyForDisplay && !controller.showsVideoLayer)
+
+        // Old player's captured closure firing true must NOT mark the new player ready.
+        staleCapturedCallback?(true)
+        #expect(!controller.isVideoReadyForDisplay && !controller.showsVideoLayer)
+
+        second.completeAsyncReadiness(forGeneration: second.loadGeneration, ready: true)
+        #expect(controller.isVideoReadyForDisplay && controller.showsVideoLayer)
+    }
+
     // MARK: - Zero timers, zero AVAudioSession IPC, zero offscreen FBO shadows & downsampled stills
 
     @Test func sourceContainsNoTimersNoAudioSessionIPCNoOffscreenShadowAndUsesDownsampler() throws {
@@ -376,6 +474,13 @@ struct LioMotionPortraitTests {
         #expect(source.contains("LioMotionPortraitMetrics.crossfadeAnimation(reduceMotion: reduceMotion)"))
         #expect(source.contains("LioMotionPortraitMetrics.rimLineWidth"))
         #expect(source.contains("Circle()\n            .stroke("))
+
+        // R1 P1/P2 concurrency & lifecycle guards: authoritative MainActor status read (no off-actor snapshot),
+        // generation-checked endObserver replay, and isSceneActive gate on effectiveState listening.
+        #expect(source.contains("self.setReadyForDisplay(self.player?.currentItem?.status == .readyToPlay)"))
+        #expect(!source.contains("observedItem.status"))
+        #expect(source.contains("guard let self, self.loadGeneration == generation else { return }\n                self.replayFromStart()"))
+        #expect(source.contains("isComposerFocused: effectiveIsComposerFocused && isSceneActive && isChatTabVisible && !settingsOpen && !effectiveIsOccluded"))
     }
 
     // MARK: - Bundled 5-state resources exist, AVAsset confirms 0 audio tracks, stills align & downsample

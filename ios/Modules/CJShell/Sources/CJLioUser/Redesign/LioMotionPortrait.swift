@@ -285,8 +285,9 @@ final class LioMotionPortraitController {
         } else {
             let created = makePlayer()
             created.isMuted = true
-            created.onReadyForDisplayChange = { [weak self] ready in
-                self?.isVideoReadyForDisplay = ready
+            created.onReadyForDisplayChange = { [weak self, weak created] ready in
+                guard let self, let created, self.player === created else { return }
+                self.isVideoReadyForDisplay = ready
             }
             player = created
             createdPlayerCount += 1
@@ -406,11 +407,10 @@ final class LioAVMotionVideoPlayer: LioMotionVideoPlayer {
         if item.status == .readyToPlay {
             setReadyForDisplay(true)
         }
-        statusObserver.store(item.observe(\.status, options: [.initial, .new]) { [weak self] observedItem, _ in
-            let ready = observedItem.status == .readyToPlay
+        statusObserver.store(item.observe(\.status, options: [.initial, .new]) { [weak self] _, _ in
             Task { @MainActor [weak self] in
                 guard let self, self.loadGeneration == generation else { return }
-                self.setReadyForDisplay(ready)
+                self.setReadyForDisplay(self.player?.currentItem?.status == .readyToPlay)
             }
         })
         endObserver.store(NotificationCenter.default.addObserver(
@@ -419,7 +419,8 @@ final class LioAVMotionVideoPlayer: LioMotionVideoPlayer {
             queue: .main
         ) { [weak self] _ in
             MainActor.assumeIsolated {
-                self?.replayFromStart()
+                guard let self, self.loadGeneration == generation else { return }
+                self.replayFromStart()
             }
         })
     }
@@ -634,7 +635,7 @@ struct LioMotionPortraitView: View {
 
     private var effectiveState: LioMotionPortraitState {
         state.resolvingListening(
-            isComposerFocused: effectiveIsComposerFocused && isChatTabVisible && !settingsOpen && !effectiveIsOccluded,
+            isComposerFocused: effectiveIsComposerFocused && isSceneActive && isChatTabVisible && !settingsOpen && !effectiveIsOccluded,
             canListen: canListen && !sessionSuspended
         )
     }
