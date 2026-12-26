@@ -1,7 +1,106 @@
 {
   "schema": 1,
-  "currentBuild": 107,
+  "currentBuild": 108,
   "releases": [
+    {
+      "build": 108,
+      "previousBuild": 107,
+      "sections": [
+        {
+          "id": "changes",
+          "title": {
+            "en": "New and improved",
+            "zh": "本版新增和修改"
+          },
+          "items": {
+            "zh": [
+              "108（内部测试组）实现 iOS 全链路流畅度跃升：Ask Lio 拆分独立输入框实现 120Hz 打字零整页重算，JSON/加密位置存储移至后台（独立 Keychain 槽与非重入 FIFO 防冲突），优化防抢焦流式滚动并新增聊天悬浮顶栏渐变蒙版防状态栏叠字。",
+              "切 Tab 瞬切不重建，极光合为单层根画布动画降热，静止头像降采样渲染。",
+              "Toolkit、Lio's Picks、Metro、Trips 与 Me 全部零同步读盘与预热，登出全路径清零内存缓存。",
+              "继续保持 87/87 客户端功能与商业化体验全开（eSIM、酒店 L2、旅行卡包与旅华增值服务可一键回关预览模式全开，服务端真实扣款开关维持关闭），仅支持 iPhone（TARGETED_DEVICE_FAMILY = 1）。"
+            ],
+            "en": [
+              "108 (internal testing group) boosts iOS smoothness: Ask Lio isolates its composer (120Hz typing without full-page recomputation), moves JSON/encrypted location storage off-main (dedicated Keychain slot, non-reentrant FIFO), adds focus-safe streaming scroll, and veils the floating chat header against status-bar overlap.",
+              "Instant tab switching without view rebuilds, a single root aurora layer for lower heat, and downsampled paused portraits.",
+              "Toolkit, Lio's Picks, Metro, Trips, and Me remove sync disk I/O with prewarming; sign-out clears all in-memory caches across every path.",
+              "Keeps all 87/87 client features and commerce experiences on (eSIM, Hotel L2, Travel Wallet, and revertible travel service previews all active; server payment switches stay off); iPhone-only (TARGETED_DEVICE_FAMILY = 1)."
+            ]
+          }
+        },
+        {
+          "id": "comparison",
+          "title": {
+            "en": "Changes since the previous build",
+            "zh": "与上一版的区别"
+          },
+          "items": {
+            "zh": [
+              "与 107 相比，87/87 客户端与商业化预览开关全开不变（含 eSIM、酒店 L2、旅行卡包与旅华增值服务预览），重点落地 PR-A/B/C 流畅度优化与顶栏蒙版。",
+              "香港内测服务已热上线跨城串城根治、账本与 Plan 早出流提速、7 语种验证码邮件及知识库 Batch 1/2 复核；服务端真实扣款开关（CJ_COMMERCE_*）继续关闭。"
+            ],
+            "en": [
+              "Compared with 107, all 87/87 client and commerce preview flags remain on (eSIM, Hotel L2, Travel Wallet, travel services); client changes focus on PR-A/B/C smoothness and the header veil.",
+              "HK beta adds cross-city bleed fixes, ledger and Plan streaming speedups, 7-language sign-up emails, and Batch 1/2 knowledge updates; server payment switches (CJ_COMMERCE_*) stay off."
+            ]
+          }
+        },
+        {
+          "id": "testing",
+          "title": {
+            "en": "Suggested checks",
+            "zh": "建议怎么测"
+          },
+          "items": {
+            "zh": [
+              "在 Ask Lio 快速打字发长问，检查 120Hz 跟手度、流式上滑不被拉回及悬浮顶栏不再与状态栏叠字。",
+              "在 Ask Lio、Trips、Toolkit、Picks、Metro 与 Me 间快速切 Tab 确认瞬切流畅；登出切账号确认缓存清零。",
+              "连续跨城提问（如先北京后广州）确认不再串城并体验 Plan 首段早出流提速。",
+              "用测试邮箱测正式注册 7 语种验证码邮件送达，并问成都熊猫基地旺季限流核对官方复核信息。"
+            ],
+            "en": [
+              "Type fast in Ask Lio: verify 120Hz typing, manual scroll-up staying put while streaming, and clean header/status-bar separation.",
+              "Switch rapidly across Ask Lio, Trips, Toolkit, Picks, Metro, and Me for instant transitions; sign out and switch accounts to confirm cache reset.",
+              "Ask consecutive cross-city prompts (e.g. Beijing then Guangzhou) to verify no cross-city bleed and faster Plan first-paragraph streaming.",
+              "Test 7-language sign-up verification emails with a test inbox, and ask about Chengdu Panda Base peak-season limits for updated official guidance."
+            ]
+          }
+        },
+        {
+          "id": "known",
+          "title": {
+            "en": "Known issues and checks to avoid",
+            "zh": "已知问题和暂不测试内容"
+          },
+          "items": {
+            "zh": [
+              "只发内部组，不发外部测试员。请使用测试资料，不要输入真实证件号码、银行卡号或个人住址。",
+              "商业预览全开但数据均为虚构示例（如 SAMPLE-0001），服务端真实扣款开关保持关闭，勿作真实报价或凭证。"
+            ],
+            "en": [
+              "This build goes to the internal group, not to external testers. Use test details and do not enter real ID numbers, card numbers, or home addresses.",
+              "Commerce previews stay on with synthetic samples (e.g. SAMPLE-0001) while server charge switches remain off; not live rates or valid vouchers."
+            ]
+          }
+        },
+        {
+          "id": "service",
+          "title": {
+            "en": "Online service changes",
+            "zh": "在线服务变化"
+          },
+          "items": {
+            "zh": [
+              "香港内测已热上线：根治跨城串城（问广州不再误答北京）；预算账本 Phase 1 优化与无损归档轮转提升并发吞吐；开启 Plan 首段安全早出流与白名单去思考提速。",
+              "同步上线 7 语种双通道注册验证码邮件与反垃圾优化、知识库官方来源 Batch 1/2 复核更新（含成都熊猫基地旺季限流）；CJ_COMMERCE_* 保持关闭，103 远程通道不对 108 开放。"
+            ],
+            "en": [
+              "Live on HK beta: cross-city bleed fixed (Guangzhou no longer answers Beijing); budget ledger Phase 1 optimization and lossless archive rotation boost concurrency; safe Plan first-paragraph early streaming and allowlisted thinking-disabled speedup enabled.",
+              "Also live: 7-language dual-channel sign-up verification emails with anti-spam tuning and Batch 1/2 official-source knowledge updates (including Chengdu Panda Base peak-season limits). CJ_COMMERCE_* stays off; build 103 remote channel is inactive in 108."
+            ]
+          }
+        }
+      ]
+    },
     {
       "build": 107,
       "previousBuild": 106,
@@ -96,105 +195,6 @@
             "en": [
               "The app uses the existing beta service. All server-side commerce and payment switches (CJ_COMMERCE_*) stay off, and the build 103 remote content channel is inactive in 107.",
               "Live Activities rely on device settings and the local group.g2c.offline container; Chinese Cards stay on device and preview demo states live strictly in memory."
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "build": 106,
-      "previousBuild": 105,
-      "sections": [
-        {
-          "id": "changes",
-          "title": {
-            "en": "New and improved",
-            "zh": "本版新增和修改"
-          },
-          "items": {
-            "zh": [
-              "106（内部测试组）精简「工具箱」首屏：扫一扫与拍照点菜并入「翻译」，独立新增「购物」快捷入口，下方工具改为紧凑四列小图标排布。",
-              "「交通」升级为轻玻璃「地铁 / 航班 / 火车」三页签，移除旧对比页；航班与火车以城市搜票为主，航班号与车次号搜索下移，机场车站指引按需展开。",
-              "「Lio's Picks」升级：工具箱改为双卡横滑预览，精选页顶部新增轻玻璃城市定位胶囊与单行筛选栏，并隔离「为你推荐」与分类筛选状态。",
-              "「我的」中卡包更名为「中文出示卡」（Chinese Cards），方便向店内或司机出示中文卡片，仍按账号保存在本机、不写入长期记忆。"
-            ],
-            "en": [
-              "106 (internal testing group) refines Toolkit: photo and menu scan merge into Translate, Shop becomes its own quick-access slot, and the grid below uses compact four-column icons.",
-              "Transport adopts a light-glass Metro, Flight, and Train three-tab shell without the old compare view: city-to-city search leads, with flight/train number lookup below and hub guides on demand.",
-              "Lio's Picks updates Toolkit with a two-card horizontal carousel, adds a light-glass city location pill and single-row filter bar, and keeps For You separate from category filters.",
-              "In Me, My Cards is renamed to Chinese Cards so travelers can pull up clear Chinese show cards anytime while staying local per account and never written to long-term memory."
-            ]
-          }
-        },
-        {
-          "id": "comparison",
-          "title": {
-            "en": "Changes since the previous build",
-            "zh": "与上一版的区别"
-          },
-          "items": {
-            "zh": [
-              "与 105 相比，功能开关保持完全一致（80 项开启，无新增默认开启项），重点完成工具箱快捷入口与四列图标布局、交通三页签重构、「Lio's Picks」双卡横滑与城市胶囊，以及「中文出示卡」更名。",
-              "103 专用的远程内容通道仍仅绑定 103；多语言扩展开关与远程精选覆盖继续按现行策略受控开放，未开放前主要使用中英文界面。"
-            ],
-            "en": [
-              "Compared with 105, enabled feature flags stay identical (80 on, no new flags turned on). This build focuses on the Toolkit layout refresh, three-tab Transport shell, Picks two-card carousel and city pill, and the Chinese Cards rename.",
-              "The build 103 remote content channel remains locked to 103; additional language flags and remote Picks overrides stay gated under current policy."
-            ]
-          }
-        },
-        {
-          "id": "testing",
-          "title": {
-            "en": "Suggested checks",
-            "zh": "建议怎么测"
-          },
-          "items": {
-            "zh": [
-              "打开「工具箱」，确认快捷入口已整合「翻译」（含扫一扫与菜单拍照）并独立出「购物」，下方工具呈紧凑四列小图标排布，「Lio's Picks」支持双卡横滑。",
-              "点进「Lio's Picks」，切换顶部轻玻璃城市定位胶囊与单行筛选胶囊，确认切换「为你推荐」与「酒店 / 美食 / 景点」时筛选状态互不干扰。",
-              "进入「交通」，切换「地铁 / 航班 / 火车」轻玻璃三页签，检查按城市起终点搜票在上方、航班号与车次号搜索位于下方，并能顺畅查看机场与车站指引。",
-              "打开「我的」检查「中文出示卡」（Chinese Cards）入口名称与卡片展示，切换账号或退出再登录后确认本机隔离与恢复正常。"
-            ],
-            "en": [
-              "Open Toolkit to confirm Translate includes photo scan and menu scan, Shop has its own quick-access card, the grid below uses compact four-column icons, and Lio's Picks scrolls as a two-card carousel.",
-              "Open Lio's Picks, test the top light-glass city pill and single-row filter pills, and verify that switching between For You and Hotels, Food, or Sights keeps filter states separate.",
-              "Open Transport and switch across Metro, Flight, and Train; confirm route search appears first with flight/train number lookup underneath and airport/station guides accessible from the page.",
-              "Open Me and check the Chinese Cards row name and card display, then verify per-account isolation and local restore when switching or signing back into an account."
-            ]
-          }
-        },
-        {
-          "id": "known",
-          "title": {
-            "en": "Known issues and checks to avoid",
-            "zh": "已知问题和暂不测试内容"
-          },
-          "items": {
-            "zh": [
-              "只发内部组，不发外部测试员。请使用测试资料，不要输入真实证件号码或个人住址。",
-              "多语言扩展开关与远程精选覆盖仍按现行策略受控，未开放前请主要用中英文测试；未复核门店事实不会标为已验证，参考价位档不是实时房价。"
-            ],
-            "en": [
-              "This build goes to the internal group, not to external testers. Use test details and do not enter real ID numbers or home addresses.",
-              "Additional language flags and remote Picks overrides remain gated under current policy; test mainly in English and Chinese. Unchecked venue facts are not marked verified, and reference price bands are not live rates."
-            ]
-          }
-        },
-        {
-          "id": "service",
-          "title": {
-            "en": "Online service changes",
-            "zh": "在线服务变化"
-          },
-          "items": {
-            "zh": [
-              "线上服务继续使用现有内测环境。103 专用远程内容通道不对 106 开放，精选远程覆盖包需经签名配置启用后才会生效。",
-              "云端行程取决于服务端可用性，未联网时无法刷新；「中文出示卡」与输入草稿仍按现有策略仅保存在本机。"
-            ],
-            "en": [
-              "The app uses the existing beta service. The build 103 remote content channel is inactive in 106, and remote Picks overrides take effect only after signed configuration is enabled.",
-              "Cloud journeys depend on service availability and cannot refresh offline; Chinese Cards and chat drafts continue to stay on device under existing policy."
             ]
           }
         }
