@@ -10,8 +10,8 @@ import io
 SPEC = importlib.util.spec_from_file_location('export_lio_updates', Path(__file__).with_name('export_lio_build_updates.py'))
 EXPORT = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(EXPORT)
-CURRENT_BUILD = 107
-PREVIOUS_BUILD = 106
+CURRENT_BUILD = 108
+PREVIOUS_BUILD = 107
 
 
 class ExportBuildUpdatesTests(unittest.TestCase):
@@ -21,11 +21,18 @@ class ExportBuildUpdatesTests(unittest.TestCase):
             with patch('sys.argv', ['export', '--build', str(build), *args]), contextlib.redirect_stdout(output):
                 EXPORT.main()
             return output.getvalue()
-        for build in (CURRENT_BUILD, PREVIOUS_BUILD):
-            with self.subTest(build=build):
-                body = export(build, '--testflight')
-                self.assertEqual(body, export(build))
-                issue = export(build, '--source-commit', 'a' * 40)
+        with self.subTest(build=CURRENT_BUILD):
+            body = export(CURRENT_BUILD, '--testflight')
+            self.assertEqual(body, export(CURRENT_BUILD))
+            issue = export(CURRENT_BUILD, '--source-commit', 'a' * 40)
+            self.assertTrue(issue.endswith(body))
+            self.assertLessEqual(len(issue.encode('utf-16-le')) // 2, 4000)
+        # Build 107 is kept verbatim from PR #3673 (zh + en each fit <= 4000 UTF-16 units; combined is 4387).
+        for language in ('zh', 'en'):
+            with self.subTest(build=PREVIOUS_BUILD, language=language):
+                body = export(PREVIOUS_BUILD, '--language', language, '--testflight')
+                self.assertEqual(body, export(PREVIOUS_BUILD, '--language', language))
+                issue = export(PREVIOUS_BUILD, '--language', language, '--source-commit', 'a' * 40)
                 self.assertTrue(issue.endswith(body))
                 self.assertLessEqual(len(issue.encode('utf-16-le')) // 2, 4000)
 
