@@ -3,7 +3,7 @@
 > Vérifiez si votre passeport relève de l’exemption unilatérale de 30 jours (50 pays) ou du transit 240h (57 pays), et évitez les faux sites payants.
 
 - Canonical HTML: https://go2china.space/fr/guides/china-visa-free-240-hour-transit
-- Dernière vérification: 2026-12-10
+- Dernière vérification: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -32,7 +32,7 @@ Il s’agit de deux régimes distincts : il est interdit de cumuler leurs durée
 | Exemption unilatérale (Brunei) | 1 (sans date de fin publiée) | 30 jours / entrée | Lendemain de l’entrée | Aucune limite indiquée | Non |
 | Transit sans visa 240h | 57 (USA, Singapour, Mexique…) | 240 heures (10 jours) | 00h00 le lendemain | 24 provinces / 65 ports (6 provinces limitées aux villes listées) | Oui — billet confirmé |
 
-_Comparaison officielle (vérifié le 2026-12-09)_
+_Comparaison officielle (vérifié le 2026-12-26)_
 
 ## Quelles erreurs disqualifient le transit 240 heures ?
 

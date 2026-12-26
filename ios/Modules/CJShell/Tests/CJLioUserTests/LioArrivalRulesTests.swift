@@ -4,9 +4,9 @@ import Testing
 
 struct LioArrivalRulesTests {
     private static func day(_ text: String) -> LioArrivalDay { LioArrivalDay(text)! }
-    private static let today = day("2026-12-09")
+    private static let today = day("2026-12-26")
 
-    private func trip(_ code: String, arrive: String = "2026-12-10", days: Int = 7, onward: Bool = false)
+    private func trip(_ code: String, arrive: String = "2026-12-27", days: Int = 7, onward: Bool = false)
         -> LioArrivalTrip {
         LioArrivalTrip(countryCode: code, arrival: Self.day(arrive), stayDays: days, onwardToThirdCountry: onward)
     }
@@ -118,7 +118,7 @@ struct LioArrivalRulesTests {
         #expect(policy.id == "unilateral-visa-free-2026")
         #expect(policy.maxStayDays == 30)
         #expect(result.sources == policy.sources)
-        #expect(result.checkedAt == Self.day("2026-12-08"))
+        #expect(result.checkedAt == Self.day("2026-12-26"))
     }
 
     @Test func ukAndCanadaUseTheirOwnNotice() throws {
@@ -184,11 +184,11 @@ struct LioArrivalRulesTests {
 
     @Test func overdueRulesAreNotShownAsAnswers() throws {
         let rules = try LioArrivalRules.bundled()
-        #expect(rules.reviewDue == Self.day("2027-01-08"))
+        #expect(rules.reviewDue == Self.day("2027-01-25"))
         // The review day itself counts as overdue (stop 6 approved, reminders 539).
-        #expect(!rules.isOverdue(today: Self.day("2027-01-07")))
-        #expect(rules.isOverdue(today: Self.day("2027-01-08")))
-        let late = Self.day("2027-01-09")
+        #expect(!rules.isOverdue(today: Self.day("2027-01-24")))
+        #expect(rules.isOverdue(today: Self.day("2027-01-25")))
+        let late = Self.day("2027-01-26")
         #expect(rules.isOverdue(today: late))
         #expect(rules.evaluate(trip("DE"), today: late).outcome == .checkOfficial(.overdueForReview))
     }

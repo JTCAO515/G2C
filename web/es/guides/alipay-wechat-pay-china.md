@@ -53,7 +53,7 @@ Puedes cambiar divisa en bancos comerciales, casas de cambio y máquinas «Excha
 | Inspección aduanera | Desde 1 julio 2026: aleatoria < 10 000 RMB; total ≥ 10 000 RMB |
 | Forma de cobro | Efectivo o transferencia ≤ 20 000 RMB; solo transferencia > 20 000 RMB |
 
-_Umbrales de tax refund al salir (verificado 2026-12-08)_
+_Umbrales de tax refund al salir (verificado 2026-12-26)_
 
 ## Herramienta interactiva gratuita
 

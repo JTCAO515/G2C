@@ -5,9 +5,9 @@ import Testing
 /// Trip home T5: entry answers come only from Arrival Mode's bundled, sourced rules, and the checklist ticks are
 /// Arrival Mode's own progress.
 struct LioTripHomeArrivalTests {
-    private static let today = LioArrivalDay("2026-12-08")!
+    private static let today = LioArrivalDay("2026-12-26")!
 
-    private static func profile(arrival: String? = "2026-12-10", stayDays: Int? = 7, onward: Bool? = nil) -> LioTripProfile {
+    private static func profile(arrival: String? = "2026-12-27", stayDays: Int? = 7, onward: Bool? = nil) -> LioTripProfile {
         LioTripProfile(arrival: arrival.flatMap(LioTripDay.init), stayDays: stayDays, cityID: "beijing",
                        onwardToThirdCountry: onward, startedAt: Date(timeIntervalSince1970: 1_795_000_000))
     }

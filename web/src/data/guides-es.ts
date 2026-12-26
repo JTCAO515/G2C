@@ -49,7 +49,7 @@ export const GUIDES_ES: GuideEntry[] = [
           'Puedes cambiar divisa en bancos comerciales, casas de cambio y máquinas «Exchange» en aeropuertos, o retirar RMB con tarjeta internacional en cajeros ATM.',
         ],
         table: {
-          caption: 'Umbrales de tax refund al salir (verificado 2026-12-08)',
+          caption: 'Umbrales de tax refund al salir (verificado 2026-12-26)',
           headers: ['Regla', 'Requisito verificado'],
           rows: [
             ['Compra mínima (mismo día y tienda)', '200 RMB (bajó de 500 RMB el 26 abril 2025)'],
@@ -107,7 +107,7 @@ export const GUIDES_ES: GuideEntry[] = [
         heading: '¿Qué diferencia hay entre 30 días sin visado y tránsito 240 horas?',
         paragraphs: ['Son políticas separadas y no pueden sumarse entre sí por cuenta propia.'],
         table: {
-          caption: 'Comparación oficial (2026-12-09)',
+          caption: 'Comparación oficial (2026-12-26)',
           headers: ['Política', 'Países', 'Máximo', 'Inicio del reloj', 'Límite de zona', '¿Billete a tercer país?'],
           rows: [
             ['Exención unilateral (prorrogada)', '49 (RU y Canadá desde 17 feb 2026)', '30 días / entrada', 'Día siguiente', 'No indicado en el aviso', 'No'],
@@ -203,7 +203,7 @@ export const GUIDES_ES: GuideEntry[] = [
       },
       {
         q: '¿Cuál es el aforo diario en Terracota y Pandas?',
-        a: '65 000 visitantes/día en los Guerreros de Terracota y 85 000/día en la Base de Pandas de Chengdu.',
+        a: '65 000 visitantes/día en los Guerreros de Terracota y 80 000/día en la Base de Pandas de Chengdu.',
       },
       {
         q: '¿Puedo reservar el Museo de Chengdu sin WeChat?',
@@ -237,7 +237,7 @@ export const GUIDES_ES: GuideEntry[] = [
         heading: '¿Cuáles son los límites verificados de equipaje?',
         paragraphs: ['Sillas de ruedas plegables y carritos plegables no cuentan contra la franquicia.'],
         table: {
-          caption: 'Franquicias ferroviarias oficiales (2026-12-07)',
+          caption: 'Franquicias ferroviarias oficiales (2026-12-26)',
           headers: ['Tipo de tren', 'Peso gratuito (Adulto / Niño / Dipl.)', 'Tamaño máx. (L+A+H)', 'Facturación / exceso'],
           rows: [
             ['Alta velocidad continental (EMU)', '20 kg / 10 kg / 35 kg', '130 cm (máx. 20 kg/bulto)', 'Según lista de prohibidos'],

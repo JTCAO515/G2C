@@ -982,7 +982,7 @@ class Turn(unittest.TestCase):
         from cj_fact.card import render
         from cj_fact.card_adapters import all_cards
         card = next(card for card in all_cards() if card.key == 'entry.stay_overstay.stay-overstay')
-        late = date(2027, 1, 9)
+        late = card.hard_deadline
         request = TurnRequest('run-1', 'scope-1', 'message-1', 'I overstayed my visa by two days, what now?', 'en', late)
         wired = ports(['Please go to the exit-entry office.'])
         result = handle_turn(request, wired)

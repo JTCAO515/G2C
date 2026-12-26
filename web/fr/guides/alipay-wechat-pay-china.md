@@ -58,7 +58,7 @@ Les visiteurs séjournant moins de 183 jours consécutifs peuvent demander le re
 | Contrôle douanier | Depuis le 1er juillet 2026 : aléatoire sous 10 000 RMB, systématique dès 10 000 RMB |
 | Mode de versement | RMB espèces ou virement ≤ 20 000 RMB ; virement seul > 20 000 RMB |
 
-_Seuils de détaxe au départ (vérifié le 2026-12-08)_
+_Seuils de détaxe au départ (vérifié le 2026-12-26)_
 
 ## Outil interactif gratuit
 

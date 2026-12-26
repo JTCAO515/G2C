@@ -37,7 +37,7 @@ export const GUIDE_LAST_VERIFIED: Record<GuideSlug, string> = {
       travelById.get('travel.visa-free-stay-periods'),
       travelById.get('travel.stay-overstay'),
     ],
-    '2026-12-10',
+    '2026-12-26',
   ),
   'book-china-attractions-foreign-passport': latestDate(
     [

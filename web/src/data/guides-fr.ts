@@ -56,7 +56,7 @@ export const GUIDES_FR: GuideEntry[] = [
           'Les visiteurs séjournant moins de 183 jours consécutifs peuvent demander le remboursement de taxes sur les achats non utilisés dans les boutiques agréées.',
         ],
         table: {
-          caption: 'Seuils de détaxe au départ (vérifié le 2026-12-08)',
+          caption: 'Seuils de détaxe au départ (vérifié le 2026-12-26)',
           headers: ['Règle', 'Seuil vérifié'],
           rows: [
             ['Achat minimal (même jour, même boutique)', '200 RMB (abaissé de 500 RMB le 26 avril 2025)'],
@@ -116,7 +116,7 @@ export const GUIDES_FR: GuideEntry[] = [
           'Il s’agit de deux régimes distincts : il est interdit de cumuler leurs durées soi-même.',
         ],
         table: {
-          caption: 'Comparaison officielle (vérifié le 2026-12-09)',
+          caption: 'Comparaison officielle (vérifié le 2026-12-26)',
           headers: ['Régime', 'Pays', 'Séjour max', 'Départ du décompte', 'Zone autorisée', 'Billet vers pays tiers ?'],
           rows: [
             ['Exemption unilatérale (prolongée)', '49 (RU et Canada dès 17 fév. 2026)', '30 jours / entrée', 'Lendemain de l’entrée', 'Aucune limite indiquée', 'Non'],
@@ -226,7 +226,7 @@ export const GUIDES_FR: GuideEntry[] = [
       },
       {
         q: 'Quelle est la jauge quotidienne à Xi’an et Chengdu ?',
-        a: '65 000 visiteurs par jour pour l’Armée de terre cuite et 85 000 par jour pour la Base des pandas de Chengdu.',
+        a: '65 000 visiteurs par jour pour l’Armée de terre cuite et 80 000 par jour pour la Base des pandas de Chengdu.',
       },
       {
         q: 'Y a-t-il des pénalités en cas d’absence (no-show) ?',
@@ -266,7 +266,7 @@ export const GUIDES_FR: GuideEntry[] = [
         heading: 'Quelles limites de poids et taille pour les bagages ?',
         paragraphs: ['Fauteuils roulants pliants et poussettes pliantes voyagent gratuitement hors franchise.'],
         table: {
-          caption: 'Franchises bagages vérifiées (vérifié le 2026-12-07)',
+          caption: 'Franchises bagages vérifiées (vérifié le 2026-12-26)',
           headers: ['Type de train', 'Poids (Adulte / Enfant / Diplomate)', 'Taille max (L+l+H)', 'Enregistrement / excédent'],
           rows: [
             ['Grande vitesse continental (EMU)', '20 kg / 10 kg / 35 kg', '130 cm (20 kg max/pièce)', 'Selon liste d’objets interdits'],

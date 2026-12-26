@@ -12,8 +12,8 @@ Contact: hello@go2china.space
 "Go2China" refers to the Go2China travel companion app and the web service at go2china.space featuring Lio, not the generic English phrase "go to China".
 
 ## Free planning tools (EN / JA / KO)
-- Visa-Free & 240-Hour Transit Checker: https://go2china.space/tools/visa-free-checker (rules checked 2026-12-09; 50 unilateral 30-day countries & 57 transit 240-hour countries across 24 provinces / 65 open ports)
-- China Attraction Ticket Release Calculator: https://go2china.space/tools/china-ticket-release-calculator (latest venue check 2026-12-15; 15 verified venues, Beijing UTC+8 to local timezone conversion, closure alerts & browser-only .ics export)
+- Visa-Free & 240-Hour Transit Checker: https://go2china.space/tools/visa-free-checker (rules checked 2026-12-26; 50 unilateral 30-day countries & 57 transit 240-hour countries across 24 provinces / 65 open ports)
+- China Attraction Ticket Release Calculator: https://go2china.space/tools/china-ticket-release-calculator (latest venue check 2026-12-26; 15 verified venues, Beijing UTC+8 to local timezone conversion, closure alerts & browser-only .ics export)
 - Alipay & Weixin Pay Foreign-Card Fee Calculator: https://go2china.space/tools/alipay-wechat-fee-calculator (Weixin Pay Tenpay rule checked 2026-12-26: ≤ RMB 200 waived, > RMB 200 3% of full amount; Alipay live fee unverified here; optional user-entered simulation & pre-trip checklist)
 - China High-Speed Train vs Flight Estimator: https://go2china.space/tools/china-train-vs-flight (15 door-to-door corridors across 14 cities + Hong Kong West Kowloon; zero fabricated fares)
 - Chinese Food Allergy & Diet Card Builder: embedded in https://go2china.space/guides/china-food-allergy-diet-cards
@@ -28,7 +28,7 @@ Contact: hello@go2china.space
 ### China visa-free & 240-hour transit rules explained
 - URL: https://go2china.space/guides/china-visa-free-240-hour-transit (Markdown: https://go2china.space/guides/china-visa-free-240-hour-transit.md)
 - Localized: /ja, /ko, /fr, /es, /ru, /ar (all with .md mirrors)
-- Last verified: 2026-12-10
+- Last verified: 2026-12-26
 - Answer: Ordinary passport holders from 50 countries qualify for China’s 30-day unilateral visa-free entry (49 extended through 31 December 2028; Brunei has no published end date). Ordinary passport holders from 57 countries qualify for 240-hour (10-day) visa-free transit through 65 open ports in 24 provinces when holding a confirmed onward ticket to a third country or region. Round-trips back to your departure point do not qualify for transit, and work, study or journalism still require a visa.
 
 ### How to book China’s top attractions with a foreign passport
@@ -40,7 +40,7 @@ Contact: hello@go2china.space
 ### China high-speed train & 12306 guide for foreign visitors
 - URL: https://go2china.space/guides/china-high-speed-train-12306 (Markdown: https://go2china.space/guides/china-high-speed-train-12306.md)
 - Localized: /ja, /ko, /fr, /es, /ru, /ar (all with .md mirrors)
-- Last verified: 2026-12-23
+- Last verified: 2026-12-26
 - Answer: International visitors can verify their passport and book mainland high-speed rail tickets directly on the 12306 English website or app. Carry the original passport used to buy your ticket and use manual inspection lanes at gates if needed. Free carry-on allowance on mainland EMU and Hong Kong cross-border trains is 20 kg per adult (10 kg children, 35 kg diplomats) and 130 cm combined dimensions (L+W+H) per item.
 
 ### How to use DiDi, taxis and metro systems in China
@@ -85,18 +85,18 @@ Contact: hello@go2china.space
 
 ## 15 verified foreign-passport attraction booking cards
 - The Palace Museum (Beijing): https://go2china.space/tickets/beijing-palace-museum — window: 7, release: 20:00, checked 2026-12-15
-- National Museum of China (Beijing): https://go2china.space/tickets/beijing-national-museum — window: 7, release: 17:00, checked 2026-12-10
-- Chairman Mao Memorial Hall (Beijing): https://go2china.space/tickets/beijing-mao-mausoleum — window: 6, release: not published, checked 2026-12-10
-- Tian'anmen Rostrum (Beijing): https://go2china.space/tickets/beijing-tiananmen-rostrum — window: 7, release: 17:00, checked 2026-12-10
-- Tian'anmen Square (Beijing): https://go2china.space/tickets/beijing-tiananmen-square — window: 7, release: 12:00, checked 2026-12-10
-- Prince Gong's Mansion (Beijing): https://go2china.space/tickets/beijing-prince-gong-mansion — window: 10, release: 20:00, checked 2026-12-10
-- Mutianyu Great Wall (Beijing): https://go2china.space/tickets/beijing-mutianyu — window: 30, release: not published, checked 2026-12-10
+- National Museum of China (Beijing): https://go2china.space/tickets/beijing-national-museum — window: 7, release: 17:00, checked 2026-12-26
+- Chairman Mao Memorial Hall (Beijing): https://go2china.space/tickets/beijing-mao-mausoleum — window: 6, release: not published, checked 2026-12-26
+- Tian'anmen Rostrum (Beijing): https://go2china.space/tickets/beijing-tiananmen-rostrum — window: 7, release: 17:00, checked 2026-12-26
+- Tian'anmen Square (Beijing): https://go2china.space/tickets/beijing-tiananmen-square — window: 7, release: 12:00, checked 2026-12-26
+- Prince Gong's Mansion (Beijing): https://go2china.space/tickets/beijing-prince-gong-mansion — window: 10, release: 20:00, checked 2026-12-26
+- Mutianyu Great Wall (Beijing): https://go2china.space/tickets/beijing-mutianyu — window: 30, release: not published, checked 2026-12-26
 - Badaling Great Wall (Beijing): https://go2china.space/tickets/beijing-badaling — window: not published, release: not published, checked 2026-12-10
-- Emperor Qinshihuang's Mausoleum Site Museum (Terracotta Warriors) (Xi'an): https://go2china.space/tickets/xian-qin-mausoleum-museum — window: not published, release: not published, checked 2026-12-10
+- Emperor Qinshihuang's Mausoleum Site Museum (Terracotta Warriors) (Xi'an): https://go2china.space/tickets/xian-qin-mausoleum-museum — window: not published, release: not published, checked 2026-12-26
 - Shaanxi History Museum (Xi'an): https://go2china.space/tickets/xian-shaanxi-history-museum — window: 5, release: 17:00, checked 2026-12-15
-- Xi'an Beilin Museum (Xi'an): https://go2china.space/tickets/xian-beilin-museum — window: 5, release: not published, checked 2026-12-10
-- Chengdu Research Base of Giant Panda Breeding (Chengdu): https://go2china.space/tickets/chengdu-panda-base — window: 14, release: not published, checked 2026-12-10
-- Chengdu Museum (Chengdu): https://go2china.space/tickets/chengdu-museum — window: 14, release: 19:00, checked 2026-12-10
+- Xi'an Beilin Museum (Xi'an): https://go2china.space/tickets/xian-beilin-museum — window: 5, release: not published, checked 2026-12-26
+- Chengdu Research Base of Giant Panda Breeding (Chengdu): https://go2china.space/tickets/chengdu-panda-base — window: 14, release: not published, checked 2026-12-26
+- Chengdu Museum (Chengdu): https://go2china.space/tickets/chengdu-museum — window: 14, release: 19:00, checked 2026-12-26
 - Shanghai Museum (People's Square) (Shanghai): https://go2china.space/tickets/shanghai-museum-peoples-square — window: not published, release: not published, checked 2026-12-15
 - Shanghai Museum East (Shanghai): https://go2china.space/tickets/shanghai-museum-east — window: not published, release: not published, checked 2026-12-15
 

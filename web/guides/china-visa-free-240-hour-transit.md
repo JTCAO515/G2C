@@ -3,7 +3,7 @@
 > Check whether your passport qualifies for 30-day unilateral visa-free entry (50 countries) or 240-hour visa-free transit (57 countries), how stay days are counted, and how to avoid fake arrival-card sites.
 
 - Canonical HTML: https://go2china.space/guides/china-visa-free-240-hour-transit
-- Last verified: 2026-12-10
+- Last verified: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -30,7 +30,7 @@ These are two separate policies with different country lists, clocks and movemen
 | Unilateral visa-free (Brunei) | 1 (Brunei; no end date set) | 30 days per entry | Day after entry | None stated in notice | No |
 | 240-hour visa-free transit | 57 (incl. US, Singapore, Mexico, etc.) | 240 hours (10 days) | 00:00 day after entry | Yes — 24 provinces / 65 open ports (city-only in 6 provinces) | Yes — confirmed ticket to third country or region |
 
-_Official policy comparison (checked 2026-12-09)_
+_Official policy comparison (checked 2026-12-26)_
 
 ## What traps disqualify travellers from 240-hour visa-free transit?
 

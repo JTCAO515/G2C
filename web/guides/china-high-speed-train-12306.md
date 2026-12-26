@@ -3,7 +3,7 @@
 > Book directly with your passport on 12306 English, pack within the 20 kg / 130 cm carry-on cap, and know how Hong Kong West Kowloon immigration works.
 
 - Canonical HTML: https://go2china.space/guides/china-high-speed-train-12306
-- Last verified: 2026-12-23
+- Last verified: 2026-12-26
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
@@ -36,7 +36,7 @@ Luggage limits are strictly enforced at station security and boarding. Folding w
 | Conventional passenger train | 20 kg / 10 kg / 35 kg | 160 cm (rod items 200 cm) | Standard rail baggage rules |
 | Cross-border HK West Kowloon | 20 kg / 10 kg / 35 kg | 130 cm | No checked baggage; RMB 20/kg overweight |
 
-_Official China Railway luggage limits (checked 2026-12-07)_
+_Official China Railway luggage limits (checked 2026-12-26)_
 
 ## Where do you clear immigration on the Hong Kong high-speed train?
 

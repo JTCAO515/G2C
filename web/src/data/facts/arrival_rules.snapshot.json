@@ -1,6 +1,6 @@
 {
   "data_version": 1,
-  "checked_at": "2026-12-09",
+  "checked_at": "2026-12-26",
   "review_every_days": 30,
   "official_fallback": [
     {
@@ -25,7 +25,7 @@
       "max_stay_days": 30,
       "valid_from": null,
       "valid_until": "2028-12-31",
-      "checked_at": "2026-12-08",
+      "checked_at": "2026-12-26",
       "summary": {
         "zh": "持普通护照来华经商、旅游观光、探亲访友、交流访问、过境，停留不超过 30 天，可免办签证入境。",
         "en": "Ordinary passport holders may enter visa-free for business, tourism, visiting family or friends, exchanges or transit, staying up to 30 days."
@@ -59,7 +59,7 @@
       "max_stay_days": 30,
       "valid_from": "2026-02-17",
       "valid_until": "2028-12-31",
-      "checked_at": "2026-12-08",
+      "checked_at": "2026-12-26",
       "summary": {
         "zh": "持普通护照来华经商、旅游观光、探亲访友、交流访问、过境，停留不超过 30 天，可免办签证入境。",
         "en": "Ordinary passport holders may enter visa-free for business, tourism, visiting family or friends, exchanges or transit, staying up to 30 days."
@@ -109,7 +109,7 @@
       "max_stay_days": 30,
       "valid_from": null,
       "valid_until": null,
-      "checked_at": "2026-12-09",
+      "checked_at": "2026-12-26",
       "summary": {
         "zh": "持普通护照来华经商、旅游观光、探亲访友、交流访问、过境，停留不超过 30 天，可免办签证入境。",
         "en": "Ordinary passport holders may enter visa-free for business, tourism, visiting family or friends, exchanges or transit, staying up to 30 days."
@@ -135,7 +135,7 @@
       "max_stay_days": 10,
       "valid_from": null,
       "valid_until": null,
-      "checked_at": "2026-12-09",
+      "checked_at": "2026-12-26",
       "summary": {
         "zh": "持本人普通护照和确定日期及行程的联程客票，经中国前往第三国或地区，可从 24 个省份 65 个开放口岸中的任一口岸免签入境，在规定区域停留活动不超过 10 天；可在这些省份的允许停留区域内跨省活动。",
         "en": "With your own ordinary passport and an onward ticket with a confirmed date and itinerary to a third country or region, you may enter visa-free at any of 65 open ports in 24 provinces and stay up to 10 days within the permitted areas, travelling across provinces inside them."
@@ -175,7 +175,7 @@
         "transit-240h"
       ],
       "otherwise": "check_official",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "AD",
@@ -187,7 +187,7 @@
         "unilateral-visa-free-2026"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "AR",
@@ -200,7 +200,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "AU",
@@ -213,7 +213,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "AT",
@@ -226,7 +226,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "BH",
@@ -238,7 +238,7 @@
         "unilateral-visa-free-2026"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "BY",
@@ -250,7 +250,7 @@
         "transit-240h"
       ],
       "otherwise": "check_official",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "BE",
@@ -263,7 +263,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "BA",
@@ -275,7 +275,7 @@
         "transit-240h"
       ],
       "otherwise": "check_official",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "BR",
@@ -288,7 +288,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "BN",
@@ -301,7 +301,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-09"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "BG",
@@ -314,7 +314,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "CA",
@@ -327,7 +327,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "CL",
@@ -340,7 +340,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "HR",
@@ -353,7 +353,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "CY",
@@ -366,7 +366,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "CZ",
@@ -378,7 +378,7 @@
         "transit-240h"
       ],
       "otherwise": "check_official",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "DK",
@@ -391,7 +391,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "EE",
@@ -404,7 +404,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "FI",
@@ -417,7 +417,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "FR",
@@ -430,7 +430,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "DE",
@@ -443,7 +443,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "GR",
@@ -456,7 +456,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "HU",
@@ -469,7 +469,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "IS",
@@ -482,7 +482,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "ID",
@@ -494,7 +494,7 @@
         "transit-240h"
       ],
       "otherwise": "check_official",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "IE",
@@ -507,7 +507,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "IT",
@@ -520,7 +520,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "JP",
@@ -533,7 +533,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "KW",
@@ -545,7 +545,7 @@
         "unilateral-visa-free-2026"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "KG",
@@ -557,7 +557,7 @@
         "transit-240h"
       ],
       "otherwise": "check_official",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "LV",
@@ -570,7 +570,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "LI",
@@ -582,7 +582,7 @@
         "unilateral-visa-free-2026"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "LT",
@@ -594,7 +594,7 @@
         "transit-240h"
       ],
       "otherwise": "check_official",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "LU",
@@ -607,7 +607,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "MT",
@@ -620,7 +620,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "MX",
@@ -632,7 +632,7 @@
         "transit-240h"
       ],
       "otherwise": "check_official",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "MC",
@@ -645,7 +645,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "ME",
@@ -658,7 +658,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "NL",
@@ -671,7 +671,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "NZ",
@@ -684,7 +684,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "MK",
@@ -697,7 +697,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "NO",
@@ -710,7 +710,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "OM",
@@ -722,7 +722,7 @@
         "unilateral-visa-free-2026"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "PE",
@@ -734,7 +734,7 @@
         "unilateral-visa-free-2026"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "PL",
@@ -747,7 +747,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "PT",
@@ -760,7 +760,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "QA",
@@ -772,7 +772,7 @@
         "transit-240h"
       ],
       "otherwise": "check_official",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "RO",
@@ -785,7 +785,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "RU",
@@ -798,7 +798,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "SA",
@@ -810,7 +810,7 @@
         "unilateral-visa-free-2026"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "RS",
@@ -822,7 +822,7 @@
         "transit-240h"
       ],
       "otherwise": "check_official",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "SG",
@@ -834,7 +834,7 @@
         "transit-240h"
       ],
       "otherwise": "check_official",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "SK",
@@ -847,7 +847,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "SI",
@@ -860,7 +860,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "KR",
@@ -873,7 +873,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "ES",
@@ -886,7 +886,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "SE",
@@ -899,7 +899,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "CH",
@@ -912,7 +912,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "UA",
@@ -924,7 +924,7 @@
         "transit-240h"
       ],
       "otherwise": "check_official",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "AE",
@@ -936,7 +936,7 @@
         "transit-240h"
       ],
       "otherwise": "check_official",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "GB",
@@ -949,7 +949,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "US",
@@ -961,7 +961,7 @@
         "transit-240h"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "UY",
@@ -973,7 +973,7 @@
         "unilateral-visa-free-2026"
       ],
       "otherwise": "visa_required",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     },
     {
       "code": "VN",
@@ -985,11 +985,11 @@
         "transit-240h"
       ],
       "otherwise": "check_official",
-      "checked_at": "2026-12-08"
+      "checked_at": "2026-12-26"
     }
   ],
   "arrival_card": {
-    "checked_at": "2026-12-08",
+    "checked_at": "2026-12-26",
     "summary": {
       "zh": "外国人入境卡可在出发前网上填报，官方服务免费。境外有假冒网站收费，只走官方渠道：国家移民管理局网页、「移民局12367」、微信和支付宝小程序。来不及提前填的，入境口岸有自助设备和纸质入境卡。",
       "en": "You can fill in China's arrival card online before you fly. The official service is free. Fake sites charge fees, so use only official channels: the NIA web page, the NIA 12367 app, or the WeChat and Alipay mini-programs. If you cannot do it in advance, ports of entry have self-service devices and paper cards."

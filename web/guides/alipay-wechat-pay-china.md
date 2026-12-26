@@ -60,7 +60,7 @@ Overseas visitors who have stayed in mainland China for no more than 183 consecu
 | Customs physical inspection | Since 1 July 2026: random under RMB 10,000; every claim RMB 10,000+ (do not check bags first) |
 | Payout format | RMB cash or bank transfer up to RMB 20,000; bank transfer only above RMB 20,000 |
 
-_Departure tax refund thresholds (checked 2026-12-08)_
+_Departure tax refund thresholds (checked 2026-12-26)_
 
 ## Free interactive tool
 

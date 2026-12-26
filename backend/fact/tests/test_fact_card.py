@@ -144,8 +144,10 @@ def test_an_entry_policy_ends_the_day_after_valid_until():
 
 
 def test_verified_by_is_not_shown_and_missing_today_is_an_error():
+    unreviewed = next(c for c in CARDS if c.verified_by is None)
+    assert unreviewed.verified_by is None
     card = BY_KEY['entry.country.cl']
-    assert card.verified_by is None
+    assert card.verified_by and card.verified_by.split(' · ')[0] not in render(card, 'zh', card.verified_on).text
     with pytest.raises(FactFailure):
         state(card, '2026-12-09')
     with pytest.raises(FactFailure):

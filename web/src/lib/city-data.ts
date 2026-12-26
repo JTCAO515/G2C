@@ -189,7 +189,7 @@ export const CITY_COMPARISONS: CityComparisonSpec[] = [
       },
       {
         q: 'Do you need to book Chengdu Panda Base in advance with a foreign passport?',
-        a: 'Yes. Go2China’s verified rulebook shows advance real-name booking 14 days ahead with passports accepted (daily cap 85,000 visitors; exact release hour not published).',
+        a: 'Yes. Go2China’s verified rulebook shows advance real-name booking 14 days ahead with passports accepted (daily cap 80,000 visitors; exact release hour not published).',
       },
       {
         q: 'How do metro payments compare in Chengdu vs Chongqing?',
