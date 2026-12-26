@@ -152,6 +152,7 @@ def load_worker(environ=os.environ,*,connect=None,mailer=None):
             if not audience:raise ValueError('explicit provider audience required')
             keys=ProviderKeys(provider,audience)  # the provider's published key set, warmed off the signer lock
         profiles[provider]=core.ProviderProfile(provider,audience,keys,web_audience=environ.get(WEB_AUDIENCE_ENV[provider]))
+    log=lambda line:print(line,file=sys.stderr,flush=True)
     real_mail=environ.get(MAILER_ENV,'')
     if real_mail not in ('','directmail'):raise ValueError('explicit formal sign-in mailer required')
     # A configured mailer is built for every method set: Apple/Google need it for link codes (@1.1 Gate). Codes for
@@ -162,7 +163,7 @@ def load_worker(environ=os.environ,*,connect=None,mailer=None):
             from cj_auth.directmail import DirectMail
             if any(name not in environ for name in DIRECTMAIL_ENV):
                 raise ValueError('explicit DirectMail credentials required')
-            mailer=DirectMail(*(environ[name] for name in DIRECTMAIL_ENV))
+            mailer=DirectMail(*(environ[name] for name in DIRECTMAIL_ENV),log=log)
         elif not hk and environ.get(TEST_MAILER_ENV)=='log':
             mailer=LogMailer()
         elif any(m in methods for m in CODE_METHODS):
@@ -188,7 +189,6 @@ def load_worker(environ=os.environ,*,connect=None,mailer=None):
                                      _key(environ,IDENTITY_KEY_ENV),_key(environ,CODE_KEY_ENV),profiles,
                                      dynamic_accounts=roster_on,
                                      account_expires_at=deadline('hk_demo') if roster_on else None,**daily)
-    log=lambda line:print(line,file=sys.stderr,flush=True)
     formal=core.FormalSignin(configuration,connect,mailer,log=log)
     formal.apple_revocation=load_revocation(environ,methods,profiles,configuration,connect,log)
     return formal
@@ -527,11 +527,12 @@ def register_formal_signin(app,*,throttle,failure,read_command,environ=os.enviro
         try:
             value=await read_command(request,EMAIL_VERSION,{'version','email','language'},MAX_REQUEST)
             if (not any(m in methods for m in CODE_METHODS) or type(value['email']) is not str
-                    or not 1<=len(value['email'])<=254
-                    or value['language'] not in ('en','zh')):
+                    or not 1<=len(value['email'])<=254):
                 raise ValueError
+            from cj_auth.directmail import normalize_language
             from cj_auth.formal_signin import normalize_email
             normalize_email(value['email'])  # an address shape is 400 here, never 503 (P2 review P3-1)
+            value=dict(value,language=normalize_language(value['language']))
         except (BodyError,ValueError,UnicodeError,KeyError,TypeError):return invalid(request)
         return await forward(request,value,granted={'challenge'})
 
