@@ -9,12 +9,19 @@ Closes the PostgreSQL 16/17 empty-row ``SELECT ... FOR SHARE`` vulnerability (Ad
 - Explicitly models an absent ``cj_memory_scope`` row as ``MemoryEpochState(epoch=None, initialized=False)``
   (NULL = UNKNOWN), never silently coercing ``None`` to ``0``, and strictly compares epochs with
   SQL ``IS NOT DISTINCT FROM`` semantics.
+- Tracks DB transaction-bound locks for the FULL PostgreSQL transaction lifetime (until ``COMMIT``,
+  ``ROLLBACK``, or ``close()`` returns ``transaction_status == IDLE``), rather than prematurely
+  clearing them when a Python ``with`` block exits while the transaction is still open.
+- Isolates held lock records by ``(thread_id, asyncio_task_id)`` so ``asyncio.create_task()``
+  never inherits a parent task's lock stack.
 - Enforces the canonical cross-domain lock partial order (``message_scope -> memory_scope ->
-  needs_fence -> trip_scope``) and rejects reverse-order nested locks, cross-account nested locks,
-  and same-row lock upgrades (``SHARE -> EXCLUSIVE``) with ``LockOrderViolationError``.
+  needs_fence -> trip_scope``), same-account ``message_scope`` / ``memory_scope`` agreement,
+  and rejects reverse-order locks, cross-account nested locks, and same-row lock upgrades
+  (``SHARE -> EXCLUSIVE``) with ``LockOrderViolationError``.
 """
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -24,11 +31,14 @@ from enum import Enum
 import threading
 import time
 from typing import Any, Protocol, runtime_checkable
+import weakref
 
 try:
     from psycopg import Error as PsycopgError
+    from psycopg.pq import TransactionStatus as _PsycopgTransactionStatus
 except ImportError:  # pragma: no cover - psycopg is always installed in backend env
     PsycopgError = Exception  # type: ignore[misc, assignment]
+    _PsycopgTransactionStatus = None  # type: ignore[assignment]
 
 
 class LockDomain(str, Enum):
@@ -94,12 +104,15 @@ class BarrierUnavailableError(RuntimeError):
 
 @dataclass(frozen=True)
 class HeldLockRecord:
-    """One active lock held in the current thread/task execution context."""
+    """One active lock held in the current thread/task or uncommitted DB transaction."""
 
     domain: LockDomain
     scope: str
     mode: LockMode
     acquired_at_mono: float
+    owner_thread_id: int = 0
+    owner_task_id: int | None = None
+    connection_id: int | None = None
 
 
 @dataclass(frozen=True)
@@ -191,33 +204,171 @@ def validate_scope(scope: str, *, field_name: str = 'scope') -> str:
     return scope
 
 
-# ContextVar ensures lock stacks are isolated per thread AND per asyncio Task.
-_ACTIVE_LOCK_FRAMES: ContextVar[tuple[HeldLockRecord, ...]] = ContextVar(
+def _current_execution_owner() -> tuple[int, int | None]:
+    """Identify the exact current ``(thread_id, asyncio_task_id)`` to prevent ``create_task`` leakage."""
+    tid = threading.get_ident()
+    try:
+        task = asyncio.current_task()
+    except RuntimeError:
+        task = None
+    return (tid, None if task is None else id(task))
+
+
+def _is_in_running_event_loop() -> bool:
+    try:
+        asyncio.get_running_loop()
+        return True
+    except RuntimeError:
+        return False
+
+
+def _connection_transaction_status(conn: Any) -> Any:
+    if conn is None:
+        return None
+    info = getattr(conn, 'info', None)
+    if info is None:
+        return None
+    return getattr(info, 'transaction_status', None)
+
+
+def _supports_tx_status_tracking(conn: Any) -> bool:
+    return _connection_transaction_status(conn) is not None
+
+
+def _is_connection_in_open_tx(conn: Any) -> bool:
+    if conn is None or getattr(conn, 'closed', False):
+        return False
+    status = _connection_transaction_status(conn)
+    if status is None:
+        return False
+    if _PsycopgTransactionStatus is not None and status == _PsycopgTransactionStatus.IDLE:
+        return False
+    if status == 0 or getattr(status, 'name', None) == 'IDLE':
+        return False
+    return True
+
+
+# Scoped (non-DB / mock) lock frames isolated per thread/task AND filtered by exact creator owner.
+_ACTIVE_SCOPED_LOCKS: ContextVar[tuple[HeldLockRecord, ...]] = ContextVar(
     'cj_lio_v4_active_lock_frames',
     default=(),
 )
 
 
-def current_locks() -> tuple[HeldLockRecord, ...]:
-    """Return all barrier locks currently held by this thread/task in acquisition order."""
-    return _ACTIVE_LOCK_FRAMES.get()
+class _TxLockEntry:
+    __slots__ = ('conn_ref', 'conn_id', 'records')
+
+    def __init__(self, conn: Any) -> None:
+        self.conn_id = id(conn)
+        try:
+            self.conn_ref: Any = weakref.ref(conn)
+        except TypeError:
+            # Connection type does not support weakrefs; fallback to direct reference until IDLE/closed.
+            self.conn_ref = lambda: conn
+        self.records: list[HeldLockRecord] = []
+
+    def alive_open_conn(self) -> Any:
+        conn = self.conn_ref()
+        if conn is None:
+            return None
+        if not _is_connection_in_open_tx(conn):
+            return None
+        return conn
 
 
-def assert_can_acquire_lock(domain: LockDomain, scope: str, mode: LockMode) -> None:
+_TX_LOCK_MU = threading.Lock()
+_TX_LOCKS_BY_CONN: dict[int, _TxLockEntry] = {}
+
+
+def _prune_finished_tx_locks_locked() -> None:
+    stale_ids = [cid for cid, entry in _TX_LOCKS_BY_CONN.items() if entry.alive_open_conn() is None]
+    for cid in stale_ids:
+        _TX_LOCKS_BY_CONN.pop(cid, None)
+
+
+def _record_tx_lock(conn: Any, record: HeldLockRecord) -> None:
+    if not _is_connection_in_open_tx(conn):
+        return
+    cid = id(conn)
+    with _TX_LOCK_MU:
+        _prune_finished_tx_locks_locked()
+        entry = _TX_LOCKS_BY_CONN.get(cid)
+        if entry is None or entry.alive_open_conn() is not conn:
+            entry = _TxLockEntry(conn)
+            _TX_LOCKS_BY_CONN[cid] = entry
+        entry.records.append(record)
+
+
+def release_connection_locks(conn_or_cur: Any) -> None:
+    """Explicitly clear tracked transaction locks for a connection or cursor (e.g. after custom rollback/commit)."""
+    conn = getattr(conn_or_cur, 'connection', conn_or_cur)
+    if conn is None:
+        return
+    cid = id(conn)
+    with _TX_LOCK_MU:
+        _TX_LOCKS_BY_CONN.pop(cid, None)
+
+
+def current_locks(*, connection: Any = None) -> tuple[HeldLockRecord, ...]:
+    """Return all barrier locks currently held by this thread/task (including open PG transactions).
+
+    Records created in a parent asyncio task are NEVER inherited by child tasks spawned with
+    ``asyncio.create_task()``.
+    """
+    owner_tid, owner_task = _current_execution_owner()
+    scoped = tuple(
+        rec for rec in _ACTIVE_SCOPED_LOCKS.get()
+        if rec.owner_thread_id == owner_tid and rec.owner_task_id == owner_task
+    )
+    target_conn = getattr(connection, 'connection', connection) if connection is not None else None
+    target_cid = id(target_conn) if target_conn is not None else None
+
+    tx_records: list[HeldLockRecord] = []
+    with _TX_LOCK_MU:
+        _prune_finished_tx_locks_locked()
+        for cid, entry in _TX_LOCKS_BY_CONN.items():
+            if target_cid is not None and cid == target_cid:
+                tx_records.extend(entry.records)
+                continue
+            for rec in entry.records:
+                if rec.owner_thread_id == owner_tid and rec.owner_task_id == owner_task:
+                    tx_records.append(rec)
+
+    if not tx_records:
+        return scoped
+    # Preserve acquisition order while deduplicating identical scoped+tx records.
+    combined = list(tx_records)
+    seen_ids = {id(r) for r in combined}
+    for rec in scoped:
+        if id(rec) not in seen_ids:
+            combined.append(rec)
+    combined.sort(key=lambda r: r.acquired_at_mono)
+    return tuple(combined)
+
+
+def assert_can_acquire_lock(
+    domain: LockDomain,
+    scope: str,
+    mode: LockMode,
+    *,
+    connection: Any = None,
+) -> None:
     """Validate canonical lock partial order before acquiring ``(domain, scope, mode)``.
 
     Enforced invariants:
     1. Canonical rank order: ``message_scope (10) -> memory_scope (20) -> needs_fence (30) -> trip_scope (40)``.
        Acquiring a lower-rank domain while holding a higher-rank domain raises ``LockOrderViolationError``.
-    2. No same-domain cross-scope nesting (prevents multi-account AB-BA deadlocks and RLS violations).
-    3. No lock upgrade on the same ``(domain, scope)`` from shared to exclusive (classic PG deadlock).
+    2. Same-account agreement between ``message_scope`` and ``memory_scope`` (never lock account B's
+       ``memory_scope`` while holding account A's ``message_scope``).
+    3. No same-domain cross-scope nesting (prevents multi-account AB-BA deadlocks and RLS violations).
+    4. No lock upgrade on the same ``(domain, scope)`` from shared to exclusive (classic PG deadlock).
     """
     validate_scope(scope)
     if not isinstance(domain, LockDomain):
         raise ValueError('domain must be a LockDomain')
     if not isinstance(mode, LockMode):
         raise ValueError('mode must be a LockMode')
-    held = _ACTIVE_LOCK_FRAMES.get()
+    held = current_locks(connection=connection)
     if not held:
         return
     req_rank = LOCK_DOMAIN_RANK[domain]
@@ -226,6 +377,14 @@ def assert_can_acquire_lock(domain: LockDomain, scope: str, mode: LockMode) -> N
         if req_rank < held_rank:
             raise LockOrderViolationError(
                 f'reverse_order:{record.domain.value}_before_{domain.value}',
+                held=held,
+                requested_domain=domain,
+                requested_scope=scope,
+                requested_mode=mode,
+            )
+        if record.domain is LockDomain.MESSAGE_SCOPE and domain is LockDomain.MEMORY_SCOPE and record.scope != scope:
+            raise LockOrderViolationError(
+                'cross_account_message_memory_mismatch',
                 held=held,
                 requested_domain=domain,
                 requested_scope=scope,
@@ -251,21 +410,36 @@ def assert_can_acquire_lock(domain: LockDomain, scope: str, mode: LockMode) -> N
 
 
 @contextmanager
-def track_lock(domain: LockDomain, scope: str, mode: LockMode) -> Iterator[HeldLockRecord]:
-    """Record a lock acquisition on the current thread/task stack after verifying partial order."""
-    assert_can_acquire_lock(domain, scope, mode)
+def track_lock(
+    domain: LockDomain,
+    scope: str,
+    mode: LockMode,
+    *,
+    connection: Any = None,
+) -> Iterator[HeldLockRecord]:
+    """Record a scoped lock acquisition on the current thread/task stack after verifying partial order."""
+    assert_can_acquire_lock(domain, scope, mode, connection=connection)
+    owner_tid, owner_task = _current_execution_owner()
+    conn = getattr(connection, 'connection', connection) if connection is not None else None
     record = HeldLockRecord(
         domain=domain,
         scope=scope,
         mode=mode,
         acquired_at_mono=time.monotonic(),
+        owner_thread_id=owner_tid,
+        owner_task_id=owner_task,
+        connection_id=id(conn) if conn is not None else None,
     )
-    prev = _ACTIVE_LOCK_FRAMES.get()
-    token = _ACTIVE_LOCK_FRAMES.set(prev + (record,))
+    prev = _ACTIVE_SCOPED_LOCKS.get()
+    # Keep only records belonging to the current owner so parent-task leftovers are pruned.
+    own_prev = tuple(
+        r for r in prev if r.owner_thread_id == owner_tid and r.owner_task_id == owner_task
+    )
+    token = _ACTIVE_SCOPED_LOCKS.set(own_prev + (record,))
     try:
         yield record
     finally:
-        _ACTIVE_LOCK_FRAMES.reset(token)
+        _ACTIVE_SCOPED_LOCKS.reset(token)
 
 
 @dataclass(frozen=True)
@@ -365,14 +539,15 @@ def _extract_cursor(tx: Any) -> Any:
 class PgAccountLockBarrier:
     """Real PostgreSQL (PG16/PG17) psycopg implementation of ``AccountLockBarrier``.
 
-    SQL design guarantees:
+    SQL & lifecycle guarantees:
     - NEVER executes ``SELECT ... FROM cj_memory_scope ... FOR SHARE``.
     - Always locks ``public.cj_message_scope`` first using ``FOR KEY SHARE`` (readers) or
       ``FOR UPDATE`` (writers/initializers/revokers).
     - Reads ``public.cj_memory_scope`` via plain ``SELECT`` (under ``cj_message_scope`` barrier)
-      or ``FOR UPDATE`` (under ``cj_message_scope FOR UPDATE`` after ensuring row existence).
-    - Uses ``INSERT INTO public.cj_memory_scope(scope, active, epoch)`` matching migration 0076's
-      column-restricted runtime INSERT grant.
+      or ``FOR UPDATE`` / atomic upsert (under ``cj_message_scope FOR UPDATE``).
+    - ``bump_memory_epoch`` uses atomic ``INSERT ... ON CONFLICT (scope) DO UPDATE SET epoch = epoch + 1
+      WHERE active RETURNING ...`` compatible with ``cj_m1_runtime`` + RLS + migration ``0076`` column grants.
+    - Tracks locks for the full PostgreSQL transaction lifetime (until ``COMMIT`` / ``ROLLBACK`` / ``close``).
     - Enforces ``message_scope -> memory_scope -> needs_fence -> trip_scope`` lock partial order.
     """
 
@@ -432,6 +607,43 @@ class PgAccountLockBarrier:
             memory_updated_at=updated_at,
         )
 
+    @staticmethod
+    @contextmanager
+    def _pg_lock_frame(
+        cur: Any,
+        domain: LockDomain,
+        scope: str,
+        mode: LockMode,
+        acquire_sql: Any,
+    ) -> Iterator[HeldLockRecord]:
+        """Validate lock order before SQL, run ``acquire_sql()``, then track lock for full PG tx lifetime."""
+        conn = getattr(cur, 'connection', None)
+        assert_can_acquire_lock(domain, scope, mode, connection=conn)
+        acquire_sql()
+        owner_tid, owner_task = _current_execution_owner()
+        record = HeldLockRecord(
+            domain=domain,
+            scope=scope,
+            mode=mode,
+            acquired_at_mono=time.monotonic(),
+            owner_thread_id=owner_tid,
+            owner_task_id=owner_task,
+            connection_id=id(conn) if conn is not None else None,
+        )
+        if _supports_tx_status_tracking(conn):
+            _record_tx_lock(conn, record)
+            yield record
+        else:
+            prev = _ACTIVE_SCOPED_LOCKS.get()
+            own_prev = tuple(
+                r for r in prev if r.owner_thread_id == owner_tid and r.owner_task_id == owner_task
+            )
+            token = _ACTIVE_SCOPED_LOCKS.set(own_prev + (record,))
+            try:
+                yield record
+            finally:
+                _ACTIVE_SCOPED_LOCKS.reset(token)
+
     @contextmanager
     def hold_message_barrier(
         self,
@@ -445,7 +657,9 @@ class PgAccountLockBarrier:
         validate_scope(scope)
         clause = self._validate_row_mode(mode)
         cur = _extract_cursor(tx)
-        with track_lock(LockDomain.MESSAGE_SCOPE, scope, mode):
+        conn = getattr(cur, 'connection', None)
+
+        def _acquire() -> None:
             try:
                 self._apply_lock_timeout(cur)
                 if ensure_exists:
@@ -459,11 +673,13 @@ class PgAccountLockBarrier:
                 raise BarrierUnavailableError('message_barrier_db_error', type(exc).__name__) from exc
             if row is None:
                 raise BarrierUnavailableError('message_scope_missing', 'account message_scope barrier row absent')
+
+        with self._pg_lock_frame(cur, LockDomain.MESSAGE_SCOPE, scope, mode, _acquire):
             yield BarrierHandle(
                 domain=LockDomain.MESSAGE_SCOPE,
                 scope=scope,
                 mode=mode,
-                lock_sequence=tuple(rec.domain for rec in current_locks()),
+                lock_sequence=tuple(rec.domain for rec in current_locks(connection=conn)),
             )
 
     @contextmanager
@@ -478,21 +694,25 @@ class PgAccountLockBarrier:
         """Read ``cj_memory_scope`` safely under the ``cj_message_scope`` barrier (never empty-row ``FOR SHARE``)."""
         validate_scope(scope)
         cur = _extract_cursor(tx)
+        state_box: list[MemoryEpochState] = []
+
+        def _acquire_memory_read() -> None:
+            try:
+                # Plain SELECT under cj_message_scope barrier: never FOR SHARE on a possibly empty table.
+                cur.execute(
+                    "SELECT s.active, s.epoch, (to_jsonb(s)->>'memory_updated_at') "
+                    'FROM public.cj_memory_scope s WHERE s.scope = %s',
+                    (scope,),
+                )
+                state_box.append(self._parse_memory_row(cur.fetchone()))
+            except BarrierUnavailableError:
+                raise
+            except PsycopgError as exc:
+                raise BarrierUnavailableError('memory_epoch_read_db_error', type(exc).__name__) from exc
+
         with self.hold_message_barrier(cur, scope, mode=barrier_mode, ensure_exists=ensure_message_scope):
-            with track_lock(LockDomain.MEMORY_SCOPE, scope, LockMode.FOR_KEY_SHARE):
-                try:
-                    # Plain SELECT under the cj_message_scope row barrier: never FOR SHARE on a possibly empty table.
-                    cur.execute(
-                        "SELECT s.active, s.epoch, (to_jsonb(s)->>'memory_updated_at') "
-                        'FROM public.cj_memory_scope s WHERE s.scope = %s',
-                        (scope,),
-                    )
-                    state = self._parse_memory_row(cur.fetchone())
-                except BarrierUnavailableError:
-                    raise
-                except PsycopgError as exc:
-                    raise BarrierUnavailableError('memory_epoch_read_db_error', type(exc).__name__) from exc
-                yield state
+            with self._pg_lock_frame(cur, LockDomain.MEMORY_SCOPE, scope, LockMode.FOR_KEY_SHARE, _acquire_memory_read):
+                yield state_box[0]
 
     @contextmanager
     def ensure_memory_scope(
@@ -508,27 +728,32 @@ class PgAccountLockBarrier:
         if type(initial_epoch) is not int or initial_epoch < 1:
             raise ValueError('initial_epoch must be a positive int')
         cur = _extract_cursor(tx)
+        state_box: list[MemoryEpochState] = []
+
+        def _acquire_memory_write() -> None:
+            try:
+                cur.execute(
+                    'INSERT INTO public.cj_memory_scope(scope, active, epoch) VALUES (%s, true, %s) '
+                    'ON CONFLICT (scope) DO NOTHING',
+                    (scope, initial_epoch),
+                )
+                cur.execute(
+                    "SELECT s.active, s.epoch, (to_jsonb(s)->>'memory_updated_at') "
+                    'FROM public.cj_memory_scope s WHERE s.scope = %s FOR UPDATE',
+                    (scope,),
+                )
+                state = self._parse_memory_row(cur.fetchone())
+            except BarrierUnavailableError:
+                raise
+            except PsycopgError as exc:
+                raise BarrierUnavailableError('memory_scope_init_db_error', type(exc).__name__) from exc
+            if not state.initialized:
+                raise BarrierUnavailableError('memory_scope_missing', 'memory scope could not be initialized')
+            state_box.append(state)
+
         with self.hold_message_barrier(cur, scope, mode=LockMode.FOR_UPDATE, ensure_exists=ensure_message_scope):
-            with track_lock(LockDomain.MEMORY_SCOPE, scope, LockMode.FOR_UPDATE):
-                try:
-                    cur.execute(
-                        'INSERT INTO public.cj_memory_scope(scope, active, epoch) VALUES (%s, true, %s) '
-                        'ON CONFLICT (scope) DO NOTHING',
-                        (scope, initial_epoch),
-                    )
-                    cur.execute(
-                        "SELECT s.active, s.epoch, (to_jsonb(s)->>'memory_updated_at') "
-                        'FROM public.cj_memory_scope s WHERE s.scope = %s FOR UPDATE',
-                        (scope,),
-                    )
-                    state = self._parse_memory_row(cur.fetchone())
-                except BarrierUnavailableError:
-                    raise
-                except PsycopgError as exc:
-                    raise BarrierUnavailableError('memory_scope_init_db_error', type(exc).__name__) from exc
-                if not state.initialized:
-                    raise BarrierUnavailableError('memory_scope_missing', 'memory scope could not be initialized')
-                yield state
+            with self._pg_lock_frame(cur, LockDomain.MEMORY_SCOPE, scope, LockMode.FOR_UPDATE, _acquire_memory_write):
+                yield state_box[0]
 
     @contextmanager
     def bump_memory_epoch(
@@ -541,52 +766,60 @@ class PgAccountLockBarrier:
     ) -> Iterator[MemoryEpochState]:
         """Atomically advance ``memory_epoch`` under ``message_scope -> memory_scope`` ``FOR UPDATE`` order.
 
-        If no ``cj_memory_scope`` row exists yet:
-        - When ``initialize_if_missing=True``: creates the row at ``epoch=1`` (distinct from ``None``!)
-          so any reader that captured ``epoch=None`` is immediately invalidated via ``IS NOT DISTINCT FROM``.
-        - When ``initialize_if_missing=False``: returns ``MemoryEpochState.uninitialized()`` without creating a row.
+        When ``initialize_if_missing=True`` uses a single atomic upsert:
+        ``INSERT INTO public.cj_memory_scope(scope, active, epoch) VALUES (%s, true, 1)
+          ON CONFLICT (scope) DO UPDATE SET epoch = public.cj_memory_scope.epoch + 1
+          WHERE public.cj_memory_scope.active RETURNING ...``
+        preventing missed bumps even under concurrent legacy writers while honoring ``cj_m1_runtime``
+        column-restricted grants (0076), RLS, and ``CHECK (epoch > 0)``.
         """
         validate_scope(scope)
         cur = _extract_cursor(tx)
-        with self.hold_message_barrier(cur, scope, mode=LockMode.FOR_UPDATE, ensure_exists=ensure_message_scope):
-            with track_lock(LockDomain.MEMORY_SCOPE, scope, LockMode.FOR_UPDATE):
-                try:
+        state_box: list[MemoryEpochState] = []
+
+        def _acquire_bump() -> None:
+            try:
+                if initialize_if_missing:
                     cur.execute(
-                        "SELECT s.active, s.epoch, (to_jsonb(s)->>'memory_updated_at') "
-                        'FROM public.cj_memory_scope s WHERE s.scope = %s FOR UPDATE',
+                        'INSERT INTO public.cj_memory_scope AS s(scope, active, epoch) VALUES (%s, true, 1) '
+                        'ON CONFLICT (scope) DO UPDATE '
+                        'SET epoch = s.epoch + 1 '
+                        'WHERE s.active '
+                        "RETURNING s.active, s.epoch, (to_jsonb(s)->>'memory_updated_at')",
                         (scope,),
                     )
-                    existing = cur.fetchone()
-                    if existing is None:
-                        if not initialize_if_missing:
-                            state = MemoryEpochState.uninitialized()
-                        else:
-                            cur.execute(
-                                'INSERT INTO public.cj_memory_scope(scope, active, epoch) VALUES (%s, true, 1) '
-                                'ON CONFLICT (scope) DO NOTHING',
-                                (scope,),
-                            )
-                            cur.execute(
-                                "SELECT s.active, s.epoch, (to_jsonb(s)->>'memory_updated_at') "
-                                'FROM public.cj_memory_scope s WHERE s.scope = %s FOR UPDATE',
-                                (scope,),
-                            )
-                            state = self._parse_memory_row(cur.fetchone())
+                    row = cur.fetchone()
+                    if row is None:
+                        # Row existed with active=false or was blocked by RLS: fail closed!
+                        raise BarrierUnavailableError('memory_scope_inactive', 'memory scope is inactive or unavailable')
+                    state_box.append(self._parse_memory_row(row))
+                else:
+                    cur.execute(
+                        'UPDATE public.cj_memory_scope s SET epoch = s.epoch + 1 '
+                        'WHERE s.scope = %s AND s.active '
+                        "RETURNING s.active, s.epoch, (to_jsonb(s)->>'memory_updated_at')",
+                        (scope,),
+                    )
+                    row = cur.fetchone()
+                    if row is not None:
+                        state_box.append(self._parse_memory_row(row))
                     else:
-                        parsed = self._parse_memory_row(existing)
-                        assert parsed.initialized
                         cur.execute(
-                            "UPDATE public.cj_memory_scope s SET epoch = s.epoch + 1 "
-                            "WHERE s.scope = %s AND s.active "
-                            "RETURNING s.active, s.epoch, (to_jsonb(s)->>'memory_updated_at')",
+                            'SELECT s.active FROM public.cj_memory_scope s WHERE s.scope = %s FOR UPDATE',
                             (scope,),
                         )
-                        state = self._parse_memory_row(cur.fetchone())
-                except BarrierUnavailableError:
-                    raise
-                except PsycopgError as exc:
-                    raise BarrierUnavailableError('memory_epoch_bump_db_error', type(exc).__name__) from exc
-                yield state
+                        existing = cur.fetchone()
+                        if existing is not None:
+                            raise BarrierUnavailableError('memory_scope_inactive', 'memory scope is inactive')
+                        state_box.append(MemoryEpochState.uninitialized())
+            except BarrierUnavailableError:
+                raise
+            except PsycopgError as exc:
+                raise BarrierUnavailableError('memory_epoch_bump_db_error', type(exc).__name__) from exc
+
+        with self.hold_message_barrier(cur, scope, mode=LockMode.FOR_UPDATE, ensure_exists=ensure_message_scope):
+            with self._pg_lock_frame(cur, LockDomain.MEMORY_SCOPE, scope, LockMode.FOR_UPDATE, _acquire_bump):
+                yield state_box[0]
 
     @contextmanager
     def hold_needs_fence(
@@ -600,7 +833,9 @@ class PgAccountLockBarrier:
         validate_scope(needs_scope, field_name='needs_scope')
         fn = self._validate_advisory_mode(mode)
         cur = _extract_cursor(tx)
-        with track_lock(LockDomain.NEEDS_FENCE, needs_scope, mode):
+        conn = getattr(cur, 'connection', None)
+
+        def _acquire() -> None:
             try:
                 self._apply_lock_timeout(cur)
                 if self.use_needs_fence_function:
@@ -612,11 +847,13 @@ class PgAccountLockBarrier:
                     )
             except PsycopgError as exc:
                 raise BarrierUnavailableError('needs_fence_db_error', type(exc).__name__) from exc
+
+        with self._pg_lock_frame(cur, LockDomain.NEEDS_FENCE, needs_scope, mode, _acquire):
             yield BarrierHandle(
                 domain=LockDomain.NEEDS_FENCE,
                 scope=needs_scope,
                 mode=mode,
-                lock_sequence=tuple(rec.domain for rec in current_locks()),
+                lock_sequence=tuple(rec.domain for rec in current_locks(connection=conn)),
             )
 
     @contextmanager
@@ -631,7 +868,9 @@ class PgAccountLockBarrier:
         validate_scope(trip_scope, field_name='trip_scope')
         clause = self._validate_row_mode(mode)
         cur = _extract_cursor(tx)
-        with track_lock(LockDomain.TRIP_SCOPE, trip_scope, mode):
+        conn = getattr(cur, 'connection', None)
+
+        def _acquire() -> None:
             try:
                 self._apply_lock_timeout(cur)
                 cur.execute(f'SELECT scope FROM public.cj_trip_scope WHERE scope = %s {clause}', (trip_scope,))
@@ -640,16 +879,22 @@ class PgAccountLockBarrier:
                 raise BarrierUnavailableError('trip_scope_db_error', type(exc).__name__) from exc
             if row is None:
                 raise BarrierUnavailableError('trip_scope_missing', 'trip_scope row absent')
+
+        with self._pg_lock_frame(cur, LockDomain.TRIP_SCOPE, trip_scope, mode, _acquire):
             yield BarrierHandle(
                 domain=LockDomain.TRIP_SCOPE,
                 scope=trip_scope,
                 mode=mode,
-                lock_sequence=tuple(rec.domain for rec in current_locks()),
+                lock_sequence=tuple(rec.domain for rec in current_locks(connection=conn)),
             )
 
 
 class _SyncRWLock:
-    """Writer-preferring reader-writer lock for ``InMemoryAccountLockBarrier``."""
+    """Synchronous-only writer-preferring reader-writer lock for ``InMemoryAccountLockBarrier``.
+
+    Explicitly rejects acquisition inside a running ``asyncio`` event loop to prevent blocking
+    the event loop (run synchronous DB/barrier work via ``asyncio.to_thread`` instead).
+    """
 
     def __init__(self) -> None:
         self._cond = threading.Condition(threading.Lock())
@@ -660,7 +905,16 @@ class _SyncRWLock:
         self._owner_thread: int | None = None
         self._owner_depth = 0
 
+    @staticmethod
+    def _forbid_event_loop() -> None:
+        if _is_in_running_event_loop():
+            raise RuntimeError(
+                'InMemoryAccountLockBarrier._SyncRWLock is synchronous only; '
+                'offload via asyncio.to_thread instead of calling inside a running event loop'
+            )
+
     def acquire_shared(self, timeout: float | None = None) -> None:
+        self._forbid_event_loop()
         tid = threading.get_ident()
         deadline = None if timeout is None else time.monotonic() + timeout
         with self._cond:
@@ -668,7 +922,6 @@ class _SyncRWLock:
                 self._owner_depth += 1
                 return
             if tid in self._reader_threads:
-                # Re-entrant shared acquisition by an existing reader cannot block behind a waiting writer.
                 self._reader_threads[tid] += 1
                 self._readers += 1
                 return
@@ -696,6 +949,7 @@ class _SyncRWLock:
                 self._cond.notify_all()
 
     def acquire_exclusive(self, timeout: float | None = None) -> None:
+        self._forbid_event_loop()
         tid = threading.get_ident()
         deadline = None if timeout is None else time.monotonic() + timeout
         with self._cond:
@@ -730,12 +984,14 @@ class _SyncRWLock:
 
 
 class InMemoryAccountLockBarrier:
-    """Thread-safe in-memory implementation of ``AccountLockBarrier`` for deterministic unit & concurrency tests.
+    """Synchronous thread-safe in-memory implementation of ``AccountLockBarrier`` for tests.
 
-    Mirrors ``PgAccountLockBarrier`` semantics exactly:
+    Mirrors ``PgAccountLockBarrier`` semantics:
     - ``FOR KEY SHARE`` / ``ADVISORY_SHARED`` acquire shared locks (concurrent readers allowed).
     - ``FOR UPDATE`` / ``ADVISORY_EXCLUSIVE`` acquire writer-preferring exclusive locks.
-    - Enforces the identical ``LockOrderTracker`` partial order and ``MemoryEpochState`` NULL semantics.
+    - Explicitly synchronous-only (refuses blocking inside a running asyncio event loop).
+    - Enforces partial lock order, same-account ``message_scope``/``memory_scope`` agreement,
+      and ``MemoryEpochState`` NULL semantics.
     """
 
     def __init__(self, *, lock_timeout_seconds: float | None = 5.0) -> None:

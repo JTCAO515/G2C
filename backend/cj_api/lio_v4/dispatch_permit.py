@@ -2,7 +2,8 @@
 
 Covers Adversarial Cases #09, #10, #11, #19, #28:
 - Per-account writer-preferring RWLock permit gate (``AccountDispatchPermitGate``) supporting both
-  synchronous threads and ``asyncio`` coroutines without blocking the event loop or holding DB locks.
+  synchronous threads and ``asyncio`` coroutines with dead-loop waiter rollback (zero permanent
+  slot leaks), explicit sync-in-event-loop rejection, bounded finite timeouts, and idle-slot cleanup.
 - Covers all 6 outbound channels:
   ``llm_request``, ``tool_call``, ``sse_initial``, ``sse_replay``, ``notification``,
   ``memory_extract_enqueue_and_write``.
@@ -10,14 +11,16 @@ Covers Adversarial Cases #09, #10, #11, #19, #28:
   (strict SQL ``IS NOT DISTINCT FROM``, ``None != 0``), effective consent, erasure fence completeness,
   and flat closure checks ``provenance_complete is True``, ``not (item_root_ids & denied_roots)``,
   and ``not (rank_root_ids & denied_roots)``.
-- Parameterized closure scan cap (``MAX_PROVENANCE_SCAN = 1000``): any ``provenance_complete=False``
-  or overflow (1001, 10000) fails closed unconditionally.
+- Parameterized closure scan cap (``MAX_PROVENANCE_SCAN = 1000``) + per-branch DAG cycle detection:
+  any ``provenance_complete=False``, overflow (1001, 10000), or mixed valid-root + rootless-cycle
+  graph fails closed unconditionally.
 - Reverse-timing honesty: dispatches that left the outbound boundary before privacy revocation are
   reported truthfully via ``AlreadyDispatchedBoundary(recallable=False)``.
-- Handle-only async extraction payload ``ExtractEnqueueRef`` statically rejects raw chat text or
-  sensitive fields at construction time.
+- Handle-only async extraction payload ``ExtractEnqueueRef`` statically rejects raw chat text,
+  free-text/CJK/JSON scopes, Mapping/bytearray root containers, and sensitive fields.
 - Committed ``SAVED`` receipts exposed across a post-commit revocation preserve ``status == 'SAVED'``
-  truthfully while redacting revoked display fields under the new fence (#28).
+  truthfully while redacting revoked display fields (including fallback token checks) and recording
+  surviving unredacted display provenance in the boundary ledger (#28).
 """
 from __future__ import annotations
 
@@ -29,6 +32,7 @@ from dataclasses import dataclass
 from enum import Enum
 import inspect
 import json
+import math
 import re
 import threading
 import time
@@ -41,8 +45,11 @@ from .lock_barrier import MemoryEpochState, current_locks, epochs_match, validat
 MAX_PROVENANCE_SCAN = 1000
 DEFAULT_PERMIT_TIMEOUT_SECONDS = 5.0
 DEFAULT_DISPATCH_LEDGER_SIZE = 2048
+DEFAULT_MAX_ACCOUNT_SLOTS = 10_000
+DEFAULT_IDLE_SLOT_TTL_SECONDS = 3600.0
 
 _OPAQUE_HANDLE_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$')
+_STRICT_ASCII_SCOPE_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$')
 _EXTRACT_ENQUEUE_ALLOWED_KEYS = frozenset({
     'account_scope',
     'run_id',
@@ -142,11 +149,40 @@ class RawPayloadRejectedError(ValueError):
         self.code = code
 
 
+def _validate_timeout_seconds(value: Any, *, field_name: str = 'timeout_seconds') -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f'{field_name} must be a finite positive number (never bool)')
+    fval = float(value)
+    if not math.isfinite(fval) or fval <= 0.0:
+        raise ValueError(f'{field_name} must be a finite positive number')
+    return fval
+
+
+def _assert_not_in_running_event_loop(api_name: str) -> None:
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return
+    raise DispatchPermitError(
+        'sync_wait_in_event_loop_forbidden',
+        f'{api_name} cannot block inside a running asyncio event loop; use the async_* API instead',
+    )
+
+
 def _validate_opaque_handle(value: Any, field_name: str) -> str:
     if type(value) is not str or _OPAQUE_HANDLE_RE.fullmatch(value) is None:
         raise RawPayloadRejectedError(
             f'invalid_opaque_handle:{field_name}',
-            f'{field_name} must be an opaque identifier without whitespace or prose',
+            f'{field_name} must be an opaque ASCII identifier without whitespace or prose',
+        )
+    return value
+
+
+def _validate_strict_ascii_scope(value: Any, field_name: str = 'account_scope') -> str:
+    if type(value) is not str or _STRICT_ASCII_SCOPE_RE.fullmatch(value) is None:
+        raise RawPayloadRejectedError(
+            f'invalid_account_scope:{field_name}',
+            f'{field_name} must be a restricted ASCII scope token (no spaces, CJK, or JSON)',
         )
     return value
 
@@ -157,7 +193,8 @@ class ProvenanceClosure:
 
     Fail-closed invariants:
     - ``provenance_complete`` MUST be ``True`` for any read/dispatch to succeed.
-    - Any derivation exceeding ``max_scan`` (default 1000) sets ``provenance_complete=False``.
+    - Any derivation exceeding ``max_scan`` (default 1000) or containing ANY cyclic/unrooted
+      upstream branch sets ``provenance_complete=False``.
     - ``item_root_ids`` and ``rank_root_ids`` are checked independently against ``denied_root_ids``.
     """
 
@@ -264,12 +301,12 @@ class ProvenanceClosure:
         root_ids: frozenset[str] | None = None,
         max_scan: int = MAX_PROVENANCE_SCAN,
     ) -> ProvenanceClosure:
-        """Walk derivation edges up to ``max_scan`` and materialize flat root sets (fail-closed on overflow).
+        """Walk derivation edges up to ``max_scan`` and verify EVERY upstream branch converges to a valid root.
 
-        ``parents_of(node_id)`` returns:
-        - an empty iterable ``()`` when ``node_id`` is itself a root source;
-        - parent node IDs when ``node_id`` is a derived artifact;
-        - ``None`` when history for ``node_id`` is missing/unknown (immediately marks incomplete!).
+        Fail-closed triggers:
+        - Exceeding ``max_scan`` nodes (e.g. 1001 or 10000 with ``max_scan=1000``).
+        - ``parents_of(node_id)`` returning ``None`` (missing/unknown provenance).
+        - ANY cycle in ANY reachable upstream branch — even if a sibling branch reached a valid root!
         """
         if type(max_scan) is not int or max_scan < 1:
             raise ValueError('max_scan must be a positive int')
@@ -280,6 +317,7 @@ class ProvenanceClosure:
                 return frozenset(), True, 0
             visited: set[str] = set()
             roots: set[str] = set()
+            edges: dict[str, tuple[str, ...]] = {}
             queue: deque[str] = deque(seed_list)
             complete = True
             scanned = 0
@@ -294,20 +332,51 @@ class ProvenanceClosure:
                     break
                 if root_ids is not None and node in root_ids:
                     roots.add(node)
+                    edges[node] = ()
                     continue
                 parents = parents_of(node)
                 if parents is None:
                     complete = False
                     continue
                 parent_list = tuple(parents)
+                edges[node] = parent_list
                 if not parent_list:
                     roots.add(node)
                 else:
                     for parent in parent_list:
                         if parent not in visited:
                             queue.append(parent)
+            if complete:
+                # Verify per-branch convergence with iterative 3-color DFS (catches mixed valid-root + cycle graphs!).
+                color: dict[str, int] = {}  # 0=unvisited, 1=visiting, 2=converged
+                for start in seed_list:
+                    if color.get(start, 0) == 2:
+                        continue
+                    stack: list[tuple[str, int]] = [(start, 0)]
+                    color[start] = 1
+                    while stack:
+                        curr, idx = stack[-1]
+                        plist = edges.get(curr)
+                        if plist is None:
+                            complete = False
+                            break
+                        if idx < len(plist):
+                            stack[-1] = (curr, idx + 1)
+                            nxt = plist[idx]
+                            nxt_color = color.get(nxt, 0)
+                            if nxt_color == 1:
+                                # Back-edge cycle detected in an upstream branch -> fail closed!
+                                complete = False
+                                break
+                            if nxt_color == 0:
+                                color[nxt] = 1
+                                stack.append((nxt, 0))
+                        else:
+                            color[curr] = 2
+                            stack.pop()
+                    if not complete:
+                        break
             if complete and not roots:
-                # Non-empty seed set yielded zero roots (e.g. rootless cycle): fail closed.
                 complete = False
             return frozenset(roots), complete, scanned
 
@@ -448,8 +517,8 @@ class SnapshotFenceVerifier:
 class ExtractEnqueueRef:
     """Handle-only async queue payload for ``memory.extract`` jobs.
 
-    Statically forbids raw chat text, quotes, OCR text, or sensitive fields so unverified prose
-    can NEVER enter the async queue prior to fence verification.
+    Statically forbids raw chat text, free-text/CJK/JSON scopes, Mapping/bytearray root containers,
+    quotes, OCR text, or sensitive fields so unverified prose can NEVER enter the async queue.
     """
 
     account_scope: str
@@ -462,9 +531,7 @@ class ExtractEnqueueRef:
     item_root_ids: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
-        validate_scope(self.account_scope, field_name='account_scope')
-        if any(ch.isspace() for ch in self.account_scope):
-            raise RawPayloadRejectedError('invalid_account_scope', 'account_scope must not contain whitespace')
+        _validate_strict_ascii_scope(self.account_scope, 'account_scope')
         _validate_opaque_handle(self.run_id, 'run_id')
         _validate_opaque_handle(self.message_id, 'message_id')
         _validate_opaque_handle(self.source_handle, 'source_handle')
@@ -474,8 +541,11 @@ class ExtractEnqueueRef:
             raise RawPayloadRejectedError('invalid_memory_epoch', 'memory_epoch must be None or int >= 0')
         if type(self.fence_epoch) is not int or self.fence_epoch < 0:
             raise RawPayloadRejectedError('invalid_fence_epoch', 'fence_epoch must be int >= 0')
-        if isinstance(self.item_root_ids, (str, bytes)) or not isinstance(self.item_root_ids, Iterable):
-            raise RawPayloadRejectedError('invalid_item_root_ids', 'item_root_ids must be an iterable of handles')
+        if not isinstance(self.item_root_ids, (tuple, list, set, frozenset)):
+            raise RawPayloadRejectedError(
+                'invalid_item_root_ids',
+                'item_root_ids must be a tuple, list, set, or frozenset of opaque handles',
+            )
         roots = tuple(self.item_root_ids)
         if len(roots) > MAX_PROVENANCE_SCAN:
             raise RawPayloadRejectedError('item_root_ids_exceeds_bound', 'too many item_root_ids')
@@ -509,8 +579,11 @@ class ExtractEnqueueRef:
                 f'missing required ExtractEnqueueRef fields: {sorted(missing)}',
             )
         raw_roots = payload.get('item_root_ids', ())
-        if isinstance(raw_roots, (str, bytes)) or not isinstance(raw_roots, Iterable):
-            raise RawPayloadRejectedError('invalid_item_root_ids', 'item_root_ids must be an iterable of handles')
+        if not isinstance(raw_roots, (tuple, list, set, frozenset)):
+            raise RawPayloadRejectedError(
+                'invalid_item_root_ids',
+                'item_root_ids must be a tuple, list, set, or frozenset of opaque handles',
+            )
         return cls(
             account_scope=payload['account_scope'],
             run_id=payload['run_id'],
@@ -630,6 +703,20 @@ def _normalize_match_text(text: str) -> str:
     return unicodedata.normalize('NFKC', stripped).casefold()
 
 
+def _text_hits_tokens(text: str, normalized_tokens: tuple[str, ...]) -> bool:
+    if not normalized_tokens:
+        return False
+    norm_text = _normalize_match_text(text)
+    compact_text = ''.join(norm_text.split())
+    for tok in normalized_tokens:
+        if tok in norm_text:
+            return True
+        compact_tok = ''.join(tok.split())
+        if len(compact_tok) >= 2 and compact_tok in compact_text:
+            return True
+    return False
+
+
 def project_committed_receipt_for_outbound(
     receipt: CommittedReceipt,
     current_state: CurrentAccountFenceState,
@@ -643,7 +730,8 @@ def project_committed_receipt_for_outbound(
     1. ``status`` (e.g. ``'SAVED'``), ``trip_version``, ``action_id``, and ``basis_id`` remain
        100% immutable — a post-commit memory revocation NEVER denies a committed save.
     2. Any display field whose provenance is incomplete, hits ``denied_root_ids`` (item OR rank),
-       or contains any revoked ``redact_tokens`` is replaced with a neutral fallback/placeholder.
+       or contains any revoked ``redact_tokens`` is replaced with a safe fallback (itself verified
+       against ``redact_tokens`` before emission, falling back to ``placeholder`` if tainted).
     3. Old raw text can never bypass the new fence.
     """
     normalized_tokens = tuple(
@@ -654,20 +742,16 @@ def project_committed_receipt_for_outbound(
     any_redacted = False
     for item in receipt.display_fields:
         allowed, reason = item.provenance.check_allowed(current_state.denied_root_ids)
-        token_hit = False
-        if allowed and normalized_tokens:
-            norm_text = _normalize_match_text(item.text)
-            compact_text = ''.join(norm_text.split())
-            token_hit = any(
-                tok in norm_text or (len(''.join(tok.split())) >= 2 and ''.join(tok.split()) in compact_text)
-                for tok in normalized_tokens
-            )
+        token_hit = _text_hits_tokens(item.text, normalized_tokens) if allowed else False
         if not allowed or token_hit:
             any_redacted = True
+            safe_text = item.redacted_fallback if item.redacted_fallback is not None else placeholder
+            if _text_hits_tokens(safe_text, normalized_tokens):
+                safe_text = placeholder
             projected_fields.append(
                 ProjectedReceiptField(
                     key=item.key,
-                    text=item.redacted_fallback if item.redacted_fallback is not None else placeholder,
+                    text=safe_text,
                     redacted=True,
                     redaction_reason=reason if not allowed else 'redact_token_matched',
                 )
@@ -711,8 +795,18 @@ class _Waiter:
             self.loop = None
             self.future = None
 
-    def wake(self) -> None:
-        self.granted = True
+    def is_dead(self) -> bool:
+        if self.cancelled:
+            return True
+        if self.is_async:
+            assert self.loop is not None and self.future is not None
+            return self.loop.is_closed() or self.future.done()
+        return False
+
+    def wake(self) -> bool:
+        """Attempt to deliver grant to waiter; returns ``False`` if loop closed or future already done."""
+        if self.is_dead():
+            return False
         if self.is_async:
             assert self.loop is not None and self.future is not None
             fut = self.future
@@ -724,10 +818,13 @@ class _Waiter:
             try:
                 self.loop.call_soon_threadsafe(_resolve)
             except RuntimeError:
-                pass
-        else:
-            assert self.event is not None
-            self.event.set()
+                return False
+            self.granted = True
+            return True
+        assert self.event is not None
+        self.granted = True
+        self.event.set()
+        return True
 
 
 class _AccountPermitSlot:
@@ -743,32 +840,55 @@ class _AccountPermitSlot:
         self._reader_waiters: deque[_Waiter] = deque()
         self._writer_waiters: deque[_Waiter] = deque()
         self._dispatched_ledger: deque[DispatchedBoundaryEntry] = deque(maxlen=ledger_size)
+        self.last_used_mono = time.monotonic()
+
+    def _prune_dead_writers_locked(self) -> None:
+        if not self._writer_waiters:
+            return
+        kept: deque[_Waiter] = deque()
+        for waiter in self._writer_waiters:
+            if waiter.cancelled:
+                continue
+            if waiter.is_dead():
+                waiter.cancelled = True
+                self._waiting_writers -= 1
+                continue
+            kept.append(waiter)
+        self._writer_waiters = kept
 
     def _wake_next_locked(self) -> None:
         if self._active_writer:
             return
-        # Writer-preferring: prune cancelled writers first; if any writer waits, block new readers.
-        while self._writer_waiters and self._writer_waiters[0].cancelled:
-            self._writer_waiters.popleft()
-        if self._writer_waiters:
-            if self._active_readers == 0:
-                waiter = self._writer_waiters.popleft()
-                self._waiting_writers -= 1
-                self._active_writer = True
-                self._writer_generation += 1
-                waiter.wake()
+        self._prune_dead_writers_locked()
+        while self._writer_waiters:
+            if self._active_readers > 0:
+                return
+            waiter = self._writer_waiters.popleft()
+            if waiter.cancelled:
+                continue
+            self._waiting_writers -= 1
+            if not waiter.wake():
+                waiter.cancelled = True
+                continue
+            self._active_writer = True
+            self._writer_generation += 1
             return
         if self._waiting_writers > 0:
             return
         while self._reader_waiters:
             waiter = self._reader_waiters.popleft()
-            if waiter.cancelled:
+            if waiter.is_dead():
+                waiter.cancelled = True
+                continue
+            if not waiter.wake():
+                waiter.cancelled = True
                 continue
             self._active_readers += 1
-            waiter.wake()
 
     def _try_or_queue_shared(self, *, is_async: bool) -> _Waiter | None:
         with self._mu:
+            self.last_used_mono = time.monotonic()
+            self._prune_dead_writers_locked()
             if not self._active_writer and self._waiting_writers == 0:
                 self._active_readers += 1
                 return None
@@ -778,6 +898,7 @@ class _AccountPermitSlot:
 
     def _cancel_or_release_shared(self, waiter: _Waiter) -> None:
         with self._mu:
+            self.last_used_mono = time.monotonic()
             if waiter.granted:
                 self._active_readers -= 1
                 if self._active_readers == 0:
@@ -810,12 +931,15 @@ class _AccountPermitSlot:
 
     def release_shared(self) -> None:
         with self._mu:
+            self.last_used_mono = time.monotonic()
             self._active_readers -= 1
             if self._active_readers == 0:
                 self._wake_next_locked()
 
     def _try_or_queue_exclusive(self, *, is_async: bool) -> tuple[_Waiter | None, int]:
         with self._mu:
+            self.last_used_mono = time.monotonic()
+            self._prune_dead_writers_locked()
             if not self._active_writer and self._active_readers == 0 and self._waiting_writers == 0:
                 self._active_writer = True
                 self._writer_generation += 1
@@ -827,6 +951,7 @@ class _AccountPermitSlot:
 
     def _cancel_or_release_exclusive(self, waiter: _Waiter) -> None:
         with self._mu:
+            self.last_used_mono = time.monotonic()
             if waiter.granted:
                 self._active_writer = False
                 self._wake_next_locked()
@@ -865,11 +990,13 @@ class _AccountPermitSlot:
 
     def release_exclusive(self) -> None:
         with self._mu:
+            self.last_used_mono = time.monotonic()
             self._active_writer = False
             self._wake_next_locked()
 
     def record_dispatched(self, entry: DispatchedBoundaryEntry) -> None:
         with self._mu:
+            self.last_used_mono = time.monotonic()
             self._dispatched_ledger.append(entry)
 
     def assess_already_dispatched(
@@ -900,8 +1027,20 @@ class _AccountPermitSlot:
             dispatched_records=tuple(matched),
         )
 
+    def is_idle(self) -> bool:
+        with self._mu:
+            self._prune_dead_writers_locked()
+            live_readers = any(not w.is_dead() for w in self._reader_waiters)
+            return (
+                self._active_readers == 0
+                and not self._active_writer
+                and self._waiting_writers == 0
+                and not live_readers
+            )
+
     def stats(self) -> dict[str, Any]:
         with self._mu:
+            self._prune_dead_writers_locked()
             return {
                 'active_readers': self._active_readers,
                 'active_writer': self._active_writer,
@@ -990,11 +1129,25 @@ def _assert_no_db_locks_held() -> None:
         raise DbLockHeldDuringDispatchError(tuple(rec.domain.value for rec in held))
 
 
+def _unredacted_receipt_roots(
+    receipt: CommittedReceipt,
+    projected: ProjectedCommittedReceipt,
+) -> tuple[frozenset[str], frozenset[str]]:
+    item_roots: set[str] = set()
+    rank_roots: set[str] = set()
+    for raw_field, proj_field in zip(receipt.display_fields, projected.display_fields):
+        if not proj_field.redacted:
+            item_roots |= raw_field.provenance.item_root_ids
+            rank_roots |= raw_field.provenance.rank_root_ids
+    return frozenset(item_roots), frozenset(rank_roots)
+
+
 class AccountDispatchPermitGate:
     """Process-local per-account writer-preferring dispatch permit gate for all 6 outbound channels.
 
     Usage contract:
     - NEVER hold a DB transaction lock across LLM / tool / SSE / notification waits.
+    - NEVER call synchronous permit methods inside a running ``asyncio`` event loop (use ``async_*``).
     - Outbound dispatchers acquire a bounded ``shared_permit`` / ``async_shared_permit`` at the
       exact moment of outbound transmission; ``SnapshotFenceVerifier`` re-checks fresh account
       fence state inside the permit.
@@ -1008,23 +1161,62 @@ class AccountDispatchPermitGate:
         verifier: SnapshotFenceVerifier | None = None,
         default_timeout_seconds: float = DEFAULT_PERMIT_TIMEOUT_SECONDS,
         ledger_size: int = DEFAULT_DISPATCH_LEDGER_SIZE,
+        max_account_slots: int = DEFAULT_MAX_ACCOUNT_SLOTS,
+        idle_slot_ttl_seconds: float = DEFAULT_IDLE_SLOT_TTL_SECONDS,
     ) -> None:
-        if default_timeout_seconds <= 0:
-            raise ValueError('default_timeout_seconds must be positive')
         self._verifier = verifier or SnapshotFenceVerifier()
-        self._default_timeout = float(default_timeout_seconds)
+        self._default_timeout = _validate_timeout_seconds(default_timeout_seconds, field_name='default_timeout_seconds')
+        if type(ledger_size) is not int or ledger_size < 1:
+            raise ValueError('ledger_size must be a positive int')
+        if type(max_account_slots) is not int or max_account_slots < 1:
+            raise ValueError('max_account_slots must be a positive int')
+        self._idle_slot_ttl = _validate_timeout_seconds(idle_slot_ttl_seconds, field_name='idle_slot_ttl_seconds')
         self._ledger_size = ledger_size
+        self._max_account_slots = max_account_slots
         self._mu = threading.Lock()
         self._slots: dict[str, _AccountPermitSlot] = {}
+
+    def prune_idle_slots(self, *, max_idle_seconds: float | None = None) -> int:
+        """Evict idle per-account slots older than ``max_idle_seconds`` (returns count removed)."""
+        ttl = self._idle_slot_ttl if max_idle_seconds is None else _validate_timeout_seconds(
+            max_idle_seconds, field_name='max_idle_seconds'
+        )
+        cutoff = time.monotonic() - ttl
+        removed = 0
+        with self._mu:
+            for scope in list(self._slots):
+                slot = self._slots[scope]
+                if slot.last_used_mono <= cutoff and slot.is_idle():
+                    del self._slots[scope]
+                    removed += 1
+        return removed
+
+    def _evict_overflow_locked(self) -> None:
+        if len(self._slots) < self._max_account_slots:
+            return
+        idle_candidates = [
+            (slot.last_used_mono, scope)
+            for scope, slot in self._slots.items()
+            if slot.is_idle()
+        ]
+        idle_candidates.sort()
+        excess = len(self._slots) - self._max_account_slots + 1
+        for _, scope in idle_candidates[:excess]:
+            self._slots.pop(scope, None)
 
     def _slot(self, account_scope: str) -> _AccountPermitSlot:
         validate_scope(account_scope, field_name='account_scope')
         with self._mu:
             slot = self._slots.get(account_scope)
             if slot is None:
+                self._evict_overflow_locked()
                 slot = _AccountPermitSlot(account_scope, ledger_size=self._ledger_size)
                 self._slots[account_scope] = slot
             return slot
+
+    def slot_count(self) -> int:
+        with self._mu:
+            return len(self._slots)
 
     def account_stats(self, account_scope: str) -> dict[str, Any]:
         return self._slot(account_scope).stats()
@@ -1043,6 +1235,21 @@ class AccountDispatchPermitGate:
             since_mono=since_mono,
         )
 
+    def _resolve_timeout(self, timeout_seconds: float | None) -> float:
+        if timeout_seconds is None:
+            return self._default_timeout
+        return _validate_timeout_seconds(timeout_seconds, field_name='timeout_seconds')
+
+    @staticmethod
+    def _validate_shared_request(account_scope: str, channel: DispatchChannel, snapshot: DispatchSnapshot) -> None:
+        if not isinstance(channel, DispatchChannel):
+            raise ValueError(f'channel must be a DispatchChannel, got {channel!r}')
+        validate_scope(account_scope, field_name='account_scope')
+        if not isinstance(snapshot, DispatchSnapshot):
+            raise DispatchDeniedError('invalid_snapshot', channel=channel)
+        if snapshot.account_scope != account_scope:
+            raise DispatchDeniedError('account_scope_mismatch', channel=channel)
+
     @contextmanager
     def shared_permit(
         self,
@@ -1054,11 +1261,11 @@ class AccountDispatchPermitGate:
         timeout_seconds: float | None = None,
     ) -> Iterator[SharedPermitLease]:
         """Acquire a short-lived synchronous shared permit and re-verify the snapshot fence."""
-        if not isinstance(channel, DispatchChannel):
-            raise ValueError(f'channel must be a DispatchChannel, got {channel!r}')
+        _assert_not_in_running_event_loop('shared_permit')
+        self._validate_shared_request(account_scope, channel, snapshot)
+        timeout = self._resolve_timeout(timeout_seconds)
         _assert_no_db_locks_held()
         slot = self._slot(account_scope)
-        timeout = self._default_timeout if timeout_seconds is None else float(timeout_seconds)
         slot.acquire_shared_sync(timeout)
         lease: SharedPermitLease | None = None
         try:
@@ -1087,11 +1294,10 @@ class AccountDispatchPermitGate:
         timeout_seconds: float | None = None,
     ) -> AsyncIterator[SharedPermitLease]:
         """Acquire a short-lived async shared permit and re-verify the snapshot fence."""
-        if not isinstance(channel, DispatchChannel):
-            raise ValueError(f'channel must be a DispatchChannel, got {channel!r}')
+        self._validate_shared_request(account_scope, channel, snapshot)
+        timeout = self._resolve_timeout(timeout_seconds)
         _assert_no_db_locks_held()
         slot = self._slot(account_scope)
-        timeout = self._default_timeout if timeout_seconds is None else float(timeout_seconds)
         await slot.acquire_shared_async(timeout)
         lease: SharedPermitLease | None = None
         try:
@@ -1119,9 +1325,10 @@ class AccountDispatchPermitGate:
         timeout_seconds: float | None = None,
     ) -> Iterator[ExclusivePermitLease]:
         """Acquire a writer-preferring synchronous exclusive permit for privacy revocation / erasure."""
+        _assert_not_in_running_event_loop('exclusive_permit')
+        timeout = self._resolve_timeout(timeout_seconds)
         _assert_no_db_locks_held()
         slot = self._slot(account_scope)
-        timeout = self._default_timeout if timeout_seconds is None else float(timeout_seconds)
         generation = slot.acquire_exclusive_sync(timeout)
         lease = ExclusivePermitLease(slot, reason=reason, generation=generation)
         try:
@@ -1139,9 +1346,9 @@ class AccountDispatchPermitGate:
         timeout_seconds: float | None = None,
     ) -> AsyncIterator[ExclusivePermitLease]:
         """Acquire a writer-preferring async exclusive permit for privacy revocation / erasure."""
+        timeout = self._resolve_timeout(timeout_seconds)
         _assert_no_db_locks_held()
         slot = self._slot(account_scope)
-        timeout = self._default_timeout if timeout_seconds is None else float(timeout_seconds)
         generation = await slot.acquire_exclusive_async(timeout)
         lease = ExclusivePermitLease(slot, reason=reason, generation=generation)
         try:
@@ -1149,6 +1356,24 @@ class AccountDispatchPermitGate:
         finally:
             lease._close()
             slot.release_exclusive()
+
+    @staticmethod
+    def _validate_enqueue_preconditions(ref: ExtractEnqueueRef, snapshot: DispatchSnapshot) -> None:
+        ch = DispatchChannel.MEMORY_EXTRACT_ENQUEUE_AND_WRITE
+        if not isinstance(ref, ExtractEnqueueRef):
+            raise RawPayloadRejectedError('extract_enqueue_ref_required', 'only ExtractEnqueueRef may be enqueued')
+        if not isinstance(snapshot, DispatchSnapshot):
+            raise DispatchDeniedError('invalid_snapshot', channel=ch)
+        if ref.account_scope != snapshot.account_scope:
+            raise DispatchDeniedError('account_scope_mismatch', channel=ch)
+        if not epochs_match(ref.memory_epoch, snapshot.memory_epoch):
+            raise DispatchDeniedError('memory_epoch_mismatch', channel=ch)
+        if snapshot.fence_epoch is not None and ref.fence_epoch != snapshot.fence_epoch:
+            raise DispatchDeniedError('fence_epoch_mismatch', channel=ch)
+        if not ref.item_root_ids or not snapshot.provenance.item_root_ids:
+            raise DispatchDeniedError('empty_extraction_provenance_forbidden', channel=ch)
+        if not frozenset(ref.item_root_ids).issubset(snapshot.provenance.item_root_ids):
+            raise DispatchDeniedError('enqueue_ref_provenance_mismatch', channel=ch)
 
     def enqueue_extraction(
         self,
@@ -1159,30 +1384,78 @@ class AccountDispatchPermitGate:
         enqueue_fn: Callable[[ExtractEnqueueRef], Any],
         timeout_seconds: float | None = None,
     ) -> Any:
-        """Gate async ``memory.extract`` enqueue with handle-only ``ExtractEnqueueRef`` and fence re-check."""
-        if not isinstance(ref, ExtractEnqueueRef):
-            raise RawPayloadRejectedError('extract_enqueue_ref_required', 'only ExtractEnqueueRef may be enqueued')
-        if ref.account_scope != snapshot.account_scope:
-            raise DispatchDeniedError('account_scope_mismatch', channel=DispatchChannel.MEMORY_EXTRACT_ENQUEUE_AND_WRITE)
-        if not epochs_match(ref.memory_epoch, snapshot.memory_epoch):
-            raise DispatchDeniedError('memory_epoch_mismatch', channel=DispatchChannel.MEMORY_EXTRACT_ENQUEUE_AND_WRITE)
-        if snapshot.fence_epoch is not None and ref.fence_epoch != snapshot.fence_epoch:
-            raise DispatchDeniedError('fence_epoch_mismatch', channel=DispatchChannel.MEMORY_EXTRACT_ENQUEUE_AND_WRITE)
-        if not frozenset(ref.item_root_ids).issubset(snapshot.provenance.item_root_ids):
-            raise DispatchDeniedError(
-                'enqueue_ref_provenance_mismatch',
-                channel=DispatchChannel.MEMORY_EXTRACT_ENQUEUE_AND_WRITE,
-            )
+        """Gate synchronous ``memory.extract`` enqueue with handle-only ``ExtractEnqueueRef`` and fence re-check."""
+        _assert_not_in_running_event_loop('enqueue_extraction')
+        self._validate_enqueue_preconditions(ref, snapshot)
+        ch = DispatchChannel.MEMORY_EXTRACT_ENQUEUE_AND_WRITE
+
+        def _checked_fetch() -> CurrentAccountFenceState:
+            current = fetch_current_state()
+            if isinstance(current, CurrentAccountFenceState) and ref.source_handle in current.denied_root_ids:
+                raise DispatchDeniedError('source_handle_denied', channel=ch)
+            return current
+
         with self.shared_permit(
             ref.account_scope,
-            DispatchChannel.MEMORY_EXTRACT_ENQUEUE_AND_WRITE,
+            ch,
             snapshot=snapshot,
-            fetch_current_state=fetch_current_state,
+            fetch_current_state=_checked_fetch,
             timeout_seconds=timeout_seconds,
         ) as lease:
             result = enqueue_fn(ref)
             lease.mark_dispatched()
             return result
+
+    async def async_enqueue_extraction(
+        self,
+        ref: ExtractEnqueueRef,
+        *,
+        snapshot: DispatchSnapshot,
+        fetch_current_state: Callable[[], Any],
+        enqueue_fn: Callable[[ExtractEnqueueRef], Any],
+        timeout_seconds: float | None = None,
+    ) -> Any:
+        """Gate async ``memory.extract`` enqueue with handle-only ``ExtractEnqueueRef`` and fence re-check."""
+        self._validate_enqueue_preconditions(ref, snapshot)
+        ch = DispatchChannel.MEMORY_EXTRACT_ENQUEUE_AND_WRITE
+
+        async def _checked_fetch() -> Any:
+            fetched = fetch_current_state()
+            current = await fetched if inspect.isawaitable(fetched) else fetched
+            if isinstance(current, CurrentAccountFenceState) and ref.source_handle in current.denied_root_ids:
+                raise DispatchDeniedError('source_handle_denied', channel=ch)
+            return current
+
+        async with self.async_shared_permit(
+            ref.account_scope,
+            ch,
+            snapshot=snapshot,
+            fetch_current_state=_checked_fetch,
+            timeout_seconds=timeout_seconds,
+        ) as lease:
+            enqueued = enqueue_fn(ref)
+            result = await enqueued if inspect.isawaitable(enqueued) else enqueued
+            lease.mark_dispatched()
+            return result
+
+    @staticmethod
+    def _verify_receipt_state(
+        account_scope: str,
+        principal_id: str,
+        channel: DispatchChannel,
+        current: Any,
+    ) -> CurrentAccountFenceState:
+        if not isinstance(current, CurrentAccountFenceState):
+            raise DispatchDeniedError('fence_state_unavailable', channel=channel)
+        if current.account_scope != account_scope:
+            raise DispatchDeniedError('account_scope_mismatch', channel=channel)
+        if not current.account_active:
+            raise DispatchDeniedError('account_inactive', channel=channel)
+        if current.principal_id != principal_id:
+            raise DispatchDeniedError('principal_mismatch', channel=channel)
+        if not current.erasure_fence_complete:
+            raise DispatchDeniedError('erasure_fence_incomplete', channel=channel)
+        return current
 
     def dispatch_committed_receipt(
         self,
@@ -1199,39 +1472,82 @@ class AccountDispatchPermitGate:
         """Emit or replay a server-committed ``SAVED`` receipt under a fresh short shared permit (#28).
 
         Never refuses a committed ``SAVED`` receipt solely because a related memory was revoked after commit;
-        instead projects display fields through the fresh fence while keeping ``SAVED`` immutable.
+        projects display fields through the fresh fence while keeping ``SAVED`` immutable and recording all
+        unredacted display field provenance roots in the boundary ledger.
         """
+        _assert_not_in_running_event_loop('dispatch_committed_receipt')
         if channel not in (DispatchChannel.SSE_INITIAL, DispatchChannel.SSE_REPLAY, DispatchChannel.NOTIFICATION):
             raise ValueError('committed receipt dispatch requires sse_initial, sse_replay, or notification channel')
+        timeout = self._resolve_timeout(timeout_seconds)
         _assert_no_db_locks_held()
         slot = self._slot(account_scope)
-        timeout = self._default_timeout if timeout_seconds is None else float(timeout_seconds)
         slot.acquire_shared_sync(timeout)
         try:
-            current = fetch_current_state()
+            raw_current = fetch_current_state()
             _assert_no_db_locks_held()
-            if current.account_scope != account_scope:
-                raise DispatchDeniedError('account_scope_mismatch', channel=channel)
-            if not current.account_active:
-                raise DispatchDeniedError('account_inactive', channel=channel)
-            if current.principal_id != principal_id:
-                raise DispatchDeniedError('principal_mismatch', channel=channel)
-            if not current.erasure_fence_complete:
-                raise DispatchDeniedError('erasure_fence_incomplete', channel=channel)
+            current = self._verify_receipt_state(account_scope, principal_id, channel, raw_current)
             projected = project_committed_receipt_for_outbound(
                 receipt,
                 current,
                 redact_tokens=redact_tokens,
                 placeholder=placeholder,
             )
+            item_roots, rank_roots = _unredacted_receipt_roots(receipt, projected)
             slot.record_dispatched(
                 DispatchedBoundaryEntry(
                     dispatch_id=f'receipt:{receipt.action_id}',
                     channel=channel,
                     memory_epoch=current.memory_epoch_state.epoch,
                     fence_epoch=current.fence_epoch,
-                    item_root_ids=frozenset(),
-                    rank_root_ids=frozenset(),
+                    item_root_ids=item_roots,
+                    rank_root_ids=rank_roots,
+                    dispatched_at_mono=time.monotonic(),
+                    external_target=channel.value,
+                )
+            )
+            return projected
+        finally:
+            slot.release_shared()
+
+    async def async_dispatch_committed_receipt(
+        self,
+        account_scope: str,
+        principal_id: str,
+        channel: DispatchChannel,
+        receipt: CommittedReceipt,
+        *,
+        fetch_current_state: Callable[[], Any],
+        redact_tokens: Iterable[str] = (),
+        placeholder: str = '[已按隐私设置隐藏]',
+        timeout_seconds: float | None = None,
+    ) -> ProjectedCommittedReceipt:
+        """Async equivalent of ``dispatch_committed_receipt`` for FastAPI SSE / notification handlers."""
+        if channel not in (DispatchChannel.SSE_INITIAL, DispatchChannel.SSE_REPLAY, DispatchChannel.NOTIFICATION):
+            raise ValueError('committed receipt dispatch requires sse_initial, sse_replay, or notification channel')
+        timeout = self._resolve_timeout(timeout_seconds)
+        _assert_no_db_locks_held()
+        slot = self._slot(account_scope)
+        await slot.acquire_shared_async(timeout)
+        try:
+            fetched = fetch_current_state()
+            raw_current = await fetched if inspect.isawaitable(fetched) else fetched
+            _assert_no_db_locks_held()
+            current = self._verify_receipt_state(account_scope, principal_id, channel, raw_current)
+            projected = project_committed_receipt_for_outbound(
+                receipt,
+                current,
+                redact_tokens=redact_tokens,
+                placeholder=placeholder,
+            )
+            item_roots, rank_roots = _unredacted_receipt_roots(receipt, projected)
+            slot.record_dispatched(
+                DispatchedBoundaryEntry(
+                    dispatch_id=f'receipt:{receipt.action_id}',
+                    channel=channel,
+                    memory_epoch=current.memory_epoch_state.epoch,
+                    fence_epoch=current.fence_epoch,
+                    item_root_ids=item_roots,
+                    rank_root_ids=rank_roots,
                     dispatched_at_mono=time.monotonic(),
                     external_target=channel.value,
                 )
