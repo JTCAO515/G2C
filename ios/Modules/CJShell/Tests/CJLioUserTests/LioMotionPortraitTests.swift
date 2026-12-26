@@ -1,8 +1,14 @@
+import AVFoundation
+import CoreGraphics
+import CryptoKit
 import Foundation
+import ImageIO
+import Observation
 import Testing
 @testable import CJLioUser
 
-/// #3444 (idea 05): Lio header portrait follows real server-timeline states behind `G2C_RD_MOTION_PORTRAIT_ENABLED`.
+/// #3444 (idea 05) & #3653 (Build 109): 5-state Muse circular motion portrait (72pt, 200ms crossfade,
+/// `.listening` composer-focus state, zero-FBO active breathing ring, downsampled stills, 0-audio-track MP4s).
 struct LioMotionPortraitTests {
     private static let shell = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
@@ -25,7 +31,7 @@ struct LioMotionPortraitTests {
         return turn
     }
 
-    // MARK: - Flag registration (default OFF, enabled for Build 104 in release.on)
+    // MARK: - Flag registration (default OFF, enabled for Build 104+ in release.on)
 
     @Test func flagDefaultsOffAndIsOnForRelease() throws {
         #expect(!LioRedesignFlags(info: [:])[.motionPortrait])
@@ -43,19 +49,19 @@ struct LioMotionPortraitTests {
         let release = manifest?["release"] as? [String: Any]
         let releaseOn = release?["on"] as? [String] ?? []
         #expect(flags.contains { $0["setting"] == "G2C_RD_MOTION_PORTRAIT_ENABLED" && $0["plist"] == "G2CRDMotionPortraitEnabled" })
-        // Build 104 turns G2C_RD_MOTION_PORTRAIT_ENABLED on in release.on (#2640, #3444); default remains off unless set to "YES".
         #expect(releaseOn.contains("G2C_RD_MOTION_PORTRAIT_ENABLED"))
     }
 
-    // MARK: - Exact 4-state mapping from real events
+    // MARK: - Exact 5-state mapping & .listening priority
+
+    @Test func allFiveStatesExistInCanonicalOrder() {
+        #expect(LioMotionPortraitState.allCases == [.idle, .listening, .thinking, .searching, .speaking])
+    }
 
     @Test func resolvesIdleWhenNoPendingHistoryOrLocalOnly() {
         let activeHistory = makeTurn(messageID: "old", status: .answering, answer: "Hello", fromTimeline: true)
-        // No pending question -> always idle even if an older turn is active.
         #expect(LioMotionPortraitState.resolveState(pendingID: nil, turns: [activeHistory]) == .idle)
-        // Pending question does not match old history turn -> idle.
         #expect(LioMotionPortraitState.resolveState(pendingID: Data("new".utf8), turns: [activeHistory]) == .idle)
-        // Local optimistic turn not yet confirmed on server timeline -> idle.
         let localThinking = makeTurn(messageID: "new", status: .thinking, fromTimeline: false)
         #expect(LioMotionPortraitState.resolveState(pendingID: localThinking.id, turns: [localThinking]) == .idle)
         let localSearching = makeTurn(messageID: "new", status: .working(.places), fromTimeline: false)
@@ -107,14 +113,104 @@ struct LioMotionPortraitTests {
         #expect(LioMotionPortraitState.resolveState(pendingID: speaking.id, turns: [speaking]) == .speaking)
     }
 
-    // MARK: - Single muted player lifecycle & Reduce Motion
+    @Test func listeningStateEntersOnComposerFocusYieldsToActiveServerTurnsAndReturnsToIdleOnBlur() {
+        let finished = makeTurn(messageID: "f", status: .finished, answer: "Done")
+        // Idle + composer focused -> .listening; blur -> .idle.
+        #expect(LioMotionPortraitState.resolveState(pendingID: nil, turns: [finished], isComposerFocused: true) == .listening)
+        #expect(LioMotionPortraitState.resolveState(pendingID: nil, turns: [finished], isComposerFocused: false) == .idle)
+        #expect(LioMotionPortraitState.resolveState(pendingID: finished.id, turns: [finished], isComposerFocused: true) == .listening)
+
+        // Active server states strictly take precedence over .listening even while focused.
+        let thinking = makeTurn(messageID: "t", status: .thinking)
+        #expect(LioMotionPortraitState.resolveState(pendingID: thinking.id, turns: [thinking], isComposerFocused: true) == .thinking)
+
+        for activity in [LioActivity.places, .weather, .directions, .travelInformation] {
+            let searching = makeTurn(messageID: "s", status: .working(activity))
+            #expect(LioMotionPortraitState.resolveState(pendingID: searching.id, turns: [searching], isComposerFocused: true) == .searching)
+        }
+
+        let speaking = makeTurn(messageID: "sp", status: .answering, answer: "Take Metro Line 2.")
+        #expect(LioMotionPortraitState.resolveState(pendingID: speaking.id, turns: [speaking], isComposerFocused: true) == .speaking)
+
+        // Suspended / broken timeline always stays .idle even when composer is focused.
+        let problem = LioRequestProblem(URLError(.timedOut), stage: .firstSendLookup)
+        #expect(LioMotionPortraitState.resolveState(pendingID: nil, turns: [], timelineFailure: problem, isComposerFocused: true) == .idle)
+        #expect(LioMotionPortraitState.resolveState(pendingID: nil, turns: [], timelineUnavailable: true, isComposerFocused: true) == .idle)
+        #expect(LioMotionPortraitState.resolveState(pendingID: nil, turns: [], sessionSuspended: true, isComposerFocused: true) == .idle)
+
+        // Pure leaf overlay used by LioMotionPortraitView keeps LioHome.body free of focus observation.
+        #expect(LioMotionPortraitState.idle.resolvingListening(isComposerFocused: true, canListen: true) == .listening)
+        #expect(LioMotionPortraitState.idle.resolvingListening(isComposerFocused: true, canListen: false) == .idle)
+        #expect(LioMotionPortraitState.idle.resolvingListening(isComposerFocused: false, canListen: true) == .idle)
+        #expect(LioMotionPortraitState.thinking.resolvingListening(isComposerFocused: true, canListen: true) == .thinking)
+        #expect(LioMotionPortraitState.searching.resolvingListening(isComposerFocused: true, canListen: true) == .searching)
+        #expect(LioMotionPortraitState.speaking.resolvingListening(isComposerFocused: true, canListen: true) == .speaking)
+    }
+
+    // MARK: - 72pt metrics, 200ms crossfade, rim & zero-FBO breathing ring invariants
+
+    @Test func metricsEnforce72ptDiameter200msCrossfadeHairlineRimAndBreathingGuards() {
+        #expect(LioMotionPortraitMetrics.diameter == 72)
+        #expect(LioMotionPortraitMetrics.crossfadeDuration == 0.20)
+        #expect(LioMotionPortraitMetrics.crossfadeAnimation(reduceMotion: false) != nil)
+        #expect(LioMotionPortraitMetrics.crossfadeAnimation(reduceMotion: true) == nil)
+        #expect(LioMotionPortraitMetrics.rimLineWidth >= 0.5 && LioMotionPortraitMetrics.rimLineWidth <= 1.0)
+        #expect(LioMotionPortraitMetrics.breathPeakScale > LioMotionPortraitMetrics.breathRestingScale)
+        #expect(LioMotionPortraitMetrics.breathPeakScale <= 1.08)
+        #expect(LioMotionPortraitMetrics.breathPeakOpacity > LioMotionPortraitMetrics.breathRestingOpacity)
+
+        #expect(!LioMotionPortraitMetrics.showsActiveRing(for: .idle))
+        for active in [LioMotionPortraitState.listening, .thinking, .searching, .speaking] {
+            #expect(LioMotionPortraitMetrics.showsActiveRing(for: active))
+            #expect(LioMotionPortraitMetrics.shouldAnimateBreathingRing(
+                state: active,
+                reduceMotion: false,
+                isSceneActive: true,
+                settingsOpen: false,
+                sessionSuspended: false,
+                isChatTabVisible: true,
+                isOnScreen: true,
+                isOccluded: false
+            ))
+        }
+
+        // Idle, Reduce Motion, background, Settings, suspended, off-tab, off-screen, or occluded all stop breathing.
+        #expect(!LioMotionPortraitMetrics.shouldAnimateBreathingRing(
+            state: .idle, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isChatTabVisible: true, isOnScreen: true, isOccluded: false
+        ))
+        #expect(!LioMotionPortraitMetrics.shouldAnimateBreathingRing(
+            state: .listening, reduceMotion: true, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isChatTabVisible: true, isOnScreen: true, isOccluded: false
+        ))
+        #expect(!LioMotionPortraitMetrics.shouldAnimateBreathingRing(
+            state: .thinking, reduceMotion: false, isSceneActive: false, settingsOpen: false, sessionSuspended: false, isChatTabVisible: true, isOnScreen: true, isOccluded: false
+        ))
+        #expect(!LioMotionPortraitMetrics.shouldAnimateBreathingRing(
+            state: .searching, reduceMotion: false, isSceneActive: true, settingsOpen: true, sessionSuspended: false, isChatTabVisible: true, isOnScreen: true, isOccluded: false
+        ))
+        #expect(!LioMotionPortraitMetrics.shouldAnimateBreathingRing(
+            state: .speaking, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: true, isChatTabVisible: true, isOnScreen: true, isOccluded: false
+        ))
+        #expect(!LioMotionPortraitMetrics.shouldAnimateBreathingRing(
+            state: .listening, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isChatTabVisible: false, isOnScreen: true, isOccluded: false
+        ))
+        #expect(!LioMotionPortraitMetrics.shouldAnimateBreathingRing(
+            state: .listening, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isChatTabVisible: true, isOnScreen: false, isOccluded: false
+        ))
+        #expect(!LioMotionPortraitMetrics.shouldAnimateBreathingRing(
+            state: .speaking, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isChatTabVisible: true, isOnScreen: true, isOccluded: true
+        ))
+    }
+
+    // MARK: - Single muted player lifecycle, .listening playback, occlusion pause & Reduce Motion
 
     @MainActor
-    @Test func controllerMaintainsSingleMutedPlayerPausesOnTabSwitchIdleTypingAndReleasesOnHardStop() {
+    @Test func controllerMaintainsSingleMutedPlayerPlaysListeningPausesOnTabOcclusionAndReleasesOnHardStop() {
         final class FakePlayer: LioMotionVideoPlayer {
             var isMuted = false
             private(set) var currentState: LioMotionPortraitState?
             private(set) var isPlaying = false
+            private(set) var isReadyForDisplay = false
+            var onReadyForDisplayChange: (@MainActor (Bool) -> Void)?
             var loadCount = 0
             var playCount = 0
             var pauseCount = 0
@@ -122,7 +218,9 @@ struct LioMotionPortraitTests {
 
             func load(state: LioMotionPortraitState, url: URL) {
                 currentState = state
+                isReadyForDisplay = true
                 loadCount += 1
+                onReadyForDisplayChange?(true)
             }
 
             func play() {
@@ -137,6 +235,7 @@ struct LioMotionPortraitTests {
 
             func stopAndRelease() {
                 isPlaying = false
+                isReadyForDisplay = false
                 currentState = nil
                 releaseCount += 1
             }
@@ -157,73 +256,73 @@ struct LioMotionPortraitTests {
         #expect(controller.createdPlayerCount == 0)
         #expect(controller.player == nil)
         #expect(!controller.isUsingVideo)
+        #expect(!controller.showsVideoLayer)
 
         // Reduce Motion on -> never creates a player; keeps still state.
-        controller.update(state: .searching, enabled: true, reduceMotion: true, isSceneActive: true, settingsOpen: false, sessionSuspended: false)
-        #expect(controller.displayedState == .searching)
+        controller.update(state: .listening, enabled: true, reduceMotion: true, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: true)
+        #expect(controller.displayedState == .listening)
         #expect(controller.createdPlayerCount == 0)
         #expect(!controller.isUsingVideo)
 
-        // Idle stays on static still image -> never creates or decodes video.
+        // Idle stays on downsampled static still image -> never creates or decodes video.
         controller.update(state: .idle, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false)
         #expect(controller.displayedState == .idle)
         #expect(controller.createdPlayerCount == 0)
         #expect(controller.player == nil)
         #expect(!controller.isUsingVideo)
 
-        // Typing while active stays on static still image -> never creates player.
+        // Typing during an active server state (.thinking) keeps paused on static still image (PR-B dual-load guard).
         controller.update(state: .thinking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: true)
         #expect(controller.createdPlayerCount == 0)
         #expect(!controller.isUsingVideo)
 
-        // Active conversation sequence (.thinking -> .searching -> .speaking) reuses ONE muted player;
-        // redundant same-state updates (e.g. streamed chunks while speaking) do not reload.
+        // Focused composer with no active server turn enters .listening and PLAYS even while isTyping == true!
+        controller.update(state: .listening, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: true)
+        #expect(controller.createdPlayerCount == 1)
+        #expect(players.count == 1)
+        let first = players[0]
+        #expect(first.isMuted && first.isPlaying && first.currentState == .listening)
+        #expect(controller.isUsingVideo && controller.showsVideoLayer)
+
+        // Transitioning through all 4 animated states (.listening -> .thinking -> .searching -> .speaking)
+        // reuses the single warm muted player; redundant same-state updates do not reload.
         for state in [LioMotionPortraitState.thinking, .searching, .speaking, .speaking] {
             controller.update(state: state, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false)
         }
         #expect(controller.createdPlayerCount == 1)
-        #expect(players.count == 1)
-        let first = players[0]
-        #expect(first.isMuted)
-        #expect(first.isPlaying)
-        #expect(first.currentState == .speaking)
-        #expect(first.loadCount == 3)
-        #expect(controller.isUsingVideo)
+        #expect(first.isMuted && first.isPlaying && first.currentState == .speaking)
+        #expect(first.loadCount == 4)
+        #expect(controller.isUsingVideo && controller.showsVideoLayer)
+
+        // Modal sheet / pushed navigation occlusion pauses WITHOUT destroying AVPlayer, then resumes cleanly.
+        controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isOccluded: true)
+        #expect(controller.player === first)
+        #expect(!first.isPlaying && !controller.isUsingVideo && !controller.showsVideoLayer && first.releaseCount == 0)
+        controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isOccluded: false)
+        #expect(controller.createdPlayerCount == 1 && first.isPlaying && controller.showsVideoLayer && first.loadCount == 4)
 
         // Leaving Chat tab or going off-screen pauses WITHOUT destroying/recreating AVPlayer.
         controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isChatTabVisible: false, isOnScreen: false)
         #expect(controller.player === first)
-        #expect(!first.isPlaying)
-        #expect(!controller.isUsingVideo)
-        #expect(first.releaseCount == 0)
-        #expect(controller.releasedPlayerCount == 0)
-        #expect(first.pauseCount == 1)
+        #expect(!first.isPlaying && !controller.isUsingVideo && first.releaseCount == 0 && controller.releasedPlayerCount == 0)
 
         // Returning to Chat tab resumes the exact same player without reloading or recreating.
         controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isChatTabVisible: true, isOnScreen: true)
-        #expect(controller.createdPlayerCount == 1)
-        #expect(controller.player === first)
-        #expect(first.isPlaying)
-        #expect(controller.isUsingVideo)
-        #expect(first.loadCount == 3)
+        #expect(controller.createdPlayerCount == 1 && controller.player === first && first.isPlaying && controller.isUsingVideo && first.loadCount == 4)
 
         // Typing while speaking pauses on static still frame without destroying player, then resumes cleanly.
         controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: true)
-        #expect(controller.player === first)
-        #expect(!first.isPlaying && !controller.isUsingVideo && first.releaseCount == 0)
+        #expect(controller.player === first && !first.isPlaying && !controller.isUsingVideo && first.releaseCount == 0)
         controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: false)
         #expect(controller.createdPlayerCount == 1 && first.isPlaying && controller.isUsingVideo)
 
         // Returning to idle pauses on static still frame without destroying player.
         controller.update(state: .idle, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false)
-        #expect(controller.player === first)
-        #expect(!first.isPlaying && !controller.isUsingVideo && first.releaseCount == 0)
+        #expect(controller.player === first && !first.isPlaying && !controller.isUsingVideo && first.releaseCount == 0)
 
         // Background / inactive stops and releases.
         controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: false, settingsOpen: false, sessionSuspended: false)
-        #expect(controller.player == nil)
-        #expect(!controller.isUsingVideo)
-        #expect(first.releaseCount == 1)
+        #expect(controller.player == nil && !controller.isUsingVideo && first.releaseCount == 1)
 
         // Resuming creates a fresh single player; opening Settings stops and releases.
         controller.update(state: .thinking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false)
@@ -240,17 +339,16 @@ struct LioMotionPortraitTests {
         #expect(controller.player == nil && third.releaseCount == 1)
 
         // Switching to Reduce Motion while playing stops and releases.
-        controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false)
+        controller.update(state: .listening, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: true)
         let fourth = players[3]
-        controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false)
         #expect(fourth.isPlaying)
-        controller.update(state: .speaking, enabled: true, reduceMotion: true, isSceneActive: true, settingsOpen: false, sessionSuspended: false)
+        controller.update(state: .listening, enabled: true, reduceMotion: true, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: true)
         #expect(controller.player == nil && fourth.releaseCount == 1 && !controller.isUsingVideo)
     }
 
-    // MARK: - No timer-faked state transitions & no main-thread AVAudioSession IPC
+    // MARK: - Zero timers, zero AVAudioSession IPC, zero offscreen FBO shadows & downsampled stills
 
-    @Test func sourceContainsNoTimersNoAudioSessionIPCAndHidesMotionFromVoiceOver() throws {
+    @Test func sourceContainsNoTimersNoAudioSessionIPCNoOffscreenShadowAndUsesDownsampler() throws {
         let source = try String(
             contentsOf: Self.shell.appendingPathComponent("Sources/CJLioUser/Redesign/LioMotionPortrait.swift"),
             encoding: .utf8
@@ -266,17 +364,29 @@ struct LioMotionPortraitTests {
         #expect(!source.contains("setCategory"))
         #expect(source.contains("controller.pause()"))
         #expect(!source.contains("controller.release()"))
+
+        // Build 109 + PR-B render red lines: zero .shadow / .compositingGroup / .blur / TimelineView,
+        // uses LioPortraitCGImageCache downsampling and 200ms crossfade.
+        #expect(!source.contains(".shadow("))
+        #expect(!source.contains(".compositingGroup()"))
+        #expect(!source.contains(".blur("))
+        #expect(!source.contains("TimelineView"))
+        #expect(source.contains("LioPortraitCGImageCache"))
+        #expect(source.contains("LioPortraitDownsampler.targetPixelSide"))
+        #expect(source.contains("LioMotionPortraitMetrics.crossfadeAnimation(reduceMotion: reduceMotion)"))
+        #expect(source.contains("LioMotionPortraitMetrics.rimLineWidth"))
+        #expect(source.contains("Circle()\n            .stroke("))
     }
 
-    // MARK: - Bundled resources exist, are silent H.264, and total <= 5 MB
+    // MARK: - Bundled 5-state resources exist, AVAsset confirms 0 audio tracks, stills align & downsample
 
-    @Test func bundledMotionResourcesExistWithoutAudioAndStayUnderFiveMegabytes() throws {
+    @Test func bundledFiveStateMotionResourcesExistHaveZeroAudioTracksAlignAndDownsample() async throws {
         let directory = Self.shell.appendingPathComponent("Sources/CJLioUser/Resources/LioMotion")
         let files = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: [.fileSizeKey])
         let totalBytes = try files.reduce(0) { sum, url in
             sum + (try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0)
         }
-        #expect(files.count == 8)
+        #expect(files.count == 10, "Expected exact 10 files (5 mp4 + 5 still png) with no stale leftovers")
         #expect(totalBytes > 0)
         #expect(totalBytes <= 5 * 1024 * 1024, "LioMotion resources total \(totalBytes) bytes exceeds 5 MiB limit")
 
@@ -288,10 +398,85 @@ struct LioMotionPortraitTests {
             #expect(!videoData.isEmpty)
             #expect(!stillData.isEmpty)
             #expect(videoData.range(of: Data("avc1".utf8)) != nil, "\(state.videoResourceName).mp4 must be H.264 (avc1)")
-            #expect(videoData.range(of: Data("soun".utf8)) == nil, "\(state.videoResourceName).mp4 must not contain an audio track")
+            #expect(videoData.range(of: Data("soun".utf8)) == nil, "\(state.videoResourceName).mp4 must not contain a soun atom")
+
+            // AVFoundation authoritative track verification: strictly 0 audio tracks, 1 video track @ 480x480.
+            let asset = AVURLAsset(url: videoURL)
+            let audioTracks = try await asset.loadTracks(withMediaType: .audio)
+            let videoTracks = try await asset.loadTracks(withMediaType: .video)
+            #expect(audioTracks.isEmpty, "\(state.videoResourceName).mp4 must have 0 audio tracks")
+            #expect(videoTracks.count == 1, "\(state.videoResourceName).mp4 must have exactly 1 video track")
+            let naturalSize = try await videoTracks[0].load(.naturalSize)
+            #expect(Int(naturalSize.width.rounded()) == 480 && Int(naturalSize.height.rounded()) == 480)
+
+            // Pixel-dimension alignment with still PNG & crisp downsampling for 72pt @ 3x (216px) and @ 2x (144px).
+            let imageSource = try #require(CGImageSourceCreateWithURL(stillURL as CFURL, nil))
+            let cgImage = try #require(CGImageSourceCreateImageAtIndex(imageSource, 0, nil))
+            #expect(cgImage.width == 480 && cgImage.height == 480)
+
+            let side3x = LioPortraitDownsampler.targetPixelSide(pointSize: LioMotionPortraitMetrics.diameter, displayScale: 3)
+            let side2x = LioPortraitDownsampler.targetPixelSide(pointSize: LioMotionPortraitMetrics.diameter, displayScale: 2)
+            #expect(side3x == 216)
+            #expect(side2x == 144)
+            let thumb3x = try #require(LioPortraitDownsampler.downsample(cgImage, targetPixelSide: side3x))
+            let thumb2x = try #require(LioPortraitDownsampler.downsample(cgImage, targetPixelSide: side2x))
+            #expect(thumb3x.width == 216 && thumb3x.height == 216)
+            #expect(thumb2x.width == 144 && thumb2x.height == 144)
         }
 
         let package = try String(contentsOf: Self.shell.appendingPathComponent("Package.swift"), encoding: .utf8)
         #expect(package.contains(#".copy("Resources/LioMotion")"#))
+    }
+
+    @Test func digitalAssetsArchiveManifestMatchesAllMasterAndBundleChecksums() async throws {
+        let archiveDir = Self.repoRoot.appendingPathComponent("digital-assets/lio-motion/2026-12-26")
+        let readme = try String(contentsOf: archiveDir.appendingPathComponent("README.md"), encoding: .utf8)
+        #expect(readme.contains("lio-listening.mp4"))
+        #expect(readme.contains("lio-bust-b2-muse-pastel.png"))
+        #expect(readme.contains("lio-bust-v2-storyboard.png"))
+
+        let manifestData = try Data(contentsOf: archiveDir.appendingPathComponent("manifest.json"))
+        let manifest = try #require(try JSONSerialization.jsonObject(with: manifestData) as? [String: Any])
+
+        func verifyEntry(_ dict: [String: Any], fileURL: URL) throws {
+            let data = try Data(contentsOf: fileURL)
+            let expectedBytes = try #require(dict["bytes"] as? Int)
+            let expectedSHA = try #require(dict["sha256"] as? String)
+            let actualSHA = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+            #expect(data.count == expectedBytes, "Byte mismatch for \(fileURL.lastPathComponent)")
+            #expect(actualSHA == expectedSHA, "SHA-256 mismatch for \(fileURL.lastPathComponent)")
+        }
+
+        let reference = try #require(manifest["reference"] as? [String: Any])
+        try verifyEntry(reference, fileURL: archiveDir.appendingPathComponent("lio-bust-b2-muse-pastel.png"))
+
+        let storyboard = try #require(manifest["storyboard"] as? [String: Any])
+        try verifyEntry(storyboard, fileURL: archiveDir.appendingPathComponent("lio-bust-v2-storyboard.png"))
+
+        let clips = try #require(manifest["clips"] as? [[String: Any]])
+        #expect(clips.count == 5)
+        let iosDir = Self.shell.appendingPathComponent("Sources/CJLioUser/Resources/LioMotion")
+        for clip in clips {
+            let file = try #require(clip["file"] as? String)
+            let still = try #require(clip["still"] as? String)
+            let video = try #require(clip["video"] as? [String: Any])
+            let poster = try #require(clip["poster"] as? [String: Any])
+            #expect(video["audio_tracks"] as? Int == 0)
+            let masterVideoURL = archiveDir.appendingPathComponent(file)
+            try verifyEntry(video, fileURL: masterVideoURL)
+            try verifyEntry(poster, fileURL: archiveDir.appendingPathComponent(still))
+
+            // Verify 720p master MP4 also has 0 audio tracks via AVURLAsset.
+            let masterAsset = AVURLAsset(url: masterVideoURL)
+            let masterAudioTracks = try await masterAsset.loadTracks(withMediaType: .audio)
+            #expect(masterAudioTracks.isEmpty, "Master \(file) must have 0 audio tracks")
+
+            let iosBundle = try #require(clip["ios_bundle"] as? [String: Any])
+            let iosVideo = try #require(iosBundle["video"] as? [String: Any])
+            let iosPoster = try #require(iosBundle["poster"] as? [String: Any])
+            #expect(iosVideo["audio_tracks"] as? Int == 0)
+            try verifyEntry(iosVideo, fileURL: iosDir.appendingPathComponent(file))
+            try verifyEntry(iosPoster, fileURL: iosDir.appendingPathComponent(still))
+        }
     }
 }

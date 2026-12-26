@@ -1,0 +1,270 @@
+{
+  "asset": "Lio B2 粉紫流光半身特写 5 态闭环包 · 2026-12-26",
+  "source": "Dreamina Seedance 2.5 generated B2 Muse pastel half-body bust 5-state loop pack, JT accepted 2026-12-26",
+  "reference": {
+    "file": "lio-bust-b2-muse-pastel.png",
+    "bytes": 5219112,
+    "sha256": "09abb4e759ba6d2fa7cb738d70ddb99bd96dcf53ea69c908f33a41044e1edd4b",
+    "width": 2048,
+    "height": 2048
+  },
+  "storyboard": {
+    "file": "lio-bust-v2-storyboard.png",
+    "bytes": 2408183,
+    "sha256": "41e9472342715136cf04094ba7c96e3e4666164f67788f0c2785c8c37231bec4",
+    "width": 1200,
+    "height": 1200
+  },
+  "format": {
+    "container": "mp4",
+    "codec": "h264",
+    "width": 720,
+    "height": 720,
+    "fps": 30,
+    "audio": false,
+    "audio_tracks": 0,
+    "pixel_format": "yuv420p",
+    "identical_first_last_frames": true
+  },
+  "ios_bundle_format": {
+    "destination": "ios/Modules/CJShell/Sources/CJLioUser/Resources/LioMotion",
+    "container": "mp4",
+    "codec": "h264",
+    "width": 480,
+    "height": 480,
+    "fps": 30,
+    "audio": false,
+    "audio_tracks": 0,
+    "pixel_format": "yuv420p",
+    "identical_first_last_frames": true,
+    "total_bytes": 2349655,
+    "file_count": 10
+  },
+  "clips": [
+    {
+      "file": "lio-idle.mp4",
+      "still": "lio-idle-still.png",
+      "state": "idle",
+      "label_zh": "待机",
+      "action_zh": "轻缓呼吸、自然眨眼与轻微歪头",
+      "video": {
+        "bytes": 449291,
+        "sha256": "cb4c9c871e3a4bc4cac90862cffbc79dcae3c444829e6d6b5d4080e35d4d5ef8",
+        "width": 720,
+        "height": 720,
+        "codec": "h264",
+        "pixel_format": "yuv420p",
+        "fps": 30,
+        "frames": 121,
+        "duration_ms": 4033,
+        "audio_tracks": 0
+      },
+      "poster": {
+        "bytes": 586847,
+        "sha256": "9b846faad8e0379bef4daae7ce40a06072c2524c3814d7ed29f072144474f678",
+        "width": 720,
+        "height": 720
+      },
+      "ios_bundle": {
+        "video": {
+          "bytes": 153403,
+          "sha256": "54d1e269a976edffe9f1ba138048805cce38278dab0f21ad7d7bf29e1e42b3be",
+          "width": 480,
+          "height": 480,
+          "codec": "h264",
+          "pixel_format": "yuv420p",
+          "fps": 30,
+          "frames": 121,
+          "duration_ms": 4033,
+          "audio_tracks": 0
+        },
+        "poster": {
+          "bytes": 277314,
+          "sha256": "a9e88eb4c490b8f637e6569f955f8836e70abc0b4d9e17bee450e57838e3d99a",
+          "width": 480,
+          "height": 480
+        }
+      }
+    },
+    {
+      "file": "lio-listening.mp4",
+      "still": "lio-listening-still.png",
+      "state": "listening",
+      "label_zh": "倾听",
+      "action_zh": "微微侧头凑近、专注倾听",
+      "video": {
+        "bytes": 517309,
+        "sha256": "9154025dd71108243ce3c3d4a47c552f11104f54ede960a652ad97ee38fbbcc2",
+        "width": 720,
+        "height": 720,
+        "codec": "h264",
+        "pixel_format": "yuv420p",
+        "fps": 30,
+        "frames": 121,
+        "duration_ms": 4033,
+        "audio_tracks": 0
+      },
+      "poster": {
+        "bytes": 580401,
+        "sha256": "5835e0cb3fa9e006e75f96983f18b5c49161862ebbc4b0a286f79574aa6f4e0f",
+        "width": 720,
+        "height": 720
+      },
+      "ios_bundle": {
+        "video": {
+          "bytes": 175378,
+          "sha256": "d5e8f6812e35e5adff1f2b51e05186ca25f8ca1d7d7bbebaa68cc40b2e4ecfae",
+          "width": 480,
+          "height": 480,
+          "codec": "h264",
+          "pixel_format": "yuv420p",
+          "fps": 30,
+          "frames": 121,
+          "duration_ms": 4033,
+          "audio_tracks": 0
+        },
+        "poster": {
+          "bytes": 276235,
+          "sha256": "6c3cfc890c482be11c631706cd70d066e91bab319a57adf6331c1cf87bc8658b",
+          "width": 480,
+          "height": 480
+        }
+      }
+    },
+    {
+      "file": "lio-thinking.mp4",
+      "still": "lio-thinking-still.png",
+      "state": "thinking",
+      "label_zh": "思考",
+      "action_zh": "抬爪托腮、眼珠轻转思索后回正",
+      "video": {
+        "bytes": 547638,
+        "sha256": "2e225caca0f98530c6c2539e593993bf9685316b09f65f62c66bf606fcfeb910",
+        "width": 720,
+        "height": 720,
+        "codec": "h264",
+        "pixel_format": "yuv420p",
+        "fps": 30,
+        "frames": 122,
+        "duration_ms": 4066,
+        "audio_tracks": 0
+      },
+      "poster": {
+        "bytes": 575850,
+        "sha256": "5b5836a7c12a0b27c59621e3c0166c41bd9ae2eef49b4e5b9bdcb0671ecba306",
+        "width": 720,
+        "height": 720
+      },
+      "ios_bundle": {
+        "video": {
+          "bytes": 190373,
+          "sha256": "e14afa66d1c94f2274b2a2b2181d64f420725a1d413fc3c8411a3fe1b9d1f941",
+          "width": 480,
+          "height": 480,
+          "codec": "h264",
+          "pixel_format": "yuv420p",
+          "fps": 30,
+          "frames": 122,
+          "duration_ms": 4066,
+          "audio_tracks": 0
+        },
+        "poster": {
+          "bytes": 274464,
+          "sha256": "17e9f2eb55e449a035a791148867e82275c0149e28bfeae3464d804e5616fe9a",
+          "width": 480,
+          "height": 480
+        }
+      }
+    },
+    {
+      "file": "lio-searching.mp4",
+      "still": "lio-searching-still.png",
+      "state": "searching",
+      "label_zh": "查攻略",
+      "action_zh": "双手捧书低头翻阅后抬头回正",
+      "video": {
+        "bytes": 583383,
+        "sha256": "45d530bf3ebbdf4dd5bf9edf4d450edf8d9239f4501e221c2f27e8f7c5a90e6b",
+        "width": 720,
+        "height": 720,
+        "codec": "h264",
+        "pixel_format": "yuv420p",
+        "fps": 30,
+        "frames": 121,
+        "duration_ms": 4033,
+        "audio_tracks": 0
+      },
+      "poster": {
+        "bytes": 574415,
+        "sha256": "c2ff111aa889680b03a61a09d980cd50fc6091610f78f9879afd680785fda031",
+        "width": 720,
+        "height": 720
+      },
+      "ios_bundle": {
+        "video": {
+          "bytes": 215524,
+          "sha256": "f64d5b9eaf1ce96edaed3a6a13771870a48914dbf30c257444ac841ba47363aa",
+          "width": 480,
+          "height": 480,
+          "codec": "h264",
+          "pixel_format": "yuv420p",
+          "fps": 30,
+          "frames": 121,
+          "duration_ms": 4033,
+          "audio_tracks": 0
+        },
+        "poster": {
+          "bytes": 275632,
+          "sha256": "d0d8fe386c5e3f6c152b86e0f850272dd4a4acafd5f7425599cedf2db4021490",
+          "width": 480,
+          "height": 480
+        }
+      }
+    },
+    {
+      "file": "lio-speaking.mp4",
+      "still": "lio-speaking-still.png",
+      "state": "speaking",
+      "label_zh": "说话",
+      "action_zh": "神态生动、开口回应并轻点示意后回正",
+      "video": {
+        "bytes": 631861,
+        "sha256": "9a1fff0a81f61dca7d00967bea0b3584c565f0cb343fa5fc7381d94173f997bf",
+        "width": 720,
+        "height": 720,
+        "codec": "h264",
+        "pixel_format": "yuv420p",
+        "fps": 30,
+        "frames": 121,
+        "duration_ms": 4033,
+        "audio_tracks": 0
+      },
+      "poster": {
+        "bytes": 580566,
+        "sha256": "26866c7535b9909ed009e76799c4a2f1a87be86f05f53c5596a9a6031c2caea5",
+        "width": 720,
+        "height": 720
+      },
+      "ios_bundle": {
+        "video": {
+          "bytes": 236000,
+          "sha256": "36e9a5b0ee33cdc2164532082f737ae2fc129b456fee064486f6978495bf10af",
+          "width": 480,
+          "height": 480,
+          "codec": "h264",
+          "pixel_format": "yuv420p",
+          "fps": 30,
+          "frames": 121,
+          "duration_ms": 4033,
+          "audio_tracks": 0
+        },
+        "poster": {
+          "bytes": 275332,
+          "sha256": "03877e7bb7d4cacc24fa6c12f4466ecc3d8fd8edbea19406f4ca6d775f23dbdf",
+          "width": 480,
+          "height": 480
+        }
+      }
+    }
+  ]
+}
