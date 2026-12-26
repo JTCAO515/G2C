@@ -535,6 +535,10 @@ class TurnTelemetryTracker:
             )
 
 
+# Canonical alias referenced by Spec §5 & Build 109 Phase 3-B wiring
+TurnLatencyTracker = TurnTelemetryTracker
+
+
 # ---------------------------------------------------------------------------
 # Complete-Denominator Quantiles & Threshold Gate (Spec §5)
 # ---------------------------------------------------------------------------

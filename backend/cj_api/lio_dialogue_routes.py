@@ -21,7 +21,7 @@ from .lio_memory_prompt import PROMPT_EFFECT
 from cj_memory.titles import USED_EFFECT, parse_used
 from cj_message.lio_entities import ENTITIES_EFFECT
 
-from .local_lio_planning import ITINERARY_PREVIEW_VERSION,read_itinerary_preview
+from .lio_itinerary_preview import ITINERARY_PREVIEW_VERSION, read_itinerary_preview
 from .lio_weather import CITY_EFFECT,reference as city_weather_reference
 from .lio_harness import cards as harness_cards
 from .history_routes import _query
@@ -379,10 +379,11 @@ def _timeline(boundary, resolve_runs, trip_cards, memory_cards, token, conversat
                 trip = None
                 if state is not None:
                     if calendar:
-                        from .local_lio_calendar import DATE_ATTEMPT
+                        # Pure read-only effect marker matching local_lio_calendar.DATE_ATTEMPT (zero legacy import).
+                        date_attempt_effect = 'lio_calendar_date_attempt'
                         if EDIT_BOUND_EFFECT in state.effects or BOUND_EFFECT in state.effects:
                             trip=trip_cards.read(token,binding,edit=EDIT_BOUND_EFFECT in state.effects,
-                                                 protocol=item.protocol,conversion=DATE_ATTEMPT in state.effects)
+                                                 protocol=item.protocol,conversion=date_attempt_effect in state.effects)
                     elif EDIT_BOUND_EFFECT in state.effects:
                         trip = trip_cards.read(token, binding, edit=True)
                     elif BOUND_EFFECT in state.effects:

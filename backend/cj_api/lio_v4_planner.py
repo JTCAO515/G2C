@@ -38,12 +38,13 @@ from hashlib import sha256
 import json
 import math
 from pathlib import Path
+import posixpath
 import re
 import threading
 import time
 from typing import Any, Callable, Iterable, Literal, Mapping, Protocol, Sequence
 import unicodedata
-from urllib.parse import parse_qsl, unquote_plus, urlparse
+from urllib.parse import parse_qsl, unquote, unquote_plus, urlparse
 from uuid import uuid4
 
 from cj_api.lio_harness import streaming as harness_streaming
@@ -374,6 +375,46 @@ def _hardened_url_has_affiliate_or_sniping(url: str) -> bool:
     return any(marker in decoded for marker in _HARDENED_SNIPING_MARKERS)
 
 
+def _normalize_shared_host_path(raw_path: str) -> str | None:
+    """Decode & normalize a URL path for shared-host prefix checks; return None on traversal or backslash."""
+    raw = raw_path or '/'
+    if '\\' in raw or '%5c' in raw.casefold():
+        return None
+    decoded = unquote(raw)
+    if '\\' in decoded or '\x00' in decoded:
+        return None
+    segments = [seg for seg in decoded.split('/') if seg]
+    if any(seg == '..' for seg in segments):
+        return None
+    normalized = posixpath.normpath('/' + '/'.join(segments))
+    if not normalized.startswith('/'):
+        normalized = '/' + normalized
+    return normalized.casefold()
+
+
+def _shared_host_path_allowed(
+    raw_path: str,
+    chost: str,
+    official_url_prefixes: Sequence[tuple[str, str]],
+) -> bool:
+    c_norm = _normalize_shared_host_path(raw_path)
+    if c_norm is None:
+        return False
+    chost_cf = chost.casefold()
+    for p_host, p_path in official_url_prefixes:
+        if chost_cf != (p_host or '').casefold():
+            continue
+        p_norm = _normalize_shared_host_path(p_path)
+        if p_norm is None:
+            continue
+        if p_norm == '/':
+            if c_norm.startswith('/'):
+                return True
+        elif c_norm == p_norm or c_norm.startswith(p_norm.rstrip('/') + '/'):
+            return True
+    return False
+
+
 def _hardened_candidate_has_sniping_or_proxy(candidate: VenueChannelCandidate) -> bool:
     if candidate.offers_sniping or candidate.offers_proxy_pay:
         return True
@@ -461,6 +502,11 @@ class HardenedOfficialNeutralityGate(OfficialExclusiveNeutralityGate):
             kept: list[VenueChannelCandidate] = []
             blocked: list[tuple[str, str]] = []
             for cand in candidates:
+                try:
+                    urlparse(cand.url)
+                except ValueError:
+                    blocked.append((cand.provider_id, 'MALFORMED_URL_BLOCKED'))
+                    continue
                 if _hardened_candidate_has_sniping_or_proxy(cand):
                     blocked.append((cand.provider_id, 'FORBIDDEN_SNIPING_OR_PROXY_PAY'))
                 else:
@@ -476,7 +522,11 @@ class HardenedOfficialNeutralityGate(OfficialExclusiveNeutralityGate):
 
         blocked_list: list[tuple[str, str]] = []
         for cand in candidates:
-            parsed = urlparse(cand.url)
+            try:
+                parsed = urlparse(cand.url)
+            except ValueError:
+                blocked_list.append((cand.provider_id, 'MALFORMED_URL_BLOCKED'))
+                continue
             chost = (parsed.hostname or '').casefold()
             if chost.startswith('www.'):
                 chost = chost[4:]
@@ -495,8 +545,9 @@ class HardenedOfficialNeutralityGate(OfficialExclusiveNeutralityGate):
             elif chost not in venue.allowed_official_hosts:
                 blocked_list.append((cand.provider_id, 'NON_OFFICIAL_HOST_BLOCKED'))
             elif chost in _HARDENED_SHARED_HOSTS or chost not in venue.exclusive_hosts:
-                # Shared government/museum hosts MUST match exact official URL path prefix!
-                if not any(chost == p_host and cpath.startswith(p_path) for p_host, p_path in venue.official_url_prefixes):
+                # Shared government/museum hosts MUST match normalized path-segment boundary
+                # (blocks sibling prefixes like `/visit-east-agent`, `..` traversal, `%2e%2e`, and `\`).
+                if not _shared_host_path_allowed(parsed.path or '/', chost, venue.official_url_prefixes):
                     blocked_list.append((cand.provider_id, 'NON_OFFICIAL_SHARED_HOST_PATH_BLOCKED'))
 
         official_only = VenueChannelCandidate(
@@ -3181,7 +3232,7 @@ class DualTrackPlanner:
     def execute_and_emit_to_turn(
         self,
         *,
-        engine: V4TurnEngine,
+        engine: Any,
         scope: str,
         turn_id: str,
         request: DualTrackPlanRequest,
@@ -3191,18 +3242,21 @@ class DualTrackPlanner:
         provenance_complete: bool = True,
         require_epoch_match: bool = False,
         expected_epoch: int | None = None,
+        telemetry: TurnTelemetryTracker | None = None,
     ) -> tuple[DualTrackPlanResult, list[StoredTurnEvent]]:
-        """Execute dual-track planning and bridge strictly verified output into `V4TurnEngine`.
+        """Execute dual-track planning and bridge strictly verified output into `V4TurnEngine` or `PgV4TurnStore`.
 
-        P1-1 boundary guarantees:
+        P1-1 / Phase 3-B boundary guarantees:
+        - Compatible with both in-memory `V4TurnEngine` and PG17-backed `PgV4TurnStore`.
         - Optional honest `status` event is emitted BEFORE planning (never counts toward `T_useful`).
-        - Records `T_useful` on `tracker` ONLY after `V4TurnEngine` genuinely commits a non-fenced,
+        - Records `T_useful` on `tracker` ONLY after the turn store genuinely commits a non-fenced,
           non-tombstone `verified_block` (`provenance_complete=True` & zero denied-root hits).
         - On `DispatchBlockedError` or ANY emission failure, guarantees a fallback terminal `'stop'`
-          so the turn NEVER remains dangling with `terminal=False`, and returns a fail-closed result.
+          carrying `execution_version='v4_harness'`, `fallback_to_legacy=False`, `supplier_switched=False`
+          so the turn NEVER remains dangling with `terminal=False` and NEVER falls back to legacy chains.
         """
         track = self.select_track(request)
-        tracker = TurnTelemetryTracker(
+        tracker = telemetry or TurnTelemetryTracker(
             turn_id=turn_id,
             region=request.region,
             intent='tier1_plan' if track == 'tier1_curated' else 'tier2_long_tail',
@@ -3210,8 +3264,27 @@ class DualTrackPlanner:
             mono_ns_clock=self._mono_ns_clock,
         )
         emitted: list[StoredTurnEvent] = []
-        item_roots = frozenset(item_root_ids)
-        rank_roots = frozenset(rank_root_ids)
+        item_roots = frozenset(str(r) for r in item_root_ids)
+        rank_roots = frozenset(str(r) for r in rank_root_ids)
+
+        def _read_fence_denied_roots() -> frozenset[str]:
+            all_roots = (*item_roots, *rank_roots)
+            read_fn = getattr(engine, 'read_fence_snapshot', None)
+            if callable(read_fn):
+                try:
+                    snap = read_fn(scope, check_roots=all_roots)
+                except TypeError:
+                    snap = read_fn(scope)
+                return frozenset(getattr(snap, 'denied_roots', ()))
+            fence_obj = getattr(engine, 'fence', None)
+            if fence_obj is not None and callable(getattr(fence_obj, 'snapshot', None)):
+                snap = fence_obj.snapshot(scope)
+                return frozenset(getattr(snap, 'denied_roots', ()))
+            fetch_fn = getattr(engine, 'fetch_current_fence_state', None)
+            if callable(fetch_fn):
+                st = fetch_fn(scope, check_roots=all_roots)
+                return frozenset(getattr(st, 'denied_root_ids', ()))
+            return frozenset()
 
         def _fallback_stop_turn(reason_code: str, detail: str) -> None:
             try:
@@ -3221,10 +3294,14 @@ class DualTrackPlanner:
                     'stop',
                     {
                         'outcome': 'dispatch_blocked',
+                        'execution_version': 'v4_harness',
+                        'fallback_to_legacy': False,
+                        'supplier_switched': False,
                         'verified': False,
                         'verified_block_count': 0,
                         'violation_codes': [reason_code],
                         'detail': detail,
+                        'preserved_capabilities': ['read', 'help', 'receipt', 'erasure'],
                     },
                     require_epoch_match=False,
                 )
@@ -3260,26 +3337,30 @@ class DualTrackPlanner:
                     tracker=tracker,
                     defer_telemetry_emit=True,
                 )
-                engine.record_timing_segments(
-                    scope, turn_id, t_model_ms=failed.telemetry.t_model_ms, segments=failed.telemetry.to_v4_turn_segments()
-                )
+                try:
+                    engine.record_timing_segments(
+                        scope, turn_id, t_model_ms=failed.telemetry.t_model_ms, segments=failed.telemetry.to_v4_turn_segments()
+                    )
+                except Exception:
+                    pass
                 return failed, emitted
 
         scoped_req = replace(request, scope=scope)
         result = self.plan(scoped_req, telemetry=tracker, _defer_telemetry_emit=True)
 
         try:
-            new_events = engine.emit_verified_plan_result(
-                scope,
-                turn_id,
-                result,
-                item_root_ids=item_roots,
-                rank_root_ids=rank_roots,
-                provenance_complete=provenance_complete,
-                require_epoch_match=require_epoch_match,
-                expected_epoch=expected_epoch,
-                finalize=True,
-            )
+            with tracker.segment('commit'):
+                new_events = engine.emit_verified_plan_result(
+                    scope,
+                    turn_id,
+                    result,
+                    item_root_ids=item_roots,
+                    rank_root_ids=rank_roots,
+                    provenance_complete=provenance_complete,
+                    require_epoch_match=require_epoch_match,
+                    expected_epoch=expected_epoch,
+                    finalize=True,
+                )
             emitted.extend(new_events)
         except (DispatchBlockedError, Exception) as exc:
             _fallback_stop_turn('DISPATCH_BLOCKED', str(exc))
@@ -3294,29 +3375,38 @@ class DualTrackPlanner:
                 compact_vector=result.compact_vector,
                 defer_telemetry_emit=True,
             )
-            engine.record_timing_segments(
-                scope, turn_id, t_model_ms=failed.telemetry.t_model_ms, segments=failed.telemetry.to_v4_turn_segments()
-            )
+            try:
+                engine.record_timing_segments(
+                    scope, turn_id, t_model_ms=failed.telemetry.t_model_ms, segments=failed.telemetry.to_v4_turn_segments()
+                )
+            except Exception:
+                pass
             return failed, emitted
 
-        # Reconcile tracker milestones strictly with what V4TurnEngine actually accepted under the live fence!
-        snap = engine.fence.snapshot(scope)
-        fenced_now = (
-            not provenance_complete
-            or bool(item_roots & snap.denied_roots)
-            or bool(rank_roots & snap.denied_roots)
-        )
+        # Reconcile tracker milestones strictly with what the turn store actually accepted under the live fence!
+        denied_roots = _read_fence_denied_roots()
         useful_committed = False
         for ev in new_events:
             if ev.event_type == 'verified_block':
-                if fenced_now:
-                    tracker.record_event('verified_block', verified=True, tombstone=True, provenance_complete=provenance_complete)
+                ev_items = frozenset(getattr(ev, 'item_root_ids', ())) | item_roots
+                ev_ranks = frozenset(getattr(ev, 'rank_root_ids', ())) | rank_roots
+                ev_complete = bool(provenance_complete and getattr(ev, 'provenance_complete', True))
+                ev_fenced = (
+                    not ev_complete
+                    or bool(ev_items & denied_roots)
+                    or bool(ev_ranks & denied_roots)
+                )
+                if ev_fenced:
+                    tracker.record_event('verified_block', verified=True, tombstone=True, provenance_complete=ev_complete)
                 else:
                     title_text = result.rendered.title if result.rendered is not None else 'verified_plan'
                     if tracker.record_event('verified_block', verified=True, tombstone=False, provenance_complete=True, text=title_text):
                         useful_committed = True
             elif ev.event_type in ('end', 'stop'):
                 tracker.record_event(ev.event_type, verified=(ev.event_type == 'end'))
+
+        if any(ev.event_type == 'stop' for ev in new_events):
+            useful_committed = False
 
         final_record = tracker.finalize(outcome='verified' if useful_committed else 'verification_failed')
         if result.verified and not useful_committed:
@@ -3333,10 +3423,13 @@ class DualTrackPlanner:
         else:
             result = replace(result, telemetry=final_record)
 
-        engine.record_timing_segments(
-            scope,
-            turn_id,
-            t_model_ms=result.telemetry.t_model_ms,
-            segments=result.telemetry.to_v4_turn_segments(),
-        )
+        try:
+            engine.record_timing_segments(
+                scope,
+                turn_id,
+                t_model_ms=result.telemetry.t_model_ms,
+                segments=result.telemetry.to_v4_turn_segments(),
+            )
+        except Exception:
+            pass
         return result, emitted
