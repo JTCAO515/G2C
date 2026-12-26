@@ -1068,43 +1068,56 @@ class HarnessDispatch:
         run, result = self._new_chain(worker, binding, state, text, original)
         return None if result is None else run.state
 
+    def _fail_closed_no_legacy(self, run, text, original, *, reason):
+        """Spec §6.2 / Case #26: emit fail-closed reply without ever falling back to retired legacy planning."""
+        from cj_message.lio_context_given import clear_notes
+        clear_notes(run.binding.run_id)
+        lock = getattr(self, '_counters_lock', None)
+        if lock is not None:
+            with lock:
+                self._fallback_blocked_count += 1
+        lang = 'zh' if _effective_locale(text, getattr(original, 'locale', 'zh')) == 'zh' else 'en'
+        fail_text = _V4_FAIL_CLOSED_FALLBACK_TEXT[lang]
+        fail_trace = dict(
+            execution_version='v4_harness',
+            outcome='fail_closed',
+            reason=reason,
+            fallback_to_legacy=False,
+            supplier_switched=False,
+            preserved_capabilities=['read', 'help', 'receipt', 'erasure'],
+            legacy_planning_entry_count=self.legacy_planning_entry_count,
+            v4_harness_entry_count=self.v4_harness_entry_count,
+        )
+        trace_port = self._trace if self._trace is not None else TraceStore(run.binding)
+        if trace_port is not None:
+            trace_port.record(fail_trace)
+        run.event('text_delta', fail_text)
+        run.event('completed')
+        self._log(run.binding, 'fail_closed:' + reason, None)
+        return run.state
+
     def execute(self, worker, binding, state, text, original):
+        no_legacy = self._no_legacy_fallback_active()
+        lock = getattr(self, '_counters_lock', None)
         if not self._enabled(binding.scope):
-            lock = getattr(self, '_counters_lock', None)
+            if no_legacy:
+                if lock is not None:
+                    with lock:
+                        self._v4_harness_entry_count += 1
+                return self._fail_closed_no_legacy(
+                    _Run(worker, binding, state), text, original, reason='harness_disabled_no_legacy_fallback'
+                )
             if lock is not None:
                 with lock:
                     self._legacy_planning_entry_count += 1
             return self._old.execute(worker, binding, state, text, original)
-        lock = getattr(self, '_counters_lock', None)
         if lock is not None:
             with lock:
                 self._v4_harness_entry_count += 1
-        no_legacy = self._no_legacy_fallback_active()
         run, result = self._new_chain(worker, binding, state, text, original)
         if result is None:
             if no_legacy:
-                # Spec §6.2 / Case #26: new v4 RUNs NEVER fall back to retired local_lio_planning / local_lio_national.
-                if lock is not None:
-                    with lock:
-                        self._fallback_blocked_count += 1
-                lang = 'zh' if _effective_locale(text, getattr(original, 'locale', 'zh')) == 'zh' else 'en'
-                fail_text = _V4_FAIL_CLOSED_FALLBACK_TEXT[lang]
-                fail_trace = dict(
-                    execution_version='v4_harness',
-                    outcome='fail_closed',
-                    fallback_to_legacy=False,
-                    supplier_switched=False,
-                    preserved_capabilities=['read', 'help', 'receipt', 'erasure'],
-                    legacy_planning_entry_count=self.legacy_planning_entry_count,
-                    v4_harness_entry_count=self.v4_harness_entry_count,
-                )
-                trace_port = self._trace if self._trace is not None else TraceStore(binding)
-                if trace_port is not None:
-                    trace_port.record(fail_trace)
-                run.event('text_delta', fail_text)
-                run.event('completed')
-                self._log(binding, 'fail_closed:no_legacy_fallback', None)
-                return run.state
+                return self._fail_closed_no_legacy(run, text, original, reason='no_legacy_fallback')
             if lock is not None:
                 with lock:
                     self._legacy_planning_entry_count += 1
@@ -1291,13 +1304,14 @@ class HarnessDispatch:
                 if not cached_classify:
                     cached_classify.append(classify_port(req, st))
                 return cached_classify[0]
+        no_legacy_active = self._no_legacy_fallback_active()
         # Routed once here, by rules first (zero extra latency); classify runs only on misses or opted-in ambiguity.
         trip_edit = editable if trip_edit_enabled() else None
         route = route_intent(request, state, safety_gate(request, state), classify=turn_classify,
                              memory_intent=turn_memory_intent,
                              trip_edit=trip_edit and _editable_on_turn_gate,
                              classify_ambiguous=classify_ambiguous,
-                             v4_no_legacy_fallback=self._no_legacy_fallback_active())
+                             v4_no_legacy_fallback=no_legacy_active)
         channel = route.intent.channel
         if channel == 'legacy' or channel == 'program' and route.intent.key not in programs:
             if mixed_erasure is not None:
@@ -1401,7 +1415,8 @@ class HarnessDispatch:
                       trace=self._trace if self._trace is not None else TraceStore(binding),
                       programs=self._programs, memory_intent=turn_memory_intent, shows_cards=True,
                       memory_prose=turn_prose, trip_in_dynamic_tail=getattr(self, '_trip_in_dynamic_tail', True),
-                      scope_epoch=scope_epoch)
+                      scope_epoch=scope_epoch,
+                      v4_no_legacy_fallback=no_legacy_active)
         result = handle_turn(request, ports)
         if not result.handled:
             # Only a program that could not answer gets here, and it has begun nothing (the city is not looked up for it).

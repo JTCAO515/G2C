@@ -96,3 +96,5 @@ class Ports:
     trip_in_dynamic_tail: bool = False
     # v3 cross-review: optional memory scope epoch bound into context.prefix_key() for erasure/withdrawal invalidation.
     scope_epoch: int | None = None
+    # Build 109 Phase 3-B (#2969, Spec §6.2): explicit per-turn v4 no-legacy-fallback flag propagated from host to handle_turn.
+    v4_no_legacy_fallback: bool | None = None

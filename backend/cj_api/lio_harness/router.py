@@ -233,6 +233,8 @@ def route_intent(request, state, gate, *, classify=None, memory_intent=None, tri
         entry_table['trip_edit'] = TRIP_EDIT
     if request.entry is not None and request.entry in entry_table and entry_table[request.entry].channel not in ('fixed', 'fixed_only'):
         target = entry_table[request.entry]
+        if target is TRIP_EDIT and (trip_edit is None or not trip_edit(request, state, gate)):
+            return route(HARNESS_TRIP_BY_KEY[trip_plan_route_key(request.text)], 'entry')
         if no_legacy and target.channel == 'legacy':
             return route(_select_v4_planning_intent(request, state, gate, trip_edit=trip_edit), 'entry',
                          blocked_legacy_fallback=True)

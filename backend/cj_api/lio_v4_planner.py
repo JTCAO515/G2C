@@ -38,12 +38,13 @@ from hashlib import sha256
 import json
 import math
 from pathlib import Path
+import posixpath
 import re
 import threading
 import time
 from typing import Any, Callable, Iterable, Literal, Mapping, Protocol, Sequence
 import unicodedata
-from urllib.parse import parse_qsl, unquote_plus, urlparse
+from urllib.parse import parse_qsl, unquote, unquote_plus, urlparse
 from uuid import uuid4
 
 from cj_api.lio_harness import streaming as harness_streaming
@@ -374,6 +375,46 @@ def _hardened_url_has_affiliate_or_sniping(url: str) -> bool:
     return any(marker in decoded for marker in _HARDENED_SNIPING_MARKERS)
 
 
+def _normalize_shared_host_path(raw_path: str) -> str | None:
+    """Decode & normalize a URL path for shared-host prefix checks; return None on traversal or backslash."""
+    raw = raw_path or '/'
+    if '\\' in raw or '%5c' in raw.casefold():
+        return None
+    decoded = unquote(raw)
+    if '\\' in decoded or '\x00' in decoded:
+        return None
+    segments = [seg for seg in decoded.split('/') if seg]
+    if any(seg == '..' for seg in segments):
+        return None
+    normalized = posixpath.normpath('/' + '/'.join(segments))
+    if not normalized.startswith('/'):
+        normalized = '/' + normalized
+    return normalized.casefold()
+
+
+def _shared_host_path_allowed(
+    raw_path: str,
+    chost: str,
+    official_url_prefixes: Sequence[tuple[str, str]],
+) -> bool:
+    c_norm = _normalize_shared_host_path(raw_path)
+    if c_norm is None:
+        return False
+    chost_cf = chost.casefold()
+    for p_host, p_path in official_url_prefixes:
+        if chost_cf != (p_host or '').casefold():
+            continue
+        p_norm = _normalize_shared_host_path(p_path)
+        if p_norm is None:
+            continue
+        if p_norm == '/':
+            if c_norm.startswith('/'):
+                return True
+        elif c_norm == p_norm or c_norm.startswith(p_norm.rstrip('/') + '/'):
+            return True
+    return False
+
+
 def _hardened_candidate_has_sniping_or_proxy(candidate: VenueChannelCandidate) -> bool:
     if candidate.offers_sniping or candidate.offers_proxy_pay:
         return True
@@ -504,12 +545,9 @@ class HardenedOfficialNeutralityGate(OfficialExclusiveNeutralityGate):
             elif chost not in venue.allowed_official_hosts:
                 blocked_list.append((cand.provider_id, 'NON_OFFICIAL_HOST_BLOCKED'))
             elif chost in _HARDENED_SHARED_HOSTS or chost not in venue.exclusive_hosts:
-                # Shared government/museum hosts MUST match exact path-segment boundary
-                # (blocks sibling prefix spoofing such as `/visit-east-agent` against `/visit-east`).
-                if not any(
-                    chost == p_host and (cpath == p_path or cpath.startswith(p_path.rstrip('/') + '/'))
-                    for p_host, p_path in venue.official_url_prefixes
-                ):
+                # Shared government/museum hosts MUST match normalized path-segment boundary
+                # (blocks sibling prefixes like `/visit-east-agent`, `..` traversal, `%2e%2e`, and `\`).
+                if not _shared_host_path_allowed(parsed.path or '/', chost, venue.official_url_prefixes):
                     blocked_list.append((cand.provider_id, 'NON_OFFICIAL_SHARED_HOST_PATH_BLOCKED'))
 
         official_only = VenueChannelCandidate(
@@ -3230,9 +3268,13 @@ class DualTrackPlanner:
         rank_roots = frozenset(str(r) for r in rank_root_ids)
 
         def _read_fence_denied_roots() -> frozenset[str]:
+            all_roots = (*item_roots, *rank_roots)
             read_fn = getattr(engine, 'read_fence_snapshot', None)
             if callable(read_fn):
-                snap = read_fn(scope)
+                try:
+                    snap = read_fn(scope, check_roots=all_roots)
+                except TypeError:
+                    snap = read_fn(scope)
                 return frozenset(getattr(snap, 'denied_roots', ()))
             fence_obj = getattr(engine, 'fence', None)
             if fence_obj is not None and callable(getattr(fence_obj, 'snapshot', None)):
@@ -3240,7 +3282,7 @@ class DualTrackPlanner:
                 return frozenset(getattr(snap, 'denied_roots', ()))
             fetch_fn = getattr(engine, 'fetch_current_fence_state', None)
             if callable(fetch_fn):
-                st = fetch_fn(scope, check_roots=(*item_roots, *rank_roots))
+                st = fetch_fn(scope, check_roots=all_roots)
                 return frozenset(getattr(st, 'denied_root_ids', ()))
             return frozenset()
 
@@ -3362,6 +3404,9 @@ class DualTrackPlanner:
                         useful_committed = True
             elif ev.event_type in ('end', 'stop'):
                 tracker.record_event(ev.event_type, verified=(ev.event_type == 'end'))
+
+        if any(ev.event_type == 'stop' for ev in new_events):
+            useful_committed = False
 
         final_record = tracker.finalize(outcome='verified' if useful_committed else 'verification_failed')
         if result.verified and not useful_committed:

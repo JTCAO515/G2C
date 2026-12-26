@@ -1807,7 +1807,111 @@ def _main() -> None:
             assert [e['event_type'] for e in r_fail_ev.json()['events']] == ['status', 'stop']
             assert r_fail_ev.json()['timing']['verified_block_count'] == 0
             assert r_fail_ev.json()['timing']['t_useful_ms'] is None
-            print('PASS 10: [R2 P2-3] >1024 batched revoke_roots + [Phase 3-B] DualTrackPlanner/V4ExecutionBridge PG17 E2E OK')
+
+            # 10d. [R1 P2-2] list_decision_slots with >1,024 extra_denied_roots blocks tail root #1250 on PG17
+            extra_list_id = uuid.uuid4()
+            extra_roots_1250 = [f'pg-extra-denied-slot-{i:04d}' for i in range(1250)]
+            extra_tail = extra_roots_1250[-1]
+            store.put_decision_slots(
+                USER_U,
+                extra_list_id,
+                [
+                    DecisionSlotInput(1, {'venue': 'Extra-Tail-1250'}, item_root_ids=(extra_tail,)),
+                    DecisionSlotInput(2, {'venue': 'Extra-Safe-Slot'}, item_root_ids=('pg-extra-safe-only',)),
+                ],
+            )
+            slots_with_extra = store.list_decision_slots(USER_U, extra_list_id, extra_denied_roots=extra_roots_1250)
+            assert slots_with_extra[0].ordinal == 1 and slots_with_extra[0].tombstone is True and slots_with_extra[0].payload is None
+            assert slots_with_extra[1].ordinal == 2 and slots_with_extra[1].visible is True and slots_with_extra[1].payload == {'venue': 'Extra-Safe-Slot'}
+
+            # 10e. [R1 P1-2] 0044 cj_memory_erasure_fence hit via read_fence_snapshot(check_roots=...) & emit_verified_plan_result -> 'stop' (NOT 'end')
+            root_0044_p12 = 'pg-0044-fenced-p12-root'
+            with owner() as conn:
+                conn.execute(
+                    "INSERT INTO public.cj_memory_erasure_fence(scope_digest, kind, reference_sha256) "
+                    "VALUES (%s, 'item', %s)",
+                    (_h(USER_U), _h(root_0044_p12)),
+                )
+                conn.commit()
+            snap_0044_p12 = store.read_fence_snapshot(USER_U, check_roots=(root_0044_p12,))
+            assert root_0044_p12 in snap_0044_p12.denied_roots, snap_0044_p12.denied_roots
+            r_0044_turn = client.post(
+                '/v2/turns',
+                json=dict(
+                    base_body,
+                    request_id='req-p3b-0044-p12-stop',
+                    episode_id='ep_p3b_0044_p12',
+                    view={'device_alias': 'ios-p3b', 'view_id': 'v3b', 'revision': 3},
+                    memory_epoch=live_epoch_now,
+                ),
+                headers=auth_hdr(SUB_U),
+            )
+            assert r_0044_turn.status_code == 200, r_0044_turn.text
+            tid_0044_p12 = r_0044_turn.json()['turn_id']
+            emitted_0044 = store.emit_verified_plan_result(
+                USER_U,
+                tid_0044_p12,
+                val_ok,
+                item_root_ids=(root_0044_p12,),
+                require_epoch_match=False,
+            )
+            assert [e.event_type for e in emitted_0044] == ['stop'], emitted_0044
+            rep_0044 = client.get(f'/v2/turns/{tid_0044_p12}/events?after_seq=0', headers=auth_hdr(SUB_U)).json()
+            assert [e['event_type'] for e in rep_0044['events']] == ['stop']
+            assert rep_0044['timing']['verified_block_count'] == 0
+            assert rep_0044['timing']['t_useful_ms'] is None
+
+            # 10f. [R1 P0-2] Cross-bridge-instance replay & post-revocation replay zero cached PII on PG17
+            fresh_bridge = V4ExecutionBridge(planner=DualTrackPlanner())
+            created_fresh, outcome_fresh = fresh_bridge.create_and_execute_plan_turn(
+                store,
+                USER_U,
+                req_p3b_ok,
+                prompt_text='帮我规划广州两天轻松行程',
+                legacy_planning_open=True,
+                days_per_leg=2,
+            )
+            assert created_fresh.idempotent_replay is True
+            assert outcome_fresh.duplicate_billing_prevented is True
+            assert outcome_fresh.verified is True
+            assert outcome_fresh.plan_result is None
+            assert fresh_bridge.v4_harness_entry_count == 0
+
+            secret_pg_root = 'pg-p02-secret-replay-root'
+            req_p02_pg = TurnCreateRequest(
+                request_id='req-p3b-p02-secret-pg',
+                episode_id='ep_p3b_p02_secret',
+                journey_id=None,
+                mode='preview',
+                view=ViewGenerationInput(device_alias='ios-p3b', view_id='v3b', revision=4),
+                legs=[FocusLegInput(leg_no=1, city_key='CN_440100')],
+                memory_epoch=live_epoch_now,
+                locale='zh',
+                input_ref='pg_p02_secret',
+            )
+            _c_sec_pg, out_sec_pg = store.create_and_execute_plan_turn(
+                USER_U,
+                req_p02_pg,
+                prompt_text='帮我规划广州两天行程',
+                item_root_ids=(secret_pg_root,),
+                days_per_leg=2,
+            )
+            assert out_sec_pg.verified is True and out_sec_pg.plan_result is not None
+            store.revoke_roots(USER_U, (secret_pg_root,), reason='memory_erasure')
+            _c_sec_rep, out_sec_rep = store.create_and_execute_plan_turn(
+                USER_U,
+                req_p02_pg,
+                prompt_text='帮我规划广州两天行程',
+                item_root_ids=(secret_pg_root,),
+                days_per_leg=2,
+            )
+            assert out_sec_rep.verified is False
+            assert out_sec_rep.verified_block_count == 0
+            assert out_sec_rep.plan_result is None
+            assert out_sec_rep.error_code == 'FENCED_ON_REPLAY'
+            assert out_sec_rep.telemetry.t_useful_ms is None
+            assert '北京路' not in repr(out_sec_rep)
+            print('PASS 10: [R2 P2-3] >1024 batched revoke_roots + [Phase 3-B & R1] DualTrackPlanner/V4ExecutionBridge/0044/replay PG17 E2E OK')
         finally:
             shared_pool.close()
             concurrent_pool.close()

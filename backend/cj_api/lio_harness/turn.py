@@ -96,7 +96,8 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     gate = safety_gate(request, state, profile)
     route = route_intent(request, state, gate, classify=ports.classify, memory_intent=ports.memory_intent,
                          trip_edit=ports.trip_edit,
-                         classify_ambiguous=bool(getattr(ports, 'classify_ambiguous', False)))
+                         classify_ambiguous=bool(getattr(ports, 'classify_ambiguous', False)),
+                         v4_no_legacy_fallback=getattr(ports, 'v4_no_legacy_fallback', None))
     trace = dict(_trace(request, gate, route), stretch=None if state.stretch is None else state.stretch.as_trace())
     visual_in = getattr(request, 'visual_input', None)
     policy = streaming_policy(route, state, gate=gate, visual_input=visual_in)

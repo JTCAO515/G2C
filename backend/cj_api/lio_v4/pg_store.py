@@ -502,9 +502,14 @@ class PgV4TurnStore:
         """Inject a `V4ExecutionBridge` orchestrating dual-track planning & `T_useful` telemetry."""
         self._execution_bridge = bridge
 
-    def read_fence_snapshot(self, message_scope: str) -> FenceSnapshot:
-        """Read current live PG17 fence snapshot (common protocol shared with `V4TurnEngine`)."""
-        state = self.fetch_current_fence_state(message_scope)
+    def read_fence_snapshot(
+        self,
+        message_scope: str,
+        *,
+        check_roots: Iterable[str | uuid.UUID] = (),
+    ) -> FenceSnapshot:
+        """Read current live PG17 fence snapshot including 0044 erasure checks for `check_roots`."""
+        state = self.fetch_current_fence_state(message_scope, check_roots=check_roots)
         return FenceSnapshot(
             scope=message_scope,
             memory_epoch=state.memory_epoch_state.epoch,
@@ -1445,7 +1450,7 @@ class PgV4TurnStore:
     ) -> list[DecisionSlotView]:
         """Read decision slots with PG fail-closed visibility & tombstones (never renumbering ordinals)."""
         list_uuid = coerce_v4_uuid(list_id)
-        extra_uuids, _ = _coerce_root_uuids(extra_denied_roots)
+        extra_uuids = _coerce_all_root_uuids(extra_denied_roots)
         with self._shared_gate(message_scope):
             with self._scoped_tx(message_scope, read_only=True) as (_conn, cur, _msg_sc, trip_sc):
                 rows = cur.execute(
@@ -2320,9 +2325,51 @@ class PgV4TurnStore:
         expected_epoch: int | None = None,
         finalize: bool = True,
     ) -> list[StoredTurnEvent]:
-        """Bridge whole-plan `VERIFY_BEFORE_EMIT` validation into PG-backed turn events (#24)."""
+        """Bridge whole-plan `VERIFY_BEFORE_EMIT` validation into PG-backed turn events with fail-closed fence checks (#24)."""
         emitted: list[StoredTurnEvent] = []
+        raw_items = tuple(item_root_ids)
+        raw_ranks = tuple(rank_root_ids)
+        _ip, item_uuids, item_ovf = _collect_root_candidates(raw_items)
+        _rp, rank_uuids, rank_ovf = _collect_root_candidates(raw_ranks)
+        eff_complete = bool(
+            provenance_complete
+            and not item_ovf
+            and not rank_ovf
+            and (len(item_uuids) + len(rank_uuids) <= MAX_PROVENANCE_SCAN)
+        )
+        all_check_roots = (*raw_items, *raw_ranks)
+        check_strs = frozenset(
+            {*(str(r) for r in raw_items), *(str(r) for r in raw_ranks), *(str(u) for u in item_uuids), *(str(u) for u in rank_uuids)}
+        )
+
         if getattr(validation, 'verified', False) and getattr(validation, 'emittable_blocks', ()):
+            snap = self.read_fence_snapshot(scope, check_roots=all_check_roots)
+            fenced_now = (not eff_complete) or bool(check_strs & snap.denied_roots)
+            if fenced_now:
+                if require_epoch_match:
+                    raise DispatchBlockedError(
+                        'emission blocked by active privacy fence, 0044 erasure fence, or incomplete provenance'
+                    )
+                if finalize:
+                    emitted.append(
+                        self.append_event(
+                            scope,
+                            turn_id,
+                            'stop',
+                            {
+                                'outcome': 'emission_fenced',
+                                'execution_version': 'v4_harness',
+                                'fallback_to_legacy': False,
+                                'supplier_switched': False,
+                                'verified': False,
+                                'verified_block_count': 0,
+                                'violation_codes': ['EMISSION_FENCED_OR_INCOMPLETE_PROVENANCE'],
+                            },
+                            require_epoch_match=False,
+                        )
+                    )
+                return emitted
+
             for blk in validation.emittable_blocks:
                 emitted.append(
                     self.append_event(
@@ -2330,24 +2377,44 @@ class PgV4TurnStore:
                         turn_id,
                         'verified_block',
                         dict(blk),
-                        item_root_ids=item_root_ids,
-                        rank_root_ids=rank_root_ids,
-                        provenance_complete=provenance_complete,
+                        item_root_ids=raw_items,
+                        rank_root_ids=raw_ranks,
+                        provenance_complete=eff_complete,
                         require_epoch_match=require_epoch_match,
                         expected_epoch=expected_epoch,
                     )
                 )
             if finalize:
-                emitted.append(
-                    self.append_event(
-                        scope,
-                        turn_id,
-                        'end',
-                        {'outcome': 'verified'},
-                        require_epoch_match=require_epoch_match,
-                        expected_epoch=expected_epoch,
+                post_snap = self.read_fence_snapshot(scope, check_roots=all_check_roots)
+                if (not eff_complete) or bool(check_strs & post_snap.denied_roots):
+                    emitted.append(
+                        self.append_event(
+                            scope,
+                            turn_id,
+                            'stop',
+                            {
+                                'outcome': 'emission_fenced',
+                                'execution_version': 'v4_harness',
+                                'fallback_to_legacy': False,
+                                'supplier_switched': False,
+                                'verified': False,
+                                'verified_block_count': 0,
+                                'violation_codes': ['EMISSION_FENCED_OR_INCOMPLETE_PROVENANCE'],
+                            },
+                            require_epoch_match=False,
+                        )
                     )
-                )
+                else:
+                    emitted.append(
+                        self.append_event(
+                            scope,
+                            turn_id,
+                            'end',
+                            {'outcome': 'verified'},
+                            require_epoch_match=require_epoch_match,
+                            expected_epoch=expected_epoch,
+                        )
+                    )
         else:
             codes = [getattr(v, 'code', 'VERIFICATION_FAILED') for v in getattr(validation, 'violations', ())]
             if finalize:

@@ -832,8 +832,9 @@ class V4TurnEngine:
         """Inject a `V4ExecutionBridge` orchestrating dual-track planning & `T_useful` telemetry."""
         self._execution_bridge = bridge
 
-    def read_fence_snapshot(self, scope: str) -> FenceSnapshot:
+    def read_fence_snapshot(self, scope: str, *, check_roots: Iterable[str] = ()) -> FenceSnapshot:
         """Read current live fence snapshot (common protocol shared with `PgV4TurnStore`)."""
+        _ = check_roots
         return self._fence.snapshot(self._require_scope(scope))
 
     def _resolve_execution_bridge(self) -> Any:
@@ -1231,9 +1232,42 @@ class V4TurnEngine:
         expected_epoch: int | None = None,
         finalize: bool = True,
     ) -> list[StoredTurnEvent]:
-        """Bridge whole-plan `VERIFY_BEFORE_EMIT` validation into turn events with epoch fence pass-through."""
+        """Bridge whole-plan `VERIFY_BEFORE_EMIT` validation into turn events with fail-closed fence enforcement."""
         emitted: list[StoredTurnEvent] = []
+        item_roots = frozenset(item_root_ids)
+        rank_roots = frozenset(rank_root_ids)
         if getattr(validation, 'verified', False) and getattr(validation, 'emittable_blocks', ()):
+            snap = self.read_fence_snapshot(scope, check_roots=(*item_roots, *rank_roots))
+            fenced_now = (
+                not provenance_complete
+                or bool(item_roots & snap.denied_roots)
+                or bool(rank_roots & snap.denied_roots)
+            )
+            if fenced_now:
+                if require_epoch_match:
+                    raise DispatchBlockedError(
+                        'emission blocked by active privacy fence or incomplete provenance'
+                    )
+                if finalize:
+                    emitted.append(
+                        self.append_event(
+                            scope,
+                            turn_id,
+                            'stop',
+                            {
+                                'outcome': 'emission_fenced',
+                                'execution_version': 'v4_harness',
+                                'fallback_to_legacy': False,
+                                'supplier_switched': False,
+                                'verified': False,
+                                'verified_block_count': 0,
+                                'violation_codes': ['EMISSION_FENCED_OR_INCOMPLETE_PROVENANCE'],
+                            },
+                            require_epoch_match=False,
+                        )
+                    )
+                return emitted
+
             for blk in validation.emittable_blocks:
                 emitted.append(
                     self.append_event(
@@ -1241,24 +1275,49 @@ class V4TurnEngine:
                         turn_id,
                         'verified_block',
                         dict(blk),
-                        item_root_ids=item_root_ids,
-                        rank_root_ids=rank_root_ids,
+                        item_root_ids=item_roots,
+                        rank_root_ids=rank_roots,
                         provenance_complete=provenance_complete,
                         require_epoch_match=require_epoch_match,
                         expected_epoch=expected_epoch,
                     )
                 )
             if finalize:
-                emitted.append(
-                    self.append_event(
-                        scope,
-                        turn_id,
-                        'end',
-                        {'outcome': 'verified'},
-                        require_epoch_match=require_epoch_match,
-                        expected_epoch=expected_epoch,
-                    )
+                post_snap = self.read_fence_snapshot(scope, check_roots=(*item_roots, *rank_roots))
+                post_fenced = (
+                    not provenance_complete
+                    or bool(item_roots & post_snap.denied_roots)
+                    or bool(rank_roots & post_snap.denied_roots)
                 )
+                if post_fenced:
+                    emitted.append(
+                        self.append_event(
+                            scope,
+                            turn_id,
+                            'stop',
+                            {
+                                'outcome': 'emission_fenced',
+                                'execution_version': 'v4_harness',
+                                'fallback_to_legacy': False,
+                                'supplier_switched': False,
+                                'verified': False,
+                                'verified_block_count': 0,
+                                'violation_codes': ['EMISSION_FENCED_OR_INCOMPLETE_PROVENANCE'],
+                            },
+                            require_epoch_match=False,
+                        )
+                    )
+                else:
+                    emitted.append(
+                        self.append_event(
+                            scope,
+                            turn_id,
+                            'end',
+                            {'outcome': 'verified'},
+                            require_epoch_match=require_epoch_match,
+                            expected_epoch=expected_epoch,
+                        )
+                    )
         else:
             codes = [getattr(v, 'code', 'VERIFICATION_FAILED') for v in getattr(validation, 'violations', ())]
             if finalize:
@@ -1629,22 +1688,32 @@ def _mount_v2_turn_handlers(
     """Attach `/v2/turns`, `/v2/turns/{turn_id}/events`, and `/v2/turns/{turn_id}/snapshot` handlers."""
 
     def _run_optional_bridge(scope: str, body: TurnCreateRequest, created: TurnCreateResponse) -> TurnCreateResponse:
-        if created.idempotent_replay:
-            # Never re-execute or double-bill on idempotent request_id replay (Spec §6.2 / Case #14/#26).
-            return created
         bridge = execution_bridge if execution_bridge is not None else getattr(engine, 'execution_bridge', None)
         if bridge is None or plan_request_factory is None:
             return created
+        if created.idempotent_replay:
+            # Never re-execute or double-bill on idempotent request_id replay (Spec §6.2 / Case #14/#26).
+            # If an earlier leader for the same (scope, run_ref) is still in-flight, wait for it and
+            # project fresh status/timing strictly from the live-fenced authoritative snapshot.
+            wait_fn = getattr(bridge, 'wait_if_inflight', None)
+            if callable(wait_fn):
+                wait_fn(scope, created.run_ref)
+            try:
+                snap = engine.authorized_snapshot(scope, created.turn_id)
+                return created.model_copy(update={'status': snap.status, 'timing': snap.timing})
+            except Exception:
+                return created
         plan_req = plan_request_factory(scope, body, created)
         if plan_req is None:
             return created
+        # Always enforce IS NOT DISTINCT FROM epoch check (including body.memory_epoch=None vs drifted 0/1, Case #12).
         bridge.execute_plan_for_turn(
             engine,
             scope,
             created.turn_id,
             plan_req,
             mode=body.mode,
-            require_epoch_match=(body.memory_epoch is not None),
+            require_epoch_match=True,
             expected_epoch=body.memory_epoch,
         )
         snap = engine.authorized_snapshot(scope, created.turn_id)
@@ -1687,7 +1756,7 @@ def _mount_v2_turn_handlers(
 
         try:
             resp = await run_in_threadpool(engine.create_turn, scope, body)
-            if not resp.idempotent_replay and plan_request_factory is not None:
+            if plan_request_factory is not None:
                 resp = await run_in_threadpool(_run_optional_bridge, scope, body, resp)
         except RequestIdConflictError:
             return _v2_error(

@@ -11,25 +11,29 @@ Implements Spec §2.2, §5, §6.1–§6.3, §7 Phase 3, and Adversarial Test #26
   1. Emits a structured fail-closed terminal `'stop'` event (`verified=False`, `verified_block_count=0`,
      `execution_version='v4_harness'`, `fallback_to_legacy=False`, `supplier_switched=False`).
   2. **NEVER** imports or calls `local_lio_planning` or `local_lio_national` (`legacy_planning_entry_count == 0`).
-  3. **NEVER** silently switches suppliers or triggers duplicate billing (idempotent per `(scope, run_ref)`).
-  4. Preserves `'read'`, `'help'`, `'receipt'`, and `'erasure'` capabilities on the turn store.
+  3. **NEVER** silently switches suppliers or triggers duplicate billing (single-flight per `(scope, run_ref)` +
+     authoritative `authorized_snapshot` check across instances/restarts).
+  4. Replays ALWAYS re-project through the live privacy fence (`engine.authorized_snapshot`) and NEVER serve
+     cached pre-revocation prose. Bounded LRU eviction caps process-local metadata growth.
+  5. Preserves `'read'`, `'help'`, `'receipt'`, and `'erasure'` capabilities on the turn store.
 - **Dual-Track + `TurnLatencyTracker` (`T_useful`) wiring**:
   Works identically over in-memory `V4TurnEngine` and PG17-backed `PgV4TurnStore`, keeping `/v2/turns`
   HTTP wire contracts 100% compatible with Web PR #3695 and iOS PR #3698.
 """
 from __future__ import annotations
 
+from collections import OrderedDict
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timezone
 import threading
 import time
-from typing import Any, Callable, Iterable, Literal, Mapping, Sequence
+from typing import Any, Callable, Iterable, Literal, Sequence
 
 from ..lio_harness.data import Gate, Stretch, TripFile, TurnRequest, TurnState
 from ..lio_harness.gate import safety_gate
 from ..lio_harness.intents import editable
 from ..lio_harness.router import HarnessRoutingCounters, Route, route_intent
-from ..lio_v4_geo import GeoViolation, PlanMode, normalize_locale
+from ..lio_v4_geo import PlanMode, normalize_locale
 from ..lio_v4_planner import (
     AmapLookupError,
     BudgetGateDeniedError,
@@ -40,7 +44,12 @@ from ..lio_v4_planner import (
     DualTrackPlanner,
     SupplierStreamBrokenError,
 )
-from ..lio_v4_telemetry import TurnLatencyTracker, TurnTelemetryRecord
+from ..lio_v4_telemetry import (
+    SERVER_SEGMENT_NAMES,
+    SegmentStat,
+    TurnLatencyTracker,
+    TurnTelemetryRecord,
+)
 from ..lio_v4_turns import (
     DispatchBlockedError,
     FocusMode,
@@ -49,11 +58,12 @@ from ..lio_v4_turns import (
     TerminalStateViolationError,
     TurnCreateRequest,
     TurnCreateResponse,
+    TurnSnapshotResponse,
 )
 
 V4_EXECUTION_VERSION: Literal['v4_harness'] = 'v4_harness'
 PRESERVED_FAILURE_CAPABILITIES: tuple[str, ...] = ('read', 'help', 'receipt', 'erasure')
-_PLANNING_HARNESS_INTENTS: frozenset[str] = frozenset({'trip_compare_decide', 'trip_draft_plan', 'trip_edit'})
+DEFAULT_MAX_CACHED_RUNS: int = 2048
 
 
 class ExecutionVersionLockError(RuntimeError):
@@ -175,6 +185,20 @@ class V4ExecutionCounters:
 
 
 @dataclass(frozen=True)
+class _CompletedRunMeta:
+    """Strictly non-PII, non-content run metadata stored in bounded LRU cache (never caches rendered text!)."""
+    turn_id: str
+    run_ref: str
+    routed_intent: str
+    routed_channel: str
+    track: str
+    region: str
+    error_code: str | None
+    error_detail: str | None
+    budget_receipts: tuple[BudgetReceipt, ...]
+
+
+@dataclass(frozen=True)
 class V4TurnExecutionOutcome:
     """Immutable audit & runtime result of one v4 turn execution through `V4ExecutionBridge`."""
     turn_id: str
@@ -250,15 +274,20 @@ class V4ExecutionBridge:
         routing_counters: HarnessRoutingCounters | None = None,
         mono_ns_clock: Callable[[], int] = time.monotonic_ns,
         region: str = 'hk',
+        max_cached_runs: int = DEFAULT_MAX_CACHED_RUNS,
     ) -> None:
+        if type(max_cached_runs) is not int or max_cached_runs < 1:
+            raise ValueError('max_cached_runs must be an integer >= 1')
         self._planner = planner if planner is not None else DualTrackPlanner(mono_ns_clock=mono_ns_clock)
         self._counters = counters if counters is not None else V4ExecutionCounters()
         self._routing_counters = routing_counters if routing_counters is not None else HarnessRoutingCounters()
         self._mono_ns_clock = mono_ns_clock
         self._region = region
+        self._max_cached_runs = max_cached_runs
         self._lock = threading.Lock()
-        self._run_versions: dict[tuple[str, str], str] = {}
-        self._completed_outcomes: dict[tuple[str, str], V4TurnExecutionOutcome] = {}
+        self._run_versions: OrderedDict[tuple[str, str], str] = OrderedDict()
+        self._completed_meta: OrderedDict[tuple[str, str], _CompletedRunMeta] = OrderedDict()
+        self._inflight: dict[tuple[str, str], threading.Event] = {}
 
     @property
     def planner(self) -> DualTrackPlanner:
@@ -281,6 +310,40 @@ class V4ExecutionBridge:
         # Strict sum across bridge + harness router (guaranteed 0 under v4 execution).
         return self._counters.legacy_planning_entry_count + self._routing_counters.legacy_planning_entry_count
 
+    @property
+    def cached_run_count(self) -> int:
+        with self._lock:
+            return len(self._completed_meta)
+
+    def _put_run_version_locked(self, key: tuple[str, str], version: str) -> None:
+        self._run_versions[key] = version
+        self._run_versions.move_to_end(key)
+        while len(self._run_versions) > self._max_cached_runs:
+            self._run_versions.popitem(last=False)
+
+    def _put_completed_meta(self, key: tuple[str, str], meta: _CompletedRunMeta) -> None:
+        with self._lock:
+            self._completed_meta[key] = meta
+            self._completed_meta.move_to_end(key)
+            while len(self._completed_meta) > self._max_cached_runs:
+                self._completed_meta.popitem(last=False)
+
+    def _get_completed_meta(self, key: tuple[str, str]) -> _CompletedRunMeta | None:
+        with self._lock:
+            meta = self._completed_meta.get(key)
+            if meta is not None:
+                self._completed_meta.move_to_end(key)
+            return meta
+
+    def wait_if_inflight(self, scope: str, run_ref: str, *, timeout: float | None = 30.0) -> bool:
+        """If another thread is currently executing `(scope, run_ref)`, block until it completes."""
+        with self._lock:
+            ev = self._inflight.get((scope, run_ref))
+        if ev is None:
+            return False
+        ev.wait(timeout=timeout)
+        return True
+
     def lock_run_execution_version(
         self,
         scope: str,
@@ -301,7 +364,7 @@ class V4ExecutionBridge:
                 raise ExecutionVersionLockError(
                     f'RUN ({scope}, {run_ref}) is permanently locked to {existing!r}; cannot switch to {version!r}'
                 )
-            self._run_versions[key] = version
+            self._put_run_version_locked(key, version)
             return version
 
     def get_run_execution_version(self, scope: str, run_ref: str) -> str | None:
@@ -327,11 +390,15 @@ class V4ExecutionBridge:
         eff_today = today if today is not None else date(2026, 12, 26)
         eff_locale = normalize_locale(locale)
 
+        # P2-3: `preview` and `compare` modes are non-mutating previews and MUST NEVER enable `trip_edit`!
+        # `edit` mode ONLY enables `trip_edit` when an actual saved trip exists (`has_saved_trip=True`).
+        allow_trip_edit = bool(has_saved_trip and mode not in ('preview', 'compare', 'help', 'inspect', 'clarify'))
+
         entry: str | None = None
         if mode == 'compare':
             entry = 'trip_compare_decide'
         elif mode == 'edit':
-            entry = 'trip_edit' if has_saved_trip else 'trip_draft_plan'
+            entry = 'trip_edit' if allow_trip_edit else 'trip_draft_plan'
         elif mode in ('preview', 'append', 'replace') and not prompt_text.strip():
             entry = 'trip_draft_plan'
 
@@ -344,7 +411,7 @@ class V4ExecutionBridge:
             today=eff_today,
             entry=entry,
         )
-        saved_trip = TripFile(('existing_trip',), (), '7') if (has_saved_trip or mode == 'edit') else None
+        saved_trip = TripFile(('existing_trip',), (), '7') if allow_trip_edit else None
         saved_stretch = (
             Stretch(message_id, datetime(2026, 12, 26, 6, 0, tzinfo=timezone.utc), 0)
             if saved_trip is not None
@@ -356,7 +423,7 @@ class V4ExecutionBridge:
             legacy_planning_open=bool(legacy_planning_open),
         )
         gate: Gate = safety_gate(req, state)
-        trip_edit_cb = editable if (has_saved_trip or mode == 'edit') else None
+        trip_edit_cb = editable if allow_trip_edit else None
 
         router_fn = route_intent if custom_router is None else custom_router
         routed = router_fn(
@@ -406,6 +473,115 @@ class V4ExecutionBridge:
         }
         base_kwargs.update(overrides)
         return DualTrackPlanRequest(**base_kwargs)
+
+    def _outcome_from_authorized_snapshot(
+        self,
+        binding: Any,
+        snap: TurnSnapshotResponse,
+        *,
+        meta: _CompletedRunMeta | None,
+        duplicate_billing_prevented: bool,
+    ) -> V4TurnExecutionOutcome | None:
+        """Reconstruct a strictly live-fenced outcome from `engine.authorized_snapshot` (zero cached PII!).
+
+        Returns `None` iff the turn has not yet started or persisted any event (`status == 'accepted'`
+        and `last_seq == 0`).
+        """
+        if snap.status == 'accepted' and snap.last_seq == 0 and not snap.events:
+            return None
+
+        live_verified_blocks = [
+            ev for ev in snap.events
+            if ev.event_type == 'verified_block' and not ev.tombstone and ev.payload is not None
+        ]
+        tombstoned_count = sum(1 for ev in snap.events if ev.tombstone)
+        status_count = sum(1 for ev in snap.events if ev.event_type == 'status')
+        stop_ev = next((ev for ev in reversed(snap.events) if ev.event_type == 'stop'), None)
+        stop_payload = stop_ev.payload if (stop_ev is not None and isinstance(stop_ev.payload, dict)) else {}
+
+        routed_intent = (
+            meta.routed_intent
+            if meta is not None
+            else str(stop_payload.get('routed_intent') or 'trip_draft_plan')
+        )
+        routed_channel = meta.routed_channel if meta is not None else 'model'
+        track = meta.track if meta is not None else 'tier1_curated'
+        region = meta.region if meta is not None else self._region
+        budget_receipts = meta.budget_receipts if meta is not None else ()
+
+        verified = bool(
+            snap.status == 'completed'
+            and len(live_verified_blocks) > 0
+            and tombstoned_count == 0
+        )
+        if verified:
+            error_code = None
+            error_detail = None
+            t_useful_ms = snap.timing.t_useful_ms
+            t_text_ms = snap.timing.t_text_ms
+        else:
+            t_useful_ms = None
+            t_text_ms = None
+            if tombstoned_count > 0:
+                error_code = 'FENCED_ON_REPLAY'
+                error_detail = 'Stored verified blocks were tombstoned by active privacy fence.'
+            elif meta is not None and meta.error_code:
+                error_code = meta.error_code
+                error_detail = meta.error_detail
+            else:
+                v_codes = stop_payload.get('violation_codes')
+                first_v = v_codes[0] if isinstance(v_codes, list) and v_codes else None
+                error_code = str(stop_payload.get('error_code') or first_v or 'VERIFICATION_FAILED')
+                error_detail = str(stop_payload.get('error_detail') or stop_payload.get('detail') or 'Turn stopped fail-closed.')
+
+        telemetry = TurnTelemetryRecord(
+            turn_id=binding.turn_id,
+            region=region,
+            intent='tier1_plan' if track == 'tier1_curated' else 'tier2_long_tail',
+            track=track,
+            accept_mono_ns=int(max(0.0, snap.timing.accepted_mono_ms) * 1_000_000),
+            t_useful_ms=t_useful_ms,
+            t_text_ms=t_text_ms,
+            t_model_ms=snap.timing.t_model_ms,
+            t_complete_ms=snap.timing.t_complete_ms,
+            t_save_ms=snap.timing.t_save_ms,
+            client_render_ms=snap.timing.client_render_ms,
+            has_useful_output=(t_useful_ms is not None),
+            verified_block_count=len(live_verified_blocks),
+            status_events_count=status_count,
+            skeleton_events_count=0,
+            clarify_events_count=0,
+            help_events_count=0,
+            tombstone_events_count=tombstoned_count,
+            rejected_useful_attempts=tombstoned_count,
+            hidden_thought_leaks=(),
+            segments={name: SegmentStat(name=name) for name in SERVER_SEGMENT_NAMES},
+            outcome='verified' if verified else 'fail_closed',
+        )
+
+        # plan_result is intentionally None on replay so pre-revocation rendered prose can NEVER leak!
+        return V4TurnExecutionOutcome(
+            turn_id=binding.turn_id,
+            run_ref=binding.run_ref,
+            execution_version=V4_EXECUTION_VERSION,
+            routed_intent=routed_intent,
+            routed_channel=routed_channel,
+            verified=verified,
+            verified_block_count=len(live_verified_blocks),
+            fail_closed=(not verified),
+            fallback_to_legacy=False,
+            supplier_switched=False,
+            duplicate_billing_prevented=duplicate_billing_prevented,
+            error_code=error_code,
+            error_detail=error_detail,
+            preserved_capabilities=PRESERVED_FAILURE_CAPABILITIES,
+            plan_result=None,
+            emitted_events=(),
+            budget_receipts=budget_receipts,
+            telemetry=telemetry,
+            legacy_planning_entry_count=self.legacy_planning_entry_count,
+            v4_harness_entry_count=self.v4_harness_entry_count,
+        )
 
     def _emit_fail_closed_stop(
         self,
@@ -467,8 +643,9 @@ class V4ExecutionBridge:
 
         Guarantees:
         - Locks `(scope, binding.run_ref)` once to `'v4_harness'`.
-        - Re-running the exact same `(scope, binding.run_ref)` returns the prior outcome without
-          re-executing planner/tools or double-charging Tier 2 metering budgets.
+        - Single-flight per `(scope, binding.run_ref)` + authoritative `authorized_snapshot` check:
+          concurrent threads AND cross-instance / post-restart replays NEVER double-run `DualTrackPlanner`
+          or double-charge Tier 2 Amap budgets, and ALWAYS re-project through the live privacy fence.
         - Routes strictly via `lio_harness` (`v4_no_legacy_fallback=True`); `legacy_planning_entry_count == 0`.
         - Records unified monotonic `T_useful` telemetry via `TurnLatencyTracker`.
         - Fails closed with structured error on any routing/tool/verification/supplier/budget fault.
@@ -477,191 +654,271 @@ class V4ExecutionBridge:
         run_key = (scope, binding.run_ref)
         self.lock_run_execution_version(scope, binding.run_ref, V4_EXECUTION_VERSION)
 
-        with self._lock:
-            prior = self._completed_outcomes.get(run_key)
-            if prior is not None:
+        # Single-flight coordination across concurrent callers sharing `(scope, run_ref)`!
+        while True:
+            with self._lock:
+                inflight_ev = self._inflight.get(run_key)
+                if inflight_ev is None:
+                    my_event = threading.Event()
+                    self._inflight[run_key] = my_event
+                    break
+            # Follower waits outside self._lock until leader completes, then projects live-fenced snapshot!
+            inflight_ev.wait()
+            snap = engine.authorized_snapshot(scope, turn_id)
+            projected = self._outcome_from_authorized_snapshot(
+                binding,
+                snap,
+                meta=self._get_completed_meta(run_key),
+                duplicate_billing_prevented=True,
+            )
+            if projected is not None:
                 self._counters.record_duplicate_billing_prevented()
-                return replace(
-                    prior,
-                    duplicate_billing_prevented=True,
+                return projected
+
+        try:
+            # Cross-instance / restart / repeat idempotency check against authoritative turn store BEFORE planning!
+            existing_snap = engine.authorized_snapshot(scope, turn_id)
+            projected_existing = self._outcome_from_authorized_snapshot(
+                binding,
+                existing_snap,
+                meta=self._get_completed_meta(run_key),
+                duplicate_billing_prevented=True,
+            )
+            if projected_existing is not None:
+                self._counters.record_duplicate_billing_prevented()
+                return projected_existing
+
+            track = self._planner.select_track(plan_request)
+            eff_region = plan_request.region or self._region
+            tracker = TurnLatencyTracker(
+                turn_id=turn_id,
+                region=eff_region,
+                intent='tier1_plan' if track == 'tier1_curated' else 'tier2_long_tail',
+                track=track,
+                mono_ns_clock=self._mono_ns_clock,
+            )
+
+            eff_prompt = prompt_text if prompt_text.strip() else _default_prompt_for_mode(mode, plan_request.mode)
+            # P2-3: Never enable `trip_edit` on `preview`/`compare`, and never fabricate saved trip without evidence.
+            if mode in ('preview', 'compare', 'help', 'inspect', 'clarify'):
+                eff_has_saved = False
+            else:
+                eff_has_saved = bool(has_saved_trip or binding.journey_id is not None)
+
+            # 1. Route strictly inside lio_harness with zero legacy fallback (Spec §6.2 / Case #26)
+            try:
+                with tracker.segment('accept'):
+                    routed = self.route_v4_turn(
+                        scope=scope,
+                        run_ref=binding.run_ref,
+                        message_id=binding.request_id,
+                        prompt_text=eff_prompt,
+                        mode=mode,
+                        locale=plan_request.locale or binding.locale,
+                        has_saved_trip=eff_has_saved,
+                        legacy_planning_open=legacy_planning_open,
+                        custom_router=custom_router,
+                    )
+            except Exception as exc:
+                err_code = _classify_exception_code(exc)
+                self._counters.record_v4_entry('trip_draft_plan')
+                self._counters.record_fail_closed(fallback_blocked=True)
+                stop_ev = self._emit_fail_closed_stop(
+                    engine,
+                    scope,
+                    turn_id,
+                    error_code=err_code,
+                    error_detail=str(exc),
+                    routed_intent='routing_failed',
+                )
+                tracker.record_event('stop', verified=False)
+                record = tracker.finalize(outcome='fail_closed')
+                try:
+                    engine.record_timing_segments(
+                        scope,
+                        turn_id,
+                        t_model_ms=record.t_model_ms,
+                        segments=record.to_v4_turn_segments(),
+                    )
+                except Exception:
+                    pass
+                self._put_completed_meta(
+                    run_key,
+                    _CompletedRunMeta(
+                        turn_id=turn_id,
+                        run_ref=binding.run_ref,
+                        routed_intent='routing_failed',
+                        routed_channel='model',
+                        track=track,
+                        region=eff_region,
+                        error_code=err_code,
+                        error_detail=str(exc),
+                        budget_receipts=(),
+                    ),
+                )
+                self._counters.assert_zero_legacy_entries()
+                return V4TurnExecutionOutcome(
+                    turn_id=turn_id,
+                    run_ref=binding.run_ref,
+                    execution_version=V4_EXECUTION_VERSION,
+                    routed_intent='routing_failed',
+                    routed_channel='model',
+                    verified=False,
+                    verified_block_count=0,
+                    fail_closed=True,
+                    fallback_to_legacy=False,
+                    supplier_switched=False,
+                    duplicate_billing_prevented=False,
+                    error_code=err_code,
+                    error_detail=str(exc),
+                    preserved_capabilities=PRESERVED_FAILURE_CAPABILITIES,
+                    plan_result=None,
+                    emitted_events=(stop_ev,) if stop_ev is not None else (),
+                    budget_receipts=(),
+                    telemetry=record,
                     legacy_planning_entry_count=self.legacy_planning_entry_count,
                     v4_harness_entry_count=self.v4_harness_entry_count,
                 )
 
-        track = self._planner.select_track(plan_request)
-        tracker = TurnLatencyTracker(
-            turn_id=turn_id,
-            region=plan_request.region or self._region,
-            intent='tier1_plan' if track == 'tier1_curated' else 'tier2_long_tail',
-            track=track,
-            mono_ns_clock=self._mono_ns_clock,
-        )
+            routed_intent = routed.intent.key
+            routed_channel = routed.intent.channel
+            self._counters.record_v4_entry(routed_intent)
 
-        eff_prompt = prompt_text if prompt_text.strip() else _default_prompt_for_mode(mode, plan_request.mode)
-        eff_has_saved = bool(has_saved_trip or mode == 'edit' or binding.journey_id is not None)
-
-        # 1. Route strictly inside lio_harness with zero legacy fallback (Spec §6.2 / Case #26)
-        try:
-            with tracker.segment('accept'):
-                routed = self.route_v4_turn(
+            # 2. Execute DualTrackPlanner + VERIFY_BEFORE_EMIT + TurnLatencyTracker onto turn store
+            bound_plan_req = replace(plan_request, scope=scope, run_id=binding.run_ref)
+            try:
+                plan_result, emitted_events = self._planner.execute_and_emit_to_turn(
+                    engine=engine,
                     scope=scope,
+                    turn_id=turn_id,
+                    request=bound_plan_req,
+                    emit_progress_status=emit_progress_status,
+                    item_root_ids=item_root_ids,
+                    rank_root_ids=rank_root_ids,
+                    provenance_complete=provenance_complete,
+                    require_epoch_match=require_epoch_match,
+                    expected_epoch=expected_epoch,
+                    telemetry=tracker,
+                )
+            except Exception as exc:
+                err_code = _classify_exception_code(exc)
+                self._counters.record_fail_closed(fallback_blocked=True)
+                stop_ev = self._emit_fail_closed_stop(
+                    engine,
+                    scope,
+                    turn_id,
+                    error_code=err_code,
+                    error_detail=str(exc),
+                    routed_intent=routed_intent,
+                )
+                tracker.record_event('stop', verified=False)
+                record = tracker.finalize(outcome='fail_closed')
+                try:
+                    engine.record_timing_segments(
+                        scope,
+                        turn_id,
+                        t_model_ms=record.t_model_ms,
+                        segments=record.to_v4_turn_segments(),
+                    )
+                except Exception:
+                    pass
+                self._put_completed_meta(
+                    run_key,
+                    _CompletedRunMeta(
+                        turn_id=turn_id,
+                        run_ref=binding.run_ref,
+                        routed_intent=routed_intent,
+                        routed_channel=routed_channel,
+                        track=track,
+                        region=eff_region,
+                        error_code=err_code,
+                        error_detail=str(exc),
+                        budget_receipts=(),
+                    ),
+                )
+                self._counters.assert_zero_legacy_entries()
+                return V4TurnExecutionOutcome(
+                    turn_id=turn_id,
                     run_ref=binding.run_ref,
-                    message_id=binding.request_id,
-                    prompt_text=eff_prompt,
-                    mode=mode,
-                    locale=plan_request.locale or binding.locale,
-                    has_saved_trip=eff_has_saved,
-                    legacy_planning_open=legacy_planning_open,
-                    custom_router=custom_router,
+                    execution_version=V4_EXECUTION_VERSION,
+                    routed_intent=routed_intent,
+                    routed_channel=routed_channel,
+                    verified=False,
+                    verified_block_count=0,
+                    fail_closed=True,
+                    fallback_to_legacy=False,
+                    supplier_switched=False,
+                    duplicate_billing_prevented=False,
+                    error_code=err_code,
+                    error_detail=str(exc),
+                    preserved_capabilities=PRESERVED_FAILURE_CAPABILITIES,
+                    plan_result=None,
+                    emitted_events=(stop_ev,) if stop_ev is not None else (),
+                    budget_receipts=(),
+                    telemetry=record,
+                    legacy_planning_entry_count=self.legacy_planning_entry_count,
+                    v4_harness_entry_count=self.v4_harness_entry_count,
                 )
-        except Exception as exc:
-            err_code = _classify_exception_code(exc)
-            self._counters.record_v4_entry('trip_draft_plan')
-            self._counters.record_fail_closed(fallback_blocked=True)
-            stop_ev = self._emit_fail_closed_stop(
-                engine,
-                scope,
-                turn_id,
-                error_code=err_code,
-                error_detail=str(exc),
-                routed_intent='routing_failed',
-            )
-            tracker.record_event('stop', verified=False)
-            record = tracker.finalize(outcome='fail_closed')
-            try:
-                engine.record_timing_segments(
-                    scope,
-                    turn_id,
-                    t_model_ms=record.t_model_ms,
-                    segments=record.to_v4_turn_segments(),
+
+            if plan_result.verified and plan_result.verified_block_count > 0:
+                self._counters.record_verified_delivery()
+                self._put_completed_meta(
+                    run_key,
+                    _CompletedRunMeta(
+                        turn_id=turn_id,
+                        run_ref=binding.run_ref,
+                        routed_intent=routed_intent,
+                        routed_channel=routed_channel,
+                        track=plan_result.track,
+                        region=eff_region,
+                        error_code=None,
+                        error_detail=None,
+                        budget_receipts=plan_result.budget_receipts,
+                    ),
                 )
-            except Exception:
-                pass
-            outcome = V4TurnExecutionOutcome(
-                turn_id=turn_id,
-                run_ref=binding.run_ref,
-                execution_version=V4_EXECUTION_VERSION,
-                routed_intent='routing_failed',
-                routed_channel='model',
-                verified=False,
-                verified_block_count=0,
-                fail_closed=True,
-                fallback_to_legacy=False,
-                supplier_switched=False,
-                duplicate_billing_prevented=False,
-                error_code=err_code,
-                error_detail=str(exc),
-                preserved_capabilities=PRESERVED_FAILURE_CAPABILITIES,
-                plan_result=None,
-                emitted_events=(stop_ev,) if stop_ev is not None else (),
-                budget_receipts=(),
-                telemetry=record,
-                legacy_planning_entry_count=self.legacy_planning_entry_count,
-                v4_harness_entry_count=self.v4_harness_entry_count,
-            )
-            with self._lock:
-                self._completed_outcomes[run_key] = outcome
-            self._counters.assert_zero_legacy_entries()
-            return outcome
-
-        routed_intent = routed.intent.key
-        routed_channel = routed.intent.channel
-        self._counters.record_v4_entry(routed_intent)
-
-        # 2. Execute DualTrackPlanner + VERIFY_BEFORE_EMIT + TurnLatencyTracker onto turn store
-        bound_plan_req = replace(plan_request, scope=scope, run_id=binding.run_ref)
-        try:
-            plan_result, emitted_events = self._planner.execute_and_emit_to_turn(
-                engine=engine,
-                scope=scope,
-                turn_id=turn_id,
-                request=bound_plan_req,
-                emit_progress_status=emit_progress_status,
-                item_root_ids=item_root_ids,
-                rank_root_ids=rank_root_ids,
-                provenance_complete=provenance_complete,
-                require_epoch_match=require_epoch_match,
-                expected_epoch=expected_epoch,
-                telemetry=tracker,
-            )
-        except Exception as exc:
-            err_code = _classify_exception_code(exc)
-            self._counters.record_fail_closed(fallback_blocked=True)
-            stop_ev = self._emit_fail_closed_stop(
-                engine,
-                scope,
-                turn_id,
-                error_code=err_code,
-                error_detail=str(exc),
-                routed_intent=routed_intent,
-            )
-            tracker.record_event('stop', verified=False)
-            record = tracker.finalize(outcome='fail_closed')
-            try:
-                engine.record_timing_segments(
-                    scope,
-                    turn_id,
-                    t_model_ms=record.t_model_ms,
-                    segments=record.to_v4_turn_segments(),
+                self._counters.assert_zero_legacy_entries()
+                return V4TurnExecutionOutcome(
+                    turn_id=turn_id,
+                    run_ref=binding.run_ref,
+                    execution_version=V4_EXECUTION_VERSION,
+                    routed_intent=routed_intent,
+                    routed_channel=routed_channel,
+                    verified=True,
+                    verified_block_count=plan_result.verified_block_count,
+                    fail_closed=False,
+                    fallback_to_legacy=False,
+                    supplier_switched=False,
+                    duplicate_billing_prevented=False,
+                    error_code=None,
+                    error_detail=None,
+                    preserved_capabilities=PRESERVED_FAILURE_CAPABILITIES,
+                    plan_result=plan_result,
+                    emitted_events=tuple(emitted_events),
+                    budget_receipts=plan_result.budget_receipts,
+                    telemetry=plan_result.telemetry,
+                    legacy_planning_entry_count=self.legacy_planning_entry_count,
+                    v4_harness_entry_count=self.v4_harness_entry_count,
                 )
-            except Exception:
-                pass
-            outcome = V4TurnExecutionOutcome(
-                turn_id=turn_id,
-                run_ref=binding.run_ref,
-                execution_version=V4_EXECUTION_VERSION,
-                routed_intent=routed_intent,
-                routed_channel=routed_channel,
-                verified=False,
-                verified_block_count=0,
-                fail_closed=True,
-                fallback_to_legacy=False,
-                supplier_switched=False,
-                duplicate_billing_prevented=False,
-                error_code=err_code,
-                error_detail=str(exc),
-                preserved_capabilities=PRESERVED_FAILURE_CAPABILITIES,
-                plan_result=None,
-                emitted_events=(stop_ev,) if stop_ev is not None else (),
-                budget_receipts=(),
-                telemetry=record,
-                legacy_planning_entry_count=self.legacy_planning_entry_count,
-                v4_harness_entry_count=self.v4_harness_entry_count,
-            )
-            with self._lock:
-                self._completed_outcomes[run_key] = outcome
-            self._counters.assert_zero_legacy_entries()
-            return outcome
 
-        if plan_result.verified and plan_result.verified_block_count > 0:
-            self._counters.record_verified_delivery()
-            outcome = V4TurnExecutionOutcome(
-                turn_id=turn_id,
-                run_ref=binding.run_ref,
-                execution_version=V4_EXECUTION_VERSION,
-                routed_intent=routed_intent,
-                routed_channel=routed_channel,
-                verified=True,
-                verified_block_count=plan_result.verified_block_count,
-                fail_closed=False,
-                fallback_to_legacy=False,
-                supplier_switched=False,
-                duplicate_billing_prevented=False,
-                error_code=None,
-                error_detail=None,
-                preserved_capabilities=PRESERVED_FAILURE_CAPABILITIES,
-                plan_result=plan_result,
-                emitted_events=tuple(emitted_events),
-                budget_receipts=plan_result.budget_receipts,
-                telemetry=plan_result.telemetry,
-                legacy_planning_entry_count=self.legacy_planning_entry_count,
-                v4_harness_entry_count=self.v4_harness_entry_count,
-            )
-        else:
             self._counters.record_fail_closed(fallback_blocked=True)
             first_code = plan_result.violations[0].code if plan_result.violations else 'VERIFICATION_FAILED'
             first_detail = plan_result.violations[0].detail if plan_result.violations else 'Whole-plan verification failed.'
-            outcome = V4TurnExecutionOutcome(
+            self._put_completed_meta(
+                run_key,
+                _CompletedRunMeta(
+                    turn_id=turn_id,
+                    run_ref=binding.run_ref,
+                    routed_intent=routed_intent,
+                    routed_channel=routed_channel,
+                    track=plan_result.track,
+                    region=eff_region,
+                    error_code=first_code,
+                    error_detail=first_detail,
+                    budget_receipts=plan_result.budget_receipts,
+                ),
+            )
+            self._counters.assert_zero_legacy_entries()
+            return V4TurnExecutionOutcome(
                 turn_id=turn_id,
                 run_ref=binding.run_ref,
                 execution_version=V4_EXECUTION_VERSION,
@@ -683,11 +940,10 @@ class V4ExecutionBridge:
                 legacy_planning_entry_count=self.legacy_planning_entry_count,
                 v4_harness_entry_count=self.v4_harness_entry_count,
             )
-
-        with self._lock:
-            self._completed_outcomes[run_key] = outcome
-        self._counters.assert_zero_legacy_entries()
-        return outcome
+        finally:
+            with self._lock:
+                self._inflight.pop(run_key, None)
+                my_event.set()
 
     def create_and_execute_plan_turn(
         self,
@@ -710,23 +966,10 @@ class V4ExecutionBridge:
     ) -> tuple[TurnCreateResponse, V4TurnExecutionOutcome]:
         """Idempotently create a `/v2/turns` turn and run it end-to-end through `V4ExecutionBridge`.
 
-        Idempotent replays (`created.idempotent_replay is True`) NEVER re-execute the planner or
-        double-charge Tier 2 metering budgets.
+        Concurrent duplicates, same-instance replays, and cross-instance replays NEVER re-execute
+        the planner or double-charge Tier 2 metering budgets, and ALWAYS re-project live fences.
         """
         created = engine.create_turn(scope, turn_req)
-        run_key = (scope, created.run_ref)
-        if created.idempotent_replay:
-            with self._lock:
-                cached = self._completed_outcomes.get(run_key)
-            if cached is not None:
-                self._counters.record_duplicate_billing_prevented()
-                return created, replace(
-                    cached,
-                    duplicate_billing_prevented=True,
-                    legacy_planning_entry_count=self.legacy_planning_entry_count,
-                    v4_harness_entry_count=self.v4_harness_entry_count,
-                )
-
         eff_plan_req = (
             plan_request
             if plan_request is not None
