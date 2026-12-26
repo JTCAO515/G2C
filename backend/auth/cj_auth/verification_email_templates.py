@@ -52,8 +52,9 @@ class RenderedVerificationEmail:
 
 
 # One message per language for every email code. ACCOUNT-SIGNIN@1.1: the same email challenge serves code sign-in and
-# password-setup (register, reset), and the worker never knows which, so the body wording names all of them. Link
-# codes (a new Apple/Google sign-in for an account that holds this email) use the same template.
+# password-setup (register, reset), and the worker never knows which, so neither the subject nor the body narrows it
+# to sign-in only and the wording names all of them. Link codes (a new Apple/Google sign-in for an account that holds
+# this email) use the same template.
 TEMPLATES = {
     'en': EmailTemplate(
         bcp47='en',
@@ -71,7 +72,7 @@ TEMPLATES = {
     ),
     'zh': EmailTemplate(
         bcp47='zh-Hans',
-        subject='Go To China 登录验证码',
+        subject='Go To China 验证码',
         heading='验证码',
         code_prefix='验证码：',
         validity_badge='有效期 10 分钟 · 仅可使用一次',
@@ -227,7 +228,7 @@ def render_html_body(code, language):
         'border-top:4px solid #C0352B;border-radius:12px;overflow:hidden;">\n'
         '<div style="padding:24px;">\n'
         '<p style="margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.08em;'
-        f'color:#C0352B;text-align:center;">{BRAND_DISPLAY_NAME}</p>\n'
+        f'color:#C0352B;text-align:center;">{esc(BRAND_DISPLAY_NAME)}</p>\n'
         f'<p style="margin:0 0 16px;font-size:15px;font-weight:600;color:#564E47;text-align:center;">'
         f'{esc(tpl.heading)}</p>\n'
         '<div style="background:#FAF6EF;border:1px solid #E4DACB;border-radius:10px;padding:16px 12px;'
@@ -241,9 +242,9 @@ def render_html_body(code, language):
         '</div>\n'
         '<div style="background:#FAF6EF;border-top:1px solid #E4DACB;padding:12px 24px;'
         'font-size:12px;line-height:1.6;color:#564E47;text-align:center;">\n'
-        f'<p style="margin:0;">{BRAND_NAME} · {esc(tpl.support_label)}'
-        f'<strong style="color:#1F1A15;">{SUPPORT_EMAIL}</strong></p>\n'
-        f'<p style="margin:4px 0 0;">{LEGAL_ENTITY_FOOTER}</p>\n'
+        f'<p style="margin:0;">{esc(BRAND_NAME)} · {esc(tpl.support_label)}'
+        f'<strong style="color:#1F1A15;">{esc(SUPPORT_EMAIL)}</strong></p>\n'
+        f'<p style="margin:4px 0 0;">{esc(LEGAL_ENTITY_FOOTER)}</p>\n'
         '</div>\n'
         '</div>\n'
         '</body>\n'

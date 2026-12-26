@@ -37,7 +37,7 @@ CODE = '048213'
 ALL_LANGUAGES = ('en', 'zh', 'fr', 'ja', 'ru', 'es', 'ko')
 EXPECTED_SUBJECTS = {
     'en': 'Go To China — Your verification code',
-    'zh': 'Go To China 登录验证码',
+    'zh': 'Go To China 验证码',
     'fr': 'Go To China — Votre code de vérification',
     'ja': 'Go To China 認証コードのお知らせ',
     'ru': 'Go To China — Ваш код подтверждения',
@@ -205,7 +205,8 @@ def test_one_wording_covers_sign_in_password_setup_and_link(language):
     }[language]
     for surface in (text_body, html_text):
         assert all(word in surface for word in words)
-    assert 'sign-in code' not in directmail.SUBJECTS[language] + text_body and '登录验证码' not in text_body
+    for surface in (directmail.SUBJECTS[language], text_body, html_text):
+        assert 'sign-in code' not in surface.lower() and '登录验证码' not in surface
 
 
 def test_verification_email_templates_are_pure_immutable_and_decoupled_from_transport():
