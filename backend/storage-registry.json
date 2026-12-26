@@ -1,5 +1,5 @@
 {
-  "version": "1.32.0",
+  "version": "1.33.0",
   "stores": [
     {
       "id": "business",
@@ -178,9 +178,16 @@
             "cj_journey",
             "cj_journey_wish",
             "cj_trip_ops_proposal",
-            "cj_trip_ops_basis"
+            "cj_trip_ops_basis",
+            "cj_dialogue_episode",
+            "cj_focus_frame",
+            "cj_decision_slot",
+            "cj_turn_binding",
+            "cj_turn_event",
+            "cj_v4_payload_registry",
+            "cj_v4_revoked_root"
           ],
-          "source": "backend/trip/sql/candidate.sql@5fd115fc97e542bc8776a445d8245fd272000e56",
+          "source": "backend/trip/sql/candidate.sql@5fd115fc97e542bc8776a445d8245fd272000e56; backend/migrations/0082_v4_focus_tables_rls.sql; backend/migrations/0083_v4_focus_provenance_cleanup.sql; backend/migrations/0084_v4_focus_pins_and_registry.sql",
           "status": "provided/local_runtime_only; production_not_provisioned",
           "principal_binding": "Fresh existing AUTH plus explicit environment/profile and issuer/subject scope mapping; server-held review/confirmation validator required, default absent denies",
           "sensitive_fields": [
@@ -188,11 +195,12 @@
             "scope/trip/proposal/action identifiers, basis/version/expiry/status and scoped candidate digest",
             "canonical original action bytes including confirmation_ref and historical receipt",
             "cj_trip_item_origin / cj_trip_item_tombstone / cj_trip_commit_time / cj_trip_withdrawal (#1994, migration 0061, ADR-0012 and revision 1): per committed version the item ids and whether Lio or the person wrote each one; item id and Gaode place id of items the person removed; database time of each accepted commit receipt and whether it was an automatic Lio save; Trip id, version, undo action id and database time of a Trip whose creating automatic save the person undid (withdrawn: kept read-only, not listed). Computed by the server in the sole commit transaction, append-only (SELECT/INSERT runtime grant, UPDATE/TRUNCATE refused by trigger); erased with the account by the existing business/trip-authoritative account hook (cj_local_cleanup, purpose account); no item text or content is copied",
-            "cj_journey / cj_journey_wish / cj_trip_ops_proposal / cj_trip_ops_basis (#2644, migration 0068, ADR-0014): the account-level journey (state, origin, its Trip id, the old Trip id and version it copied, database times, end reason and action, the action and time the traveler agreed to copy phone data); places the traveler wants to see (text, place, note, who added, add/remove action and time); operations Lio proposed (operation bytes and hash, per-operation diff with item names and times, base version and hash, message scope, run id, status, database times); one record per committed operation action (basis, proposal, Trip version, request/operation hashes, operation and inverse bytes, diff, database time). Runtime SELECT/INSERT and trigger-checked column UPDATE only (state moves forward, set-once fields, decided once), no DELETE; TRUNCATE refused; the operations basis is append-only; erased with the account by the existing business/trip-authoritative account hook (cj_local_cleanup, purpose account)"
+            "cj_journey / cj_journey_wish / cj_trip_ops_proposal / cj_trip_ops_basis (#2644, migration 0068, ADR-0014): the account-level journey (state, origin, its Trip id, the old Trip id and version it copied, database times, end reason and action, the action and time the traveler agreed to copy phone data); places the traveler wants to see (text, place, note, who added, add/remove action and time); operations Lio proposed (operation bytes and hash, per-operation diff with item names and times, base version and hash, message scope, run id, status, database times); one record per committed operation action (basis, proposal, Trip version, request/operation hashes, operation and inverse bytes, diff, database time). Runtime SELECT/INSERT and trigger-checked column UPDATE only (state moves forward, set-once fields, decided once), no DELETE; TRUNCATE refused; the operations basis is append-only; erased with the account by the existing business/trip-authoritative account hook (cj_local_cleanup, purpose account)",
+            "cj_dialogue_episode / cj_focus_frame / cj_decision_slot / cj_turn_binding / cj_turn_event / cj_v4_payload_registry / cj_v4_revoked_root (#3653, Build 109 v4 Focus-First, migrations 0082-0084): task episode boundaries referencing cj_journey when kind='plan'; immutable per-view focus frames with nullable memory_epoch, ordered city_key legs_json, and opaque-handle-only focus_refs_json (no raw chat, POI, OCR, or allergy prose); immutable rendered decision slots with materialized item_root_ids/rank_root_ids closures and fail-closed provenance_complete flag (runtime SELECT/INSERT only so deleting slot 1 never renumbers slot 2); idempotent turn bindings with 32-byte server HMAC request_mac and 1:1 run_ref; contiguous append-only turn events with opaque payload_ref and single-terminal partial unique index; authoritative erasable payload registry with one-way payload blanking; and irreversible revoked-root fence ledger. All 7 tables enforce ENABLE+FORCE RLS with double-GUC (cj.message_scope + trip_scope_for cj.trip_scope) binding plus RESTRICTIVE account_retired policy; zero grants to ops/signin roles"
           ],
           "retention": "Until explicit user deletion/account deletion; no automatic TTL",
-          "cleanup_hook": "cj_memory_withdrawal.item_cleanup.erasure_hooks: account retains existing exact account hook; memory purpose uses original intent + canonical Trip lock, clears owned derived scoped results and nonaccepted proposals/drafts, preserves accepted formal Trip. M30 has no item FK: explicitly owned_trip_derived_scope, never precise item-match claim.",
-          "restore_fence": "M35/M41 account fences; M44 Memory stop epoch and original evidence SHA256 barriers invalidate publication and reconstruction. Accepted formal Trip preserved on item deletion; offline/device restoration remains A scope.",
+          "cleanup_hook": "cj_memory_withdrawal.item_cleanup.erasure_hooks: account retains existing exact account hook; memory purpose uses original intent + canonical Trip lock, clears owned derived scoped results and nonaccepted proposals/drafts, preserves accepted formal Trip. M30 has no item FK: explicitly owned_trip_derived_scope, never precise item-match claim. Build 109 v4 Focus-First (0083) adds SECURITY INVOKER cj_local_cleanup functions: cj_v4_cleanup_erase_roots (purpose='memory': records irreversible revocations in cj_v4_revoked_root, blanks matching cj_v4_payload_registry payloads, preserves immutable cj_decision_slot tombstones) and cj_v4_cleanup_purge_account (purpose='account': requires installed cj_account_fence, deletes all 7 v4 tables in FK order before cj_journey, verifies physical emptiness).",
+          "restore_fence": "M35/M41 account fences; M44 Memory stop epoch and original evidence SHA256 barriers invalidate publication and reconstruction; Build 109 M83 cj_v4_revoked_root irreversible root barriers and M84 cj_v4_restore_fence_pin / cj_v4_restore_fence_ready fail-closed pin & FORCE RLS gate must verify before v4 reads/writes. Accepted formal Trip preserved on item deletion; offline/device restoration remains A scope.",
           "read_consumers": [
             {
               "contract": "MANUAL-PREVIEW-WIRE@0.1.0-rc.1",
@@ -1231,6 +1239,21 @@
       "retention_category": "public_content_cache",
       "objects": [
         "cj_roadbook_place_cache"
+      ]
+    },
+    {
+      "id": "v4-restore-fence-pin",
+      "owner": "Build 109 v4 Focus-First (#3653) / S line (roles, RLS, recovery)",
+      "status": "local_only; production_not_provisioned",
+      "principal_binding": "No user principal is stored. Singleton operator-reconciled restore-fence pin row; cj_m1_runtime and cj_local_cleanup hold SELECT only under FORCE RLS (zero INSERT/UPDATE/DELETE/TRUNCATE).",
+      "sensitive_fields": "None. cj_v4_restore_fence_pin (#3653, migration 0084): singleton boolean, 64-hex pinned storage-registry SHA-256, schema_version (>= 84), required_fence_tables list, and reconciled_at timestamp. Zero user identifiers or content.",
+      "retention": "Operator-managed singleton deployment/restore control record; starts empty on fresh clusters and is stamped only after post-restore fence reconciliation.",
+      "cleanup_hook": "None for accounts: holds no account data, so it is not a CJ account cleanup target.",
+      "restore_fence": "Self-enforcing fail-closed gate: cj_v4_restore_fence_ready(expected_registry_sha256, min_schema_version) refuses (returns FALSE) whenever the pin row is absent, registry_sha256 differs, any fence or v4 table lacks FORCE RLS, or any least-privilege grant invariant fails.",
+      "owner_line": "B / recovery",
+      "retention_category": "recovery_control_metadata",
+      "objects": [
+        "cj_v4_restore_fence_pin"
       ]
     }
   ],

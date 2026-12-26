@@ -36,6 +36,7 @@ S27_10 = '997f53326240f43284f3250544778720c9326c91'
 S27_11 = 'acc0b9acd7b64d23dd1c92a5e4239fe335a63f5d'
 S27_12 = '4ebba298084b87e51602631d2856bbede1ef5f8f'
 S27_13 = '82f25c5e2c7dec58a4a576b9770f5af21064fffc'
+S27_14 = '622d1c2b346e48b5c2badb3a7e0a05729369a5e6'
 VERSIONS = ('CLEANUP@1.0', 'CLEANUP@1.1')
 
 
@@ -166,6 +167,7 @@ CHANGED_S27_13 = {
     'deploy/hk/configuration.py',
 }
 CHANGED_S27_14 = {'deploy/hk/configuration.py'}
+CHANGED_S27_15 = {'backend/storage-registry.json'}
 
 
 def test_pinned_sources_are_s27_3():
@@ -246,9 +248,16 @@ def test_pinned_sources_are_s27_13():
 
 
 def test_pinned_sources_are_s27_14():
-    assert tool.PINNED_SOURCES is tool.S27_14_SOURCES
-    assert tool.PINNED_SOURCES.keys() == tool.S27_13_SOURCES.keys()
-    assert {path for path, h in tool.PINNED_SOURCES.items() if h != tool.S27_13_SOURCES[path]} == CHANGED_S27_14
+    assert tool.S27_14_SOURCES.keys() == tool.S27_13_SOURCES.keys()
+    assert {path for path, h in tool.S27_14_SOURCES.items() if h != tool.S27_13_SOURCES[path]} == CHANGED_S27_14
+    for path, expected in tool.S27_14_SOURCES.items():
+        assert sha256(git_show(S27_14, path)).hexdigest() == expected, path
+
+
+def test_pinned_sources_are_s27_15():
+    assert tool.PINNED_SOURCES is tool.S27_15_SOURCES
+    assert tool.PINNED_SOURCES.keys() == tool.S27_14_SOURCES.keys()
+    assert {path for path, h in tool.PINNED_SOURCES.items() if h != tool.S27_14_SOURCES[path]} == CHANGED_S27_15
     for path, expected in tool.PINNED_SOURCES.items():
         assert sha256((ROOT / path).read_bytes()).hexdigest() == expected, path
 
@@ -263,10 +272,14 @@ def test_s26_registry_matches_only_its_own_bytes(inventory):
     assert sha256(s27_7_raw).hexdigest() == tool.S27_7_REGISTRY_SHA256
     with pytest.raises(tool.Refused, match='^image_registry_not_pinned$'):
         tool.pinned_registry(frozen(s27_7_raw, inventory))
-    s27_11_raw = (ROOT / 'backend/storage-registry.json').read_bytes()
-    s27_11_current = frozen(s27_11_raw, inventory)
+    s27_11_raw = git_show(S27_14, 'backend/storage-registry.json')
     assert sha256(s27_11_raw).hexdigest() == tool.S27_11_REGISTRY_SHA256
-    assert tool.pinned_registry(s27_11_current) is s27_11_current
+    with pytest.raises(tool.Refused, match='^image_registry_not_pinned$'):
+        tool.pinned_registry(frozen(s27_11_raw, inventory))
+    s27_15_raw = (ROOT / 'backend/storage-registry.json').read_bytes()
+    s27_15_current = frozen(s27_15_raw, inventory)
+    assert sha256(s27_15_raw).hexdigest() == tool.S27_15_REGISTRY_SHA256
+    assert tool.pinned_registry(s27_15_current) is s27_15_current
     info = tool.registry_difference(current, current)
     assert info['equals_current'] and not info['allowed_difference'] and info['difference'] == {}
     _refused(raw + b'\n', raw, 'registry_unreviewed', inventory)
@@ -877,12 +890,24 @@ def test_hk_inventory_is_the_registry_leaf_set(texts, monkeypatch):
     assert set(tool._leaves(tool._document(texts[0]))) == set(tool._leaves(tool._document(texts[1])))
     assert assembled.configuration.control_records is True
     current = assembled.configuration.registry_path.read_bytes()
-    assert sha256(current).hexdigest() == tool.S27_11_REGISTRY_SHA256
+    assert sha256(current).hexdigest() == tool.S27_15_REGISTRY_SHA256
     old_leaves = tool._leaves(tool._document(git_show(S26, 'backend/storage-registry.json')))
     new_leaves = tool._leaves(tool._document(current))
     assert set(old_leaves) == set(new_leaves)
-    assert [k for k in sorted(old_leaves) if old_leaves[k] != new_leaves[k]] == ['business/signin-identities']
+    assert [k for k in sorted(old_leaves) if old_leaves[k] != new_leaves[k]] == [
+        'business/signin-identities',
+        'business/trip-authoritative',
+    ]
     assert new_leaves['business/signin-identities']['objects'] == old_leaves['business/signin-identities']['objects'] + ['cj_account']
+    assert new_leaves['business/trip-authoritative']['objects'] == old_leaves['business/trip-authoritative']['objects'] + [
+        'cj_dialogue_episode',
+        'cj_focus_frame',
+        'cj_decision_slot',
+        'cj_turn_binding',
+        'cj_turn_event',
+        'cj_v4_payload_registry',
+        'cj_v4_revoked_root',
+    ]
     assert set(assembled.configuration.inventory) == set(new_leaves)
     assert not tool.pinned_registry(frozen(current, assembled.configuration.inventory)).gaps
 
@@ -1020,41 +1045,43 @@ def test_the_pin_check_accepts_the_pinned_commit_and_names_every_file_of_the_old
     assert pin_check.main(['--root', str(ROOT)]) == 0
     assert json.loads(capsys.readouterr().out) == dict(
         result=pin_check.OK, pinned=len(tool.PINNED_SOURCES), mismatched=[],
-        registry_sha16=tool.S27_11_REGISTRY_SHA256[:16],
-        pinned_registry_sha16=tool.S27_11_REGISTRY_SHA256[:16])
+        registry_sha16=tool.S27_15_REGISTRY_SHA256[:16],
+        pinned_registry_sha16=tool.S27_15_REGISTRY_SHA256[:16])
+    assert pin_check.main(['--commit', S27_14]) == 1
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_15)
     assert pin_check.main(['--commit', S27_13]) == 1
-    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_14)
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_14 | CHANGED_S27_15)
     assert pin_check.main(['--commit', S27_12]) == 1
-    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_13 | CHANGED_S27_14)
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_13 | CHANGED_S27_14 | CHANGED_S27_15)
     assert pin_check.main(['--commit', S27_11]) == 1
-    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14)
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14 | CHANGED_S27_15)
     assert pin_check.main(['--commit', S27_10]) == 1
-    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14)
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14 | CHANGED_S27_15)
     assert pin_check.main(['--commit', S27_9]) == 1
-    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14)
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14 | CHANGED_S27_15)
     assert pin_check.main(['--commit', S27_8]) == 1
-    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14)
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14 | CHANGED_S27_15)
     assert pin_check.main(['--commit', S27_7]) == 1
-    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14)
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14 | CHANGED_S27_15)
     assert pin_check.main(['--commit', S27_6]) == 1
-    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_7 | CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14)
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_7 | CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14 | CHANGED_S27_15)
     assert pin_check.main(['--commit', S27_5]) == 1
-    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_6 | CHANGED_S27_7 | CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14)
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_6 | CHANGED_S27_7 | CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14 | CHANGED_S27_15)
     assert pin_check.main(['--commit', S27_4]) == 1
-    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_5 | CHANGED_S27_6 | CHANGED_S27_7 | CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14)
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_5 | CHANGED_S27_6 | CHANGED_S27_7 | CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14 | CHANGED_S27_15)
     assert pin_check.main(['--commit', S27_3]) == 1
-    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_4 | CHANGED_S27_5 | CHANGED_S27_6 | CHANGED_S27_7 | CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14)
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_4 | CHANGED_S27_5 | CHANGED_S27_6 | CHANGED_S27_7 | CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14 | CHANGED_S27_15)
     assert pin_check.main(['--commit', S27_2]) == 1
-    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_3 | CHANGED_S27_4 | CHANGED_S27_5 | CHANGED_S27_6 | CHANGED_S27_7 | CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14)
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_3 | CHANGED_S27_4 | CHANGED_S27_5 | CHANGED_S27_6 | CHANGED_S27_7 | CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14 | CHANGED_S27_15)
     assert pin_check.main(['--commit', S27_1]) == 1
-    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_2 | CHANGED_S27_3 | CHANGED_S27_4 | CHANGED_S27_5 | CHANGED_S27_6 | CHANGED_S27_7 | CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14)
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_2 | CHANGED_S27_3 | CHANGED_S27_4 | CHANGED_S27_5 | CHANGED_S27_6 | CHANGED_S27_7 | CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14 | CHANGED_S27_15)
     assert pin_check.main(['--commit', S27]) == 1
-    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_1 | CHANGED_S27_2 | CHANGED_S27_3 | CHANGED_S27_4 | CHANGED_S27_5 | CHANGED_S27_6 | CHANGED_S27_7 | CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14)
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_1 | CHANGED_S27_2 | CHANGED_S27_3 | CHANGED_S27_4 | CHANGED_S27_5 | CHANGED_S27_6 | CHANGED_S27_7 | CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14 | CHANGED_S27_15)
     assert pin_check.main(['--commit', S26]) == 1
-    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27 | CHANGED_S27_2 | CHANGED_S27_3 | CHANGED_S27_4 | CHANGED_S27_5 | CHANGED_S27_6 | CHANGED_S27_7 | CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14)
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27 | CHANGED_S27_2 | CHANGED_S27_3 | CHANGED_S27_4 | CHANGED_S27_5 | CHANGED_S27_6 | CHANGED_S27_7 | CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14 | CHANGED_S27_15)
     assert pin_check.main(['--commit', S24]) == 1
-    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S26 | CHANGED_S27_2 | CHANGED_S27_7 | CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14)
-    # Preserve the original 12 S22 mismatches plus the new ones on S26/S27..S27.14.
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S26 | CHANGED_S27_2 | CHANGED_S27_7 | CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14 | CHANGED_S27_15)
+    # Preserve the original 12 S22 mismatches plus the new ones on S26/S27..S27.15.
     assert pin_check.main(['--commit', S22]) == 1
     value = json.loads(capsys.readouterr().out)
     assert value['result'] == pin_check.MISMATCH and value['registry_sha16'] == '4e3f868625a24084'
@@ -1062,7 +1089,7 @@ def test_the_pin_check_accepts_the_pinned_commit_and_names_every_file_of_the_old
            and sha256(git_show(S22, path)).hexdigest() != h} | {
                path for path in tool.S24_SOURCES if path.startswith('backend/trace/cj_trace/')}
     assert len(old) == 12
-    assert len(value['mismatched']) == 17 and value['mismatched'] == sorted(old | CHANGED_S26 | CHANGED_S27_2 | CHANGED_S27_7 | CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14)
+    assert len(value['mismatched']) == 17 and value['mismatched'] == sorted(old | CHANGED_S26 | CHANGED_S27_2 | CHANGED_S27_7 | CHANGED_S27_8 | CHANGED_S27_9 | CHANGED_S27_10 | CHANGED_S27_11 | CHANGED_S27_12 | CHANGED_S27_13 | CHANGED_S27_14 | CHANGED_S27_15)
     assert 'backend/trace/cj_trace/recorder.py' in value['mismatched']
 
 
@@ -1088,7 +1115,7 @@ def test_the_pin_check_usage_errors(pin_check, argv, capsys):
 
 
 def test_the_pinned_registry_constant_is_what_the_pin_check_reports_against(pin_check):
-    assert pin_check.load_tool().PINNED_SOURCES['backend/storage-registry.json'] == tool.S27_11_REGISTRY_SHA256
+    assert pin_check.load_tool().PINNED_SOURCES['backend/storage-registry.json'] == tool.S27_15_REGISTRY_SHA256
 
 
 @pytest.mark.parametrize('has_tables, spans, completions', [
