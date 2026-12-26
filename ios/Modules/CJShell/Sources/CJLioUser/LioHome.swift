@@ -15,6 +15,9 @@ final class LioComposerDraftState {
     /// Monotonic focus/blur requests observed exclusively by `LioComposerView`.
     private(set) var focusRequest: Int = 0
     private(set) var dismissFocusRequest: Int = 0
+    /// Edge-only composer focus state observed solely by `LioMotionPortraitView` so Lio enters
+    /// `.listening` while the traveler is typing without invalidating `LioHome.body` (PR-A).
+    private(set) var isComposerFocused: Bool = false
     var focusesAskedDraft: Bool = false
     var showsAttachments: Bool = false
     var sendBounceCount: Int = 0
@@ -26,6 +29,13 @@ final class LioComposerDraftState {
     /// Mirrors interactive typing from `LioComposerView` without emitting any Observation change.
     func syncFromComposer(_ value: String) {
         currentText = value
+    }
+
+    /// Updates composer focus strictly on boolean edges (no-op when unchanged) so interactive
+    /// keystrokes while focused emit zero Observation invalidations.
+    func setFocused(_ focused: Bool) {
+        guard isComposerFocused != focused else { return }
+        isComposerFocused = focused
     }
 
     /// Applies an external/programmatic draft change so `LioComposerView` syncs its `@State draft`.
@@ -40,6 +50,7 @@ final class LioComposerDraftState {
 
     func dismissKeyboard() {
         dismissFocusRequest &+= 1
+        setFocused(false)
     }
 
     func requestFocusOnChatAppear() {
@@ -1922,6 +1933,24 @@ public struct LioHome<MenuContent: View>: View {
     private var motionPortraitSuspended: Bool {
         conversation.sessionSuspended || session?.available == false || restoringChat
     }
+    private var motionPortraitSheetOccluded: Bool {
+        showsEmergencySupport
+            || showsProblemNotes
+            || showsMemoryNotePage
+            || blankRecovery != nil
+            || profileEdit != nil
+            || showsPendingFeedback
+            || feedbackDetails != nil
+            || planSheet != nil
+            || chatReviewAsking
+    }
+    private var motionPortraitCanListen: Bool {
+        !motionPortraitSuspended
+            && conversation.timelineFailure == nil
+            && !conversation.timelineUnavailable
+            && !selectedBlank
+            && consent.allowsAIProcessing
+    }
     private var motionPortraitState: LioMotionPortraitState {
         LioMotionPortraitState.resolveState(
             pendingID: conversation.pending?.id,
@@ -2236,7 +2265,10 @@ public struct LioHome<MenuContent: View>: View {
                         settingsOpen: settingsOpen,
                         sessionSuspended: motionPortraitSuspended,
                         isChatTabVisible: tab == .chat,
-                        enabled: motionPortraitEnabled
+                        enabled: motionPortraitEnabled,
+                        isOccluded: motionPortraitSheetOccluded,
+                        canListen: motionPortraitCanListen,
+                        composerState: composerState
                     )
                 } else {
                     lioLaunchPortrait(redesigned: redesignLaunch)
@@ -3535,6 +3567,8 @@ struct LioComposerView: View {
                         if onSend(outgoing) {
                             draft = ""
                             state.syncFromComposer("")
+                            typing = false
+                            state.setFocused(false)
                         }
                     } label: {
                         composerRing(filled: canSend, vermilion: canSend) {
@@ -3596,15 +3630,24 @@ struct LioComposerView: View {
             contextChipStore.syncAccount(to: next)
         }
         .onChange(of: typing) { _, isTyping in
+            state.setFocused(isTyping && isChatTab && !settingsOpen && scenePhase == .active)
             if isTyping && state.showsAttachments {
                 withAnimation(sendAnimation) { state.showsAttachments = false }
             }
         }
         .onChange(of: settingsOpen) { _, open in
             if open && state.showsAttachments { state.showsAttachments = false }
+            state.setFocused(!open && typing && isChatTab && scenePhase == .active)
         }
         .onChange(of: isChatTab) { _, onChat in
             if !onChat && state.showsAttachments { state.showsAttachments = false }
+            state.setFocused(onChat && typing && !settingsOpen && scenePhase == .active)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            state.setFocused(phase == .active && typing && isChatTab && !settingsOpen)
+        }
+        .onDisappear {
+            state.setFocused(false)
         }
         .task(id: tripSyncKey) {
             onSyncTripState()

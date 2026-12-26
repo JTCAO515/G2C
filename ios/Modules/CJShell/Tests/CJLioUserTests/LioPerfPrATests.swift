@@ -69,9 +69,43 @@ import Testing
         state.requestFocus()
         #expect(state.focusRequest == beforeFocus + 1)
 
+        // Build 109 `.listening` edge-only focus flag: fires ONCE on edge, NEVER during sustained 120Hz typing.
+        #expect(!state.isComposerFocused)
+        let focusEdgeFired = Flag()
+        withObservationTracking {
+            _ = state.isComposerFocused
+        } onChange: {
+            focusEdgeFired.fired = true
+        }
+        state.setFocused(true)
+        #expect(state.isComposerFocused)
+        #expect(focusEdgeFired.fired)
+
+        let typingWhileFocusedFired = Flag()
+        withObservationTracking {
+            _ = state.isComposerFocused
+            _ = state.externalTextRevision
+            _ = state.focusRequest
+            _ = state.dismissFocusRequest
+            _ = state.focusesAskedDraft
+            _ = state.showsAttachments
+            _ = state.sendBounceCount
+        } onChange: {
+            typingWhileFocusedFired.fired = true
+        }
+        // Repeated keystrokes and redundant focus assignments emit ZERO Observation invalidations.
+        state.setFocused(true)
+        for text in ["P", "Pl", "Pla", "Plan", "Plan 3 days in Beijing", "Plan 3 days in Beijing with hutongs"] {
+            state.syncFromComposer(text)
+        }
+        #expect(state.currentText == "Plan 3 days in Beijing with hutongs")
+        #expect(state.isComposerFocused)
+        #expect(!typingWhileFocusedFired.fired)
+
         let beforeDismiss = state.dismissFocusRequest
         state.dismissKeyboard()
         #expect(state.dismissFocusRequest == beforeDismiss + 1)
+        #expect(!state.isComposerFocused)
 
         state.requestFocusOnChatAppear()
         #expect(state.focusesAskedDraft)
@@ -696,6 +730,12 @@ import Testing
 
         // P2-3: LioComposerView reconciles externalTextRevision on initial mount and onAppear.
         #expect(home.contains(".onChange(of: state.externalTextRevision, initial: true)"))
+
+        // Build 109 `.listening` isolation: LioHome.body / floatingControls / motionPortraitState
+        // must NEVER observe `composerState.isComposerFocused` directly; only LioMotionPortraitView reads it.
+        #expect(!home.contains("composerState.isComposerFocused"))
+        #expect(home.contains("composerState: composerState"))
+        #expect(home.contains("state.setFocused("))
 
         // LioQuoteCardMenu.body must never invoke LioReplyMarkdown.render directly.
         let bodyStart = try #require(quoteMenu.range(of: "func body(content: Content) -> some View {"))

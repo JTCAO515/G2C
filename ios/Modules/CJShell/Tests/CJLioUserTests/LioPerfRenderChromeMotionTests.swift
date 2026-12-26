@@ -279,16 +279,27 @@ struct LioPerfRenderChromeMotionTests {
         #expect(bar.contains("isAppActive: scenePhase == .active && model.isVisible"))
     }
 
-    // MARK: - 4. Motion Portrait State Rules & Typing/Tab-Switch Pause
+    // MARK: - 4. Motion Portrait 5-State Rules, Listening Playback & Occlusion/Tab-Switch Pause
 
-    @Test func motionPortraitStateRulesPauseOnIdleTypingAndTabSwitch() {
+    @Test func motionPortraitStateRulesPauseOnIdleOcclusionTypingAndTabSwitch() throws {
         #expect(!LioMotionPortraitState.idle.playsVideo)
+        #expect(LioMotionPortraitState.listening.playsVideo)
         #expect(LioMotionPortraitState.thinking.playsVideo)
         #expect(LioMotionPortraitState.searching.playsVideo)
         #expect(LioMotionPortraitState.speaking.playsVideo)
 
         #expect(!LioMotionPortraitState.shouldPlayVideo(
             state: .idle, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false
+        ))
+        // Build 109: `.listening` animates while composer is focused & typing, but pauses immediately on occlusion/tab-switch.
+        #expect(LioMotionPortraitState.shouldPlayVideo(
+            state: .listening, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: true
+        ))
+        #expect(!LioMotionPortraitState.shouldPlayVideo(
+            state: .listening, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: true, isOccluded: true
+        ))
+        #expect(!LioMotionPortraitState.shouldPlayVideo(
+            state: .listening, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isChatTabVisible: false, isTyping: true
         ))
         #expect(LioMotionPortraitState.shouldPlayVideo(
             state: .thinking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false
@@ -297,9 +308,12 @@ struct LioPerfRenderChromeMotionTests {
             state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: true
         ))
         #expect(!LioMotionPortraitState.shouldPlayVideo(
+            state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isOccluded: true
+        ))
+        #expect(!LioMotionPortraitState.shouldPlayVideo(
             state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isChatTabVisible: false
         ))
-        // Player may stay warm (retained) even while tab is hidden / typing / idle.
+        // Player may stay warm (retained) even while tab is hidden / occluded / typing / idle.
         #expect(LioMotionPortraitState.mayRetainPlayer(
             enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false
         ))
@@ -319,5 +333,12 @@ struct LioPerfRenderChromeMotionTests {
         #expect(!LioMotionPortraitState.mayRetainPlayer(
             enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: true
         ))
+
+        // Build 109 still cache reuses PR-B downsampler and adds zero offscreen FBO shadow.
+        let motion = try loadSource("Redesign/LioMotionPortrait.swift")
+        #expect(motion.contains("LioPortraitCGImageCache"))
+        #expect(motion.contains("LioPortraitDownsampler.targetPixelSide"))
+        #expect(!motion.contains(".shadow("))
+        #expect(!motion.contains(".compositingGroup()"))
     }
 }

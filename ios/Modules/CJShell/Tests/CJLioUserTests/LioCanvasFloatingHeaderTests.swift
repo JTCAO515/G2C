@@ -134,8 +134,31 @@ struct LioCanvasFloatingHeaderTests {
         #expect(softener.contains(".accessibilityHidden(true)"))
 
         #expect(chrome.contains("static let headerVeil = dynamic("))
+        #expect(chrome.contains("static let portrait: CGFloat = 72"))
+        #expect(chrome.contains("static let headerCircle: CGFloat = 48"))
+        #expect(chrome.contains("static let edge: CGFloat = 29"))
         #expect(chrome.contains("static let headerBottomSpacing: CGFloat"))
-        #expect(chrome.contains("static let headerVeilSolidBand: CGFloat = 44"))
-        #expect(chrome.contains("static let headerVeilFadeBand: CGFloat = 38"))
+        #expect(chrome.contains("static let headerVeilSolidBand: CGFloat = 48"))
+        #expect(chrome.contains("static let headerVeilFadeBand: CGFloat = 42"))
+
+        // Build 109 72pt portrait geometry invariants: zero status-bar / message / 48pt button overlap.
+        let portrait: CGFloat = 72
+        let headerCircle: CGFloat = 48
+        let edge: CGFloat = 29
+        let bottomSpacing: CGFloat = 12
+        let firstMessagePadding: CGFloat = 8
+        let veilSolid: CGFloat = 48
+        let veilFade: CGFloat = 42
+        let breathOutset: CGFloat = 3
+
+        let headerTopMargin = portrait + bottomSpacing // 84pt
+        let firstMessageTop = headerTopMargin + firstMessagePadding // 92pt
+        #expect(veilSolid + veilFade < firstMessageTop, "Header veil (\(veilSolid + veilFade)pt) must finish above first message (\(firstMessageTop)pt)")
+        #expect(portrait + breathOutset < headerTopMargin, "72pt portrait + breathing ring must stay above headerTopMargin")
+
+        // Even on narrowest 320pt viewport, 48pt Settings/SOS circles keep generous clearance from 72pt portrait + ring.
+        let narrowestWidth: CGFloat = 320
+        let sideClearance = (narrowestWidth - 2 * (edge + headerCircle) - (portrait + breathOutset * 2)) / 2
+        #expect(sideClearance >= 40, "Side clearance on 320pt screen (\(sideClearance)pt) must prevent button/avatar collision")
     }
 }
