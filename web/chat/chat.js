@@ -7,7 +7,7 @@ import {
   toLegacyWireLocale,
   v4t,
 } from './v4_i18n.js';
-import { ViewGenerationController, mountFocusBarUI } from './v4_focus_bar.js';
+import { ViewGenerationController, mountFocusBarUI, safeGlobalStorage } from './v4_focus_bar.js';
 import { createEmergencyCardController, createShowCardController } from './v4_showcard.js';
 import { ActionReconciler, CursorStreamReconciler, TurnMetricsTracker, V4SseClient } from './v4_sse_client.js';
 
@@ -238,6 +238,16 @@ const STARTER_CITY_KEYS = Object.freeze({
   shanghai: 'CN_310000',
   chengdu: 'CN_510100',
 });
+// Offline Static Emergency Card is mounted & bound FIRST with ZERO Web Storage / Auth / Network dependency
+// so privacy-locked browsers and offline travelers can open it instantaneously.
+const emergencyCard = createEmergencyCardController({
+  dialogEl: $('emergency-dialog'),
+  getLocale: () => locale,
+});
+$('emergency-open')?.addEventListener('click', () => {
+  emergencyCard.open();
+});
+
 const focusController = new ViewGenerationController();
 const showCard = createShowCardController({
   dialogEl: $('showcard-dialog'),
@@ -245,13 +255,10 @@ const showCard = createShowCardController({
   backgroundRootEl: document.querySelector('main'),
   getLocale: () => locale,
 });
-const emergencyCard = createEmergencyCardController({
-  dialogEl: $('emergency-dialog'),
-  getLocale: () => locale,
-});
-const actionReconciler = new ActionReconciler({
-  storage: typeof sessionStorage !== 'undefined' ? sessionStorage : null,
-});
+// ActionReconciler is strictly scoped per session_id in startSession() so page refreshes preserve
+// pending UNKNOWN actions while explicit logout or account switches clear the prior session cleanly.
+let actionReconciler = null;
+let activeActionSessionId = null;
 const sseClient = new V4SseClient({ locale: () => locale });
 const focusBarUI = mountFocusBarUI({
   controller: focusController,
@@ -265,13 +272,20 @@ const focusBarUI = mountFocusBarUI({
   historyDrawerEl: $('history-archive-drawer'),
   getLocale: () => locale,
   onClarifyChoice: (choice) => {
+    const cur = focusController.activeFrame;
+    if (choice?.source === 'focus_city') {
+      focusController.menuHandles.invalidate('user_stayed_focus_city');
+      focusBarUI.render();
+      return;
+    }
     if (choice?.venueId) {
       focusController.transitionFocus({
-        episodeId: focusController.activeFrame?.episodeId || 'ep-clarified',
-        journeyId: focusController.activeFrame?.journeyId || null,
+        episodeId: cur?.episodeId || 'ep-clarified',
+        journeyId: cur?.journeyId || null,
         mode: 'inspect',
-        legs: focusController.activeFrame?.legs || [],
+        legs: cur?.legs || [],
         focusRefs: { selection: choice.venueId },
+        memoryEpoch: cur?.memoryEpoch ?? null,
         venueLabel: choice.label,
       });
     }
@@ -279,11 +293,6 @@ const focusBarUI = mountFocusBarUI({
   onArchiveToggle: () => {
     syncCompose();
   },
-});
-
-// Offline Static Emergency Card: zero auth, zero network, zero LLM wait — opens instantly even on welcome screen.
-$('emergency-open')?.addEventListener('click', () => {
-  emergencyCard.open();
 });
 
 // Pure ShowCard surface: zero history, zero focus bar, zero personal privacy quotes, zero background notifications.
@@ -425,19 +434,24 @@ function errorText(err) {
 }
 const current = (n) => n === generation;
 function notify(key = '') {
-  $('notice').hidden = !key;
   $('notice').textContent = key ? t(key) : '';
+  if (showCard.isOpen) {
+    // Never surface background notices while ShowCard (full or half screen) is open.
+    showCard.syncSuppressedNotice(Boolean(key));
+    return;
+  }
+  $('notice').hidden = !key;
 }
 function sessionLost(err, n) {
   if (!current(n) || !(err?.status === 401 || err?.data?.error === 'stale_session')) return false;
-  resetAccount();
+  resetAccount({ clearActionHistory: true });
   notify('sessionEnd');
   // A still-unexpired browser cookie can outlive its server grant. Go directly
   // to formal sign-in after a 401; a stale-tab 409 can find the new session.
   boot(err.status === 401);
   return true;
 }
-function resetAccount() {
+function resetAccount({ clearActionHistory = false } = {}) {
   generation++;
   rendered = '';
   requestSerial++;
@@ -448,7 +462,11 @@ function resetAccount() {
   journey?.destroy();
   journey = null;
   focusController.resetForAccountChange();
-  actionReconciler.clear();
+  if (clearActionHistory) {
+    actionReconciler?.clear();
+    activeActionSessionId = null;
+  }
+  actionReconciler = null;
   showCard.close();
   session = null;
   pending = null;
@@ -713,8 +731,14 @@ function startSession(value) {
   if (!value?.authenticated || typeof value.session_id !== 'string' || !value.session_id)
     throw new ApiError(502, {});
   const trip = !$('message').value && tripStarter();
-  resetAccount();
+  const switchedSession = Boolean(activeActionSessionId && activeActionSessionId !== value.session_id);
+  resetAccount({ clearActionHistory: switchedSession });
   session = value;
+  activeActionSessionId = value.session_id;
+  actionReconciler = new ActionReconciler({
+    storage: safeGlobalStorage('sessionStorage'),
+    storageKey: 'g2c.v4.pending_actions:' + value.session_id,
+  });
   authLoading = false;
   const n = generation;
   if (location.pathname.startsWith('/login') || new URLSearchParams(location.search).has('trip'))
@@ -785,7 +809,7 @@ $('logout').addEventListener('click', async () => {
   try {
     await request('logout', { method: 'POST', body: {} });
     if (current(n)) {
-      resetAccount();
+      resetAccount({ clearActionHistory: true });
       accountNotifications?.postMessage('session changed');
       history.replaceState(null, '', '/login');
       boot();
@@ -1189,7 +1213,9 @@ function sendBytes(id, text, language, cid) {
 
 // SSE v2 turn consumer hooked to same-origin /api/chat?op=v2-turns|v2-events|v2-snapshot.
 // Enforces monotonic cursor dedup, empty tombstones, redacted receipts, 410 snapshot fallback,
-// per-view anti-hijack revision guard, and performance.now() T_useful tracking.
+// per-view anti-hijack revision guard (re-checked live per streamed chunk), logout AbortController,
+// strict same-session renewal (never silently switches accounts on 409 stale_session), and
+// performance.now() T_useful tracking.
 async function streamV2Turn({ inputRef, requestId, actionId = null, expectedJourneyVersion = null, onEvent = null }) {
   if (!session) throw new ApiError(401, {});
   const n = generation;
@@ -1215,32 +1241,70 @@ async function streamV2Turn({ inputRef, requestId, actionId = null, expectedJour
     serverFocusApplied: created.focus_applied,
   });
 
-  const reconciler = new CursorStreamReconciler({ locale });
-  const result = await sseClient.consumeTurn({
-    turnId: created.turn_id,
-    reconciler,
-    metrics,
-    buildEventsUrl: (tid, afterSeq) =>
-      `/api/chat?op=v2-events&turn_id=${encodeURIComponent(tid)}&after_seq=${afterSeq}`,
-    buildSnapshotUrl: (tid) => `/api/chat?op=v2-snapshot&turn_id=${encodeURIComponent(tid)}`,
-    getHeaders: () => (session ? { 'X-Chat-Session': session.session_id } : {}),
-    onEvent: (ev, rec, met) => {
-      if (current(n)) onEvent?.(ev, rec, met, decision);
-    },
-    onAuthRefresh: async () => {
-      try {
-        const refreshed = await request('status');
-        if (refreshed?.authenticated && refreshed.session_id) {
-          session = refreshed;
-          return true;
-        }
-      } catch {
-        /* falls through to session loss */
-      }
-      return false;
-    },
+  const reconciler = new CursorStreamReconciler({
+    locale,
+    initialMemoryEpoch: created.memory_epoch,
   });
-  return { created, decision, ...result };
+  const streamCtrl = new AbortController();
+  inflight.add(streamCtrl);
+  try {
+    const result = await sseClient.consumeTurn({
+      turnId: created.turn_id,
+      initialMemoryEpoch: created.memory_epoch,
+      reconciler,
+      metrics,
+      signal: streamCtrl.signal,
+      buildEventsUrl: (tid, afterSeq) =>
+        `/api/chat?op=v2-events&turn_id=${encodeURIComponent(tid)}&after_seq=${afterSeq}`,
+      buildSnapshotUrl: (tid) => `/api/chat?op=v2-snapshot&turn_id=${encodeURIComponent(tid)}`,
+      getHeaders: () => (session ? { 'X-Chat-Session': session.session_id } : {}),
+      onEvent: (ev, rec, met) => {
+        if (!current(n)) return;
+        // Dynamically re-check view generation on EVERY streamed chunk so switching focus mid-stream
+        // routes late chunks to the origin task instead of hijacking the new active focus (Case #06).
+        const stillActive =
+          focusController.viewId === turnBody.view.view_id &&
+          focusController.activeRevision === turnBody.view.revision;
+        const liveDecision = stillActive
+          ? decision
+          : focusController.applyIncomingResponse({
+              turnId: created.turn_id,
+              deviceAlias: turnBody.view.device_alias,
+              viewId: turnBody.view.view_id,
+              revision: turnBody.view.revision,
+              originEpisodeId: created.episode_id,
+              payload: ev.payload,
+            });
+        onEvent?.(ev, rec, met, liveDecision);
+      },
+      onAuthRefresh: async (statusCode, errBody) => {
+        if (!current(n) || !session) return false;
+        // 409 stale_session MUST NEVER silently overwrite session; force full account reset & abort.
+        if (statusCode === 409 && errBody?.error === 'stale_session') {
+          sessionLost({ status: 409, data: { error: 'stale_session' } }, n);
+          return false;
+        }
+        if (statusCode === 401) {
+          const priorSessionId = session.session_id;
+          try {
+            const renewed = await request('renew', { method: 'POST', body: {} });
+            if (current(n) && renewed?.authenticated && renewed.session_id === priorSessionId) {
+              session = renewed;
+              return true;
+            }
+          } catch {
+            /* fall through to sessionLost */
+          }
+          sessionLost({ status: 401 }, n);
+          return false;
+        }
+        return false;
+      },
+    });
+    return { created, decision, ...result };
+  } finally {
+    inflight.delete(streamCtrl);
+  }
 }
 void streamV2Turn;
 async function digestOf(raw) {
@@ -1430,7 +1494,7 @@ function applyLanguage() {
   $('message').placeholder = t('placeholder');
   $('send').setAttribute('aria-label', t('send'));
   $('send').title = t('send');
-  $('notice').hidden = true;
+  notify();
   paintAuth();
   paintChat(true);
   journey?.render();
@@ -1458,7 +1522,7 @@ const accountNotifications =
   typeof BroadcastChannel === 'function' ? new BroadcastChannel('g2c-account-events') : null;
 if (accountNotifications)
   accountNotifications.onmessage = () => {
-    resetAccount();
+    resetAccount({ clearActionHistory: true });
     boot();
   };
 window.addEventListener('pageshow', (e) => {

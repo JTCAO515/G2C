@@ -154,7 +154,7 @@ function normalizeLegs(legs) {
 function normalizeFocusRefs(rawRefs) {
   if (!rawRefs || typeof rawRefs !== 'object') return Object.freeze({});
   const allowed = ['subject', 'selection', 'list', 'pace', 'route'];
-  const out = {};
+  const entries = [];
   for (const key of Object.keys(rawRefs)) {
     const mappedKey = key === 'list_ref' ? 'list' : key;
     if (!allowed.includes(mappedKey)) {
@@ -168,8 +168,11 @@ function normalizeFocusRefs(rawRefs) {
     if (mappedKey === 'pace' && !ALLOWED_PACE_VALUES.includes(val)) {
       throw new FocusValidationError(`focus_refs.pace must be one of ${ALLOWED_PACE_VALUES.join(', ')}`);
     }
-    out[mappedKey] = val;
+    entries.push([mappedKey, val]);
   }
+  entries.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  const out = {};
+  for (const [k, v] of entries) out[k] = v;
   return Object.freeze(out);
 }
 
@@ -426,8 +429,13 @@ export class DecisionListStore {
     return out;
   }
 
-  clear() {
+  clear({ clearDeniedRoots = false } = {}) {
     this._lists.clear();
+    if (clearDeniedRoots) this._deniedRoots.clear();
+  }
+
+  resetForAccountChange() {
+    this.clear({ clearDeniedRoots: true });
   }
 }
 
@@ -492,9 +500,12 @@ export class MenuHandleStore {
     if (roots.some((r) => this._deniedRoots.has(r))) {
       return null; // Fail-closed if source already withdrawn
     }
-    const cleanVenue = sanitizeOcrDisplay(String(venueName || ''), { maxLength: 120 }).text;
+    const rawCleanVenue = sanitizeOcrDisplay(String(venueName || ''), { maxLength: 120 }).text;
+    const cleanVenue = permitsText(rawCleanVenue) ? rawCleanVenue : '';
     const cleanDishes = Object.freeze(
-      dishLabels.map((lbl) => sanitizeOcrDisplay(String(lbl || ''), { maxLength: 120 }).text),
+      dishLabels
+        .map((lbl) => sanitizeOcrDisplay(String(lbl || ''), { maxLength: 120 }).text)
+        .filter((lbl) => lbl && permitsText(lbl)),
     );
     const ocrAudit = rawOcrText !== null ? sanitizeOcrDisplay(rawOcrText) : null;
 
@@ -553,7 +564,10 @@ export class MenuHandleStore {
   }
 
   onAccountSwitch() {
-    return this.invalidate('account_switch');
+    const had = this.invalidate('account_switch');
+    this._deniedRoots.clear();
+    this._invalidationLog = [];
+    return had;
   }
 
   onJourneySwitch() {
@@ -736,20 +750,7 @@ function resolveDeviceAlias(storage) {
   }
 }
 
-function resolvePerTabViewId(sessionStore) {
-  const key = 'g2c.v4.view_id';
-  try {
-    const existing = sessionStore?.getItem?.(key);
-    if (existing && OPAQUE_HANDLE_RE.test(existing)) return existing;
-    const fresh = makeOpaqueId('view');
-    sessionStore?.setItem?.(key, fresh);
-    return fresh;
-  } catch {
-    return makeOpaqueId('view');
-  }
-}
-
-function safeGlobalStorage(prop) {
+export function safeGlobalStorage(prop) {
   try {
     const desc = Object.getOwnPropertyDescriptor(globalThis, prop);
     if (!desc) return null;
@@ -765,14 +766,14 @@ export class ViewGenerationController {
     deviceAlias = null,
     viewId = null,
     localStore = safeGlobalStorage('localStorage'),
-    sessionStore = safeGlobalStorage('sessionStorage'),
     now = () => Date.now(),
     menuTtlMs = DEFAULT_MENU_HANDLE_TTL_MS,
   } = {}) {
     this._now = now;
     this.deviceAlias = deviceAlias && OPAQUE_HANDLE_RE.test(deviceAlias) ? deviceAlias : resolveDeviceAlias(localStore);
-    // Per-tab/window strictly isolated view_id (never shared globally across tabs/windows)
-    this.viewId = viewId && OPAQUE_HANDLE_RE.test(viewId) ? viewId : resolvePerTabViewId(sessionStore);
+    // Mint a fresh unique in-memory view_id per page/tab instance (never reused from sessionStorage
+    // after F5 refresh, Duplicate Tab, or logout/re-login, preventing 409 FOCUS_REVISION_CONFLICT).
+    this.viewId = viewId && OPAQUE_HANDLE_RE.test(viewId) ? viewId : makeOpaqueId('view');
     this._revision = 0;
     this._framesByRevision = new Map();
     this._activeFrame = null;
@@ -890,8 +891,11 @@ export class ViewGenerationController {
       return existing;
     }
 
-    // Manual selection of another venue immediately invalidates previous menu handle R!
-    if (cleanRefs.selection) {
+    const isAdvancing = rev >= this._revision;
+
+    // Manual selection of another venue immediately invalidates previous menu handle R,
+    // ONLY when advancing/replacing active focus (never for historical explicitRevision < _revision!).
+    if (isAdvancing && cleanRefs.selection) {
       this.menuHandles.onManualVenueSelect(cleanRefs.selection);
     }
 
@@ -939,11 +943,11 @@ export class ViewGenerationController {
     });
 
     this._framesByRevision.set(rev, frame);
-    if (rev >= this._revision) {
+    if (isAdvancing) {
       this._revision = rev;
       this._activeFrame = frame;
+      this._pendingClarify = null;
     }
-    this._pendingClarify = null;
     this._emit();
     return frame;
   }
@@ -1242,7 +1246,13 @@ export class ViewGenerationController {
         promptKey: 'clarifyCrossDevice',
         choices: Object.freeze([
           Object.freeze({ id: `use:${activeR.handleId}`, source: 'R', venueId: activeR.venueId, label: activeR.venueName || activeR.venueId }),
-          Object.freeze({ id: 'pick_other', source: 'reselect', venueId: null, label: 'Choose another venue' }),
+          Object.freeze({
+            id: 'pick_other',
+            source: 'reselect',
+            venueId: null,
+            labelKey: 'clarifyChooseAnotherVenue',
+            label: v4t('en', 'clarifyChooseAnotherVenue'),
+          }),
         ]),
       });
       this._pendingClarify = clarify;
@@ -1256,7 +1266,13 @@ export class ViewGenerationController {
         promptKey: 'clarifyMissingBranch',
         choices: Object.freeze([
           Object.freeze({ id: `confirm_branch:${activeR.handleId}`, source: 'confirm_branch', venueId: activeR.venueId, label: activeR.venueName || activeR.venueId }),
-          Object.freeze({ id: 'reselect_branch', source: 'reselect', venueId: null, label: 'Pick exact branch' }),
+          Object.freeze({
+            id: 'reselect_branch',
+            source: 'reselect',
+            venueId: null,
+            labelKey: 'clarifyPickExactBranch',
+            label: v4t('en', 'clarifyPickExactBranch'),
+          }),
         ]),
       });
       this._pendingClarify = clarify;
@@ -1269,8 +1285,21 @@ export class ViewGenerationController {
         reason: 'city_mismatch',
         promptKey: 'clarifyCityMismatch',
         choices: Object.freeze([
-          Object.freeze({ id: `use_menu_city:${activeR.cityKey}`, source: 'R', venueId: activeR.venueId, cityKey: activeR.cityKey, label: activeR.venueName || activeR.cityKey }),
-          Object.freeze({ id: `stay_focus_city:${effectiveCityKey}`, source: 'focus_city', venueId: null, cityKey: effectiveCityKey, label: effectiveCityKey }),
+          Object.freeze({
+            id: `use_menu_city:${activeR.cityKey}`,
+            source: 'R',
+            venueId: activeR.venueId,
+            cityKey: activeR.cityKey,
+            label: activeR.venueName || cityLabel(activeR.cityKey, 'en'),
+          }),
+          Object.freeze({
+            id: `stay_focus_city:${effectiveCityKey}`,
+            source: 'focus_city',
+            venueId: null,
+            cityKey: effectiveCityKey,
+            labelKey: 'clarifyStayFocusCity',
+            label: v4t('en', 'clarifyStayFocusCity', { city: cityLabel(effectiveCityKey, 'en') }),
+          }),
         ]),
       });
       this._pendingClarify = clarify;
@@ -1301,7 +1330,12 @@ export class ViewGenerationController {
     });
   }
 
-  /** Build a backend-aligned `POST /v2/turns` (`TurnCreateRequest`) payload. */
+  /**
+   * Build a backend-aligned `POST /v2/turns` (`TurnCreateRequest`) payload.
+   * Guarantees immutable `(device_alias, view_id, revision)` frame parity with `lio_v4_turns.py`:
+   * whenever `_activeFrame` is null or `activeR` diverges from `_activeFrame.focusRefs.subject`,
+   * commits a new immutable frame via `transitionFocus()` before emitting the wire payload.
+   */
   buildTurnCreatePayload({
     requestId,
     inputRef,
@@ -1311,20 +1345,67 @@ export class ViewGenerationController {
     clientSentMonoMs = null,
     nowMs = this._now(),
   }) {
-    const frame = this._activeFrame;
+    let frame = this._activeFrame;
     const activeR = this.menuHandles.getActive({ nowMs, journeyId: frame?.journeyId ?? null });
-    const mergedRefs = { ...(frame?.focusRefs || {}) };
-    if (activeR && !mergedRefs.subject) mergedRefs.subject = activeR.handleId;
+
+    if (!frame) {
+      frame = this.transitionFocus({
+        episodeId: makeOpaqueId('ep'),
+        journeyId: null,
+        mode: 'preview',
+        legs: [],
+        focusRefs: activeR ? { subject: activeR.handleId } : {},
+        memoryEpoch: null,
+      });
+    } else if (activeR && frame.focusRefs.subject !== activeR.handleId) {
+      frame = this.transitionFocus({
+        episodeId: frame.episodeId,
+        journeyId: frame.journeyId,
+        mode: frame.mode,
+        legs: frame.legs,
+        focusRefs: { ...frame.focusRefs, subject: activeR.handleId },
+        memoryEpoch: frame.memoryEpoch,
+        targetDateIso: frame.targetDateIso,
+        targetMealSlot: frame.targetMealSlot,
+        compareCities: frame.compareCities,
+        preferenceCategories: [...frame.basis.preferenceCategories],
+        venueLabel: frame.venueLabel,
+      });
+    } else if (
+      !activeR &&
+      frame.focusRefs.subject &&
+      this.menuHandles.invalidationHistory.some((rec) => rec.handleId === frame.focusRefs.subject)
+    ) {
+      const nextRefs = { ...frame.focusRefs };
+      delete nextRefs.subject;
+      frame = this.transitionFocus({
+        episodeId: frame.episodeId,
+        journeyId: frame.journeyId,
+        mode: frame.mode,
+        legs: frame.legs,
+        focusRefs: nextRefs,
+        memoryEpoch: frame.memoryEpoch,
+        targetDateIso: frame.targetDateIso,
+        targetMealSlot: frame.targetMealSlot,
+        compareCities: frame.compareCities,
+        preferenceCategories: [...frame.basis.preferenceCategories],
+        venueLabel: frame.venueLabel,
+      });
+    }
 
     const payload = {
       request_id: requestId,
-      episode_id: frame?.episodeId || makeOpaqueId('ep'),
-      journey_id: frame?.journeyId ?? null,
-      mode: frame?.mode || 'preview',
-      view: this.getViewTuple(),
-      legs: (frame?.legs || []).map((l) => ({ leg_no: l.leg_no, city_key: l.city_key })),
-      focus_refs: mergedRefs,
-      memory_epoch: frame ? frame.memoryEpoch : null,
+      episode_id: frame.episodeId,
+      journey_id: frame.journeyId ?? null,
+      mode: frame.mode,
+      view: Object.freeze({
+        device_alias: frame.deviceAlias,
+        view_id: frame.viewId,
+        revision: frame.revision,
+      }),
+      legs: frame.legs.map((l) => ({ leg_no: l.leg_no, city_key: l.city_key })),
+      focus_refs: { ...frame.focusRefs },
+      memory_epoch: frame.memoryEpoch,
       locale: normalizeV4Locale(locale),
       input_ref: inputRef,
     };
@@ -1436,15 +1517,16 @@ export class ViewGenerationController {
     return Object.freeze(capsules);
   }
 
-  /** Reset transient state safely on account switch / logout. */
+  /** Reset transient state safely on account switch / logout, minting a fresh viewId to avoid revision collisions. */
   resetForAccountChange() {
     this.menuHandles.onAccountSwitch();
-    this.lists.clear();
+    this.lists.resetForAccountChange();
     this.archives.clear();
     this._taskRecords.clear();
     this._framesByRevision.clear();
     this._activeFrame = null;
     this._revision = 0;
+    this.viewId = makeOpaqueId('view');
     this._basisExpanded = false;
     this._pendingClarify = null;
     this._statusNote = null;
@@ -1567,7 +1649,10 @@ export function mountFocusBarUI({
         clarifyPanelEl.append(el(doc, 'p', 'focus-clarify-prompt', promptText));
         const btnRow = el(doc, 'div', 'focus-clarify-actions');
         for (const choice of clarify.choices.slice(0, 2)) {
-          const btn = el(doc, 'button', 'quiet focus-clarify-btn', choice.label);
+          const btnLabel = choice.labelKey
+            ? v4t(loc, choice.labelKey, choice.cityKey ? { city: cityLabel(choice.cityKey, loc) } : null)
+            : choice.label || (choice.cityKey ? cityLabel(choice.cityKey, loc) : '');
+          const btn = el(doc, 'button', 'quiet focus-clarify-btn', btnLabel);
           btn.type = 'button';
           btn.addEventListener('click', () => {
             controller.clearClarify();

@@ -100,6 +100,9 @@ export const V4_COPY = Object.freeze({
     clarifyMissingBranch: 'The scanned menu has no verified branch location. Choose how to proceed:',
     clarifyCityMismatch: 'The viewed venue is in a different city than your current focus. Choose one:',
     clarifyMultiList: 'More than one candidate list is open. Choose which place you mean:',
+    clarifyChooseAnotherVenue: 'Choose another venue',
+    clarifyPickExactBranch: 'Pick exact branch',
+    clarifyStayFocusCity: 'Stay in {city}',
     slotTombstone: 'Removed from this list (slot #{ordinal} preserved)',
     slotRankExpired: 'Previous ranking expired. Ask Lio to search again in your chosen area.',
     eventTombstone: 'This item is hidden per your privacy settings.',
@@ -180,6 +183,9 @@ export const V4_COPY = Object.freeze({
     clarifyMissingBranch: '扫码菜单缺少分店位置证据，请确认下一步：',
     clarifyCityMismatch: '刚看过的门店与当前焦点城市不一致，请点选：',
     clarifyMultiList: '当前有多个候选列表，请点选你指的门店：',
+    clarifyChooseAnotherVenue: '改选其他门店',
+    clarifyPickExactBranch: '选择具体分店',
+    clarifyStayFocusCity: '继续留在{city}',
     slotTombstone: '此项已移除（保留第 {ordinal} 号位，不补号）',
     slotRankExpired: '先前的排序依据已失效，请告诉 Lio 你想在哪个区域重新筛选。',
     eventTombstone: '此内容已按隐私设置隐藏。',
@@ -260,6 +266,9 @@ export const V4_COPY = Object.freeze({
     clarifyMissingBranch: 'Le menu scanné ne prouve pas l’établissement exact. Choisissez comment continuer :',
     clarifyCityMismatch: 'Le lieu consulté se trouve dans une autre ville que votre cible actuelle :',
     clarifyMultiList: 'Plusieurs listes de candidats sont actives. Sélectionnez le lieu souhaité :',
+    clarifyChooseAnotherVenue: 'Choisir un autre lieu',
+    clarifyPickExactBranch: 'Choisir l’établissement exact',
+    clarifyStayFocusCity: 'Rester sur {city}',
     slotTombstone: 'Retiré de la liste (emplacement n°{ordinal} conservé)',
     slotRankExpired: 'Le classement précédent n’est plus valable. Demandez une nouvelle recherche.',
     eventTombstone: 'Contenu masqué selon vos paramètres de confidentialité.',
@@ -340,6 +349,9 @@ export const V4_COPY = Object.freeze({
     clarifyMissingBranch: '読み取ったメニューに店舗情報がありません。次を選んでください：',
     clarifyCityMismatch: '確認した店舗は現在の対象都市と異なります。選んでください：',
     clarifyMultiList: '複数の候補リストがあります。希望の店舗を選んでください：',
+    clarifyChooseAnotherVenue: '別の店舗を選ぶ',
+    clarifyPickExactBranch: '正確な支店を選ぶ',
+    clarifyStayFocusCity: '{city}のままにする',
     slotTombstone: 'リストから削除済み（{ordinal}番枠を保持）',
     slotRankExpired: '以前の並び替え条件は無効になりました。エリアを指定して再検索してください。',
     eventTombstone: 'プライバシー設定により非表示になりました。',
@@ -420,6 +432,9 @@ export const V4_COPY = Object.freeze({
     clarifyMissingBranch: 'В скане меню нет подтвержденного филиала. Выберите действие:',
     clarifyCityMismatch: 'Заведение находится в другом городе. Выберите нужный вариант:',
     clarifyMultiList: 'Открыто несколько списков кандидатов. Выберите заведение:',
+    clarifyChooseAnotherVenue: 'Выбрать другое место',
+    clarifyPickExactBranch: 'Уточнить филиал',
+    clarifyStayFocusCity: 'Остаться в г. {city}',
     slotTombstone: 'Удалено из списка (позиция №{ordinal} сохранена)',
     slotRankExpired: 'Прежний порядок сортировки недействителен. Попросите Lio подобрать варианты заново.',
     eventTombstone: 'Скрыто согласно вашим настройкам приватности.',
@@ -500,6 +515,9 @@ export const V4_COPY = Object.freeze({
     clarifyMissingBranch: 'El menú escaneado no incluye evidencia de sucursal. Elige cómo continuar:',
     clarifyCityMismatch: 'El lugar visto está en otra ciudad distinta a tu enfoque actual:',
     clarifyMultiList: 'Hay más de una lista abierta. Elige el lugar al que te refieres:',
+    clarifyChooseAnotherVenue: 'Elegir otro lugar',
+    clarifyPickExactBranch: 'Elegir sucursal exacta',
+    clarifyStayFocusCity: 'Seguir en {city}',
     slotTombstone: 'Eliminado de la lista (posición #{ordinal} conservada)',
     slotRankExpired: 'El orden anterior ya no es válido. Pide a Lio una nueva búsqueda en tu zona.',
     eventTombstone: 'Contenido oculto según tus ajustes de privacidad.',
@@ -580,6 +598,9 @@ export const V4_COPY = Object.freeze({
     clarifyMissingBranch: '스캔한 메뉴에 지점 정보가 없습니다. 진행할 항목을 선택하세요:',
     clarifyCityMismatch: '방금 본 매장이 현재 대상 도시와 다릅니다. 선택해 주세요:',
     clarifyMultiList: '열려 있는 후보 목록이 여러 개입니다. 원하시는 매장을 선택하세요:',
+    clarifyChooseAnotherVenue: '다른 매장 선택',
+    clarifyPickExactBranch: '정확한 지점 선택',
+    clarifyStayFocusCity: '{city} 유지',
     slotTombstone: '목록에서 제거됨 ({ordinal}번 자리 유지)',
     slotRankExpired: '이전 정렬 기준이 만료되었습니다. 원하는 지역으로 다시 검색해 주세요.',
     eventTombstone: '개인정보 설정에 따라 숨겨진 항목입니다.',
@@ -660,6 +681,9 @@ export const V4_COPY = Object.freeze({
     clarifyMissingBranch: 'Die gescannte Speisekarte hat keinen Filialnachweis. Bitte wählen Sie das Vorgehen:',
     clarifyCityMismatch: 'Der angesehene Ort liegt in einer anderen Stadt als Ihr aktueller Fokus:',
     clarifyMultiList: 'Es sind mehrere Vorschlagslisten offen. Bitte wählen Sie den gewünschten Ort:',
+    clarifyChooseAnotherVenue: 'Anderen Ort wählen',
+    clarifyPickExactBranch: 'Genaue Filiale wählen',
+    clarifyStayFocusCity: 'Bei {city} bleiben',
     slotTombstone: 'Aus dieser Liste entfernt (Platz #{ordinal} bleibt frei)',
     slotRankExpired: 'Die frühere Sortierung ist ungültig. Bitten Sie Lio um eine neue Suche in Ihrem Wunschgebiet.',
     eventTombstone: 'Gemäß Ihren Datenschutzeinstellungen ausgeblendet.',
@@ -746,9 +770,18 @@ const MEAL_SLOTS = Object.freeze({
  */
 export function formatChinaLocalDate(isoDate, locale, mealSlot = null) {
   if (typeof isoDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return null;
-  const [, mmStr, ddStr] = isoDate.split('-');
+  const [yyyyStr, mmStr, ddStr] = isoDate.split('-');
+  const year = Number(yyyyStr);
   const month = Number(mmStr);
   const day = Number(ddStr);
+  const check = new Date(Date.UTC(year, month - 1, day));
+  if (
+    check.getUTCFullYear() !== year ||
+    check.getUTCMonth() !== month - 1 ||
+    check.getUTCDate() !== day
+  ) {
+    return null;
+  }
   const loc = normalizeV4Locale(locale);
   const slotEntry = mealSlot && Object.hasOwn(MEAL_SLOTS, mealSlot) ? MEAL_SLOTS[mealSlot] : null;
   const slotText = slotEntry ? slotEntry[loc] || slotEntry.en : '';

@@ -221,7 +221,10 @@ export function createShowCardController({
     currentCard = sanitizeShowCardPayload(rawPayload);
     displayMode = mode === 'half' ? 'half' : 'full';
     if (noticeEl) {
-      noticeWasHidden = Boolean(noticeEl.hidden);
+      // Only capture noticeWasHidden on the initial open so repeated open() calls never clobber it.
+      if (noticeEl.dataset.showcardSuppressed !== 'true') {
+        noticeWasHidden = Boolean(noticeEl.hidden);
+      }
       noticeEl.hidden = true;
       noticeEl.dataset.showcardSuppressed = 'true';
     }
@@ -236,6 +239,14 @@ export function createShowCardController({
       dialogEl.hidden = false;
     }
     return currentCard;
+  }
+
+  /** Record a background notice state update while ShowCard stays strictly suppressed. */
+  function syncSuppressedNotice(hasNotice) {
+    if (noticeEl && noticeEl.dataset.showcardSuppressed === 'true') {
+      noticeWasHidden = !hasNotice;
+      noticeEl.hidden = true;
+    }
   }
 
   function close() {
@@ -264,6 +275,7 @@ export function createShowCardController({
     open,
     close,
     render,
+    syncSuppressedNotice,
     get isOpen() {
       return Boolean(dialogEl.open && currentCard);
     },

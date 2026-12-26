@@ -4,6 +4,7 @@
 // Aligned 1:1 with backend/cj_api/lio_v4_turns.py. Pure ES module (browser & Node.js compatible).
 
 import { permitsText } from './public-display.js';
+import { epochsEqual } from './v4_focus_bar.js';
 import { normalizeV4Locale, v4t } from './v4_i18n.js';
 
 export const V4_EVENT_TYPES = Object.freeze([
@@ -193,7 +194,7 @@ export class SseFrameParser {
 // ---------------------------------------------------------------------------
 
 export class CursorStreamReconciler {
-  constructor({ locale = 'en' } = {}) {
+  constructor({ locale = 'en', initialMemoryEpoch = undefined } = {}) {
     this._locale = normalizeV4Locale(locale);
     this.lastAppliedSeq = 0;
     this.appliedEvents = []; // ordered array of unique applied events
@@ -203,7 +204,7 @@ export class CursorStreamReconciler {
     this.outOfOrderCount = 0;
     this.terminalReached = false;
     this.terminalEventType = null;
-    this.lastKnownMemoryEpoch = undefined; // undefined = unobserved yet; null = unobserved row on server
+    this.lastKnownMemoryEpoch = initialMemoryEpoch; // undefined = unobserved yet; null = unobserved row on server
     this._committedActionIds = new Set(); // guarantees zero duplicate commit / billing
   }
 
@@ -219,21 +220,51 @@ export class CursorStreamReconciler {
     return [...this._buffered.keys()].sort((a, b) => a - b);
   }
 
+  /** Purge any buffered out-of-order events before reconnect/snapshot so stale pre-withdrawal data cannot survive. */
+  clearBuffer() {
+    this._buffered.clear();
+  }
+
   /**
    * Ingest one wire event.
    * Returns newly applied contiguous events in strict `seq` order (`1,2,2,4` -> applies `1,2`,
    * holds `4`, resumes `after_seq=2` -> receives `3,4` -> applies `3,4`, total `[1,2,3,4]` once!).
+   * Fence upgrades (`tombstone: true` or `redacted: true`) on an already-applied or buffered `seq`
+   * overwrite in place and are NEVER silently discarded as duplicates!
    */
   ingest(rawEvent) {
     const event = normalizeWireEvent(rawEvent, { locale: this._locale });
 
-    // Single terminal constraint: ignore trailing events after terminal end/stop
+    // In-place privacy fence upgrade for already-applied seq (even after terminal)
+    if (this._appliedBySeq.has(event.seq)) {
+      const idx = this._appliedBySeq.get(event.seq);
+      const prev = this.appliedEvents[idx];
+      if ((event.tombstone && !prev.tombstone) || (event.redacted && !prev.redacted)) {
+        this.appliedEvents[idx] = event;
+        return [event];
+      }
+      this.duplicateCount += 1;
+      return [];
+    }
+
+    // In-place privacy fence upgrade for out-of-order buffered seq
+    if (this._buffered.has(event.seq)) {
+      const prevBuf = this._buffered.get(event.seq);
+      if ((event.tombstone && !prevBuf.tombstone) || (event.redacted && !prevBuf.redacted)) {
+        this._buffered.set(event.seq, event);
+        return [];
+      }
+      this.duplicateCount += 1;
+      return [];
+    }
+
+    // Single terminal constraint: ignore new trailing events after terminal end/stop
     if (this.terminalReached) {
       this.duplicateCount += 1;
       return [];
     }
 
-    if (event.seq <= this.lastAppliedSeq || this._buffered.has(event.seq)) {
+    if (event.seq <= this.lastAppliedSeq) {
       this.duplicateCount += 1;
       return [];
     }
@@ -269,9 +300,11 @@ export class CursorStreamReconciler {
 
   /**
    * Reconcile a freshly fence-authorized snapshot returned after `410 Gone` (or privacy withdrawal):
-   * - Updates any already-applied `seq` in place if it became tombstoned or redacted (actively purging
-   *   old original text!).
+   * - Fail-closed purges pre-window cached events when `minSnapSeq > 1` and `memory_epoch` drifted
+   *   or was previously unknown (tombstones non-receipts; preserves SAVED receipts while redacting display).
+   * - Updates any already-applied `seq` in place if it became tombstoned or redacted.
    * - Appends unseen retained `seq` values in ascending order without duplicating side effects.
+   * - Unconditionally clears `_buffered` so stale pre-snapshot out-of-order entries never linger.
    */
   applySnapshot(snapshot) {
     if (!snapshot || !Array.isArray(snapshot.events)) {
@@ -284,18 +317,26 @@ export class CursorStreamReconciler {
     const newlyApplied = [];
     const updatedInPlace = [];
 
-    // Fail-closed: if memory_epoch drifted across a 410 cursor eviction window, purge any pre-window
-    // non-receipt cached events that are no longer present in the authorized snapshot!
     const snapEpoch = Object.hasOwn(snapshot, 'memory_epoch') ? snapshot.memory_epoch : undefined;
-    const epochDrifted =
-      snapEpoch !== undefined &&
-      this.lastKnownMemoryEpoch !== undefined &&
-      snapEpoch !== this.lastKnownMemoryEpoch;
+    const epochChangedOrUnknown =
+      this.lastKnownMemoryEpoch === undefined ||
+      snapEpoch === undefined ||
+      !epochsEqual(snapEpoch, this.lastKnownMemoryEpoch);
     const minSnapSeq = sorted.length > 0 ? sorted[0].seq : Number.POSITIVE_INFINITY;
-    if (epochDrifted && minSnapSeq > 1) {
+    if (minSnapSeq > 1 && epochChangedOrUnknown) {
       for (let i = 0; i < this.appliedEvents.length; i++) {
         const prev = this.appliedEvents[i];
-        if (prev.seq < minSnapSeq && !prev.tombstone && prev.event_type !== 'receipt' && prev.event_type !== 'status') {
+        if (prev.seq >= minSnapSeq) continue;
+        if (prev.event_type === 'receipt') {
+          if (!prev.tombstone && !prev.redacted) {
+            const redacted = normalizeWireEvent(
+              { ...prev, tombstone: false, redacted: true },
+              { locale: this._locale },
+            );
+            this.appliedEvents[i] = redacted;
+            updatedInPlace.push(redacted);
+          }
+        } else if (!prev.tombstone && prev.event_type !== 'status') {
           const tomb = normalizeWireEvent(
             { ...prev, tombstone: true, redacted: false, payload: null },
             { locale: this._locale },
@@ -324,11 +365,9 @@ export class CursorStreamReconciler {
       if (this.terminalReached) continue;
 
       if (ev.seq <= this.lastAppliedSeq) {
-        // Evicted gap before our cursor is not re-inserted
         continue;
       }
 
-      // Advance across expired cursor window cleanly when recovering from 410 snapshot
       this._buffered.delete(ev.seq);
       this.lastAppliedSeq = ev.seq;
       this._appliedBySeq.set(ev.seq, this.appliedEvents.length);
@@ -340,13 +379,17 @@ export class CursorStreamReconciler {
       if (TERMINAL_EVENT_TYPES.has(ev.event_type)) {
         this.terminalReached = true;
         this.terminalEventType = ev.event_type;
-        this._buffered.clear();
       }
     }
 
-    // Purge any obsolete buffered events <= lastAppliedSeq
-    for (const key of [...this._buffered.keys()]) {
-      if (key <= this.lastAppliedSeq) this._buffered.delete(key);
+    // Unconditionally clear out-of-order buffer on snapshot recovery
+    this._buffered.clear();
+
+    if (snapshot.status === 'completed' || snapshot.status === 'stopped') {
+      this.terminalReached = true;
+      if (!this.terminalEventType) {
+        this.terminalEventType = snapshot.status === 'completed' ? 'end' : 'stop';
+      }
     }
 
     if (Number.isSafeInteger(snapshot.last_seq) && snapshot.last_seq > this.lastAppliedSeq) {
@@ -445,11 +488,23 @@ export class TurnMetricsTracker {
 
     if (USEFUL_EVENT_TYPES.has(event.event_type)) {
       const payload = event.payload;
+      const hasPayloadKeys = payload !== null && Object.keys(payload).length > 0;
+      const textValid =
+        !hasPayloadKeys
+          ? false
+          : Object.hasOwn(payload, 'text')
+            ? typeof payload.text === 'string' && payload.text.trim().length > 0 && permitsText(payload.text)
+            : true;
+      const receiptOutcomeValid =
+        event.event_type !== 'receipt' ||
+        payload?.outcome === 'SAVED' ||
+        payload?.outcome === 'NOT_SAVED';
       const isVerified =
-        payload !== null &&
+        hasPayloadKeys &&
         payload.verified !== false &&
         payload.provenance_complete !== false &&
-        (typeof payload.text !== 'string' || permitsText(payload.text));
+        textValid &&
+        receiptOutcomeValid;
 
       if (isVerified) {
         if (event.event_type === 'verified_block') {
@@ -557,6 +612,12 @@ export class ActionReconciler {
     }
     const existing = this._actions.get(actionId);
     if (existing) {
+      if (existing.status === 'CONFLICT') {
+        throw new ActionIdConflictError(`action_id ${actionId} is locked in CONFLICT state and cannot be retried`, {
+          actionId,
+          status: 409,
+        });
+      }
       if (existing.payloadDigest !== payloadDigest) {
         throw new ActionIdConflictError(`action_id ${actionId} already bound to different payload`, {
           actionId,
@@ -664,6 +725,19 @@ export class ActionReconciler {
 // SSE v2 Streaming & Reconnection Client (`/v2/turns/{id}/events` + `/snapshot`)
 // ---------------------------------------------------------------------------
 
+function validateSameOriginRelativeUrl(rawUrl) {
+  if (
+    typeof rawUrl !== 'string' ||
+    !rawUrl.startsWith('/') ||
+    rawUrl.startsWith('//') ||
+    /[\u0000-\u0020\\]/.test(rawUrl) ||
+    /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(rawUrl)
+  ) {
+    throw new SseContractError(`snapshot_url must be a same-origin relative path (got ${String(rawUrl)})`);
+  }
+  return rawUrl;
+}
+
 export class V4SseClient {
   constructor({
     fetchImpl = (...args) => globalThis.fetch(...args),
@@ -680,10 +754,11 @@ export class V4SseClient {
   /**
    * Consume `/v2/turns/{turnId}/events` (SSE stream or JSON replay) with:
    * - Continuous monotonic cursor reconnect (`after_seq` + `Last-Event-ID: seq:<N>`)
-   * - Re-authentication hook on `401` / `409 stale_session`
+   * - Clearing stale out-of-order buffer before every reconnect
+   * - Strict re-authentication hook on `401` or `409 stale_session` ONLY (other 409s throw immediately)
    * - Empty tombstone rendering & cached text purging
    * - Redacted committed receipt handling (`SAVED` preserved, withdrawn fields redacted)
-   * - Automatic `410 Gone` authorized snapshot recovery (`/v2/turns/{turnId}/snapshot`)
+   * - Automatic `410 Gone` authorized snapshot recovery (`/v2/turns/{turnId}/snapshot`) with same-origin guard
    * - `performance.now()` monotonic `T_useful` / `T_text` / `T_complete` / `T_save` tracking
    */
   async consumeTurn({
@@ -691,7 +766,8 @@ export class V4SseClient {
     buildEventsUrl,
     buildSnapshotUrl,
     getHeaders = () => ({}),
-    reconciler = new CursorStreamReconciler({ locale: this._locale() }),
+    initialMemoryEpoch = undefined,
+    reconciler = new CursorStreamReconciler({ locale: this._locale(), initialMemoryEpoch }),
     metrics = new TurnMetricsTracker({ monoNow: this._monoNow }),
     onEvent = null,
     onTombstone = null,
@@ -704,6 +780,9 @@ export class V4SseClient {
     signal = null,
   }) {
     if (metrics.sentMonoMs === null) metrics.markSent();
+    if (initialMemoryEpoch !== undefined && reconciler.lastKnownMemoryEpoch === undefined) {
+      reconciler.lastKnownMemoryEpoch = initialMemoryEpoch;
+    }
 
     let attempts = 0;
     let authRefreshes = 0;
@@ -717,8 +796,9 @@ export class V4SseClient {
     };
 
     const recoverFromSnapshot = async (snapshotUrl) => {
+      const safeUrl = validateSameOriginRelativeUrl(snapshotUrl);
       const headers = { Accept: 'application/json', ...(await getHeaders()) };
-      const snapRes = await this._fetch(snapshotUrl, {
+      const snapRes = await this._fetch(safeUrl, {
         method: 'GET',
         headers,
         cache: 'no-store',
@@ -766,20 +846,38 @@ export class V4SseClient {
         if (signal?.aborted) break;
         attempts += 1;
         if (attempts > maxRetries) throw networkErr;
+        reconciler.clearBuffer();
         onReconnect?.({ attempt: attempts, afterSeq: reconciler.resumeAfterSeq, reason: 'network_error' });
         await this._sleep(retryDelayMs * attempts);
         continue;
       }
 
-      // Re-authentication on 401 or stale_session 409
+      // Strict 401 vs 409 handling: only 401 or 409 with `error === 'stale_session'` triggers session handler.
       if (response.status === 401 || response.status === 409) {
+        let errBody = null;
+        try {
+          errBody = await response.json();
+        } catch {
+          errBody = null;
+        }
+        const isStaleSession = response.status === 409 && errBody?.error === 'stale_session';
+        if (response.status === 409 && !isStaleSession) {
+          const err = new Error('Conflict returned on turn events (HTTP 409)');
+          err.status = 409;
+          err.data = errBody;
+          throw err;
+        }
         if (typeof onAuthRefresh === 'function' && authRefreshes < 2) {
           authRefreshes += 1;
-          const refreshed = await onAuthRefresh(response.status);
-          if (refreshed) continue;
+          const refreshed = await onAuthRefresh(response.status, errBody);
+          if (refreshed) {
+            reconciler.clearBuffer();
+            continue;
+          }
         }
         const err = new Error(`Authentication required (HTTP ${response.status})`);
         err.status = response.status;
+        err.data = errBody;
         throw err;
       }
 
@@ -793,12 +891,13 @@ export class V4SseClient {
         }
         const serverSnapUrl = body?.error?.snapshot_url;
         const resolvedSnapUrl = buildSnapshotUrl
-          ? buildSnapshotUrl(turnId, serverSnapUrl)
-          : serverSnapUrl;
+          ? buildSnapshotUrl(turnId, serverSnapUrl ? validateSameOriginRelativeUrl(serverSnapUrl) : null)
+          : validateSameOriginRelativeUrl(serverSnapUrl);
         await recoverFromSnapshot(resolvedSnapUrl);
         if (reconciler.terminalReached) break;
         attempts += 1;
         if (attempts > maxRetries) break;
+        reconciler.clearBuffer();
         continue;
       }
 
@@ -809,6 +908,7 @@ export class V4SseClient {
           err.status = response.status;
           throw err;
         }
+        reconciler.clearBuffer();
         onReconnect?.({ attempt: attempts, afterSeq: reconciler.resumeAfterSeq, reason: `http_${response.status}` });
         await this._sleep(retryDelayMs * attempts);
         continue;
@@ -819,57 +919,102 @@ export class V4SseClient {
         const parser = new SseFrameParser();
         const decoder = new TextDecoder('utf-8');
         let streamFailed = false;
-        try {
-          if (response.body && typeof response.body.getReader === 'function') {
-            const reader = response.body.getReader();
-            while (true) {
-              const { value, done } = await reader.read();
-              if (done) break;
-              const text = typeof value === 'string' ? value : decoder.decode(value, { stream: true });
-              for (const frame of parser.feed(text)) {
-                if (!frame.data) continue;
-                const parsed = JSON.parse(frame.data);
-                const applied = reconciler.ingest(parsed);
-                for (const ev of applied) dispatchApplied(ev);
-              }
-            }
-          } else if (response.body && typeof response.body[Symbol.asyncIterator] === 'function') {
-            for await (const chunk of response.body) {
-              const text = typeof chunk === 'string' ? chunk : decoder.decode(chunk, { stream: true });
-              for (const frame of parser.feed(text)) {
-                if (!frame.data) continue;
-                const parsed = JSON.parse(frame.data);
-                const applied = reconciler.ingest(parsed);
-                for (const ev of applied) dispatchApplied(ev);
-              }
-            }
-          } else if (typeof response.text === 'function') {
-            const full = await response.text();
-            for (const frame of parser.feed(full)) {
-              if (!frame.data) continue;
-              const parsed = JSON.parse(frame.data);
-              const applied = reconciler.ingest(parsed);
-              for (const ev of applied) dispatchApplied(ev);
-            }
-          }
-          for (const frame of parser.finish()) {
+        const applyFrames = (frames) => {
+          const batch = [];
+          for (const frame of frames) {
             if (!frame.data) continue;
             const parsed = JSON.parse(frame.data);
-            const applied = reconciler.ingest(parsed);
+            batch.push(...reconciler.ingest(parsed));
+          }
+          return batch;
+        };
+
+        if (response.body && typeof response.body.getReader === 'function') {
+          const reader = response.body.getReader();
+          while (true) {
+            let chunkRes;
+            try {
+              chunkRes = await reader.read();
+            } catch (streamErr) {
+              if (signal?.aborted) {
+                streamFailed = true;
+                break;
+              }
+              streamFailed = true;
+              attempts += 1;
+              if (attempts > maxRetries) throw streamErr;
+              reconciler.clearBuffer();
+              onReconnect?.({ attempt: attempts, afterSeq: reconciler.resumeAfterSeq, reason: 'stream_interrupted' });
+              await this._sleep(retryDelayMs * attempts);
+              break;
+            }
+            if (chunkRes.done) break;
+            const text =
+              typeof chunkRes.value === 'string'
+                ? chunkRes.value
+                : decoder.decode(chunkRes.value, { stream: true });
+            const applied = applyFrames(parser.feed(text));
             for (const ev of applied) dispatchApplied(ev);
           }
-        } catch (streamErr) {
-          if (signal?.aborted) break;
-          streamFailed = true;
-          attempts += 1;
-          if (attempts > maxRetries) throw streamErr;
-          onReconnect?.({ attempt: attempts, afterSeq: reconciler.resumeAfterSeq, reason: 'stream_interrupted' });
-          await this._sleep(retryDelayMs * attempts);
-          continue;
+        } else if (response.body && typeof response.body[Symbol.asyncIterator] === 'function') {
+          const iterator = response.body[Symbol.asyncIterator]();
+          while (true) {
+            let step;
+            try {
+              step = await iterator.next();
+            } catch (streamErr) {
+              if (signal?.aborted) {
+                streamFailed = true;
+                break;
+              }
+              streamFailed = true;
+              attempts += 1;
+              if (attempts > maxRetries) throw streamErr;
+              reconciler.clearBuffer();
+              onReconnect?.({ attempt: attempts, afterSeq: reconciler.resumeAfterSeq, reason: 'stream_interrupted' });
+              await this._sleep(retryDelayMs * attempts);
+              break;
+            }
+            if (step.done) break;
+            const text =
+              typeof step.value === 'string'
+                ? step.value
+                : decoder.decode(step.value, { stream: true });
+            const applied = applyFrames(parser.feed(text));
+            for (const ev of applied) dispatchApplied(ev);
+          }
+        } else if (typeof response.text === 'function') {
+          let full;
+          try {
+            full = await response.text();
+          } catch (streamErr) {
+            if (signal?.aborted) break;
+            streamFailed = true;
+            attempts += 1;
+            if (attempts > maxRetries) throw streamErr;
+            reconciler.clearBuffer();
+            onReconnect?.({ attempt: attempts, afterSeq: reconciler.resumeAfterSeq, reason: 'stream_interrupted' });
+            await this._sleep(retryDelayMs * attempts);
+            continue;
+          }
+          const applied = applyFrames(parser.feed(full));
+          for (const ev of applied) dispatchApplied(ev);
         }
-        if (!streamFailed && !reconciler.terminalReached) {
+
+        if (signal?.aborted) break;
+        if (streamFailed) continue;
+
+        // Flush trailing UTF-8 multibyte bytes before finishing SSE parser
+        const tail = decoder.decode();
+        if (tail) {
+          for (const ev of applyFrames(parser.feed(tail))) dispatchApplied(ev);
+        }
+        for (const ev of applyFrames(parser.finish())) dispatchApplied(ev);
+
+        if (!reconciler.terminalReached) {
           attempts += 1;
           if (attempts > maxRetries) break;
+          reconciler.clearBuffer();
           onReconnect?.({ attempt: attempts, afterSeq: reconciler.resumeAfterSeq, reason: 'stream_eof_before_terminal' });
           await this._sleep(retryDelayMs * attempts);
         }
@@ -884,6 +1029,7 @@ export class V4SseClient {
         if (data?.terminal === true || reconciler.terminalReached) break;
         attempts += 1;
         if (attempts > maxRetries) break;
+        reconciler.clearBuffer();
         onReconnect?.({ attempt: attempts, afterSeq: reconciler.resumeAfterSeq, reason: 'json_poll_continue' });
         await this._sleep(retryDelayMs);
       }

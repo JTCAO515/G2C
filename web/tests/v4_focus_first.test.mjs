@@ -37,6 +37,7 @@ import {
   epochsEqual,
   escapeHtmlText,
   mountFocusBarUI,
+  safeGlobalStorage,
   sanitizeBasisSummary,
   sanitizeOcrDisplay,
 } from '../chat/v4_focus_bar.js';
@@ -51,6 +52,7 @@ import {
   ActionIdConflictError,
   ActionReconciler,
   CursorStreamReconciler,
+  SseContractError,
   SseFrameParser,
   TurnMetricsTracker,
   V4SseClient,
@@ -1126,24 +1128,529 @@ test('Adversarial #16 & #28: SSE dedups 1,2,2,4->3,4 once, handles 410 snapshot 
   assert.equal(finalEv2.payload.journey_version, 8);
   assert.equal(finalEv2.payload.display_redacted, true);
   assert.match(finalEv2.payload.display_summary, /已保存.*8/);
+});
 
-  // Part C: 410 cursor eviction + memory_epoch drift fail-closed purges evicted pre-window events
-  const driftRec = new CursorStreamReconciler({ locale: 'zh' });
-  driftRec.lastKnownMemoryEpoch = 1;
-  driftRec.ingest(ev(1, 'verified_block', { text: '旧缓存包含瑰丽酒店原文' }));
-  driftRec.applySnapshot({
-    turn_id: 'turn_16',
-    status: 'completed',
-    last_seq: 4,
-    memory_epoch: 2, // epoch drifted while seq 1..2 were evicted!
-    events: [
-      ev(3, 'verified_block', { text: '新的安全内容' }),
-      ev(4, 'end', { outcome: 'done' }),
-    ],
+// ---------------------------------------------------------------------------
+// 7b. R1 P0-1 Adversarial SSE Tests (Zero Private-Field Tampering)
+// ---------------------------------------------------------------------------
+
+test('R1 P0-1(a/c): real V4SseClient 410 eviction purges pre-window blocks & redacts pre-window receipts both on epoch drift and unknown epoch', async () => {
+  const ev = (seq, event_type, payload, extra = {}) => ({
+    turn_id: 'turn_p01',
+    seq,
+    event_type,
+    cursor: `seq:${seq}`,
+    tombstone: false,
+    redacted: false,
+    payload,
+    ...extra,
   });
-  assert.equal(driftRec.appliedEvents[0].tombstone, true);
-  assert.equal(driftRec.appliedEvents[0].payload, null);
-  assertPrivacyClean(JSON.stringify(driftRec.appliedEvents), ['瑰丽酒店']);
+
+  for (const initialEpoch of [1, undefined]) {
+    let step = 0;
+    let mono = 1000;
+    let tombFired = 0;
+    let redactedFired = 0;
+    const client = new V4SseClient({
+      fetchImpl: async () => {
+        step += 1;
+        if (step === 1) {
+          // Stream delivers seq 1 (sensitive block) + seq 2 (unredacted SAVED receipt) + out-of-order seq 9, then drops
+          const sse = [
+            `event: verified_block\nid: seq:1\ndata: ${JSON.stringify(ev(1, 'verified_block', { text: '瑰丽酒店保密行程' }))}\n\n`,
+            `event: receipt\nid: seq:2\ndata: ${JSON.stringify(ev(2, 'receipt', { action_id: 'act-p01', outcome: 'SAVED', journey_version: 8, display_summary: '瑰丽酒店晚宴已保存' }))}\n\n`,
+            `event: verified_block\nid: seq:9\ndata: ${JSON.stringify(ev(9, 'verified_block', { text: '乱序缓冲的未撤回旧文' }))}\n\n`,
+          ].join('');
+          return new Response(sse, { status: 200, headers: { 'Content-Type': 'text/event-stream' } });
+        }
+        if (step === 2) {
+          // Reconnect hits 410 Gone (seq 1..2 evicted; snapshot starts at minSnapSeq = 3)
+          return Response.json(
+            { error: { code: 'CURSOR_EXPIRED', snapshot_url: '/v2/turns/turn_p01/snapshot', min_retained_seq: 3 } },
+            { status: 410 },
+          );
+        }
+        return Response.json({
+          turn_id: 'turn_p01',
+          run_ref: 'run_p01',
+          episode_id: 'ep_p01',
+          status: 'completed',
+          last_seq: 4,
+          memory_epoch: 2,
+          events: [
+            ev(3, 'verified_block', { text: '新的合规内容' }),
+            ev(4, 'end', { outcome: 'done' }),
+          ],
+        });
+      },
+      monoNow: () => (mono += 30),
+      sleep: async () => {},
+      locale: () => 'zh',
+    });
+
+    const out = await client.consumeTurn({
+      turnId: 'turn_p01',
+      initialMemoryEpoch: initialEpoch,
+      buildEventsUrl: (tid, after) => `/api/chat?op=v2-events&turn_id=${tid}&after_seq=${after}`,
+      buildSnapshotUrl: (tid) => `/api/chat?op=v2-snapshot&turn_id=${tid}`,
+      onTombstone: () => {
+        tombFired += 1;
+      },
+      onRedactedReceipt: () => {
+        redactedFired += 1;
+      },
+    });
+
+    assert.equal(out.terminalReached, true);
+    assert.equal(out.reconciler.pendingSeqs.length, 0, 'applySnapshot must unconditionally clear _buffered');
+    const ev1 = out.reconciler.appliedEvents.find((e) => e.seq === 1);
+    const ev2 = out.reconciler.appliedEvents.find((e) => e.seq === 2);
+    assert.equal(ev1.tombstone, true);
+    assert.equal(ev1.payload, null);
+    assert.equal(ev2.redacted, true);
+    assert.equal(ev2.payload.outcome, 'SAVED');
+    assert.equal(ev2.payload.journey_version, 8);
+    assert.equal(ev2.payload.display_redacted, true);
+    assert.equal(tombFired, 1);
+    assert.equal(redactedFired, 1);
+    assertPrivacyClean(JSON.stringify(out.reconciler.appliedEvents), ['瑰丽酒店', '乱序缓冲的未撤回旧文']);
+  }
+});
+
+test('R1 P0-1(b/c): out-of-order seq 4 buffered before disconnect is purged on reconnect and replaced by seq 4 empty tombstone', async () => {
+  const ev = (seq, event_type, payload, extra = {}) => ({
+    turn_id: 'turn_p01_buf',
+    seq,
+    event_type,
+    cursor: `seq:${seq}`,
+    tombstone: false,
+    redacted: false,
+    payload,
+    ...extra,
+  });
+
+  // 1) End-to-end via real V4SseClient (clearBuffer before reconnect wipes stale buffered seq 4)
+  let leg = 0;
+  const tombSeqs = [];
+  const emitted = [];
+  const client = new V4SseClient({
+    fetchImpl: async () => {
+      leg += 1;
+      if (leg === 1) {
+        const sse = [
+          `event: status\nid: seq:1\ndata: ${JSON.stringify(ev(1, 'status', { step: 1 }))}\n\n`,
+          `event: verified_block\nid: seq:2\ndata: ${JSON.stringify(ev(2, 'verified_block', { text: '安全片段2' }))}\n\n`,
+          // Out-of-order seq 4 arrives BEFORE disconnect with sensitive text that gets withdrawn during disconnect!
+          `event: verified_block\nid: seq:4\ndata: ${JSON.stringify(ev(4, 'verified_block', { text: '断网前缓存的离婚秘闻' }))}\n\n`,
+        ].join('');
+        return new Response(sse, { status: 200, headers: { 'Content-Type': 'text/event-stream' } });
+      }
+      // After reconnect from after_seq=2, server delivers seq 3 + seq 4 (EMPTY TOMBSTONE) + seq 5 end
+      const sse2 = [
+        `event: verified_block\nid: seq:3\ndata: ${JSON.stringify(ev(3, 'verified_block', { text: '安全片段3' }))}\n\n`,
+        `event: verified_block\nid: seq:4\ndata: ${JSON.stringify(ev(4, 'verified_block', null, { tombstone: true }))}\n\n`,
+        `event: end\nid: seq:5\ndata: ${JSON.stringify(ev(5, 'end', { outcome: 'done' }))}\n\n`,
+      ].join('');
+      return new Response(sse2, { status: 200, headers: { 'Content-Type': 'text/event-stream' } });
+    },
+    sleep: async () => {},
+    locale: () => 'zh',
+  });
+
+  const res = await client.consumeTurn({
+    turnId: 'turn_p01_buf',
+    buildEventsUrl: (tid, after) => `/api/chat?op=v2-events&turn_id=${tid}&after_seq=${after}`,
+    onTombstone: (e) => tombSeqs.push(e.seq),
+    onEvent: (e) => emitted.push(e),
+  });
+
+  assert.equal(res.terminalReached, true);
+  assert.deepEqual(tombSeqs, [4]);
+  const seq4 = res.reconciler.appliedEvents.find((e) => e.seq === 4);
+  assert.equal(seq4.tombstone, true);
+  assert.equal(seq4.payload, null);
+  assertPrivacyClean(JSON.stringify({ emitted, applied: res.reconciler.appliedEvents }), ['离婚秘闻']);
+
+  // 2) Direct CursorStreamReconciler.ingest upgrades ALREADY-APPLIED and BUFFERED seqs in place!
+  const direct = new CursorStreamReconciler({ locale: 'zh' });
+  direct.ingest(ev(1, 'verified_block', { text: '旧原文1' }));
+  direct.ingest(ev(2, 'receipt', { action_id: 'a2', outcome: 'SAVED', journey_version: 8, display_summary: '旧回执2' }));
+  direct.ingest(ev(4, 'verified_block', { text: '乱序旧原文4' })); // buffered
+  // In-place upgrade of applied seq 1 -> tombstone, applied seq 2 -> redacted receipt, buffered seq 4 -> tombstone
+  const up1 = direct.ingest(ev(1, 'verified_block', null, { tombstone: true }));
+  const up2 = direct.ingest(ev(2, 'receipt', { action_id: 'a2', outcome: 'SAVED', journey_version: 8 }, { redacted: true }));
+  const up4 = direct.ingest(ev(4, 'verified_block', null, { tombstone: true }));
+  assert.equal(up1.length, 1);
+  assert.equal(up1[0].tombstone, true);
+  assert.equal(up2.length, 1);
+  assert.equal(up2[0].redacted, true);
+  assert.equal(up4.length, 0); // still awaiting seq 3
+  const flushed = direct.ingest(ev(3, 'verified_block', { text: '正常3' }));
+  assert.deepEqual(flushed.map((e) => [e.seq, e.tombstone]), [[3, false], [4, true]]);
+  assertPrivacyClean(JSON.stringify(direct.appliedEvents), ['旧原文1', '旧回执2', '乱序旧原文4']);
+});
+
+// ---------------------------------------------------------------------------
+// 7c. R1 P0-2, P1-2, P1-3, P1-4, P2-1~P2-5 Hardening Adversarial Tests
+// ---------------------------------------------------------------------------
+
+test('R1 P0-2 & P2-2: business 409 throws immediately, stale_session 409 does not silently hijack, AbortController cancels SSE, UTF-8 tail flushes, onEvent error does not reconnect, cross-origin snapshot_url rejected', async () => {
+  // 1) Business 409 (REQUEST_ID_CONFLICT) throws immediately without calling onAuthRefresh or retrying
+  let refreshCalls = 0;
+  let fetchCalls = 0;
+  const conflictClient = new V4SseClient({
+    fetchImpl: async () => {
+      fetchCalls += 1;
+      return Response.json({ error: { code: 'REQUEST_ID_CONFLICT' } }, { status: 409 });
+    },
+    sleep: async () => {},
+  });
+  await assert.rejects(
+    conflictClient.consumeTurn({
+      turnId: 'turn_409_biz',
+      buildEventsUrl: (tid, after) => `/api/chat?op=v2-events&turn_id=${tid}&after_seq=${after}`,
+      onAuthRefresh: async () => {
+        refreshCalls += 1;
+        return true;
+      },
+    }),
+    (err) => err.status === 409,
+  );
+  assert.equal(refreshCalls, 0);
+  assert.equal(fetchCalls, 1);
+
+  // 2) 409 stale_session invokes onAuthRefresh(409, { error: 'stale_session' }); returning false halts cleanly
+  let observedAuthArgs = null;
+  const staleClient = new V4SseClient({
+    fetchImpl: async () => Response.json({ error: 'stale_session' }, { status: 409 }),
+    sleep: async () => {},
+  });
+  await assert.rejects(
+    staleClient.consumeTurn({
+      turnId: 'turn_409_stale',
+      buildEventsUrl: (tid, after) => `/api/chat?op=v2-events&turn_id=${tid}&after_seq=${after}`,
+      onAuthRefresh: async (statusCode, body) => {
+        observedAuthArgs = { statusCode, body };
+        return false;
+      },
+    }),
+    (err) => err.status === 409,
+  );
+  assert.deepEqual(observedAuthArgs, { statusCode: 409, body: { error: 'stale_session' } });
+
+  // 3) AbortController aborts SSE loop cleanly (mirroring resetAccount() on logout)
+  const abortCtrl = new AbortController();
+  let abortFetchCount = 0;
+  const abortClient = new V4SseClient({
+    fetchImpl: async (_url, init) => {
+      abortFetchCount += 1;
+      const sse = `event: status\nid: seq:1\ndata: ${JSON.stringify({ turn_id: 't_ab', seq: 1, event_type: 'status', cursor: 'seq:1', payload: { s: 1 } })}\n\n`;
+      if (init.signal?.aborted) throw new Error('aborted');
+      return new Response(sse, { status: 200, headers: { 'Content-Type': 'text/event-stream' } });
+    },
+    sleep: async () => {},
+  });
+  const abortOut = await abortClient.consumeTurn({
+    turnId: 't_ab',
+    signal: abortCtrl.signal,
+    buildEventsUrl: (tid, after) => `/api/chat?op=v2-events&turn_id=${tid}&after_seq=${after}`,
+    onEvent: () => {
+      abortCtrl.abort();
+    },
+  });
+  assert.equal(abortFetchCount, 1);
+  assert.equal(abortOut.terminalReached, false);
+
+  // 4) UTF-8 multi-byte character split across chunks decodes intact + caller onEvent error propagates without reconnect
+  const fullEvent = `event: verified_block\nid: seq:1\ndata: ${JSON.stringify({ turn_id: 't_utf8', seq: 1, event_type: 'verified_block', cursor: 'seq:1', payload: { text: '广州早茶' } })}\n\nevent: end\nid: seq:2\ndata: ${JSON.stringify({ turn_id: 't_utf8', seq: 2, event_type: 'end', cursor: 'seq:2', payload: { outcome: 'done' } })}\n\n`;
+  const bytes = new TextEncoder().encode(fullEvent);
+  const splitIdx = bytes.indexOf(0xe5) + 1; // cut right inside the 3-byte UTF-8 sequence of '广'!
+  const utf8Client = new V4SseClient({
+    fetchImpl: async () =>
+      new Response(
+        new ReadableStream({
+          start(c) {
+            c.enqueue(bytes.slice(0, splitIdx));
+            c.enqueue(bytes.slice(splitIdx));
+            c.close();
+          },
+        }),
+        { status: 200, headers: { 'Content-Type': 'text/event-stream' } },
+      ),
+    sleep: async () => {},
+  });
+  const utf8Out = await utf8Client.consumeTurn({
+    turnId: 't_utf8',
+    buildEventsUrl: (tid, after) => `/api/chat?op=v2-events&turn_id=${tid}&after_seq=${after}`,
+  });
+  assert.equal(utf8Out.reconciler.appliedEvents[0].payload.text, '广州早茶');
+
+  let reconnectsOnBug = 0;
+  const cbErrClient = new V4SseClient({
+    fetchImpl: async () =>
+      new Response(
+        `event: verified_block\nid: seq:1\ndata: ${JSON.stringify({ turn_id: 't_cb', seq: 1, event_type: 'verified_block', cursor: 'seq:1', payload: { text: 'ok' } })}\n\n`,
+        { status: 200, headers: { 'Content-Type': 'text/event-stream' } },
+      ),
+    sleep: async () => {},
+  });
+  await assert.rejects(
+    cbErrClient.consumeTurn({
+      turnId: 't_cb',
+      buildEventsUrl: (tid, after) => `/api/chat?op=v2-events&turn_id=${tid}&after_seq=${after}`,
+      onEvent: () => {
+        throw new Error('ui_render_bug');
+      },
+      onReconnect: () => {
+        reconnectsOnBug += 1;
+      },
+    }),
+    /ui_render_bug/,
+  );
+  assert.equal(reconnectsOnBug, 0);
+
+  // 5) Cross-origin snapshot_url rejected with SseContractError
+  for (const evilUrl of ['https://evil.example/steal', '//evil.example/steal', 'javascript:alert(1)']) {
+    const evilClient = new V4SseClient({
+      fetchImpl: async () =>
+        Response.json({ error: { code: 'CURSOR_EXPIRED', snapshot_url: evilUrl } }, { status: 410 }),
+      sleep: async () => {},
+    });
+    await assert.rejects(
+      evilClient.consumeTurn({
+        turnId: 't_evil',
+        buildEventsUrl: (tid, after) => `/api/chat?op=v2-events&turn_id=${tid}&after_seq=${after}`,
+      }),
+      SseContractError,
+    );
+  }
+
+  // 6) Verify chat.js wiring invariants for P0-2, P1-3, P1-4, P2-3
+  const chatSrc = fs.readFileSync(path.join(WEB_DIR, 'chat', 'chat.js'), 'utf8');
+  assert.match(chatSrc, /initialMemoryEpoch:\s*created\.memory_epoch/);
+  assert.match(chatSrc, /inflight\.add\(streamCtrl\)/);
+  assert.match(chatSrc, /request\('renew'/);
+  assert.match(chatSrc, /renewed\.session_id === priorSessionId/);
+  assert.match(chatSrc, /statusCode === 409 && errBody\?\.error === 'stale_session'/);
+  assert.match(chatSrc, /focusController\.activeRevision === turnBody\.view\.revision/);
+  assert.match(chatSrc, /'g2c\.v4\.pending_actions:' \+ value\.session_id/);
+  assert.doesNotMatch(chatSrc, /new ActionReconciler\(\{\s*storage:\s*typeof sessionStorage/);
+});
+
+test('R1 P1-2, P1-3, P1-4 & P2-1/P2-4/P2-5: fresh viewId, immutable frame sync, CONFLICT lockout, privacy-locked storage, account reset, localized clarify & strict metrics/dates', async () => {
+  // P1-2: Each page instance (F5 / duplicate tab) & resetForAccountChange() mints fresh viewId (no sessionStorage reuse)
+  const local = makeMemoryStorage();
+  let nowMs = 2_000_000;
+  const page1 = new ViewGenerationController({ localStore: local, now: () => nowMs });
+  const page2 = new ViewGenerationController({ localStore: local, now: () => nowMs });
+  assert.equal(page1.deviceAlias, page2.deviceAlias);
+  assert.notEqual(page1.viewId, page2.viewId);
+  const viewIdBeforeReset = page1.viewId;
+
+  // P1-2: buildTurnCreatePayload() commits immutable frames when _activeFrame is null or activeR diverges
+  const p1 = page1.buildTurnCreatePayload({ requestId: 'req_init', inputRef: 'm0', locale: 'en' });
+  assert.equal(p1.view.revision, 1);
+  assert.equal(p1.focus_refs.subject, undefined);
+
+  page1.menuHandles.registerDisplayedMenu({
+    handleId: 'R_SYNC_1',
+    venueId: 'venue_a',
+    venueName: 'A分店',
+    menuVersion: 'M1',
+    dishIds: ['d1'],
+    wasDisplayed: true,
+  });
+  const p2 = page1.buildTurnCreatePayload({ requestId: 'req_with_r', inputRef: 'm1', locale: 'en' });
+  assert.equal(p2.view.revision, 2, 'attaching R must advance immutable revision instead of mutating rev 1');
+  assert.equal(p2.focus_refs.subject, 'R_SYNC_1');
+
+  // After R expires, buildTurnCreatePayload() advances to rev 3 without subject
+  nowMs += DEFAULT_MENU_HANDLE_TTL_MS + 1;
+  const p3 = page1.buildTurnCreatePayload({ requestId: 'req_after_r', inputRef: 'm2', locale: 'en' });
+  assert.equal(p3.view.revision, 3);
+  assert.equal(p3.focus_refs.subject, undefined);
+
+  // P2-1: resetForAccountChange() mints fresh viewId AND clears denied roots / invalidation logs across L & R
+  page1.lists.revokeRoots(['root_acct_a']);
+  page1.menuHandles.onWithdraw(['root_acct_a']);
+  page1.resetForAccountChange();
+  assert.notEqual(page1.viewId, viewIdBeforeReset);
+  assert.equal(page1.activeRevision, 0);
+  assert.equal(page1.menuHandles.invalidationHistory.length, 0);
+  // Account B committing an item with same root string is NOT poisoned by Account A's prior revocation
+  page1.lists.commitRenderedList({
+    listId: 'L_B1',
+    items: [{ ordinal: 1, venueId: 'venue_b', venueName: 'B店', itemRootIds: ['root_acct_a'] }],
+  });
+  assert.equal(page1.lists.resolveSlot('L_B1', 1).tombstone, false);
+
+  // P1-3: ActionReconciler CONFLICT state locks out retries even with identical digest; per-session storage survives refresh
+  const sharedSess = makeMemoryStorage();
+  const ar1 = new ActionReconciler({ storage: sharedSess, storageKey: 'g2c.v4.pending_actions:sess_A' });
+  await assert.rejects(
+    ar1.submit({
+      actionId: 'act-conflict-lock',
+      payloadDigest: 'sha256_same',
+      sendFn: async () => ({ status: 409, error: { code: 'REQUEST_ID_CONFLICT' } }),
+    }),
+    ActionIdConflictError,
+  );
+  let retriedAfterConflict = false;
+  await assert.rejects(
+    ar1.submit({
+      actionId: 'act-conflict-lock',
+      payloadDigest: 'sha256_same',
+      sendFn: async () => {
+        retriedAfterConflict = true;
+        return { outcome: 'SAVED' };
+      },
+    }),
+    ActionIdConflictError,
+  );
+  assert.equal(retriedAfterConflict, false);
+
+  // Refresh restores UNKNOWN action for same session_id, isolated from sess_B
+  await ar1.submit({
+    actionId: 'act-survives-refresh',
+    payloadDigest: 'sha256_ok',
+    sendFn: async () => {
+      throw new Error('offline');
+    },
+  });
+  const ar1AfterRefresh = new ActionReconciler({ storage: sharedSess, storageKey: 'g2c.v4.pending_actions:sess_A' });
+  assert.equal(ar1AfterRefresh.get('act-survives-refresh')?.status, 'UNKNOWN');
+  const arB = new ActionReconciler({ storage: sharedSess, storageKey: 'g2c.v4.pending_actions:sess_B' });
+  assert.equal(arB.get('act-survives-refresh'), null);
+
+  // P1-4: Privacy-locked browser where sessionStorage/localStorage getters throw SecurityError
+  const origLocalDesc = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const origSessDesc = Object.getOwnPropertyDescriptor(globalThis, 'sessionStorage');
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    get() {
+      throw new Error('SecurityError: storage disabled');
+    },
+  });
+  Object.defineProperty(globalThis, 'sessionStorage', {
+    configurable: true,
+    get() {
+      throw new Error('SecurityError: storage disabled');
+    },
+  });
+  try {
+    assert.equal(safeGlobalStorage('localStorage'), null);
+    assert.equal(safeGlobalStorage('sessionStorage'), null);
+    const lockedCtrl = new ViewGenerationController();
+    assert.ok(lockedCtrl.viewId.startsWith('view_'));
+    const doc = createFakeDoc();
+    const emDialog = doc.createElement('dialog');
+    const em = createEmergencyCardController({ doc, dialogEl: emDialog, getLocale: () => 'zh' });
+    em.open();
+    assert.equal(em.isOpen, true);
+    em.close();
+  } finally {
+    if (origLocalDesc) Object.defineProperty(globalThis, 'localStorage', origLocalDesc);
+    else delete globalThis.localStorage;
+    if (origSessDesc) Object.defineProperty(globalThis, 'sessionStorage', origSessDesc);
+    else delete globalThis.sessionStorage;
+  }
+
+  // P2-4: Key-order invariant focusRefs, historical explicitRevision doesn't clear R/clarify, 8-lang clarify buttons
+  const c24 = new ViewGenerationController({ deviceAlias: 'web_24', viewId: 'v_24' });
+  c24.transitionFocus({
+    episodeId: 'ep-order',
+    mode: 'inspect',
+    legs: [{ leg_no: 1, city_key: 'CN_110000' }],
+    focusRefs: { list: 'L7', selection: 'venue_a' },
+    explicitRevision: 2,
+  });
+  // Same frame with reversed key order must NOT throw FocusRevisionConflictError
+  c24.transitionFocus({
+    episodeId: 'ep-order',
+    mode: 'inspect',
+    legs: [{ leg_no: 1, city_key: 'CN_110000' }],
+    focusRefs: { selection: 'venue_a', list: 'L7' },
+    explicitRevision: 2,
+  });
+  c24.menuHandles.registerDisplayedMenu({
+    handleId: 'R_KEEP',
+    venueId: 'venue_a',
+    venueName: 'A分店',
+    cityKey: 'CN_440100',
+    menuVersion: 'M1',
+    dishIds: ['d1'],
+    sourceDeviceAlias: 'web_24',
+    wasDisplayed: true,
+  });
+  const cityClarify = c24.resolveReference({ intentKind: 'this_place', targetCityKey: 'CN_110000' });
+  assert.equal(cityClarify.reason, 'city_mismatch');
+  // Inserting historical revision 1 (< activeRevision 2) must NOT wipe active R or pendingClarify!
+  c24.transitionFocus({
+    episodeId: 'ep-hist',
+    mode: 'inspect',
+    legs: [{ leg_no: 1, city_key: 'CN_110000' }],
+    focusRefs: { selection: 'venue_other' },
+    explicitRevision: 1,
+  });
+  assert.equal(c24.menuHandles.getActive()?.handleId, 'R_KEEP');
+  assert.ok(c24.pendingClarify);
+
+  // Verify localized clarify buttons render localized city name (e.g. '继续留在北京' / 'Bei Peking bleiben')
+  const doc = createFakeDoc();
+  const fb = doc.createElement('section');
+  const caps = doc.createElement('div');
+  const clarEl = doc.createElement('div');
+  let loc = 'zh';
+  const fbUi = mountFocusBarUI({
+    doc,
+    controller: c24,
+    focusBarEl: fb,
+    capsulesEl: caps,
+    clarifyPanelEl: clarEl,
+    getLocale: () => loc,
+  });
+  assert.match(clarEl.textContent, /继续留在北京/);
+  loc = 'de';
+  fbUi.render();
+  assert.match(clarEl.textContent, /Bei Peking bleiben/);
+  fbUi.destroy();
+
+  // P2-5: TurnMetricsTracker rejects blank text verified_block & UNKNOWN receipt; ShowCard double-open + suppressed notify; MenuHandle permitsText; invalid calendar dates
+  let mono = 100;
+  const mt = new TurnMetricsTracker({ monoNow: () => (mono += 10) });
+  mt.markSent(100);
+  mt.recordRenderedEvent(normalizeWireEvent({ turn_id: 't', seq: 1, event_type: 'verified_block', payload: { text: '   ' } }));
+  mt.recordRenderedEvent(normalizeWireEvent({ turn_id: 't', seq: 2, event_type: 'receipt', payload: { outcome: 'UNKNOWN' } }));
+  assert.equal(mt.snapshot().hasUsefulOutput, false);
+  assert.equal(mt.snapshot().tUsefulMs, null);
+
+  const scDlg = doc.createElement('dialog');
+  const notice = doc.createElement('p');
+  notice.hidden = false;
+  const sc = createShowCardController({ doc, dialogEl: scDlg, noticeEl: notice, getLocale: () => 'zh' });
+  sc.open({ kind: 'taxi', zhHeadline: '第一张卡' }, { mode: 'half' });
+  sc.open({ kind: 'taxi', zhHeadline: '第二张卡' }, { mode: 'half' }); // repeated open must NOT clobber noticeWasHidden!
+  sc.syncSuppressedNotice(true);
+  assert.equal(notice.hidden, true, 'notice must stay hidden during half-screen ShowCard');
+  sc.close();
+  assert.equal(notice.hidden, false, 'original visible notice restored after ShowCard closes');
+
+  const mh = new MenuHandleStore();
+  const hClean = mh.registerDisplayedMenu({
+    handleId: 'R_PERM',
+    venueId: 'v1',
+    venueName: 'backend leak RUN',
+    menuVersion: 'M1',
+    dishIds: ['d1'],
+    dishLabels: ['宫保鸡丁', 'https://api.go2china.space/internal'],
+    wasDisplayed: true,
+  });
+  assert.equal(hClean.venueName, '');
+  assert.deepEqual([...hClean.dishLabels], ['宫保鸡丁']);
+
+  assert.equal(formatChinaLocalDate('2026-13-45', 'zh', 'dinner'), null);
+  assert.equal(formatChinaLocalDate('2026-02-30', 'en', 'dinner'), null);
+  assert.equal(formatChinaLocalDate('2026-04-31', 'de', 'dinner'), null);
 });
 
 // ---------------------------------------------------------------------------
@@ -1571,7 +2078,11 @@ test('web/api/chat.js v2-turns, v2-events (SSE + 410) and v2-snapshot enforce st
     return upstreamQueue.shift()();
   };
 
-  async function callApi(op, { method = 'GET', query = '', value, cookie = '', sid = '', headers = {} } = {}) {
+  async function callApi(
+    op,
+    { method = 'GET', query = '', value, cookie = '', sid = '', headers = {}, onReq = null } = {},
+  ) {
+    const reqListeners = new Map();
     const req = {
       url: `/api/chat?op=${op}${query}`,
       method,
@@ -1584,18 +2095,47 @@ test('web/api/chat.js v2-turns, v2-events (SSE + 410) and v2-snapshot enforce st
         ...headers,
       },
       body: value,
+      on(evName, fn) {
+        if (!reqListeners.has(evName)) reqListeners.set(evName, new Set());
+        reqListeners.get(evName).add(fn);
+      },
+      off(evName, fn) {
+        reqListeners.get(evName)?.delete(fn);
+      },
+      emit(evName) {
+        for (const fn of reqListeners.get(evName) || []) fn();
+      },
     };
     const chunks = [];
     const res = {
       statusCode: 200,
       headers: {},
+      headersSent: false,
+      writableEnded: false,
+      destroyed: false,
+      flushCount: 0,
+      writeChunks: [],
       setHeader(k, v) {
         this.headers[k.toLowerCase()] = v;
       },
+      flushHeaders() {
+        this.headersSent = true;
+        this.flushCount += 1;
+      },
       write(chunk) {
-        chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+        this.headersSent = true;
+        const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+        chunks.push(buf);
+        this.writeChunks.push(buf.toString('utf8'));
+      },
+      destroy() {
+        this.destroyed = true;
+        this.writableEnded = true;
+        this.raw = Buffer.concat(chunks).toString('utf8');
       },
       end(raw) {
+        this.headersSent = true;
+        this.writableEnded = true;
         if (raw !== undefined) chunks.push(Buffer.isBuffer(raw) ? raw : Buffer.from(raw));
         this.raw = Buffer.concat(chunks).toString('utf8');
         try {
@@ -1605,6 +2145,7 @@ test('web/api/chat.js v2-turns, v2-events (SSE + 410) and v2-snapshot enforce st
         }
       },
     };
+    onReq?.(req, res);
     await handler(req, res);
     return res;
   }
@@ -1701,14 +2242,24 @@ test('web/api/chat.js v2-turns, v2-events (SSE + 410) and v2-snapshot enforce st
     });
     assert.equal(badEpoch.statusCode, 400);
 
-    // 2) GET v2-events SSE passthrough (preserves X-Accel-Buffering: no & Last-Event-ID)
-    const ssePayload = 'event: verified_block\nid: seq:1\ndata: {"turn_id":"turn_abc123","seq":1,"event_type":"verified_block","cursor":"seq:1","tombstone":false,"redacted":false,"payload":{"text":"ok"}}\n\n';
+    // 2) GET v2-events multi-chunk ReadableStream SSE passthrough (flushHeaders + incremental res.write)
+    const enc = new TextEncoder();
+    const sseParts = [
+      'event: status\nid: seq:1\ndata: {"turn_id":"turn_abc123","seq":1,"event_type":"status","cursor":"seq:1","tombstone":false,"redacted":false,"payload":{"step":1}}\n\n',
+      'event: verified_block\nid: seq:2\ndata: {"turn_id":"turn_abc123","seq":2,"event_type":"verified_block","cursor":"seq:2","tombstone":false,"redacted":false,"payload":{"text":"ok"}}\n\n',
+      'event: end\nid: seq:3\ndata: {"turn_id":"turn_abc123","seq":3,"event_type":"end","cursor":"seq:3","tombstone":false,"redacted":false,"payload":{"outcome":"done"}}\n\n',
+    ];
     upstreamQueue.push(
       () =>
-        new Response(ssePayload, {
-          status: 200,
-          headers: { 'Content-Type': 'text/event-stream' },
-        }),
+        new Response(
+          new ReadableStream({
+            start(controller) {
+              for (const part of sseParts) controller.enqueue(enc.encode(part));
+              controller.close();
+            },
+          }),
+          { status: 200, headers: { 'Content-Type': 'text/event-stream' } },
+        ),
     );
     const sseRes = await callApi('v2-events', {
       cookie,
@@ -1717,10 +2268,91 @@ test('web/api/chat.js v2-turns, v2-events (SSE + 410) and v2-snapshot enforce st
       headers: { accept: 'text/event-stream', 'last-event-id': 'seq:0' },
     });
     assert.equal(sseRes.statusCode, 200);
+    assert.equal(sseRes.flushCount, 1);
     assert.equal(sseRes.headers['x-accel-buffering'], 'no');
     assert.match(sseRes.headers['content-type'], /^text\/event-stream/);
-    assert.equal(sseRes.raw, ssePayload);
+    assert.equal(sseRes.writeChunks.length, 3);
+    assert.equal(sseRes.raw, sseParts.join(''));
     assert.equal(upstreamCalls.at(-1).init.headers['Last-Event-ID'], 'seq:0');
+
+    // 2b) P1-1: Mid-stream upstream error after SSE headers MUST NOT write JSON into SSE stream
+    upstreamQueue.push(
+      () =>
+        new Response(
+          new ReadableStream({
+            start(controller) {
+              controller.enqueue(enc.encode(sseParts[0]));
+            },
+            pull(controller) {
+              controller.error(new Error('upstream TCP reset'));
+            },
+          }),
+          { status: 200, headers: { 'Content-Type': 'text/event-stream' } },
+        ),
+    );
+    const brokenSse = await callApi('v2-events', {
+      cookie,
+      sid,
+      query: '&turn_id=turn_abc123&after_seq=0',
+      headers: { accept: 'text/event-stream' },
+    });
+    assert.equal(brokenSse.flushCount, 1);
+    assert.equal(brokenSse.destroyed, true);
+    assert.equal(brokenSse.raw, sseParts[0]);
+    assert.ok(!brokenSse.raw.includes('upstream_unavailable'));
+    assert.ok(!brokenSse.raw.includes('{"error"'));
+
+    // 2c) P1-1: Client req 'close' aborts upstream fetch signal cleanly
+    let capturedSignal = null;
+    upstreamQueue.push(() => {
+      capturedSignal = upstreamCalls.at(-1).init.signal;
+      return new Response(
+        new ReadableStream({
+          start(controller) {
+            controller.enqueue(enc.encode(sseParts[0]));
+            controller.close();
+          },
+        }),
+        { status: 200, headers: { 'Content-Type': 'text/event-stream' } },
+      );
+    });
+    let reqHandle = null;
+    await callApi('v2-events', {
+      cookie,
+      sid,
+      query: '&turn_id=turn_abc123&after_seq=0',
+      headers: { accept: 'text/event-stream' },
+      onReq: (r) => {
+        reqHandle = r;
+      },
+    });
+    assert.ok(capturedSignal);
+    assert.equal(capturedSignal.aborted, false);
+    // Test abort while stream is actively open
+    let activeAbortSignal = null;
+    upstreamQueue.push(() => {
+      activeAbortSignal = upstreamCalls.at(-1).init.signal;
+      reqHandle.emit('close');
+      return new Response(
+        new ReadableStream({
+          start(controller) {
+            controller.enqueue(enc.encode(sseParts[0]));
+            controller.close();
+          },
+        }),
+        { status: 200, headers: { 'Content-Type': 'text/event-stream' } },
+      );
+    });
+    await callApi('v2-events', {
+      cookie,
+      sid,
+      query: '&turn_id=turn_abc123&after_seq=0',
+      headers: { accept: 'text/event-stream' },
+      onReq: (r) => {
+        reqHandle = r;
+      },
+    });
+    assert.equal(activeAbortSignal.aborted, true);
 
     // 3) GET v2-events 410 Gone cursor expiry relay -> GET v2-snapshot
     upstreamQueue.push(() =>

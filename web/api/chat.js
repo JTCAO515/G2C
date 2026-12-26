@@ -467,51 +467,77 @@ async function relayV2Events(req, res, session, url) {
 
   const upstreamPath =
     "/v2/turns/" + encodeURIComponent(turnId) + "/events" + (afterSeq !== null ? "?after_seq=" + afterSeq : "");
-  const response = await fetch(HK + upstreamPath, {
-    method: "GET",
-    headers,
-    cache: "no-store",
-    redirect: "error",
-    signal: AbortSignal.timeout(60000),
-  });
-  const mediaType = (response.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
-  if (response.ok && mediaType === "text/event-stream") {
-    res.statusCode = 200;
-    res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
-    res.setHeader("Cache-Control", "private, no-store, no-transform");
-    res.setHeader("X-Accel-Buffering", "no");
-    res.setHeader("Vercel-CDN-Cache-Control", "no-store");
-    if (response.body && typeof res.write === "function") {
-      for await (const chunk of response.body) {
-        if (res.writableEnded || res.destroyed) {
-          await response.body.cancel?.();
+  const clientAbort = new AbortController();
+  const onClose = () => clientAbort.abort();
+  req.on?.("close", onClose);
+  const timeoutSignal = AbortSignal.timeout(60000);
+  const combinedSignal =
+    typeof AbortSignal.any === "function"
+      ? AbortSignal.any([clientAbort.signal, timeoutSignal])
+      : clientAbort.signal;
+
+  try {
+    const response = await fetch(HK + upstreamPath, {
+      method: "GET",
+      headers,
+      cache: "no-store",
+      redirect: "error",
+      signal: combinedSignal,
+    });
+    const mediaType = (response.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+    if (response.ok && mediaType === "text/event-stream") {
+      res.statusCode = 200;
+      res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
+      res.setHeader("Cache-Control", "private, no-store, no-transform");
+      res.setHeader("X-Accel-Buffering", "no");
+      res.setHeader("Vercel-CDN-Cache-Control", "no-store");
+      res.flushHeaders?.();
+      try {
+        if (response.body && typeof res.write === "function") {
+          for await (const chunk of response.body) {
+            if (res.writableEnded || res.destroyed || clientAbort.signal.aborted) {
+              await response.body.cancel?.().catch(() => {});
+              return;
+            }
+            res.write(chunk);
+          }
+          if (!res.writableEnded) res.end();
           return;
         }
-        res.write(chunk);
+        const text = await response.text();
+        if (!res.writableEnded) res.end(text);
+        return;
+      } catch {
+        await response.body?.cancel?.().catch(() => {});
+        if (!res.writableEnded) {
+          if (typeof res.destroy === "function") res.destroy();
+          else res.end();
+        }
+        return;
       }
-      return res.end();
     }
-    const text = await response.text();
-    return res.end(text);
-  }
-  if (mediaType !== "application/json") {
-    await response.body?.cancel();
-    if (!response.ok) return respond(res, response.status, { error: "upstream_unavailable" });
-    throw new Problem(502, "invalid_upstream_response");
-  }
-  if (Number(response.headers.get("content-length")) > 4_500_000)
-    throw new Problem(502, "invalid_upstream_response");
-  const parts = [];
-  let count = 0;
-  if (response.body) {
-    for await (const part of response.body) {
-      count += part.byteLength;
-      if (count > 4_500_000) throw new Problem(502, "invalid_upstream_response");
-      parts.push(part);
+    if (mediaType !== "application/json") {
+      await response.body?.cancel?.().catch(() => {});
+      if (!response.ok) return respond(res, response.status, { error: "upstream_unavailable" });
+      throw new Problem(502, "invalid_upstream_response");
     }
+    if (Number(response.headers.get("content-length")) > 4_500_000)
+      throw new Problem(502, "invalid_upstream_response");
+    const parts = [];
+    let count = 0;
+    if (response.body) {
+      for await (const part of response.body) {
+        count += part.byteLength;
+        if (count > 4_500_000) throw new Problem(502, "invalid_upstream_response");
+        parts.push(part);
+      }
+    }
+    const data = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(parts)));
+    return relay(res, { response, data });
+  } finally {
+    if (typeof req.off === "function") req.off("close", onClose);
+    else if (typeof req.removeListener === "function") req.removeListener("close", onClose);
   }
-  const data = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(parts)));
-  return relay(res, { response, data });
 }
 
 function message(value) {
@@ -691,6 +717,13 @@ module.exports = async function handler(req, res) {
   try {
     await handle(req, res);
   } catch (error) {
+    if (res.headersSent || res.writableEnded) {
+      if (!res.writableEnded) {
+        if (typeof res.destroy === "function") res.destroy();
+        else res.end();
+      }
+      return;
+    }
     respond(res, error instanceof Problem ? error.http : 502, {
       error: error instanceof Problem ? error.message : "upstream_unavailable",
     });
