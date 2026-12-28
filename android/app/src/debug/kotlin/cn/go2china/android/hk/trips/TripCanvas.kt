@@ -39,7 +39,7 @@ internal enum class TripPage(val zh: String, val en: String) {
 }
 
 internal enum class Segment(val zh: String, val en: String) {
-    Today("今天", "Today"), Itinerary("行程", "Itinerary"), Map("地图", "Map")
+    Today("此刻", "Now"), Itinerary("全程", "Full Plan"), Map("地图", "Map")
 }
 
 internal fun LocalDate.shortDate(zh: Boolean): String =
@@ -99,22 +99,45 @@ internal fun TripHeader(
 }
 
 @Composable
-internal fun TripSwitch(zh: Boolean, active: Segment, busy: Boolean, select: (Segment) -> Unit) {
+internal fun TripSwitch(zh: Boolean, active: Segment, busy: Boolean, select: (Segment) -> Unit, language: String = if (zh) "zh" else "en") {
     val colors = MaterialTheme.colorScheme
-    Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth().selectableGroup()
-        .background(colors.primaryContainer.copy(alpha = .72f), CircleShape)
-        .border(1.dp, colors.surface.copy(alpha = .9f), CircleShape).padding(4.dp)) {
-        Segment.entries.forEach { segment ->
-            val selected = segment == active
-            Surface(shape = CircleShape, shadowElevation = if (selected) 3.dp else 0.dp,
-                color = if (selected) colors.surface else Color.Transparent,
-                modifier = Modifier.weight(1f)) {
-                Box(Modifier.selectable(selected, enabled = !busy, role = Role.Tab, onClick = { select(segment) })
-                    .heightIn(min = 48.dp).padding(horizontal = 2.dp), contentAlignment = Alignment.Center) {
-                    Text(if (zh) segment.zh else segment.en, textAlign = TextAlign.Center,
-                        color = if (selected) colors.primary else colors.onSurfaceVariant,
-                        fontSize = 14.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
+    val locale = cn.go2china.android.i18n.G2CLocale.normalize(language)
+    Row(
+        Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Row(Modifier.weight(1f).selectableGroup()
+            .background(colors.primaryContainer.copy(alpha = .72f), CircleShape)
+            .border(1.dp, colors.surface.copy(alpha = .9f), CircleShape).padding(4.dp)) {
+            listOf(Segment.Today to TripPlanESegment.NOW, Segment.Itinerary to TripPlanESegment.FULL_PLAN).forEach { (segment, planE) ->
+                val selected = segment == active
+                Surface(shape = CircleShape, shadowElevation = if (selected) 3.dp else 0.dp,
+                    color = if (selected) colors.surface else Color.Transparent,
+                    modifier = Modifier.weight(1f)) {
+                    Box(Modifier.selectable(selected, enabled = !busy, role = Role.Tab, onClick = { select(segment) })
+                        .heightIn(min = 48.dp).padding(horizontal = 2.dp), contentAlignment = Alignment.Center) {
+                        Text(planE.title(locale), textAlign = TextAlign.Center,
+                            color = if (selected) colors.primary else colors.onSurfaceVariant,
+                            fontSize = 14.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
+                    }
                 }
+            }
+        }
+        Surface(
+            onClick = { if (!busy) select(Segment.Map) },
+            shape = CircleShape,
+            color = colors.surfaceContainer,
+            border = BorderStroke(1.dp, colors.outlineVariant),
+            modifier = Modifier.heightIn(min = 48.dp),
+        ) {
+            Box(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), contentAlignment = Alignment.Center) {
+                Text(
+                    cn.go2china.android.i18n.G2CCopy.tripMapButton(locale),
+                    color = colors.primary,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
             }
         }
     }

@@ -21,6 +21,9 @@ internal fun interface HkTransport {
 private const val HOST = "api-beta.go2china.space"
 private const val LIMIT = 16 * 1024 * 1024
 
+internal fun activeHkApiHost(): String =
+    cn.go2china.android.BuildConfig.G2C_API_HOST.ifBlank { HOST }
+
 private fun accepted(ok: Boolean) {
     if (!ok) throw IOException("Unsupported HK exchange")
 }
@@ -76,19 +79,22 @@ internal object HkHttps : HkTransport {
 
     override fun send(request: HkRequest, bearer: () -> String?): HkResponse {
         request.validate()
+        val targetHost = activeHkApiHost()
         try {
             Socket().use { socket ->
-                socket.connect(InetSocketAddress(HOST, 443), 15000)
+                socket.connect(InetSocketAddress(targetHost, 443), 15000)
                 val factory = SSLSocketFactory.getDefault() as SSLSocketFactory
-                (factory.createSocket(socket, HOST, 443, true) as SSLSocket).use { tls ->
+                (factory.createSocket(socket, targetHost, 443, true) as SSLSocket).use { tls ->
                     tls.soTimeout = 90000
                     tls.sslParameters = tls.sslParameters.apply { endpointIdentificationAlgorithm = "HTTPS" }
                     tls.startHandshake()
                     // SO_TIMEOUT covers reads only. Bound stalled uploads and slow trickles too.
-                    val streaming = request.path.substringBefore('?') in setOf("/v1/run-events", "/v2/run-events")
+                    val basePath = request.path.substringBefore('?')
+                    val streaming = basePath in setOf("/v1/run-events", "/v2/run-events") ||
+                        basePath.matches(Regex("/v2/turns/[a-zA-Z0-9_.:-]+/events"))
                     val deadline = deadlines.schedule({ socket.close() }, if (streaming) 630L else 120L, TimeUnit.SECONDS)
                     try {
-                        write(request, tls.outputStream, bearer())
+                        write(request, tls.outputStream, bearer(), targetHost)
                         return read(tls.inputStream.buffered(), request.maxResponseBytes)
                     } finally {
                         deadline.cancel(false)
@@ -100,7 +106,7 @@ internal object HkHttps : HkTransport {
         }
     }
 
-    internal fun write(request: HkRequest, output: OutputStream, bearer: String?) = with(request) {
+    internal fun write(request: HkRequest, output: OutputStream, bearer: String?, host: String = HOST) = with(request) {
         val authorization = when (val mode = auth) {
             HkAuth.Session -> "Bearer" to (bearer ?: throw HkSessionLost())
             HkAuth.Public -> null
@@ -108,7 +114,7 @@ internal object HkHttps : HkTransport {
             is HkAuth.Device -> "Device" to mode.capability
         }
         val head = buildString {
-            append("$method $path HTTP/1.1\r\nHost: $HOST\r\n")
+            append("$method $path HTTP/1.1\r\nHost: $host\r\n")
             append("Connection: close\r\nAccept-Encoding: identity\r\nCache-Control: no-store\r\n")
             headers.forEach { (name, value) -> append("$name: $value\r\n") }
             authorization?.let { (scheme, token) ->

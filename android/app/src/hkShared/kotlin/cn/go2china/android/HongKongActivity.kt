@@ -18,6 +18,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import cn.go2china.android.hk.core.HkClient
+import cn.go2china.android.hk.links.AppLinkDestination
+import cn.go2china.android.hk.links.AppLinkRouter
 import cn.go2china.android.hk.lio.HkLioScreen
 import cn.go2china.android.hk.lio.LioWire
 import cn.go2china.android.hk.me.HkMeScreen
@@ -37,15 +39,23 @@ import cn.go2china.android.shell.*
 import com.google.gson.JsonObject
 
 internal val LocalReminderRouteSignal = compositionLocalOf { 0 }
+internal val LocalAppLinkDestination = compositionLocalOf<AppLinkDestination?> { null }
 
 class HongKongActivity : ComponentActivity() {
     private var reminderRouteSignal by mutableIntStateOf(0)
+    private var pendingAppLink by mutableStateOf<AppLinkDestination?>(null)
 
-    private fun handleReminderIntent(intent: Intent?) {
+    private fun handleIncomingIntent(intent: Intent?) {
         if (intent?.action == ReminderContracts.ACTION_OPEN) {
             val payload = intent.getStringExtra(ReminderContracts.EXTRA_PAYLOAD)
             if (payload != null && ReminderRouteQueue.shared.enqueue(payload)) {
                 reminderRouteSignal++
+            }
+        }
+        if (intent?.action == Intent.ACTION_VIEW) {
+            val destination = AppLinkRouter.parse(intent.dataString)
+            if (destination != null) {
+                pendingAppLink = destination
             }
         }
     }
@@ -53,7 +63,7 @@ class HongKongActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) {
-            handleReminderIntent(intent)
+            handleIncomingIntent(intent)
         }
         enableEdgeToEdge()
         protectSession(window)
@@ -69,7 +79,10 @@ class HongKongActivity : ComponentActivity() {
                 }
                 TravelCanvas()
                 Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding(), contentAlignment = Alignment.TopCenter) {
-                    CompositionLocalProvider(LocalReminderRouteSignal provides reminderRouteSignal) {
+                    CompositionLocalProvider(
+                        LocalReminderRouteSignal provides reminderRouteSignal,
+                        LocalAppLinkDestination provides pendingAppLink,
+                    ) {
                         SessionHost(preferences.language, preferences::toggleLanguage)
                     }
                 }
@@ -80,7 +93,7 @@ class HongKongActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        handleReminderIntent(intent)
+        handleIncomingIntent(intent)
     }
 }
 
@@ -131,8 +144,24 @@ internal fun HkShell(
         var pendingTripDeepLink by remember { mutableStateOf<String?>(null) }
         var pendingToolDeepLink by remember { mutableStateOf<String?>(null) }
         val routeSignal = LocalReminderRouteSignal.current
+        val appLink = LocalAppLinkDestination.current
+        var handledAppLink by remember { mutableStateOf<AppLinkDestination?>(null) }
         LaunchedEffect(client) {
             if (!nav.isProbe && client != null) nav.canSendToLio = preferences.allowsAI(client.scope)
+        }
+        LaunchedEffect(client, appLink) {
+            if (client == null || !client.isCurrent() || appLink == null || appLink == handledAppLink) return@LaunchedEffect
+            handledAppLink = appLink
+            focus.clearFocus()
+            path = when (appLink) {
+                is AppLinkDestination.SharedTrip -> listOf(AppDestination.Trips)
+                is AppLinkDestination.PlanHandoff -> listOf(AppDestination.Lio)
+                is AppLinkDestination.WalletHandoff -> listOf(AppDestination.Me)
+                AppLinkDestination.ChinaReadyStart,
+                is AppLinkDestination.OfficialTicketGuide,
+                is AppLinkDestination.ToolHandoff,
+                -> listOf(AppDestination.Toolkit)
+            }
         }
         LaunchedEffect(client, routeSignal) {
             if (client == null || !client.isCurrent()) return@LaunchedEffect

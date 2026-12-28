@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Go2China</string>
+    <string name="tab_trips">Поездки</string>
+    <string name="tab_toolkit">Инструменты</string>
+    <string name="tab_me">Профиль</string>
+    <string name="tab_lio">Lio</string>
+    <string name="trip_plan_e_now">Сейчас</string>
+    <string name="trip_plan_e_full_plan">Весь план</string>
+    <string name="trip_map_open">Карта</string>
+    <string name="trip_history_readonly_badge">Прошлая поездка · Только чтение</string>
+    <string name="trip_history_open">Открыть прошлую поездку</string>
+    <string name="trip_history_unavailable">Запись о прошлой поездке недоступна.</string>
+    <string name="v4_focus_prefix">Следующее сообщение относится к</string>
+    <string name="v4_focus_neutral">Новая тема · Только предпросмотр</string>
+    <string name="v4_focus_basis">Основа</string>
+    <string name="v4_focus_clear">Снять фокус</string>
+    <string name="v4_focus_basis_privacy">Показываются только даты, объекты и категории предпочтений. Личные заметки скрыты.</string>
+    <string name="v4_expired_commerce">Предложение партнёра истекло. Устаревшие цены скрыты; запросите актуальную цену.</string>
+    <string name="v4_expired_widget">Эта карточка устарела. Обновите данные для получения актуальной информации.</string>
+    <string name="v4_official_channel_badge">Официальный канал · Без комиссии</string>
+    <string name="v4_partner_disclosure_badge">Предложение партнёра</string>
+    <string name="showcard_title">Показать водителю или персоналу</string>
+    <string name="showcard_clean_hint">Чистый экран показа — без истории чата, панели фокуса и личных заметок.</string>
+    <string name="showcard_blocked_pii">Карточка заблокирована: обнаружены персональные данные.</string>
+    <string name="emergency_title">Экстренная карточка Китая (Офлайн)</string>
+    <string name="emergency_offline_badge">Работает офлайн · Мгновенно</string>
+    <string name="emergency_disclaimer">Только официальные экстренные номера Китая. Не ставит диагнозы и не рекомендует клиники.</string>
+    <string name="esim_title">eSIM и связь в Китае</string>
+    <string name="esim_info_mode_badge">Справка · Оплата в приложении отключена</string>
+    <string name="esim_euicc_supported">Аппаратная поддержка eSIM (eUICC) обнаружена</string>
+    <string name="esim_euicc_unsupported_banner">Это устройство Android не поддерживает eSIM (eUICC). Используйте физическую SIM в аэропорту и номер +86.</string>
+    <string name="esim_airport_sim_heading">Стойки физических SIM в аэропортах</string>
+    <string name="esim_plus86_heading">Руководство по местному номеру +86</string>
+    <string name="esim_recommended_days">Рекомендуемый срок: %1$d дн.</string>
+    <string name="ai_content_disclaimer">Сгенерировано ИИ и может содержать ошибки. Проверяйте важные правила и бронирования.</string>
+    <string name="ai_report_reply">Пожаловаться на ответ ИИ</string>
+    <string name="account_delete_entry">Удалить аккаунт и данные</string>
+    <string name="settings_language">Язык</string>
+    <string name="custom_tabs_partner_notice">Открытие проверенной страницы партнёра (%1$s) во вкладке браузера</string>
+</resources>

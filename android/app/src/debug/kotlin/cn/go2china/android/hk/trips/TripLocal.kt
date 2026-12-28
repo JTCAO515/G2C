@@ -16,16 +16,35 @@ import java.time.format.DateTimeFormatter
 internal class DriverPlace(val name: String, val address: String?, val checked: Boolean)
 
 @Composable
-internal fun DriverDialog(place: DriverPlace, zh: Boolean, dismiss: () -> Unit) {
-    AlertDialog(onDismissRequest = dismiss, title = { Text("师傅，麻烦送我到这里。") }, text = {
-        Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            if (LocalAppNavigation.current.isProbe) Text("离线演示 · Offline demo", color = MaterialTheme.colorScheme.error)
-            Text(place.name, fontSize = 30.sp, lineHeight = 38.sp, fontWeight = FontWeight.Bold)
-            place.address?.let { Text(it, fontSize = 21.sp, lineHeight = 29.sp) }
-            if (!place.checked) Text("地点尚未核实，请先帮我确认。", color = MaterialTheme.colorScheme.error)
-            if (!zh) Hint(if (place.checked) "Please take me here." else "Please confirm the destination first.")
-        }
-    }, confirmButton = { TextButton(dismiss) { Text(if (zh) "完成" else "Done") } })
+internal fun DriverDialog(place: DriverPlace, zh: Boolean, language: String = if (zh) "zh" else "en", dismiss: () -> Unit) {
+    val locale = cn.go2china.android.i18n.G2CLocale.normalize(language)
+    val sanitized = remember(place) {
+        PublicShowCardSanitizer.makePublicShowCard(
+            id = "driver-${place.name.hashCode()}",
+            requestZh = PublicShowCardSanitizer.DEFAULT_DRIVER_REQUEST_ZH,
+            placeNameZh = place.name,
+            addressZh = place.address,
+        )
+    }
+    AlertDialog(
+        onDismissRequest = dismiss,
+        title = { Text(sanitized?.requestZh ?: PublicShowCardSanitizer.DEFAULT_DRIVER_REQUEST_ZH) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                if (LocalAppNavigation.current.isProbe) Text("离线演示 · Offline demo", color = MaterialTheme.colorScheme.error)
+                if (sanitized == null) {
+                    Text(cn.go2china.android.i18n.G2CCopy.showCardUnavailable(locale), color = MaterialTheme.colorScheme.error)
+                } else {
+                    Text(sanitized.placeNameZh, fontSize = 30.sp, lineHeight = 38.sp, fontWeight = FontWeight.Bold)
+                    sanitized.addressZh?.let { Text(it, fontSize = 21.sp, lineHeight = 29.sp) }
+                    if (!place.checked) Text("地点尚未核实，请先帮我确认。", color = MaterialTheme.colorScheme.error)
+                    if (!zh) Hint(if (place.checked) "Please take me here." else "Please confirm the destination first.")
+                    Hint(cn.go2china.android.i18n.G2CCopy.showCardCleanHint(locale))
+                }
+            }
+        },
+        confirmButton = { TextButton(dismiss) { Text(if (zh) "完成" else "Done") } },
+    )
 }
 
 internal class HotelTarget(val trip: TripGuide, val city: GuideCity, val saved: HotelCard?)

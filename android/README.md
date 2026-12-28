@@ -67,3 +67,11 @@
 ### 语音和分享
 
 联网包仅在用户主动选择后申请麦克风授权，授权后还须按住说话并确认发送。无网包不申请授权或录音。两包的 FileProvider 只公开临时明信片目录并按单次 URI 授予读取权限。验收不外发文件。
+
+## Google Play MVP Release 构建（Build 110 / B110-6）
+
+`release` 变体包名为 `space.go2china.app`，开启 R8 混淆与资源裁剪（`proguard-rules.pro`），默认所有外部商业化开关（`G2C_COMMERCE_ESIM_ENABLED`、`G2C_COMMERCE_L1_AFFILIATE_ENABLED`）保持 `false`（fail-closed），且无 `google-services.json` 或外部 keystore 时可安全完成编译与单测：
+
+- **无外部密钥验证编译与 R8**：`./gradlew :app:testDebugUnitTest :app:testReleaseUnitTest :app:assembleRelease`（输出 `app/build/outputs/apk/release/app-release-unsigned.apk` 与 `mapping.txt`）。
+- **外部注入上传签名（严禁将 keystore 或口令入仓）**：通过环境变量 `G2C_RELEASE_STORE_FILE`、`G2C_RELEASE_STORE_PASSWORD`、`G2C_RELEASE_KEY_ALIAS`、`G2C_RELEASE_KEY_PASSWORD`（或对应 `-Pg2cRelease*` Gradle 属性）注入。
+- 完整 Google Play 组织号提审、Data Safety、AI 内容举报、账号注销与合规核对清单见 `docs/release/android-google-play-mvp-checklist.md`。

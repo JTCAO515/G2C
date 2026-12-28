@@ -28,6 +28,8 @@ internal fun SettingsScreen(zh: Boolean, nav: AppNavigation, client: HkClient, p
     var error by remember { mutableStateOf(false) }
     var wishes by remember { mutableStateOf(false) }
     if (wishes) PickWishlist(prefs.language) { wishes = false }
+    var languagePicker by remember { mutableStateOf(false) }
+    var deletionDialog by remember { mutableStateOf(false) }
     var about by remember { mutableStateOf(false) }
     BackHandler(saving) {}
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 8.dp),
@@ -35,9 +37,13 @@ internal fun SettingsScreen(zh: Boolean, nav: AppNavigation, client: HkClient, p
         Group {
             Option(zh.copy("我的资料", "My profile")) { nav.open(AppDestination.Me) }
             Option(if (probe == null) zh.copy("管理账号", "Manage account") else zh.copy("切换演示账号与行程", "Switch demo account or trip")) { nav.open(AppDestination.Account) }
+            if (probe == null) {
+                Option(zh.copy("注销账号与删除数据", "Delete account & data")) { deletionDialog = true }
+            }
         }
         Group {
-            Option(zh.copy("语言", "Language"), zh.copy("简体中文 / English", "English / 简体中文"), prefs::toggleLanguage)
+            val activeLocale = cn.go2china.android.i18n.G2CLocale.normalize(prefs.language)
+            Option(zh.copy("语言", "Language"), activeLocale.nativeName) { languagePicker = true }
             Text(zh.copy("外观", "Appearance"), Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 12.dp)) {
                 Appearance.entries.forEachIndexed { index, item ->
@@ -110,6 +116,46 @@ internal fun SettingsScreen(zh: Boolean, nav: AppNavigation, client: HkClient, p
             dismissButton = { TextButton(onClick = { aiDialog = false }) { Text(zh.copy("取消", "Cancel")) } },
         )
     }
+    if (languagePicker) AlertDialog(
+        onDismissRequest = { languagePicker = false },
+        title = { Text(zh.copy("选择语言（8 语）", "Select language (8 languages)")) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                cn.go2china.android.i18n.G2CLocale.entries.forEach { entry ->
+                    TextButton(
+                        onClick = {
+                            prefs.selectLanguage(entry.code)
+                            languagePicker = false
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        val suffix = if (entry.code == prefs.language) " ✓" else ""
+                        Text("${entry.nativeName} (${entry.code})$suffix")
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { languagePicker = false }) { Text(zh.copy("完成", "Done")) } },
+    )
+    if (deletionDialog) AlertDialog(
+        onDismissRequest = { deletionDialog = false },
+        title = { Text(zh.copy("注销账号与删除数据", "Delete account & data")) },
+        text = {
+            Text(
+                zh.copy(
+                    "你可以在「我的 → 隐私与记忆」撤回授权，或通过官方网页入口 go2china.space/account-deletion 发起完整账号与关联数据清除（CLEANUP-API@1）。",
+                    "Withdraw consent in Me → Privacy & memory, or initiate full account & data deletion via CLEANUP-API@1 at go2china.space/account-deletion.",
+                ),
+            )
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                deletionDialog = false
+                nav.privacy()
+            }) { Text(zh.copy("前往隐私与记忆", "Open Privacy & memory")) }
+        },
+        dismissButton = { TextButton(onClick = { deletionDialog = false }) { Text(zh.copy("关闭", "Close")) } },
+    )
     if (about) AlertDialog(onDismissRequest = { about = false }, title = { Text("Go2China") },
         text = { Text(if (nav.isProbe)
             zh.copy("Android 离线演示版\n\n行程、问答和账号均为本机样例。请勿输入个人资料。",

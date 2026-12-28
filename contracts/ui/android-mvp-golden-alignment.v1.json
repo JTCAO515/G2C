@@ -1,0 +1,185 @@
+{
+  "schema": "G2C-Android-MVP-Golden-Alignment.v1",
+  "purpose": "Purely incremental cross-platform golden alignment fixture for Android Compose MVP (B110-6). Does not modify any existing contract file.",
+  "answer_block_v2": {
+    "locked_schema_path": "contracts/ui/AnswerBlock-v2.schema.json",
+    "locked_schema_sha256": "45ec72295b88c501c5924376c7b448c5c4ca618f3a3896f062834df6f00e69ef",
+    "max_payload_utf8_bytes": 262144,
+    "max_blocks_per_batch": 24,
+    "closed_block_kinds": [
+      "prose",
+      "place_card",
+      "place_carousel",
+      "trip_draft_card",
+      "trip_diff_card",
+      "tool_action_strip",
+      "inline_widget",
+      "verified_link_card",
+      "commerce_action_card"
+    ],
+    "registered_tools_22": [
+      "show-cards",
+      "translation",
+      "face-to-face",
+      "taxi",
+      "metro-guide",
+      "transport",
+      "hotels",
+      "eat-play",
+      "convenience",
+      "money",
+      "nearby",
+      "attraction-booking",
+      "menu-order",
+      "payment-guide",
+      "currency",
+      "return-hotel",
+      "arrival",
+      "reminders",
+      "roadbook",
+      "local-support",
+      "scan",
+      "picks"
+    ],
+    "official_exclusive_venues_10": [
+      {
+        "venue_id": "beijing.palace-museum",
+        "place_id": "pl_bj_gugong",
+        "expected_target_ref": "a2ee013e-2c92-5ede-90ea-de41426b8f1a",
+        "expected_place_ref": "9e8338a0-aa2d-572c-940c-90f6701946c2"
+      },
+      {
+        "venue_id": "beijing.national-museum",
+        "place_id": "pl_bj_guojia_bowuguan",
+        "expected_target_ref": "8eaafe22-43d7-507f-9b3e-f990d472bfd2"
+      },
+      {
+        "venue_id": "beijing.mao-mausoleum",
+        "place_id": "pl_bj_maozhuxi_jiniantang"
+      },
+      {
+        "venue_id": "beijing.tiananmen-rostrum",
+        "place_id": "pl_bj_tiananmen"
+      },
+      {
+        "venue_id": "beijing.tiananmen-square",
+        "place_id": "pl_bj_tiananmen_guangchang"
+      },
+      {
+        "venue_id": "xian.shaanxi-history-museum",
+        "place_id": "pl_xa_shaanxi_lishi_bowuguan"
+      },
+      {
+        "venue_id": "beijing.prince-gong-mansion",
+        "place_id": "pl_bj_gongwangfu"
+      },
+      {
+        "venue_id": "xian.beilin-museum",
+        "place_id": "pl_xa_beilin"
+      },
+      {
+        "venue_id": "chengdu.museum",
+        "place_id": "pl_cd_chengdu_bowuguan"
+      },
+      {
+        "venue_id": "shanghai.museum-east",
+        "place_id": "pl_sh_shangbo_dongguan"
+      }
+    ]
+  },
+  "v4_focus_protocol": {
+    "modes": [
+      "preview",
+      "append",
+      "replace",
+      "inspect",
+      "compare",
+      "edit",
+      "clarify",
+      "help"
+    ],
+    "mutating_modes_requiring_journey_id": [
+      "append",
+      "replace",
+      "edit"
+    ],
+    "event_types": [
+      "status",
+      "verified_block",
+      "proposal",
+      "receipt",
+      "end",
+      "stop"
+    ]
+  },
+  "trip_plan_e": {
+    "segments": [
+      "now",
+      "full-plan"
+    ],
+    "history_endpoint_template": "/v1/journey/history/{journey_id}",
+    "r12_showcard_leak_samples": [
+      "Passport No: EA1234567",
+      "故宫博物院 (Room 1208)",
+      "北京华尔道夫酒店 房号802",
+      "PNR: AB12CD Booking Ref: BK99881",
+      "Phone: +86 138-0013-8000",
+      "Guest name: Alice Smith; alice@example.com",
+      "Peanut allergy anaphylaxis epipen"
+    ],
+    "r12_public_transit_valid": [
+      "G1",
+      "D321",
+      "CA1234",
+      "MU5101"
+    ],
+    "r12_public_transit_invalid": [
+      "PNR123",
+      "ROOM802",
+      "EA1234567"
+    ]
+  },
+  "locales_8": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "fr",
+    "es",
+    "ru",
+    "de"
+  ],
+  "android_app_links": {
+    "allowed_hosts": [
+      "go2china.space",
+      "www.go2china.space"
+    ],
+    "valid_urls": [
+      "https://go2china.space/t/beijing-5d-abc123",
+      "https://www.go2china.space/plan?city=CN_110000",
+      "https://go2china.space/wallet/esim/ord_1001",
+      "https://go2china.space/start",
+      "https://go2china.space/tickets/palace-museum",
+      "https://go2china.space/tools/visa-free-checker"
+    ],
+    "rejected_urls": [
+      "http://go2china.space/t/abc",
+      "https://evil.example/t/abc",
+      "https://go2china.space/t/../secret",
+      "https://go2china.space/plan?email=leak@example.com",
+      "https://user:pass@go2china.space/start"
+    ]
+  },
+  "esim_lpa_vectors": {
+    "valid": [
+      "LPA:1$smdp.io$MATCHING-ID-12345",
+      "LPA:1$lpa.airalo.com$ACT12345$1.2.3.4$CONF99"
+    ],
+    "invalid": [
+      "https://evil.com/esim",
+      "LPA:1$123.456$ACT123",
+      "LPA:1$smdp.io$",
+      "LPA:1$smdp.io$ACT?inject=1"
+    ]
+  }
+}

@@ -31,11 +31,11 @@ internal val LocalDisplay = staticCompositionLocalOf<DisplayPreferences> { error
 
 internal class DisplayPreferences(private val context: Context) {
     private val prefs = context.getSharedPreferences("display", Context.MODE_PRIVATE)
-    var language by mutableStateOf(when (prefs.getString("language", null)) {
-        "zh" -> "zh"
-        "en" -> "en"
-        else -> if (Locale.getDefault().language == "zh") "zh" else "en"
-    })
+    var language by mutableStateOf(
+        cn.go2china.android.i18n.G2CLocale.normalize(
+            prefs.getString("language", null) ?: Locale.getDefault().language,
+        ).code,
+    )
         private set
     var appearance by mutableStateOf(Appearance.entries.firstOrNull {
         it.name == prefs.getString("appearance", null)
@@ -43,7 +43,11 @@ internal class DisplayPreferences(private val context: Context) {
         private set
 
     fun toggleLanguage() {
-        language = if (language == "zh") "en" else "zh"
+        selectLanguage(if (language == "zh") "en" else "zh")
+    }
+
+    fun selectLanguage(code: String) {
+        language = cn.go2china.android.i18n.G2CLocale.normalize(code).code
         prefs.edit().putString("language", language).apply()
     }
 

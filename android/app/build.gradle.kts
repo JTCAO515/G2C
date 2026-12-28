@@ -1,12 +1,38 @@
+import java.io.File
+
 plugins {
     id("com.android.application") version "8.9.2"
     id("org.jetbrains.kotlin.android") version "2.1.21"
     id("org.jetbrains.kotlin.plugin.compose") version "2.1.21"
 }
 
-// Explicit local builds only. Neither HK variant inherits offline debug sources.
+// Explicit local HK variants remain opt-in (-Pg2cHk=true); release is enabled for Google Play MVP & R8 checks.
 val hkVariants = listOf("hk", "hkProbe")
 val enableHk = providers.gradleProperty("g2cHk").orNull == "true"
+
+// Fail-closed feature switches (injected externally via Gradle properties or env vars; default strictly false).
+fun failClosedFlag(propName: String, envName: String): Boolean {
+    val raw = providers.gradleProperty(propName).orNull ?: System.getenv(envName)
+    return raw.equals("true", ignoreCase = true) || raw == "1"
+}
+
+val esimCheckoutEnabled = failClosedFlag("g2cCommerceEsimEnabled", "G2C_COMMERCE_ESIM_ENABLED")
+val l1AffiliateEnabled = failClosedFlag("g2cCommerceL1AffiliateEnabled", "G2C_COMMERCE_L1_AFFILIATE_ENABLED")
+
+// External keystore injection ONLY (zero keystore paths or passwords committed to repository).
+val releaseStoreFilePath = providers.gradleProperty("g2cReleaseStoreFile").orNull
+    ?: System.getenv("G2C_RELEASE_STORE_FILE")
+val releaseStorePassword = providers.gradleProperty("g2cReleaseStorePassword").orNull
+    ?: System.getenv("G2C_RELEASE_STORE_PASSWORD")
+val releaseKeyAlias = providers.gradleProperty("g2cReleaseKeyAlias").orNull
+    ?: System.getenv("G2C_RELEASE_KEY_ALIAS")
+val releaseKeyPassword = providers.gradleProperty("g2cReleaseKeyPassword").orNull
+    ?: System.getenv("G2C_RELEASE_KEY_PASSWORD")
+val hasExternalReleaseSigning = !releaseStoreFilePath.isNullOrBlank() &&
+    !releaseStorePassword.isNullOrBlank() &&
+    !releaseKeyAlias.isNullOrBlank() &&
+    !releaseKeyPassword.isNullOrBlank() &&
+    File(releaseStoreFilePath).isFile
 
 val probeExamples by tasks.registering(Sync::class) {
     from("src/debug/resources") { include("journey.json", "lio-examples.json") }
@@ -16,6 +42,19 @@ val probeExamples by tasks.registering(Sync::class) {
     into(layout.buildDirectory.dir("generated/probeExamples"))
 }
 
+// Shared golden contract fixtures (read-only copy from repository contracts/ui/ onto JVM test classpath).
+val contractGoldenFixtures by tasks.registering(Sync::class) {
+    from(rootProject.file("../contracts/ui")) {
+        include(
+            "AnswerBlock-v2.schema.json",
+            "AnswerBlock-v2.examples.json",
+            "android-mvp-golden-alignment.v1.json",
+        )
+        into("contracts/ui")
+    }
+    into(layout.buildDirectory.dir("generated/contractGoldenFixtures"))
+}
+
 android {
     namespace = "cn.go2china.android"
     compileSdk = 35
@@ -23,15 +62,58 @@ android {
         applicationId = "cn.go2china.android.sandbox"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1-dev"
+        versionCode = (providers.gradleProperty("g2cVersionCode").orNull ?: System.getenv("G2C_ANDROID_VERSION_CODE"))
+            ?.toIntOrNull()?.coerceAtLeast(1) ?: 1
+        versionName = (providers.gradleProperty("g2cVersionName").orNull ?: System.getenv("G2C_ANDROID_VERSION_NAME"))
+            ?.takeIf { it.isNotBlank() } ?: "1.0.0-mvp"
+        buildConfigField("boolean", "G2C_COMMERCE_ESIM_ENABLED", esimCheckoutEnabled.toString())
+        buildConfigField("boolean", "G2C_COMMERCE_L1_AFFILIATE_ENABLED", l1AffiliateEnabled.toString())
+        buildConfigField("String", "G2C_API_HOST", "\"api-beta.go2china.space\"")
     }
-    for (name in hkVariants) {
-        buildTypes.create(name) {
-            initWith(buildTypes.getByName("debug"))
-            applicationIdSuffix = if (name == "hk") ".hk" else ".hkprobe"
-            matchingFallbacks += "debug"
+
+    signingConfigs {
+        if (hasExternalReleaseSigning) {
+            create("externalRelease") {
+                storeFile = File(requireNotNull(releaseStoreFilePath))
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
         }
+    }
+
+    buildTypes {
+        getByName("release") {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            isDebuggable = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
+            // Unsigned release APK/AAB is produced safely when no external keystore env vars are injected.
+            signingConfig = if (hasExternalReleaseSigning) signingConfigs.getByName("externalRelease") else null
+            buildConfigField("String", "G2C_API_HOST", "\"api.go2china.space\"")
+        }
+        for (name in hkVariants) {
+            create(name) {
+                initWith(getByName("debug"))
+                applicationIdSuffix = if (name == "hk") ".hk" else ".hkprobe"
+                matchingFallbacks += "debug"
+            }
+        }
+    }
+
+    // Production release inherits the native Jetpack Compose 4-Tab HK shell (never the offline Beijing sandbox).
+    val releaseModules = listOf("trips", "tools", "me", "lio", "auth", "core")
+    sourceSets.getByName("release").java.apply {
+        srcDir("src/hkShared/kotlin")
+        srcDir("src/hk/kotlin")
+        releaseModules.forEach { srcDir("src/debug/kotlin/cn/go2china/android/hk/$it") }
+    }
+    sourceSets.getByName("testRelease").resources.srcDir("src/debug/resources")
+
+    for (name in hkVariants) {
         val modules = listOf("trips", "tools", "me", "lio") +
             if (name == "hk") listOf("auth", "core") else listOf("auth/welcome")
         sourceSets.getByName(name).java.apply {
@@ -39,7 +121,8 @@ android {
             modules.forEach { srcDir("src/debug/kotlin/cn/go2china/android/hk/$it") }
         }
     }
-    // The shared protocol tests need the sample on the test classpath only.
+    // The shared protocol tests need the sample and golden contracts on the test classpath only.
+    sourceSets.getByName("test").resources.srcDir(contractGoldenFixtures)
     sourceSets.getByName("testHk").resources.srcDir("src/debug/resources")
     sourceSets.getByName("hkProbe").resources.srcDir(probeExamples)
     // Exercise auth tests on the JVM without shipping auth/HTTPS code in hkProbe.
@@ -49,10 +132,17 @@ android {
             exclude("welcome/**")
         }
     }
-    buildFeatures { compose = true }
+
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+    testOptions {
+        unitTests.isReturnDefaultValues = true
     }
 }
 
@@ -60,21 +150,18 @@ androidComponents {
     hkVariants.forEach { name ->
         beforeVariants(selector().withBuildType(name)) { it.enable = enableHk }
     }
-    beforeVariants(selector().withBuildType("release")) { it.enable = false }
-}
-
-hkVariants.forEach { name ->
-    configurations.named("${name}Implementation") {
-        extendsFrom(configurations.getByName("debugImplementation"))
+    onVariants(selector().withBuildType("release")) { variant ->
+        variant.applicationId.set("space.go2china.app")
     }
 }
 
 dependencies {
     implementation("com.google.code.gson:gson:2.11.0")
-    debugImplementation(platform("androidx.compose:compose-bom:2025.05.01"))
-    debugImplementation("androidx.activity:activity-compose:1.10.1")
-    debugImplementation("androidx.compose.material3:material3")
-    debugImplementation("androidx.compose.material:material-icons-core")
+    implementation("androidx.browser:browser:1.8.0")
+    implementation(platform("androidx.compose:compose-bom:2025.05.01"))
+    implementation("androidx.activity:activity-compose:1.10.1")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.material:material-icons-core")
     testImplementation("junit:junit:4.13.2")
 }
 
@@ -84,5 +171,5 @@ val lioArtwork by tasks.registering(Sync::class) {
     rename { "lio_idle.png" }
 }
 android.sourceSets["debug"].res.srcDir(layout.buildDirectory.dir("generated/lio/res"))
-tasks.named("preBuild") { dependsOn(lioArtwork) }
+tasks.named("preBuild") { dependsOn(lioArtwork, contractGoldenFixtures) }
 tasks.matching { it.name == "preHkProbeBuild" }.configureEach { dependsOn(probeExamples) }

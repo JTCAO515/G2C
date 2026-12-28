@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Go2China</string>
+    <string name="tab_trips">旅程</string>
+    <string name="tab_toolkit">ツール</string>
+    <string name="tab_me">マイページ</string>
+    <string name="tab_lio">Lio</string>
+    <string name="trip_plan_e_now">いま</string>
+    <string name="trip_plan_e_full_plan">全日程</string>
+    <string name="trip_map_open">地図</string>
+    <string name="trip_history_readonly_badge">閲覧専用の過去の旅</string>
+    <string name="trip_history_open">過去の旅を見る</string>
+    <string name="trip_history_unavailable">この過去の旅の記録は表示できません。</string>
+    <string name="v4_focus_prefix">次のメッセージの対象</string>
+    <string name="v4_focus_neutral">新しい話題 · プレビューのみ</string>
+    <string name="v4_focus_basis">根拠</string>
+    <string name="v4_focus_clear">対象を解除</string>
+    <string name="v4_focus_basis_privacy">参照中の日付・対象・好みの区分のみ表示します。個人的な詳細は表示しません。</string>
+    <string name="v4_expired_commerce">この提携見積りは期限切れです。古い料金は非表示です。最新見積りを再取得してください。</string>
+    <string name="v4_expired_widget">このライブカードは期限切れです。更新して最新情報を確認してください。</string>
+    <string name="v4_official_channel_badge">公式窓口 · 手数料なし中立案内</string>
+    <string name="v4_partner_disclosure_badge">提携パートナー提供</string>
+    <string name="showcard_title">運転手・店員に見せるカード</string>
+    <string name="showcard_clean_hint">安全な提示画面 — 履歴・対象バー・個人メモ・通知は一切表示しません。</string>
+    <string name="showcard_blocked_pii">個人情報が検出されたため提示カードの作成を中止しました。</string>
+    <string name="emergency_title">中国オフライン緊急カード</string>
+    <string name="emergency_offline_badge">オフライン対応 · 即時表示</string>
+    <string name="emergency_disclaimer">中国本土の公式緊急番号のみ掲載しています。診断や民間病院の推奨は行いません。</string>
+    <string name="esim_title">中国 eSIM・通信案内</string>
+    <string name="esim_info_mode_badge">情報ガイド · アプリ内決済は無効</string>
+    <string name="esim_euicc_supported">eSIM（eUICC）ハードウェア対応を確認しました</string>
+    <string name="esim_euicc_unsupported_banner">このAndroid端末はeSIM（eUICC）非対応です。空港での物理SIMと+86番号案内をご利用ください。</string>
+    <string name="esim_airport_sim_heading">空港の物理SIMカウンター</string>
+    <string name="esim_plus86_heading">公式+86番号とSMS認証ガイド</string>
+    <string name="esim_recommended_days">推奨利用日数：%1$d 日間</string>
+    <string name="ai_content_disclaimer">AIによる生成内容のため誤りがある場合があります。重要な規則や予約は公式でご確認ください。</string>
+    <string name="ai_report_reply">AI回答を報告</string>
+    <string name="account_delete_entry">アカウントとデータの削除</string>
+    <string name="settings_language">言語</string>
+    <string name="custom_tabs_partner_notice">確認済みパートナーページ（%1$s）をブラウザで開きます</string>
+</resources>
