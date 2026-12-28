@@ -393,6 +393,8 @@ class SharedTripSnapshot:
 class InMemoryTripShareRepository:
     """Thread-safe public shared trip store with strict allowlist redaction, instant revocation, and OOM bounds."""
 
+    is_persistent: bool = False
+
     def __init__(
         self,
         *,

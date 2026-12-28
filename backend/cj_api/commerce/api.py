@@ -23,6 +23,7 @@ from datetime import date, datetime, timezone
 from decimal import Decimal, InvalidOperation
 import logging
 import os
+import re
 import secrets
 import threading
 import time
@@ -31,6 +32,8 @@ from typing import Any, Callable, Literal, Mapping
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
+
+from ..public_launch_runtime import extract_client_ip
 
 from .affiliate.links import UnsafeDestinationError, build_affiliate_link
 from .affiliate.router import AffiliateClickRecord, ClickRecorder
@@ -2078,14 +2081,16 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         order_repo=services.order_repo,
         esim_adapters=services.esim_adapters,
         capability_registry=services.capability_registry,
+        manual_followup_queue=services.manual_followup_queue,
     )
 
+    _VOTER_TOKEN_RE = re.compile(r'^[a-f0-9]{32}\Z', re.ASCII)
+
     def _trusted_client_ip(request: Request) -> str:
-        # Trust Caddy-injected X-Real-IP or direct socket peer; NEVER blindly trust spoofable X-Forwarded-For.
-        real_ip = (request.headers.get('x-real-ip') or '').strip()
-        if real_ip and len(real_ip) <= 64:
-            return real_ip
-        return request.client.host if request.client and request.client.host else 'anon'
+        # Reuse public_launch_runtime.extract_client_ip: trusts single-hop Caddy X-Forwarded-For,
+        # collapsing multi-hop/spoofed comma chains onto UNATTRIBUTED_IP (0.0.0.0).
+        client_host = request.client.host if request.client and request.client.host else None
+        return extract_client_ip(request.headers, client_host=client_host)
 
     def _require_persistent_store_if_multi_worker(store_obj: Any, env: Mapping[str, str]) -> None:
         if is_multi_worker_runtime(env) and not getattr(store_obj, 'is_persistent', False):
@@ -2132,10 +2137,14 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
             return JSONResponse(status_code=200, content={'status': 'ignored_no_order_id', 'event_id': event.event_id})
 
         if order is None:
+            env = services.env_provider()
+            is_wc_ref = bool(event.order_id and event.order_id.startswith('wc_'))
             wc_session = web_checkout.lookup_session(
                 session_id=event.order_id,
                 payment_intent_id=event.payment_intent_id,
             )
+            if is_wc_ref or wc_session is not None:
+                _require_persistent_store_if_multi_worker(web_checkout, env)
             if wc_session is None:
                 raise HTTPException(status_code=404, detail='order_not_found')
             if wc_session.legal_entity != legal_entity:
@@ -2916,6 +2925,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
     @app.get('/v1/commerce/web-checkout/sessions/{session_id}')
     def get_web_checkout_session(request: Request, session_id: str) -> dict[str, object]:
         caller = _require_caller(services, request)
+        _require_persistent_store_if_multi_worker(web_checkout, services.env_provider())
         session = web_checkout.get_session(session_id, caller_user_id=caller.user_id)
         if session is None:
             raise HTTPException(status_code=404, detail='web_checkout_session_not_found')
@@ -2925,6 +2935,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
     async def airwallex_hk_webhook(request: Request) -> JSONResponse:
         raw_body = await request.body()
         env = services.env_provider()
+        _require_persistent_store_if_multi_worker(web_checkout, env)
         now_dt = services.clock()
         now_ms = int((services.webhook_clock_ts() if services.webhook_clock_ts else now_dt.timestamp()) * 1000)
         try:
@@ -3088,6 +3099,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
     def create_public_trip_share(request: Request, body: TripShareCreateRequest) -> JSONResponse:
         caller = _require_caller(services, request)
         _enforce_rate_limit(services, 'trip_share_create', caller.user_id)
+        _require_persistent_store_if_multi_worker(services.trip_share_repo, services.env_provider())
         try:
             snap = services.trip_share_repo.create_share(
                 owner_user_id=caller.user_id,
@@ -3106,6 +3118,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
     @app.get('/v1/trip-shares/{short_id}')
     def get_public_trip_share(request: Request, short_id: str) -> JSONResponse:
         # Login-free public endpoint; rate-limited by trusted proxy IP + strict allowlist redaction verified on serve.
+        _require_persistent_store_if_multi_worker(services.trip_share_repo, services.env_provider())
         _enforce_rate_limit(services, 'trip_share_read', _trusted_client_ip(request))
         snap = services.trip_share_repo.get_public(short_id, increment_views=True, now=services.clock())
         if snap is None:
@@ -3125,8 +3138,16 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
 
     @app.post('/v1/trip-shares/{short_id}/votes')
     def vote_public_trip_share(request: Request, short_id: str, body: TripShareVoteRequest) -> dict[str, object]:
-        voter_fp = _trusted_client_ip(request)
-        _enforce_rate_limit(services, 'trip_share_vote', f'{short_id}:{voter_fp}')
+        _require_persistent_store_if_multi_worker(services.trip_share_repo, services.env_provider())
+        client_ip = _trusted_client_ip(request)
+        raw_voter_token = (request.headers.get('x-g2c-voter-token') or '').strip().lower()
+        if raw_voter_token and _VOTER_TOKEN_RE.fullmatch(raw_voter_token):
+            voter_fp = f'{client_ip}:{raw_voter_token}'
+        else:
+            voter_fp = client_ip
+        _enforce_rate_limit(services, 'trip_share_vote', f'{short_id}:{client_ip}')
+        if voter_fp != client_ip:
+            _enforce_rate_limit(services, 'trip_share_vote', f'{short_id}:{voter_fp}')
         try:
             snap = services.trip_share_repo.record_vote(
                 short_id=short_id,
@@ -3145,6 +3166,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
     @app.delete('/v1/trip-shares/{short_id}')
     def revoke_public_trip_share(request: Request, short_id: str) -> JSONResponse:
         caller = _require_caller(services, request)
+        _require_persistent_store_if_multi_worker(services.trip_share_repo, services.env_provider())
         revoked = services.trip_share_repo.revoke(
             short_id=short_id,
             caller_user_id=caller.user_id,

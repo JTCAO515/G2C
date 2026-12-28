@@ -224,6 +224,7 @@ class WebCheckoutService:
         order_repo: OrderRepository | None = None,
         esim_adapters: Mapping[str, EsimSupplierAdapter] | None = None,
         capability_registry: CapabilityRegistry | None = None,
+        manual_followup_queue: Any | None = None,
     ) -> None:
         self._trip_pass_store = trip_pass_store
         self._coupon_engine = coupon_engine
@@ -233,11 +234,13 @@ class WebCheckoutService:
         self._order_repo = order_repo
         self._esim_adapters = dict(esim_adapters) if esim_adapters else {}
         self._capability_registry = capability_registry or CapabilityRegistry()
+        self._manual_followup_queue = manual_followup_queue
         self._lock = threading.RLock()
         self._sessions: dict[str, WebCheckoutSession] = {}
         self._by_req_id: dict[tuple[str, str], str] = {}
         self._by_pi: dict[str, str] = {}
         self._in_flight_req_keys: set[tuple[str, str]] = set()
+        self._confirming_sessions: set[str] = set()
 
     def _starter_pack_esim_ready(
         self,
@@ -578,10 +581,26 @@ class WebCheckoutService:
         order = self._order_repo.transition_order(order.order_id, OrderStatus.PAID, now=now)
         order = self._order_repo.attempt_booking(order.order_id, now=now)
 
+        def _enqueue_manual_followup(failed_order: Any, *, reason: str) -> tuple[str, str]:
+            if self._manual_followup_queue is not None:
+                ticket = self._manual_followup_queue.enqueue(
+                    order_id=failed_order.order_id,
+                    platform_reference=esim_client_req,
+                    supplier_id='esim_access',
+                    legal_entity=session.legal_entity,
+                    reason=reason,
+                    now=now,
+                )
+                updated_ent = dict(failed_order.entitlement_payload)
+                updated_ent['manual_followup_ticket_id'] = ticket.ticket_id
+                updated_ent['manual_followup_queued_at'] = now.astimezone(timezone.utc).isoformat()
+                self._order_repo.update_entitlement_payload(failed_order.order_id, updated_ent, now=now)
+            return failed_order.order_id, 'manual_followup'
+
         adapter = self._esim_adapters.get('esim_access')
         if adapter is None:
             order = self._order_repo.transition_order(order.order_id, OrderStatus.UNKNOWN, now=now)
-            return order.order_id, order.fulfillment_status.value
+            return _enqueue_manual_followup(order, reason='starter_pack_esim_adapter_missing')
 
         try:
             prov = adapter.provision_order(
@@ -596,13 +615,13 @@ class WebCheckoutService:
                 supplier_order_id=exc.supplier_order_id,
                 now=now,
             )
-            return order.order_id, order.fulfillment_status.value
-        except (SupplierInsufficientBalanceError, SupplierActivationFailedError, SupplierOfferNotFoundError):
+            return _enqueue_manual_followup(order, reason='starter_pack_esim_timeout_unknown')
+        except (SupplierInsufficientBalanceError, SupplierActivationFailedError, SupplierOfferNotFoundError) as exc:
             order = self._order_repo.transition_order(order.order_id, OrderStatus.FAILED, now=now)
-            return order.order_id, order.fulfillment_status.value
+            return _enqueue_manual_followup(order, reason=f'starter_pack_esim_failed:{type(exc).__name__}')
         except EsimSupplierError:
             order = self._order_repo.transition_order(order.order_id, OrderStatus.UNKNOWN, now=now)
-            return order.order_id, order.fulfillment_status.value
+            return _enqueue_manual_followup(order, reason='starter_pack_esim_supplier_error')
 
         ent = dict(order.entitlement_payload)
         ent.update(prov.to_entitlement_payload())
@@ -618,6 +637,8 @@ class WebCheckoutService:
             entitlement_payload=ent,
             now=now,
         )
+        if target in (OrderStatus.FAILED, OrderStatus.UNKNOWN):
+            return _enqueue_manual_followup(order, reason=f'starter_pack_esim_{target.value.lower()}')
         return order.order_id, order.fulfillment_status.value
 
     def confirm_payment(
@@ -630,8 +651,9 @@ class WebCheckoutService:
         expected_legal_entity: LegalEntity | None = None,
         now: datetime | None = None,
     ) -> WebCheckoutSession:
-        """Verify payment amount/currency/PI/entity, activate Trip Pass, unlock coupons, and provision Starter eSIM."""
+        """Verify payment amount/currency/PI/entity, provision Starter eSIM OUTSIDE lock, then commit Pass & coupons."""
         stamp = _utc_now() if now is None else now
+        # Phase 1: Validate & claim in-flight confirmation under lock so external HTTP never blocks other sessions.
         with self._lock:
             session = self.lookup_session(session_id=session_id, payment_intent_id=payment_intent_id)
             if session is None:
@@ -648,32 +670,47 @@ class WebCheckoutService:
                 return session
             if session.status in ('failed', 'refunded'):
                 raise WebCheckoutValidationError(f'cannot confirm session in status={session.status}')
+            if session.session_id in self._confirming_sessions:
+                raise WebCheckoutValidationError('session confirmation already in progress')
+            self._confirming_sessions.add(session.session_id)
 
+        try:
+            # Phase 2: Perform external eSIM supplier provisioning OUTSIDE self._lock!
             esim_order_id, esim_status = self._provision_starter_pack_esim(session, now=stamp)
 
-            pass_sku_id = 'pass_explorer_14d' if session.sku_id == STARTER_PACK_SKU_ID else session.sku_id
-            pass_gross = STARTER_PACK_PASS_MINOR if session.sku_id == STARTER_PACK_SKU_ID else session.net_amount_minor
-            entitlement, _ = self._trip_pass_store.activate_from_web_checkout(
-                user_id=session.user_id,
-                sku_id=pass_sku_id,
-                checkout_session_id=session.session_id,
-                legal_entity=session.legal_entity,
-                gross_amount_minor=pass_gross,
-                currency=session.currency,
-                activated_at=stamp,
-            )
-            coupons = self._coupon_engine.issue_for_entitlement(entitlement, now=stamp)
-            confirmed = replace(
-                session,
-                status='confirmed',
-                entitlement_id=entitlement.entitlement_id,
-                esim_order_id=esim_order_id,
-                esim_fulfillment_status=esim_status,
-                coupon_ids=tuple(c.coupon_id for c in coupons),
-                confirmed_at=stamp,
-            )
-            self._sessions[session.session_id] = confirmed
-            return confirmed
+            # Phase 3: Re-acquire lock to commit entitlement, coupons, and final session state atomically.
+            with self._lock:
+                latest = self._sessions.get(session.session_id, session)
+                if latest.status in ('failed', 'refunded'):
+                    return latest
+                if latest.status == 'confirmed':
+                    return latest
+                pass_sku_id = 'pass_explorer_14d' if latest.sku_id == STARTER_PACK_SKU_ID else latest.sku_id
+                pass_gross = STARTER_PACK_PASS_MINOR if latest.sku_id == STARTER_PACK_SKU_ID else latest.net_amount_minor
+                entitlement, _ = self._trip_pass_store.activate_from_web_checkout(
+                    user_id=latest.user_id,
+                    sku_id=pass_sku_id,
+                    checkout_session_id=latest.session_id,
+                    legal_entity=latest.legal_entity,
+                    gross_amount_minor=pass_gross,
+                    currency=latest.currency,
+                    activated_at=stamp,
+                )
+                coupons = self._coupon_engine.issue_for_entitlement(entitlement, now=stamp)
+                confirmed = replace(
+                    latest,
+                    status='confirmed',
+                    entitlement_id=entitlement.entitlement_id,
+                    esim_order_id=esim_order_id,
+                    esim_fulfillment_status=esim_status,
+                    coupon_ids=tuple(c.coupon_id for c in coupons),
+                    confirmed_at=stamp,
+                )
+                self._sessions[latest.session_id] = confirmed
+                return confirmed
+        finally:
+            with self._lock:
+                self._confirming_sessions.discard(session.session_id)
 
     def handle_refund_or_revocation(
         self,

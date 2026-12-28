@@ -90,6 +90,7 @@ from cj_api.commerce.suppliers.esim.base import (
     EsimSupplierAdapter,
 )
 from cj_api.commerce.trip_pass import (
+    APPLE_STOREKIT_LEAF_OID,
     AppleIapVerificationError,
     InMemoryTripPassStore,
     TRIP_PASS_CATALOG,
@@ -131,14 +132,46 @@ def _b64url(data: bytes) -> str:
     return base64.urlsafe_b64encode(data).rstrip(b'=').decode('ascii')
 
 
-def _make_apple_x5c_ca_and_signer():
-    """Create an ephemeral P-256 Root CA -> Intermediate CA -> Leaf cert chain for real ES256 JWS testing."""
+def _make_apple_x5c_ca_and_signer(
+    *,
+    leaf_curve: ec.EllipticCurve = ec.SECP256R1(),
+    include_leaf_oid: str | None = APPLE_STOREKIT_LEAF_OID,
+    inter_is_ca: bool = True,
+    inter_key_cert_sign: bool = True,
+    root_path_length: int | None = 1,
+    leaf_sig_hash: hashes.HashAlgorithm = hashes.SHA256(),
+    mismatch_issuer_dn: bool = False,
+):
+    """Create an ephemeral Root CA -> Intermediate CA -> Leaf cert chain for real RFC 5280 ES256 JWS testing."""
     root_key = ec.generate_private_key(ec.SECP256R1())
     inter_key = ec.generate_private_key(ec.SECP256R1())
-    leaf_key = ec.generate_private_key(ec.SECP256R1())
+    leaf_key = ec.generate_private_key(leaf_curve)
 
     valid_from = datetime.now(timezone.utc) - timedelta(days=1)
     valid_to = datetime.now(timezone.utc) + timedelta(days=30)
+
+    ca_ku = lambda kcs: x509.KeyUsage(
+        digital_signature=False,
+        content_commitment=False,
+        key_encipherment=False,
+        data_encipherment=False,
+        key_agreement=False,
+        key_cert_sign=kcs,
+        crl_sign=True,
+        encipher_only=False,
+        decipher_only=False,
+    )
+    leaf_ku = x509.KeyUsage(
+        digital_signature=True,
+        content_commitment=False,
+        key_encipherment=False,
+        data_encipherment=False,
+        key_agreement=False,
+        key_cert_sign=False,
+        crl_sign=False,
+        encipher_only=False,
+        decipher_only=False,
+    )
 
     root_name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, 'Test Apple Root CA - G3')])
     root_cert = (
@@ -149,7 +182,8 @@ def _make_apple_x5c_ca_and_signer():
         .serial_number(x509.random_serial_number())
         .not_valid_before(valid_from)
         .not_valid_after(valid_to)
-        .add_extension(x509.BasicConstraints(ca=True, path_length=1), critical=True)
+        .add_extension(x509.BasicConstraints(ca=True, path_length=root_path_length), critical=True)
+        .add_extension(ca_ku(True), critical=True)
         .sign(root_key, hashes.SHA256())
     )
 
@@ -162,22 +196,34 @@ def _make_apple_x5c_ca_and_signer():
         .serial_number(x509.random_serial_number())
         .not_valid_before(valid_from)
         .not_valid_after(valid_to)
-        .add_extension(x509.BasicConstraints(ca=True, path_length=0), critical=True)
+        .add_extension(x509.BasicConstraints(ca=inter_is_ca, path_length=0 if inter_is_ca else None), critical=True)
+        .add_extension(ca_ku(inter_key_cert_sign), critical=True)
         .sign(root_key, hashes.SHA256())
     )
 
     leaf_name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, 'Test StoreKit JWS Leaf')])
-    leaf_cert = (
+    leaf_issuer = (
+        x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, 'Spoofed Unrelated Issuer')])
+        if mismatch_issuer_dn
+        else inter_name
+    )
+    leaf_builder = (
         x509.CertificateBuilder()
         .subject_name(leaf_name)
-        .issuer_name(inter_name)
+        .issuer_name(leaf_issuer)
         .public_key(leaf_key.public_key())
         .serial_number(x509.random_serial_number())
         .not_valid_before(valid_from)
         .not_valid_after(valid_to)
         .add_extension(x509.BasicConstraints(ca=False, path_length=None), critical=True)
-        .sign(inter_key, hashes.SHA256())
+        .add_extension(leaf_ku, critical=True)
     )
+    if include_leaf_oid is not None:
+        leaf_builder = leaf_builder.add_extension(
+            x509.UnrecognizedExtension(x509.ObjectIdentifier(include_leaf_oid), b'\x05\x00'),
+            critical=False,
+        )
+    leaf_cert = leaf_builder.sign(inter_key, leaf_sig_hash)
 
     x5c_b64 = [
         base64.b64encode(c.public_bytes(serialization.Encoding.DER)).decode('ascii')
@@ -185,12 +231,15 @@ def _make_apple_x5c_ca_and_signer():
     ]
     root_pem = root_cert.public_bytes(serialization.Encoding.PEM)
 
-    def sign_jws(payload: dict) -> str:
-        header = {'alg': 'ES256', 'x5c': x5c_b64}
+    def sign_jws(payload: dict, *, extra_header: dict | None = None) -> str:
+        header: dict = {'alg': 'ES256', 'x5c': x5c_b64}
+        if extra_header:
+            header.update(extra_header)
         signing_input = f'{_b64url(json.dumps(header, separators=(",", ":")).encode())}.{_b64url(json.dumps(payload, separators=(",", ":")).encode())}'
         der_sig = leaf_key.sign(signing_input.encode('ascii'), ec.ECDSA(hashes.SHA256()))
         r, s = decode_dss_signature(der_sig)
-        raw_sig = r.to_bytes(32, 'big') + s.to_bytes(32, 'big')
+        coord_size = (leaf_key.curve.key_size + 7) // 8
+        raw_sig = r.to_bytes(coord_size, 'big') + s.to_bytes(coord_size, 'big')
         return f'{signing_input}.{_b64url(raw_sig)}'
 
     return root_pem, sign_jws
@@ -453,6 +502,48 @@ class TestTripPassCatalogAndAppleJwsCryptoVerification(unittest.TestCase):
         })
         with self.assertRaises(AppleIapVerificationError):
             verifier.verify_signed_transaction(sandbox_jws, now=NOW)
+        # 3e. R2 P0-2 RFC 5280 negative tests: crit header, non-CA intermediate, missing KeyCertSign,
+        #     exceeded path_length, missing/wrong Apple StoreKit OID, P-384 leaf, SHA-1 cert, DN mismatch!
+        base_payload = {
+            'transactionId': '2000000888005',
+            'originalTransactionId': '2000000888005',
+            'productId': 'space.go2china.app.pass.sprint7d',
+            'bundleId': 'space.go2china.app',
+            'environment': 'Production',
+            'purchaseDate': purchase_ms,
+        }
+        crit_jws = sign_jws(base_payload, extra_header={'crit': ['exp']})
+        with self.assertRaises(AppleIapVerificationError):
+            verifier.verify_signed_transaction(crit_jws, now=NOW)
+        rfc5280_attacks = [
+            ('non_ca_inter', {'inter_is_ca': False}),
+            ('missing_key_cert_sign', {'inter_key_cert_sign': False}),
+            ('path_len_exceeded', {'root_path_length': 0}),
+            ('missing_leaf_oid', {'include_leaf_oid': None}),
+            ('wrong_leaf_oid', {'include_leaf_oid': '1.2.840.113635.100.6.11.99'}),
+            ('p384_leaf_curve', {'leaf_curve': ec.SECP384R1()}),
+            ('dn_mismatch', {'mismatch_issuer_dn': True}),
+        ]
+        for label, kw in rfc5280_attacks:
+            with self.subTest(rfc5280_attack=label):
+                atk_root, atk_sign = _make_apple_x5c_ca_and_signer(**kw)
+                atk_verifier = X5cAppleStoreKitJwsVerifier(
+                    trusted_root_certs_pem=(atk_root,),
+                    expected_bundle_id='space.go2china.app',
+                    allowed_environments=('Production',),
+                )
+                with self.assertRaises(AppleIapVerificationError):
+                    atk_verifier.verify_signed_transaction(atk_sign(base_payload), now=NOW)
+        # Disallowed signature hashes (SHA-1, MD5, None) rejected directly in _verify_cert_signature
+        root_cert_obj = x509.load_pem_x509_certificate(root_pem)
+        for bad_hash in (hashes.SHA1(), hashes.MD5(), None):
+            class _WeakCertStub:
+                issuer = root_cert_obj.subject
+                signature_hash_algorithm = bad_hash
+                signature = b''
+                tbs_certificate_bytes = b''
+            with self.assertRaises(AppleIapVerificationError):
+                verifier._verify_cert_signature(_WeakCertStub(), root_cert_obj)  # type: ignore[arg-type]
 
         # 4. Revoked JWS (`revocationDate` set) immediately revokes entitlement + voids coupons via HTTP API!
         env = {
@@ -777,6 +868,32 @@ class TestAirwallexAndDualChannelWebCheckoutAndHandoffQR(unittest.TestCase):
                 now_ms=now_ms,
             )
 
+        # R2 P1-1: create_refund strictly validates response dict, payment_intent_id, currency, and Decimal amount!
+        for bad_label, bad_json in (
+            ('non_dict', ['not', 'a', 'dict']),
+            ('pi_mismatch', {'id': 'rfd_1', 'payment_intent_id': 'int_other', 'amount': '19.99', 'currency': 'USD'}),
+            ('currency_mismatch', {'id': 'rfd_1', 'payment_intent_id': 'int_1', 'amount': '19.99', 'currency': 'EUR'}),
+            ('amount_mismatch', {'id': 'rfd_1', 'payment_intent_id': 'int_1', 'amount': '1.00', 'currency': 'USD'}),
+            ('missing_amount', {'id': 'rfd_1', 'payment_intent_id': 'int_1', 'currency': 'USD'}),
+        ):
+            with self.subTest(bad_refund=bad_label):
+                def _bad_rfd_handler(req: httpx.Request, payload=bad_json) -> httpx.Response:
+                    if req.url.path == '/api/v1/authentication/login':
+                        return httpx.Response(200, json={'token': 'awx_tok'})
+                    return httpx.Response(201, json=payload)
+
+                bad_client = AirwallexHKCheckoutClient(
+                    env=valid_env,
+                    http_client=httpx.Client(transport=httpx.MockTransport(_bad_rfd_handler)),
+                )
+                with self.assertRaises(RuntimeError):
+                    bad_client.create_refund(
+                        payment_intent_id='int_1',
+                        amount_minor=1999,
+                        currency='USD',
+                        request_id='req_rfd_1',
+                    )
+
     def test_starter_pack_fail_closed_without_esim_and_live_provisioning_plus_webhook_security(self):
         env_awx = {
             registry.SWITCH_ENABLED: 'on',
@@ -818,19 +935,73 @@ class TestAirwallexAndDualChannelWebCheckoutAndHandoffQR(unittest.TestCase):
         )
         client = TestClient(create_commerce_app(services))
 
-        # 1. Multi-worker with non-persistent in-memory store MUST fail closed with 503!
-        env_awx['WEB_CONCURRENCY'] = '2'
+        # 1. Multi-worker with non-persistent in-memory store MUST fail closed with 503 on CJ_API_PROCESSES=2!
+        env_awx['CJ_API_PROCESSES'] = '2'
         self.assertFalse(client.get('/v1/commerce/web-checkout/status').json()['checkout_enabled'])
-        mw_resp = client.post(
-            '/v1/commerce/web-checkout/sessions',
-            headers={'X-Test-User': 'alice'},
-            json={
-                'client_request_id': 'req-mw-01',
-                'sku_id': 'pass_sprint_7d',
-            },
+        self.assertEqual(
+            client.post(
+                '/v1/commerce/web-checkout/sessions',
+                headers={'X-Test-User': 'alice'},
+                json={'client_request_id': 'req-mw-01', 'sku_id': 'pass_sprint_7d'},
+            ).status_code,
+            503,
         )
-        self.assertEqual(mw_resp.status_code, 503)
-        del env_awx['WEB_CONCURRENCY']
+        self.assertEqual(
+            client.post(
+                '/v1/commerce/webhooks/airwallex/HK',
+                content=b'{}',
+                headers={'x-timestamp': '1', 'x-signature': 'a'},
+            ).status_code,
+            503,
+        )
+        self.assertEqual(
+            client.post(
+                '/v1/trip-shares',
+                headers={'X-Test-User': 'alice'},
+                json={'trip': {'title': 'Beijing', 'days': [{'day_index': 1, 'stops': [{'name_en': 'Bund'}]}]}},
+            ).status_code,
+            503,
+        )
+        del env_awx['CJ_API_PROCESSES']
+
+        # 1b. R2 P1-2: Starter Pack eSIM supplier timeout/failure runs OUTSIDE session lock and enqueues manual_followup!
+        class _FailingEsimAdapter(_FakeEsimAdapter):
+            def provision_order(self, order_id: str, offer_id: str, idempotency_key: str) -> EsimProvisionResult:
+                from cj_api.commerce.suppliers.esim.base import SupplierTimeoutUnknownError
+                raise SupplierTimeoutUnknownError('esim supplier timed out ambiguously')
+
+        fail_services = CommerceServices(
+            order_repo=InMemoryOrderRepository(),
+            airwallex_client=_make_airwallex_mock_client(env_awx)[0],
+            esim_adapters={'esim_access': _FailingEsimAdapter()},
+            env_provider=lambda: env_awx,
+            auth_verifier=lambda req: CallerIdentity(user_id='alice-fail', subject='alice-fail'),
+            clock=lambda: NOW,
+            webhook_clock_ts=lambda: NOW.timestamp(),
+        )
+        fail_client = TestClient(create_commerce_app(fail_services))
+        fs = fail_client.post(
+            '/v1/commerce/web-checkout/sessions',
+            json={
+                'client_request_id': 'req-starter-fail-01',
+                'sku_id': STARTER_PACK_SKU_ID,
+                'esim_compatibility_acknowledged': True,
+            },
+        ).json()
+        now_ms_f = int(NOW.timestamp() * 1000)
+        f_body = json.dumps({
+            'id': 'evt_awx_fail_esim_01',
+            'name': 'payment_intent.succeeded',
+            'data': {'object': {'id': fs['payment_intent_id'], 'amount': '34.99', 'currency': 'USD', 'status': 'SUCCEEDED', 'merchant_order_id': fs['session_id']}},
+        }).encode('utf-8')
+        f_wh = fail_client.post(
+            '/v1/commerce/webhooks/airwallex/HK',
+            content=f_body,
+            headers=build_airwallex_webhook_headers(f_body, 'awx_whsec_test_01', now_ms_f),
+        )
+        self.assertEqual(f_wh.status_code, 200)
+        self.assertEqual(f_wh.json()['esim_fulfillment_status'], 'manual_followup')
+        self.assertEqual(len(fail_services.manual_followup_queue.list_items()), 1)
 
         # 2. Starter Pack fails closed (503) when CJ_COMMERCE_ESIM_ENABLED is off!
         env_awx[registry.SWITCH_ESIM_ENABLED] = 'off'
@@ -1103,20 +1274,36 @@ class TestPublicTripShareZeroPiiFirewall(unittest.TestCase):
         self.assertEqual(len(short_id), SHORT_ID_LENGTH)
         self.assertGreaterEqual(len(short_id), 13)
 
-        # Spoofing X-Forwarded-For does NOT bypass vote dedupe when X-Real-IP stays identical!
+        # R2 P0-1 & P1-3: Single-hop Caddy X-Forwarded-For is trusted; multi-hop spoofed comma chains collapse
+        # to UNATTRIBUTED_IP (0.0.0.0), while distinct anonymous X-G2C-Voter-Token headers let companions vote!
         v1 = client.post(
             f'/v1/trip-shares/{short_id}/votes',
-            headers={'X-Real-IP': '203.0.113.10', 'X-Forwarded-For': '1.1.1.1'},
+            headers={'X-Forwarded-For': '1.1.1.1, 2.2.2.2'},
             json={'day_index': 1, 'stop_index': 1, 'reaction': 'upvote'},
         )
         v2 = client.post(
             f'/v1/trip-shares/{short_id}/votes',
-            headers={'X-Real-IP': '203.0.113.10', 'X-Forwarded-For': '2.2.2.2'},
+            headers={'X-Forwarded-For': '3.3.3.3, 4.4.4.4'},
             json={'day_index': 1, 'stop_index': 1, 'reaction': 'upvote'},
         )
         self.assertEqual(v1.status_code, 200)
         self.assertEqual(v2.status_code, 200)
+        # Both spoofed multi-hop headers collapse to UNATTRIBUTED_IP -> deduplicated as 1 vote!
         self.assertEqual(v2.json()['votes']['d1_s1']['upvote'], 1)
+        # Distinct companion behind same single-hop Vercel egress IP with valid 32-hex voter token gets its own vote!
+        v3 = client.post(
+            f'/v1/trip-shares/{short_id}/votes',
+            headers={'X-Forwarded-For': '203.0.113.10', 'X-G2C-Voter-Token': 'a' * 32},
+            json={'day_index': 1, 'stop_index': 1, 'reaction': 'upvote'},
+        )
+        v4 = client.post(
+            f'/v1/trip-shares/{short_id}/votes',
+            headers={'X-Forwarded-For': '203.0.113.10', 'X-G2C-Voter-Token': 'b' * 32},
+            json={'day_index': 1, 'stop_index': 1, 'reaction': 'upvote'},
+        )
+        self.assertEqual(v3.status_code, 200)
+        self.assertEqual(v4.status_code, 200)
+        self.assertEqual(v4.json()['votes']['d1_s1']['upvote'], 3)
 
 
 class TestShortLivedSseDirectTokenHeaderOnlySingleUseCorsAndAppWiring(unittest.TestCase):
@@ -1221,7 +1408,35 @@ class TestShortLivedSseDirectTokenHeaderOnlySingleUseCorsAndAppWiring(unittest.T
         )
         self.assertEqual(ev_replay.status_code, 401)
 
-        # Revoked/suspended account MUST be denied immediately even with a freshly minted token!
+        # R2 P1-5: ALL error responses on /v2/turns/{turn_id}/events (400/403/404) carry CORS header for go2china.space!
+        bad_cursor = client.get(
+            f'/v2/turns/{turn_id}/events?follow=false',
+            headers={
+                'Authorization': f'Bearer {mint.json()["stream_token"]}',
+                'Origin': 'https://go2china.space',
+                'Last-Event-ID': '   ',
+            },
+        )
+        self.assertEqual(bad_cursor.status_code, 401)  # token already consumed
+        self.assertEqual(bad_cursor.headers.get('access-control-allow-origin'), 'https://go2china.space')
+
+        mint_bad_cur = client.post(
+            '/v2/turns/stream-tokens',
+            headers={'X-Test-Scope': 'scope-alice'},
+            json={'turn_id': turn_id, 'ttl_seconds': 60},
+        )
+        bad_cur_400 = client.get(
+            f'/v2/turns/{turn_id}/events?follow=false',
+            headers={
+                'Authorization': f'Bearer {mint_bad_cur.json()["stream_token"]}',
+                'Origin': 'https://go2china.space',
+                'Last-Event-ID': 'not-a-valid-cursor',
+            },
+        )
+        self.assertEqual(bad_cur_400.status_code, 400)
+        self.assertEqual(bad_cur_400.headers.get('access-control-allow-origin'), 'https://go2china.space')
+
+        # Revoked/suspended account MUST be denied immediately with 403 + CORS header!
         mint2 = client.post(
             '/v2/turns/stream-tokens',
             headers={'X-Test-Scope': 'scope-alice'},
@@ -1233,26 +1448,39 @@ class TestShortLivedSseDirectTokenHeaderOnlySingleUseCorsAndAppWiring(unittest.T
             headers={'Authorization': f'Bearer {mint2.json()["stream_token"]}', 'Origin': 'https://go2china.space'},
         )
         self.assertEqual(ev_revoked.status_code, 403)
+        self.assertEqual(ev_revoked.headers.get('access-control-allow-origin'), 'https://go2china.space')
 
-        # Verify backend/cj_api/app.py wires SseDirectTokenService.from_env!
+        # Verify derive_account_active_checker & backend/cj_api/app.py wiring!
+        from cj_api.lio_v4_turns import derive_account_active_checker
+
+        class _StubChecker:
+            def account_active(self, s: str) -> bool:
+                return s != 'retired-user'
+
+        derived = derive_account_active_checker(auth_checker=_StubChecker())
+        self.assertIsNotNone(derived)
+        self.assertTrue(derived('active-user'))
+        self.assertFalse(derived('retired-user'))
+
         import inspect
         import cj_api.app as cj_app
         app_src = inspect.getsource(cj_app)
         self.assertIn('SseDirectTokenService.from_env', app_src)
+        self.assertIn('derive_account_active_checker', app_src)
 
 
 class TestPiiGuardOpaqueHexIdHardeningRegression(unittest.TestCase):
     """Wave 1 + R1 P0-7: safe opaque hex IDs pass under whitelisted keys while PAN/CN-ID bypass attacks are blocked."""
 
     def test_whitelisted_opaque_ids_pass_while_pan_cn_id_and_non_whitelisted_keys_fail_closed(self):
-        # Safe whitelisted 24-hex / 32-hex IDs with hex letters & mobile-like run (non-PAN, non-CN-ID) pass!
-        mobile_24hex = 'a13800138000bcdef0123456'
+        # Safe whitelisted 24-hex IDs with hex letters & mobile-like run (non-PAN, non-CN-ID, non-passport) pass!
+        mobile_24hex = 'a13800138000bcde12ab34cd'
         for prefix in ('qe', 'qh', 'qt', 'mf', 'ea'):
             qid = f'{prefix}_{mobile_24hex}'
             assert_no_sensitive_data({'quote_id': qid})
             self.assertEqual(redact_for_log({'quote_id': qid})['quote_id'], qid)
 
-        # P0-7 CRITICAL ATTACK VECTORS MUST ALL FAIL CLOSED!
+        # P0-7 & R2 P0-3 CRITICAL ATTACK VECTORS MUST ALL FAIL CLOSED AND BE REDACTED!
         attack_payloads = [
             {'notes': 'qsf_dom_4111111111111111'},
             {'notes': 'qsf_dom_110101199001011234'},
@@ -1262,12 +1490,17 @@ class TestPiiGuardOpaqueHexIdHardeningRegression(unittest.TestCase):
             {'notes': 'qe_a4111111111111111bcdef0'},
             {'quote_id': 'qe_a110101199001011234bcdef'},
             {'order_id': 'co_a110101199001011234bcdef0123456'},
+            {'memo': 'co_4111111111111111a000000000000000'},
+            {'order_id': 'co_4111111111111111a000000000000000'},
+            {'remark': 'co_e12345678aaaaaaaaaaaaaaaaaaaaaaa'},
+            {'order_id': 'co_e12345678aaaaaaaaaaaaaaaaaaaaaaa'},
             {'quote_id': 'qe_4111111111111111'},
         ]
         for payload in attack_payloads:
             with self.subTest(attack=payload):
                 with self.assertRaises(SensitiveDataError):
                     assert_no_sensitive_data(payload)
+                self.assertIn('[REDACTED]', json.dumps(redact_for_log(payload)))
 
     def test_generate_safe_opaque_id_redraws_and_passes_both_guards(self):
         seq = iter([

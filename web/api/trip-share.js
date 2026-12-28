@@ -3,6 +3,7 @@
 // Aligned 1:1 with backend/cj_api/trip_share.py zero-PII firewall and web/api/chat.js security baseline.
 "use strict";
 
+const { createHmac, randomBytes } = require("node:crypto");
 const {
   SESSION,
   clearCookie,
@@ -18,6 +19,23 @@ const SHORT_ID_RE = /^[a-z0-9]{10,16}$/;
 const REF_TOKEN_RE = /^[a-f0-9]{8,32}$/;
 const APP_STORE_ID_RE = /^\d{6,15}$/;
 const MAX_UPSTREAM_SHARE_BYTES = 524288;
+const EPHEMERAL_VOTER_SALT = randomBytes(32);
+
+/**
+ * Derive a daily-salted zero-PII 32-hex HMAC fingerprint for login-free companion votes so
+ * travelers behind the same Vercel egress IP keep distinct per-companion vote dedupe buckets.
+ */
+function computeAnonymousVoterToken(req) {
+  const key = sessionKey() || EPHEMERAL_VOTER_SALT;
+  const xff = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
+  const peer = xff || String(req.socket?.remoteAddress || "anon");
+  const ua = String(req.headers["user-agent"] || "").slice(0, 160);
+  const daySalt = new Date().toISOString().slice(0, 10);
+  return createHmac("sha256", key)
+    .update(`g2c-trip-vote-v1:${daySalt}:${peer}:${ua}`)
+    .digest("hex")
+    .slice(0, 32);
+}
 
 const FORBIDDEN_KEY_TOKENS = [
   "room", "suite", "floor_room", "房号", "房间号", "客房号",
@@ -359,9 +377,14 @@ function requireAuthSession(req) {
   return session;
 }
 
-async function upstreamJson(path, { method = "GET", token = null, payload = null, limit = MAX_UPSTREAM_SHARE_BYTES } = {}) {
+async function upstreamJson(path, { method = "GET", token = null, payload = null, extraHeaders = null, limit = MAX_UPSTREAM_SHARE_BYTES } = {}) {
   const headers = { Accept: "application/json" };
   if (token) headers.Authorization = "Bearer " + token;
+  if (extraHeaders && typeof extraHeaders === "object") {
+    for (const [k, v] of Object.entries(extraHeaders)) {
+      if (typeof v === "string" && v) headers[k] = v;
+    }
+  }
   let bodyBytes;
   if (payload !== null) {
     headers["Content-Type"] = "application/json";
@@ -479,8 +502,10 @@ module.exports = async function handler(req, res) {
         ) {
           throw new Problem(400, "invalid_vote");
         }
+        const voterToken = computeAnonymousVoterToken(req);
         const upstream = await upstreamJson(`/v1/trip-shares/${encodeURIComponent(id)}/votes`, {
           method: "POST",
+          extraHeaders: { "X-G2C-Voter-Token": voterToken },
           payload: {
             day_index: payload.day_index,
             stop_index: payload.stop_index,
@@ -508,7 +533,26 @@ module.exports = async function handler(req, res) {
         if (upstream.status === 401) {
           res.setHeader("Set-Cookie", [clearCookie(SESSION)]);
         }
-        return sendJson(res, upstream.status, upstream.data);
+        if (upstream.status !== 200 && upstream.status !== 201) {
+          return sendJson(res, upstream.status, upstream.data);
+        }
+        // R2 P1-3: Never blindly forward untrusted upstream share_url; validate short_id and rebuild via BFF allowlist.
+        const d = upstream.data;
+        const createdId = typeof d?.short_id === "string" ? d.short_id.trim().toLowerCase() : "";
+        if (!SHORT_ID_RE.test(createdId)) {
+          throw new Problem(502, "invalid_upstream_response");
+        }
+        const refToken = typeof d.sharer_ref_token === "string" && REF_TOKEN_RE.test(d.sharer_ref_token)
+          ? d.sharer_ref_token
+          : undefined;
+        return sendJson(res, upstream.status, {
+          short_id: createdId,
+          share_url: `${SITE}/t/${createdId}`,
+          universal_link_clone_url: buildSafeCloneUrl(createdId, refToken),
+          noindex: d.noindex !== false,
+          created_at: typeof d.created_at === "string" ? d.created_at : null,
+          expires_at: typeof d.expires_at === "string" ? d.expires_at : null,
+        });
       }
       throw new Problem(404, "operation_unavailable");
     }
@@ -535,7 +579,7 @@ module.exports = async function handler(req, res) {
   }
 };
 
-module.exports._internal = { detectPii, assertZeroPii, renderHtml, luhnValid };
+module.exports._internal = { detectPii, assertZeroPii, renderHtml, luhnValid, computeAnonymousVoterToken };
 module.exports._setUpstreamBaseForTests = function setUpstreamBaseForTests(url) {
   if (url === null || url === undefined) {
     upstreamBase = DEFAULT_HK;

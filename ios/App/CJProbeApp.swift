@@ -24,7 +24,13 @@ struct CJProbeApp: App {
     #if G2C_LIO_APP && os(iOS)
     /// A-8 (#2852): the notification delegate is set before launch finishes, so a reminder tapped while the app is
     /// not running still reaches it (set later, iOS drops that tap).
-    init() { LioReminderPresentation.install() }
+    /// B110-5: start StoreKit 2 Transaction.updates observation at launch so Ask-to-Buy/renewals/revocations are never missed.
+    init() {
+        LioReminderPresentation.install()
+        Task { @MainActor in
+            LioTripPassStore.shared.startObservingTransactions()
+        }
+    }
     #endif
 
     var body: some Scene { WindowGroup(content: Self.makeEntry) }

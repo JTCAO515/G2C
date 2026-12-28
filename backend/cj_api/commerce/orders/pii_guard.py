@@ -51,6 +51,7 @@ _PASSPORT_LABEL_RE = re.compile(
 _PASSPORT_TOKEN_RE = re.compile(r'(?i)(?<![A-Za-z0-9])([EGDPKSW][0-9]{8}|[A-Z]{2}[0-9]{7})(?![A-Za-z0-9])')
 _CVV_LABEL_RE = re.compile(r'(?i)(?:\b(?:cvv2?|cvc2?|security\s*code)|安全码)\s*[:=#：]?\s*(\d{3,4})\b')
 _CARD_CANDIDATE_RE = re.compile(r'(?<!\d)(\d(?:[ -]?\d){12,18})(?!\d)')
+_CARD_UNSPACED_RE = re.compile(r'(?<!\d)(\d{13,19})(?!\d)')
 # Consecutive-digit patterns checked during opaque hex ID generation so random hex IDs never
 # collide with CN mobile (funnel_telemetry), CN 18-digit Resident ID, or embedded passport runs.
 _CN_MOBILE_SUBSTR_RE = re.compile(r'(?<!\d)1[3-9]\d{9}(?!\d)')
@@ -75,6 +76,9 @@ _OPAQUE_32HEX_ID_RE = re.compile(
 _OPAQUE_24HEX_ID_RE = re.compile(
     r'^(?:(?:qe|qh|qt|mf|ea)_([0-9a-f]{24})|qsf_(?:dom|intl)_([0-9a-f]{24}))\Z',
     re.ASCII,
+)
+_OPAQUE_PREFIX_TOKEN_RE = re.compile(
+    r'(?i)(?<![A-Za-z0-9])((?:co|cl|sb|ac|ed|er|ep|med|tp|cp|wc|ht|qe|qh|qt|mf|ea|qsf_(?:dom|intl))_([0-9a-f]{12,40}))(?![A-Za-z0-9])'
 )
 _OPAQUE_ID_KEY_WHITELIST = frozenset((
     'order_id',
@@ -106,34 +110,22 @@ def _is_valid_telecom_iccid(key: str, value: Any) -> bool:
     return key == 'iccid' and isinstance(value, str) and bool(_TELECOM_ICCID_RE.fullmatch(value))
 
 
-def _is_exact_32hex_internal_id(value: str) -> bool:
-    """Exempt legacy 32-hex internal IDs (requiring >=1 hex letter [a-f] and zero CN-ID)."""
-    match = _OPAQUE_32HEX_ID_RE.fullmatch(value)
-    if match is None:
-        return False
-    hex_body = match.group(1)
-    if not any(ch in 'abcdef' for ch in hex_body):
-        return False
-    if _CN_ID_SUBSTR_RE.search(hex_body):
-        return False
-    return True
-
-
 def _is_valid_opaque_id_for_key(key: str, value: Any) -> bool:
-    """Allow 24-hex quote IDs ONLY under whitelisted ID keys, with >=1 hex letter and zero PAN/CN-ID."""
+    """Allow opaque 32-hex / 24-hex internal IDs ONLY under whitelisted ID keys, requiring >=1 hex
+    letter [a-f] and strictly rejecting ANY embedded CN-ID, passport, or Luhn payment card digits."""
     if not isinstance(value, str):
         return False
     if key.strip().lower() not in _OPAQUE_ID_KEY_WHITELIST:
         return False
-    if _is_exact_32hex_internal_id(value):
-        return True
-    match = _OPAQUE_24HEX_ID_RE.fullmatch(value)
+    match = _OPAQUE_32HEX_ID_RE.fullmatch(value) or _OPAQUE_24HEX_ID_RE.fullmatch(value)
     if match is None:
         return False
     hex_body = next((g for g in match.groups() if g is not None), '')
     if not any(ch in 'abcdef' for ch in hex_body):
         return False
     if _CN_ID_SUBSTR_RE.search(hex_body):
+        return False
+    if _PASSPORT_TOKEN_RE.search(hex_body) or _EMBEDDED_PASSPORT_HEX_RE.search(hex_body):
         return False
     for card_m in _CARD_CANDIDATE_RE.finditer(hex_body):
         if _luhn_valid(card_m.group(1)):
@@ -255,17 +247,21 @@ def find_sensitive_reason(text: str) -> str | None:
     """Return a non-secret violation reason if text contains passport/PAN/CVV/CN-ID, else None."""
     if not isinstance(text, str) or not text:
         return None
-    if _is_exact_32hex_internal_id(text):
-        return None
     if _CVV_LABEL_RE.search(text):
         return 'cvv_detected'
     if _CN_ID_SUBSTR_RE.search(text):
         return 'cn_id_detected'
     if _PASSPORT_LABEL_RE.search(text) or _PASSPORT_TOKEN_RE.search(text):
         return 'passport_detected'
+    for tok_m in _OPAQUE_PREFIX_TOKEN_RE.finditer(text):
+        if _EMBEDDED_PASSPORT_HEX_RE.search(tok_m.group(2)):
+            return 'passport_detected'
     for match in _CARD_CANDIDATE_RE.finditer(text):
         digits = match.group(1).replace(' ', '').replace('-', '')
         if _luhn_valid(digits):
+            return 'payment_card_detected'
+    for match in _CARD_UNSPACED_RE.finditer(text):
+        if _luhn_valid(match.group(1)):
             return 'payment_card_detected'
     return None
 
@@ -305,18 +301,24 @@ def assert_no_sensitive_data(value: Any, *, context: str = 'commerce_payload') -
 def redact_for_log(value: Any) -> Any:
     """Return a redacted copy safe for structured logs (never emits raw passport/PAN/CVV/CN-ID)."""
     if isinstance(value, str):
-        if _is_exact_32hex_internal_id(value):
-            return value
         text = _CVV_LABEL_RE.sub(lambda m: m.group(0).replace(m.group(1), REDACTED), value)
         text = _CN_ID_SUBSTR_RE.sub(REDACTED, text)
         text = _PASSPORT_LABEL_RE.sub(lambda m: m.group(0).replace(m.group(1), REDACTED), text)
         text = _PASSPORT_TOKEN_RE.sub(REDACTED, text)
+
+        def _mask_opaque_passport(match: re.Match[str]) -> str:
+            if _EMBEDDED_PASSPORT_HEX_RE.search(match.group(2)):
+                return _EMBEDDED_PASSPORT_HEX_RE.sub(REDACTED, match.group(0))
+            return match.group(0)
+
+        text = _OPAQUE_PREFIX_TOKEN_RE.sub(_mask_opaque_passport, text)
 
         def _mask_card(match: re.Match[str]) -> str:
             raw = match.group(1)
             digits = raw.replace(' ', '').replace('-', '')
             return REDACTED if _luhn_valid(digits) else raw
 
+        text = _CARD_UNSPACED_RE.sub(_mask_card, text)
         return _CARD_CANDIDATE_RE.sub(_mask_card, text)
     if isinstance(value, (bytes, bytearray, memoryview)):
         decoded = bytes(value).decode('utf-8', errors='replace')

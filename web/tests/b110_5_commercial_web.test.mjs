@@ -976,6 +976,9 @@ uvicorn.run(app, host='127.0.0.1', port=port, log_level='error')
     assert.equal(tsCreate.statusCode, 201);
     const shortId = tsCreate.json.short_id;
     assert.match(shortId, /^[a-z0-9]{13}$/);
+    // R2 P1-3: BFF rebuilds safe canonical share_url strictly from validated short_id
+    assert.equal(tsCreate.json.share_url, `https://go2china.space/t/${shortId}`);
+    assert.ok(tsCreate.json.universal_link_clone_url.startsWith(`https://go2china.space/t/${shortId}?action=clone`));
 
     const tsGetHtml = makeRes();
     await tripShareHandler(
@@ -990,7 +993,8 @@ uvicorn.run(app, host='127.0.0.1', port=port, log_level='error')
     assert.ok(tsGetHtml.body.includes('Real Contract Beijing 2D'));
     assert.ok(!tsGetHtml.body.includes('999'));
 
-    const tsVote = makeRes();
+    // R2 P1-3: Two distinct companions behind Vercel egress IP cast 2 distinct votes via HMAC voter token!
+    const tsVote1 = makeRes();
     await tripShareHandler(
       {
         url: `/api/trip-share?id=${shortId}&op=vote`,
@@ -998,14 +1002,55 @@ uvicorn.run(app, host='127.0.0.1', port=port, log_level='error')
         headers: {
           host: 'go2china.space',
           origin: 'https://go2china.space',
+          'x-forwarded-for': '198.51.100.11',
+          'user-agent': 'CompanionOne-iPhone',
           'content-type': 'application/json',
         },
         body: { day_index: 1, stop_index: 1, reaction: 'upvote' },
       },
-      tsVote,
+      tsVote1,
     );
-    assert.equal(tsVote.statusCode, 200);
-    assert.equal(tsVote.json.votes.d1_s1.upvote, 1);
+    assert.equal(tsVote1.statusCode, 200);
+    assert.equal(tsVote1.json.votes.d1_s1.upvote, 1);
+
+    const tsVote2 = makeRes();
+    await tripShareHandler(
+      {
+        url: `/api/trip-share?id=${shortId}&op=vote`,
+        method: 'POST',
+        headers: {
+          host: 'go2china.space',
+          origin: 'https://go2china.space',
+          'x-forwarded-for': '198.51.100.22',
+          'user-agent': 'CompanionTwo-Android',
+          'content-type': 'application/json',
+        },
+        body: { day_index: 1, stop_index: 1, reaction: 'upvote' },
+      },
+      tsVote2,
+    );
+    assert.equal(tsVote2.statusCode, 200);
+    assert.equal(tsVote2.json.votes.d1_s1.upvote, 2);
+
+    // Same companion reloading deduplicates cleanly (stays at 2).
+    const tsVoteDup = makeRes();
+    await tripShareHandler(
+      {
+        url: `/api/trip-share?id=${shortId}&op=vote`,
+        method: 'POST',
+        headers: {
+          host: 'go2china.space',
+          origin: 'https://go2china.space',
+          'x-forwarded-for': '198.51.100.11',
+          'user-agent': 'CompanionOne-iPhone',
+          'content-type': 'application/json',
+        },
+        body: { day_index: 1, stop_index: 1, reaction: 'upvote' },
+      },
+      tsVoteDup,
+    );
+    assert.equal(tsVoteDup.statusCode, 200);
+    assert.equal(tsVoteDup.json.votes.d1_s1.upvote, 2);
 
     const tsRevoke = makeRes();
     await tripShareHandler(

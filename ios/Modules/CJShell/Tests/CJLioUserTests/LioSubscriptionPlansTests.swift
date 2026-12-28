@@ -175,6 +175,13 @@ import Testing
         #expect(storeSource.contains("finishTransaction(id:"))
         #expect(storeSource.contains("jwsRepresentation"))
         #expect(storeSource.contains("deinit"))
+        #expect(storeSource.contains("configure(entitlementSyncHandler:"))
+
+        let probeAppSource = try String(
+            contentsOf: Self.iosRoot.appendingPathComponent("App/CJProbeApp.swift"),
+            encoding: .utf8
+        )
+        #expect(probeAppSource.contains("LioTripPassStore.shared.startObservingTransactions()"))
 
         let meViewSource = try String(
             contentsOf: Self.shellRoot.appendingPathComponent("Sources/CJLioUser/LioMeView.swift"),
@@ -219,7 +226,7 @@ import Testing
             products: products,
             purchaseOutcomes: [
                 explorer14.appleProductID: .verified(verifiedTx),
-                "space.go2china.app.pass.sprint7d": .userCancelled,
+                "space.go2china.app.pass.duo14d": .userCancelled,
                 "space.go2china.app.pass.explorer30d": .pending,
                 "space.go2china.app.pass.guardian14d": .unverified,
             ]
@@ -261,20 +268,40 @@ import Testing
         #expect(await client.finishedIDs() == ["2000000888123"])
         #expect(store.notice == .activated(planID: "explorer14d", synced: true))
 
-        // 1b. Attempting to re-purchase an already-active plan is a safe no-op (prevents double charge).
+        // 1b. Attempting to re-purchase an already-active plan is a safe no-op; lower tier sets .alreadyCovered without charging.
         let callsBeforeDuplicate = await client.purchaseCalls()
         await store.purchase(explorer14)
         #expect(await client.purchaseCalls() == callsBeforeDuplicate)
+        let sprint7 = try #require(LioSubscriptionPlans.plan(forSKU: "pass_sprint_7d"))
+        await store.purchase(sprint7)
+        #expect(await client.purchaseCalls() == callsBeforeDuplicate)
+        #expect(store.notice == .alreadyCovered(activePlanID: "explorer14d"))
+        #expect(store.noticeMessage(.english) != nil)
 
-        // 2. Cancelled, pending, and unverified purchases fail closed cleanly.
-        await store.purchase(try #require(LioSubscriptionPlans.plan(forSKU: "pass_sprint_7d")))
+        // 1c. Per-transaction sync tracking: arriving lower-tier tx failing sync does NOT clobber higher-tier syncedWithAccount!
+        await recorder.setSuccess(false)
+        let lowerTx = LioStoreKitTransactionRecord(
+            transactionID: "2000000888124",
+            productID: sprint7.appleProductID,
+            purchaseDate: now,
+            isVerified: true
+        )
+        await client.emitUpdate(lowerTx)
+        try await Task.sleep(for: .milliseconds(40))
+        #expect(store.activeEntitlement?.plan.id == "explorer14d")
+        #expect(store.activeEntitlement?.syncedWithAccount == true)
+        await recorder.setSuccess(true)
+
+        // 2. Cancelled, pending, and unverified upgrades fail closed cleanly.
+        await store.purchase(try #require(LioSubscriptionPlans.plan(forSKU: "pass_duo_14d")))
         #expect(store.notice == .cancelled)
         await store.purchase(try #require(LioSubscriptionPlans.plan(forSKU: "pass_explorer_30d")))
         #expect(store.notice == .pendingApproval)
         await store.purchase(try #require(LioSubscriptionPlans.plan(forSKU: "pass_guardian_14d")))
         #expect(store.notice == .validationFailed)
 
-        // 3. Transaction.updates revocation immediately clears active entitlement.
+        // 3. Transaction.updates revocation of higher tier falls back cleanly to remaining sprint7d,
+        //    and revoking sprint7d clears activeEntitlement completely.
         let revokedTx = LioStoreKitTransactionRecord(
             transactionID: "2000000888123",
             productID: explorer14.appleProductID,
@@ -284,6 +311,17 @@ import Testing
             isVerified: true
         )
         await client.emitUpdate(revokedTx)
+        try await Task.sleep(for: .milliseconds(40))
+        #expect(store.activeEntitlement?.plan.id == "sprint7d")
+        let revokedSprintTx = LioStoreKitTransactionRecord(
+            transactionID: "2000000888124",
+            productID: sprint7.appleProductID,
+            purchaseDate: now,
+            expirationDate: nil,
+            revocationDate: now.addingTimeInterval(120),
+            isVerified: true
+        )
+        await client.emitUpdate(revokedSprintTx)
         try await Task.sleep(for: .milliseconds(40))
         #expect(store.activeEntitlement == nil)
 
@@ -303,6 +341,7 @@ import Testing
         #expect(store.activeEntitlement == nil)
 
         // 6. Restore purchases invokes AppStore.sync() and recovers an active Guardian entitlement.
+        // Also verify configure(entitlementSyncHandler:) dynamically binds/unbinds sync handler on singleton-style store.
         let guardianTx = LioStoreKitTransactionRecord(
             transactionID: "2000000888999",
             productID: "space.go2china.app.pass.guardian14d",
@@ -314,6 +353,9 @@ import Testing
         #expect(await client.restoreCalls() == 1)
         #expect(store.activeEntitlement?.plan.id == "guardian14d")
         #expect(store.notice == .restored)
+        store.configure(entitlementSyncHandler: nil)
+        await store.refreshEntitlements()
+        #expect(store.activeEntitlement?.syncedWithAccount == false)
         store.stopObservingTransactions()
 
         // 7. Offline / sandbox error degrades gracefully to reference prices without crashing.

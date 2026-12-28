@@ -520,14 +520,39 @@ class AirwallexHKCheckoutClient:
         if resp.status_code >= 400:
             raise RuntimeError(f'Airwallex HK refund failed (HTTP {resp.status_code})')
         body = resp.json()
+        if not isinstance(body, dict):
+            raise RuntimeError('Airwallex HK malformed refund response')
         refund_id = str(body.get('id') or '').strip()
         if not refund_id:
             raise RuntimeError('Airwallex HK refund missing id')
+        resp_pi = body.get('payment_intent_id')
+        if resp_pi is not None and str(resp_pi).strip() != clean_pi:
+            raise RuntimeError('Airwallex HK refund payment_intent_id mismatch')
+        resp_curr = body.get('currency')
+        if resp_curr is not None:
+            try:
+                if validate_currency(str(resp_curr)) != curr:
+                    raise RuntimeError('Airwallex HK refund currency mismatch')
+            except ValueError as exc:
+                raise RuntimeError('Airwallex HK refund currency invalid') from exc
+        raw_amount = body.get('amount')
+        if raw_amount is None:
+            raise RuntimeError('Airwallex HK refund missing amount')
+        exp = currency_exponent(curr)
+        try:
+            dec = Decimal(str(raw_amount))
+            if not dec.is_finite() or dec <= 0:
+                raise RuntimeError('Airwallex HK refund invalid amount')
+            returned_minor = int((dec * (Decimal(10) ** exp)).to_integral_exact())
+        except (InvalidOperation, ArithmeticError, ValueError, TypeError) as exc:
+            raise RuntimeError('Airwallex HK refund malformed amount') from exc
+        if returned_minor != amount_minor:
+            raise RuntimeError('Airwallex HK refund amount mismatch')
         return AirwallexRefundResult(
             refund_id=refund_id,
             payment_intent_id=clean_pi,
             status=str(body.get('status') or 'RECEIVED').upper(),
-            amount_minor=amount_minor,
+            amount_minor=returned_minor,
             currency=curr,
             request_id=request_id.strip(),
         )

@@ -228,6 +228,7 @@ public enum LioTripPassCatalogAvailability: Equatable, Sendable {
 public enum LioTripPassNotice: Equatable, Sendable {
     case activated(planID: String, synced: Bool)
     case syncPending(planID: String)
+    case alreadyCovered(activePlanID: String)
     case restored
     case nothingToRestore
     case pendingApproval
@@ -256,9 +257,12 @@ public final class LioTripPassStore {
 
     private let client: LioStoreKitClient
     private let clock: @Sendable () -> Date
-    private let entitlementSyncHandler: EntitlementSyncHandler?
+    private var entitlementSyncHandler: EntitlementSyncHandler?
     @ObservationIgnored nonisolated(unsafe) private var updatesTask: Task<Void, Never>?
     private var knownTransactions: [String: LioStoreKitTransactionRecord] = [:]
+    private var syncedTransactionIDs: Set<String> = []
+    private var inFlightTransactionIDs: Set<String> = []
+    private var isLoadingCatalog: Bool = false
 
     public init(
         client: LioStoreKitClient = LiveStoreKit2Client(),
@@ -268,6 +272,14 @@ public final class LioTripPassStore {
         self.client = client
         self.clock = clock
         self.entitlementSyncHandler = entitlementSyncHandler
+    }
+
+    /// Injects or updates the account sync closure on the shared singleton (e.g. on sign-in / sign-out).
+    public func configure(entitlementSyncHandler: EntitlementSyncHandler?) {
+        self.entitlementSyncHandler = entitlementSyncHandler
+        if entitlementSyncHandler == nil {
+            syncedTransactionIDs.removeAll()
+        }
     }
 
     deinit {
@@ -284,6 +296,9 @@ public final class LioTripPassStore {
 
     /// Loads live StoreKit 2 products and refreshes active entitlements; degrades gracefully when offline or in unconfigured sandbox.
     public func loadCatalogAndEntitlements() async {
+        guard !isLoadingCatalog else { return }
+        isLoadingCatalog = true
+        defer { isLoadingCatalog = false }
         catalogAvailability = .loading
         do {
             let fetched = try await client.fetchProducts(ids: LioSubscriptionPlans.allAppleProductIDs)
@@ -319,7 +334,15 @@ public final class LioTripPassStore {
 
     public func purchase(_ plan: LioSubscriptionPlans.Plan) async {
         guard purchasingProductID == nil else { return }
-        guard activeEntitlement?.plan.id != plan.id else { return }
+        if let active = activeEntitlement, active.isActive(at: clock()) {
+            if active.plan.id == plan.id {
+                return
+            }
+            if plan.tierRank <= active.plan.tierRank {
+                notice = .alreadyCovered(activePlanID: active.plan.id)
+                return
+            }
+        }
         guard catalogAvailability == .liveStoreKit else {
             notice = .offlineOrSandboxUnavailable
             return
@@ -379,6 +402,7 @@ public final class LioTripPassStore {
             rebuilt[record.transactionID] = record
         }
         knownTransactions = rebuilt
+        syncedTransactionIDs = syncedTransactionIDs.intersection(Set(rebuilt.keys))
         await recomputeActiveEntitlement()
     }
 
@@ -388,8 +412,15 @@ public final class LioTripPassStore {
         shouldFinishAfterDelivery: Bool
     ) async -> Bool {
         guard record.isVerified else { return false }
+        if inFlightTransactionIDs.contains(record.transactionID) {
+            return syncedTransactionIDs.contains(record.transactionID)
+        }
+        inFlightTransactionIDs.insert(record.transactionID)
+        defer { inFlightTransactionIDs.remove(record.transactionID) }
+
         if record.revocationDate != nil {
             knownTransactions.removeValue(forKey: record.transactionID)
+            syncedTransactionIDs.remove(record.transactionID)
         } else {
             knownTransactions[record.transactionID] = record
         }
@@ -397,8 +428,13 @@ public final class LioTripPassStore {
         var syncSucceeded = true
         if let handler = entitlementSyncHandler {
             syncSucceeded = await handler(record)
+            if syncSucceeded && record.revocationDate == nil {
+                syncedTransactionIDs.insert(record.transactionID)
+            } else {
+                syncedTransactionIDs.remove(record.transactionID)
+            }
         }
-        await recomputeActiveEntitlement(forcedSyncResult: entitlementSyncHandler != nil ? syncSucceeded : nil)
+        await recomputeActiveEntitlement()
 
         // Only finish the StoreKit transaction AFTER local activation and account sync succeed!
         if shouldFinishAfterDelivery && syncSucceeded {
@@ -407,7 +443,7 @@ public final class LioTripPassStore {
         return syncSucceeded
     }
 
-    private func recomputeActiveEntitlement(forcedSyncResult: Bool? = nil) async {
+    private func recomputeActiveEntitlement() async {
         let now = clock()
         var best: (plan: LioSubscriptionPlans.Plan, record: LioStoreKitTransactionRecord, expiresAt: Date)?
 
@@ -433,13 +469,12 @@ public final class LioTripPassStore {
             return
         }
 
-        let synced: Bool
-        if let forcedSyncResult {
-            synced = forcedSyncResult
-        } else if let handler = entitlementSyncHandler {
-            synced = await handler(winner.record)
-        } else {
-            synced = false
+        var synced = syncedTransactionIDs.contains(winner.record.transactionID)
+        if !synced, let handler = entitlementSyncHandler, !inFlightTransactionIDs.contains(winner.record.transactionID) {
+            if await handler(winner.record) {
+                syncedTransactionIDs.insert(winner.record.transactionID)
+                synced = true
+            }
         }
         activeEntitlement = LioTripPassEntitlementState(
             plan: winner.plan,
@@ -488,6 +523,18 @@ public final class LioTripPassStore {
                 fr: "\(name) est actif sur cet appareil ; la synchronisation du compte reprendra dès le retour en ligne.",
                 es: "\(name) está activo en este dispositivo; la sincronización se reintentará al recuperar conexión.",
                 ru: "Пропуск «\(name)» активен на устройстве; синхронизация аккаунта повторится при подключении к сети."
+            )
+        case .alreadyCovered(let activePlanID):
+            let name = LioSubscriptionPlans.plan(forSKU: activePlanID)?.localizedName(language) ?? "Trip Pass"
+            return LioSubscriptionPlans.localize(
+                language,
+                en: "Your active \(name) already covers this tier, so no duplicate purchase is needed.",
+                zh: "你当前的\(name)已覆盖更高档位权益，无需重复购买。",
+                ja: "現在有効な\(name)にこのプランの内容が含まれているため、重複購入は不要です。",
+                ko: "현재 활성화된 \(name)에 이 등급 혜택이 포함되어 있어 중복 구매가 필요하지 않습니다.",
+                fr: "Votre \(name) actif couvre déjà ce niveau ; aucun nouvel achat n’est requis.",
+                es: "Tu \(name) activo ya cubre este nivel; no hace falta comprar otro pase.",
+                ru: "Ваш активный «\(name)» уже включает этот уровень — повторная покупка не требуется."
             )
         case .restored:
             return LioSubscriptionPlans.localize(

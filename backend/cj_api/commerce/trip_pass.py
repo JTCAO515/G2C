@@ -37,6 +37,8 @@ ENV_APPLE_IAP_BUNDLE_ID = 'CJ_APPLE_IAP_BUNDLE_ID'
 ENV_APPLE_IAP_ALLOWED_ENVS = 'CJ_APPLE_IAP_ALLOWED_ENVS'
 DEFAULT_APPLE_BUNDLE_ID = 'space.go2china.app'
 ALLOWED_APPLE_ENVIRONMENTS: frozenset[str] = frozenset(('Production', 'Sandbox'))
+APPLE_STOREKIT_LEAF_OID = '1.2.840.113635.100.6.11.1'
+_ALLOWED_CERT_SIG_HASHES = (hashes.SHA256, hashes.SHA384, hashes.SHA512)
 
 IOS_IN_APP_STEERING_TERMS: tuple[str, ...] = (
     'go2china.space/checkout',
@@ -97,7 +99,7 @@ def _jws_raw_ecdsa_to_der(raw_sig: bytes) -> bytes:
 
 
 class X5cAppleStoreKitJwsVerifier:
-    """Cryptographic StoreKit 2 `signedTransactionInfo` JWS verifier validating ES256 + x5c root chain."""
+    """Cryptographic StoreKit 2 `signedTransactionInfo` JWS verifier validating ES256 + RFC 5280 x5c chain."""
 
     def __init__(
         self,
@@ -105,6 +107,7 @@ class X5cAppleStoreKitJwsVerifier:
         trusted_root_certs_pem: Sequence[bytes | str],
         expected_bundle_id: str = DEFAULT_APPLE_BUNDLE_ID,
         allowed_environments: Sequence[str] = ('Production', 'Sandbox'),
+        required_leaf_oid: str | None = APPLE_STOREKIT_LEAF_OID,
     ) -> None:
         if not trusted_root_certs_pem:
             raise AppleIapVerifierNotConfiguredError('at least one trusted Apple Root CA cert is required')
@@ -118,6 +121,11 @@ class X5cAppleStoreKitJwsVerifier:
         if not envs:
             raise ValueError('allowed_environments must include Production and/or Sandbox')
         self._allowed_environments = frozenset(envs)
+        self._required_leaf_oid = (
+            x509.ObjectIdentifier(required_leaf_oid.strip())
+            if required_leaf_oid is not None and required_leaf_oid.strip()
+            else None
+        )
 
     @classmethod
     def from_env(cls, env: Mapping[str, str] | None = None) -> 'X5cAppleStoreKitJwsVerifier | None':
@@ -131,15 +139,58 @@ class X5cAppleStoreKitJwsVerifier:
             trusted_root_certs_pem=[raw_pem.replace('\\n', '\n')],
             expected_bundle_id=bundle_id,
             allowed_environments=[e.strip() for e in raw_envs if e.strip()],
+            required_leaf_oid=APPLE_STOREKIT_LEAF_OID,
         )
 
+    @staticmethod
+    def _assert_ca_constraints(cert: x509.Certificate, *, intermediate_certs_below: int) -> None:
+        try:
+            bc = cert.extensions.get_extension_for_class(x509.BasicConstraints).value
+        except x509.ExtensionNotFound as exc:
+            raise AppleIapVerificationError('x5c CA certificate missing BasicConstraints') from exc
+        if not bc.ca:
+            raise AppleIapVerificationError('x5c issuer certificate is not a CA (BasicConstraints.ca=False)')
+        if bc.path_length is not None and intermediate_certs_below > bc.path_length:
+            raise AppleIapVerificationError('x5c certificate chain exceeds BasicConstraints path_length')
+        try:
+            ku = cert.extensions.get_extension_for_class(x509.KeyUsage).value
+        except x509.ExtensionNotFound as exc:
+            raise AppleIapVerificationError('x5c CA certificate missing KeyUsage') from exc
+        if not ku.key_cert_sign:
+            raise AppleIapVerificationError('x5c CA certificate missing KeyUsage.key_cert_sign')
+
+    def _assert_leaf_constraints(self, leaf: x509.Certificate) -> ec.EllipticCurvePublicKey:
+        try:
+            bc = leaf.extensions.get_extension_for_class(x509.BasicConstraints).value
+        except x509.ExtensionNotFound:
+            bc = None
+        if bc is not None and bc.ca:
+            raise AppleIapVerificationError('x5c leaf certificate must not have BasicConstraints.ca=True')
+        try:
+            ku = leaf.extensions.get_extension_for_class(x509.KeyUsage).value
+        except x509.ExtensionNotFound:
+            ku = None
+        if ku is not None and not ku.digital_signature:
+            raise AppleIapVerificationError('x5c leaf KeyUsage must permit digital_signature')
+        if self._required_leaf_oid is not None:
+            try:
+                leaf.extensions.get_extension_for_oid(self._required_leaf_oid)
+            except x509.ExtensionNotFound as exc:
+                raise AppleIapVerificationError('x5c leaf certificate missing required Apple StoreKit OID') from exc
+        leaf_pub = leaf.public_key()
+        if not isinstance(leaf_pub, ec.EllipticCurvePublicKey) or not isinstance(leaf_pub.curve, ec.SECP256R1):
+            raise AppleIapVerificationError('x5c leaf certificate must use ECDSA P-256 (SECP256R1)')
+        return leaf_pub
+
     def _verify_cert_signature(self, child: x509.Certificate, issuer: x509.Certificate) -> None:
+        if child.issuer != issuer.subject:
+            raise AppleIapVerificationError('x5c certificate issuer DN does not match parent subject DN')
         pub = issuer.public_key()
         if not isinstance(pub, ec.EllipticCurvePublicKey):
             raise AppleIapVerificationError('Apple x5c issuer must use ECDSA public key')
         hash_alg = child.signature_hash_algorithm
-        if hash_alg is None:
-            raise AppleIapVerificationError('x5c certificate missing signature hash algorithm')
+        if not isinstance(hash_alg, _ALLOWED_CERT_SIG_HASHES):
+            raise AppleIapVerificationError('x5c certificate uses disallowed signature hash algorithm')
         try:
             pub.verify(child.signature, child.tbs_certificate_bytes, ec.ECDSA(hash_alg))
         except InvalidSignature as exc:
@@ -165,6 +216,8 @@ class X5cAppleStoreKitJwsVerifier:
 
         if not isinstance(header, dict) or not isinstance(payload, dict):
             raise AppleIapVerificationError('JWS header and payload must be JSON objects')
+        if 'crit' in header:
+            raise AppleIapVerificationError('unsupported JWS crit header')
         if header.get('alg') != 'ES256':
             raise AppleIapVerificationError('JWS alg must be ES256')
 
@@ -186,6 +239,10 @@ class X5cAppleStoreKitJwsVerifier:
             if check_time < cert.not_valid_before_utc or check_time > cert.not_valid_after_utc:
                 raise AppleIapVerificationError('x5c certificate expired or not yet valid')
 
+        # Enforce RFC 5280 end-entity constraints on leaf & CA/pathLen/KeyUsage constraints on every issuer.
+        leaf_pub = self._assert_leaf_constraints(certs[0])
+        for k in range(1, len(certs)):
+            self._assert_ca_constraints(certs[k], intermediate_certs_below=k - 1)
         for i in range(len(certs) - 1):
             self._verify_cert_signature(certs[i], certs[i + 1])
 
@@ -195,9 +252,16 @@ class X5cAppleStoreKitJwsVerifier:
             if check_time < root.not_valid_before_utc or check_time > root.not_valid_after_utc:
                 continue
             if top.fingerprint(hashes.SHA256()) == root.fingerprint(hashes.SHA256()):
-                root_verified = True
-                break
+                try:
+                    self._assert_ca_constraints(root, intermediate_certs_below=len(certs) - 2)
+                except AppleIapVerificationError:
+                    continue
+                if top.subject == root.subject:
+                    root_verified = True
+                    break
+                continue
             try:
+                self._assert_ca_constraints(root, intermediate_certs_below=len(certs) - 1)
                 self._verify_cert_signature(top, root)
                 root_verified = True
                 break
@@ -206,9 +270,6 @@ class X5cAppleStoreKitJwsVerifier:
         if not root_verified:
             raise AppleIapVerificationError('x5c chain does not terminate at a trusted Apple Root CA')
 
-        leaf_pub = certs[0].public_key()
-        if not isinstance(leaf_pub, ec.EllipticCurvePublicKey):
-            raise AppleIapVerificationError('x5c leaf certificate must be ECDSA P-256')
         der_sig = _jws_raw_ecdsa_to_der(raw_sig)
         signing_input = f'{hdr_b64}.{pay_b64}'.encode('ascii')
         try:

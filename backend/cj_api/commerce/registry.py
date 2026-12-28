@@ -249,7 +249,7 @@ DEFAULT_CAPABILITY_MATRIX: Mapping[CapabilityKey, CapabilityRule] = {
 def is_multi_worker_runtime(env: Mapping[str, str] | None = None) -> bool:
     """Return True when runtime env configures >1 HTTP worker processes (fail-closed guard for in-memory stores)."""
     source = os.environ if env is None else env
-    for key in ('CJ_WEB_WORKERS', 'WEB_CONCURRENCY', 'UVICORN_WORKERS'):
+    for key in ('CJ_API_PROCESSES', 'CJ_WEB_WORKERS', 'WEB_CONCURRENCY', 'UVICORN_WORKERS'):
         raw = (source.get(key) or '').strip()
         if raw.isdigit() and int(raw) > 1:
             return True

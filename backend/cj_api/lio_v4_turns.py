@@ -2329,28 +2329,37 @@ def _mount_v2_turn_handlers(
         last_event_id: str | None = Header(default=None, alias='Last-Event-ID'),
     ) -> Any:
         cors = _direct_sse_cors_headers(request.headers.get('origin'))
-        if engine is None:
-            resp = _v2_error(503, 'V2_TURNS_UNAVAILABLE', 'v2 turns engine is not configured.')
-            resp.headers.update(cors)
+
+        def _cors_error(
+            status_code: int,
+            code: str,
+            message: str,
+            *,
+            extra: Mapping[str, Any] | None = None,
+        ) -> JSONResponse:
+            resp = _v2_error(status_code, code, message, extra=extra)
+            if cors:
+                resp.headers.update(cors)
             return resp
+
+        if engine is None:
+            return _cors_error(503, 'V2_TURNS_UNAVAILABLE', 'v2 turns engine is not configured.')
         try:
             scope, used_direct_token = await run_in_threadpool(_resolve_events_scope, request, turn_id)
         except AuthResolutionError as exc:
-            resp = _v2_error(exc.status_code, exc.code, exc.message)
-            resp.headers.update(cors)
-            return resp
+            return _cors_error(exc.status_code, exc.code, exc.message)
         raw_last_ids = request.headers.getlist('last-event-id')
         if len(raw_last_ids) > 1:
-            return _v2_error(400, 'INVALID_CURSOR', 'Duplicate Last-Event-ID headers are not permitted.')
+            return _cors_error(400, 'INVALID_CURSOR', 'Duplicate Last-Event-ID headers are not permitted.')
         header_cursor = raw_last_ids[0] if len(raw_last_ids) == 1 else last_event_id
         parsed_last_id: int | None = None
         if header_cursor is not None:
             if not header_cursor.strip():
-                return _v2_error(400, 'INVALID_CURSOR', 'Invalid empty Last-Event-ID cursor.')
+                return _cors_error(400, 'INVALID_CURSOR', 'Invalid empty Last-Event-ID cursor.')
             try:
                 parsed_last_id = parse_last_event_id(header_cursor)
             except ValueError:
-                return _v2_error(400, 'INVALID_CURSOR', 'Invalid Last-Event-ID or after_seq cursor.')
+                return _cors_error(400, 'INVALID_CURSOR', 'Invalid Last-Event-ID or after_seq cursor.')
         if after_seq is not None and parsed_last_id is not None:
             effective_after = max(after_seq, parsed_last_id)
         elif after_seq is not None:
@@ -2363,12 +2372,12 @@ def _mount_v2_turn_handlers(
         try:
             replay = await run_in_threadpool(lambda: engine.replay_events(scope, turn_id, after_seq=effective_after))
         except MemoryScopeInactiveError:
-            return _v2_error(403, 'MEMORY_SCOPE_INACTIVE', 'Account memory scope is inactive.')
+            return _cors_error(403, 'MEMORY_SCOPE_INACTIVE', 'Account memory scope is inactive.')
         except TurnAccessDeniedError:
             # Uniform 404 prevents cross-tenant existence oracle (Case #22)
-            return _v2_error(404, 'TURN_NOT_FOUND', 'Turn not found.')
+            return _cors_error(404, 'TURN_NOT_FOUND', 'Turn not found.')
         except CursorExpiredError as exc:
-            return _v2_error(
+            return _cors_error(
                 410,
                 'CURSOR_EXPIRED',
                 'Event cursor expired; refetch authorized snapshot.',
@@ -2380,11 +2389,11 @@ def _mount_v2_turn_handlers(
                 },
             )
         except PermitTimeoutError:
-            return _v2_error(503, 'PERMIT_TIMEOUT', 'Dispatch permit busy; retry shortly.')
+            return _cors_error(503, 'PERMIT_TIMEOUT', 'Dispatch permit busy; retry shortly.')
         except ServiceGateClosedError:
-            return _v2_error(503, 'SERVICE_FAIL_CLOSED', 'Service closed pending fence/pin reconciliation.')
+            return _cors_error(503, 'SERVICE_FAIL_CLOSED', 'Service closed pending fence/pin reconciliation.')
         except ScopeRequiredError:
-            return _v2_error(503, 'SCOPE_BINDING_FAILED', 'Runtime scope binding invariant failed.')
+            return _cors_error(503, 'SCOPE_BINDING_FAILED', 'Runtime scope binding invariant failed.')
 
         accept = (request.headers.get('accept') or '').casefold()
         if 'text/event-stream' in accept:
@@ -2394,9 +2403,7 @@ def _mount_v2_turn_handlers(
                     sse_token_service.acquire_stream_slot(scope)
                     slot_acquired = True
                 except SseConcurrencyLimitError:
-                    resp = _v2_error(429, 'SSE_CONCURRENCY_LIMIT', 'Too many concurrent direct SSE streams for this account.')
-                    resp.headers.update(cors)
-                    return resp
+                    return _cors_error(429, 'SSE_CONCURRENCY_LIMIT', 'Too many concurrent direct SSE streams for this account.')
 
             hb_interval = max(0.01, float(sse_heartbeat_interval_seconds))
             poll_interval = max(0.005, float(sse_poll_interval_seconds))
@@ -2549,6 +2556,35 @@ def create_v2_turns_router(
     return router
 
 
+def derive_account_active_checker(
+    *,
+    auth_checker: Any = None,
+    message_boundary: Any = None,
+    engine: Any = None,
+) -> Callable[[str], bool] | None:
+    """Derive a live account-active status predicate from the composed auth checker or engine.
+
+    Ensures direct SSE Bearer tokens (`g2csse1.*`) immediately fail closed with 403 ACCOUNT_INACTIVE
+    whenever an account is retired, deleted, or suspended after token minting.
+    """
+    checker = auth_checker if auth_checker is not None else getattr(message_boundary, 'checker', None)
+    candidates = [
+        checker,
+        getattr(checker, '_session_access', None) if checker is not None else None,
+        getattr(checker, '_access', None) if checker is not None else None,
+        getattr(message_boundary, 'signin_service', None) if message_boundary is not None else None,
+        engine,
+    ]
+    for obj in candidates:
+        if obj is None:
+            continue
+        for attr in ('account_active', 'is_account_active', 'is_scope_active'):
+            fn = getattr(obj, attr, None)
+            if callable(fn):
+                return lambda scope, _fn=fn: bool(_fn(scope))
+    return None
+
+
 def register_v2_turns_routes(
     app: FastAPI,
     engine: Any = None,
@@ -2588,6 +2624,16 @@ def register_v2_turns_routes(
     else:
         effective_resolver = _default_scope_resolver
 
+    effective_account_active = (
+        account_active_checker
+        if account_active_checker is not None
+        else derive_account_active_checker(
+            auth_checker=auth_checker,
+            message_boundary=message_boundary,
+            engine=engine,
+        )
+    )
+
     _mount_v2_turn_handlers(
         app,
         engine,
@@ -2597,7 +2643,7 @@ def register_v2_turns_routes(
         plan_request_factory=plan_request_factory,
         sse_token_service=sse_token_service,
         direct_sse_base_url=direct_sse_base_url,
-        account_active_checker=account_active_checker,
+        account_active_checker=effective_account_active,
         sse_heartbeat_interval_seconds=sse_heartbeat_interval_seconds,
         sse_poll_interval_seconds=sse_poll_interval_seconds,
         sse_max_poll_interval_seconds=sse_max_poll_interval_seconds,
