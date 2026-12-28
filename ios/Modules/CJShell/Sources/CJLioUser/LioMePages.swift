@@ -1329,7 +1329,7 @@ struct LioMeHomePage: View {
                 return
             }
             myCardsModel.bind(sources: resolvedMyCardsSources)
-            myCardsModel.reload()
+            await myCardsModel.reloadAsync()
         }
         .onChange(of: visible) { _, shown in
             guard !shown else { return }

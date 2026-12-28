@@ -53,11 +53,14 @@ final class LioChatTrips {
     @ObservationIgnored private var replacingPosition = false
     @ObservationIgnored private let draftDebounce: Duration
     @ObservationIgnored private var draftFlushTask: Task<Void, Never>?
+    @ObservationIgnored private var draftFlushTaskID: UInt64 = 0
+    @ObservationIgnored private var pendingDraftFlushDeadline: ContinuousClock.Instant?
     @ObservationIgnored private var hasPendingDraftWrite = false
-    @ObservationIgnored private var pendingAsyncPayload: Data?
+    @ObservationIgnored private var pendingAsyncSnapshot: LioChatPositionSnapshot?
     @ObservationIgnored private var asyncWriteTask: Task<Void, Never>?
     @ObservationIgnored private var asyncWriteLoopID: UUID?
     @ObservationIgnored private var writeGeneration: UInt64 = 0
+    @ObservationIgnored private(set) var scheduledDebounceTaskCount = 0
 
     public init() {
         self.draftDebounce = Self.draftDebounceDuration
@@ -92,9 +95,9 @@ final class LioChatTrips {
         positionWriter = nil
     }
 
-    /// True when a debounced draft write, queued payload, or in-flight async write has not yet settled.
+    /// True when a debounced draft write, queued snapshot, or in-flight async write has not yet settled.
     public var hasPendingPositionWork: Bool {
-        hasPendingDraftWrite || pendingAsyncPayload != nil || asyncWriteTask != nil
+        hasPendingDraftWrite || pendingAsyncSnapshot != nil || asyncWriteTask != nil
     }
 
     public func flushPosition() {
@@ -134,7 +137,9 @@ final class LioChatTrips {
 
     /// Awaits both debounced draft flushes and any in-flight serial background writes.
     public func awaitPendingPositionWrites() async {
-        await draftFlushTask?.value
+        while let task = draftFlushTask {
+            await task.value
+        }
         while let task = asyncWriteTask {
             await task.value
         }
@@ -153,26 +158,21 @@ final class LioChatTrips {
                 positionIssue = .init(problem: LioRequestProblem(error, stage: .localRecord), at: Date())
             }
         case .async:
-            do {
-                let payload = try encodedPosition()
-                enqueueAsyncWrite(payload)
-            } catch {
-                positionIssue = .init(problem: LioRequestProblem(error, stage: .localRecord), at: Date())
-            }
+            enqueueAsyncWrite(positionSnapshot())
         }
     }
 
     private func cancelInFlightAsyncWrites() {
         writeGeneration &+= 1
-        pendingAsyncPayload = nil
+        pendingAsyncSnapshot = nil
         asyncWriteTask?.cancel()
         asyncWriteTask = nil
         asyncWriteLoopID = nil
     }
 
-    private func enqueueAsyncWrite(_ payload: Data) {
+    private func enqueueAsyncWrite(_ snapshot: LioChatPositionSnapshot) {
         writeGeneration &+= 1
-        pendingAsyncPayload = payload
+        pendingAsyncSnapshot = snapshot
         guard asyncWriteTask == nil else { return }
         let loopID = UUID()
         asyncWriteLoopID = loopID
@@ -184,12 +184,19 @@ final class LioChatTrips {
                 }
             }
             while let self, !Task.isCancelled, self.asyncWriteLoopID == loopID,
-                  let nextPayload = self.pendingAsyncPayload {
-                self.pendingAsyncPayload = nil
+                  let nextSnapshot = self.pendingAsyncSnapshot {
+                self.pendingAsyncSnapshot = nil
                 let generation = self.writeGeneration
                 guard case .async(let writer, _) = self.positionWriter else { break }
                 do {
-                    try await writer(nextPayload)
+                    // Encode full position JSON off `@MainActor` so send/tab-switch/debounce flushes
+                    // perform zero main-thread JSON serialization.
+                    let payload = try await Task.detached(priority: .userInitiated) {
+                        try Task.checkCancellation()
+                        return try nextSnapshot.encoded()
+                    }.value
+                    try Task.checkCancellation()
+                    try await writer(payload)
                     if !Task.isCancelled, self.writeGeneration == generation {
                         self.positionIssue = nil
                     }
@@ -205,22 +212,41 @@ final class LioChatTrips {
     }
 
     private func cancelPendingDraftFlush() {
+        pendingDraftFlushDeadline = nil
+        draftFlushTaskID &+= 1
         draftFlushTask?.cancel()
         draftFlushTask = nil
     }
 
     private func scheduleDraftFlush() {
         hasPendingDraftWrite = true
-        cancelPendingDraftFlush()
         guard positionWriter != nil else { return }
-        let delay = draftDebounce
+        // Advance a single deadline instead of cancelling and spawning a brand-new Task on every keystroke.
+        pendingDraftFlushDeadline = ContinuousClock.now.advanced(by: draftDebounce)
+        guard draftFlushTask == nil else { return }
+        scheduledDebounceTaskCount += 1
+        draftFlushTaskID &+= 1
+        let taskID = draftFlushTaskID
         draftFlushTask = Task { @MainActor [weak self] in
-            do {
-                try await Task.sleep(for: delay)
-            } catch {
-                return
+            defer {
+                if let self, self.draftFlushTaskID == taskID {
+                    self.draftFlushTask = nil
+                }
             }
-            guard !Task.isCancelled, let self, self.hasPendingDraftWrite else { return }
+            while let self, !Task.isCancelled, self.draftFlushTaskID == taskID,
+                  let deadline = self.pendingDraftFlushDeadline {
+                let now = ContinuousClock.now
+                if now >= deadline {
+                    self.pendingDraftFlushDeadline = nil
+                    break
+                }
+                do {
+                    try await Task.sleep(for: deadline - now)
+                } catch {
+                    return
+                }
+            }
+            guard !Task.isCancelled, let self, self.draftFlushTaskID == taskID, self.hasPendingDraftWrite else { return }
             self.flushPosition()
         }
     }

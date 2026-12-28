@@ -283,7 +283,8 @@ struct LioPerfRenderChromeMotionTests {
 
     @Test func motionPortraitStateRulesPauseOnIdleOcclusionTypingAndTabSwitch() throws {
         #expect(!LioMotionPortraitState.idle.playsVideo)
-        #expect(LioMotionPortraitState.listening.playsVideo)
+        // WS-5 P0: `.listening` stays on 2 pre-decoded static frames — zero AVPlayer video decoding while typing.
+        #expect(!LioMotionPortraitState.listening.playsVideo)
         #expect(LioMotionPortraitState.thinking.playsVideo)
         #expect(LioMotionPortraitState.searching.playsVideo)
         #expect(LioMotionPortraitState.speaking.playsVideo)
@@ -291,9 +292,12 @@ struct LioPerfRenderChromeMotionTests {
         #expect(!LioMotionPortraitState.shouldPlayVideo(
             state: .idle, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false
         ))
-        // Build 109: `.listening` animates while composer is focused & typing, but pauses immediately on occlusion/tab-switch.
-        #expect(LioMotionPortraitState.shouldPlayVideo(
+        // WS-5 P0: `.listening` NEVER plays video whether `isTyping` is true or false.
+        #expect(!LioMotionPortraitState.shouldPlayVideo(
             state: .listening, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: true
+        ))
+        #expect(!LioMotionPortraitState.shouldPlayVideo(
+            state: .listening, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: false
         ))
         #expect(!LioMotionPortraitState.shouldPlayVideo(
             state: .listening, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: true, isOccluded: true

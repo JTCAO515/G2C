@@ -1005,8 +1005,6 @@ struct LioFloatingTabBar: View {
     @Namespace private var tabNamespace
     @State private var indicatorTab: LioTab
     @State private var iconBounceCounts: [LioTab: Int] = [:]
-    @State private var haloExpanded = false
-    @State private var haloTask: Task<Void, Never>?
 
     init(model: LioTabBarModel) {
         self.model = model
@@ -1044,38 +1042,11 @@ struct LioFloatingTabBar: View {
         .environment(\.lioHandoffFrame, model.handoff)
         .onAppear {
             if indicatorTab != selectedTab { indicatorTab = selectedTab }
-            syncHalo(active: breathingActive)
         }
         .onChange(of: selectedTab) { _, newTab in
             guard indicatorTab != newTab else { return }
             withAnimation(LioFloatingTabBarMotion.selectionAnimation(reduceMotion: reduceMotion)) {
                 indicatorTab = newTab
-            }
-        }
-        .onChange(of: breathingActive) { _, active in syncHalo(active: active) }
-        .onDisappear {
-            haloTask?.cancel()
-            haloTask = nil
-        }
-    }
-
-    private func syncHalo(active: Bool) {
-        haloTask?.cancel()
-        haloTask = nil
-        var reset = Transaction()
-        reset.disablesAnimations = true
-        withTransaction(reset) { haloExpanded = false }
-        guard active else { return }
-        haloTask = Task { @MainActor in
-            await Task.yield()
-            guard !Task.isCancelled,
-                  LioFloatingTabBarMotion.shouldBreatheHalo(
-                      selected: selectedTab == .chat,
-                      reduceMotion: reduceMotion,
-                      isAppActive: scenePhase == .active && model.isVisible
-                  ) else { return }
-            withAnimation(LioFloatingTabBarMotion.haloBreathing) {
-                haloExpanded = true
             }
         }
     }
@@ -1098,13 +1069,10 @@ struct LioFloatingTabBar: View {
 
     @ViewBuilder
     private func selectedPillSurface(horizontalInset: CGFloat = 0) -> some View {
+        // Outer floating pill already carries glass elevation; omit redundant inner dynamic shadow
+        // so the 0.22s capsule glide runs with zero extra offscreen shadow rasterization.
         Capsule()
             .fill(reduceTransparency ? LioTheme.surface : LioGlassPalette.selectedFill)
-            .shadow(
-                color: reduceTransparency ? .clear : LioGlassPalette.shadow.opacity(0.65),
-                radius: LioFloatingTabBarMotion.activeShadowBlur,
-                y: 1
-            )
             .overlay {
                 Capsule()
                     .strokeBorder(
@@ -1188,33 +1156,9 @@ struct LioFloatingTabBar: View {
         let selected = selectedTab == .chat
         let pillSelected = indicatorTab == .chat
         let title = LioTabCopy.title(.chat, language: model.language)
-        let haloScale = breathingActive && haloExpanded
-            ? LioFloatingTabBarMotion.haloPeakScale
-            : LioFloatingTabBarMotion.haloRestingScale
-        let haloOpacity = selected
-            ? (breathingActive && haloExpanded
-                ? LioFloatingTabBarMotion.haloPeakOpacity
-                : LioFloatingTabBarMotion.haloRestingOpacity)
-            : 0
         return Button { select(.chat) } label: {
             VStack(spacing: 0) {
-                LioPortrait(size: 28)
-                    .scaleEffect(haloScale)
-                    .overlay {
-                        Circle()
-                            .stroke(Color.white, lineWidth: 2)
-                            .opacity(selected ? 1 : 0)
-                    }
-                    .background {
-                        Circle()
-                            .stroke(LioGlassPalette.rimTop, lineWidth: 1.5)
-                            .scaleEffect(haloScale * 1.12)
-                            .opacity(haloOpacity)
-                            .id(breathingActive)
-                            .allowsHitTesting(false)
-                            .accessibilityHidden(true)
-                    }
-                    .shadow(color: LioGlassPalette.shadow.opacity(selected ? 1 : 0), radius: LioGlassMetrics.portraitShadowBlur, y: 1)
+                LioTabBarLioAvatar(selected: selected, breathingActive: breathingActive)
                     .frame(height: 28)
                     .padding(.top, 4)
                 LioTabCaption(title: title, selected: selected,
@@ -1236,6 +1180,67 @@ struct LioFloatingTabBar: View {
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityShowsLargeContentViewer()
         .accessibilityIdentifier(LioTabCopy.identifier(.chat))
+    }
+}
+
+/// Isolated leaf view for the Lio tab avatar & breathing halo so halo animation state stays strictly
+/// scoped inside the right-hand Lio bubble and never invalidates the 3-tab floating capsule siblings.
+private struct LioTabBarLioAvatar: View {
+    let selected: Bool
+    let breathingActive: Bool
+
+    @State private var haloExpanded = false
+    @State private var haloTask: Task<Void, Never>?
+
+    var body: some View {
+        let haloScale = breathingActive && haloExpanded
+            ? LioFloatingTabBarMotion.haloPeakScale
+            : LioFloatingTabBarMotion.haloRestingScale
+        let haloOpacity = selected
+            ? (breathingActive && haloExpanded
+                ? LioFloatingTabBarMotion.haloPeakOpacity
+                : LioFloatingTabBarMotion.haloRestingOpacity)
+            : 0
+        LioPortrait(size: 28)
+            .scaleEffect(haloScale)
+            .overlay {
+                if selected {
+                    Circle().stroke(Color.white, lineWidth: 2)
+                }
+            }
+            .background {
+                if selected {
+                    Circle()
+                        .stroke(LioGlassPalette.rimTop, lineWidth: 1.5)
+                        .scaleEffect(haloScale * 1.12)
+                        .opacity(haloOpacity)
+                        .id(breathingActive)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+            }
+            .onAppear { syncHalo(active: breathingActive) }
+            .onChange(of: breathingActive) { _, active in syncHalo(active: active) }
+            .onDisappear {
+                haloTask?.cancel()
+                haloTask = nil
+            }
+    }
+
+    private func syncHalo(active: Bool) {
+        haloTask?.cancel()
+        haloTask = nil
+        var reset = Transaction()
+        reset.disablesAnimations = true
+        withTransaction(reset) { haloExpanded = false }
+        guard active else { return }
+        haloTask = Task { @MainActor in
+            await Task.yield()
+            guard !Task.isCancelled, breathingActive else { return }
+            withAnimation(LioFloatingTabBarMotion.haloBreathing) {
+                haloExpanded = true
+            }
+        }
     }
 }
 

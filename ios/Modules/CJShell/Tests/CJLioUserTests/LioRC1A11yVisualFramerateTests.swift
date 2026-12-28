@@ -230,7 +230,8 @@ struct LioRC1A11yVisualFramerateTests {
         }
         #expect(LioMotionPortraitMetrics.crossfadeAnimation(reduceMotion: true) == nil)
 
-        // Verify live controller releases AVPlayer immediately when Reduce Motion flips ON.
+        // Verify `.listening` never instantiates AVPlayer even with Reduce Motion OFF (WS-5 P0),
+        // and active video states (`.thinking`) release AVPlayer immediately when Reduce Motion flips ON.
         let portraitController = LioMotionPortraitController(
             resolveVideoURL: { state in URL(fileURLWithPath: "/tmp/lio-\(state.rawValue).mp4") }
         )
@@ -240,12 +241,23 @@ struct LioRC1A11yVisualFramerateTests {
             reduceMotion: false,
             isSceneActive: true,
             settingsOpen: false,
+            sessionSuspended: false,
+            isTyping: true
+        )
+        #expect(!portraitController.isUsingVideo)
+        #expect(portraitController.player == nil)
+        portraitController.update(
+            state: .thinking,
+            enabled: true,
+            reduceMotion: false,
+            isSceneActive: true,
+            settingsOpen: false,
             sessionSuspended: false
         )
         #expect(portraitController.isUsingVideo)
         #expect(portraitController.player != nil)
         portraitController.update(
-            state: .listening,
+            state: .thinking,
             enabled: true,
             reduceMotion: true,
             isSceneActive: true,

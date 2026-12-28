@@ -345,7 +345,9 @@ struct LioTripHome: View {
                 syncChangeBoard()
                 syncDeviceImportReconciliation()
                 reminderBoard?.wake()
-                returnHotelModel?.reload()
+                Task { @MainActor in
+                    await returnHotelModel?.reloadAsync()
+                }
             }
             .onChange(of: journey?.unresolved ?? []) {
                 syncDeviceImportReconciliation()
@@ -2319,9 +2321,22 @@ struct LioTripHome: View {
     }
 
     private func readTools() async {
-        model.reload()
-        returnHotelModel?.reload()
-        hotel = effectiveHotel ?? tools.savedHotel()
+        await model.reloadAsync()
+        if let returnHotelModel {
+            await returnHotelModel.reloadAsync()
+            hotel = effectiveHotel
+        } else if let hotelStore = tools.hotelStore, hotelStore.current {
+            let directory = hotelStore.directory
+            let loaded = await Task.detached(priority: .userInitiated) {
+                (try? LioReturnHotelStore.readFromDisk(in: directory)) ?? nil
+            }.value
+            if !Task.isCancelled, hotelStore.current {
+                LioTravelProfileStore.shared.didReadHotel(loaded, directory: directory)
+                hotel = loaded
+            }
+        } else {
+            hotel = nil
+        }
         if let scheduler = tools.reminders { reminders = Set(await scheduler.scheduled().map(\.id)) }
     }
 

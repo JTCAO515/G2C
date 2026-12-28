@@ -122,11 +122,77 @@ struct LioTurn: Identifiable, Equatable, Sendable {
     }
 }
 
+/// Isolated `@Observable` store holding ONLY the single currently-streaming turn (`.thinking` / `.working` /
+/// `.answering`) so high-frequency batched streaming chunks invalidate only the live tail bubble while
+/// historical `LioConversation.stableTurns`, `LioHome.body`, and navigation chrome experience zero recomputation.
+@MainActor @Observable
+final class LioLiveStreamingTurnStore {
+    private(set) var turn: LioTurn?
+    private(set) var revision: UInt64 = 0
+
+    var turnID: Data? { turn?.id }
+
+    func update(_ next: LioTurn?) {
+        guard turn != next else { return }
+        turn = next
+        revision &+= 1
+    }
+
+    func mutate(_ body: (inout LioTurn) -> Void) {
+        guard var current = turn else { return }
+        let before = current
+        body(&current)
+        guard current != before else { return }
+        turn = current
+        revision &+= 1
+    }
+
+    func clear() {
+        guard turn != nil else { return }
+        turn = nil
+        revision &+= 1
+    }
+}
+
 @MainActor @Observable
 final class LioConversation {
     private var service: LioService
+    @ObservationIgnored private let streamingBatchInterval: Duration
     private(set) var sessionSuspended = false
-    private(set) var turns: [LioTurn] = []
+
+    /// Historical settled turns isolated from the active streaming bubble (`liveTurnStore`).
+    /// Never mutates during batched streaming `.text` chunks on the trailing active turn.
+    private(set) var stableTurns: [LioTurn] = []
+
+    /// Isolated store for the single active turn currently receiving streaming events.
+    let liveTurnStore = LioLiveStreamingTurnStore()
+
+    /// Exact slot inside `stableTurns` where `liveTurnStore.turn` belongs (`nil` = appended at tail).
+    @ObservationIgnored private var liveInsertionIndex: Int?
+
+    /// Full ordered list of conversation turns (combines `stableTurns` and `liveTurnStore.turn`).
+    /// Kept for existing callers and tests; UI list views observe `stableTurns` and `liveTurnStore` separately.
+    var turns: [LioTurn] {
+        guard let live = liveTurnStore.turn else { return stableTurns }
+        guard let index = liveInsertionIndex, index >= 0, index <= stableTurns.count else {
+            return stableTurns + [live]
+        }
+        var combined = stableTurns
+        combined.insert(live, at: index)
+        return combined
+    }
+
+    /// Edge-only observable flags & projections updated only when their values actually change,
+    /// keeping `LioHome.body` and sibling tabs free from observing per-token streaming text updates.
+    private(set) var hasTurns = false
+    private(set) var latestTurnID: Data?
+    private(set) var latestTurnStatus: LioTurn.Status?
+    private(set) var itineraries: [LioItinerary] = []
+    private(set) var latestTripCard: LioTripCard?
+    private(set) var memoryCandidateTurns: [LioTurn] = []
+    private(set) var motionPortraitServerState: LioMotionPortraitState = .idle
+    private(set) var hasMidListLiveTurn = false
+
     /// #2632: answers whose automatic reads stopped because they did not change for a long time; each offers a manual
     /// refresh. Cleared for an answer once a read shows it is no longer in progress.
     private(set) var pausedIDs: Set<Data> = []
@@ -139,13 +205,6 @@ final class LioConversation {
         tripSelection = UUID()
     }
 
-    var itineraries: [LioItinerary] {
-        var seen: Set<String> = []
-        return Array(turns.reversed().compactMap { turn -> LioItinerary? in
-            guard let trip = turn.itinerary, seen.insert(trip.id).inserted else { return nil }
-            return trip
-        }.reversed())
-    }
     /// #2010: the plan, with the memories its answer was based on when this chat's row for that trip said so. A plan
     /// the chat has no row for (opened from Trips), or a row without memories, keeps what the plan already had; with the
     /// label switch off the plan is returned as it is, so nothing new is ever stored.
@@ -167,13 +226,98 @@ final class LioConversation {
     private(set) var hasLoadedTimeline: Bool
     private(set) var timelineUnavailable = false
     private(set) var timelineFailure: LioRequestProblem?
-    private var sendGeneration = 0
-    private var serviceGeneration = 0
-    private var receiving = false
+    @ObservationIgnored private var sendGeneration = 0
+    @ObservationIgnored private var serviceGeneration = 0
+    @ObservationIgnored private var receiving = false
 
-    init(service: LioService) {
+    init(service: LioService, streamingBatchInterval: Duration = LioStreamingChunkBatcher.defaultBatchInterval) {
         self.service = service
+        self.streamingBatchInterval = streamingBatchInterval
         hasLoadedTimeline = service.updates == nil
+    }
+
+    /// True when the active streaming turn occupies the tail slot and can render in `LioLiveStreamingBubbleView`.
+    var hasTailLiveTurn: Bool {
+        liveTurnStore.turn != nil && liveInsertionIndex == nil
+    }
+
+    /// Recomputes edge-only metadata (`hasTurns`, `itineraries`, `latestTripCard`, `memoryCandidateTurns`,
+    /// `motionPortraitServerState`) without firing Observation invalidations when values stay unchanged.
+    private func syncDerivedMetadata() {
+        let all = turns
+        let nextHasTurns = !all.isEmpty
+        if hasTurns != nextHasTurns { hasTurns = nextHasTurns }
+
+        let nextLatestID = all.last?.id
+        if latestTurnID != nextLatestID { latestTurnID = nextLatestID }
+
+        let nextLatestStatus = all.last?.status
+        if latestTurnStatus != nextLatestStatus { latestTurnStatus = nextLatestStatus }
+
+        var seenItineraries: Set<String> = []
+        let nextItineraries = Array(all.reversed().compactMap { turn -> LioItinerary? in
+            guard let trip = turn.itinerary, seenItineraries.insert(trip.id).inserted else { return nil }
+            return trip
+        }.reversed())
+        if itineraries != nextItineraries { itineraries = nextItineraries }
+
+        let nextTripCard: LioTripCard? = all.last(where: { $0.itinerary != nil }).flatMap { turn in
+            turn.itinerary.map { LioTripCard(turnID: turn.id, itinerary: $0) }
+        }
+        if latestTripCard != nextTripCard { latestTripCard = nextTripCard }
+
+        let nextMemoryCandidates = all.filter { $0.memoryPrompt || !$0.memoryTags.isEmpty }
+        if memoryCandidateTurns != nextMemoryCandidates { memoryCandidateTurns = nextMemoryCandidates }
+
+        let nextPortrait = LioMotionPortraitState.resolveState(
+            pendingID: pending?.id,
+            turns: all,
+            pausedIDs: pausedIDs,
+            timelineFailure: timelineFailure,
+            timelineUnavailable: timelineUnavailable,
+            sessionSuspended: sessionSuspended,
+            isComposerFocused: false
+        )
+        if motionPortraitServerState != nextPortrait {
+            motionPortraitServerState = nextPortrait
+        }
+
+        let nextMidList = liveTurnStore.turn != nil && liveInsertionIndex != nil
+        if hasMidListLiveTurn != nextMidList {
+            hasMidListLiveTurn = nextMidList
+        }
+    }
+
+    /// Promotes any active turn in `liveTurnStore` back into `stableTurns` at its exact slot.
+    private func commitLiveTurnToStable() {
+        guard let live = liveTurnStore.turn else {
+            liveInsertionIndex = nil
+            return
+        }
+        let targetIndex = liveInsertionIndex
+        liveInsertionIndex = nil
+        liveTurnStore.clear()
+        if let idx = stableTurns.firstIndex(where: { $0.id == live.id }) {
+            if stableTurns[idx] != live { stableTurns[idx] = live }
+        } else if let targetIndex, targetIndex >= 0, targetIndex <= stableTurns.count {
+            stableTurns.insert(live, at: targetIndex)
+        } else {
+            stableTurns.append(live)
+        }
+    }
+
+    private func mutateTurn(id: Data, _ body: (inout LioTurn) -> Void) -> Bool {
+        if liveTurnStore.turn?.id == id {
+            liveTurnStore.mutate(body)
+            return true
+        }
+        guard let index = stableTurns.firstIndex(where: { $0.id == id }) else { return false }
+        var updated = stableTurns[index]
+        body(&updated)
+        if stableTurns[index] != updated {
+            stableTurns[index] = updated
+        }
+        return true
     }
 
     /// Keep the visible conversation while the App retires its authenticated
@@ -184,16 +328,20 @@ final class LioConversation {
         retireTripSelection()
         sendGeneration += 1
         serviceGeneration += 1
-        if let pending, let index = turns.firstIndex(where: { $0.id == pending.id }) {
-            switch turns[index].status {
-            case .thinking, .working, .answering, .failed(.waiting):
-                turns[index].status = .failed(.waiting)
-            case .finished, .failed: break
+        if let pending {
+            _ = mutateTurn(id: pending.id) { turn in
+                switch turn.status {
+                case .thinking, .working, .answering, .failed(.waiting):
+                    turn.status = .failed(.waiting)
+                case .finished, .failed: break
+                }
             }
         }
+        commitLiveTurnToStable()
         pending = nil
         receiving = false
         loadingEarlier = false
+        syncDerivedMetadata()
     }
 
     /// The authenticated App composition supplies the newly verified reader.
@@ -204,33 +352,46 @@ final class LioConversation {
         if let first = restoredUnsentFirst {
             // The exact question remains in continuity's Unsent card and draft.
             // Never remove a server-read turn or reinterpret an unknown send.
-            turns.removeAll { $0.id == first.id && !$0.fromTimeline }
+            if let live = liveTurnStore.turn, live.id == first.id && !live.fromTimeline {
+                liveInsertionIndex = nil
+                liveTurnStore.clear()
+            }
+            stableTurns.removeAll { $0.id == first.id && !$0.fromTimeline }
         }
         self.service = service
         sessionSuspended = false
+        syncDerivedMetadata()
     }
 
     @discardableResult
     func send(_ text: String, language: LioLanguage, chipTicket: String? = nil) -> Bool {
         let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !sessionSuspended, !text.isEmpty, pending == nil else { return false }
+        commitLiveTurnToStable()
         var question = LioQuestion(messageID: UUID().uuidString, text: text, language: language)
         question.chipTicket = chipTicket
-        turns.append(LioTurn(question: question))
+        liveInsertionIndex = nil
+        liveTurnStore.update(LioTurn(question: question))
         sendGeneration += 1
         pending = question
+        syncDerivedMetadata()
         return true
     }
 
     func resend(_ id: Data) {
-        guard !sessionSuspended, pending == nil,
-              let index = turns.firstIndex(where: { $0.id == id }),
-              turns[index].status == .failed(.notSent) || turns[index].status == .failed(.busy) else { return }
-        turns[index].status = .thinking
+        guard !sessionSuspended, pending == nil else { return }
+        commitLiveTurnToStable()
+        guard let index = stableTurns.firstIndex(where: { $0.id == id }),
+              stableTurns[index].status == .failed(.notSent) || stableTurns[index].status == .failed(.busy) else { return }
+        var turn = stableTurns.remove(at: index)
+        turn.status = .thinking
+        liveInsertionIndex = index == stableTurns.count ? nil : index
+        liveTurnStore.update(turn)
         sendGeneration += 1
-        var question = turns[index].question
+        var question = turn.question
         question.isResend = true
         pending = question
+        syncDerivedMetadata()
     }
 
     func askAgain(_ id: Data) {
@@ -243,28 +404,64 @@ final class LioConversation {
         guard !sessionSuspended, pending == question, !receiving else { return }
         let generation = sendGeneration
         receiving = true
+        let batcher = LioStreamingChunkBatcher(batchInterval: streamingBatchInterval) { [weak self] chunk in
+            guard let self, !self.sessionSuspended, self.sendGeneration == generation else { return }
+            var needsMetadataSync = false
+            let mutated = self.mutateTurn(id: question.id) { turn in
+                // Steady-state `.answering` text appends on an already non-empty turn never change
+                // edge metadata (`hasTurns`, `latestTurnStatus`, `itineraries`, `motionPortraitServerState`),
+                // so skip O(N) full-history metadata scans on every 40ms streaming chunk.
+                if turn.status != .answering || turn.answer.isEmpty {
+                    needsMetadataSync = true
+                }
+                turn.status = .answering
+                turn.answer += chunk
+            }
+            if mutated, needsMetadataSync {
+                self.syncDerivedMetadata()
+            }
+        }
         defer {
             if generation == sendGeneration {
+                batcher.flushImmediately()
+                commitLiveTurnToStable()
                 receiving = false
                 pending = nil
+                syncDerivedMetadata()
+            } else {
+                batcher.cancel()
             }
         }
         for await event in service.events(question) {
-            guard !Task.isCancelled, !sessionSuspended, generation == sendGeneration else { return }
+            guard !Task.isCancelled, !sessionSuspended, generation == sendGeneration else {
+                batcher.cancel()
+                return
+            }
+            if case .text(let text) = event {
+                batcher.append(text)
+                continue
+            }
+            // Any non-text or terminal event flushes buffered chunks synchronously first so order is lossless.
+            batcher.flushImmediately()
             if case .snapshot(let timeline) = event {
                 display(timeline)
                 continue
             }
-            guard let index = turns.firstIndex(where: { $0.id == question.id }) else { break }
+            guard turns.contains(where: { $0.id == question.id }) else { break }
             switch event {
-            case .snapshot: break
+            case .snapshot, .text: break
             case .sendFailed(let failure):
-                turns[index].readFailure = failure
-                turns[index].status = .failed(.unavailable)
+                _ = mutateTurn(id: question.id) { turn in
+                    turn.readFailure = failure
+                    turn.status = .failed(.unavailable)
+                }
                 return
             case .readFailed(let failure):
-                turns[index].readFailure = failure
-                turns[index].status = .failed(.waiting)
+                _ = mutateTurn(id: question.id) { turn in
+                    turn.readFailure = failure
+                    turn.status = .failed(.waiting)
+                }
+                syncDerivedMetadata()
                 continue
             case .paused(let ids):
                 // Defensive: a pause that does not name this question is not this question's pause; the stream ends
@@ -273,40 +470,53 @@ final class LioConversation {
                 pausedIDs.formUnion(ids)
                 return
             case .activity(let activity):
-                if turns[index].answer.isEmpty { turns[index].status = .working(activity) }
+                _ = mutateTurn(id: question.id) { turn in
+                    if turn.answer.isEmpty { turn.status = .working(activity) }
+                }
+                syncDerivedMetadata()
             case .queued(let waiting):
-                if waiting { turns[index].status = .working(.queued) }
-                else if turns[index].status == .working(.queued) { turns[index].status = .thinking }
-            case .text(let text):
-                turns[index].status = .answering
-                turns[index].answer += text
+                _ = mutateTurn(id: question.id) { turn in
+                    if waiting { turn.status = .working(.queued) }
+                    else if turn.status == .working(.queued) { turn.status = .thinking }
+                }
+                syncDerivedMetadata()
             case .source(let source):
-                if !turns[index].sources.contains(where: { $0.id == source.id }) {
-                    turns[index].sources.append(source)
+                _ = mutateTurn(id: question.id) { turn in
+                    if !turn.sources.contains(where: { $0.id == source.id }) {
+                        turn.sources.append(source)
+                    }
                 }
             case .savedItinerary(let itinerary):
-                turns[index].itinerary = itinerary
+                _ = mutateTurn(id: question.id) { $0.itinerary = itinerary }
+                syncDerivedMetadata()
             case .layout(let layout, let followups, let chips):
-                turns[index].layout = layout
-                turns[index].followups = followups
-                turns[index].chips = chips
+                _ = mutateTurn(id: question.id) { turn in
+                    turn.layout = layout
+                    turn.followups = followups
+                    turn.chips = chips
+                }
             case .places(let places):
-                turns[index].places = places
+                _ = mutateTurn(id: question.id) { $0.places = places }
             case .cards(let cards):
-                turns[index].cards = cards
+                _ = mutateTurn(id: question.id) { $0.cards = cards }
             case .finished:
-                turns[index].status = .finished
+                _ = mutateTurn(id: question.id) { $0.status = .finished }
                 return
             case .failed(let failure):
-                if failure != .waiting || !turns[index].hasTimelineResult {
-                    turns[index].status = .failed(failure)
+                _ = mutateTurn(id: question.id) { turn in
+                    if failure != .waiting || !turn.hasTimelineResult {
+                        turn.status = .failed(failure)
+                    }
                 }
                 return
             }
         }
+        batcher.flushImmediately()
         guard !Task.isCancelled, !sessionSuspended, generation == sendGeneration else { return }
-        if let index = turns.firstIndex(where: { $0.id == question.id }), !turns[index].hasTimelineResult {
-            turns[index].status = .failed(.waiting)
+        _ = mutateTurn(id: question.id) { turn in
+            if !turn.hasTimelineResult {
+                turn.status = .failed(.waiting)
+            }
         }
     }
 
@@ -315,6 +525,7 @@ final class LioConversation {
         let generation = sendGeneration
         if timelineUnavailable { timelineUnavailable = false }
         if timelineFailure != nil { timelineFailure = nil }
+        syncDerivedMetadata()
         let waiting = turns.compactMap { turn -> Data? in
             switch turn.status {
             case .thinking, .working, .answering, .failed(.waiting): turn.id
@@ -330,8 +541,10 @@ final class LioConversation {
                 retireTripSelection()
                 timelineFailure = problem
                 timelineUnavailable = true
+                syncDerivedMetadata()
             case .paused(let ids):
                 pausedIDs.formUnion(ids)
+                syncDerivedMetadata()
                 return
             case .snapshot(let timeline):
                 display(timeline)
@@ -343,6 +556,7 @@ final class LioConversation {
         }
         if !Task.isCancelled, generation == sendGeneration, pending == nil, !hasLoadedTimeline {
             timelineUnavailable = true
+            syncDerivedMetadata()
         }
     }
 
@@ -356,31 +570,35 @@ final class LioConversation {
         }
         do {
             let page = try await earlier(cursor)
-            guard !Task.isCancelled, !sessionSuspended, generation == serviceGeneration, nextBefore == cursor,
-                  let boundary = turns.firstIndex(where: { $0.id == Data(cursor.utf8) }) else { return nil }
+            guard !Task.isCancelled, !sessionSuspended, generation == serviceGeneration, nextBefore == cursor else { return nil }
+            let cursorID = Data(cursor.utf8)
+            var nextTurns = turns
+            guard let boundary = nextTurns.firstIndex(where: { $0.id == cursorID }) else { return nil }
             var insertion = boundary
             var firstInserted: Data?
             for row in page.turns.reversed() {
-                if let existing = turns.firstIndex(where: { $0.id == row.id }) {
-                    let turn = turns[existing]
+                if let existing = nextTurns.firstIndex(where: { $0.id == row.id }) {
+                    let turn = nextTurns[existing]
                     if turn.fromTimeline {
                         if !turn.hasTimelineResult || row.exploration != nil {
                             let updated = makeTurn(row, question: turn.question)
-                            if turns[existing] != updated { turns[existing] = updated }
+                            if nextTurns[existing] != updated { nextTurns[existing] = updated }
                         }
                         insertion = existing
                     } else {
-                        turns.remove(at: existing)
+                        nextTurns.remove(at: existing)
                         if existing < insertion { insertion -= 1 }
-                        turns.insert(makeTurn(row, question: turn.question), at: insertion)
+                        nextTurns.insert(makeTurn(row, question: turn.question), at: insertion)
                         firstInserted = row.id
                     }
                 } else {
-                    turns.insert(makeTurn(row), at: insertion)
+                    nextTurns.insert(makeTurn(row), at: insertion)
                     firstInserted = row.id
                 }
             }
+            applyCombinedTurns(nextTurns, activeLiveID: liveTurnStore.turn?.id ?? pending?.id)
             if nextBefore != page.nextBefore { nextBefore = page.nextBefore }
+            syncDerivedMetadata()
             return firstInserted
         } catch is CancellationError {
             return nil
@@ -392,25 +610,26 @@ final class LioConversation {
     }
 
     private func display(_ page: LioTimelinePage) {
-        let previousTrip = turns.last { $0.itinerary != nil || $0.exploration?.trip != nil }
+        let currentTurns = turns
+        let previousTrip = currentTurns.last { $0.itinerary != nil || $0.exploration?.trip != nil }
         let changedConversation = conversationID != page.conversationID
         if changedConversation { conversationID = page.conversationID }
         if !hasLoadedTimeline { hasLoadedTimeline = true }
         if timelineUnavailable { timelineUnavailable = false }
         if timelineFailure != nil { timelineFailure = nil }
         let visibleIDs = Set(page.turns.map(\.id))
-        let existing = Dictionary(uniqueKeysWithValues: turns.map { ($0.id, $0.question) })
-        let previous = turns.filter { $0.fromTimeline && !visibleIDs.contains($0.id) }
-        let local = turns.filter { !$0.fromTimeline && !visibleIDs.contains($0.id) }
-        let overlaps = turns.contains { $0.fromTimeline && visibleIDs.contains($0.id) }
+        let existing = Dictionary(uniqueKeysWithValues: currentTurns.map { ($0.id, $0.question) })
+        let previous = currentTurns.filter { $0.fromTimeline && !visibleIDs.contains($0.id) }
+        let local = currentTurns.filter { !$0.fromTimeline && !visibleIDs.contains($0.id) }
+        let overlaps = currentTurns.contains { $0.fromTimeline && visibleIDs.contains($0.id) }
         if previous.isEmpty || (!visibleIDs.isEmpty && !overlaps) {
             if nextBefore != page.nextBefore { nextBefore = page.nextBefore }
         }
         let nextTurns = previous + page.turns.map { makeTurn($0, question: existing[$0.id]) } + local
-        if turns != nextTurns {
-            turns = nextTurns
+        if currentTurns != nextTurns {
+            applyCombinedTurns(nextTurns, activeLiveID: pending?.id)
         }
-        let latestTrip = turns.last { $0.itinerary != nil || $0.exploration?.trip != nil }
+        let latestTrip = nextTurns.last { $0.itinerary != nil || $0.exploration?.trip != nil }
         if changedConversation || previousTrip?.id != latestTrip?.id || previousTrip?.itinerary != latestTrip?.itinerary
             || previousTrip?.exploration?.trip != latestTrip?.exploration?.trip {
             tripSelection = UUID()
@@ -421,6 +640,36 @@ final class LioConversation {
                 pausedIDs.subtract(settled)
             }
         }
+        syncDerivedMetadata()
+    }
+
+    /// Splits a combined ordered turn list back into `stableTurns` + `liveTurnStore` + `liveInsertionIndex`
+    /// while guaranteeing zero duplicate IDs and zero spurious mutations when unchanged.
+    private func applyCombinedTurns(_ nextTurns: [LioTurn], activeLiveID: Data?) {
+        if let activeLiveID,
+           let idx = nextTurns.firstIndex(where: { $0.id == activeLiveID }),
+           Self.isStreamingStatus(nextTurns[idx].status) {
+            var nextStable = nextTurns
+            let activeTurn = nextStable.remove(at: idx)
+            if stableTurns != nextStable {
+                stableTurns = nextStable
+            }
+            liveInsertionIndex = idx == nextStable.count ? nil : idx
+            liveTurnStore.update(activeTurn)
+        } else {
+            liveInsertionIndex = nil
+            liveTurnStore.clear()
+            if stableTurns != nextTurns {
+                stableTurns = nextTurns
+            }
+        }
+    }
+
+    private static func isStreamingStatus(_ status: LioTurn.Status) -> Bool {
+        switch status {
+        case .thinking, .working, .answering: true
+        case .finished, .failed: false
+        }
     }
 
     /// #2632: the person asked to refresh answers whose automatic reads had stopped: the count starts again (the caller
@@ -429,6 +678,7 @@ final class LioConversation {
         guard !pausedIDs.isEmpty else { return }
         clock.restart(pausedIDs)
         pausedIDs.removeAll()
+        syncDerivedMetadata()
     }
 
     private func makeTurn(_ row: LioTimelineTurn, question: LioQuestion? = nil) -> LioTurn {

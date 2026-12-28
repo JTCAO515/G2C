@@ -141,11 +141,12 @@ struct LioTabContainer<Chat: View, Trips: View, Tools: View, Me: View>: View {
             .ignoresSafeArea(.keyboard)
         }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
-            keyboardShown = true
+            // Guard against repeated keyboard frame/IME-candidate notifications during typing.
+            if !keyboardShown { keyboardShown = true }
             backgroundPlayback.setTyping(true)
         }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
-            keyboardShown = false
+            if keyboardShown { keyboardShown = false }
             backgroundPlayback.setTyping(false)
         }
         .sheet(isPresented: $showsOfflineEmergencyCard) {
@@ -203,8 +204,10 @@ struct LioTabBarReservation: UIViewControllerRepresentable {
     }
 
     final class Controller: UIViewController {
-        var bottom: CGFloat = 0 { didSet { apply() } }
+        var bottom: CGFloat = 0 { didSet { if oldValue != bottom { apply() } } }
         var handledReselection = 0
+        private weak var lastClearedRoot: UIViewController?
+        private weak var lastClearedSuperview: UIView?
 
         override func loadView() {
             view = UIView()
@@ -214,6 +217,7 @@ struct LioTabBarReservation: UIViewControllerRepresentable {
 
         override func didMove(toParent parent: UIViewController?) {
             super.didMove(toParent: parent)
+            lastClearedRoot = nil
             apply()
         }
 
@@ -237,7 +241,11 @@ struct LioTabBarReservation: UIViewControllerRepresentable {
             if root.additionalSafeAreaInsets.bottom != bottom {
                 root.additionalSafeAreaInsets.bottom = bottom
             }
-            clearContainerBackgrounds(from: root)
+            if lastClearedRoot !== root || lastClearedSuperview !== view.superview {
+                lastClearedRoot = root
+                lastClearedSuperview = view.superview
+                clearContainerBackgrounds(from: root)
+            }
         }
 
         /// Keeps the tab's hosting chain transparent so the single root `LioAskLioBackground` behind

@@ -74,10 +74,12 @@ private struct LioFloatingSurface<S: Shape>: ViewModifier {
                 .overlay { rim }
         } else {
             content
-                .background { shape.fill(LioGlassPalette.fill) }
                 .background {
-                    shape.fill(.ultraThinMaterial)
-                        .shadow(color: LioGlassPalette.shadow, radius: LioGlassMetrics.surfaceShadowBlur, y: 4)
+                    ZStack {
+                        shape.fill(.ultraThinMaterial)
+                            .shadow(color: LioGlassPalette.shadow, radius: LioGlassMetrics.surfaceShadowBlur, y: 4)
+                        shape.fill(LioGlassPalette.fill)
+                    }
                 }
                 .overlay { rim }
         }

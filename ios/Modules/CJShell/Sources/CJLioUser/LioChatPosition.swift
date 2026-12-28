@@ -2,10 +2,28 @@ import CJMessageClient
 import CJStrictJSON
 import Foundation
 
+/// Immutable, `Sendable` navigation/draft snapshot captured in O(1) on `@MainActor` so full
+/// `JSONEncoder().encode(...)` runs off `@MainActor` on the serial persistence task.
+struct LioChatPositionSnapshot: Sendable {
+    fileprivate let stored: StoredChatPosition
+
+    @MainActor init(_ position: LioChatContinuity) {
+        stored = StoredChatPosition(position)
+    }
+
+    nonisolated func encoded() throws -> Data {
+        try JSONEncoder().encode(stored)
+    }
+}
+
 extension LioChatContinuity {
     /// Navigation metadata only. Original submissions remain in their existing journal.
     public func encodedPosition() throws -> Data {
-        try JSONEncoder().encode(StoredChatPosition(self))
+        try positionSnapshot().encoded()
+    }
+
+    func positionSnapshot() -> LioChatPositionSnapshot {
+        LioChatPositionSnapshot(self)
     }
 
     /// Restore a complete record before attaching its writer. Invalid data leaves this instance intact.
@@ -36,7 +54,7 @@ private enum PositionJSONPolicy: StrictJSONPolicy {
     static let requiresObjectRoot = true
 }
 
-private struct StoredChatPosition: Codable {
+private struct StoredChatPosition: Codable, Sendable {
     let format: Int
     let selected: Data?
     let draft: String
@@ -63,7 +81,7 @@ private struct StoredChatPosition: Codable {
             && bindings.allSatisfy { valid($0.key) && valid(Data($0.value.utf8)) }
     }
 }
-private struct StoredFirstQuestion: Codable {
+private struct StoredFirstQuestion: Codable, Sendable {
     enum Language: String, Codable { case english = "en", chinese = "zh" }
     let messageID: String
     let text: String

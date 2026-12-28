@@ -284,6 +284,7 @@ final class LioReturnHotelModel {
     private var cachedReadFailed = false
     /// Incremented only when visible hotel state or readability actually changes.
     private(set) var revision = 0
+    @ObservationIgnored private var mutationGeneration: UInt64 = 0
 
     var storeID: UUID? { store?.id }
     var directory: URL? { store?.directory.standardizedFileURL }
@@ -299,6 +300,7 @@ final class LioReturnHotelModel {
     }
 
     func reload() {
+        mutationGeneration &+= 1
         let previousHotel = cachedHotel
         let previousFailed = cachedReadFailed
         guard let store else {
@@ -330,12 +332,49 @@ final class LioReturnHotelModel {
         }
     }
 
+    /// Off-main-actor reload for tab switches and async lifecycle hooks, preventing main-thread
+    /// synchronous disk I/O and JSON decoding while preserving `mutationGeneration` write-fencing.
+    func reloadAsync() async {
+        guard let store, store.current else {
+            let changed = cachedHotel != nil || cachedReadFailed
+            cachedHotel = nil
+            cachedReadFailed = false
+            if changed { revision += 1 }
+            return
+        }
+        let directory = store.directory
+        let startGeneration = mutationGeneration
+        let result: Result<LioStayHotel?, any Error> = await Task.detached(priority: .userInitiated) {
+            Result { try LioReturnHotelStore.readFromDisk(in: directory, requiresReadableArchive: true) }
+        }.value
+        guard !Task.isCancelled, store.current, mutationGeneration == startGeneration else { return }
+        let previousHotel = cachedHotel
+        let previousFailed = cachedReadFailed
+        switch result {
+        case .success(let loaded):
+            LioTravelProfileStore.shared.didReadHotel(loaded, directory: directory)
+            cachedHotel = loaded
+            cachedReadFailed = false
+            if loaded != previousHotel || previousFailed {
+                revision += 1
+            }
+        case .failure(is CancellationError):
+            cachedHotel = nil
+            cachedReadFailed = false
+            if previousHotel != nil || previousFailed { revision += 1 }
+        case .failure:
+            cachedReadFailed = true
+            if !previousFailed { revision += 1 }
+        }
+    }
+
     @discardableResult
     func save(_ next: LioStayHotel) -> Bool {
         guard let store, store.current else { return false }
         do {
             let changed = cachedHotel != next || cachedReadFailed
             try store.save(next)
+            mutationGeneration &+= 1
             cachedHotel = next
             cachedReadFailed = false
             if changed { revision += 1 }
@@ -351,6 +390,7 @@ final class LioReturnHotelModel {
         do {
             let changed = cachedHotel != nil || cachedReadFailed
             try store.clear()
+            mutationGeneration &+= 1
             cachedHotel = nil
             cachedReadFailed = false
             if changed { revision += 1 }

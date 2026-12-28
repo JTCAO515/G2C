@@ -160,7 +160,20 @@ struct LioMotionPortraitTests {
         #expect(LioMotionPortraitMetrics.breathPeakOpacity > LioMotionPortraitMetrics.breathRestingOpacity)
 
         #expect(!LioMotionPortraitMetrics.showsActiveRing(for: .idle))
-        for active in [LioMotionPortraitState.listening, .thinking, .searching, .speaking] {
+        #expect(LioMotionPortraitMetrics.showsActiveRing(for: .listening))
+        // WS-5 P0: `.listening` and `isTyping == true` must NEVER run `repeatForever` breathing ring animation.
+        #expect(!LioMotionPortraitMetrics.shouldAnimateBreathingRing(
+            state: .listening,
+            reduceMotion: false,
+            isSceneActive: true,
+            settingsOpen: false,
+            sessionSuspended: false,
+            isChatTabVisible: true,
+            isOnScreen: true,
+            isOccluded: false,
+            isTyping: false
+        ))
+        for active in [LioMotionPortraitState.thinking, .searching, .speaking] {
             #expect(LioMotionPortraitMetrics.showsActiveRing(for: active))
             #expect(LioMotionPortraitMetrics.shouldAnimateBreathingRing(
                 state: active,
@@ -170,7 +183,19 @@ struct LioMotionPortraitTests {
                 sessionSuspended: false,
                 isChatTabVisible: true,
                 isOnScreen: true,
-                isOccluded: false
+                isOccluded: false,
+                isTyping: false
+            ))
+            #expect(!LioMotionPortraitMetrics.shouldAnimateBreathingRing(
+                state: active,
+                reduceMotion: false,
+                isSceneActive: true,
+                settingsOpen: false,
+                sessionSuspended: false,
+                isChatTabVisible: true,
+                isOnScreen: true,
+                isOccluded: false,
+                isTyping: true
             ))
         }
 
@@ -276,22 +301,28 @@ struct LioMotionPortraitTests {
         #expect(controller.createdPlayerCount == 0)
         #expect(!controller.isUsingVideo)
 
-        // Focused composer with no active server turn enters .listening and PLAYS even while isTyping == true!
+        // WS-5 P0: Focused composer enters `.listening` on 2 pre-decoded static frames — ZERO AVPlayer creation or video decoding!
         controller.update(state: .listening, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: true)
-        #expect(controller.createdPlayerCount == 1)
-        #expect(players.count == 1)
-        let first = players[0]
-        #expect(first.isMuted && first.isPlaying && first.currentState == .listening)
-        #expect(controller.isUsingVideo && controller.showsVideoLayer)
+        #expect(controller.displayedState == .listening)
+        #expect(controller.createdPlayerCount == 0)
+        #expect(controller.player == nil)
+        #expect(!controller.isUsingVideo && !controller.showsVideoLayer)
 
-        // Transitioning through all 4 animated states (.listening -> .thinking -> .searching -> .speaking)
-        // reuses the single warm muted player; redundant same-state updates do not reload.
+        // Even with hardware keyboard (`isTyping: false`), `.listening` stays on static pre-decoded frames (0 AVPlayer).
+        controller.update(state: .listening, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: false)
+        #expect(controller.createdPlayerCount == 0)
+        #expect(!controller.isUsingVideo && !controller.showsVideoLayer)
+
+        // Leaving input mode into active server turns (`.thinking` -> `.searching` -> `.speaking`)
+        // creates and reuses the single warm muted player; redundant same-state updates do not reload.
         for state in [LioMotionPortraitState.thinking, .searching, .speaking, .speaking] {
             controller.update(state: state, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false)
         }
         #expect(controller.createdPlayerCount == 1)
+        #expect(players.count == 1)
+        let first = players[0]
         #expect(first.isMuted && first.isPlaying && first.currentState == .speaking)
-        #expect(first.loadCount == 4)
+        #expect(first.loadCount == 3)
         #expect(controller.isUsingVideo && controller.showsVideoLayer)
 
         // Modal sheet / pushed navigation occlusion pauses WITHOUT destroying AVPlayer, then resumes cleanly.
@@ -299,7 +330,7 @@ struct LioMotionPortraitTests {
         #expect(controller.player === first)
         #expect(!first.isPlaying && !controller.isUsingVideo && !controller.showsVideoLayer && first.releaseCount == 0)
         controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isOccluded: false)
-        #expect(controller.createdPlayerCount == 1 && first.isPlaying && controller.showsVideoLayer && first.loadCount == 4)
+        #expect(controller.createdPlayerCount == 1 && first.isPlaying && controller.showsVideoLayer && first.loadCount == 3)
 
         // Leaving Chat tab or going off-screen pauses WITHOUT destroying/recreating AVPlayer.
         controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isChatTabVisible: false, isOnScreen: false)
@@ -308,12 +339,18 @@ struct LioMotionPortraitTests {
 
         // Returning to Chat tab resumes the exact same player without reloading or recreating.
         controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isChatTabVisible: true, isOnScreen: true)
-        #expect(controller.createdPlayerCount == 1 && controller.player === first && first.isPlaying && controller.isUsingVideo && first.loadCount == 4)
+        #expect(controller.createdPlayerCount == 1 && controller.player === first && first.isPlaying && controller.isUsingVideo && first.loadCount == 3)
 
         // Typing while speaking pauses on static still frame without destroying player, then resumes cleanly.
         controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: true)
         #expect(controller.player === first && !first.isPlaying && !controller.isUsingVideo && first.releaseCount == 0)
         controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: false)
+        #expect(controller.createdPlayerCount == 1 && first.isPlaying && controller.isUsingVideo)
+
+        // Entering `.listening` from an active warm player pauses immediately without playing video, then resumes on `.thinking`.
+        controller.update(state: .listening, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: true)
+        #expect(controller.player === first && !first.isPlaying && !controller.isUsingVideo && first.releaseCount == 0)
+        controller.update(state: .thinking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: false)
         #expect(controller.createdPlayerCount == 1 && first.isPlaying && controller.isUsingVideo)
 
         // Returning to idle pauses on static still frame without destroying player.
@@ -339,10 +376,10 @@ struct LioMotionPortraitTests {
         #expect(controller.player == nil && third.releaseCount == 1)
 
         // Switching to Reduce Motion while playing stops and releases.
-        controller.update(state: .listening, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: true)
+        controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false)
         let fourth = players[3]
         #expect(fourth.isPlaying)
-        controller.update(state: .listening, enabled: true, reduceMotion: true, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: true)
+        controller.update(state: .speaking, enabled: true, reduceMotion: true, isSceneActive: true, settingsOpen: false, sessionSuspended: false)
         #expect(controller.player == nil && fourth.releaseCount == 1 && !controller.isUsingVideo)
     }
 
@@ -391,32 +428,32 @@ struct LioMotionPortraitTests {
         )
 
         // 1. Newly loaded clip is not ready yet: controller uses video slot but hides layer until ready.
-        controller.update(state: .listening, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false, isTyping: true)
+        controller.update(state: .thinking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false)
         #expect(players.count == 1)
         let first = players[0]
-        let listeningGen = first.loadGeneration
+        let firstGen = first.loadGeneration
         #expect(controller.isUsingVideo)
         #expect(!controller.isVideoReadyForDisplay)
         #expect(!controller.showsVideoLayer)
 
         // 2. Async readiness resolves for the active generation -> showsVideoLayer turns true.
-        first.completeAsyncReadiness(forGeneration: listeningGen, ready: true)
+        first.completeAsyncReadiness(forGeneration: firstGen, ready: true)
         #expect(controller.isVideoReadyForDisplay)
         #expect(controller.showsVideoLayer)
 
         // 3. Switching state resets readiness immediately; stale generation callback is ignored.
-        controller.update(state: .thinking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false)
-        let thinkingGen = first.loadGeneration
-        #expect(thinkingGen > listeningGen)
+        controller.update(state: .speaking, enabled: true, reduceMotion: false, isSceneActive: true, settingsOpen: false, sessionSuspended: false)
+        let secondGen = first.loadGeneration
+        #expect(secondGen > firstGen)
         #expect(controller.isUsingVideo)
         #expect(!controller.isVideoReadyForDisplay)
         #expect(!controller.showsVideoLayer)
 
-        first.completeAsyncReadiness(forGeneration: listeningGen, ready: true)
+        first.completeAsyncReadiness(forGeneration: firstGen, ready: true)
         #expect(!controller.isVideoReadyForDisplay)
         #expect(!controller.showsVideoLayer)
 
-        first.completeAsyncReadiness(forGeneration: thinkingGen, ready: true)
+        first.completeAsyncReadiness(forGeneration: secondGen, ready: true)
         #expect(controller.isVideoReadyForDisplay)
         #expect(controller.showsVideoLayer)
 

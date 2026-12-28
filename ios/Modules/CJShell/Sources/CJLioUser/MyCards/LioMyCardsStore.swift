@@ -437,16 +437,23 @@ enum LioMyCardsError: Error, Equatable, Sendable {
         return encoder
     }
 
-    private static var decoder: JSONDecoder {
+    private nonisolated static var decoder: JSONDecoder {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         return decoder
     }
 
+    var current: Bool { isCurrent() }
+
     /// Missing file returns empty. When `requiresReadableArchive` is true, corrupt or newer files throw so callers
     /// never silently overwrite unreadable saved cards.
     func load(requiresReadableArchive: Bool = false) throws -> LioMyCardsArchive {
         guard isCurrent() else { throw CancellationError() }
+        return try Self.readFromDisk(in: directory, requiresReadableArchive: requiresReadableArchive)
+    }
+
+    nonisolated static func readFromDisk(in directory: URL, requiresReadableArchive: Bool = false) throws -> LioMyCardsArchive {
+        let file = directory.appendingPathComponent(Self.fileName)
         try Self.validateDirectoryURL(directory)
         let parent = directory.deletingLastPathComponent()
         guard try Self.validateExistingEntry(at: parent, expectedType: S_IFDIR),
@@ -627,7 +634,7 @@ enum LioMyCardsError: Error, Equatable, Sendable {
                 && name.dropFirst(5).allSatisfy(\.isHexDigit))
     }
 
-    private static func validateDirectoryURL(_ url: URL) throws {
+    private nonisolated static func validateDirectoryURL(_ url: URL) throws {
         guard url.isFileURL else { throw LioMyCardsError.invalidStoragePath }
         let path = url.path
         guard path.hasPrefix("/"), !path.contains("\0") else {
@@ -647,7 +654,7 @@ enum LioMyCardsError: Error, Equatable, Sendable {
         }
     }
 
-    private static func validateExistingEntry(at url: URL, expectedType: mode_t) throws -> Bool {
+    private nonisolated static func validateExistingEntry(at url: URL, expectedType: mode_t) throws -> Bool {
         var entry = stat()
         if lstat(url.path, &entry) == 0 {
             guard (entry.st_mode & S_IFMT) == expectedType, entry.st_uid == getuid() else {
@@ -752,7 +759,7 @@ enum LioMyCardsError: Error, Equatable, Sendable {
         }
     }
 
-    private static func readAll(from fd: Int32) throws -> Data {
+    private nonisolated static func readAll(from fd: Int32) throws -> Data {
         var data = Data()
         var buffer = [UInt8](repeating: 0, count: 65_536)
         while true {
@@ -839,6 +846,7 @@ extension EnvironmentValues {
     private(set) var hotelStore: LioReturnHotelStore?
     private(set) var ownerKey: String?
     private(set) var currentCity: String?
+    @ObservationIgnored private var mutationGeneration: UInt64 = 0
 
     var hasStore: Bool { store != nil }
     var visibleHotel: LioMyCardHotelProjection? { cityMismatch ? nil : hotel }
@@ -855,16 +863,22 @@ extension EnvironmentValues {
         let nextKey = sources?.ownerKey
         let nextDirectory = sources?.store?.directory.standardizedFileURL
         let previousDirectory = store?.directory.standardizedFileURL
+        let nextHotelDirectory = sources?.hotelStore?.directory.standardizedFileURL
+        let previousHotelDirectory = hotelStore?.directory.standardizedFileURL
+        let nextCity = sources?.currentCity
         if nextKey != ownerKey || nextDirectory != previousDirectory || sources == nil {
             resetContents()
+        } else if nextHotelDirectory != previousHotelDirectory || nextCity != currentCity {
+            mutationGeneration &+= 1
         }
         store = sources?.store
         hotelStore = sources?.hotelStore
         ownerKey = nextKey
-        currentCity = sources?.currentCity
+        currentCity = nextCity
     }
 
     func reload() {
+        mutationGeneration &+= 1
         guard let store else {
             resetContents()
             return
@@ -907,7 +921,100 @@ extension EnvironmentValues {
         loaded = true
     }
 
+    /// Off-main-actor reload for Me tab appear & async refreshes, preventing synchronous POSIX/JSON disk I/O
+    /// on the first frame while fencing stale reads against account switches or concurrent writes.
+    func reloadAsync() async {
+        guard let store else {
+            resetContents()
+            return
+        }
+        guard store.current else {
+            resetContents()
+            return
+        }
+        let activeOwner = ownerKey
+        let activeDirectory = store.directory.standardizedFileURL
+        let activeHotelDirectoryURL = hotelStore?.current == true ? hotelStore?.directory : nil
+        let activeHotelStandardized = activeHotelDirectoryURL?.standardizedFileURL
+        let activeCity = currentCity
+        let startGeneration = mutationGeneration
+
+        struct DiskPayload: Sendable {
+            let archive: Result<LioMyCardsArchive, any Error>
+            let hotel: Result<LioStayHotel?, any Error>?
+        }
+
+        let payload: DiskPayload = await Task.detached(priority: .userInitiated) {
+            let archiveResult = Result {
+                try LioMyCardsStore.readFromDisk(in: activeDirectory, requiresReadableArchive: true)
+            }
+            let hotelResult: Result<LioStayHotel?, any Error>? = activeHotelDirectoryURL.map { dir in
+                Result { try LioReturnHotelStore.readFromDisk(in: dir, requiresReadableArchive: true) }
+            }
+            return DiskPayload(archive: archiveResult, hotel: hotelResult)
+        }.value
+
+        guard !Task.isCancelled,
+              mutationGeneration == startGeneration,
+              ownerKey == activeOwner,
+              currentCity == activeCity,
+              self.store?.directory.standardizedFileURL == activeDirectory,
+              self.store?.current == true,
+              (self.hotelStore?.current == true ? self.hotelStore?.directory.standardizedFileURL : nil) == activeHotelStandardized else {
+            return
+        }
+
+        switch payload.archive {
+        case .success(let loadedArchive):
+            archive = loadedArchive
+            readFailed = false
+            saveFailed = false
+        case .failure(is CancellationError):
+            resetContents()
+            return
+        case .failure:
+            archive = LioMyCardsArchive()
+            readFailed = true
+        }
+
+        if let hotelResult = payload.hotel {
+            guard self.hotelStore?.current == true else {
+                resetContents()
+                return
+            }
+            switch hotelResult {
+            case .success(let savedHotel):
+                if let activeHotelDirectoryURL {
+                    LioTravelProfileStore.shared.didReadHotel(savedHotel, directory: activeHotelDirectoryURL)
+                }
+                if let savedHotel {
+                    let projection = LioMyCardHotelProjection(hotel: savedHotel)
+                    hotel = projection
+                    hotelReadFailed = false
+                    cityMismatch = projection.map { !$0.matches(currentCity: activeCity) } ?? false
+                } else {
+                    hotel = nil
+                    hotelReadFailed = false
+                    cityMismatch = false
+                }
+            case .failure(is CancellationError):
+                resetContents()
+                return
+            case .failure:
+                hotel = nil
+                hotelReadFailed = true
+                cityMismatch = false
+            }
+        } else {
+            hotel = nil
+            hotelReadFailed = false
+            cityMismatch = false
+        }
+        loaded = true
+    }
+
     func clearMemoryState() {
+        mutationGeneration &+= 1
         resetContents()
         store = nil
         hotelStore = nil
@@ -923,6 +1030,7 @@ extension EnvironmentValues {
         }
         do {
             let next = try store.upsertPhrase(card)
+            mutationGeneration &+= 1
             archive = next
             saveFailed = false
             return true
@@ -943,6 +1051,7 @@ extension EnvironmentValues {
         }
         do {
             let next = try store.deletePhrase(id: id)
+            mutationGeneration &+= 1
             archive = next
             saveFailed = false
             return true
@@ -963,6 +1072,7 @@ extension EnvironmentValues {
         }
         do {
             let next = try store.upsertAllergy(card)
+            mutationGeneration &+= 1
             archive = next
             saveFailed = false
             return true
@@ -983,6 +1093,7 @@ extension EnvironmentValues {
         }
         do {
             let next = try store.deleteAllergy(id: id)
+            mutationGeneration &+= 1
             archive = next
             saveFailed = false
             return true
@@ -1003,6 +1114,7 @@ extension EnvironmentValues {
         }
         do {
             try store.clear()
+            mutationGeneration &+= 1
             archive = LioMyCardsArchive()
             readFailed = false
             saveFailed = false
@@ -1017,6 +1129,7 @@ extension EnvironmentValues {
     }
 
     private func resetContents() {
+        mutationGeneration &+= 1
         archive = LioMyCardsArchive()
         hotel = nil
         cityMismatch = false

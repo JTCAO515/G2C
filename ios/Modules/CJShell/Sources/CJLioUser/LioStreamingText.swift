@@ -81,6 +81,7 @@ struct LioStreamingText: View {
     @State private var paintTime = ContinuousClock.now
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(LioRouter.self) private var router: LioRouter?
 
     private struct Birth {
         let range: Range<Int>
@@ -106,7 +107,10 @@ struct LioStreamingText: View {
     private var activeSource: String {
         streaming && animate ? throttle.displayedText : source
     }
-    private var visible: Bool { onScreen && scenePhase == .active && presentationActive }
+    private var isChatTabVisible: Bool {
+        (router?.tab ?? .chat) == .chat
+    }
+    private var visible: Bool { onScreen && scenePhase == .active && presentationActive && isChatTabVisible }
     private var sourceChanged: Bool {
         guard let parsedSource else { return true }
         return !activeSource.utf8.elementsEqual(parsedSource.utf8)
@@ -196,6 +200,7 @@ struct LioStreamingText: View {
         }
         .onChange(of: scenePhase) { _, _ in resumeIfVisible() }
         .onChange(of: presentationActive) { _, _ in resumeIfVisible() }
+        .onChange(of: isChatTabVisible) { _, _ in resumeIfVisible() }
         .onChange(of: reduceMotion) { _, reduceMotion in if reduceMotion { births = [] } }
         .onChange(of: layoutRevision) { _, _ in onLayout() }
     }
