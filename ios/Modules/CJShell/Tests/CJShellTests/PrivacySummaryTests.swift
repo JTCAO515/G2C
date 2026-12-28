@@ -157,4 +157,25 @@ struct PrivacySummaryTests {
             }
         }
     }
+
+    @Test func privacySummaryChoicesDoNotLeakEnglishNavigationPathsInFiveNewLanguages() throws {
+        let paths = LioPrivacyPaths(
+            rebuilt: true,
+            hasAIConsent: true,
+            memoryConsentEnabled: true,
+            canDeleteMemory: true,
+            canDeleteAccount: true
+        )
+        let fiveNew: [ShellLanguage] = [.french, .japanese, .russian, .spanish, .korean]
+        for language in fiveNew {
+            let choices = try #require(
+                PrivacySummary.paragraphs(language, lioPaths: paths).first { $0.id == "choices" }?.text
+            )
+            #expect(!choices.contains("Ask Lio → Settings"), "\(language.rawValue) leaked EN settings path: \(choices)")
+            #expect(!choices.contains("Privacy and data"), "\(language.rawValue) leaked EN privacy path: \(choices)")
+            #expect(!choices.contains("What Lio knows about you"), "\(language.rawValue) leaked EN memory path: \(choices)")
+            #expect(!choices.contains("→ Account"), "\(language.rawValue) leaked EN account path: \(choices)")
+            #expect(choices.contains("hello@go2china.space"))
+        }
+    }
 }

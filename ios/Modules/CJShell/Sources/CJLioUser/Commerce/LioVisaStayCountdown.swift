@@ -21,32 +21,192 @@ enum LioVisaStayPolicy: String, CaseIterable, Identifiable, Sendable {
     func title(_ language: LioLanguage) -> String {
         switch self {
         case .visaFree30:
-            language.text("30-day visa-free", "30 天免签")
+            LioShowCardI18n.text(
+                language,
+                en: "30-day visa-free",
+                zh: "30 天免签",
+                fr: "Sans visa 30 jours",
+                ja: "30日間ビザ免除",
+                ru: "Без визы 30 дней",
+                es: "Sin visado 30 días",
+                ko: "30일 무비자"
+            )
         case .transit240h:
-            language.text("240h transit (10 days)", "240 小时过境免签")
+            LioShowCardI18n.text(
+                language,
+                en: "240h transit (10 days)",
+                zh: "240 小时过境免签",
+                fr: "Transit 240 h (10 jours)",
+                ja: "240時間トランジット免除（10日間）",
+                ru: "Транзит 240 ч (10 дней)",
+                es: "Tránsito 240 h (10 días)",
+                ko: "240시간 환승 무비자(10일)"
+            )
         case .visaFree15:
-            language.text("15-day visa-free", "15 天免签")
+            LioShowCardI18n.text(
+                language,
+                en: "15-day visa-free",
+                zh: "15 天免签",
+                fr: "Sans visa 15 jours",
+                ja: "15日間ビザ免除",
+                ru: "Без визы 15 дней",
+                es: "Sin visado 15 días",
+                ko: "15일 무비자"
+            )
         }
     }
 
     func detail(_ language: LioLanguage) -> String {
         switch self {
         case .visaFree30:
-            language.text(
-                "Conservative count: arrival day is Day 1, up to 30 calendar days.",
-                "按保守口径计：入境当日算第 1 天，最长停留 30 天。"
+            LioShowCardI18n.text(
+                language,
+                en: "Conservative count: arrival day is Day 1, up to 30 calendar days.",
+                zh: "按保守口径计：入境当日算第 1 天，最长停留 30 天。",
+                fr: "Décompte prudent : le jour d'entrée compte comme jour 1, jusqu'à 30 jours calendaires.",
+                ja: "安全側の計算：入国当日を1日目とし、最長30日間です。",
+                ru: "Осторожный расчёт: день въезда считается 1-м днём, до 30 календарных дней.",
+                es: "Cálculo prudente: el día de entrada cuenta como día 1, hasta 30 días naturales.",
+                ko: "보수적 계산 기준: 입국 당일을 1일째로 계산하며 최대 30일입니다."
             )
         case .transit240h:
-            language.text(
-                "Conservative 10-day count. Always verify the exact date stamped in your passport by immigration.",
-                "按保守 10 天口径计算；务必以边检护照印章上的准予停留截止日期为准。"
+            LioShowCardI18n.text(
+                language,
+                en: "Conservative 10-day count. Always verify the exact date stamped in your passport by immigration.",
+                zh: "按保守 10 天口径计算；务必以边检护照印章上的准予停留截止日期为准。",
+                fr: "Décompte prudent de 10 jours. Vérifiez toujours la date exacte tamponnée dans votre passeport par l'immigration.",
+                ja: "安全側の10日間で計算しています。必ず入国審査でパスポートに押印された滞在期限をご確認ください。",
+                ru: "Осторожный расчёт на 10 дней. Всегда сверяйтесь с точной датой в штампе пограничного контроля в паспорте.",
+                es: "Cálculo prudente de 10 días. Compruebe siempre la fecha exacta sellada en su pasaporte por inmigración.",
+                ko: "보수적 10일 기준 계산입니다. 반드시 출입국 심사 시 여권에 찍힌 정확한 체류 만료일을 확인하세요."
             )
         case .visaFree15:
-            language.text(
-                "Conservative count: arrival day is Day 1, up to 15 calendar days.",
-                "按保守口径计：入境当日算第 1 天，最长停留 15 天。"
+            LioShowCardI18n.text(
+                language,
+                en: "Conservative count: arrival day is Day 1, up to 15 calendar days.",
+                zh: "按保守口径计：入境当日算第 1 天，最长停留 15 天。",
+                fr: "Décompte prudent : le jour d'entrée compte comme jour 1, jusqu'à 15 jours calendaires.",
+                ja: "安全側の計算：入国当日を1日目とし、最長15日間です。",
+                ru: "Осторожный расчёт: день въезда считается 1-м днём, до 15 календарных дней.",
+                es: "Cálculo prudente: el día de entrada cuenta como día 1, hasta 15 días naturales.",
+                ko: "보수적 계산 기준: 입국 당일을 1일째로 계산하며 최대 15일입니다."
             )
         }
+    }
+}
+
+/// Seven-language UI labels and passport-stamp disclaimer for the visa/240h stay timer (cross-platform testable).
+enum LioVisaStayCopy {
+    static func cardTitle(_ language: LioLanguage) -> String {
+        LioShowCardI18n.text(
+            language,
+            en: "Visa-free / 240h stay timer",
+            zh: "免签 / 240h 停留倒计时",
+            fr: "Compteur sans visa / 240 h",
+            ja: "ビザ免除・240時間滞在タイマー",
+            ru: "Таймер безвизового пребывания / 240 ч",
+            es: "Contador sin visado / 240 h",
+            ko: "무비자 / 240시간 체류 타이머"
+        )
+    }
+
+    static func tapToSet(_ language: LioLanguage) -> String {
+        LioShowCardI18n.text(
+            language,
+            en: "Tap to set entry date & policy",
+            zh: "点开设置入境日期与政策",
+            fr: "Appuyez pour définir la date d'entrée et la règle",
+            ja: "タップして入国日と制度を設定",
+            ru: "Нажмите, чтобы указать дату въезда и правило",
+            es: "Toque para fijar fecha de entrada y norma",
+            ko: "탭하여 입국일과 제도 설정"
+        )
+    }
+
+    static func stayPolicy(_ language: LioLanguage) -> String {
+        LioShowCardI18n.text(
+            language,
+            en: "Stay policy",
+            zh: "停留政策",
+            fr: "Règle de séjour",
+            ja: "滞在制度",
+            ru: "Правило пребывания",
+            es: "Norma de estancia",
+            ko: "체류 제도"
+        )
+    }
+
+    static func entryDate(_ language: LioLanguage) -> String {
+        LioShowCardI18n.text(
+            language,
+            en: "Entry date",
+            zh: "入境日期",
+            fr: "Date d'entrée",
+            ja: "入国日",
+            ru: "Дата въезда",
+            es: "Fecha de entrada",
+            ko: "입국일"
+        )
+    }
+
+    static func latestAllowedExit(_ language: LioLanguage) -> String {
+        LioShowCardI18n.text(
+            language,
+            en: "Latest allowed exit",
+            zh: "最晚离境日",
+            fr: "Sortie au plus tard le",
+            ja: "最終出国期限",
+            ru: "Крайний срок выезда",
+            es: "Salida máxima permitida",
+            ko: "최종 출국 기한"
+        )
+    }
+
+    static func clearSavedEntryDate(_ language: LioLanguage) -> String {
+        LioShowCardI18n.text(
+            language,
+            en: "Clear saved entry date",
+            zh: "清除入境日期",
+            fr: "Effacer la date d'entrée",
+            ja: "保存した入国日を消去",
+            ru: "Очистить дату въезда",
+            es: "Borrar fecha de entrada",
+            ko: "저장된 입국일 지우기"
+        )
+    }
+
+    static func onDeviceDisclaimer(_ language: LioLanguage) -> String {
+        LioShowCardI18n.text(
+            language,
+            en: "Stored on this iPhone only. Always follow the official date stamped on your passport by immigration.",
+            zh: "仅保存在本机，不上传。具体离境期限请以边检护照印章及官方公告为准。",
+            fr: "Stocké uniquement sur cet iPhone. Fiez-vous toujours à la date officielle tamponnée sur votre passeport par l'immigration.",
+            ja: "この iPhone 内のみに保存されます。必ず入国審査でパスポートに押印された公式の期限に従ってください。",
+            ru: "Хранится только на этом iPhone. Всегда ориентируйтесь на официальную дату в штампе пограничного контроля в паспорте.",
+            es: "Guardado solo en este iPhone. Siga siempre la fecha oficial sellada en su pasaporte por inmigración.",
+            ko: "이 iPhone에만 저장되며 업로드되지 않습니다. 항상 출입국 심사 시 여권에 찍힌 공식 체류 기한을 따르세요."
+        )
+    }
+
+    static func russianDays(_ count: Int) -> String {
+        switch LioPluralCategory.integer(count, for: .russian) {
+        case .one: "\(count) день"
+        case .few: "\(count) дня"
+        default: "\(count) дней"
+        }
+    }
+
+    /// Russian genitive case after preposition `до` ("up to N days"): 1/21/31 -> "дня", all others -> "дней".
+    static func russianDaysGenitive(_ count: Int) -> String {
+        LioPluralCategory.integer(count, for: .russian) == .one ? "\(count) дня" : "\(count) дней"
+    }
+
+    static func frenchDays(_ count: Int) -> String {
+        LioPluralCategory.integer(count, for: .french) == .one ? "\(count) jour" : "\(count) jours"
+    }
+
+    static func spanishDays(_ count: Int) -> String {
+        LioPluralCategory.integer(count, for: .spanish) == .one ? "\(count) día" : "\(count) días"
     }
 }
 
@@ -105,37 +265,69 @@ struct LioVisaStayCountdownState: Equatable, Sendable {
         switch urgency {
         case .upcoming:
             let daysUntilEntry = Self.daysBetween(from: today, to: arrivalDay)
-            return language.text(
-                "Entry in \(daysUntilEntry)d · \(policy.maxStayDays)d limit",
-                "距入境 \(daysUntilEntry) 天 · 可停留 \(policy.maxStayDays) 天"
-            )
+            return switch language {
+            case .english: "Entry in \(daysUntilEntry)d · \(policy.maxStayDays)d limit"
+            case .chinese: "距入境 \(daysUntilEntry) 天 · 可停留 \(policy.maxStayDays) 天"
+            case .french: "Entrée dans \(LioVisaStayCopy.frenchDays(daysUntilEntry)) · max \(policy.maxStayDays) j"
+            case .japanese: "入国まであと\(daysUntilEntry)日 · 最長\(policy.maxStayDays)日"
+            case .russian: "Въезд через \(LioVisaStayCopy.russianDays(daysUntilEntry)) · лимит \(policy.maxStayDays) дн."
+            case .spanish: "Entrada en \(LioVisaStayCopy.spanishDays(daysUntilEntry)) · límite \(policy.maxStayDays) d"
+            case .korean: "입국까지 \(daysUntilEntry)일 · 최대 \(policy.maxStayDays)일"
+            }
         case .comfortable:
-            return language.text(
-                "\(remainingDays) days left to exit",
-                "距最晚离境还剩 \(remainingDays) 天"
-            )
+            return switch language {
+            case .english: "\(remainingDays) days left to exit"
+            case .chinese: "距最晚离境还剩 \(remainingDays) 天"
+            case .french: "\(LioVisaStayCopy.frenchDays(remainingDays)) avant sortie"
+            case .japanese: "出国期限まであと\(remainingDays)日"
+            case .russian: "До выезда: \(LioVisaStayCopy.russianDays(remainingDays))"
+            case .spanish: "Quedan \(LioVisaStayCopy.spanishDays(remainingDays)) para salir"
+            case .korean: "출국 기한까지 \(remainingDays)일 남음"
+            }
         case .warning:
-            return language.text(
-                "\(remainingDays) days left — plan exit",
-                "仅剩 \(remainingDays) 天 · 请确认离境"
-            )
+            return switch language {
+            case .english: "\(remainingDays) days left — plan exit"
+            case .chinese: "仅剩 \(remainingDays) 天 · 请确认离境"
+            case .french: "Plus que \(LioVisaStayCopy.frenchDays(remainingDays)) — préparez la sortie"
+            case .japanese: "残り\(remainingDays)日 · 出国予定を確認"
+            case .russian: "Осталось \(LioVisaStayCopy.russianDays(remainingDays)) — планируйте выезд"
+            case .spanish: "Quedan \(LioVisaStayCopy.spanishDays(remainingDays)) — prepare la salida"
+            case .korean: "\(remainingDays)일 남음 · 출국 일정을 확인하세요"
+            }
         case .critical:
             if remainingDays == 0 {
-                return language.text(
-                    "Last allowed day is today",
-                    "今天是最晚离境日"
+                return LioShowCardI18n.text(
+                    language,
+                    en: "Last allowed day is today",
+                    zh: "今天是最晚离境日",
+                    fr: "Dernier jour autorisé aujourd'hui",
+                    ja: "本日が最終出国日です",
+                    ru: "Сегодня последний разрешённый день",
+                    es: "Hoy es el último día permitido",
+                    ko: "오늘이 최종 출국 가능일입니다"
                 )
             }
-            return language.text(
-                "1 day left — exit by tomorrow",
-                "仅剩 1 天 · 须于明日离境"
+            return LioShowCardI18n.text(
+                language,
+                en: "1 day left — exit by tomorrow",
+                zh: "仅剩 1 天 · 须于明日离境",
+                fr: "Plus que 1 jour — sortie d'ici demain",
+                ja: "残り1日 · 明日までに出国してください",
+                ru: "Остался 1 день — выезд до завтра",
+                es: "Queda 1 día — salga antes de mañana",
+                ko: "1일 남음 · 내일까지 출국하세요"
             )
         case .overdue:
             let overdueDays = abs(remainingDays)
-            return language.text(
-                "Overdue by \(overdueDays)d — check immigration",
-                "已超期 \(overdueDays) 天 · 请立即确认出入境状态"
-            )
+            return switch language {
+            case .english: "Overdue by \(overdueDays)d — check immigration"
+            case .chinese: "已超期 \(overdueDays) 天 · 请立即确认出入境状态"
+            case .french: "Dépassé de \(LioVisaStayCopy.frenchDays(overdueDays)) — contactez l'immigration"
+            case .japanese: "\(overdueDays)日超過 · 直ちに出入国管理局へ確認してください"
+            case .russian: "Просрочено на \(LioVisaStayCopy.russianDays(overdueDays)) — обратитесь в миграционную службу"
+            case .spanish: "Excedido en \(LioVisaStayCopy.spanishDays(overdueDays)) — consulte a inmigración"
+            case .korean: "\(overdueDays)일 초과 · 즉시 출입국 당국에 확인하세요"
+            }
         }
     }
 
@@ -248,7 +440,7 @@ struct LioVisaStayCountdownCard: View {
                 .foregroundStyle(countdown == nil ? LioTheme.inkSecondary : urgencyTint)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(language.text("Visa-free / 240h stay timer", "免签 / 240h 停留倒计时"))
+                Text(LioVisaStayCopy.cardTitle(language))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(LioTheme.ink)
                     .fixedSize(horizontal: false, vertical: true)
@@ -259,7 +451,7 @@ struct LioVisaStayCountdownCard: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("lio.visa-stay.status")
                 } else {
-                    Text(language.text("Tap to set entry date & policy", "点开设置入境日期与政策"))
+                    Text(LioVisaStayCopy.tapToSet(language))
                         .font(.caption)
                         .foregroundStyle(LioTheme.inkSecondary)
                 }
@@ -270,7 +462,7 @@ struct LioVisaStayCountdownCard: View {
 
     private var expandedBody: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-            Picker(language.text("Stay policy", "停留政策"), selection: $policy) {
+            Picker(LioVisaStayCopy.stayPolicy(language), selection: $policy) {
                 ForEach(LioVisaStayPolicy.allCases) { option in
                     Text(option.title(language)).tag(option)
                 }
@@ -282,7 +474,7 @@ struct LioVisaStayCountdownCard: View {
             .accessibilityIdentifier("lio.visa-stay.policy")
 
             DatePicker(
-                language.text("Entry date", "入境日期"),
+                LioVisaStayCopy.entryDate(language),
                 selection: Binding(
                     get: { (arrivalDay ?? today).pickerDate() },
                     set: { picked in
@@ -293,13 +485,14 @@ struct LioVisaStayCountdownCard: View {
                 ),
                 displayedComponents: .date
             )
+            .environment(\.locale, language.locale)
             .frame(minHeight: 44)
             .accessibilityIdentifier("lio.visa-stay.entry-date")
 
             if let countdown {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
-                        Text(language.text("Latest allowed exit", "最晚离境日"))
+                        Text(LioVisaStayCopy.latestAllowedExit(language))
                             .font(.caption)
                             .foregroundStyle(LioTheme.inkSecondary)
                         Spacer()
@@ -320,17 +513,14 @@ struct LioVisaStayCountdownCard: View {
                     arrivalDay = nil
                     LioVisaStayCountdownStore.save(arrival: nil, policy: policy, defaults: defaults)
                 } label: {
-                    Text(language.text("Clear saved entry date", "清除入境日期"))
+                    Text(LioVisaStayCopy.clearSavedEntryDate(language))
                         .font(.caption.weight(.semibold))
                 }
                 .frame(minHeight: 44, alignment: .leading)
                 .accessibilityIdentifier("lio.visa-stay.clear")
             }
 
-            Text(language.text(
-                "Stored on this iPhone only. Always follow the official date stamped on your passport by immigration.",
-                "仅保存在本机，不上传。具体离境期限请以边检护照印章及官方公告为准。"
-            ))
+            Text(LioVisaStayCopy.onDeviceDisclaimer(language))
             .font(.caption2)
             .foregroundStyle(LioTheme.inkSecondary)
             .fixedSize(horizontal: false, vertical: true)

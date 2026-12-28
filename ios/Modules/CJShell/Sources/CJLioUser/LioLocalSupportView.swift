@@ -37,7 +37,7 @@ struct LioLocalSupportView: View {
     @State private var selectingNationality = false
     @State private var actionMessage: String?
 
-    private var title: String { language.text("Local Support", "本地协助") }
+    private var title: String { LioLocalSupportCopy.title(language) }
 
     var body: some View {
         ScrollView {
@@ -70,11 +70,11 @@ struct LioLocalSupportView: View {
                                           nationality: $nationality)
             }
         }
-        .alert(language.text("Local Support", "本地协助"), isPresented: Binding(
+        .alert(LioLocalSupportCopy.title(language), isPresented: Binding(
             get: { actionMessage != nil },
             set: { if !$0 { actionMessage = nil } }
         )) {
-            Button(language.text("OK", "好"), role: .cancel) {}
+            Button(LioLocalSupportCopy.ok(language), role: .cancel) {}
         } message: {
             Text(actionMessage ?? "")
         }
@@ -85,15 +85,15 @@ struct LioLocalSupportView: View {
             heading(title)
         }
         emergency(LocalSupportDirectory.emergencyContacts)
-        contacts(language.text("Help lines", "求助热线"), LocalSupportDirectory.helpContacts)
+        contacts(LioLocalSupportCopy.helpLines(language), LocalSupportDirectory.helpContacts)
         VStack(alignment: .leading, spacing: 10) {
-            heading(language.text("Show and find help", "出示与求助"))
+            heading(LioLocalSupportCopy.showAndFindHelp(language))
             helpCard
             NavigationLink {
                 LioAntiScamGuideView(language: language)
             } label: {
-                linkCard(language.text("Anti-scam & 110 cards", "防骗预警与拒绝卡"), symbol: "shield.lefthalf.filled",
-                         detail: language.text("Offline alerts, refusal & police cards", "离线防骗提醒、拒绝卡与 110 沟通卡"))
+                linkCard(LioAntiScamCopy.navigationTitle(language), symbol: "shield.lefthalf.filled",
+                         detail: LioLocalSupportCopy.antiScamDetail(language))
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("lio.support.antiscam")
@@ -103,8 +103,8 @@ struct LioLocalSupportView: View {
             NavigationLink {
                 LioConsulateDirectoryView(language: language)
             } label: {
-                linkCard(language.text("Consulates General", "总领馆"), symbol: "building.columns",
-                         detail: language.text("Find a consulate by city", "按城市查找总领馆"))
+                linkCard(LioLocalSupportCopy.consulatesGeneral(language), symbol: "building.columns",
+                         detail: LioLocalSupportCopy.consulatesDetail(language))
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("lio.support.consulates")
@@ -112,18 +112,18 @@ struct LioLocalSupportView: View {
         if let catalog = directory {
             embassySection(catalog.embassies)
         } else {
-            Text(language.text("Embassy contacts couldn’t be loaded.", "暂时无法显示使馆联系方式。"))
+            Text(LioLocalSupportCopy.embassyLoadFailed(language))
                 .foregroundStyle(LioTheme.inkSecondary)
         }
-        contacts(language.text("Consumer services", "消费者服务"), LocalSupportDirectory.consumerContacts)
+        contacts(LioLocalSupportCopy.consumerServices(language), LocalSupportDirectory.consumerContacts)
         if let draftStorage {
             LioLocalSupportDraftEditor(language: language, storage: draftStorage)
         }
         VStack(alignment: .leading, spacing: 6) {
             if let catalog = directory {
-                Text(language.text("Verified as of \(catalog.verifiedAt)", "信息核对至 \(catalog.verifiedAt)"))
+                Text(LioLocalSupportCopy.verifiedAsOf(catalog.verifiedAt, language))
             }
-            Text(language.text("Phone services and availability may change.", "电话服务和接听情况可能变化。"))
+            Text(LioLocalSupportCopy.availabilityMayChange(language))
         }
         .font(.footnote)
         .foregroundStyle(LioTheme.inkSecondary)
@@ -141,8 +141,8 @@ struct LioLocalSupportView: View {
         NavigationLink {
             LioShowCardHelpView(language: language)
         } label: {
-            linkCard(language.text("Show a Local", "给当地人看"), symbol: "text.bubble",
-                     detail: language.text("Large Chinese cards for asking for help", "大字中文求助卡"))
+            linkCard(LioLocalSupportCopy.showALocal(language), symbol: "text.bubble",
+                     detail: LioLocalSupportCopy.showALocalDetail(language))
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("lio.support.help-card")
@@ -155,8 +155,8 @@ struct LioLocalSupportView: View {
                                                    reverse: service.reverse)
             }
         } label: {
-            linkCard(language.text("Where Am I?", "我在哪"), symbol: "location",
-                     detail: language.text("Your current address in Chinese", "当前位置的中文地址"))
+            linkCard(LioLocalSupportCopy.whereAmI(language), symbol: "location",
+                     detail: LioLocalSupportCopy.whereAmIDetail(language))
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("lio.support.where-am-i")
@@ -188,7 +188,7 @@ struct LioLocalSupportView: View {
 
     private func emergency(_ contacts: [LocalSupportDirectory.Contact]) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            heading(language.text("Emergency numbers", "紧急报警"))
+            heading(LioLocalSupportCopy.emergencyNumbers(language))
             let buttons = ForEach(contacts) { contact in
                 Button {
                     dial(contact.phone)
@@ -212,7 +212,8 @@ struct LioLocalSupportView: View {
                             icon
                             name
                         }
-                        Text(contact.title.en).font(.subheadline)
+                        Text(language == .chinese ? contact.title.en : contact.title.localized(language))
+                            .font(.subheadline)
                         Text(contact.phone.number).font(.title2.monospacedDigit())
                     }
                     .padding(12)
@@ -263,7 +264,7 @@ struct LioLocalSupportView: View {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(language.text("Call", "拨打") + " " + contact.title.localized(language))
+                    .accessibilityLabel(LioLocalSupportCopy.callPrefix(language) + " " + contact.title.localized(language))
                     .accessibilityIdentifier("lio.support." + contact.id)
                 }
                 .padding(12)
@@ -275,18 +276,18 @@ struct LioLocalSupportView: View {
 
     private func embassySection(_ embassies: [LocalSupportDirectory.Embassy]) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            heading(language.text("My embassy", "我的使馆"))
+            heading(LioLocalSupportCopy.myEmbassy(language))
             let selection = embassies.first { $0.countryCode == nationality }
             if let selection {
                 LocalSupportEmbassyCard(language: language, embassy: selection, dial: dial, copy: copy)
             }
             if embassies.isEmpty {
-                Text(language.text("Embassy contacts are unavailable.", "使馆联系方式暂不可用。"))
+                Text(LioLocalSupportCopy.embassyUnavailable(language))
                     .foregroundStyle(LioTheme.inkSecondary)
             } else {
                 Button(selection == nil
-                       ? language.text("Choose your nationality", "选择你的国籍")
-                       : language.text("Change nationality", "更改国籍")) {
+                       ? LioLocalSupportCopy.chooseNationality(language)
+                       : LioLocalSupportCopy.changeNationality(language)) {
                     selectingNationality = true
                 }
                 .buttonStyle(LioSecondaryButtonStyle())
@@ -303,7 +304,7 @@ struct LioLocalSupportView: View {
     private func dial(_ phone: LocalSupportPhone) {
         openURL(phone.url) { accepted in
             if !accepted {
-                actionMessage = language.text("This device couldn’t open the phone dialler.", "此设备无法打开拨号界面。")
+                actionMessage = LioLocalSupportCopy.cannotOpenDialer(language)
             }
         }
     }
@@ -328,29 +329,28 @@ private struct LocalSupportEmbassyCard: View {
             }
             if let phone = embassy.phone {
                 Text(phone.number).monospacedDigit()
-                Button(language.text("Call embassy", "拨打使馆总机")) { dial(phone) }
+                Button(LioLocalSupportCopy.callEmbassy(language)) { dial(phone) }
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("lio.support.embassy.call")
             } else {
-                Text(language.text("An embassy switchboard number is unavailable.", "暂无使馆总机号码。"))
+                Text(LioLocalSupportCopy.switchboardUnavailable(language))
                     .foregroundStyle(LioTheme.inkSecondary)
             }
             if let phone = embassy.consularPhone {
-                Button(language.text("Call consular assistance", "拨打领事协助") + " " + phone.number) { dial(phone) }
+                Button(LioLocalSupportCopy.callConsular(language) + " " + phone.number) { dial(phone) }
                     .frame(minHeight: 44)
             }
             if let address = embassy.address {
-                Button(language.text("Copy address", "复制地址")) { copy(address.zh) }
+                Button(LioLocalSupportCopy.copyAddress(language)) { copy(address.zh) }
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("lio.support.embassy.copy-address")
-                Button(language.text("Open in Maps", "在地图中打开")) {
+                Button(LioLocalSupportCopy.openInMaps(language)) {
                     openInMaps(address: address.zh)
                 }
                 .frame(minHeight: 44)
                 .accessibilityIdentifier("lio.support.embassy.open-map")
                 if embassy.latitude == nil {
-                    Text(language.text("Maps searches by address. If you’re offline, you can copy it.",
-                                       "地图会按地址搜索。离线时可以复制地址。"))
+                    Text(LioLocalSupportCopy.mapsOfflineNote(language))
                         .font(.footnote)
                         .foregroundStyle(LioTheme.inkSecondary)
                 }
@@ -359,11 +359,11 @@ private struct LocalSupportEmbassyCard: View {
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-        .alert(language.text("Maps couldn’t open this address.", "地图无法打开此地址。"), isPresented: $mapUnavailable) {
+        .alert(LioLocalSupportCopy.mapsOpenFailed(language), isPresented: $mapUnavailable) {
             if let address = embassy.address {
-                Button(language.text("Copy address", "复制地址")) { copy(address.zh) }
+                Button(LioLocalSupportCopy.copyAddress(language)) { copy(address.zh) }
             }
-            Button(language.text("OK", "好"), role: .cancel) {}
+            Button(LioLocalSupportCopy.ok(language), role: .cancel) {}
         }
     }
 
@@ -409,7 +409,7 @@ private struct LocalSupportEmbassyPicker: View {
             List {
                 let matches = filtered
                 if matches.isEmpty {
-                    Text(language.text("No matching countries or regions", "未找到匹配的国家或地区"))
+                    Text(LioLocalSupportCopy.noMatchingCountries(language))
                         .foregroundStyle(LioTheme.ink)
                         .accessibilityIdentifier("lio.support.country-empty")
                 }
@@ -424,12 +424,12 @@ private struct LocalSupportEmbassyPicker: View {
                 }
             }
             .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always),
-                        prompt: language.text("Search countries", "搜索国家"))
-            .navigationTitle(language.text("Choose your nationality", "选择你的国籍"))
+                        prompt: LioLocalSupportCopy.searchCountries(language))
+            .navigationTitle(LioLocalSupportCopy.chooseNationality(language))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     // R1 (#2782): ink like the other sheets' Close; vermilion stays on the page's main action.
-                    Button(language.text("Close", "关闭")) { dismiss() }
+                    Button(LioLocalSupportCopy.close(language)) { dismiss() }
                         .tint(LioTheme.ink)
                 }
             }

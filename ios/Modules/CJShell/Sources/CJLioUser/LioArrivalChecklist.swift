@@ -20,24 +20,141 @@ enum LioArrivalStep: String, CaseIterable, Sendable, Identifiable {
 
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .entry: language.text("Before you land", "入境前准备")
-        case .payment: language.text("Set up mobile payment", "开通手机支付")
-        case .internet: language.text("Get online", "解决上网")
-        case .transfer: language.text("Leaving the airport", "出机场：接机或交通")
-        case .taxi: language.ride("Ride to your hotel", "打车去酒店")
-        case .emergency: language.text("Emergency help", "应急求助")
+        case .entry:
+            LioShowCardI18n.text(
+                language,
+                en: "Before you land",
+                zh: "入境前准备",
+                fr: "Avant l'atterrissage",
+                ja: "到着前の準備",
+                ru: "Перед прилётом",
+                es: "Antes de aterrizar",
+                ko: "입국 전 준비"
+            )
+        case .payment:
+            LioShowCardI18n.text(
+                language,
+                en: "Set up mobile payment",
+                zh: "开通手机支付",
+                fr: "Configurer le paiement mobile",
+                ja: "モバイル決済を設定",
+                ru: "Настроить мобильную оплату",
+                es: "Configurar pago móvil",
+                ko: "모바일 결제 설정"
+            )
+        case .internet:
+            LioShowCardI18n.text(
+                language,
+                en: "Get online",
+                zh: "解决上网",
+                fr: "Accéder à Internet",
+                ja: "通信手段を確保",
+                ru: "Подключиться к интернету",
+                es: "Conectarse a internet",
+                ko: "인터넷 연결"
+            )
+        case .transfer:
+            LioShowCardI18n.text(
+                language,
+                en: "Leaving the airport",
+                zh: "出机场：接机或交通",
+                fr: "Quitter l'aéroport",
+                ja: "空港からの移動",
+                ru: "Выезд из аэропорта",
+                es: "Salir del aeropuerto",
+                ko: "공항 이동"
+            )
+        case .taxi:
+            switch language {
+            case .english, .chinese: language.ride("Ride to your hotel", "打车去酒店")
+            case .french: "Trajet vers votre hôtel"
+            case .japanese: "ホテルへ移動"
+            case .russian: "Поездка в отель"
+            case .spanish: "Traslado al hotel"
+            case .korean: "호텔로 이동"
+            }
+        case .emergency:
+            LioShowCardI18n.text(
+                language,
+                en: "Emergency help",
+                zh: "应急求助",
+                fr: "Aide d'urgence",
+                ja: "緊急サポート",
+                ru: "Экстренная помощь",
+                es: "Ayuda de emergencia",
+                ko: "긴급 도움"
+            )
         }
     }
 
     func summary(_ language: LioLanguage) -> String {
         switch self {
-        case .entry: language.text("Visa-free or visa, and the official arrival card",
-                                   "免签还是签证，官方入境卡")
-        case .payment: language.text("Link your card to Alipay or Weixin Pay", "支付宝、微信绑定境外卡")
-        case .internet: language.text("Roaming, eSIM or a local SIM", "漫游、eSIM 或当地 SIM 卡")
-        case .transfer: language.text("Pre-booked pickup, taxi, bus or metro", "提前订接机，或打车、大巴、地铁")
-        case .taxi: language.text("Show the driver your hotel or open DiDi", "给司机看酒店地址，或用滴滴")
-        case .emergency: language.text("110, 120, your embassy, medical card", "110、120、使领馆、医疗卡")
+        case .entry:
+            LioShowCardI18n.text(
+                language,
+                en: "Visa-free or visa, and the official arrival card",
+                zh: "免签还是签证，官方入境卡",
+                fr: "Exemption ou visa et carte d'arrivée officielle",
+                ja: "ビザ要否と公式入国カード",
+                ru: "Безвизовый въезд или виза и официальная карта прибытия",
+                es: "Exención o visado y tarjeta oficial de llegada",
+                ko: "무비자·비자 여부 및 공식 입국신고서"
+            )
+        case .payment:
+            LioShowCardI18n.text(
+                language,
+                en: "Link your card to Alipay or Weixin Pay",
+                zh: "支付宝、微信绑定境外卡",
+                fr: "Associez votre carte à Alipay ou Weixin Pay",
+                ja: "Alipay・Weixin Pay に海外カードを登録",
+                ru: "Привяжите карту к Alipay или Weixin Pay",
+                es: "Vincule su tarjeta a Alipay o Weixin Pay",
+                ko: "Alipay 또는 Weixin Pay에 해외 카드 연결"
+            )
+        case .internet:
+            LioShowCardI18n.text(
+                language,
+                en: "Roaming, eSIM or a local SIM",
+                zh: "漫游、eSIM 或当地 SIM 卡",
+                fr: "Itinérance, eSIM ou carte SIM locale",
+                ja: "ローミング、eSIM、または現地 SIM",
+                ru: "Роуминг, eSIM или местная SIM-карта",
+                es: "Itinerancia, eSIM o SIM local",
+                ko: "로밍, eSIM 또는 현지 SIM"
+            )
+        case .transfer:
+            LioShowCardI18n.text(
+                language,
+                en: "Pre-booked pickup, taxi, bus or metro",
+                zh: "提前订接机，或打车、大巴、地铁",
+                fr: "Transfert réservé, taxi, bus ou métro",
+                ja: "予約送迎、タクシー、バス、地下鉄",
+                ru: "Заранее заказанный трансфер, такси, автобус или метро",
+                es: "Traslado reservado, taxi, autobús o metro",
+                ko: "사전 예약 픽업, 택시, 버스 또는 지하철"
+            )
+        case .taxi:
+            LioShowCardI18n.text(
+                language,
+                en: "Show the driver your hotel or open DiDi",
+                zh: "给司机看酒店地址，或用滴滴",
+                fr: "Montrez l'hôtel au chauffeur ou ouvrez DiDi",
+                ja: "運転手にホテルを見せるか DiDi を開く",
+                ru: "Покажите водителю адрес отеля или откройте DiDi",
+                es: "Muestre el hotel al conductor o abra DiDi",
+                ko: "기사님께 호텔 주소를 보여주거나 DiDi 열기"
+            )
+        case .emergency:
+            LioShowCardI18n.text(
+                language,
+                en: "110, 120, your embassy, medical card",
+                zh: "110、120、使领馆、医疗卡",
+                fr: "110, 120, votre ambassade, fiche médicale",
+                ja: "110、120、大使館、医療カード",
+                ru: "110, 120, ваше посольство, медкарта",
+                es: "110, 120, su embajada, ficha médica",
+                ko: "110, 120, 대사관, 의료 카드"
+            )
         }
     }
 }
@@ -126,29 +243,91 @@ enum LioArrivalInternetOption: String, CaseIterable, Sendable, Identifiable {
 
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .roaming: language.text("Roaming on your own number", "用自己号码漫游")
-        case .esim: language.text("Travel eSIM", "旅行 eSIM")
-        case .localSIM: language.text("Chinese SIM card", "中国本地 SIM 卡")
+        case .roaming:
+            LioShowCardI18n.text(
+                language,
+                en: "Roaming on your own number",
+                zh: "用自己号码漫游",
+                fr: "Itinérance avec votre numéro",
+                ja: "ご自身の番号でローミング",
+                ru: "Роуминг со своим номером",
+                es: "Itinerancia con su propio número",
+                ko: "기존 번호 로밍 사용"
+            )
+        case .esim:
+            LioShowCardI18n.text(
+                language,
+                en: "Travel eSIM",
+                zh: "旅行 eSIM",
+                fr: "eSIM de voyage",
+                ja: "旅行用 eSIM",
+                ru: "Туристическая eSIM",
+                es: "eSIM de viaje",
+                ko: "여행용 eSIM"
+            )
+        case .localSIM:
+            LioShowCardI18n.text(
+                language,
+                en: "Chinese SIM card",
+                zh: "中国本地 SIM 卡",
+                fr: "Carte SIM locale chinoise",
+                ja: "中国現地の SIM カード",
+                ru: "Китайская SIM-карта",
+                es: "Tarjeta SIM local china",
+                ko: "중국 현지 SIM 카드"
+            )
         }
     }
 
     func detail(_ language: LioLanguage) -> String {
         switch self {
         case .roaming:
-            language.text("Simplest: nothing to install and you keep your number for bank and app codes. Ask your carrier about China roaming prices before you fly.",
-                          "最省事：不用另装，自己的号码照常收银行和 App 验证码。出发前向你的运营商问清中国漫游资费。")
+            LioShowCardI18n.text(
+                language,
+                en: "Simplest: nothing to install and you keep your number for bank and app codes. Ask your carrier about China roaming prices before you fly.",
+                zh: "最省事：不用另装，自己的号码照常收银行和 App 验证码。出发前向你的运营商问清中国漫游资费。",
+                fr: "Le plus simple : rien à installer et vous gardez votre numéro pour les codes bancaires et d'applications. Vérifiez les tarifs d'itinérance en Chine auprès de votre opérateur avant le départ.",
+                ja: "最も手軽です。設定不要で、銀行やアプリの認証コードをそのまま受け取れます。出発前に通信会社へ中国ローミング料金を確認してください。",
+                ru: "Самый простой вариант: ничего не нужно устанавливать, а ваш номер продолжит принимать коды от банков и приложений. Перед вылетом уточните у оператора тарифы на роуминг в Китае.",
+                es: "Lo más sencillo: no hace falta instalar nada y conserva su número para códigos bancarios y de aplicaciones. Consulte a su operador las tarifas de itinerancia en China antes de volar.",
+                ko: "가장 간편합니다. 별도 설치 없이 기존 번호로 은행 및 앱 인증 문자를 받을 수 있습니다. 출발 전 통신사에 중국 로밍 요금을 확인하세요."
+            )
         case .esim:
-            language.text("Check that your phone supports eSIM and is not locked to one carrier. Buy from a seller you trust and install it before you fly, while you still have Wi-Fi.",
-                          "先确认手机支持 eSIM、没有锁网。从你信任的渠道购买，出发前在有 Wi-Fi 时装好。")
+            LioShowCardI18n.text(
+                language,
+                en: "Check that your phone supports eSIM and is not locked to one carrier. Buy from a seller you trust and install it before you fly, while you still have Wi-Fi.",
+                zh: "先确认手机支持 eSIM、没有锁网。从你信任的渠道购买，出发前在有 Wi-Fi 时装好。",
+                fr: "Vérifiez que votre téléphone prend en charge l'eSIM et n'est pas bloqué par un opérateur. Achetez auprès d'un fournisseur fiable et installez-la en Wi-Fi avant le départ.",
+                ja: "端末が eSIM に対応し、SIM ロックされていないことを確認してください。信頼できる販売元から購入し、出発前に Wi-Fi 環境で設定を済ませておきましょう。",
+                ru: "Убедитесь, что телефон поддерживает eSIM и не заблокирован под одного оператора. Покупайте у проверенного провайдера и установите профиль по Wi-Fi до вылета.",
+                es: "Compruebe que su teléfono admite eSIM y está libre de operador. Cómprela a un proveedor de confianza e instálela con Wi-Fi antes de viajar.",
+                ko: "휴대폰이 eSIM을 지원하고 통신사 잠금이 해제되어 있는지 확인하세요. 신뢰할 수 있는 판매처에서 구매한 뒤 출발 전 Wi-Fi 환경에서 설치하세요."
+            )
         case .localSIM:
-            language.text("Sold at carrier shops in China. Bring your passport: SIM cards are registered to your real name. A local number can help with some Chinese apps.",
-                          "在中国运营商营业厅办理。带上护照：手机卡需要实名登记。本地号码对部分国内 App 更方便。")
+            LioShowCardI18n.text(
+                language,
+                en: "Sold at carrier shops in China. Bring your passport: SIM cards are registered to your real name. A local number can help with some Chinese apps.",
+                zh: "在中国运营商营业厅办理。带上护照：手机卡需要实名登记。本地号码对部分国内 App 更方便。",
+                fr: "Vendue dans les boutiques des opérateurs en Chine. Apportez votre passeport : l'enregistrement nominatif est obligatoire. Un numéro local peut faciliter l'usage de certaines applications chinoises.",
+                ja: "中国国内の通信会社店舗で購入できます。実名登録のためパスポートをご持参ください。現地番号があると一部の中国アプリで便利です。",
+                ru: "Продаётся в салонах связи в Китае. Возьмите паспорт: SIM-карты оформляются по реальному имени. Местный номер удобен для ряда китайских приложений.",
+                es: "Se vende en tiendas de operadores en China. Lleve su pasaporte: el registro nominal es obligatorio. Un número local puede facilitar algunas aplicaciones chinas.",
+                ko: "중국 내 통신사 매장에서 개통할 수 있습니다. 실명 등록을 위해 여권을 지참하세요. 현지 번호가 있으면 일부 중국 앱 이용에 편리합니다."
+            )
         }
     }
 
     static func footnote(_ language: LioLanguage) -> String {
-        language.text("Keep your home number able to receive texts: payment apps and banks may send codes to it.",
-                      "让自己的号码保持能收短信：支付 App 和银行可能会把验证码发到这个号码。")
+        LioShowCardI18n.text(
+            language,
+            en: "Keep your home number able to receive texts: payment apps and banks may send codes to it.",
+            zh: "让自己的号码保持能收短信：支付 App 和银行可能会把验证码发到这个号码。",
+            fr: "Gardez votre numéro habituel capable de recevoir des SMS : banques et applications de paiement peuvent y envoyer des codes.",
+            ja: "ご自身の番号で SMS を受信できる状態にしておきましょう。決済アプリや銀行から認証コードが届くことがあります。",
+            ru: "Сохраните возможность получать SMS на домашний номер: банки и платёжные приложения могут отправлять туда коды.",
+            es: "Mantenga su número habitual activo para recibir SMS: bancos y aplicaciones de pago pueden enviar códigos allí.",
+            ko: "결제 앱이나 은행에서 인증 문자를 보낼 수 있으므로 기존 번호의 SMS 수신 기능을 유지하세요."
+        )
     }
 }
 
@@ -169,28 +348,90 @@ enum LioArrivalTransferOption: String, CaseIterable, Sendable, Identifiable {
 
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .preBooked: language.text("Book a pickup before you fly", "出发前预订接机")
-        case .taxi: language.text("Taxi or DiDi at the airport", "在机场打车或用滴滴")
-        case .busOrMetro: language.text("Airport bus or metro", "机场大巴或地铁")
+        case .preBooked:
+            LioShowCardI18n.text(
+                language,
+                en: "Book a pickup before you fly",
+                zh: "出发前预订接机",
+                fr: "Réserver un transfert avant le vol",
+                ja: "出発前に送迎を予約",
+                ru: "Заказать трансфер до вылета",
+                es: "Reservar traslado antes de volar",
+                ko: "출발 전 공항 픽업 예약"
+            )
+        case .taxi:
+            LioShowCardI18n.text(
+                language,
+                en: "Taxi or DiDi at the airport",
+                zh: "在机场打车或用滴滴",
+                fr: "Taxi ou DiDi à l'aéroport",
+                ja: "空港でタクシーまたは DiDi",
+                ru: "Такси или DiDi в аэропорту",
+                es: "Taxi o DiDi en el aeropuerto",
+                ko: "공항에서 택시 또는 DiDi 이용"
+            )
+        case .busOrMetro:
+            LioShowCardI18n.text(
+                language,
+                en: "Airport bus or metro",
+                zh: "机场大巴或地铁",
+                fr: "Bus d'aéroport ou métro",
+                ja: "空港バスまたは地下鉄",
+                ru: "Аэроэкспресс, автобус или метро",
+                es: "Autobús del aeropuerto o metro",
+                ko: "공항버스 또는 지하철"
+            )
         }
     }
 
     func detail(_ language: LioLanguage) -> String {
         switch self {
         case .preBooked:
-            language.text("Easiest after a long flight or with luggage and children. Book with a travel platform you trust, give your flight number so the driver can follow delays, and check where you will meet, how long they wait and what the price includes.",
-                          "长途飞行后、行李多或带孩子时最省心。在你信任的旅行平台预订，留好航班号方便司机跟进延误，并问清在哪里碰面、等多久、价格包含什么。")
+            LioShowCardI18n.text(
+                language,
+                en: "Easiest after a long flight or with luggage and children. Book with a travel platform you trust, give your flight number so the driver can follow delays, and check where you will meet, how long they wait and what the price includes.",
+                zh: "长途飞行后、行李多或带孩子时最省心。在你信任的旅行平台预订，留好航班号方便司机跟进延误，并问清在哪里碰面、等多久、价格包含什么。",
+                fr: "Le plus simple après un long vol, avec des bagages ou des enfants. Réservez sur une plateforme fiable, indiquez votre numéro de vol pour le suivi des retards, et vérifiez le point de rendez-vous, le temps d'attente et ce que couvre le tarif.",
+                ja: "長距離フライト後や荷物・お子様連れに最も安心です。信頼できる旅行サイトで予約し、遅延対応のため便名を伝え、待ち合わせ場所・待機時間・料金に含まれる内容を確認しておきましょう。",
+                ru: "Самый удобный вариант после долгого перелёта, с багажом или детьми. Бронируйте на проверенной платформе, укажите номер рейса на случай задержки и уточните место встречи, время ожидания и состав цены.",
+                es: "Lo más cómodo tras un vuelo largo o con equipaje y niños. Reserve en una plataforma de confianza, indique su número de vuelo por si hay retrasos y confirme punto de encuentro, tiempo de espera y qué incluye el precio.",
+                ko: "장거리 비행 후나 짐·아이가 있을 때 가장 편리합니다. 신뢰할 수 있는 여행 플랫폼에서 예약하고 지연 확인용 항공편명을 남기며, 미팅 장소·대기 시간·포함 내역을 미리 확인하세요."
+            )
         case .taxi:
-            language.text("Follow the signs to the official taxi queue, or to the ride-hailing pickup area if you use DiDi. Say no to people who offer rides inside the arrivals hall. Show the driver your hotel's Chinese name and address.",
-                          "按指示牌去官方出租车排队处；用滴滴的话，去网约车上车点。到达大厅里主动拉客的不要跟。给司机看酒店的中文名和地址。")
+            LioShowCardI18n.text(
+                language,
+                en: "Follow the signs to the official taxi queue, or to the ride-hailing pickup area if you use DiDi. Say no to people who offer rides inside the arrivals hall. Show the driver your hotel's Chinese name and address.",
+                zh: "按指示牌去官方出租车排队处；用滴滴的话，去网约车上车点。到达大厅里主动拉客的不要跟。给司机看酒店的中文名和地址。",
+                fr: "Suivez les panneaux vers la file officielle des taxis ou la zone VTC si vous utilisez DiDi. Refusez les personnes qui proposent un trajet dans le hall des arrivées. Montrez au chauffeur le nom et l'adresse de votre hôtel en chinois.",
+                ja: "案内表示に従って公式タクシー乗り場、または DiDi 用の配車アプリ乗降場へ進んでください。到着ロビー内で声をかけてくる客引きには応じないでください。運転手にはホテルの中国語名と住所を見せましょう。",
+                ru: "Следуйте указателям к официальной очереди такси или зоне посадки онлайн-такси для DiDi. Отказывайтесь от тех, кто предлагает поездки в зале прилёта. Покажите водителю название и адрес отеля на китайском.",
+                es: "Siga las señales hacia la parada oficial de taxis o la zona de recogida VTC si usa DiDi. Rechace a quienes ofrezcan transporte dentro de la sala de llegadas. Muestre al conductor el nombre y la dirección del hotel en chino.",
+                ko: "안내 표지판을 따라 공식 택시 승강장이나 DiDi 호출차량 승차구역으로 이동하세요. 도착 로비 안에서 말을 거는 불법 호객은 거절하고, 기사님께 호텔의 중국어 이름과 주소를 보여주세요."
+            )
         case .busOrMetro:
-            language.text("Cheapest, and many large airports have a metro or express line. Check the airport's own website for routes and last departures before you fly: late arrivals may miss the last one.",
-                          "最省钱，很多大机场有地铁或机场快线。出发前在机场官网查好路线和末班时间；航班到得晚可能赶不上末班。")
+            LioShowCardI18n.text(
+                language,
+                en: "Cheapest, and many large airports have a metro or express line. Check the airport's own website for routes and last departures before you fly: late arrivals may miss the last one.",
+                zh: "最省钱，很多大机场有地铁或机场快线。出发前在机场官网查好路线和末班时间；航班到得晚可能赶不上末班。",
+                fr: "L'option la plus économique : de nombreux grands aéroports disposent d'un métro ou d'une ligne express. Consultez le site officiel de l'aéroport avant le départ pour les itinéraires et derniers départs en cas d'arrivée tardive.",
+                ja: "最も経済的で、多くの主要空港に地下鉄や空港快速があります。深夜到着では終電に間に合わない場合があるため、出発前に空港の公式サイトで路線と最終時刻を確認してください。",
+                ru: "Самый бюджетный вариант: во многих крупных аэропортах есть метро или экспресс. Перед вылетом проверьте маршруты и время последнего отправления на сайте аэропорта на случай позднего прилёта.",
+                es: "La opción más económica; muchos aeropuertos grandes tienen metro o tren exprés. Consulte las rutas y los últimos horarios en la web oficial del aeropuerto antes de volar por si llega tarde.",
+                ko: "가장 저렴하며 많은 대형 공항에 지하철이나 공항철도가 연결되어 있습니다. 늦게 도착하면 막차를 놓칠 수 있으므로 출발 전 공항 공식 안내에서 노선과 막차 시간을 확인하세요."
+            )
         }
     }
 
     static func footnote(_ language: LioLanguage) -> String {
-        language.text("Lio does not book transfers and shows no booking links here.",
-                      "Lio 不代订接送机，这里也不放预订链接。")
+        LioShowCardI18n.text(
+            language,
+            en: "Lio does not book transfers and shows no booking links here.",
+            zh: "Lio 不代订接送机，这里也不放预订链接。",
+            fr: "Lio ne réserve pas de transferts et n'affiche aucun lien de réservation ici.",
+            ja: "Lio では送迎の手配を行わず、予約リンクも掲載していません。",
+            ru: "Lio не бронирует трансферы и не размещает здесь ссылки на бронирование.",
+            es: "Lio no reserva traslados ni muestra enlaces de reserva aquí.",
+            ko: "Lio는 공항 픽업을 대행하지 않으며 이곳에 예약 링크도 표시하지 않습니다."
+        )
     }
 }
