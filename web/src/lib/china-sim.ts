@@ -440,30 +440,62 @@ export function applySimAction(state: SimSessionState, action: SimAction): SimSe
 }
 
 const PII_PATTERNS: Array<{ reason: string; regex: RegExp }> = [
-  { reason: 'email', regex: /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i },
-  { reason: 'phone', regex: /(?:\+?\d[\d\s\-()]{6,}\d)/ },
-  { reason: 'passport_or_id', regex: /\b[A-Z]{1,2}\d{6,9}\b|护照|passport|身份证/i },
-  { reason: 'room_number', regex: /\b(?:room|rm|suite)\s*#?\s*\d{2,5}\b|房号|房间\s*\d+/i },
+  // Complete emails AND truncated/fragmented @-email handles (after NFKC, covers fullwidth ＠)
+  { reason: 'email', regex: /(?:[A-Z0-9._%+-]+@[A-Z0-9.-]*)|(?:@[A-Z0-9.-]+\.[A-Z]{2,})/i },
+  // Phone numbers & bank/card sequences across dot, hyphen, en/em dash, space, parens
+  { reason: 'phone_or_card', regex: /(?:\+?\d(?:[\s.\-–—−_()·•/]*\d){6,})/ },
+  // Passport / national ID codes (with optional separator after prefix) and explicit keywords
+  { reason: 'passport_or_id', regex: /\b[A-Z]{1,2}[\s.\-–—]?\d{6,9}\b|护照|passport|身份证|居民证/i },
+  // Hotel room / suite / apartment numbers
+  { reason: 'room_number', regex: /\b(?:room|rm|suite|apt|unit)\s*#?\s*\d{2,5}\b|房号|房间\s*\d+/i },
+  // WeChat IDs & social handles (wxid_*, wechat:, vx:, v信, 微信/微信号)
+  {
+    reason: 'wechat_handle',
+    regex: /\bwxid_[A-Z0-9_-]{3,}\b|\b(?:wechat|vx|weixin)\s*[:#\-]?\s*[A-Z0-9_.\-]{3,}|(?:v信|微信(?:号)?)\s*[:#\-]?\s*[A-Z0-9_.\-]{2,}|v信|微信号/i,
+  },
   { reason: 'url', regex: /https?:\/\/|www\./i },
 ];
 
+function normalizeForPiiCheck(raw: string): string {
+  return raw
+    .normalize('NFKC')
+    .replace(/[\p{Cf}\u00AD]/gu, '')
+    .replace(/[\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/g, '-')
+    .replace(/[\u00B7\u2022\u2024\u2027\u3002\uFF0E]/g, '.')
+    .replace(/[\s\u00A0\u2000-\u200A\u202F\u205F\u3000]+/g, ' ')
+    .trim();
+}
+
 export function detectStampPii(raw: string): string[] {
-  const cleaned = raw.replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, '');
+  const normalized = normalizeForPiiCheck(raw);
   const hits: string[] = [];
   for (const { reason, regex } of PII_PATTERNS) {
-    if (regex.test(cleaned)) {
+    if (regex.test(normalized)) {
       hits.push(reason);
     }
+  }
+  // Catch fragmented 7+ digit sequences (e.g. spaced phone/card/ID numbers)
+  const digitCount = (normalized.match(/\d/g) || []).length;
+  if (digitCount >= 7 && !hits.includes('phone_or_card')) {
+    hits.push('phone_or_card');
   }
   return hits;
 }
 
-function stripUnsafeChars(raw: string, maxLen: number): string {
-  return raw
-    .replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF<>`"'\\]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, maxLen);
+function stripUnsafeCharsCodePointSafe(raw: string, maxCodePoints: number): string {
+  // Strip format chars (\p{Cf}), soft hyphen (\u00AD), XML-illegal control chars, and HTML/XML metachars.
+  const withoutFormat = raw
+    .replace(/[\p{Cf}\u00AD]/gu, '')
+    .replace(/[\u0000-\u001F\u007F-\u009F<>`"'\\]/g, '');
+  // Iterate by Unicode code points (Array.from) & drop unpaired lone surrogates (0xD800..0xDFFF).
+  const safeCodePoints: string[] = [];
+  for (const ch of Array.from(withoutFormat)) {
+    const cp = ch.codePointAt(0);
+    if (cp === undefined || (cp >= 0xd800 && cp <= 0xdfff)) continue;
+    safeCodePoints.push(ch);
+  }
+  const collapsed = safeCodePoints.join('').replace(/\s+/g, ' ').trim();
+  return Array.from(collapsed).slice(0, maxCodePoints).join('');
 }
 
 export function sanitizeStampInput(
@@ -472,14 +504,17 @@ export function sanitizeStampInput(
   fallbackNickname = 'Explorer',
   fallbackCity = 'Shanghai',
 ): StampSanitizeResult {
-  const nickClean = stripUnsafeChars(rawNickname || '', 18);
-  const cityClean = stripUnsafeChars(rawCity || '', 24);
-  const nickPii = nickClean ? detectStampPii(nickClean) : [];
-  const cityPii = cityClean ? detectStampPii(cityClean) : [];
+  const fullNick = rawNickname || '';
+  const fullCity = rawCity || '';
+  // CRITICAL: Evaluate PII on the FULL untruncated input BEFORE code-point truncation!
+  const nickPii = fullNick.trim() ? detectStampPii(fullNick) : [];
+  const cityPii = fullCity.trim() ? detectStampPii(fullCity) : [];
+  const nickClean = nickPii.length === 0 ? stripUnsafeCharsCodePointSafe(fullNick, 18) : '';
+  const cityClean = cityPii.length === 0 ? stripUnsafeCharsCodePointSafe(fullCity, 24) : '';
   const blockedReasons = [...new Set([...nickPii, ...cityPii])];
   return {
-    nickname: nickClean && nickPii.length === 0 ? nickClean : fallbackNickname,
-    departureCity: cityClean && cityPii.length === 0 ? cityClean : fallbackCity,
+    nickname: nickClean || fallbackNickname,
+    departureCity: cityClean || fallbackCity,
     piiBlocked: blockedReasons.length > 0,
     blockedReasons,
   };
@@ -633,10 +668,10 @@ export function buildPassportStampSvgString(
   const qr = encodeSimStampQr(stamp.universalLinkUrl);
   const quiet = 4;
   const qrTotal = qr.size + quiet * 2;
-  const qrDrawPx = 280;
+  const qrDrawPx = 260;
   const cell = qrDrawPx / qrTotal;
-  const qrX = 720;
-  const qrY = 1490;
+  const qrX = 710;
+  const qrY = 1470;
   const qrSegments: string[] = [];
   for (let r = 0; r < qr.size; r += 1) {
     for (let c = 0; c < qr.size; c += 1) {
@@ -651,6 +686,8 @@ export function buildPassportStampSvgString(
   const mm = Math.floor(stamp.totalElapsedSec / 60);
   const ss = String(stamp.totalElapsedSec % 60).padStart(2, '0');
   const timeStr = `${mm}m ${ss}s`;
+  const ctaChars = Array.from(labels.scanCta);
+  const ctaDisplay = ctaChars.length > 34 ? `${ctaChars.slice(0, 33).join('')}…` : labels.scanCta;
 
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -666,7 +703,7 @@ export function buildPassportStampSvgString(
     '<rect x="84" y="84" width="912" height="1752" rx="28" fill="none" stroke="#C0352B" stroke-width="2" stroke-dasharray="10 10" opacity="0.35"/>',
     `<text x="120" y="176" font-family="system-ui,-apple-system,sans-serif" font-size="34" font-weight="700" fill="#C0352B" letter-spacing="4">${escapeXml(labels.brandTitle)}</text>`,
     `<text x="120" y="266" font-family="Georgia,serif" font-size="74" font-weight="700" fill="#1F1A15">${escapeXml(labels.stampBadge)}</text>`,
-    `<text x="120" y="340" font-family="system-ui,-apple-system,sans-serif" font-size="38" font-weight="600" fill="#564E47">${escapeXml(stamp.nickname)} · ${escapeXml(stamp.departureCity)}</text>`,
+    `<text x="120" y="340" font-family="system-ui,-apple-system,sans-serif" font-size="36" font-weight="600" fill="#564E47">${escapeXml(stamp.nickname)} · ${escapeXml(stamp.departureCity)}</text>`,
     // Circular red passport stamp emblem
     '<g transform="translate(540,700) rotate(-8)">',
     '<circle cx="0" cy="0" r="245" fill="#C0352B" fill-opacity="0.06" stroke="#C0352B" stroke-width="10"/>',
@@ -676,7 +713,7 @@ export function buildPassportStampSvgString(
     `<text x="0" y="122" text-anchor="middle" font-family="system-ui,sans-serif" font-size="34" font-weight="700" fill="#145C42">${escapeXml(`TOP ${stamp.percentileTopPct}%`)}</text>`,
     '<text x="0" y="170" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="600" fill="#564E47">GO2CHINA.SPACE/SIM</text>',
     '</g>',
-    `<text x="540" y="1040" text-anchor="middle" font-family="system-ui,sans-serif" font-size="40" font-weight="700" fill="#1F1A15">${escapeXml(labels.rankHeadline)}</text>`,
+    `<text x="540" y="1040" text-anchor="middle" font-family="system-ui,sans-serif" font-size="38" font-weight="700" fill="#1F1A15">${escapeXml(labels.rankHeadline)}</text>`,
     // Metrics cards
     '<rect x="120" y="1110" width="260" height="170" rx="24" fill="#FAF6EF" stroke="#E4DACB" stroke-width="2"/>',
     `<text x="250" y="1175" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" fill="#564E47">${escapeXml(labels.clearedLabel)}</text>`,
@@ -687,14 +724,14 @@ export function buildPassportStampSvgString(
     '<rect x="700" y="1110" width="260" height="170" rx="24" fill="#FAF6EF" stroke="#E4DACB" stroke-width="2"/>',
     `<text x="830" y="1175" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" fill="#564E47">${escapeXml(labels.feeSavedLabel)}</text>`,
     `<text x="830" y="1245" text-anchor="middle" font-family="system-ui,sans-serif" font-size="52" font-weight="700" fill="#C0352B">¥${stamp.feeSavedRmb.toFixed(2)}</text>`,
-    // Bottom QR & attribution block
-    '<line x1="120" y1="1430" x2="960" y2="1430" stroke="#E4DACB" stroke-width="2"/>',
-    `<text x="120" y="1540" font-family="system-ui,sans-serif" font-size="36" font-weight="700" fill="#1F1A15">${escapeXml(labels.scanCta)}</text>`,
-    '<text x="120" y="1600" font-family="system-ui,sans-serif" font-size="28" fill="#564E47">go2china.space/sim · go2china.space/start</text>',
-    `<text x="120" y="1655" font-family="system-ui,sans-serif" font-size="24" fill="#866116">Ref: ${escapeXml(stamp.anonymousRef)} · Zero PII</text>`,
-    `<text x="120" y="1765" font-family="system-ui,sans-serif" font-size="20" fill="#625565">${escapeXml(labels.disclaimer)}</text>`,
+    // Bottom QR & attribution block (left column x=120..680, QR x=710..970 y=1470..1730, disclaimer below at y=1806)
+    '<line x1="120" y1="1425" x2="960" y2="1425" stroke="#E4DACB" stroke-width="2"/>',
+    `<text x="120" y="1528" font-family="system-ui,sans-serif" font-size="28" font-weight="700" fill="#1F1A15">${escapeXml(ctaDisplay)}</text>`,
+    '<text x="120" y="1588" font-family="system-ui,sans-serif" font-size="24" fill="#564E47">go2china.space/sim · go2china.space/start</text>',
+    `<text x="120" y="1640" font-family="system-ui,sans-serif" font-size="22" fill="#866116">Ref: ${escapeXml(stamp.anonymousRef)} · Zero PII</text>`,
     `<rect x="${qrX}" y="${qrY}" width="${qrDrawPx}" height="${qrDrawPx}" rx="12" fill="#FFFFFF" stroke="#E4DACB" stroke-width="2"/>`,
     `<path d="${qrSegments.join('')}" fill="#111111"/>`,
+    `<text x="540" y="1806" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" fill="#625565">${escapeXml(labels.disclaimer)}</text>`,
     '</svg>',
   ].join('');
 }

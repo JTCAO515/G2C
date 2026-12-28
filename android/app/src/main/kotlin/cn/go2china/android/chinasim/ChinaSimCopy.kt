@@ -351,4 +351,195 @@ object ChinaSimCopy {
         ru = "Поделиться результатом China Ready",
         de = "China-Ready-Ergebnis teilen",
     )
+
+    fun audioToggle(enabled: Boolean, l: G2CLocale): String = if (enabled) {
+        G2CCopy.pick(l, "Audio: On", "语音：开", "音声：オン", "음성: 켜짐", "Audio : Oui", "Audio: Sí", "Звук: Вкл", "Audio: An")
+    } else {
+        G2CCopy.pick(l, "Muted", "语音：关", "ミュート", "음소거", "Muet", "Silencio", "Без звука", "Stumm")
+    }
+
+    fun playVoice(l: G2CLocale): String = G2CCopy.pick(
+        l, "Play", "播放", "再生", "재생", "Écouter", "Escuchar", "Слушать", "Abspielen",
+    )
+
+    fun playAgain(l: G2CLocale): String = G2CCopy.pick(
+        l, "Play again", "再玩一局", "もう一度挑戦", "다시 도전", "Rejouer", "Jugar de nuevo", "Пройти ещё раз", "Nochmals spielen",
+    )
+
+    fun metricLevel(l: G2CLocale): String = G2CCopy.pick(
+        l, "Level", "关卡", "段階", "단계", "Niveau", "Nivel", "Этап", "Level",
+    )
+
+    fun metricTime(l: G2CLocale): String = G2CCopy.pick(
+        l, "Time", "用时", "時間", "시간", "Temps", "Tiempo", "Время", "Zeit",
+    )
+
+    fun metricScore(l: G2CLocale): String = G2CCopy.pick(
+        l, "Score", "得分", "点数", "점수", "Score", "Puntos", "Очки", "Punkte",
+    )
+
+    fun metricMistakes(l: G2CLocale): String = G2CCopy.pick(
+        l, "Mistakes", "失误", "ミス", "실수", "Erreurs", "Errores", "Ошибки", "Fehler",
+    )
+
+    fun l1Pay28(l: G2CLocale): String = G2CCopy.pick(
+        l, "Scan QR & Pay ¥28.00", "扫码支付 ¥28.00", "QRスキャンで ¥28.00 支払う", "QR 스캔으로 ¥28.00 결제",
+        "Scanner & payer 28,00 ¥", "Escanear QR y pagar ¥28.00", "Оплатить ¥28.00 по QR", "QR scannen & ¥28,00 zahlen",
+    )
+
+    fun l1TryCash(l: G2CLocale): String = G2CCopy.pick(
+        l, "Hand ¥100 Cash Note", "递出 ¥100 现金大钞", "¥100 紙幣を差し出す", "¥100 지폐로 결제 시도",
+        "Tendre un billet de 100 ¥", "Dar billete de ¥100", "Дать купюру ¥100", "¥100-Bargeldschein reichen",
+    )
+
+    fun l1Split240(l: G2CLocale): String = G2CCopy.pick(
+        l, "Split ¥120 + ¥120 (Save ¥7.20 · 0%)", "拆成 ¥120 + ¥120（省 ¥7.20 · 0%）",
+        "¥120＋¥120に分割（¥7.20節約・0%）", "¥120 + ¥120 분할 (¥7.20 절약 · 0%)",
+        "Diviser 120 + 120 ¥ (Économie 7,20 ¥)", "Dividir ¥120 + ¥120 (Ahorra ¥7.20)",
+        "Разбить ¥120 + ¥120 (Экономия ¥7.20)", "¥120 + ¥120 teilen (¥7,20 sparen)",
+    )
+
+    fun l1Single240(l: G2CLocale): String = G2CCopy.pick(
+        l, "Pay ¥240 at once (¥7.20 fee)", "单笔付 ¥240（承担 ¥7.20 手续费）",
+        "¥240を一括決済（手数料¥7.20）", "¥240 한 번에 결제 (¥7.20 수수료)",
+        "Payer 240 ¥ en une fois (7,20 ¥ frais)", "Pagar ¥240 de una vez (¥7.20 comisión)",
+        "Оплатить ¥240 сразу (Комиссия ¥7.20)", "¥240 auf einmal zahlen (¥7,20 Gebühr)",
+    )
+
+    fun l2MainlandIdLane(l: G2CLocale): String = G2CCopy.pick(
+        l, "Mainland ID Auto-Lane (Blocked)", "二代身份证自助通道（禁入）",
+        "中国身分証自動ゲート（不可）", "중국 신분증 자동 레인 (불가)",
+        "Couloir ID chinois (Refusé)", "Carril DNI chino (Bloqueado)",
+        "Автотурникет ID КНР (Не пустит)", "Festland-Ausweis-Spur (Gesperrt)",
+    )
+
+    fun l2PassportLane(l: G2CLocale): String = G2CCopy.pick(
+        l, "Manual / Foreign Passport Lane", "人工 / 外籍护照识别通道",
+        "有人 / 外国パスポートレーン", "유인 / 외국인 여권 레인",
+        "Couloir manuel / passeport", "Carril manual / pasaporte",
+        "Ручной / паспортный проход", "Personal- / Reisepass-Spur",
+    )
+
+    fun platformColorLabel(color: PlatformColor, l: G2CLocale): String = when (color) {
+        PlatformColor.BLUE -> G2CCopy.pick(l, "Blue (蓝色)", "蓝色地标", "青 (蓝色)", "파랑 (蓝色)", "Bleu (蓝色)", "Azul (蓝色)", "Синий (蓝色)", "Blau (蓝色)")
+        PlatformColor.YELLOW -> G2CCopy.pick(l, "Yellow (黄色)", "黄色地标", "黄 (黄色)", "노랑 (黄色)", "Jaune (黄色)", "Amarillo (黄色)", "Жёлтый (黄色)", "Gelb (黄色)")
+        PlatformColor.GREEN -> G2CCopy.pick(l, "Green (绿色)", "绿色地标", "緑 (绿色)", "초록 (绿色)", "Vert (绿色)", "Verde (绿色)", "Зелёный (绿色)", "Grün (绿色)")
+        PlatformColor.PURPLE -> G2CCopy.pick(l, "Purple (紫色)", "紫色地标", "紫 (紫色)", "보라 (紫色)", "Violet (紫色)", "Morado (紫色)", "Фиолетовый (紫色)", "Lila (紫色)")
+        PlatformColor.ORANGE -> G2CCopy.pick(l, "Orange (橙色)", "橙色地标", "橙 (橙色)", "주황 (橙色)", "Orange (橙色)", "Naranja (橙色)", "Оранжевый (橙色)", "Orange (橙色)")
+    }
+
+    fun l3LensButton(active: Boolean, l: G2CLocale): String = if (active) {
+        G2CCopy.pick(
+            l, "Lio Lens Active — Allergens & Fees Highlighted", "Lio 译码已开 — 致敏食材与杂费已高亮",
+            "Lioレンズ稼働中 — 注意項目を表示", "Lio 렌즈 켜짐 — 알레르기·요금 표시됨",
+            "Lio Lens actif — Allergènes signalés", "Lio Lens activo — Alérgenos visibles",
+            "Lio Lens активна — аллергены выделены", "Lio Lens aktiv — Allergene markiert",
+        )
+    } else {
+        G2CCopy.pick(
+            l, "Activate Lio Lens Decode", "开启 Lio 镜头译码", "Lioレンズでメニュー解読", "Lio 렌즈 번역 켜기",
+            "Activer Lio Lens", "Activar Lio Lens", "Включить Lio Lens", "Lio Lens aktivieren",
+        )
+    }
+
+    fun l3TeaFeeToggle(l: G2CLocale): String = G2CCopy.pick(
+        l, "Pre-checked: 茶位纸巾费 ¥8 (Uncheck optional fee)", "默认勾选：茶位纸巾费 ¥8（取消勾选省 ¥8）",
+        "初期選択：茶位纸巾费 ¥8（任意料金を解除）", "기본 선택됨: 茶位纸巾费 ¥8 (선택 비용 해제)",
+        "Pré-coché : 茶位纸巾费 8 ¥ (Décochez)", "Preseleccionado: 茶位纸巾费 ¥8 (Desmarca)",
+        "Выбрано: 茶位纸巾费 ¥8 (Снимите галочку)", "Vorausgewählt: 茶位纸巾费 ¥8 (Abwählen)",
+    )
+
+    fun l3DishDecoded(dishIndex: Int, l: G2CLocale): String = when (dishIndex) {
+        0 -> G2CCopy.pick(
+            l, "担担面 — Contains Peanuts", "担担面 — 含花生碎/花生酱（避开）",
+            "担担面 — ピーナッツ含有（危険）", "担担面 — 땅콩 포함 (위험)",
+            "担担面 — Contient arachides", "担担面 — Contiene cacahuetes",
+            "担担面 — Содержит арахис", "担担面 — Enthält Erdnüsse",
+        )
+        1 -> G2CCopy.pick(
+            l, "猪油拌饭 — Contains Pork Lard", "猪油拌饭 — 含猪油（避开）",
+            "猪油拌饭 — ラード含有（危険）", "猪油拌饭 — 돼지기름 포함 (위험)",
+            "猪油拌饭 — Contient saindoux", "猪油拌饭 — Contiene manteca",
+            "猪油拌饭 — Содержит свиной жир", "猪油拌饭 — Enthält Schweineschmalz",
+        )
+        else -> G2CCopy.pick(
+            l, "清炒时蔬豆腐煲 — Rapeseed Oil · Safe", "清炒时蔬豆腐煲 — 菜籽油（安全可选）",
+            "清炒时蔬豆腐煲 — 菜種油（安全）", "清炒时蔬豆腐煲 — 카놀라유 (안전)",
+            "清炒时蔬豆腐煲 — Huile de colza (Sûr)", "清炒时蔬豆腐煲 — Aceite de colza (Seguro)",
+            "清炒时蔬豆腐煲 — Рапсовое масло (Безопасно)", "清炒时蔬豆腐煲 — Rapsöl (Sicher)",
+        )
+    }
+
+    fun l3ShowBrightFace(l: G2CLocale): String = G2CCopy.pick(
+        l, "Show Pure Chinese Allergy Card", "一键全屏出示纯中文忌口卡",
+        "大きな中国語アレルギーカードを表示", "큰 글씨 중국어 알레르기 카드 보기",
+        "Afficher la carte allergie chinoise", "Mostrar tarjeta de alergia en chino",
+        "Показать китайскую карту аллергии", "Chinesische Allergiekarte zeigen",
+    )
+
+    fun l3BrightFaceConfirm(l: G2CLocale): String = G2CCopy.pick(
+        l, "Staff Confirmed — Continue", "服务员已确认 — 下一关", "確認完了 — 次へ", "직원 확인 완료 — 계속",
+        "Confirmé — Continuer", "Confirmado — Continuar", "Подтверждено — Далее", "Bestätigt — Weiter",
+    )
+
+    fun l5FakePaid(l: G2CLocale): String = G2CCopy.pick(
+        l, "china-nia-arrival-fee.org ($49 Fee)", "china-nia-arrival-fee.org（收费 $49）",
+        "china-nia-arrival-fee.org（$49 代行）", "china-nia-arrival-fee.org ($49 유료)",
+        "china-nia-arrival-fee.org (49 $)", "china-nia-arrival-fee.org ($49)",
+        "china-nia-arrival-fee.org ($49 сбор)", "china-nia-arrival-fee.org ($49 Gebühr)",
+    )
+
+    fun l5OfficialFree(l: G2CLocale): String = G2CCopy.pick(
+        l, "Official NIA Digital Arrival Card (¥0 Free)", "官方 NIA 免费电子入境卡（¥0 免费）",
+        "公式NIA電子入国カード（¥0 無料）", "공식 NIA 무료 전자 입국카드 (¥0)",
+        "Portail officiel NIA gratuit (0 ¥)", "Portal oficial gratuito NIA (¥0)",
+        "Официальный портал NIA (¥0 бесплатно)", "Offizielle kostenlose NIA-Karte (¥0)",
+    )
+
+    fun l5TerminalTout(l: G2CLocale): String = G2CCopy.pick(
+        l, "Pay $30 cash to hallway helper", "付 $30 现金给航站楼陌生带路人",
+        "非公式案内人に$30支払う", "비공식 호객꾼에게 $30 지불",
+        "Payer 30 $ à un rabatteur", "Pagar $30 a un intermediario",
+        "Заплатить $30 зазывале в терминале", "$30 bar an inoffiziellen Helfer zahlen",
+    )
+
+    fun l5CustomsVerify(l: G2CLocale): String = G2CCopy.pick(
+        l, "Verify sealed goods at Customs BEFORE bag drop", "托运前带未拆封商品过海关验核盖章",
+        "手荷物預け入れ前に未開封品を税関で確認", "수하물 위탁 전 공항 세관에서 미개봉 물품 검수",
+        "Faire contrôler en douane AVANT bagages", "Verificar en Aduanas ANTES de facturar",
+        "Показать товары таможне ДО сдачи багажа", "Versiegelte Waren VOR Gepäckaufgabe prüfen",
+    )
+
+    fun l5PackChecked(l: G2CLocale): String = G2CCopy.pick(
+        l, "Check bags first, then ask Customs", "先托运行李再找海关补盖章",
+        "先に荷物を預けてから税関で押印依頼", "수하물 먼저 부친 뒤 세관 도장 요청",
+        "Enregistrer la valise puis voir la douane", "Facturar la maleta y luego pedir sello",
+        "Сдать чемодан, затем просить штамп", "Koffer erst aufgeben, dann zum Zoll",
+    )
+
+    fun l5SkipCustoms(l: G2CLocale): String = G2CCopy.pick(
+        l, "Skip Customs and board directly", "跳过海关查验直接登机",
+        "税関に寄らず搭乗ゲートへ進む", "세관 생략하고 바로 탑승구 이동",
+        "Ignorer la douane et embarquer", "Saltar Aduanas e ir a la puerta",
+        "Пройти мимо таможни к выходу", "Zoll überspringen und direkt zum Gate",
+    )
+
+    fun nicknameLabel(l: G2CLocale): String = G2CCopy.pick(
+        l, "Virtual nickname (optional, zero PII)", "虚拟昵称（可选，严禁填真实隐私）",
+        "ニックネーム（任意・個人情報不可）", "가상 닉네임 (선택, 개인정보 금지)",
+        "Pseudo virtuel (optionnel, zéro PII)", "Apodo virtual (opcional, cero PII)",
+        "Виртуальный ник (опц., без PII)", "Virtueller Spitzname (opt., null PII)",
+    )
+
+    fun cityLabel(l: G2CLocale): String = G2CCopy.pick(
+        l, "Departure or target city", "出发城市或中国首站", "出発都市または目的地", "출발 도시 또는 목적지",
+        "Ville de départ ou d’arrivée", "Ciudad de origen o destino", "Город вылета или назначения", "Abflug- oder Zielstadt",
+    )
+
+    fun piiBlockedNotice(l: G2CLocale): String = G2CCopy.pick(
+        l, "Personal details detected and stripped automatically.", "检测到疑似个人隐私，已自动过滤。",
+        "個人情報を検出し自動除外しました。", "개인정보가 감지되어 자동 차단되었습니다.",
+        "Données personnelles filtrées automatiquement.", "Datos personales filtrados automáticamente.",
+        "Личные данные обнаружены и автоматически скрыты.", "Persönliche Daten erkannt und automatisch entfernt.",
+    )
 }

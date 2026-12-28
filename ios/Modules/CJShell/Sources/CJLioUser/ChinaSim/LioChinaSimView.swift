@@ -25,6 +25,8 @@ struct LioChinaSimPassportStampPoster: View {
                 Text("\(stamp.nickname) · \(stamp.departureCity)")
                     .font(.system(size: 38, weight: .semibold))
                     .foregroundStyle(LioTheme.inkSecondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
 
                 Spacer(minLength: LioTheme.Spacing.md)
 
@@ -146,21 +148,21 @@ private struct LioChinaSimBrightFaceSheet: View {
 
     var body: some View {
         VStack(spacing: LioTheme.Spacing.lg) {
-            Spacer()
-            Text(LioChinaSimConstants.brightFaceAllergyZH)
-                .font(.system(.largeTitle, weight: .bold))
-                .foregroundStyle(LioTheme.ink)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(LioTheme.Spacing.lg)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(LioTheme.surface, in: RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
-                .overlay {
-                    RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous)
-                        .stroke(LioTheme.vermilion, lineWidth: 2)
-                }
-                .accessibilityIdentifier("lio.chinasim.brightface.zh")
-            Spacer()
+            ScrollView {
+                Text(LioChinaSimConstants.brightFaceAllergyZH)
+                    .font(.system(.largeTitle, weight: .bold))
+                    .foregroundStyle(LioTheme.ink)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(LioTheme.Spacing.lg)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(LioTheme.surface, in: RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous)
+                            .stroke(LioTheme.vermilion, lineWidth: 2)
+                    }
+                    .accessibilityIdentifier("lio.chinasim.brightface.zh")
+            }
             Button(action: onConfirmed) {
                 Text(LioChinaSimCopy.l3BrightFaceConfirm(language))
                     .font(.headline)
@@ -177,13 +179,17 @@ private struct LioChinaSimBrightFaceSheet: View {
 
 /// Native iOS SwiftUI interactive 5-minute China Survival Sandbox (zero network, zero LLM, zero PII).
 struct LioChinaSimView: View {
+    private static let qrCIContext = CIContext()
+
     let language: LioLanguage
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.scenePhase) private var scenePhase
     @State private var simState = LioChinaSimEngine.start(mode: .fullFive)
     @State private var speechEnabled = true
-    @State private var speaker = AVSpeechSynthesizer()
+    @State private var speaker: AVSpeechSynthesizer?
+    @State private var isSceneActive = true
     @State private var showsBrightFace = false
     @State private var nicknameInput = ""
     @State private var cityInput = ""
@@ -214,18 +220,27 @@ struct LioChinaSimView: View {
         .lioPage()
         .navigationTitle(LioChinaSimCopy.title(language))
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            isSceneActive = (scenePhase == .active)
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            isSceneActive = (newPhase == .active)
+            if newPhase != .active {
+                speaker?.stopSpeaking(at: .immediate)
+            }
+        }
         .task(id: timerLoopID) {
             guard !simState.isCompleted else { return }
             while !Task.isCancelled && !simState.isCompleted {
                 try? await Task.sleep(for: .seconds(1))
                 guard !Task.isCancelled else { break }
-                if clockTaskStarted {
+                if clockTaskStarted && isSceneActive {
                     simState = LioChinaSimEngine.advanceClock(simState, by: 1)
                 }
             }
         }
         .onDisappear {
-            speaker.stopSpeaking(at: .immediate)
+            speaker?.stopSpeaking(at: .immediate)
         }
         .sheet(isPresented: $showsBrightFace) {
             LioChinaSimBrightFaceSheet(language: language) {
@@ -309,7 +324,7 @@ struct LioChinaSimView: View {
         Button {
             speechEnabled.toggle()
             if !speechEnabled {
-                speaker.stopSpeaking(at: .immediate)
+                speaker?.stopSpeaking(at: .immediate)
             }
         } label: {
             Text(LioChinaSimCopy.soundToggle(speechEnabled, language))
@@ -429,26 +444,33 @@ struct LioChinaSimView: View {
     }
 
     private func voiceCueBanner(_ chinese: String) -> some View {
-        HStack(spacing: LioTheme.Spacing.sm) {
-            VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-                Text(chinese)
-                    .font(.headline)
-                    .foregroundStyle(LioTheme.ink)
-                    .fixedSize(horizontal: false, vertical: true)
+        let speechText = Text(chinese)
+            .font(.headline)
+            .foregroundStyle(LioTheme.ink)
+            .fixedSize(horizontal: false, vertical: true)
+        let replayButton = Button {
+            speakMandarin(chinese)
+        } label: {
+            Label(LioChinaSimCopy.replayVoice(language), systemImage: "speaker.wave.2.fill")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(LioTheme.porcelain)
+                .padding(.horizontal, LioTheme.Spacing.sm)
+                .frame(minHeight: 36)
+                .background(LioTheme.surfaceSunken, in: Capsule())
+        }
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: LioTheme.Spacing.sm) {
+                speechText
+                Spacer(minLength: LioTheme.Spacing.xs)
+                replayButton
             }
-            Spacer(minLength: LioTheme.Spacing.xs)
-            Button {
-                speakMandarin(chinese)
-            } label: {
-                Label(LioChinaSimCopy.replayVoice(language), systemImage: "speaker.wave.2.fill")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(LioTheme.porcelain)
-                    .padding(.horizontal, LioTheme.Spacing.sm)
-                    .frame(minHeight: 36)
-                    .background(LioTheme.surfaceSunken, in: Capsule())
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                speechText
+                replayButton
             }
         }
         .padding(LioTheme.Spacing.sm)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(LioTheme.paper, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
     }
 
@@ -475,12 +497,28 @@ struct LioChinaSimView: View {
                     Button {
                         perform(.hsrChoosePlatformColor(color))
                     } label: {
-                        Text(LioChinaSimCopy.platformColorLabel(color, language))
-                            .font(.subheadline.weight(.bold))
-                            .foregroundStyle(LioTheme.onPhoto)
-                            .frame(maxWidth: .infinity, minHeight: 46)
-                            .padding(.horizontal, LioTheme.Spacing.xs)
-                            .background(platformSwatch(color), in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
+                        HStack(spacing: LioTheme.Spacing.xs) {
+                            Circle()
+                                .fill(platformBadgeColor(color))
+                                .frame(width: 14, height: 14)
+                                .overlay {
+                                    Circle().stroke(LioTheme.hairline, lineWidth: LioTheme.outlineWidth)
+                                }
+                                .accessibilityHidden(true)
+                            Text(LioChinaSimCopy.platformColorLabel(color, language))
+                                .font(.subheadline.weight(.bold))
+                                .foregroundStyle(LioTheme.ink)
+                                .multilineTextAlignment(.leading)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                        .padding(.horizontal, LioTheme.Spacing.sm)
+                        .padding(.vertical, LioTheme.Spacing.xs)
+                        .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
+                        .overlay {
+                            RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous)
+                                .stroke(LioTheme.hairline, lineWidth: LioTheme.outlineWidth)
+                        }
                     }
                 }
             }
@@ -676,13 +714,13 @@ struct LioChinaSimView: View {
         }
     }
 
-    private func platformSwatch(_ color: LioChinaSimPlatformColor) -> Color {
+    private func platformBadgeColor(_ color: LioChinaSimPlatformColor) -> Color {
         switch color {
-        case .blue: LioTheme.porcelain
-        case .yellow: LioTheme.gold
-        case .green: LioTheme.jade
-        case .purple: LioTheme.ink
-        case .orange: LioTheme.vermilion
+        case .blue: .blue
+        case .yellow: .yellow
+        case .green: .green
+        case .purple: .purple
+        case .orange: .orange
         }
     }
 
@@ -696,17 +734,22 @@ struct LioChinaSimView: View {
     }
 
     private func restart(mode: LioChinaSimMode) {
-        speaker.stopSpeaking(at: .immediate)
+        speaker?.stopSpeaking(at: .immediate)
         clockTaskStarted = false
         simState = LioChinaSimEngine.start(mode: mode)
     }
 
     private func speakMandarin(_ textZH: String) {
-        speaker.stopSpeaking(at: .immediate)
+        let activeSpeaker = speaker ?? {
+            let created = AVSpeechSynthesizer()
+            speaker = created
+            return created
+        }()
+        activeSpeaker.stopSpeaking(at: .immediate)
         let utterance = AVSpeechUtterance(string: textZH)
         utterance.voice = AVSpeechSynthesisVoice(language: "zh-CN")
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.92
-        speaker.speak(utterance)
+        activeSpeaker.speak(utterance)
     }
 
     private func exportNineSixteenStamp(_ stamp: LioChinaSimStampSummary) {
@@ -714,7 +757,7 @@ struct LioChinaSimView: View {
         filter.message = Data(stamp.universalLinkURL.utf8)
         filter.correctionLevel = "M"
         guard let output = filter.outputImage,
-              let qrCG = CIContext().createCGImage(output, from: output.extent) else {
+              let qrCG = Self.qrCIContext.createCGImage(output, from: output.extent) else {
             return
         }
         let poster = LioChinaSimPassportStampPoster(stamp: stamp, qr: qrCG)

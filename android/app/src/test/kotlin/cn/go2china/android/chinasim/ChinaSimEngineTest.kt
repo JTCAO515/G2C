@@ -123,13 +123,44 @@ class ChinaSimEngineTest {
 
     @Test
     fun zeroPiiSanitizerAndUniversalLinkAttributionFailClosed() {
-        for (leaky in listOf("alex@example.com", "+86 138 1234 5678", "Passport E12345678", "Room 1204", "https://evil.example")) {
+        val leakyInputs = listOf(
+            "alex@example.com",
+            "john.smith@company.com",
+            "john.smith@company",
+            "My cell is 13812345678",
+            "Traveler_01 E12345678",
+            "１３８１２３４５６７８",
+            "alex＠example.com",
+            "Ｅ１２３４５６７８",
+            "６２２２０２０２１２３４５６７８",
+            "138\u00AD1234\u00AD5678",
+            "+1.415.555.0199",
+            "+44 7700–900077",
+            "6222.0202.1234.567",
+            "wxid_abc12345",
+            "wechat: my_handle",
+            "vx: traveler99",
+            "v信abc123",
+            "微信号12345",
+            "+86 138 1234 5678",
+            "Passport E12345678",
+            "Room 1204",
+            "https://evil.example",
+        )
+        for (leaky in leakyInputs) {
             assertTrue("Expected PII block for $leaky", ChinaSimSanitizer.containsPii(leaky))
+            val blocked = ChinaSimSanitizer.sanitize(leaky, leaky)
+            assertTrue("Expected sanitize to block full untruncated PII: $leaky", blocked.piiBlocked)
+            assertEquals("Explorer", blocked.nickname)
+            assertEquals("Shanghai", blocked.departureCity)
         }
-        val blocked = ChinaSimSanitizer.sanitize("alex@example.com", "Room 1204")
-        assertTrue(blocked.piiBlocked)
-        assertEquals("Explorer", blocked.nickname)
-        assertEquals("Shanghai", blocked.departureCity)
+
+        // Code-point safe Emoji truncation (never splits UTF-16 surrogate pairs)
+        val emojiNick = "🐼🍜🚄🎉🌟🚀✈️🏯🏮🎋🌸🐉🥟🍵🎊✨🎇🎆🎈🎁"
+        val emojiSan = ChinaSimSanitizer.sanitize(emojiNick, "Tokyo")
+        assertFalse(emojiSan.piiBlocked)
+        assertEquals(18, emojiSan.nickname.codePointCount(0, emojiSan.nickname.length))
+        assertFalse(emojiSan.nickname.any { Character.isHighSurrogate(it) && emojiSan.nickname.indexOf(it) == emojiSan.nickname.lastIndex })
 
         val stamp = ChinaSimStampSummary.make(ChinaSimEngine.start(), G2CLocale.DE, "Lukas", "Berlin")
         assertTrue(stamp.universalLinkUrl.startsWith("https://go2china.space/r/sim?"))
@@ -151,6 +182,36 @@ class ChinaSimEngineTest {
                 add(disclaimer)
                 add(ChinaSimCopy.completedHeading(locale))
                 add(ChinaSimCopy.shareButton(locale))
+                add(ChinaSimCopy.audioToggle(true, locale))
+                add(ChinaSimCopy.audioToggle(false, locale))
+                add(ChinaSimCopy.playVoice(locale))
+                add(ChinaSimCopy.playAgain(locale))
+                add(ChinaSimCopy.metricLevel(locale))
+                add(ChinaSimCopy.metricTime(locale))
+                add(ChinaSimCopy.metricScore(locale))
+                add(ChinaSimCopy.metricMistakes(locale))
+                add(ChinaSimCopy.l1Pay28(locale))
+                add(ChinaSimCopy.l1TryCash(locale))
+                add(ChinaSimCopy.l1Split240(locale))
+                add(ChinaSimCopy.l1Single240(locale))
+                add(ChinaSimCopy.l2MainlandIdLane(locale))
+                add(ChinaSimCopy.l2PassportLane(locale))
+                PlatformColor.entries.forEach { add(ChinaSimCopy.platformColorLabel(it, locale)) }
+                add(ChinaSimCopy.l3LensButton(false, locale))
+                add(ChinaSimCopy.l3LensButton(true, locale))
+                add(ChinaSimCopy.l3TeaFeeToggle(locale))
+                (0..2).forEach { add(ChinaSimCopy.l3DishDecoded(it, locale)) }
+                add(ChinaSimCopy.l3ShowBrightFace(locale))
+                add(ChinaSimCopy.l3BrightFaceConfirm(locale))
+                add(ChinaSimCopy.l5FakePaid(locale))
+                add(ChinaSimCopy.l5OfficialFree(locale))
+                add(ChinaSimCopy.l5TerminalTout(locale))
+                add(ChinaSimCopy.l5CustomsVerify(locale))
+                add(ChinaSimCopy.l5PackChecked(locale))
+                add(ChinaSimCopy.l5SkipCustoms(locale))
+                add(ChinaSimCopy.nicknameLabel(locale))
+                add(ChinaSimCopy.cityLabel(locale))
+                add(ChinaSimCopy.piiBlockedNotice(locale))
                 ChinaSimMode.entries.forEach { add(ChinaSimCopy.modeLabel(it, locale)) }
                 ChinaSimLevel.entries.forEach { lv ->
                     add(ChinaSimCopy.levelTitle(lv, locale))
@@ -165,6 +226,12 @@ class ChinaSimEngineTest {
                 for (forbidden in G2CCopy.FORBIDDEN_COMPLIANCE_TERMS) {
                     assertFalse("Forbidden term '$forbidden' in ${locale.code}: $text", forbidden in lower)
                 }
+            }
+            if (locale != G2CLocale.EN) {
+                assertNotEquals(ChinaSimCopy.l1Pay28(G2CLocale.EN), ChinaSimCopy.l1Pay28(locale))
+                assertNotEquals(ChinaSimCopy.l2PassportLane(G2CLocale.EN), ChinaSimCopy.l2PassportLane(locale))
+                assertNotEquals(ChinaSimCopy.l5CustomsVerify(G2CLocale.EN), ChinaSimCopy.l5CustomsVerify(locale))
+                assertNotEquals(ChinaSimCopy.playAgain(G2CLocale.EN), ChinaSimCopy.playAgain(locale))
             }
         }
     }

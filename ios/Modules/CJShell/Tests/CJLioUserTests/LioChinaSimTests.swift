@@ -140,6 +140,23 @@ struct LioChinaSimTests {
     @Test func zeroPIISanitizerAndAttributionURLFailClosed() {
         for sample in [
             "alex@example.com",
+            "john.smith@company.com",
+            "john.smith@company",
+            "My cell is 13812345678",
+            "Traveler_01 E12345678",
+            "１３８１２３４５６７８",
+            "alex＠example.com",
+            "Ｅ１２３４５６７８",
+            "６２２２０２０２１２３４５６７８",
+            "138\u{00AD}1234\u{00AD}5678",
+            "+1.415.555.0199",
+            "+44 7700–900077",
+            "6222.0202.1234.567",
+            "wxid_abc12345",
+            "wechat: my_handle",
+            "vx: traveler99",
+            "v信abc123",
+            "微信号12345",
             "+86 138 1234 5678",
             "Passport E12345678",
             "Room 1204",
@@ -147,17 +164,21 @@ struct LioChinaSimTests {
             "https://evil.example",
         ] {
             #expect(LioChinaSimSanitizer.containsPII(sample), "Should block PII: \(sample)")
+            let san = LioChinaSimSanitizer.sanitize(nickname: sample, city: sample)
+            #expect(san.piiBlocked, "Must block untruncated PII before slicing: \(sample)")
+            #expect(san.nickname == "Explorer")
+            #expect(san.departureCity == "Shanghai")
         }
-
-        let blocked = LioChinaSimSanitizer.sanitize(nickname: "alex@example.com", city: "Room 1204")
-        #expect(blocked.piiBlocked)
-        #expect(blocked.nickname == "Explorer")
-        #expect(blocked.departureCity == "Shanghai")
 
         let clean = LioChinaSimSanitizer.sanitize(nickname: "Lukas", city: "Berlin")
         #expect(!clean.piiBlocked)
         #expect(clean.nickname == "Lukas")
         #expect(clean.departureCity == "Berlin")
+
+        // Emoji truncation safety
+        let emojiSan = LioChinaSimSanitizer.sanitize(nickname: "🐼🍜🚄🎉🌟🚀✈️🏯🏮🎋🌸🐉🥟🍵🎊✨🎇🎆🎈", city: "Tokyo")
+        #expect(!emojiSan.piiBlocked)
+        #expect(emojiSan.nickname.count == 18)
 
         let state = LioChinaSimEngine.start(mode: .fullFive)
         let stamp = LioChinaSimStampSummary.make(from: state, language: .german, rawNickname: "Lukas", rawCity: "Berlin")

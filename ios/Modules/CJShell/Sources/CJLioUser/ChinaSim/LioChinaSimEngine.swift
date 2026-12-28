@@ -486,28 +486,63 @@ public struct LioChinaSimSanitizedIdentity: Equatable, Hashable, Sendable {
 
 public enum LioChinaSimSanitizer {
     private static let emailRegex = try! NSRegularExpression(
-        pattern: #"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}"#,
+        pattern: #"(?:[A-Z0-9._%+-]+@[A-Z0-9.-]*)|(?:@[A-Z0-9.-]+\.[A-Z]{2,})"#,
         options: [.caseInsensitive]
     )
-    private static let phoneRegex = try! NSRegularExpression(pattern: #"(?:\+?\d[\d\s\-()]{6,}\d)"#)
+    private static let phoneOrCardRegex = try! NSRegularExpression(
+        pattern: #"(?:\+?\d(?:[\s.\-–—−_()·•/]*\d){6,})"#
+    )
     private static let passportRegex = try! NSRegularExpression(
-        pattern: #"\b[A-Z]{1,2}\d{6,9}\b|护照|passport|身份证"#,
+        pattern: #"\b[A-Z]{1,2}[\s.\-–—]?\d{6,9}\b|护照|passport|身份证|居民证"#,
         options: [.caseInsensitive]
     )
     private static let roomRegex = try! NSRegularExpression(
-        pattern: #"\b(?:room|rm|suite)\s*#?\s*\d{2,5}\b|房号|房间\s*\d+"#,
+        pattern: #"\b(?:room|rm|suite|apt|unit)\s*#?\s*\d{2,5}\b|房号|房间\s*\d+"#,
+        options: [.caseInsensitive]
+    )
+    private static let wechatRegex = try! NSRegularExpression(
+        pattern: #"\bwxid_[A-Z0-9_-]{3,}\b|\b(?:wechat|vx|weixin)\s*[:#\-]?\s*[A-Z0-9_.\-]{3,}|(?:v信|微信(?:号)?)\s*[:#\-]?\s*[A-Z0-9_.\-]{2,}|v信|微信号"#,
         options: [.caseInsensitive]
     )
     private static let urlRegex = try! NSRegularExpression(pattern: #"https?://|www\."#, options: [.caseInsensitive])
 
+    private static func normalizeForPIICheck(_ raw: String) -> String {
+        let nfkc = raw.precomposedStringWithCompatibilityMapping
+        var out = String.UnicodeScalarView()
+        out.reserveCapacity(nfkc.unicodeScalars.count)
+        for scalar in nfkc.unicodeScalars {
+            // Strip all Unicode format characters (\p{Cf}) and soft hyphen (U+00AD).
+            if scalar.properties.generalCategory == .format || scalar.value == 0x00AD {
+                continue
+            }
+            switch scalar.value {
+            case 0x2010...0x2015, 0x2212, 0xFE58, 0xFE63, 0xFF0D:
+                out.append(UnicodeScalar(0x2D)!) // "-"
+            case 0x00B7, 0x2022, 0x2024, 0x2027, 0x3002, 0xFF0E:
+                out.append(UnicodeScalar(0x2E)!) // "."
+            default:
+                out.append(scalar)
+            }
+        }
+        return String(out)
+            .split(whereSeparator: \.isWhitespace)
+            .joined(separator: " ")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
     public static func containsPII(_ raw: String) -> Bool {
-        let stripped = stripInvisible(raw)
-        if LioWalletPIIGuard.containsForbiddenPII(in: stripped, forbidRoomNumber: true) {
+        let normalized = normalizeForPIICheck(raw)
+        if normalized.isEmpty { return false }
+        if LioWalletPIIGuard.containsForbiddenPII(in: normalized, forbidRoomNumber: true) {
             return true
         }
-        let range = NSRange(stripped.startIndex..., in: stripped)
-        for regex in [emailRegex, phoneRegex, passportRegex, roomRegex, urlRegex] {
-            if regex.firstMatch(in: stripped, range: range) != nil {
+        let digitCount = normalized.unicodeScalars.filter { (0x30...0x39).contains($0.value) }.count
+        if digitCount >= 7 {
+            return true
+        }
+        let range = NSRange(normalized.startIndex..., in: normalized)
+        for regex in [emailRegex, phoneOrCardRegex, passportRegex, roomRegex, wechatRegex, urlRegex] {
+            if regex.firstMatch(in: normalized, range: range) != nil {
                 return true
             }
         }
@@ -520,29 +555,27 @@ public enum LioChinaSimSanitizer {
         defaultNickname: String = "Explorer",
         defaultCity: String = "Shanghai"
     ) -> LioChinaSimSanitizedIdentity {
-        let cleanNick = clampText(rawNickname, maxLength: 18)
-        let cleanCity = clampText(rawCity, maxLength: 24)
-        let nickBlocked = !cleanNick.isEmpty && containsPII(cleanNick)
-        let cityBlocked = !cleanCity.isEmpty && containsPII(cleanCity)
+        // Evaluate PII strictly on the FULL untruncated input BEFORE clamping length.
+        let nickBlocked = !rawNickname.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && containsPII(rawNickname)
+        let cityBlocked = !rawCity.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && containsPII(rawCity)
+        let cleanNick = nickBlocked ? "" : clampText(rawNickname, maxLength: 18)
+        let cleanCity = cityBlocked ? "" : clampText(rawCity, maxLength: 24)
         return LioChinaSimSanitizedIdentity(
-            nickname: (!cleanNick.isEmpty && !nickBlocked) ? cleanNick : defaultNickname,
-            departureCity: (!cleanCity.isEmpty && !cityBlocked) ? cleanCity : defaultCity,
+            nickname: cleanNick.isEmpty ? defaultNickname : cleanNick,
+            departureCity: cleanCity.isEmpty ? defaultCity : cleanCity,
             piiBlocked: nickBlocked || cityBlocked
         )
     }
 
-    private static func stripInvisible(_ raw: String) -> String {
-        String(raw.unicodeScalars.filter { scalar in
-            !(0x200B...0x200F).contains(scalar.value)
-                && !(0x202A...0x202E).contains(scalar.value)
-                && !(0x2060...0x2069).contains(scalar.value)
-                && scalar.value != 0xFEFF
-        })
-    }
-
     private static func clampText(_ raw: String, maxLength: Int) -> String {
-        let filtered = stripInvisible(raw).unicodeScalars.filter { scalar in
-            scalar.value >= 0x20 && scalar.value != 0x7F && !(0x80...0x9F).contains(scalar.value)
+        let filtered = raw.unicodeScalars.filter { scalar in
+            scalar.properties.generalCategory != .format
+                && scalar.value != 0x00AD
+                && scalar.value >= 0x20
+                && scalar.value != 0x7F
+                && !(0x80...0x9F).contains(scalar.value)
                 && !["<", ">", "\"", "'", "`", "\\"].contains(Character(scalar))
         }
         let collapsed = String(filtered)

@@ -2,6 +2,7 @@ package cn.go2china.android.chinasim
 
 import cn.go2china.android.i18n.G2CLocale
 import java.security.MessageDigest
+import java.text.Normalizer
 import java.util.Locale
 
 enum class ChinaSimMode(val wireCode: String) {
@@ -422,19 +423,44 @@ data class SanitizedStampIdentity(
 )
 
 object ChinaSimSanitizer {
-    private val emailRe = Regex("[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}", RegexOption.IGNORE_CASE)
-    private val phoneRe = Regex("(?:\\+?\\d[\\d\\s\\-()]{6,}\\d)")
-    private val passportRe = Regex("\\b[A-Z]{1,2}\\d{6,9}\\b|护照|passport|身份证", RegexOption.IGNORE_CASE)
-    private val roomRe = Regex("\\b(?:room|rm|suite)\\s*#?\\s*\\d{2,5}\\b|房号|房间\\s*\\d+", RegexOption.IGNORE_CASE)
+    private val emailRe = Regex("(?:[A-Z0-9._%+-]+@[A-Z0-9.-]*)|(?:@[A-Z0-9.-]+\\.[A-Z]{2,})", RegexOption.IGNORE_CASE)
+    private val phoneOrCardRe = Regex("(?:\\+?\\d(?:[\\s.\\-–—−_()·•/]*\\d){6,})")
+    private val passportRe = Regex("\\b[A-Z]{1,2}[\\s.\\-–—]?\\d{6,9}\\b|护照|passport|身份证|居民证", RegexOption.IGNORE_CASE)
+    private val roomRe = Regex("\\b(?:room|rm|suite|apt|unit)\\s*#?\\s*\\d{2,5}\\b|房号|房间\\s*\\d+", RegexOption.IGNORE_CASE)
+    private val wechatRe = Regex(
+        "\\bwxid_[A-Z0-9_-]{3,}\\b|\\b(?:wechat|vx|weixin)\\s*[:#\\-]?\\s*[A-Z0-9_.\\-]{3,}|(?:v信|微信(?:号)?)\\s*[:#\\-]?\\s*[A-Z0-9_.\\-]{2,}|v信|微信号",
+        RegexOption.IGNORE_CASE,
+    )
     private val urlRe = Regex("https?://|www\\.", RegexOption.IGNORE_CASE)
 
+    private fun normalizeForPiiCheck(raw: String): String {
+        val nfkc = Normalizer.normalize(raw, Normalizer.Form.NFKC)
+        val sb = StringBuilder(nfkc.length)
+        var idx = 0
+        while (idx < nfkc.length) {
+            val cp = nfkc.codePointAt(idx)
+            idx += Character.charCount(cp)
+            if (Character.getType(cp) == Character.FORMAT.toInt() || cp == 0x00AD) continue
+            when (cp) {
+                in 0x2010..0x2015, 0x2212, 0xFE58, 0xFE63, 0xFF0D -> sb.append('-')
+                0x00B7, 0x2022, 0x2024, 0x2027, 0x3002, 0xFF0E -> sb.append('.')
+                else -> sb.appendCodePoint(cp)
+            }
+        }
+        return sb.toString().trim().replace(Regex("\\s+"), " ")
+    }
+
     fun containsPii(raw: String): Boolean {
-        val cleaned = stripInvisible(raw)
-        return emailRe.containsMatchIn(cleaned) ||
-            phoneRe.containsMatchIn(cleaned) ||
-            passportRe.containsMatchIn(cleaned) ||
-            roomRe.containsMatchIn(cleaned) ||
-            urlRe.containsMatchIn(cleaned)
+        val normalized = normalizeForPiiCheck(raw)
+        if (normalized.isEmpty()) return false
+        val digitCount = normalized.count { it in '0'..'9' }
+        if (digitCount >= 7) return true
+        return emailRe.containsMatchIn(normalized) ||
+            phoneOrCardRe.containsMatchIn(normalized) ||
+            passportRe.containsMatchIn(normalized) ||
+            roomRe.containsMatchIn(normalized) ||
+            wechatRe.containsMatchIn(normalized) ||
+            urlRe.containsMatchIn(normalized)
     }
 
     fun sanitize(
@@ -443,30 +469,45 @@ object ChinaSimSanitizer {
         defaultNickname: String = "Explorer",
         defaultCity: String = "Shanghai",
     ): SanitizedStampIdentity {
-        val cleanNick = clamp(rawNickname, 18)
-        val cleanCity = clamp(rawCity, 24)
-        val nickBlocked = cleanNick.isNotEmpty() && containsPii(cleanNick)
-        val cityBlocked = cleanCity.isNotEmpty() && containsPii(cleanCity)
+        // CRITICAL: Detect PII on the FULL untruncated string BEFORE code-point truncation.
+        val nickBlocked = rawNickname.isNotBlank() && containsPii(rawNickname)
+        val cityBlocked = rawCity.isNotBlank() && containsPii(rawCity)
+        val cleanNick = if (nickBlocked) "" else clampCodePoints(rawNickname, 18)
+        val cleanCity = if (cityBlocked) "" else clampCodePoints(rawCity, 24)
         return SanitizedStampIdentity(
-            nickname = if (cleanNick.isNotEmpty() && !nickBlocked) cleanNick else defaultNickname,
-            departureCity = if (cleanCity.isNotEmpty() && !cityBlocked) cleanCity else defaultCity,
+            nickname = cleanNick.ifEmpty { defaultNickname },
+            departureCity = cleanCity.ifEmpty { defaultCity },
             piiBlocked = nickBlocked || cityBlocked,
         )
     }
 
-    private fun stripInvisible(raw: String): String = raw.filter { ch ->
-        val code = ch.code
-        code !in 0x200B..0x200F && code !in 0x202A..0x202E && code !in 0x2060..0x2069 && code != 0xFEFF
-    }
-
-    private fun clamp(raw: String, maxLen: Int): String = stripInvisible(raw)
-        .filter { ch ->
-            val code = ch.code
-            code >= 0x20 && code != 0x7F && code !in 0x80..0x9F && ch !in "<>\"'`\\"
+    private fun clampCodePoints(raw: String, maxCodePoints: Int): String {
+        val filtered = StringBuilder(raw.length)
+        var idx = 0
+        while (idx < raw.length) {
+            val cp = raw.codePointAt(idx)
+            idx += Character.charCount(cp)
+            // Drop unpaired surrogates, format chars (\p{Cf}), soft hyphen, XML-illegal controls & HTML/XML metachars
+            if (cp in 0xD800..0xDFFF) continue
+            if (Character.getType(cp) == Character.FORMAT.toInt() || cp == 0x00AD) continue
+            if (cp < 0x20 || cp == 0x7F || cp in 0x80..0x9F) continue
+            if (cp == '<'.code || cp == '>'.code || cp == '"'.code || cp == '\''.code || cp == '`'.code || cp == '\\'.code) {
+                continue
+            }
+            filtered.appendCodePoint(cp)
         }
-        .trim()
-        .replace(Regex("\\s+"), " ")
-        .take(maxLen)
+        val collapsed = filtered.toString().trim().replace(Regex("\\s+"), " ")
+        val out = StringBuilder()
+        var count = 0
+        var cIdx = 0
+        while (cIdx < collapsed.length && count < maxCodePoints) {
+            val cp = collapsed.codePointAt(cIdx)
+            cIdx += Character.charCount(cp)
+            out.appendCodePoint(cp)
+            count += 1
+        }
+        return out.toString()
+    }
 }
 
 data class ChinaSimStampSummary(

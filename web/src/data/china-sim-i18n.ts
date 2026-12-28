@@ -116,6 +116,7 @@ export interface ChinaSimLocaleCopy {
   tableHeading: string;
   tableHeaders: [string, string, string];
   tableRows: Array<[string, string, string]>;
+  faqHeading: string;
   faqs: Array<{ q: string; a: string }>;
 }
 
@@ -305,6 +306,7 @@ export const CHINA_SIM_UI: Record<ToolLocale, ChinaSimLocaleCopy> = {
       ['Level 4', 'Curbside ride-hailing confirmation', 'Recognize “尾号多少？” (last 4 digits) + verify full license plate before entering'],
       ['Level 5', 'Arrival card & instant tax refund', 'Official NIA arrival card is ¥0 free; Instant Tax Refund requires Customs verification before bag drop'],
     ],
+    faqHeading: 'FAQ',
     faqs: [
       {
         q: 'Does China Sim require an account or send my data to any AI server?',
@@ -506,6 +508,7 @@ export const CHINA_SIM_UI: Record<ToolLocale, ChinaSimLocaleCopy> = {
       ['第 4 关', '网约车路边核对暗号', '听懂司机问“尾号多少？”并报出手机号后 4 位，上车前核对完整车牌号'],
       ['第 5 关', '机场入境卡与即买即退核销', '官方 NIA 电子入境卡完全免费；即买即退必须在托运前经机场海关查验解冻预授权'],
     ],
+    faqHeading: '常见问题',
     faqs: [
       {
         q: '玩 China Sim 需要登录账号或调用后端大模型吗？',
@@ -707,6 +710,7 @@ export const CHINA_SIM_UI: Record<ToolLocale, ChinaSimLocaleCopy> = {
       ['ステージ4', '配車アプリの乗車確認', '「尾号多少？」（下4桁）に即答し、ナンバープレートを完全照合'],
       ['ステージ5', '入国カードと即時免税（即買即退）', '公式NIAは無料。即時免税は手荷物預け前に税関確認が必須'],
     ],
+    faqHeading: 'よくある質問',
     faqs: [
       {
         q: 'ログインやAIサーバー通信は発生しますか？',
@@ -908,6 +912,7 @@ export const CHINA_SIM_UI: Record<ToolLocale, ChinaSimLocaleCopy> = {
       ['4단계', '호출 차량 탑승 확인', '“尾号多少？”(끝 4자리) 응답 + 번호판 완전 대조'],
       ['5단계', '입국카드 & 즉시 환급', '공식 NIA 입국카드는 무료, 즉시 환급은 위탁 전 세관 확인 필수'],
     ],
+    faqHeading: '자주 묻는 질문',
     faqs: [
       {
         q: 'China Sim은 로그인이나 백엔드 AI 호출이 필요한가요?',
@@ -1109,6 +1114,7 @@ export const CHINA_SIM_UI: Record<ToolLocale, ChinaSimLocaleCopy> = {
       ['Niveau 4', 'Prise en charge VTC', 'Comprendre « 尾号多少？ » (4 derniers chiffres) + vérifier la plaque'],
       ['Niveau 5', 'Carte d’arrivée & détaxe instantanée', 'NIA officiel = 0 ¥ ; validation douanière obligatoire avant dépôt bagages'],
     ],
+    faqHeading: 'Questions fréquentes',
     faqs: [
       {
         q: 'Faut-il un compte ou un serveur IA pour jouer à China Sim ?',
@@ -1310,6 +1316,7 @@ export const CHINA_SIM_UI: Record<ToolLocale, ChinaSimLocaleCopy> = {
       ['Nivel 4', 'Recogida en coche', 'Reconocer “尾号多少？” (4 dígitos) y verificar matrícula'],
       ['Nivel 5', 'Tarjeta de llegada y reembolso fiscal', 'NIA oficial = ¥0 gratis; reembolso instantáneo exige Aduanas antes de facturar'],
     ],
+    faqHeading: 'Preguntas frecuentes',
     faqs: [
       {
         q: '¿Necesito cuenta o conexión a servidores de IA para usar China Sim?',
@@ -1511,6 +1518,7 @@ export const CHINA_SIM_UI: Record<ToolLocale, ChinaSimLocaleCopy> = {
       ['Уровень 4', 'Посадка в такси', 'Узнать «尾号多少？» (4 цифры телефона) и сверить номер авто'],
       ['Уровень 5', 'Карта прибытия и такс-фри', 'Официальная NIA бесплатна; мгновенный возврат требует таможню до багажа'],
     ],
+    faqHeading: 'Частые вопросы',
     faqs: [
       {
         q: 'Нужен ли аккаунт или сервер ИИ для работы China Sim?',
@@ -1712,6 +1720,7 @@ export const CHINA_SIM_UI: Record<ToolLocale, ChinaSimLocaleCopy> = {
       ['Level 4', 'Fahrdienst-Einstieg', '„尾号多少？“ (4 Endziffern) verstehen & Kennzeichen abgleichen'],
       ['Level 5', 'Einreisekarte & Sofort-Steuererstattung', 'Offizielle NIA ist ¥0 gratis; Zollkontrolle vor Gepäckaufgabe ist Pflicht'],
     ],
+    faqHeading: 'Häufige Fragen',
     faqs: [
       {
         q: 'Braucht China Sim ein Konto oder KI-Server?',
@@ -1913,6 +1922,7 @@ export const CHINA_SIM_UI: Record<ToolLocale, ChinaSimLocaleCopy> = {
       ['المرحلة 4', 'استلام سيارة التطبيق', 'فهم «尾号多少？» (آخر 4 أرقام) ومطابقة اللوحة قبل الركوب'],
       ['المرحلة 5', 'بطاقة الوصول واسترداد الضريبة', 'بوابة NIA الرسمية مجانية ¥0؛ الاسترداد الفوري يتطلب الجمارك قبل الشحن'],
     ],
+    faqHeading: 'الأسئلة الشائعة',
     faqs: [
       {
         q: 'هل يتطلب China Sim تسجيل دخول أو استدعاء خوادم ذكاء اصطناعي؟',

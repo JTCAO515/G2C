@@ -313,35 +313,32 @@ function drawCanvasStampPng(
   ctx.strokeStyle = '#E4DACB';
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(120, 1430);
-  ctx.lineTo(960, 1430);
+  ctx.moveTo(120, 1425);
+  ctx.lineTo(960, 1425);
   ctx.stroke();
 
+  // Left attribution column strictly capped at maxWidth=560 so it never overlaps QR at x=710
   ctx.textAlign = 'left';
   ctx.fillStyle = '#1F1A15';
-  ctx.font = '700 34px "Onest", system-ui, sans-serif';
-  ctx.fillText(copy.stampCard.scanCta, 120, 1540);
+  ctx.font = '700 28px "Onest", system-ui, sans-serif';
+  ctx.fillText(copy.stampCard.scanCta, 120, 1528, 560);
 
   ctx.fillStyle = '#564E47';
-  ctx.font = '500 26px "Onest", system-ui, sans-serif';
-  ctx.fillText('go2china.space/sim · go2china.space/start', 120, 1598);
+  ctx.font = '500 24px "Onest", system-ui, sans-serif';
+  ctx.fillText('go2china.space/sim · go2china.space/start', 120, 1588, 560);
 
   ctx.fillStyle = '#866116';
-  ctx.font = '600 24px "Onest", system-ui, sans-serif';
-  ctx.fillText(`Ref: ${stamp.anonymousRef} · Zero PII`, 120, 1652);
+  ctx.font = '600 22px "Onest", system-ui, sans-serif';
+  ctx.fillText(`Ref: ${stamp.anonymousRef} · Zero PII`, 120, 1640, 560);
 
-  ctx.fillStyle = '#625565';
-  ctx.font = '400 20px "Onest", system-ui, sans-serif';
-  ctx.fillText('Educational Simulation — Not affiliated with Alipay, WeChat, Amap, or 12306.', 120, 1765);
-
-  // Genuine ISO/IEC 18004 QR code drawn directly on Canvas
+  // Genuine ISO/IEC 18004 QR code drawn directly on Canvas (x=710..970, y=1470..1730)
   const qr = encodeSimStampQr(stamp.universalLinkUrl);
   const quiet = 4;
   const total = qr.size + quiet * 2;
-  const boxSize = 280;
+  const boxSize = 260;
   const cell = boxSize / total;
-  const qrX = 720;
-  const qrY = 1490;
+  const qrX = 710;
+  const qrY = 1470;
 
   ctx.fillStyle = '#FFFFFF';
   ctx.strokeStyle = '#E4DACB';
@@ -363,6 +360,17 @@ function drawCanvasStampPng(
       );
     }
   }
+
+  // Centered disclaimer placed cleanly below QR box (y=1806, inside dashed border y=1836)
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#625565';
+  ctx.font = '400 20px "Onest", system-ui, sans-serif';
+  ctx.fillText(
+    'Educational Simulation — Not affiliated with Alipay, WeChat, Amap, or 12306.',
+    540,
+    1806,
+    840,
+  );
 
   return canvas.toDataURL('image/png');
 }
@@ -910,7 +918,8 @@ function initChinaSim() {
     conversionBox.append(el('p', '', copy.starterPackDesc));
     const ctaRow = el('div', 'sim-stamp-actions');
     const startLink = el('a', 'btn btn-primary', copy.starterPackCta);
-    startLink.href = '/start';
+    const parsedStart = new URL(stamp.starterPackUrl);
+    startLink.href = `${parsedStart.pathname}${parsedStart.search}`;
     const appLink = el('a', 'btn btn-glass btn-sm', copy.appUniversalCta);
     appLink.href = stamp.universalLinkUrl;
     ctaRow.append(startLink, appLink);
@@ -936,8 +945,17 @@ function initChinaSim() {
     }
   };
 
+  const cancelSpeech = () => {
+    try {
+      window.speechSynthesis?.cancel();
+    } catch {
+      // Ignore speech cleanup errors
+    }
+  };
+
   const resetWithMode = (nextMode: SimMode) => {
     stopTimer();
+    cancelSpeech();
     started = false;
     mode = nextMode;
     state = createSimSession(mode);
@@ -952,8 +970,14 @@ function initChinaSim() {
 
   soundToggleBtn?.addEventListener('click', () => {
     soundEnabled = !soundEnabled;
+    if (!soundEnabled) cancelSpeech();
     soundToggleBtn.setAttribute('aria-pressed', String(soundEnabled));
     soundToggleBtn.textContent = soundEnabled ? copy.soundOnBtn : copy.soundOffBtn;
+  });
+
+  window.addEventListener('pagehide', () => {
+    stopTimer();
+    cancelSpeech();
   });
 
   brightConfirmBtn?.addEventListener('click', () => {

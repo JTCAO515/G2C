@@ -296,9 +296,26 @@ test('China Sim full 5-level & quick 4-level state machines handle every trap, b
   assert.ok(stamp.universalLinkUrl.startsWith('https://go2china.space/r/sim?'));
 });
 
-test('Zero-PII sanitizer, ISO/IEC 18004 QR round-trip decode, and 9:16 SVG stamp integrity', () => {
+test('Zero-PII sanitizer (incl. fullwidth, soft-hyphen, truncation bypass, cards & WeChat), ISO/IEC 18004 QR & non-overlapping 9:16 SVG', () => {
   for (const leaky of [
     'alex@example.com',
+    'john.smith@company.com',
+    'My cell is 13812345678',
+    'Traveler_01 E12345678',
+    '１３８１２３４５６７８',
+    'alex＠example.com',
+    'Ｅ１２３４５６７８',
+    '６２２２０２０２１２３４５６７８',
+    '138\u00AD1234\u00AD5678',
+    '+1.415.555.0199',
+    '+44 7700–900077',
+    '6222.0202.1234.567',
+    'wxid_abc12345',
+    'wechat: my_handle',
+    'vx: traveler99',
+    'v信abc123',
+    '微信号12345',
+    'john.smith@company',
     '+86 138 1234 5678',
     'Passport E12345678',
     'Room 1204 Hilton',
@@ -306,21 +323,28 @@ test('Zero-PII sanitizer, ISO/IEC 18004 QR round-trip decode, and 9:16 SVG stamp
     'https://evil.example',
   ]) {
     assert.ok(detectStampPii(leaky).length > 0, `expected PII hit for ${leaky}`);
+    const san = sanitizeStampInput(leaky, leaky);
+    assert.equal(san.piiBlocked, true, `sanitizeStampInput must block full untruncated PII: ${leaky}`);
+    assert.equal(san.nickname, 'Explorer', `nickname must fail closed for ${leaky}`);
+    assert.equal(san.departureCity, 'Shanghai', `city must fail closed for ${leaky}`);
   }
 
-  const sanitized = sanitizeStampInput('alex@example.com', 'Room 1204');
-  assert.equal(sanitized.piiBlocked, true);
-  assert.equal(sanitized.nickname, 'Explorer');
-  assert.equal(sanitized.departureCity, 'Shanghai');
+  // Code-point safe Emoji truncation & lone surrogate stripping (zero broken UTF-16 surrogates in XML)
+  const emojiLong = '🐼🍜🚄🎉🌟🚀✈️🏯🏮🎋🌸🐉🥟🍵🎊✨🎇🎆🎈🎁';
+  const emojiSan = sanitizeStampInput(emojiLong, `Tokyo\uD800City`);
+  assert.equal(emojiSan.piiBlocked, false);
+  assert.equal(Array.from(emojiSan.nickname).length, 18);
+  assert.equal(/[\uD800-\uDFFF]/.test(emojiSan.nickname.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, '')), false);
+  assert.equal(/[\uD800-\uDFFF]/.test(emojiSan.departureCity), false);
 
   let s = createSimSession('quick4');
   s = applySimAction(s, { type: 'pay_confirm_28' });
   s = applySimAction(s, { type: 'pay_split_240' });
-  const stamp = evaluateSimStamp(s, 'de', 'Lukas', 'Berlin');
+  const stamp = evaluateSimStamp(s, 'de', emojiSan.nickname, 'Berlin');
   const qr = encodeSimStampQr(stamp.universalLinkUrl);
   const decoded = decodeIso18004QrPayload(qr.modules);
   assert.equal(decoded, stamp.universalLinkUrl);
-  assert.ok(!decoded.includes('Lukas') && !decoded.includes('Berlin'), 'QR attribution URL must remain zero-PII');
+  assert.ok(!decoded.includes('Berlin'), 'QR attribution URL must remain zero-PII');
 
   const svg = buildPassportStampSvgString(stamp, {
     brandTitle: 'GO2CHINA · CHINA SIM',
@@ -329,13 +353,22 @@ test('Zero-PII sanitizer, ISO/IEC 18004 QR round-trip decode, and 9:16 SVG stamp
     speedLabel: 'ZEIT',
     clearedLabel: 'GESCHAFFT',
     feeSavedLabel: 'GESPART',
-    scanCta: 'Scannen',
+    scanCta: 'Scannen & meine Zeit schlagen',
     disclaimer: CHINA_SIM_DISCLAIMER_EN,
   });
   assert.ok(svg.includes('width="1080" height="1920"'), 'Passport stamp must be 9:16 (1080x1920)');
-  assert.ok(svg.includes('Lukas · Berlin'));
   assert.ok(svg.includes('Not affiliated with Alipay, WeChat, Amap, or 12306'));
   assert.ok(svg.includes('<path d="M'));
+  // Verify disclaimer y=1806 is strictly below QR box bottom (1470 + 260 = 1730) and inside border (1836)
+  const qrRect = svg.match(/<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)" rx="12"/);
+  assert.ok(qrRect, 'missing QR rect');
+  const qrBottom = Number(qrRect[2]) + Number(qrRect[4]);
+  const discMatch = svg.match(/<text x="540" y="(\d+)"[^>]*>Educational Simulation/);
+  assert.ok(discMatch, 'missing centered disclaimer text');
+  const discY = Number(discMatch[1]);
+  assert.ok(discY > qrBottom + 40 && discY < 1836, `disclaimer y=${discY} must clear QR bottom=${qrBottom}`);
+  // No unpaired UTF-16 surrogates or XML-illegal control characters
+  assert.equal(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(svg), false);
 });
 
 test('All 9 locales of /sim (including de & ar RTL), /r/sim, sitemap, llms*, AASA, and zero unsafe DOM sinks', () => {
