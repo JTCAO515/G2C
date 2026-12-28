@@ -105,7 +105,7 @@ public struct LioV4TurnMetrics: Equatable, Sendable {
 
     private static let nonUsefulKinds: Set<String> = [
         "status", "skeleton", "clarify", "clarification", "help", "emergency",
-        "thinking", "metadata", "meta", "placeholder", "loading", "tool_action_strip",
+        "thinking", "metadata", "meta", "placeholder", "loading", "tool_action_strip", "buttons",
     ]
 
     private static let proseKeys: [String] = [
@@ -137,7 +137,7 @@ public struct LioV4TurnMetrics: Equatable, Sendable {
         if payload["expired"]?.boolValue == true { return true }
         if payload["asset_invalid"]?.boolValue == true { return true }
         if payload["action"]?.stringValue?.lowercased() == "reselect_required" { return true }
-        for kindKey in ["kind", "ui_kind", "block_kind"] {
+        for kindKey in ["kind", "ui_kind", "block_kind", "type"] {
             if let kind = payload[kindKey]?.stringValue?.lowercased(),
                nonUsefulKinds.contains(kind) {
                 return true
@@ -549,7 +549,10 @@ public struct LioV4CursorReconciler: Equatable, Sendable {
     }
 
     /// Reconciles a `GET /v2/turns/{turn_id}/snapshot` response after `410 Gone` or resync.
-    public mutating func applyAuthorizedSnapshot(_ snapshot: LioV4TurnSnapshotResponse) -> LioV4SnapshotReconcileResult {
+    public mutating func applyAuthorizedSnapshot(
+        _ snapshot: LioV4TurnSnapshotResponse,
+        authorizedMinRetainedSeq: Int? = nil
+    ) -> LioV4SnapshotReconcileResult {
         guard snapshot.turnId == turnId else {
             return LioV4SnapshotReconcileResult(
                 reconciledPreWindowEvents: [],
@@ -615,13 +618,15 @@ public struct LioV4CursorReconciler: Equatable, Sendable {
         }
 
         // 3. Pre-window fail-closed check (410 retention window truncation with unknown or drifted epoch).
+        // P0-1 / R04: Default windowStart MUST be anchored at 1 unless the server explicitly declares
+        // an authorized truncation floor (`snapshot.minRetainedSeq` or 410 `authorizedMinRetainedSeq`).
         let windowStart: Int
         if let explicitFloor = snapshot.minRetainedSeq, explicitFloor >= 1 {
             windowStart = explicitFloor
-        } else if let firstSeq = dedupedSorted.first?.seq {
-            windowStart = firstSeq
+        } else if let authFloor = authorizedMinRetainedSeq, authFloor >= 1 {
+            windowStart = authFloor
         } else {
-            windowStart = lastAppliedSeq + 1
+            windowStart = 1
         }
 
         let epochDriftedOrUnknown = (lastKnownMemoryEpoch == nil)
@@ -666,9 +671,10 @@ public struct LioV4CursorReconciler: Equatable, Sendable {
         } else {
             var expectedSeq = windowStart
             if dedupedSorted[0].seq > expectedSeq {
-                // Explicit minRetainedSeq declared earlier than first delivered event -> missing leading gap!
+                // Unaccounted leading gap (e.g. [2, 3] with default windowStart=1, or [3, 4] after seq=1)!
                 hasInternalGap = true
-                missingSeqs = Array(expectedSeq..<dedupedSorted[0].seq)
+                let unappliedMissing = (expectedSeq..<dedupedSorted[0].seq).filter { appliedIndexBySeq[$0] == nil }
+                missingSeqs = unappliedMissing.isEmpty ? Array(expectedSeq..<dedupedSorted[0].seq) : unappliedMissing
             } else {
                 for ev in dedupedSorted {
                     if ev.seq == expectedSeq {
@@ -1140,7 +1146,7 @@ public final class LioV4SSEClient: Sendable {
                     finalMemoryEpoch: reconciler.lastKnownMemoryEpoch,
                     staleSessionAborted: true
                 )
-            } catch LioV4ServerError.cursorExpired {
+            } catch LioV4ServerError.cursorExpired(let minRetainedSeq, _) {
                 // 410 Gone -> fetch authorized snapshot and fail-closed reconcile pre-window events.
                 snapshotFallbackCount += 1
                 let snapshot: LioV4TurnSnapshotResponse
@@ -1158,7 +1164,10 @@ public final class LioV4SSEClient: Sendable {
                         staleSessionAborted: true
                     )
                 }
-                let snapResult = reconciler.applyAuthorizedSnapshot(snapshot)
+                let snapResult = reconciler.applyAuthorizedSnapshot(
+                    snapshot,
+                    authorizedMinRetainedSeq: minRetainedSeq >= 1 ? minRetainedSeq : nil
+                )
                 let nowMono = clock.nowMilliseconds()
                 for pre in snapResult.reconciledPreWindowEvents {
                     metrics.recordAppliedEvent(pre, atMonoMs: nowMono)

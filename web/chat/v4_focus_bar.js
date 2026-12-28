@@ -805,6 +805,7 @@ export class ViewGenerationController {
     this.viewId = viewId && OPAQUE_TOKEN_64_RE.test(viewId) ? viewId : makeOpaqueId('view');
     this._accountScope = typeof accountScope === 'string' && accountScope.trim() ? accountScope.trim() : null;
     this._revision = 0;
+    this._currentMemoryEpoch = null;
     this._framesByRevision = new Map();
     this._episodeBindings = new Map(); // episodeId -> { kind, journeyId, accountScope }
     this._episodeCounter = 0;
@@ -964,7 +965,7 @@ export class ViewGenerationController {
 
     const cleanLegs = normalizeLegs(legs);
     const cleanRefs = normalizeFocusRefs(focusRefs);
-    const cleanEpoch = normalizeMemoryEpoch(memoryEpoch);
+    const requestedEpoch = normalizeMemoryEpoch(memoryEpoch);
 
     const rev = explicitRevision !== null ? explicitRevision : this._revision + 1;
     if (typeof rev === 'boolean' || !Number.isSafeInteger(rev) || rev < 1) {
@@ -980,7 +981,7 @@ export class ViewGenerationController {
         existing.mode !== mode ||
         !sameLegs ||
         !sameRefs ||
-        !epochsEqual(existing.memoryEpoch, cleanEpoch)
+        !epochsEqual(existing.memoryEpoch, requestedEpoch)
       ) {
         throw new FocusRevisionConflictError(`immutable focus frame already exists at revision ${rev}`);
       }
@@ -988,6 +989,13 @@ export class ViewGenerationController {
     }
 
     const isAdvancing = rev >= this._revision;
+    // P2-5: Enforce strict monotonic memory_epoch when advancing focus (never regress initialized epoch).
+    const cleanEpoch =
+      isAdvancing && this._currentMemoryEpoch !== null
+        ? requestedEpoch !== null
+          ? Math.max(this._currentMemoryEpoch, requestedEpoch)
+          : this._currentMemoryEpoch
+        : requestedEpoch;
 
     // Manual selection of another venue immediately invalidates previous menu handle R,
     // ONLY when advancing/replacing active focus (never for historical explicitRevision < _revision!).
@@ -1045,6 +1053,10 @@ export class ViewGenerationController {
     );
     if (isAdvancing) {
       this._revision = rev;
+      if (cleanEpoch !== null) {
+        this._currentMemoryEpoch =
+          this._currentMemoryEpoch !== null ? Math.max(this._currentMemoryEpoch, cleanEpoch) : cleanEpoch;
+      }
       this._activeFrame = frame;
       this._pendingClarify = null;
     }
@@ -1106,8 +1118,13 @@ export class ViewGenerationController {
     if (typeof targetCityKey !== 'string' || !CITY_KEY_RE.test(targetCityKey)) {
       throw new FocusValidationError(`invalid targetCityKey: ${String(targetCityKey)}`);
     }
+    const targetEpisode = this.resolveEpisodeId({
+      preferredEpisodeId: episodeId,
+      mode: 'preview',
+      journeyId: null,
+    });
     return this.transitionFocus({
-      episodeId: episodeId || makeOpaqueId('ep_preview'),
+      episodeId: targetEpisode,
       journeyId: null,
       mode: 'preview',
       legs: [{ leg_no: 1, city_key: targetCityKey }],
@@ -1702,6 +1719,7 @@ export class ViewGenerationController {
       typeof nextAccountScope === 'string' && nextAccountScope.trim() ? nextAccountScope.trim() : null;
     this._activeFrame = null;
     this._revision = 0;
+    this._currentMemoryEpoch = null;
     this.viewId = makeOpaqueId('view');
     this._basisExpanded = false;
     this._pendingClarify = null;

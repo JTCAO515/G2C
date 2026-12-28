@@ -36,6 +36,7 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from cj_api.app import create_app
+from cj_api.lio_v4.ports_and_constants import is_readable_useful_payload
 from cj_api.lio_v4_turns import (
     CursorStreamReconciler,
     FocusLegInput,
@@ -48,6 +49,7 @@ from cj_api.lio_v4_turns import (
     V4TurnEngine,
     ViewGenerationInput,
 )
+from pydantic import ValidationError
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 SWIFT_LIO_V4_DIR = REPO_ROOT / 'ios/Modules/CJMessageClient/Sources/CJMessageHTTP/LioV4'
@@ -203,7 +205,7 @@ const lateE5 = recEpoch.applySnapshot({
 const redactedReceipt = sseClient.normalizeWireEvent({
   turn_id: 't_rec', seq: 2, event_type: 'receipt', cursor: 'seq:2', redacted: true,
   payload: { action_id: 'act_w', outcome: 'SAVED', journey_version: 8, display_summary: sentinel },
-}, 'en');
+}, { locale: 'en' });
 
 // 4. P06 / R04: snapshot [1, 3] stops cursor at 1 with needsResync & missingSeqs=[2]
 const recGap = new sseClient.CursorStreamReconciler({ initialMemoryEpoch: 1, locale: 'en' });
@@ -606,6 +608,18 @@ class WS0CrossStackP0RegressionTests(unittest.TestCase):
             {'type': 'tool_action_strip', 'buttons': [{'id': 'b1', 'label': 'Open'}]},
         )
         engine.append_event(scope, created.turn_id, 'verified_block', {'plan_verified': False, 'text': 'Unverified'})
+        # R1 P0-3: top-level `type` MUST disqualify non-useful UI blocks even with `text` / `items`
+        for bad_typed in (
+            {'type': 'tool_action_strip', 'text': 'Open map'},
+            {'type': 'buttons', 'items': [{'label': 'Book'}]},
+            {'type': 'skeleton', 'text': 'Loading...'},
+            {'type': 'clarify', 'text': 'Which branch?'},
+            {'type': 'help', 'text': 'Call 120'},
+        ):
+            engine.append_event(scope, created.turn_id, 'verified_block', bad_typed)
+        # R1 P2-2: bare venue_id on proposal MUST NOT count as useful content
+        self.assertFalse(is_readable_useful_payload('proposal', {'venue_id': 'v_1'}))
+        self.assertTrue(is_readable_useful_payload('proposal', {'venue_name': 'A分店'}))
         snap = engine.authorized_snapshot(scope, created.turn_id)
         self.assertIsNone(snap.timing.t_useful_ms)
         self.assertIsNone(snap.timing.t_text_ms)
@@ -674,6 +688,73 @@ class WS0CrossStackP0RegressionTests(unittest.TestCase):
         self.assertEqual(rec_gap.ingest(g1_bad), [])
         self.assertEqual(rec_gap.sequence_conflict_count, 1)
         self.assertEqual(rec_gap.applied_events[0].payload['text'], 'B1')
+
+        # R1 P0-1: Python default min_retained_seq=1 catches leading [2, 3] and mid-stream 1 -> [3, 4] gaps!
+        rec_lead = CursorStreamReconciler(turn_id='t_lead', initial_memory_epoch=1)
+        lead_res = rec_lead.apply_snapshot(
+            TurnSnapshotResponse(
+                turn_id='t_lead', run_ref='run_l', episode_id='ep_l', status='completed',
+                last_seq=3, memory_epoch=1,
+                events=[
+                    TurnWireEvent(turn_id='t_lead', seq=2, event_type='verified_block', cursor='seq:2', payload={'text': 'B2'}),
+                    TurnWireEvent(turn_id='t_lead', seq=3, event_type='end', cursor='seq:3', payload={'outcome': 'done'}),
+                ],
+                timing=TurnTimingBreakdown(accepted_mono_ms=1.0),
+            )
+        )
+        self.assertTrue(lead_res['has_internal_gap'])
+        self.assertEqual(lead_res['missing_seqs'], [1])
+        self.assertEqual(rec_lead.resume_after_seq, 0)
+        self.assertFalse(rec_lead.terminal_reached)
+
+        rec_mid = CursorStreamReconciler(turn_id='t_mid', initial_memory_epoch=1)
+        rec_mid.ingest(TurnWireEvent(turn_id='t_mid', seq=1, event_type='verified_block', cursor='seq:1', payload={'text': 'B1'}))
+        mid_res = rec_mid.apply_snapshot(
+            TurnSnapshotResponse(
+                turn_id='t_mid', run_ref='run_m', episode_id='ep_m', status='completed',
+                last_seq=4, memory_epoch=1,
+                events=[
+                    TurnWireEvent(turn_id='t_mid', seq=3, event_type='verified_block', cursor='seq:3', payload={'text': 'B3'}),
+                    TurnWireEvent(turn_id='t_mid', seq=4, event_type='end', cursor='seq:4', payload={'outcome': 'done'}),
+                ],
+                timing=TurnTimingBreakdown(accepted_mono_ms=1.0),
+            )
+        )
+        self.assertTrue(mid_res['has_internal_gap'])
+        self.assertEqual(mid_res['missing_seqs'], [2])
+        self.assertEqual(rec_mid.resume_after_seq, 1)
+        self.assertFalse(rec_mid.terminal_reached)
+
+        # R1 P1-1: TurnSnapshotResponse rejects bool/negative memory_epoch + 410 pre-window fail-closed purge!
+        for bad_ep in (True, False, -1):
+            with self.assertRaises(ValidationError):
+                TurnSnapshotResponse(
+                    turn_id='t_bad', run_ref='run_b', episode_id='ep_b', status='running',
+                    last_seq=0, memory_epoch=bad_ep, events=[], timing=TurnTimingBreakdown(accepted_mono_ms=1.0),
+                )
+
+        rec_410 = CursorStreamReconciler(turn_id='t_410', initial_memory_epoch=1)
+        rec_410.ingest(TurnWireEvent(turn_id='t_410', seq=1, event_type='verified_block', cursor='seq:1', payload={'text': SENTINEL_SECRET}))
+        rec_410.ingest(
+            TurnWireEvent(
+                turn_id='t_410', seq=2, event_type='receipt', cursor='seq:2',
+                payload={'action_id': 'a_410', 'outcome': 'SAVED', 'journey_version': 8, 'display_summary': SENTINEL_SECRET},
+            )
+        )
+        res_410 = rec_410.apply_snapshot(
+            TurnSnapshotResponse(
+                turn_id='t_410', run_ref='run_410', episode_id='ep_410', status='completed',
+                last_seq=3, min_retained_seq=3, memory_epoch=2,
+                events=[TurnWireEvent(turn_id='t_410', seq=3, event_type='end', cursor='seq:3', payload={'outcome': 'done'})],
+                timing=TurnTimingBreakdown(accepted_mono_ms=1.0),
+            )
+        )
+        self.assertTrue(res_410['pre_window_fail_closed_triggered'])
+        self.assertTrue(rec_410.applied_events[0].tombstone)
+        self.assertIsNone(rec_410.applied_events[0].payload)
+        self.assertTrue(rec_410.applied_events[1].redacted)
+        self.assertEqual(rec_410.applied_events[1].payload['outcome'], 'SAVED')
+        self.assertNotIn(SENTINEL_SECRET, json.dumps([e.model_dump(mode='json') for e in rec_410.applied_events]))
 
         # 4) P09: V4TurnEngine rejects cross-journey reuse on same episode_id
         engine.create_turn(

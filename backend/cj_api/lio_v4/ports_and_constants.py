@@ -127,13 +127,17 @@ def verify_port_authorized(
 
     mod_names = [
         str(getattr(type(port), '__module__', '') or ''),
+        str(getattr(port, '__module__', '') or ''),
+        str(getattr(port, '__name__', '') or ''),
         str(getattr(port, 'module_name', '') or ''),
     ]
     for mod_name in mod_names:
         if not mod_name:
             continue
-        if mod_name in RETIRED_LEGACY_MODULE_NAMES or mod_name.endswith(
-            ('.local_lio_planning', '.local_lio_national')
+        if (
+            mod_name in RETIRED_LEGACY_MODULE_NAMES
+            or mod_name in ('local_lio_planning', 'local_lio_national')
+            or mod_name.endswith(('.local_lio_planning', '.local_lio_national'))
         ):
             raise PortAuthorizationError(f'retired legacy module {mod_name!r} forbidden as {port_kind}')
         if 'memory_erasure_recover_tool' in mod_name:
@@ -153,12 +157,13 @@ def verify_port_authorized(
                 if forbidden in lowered:
                     raise PortAuthorizationError(f'forbidden provider {forbidden!r} rejected in {port_kind}.{attr}')
 
-    explicit_provider = getattr(port, 'provider', None) or getattr(port, 'vendor', None)
-    if isinstance(explicit_provider, str) and explicit_provider.strip():
-        norm_provider = explicit_provider.strip().lower()
-        allowed = APPROVED_MODEL_PROVIDERS | _LOCAL_SAFE_TEST_PROVIDERS
-        if norm_provider not in allowed:
-            raise PortAuthorizationError(f'unapproved provider {explicit_provider!r} in {port_kind}')
+    allowed = APPROVED_MODEL_PROVIDERS | _LOCAL_SAFE_TEST_PROVIDERS
+    for attr in ('provider', 'vendor'):
+        explicit_provider = getattr(port, attr, None)
+        if isinstance(explicit_provider, str) and explicit_provider.strip():
+            norm_provider = explicit_provider.strip().lower()
+            if norm_provider not in allowed:
+                raise PortAuthorizationError(f'unapproved {attr} {explicit_provider!r} in {port_kind}')
 
 
 # ---------------------------------------------------------------------------
@@ -225,7 +230,7 @@ def unsaved_plan_answer(worker: Any, binding: Any, state: Any, locale: str, *, r
 
 _NON_USEFUL_KINDS: frozenset[str] = frozenset({
     'status', 'skeleton', 'clarify', 'clarification', 'help', 'emergency',
-    'thinking', 'metadata', 'meta', 'placeholder', 'loading', 'tool_action_strip',
+    'thinking', 'metadata', 'meta', 'placeholder', 'loading', 'tool_action_strip', 'buttons',
 })
 _PROSE_KEYS: tuple[str, ...] = (
     'text', 'content', 'body_markdown', 'markdown', 'body', 'summary', 'answer', 'message',
@@ -268,7 +273,7 @@ def _is_disqualified_payload(payload: Mapping[str, Any]) -> bool:
         return True
     if str(payload.get('action') or '').lower() == 'reselect_required':
         return True
-    for key in ('kind', 'ui_kind', 'block_kind'):
+    for key in ('kind', 'ui_kind', 'block_kind', 'type'):
         raw = payload.get(key)
         if isinstance(raw, str) and raw.lower() in _NON_USEFUL_KINDS:
             return True
@@ -359,7 +364,7 @@ def is_readable_useful_payload(event_type: str, payload: Mapping[str, Any] | Non
         if isinstance(obj, Mapping) and _has_readable_display_field(obj):
             return True
     if event_type == 'proposal':
-        for key in ('venue_name', 'venueName', 'title', 'headline', 'localDateLabel', 'venue_id', 'venue'):
+        for key in ('venue_name', 'venueName', 'title', 'headline', 'localDateLabel'):
             if _is_non_empty_str(payload.get(key)):
                 return True
     return False

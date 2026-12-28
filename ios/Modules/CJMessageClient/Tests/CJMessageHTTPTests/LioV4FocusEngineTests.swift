@@ -560,6 +560,7 @@ import Testing
             episodeId: "ep_16",
             status: .completed,
             lastSeq: 5,
+            minRetainedSeq: 4,
             memoryEpoch: 2,
             events: [e4, e5End]
         )
@@ -584,6 +585,7 @@ import Testing
             episodeId: "ep_nil",
             status: .completed,
             lastSeq: 3,
+            minRetainedSeq: 3,
             memoryEpoch: 0,
             events: [n3]
         )
@@ -892,7 +894,7 @@ import Testing
                     }
                 },
                 {
-                    throw LioV4ServerError.cursorExpired(minRetainedSeq: 3, snapshotURL: "/v2/turns/t_410/snapshot")
+                    throw LioV4ServerError.cursorExpired(minRetainedSeq: 4, snapshotURL: "/v2/turns/t_410/snapshot")
                 },
             ],
             snapshotScript: [
@@ -903,6 +905,7 @@ import Testing
                         episodeId: "ep_410",
                         status: .completed,
                         lastSeq: 4,
+                        minRetainedSeq: 4,
                         memoryEpoch: 2,
                         events: [ev4]
                     )
@@ -1850,6 +1853,53 @@ import Testing
         #expect(conflictRes.overwrittenEvents.isEmpty)
         #expect(rec.sequenceConflictCount == 1)
         #expect(rec.appliedEvents[0].payload?["text"] == .string("Block 1"))
+
+        // R1 P0-1: Default windowStart MUST be 1 when minRetainedSeq is omitted!
+        // (a) Initial lastAppliedSeq=0 receiving [2, 3] stops at 0 with missingSeqs=[1], terminalReached=false!
+        var recLeadGap = LioV4CursorReconciler(turnId: "t_lead", initialMemoryEpoch: 1)
+        let l2 = try LioV4TurnWireEvent(turnId: "t_lead", seq: 2, eventType: .verifiedBlock, payload: ["text": .string("B2")])
+        let l3 = try LioV4TurnWireEvent(turnId: "t_lead", seq: 3, eventType: .end, payload: ["outcome": .string("done")])
+        let leadRes = recLeadGap.applyAuthorizedSnapshot(
+            LioV4TurnSnapshotResponse(
+                turnId: "t_lead",
+                runRef: "run_lead",
+                episodeId: "ep_lead",
+                status: .completed,
+                lastSeq: 3,
+                minRetainedSeq: nil,
+                memoryEpoch: 1,
+                events: [l2, l3]
+            )
+        )
+        #expect(leadRes.hasInternalGap)
+        #expect(leadRes.missingSeqs == [1])
+        #expect(leadRes.needsResync)
+        #expect(recLeadGap.resumeAfterSeq == 0)
+        #expect(!recLeadGap.terminalReached)
+
+        // (b) After applying seq=1, receiving [3, 4] without minRetainedSeq MUST stop at 1 with missingSeqs=[2]!
+        var recMidGap = LioV4CursorReconciler(turnId: "t_mid", initialMemoryEpoch: 1)
+        let m1 = try LioV4TurnWireEvent(turnId: "t_mid", seq: 1, eventType: .verifiedBlock, payload: ["text": .string("B1")])
+        let m3 = try LioV4TurnWireEvent(turnId: "t_mid", seq: 3, eventType: .verifiedBlock, payload: ["text": .string("B3")])
+        let m4 = try LioV4TurnWireEvent(turnId: "t_mid", seq: 4, eventType: .end, payload: ["outcome": .string("done")])
+        #expect(recMidGap.ingest(m1).newlyApplied.map(\.seq) == [1])
+        let midRes = recMidGap.applyAuthorizedSnapshot(
+            LioV4TurnSnapshotResponse(
+                turnId: "t_mid",
+                runRef: "run_mid",
+                episodeId: "ep_mid",
+                status: .completed,
+                lastSeq: 4,
+                minRetainedSeq: nil,
+                memoryEpoch: 1,
+                events: [m3, m4]
+            )
+        )
+        #expect(midRes.hasInternalGap)
+        #expect(midRes.missingSeqs == [2])
+        #expect(midRes.needsResync)
+        #expect(recMidGap.resumeAfterSeq == 1)
+        #expect(!recMidGap.terminalReached)
     }
 
     @Test func ws0P07AndR05MetadataOnlyButtonsHiddenAndPartialPlanNeverRecordTUsefulOrTText() throws {
@@ -1899,6 +1949,19 @@ import Testing
         metrics.recordAppliedEvent(partialPlan, atMonoMs: 1_200.0)
         metrics.recordAppliedEvent(validProse, atMonoMs: 1_250.0, isVisibleSurface: false)
         metrics.recordAppliedEvent(incompleteBatch, atMonoMs: 1_300.0, isVisibleSurface: true, batchComplete: false)
+
+        // R1 P0-3: Top-level `type` MUST disqualify non-useful UI blocks even when carrying `text` or `items`!
+        let topLevelDisqualified: [[String: LioV4JSONValue]] = [
+            ["type": .string("tool_action_strip"), "text": .string("Open map")],
+            ["type": .string("buttons"), "items": .array([.object(["label": .string("Book")])])],
+            ["type": .string("skeleton"), "text": .string("Loading day 1...")],
+            ["type": .string("clarify"), "text": .string("Which branch?")],
+            ["type": .string("help"), "text": .string("Call 120")],
+        ]
+        for (idx, payload) in topLevelDisqualified.enumerated() {
+            let ev = try LioV4TurnWireEvent(turnId: "t_p07", seq: 10 + idx, eventType: .verifiedBlock, payload: payload)
+            metrics.recordAppliedEvent(ev, atMonoMs: 1_310.0 + Double(idx))
+        }
 
         #expect(metrics.tUsefulMs == nil)
         #expect(metrics.tTextMs == nil)
@@ -2027,6 +2090,19 @@ import Testing
                 inputRef: "in_17"
             )
         }
+
+        // R1 P2-1: Oversized (>64 chars) deviceAlias / viewIdGenerator falls back cleanly to <=64-char PG 0082 token!
+        let oversizedCtrl = LioV4FocusController(
+            deviceAlias: String(repeating: "a", count: 80),
+            accountScope: "acct:u",
+            initialMemoryEpoch: 1,
+            viewIdGenerator: { String(repeating: "v", count: 80) }
+        )
+        #expect(oversizedCtrl.deviceAlias.utf8.count <= 64)
+        #expect(oversizedCtrl.viewId.utf8.count <= 64)
+        let okPayload = try oversizedCtrl.buildTurnCreatePayload(requestId: "req_len64", locale: "zh", inputRef: "in_64", now: now)
+        #expect(okPayload.view.deviceAlias.utf8.count <= 64)
+        #expect(okPayload.view.viewId.utf8.count <= 64)
     }
 
     private final class LockedSeqCollector: @unchecked Sendable {

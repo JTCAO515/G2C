@@ -1980,12 +1980,55 @@ def _main() -> None:
                 'verified_block',
                 {'type': 'tool_action_strip', 'buttons': [{'id': 'b1', 'label': 'Go'}]},
             )
+            # R1 P0-3 on PG17: top-level `type` with `text` / `items` MUST NOT pollute T_useful / T_text
+            for bad_typed in (
+                {'type': 'tool_action_strip', 'text': 'Open map'},
+                {'type': 'buttons', 'items': [{'label': 'Book'}]},
+                {'type': 'skeleton', 'text': 'Loading...'},
+                {'type': 'clarify', 'text': 'Which branch?'},
+                {'type': 'help', 'text': 'Call 120'},
+            ):
+                store.append_event(USER_U, tid_meta, 'verified_block', bad_typed)
             snap_meta = store.authorized_snapshot(USER_U, tid_meta)
             assert snap_meta.timing.t_useful_ms is None, snap_meta.timing
             assert snap_meta.timing.t_text_ms is None, snap_meta.timing
             assert snap_meta.timing.verified_block_count == 0, snap_meta.timing
 
-            # 11d. P03/P04 on PG17: revoked receipt strips sentinel display_summary while keeping SAVED!
+            # R1 P0-2 on PG17: (a) hot-write & cold-read UNKNOWN/NOT_SAVED receipts MUST NOT set t_useful_ms / t_save_ms
+            r_unk_rec = client.post(
+                '/v2/turns',
+                json=dict(
+                    base_body,
+                    request_id='req-ws0-pg17-receipt-unknown',
+                    episode_id='ep_ws0_pg17_receipt_unk',
+                    view={'device_alias': 'ios-ws0', 'view_id': 'v-ws0', 'revision': 3},
+                    memory_epoch=live_epoch_ws0,
+                    action_id='act-ws0-pg17-unk',
+                ),
+                headers=auth_hdr(SUB_U),
+            )
+            assert r_unk_rec.status_code == 200, r_unk_rec.text
+            tid_unk_rec = r_unk_rec.json()['turn_id']
+            store.append_event(
+                USER_U,
+                tid_unk_rec,
+                'receipt',
+                {'action_id': 'act-ws0-pg17-unk', 'outcome': 'UNKNOWN', 'display_summary': 'Pending'},
+                item_root_ids=('pg-ws0-unk-root',),
+            )
+            store.append_event(
+                USER_U,
+                tid_unk_rec,
+                'receipt',
+                {'action_id': 'act-ws0-pg17-unk', 'outcome': 'NOT_SAVED'},
+            )
+            cold_store = PgV4TurnStore(pool=shared_pool, mac_key=mac_key)
+            for label_st, st in (('hot', store), ('cold', cold_store)):
+                snap_unk = st.authorized_snapshot(USER_U, tid_unk_rec)
+                assert snap_unk.timing.t_useful_ms is None, (label_st, snap_unk.timing)
+                assert snap_unk.timing.t_save_ms is None, (label_st, snap_unk.timing)
+
+            # 11d. P03/P04 + R1 P0-2(b) cold-read SAVED receipt envelope on PG17!
             r_rec_turn = client.post(
                 '/v2/turns',
                 json=dict(
@@ -2014,7 +2057,16 @@ def _main() -> None:
                 item_root_ids=(root_ws0_rec,),
             )
             store.append_event(USER_U, tid_rec, 'end', {'outcome': 'saved'})
+            # Cold read (zero in-process `_overlays`!) MUST decode two-carrier `_v4_receipt_envelope` and report SAVED timing!
+            cold_saved_before_revoke = cold_store.authorized_snapshot(USER_U, tid_rec)
+            assert cold_saved_before_revoke.timing.t_useful_ms is not None, cold_saved_before_revoke.timing
+            assert cold_saved_before_revoke.timing.t_save_ms is not None, cold_saved_before_revoke.timing
+
             store.revoke_roots(USER_U, (root_ws0_rec,), reason='memory_erasure')
+            cold_saved_after_revoke = cold_store.authorized_snapshot(USER_U, tid_rec, action_id='act-ws0-pg17-redacted')
+            assert cold_saved_after_revoke.timing.t_useful_ms is not None, cold_saved_after_revoke.timing
+            assert cold_saved_after_revoke.timing.t_save_ms is not None, cold_saved_after_revoke.timing
+            assert SENTINEL_SECRET not in json.dumps(cold_saved_after_revoke.model_dump(mode='json'))
             snap_rec = client.get(
                 f'/v2/turns/{tid_rec}/snapshot?action_id=act-ws0-pg17-redacted',
                 headers=auth_hdr(SUB_U),

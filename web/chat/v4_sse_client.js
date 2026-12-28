@@ -221,19 +221,25 @@ function eventsStructurallyEqual(a, b) {
   return JSON.stringify(canonicalWirePayload(a.payload)) === JSON.stringify(canonicalWirePayload(b.payload));
 }
 
-function isEpochRegression(currentEpoch, incomingEpoch) {
-  if (typeof currentEpoch === 'boolean' || typeof incomingEpoch === 'boolean') {
-    throw new SseContractError('memory_epoch must be null/undefined or a non-negative integer, not boolean');
+function validateMemoryEpochValue(epoch, label = 'memory_epoch') {
+  if (epoch === undefined || epoch === null) {
+    return epoch;
   }
+  if (typeof epoch === 'boolean' || !Number.isSafeInteger(epoch) || epoch < 0) {
+    throw new SseContractError(`${label} must be null/undefined or a non-negative integer (got ${String(epoch)})`);
+  }
+  return epoch;
+}
+
+function isEpochRegression(currentEpoch, incomingEpoch) {
+  validateMemoryEpochValue(currentEpoch, 'current memory_epoch');
+  validateMemoryEpochValue(incomingEpoch, 'snapshot memory_epoch');
   if (currentEpoch === undefined || currentEpoch === null) {
     return false;
   }
   if (incomingEpoch === undefined || incomingEpoch === null) {
     // An initialized epoch (>= 0) can NEVER regress back to unobserved null/undefined.
     return true;
-  }
-  if (!Number.isSafeInteger(incomingEpoch) || incomingEpoch < 0) {
-    throw new SseContractError(`invalid snapshot memory_epoch: ${String(incomingEpoch)}`);
   }
   return incomingEpoch < currentEpoch;
 }
@@ -242,6 +248,7 @@ export class CursorStreamReconciler {
   constructor({ locale = 'en', initialMemoryEpoch = undefined, turnId = null } = {}) {
     this._locale = normalizeV4Locale(locale);
     this._turnId = typeof turnId === 'string' && turnId ? turnId : null;
+    validateMemoryEpochValue(initialMemoryEpoch, 'initialMemoryEpoch');
     this.lastAppliedSeq = 0;
     this.appliedEvents = []; // ordered array of unique applied events
     this._appliedBySeq = new Map(); // seq -> index in appliedEvents
@@ -429,7 +436,7 @@ export class CursorStreamReconciler {
    * - R04: Same-seq conflicting content fails closed without overwriting or duplicating side effects.
    * - Unconditionally clears `_buffered` on accepted snapshots.
    */
-  applySnapshot(snapshot) {
+  applySnapshot(snapshot, { authorizedMinRetainedSeq = null } = {}) {
     if (!snapshot || !Array.isArray(snapshot.events)) {
       throw new SseContractError('invalid TurnSnapshotResponse');
     }
@@ -520,12 +527,18 @@ export class CursorStreamReconciler {
       Number.isSafeInteger(snapshot.min_retained_seq) && snapshot.min_retained_seq >= 1
         ? snapshot.min_retained_seq
         : null;
+    const authMinRetained =
+      Number.isSafeInteger(authorizedMinRetainedSeq) && authorizedMinRetainedSeq >= 1
+        ? authorizedMinRetainedSeq
+        : null;
+    // P0-1 / R04: Default windowStart MUST be anchored at 1 unless the server explicitly declares
+    // an authorized truncation floor (`snapshot.min_retained_seq` or 410 `authorizedMinRetainedSeq`).
     const windowStart =
       explicitMinRetained !== null
         ? explicitMinRetained
-        : dedupedSorted.length > 0
-          ? dedupedSorted[0].seq
-          : this.lastAppliedSeq + 1;
+        : authMinRetained !== null
+          ? authMinRetained
+          : 1;
 
     const epochChangedOrUnknown =
       this.lastKnownMemoryEpoch === undefined ||
@@ -575,7 +588,15 @@ export class CursorStreamReconciler {
       let expectedSeq = windowStart;
       if (dedupedSorted[0].seq > expectedSeq) {
         hasInternalGap = true;
-        for (let s = expectedSeq; s < dedupedSorted[0].seq; s++) missingSeqs.push(s);
+        const unappliedMissing = [];
+        for (let s = expectedSeq; s < dedupedSorted[0].seq; s++) {
+          if (!this._appliedBySeq.has(s)) unappliedMissing.push(s);
+        }
+        if (unappliedMissing.length > 0) {
+          missingSeqs.push(...unappliedMissing);
+        } else {
+          for (let s = expectedSeq; s < dedupedSorted[0].seq; s++) missingSeqs.push(s);
+        }
       } else {
         for (const ev of dedupedSorted) {
           if (ev.seq === expectedSeq) {
@@ -723,6 +744,7 @@ const NON_USEFUL_KINDS = new Set([
   'placeholder',
   'loading',
   'tool_action_strip',
+  'buttons',
 ]);
 
 const PROSE_KEYS = Object.freeze([
@@ -770,7 +792,7 @@ function isDisqualifiedPayload(payload) {
   if (payload.expired === true) return true;
   if (payload.asset_invalid === true) return true;
   if (payload.action === 'reselect_required') return true;
-  for (const kindKey of ['kind', 'ui_kind', 'block_kind']) {
+  for (const kindKey of ['kind', 'ui_kind', 'block_kind', 'type']) {
     const raw = payload[kindKey];
     if (typeof raw === 'string' && NON_USEFUL_KINDS.has(raw.toLowerCase())) return true;
   }
@@ -914,7 +936,14 @@ export class TurnMetricsTracker {
       return this.snapshot();
     }
 
-    const payloadKind = kindOverride || event.payload?.kind || event.payload?.ui_kind || null;
+    const rawPayloadKind =
+      kindOverride ||
+      event.payload?.kind ||
+      event.payload?.ui_kind ||
+      event.payload?.block_kind ||
+      event.payload?.type ||
+      null;
+    const payloadKind = typeof rawPayloadKind === 'string' ? rawPayloadKind.toLowerCase() : null;
     if (payloadKind === 'skeleton' || event.payload?.skeleton === true) {
       this.skeletonCount += 1;
       return this.snapshot();
@@ -1226,6 +1255,7 @@ export class V4SseClient {
     signal = null,
   }) {
     if (metrics.sentMonoMs === null) metrics.markSent();
+    validateMemoryEpochValue(initialMemoryEpoch, 'initialMemoryEpoch');
     if (initialMemoryEpoch !== undefined && reconciler.lastKnownMemoryEpoch === undefined) {
       reconciler.lastKnownMemoryEpoch = initialMemoryEpoch;
     }
@@ -1241,7 +1271,7 @@ export class V4SseClient {
       onEvent?.(ev, reconciler, metrics);
     };
 
-    const recoverFromSnapshot = async (snapshotUrl) => {
+    const recoverFromSnapshot = async (snapshotUrl, { authorizedMinRetainedSeq = null } = {}) => {
       const safeUrl = validateSameOriginRelativeUrl(snapshotUrl);
       const headers = { Accept: 'application/json', ...(await getHeaders()) };
       const snapRes = await this._fetch(safeUrl, {
@@ -1256,7 +1286,7 @@ export class V4SseClient {
         throw err;
       }
       const snapJson = await snapRes.json();
-      const applied = reconciler.applySnapshot(snapJson);
+      const applied = reconciler.applySnapshot(snapJson, { authorizedMinRetainedSeq });
       snapshotRecoveries += 1;
       for (const ev of applied.updatedInPlace) {
         if (ev.tombstone) onTombstone?.(ev);
@@ -1336,10 +1366,14 @@ export class V4SseClient {
           body = null;
         }
         const serverSnapUrl = body?.error?.snapshot_url;
+        const authorizedMinRetainedSeq =
+          Number.isSafeInteger(body?.error?.min_retained_seq) && body.error.min_retained_seq >= 1
+            ? body.error.min_retained_seq
+            : null;
         const resolvedSnapUrl = buildSnapshotUrl
           ? buildSnapshotUrl(turnId, serverSnapUrl ? validateSameOriginRelativeUrl(serverSnapUrl) : null)
           : validateSameOriginRelativeUrl(serverSnapUrl);
-        await recoverFromSnapshot(resolvedSnapUrl);
+        await recoverFromSnapshot(resolvedSnapUrl, { authorizedMinRetainedSeq });
         if (reconciler.terminalReached) break;
         attempts += 1;
         if (attempts > maxRetries) break;

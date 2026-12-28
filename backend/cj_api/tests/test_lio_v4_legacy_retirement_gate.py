@@ -135,7 +135,8 @@ RETIRED_LEGACY_STEMS: frozenset[str] = frozenset({
 # Strictly shrink-only frozen legacy drain-window allowlist for backend/ non-test modules.
 # NEVER add new modules here; entries may ONLY be removed as legacy drain files are deleted.
 # WS-0 R14: local_lio_pipeline_inputs.py & local_lio_pipeline_sources.py migrated onto
-# pure v4 `lio_v4.ports_and_constants` (7 -> 5 direct importers; only c0.source.json pinned files remain!).
+# pure v4 `lio_v4.ports_and_constants` (7 -> 5 direct importers: 4 pinned in c0.source.json +
+# backend/runtime_adapter/configuration.py).
 FROZEN_DIRECT_LEGACY_IMPORTERS: frozenset[str] = frozenset({
     'backend/cj_api/local_lio_calendar.py',
     'backend/cj_api/local_lio_exploration.py',
@@ -2300,6 +2301,19 @@ class WS0R14LegacyCutoffAndFailClosedTests(unittest.TestCase):
             verify_port_authorized(SimpleNamespace(module_name='cj_api.local_lio_planning'), port_kind='selector_port')
         with self.assertRaises(PortAuthorizationError):
             verify_port_authorized(SimpleNamespace(module_name='deploy.hk.memory_erasure_recover_tool'), port_kind='amap_port')
+
+        # R1 P1-2: Module objects, functions, classes from retired legacy modules & independent `vendor` bypasses MUST all fail closed!
+        from cj_api import local_lio_planning as legacy_planning_mod
+        with self.assertRaises(PortAuthorizationError):
+            verify_port_authorized(legacy_planning_mod, port_kind='selector_port')
+        with self.assertRaises(PortAuthorizationError):
+            verify_port_authorized(legacy_planning_mod.unsaved_plan_answer, port_kind='selector_port')
+        with self.assertRaises(PortAuthorizationError):
+            verify_port_authorized(legacy_planning_mod.PlanningDetails, port_kind='selector_port')
+        with self.assertRaises(PortAuthorizationError):
+            verify_port_authorized(SimpleNamespace(__name__='local_lio_planning'), port_kind='selector_port')
+        with self.assertRaises(PortAuthorizationError):
+            verify_port_authorized(SimpleNamespace(provider='gemini', vendor='unapproved_shadow_vendor'), port_kind='selector_port')
 
         # End-to-end through V4ExecutionBridge: unauthorized / forbidden-vendor / drill ports emit 'stop' with 0 outbound calls!
         class _BadPort(_ZhangjiajieAmapPort):

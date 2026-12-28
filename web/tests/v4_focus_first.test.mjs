@@ -1772,6 +1772,28 @@ test('WS-0 P02 & R03: strict monotonic epoch drops late e5 snapshot and permanen
   assert.deepEqual(liveResurrect, []);
   assert.equal(rec.appliedEvents[0].tombstone, true);
   assertPrivacyClean(JSON.stringify(rec.appliedEvents), ['SYNTHETIC_HOTEL', 'Rosewood']);
+
+  // R1 P1-1: Invalid memory_epoch values (-5, "5", NaN, 1.5, true) rejected even when currentEpoch is null/undefined!
+  for (const badEpoch of [-5, '5', Number.NaN, 1.5, true]) {
+    assert.throws(
+      () => new CursorStreamReconciler({ initialMemoryEpoch: badEpoch }),
+      SseContractError,
+      `constructor must reject bad initialMemoryEpoch ${String(badEpoch)}`,
+    );
+    const freshRec = new CursorStreamReconciler({ initialMemoryEpoch: null });
+    assert.throws(
+      () =>
+        freshRec.applySnapshot({
+          turn_id: 't_bad_ep',
+          status: 'running',
+          last_seq: 0,
+          memory_epoch: badEpoch,
+          events: [],
+        }),
+      SseContractError,
+      `applySnapshot must reject bad memory_epoch ${String(badEpoch)}`,
+    );
+  }
 });
 
 test('WS-0 P04: redacted committed receipt strips sensitive display_summary and preserves SAVED outcome', () => {
@@ -1794,7 +1816,7 @@ test('WS-0 P04: redacted committed receipt strips sensitive display_summary and 
         booking_ref: 'BK-99812',
       },
     },
-    'en',
+    { locale: 'en' },
   );
   assert.equal(normalized.redacted, true);
   assert.equal(normalized.payload.outcome, 'SAVED');
@@ -1859,6 +1881,44 @@ test('WS-0 P06 & R04: snapshot internal gap [1, 3] stops cursor at 1 with needsR
   assert.deepEqual(conflictOut, []);
   assert.equal(rec.sequenceConflictCount, 1);
   assert.equal(rec.appliedEvents[0].payload.text, 'Block 1');
+
+  // R1 P0-1: Default windowStart MUST be 1 when min_retained_seq is omitted!
+  // (a) Initial lastAppliedSeq=0 receiving [2, 3] stops at 0 with missingSeqs=[1], terminalReached=false
+  const recLead = new CursorStreamReconciler({ initialMemoryEpoch: 1, locale: 'en' });
+  const leadRes = recLead.applySnapshot({
+    turn_id: 't_lead',
+    status: 'completed',
+    last_seq: 3,
+    memory_epoch: 1,
+    events: [
+      { turn_id: 't_lead', seq: 2, event_type: 'verified_block', cursor: 'seq:2', payload: { text: 'B2' } },
+      { turn_id: 't_lead', seq: 3, event_type: 'end', cursor: 'seq:3', payload: { outcome: 'done' } },
+    ],
+  });
+  assert.equal(leadRes.hasInternalGap, true);
+  assert.deepEqual(leadRes.missingSeqs, [1]);
+  assert.equal(leadRes.needsResync, true);
+  assert.equal(recLead.resumeAfterSeq, 0);
+  assert.equal(recLead.terminalReached, false);
+
+  // (b) After applying seq=1, receiving [3, 4] without min_retained_seq stops at 1 with missingSeqs=[2]
+  const recMid = new CursorStreamReconciler({ initialMemoryEpoch: 1, locale: 'en' });
+  recMid.ingest({ turn_id: 't_mid', seq: 1, event_type: 'verified_block', cursor: 'seq:1', payload: { text: 'B1' } });
+  const midRes = recMid.applySnapshot({
+    turn_id: 't_mid',
+    status: 'completed',
+    last_seq: 4,
+    memory_epoch: 1,
+    events: [
+      { turn_id: 't_mid', seq: 3, event_type: 'verified_block', cursor: 'seq:3', payload: { text: 'B3' } },
+      { turn_id: 't_mid', seq: 4, event_type: 'end', cursor: 'seq:4', payload: { outcome: 'done' } },
+    ],
+  });
+  assert.equal(midRes.hasInternalGap, true);
+  assert.deepEqual(midRes.missingSeqs, [2]);
+  assert.equal(midRes.needsResync, true);
+  assert.equal(recMid.resumeAfterSeq, 1);
+  assert.equal(recMid.terminalReached, false);
 });
 
 test('WS-0 P08 & R05: metadata-only, buttons-only, hidden tab, incomplete batch & partial plan never fake T_useful or T_text', () => {
@@ -1898,6 +1958,21 @@ test('WS-0 P08 & R05: metadata-only, buttons-only, hidden tab, incomplete batch 
     normalizeWireEvent({ turn_id: 't_p08', seq: 5, event_type: 'verified_block', payload: { text: 'Incomplete batch' } }),
     { renderMonoMs: 1300, isVisible: true, batchComplete: false },
   );
+
+  // R1 P0-3: Top-level `type` MUST disqualify non-useful blocks even with `text` or `items`!
+  const topLevelDisqualified = [
+    { type: 'tool_action_strip', text: 'Open map' },
+    { type: 'buttons', items: [{ label: 'Book' }] },
+    { type: 'skeleton', text: 'Loading day 1...' },
+    { type: 'clarify', text: 'Which branch?' },
+    { type: 'help', text: 'Call 120' },
+  ];
+  topLevelDisqualified.forEach((payload, i) => {
+    tracker.recordRenderedEvent(
+      normalizeWireEvent({ turn_id: 't_p08', seq: 10 + i, event_type: 'verified_block', payload }),
+      { renderMonoMs: 1310 + i },
+    );
+  });
 
   let snap = tracker.snapshot();
   assert.equal(snap.tUsefulMs, null);
@@ -2039,6 +2114,50 @@ test('WS-0 P09, P10 & R01: cross-mode episode allocation matches PG contract and
       }),
     FocusValidationError,
   );
+
+  // R1 P2-5: Monotonic memoryEpoch in transitionFocus (never regress 6 -> 5 or null) & copyPaceOnlyToCity uses resolveEpisodeId!
+  const monoCtrl = new ViewGenerationController({ deviceAlias: 'web_mono', viewId: 'tab_mono' });
+  const m1 = monoCtrl.transitionFocus({
+    episodeId: 'ep_mono_1',
+    mode: 'preview',
+    legs: [{ leg_no: 1, city_key: 'CN_110000' }],
+    memoryEpoch: 6,
+  });
+  assert.equal(m1.memoryEpoch, 6);
+  const m2 = monoCtrl.transitionFocus({
+    episodeId: 'ep_mono_1',
+    mode: 'preview',
+    legs: [{ leg_no: 1, city_key: 'CN_110000' }],
+    memoryEpoch: 5,
+  });
+  assert.equal(m2.memoryEpoch, 6, 'transitionFocus must not regress epoch 6 -> 5');
+  const m3 = monoCtrl.transitionFocus({
+    episodeId: 'ep_mono_1',
+    mode: 'preview',
+    legs: [{ leg_no: 1, city_key: 'CN_110000' }],
+    memoryEpoch: null,
+  });
+  assert.equal(m3.memoryEpoch, 6, 'transitionFocus must not regress epoch 6 -> null');
+
+  // copyPaceOnlyToCity after an inspect episode MUST allocate a fresh explore episodeId via resolveEpisodeId!
+  const insp = monoCtrl.attachRenderedMenuHandle({
+    handleId: 'r_mono_m1',
+    venueId: 'v1',
+    venueName: 'A分店',
+    cityKey: 'CN_110000',
+    menuVersion: 'M1',
+    dishIds: ['d1'],
+    wasDisplayed: true,
+  });
+  const paceFrame = monoCtrl.copyPaceOnlyToCity({
+    sourcePace: 'relaxed',
+    targetCityKey: 'CN_440100',
+    episodeId: insp.episodeId, // incompatible object episodeId -> resolveEpisodeId mints fresh explore episode!
+    memoryEpoch: 5,
+  });
+  assert.equal(paceFrame.mode, 'preview');
+  assert.notEqual(paceFrame.episodeId, insp.episodeId);
+  assert.equal(paceFrame.memoryEpoch, 6);
 });
 
 // ---------------------------------------------------------------------------

@@ -1621,13 +1621,21 @@ class PgV4TurnStore:
                             parsed_payload = decoded_obj
                     except Exception:
                         parsed_payload = None
+                effective_payload: Mapping[str, Any] | None = parsed_payload
+                if (
+                    ev_type == 'receipt'
+                    and isinstance(parsed_payload, Mapping)
+                    and parsed_payload.get('_v4_receipt_envelope') == 1
+                ):
+                    auth_inner = parsed_payload.get('authoritative')
+                    effective_payload = auth_inner if isinstance(auth_inner, Mapping) else None
                 is_useful = bool(
                     payload_ref is not None
-                    and parsed_payload is not None
+                    and effective_payload is not None
                     and prov_complete is True
                     and payload_not_expired is True
                     and (payload_vis is True or ev_type == 'receipt')
-                    and _is_readable_useful_payload(ev_type, parsed_payload)
+                    and _is_readable_useful_payload(ev_type, effective_payload)
                 )
                 if is_useful:
                     if ev_type == 'verified_block':
@@ -2154,6 +2162,7 @@ class PgV4TurnStore:
                 next_seq = max_seq + 1
 
                 payload_ref_uuid: uuid.UUID | None = None
+                event_has_prose = False
                 if payload is not None:
                     if event_type == 'receipt' and eff_complete:
                         # Two-carrier receipt persistence (Case #28):
@@ -2195,7 +2204,7 @@ class PgV4TurnStore:
                                 (trip_sc, envelope_ref, env_bytes, env_sha, eff_payload_ttl),
                             )
                             payload_ref_uuid = envelope_ref
-                            event_is_useful = True
+                            event_is_useful = _is_readable_useful_payload('receipt', payload)
                         elif item_uuids or rank_uuids:
                             display_ref = uuid.uuid4()
                             disp_bytes, disp_sha = _canonical_json_bytes(
@@ -2236,7 +2245,7 @@ class PgV4TurnStore:
                                 (trip_sc, envelope_ref, env_bytes, env_sha, eff_payload_ttl),
                             )
                             payload_ref_uuid = envelope_ref
-                            event_is_useful = True
+                            event_is_useful = _is_readable_useful_payload('receipt', payload)
                         else:
                             payload_ref_uuid = uuid.uuid4()
                             payload_bytes, payload_sha = _canonical_json_bytes(payload)
@@ -2248,7 +2257,7 @@ class PgV4TurnStore:
                                 'pg_catalog.clock_timestamp() + %s)',
                                 (trip_sc, payload_ref_uuid, payload_bytes, payload_sha, eff_payload_ttl),
                             )
-                            event_is_useful = True
+                            event_is_useful = _is_readable_useful_payload('receipt', payload)
                     else:
                         payload_ref_uuid = uuid.uuid4()
                         payload_bytes, payload_sha = _canonical_json_bytes(payload)
@@ -2480,7 +2489,7 @@ class PgV4TurnStore:
             if key in raw_payload:
                 safe[key] = copy.deepcopy(raw_payload[key])
         safe['display_redacted'] = True
-        safe['display_summary'] = '[redacted by privacy fence]'
+        safe['display_summary'] = _REDACTED_RECEIPT_PLACEHOLDER
         return safe
 
     @staticmethod

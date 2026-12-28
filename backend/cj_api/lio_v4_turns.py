@@ -322,7 +322,7 @@ class TurnCreateResponse(BaseModel):
     active_view_revision: int
     active_focus_frame_id: str
     status: TurnStatus
-    memory_epoch: int | None
+    memory_epoch: StrictInt | None = Field(default=None, ge=0)
     timing: TurnTimingBreakdown
 
 
@@ -368,7 +368,7 @@ class TurnSnapshotResponse(BaseModel):
     status: TurnStatus
     last_seq: StrictInt
     min_retained_seq: StrictInt = Field(default=1, ge=1)
-    memory_epoch: int | None
+    memory_epoch: StrictInt | None = Field(default=None, ge=0)
     events: list[TurnWireEvent]
     timing: TurnTimingBreakdown
     action_reconciliation: dict[str, Any] | None = None
@@ -862,9 +862,52 @@ class CursorStreamReconciler:
                 return {'stale_epoch_rejected': False, 'has_internal_gap': False, 'has_sequence_conflict': True, 'needs_resync': True, 'missing_seqs': []}
             deduped.append(ev)
 
-        window_start = snapshot.min_retained_seq if snapshot.min_retained_seq >= 1 else (deduped[0].seq if deduped else self.last_applied_seq + 1)
-        if not deduped and snapshot.last_seq <= self.last_applied_seq:
-            window_start = self.last_applied_seq + 1
+        window_start = snapshot.min_retained_seq if snapshot.min_retained_seq >= 1 else 1
+
+        # P1-1 / R03: Symmetric 410 pre-window fail-closed purge on retention eviction with unknown or drifted epoch.
+        epoch_drifted_or_unknown = (
+            self.last_known_memory_epoch is None
+            or snapshot.memory_epoch != self.last_known_memory_epoch
+        )
+        pre_window_reconciled: list[TurnWireEvent] = []
+        if window_start > 1 and epoch_drifted_or_unknown:
+            for idx, existing in enumerate(self.applied_events):
+                if existing.seq >= window_start:
+                    continue
+                if existing.event_type == 'receipt' and not existing.tombstone and not existing.redacted:
+                    raw = existing.payload or {}
+                    safe_payload: dict[str, Any] = {
+                        k: copy.deepcopy(raw[k])
+                        for k in RECEIPT_AUTHORITATIVE_KEYS
+                        if k in raw
+                    }
+                    safe_payload['display_redacted'] = True
+                    safe_payload['display_summary'] = REDACTED_RECEIPT_PLACEHOLDER
+                    redacted_ev = TurnWireEvent(
+                        turn_id=existing.turn_id,
+                        seq=existing.seq,
+                        event_type='receipt',
+                        cursor=existing.cursor,
+                        tombstone=False,
+                        redacted=True,
+                        payload=safe_payload,
+                    )
+                    self.applied_events[idx] = redacted_ev
+                    self._record_restriction(redacted_ev)
+                    pre_window_reconciled.append(redacted_ev)
+                elif existing.event_type != 'status' and not existing.tombstone:
+                    tomb_ev = TurnWireEvent(
+                        turn_id=existing.turn_id,
+                        seq=existing.seq,
+                        event_type=existing.event_type,
+                        cursor=existing.cursor,
+                        tombstone=True,
+                        redacted=False,
+                        payload=None,
+                    )
+                    self.applied_events[idx] = tomb_ev
+                    self._record_restriction(tomb_ev)
+                    pre_window_reconciled.append(tomb_ev)
 
         contiguous: list[TurnWireEvent] = []
         missing: list[int] = []
@@ -877,7 +920,8 @@ class CursorStreamReconciler:
             expected = window_start
             if deduped[0].seq > expected:
                 has_gap = True
-                missing = list(range(expected, deduped[0].seq))
+                unapplied_missing = [s for s in range(expected, deduped[0].seq) if s not in self._applied_by_seq]
+                missing = unapplied_missing or list(range(expected, deduped[0].seq))
             else:
                 for ev in deduped:
                     if ev.seq == expected:
@@ -941,6 +985,8 @@ class CursorStreamReconciler:
             'has_sequence_conflict': has_conflict,
             'needs_resync': self.needs_resync,
             'missing_seqs': list(missing),
+            'pre_window_fail_closed_triggered': bool(pre_window_reconciled),
+            'reconciled_pre_window_events': pre_window_reconciled,
         }
 
     @property

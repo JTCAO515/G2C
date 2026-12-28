@@ -184,7 +184,7 @@ public final class LioV4FocusController {
         initialMemoryEpoch: Int? = nil,
         viewIdGenerator: @escaping @Sendable () -> String = LioV4FocusController.defaultViewIdGenerator
     ) {
-        self.deviceAlias = LioV4HandleValidator.isValidOpaqueHandle(deviceAlias) ? deviceAlias : "ios"
+        self.deviceAlias = LioV4HandleValidator.isValidOpaqueToken(deviceAlias, maxLength: 64) ? deviceAlias : "ios"
         self.viewIdGenerator = viewIdGenerator
         self.viewId = Self.mintFreshViewId(using: viewIdGenerator, excluding: nil)
         self.boundAccountScope = (accountScope?.isEmpty == false) ? accountScope : nil
@@ -203,7 +203,7 @@ public final class LioV4FocusController {
     ) -> String {
         for _ in 0..<8 {
             let candidate = generator()
-            if LioV4HandleValidator.isValidOpaqueHandle(candidate), candidate != previous {
+            if LioV4HandleValidator.isValidOpaqueToken(candidate, maxLength: 64), candidate != previous {
                 return candidate
             }
         }
