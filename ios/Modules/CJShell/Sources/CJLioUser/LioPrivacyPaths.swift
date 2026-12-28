@@ -6,29 +6,58 @@ public struct LioPrivacyPaths: Sendable {
     let canDeleteMemory: Bool
     let canDeleteAccount: Bool
 
+    private func askLio(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Ask Lio"
+        case .chinese: "「问 Lio」"
+        case .french: "Demander à Lio"
+        case .japanese: "Lio に聞く"
+        case .russian: "Спросить Lio"
+        case .spanish: "Preguntar a Lio"
+        case .korean: "Lio에게 물어보기"
+        }
+    }
+
+    private func join(_ language: LioLanguage, _ parts: [String]) -> String {
+        if language == .chinese {
+            return parts.joined(separator: "→")
+        }
+        return parts.joined(separator: " → ")
+    }
+
+    private func segment(_ language: LioLanguage, _ text: String) -> String {
+        language == .chinese ? "「\(text)」" : text
+    }
+
     private func settings(_ language: LioLanguage) -> String {
-        language.text("Ask Lio → Settings", "「问 Lio」→「设置」")
+        join(language, [askLio(language), segment(language, LioMePagesCopy.settings(language))])
     }
 
     private func privacyAndData(_ language: LioLanguage) -> String {
-        settings(language) + language.text(" → Privacy and data", "→「隐私与数据」")
+        join(language, [settings(language), segment(language, LioMePagesCopy.privacyAndData.value(language))])
     }
 
     func privacy(_ language: LioLanguage) -> String {
-        guard rebuilt else { return language.text("Me → Privacy", "「我的」→「隐私」") }
-        let row = if !hasAIConsent {
-            language.text(" → Privacy", "→「隐私」")
-        } else if memoryConsentEnabled {
-            language.text(" → AI and memory", "→「AI 处理与记忆开关」")
-        } else {
-            language.text(" → AI processing", "→「AI 处理」")
+        guard rebuilt else {
+            return join(language, [segment(language, LioMePagesCopy.me(language)),
+                                   segment(language, LioMePagesCopy.privacy.value(language))])
         }
-        return privacyAndData(language) + row
+        let row = if !hasAIConsent {
+            LioMePagesCopy.privacy.value(language)
+        } else if memoryConsentEnabled {
+            LioMePagesCopy.aiAndMemory.value(language)
+        } else {
+            LioMePagesCopy.aiProcessing.value(language)
+        }
+        return join(language, [privacyAndData(language), segment(language, row)])
     }
 
     func location(_ language: LioLanguage) -> String {
-        guard rebuilt else { return language.text("Me → Location", "「我的 → 位置」") }
-        return privacyAndData(language) + language.text(" → Location", "→「位置」")
+        guard rebuilt else {
+            if language == .chinese { return "「我的 → 位置」" }
+            return join(language, [LioMePagesCopy.me(language), LioMePagesCopy.location.value(language)])
+        }
+        return join(language, [privacyAndData(language), segment(language, LioMePagesCopy.location.value(language))])
     }
 
     package func aiChoices(_ language: LioLanguage) -> String? {
@@ -41,13 +70,28 @@ public struct LioPrivacyPaths: Sendable {
 
     public func memoryDeletion(_ language: LioLanguage) -> String? {
         guard canDeleteMemory else { return nil }
-        return rebuilt ? language.text("Me → What Lio knows about you", "「我的」→「Lio 对你的了解」")
-                       : language.text("Me → My memory", "「我的」→「我的记忆」")
+        if rebuilt {
+            switch language {
+            case .english: return "Me → What Lio knows about you"
+            case .chinese: return "「我的」→「Lio 对你的了解」"
+            case .french, .japanese, .russian, .spanish, .korean:
+                return join(language, [LioMePagesCopy.me(language), LioMePagesCopy.understandingTitle.value(language)])
+            }
+        }
+        switch language {
+        case .english: return "Me → My memory"
+        case .chinese: return "「我的」→「我的记忆」"
+        case .french: return "Moi → Ma mémoire"
+        case .japanese: return "マイページ → 記憶"
+        case .russian: return "Профиль → Моя память"
+        case .spanish: return "Yo → Mi memoria"
+        case .korean: return "내 정보 → 내 기억"
+        }
     }
 
     public func accountDeletion(_ language: LioLanguage) -> String? {
         guard canDeleteAccount else { return nil }
-        return settings(language) + language.text(" → Account", "→「账号」")
+        return join(language, [settings(language), segment(language, LioMePagesCopy.account.value(language))])
     }
 }
 

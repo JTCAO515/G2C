@@ -1,3 +1,107 @@
+import Foundation
+
+/// Seven-language labels and on-device privacy disclosure for the emergency medical card (cross-platform testable).
+enum LioMedicalCardCopy {
+    static func title(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(l, en: "Medical card", zh: "医疗卡", fr: "Fiche médicale", ja: "医療カード", ru: "Медицинская карта", es: "Ficha médica", ko: "의료 카드")
+    }
+    static func close(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(l, en: "Close", zh: "关闭", fr: "Fermer", ja: "閉じる", ru: "Закрыть", es: "Cerrar", ko: "닫기")
+    }
+    static func done(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(l, en: "Done", zh: "完成", fr: "Terminé", ja: "完了", ru: "Готово", es: "Listo", ko: "완료")
+    }
+    static func save(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(l, en: "Save", zh: "保存", fr: "Enregistrer", ja: "保存", ru: "Сохранить", es: "Guardar", ko: "저장")
+    }
+    static func saveOnPhone(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(l, en: "Save on this phone", zh: "保存到这台手机", fr: "Enregistrer sur ce téléphone", ja: "この端末に保存", ru: "Сохранить на этом телефоне", es: "Guardar en este teléfono", ko: "이 휴대폰에 저장")
+    }
+    static func savedAlert(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(
+            l,
+            en: "Medical card saved on this device.",
+            zh: "医疗卡已保存在这台设备上。",
+            fr: "Fiche médicale enregistrée sur cet appareil.",
+            ja: "医療カードをこの端末に保存しました。",
+            ru: "Медицинская карта сохранена на этом устройстве.",
+            es: "Ficha médica guardada en este dispositivo.",
+            ko: "의료 카드가 이 기기에 저장되었습니다."
+        )
+    }
+    static func ok(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(l, en: "OK", zh: "好", fr: "OK", ja: "OK", ru: "ОК", es: "OK", ko: "확인")
+    }
+    static func unavailable(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(
+            l,
+            en: "The medical card is unavailable on this device.",
+            zh: "这台设备暂时无法使用医疗卡。",
+            fr: "La fiche médicale n'est pas disponible sur cet appareil.",
+            ja: "この端末では現在、医療カードを利用できません。",
+            ru: "Медицинская карта недоступна на этом устройстве.",
+            es: "La ficha médica no está disponible en este dispositivo.",
+            ko: "이 기기에서는 현재 의료 카드를 사용할 수 없습니다."
+        )
+    }
+    static func tryAgain(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(l, en: "Try again", zh: "重试", fr: "Réessayer", ja: "再試行", ru: "Повторить", es: "Intentar de nuevo", ko: "다시 시도")
+    }
+    static func clearCard(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(l, en: "Clear card", zh: "清空医疗卡", fr: "Effacer la fiche", ja: "カードを消去", ru: "Очистить карту", es: "Borrar ficha", ko: "카드 지우기")
+    }
+    static func onDeviceDisclosure(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(
+            l,
+            en: "Your medical card stays on this phone. We can’t see it. It won’t move to a new phone. Keep a separate copy of important information.",
+            zh: "医疗卡只存在这台手机上，我们看不到。换手机后不会迁移，请单独备份重要信息。",
+            fr: "Votre fiche médicale reste uniquement sur ce téléphone. Nous ne pouvons pas la consulter et elle ne sera pas transférée sur un nouvel appareil. Gardez une copie séparée de vos informations importantes.",
+            ja: "医療カードはこの端末内のみに保存され、運営側からは閲覧できません。機種変更時には引き継がれないため、重要な情報は別途控えておいてください。",
+            ru: "Ваша медицинская карта хранится только на этом телефоне. Мы не имеем к ней доступа, и она не переносится на новое устройство. Храните отдельную копию важных сведений.",
+            es: "Su ficha médica permanece solo en este teléfono. No podemos verla ni se transferirá a un teléfono nuevo. Guarde una copia aparte de la información importante.",
+            ko: "의료 카드는 이 휴대폰에만 저장되며 당사는 열람할 수 없습니다. 기기를 변경해도 이전되지 않으므로 중요한 정보는 별도로 보관하세요."
+        )
+    }
+    static func iUnderstand(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(l, en: "I understand", zh: "我已了解", fr: "J'ai compris", ja: "理解しました", ru: "Понятно", es: "Entendido", ko: "이해했습니다")
+    }
+    static func showMedicalCard(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(l, en: "Show medical card", zh: "出示医疗卡", fr: "Afficher la fiche médicale", ja: "医療カードを表示", ru: "Показать медицинскую карту", es: "Mostrar ficha médica", ko: "의료 카드 보여주기")
+    }
+    static func allFieldsOptional(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(l, en: "All fields are optional.", zh: "所有内容均可选填。", fr: "Tous les champs sont facultatifs.", ja: "すべての項目は任意入力です。", ru: "Все поля необязательны.", es: "Todos los campos son opcionales.", ko: "모든 항목은 선택 입력입니다.")
+    }
+}
+
+extension LocalMedicalCard.Field {
+    func title(_ language: LioLanguage) -> String {
+        switch self {
+        case .bloodType:
+            LioShowCardI18n.text(language, en: "Blood type", zh: "血型", fr: "Groupe sanguin", ja: "血液型", ru: "Группа крови", es: "Grupo sanguíneo", ko: "혈액형")
+        case .drugAllergies:
+            LioShowCardI18n.text(language, en: "Medication allergies", zh: "药物过敏", fr: "Allergies médicamenteuses", ja: "薬のアレルギー", ru: "Аллергия на лекарства", es: "Alergias a medicamentos", ko: "약물 알레르기")
+        case .foodAllergies:
+            LioShowCardI18n.text(language, en: "Food allergies", zh: "食物过敏", fr: "Allergies alimentaires", ja: "食物アレルギー", ru: "Пищевая аллергия", es: "Alergias alimentarias", ko: "식품 알레르기")
+        case .otherAllergies:
+            LioShowCardI18n.text(language, en: "Other allergies", zh: "其他过敏", fr: "Autres allergies", ja: "その他のアレルギー", ru: "Другие аллергии", es: "Otras alergias", ko: "기타 알레르기")
+        case .medications:
+            LioShowCardI18n.text(language, en: "Current medications", zh: "正在服用的药", fr: "Médicaments en cours", ja: "服用中の薬", ru: "Принимаемые лекарства", es: "Medicamentos actuales", ko: "복용 중인 약")
+        case .medicalHistory:
+            LioShowCardI18n.text(language, en: "Chronic conditions or medical history", zh: "慢性病或重要病史", fr: "Maladies chroniques ou antécédents", ja: "持病・既往歴", ru: "Хронические заболевания или анамнез", es: "Enfermedades crónicas o historial médico", ko: "만성 질환 또는 병력")
+        case .contactName:
+            LioShowCardI18n.text(language, en: "Emergency contact name", zh: "紧急联系人姓名", fr: "Nom du contact d'urgence", ja: "緊急連絡先の氏名", ru: "Имя экстренного контакта", es: "Nombre del contacto de emergencia", ko: "긴급 연락처 이름")
+        case .contactRelationship:
+            LioShowCardI18n.text(language, en: "Relationship to you", zh: "与你的关系", fr: "Lien avec vous", ja: "ご本人との関係", ru: "Кем вам приходится", es: "Parentesco o relación", ko: "본인과의 관계")
+        case .contactPhone:
+            LioShowCardI18n.text(language, en: "Emergency contact phone", zh: "紧急联系人电话", fr: "Téléphone du contact d'urgence", ja: "緊急連絡先の電話番号", ru: "Телефон экстренного контакта", es: "Teléfono del contacto de emergencia", ko: "긴급 연락처 전화번호")
+        case .insurer:
+            LioShowCardI18n.text(language, en: "Insurance company", zh: "保险公司", fr: "Compagnie d'assurance", ja: "保険会社", ru: "Страховая компания", es: "Compañía de seguros", ko: "보험사")
+        case .policyNumber:
+            LioShowCardI18n.text(language, en: "Policy number", zh: "保单号", fr: "Numéro de police", ja: "証券番号", ru: "Номер полиса", es: "Número de póliza", ko: "증권 번호")
+        }
+    }
+}
+
 #if os(iOS)
 import CJRunClient
 import SwiftUI
@@ -33,7 +137,7 @@ struct LioMedicalCardView: View {
     @State private var problem = false
     @State private var saved = false
 
-    private var title: String { language.text("Medical card", "医疗卡") }
+    private var title: String { LioMedicalCardCopy.title(language) }
 
     var body: some View {
         Group {
@@ -53,7 +157,7 @@ struct LioMedicalCardView: View {
             }
             if !showCard {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(language.text("Close", "关闭")) { dismiss() }
+                    Button(LioMedicalCardCopy.close(language)) { dismiss() }
                 }
             }
             ToolbarItem(placement: .confirmationAction) {
@@ -61,12 +165,12 @@ struct LioMedicalCardView: View {
                     Button {
                         showCard = false
                     } label: {
-                        RunReadableText(text: language.text("Done", "完成"), color: LioTheme.ink)
+                        RunReadableText(text: LioMedicalCardCopy.done(language), color: LioTheme.ink)
                             .frame(minWidth: 44, minHeight: 44)
                     }
                 } else if draft != nil && !problem {
-                    Button(language.text("Save", "保存"), action: save)
-                        .accessibilityLabel(language.text("Save on this phone", "保存到这台手机"))
+                    Button(LioMedicalCardCopy.save(language), action: save)
+                        .accessibilityLabel(LioMedicalCardCopy.saveOnPhone(language))
                 }
             }
         }
@@ -82,19 +186,19 @@ struct LioMedicalCardView: View {
                 dismiss()
             }
         }
-        .alert(language.text("Medical card saved on this device.", "医疗卡已保存在这台设备上。"), isPresented: $saved) {
-            Button(language.text("OK", "好"), role: .cancel) {}
+        .alert(LioMedicalCardCopy.savedAlert(language), isPresented: $saved) {
+            Button(LioMedicalCardCopy.ok(language), role: .cancel) {}
         }
     }
 
     private var editor: some View {
         Form {
             if problem {
-                Text(language.text("The medical card is unavailable on this device.", "这台设备暂时无法使用医疗卡。"))
+                Text(LioMedicalCardCopy.unavailable(language))
                     .foregroundStyle(LioTheme.ink)
-                Button(language.text("Try again", "重试"), action: load)
+                Button(LioMedicalCardCopy.tryAgain(language), action: load)
                 if storage.isCurrent(), scenePhase == .active {
-                    Button(language.text("Clear card", "清空医疗卡"), role: .destructive, action: clear)
+                    Button(LioMedicalCardCopy.clearCard(language), role: .destructive, action: clear)
                 }
             } else if storage.isCurrent(), scenePhase == .active {
                 if !loaded {
@@ -111,10 +215,8 @@ struct LioMedicalCardView: View {
 
     private var disclosure: some View {
         Section {
-            Text(language.text(
-                "Your medical card stays on this phone. We can’t see it. It won’t move to a new phone. Keep a separate copy of important information.",
-                "医疗卡只存在这台手机上，我们看不到。换手机后不会迁移，请单独备份重要信息。"))
-            Button(language.text("I understand", "我已了解")) {
+            Text(LioMedicalCardCopy.onDeviceDisclosure(language))
+            Button(LioMedicalCardCopy.iUnderstand(language)) {
                 let initial = LocalMedicalCard()
                 do {
                     try storage.save(initial)
@@ -126,12 +228,12 @@ struct LioMedicalCardView: View {
 
     @ViewBuilder private var fields: some View {
         Section {
-            Button(language.text("Show medical card", "出示医疗卡")) { showCard = true }
+            Button(LioMedicalCardCopy.showMedicalCard(language)) { showCard = true }
                 .disabled(draft?.isEmpty != false)
-            Button(language.text("Clear card", "清空医疗卡"), role: .destructive, action: clear)
+            Button(LioMedicalCardCopy.clearCard(language), role: .destructive, action: clear)
         }
         Section {
-            Text(language.text("All fields are optional.", "所有内容均可选填。"))
+            Text(LioMedicalCardCopy.allFieldsOptional(language))
             ForEach(LocalMedicalCard.Field.allCases) { field in
                 TextField(field.title(language), text: Binding(
                     get: { draft?[field] ?? "" },
@@ -191,24 +293,6 @@ struct LioMedicalCardView: View {
         } catch {
             draft = nil
             problem = true
-        }
-    }
-}
-
-private extension LocalMedicalCard.Field {
-    func title(_ language: LioLanguage) -> String {
-        switch self {
-        case .bloodType: language.text("Blood type", "血型")
-        case .drugAllergies: language.text("Medication allergies", "药物过敏")
-        case .foodAllergies: language.text("Food allergies", "食物过敏")
-        case .otherAllergies: language.text("Other allergies", "其他过敏")
-        case .medications: language.text("Current medications", "正在服用的药")
-        case .medicalHistory: language.text("Chronic conditions or medical history", "慢性病或重要病史")
-        case .contactName: language.text("Emergency contact name", "紧急联系人姓名")
-        case .contactRelationship: language.text("Relationship to you", "与你的关系")
-        case .contactPhone: language.text("Emergency contact phone", "紧急联系人电话")
-        case .insurer: language.text("Insurance company", "保险公司")
-        case .policyNumber: language.text("Policy number", "保单号")
         }
     }
 }

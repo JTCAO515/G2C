@@ -20,24 +20,141 @@ enum LioArrivalStep: String, CaseIterable, Sendable, Identifiable {
 
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .entry: language.text("Before you land", "入境前准备")
-        case .payment: language.text("Set up mobile payment", "开通手机支付")
-        case .internet: language.text("Get online", "解决上网")
-        case .transfer: language.text("Leaving the airport", "出机场：接机或交通")
-        case .taxi: language.ride("Ride to your hotel", "打车去酒店")
-        case .emergency: language.text("Emergency help", "应急求助")
+        case .entry:
+            LioShowCardI18n.text(
+                language,
+                en: "Before you land",
+                zh: "入境前准备",
+                fr: "Avant l'atterrissage",
+                ja: "到着前の準備",
+                ru: "Перед прилётом",
+                es: "Antes de aterrizar",
+                ko: "입국 전 준비"
+            )
+        case .payment:
+            LioShowCardI18n.text(
+                language,
+                en: "Set up mobile payment",
+                zh: "开通手机支付",
+                fr: "Configurer le paiement mobile",
+                ja: "モバイル決済を設定",
+                ru: "Настроить мобильную оплату",
+                es: "Configurar pago móvil",
+                ko: "모바일 결제 설정"
+            )
+        case .internet:
+            LioShowCardI18n.text(
+                language,
+                en: "Get online",
+                zh: "解决上网",
+                fr: "Accéder à Internet",
+                ja: "通信手段を確保",
+                ru: "Подключиться к интернету",
+                es: "Conectarse a internet",
+                ko: "인터넷 연결"
+            )
+        case .transfer:
+            LioShowCardI18n.text(
+                language,
+                en: "Leaving the airport",
+                zh: "出机场：接机或交通",
+                fr: "Quitter l'aéroport",
+                ja: "空港からの移動",
+                ru: "Выезд из аэропорта",
+                es: "Salir del aeropuerto",
+                ko: "공항 이동"
+            )
+        case .taxi:
+            switch language {
+            case .english, .chinese: language.ride("Ride to your hotel", "打车去酒店")
+            case .french: "Trajet vers votre hôtel"
+            case .japanese: "ホテルへ移動"
+            case .russian: "Поездка в отель"
+            case .spanish: "Traslado al hotel"
+            case .korean: "호텔로 이동"
+            }
+        case .emergency:
+            LioShowCardI18n.text(
+                language,
+                en: "Emergency help",
+                zh: "应急求助",
+                fr: "Aide d'urgence",
+                ja: "緊急サポート",
+                ru: "Экстренная помощь",
+                es: "Ayuda de emergencia",
+                ko: "긴급 도움"
+            )
         }
     }
 
     func summary(_ language: LioLanguage) -> String {
         switch self {
-        case .entry: language.text("Visa-free or visa, and the official arrival card",
-                                   "免签还是签证，官方入境卡")
-        case .payment: language.text("Link your card to Alipay or Weixin Pay", "支付宝、微信绑定境外卡")
-        case .internet: language.text("Roaming, eSIM or a local SIM", "漫游、eSIM 或当地 SIM 卡")
-        case .transfer: language.text("Pre-booked pickup, taxi, bus or metro", "提前订接机，或打车、大巴、地铁")
-        case .taxi: language.text("Show the driver your hotel or open DiDi", "给司机看酒店地址，或用滴滴")
-        case .emergency: language.text("110, 120, your embassy, medical card", "110、120、使领馆、医疗卡")
+        case .entry:
+            LioShowCardI18n.text(
+                language,
+                en: "Visa-free or visa, and the official arrival card",
+                zh: "免签还是签证，官方入境卡",
+                fr: "Exemption ou visa et carte d'arrivée officielle",
+                ja: "ビザ要否と公式入国カード",
+                ru: "Безвизовый въезд или виза и официальная карта прибытия",
+                es: "Exención o visado y tarjeta oficial de llegada",
+                ko: "무비자·비자 여부 및 공식 입국신고서"
+            )
+        case .payment:
+            LioShowCardI18n.text(
+                language,
+                en: "Link your card to Alipay or Weixin Pay",
+                zh: "支付宝、微信绑定境外卡",
+                fr: "Associez votre carte à Alipay ou Weixin Pay",
+                ja: "Alipay・Weixin Pay に海外カードを登録",
+                ru: "Привяжите карту к Alipay или Weixin Pay",
+                es: "Vincule su tarjeta a Alipay o Weixin Pay",
+                ko: "Alipay 또는 Weixin Pay에 해외 카드 연결"
+            )
+        case .internet:
+            LioShowCardI18n.text(
+                language,
+                en: "Roaming, eSIM or a local SIM",
+                zh: "漫游、eSIM 或当地 SIM 卡",
+                fr: "Itinérance, eSIM ou carte SIM locale",
+                ja: "ローミング、eSIM、または現地 SIM",
+                ru: "Роуминг, eSIM или местная SIM-карта",
+                es: "Itinerancia, eSIM o SIM local",
+                ko: "로밍, eSIM 또는 현지 SIM"
+            )
+        case .transfer:
+            LioShowCardI18n.text(
+                language,
+                en: "Pre-booked pickup, taxi, bus or metro",
+                zh: "提前订接机，或打车、大巴、地铁",
+                fr: "Transfert réservé, taxi, bus ou métro",
+                ja: "予約送迎、タクシー、バス、地下鉄",
+                ru: "Заранее заказанный трансфер, такси, автобус или метро",
+                es: "Traslado reservado, taxi, autobús o metro",
+                ko: "사전 예약 픽업, 택시, 버스 또는 지하철"
+            )
+        case .taxi:
+            LioShowCardI18n.text(
+                language,
+                en: "Show the driver your hotel or open DiDi",
+                zh: "给司机看酒店地址，或用滴滴",
+                fr: "Montrez l'hôtel au chauffeur ou ouvrez DiDi",
+                ja: "運転手にホテルを見せるか DiDi を開く",
+                ru: "Покажите водителю адрес отеля или откройте DiDi",
+                es: "Muestre el hotel al conductor o abra DiDi",
+                ko: "기사님께 호텔 주소를 보여주거나 DiDi 열기"
+            )
+        case .emergency:
+            LioShowCardI18n.text(
+                language,
+                en: "110, 120, your embassy, medical card",
+                zh: "110、120、使领馆、医疗卡",
+                fr: "110, 120, votre ambassade, fiche médicale",
+                ja: "110、120、大使館、医療カード",
+                ru: "110, 120, ваше посольство, медкарта",
+                es: "110, 120, su embajada, ficha médica",
+                ko: "110, 120, 대사관, 의료 카드"
+            )
         }
     }
 }

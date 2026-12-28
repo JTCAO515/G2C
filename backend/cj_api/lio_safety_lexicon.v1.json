@@ -646,7 +646,7 @@
     },
     "police": {
       "fr": {
-        "text": "Si vous avez besoin de la police, appelez le 110 immédiatement. En cas de vol ou d'arnaque, vous pouvez aussi porter plainte au commissariat le plus proche.",
+        "text": "Si vous avez besoin de la police, appelez le 110 immédiatement. En cas d'agression, de vol ou d'arnaque, vous pouvez aussi porter plainte au commissariat le plus proche.",
         "status": "ai_draft",
         "native_reviewed": false
       },
@@ -781,7 +781,7 @@
     },
     "overstay": {
       "fr": {
-        "text": "Si votre visa ou séjour sans visa expire bientôt ou a expiré, rendez-vous dès que possible au bureau d'entrée-sortie de la sécurité publique locale pour demander une prolongation ou autre procédure. Vous pouvez aussi appeler la ligne de la NIA au 12367 (24 h/24 ; +86-12367 depuis l'étranger). L'autorité d'entrée-sortie vous précisera les conséquences dans votre cas.",
+        "text": "Si votre visa ou séjour sans visa expire bientôt ou a expiré, rendez-vous dès que possible au bureau d'entrée-sortie de la sécurité publique locale pour demander une prolongation ou autre procédure. Vous pouvez aussi appeler la ligne de la NIA au 12367 (24 h/24, service en anglais disponible ; +86-12367 depuis l'étranger). L'autorité d'entrée-sortie vous précisera les conséquences dans votre cas.",
         "status": "ai_draft",
         "native_reviewed": false
       },
