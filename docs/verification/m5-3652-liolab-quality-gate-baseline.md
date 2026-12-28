@@ -2,7 +2,7 @@
 
 - **关联 Issue**：`#3652`（P0 · `M5 公开发售准备`）
 - **基线分支与基准提交**：`feat/m5-3652-liolab-quality-gate`（基于 `main @ b0eebc537f4640706760d2ae6aaacb927e3c86db`，Build 109 Phase 3-B）
-- **门禁版本与确定性校验哈希**：`liolab-m5-release-gate.2` · `report_sha256` = **`eb158ee59187e2e4f2ff286020fbdb39dfb0c9e4ef733e9d650cc3ace3619115`**（严格排除时间戳与主机绝对路径，仅对 `sort_keys=True` 规范化确定性载荷计算，已由 `test_m5_release_gate.py` 连续复跑一致性与文档防漂移锁定；2026-12-28 随 WS-6 PR `#3707` 补齐 8 语均衡覆盖与 `dev ∩ val` 零集群重叠后同步刷新）
+- **门禁版本与确定性校验哈希**：`liolab-m5-release-gate.2` · `report_sha256` = **`b5e1302338838738bb6bd08f73fdd782fa90c99f72142495c1a6aa3ee0d9200d`**（严格排除时间戳与主机绝对路径，仅对 `sort_keys=True` 规范化确定性载荷计算，已由 `test_m5_release_gate.py` 连续复跑一致性与文档防漂移锁定；2026-12-28 随 WS-6 PR `#3707` 补齐 8 语均衡覆盖与 `dev ∩ val` 零集群重叠后刷新，同日随 WS-1+WS-2 PR `#3710` 启用严格 `MISSING_DAY_COVERAGE` 校验并补齐 `m5-bj-to-gz-multi` Day 4 广州节点后同步刷新）
 - **核验日期**：`2026-12-28`
 - **费用与实测声明（严禁伪造线上分数）**：
   - **已完成（离线 / 确定性 / 真实代码链路）**：全部 5 项离线质量门禁均基于真实 `lio_harness` / `lio_v4` / `lio_v4_geo` / `lio_v4_planner` / `liolab_sandbox` 代码链路实跑，真实外部付费 LLM API 调用数 = **`0`**，实际 API 费用 = **`¥0.00`**。
@@ -89,7 +89,7 @@
 
 ## 3. `sealed_holdout` + `OP-Bench` 离线确定性评测实跑数据
 
-一键门禁运行器：`tooling/liolab_sandbox/m5_release_gate.py`（版本 `liolab-m5-release-gate.2`，确定性输出 SHA-256：**`eb158ee59187e2e4f2ff286020fbdb39dfb0c9e4ef733e9d650cc3ace3619115`**）。
+一键门禁运行器：`tooling/liolab_sandbox/m5_release_gate.py`（版本 `liolab-m5-release-gate.2`，确定性输出 SHA-256：**`b5e1302338838738bb6bd08f73fdd782fa90c99f72142495c1a6aa3ee0d9200d`**）。
 
 ### 3.1 五数据集防泄漏哈希、规范化去重与盲墙校验
 
