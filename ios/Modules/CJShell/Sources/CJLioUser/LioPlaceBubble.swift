@@ -68,6 +68,7 @@ struct LioPlaceBubbleCard: View {
     let canAdd: Bool
     let addResult: LioPlaceTripAdd?
     var add: () -> Void = {}
+    var openWishlist: (() -> Void)? = nil
     var open: (LioRoute) -> Void = { _ in }
     var showDriver: () -> Void = {}
     var navigate: (LioPlaceActions.Navigation) -> Void = { _ in }
@@ -183,6 +184,13 @@ struct LioPlaceBubbleCard: View {
         .buttonStyle(LioPrimaryButtonStyle())
         .disabled(done)
         .accessibilityIdentifier("lio.place.bubble.add")
+        if done, let openWishlist {
+            Button(action: openWishlist) {
+                Label(LioWishlistCopy.viewInWantToGo(language), systemImage: "heart")
+            }
+            .buttonStyle(LioPlaceBubbleButtonStyle())
+            .accessibilityIdentifier("lio.place.bubble.view-wishlist")
+        }
         if addResult == .failed {
             Text(LioPlaceBubbleCopy.saveFailed.text(language)).font(.footnote).foregroundStyle(LioTheme.danger)
                 .accessibilityIdentifier("lio.place.bubble.add.failed")
@@ -411,6 +419,9 @@ struct LioPlaceMentionHost<Content: View>: View {
                 let result = addToTrip(place)
                 addResult = result
                 AccessibilityNotification.Announcement(LioWishlistReceipt(result).text(language)).post()
+            },
+            openWishlist: router == nil ? nil : {
+                dismissThen { router?.openTripsWishlist() }
             },
             open: { route in if router?.open(route) == true { selection = nil } },
             showDriver: {

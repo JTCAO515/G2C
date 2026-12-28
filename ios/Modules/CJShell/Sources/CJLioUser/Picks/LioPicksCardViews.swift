@@ -523,6 +523,7 @@ struct LioPicksHeroCard: View {
 
     @State private var receipt: LioWishlistReceipt?
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(LioRouter.self) private var router: LioRouter?
 
     var body: some View {
         let place = model.item.place
@@ -614,11 +615,25 @@ struct LioPicksHeroCard: View {
 
             if let receipt {
                 let failed = receipt == .failed
-                Label(receipt.text(model.language),
-                      systemImage: failed ? "exclamationmark.circle" : "checkmark.circle.fill")
-                    .font(.footnote)
-                    .foregroundStyle(failed ? LioTheme.danger : LioTheme.jade)
-                    .accessibilityIdentifier(failed ? "lio.place.add.failed" : "lio.place.added")
+                VStack(alignment: .leading, spacing: 4) {
+                    Label(receipt.text(model.language),
+                          systemImage: failed ? "exclamationmark.circle" : "checkmark.circle.fill")
+                        .font(.footnote)
+                        .foregroundStyle(failed ? LioTheme.danger : LioTheme.jade)
+                        .accessibilityIdentifier(failed ? "lio.place.add.failed" : "lio.place.added")
+                    if !failed, let router {
+                        Button {
+                            router.openTripsWishlist()
+                        } label: {
+                            Label(LioWishlistCopy.viewInWantToGo(model.language), systemImage: "heart")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(LioTheme.vermilion)
+                                .frame(minHeight: 36)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("lio.picks.view-wishlist")
+                    }
+                }
             }
 
             // Strictly isolated Badge 3: Best match for you

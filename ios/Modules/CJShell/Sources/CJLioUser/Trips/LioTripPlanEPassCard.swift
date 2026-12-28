@@ -397,6 +397,12 @@ enum LioTripStopPassResolver {
         savedHotel: LioStayHotel?,
         fixedItems: [LioTripsFixedItemStatus],
         arrivalNumber: String?,
+        stopCityKey: String? = nil,
+        stopDate: LioTripDay? = nil,
+        tripArrivalDate: LioTripDay? = nil,
+        tripDepartureDate: LioTripDay? = nil,
+        dayNumber: Int? = nil,
+        totalDays: Int? = nil,
         language: LioLanguage
     ) -> [LioTripStopPass] {
         var result: [LioTripStopPass] = []
@@ -407,19 +413,36 @@ enum LioTripStopPassResolver {
             ? (trimmedZH.isEmpty ? trimmedEN : trimmedZH)
             : (trimmedEN.isEmpty ? trimmedZH : trimmedEN)
 
-        // 1. Hotel confirmation pass: only merge `savedHotel` when its ID or name actually matches this stop
-        //    (or when a hotel stop carries no specific name of its own), preventing multi-city hotel cross-binding.
+        // 1. Hotel confirmation pass (P02/P0): strictly require explicit `stayBinding` and matching stop city
+        //    (plus stay window when `stopDate` is known) before binding `savedHotel` — even for unnamed hotel stops.
+        let resolvedStopCity: String? = {
+            if let explicit = stopCityKey?.trimmingCharacters(in: .whitespacesAndNewlines), !explicit.isEmpty {
+                return LioTripsCityResolver.cityID(from: explicit) ?? explicit.lowercased()
+            }
+            return LioTripsCityResolver.cityID(fromAddress: addressZH)
+                ?? LioTripsCityResolver.cityID(from: trimmedZH)
+                ?? LioTripsCityResolver.cityID(from: trimmedEN)
+        }()
         let matchedHotelItem = fixedItems.first { item in
             item.kind == "hotel" && item.bookingStatus != .cancelled && matchesPlace(item.description, zh: trimmedZH, en: trimmedEN)
         }
         let matchedSavedHotel: LioStayHotel? = savedHotel.flatMap { saved in
+            guard let binding = saved.stayBinding else { return nil }
+            let savedCity = saved.resolvedCityKey
+            if let resolvedStopCity {
+                guard let savedCity, savedCity == resolvedStopCity else { return nil }
+            }
+            if let stopDate {
+                if let checkIn = binding.checkIn, stopDate < checkIn { return nil }
+                if let checkOut = binding.checkOut, stopDate > checkOut { return nil }
+            }
             let idMatches = placeID.flatMap { id in
                 guard !id.isEmpty, let savedID = saved.placeID, !savedID.isEmpty else { return false }
                 return id == savedID
             } ?? false
             let nameMatches = matchesPlace(saved.place.nameZH, zh: trimmedZH, en: trimmedEN)
                 || matchesPlace(saved.place.nameEN, zh: trimmedZH, en: trimmedEN)
-            let fallbackUnnamedHotel = kind == .hotel && !hasStopName
+            let fallbackUnnamedHotel = kind == .hotel && !hasStopName && resolvedStopCity != nil && savedCity == resolvedStopCity
             return (idMatches || nameMatches || fallbackUnnamedHotel) ? saved : nil
         }
 
@@ -464,44 +487,37 @@ enum LioTripStopPassResolver {
             ))
         }
 
-        // 2. Transit pass: prioritize exact transit code / station match; fall back only when there is a single
-        //    transport fixed item and the stop itself does not carry a different transit code.
+        // 2. Transit pass (P03): strictly bound by direction (`arrival` / `intercity` / `departure`), date,
+        //    and station/city. Never borrows inbound `arrivalNumber` for departure or intercity stops.
         let stopOwnCode = LioTripPublicShowCardSanitizer.sanitizePublicTransitCode(
             extractTransitToken(from: trimmedEN) ?? extractTransitToken(from: trimmedZH)
         )
-        let activeTransports = fixedItems.filter { item in
-            item.kind == "transport" && item.bookingStatus != .cancelled
-        }
-        let matchedTransit: LioTripsFixedItemStatus? = {
-            if let ownCode = stopOwnCode {
-                if let codeMatch = activeTransports.first(where: { extractTransitToken(from: $0.description) == ownCode }) {
-                    return codeMatch
-                }
-                if let placeMatch = activeTransports.first(where: { item in
-                    guard matchesPlace(item.description, zh: trimmedZH, en: trimmedEN) else { return false }
-                    let itemCode = extractTransitToken(from: item.description)
-                    return itemCode == nil || itemCode == ownCode
-                }) {
-                    return placeMatch
-                }
-                return nil
-            }
-            if let placeMatch = activeTransports.first(where: { matchesPlace($0.description, zh: trimmedZH, en: trimmedEN) }) {
-                return placeMatch
-            }
-            if kind == .transport, activeTransports.count == 1 {
-                return activeTransports[0]
-            }
-            return nil
-        }()
-        let transitCode = LioTripPublicShowCardSanitizer.sanitizePublicTransitCode(
-            matchedTransit.flatMap { extractTransitToken(from: $0.description) }
-                ?? stopOwnCode
-                ?? (kind == .transport && activeTransports.isEmpty ? extractTransitToken(from: arrivalNumber) : nil)
+        let resolvedTransit = LioTripTransitResolver.resolveStopTransit(
+            stopOwnCode: stopOwnCode,
+            nameZH: trimmedZH,
+            nameEN: trimmedEN,
+            kind: kind,
+            stopDate: stopDate,
+            arrivalDay: tripArrivalDate,
+            departureDay: tripDepartureDate,
+            dayNumber: dayNumber,
+            totalDays: totalDays,
+            fixedItems: fixedItems,
+            arrivalNumber: arrivalNumber
         )
+        let matchedTransit = resolvedTransit.matched
+        let transitCode = resolvedTransit.code
         if kind == .transport || matchedTransit != nil || transitCode != nil {
             var lines: [String] = []
-            if let code = transitCode { lines.append(code) }
+            if let dir = resolvedTransit.direction {
+                lines.append(LioTripTransitSafetyCopy.directionBadge(dir, language))
+            }
+            if let code = transitCode {
+                lines.append(code)
+            } else if resolvedTransit.departurePending {
+                lines.append(LioTripTransitSafetyCopy.departureTransitPendingTitle(language))
+                lines.append(LioTripTransitSafetyCopy.departureTransitPendingDetail(language))
+            }
             if let desc = matchedTransit?.description, !desc.isEmpty { lines.append(desc) }
             if let status = matchedTransit?.bookingStatus { lines.append(status.label(language)) }
             if let time, !time.isEmpty { lines.append(time) }
@@ -513,13 +529,16 @@ enum LioTripStopPassResolver {
                 addressZH: addressZH,
                 publicTransitCode: transitCode
             )
+            let subtitle: String? = resolvedTransit.departurePending
+                ? LioTripTransitSafetyCopy.departureTransitPendingTitle(language)
+                : time
             result.append(LioTripStopPass(
                 id: "transit-\(stopID)",
                 kind: .transitPass,
                 chipTitle: transitCode ?? LioTripPlanEPassCopy.transitPassChip(language),
                 symbol: "tram.fill",
                 title: displayTitle.isEmpty ? (transitCode ?? trimmedZH) : displayTitle,
-                subtitle: time,
+                subtitle: subtitle,
                 personalLines: lines,
                 publicShowCard: driverCard
             ))
@@ -1143,6 +1162,91 @@ struct LioHistoricalJourneySheet: View {
             }
             loading = false
         }
+    }
+}
+
+/// Persistent list of ended cloud journeys so travelers can reopen read-only trip history after app restarts (P06).
+struct LioEndedJourneyListSheet: View {
+    let records: [LioEndedJourneyRecord]
+    let journeyStore: LioJourneyStore
+    let language: LioLanguage
+    @Environment(\.dismiss) private var dismiss
+    @State private var selectedRecord: LioEndedJourneyRecord?
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                    if records.isEmpty {
+                        Text(LioTripEndCopy.pastTripsListEmpty(language))
+                            .font(.subheadline)
+                            .foregroundStyle(LioTheme.inkSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(LioTheme.Spacing.md)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                            .accessibilityIdentifier("lio.trips.past-list.empty")
+                    } else {
+                        ForEach(records) { record in
+                            Button {
+                                selectedRecord = record
+                            } label: {
+                                HStack(alignment: .center, spacing: LioTheme.Spacing.sm) {
+                                    Image(systemName: "archivebox")
+                                        .foregroundStyle(LioTheme.inkSecondary)
+                                        .accessibilityHidden(true)
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text(record.title ?? LioTripPlanEPassCopy.historyTitle(language))
+                                            .font(.headline)
+                                            .foregroundStyle(LioTheme.ink)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                        if let endedLabel = LioTripEndCopy.endedOnLabel(record.endedAt, language) {
+                                            Text(endedLabel)
+                                                .font(.footnote)
+                                                .foregroundStyle(LioTheme.inkSecondary)
+                                        } else {
+                                            Text(LioTripPlanEPassCopy.readOnlyBadge(language))
+                                                .font(.footnote)
+                                                .foregroundStyle(LioTheme.inkSecondary)
+                                        }
+                                    }
+                                    Spacer(minLength: 0)
+                                    Image(systemName: "chevron.right")
+                                        .font(.footnote.weight(.semibold))
+                                        .foregroundStyle(LioTheme.inkSecondary)
+                                        .accessibilityHidden(true)
+                                }
+                                .padding(LioTheme.Spacing.md)
+                                .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+                                .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                                .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("lio.trips.past-list.row.\(record.journeyID)")
+                        }
+                    }
+                }
+                .padding(LioTheme.Spacing.md)
+            }
+            .lioPageCanvas()
+            .navigationTitle(LioTripEndCopy.pastTripsListTitle(language))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(LioTripPlanEPassCopy.closeButton(language)) { dismiss() }
+                        .frame(minWidth: 44, minHeight: 44)
+                        .accessibilityIdentifier("lio.trips.past-list.close")
+                }
+            }
+            .sheet(item: $selectedRecord) { record in
+                LioHistoricalJourneySheet(
+                    journeyID: record.journeyID,
+                    journeyStore: journeyStore,
+                    language: language
+                )
+            }
+        }
+        .accessibilityIdentifier("lio.trips.past-list.sheet")
     }
 }
 #endif

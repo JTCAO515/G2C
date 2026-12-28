@@ -262,6 +262,11 @@ final class LioTripCanvasModel {
     }
 
     private let store: LioTripCanvasStore?
+    /// P01: local wishlist store consulted even in Journey mode so places saved from Chat / Explore / Stay / Picks
+    /// appear in Full Plan → "Want to go" (merged + deduplicated) instead of vanishing into a separate silo.
+    private let localWishStore: LioTripCanvasStore?
+    /// P01: IDs of wishes currently displayed from `localWishStore` that do not yet exist in the cloud Journey.
+    private(set) var localOnlyWishIDs: Set<String> = []
     /// #2644 P4-g4 / #2428: set while the journey is this canvas's source (`G2CJourneyEnabled`). Then nothing is kept
     /// on the phone: every change is one write to the journey (`LioJourneyCanvasOps`), shown at once and replaced by
     /// the server's Trip when the answer comes. The server's version wins: a change made on an older version is not
@@ -323,6 +328,7 @@ final class LioTripCanvasModel {
     init(plan: LioPlanSummary?, store: LioTripCanvasStore?, lookup: any LioPlaceLookup = LioPlaceLookups.standard,
          makeID: @escaping @MainActor () -> String = { "p-" + UUID().uuidString }) {
         self.store = store
+        self.localWishStore = store
         journey = nil
         self.makeID = makeID
         latestPlan = plan
@@ -358,6 +364,13 @@ final class LioTripCanvasModel {
             canvas = Self.currentCanvas(canvas, for: plan)
         }
         if plan?.source == .template { templateBasis = stored ?? canvas }
+        if plan != nil {
+            let unified = Self.mergingLocalWishes(into: canvas, localWishStore: store, tripID: nil, includeTripCanvas: false)
+            if unified.localIDs != localOnlyWishIDs || unified.canvas != canvas {
+                canvas = unified.canvas
+                localOnlyWishIDs = unified.localIDs
+            }
+        }
         if let store, let source = store.source, store.authorizes(source), canvas.source == .template {
             observeTemplate(source)
         }
@@ -396,13 +409,21 @@ final class LioTripCanvasModel {
         }
     }
 
-    /// #2644 P4-g4: the canvas of the journey (its Trip and its wishes), written through `journey`.
-    init(journey: LioJourneyStore, makeID: @escaping @MainActor () -> String = { "p-" + UUID().uuidString }) {
-        store = nil
+    /// #2644 P4-g4 + P01: the canvas of the journey (its Trip and its wishes), written through `journey`,
+    /// merged & deduplicated with any locally saved wishlist places in `store` so "Save to wishlist" from
+    /// Chat / Explore / Stay / Picks always surfaces in Full Plan → "Want to go".
+    init(journey: LioJourneyStore, store: LioTripCanvasStore? = nil,
+         makeID: @escaping @MainActor () -> String = { "p-" + UUID().uuidString }) {
+        self.store = nil
+        self.localWishStore = store
         self.journey = journey
         self.makeID = makeID
         displayed = journey.displayIdentity
-        canvas = journey.visibleSnapshot.map(LioTripCanvas.init(journey:)) ?? LioTripCanvas(emptyTripID: LioTripCanvas.journeyID)
+        let base = journey.visibleSnapshot.map(LioTripCanvas.init(journey:)) ?? LioTripCanvas(emptyTripID: LioTripCanvas.journeyID)
+        let unified = Self.mergingLocalWishes(into: base, localWishStore: store,
+                                              tripID: journey.visibleSnapshot?.trip?.tripID, includeTripCanvas: true)
+        canvas = unified.canvas
+        localOnlyWishIDs = unified.localIDs
     }
 
     var isJourney: Bool { journey != nil }
@@ -410,6 +431,54 @@ final class LioTripCanvasModel {
     func follows(_ current: LioJourneyStore?) -> Bool {
         guard let journey else { return true }
         return journey === current && journey.visibleSnapshot != nil
+    }
+
+    /// Re-reads locally saved wishlist items (e.g. after returning from Chat, Explore, Stay, or Picks)
+    /// and merges them into the displayed wishlist with deduplication (P01).
+    func refreshLocalWishes() {
+        guard let localWishStore else { return }
+        if let journey {
+            guard writing == nil, let snapshot = journey.visibleSnapshot else { return }
+            let base = LioTripCanvas(journey: snapshot)
+            let unified = Self.mergingLocalWishes(into: base, localWishStore: localWishStore,
+                                                  tripID: snapshot.trip?.tripID, includeTripCanvas: true)
+            if unified.canvas != canvas || unified.localIDs != localOnlyWishIDs {
+                localOnlyWishIDs = unified.localIDs
+                canvas = unified.canvas
+            }
+            return
+        }
+        guard canvas.tripID != LioTripCanvas.standaloneID else { return }
+        var base = canvas
+        base.wishlist.removeAll { localOnlyWishIDs.contains($0.id) }
+        let unified = Self.mergingLocalWishes(into: base, localWishStore: localWishStore,
+                                              tripID: nil, includeTripCanvas: false)
+        if unified.canvas != canvas || unified.localIDs != localOnlyWishIDs {
+            localOnlyWishIDs = unified.localIDs
+            canvas = unified.canvas
+        }
+    }
+
+    private static func mergingLocalWishes(
+        into base: LioTripCanvas,
+        localWishStore: LioTripCanvasStore?,
+        tripID: String?,
+        includeTripCanvas: Bool
+    ) -> (canvas: LioTripCanvas, localIDs: Set<String>) {
+        guard let localWishStore else { return (base, []) }
+        let local = LioUnifiedWishlist.localWishes(in: localWishStore, tripID: includeTripCanvas ? tripID : nil)
+        guard !local.isEmpty else { return (base, []) }
+        let primaryIDs = Set(base.wishlist.map(\.id))
+        let merged = LioUnifiedWishlist.merged(
+            primary: base.wishlist,
+            local: local,
+            excludingScheduled: base.days.flatMap(\.points)
+        )
+        let addedIDs = Set(merged.map(\.id)).subtracting(primaryIDs)
+        guard !addedIDs.isEmpty else { return (base, []) }
+        var copy = base
+        copy.wishlist = merged
+        return (copy, addedIDs)
     }
 
     /// The journey was read again (a Lio change accepted, another device): the canvas follows it unless a write of
@@ -422,8 +491,11 @@ final class LioTripCanvasModel {
         guard let snapshot = journey.visibleSnapshot else { return }
         // A write whose outcome was not known is settled now (by its id): the canvas is the server's, whatever it was.
         if case .unknown(let id) = journeyWrite, !journey.unresolved.contains(id) { journeyWrite = nil }
-        let next = LioTripCanvas(journey: snapshot)
-        if next != canvas { canvas = next }
+        let base = LioTripCanvas(journey: snapshot)
+        let unified = Self.mergingLocalWishes(into: base, localWishStore: localWishStore,
+                                              tripID: snapshot.trip?.tripID, includeTripCanvas: true)
+        localOnlyWishIDs = unified.localIDs
+        if unified.canvas != canvas { canvas = unified.canvas }
     }
 
     var storeID: UUID? { store?.id }
@@ -876,6 +948,12 @@ final class LioTripCanvasModel {
             write(next, kind: kind, point: point, id: id, to: journey)
             return
         }
+        // P1-4: in local plan mode, mutations on a merged standalone `"local"` wish must sync back to `"local"`
+        // so deleting or promoting it to a day never resurrects it on reload or leaves duplicates behind.
+        if let id, localOnlyWishIDs.contains(id) {
+            handleLocalPlanMergedWishMutation(id: id, next: next, kind: kind, point: point, original: named)
+            return
+        }
         // A delayed local action must not repaint a replaced template or consume the previous undo on failure.
         if canvas.source == .template {
             guard write(next) else { return }
@@ -886,8 +964,60 @@ final class LioTripCanvasModel {
         if canvas.source != .template { write(next) }
     }
 
+    private func handleLocalPlanMergedWishMutation(
+        id: String,
+        next: LioTripCanvas,
+        kind: Notice.Kind,
+        point: LioTripCanvas.Point?,
+        original: LioTripCanvas.Point?
+    ) {
+        // 1. Deleted from wishlist: delete directly from standalone `"local"` without polluting the plan archive.
+        if next.point(id) == nil {
+            if let removed = original ?? point {
+                LioUnifiedWishlist.removeLocalWish(removed, from: localWishStore, tripID: nil)
+            }
+            localOnlyWishIDs.remove(id)
+            before = nil
+            canvas = next
+            notice = Notice(kind: .removed, nameZH: point?.nameZH ?? "", nameEN: point?.name(.english) ?? "")
+            return
+        }
+        // 2. Edited while still in wishlist: update in standalone `"local"` directly (preserving both ZH/EN edits & time).
+        if case .wishlist? = next.locate(id), let updated = next.point(id) {
+            if let localWishStore, var standalone = try? localWishStore.canvas(for: LioTripCanvas.standaloneID),
+               case .wishlist(let index)? = standalone.locate(id) {
+                standalone.wishlist[index] = updated
+                standalone.changedOnPhone = true
+                _ = try? localWishStore.save(standalone)
+            }
+            before = nil
+            canvas = next
+            notice = Notice(kind: kind, nameZH: updated.nameZH, nameEN: updated.name(.english))
+            return
+        }
+        // 3. Promoted onto a trip day: write into the plan canvas (stripping other untouched `localOnlyWishIDs`),
+        //    and once written, remove the promoted wish from standalone `"local"` so it cannot resurrect later.
+        let promotedID = id
+        localOnlyWishIDs.remove(promotedID)
+        let saved = write(next)
+        if !saved {
+            localOnlyWishIDs.insert(promotedID)
+            if canvas.source == .template { return }
+        } else if let moved = original ?? point {
+            LioUnifiedWishlist.removeLocalWish(moved, from: localWishStore, tripID: nil)
+        }
+        before = canvas
+        canvas = next
+        notice = Notice(kind: kind, nameZH: point?.nameZH ?? "", nameEN: point?.name(.english) ?? "")
+    }
+
     private func write(_ next: LioTripCanvas, kind: Notice.Kind, point: LioTripCanvas.Point?, id: String?,
                        to journey: LioJourneyStore) {
+        // P01: handle interactions on a locally saved wish merged into the Journey canvas.
+        if let id, localOnlyWishIDs.contains(id) {
+            handleLocalWishMutation(id: id, next: next, kind: kind, point: point, on: journey)
+            return
+        }
         guard writing == nil, let target = displayed, target == journey.displayIdentity else { return }
         guard let ops = LioJourneyCanvasOps.ops(point: id, before: canvas, after: next,
                                                 context: .of(journey.snapshot)) else {
@@ -904,6 +1034,64 @@ final class LioTripCanvasModel {
             guard target == journey.displayIdentity else { self?.superseded(); return }
             let outcome = await journey.apply(ops, actionID: actionID)
             self?.settle(outcome, target: target, undoing: false, undoable: undoable)
+        }
+    }
+
+    private func handleLocalWishMutation(
+        id: String,
+        next: LioTripCanvas,
+        kind: Notice.Kind,
+        point: LioTripCanvas.Point?,
+        on journey: LioJourneyStore
+    ) {
+        let tripID = journey.visibleSnapshot?.trip?.tripID
+        // 1. Removing a local-only wish deletes it directly from local storage without hitting the server.
+        if next.point(id) == nil {
+            if let removedPoint = point ?? canvas.point(id) {
+                LioUnifiedWishlist.removeLocalWish(removedPoint, from: localWishStore, tripID: tripID)
+            }
+            localOnlyWishIDs.remove(id)
+            canvas = next
+            notice = Notice(kind: .removed, nameZH: point?.nameZH ?? "", nameEN: point?.name(.english) ?? "")
+            return
+        }
+        // 2. Moving a local-only wish to a day (or editing it) promotes it into the Journey cleanly.
+        guard writing == nil, let target = displayed, target == journey.displayIdentity, let moved = next.point(id) else { return }
+        let text = moved.nameZH.isEmpty ? moved.nameEN : moved.nameZH
+        guard !text.isEmpty else { return }
+        let targetLocation = next.locate(id)
+        canvas = next
+        notice = Notice(kind: kind, nameZH: moved.nameZH, nameEN: moved.name(.english))
+        journeyWrite = .saving
+        undoTarget = nil
+        writing = Task { [weak self] in
+            guard let self else { return }
+            guard target == journey.displayIdentity else { self.superseded(); return }
+            let addOutcome = await journey.apply([.wishAdd(text)], actionID: JourneyV1.newActionID())
+            guard case .saved = addOutcome else {
+                self.settle(addOutcome, target: target, undoing: false, undoable: false)
+                return
+            }
+            LioUnifiedWishlist.removeLocalWish(moved, from: self.localWishStore, tripID: tripID)
+            self.localOnlyWishIDs.remove(id)
+            if case .day(let segIndex, let dayIndex, let index)? = targetLocation,
+               segIndex < next.segments.count,
+               dayIndex < next.segments[segIndex].days.count {
+                let day = next.segments[segIndex].days[dayIndex]
+                if let dayNumber = next.dayNumber(day.id),
+                   let newWish = journey.visibleSnapshot?.wishes.last(where: { $0.text == text }) {
+                    let afterID: String? = index > 0 && index - 1 < day.points.count ? day.points[index - 1].id : nil
+                    if let moveTarget = journey.displayIdentity {
+                        let moveOutcome = await journey.apply(
+                            [.wishToDay(newWish.wishID, day: dayNumber, after: afterID)],
+                            actionID: JourneyV1.newActionID()
+                        )
+                        self.settle(moveOutcome, target: moveTarget, undoing: false, undoable: false)
+                        return
+                    }
+                }
+            }
+            self.settle(addOutcome, target: target, undoing: false, undoable: false)
         }
     }
 
@@ -945,7 +1133,11 @@ final class LioTripCanvasModel {
     private func follow() {
         displayed = journey?.displayIdentity
         guard let snapshot = journey?.visibleSnapshot else { return }
-        canvas = LioTripCanvas(journey: snapshot)
+        let base = LioTripCanvas(journey: snapshot)
+        let unified = Self.mergingLocalWishes(into: base, localWishStore: localWishStore,
+                                              tripID: snapshot.trip?.tripID, includeTripCanvas: true)
+        localOnlyWishIDs = unified.localIDs
+        canvas = unified.canvas
     }
 
     @discardableResult
@@ -961,6 +1153,10 @@ final class LioTripCanvasModel {
         do {
             // #2427: only the switch to a newer version keeps its undo on the phone.
             var disk = next
+            // P1-4: never persist untouched standalone `"local"` wishes into a plan's own archive during unrelated edits.
+            if !localOnlyWishIDs.isEmpty && disk.tripID != LioTripCanvas.standaloneID {
+                disk.wishlist.removeAll { localOnlyWishIDs.contains($0.id) }
+            }
             var aliases: [String: LioTripCanvasStore.DisplayNames.Alias] = [:]
             if let plan = latestPlan, plan.source == .template, plan.tripID == next.tripID {
                 for stop in plan.itinerary.days.flatMap(\.stops)

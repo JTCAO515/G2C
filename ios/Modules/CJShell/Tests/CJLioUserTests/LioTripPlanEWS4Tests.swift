@@ -362,6 +362,7 @@ struct LioTripPlanEWS4Tests {
             ),
             roomNumber: "1804",
             placeID: "h-1",
+            stayBinding: .init(journeyID: "j-1", cityKey: "beijing"),
             source: .manual
         )
         let passes = LioTripStopPassResolver.passes(
@@ -398,6 +399,7 @@ struct LioTripPlanEWS4Tests {
             ),
             roomNumber: "1804",
             placeID: "bj-hotel-1",
+            stayBinding: .init(journeyID: "j-1", cityKey: "beijing"),
             source: .manual
         )
         let fixedItems: [LioTripsFixedItemStatus] = [
@@ -466,7 +468,7 @@ struct LioTripPlanEWS4Tests {
         #expect(fsHotelPass.publicShowCard?.addressZH == "佛山市禅城区人民路97号")
         #expect(!fsHotelPass.personalLines.contains { $0.contains("1804") || $0.contains("王府井") })
 
-        // 4. Generic unnamed hotel stop safely falls back to savedHotel.
+        // 4. Generic unnamed hotel stop safely falls back to savedHotel ONLY when stop city matches savedHotel city.
         let unnamedHotelPasses = LioTripStopPassResolver.passes(
             stopID: "stop-unnamed-hotel",
             kind: .hotel,
@@ -477,6 +479,7 @@ struct LioTripPlanEWS4Tests {
             savedHotel: beijingSavedHotel,
             fixedItems: fixedItems,
             arrivalNumber: "CA981",
+            stopCityKey: "beijing",
             language: .chinese
         )
         let unnamedHotelPass = try #require(unnamedHotelPasses.first { $0.kind == .hotelConfirmation })

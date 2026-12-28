@@ -338,6 +338,33 @@ struct LioTripsFixedItemStatus: Identifiable, Equatable, Sendable {
     let description: String
     let kind: String
     let bookingStatus: LioTripsBookingClaim
+    let startDate: LioTripDay?
+    let startPlace: String?
+    let endDate: LioTripDay?
+    let endPlace: String?
+    let directionHint: LioTransitDirection?
+
+    init(
+        id: String,
+        description: String,
+        kind: String,
+        bookingStatus: LioTripsBookingClaim,
+        startDate: LioTripDay? = nil,
+        startPlace: String? = nil,
+        endDate: LioTripDay? = nil,
+        endPlace: String? = nil,
+        directionHint: LioTransitDirection? = nil
+    ) {
+        self.id = id
+        self.description = description
+        self.kind = kind
+        self.bookingStatus = bookingStatus
+        self.startDate = startDate
+        self.startPlace = startPlace
+        self.endDate = endDate
+        self.endPlace = endPlace
+        self.directionHint = directionHint
+    }
 }
 
 enum LioTripsFactsProjection {
@@ -346,6 +373,14 @@ enum LioTripsFactsProjection {
               case .object(let root)? = try? JourneyV1.Value.json(data),
               case .array(let items)? = root["fixed_items"] else {
             return []
+        }
+        func knownString(_ event: JourneyV1.Value?, field: String) -> String? {
+            guard case .object(let obj)? = event,
+                  case .object(let wrapped)? = obj[field],
+                  case .string("known")? = wrapped["state"],
+                  case .string(let raw)? = wrapped["value"] else { return nil }
+            let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+            return trimmed.isEmpty ? nil : trimmed
         }
         return items.compactMap { entry in
             guard case .object(let item) = entry,
@@ -368,7 +403,27 @@ enum LioTripsFactsProjection {
             case "cancelled": claim = .cancelled
             default: return nil
             }
-            return LioTripsFixedItemStatus(id: id, description: description, kind: kind, bookingStatus: claim)
+            let startDate = knownString(item["start"], field: "date").flatMap(LioTripDay.init)
+            let startPlace = knownString(item["start"], field: "place")
+            let endDate = knownString(item["end"], field: "date").flatMap(LioTripDay.init)
+            let endPlace = knownString(item["end"], field: "place")
+            let directionHint: LioTransitDirection? = {
+                if case .string(let rawDir)? = item["direction"] {
+                    return LioTransitDirection(rawValue: rawDir.lowercased())
+                }
+                return nil
+            }()
+            return LioTripsFixedItemStatus(
+                id: id,
+                description: description,
+                kind: kind,
+                bookingStatus: claim,
+                startDate: startDate,
+                startPlace: startPlace,
+                endDate: endDate,
+                endPlace: endPlace,
+                directionHint: directionHint
+            )
         }
     }
 }
@@ -516,6 +571,7 @@ struct LioTripsOverviewSummary: Equatable, Sendable {
         plan: LioPlanSummary?,
         canvas: LioTripCanvas? = nil,
         journeySnapshot: JourneyV1.Snapshot? = nil,
+        localWishes: [LioTripCanvas.Point] = [],
         defaultCity: String? = nil,
         language: LioLanguage
     ) -> LioTripsOverviewSummary {
@@ -530,9 +586,25 @@ struct LioTripsOverviewSummary: Equatable, Sendable {
         let stops = projection.wholeTrip.pointCount
         let wishes: Int
         if let canvas {
-            wishes = canvas.wishlist.count
+            let scheduled = canvas.days.flatMap(\.points)
+            wishes = LioUnifiedWishlist.merged(
+                primary: canvas.wishlist,
+                local: localWishes,
+                excludingScheduled: scheduled
+            ).count
         } else {
-            wishes = journeySnapshot?.wishes.filter { LioTripDisplayText.permits($0.text) }.count ?? 0
+            let journeyPoints: [LioTripCanvas.Point] = (journeySnapshot?.wishes ?? []).compactMap { wish in
+                guard LioTripDisplayText.permits(wish.text) else { return nil }
+                return LioTripCanvas.Point(
+                    id: wish.wishID, placeID: nil, nameZH: wish.text, nameEN: wish.text,
+                    address: nil, coordinate: nil, time: nil, kind: .unspecified, origin: .user
+                )
+            }
+            wishes = LioUnifiedWishlist.merged(
+                primary: journeyPoints,
+                local: localWishes,
+                excludingScheduled: []
+            ).count
         }
         let booked = LioTripsFactsProjection.fixedItems(from: journeySnapshot)
             .filter { $0.bookingStatus == .booked }

@@ -7,27 +7,34 @@ import SwiftUI
 /// stay behind Back to Hotel's switch (`G2CShowCardEnabled`, off by default), as before.
 @MainActor enum LioShowCardTool {
     /// `section` is the part of the page a route asks for (`section=business`, #1765); nil opens it at the top.
+    /// `hotelContext` (P02/P0) validates the saved hotel against the active trip/city/date window before passing it to Show Cards.
     @ViewBuilder static func page(language: LioLanguage, roadbookDirectory: URL?,
                                   isCurrent: @escaping @MainActor () -> Bool,
-                                  section: LioShowCardSection? = nil) -> some View {
+                                  section: LioShowCardSection? = nil,
+                                  hotelContext: LioStayHotelContext? = nil) -> some View {
         #if DEBUG
         if LioReturnHotelPreview.requested {
             LioShowCardsView(language: language, hotel: LioReturnHotelPreview.hotel, section: section)
         } else {
-            built(language: language, roadbookDirectory: roadbookDirectory, isCurrent: isCurrent, section: section)
+            built(language: language, roadbookDirectory: roadbookDirectory, isCurrent: isCurrent,
+                  section: section, hotelContext: hotelContext)
         }
         #else
-        built(language: language, roadbookDirectory: roadbookDirectory, isCurrent: isCurrent, section: section)
+        built(language: language, roadbookDirectory: roadbookDirectory, isCurrent: isCurrent,
+              section: section, hotelContext: hotelContext)
         #endif
     }
 
     @ViewBuilder private static func built(language: LioLanguage, roadbookDirectory: URL?,
                                            isCurrent: @escaping @MainActor () -> Bool,
-                                           section: LioShowCardSection?) -> some View {
+                                           section: LioShowCardSection?,
+                                           hotelContext: LioStayHotelContext?) -> some View {
         if LioReturnHotelTools.storageAccessEnabled {
             let store = LioReturnHotelTools.hotelStore(roadbookDirectory: roadbookDirectory, isCurrent: isCurrent)
-            // A damaged hotel file reads as no hotel, as on Back to Hotel itself.
-            LioShowCardsView(language: language, hotel: (try? store?.load()) ?? nil,
+            let loaded = (try? store?.load()) ?? nil
+            let confirmedHotel = LioStayHotelMatcher.confirmedHotelForTool(loaded, context: hotelContext)
+            // A damaged, unbound, or cross-city hotel file reads as no hotel so drivers never get a stale address.
+            LioShowCardsView(language: language, hotel: confirmedHotel,
                              detailsStore: LioReturnHotelTools.detailsStore(roadbookDirectory: roadbookDirectory,
                                                                             isCurrent: isCurrent),
                              section: section)

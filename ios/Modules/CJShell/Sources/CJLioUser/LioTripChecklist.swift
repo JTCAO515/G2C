@@ -197,6 +197,19 @@ struct LioTripChecklistInput: Sendable {
     var arrivalChecklist: LioTripArrivalChecklist?
     /// Back to Hotel (`G2CShowCardEnabled`): whether a stay hotel is saved.
     var hotelSaved: Bool?
+    /// Strict `(journeyID, cityKey, checkIn..checkOut)` hotel binding check (P02).
+    /// When supplied, only `.confirmed` counts as a saved hotel for this trip/city/date;
+    /// `.lastSavedNeedsConfirmation` and `.none` both keep hotelSaved `false`.
+    var hotelResolution: LioStayHotelResolution? = nil
+
+    /// Effective hotel confirmation state respecting `hotelResolution` when provided.
+    var effectiveHotelSaved: Bool? {
+        guard let hotelResolution else { return hotelSaved }
+        switch hotelResolution {
+        case .confirmed: return true
+        case .none, .lastSavedNeedsConfirmation: return false
+        }
+    }
     /// Show cards (`G2CShowCardEnabled`).
     var showCards = false
     /// Attraction booking (`G2CAttractionBookingEnabled`) and the reminders already set with the system.
@@ -338,7 +351,7 @@ struct LioTripChecklist: Equatable, Sendable {
         } else {
             manual("arrival", .beforeTrip, arrivalKind)
         }
-        if let saved = input.hotelSaved {
+        if let saved = input.effectiveHotelSaved {
             result.append(.init(key: "hotel", stage: .beforeTrip, kind: .hotel, done: saved ? .automatic : .open,
                                 tick: .statusOnly))
         } else if input.routableTools.contains(.hotels) {
@@ -464,7 +477,7 @@ struct LioTripChecklist: Equatable, Sendable {
             let hour = LioTripDay.gregorian(input.timeZone).component(.hour, from: input.now)
             let stops = planDay(plan, number: day, today: today, arrival: arrival)?.items ?? []
             let clock = clockText(input.now, timeZone: input.timeZone)
-            let hotel: Bool? = if case .inChina = phase { input.hotelSaved } else { nil }
+            let hotel: Bool? = if case .inChina = phase { input.effectiveHotelSaved } else { nil }
             // After midnight only an explicit pre-dawn time displaces the hotel, not the new day's daytime plan.
             let beforeDawn = hotel != nil && hour < nightEndHour
             let dawn = String(format: "%02d:00", nightEndHour)

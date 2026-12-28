@@ -179,6 +179,64 @@ extension LioRoadbook {
         self.init(id: "saved.\(plan.tripID).v\(plan.tripVersion)", source: .saved, city: nil,
                   createdAt: createdAt, itinerary: plan.itinerary)
     }
+
+    /// P05: builds a saved trip roadbook directly from the confirmed `LioTripCanvas` when one exists
+    /// for `plan.tripID`, so deleted/added/moved/edited stops on a local or template canvas stay in sync
+    /// with the Roadbook preview, offline copy, and exported PDF.
+    init(savedPlan plan: LioPlanSummary, canvas: LioTripCanvas?, createdAt: Date = .now) {
+        if let canvas, canvas.tripID == plan.tripID, canvas.isValid {
+            let confirmed = LioTripCanvas.resolved(stored: canvas, plan: plan)
+            let itinerary = confirmed.projectedItinerary(from: plan.itinerary)
+            self.init(id: "saved.\(plan.tripID).v\(plan.tripVersion)", source: .saved, city: nil,
+                      createdAt: createdAt, itinerary: itinerary)
+        } else {
+            self.init(savedPlan: plan, createdAt: createdAt)
+        }
+    }
+
+    /// Extracts the underlying `tripID` from a saved roadbook ID (`saved.<tripID>.v<version>`).
+    var savedTripID: String? {
+        guard source == .saved, id.hasPrefix("saved."),
+              let separator = id.lastIndex(of: "."), id[separator...].hasPrefix(".v") else { return nil }
+        let tripID = String(id[..<separator].dropFirst("saved.".count))
+        return tripID.isEmpty ? nil : tripID
+    }
+
+    /// Explicit pre-export consistency check (P05): confirms this roadbook's days and ordered stops
+    /// match `canvas` exactly before generating a PDF so deleted stops can never leak into export.
+    func matchesCanvas(_ canvas: LioTripCanvas) -> Bool {
+        let canvasDays = canvas.days
+        guard itinerary.days.count == canvasDays.count else { return false }
+        for (bookDay, canvasDay) in zip(itinerary.days, canvasDays) {
+            guard bookDay.stops.count == canvasDay.points.count else { return false }
+            for (stop, point) in zip(bookDay.stops, canvasDay.points) {
+                if stop.id != point.id { return false }
+                if stop.place.nameZH != point.nameZH { return false }
+                if stop.place.nameEN != point.nameEN { return false }
+                if stop.time != point.time { return false }
+            }
+        }
+        return true
+    }
+
+    /// Re-reads the latest confirmed canvas for this saved roadbook and rebuilds it if needed,
+    /// retaining `details` only for stops still present on the confirmed canvas (P05).
+    @MainActor func reconciled(
+        with canvasStore: LioTripCanvasStore?,
+        plan: LioPlanSummary?
+    ) -> (book: LioRoadbook, confirmedCanvas: LioTripCanvas?) {
+        guard source == .saved, let plan, let tripID = savedTripID, plan.tripID == tripID else {
+            return (self, nil)
+        }
+        guard let storedCanvas = try? canvasStore?.canvas(for: tripID), storedCanvas.isValid else {
+            return (self, nil)
+        }
+        let confirmed = LioTripCanvas.resolved(stored: storedCanvas, plan: plan)
+        var rebuilt = LioRoadbook(savedPlan: plan, canvas: confirmed, createdAt: createdAt)
+        let activeStopIDs = Set(rebuilt.itinerary.days.flatMap { $0.stops.map(\.id) })
+        rebuilt.details = details.filter { activeStopIDs.contains($0.key) }
+        return (rebuilt, confirmed)
+    }
 }
 
 extension LioRoadbook {

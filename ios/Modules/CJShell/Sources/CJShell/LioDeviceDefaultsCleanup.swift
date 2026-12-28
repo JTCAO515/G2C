@@ -36,6 +36,12 @@ public enum LioDeviceDefaultsCleanup {
         "lio.taxi.seen-guide.v1",
     ]
 
+    /// Legacy keys retired by current builds (e.g. `lio.taxi.search-city.v1`, retired when taxi search
+    /// switched to explicit city confirmation) that are still erased on account deletion and sign-out.
+    public static let legacyKeys: Set<String> = [
+        "lio.taxi.search-city.v1",
+    ]
+
     /// Scoped UserDefaults key prefixes (carrying `<scope>` hashes) cleared on account deletion and sign-out.
     /// Must match `LioStageBannerDismissals` and `LioArrivalBannerDismissal`.
     public static let keyPrefixes = [

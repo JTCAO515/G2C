@@ -6,9 +6,48 @@ import Foundation
 /// Cover, then each day starting on a new page, then where to stay and the essentials. Long days continue
 /// on the next page. Places keep their Chinese name and address in English roadbooks so a driver can read them.
 enum LioRoadbookPDF {
+    enum ExportError: Error, Equatable {
+        /// The roadbook being exported does not match the latest confirmed trip canvas (P05).
+        case canvasMismatch
+    }
+
     static let pageSize = CGSize(width: 595, height: 842)
     private static let margin: CGFloat = 48
     private static let footerHeight: CGFloat = 28
+
+    /// Verifies `roadbook` matches the current confirmed `canvas` (when provided) before generating PDF bytes (P05).
+    static func verifiedData(
+        for roadbook: LioRoadbook,
+        canvas: LioTripCanvas?,
+        language: LioLanguage,
+        bookingRules: Bool = LioAttractionBookingFeature.enabledInBuild,
+        today: Date = .now
+    ) throws -> Data {
+        if let canvas, !roadbook.matchesCanvas(canvas) {
+            throw ExportError.canvasMismatch
+        }
+        return data(for: roadbook, language: language, bookingRules: bookingRules, today: today)
+    }
+
+    /// Writes a canvas-verified PDF into `directory` for the share sheet (P05).
+    static func writeVerified(
+        _ roadbook: LioRoadbook,
+        canvas: LioTripCanvas?,
+        language: LioLanguage,
+        to directory: URL
+    ) throws -> URL {
+        let bytes = try verifiedData(for: roadbook, canvas: canvas, language: language)
+        let files = FileManager.default
+        if files.fileExists(atPath: directory.path) { try files.removeItem(at: directory) }
+        try files.createDirectory(at: directory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+        let url = directory.appendingPathComponent(fileName(for: roadbook, language: language))
+        #if os(iOS)
+        try bytes.write(to: url, options: [.atomic, .completeFileProtection])
+        #else
+        try bytes.write(to: url, options: [.atomic])
+        #endif
+        return url
+    }
 
     /// `bookingRules` adds the ticket-booking line to sights we have a rule for (#1592), as of `today`.
     static func data(for roadbook: LioRoadbook, language: LioLanguage,

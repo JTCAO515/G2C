@@ -213,6 +213,18 @@ struct LioArrivalHotel: Equatable, Sendable {
         return LioArrivalHotel(hotels: tripHotels)
     }
 
+    /// Context-checked Arrival Mode taxi destination (P02): validates `myHotel` through `LioStayHotelMatcher`
+    /// before auto-filling it so an unbound or cross-city hotel (e.g. Beijing hotel when arriving in Shanghai)
+    /// falls back cleanly to the trip's matched hotel or manual entry.
+    static func confirmedDestination(
+        myHotel: LioStayHotel?,
+        context: LioStayHotelContext?,
+        tripHotels: [LioRichItinerary.Hotel]
+    ) -> LioArrivalHotel? {
+        let confirmed = LioStayHotelMatcher.confirmedHotelForTool(myHotel, context: context)
+        return destination(myHotel: confirmed, tripHotels: tripHotels)
+    }
+
     init?(typedName: String, address: String) {
         let name = typedName.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty else { return nil }

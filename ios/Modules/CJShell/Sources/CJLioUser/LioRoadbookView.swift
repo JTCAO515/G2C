@@ -6,13 +6,16 @@
 
     init(kept: [LioRoadbook], candidates: [LioRoadbook], language: LioLanguage,
          fromTrips: Bool, preview: Bool, scope: LioTaxiTripPlaces.SelectedScope?,
-         hadSelection: Bool, saved: LioSavedPlansModel?, missing: Set<String>, refused: Bool) {
+         hadSelection: Bool, saved: LioSavedPlansModel?, missing: Set<String>, refused: Bool,
+         canvasStore: LioTripCanvasStore? = nil) {
         let scoped = !preview && (scope != nil || hadSelection)
         let active: [LioRoadbook]
         if !scoped {
             active = candidates
         } else if let scope, let saved {
-            let projected = scope.plans(saved).map { LioRoadbook(savedPlan: $0) }
+            let projected = scope.plans(saved).map { plan in
+                LioRoadbook(savedPlan: plan, canvas: try? canvasStore?.canvas(for: plan.tripID))
+            }
             // Trips already supplies its displayed order. A stale projection must not become actionable.
             active = fromTrips ? candidates.filter { item in
                 item.source != .saved || projected.contains { $0.route == item.route }
@@ -50,6 +53,8 @@ struct LioRoadbookLibraryView: View {
     let candidates: [LioRoadbook]
     /// The account's saved trips (#1725): a popular route can be used as my trip from its page.
     var savedPlans: LioSavedPlansModel? = nil
+    /// P05: local trip canvas store so saved-trip roadbooks and PDF exports read the current confirmed canvas.
+    var canvasStore: LioTripCanvasStore? = nil
     /// #1997: given only with the trip canvas on; "Use as my trip" then makes and opens the canvas.
     var canvasUse: LioTemplateCanvasUse? = nil
     var fromOfflineAndExport = false
@@ -100,17 +105,24 @@ struct LioRoadbookLibraryView: View {
     }
 
     private var content: some View {
+        let effectiveCanvasStore = canvasStore ?? canvasUse?.store
         let shelf = LioRoadbookShelf(kept: kept, candidates: candidates, language: language,
                                      fromTrips: fromOfflineAndExport, preview: preview,
                                      scope: liveScope, hadSelection: hadSelection, saved: savedPlans,
-                                     missing: missingDetails, refused: journeyAccessRefused)
+                                     missing: missingDetails, refused: journeyAccessRefused,
+                                     canvasStore: effectiveCanvasStore)
         let books = shelf.books
         return ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
-                Text(language.text("Only marked roadbooks are saved on this phone. Exporting a PDF doesn’t save an offline copy in the app.",
-                                   "带有离线保存标记的路书已存到本机。导出 PDF 不会在 App 内保存离线路书。"))
-                    .foregroundStyle(LioTheme.inkSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                    Text(language.text("Only marked roadbooks are saved on this phone. Exporting a PDF doesn’t save an offline copy in the app.",
+                                       "带有离线保存标记的路书已存到本机。导出 PDF 不会在 App 内保存离线路书。"))
+                    Text(LioRoadbookOfflineCopy.coldLaunchBoundary(language))
+                        .font(.footnote)
+                        .accessibilityIdentifier("lio.roadbook.library.cold-launch-boundary")
+                }
+                .foregroundStyle(LioTheme.inkSecondary)
+                .fixedSize(horizontal: false, vertical: true)
                 ForEach(shelf.archives) { copy in
                     NavigationLink {
                         LioRoadbookView(roadbook: copy, language: language, store: store, archiveOnly: true)
@@ -170,8 +182,10 @@ struct LioRoadbookLibraryView: View {
     private var redesigned: Bool { LioRedesignFlags.current[.tripHome] }
 
     private func link<Label: View>(_ book: LioRoadbook, @ViewBuilder label: () -> Label) -> some View {
-        NavigationLink {
+        let effectiveCanvasStore = canvasStore ?? canvasUse?.store
+        return NavigationLink {
             LioRoadbookView(roadbook: book, language: language, store: store, savedPlans: savedPlans,
+                            canvasStore: effectiveCanvasStore,
                             canvasUse: canvasUse, onChange: reload, earlierCopy: book.earlierCopy(in: kept),
                             selectedScope: preview ? nil : liveScope)
                 // A same-version route change must discard old detail, driver and taxi presentation state.
@@ -258,6 +272,8 @@ struct LioRoadbookView: View {
     let store: LioRoadbookStore?
     /// Saved trips (#1725); a template's page offers "Use as my trip" when they can be written.
     var savedPlans: LioSavedPlansModel? = nil
+    /// P05: local trip canvas store used to verify exported PDFs match the latest confirmed canvas.
+    var canvasStore: LioTripCanvasStore? = nil
     /// #1997: given only with the trip canvas on; "Use as my trip" then makes and opens the canvas.
     var canvasUse: LioTemplateCanvasUse? = nil
     var onChange: () -> Void = {}
@@ -268,8 +284,10 @@ struct LioRoadbookView: View {
     @Environment(\.lioTaxiSelectedScope) private var liveScope
     @Environment(\.lioMissingTripDetails) private var missingDetails
     @Environment(\.lioJourneyAccessRefused) private var journeyAccessRefused
+    private var effectiveCanvasStore: LioTripCanvasStore? { canvasStore ?? canvasUse?.store }
     private var selectionAccess: LioRoadbook.SelectionAccess {
-        roadbook.selectionAccess(opened: selectedScope, current: liveScope, saved: savedPlans)
+        roadbook.selectionAccess(opened: selectedScope, current: liveScope, saved: savedPlans,
+                                 canvasStore: effectiveCanvasStore)
     }
 
     private var readingArchive: Bool {
@@ -324,8 +342,18 @@ struct LioRoadbookView: View {
     /// #2697: the R1 look (Ask Lio background, one main action, ink rather than vermilion). Off, the page is as before.
     private var redesigned: Bool { LioRedesignFlags.current[.tripHome] }
 
-    /// The roadbook as shown: places filled in during this visit on top of the ones it already had.
-    private var book: LioRoadbook { roadbook.with(details: filled) }
+    /// The roadbook as shown: places filled in during this visit on top of the ones it already had,
+    /// reconciled with the latest confirmed canvas when reading a live saved trip (P05).
+    private var reconciledState: (book: LioRoadbook, confirmedCanvas: LioTripCanvas?) {
+        let base = roadbook.with(details: filled)
+        guard !readingArchive, base.source == .saved, let tripID = base.savedTripID,
+              let plan = savedPlans?.plans.first(where: { $0.tripID == tripID }) else {
+            return (base, nil)
+        }
+        return base.reconciled(with: effectiveCanvasStore, plan: plan)
+    }
+
+    private var book: LioRoadbook { reconciledState.book }
 
     private var shareSource: LioRoadbookSharing.Source? {
         LioRoadbookSharing.source(for: book, store: store, restricted: readingArchive)
@@ -365,7 +393,13 @@ struct LioRoadbookView: View {
                 } else {
                     routeHeader
                     if presentation == .current {
-                        LioRoadbookOfflineCard(status: offline, book: book, language: language)
+                        LioRoadbookOfflineCard(
+                            status: offline,
+                            book: book,
+                            language: language,
+                            onExportPDF: { export() },
+                            exportingPDF: sharing.exporting
+                        )
                     } else {
                         Text(offline.title(language)).font(.footnote)
                     }
@@ -742,7 +776,8 @@ struct LioRoadbookView: View {
             // #1740: taxi, driver card, directions and booking through the shared row and the tool router.
             if !readingArchive {
                 LioPlaceActionRow(stop: stop, language: language, identifierPrefix: "lio.roadbook", compact: redesigned,
-                                  roadbook: book, savedPlans: savedPlans, selectedScope: selectedScope)
+                                  roadbook: book, savedPlans: savedPlans, selectedScope: selectedScope,
+                                  canvasStore: effectiveCanvasStore)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -955,15 +990,18 @@ struct LioRoadbookView: View {
         guard !readingArchive, let enricher, !filling else { return }
         filling = true
         notice = nil
-        let batches = LioRoadbookWire.batches(book.placesToFillIn())
+        // P1-3: capture the canvas-reconciled roadbook (`book`) rather than the initial unedited `roadbook`
+        // so offline detail saves never write back deleted stops.
+        let currentBook = book
+        let batches = LioRoadbookWire.batches(currentBook.placesToFillIn())
         let holder = LioRoadbookFillTask()
         filler = holder
         // The task gets only these bindings and values, never `self`: through its @State storage `self`
         // reaches the holder, which would keep the task alive after the screen closes (#1631 review).
         let state = LioRoadbookFillState(filled: $filled, notice: $notice, filling: $filling, kept: $kept)
-        let (roadbook, store, language) = (roadbook, store, language)
+        let (store, language) = (store, language)
         holder.task = Task {
-            await Self.fill(batches, enricher: enricher, roadbook: roadbook, store: store, language: language,
+            await Self.fill(batches, enricher: enricher, roadbook: currentBook, store: store, language: language,
                             state: state)
         }
     }
@@ -1018,10 +1056,13 @@ struct LioRoadbookView: View {
     #endif
 
     private func export() {
-        let roadbook = book, language = language
+        let state = reconciledState
+        let exportBook = state.book
+        let confirmedCanvas = state.confirmedCanvas
+        let language = language
         sharing.export(shareSource, store: store) { folder in
             try await Task.detached(priority: .userInitiated) {
-                try LioRoadbookPDF.write(roadbook, language: language, to: folder)
+                try LioRoadbookPDF.writeVerified(exportBook, canvas: confirmedCanvas, language: language, to: folder)
             }.value
         } failed: {
             notice = language.text("Couldn’t make the PDF. Try again.", "暂时无法生成 PDF，请重试。")

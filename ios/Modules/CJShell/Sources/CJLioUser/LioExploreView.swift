@@ -25,6 +25,7 @@ struct LioExploreView: View {
     @State private var kinds = Set(LioExploreGuide.Kind.allCases)
     @State private var radius = 1000
     @State private var here: LioTaxiPlace?
+    @State private var hereAddress: String?
     @State private var failureKind: LioStateKind = .error
     @State private var phase = Phase.locating
     private enum Panel { case kind, distance, sort }
@@ -50,6 +51,15 @@ struct LioExploreView: View {
         return LioExploreGuide.query(center: here.coordinate, kinds: kinds, radius: radius)
     }
 
+    private struct SearchTrigger: Equatable {
+        let query: LioNearbyQuery?
+        let address: String?
+    }
+
+    private var searchTrigger: SearchTrigger {
+        SearchTrigger(query: query, address: hereAddress)
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) { pageContent }
@@ -70,7 +80,7 @@ struct LioExploreView: View {
             }
         }
         .task { if !libraryIsEmpty { await locate() } }
-        .task(id: query) { await search() }
+        .task(id: searchTrigger) { await search() }
     }
 
     @ViewBuilder private var pageContent: some View {
@@ -361,9 +371,15 @@ struct LioExploreView: View {
 
     private func locate() async {
         phase = .locating
+        // P1-2: clear any stale previous-city address before re-locating, and resolve reverse geocoding
+        // BEFORE updating `here` so `.task(id: searchTrigger)` never races with a nil or stale city.
+        hereAddress = nil
         do {
             let location = try await service.currentLocation()
             try Task.checkCancellation()
+            let resolvedAddress = try? await service.reverse(location.coordinate)
+            try Task.checkCancellation()
+            hereAddress = resolvedAddress
             here = location
         } catch is CancellationError {
             return
@@ -385,7 +401,11 @@ struct LioExploreView: View {
             guard query == self.query else { return }
             resultQuery = query
             camera = .automatic
-            matches = LioExploreGuide.intersect(found, with: catalog, kinds: kinds)
+            let confirmedCity = LioNearbyCityParser.confirmedCityKey(
+                city: nil,
+                address: hereAddress ?? here?.addressZH
+            )
+            matches = LioExploreGuide.intersect(found, with: catalog, kinds: kinds, confirmedCity: confirmedCity)
             phase = .ready
         } catch is CancellationError {
             return

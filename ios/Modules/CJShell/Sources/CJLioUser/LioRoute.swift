@@ -13,13 +13,20 @@ extension LioRoadbook {
     /// through the existing offline archive check, never used for a taxi.
     @MainActor func selectionAccess(opened: LioTaxiTripPlaces.SelectedScope?,
                                     current: LioTaxiTripPlaces.SelectedScope?,
-                                    saved: LioSavedPlansModel?) -> SelectionAccess {
+                                    saved: LioSavedPlansModel?,
+                                    canvasStore: LioTripCanvasStore? = nil) -> SelectionAccess {
         guard source == .saved, !isSavedTemplate else { return .current }
         guard let opened else { return current == nil ? .current : .expired }
         guard opened.generation == current?.generation, opened.session == current?.session,
               opened.storeID == current?.storeID, let saved, saved.storeID == opened.storeID,
               saved.available, !saved.unreadable, let plans = opened.project(saved) else { return .expired }
-        return plans.contains { $0.source == .chat && LioRoadbook(savedPlan: $0).route == route } ? .current : .archive
+        return plans.contains { plan in
+            guard plan.source == .chat else { return false }
+            if LioRoadbook(savedPlan: plan).route == route { return true }
+            if let canvas = try? canvasStore?.canvas(for: plan.tripID),
+               LioRoadbook(savedPlan: plan, canvas: canvas).route == route { return true }
+            return false
+        } ? .current : .archive
     }
 }
 
@@ -51,7 +58,8 @@ struct LioRoute: Hashable, Sendable, Identifiable {
 
     @MainActor func fromRoadbook(_ book: LioRoadbook, stopID: String, saved: LioSavedPlansModel?,
                                  candidates: [LioTaxiPlace],
-                                 selectedScope: LioTaxiTripPlaces.SelectedScope? = nil) -> Self? {
+                                 selectedScope: LioTaxiTripPlaces.SelectedScope? = nil,
+                                 canvasStore: LioTripCanvasStore? = nil) -> Self? {
         guard tool == .taxi, book.source == .saved else { return self }
         let template = book.isSavedTemplate
         // An old page must keep the scope captured when that page was created.
@@ -59,8 +67,15 @@ struct LioRoute: Hashable, Sendable, Identifiable {
         if !template && chatScope == nil { return self }
         guard let saved, let storeID = saved.storeID, let target = LioTaxiPlace(route: self) else { return nil }
         let plans = chatScope?.plans(saved) ?? saved.plans
-        guard let plan = plans.first(where: { $0.source == (template ? .template : .chat)
-              && LioRoadbook(savedPlan: $0).route == book.route }),
+        guard let plan = plans.first(where: { candidate in
+                  guard candidate.source == (template ? .template : .chat) else { return false }
+                  if LioRoadbook(savedPlan: candidate).route == book.route { return true }
+                  if let canvas = try? canvasStore?.canvas(for: candidate.tripID),
+                     LioRoadbook(savedPlan: candidate, canvas: canvas).route == book.route {
+                      return true
+                  }
+                  return false
+              }),
               let reference = LioTaxiTripPlaces.reference(for: target, in: candidates, matching: { key in
                   key.localStore == storeID && key.tripID == plan.tripID && key.version == plan.tripVersion
                       && key.item == .stop(stopID) && key.selection == chatScope?.generation
@@ -172,6 +187,8 @@ final class LioRouter {
     let toolsShown: Bool
     /// #2010: "My memory" was asked for (from a trip canvas's label); Me opens it, takes the request and clears it.
     var memoryRequest: MemoryRequest?
+    /// P01: "View in Want to go" was tapped after saving a place; Trips opens Full Plan and scrolls to Want to go.
+    var tripsWishlistRequest: UUID?
 
     struct MemoryRequest: Equatable, Identifiable {
         let id = UUID()
@@ -188,6 +205,14 @@ final class LioRouter {
     @discardableResult
     func open(_ route: LioRoute) -> Bool {
         show(route, returningTo: tab == .chat || tab == .trips ? tab : nil)
+    }
+
+    /// Jumps directly to Trips → Full Plan → Want to go (P01).
+    func openTripsWishlist() {
+        toolOrigin = nil
+        toolsPath = []
+        tripsWishlistRequest = UUID()
+        tab = .trips
     }
 
     private func show(_ route: LioRoute, returningTo origin: LioTab?) -> Bool {

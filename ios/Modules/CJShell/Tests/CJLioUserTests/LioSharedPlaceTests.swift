@@ -40,7 +40,8 @@ struct LioSharedPlaceTests {
         let place = try place("https://uri.amap.com/marker?position=121.490317,31.241701&name=%E5%A4%96%E6%BB%A9")
         #expect(place.name == "外滩")
         #expect(place.coordinate == .init(latitude: 31.241701, longitude: 121.490317, referenceSystem: .gcj02))
-        #expect(place.city == .shanghai)
+        // D01: coordinate-only links do not auto-guess city; traveler confirms city explicitly.
+        #expect(place.city == nil)
     }
 
     @Test func appleMapsPlaceLinkGivesNameAndCoordinate() throws {
@@ -49,21 +50,21 @@ struct LioSharedPlaceTests {
         #expect(place.name == "The Palace Museum")
         #expect(place.address == "景山前街4号")
         #expect(place.coordinate == .init(latitude: 39.916345, longitude: 116.397155, referenceSystem: .gcj02))
-        #expect(place.city == .beijing)
+        #expect(place.city == nil)
         #expect(place.source == .appleMaps)
     }
 
     @Test func olderAppleMapsLinkUsesQAndLl() throws {
         let place = try place("https://maps.apple.com/?q=Kuanzhai%20Alley&ll=30.6638,104.0537")
         #expect(place.name == "Kuanzhai Alley")
-        #expect(place.city == .chengdu)
+        #expect(place.city == nil)
     }
 
     @Test func googleMapsPlaceLinkGivesNameAndCoordinate() throws {
         let place = try place("https://www.google.com/maps/place/Canton+Tower/@23.1065,113.3245,17z/data=!3m1")
         #expect(place.name == "Canton Tower")
         #expect(place.coordinate?.latitude == 23.1065)
-        #expect(place.city == .guangzhou)
+        #expect(place.city == nil)
         #expect(place.source == .googleMaps)
     }
 
@@ -127,10 +128,13 @@ struct LioSharedPlaceTests {
     @Test func searchBiasKeepsOnlyPointsInTheChosenCity() {
         let bund = LioTaxiPlace.Coordinate(latitude: 31.2417, longitude: 121.4903, referenceSystem: .gcj02)
         let palace = LioTaxiPlace.Coordinate(latitude: 39.9163, longitude: 116.3971, referenceSystem: .gcj02)
+        let suzhou = LioTaxiPlace.Coordinate(latitude: 31.3243, longitude: 120.6290, referenceSystem: .gcj02)
         #expect(LioSharedPlace.searchBias(shared: bund, pickup: palace, city: .shanghai) == bund)
         #expect(LioSharedPlace.searchBias(shared: bund, pickup: palace, city: .beijing) == palace)
         #expect(LioSharedPlace.searchBias(shared: nil, pickup: palace, city: .beijing) == palace)
         #expect(LioSharedPlace.searchBias(shared: bund, pickup: nil, city: .chengdu) == nil)
+        // D01: Suzhou (~85 km from Shanghai) must never bias a Shanghai taxi search.
+        #expect(LioSharedPlace.searchBias(shared: suzhou, pickup: nil, city: .shanghai) == nil)
     }
 
     @Test func linksStopAtChinesePunctuation() {

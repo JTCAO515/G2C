@@ -8,6 +8,8 @@ struct LioNearbyPOI: Identifiable, Hashable, Sendable {
     let id: String
     let name: String
     let address: String?
+    /// Explicit administrative city name reported by the relay when present (D01).
+    let city: String?
     let category: LioNearbyPlace.Category?
     let coordinate: LioTaxiPlace.Coordinate
     let meters: Int?
@@ -15,6 +17,38 @@ struct LioNearbyPOI: Identifiable, Hashable, Sendable {
     let cost: String?
     let hours: String?
     let photo: URL?
+
+    init(
+        id: String,
+        name: String,
+        address: String?,
+        city: String? = nil,
+        category: LioNearbyPlace.Category?,
+        coordinate: LioTaxiPlace.Coordinate,
+        meters: Int?,
+        rating: String?,
+        cost: String?,
+        hours: String?,
+        photo: URL?
+    ) {
+        self.id = id
+        self.name = name
+        self.address = address
+        self.city = city
+        self.category = category
+        self.coordinate = coordinate
+        self.meters = meters
+        self.rating = rating
+        self.cost = cost
+        self.hours = hours
+        self.photo = photo
+    }
+
+    /// Confirmed canonical city key parsed strictly from explicit `city` or administrative prefix of `address` (D01).
+    /// Never guesses a city from coordinates or street names (such as "上海路" or "北京路").
+    var confirmedCityKey: String? {
+        LioNearbyCityParser.confirmedCityKey(city: city, address: address)
+    }
 
     /// Gaode type codes: 0505 coffee and tea houses, 05 food, 11 scenic spots, 06 shopping;
     /// 1603 ATMs, 090601 pharmacies, 2003 public toilets. Luggage storage has no code: it is found by name.
@@ -102,6 +136,9 @@ enum LioNearbyWire {
         let id: String
         let nameZh: String
         let addressZh: String?
+        let city: String?
+        let cityZh: String?
+        let cityName: String?
         let typeCode: String
         let lat: Double
         let lng: Double
@@ -113,7 +150,7 @@ enum LioNearbyWire {
         let photoUrl: String?
 
         enum CodingKeys: String, CodingKey {
-            case id, nameZh, addressZh, typeCode, lat, lng, coordinateSystem, distanceM, rating, costCny,
+            case id, nameZh, addressZh, city, cityZh, cityName, typeCode, lat, lng, coordinateSystem, distanceM, rating, costCny,
                  openingHours, photoUrl
         }
 
@@ -122,6 +159,9 @@ enum LioNearbyWire {
             id = try row.decode(String.self, forKey: .id)
             nameZh = try row.decode(String.self, forKey: .nameZh)
             addressZh = try row.decodeIfPresent(String.self, forKey: .addressZh)
+            city = try? row.decodeIfPresent(String.self, forKey: .city)
+            cityZh = try? row.decodeIfPresent(String.self, forKey: .cityZh)
+            cityName = try? row.decodeIfPresent(String.self, forKey: .cityName)
             typeCode = try row.decode(String.self, forKey: .typeCode)
             lat = try row.decode(Double.self, forKey: .lat)
             lng = try row.decode(Double.self, forKey: .lng)
@@ -198,8 +238,10 @@ enum LioNearbyWire {
                   (-90...90).contains(item.lat), (-180...180).contains(item.lng) else {
                 throw LioNearbyFailure.unavailable
             }
+            let explicitCity = nonEmpty(item.cityZh) ?? nonEmpty(item.cityName) ?? nonEmpty(item.city)
             return LioNearbyPOI(
                 id: item.id, name: name, address: nonEmpty(item.addressZh),
+                city: explicitCity,
                 category: only ?? LioNearbyPOI.category(typeCode: item.typeCode),
                 coordinate: .init(latitude: item.lat, longitude: item.lng, referenceSystem: .gcj02),
                 meters: item.distanceM.flatMap { $0 >= 0 ? $0 : nil },
@@ -240,6 +282,102 @@ enum LioNearbyWire {
         guard let value, let url = URL(string: value), url.scheme == "https", let host = url.host,
               host.hasSuffix(".autonavi.com") || host.hasSuffix(".amap.com"), url.user == nil else { return nil }
         return url
+    }
+}
+
+/// Strictly parses confirmed Chinese / English administrative city identifiers from explicit city names
+/// or address prefixes without guessing from coordinates or matching street names (e.g. "北京路", "上海路") (D01).
+enum LioNearbyCityParser {
+    private static let provincePrefixRegex = try! NSRegularExpression(
+        pattern: #"^(?:中国)?[\p{Han}]{2,6}(?:省|自治区|特别行政区)"#
+    )
+    private static let leadingCityRegex = try! NSRegularExpression(
+        pattern: #"^([\p{Han}]{2,6})(?:市|自治州|地区|盟)"#
+    )
+    private static let nonCityPrefixes: Set<String> = [
+        "超市", "夜市", "早市", "菜市", "农贸", "花鸟", "建材", "海鲜", "水果", "批发", "交易", "旧货", "二手",
+    ]
+
+    /// Returns a normalized confirmed city key (matching `LioPlace.city` slugs like `"beijing"`, `"shanghai"`,
+    /// `"qingdao"`, `"suzhou"`, or the exact Chinese city name for non-catalog cities), or `nil` when no
+    /// administrative city is explicitly stated.
+    static func confirmedCityKey(city: String?, address: String?) -> String? {
+        if let city = cleaned(city), let normalized = normalizeExplicitCityToken(city) {
+            return normalized
+        }
+        if let address = cleaned(address), let parsed = extractCity(fromAddress: address) {
+            return parsed
+        }
+        return nil
+    }
+
+    /// Normalizes a standalone city token (e.g. `"青岛市"`, `"Qingdao"`, `"beijing"`, `"日照市"`).
+    static func normalizeExplicitCityToken(_ raw: String) -> String? {
+        guard let text = cleaned(raw) else { return nil }
+        if let known = exactCatalogCityID(text) { return known }
+        let stripped = text.hasSuffix("市") && text.count > 1 ? String(text.dropLast()) : text
+        if let known = exactCatalogCityID(stripped) { return known }
+        return stripped.lowercased()
+    }
+
+    /// Extracts an administrative city ONLY from the province/city prefix of a Chinese address or
+    /// trailing city component of an English address — never from street names like "北京路".
+    static func extractCity(fromAddress address: String) -> String? {
+        guard let trimmed = cleaned(address) else { return nil }
+        var rest = trimmed
+        let fullRange = NSRange(rest.startIndex..., in: rest)
+        if let provMatch = provincePrefixRegex.firstMatch(in: rest, range: fullRange),
+           let range = Range(provMatch.range, in: rest) {
+            rest = String(rest[range.upperBound...]).trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        let restRange = NSRange(rest.startIndex..., in: rest)
+        if let cityMatch = leadingCityRegex.firstMatch(in: rest, range: restRange),
+           cityMatch.numberOfRanges >= 2,
+           let tokenRange = Range(cityMatch.range(at: 1), in: rest) {
+            let candidate = String(rest[tokenRange])
+            let fullToken = (Range(cityMatch.range, in: rest)).map { String(rest[$0]) } ?? candidate
+            if !nonCityPrefixes.contains(candidate), !nonCityPrefixes.contains(fullToken),
+               !candidate.hasSuffix("区"), !candidate.hasSuffix("县"), !candidate.hasSuffix("路"), !candidate.hasSuffix("街") {
+                return normalizeExplicitCityToken(candidate)
+            }
+        }
+        // English comma-separated address (e.g. "1 Qinyu Rd, Shinan, Qingdao, China"):
+        // check segments from the end, skipping country/postal/street tokens.
+        let segments = trimmed.split(separator: ",").map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+        if segments.count >= 2 {
+            for segment in segments.reversed() {
+                let lower = segment.lowercased()
+                if lower == "china" || lower == "p.r. china" || lower == "prc" || lower.allSatisfy(\.isNumber) {
+                    continue
+                }
+                if let known = exactCatalogCityID(segment) { return known }
+            }
+        }
+        return nil
+    }
+
+    private static func exactCatalogCityID(_ text: String) -> String? {
+        let lower = text.lowercased()
+        let strippedZH = text.hasSuffix("市") && text.count > 1 ? String(text.dropLast()) : text
+        if let metro = LioMetroCity.allCases.first(where: {
+            $0.id == lower || $0.nameEN.lowercased() == lower || $0.nameZH == text || $0.nameZH == strippedZH
+        }) {
+            return metro.id
+        }
+        if LioPicksCatalog.hasKnownCity(lower) { return lower }
+        if let pick = LioStayFilter.cities.first(where: {
+            $0.en.lowercased() == lower || $0.zh == text || $0.zh == strippedZH
+        }) {
+            return pick.id
+        }
+        return nil
+    }
+
+    private static func cleaned(_ value: String?) -> String? {
+        guard let trimmed = value?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty else {
+            return nil
+        }
+        return trimmed
     }
 }
 

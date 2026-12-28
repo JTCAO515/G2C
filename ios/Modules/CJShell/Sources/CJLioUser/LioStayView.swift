@@ -20,6 +20,8 @@ struct LioWishlistButton: View {
     var primary = false
     let save: @MainActor () -> LioWishlistReceipt
     @State private var receipt: LioWishlistReceipt?
+    @Environment(LioRouter.self) private var router: LioRouter?
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         VStack(alignment: primary ? .center : .leading, spacing: 4) {
@@ -34,6 +36,19 @@ struct LioWishlistButton: View {
                     .font(.footnote)
                     .foregroundStyle(failed ? LioTheme.danger : LioTheme.ink)
                     .accessibilityIdentifier(failed ? "lio.place.add.failed" : "lio.place.added")
+                if !failed, let router {
+                    Button {
+                        router.openTripsWishlist()
+                        dismiss()
+                    } label: {
+                        Label(LioWishlistCopy.viewInWantToGo(language), systemImage: "heart")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(LioTheme.vermilion)
+                            .frame(minHeight: 36)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("lio.place.view-wishlist")
+                }
             }
         }
     }

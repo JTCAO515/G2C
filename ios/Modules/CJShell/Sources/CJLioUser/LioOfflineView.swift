@@ -39,10 +39,16 @@ public struct LioOfflineAccount {
         guard isCurrent() else { return LioOfflineTrips() }
         let store = LioSavedPlans(directory: LioSavedPlans.storageDirectory(inMessageDirectory: messageDirectory),
                                   isCurrent: isCurrent)
+        let canvasStore = LioTripCanvasStore(
+            directory: LioTripHomeStore.storageDirectory(inMessageDirectory: messageDirectory),
+            isCurrent: isCurrent
+        )
         var trips = LioOfflineTrips()
         var candidates: [LioRoadbook] = []
         do {
-            candidates = try store.load().map { LioRoadbook(savedPlan: $0) }
+            candidates = try store.load().map { plan in
+                LioRoadbook(savedPlan: plan, canvas: try? canvasStore.canvas(for: plan.tripID))
+            }
         } catch {
             trips.plansUnreadable = true
         }
@@ -472,6 +478,11 @@ public struct LioOfflineView: View {
                         .foregroundStyle(LioTheme.inkSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("lio.offline.intro")
+                    Text(LioRoadbookOfflineCopy.coldLaunchBoundary(language))
+                        .font(.footnote)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("lio.offline.cold-launch-boundary")
                     if loaded { todayCard }
                     hotelCard
                     links

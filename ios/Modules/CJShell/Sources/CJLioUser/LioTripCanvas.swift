@@ -172,6 +172,26 @@ struct LioTripCanvas: Equatable, Codable, Sendable {
     var days: [Day] { segments.flatMap(\.days) }
     var pointCount: Int { days.reduce(wishlist.count) { $0 + $1.points.count } }
     var isEmpty: Bool { pointCount == 0 }
+    /// True when the trip spans more than one distinct city across segments OR day areas (P02).
+    /// Prevents single-segment canvases built from multi-city plans (`segments.count == 1`) from
+    /// being misclassified as single-city and auto-binding a previous city's hotel.
+    var isMultiCity: Bool {
+        if segments.count > 1 { return true }
+        var resolvedCities = Set<String>()
+        for segment in segments {
+            if let name = segment.name?.trimmingCharacters(in: .whitespacesAndNewlines),
+               let cityID = LioTripsCityResolver.cityID(from: name) {
+                resolvedCities.insert(cityID)
+            }
+            for day in segment.days {
+                let area = day.area.trimmingCharacters(in: .whitespacesAndNewlines)
+                if !area.isEmpty, let cityID = LioTripsCityResolver.cityID(from: area) {
+                    resolvedCities.insert(cityID)
+                }
+            }
+        }
+        return resolvedCities.count > 1
+    }
     /// The traveller has changed or added something here, so a newer copy of the plan must not replace it.
     var hasUserEdits: Bool { !wishlist.isEmpty || days.contains { $0.points.contains { $0.origin == .user } } }
     /// #2332: anything was changed here, removals and added days included (`hasUserEdits` cannot see those).
@@ -426,6 +446,103 @@ struct LioTripCanvas: Equatable, Codable, Sendable {
     func isOutdated(by plan: LioPlanSummary?) -> Bool {
         guard let plan, plan.tripID == tripID else { return false }
         return plan.tripVersion > sourceVersion && hasLocalChanges
+    }
+
+    /// Projects this confirmed canvas onto `base` itinerary so Roadbooks and PDF exports match
+    /// the current canvas exactly (omitting deleted stops, reflecting added/moved/edited stops,
+    /// while preserving rich metadata for unchanged stops) (P05).
+    func projectedItinerary(from base: LioRichItinerary) -> LioRichItinerary {
+        var stopsByID: [String: LioRichItinerary.Stop] = [:]
+        var legsByPair: [String: LioRichItinerary.Leg] = [:]
+        for day in base.days {
+            for stop in day.stops where stopsByID[stop.id] == nil {
+                stopsByID[stop.id] = stop
+            }
+            for leg in day.legs {
+                legsByPair["\(leg.fromID)->\(leg.toID)"] = leg
+            }
+        }
+        let canvasLegsByPair = Dictionary(
+            legs.map { ("\($0.fromID)->\($0.toID)", $0) },
+            uniquingKeysWith: { first, _ in first }
+        )
+
+        let projectedDays: [LioRichItinerary.Day] = days.enumerated().map { index, day in
+            let stops: [LioRichItinerary.Stop] = day.points.map { point in
+                let coord = point.coordinate.map { LioItinerary.Point(latitude: $0.latitude, longitude: $0.longitude) }
+                if let original = stopsByID[point.id] {
+                    let place = LioRichItinerary.Place(
+                        nameZH: point.nameZH,
+                        nameEN: point.nameEN,
+                        address: point.address,
+                        matched: original.place.matched && (point.address != nil || coord != nil),
+                        point: coord
+                    )
+                    return LioRichItinerary.Stop(
+                        id: point.id,
+                        kind: point.kind,
+                        text: original.text,
+                        time: point.time,
+                        place: place,
+                        note: original.note,
+                        tip: original.tip,
+                        fixed: original.fixed
+                    )
+                }
+                let place = LioRichItinerary.Place(
+                    nameZH: point.nameZH,
+                    nameEN: point.nameEN,
+                    address: point.address,
+                    matched: point.address != nil || coord != nil,
+                    point: coord
+                )
+                return LioRichItinerary.Stop(
+                    id: point.id,
+                    kind: point.kind,
+                    text: "",
+                    time: point.time,
+                    place: place,
+                    note: nil,
+                    tip: nil,
+                    fixed: nil
+                )
+            }
+            var dayLegs: [LioRichItinerary.Leg] = []
+            if stops.count > 1 {
+                for idx in 0..<(stops.count - 1) {
+                    let key = "\(stops[idx].id)->\(stops[idx + 1].id)"
+                    if let existing = legsByPair[key] {
+                        dayLegs.append(existing)
+                    } else if let cLeg = canvasLegsByPair[key] {
+                        let mode: LioRichItinerary.Leg.Mode = switch cLeg.mode {
+                        case .walking: .walking
+                        case .transit: .transit
+                        case .taxi: .taxi
+                        }
+                        dayLegs.append(LioRichItinerary.Leg(
+                            fromID: cLeg.fromID,
+                            toID: cLeg.toID,
+                            estimate: .init(mode: mode, seconds: cLeg.seconds, metres: cLeg.metres)
+                        ))
+                    }
+                }
+            }
+            return LioRichItinerary.Day(
+                number: index + 1,
+                date: day.date,
+                theme: day.theme,
+                area: day.area,
+                stops: stops,
+                legs: dayLegs
+            )
+        }
+        return LioRichItinerary(
+            title: title.isEmpty ? base.title : title,
+            undated: undated,
+            days: projectedDays,
+            lodgingArea: base.lodgingArea,
+            hotels: base.hotels
+        )
     }
 }
 
