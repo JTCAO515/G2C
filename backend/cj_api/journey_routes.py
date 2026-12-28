@@ -49,6 +49,10 @@ class UnknownAction(Exception):
     """No action with that id (JOURNEY@1 4.3); a KeyError must never read as this."""
 
 
+class UnknownJourney(Exception):
+    """No ended historical journey with that id in caller scope (JOURNEY@1 2.1, P11/R09)."""
+
+
 def journey_enabled():
     value = os.environ.get(SWITCH, 'off')
     if value not in MODES:
@@ -145,6 +149,8 @@ def register_journey_routes(app, database, checker, signer):
     def failure(error):
         if isinstance(error, UnknownAction):
             return _error(404, 'unknown_action')
+        if isinstance(error, UnknownJourney):
+            return _error(404, 'unknown_journey')
         if isinstance(error, DeviceImportConflict):
             return _error(409, 'already_imported')
         if isinstance(error, Refused):   # confirmation: no action id of its own
@@ -193,6 +199,21 @@ def register_journey_routes(app, database, checker, signer):
         if request.scope['query_string']:
             return _error(400, 'invalid_request')
         return await run(token, lambda ops, owner: ops.view())
+
+    @app.get('/v1/journey/history/{journey_id}')
+    async def read_history(journey_id: str, request: Request):
+        token = _token(request)
+        if token is None:
+            return _error(401, 'unauthenticated')
+        if request.scope['query_string']:
+            return _error(400, 'invalid_request')
+
+        def lookup(ops, owner):
+            found = ops.view_history(journey_id)
+            if found is None:
+                raise UnknownJourney()
+            return found
+        return await run(token, lookup)
 
     @app.post('/v1/journey/ensure')
     async def ensure_route(request: Request):

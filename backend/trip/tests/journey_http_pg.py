@@ -57,10 +57,11 @@ def exercise(auth, conninfo):
     with patch.dict(os.environ, {'CJ_JOURNEY': 'on'}):
         assert register_journey_routes(app, database, checker, signer) is True
     assert {r.path for r in app.routes if r.path.startswith('/v1/journey')} == {
-        '/v1/journey', '/v1/journey/ensure', '/v1/journey/ops', '/v1/journey/proposals/confirmation',
-        '/v1/journey/proposals/accept', '/v1/journey/proposals/decline', '/v1/journey/undo', '/v1/journey/end',
+        '/v1/journey', '/v1/journey/history/{journey_id}', '/v1/journey/ensure', '/v1/journey/ops',
+        '/v1/journey/proposals/confirmation', '/v1/journey/proposals/accept',
+        '/v1/journey/proposals/decline', '/v1/journey/undo', '/v1/journey/end',
         '/v1/journey/actions', '/v1/journey/device-import'}
-    print('PASS CJ_JOURNEY off (absent, ON, 1, empty) registers no route; on registers the ten JOURNEY@1 routes')
+    print('PASS CJ_JOURNEY off (absent, ON, 1, empty) registers no route; on registers the eleven JOURNEY@1 routes')
 
     token = dev_auth.token(auth, SUBJECT, 30)
     headers = {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/octet-stream'}
@@ -230,5 +231,26 @@ def exercise(auth, conninfo):
         assert api.get('/v1/journey/actions?id=app-h-8', headers=headers).json()['state'] == 'saved'
         assert api.get('/v1/journey', headers=headers).json()['journey'] is None
         assert post(api, '/v1/journey/ops', dict(edit, client_action_id='app-h-9')).json()['reason'] == 'journey'
-        print('PASS undo without a Trip is a version refusal; end is idempotent and reconcilable, and afterwards '
-              'there is no journey to write to')
+        # --- P11 / R09: create J2, replay J1 end without harming J2, read ended J1 via history route ----------
+        j2 = post(api, '/v1/journey/ensure', {}).json()
+        jid2 = j2['journey']['journey_id']
+        assert jid2 != jid and j2['journey']['state'] == 'active'
+        assert post(api, '/v1/journey/end', end).json()['state'] == 'saved'
+        assert api.get('/v1/journey', headers=headers).json()['journey']['journey_id'] == jid2
+        assert api.get(f'/v1/journey/history/{jid}').status_code == 401
+        assert api.get(f'/v1/journey/history/{jid}', headers={'Authorization': 'Bearer nope'}).status_code == 403
+        assert api.get(f'/v1/journey/history/{jid}?x=1', headers=headers).status_code == 400
+        assert api.get('/v1/journey/history/bad-id', headers=headers).status_code == 400
+        assert api.get(f'/v1/journey/history/{jid}', headers=other).status_code == 404
+        assert api.get(f'/v1/journey/history/{jid2}', headers=headers).status_code == 404
+        hist = api.get(f'/v1/journey/history/{jid}', headers=headers)
+        assert hist.status_code == 200 and hist.headers['cache-control'] == 'no-store'
+        hbody = hist.json()
+        assert hbody['version'] == 'journey.1' and hbody['journey']['journey_id'] == jid
+        assert hbody['journey']['state'] == 'ended' and hbody['journey']['ended_reason'] == 'user_ended'
+        assert hbody['journey']['ended_at'].endswith('Z') and hbody['journey']['read_only'] is True
+        assert hbody['proposals'] == [] and [w['text'] for w in hbody['wishes']] == ['北海']
+        assert api.get('/v1/journey', headers=headers).json()['journey']['journey_id'] == jid2
+        print('PASS undo without a Trip is a version refusal; end is idempotent and reconcilable; P11/R09 '
+              'J1 replay never affects active J2 and GET /v1/journey/history/{journey_id} reads ended J1 '
+              'read-only with strict RLS 404 isolation')

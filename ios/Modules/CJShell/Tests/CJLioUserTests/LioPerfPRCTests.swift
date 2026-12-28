@@ -694,13 +694,16 @@ struct LioPerfPRCTests {
         let probeApp = try String(contentsOf: appRoot.appendingPathComponent("CJProbeApp.swift"), encoding: .utf8)
         #expect(probeApp.components(separatedBy: "LioTravelProfileSource.invalidateMemoryCache()").count - 1 >= 2)
 
-        // 3. Trips -> Today scrolling cards must use static snapshot view instead of live MapKit layer.
+        // 3. Plan E (Build 109 WS-4): Trips -> Now scrolling list removes the always-on mini-map entirely
+        //    (neither live MapKit nor snapshot runs on the first screen), deferring MapKit to the expandable overlay.
         let tripHome = try read("LioTripHomeView.swift")
-        let todayMapCardRange = try #require(tripHome.range(of: "private func todayMapCard("))
-        let todayUpNextRange = try #require(tripHome.range(of: "private func todayUpNextCard("))
-        let todayCardSlice = String(tripHome[todayMapCardRange.lowerBound..<todayUpNextRange.lowerBound])
-        #expect(todayCardSlice.contains("LioTripMapSnapshotView("))
-        #expect(!todayCardSlice.contains("LioMapKitTripLayer()"))
+        let todayContentStart = try #require(tripHome.range(of: "private func todayContent("))
+        let todayUpNextStart = try #require(tripHome.range(of: "private func todayUpNextCard("))
+        let todayContentSlice = String(tripHome[todayContentStart.lowerBound..<todayUpNextStart.lowerBound])
+        #expect(!todayContentSlice.contains("LioMapKitTripLayer()"))
+        #expect(!todayContentSlice.contains("LioTripMapSnapshotView("))
+        #expect(!tripHome.contains("private func todayMapCard("))
+        #expect(tripHome.contains("fullscreenMapOverlay(list: list)"))
 
         let todayMapFile = try read("Redesign/LioTodayMap.swift")
         let cardStructRange = try #require(todayMapFile.range(of: "struct LioTodayMapCard: View"))

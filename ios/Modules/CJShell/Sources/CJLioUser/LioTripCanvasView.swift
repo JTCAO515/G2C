@@ -46,9 +46,11 @@ struct LioTripCanvasScreen: View {
     var savedHotel: LioStayHotel? = nil
     var fixedItems: [LioTripsFixedItemStatus] = []
     var itineraryHotels: [LioRichItinerary.Hotel] = []
+    var arrivalNumber: String? = nil
     var currentAccountID: String? = nil
     var onBrowseHotels: ((String?) -> Void)? = nil
     var onShowHotelDriver: ((LioTripsHotelMatch) -> Void)? = nil
+    var onSelectStopPass: ((LioTripStopPass) -> Void)? = nil
     var onAskCity: ((String, String?) -> Void)? = nil
     /// Optional observer so the host's Map tab projects the map-safe canvas (`model.mapCanvas`),
     /// or `nil` when the canvas is unavailable in this session.
@@ -149,9 +151,11 @@ struct LioTripCanvasScreen: View {
                                   savedHotel: savedHotel,
                                   fixedItems: fixedItems,
                                   itineraryHotels: itineraryHotels,
+                                  arrivalNumber: arrivalNumber,
                                   currentAccountID: currentAccountID,
                                   onBrowseHotels: onBrowseHotels,
                                   onShowHotelDriver: onShowHotelDriver,
+                                  onSelectStopPass: onSelectStopPass,
                                   onAskCity: onAskCity)
             } else if embedded {
                 ProgressView()
@@ -213,9 +217,11 @@ struct LioTripCanvasView: View {
     var savedHotel: LioStayHotel? = nil
     var fixedItems: [LioTripsFixedItemStatus] = []
     var itineraryHotels: [LioRichItinerary.Hotel] = []
+    var arrivalNumber: String? = nil
     var currentAccountID: String? = nil
     var onBrowseHotels: ((String?) -> Void)? = nil
     var onShowHotelDriver: ((LioTripsHotelMatch) -> Void)? = nil
+    var onSelectStopPass: ((LioTripStopPass) -> Void)? = nil
     var onAskCity: ((String, String?) -> Void)? = nil
     @Environment(\.lioTripCanvasDraft) private var prefillChat
     @Environment(\.lioAttachComposerChip) private var attachComposerChip
@@ -1074,38 +1080,58 @@ struct LioTripCanvasView: View {
         }
         let hasArrived = stamp.map { passport.arrivals.contains($0) } ?? false
         let editable = if case .day = position { model.canEditStops } else { false }
+        let inPlacePasses: [LioTripStopPass] = {
+            guard embedded, onSelectStopPass != nil, case .day = position else { return [] }
+            return LioTripStopPassResolver.passes(
+                stopID: point.id,
+                kind: point.kind,
+                nameZH: point.nameZH,
+                nameEN: point.nameEN,
+                addressZH: point.address,
+                time: point.time,
+                savedHotel: savedHotel,
+                fixedItems: fixedItems,
+                arrivalNumber: arrivalNumber,
+                language: language
+            )
+        }()
         // #2694: the redesigned row centres against its menu button, so a one-line row leaves no gap under the name.
-        return HStack(alignment: hasRedesignRows ? .center : .top, spacing: LioTheme.Spacing.sm) {
-            if hasRedesignRows {
-                VStack(alignment: .leading, spacing: 0) {
-                    if editable { timeControl(point) }
-                    redesignedPoint(point, editable: editable, arrived: hasArrived)
-                }
-            } else {
-                if !typeSize.isAccessibilitySize { thumbnail(point) }
-                VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-                    if editable {
-                        timeControl(point)
-                    } else if let time = point.time {
-                        Text(time).font(.footnote.monospacedDigit()).foregroundStyle(LioTheme.inkSecondary)
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            HStack(alignment: hasRedesignRows ? .center : .top, spacing: LioTheme.Spacing.sm) {
+                if hasRedesignRows {
+                    VStack(alignment: .leading, spacing: 0) {
+                        if editable { timeControl(point) }
+                        redesignedPoint(point, editable: editable, arrived: hasArrived)
                     }
-                    if hasArrived {
-                        HStack(spacing: LioTheme.Spacing.xs) {
-                            legacyPointName(point)
-                            LioTripCanvasArrivalSeal(language: language)
+                } else {
+                    if !typeSize.isAccessibilitySize { thumbnail(point) }
+                    VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                        if editable {
+                            timeControl(point)
+                        } else if let time = point.time {
+                            Text(time).font(.footnote.monospacedDigit()).foregroundStyle(LioTheme.inkSecondary)
                         }
-                    } else {
-                        legacyPointName(point)
+                        if hasArrived {
+                            HStack(spacing: LioTheme.Spacing.xs) {
+                                legacyPointName(point)
+                                LioTripCanvasArrivalSeal(language: language)
+                            }
+                        } else {
+                            legacyPointName(point)
+                        }
+                        if language == .english, point.nameZH != point.nameEN, !point.nameZH.isEmpty {
+                            Text(point.nameZH).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                        }
+                        let kind = point.kind.title(language)
+                        if !kind.isEmpty { Text(kind).font(.caption).foregroundStyle(LioTheme.inkSecondary) }
                     }
-                    if language == .english, point.nameZH != point.nameEN, !point.nameZH.isEmpty {
-                        Text(point.nameZH).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
-                    }
-                    let kind = point.kind.title(language)
-                    if !kind.isEmpty { Text(kind).font(.caption).foregroundStyle(LioTheme.inkSecondary) }
                 }
+                Spacer(minLength: 0)
+                actionsMenu(point, position: position, stamp: stamp, hasArrived: hasArrived)
             }
-            Spacer(minLength: 0)
-            actionsMenu(point, position: position, stamp: stamp, hasArrived: hasArrived)
+            if !inPlacePasses.isEmpty, let onSelectStopPass {
+                LioTripStopPassChipBar(passes: inPlacePasses, language: language, onSelectPass: onSelectStopPass)
+            }
         }
         .padding(LioTheme.Spacing.xs)
         .frame(maxWidth: .infinity, alignment: .leading)

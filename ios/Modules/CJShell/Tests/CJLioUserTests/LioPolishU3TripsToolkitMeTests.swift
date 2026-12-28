@@ -574,7 +574,8 @@ struct LioPolishU3TripsToolkitMeTests {
         for id in [
             "lio.trips.header",
             "lio.trip-home",
-            "lio.trip-home.today-map",
+            "lio.trips.map.expand",
+            "lio.trips.map.close",
             "lio.trip-home.now",
             "lio.trip-home.now.lets-go",
             "lio.trip-home.picks",

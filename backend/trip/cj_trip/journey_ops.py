@@ -643,7 +643,8 @@ class JourneyOps:
                 plan = self._replan(cur, journey, document, proposal, chosen)
                 if _sha(packed(plan.diff)) != bound:
                     raise Refused('stale', None, 'the change differs from what was confirmed')
-                if plan.needs_changes and plan.needs_base != bound_needs:
+                current_needs = plan.needs_base if plan.needs_fields is not None else self._needs(cur, journey)[0]
+                if current_needs != bound_needs:
                     raise Refused('stale', None, 'trip facts changed since the confirmation')
                 ops = [proposal['ops'][k] for k in chosen]
             except Refused as refused:
@@ -850,6 +851,34 @@ class JourneyOps:
             snapshot = self.store.snapshot_in(cur, journey)
             needs_version, fields = self._needs(cur, journey)
         return journey_wire(snapshot, needs_version, fields)
+
+    def view_history(self, journey_id):
+        """``GET /v1/journey/history/{journey_id}`` (JOURNEY@1 2.1, P11/R09): read-only snapshot of an
+        ended journey belonging to the caller's scope, with zero side effects.
+
+        Returns ``None`` when no ended journey with ``journey_id`` exists in this scope (another account's
+        journey under RLS, a missing id, or a still-active journey), so the route responds ``404 unknown_journey``
+        without leaking cross-account existence or mutating any active journey.
+        """
+        if type(journey_id) is not str or not re.fullmatch(r'j-[A-Za-z0-9_-]{1,126}', journey_id):
+            raise ValueError('journey id required')
+        with self.repository.transaction() as cur:
+            journey = self.store.journey_in(cur, journey_id)
+            if journey is None or journey.state != 'ended':
+                return None
+            trip = self.store.trip_at(cur, journey, None)
+            document, origins = None, {}
+            if trip is not None:
+                document = json.loads(trip.content)
+                cur.execute('SELECT item_id,origin FROM cj_trip_item_origin WHERE scope=%s AND trip_id=%s '
+                            'AND trip_version=%s', (self.scope, trip.trip_id, trip.version))
+                recorded = dict(cur.fetchall())
+                origins = {item['id']: recorded.get(item['id'], 'user') for item in document['items']}
+            wishes = self.store.wishes_at(cur, journey, None)
+            needs_version, fields = self._needs(cur, journey)
+        from .journey import Snapshot
+        snapshot = Snapshot(journey, trip, document, origins, wishes, ())
+        return journey_history_wire(snapshot, needs_version, fields)
 
     def ensure(self, *, adopt_trip_id=None):
         """``POST /v1/journey/ensure`` (4.0): the active journey, created by the traveler when there is none
@@ -1393,6 +1422,20 @@ def journey_wire(snapshot, needs_version, fields):
         wishes=[dict(wish_id=w.wish_id, text=w.text, place=w.place, note=w.note, origin=w.origin,
                      added_at=_iso(w.added_at)) for w in snapshot.wishes],
         proposals=proposals)
+
+
+def journey_history_wire(snapshot, needs_version, fields):
+    """JOURNEY@1 section 2.1: read-only wire projection of an ended journey (no actionable proposals)."""
+    payload = journey_wire(snapshot, needs_version, fields)
+    journey = snapshot.journey
+    payload['journey'] = dict(
+        payload['journey'],
+        ended_at=_iso(journey.ended_at),
+        ended_reason=journey.ended_reason,
+        read_only=True,
+    )
+    payload['proposals'] = []
+    return payload
 
 
 def _has_facts(ops):

@@ -15,6 +15,8 @@ enum LioJourneyFailure: Error, Equatable {
     case dependencyMissing
     /// 404 `unknown_action` (4.3): no such action, which does not prove the original never wrote.
     case unknownAction
+    /// 404 `unknown_journey` (2.1): no ended historical journey with that id in this account.
+    case unknownJourney
     /// 503 `busy`: nothing was written; the same request may be sent again after `Retry-After`.
     case busy
     /// 409 `already_imported` (4.5): this journey already recorded device import consent under another action id.
@@ -57,6 +59,12 @@ enum LioJourneyFailure: Error, Equatable {
 
     func read() async throws -> JourneyV1.Snapshot {
         try decode(await send("GET", "v1/journey"), JourneyV1.snapshot)
+    }
+
+    /// 2.1 (P11/R09): read-only snapshot of an ended journey by `journey_id` without affecting any active journey.
+    func history(journeyID: String) async throws -> JourneyV1.Snapshot {
+        guard JourneyV1.validHistoryJourneyID(journeyID) else { throw LioJourneyFailure.invalidRequest }
+        return try decode(await send("GET", "v1/journey/history/" + journeyID), JourneyV1.snapshot)
     }
 
     /// 4.0: the active journey, created (by the traveler) when there is none. Safe to send again.
@@ -130,6 +138,7 @@ enum LioJourneyFailure: Error, Equatable {
         case (400, .dependencyMissing): throw LioJourneyFailure.dependencyMissing
         case (400, _), (413, _), (415, _): throw LioJourneyFailure.invalidRequest
         case (404, .unknownAction): throw LioJourneyFailure.unknownAction
+        case (404, .unknownJourney): throw LioJourneyFailure.unknownJourney
         case (409, _): throw LioJourneyFailure.alreadyImported
         case (503, .busy): throw LioJourneyFailure.busy
         default: throw LioJourneyFailure.unavailable
