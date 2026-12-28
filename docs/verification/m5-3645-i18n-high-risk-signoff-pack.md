@@ -20,7 +20,7 @@
 | 3 | 域 1（医疗卡） | `ios/Modules/CJShell/Sources/CJLioUser/LioMedicalCardView.swift` | 全部 11 个急救医疗卡字段标签（血型/药物过敏/食物过敏/急救联系人等）、本机存储隐私声明与按钮仅支持 `en`/`zh` | 新增跨平台 `LioMedicalCardCopy` 与 7 语种 `LocalMedicalCard.Field.title(_:)`；急救展示面保留 `医疗卡 / Medical card` 中英对照供中国医护阅读 |
 | 4 | 域 1/2（安全词库） | `backend/cj_api/lio_safety_lexicon.v1.json` | `lines.overstay.fr` 遗漏 `12367` 英语服务说明（其余 6 语种均有）；`lines.police.fr` 遗漏抢劫/袭击语义（仅写盗窃/诈骗） | 补齐 `lines.overstay.fr`（`service en anglais disponible`）与 `lines.police.fr`（`d'agression, de vol ou d'arnaque`），保持 `status: "ai_draft", native_reviewed: false` |
 | 5 | 域 2（240h/免签倒计时） | `ios/Modules/CJShell/Sources/CJLioUser/Commerce/LioVisaStayCountdown.swift` | 30 天免签 / 240h 过境免签 / 15 天免签标题、保守口径说明、5 态倒计时（含超期预警）与本机/护照印章免责声明全部仅支持 `en`/`zh`，且 `DatePicker` 未绑定语言区域 | 升级完整 7 语种（新增 `LioVisaStayCopy`，俄语法语西语接入 CLDR `LioPluralCategory` 复数规则），`DatePicker` 绑定 `language.locale` |
-| 6 | 域 2（入境清单与免签校验） | `ios/Modules/CJShell/Sources/CJLioUser/LioArrivalChecklist.swift`、`ios/Modules/CJShell/Sources/CJLioUser/LioArrivalView.swift` | 入境 6 步清单（含应急 `110, 120`）、免签/过境决策标题、「政策会调整，一切以官方为准」免责与 6 类待官方核对说明仅支持 `en`/`zh`，且 `DatePicker` 硬编码 `zh_CN`/`en_US` | 升级 `LioArrivalStep` 与跨平台 `LioArrivalCopy` 全 7 语种覆盖，`DatePicker` 改为 `language.locale` |
+| 6 | 域 2（入境清单、机场防黑车与免签校验） | `ios/Modules/CJShell/Sources/CJLioUser/LioArrivalChecklist.swift`、`ios/Modules/CJShell/Sources/CJLioUser/LioArrivalView.swift` | 入境 6 步清单（含应急 `110, 120`）、上网/机场交通指导（含到达厅防黑车提示与不代订声明）、打车页、免签/过境决策标题、「政策会调整，一切以官方为准」免责及 6 类待官方核对说明仅支持 `en`/`zh`，且 `DatePicker` 硬编码 `zh_CN`/`en_US` | 全部升级为完整 7 语种（`LioArrivalStep`、`LioArrivalInternetOption`、`LioArrivalTransferOption`、`LioArrivalCopy`，清零 2 语回退；俄语 `до` 接入属格复数 `russianDaysGenitive`），`DatePicker` 改为 `language.locale` |
 | 7 | 域 3（隐私摘要路径泄漏） | `ios/Modules/CJShell/Sources/CJLioUser/LioPrivacyPaths.swift` | `PrivacySummary.swift` 已具备 7 语种段落，但插入的设置导航路径 `LioPrivacyPaths` 仍为 2 语种，导致 5 语种隐私摘要中混入英文 `Ask Lio → Settings → Privacy and data` | 对齐 `LioMePagesCopy` 精确 7 语种菜单标签，消除 5 语种隐私摘要中的英文路径泄漏，并新增 `PrivacySummaryTests` 回归测试 |
 | 8 | 域 3（7 语种商店元数据） | `docs/release/app-store-metadata-7lang.json`（新增） | 全仓缺少 5 个非中英语种的 App Store Connect 商店元数据与 `Info.plist` 权限说明草案 | 新增结构化 7 语种商店元数据文件（严格满足 Apple 字符上限、统一官方热线/隐私政策 1.8/无内购声明，供 `#3645` 母语复核与 `#34` 复用） |
 
@@ -179,6 +179,9 @@
 - **iOS 内置隐私摘要（Privacy Policy 1.8）**：`ios/Modules/CJShell/Sources/CJShell/PrivacySummary.swift`、`ios/Modules/CJShell/Sources/CJShell/PrivacyPolicyVersionGate.swift`、`ios/Modules/CJShell/Sources/CJLioUser/LioPrivacyPaths.swift`（本 PR 已修复 5 语种导航路径英文泄漏）、`ios/Modules/CJShell/Sources/CJLioUser/LioChatReviewConsent.swift`（保持 I18N-03 `fallbackToEnglish` 门控与本地化提示条）。
 - **iOS 权限声明基线**：`ios/App/Info.plist` 当前含中英双语权限说明（定位、相机、麦克风、相册）；5 语种权限说明草案已结构化收录至 `docs/release/app-store-metadata-7lang.json` 的 `info_plist_usage_descriptions_draft` 字段，供母语复核后按需生成 `InfoPlist.strings`。
 - **App Store 7 语种商店元数据（本 PR 新增，供 `#3645` 与 `#34` 复用）**：`docs/release/app-store-metadata-7lang.json`（此前仓库仅在 `docs/design/redesign/store/README.md` 与 `docs/design/redesign/store/preview-storyboard.md` 有英文截图故事板，缺少完整 7 语种商店字段草案）。
+  - **隐私表述边界对齐（政策 1.8 §3）**：全部 7 语种 `description` 明确限定「出示卡详情（含过敏核对卡）与急救医疗卡仅保存在本机；用户在设置资料中主动勾选并同意保存的可选饮食偏好按隐私政策处理」，不作笼统「全部饮食禁忌均仅存本机」承诺。
+  - **正式上架前注记（`#34`）**：`docs/release/app-store-metadata-7lang.json` 中各语种 `whats_new` 当前为发版准备期草案，正式提审 App Store 前须在 `#34` 中替换为面向旅客的首发上线说明。
+- **既有中英官方数据源范围边界**：`ios/Modules/CJShell/Sources/CJLioUser/Resources/LioArrivalRules.v1.json`（国家移民管理局官方政策摘要/未覆盖条款）与 `ios/Modules/CJShell/Sources/CJLioUser/Resources/LocalSupportDirectory.v1.json`（外交部 178 个驻华使馆目录）当前仍保持 `en`/`zh` 官方核对数据源（页面壳层文案、决策结论与全部中国大陆固定热线已升级 7 语种）。
 
 ### 4.2 App Store 7 语种商店元数据总览（Apple ASC 字符上限全绿）
 
@@ -187,12 +190,12 @@
 | ASC Locale | App Lang | 审校状态 | `app_name` (≤30) | `subtitle` (≤30) | `promotional_text` (≤170) |
 |---|---|---|---|---|---|
 | `en-US` | `en` | `baseline_for_signoff` | `Go2China` (8) | `AI Travel Companion for China` (29) | Plan trips, show large Chinese cards to staff & drivers, check 240h transit rules, and access offline emergency numbers across mainland China. (142) |
-| `zh-Hans` | `zh` | `baseline_for_signoff` | `Go2China` (8) | `入境中国 AI 旅行助手` (12) | 行程规划、大字中文出示卡（含过敏卡与打车卡）、240 小时过境免签停留倒计时与离线紧急求助电话，一站助力来华旅行。 (58) |
+| `zh-Hans` | `zh` | `baseline_for_signoff` | `Go2China` (8) | `入境中国 AI 旅行助手` (12) | 行程规划、大字中文出示卡（含过敏卡与打车卡）、240 小时过境免签停留倒计时与离线紧急求助电话，一站助力来华旅行。 (57) |
 | `fr-FR` | `fr` | `ai_draft` (`native_reviewed: false`) | `Go2China` (8) | `Assistant IA voyage en Chine` (28) | Planifiez votre voyage en Chine : cartes en chinois pour le personnel, compteur transit 240 h, cartes d'allergies locales et numéros d'urgence hors ligne. (154) |
-| `ja` | `ja` | `ai_draft` (`native_reviewed: false`) | `Go2China` (8) | `中国旅行 AI アシスタント` (14) | 中国旅行の旅程作成、店員・運転手向け大文字中国語カード、アレルギーカード、240時間トランジット滞在タイマー、オフライン緊急連絡先に対応。 (71) |
+| `ja` | `ja` | `ai_draft` (`native_reviewed: false`) | `Go2China` (8) | `中国旅行 AI アシスタント` (14) | 中国旅行の旅程作成、店員・運転手向け大文字中国語カード、アレルギーカード、240時間トランジット滞在タイマー、オフライン緊急連絡先に対応。 (69) |
 | `ru` | `ru` | `ai_draft` (`native_reviewed: false`) | `Go2China` (8) | `ИИ-помощник по Китаю` (20) | Планирование поездок в Китай, крупные карточки на китайском, карточки аллергии на устройстве, таймер транзита 240 ч и офлайн-номера экстренных служб. (149) |
 | `es-ES` | `es` | `ai_draft` (`native_reviewed: false`) | `Go2China` (8) | `Asistente IA de viaje a China` (29) | Organiza tu viaje a China: tarjetas grandes en chino para personal y taxis, tarjetas de alergias en el móvil, contador tránsito 240 h y emergencias sin conexión. (161) |
-| `ko` | `ko` | `ai_draft` (`native_reviewed: false`) | `Go2China` (8) | `중국 여행 AI 동반자` (12) | 중국 여행 일정 계획, 직원·기사님용 큰 글씨 중국어 카드, 기기 저장 알레르기 카드, 240시간 환승 체류 타이머 및 오프라인 긴급 번호를 제공합니다. (84) |
+| `ko` | `ko` | `ai_draft` (`native_reviewed: false`) | `Go2China` (8) | `중국 여행 AI 동반자` (12) | 중국 여행 일정 계획, 직원·기사님용 큰 글씨 중국어 카드, 기기 저장 알레르기 카드, 240시간 환승 체류 타이머 및 오프라인 긴급 번호를 제공합니다. (85) |
 
 > 完整 `description`、`keywords`、`whats_new` 与 4 项 `info_plist_usage_descriptions_draft` 见 `docs/release/app-store-metadata-7lang.json`；iOS 内置 7 语种隐私摘要全文见 `ios/Modules/CJShell/Sources/CJShell/PrivacySummary.swift`。
 

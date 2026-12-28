@@ -99,7 +99,7 @@ enum LioArrivalCopy {
         case .chinese: "可免签入境，最多停留 \(maxDays) 天"
         case .french: "Entrée sans visa, jusqu'à \(maxDays) jours"
         case .japanese: "ビザなし入国可（最長 \(maxDays) 日）"
-        case .russian: "Безвизовый въезд, до \(LioVisaStayCopy.russianDays(maxDays))"
+        case .russian: "Безвизовый въезд, до \(LioVisaStayCopy.russianDaysGenitive(maxDays))"
         case .spanish: "Entrada sin visado, hasta \(maxDays) días"
         case .korean: "무비자 입국 가능(최대 \(maxDays)일)"
         }
@@ -111,7 +111,7 @@ enum LioArrivalCopy {
         case .chinese: "可过境免签，最多停留 \(maxDays) 天"
         case .french: "Transit sans visa, jusqu'à \(maxDays) jours"
         case .japanese: "トランジットビザ免除（最長 \(maxDays) 日）"
-        case .russian: "Безвизовый транзит, до \(LioVisaStayCopy.russianDays(maxDays))"
+        case .russian: "Безвизовый транзит, до \(LioVisaStayCopy.russianDaysGenitive(maxDays))"
         case .spanish: "Tránsito sin visado, hasta \(maxDays) días"
         case .korean: "환승 무비자 가능(최대 \(maxDays)일)"
         }
@@ -249,6 +249,79 @@ enum LioArrivalCopy {
         case .spanish: "Fuentes oficiales · comprobado \(date)"
         case .korean: "공식 출처 · \(date) 확인"
         }
+    }
+
+    static func myHotel(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(l, en: "My hotel", zh: "我的酒店", fr: "Mon hôtel", ja: "マイホテル", ru: "Мой отель", es: "Mi hotel", ko: "내 호텔")
+    }
+
+    static func fromYourTrip(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(l, en: "From your trip", zh: "来自你的行程", fr: "Issu de votre voyage", ja: "旅程から取得", ru: "Из вашей поездки", es: "De tu viaje", ko: "내 일정에서 가져옴")
+    }
+
+    static func noHotelAddressYet(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(
+            l,
+            en: "No hotel address in your trip yet. Type it in Chinese if you have it.",
+            zh: "行程里还没有酒店地址。有中文名称和地址的话，可以填在这里。",
+            fr: "Aucune adresse d'hôtel dans votre voyage pour le moment. Saisissez-la en chinois si vous l'avez.",
+            ja: "旅程にホテルの住所がまだありません。中国語名や住所があればここに入力してください。",
+            ru: "В поездке пока нет адреса отеля. Если он у вас есть, введите его на китайском.",
+            es: "Aún no hay dirección de hotel en tu viaje. Escríbela en chino si la tienes.",
+            ko: "일정에 아직 호텔 주소가 없습니다. 중국어 이름과 주소가 있다면 여기에 입력하세요."
+        )
+    }
+
+    static func hotelNameInChinese(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(
+            l,
+            en: "Hotel name in Chinese",
+            zh: "酒店中文名",
+            fr: "Nom de l'hôtel en chinois",
+            ja: "ホテルの中国語名",
+            ru: "Название отеля на китайском",
+            es: "Nombre del hotel en chino",
+            ko: "호텔 중국어 이름"
+        )
+    }
+
+    static func addressInChineseOptional(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(
+            l,
+            en: "Address in Chinese (optional)",
+            zh: "中文地址（可不填）",
+            fr: "Adresse en chinois (facultatif)",
+            ja: "中国語の住所（任意）",
+            ru: "Адрес на китайском (необязательно)",
+            es: "Dirección en chino (opcional)",
+            ko: "중국어 주소(선택)"
+        )
+    }
+
+    static func showTheDriver(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(
+            l,
+            en: "Show the driver",
+            zh: "给司机看",
+            fr: "Montrer au chauffeur",
+            ja: "運転手に見せる",
+            ru: "Показать водителю",
+            es: "Mostrar al conductor",
+            ko: "기사님께 보여주기"
+        )
+    }
+
+    static func findItAndOpenDiDi(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(
+            l,
+            en: "Find it and open DiDi",
+            zh: "搜地点，用滴滴打车",
+            fr: "Chercher le lieu et ouvrir DiDi",
+            ja: "場所を探して DiDi を開く",
+            ru: "Найти место и открыть DiDi",
+            es: "Buscar el lugar y abrir DiDi",
+            ko: "장소 검색 후 DiDi 열기"
+        )
     }
 }
 
@@ -664,19 +737,18 @@ private struct LioArrivalTaxiView: View {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                     if let tripHotel {
-                        Text(tripHotel.source == .myHotel ? language.text("My hotel", "我的酒店")
-                                                          : language.text("From your trip", "来自你的行程")).font(.footnote)
+                        Text(tripHotel.source == .myHotel ? LioArrivalCopy.myHotel(language)
+                                                          : LioArrivalCopy.fromYourTrip(language)).font(.footnote)
                             .foregroundStyle(LioTheme.inkSecondary)
                         Text(tripHotel.nameZH).font(.title3.weight(.semibold))
                         if let address = tripHotel.addressZH { Text(address).font(.subheadline) }
                     } else {
-                        Text(language.text("No hotel address in your trip yet. Type it in Chinese if you have it.",
-                                           "行程里还没有酒店地址。有中文名称和地址的话，可以填在这里。"))
+                        Text(LioArrivalCopy.noHotelAddressYet(language))
                             .font(.subheadline).fixedSize(horizontal: false, vertical: true)
-                        TextField(language.text("Hotel name in Chinese", "酒店中文名"), text: $typedName)
+                        TextField(LioArrivalCopy.hotelNameInChinese(language), text: $typedName)
                             .textFieldStyle(.roundedBorder)
                             .accessibilityIdentifier("lio.arrival.hotel.name")
-                        TextField(language.text("Address in Chinese (optional)", "中文地址（可不填）"), text: $typedAddress,
+                        TextField(LioArrivalCopy.addressInChineseOptional(language), text: $typedAddress,
                                   axis: .vertical)
                             .textFieldStyle(.roundedBorder)
                             .accessibilityIdentifier("lio.arrival.hotel.address")
@@ -688,7 +760,7 @@ private struct LioArrivalTaxiView: View {
                 .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
 
                 Button { showingDriverCard = true } label: {
-                    Label(language.text("Show the driver", "给司机看"), systemImage: "text.viewfinder")
+                    Label(LioArrivalCopy.showTheDriver(language), systemImage: "text.viewfinder")
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(LioPrimaryButtonStyle())
@@ -700,7 +772,7 @@ private struct LioArrivalTaxiView: View {
                         LioTaxiView(language: language, service: taxiEntry.service, tripPlaces: taxiEntry.tripPlaces,
                                     recentStore: taxiEntry.recentStore)
                     } label: {
-                        Label(language.text("Find it and open DiDi", "搜地点，用滴滴打车"), systemImage: "car.fill")
+                        Label(LioArrivalCopy.findItAndOpenDiDi(language), systemImage: "car.fill")
                             .frame(maxWidth: .infinity, minHeight: 44)
                     }
                     .buttonStyle(LioSecondaryButtonStyle())

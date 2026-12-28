@@ -183,11 +183,19 @@ struct LioHighRiskI18nParityTests {
             .compute(arrivalDay: entry, policy: .visaFree15, today: LioArrivalDay("2026-12-20")!),
         ]
 
-        // CLDR plural checks for Russian, French, Spanish.
+        // CLDR plural checks for Russian (nominative & genitive after `до`), French, Spanish.
         #expect(LioVisaStayCopy.russianDays(1) == "1 день")
         #expect(LioVisaStayCopy.russianDays(2) == "2 дня")
         #expect(LioVisaStayCopy.russianDays(5) == "5 дней")
         #expect(LioVisaStayCopy.russianDays(21) == "21 день")
+        #expect(LioVisaStayCopy.russianDaysGenitive(1) == "1 дня")
+        #expect(LioVisaStayCopy.russianDaysGenitive(2) == "2 дней")
+        #expect(LioVisaStayCopy.russianDaysGenitive(10) == "10 дней")
+        #expect(LioVisaStayCopy.russianDaysGenitive(21) == "21 дня")
+        #expect(LioVisaStayCopy.russianDaysGenitive(30) == "30 дней")
+        #expect(LioArrivalCopy.headlineVisaFree(maxDays: 30, .russian) == "Безвизовый въезд, до 30 дней")
+        #expect(LioArrivalCopy.headlineTransit(maxDays: 10, .russian) == "Безвизовый транзит, до 10 дней")
+        #expect(LioArrivalCopy.headlineVisaFree(maxDays: 21, .russian) == "Безвизовый въезд, до 21 дня")
         #expect(LioVisaStayCopy.frenchDays(1) == "1 jour")
         #expect(LioVisaStayCopy.frenchDays(3) == "3 jours")
         #expect(LioVisaStayCopy.spanishDays(1) == "1 día")
@@ -255,6 +263,57 @@ struct LioHighRiskI18nParityTests {
                 #expect(wins != LioArrivalCopy.officialNoticeAlwaysWins(.english))
                 #expect(LioArrivalCopy.headlineVisaFree(maxDays: 30, language) != LioArrivalCopy.headlineVisaFree(maxDays: 30, .english))
                 #expect(LioArrivalCopy.headlineTransit(maxDays: 10, language) != LioArrivalCopy.headlineTransit(maxDays: 10, .english))
+            }
+
+            // Arrival internet, airport transfer (no links, anti-tout warning) & taxi step strings in all 7 languages.
+            for option in LioArrivalInternetOption.allCases {
+                let title = option.title(language)
+                let detail = option.detail(language)
+                #expect(!title.isEmpty && !detail.isEmpty)
+                #expect(!title.localizedCaseInsensitiveContains("http") && !detail.localizedCaseInsensitiveContains("http"))
+                #expect(!title.contains("www.") && !detail.contains("www."))
+                if fiveNewLanguages.contains(language) {
+                    #expect(title != option.title(.english), "internet \(option) title EN leak in \(language.bcp47)")
+                    #expect(detail != option.detail(.english), "internet \(option) detail EN leak in \(language.bcp47)")
+                }
+            }
+            let internetFoot = LioArrivalInternetOption.footnote(language)
+            #expect(!internetFoot.isEmpty && !internetFoot.localizedCaseInsensitiveContains("http"))
+            if fiveNewLanguages.contains(language) {
+                #expect(internetFoot != LioArrivalInternetOption.footnote(.english))
+            }
+
+            for option in LioArrivalTransferOption.allCases {
+                let title = option.title(language)
+                let detail = option.detail(language)
+                #expect(!title.isEmpty && !detail.isEmpty)
+                #expect(!title.localizedCaseInsensitiveContains("http") && !detail.localizedCaseInsensitiveContains("http"))
+                #expect(!title.contains("www.") && !detail.contains("www."))
+                if fiveNewLanguages.contains(language) {
+                    #expect(title != option.title(.english), "transfer \(option) title EN leak in \(language.bcp47)")
+                    #expect(detail != option.detail(.english), "transfer \(option) detail EN leak in \(language.bcp47)")
+                }
+            }
+            let transferFoot = LioArrivalTransferOption.footnote(language)
+            #expect(!transferFoot.isEmpty && !transferFoot.localizedCaseInsensitiveContains("http"))
+            if fiveNewLanguages.contains(language) {
+                #expect(transferFoot != LioArrivalTransferOption.footnote(.english))
+            }
+
+            let taxiLabels: [(String, String)] = [
+                (LioArrivalCopy.myHotel(language), LioArrivalCopy.myHotel(.english)),
+                (LioArrivalCopy.fromYourTrip(language), LioArrivalCopy.fromYourTrip(.english)),
+                (LioArrivalCopy.noHotelAddressYet(language), LioArrivalCopy.noHotelAddressYet(.english)),
+                (LioArrivalCopy.hotelNameInChinese(language), LioArrivalCopy.hotelNameInChinese(.english)),
+                (LioArrivalCopy.addressInChineseOptional(language), LioArrivalCopy.addressInChineseOptional(.english)),
+                (LioArrivalCopy.showTheDriver(language), LioArrivalCopy.showTheDriver(.english)),
+                (LioArrivalCopy.findItAndOpenDiDi(language), LioArrivalCopy.findItAndOpenDiDi(.english)),
+            ]
+            for (value, enValue) in taxiLabels {
+                #expect(!value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                if fiveNewLanguages.contains(language) {
+                    #expect(value != enValue, "arrival taxi EN leak in \(language.bcp47): \(value)")
+                }
             }
         }
     }

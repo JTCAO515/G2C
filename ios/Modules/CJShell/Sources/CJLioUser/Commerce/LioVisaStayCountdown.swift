@@ -196,6 +196,11 @@ enum LioVisaStayCopy {
         }
     }
 
+    /// Russian genitive case after preposition `до` ("up to N days"): 1/21/31 -> "дня", all others -> "дней".
+    static func russianDaysGenitive(_ count: Int) -> String {
+        LioPluralCategory.integer(count, for: .russian) == .one ? "\(count) дня" : "\(count) дней"
+    }
+
     static func frenchDays(_ count: Int) -> String {
         LioPluralCategory.integer(count, for: .french) == .one ? "\(count) jour" : "\(count) jours"
     }
