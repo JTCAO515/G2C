@@ -301,7 +301,7 @@ public nonisolated struct LioCriticalAlarmRequest: Equatable, Hashable, Sendable
             throw LioCriticalAlarmValidationError.containsSensitiveContent(field: "uniqueKey")
         }
 
-        let id = Self.identifierPrefix + "\(scope.segment).\(kind.rawValue).\(safeKey)"
+        let id = Self.identifierPrefix + [scope.segment, kind.rawValue, safeKey].joined(separator: ".")
         self.identifier = id
         self.alarmUUID = Self.deterministicUUID(for: id)
         self.kind = kind

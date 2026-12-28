@@ -258,7 +258,7 @@ private struct LioQuickLaunchWidgetView: View {
                     .font(.system(.caption, design: .serif).weight(.bold))
                     .foregroundStyle(badgeFG)
                     .frame(width: 22, height: 22)
-                    .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(accent))
+                    .background(RoundedRectangle(cornerRadius: LioLiveActivityLayout.mediumSealCornerRadius, style: .continuous).fill(accent))
                 Text(verbatim: snap.cityLabel)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(inkSecondary)
@@ -322,7 +322,7 @@ private struct LioQuickLaunchWidgetView: View {
                         .font(.system(.caption, design: .serif).weight(.bold))
                         .foregroundStyle(badgeFG)
                         .frame(width: 22, height: 22)
-                        .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(accent))
+                        .background(RoundedRectangle(cornerRadius: LioLiveActivityLayout.mediumSealCornerRadius, style: .continuous).fill(accent))
                     Text(verbatim: snap.cityLabel)
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(inkSecondary)
@@ -518,4 +518,9 @@ public struct LioHotelDriverCardControlWidget: ControlWidget {
     }
 }
 #endif
+
+private extension LioLiveActivityLayout {
+    /// Mirrors `LioTheme.Radius.seal(.medium)` for extension-safe widget seal badges.
+    static let mediumSealCornerRadius: CGFloat = 6
+}
 #endif

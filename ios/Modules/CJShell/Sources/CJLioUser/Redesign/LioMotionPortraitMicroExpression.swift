@@ -136,7 +136,7 @@ public nonisolated enum LioPortraitMicroExpressionCopy {
             }
         case .cautious:
             switch language {
-            case .english: "Travel notice needs attention"
+            case .english: "Travel update"
             case .chinese: "行程有提醒需留意"
             case .french: "Alerte de voyage à vérifier"
             case .japanese: "確認が必要な旅行メモがあります"
