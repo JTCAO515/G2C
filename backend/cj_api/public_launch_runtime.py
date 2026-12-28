@@ -456,8 +456,13 @@ def _open_private_lock_fd(lock_path: Path) -> int:
     """Open a regular, current-UID lock file inside a verified private (0o700, non-symlink) directory."""
     dir_fd = _open_private_dir_fd(lock_path.parent)
     try:
-        flags = os.O_CREAT | os.O_RDWR | getattr(os, 'O_NOFOLLOW', 0)
-        fd = os.open(lock_path.name, flags, 0o600, dir_fd=dir_fd)
+        nofollow = getattr(os, 'O_NOFOLLOW', 0)
+        # R2-P1-1: avoid macOS/APFS concurrent openat(O_CREAT|O_NOFOLLOW) ENOENT race by
+        # creating exclusively first and falling back to non-creating O_RDWR|O_NOFOLLOW.
+        try:
+            fd = os.open(lock_path.name, os.O_CREAT | os.O_EXCL | os.O_RDWR | nofollow, 0o600, dir_fd=dir_fd)
+        except FileExistsError:
+            fd = os.open(lock_path.name, os.O_RDWR | nofollow, dir_fd=dir_fd)
     finally:
         os.close(dir_fd)
     try:

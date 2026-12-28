@@ -930,6 +930,30 @@ class TestPublicLaunchRuntime(unittest.TestCase):
             for name, tid in seen_threads.items():
                 self.assertNotEqual(tid, loop_tid, f'{name} ran on asyncio event loop thread!')
 
+    def test_r2_p1_01_concurrent_private_lock_creation_zero_enoent(self) -> None:
+        """R2-P1-1: 8 threads racing to create the same lock file across 25 rounds must never hit APFS ENOENT."""
+        import threading
+        from cj_api.public_launch_runtime import _open_private_lock_fd
+
+        with tempfile.TemporaryDirectory() as tmp:
+            for round_idx in range(25):
+                state_dir = Path(tmp) / f'round-{round_idx}'
+                lock_path = state_dir / 'race.json.lock'
+                barrier = threading.Barrier(8)
+                errors: list[BaseException] = []
+
+                def worker() -> None:
+                    barrier.wait()
+                    try:
+                        fd = _open_private_lock_fd(lock_path)
+                        os.close(fd)
+                    except BaseException as exc:  # pragma: no cover - regression assertion
+                        errors.append(exc)
+
+                with ThreadPoolExecutor(max_workers=8) as pool:
+                    list(pool.map(lambda _: worker(), range(8)))
+                self.assertEqual(errors, [], f'round {round_idx} hit lock-create errors: {errors}')
+
 
 if __name__ == '__main__':
     unittest.main()

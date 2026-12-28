@@ -535,8 +535,8 @@ def test_p1_01_host_paths_match_hk_layout_and_missing_files_alert(tmp_path):
     assert {'deadline:config', 'budget_ledger:outflows_rows', 'oss_backup:recovery_headroom'} <= set(found)
 
 
-def test_p1_02_host_files_manifest_and_m4_budget_archive_unit_match_hk_host():
-    """P1-1 / P1-2: host-files.py syncs deadlines + archive wrapper/units; systemd unit runs via docker as 10001:10001."""
+def test_p1_02_host_files_manifest_and_m4_budget_archive_unit_match_hk_host(tmp_path):
+    """P1-1 / P1-2 / R2-P1-2: host-files.py syncs deadlines + archive wrapper/units; docker --mount omits invalid ',rw' and fails closed on bad common.env."""
     import runpy
 
     manifest = runpy.run_path(str(ROOT / 'deploy/release-tools/host-files.py'))['MANIFEST']
@@ -551,11 +551,52 @@ def test_p1_02_host_files_manifest_and_m4_budget_archive_unit_match_hk_host():
     assert 'EnvironmentFile=/srv/g2c-beta/m4-budget-archive.env' in unit
     assert 'ExecStart=/bin/sh /srv/g2c-beta/deploy/hk/m4-budget-archive.sh' in unit
 
-    script = (ROOT / 'deploy/hk/m4-budget-archive.sh').read_text()
+    script_path = ROOT / 'deploy/hk/m4-budget-archive.sh'
+    script = script_path.read_text()
     assert '/usr/bin/docker run --rm --pull=never --network=none --read-only --tmpfs /tmp' in script
     assert '--user 10001:10001' in script
     assert '${ROOT}/budget' in script and '${ROOT}/control/budget' in script
-    assert 'MOUNT_MODE="ro"' in script
-    done = subprocess.run(['/bin/sh', '-n', str(ROOT / 'deploy/hk/m4-budget-archive.sh')],
+    # R2-P1-2: Docker --mount forbids ',rw'; read-write mounts must omit ',rw'.
+    assert ',rw' not in script
+    assert '--mount "type=bind,src=${BUDGET_DIR},dst=/budget"' in script
+    assert '--mount "type=bind,src=${CONTROL_BUDGET_DIR},dst=/control/budget"' in script
+    assert '--mount "type=bind,src=${ARCHIVES_PARENT},dst=/budget-archives"' in script
+    assert '--mount "type=bind,src=${BUDGET_DIR},dst=/budget,ro"' in script
+    done = subprocess.run(['/bin/sh', '-n', str(script_path)],
                           stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     assert done.returncode == 0, done.stderr.decode()
+
+    # R2-P1-2 fail-closed checks on --apply: missing, symlink, or duplicate CJ_M4_LIMITS_JSON common.env exits non-zero before docker.
+    archives = tmp_path / 'archives'
+    archives.mkdir()
+    base_env = {
+        'PATH': os.environ.get('PATH', '/usr/bin:/bin'),
+        'BUDGET_ARCHIVE_IMAGE': 'g2c-test:immutable',
+        'CJ_BUDGET_ARCHIVES_DIR': str(archives),
+    }
+    missing_res = subprocess.run(
+        ['/bin/sh', str(script_path), '--apply'],
+        env={**base_env, 'CJ_COMMON_ENV': str(tmp_path / 'missing.env')},
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    )
+    assert missing_res.returncode != 0 and b'common.env missing or symlink' in missing_res.stderr
+
+    real_env = tmp_path / 'real.env'
+    real_env.write_text('CJ_M4_LIMITS_JSON={}\n')
+    sym_env = tmp_path / 'sym.env'
+    sym_env.symlink_to(real_env)
+    sym_res = subprocess.run(
+        ['/bin/sh', str(script_path), '--apply'],
+        env={**base_env, 'CJ_COMMON_ENV': str(sym_env)},
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    )
+    assert sym_res.returncode != 0 and b'common.env missing or symlink' in sym_res.stderr
+
+    dup_env = tmp_path / 'dup.env'
+    dup_env.write_text('CJ_M4_LIMITS_JSON={}\nCJ_M4_LIMITS_JSON={"model_calls":10}\n')
+    dup_res = subprocess.run(
+        ['/bin/sh', str(script_path), '--apply'],
+        env={**base_env, 'CJ_COMMON_ENV': str(dup_env)},
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    )
+    assert dup_res.returncode != 0 and b'duplicate CJ_M4_LIMITS_JSON' in dup_res.stderr
