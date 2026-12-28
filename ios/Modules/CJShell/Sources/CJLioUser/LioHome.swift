@@ -2,21 +2,24 @@ import CJMessageHTTP
 import Foundation
 import Observation
 
-/// Isolated typing & focus state shared between `LioHome` (imperative commands only) and
-/// `LioComposerView` (which owns `@State draft` and `@FocusState typing`).
+/// Isolated typing & focus store shared between `LioHome` (imperative commands only) and
+/// `LioComposerView` / `LioComposerInputRow` (which owns `@State draft` and `@FocusState typing`).
 /// `LioHome.body` never reads any property of this object, so every keystroke causes
-/// zero `LioHome.body` or background-tab invalidations.
+/// zero `LioHome.body`, history-list, or navigation invalidations.
 @MainActor @Observable
 final class LioComposerDraftState {
     /// Latest composer text readable imperatively by `LioHome` without registering Observation dependencies.
     @ObservationIgnored var currentText: String
+    /// Timestamp of the most recent interactive keystroke (non-observed; sampled lazily by
+    /// `LioListeningMicroMotionController` to trigger a discrete blink only after 2.5s of stillness).
+    @ObservationIgnored private(set) var lastKeystrokeInstant: ContinuousClock.Instant?
     /// Incremented only when `LioHome` programmatically replaces the draft (restore, prefill, send clear, ask-again).
     private(set) var externalTextRevision: Int = 0
-    /// Monotonic focus/blur requests observed exclusively by `LioComposerView`.
+    /// Monotonic focus/blur requests observed exclusively by `LioComposerInputRow`.
     private(set) var focusRequest: Int = 0
     private(set) var dismissFocusRequest: Int = 0
     /// Edge-only composer focus state observed solely by `LioMotionPortraitView` so Lio enters
-    /// `.listening` while the traveler is typing without invalidating `LioHome.body` (PR-A).
+    /// `.listening` (static 2-frame mode, zero `AVPlayer`) without invalidating `LioHome.body`.
     private(set) var isComposerFocused: Bool = false
     var focusesAskedDraft: Bool = false
     var showsAttachments: Bool = false
@@ -26,9 +29,10 @@ final class LioComposerDraftState {
         self.currentText = initialText
     }
 
-    /// Mirrors interactive typing from `LioComposerView` without emitting any Observation change.
+    /// Mirrors interactive typing from `LioComposerInputRow` without emitting any Observation change.
     func syncFromComposer(_ value: String) {
         currentText = value
+        lastKeystrokeInstant = ContinuousClock.now
     }
 
     /// Updates composer focus strictly on boolean edges (no-op when unchanged) so interactive
@@ -36,6 +40,9 @@ final class LioComposerDraftState {
     func setFocused(_ focused: Bool) {
         guard isComposerFocused != focused else { return }
         isComposerFocused = focused
+        if !focused {
+            lastKeystrokeInstant = nil
+        }
     }
 
     /// Applies an external/programmatic draft change so `LioComposerView` syncs its `@State draft`.
@@ -65,6 +72,9 @@ final class LioComposerDraftState {
         if showsAttachments { showsAttachments = false }
     }
 }
+
+/// Explicit WS-5 alias matching the isolated composer store terminology in the Build 109 spec.
+typealias LioComposerStore = LioComposerDraftState
 
 /// Equatable sync key for composer trip-state context chips (deliberately independent of `tab`
 /// so tab switches never re-trigger chip sync or disk reloads).
@@ -843,7 +853,7 @@ public struct LioHome<MenuContent: View>: View {
     @State private var completedBodies: Set<Data> = []
     @State private var seenMemoryTags: Set<LioMemoryWire.Tag> = []
     @State private var savedCelebrations = 0
-    @State private var timing = LioTimingLog()
+    @State private var timing = LioTimingLog(persistAsynchronously: true)
     @State private var motionPortraitController = LioMotionPortraitController()
     private struct Observation: Equatable {
         let active: Bool
@@ -1016,9 +1026,7 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     private var latestTripCard: LioTripCard? {
-        guard let turn = conversation.turns.last(where: { $0.itinerary != nil }),
-              let itinerary = turn.itinerary else { return nil }
-        return LioTripCard(turnID: turn.id, itinerary: itinerary)
+        conversation.latestTripCard
     }
 
     /// #1999: shown as buttons, asked about first, or not shown (withdrawn). Always `.show` with the flag off.
@@ -1033,8 +1041,9 @@ public struct LioHome<MenuContent: View>: View {
 
     /// The turn that gets the one-time question: the newest answer that has a suggestion waiting, or that the server
     /// marked `memory.prompt = consent` (a preference was said and the account has never chosen).
+    /// Reads edge-cached `memoryCandidateTurns` so streaming text tokens never invalidate `LioHome.body`.
     private var memoryAskTurnID: Data? {
-        conversation.turns.last(where: { turn in
+        conversation.memoryCandidateTurns.last(where: { turn in
             turn.memoryPrompt || turn.memoryTags.contains { !handledTags.contains($0) }
         })?.id
     }
@@ -1048,7 +1057,7 @@ public struct LioHome<MenuContent: View>: View {
     private var memorySuggestions: [String] {
         guard memoryActions != nil, session?.available != false, !restoringChat,
               conversation.timelineFailure == nil, memoryGate == .show else { return [] }
-        return conversation.turns.reversed().flatMap { turn in
+        return conversation.memoryCandidateTurns.reversed().flatMap { turn in
             turn.memoryTags.filter { !handledTags.contains($0) }.map(\.text)
         }
     }
@@ -1265,7 +1274,6 @@ public struct LioHome<MenuContent: View>: View {
         let canObserve = scenePhase == .active && pending == nil && !restoringChat && session?.available != false
         let tripCard = latestTripCard
         let tripPlan = tripPlan
-        let _ = LioLaunchMotion.skipOutsideChat(enabled: redesignLaunch, tab: tab)
         let selected = selectedTrip
         let hasProfilePlans = journeyClient != nil || LioTripHomeServerTripsFeature.enabledInBuild
         let _ = refreshStableEnv(selected: selected, hasProfilePlans: hasProfilePlans)
@@ -1476,15 +1484,26 @@ public struct LioHome<MenuContent: View>: View {
             guard let issue, scenePhase == .active else { return }
             LioDiagnosticLog.shared.record(error: issue.problem, stage: .localRecord, at: issue.at)
         }
-        .onChange(of: tab) { _, selection in
-            if selection != .chat {
-                chatLibrary?.continuity?.flushPosition()
-                composerState.focusesAskedDraft = false
-                composerState.dismissAttachments()
-                settingsOpen = false
-                cancelBlankRecovery()
-            }
-            if !composerState.focusesAskedDraft { composerState.dismissKeyboard() }
+        // Isolate `router.tab` observation into a zero-UI leaf view so switching tabs via the
+        // floating capsule causes zero `LioHome.body` recomputation.
+        .background {
+            LioRouterSideEffectsBridge(
+                router: router,
+                redesignLaunch: redesignLaunch,
+                sessionRevision: session?.revision,
+                journeyClient: journeyClient,
+                journeySource: journeySource,
+                onLeaveChat: {
+                    chatLibrary?.continuity?.flushPosition()
+                    composerState.focusesAskedDraft = false
+                    composerState.dismissAttachments()
+                    settingsOpen = false
+                    cancelBlankRecovery()
+                },
+                onTabChanged: {
+                    if !composerState.focusesAskedDraft { composerState.dismissKeyboard() }
+                }
+            )
         }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active {
@@ -1504,12 +1523,6 @@ public struct LioHome<MenuContent: View>: View {
         }
         .task(id: selected?.key) {
             await selected?.refresh()
-        }
-        .task(id: journeyRead) {
-            // #2644: the journey is read (and earlier writes settled) when Trips or Tools shows or the session
-            // changes; the phone's own list or the chat's trips changing reads nothing.
-            guard let journeyClient, journeyRead.shown else { return }
-            await journeySource.refresh(client: journeyClient, session: journeyRead.session)
         }
         .task(id: TripObservation(active: canObserve, card: tripCard, plan: tripPlan.map(ObjectIdentifier.init))) {
             if canObserve { await tripPlan?.reload(for: tripCard) }
@@ -1644,12 +1657,17 @@ public struct LioHome<MenuContent: View>: View {
                            showAllTrips: { showsAllTrips = true }, openChat: { tab = .chat },
                            askLio: { sentence in askFromTrips(sentence) })
                 .id(tripHomeStore?.id)
-                .task(id: serverTripsRead) {
-                    // With the journey on, the server's listing is not read: the journey replaces it.
-                    guard journeyClient == nil, LioTripHomeServerTripsFeature.enabledInBuild, serverTripsRead.shown else { return }
-                    await serverTripPlans.refresh(library: tripLibrary, localIDs: Set(serverTripsRead.local),
-                                                  recent: serverTripsRead.chatTrips, revision: serverTripsRead.revision,
-                                                  owner: serverTripsRead.session)
+                .background {
+                    LioServerTripsReadBridge(
+                        router: router,
+                        enabled: journeyClient == nil && LioTripHomeServerTripsFeature.enabledInBuild,
+                        sessionRevision: session?.revision,
+                        revision: tripListRevision,
+                        localIDs: savedPlans.plans.map(\.tripID),
+                        chatTripIDs: conversation.itineraries.map(\.id),
+                        library: tripLibrary,
+                        serverTripPlans: serverTripPlans
+                    )
                 }
                 .environment(\.lioJourneyStore, currentJourneyStore)
                 .environment(\.lioReminderBoard, LioReminderBoard.shown(reminderBoard, client: reminderClient))
@@ -1705,29 +1723,6 @@ public struct LioHome<MenuContent: View>: View {
         }
         let server = serverTripPlans.plans, recent = conversation.itineraries.map(\.id)
         return { local in LioServerTripPlans.merged(local: local, server: server, recent: recent) }
-    }
-
-    /// #2297: when the server's trips are read again: the Trips tab comes forward, the account's session changes, the
-    /// chat shows another trip, an undo changes the listing, or the phone's own list changes.
-    private struct ServerTripsRead: Equatable {
-        let shown: Bool
-        let session: UUID?
-        let revision: Int
-        let local: [String]
-        let chatTrips: [String]
-    }
-
-    private struct JourneyRead: Equatable {
-        let shown: Bool
-        let session: UUID?
-    }
-
-    /// #1723: Tools can open first, and its candidates come from the same read, so the root owns it.
-    private var journeyRead: JourneyRead { JourneyRead(shown: tab.readsJourney, session: session?.revision) }
-
-    private var serverTripsRead: ServerTripsRead {
-        ServerTripsRead(shown: tab == .trips, session: session?.revision, revision: tripListRevision,
-                        local: savedPlans.plans.map(\.tripID), chatTrips: conversation.itineraries.map(\.id))
     }
 
     /// A 「去办」 chip (#1979): the chat opens and the sentence is sent as a question; if the chat will not take it, the
@@ -1806,7 +1801,7 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     private var showsRedesignedChatHome: Bool {
-        redesignChatHome && opening == .beforeNext && conversation.turns.isEmpty
+        redesignChatHome && opening == .beforeNext && !conversation.hasTurns
             && conversation.timelineFailure == nil && conversation.hasLoadedTimeline
     }
 
@@ -1844,7 +1839,7 @@ public struct LioHome<MenuContent: View>: View {
                 .buttonStyle(.bordered)
                 .accessibilityIdentifier("lio.chat.resume")
             }
-        } else if conversation.turns.isEmpty && conversation.timelineFailure == nil {
+        } else if !conversation.hasTurns && conversation.timelineFailure == nil {
             if conversation.hasLoadedTimeline {
                 if showsRedesignedChatHome {
                     LioChatHomeView(language: language, tripStore: tripHomeStore, sharedTripModel: tripHomeModel,
@@ -1877,7 +1872,7 @@ public struct LioHome<MenuContent: View>: View {
                 ProgressView().accessibilityLabel(language.text("Opening your conversation…", "正在打开你的对话…"))
             }
         }
-        let lastTurnID = conversation.turns.last?.id
+        let lastTurnID = conversation.latestTurnID
         let latestCard = latestTripCard
         let askTurnID = memoryGate == .ask ? memoryAskTurnID : nil
         let currentSavePhrase = savePhraseHandler
@@ -1890,8 +1885,8 @@ public struct LioHome<MenuContent: View>: View {
         let memoryDisabledNow = memoryBusy || memoryPending
         let tripUnrollOn = redesignTripFlags[.unroll]
         let _ = (stableEnv.turnRouter.scrollProxy = scroll)
-        ForEach(conversation.turns) { turn in
-            let rowProps = makeTurnRowProps(
+        let rowBuilder: (LioTurn) -> LioTurnRowProps = { turn in
+            makeTurnRowProps(
                 turn: turn,
                 earlierID: earlierID,
                 lastTurnID: lastTurnID,
@@ -1907,16 +1902,33 @@ public struct LioHome<MenuContent: View>: View {
                 placeImagesEnabled: placeImagesOn,
                 tripUnrollEnabled: tripUnrollOn
             )
-            LioTurnRow(
-                props: rowProps,
-                tripZoomNamespace: tripZoomNamespace,
-                router: stableEnv.turnRouter,
-                chatPlaceAdder: stableEnv.chatPlaceAdder,
-                openingContent: { openingMessage },
-                earlierContent: { earlierMessages(scroll) }
-            )
-            .equatable()
         }
+        // Historical stable list and active streaming bubble are isolated into separate leaf views so
+        // batched streaming updates only invalidate the single live bubble while historical rows and
+        // `LioHome.body` perform zero recomputation.
+        LioChatHistoryListView(
+            conversation: conversation,
+            tripZoomNamespace: tripZoomNamespace,
+            router: stableEnv.turnRouter,
+            chatPlaceAdder: stableEnv.chatPlaceAdder,
+            makeRowProps: rowBuilder,
+            openingContent: { openingMessage },
+            earlierContent: { earlierMessages(scroll) }
+        )
+        LioLiveStreamingBubbleView(
+            conversation: conversation,
+            liveTurnStore: conversation.liveTurnStore,
+            tripZoomNamespace: tripZoomNamespace,
+            router: stableEnv.turnRouter,
+            chatPlaceAdder: stableEnv.chatPlaceAdder,
+            scrollFollowState: $scrollFollowState,
+            makeRowProps: rowBuilder,
+            openingContent: { openingMessage },
+            earlierContent: { earlierMessages(scroll) },
+            onFollowStreaming: { turn in
+                followReply(turn, scroll: scroll, immediate: false)
+            }
+        )
         // A-8 (#2852): the reminder proposals, off unless the build turns them on.
         if LioReminderChatCards.shows(enabled: LioReminderChatCards.enabledInBuild, hasClient: reminderClient != nil,
                                       timelineLoaded: conversation.hasLoadedTimeline, waitingForReply: pending != nil) {
@@ -1955,20 +1967,8 @@ public struct LioHome<MenuContent: View>: View {
             && !selectedBlank
             && consent.allowsAIProcessing
     }
-    private var motionPortraitState: LioMotionPortraitState {
-        LioMotionPortraitState.resolveState(
-            pendingID: conversation.pending?.id,
-            turns: conversation.turns,
-            pausedIDs: conversation.pausedIDs,
-            timelineFailure: conversation.timelineFailure,
-            timelineUnavailable: conversation.timelineUnavailable,
-            sessionSuspended: motionPortraitSuspended
-        )
-    }
 
     private var chat: some View {
-        let pending = conversation.pending
-        let latest = conversation.turns.last
         let headerTopMargin = LioGlassMetrics.portrait + LioGlassMetrics.headerBottomSpacing
         return ScrollViewReader { scroll in
             VStack(spacing: 0) {
@@ -2033,7 +2033,7 @@ public struct LioHome<MenuContent: View>: View {
                             }
                         }
                     )
-                    .onChange(of: latest?.id) { _, nextID in
+                    .onChange(of: conversation.latestTurnID) { _, nextID in
                         guard nextID != nil else { return }
                         if scrollFollowState.shouldAutoScroll {
                             scrollThrottle.request(immediate: true) {
@@ -2045,17 +2045,13 @@ public struct LioHome<MenuContent: View>: View {
                             scrollFollowState.receiveNewTurn()
                         }
                     }
-                    .onChange(of: latest?.answer) { _, nextAnswer in
-                        if scrollFollowState.shouldAutoScroll,
-                           let pending, let latest, latest.id == pending.id {
-                            followReply(latest, scroll: scroll, immediate: false)
-                        } else if let nextAnswer, !nextAnswer.isEmpty, !scrollFollowState.isFollowing {
-                            scrollFollowState.receiveStreamingChunk()
+                    .onChange(of: conversation.latestTurnStatus) { _, status in
+                        if status == .finished, let latest = conversation.turns.last, latest.answer.isEmpty {
+                            timing.mark(.finished, latest.id)
                         }
-                    }
-                    .onChange(of: latest?.status) { _, status in
-                        if status == .finished, let latest, latest.answer.isEmpty { timing.mark(.finished, latest.id) }
-                        if scrollFollowState.isFollowing, status == .finished, let latest { followReply(latest, scroll: scroll, immediate: true) }
+                        if scrollFollowState.isFollowing, status == .finished, let latest = conversation.turns.last {
+                            followReply(latest, scroll: scroll, immediate: true)
+                        }
                     }
                     .onChange(of: jumpRequest) { _, _ in
                         scrollFollowState.jumpToBottom()
@@ -2110,7 +2106,7 @@ public struct LioHome<MenuContent: View>: View {
     private var canRecoverBlank: Bool {
         guard let chatID, let session, session.available, boundRuntime == session.revision,
               chatLibrary?.continuity?.isUnsentBlank(chatID) == true else { return false }
-        return canRespondToChat && conversation.turns.isEmpty && tab == .chat
+        return canRespondToChat && !conversation.hasTurns
             && chatLibrary?.continuity?.positionIssue == nil && toolsSessionIsCurrent()
     }
 
@@ -2264,18 +2260,17 @@ public struct LioHome<MenuContent: View>: View {
         ZStack(alignment: .top) {
             ZStack {
                 if motionPortraitEnabled {
-                    LioMotionPortraitView(
-                        state: motionPortraitState,
-                        size: LioGlassMetrics.portrait,
+                    LioChatHeaderPortraitSlot(
+                        conversation: conversation,
+                        router: router,
                         controller: motionPortraitController,
+                        composerState: composerState,
                         isSceneActive: scenePhase == .active,
                         settingsOpen: settingsOpen,
                         sessionSuspended: motionPortraitSuspended,
-                        isChatTabVisible: tab == .chat,
                         enabled: motionPortraitEnabled,
                         isOccluded: motionPortraitSheetOccluded,
-                        canListen: motionPortraitCanListen,
-                        composerState: composerState
+                        canListen: motionPortraitCanListen
                     )
                 } else {
                     lioLaunchPortrait(redesigned: redesignLaunch)
@@ -2560,7 +2555,7 @@ public struct LioHome<MenuContent: View>: View {
         )
     }
 
-    private func syncComposerTripState() {
+    private func syncComposerTripState() async {
         contextChipStore.syncAccount(to: currentComposerAccountID)
         let journeyHasTrip = currentJourneyStore?.visibleSnapshot?.journey != nil
         guard let tripHomeStore else {
@@ -2568,7 +2563,7 @@ public struct LioHome<MenuContent: View>: View {
             return
         }
         guard tripHomeStore.current, tripHomeModel.storeID == tripHomeStore.id else { return }
-        tripHomeModel.reload()
+        await tripHomeModel.reloadAsync()
         let ended = tripHomeModel.endedPlanIDs
         let activePlans = tripHomePlans.filter { !ended.contains($0.tripID) }
         contextChipStore.syncTripState(
@@ -2577,8 +2572,8 @@ public struct LioHome<MenuContent: View>: View {
         )
     }
 
-    /// The Ask Lio composer (2026-12-07): hosted in an independent `LioComposerView` so `@State draft`
-    /// and `@FocusState typing` never invalidate `LioHome.body` or background tabs on each keystroke.
+    /// The Ask Lio composer (2026-12-07): hosted in an independent `LioComposerView` + `LioComposerInputRow`
+    /// so `@State draft` and `@FocusState typing` never invalidate `LioHome.body`, history rows, or navigation.
     private var composer: some View {
         let owner = conversation
         let activeAccountID = currentComposerAccountID
@@ -2597,14 +2592,14 @@ public struct LioHome<MenuContent: View>: View {
             contextChipStore: contextChipStore,
             focusController: focusController,
             scrollFollowState: scrollFollowState,
+            router: router,
             language: language,
             activeAccountID: activeAccountID,
             selectedBlank: selectedBlank,
             hasPending: conversation.pending != nil,
-            hasMessages: !conversation.turns.isEmpty,
+            hasMessages: conversation.hasTurns,
             settingsOpen: settingsOpen,
             allowsAIProcessing: consent.allowsAIProcessing,
-            isChatTab: tab == .chat,
             tripSyncKey: tripSyncKey,
             routableTools: { chatRoutableTools },
             onDraftChange: { value in
@@ -2621,7 +2616,7 @@ public struct LioHome<MenuContent: View>: View {
                 }
             },
             onJumpToLatest: { jumpRequest += 1 },
-            onSyncTripState: { syncComposerTripState() }
+            onSyncTripState: { await syncComposerTripState() }
         )
     }
 
@@ -2776,7 +2771,7 @@ public struct LioHome<MenuContent: View>: View {
             entering: entranceMask(for: turn.id),
             bodyCompleted: completedBodies.contains(turn.id),
             isPaused: conversation.pausedIDs.contains(turn.id),
-            presentationActive: !settingsOpen && tab == .chat,
+            presentationActive: !settingsOpen,
             isSceneActive: scenePhase == .active,
             sessionRevision: session?.revision,
             conversationToken: ObjectIdentifier(conversation),
@@ -3442,19 +3437,197 @@ private struct LioAttachmentsDismissScrim: View {
     }
 }
 
-/// Independent Ask Lio composer owning `@State draft` and `@FocusState typing` so keystrokes
-/// never invalidate `LioHome.body`, chat history bubbles, or background tabs.
-struct LioComposerView: View {
-    private struct FocusAskedKey: Equatable {
-        let requested: Bool
-        let isChatTab: Bool
-        let active: Bool
+/// Zero-UI leaf observer isolating `router.tab` side effects (leaving Chat, dismissing keyboard,
+/// journey reads, launch-motion skip) so switching tabs via the floating capsule causes zero
+/// `LioHome.body` recomputation.
+private struct LioRouterSideEffectsBridge: View {
+    private struct JourneyReadKey: Equatable {
+        let shown: Bool
+        let session: UUID?
     }
 
+    let router: LioRouter
+    let redesignLaunch: Bool
+    let sessionRevision: UUID?
+    let journeyClient: LioJourneyClient?
+    let journeySource: LioJourneySource
+    let onLeaveChat: @MainActor () -> Void
+    let onTabChanged: @MainActor () -> Void
+
+    var body: some View {
+        let currentTab = router.tab
+        let _ = LioLaunchMotion.skipOutsideChat(enabled: redesignLaunch, tab: currentTab)
+        let journeyKey = JourneyReadKey(shown: currentTab.readsJourney, session: sessionRevision)
+        Color.clear
+            .frame(width: 0, height: 0)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+            .onChange(of: currentTab) { _, selection in
+                if selection != .chat {
+                    onLeaveChat()
+                }
+                onTabChanged()
+            }
+            .task(id: journeyKey) {
+                guard let journeyClient, journeyKey.shown else { return }
+                await journeySource.refresh(client: journeyClient, session: journeyKey.session)
+            }
+    }
+}
+
+/// Zero-UI leaf observer isolating `serverTripsRead` on the Trips tab so `LioHome.body` never observes `router.tab`.
+private struct LioServerTripsReadBridge: View {
+    private struct ReadKey: Equatable {
+        let shown: Bool
+        let session: UUID?
+        let revision: Int
+        let local: [String]
+        let chatTrips: [String]
+    }
+
+    let router: LioRouter
+    let enabled: Bool
+    let sessionRevision: UUID?
+    let revision: Int
+    let localIDs: [String]
+    let chatTripIDs: [String]
+    let library: LioTripLibrary?
+    let serverTripPlans: LioServerTripPlans
+
+    var body: some View {
+        let key = ReadKey(
+            shown: router.tab == .trips,
+            session: sessionRevision,
+            revision: revision,
+            local: localIDs,
+            chatTrips: chatTripIDs
+        )
+        Color.clear
+            .frame(width: 0, height: 0)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+            .task(id: key) {
+                guard enabled, key.shown else { return }
+                await serverTripPlans.refresh(
+                    library: library,
+                    localIDs: Set(key.local),
+                    recent: key.chatTrips,
+                    revision: key.revision,
+                    owner: key.session
+                )
+            }
+    }
+}
+
+/// Isolated leaf view hosting `LioMotionPortraitView` so `LioHome.body` observes neither
+/// `conversation.motionPortraitServerState` nor `router.tab`.
+private struct LioChatHeaderPortraitSlot: View {
+    let conversation: LioConversation
+    let router: LioRouter
+    let controller: LioMotionPortraitController
+    let composerState: LioComposerDraftState
+    let isSceneActive: Bool
+    let settingsOpen: Bool
+    let sessionSuspended: Bool
+    let enabled: Bool
+    let isOccluded: Bool
+    let canListen: Bool
+
+    var body: some View {
+        LioMotionPortraitView(
+            state: conversation.motionPortraitServerState,
+            size: LioGlassMetrics.portrait,
+            controller: controller,
+            isSceneActive: isSceneActive,
+            settingsOpen: settingsOpen,
+            sessionSuspended: sessionSuspended,
+            isChatTabVisible: router.tab == .chat,
+            enabled: enabled,
+            isOccluded: isOccluded,
+            canListen: canListen,
+            composerState: composerState
+        )
+    }
+}
+
+/// Isolated historical message list observing ONLY `conversation.stableTurns` (zero observation of
+/// `LioComposerDraftState`, `conversation.liveTurnStore`, or `router.tab`).
+/// Keystrokes and batched streaming updates on the trailing turn emit ZERO invalidations here.
+private struct LioChatHistoryListView<OpeningContent: View, EarlierContent: View>: View {
+    let conversation: LioConversation
+    let tripZoomNamespace: Namespace.ID
+    let router: LioTurnActionRouter
+    let chatPlaceAdder: @MainActor @Sendable (LioPlace) -> LioPlaceTripAdd
+    let makeRowProps: (LioTurn) -> LioTurnRowProps
+    let openingContent: () -> OpeningContent
+    let earlierContent: () -> EarlierContent
+
+    var body: some View {
+        let displayedTurns = conversation.hasMidListLiveTurn ? conversation.turns : conversation.stableTurns
+        ForEach(displayedTurns) { turn in
+            LioTurnRow(
+                props: makeRowProps(turn),
+                tripZoomNamespace: tripZoomNamespace,
+                router: router,
+                chatPlaceAdder: chatPlaceAdder,
+                openingContent: openingContent,
+                earlierContent: earlierContent
+            )
+            .equatable()
+        }
+    }
+}
+
+/// Isolated live-streaming tail bubble observing ONLY `conversation.liveTurnStore` so ~40ms batched
+/// streaming chunks invalidate ONLY this single bubble without touching historical rows or `LioHome.body`.
+private struct LioLiveStreamingBubbleView<OpeningContent: View, EarlierContent: View>: View {
+    let conversation: LioConversation
+    let liveTurnStore: LioLiveStreamingTurnStore
+    let tripZoomNamespace: Namespace.ID
+    let router: LioTurnActionRouter
+    let chatPlaceAdder: @MainActor @Sendable (LioPlace) -> LioPlaceTripAdd
+    @Binding var scrollFollowState: LioScrollFollowState
+    let makeRowProps: (LioTurn) -> LioTurnRowProps
+    let openingContent: () -> OpeningContent
+    let earlierContent: () -> EarlierContent
+    let onFollowStreaming: @MainActor (LioTurn) -> Void
+
+    var body: some View {
+        let liveTurn = conversation.hasMidListLiveTurn ? nil : liveTurnStore.turn
+        let revision = liveTurnStore.revision
+        Group {
+            if let liveTurn {
+                LioTurnRow(
+                    props: makeRowProps(liveTurn),
+                    tripZoomNamespace: tripZoomNamespace,
+                    router: router,
+                    chatPlaceAdder: chatPlaceAdder,
+                    openingContent: openingContent,
+                    earlierContent: earlierContent
+                )
+                .equatable()
+            }
+        }
+        .onChange(of: revision) { _, _ in
+            guard let live = liveTurnStore.turn, !live.answer.isEmpty else { return }
+            if scrollFollowState.shouldAutoScroll {
+                onFollowStreaming(live)
+            } else if !scrollFollowState.isFollowing {
+                scrollFollowState.receiveStreamingChunk()
+            }
+        }
+    }
+}
+
+/// Independent Ask Lio composer delegating `@State draft` and `@FocusState typing` into the inner
+/// `LioComposerInputRow` leaf so every keystroke invalidates ONLY the text field + send button,
+/// leaving `LioV4FocusBarView`, `LioScrollToBottomPill`, `LioHome.body`, history rows, and navigation untouched.
+struct LioComposerView: View {
     let state: LioComposerDraftState
     let contextChipStore: LioComposerContextChipStore
     let focusController: LioV4FocusController
     let scrollFollowState: LioScrollFollowState
+    let router: LioRouter
     let language: LioLanguage
     let activeAccountID: String?
     let selectedBlank: Bool
@@ -3462,72 +3635,21 @@ struct LioComposerView: View {
     let hasMessages: Bool
     let settingsOpen: Bool
     let allowsAIProcessing: Bool
-    let isChatTab: Bool
     let tripSyncKey: LioComposerTripSyncKey
     let routableTools: @MainActor () -> Set<LioTool>
     let onDraftChange: @MainActor (String) -> Void
     let onSend: @MainActor (String) -> Bool
     let onOpenTool: @MainActor (LioTool) -> Void
     let onJumpToLatest: @MainActor () -> Void
-    let onSyncTripState: @MainActor () -> Void
+    let onSyncTripState: @MainActor () async -> Void
 
-    @State private var draft: String
-    @FocusState private var typing: Bool
-    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.verticalSizeClass) private var verticalSize
     @Environment(\.lioHaptics) private var haptics
 
-    init(
-        state: LioComposerDraftState,
-        contextChipStore: LioComposerContextChipStore,
-        focusController: LioV4FocusController,
-        scrollFollowState: LioScrollFollowState,
-        language: LioLanguage,
-        activeAccountID: String?,
-        selectedBlank: Bool,
-        hasPending: Bool,
-        hasMessages: Bool,
-        settingsOpen: Bool,
-        allowsAIProcessing: Bool,
-        isChatTab: Bool,
-        tripSyncKey: LioComposerTripSyncKey,
-        routableTools: @escaping @MainActor () -> Set<LioTool>,
-        onDraftChange: @escaping @MainActor (String) -> Void,
-        onSend: @escaping @MainActor (String) -> Bool,
-        onOpenTool: @escaping @MainActor (LioTool) -> Void,
-        onJumpToLatest: @escaping @MainActor () -> Void,
-        onSyncTripState: @escaping @MainActor () -> Void
-    ) {
-        self.state = state
-        self.contextChipStore = contextChipStore
-        self.focusController = focusController
-        self.scrollFollowState = scrollFollowState
-        self.language = language
-        self.activeAccountID = activeAccountID
-        self.selectedBlank = selectedBlank
-        self.hasPending = hasPending
-        self.hasMessages = hasMessages
-        self.settingsOpen = settingsOpen
-        self.allowsAIProcessing = allowsAIProcessing
-        self.isChatTab = isChatTab
-        self.tripSyncKey = tripSyncKey
-        self.routableTools = routableTools
-        self.onDraftChange = onDraftChange
-        self.onSend = onSend
-        self.onOpenTool = onOpenTool
-        self.onJumpToLatest = onJumpToLatest
-        self.onSyncTripState = onSyncTripState
-        _draft = State(initialValue: state.currentText)
-    }
-
     var body: some View {
         let visibleChip = contextChipStore.visibleChip(forAccountID: activeAccountID)
-        let placeholder = language.text("Ask Lio…", "问 Lio…")
-        let empty = draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        let canSend = !selectedBlank && !empty && !hasPending && !settingsOpen && allowsAIProcessing
         let showsAttachments = state.showsAttachments
         let showsJump = !showsAttachments && scrollFollowState.showsPill(hasMessages: hasMessages)
         let sendAnimation = LioTheme.Motion.animation(.spring(response: 0.28, dampingFraction: 0.72), reduceMotion: reduceMotion)
@@ -3540,64 +3662,19 @@ struct LioComposerView: View {
                 }
                 .transition(.opacity)
             }
-            HStack(alignment: .bottom, spacing: 0) {
-                composerAttachmentButton(showsAttachments: showsAttachments)
-                TextField(placeholder, text: Binding(get: { draft }, set: { next in
-                    draft = next
-                    state.syncFromComposer(next)
-                    onDraftChange(next)
-                }),
-                          prompt: Text(placeholder).foregroundStyle(LioGlassPalette.muted), axis: .vertical)
-                    .font(.body)
-                    .foregroundStyle(LioTheme.ink)
-                    .tint(LioGlassPalette.selected)
-                    // Scroll longer drafts inside the field when the keyboard leaves little vertical space.
-                    .lineLimit(1...(typing && (dynamicTypeSize.isAccessibilitySize || verticalSize == .compact) ? 2 : 5))
-                    .padding(.vertical, 8)
-                    .frame(minHeight: 44)
-                    .padding(.leading, 4)
-                    .padding(.trailing, 4)
-                    .contentShape(Rectangle())
-                    .focused($typing)
-                    .task(id: FocusAskedKey(requested: state.focusesAskedDraft, isChatTab: isChatTab, active: scenePhase == .active)) {
-                        guard state.focusesAskedDraft, isChatTab, scenePhase == .active else { return }
-                        await Task.yield()
-                        guard !Task.isCancelled, isChatTab, scenePhase == .active else { return }
-                        typing = true
-                        state.focusesAskedDraft = false
-                    }
-                    .accessibilityIdentifier("lio.composer")
-                if empty {
-                    keyboardButton
-                } else {
-                    Button {
-                        let outgoing = contextChipStore.composedMessage(
-                            draft: draft,
-                            language: language,
-                            currentAccountID: activeAccountID
-                        )
-                        if onSend(outgoing) {
-                            draft = ""
-                            state.syncFromComposer("")
-                            typing = false
-                            state.setFocused(false)
-                        }
-                    } label: {
-                        composerRing(filled: canSend, vermilion: canSend) {
-                            composerSendSymbol(canSend: canSend)
-                        }
-                    }
-                    .disabled(!canSend)
-                    .buttonStyle(ComposerSendStyle())
-                    .animation(sendAnimation, value: canSend)
-                    .accessibilityLabel(language.text("Send", "发送"))
-                    .accessibilityIdentifier("lio.send")
-                }
-            }
-            .padding(.horizontal, LioGlassMetrics.ringInset - 22)
-            .padding(.vertical, (LioGlassMetrics.composerHeight - 44) / 2)
-            .lioFloatingSurface(RoundedRectangle(cornerRadius: LioGlassMetrics.composerHeight / 2, style: .continuous),
-                                style: .clear)
+            LioComposerInputRow(
+                state: state,
+                contextChipStore: contextChipStore,
+                router: router,
+                language: language,
+                activeAccountID: activeAccountID,
+                selectedBlank: selectedBlank,
+                hasPending: hasPending,
+                settingsOpen: settingsOpen,
+                allowsAIProcessing: allowsAIProcessing,
+                onDraftChange: onDraftChange,
+                onSend: onSend
+            )
         }
         .overlay(alignment: .topLeading) {
             if showsAttachments {
@@ -3617,53 +3694,12 @@ struct LioComposerView: View {
             }
         }
         .lioFloatingGroup()
-        .onChange(of: state.externalTextRevision, initial: true) { _, _ in
-            if !draft.utf8.elementsEqual(state.currentText.utf8) {
-                draft = state.currentText
-            }
-        }
-        .onAppear {
-            if !draft.utf8.elementsEqual(state.currentText.utf8) {
-                draft = state.currentText
-            }
-        }
-        .onChange(of: state.focusRequest) { _, _ in
-            typing = true
-        }
-        .onChange(of: state.dismissFocusRequest) { _, _ in
-            typing = false
-        }
-        .onChange(of: canSend) { wasReady, isReady in
-            if !wasReady && isReady && !reduceMotion {
-                state.bumpSendBounce()
-            }
-        }
         .onChange(of: activeAccountID, initial: true) { _, next in
             contextChipStore.syncAccount(to: next)
             focusController.syncAccount(to: next)
         }
-        .onChange(of: typing) { _, isTyping in
-            state.setFocused(isTyping && isChatTab && !settingsOpen && scenePhase == .active)
-            if isTyping && state.showsAttachments {
-                withAnimation(sendAnimation) { state.showsAttachments = false }
-            }
-        }
-        .onChange(of: settingsOpen) { _, open in
-            if open && state.showsAttachments { state.showsAttachments = false }
-            state.setFocused(!open && typing && isChatTab && scenePhase == .active)
-        }
-        .onChange(of: isChatTab) { _, onChat in
-            if !onChat && state.showsAttachments { state.showsAttachments = false }
-            state.setFocused(onChat && typing && !settingsOpen && scenePhase == .active)
-        }
-        .onChange(of: scenePhase) { _, phase in
-            state.setFocused(phase == .active && typing && isChatTab && !settingsOpen)
-        }
-        .onDisappear {
-            state.setFocused(false)
-        }
         .task(id: tripSyncKey) {
-            onSyncTripState()
+            await onSyncTripState()
         }
         .overlay(alignment: .topTrailing) {
             if showsJump {
@@ -3688,84 +3724,13 @@ struct LioComposerView: View {
         .frame(maxWidth: LioGlassMetrics.maxBarWidth)
         .padding(.horizontal, LioGlassMetrics.edge)
         .padding(.top, LioTheme.Spacing.xs)
-        // The chat is always a tab: the band its tab reserves already ends 12pt above the floating bar.
-        .padding(.bottom, typing ? LioTheme.Spacing.xs : 0)
         .frame(maxWidth: .infinity)
     }
 
-    // The unfilled ring denotes disabled. PlainButtonStyle also dims the arrow against the glass.
-    private struct ComposerSendStyle: ButtonStyle {
-        func makeBody(configuration: Configuration) -> some View {
-            configuration.label.opacity(configuration.isPressed ? 0.8 : 1)
-        }
-    }
-
-    /// A 31pt thin ring (or a filled vermilion circle for Send) inside a 44pt touch target.
-    private func composerRing<Content: View>(filled: Bool = false,
-                                            vermilion: Bool = false,
-                                            activeTint: Bool = false,
-                                            @ViewBuilder content: () -> Content) -> some View {
-        let fill: Color = if filled {
-            vermilion ? LioTheme.vermilion : LioGlassPalette.selected
-        } else if activeTint {
-            LioGlassPalette.ringActive
-        } else {
-            .clear
-        }
-        return content()
-            .frame(width: LioGlassMetrics.ring, height: LioGlassMetrics.ring)
-            .background {
-                Circle().fill(fill)
-            }
-            .overlay {
-                Circle().stroke(LioGlassPalette.ring, lineWidth: LioGlassMetrics.ringLine)
-                    .opacity(filled || activeTint ? 0 : 1)
-            }
-            .frame(width: 44, height: 44)
-            .contentShape(Rectangle())
-    }
-
-    @ViewBuilder
-    private func composerSendSymbol(canSend: Bool) -> some View {
-        let icon = Image(systemName: "arrow.up")
-            .font(.system(size: 15, weight: .semibold))
-            .foregroundStyle(canSend ? LioTheme.onVermilion : LioGlassPalette.muted)
-        if reduceMotion {
-            icon
-        } else {
-            icon.symbolEffect(.bounce, value: state.sendBounceCount)
-        }
-    }
-
-    @ViewBuilder
-    private func composerAttachmentButton(showsAttachments: Bool) -> some View {
-        let toggleAnimation = LioTheme.Motion.animation(.spring(response: 0.28, dampingFraction: 0.76), reduceMotion: reduceMotion)
-        Button {
-            haptics.play(.selection)
-            typing = false
-            withAnimation(toggleAnimation) {
-                state.showsAttachments.toggle()
-            }
-        } label: {
-            composerRing(activeTint: showsAttachments) {
-                Image(systemName: "plus")
-                    .font(.system(size: 15, weight: .medium))
-                    .foregroundStyle(LioGlassPalette.ink)
-                    .rotationEffect(.degrees(showsAttachments && !reduceMotion ? 45 : 0))
-            }
-        }
-        .buttonStyle(.plain)
-        .disabled(!allowsAIProcessing || settingsOpen)
-        .accessibilityLabel(language.text("Quick actions", "快捷操作"))
-        .accessibilityValue(showsAttachments ? language.text("Expanded", "已展开") : language.text("Collapsed", "已收起"))
-        .accessibilityIdentifier("lio.chat.attachments")
-    }
-
     private func setDraftFromMenu(_ text: String) {
-        draft = text
-        state.syncFromComposer(text)
+        state.setProgrammaticDraft(text)
         onDraftChange(text)
-        typing = true
+        state.requestFocus()
     }
 
     private var composerMenuItems: [(id: String, title: String, symbol: String, action: () -> Void)] {
@@ -3883,6 +3848,243 @@ struct LioComposerView: View {
                         .accessibilityHidden(true)
                 }
         }
+    }
+}
+
+/// Tight leaf view owning `@State draft` and `@FocusState typing` so interactive keystrokes
+/// invalidate ONLY the text field and trailing send/keyboard button.
+private struct LioComposerInputRow: View {
+    private struct FocusAskedKey: Equatable {
+        let requested: Bool
+        let isChatTab: Bool
+        let active: Bool
+    }
+
+    let state: LioComposerDraftState
+    let contextChipStore: LioComposerContextChipStore
+    let router: LioRouter
+    let language: LioLanguage
+    let activeAccountID: String?
+    let selectedBlank: Bool
+    let hasPending: Bool
+    let settingsOpen: Bool
+    let allowsAIProcessing: Bool
+    let onDraftChange: @MainActor (String) -> Void
+    let onSend: @MainActor (String) -> Bool
+
+    @State private var draft: String
+    @FocusState private var typing: Bool
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.verticalSizeClass) private var verticalSize
+    @Environment(\.lioHaptics) private var haptics
+
+    init(
+        state: LioComposerDraftState,
+        contextChipStore: LioComposerContextChipStore,
+        router: LioRouter,
+        language: LioLanguage,
+        activeAccountID: String?,
+        selectedBlank: Bool,
+        hasPending: Bool,
+        settingsOpen: Bool,
+        allowsAIProcessing: Bool,
+        onDraftChange: @escaping @MainActor (String) -> Void,
+        onSend: @escaping @MainActor (String) -> Bool
+    ) {
+        self.state = state
+        self.contextChipStore = contextChipStore
+        self.router = router
+        self.language = language
+        self.activeAccountID = activeAccountID
+        self.selectedBlank = selectedBlank
+        self.hasPending = hasPending
+        self.settingsOpen = settingsOpen
+        self.allowsAIProcessing = allowsAIProcessing
+        self.onDraftChange = onDraftChange
+        self.onSend = onSend
+        _draft = State(initialValue: state.currentText)
+    }
+
+    private var isChatTab: Bool { router.tab == .chat }
+
+    var body: some View {
+        let placeholder = language.text("Ask Lio…", "问 Lio…")
+        let empty = draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let canSend = !selectedBlank && !empty && !hasPending && !settingsOpen && allowsAIProcessing
+        let showsAttachments = state.showsAttachments
+        let sendAnimation = LioTheme.Motion.animation(.spring(response: 0.28, dampingFraction: 0.72), reduceMotion: reduceMotion)
+
+        HStack(alignment: .bottom, spacing: 0) {
+            composerAttachmentButton(showsAttachments: showsAttachments)
+            TextField(placeholder, text: Binding(get: { draft }, set: { next in
+                draft = next
+                state.syncFromComposer(next)
+                onDraftChange(next)
+            }),
+                      prompt: Text(placeholder).foregroundStyle(LioGlassPalette.muted), axis: .vertical)
+                .font(.body)
+                .foregroundStyle(LioTheme.ink)
+                .tint(LioGlassPalette.selected)
+                // Scroll longer drafts inside the field when the keyboard leaves little vertical space.
+                .lineLimit(1...(typing && (dynamicTypeSize.isAccessibilitySize || verticalSize == .compact) ? 2 : 5))
+                .padding(.vertical, 8)
+                .frame(minHeight: 44)
+                .padding(.leading, 4)
+                .padding(.trailing, 4)
+                .contentShape(Rectangle())
+                .focused($typing)
+                .task(id: FocusAskedKey(requested: state.focusesAskedDraft, isChatTab: isChatTab, active: scenePhase == .active)) {
+                    guard state.focusesAskedDraft, isChatTab, scenePhase == .active else { return }
+                    await Task.yield()
+                    guard !Task.isCancelled, isChatTab, scenePhase == .active else { return }
+                    typing = true
+                    state.focusesAskedDraft = false
+                }
+                .accessibilityIdentifier("lio.composer")
+            if empty {
+                keyboardButton
+            } else {
+                Button {
+                    let outgoing = contextChipStore.composedMessage(
+                        draft: draft,
+                        language: language,
+                        currentAccountID: activeAccountID
+                    )
+                    if onSend(outgoing) {
+                        draft = ""
+                        state.syncFromComposer("")
+                        typing = false
+                        state.setFocused(false)
+                    }
+                } label: {
+                    composerRing(filled: canSend, vermilion: canSend) {
+                        composerSendSymbol(canSend: canSend)
+                    }
+                }
+                .disabled(!canSend)
+                .buttonStyle(ComposerSendStyle())
+                .animation(sendAnimation, value: canSend)
+                .accessibilityLabel(language.text("Send", "发送"))
+                .accessibilityIdentifier("lio.send")
+            }
+        }
+        .padding(.horizontal, LioGlassMetrics.ringInset - 22)
+        .padding(.vertical, (LioGlassMetrics.composerHeight - 44) / 2)
+        .lioFloatingSurface(RoundedRectangle(cornerRadius: LioGlassMetrics.composerHeight / 2, style: .continuous),
+                            style: .clear)
+        // The chat is always a tab: the band its tab reserves already ends 12pt above the floating bar.
+        .padding(.bottom, typing ? LioTheme.Spacing.xs : 0)
+        .onChange(of: state.externalTextRevision, initial: true) { _, _ in
+            if !draft.utf8.elementsEqual(state.currentText.utf8) {
+                draft = state.currentText
+            }
+        }
+        .onAppear {
+            if !draft.utf8.elementsEqual(state.currentText.utf8) {
+                draft = state.currentText
+            }
+        }
+        .onChange(of: state.focusRequest) { _, _ in
+            typing = true
+        }
+        .onChange(of: state.dismissFocusRequest) { _, _ in
+            typing = false
+        }
+        .onChange(of: canSend) { wasReady, isReady in
+            if !wasReady && isReady && !reduceMotion {
+                state.bumpSendBounce()
+            }
+        }
+        .onChange(of: typing) { _, isTyping in
+            state.setFocused(isTyping && isChatTab && !settingsOpen && scenePhase == .active)
+            if isTyping && state.showsAttachments {
+                withAnimation(sendAnimation) { state.showsAttachments = false }
+            }
+        }
+        .onChange(of: settingsOpen) { _, open in
+            if open && state.showsAttachments { state.showsAttachments = false }
+            state.setFocused(!open && typing && isChatTab && scenePhase == .active)
+        }
+        .onChange(of: isChatTab) { _, onChat in
+            if !onChat && state.showsAttachments { state.showsAttachments = false }
+            state.setFocused(onChat && typing && !settingsOpen && scenePhase == .active)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            state.setFocused(phase == .active && typing && isChatTab && !settingsOpen)
+        }
+        .onDisappear {
+            state.setFocused(false)
+        }
+    }
+
+    // The unfilled ring denotes disabled. PlainButtonStyle also dims the arrow against the glass.
+    private struct ComposerSendStyle: ButtonStyle {
+        func makeBody(configuration: Configuration) -> some View {
+            configuration.label.opacity(configuration.isPressed ? 0.8 : 1)
+        }
+    }
+
+    /// A 31pt thin ring (or a filled vermilion circle for Send) inside a 44pt touch target.
+    private func composerRing<Content: View>(filled: Bool = false,
+                                            vermilion: Bool = false,
+                                            activeTint: Bool = false,
+                                            @ViewBuilder content: () -> Content) -> some View {
+        let fill: Color = if filled {
+            vermilion ? LioTheme.vermilion : LioGlassPalette.selected
+        } else if activeTint {
+            LioGlassPalette.ringActive
+        } else {
+            .clear
+        }
+        return content()
+            .frame(width: LioGlassMetrics.ring, height: LioGlassMetrics.ring)
+            .background {
+                Circle().fill(fill)
+            }
+            .overlay {
+                Circle().stroke(LioGlassPalette.ring, lineWidth: LioGlassMetrics.ringLine)
+                    .opacity(filled || activeTint ? 0 : 1)
+            }
+            .frame(width: 44, height: 44)
+            .contentShape(Rectangle())
+    }
+
+    @ViewBuilder
+    private func composerSendSymbol(canSend: Bool) -> some View {
+        let icon = Image(systemName: "arrow.up")
+            .font(.system(size: 15, weight: .semibold))
+            .foregroundStyle(canSend ? LioTheme.onVermilion : LioGlassPalette.muted)
+        if reduceMotion {
+            icon
+        } else {
+            icon.symbolEffect(.bounce, value: state.sendBounceCount)
+        }
+    }
+
+    @ViewBuilder
+    private func composerAttachmentButton(showsAttachments: Bool) -> some View {
+        let toggleAnimation = LioTheme.Motion.animation(.spring(response: 0.28, dampingFraction: 0.76), reduceMotion: reduceMotion)
+        Button {
+            haptics.play(.selection)
+            typing = false
+            withAnimation(toggleAnimation) {
+                state.showsAttachments.toggle()
+            }
+        } label: {
+            composerRing(activeTint: showsAttachments) {
+                Image(systemName: "plus")
+                    .font(.system(size: 15, weight: .medium))
+                    .foregroundStyle(LioGlassPalette.ink)
+                    .rotationEffect(.degrees(showsAttachments && !reduceMotion ? 45 : 0))
+            }
+        }
+        .buttonStyle(.plain)
+        .disabled(!allowsAIProcessing || settingsOpen)
+        .accessibilityLabel(language.text("Quick actions", "快捷操作"))
+        .accessibilityValue(showsAttachments ? language.text("Expanded", "已展开") : language.text("Collapsed", "已收起"))
+        .accessibilityIdentifier("lio.chat.attachments")
     }
 
     private var keyboardButton: some View {

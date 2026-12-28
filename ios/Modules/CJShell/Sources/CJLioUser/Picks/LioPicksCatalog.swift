@@ -144,9 +144,28 @@ struct LioPicksCatalog: Sendable {
         }
     }
 
+    /// Cached per-category city list for the immutable bundled catalog so `LioToolsView.body`
+    /// and tab switches execute in O(1) instead of scanning all 474 places on every render.
+    private static let bundledCitiesByCategory: [LioPicksCategory: [LioStayFilter.City]] = {
+        let baseEntries = LioPlaceCatalog.current.entries
+        return Dictionary(uniqueKeysWithValues: LioPicksCategory.allCases.map { category in
+            (category, computeCities(in: baseEntries, for: category))
+        })
+    }()
+
     /// Cities that actually have matching entries for `category`, core 6 first.
     func cities(for category: LioPicksCategory) -> [LioStayFilter.City] {
-        let present = Set(base.entries.compactMap { entry -> String? in
+        if base.entries.count == LioPlaceCatalog.current.entries.count,
+           base.entries.first?.id == LioPlaceCatalog.current.entries.first?.id,
+           base.entries.last?.id == LioPlaceCatalog.current.entries.last?.id,
+           let cached = Self.bundledCitiesByCategory[category] {
+            return cached
+        }
+        return Self.computeCities(in: base.entries, for: category)
+    }
+
+    private static func computeCities(in entries: [LioPlaceCatalog.Entry], for category: LioPicksCategory) -> [LioStayFilter.City] {
+        let present = Set(entries.compactMap { entry -> String? in
             guard category.matches(entry.place.category) else { return nil }
             if entry.place.category == .hotel && entry.extras.acceptsForeigners == false {
                 return nil

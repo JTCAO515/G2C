@@ -157,18 +157,20 @@ public struct LioLiquidSegmentedControl<Item: Hashable & Identifiable>: View {
         } else {
             track
                 .background {
-                    shape
-                        .fill(
+                    ZStack {
+                        shape
+                            .fill(.ultraThinMaterial)
+                            .shadow(
+                                color: LioElevatedCardPalette.shadowColor(for: colorScheme).opacity(0.65),
+                                radius: LioLiquidSegmentedMetrics.trackShadowBlur,
+                                y: 2
+                            )
+                        shape.fill(
                             LioLiquidSegmentedPalette.color(
                                 LioLiquidSegmentedPalette.trackFill(for: colorScheme, reduceTransparency: false)
                             )
                         )
-                        .background(.ultraThinMaterial, in: shape)
-                        .shadow(
-                            color: LioElevatedCardPalette.shadowColor(for: colorScheme).opacity(0.65),
-                            radius: LioLiquidSegmentedMetrics.trackShadowBlur,
-                            y: 2
-                        )
+                    }
                 }
                 .overlay {
                     shape
@@ -227,15 +229,10 @@ public struct LioLiquidSegmentedControl<Item: Hashable & Identifiable>: View {
 
     @ViewBuilder
     private func activePill<S: InsettableShape>(shape: S) -> some View {
+        // Omit per-frame sliding shadow on the moving active capsule; rim border + fill carry elevation
+        // without triggering offscreen shadow rasterization during matchedGeometryEffect spring glides.
         let pill = shape
             .fill(activePillFill)
-            .shadow(
-                color: reduceTransparency
-                    ? .clear
-                    : LioElevatedCardPalette.shadowColor(for: colorScheme).opacity(colorScheme == .dark ? 0.35 : 0.85),
-                radius: LioLiquidSegmentedMetrics.pillShadowBlur,
-                y: 1
-            )
             .overlay {
                 shape
                     .strokeBorder(activePillBorder, lineWidth: LioLiquidSegmentedMetrics.rimWidth)

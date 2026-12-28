@@ -26,13 +26,21 @@ final class LioTimingLog {
     static let defaultsKey = "lio.timing.v1"
     static let capacity = 50
     private static let logger = Logger(subsystem: "space.go2china.lio", category: "timing")
+    private static let persistQueue = DispatchQueue(label: "space.go2china.lio.timing-log", qos: .utility)
+
+    private struct UncheckedDefaults: @unchecked Sendable {
+        let value: UserDefaults
+    }
 
     private let defaults: UserDefaults
+    private let persistAsynchronously: Bool
     private var open: [Data: (start: Date, entry: Entry)] = [:]
     private var unrecorded: [Data: Date] = [:]
+    private var cachedEntries: [Entry]?
 
-    init(defaults: UserDefaults = .standard) {
+    init(defaults: UserDefaults = .standard, persistAsynchronously: Bool = false) {
         self.defaults = defaults
+        self.persistAsynchronously = persistAsynchronously
     }
 
     func start(_ turn: Data, language: String, at now: Date = .now) {
@@ -68,13 +76,39 @@ final class LioTimingLog {
 
     /// Stored entries, oldest first.
     func entries() -> [Entry] {
-        guard let data = defaults.data(forKey: Self.defaultsKey) else { return [] }
-        return (try? JSONDecoder().decode([Entry].self, from: data)) ?? []
+        if let cachedEntries { return cachedEntries }
+        guard let data = defaults.data(forKey: Self.defaultsKey) else {
+            cachedEntries = []
+            return []
+        }
+        let decoded = (try? JSONDecoder().decode([Entry].self, from: data)) ?? []
+        cachedEntries = decoded
+        return decoded
+    }
+
+    /// Flushes any queued background writes (deterministic test helper).
+    func flushPendingWrites() async {
+        await withCheckedContinuation { continuation in
+            Self.persistQueue.async {
+                continuation.resume()
+            }
+        }
     }
 
     private func store(_ entry: Entry) {
         let kept = Array((entries() + [entry]).suffix(Self.capacity))
-        if let data = try? JSONEncoder().encode(kept) { defaults.set(data, forKey: Self.defaultsKey) }
+        cachedEntries = kept
+        if persistAsynchronously {
+            let box = UncheckedDefaults(value: defaults)
+            let key = Self.defaultsKey
+            Self.persistQueue.async {
+                if let data = try? JSONEncoder().encode(kept) {
+                    box.value.set(data, forKey: key)
+                }
+            }
+        } else if let data = try? JSONEncoder().encode(kept) {
+            defaults.set(data, forKey: Self.defaultsKey)
+        }
         Self.logger.info("""
             reply timing language=\(entry.language, privacy: .public) \
             indicator_ms=\(entry.indicatorMs ?? -1, privacy: .public) \

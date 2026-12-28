@@ -60,9 +60,14 @@ struct LioPicksGlassSegment<Item: Hashable & Identifiable>: View {
         } else {
             content
                 .background {
-                    shape
-                        .fill(trackFill)
-                        .background(.ultraThinMaterial, in: shape)
+                    // Attach the single shadow directly to the background shape (never the outer content)
+                    // so SwiftUI does not rasterize Material + child labels offscreen.
+                    ZStack {
+                        shape
+                            .fill(.ultraThinMaterial)
+                            .shadow(color: LioGlassPalette.shadow.opacity(0.6), radius: LioPicksSegmentMetrics.trackShadowBlur, y: 2)
+                        shape.fill(trackFill)
+                    }
                 }
                 .overlay {
                     shape
@@ -77,7 +82,6 @@ struct LioPicksGlassSegment<Item: Hashable & Identifiable>: View {
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
                 }
-                .shadow(color: LioGlassPalette.shadow.opacity(0.6), radius: LioPicksSegmentMetrics.trackShadowBlur, y: 2)
         }
     }
 
@@ -131,15 +135,11 @@ struct LioPicksGlassSegment<Item: Hashable & Identifiable>: View {
         let pill = shape
             .fill(fill)
             .overlay {
-                if reduceTransparency {
-                    shape.strokeBorder(LioGlassPalette.ring, lineWidth: 0.75)
-                }
+                shape.strokeBorder(
+                    reduceTransparency ? LioGlassPalette.ring : LioGlassPalette.rimTop.opacity(colorScheme == .dark ? 0.55 : 0.9),
+                    lineWidth: reduceTransparency ? 0.75 : 0.5
+                )
             }
-            .shadow(
-                color: reduceTransparency ? .clear : LioGlassPalette.shadow.opacity(colorScheme == .dark ? 0.35 : 0.9),
-                radius: LioPicksSegmentMetrics.pillShadowBlur,
-                y: 1
-            )
             .allowsHitTesting(false)
             .accessibilityHidden(true)
 
@@ -177,9 +177,18 @@ private struct LioPicksGlassCapsuleStyle: ViewModifier {
         } else {
             content
                 .background {
-                    Capsule()
-                        .fill(fill)
-                        .background(.ultraThinMaterial, in: Capsule())
+                    // Keep shadow strictly on the background Capsule shape (never outside content)
+                    // to prevent offscreen text/icon shadow rasterization across filter bars.
+                    ZStack {
+                        Capsule()
+                            .fill(.ultraThinMaterial)
+                            .shadow(
+                                color: reduceTransparency ? .clear : LioGlassPalette.shadow.opacity(active ? 0.65 : 0.45),
+                                radius: LioPicksSegmentMetrics.controlShadowBlur,
+                                y: 1.5
+                            )
+                        Capsule().fill(fill)
+                    }
                 }
                 .overlay {
                     Capsule()
@@ -195,11 +204,6 @@ private struct LioPicksGlassCapsuleStyle: ViewModifier {
                         )
                         .allowsHitTesting(false)
                 }
-                .shadow(
-                    color: LioGlassPalette.shadow.opacity(active ? 0.65 : 0.45),
-                    radius: LioPicksSegmentMetrics.controlShadowBlur,
-                    y: 1.5
-                )
         }
     }
 

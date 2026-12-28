@@ -101,6 +101,7 @@ struct LioPicksPilotEndToEndTests {
         return try JSONSerialization.data(withJSONObject: root, options: [.sortedKeys])
     }
 
+    #if os(macOS)
     private func requireExplicitG2CPython() throws -> String? {
         guard let configured = ProcessInfo.processInfo.environment["G2C_PYTHON"] else {
             return nil
@@ -164,6 +165,7 @@ struct LioPicksPilotEndToEndTests {
             throw LioPicksOverlayStore.Failure.invalidSignature
         }
     }
+    #endif
 
     private func assertHonestPilotCatalog(
         _ picks: LioPicksCatalog,
@@ -400,6 +402,7 @@ struct LioPicksPilotEndToEndTests {
         }
     }
 
+    #if os(macOS)
     /// Optional live subprocess roundtrip run strictly when `G2C_PYTHON` is explicitly set.
     /// Fails loudly (never falls back or skips) if `G2C_PYTHON` is invalid or lacks `cryptography`.
     @Test @MainActor func livePythonPackagerRoundTripWhenG2CPythonIsSet() async throws {
@@ -467,4 +470,5 @@ struct LioPicksPilotEndToEndTests {
         try assertHonestPilotCatalog(resolved, city: "shanghai", expectedRecommended: 13, expectedTotal: 32, asOf: now)
         try assertHonestPilotCatalog(resolved, city: "beijing", expectedRecommended: 21, expectedTotal: 49, asOf: now)
     }
+    #endif
 }

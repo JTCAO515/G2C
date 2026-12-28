@@ -5,6 +5,7 @@ struct LioLocalSupportDraftEditor: View {
     let language: LioLanguage
     @State private var draft: LocalSupportDraft
     @State private var editorText = ""
+    @Environment(\.scenePhase) private var scenePhase
 
     init(language: LioLanguage, storage: LocalSupportDraftStorage) {
         self.language = language
@@ -46,8 +47,14 @@ struct LioLocalSupportDraftEditor: View {
                 .foregroundStyle(LioTheme.inkSecondary)
         }
         .task {
-            draft.load()
+            await draft.loadAsync()
             editorText = draft.text
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { draft.flush() }
+        }
+        .onDisappear {
+            draft.flush()
         }
     }
 

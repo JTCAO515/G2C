@@ -287,6 +287,8 @@ final class LioTripHomeModel {
     /// The file exists but could not be read (for example the phone is locked): nothing is written until a read
     /// succeeds, so an empty screen never overwrites the saved trip (#1649 review P3-2).
     private var unread = false
+    /// Monotonic local-write generation so an in-flight off-main-actor `reloadAsync()` never clobbers a newer write.
+    @ObservationIgnored private var mutationGeneration: UInt64 = 0
 
     init(store: LioTripHomeStore?, initial: LioTripHomeStore.Snapshot = .init()) {
         self.store = store
@@ -316,7 +318,23 @@ final class LioTripHomeModel {
 
     func reload() {
         guard let store, store.current, let snapshot = try? store.load() else { return }
-        cached = snapshot
+        if cached != snapshot { cached = snapshot }
+        unread = false
+        saveFailed = false
+    }
+
+    /// Off-main-actor disk reload for SwiftUI `.task` / tab switches so reading `trip-home.json`
+    /// never blocks `@MainActor`. Fenced by `mutationGeneration` and `store.current` against stale overwrites.
+    func reloadAsync() async {
+        guard let store, store.current else { return }
+        let directory = store.directory
+        let startGeneration = mutationGeneration
+        let loaded: LioTripHomeStore.Snapshot? = await Task.detached(priority: .userInitiated) {
+            try? LioTripHomeStore.readFromDisk(in: directory)
+        }.value
+        guard !Task.isCancelled, store.current, mutationGeneration == startGeneration, let loaded else { return }
+        LioTravelProfileStore.shared.didReadTripHome(loaded, directory: directory)
+        if cached != loaded { cached = loaded }
         unread = false
         saveFailed = false
     }
@@ -404,6 +422,7 @@ final class LioTripHomeModel {
             }
         }
         saveFailed = false
+        mutationGeneration &+= 1
         cached = .init()
     }
 
@@ -438,6 +457,7 @@ final class LioTripHomeModel {
             }
         }
         saveFailed = false
+        mutationGeneration &+= 1
         cached = snapshot
         return true
     }

@@ -78,10 +78,14 @@ enum LioMotionPortraitState: String, CaseIterable, Sendable, Equatable {
         return serverState.resolvingListening(isComposerFocused: isComposerFocused, canListen: true)
     }
 
-    /// Idle stays on the crisp downsampled still frame; active phases (`.listening`, `.thinking`,
-    /// `.searching`, `.speaking`) animate video when playback guards permit.
+    /// Idle and listening stay on pre-decoded static frames (zero H.264 `AVPlayer` decoding while
+    /// idle or during keyboard typing/focus); active server phases (`.thinking`, `.searching`,
+    /// `.speaking`) animate video when playback guards permit.
     var playsVideo: Bool {
-        self != .idle
+        switch self {
+        case .idle, .listening: false
+        case .thinking, .searching, .speaking: true
+        }
     }
 
     /// Determines whether an existing muted video player may stay alive (warm/paused) rather than being released.
@@ -96,10 +100,9 @@ enum LioMotionPortraitState: String, CaseIterable, Sendable, Equatable {
     }
 
     /// Determines whether the single muted video player should actively play right now.
-    /// Switching tabs, leaving the screen, modal/pushed occlusion, or idling pause on the crisp
-    /// downsampled static still frame without destroying and recreating `AVPlayer`.
-    /// While typing with no active server turn, `.listening` animates; if a server turn is active
-    /// during typing, playback pauses on the still frame to keep dual streaming+typing thermal cost low.
+    /// Switching tabs, leaving the screen, modal/pushed occlusion, idling, composer focus (`.listening`),
+    /// or active typing (`isTyping == true`) strictly pause on crisp pre-decoded static frames without
+    /// running H.264 video decoding during input (WS-5 P0 fix for PR #3694 regression).
     static func shouldPlayVideo(
         state: LioMotionPortraitState = .thinking,
         enabled: Bool,
@@ -122,7 +125,7 @@ enum LioMotionPortraitState: String, CaseIterable, Sendable, Equatable {
           && isChatTabVisible
           && isOnScreen
           && !isOccluded
-          && (state == .listening || !isTyping)
+          && !isTyping
     }
 }
 
@@ -154,12 +157,14 @@ enum LioMotionPortraitMetrics {
         .easeInOut(duration: breathCycleDuration / 2).repeatForever(autoreverses: true)
     }
 
-    /// Active states (`.listening`, `.thinking`, `.searching`, `.speaking`) show the subtle breathing ring; `.idle` hides it.
+    /// Non-idle states show the subtle outer ring (`.listening` stays strictly static with zero animation;
+    /// `.thinking`, `.searching`, `.speaking` breathe only when not typing). `.idle` hides it.
     static func showsActiveRing(for state: LioMotionPortraitState) -> Bool {
-        state.playsVideo
+        state != .idle
     }
 
-    /// Breathing animation stops automatically under Reduce Motion, offscreen/tab-switch, sheet/navigation occlusion,
+    /// Breathing `repeatForever` animation is strictly forbidden during `.listening`, while typing
+    /// (`isTyping == true`), under Reduce Motion, offscreen/tab-switch, sheet/navigation occlusion,
     /// Settings, background, or session suspension.
     static func shouldAnimateBreathingRing(
         state: LioMotionPortraitState,
@@ -169,9 +174,11 @@ enum LioMotionPortraitMetrics {
         sessionSuspended: Bool,
         isChatTabVisible: Bool,
         isOnScreen: Bool,
-        isOccluded: Bool
+        isOccluded: Bool,
+        isTyping: Bool = false
     ) -> Bool {
-        showsActiveRing(for: state)
+        state.playsVideo
+            && !isTyping
             && !reduceMotion
             && isSceneActive
             && !settingsOpen
@@ -516,6 +523,38 @@ private enum LioMotionPortraitStillCache {
 
     private static var cgCaches: [LioMotionPortraitState: LioPortraitCGImageCache] = [:]
     private static var uiCache: [Key: UIImage] = [:]
+    private static var prewarmedBuckets: Set<Int> = []
+
+    /// Pre-decodes all 5 state stills and both static `.listening` frames off `@MainActor`
+    /// so composer focus and state switches perform zero synchronous disk reads or PNG decodes.
+    static func prewarm(pointSize: CGFloat, displayScale: CGFloat) async {
+        let scale = max(displayScale, 1)
+        let pixelSide = LioPortraitDownsampler.targetPixelSide(pointSize: pointSize, displayScale: scale)
+        let scaleTenths = Int((scale * 10).rounded())
+        let bucketHash = pixelSide * 100 + scaleTenths
+        let alreadyWarmedStills = prewarmedBuckets.contains(bucketHash)
+
+        async let listeningReady = LioListeningStaticFrameCache.prewarm(pointSize: pointSize, displayScale: scale)
+        if !alreadyWarmedStills {
+            let stillURLs: [(LioMotionPortraitState, URL)] = LioMotionPortraitState.allCases.compactMap { state in
+                state.stillURL.map { (state, $0) }
+            }
+            let decoded: [(LioMotionPortraitState, CGImage)] = await Task.detached(priority: .utility) {
+                stillURLs.compactMap { state, url in
+                    LioListeningStaticFrameDecoder.decodeStill(url: url, targetPixelSide: pixelSide).map { (state, $0) }
+                }
+            }.value
+            for (state, cgImage) in decoded {
+                let key = Key(state: state, pixelSide: pixelSide, scaleTenths: scaleTenths)
+                if uiCache.count >= 32 {
+                    uiCache.removeAll(keepingCapacity: true)
+                }
+                uiCache[key] = UIImage(cgImage: cgImage, scale: scale, orientation: .up)
+            }
+            prewarmedBuckets.insert(bucketHash)
+        }
+        _ = await listeningReady
+    }
 
     static func image(for state: LioMotionPortraitState, pointSize: CGFloat, displayScale: CGFloat) -> UIImage? {
         let scale = max(displayScale, 1)
@@ -620,9 +659,12 @@ struct LioMotionPortraitView: View {
     @State private var onScreen = false
     @State private var breathExpanded = false
     @State private var breathTask: Task<Void, Never>?
+    @State private var listeningMotion = LioListeningMicroMotionController()
+    @State private var prewarmRevision = 0
 
     private var effectiveIsTyping: Bool {
-        isTyping ?? (playback?.isTyping ?? false)
+        if let isTyping { return isTyping }
+        return (playback?.isTyping ?? false) || effectiveIsComposerFocused
     }
 
     private var effectiveIsOccluded: Bool {
@@ -640,6 +682,16 @@ struct LioMotionPortraitView: View {
         )
     }
 
+    private var isListeningMicroMotionActive: Bool {
+        effectiveState == .listening
+            && onScreen
+            && isSceneActive
+            && isChatTabVisible
+            && !settingsOpen
+            && !sessionSuspended
+            && !effectiveIsOccluded
+    }
+
     private var shouldAnimateBreathing: Bool {
         LioMotionPortraitMetrics.shouldAnimateBreathingRing(
             state: effectiveState,
@@ -649,7 +701,8 @@ struct LioMotionPortraitView: View {
             sessionSuspended: sessionSuspended,
             isChatTabVisible: isChatTabVisible,
             isOnScreen: onScreen,
-            isOccluded: effectiveIsOccluded
+            isOccluded: effectiveIsOccluded,
+            isTyping: effectiveIsTyping
         )
     }
 
@@ -714,23 +767,51 @@ struct LioMotionPortraitView: View {
             onScreen = true
             sync()
             syncBreathing(active: shouldAnimateBreathing)
+            syncListeningMotion()
         }
         .onDisappear {
             onScreen = false
             controller.pause()
             syncBreathing(active: false)
+            listeningMotion.reset()
         }
         .onChange(of: syncKey) { _, _ in
             sync()
+            syncListeningMotion()
         }
         .onChange(of: animateRing) { _, active in
             syncBreathing(active: active)
+        }
+        .task(id: displayScale) {
+            await LioMotionPortraitStillCache.prewarm(pointSize: size, displayScale: displayScale)
+            prewarmRevision &+= 1
         }
     }
 
     @ViewBuilder
     private func stillView(for targetState: LioMotionPortraitState) -> some View {
-        if let image = LioMotionPortraitStillCache.image(for: targetState, pointSize: size, displayScale: displayScale) {
+        let _ = prewarmRevision
+        if targetState == .listening {
+            let slot = listeningMotion.activeFrame
+            let image = LioListeningStaticFrameCache
+                .cachedPair(pointSize: size, displayScale: displayScale)?
+                .image(for: slot)
+                ?? LioMotionPortraitStillCache.image(for: .listening, pointSize: size, displayScale: displayScale)
+            Group {
+                if let image {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFill()
+                } else {
+                    LioHeadImage(size: size)
+                }
+            }
+            .offset(y: listeningMotion.isNodding ? LioListeningMicroMotionMetrics.nodOffsetY : 0)
+            .animation(
+                LioListeningMicroMotionMetrics.nodAnimation(reduceMotion: reduceMotion),
+                value: listeningMotion.isNodding
+            )
+        } else if let image = LioMotionPortraitStillCache.image(for: targetState, pointSize: size, displayScale: displayScale) {
             Image(uiImage: image)
                 .resizable()
                 .scaledToFill()
@@ -801,6 +882,14 @@ struct LioMotionPortraitView: View {
                 breathExpanded = true
             }
         }
+    }
+
+    private func syncListeningMotion() {
+        listeningMotion.updateListening(
+            active: isListeningMicroMotionActive,
+            reduceMotion: reduceMotion,
+            lastKeystrokeAt: { [composerState] in composerState?.lastKeystrokeInstant }
+        )
     }
 
     private func sync() {
