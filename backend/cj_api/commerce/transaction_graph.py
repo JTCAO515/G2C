@@ -56,6 +56,9 @@ _HOTEL_SUFFIX_RE = re.compile(
 )
 _PUNCT_SPACE_RE = re.compile(r'[\s\-_.,，。、()（）/\\]+')
 _CITY_KEY_RE = re.compile(r'^CN_[0-9]{6}$')
+_CITY_NAME_TRAILING_SUFFIX_RE = re.compile(
+    r'(?i)(?:,\s*(?:p\.?r\.?c\.?|china|mainland\s+china)|\s+(?:p\.?r\.?c\.?|china|municipality|city|prefecture|sar|shi))$'
+)
 _DEFAULT_CHECKOUT_HOUR = 12
 _MAX_TRANSFER_PICKUP_WINDOW_SECONDS = 12 * 3600
 
@@ -309,13 +312,22 @@ def _canonical_city_token(city_key: str | None, city_name: str | None) -> str | 
     raw = city_name.strip()
     if _CITY_KEY_RE.fullmatch(raw.upper()):
         return raw.upper()
-    alias_key = normalize_alias_key(raw)
-    if alias_key:
-        cat = get_geo_catalog()
-        entries = cat['alias_index'].get(alias_key)
-        if entries:
-            return str(entries[0]['city_key'])
-    norm = _norm_text(raw)
+    cat = get_geo_catalog()
+    alias_index = cat['alias_index']
+    # P1-4: Try direct alias lookup first, then strip common English/romanized administrative
+    # suffixes (`, china`, ` city`, ` municipality`, ` prefecture`, ` sar`, ` shi`) iteratively.
+    candidate = raw
+    for _ in range(4):
+        alias_key = normalize_alias_key(candidate)
+        if alias_key:
+            entries = alias_index.get(alias_key)
+            if entries:
+                return str(entries[0]['city_key'])
+        stripped = _CITY_NAME_TRAILING_SUFFIX_RE.sub('', candidate).strip()
+        if not stripped or stripped == candidate:
+            break
+        candidate = stripped
+    norm = _norm_text(candidate or raw)
     return f'RAW:{norm}' if norm else None
 
 
@@ -340,9 +352,11 @@ def _cities_compatible(event_a: GraphEvent, event_b: GraphEvent) -> bool:
 def _flight_instance_key(flight: GraphEvent) -> str:
     if flight.flight_instance_id and flight.flight_instance_id.strip():
         return f'inst:{_norm_text(flight.flight_instance_id)}'
-    if flight.flight_number and flight.scheduled_arrival_at is not None:
-        sched_date = flight.scheduled_arrival_at.astimezone(_local_tz(flight.local_tz_offset_hours)).date().isoformat()
-        return f'fn:{_norm_text(flight.flight_number)}:{sched_date}'
+    if flight.flight_number and flight.flight_number.strip():
+        if flight.scheduled_arrival_at is not None:
+            sched_date = flight.scheduled_arrival_at.astimezone(_local_tz(flight.local_tz_offset_hours)).date().isoformat()
+            return f'fn:{_norm_text(flight.flight_number)}:{sched_date}'
+        return f'fn:{_norm_text(flight.flight_number)}:{_event_city_token(flight) or "any"}'
     return f'ev:{flight.event_id}'
 
 

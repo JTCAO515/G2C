@@ -213,7 +213,10 @@ _NO_SAME_DAY_SWITCH_RE = re.compile(
     r'(?:不能同日换城|不同日换城|不要同日换城|不接受同日换城|no\s+same[- ]day\s+(?:city\s+)?(?:switch|transfer))',
     re.IGNORECASE,
 )
-_SAME_DAY_ROUNDTRIP_RE = re.compile(r'(?:当日往返|当天往返|一日往返|same[- ]day\s+round\s*trip|day\s+trip)', re.IGNORECASE)
+_SAME_DAY_ROUNDTRIP_RE = re.compile(
+    r'(?:当日往返|当天往返|一日往返|same[- ]day\s+round\s*trip|(?<!\d-)(?<!\d\s)\bday\s+trip\b)',
+    re.IGNORECASE,
+)
 _DURATION_PATTERNS: tuple[re.Pattern[str], ...] = (
     # Japanese / Korean nights+days: 2泊3日 / 3박4일 -> days
     re.compile(r'[0-9]{1,2}\s*(?:泊|박)\s*([0-9]{1,2})\s*(?:日間?|일)'),
@@ -312,11 +315,49 @@ _PLACE_CONTEXT_HINT_RE = re.compile(
 _KO_PARTICLE_RE = re.compile(
     r'(이랑|랑|하고|에서|으로|까지|부터|과|와|로|에|은|는|이|가|을|를|도)$'
 )
-# Coordinated destination separators (used for `G45` partial missing-destination check)
-_COORD_SPLIT_RE = re.compile(
-    r'(?:\s*(?:,|，|、|;|；|&|\+|→|->|和|与|與|跟|及|と)\s*|\s+(?:and|et|und|y|и|then|to)\s+)',
+# Clause boundary & peer-destination conjunction splitters (used for `G45` partial missing-destination check)
+_CLAUSE_SPLIT_RE = re.compile(
+    r'[。;；!?！？\n]|[,，](?!\s*(?:and|et|und|y|и|和|与|與|跟)\b)',
     re.IGNORECASE,
 )
+_PEER_COORD_RE = re.compile(
+    r'(?:\s*(?:、|&|\+)\s*|\s*(?:和|与|與|跟)\s*|(?:\s*,\s*|\s+)(?:and|et|und|y|и)\s+)',
+    re.IGNORECASE,
+)
+_PER_CITY_DURATION_GAP_RE = re.compile(
+    r'^(?:\s*(?:for|in|pour|en|für|fur|на|待|玩|住|约|約|大约|大概|：|:|,|，)\s*)*$',
+    re.IGNORECASE,
+)
+_CJK_ACTIVITY_PREFIX_RE = re.compile(r'^(?:想去|想要去|顺便去|順便去|顺路去|順路去|准备去|打算去|去|游|遊|玩|逛|爬|看|吃|住)')
+_CJK_PLACE_SUFFIX_RE = re.compile(r'(?:市|区|區|县|縣|镇|鎮|州|盟|村|岛|島)$')
+_LATIN_PLACE_SUFFIX_RE = re.compile(r'(?:ville|burg|town|city|polis|land)$', re.IGNORECASE)
+_NON_PLACE_LATIN_STARTERS: frozenset[str] = frozenset({
+    'back', 'eat', 'see', 'enjoy', 'relax', 'shop', 'drive', 'fly', 'take', 'stay',
+    'go', 'visit', 'explore', 'want', 'like', 'would', 'let', "let's", 'also', 'maybe',
+    'just', 'some', 'more', 'good', 'great', 'nice', 'best', 'fun', 'food', 'shopping',
+    'bonjour', 'salut', 'hola', 'hallo', 'hello', 'hi', 'hey', 'please', 'thanks',
+})
+
+
+def _split_with_spans(text: str, start_offset: int, pattern: re.Pattern[str]) -> list[tuple[int, int, str]]:
+    """Split `text` by `pattern`, returning exact `(orig_start, orig_end, stripped_segment)` spans."""
+    parts: list[tuple[int, int, str]] = []
+    cursor = 0
+    for m in pattern.finditer(text):
+        raw_s, raw_e = cursor, m.start()
+        seg = text[raw_s:raw_e]
+        ltrim = len(seg) - len(seg.lstrip())
+        rtrim = len(seg) - len(seg.rstrip())
+        if raw_s + ltrim < raw_e - rtrim:
+            parts.append((start_offset + raw_s + ltrim, start_offset + raw_e - rtrim, seg.strip()))
+        cursor = m.end()
+    raw_s, raw_e = cursor, len(text)
+    seg = text[raw_s:raw_e]
+    ltrim = len(seg) - len(seg.lstrip())
+    rtrim = len(seg) - len(seg.rstrip())
+    if raw_s + ltrim < raw_e - rtrim:
+        parts.append((start_offset + raw_s + ltrim, start_offset + raw_e - rtrim, seg.strip()))
+    return parts
 
 _STOPWORD_PHRASES: frozenset[str] = frozenset({
     # Chinese planning & filler words
@@ -349,6 +390,15 @@ class GeoAnchor:
 
 @dataclass(frozen=True)
 class GeoResolutionResult:
+    """Output of the GB/T 2260 + 8-language multi-city geo resolution state machine.
+
+    Anchor contract:
+    - `anchors` contains user-visible anchor labels extracted from the query. For multi-word Latin
+      protected hotel-brand anchors attached to a city (e.g. `G48` `"Shangri-La Hotel Guangzhou"`),
+      `anchors` exposes the punctuation-trimmed brand+city tokens (`('Shangri-La', 'Hotel', 'Guangzhou')`),
+      while `anchor_records` retains the full phrase in `GeoAnchor.label` alongside `kind='hotel_brand'`
+      and `tokens`.
+    """
     state: GeoResolutionState
     locale: str
     ordered_parent_keys: tuple[str, ...] = ()
@@ -705,8 +755,10 @@ class MultiCityGeoResolver:
                 masked[i] = True
 
         hits: list[_SpanHit] = []
-        protected_transit_hits: list[str] = []
-        protected_street_hits: list[tuple[int, int, str, Literal['positive', 'excluded', 'transfer_only']]] = []
+        protected_transit_hits: list[tuple[int, int, str]] = []
+        protected_street_hits: list[
+            tuple[int, int, str, Literal['positive', 'excluded', 'transfer_only'], tuple[str, ...]]
+        ] = []
         hotel_brand_hits: list[tuple[int, int, str, tuple[str, ...]]] = []
 
         # ------------------------------------------------------------------
@@ -726,7 +778,7 @@ class MultiCityGeoResolver:
                     continue
                 _mark_masked(idx, end)
                 o_s, o_e = _orig_span(idx, end)
-                protected_transit_hits.append(nfkc[o_s:o_e])
+                protected_transit_hits.append((o_s, o_e, nfkc[o_s:o_e]))
 
         # 3b. Protected hotel brands (`Shangri-La Hotel` -> forbid Yunnan Diqing `CN_533400`)
         for hb in self._hotel_brands:
@@ -751,6 +803,7 @@ class MultiCityGeoResolver:
         # 3c. Protected streets (`北京路步行街`, `北京路`, `南京路步行街`, `南京路`, etc.)
         for ps in self._protected_streets:
             sp = str(ps['span'])
+            likely_cks = tuple(str(ck) for ck in (ps.get('likely_city_keys') or ()))
             sp_fold = _strip_diacritics(sp).casefold()
             pos = 0
             while True:
@@ -764,7 +817,7 @@ class MultiCityGeoResolver:
                 _mark_masked(idx, end)
                 o_s, o_e = _orig_span(idx, end)
                 role = _role_for_span(o_s, o_e)
-                protected_street_hits.append((o_s, o_e, nfkc[o_s:o_e], role))
+                protected_street_hits.append((o_s, o_e, nfkc[o_s:o_e], role, likely_cks))
 
         # ------------------------------------------------------------------
         # Stage 4: Compound Route Abbreviations (`广佛`, `大丽香`, `苏杭`, `成渝`, ...)
@@ -978,14 +1031,16 @@ class MultiCityGeoResolver:
                 positive_hits.append(h)
 
         # Attach protected streets (positive -> anchor if cities exist; excluded -> excluded_places)
-        positive_protected_streets: list[str] = []
-        for _s, _e, street_surf, role in protected_street_hits:
+        positive_protected_streets: list[tuple[int, int, str, tuple[str, ...]]] = []
+        seen_pos_streets: set[str] = set()
+        for ps_s, ps_e, street_surf, role, likely_cks in protected_street_hits:
             if role == 'excluded':
                 if street_surf not in excluded_places:
                     excluded_places.append(street_surf)
             elif role == 'positive':
-                if street_surf not in positive_protected_streets:
-                    positive_protected_streets.append(street_surf)
+                if street_surf not in seen_pos_streets:
+                    seen_pos_streets.add(street_surf)
+                    positive_protected_streets.append((ps_s, ps_e, street_surf, likely_cks))
 
         # Build ordered parent key sequence (collapse ONLY immediately adjacent duplicates,
         # preserving return visits like Beijing -> Xi'an -> Beijing!).
@@ -1000,28 +1055,44 @@ class MultiCityGeoResolver:
             if not ordered_keys or ordered_keys[-1] != ck:
                 ordered_keys.append(ck)
 
-        # Attach protected streets in text order relative to positive hits
-        for street_surf in positive_protected_streets:
+        positive_city_order: list[str] = []
+        for h in positive_hits:
+            for ck in h.city_keys:
+                if ck not in positive_city_order:
+                    positive_city_order.append(ck)
+
+        # P2-1: Attach protected streets using likely_city_keys ∩ recognized cities first,
+        # falling back to nearest preceding recognized city (handles reversed multi-city orders!).
+        for ps_s, _ps_e, street_surf, likely_cks in positive_protected_streets:
             if positive_hits:
                 if street_surf not in anchors:
+                    matched_likely = [ck for ck in positive_city_order if ck in likely_cks]
+                    if matched_likely:
+                        target_ck = matched_likely[0]
+                    else:
+                        preceding = [h for h in positive_hits if h.end <= ps_s and h.city_keys]
+                        target_ck = preceding[-1].city_keys[-1] if preceding else positive_hits[0].city_keys[0]
                     anchors.append(street_surf)
-                    anchor_records.append(GeoAnchor(label=street_surf, city_key=positive_hits[0].city_keys[0], kind='street'))
+                    anchor_records.append(GeoAnchor(label=street_surf, city_key=target_ck, kind='street'))
 
-        # Attach protected hotel brands (`G48`: "Shangri-La Hotel Guangzhou")
-        for hb_s, hb_e, hb_surf, _forbid in hotel_brand_hits:
-            # Find adjacent positive city mention
+        # P2-2: Attach protected hotel brands (`G48`: "Shangri-La Hotel Guangzhou", "Shangri-La Hotel, Beijing")
+        for hb_s, hb_e, _hb_surf, _forbid in hotel_brand_hits:
+            # Find adjacent positive city mention (allow punctuation like ", ")
             adj_city: _SpanHit | None = None
             for h in positive_hits:
-                if h.kind == 'city' and (0 <= h.start - hb_e <= 3 or 0 <= hb_s - h.end <= 3):
+                if h.kind == 'city' and (0 <= h.start - hb_e <= 4 or 0 <= hb_s - h.end <= 4):
                     adj_city = h
                     break
             if adj_city is not None:
                 full_start = min(hb_s, adj_city.start)
                 full_end = max(hb_e, adj_city.end)
                 hotel_phrase = nfkc[full_start:full_end].strip()
-                tokens = tuple(tok for tok in hotel_phrase.split() if tok)
-                if hotel_phrase not in anchors:
-                    anchors.append(hotel_phrase)
+                tokens = tuple(tok.strip(',，;；') for tok in hotel_phrase.split() if tok.strip(',，;；'))
+                anchor_entries = tokens if (hotel_phrase.isascii() and len(tokens) > 1) else (hotel_phrase,)
+                for entry in anchor_entries:
+                    if entry not in anchors:
+                        anchors.append(entry)
+                if not any(rec.label == hotel_phrase and rec.kind == 'hotel_brand' for rec in anchor_records):
                     anchor_records.append(
                         GeoAnchor(
                             label=hotel_phrase,
@@ -1063,7 +1134,7 @@ class MultiCityGeoResolver:
             order_kind = 'explicit'
 
         # ------------------------------------------------------------------
-        # Stage 11: Per-City Duration Contradiction Check (`G47`)
+        # Stage 11: Per-City Duration Contradiction Check (`G47`, P2-4)
         # ------------------------------------------------------------------
         if len(ordered_keys) >= 2 and explicit_total_days is not None and len(duration_spans) >= 3:
             # Map each positive city hit to its immediate following duration span (if before total duration)
@@ -1074,9 +1145,10 @@ class MultiCityGeoResolver:
                 if h.kind != 'city' or h.start >= total_start:
                     continue
                 for ds, de, dval in duration_spans:
-                    if 0 <= ds - h.end <= 4 and de <= total_start:
-                        per_city_days.append(dval)
-                        break
+                    if 0 <= ds - h.end <= 10 and de <= total_start:
+                        if _PER_CITY_DURATION_GAP_RE.fullmatch(nfkc[h.end:ds]):
+                            per_city_days.append(dval)
+                            break
             if len(per_city_days) >= 2:
                 sum_leg_days = sum(per_city_days)
                 min_needed = sum_leg_days if no_same_day_switch else max(1, sum_leg_days - (len(per_city_days) - 1))
@@ -1096,15 +1168,37 @@ class MultiCityGeoResolver:
                     )
 
         # ------------------------------------------------------------------
-        # Stage 12: Unconsumed / Missing Coordinated Destination Detection (`G45`)
+        # Stage 11b (P1-2): Unresolved Homonyms (`G33`, `G34`, `G52`, `G53` & mixed city+homonym)
+        # Must precede Stage 12 (`partial`) and Stage 18 (`resolved_*`) so mixed queries like
+        # "去北京顺便去西湖区" or "广州和西湖区" never swallow the homonym or misclassify as partial!
         # ------------------------------------------------------------------
-        # Build unmasked positive residual text to detect unrecognized coordinated destinations
+        if unresolved_homonyms:
+            _surf, hom_choices = unresolved_homonyms[0]
+            rec_keys = tuple(dict.fromkeys(ordered_keys))
+            return GeoResolutionResult(
+                state='disambiguate_homonym',
+                locale=norm_loc,
+                ordered_parent_keys=(),
+                anchors=(),
+                duration_days=duration_days,
+                choices=hom_choices,
+                formal_writes=0,
+                recognized=rec_keys,
+                clarification_prompt=self._build_clarification(
+                    'disambiguate_homonym', norm_loc, hom_choices, rec_keys, ()
+                ),
+                catalog_version=self._catalog_version,
+            )
+
+        # ------------------------------------------------------------------
+        # Stage 12 (P0-1): Unconsumed / Missing Coordinated Destination Detection (`G45`)
+        # ------------------------------------------------------------------
+        # Build unmasked positive residual text (also used by Stage 17 fuzzy fallback)
         residual_chars = []
         for idx, ch in enumerate(nfkc):
             if _role_for_span(idx, idx + 1) != 'positive':
                 residual_chars.append(' ')
                 continue
-            # Check if this original char maps to any masked folded position
             f_positions = [fi for fi, oi in enumerate(orig_index_map) if oi == idx]
             if f_positions and all(masked[fi] for fi in f_positions):
                 residual_chars.append(' ')
@@ -1112,45 +1206,68 @@ class MultiCityGeoResolver:
                 residual_chars.append(ch)
         residual_text = ''.join(residual_chars)
 
-        # Strip duration spans from residual text
-        for pat in (_TOTAL_DURATION_RE, _NO_SAME_DAY_SWITCH_RE, _SAME_DAY_ROUNDTRIP_RE, *_DURATION_PATTERNS):
+        # Always strip `_DURATION_PATTERNS` BEFORE `_SAME_DAY_ROUNDTRIP_RE` so "3-day trip" never shreds!
+        duration_strip_order = (*_DURATION_PATTERNS, _TOTAL_DURATION_RE, _NO_SAME_DAY_SWITCH_RE, _SAME_DAY_ROUNDTRIP_RE)
+        for pat in duration_strip_order:
             residual_text = pat.sub(' ', residual_text)
+
+        def _seg_has_any_hit(seg_start: int, seg_end: int) -> bool:
+            return (
+                any(not (h.end <= seg_start or h.start >= seg_end) for h in positive_hits)
+                or any(not (ps_e <= seg_start or ps_s >= seg_end) for ps_s, ps_e, _, _, _ in protected_street_hits)
+                or any(not (hb_e <= seg_start or hb_s >= seg_end) for hb_s, hb_e, _, _ in hotel_brand_hits)
+                or any(not (pt_e <= seg_start or pt_s >= seg_end) for pt_s, pt_e, _ in protected_transit_hits)
+                or any(not (hm_e <= seg_start or hm_s >= seg_end) for hm_s, hm_e, _, _ in homonym_hits)
+            )
 
         missing_tokens: list[str] = []
         if ordered_keys:
-            # Only flag unconsumed tokens that sit in coordinated destination slots (adjacent to et/and/和/、/,)
-            segments = _COORD_SPLIT_RE.split(nfkc)
-            if len(segments) >= 2:
-                for seg in segments:
-                    seg_clean = seg.strip()
-                    if not seg_clean:
+            # Inspect ONLY clauses containing >= 2 peer-conjoined destination slots (and/et/und/y/и/和/与/跟/、)
+            # where at least one peer slot resolved to a recognized entity. Never split on `to`/greetings/commas!
+            for clause_start, _clause_end, clause_text in _split_with_spans(nfkc, 0, _CLAUSE_SPLIT_RE):
+                peer_segs = _split_with_spans(clause_text, clause_start, _PEER_COORD_RE)
+                if len(peer_segs) < 2:
+                    continue
+                if not any(_seg_has_any_hit(s, e) for s, e, _ in peer_segs):
+                    continue
+                for seg_start, seg_end, seg_clean in peer_segs:
+                    if _role_for_span(seg_start, seg_end) != 'positive':
                         continue
-                    seg_start = nfkc.find(seg_clean)
-                    if seg_start >= 0 and _role_for_span(seg_start, seg_start + len(seg_clean)) != 'positive':
+                    if _seg_has_any_hit(seg_start, seg_end):
                         continue
-                    # Did this coordinated segment produce any hit or protected span?
-                    seg_end = seg_start + len(seg_clean)
-                    has_hit = any(
-                        not (h.end <= seg_start or h.start >= seg_end) for h in positive_hits
-                    ) or any(
-                        not (ps_e <= seg_start or ps_s >= seg_end) for ps_s, ps_e, _, _ in protected_street_hits
-                    )
-                    if has_hit:
-                        continue
-                    # Strip duration phrases & stopwords
                     cleaned = seg_clean
-                    for pat in (_TOTAL_DURATION_RE, _NO_SAME_DAY_SWITCH_RE, _SAME_DAY_ROUNDTRIP_RE, *_DURATION_PATTERNS):
+                    for pat in duration_strip_order:
                         cleaned = pat.sub(' ', cleaned)
-                    cleaned = re.sub(r'[，。,;；!?！？()（）\[\]"\'·•]', ' ', cleaned).strip()
+                    cleaned = re.sub(r'[，。,;；!?！？()（）\[\]"·•]', ' ', cleaned).strip()
                     if not cleaned:
                         continue
-                    words = [w for w in cleaned.split() if w and normalize_alias_key(w) not in _STOPWORD_PHRASES]
-                    if words:
-                        candidate_missing = ' '.join(words)
-                        # Must look like a proper place/destination token (not pure Chinese verb/activity phrase unless suffix 区/市/县/镇)
-                        if candidate_missing.isascii() or re.search(r'(?:市|区|县|镇|城|岛|山|村|ville|burg|town|city)$', candidate_missing, re.I):
-                            if candidate_missing not in missing_tokens:
-                                missing_tokens.append(candidate_missing)
+                    words = [
+                        w.strip("'")
+                        for w in cleaned.split()
+                        if w.strip("'") and normalize_alias_key(w.strip("'")) not in _STOPWORD_PHRASES
+                    ]
+                    if not words:
+                        continue
+                    candidate_missing = ' '.join(words)
+                    if candidate_missing.isascii():
+                        if len(words) > 3:
+                            continue
+                        if words[0].casefold() in _NON_PLACE_LATIN_STARTERS:
+                            continue
+                        looks_like_place = (
+                            any(w[0].isupper() for w in words)
+                            or bool(_LATIN_PLACE_SUFFIX_RE.search(candidate_missing))
+                        )
+                        if looks_like_place and candidate_missing not in missing_tokens:
+                            missing_tokens.append(candidate_missing)
+                    else:
+                        if (
+                            2 <= len(candidate_missing) <= 8
+                            and not _CJK_ACTIVITY_PREFIX_RE.search(candidate_missing)
+                            and bool(_CJK_PLACE_SUFFIX_RE.search(candidate_missing))
+                            and candidate_missing not in missing_tokens
+                        ):
+                            missing_tokens.append(candidate_missing)
 
         if ordered_keys and missing_tokens:
             rec_keys = tuple(dict.fromkeys(ordered_keys))
@@ -1190,27 +1307,10 @@ class MultiCityGeoResolver:
             )
 
         # ------------------------------------------------------------------
-        # Stage 14: Unresolved Homonyms (`G33`, `G34`, `G52`, `G53`)
-        # ------------------------------------------------------------------
-        if unresolved_homonyms and not ordered_keys:
-            _surf, hom_choices = unresolved_homonyms[0]
-            return GeoResolutionResult(
-                state='disambiguate_homonym',
-                locale=norm_loc,
-                ordered_parent_keys=(),
-                anchors=(),
-                duration_days=duration_days,
-                choices=hom_choices,
-                formal_writes=0,
-                clarification_prompt=self._build_clarification('disambiguate_homonym', norm_loc, hom_choices, (), ()),
-                catalog_version=self._catalog_version,
-            )
-
-        # ------------------------------------------------------------------
         # Stage 15: Protected Route Only (`G43`) & Protected Place Context (`G44`)
         # ------------------------------------------------------------------
         if not ordered_keys and protected_transit_hits:
-            prot = tuple(dict.fromkeys(protected_transit_hits))
+            prot = tuple(dict.fromkeys(surf for _, _, surf in protected_transit_hits))
             return GeoResolutionResult(
                 state='route_only',
                 locale=norm_loc,
@@ -1225,7 +1325,7 @@ class MultiCityGeoResolver:
             )
 
         if not ordered_keys and positive_protected_streets:
-            prot = tuple(dict.fromkeys(positive_protected_streets))
+            prot = tuple(dict.fromkeys(surf for _, _, surf, _ in positive_protected_streets))
             return GeoResolutionResult(
                 state='place_context',
                 locale=norm_loc,
@@ -1318,7 +1418,7 @@ class MultiCityGeoResolver:
             excluded=tuple(excluded_cities),
             excluded_places=tuple(excluded_places),
             transfer_only=tuple(transfer_only_cities),
-            protected=tuple(dict.fromkeys(protected_transit_hits)),
+            protected=tuple(dict.fromkeys(surf for _, _, surf in protected_transit_hits)),
             separate_visits=separate_visits,
             cross_boundary_review=cross_boundary,
             advisory=fixture_advisory,

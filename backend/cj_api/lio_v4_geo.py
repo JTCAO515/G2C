@@ -378,7 +378,7 @@ def derive_admin_parent_chain(adcode: str) -> tuple[str, tuple[str, ...]]:
     if prov_prefix not in VALID_PRC_PROVINCE_PREFIXES:
         raise ValueError(f'invalid PRC province prefix in adcode: {adcode!r}')
     province_code = f'{prov_prefix}0000'
-    if prov_prefix in MUNICIPALITY_PROVINCE_PREFIXES:
+    if prov_prefix in MUNICIPALITY_PROVINCE_PREFIXES or (prov_prefix == '71' and adcode == '710000'):
         if not is_known_admin_adcode(adcode):
             raise ValueError(f'adcode not present in GB/T 2260 administrative snapshot: {adcode!r}')
         city_code = province_code
@@ -1746,6 +1746,21 @@ def validate_plan_projection(
                         detail=f'Invalid declared gap day {raw_d!r}: {raw_kind!r}.',
                     )
                 )
+            elif (
+                raw_kind == 'transfer'
+                and proposal.mode != 'compare'
+                and not any(
+                    proposal.legs[i].days[-1] < raw_d < proposal.legs[i + 1].days[0]
+                    for i in range(len(proposal.legs) - 1)
+                )
+            ):
+                violations.append(
+                    GeoViolation(
+                        code='INVALID_DECLARED_GAP_DAY',
+                        day=raw_d,
+                        detail=f"Declared 'transfer' gap day {raw_d} must sit strictly between two adjacent legs.",
+                    )
+                )
             else:
                 valid_gap_days[raw_d] = raw_kind
 
@@ -1887,7 +1902,11 @@ def validate_plan_projection(
             for ck in node.compare_city_keys:
                 if not CITY_KEY_PATTERN.fullmatch(ck):
                     violations.append(
-                        GeoViolation(code='INVALID_COMPARE_CITY_KEY', node_id=node.node_id, detail=f'Invalid {ck!r}')
+                        GeoViolation(
+                            code='INVALID_COMPARE_CITY_KEY',
+                            node_id=node.node_id,
+                            detail='Compare node contains an invalid city key format.',
+                        )
                     )
                     cmp_ok = False
             for cid in node.compare_canonical_ids:
@@ -1903,12 +1922,13 @@ def validate_plan_projection(
                     )
                     cmp_ok = False
                 elif not any(ent.belongs_to_city(ck) for ck in node.compare_city_keys):
+                    target_names = ', '.join(localized_city_name(ck, proposal.locale) for ck in node.compare_city_keys)
                     violations.append(
                         GeoViolation(
                             code='COMPARE_ENTITY_CITY_MISMATCH',
                             node_id=node.node_id,
                             canonical_id=cid,
-                            detail=f'Compare entity {cid!r} does not belong to {node.compare_city_keys!r}.',
+                            detail=f'Compare entity {cid!r} does not belong to target cities ({target_names}).',
                         )
                     )
                     cmp_ok = False
@@ -1999,6 +2019,8 @@ def validate_plan_projection(
                 )
                 continue
             if not src_ent.belongs_to_city(src_leg.city_key):
+                src_ent_city = localized_city_name(src_ent.city_key, proposal.locale)
+                src_leg_city = localized_city_name(src_leg.city_key, proposal.locale)
                 violations.append(
                     GeoViolation(
                         code='TRANSIT_ORIGIN_CITY_MISMATCH',
@@ -2006,11 +2028,13 @@ def validate_plan_projection(
                         leg_no=src_leg.leg_no,
                         node_id=node.node_id,
                         canonical_id=src_ent.canonical_id,
-                        detail=f'Transit origin {src_ent.canonical_id} ({src_ent.city_key}) != leg {src_leg.leg_no} ({src_leg.city_key}).',
+                        detail=f'Transit origin {src_ent.canonical_id} ({src_ent_city}) != leg {src_leg.leg_no} ({src_leg_city}).',
                     )
                 )
                 continue
             if not dst_ent.belongs_to_city(dst_leg.city_key):
+                dst_ent_city = localized_city_name(dst_ent.city_key, proposal.locale)
+                dst_leg_city = localized_city_name(dst_leg.city_key, proposal.locale)
                 violations.append(
                     GeoViolation(
                         code='TRANSIT_DEST_CITY_MISMATCH',
@@ -2018,7 +2042,7 @@ def validate_plan_projection(
                         leg_no=dst_leg.leg_no,
                         node_id=node.node_id,
                         canonical_id=dst_ent.canonical_id,
-                        detail=f'Transit destination {dst_ent.canonical_id} ({dst_ent.city_key}) != leg {dst_leg.leg_no} ({dst_leg.city_key}).',
+                        detail=f'Transit destination {dst_ent.canonical_id} ({dst_ent_city}) != leg {dst_leg.leg_no} ({dst_leg_city}).',
                     )
                 )
                 continue
@@ -2099,6 +2123,8 @@ def validate_plan_projection(
             )
             continue
         if node.claimed_city_key is not None and node.claimed_city_key != entity.city_key:
+            claimed_city = localized_city_name(node.claimed_city_key, proposal.locale)
+            auth_city = localized_city_name(entity.city_key, proposal.locale)
             violations.append(
                 GeoViolation(
                     code='GEO_SPOOF_CITY_KEY',
@@ -2106,7 +2132,7 @@ def validate_plan_projection(
                     leg_no=leg.leg_no,
                     node_id=node.node_id,
                     canonical_id=entity.canonical_id,
-                    detail=f'Claimed city_key {node.claimed_city_key!r} != authoritative {entity.city_key!r}.',
+                    detail=f'Claimed city ({claimed_city}) != authoritative ({auth_city}).',
                 )
             )
             continue
@@ -2136,6 +2162,8 @@ def validate_plan_projection(
             continue
         # Core administrative parent-chain ownership check (ZERO string blacklists!)
         if not entity.belongs_to_city(leg.city_key):
+            ent_city = localized_city_name(entity.city_key, proposal.locale)
+            leg_city = localized_city_name(leg.city_key, proposal.locale)
             violations.append(
                 GeoViolation(
                     code='ADMIN_PARENT_CHAIN_MISMATCH',
@@ -2144,8 +2172,8 @@ def validate_plan_projection(
                     node_id=node.node_id,
                     canonical_id=entity.canonical_id,
                     detail=(
-                        f'{entity.name_zh} ({entity.canonical_id}) belongs to {entity.city_key} '
-                        f'via {entity.admin_parent_chain}, NOT leg {leg.leg_no} target {leg.city_key}.'
+                        f'{entity.name_zh} ({entity.canonical_id}) belongs to {ent_city}, '
+                        f'NOT leg {leg.leg_no} target {leg_city}.'
                     ),
                 )
             )
@@ -2171,7 +2199,57 @@ def validate_plan_projection(
 
         verified_node_entities.append((node, (entity.with_leg(leg.leg_no),)))
 
-    # 3b. Same-day slot collision, chronological order & transit-at-seam hard checks (`P16`)
+    # 3b. Per-leg day coverage, adjacent-leg transit completeness (P1-5), & same-day slot collision (`P16`)
+    if proposal.mode != 'compare' and proposal.legs:
+        playable_days_by_leg: dict[int, set[int]] = {leg.leg_no: set() for leg in proposal.legs}
+        covered_days_by_leg: dict[int, set[int]] = {leg.leg_no: set() for leg in proposal.legs}
+        verified_transit_pairs: set[tuple[int, int]] = set()
+        for node, _ in verified_node_entities:
+            if node.kind in ('visit', 'dining', 'lodging') and node.leg_no in playable_days_by_leg:
+                playable_days_by_leg[node.leg_no].add(node.day)
+                covered_days_by_leg[node.leg_no].add(node.day)
+            elif node.kind == 'transit' and node.from_leg_no is not None and node.to_leg_no is not None:
+                verified_transit_pairs.add((node.from_leg_no, node.to_leg_no))
+                if node.from_leg_no in covered_days_by_leg:
+                    covered_days_by_leg[node.from_leg_no].add(node.day)
+                if node.to_leg_no in covered_days_by_leg:
+                    covered_days_by_leg[node.to_leg_no].add(node.day)
+
+        for leg in proposal.legs:
+            if not playable_days_by_leg[leg.leg_no]:
+                violations.append(
+                    GeoViolation(
+                        code='MISSING_DAY_COVERAGE',
+                        day=leg.days[0],
+                        leg_no=leg.leg_no,
+                        detail=f'Leg {leg.leg_no} has zero verified playable nodes.',
+                    )
+                )
+                continue
+            for d in dict.fromkeys(leg.days):
+                if d not in covered_days_by_leg[leg.leg_no]:
+                    violations.append(
+                        GeoViolation(
+                            code='MISSING_DAY_COVERAGE',
+                            day=d,
+                            leg_no=leg.leg_no,
+                            detail=f'Leg {leg.leg_no} day {d} has zero verified nodes.',
+                        )
+                    )
+
+        if proposal.mode == 'multi_leg' and len(proposal.legs) > 1:
+            for idx in range(len(proposal.legs) - 1):
+                src_no = proposal.legs[idx].leg_no
+                dst_no = proposal.legs[idx + 1].leg_no
+                if (src_no, dst_no) not in verified_transit_pairs:
+                    violations.append(
+                        GeoViolation(
+                            code='MISSING_INTERCITY_TRANSIT',
+                            leg_no=src_no,
+                            detail=f'Multi-leg plan missing verified intercity transit between leg {src_no} and leg {dst_no}.',
+                        )
+                    )
+
     if proposal.mode != 'compare' and verified_node_entities:
         nodes_by_day: dict[int, list[tuple[int, PlanNodeSpec]]] = {}
         for idx, (node, _) in enumerate(verified_node_entities):

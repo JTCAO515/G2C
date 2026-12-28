@@ -19,16 +19,21 @@ from cj_api.lio_v4_geo import (
     PlanLegSpec,
     PlanNodeSpec,
     PlanProjectionRequest,
+    find_raw_city_codes,
     validate_plan_projection,
 )
 from cj_api.lio_v4_planner import (
     AmapPoiLookupBatch,
     AmapPoiRecord,
+    CompactDaySelection,
+    CompactSelectionVector,
+    CompactTransitSelection,
     DualTrackLegRequest,
     DualTrackPlanRequest,
     DualTrackPlanner,
     InMemoryMeteringBudgetGate,
     PaceProfile,
+    encode_compact_vector,
 )
 
 TZ_CST = timezone(timedelta(hours=8))
@@ -327,6 +332,250 @@ class Ws1SingleCalendarP13ToP19Tests(unittest.TestCase):
                         msg=f'Bare CN_XXXXXX leaked in locale={loc}: {surface!r}',
                     )
 
+    def test_r1_p0_2_zero_bare_city_codes_in_all_geoviolation_details(self) -> None:
+        bj_hub = next(e.canonical_id for e in self.registry.by_city('CN_110000', category='hub'))
+        gz_hub = next(e.canonical_id for e in self.registry.by_city('CN_440100', category='hub'))
+
+        violation_cases = [
+            # 1. Cross-city ADMIN_PARENT_CHAIN_MISMATCH
+            validate_plan_projection(
+                PlanProjectionRequest(
+                    plan_id='v-cross-city',
+                    mode='single_city',
+                    legs=(PlanLegSpec(1, 'CN_440100', (1,)),),
+                    nodes=(PlanNodeSpec('n1', 'visit', 1, 'morning', leg_no=1, canonical_id='pl_bj_gugong'),),
+                ),
+                self.registry,
+                official_gate=self.official_gate,
+            ).violations,
+            # 2. COMPARE_ENTITY_CITY_MISMATCH
+            validate_plan_projection(
+                PlanProjectionRequest(
+                    plan_id='v-cmp-mismatch',
+                    mode='compare',
+                    legs=(PlanLegSpec(1, 'CN_440100', (1,)),),
+                    nodes=(
+                        PlanNodeSpec(
+                            'c1', 'compare', 1, 'compare',
+                            compare_city_keys=('CN_440100',),
+                            compare_canonical_ids=('pl_bj_gugong',),
+                        ),
+                    ),
+                ),
+                self.registry,
+                official_gate=self.official_gate,
+            ).violations,
+            # 3. TRANSIT_ORIGIN_CITY_MISMATCH & TRANSIT_DEST_CITY_MISMATCH
+            validate_plan_projection(
+                PlanProjectionRequest(
+                    plan_id='v-transit-mismatch',
+                    mode='multi_leg',
+                    legs=(PlanLegSpec(1, 'CN_110000', (1,)), PlanLegSpec(2, 'CN_440100', (2,))),
+                    nodes=(
+                        PlanNodeSpec('b1', 'visit', 1, 'morning', leg_no=1, canonical_id='pl_bj_gugong'),
+                        PlanNodeSpec(
+                            'tr1', 'transit', 1, 'intercity',
+                            from_leg_no=1, to_leg_no=2, from_canonical_id=gz_hub, to_canonical_id=bj_hub,
+                        ),
+                        PlanNodeSpec('g1', 'visit', 2, 'morning', leg_no=2, canonical_id='pl_gz_beijinglu'),
+                    ),
+                ),
+                self.registry,
+                official_gate=self.official_gate,
+            ).violations,
+            # 4. GEO_SPOOF_CITY_KEY
+            validate_plan_projection(
+                PlanProjectionRequest(
+                    plan_id='v-spoof-ck',
+                    mode='single_city',
+                    legs=(PlanLegSpec(1, 'CN_440100', (1,)),),
+                    nodes=(
+                        PlanNodeSpec(
+                            'n1', 'visit', 1, 'morning', leg_no=1,
+                            canonical_id='pl_gz_beijinglu', claimed_city_key='CN_110000',
+                        ),
+                    ),
+                ),
+                self.registry,
+                official_gate=self.official_gate,
+            ).violations,
+            # 5. must_include_id cross-city mismatch in planner
+            self.planner.plan(
+                DualTrackPlanRequest(
+                    plan_id='v-must-include',
+                    mode='single_city',
+                    legs=(DualTrackLegRequest(1, 'CN_440100', (1,)),),
+                    must_include_ids=('pl_bj_gugong',),
+                )
+            ).violations,
+            # 6. SAME_DAY_MULTI_CITY_CONFLICT in planner
+            self._run_p_case('v-same-day-detail', [('110000', (1,)), ('440100', (1,))]).violations,
+        ]
+
+        for idx, vlist in enumerate(violation_cases):
+            self.assertTrue(len(vlist) >= 1, msg=f'case {idx} expected violations')
+            for v in vlist:
+                self.assertEqual(
+                    find_raw_city_codes(v.detail),
+                    (),
+                    msg=f'case {idx} violation {v.code} leaked raw city code in detail: {v.detail!r}',
+                )
+
+    def test_r1_p1_1_selector_port_enforces_p16_and_missing_coords_fail_closed(self) -> None:
+        class _StubSelectorPort:
+            def __init__(self) -> None:
+                self.called = False
+
+            def select_compact_vector(self, *, request, shortlists, pace) -> str:
+                self.called = True
+                _ = (request, shortlists)
+                vec = CompactSelectionVector(
+                    pace=pace.level,
+                    days=(
+                        CompactDaySelection(day=1, leg_no=1, picks=(('morning', 'visit', 0),)),
+                        CompactDaySelection(day=1, leg_no=2, picks=(('afternoon', 'visit', 0),)),
+                    ),
+                    transits=(CompactTransitSelection(day=1, from_leg_no=1, to_leg_no=2, from_hub_index=0, to_hub_index=0),),
+                )
+                return encode_compact_vector(vec)
+
+        # 1. selector_port MUST NOT bypass P16 SAME_DAY_MULTI_CITY_CONFLICT when allow_same_day_transfer=False
+        port1 = _StubSelectorPort()
+        res_sel_p16 = self._run_p_case(
+            'p1-1-selector-p16',
+            [('110000', (1,)), ('440100', (1,))],
+            selector_port=port1,
+        )
+        self.assertFalse(res_sel_p16.verified)
+        self.assertEqual(res_sel_p16.verified_block_count, 0)
+        self.assertFalse(port1.called, 'Calendar pre-check must reject BEFORE invoking selector_port')
+        self.assertIn('SAME_DAY_MULTI_CITY_CONFLICT', {v.code for v in res_sel_p16.violations})
+
+        # 2. selector_port MUST NOT bypass SAME_DAY_INTERCITY_INFEASIBLE for long-haul Beijing<->Guangzhou
+        port2 = _StubSelectorPort()
+        res_sel_long = self._run_p_case(
+            'p1-1-selector-longhaul',
+            [('110000', (1,)), ('440100', (1,))],
+            allow_same_day_transfer=True,
+            selector_port=port2,
+        )
+        self.assertFalse(res_sel_long.verified)
+        self.assertFalse(port2.called)
+        self.assertIn('SAME_DAY_INTERCITY_INFEASIBLE', {v.code for v in res_sel_long.violations})
+
+        # 3. Distinct cities lacking center coordinates (CN_130200 Tangshan <-> CN_130300 Qinhuangdao)
+        #    MUST fail closed on same-day transfer when no verified transit evidence is supplied!
+        res_nocoord = self.planner.plan(
+            DualTrackPlanRequest(
+                plan_id='p1-1-missing-coords',
+                mode='multi_leg',
+                legs=(
+                    DualTrackLegRequest(1, 'CN_130200', (1,)),
+                    DualTrackLegRequest(2, 'CN_130300', (1,)),
+                ),
+                allow_same_day_transfer=True,
+            )
+        )
+        self.assertFalse(res_nocoord.verified)
+        self.assertEqual(res_nocoord.verified_block_count, 0)
+        self.assertIn('SAME_DAY_INTERCITY_INFEASIBLE', {v.code for v in res_nocoord.violations})
+
+    def test_r1_p1_5_and_p2_3_projection_day_coverage_transfer_centering_and_invalid_leg_days(self) -> None:
+        bj_hub = next(e.canonical_id for e in self.registry.by_city('CN_110000', category='hub'))
+        gz_hub = next(e.canonical_id for e in self.registry.by_city('CN_440100', category='hub'))
+
+        # P1-5a: Empty leg 2 MUST NOT return verified=True (MISSING_DAY_COVERAGE)
+        empty_leg2 = PlanProjectionRequest(
+            plan_id='p1-5-empty-leg2',
+            mode='multi_leg',
+            legs=(PlanLegSpec(1, 'CN_110000', (1,)), PlanLegSpec(2, 'CN_440100', (2,))),
+            nodes=(
+                PlanNodeSpec('b1', 'visit', 1, 'morning', leg_no=1, canonical_id='pl_bj_gugong'),
+                PlanNodeSpec(
+                    'tr1', 'transit', 1, 'intercity',
+                    from_leg_no=1, to_leg_no=2, from_canonical_id=bj_hub, to_canonical_id=gz_hub,
+                ),
+            ),
+        )
+        res_empty = validate_plan_projection(empty_leg2, self.registry, official_gate=self.official_gate)
+        self.assertFalse(res_empty.verified)
+        self.assertIn('MISSING_DAY_COVERAGE', {v.code for v in res_empty.violations})
+
+        # P1-5b: Uncovered Day 2 within single-city 2-day leg -> MISSING_DAY_COVERAGE
+        missing_d2 = PlanProjectionRequest(
+            plan_id='p1-5-missing-day2',
+            mode='single_city',
+            legs=(PlanLegSpec(1, 'CN_110000', (1, 2)),),
+            nodes=(PlanNodeSpec('b1', 'visit', 1, 'morning', leg_no=1, canonical_id='pl_bj_gugong'),),
+        )
+        res_d2 = validate_plan_projection(missing_d2, self.registry, official_gate=self.official_gate)
+        self.assertFalse(res_d2.verified)
+        self.assertIn('MISSING_DAY_COVERAGE', {v.code for v in res_d2.violations})
+
+        # P1-5c: Multi-leg missing intercity transit node -> MISSING_INTERCITY_TRANSIT
+        no_transit = PlanProjectionRequest(
+            plan_id='p1-5-no-transit',
+            mode='multi_leg',
+            legs=(PlanLegSpec(1, 'CN_110000', (1,)), PlanLegSpec(2, 'CN_440100', (2,))),
+            nodes=(
+                PlanNodeSpec('b1', 'visit', 1, 'morning', leg_no=1, canonical_id='pl_bj_gugong'),
+                PlanNodeSpec('g1', 'visit', 2, 'morning', leg_no=2, canonical_id='pl_gz_beijinglu'),
+            ),
+        )
+        res_notr = validate_plan_projection(no_transit, self.registry, official_gate=self.official_gate)
+        self.assertFalse(res_notr.verified)
+        self.assertIn('MISSING_INTERCITY_TRANSIT', {v.code for v in res_notr.violations})
+
+        # P1-5d: Dangling trailing 'transfer' gap day (outside adjacent legs) rejected in BOTH projection & planner
+        trailing_transfer = PlanProjectionRequest(
+            plan_id='p1-5-trailing-transfer',
+            mode='multi_leg',
+            legs=(PlanLegSpec(1, 'CN_110000', (1,)), PlanLegSpec(2, 'CN_440100', (2,))),
+            nodes=(
+                PlanNodeSpec('b1', 'visit', 1, 'morning', leg_no=1, canonical_id='pl_bj_gugong'),
+                PlanNodeSpec(
+                    'tr1', 'transit', 1, 'intercity',
+                    from_leg_no=1, to_leg_no=2, from_canonical_id=bj_hub, to_canonical_id=gz_hub,
+                ),
+                PlanNodeSpec('g1', 'visit', 2, 'morning', leg_no=2, canonical_id='pl_gz_beijinglu'),
+            ),
+            declared_gap_days={3: 'transfer'},
+        )
+        res_trail = validate_plan_projection(trailing_transfer, self.registry, official_gate=self.official_gate)
+        self.assertFalse(res_trail.verified)
+        self.assertIn('INVALID_DECLARED_GAP_DAY', {v.code for v in res_trail.violations})
+
+        res_trail_planner = self._run_p_case(
+            'p1-5-trailing-transfer-planner',
+            [('110000', (1,)), ('440100', (2,))],
+            declared_gap_days={3: 'transfer'},
+        )
+        self.assertFalse(res_trail_planner.verified)
+        self.assertIn('INVALID_DECLARED_GAP_DAY', {v.code for v in res_trail_planner.violations})
+
+        # P2-3: Invalid leg days (0 / -1 / empty) emit INVALID_LEG_DAYS distinct from INVALID_LEG_CITY_KEY
+        for bad_days in ((0,), (-1,), ()):
+            with self.subTest(bad_days=bad_days):
+                r_bad_days = self.planner.plan(
+                    DualTrackPlanRequest(
+                        plan_id='p2-3-bad-days',
+                        mode='single_city',
+                        legs=(DualTrackLegRequest(1, 'CN_110000', bad_days),),
+                    )
+                )
+                self.assertFalse(r_bad_days.verified)
+                self.assertEqual([v.code for v in r_bad_days.violations], ['INVALID_LEG_DAYS'])
+
+        r_bad_city = self.planner.plan(
+            DualTrackPlanRequest(
+                plan_id='p2-3-bad-city',
+                mode='single_city',
+                legs=(DualTrackLegRequest(1, 'NOT_A_VALID_CITY_KEY_!!!', (1,)),),
+            )
+        )
+        self.assertFalse(r_bad_city.verified)
+        self.assertEqual([v.code for v in r_bad_city.violations], ['INVALID_LEG_CITY_KEY'])
+
 
 class Ws1TransactionGraphExactBindingTests(unittest.TestCase):
     def test_s6_checked_out_beijing_hotel_never_flagged_by_delayed_guangzhou_flight(self) -> None:
@@ -557,6 +806,102 @@ class Ws1TransactionGraphExactBindingTests(unittest.TestCase):
         trf_conflicts = [c for c in report.conflicts if c.rule_id == 'RULE_1_FLIGHT_DELAY_TRANSFER']
         self.assertEqual(len(trf_conflicts), 1, msg=trf_conflicts)
         self.assertEqual(trf_conflicts[0].affected_event_ids, ('flt_cz', 'trf_bound_match'))
+
+    def test_r1_p1_4_city_suffix_normalization_and_timestampless_flight_revision_dedup(self) -> None:
+        # 1. English/romanized administrative suffixes ("Guangzhou City", "Beijing, China",
+        #    "Shanghai Municipality", "Foshan Shi") canonicalize to GB/T 2260 city_keys!
+        suffix_events = [
+            GraphEvent(
+                event_id='htl_bj_suffix',
+                trip_id='trip_suffix',
+                kind='hotel',
+                city='Beijing, China',
+                hotel_name='Beijing Capital Hotel',
+                hotel_address='3 Qianmen East St',
+                checkin_date=date(2026, 12, 28),
+                checkout_date=date(2026, 12, 30),
+            ),
+            GraphEvent(
+                event_id='htl_sh_suffix',
+                trip_id='trip_suffix',
+                kind='hotel',
+                city='Shanghai Municipality',
+                hotel_name='Bund Heritage Hotel',
+                hotel_address='10 Zhongshan East Rd',
+                checkin_date=date(2026, 12, 28),
+                checkout_date=date(2026, 12, 30),
+            ),
+            GraphEvent(
+                event_id='htl_fs_suffix',
+                trip_id='trip_suffix',
+                kind='hotel',
+                city='Foshan Shi',
+                hotel_name='Lingnan Tiandi Hotel',
+                hotel_address='1 Zumiao Rd',
+                checkin_date=date(2026, 12, 28),
+                checkout_date=date(2026, 12, 30),
+            ),
+            GraphEvent(
+                event_id='htl_gz_suffix',
+                trip_id='trip_suffix',
+                kind='hotel',
+                city='Guangzhou City, China',
+                hotel_name='White Swan Hotel',
+                hotel_address='1 Shamian South St',
+                checkin_date=date(2026, 12, 28),
+                checkout_date=date(2026, 12, 30),
+            ),
+            GraphEvent(
+                event_id='flt_gz_city_suffix',
+                trip_id='trip_suffix',
+                kind='flight',
+                status='DELAYED',
+                city='Guangzhou City',
+                flight_number='CZ3102',
+                scheduled_arrival_at=datetime(2026, 12, 28, 22, 30, tzinfo=TZ_CST),
+                estimated_arrival_at=datetime(2026, 12, 29, 1, 30, tzinfo=TZ_CST),
+                delay_minutes=180,
+            ),
+        ]
+        rep_suffix = analyze_transaction_graph(suffix_events)
+        hotel_conflicts = [c for c in rep_suffix.conflicts if c.rule_id == 'RULE_1_FLIGHT_DELAY_HOTEL']
+        self.assertEqual(len(hotel_conflicts), 1, msg=hotel_conflicts)
+        self.assertEqual(hotel_conflicts[0].affected_event_ids, ('flt_gz_city_suffix', 'htl_gz_suffix'))
+        self.assertEqual(hotel_conflicts[0].suggestion_card.get('destination_city_key'), 'CN_440100')
+
+        # 2. Timestamp-less flight revisions (no scheduled_arrival_at, no flight_instance_id):
+        #    CZ3102 rev=1 DELAYED superseded by rev=2 CONFIRMED -> ZERO conflicts!
+        timeless_rev_events = [
+            GraphEvent(
+                event_id='flt_cz_rev1_notime',
+                trip_id='trip_notime_rev',
+                kind='flight',
+                status='DELAYED',
+                city='Guangzhou City',
+                flight_number='CZ3102',
+                revision=1,
+                delay_minutes=180,
+            ),
+            GraphEvent(
+                event_id='flt_cz_rev2_notime',
+                trip_id='trip_notime_rev',
+                kind='flight',
+                status='CONFIRMED',
+                city='Guangzhou',
+                flight_number='CZ3102',
+                revision=2,
+                delay_minutes=0,
+            ),
+            GraphEvent(
+                event_id='trf_gz_notime',
+                trip_id='trip_notime_rev',
+                kind='transfer',
+                city='Guangzhou',
+                flight_number='CZ3102',
+                free_wait_minutes=60,
+            ),
+        ]
+        self.assertEqual(analyze_transaction_graph(timeless_rev_events).conflicts, ())
 
 
 if __name__ == '__main__':

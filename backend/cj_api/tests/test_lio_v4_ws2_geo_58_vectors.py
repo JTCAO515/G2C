@@ -112,6 +112,9 @@ class Gbt2260CatalogCompilerTests(unittest.TestCase):
         self.assertEqual(derive_admin_parent_chain('513225'), ('CN_513200', ('CN', 'CN_510000', 'CN_513200', 'CN_513225')))
         self.assertEqual(derive_admin_parent_chain('810000'), ('CN_810000', ('CN', 'CN_810000')))
         self.assertEqual(derive_admin_parent_chain('820000'), ('CN_820000', ('CN', 'CN_820000')))
+        # P1-3: Taiwan province code 710000 aligns between is_known_admin_adcode and derive_admin_parent_chain
+        self.assertTrue(is_known_admin_adcode('710000'))
+        self.assertEqual(derive_admin_parent_chain('710000'), ('CN_710000', ('CN', 'CN_710000')))
 
         # G58-style non-existent prefecture code 449999 is strictly rejected by admin snapshot
         self.assertFalse(is_known_admin_adcode('449999'))
@@ -145,16 +148,13 @@ class Ws2Geo58VectorsRegressionTests(unittest.TestCase):
                 self.assertEqual(list(res.choices), exp['choices'])
                 self.assertEqual(res.formal_writes, exp['formal_writes'])
 
-                if exp['anchors']:
-                    if vid == 'G48':
-                        # Protected hotel brand anchor ("Shangri-La Hotel Guangzhou") preserves all expected tokens
-                        self.assertEqual(len(res.anchors), 1)
-                        self.assertEqual(res.anchor_records[0].kind, 'hotel_brand')
-                        self.assertEqual(list(res.anchor_records[0].tokens), exp['anchors'])
-                    else:
-                        self.assertEqual(list(res.anchors), exp['anchors'])
-                else:
-                    self.assertEqual(list(res.anchors), [])
+                # P2-2: Uniform anchor contract across ALL 58 vectors (no G48 special-case bypass!)
+                self.assertEqual(list(res.anchors), exp['anchors'])
+                if vid == 'G48':
+                    self.assertEqual(len(res.anchor_records), 1)
+                    self.assertEqual(res.anchor_records[0].kind, 'hotel_brand')
+                    self.assertEqual(res.anchor_records[0].label, 'Shangri-La Hotel Guangzhou')
+                    self.assertEqual(list(res.anchor_records[0].tokens), exp['anchors'])
 
                 if 'order' in exp:
                     self.assertEqual(res.order, exp['order'])
@@ -231,6 +231,84 @@ class Ws2Geo58VectorsRegressionTests(unittest.TestCase):
         r_fuzzy = resolve_geo_intent('Gwangjou', locale='en')
         self.assertEqual(r_fuzzy.state, 'confirm_single_translation')
         self.assertEqual(r_fuzzy.choices, ('Guangzhou',))
+
+    def test_r1_natural_language_8_locale_queries_and_p0_1_p1_2_p2_regressions(self) -> None:
+        # P0-1: Real 8-locale natural-language planning queries MUST resolve cleanly (never falsely `partial`!)
+        nl_cases: list[tuple[str, str, str, tuple[str, ...], int | None]] = [
+            ('Plan a 3-day trip to Canton and Shunde', 'en', 'resolved_multi_leg', ('CN_440100', 'CN_440600'), 3),
+            ('I want to visit Beijing and Shanghai for 5 days', 'en', 'resolved_multi_leg', ('CN_110000', 'CN_310000'), 5),
+            ("Let's go to Hangzhou and Suzhou", 'en', 'resolved_multi_leg', ('CN_330100', 'CN_320500'), None),
+            ('Beijing to Guangzhou and back to Beijing, 5 days', 'en', 'resolved_multi_leg', ('CN_110000', 'CN_440100', 'CN_110000'), 5),
+            ('3-day family vacation to Guangzhou and Foshan', 'en', 'resolved_multi_leg', ('CN_440100', 'CN_440600'), 3),
+            ('Shangri-La Hotel, Beijing', 'en', 'resolved_single', ('CN_110000',), None),
+            ('Bonjour, je veux aller à Pékin et Canton', 'fr', 'resolved_multi_leg', ('CN_110000', 'CN_440100'), None),
+            ('Hola, quiero viajar a Pekín y Cantón', 'es', 'resolved_multi_leg', ('CN_110000', 'CN_440100'), None),
+            ('Hallo, ich möchte nach Peking und Guangzhou reisen', 'de', 'resolved_multi_leg', ('CN_110000', 'CN_440100'), None),
+            ('北京和西安，想去爬山', 'zh', 'resolved_multi_leg', ('CN_110000', 'CN_610100'), None),
+            ('广州和佛山，顺便去老城', 'zh', 'resolved_multi_leg', ('CN_440100', 'CN_440600'), None),
+            # Stage 12 `has_hit` coverage for protected transit routes & hotel brands
+            ('去广州和广佛线', 'zh', 'resolved_single', ('CN_440100',), None),
+            ('Shangri-La Hotel and Guangzhou', 'en', 'resolved_single', ('CN_440100',), None),
+        ]
+        for text, loc, exp_state, exp_keys, exp_days in nl_cases:
+            with self.subTest(nl_text=text, locale=loc):
+                res = resolve_geo_intent(text, locale=loc)
+                self.assertEqual(res.state, exp_state, msg=res)
+                self.assertEqual(res.ordered_parent_keys, exp_keys, msg=res)
+                self.assertEqual(res.duration_days, exp_days, msg=res)
+                self.assertEqual(res.missing, (), msg=res)
+                for surface in res.user_visible_texts():
+                    self.assertEqual(find_raw_city_codes(surface), (), msg=surface)
+
+        # Verify Shangri-La Hotel, Beijing forbids Yunnan Diqing (CN_533400) and captures hotel_brand anchor
+        r_hotel = resolve_geo_intent('Shangri-La Hotel, Beijing', locale='en')
+        self.assertNotIn('CN_533400', r_hotel.ordered_parent_keys)
+        self.assertEqual(r_hotel.anchors, ('Shangri-La', 'Hotel', 'Beijing'))
+        self.assertEqual(r_hotel.anchor_records[0].kind, 'hotel_brand')
+        self.assertEqual(r_hotel.anchor_records[0].city_key, 'CN_110000')
+
+        # True peer-coordinated missing destination still triggers `partial` cleanly
+        r_partial_zh = resolve_geo_intent('广州、佛山和火星市', locale='zh')
+        self.assertEqual(r_partial_zh.state, 'partial')
+        self.assertEqual(r_partial_zh.recognized, ('CN_440100', 'CN_440600'))
+        self.assertEqual(r_partial_zh.missing, ('火星市',))
+        r_partial_en = resolve_geo_intent('Beijing, Guangzhou, and ZZZville', locale='en')
+        self.assertEqual(r_partial_en.state, 'partial')
+        self.assertEqual(r_partial_en.recognized, ('CN_110000', 'CN_440100'))
+        self.assertEqual(r_partial_en.missing, ('ZZZville',))
+
+        # P1-2: Mixed recognized city + unresolved homonym MUST trigger `disambiguate_homonym` (never swallow/partial!)
+        for text, exp_rec in (('去北京顺便去西湖区', ('CN_110000',)), ('广州和西湖区', ('CN_440100',))):
+            with self.subTest(mixed_homonym=text):
+                r_hom = resolve_geo_intent(text, locale='zh')
+                self.assertEqual(r_hom.state, 'disambiguate_homonym', msg=r_hom)
+                self.assertEqual(r_hom.ordered_parent_keys, ())
+                self.assertEqual(r_hom.recognized, exp_rec)
+                self.assertEqual(r_hom.choices, ('杭州·西湖区', '南昌·西湖区'))
+                for surface in r_hom.user_visible_texts():
+                    self.assertEqual(find_raw_city_codes(surface), (), msg=surface)
+
+        # P2-1: Reversed multi-city order attaches protected street via likely_city_keys intersection (CN_440100!)
+        r_rev_street = resolve_geo_intent('佛山和广州三日游，顺便去北京路步行街', locale='zh')
+        self.assertEqual(r_rev_street.state, 'resolved_multi_leg')
+        self.assertEqual(r_rev_street.ordered_parent_keys, ('CN_440600', 'CN_440100'))
+        self.assertEqual(r_rev_street.anchors, ('北京路步行街',))
+        self.assertNotIn('CN_110000', r_rev_street.ordered_parent_keys)
+        street_recs = [rec for rec in r_rev_street.anchor_records if rec.label == '北京路步行街']
+        self.assertEqual(len(street_recs), 1)
+        self.assertEqual(street_recs[0].city_key, 'CN_440100')
+
+        # P2-4: English G47 duration contradiction with preposition gap ("for 2 days") triggers `clarify_duration`
+        r_g47_en = resolve_geo_intent(
+            'Guangzhou for 2 days, Foshan for 2 days, total 3 days, no same-day switch',
+            locale='en',
+        )
+        self.assertEqual(r_g47_en.state, 'clarify_duration', msg=r_g47_en)
+        self.assertEqual(r_g47_en.ordered_parent_keys, ())
+        self.assertEqual(r_g47_en.recognized, ('CN_440100', 'CN_440600'))
+        self.assertIsNone(r_g47_en.duration_days)
+        for surface in r_g47_en.user_visible_texts():
+            self.assertEqual(find_raw_city_codes(surface), (), msg=surface)
 
     def test_guangfo_resolution_end_to_end_compatible_with_tier2_amap_bbox_and_budget_gate(self) -> None:
         # 1. Resolve "规划广佛三日游" -> [CN_440100, CN_440600]

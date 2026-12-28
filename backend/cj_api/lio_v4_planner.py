@@ -75,6 +75,7 @@ from cj_api.lio_v4_geo import (
     city_key_for_slug,
     derive_admin_parent_chain,
     find_raw_city_codes,
+    localized_city_name,
     normalize_locale,
     validate_plan_projection,
 )
@@ -2358,11 +2359,13 @@ class DualTrackPlanner:
                     )
                 )
             elif not any(ent.belongs_to_city(ck) for ck in allowed_city_keys):
+                ent_city = localized_city_name(ent.city_key, locale)
+                target_cities = ', '.join(localized_city_name(ck, locale) for ck in sorted(allowed_city_keys))
                 violations.append(
                     GeoViolation(
                         code='ADMIN_PARENT_CHAIN_MISMATCH',
                         canonical_id=cid,
-                        detail=f'must_include_id {cid!r} ({ent.city_key}) does not belong to target legs {sorted(allowed_city_keys)}.',
+                        detail=f'must_include_id {cid!r} ({ent_city}) does not belong to target legs ({target_cities}).',
                     )
                 )
 
@@ -2596,6 +2599,7 @@ class DualTrackPlanner:
             if rec is None:
                 ent = scoped_registry.get(node.canonical_id)
                 if ent is not None and not ent.belongs_to_city(leg.city_key):
+                    leg_city = localized_city_name(leg.city_key, normalize_locale(request.locale))
                     violations.append(
                         GeoViolation(
                             code='ADMIN_PARENT_CHAIN_MISMATCH',
@@ -2603,7 +2607,7 @@ class DualTrackPlanner:
                             leg_no=leg.leg_no,
                             node_id=node.node_id,
                             canonical_id=node.canonical_id,
-                            detail=f'Entity {node.canonical_id!r} does not belong to leg {leg.leg_no} ({leg.city_key}).',
+                            detail=f'Entity {node.canonical_id!r} does not belong to leg {leg.leg_no} ({leg_city}).',
                         )
                     )
                 continue
@@ -2845,7 +2849,7 @@ class DualTrackPlanner:
                 violations.append(
                     GeoViolation(
                         code='BARE_INTERNAL_CITY_CODE_LEAK',
-                        detail=f'Raw internal city code leaked into user-visible text: {code_leaks}',
+                        detail=f'Detected {len(code_leaks)} bare internal city code(s) in user-visible text.',
                     )
                 )
                 break
@@ -2870,6 +2874,18 @@ class DualTrackPlanner:
                         code='INVALID_DECLARED_GAP_DAY',
                         day=raw_d if type(raw_d) is int else None,
                         detail=f'Invalid declared gap day {raw_d!r}: {raw_kind!r}.',
+                    )
+                )
+            elif (
+                raw_kind == 'transfer'
+                and request.mode != 'compare'
+                and not any(legs[i].days[-1] < raw_d < legs[i + 1].days[0] for i in range(len(legs) - 1))
+            ):
+                violations.append(
+                    GeoViolation(
+                        code='INVALID_DECLARED_GAP_DAY',
+                        day=raw_d,
+                        detail=f"Declared 'transfer' gap day {raw_d} must sit strictly between two adjacent legs.",
                     )
                 )
             else:
@@ -2933,60 +2949,67 @@ class DualTrackPlanner:
                     )
                 )
 
-        # P16: Same-day multi-city full-schedule collision & intercity feasibility guard
+        # P16 (P1-1 + P0-2): Same-day multi-city collision & intercity feasibility guard across ALL paths
+        # (both local deterministic solver AND selector_port paths; fail-closed when coords are missing!)
         legs_by_day: dict[int, list[PlanLegSpec]] = {}
         for leg in legs:
             for d in dict.fromkeys(leg.days):
                 legs_by_day.setdefault(d, []).append(leg)
 
+        norm_locale = normalize_locale(request.locale)
         for d, day_legs in sorted(legs_by_day.items()):
             if len(day_legs) <= 1:
                 continue
-            if request.selector_port is None:
-                if not request.allow_same_day_transfer:
+            if not request.allow_same_day_transfer:
+                day_cities = ', '.join(localized_city_name(l.city_key, norm_locale) for l in day_legs)
+                violations.append(
+                    GeoViolation(
+                        code='SAME_DAY_MULTI_CITY_CONFLICT',
+                        day=d,
+                        leg_no=day_legs[1].leg_no,
+                        detail=(
+                            f'Day {d} assigns full schedules to multiple cities '
+                            f'({day_cities}) without an authorized same-day split.'
+                        ),
+                    )
+                )
+                continue
+            if len(day_legs) > 3:
+                violations.append(
+                    GeoViolation(
+                        code='SAME_DAY_CAPACITY_EXCEEDED',
+                        day=d,
+                        detail=f'Day {d} cannot schedule {len(day_legs)} separate city legs without overlap.',
+                    )
+                )
+                continue
+            for k in range(len(day_legs) - 1):
+                la, lb = day_legs[k], day_legs[k + 1]
+                if la.city_key == lb.city_key:
+                    continue
+                c_a = city_center_coords(la.city_key)
+                c_b = city_center_coords(lb.city_key)
+                dist_km = _haversine_km(c_a[0], c_a[1], c_b[0], c_b[1]) if (c_a and c_b) else None
+                has_ver_transit = bool(
+                    request.verified_transits.get((la.leg_no, lb.leg_no), (None, False))[1]
+                )
+                if not has_ver_transit and (dist_km is None or dist_km > 300.0):
+                    dist_desc = (
+                        f'across ~{round(dist_km)} km'
+                        if dist_km is not None
+                        else 'between cities without verified coordinates'
+                    )
                     violations.append(
                         GeoViolation(
-                            code='SAME_DAY_MULTI_CITY_CONFLICT',
+                            code='SAME_DAY_INTERCITY_INFEASIBLE',
                             day=d,
-                            leg_no=day_legs[1].leg_no,
+                            leg_no=lb.leg_no,
                             detail=(
-                                f'Day {d} assigns full schedules to multiple cities '
-                                f'({[l.city_key for l in day_legs]}) without an authorized same-day split.'
+                                f'Same-day transfer on Day {d} {dist_desc} requires '
+                                'verified fast transit evidence or separate travel days.'
                             ),
                         )
                     )
-                    continue
-                if len(day_legs) > 3:
-                    violations.append(
-                        GeoViolation(
-                            code='SAME_DAY_CAPACITY_EXCEEDED',
-                            day=d,
-                            detail=f'Day {d} cannot schedule {len(day_legs)} separate city legs without overlap.',
-                        )
-                    )
-                    continue
-                for k in range(len(day_legs) - 1):
-                    la, lb = day_legs[k], day_legs[k + 1]
-                    if la.city_key == lb.city_key:
-                        continue
-                    c_a = city_center_coords(la.city_key)
-                    c_b = city_center_coords(lb.city_key)
-                    dist_km = _haversine_km(c_a[0], c_a[1], c_b[0], c_b[1]) if (c_a and c_b) else None
-                    has_ver_transit = bool(
-                        request.verified_transits.get((la.leg_no, lb.leg_no), (None, False))[1]
-                    )
-                    if dist_km is not None and dist_km > 300.0 and not has_ver_transit:
-                        violations.append(
-                            GeoViolation(
-                                code='SAME_DAY_INTERCITY_INFEASIBLE',
-                                day=d,
-                                leg_no=lb.leg_no,
-                                detail=(
-                                    f'Same-day transfer on Day {d} across ~{round(dist_km)} km requires '
-                                    'verified fast transit evidence or separate travel days.'
-                                ),
-                            )
-                        )
         return violations
 
     def _build_safety_notices(
@@ -3074,20 +3097,50 @@ class DualTrackPlanner:
                 defer_telemetry_emit=_defer_telemetry_emit,
             )
 
-        # Normalize leg specs early
-        try:
-            legs = tuple(leg.normalized_leg_spec() for leg in request.legs)
-        except ValueError:
+        # Normalize leg specs early with distinct validation codes (P2-3: INVALID_LEG_NO / INVALID_LEG_DAYS / INVALID_LEG_CITY_KEY)
+        leg_input_violations: list[GeoViolation] = []
+        normalized_legs: list[PlanLegSpec] = []
+        for raw_leg in request.legs:
+            if type(raw_leg.leg_no) is not int or raw_leg.leg_no < 1:
+                leg_input_violations.append(
+                    GeoViolation(
+                        code='INVALID_LEG_NO',
+                        detail=f'leg_no must be a positive integer, got {raw_leg.leg_no!r}.',
+                    )
+                )
+                continue
+            if not raw_leg.days or any(type(d) is not int or d < 1 for d in raw_leg.days):
+                leg_input_violations.append(
+                    GeoViolation(
+                        code='INVALID_LEG_DAYS',
+                        leg_no=raw_leg.leg_no,
+                        detail=f'Leg {raw_leg.leg_no} days must be non-empty positive integers, got {raw_leg.days!r}.',
+                    )
+                )
+                continue
+            try:
+                norm_ck = city_key_for_slug(raw_leg.city_key)
+                normalized_legs.append(PlanLegSpec(leg_no=raw_leg.leg_no, city_key=norm_ck, days=tuple(raw_leg.days)))
+            except ValueError:
+                leg_input_violations.append(
+                    GeoViolation(
+                        code='INVALID_LEG_CITY_KEY',
+                        leg_no=raw_leg.leg_no,
+                        detail=f'Leg {raw_leg.leg_no} has an invalid city identifier.',
+                    )
+                )
+        if leg_input_violations:
             return self._fail_closed_result(
                 request=request,
                 track=track,
                 pace=pace,
                 geo_version=self._catalog.registry.geo_version,
-                violations=(GeoViolation(code='INVALID_LEG_CITY_KEY', detail='Invalid leg city_key.'),),
+                violations=tuple(leg_input_violations),
                 budget_receipts=(),
                 tracker=tracker,
                 defer_telemetry_emit=_defer_telemetry_emit,
             )
+        legs = tuple(normalized_legs)
 
         # Single-calendar hard timeline pre-check (WS-1 P13–P19): fail closed BEFORE any solver/Tier 2 call!
         calendar_pre_violations = self._validate_single_calendar_request(request, legs)
