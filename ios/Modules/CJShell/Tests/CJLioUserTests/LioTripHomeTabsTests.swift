@@ -125,99 +125,110 @@ struct LioTripHomeTabsTests {
         return try JourneyV1.snapshot(Data(json.utf8))
     }
 
-    // MARK: - Segment metadata & copy
+    // MARK: - Segment metadata & copy (Plan E: Now / Full Plan)
 
     @Test func segmentsHaveFixedOrderBilingualTitlesAndStableIDs() {
-        #expect(LioTripsSegment.allCases == [.today, .itinerary, .map])
-        #expect(LioTripsSegment.today.title(.english) == "Today")
-        #expect(LioTripsSegment.today.title(.chinese) == "今天")
-        #expect(LioTripsSegment.itinerary.title(.english) == "Itinerary")
-        #expect(LioTripsSegment.itinerary.title(.chinese) == "行程")
-        #expect(LioTripsSegment.map.title(.english) == "Map")
-        #expect(LioTripsSegment.map.title(.chinese) == "地图")
+        #expect(LioTripsSegment.allCases == [.now, .fullPlan])
+        #expect(LioTripsSegment.now.title(.english) == "Now")
+        #expect(LioTripsSegment.now.title(.chinese) == "此刻")
+        #expect(LioTripsSegment.fullPlan.title(.english) == "Full Plan")
+        #expect(LioTripsSegment.fullPlan.title(.chinese) == "全程")
 
-        #expect(LioTripsSegment.today.accessibilityIdentifier == "lio.trips.segment.today")
-        #expect(LioTripsSegment.itinerary.accessibilityIdentifier == "lio.trips.segment.itinerary")
-        #expect(LioTripsSegment.map.accessibilityIdentifier == "lio.trips.segment.map")
+        #expect(LioTripsSegment.now.accessibilityIdentifier == "lio.trips.segment.now")
+        #expect(LioTripsSegment.fullPlan.accessibilityIdentifier == "lio.trips.segment.full-plan")
 
         for segment in LioTripsSegment.allCases {
-            #expect(!segment.title(.english).isEmpty)
-            #expect(!segment.title(.chinese).isEmpty)
+            for language in LioLanguage.allCases {
+                #expect(!segment.title(language).isEmpty)
+            }
         }
     }
 
     // MARK: - Default landing & manual session persistence
 
     @Test func initialSegmentResolvesEveryPhaseAndNoTrip() {
-        // Before trip with a trip -> Itinerary
-        #expect(LioTripsInitialSegment.resolve(phase: .beforeTrip(daysToGo: 10), hasTrip: true, manualChoice: nil) == .itinerary)
-        #expect(LioTripsInitialSegment.resolve(phase: .beforeTrip(daysToGo: nil), hasTrip: true, manualChoice: nil) == .itinerary)
+        // Before trip with a trip -> Full Plan
+        #expect(LioTripsInitialSegment.resolve(phase: .beforeTrip(daysToGo: 10), hasTrip: true, lockedSegment: nil) == .fullPlan)
+        #expect(LioTripsInitialSegment.resolve(phase: .beforeTrip(daysToGo: nil), hasTrip: true, lockedSegment: nil) == .fullPlan)
 
-        // Arrival, in China, departure, ended -> Today
-        #expect(LioTripsInitialSegment.resolve(phase: .arrivalDay, hasTrip: true, manualChoice: nil) == .today)
-        #expect(LioTripsInitialSegment.resolve(phase: .inChina(day: 2), hasTrip: true, manualChoice: nil) == .today)
-        #expect(LioTripsInitialSegment.resolve(phase: .departureDay(day: 3), hasTrip: true, manualChoice: nil) == .today)
-        #expect(LioTripsInitialSegment.resolve(phase: .ended, hasTrip: true, manualChoice: nil) == .today)
+        // Arrival, in China, departure, ended -> Now
+        #expect(LioTripsInitialSegment.resolve(phase: .arrivalDay, hasTrip: true, lockedSegment: nil) == .now)
+        #expect(LioTripsInitialSegment.resolve(phase: .inChina(day: 2), hasTrip: true, lockedSegment: nil) == .now)
+        #expect(LioTripsInitialSegment.resolve(phase: .departureDay(day: 3), hasTrip: true, lockedSegment: nil) == .now)
+        #expect(LioTripsInitialSegment.resolve(phase: .ended, hasTrip: true, lockedSegment: nil) == .now)
 
-        // No trip -> Today (even in beforeTrip phase)
-        #expect(LioTripsInitialSegment.resolve(phase: .beforeTrip(daysToGo: nil), hasTrip: false, manualChoice: nil) == .today)
-        #expect(LioTripsInitialSegment.resolve(phase: .arrivalDay, hasTrip: false, manualChoice: nil) == .today)
-        #expect(LioTripsInitialSegment.resolve(phase: .inChina(day: 1), hasTrip: false, manualChoice: nil) == .today)
-        #expect(LioTripsInitialSegment.resolve(phase: .departureDay(day: 1), hasTrip: false, manualChoice: nil) == .today)
-        #expect(LioTripsInitialSegment.resolve(phase: .ended, hasTrip: false, manualChoice: nil) == .today)
+        // No trip -> Now (even in beforeTrip phase)
+        #expect(LioTripsInitialSegment.resolve(phase: .beforeTrip(daysToGo: nil), hasTrip: false, lockedSegment: nil) == .now)
+        #expect(LioTripsInitialSegment.resolve(phase: .arrivalDay, hasTrip: false, lockedSegment: nil) == .now)
+        #expect(LioTripsInitialSegment.resolve(phase: .inChina(day: 1), hasTrip: false, lockedSegment: nil) == .now)
+        #expect(LioTripsInitialSegment.resolve(phase: .departureDay(day: 1), hasTrip: false, lockedSegment: nil) == .now)
+        #expect(LioTripsInitialSegment.resolve(phase: .ended, hasTrip: false, lockedSegment: nil) == .now)
 
-        // Manual choice overrides default across all phases
+        // Locked choice overrides default across all phases
         for choice in LioTripsSegment.allCases {
-            #expect(LioTripsInitialSegment.resolve(phase: .beforeTrip(daysToGo: 5), hasTrip: true, manualChoice: choice) == choice)
-            #expect(LioTripsInitialSegment.resolve(phase: .arrivalDay, hasTrip: true, manualChoice: choice) == choice)
-            #expect(LioTripsInitialSegment.resolve(phase: .inChina(day: 2), hasTrip: true, manualChoice: choice) == choice)
-            #expect(LioTripsInitialSegment.resolve(phase: .departureDay(day: 3), hasTrip: true, manualChoice: choice) == choice)
-            #expect(LioTripsInitialSegment.resolve(phase: .beforeTrip(daysToGo: nil), hasTrip: false, manualChoice: choice) == choice)
+            #expect(LioTripsInitialSegment.resolve(phase: .beforeTrip(daysToGo: 5), hasTrip: true, lockedSegment: choice) == choice)
+            #expect(LioTripsInitialSegment.resolve(phase: .arrivalDay, hasTrip: true, lockedSegment: choice) == choice)
+            #expect(LioTripsInitialSegment.resolve(phase: .inChina(day: 2), hasTrip: true, lockedSegment: choice) == choice)
+            #expect(LioTripsInitialSegment.resolve(phase: .departureDay(day: 3), hasTrip: true, lockedSegment: choice) == choice)
+            #expect(LioTripsInitialSegment.resolve(phase: .beforeTrip(daysToGo: nil), hasTrip: false, lockedSegment: choice) == choice)
         }
     }
 
     @Test func sessionKeepsManualChoiceOnRefreshAndResetsOnTripOrAccountChange() {
         var session = LioTripsTabSession()
-        let firstSync = session.sync(tripID: "trip-a", accountKey: "acct-1")
+        let firstSync = session.sync(tripID: "trip-a", accountKey: "acct-1", phase: .beforeTrip(daysToGo: 7), hasTrip: true)
         #expect(firstSync)
-        #expect(session.activeSegment(phase: .beforeTrip(daysToGo: 7), hasTrip: true) == .itinerary)
+        #expect(session.hasUserOrSessionSelectedMode)
+        #expect(session.activeSegment(phase: .beforeTrip(daysToGo: 7), hasTrip: true) == .fullPlan)
+        // Phase tick during same session must NOT auto-jump away from latched .fullPlan
+        #expect(session.activeSegment(phase: .inChina(day: 1), hasTrip: true) == .fullPlan)
 
-        session.select(.today)
+        session.select(.now)
         // Refresh on same trip and same account preserves manual selection
-        let refreshSync = session.sync(tripID: "trip-a", accountKey: "acct-1")
+        let refreshSync = session.sync(tripID: "trip-a", accountKey: "acct-1", phase: .beforeTrip(daysToGo: 7), hasTrip: true)
         #expect(!refreshSync)
-        #expect(session.manualChoice == .today)
-        #expect(session.activeSegment(phase: .beforeTrip(daysToGo: 7), hasTrip: true) == .today)
+        #expect(session.lockedSegment == .now)
+        #expect(session.activeSegment(phase: .beforeTrip(daysToGo: 7), hasTrip: true) == .now)
 
-        // Today mini-map tap jumps straight to .map locked to day 2
+        // Opening fullscreen map overlay locked to day 2 does NOT alter lockedSegment
         session.openMap(day: 2)
-        #expect(session.manualChoice == .map)
+        #expect(session.isMapOverlayPresented)
+        #expect(session.lockedSegment == .now)
         #expect(session.mapScope == .day(2))
-        let sameTripSync = session.sync(tripID: "trip-a", accountKey: "acct-1")
+        let sameTripSync = session.sync(tripID: "trip-a", accountKey: "acct-1", phase: .inChina(day: 2), hasTrip: true)
         #expect(!sameTripSync)
         #expect(session.mapScope == .day(2))
+        #expect(session.isMapOverlayPresented)
+        session.closeMapOverlay()
+        #expect(!session.isMapOverlayPresented)
+        #expect(session.lockedSegment == .now)
 
-        // Switching trip ID resets manual choice and map filter
+        // Switching trip ID resets locked choice, closes map overlay, and resets map filter
         let nextTripSync = session.sync(tripID: "trip-b", accountKey: "acct-1")
         #expect(nextTripSync)
-        #expect(session.manualChoice == nil)
+        #expect(!session.hasUserOrSessionSelectedMode)
+        #expect(session.lockedSegment == nil)
+        #expect(!session.isMapOverlayPresented)
         #expect(session.mapScope == .wholeTrip)
-        #expect(session.activeSegment(phase: .beforeTrip(daysToGo: 3), hasTrip: true) == .itinerary)
+        #expect(session.activeSegment(phase: .beforeTrip(daysToGo: 3), hasTrip: true) == .fullPlan)
 
-        // Switching account resets manual choice and map filter even if trip ID matches
-        session.select(.map)
-        session.selectMapScope(.city("Shanghai"))
+        // Switching account resets locked choice and map filter even if trip ID matches
+        session.select(.fullPlan)
+        session.openMapOverlay(scope: .city("Shanghai"))
         let nextAccountSync = session.sync(tripID: "trip-b", accountKey: "acct-2")
         #expect(nextAccountSync)
-        #expect(session.manualChoice == nil)
+        #expect(session.lockedSegment == nil)
+        #expect(!session.isMapOverlayPresented)
         #expect(session.mapScope == .wholeTrip)
 
         // Sign-out / end trip clears state
-        session.select(.itinerary)
+        session.select(.fullPlan)
+        session.openMapOverlay()
         session.reset()
         #expect(session.tripID == nil)
         #expect(session.accountKey == nil)
-        #expect(session.manualChoice == nil)
+        #expect(session.lockedSegment == nil)
+        #expect(!session.isMapOverlayPresented)
         #expect(session.mapScope == .wholeTrip)
     }
 
@@ -263,7 +274,8 @@ struct LioTripHomeTabsTests {
 
         var session = LioTripsTabSession(tripID: plan.tripID, accountKey: "acct-1")
         session.openMap(day: todayMap.dayNumber)
-        #expect(session.activeSegment(phase: list.phase, hasTrip: list.hasTrip) == .map)
+        #expect(session.isMapOverlayPresented)
+        #expect(session.activeSegment(phase: list.phase, hasTrip: list.hasTrip) == .now)
         #expect(session.mapScope == .day(2))
         #expect(projection.input(for: session.mapScope) == todayMap.today)
         #expect(projection.places(for: session.mapScope) == LioTripMapPlaces.places(todayMap.places, day: todayMap.dayNumber))

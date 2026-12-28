@@ -67,12 +67,12 @@ struct LioTripHome: View {
     @State private var openedReminder: String?
     @State private var visaStayExpandTrigger = 0
     @State private var liveActivityScrollTarget: String?
-    /// Fixed three-view state (`Today / Itinerary / Map`) kept across refreshes for the current trip & account.
+    /// Plan E two-view state (`Now / Full Plan`) + expandable map overlay, locked in-session so refreshes never auto-jump.
     @State private var tabSession = LioTripsTabSession()
-    /// Journey proposal change cards surfaced at the top level of `Itinerary`.
+    /// Journey proposal change cards surfaced at the top level of `Full Plan`.
     @State private var changeBoard: LioTripChangeBoard?
     @State private var changeBoardScope: LioTripsBoardScope?
-    /// Live canvas snapshot reported by the embedded `Itinerary` canvas so `Map` stays in sync.
+    /// Live canvas snapshot reported by the embedded `Full Plan` canvas so the Map overlay stays in sync.
     @State private var embeddedCanvas: LioTripsEmbeddedCanvasGate.CachedCanvas?
     @State private var selectedMapPointID: String?
     @State private var mapLocateRequest = 0
@@ -84,6 +84,17 @@ struct LioTripHome: View {
     @State private var mapDriverTemplateID: String?
     @State private var hotelCardDriver: LioTripsHotelMatch?
     @State private var nextStopDriver: LioTripsTodayProjection.NextStop?
+    /// In-place stop voucher sheet (personal view) and R12-sanitized public ShowCard sheet.
+    @State private var presentedStopPass: LioTripStopPass?
+    /// Queued public ShowCard presented inside `presentedStopPass`'s `onDismiss` to avoid UIKit dual-sheet drops.
+    @State private var pendingPublicShowCard: LioTripPublicShowCard?
+    @State private var presentedPublicShowCard: LioTripPublicShowCard?
+    /// Read-only historical journey sheet (`GET /v1/journey/history/{journey_id}`, P11/R09).
+    @State private var presentedHistoricalJourneyID: String?
+    /// Idempotent `end()` tracking (P11/R09): binds action ID to the exact target journey ID so late settlement never wipes J2.
+    @State private var pendingEndActionID: String?
+    @State private var pendingEndJourneyID: String?
+    @State private var endJourneyBusy = false
     @State private var deviceImportStatus: LioJourneyDeviceImportCopy.Status = .idle
     @State private var deviceImportBusy = false
     @State private var deviceImportActionID: String?
@@ -105,7 +116,6 @@ struct LioTripHome: View {
     @State private var expandedSteps: Set<String> = []
     /// What to do once the sheet that asked a question has closed (#1979).
     @State private var after: After?
-    @ScaledMetric(relativeTo: .body) private var todayMapCardHeight: CGFloat = 168
 
     private struct TabIdentity: Equatable {
         let tripID: String?
@@ -238,19 +248,14 @@ struct LioTripHome: View {
         )
         return VStack(spacing: 0) {
             tripsHeader(list: list)
-            LioTripsSegmentPicker(language: language, selection: segmentBinding)
+            planETopModeBar(selection: segmentBinding)
                 .padding(.horizontal, LioTheme.Spacing.md)
                 .padding(.top, LioTheme.Spacing.xxs)
                 .padding(.bottom, LioTheme.Spacing.sm)
-            if activeSegment == .map {
-                mapContent(list: list)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else {
-                nonMapScrollContent(list: list, activeSegment: activeSegment, nowDate: nowDate)
-            }
+            nonMapScrollContent(list: list, activeSegment: activeSegment, nowDate: nowDate)
         }
-        .onAppear { syncTabSession(identity) }
-        .onChange(of: identity) { _, next in syncTabSession(next) }
+        .onAppear { syncTabSession(identity, phase: list.phase, hasTrip: list.hasTrip) }
+        .onChange(of: identity) { _, next in syncTabSession(next, phase: list.phase, hasTrip: list.hasTrip) }
         .task(id: liveActivitySyncKey(for: liveSnapshot)) {
             await syncLiveActivity(liveSnapshot, now: nowDate)
         }
@@ -258,6 +263,92 @@ struct LioTripHome: View {
             guard let destination else { return }
             routeLiveActivityDestination(destination, list: list, projection: projection)
         }
+        .fullScreenCover(isPresented: isMapOverlayPresented) {
+            fullscreenMapOverlay(list: list)
+        }
+    }
+
+    private var isMapOverlayPresented: Binding<Bool> {
+        Binding(
+            get: { tabSession.isMapOverlayPresented },
+            set: { presented in
+                var transaction = Transaction()
+                transaction.disablesAnimations = reduceMotion
+                withTransaction(transaction) {
+                    if presented {
+                        tabSession.openMapOverlay()
+                    } else {
+                        tabSession.closeMapOverlay()
+                    }
+                }
+            }
+        )
+    }
+
+    private func presentMapOverlay(day: Int? = nil) {
+        var transaction = Transaction()
+        transaction.disablesAnimations = reduceMotion
+        withTransaction(transaction) {
+            if let day {
+                tabSession.openMap(day: day)
+            } else {
+                tabSession.openMapOverlay()
+            }
+        }
+    }
+
+    private func dismissMapOverlay() {
+        var transaction = Transaction()
+        transaction.disablesAnimations = reduceMotion
+        withTransaction(transaction) {
+            tabSession.closeMapOverlay()
+        }
+    }
+
+    @ViewBuilder
+    private func planETopModeBar(selection: Binding<LioTripsSegment>) -> some View {
+        let mapButton = Button {
+            presentMapOverlay()
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "map")
+                    .font(.subheadline.weight(.semibold))
+                    .accessibilityHidden(true)
+                if typeSize.isAccessibilitySize {
+                    Text(LioTripsMapScopeCopy.openRouteMap(language))
+                        .font(.subheadline.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .foregroundStyle(LioGlassPalette.selected)
+            .padding(.horizontal, typeSize.isAccessibilitySize ? LioTheme.Spacing.md : 0)
+            .frame(minWidth: 44, minHeight: 44)
+            .lioFloatingSurface(Capsule(), interactive: true, style: .clear)
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(LioTripsMapScopeCopy.openRouteMap(language))
+        .accessibilityHint(LioTripsMapScopeCopy.openRouteMapHint(language))
+        .accessibilityIdentifier("lio.trips.map.expand")
+
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                LioTripsSegmentPicker(language: language, selection: selection)
+                mapButton
+            }
+        } else {
+            HStack(spacing: LioTheme.Spacing.xs) {
+                LioTripsSegmentPicker(language: language, selection: selection)
+                mapButton
+            }
+        }
+    }
+
+    private func fullscreenMapOverlay(list: LioTripChecklist) -> some View {
+        mapContent(list: list)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .ignoresSafeArea(edges: .bottom)
+            .tint(LioTheme.vermilion)
     }
 
     private func nonMapScrollContent(list: LioTripChecklist, activeSegment: LioTripsSegment, nowDate: Date) -> some View {
@@ -265,13 +356,14 @@ struct LioTripHome: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
                     if plansUnreadable { newerPlansNotice }
+                    if pendingEndActionID != nil {
+                        pendingEndNotice
+                    }
                     switch activeSegment {
-                    case .today:
+                    case .now:
                         todayContent(list: list, nowDate: nowDate)
-                    case .itinerary:
+                    case .fullPlan:
                         itineraryContent(list: list, nowDate: nowDate)
-                    case .map:
-                        EmptyView()
                     }
                     if model.saveFailed {
                         Label(language.text("This change could not be saved on this phone.", "这次改动没能存到手机上。"),
@@ -281,11 +373,11 @@ struct LioTripHome: View {
                     }
                 }
                 .padding(LioTheme.Spacing.md)
-                .padding(.bottom, activeSegment == .itinerary ? 16 : 0)
+                .padding(.bottom, activeSegment == .fullPlan ? 16 : 0)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                if activeSegment == .itinerary {
+                if activeSegment == .fullPlan {
                     adjustWithLioBar(list: list)
                 }
             }
@@ -340,10 +432,11 @@ struct LioTripHome: View {
             }
             .onChange(of: language) { changeBoard?.use(language) }
             .onChange(of: journeySyncKey) {
-                // Confirming a `LioTripChangeSection` proposal or any journey edit updates Today, Itinerary, Map,
+                // Confirming a `LioTripChangeSection` proposal or any journey edit updates Now, Full Plan, Map,
                 // Roadbook, and Reminders together without double-invoking `readTools()`.
                 syncChangeBoard()
                 syncDeviceImportReconciliation()
+                syncPendingEndReconciliation()
                 reminderBoard?.wake()
                 Task { @MainActor in
                     await returnHotelModel?.reloadAsync()
@@ -351,6 +444,7 @@ struct LioTripHome: View {
             }
             .onChange(of: journey?.unresolved ?? []) {
                 syncDeviceImportReconciliation()
+                syncPendingEndReconciliation()
             }
             .onChange(of: returnHotelModel?.revision) {
                 hotel = effectiveHotel
@@ -380,7 +474,76 @@ struct LioTripHome: View {
             .sheet(item: $mapDriver) { item in mapDriverSheet(item) }
             .sheet(isPresented: isHotelCardDriverPresented) { hotelCardDriverSheet }
             .sheet(isPresented: isNextStopDriverPresented) { nextStopDriverSheet }
+            .sheet(item: $presentedStopPass, onDismiss: {
+                if let nextCard = pendingPublicShowCard {
+                    pendingPublicShowCard = nil
+                    presentedPublicShowCard = nextCard
+                }
+            }) { pass in
+                LioTripStopPassSheet(pass: pass, language: language) { publicCard in
+                    pendingPublicShowCard = publicCard
+                }
+            }
+            .sheet(item: $presentedPublicShowCard) { publicCard in
+                LioShowCardSheet(
+                    language: language,
+                    content: publicCard.showCardContent,
+                    title: LioTripsMapScopeCopy.showCard(language),
+                    identifierPrefix: "lio.trip-home.public-showcard"
+                )
+            }
+            .sheet(item: historicalSheetBinding) { item in
+                if let journey {
+                    LioHistoricalJourneySheet(
+                        journeyID: item.id,
+                        journeyStore: journey,
+                        language: language
+                    )
+                } else {
+                    LioTripSafeShowCardFallbackSheet(language: language)
+                }
+            }
             .fullScreenCover(isPresented: $showsMedicalCard, onDismiss: { refresh += 1 }) { medicalCardCover }
+    }
+
+    private struct HistoricalJourneySheetItem: Identifiable {
+        let id: String
+    }
+
+    private var historicalSheetBinding: Binding<HistoricalJourneySheetItem?> {
+        Binding(
+            get: { presentedHistoricalJourneyID.map(HistoricalJourneySheetItem.init(id:)) },
+            set: { presentedHistoricalJourneyID = $0?.id }
+        )
+    }
+
+    private var pendingEndNotice: some View {
+        Button {
+            guard !endJourneyBusy, let journey else { return }
+            Task { @MainActor in
+                endJourneyBusy = true
+                defer { endJourneyBusy = false }
+                await journey.reconcile()
+                syncPendingEndReconciliation()
+            }
+        } label: {
+            HStack(spacing: LioTheme.Spacing.sm) {
+                Image(systemName: "clock.arrow.circlepath")
+                    .foregroundStyle(LioTheme.vermilion)
+                    .accessibilityHidden(true)
+                Text(LioTripPlanEPassCopy.endingInProgress(language))
+                    .font(.footnote)
+                    .foregroundStyle(LioTheme.ink)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+            }
+            .padding(LioTheme.Spacing.sm)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("lio.trip-home.end-pending")
     }
 
     private var locationConsentSheet: some View {
@@ -399,40 +562,67 @@ struct LioTripHome: View {
     @ViewBuilder private func mapDriverSheet(_ item: LioTripMapDriver) -> some View {
         let livePlaces = liveMapPlaces()
         if item.belongs(to: savedPlans, templateID: mapDriverTemplateID),
-           let place = item.visible(in: livePlaces, selected: selectedMapPointID ?? item.opened.id) {
+           let place = item.visible(in: livePlaces, selected: selectedMapPointID ?? item.opened.id),
+           let safe = LioTripPublicShowCardSanitizer.makePublicShowCard(
+               id: "map-driver-\(place.id)",
+               requestZH: nil,
+               placeNameZH: place.nameZH,
+               placeNameEN: place.secondName,
+               addressZH: place.address
+           ) {
             LioDriverSign(
                 language: language,
-                nameZH: place.nameZH,
-                nameEN: place.secondName,
-                addressZH: place.address,
+                nameZH: safe.placeNameZH,
+                nameEN: safe.placeNameEN,
+                addressZH: safe.addressZH,
                 identifierPrefix: "lio.tripmap.driver"
             )
+        } else {
+            LioTripSafeShowCardFallbackSheet(language: language)
         }
     }
 
     @ViewBuilder private var hotelCardDriverSheet: some View {
-        if let match = hotelCardDriver, let zh = match.nameZH {
+        if let match = hotelCardDriver,
+           let safe = LioTripPublicShowCardSanitizer.makePublicShowCard(
+               id: "hotel-driver-\(match.id)",
+               requestZH: LioStayHotel.driverRequestZH,
+               placeNameZH: match.nameZH,
+               placeNameEN: match.nameEN,
+               addressZH: match.addressZH
+           ) {
             LioDriverSign(
                 language: language,
-                nameZH: zh,
-                nameEN: match.nameEN,
-                addressZH: match.addressZH,
-                requestZH: LioStayHotel.driverRequestZH,
+                nameZH: safe.placeNameZH,
+                nameEN: safe.placeNameEN,
+                addressZH: safe.addressZH,
+                requestZH: safe.requestZH,
                 identifierPrefix: "lio.trip-home.hotel-driver"
             )
+        } else {
+            LioTripSafeShowCardFallbackSheet(language: language)
         }
     }
 
     @ViewBuilder private var nextStopDriverSheet: some View {
-        if let stop = nextStopDriver {
+        if let stop = nextStopDriver,
+           let safe = LioTripPublicShowCardSanitizer.makePublicShowCard(
+               id: "next-driver-\(stop.id ?? "next")",
+               requestZH: stop.driverRequestZH,
+               placeNameZH: stop.nameZH,
+               placeNameEN: stop.nameEN,
+               addressZH: stop.address
+           ) {
             LioDriverSign(
                 language: language,
-                nameZH: stop.nameZH,
-                nameEN: stop.nameEN,
-                addressZH: stop.address,
-                requestZH: stop.driverRequestZH,
+                nameZH: safe.placeNameZH,
+                nameEN: safe.placeNameEN,
+                addressZH: safe.addressZH,
+                requestZH: safe.requestZH,
                 identifierPrefix: "lio.trip-home.next-driver"
             )
+        } else {
+            LioTripSafeShowCardFallbackSheet(language: language)
         }
     }
 
@@ -464,7 +654,56 @@ struct LioTripHome: View {
     }
 
     private func endCurrentTrip() {
-        model.end(plan: checklist(at: fixedNow ?? .now).plan?.tripID)
+        let list = checklist(at: fixedNow ?? .now)
+        let activePlanID = list.plan?.tripID
+        if isJourneyTrip(list), let journey, let activeJourney = journey.visibleSnapshot?.journey {
+            guard !endJourneyBusy else { return }
+            let targetJourneyID = activeJourney.journeyID
+            let actionID = (pendingEndJourneyID == targetJourneyID ? pendingEndActionID : nil) ?? JourneyV1.newActionID()
+            pendingEndActionID = actionID
+            pendingEndJourneyID = targetJourneyID
+            Task { @MainActor in
+                endJourneyBusy = true
+                defer { endJourneyBusy = false }
+                let outcome = await journey.end(actionID: actionID)
+                switch outcome {
+                case .saved:
+                    pendingEndActionID = nil
+                    pendingEndJourneyID = nil
+                    // P11/R09: clear local trip state ONLY if no newer active journey J2 replaced targetJourneyID.
+                    let currentID = journey.visibleSnapshot?.journey?.journeyID
+                    if currentID == nil || currentID == targetJourneyID {
+                        clearLocalTripAfterEnd(planID: activePlanID)
+                    }
+                case .unknown:
+                    // Keep the exact action ID and target journey ID for later reconciliation; never invent a new ID.
+                    break
+                case .notSaved, .failed:
+                    pendingEndActionID = nil
+                    pendingEndJourneyID = nil
+                }
+            }
+            return
+        }
+        clearLocalTripAfterEnd(planID: activePlanID)
+    }
+
+    private func syncPendingEndReconciliation() {
+        guard let actionID = pendingEndActionID, let targetJourneyID = pendingEndJourneyID, let journey else { return }
+        guard let settled = journey.takeSettled(actionID) else { return }
+        pendingEndActionID = nil
+        pendingEndJourneyID = nil
+        if case .result(let result) = settled, result.state == .saved {
+            // P11/R09: if a newer active journey J2 is already active, leave J2 completely intact.
+            let currentID = journey.visibleSnapshot?.journey?.journeyID
+            if currentID == nil || currentID == targetJourneyID {
+                clearLocalTripAfterEnd(planID: checklist(at: fixedNow ?? .now).plan?.tripID)
+            }
+        }
+    }
+
+    private func clearLocalTripAfterEnd(planID: String?) {
+        model.end(plan: planID)
         // #1741: a new trip starts with Arrival Mode's checklist unticked.
         tools.arrival?.clearProgress()
         tabSession.reset()
@@ -474,6 +713,9 @@ struct LioTripHome: View {
         mapDriver = nil
         hotelCardDriver = nil
         nextStopDriver = nil
+        presentedStopPass = nil
+        pendingPublicShowCard = nil
+        presentedPublicShowCard = nil
         if deviceImportStatus != .waiting {
             deviceImportStatus = .idle
             deviceImportActionID = nil
@@ -488,19 +730,27 @@ struct LioTripHome: View {
         return TabIdentity(tripID: tripID, accountKey: model.storeID?.uuidString)
     }
 
-    private func syncTabSession(_ identity: TabIdentity) {
+    private func syncTabSession(_ identity: TabIdentity, phase: LioTripPhase, hasTrip: Bool) {
         let previousAccount = tabSession.accountKey
-        if tabSession.sync(tripID: identity.tripID, accountKey: identity.accountKey) {
+        if tabSession.sync(tripID: identity.tripID, accountKey: identity.accountKey, phase: phase, hasTrip: hasTrip) {
             embeddedCanvas = nil
             selectedMapPointID = nil
             showsMapStopList = false
             mapDriver = nil
             hotelCardDriver = nil
             nextStopDriver = nil
+            presentedStopPass = nil
+            pendingPublicShowCard = nil
+            presentedPublicShowCard = nil
             // Keep an unresolved device-import action ID across same-account trip refreshes so it can reconcile.
             if previousAccount != identity.accountKey || deviceImportStatus != .waiting {
                 deviceImportStatus = .idle
                 deviceImportActionID = nil
+            }
+            if previousAccount != identity.accountKey {
+                pendingEndActionID = nil
+                pendingEndJourneyID = nil
+                presentedHistoricalJourneyID = nil
             }
             journeyDeleteStatus = nil
         }
@@ -544,9 +794,19 @@ struct LioTripHome: View {
                         Label(LioTripsHeaderCopy.allTrips(language), systemImage: "list.bullet")
                     }
                     .accessibilityIdentifier("lio.trip-home.all-trips")
-                    if model.profile != nil {
-                        Button { sheet = .edit } label: {
-                            Label(LioTripsHeaderCopy.editDatesAndCity(language), systemImage: "calendar")
+                    if let latestEndedID = journey?.visibleArchivedEndedJourneyIDs.first {
+                        Button {
+                            presentedHistoricalJourneyID = latestEndedID
+                        } label: {
+                            Label(LioTripsHeaderCopy.pastTripsHistory(language), systemImage: "archivebox")
+                        }
+                        .accessibilityIdentifier("lio.trip-home.past-history")
+                    }
+                    if model.profile != nil || journey?.visibleSnapshot?.journey != nil {
+                        if model.profile != nil {
+                            Button { sheet = .edit } label: {
+                                Label(LioTripsHeaderCopy.editDatesAndCity(language), systemImage: "calendar")
+                            }
                         }
                         Divider()
                         Button(role: .destructive) { confirmsEnd = true } label: {
@@ -659,7 +919,25 @@ struct LioTripHome: View {
         let nextTitle = projection.nextStop.map { nextDisplayName($0).primary }
         let nextMinutes = LioLiveJourneyHeroModel.minutesUntil(time: projection.nextStop?.time, now: nowDate, timeZone: timeZone)
         let dateLabel = LioTripHomeCopy.dates(arrival: list.arrival, lastDay: list.lastDay, language)
-        let canShowDriver = tools.showCards && ((projection.nextStop?.nameZH.isEmpty == false) || effectiveHotel != nil)
+        let nextHasSafeDriver = projection.nextStop.flatMap { next in
+            LioTripPublicShowCardSanitizer.makePublicShowCard(
+                id: "hero-next-\(next.id ?? "next")",
+                requestZH: next.driverRequestZH,
+                placeNameZH: next.nameZH,
+                placeNameEN: next.nameEN,
+                addressZH: next.address
+            )
+        } != nil
+        let hotelHasSafeDriver = effectiveHotel.flatMap { saved in
+            LioTripPublicShowCardSanitizer.makePublicShowCard(
+                id: "hero-hotel",
+                requestZH: LioStayHotel.driverRequestZH,
+                placeNameZH: saved.place.nameZH,
+                placeNameEN: saved.place.nameEN,
+                addressZH: saved.place.addressZH
+            )
+        } != nil
+        let canShowDriver = tools.showCards && (nextHasSafeDriver || hotelHasSafeDriver)
         let canNavigate = projection.nextStop?.hasCoordinate == true
         let heroModel = LioLiveJourneyHeroModel.make(
             cityName: projection.activeCityName ?? currentCityName(),
@@ -677,15 +955,15 @@ struct LioTripHome: View {
             model: heroModel,
             language: language,
             onShowDriver: canShowDriver ? {
-                if let next = projection.nextStop, !next.nameZH.isEmpty {
+                if nextHasSafeDriver, let next = projection.nextStop {
                     nextStopDriver = next
-                } else if effectiveHotel != nil {
+                } else if hotelHasSafeDriver {
                     sheet = .driver
                 }
             } : nil,
             onNavigate: canNavigate ? {
                 if let next = projection.nextStop, let day = projection.todayDayNumber {
-                    tabSession.openMap(day: day)
+                    presentMapOverlay(day: day)
                     selectedMapPointID = next.id
                 }
             } : nil
@@ -730,11 +1008,6 @@ struct LioTripHome: View {
             if let now = list.now {
                 nowCard(now, list, nowDate: nowDate)
             }
-            #if os(iOS)
-            if LioRedesignFlags.current[.todayMap], let map = LioTodayMap(list: list, language: language) {
-                todayMapCard(map, nextStopName: projection.nextStop.map { nextDisplayName($0).primary })
-            }
-            #endif
             LioReminderCards(language: language, highlighted: openedReminder)
             if !quickTools.isEmpty { usefulRightNowSection(quickTools) }
             if !projection.laterStops.isEmpty { laterTodaySection(projection.laterStops) }
@@ -749,13 +1022,12 @@ struct LioTripHome: View {
             if case .departureDay = list.phase { arrivalTransitBar() }
             LioVisaStayCountdownCard(language: language, fixedNow: fixedNow, defaultArrival: defaultArrivalDay, expandTrigger: visaStayExpandTrigger)
                 .id("lio.visa-stay.card")
-            #if os(iOS)
-            if LioRedesignFlags.current[.todayMap], let map = LioTodayMap(list: list, language: language) {
-                todayMapCard(map, nextStopName: projection.nextStop.map { nextDisplayName($0).primary })
-            }
-            #endif
             if let next = projection.nextStop {
-                todayUpNextCard(next, dayNumber: projection.todayDayNumber ?? 1)
+                todayUpNextCard(
+                    next,
+                    dayNumber: projection.todayDayNumber ?? 1,
+                    fixedItems: journeyActive ? LioTripsFactsProjection.fixedItems(from: journey?.visibleSnapshot) : []
+                )
             } else if let now = list.now {
                 nowCard(now, list, nowDate: nowDate)
             }
@@ -816,84 +1088,11 @@ struct LioTripHome: View {
         return (zh, nil)
     }
 
-    private func todayMapCard(_ map: LioTodayMap, nextStopName: String?) -> some View {
-        let shape = RoundedRectangle(cornerRadius: LioTheme.Radius.hero, style: .continuous)
-        return Button {
-            tabSession.openMap(day: map.dayNumber)
-            selectedMapPointID = nil
-        } label: {
-            let mapHeight = min(todayMapCardHeight, 220)
-            ZStack {
-                LioTripMapSnapshotView(
-                    scene: LioTripMapScene(map.today, language: language),
-                    defaultHeight: mapHeight
-                )
-                .frame(height: mapHeight)
-                .allowsHitTesting(false)
-                .accessibilityHidden(true)
-                VStack {
-                    HStack {
-                        Spacer(minLength: 0)
-                        Image(systemName: "arrow.up.left.and.arrow.down.right")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(LioGlassPalette.selected)
-                            .frame(width: 44, height: 44)
-                            .lioFloatingSurface(Circle(), interactive: false, style: .clear)
-                            .padding(LioTheme.Spacing.sm)
-                            .allowsHitTesting(false)
-                            .accessibilityHidden(true)
-                    }
-                    Spacer(minLength: 0)
-                    if let nextStopName, !nextStopName.isEmpty {
-                        HStack {
-                            Spacer(minLength: 0)
-                            Text(nextStopName)
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(LioTheme.ink)
-                                .lineLimit(1)
-                                .padding(.horizontal, LioTheme.Spacing.sm)
-                                .padding(.vertical, 6)
-                                .background(
-                                    reduceTransparency ? LioTheme.surface : LioTheme.surface.opacity(0.95),
-                                    in: Capsule()
-                                )
-                                .overlay {
-                                    if reduceTransparency {
-                                        Capsule()
-                                            .stroke(LioTheme.hairline, lineWidth: LioTheme.outlineWidth)
-                                            .allowsHitTesting(false)
-                                    }
-                                }
-                                .shadow(
-                                    color: reduceTransparency ? .clear : LioGlassPalette.shadow,
-                                    radius: LioTripsGlassPalette.captionShadowBlur,
-                                    y: 1
-                                )
-                                .padding(LioTheme.Spacing.sm)
-                                .allowsHitTesting(false)
-                                .accessibilityHidden(true)
-                        }
-                    }
-                }
-            }
-            .frame(maxWidth: .infinity)
-            .frame(height: min(todayMapCardHeight, 220))
-            .clipShape(shape)
-            .overlay {
-                shape.stroke(LioTheme.hairline, lineWidth: LioTheme.outlineWidth)
-                    .allowsHitTesting(false)
-            }
-            .contentShape(shape)
-        }
-        .buttonStyle(LioPressableCardStyle(haptic: .lightTap))
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(map.accessibilityLabel(language))
-        .accessibilityHint(LioTripsPhase2Copy.expandMap(language))
-        .accessibilityAddTraits(.isButton)
-        .accessibilityIdentifier("lio.trip-home.today-map")
-    }
-
-    private func todayUpNextCard(_ next: LioTripsTodayProjection.NextStop, dayNumber: Int) -> some View {
+    private func todayUpNextCard(
+        _ next: LioTripsTodayProjection.NextStop,
+        dayNumber: Int,
+        fixedItems: [LioTripsFixedItemStatus] = []
+    ) -> some View {
         let names = nextDisplayName(next)
         let syntheticPoint = LioTripCanvas.Point(
             id: next.id ?? "next",
@@ -909,22 +1108,42 @@ struct LioTripHome: View {
         let thumb = LioTripCanvasPointPresentation.image(for: syntheticPoint)
         let detailText = next.legDescription ?? next.distanceFromHotel ?? next.address
         let detailSymbol = next.legModeSymbol ?? (next.distanceFromHotel != nil ? "car" : "mappin.and.ellipse")
+        let inPlacePasses = LioTripStopPassResolver.passes(
+            stopID: next.id ?? "next",
+            kind: next.driverRequestZH == LioStayHotel.driverRequestZH ? .hotel : .sight,
+            nameZH: next.nameZH,
+            nameEN: next.nameEN,
+            addressZH: next.address,
+            time: next.time,
+            savedHotel: effectiveHotel,
+            fixedItems: fixedItems,
+            arrivalNumber: model.profile?.arrivalNumber,
+            language: language
+        )
+        let card = LioTripStopCardPresentation.bounded(
+            id: next.id ?? "next",
+            time: next.time,
+            title: names.primary,
+            secondaryTitle: names.secondary,
+            subtitle: detailText,
+            passes: inPlacePasses
+        )
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
             HStack(alignment: .center, spacing: LioTheme.Spacing.md) {
-                upNextThumbnail(image: thumb, title: names.primary)
+                upNextThumbnail(image: thumb, title: card.title)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(LioTripsPhase2Copy.upNext(language, time: next.time))
+                    Text(LioTripsPhase2Copy.upNext(language, time: card.time))
                         .font(.caption.weight(.semibold))
                         .tracking(0.6)
                         .foregroundStyle(LioGlassPalette.selected)
                         .lineLimit(1)
                     if typeSize.isAccessibilitySize {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(names.primary)
+                            Text(card.title)
                                 .font(LioTheme.display(.title3).weight(.bold))
                                 .foregroundStyle(LioTheme.ink)
                                 .fixedSize(horizontal: false, vertical: true)
-                            if let secondary = names.secondary {
+                            if let secondary = card.secondaryTitle {
                                 Text(secondary)
                                     .font(.subheadline.weight(.medium))
                                     .foregroundStyle(LioGlassPalette.selected)
@@ -933,23 +1152,24 @@ struct LioTripHome: View {
                         }
                     } else {
                         HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.xs) {
-                            Text(names.primary)
+                            Text(card.title)
                                 .font(LioTheme.display(.title3).weight(.bold))
                                 .foregroundStyle(LioTheme.ink)
-                                .lineLimit(2)
-                            if let secondary = names.secondary {
+                                .lineLimit(card.titleLineLimit)
+                            if let secondary = card.secondaryTitle {
                                 Text(secondary)
                                     .font(.subheadline.weight(.medium))
                                     .foregroundStyle(LioGlassPalette.selected)
-                                    .lineLimit(1)
+                                    .lineLimit(card.detailLineLimit)
                             }
                         }
                     }
-                    if let detailText, !detailText.isEmpty {
+                    if let detail = card.subtitle {
                         Label {
-                            Text(detailText)
+                            Text(detail)
                                 .font(.footnote)
                                 .foregroundStyle(LioGlassPalette.selected)
+                                .lineLimit(typeSize.isAccessibilitySize ? nil : card.detailLineLimit)
                                 .fixedSize(horizontal: false, vertical: true)
                         } icon: {
                             Image(systemName: detailSymbol)
@@ -963,6 +1183,12 @@ struct LioTripHome: View {
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("lio.trip-home.header")
             .id("lio.trip-home.header")
+
+            if !card.visiblePasses.isEmpty {
+                LioTripStopPassChipBar(passes: card.visiblePasses, language: language) { pass in
+                    openStopPass(pass)
+                }
+            }
 
             Button {
                 performLetsGo(next: next, dayNumber: dayNumber)
@@ -984,6 +1210,15 @@ struct LioTripHome: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("lio.trip-home.now")
         .id("lio.trip-home.now")
+    }
+
+    private func openStopPass(_ pass: LioTripStopPass) {
+        pendingPublicShowCard = nil
+        if pass.kind == .taxiShowCard, let publicCard = pass.publicShowCard {
+            presentedPublicShowCard = publicCard
+        } else {
+            presentedStopPass = pass
+        }
     }
 
     @ViewBuilder
@@ -1013,15 +1248,22 @@ struct LioTripHome: View {
 
     private func performLetsGo(next: LioTripsTodayProjection.NextStop, dayNumber: Int) {
         if next.hasCoordinate, let id = next.id {
-            tabSession.openMap(day: dayNumber)
+            presentMapOverlay(day: dayNumber)
             selectedMapPointID = id
             return
         }
-        if tools.showCards, !next.nameZH.isEmpty {
+        if tools.showCards,
+           LioTripPublicShowCardSanitizer.makePublicShowCard(
+               id: "letsgo-next-\(next.id ?? "next")",
+               requestZH: next.driverRequestZH,
+               placeNameZH: next.nameZH,
+               placeNameEN: next.nameEN,
+               addressZH: next.address
+           ) != nil {
             nextStopDriver = next
             return
         }
-        tabSession.select(.itinerary)
+        tabSession.select(.fullPlan)
     }
 
     private func usefulRightNowSection(_ items: [LioTripsQuickToolItem]) -> some View {
@@ -1100,57 +1342,94 @@ struct LioTripHome: View {
                     .foregroundStyle(LioGlassPalette.selected)
                     .padding(.vertical, 4)
             } else {
+                let cappedStops = Array(stops.prefix(LioTripCardDensityPolicy.maxLaterTodayStops))
                 VStack(spacing: 0) {
-                    ForEach(Array(stops.enumerated()), id: \.element.id) { index, stop in
+                    ForEach(Array(cappedStops.enumerated()), id: \.element.id) { index, stop in
                         let isFirst = index == 0
-                        let isLast = index == stops.count - 1
-                        Button {
-                            if stop.hasCoordinate {
-                                tabSession.openMap(day: stop.dayNumber)
-                                selectedMapPointID = stop.id
-                            } else {
-                                tabSession.select(.itinerary)
-                            }
-                        } label: {
-                            HStack(spacing: LioTheme.Spacing.sm) {
-                                VStack(spacing: 0) {
-                                    Rectangle()
-                                        .fill(isFirst ? Color.clear : LioTripsGlassPalette.plumSoft)
-                                        .frame(width: 2, height: 14)
-                                    Circle()
-                                        .fill(LioTripsGlassPalette.plumSoft)
-                                        .frame(width: 9, height: 9)
-                                    Rectangle()
-                                        .fill(isLast ? Color.clear : LioTripsGlassPalette.plumSoft)
-                                        .frame(width: 2, height: 14)
+                        let isLast = index == cappedStops.count - 1
+                        HStack(spacing: LioTheme.Spacing.xs) {
+                            Button {
+                                if stop.hasCoordinate {
+                                    presentMapOverlay(day: stop.dayNumber)
+                                    selectedMapPointID = stop.id
+                                } else {
+                                    tabSession.select(.fullPlan)
                                 }
-                                .frame(width: 14)
-                                .accessibilityHidden(true)
-
-                                Text(stop.time ?? "—")
-                                    .font(.subheadline.weight(.semibold).monospacedDigit())
-                                    .foregroundStyle(LioTheme.ink)
-                                    .frame(minWidth: 56, alignment: .leading)
-
-                                Text(stop.name)
-                                    .font(.subheadline)
-                                    .foregroundStyle(LioTheme.ink)
-                                    .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
-                                    .fixedSize(horizontal: false, vertical: true)
-                                    .truncationMode(.tail)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-
-                                Image(systemName: "chevron.right")
-                                    .font(.caption.weight(.semibold))
-                                    .foregroundStyle(LioGlassPalette.selected)
+                            } label: {
+                                HStack(spacing: LioTheme.Spacing.sm) {
+                                    VStack(spacing: 0) {
+                                        Rectangle()
+                                            .fill(isFirst ? Color.clear : LioTripsGlassPalette.plumSoft)
+                                            .frame(width: 2, height: 14)
+                                        Circle()
+                                            .fill(LioTripsGlassPalette.plumSoft)
+                                            .frame(width: 9, height: 9)
+                                        Rectangle()
+                                            .fill(isLast ? Color.clear : LioTripsGlassPalette.plumSoft)
+                                            .frame(width: 2, height: 14)
+                                    }
+                                    .frame(width: 14)
                                     .accessibilityHidden(true)
+
+                                    Text(stop.time ?? "—")
+                                        .font(.subheadline.weight(.semibold).monospacedDigit())
+                                        .foregroundStyle(LioTheme.ink)
+                                        .frame(minWidth: 56, alignment: .leading)
+
+                                    Text(stop.name)
+                                        .font(.subheadline)
+                                        .foregroundStyle(LioTheme.ink)
+                                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                        .truncationMode(.tail)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+
+                                    Image(systemName: "chevron.right")
+                                        .font(.caption.weight(.semibold))
+                                        .foregroundStyle(LioGlassPalette.selected)
+                                        .accessibilityHidden(true)
+                                }
+                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                .contentShape(Rectangle())
                             }
-                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                            .contentShape(Rectangle())
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("lio.trip-home.later-stop.\(stop.id)")
+
+                            if tools.showCards,
+                               let publicCard = LioTripPublicShowCardSanitizer.makePublicShowCard(
+                                   id: "later-driver-\(stop.id)",
+                                   requestZH: "请送我到这里",
+                                   placeNameZH: stop.nameZH,
+                                   placeNameEN: stop.nameEN,
+                                   addressZH: nil
+                               ) {
+                                Button {
+                                    presentedPublicShowCard = publicCard
+                                } label: {
+                                    Image(systemName: "person.text.rectangle")
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(LioGlassPalette.selected)
+                                        .frame(width: 44, height: 44)
+                                        .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(LioTripPlanEPassCopy.taxiCardChip(language) + " · " + stop.name)
+                                .accessibilityIdentifier("lio.trip-home.later-stop.showcard.\(stop.id)")
+                            }
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("lio.trip-home.later-stop.\(stop.id)")
                     }
+                }
+                if stops.count > cappedStops.count {
+                    Button {
+                        tabSession.select(.fullPlan)
+                    } label: {
+                        Text(LioTripPlanEPassCopy.viewFullPlan(language))
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(LioGlassPalette.selected)
+                            .frame(minHeight: 44, alignment: .leading)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("lio.trip-home.later-today.see-full")
                 }
             }
         }
@@ -1261,7 +1540,7 @@ struct LioTripHome: View {
                     .fixedSize(horizontal: false, vertical: true)
                 if list.plan != nil {
                     secondary(LioNaming.seePlan.text(language), "lio.trip-home.now.plan") {
-                        tabSession.select(.itinerary)
+                        tabSession.select(.fullPlan)
                     }
                 }
             default:
@@ -1395,6 +1674,7 @@ struct LioTripHome: View {
                 savedHotel: effectiveHotel,
                 fixedItems: fixedItems,
                 itineraryHotels: list.plan?.itinerary.hotels ?? [],
+                arrivalNumber: model.profile?.arrivalNumber,
                 currentAccountID: currentAccountID,
                 onBrowseHotels: { cityID in
                     if let route = LioPicksNavigation.route(category: .hotels, city: cityID) {
@@ -1403,6 +1683,9 @@ struct LioTripHome: View {
                 },
                 onShowHotelDriver: { match in
                     hotelCardDriver = match
+                },
+                onSelectStopPass: { pass in
+                    openStopPass(pass)
                 },
                 onAskCity: { cityName, cityID in
                     askAboutCity(cityName: cityName, cityID: cityID)
@@ -1927,6 +2210,21 @@ struct LioTripHome: View {
                 .accessibilityLabel(LioTripsMapScopeCopy.locateLabel(language))
                 .accessibilityIdentifier("lio.trips.map.locate")
             }
+
+            Button {
+                dismissMapOverlay()
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(LioGlassPalette.selected)
+                    .frame(width: 44, height: 44)
+                    .lioFloatingSurface(Circle(), interactive: true, style: .clear)
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(LioTripsMapScopeCopy.closeRouteMap(language))
+            .accessibilityHint(LioTripsMapScopeCopy.closeRouteMapHint(language))
+            .accessibilityIdentifier("lio.trips.map.close")
         }
         .padding(.horizontal, LioTheme.Spacing.md)
         .padding(.top, LioTheme.Spacing.sm)
@@ -2185,7 +2483,7 @@ struct LioTripHome: View {
         if let card = reminderBoard.card(for: id, scope: scope) {
             _ = route.take()
             path = []
-            tabSession.select(.today)
+            tabSession.select(.now)
             openedReminder = card.dedupeKey
             withAnimation { proxy.scrollTo(card.dedupeKey, anchor: .top) }
             let key = card.dedupeKey
@@ -2261,16 +2559,32 @@ struct LioTripHome: View {
         path = []
         switch destination {
         case .driverCard:
-            tabSession.select(.today)
-            if tools.showCards, let next = projection.nextStop, !next.nameZH.isEmpty {
+            tabSession.select(.now)
+            if tools.showCards,
+               let next = projection.nextStop,
+               LioTripPublicShowCardSanitizer.makePublicShowCard(
+                   id: "la-next-\(next.id ?? "next")",
+                   requestZH: next.driverRequestZH,
+                   placeNameZH: next.nameZH,
+                   placeNameEN: next.nameEN,
+                   addressZH: next.address
+               ) != nil {
                 nextStopDriver = next
-            } else if tools.showCards, effectiveHotel != nil {
+            } else if tools.showCards,
+                      let saved = effectiveHotel,
+                      LioTripPublicShowCardSanitizer.makePublicShowCard(
+                          id: "la-hotel",
+                          requestZH: LioStayHotel.driverRequestZH,
+                          placeNameZH: saved.place.nameZH,
+                          placeNameEN: saved.place.nameEN,
+                          addressZH: saved.place.addressZH
+                      ) != nil {
                 sheet = .driver
             } else {
                 liveActivityScrollTarget = "lio.trip-home.now"
             }
         case .nextStop:
-            tabSession.select(.today)
+            tabSession.select(.now)
             liveActivityScrollTarget = projection.nextStop != nil ? "lio.trip-home.now" : "lio.trip-home.header"
         case .transit:
             let hasArrivalTransit = model.profile?.arrivalNumber.flatMap {
@@ -2281,14 +2595,14 @@ struct LioTripHome: View {
                 if case .beforeTrip = list.phase { return list.hasTrip }
                 return false
             }() {
-                tabSession.select(.today)
+                tabSession.select(.now)
                 liveActivityScrollTarget = "lio.trip-home.arrival-transit"
             } else {
-                tabSession.select(.itinerary)
+                tabSession.select(.fullPlan)
                 liveActivityScrollTarget = "lio.trips.itinerary.booked"
             }
         case .visaStay:
-            tabSession.select(.today)
+            tabSession.select(.now)
             visaStayExpandTrigger &+= 1
             liveActivityScrollTarget = "lio.visa-stay.card"
         }
@@ -2488,6 +2802,11 @@ struct LioTripHome: View {
             case .ended(let days):
                 nowText(language.text("Your trip has ended", "这趟旅行结束了"),
                         days.map { language.text("\($0) days in China. Start a new trip when you plan the next one.", "在中国的 \($0) 天结束了。下次出发前再开始新的旅行。") })
+                if let latestEndedID = journey?.visibleArchivedEndedJourneyIDs.first {
+                    secondary(LioTripsHeaderCopy.pastTripsHistory(language), "lio.trip-home.now.past-history") {
+                        presentedHistoricalJourneyID = latestEndedID
+                    }
+                }
                 if LioRedesignFlags.current[.recap] {
                     LioTripRecapEntry(language: language, checklist: list, timeZone: timeZone, ticks: model.ticks)
                     secondary(language.text("Start a new trip", "开始新的旅行"), "lio.trip-home.now.new-trip") { confirmsEnd = true }
@@ -3074,16 +3393,34 @@ struct LioTripHome: View {
                 }
             }
         case .arrivalDriver:
-            if let hotel = hotel.map(LioArrivalHotel.init(myHotel:)), let address = hotel.shortcutAddress {
-                LioDriverSign(language: language, nameZH: hotel.nameZH, nameEN: hotel.nameEN,
-                              addressZH: address, requestZH: hotel.driverRequestZH,
+            if let hotel = hotel.map(LioArrivalHotel.init(myHotel:)), let address = hotel.shortcutAddress,
+               let safe = LioTripPublicShowCardSanitizer.makePublicShowCard(
+                   id: "arrival-driver",
+                   requestZH: hotel.driverRequestZH,
+                   placeNameZH: hotel.nameZH,
+                   placeNameEN: hotel.nameEN,
+                   addressZH: address
+               ) {
+                LioDriverSign(language: language, nameZH: safe.placeNameZH, nameEN: safe.placeNameEN,
+                              addressZH: safe.addressZH, requestZH: safe.requestZH,
                               identifierPrefix: "lio.trip-home.driver")
+            } else {
+                LioTripSafeShowCardFallbackSheet(language: language)
             }
         case .driver:
-            if let hotel {
-                LioDriverSign(language: language, nameZH: hotel.place.nameZH, nameEN: hotel.place.nameEN,
-                              addressZH: hotel.place.addressZH, requestZH: LioStayHotel.driverRequestZH,
+            if let hotel,
+               let safe = LioTripPublicShowCardSanitizer.makePublicShowCard(
+                   id: "stay-driver",
+                   requestZH: LioStayHotel.driverRequestZH,
+                   placeNameZH: hotel.place.nameZH,
+                   placeNameEN: hotel.place.nameEN,
+                   addressZH: hotel.place.addressZH
+               ) {
+                LioDriverSign(language: language, nameZH: safe.placeNameZH, nameEN: safe.placeNameEN,
+                              addressZH: safe.addressZH, requestZH: safe.requestZH,
                               identifierPrefix: "lio.trip-home.driver")
+            } else {
+                LioTripSafeShowCardFallbackSheet(language: language)
             }
         }
     }

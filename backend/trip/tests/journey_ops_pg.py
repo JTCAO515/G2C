@@ -507,14 +507,35 @@ def main(config, conninfo):
     p8 = ops6.propose(run_id='d3', n=3, message_scope='m-6', ops=[dict(op='rename_trip', title='北京九日')])
     c8 = ops6.confirmation(j6.journey_id, p8.proposal_ref)
     facts('app-d3-21', [dict(op='set_fact', field='pace', value=known('慢'))], 9, trip_version=3)
-    trip_only = ops6.accept(dict(client_action_id='app-d3-22', journey_id=j6.journey_id, proposal_ref=p8.proposal_ref,
-                                 op_ids=None, confirmation=c8.confirmation))
+    # Build 109 WS-4: journey_ops.py unconditionally verifies needs_version even when plan.needs_changes is empty,
+    # guarding read-only NEEDS dependencies (e.g., hotel branch or arrival fact changes after confirmation).
+    stale8 = ops6.accept(dict(client_action_id='app-d3-22', journey_id=j6.journey_id, proposal_ref=p8.proposal_ref,
+                              op_ids=None, confirmation=c8.confirmation))
+    assert stale8.state == 'not_saved' and stale8.reason == 'stale', stale8
+    c8b = ops6.confirmation(j6.journey_id, p8.proposal_ref)
+    assert c8b.confirmation.split('.')[3] == '10', c8b.confirmation
+    trip_only = ops6.accept(dict(client_action_id='app-d3-22b', journey_id=j6.journey_id, proposal_ref=p8.proposal_ref,
+                                 op_ids=None, confirmation=c8b.confirmation))
     assert trip_only.state == 'saved' and trip_only.trip['version'] == 4 and trip_only.needs_version is None, trip_only
-    assert facts('app-d3-23', [dict(op='set_fact', field='pace', value=known('快'))], True, trip_version=4).reason \
+    # Explicit hotel branch change while user only edits departure time (set_time, empty needs_changes) -> stale.
+    p8_time = ops6.propose(run_id='d3', n=4, message_scope='m-6',
+                           ops=[dict(op='set_time', item='d1.1', start='08:30', end='11:30')])
+    c8_time = ops6.confirmation(j6.journey_id, p8_time.proposal_ref)
+    hotel_branch_b = dict(hotel, description='前门分店酒店')
+    facts('app-d3-22c', [dict(op='fixed_item_upsert', item=hotel_branch_b)], 10, trip_version=4)
+    stale_time = ops6.accept(dict(client_action_id='app-d3-22d', journey_id=j6.journey_id,
+                                  proposal_ref=p8_time.proposal_ref, op_ids=None, confirmation=c8_time.confirmation))
+    assert stale_time.state == 'not_saved' and stale_time.reason == 'stale', stale_time
+    c8_time_b = ops6.confirmation(j6.journey_id, p8_time.proposal_ref)
+    ok_time = ops6.accept(dict(client_action_id='app-d3-22e', journey_id=j6.journey_id,
+                               proposal_ref=p8_time.proposal_ref, op_ids=None, confirmation=c8_time_b.confirmation))
+    assert ok_time.state == 'saved' and ok_time.trip['version'] == 5 and ok_time.needs_version is None, ok_time
+    assert facts('app-d3-23', [dict(op='set_fact', field='pace', value=known('快'))], True, trip_version=5).reason \
         == 'version'
-    assert needs_row()[0] == 10
+    assert needs_row()[0] == 11
     print('PASS a companion the NEEDS record lacks is refused at planning; Lio proposes a fixed item and its '
-          'acceptance replays with needs_version; a trip-only proposal survives a NEEDS change')
+          'acceptance replays with needs_version; unconditional needs_version check refuses stale confirmations '
+          'even when plan.needs_changes is empty (e.g. hotel branch swap during set_time)')
 
 
     # ======================================================================= P4-e: App entry points
@@ -786,6 +807,19 @@ def main(config, conninfo):
     print('PASS P4-f places: a matched place passes only as this run observed it, pinyin name included (forged, '
           'unseen or renamed: place); a held place passes byte for byte only; the App confirms and accepts a Lio '
           'proposal with observed places; a verifier must return exactly True')
+
+    # --- P12: Plan E incremental upgrade keeps items[] / items[].id intact with 0 new PG tombstones ---------
+    from cj_trip.plan_e_migration import upgrade_document_plan_e_compat, verify_zero_tombstone_upgrade
+    before_doc = json.loads(repo6.detail(trip_id).content)
+    before_tombstones = rows('SELECT count(*) FROM cj_trip_item_tombstone WHERE scope=%s AND trip_id=%s',
+                             (repo6.scope, trip_id))[0][0]
+    upgraded_doc = upgrade_document_plan_e_compat(before_doc)
+    p12_report = verify_zero_tombstone_upgrade(before_doc, upgraded_doc)
+    assert p12_report['new_tombstones'] == 0 and 'items' in upgraded_doc and 'stops' not in upgraded_doc
+    after_tombstones = rows('SELECT count(*) FROM cj_trip_item_tombstone WHERE scope=%s AND trip_id=%s',
+                            (repo6.scope, trip_id))[0][0]
+    assert after_tombstones == before_tombstones
+    print(f'PASS P12 PG gate: items[] and all {p12_report["upgraded_count"]} item ids preserved with 0 new tombstones')
 
     import journey_http_pg
     journey_http_pg.main(config, conninfo)

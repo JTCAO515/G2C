@@ -53,6 +53,15 @@ final class LioJourneyStore {
     private(set) var readFailure: LioJourneyFailure?
     /// Writes whose outcome is not known yet, oldest first.
     private(set) var unresolved: [String] = []
+    /// Pending `end()` actions bound to the exact `journey_id` they targeted (`actionID -> journeyID`),
+    /// so late reconciliation of an ended J1 never clears a newly created active J2 (P11/R09).
+    private(set) var pendingEnds: [String: String] = [:]
+    /// Ended journey IDs archived in this account session (newest first) for read-only historical lookup.
+    private(set) var archivedEndedJourneyIDs: [String] = []
+    /// Gated by `accessRefused` so a refused/signed-out session never surfaces prior archived journey IDs.
+    var visibleArchivedEndedJourneyIDs: [String] {
+        accessRefused ? [] : archivedEndedJourneyIDs
+    }
     /// Outcomes `reconcile()` learned and nobody took yet (`takeSettled`), by action id. The canvas does not take
     /// them (its own writes end with the read after reconciling); only writes whose outcome was not known come in,
     /// so there is no cap.
@@ -102,6 +111,8 @@ final class LioJourneyStore {
             snapshot = nil
             readFailure = nil
             unresolved = []
+            pendingEnds = [:]
+            archivedEndedJourneyIDs = []
             settled = [:]
             sentAt = [:]
         }
@@ -188,12 +199,57 @@ final class LioJourneyStore {
         return await write(actionID) { try await self.client.undo(body) }
     }
 
-    /// 4.4: end this journey. The next write starts a new one through `ensure()`.
+    /// 4.4 (P11/R09): end this journey with strict action-id -> journey-id binding.
+    /// Reconciling a timed-out `end(J1)` later only archives J1 and never clears a newly created active J2.
     func end(actionID: String = JourneyV1.newActionID()) async -> Outcome {
         guard let journey = snapshot?.journey,
               let body = try? JourneyV1.endBody(actionID: actionID, journeyID: journey.journeyID)
         else { return .failed(.invalidRequest) }
-        return await write(actionID) { try await self.client.end(body) }
+        let targetJourneyID = journey.journeyID
+        let mine = generation
+        pendingEnds[actionID] = targetJourneyID
+        let outcome = await write(actionID) { try await self.client.end(body) }
+        guard mine == generation else { return .failed(.accountChanged) }
+        switch outcome {
+        case .saved:
+            pendingEnds.removeValue(forKey: actionID)
+            archiveEndedJourney(targetJourneyID)
+        case .notSaved, .failed:
+            pendingEnds.removeValue(forKey: actionID)
+        case .unknown:
+            pendingEnds[actionID] = targetJourneyID
+        }
+        return outcome
+    }
+
+    /// 2.1 (P11/R09): independent read-only fetch of an ended historical journey by `journey_id`.
+    /// Never modifies the active `snapshot`, never touches `unresolved`, and never creates a journey.
+    func readHistory(journeyID: String) async -> Result<JourneyV1.Snapshot, LioJourneyFailure> {
+        let mine = generation
+        do {
+            let value = try await retryingBusy {
+                guard mine == self.generation else { throw CancellationError() }
+                return try await self.checkingAccess { try await self.client.history(journeyID: journeyID) }
+            }
+            guard mine == generation else { return .failure(.accountChanged) }
+            guard let ended = value.journey, ended.journeyID == journeyID, ended.state == "ended" else {
+                return .failure(.unavailable)
+            }
+            archiveEndedJourney(journeyID)
+            return .success(value)
+        } catch let failure as LioJourneyFailure {
+            return .failure(mine == generation ? failure : .accountChanged)
+        } catch {
+            return .failure(mine == generation ? .unavailable : .accountChanged)
+        }
+    }
+
+    private func archiveEndedJourney(_ journeyID: String) {
+        archivedEndedJourneyIDs.removeAll { $0 == journeyID }
+        archivedEndedJourneyIDs.insert(journeyID, at: 0)
+        if archivedEndedJourneyIDs.count > 20 {
+            archivedEndedJourneyIDs = Array(archivedEndedJourneyIDs.prefix(20))
+        }
     }
 
     /// Fields on the active journey that the traveler can clear back to missing or remove (ADR-0014 §8).
@@ -324,6 +380,11 @@ final class LioJourneyStore {
             if let found {
                 // Kept before the read: a read that fails does not lose what was learned.
                 settled[id] = found
+                if let endedJourneyID = pendingEnds.removeValue(forKey: id),
+                   case .result(let res) = found, res.state == .saved {
+                    // P11/R09: archive only the ended journey J1; never wipe an active J2.
+                    archiveEndedJourney(endedJourneyID)
+                }
                 forget(id)
                 learned = true
             }

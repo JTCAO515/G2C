@@ -30,7 +30,7 @@ public enum JourneyV1 {
 
     public struct Journey: Sendable, Equatable {
         public let journeyID: String
-        /// `active` is the only state the read returns; anything else is kept as read.
+        /// `active` for the live read; `ended` for the read-only historical journey route (section 2.1).
         public let state: String
         public let origin: Origin
         public let createdAt: String
@@ -39,6 +39,12 @@ public enum JourneyV1 {
         /// `adopted`); nil otherwise, or when the server does not send it or sends it in a shape this build cannot
         /// read. The App uses it only to not list a copy of that old Trip beside the journey's own.
         public var adoptedFrom: AdoptedFrom? = nil
+        /// Section 2.1 (P11/R09): UTC timestamp when an ended journey finished; nil for active journeys.
+        public var endedAt: String? = nil
+        /// Section 2.1 (P11/R09): `user_ended`, `new_journey`, or `expired`; nil for active journeys.
+        public var endedReason: String? = nil
+        /// Section 2.1 (P11/R09): true on read-only historical journey responses.
+        public var readOnly: Bool = false
     }
 
     public struct AdoptedFrom: Sendable, Equatable {
@@ -223,15 +229,21 @@ public enum JourneyV1 {
     }
 
     /// The failure codes a client acts on differently from the status alone (section 5.1).
-    public enum FailureCode: Sendable, Equatable { case dependencyMissing, unknownAction, busy, other }
+    public enum FailureCode: Sendable, Equatable { case dependencyMissing, unknownAction, unknownJourney, busy, other }
 
     public static func failureCode(_ bytes: Data) -> FailureCode {
         switch failure(bytes) {
         case "dependency_missing": .dependencyMissing
         case "unknown_action": .unknownAction
+        case "unknown_journey": .unknownJourney
         case "busy": .busy
         default: .other
         }
+    }
+
+    /// Validates a `journey_id` for `GET /v1/journey/history/{journey_id}` (section 2.1).
+    public static func validHistoryJourneyID(_ id: String) -> Bool {
+        id.hasPrefix("j-") && id.utf8.count <= 128 && id.matches("j-[A-Za-z0-9_-]+")
     }
 
     // MARK: - Requests (sections 3 and 4)
@@ -458,12 +470,21 @@ public enum JourneyV1 {
 
     private static func readJourney(_ raw: StrictJSONValue) throws -> Journey {
         let row = try raw.object()
+        let readOnly: Bool
+        if case .boolean(let flag)? = row["read_only"] {
+            readOnly = flag
+        } else {
+            readOnly = false
+        }
         return Journey(journeyID: try row.required("journey_id").safeText(200),
                        state: try row.required("state").safeText(40),
                        origin: Origin(try row.required("origin").text()),
                        createdAt: try time(row.required("created_at")),
                        lastActiveAt: try time(row.required("last_active_at")),
-                       adoptedFrom: row["adopted_from"].flatMap(readAdoptedFrom))
+                       adoptedFrom: row["adopted_from"].flatMap(readAdoptedFrom),
+                       endedAt: row["ended_at"].flatMap { try? time($0) },
+                       endedReason: (try? optionalText(row, "ended_reason")) ?? nil,
+                       readOnly: readOnly)
     }
 
     /// Never fails the page: a missing, null or unreadable `adopted_from` is nil.

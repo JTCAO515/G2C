@@ -188,6 +188,14 @@ class _FakeCursor:
                           for (sc, jj, _), w in self.state.wishes.items()
                           if sc == scope and jj == jid and w.added_at is not None and not getattr(w, '_removed', False)]
             return
+        if s.startswith('UPDATE cj_journey SET state=%s,ended_reason=%s,ended_action_id=%s'):
+            st, reason, aid, scope, jid = params
+            j = self.state.journeys[(scope, jid)]
+            self.state.journeys[(scope, jid)] = Journey(
+                **{**j.__dict__, 'state': st, 'ended_reason': reason, 'ended_action_id': aid,
+                   'ended_at': self.state.clock})
+            self.rowcount = 1
+            return
         if s.startswith('UPDATE cj_journey_wish SET removed_action_id=%s'):
             aid, scope, jid, wid = params
             key = (scope, jid, wid)
@@ -293,8 +301,9 @@ def test_switch_defaults_off_and_registers_device_import_only_when_on():
     with _make_app({}, enabled='on') as (app, registered):
         assert registered is True
         assert {r.path for r in app.routes if r.path.startswith('/v1/journey')} == {
-            '/v1/journey', '/v1/journey/ensure', '/v1/journey/ops', '/v1/journey/proposals/confirmation',
-            '/v1/journey/proposals/accept', '/v1/journey/proposals/decline', '/v1/journey/undo', '/v1/journey/end',
+            '/v1/journey', '/v1/journey/history/{journey_id}', '/v1/journey/ensure', '/v1/journey/ops',
+            '/v1/journey/proposals/confirmation', '/v1/journey/proposals/accept',
+            '/v1/journey/proposals/decline', '/v1/journey/undo', '/v1/journey/end',
             '/v1/journey/actions', '/v1/journey/device-import'}
 
 
@@ -449,3 +458,63 @@ def test_ops_clear_arrival_departure_flight_hotel_party_pace_and_wish():
     assert state.wishes[(state.scope, j.journey_id, wid)]._removed is True
     assert '未填' in '\n'.join(cleared.summary)
     assert '去掉' in '\n'.join(cleared.summary)
+
+
+def test_end_idempotency_and_readonly_history_query_r09_p11():
+    """P11 / R09: ending J1 + creating J2 + replaying J1 end never disturbs J2;
+    GET /v1/journey/history/{journey_id} reads ended J1 read-only with strict account 404 isolation."""
+    state_a, ops_a = _make_ops(scope='trip-scope-a', needs_scope='needs-scope-a')
+    j1 = state_a.add_journey(journey_id='j-' + '1' * 32)
+    state_b, ops_b = _make_ops(scope='trip-scope-b', needs_scope='needs-scope-b')
+    state_b.add_journey(journey_id='j-' + 'b' * 32)
+    headers_a = {'Authorization': 'Bearer tok-a', 'Content-Type': 'application/octet-stream'}
+    headers_b = {'Authorization': 'Bearer tok-b', 'Content-Type': 'application/octet-stream'}
+
+    with _make_app({'tok-a': (ops_a, 'owner-a'), 'tok-b': (ops_b, 'owner-b')}) as (app, _), TestClient(app) as client:
+        # While J1 is still active, history endpoint returns 404 (not ended yet).
+        assert client.get(f'/v1/journey/history/{j1.journey_id}', headers=headers_a).status_code == 404
+        assert client.get(f'/v1/journey/history/{j1.journey_id}').status_code == 401
+        assert client.get(f'/v1/journey/history/{j1.journey_id}',
+                          headers={'Authorization': 'Bearer bad'}).status_code == 403
+        assert client.get('/v1/journey/history/not-a-journey', headers=headers_a).status_code == 400
+        assert client.get(f'/v1/journey/history/{j1.journey_id}?x=1', headers=headers_a).status_code == 400
+
+        # End J1; GET /v1/journey now returns None (active journey absent).
+        end_req = dict(client_action_id='app-end-j1', journey_id=j1.journey_id)
+        ended = client.post('/v1/journey/end', content=json.dumps(end_req).encode(), headers=headers_a)
+        assert ended.status_code == 200 and ended.json()['state'] == 'saved'
+        assert client.get('/v1/journey', headers=headers_a).json()['journey'] is None
+        assert client.get('/v1/journey/actions?id=app-end-j1', headers=headers_a).json()['state'] == 'saved'
+
+        # Create active J2 on the same account.
+        j2 = state_a.add_journey(journey_id='j-' + '2' * 32, state='active')
+
+        # Replay J1's end action (simulating lost receipt retry after J2 started): returns saved, J2 stays active!
+        replay = client.post('/v1/journey/end', content=json.dumps(end_req).encode(), headers=headers_a)
+        assert replay.status_code == 200 and replay.json()['state'] == 'saved'
+        assert state_a.journeys[(state_a.scope, j2.journey_id)].state == 'active'
+        # A different action id targeting already-ended J1 is refused without affecting J2.
+        other_end = client.post('/v1/journey/end',
+                                content=json.dumps(dict(client_action_id='app-end-j1-other',
+                                                        journey_id=j1.journey_id)).encode(),
+                                headers=headers_a)
+        assert other_end.json()['state'] == 'not_saved' and other_end.json()['reason'] == 'journey'
+        assert state_a.journeys[(state_a.scope, j2.journey_id)].state == 'active'
+
+        # Read-only historical query returns ended J1 with read_only=True, proposals=[], no side effects.
+        hist = client.get(f'/v1/journey/history/{j1.journey_id}', headers=headers_a)
+        assert hist.status_code == 200 and hist.headers['cache-control'] == 'no-store'
+        body = hist.json()
+        assert body['version'] == 'journey.1'
+        assert body['journey']['journey_id'] == j1.journey_id
+        assert body['journey']['state'] == 'ended'
+        assert body['journey']['ended_reason'] == 'user_ended'
+        assert body['journey']['ended_at'].endswith('Z')
+        assert body['journey']['read_only'] is True
+        assert body['proposals'] == []
+        # Cross-account isolation: account B gets 404 unknown_journey.
+        cross = client.get(f'/v1/journey/history/{j1.journey_id}', headers=headers_b)
+        assert cross.status_code == 404 and cross.json() == {'failure': 'unknown_journey'}
+        # Active J2 is NOT returned by history endpoint and remains active.
+        assert client.get(f'/v1/journey/history/{j2.journey_id}', headers=headers_a).status_code == 404
+        assert state_a.journeys[(state_a.scope, j2.journey_id)].state == 'active'

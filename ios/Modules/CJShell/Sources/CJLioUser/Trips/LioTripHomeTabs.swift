@@ -1,19 +1,38 @@
 import CJTripClient
 import Foundation
 
-/// Fixed top-level segments inside the Trips tab (`Today / Itinerary / Map`).
+/// Plan E top-level segments inside the Trips tab (`Now / Full Plan`).
+/// Map is presented as a fullscreen expandable overlay rather than a third tab or inline mini-map.
 enum LioTripsSegment: String, CaseIterable, Hashable, Identifiable, Sendable {
-    case today
-    case itinerary
-    case map
+    case now = "now"
+    case fullPlan = "full-plan"
 
     var id: String { rawValue }
 
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .today: language.text("Today", "今天")
-        case .itinerary: language.text("Itinerary", "行程")
-        case .map: language.text("Map", "地图")
+        case .now:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Now",
+                zh: "此刻",
+                fr: "Maintenant",
+                ja: "いま",
+                ru: "Сейчас",
+                es: "Ahora",
+                ko: "지금"
+            )
+        case .fullPlan:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Full Plan",
+                zh: "全程",
+                fr: "Tout le plan",
+                ja: "全日程",
+                ru: "Весь план",
+                es: "Plan completo",
+                ko: "전체 일정"
+            )
         }
     }
 
@@ -22,76 +41,113 @@ enum LioTripsSegment: String, CaseIterable, Hashable, Identifiable, Sendable {
     }
 }
 
-/// Pure default-landing resolver for Trips.
-/// - Before arrival with a trip: defaults to `.itinerary`.
-/// - Arrival day, in China, departure day, ended, or no trip: defaults to `.today`.
-/// - If the traveler manually selected a segment during the current trip session, that choice wins.
+/// Pure default-landing resolver for Trips (Plan E).
+/// - Before arrival with a trip: defaults to `.fullPlan` (全程).
+/// - Arrival day, in China, departure day, ended, or no trip: defaults to `.now` (此刻).
+/// - Once locked for the current session (initial landing latch or manual tap), background refreshes never auto-jump.
 enum LioTripsInitialSegment {
     static func resolve(
         phase: LioTripPhase,
         hasTrip: Bool,
-        manualChoice: LioTripsSegment? = nil
+        lockedSegment: LioTripsSegment? = nil
     ) -> LioTripsSegment {
-        if let manualChoice { return manualChoice }
-        guard hasTrip else { return .today }
+        if let lockedSegment { return lockedSegment }
+        guard hasTrip else { return .now }
         switch phase {
         case .beforeTrip:
-            return .itinerary
+            return .fullPlan
         case .arrivalDay, .inChina, .departureDay, .ended:
-            return .today
+            return .now
         }
     }
 }
 
-/// Filter selection for the Trips → Map view.
+/// Filter selection for the Trips expandable fullscreen route map overlay.
 enum LioTripsMapScope: Hashable, Sendable {
     case wholeTrip
     case city(String)
     case day(Int)
 }
 
-/// Session-scoped Trips tab state. Preserves manual segment selection across refreshes
-/// for the same trip and account, and resets when the trip ID or account changes.
+/// Session-scoped Trips tab state (Plan E).
+/// Locks the selected segment on initial landing or manual switch (`hasUserOrSessionSelectedMode`) so
+/// background refreshes (`reloadAsync()`, minute ticks, journey reloads) NEVER jump between `Now` and `Full Plan`.
+/// Resets only when the trip ID or account changes, or when explicitly reset.
 struct LioTripsTabSession: Equatable, Sendable {
     var tripID: String?
     var accountKey: String?
-    var manualChoice: LioTripsSegment?
+    var lockedSegment: LioTripsSegment?
+    var isMapOverlayPresented: Bool
     var mapScope: LioTripsMapScope
+
+    /// True once either the initial landing mode for this trip session has been latched or the traveler tapped a segment.
+    var hasUserOrSessionSelectedMode: Bool { lockedSegment != nil }
 
     init(
         tripID: String? = nil,
         accountKey: String? = nil,
-        manualChoice: LioTripsSegment? = nil,
+        lockedSegment: LioTripsSegment? = nil,
+        isMapOverlayPresented: Bool = false,
         mapScope: LioTripsMapScope = .wholeTrip
     ) {
         self.tripID = tripID
         self.accountKey = accountKey
-        self.manualChoice = manualChoice
+        self.lockedSegment = lockedSegment
+        self.isMapOverlayPresented = isMapOverlayPresented
         self.mapScope = mapScope
     }
 
-    /// Updates identity and clears manual state only when the trip ID or account changes.
-    /// Returns true if state was reset.
+    /// Updates identity and clears locked state only when the trip ID or account changes.
+    /// Optionally latches the initial landing segment if the session is not yet locked.
+    /// Returns true if identity changed and state was reset.
     @discardableResult
-    mutating func sync(tripID: String?, accountKey: String?) -> Bool {
-        if self.tripID != tripID || self.accountKey != accountKey {
+    mutating func sync(
+        tripID: String?,
+        accountKey: String?,
+        phase: LioTripPhase? = nil,
+        hasTrip: Bool? = nil
+    ) -> Bool {
+        let changed = self.tripID != tripID || self.accountKey != accountKey
+        if changed {
             self.tripID = tripID
             self.accountKey = accountKey
-            manualChoice = nil
+            lockedSegment = nil
+            isMapOverlayPresented = false
             mapScope = .wholeTrip
-            return true
         }
-        return false
+        if lockedSegment == nil, let phase, let hasTrip {
+            lockedSegment = LioTripsInitialSegment.resolve(phase: phase, hasTrip: hasTrip, lockedSegment: nil)
+        }
+        return changed
+    }
+
+    /// Latches the initial mode for this session once if not yet locked, without overwriting an existing lock.
+    @discardableResult
+    mutating func latchInitialSegment(phase: LioTripPhase, hasTrip: Bool) -> LioTripsSegment {
+        if let lockedSegment { return lockedSegment }
+        let resolved = LioTripsInitialSegment.resolve(phase: phase, hasTrip: hasTrip, lockedSegment: nil)
+        lockedSegment = resolved
+        return resolved
     }
 
     mutating func select(_ segment: LioTripsSegment) {
-        manualChoice = segment
+        lockedSegment = segment
     }
 
-    /// Switches directly to the Map segment locked to the given day number.
+    /// Opens the fullscreen route map overlay (optionally scoped to a day) without altering `lockedSegment`.
+    mutating func openMapOverlay(scope: LioTripsMapScope? = nil) {
+        if let scope { mapScope = scope }
+        isMapOverlayPresented = true
+    }
+
+    /// Opens the fullscreen route map overlay locked to the given day number without altering `lockedSegment`.
     mutating func openMap(day: Int) {
-        manualChoice = .map
         mapScope = .day(day)
+        isMapOverlayPresented = true
+    }
+
+    mutating func closeMapOverlay() {
+        isMapOverlayPresented = false
     }
 
     mutating func selectMapScope(_ newScope: LioTripsMapScope) {
@@ -101,12 +157,13 @@ struct LioTripsTabSession: Equatable, Sendable {
     mutating func reset() {
         tripID = nil
         accountKey = nil
-        manualChoice = nil
+        lockedSegment = nil
+        isMapOverlayPresented = false
         mapScope = .wholeTrip
     }
 
     func activeSegment(phase: LioTripPhase, hasTrip: Bool) -> LioTripsSegment {
-        LioTripsInitialSegment.resolve(phase: phase, hasTrip: hasTrip, manualChoice: manualChoice)
+        LioTripsInitialSegment.resolve(phase: phase, hasTrip: hasTrip, lockedSegment: lockedSegment)
     }
 }
 
@@ -606,6 +663,19 @@ enum LioTripsHeaderCopy {
         )
     }
 
+    static func pastTripsHistory(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Past trip snapshot",
+            zh: "已结束行程回顾",
+            fr: "Voyage terminé",
+            ja: "終了した旅行の記録",
+            ru: "Завершённая поездка",
+            es: "Viaje finalizado",
+            ko: "종료된 여행 기록"
+        )
+    }
+
     private static func resolvedTotalDays(
         stayDays: Int?,
         arrival: LioTripDay?,
@@ -778,6 +848,58 @@ enum LioTripsMapScopeCopy {
         )
     }
 
+    static func openRouteMap(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Route map",
+            zh: "路线地图",
+            fr: "Carte",
+            ja: "ルート地図",
+            ru: "Карта маршрута",
+            es: "Mapa de ruta",
+            ko: "경로 지도"
+        )
+    }
+
+    static func openRouteMapHint(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Opens the route map full screen.",
+            zh: "全屏展开路线地图。",
+            fr: "Ouvre la carte du trajet en plein écran.",
+            ja: "ルート地図を全画面で開きます。",
+            ru: "Открывает карту маршрута на весь экран.",
+            es: "Abre el mapa de ruta a pantalla completa.",
+            ko: "경로 지도를 전체 화면으로 엽니다."
+        )
+    }
+
+    static func closeRouteMap(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Close map",
+            zh: "关闭地图",
+            fr: "Fermer la carte",
+            ja: "地図を閉じる",
+            ru: "Закрыть карту",
+            es: "Cerrar mapa",
+            ko: "지도 닫기"
+        )
+    }
+
+    static func closeRouteMapHint(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Returns to your trip plan.",
+            zh: "返回行程页面。",
+            fr: "Revient à votre programme de voyage.",
+            ja: "旅程画面に戻ります。",
+            ru: "Возвращает к плану поездки.",
+            es: "Vuelve a tu plan de viaje.",
+            ko: "여행 일정 화면으로 돌아갑니다."
+        )
+    }
+
     static func locationUnavailableTitle(_ language: LioLanguage) -> String {
         LioTripLocaleCopy.pick(
             language,
@@ -944,8 +1066,8 @@ enum LioTripsGlassPalette {
     }
 }
 
-/// Fixed `Today / Itinerary / Map` switcher reusing Wave U1's `LioLiquidSegmentedControl`
-/// while preserving `lio.trips.segments` and `lio.trips.segment.{today,itinerary,map}` identifiers.
+/// Fixed Plan E `Now / Full Plan` switcher reusing Wave U1's `LioLiquidSegmentedControl`
+/// while preserving `lio.trips.segments` and `lio.trips.segment.{now,full-plan}` identifiers.
 struct LioTripsSegmentPicker: View {
     let language: LioLanguage
     @Binding var selection: LioTripsSegment
