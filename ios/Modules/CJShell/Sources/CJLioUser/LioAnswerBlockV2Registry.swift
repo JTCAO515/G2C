@@ -104,11 +104,18 @@ struct LioPlaceThumbAssetRegistry: Sendable {
     }
 
     /// Resolves the first valid local thumbnail (and its declared media label) for a block's place.
+    /// When `place.media` is empty, falls back deterministically to the local `byPlaceRef` index so
+    /// all 474 bundled thumbnails still render with zero cross-place misbinding and zero external URLs.
     func primaryMedia(for place: LioV4AnswerBlockV2Place) -> (url: URL, label: LioV4AnswerBlockV2MediaLabel)? {
         for item in place.media {
             if let url = resolvedThumbnailURL(for: item, placeRef: place.placeRef) {
                 return (url, item.label)
             }
+        }
+        if place.media.isEmpty,
+           let entry = byPlaceRef[place.placeRef],
+           entry.fileURL.isFileURL {
+            return (entry.fileURL, .illustration)
         }
         return nil
     }

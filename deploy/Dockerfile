@@ -15,6 +15,7 @@ COPY eval/lio_simulated_user ./eval/lio_simulated_user
 COPY tooling/optimization/uv.lock ./tooling/optimization/uv.lock
 COPY knowledge/visitor/entries ./knowledge/visitor/entries
 COPY contracts/ui/AnswerBlock-v2.schema.json ./contracts/ui/AnswerBlock-v2.schema.json
+COPY contracts/ui/place-thumbs.v1.json ./contracts/ui/place-thumbs.v1.json
 COPY knowledge/places/*.v1.json knowledge/places/city-boxes.amap.json ./knowledge/places/
 COPY knowledge/attractions/booking-rules.v1.json ./knowledge/attractions/booking-rules.v1.json
 RUN uv sync --locked --no-dev

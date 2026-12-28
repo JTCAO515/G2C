@@ -682,8 +682,9 @@ public struct LioV4AnswerBlockV2Batch: Equatable, Hashable, Sendable {
         }.joined(separator: "\n\n")
     }
 
-    /// Replaces any naturally expired `commerce_action_card` or `inline_widget` blocks at `now`
-    /// with explicit expiry prose blocks so stale prices or stale widgets are never displayed.
+    /// Replaces any naturally expired `commerce_action_card`, `inline_widget`, `verified_link_card`,
+    /// or `trip_diff_card` blocks at `now` with explicit expiry prose blocks so stale prices/widgets
+    /// are never displayed while preserving safe readable subject & official-channel authority.
     /// When `isChinese` is `nil`, emits a neutral bilingual notice instead of assuming a single language.
     public func degradingExpiredBlocks(at now: Date = Date(), isChinese: Bool? = nil) -> LioV4AnswerBlockV2Batch {
         var existingIDs = Set(blocks.map(\.blockId))
@@ -714,6 +715,42 @@ public struct LioV4AnswerBlockV2Batch: Equatable, Hashable, Sendable {
                     notice = "This live card has expired. Refresh to view current information. / 该实时卡片数据已过期，请刷新获取最新信息。"
                 }
                 out.append(.prose(LioV4AnswerBlockV2ProseBlock(blockId: replacementID, runs: [.text(notice)])))
+            case .verifiedLinkCard(let card) where card.expiresAtDate <= now:
+                let replacementID = nextReplacementID(originalID: card.blockId, index: idx, existingIDs: &existingIDs)
+                let label = card.label.trimmingCharacters(in: .whitespacesAndNewlines)
+                let zhPrefix = label.isEmpty ? "" : "\(label)："
+                let enPrefix = label.isEmpty ? "" : "\(label): "
+                let notice: String
+                if card.linkScope == .officialOnly {
+                    let zh = "\(zhPrefix)该官方渠道核验快照已过期，请直接通过官方渠道核对最新预约与开放信息（本景点仅支持官方渠道，不提供第三方代理链接）。"
+                    let en = "\(enPrefix)This verified official-channel snapshot has expired. Please check the official channel directly for current booking and opening details (official channel only; no third-party resale links)."
+                    switch isChinese {
+                    case true: notice = zh
+                    case false: notice = en
+                    case nil: notice = "\(en) / \(zh)"
+                    }
+                } else {
+                    let zh = "\(zhPrefix)该核验来源链接已过期，请重新查询以获取最新官方来源信息。"
+                    let en = "\(enPrefix)This verified source link has expired. Refresh or ask again to view the latest verified source."
+                    switch isChinese {
+                    case true: notice = zh
+                    case false: notice = en
+                    case nil: notice = "\(en) / \(zh)"
+                    }
+                }
+                out.append(.prose(LioV4AnswerBlockV2ProseBlock(blockId: replacementID, runs: [.text(notice)])))
+            case .tripDiffCard(let card) where card.expiresAtDate <= now:
+                let replacementID = nextReplacementID(originalID: card.blockId, index: idx, existingIDs: &existingIDs)
+                let noun = card.changeCount == 1 ? "change" : "changes"
+                let zh = "该行程调整方案（\(card.changeCount) 项变更）已过期，原行程保持不变，请重新发起确认以生成最新方案。"
+                let en = "This trip change proposal (\(card.changeCount) \(noun)) has expired. Your itinerary remains unchanged; ask again to generate a fresh proposal."
+                let notice: String
+                switch isChinese {
+                case true: notice = zh
+                case false: notice = en
+                case nil: notice = "\(en) / \(zh)"
+                }
+                out.append(.prose(LioV4AnswerBlockV2ProseBlock(blockId: replacementID, runs: [.text(notice)])))
             default:
                 out.append(block)
             }
@@ -729,6 +766,156 @@ public struct LioV4AnswerBlockV2Batch: Equatable, Hashable, Sendable {
             projectionId: projectionId,
             authorityRef: authorityRef
         )
+    }
+
+    /// Serializes this validated/degraded batch back into a `[String: LioV4JSONValue]` wire payload.
+    public func toJSONValueDictionary() -> [String: LioV4JSONValue] {
+        func slotJSON(_ s: LioV4AnswerBlockV2Slot) -> LioV4JSONValue {
+            .object([
+                "list_id": .string(s.listId),
+                "ordinal": .int(s.ordinal),
+                "item_ref": .string(s.itemRef),
+            ])
+        }
+        func placeJSON(_ p: LioV4AnswerBlockV2Place) -> LioV4JSONValue {
+            .object([
+                "slot": slotJSON(p.slot),
+                "place_ref": .string(p.placeRef),
+                "name": .string(p.name),
+                "area_label": .string(p.areaLabel),
+                "media": .array(p.media.map { m in
+                    .object([
+                        "credit_ref": .string(m.creditRef),
+                        "label": .string(m.label.rawValue),
+                        "asset_ref": .string(m.assetRef),
+                    ])
+                }),
+                "actions": .array(p.actions.map { .string($0.rawValue) }),
+            ])
+        }
+        func blockJSON(_ block: LioV4AnswerBlockV2Block) -> LioV4JSONValue {
+            switch block {
+            case .prose(let b):
+                return .object([
+                    "kind": .string("prose"),
+                    "block_id": .string(b.blockId),
+                    "runs": .array(b.runs.map { run in
+                        switch run {
+                        case .text(let t):
+                            return .object(["type": .string("text"), "text": .string(t)])
+                        case .entity(let label, let slot):
+                            return .object(["type": .string("entity"), "label": .string(label), "slot": slotJSON(slot)])
+                        case .cite(let label, let ref):
+                            return .object(["type": .string("cite"), "label": .string(label), "evidence_ref": .string(ref)])
+                        }
+                    }),
+                ])
+            case .placeCard(let b):
+                return .object(["kind": .string("place_card"), "block_id": .string(b.blockId), "place": placeJSON(b.place)])
+            case .placeCarousel(let b):
+                return .object([
+                    "kind": .string("place_carousel"),
+                    "block_id": .string(b.blockId),
+                    "places": .array(b.places.map(placeJSON)),
+                ])
+            case .tripDraftCard(let b):
+                return .object([
+                    "kind": .string("trip_draft_card"),
+                    "block_id": .string(b.blockId),
+                    "draft_ref": .string(b.draftRef),
+                    "plan_revision": .int(b.planRevision),
+                    "days": .array(b.days.map { d in
+                        .object([
+                            "day": .int(d.day),
+                            "segments": .array(d.segments.map { seg in
+                                .object([
+                                    "leg_ref": .string(seg.legRef),
+                                    "city_key": .string(seg.cityKey),
+                                    "city_label": .string(seg.cityLabel),
+                                    "stops": .array(seg.stops.map(slotJSON)),
+                                    "purpose": .string(seg.purpose.rawValue),
+                                ])
+                            }),
+                        ])
+                    }),
+                    "action": .string(b.action),
+                    "day_count": .int(b.dayCount),
+                    "verified_plan_ref": .string(b.verifiedPlanRef),
+                    "transfer_refs": .array(b.transferRefs.map { .string($0) }),
+                ])
+            case .tripDiffCard(let b):
+                return .object([
+                    "kind": .string("trip_diff_card"),
+                    "block_id": .string(b.blockId),
+                    "proposal_ref": .string(b.proposalRef),
+                    "expires_at": .string(b.expiresAt),
+                    "change_count": .int(b.changeCount),
+                    "action": .string(b.action),
+                    "journey_ref": .string(b.journeyRef),
+                    "read_set_ref": .string(b.readSetRef),
+                    "diff_version": .string(b.diffVersion),
+                ])
+            case .toolActionStrip(let b):
+                return .object([
+                    "kind": .string("tool_action_strip"),
+                    "block_id": .string(b.blockId),
+                    "entries": .array(b.entries.map { e in
+                        .object([
+                            "tool": .string(e.tool.rawValue),
+                            "parameters_ref": e.parametersRef.map { .string($0) } ?? .null,
+                        ])
+                    }),
+                ])
+            case .inlineWidget(let b):
+                return .object([
+                    "kind": .string("inline_widget"),
+                    "block_id": .string(b.blockId),
+                    "widget": .string(b.widget.rawValue),
+                    "snapshot_ref": .string(b.snapshotRef),
+                    "observed_at": .string(b.observedAt),
+                    "expires_at": .string(b.expiresAt),
+                ])
+            case .verifiedLinkCard(let b):
+                return .object([
+                    "kind": .string("verified_link_card"),
+                    "block_id": .string(b.blockId),
+                    "evidence_ref": .string(b.evidenceRef),
+                    "target_ref": .string(b.targetRef),
+                    "scope": .string(b.linkScope.rawValue),
+                    "label": .string(b.label),
+                    "expires_at": .string(b.expiresAt),
+                    "action": .string(b.action),
+                    "policy_ref": .string(b.policyRef),
+                ])
+            case .commerceActionCard(let b):
+                return .object([
+                    "kind": .string("commerce_action_card"),
+                    "block_id": .string(b.blockId),
+                    "category": .string(b.category.rawValue),
+                    "offer_ref": .string(b.offerRef),
+                    "target_ref": .string(b.targetRef),
+                    "partner": .bool(b.partner),
+                    "seller": .string(b.seller),
+                    "mor": .string(b.mor),
+                    "cancellation_ref": .string(b.cancellationRef),
+                    "suitability": .string(b.suitability.rawValue),
+                    "expires_at": .string(b.expiresAt),
+                    "action": .string(b.action),
+                    "policy_ref": .string(b.policyRef),
+                ])
+            }
+        }
+        return [
+            "schema": .string(schema),
+            "batch_id": .string(batchId),
+            "view_ref": .string(viewRef),
+            "revision": .int(revision),
+            "risk": .string(risk.rawValue),
+            "release": .string(release.rawValue),
+            "blocks": .array(blocks.map(blockJSON)),
+            "projection_id": .string(projectionId),
+            "authority_ref": .string(authorityRef),
+        ]
     }
 
     private func nextReplacementID(originalID: String, index: Int, existingIDs: inout Set<String>) -> String {
@@ -938,6 +1125,25 @@ public enum LioV4AnswerBlockV2Validator {
         }
     }
 
+    private static let envelopeCandidateKeys: Set<String> = [
+        "schema", "batch_id", "view_ref", "projection_id", "authority_ref", "blocks",
+    ]
+    private static let allBlockKinds: Set<String> = [
+        "prose", "place_card", "place_carousel", "trip_draft_card", "trip_diff_card",
+        "tool_action_strip", "inline_widget", "verified_link_card", "commerce_action_card",
+    ]
+
+    /// True when a `/v2/turns` `verified_block` payload is an `AnswerBlock.v2` batch or attempted/tampered batch.
+    public static func isAnswerBlockV2Candidate(_ wirePayload: [String: LioV4JSONValue]) -> Bool {
+        if wirePayload.keys.contains(where: { envelopeCandidateKeys.contains($0) }) {
+            return true
+        }
+        if let kind = wirePayload["kind"]?.stringValue, allBlockKinds.contains(kind) {
+            return true
+        }
+        return false
+    }
+
     /// Decode and validate directly from a `/v2/turns` `verified_block` `LioV4JSONValue` dictionary.
     public static func decodeAndValidate(
         wirePayload: [String: LioV4JSONValue],
@@ -946,6 +1152,23 @@ public enum LioV4AnswerBlockV2Validator {
     ) throws -> LioV4AnswerBlockV2Batch {
         let data = try JSONEncoder().encode(LioV4JSONValue.object(wirePayload))
         return try decodeAndValidate(data, now: now, authorizedTools: authorizedTools)
+    }
+
+    /// Decode, strictly validate on the original batch, and degrade naturally expired blocks
+    /// directly from a `/v2/turns` `verified_block` `LioV4JSONValue` dictionary.
+    public static func decodeAndValidateDegradingExpired(
+        wirePayload: [String: LioV4JSONValue],
+        now: Date = Date(),
+        isChinese: Bool? = nil,
+        authorizedTools: Set<LioV4AnswerBlockV2Tool>? = nil
+    ) throws -> LioV4AnswerBlockV2Batch {
+        let data = try JSONEncoder().encode(LioV4JSONValue.object(wirePayload))
+        return try decodeAndValidateDegradingExpired(
+            data,
+            now: now,
+            isChinese: isChinese,
+            authorizedTools: authorizedTools
+        )
     }
 
     /// Validate a parsed JSON dictionary against every structural, semantic, expiry, tool, and R11 rule.
@@ -1052,7 +1275,9 @@ public enum LioV4AnswerBlockV2Validator {
                         code: .progressiveWriteAction, path: "\(bPath).kind", message: "progressive forbids trip_diff_card"
                     )
                 }
-                parsed = try validateTripDiffCard(blk, blockId: blockId, now: now, path: bPath)
+                parsed = try validateTripDiffCard(
+                    blk, blockId: blockId, now: now, path: bPath, allowNaturalExpiry: allowNaturalExpiry
+                )
             case "tool_action_strip":
                 parsed = try validateToolActionStrip(blk, blockId: blockId, authorizedTools: authorizedTools, path: bPath)
             case "inline_widget":
@@ -1060,7 +1285,9 @@ public enum LioV4AnswerBlockV2Validator {
                     blk, blockId: blockId, now: now, path: bPath, allowNaturalExpiry: allowNaturalExpiry
                 )
             case "verified_link_card":
-                parsed = try validateVerifiedLinkCard(blk, blockId: blockId, now: now, path: bPath)
+                parsed = try validateVerifiedLinkCard(
+                    blk, blockId: blockId, now: now, path: bPath, allowNaturalExpiry: allowNaturalExpiry
+                )
             case "commerce_action_card":
                 if release == .progressive {
                     throw LioV4AnswerBlockV2ValidationError(
@@ -1311,7 +1538,8 @@ public enum LioV4AnswerBlockV2Validator {
         _ blk: [String: Any],
         blockId: String,
         now: Date,
-        path: String
+        path: String,
+        allowNaturalExpiry: Bool = false
     ) throws -> LioV4AnswerBlockV2Block {
         try requireExactKeys(blk, allowed: tripDiffAllowedKeys, required: tripDiffAllowedKeys, path: path)
         let proposalRef = try requireUUID(blk["proposal_ref"], path: "\(path).proposal_ref")
@@ -1325,8 +1553,10 @@ public enum LioV4AnswerBlockV2Validator {
             throw LioV4AnswerBlockV2ValidationError(code: .schemaViolation, path: "\(path).diff_version", message: "diff_version must be journey-diff.2")
         }
         let (expiresStr, expiresDate) = try requireRFC3339(blk["expires_at"], path: "\(path).expires_at")
-        guard expiresDate > now else {
-            throw LioV4AnswerBlockV2ValidationError(code: .expiredBlock, path: "\(path).expires_at", message: "trip_diff_card is expired")
+        if !allowNaturalExpiry {
+            guard expiresDate > now else {
+                throw LioV4AnswerBlockV2ValidationError(code: .expiredBlock, path: "\(path).expires_at", message: "trip_diff_card is expired")
+            }
         }
         return .tripDiffCard(LioV4AnswerBlockV2TripDiffCardBlock(
             blockId: blockId,
@@ -1425,7 +1655,8 @@ public enum LioV4AnswerBlockV2Validator {
         _ blk: [String: Any],
         blockId: String,
         now: Date,
-        path: String
+        path: String,
+        allowNaturalExpiry: Bool = false
     ) throws -> LioV4AnswerBlockV2Block {
         try requireExactKeys(blk, allowed: verifiedLinkAllowedKeys, required: verifiedLinkAllowedKeys, path: path)
         let evidenceRef = try requireUUID(blk["evidence_ref"], path: "\(path).evidence_ref")
@@ -1439,8 +1670,10 @@ public enum LioV4AnswerBlockV2Validator {
             throw LioV4AnswerBlockV2ValidationError(code: .schemaViolation, path: "\(path).action", message: "action must be review_source")
         }
         let (expStr, expDate) = try requireRFC3339(blk["expires_at"], path: "\(path).expires_at")
-        guard expDate > now else {
-            throw LioV4AnswerBlockV2ValidationError(code: .expiredBlock, path: "\(path).expires_at", message: "verified_link_card is expired")
+        if !allowNaturalExpiry {
+            guard expDate > now else {
+                throw LioV4AnswerBlockV2ValidationError(code: .expiredBlock, path: "\(path).expires_at", message: "verified_link_card is expired")
+            }
         }
         return .verifiedLinkCard(LioV4AnswerBlockV2VerifiedLinkCardBlock(
             blockId: blockId,

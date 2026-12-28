@@ -915,12 +915,61 @@ public struct LioV4SSELineParser: Sendable {
         )
     }
 
-    public static func decodeWireEvent(from frame: LioV4SSEParsedFrame) throws -> LioV4TurnWireEvent {
+    /// Decodes a `/v2/turns` SSE wire frame and enforces closed `AnswerBlock.v2` validation + natural
+    /// expiry degradation on `verified_block` payloads (#A01 P0-03 / #A02 WS3-P0-1).
+    /// Any schema, tampered/omitted-schema, raw-URL, unauthorized-tool, or R11 violation fails closed
+    /// to an empty tombstone so invalid blocks never reach downstream UI renderers.
+    public static func decodeWireEvent(
+        from frame: LioV4SSEParsedFrame,
+        now: Date = Date(),
+        isChinese: Bool? = nil,
+        authorizedTools: Set<LioV4AnswerBlockV2Tool>? = nil
+    ) throws -> LioV4TurnWireEvent {
         let data = Data(frame.data.utf8)
+        let decoded: LioV4TurnWireEvent
         do {
-            return try JSONDecoder().decode(LioV4TurnWireEvent.self, from: data)
+            decoded = try JSONDecoder().decode(LioV4TurnWireEvent.self, from: data)
         } catch {
             throw LioV4ServerError.invalidWire("Failed to decode TurnWireEvent: \(error)")
+        }
+        return sanitizeWireEventAnswerBlockV2(
+            decoded,
+            now: now,
+            isChinese: isChinese,
+            authorizedTools: authorizedTools
+        )
+    }
+
+    public static func sanitizeWireEventAnswerBlockV2(
+        _ event: LioV4TurnWireEvent,
+        now: Date = Date(),
+        isChinese: Bool? = nil,
+        authorizedTools: Set<LioV4AnswerBlockV2Tool>? = nil
+    ) -> LioV4TurnWireEvent {
+        guard !event.tombstone,
+              event.eventType == .verifiedBlock,
+              let payload = event.payload,
+              LioV4AnswerBlockV2Validator.isAnswerBlockV2Candidate(payload) else {
+            return event
+        }
+        do {
+            let batch = try LioV4AnswerBlockV2Validator.decodeAndValidateDegradingExpired(
+                wirePayload: payload,
+                now: now,
+                isChinese: isChinese,
+                authorizedTools: authorizedTools
+            )
+            return (try? LioV4TurnWireEvent(
+                turnId: event.turnId,
+                seq: event.seq,
+                eventType: event.eventType,
+                cursor: event.cursor,
+                tombstone: false,
+                redacted: event.redacted,
+                payload: batch.toJSONValueDictionary()
+            )) ?? event.asFailClosedTombstone()
+        } catch {
+            return event.asFailClosedTombstone()
         }
     }
 }
@@ -1389,7 +1438,21 @@ public final class LioV4URLSessionTransport: LioV4SSETransport, Sendable {
         guard http.statusCode == 200 else {
             throw Self.mapHTTPError(statusCode: http.statusCode, data: data)
         }
-        return try JSONDecoder().decode(LioV4TurnSnapshotResponse.self, from: data)
+        let decoded = try JSONDecoder().decode(LioV4TurnSnapshotResponse.self, from: data)
+        let sanitizedEvents = decoded.events.map {
+            LioV4SSELineParser.sanitizeWireEventAnswerBlockV2($0)
+        }
+        return LioV4TurnSnapshotResponse(
+            turnId: decoded.turnId,
+            runRef: decoded.runRef,
+            episodeId: decoded.episodeId,
+            status: decoded.status,
+            lastSeq: decoded.lastSeq,
+            minRetainedSeq: decoded.minRetainedSeq,
+            memoryEpoch: decoded.memoryEpoch,
+            events: sanitizedEvents,
+            timing: decoded.timing
+        )
     }
 
     public static func mapHTTPError(statusCode: Int, data: Data) -> LioV4ServerError {

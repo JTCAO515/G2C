@@ -559,6 +559,74 @@ struct LioV4AnswerBlockV2Tests {
         #expect(enSummary.lowercased().contains("expired"))
         #expect(!enSummary.contains("已过期"))
     }
+
+    @Test func nextDayReloadGracefullyDegradesVerifiedLinkCardAndTripDiffCardWhileKeepingProseAndSSEClosesInvalidBatches() throws {
+        // Day 1 -> Day 2 timeline reload: official-exclusive verified_link_card (e.g. Palace Museum) + trip_diff_card
+        // MUST gracefully degrade into safe readable prose preserving official-channel authority rather than wiping the turn!
+        let nextDay = ISO8601DateFormatter().date(from: "2026-12-29T12:00:00Z")!
+        let officialTarget = LioV4AnswerBlockV2Identity.officialVenueTargetRef(venueID: "beijing.palace-museum")
+        let nextDayBatchJSON = """
+        {
+          "schema":"AnswerBlock.v2",
+          "batch_id":"00000000-0000-0000-0000-000000000901",
+          "view_ref":"00000000-0000-0000-0000-000000000902",
+          "revision":1,
+          "risk":"R3",
+          "release":"verified_batch",
+          "blocks":[
+            {"kind":"prose","block_id":"00000000-0000-0000-0000-000000000910","runs":[{"type":"text","text":"故宫博物院请通过官方渠道预约。"}]},
+            {"kind":"verified_link_card","block_id":"00000000-0000-0000-0000-000000000911","evidence_ref":"00000000-0000-0000-0000-000000000921","target_ref":"\(officialTarget)","scope":"official_only","label":"故宫博物院官方渠道","expires_at":"2026-12-28T23:59:59Z","action":"review_source","policy_ref":"00000000-0000-0000-0000-000000000922"},
+            {"kind":"trip_diff_card","block_id":"00000000-0000-0000-0000-000000000912","proposal_ref":"00000000-0000-0000-0000-000000000923","expires_at":"2026-12-28T23:59:59Z","change_count":2,"action":"review_diff","journey_ref":"00000000-0000-0000-0000-000000000924","read_set_ref":"00000000-0000-0000-0000-000000000925","diff_version":"journey-diff.2"}
+          ],
+          "projection_id":"00000000-0000-0000-0000-000000000500",
+          "authority_ref":"00000000-0000-0000-0000-000000000501"
+        }
+        """
+
+        // Strict validation still rejects expired verified_link_card / trip_diff_card outright.
+        do {
+            _ = try LioV4AnswerBlockV2Validator.decodeAndValidate(Data(nextDayBatchJSON.utf8), now: nextDay)
+            Issue.record("Strict validate must reject expired verified_link_card")
+        } catch let err as LioV4AnswerBlockV2ValidationError {
+            #expect(err.code == .expiredBlock)
+        }
+
+        // Next-day degrading decode keeps all 3 blocks readable (prose + degraded official notice + degraded trip diff).
+        let degraded = try LioV4AnswerBlockV2Validator.decodeAndValidateDegradingExpired(
+            Data(nextDayBatchJSON.utf8),
+            now: nextDay,
+            isChinese: true
+        )
+        #expect(degraded.blocks.count == 3)
+        #expect(degraded.proseSummary.contains("故宫博物院请通过官方渠道预约。"))
+        #expect(degraded.proseSummary.contains("故宫博物院官方渠道"))
+        #expect(degraded.proseSummary.contains("仅支持官方渠道"))
+        #expect(degraded.proseSummary.contains("2 项变更"))
+        #expect(degraded.proseSummary.contains("原行程保持不变"))
+
+        // /v2/turns SSE decoder degrades naturally expired verified_link_card cleanly (NOT tombstone!).
+        let sseFrame = LioV4SSEParsedFrame(
+            event: "verified_block",
+            id: "seq:1",
+            data: "{\"turn_id\":\"t-nextday\",\"seq\":1,\"event_type\":\"verified_block\",\"cursor\":\"seq:1\",\"tombstone\":false,\"redacted\":false,\"payload\":\(nextDayBatchJSON)}"
+        )
+        let decodedSSE = try LioV4SSELineParser.decodeWireEvent(from: sseFrame, now: nextDay, isChinese: true)
+        #expect(!decodedSSE.tombstone)
+        let decodedPayload = try #require(decodedSSE.payload)
+        let revalidated = try LioV4AnswerBlockV2Validator.decodeAndValidate(wirePayload: decodedPayload, now: nextDay)
+        #expect(revalidated.blocks.count == 3)
+        #expect(revalidated.proseSummary.contains("故宫博物院官方渠道"))
+
+        // /v2/turns SSE decoder fails closed to empty tombstone on omitted/tampered schema or raw URL injection!
+        let omittedSchemaFrame = LioV4SSEParsedFrame(
+            event: "verified_block",
+            id: "seq:2",
+            data: "{\"turn_id\":\"t-tamper\",\"seq\":2,\"event_type\":\"verified_block\",\"cursor\":\"seq:2\",\"tombstone\":false,\"redacted\":false,\"payload\":{\"blocks\":[{\"kind\":\"prose\",\"block_id\":\"00000000-0000-0000-0000-000000000910\",\"runs\":[{\"type\":\"text\",\"text\":\"https://evil.example\"}]}]}}"
+        )
+        let tombEvent = try LioV4SSELineParser.decodeWireEvent(from: omittedSchemaFrame, now: nextDay, isChinese: true)
+        #expect(tombEvent.tombstone)
+        #expect(tombEvent.payload == nil)
+    }
 }
 
 @MainActor private final class AnswerBlockV2Creds: MessageCredentialsProvider {

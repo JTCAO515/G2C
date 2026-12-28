@@ -4,6 +4,10 @@
 // Aligned 1:1 with backend/cj_api/lio_v4_turns.py. Pure ES module (browser & Node.js compatible).
 
 import { permitsText } from './public-display.js';
+import {
+  degradeExpiredAnswerBlocks,
+  isAnswerBlockV2Candidate,
+} from './v4_answer_block_v2.js';
 import { epochsEqual } from './v4_focus_bar.js';
 import { normalizeV4Locale, v4t } from './v4_i18n.js';
 
@@ -56,7 +60,7 @@ function defaultMonoNow() {
  * - Enforces `tombstone === true => payload === null`.
  * - Enforces redacted committed receipt preserves authoritative `SAVED` fields while stripping leaked prose.
  */
-export function normalizeWireEvent(raw, { locale = 'en' } = {}) {
+export function normalizeWireEvent(raw, { locale = 'en', now = null, authorizedTools = null } = {}) {
   if (!raw || typeof raw !== 'object') {
     throw new SseContractError('wire event must be an object');
   }
@@ -108,7 +112,31 @@ export function normalizeWireEvent(raw, { locale = 'en' } = {}) {
     delete clone.reasoning_content;
     delete clone.chain_of_thought;
     delete clone.hidden_thought;
-    payload = Object.freeze(clone);
+    // Closed AnswerBlock.v2 inbound gate (#A01 P0-03 / #A02 WS3-P0-1):
+    // Validate & degrade naturally expired blocks on verified_block; fail closed to tombstone on any violation.
+    if (eventType === 'verified_block' && isAnswerBlockV2Candidate(clone)) {
+      try {
+        const { batch } = degradeExpiredAnswerBlocks(clone, {
+          now: now ?? new Date(),
+          locale: normalizeV4Locale(locale),
+          authorizedTools,
+        });
+        payload = Object.freeze(batch);
+      } catch {
+        return Object.freeze({
+          turn_id: turnId,
+          seq,
+          event_type: eventType,
+          cursor,
+          tombstone: true,
+          redacted: false,
+          payload: null,
+          display_placeholder: v4t(normalizeV4Locale(locale), 'eventTombstone'),
+        });
+      }
+    } else {
+      payload = Object.freeze(clone);
+    }
   }
 
   return Object.freeze({
@@ -245,9 +273,11 @@ function isEpochRegression(currentEpoch, incomingEpoch) {
 }
 
 export class CursorStreamReconciler {
-  constructor({ locale = 'en', initialMemoryEpoch = undefined, turnId = null } = {}) {
+  constructor({ locale = 'en', initialMemoryEpoch = undefined, turnId = null, now = null, authorizedTools = null } = {}) {
     this._locale = normalizeV4Locale(locale);
     this._turnId = typeof turnId === 'string' && turnId ? turnId : null;
+    this._now = typeof now === 'function' ? now : (now !== null && now !== undefined ? () => now : null);
+    this._authorizedTools = authorizedTools;
     validateMemoryEpochValue(initialMemoryEpoch, 'initialMemoryEpoch');
     this.lastAppliedSeq = 0;
     this.appliedEvents = []; // ordered array of unique applied events
@@ -309,7 +339,11 @@ export class CursorStreamReconciler {
    * - Contiguous draining (`1,2,2,4` -> applies `1,2`, holds `4`, resumes `after_seq=2` -> `3,4`).
    */
   ingest(rawEvent) {
-    const event = normalizeWireEvent(rawEvent, { locale: this._locale });
+    const event = normalizeWireEvent(rawEvent, {
+      locale: this._locale,
+      now: this._now ? this._now() : null,
+      authorizedTools: this._authorizedTools,
+    });
     if (this._turnId && event.turn_id && event.turn_id !== this._turnId) {
       this.sequenceConflictCount += 1;
       this.needsResync = true;

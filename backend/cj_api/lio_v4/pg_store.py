@@ -77,6 +77,12 @@ from ..lio_v4_turns import (
     _epochs_equal,
     compute_request_mac,
 )
+from .answer_block_v2 import (
+    AnswerBlockV2ValidationError,
+    degrade_expired_answer_blocks,
+    is_answer_block_v2_candidate,
+    validate_answer_block_v2_batch,
+)
 from .dispatch_permit import (
     MAX_PROVENANCE_SCAN,
     AccountDispatchPermitGate,
@@ -396,6 +402,8 @@ class PgV4TurnStore:
         default_cursor_ttl: timedelta = timedelta(hours=2),
         default_payload_ttl: timedelta = timedelta(hours=24),
         mono_clock_ms: Callable[[], float] = _default_mono_ms,
+        wall_clock: Callable[[], datetime] | None = None,
+        require_answer_block_v2: bool = False,
         execution_bridge: Any | None = None,
         planner: Any | None = None,
     ) -> None:
@@ -442,6 +450,8 @@ class PgV4TurnStore:
         self._default_cursor_ttl = default_cursor_ttl
         self._default_payload_ttl = default_payload_ttl
         self._mono_ms = mono_clock_ms
+        self._wall_clock = wall_clock
+        self._require_answer_block_v2 = bool(require_answer_block_v2)
         self._execution_bridge: Any | None = execution_bridge
         self._planner: Any | None = planner
 
@@ -2114,11 +2124,22 @@ class PgV4TurnStore:
         with self._shared_gate(scope):
             with self._scoped_tx(scope, read_only=False) as (conn, cur, msg_sc, trip_sc):
                 binding_row = cur.execute(
-                    'SELECT turn_id FROM public.cj_turn_binding WHERE scope = %s AND turn_id = %s',
+                    'SELECT turn_id, pg_catalog.clock_timestamp() '
+                    '  FROM public.cj_turn_binding WHERE scope = %s AND turn_id = %s',
                     (trip_sc, turn_uuid),
                 ).fetchone()
                 if binding_row is None:
                     raise TurnAccessDeniedError('turn unavailable')
+                db_now = binding_row[1]
+                eval_now = self._wall_clock() if self._wall_clock is not None else db_now
+
+                # Closed AnswerBlock.v2 outbound gate (#A01 P0-03 / #A02 ARCH-P0-4):
+                # Validate BEFORE inserting into cj_v4_payload_registry or cj_turn_event so invalid
+                # or tampered/omitted-schema batches fail closed with zero DB side effects.
+                effective_payload: Mapping[str, Any] | None = payload
+                if event_type == 'verified_block' and payload is not None:
+                    if self._require_answer_block_v2 or is_answer_block_v2_candidate(payload):
+                        effective_payload = validate_answer_block_v2_batch(payload, now=eval_now)
 
                 # Observe authoritative memory_epoch via PgAccountLockBarrier (never empty-row FOR SHARE).
                 mem_state = self._read_memory_epoch_under_barrier(cur, msg_sc)
@@ -2163,7 +2184,7 @@ class PgV4TurnStore:
 
                 payload_ref_uuid: uuid.UUID | None = None
                 event_has_prose = False
-                if payload is not None:
+                if effective_payload is not None:
                     if event_type == 'receipt' and eff_complete:
                         # Two-carrier receipt persistence (Case #28):
                         # - Carrier 2 (non-PII authoritative commitment envelope) has empty roots so
@@ -2171,16 +2192,16 @@ class PgV4TurnStore:
                         # - Carrier 1 (erasable display payload, focus_object) holds sensitive display
                         #   fields tagged with item/rank roots so revocation/cleanup physically blanks it.
                         authoritative = {
-                            k: copy.deepcopy(payload[k])
+                            k: copy.deepcopy(effective_payload[k])
                             for k in _RECEIPT_AUTHORITATIVE_KEYS
-                            if k in payload
+                            if k in effective_payload
                         }
                         display_only = {
                             k: copy.deepcopy(v)
-                            for k, v in payload.items()
+                            for k, v in effective_payload.items()
                             if k not in _RECEIPT_AUTHORITATIVE_KEYS
                         }
-                        already_redacted = payload.get('display_redacted') is True
+                        already_redacted = effective_payload.get('display_redacted') is True
                         with self._meta_lock:
                             scope_tokens = tuple(self._redact_tokens_by_scope.get(scope, ()))
                         token_fenced = bool(display_only) and _mapping_hits_redact_tokens(display_only, scope_tokens)
@@ -2204,7 +2225,7 @@ class PgV4TurnStore:
                                 (trip_sc, envelope_ref, env_bytes, env_sha, eff_payload_ttl),
                             )
                             payload_ref_uuid = envelope_ref
-                            event_is_useful = _is_readable_useful_payload('receipt', payload)
+                            event_is_useful = _is_readable_useful_payload('receipt', effective_payload)
                         elif item_uuids or rank_uuids:
                             display_ref = uuid.uuid4()
                             disp_bytes, disp_sha = _canonical_json_bytes(
@@ -2245,10 +2266,10 @@ class PgV4TurnStore:
                                 (trip_sc, envelope_ref, env_bytes, env_sha, eff_payload_ttl),
                             )
                             payload_ref_uuid = envelope_ref
-                            event_is_useful = _is_readable_useful_payload('receipt', payload)
+                            event_is_useful = _is_readable_useful_payload('receipt', effective_payload)
                         else:
                             payload_ref_uuid = uuid.uuid4()
-                            payload_bytes, payload_sha = _canonical_json_bytes(payload)
+                            payload_bytes, payload_sha = _canonical_json_bytes(effective_payload)
                             cur.execute(
                                 'INSERT INTO public.cj_v4_payload_registry('
                                 'scope, payload_ref, payload_kind, item_root_ids, rank_root_ids, '
@@ -2257,10 +2278,10 @@ class PgV4TurnStore:
                                 'pg_catalog.clock_timestamp() + %s)',
                                 (trip_sc, payload_ref_uuid, payload_bytes, payload_sha, eff_payload_ttl),
                             )
-                            event_is_useful = _is_readable_useful_payload('receipt', payload)
+                            event_is_useful = _is_readable_useful_payload('receipt', effective_payload)
                     else:
                         payload_ref_uuid = uuid.uuid4()
-                        payload_bytes, payload_sha = _canonical_json_bytes(payload)
+                        payload_bytes, payload_sha = _canonical_json_bytes(effective_payload)
                         try:
                             cur.execute(
                                 'INSERT INTO public.cj_v4_payload_registry('
@@ -2288,9 +2309,9 @@ class PgV4TurnStore:
                             (event_type in USEFUL_EVENT_TYPES)
                             and (not fenced_now)
                             and eff_complete
-                            and _is_readable_useful_payload(event_type, payload)
+                            and _is_readable_useful_payload(event_type, effective_payload)
                         )
-                        event_has_prose = event_is_useful and _payload_has_readable_prose(payload)
+                        event_has_prose = event_is_useful and _payload_has_readable_prose(effective_payload)
 
                 try:
                     ev_row = cur.execute(
@@ -2536,6 +2557,8 @@ class PgV4TurnStore:
         *,
         display_map: Mapping[str, tuple[Any, ...]],
         scope_redact_tokens: tuple[str, ...],
+        now: datetime | None = None,
+        locale: str = 'zh',
     ) -> tuple[TurnWireEvent, tuple[str, ...], tuple[str, ...]]:
         seq, ev_type, payload_ref, _created_at, prov_complete, payload_bytes, _erased_at, payload_vis = row[:8]
         payload_not_expired = row[8] if len(row) > 8 else True
@@ -2690,6 +2713,36 @@ class PgV4TurnStore:
 
         if payload_vis is True and payload_not_expired is True and payload_bytes is not None:
             decoded = json.loads(bytes(payload_bytes).decode('utf-8'))
+            # Closed AnswerBlock.v2 read-time validation & natural expiry degradation (#A01 P0-03 / #A02 ARCH-P0-4 & WS3-P0-1):
+            # - Naturally expired commerce_action_card / inline_widget / verified_link_card / trip_diff_card degrade
+            #   in-place into safe localized prose preserving readable subject & official authority.
+            # - Any schema/security/R11/tampered-schema violation fails closed to empty tombstone (never surfaces raw).
+            if ev_type == 'verified_block' and isinstance(decoded, Mapping) and (
+                self._require_answer_block_v2 or is_answer_block_v2_candidate(decoded)
+            ):
+                eval_now = now if now is not None else (
+                    self._wall_clock() if self._wall_clock is not None else datetime.now(timezone.utc)
+                )
+                try:
+                    decoded, _ = degrade_expired_answer_blocks(
+                        decoded,
+                        now=eval_now,
+                        locale=locale,
+                    )
+                except AnswerBlockV2ValidationError:
+                    return (
+                        TurnWireEvent(
+                            turn_id=turn_id,
+                            seq=seq,
+                            event_type=ev_type,
+                            cursor=cursor,
+                            tombstone=True,
+                            redacted=False,
+                            payload=None,
+                        ),
+                        (),
+                        (),
+                    )
             return (
                 TurnWireEvent(
                     turn_id=turn_id,
@@ -2799,6 +2852,7 @@ class PgV4TurnStore:
             wire_events: list[TurnWireEvent] = []
             emitted_items: set[str] = set()
             emitted_ranks: set[str] = set()
+            replay_eval_now = self._wall_clock() if self._wall_clock is not None else db_now
             for row in ev_rows:
                 if row[0] <= after_seq:
                     continue
@@ -2808,6 +2862,7 @@ class PgV4TurnStore:
                     row,
                     display_map=display_map,
                     scope_redact_tokens=scope_redact_tokens,
+                    now=replay_eval_now,
                 )
                 wire_events.append(we)
                 if not we.tombstone:
@@ -2857,7 +2912,7 @@ class PgV4TurnStore:
                     raise MemoryScopeInactiveError('account memory scope is inactive')
 
                 b_row = cur.execute(
-                    'SELECT b.turn_id, b.run_ref, b.created_at, f.eid '
+                    'SELECT b.turn_id, b.run_ref, b.created_at, f.eid, pg_catalog.clock_timestamp() AS db_now '
                     '  FROM public.cj_turn_binding b '
                     '  JOIN public.cj_focus_frame f ON (f.scope, f.fid) = (b.scope, b.fid) '
                     ' WHERE b.scope = %s AND b.turn_id = %s',
@@ -2866,8 +2921,14 @@ class PgV4TurnStore:
                 if b_row is None:
                     raise TurnAccessDeniedError('turn unavailable')
 
-                turn_id_str, run_ref, binding_created_at, eid_uuid = str(b_row[0]), b_row[1], b_row[2], b_row[3]
-                ext_episode_id, _saved_locale = self._resolve_turn_meta(cur, trip_sc, b_row[0], eid_uuid)
+                turn_id_str, run_ref, binding_created_at, eid_uuid, snap_db_now = (
+                    str(b_row[0]),
+                    b_row[1],
+                    b_row[2],
+                    b_row[3],
+                    b_row[4],
+                )
+                ext_episode_id, saved_locale = self._resolve_turn_meta(cur, trip_sc, b_row[0], eid_uuid)
                 live_epoch = mem_state.epoch
 
                 ev_rows = cur.execute(
@@ -2903,6 +2964,7 @@ class PgV4TurnStore:
             wire_events: list[TurnWireEvent] = []
             emitted_items: set[str] = set()
             emitted_ranks: set[str] = set()
+            snap_eval_now = self._wall_clock() if self._wall_clock is not None else snap_db_now
             for row in ev_rows:
                 if row[0] < min_retained:
                     continue
@@ -2912,6 +2974,8 @@ class PgV4TurnStore:
                     row,
                     display_map=display_map,
                     scope_redact_tokens=scope_redact_tokens,
+                    now=snap_eval_now,
+                    locale=saved_locale or 'zh',
                 )
                 wire_events.append(we)
                 if not we.tombstone:

@@ -342,4 +342,53 @@ struct LioAnswerBlockV2IntegrationTests {
         #expect(conversation.turns[0].answerBlockV2 == verified)
         #expect(conversation.turns[0].answer == "故宫需提前通过官方渠道预约")
     }
+
+    @Test func primaryMediaFallsBackToBundledPlaceRefWhenMediaEmptyWhileBlockingCrossPlaceMisbinding() throws {
+        let registry = LioPlaceThumbAssetRegistry.bundled
+        #expect(registry.count == 474)
+        let slot = LioV4AnswerBlockV2Slot(
+            listId: "00000000-0000-0000-0000-000000000004",
+            ordinal: 1,
+            itemRef: "00000000-0000-0000-0000-000000000101"
+        )
+
+        // All 474 places resolve cleanly via byPlaceRef when server omits `media: []`.
+        for entry in registry.entries {
+            let emptyMediaPlace = LioV4AnswerBlockV2Place(
+                slot: slot,
+                placeRef: entry.placeRef,
+                name: entry.place.nameZH,
+                areaLabel: entry.place.city ?? entry.place.nameEN,
+                media: [],
+                actions: [.focus]
+            )
+            let resolved = try #require(registry.primaryMedia(for: emptyMediaPlace))
+            #expect(resolved.url == entry.fileURL)
+            #expect(resolved.label == LioV4AnswerBlockV2MediaLabel.illustration)
+        }
+
+        // Unknown placeRef still returns nil (never fabricates an external URL).
+        let unknownPlace = LioV4AnswerBlockV2Place(
+            slot: slot,
+            placeRef: "00000000-0000-0000-0000-000000000999",
+            name: "未知地点",
+            areaLabel: "北京",
+            media: [],
+            actions: [.focus]
+        )
+        #expect(registry.primaryMedia(for: unknownPlace) == nil)
+
+        // Explicit mismatched assetRef MUST NOT silently misbind another place's image.
+        let gugong = try #require(registry.entry(forPlaceID: "pl_bj_gugong"))
+        let jingshan = try #require(registry.entry(forPlaceID: "pl_bj_jingshan"))
+        let mismatchedPlace = LioV4AnswerBlockV2Place(
+            slot: slot,
+            placeRef: jingshan.placeRef,
+            name: "景山公园",
+            areaLabel: "北京 · 西城区",
+            media: [.init(creditRef: gugong.creditRef, label: .licensedPhoto, assetRef: gugong.assetRef)],
+            actions: [.focus]
+        )
+        #expect(registry.primaryMedia(for: mismatchedPlace) == nil)
+    }
 }

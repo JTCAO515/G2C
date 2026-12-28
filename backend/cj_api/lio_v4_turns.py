@@ -57,6 +57,7 @@ from .lio_v4.answer_block_v2 import (
     ANSWER_BLOCK_V2_SCHEMA_VERSION,
     AnswerBlockV2ValidationError,
     degrade_expired_answer_blocks,
+    is_answer_block_v2_candidate,
     validate_answer_block_v2_batch,
 )
 from .lio_v4.ports_and_constants import (
@@ -1491,12 +1492,8 @@ class V4TurnEngine:
 
                 payload_ref: str | None = None
                 if payload is not None:
-                    # WS-3 closed outbound gate: validate AnswerBlock.v2 verified_block payloads fail-closed.
-                    if (
-                        event_type == 'verified_block'
-                        and isinstance(payload, Mapping)
-                        and payload.get('schema') == ANSWER_BLOCK_V2_SCHEMA_VERSION
-                    ):
+                    # WS-3 closed outbound gate: validate AnswerBlock.v2 (and any omitted/tampered-schema candidate) fail-closed.
+                    if event_type == 'verified_block' and is_answer_block_v2_candidate(payload):
                         stored_payload = validate_answer_block_v2_batch(payload, now=self._wall_clock())
                     else:
                         # P2-3: deep copy on write so post-call nested dict mutation cannot corrupt stored event
@@ -1747,13 +1744,9 @@ class V4TurnEngine:
                 payload=None,
             )
 
-        # WS-3 P1-3: degrade naturally expired AnswerBlock.v2 quotes/widgets at snapshot/replay read time
-        # so historical turn snapshots never resurface stale prices or stale live widgets.
-        if (
-            ev.event_type == 'verified_block'
-            and isinstance(raw_payload, Mapping)
-            and raw_payload.get('schema') == ANSWER_BLOCK_V2_SCHEMA_VERSION
-        ):
+        # WS-3 P1-3: degrade naturally expired AnswerBlock.v2 cards/widgets at snapshot/replay read time
+        # so historical turn snapshots never resurface stale prices/widgets or evaporate verified_link_card.
+        if ev.event_type == 'verified_block' and is_answer_block_v2_candidate(raw_payload):
             try:
                 raw_payload, _ = degrade_expired_answer_blocks(
                     raw_payload,

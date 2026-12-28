@@ -107,7 +107,9 @@ def create_composed_app(*, environment, jwt_configuration, verification_keys,
                         original_usage_configuration=None,resolve_original_usage_run=None,
                         cleanup_progress_configuration=None,resolve_cleanup_progress=None,
                         run_events_configuration=None, resolve_travel_repository=None,formal_memory_producer=None,
-                        ops_console=None, ops_roster=None):
+                        ops_console=None, ops_roster=None,
+                        v4_turns_engine=None, v4_turns_auth_checker=None, v4_turns_scope_resolver=None,
+                        v4_turns_execution_bridge=None, v4_turns_plan_request_factory=None):
     """No zero-argument/public production configuration exists."""
     if type(max_body_bytes) is not int or max_body_bytes <= 0:
         raise CompositionUnavailable('Explicit positive body byte limit required')
@@ -190,6 +192,8 @@ def create_composed_app(*, environment, jwt_configuration, verification_keys,
         from .cleanup_progress_composition import _cleanup_progress_from_checker
         cleanup_progress_dependencies = _cleanup_progress_from_checker(boundary.checker,resolve_cleanup_progress,cleanup_progress_configuration,
             environment=environment,issuer=jwt_configuration.issuer,audience=jwt_configuration.audience)
+    if (v4_turns_execution_bridge is not None or v4_turns_plan_request_factory is not None) and v4_turns_engine is None:
+        raise CompositionUnavailable('v4_turns_engine required when wiring v4 execution bridge or plan request factory')
     from .app import create_app
     def formal_receive(token,raw,project):return boundary.receive_formal_memory(token,raw,formal_memory_producer,project)
     app=create_app(_message_boundary=boundary, _max_body_bytes=max_body_bytes,
@@ -205,7 +209,11 @@ def create_composed_app(*, environment, jwt_configuration, verification_keys,
                       _usage_status_configuration=usage_status_configuration,_usage_status_dependencies=usage_status_dependencies,
                       _original_usage_reader=original_usage_reader,_original_usage_configuration=original_usage_configuration,_original_usage_modules=original_usage_modules,
                       _cleanup_progress_configuration=cleanup_progress_configuration,_cleanup_progress_dependencies=cleanup_progress_dependencies,
-                      _run_events_configuration=run_events_configuration, _run_events_reader=run_events_reader)
+                      _run_events_configuration=run_events_configuration, _run_events_reader=run_events_reader,
+                      _v4_turns_engine=v4_turns_engine, _v4_turns_auth_checker=v4_turns_auth_checker,
+                      _v4_turns_scope_resolver=v4_turns_scope_resolver,
+                      _v4_turns_execution_bridge=v4_turns_execution_bridge,
+                      _v4_turns_plan_request_factory=v4_turns_plan_request_factory)
     if feedback_scope_binder is not None:
         from cj_feedback.diagnostics import DiagnosticReader
         from .feedback_diagnostic_routes import register_feedback_diagnostic_routes

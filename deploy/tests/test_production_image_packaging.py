@@ -61,6 +61,7 @@ def test_source_context_and_dockerfile_include_required_v4_runtime_assets(tmp_pa
 
     required_files = [
         'contracts/ui/AnswerBlock-v2.schema.json',
+        'contracts/ui/place-thumbs.v1.json',
         'knowledge/places/city-boxes.amap.json',
         'knowledge/attractions/booking-rules.v1.json',
         'backend/cj_api/geo_data/gbt2260_catalog.v1.json',
@@ -76,9 +77,10 @@ def test_source_context_and_dockerfile_include_required_v4_runtime_assets(tmp_pa
     schema_sha = sha256((destination / 'contracts/ui/AnswerBlock-v2.schema.json').read_bytes()).hexdigest()
     assert schema_sha == LOCKED_ANSWER_BLOCK_V2_SCHEMA_SHA256
 
-    # Verify non-runtime directories and tests never enter the build context.
+    # Verify non-runtime directories, large JPEGs, and tests never enter the build context.
     exported_rel = {p.relative_to(destination).as_posix() for p in destination.rglob('*') if p.is_file()}
     assert not any(rel.startswith('ios/') for rel in exported_rel)
+    assert not any(rel.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')) for rel in exported_rel)
     assert not any('/tests/' in f'/{rel}' for rel in exported_rel)
     assert not any(rel.startswith('knowledge/places/candidates/') for rel in exported_rel)
     assert not any(rel.startswith('knowledge/places/dev/') for rel in exported_rel)
@@ -101,6 +103,10 @@ def test_source_context_and_dockerfile_include_required_v4_runtime_assets(tmp_pa
         for step in copy_steps
     ), 'Dockerfile must COPY contracts/ui/AnswerBlock-v2.schema.json'
     assert any(
+        step.startswith('COPY ') and 'contracts/ui/place-thumbs.v1.json' in step
+        for step in copy_steps
+    ), 'Dockerfile must COPY contracts/ui/place-thumbs.v1.json'
+    assert any(
         step.startswith('COPY ')
         and 'knowledge/places/*.v1.json' in step
         and 'knowledge/places/city-boxes.amap.json' in step
@@ -115,21 +121,29 @@ def test_source_context_and_dockerfile_include_required_v4_runtime_assets(tmp_pa
 def test_place_thumb_registry_never_requires_ios_dir_in_production(tmp_path, monkeypatch):
     from cj_api.lio_v4 import answer_block_v2 as ab
 
+    missing_index = tmp_path / 'nonexistent' / 'place-thumbs.v1.json'
     missing_manifest = tmp_path / 'nonexistent' / 'LioPlaces.v1.json'
     missing_thumbs = tmp_path / 'nonexistent' / 'PlaceThumbs'
 
-    # Explicit load_default() without allow_missing remains fail-closed for offline audits.
+    # Default production path MUST fail closed if lightweight place-thumbs.v1.json is missing (no silent count==0).
+    with pytest.raises(FileNotFoundError):
+        ab.PlaceThumbRegistry.load_default(index_path=missing_index)
+
+    # Explicit iOS bundle audit without allow_missing remains fail-closed.
     with pytest.raises(FileNotFoundError):
         ab.PlaceThumbRegistry.load_default(manifest_path=missing_manifest, thumbs_dir=missing_thumbs)
 
-    # Graceful production fallback yields empty registry -> media: [] (zero external URLs).
-    empty_reg = ab.PlaceThumbRegistry.load_default(
-        manifest_path=missing_manifest,
-        thumbs_dir=missing_thumbs,
-        allow_missing=True,
+    # Lightweight JSON manifest matches iOS LioPlaces.v1.json + PlaceThumbs/*.jpg 1:1 (all 474 entries).
+    prod_reg = ab.PlaceThumbRegistry.load_default()
+    ios_reg = ab.PlaceThumbRegistry.load_default(
+        manifest_path=ab.IOS_PLACES_MANIFEST_PATH,
+        thumbs_dir=ab.IOS_PLACE_THUMBS_DIR,
     )
-    assert empty_reg.count == 0
-    assert empty_reg.media_for_place_id('pl_bj_gugong') == []
+    assert prod_reg.count == 474
+    assert ios_reg.count == 474
+    assert [(a.place_id, a.place_ref, a.asset_ref, a.credit_ref, a.jpg_filename) for a in prod_reg.assets] == [
+        (a.place_id, a.place_ref, a.asset_ref, a.credit_ref, a.jpg_filename) for a in ios_reg.assets
+    ]
 
     # build_place_object() with explicit media never invokes get_default_place_thumb_registry().
     def forbidden():
@@ -204,8 +218,10 @@ assert tier1.registry.entity_count >= 600
 assert tier1.get('pl_bj_gugong') is not None
 
 thumb_reg = ab.get_default_place_thumb_registry()
-assert thumb_reg.count == 0
-assert thumb_reg.media_for_place_id('pl_bj_gugong') == []
+assert thumb_reg.count == 474, f'expected 474 PlaceThumbs in production container, got {thumb_reg.count}'
+gugong_media = thumb_reg.media_for_place_id('pl_bj_gugong')
+assert len(gugong_media) == 1
+assert gugong_media[0]['asset_ref'] == ab.place_thumb_asset_ref('pl_bj_gugong', 'pl_bj_gugong_thumb.jpg')
 place_obj = ab.build_place_object(
     place_id='pl_bj_gugong',
     name='故宫博物院',
@@ -216,7 +232,8 @@ place_obj = ab.build_place_object(
         item_ref='00000000-0000-4000-8000-000000000002',
     ),
 )
-assert place_obj['media'] == []
+assert len(place_obj['media']) == 1
+assert place_obj['media'][0]['asset_ref'] == gugong_media[0]['asset_ref']
 
 # Verify every production module in backend/cj_api imports cleanly from the exported context.
 cj_api_dir = root / 'backend' / 'cj_api'
