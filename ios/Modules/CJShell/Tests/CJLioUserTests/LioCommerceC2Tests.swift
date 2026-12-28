@@ -397,6 +397,75 @@ struct LioCommerceC2Tests {
         #expect(!LioInAppSafariValidation.isAllowedURL(URL(string: "https://user:pass@example.com/")!))
     }
 
+    @Test func officialOnlyParityCoversAll10VenuesMultilingualTraditionalZeroWidthAndEncodingBypasses() throws {
+        let config = LioAffiliateConfig(tripComAllianceID: "111", tripComSID: "222", klookAID: "333", travelpayoutsMarker: "444")
+        let tripSearch = try #require(URL(string: "https://www.trip.com/things-to-do/list?keyword=GreatWall"))
+
+        // All 10 officialOnly IDs aligned with backend SSOT.
+        let expected10: Set<String> = [
+            "beijing.palace-museum",
+            "beijing.national-museum",
+            "beijing.mao-mausoleum",
+            "beijing.tiananmen-rostrum",
+            "beijing.tiananmen-square",
+            "beijing.prince-gong-mansion",
+            "xian.shaanxi-history-museum",
+            "xian.beilin-museum",
+            "chengdu.museum",
+            "shanghai.museum-east",
+        ]
+        #expect(LioAffiliateLinkBuilder.officialOnlyVenueIDs == expected10)
+        for id in expected10 {
+            #expect(LioAffiliateLinkBuilder.build(baseURL: tripSearch, partner: .tripCom, venueID: id, config: config) == nil, "\(id)")
+        }
+
+        // Traditional Chinese, parentheticals, zero-width chars, 8-language aliases, and missing 4 venues.
+        let blockedNames = [
+            "恭王府博物馆", "恭王府", "恭王府博物館", "Prince Gong's Mansion", "Prince Kung's Palace Museum", "공왕부",
+            "西安碑林博物馆", "西安碑林博物館", "Forest of Stone Steles", "시안 비림박물관",
+            "成都博物馆", "成都博物館", "成博", "Chengdu Museum", "청두박물관",
+            "上海博物馆东馆", "上海博物馆（东馆）", "上海博物馆(东馆)", "上海博物館東館", "Shanghai Museum (East)", "상하이박물관 동관",
+            "故宮博物院", "故\u{200B}宫博物院", "Palace\u{200B} Museum", "Cité interdite", "자금성", "Запретный город",
+            "Verbotene Stadt", "Ciudad Prohibida", "National Museum", "Mausoleum of Mao Zedong", "산시역사박물관",
+        ]
+        for alias in blockedNames {
+            #expect(LioAffiliateLinkBuilder.build(baseURL: tripSearch, partner: .klook, venueNameZH: alias, config: config) == nil, "ZH \(alias)")
+            #expect(LioAffiliateLinkBuilder.build(baseURL: tripSearch, partner: .klook, venueNameEN: alias, config: config) == nil, "EN \(alias)")
+        }
+
+        // URL-encoded zero-width chars, official hosts for the 4 added venues, shared-host east path, and 9x percent encoding fail-closed.
+        let blockedURLStrings = [
+            "https://www.klook.com/search/result/?query=%E6%95%85%E2%80%8B%E5%AE%AB",
+            "https://www.trip.com/things-to-do/list?keyword=Palace%E2%80%8B%20Museum",
+            "https://www.pgm.org.cn/",
+            "https://www.beilin-museum.com/",
+            "https://www.cdmuseum.com/zhinan/",
+            "https://reservation.shanghaimuseum.net/",
+            "https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-east",
+            "https://www.klook.com/search/result/?query=Palace%25252525252525252520Museum",
+        ]
+        for raw in blockedURLStrings {
+            let url = try #require(URL(string: raw))
+            #expect(LioAffiliateLinkBuilder.build(baseURL: url, partner: .klook, config: config) == nil, "URL \(raw)")
+        }
+
+        // Legitimate non-official venues remain allowed (zero false positives).
+        for allowed in ["National Museum of Korea", "Shanghai Museum (People's Square)", "Mutianyu Great Wall"] {
+            #expect(LioAffiliateLinkBuilder.build(baseURL: tripSearch, partner: .klook, venueNameEN: allowed, config: config) != nil, "Allowed \(allowed)")
+        }
+    }
+
+    @Test func travelWalletMoneyFormattingRespectsISO4217ZeroTwoAndThreeDecimalCurrencies() {
+        #expect(LioWalletReceiptRecord.formatMoney(minor: 15000, currency: "JPY") == "JPY 15000")
+        #expect(LioWalletReceiptRecord.formatMoney(minor: 50000, currency: "KRW") == "KRW 50000")
+        #expect(LioWalletReceiptRecord.formatMoney(minor: 350000, currency: "VND") == "VND 350000")
+        #expect(LioWalletReceiptRecord.formatMoney(minor: 1500, currency: "CLP") == "CLP 1500")
+        #expect(LioWalletReceiptRecord.formatMoney(minor: 12500, currency: "KWD") == "KWD 12.500")
+        #expect(LioWalletReceiptRecord.formatMoney(minor: 750, currency: "BHD") == "BHD 0.750")
+        #expect(LioWalletReceiptRecord.formatMoney(minor: -1005, currency: "OMR") == "-OMR 1.005")
+        #expect(LioWalletReceiptRecord.formatMoney(minor: 1990, currency: "USD") == "USD 19.90")
+    }
+
     // MARK: - L0: Visa-Free / 240h Stay Countdown
 
     @Test func visaStayCountdownHandlesAllBoundariesAndPersistence() throws {

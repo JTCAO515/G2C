@@ -1,45 +1,114 @@
-"""CLEANUP@1.1 account-erasure hook for cj_commerce_orders (ADR-0018 Wave C1, #3628).
+"""CLEANUP@1.1 account-erasure hook for commerce tables (ADR-0018 Wave C1/C5, #3628, #3653).
 
-Preserves anonymized statutory financial rows (order_id, client_request_id, legal_entity, mode,
-mor_entity, supplier_id, amounts, currency, statuses, disclosure_snapshot, timestamps) and
-leaves append-only cj_commerce_commission_ledger untouched. Clears user-linkable fields only:
-user_id, subject, trip_id, and entitlement_payload.
+Preserves anonymized statutory financial rows across:
+  - cj_commerce_orders              (clears user_id, subject, trip_id, entitlement_payload; stamps erased_at)
+  - cj_commerce_experience_deposits (clears user_id, reservation_slot_at; stamps erased_at)
+  - cj_commerce_expense_receipts    (clears account_id, redacted_summary; stamps erased_at)
+
+Leaves non-PII append-only / reference ledgers untouched:
+  - cj_commerce_commission_ledger
+  - cj_commerce_settlement_batches
+  - cj_commerce_affiliate_clicks
+  - cj_commerce_bilingual_medications
+
+Enforces CLEANUP@1.1 protocol, original intent, irreversible account retirement fence
+(require_account_retirement), and a scope-bound transaction advisory lock before de-linking.
 """
+from hashlib import sha256
 
-DELINK_SQL = (
+DELINK_RECEIPTS_SQL = (
+    "UPDATE public.cj_commerce_expense_receipts "
+    "SET account_id = NULL, redacted_summary = '{}'::jsonb, erased_at = clock_timestamp() "
+    "WHERE account_id = %s"
+)
+LINKED_RECEIPTS_SQL = 'SELECT 1 FROM public.cj_commerce_expense_receipts WHERE account_id = %s LIMIT 1'
+
+DELINK_DEPOSITS_SQL = (
+    "UPDATE public.cj_commerce_experience_deposits "
+    "SET user_id = NULL, reservation_slot_at = NULL, "
+    "erased_at = clock_timestamp(), updated_at = clock_timestamp() "
+    "WHERE user_id = %s"
+)
+LINKED_DEPOSITS_SQL = 'SELECT 1 FROM public.cj_commerce_experience_deposits WHERE user_id = %s LIMIT 1'
+
+DELINK_ORDERS_SQL = (
     "UPDATE public.cj_commerce_orders "
     "SET user_id = NULL, subject = NULL, trip_id = NULL, entitlement_payload = '{}'::jsonb, "
     "erased_at = clock_timestamp(), updated_at = clock_timestamp() "
     "WHERE user_id = %s"
 )
-LINKED_SQL = 'SELECT 1 FROM public.cj_commerce_orders WHERE user_id = %s LIMIT 1'
+LINKED_ORDERS_SQL = 'SELECT 1 FROM public.cj_commerce_orders WHERE user_id = %s LIMIT 1'
+
+# Backward-compatible aliases for callers importing module-level SQL constants.
+DELINK_SQL = DELINK_ORDERS_SQL
+LINKED_SQL = LINKED_ORDERS_SQL
+
+
+def _table_exists(cur, qualified_name: str) -> bool:
+    cur.execute('SELECT to_regclass(%s)', (qualified_name,))
+    row = cur.fetchone()
+    return bool(row and row[0] is not None)
 
 
 class CommerceOrdersHook:
-    """De-links cj_commerce_orders rows belonging to an erased account; deletes zero rows."""
+    """Atomically de-links all user-bound commerce tables for an erased account; deletes zero rows."""
 
     def __init__(self, store, scope):
         self.store, self.scope = store, scope
 
     def execute(self, request):
         from cj_cleanup.core import Denied
-        from cj_cleanup.store import original_result, record_result, require_intent
-        if (request.subject_digest != self.store.subject_digest
-                or request.domain_scope != self.scope
-                or request.selection.kind != 'account'):
+        from cj_cleanup.store import (
+            original_result,
+            record_result,
+            require_account_retirement,
+            require_intent,
+        )
+        if (
+            request.protocol != 'CLEANUP@1.1'
+            or request.subject_digest != self.store.subject_digest
+            or request.domain_scope != self.scope
+            or request.selection.kind != 'account'
+        ):
             raise Denied('commerce orders cleanup unavailable')
         with self.store.transaction(request.operation_id) as cur:
             old = original_result(cur, request)
             if old is not None:
                 return old
             require_intent(cur, request)
+            require_account_retirement(cur, request)
+            scope_digest = sha256(self.scope.encode('utf-8')).hexdigest()
+            cur.execute(
+                'SELECT 1 FROM public.cj_account_fence '
+                'WHERE subject_digest = %s AND operation_id = %s '
+                'AND (owner_digest = %s OR namespace_digests @> to_jsonb(%s::text))',
+                (request.subject_digest, request.operation_id, scope_digest, scope_digest),
+            )
+            if cur.fetchone() is None:
+                raise Denied('commerce cleanup scope not bound to retired account fence')
             cur.execute(
                 "SELECT set_config('cj.cleanup_scope', %s, true), "
                 "set_config('cj.cleanup_purpose', 'account', true)",
                 (self.scope,),
             )
-            cur.execute(DELINK_SQL, (self.scope,))
-            if cur.execute(LINKED_SQL, (self.scope,)).fetchone() is not None:
+            cur.execute(
+                'SELECT pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(%s, 0))',
+                ('cj-commerce-account-scope:' + self.scope,),
+            )
+            has_receipts = _table_exists(cur, 'public.cj_commerce_expense_receipts')
+            has_deposits = _table_exists(cur, 'public.cj_commerce_experience_deposits')
+
+            if has_receipts:
+                cur.execute(DELINK_RECEIPTS_SQL, (self.scope,))
+            if has_deposits:
+                cur.execute(DELINK_DEPOSITS_SQL, (self.scope,))
+            cur.execute(DELINK_ORDERS_SQL, (self.scope,))
+
+            if has_receipts and cur.execute(LINKED_RECEIPTS_SQL, (self.scope,)).fetchone() is not None:
+                raise Denied('commerce expense receipts cleanup unconfirmed')
+            if has_deposits and cur.execute(LINKED_DEPOSITS_SQL, (self.scope,)).fetchone() is not None:
+                raise Denied('commerce experience deposits cleanup unconfirmed')
+            if cur.execute(LINKED_ORDERS_SQL, (self.scope,)).fetchone() is not None:
                 raise Denied('commerce orders cleanup unconfirmed')
             return record_result(cur, request, 'confirmed')
 

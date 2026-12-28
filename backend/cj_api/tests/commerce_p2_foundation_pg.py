@@ -37,6 +37,7 @@ from cj_api.commerce.receipts.expense_export import (  # noqa: E402
     generate_expense_receipt,
 )
 from cj_api.commerce.suppliers.experiences.creatrip_deposit import (  # noqa: E402
+    PostgresExperienceDepositRepository,
     issue_experience_deposit,
 )
 
@@ -482,7 +483,60 @@ def run_against_config(config):
             '42501',
         )
         conn.rollback()
-    print('PASS deposit CHECK/trigger immutability & cross-user order_id RLS guards')
+
+        # 3c. PostgresExperienceDepositRepository FOR UPDATE row-lock lifecycle (redeem -> refund freeze).
+        conn.execute("SELECT set_config('cj.message_scope', %s, false)", (BOB,))
+        bob_lock_order, _ = bob_order_repo.create_order(
+            CreateOrderCommand(
+                client_request_id='pg-c5-bob-lock-1',
+                user_id=BOB,
+                subject='bob-c5-lock',
+                legal_entity='CN_GZ',
+                mode='L4',
+                mor_entity='G2C_CN_GZ',
+                supplier_id='creatrip_deposit',
+                product_type='voucher',
+                gross_amount_minor=50000,
+                currency='CNY',
+                disclosure_snapshot={'actual_seller': 'Pilot Tailor Studio', 'taxes_and_fees_minor': 0},
+                entitlement_payload={'city': 'Guangzhou'},
+            ),
+            now=NOW,
+        )
+        bob_lock_issued = issue_experience_deposit(
+            order_id=bob_lock_order.order_id,
+            user_id=BOB,
+            experience_type='tailor_24h',
+            merchant_id='mch_tailor_gz',
+            city='Guangzhou',
+            total_amount_minor=50000,
+            deposit_amount_minor=5000,
+            currency='CNY',
+            voucher_code='987654',
+            now=NOW,
+        )
+        dep_repo = PostgresExperienceDepositRepository(conn)
+        dep_repo.save(bob_lock_issued.record)
+        redeemed_rec, changed = dep_repo.redeem_with_order_lock(
+            order_repo=bob_order_repo,
+            order_id=bob_lock_order.order_id,
+            voucher_code='987654',
+            merchant_id='mch_tailor_gz',
+            merchant_ref='pos-lock-1',
+            now=NOW + timedelta(minutes=5),
+        )
+        assert changed is True and redeemed_rec.voucher_status == 'redeemed'
+        frozen_rec, blocked = dep_repo.guard_refund_and_freeze_if_redeemed(
+            order_repo=bob_order_repo,
+            order_id=bob_lock_order.order_id,
+            reason='refund_after_redeem_blocked',
+            now=NOW + timedelta(minutes=10),
+        )
+        assert blocked is True and frozen_rec is not None
+        assert frozen_rec.voucher_status == 'refund_dispute_frozen'
+        assert frozen_rec.refund_conflict_frozen is True
+        conn.commit()
+    print('PASS deposit CHECK/trigger immutability, FOR UPDATE lock guard & cross-user order_id RLS guards')
 
     # 4. Bilingual medication hard CHECK + fail-closed RLS visibility.
     med_now = datetime.now(timezone.utc)

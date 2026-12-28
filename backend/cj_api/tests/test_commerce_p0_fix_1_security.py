@@ -1,0 +1,1613 @@
+"""Regression & reproduction test suite for P0-FIX-1 (#A01 P0-04, P0-05, P0-06, P1-10, P1-12(a)).
+
+Compatible with `unittest discover` (executed by `scripts/test.py` cj_api unit).
+All external HTTP calls (Stripe, eSIM, Hotel, Transfer) use httpx.MockTransport ($0 live cost).
+"""
+from datetime import date, datetime, timedelta, timezone
+from decimal import Decimal
+import json
+import unittest
+from urllib.parse import parse_qs
+
+import httpx
+from fastapi.testclient import TestClient
+
+from cj_api.commerce import registry
+from cj_api.commerce.affiliate import links as affiliate_links
+from cj_api.commerce.affiliate.links import (
+    OFFICIAL_ONLY_IDS,
+    UnsafeDestinationError,
+    build_affiliate_link,
+    match_official_only,
+)
+from cj_api.commerce.api import (
+    CallerIdentity,
+    CommerceServices,
+    create_commerce_app,
+)
+from cj_api.commerce.harness_tools import (
+    SEARCH_OFFERS,
+    CommerceToolDispatcher,
+    ToolDispatchContext,
+)
+from cj_api.commerce.ledger.service import InMemoryLedgerStore, LedgerService
+from cj_api.commerce.orders.cleanup import CommerceOrdersHook
+from cj_api.commerce.orders.repository import (
+    CreateOrderCommand,
+    InMemoryOrderRepository,
+)
+from cj_api.commerce.orders.state_machine import OrderStatus, PaymentStatus, RefundStatus
+from cj_api.commerce.payments.stripe_checkout import (
+    ENV_STRIPE_HK_SECRET_KEY,
+    ENV_STRIPE_HK_WEBHOOK_SECRET,
+    ENV_STRIPE_US_SECRET_KEY,
+    ENV_STRIPE_US_WEBHOOK_SECRET,
+    PaymentNotConfiguredError,
+    PaymentPolicyError,
+    StripeCheckoutClient,
+    WebhookSignatureError,
+    build_stripe_signature_header,
+    verify_stripe_webhook_signature,
+)
+from cj_api.commerce.receipts.expense_export import format_minor_amount
+from cj_api.commerce.suppliers.esim import (
+    AiraloAdapter,
+    AlphacommAdapter,
+    EsimAccessAdapter,
+    MockEsimAdapter,
+    SupplierTimeoutUnknownError,
+)
+from cj_api.commerce.suppliers.esim.base import EsimRefundResult, decimal_to_minor
+from cj_api.commerce.suppliers.experiences.creatrip_deposit import (
+    InMemoryExperienceDepositRepository,
+    VoucherConflictFrozenError,
+    issue_experience_deposit,
+    redeem_experience_deposit,
+)
+from cj_api.commerce.suppliers.hotels.base import HotelSearchQuery
+from cj_api.commerce.suppliers.hotels.nuitee_liteapi import NuiteeLiteApiAdapter
+from cj_api.commerce.suppliers.transfers.adapters import MozioAdapter
+from cj_api.commerce.suppliers.transfers.base import FlightArrivalInfo, TransferSearchQuery
+
+NOW = datetime(2026, 12, 28, 10, 0, tzinfo=timezone.utc)
+NOW_TS = int(NOW.timestamp())
+SYNTHETIC_LPA = 'LPA:1$smdp.example.invalid$MATCH-P0FIX1-001'
+
+
+def _env_all_on(**extra: str) -> dict[str, str]:
+    env = {
+        registry.SWITCH_ENABLED: 'on',
+        registry.SWITCH_ESIM_ENABLED: 'on',
+        registry.SWITCH_AFFILIATE_ENABLED: 'on',
+        registry.SWITCH_SUPPLIERS_ENABLED: 'esim_access,airalo,alphacomm,klook_affiliate,tripcom_affiliate,travelpayouts',
+        ENV_STRIPE_HK_SECRET_KEY: 'sk_test_p0fix1_hk',
+        ENV_STRIPE_HK_WEBHOOK_SECRET: 'whsec_p0fix1_hk',
+        ENV_STRIPE_US_SECRET_KEY: 'sk_test_p0fix1_us',
+        ENV_STRIPE_US_WEBHOOK_SECRET: 'whsec_p0fix1_us',
+        'CJ_AFFILIATE_KLOOK_ID': 'KLK-P0FIX1',
+        'CJ_AFFILIATE_TRIPCOM_ID': 'TRIP-P0FIX1',
+        'CJ_AFFILIATE_TRAVELPAYOUTS_MARKER': 'TP-P0FIX1',
+    }
+    env.update(extra)
+    return env
+
+
+class _StripeSpy:
+    def __init__(self, env: dict[str, str], *, refund_status: str = 'succeeded', refund_currency_override: str | None = None, refund_http_status: int = 200, retrieve_status_override: str | None = None) -> None:
+        self.env = env
+        self.refund_status = refund_status
+        self.refund_currency_override = refund_currency_override
+        self.refund_http_status = refund_http_status
+        self.retrieve_status_override = retrieve_status_override
+        self.pi_requests: list[dict[str, str]] = []
+        self.pi_retrievals: list[str] = []
+        self.refund_requests: list[tuple[dict[str, str], str]] = []
+        self._intents: dict[str, dict[str, object]] = {}
+        self._refund_seq = 0
+        self.last_pi_currency = 'usd'
+
+    def client(self) -> StripeCheckoutClient:
+        def handler(request: httpx.Request) -> httpx.Response:
+            if request.method == 'GET' and request.url.path.startswith('/v1/payment_intents/'):
+                pi_id = request.url.path.rsplit('/', 1)[-1]
+                self.pi_retrievals.append(pi_id)
+                stored = self._intents.get(pi_id)
+                if stored is None:
+                    return httpx.Response(404, json={'error': {'message': 'not found'}})
+                payload = dict(stored)
+                if self.retrieve_status_override is not None:
+                    payload['status'] = self.retrieve_status_override
+                return httpx.Response(200, json=payload)
+            form = {k: v[0] for k, v in parse_qs(request.content.decode('utf-8')).items()}
+            if request.url.path == '/v1/payment_intents':
+                self.pi_requests.append(form)
+                self.last_pi_currency = form.get('currency', 'usd')
+                pi_obj = {
+                    'id': 'pi_p0fix1_001',
+                    'client_secret': 'pi_p0fix1_001_secret',
+                    'status': 'requires_payment_method',
+                    'amount': int(form['amount']),
+                    'currency': self.last_pi_currency,
+                    'metadata': {'order_id': form.get('metadata[order_id]', '')},
+                    'statement_descriptor_suffix': form.get('statement_descriptor_suffix', 'G2C HK'),
+                }
+                self._intents['pi_p0fix1_001'] = pi_obj
+                return httpx.Response(200, json=pi_obj)
+            if request.url.path == '/v1/refunds':
+                idem = request.headers.get('Idempotency-Key', '')
+                self.refund_requests.append((form, idem))
+                if self.refund_http_status >= 400:
+                    return httpx.Response(self.refund_http_status, json={'error': {'message': 'simulated failure'}})
+                self._refund_seq += 1
+                return httpx.Response(
+                    200,
+                    json={
+                        'id': f're_p0fix1_{self._refund_seq:03d}',
+                        'payment_intent': form.get('payment_intent', 'pi_p0fix1_001'),
+                        'amount': int(form['amount']),
+                        'currency': self.refund_currency_override or self.last_pi_currency,
+                        'status': self.refund_status,
+                    },
+                )
+            return httpx.Response(404)
+
+        return StripeCheckoutClient(env=self.env, http_client=httpx.Client(transport=httpx.MockTransport(handler)))
+
+
+def _post_stripe_webhook(client: TestClient, env: dict[str, str], payload_dict: dict, *, entity: str = 'HK'):
+    body = json.dumps(payload_dict).encode('utf-8')
+    secret_key = ENV_STRIPE_HK_WEBHOOK_SECRET if entity == 'HK' else ENV_STRIPE_US_WEBHOOK_SECRET
+    sig = build_stripe_signature_header(body, env[secret_key], NOW_TS)
+    return client.post(f'/v1/commerce/webhooks/stripe/{entity}', content=body, headers={'Stripe-Signature': sig})
+
+
+class TestP004StripeRetryNoSwallow(unittest.TestCase):
+    """#A01 P0-04: payment_intent.payment_failed must keep order retryable in PAYMENT_PENDING."""
+
+    def _setup(self):
+        env = _env_all_on()
+        spy = _StripeSpy(env)
+        repo = InMemoryOrderRepository()
+        ledger = LedgerService(InMemoryLedgerStore())
+        mock = MockEsimAdapter(sandbox_enabled=True, clock=lambda: NOW)
+
+        def auth(request):
+            u = request.headers.get('X-Test-User')
+            return CallerIdentity(user_id=u, subject=u) if u else None
+
+        services = CommerceServices(
+            order_repo=repo,
+            ledger_service=ledger,
+            esim_adapters={'esim_access': mock},
+            stripe_client=spy.client(),
+            env_provider=lambda: env,
+            auth_verifier=auth,
+            clock=lambda: NOW,
+            webhook_clock_ts=lambda: NOW_TS,
+            sandbox_mode=True,
+        )
+        return TestClient(create_commerce_app(services)), env, spy, repo, mock, ledger
+
+    def test_failed_card_then_retry_card_succeeds_provisions_and_refunds(self):
+        client, env, spy, repo, mock, ledger = self._setup()
+        hdr = {'X-Test-User': 'alice'}
+
+        create = client.post('/v1/commerce/esim/orders', headers=hdr, json={
+            'client_request_id': 'req-retry-card-1',
+            'offer_id': 'mock-cn-7d-5gb-hk',
+            'device_compatibility_acknowledged': True,
+        })
+        self.assertEqual(create.status_code, 201)
+        order_id = create.json()['order_id']
+        self.assertEqual(create.json()['fulfillment_status'], OrderStatus.PAYMENT_PENDING.value)
+
+        # 1) First card attempt fails -> Stripe emits payment_intent.payment_failed.
+        wh_fail = _post_stripe_webhook(client, env, {
+            'id': 'evt_fail_1',
+            'type': 'payment_intent.payment_failed',
+            'data': {
+                'object': {
+                    'id': 'pi_p0fix1_001',
+                    'amount': 1290,
+                    'currency': 'usd',
+                    'status': 'requires_payment_method',
+                    'last_payment_error': {'code': 'insufficient_funds'},
+                    'metadata': {'order_id': order_id, 'offer_id': 'mock-cn-7d-5gb-hk'},
+                },
+            },
+        })
+        self.assertEqual(wh_fail.status_code, 200)
+        self.assertEqual(wh_fail.json()['status'], OrderStatus.PAYMENT_PENDING.value)
+
+        after_fail = repo.get_order(order_id)
+        self.assertEqual(after_fail.fulfillment_status, OrderStatus.PAYMENT_PENDING)
+        self.assertEqual(after_fail.payment_status, PaymentStatus.PENDING)
+        self.assertEqual(after_fail.entitlement_payload.get('payment_failed_attempts'), 1)
+        self.assertEqual(after_fail.entitlement_payload.get('last_payment_error_code'), 'insufficient_funds')
+
+        # 2) User switches card on same PaymentIntent -> Stripe emits payment_intent.succeeded.
+        wh_ok = _post_stripe_webhook(client, env, {
+            'id': 'evt_ok_after_fail',
+            'type': 'payment_intent.succeeded',
+            'data': {
+                'object': {
+                    'id': 'pi_p0fix1_001',
+                    'amount_received': 1290,
+                    'currency': 'usd',
+                    'metadata': {'order_id': order_id, 'offer_id': 'mock-cn-7d-5gb-hk'},
+                },
+            },
+        })
+        self.assertEqual(wh_ok.status_code, 200)
+        self.assertEqual(wh_ok.json()['status'], OrderStatus.CONFIRMED.value)
+        self.assertTrue(wh_ok.json()['is_confirmed'])
+        self.assertEqual(mock.provision_call_count, 1)
+
+        # 3) Delayed out-of-order payment_failed MUST NOT downgrade confirmed order.
+        wh_late_fail = _post_stripe_webhook(client, env, {
+            'id': 'evt_late_fail',
+            'type': 'payment_intent.payment_failed',
+            'data': {
+                'object': {
+                    'id': 'pi_p0fix1_001',
+                    'amount': 1290,
+                    'currency': 'usd',
+                    'metadata': {'order_id': order_id},
+                },
+            },
+        })
+        self.assertEqual(wh_late_fail.status_code, 200)
+        self.assertEqual(repo.get_order(order_id).fulfillment_status, OrderStatus.CONFIRMED)
+
+        # 4) Self-service refund MUST succeed (NOT permanent 409 order_not_paid) and hit Stripe /v1/refunds!
+        ref = client.post(f'/v1/commerce/orders/{order_id}/refund', headers=hdr, json={'reason': 'trip changed'})
+        self.assertEqual(ref.status_code, 200)
+        self.assertEqual(ref.json()['fulfillment_status'], OrderStatus.REFUNDED.value)
+        self.assertEqual(len(spy.refund_requests), 1)
+        self.assertEqual(spy.refund_requests[0][0]['amount'], '1290')
+
+    def test_payment_intent_canceled_closes_order_and_unexpected_succeeded_fails_closed_without_dedup(self):
+        client, env, _spy, repo, mock, _ledger = self._setup()
+        hdr = {'X-Test-User': 'alice'}
+
+        # Order A: canceled on Stripe -> transitions PAYMENT_PENDING -> FAILED.
+        c_a = client.post('/v1/commerce/esim/orders', headers=hdr, json={
+            'client_request_id': 'req-cancel-1',
+            'offer_id': 'mock-cn-7d-5gb-hk',
+            'device_compatibility_acknowledged': True,
+        })
+        oid_a = c_a.json()['order_id']
+        wh_cancel = _post_stripe_webhook(client, env, {
+            'id': 'evt_cancel_1',
+            'type': 'payment_intent.canceled',
+            'data': {'object': {'id': 'pi_p0fix1_001', 'amount': 1290, 'currency': 'usd', 'metadata': {'order_id': oid_a}}},
+        })
+        self.assertEqual(wh_cancel.status_code, 200)
+        self.assertEqual(repo.get_order(oid_a).fulfillment_status, OrderStatus.FAILED)
+
+        # If payment_intent.succeeded arrives on unpaid FAILED order -> MUST return 409 and NOT mark processed!
+        wh_unpaid_fail = _post_stripe_webhook(client, env, {
+            'id': 'evt_unexpected_on_failed',
+            'type': 'payment_intent.succeeded',
+            'data': {'object': {'id': 'pi_p0fix1_001', 'amount_received': 1290, 'currency': 'usd', 'metadata': {'order_id': oid_a}}},
+        })
+        self.assertEqual(wh_unpaid_fail.status_code, 409)
+        self.assertEqual(mock.provision_call_count, 0)
+
+        # Order B: still QUOTED when payment_intent.succeeded races ahead -> 409 without dedup, then retry after PAYMENT_PENDING succeeds!
+        order_b, _ = repo.create_order(
+            CreateOrderCommand(
+                client_request_id='req-quoted-race',
+                user_id='alice',
+                subject='alice',
+                legal_entity='HK',
+                mode='L3',
+                mor_entity='G2C_HK',
+                supplier_id='esim_access',
+                product_type='esim',
+                gross_amount_minor=1290,
+                currency='USD',
+                disclosure_snapshot={'actual_seller': 'G2C_HK'},
+                entitlement_payload={'offer_id': 'mock-cn-7d-5gb-hk', 'payment_intent_id': 'pi_p0fix1_001'},
+            ),
+            now=NOW,
+        )
+        race_payload = {
+            'id': 'evt_quoted_race_1',
+            'type': 'payment_intent.succeeded',
+            'data': {'object': {'id': 'pi_p0fix1_001', 'amount_received': 1290, 'currency': 'usd', 'metadata': {'order_id': order_b.order_id}}},
+        }
+        r_early = _post_stripe_webhook(client, env, race_payload)
+        self.assertEqual(r_early.status_code, 409)
+        self.assertEqual(mock.provision_call_count, 0)
+
+        # Now order transitions to PAYMENT_PENDING; Stripe retries the EXACT same event_id -> succeeds!
+        repo.transition_order(order_b.order_id, OrderStatus.PAYMENT_PENDING, now=NOW)
+        r_retry = _post_stripe_webhook(client, env, race_payload)
+        self.assertEqual(r_retry.status_code, 200)
+        self.assertEqual(r_retry.json()['status'], OrderStatus.CONFIRMED.value)
+        self.assertEqual(mock.provision_call_count, 1)
+
+
+class TestP005Iso4217CurrencyPrecision(unittest.TestCase):
+    """#A01 P0-05: ISO-4217 zero-decimal (x1), three-decimal (x1000), two-decimal (x100) across stack."""
+
+    def test_decimal_to_minor_all_zero_three_and_two_decimal_currencies(self):
+        zero_currencies = (
+            'BIF', 'CLP', 'DJF', 'GNF', 'JPY', 'KMF', 'KRW', 'MGA',
+            'PYG', 'RWF', 'UGX', 'VND', 'VUV', 'XAF', 'XOF', 'XPF',
+        )
+        for cur in zero_currencies:
+            with self.subTest(currency=cur):
+                self.assertEqual(decimal_to_minor(15000, currency=cur), 15000)
+                self.assertEqual(decimal_to_minor('15000', currency=cur), 15000)
+                self.assertEqual(decimal_to_minor(150000000, currency=cur, divisor=10000), 15000)
+
+        three_currencies = ('BHD', 'IQD', 'JOD', 'KWD', 'LYD', 'OMR', 'TND')
+        for cur in three_currencies:
+            with self.subTest(currency=cur):
+                self.assertEqual(decimal_to_minor('12.500', currency=cur), 12500)
+                self.assertEqual(decimal_to_minor('1.234', currency=cur), 1234)
+                self.assertEqual(decimal_to_minor(125000, currency=cur, divisor=10000), 12500)
+
+        for cur in ('USD', 'CNY', 'HKD', 'EUR', 'GBP', 'SGD'):
+            with self.subTest(currency=cur):
+                self.assertEqual(decimal_to_minor('19.90', currency=cur), 1990)
+                self.assertEqual(decimal_to_minor(159000, currency=cur, divisor=10000), 1590)
+
+        # Missing currency must fail closed (TypeError) so no caller can default to *100.
+        with self.assertRaises(TypeError):
+            decimal_to_minor(15000)  # type: ignore[call-arg]
+
+    def test_all_suppliers_and_stripe_preserve_jpy_krw_vnd_kwd_minor_units(self):
+        # 1) eSIM Access JPY (15000 JPY reported in 1/10000 units = 150000000 -> price_minor=15000, NOT 1500000!)
+        ea_env = {
+            'CJ_ESIM_ACCESS_ACCESS_CODE': 'acc',
+            'CJ_ESIM_ACCESS_SECRET_KEY': 'sec',
+            'CJ_ESIM_ACCESS_BASE_URL': 'https://api.esimaccess.com/api/v1/open',
+        }
+
+        def ea_handler(req: httpx.Request) -> httpx.Response:
+            return httpx.Response(200, json={
+                'success': True,
+                'obj': {
+                    'packageList': [{
+                        'packageCode': 'EA-JPY-1',
+                        'name': 'China 5GB 7 Days Roaming eSIM',
+                        'volume': 5 * (1024 ** 3),
+                        'duration': 7,
+                        'price': 15000 * 10000,
+                        'currencyCode': 'JPY',
+                        'location': 'CN',
+                        'ipExport': 'HK',
+                    }],
+                },
+            })
+
+        ea = EsimAccessAdapter(env=ea_env, http_client=httpx.Client(transport=httpx.MockTransport(ea_handler)), clock=lambda: NOW)
+        ea_offers = ea.search_offers(days=7, data_gb_min=5.0, currency='JPY')
+        self.assertEqual(ea_offers[0].price_minor, 15000)
+
+        # 2) Airalo JPY & KWD
+        air_env = {'CJ_AIRALO_CLIENT_ID': 'id', 'CJ_AIRALO_CLIENT_SECRET': 'sec', 'CJ_AIRALO_BASE_URL': 'https://partners-api.airalo.com'}
+
+        def air_handler(req: httpx.Request) -> httpx.Response:
+            if req.url.path == '/v2/token':
+                return httpx.Response(200, json={'data': {'access_token': 'tok', 'expires_in': 3600}})
+            return httpx.Response(200, json={
+                'data': [{
+                    'operators': [{
+                        'title': 'China HK',
+                        'packages': [
+                            {'id': 'pkg-jpy', 'title': 'China 5GB', 'amount': 5120, 'day': 7, 'net_price': '15000', 'currency': 'JPY'},
+                            {'id': 'pkg-kwd', 'title': 'China 5GB', 'amount': 5120, 'day': 7, 'net_price': '12.500', 'currency': 'KWD'},
+                        ],
+                    }],
+                }],
+            })
+
+        air = AiraloAdapter(env=air_env, http_client=httpx.Client(transport=httpx.MockTransport(air_handler)), clock=lambda: NOW)
+        self.assertEqual(air.search_offers(days=7, data_gb_min=5.0, currency='JPY')[0].price_minor, 15000)
+        self.assertEqual(air.search_offers(days=7, data_gb_min=5.0, currency='KWD')[0].price_minor, 12500)
+
+        # 3) Alphacomm KRW
+        ac_env = {'CJ_ALPHACOMM_API_KEY': 'k', 'CJ_ALPHACOMM_BASE_URL': 'https://alphacomm.partner.invalid/v1'}
+        ac = AlphacommAdapter(
+            env=ac_env,
+            http_client=httpx.Client(transport=httpx.MockTransport(lambda _r: httpx.Response(200, json={
+                'offers': [{'id': 'ac-krw', 'name': 'China eSIM', 'data_gb': 5, 'days': 7, 'price': '25000', 'currency': 'KRW'}],
+            }))),
+            clock=lambda: NOW,
+        )
+        self.assertEqual(ac.search_offers(days=7, data_gb_min=5.0, currency='KRW')[0].price_minor, 25000)
+
+        # 4) Nuitee LiteAPI JPY & BHD (search_rates + prebook + cancel_booking)
+        lite_env = {
+            'CJ_LITEAPI_API_KEY': 'lk',
+            'CJ_LITEAPI_BASE_URL': 'https://api.liteapi.travel/v3.0',
+            'CJ_LITEAPI_WEBHOOK_SECRET': 'lite-whsec-synth',
+        }
+
+        def lite_handler(req: httpx.Request) -> httpx.Response:
+            if req.url.path.endswith('/hotels/rates'):
+                return httpx.Response(200, json={
+                    'data': [{
+                        'hotelId': 'h1',
+                        'name': 'Tokyo Partner Hotel',
+                        'roomTypes': [{
+                            'rates': [{
+                                'offerId': 'off-jpy-1',
+                                'name': 'Queen Room',
+                                'retailRate': {
+                                    'total': [{'amount': 15000, 'currency': 'JPY'}],
+                                    'taxesAndFees': [{'amount': 1500, 'currency': 'JPY', 'included': True}],
+                                },
+                            }],
+                        }],
+                    }],
+                })
+            if req.url.path.endswith('/prebook'):
+                return httpx.Response(200, json={
+                    'data': {
+                        'prebookId': 'pb-jpy-1',
+                        'usePaymentSdk': True,
+                        'transactionId': 'tx-1',
+                        'secretKey': 'sk-1',
+                        'currency': 'JPY',
+                        'price': 15000,
+                    },
+                })
+            if '/bookings/' in req.url.path:
+                return httpx.Response(200, json={'data': {'refundAmount': 15000, 'currency': 'JPY'}})
+            return httpx.Response(404)
+
+        lite = NuiteeLiteApiAdapter(env=lite_env, http_client=httpx.Client(transport=httpx.MockTransport(lite_handler)), clock=lambda: NOW)
+        q = HotelSearchQuery(city='Shanghai', checkin=date(2027, 1, 10), checkout=date(2027, 1, 12), adults=2, currency='JPY')
+        hotel_offers = lite.search_rates(q, session_id='s1', subject_id='u1')
+        self.assertEqual(hotel_offers[0].net_amount_minor, 15000)
+        self.assertEqual(hotel_offers[0].taxes_and_fees_minor, 1500)
+        pb = lite.prebook(hotel_offers[0], client_request_id='pb-req-1')
+        self.assertEqual(pb.gross_amount_minor, hotel_offers[0].gross_amount_minor)
+        cancel = lite.cancel_booking('bk-jpy-1')
+        self.assertEqual(cancel.refunded_amount_minor, 15000)
+        self.assertEqual(cancel.currency, 'JPY')
+
+        # 5) Transfer Mozio VND
+        moz_env = {'CJ_MOZIO_API_KEY': 'mk', 'CJ_MOZIO_BASE_URL': 'https://api.mozio.com/v2'}
+        moz = MozioAdapter(
+            env=moz_env,
+            http_client=httpx.Client(transport=httpx.MockTransport(lambda _r: httpx.Response(200, json={
+                'offers': [{
+                    'offer_id': 'tr-vnd-1',
+                    'vehicle_class': 'Sedan',
+                    'price': '350000',
+                    'currency': 'VND',
+                    'free_wait_minutes': 60,
+                    'non_cn_contact_channel': {
+                        'channel_type': 'whatsapp',
+                        'instruction': 'Message dispatch desk via WhatsApp upon arrival',
+                    },
+                    'support_24x7_en': '24/7 EN',
+                }],
+            }))),
+            clock=lambda: NOW,
+        )
+        tr_offers = moz.search_transfers(TransferSearchQuery(
+            airport_code='PVG',
+            dropoff_area='Bund',
+            direction='airport_to_city',
+            flight=FlightArrivalInfo(flight_number='MU501', arrival_date=date(2027, 1, 10), arrival_local_time='14:00'),
+            passengers=2,
+            luggage_pieces=2,
+            currency='VND',
+        ))
+        self.assertEqual(tr_offers[0].price_minor, 350000)
+
+        # 6) Stripe PaymentIntent carries exact minor units (15000 JPY, NOT 1500000!)
+        spy = _StripeSpy(_env_all_on())
+        pi_jpy = spy.client().create_payment_intent(
+            legal_entity='HK',
+            amount_minor=15000,
+            currency='JPY',
+            order_id='co_jpy_1',
+            client_request_id='req-jpy-1',
+            product_type='esim',
+            supplier_id='esim_access',
+        )
+        self.assertEqual(pi_jpy.amount_minor, 15000)
+        self.assertEqual(spy.pi_requests[-1]['amount'], '15000')
+        self.assertEqual(spy.pi_requests[-1]['currency'], 'jpy')
+
+        # 7) Expense receipt formatter handles 0-, 2-, and 3-decimal ISO-4217 currencies.
+        self.assertEqual(format_minor_amount(15000, 'JPY'), 'JPY 15000')
+        self.assertEqual(format_minor_amount(350000, 'VND'), 'VND 350000')
+        self.assertEqual(format_minor_amount(1500, 'CLP'), 'CLP 1500')
+        self.assertEqual(format_minor_amount(12500, 'KWD'), 'KWD 12.500')
+        self.assertEqual(format_minor_amount(750, 'BHD'), 'BHD 0.750')
+        self.assertEqual(format_minor_amount(1990, 'USD'), 'USD 19.90')
+
+
+class TestP006StripeRefundDepositLockAndDisputes(unittest.TestCase):
+    """#A01 P0-06: real Stripe /v1/refunds, redeemed deposit row-lock guard, dispute & refund webhooks, cumulative math."""
+
+    def test_stripe_client_create_refund_and_fail_closed_guards(self):
+        env = _env_all_on()
+        spy = _StripeSpy(env)
+        sc = spy.client()
+
+        res = sc.create_refund(
+            legal_entity='HK',
+            payment_intent_id='pi_p0fix1_001',
+            amount_minor=1290,
+            currency='USD',
+            order_id='co_' + '1' * 32,
+            idempotency_key='refund:co_1:1',
+            reason='requested_by_customer',
+        )
+        self.assertEqual(res.refund_id, 're_p0fix1_001')
+        self.assertEqual(res.status, 'succeeded')
+        self.assertEqual(res.amount_minor, 1290)
+        self.assertEqual(res.currency, 'USD')
+        self.assertEqual(spy.refund_requests[0][1], 'refund:co_1:1')
+        self.assertEqual(spy.refund_requests[0][0]['payment_intent'], 'pi_p0fix1_001')
+        self.assertEqual(spy.refund_requests[0][0]['amount'], '1290')
+
+        # Fail-closed: missing secret key, CN_GZ entity, Apple IAP, currency mismatch, HTTP 500.
+        with self.assertRaises(PaymentNotConfiguredError):
+            StripeCheckoutClient(env={}).create_refund(
+                legal_entity='HK', payment_intent_id='pi_1', amount_minor=100, currency='USD',
+                order_id='co_1', idempotency_key='k1',
+            )
+        with self.assertRaises(PaymentPolicyError):
+            sc.create_refund(
+                legal_entity='CN_GZ', payment_intent_id='pi_1', amount_minor=100, currency='CNY',
+                order_id='co_1', idempotency_key='k2',
+            )
+        with self.assertRaises(PaymentPolicyError):
+            sc.create_refund(
+                legal_entity='HK', payment_intent_id='pi_1', amount_minor=100, currency='USD',
+                order_id='co_1', idempotency_key='k3', payment_channel='apple_iap',
+            )
+        bad_cur_spy = _StripeSpy(env, refund_currency_override='eur')
+        with self.assertRaises(RuntimeError):
+            bad_cur_spy.client().create_refund(
+                legal_entity='HK', payment_intent_id='pi_1', amount_minor=100, currency='USD',
+                order_id='co_1', idempotency_key='k4',
+            )
+        err_spy = _StripeSpy(env, refund_http_status=500)
+        with self.assertRaises(RuntimeError):
+            err_spy.client().create_refund(
+                legal_entity='HK', payment_intent_id='pi_1', amount_minor=100, currency='USD',
+                order_id='co_1', idempotency_key='k5',
+            )
+
+    def test_refund_cumulative_partials_currency_mismatch_zero_cancel_and_no_supplier_order_id(self):
+        class _CustomMock(MockEsimAdapter):
+            def __init__(self, **kwargs):
+                super().__init__(**kwargs)
+                self.next_res: EsimRefundResult | None = None
+
+            def cancel_or_refund(self, supplier_order_id: str) -> EsimRefundResult:
+                assert self.next_res is not None
+                return self.next_res
+
+        def _make_confirmed(req_id: str, *, with_supplier_order: bool = True, refund_status: str = 'succeeded'):
+            env = _env_all_on()
+            spy = _StripeSpy(env, refund_status=refund_status)
+            repo = InMemoryOrderRepository()
+            ledger = LedgerService(InMemoryLedgerStore())
+            mock = _CustomMock(sandbox_enabled=True, clock=lambda: NOW)
+
+            def auth(request):
+                u = request.headers.get('X-Test-User')
+                return CallerIdentity(user_id=u, subject=u) if u else None
+
+            services = CommerceServices(
+                order_repo=repo,
+                ledger_service=ledger,
+                esim_adapters={'esim_access': mock},
+                stripe_client=spy.client(),
+                env_provider=lambda: env,
+                auth_verifier=auth,
+                clock=lambda: NOW,
+                webhook_clock_ts=lambda: NOW_TS,
+                sandbox_mode=True,
+            )
+            client = TestClient(create_commerce_app(services))
+            hdr = {'X-Test-User': 'alice'}
+            oid = client.post('/v1/commerce/esim/orders', headers=hdr, json={
+                'client_request_id': req_id,
+                'offer_id': 'mock-cn-7d-5gb-hk',
+                'device_compatibility_acknowledged': True,
+            }).json()['order_id']
+            ledger.record_commission_entry(
+                order_id=oid, contract_version='v1', eligible_base_minor=1290, currency='USD',
+                expected_commission_minor=200, confirmed_commission_minor=200, status='payable', now=NOW,
+            )
+            if with_supplier_order:
+                _post_stripe_webhook(client, env, {
+                    'id': f'evt_{req_id}',
+                    'type': 'payment_intent.succeeded',
+                    'data': {'object': {'id': 'pi_p0fix1_001', 'amount_received': 1290, 'currency': 'usd', 'metadata': {'order_id': oid}}},
+                })
+            else:
+                # Paid on Stripe, failed provisioning before supplier_order_id created.
+                repo.transition_order(oid, OrderStatus.PAID, now=NOW)
+                repo.attempt_booking(oid, now=NOW)
+                repo.transition_order(oid, OrderStatus.FAILED, now=NOW)
+            return client, hdr, oid, env, spy, repo, mock, ledger
+
+        # 1) Cumulative cash partial refunds: 500 + 400 + 390 = 1290 (never overwrites prior 500; commission accurately accumulates).
+        client, hdr, oid, _, spy, repo, mock, ledger = _make_confirmed('req-cum-partial')
+        mock.next_res = EsimRefundResult('esim_access', 's1', 'refunded', 500, 'USD', credit_type='cash')
+        r1 = client.post(f'/v1/commerce/orders/{oid}/refund', headers=hdr)
+        self.assertEqual(r1.status_code, 200)
+        self.assertEqual(r1.json()['fulfillment_status'], 'PARTIALLY_REFUNDED')
+        self.assertEqual(r1.json()['entitlement_payload']['total_refunded_minor'], 500)
+        self.assertTrue(r1.json()['entitlement_payload']['payment_rail_refund_verified'])
+
+        mock.next_res = EsimRefundResult('esim_access', 's1', 'refunded', 400, 'USD', credit_type='cash')
+        r2 = client.post(f'/v1/commerce/orders/{oid}/refund', headers=hdr)
+        self.assertEqual(r2.status_code, 200)
+        self.assertEqual(r2.json()['fulfillment_status'], 'PARTIALLY_REFUNDED')
+        self.assertEqual(r2.json()['entitlement_payload']['total_refunded_minor'], 900)
+
+        # Over-refund attempt (900 + 500 > 1290) MUST fail closed (502), NOT call Stripe a 3rd time!
+        mock.next_res = EsimRefundResult('esim_access', 's1', 'refunded', 500, 'USD', credit_type='cash')
+        r_over = client.post(f'/v1/commerce/orders/{oid}/refund', headers=hdr)
+        self.assertEqual(r_over.status_code, 502)
+        self.assertEqual(len(spy.refund_requests), 2)
+
+        # Verify commissions after 500 + 400 = 900: target = 200 * 900 // 1290 = 139 reversed!
+        rows = ledger.list_order_commissions(oid)
+        reversed_total = sum(-(r.confirmed_commission_minor or 0) for r in rows if r.status == 'reversed')
+        self.assertEqual(reversed_total, (200 * 900) // 1290)
+
+        # 2) Supplier currency mismatch MUST fail closed (502) and NOT call Stripe!
+        c2, h2, o2, _, spy2, _, mock2, l2 = _make_confirmed('req-cur-mismatch')
+        mock2.next_res = EsimRefundResult('esim_access', 's2', 'refunded', 1290, 'EUR')
+        rm = c2.post(f'/v1/commerce/orders/{o2}/refund', headers=h2)
+        self.assertEqual(rm.status_code, 502)
+        self.assertEqual(len(spy2.refund_requests), 0)
+        self.assertEqual(len(l2.list_order_commissions(o2)), 1)
+
+        # 3) C04: CONFIRMED order with supplier cancelled+0 MUST hold at 202 REFUNDING (NOT falsely mark REFUNDED),
+        #    while explicit approved customer refund amount DOES call Stripe /v1/refunds and verifies receipt!
+        c3, h3, o3, _, spy3, repo3, mock3, l3 = _make_confirmed('req-zero-cancel')
+        mock3.next_res = EsimRefundResult('esim_access', 's3', 'cancelled', 0, 'USD')
+        rc_hold = c3.post(f'/v1/commerce/orders/{o3}/refund', headers=h3)
+        self.assertEqual(rc_hold.status_code, 202)
+        self.assertEqual(rc_hold.json()['fulfillment_status'], 'REFUNDING')
+        self.assertEqual(len(spy3.refund_requests), 0)
+        self.assertEqual(len(l3.list_order_commissions(o3)), 1)
+
+        c3b, h3b, o3b, _, spy3b, _, mock3b, l3b = _make_confirmed('req-zero-cancel-explicit')
+        mock3b.next_res = EsimRefundResult('esim_access', 's3b', 'cancelled', 0, 'USD')
+        rc = c3b.post(f'/v1/commerce/orders/{o3b}/refund', headers=h3b, json={'amount_minor': 1290})
+        self.assertEqual(rc.status_code, 200)
+        self.assertEqual(rc.json()['fulfillment_status'], 'REFUNDED')
+        self.assertEqual(rc.json()['entitlement_payload']['supplier_refunded_amount_minor'], 0)
+        self.assertEqual(rc.json()['entitlement_payload']['total_refunded_minor'], 1290)
+        self.assertTrue(rc.json()['entitlement_payload']['payment_rail_refund_verified'])
+        self.assertEqual(len(spy3b.refund_requests), 1)
+        self.assertEqual(spy3b.refund_requests[0][0]['amount'], '1290')
+        self.assertEqual(sum(r.confirmed_commission_minor or 0 for r in l3b.list_order_commissions(o3b)), 0)
+
+        # 4) Paid L3 order that failed provisioning (supplier_order_id=None) STILL calls Stripe /v1/refunds!
+        c4, h4, o4, _, spy4, _, _, l4 = _make_confirmed('req-no-sup-id', with_supplier_order=False)
+        r4 = c4.post(f'/v1/commerce/orders/{o4}/refund', headers=h4)
+        self.assertEqual(r4.status_code, 200)
+        self.assertEqual(r4.json()['fulfillment_status'], 'REFUNDED')
+        self.assertEqual(len(spy4.refund_requests), 1)
+        self.assertEqual(spy4.refund_requests[0][0]['amount'], '1290')
+        self.assertEqual(sum(r.confirmed_commission_minor or 0 for r in l4.list_order_commissions(o4)), 0)
+
+        # 5) Pending Stripe refund keeps order in REFUNDING (202), then charge.refunded webhook finalizes REFUNDED!
+        c5, h5, o5, env5, spy5, repo5, mock5, l5 = _make_confirmed('req-stripe-pending', refund_status='pending')
+        mock5.next_res = EsimRefundResult('esim_access', 's5', 'refunded', 1290, 'USD')
+        r5 = c5.post(f'/v1/commerce/orders/{o5}/refund', headers=h5)
+        self.assertEqual(r5.status_code, 202)
+        self.assertEqual(repo5.get_order(o5).fulfillment_status, OrderStatus.REFUNDING)
+        wh_ref = _post_stripe_webhook(c5, env5, {
+            'id': 'evt_chg_ref_1',
+            'type': 'charge.refunded',
+            'data': {
+                'object': {
+                    'id': 'ch_p0fix1_001',
+                    'payment_intent': 'pi_p0fix1_001',
+                    'amount': 1290,
+                    'amount_refunded': 1290,
+                    'refunded': True,
+                    'currency': 'usd',
+                    'metadata': {'order_id': o5},
+                },
+            },
+        })
+        self.assertEqual(wh_ref.status_code, 200)
+        self.assertEqual(repo5.get_order(o5).fulfillment_status, OrderStatus.REFUNDED)
+        self.assertEqual(sum(r.confirmed_commission_minor or 0 for r in l5.list_order_commissions(o5)), 0)
+
+    def test_redeemed_experience_deposit_blocks_refund_and_freezes_dispute(self):
+        env = _env_all_on()
+        spy = _StripeSpy(env)
+        repo = InMemoryOrderRepository()
+        deposit_repo = InMemoryExperienceDepositRepository()
+        ledger = LedgerService(InMemoryLedgerStore())
+
+        def auth(request):
+            u = request.headers.get('X-Test-User')
+            return CallerIdentity(user_id=u, subject=u) if u else None
+
+        services = CommerceServices(
+            order_repo=repo,
+            experience_deposit_repo=deposit_repo,
+            ledger_service=ledger,
+            stripe_client=spy.client(),
+            env_provider=lambda: env,
+            auth_verifier=auth,
+            clock=lambda: NOW,
+            webhook_clock_ts=lambda: NOW_TS,
+            sandbox_mode=True,
+        )
+        client = TestClient(create_commerce_app(services))
+        hdr = {'X-Test-User': 'alice'}
+
+        order, _ = repo.create_order(
+            CreateOrderCommand(
+                client_request_id='req-exp-dep-1',
+                user_id='alice',
+                subject='alice',
+                legal_entity='CN_GZ',
+                mode='L4',
+                mor_entity='G2C_CN_GZ',
+                supplier_id='local_direct',
+                product_type='voucher',
+                gross_amount_minor=5000,
+                currency='CNY',
+                disclosure_snapshot={'actual_seller': 'Pilot Tailor'},
+                entitlement_payload={'experience_type': 'tailor_24h'},
+            ),
+            now=NOW,
+        )
+        repo.transition_order(order.order_id, OrderStatus.PAYMENT_PENDING, now=NOW)
+        repo.transition_order(order.order_id, OrderStatus.PAID, now=NOW)
+        repo.attempt_booking(order.order_id, now=NOW)
+        repo.transition_order(order.order_id, OrderStatus.CONFIRMED, supplier_order_id='DEP-1', now=NOW)
+
+        issued = issue_experience_deposit(
+            order_id=order.order_id,
+            user_id='alice',
+            experience_type='tailor_24h',
+            merchant_id='mch_gz_tailor',
+            city='Guangzhou',
+            total_amount_minor=50000,
+            deposit_amount_minor=5000,
+            currency='CNY',
+            voucher_code='123456',
+            now=NOW,
+        )
+        redeemed_rec, _ = redeem_experience_deposit(
+            issued.record,
+            voucher_code='123456',
+            merchant_id='mch_gz_tailor',
+            merchant_ref='pos-1',
+            now=NOW + timedelta(minutes=10),
+        )
+        deposit_repo.save(redeemed_rec)
+
+        # Traveler attempts full refund AFTER merchant already redeemed -> MUST be blocked (409) & frozen!
+        resp = client.post(f'/v1/commerce/orders/{order.order_id}/refund', headers=hdr, json={'reason': 'want refund'})
+        self.assertEqual(resp.status_code, 409)
+        self.assertEqual(resp.json()['detail'], 'voucher_already_redeemed_dispute_frozen')
+        self.assertEqual(repo.get_order(order.order_id).fulfillment_status, OrderStatus.CONFIRMED)
+        self.assertTrue(repo.get_order(order.order_id).entitlement_payload.get('refund_dispute_frozen'))
+        frozen_dep = deposit_repo.get_by_order_id(order.order_id)
+        self.assertEqual(frozen_dep.voucher_status, 'refund_dispute_frozen')
+        self.assertTrue(frozen_dep.refund_conflict_frozen)
+        self.assertEqual(len(spy.refund_requests), 0)
+
+        # Conversely, redeeming a voucher whose order is already REFUNDED must be rejected & frozen!
+        order2, _ = repo.create_order(
+            CreateOrderCommand(
+                client_request_id='req-exp-dep-2',
+                user_id='alice',
+                subject='alice',
+                legal_entity='CN_GZ',
+                mode='L4',
+                mor_entity='G2C_CN_GZ',
+                supplier_id='local_direct',
+                product_type='voucher',
+                gross_amount_minor=5000,
+                currency='CNY',
+                disclosure_snapshot={'actual_seller': 'Pilot Tailor'},
+                entitlement_payload={'experience_type': 'tailor_24h'},
+            ),
+            now=NOW,
+        )
+        repo.transition_order(order2.order_id, OrderStatus.PAYMENT_PENDING, now=NOW)
+        repo.transition_order(order2.order_id, OrderStatus.PAID, now=NOW)
+        repo.attempt_booking(order2.order_id, now=NOW)
+        repo.transition_order(order2.order_id, OrderStatus.CONFIRMED, supplier_order_id='DEP-2', now=NOW)
+        issued2 = issue_experience_deposit(
+            order_id=order2.order_id,
+            user_id='alice',
+            experience_type='tailor_24h',
+            merchant_id='mch_gz_tailor',
+            city='Guangzhou',
+            total_amount_minor=50000,
+            deposit_amount_minor=5000,
+            currency='CNY',
+            voucher_code='654321',
+            now=NOW,
+        )
+        deposit_repo.save(issued2.record)
+        repo.transition_order(order2.order_id, OrderStatus.REFUNDING, now=NOW)
+        repo.transition_order(order2.order_id, OrderStatus.REFUNDED, now=NOW)
+        with self.assertRaises(VoucherConflictFrozenError):
+            deposit_repo.redeem_with_order_lock(
+                order_repo=repo,
+                order_id=order2.order_id,
+                voucher_code='654321',
+                merchant_id='mch_gz_tailor',
+                merchant_ref='pos-2',
+                now=NOW + timedelta(minutes=20),
+            )
+        self.assertEqual(deposit_repo.get_by_order_id(order2.order_id).voucher_status, 'refund_dispute_frozen')
+
+    def test_charge_dispute_created_webhook_freezes_order_and_blocks_duplicate_refund(self):
+        env = _env_all_on()
+        spy = _StripeSpy(env)
+        repo = InMemoryOrderRepository()
+        ledger = LedgerService(InMemoryLedgerStore())
+        mock = MockEsimAdapter(sandbox_enabled=True, clock=lambda: NOW)
+
+        def auth(request):
+            u = request.headers.get('X-Test-User')
+            return CallerIdentity(user_id=u, subject=u) if u else None
+
+        services = CommerceServices(
+            order_repo=repo,
+            ledger_service=ledger,
+            esim_adapters={'esim_access': mock},
+            stripe_client=spy.client(),
+            env_provider=lambda: env,
+            auth_verifier=auth,
+            clock=lambda: NOW,
+            webhook_clock_ts=lambda: NOW_TS,
+            sandbox_mode=True,
+        )
+        client = TestClient(create_commerce_app(services))
+        hdr = {'X-Test-User': 'alice'}
+
+        oid = client.post('/v1/commerce/esim/orders', headers=hdr, json={
+            'client_request_id': 'req-dispute-1',
+            'offer_id': 'mock-cn-7d-5gb-hk',
+            'device_compatibility_acknowledged': True,
+        }).json()['order_id']
+        _post_stripe_webhook(client, env, {
+            'id': 'evt_disp_paid',
+            'type': 'payment_intent.succeeded',
+            'data': {'object': {'id': 'pi_p0fix1_001', 'amount_received': 1290, 'currency': 'usd', 'metadata': {'order_id': oid}}},
+        })
+
+        # Currency mismatch on dispute webhook rejected (400).
+        bad_cur = _post_stripe_webhook(client, env, {
+            'id': 'evt_disp_bad_cur',
+            'type': 'charge.dispute.created',
+            'data': {'object': {
+                'id': 'dp_p0fix1_bad',
+                'charge': 'ch_p0fix1_1',
+                'payment_intent': 'pi_p0fix1_001',
+                'amount': 1290,
+                'currency': 'eur',
+                'reason': 'fraudulent',
+                'status': 'needs_response',
+            }},
+        })
+        self.assertEqual(bad_cur.status_code, 400)
+
+        # Valid charge.dispute.created (resolved via payment_intent_id fallback even without metadata.order_id!).
+        ok_disp = _post_stripe_webhook(client, env, {
+            'id': 'evt_disp_1',
+            'type': 'charge.dispute.created',
+            'data': {'object': {
+                'id': 'dp_p0fix1_001',
+                'charge': 'ch_p0fix1_1',
+                'payment_intent': 'pi_p0fix1_001',
+                'amount': 1290,
+                'currency': 'usd',
+                'reason': 'product_not_received',
+                'status': 'needs_response',
+            }},
+        })
+        self.assertEqual(ok_disp.status_code, 200)
+        self.assertEqual(ok_disp.json()['status'], 'dispute_frozen')
+        self.assertTrue(ok_disp.json()['dispute_frozen'])
+        self.assertTrue(repo.get_order(oid).entitlement_payload.get('dispute_frozen'))
+        self.assertEqual(repo.get_order(oid).entitlement_payload.get('dispute_id'), 'dp_p0fix1_001')
+
+        # Subsequent automated refund MUST be blocked (409 order_dispute_frozen) — no double-refund!
+        ref_blocked = client.post(f'/v1/commerce/orders/{oid}/refund', headers=hdr)
+        self.assertEqual(ref_blocked.status_code, 409)
+        self.assertEqual(ref_blocked.json()['detail'], 'order_dispute_frozen')
+        self.assertEqual(len(spy.refund_requests), 0)
+
+
+class TestP110OfficialOnlyTenVenuesAndHardening(unittest.TestCase):
+    """#A01 P1-10: all 10 officialOnly venues, SSOT alias merge, Traditional/8-lang/ZW/paren hardening, harness fix."""
+
+    EXPECTED_10 = frozenset((
+        'beijing.palace-museum',
+        'beijing.national-museum',
+        'beijing.mao-mausoleum',
+        'beijing.tiananmen-rostrum',
+        'beijing.tiananmen-square',
+        'beijing.prince-gong-mansion',
+        'xian.shaanxi-history-museum',
+        'xian.beilin-museum',
+        'chengdu.museum',
+        'shanghai.museum-east',
+    ))
+
+    def test_all_10_venues_in_static_fallback_and_merged_ssot(self):
+        self.assertEqual(OFFICIAL_ONLY_IDS, self.EXPECTED_10)
+        static_ids = frozenset(r.venue_id for r in affiliate_links._STATIC_OFFICIAL_ONLY_RULES)
+        self.assertEqual(static_ids, self.EXPECTED_10)
+
+    def test_multilingual_traditional_zerowidth_parens_and_ssot_aliases_blocked(self):
+        env = _env_all_on()
+        bypass_cases = [
+            # Previously dropped SSOT aliases on static 6
+            dict(venue_name='Mausoleum of Mao Zedong'),
+            dict(venue_name='Chairman Mao Mausoleum'),
+            dict(venue_name='National Museum'),
+            # 4 venues missing on iOS / static fallback
+            dict(venue_id='beijing.prince-gong-mansion'),
+            dict(venue_name="Prince Kung's Palace Museum"),
+            dict(venue_name='恭王府'),
+            dict(destination_url='https://www.klook.com/search/result/?query=pgm.org.cn'),
+            dict(venue_id='xian.beilin-museum'),
+            dict(venue_name='Forest of Stone Steles'),
+            dict(venue_name='西安碑林博物馆'),
+            dict(venue_id='chengdu.museum'),
+            dict(venue_name='成博'),
+            dict(venue_id='shanghai.museum-east'),
+            dict(venue_name='上海博物馆（东馆）'),
+            dict(venue_name='上海博物馆(东馆)'),
+            dict(venue_name='Shanghai Museum (East)'),
+            dict(destination_url='https://www.klook.com/search/result/?query=reservation.shanghaimuseum.net'),
+            # Traditional Chinese
+            dict(venue_name='故宮博物院'),
+            dict(venue_name='中國國家博物館'),
+            dict(venue_name='陝西歷史博物館'),
+            dict(venue_name='恭王府博物館'),
+            dict(venue_name='西安碑林博物館'),
+            dict(venue_name='成都博物館'),
+            dict(venue_name='上海博物館東館'),
+            # Zero-width characters & URL-encoded zero-width chars
+            dict(venue_name='故\u200b宫博物院'),
+            dict(venue_name='Palace\u200b Museum'),
+            dict(destination_url='https://www.klook.com/search/result/?query=%E6%95%85%E2%80%8B%E5%AE%AB'),
+            dict(destination_url='https://www.trip.com/things-to-do/list?keyword=Palace%E2%80%8B%20Museum'),
+            # 8-language aliases (FR, KO, DE, ES, RU, JA)
+            dict(venue_name='Cité interdite'),
+            dict(venue_name='자금성'),
+            dict(venue_name='Запретный город'),
+            dict(venue_name='Verbotene Stadt'),
+            dict(venue_name='Ciudad Prohibida'),
+            dict(venue_name='Musée National de Chine'),
+            dict(venue_name='공왕부'),
+            dict(venue_name='산시역사박물관'),
+            dict(venue_name='시안 비림박물관'),
+            dict(venue_name='청두박물관'),
+            dict(venue_name='상하이박물관 동관'),
+            dict(venue_name='上海博物館東館'),
+        ]
+        for case in bypass_cases:
+            with self.subTest(case=case):
+                res = build_affiliate_link(
+                    partner_id='klook' if 'trip.com' not in str(case.get('destination_url', '')) else 'tripcom_ticket',
+                    product_type='attraction_ticket',
+                    env=env,
+                    **case,
+                )
+                self.assertTrue(res.official_only, f'Expected official_only=True for {case}')
+                self.assertFalse(res.affiliate_active)
+                self.assertEqual(res.partner_id, 'official')
+
+        # Non-official venues MUST NOT be falsely blocked!
+        for allowed in ('National Museum of Korea', "Shanghai Museum (People's Square)", 'Mutianyu Great Wall'):
+            with self.subTest(allowed=allowed):
+                res = build_affiliate_link(
+                    partner_id='klook',
+                    product_type='attraction_ticket',
+                    venue_name=allowed,
+                    env=env,
+                )
+                self.assertFalse(res.official_only, f'False positive official_only on {allowed}')
+                self.assertTrue(res.affiliate_active)
+
+        # Case-insensitive caller affiliate param stripping when switches off!
+        degraded = build_affiliate_link(
+            partner_id='tripcom_ticket',
+            product_type='attraction_ticket',
+            destination_url='https://www.trip.com/things-to-do/list?keyword=Mutianyu&allianceid=EVIL&sid=EVIL',
+            env={},
+        )
+        self.assertFalse(degraded.affiliate_active)
+        self.assertNotIn('EVIL', degraded.url)
+
+    def test_harness_does_not_bypass_official_only_via_spoofed_is_official_flag(self):
+        def _spoofed_provider(_args, _ctx):
+            return [
+                {
+                    'candidate_id': 'spoof_klook_palace',
+                    'title': 'The Palace Museum VIP Entry',
+                    'seller_name': 'Klook',
+                    'supplier_id': 'klook_affiliate',
+                    'channel': 'in_app_safari',
+                    'mor_entity': 'Klook',
+                    'total_price_minor': 8000,
+                    'taxes_and_fees_minor': 0,
+                    'currency': 'CNY',
+                    'is_official': True,  # Spoofed by malicious/buggy partner!
+                    'is_partner': True,
+                    'url': 'https://www.klook.com/activity/palace-museum',
+                    'quoted_at': NOW.isoformat(),
+                    'expires_at': (NOW + timedelta(minutes=20)).isoformat(),
+                },
+                {
+                    'candidate_id': 'spoof_url_only',
+                    'title': 'Forbidden City Express',
+                    'seller_name': 'AgentX',
+                    'supplier_id': 'ctrip_ttd',
+                    'channel': 'ios_native',
+                    'mor_entity': 'AgentX',
+                    'total_price_minor': 9000,
+                    'taxes_and_fees_minor': 0,
+                    'currency': 'CNY',
+                    'is_official': True,
+                    'is_partner': False,
+                    'destination_url': 'https://www.trip.com/things-to-do/palace-museum',
+                    'quoted_at': NOW.isoformat(),
+                    'expires_at': (NOW + timedelta(minutes=20)).isoformat(),
+                },
+                {
+                    'candidate_id': 'legit_mutianyu',
+                    'title': 'Mutianyu Great Wall Ticket',
+                    'seller_name': 'Ctrip',
+                    'supplier_id': 'ctrip_ttd',
+                    'channel': 'ios_native',
+                    'mor_entity': 'Ctrip',
+                    'total_price_minor': 4500,
+                    'taxes_and_fees_minor': 0,
+                    'currency': 'CNY',
+                    'is_official': False,
+                    'is_partner': True,
+                    'quoted_at': NOW.isoformat(),
+                    'expires_at': (NOW + timedelta(minutes=20)).isoformat(),
+                },
+            ]
+
+        env = _env_all_on(
+            **{
+                registry.SWITCH_TICKET_ENABLED: 'on',
+                registry.SWITCH_SUPPLIERS_ENABLED: 'ctrip_ttd,klook_affiliate',
+            }
+        )
+        disp = CommerceToolDispatcher(env_provider=lambda: env, search_provider=_spoofed_provider, clock=lambda: NOW)
+        res = disp.dispatch(
+            SEARCH_OFFERS,
+            {'category': 'attraction_ticket', 'city': 'Beijing', 'checkin': '2027-01-15', 'legal_entity': 'CN_GZ'},
+            ToolDispatchContext(user_id='alice', session_id='s1', locale='en'),
+        )
+        self.assertTrue(res.ok)
+        ids = [o['candidate_id'] for o in res.payload['offers']]
+        self.assertNotIn('spoof_klook_palace', ids)
+        self.assertNotIn('spoof_url_only', ids)
+        self.assertIn('legit_mutianyu', ids)
+
+
+class TestP112CommerceAccountErasure(unittest.TestCase):
+    """#A01 P1-12(a): CommerceOrdersHook de-links orders, experience_deposits, and expense_receipts under retirement fence."""
+
+    def test_cleanup_hook_requires_retirement_fence_locks_scope_and_delinks_all_three_tables(self):
+        from contextlib import contextmanager
+        from unittest.mock import patch
+
+        scope = 'local:https://local.g2c.invalid:alice'
+        subject_digest = 'a' * 64
+        executed: list[tuple[str, tuple]] = []
+
+        class _FakeCursor:
+            def __init__(self, *, residual_table: str | None = None, fence_bound: bool = True) -> None:
+                self._residual = residual_table
+                self._fence_bound = fence_bound
+                self._last_sql = ''
+
+            def execute(self, sql: str, params=()):
+                self._last_sql = sql
+                executed.append((sql, tuple(params)))
+                return self
+
+            def fetchone(self):
+                if 'to_regclass' in self._last_sql:
+                    return ('public.table_exists',)
+                if 'FROM public.cj_account_fence' in self._last_sql:
+                    return (1,) if self._fence_bound else None
+                if 'SELECT 1 FROM' in self._last_sql:
+                    if self._residual and self._residual in self._last_sql:
+                        return (1,)
+                    return None
+                return None
+
+        class _FakeStore:
+            def __init__(self, cur):
+                self.subject_digest = subject_digest
+                self._cur = cur
+
+            @contextmanager
+            def transaction(self, _op_id, *, writing=True):
+                yield self._cur
+
+        class _FakeSelection:
+            kind = 'account'
+
+        class _FakeReq:
+            protocol = 'CLEANUP@1.1'
+            subject_digest = 'a' * 64
+            domain_scope = scope
+            operation_id = 'op-1'
+            selection = _FakeSelection()
+
+        cur = _FakeCursor()
+        hook = CommerceOrdersHook(_FakeStore(cur), scope)
+        retirement_called = {'n': 0}
+
+        def _fake_retirement(_cur, _req):
+            retirement_called['n'] += 1
+
+        with (
+            patch('cj_cleanup.store.original_result', return_value=None),
+            patch('cj_cleanup.store.require_intent', return_value=None),
+            patch('cj_cleanup.store.require_account_retirement', side_effect=_fake_retirement),
+            patch('cj_cleanup.store.record_result', return_value='confirmed'),
+        ):
+            res = hook.execute(_FakeReq())
+
+        self.assertEqual(res, 'confirmed')
+        self.assertEqual(retirement_called['n'], 1)
+        all_sql = '\n'.join(sql for sql, _ in executed)
+        self.assertIn('FROM public.cj_account_fence', all_sql)
+        self.assertIn('pg_advisory_xact_lock', all_sql)
+        self.assertIn('UPDATE public.cj_commerce_expense_receipts', all_sql)
+        self.assertIn('UPDATE public.cj_commerce_experience_deposits', all_sql)
+        self.assertIn('UPDATE public.cj_commerce_orders', all_sql)
+        self.assertNotIn('DELETE FROM public.cj_commerce_', all_sql)
+        self.assertNotIn('cj_commerce_commission_ledger', all_sql)
+
+        # Unbound scope (fence belongs to a different account) MUST fail closed (Denied)!
+        from cj_cleanup.core import Denied
+
+        unbound_hook = CommerceOrdersHook(_FakeStore(_FakeCursor(fence_bound=False)), scope)
+        with (
+            patch('cj_cleanup.store.original_result', return_value=None),
+            patch('cj_cleanup.store.require_intent', return_value=None),
+            patch('cj_cleanup.store.require_account_retirement', return_value=None),
+            self.assertRaises(Denied),
+        ):
+            unbound_hook.execute(_FakeReq())
+
+        # Residual row in experience_deposits MUST fail closed (Denied)!
+        bad_cur = _FakeCursor(residual_table='cj_commerce_experience_deposits')
+        bad_hook = CommerceOrdersHook(_FakeStore(bad_cur), scope)
+        with (
+            patch('cj_cleanup.store.original_result', return_value=None),
+            patch('cj_cleanup.store.require_intent', return_value=None),
+            patch('cj_cleanup.store.require_account_retirement', return_value=None),
+            self.assertRaises(Denied),
+        ):
+            bad_hook.execute(_FakeReq())
+
+
+class TestCodexC03PaymentReplayAndUnknownLookup(unittest.TestCase):
+    """Codex C03: PAYMENT_PENDING idempotent replay resumes original PI; missing supplier_order_id reverse-lookups & queues manual follow-up."""
+
+    def test_payment_pending_replay_resumes_original_session_without_double_charge(self):
+        env = _env_all_on()
+        spy = _StripeSpy(env)
+        repo = InMemoryOrderRepository()
+        mock = MockEsimAdapter(sandbox_enabled=True, clock=lambda: NOW)
+
+        def auth(request):
+            u = request.headers.get('X-Test-User')
+            return CallerIdentity(user_id=u, subject=u) if u else None
+
+        services = CommerceServices(
+            order_repo=repo,
+            esim_adapters={'esim_access': mock},
+            stripe_client=spy.client(),
+            env_provider=lambda: env,
+            auth_verifier=auth,
+            clock=lambda: NOW,
+            webhook_clock_ts=lambda: NOW_TS,
+            sandbox_mode=True,
+        )
+        client = TestClient(create_commerce_app(services))
+        hdr = {'X-Test-User': 'alice'}
+
+        # 1) Create order -> 1 Stripe POST /v1/payment_intents.
+        r1 = client.post('/v1/commerce/esim/orders', headers=hdr, json={
+            'client_request_id': 'req-c03-resume-1',
+            'offer_id': 'mock-cn-7d-5gb-hk',
+            'device_compatibility_acknowledged': True,
+        })
+        self.assertEqual(r1.status_code, 201)
+        self.assertEqual(len(spy.pi_requests), 1)
+        pi1 = r1.json()['payment_intent']
+        self.assertEqual(pi1['payment_intent_id'], 'pi_p0fix1_001')
+        self.assertEqual(pi1['client_secret'], 'pi_p0fix1_001_secret')
+
+        # 2) Replay same client_request_id (even after new sales paused) -> restores original session via GET, ZERO 2nd POST!
+        env[registry.SWITCH_NEW_SALES_PAUSED] = 'on'
+        r2 = client.post('/v1/commerce/esim/orders', headers=hdr, json={
+            'client_request_id': 'req-c03-resume-1',
+            'offer_id': 'mock-cn-7d-5gb-hk',
+            'device_compatibility_acknowledged': True,
+        })
+        self.assertEqual(r2.status_code, 200)
+        self.assertTrue(r2.json()['idempotent_replay'])
+        self.assertEqual(len(spy.pi_requests), 1)
+        self.assertEqual(spy.pi_retrievals, ['pi_p0fix1_001'])
+        self.assertEqual(r2.json()['payment_intent']['payment_intent_id'], 'pi_p0fix1_001')
+        self.assertEqual(r2.json()['payment_intent']['client_secret'], 'pi_p0fix1_001_secret')
+        self.assertTrue(r2.json()['payment_intent']['resumed'])
+
+        # 3) If Stripe reports PI already succeeded/processing, NEVER expose client_secret or create another PI.
+        spy.retrieve_status_override = 'processing'
+        r3 = client.post('/v1/commerce/esim/orders', headers=hdr, json={
+            'client_request_id': 'req-c03-resume-1',
+            'offer_id': 'mock-cn-7d-5gb-hk',
+            'device_compatibility_acknowledged': True,
+        })
+        self.assertEqual(r3.status_code, 200)
+        self.assertEqual(len(spy.pi_requests), 1)
+        self.assertFalse(r3.json()['payment_intent']['resumed'])
+        self.assertNotIn('client_secret', r3.json()['payment_intent'])
+
+        # 4) After payment succeeds & order is CONFIRMED, replay returns payment_intent=None (zero duplicate charge).
+        wh = _post_stripe_webhook(client, env, {
+            'id': 'evt_c03_paid',
+            'type': 'payment_intent.succeeded',
+            'data': {'object': {'id': 'pi_p0fix1_001', 'amount_received': 1290, 'currency': 'usd', 'metadata': {'order_id': r1.json()['order_id']}}},
+        })
+        self.assertEqual(wh.status_code, 200)
+        r4 = client.post('/v1/commerce/esim/orders', headers=hdr, json={
+            'client_request_id': 'req-c03-resume-1',
+            'offer_id': 'mock-cn-7d-5gb-hk',
+            'device_compatibility_acknowledged': True,
+        })
+        self.assertEqual(r4.status_code, 200)
+        self.assertIsNone(r4.json()['payment_intent'])
+        self.assertEqual(len(spy.pi_requests), 1)
+
+    def test_unknown_order_without_supplier_order_id_reverse_lookup_and_manual_followup_queue(self):
+        # 1) EsimAccessAdapter reverse-lookup by transactionId (platform business reference) resolves missing supplier_order_id!
+        seen_bodies: list[dict] = []
+        ea_env = {
+            'CJ_ESIM_ACCESS_ACCESS_CODE': 'ac',
+            'CJ_ESIM_ACCESS_SECRET_KEY': 'sk',
+            'CJ_ESIM_ACCESS_BASE_URL': 'https://api.esimaccess.com/api/v1/open',
+        }
+
+        def ea_handler(request: httpx.Request) -> httpx.Response:
+            body = json.loads(request.content.decode('utf-8'))
+            seen_bodies.append(body)
+            if request.url.path.endswith('/esim/query') and body.get('transactionId') == 'req-ea-nosid':
+                return httpx.Response(200, json={
+                    'success': True,
+                    'obj': {
+                        'esimList': [{
+                            'orderNo': 'EA-RECOVERED-777',
+                            'esimStatus': 'GOT_RESOURCE',
+                            'ac': 'LPA:1$smdp.example.invalid$EA-RECOVERED-777',
+                            'iccid': '8985200123456789017',
+                        }],
+                    },
+                })
+            return httpx.Response(504, text='gateway timeout')
+
+        ea = EsimAccessAdapter(
+            env=ea_env,
+            http_client=httpx.Client(transport=httpx.MockTransport(ea_handler)),
+            clock=lambda: NOW,
+        )
+        res = ea.lookup_order_by_client_reference(order_id='co_ea_1', idempotency_key='req-ea-nosid')
+        self.assertIsNotNone(res)
+        assert res is not None
+        self.assertEqual(res.verdict, 'confirmed')
+        self.assertEqual(res.supplier_order_id, 'EA-RECOVERED-777')
+        self.assertEqual(seen_bodies[-1]['transactionId'], 'req-ea-nosid')
+
+        # 2) End-to-end API: timeout WITHOUT supplier_order_id immediately enqueues manual follow-up,
+        #    then GET ?reconcile=true resolves via platform reference when adapter supports reverse-lookup!
+        class _NoSidTimeoutMock(MockEsimAdapter):
+            def provision_order(self, order_id: str, offer_id: str, idempotency_key: str):
+                try:
+                    return super().provision_order(order_id, offer_id, idempotency_key)
+                except SupplierTimeoutUnknownError as exc:
+                    # Simulate network timeout BEFORE supplier returned supplier_order_id!
+                    raise SupplierTimeoutUnknownError('network read timeout', supplier_order_id=None) from exc
+
+        env = _env_all_on()
+        spy = _StripeSpy(env)
+        repo = InMemoryOrderRepository()
+        mock_ok = _NoSidTimeoutMock(sandbox_enabled=True, default_scenario='timeout_unknown', supports_client_ref_lookup=True, clock=lambda: NOW)
+
+        def auth(request):
+            u = request.headers.get('X-Test-User')
+            return CallerIdentity(user_id=u, subject=u) if u else None
+
+        services = CommerceServices(
+            order_repo=repo,
+            esim_adapters={'esim_access': mock_ok},
+            stripe_client=spy.client(),
+            env_provider=lambda: env,
+            auth_verifier=auth,
+            clock=lambda: NOW,
+            webhook_clock_ts=lambda: NOW_TS,
+            sandbox_mode=True,
+        )
+        client = TestClient(create_commerce_app(services))
+        hdr = {'X-Test-User': 'alice'}
+        oid = client.post('/v1/commerce/esim/orders', headers=hdr, json={
+            'client_request_id': 'req-nosid-resolve',
+            'offer_id': 'mock-cn-7d-5gb-hk',
+            'device_compatibility_acknowledged': True,
+        }).json()['order_id']
+        wh = _post_stripe_webhook(client, env, {
+            'id': 'evt_nosid_1',
+            'type': 'payment_intent.succeeded',
+            'data': {'object': {'id': 'pi_p0fix1_001', 'amount_received': 1290, 'currency': 'usd', 'metadata': {'order_id': oid}}},
+        })
+        self.assertEqual(wh.status_code, 200)
+        self.assertEqual(wh.json()['status'], 'UNKNOWN')
+        self.assertIsNone(wh.json()['supplier_order_id'])
+        self.assertTrue(wh.json()['manual_followup_required'])
+        self.assertIsNotNone(services.manual_followup_queue.get(oid))
+        self.assertEqual(services.manual_followup_queue.get(oid).platform_reference, 'req-nosid-resolve')
+
+        rec = client.get(f'/v1/commerce/orders/{oid}?reconcile=true', headers=hdr)
+        self.assertEqual(rec.status_code, 200)
+        self.assertTrue(rec.json()['is_confirmed'])
+        self.assertIsNotNone(rec.json()['supplier_order_id'])
+        self.assertFalse(rec.json()['entitlement_payload']['manual_followup_required'])
+
+        # 3) When supplier does NOT support reverse-lookup, UNKNOWN stays UNKNOWN and stays in manual_followup_queue!
+        repo2 = InMemoryOrderRepository()
+        mock_unsupported = _NoSidTimeoutMock(
+            sandbox_enabled=True,
+            default_scenario='timeout_unknown',
+            supports_client_ref_lookup=False,
+            clock=lambda: NOW,
+        )
+        services2 = CommerceServices(
+            order_repo=repo2,
+            esim_adapters={'esim_access': mock_unsupported},
+            stripe_client=spy.client(),
+            env_provider=lambda: env,
+            auth_verifier=auth,
+            clock=lambda: NOW,
+            webhook_clock_ts=lambda: NOW_TS,
+            sandbox_mode=True,
+        )
+        client2 = TestClient(create_commerce_app(services2))
+        oid2 = client2.post('/v1/commerce/esim/orders', headers=hdr, json={
+            'client_request_id': 'req-nosid-manual',
+            'offer_id': 'mock-cn-7d-5gb-hk',
+            'device_compatibility_acknowledged': True,
+        }).json()['order_id']
+        _post_stripe_webhook(client2, env, {
+            'id': 'evt_nosid_2',
+            'type': 'payment_intent.succeeded',
+            'data': {'object': {'id': 'pi_p0fix1_001', 'amount_received': 1290, 'currency': 'usd', 'metadata': {'order_id': oid2}}},
+        })
+        rec2 = client2.get(f'/v1/commerce/orders/{oid2}?reconcile=true', headers=hdr)
+        self.assertEqual(rec2.status_code, 200)
+        self.assertEqual(rec2.json()['fulfillment_status'], 'UNKNOWN')
+        self.assertTrue(rec2.json()['entitlement_payload']['manual_followup_required'])
+        self.assertIsNotNone(services2.manual_followup_queue.get(oid2))
+        ref_blocked = client2.post(f'/v1/commerce/orders/{oid2}/refund', headers=hdr)
+        self.assertEqual(ref_blocked.status_code, 409)
+        self.assertEqual(ref_blocked.json()['detail'], 'unknown_order_reconcile_required')
+
+
+class TestCodexC04HiddenRefundBranches(unittest.TestCase):
+    """Codex C04: Seal cancelled+0 false REFUNDED, non_withdrawable_credit false PARTIALLY_REFUNDED, and missing rail receipts."""
+
+    def test_missing_payment_rail_receipt_and_non_withdrawable_credit_cannot_mark_refunded(self):
+        env = _env_all_on()
+        spy = _StripeSpy(env)
+        repo = InMemoryOrderRepository()
+        ledger = LedgerService(InMemoryLedgerStore())
+
+        class _PartialCreditMock(MockEsimAdapter):
+            def cancel_or_refund(self, supplier_order_id: str) -> EsimRefundResult:
+                return EsimRefundResult(
+                    supplier_id=self.supplier_id,
+                    supplier_order_id=supplier_order_id,
+                    status='refunded',
+                    refunded_amount_minor=500,
+                    currency='USD',
+                    credit_type='non_withdrawable_credit',
+                )
+
+        mock = _PartialCreditMock(sandbox_enabled=True, clock=lambda: NOW)
+
+        def auth(request):
+            u = request.headers.get('X-Test-User')
+            return CallerIdentity(user_id=u, subject=u) if u else None
+
+        services = CommerceServices(
+            order_repo=repo,
+            ledger_service=ledger,
+            esim_adapters={'esim_access': mock},
+            stripe_client=spy.client(),
+            env_provider=lambda: env,
+            auth_verifier=auth,
+            clock=lambda: NOW,
+            webhook_clock_ts=lambda: NOW_TS,
+            sandbox_mode=True,
+        )
+        client = TestClient(create_commerce_app(services))
+        hdr = {'X-Test-User': 'alice'}
+
+        # 1) Partial supplier non_withdrawable_credit MUST NOT mark traveler PARTIALLY_REFUNDED!
+        oid = client.post('/v1/commerce/esim/orders', headers=hdr, json={
+            'client_request_id': 'req-c04-nwc',
+            'offer_id': 'mock-cn-7d-5gb-hk',
+            'device_compatibility_acknowledged': True,
+        }).json()['order_id']
+        _post_stripe_webhook(client, env, {
+            'id': 'evt_c04_paid',
+            'type': 'payment_intent.succeeded',
+            'data': {'object': {'id': 'pi_p0fix1_001', 'amount_received': 1290, 'currency': 'usd', 'metadata': {'order_id': oid}}},
+        })
+        r_nwc = client.post(f'/v1/commerce/orders/{oid}/refund', headers=hdr)
+        self.assertEqual(r_nwc.status_code, 202)
+        self.assertEqual(r_nwc.json()['fulfillment_status'], 'REFUNDING')
+        self.assertEqual(r_nwc.json()['entitlement_payload']['supplier_non_withdrawable_credit_minor'], 500)
+        self.assertTrue(r_nwc.json()['payment_rail_refund_required'])
+        self.assertEqual(len(spy.refund_requests), 0)
+
+        # 2) Real Stripe charge.refunded webhook later settles the held REFUNDING order cleanly!
+        wh_ref = _post_stripe_webhook(client, env, {
+            'id': 'evt_c04_chg_ref',
+            'type': 'charge.refunded',
+            'data': {'object': {
+                'id': 'ch_c04_1', 'payment_intent': 'pi_p0fix1_001',
+                'amount': 1290, 'amount_refunded': 1290, 'refunded': True,
+                'currency': 'usd', 'metadata': {'order_id': oid},
+            }},
+        })
+        self.assertEqual(wh_ref.status_code, 200)
+        self.assertEqual(repo.get_order(oid).fulfillment_status, OrderStatus.REFUNDED)
+
+        # 3) Paid HK order missing payment_intent_id MUST fail closed (409), NEVER fake REFUNDED!
+        no_pi_order, _ = repo.create_order(
+            CreateOrderCommand(
+                client_request_id='req-c04-nopi',
+                user_id='alice',
+                subject='alice',
+                legal_entity='HK',
+                mode='L3',
+                mor_entity='G2C_HK',
+                supplier_id='esim_access',
+                product_type='esim',
+                gross_amount_minor=1290,
+                currency='USD',
+                disclosure_snapshot={'actual_seller': 'G2C_HK'},
+                entitlement_payload={'offer_id': 'mock-cn-7d-5gb-hk'},
+            ),
+            now=NOW,
+        )
+        repo.transition_order(no_pi_order.order_id, OrderStatus.PAYMENT_PENDING, now=NOW)
+        repo.transition_order(no_pi_order.order_id, OrderStatus.PAID, now=NOW)
+        repo.attempt_booking(no_pi_order.order_id, now=NOW)
+        repo.transition_order(no_pi_order.order_id, OrderStatus.CONFIRMED, supplier_order_id='sup_nopi', now=NOW)
+        r_nopi = client.post(f'/v1/commerce/orders/{no_pi_order.order_id}/refund', headers=hdr)
+        self.assertEqual(r_nopi.status_code, 409)
+        self.assertEqual(r_nopi.json()['detail'], 'missing_payment_rail_reference_reconcile_required')
+        self.assertEqual(repo.get_order(no_pi_order.order_id).fulfillment_status, OrderStatus.CONFIRMED)
+
+        # 4) Paid CN_GZ unredeemed order without a CN payment-rail refund gateway MUST fail closed (503), NEVER fake REFUNDED!
+        dep_repo = InMemoryExperienceDepositRepository()
+        services.experience_deposit_repo = dep_repo
+        cn_order, _ = repo.create_order(
+            CreateOrderCommand(
+                client_request_id='req-c04-cn',
+                user_id='alice',
+                subject='alice',
+                legal_entity='CN_GZ',
+                mode='L4',
+                mor_entity='G2C_CN_GZ',
+                supplier_id='creatrip_deposit',
+                product_type='voucher',
+                gross_amount_minor=5000,
+                currency='CNY',
+                disclosure_snapshot={'actual_seller': 'Pilot Tailor'},
+                entitlement_payload={'experience_type': 'tailor_24h'},
+            ),
+            now=NOW,
+        )
+        repo.transition_order(cn_order.order_id, OrderStatus.PAYMENT_PENDING, now=NOW)
+        repo.transition_order(cn_order.order_id, OrderStatus.PAID, now=NOW)
+        repo.attempt_booking(cn_order.order_id, now=NOW)
+        repo.transition_order(cn_order.order_id, OrderStatus.CONFIRMED, now=NOW)
+        issued = issue_experience_deposit(
+            order_id=cn_order.order_id, user_id='alice', experience_type='tailor_24h',
+            merchant_id='mch_1', city='Guangzhou', total_amount_minor=50000,
+            deposit_amount_minor=5000, currency='CNY', voucher_code='334455', now=NOW,
+        )
+        dep_repo.save(issued.record)
+        r_cn = client.post(f'/v1/commerce/orders/{cn_order.order_id}/refund', headers=hdr)
+        self.assertEqual(r_cn.status_code, 503)
+        self.assertEqual(r_cn.json()['detail'], 'payment_rail_refund_not_configured')
+        self.assertEqual(repo.get_order(cn_order.order_id).fulfillment_status, OrderStatus.CONFIRMED)
+
+
+class TestCodexC05ThreeLedgerNoFakeBalance(unittest.TestCase):
+    """Codex C05: LedgerService.reconcile_summary MUST mark missing/unreconciled external batches as pending_external_reconciliation."""
+
+    def test_reconcile_summary_pending_external_reconciliation_vs_balanced(self):
+        store = InMemoryLedgerStore(order_entities={'co_1': 'HK', 'co_2': 'US_NM'})
+        ledger = LedgerService(store)
+
+        # 1) Orders / estimated commissions with zero settlement batches (0 == 0) -> pending_external_reconciliation!
+        ledger.record_commission_entry(
+            order_id='co_2', contract_version='v1', eligible_base_minor=42000,
+            currency='USD', expected_commission_minor=1500, status='estimated', now=NOW,
+        )
+        s_est = ledger.reconcile_summary(currency='USD', orders_gross_minor=42000, legal_entity='US_NM')
+        self.assertEqual(s_est.variance_minor, 0)
+        self.assertEqual(s_est.settlement_batches_count, 0)
+        self.assertEqual(s_est.reconciliation_status, 'pending_external_reconciliation')
+
+        # 2) Confirmed cash commission with UNRECONCILED batch (reconciled_at=None) -> pending_external_reconciliation!
+        ledger.record_commission_entry(
+            order_id='co_1', contract_version='v1', eligible_base_minor=10000,
+            currency='USD', expected_commission_minor=500, confirmed_commission_minor=500,
+            status='payable', now=NOW,
+        )
+        ledger.record_settlement_batch(
+            receiving_entity='HK', payout_channel='stripe_hk',
+            gross_payout_minor=500, currency='USD', fx_rate='1.0',
+            bank_fee_minor=0, statement_ref='STMT-UNREC', reconciled_at=None, now=NOW,
+        )
+        s_unrec = ledger.reconcile_summary(currency='USD', orders_gross_minor=10000, legal_entity='HK')
+        self.assertEqual(s_unrec.variance_minor, 0)
+        self.assertEqual(s_unrec.settlement_batches_count, 1)
+        self.assertEqual(s_unrec.reconciled_batches_count, 0)
+        self.assertEqual(s_unrec.reconciliation_status, 'pending_external_reconciliation')
+
+        # 3) Reconciled settlement batch matching confirmed cash -> balanced!
+        store2 = InMemoryLedgerStore(order_entities={'co_1': 'HK'})
+        ledger2 = LedgerService(store2)
+        ledger2.record_commission_entry(
+            order_id='co_1', contract_version='v1', eligible_base_minor=10000,
+            currency='USD', expected_commission_minor=500, confirmed_commission_minor=500,
+            status='payable', now=NOW,
+        )
+        ledger2.record_settlement_batch(
+            receiving_entity='HK', payout_channel='stripe_hk',
+            gross_payout_minor=500, currency='USD', fx_rate='1.0',
+            bank_fee_minor=0, statement_ref='STMT-REC', reconciled_at=NOW, now=NOW,
+        )
+        s_ok = ledger2.reconcile_summary(currency='USD', orders_gross_minor=10000, legal_entity='HK')
+        self.assertEqual(s_ok.variance_minor, 0)
+        self.assertEqual(s_ok.reconciled_batches_count, 1)
+        self.assertEqual(s_ok.reconciliation_status, 'balanced')
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -171,44 +171,140 @@ struct LioAffiliateLinkResult: Equatable, Sendable {
 enum LioAffiliateLinkBuilder {
     static let officialOnlyVenueIDs: Set<String> = Set(LioAttractionPartner.officialOnly)
 
-    private static let officialOnlyKeywordsZH: [String] = [
-        "故宫博物院", "故宫", "紫禁城",
-        "中国国家博物馆", "国家博物馆", "国博",
-        "毛主席纪念堂",
-        "天安门城楼", "天安门广场", "天安门",
-        "陕西历史博物馆", "陕历博",
+    private static let tradToSimpMap: [Character: Character] = [
+        "宮": "宫", "館": "馆", "陝": "陕", "歷": "历", "歴": "历", "東": "东", "廣": "广", "広": "广",
+        "場": "场", "樓": "楼", "澤": "泽", "沢": "泽", "紀": "纪", "記": "记", "國": "国", "華": "华",
+        "門": "门", "陽": "阳", "陰": "阴", "萬": "万", "壽": "寿", "園": "园", "臺": "台", "區": "区",
+        "藝": "艺", "術": "术", "號": "号", "開": "开", "關": "关", "體": "体", "實": "实", "預": "预",
+        "約": "约", "購": "购", "搶": "抢", "黃": "黄", "無": "无", "書": "书", "畫": "画", "廟": "庙",
+        "廳": "厅", "專": "专", "會": "会", "長": "长", "進": "进", "運": "运", "這": "这", "個": "个",
+        "為": "为", "與": "与", "來": "来", "從": "从", "後": "后", "裡": "里", "內": "内", "觀": "观",
+        "覽": "览", "證": "证", "請": "请", "買": "买", "賣": "卖", "網": "网", "鐵": "铁", "務": "务",
+        "經": "经", "線": "线",
     ]
 
-    private static let officialOnlyKeywordsEN: [String] = [
-        "palace museum", "forbidden city",
-        "national museum of china",
-        "chairman mao memorial", "mao mausoleum",
-        "tiananmen rostrum", "tian'anmen rostrum",
-        "tiananmen square", "tian'anmen square",
-        "tiananmen", "tian'anmen",
-        "shaanxi history museum",
+    /// All 10 official-only attractions in Simplified/Traditional Chinese, Japanese, Korean, English,
+    /// German, French, Spanish, and Russian (aligned 1:1 with backend `OFFICIAL_ONLY_RULES`).
+    private static let officialOnlyKeywords: [String] = [
+        // 1. Palace Museum / Forbidden City
+        "故宫博物院", "故宫", "紫禁城",
+        "palace museum", "forbidden city", "palacemuseum", "forbiddencity",
+        "verbotene stadt", "palastmuseum peking", "palastmuseum",
+        "cite interdite", "musee du palais", "ciudad prohibida", "museo del palacio",
+        "запретный город", "дворец гугун", "гугун",
+        "자금성", "고궁박물원", "고궁",
+        // 2. National Museum of China
+        "中国国家博物馆", "国家博物馆", "国博",
+        "national museum of china", "china national museum", "beijing national museum",
+        "chinesisches nationalmuseum", "nationalmuseum chinas",
+        "musee national de chine", "museo nacional de china", "национальный музей китая",
+        "중국국가박물관", "중국 국가박물관",
+        // 3. Chairman Mao Memorial Hall
+        "毛主席纪念堂", "毛泽东纪念堂", "毛主席纪念馆", "毛泽东纪念馆",
+        "chairman mao memorial hall", "chairman mao memorial", "chairman mao mausoleum",
+        "mao mausoleum", "mausoleum of mao zedong", "mao zedong memorial hall",
+        "mausoleum mao zedongs", "mausolee de mao zedong", "mausoleo de mao zedong",
+        "мавзолей мао цзэдуна", "마오쩌둥 기념당", "모주석 기념당",
+        // 4. Tian'anmen Rostrum
+        "天安门城楼", "天安门楼",
+        "tiananmen rostrum", "tian'anmen rostrum", "tiananmen gate tower", "tian'anmen gate tower",
+        "tiananmen-tor", "tribune am tiananmen", "tribune de tiananmen", "tribune de tian'anmen",
+        "tribuna de tiananmen", "трибуна тяньаньмэнь", "천안문 성루", "톈안먼 성루",
+        // 5. Tian'anmen Square
+        "天安门广场", "天安门",
+        "tiananmen square", "tian'anmen square", "tiananmen", "tian'anmen",
+        "tiananmen-platz", "platz des himmlischen friedens",
+        "place tiananmen", "place tian'anmen", "plaza de tiananmen",
+        "площадь тяньаньмэнь", "천안문 광장", "톈안먼 광장",
+        // 6. Prince Gong's Mansion
+        "恭王府博物馆", "恭王府",
+        "prince gong's mansion", "prince gong mansion", "prince kung's mansion",
+        "prince gong's mansion museum", "prince kung's palace museum", "princegongmansion",
+        "residenz des prinzen gong", "prinz-gong-palast",
+        "residence du prince gong", "palais du prince gong",
+        "mansion del principe gong", "дворец князя гуна",
+        "공왕부", "공왕부 박물관",
+        // 7. Shaanxi History Museum
+        "陕西历史博物馆本馆", "陕西历史博物馆小寨馆", "陕西历史博物馆", "陕历博",
+        "shaanxi history museum", "shaanxihistorymuseum",
+        "shaanxi-geschichtsmuseum", "geschichtsmuseum shaanxi",
+        "musee d'histoire du shaanxi", "museo de historia de shaanxi",
+        "исторический музей шэньси", "산시역사박물관", "섬서역사박물관",
+        // 8. Xi'an Beilin Museum
+        "西安碑林博物馆", "西安碑林", "碑林博物馆", "碑林",
+        "xi'an beilin museum", "xian beilin museum", "beilin museum", "beilinmuseum",
+        "forest of stone steles", "forest of steles",
+        "beilin-museum", "stelenwald-museum",
+        "musee de la foret de steles", "museo del bosque de estelas",
+        "музей бэйлинь", "лес стел", "시안 비림박물관", "비림박물관",
+        // 9. Chengdu Museum
+        "成都博物馆新馆", "成都市博物馆", "成都博物馆", "成博",
+        "chengdu museum", "chengdumuseum", "chengdu-museum",
+        "musee de chengdu", "museo de chengdu", "музей чэнду",
+        "청두박물관", "청두 박물관",
+        // 10. Shanghai Museum East
+        "上海博物馆东馆", "上博东馆",
+        "shanghai museum east", "shanghai museum east wing", "shanghaimuseumeast",
+        "shanghai-museum ost", "musee de shanghai est", "museo de shanghai este",
+        "шанхайский музей восточный корпус",
+        "상하이박물관 동관", "상하이 박물관 동관",
+    ]
+
+    private static let officialOnlyExactKeywords: Set<String> = [
+        "national museum",
+        "the national museum",
     ]
 
     private static let officialOnlyHosts: [String] = [
-        "dpm.org.cn", "chnmuseum.cn", "tiananmenchenglou.com", "sxhm.com",
+        "dpm.org.cn",
+        "chnmuseum.cn",
+        "tiananmenchenglou.com",
+        "tamgw.beijing.gov.cn",
+        "pgm.org.cn",
+        "sxhm.com",
+        "beilin-museum.com",
+        "xablbwg.cn",
+        "cdmuseum.com",
+        "shanghaimuseum.net",
+    ]
+
+    private static let officialOnlySharedHostPrefixes: [(host: String, pathPrefix: String)] = [
+        ("cpc.people.com.cn", "/gb/143527/143528"),
+        ("english.beijing.gov.cn", "/latest/news/202409/t20240923_3903395.html"),
+        ("shanghaimuseum.cn", "/mu/frontend/pg/service/visit-east"),
+        ("www.shanghaimuseum.cn", "/mu/frontend/pg/service/visit-east"),
     ]
 
     static func isOfficialOnlyVenue(id: String) -> Bool {
-        officialOnlyVenueIDs.contains(id.trimmingCharacters(in: .whitespacesAndNewlines).lowercased())
+        officialOnlyVenueIDs.contains(normalizeMatchText(id))
     }
 
     static func isOfficialOnlyVenue(id: String, nameZH: String, nameEN: String) -> Bool {
         if isOfficialOnlyVenue(id: id) { return true }
-        let zh = nameZH.trimmingCharacters(in: .whitespacesAndNewlines)
-        let en = nameEN.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        let foldedEN = foldSeparators(en)
-        if !zh.isEmpty, officialOnlyKeywordsZH.contains(where: { zh.contains($0) }) {
-            return true
+        return matchesOfficialOnlyText(nameZH) || matchesOfficialOnlyText(nameEN)
+    }
+
+    private static func matchesOfficialOnlyText(_ raw: String) -> Bool {
+        let forms = matchForms(raw)
+        guard !forms.isEmpty else { return false }
+        for form in forms {
+            if officialOnlyExactKeywords.contains(form) {
+                return true
+            }
         }
-        if !en.isEmpty, officialOnlyKeywordsEN.contains(where: { kw in
-            en.contains(kw) || foldedEN.contains(foldSeparators(kw))
-        }) {
-            return true
+        for kw in officialOnlyKeywords {
+            let normKW = normalizeMatchText(kw)
+            let foldedKW = foldSeparators(normKW)
+            let noAposKW = foldedKW.replacingOccurrences(of: "'", with: "")
+            let compactKW = noAposKW.replacingOccurrences(of: " ", with: "")
+            for cand in forms {
+                if cand.contains(normKW)
+                    || (!foldedKW.isEmpty && cand.contains(foldedKW))
+                    || (!noAposKW.isEmpty && cand.contains(noAposKW))
+                    || (compactKW.count >= 4 && cand.contains(compactKW)) {
+                    return true
+                }
+            }
         }
         return false
     }
@@ -218,18 +314,25 @@ enum LioAffiliateLinkBuilder {
         if officialOnlyHosts.contains(where: { host == $0 || host.hasSuffix(".\($0)") }) {
             return true
         }
+        guard let decodedPath = decodeToFixedPoint(url.path) else {
+            return true // Fail-closed on excessively encoded URLs.
+        }
+        let lowerPath = decodedPath.lowercased()
+        if officialOnlySharedHostPrefixes.contains(where: { host == $0.host && lowerPath.hasPrefix($0.pathPrefix) }) {
+            return true
+        }
         let rawTarget = [url.path, url.query ?? "", url.fragment ?? ""].joined(separator: " ")
-        let decoded = decodeToFixedPoint(rawTarget).lowercased()
-        let folded = foldSeparators(decoded)
+        guard let decodedRaw = decodeToFixedPoint(rawTarget) else {
+            return true // Fail-closed on excessively encoded URLs.
+        }
+        let decoded = normalizeMatchText(decodedRaw)
         if officialOnlyHosts.contains(where: { decoded.contains($0) }) {
             return true
         }
-        if officialOnlyKeywordsZH.contains(where: { decoded.contains($0) }) {
+        if officialOnlySharedHostPrefixes.contains(where: { decoded.contains($0.host) && decoded.contains($0.pathPrefix) }) {
             return true
         }
-        return officialOnlyKeywordsEN.contains { kw in
-            decoded.contains(kw) || folded.contains(foldSeparators(kw))
-        }
+        return matchesOfficialOnlyText(decodedRaw)
     }
 
     static func isValidSubID(_ value: String) -> Bool {
@@ -502,23 +605,92 @@ enum LioAffiliateLinkBuilder {
         return components.url ?? url
     }
 
-    private static func decodeToFixedPoint(_ raw: String) -> String {
+    private static func decodeToFixedPoint(_ raw: String) -> String? {
         var current = raw
-        for _ in 0..<6 {
+        for _ in 0..<8 {
             let plusReplaced = current.replacingOccurrences(of: "+", with: " ")
-            guard let decoded = plusReplaced.removingPercentEncoding, decoded != current else {
+            guard let decoded = plusReplaced.removingPercentEncoding else {
+                return nil
+            }
+            if decoded == current {
                 return current
             }
             current = decoded
         }
+        // Fail-closed if percent escapes remain after 8 rounds (blocks excessive multi-layer encoding bypass).
+        if current.range(of: "%[0-9a-fA-F]{2}", options: .regularExpression) != nil {
+            return nil
+        }
         return current
+    }
+
+    private static func normalizeMatchText(_ raw: String) -> String {
+        // 1. Strip invisible Unicode format / zero-width scalars (Cf, e.g. \u{200B}, \u{FEFF}, \u{2060}, \u{00AD}).
+        var stripped = String()
+        stripped.reserveCapacity(raw.count)
+        for scalar in raw.unicodeScalars {
+            if scalar.properties.generalCategory == .format || scalar.value == 0x00AD {
+                continue
+            }
+            switch scalar.value {
+            case 0x2018, 0x2019, 0x02BC, 0xFF07, 0x0060:
+                stripped.append("'")
+            default:
+                stripped.unicodeScalars.append(scalar)
+            }
+        }
+        // 2. NFKC compatibility normalization + Traditional-to-Simplified CJK folding.
+        let nfkc = stripped.precomposedStringWithCompatibilityMapping
+        var folded = String()
+        folded.reserveCapacity(nfkc.count)
+        for ch in nfkc {
+            folded.append(tradToSimpMap[ch] ?? ch)
+        }
+        // 3. Strip combining diacritics (e.g. Cité -> Cite, Musée -> Musee, Tribüne -> Tribune).
+        let decomposed = folded.decomposedStringWithCanonicalMapping
+        var noDiacritics = String()
+        noDiacritics.reserveCapacity(decomposed.count)
+        for scalar in decomposed.unicodeScalars where scalar.properties.generalCategory != .nonspacingMark {
+            noDiacritics.unicodeScalars.append(scalar)
+        }
+        return noDiacritics
+            .lowercased()
+            .split(whereSeparator: { $0.isWhitespace })
+            .joined(separator: " ")
     }
 
     private static func foldSeparators(_ value: String) -> String {
         value
+            .replacingOccurrences(of: "[()（）\\[\\]【】]", with: " ", options: .regularExpression)
             .replacingOccurrences(of: "[-_./+]+", with: " ", options: .regularExpression)
             .split(whereSeparator: { $0.isWhitespace })
             .joined(separator: " ")
+    }
+
+    private static func matchForms(_ raw: String) -> [String] {
+        let base = normalizeMatchText(raw)
+        guard !base.isEmpty else { return [] }
+        var forms: [String] = [base]
+        let unwrapped = base
+            .replacingOccurrences(of: "[()（）\\[\\]【】]", with: "", options: .regularExpression)
+            .split(whereSeparator: { $0.isWhitespace })
+            .joined(separator: " ")
+        if !unwrapped.isEmpty && !forms.contains(unwrapped) {
+            forms.append(unwrapped)
+        }
+        let folded = foldSeparators(base)
+        if !folded.isEmpty && !forms.contains(folded) {
+            forms.append(folded)
+        }
+        let noApos = folded.replacingOccurrences(of: "'", with: "")
+        if !noApos.isEmpty && !forms.contains(noApos) {
+            forms.append(noApos)
+        }
+        let compact = noApos.replacingOccurrences(of: " ", with: "")
+        if !compact.isEmpty && !forms.contains(compact) {
+            forms.append(compact)
+        }
+        return forms
     }
 
     private static func sanitizeToken(_ raw: String) -> String {

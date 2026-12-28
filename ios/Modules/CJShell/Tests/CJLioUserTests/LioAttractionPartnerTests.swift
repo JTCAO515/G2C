@@ -19,22 +19,32 @@ struct LioAttractionPartnerTests {
     }
 
     @Test func officialOnlyVenuesNeverGetThirdPartyLinks() {
-        // JT: the Palace Museum, National Museum, Mao Memorial Hall, Tian'anmen and Shaanxi History Museum
-        // stay on their official channels.
-        let officialOnly = ["beijing.palace-museum", "beijing.national-museum", "beijing.mao-mausoleum",
-                            "beijing.tiananmen-rostrum", "beijing.tiananmen-square", "xian.shaanxi-history-museum"]
+        // All 10 `partner_links: false` venues aligned 1:1 with backend `OFFICIAL_ONLY_RULES` & ADR-0018 R11.
+        let officialOnly = [
+            "beijing.palace-museum",
+            "beijing.national-museum",
+            "beijing.mao-mausoleum",
+            "beijing.tiananmen-rostrum",
+            "beijing.tiananmen-square",
+            "beijing.prince-gong-mansion",
+            "xian.shaanxi-history-museum",
+            "xian.beilin-museum",
+            "chengdu.museum",
+            "shanghai.museum-east",
+        ]
         for id in officialOnly {
             #expect(LioAttractionPartner.links(for: rule(id)).isEmpty, "\(id) is official-channel only")
         }
         #expect(Set(LioAttractionPartner.officialOnly) == Set(officialOnly))
+        #expect(LioAttractionPartner.officialOnly.count == 10)
     }
 
     @Test func officialOnlyHoldsEvenIfTheTableIsMisedited() {
-        // The lock is in the partner code, not only in the table's partnerLinks values.
+        // The lock is in the partner code for all 10 venues, not only in the table's partnerLinks values.
         for id in LioAttractionPartner.officialOnly {
             #expect(LioAttractionPartner.links(for: allowingThirdParties(rule(id))).isEmpty, "\(id)")
         }
-        #expect(!LioAttractionPartner.links(for: allowingThirdParties(rule("xian.beilin-museum"))).isEmpty)
+        #expect(!LioAttractionPartner.links(for: allowingThirdParties(rule("beijing.mutianyu"))).isEmpty)
     }
 
     @Test func pagesWithoutThirdPartyLinksSayOfficialChannelOnly() {

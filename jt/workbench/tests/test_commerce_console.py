@@ -100,7 +100,7 @@ def _assert_csp_and_no_inline(response) -> None:
     assert "viewport-fit=cover" in response.text
 
 
-def _sample_commerce_store(*, on_pause_change=None) -> CommerceStore:
+def _sample_commerce_store(*, on_pause_change=None, read_pause_state=None) -> CommerceStore:
     orders = (
         CommerceOrderView(
             order_id="co_hk_esim_001",
@@ -285,6 +285,8 @@ def _sample_commerce_store(*, on_pause_change=None) -> CommerceStore:
         commissions=commissions,
         settlements=settlements,
         on_pause_change=on_pause_change,
+        read_pause_state=read_pause_state,
+        user_ref_hmac_key=b"test-commerce-hmac-key-000000001",
     )
 
 
@@ -479,15 +481,20 @@ def test_admin_commerce_reconciliation_anomalies_filters_xss_and_pii():
 
 def test_pause_new_sales_csrf_callback_and_read_refund_unaffected():
     calls: list[tuple[str, str, bool, str, str]] = []
+    persisted: dict[tuple[str, str], bool] = {}
     should_fail = {"flag": False}
 
     def hook(scope_type: str, scope_key: str, paused: bool, reason: str, actor: str) -> None:
         if should_fail["flag"]:
             raise RuntimeError("upstream down")
         calls.append((scope_type, scope_key, paused, reason, actor))
+        persisted[(scope_type, scope_key)] = paused
+
+    def readback(scope_type: str, scope_key: str) -> bool | None:
+        return persisted.get((scope_type, scope_key))
 
     mem, auth = _make_auth()
-    commerce = _sample_commerce_store(on_pause_change=hook)
+    commerce = _sample_commerce_store(on_pause_change=hook, read_pause_state=readback)
     redeem = _sample_redeem_store(commerce)
     app = create_app(auth, commerce_store=commerce, redeem_store=redeem)
     with TestClient(app, base_url=ORIGIN, follow_redirects=False) as client:
@@ -881,23 +888,24 @@ def test_rate_limiter_bounded_lru_no_read_alloc_and_client_first():
     assert "random_spam_999" not in limiter._merchant_hits
     assert ("198.51.100.1", "random_spam_999") not in limiter._pair_hits
 
-    # LRU eviction keeps every dict <= max_keys=3; a non-client-limited hit refreshes merchant LRU order.
-    assert limiter.is_limited("198.51.100.2", "shop_0") is False  # refreshes shop_0 (evicts shop_1 next)
+    # Active unexpired buckets MUST fail closed rather than LRU-evicting live rate-limit lockouts.
+    assert limiter.is_limited("198.51.100.2", "shop_0") is False
     t_new = limiter.try_acquire_attempt("198.51.100.2", "shop_new")
-    assert t_new is not None
+    assert t_new is None
     assert len(limiter._client_hits) <= 3
     assert len(limiter._merchant_hits) <= 3
     assert len(limiter._pair_hits) <= 3
     assert "shop_0" in limiter._merchant_hits
-    assert "shop_1" not in limiter._merchant_hits
-    assert "shop_new" in limiter._merchant_hits
+    assert "shop_1" in limiter._merchant_hits
+    assert "shop_new" not in limiter._merchant_hits
 
-    # Empty buckets are deleted after window expiry on read/acquire.
+    # Empty buckets are deleted after window expiry on read/acquire, freeing capacity cleanly.
     clock["t"] = 200.0
     assert limiter.is_limited("198.51.100.1", "shop_0") is False
     assert "198.51.100.1" not in limiter._client_hits
     assert "shop_0" not in limiter._merchant_hits
     assert ("198.51.100.1", "shop_0") not in limiter._pair_hits
+    assert limiter.try_acquire_attempt("198.51.100.2", "shop_new") is not None
 
 
 def test_redeem_atomic_reservation_prevents_toctou_and_semaphore_caps_pbkdf2(monkeypatch):
@@ -993,13 +1001,18 @@ def test_redeem_atomic_reservation_prevents_toctou_and_semaphore_caps_pbkdf2(mon
 def test_pause_callback_runs_outside_global_commerce_lock():
     entered = threading.Event()
     release = threading.Event()
+    persisted: dict[tuple[str, str], bool] = {}
 
     def slow_hook(_st: str, _sk: str, _p: bool, _r: str, _a: str) -> None:
         entered.set()
         assert release.wait(timeout=5.0)
+        persisted[(_st, _sk)] = _p
 
     mem, auth = _make_auth()
-    commerce = _sample_commerce_store(on_pause_change=slow_hook)
+    commerce = _sample_commerce_store(
+        on_pause_change=slow_hook,
+        read_pause_state=lambda st, sk: persisted.get((st, sk)),
+    )
     redeem = _sample_redeem_store(commerce)
     app = create_app(auth, commerce_store=commerce, redeem_store=redeem)
 

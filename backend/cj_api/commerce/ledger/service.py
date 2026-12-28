@@ -76,6 +76,9 @@ class SettlementBatch:
     created_at: datetime
 
 
+ReconciliationStatus = Literal['balanced', 'variance', 'pending_external_reconciliation']
+
+
 @dataclass(frozen=True)
 class ReconciliationSummary:
     currency: str
@@ -91,6 +94,9 @@ class ReconciliationSummary:
     settlement_bank_fee_minor: int
     settlement_net_received_minor: int
     variance_minor: int
+    settlement_batches_count: int = 0
+    reconciled_batches_count: int = 0
+    reconciliation_status: ReconciliationStatus = 'pending_external_reconciliation'
 
 
 class LedgerStore(Protocol):
@@ -602,6 +608,23 @@ class LedgerService:
         bank_fee = sum(b.bank_fee_minor for b in batches)
         net_received = sum(b.net_received_minor for b in batches)
         variance = net_received - confirmed_cash
+        batches_count = len(batches)
+        reconciled_count = sum(1 for b in batches if b.reconciled_at is not None)
+        if variance != 0:
+            reconciliation_status: ReconciliationStatus = 'variance'
+        elif (
+            batches_count == 0
+            or reconciled_count < batches_count
+            or (
+                confirmed_cash == 0
+                and net_received == 0
+                and (orders_gross_minor > 0 or estimated != 0 or non_withdrawable != 0)
+            )
+        ):
+            # Never certify 0 == 0 as balanced when external partner statements / settlement batches are absent.
+            reconciliation_status = 'pending_external_reconciliation'
+        else:
+            reconciliation_status = 'balanced'
 
         return ReconciliationSummary(
             currency=currency,
@@ -617,4 +640,7 @@ class LedgerService:
             settlement_bank_fee_minor=bank_fee,
             settlement_net_received_minor=net_received,
             variance_minor=variance,
+            settlement_batches_count=batches_count,
+            reconciled_batches_count=reconciled_count,
+            reconciliation_status=reconciliation_status,
         )

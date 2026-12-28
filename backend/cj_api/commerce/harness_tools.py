@@ -311,18 +311,59 @@ def _has_official_ticket_intent(*texts: Any) -> bool:
     return any(isinstance(t, str) and _TICKET_INTENT_RE.search(t) for t in texts)
 
 
+def _url_matches_official_rule(raw_url: str, rule: Any) -> bool:
+    """Verify a candidate URL is strictly HTTPS on the official venue's host/prefix (never a partner URL)."""
+    from urllib.parse import urlparse
+
+    try:
+        parsed = urlparse(raw_url.strip())
+    except ValueError:
+        return False
+    if parsed.scheme.casefold() != 'https':
+        return False
+    host = (parsed.hostname or '').casefold()
+    if not host:
+        return False
+    for official_host in getattr(rule, 'official_hosts', ()):
+        if host == official_host or host.endswith('.' + official_host):
+            return True
+    path = (parsed.path or '/').casefold()
+    for pref_host, pref_path in getattr(rule, 'official_url_prefixes', ()):
+        if host == pref_host and path.startswith(pref_path):
+            return True
+    official_parsed = urlparse(str(getattr(rule, 'official_url', '') or ''))
+    official_host = (official_parsed.hostname or '').casefold()
+    official_path = (official_parsed.path or '/').casefold()
+    return bool(official_host and host == official_host and path.startswith(official_path))
+
+
+def _is_verified_official_channel_offer(offer: Mapping[str, Any], rule: Any) -> bool:
+    """Allow an officialOnly-venue offer ONLY if genuinely non-partner and strictly on the official URL."""
+    if offer.get('is_official') is not True:
+        return False
+    if offer.get('is_partner') or offer.get('has_agent_markup'):
+        return False
+    candidate_urls = [
+        u.strip()
+        for u in (offer.get('verified_source'), offer.get('url'), offer.get('destination_url'))
+        if isinstance(u, str) and '://' in u
+    ]
+    if not candidate_urls:
+        return False
+    return all(_url_matches_official_rule(u, rule) for u in candidate_urls)
+
+
 def _offer_hits_official_only(offer: Mapping[str, Any], *, search_category: str) -> bool:
     """Return True if an upstream offer illegally sells an officialOnly venue ticket."""
-    if offer.get('is_official'):
-        return False
     urls = (offer.get('verified_source'), offer.get('url'), offer.get('destination_url'))
     try:
         venue_id_rule = _match_official_venue(venue_id=offer.get('venue_id'))
         url_rule = _match_official_venue(urls=urls)
     except UnsafeDestinationError:
         return True  # Fail-closed on malformed / excessively encoded URLs.
-    if venue_id_rule is not None or url_rule is not None:
-        return True
+    direct_rule = venue_id_rule or url_rule
+    if direct_rule is not None:
+        return not _is_verified_official_channel_offer(offer, direct_rule)
     try:
         text_rule = _match_official_venue(
             title=offer.get('title'),
@@ -332,6 +373,8 @@ def _offer_hits_official_only(offer: Mapping[str, Any], *, search_category: str)
     except UnsafeDestinationError:
         return True
     if text_rule is None:
+        return False
+    if _is_verified_official_channel_offer(offer, text_rule):
         return False
     offer_cat = str(offer.get('category') or '').strip()
     if search_category not in _NON_TICKET_ANCILLARY_CATEGORIES or offer_cat in ('attraction_ticket', 'local_guide', 'tour'):

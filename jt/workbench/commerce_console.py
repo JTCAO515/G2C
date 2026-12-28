@@ -180,6 +180,8 @@ _INTL_PHONE_RE = re.compile(r"(?<!\w)\+\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2
 _CN_MOBILE_RE = re.compile(r"(?<!\d)1[3-9]\d(?:[\s-]?\d{4}){2}(?!\d)")
 
 PauseCallback = Callable[[str, str, bool, str, str], None]
+PauseReadbackCallback = Callable[[str, str], bool | None]
+ReconciliationStatus = Literal["balanced", "variance", "pending_external_reconciliation"]
 AnomalyKind = Literal[
     "unknown_timeout",
     "redemption_refund_conflict",
@@ -205,8 +207,12 @@ class PauseCallbackError(RuntimeError):
     """Injected pause-new-sales callback failed (fail-closed)."""
 
 
+class PauseReadbackError(PauseCallbackError):
+    """Order-taking service pause persistence read-back verification failed (fail-closed)."""
+
+
 class CommerceUnconfiguredError(RuntimeError):
-    """Pause-new-sales backend and data source are both unconfigured (fail-closed)."""
+    """Pause-new-sales persistence backend is unconfigured or store is read-only (fail-closed)."""
 
 
 def _luhn_valid(digits: str) -> bool:
@@ -276,10 +282,34 @@ def mask_user_ref(raw: str | None, *, hmac_key: bytes | None = None) -> str:
     return cleaned
 
 
+# ISO-4217 minor-unit precision tables (kept 1:1 with backend/cj_api/commerce/currency.py).
+ZERO_DECIMAL_CURRENCIES: frozenset[str] = frozenset((
+    "BIF", "CLP", "DJF", "GNF", "JPY", "KMF", "KRW", "MGA",
+    "PYG", "RWF", "UGX", "VND", "VUV", "XAF", "XOF", "XPF",
+))
+THREE_DECIMAL_CURRENCIES: frozenset[str] = frozenset((
+    "BHD", "IQD", "JOD", "KWD", "LYD", "OMR", "TND",
+))
+
+
+def _currency_exponent(currency: str) -> int:
+    code = currency.strip().upper()
+    if code in ZERO_DECIMAL_CURRENCIES:
+        return 0
+    if code in THREE_DECIMAL_CURRENCIES:
+        return 3
+    return 2
+
+
 def _format_minor(amount_minor: int, currency: str) -> str:
+    code = currency.strip().upper()
     sign = "-" if amount_minor < 0 else ""
     abs_val = abs(amount_minor)
-    return f"{sign}{currency} {abs_val // 100:,}.{abs_val % 100:02d}"
+    exp = _currency_exponent(code)
+    if exp == 0:
+        return f"{sign}{code} {abs_val:,}"
+    scale = 1000 if exp == 3 else 100
+    return f"{sign}{code} {abs_val // scale:,}.{abs_val % scale:0{exp}d}"
 
 
 def _format_ts(ts: int | datetime | None) -> str:
@@ -370,6 +400,9 @@ class ReconciliationRow:
     variance_minor: int
     orphan_reversals: int = 0
     orphan_commissions: int = 0
+    settlement_batches_count: int = 0
+    reconciled_batches_count: int = 0
+    reconciliation_status: ReconciliationStatus = "pending_external_reconciliation"
 
 
 @dataclass(frozen=True)
@@ -518,6 +551,23 @@ def compute_reconciliations(
         bank_fee = sum(b.bank_fee_minor for b in b_group)
         net_received = sum(b.net_received_minor for b in b_group)
         variance = net_received - confirmed_cash
+        batches_count = len(b_group)
+        reconciled_count = sum(1 for b in b_group if b.reconciled_at is not None)
+        if variance != 0 or orphans > 0 or orphan_comms > 0:
+            recon_status: ReconciliationStatus = "variance"
+        elif (
+            batches_count == 0
+            or reconciled_count < batches_count
+            or (
+                confirmed_cash == 0
+                and net_received == 0
+                and (len(o_group) > 0 or estimated != 0 or non_withdrawable != 0)
+            )
+        ):
+            # C05: Never report 0 == 0 as balanced when external partner statements/settlement batches are absent.
+            recon_status = "pending_external_reconciliation"
+        else:
+            recon_status = "balanced"
 
         rows.append(ReconciliationRow(
             currency=currency,
@@ -537,6 +587,9 @@ def compute_reconciliations(
             variance_minor=variance,
             orphan_reversals=orphans,
             orphan_commissions=orphan_comms,
+            settlement_batches_count=batches_count,
+            reconciled_batches_count=reconciled_count,
+            reconciliation_status=recon_status,
         ))
     return tuple(rows)
 
@@ -559,6 +612,7 @@ class CommerceStore:
         anomalies: Iterable[CrossOrderAnomaly] = (),
         pause_states: Iterable[PauseState] = (),
         on_pause_change: PauseCallback | None = None,
+        read_pause_state: PauseReadbackCallback | None = None,
         user_ref_hmac_key: bytes | None = None,
     ) -> None:
         self._lock = RLock()
@@ -566,6 +620,7 @@ class CommerceStore:
         self.configured = configured
         self.source_label = source_label or ("实时注入仓储（live store）" if configured else "未接入数据源（unconfigured empty state）")
         self._on_pause_change = on_pause_change
+        self._read_pause_state = read_pause_state
         self.user_ref_hmac_key = user_ref_hmac_key if user_ref_hmac_key is not None else _USER_REF_HMAC_KEY
         self._orders: dict[str, CommerceOrderView] = {o.order_id: o for o in orders}
         self._commissions: list[CommissionLedgerView] = list(commissions)
@@ -579,7 +634,11 @@ class CommerceStore:
 
     @property
     def pause_configured(self) -> bool:
-        return self.configured or self._on_pause_change is not None
+        """C02: Pause controls require BOTH live order-service persistence AND read-back verification.
+
+        A read-only store (`configured=True` without `on_pause_change` + `read_pause_state`) MUST fail closed.
+        """
+        return self._on_pause_change is not None and self._read_pause_state is not None
 
     def add_order(self, order: CommerceOrderView) -> None:
         with self._lock:
@@ -769,29 +828,52 @@ class CommerceStore:
         clean_reason = scrub_reason(reason, required=True)
         assert clean_reason is not None
         if not self.pause_configured:
+            outcome = "readonly_store" if self.configured else "unconfigured"
             self.record_audit(
                 timestamp, actor,
                 "pause_new_sales" if paused else "resume_new_sales",
                 f"{scope_type}:{key}",
-                "unconfigured",
+                outcome,
                 clean_reason,
             )
-            raise CommerceUnconfiguredError("pause_backend_unconfigured")
-        # Serialize external pause callbacks under a dedicated lock OUTSIDE self._lock
-        # so reads, order lookup, and /redeem are never blocked by upstream jitter.
+            raise CommerceUnconfiguredError(
+                "pause_readonly_store" if self.configured else "pause_backend_unconfigured"
+            )
+        # Serialize external pause persistence + read-back verification under a dedicated lock OUTSIDE
+        # self._lock so reads, order lookup, and /redeem are never blocked by upstream jitter.
         with self._pause_lock:
-            if self._on_pause_change is not None:
-                try:
-                    self._on_pause_change(scope_type, key, paused, clean_reason, actor)
-                except Exception as exc:
-                    self.record_audit(
-                        timestamp, actor,
-                        "pause_new_sales" if paused else "resume_new_sales",
-                        f"{scope_type}:{key}",
-                        "callback_failed",
-                        clean_reason,
-                    )
-                    raise PauseCallbackError("pause_callback_failed") from exc
+            assert self._on_pause_change is not None and self._read_pause_state is not None
+            try:
+                self._on_pause_change(scope_type, key, paused, clean_reason, actor)
+            except Exception as exc:
+                self.record_audit(
+                    timestamp, actor,
+                    "pause_new_sales" if paused else "resume_new_sales",
+                    f"{scope_type}:{key}",
+                    "callback_failed",
+                    clean_reason,
+                )
+                raise PauseCallbackError("pause_callback_failed") from exc
+            try:
+                observed = self._read_pause_state(scope_type, key)
+            except Exception as exc:
+                self.record_audit(
+                    timestamp, actor,
+                    "pause_new_sales" if paused else "resume_new_sales",
+                    f"{scope_type}:{key}",
+                    "readback_failed",
+                    clean_reason,
+                )
+                raise PauseReadbackError("pause_readback_failed") from exc
+            if type(observed) is not bool or observed is not paused:
+                self.record_audit(
+                    timestamp, actor,
+                    "pause_new_sales" if paused else "resume_new_sales",
+                    f"{scope_type}:{key}",
+                    "readback_mismatch",
+                    clean_reason,
+                )
+                raise PauseReadbackError("pause_readback_mismatch")
             state = PauseState(
                 scope_type=scope_type,
                 scope_key=key,
@@ -845,14 +927,23 @@ class CommerceStore:
                 by_trip[order.trip_id].append(order)
             if order.fulfillment_status == "UNKNOWN":
                 aid = f"unknown:{order.order_id}"
+                missing_sup_id = not (order.supplier_order_id and order.supplier_order_id.strip())
                 results.setdefault(aid, CrossOrderAnomaly(
                     anomaly_id=aid,
                     kind="unknown_timeout",
-                    severity="high",
+                    severity="critical" if missing_sup_id else "high",
                     order_id=order.order_id,
                     trip_id=order.trip_id,
-                    summary=f"订单 {order.order_id}（{order.supplier_id}）处于 UNKNOWN 超时待核实状态。",
-                    recommended_action="先凭原单号向供应商查单或等待 Webhook 终态回执；严禁盲目重试下单。",
+                    summary=(
+                        f"订单 {order.order_id}（{order.supplier_id}）处于 UNKNOWN 超时待核实且缺少供应商单号（已入人工跟进）。"
+                        if missing_sup_id
+                        else f"订单 {order.order_id}（{order.supplier_id}）处于 UNKNOWN 超时待核实状态。"
+                    ),
+                    recommended_action=(
+                        "按平台业务引用（client_request_id）向供应商反查并人工跟进核实；严禁盲目重试下单。"
+                        if missing_sup_id
+                        else "先凭原单号向供应商查单或等待 Webhook 终态回执；严禁盲目重试下单。"
+                    ),
                     detected_at=order.updated_at or order.created_at,
                 ))
 
@@ -1025,10 +1116,15 @@ def _render_commerce_page(
         recon_cards = []
         recon_rows = []
         for rec in recons:
-            if rec.variance_minor == 0 and rec.orphan_reversals == 0 and rec.orphan_commissions == 0:
-                diff_badge = '<span class="pk-badge pk-badge-ok">对账平衡</span>'
+            if rec.reconciliation_status == "balanced":
+                diff_badge = '<span class="pk-badge pk-badge-ok" data-reconciliation-status="balanced">对账平衡</span>'
+                diff_sub_note = ""
+            elif rec.reconciliation_status == "pending_external_reconciliation":
+                diff_badge = '<span class="pk-badge pk-badge-warn" data-reconciliation-status="pending_external_reconciliation">待外部核账</span>'
+                diff_sub_note = "pending_external_reconciliation"
             else:
-                diff_badge = '<span class="pk-badge pk-badge-danger">存在差异</span>'
+                diff_badge = '<span class="pk-badge pk-badge-danger" data-reconciliation-status="variance">存在差异</span>'
+                diff_sub_note = ""
             frozen_badge = (
                 f' <span class="pk-badge pk-badge-warn">冻结 {_esc(_format_minor(rec.frozen_commission_minor, rec.currency))}</span>'
                 if rec.frozen_commission_minor else ""
@@ -1063,7 +1159,8 @@ def _render_commerce_page(
                 f'<td data-label="不可提现信用"><code>{_esc(_format_minor(rec.non_withdrawable_credit_minor, rec.currency))}</code></td>'
                 f'<td data-label="实收净额 / 手续费"><code>{_esc(_format_minor(rec.settlement_net_received_minor, rec.currency))}</code>'
                 f'<small class="cm-sub">费 {_esc(_format_minor(rec.settlement_bank_fee_minor, rec.currency))}</small></td>'
-                f'<td data-label="差异">{diff_badge}<small class="cm-sub"><code>{_esc(_format_minor(rec.variance_minor, rec.currency))}</code></small></td>'
+                f'<td data-label="差异">{diff_badge}<small class="cm-sub"><code>{_esc(_format_minor(rec.variance_minor, rec.currency))}</code>'
+                f'{f" · {_esc(diff_sub_note)}" if diff_sub_note else ""}</small></td>'
                 f'</tr>'
             )
         recon_html = f'''
@@ -1140,8 +1237,16 @@ def _render_commerce_page(
             ""
             if store.pause_configured
             else (
-                '<p class="notice" role="status"><strong>未接入后端：</strong>'
-                '当前数据源与停新售回调均未接入，以下表单已禁用；直接 POST 亦将返回 <code>503</code>（绝不伪造成功状态）。</p>'
+                (
+                    '<p class="notice" role="status"><strong>只读仓储模式：</strong>'
+                    '当前仅接入只读数据源，未连接接单服务停售持久化与回读校验接口，以下表单已禁用；'
+                    '直接 POST 将返回 <code>503</code>（fail-closed，绝不伪造成功状态）。</p>'
+                )
+                if store.configured
+                else (
+                    '<p class="notice" role="status"><strong>未接入后端：</strong>'
+                    '当前数据源与停新售回调均未接入，以下表单已禁用；直接 POST 亦将返回 <code>503</code>（绝不伪造成功状态）。</p>'
+                )
             )
         )
         pause_form_html = f'''
@@ -1443,10 +1548,24 @@ def register_commerce_console(
             except CommerceUnconfiguredError:
                 with auth.store.locked():
                     auth.store.append_audit(AuditEvent(now, AuditAction.DECIDE, session.username, result=AuditResult.DENIED))
+                msg = (
+                    "当前交易台为只读仓储，未接入接单服务停售持久化与回读校验接口，操作未生效（fail-closed）。"
+                    if store.configured
+                    else "停新售后端与数据源均未接入，操作未生效（未写入模拟状态）。"
+                )
                 return _render_commerce_page(
                     session, store,
                     entity_filter="all", mode_filter="all", status_filter="all",
-                    error_notice="停新售后端与数据源均未接入，操作未生效（未写入模拟状态）。",
+                    error_notice=msg,
+                    status_code=503,
+                )
+            except PauseReadbackError:
+                with auth.store.locked():
+                    auth.store.append_audit(AuditEvent(now, AuditAction.DECIDE, session.username, result=AuditResult.DENIED))
+                return _render_commerce_page(
+                    session, store,
+                    entity_filter="all", mode_filter="all", status_filter="all",
+                    error_notice="停售持久化回读校验未通过（fail-closed），状态未切换，请核查接单服务持久化存储。",
                     status_code=503,
                 )
             except PauseCallbackError:

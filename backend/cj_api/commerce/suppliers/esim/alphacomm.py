@@ -139,7 +139,7 @@ class AlphacommAdapter(EsimSupplierAdapter):
         price_minor = (
             int(item['price_minor'])
             if 'price_minor' in item and type(item['price_minor']) is int
-            else decimal_to_minor(item.get('price', 0))
+            else decimal_to_minor(item.get('price', 0), currency=currency)
         )
         try:
             data_gb = float(item.get('data_gb') or 0)

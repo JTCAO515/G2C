@@ -24,9 +24,12 @@ import hashlib
 import hmac
 import re
 import secrets
-from typing import Literal, Mapping, Sequence
+import threading
+from typing import Any, Literal, Mapping, Protocol, Sequence
 
 from ...orders.pii_guard import assert_no_sensitive_data
+from ...orders.repository import OrderRepository
+from ...orders.state_machine import OrderStatus, PaymentStatus
 from ...payments.cn_split_pay import (
     CnSplitChannel,
     CnSplitPayContract,
@@ -636,3 +639,387 @@ def expire_experience_deposit(
     if stamp < expiry_utc:
         raise VoucherStateError('voucher has not reached expiry timestamp yet')
     return replace(record, voucher_status='expired', updated_at=stamp)
+
+
+_REFUND_BLOCKING_ORDER_STATUSES: frozenset[OrderStatus] = frozenset((
+    OrderStatus.REFUNDING,
+    OrderStatus.REFUNDED,
+    OrderStatus.PARTIALLY_REFUNDED,
+))
+_REFUND_BLOCKING_PAYMENT_STATUSES: frozenset[PaymentStatus] = frozenset((
+    PaymentStatus.REFUNDING,
+    PaymentStatus.REFUNDED,
+    PaymentStatus.PARTIALLY_REFUNDED,
+))
+
+
+class ExperienceDepositRepository(Protocol):
+    """Repository managing cj_commerce_experience_deposits with deterministic order->deposit lock ordering."""
+
+    def save(self, record: ExperienceDepositRecord) -> ExperienceDepositRecord: ...
+    def get_by_order_id(self, order_id: str) -> ExperienceDepositRecord | None: ...
+    def guard_refund_and_freeze_if_redeemed(
+        self,
+        *,
+        order_repo: OrderRepository,
+        order_id: str,
+        reason: str,
+        now: datetime | None = None,
+    ) -> tuple[ExperienceDepositRecord | None, bool]: ...
+    def cancel_if_unredeemed(
+        self,
+        *,
+        order_repo: OrderRepository,
+        order_id: str,
+        now: datetime | None = None,
+    ) -> ExperienceDepositRecord | None: ...
+    def freeze_for_dispute(
+        self,
+        *,
+        order_repo: OrderRepository,
+        order_id: str,
+        reason: str,
+        now: datetime | None = None,
+    ) -> ExperienceDepositRecord | None: ...
+    def redeem_with_order_lock(
+        self,
+        *,
+        order_repo: OrderRepository,
+        order_id: str,
+        voucher_code: str,
+        merchant_id: str,
+        merchant_ref: str,
+        now: datetime | None = None,
+    ) -> tuple[ExperienceDepositRecord, bool]: ...
+
+
+class InMemoryExperienceDepositRepository:
+    """Thread-safe in-memory repository preserving fixed lock order: order_repo._lock -> deposit._lock."""
+
+    def __init__(self) -> None:
+        self._lock = threading.RLock()
+        self._by_order_id: dict[str, ExperienceDepositRecord] = {}
+
+    def _order_lock(self, order_repo: OrderRepository):
+        lock = getattr(order_repo, '_lock', None)
+        return lock if lock is not None else self._lock
+
+    def save(self, record: ExperienceDepositRecord) -> ExperienceDepositRecord:
+        with self._lock:
+            self._by_order_id[record.order_id] = record
+            return record
+
+    def get_by_order_id(self, order_id: str) -> ExperienceDepositRecord | None:
+        with self._lock:
+            return self._by_order_id.get(order_id)
+
+    def guard_refund_and_freeze_if_redeemed(
+        self,
+        *,
+        order_repo: OrderRepository,
+        order_id: str,
+        reason: str,
+        now: datetime | None = None,
+    ) -> tuple[ExperienceDepositRecord | None, bool]:
+        """Lock order -> deposit; block refund and freeze dispute if voucher is redeemed or already frozen."""
+        stamp = utc_now() if now is None else _require_aware_utc(now, 'now')
+        with self._order_lock(order_repo), self._lock:
+            rec = self._by_order_id.get(order_id)
+            if rec is None:
+                return None, False
+            if rec.voucher_status == 'refund_dispute_frozen' or rec.refund_conflict_frozen:
+                return rec, True
+            if rec.voucher_status == 'redeemed':
+                frozen, _ = freeze_refund_conflict(rec, reason=reason, now=stamp)
+                self._by_order_id[order_id] = frozen
+                return frozen, True
+            return rec, False
+
+    def cancel_if_unredeemed(
+        self,
+        *,
+        order_repo: OrderRepository,
+        order_id: str,
+        now: datetime | None = None,
+    ) -> ExperienceDepositRecord | None:
+        stamp = utc_now() if now is None else _require_aware_utc(now, 'now')
+        with self._order_lock(order_repo), self._lock:
+            rec = self._by_order_id.get(order_id)
+            if rec is None or rec.voucher_status != 'issued':
+                return rec
+            cancelled = cancel_experience_deposit(rec, now=stamp)
+            self._by_order_id[order_id] = cancelled
+            return cancelled
+
+    def freeze_for_dispute(
+        self,
+        *,
+        order_repo: OrderRepository,
+        order_id: str,
+        reason: str,
+        now: datetime | None = None,
+    ) -> ExperienceDepositRecord | None:
+        stamp = utc_now() if now is None else _require_aware_utc(now, 'now')
+        with self._order_lock(order_repo), self._lock:
+            rec = self._by_order_id.get(order_id)
+            if rec is None:
+                return None
+            if rec.voucher_status in ('issued', 'redeemed'):
+                frozen, _ = freeze_refund_conflict(rec, reason=reason, now=stamp)
+                self._by_order_id[order_id] = frozen
+                return frozen
+            return rec
+
+    def redeem_with_order_lock(
+        self,
+        *,
+        order_repo: OrderRepository,
+        order_id: str,
+        voucher_code: str,
+        merchant_id: str,
+        merchant_ref: str,
+        now: datetime | None = None,
+    ) -> tuple[ExperienceDepositRecord, bool]:
+        """Atomically lock order -> deposit; block & freeze if order is refunding/refunded/disputed."""
+        stamp = utc_now() if now is None else _require_aware_utc(now, 'now')
+        with self._order_lock(order_repo), self._lock:
+            order = order_repo.get_order(order_id)
+            rec = self._by_order_id.get(order_id)
+            if rec is None:
+                raise VoucherStateError(f'experience deposit not found for order {order_id}')
+            if order is not None and (
+                order.fulfillment_status in _REFUND_BLOCKING_ORDER_STATUSES
+                or order.payment_status in _REFUND_BLOCKING_PAYMENT_STATUSES
+                or bool(order.entitlement_payload.get('refund_dispute_frozen'))
+                or bool(order.entitlement_payload.get('dispute_frozen'))
+            ):
+                if rec.voucher_status in ('issued', 'redeemed') and not rec.refund_conflict_frozen:
+                    frozen, _ = freeze_refund_conflict(
+                        rec,
+                        reason=f'redemption_blocked_order_status:{order.fulfillment_status.value}',
+                        now=stamp,
+                    )
+                    self._by_order_id[order_id] = frozen
+                raise VoucherConflictFrozenError(
+                    f'cannot redeem voucher while order is {order.fulfillment_status.value} or dispute-frozen'
+                )
+            updated, changed = redeem_experience_deposit(
+                rec,
+                voucher_code=voucher_code,
+                merchant_id=merchant_id,
+                merchant_ref=merchant_ref,
+                now=stamp,
+            )
+            if changed:
+                self._by_order_id[order_id] = updated
+            return updated, changed
+
+
+_DEPOSIT_COLUMNS = (
+    'deposit_id, order_id, user_id, experience_type, merchant_id, city, legal_entity, '
+    'settlement_mode, balance_payable_to_merchant_directly, deposit_amount_minor, '
+    'balance_amount_minor, total_amount_minor, currency, reservation_slot_at, '
+    'voucher_code_salt, voucher_code_hash, voucher_status, redeemed_at, '
+    'redeemed_by_merchant_ref, refund_conflict_frozen, conflict_reason, conflict_frozen_at, '
+    'erased_at, created_at, updated_at'
+)
+
+
+def _row_to_deposit(row: tuple[Any, ...]) -> ExperienceDepositRecord:
+    return ExperienceDepositRecord(
+        deposit_id=row[0],
+        order_id=row[1],
+        user_id=row[2],
+        experience_type=row[3],
+        merchant_id=row[4],
+        city=row[5],
+        legal_entity=row[6],
+        settlement_mode=row[7],
+        balance_payable_to_merchant_directly=bool(row[8]),
+        deposit_amount_minor=int(row[9]),
+        balance_amount_minor=int(row[10]),
+        total_amount_minor=int(row[11]),
+        currency=row[12],
+        reservation_slot_at=row[13],
+        voucher_code_salt=row[14],
+        voucher_code_hash=row[15],
+        voucher_status=row[16],
+        redeemed_at=row[17],
+        redeemed_by_merchant_ref=row[18],
+        refund_conflict_frozen=bool(row[19]),
+        conflict_reason=row[20],
+        conflict_frozen_at=row[21],
+        erased_at=row[22],
+        created_at=row[23],
+        updated_at=row[24],
+    )
+
+
+class PostgresExperienceDepositRepository:
+    """PostgreSQL repository enforcing single-tx FOR UPDATE lock order: orders -> experience_deposits."""
+
+    def __init__(self, conn: Any) -> None:
+        self._conn = conn
+
+    def save(self, record: ExperienceDepositRecord) -> ExperienceDepositRecord:
+        with self._conn.cursor() as cur:
+            cur.execute(
+                'INSERT INTO public.cj_commerce_experience_deposits ('
+                'deposit_id, order_id, user_id, experience_type, merchant_id, city, legal_entity, '
+                'settlement_mode, balance_payable_to_merchant_directly, deposit_amount_minor, '
+                'balance_amount_minor, total_amount_minor, currency, reservation_slot_at, '
+                'voucher_code_salt, voucher_code_hash, voucher_status, redeemed_at, '
+                'redeemed_by_merchant_ref, refund_conflict_frozen, conflict_reason, conflict_frozen_at, '
+                'created_at, updated_at'
+                ') VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) '
+                f'RETURNING {_DEPOSIT_COLUMNS}',
+                (
+                    record.deposit_id, record.order_id, record.user_id, record.experience_type,
+                    record.merchant_id, record.city, record.legal_entity, record.settlement_mode,
+                    record.balance_payable_to_merchant_directly, record.deposit_amount_minor,
+                    record.balance_amount_minor, record.total_amount_minor, record.currency,
+                    record.reservation_slot_at, record.voucher_code_salt, record.voucher_code_hash,
+                    record.voucher_status, record.redeemed_at, record.redeemed_by_merchant_ref,
+                    record.refund_conflict_frozen, record.conflict_reason, record.conflict_frozen_at,
+                    record.created_at, record.updated_at,
+                ),
+            )
+            return _row_to_deposit(cur.fetchone())
+
+    def get_by_order_id(self, order_id: str) -> ExperienceDepositRecord | None:
+        with self._conn.cursor() as cur:
+            cur.execute(
+                f'SELECT {_DEPOSIT_COLUMNS} FROM public.cj_commerce_experience_deposits WHERE order_id = %s',
+                (order_id,),
+            )
+            row = cur.fetchone()
+        return None if row is None else _row_to_deposit(row)
+
+    def _lock_order_then_deposit(self, cur: Any, order_id: str) -> tuple[tuple[Any, ...] | None, ExperienceDepositRecord | None]:
+        # Fixed lock ordering: cj_commerce_orders FIRST, then cj_commerce_experience_deposits.
+        cur.execute(
+            'SELECT order_id, payment_status, fulfillment_status, entitlement_payload '
+            'FROM public.cj_commerce_orders WHERE order_id = %s FOR UPDATE',
+            (order_id,),
+        )
+        order_row = cur.fetchone()
+        cur.execute(
+            f'SELECT {_DEPOSIT_COLUMNS} FROM public.cj_commerce_experience_deposits '
+            'WHERE order_id = %s FOR UPDATE',
+            (order_id,),
+        )
+        dep_row = cur.fetchone()
+        return order_row, (None if dep_row is None else _row_to_deposit(dep_row))
+
+    def _persist_update(self, cur: Any, record: ExperienceDepositRecord) -> ExperienceDepositRecord:
+        cur.execute(
+            'UPDATE public.cj_commerce_experience_deposits '
+            'SET voucher_status = %s, redeemed_at = %s, redeemed_by_merchant_ref = %s, '
+            'refund_conflict_frozen = %s, conflict_reason = %s, conflict_frozen_at = %s, updated_at = %s '
+            f'WHERE deposit_id = %s RETURNING {_DEPOSIT_COLUMNS}',
+            (
+                record.voucher_status, record.redeemed_at, record.redeemed_by_merchant_ref,
+                record.refund_conflict_frozen, record.conflict_reason, record.conflict_frozen_at,
+                record.updated_at, record.deposit_id,
+            ),
+        )
+        return _row_to_deposit(cur.fetchone())
+
+    def guard_refund_and_freeze_if_redeemed(
+        self,
+        *,
+        order_repo: OrderRepository,
+        order_id: str,
+        reason: str,
+        now: datetime | None = None,
+    ) -> tuple[ExperienceDepositRecord | None, bool]:
+        stamp = utc_now() if now is None else _require_aware_utc(now, 'now')
+        with self._conn.cursor() as cur:
+            _, rec = self._lock_order_then_deposit(cur, order_id)
+            if rec is None:
+                return None, False
+            if rec.voucher_status == 'refund_dispute_frozen' or rec.refund_conflict_frozen:
+                return rec, True
+            if rec.voucher_status == 'redeemed':
+                frozen, _ = freeze_refund_conflict(rec, reason=reason, now=stamp)
+                return self._persist_update(cur, frozen), True
+            return rec, False
+
+    def cancel_if_unredeemed(
+        self,
+        *,
+        order_repo: OrderRepository,
+        order_id: str,
+        now: datetime | None = None,
+    ) -> ExperienceDepositRecord | None:
+        stamp = utc_now() if now is None else _require_aware_utc(now, 'now')
+        with self._conn.cursor() as cur:
+            _, rec = self._lock_order_then_deposit(cur, order_id)
+            if rec is None or rec.voucher_status != 'issued':
+                return rec
+            cancelled = cancel_experience_deposit(rec, now=stamp)
+            return self._persist_update(cur, cancelled)
+
+    def freeze_for_dispute(
+        self,
+        *,
+        order_repo: OrderRepository,
+        order_id: str,
+        reason: str,
+        now: datetime | None = None,
+    ) -> ExperienceDepositRecord | None:
+        stamp = utc_now() if now is None else _require_aware_utc(now, 'now')
+        with self._conn.cursor() as cur:
+            _, rec = self._lock_order_then_deposit(cur, order_id)
+            if rec is None:
+                return None
+            if rec.voucher_status in ('issued', 'redeemed'):
+                frozen, _ = freeze_refund_conflict(rec, reason=reason, now=stamp)
+                return self._persist_update(cur, frozen)
+            return rec
+
+    def redeem_with_order_lock(
+        self,
+        *,
+        order_repo: OrderRepository,
+        order_id: str,
+        voucher_code: str,
+        merchant_id: str,
+        merchant_ref: str,
+        now: datetime | None = None,
+    ) -> tuple[ExperienceDepositRecord, bool]:
+        stamp = utc_now() if now is None else _require_aware_utc(now, 'now')
+        with self._conn.cursor() as cur:
+            order_row, rec = self._lock_order_then_deposit(cur, order_id)
+            if rec is None:
+                raise VoucherStateError(f'experience deposit not found for order {order_id}')
+            if order_row is not None:
+                pay_status = PaymentStatus(order_row[1])
+                ful_status = OrderStatus(order_row[2])
+                ent = dict(order_row[3] or {})
+                if (
+                    ful_status in _REFUND_BLOCKING_ORDER_STATUSES
+                    or pay_status in _REFUND_BLOCKING_PAYMENT_STATUSES
+                    or bool(ent.get('refund_dispute_frozen'))
+                    or bool(ent.get('dispute_frozen'))
+                ):
+                    if rec.voucher_status in ('issued', 'redeemed') and not rec.refund_conflict_frozen:
+                        frozen, _ = freeze_refund_conflict(
+                            rec,
+                            reason=f'redemption_blocked_order_status:{ful_status.value}',
+                            now=stamp,
+                        )
+                        self._persist_update(cur, frozen)
+                    raise VoucherConflictFrozenError(
+                        f'cannot redeem voucher while order is {ful_status.value} or dispute-frozen'
+                    )
+            updated, changed = redeem_experience_deposit(
+                rec,
+                voucher_code=voucher_code,
+                merchant_id=merchant_id,
+                merchant_ref=merchant_ref,
+                now=stamp,
+            )
+            if changed:
+                updated = self._persist_update(cur, updated)
+            return updated, changed

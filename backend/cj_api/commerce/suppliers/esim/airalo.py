@@ -250,8 +250,8 @@ class AiraloAdapter(EsimSupplierAdapter):
         except (TypeError, ValueError) as exc:
             raise SupplierProtocolError('airalo package contains invalid numeric field') from exc
         data_gb = round(amount_mb / 1024.0, 2) if amount_mb > 0 else 0.0
-        price_minor = decimal_to_minor(pkg.get('net_price', pkg.get('price', 0)))
         currency = validate_currency(str(pkg.get('currency') or default_currency))
+        price_minor = decimal_to_minor(pkg.get('net_price', pkg.get('price', 0)), currency=currency)
         title = str(pkg.get('title') or f'China {data_gb:g}GB {days} Days eSIM').strip()
         exit_region = extract_exit_region_from_text(
             f'{title} {op_title} {pkg.get("roaming_exit_region", "")}',
@@ -367,8 +367,8 @@ class AiraloAdapter(EsimSupplierAdapter):
         if not lpa_raw and sim.get('lpa') and sim.get('matching_id'):
             lpa_raw = f"LPA:1${sim['lpa']}${sim['matching_id']}"
         iccid = str(sim.get('iccid') or '').strip() or None
-        price_minor = decimal_to_minor(data.get('price', 0))
         currency = validate_currency(str(data.get('currency') or 'USD'))
+        price_minor = decimal_to_minor(data.get('price', 0), currency=currency)
         if lpa_raw:
             lpa = validate_lpa_activation_code(lpa_raw)
             return EsimProvisionResult(
@@ -479,12 +479,13 @@ class AiraloAdapter(EsimSupplierAdapter):
         if not isinstance(body, dict):
             raise SupplierProtocolError('airalo refund response must be a JSON object')
         data = body.get('data') if isinstance(body.get('data'), dict) else {}
+        refund_currency = validate_currency(str(data.get('currency') or 'USD'))
         return EsimRefundResult(
             supplier_id=self.supplier_id,
             supplier_order_id=supplier_order_id,
             status='refunded',
-            refunded_amount_minor=decimal_to_minor(data.get('refund_amount', 0)),
-            currency=validate_currency(str(data.get('currency') or 'USD')),
+            refunded_amount_minor=decimal_to_minor(data.get('refund_amount', 0), currency=refund_currency),
+            currency=refund_currency,
             credit_type=self._default_credit_type,
             reason='Refund accepted by supplier.',
         )

@@ -16,6 +16,14 @@ from urllib.parse import quote, urlparse
 
 import httpx
 
+from ...currency import (
+    THREE_DECIMAL_CURRENCIES,
+    ZERO_DECIMAL_CURRENCIES,
+    currency_exponent,
+    currency_minor_multiplier,
+    decimal_amount_to_minor,
+    validate_currency,
+)
 from ...disclosure import Quote
 from ...orders.pii_guard import assert_no_sensitive_data
 from ...orders.state_machine import SupplierVerdict
@@ -100,13 +108,6 @@ def assert_neutral_esim_copy(text: str | None, *, context: str = 'esim_copy') ->
         raise ForbiddenEsimCopyError(f'non-neutral wording forbidden in {context}')
 
 
-def validate_currency(currency: str) -> str:
-    code = currency.strip().upper()
-    if not _CURRENCY_RE.fullmatch(code):
-        raise ValueError('currency must be 3 uppercase ISO letters')
-    return code
-
-
 def normalize_exit_region(exit_region: str | None) -> str | None:
     if exit_region is None or not exit_region.strip():
         return None
@@ -169,15 +170,17 @@ def validate_base_url(raw_url: str, *, allow_http_local: bool = False) -> str:
     raise SupplierNotConfiguredError('supplier base URL must use HTTPS')
 
 
-def decimal_to_minor(amount: Decimal | str | int | float, *, divisor: int = 1) -> int:
-    """Convert decimal currency amount (optionally divided by supplier scale) to integer minor units."""
+def decimal_to_minor(
+    amount: Decimal | str | int | float,
+    *,
+    currency: str,
+    divisor: int = 1,
+) -> int:
+    """Convert decimal currency amount (optionally divided by supplier scale) to ISO-4217 integer minor units."""
     try:
-        value = Decimal(str(amount)) / Decimal(divisor)
-    except (InvalidOperation, ValueError, ZeroDivisionError) as exc:
-        raise SupplierProtocolError('invalid monetary amount from supplier') from exc
-    if not value.is_finite() or value < 0:
-        raise SupplierProtocolError('monetary amount must be finite and non-negative')
-    return int((value * Decimal(100)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+        return decimal_amount_to_minor(amount, currency=currency, divisor=divisor)
+    except ValueError as exc:
+        raise SupplierProtocolError(str(exc)) from exc
 
 
 def request_idempotent_with_retry(
@@ -442,6 +445,19 @@ class EsimSupplierAdapter(ABC):
 
     @abstractmethod
     def get_order_status(self, supplier_order_id: str) -> EsimOrderStatusResult: ...
+
+    def lookup_order_by_client_reference(
+        self,
+        *,
+        order_id: str,
+        idempotency_key: str,
+    ) -> EsimOrderStatusResult | None:
+        """Reverse-lookup an UNKNOWN timeout order by platform business reference when supplier_order_id is absent.
+
+        Returns None when the supplier API does not support reverse-lookup by platform reference
+        (callers must then enqueue the order into the manual follow-up queue).
+        """
+        return None
 
     @abstractmethod
     def cancel_or_refund(self, supplier_order_id: str) -> EsimRefundResult: ...

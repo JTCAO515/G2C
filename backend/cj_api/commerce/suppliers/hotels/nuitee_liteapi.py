@@ -115,20 +115,20 @@ def _validate_guest_email(guest_email: str) -> str:
     return cleaned
 
 
-def _parse_money_minor(value: Any, *, field_name: str) -> int:
+def _parse_money_minor(value: Any, *, field_name: str, currency: str) -> int:
     if isinstance(value, bool) or value is None:
         raise SupplierProtocolError(f'liteapi response missing or invalid {field_name}')
-    return decimal_to_minor(value)
+    return decimal_to_minor(value, currency=currency)
 
 
 def _extract_minor_and_currency(obj: Mapping[str, Any], *, default_currency: str) -> tuple[int, str]:
+    currency = validate_currency(str(obj.get('currency') or default_currency))
     if 'amount_minor' in obj and type(obj['amount_minor']) is int:
         amt = int(obj['amount_minor'])
         if amt < 0:
             raise SupplierProtocolError('liteapi response contains negative amount_minor')
     else:
-        amt = _parse_money_minor(obj.get('amount'), field_name='amount')
-    currency = validate_currency(str(obj.get('currency') or default_currency))
+        amt = _parse_money_minor(obj.get('amount'), field_name='amount', currency=currency)
     return amt, currency
 
 
@@ -473,7 +473,7 @@ class NuiteeLiteApiAdapter(HotelSupplierAdapter):
                 raise HotelPaymentContractError(f'liteapi prebook missing required Payment SDK field: {key}')
             sdk_session[key] = val.strip()
         if 'price' in data and data['price'] is not None:
-            prebook_net_minor = _parse_money_minor(data['price'], field_name='price')
+            prebook_net_minor = _parse_money_minor(data['price'], field_name='price', currency=currency)
             recalculated_margin = compute_margin_minor(prebook_net_minor, offer.margin_bps)
             gross_minor = prebook_net_minor + recalculated_margin
             price_delta_minor = gross_minor - offer.gross_amount_minor
@@ -701,11 +701,11 @@ class NuiteeLiteApiAdapter(HotelSupplierAdapter):
         refund_raw = data.get('refundAmount', data.get('refunded_amount', 0))
         if isinstance(refund_raw, bool):
             raise SupplierProtocolError('liteapi cancel response has invalid refundAmount')
-        refund_minor = decimal_to_minor(0 if refund_raw is None or refund_raw == '' else refund_raw)
         try:
             currency = validate_currency(str(data.get('currency') or 'USD'))
         except ValueError as exc:
             raise SupplierProtocolError(f'liteapi cancel invalid currency: {exc}') from exc
+        refund_minor = decimal_to_minor(0 if refund_raw is None or refund_raw == '' else refund_raw, currency=currency)
         return HotelCancelResult(
             supplier_id=self.supplier_id,
             supplier_order_id=supplier_order_id,

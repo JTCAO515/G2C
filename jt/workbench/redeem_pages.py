@@ -62,6 +62,9 @@ DEFAULT_IDEMPOTENCY_TTL_SECONDS = 86_400.0
 DEFAULT_MAX_IDEMPOTENCY_ENTRIES = 4096
 MAX_CONCURRENT_AUTH = 4
 UNATTRIBUTED_CLIENT = "unattributed"
+UNKNOWN_MERCHANT_BUCKET = "__unknown__"
+TRUSTED_STORE_IP_TTL_SECONDS = 86_400.0
+MAX_TRUSTED_IPS_PER_MERCHANT = 64
 
 MERCHANT_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{2,47}$")
 VOUCHER_CODE_RE = re.compile(r"^[A-Z0-9]{6}$")
@@ -80,7 +83,7 @@ INVALID_IDEM_KEY_ERROR = (
     "Invalid idempotency key: use 1-64 characters from A-Z, a-z, 0-9, _, ., :, -."
 )
 
-AttemptTicket = tuple[str, str, tuple[float, int]]
+AttemptTicket = tuple[str, str, tuple[float, int], bool, bool]
 
 
 def _hash_pin(pin: str, salt: bytes, iterations: int = PIN_ITERATIONS) -> bytes:
@@ -225,64 +228,114 @@ class RedeemRateLimiter:
             if not bucket:
                 buckets.pop(key, None)
 
-    def _append_bounded(self, buckets: OrderedDict, key: object, entry: tuple[float, int], now: float) -> None:
+    def _can_allocate(self, buckets: OrderedDict, key: object, now: float) -> bool:
+        """Fail-closed capacity check: prune expired buckets, NEVER evict active unexpired buckets."""
+        if self._get_pruned(buckets, key, now) is not None:
+            return True
+        if len(buckets) < self._max_keys:
+            return True
+        self._prune_expired_all(buckets, now)
+        return len(buckets) < self._max_keys
+
+    def _append_bounded(self, buckets: OrderedDict, key: object, entry: tuple[float, int], now: float) -> bool:
         bucket = self._get_pruned(buckets, key, now)
         if bucket is None:
             if len(buckets) >= self._max_keys:
                 self._prune_expired_all(buckets, now)
-                while len(buckets) >= self._max_keys:
-                    buckets.popitem(last=False)
+                if len(buckets) >= self._max_keys:
+                    return False
             bucket = deque()
             buckets[key] = bucket
         bucket.append(entry)
+        return True
 
     def _next_entry(self, now: float) -> tuple[float, int]:
         self._seq += 1
         return (now, self._seq)
 
-    def is_limited(self, client_key: str, merchant_key: str) -> bool:
+    def is_limited(
+        self,
+        client_key: str,
+        merchant_key: str,
+        *,
+        known_merchant: bool = True,
+        skip_merchant_limit: bool = False,
+        skip_client_limit: bool = False,
+    ) -> bool:
         """Read-only check; never allocates new keys and checks client_key first."""
+        effective_merchant = merchant_key if known_merchant else UNKNOWN_MERCHANT_BUCKET
         with self._lock:
             now = self._monotonic()
-            client_b = self._get_pruned(self._client_hits, client_key, now)
-            if client_b is not None and len(client_b) >= self._client_limit:
-                return True
-            merch_b = self._get_pruned(self._merchant_hits, merchant_key, now)
-            if merch_b is not None and len(merch_b) >= self._merchant_limit:
-                return True
-            pair_b = self._get_pruned(self._pair_hits, (client_key, merchant_key), now)
+            if not skip_client_limit:
+                client_b = self._get_pruned(self._client_hits, client_key, now)
+                if client_b is not None and len(client_b) >= self._client_limit:
+                    return True
+            if known_merchant and not skip_merchant_limit:
+                merch_b = self._get_pruned(self._merchant_hits, effective_merchant, now)
+                if merch_b is not None and len(merch_b) >= self._merchant_limit:
+                    return True
+            pair_b = self._get_pruned(self._pair_hits, (client_key, effective_merchant), now)
             return pair_b is not None and len(pair_b) >= self._pair_limit
 
-    def try_acquire_attempt(self, client_key: str, merchant_key: str) -> AttemptTicket | None:
-        """Atomically reserve one failure slot before PBKDF2; release on valid auth."""
+    def try_acquire_attempt(
+        self,
+        client_key: str,
+        merchant_key: str,
+        *,
+        known_merchant: bool = True,
+        skip_merchant_limit: bool = False,
+        skip_client_limit: bool = False,
+    ) -> AttemptTicket | None:
+        """Atomically reserve one failure slot before PBKDF2; release on valid auth.
+
+        Fail-closed when any active bucket table is saturated (never LRU-evicts live lockouts).
+        Unknown merchants never allocate per-merchant keys in `_merchant_hits`.
+        """
+        effective_merchant = merchant_key if known_merchant else UNKNOWN_MERCHANT_BUCKET
+        track_merchant = known_merchant and not skip_merchant_limit
+        track_client = not skip_client_limit
         with self._lock:
             now = self._monotonic()
             # Check client_key FIRST so a rate-limited client cannot allocate merchant/pair buckets.
-            client_b = self._get_pruned(self._client_hits, client_key, now)
-            if client_b is not None and len(client_b) >= self._client_limit:
-                return None
-            merch_b = self._get_pruned(self._merchant_hits, merchant_key, now)
-            if merch_b is not None and len(merch_b) >= self._merchant_limit:
-                return None
-            pair_key = (client_key, merchant_key)
+            if track_client:
+                client_b = self._get_pruned(self._client_hits, client_key, now)
+                if client_b is not None and len(client_b) >= self._client_limit:
+                    return None
+            if track_merchant:
+                merch_b = self._get_pruned(self._merchant_hits, effective_merchant, now)
+                if merch_b is not None and len(merch_b) >= self._merchant_limit:
+                    return None
+            pair_key = (client_key, effective_merchant)
             pair_b = self._get_pruned(self._pair_hits, pair_key, now)
             if pair_b is not None and len(pair_b) >= self._pair_limit:
                 return None
+
+            # Verify capacity across all target tables BEFORE mutating any bucket (atomic fail-closed).
+            if track_client and not self._can_allocate(self._client_hits, client_key, now):
+                return None
+            if track_merchant and not self._can_allocate(self._merchant_hits, effective_merchant, now):
+                return None
+            if not self._can_allocate(self._pair_hits, pair_key, now):
+                return None
+
             entry = self._next_entry(now)
-            self._append_bounded(self._client_hits, client_key, entry, now)
-            self._append_bounded(self._merchant_hits, merchant_key, entry, now)
+            if track_client:
+                self._append_bounded(self._client_hits, client_key, entry, now)
+            if track_merchant:
+                self._append_bounded(self._merchant_hits, effective_merchant, entry, now)
             self._append_bounded(self._pair_hits, pair_key, entry, now)
-            return (client_key, merchant_key, entry)
+            return (client_key, effective_merchant, entry, track_merchant, track_client)
 
     def release_attempt(self, ticket: AttemptTicket) -> None:
         """Release a previously reserved attempt after valid merchant/voucher verification."""
-        client_key, merchant_key, entry = ticket
+        client_key, merchant_key, entry, track_merchant, track_client = ticket
         with self._lock:
-            for buckets, key in (
-                (self._client_hits, client_key),
-                (self._merchant_hits, merchant_key),
-                (self._pair_hits, (client_key, merchant_key)),
-            ):
+            targets: list[tuple[OrderedDict, object]] = [(self._pair_hits, (client_key, merchant_key))]
+            if track_client:
+                targets.append((self._client_hits, client_key))
+            if track_merchant:
+                targets.append((self._merchant_hits, merchant_key))
+            for buckets, key in targets:
                 bucket = buckets.get(key)
                 if bucket is None:
                     continue
@@ -291,13 +344,15 @@ class RedeemRateLimiter:
                 if not bucket:
                     buckets.pop(key, None)
 
-    def record_failure(self, client_key: str, merchant_key: str) -> None:
+    def record_failure(self, client_key: str, merchant_key: str, *, known_merchant: bool = True) -> None:
+        effective_merchant = merchant_key if known_merchant else UNKNOWN_MERCHANT_BUCKET
         with self._lock:
             now = self._monotonic()
             entry = self._next_entry(now)
             self._append_bounded(self._client_hits, client_key, entry, now)
-            self._append_bounded(self._merchant_hits, merchant_key, entry, now)
-            self._append_bounded(self._pair_hits, (client_key, merchant_key), entry, now)
+            if known_merchant:
+                self._append_bounded(self._merchant_hits, effective_merchant, entry, now)
+            self._append_bounded(self._pair_hits, (client_key, effective_merchant), entry, now)
 
 
 def _mask_order_ref(order_id: str) -> str:
@@ -343,6 +398,39 @@ class RedeemStore:
         self._dummy_iterations = dummy_iterations
         self._dummy_salt = secrets.token_bytes(16)
         self._dummy_digest = _hash_pin(secrets.token_urlsafe(16), self._dummy_salt, dummy_iterations)
+        self._trusted_store_ips: dict[str, OrderedDict[str, float]] = {}
+
+    @staticmethod
+    def _is_attributable_ip(client_key: str) -> bool:
+        return _normalize_ip(client_key) is not None
+
+    def _is_trusted_store_ip(self, merchant_id: str, client_key: str, now: float) -> bool:
+        if not self._is_attributable_ip(client_key):
+            return False
+        ips = self._trusted_store_ips.get(merchant_id)
+        if not ips:
+            return False
+        ts = ips.get(client_key)
+        if ts is None:
+            return False
+        if now - ts > TRUSTED_STORE_IP_TTL_SECONDS:
+            ips.pop(client_key, None)
+            return False
+        return True
+
+    def _mark_trusted_store_ip(self, merchant_id: str, client_key: str, now: float) -> None:
+        if not self._is_attributable_ip(client_key):
+            return
+        ips = self._trusted_store_ips.setdefault(merchant_id, OrderedDict())
+        ips.pop(client_key, None)
+        while len(ips) >= MAX_TRUSTED_IPS_PER_MERCHANT:
+            ips.popitem(last=False)
+        ips[client_key] = now
+
+    def _revoke_trusted_store_ip(self, merchant_id: str, client_key: str) -> None:
+        ips = self._trusted_store_ips.get(merchant_id)
+        if ips is not None:
+            ips.pop(client_key, None)
 
     def _get_idempotency(self, key: tuple[str, str, str], now: float) -> RedemptionResult | None:
         record = self._idempotency.get(key)
@@ -390,8 +478,24 @@ class RedeemStore:
             )
 
         merchant_id = normalize_merchant_id(merchant_id_raw)
-        bucket_merchant = merchant_id if MERCHANT_ID_RE.fullmatch(merchant_id) else "invalid"
-        ticket = self._limiter.try_acquire_attempt(client_key, bucket_merchant)
+        now_pre = float(self._clock())
+        with self._lock:
+            merchant = self._merchants.get(merchant_id) if MERCHANT_ID_RE.fullmatch(merchant_id) else None
+            trusted_ip = (
+                merchant is not None and self._is_trusted_store_ip(merchant.merchant_id, client_key, now_pre)
+            )
+
+        known_merchant = merchant is not None
+        bucket_merchant = merchant.merchant_id if known_merchant else UNKNOWN_MERCHANT_BUCKET
+        # Bare UNATTRIBUTED_CLIENT never enforces a single shared global per_client_limit across merchants.
+        skip_client_limit = client_key == UNATTRIBUTED_CLIENT
+        ticket = self._limiter.try_acquire_attempt(
+            client_key,
+            bucket_merchant,
+            known_merchant=known_merchant,
+            skip_merchant_limit=trusted_ip,
+            skip_client_limit=skip_client_limit,
+        )
         if ticket is None:
             return RedemptionResult(
                 outcome="rate_limited",
@@ -402,9 +506,6 @@ class RedeemStore:
         voucher_code = normalize_voucher_code(voucher_code_raw)
         pin = merchant_pin_raw.strip()
         idem_key = idempotency_key_raw.strip()
-
-        with self._lock:
-            merchant = self._merchants.get(merchant_id) if MERCHANT_ID_RE.fullmatch(merchant_id) else None
 
         # Always execute PBKDF2 even for malformed/short/overlong PIN or unknown merchant
         # to eliminate timing side channels.
@@ -419,133 +520,151 @@ class RedeemStore:
             pin_ok = False
 
         if merchant is None or not pin_ok or not VOUCHER_CODE_RE.fullmatch(voucher_code):
+            if merchant is not None and trusted_ip:
+                with self._lock:
+                    self._revoke_trusted_store_ip(merchant.merchant_id, client_key)
             return RedemptionResult(
                 outcome="invalid_credentials",
                 http_status=401,
                 message=VAGUE_AUTH_ERROR,
             )
 
-        with self._lock:
-            voucher = self._vouchers.get(voucher_code)
-            if voucher is None or voucher.merchant_id != merchant.merchant_id:
-                return RedemptionResult(
-                    outcome="invalid_credentials",
-                    http_status=401,
-                    message=VAGUE_AUTH_ERROR,
-                )
-
-            # Authentication and voucher ownership succeeded; release pre-reserved failure slot.
-            self._limiter.release_attempt(ticket)
-
-            if idem_key != "" and not IDEMPOTENCY_KEY_RE.fullmatch(idem_key):
-                return RedemptionResult(
-                    outcome="invalid_idempotency_key",
-                    http_status=400,
-                    message=INVALID_IDEM_KEY_ERROR,
-                    merchant_name=merchant.display_name,
-                )
-
-            now = float(self._clock())
-            now_int = int(now)
-            idem_tuple = (merchant.merchant_id, voucher_code, idem_key) if idem_key else None
-            if idem_tuple is not None:
-                prior = self._get_idempotency(idem_tuple, now)
-                if prior is not None:
-                    if prior.outcome in ("redeemed", "idempotent_replay"):
-                        return replace(
-                            prior,
-                            outcome="idempotent_replay",
-                            http_status=200,
-                            message=(
-                                f"核销已受理（幂等重放，未重复记账，原核销时间：{_fmt_ts(prior.redeemed_at)}）。 / "
-                                f"Already processed (idempotent replay, no duplicate charge; redeemed at {_fmt_ts(prior.redeemed_at)})."
-                            ),
-                        )
-                    return prior
-
-            # Live order status & dispute check (takes precedence over redemption).
-            effective_status = voucher.order_status
-            dispute_frozen = voucher.dispute_frozen
-            if self._commerce_store is not None:
-                live_status = self._commerce_store.get_order_status(voucher.order_id)
-                if live_status is not None:
-                    effective_status = live_status
-                if self._commerce_store.is_order_dispute_frozen(voucher.order_id):
-                    dispute_frozen = True
-
-            if effective_status in REFUND_BLOCKING_STATUSES or dispute_frozen:
-                self._vouchers[voucher_code] = replace(voucher, dispute_frozen=True, order_status=effective_status)
-                if self._commerce_store is not None:
-                    self._commerce_store.freeze_for_redemption_conflict(
-                        order_id=voucher.order_id,
-                        merchant_id=merchant.merchant_id,
-                        voucher_code=voucher_code,
-                        order_status=effective_status,
-                        timestamp=now_int,
+        # Acquire CommerceStore lock BEFORE RedeemStore lock (fixed order) so live order/dispute checks
+        # and redemption mutations are atomic and deadlock-free.
+        commerce = self._commerce_store
+        if commerce is not None:
+            commerce._lock.acquire()
+        try:
+            with self._lock:
+                voucher = self._vouchers.get(voucher_code)
+                if voucher is None or voucher.merchant_id != merchant.merchant_id:
+                    if trusted_ip:
+                        self._revoke_trusted_store_ip(merchant.merchant_id, client_key)
+                    return RedemptionResult(
+                        outcome="invalid_credentials",
+                        http_status=401,
+                        message=VAGUE_AUTH_ERROR,
                     )
-                conflict_result = RedemptionResult(
-                    outcome="conflict_frozen",
-                    http_status=409,
+
+                # Authentication and voucher ownership succeeded; release pre-reserved failure slot
+                # and record this attributable store IP as verified for this merchant.
+                self._limiter.release_attempt(ticket)
+                now = float(self._clock())
+                now_int = int(now)
+                self._mark_trusted_store_ip(merchant.merchant_id, client_key, now)
+
+                if idem_key != "" and not IDEMPOTENCY_KEY_RE.fullmatch(idem_key):
+                    return RedemptionResult(
+                        outcome="invalid_idempotency_key",
+                        http_status=400,
+                        message=INVALID_IDEM_KEY_ERROR,
+                        merchant_name=merchant.display_name,
+                    )
+
+                idem_tuple = (merchant.merchant_id, voucher_code, idem_key) if idem_key else None
+
+                # Live order status & dispute check MUST run BEFORE cached idempotency replay so a
+                # concurrent/subsequent refund or dispute is NEVER masked by a stale 200 replay.
+                effective_status = voucher.order_status
+                dispute_frozen = voucher.dispute_frozen
+                if commerce is not None:
+                    live_status = commerce.get_order_status(voucher.order_id)
+                    if live_status is not None:
+                        effective_status = live_status
+                    if commerce.is_order_dispute_frozen(voucher.order_id):
+                        dispute_frozen = True
+
+                if effective_status in REFUND_BLOCKING_STATUSES or dispute_frozen:
+                    self._vouchers[voucher_code] = replace(voucher, dispute_frozen=True, order_status=effective_status)
+                    if commerce is not None:
+                        commerce.freeze_for_redemption_conflict(
+                            order_id=voucher.order_id,
+                            merchant_id=merchant.merchant_id,
+                            voucher_code=voucher_code,
+                            order_status=effective_status,
+                            timestamp=now_int,
+                        )
+                    conflict_result = RedemptionResult(
+                        outcome="conflict_frozen",
+                        http_status=409,
+                        message=(
+                            f"核销已拒绝：关联订单处于 {effective_status} 或争议冻结状态，已冻结对应佣金结算，以发行方最终状态为准。 / "
+                            f"Redemption blocked: order is {effective_status} or dispute-frozen. Commission settlement is frozen pending issuer final status."
+                        ),
+                        voucher_code=voucher_code,
+                        order_ref=_mask_order_ref(voucher.order_id),
+                        merchant_name=merchant.display_name,
+                        title=scrub_pii(voucher.title, max_len=120),
+                    )
+                    if idem_tuple is not None:
+                        self._put_idempotency(idem_tuple, conflict_result, now)
+                    return conflict_result
+
+                if idem_tuple is not None:
+                    prior = self._get_idempotency(idem_tuple, now)
+                    if prior is not None:
+                        if prior.outcome in ("redeemed", "idempotent_replay"):
+                            return replace(
+                                prior,
+                                outcome="idempotent_replay",
+                                http_status=200,
+                                message=(
+                                    f"核销已受理（幂等重放，未重复记账，原核销时间：{_fmt_ts(prior.redeemed_at)}）。 / "
+                                    f"Already processed (idempotent replay, no duplicate charge; redeemed at {_fmt_ts(prior.redeemed_at)})."
+                                ),
+                            )
+                        return prior
+
+                if voucher.redeemed_at is not None:
+                    return RedemptionResult(
+                        outcome="already_redeemed",
+                        http_status=409,
+                        message=(
+                            f"该核销码已核销（核销时间：{_fmt_ts(voucher.redeemed_at)}），未重复记账。 / "
+                            f"Voucher already redeemed at {_fmt_ts(voucher.redeemed_at)}. No duplicate charge."
+                        ),
+                        voucher_code=voucher_code,
+                        order_ref=_mask_order_ref(voucher.order_id),
+                        merchant_name=merchant.display_name,
+                        redeemed_at=voucher.redeemed_at,
+                        title=scrub_pii(voucher.title, max_len=120),
+                    )
+
+                updated = replace(
+                    voucher,
+                    redeemed_at=now_int,
+                    redeemed_idempotency_key=idem_key or None,
+                    redemption_count=voucher.redemption_count + 1,
+                )
+                self._vouchers[voucher_code] = updated
+                if commerce is not None:
+                    commerce.record_audit(
+                        now_int,
+                        f"merchant:{merchant.merchant_id}",
+                        "voucher_redeem",
+                        _mask_order_ref(voucher.order_id),
+                        "success",
+                        f"voucher=****{voucher_code[-2:]}",
+                    )
+                ok_result = RedemptionResult(
+                    outcome="redeemed",
+                    http_status=200,
                     message=(
-                        f"核销已拒绝：关联订单处于 {effective_status} 或争议冻结状态，已冻结对应佣金结算，以发行方最终状态为准。 / "
-                        f"Redemption blocked: order is {effective_status} or dispute-frozen. Commission settlement is frozen pending issuer final status."
+                        f"核销成功（{_fmt_ts(now_int)}），请勿重复提交。 / "
+                        f"Redeemed successfully at {_fmt_ts(now_int)}. Do not redeem again."
                     ),
                     voucher_code=voucher_code,
                     order_ref=_mask_order_ref(voucher.order_id),
                     merchant_name=merchant.display_name,
+                    redeemed_at=now_int,
                     title=scrub_pii(voucher.title, max_len=120),
                 )
                 if idem_tuple is not None:
-                    self._put_idempotency(idem_tuple, conflict_result, now)
-                return conflict_result
-
-            if voucher.redeemed_at is not None:
-                return RedemptionResult(
-                    outcome="already_redeemed",
-                    http_status=409,
-                    message=(
-                        f"该核销码已核销（核销时间：{_fmt_ts(voucher.redeemed_at)}），未重复记账。 / "
-                        f"Voucher already redeemed at {_fmt_ts(voucher.redeemed_at)}. No duplicate charge."
-                    ),
-                    voucher_code=voucher_code,
-                    order_ref=_mask_order_ref(voucher.order_id),
-                    merchant_name=merchant.display_name,
-                    redeemed_at=voucher.redeemed_at,
-                    title=scrub_pii(voucher.title, max_len=120),
-                )
-
-            updated = replace(
-                voucher,
-                redeemed_at=now_int,
-                redeemed_idempotency_key=idem_key or None,
-                redemption_count=voucher.redemption_count + 1,
-            )
-            self._vouchers[voucher_code] = updated
-            if self._commerce_store is not None:
-                self._commerce_store.record_audit(
-                    now_int,
-                    f"merchant:{merchant.merchant_id}",
-                    "voucher_redeem",
-                    _mask_order_ref(voucher.order_id),
-                    "success",
-                    f"voucher=****{voucher_code[-2:]}",
-                )
-            ok_result = RedemptionResult(
-                outcome="redeemed",
-                http_status=200,
-                message=(
-                    f"核销成功（{_fmt_ts(now_int)}），请勿重复提交。 / "
-                    f"Redeemed successfully at {_fmt_ts(now_int)}. Do not redeem again."
-                ),
-                voucher_code=voucher_code,
-                order_ref=_mask_order_ref(voucher.order_id),
-                merchant_name=merchant.display_name,
-                redeemed_at=now_int,
-                title=scrub_pii(voucher.title, max_len=120),
-            )
-            if idem_tuple is not None:
-                self._put_idempotency(idem_tuple, ok_result, now)
-            return ok_result
+                    self._put_idempotency(idem_tuple, ok_result, now)
+                return ok_result
+        finally:
+            if commerce is not None:
+                commerce._lock.release()
 
 
 def _render_redeem_page(
@@ -655,6 +774,15 @@ def _client_key(request: Request, *, trusted_proxy: bool = False) -> str:
     return "local"
 
 
+def _effective_client_key(request: Request, *, trusted_proxy: bool = False, csrf_token: str = "") -> str:
+    """Scope unattributed requests by verified CSRF cookie hash so missing proxy headers never lock all merchants."""
+    key = _client_key(request, trusted_proxy=trusted_proxy)
+    if key == UNATTRIBUTED_CLIENT and csrf_token:
+        fp = hashlib.sha256(csrf_token.encode("utf-8")).hexdigest()[:24]
+        return f"{UNATTRIBUTED_CLIENT}:{fp}"
+    return key
+
+
 def _effective_redeem_csrf(request: Request) -> str:
     existing = request.cookies.get(REDEEM_CSRF_COOKIE, "")
     if TOKEN.fullmatch(existing):
@@ -701,7 +829,7 @@ def register_redeem_routes(
             raise AccessDenied
         if len(fields["merchant_pin"]) > PIN_MAX_INPUT_LEN:
             raise HTTPException(400, "表单有误。")
-        client_key = _client_key(request, trusted_proxy=trusted_proxy)
+        client_key = _effective_client_key(request, trusted_proxy=trusted_proxy, csrf_token=cookie_csrf)
         async with _auth_semaphore():
             result = await to_thread(
                 store.redeem,
