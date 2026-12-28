@@ -223,6 +223,28 @@ class V4TurnExecutionOutcome:
     v4_harness_entry_count: int
 
 
+_SAFE_ERROR_DETAILS: dict[str, str] = {
+    'BUDGET_GATE_DENIED': 'Outbound provider budget gate denied request.',
+    'SUPPLIER_STREAM_BROKEN': 'Upstream provider stream disconnected before verification.',
+    'SUPPLIER_AMAP_FAILED': 'Upstream Amap POI provider lookup failed.',
+    'TIER2_AMAP_LOOKUP_FAILED': 'Upstream Amap POI provider lookup failed.',
+    'SELECTOR_PORT_FAILED': 'Upstream model selector failed before verification.',
+    'COMPACT_VECTOR_INVALID': 'Compact selection vector invalid or exceeded token budget.',
+    'TOOL_TIMEOUT': 'Upstream provider or tool timed out.',
+    'DISPATCH_BLOCKED': 'Dispatch blocked by active privacy fence or memory epoch.',
+    'SERVICE_FAIL_CLOSED': 'Service fail-closed pending fence or pin reconciliation.',
+    'LEGACY_ROUTE_FORBIDDEN': 'Legacy planning fallback is retired under v4.',
+    'EXECUTION_VERSION_LOCKED': 'Execution version is permanently locked to v4_harness.',
+    'VERIFICATION_FAILED': 'Whole-plan verification failed closed.',
+    'V4_EXECUTION_FAILED': 'Turn execution failed closed.',
+}
+
+
+def _safe_error_detail(error_code: str) -> str:
+    """Return a closed non-PII diagnostic summary for persisted stop events & outcomes."""
+    return _SAFE_ERROR_DETAILS.get(error_code, 'Turn execution failed closed.')
+
+
 def _classify_exception_code(exc: BaseException) -> str:
     if isinstance(exc, BudgetGateDeniedError):
         return 'BUDGET_GATE_DENIED'
@@ -721,6 +743,7 @@ class V4ExecutionBridge:
                     )
             except Exception as exc:
                 err_code = _classify_exception_code(exc)
+                safe_detail = _safe_error_detail(err_code)
                 self._counters.record_v4_entry('trip_draft_plan')
                 self._counters.record_fail_closed(fallback_blocked=True)
                 stop_ev = self._emit_fail_closed_stop(
@@ -728,7 +751,7 @@ class V4ExecutionBridge:
                     scope,
                     turn_id,
                     error_code=err_code,
-                    error_detail=str(exc),
+                    error_detail=safe_detail,
                     routed_intent='routing_failed',
                 )
                 tracker.record_event('stop', verified=False)
@@ -752,7 +775,7 @@ class V4ExecutionBridge:
                         track=track,
                         region=eff_region,
                         error_code=err_code,
-                        error_detail=str(exc),
+                        error_detail=safe_detail,
                         budget_receipts=(),
                     ),
                 )
@@ -770,7 +793,7 @@ class V4ExecutionBridge:
                     supplier_switched=False,
                     duplicate_billing_prevented=False,
                     error_code=err_code,
-                    error_detail=str(exc),
+                    error_detail=safe_detail,
                     preserved_capabilities=PRESERVED_FAILURE_CAPABILITIES,
                     plan_result=None,
                     emitted_events=(stop_ev,) if stop_ev is not None else (),
@@ -802,13 +825,14 @@ class V4ExecutionBridge:
                 )
             except Exception as exc:
                 err_code = _classify_exception_code(exc)
+                safe_detail = _safe_error_detail(err_code)
                 self._counters.record_fail_closed(fallback_blocked=True)
                 stop_ev = self._emit_fail_closed_stop(
                     engine,
                     scope,
                     turn_id,
                     error_code=err_code,
-                    error_detail=str(exc),
+                    error_detail=safe_detail,
                     routed_intent=routed_intent,
                 )
                 tracker.record_event('stop', verified=False)
@@ -832,7 +856,7 @@ class V4ExecutionBridge:
                         track=track,
                         region=eff_region,
                         error_code=err_code,
-                        error_detail=str(exc),
+                        error_detail=safe_detail,
                         budget_receipts=(),
                     ),
                 )
@@ -850,7 +874,7 @@ class V4ExecutionBridge:
                     supplier_switched=False,
                     duplicate_billing_prevented=False,
                     error_code=err_code,
-                    error_detail=str(exc),
+                    error_detail=safe_detail,
                     preserved_capabilities=PRESERVED_FAILURE_CAPABILITIES,
                     plan_result=None,
                     emitted_events=(stop_ev,) if stop_ev is not None else (),
@@ -902,7 +926,11 @@ class V4ExecutionBridge:
 
             self._counters.record_fail_closed(fallback_blocked=True)
             first_code = plan_result.violations[0].code if plan_result.violations else 'VERIFICATION_FAILED'
-            first_detail = plan_result.violations[0].detail if plan_result.violations else 'Whole-plan verification failed.'
+            first_detail = (
+                _safe_error_detail(first_code)
+                if first_code in _SAFE_ERROR_DETAILS
+                else (plan_result.violations[0].detail if plan_result.violations else 'Whole-plan verification failed.')
+            )
             self._put_completed_meta(
                 run_key,
                 _CompletedRunMeta(

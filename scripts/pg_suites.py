@@ -1286,6 +1286,14 @@ def group_lio_v4_pg_integration():
 GROUPS.update(lio_v4_pg_integration=group_lio_v4_pg_integration)
 
 
+def group_m5_prelaunch_security_penetration():
+    """#3653 (M5 Pre-Launch): PG 17.11 6/8/10/12 concurrency stress, supplier failover/rollback, RLS & PII erasure penetration."""
+    return script('backend/cj_api/tests/m5_prelaunch_security_penetration_pg.py')
+
+
+GROUPS.update(m5_prelaunch_security_penetration=group_m5_prelaunch_security_penetration)
+
+
 # CI minutes per group: median of ci runs 51124383276, 51136162874 and 51209584425 on
 # 2026-12-22/2026-12-23 (ubuntu-latest, eatmydata, two lanes per runner; all 148 groups measured).
 # Groups under 0.15 minutes (including migrations at 0.04m) stay on DEFAULT_MINUTES = 0.1.
