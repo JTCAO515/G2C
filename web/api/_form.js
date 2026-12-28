@@ -58,10 +58,43 @@ async function readJson(req) {
   return JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}");
 }
 
+function isSameOriginFormRequest(req) {
+  const headers = req.headers || {};
+  const preview =
+    process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL
+      ? String(process.env.VERCEL_URL).toLowerCase()
+      : null;
+  const host = typeof headers.host === "string" ? headers.host.toLowerCase() : "";
+  if (!host || (host !== "go2china.space" && (!preview || host !== preview))) return false;
+  const expectedOrigin = "https://" + host;
+  if (headers.origin !== expectedOrigin) return false;
+  const secFetchSite = headers["sec-fetch-site"];
+  if (typeof secFetchSite === "string" && secFetchSite.toLowerCase() !== "same-origin") return false;
+  const secFetchMode = headers["sec-fetch-mode"];
+  if (
+    typeof secFetchMode === "string" &&
+    !["cors", "same-origin"].includes(secFetchMode.toLowerCase())
+  )
+    return false;
+  const secFetchDest = headers["sec-fetch-dest"];
+  if (typeof secFetchDest === "string" && secFetchDest.toLowerCase() !== "empty") return false;
+  if (typeof headers.referer === "string" && headers.referer) {
+    try {
+      if (new URL(headers.referer).origin !== expectedOrigin) return false;
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
 async function readForm(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return send(res, 405, { ok: false, error: "method_not_allowed" });
+  }
+  if (!isSameOriginFormRequest(req)) {
+    return send(res, 403, { ok: false, error: "origin_denied" });
   }
   const mediaType = String(req.headers["content-type"] || "").split(";", 1)[0].trim().toLowerCase();
   if (mediaType !== "application/json") {

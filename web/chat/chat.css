@@ -1125,3 +1125,106 @@
   border-inline-start: 2px solid var(--line);
   padding-inline-start: 10px;
 }
+
+.pending-turn .user-words {
+  opacity: 0.85;
+  border: 1px dashed var(--line);
+}
+.pending-state {
+  justify-self: end;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.account-delete-trigger {
+  color: var(--cinnabar-dark);
+  border-color: #e6b8b9;
+}
+.account-delete-trigger:hover:not(:disabled) {
+  border-color: var(--cinnabar);
+  background: #fff5f5;
+}
+.lio-page .account-delete-dialog {
+  border: 0;
+  border-radius: 24px;
+  width: min(94vw, 540px);
+  max-height: 84dvh;
+  padding: 24px;
+  background: var(--paper);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+.account-delete-dialog::backdrop {
+  background: rgb(29 29 27 / 44%);
+}
+.account-delete-surface {
+  display: grid;
+  gap: 14px;
+}
+.account-delete-surface h2,
+.account-delete-surface h3,
+.account-delete-surface h4,
+.account-delete-surface p {
+  margin: 0;
+}
+.account-delete-copy,
+.account-delete-status-summary {
+  font-size: 15px;
+  line-height: 1.55;
+}
+.account-delete-error {
+  color: var(--cinnabar-dark);
+  background: #fff3f3;
+  border: 1px solid #f0c2c2;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+.account-delete-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 14px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.account-delete-check input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: var(--cinnabar);
+}
+.account-delete-input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #cccac3;
+  border-radius: 12px;
+  padding: 8px 12px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.account-delete-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.account-delete-danger {
+  background: var(--cinnabar-dark);
+}
+.account-delete-lookup {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  display: grid;
+  gap: 8px;
+}
+.account-delete-steps,
+.account-delete-obligations {
+  margin: 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.45;
+}

@@ -8,9 +8,18 @@ const handler = require("../web/api/early-access");
 const application = { name: "Test Guest", email: "guest@example.com", source: "Search", consentAbroad: true };
 
 async function submit({ body, chunks = [], headers = {} }) {
+  const mergedHeaders = {
+    host: "go2china.space",
+    origin: "https://go2china.space",
+    "content-type": "application/json",
+    ...headers
+  };
+  for (const [k, v] of Object.entries(mergedHeaders)) {
+    if (v === undefined) delete mergedHeaders[k];
+  }
   const request = Object.assign(Readable.from(chunks), {
     method: "POST",
-    headers: { "content-type": "application/json", ...headers },
+    headers: mergedHeaders,
     body
   });
   const responseHeaders = {};
@@ -164,4 +173,26 @@ test("never changes the recipient by shortening or stripping characters inside a
   assert.equal(outbound.mock.callCount(), 0);
   assert.equal((await submit({ body: { ...application, email: " " + limit + " " } })).status, 200);
   assert.equal(outbound.mock.callCount(), 1);
+});
+
+test("rejects missing or cross-origin Host/Origin/Fetch-Metadata fail-closed with 403", async (t) => {
+  configure(t);
+  const outbound = t.mock.method(globalThis, "fetch", async () => Response.json({ responseCode: 200 }));
+  for (const badHeaders of [
+    { host: undefined },
+    { origin: undefined },
+    { origin: "" },
+    { host: "evil.example", origin: "https://evil.example" },
+    { origin: "https://evil.example" },
+    { "sec-fetch-site": "cross-site" },
+    { "sec-fetch-mode": "navigate" },
+    { referer: "https://evil.example/early" }
+  ]) {
+    assert.deepEqual(
+      await submit({ body: application, headers: badHeaders }),
+      { status: 403, result: { ok: false, error: "origin_denied" } },
+      JSON.stringify(badHeaders)
+    );
+  }
+  assert.equal(outbound.mock.callCount(), 0);
 });

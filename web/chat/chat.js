@@ -1,6 +1,14 @@
+import { CLEANUP_COPY, createAccountCleanupController } from './account-cleanup.js';
 import { createJourney } from './journey.js';
 import { mountProviders, tripStarter } from './providers.js';
 import { permitsText, publicSource } from './public-display.js';
+import {
+  ACTIVE_SESSION_KEY,
+  DraftRecoveryVault,
+  isAuthRevocationError,
+  purgeAccountStorage,
+  validateMessageReceipt,
+} from './session-isolation.js';
 import {
   HTML_LANG_MAP,
   normalizeV4Locale,
@@ -64,6 +72,9 @@ const copy = {
     invalid: 'Check what you entered and try again.',
     passRule: 'Try a less common password with 8–128 characters. It can’t match your email address.',
     sessionEnd: 'Your session expired or your account changed. Sign in again to continue.',
+    sessionEndDraftSaved:
+      'Your session expired. Sign in again with the same account to keep editing your unsent draft.',
+    draftRestored: 'Your unsent draft was restored. Send it when ready.',
     disabled: 'Web chat isn’t available here yet.',
     logout: 'Sign out',
     chatList: 'App chats',
@@ -166,6 +177,8 @@ const copy = {
     invalid: '请检查填写的内容后再试。',
     passRule: '请避开常见密码，使用 8 至 128 个字符，且不能与邮箱地址相同。',
     sessionEnd: '登录已过期或账号已切换，请重新登录。',
+    sessionEndDraftSaved: '登录已过期。请用同一账号重新登录，系统将为你保留未发送的草稿。',
+    draftRestored: '已恢复你此前未发送的草稿，可继续编辑或发送。',
     disabled: '网页版对话暂未开放。',
     logout: '退出登录',
     chatList: 'App 对话',
@@ -341,10 +354,12 @@ class ApiError extends Error {
   }
 }
 let session = null,
+  sessionAccountTag = null,
   generation = 0,
   methods = [],
   providers = {},
   providerCleanup;
+const draftVault = new DraftRecoveryVault();
 let mode = 'login',
   challenge = null,
   authBusy = false,
@@ -383,7 +398,9 @@ async function request(op, { method = 'GET', body, query = {} } = {}) {
   url.searchParams.set('op', op);
   for (const [key, val] of Object.entries(query)) if (val != null) url.searchParams.set(key, val);
   const headers = { Accept: 'application/json' };
-  if (!publicOps.has(op)) {
+  if (op === 'cleanup-progress') {
+    if (session) headers['X-Chat-Session'] = session.session_id;
+  } else if (!publicOps.has(op)) {
     if (!session) throw new ApiError(401, {});
     headers['X-Chat-Session'] = session.session_id;
   }
@@ -408,6 +425,10 @@ async function request(op, { method = 'GET', body, query = {} } = {}) {
       throw new ApiError(res.ok ? 502 : res.status, {});
     }
     if (!res.ok) throw new ApiError(res.status, data || {});
+    const tag = res.headers?.get?.('x-chat-account-tag');
+    if (tag && data && typeof data === 'object' && !Array.isArray(data)) {
+      Object.defineProperty(data, '_accountTag', { value: tag, enumerable: false });
+    }
     return data;
   } finally {
     clearTimeout(timeout);
@@ -442,33 +463,77 @@ function notify(key = '') {
   }
   $('notice').hidden = !key;
 }
-function sessionLost(err, n) {
-  if (!current(n) || !(err?.status === 401 || err?.data?.error === 'stale_session')) return false;
-  resetAccount({ clearActionHistory: true });
-  notify('sessionEnd');
+const accountCleanup = createAccountCleanupController({
+  dialogEl: $('account-delete-dialog'),
+  request,
+  getSession: () => session,
+  getLocale: () => locale,
+  storage: safeGlobalStorage('sessionStorage'),
+  onUnauthorized: (err) => sessionLost(err, generation),
+  onAccountRevoked: () => {
+    draftVault.clear();
+    resetAccount({ clearActionHistory: true, purgeStorage: true, keepCleanupProgress: true });
+    accountNotifications?.postMessage('session changed');
+    history.replaceState(null, '', '/login');
+    boot(true);
+  },
+});
+$('account-delete-open')?.addEventListener('click', () => {
+  if (session) accountCleanup.open();
+});
+
+function sessionLost(err, n, { draftText = '' } = {}) {
+  if (!current(n) || !isAuthRevocationError(err)) return false;
+  const candidateDraft = (draftText || $('message').value || '').trim()
+    ? draftText || $('message').value
+    : '';
+  // Preserve unsent draft strictly in memory bound to X-Chat-Account-Tag on unexpected 401 expiry
+  // so the SAME account recovers it on re-login while a different account B never sees it.
+  const preserved =
+    err.status === 401 && candidateDraft
+      ? draftVault.stash({
+          text: candidateDraft,
+          accountTag: sessionAccountTag,
+          sessionId: session?.session_id ?? null,
+        })
+      : false;
+  if (err.status !== 401) draftVault.clear();
+  resetAccount({ clearActionHistory: true, purgeStorage: true });
+  notify(preserved ? 'sessionEndDraftSaved' : 'sessionEnd');
   // A still-unexpired browser cookie can outlive its server grant. Go directly
-  // to formal sign-in after a 401; a stale-tab 409 can find the new session.
-  boot(err.status === 401);
+  // to formal sign-in after a 401 or auth-revocation 403; a stale-tab 409 can find the new session.
+  boot(err.status !== 409);
   return true;
 }
-function resetAccount({ clearActionHistory = false } = {}) {
+function resetAccount({ clearActionHistory = false, purgeStorage = false, keepCleanupProgress = false } = {}) {
+  const prevSid = session?.session_id ?? null;
   generation++;
   rendered = '';
   requestSerial++;
   clearTimeout(timer);
   for (const ctrl of inflight) ctrl.abort();
+  inflight.clear();
   providerCleanup?.();
   providerCleanup = null;
-  journey?.destroy();
+  journey?.destroy({ clearPending: purgeStorage });
   journey = null;
   focusController.resetForAccountChange();
+  if (!keepCleanupProgress) {
+    accountCleanup.resetForAccountChange();
+  }
   if (clearActionHistory) {
     actionReconciler?.clear();
     activeActionSessionId = null;
   }
   actionReconciler = null;
+  if (purgeStorage) {
+    purgeAccountStorage(safeGlobalStorage('sessionStorage'));
+  } else if (clearActionHistory && prevSid) {
+    purgeAccountStorage(safeGlobalStorage('sessionStorage'), { keepSessionId: null });
+  }
   showCard.close();
   session = null;
+  sessionAccountTag = null;
   pending = null;
   sending = false;
   historyBusy = false;
@@ -502,13 +567,23 @@ function resetAccount({ clearActionHistory = false } = {}) {
   $('turns').replaceChildren();
   $('journey-panel').replaceChildren();
   $('starters').replaceChildren();
+  $('chat-choices').replaceChildren();
+  $('list-status').textContent = '';
+  $('list-more').hidden = true;
+  $('thread-name').textContent = '';
   $('chat-status').textContent = '';
+  $('replay').hidden = true;
+  $('reconnect').hidden = true;
+  $('older').hidden = true;
+  $('empty').hidden = true;
   $('trip-toggle').setAttribute('aria-expanded', 'false');
   $('journey-pane').hidden = true;
   $('desk').hidden = true;
   $('welcome').hidden = false;
   $('welcome-footer').hidden = false;
   $('logout').hidden = true;
+  if ($('account-delete-open')) $('account-delete-open').hidden = true;
+  notify();
   paintAuth();
 }
 const destinations = ['fenghuang', 'heaven', 'huangshan', 'danxia'];
@@ -605,7 +680,7 @@ function paintAuth() {
       links.append(button(t('back'), () => showAuthMode(hasPass || !hasMail ? 'login' : 'mail')));
     else if (hasPass)
       links.append(node('span', 'muted', t('newHere')), button(t('create'), () => showAuthMode('create')));
-    else if (!methods.length) links.append(button(t('reconnect'), boot));
+    else if (!methods.length) links.append(button(t('reconnect'), () => boot()));
     if (authBusy && links.lastElementChild) links.lastElementChild.disabled = true;
   }
   providerCleanup?.();
@@ -620,16 +695,6 @@ function paintAuth() {
       methods,
       providers,
       locale: () => locale,
-      request,
-      onSession: (s) => {
-        if (current(n)) startSession(s);
-      },
-      onError: (err) => {
-        if (current(n)) {
-          authError = errorText(err);
-          paintAuth();
-        }
-      },
       onLink: (ch) => {
         if (current(n)) {
           mode = 'link';
@@ -688,7 +753,7 @@ $('auth-form').addEventListener('submit', async (e) => {
         ]
     : mode === 'login'
       ? ['login', { email, password }]
-      : ['challenge', { email, language: locale }];
+      : ['challenge', { email, language: toLegacyWireLocale(locale) }];
   authBusy = true;
   authError = null;
   paintAuth();
@@ -731,23 +796,45 @@ function startSession(value) {
   if (!value?.authenticated || typeof value.session_id !== 'string' || !value.session_id)
     throw new ApiError(502, {});
   const trip = !$('message').value && tripStarter();
-  const switchedSession = Boolean(activeActionSessionId && activeActionSessionId !== value.session_id);
-  resetAccount({ clearActionHistory: switchedSession });
+  const sessionStore = safeGlobalStorage('sessionStorage');
+  let priorStoredSid = null;
+  try {
+    priorStoredSid = sessionStore?.getItem?.(ACTIVE_SESSION_KEY) ?? null;
+  } catch {
+    /* Storage optional */
+  }
+  const switchedSession = Boolean(
+    (activeActionSessionId && activeActionSessionId !== value.session_id) ||
+      (priorStoredSid && priorStoredSid !== value.session_id),
+  );
+  resetAccount({ clearActionHistory: switchedSession, purgeStorage: false });
+  purgeAccountStorage(sessionStore, { keepSessionId: value.session_id });
   session = value;
+  sessionAccountTag = value._accountTag || null;
   activeActionSessionId = value.session_id;
+  try {
+    sessionStore?.setItem?.(ACTIVE_SESSION_KEY, value.session_id);
+  } catch {
+    /* Storage optional */
+  }
   actionReconciler = new ActionReconciler({
-    storage: safeGlobalStorage('sessionStorage'),
+    storage: sessionStore,
     storageKey: 'g2c.v4.pending_actions:' + value.session_id,
   });
   authLoading = false;
   const n = generation;
   if (location.pathname.startsWith('/login') || new URLSearchParams(location.search).has('trip'))
     history.replaceState(null, '', '/chat');
-  notify();
+  const restoredDraft = draftVault.consumeForSession({
+    accountTag: sessionAccountTag,
+    sessionId: value.session_id,
+  });
+  notify(restoredDraft ? 'draftRestored' : '');
   $('welcome').hidden = true;
   $('welcome-footer').hidden = true;
   $('desk').hidden = false;
   $('logout').hidden = false;
+  if ($('account-delete-open')) $('account-delete-open').hidden = false;
   try {
     pending = readPending();
     const stored = pending ? pending.cid : sessionStorage.getItem(selectionKey());
@@ -757,8 +844,10 @@ function startSession(value) {
     paintChat();
     return;
   }
-  // Consume the landing-page suggestion once. A pending send takes precedence.
-  if (trip && !pending) {
+  if (restoredDraft && !pending) {
+    $('message').value = restoredDraft;
+  } else if (trip && !pending) {
+    // Consume the landing-page suggestion once. A pending send or restored draft takes precedence.
     $('message').value = t('starters')[trip][1];
     const cityKey = STARTER_CITY_KEYS[trip];
     if (cityKey) {
@@ -783,7 +872,7 @@ function mountJourney(n) {
     locale: () => locale,
     accountKey: session.session_id,
     getConversation: () => conversation,
-    onUnauthorized: () => sessionLost(new ApiError(401, {}), n),
+    onUnauthorized: (err) => sessionLost(err || new ApiError(401, {}), n),
   });
 }
 function setTrip(open) {
@@ -809,7 +898,8 @@ $('logout').addEventListener('click', async () => {
   try {
     await request('logout', { method: 'POST', body: {} });
     if (current(n)) {
-      resetAccount({ clearActionHistory: true });
+      draftVault.clear();
+      resetAccount({ clearActionHistory: true, purgeStorage: true });
       accountNotifications?.postMessage('session changed');
       history.replaceState(null, '', '/login');
       boot();
@@ -973,8 +1063,11 @@ function paintChat(force = false) {
       list.append(turn);
     }
     if (pending?.text && !rows.some((m) => m.message_id === pending.id)) {
-      const waiting = node('article', 'turn');
-      waiting.append(node('div', 'user-words', pending.text));
+      const waiting = node('article', 'turn pending-turn');
+      waiting.append(
+        node('div', 'user-words', pending.text),
+        node('span', 'pending-state', t(uncertain ? 'uncertain' : 'sending')),
+      );
       list.append(waiting);
     }
     $('turns').replaceChildren(list);
@@ -1074,11 +1167,7 @@ async function refresh() {
       if (!current(n) || seq !== requestSerial || pending !== original) return;
       if (result.version !== 'LIO-message-lookup.4' || !('receipt' in result)) throw new ApiError(502, {});
       if (
-        result.receipt?.message_id === original.id &&
-        result.receipt.version === 'LIO-message-receipt.4' &&
-        typeof result.receipt.conversation_id === 'string' &&
-        /^lio-dialogue-[a-f0-9]{32}$/.test(result.receipt.conversation_id) &&
-        (!original.cid || result.receipt.conversation_id === original.cid) &&
+        validateMessageReceipt(result.receipt, original.id, original.cid) &&
         (!conversation || result.receipt.conversation_id === conversation)
       ) {
         // The matching receipt resolves acceptance even when the latest page
@@ -1174,11 +1263,12 @@ async function sendText(text) {
     submitted = true;
     const receipt = await request('send', { method: 'POST', body: raw });
     if (!current(n)) return;
-    if (receipt.version !== 'LIO-message-receipt.4' || receipt.message_id !== id)
+    if (!validateMessageReceipt(receipt, id, selectedChat))
       throw new ApiError(502, {});
     statusKey = 'waiting';
   } catch (e) {
-    if (!current(n) || sessionLost(e, n)) return;
+    if (!current(n)) return;
+    if (sessionLost(e, n, { draftText: text })) return;
     if (!submitted) {
       readError = 'storage';
     } else if (
@@ -1302,6 +1392,12 @@ async function streamV2Turn({ inputRef, requestId, actionId = null, expectedJour
       },
     });
     return { created, decision, ...result };
+  } catch (err) {
+    if (current(n) && isAuthRevocationError(err)) {
+      sessionLost(err, n);
+      return null;
+    }
+    throw err;
   } finally {
     inflight.delete(streamCtrl);
   }
@@ -1330,17 +1426,30 @@ $('replay').addEventListener('click', async () => {
     paintChat();
     const receipt = await request('send', { method: 'POST', body: raw });
     if (!current(n)) return;
-    if (receipt.version !== 'LIO-message-receipt.4' || receipt.message_id !== original.id)
+    if (!validateMessageReceipt(receipt, original.id, original.cid))
       throw new ApiError(502, {});
     $('message').value = '';
     statusKey = 'waiting';
   } catch (err) {
-    if (current(n) && !sessionLost(err, n)) uncertain = true;
+    if (!current(n)) return;
+    const replayText = original.text ?? $('message').value;
+    if (sessionLost(err, n, { draftText: replayText })) return;
+    if (
+      [400, 403, 413, 415, 429].includes(err.status) ||
+      (err.status === 503 && err.data?.failure === 'busy')
+    ) {
+      stopPending();
+      $('message').value = replayText;
+      statusKey = errorText(err);
+    } else {
+      uncertain = true;
+    }
   } finally {
     if (current(n)) {
       sending = false;
       paintChat();
-      if (statusKey !== 'mismatch') refresh();
+      if (pending && statusKey !== 'mismatch') refresh();
+      else if (statusKey !== 'mismatch') schedule(14000);
     }
   }
 });
@@ -1491,6 +1600,9 @@ function applyLanguage() {
   });
   if ($('emergency-open-label')) $('emergency-open-label').textContent = v4t(locale, 'emergencyBtn');
   if ($('showcard-open-label')) $('showcard-open-label').textContent = v4t(locale, 'showCardBtn');
+  if ($('account-delete-open-label')) {
+    $('account-delete-open-label').textContent = (locale === 'zh' ? CLEANUP_COPY.zh : CLEANUP_COPY.en).button;
+  }
   $('message').placeholder = t('placeholder');
   $('send').setAttribute('aria-label', t('send'));
   $('send').title = t('send');
@@ -1501,6 +1613,7 @@ function applyLanguage() {
   focusBarUI.render();
   showCard.render();
   emergencyCard.render();
+  accountCleanup.render();
 }
 $('language').addEventListener('change', () => {
   locale = resolveLocale($('language').value);
@@ -1522,12 +1635,13 @@ const accountNotifications =
   typeof BroadcastChannel === 'function' ? new BroadcastChannel('g2c-account-events') : null;
 if (accountNotifications)
   accountNotifications.onmessage = () => {
-    resetAccount({ clearActionHistory: true });
+    draftVault.clear();
+    resetAccount({ clearActionHistory: true, purgeStorage: true });
     boot();
   };
 window.addEventListener('pageshow', (e) => {
   if (e.persisted) {
-    resetAccount();
+    resetAccount({ clearActionHistory: true });
     boot();
   }
 });

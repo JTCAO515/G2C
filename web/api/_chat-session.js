@@ -1,8 +1,9 @@
 "use strict";
 
-const { createCipheriv, createDecipheriv, randomBytes } = require("node:crypto");
+const { createCipheriv, createDecipheriv, createHmac, randomBytes, timingSafeEqual } = require("node:crypto");
 const SESSION = "__Host-g2c-chat";
 const OAUTH = "__Host-g2c-login";
+const CLEANUP = "__Host-g2c-cleanup";
 const WEEK = 7 * 24 * 3600;
 const JWT = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
 
@@ -17,8 +18,28 @@ function newId() {
   return randomBytes(24).toString("base64url");
 }
 
+function safeEqual(a, b) {
+  if (typeof a !== "string" || typeof b !== "string") return false;
+  const left = Buffer.from(a, "utf8");
+  const right = Buffer.from(b, "utf8");
+  if (left.length !== right.length) return false;
+  return timingSafeEqual(left, right);
+}
+
+// Non-PII, per-deployment opaque account tag so the browser can distinguish same-account
+// re-authentication (draft recovery) from cross-account switches (strict draft destruction)
+// without ever exposing the raw subject or altering the session JSON envelope.
+function accountTag(subject, key) {
+  if (typeof subject !== "string" || !subject || !Buffer.isBuffer(key)) return null;
+  return createHmac("sha256", key).update("g2c-account-tag:" + subject).digest("base64url").slice(0, 24);
+}
+
 function cookie(name, value, seconds) {
   return `${name}=${value}; Path=/; Max-Age=${seconds}; HttpOnly; Secure; SameSite=Strict`;
+}
+
+function clearCookie(name) {
+  return cookie(name, "", 0);
 }
 
 function seal(name, value, key) {
@@ -87,4 +108,19 @@ function status(session) {
   };
 }
 
-module.exports = { SESSION, OAUTH, JWT, cookie, sessionKey, newId, seal, unseal, fromGrant, status };
+module.exports = {
+  SESSION,
+  OAUTH,
+  CLEANUP,
+  JWT,
+  cookie,
+  clearCookie,
+  sessionKey,
+  newId,
+  safeEqual,
+  accountTag,
+  seal,
+  unseal,
+  fromGrant,
+  status,
+};

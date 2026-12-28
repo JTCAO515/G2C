@@ -4,6 +4,7 @@
 - 日期：2026-11-26
 - 增补：2026-12-08 [ADR-0013](0013-password-sign-in.md) 加入邮箱 + 密码：第 4 条多一种方式；第 2 条的跨 scope 例外加第二处（迁移 0065，签名角色可改 `demo_session_floor`）；第 7 条注销多删密码表；第 8、9 条随之扩充。第 1、3、5、6 条不变。
 - 增补：2026-12-10 [ADR-0017](0017-open-beta-admission-1231.md)（proposed）内测到 2026-12-31，期间准入 `open`：第 6 条「外测用 `allowlist`」在内测期内改为 `open`，「先取得补充法律意见」由 JT 本人决定在内测期内不适用（风险自担），开放前须补全局限速；第 2 条池保持 50、不回收；第 9 条上线前事项见该 ADR 第 7 节；第 10 条口径更正，改前缀仍另开票。
+- 增补：2026-12-10 / M5（[#2969](https://github.com/JTCAO515/G2C/issues/2969)、并入 [#3048](https://github.com/JTCAO515/G2C/issues/3048) 与 [#3049](https://github.com/JTCAO515/G2C/issues/3049)）按 JT 2026-12-10 批准新增官网网页登录（`go2china.space/login`、`/chat`）：香港服务端保留原生受众并增加显式 Web 受众（Apple Services ID `CJ_FORMAL_SIGNIN_APPLE_WEB_AUDIENCE` / `G2C_WEB_APPLE_CLIENT_ID` 与 Google Web client ID `CJ_FORMAL_SIGNIN_GOOGLE_WEB_AUDIENCE` / `G2C_WEB_GOOGLE_CLIENT_ID`，契约见 [ACCOUNT-SIGNIN-WEB.md](../../contracts/auth/ACCOUNT-SIGNIN-WEB.md)），网页通道开关 `G2C_WEB_CHAT_ENABLED` 由 Vercel 香港函数同源中转并与官网免登录演示页隔离；网页端补齐复用 `CLEANUP-API@1` 的账号注销入口（Apple 令牌撤销仍仅由 iOS 原生重授权执行，网页端不传 Web Services ID 授权码）。
 - Issue：[#1883](https://github.com/JTCAO515/G2C/issues/1883)（总票 [#1715](https://github.com/JTCAO515/G2C/issues/1715)）
 - 关联：[ADR-0002](0002-runtime-candidates.md)（客户端/认证候选「Supabase Auth 官方 Swift SDK」，本 ADR 不采用）、[ADR-0004](0004-delivery-flow-and-repo-hygiene.md)「JT 决定」第 3 条（主登录邮箱 OTP，本 ADR 扩为三种方式）、[ADR-0007](0007-issue-closure-workflow.md) 第 2 条（迁移预授权边界，见本 ADR 第 2 条的例外申请）与第 3 条（红线审查）、[W4-10 #1754](https://github.com/JTCAO515/G2C/issues/1754)（缩为大陆网络可达性抽测）
 
@@ -50,15 +51,15 @@ JT 2026-11-26 要求 App 支持 Apple、Google、邮箱三种正式登录，邀�
 
 4. **三种登录。** 都先向服务端申请一次性 nonce：`ACCOUNT-signin-nonce.1` 返回随机 nonce，10 分钟有效，用一次即作废。服务端核对 token 里的 nonce 后把它标为已用，同一个 ID token 不能重放。
    - **Apple**：
-     - App 用系统原生授权，只请求 `email` 范围，`request.nonce` 取服务端 nonce 的 SHA-256。
-     - 服务端按 Apple JWKS 验 RS256，检查 `iss = https://appleid.apple.com`、`aud = space.go2china.app`、时间声明和 nonce 哈希。
+     - App 用系统原生授权，只请求 `email` 范围，`request.nonce` 取服务端 nonce 的 SHA-256；网页登录（2026-12-10 增补，#2969/#3048）通过独立页 `/chat/provider-login` 使用与原生主 App ID 关联的 Apple Services ID（`G2C_WEB_APPLE_CLIENT_ID`），Return URL 为 `https://go2china.space/chat/provider-login`，同样绑定服务端一次性 nonce 的 SHA-256 与随机 `state`。
+     - 服务端按 Apple JWKS 验 RS256，检查 `iss = https://appleid.apple.com`、`aud = space.go2china.app`（或在显式配置 `CJ_FORMAL_SIGNIN_APPLE_WEB_AUDIENCE` 时亦接受该 Web Services ID，见 `contracts/auth/ACCOUNT-SIGNIN-WEB.md`）、时间声明和 nonce 哈希。
      - header 只有 `kid`、`alg`。payload 里还有 `nonce_supported`、`real_user_status`、`is_private_email` 等声明，固定声明集只核对需要的字段，其余忽略。
      - 中转邮箱（`privaterelay.appleid.com`）只用于显示，不参与匹配，我们也不向它发信。
    - **Google**：
-     - 不用 GoogleSignIn SDK。App 用 `ASWebAuthenticationSession` 走授权码 + PKCE（S256）+ `state` + 服务端 nonce，只请求 `openid email`，在设备上换取 `id_token`。
-     - 服务端按 Google JWKS 验签，检查 `iss`、`aud`（iOS client ID）、`azp`（存在时必须等于 iOS client ID）、nonce 和邮箱验证状态（见第 3 条）。
+     - App 不用 GoogleSignIn SDK，用 `ASWebAuthenticationSession` 走授权码 + PKCE（S256）+ `state` + 服务端 nonce，只请求 `openid email`，在设备上换取 `id_token`；网页登录（2026-12-10 增补，#2969/#3048）通过独立页 `/chat/provider-login` 使用 Google Web OAuth 客户端（`G2C_WEB_GOOGLE_CLIENT_ID`，登记 JavaScript Origin `https://go2china.space`）并绑定服务端一次性 nonce 哈希与同源加密登录事务 cookie。
+     - 服务端按 Google JWKS 验签，检查 `iss`、`aud`（iOS client ID，或在显式配置 `CJ_FORMAL_SIGNIN_GOOGLE_WEB_AUDIENCE` 时亦接受该 Web client ID）、`azp`（存在时必须等于该令牌已验证的 `aud`）、nonce 和邮箱验证状态（见第 3 条）。
      - 服务端不向 Google 发送用户数据，只拉公钥。
-     - 大陆网络打不开 Google 时，App 提示改用 Apple 或邮箱，不当作账号问题处理。
+     - 大陆网络打不开 Google 时，App 与网页提示改用 Apple 或邮箱，不当作账号问题处理。
    - **邮箱**：
      - 发码接口不论邮箱能否登录都返回 202 和 challenge id，不暴露账号是否存在；不在准入名单里的邮箱不实际发信。
      - 限速：每邮箱每小时 5 次、每天 10 次；每 IP 沿用现有登录限速。
@@ -77,8 +78,8 @@ JT 2026-11-26 要求 App 支持 Apple、Google、邮箱三种正式登录，邀�
    - 正式开户的准入由 `CJ_FORMAL_SIGNIN_ADMISSION = closed | allowlist | open` 控制，默认 `closed`。外测用 `allowlist`，由运维登记邮箱摘要，与 #33 名单对应。外测第一次对外开放要 JT 本人确认，并先取得 #33 第 5.8 项的补充法律意见。
 
 7. **注销。**
-   - 沿用 App 内现有注销流程，服务端清理时删除该账号的全部身份与验证码记录，账号池记录标为退役。
-   - Apple 令牌撤销：注销确认时重新做一次 Apple 授权，服务端用 Sign in with Apple Key 生成的 client secret 把新 code 换成令牌，再立即调用 `appleid.apple.com/auth/revoke`。平时不保存 Apple refresh token。撤销失败不阻断注销。换到的令牌用 worker 密钥加密后暂存，最多保留 7 天用于重试；撤销成功或到期即删除。这份暂存登记进 `backend/storage-registry.json`。授权码约 5 分钟失效，不暂存授权码。
+   - 沿用 App 内现有注销流程（`CLEANUP-API@1`），网页端（#3049）经同源 Vercel 函数中转复用同一后端清理状态机（`POST /v4/cleanup-devices` → `POST /v1/account-cleanup-operations` → 二次显式输入 `DELETE_ACCOUNT` 确认 `POST /v1/account-cleanup-operations/{id}/confirmation` → 仅通过受限 `Cleanup` 令牌或同账号进度接口读回真实进度，不把受理或线上完成显示为全链路删完），服务端清理时删除该账号的全部身份与验证码记录，账号池记录标为退役。
+   - Apple 令牌撤销：仅由 iOS 原生注销确认时重新做一次 Apple 授权（`CLEANUP-API@1.1`），服务端用 Sign in with Apple Key 生成的 client secret 把原生新 code 换成令牌，再立即调用 `appleid.apple.com/auth/revoke`。平时不保存 Apple refresh token；网页端**不得**使用 Web Services ID 授权码调用此路径（见 `contracts/auth/ACCOUNT-SIGNIN-WEB.md`）。撤销失败不阻断注销。换到的令牌用 worker 密钥加密后暂存，最多保留 7 天用于重试；撤销成功或到期即删除。这份暂存登记进 `backend/storage-registry.json`。授权码约 5 分钟失效，不暂存授权码。
    - Google 令牌不由我们持有，无需撤销。
 
 8. **开关默认全关。**
@@ -97,21 +98,22 @@ JT 2026-11-26 要求 App 支持 Apple、Google、邮箱三种正式登录，邀�
 
 - JT 2026-11-26（A 线会话，原话由统筹转记在 #1883）：「我需要添加一个 Google 账号的登录和呃 Apple 账号的登录，在这个 App 上面，还有邮箱登录。现在用邀请码可以跳过，但是这三点要做好。」
 - 58/59 统筹线程 2026-11-26 按 JT 预授权审定 #1883 方案：上面第 1 至第 10 条，以及 W4-10 缩为可达性抽测、池首批 50、发信商为阿里云邮件推送、热点名额在 59 内迁移编号、contracts、storage-registry 各给一次（具体位置届时申请）。
+- JT 2026-12-10 经协助线转达授权（总控 reminders 937、1059、1070、1075、1077，归入 #2969 / #3048 / #3049）：授权开启网页聊天开关 `G2C_WEB_CHAT_ENABLED`、准许配置网页 Apple Services ID 与 Google Web OAuth client ID（`go2china.space/login`、`/chat` 沿用同一正式账号、Lio 时间线、记忆与行程），并要求补齐网页端账号注销入口（复用 App 清理流程，隐私政策第 8 节改稿须经 JT 审定）。
 
 ## 不做
 
 - 不引入 Supabase Auth，也不在本 ADR 删除现有 Supabase 代码。
-- 不按需动态开户，不改业务准入模型。
-- 不做网页登录（因此不需要 Apple Service ID）、Apple 服务端通知、身份解绑、邀请码账号迁移。
+- 不按需动态开户，不改业务准入模型（后续扩容由 [ADR-0019](0019-formal-account-roster-cj-account.md) 承接）。
+- 不做 Apple 服务端通知、身份解绑、邀请码账号迁移、邀请码网页登录（网页仅接入正式 `ACCOUNT-session.1` 会话，不接受 `DEMO-invite-session.2`），以及网页端独立执行 Apple OAuth 令牌撤销（保留为 iOS 原生重授权路径）。
 
 ## 必须 JT 本人做
 
-- Apple Developer：开通 Sign in with Apple 能力，创建 Key，由 JT 本人录入密钥。
-- Google Cloud：配置 OAuth 同意屏幕，创建 iOS 客户端。
+- Apple Developer：开通 Sign in with Apple 能力，创建 Key 并由 JT 本人录入密钥；为网页登录创建与原生主 App ID 关联的 Services ID 并登记精确 Return URL `https://go2china.space/chat/provider-login`（配置 `CJ_FORMAL_SIGNIN_APPLE_WEB_AUDIENCE` 与 Vercel `G2C_WEB_APPLE_CLIENT_ID`）。
+- Google Cloud：配置 OAuth 同意屏幕，创建 iOS 客户端与网页登录 Web OAuth 客户端（登记 JavaScript Origin `https://go2china.space`，配置 `CJ_FORMAL_SIGNIN_GOOGLE_WEB_AUDIENCE` 与 Vercel `G2C_WEB_GOOGLE_CLIENT_ID`）。
 - 开通邮件推送，并定地域与费用。
 - 配置 DNS（SPF / DKIM / DMARC，Google 域名验证）。
-- 首次外部 TestFlight 开放，App Store 隐私标签。
-- 用本人账号做真机与真实账号验证。
+- 首次外部 TestFlight 开放、App Store 隐私标签，以及隐私政策第 8 节网页注销入口更新签字。
+- 用本人账号做真机与公网浏览器跨端真实账号验证。
 
 ## 后果与验证
 
