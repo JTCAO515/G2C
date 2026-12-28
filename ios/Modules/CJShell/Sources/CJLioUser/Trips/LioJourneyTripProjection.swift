@@ -579,8 +579,8 @@ struct LioJourneyDeviceImportPlan: Equatable, Sendable {
 /// on `LioJourneyDeviceImportCard`.
 enum LioJourneyDeviceImportBuilder {
     /// Builds one canonical change model shared by both the consent preview card and submission body (`T04`).
-    /// Strictly distinguishes "not provided" (omitted subfield key), "explicitly cleared" (`missing`), and
-    /// "explicitly unknown" (`unknown`): only fills a missing arrival date and leaves existing `time`,
+    /// Strictly distinguishes an omitted subfield key, an explicitly cleared (`missing`) value, and an
+    /// undecided (`unknown`) value: only fills a missing arrival date and leaves existing `time`,
     /// `timezone`, and `place` untouched.
     static func plan(
         profile: LioTripProfile?,
