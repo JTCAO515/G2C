@@ -74,3 +74,37 @@ def match_name(doc, name):
         if any(n.casefold() == key for n in names):
             return place
     return None
+
+
+def coord_status(place):
+    """Return 'verified' iff the place carries a numeric GCJ-02 point, else 'unverified'."""
+    loc = place.get('location') if isinstance(place, dict) else None
+    point = loc.get('gcj02') if isinstance(loc, dict) else None
+    if (
+        isinstance(point, dict)
+        and type(point.get('lat')) in (int, float)
+        and not isinstance(point.get('lat'), bool)
+        and type(point.get('lng')) in (int, float)
+        and not isinstance(point.get('lng'), bool)
+    ):
+        return 'verified'
+    return 'unverified'
+
+
+def exact_taxi_destination(place):
+    """Return an exact GCJ-02 taxi destination payload, or None when coordinates are unverified."""
+    if coord_status(place) != 'verified':
+        return None
+    loc = place['location']
+    point = loc['gcj02']
+    return {
+        'place_id': place['id'],
+        'name_zh': place.get('name_zh'),
+        'name_en': place.get('name_en'),
+        'address_zh': place.get('address_zh'),
+        'gcj02': {'lat': point['lat'], 'lng': point['lng']},
+        'amap_id': loc.get('amap_id'),
+        'coord_status': 'verified',
+        'coord_source': loc.get('coord_source') or loc.get('method'),
+        'verified_at': loc.get('verified_at') or loc.get('geocoded_on'),
+    }

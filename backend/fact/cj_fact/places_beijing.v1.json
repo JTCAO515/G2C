@@ -53,7 +53,18 @@
       "intro_long_en": "See the Bird's Nest and Water Cube from the Olympic Green. Compare the stadium's woven steel exterior with the aquatic center's rounded, bubble-like facade.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.994443,
+          "lng": 116.3938
+        },
+        "amap_id": null,
+        "amap_name": "北京奥林匹克公园",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "osm:node/4807307421 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -89,7 +100,7 @@
       ],
       "checked_on": "2026-11-28",
       "confidence": "medium",
-      "notes": null,
+      "notes": "coord_status=unverified; public sources disagree by ~850m on main gate (八大处路3号); exact taxi destination blocked until verified.",
       "subcategory": "history",
       "hours_zh": null,
       "hours_source": null,
@@ -305,7 +316,18 @@
       "intro_long_en": "See Beihai's white dagoba above the lake. Start on the shore for the island's outline and reflection, then approach for a closer look at its buildings.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.92788,
+          "lng": 116.38874
+        },
+        "amap_id": null,
+        "amap_name": "北海公园南门",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "osm+gcj02-cross-checked:beihai-south-gate-wenjin-1",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -359,7 +381,18 @@
       "intro_long_en": "Vehicles from several eras illustrate changes in design and engineering. Choose an era or type of vehicle before deciding which floors to visit.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.82878,
+          "lng": 116.302237
+        },
+        "amap_id": null,
+        "amap_name": "北京汽车博物馆",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q16928682 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -920,7 +953,18 @@
       "intro_long_en": "A broad area of waterfront parkland lies in northeastern Beijing. Pick an entrance for the length of walk you want and turn back by the lake.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.935862,
+          "lng": 116.482378
+        },
+        "amap_id": null,
+        "amap_name": "朝阳公园南门",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q1062603+osm:way/233205070-south-gate (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1105,7 +1149,18 @@
       "intro_long_en": "Old trees and courtyards frame a temple at the foot of the hills. Start with the lower courts and watch for slippery steps after rain.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 40.052514,
+          "lng": 116.10551
+        },
+        "amap_id": null,
+        "amap_name": "大觉寺",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q250002 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2537,7 +2592,18 @@
       "intro_long_en": "See fish and other aquatic animals indoors. Pick a few areas based on children's interests and allow time to get there and back.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.94463,
+          "lng": 116.340862
+        },
+        "amap_id": null,
+        "amap_name": "北京海洋馆",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikipedia:beijing-aquarium (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2781,7 +2847,7 @@
       ],
       "checked_on": "2026-11-28",
       "confidence": "medium",
-      "notes": null,
+      "notes": "coord_status=unverified; public sources disagree across 2-14km between wall ridge, village, and ticket office; exact taxi destination blocked until verified.",
       "subcategory": "history",
       "hours_zh": null,
       "hours_source": null,
@@ -3054,7 +3120,18 @@
       "intro_long_en": "Pair the Confucius Temple with the Imperial College. Stone inscriptions help tell the temple's story, while adjacent courtyards show how a historic school was organized.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.946589,
+          "lng": 116.414553
+        },
+        "amap_id": null,
+        "amap_name": "孔庙和国子监博物馆",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q1064580 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3248,7 +3325,18 @@
       "intro_long_en": "A spacious lake makes for an easy park walk in Dongcheng. A short shoreline walk passes waterside bridges and pavilions.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.877991,
+          "lng": 116.43999
+        },
+        "amap_id": null,
+        "amap_name": "龙潭公园",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q130899+osm:way/33607759 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3304,7 +3392,18 @@
       "intro_long_en": "Trace a surviving stretch of Beijing's Ming city wall. The remaining wall is a good place to see the scale of the old city's fortifications.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.901559,
+          "lng": 116.433993
+        },
+        "amap_id": null,
+        "amap_name": "明城墙遗址公园",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "osm:node/5963885701+gcj02-cross-checked (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3428,7 +3527,18 @@
       "intro_long_en": "Wetland paths introduce deer conservation in Daxing. Watch animals from public paths and allow time to travel to Daxing.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.777391,
+          "lng": 116.458395
+        },
+        "amap_id": null,
+        "amap_name": "北京南海子麋鹿苑博物馆",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q3431658+osm:way/242473223 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3619,7 +3729,18 @@
       "intro_long_en": "Walk Qianmen Street for its street frontages. Join the main street and the lanes off it into a short stroll.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.896609,
+          "lng": 116.398073
+        },
+        "amap_id": null,
+        "amap_name": "前门大街",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q10899082 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -4365,7 +4486,18 @@
       "intro_long_en": "Watch the Simatai Great Wall follow steep ridgelines. A good place to see how this stretch of wall meets the terrain.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 40.660598,
+          "lng": 117.288262
+        },
+        "amap_id": null,
+        "amap_name": "司马台长城",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q2287033+osm:way/948678683 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -4539,7 +4671,18 @@
       "intro_long_en": "Pavilions sit between the lake and garden paths. Follow the shoreline before choosing a pavilion or covered path to explore.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.873826,
+          "lng": 116.381685
+        },
+        "amap_id": null,
+        "amap_name": "陶然亭公园",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikipedia+wikidata:taoranting-park (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -4603,7 +4746,18 @@
       "intro_long_en": "See the Temple of Heaven's tiers of blue roof tiles. Pair the Hall of Prayer for Good Harvests with the Circular Mound to see how differently the two ritual spaces are laid out.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.884051,
+          "lng": 116.419999
+        },
+        "amap_id": "B0FFFLIQ68",
+        "amap_name": "天坛公园东门售票处",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "repo-amap-verified:B0FFFLIQ68+osm:temple-of-heaven-east-gate",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -4802,7 +4956,18 @@
       "intro_short_en": "A Xidan mall for contemporary clothes, shoes and bags.",
       "intro_long_zh": "想挑年轻款式的衣服鞋包，可到西单这家商场。按中文店名在西单北大街131号定位。",
       "intro_long_en": "A Xidan mall for contemporary clothes, shoes and bags. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.910928,
+          "lng": 116.372934
+        },
+        "amap_id": null,
+        "amap_name": "西单大悦城",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q48936378+osm:way/207557990 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -4866,7 +5031,18 @@
       "intro_long_en": "Follow Kunming Lake through a former imperial garden. Look up to Longevity Hill from the waterfront, then see the painted beams of the Long Corridor up close.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.999617,
+          "lng": 116.275179
+        },
+        "amap_id": "B000A7O1CU",
+        "amap_name": "颐和园(东宫门)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "repo-amap-verified:B000A7O1CU+wikidata:Q4132",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -4925,7 +5101,18 @@
       "intro_long_en": "Compare regional garden designs at the Beijing Garden Expo Park. Choose a few display gardens and see how each uses water, stone and small buildings.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.876665,
+          "lng": 116.190595
+        },
+        "amap_id": null,
+        "amap_name": "北京园博园",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q25104298+gcj02-poi-cross-checked",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -4980,7 +5167,18 @@
       "intro_long_en": "Indoor displays complement outdoor gardens. After seeing one traditional layout, look for related features in an open garden.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.879148,
+          "lng": 116.177066
+        },
+        "amap_id": null,
+        "amap_name": "中国园林博物馆",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q18651344+osm:way/646141227 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -5050,7 +5248,18 @@
       "intro_long_en": "Walk from lakes to palace ruins at the Old Summer Palace. The broad paths and water give a sense of the old grounds before the remains of the Western Mansions come into view.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 40.008969,
+          "lng": 116.310316
+        },
+        "amap_id": "B000A7GWB5",
+        "amap_name": "圆明园遗址公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "repo-amap-verified:B000A7GWB5+wikidata:Q907894",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -5110,7 +5319,18 @@
       "intro_long_en": "Walk lakeside paths at Yuyuantan Park. Take a slow walk around the water and pick a short stretch to suit the crowds.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.91707,
+          "lng": 116.322459
+        },
+        "amap_id": null,
+        "amap_name": "玉渊潭公园",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q12011122+osm:way/29222903 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -5233,7 +5453,18 @@
       "intro_long_en": "See old trees and a ritual altar at Zhongshan Park. Combine a walk under the trees with a look at the Altar of Land and Grain near the central axis.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.911401,
+          "lng": 116.396241
+        },
+        "amap_id": null,
+        "amap_name": "中山公园",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q970561+osm:relation/9054321 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -5294,7 +5525,18 @@
       "intro_long_en": "Look across western Beijing from the Central Radio and TV Tower. Check before you go whether the tower is open to visitors that day.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.919321,
+          "lng": 116.306356
+        },
+        "amap_id": null,
+        "amap_name": "中央广播电视塔",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikipedia:central-radio-tv-tower (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -5355,7 +5597,18 @@
       "intro_long_en": "Explore early human history at Zhoukoudian. Start with the site, then decide which exhibits to see.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.690185,
+          "lng": 115.929804
+        },
+        "amap_id": null,
+        "amap_name": "周口店北京人遗址",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q213275+unesco:449 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -5415,7 +5668,18 @@
       "intro_long_en": "Follow bamboo-lined paths by the water at Zizhuyuan. Choose a short loop between bamboo groves and lakeside paths at your own pace.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.942652,
+          "lng": 116.319249
+        },
+        "amap_id": null,
+        "amap_name": "紫竹院公园",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q7261399+osm:way/30725406 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",

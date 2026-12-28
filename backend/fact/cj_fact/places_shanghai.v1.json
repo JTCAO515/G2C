@@ -46,7 +46,18 @@
       "intro_long_en": "See how glass is shaped and used at the Shanghai Museum of Glass. Look for both the making processes and the ways artists use color, reflections and transparency.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.343681,
+          "lng": 121.471774
+        },
+        "amap_id": null,
+        "amap_name": "上海玻璃博物馆",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q10867978 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -99,7 +110,18 @@
       "intro_long_en": "Paths around the water make a relaxed walk in Putuo. Stay on the public paths for a short visit. Check the separate aquarium arrangements if needed.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.224832,
+          "lng": 121.39937
+        },
+        "amap_id": null,
+        "amap_name": "长风公园",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q15046355+osm:way/44354955 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -159,7 +181,18 @@
       "intro_long_en": "Find familiar neighborhoods at Shanghai's planning exhibition hall. Locate the Bund and Lujiazui first, then compare these parts of the city with the wider street network.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.231436,
+          "lng": 121.475014
+        },
+        "amap_id": null,
+        "amap_name": "上海城市规划展示馆",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikipedia:shanghai-urban-planning-exhibition-center (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -216,7 +249,18 @@
       "intro_long_en": "See how Chenshan Botanical Garden reuses a former quarry. Pair the quarry garden with another collection to see how the landscaping responds to the site's different levels.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.080816,
+          "lng": 121.188507
+        },
+        "amap_id": null,
+        "amap_name": "上海辰山植物园1号门",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "osm+gcj02-cross-checked:chenshan-gate-1",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -271,7 +315,18 @@
       "intro_long_en": "See contemporary art in a former power station. Notice how installations use the tall industrial interior, and check the current exhibitions before visiting.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.201087,
+          "lng": 121.498351
+        },
+        "amap_id": null,
+        "amap_name": "上海当代艺术博物馆",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q7236419+osm (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -324,7 +379,18 @@
       "intro_long_en": "Costumes, footage and equipment introduce filmmaking. Start with a genre or period you recognize and follow it through the galleries.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.186333,
+          "lng": 121.438191
+        },
+        "amap_id": null,
+        "amap_name": "上海电影博物馆",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikipedia:shanghai-film-museum (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -394,7 +460,18 @@
       "intro_long_en": "See Shanghai from the Oriental Pearl Tower's round decks. Spot the tower's spheres from across the river first, then use the higher view to trace the Huangpu's bends.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.239672,
+          "lng": 121.499171
+        },
+        "amap_id": null,
+        "amap_name": "东方明珠广播电视塔",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata+osm:oriental-pearl-tower (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -451,7 +528,18 @@
       "intro_long_en": "Choose a few animal habitats at Shanghai Zoo. Group nearby enclosures into a route that suits the time and walking pace of your group.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.193587,
+          "lng": 121.363362
+        },
+        "amap_id": null,
+        "amap_name": "上海动物园",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q3182046+osm:way/462007561 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1249,7 +1337,18 @@
       "intro_long_en": "Cross stone bridges and explore canalside Fengjing. Try more than one crossing to see how the lanes and buildings meet the water on either side.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.888645,
+          "lng": 121.014522
+        },
+        "amap_id": null,
+        "amap_name": "枫泾古镇",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q5443436+osm:node/855287550 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1367,7 +1466,18 @@
       "intro_long_en": "Trade busy streets for woodland paths at Gongqing Forest Park. Link a shaded trail with a stretch beside the lawns for a slower outing within the city.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.319716,
+          "lng": 121.550056
+        },
+        "amap_id": null,
+        "amap_name": "上海共青森林公园",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q3274653+osm:way/39176862 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1483,7 +1593,18 @@
       "intro_long_en": "Walk beneath fish at the Shanghai Ocean Aquarium. Make the underwater tunnel your family highlight and choose a few aquatic habitats to see along the way.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.240645,
+          "lng": 121.501722
+        },
+        "amap_id": null,
+        "amap_name": "上海海洋水族馆",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q2859205+osm:way/404676268 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1536,7 +1657,18 @@
       "intro_long_en": "Explore ships and navigation at the China Maritime Museum. Choose a theme such as ship design or navigation tools and compare objects as you go.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.896502,
+          "lng": 121.91953
+        },
+        "amap_id": null,
+        "amap_name": "中国航海博物馆",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q10874083+osm:node/5660470937 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1843,7 +1975,18 @@
       "intro_long_en": "A concrete museum by the river houses changing exhibitions. Confirm opening and exhibition information before combining it with a river walk.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.183991,
+          "lng": 121.464751
+        },
+        "amap_id": null,
+        "amap_name": "龙美术馆(西岸馆)",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "osm:node/3126004579 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1898,7 +2041,18 @@
       "intro_long_en": "Paths beside the water connect areas of greenery in Hongkou. Pause in an open part of the park and check separate access for indoor visits.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.270899,
+          "lng": 121.482936
+        },
+        "amap_id": null,
+        "amap_name": "鲁迅公园",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikipedia+osm:lu-xun-park-shanghai (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1956,7 +2110,18 @@
       "intro_long_en": "Browse galleries in former factory buildings at M50. Choose a few spaces from the current listings and notice how the studios occupy the old industrial site.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.248626,
+          "lng": 121.448078
+        },
+        "amap_id": null,
+        "amap_name": "M50创意园",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "osm+wikimedia:m50-creative-park (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2013,7 +2178,18 @@
       "intro_long_en": "Pair an exhibition with river views at Museum of Art Pudong. Visit the galleries and then walk along the waterfront for another angle on the Bund.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.238218,
+          "lng": 121.496302
+        },
+        "amap_id": null,
+        "amap_name": "浦东美术馆",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q109260108 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2286,7 +2462,18 @@
       "intro_long_en": "Explore bridges and canal lanes in Qibao Old Town. Start at a river crossing and continue into the narrower streets on either bank.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.157653,
+          "lng": 121.351238
+        },
+        "amap_id": null,
+        "amap_name": "上海七宝古镇",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikipedia+osm:qibao-old-street (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3319,7 +3506,18 @@
       "intro_long_en": "Traditional crafts and objects are displayed in a tower museum. Check the museum entrance and ticket terms, then browse by craft or material.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.23348,
+          "lng": 121.505428
+        },
+        "amap_id": null,
+        "amap_name": "上海中心大厦(上海观复博物馆)",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q18547 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3438,7 +3636,18 @@
       "intro_long_en": "Several floors of interactive science exhibits fill this Pudong museum. Choose exhibits by interest and check whether individual activities need separate reservations.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.21815,
+          "lng": 121.542082
+        },
+        "amap_id": null,
+        "amap_name": "上海科技馆",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q855376 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3491,7 +3700,18 @@
       "intro_long_en": "A central museum traces how the city developed and changed. Follow a section of the permanent display before choosing any temporary show.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.230697,
+          "lng": 121.471166
+        },
+        "amap_id": null,
+        "amap_name": "上海市历史博物馆",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "osm+wikipedia:shanghai-history-museum (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3547,7 +3767,18 @@
       "intro_long_en": "Vehicles from different eras fill a museum in Anting. Allow for travel to Anting and choose galleries by vehicle type or engineering theme.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.278764,
+          "lng": 121.170391
+        },
+        "amap_id": null,
+        "amap_name": "上海汽车博物馆",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q7488401 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3784,7 +4015,18 @@
       "intro_long_en": "A historic Sheshan observatory presents the history of sky observation. Allow time for the uphill walk and check the observatory's opening notices.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.094271,
+          "lng": 121.192979
+        },
+        "amap_id": null,
+        "amap_name": "上海天文博物馆(佘山天文台)",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q10886470+osm:way/164107122 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3963,7 +4205,18 @@
       "intro_long_en": "Wander through Tianzifang's small lanes and shops. Slow down in the narrower alleys and see how studios and stores fit inside the older buildings.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.213067,
+          "lng": 121.472041
+        },
+        "amap_id": null,
+        "amap_name": "田子坊",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q7800264 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -4028,7 +4281,18 @@
       "intro_long_en": "See both sides of the Huangpu River from the Bund. Compare the older masonry buildings behind the promenade with the taller Pudong skyline across the water.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.240018,
+          "lng": 121.490317
+        },
+        "amap_id": "B00155LJ6V",
+        "amap_name": "外滩",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "repo-amap-verified:B00155LJ6V+wikidata:Q125474",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -4084,7 +4348,18 @@
       "intro_long_en": "A historic post office houses stamps, equipment and exhibitions. Look at the building from the street before exploring how the post office worked.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.244407,
+          "lng": 121.484812
+        },
+        "amap_id": null,
+        "amap_name": "上海邮政博物馆",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikipedia:shanghai-general-post-office (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",

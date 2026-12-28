@@ -2852,7 +2852,18 @@
       "halal": null,
       "vegetarian_friendly": true,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.651814,
+          "lng": 104.084844
+        },
+        "amap_id": null,
+        "amap_name": "成都居舍(笔帖式街81号)",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "repo-same-building:pl_cd_tivano_taiguli+wikimedia:temple-house",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",

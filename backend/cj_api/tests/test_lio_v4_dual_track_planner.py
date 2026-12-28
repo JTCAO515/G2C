@@ -1923,5 +1923,204 @@ class R1AdversarialHardeningTests(unittest.TestCase):
             self.assertTrue(r_ok.verified, msg=f'{ck} failed: {r_ok.violations}')
 
 
+class CodexFix3EvidenceAndStalenessTests(unittest.TestCase):
+    """D02 unverified-coord taxi guard + D05 per-dimension evidence grades & unified 30-day booking staleness."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.catalog = get_tier1_catalog(force_reload=True)
+        cls.planner = DualTrackPlanner(catalog=cls.catalog)
+
+    def test_d05_hub_only_intercity_marks_unverified_train_and_verified_train_grades_verified(self) -> None:
+        # 1. Hub-only multi-leg transit (no verified train_no): MUST label 「待核车次」 and NEVER grade verified.
+        req_hub_zh = DualTrackPlanRequest(
+            plan_id='d05-hub-only-zh',
+            mode='multi_leg',
+            legs=(
+                DualTrackLegRequest(leg_no=1, city_key='beijing', days=(1,)),
+                DualTrackLegRequest(leg_no=2, city_key='guangzhou', days=(2,)),
+            ),
+            pace=PaceProfile.for_level('relaxed', include_dining=False),
+            locale='zh',
+            reference_date=date(2026, 12, 28),
+        )
+        res_hub_zh = self.planner.plan(req_hub_zh)
+        self.assertTrue(res_hub_zh.verified, res_hub_zh.violations)
+        assert res_hub_zh.rendered is not None
+        self.assertIn('（待核车次）', res_hub_zh.rendered.body_markdown)
+        self.assertEqual(res_hub_zh.evidence_summary['dimensions']['intercity_transit'], 'hub_only_unverified_train')
+        self.assertEqual(
+            res_hub_zh.emittable_blocks[0]['evidence_summary']['dimensions']['intercity_transit'],
+            'hub_only_unverified_train',
+        )
+
+        # English locale marks "(train schedule unverified)" with zero Hanzi leakage.
+        req_hub_en = DualTrackPlanRequest(
+            plan_id='d05-hub-only-en',
+            mode='multi_leg',
+            legs=(
+                DualTrackLegRequest(leg_no=1, city_key='beijing', days=(1,)),
+                DualTrackLegRequest(leg_no=2, city_key='guangzhou', days=(2,)),
+            ),
+            pace=PaceProfile.for_level('relaxed', include_dining=False),
+            locale='en',
+            reference_date=date(2026, 12, 28),
+        )
+        res_hub_en = self.planner.plan(req_hub_en)
+        self.assertTrue(res_hub_en.verified, res_hub_en.violations)
+        assert res_hub_en.rendered is not None
+        self.assertIn('(train schedule unverified)', res_hub_en.rendered.body_markdown)
+        self.assertNotIn('待核车次', res_hub_en.rendered.body_markdown)
+
+        # 2. Verified train number (`G79`, verified=True): grades `intercity_transit == 'verified'` and omits 待核车次.
+        req_train = DualTrackPlanRequest(
+            plan_id='d05-verified-train',
+            mode='multi_leg',
+            legs=(
+                DualTrackLegRequest(leg_no=1, city_key='beijing', days=(1,)),
+                DualTrackLegRequest(leg_no=2, city_key='guangzhou', days=(2,)),
+            ),
+            pace=PaceProfile.for_level('relaxed', include_dining=False),
+            verified_transits={(1, 2): ('G79', True)},
+            locale='zh',
+            reference_date=date(2026, 12, 28),
+        )
+        res_train = self.planner.plan(req_train)
+        self.assertTrue(res_train.verified, res_train.violations)
+        assert res_train.rendered is not None
+        self.assertIn('[G79]', res_train.rendered.body_markdown)
+        self.assertNotIn('待核车次', res_train.rendered.body_markdown)
+        self.assertEqual(res_train.evidence_summary['dimensions']['intercity_transit'], 'verified')
+
+    def test_d05_missing_hours_and_d02_unverified_coords_evidence_and_taxi_guard(self) -> None:
+        from cj_api.lio_v4_geo import build_exact_taxi_destination
+
+        badachu = self.catalog.registry.get('pl_bj_badachu')
+        tiantan = self.catalog.registry.get('pl_bj_tiantan')
+        assert badachu is not None and tiantan is not None
+        self.assertEqual(badachu.coord_status, 'unverified')
+        self.assertFalse(badachu.taxi_destination_allowed)
+        self.assertIsNone(build_exact_taxi_destination(badachu))
+
+        self.assertEqual(tiantan.coord_status, 'verified')
+        self.assertTrue(tiantan.taxi_destination_allowed)
+        taxi_ok = build_exact_taxi_destination(tiantan)
+        assert taxi_ok is not None
+        self.assertEqual(taxi_ok['coord_status'], 'verified')
+        self.assertEqual(taxi_ok['verified_at'], '2026-12-28')
+
+        # Plan including a place without hours_zh (`pl_bj_badaling`) and an unverified-coord place (`pl_bj_badachu`)
+        req = DualTrackPlanRequest(
+            plan_id='d05-hours-coords',
+            mode='single_city',
+            legs=(DualTrackLegRequest(leg_no=1, city_key='beijing', days=(1,)),),
+            pace=PaceProfile.for_level('balanced', include_dining=False),
+            must_include_ids=('pl_bj_badaling', 'pl_bj_badachu'),
+            locale='zh',
+            reference_date=date(2026, 12, 28),
+        )
+        res = self.planner.plan(req)
+        self.assertTrue(res.verified, res.violations)
+        assert res.rendered is not None
+        self.assertIn('（开放时间待核实）', res.rendered.body_markdown)
+        self.assertEqual(res.evidence_summary['dimensions']['place'], 'partial_unverified_coords')
+        self.assertIn(res.evidence_summary['dimensions']['hours'], ('unverified', 'partial_unverified'))
+
+        badachu_markers = [m for m in res.rendered.map_markers if m['canonical_id'] == 'pl_bj_badachu']
+        self.assertEqual(len(badachu_markers), 1)
+        self.assertEqual(badachu_markers[0]['coord_status'], 'unverified')
+        self.assertFalse(badachu_markers[0]['taxi_destination_allowed'])
+        badachu_offline = [s for s in res.rendered.offline_card['stops'] if s['canonical_id'] == 'pl_bj_badachu']
+        self.assertEqual(len(badachu_offline), 1)
+        self.assertEqual(badachu_offline[0]['coord_status'], 'unverified')
+        self.assertFalse(badachu_offline[0]['taxi_destination_allowed'])
+
+    def test_d05_booking_rule_30_day_staleness_withholds_old_release_time_in_planner(self) -> None:
+        # Palace Museum (`beijing.palace-museum`) was checked_on 2026-12-15 -> review_due = 2027-01-14.
+        # 1. Fresh on 2026-12-28: quotes 20:00 release time and grades booking='verified'.
+        fresh_req = DualTrackPlanRequest(
+            plan_id='d05-booking-fresh',
+            mode='single_city',
+            legs=(DualTrackLegRequest(leg_no=1, city_key='beijing', days=(1,)),),
+            pace=PaceProfile.for_level('relaxed', include_dining=False),
+            must_include_ids=('pl_bj_gugong',),
+            sold_out_ids=frozenset({'pl_bj_gugong'}),
+            locale='zh',
+            reference_date=date(2026, 12, 28),
+        )
+        res_fresh = self.planner.plan(fresh_req)
+        self.assertTrue(res_fresh.verified, res_fresh.violations)
+        assert res_fresh.rendered is not None
+        self.assertIn('每日 20:00 放票', res_fresh.rendered.body_markdown)
+        gugong_nodes = [
+            ev for ev in res_fresh.evidence_summary['nodes'].values()
+            if ev.get('canonical_id') == 'pl_bj_gugong'
+        ]
+        self.assertEqual(len(gugong_nodes), 1)
+        self.assertEqual(gugong_nodes[0]['booking'], 'verified')
+        self.assertFalse(gugong_nodes[0]['booking_rule_stale'])
+
+        # 2. Expired on 2027-01-14 (day 30): MUST withhold old 20:00 release time, keep official-only neutrality,
+        #    grade booking='stale', and append staleness warning to safety_notices!
+        stale_req = DualTrackPlanRequest(
+            plan_id='d05-booking-stale',
+            mode='single_city',
+            legs=(DualTrackLegRequest(leg_no=1, city_key='beijing', days=(1,)),),
+            pace=PaceProfile.for_level('relaxed', include_dining=False),
+            must_include_ids=('pl_bj_gugong',),
+            sold_out_ids=frozenset({'pl_bj_gugong'}),
+            candidate_channels={
+                'pl_bj_gugong': (
+                    VenueChannelCandidate(
+                        provider_id='ota_snipe',
+                        url='https://ota.example.com/gugong?aff=1',
+                        label='代抢',
+                        is_official=False,
+                        commission_rate=0.2,
+                        offers_sniping=True,
+                    ),
+                )
+            },
+            locale='zh',
+            reference_date=date(2027, 1, 14),
+        )
+        res_stale = self.planner.plan(stale_req)
+        self.assertTrue(res_stale.verified, res_stale.violations)
+        assert res_stale.rendered is not None
+        self.assertIn('仅限官方渠道实名预约', res_stale.rendered.body_markdown)
+        self.assertNotIn('20:00', res_stale.rendered.body_markdown)
+        self.assertIn('复核期', res_stale.rendered.body_markdown)
+        self.assertEqual(res_stale.evidence_summary['dimensions']['booking'], 'stale')
+        self.assertTrue(any('30 天复核期' in n for n in res_stale.safety_notices))
+        # Official-exclusive neutrality & anti-sniping remain 100% enforced even when rule is stale!
+        gugong_dec = next(
+            dec for dec in res_stale.rendered.channel_decisions.values() if dec.venue_id == 'beijing.palace-museum'
+        )
+        self.assertTrue(gugong_dec.official_exclusive)
+        self.assertTrue(gugong_dec.booking_rule_stale)
+        self.assertIsNone(gugong_dec.effective_release_time)
+        self.assertEqual(len(gugong_dec.allowed_channels), 1)
+        self.assertEqual(gugong_dec.allowed_channels[0].provider_id, 'official')
+        self.assertEqual(len(gugong_dec.blocked_candidates), 1)
+
+        # 3. Non-exclusive partner_links=true rule (`chengdu.panda-base`, checked_on 2026-12-26 -> due 2027-01-25)
+        #    also triggers booking='stale' past 30 days!
+        panda_stale = self.planner.plan(
+            DualTrackPlanRequest(
+                plan_id='d05-panda-stale',
+                mode='single_city',
+                legs=(DualTrackLegRequest(leg_no=1, city_key='chengdu', days=(1,)),),
+                pace=PaceProfile.for_level('relaxed', include_dining=False),
+                must_include_ids=('pl_cd_daxiongmao_jidi',),
+                locale='zh',
+                reference_date=date(2027, 1, 25),
+            )
+        )
+        self.assertTrue(panda_stale.verified, panda_stale.violations)
+        assert panda_stale.rendered is not None
+        self.assertEqual(panda_stale.evidence_summary['dimensions']['booking'], 'stale')
+        self.assertIn('预约规则已超复核期', panda_stale.rendered.body_markdown)
+
+
 if __name__ == '__main__':
     unittest.main()

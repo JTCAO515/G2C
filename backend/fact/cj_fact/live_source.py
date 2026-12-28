@@ -4,7 +4,7 @@ No caller URL, auto redirect, credentials in results, applicability inference or
 write authority. The frozen synthetic FACT-result.1 is not widened or relabeled.
 """
 import asyncio
-from datetime import datetime,timezone
+from datetime import date,datetime,timedelta,timezone
 from hashlib import sha256
 from html.parser import HTMLParser
 import json
@@ -14,6 +14,7 @@ import ssl
 import zlib
 from urllib.parse import urlsplit
 from urllib.parse import urlencode
+from zoneinfo import ZoneInfo
 
 import certifi
 
@@ -25,6 +26,7 @@ from cj_place.https_transport import _read_response,_WireFailure
 
 NOTICE_URL='https://en.nia.gov.cn/n147418/n147463/c183412/content.html'
 WEATHER_URL='https://restapi.amap.com/v3/weather/weatherInfo'
+WEATHER_STALE_HOURS=24
 ECB_HOST='www.ecb.europa.eu'
 ECB_PATH='/stats/eurofxref/eurofxref-daily.xml'
 ECB_URL='https://'+ECB_HOST+ECB_PATH
@@ -147,7 +149,156 @@ def _beijing_weather_query(query):
     if dict(query.conditions).get('calendar_timezone','Asia/Shanghai')!='Asia/Shanghai':
         raise FactFailure('weather_calendar_timezone_unavailable')
 
-def _weather_result(query,key,raw,adcode,city=None):
+
+def parse_weather_reporttime(reporttime,calendar_timezone='Asia/Shanghai'):
+    """Parse supplier reporttime (e.g. '2026-12-09 07:30:00' or ISO-8601) into a tz-aware datetime, or None."""
+    if not isinstance(reporttime,str):
+        return None
+    raw=reporttime.strip()
+    if not raw or raw.upper()=='UNKNOWN':
+        return None
+    try:
+        tz=ZoneInfo(calendar_timezone or 'Asia/Shanghai')
+    except Exception:
+        tz=timezone(timedelta(hours=8))
+    try:
+        dt=datetime.fromisoformat(raw.replace('Z','+00:00'))
+        return dt if dt.tzinfo is not None else dt.replace(tzinfo=tz)
+    except ValueError:
+        pass
+    for fmt in ('%Y-%m-%d %H:%M:%S','%Y-%m-%d %H:%M'):
+        try:
+            return datetime.strptime(raw,fmt).replace(tzinfo=tz)
+        except ValueError:
+            continue
+    return None
+
+
+def _parse_fetched_at(fetched_at):
+    if isinstance(fetched_at,datetime):
+        return fetched_at if fetched_at.tzinfo is not None else fetched_at.replace(tzinfo=timezone.utc)
+    if not isinstance(fetched_at,str) or not fetched_at.strip():
+        return None
+    try:
+        dt=datetime.fromisoformat(fetched_at.strip().replace('Z','+00:00'))
+        return dt if dt.tzinfo is not None else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def _coerce_day(value):
+    if isinstance(value,date) and not isinstance(value,datetime):
+        return value
+    if isinstance(value,datetime):
+        return value.date()
+    return date.fromisoformat(str(value))
+
+
+def evaluate_weather_coverage(
+    start_date,
+    end_date,
+    forecasts,
+    *,
+    provider_reporttime=None,
+    fetched_at=None,
+    calendar_timezone='Asia/Shanghai',
+    stale_after_hours=WEATHER_STALE_HOURS,
+):
+    """Classify each requested date as `observed`, `stale`, or `missing` and separate `reported_at` vs `fetched_at`.
+
+    Overall `status` is `'observed'` ONLY when every requested day is present and fresh (0 missing, 0 stale).
+    """
+    start=_coerce_day(start_date)
+    end=_coerce_day(end_date)
+    req_dates=[]
+    if start<=end:
+        cursor=start
+        while cursor<=end:
+            req_dates.append(cursor)
+            cursor+=timedelta(days=1)
+
+    by_date={}
+    for item in (forecasts or ()):
+        if isinstance(item,dict) and isinstance(item.get('date'),str):
+            try:
+                day_key=date.fromisoformat(item['date']).isoformat()
+            except ValueError:
+                continue
+            by_date[day_key]=item
+
+    raw_report=provider_reporttime.strip() if isinstance(provider_reporttime,str) and provider_reporttime.strip() else None
+    reported_at=None if (raw_report is None or raw_report.upper()=='UNKNOWN') else raw_report
+    fetched_iso=fetched_at.isoformat() if isinstance(fetched_at,datetime) else (fetched_at if isinstance(fetched_at,str) and fetched_at.strip() else None)
+    reported_dt=parse_weather_reporttime(reported_at,calendar_timezone)
+    fetched_dt=_parse_fetched_at(fetched_at)
+
+    report_stale_reason=None
+    if reported_dt is None:
+        report_stale_reason='provider_reporttime_missing'
+    elif fetched_dt is not None:
+        age_seconds=(fetched_dt.astimezone(timezone.utc)-reported_dt.astimezone(timezone.utc)).total_seconds()
+        if age_seconds>stale_after_hours*3600:
+            report_stale_reason='report_older_than_24h'
+
+    tz=reported_dt.tzinfo if reported_dt is not None else timezone(timedelta(hours=8))
+    reported_local_day=reported_dt.date() if reported_dt is not None else None
+    fetched_local_day=fetched_dt.astimezone(tz).date() if fetched_dt is not None else None
+
+    day_coverage=[]
+    observed_days=0
+    stale_days=0
+    missing_dates=[]
+    stale_dates=[]
+    for req_day in req_dates:
+        iso=req_day.isoformat()
+        if iso not in by_date:
+            day_coverage.append(dict(date=iso,status='missing'))
+            missing_dates.append(iso)
+            continue
+        day_stale_reason=report_stale_reason
+        if day_stale_reason is None:
+            if (reported_local_day is not None and req_day<reported_local_day) or (
+                fetched_local_day is not None and req_day<fetched_local_day
+            ):
+                day_stale_reason='forecast_day_in_past'
+        if day_stale_reason is not None:
+            day_coverage.append(dict(date=iso,status='stale',reason=day_stale_reason))
+            stale_days+=1
+            stale_dates.append(iso)
+        else:
+            day_coverage.append(dict(date=iso,status='observed'))
+            observed_days+=1
+
+    covered_days=observed_days+stale_days
+    missing_days=len(missing_dates)
+    if covered_days==0:
+        overall_status='unknown'
+    elif missing_days>0:
+        overall_status='partial'
+    elif stale_days>0:
+        overall_status='stale'
+    else:
+        overall_status='observed'
+
+    coverage=dict(
+        requested_days=len(req_dates),
+        observed_days=observed_days,
+        stale_days=stale_days,
+        missing_days=missing_days,
+        missing_dates=missing_dates,
+        stale_dates=stale_dates,
+        complete=(len(req_dates)>0 and missing_days==0 and stale_days==0),
+    )
+    return dict(
+        status=overall_status,
+        reported_at=reported_at,
+        fetched_at=fetched_iso,
+        day_coverage=day_coverage,
+        coverage=coverage,
+    )
+
+
+def _weather_result(query,key,raw,adcode,city=None,*,fetched_at=None):
     if key.encode() in raw:raise FactFailure('weather_secret_echo_rejected')
     value=json.loads(raw.decode('utf8'),object_pairs_hook=reject_duplicates(FactFailure,'weather_duplicate_field'))
     if key in json.dumps(value,ensure_ascii=False):raise FactFailure('weather_secret_echo_rejected')
@@ -158,17 +309,46 @@ def _weather_result(query,key,raw,adcode,city=None):
         raise FactFailure('weather_region_mismatch')
     forecast=forecasts[0];casts=forecast.get('casts')
     if type(casts) is not list or not 1<=len(casts)<=4:raise FactFailure('weather_forecast_invalid')
-    from datetime import date
     observed=[]
     for day in casts:
         if type(day) is not dict or type(day.get('date')) is not str:raise FactFailure('weather_forecast_invalid')
         d=date.fromisoformat(day['date'])
         if query.dates.start<=d<=query.dates.end:observed.append(day)
-    return dict(source_url=WEATHER_URL,retrieved_at=datetime.now(timezone.utc).isoformat(),
-        original_sha256=sha256(raw).hexdigest(),provider_reporttime=forecast.get('reporttime','UNKNOWN'),
-        region_adcode=adcode,calendar_timezone='Asia/Shanghai' if city is None else city.timezone,
-        forecasts=observed,**({'city_name':city.name} if city is not None else {}),
-        status='observed' if observed else 'unknown',reason='provider_forecast_not_future_guarantee',actual_cost_cny='UNKNOWN')
+    fetched_iso=(fetched_at.isoformat() if isinstance(fetched_at,datetime)
+                 else (fetched_at if isinstance(fetched_at,str) else datetime.now(timezone.utc).isoformat()))
+    raw_reporttime=forecast.get('reporttime','UNKNOWN')
+    cal_tz='Asia/Shanghai' if city is None else city.timezone
+    evaluated=evaluate_weather_coverage(
+        query.dates.start,
+        query.dates.end,
+        observed,
+        provider_reporttime=raw_reporttime,
+        fetched_at=fetched_iso,
+        calendar_timezone=cal_tz,
+    )
+    reason_map={
+        'observed':'provider_forecast_not_future_guarantee',
+        'partial':'partial_forecast_coverage',
+        'stale':'stale_provider_forecast',
+        'unknown':'forecast_unavailable_for_requested_dates',
+    }
+    return dict(
+        source_url=WEATHER_URL,
+        retrieved_at=fetched_iso,
+        fetched_at=evaluated['fetched_at'],
+        reported_at=evaluated['reported_at'],
+        original_sha256=sha256(raw).hexdigest(),
+        provider_reporttime=raw_reporttime,
+        region_adcode=adcode,
+        calendar_timezone=cal_tz,
+        forecasts=observed,
+        day_coverage=evaluated['day_coverage'],
+        coverage=evaluated['coverage'],
+        **({'city_name':city.name} if city is not None else {}),
+        status=evaluated['status'],
+        reason=reason_map[evaluated['status']],
+        actual_cost_cny='UNKNOWN',
+    )
 
 
 

@@ -589,3 +589,81 @@ def test_no_source_level_without_a_door_number():
     with pytest.raises(placelib.Invalid, match='null when address_zh has no door number'):
         placelib.check_library_entry({**entry, 'address_source': 'official'}, 'beijing')
 
+
+def test_location_provenance_requires_paired_coord_source_and_verified_at(tmp_path):
+    valid = library_entry(
+        C1,
+        location={
+            **library_entry(C1)['location'],
+            'coord_source': 'repo-amap-verified:B000A8UIN8',
+            'verified_at': '2026-12-28',
+        },
+    )
+    assert placelib.load_city(write_city(tmp_path, city_doc(valid)))
+    assert placelib.coord_status(valid) == 'verified'
+    assert placelib.can_generate_exact_taxi_destination(valid) is True
+
+    for broken_loc in (
+        {**library_entry(C1)['location'], 'coord_source': 'osm'},  # missing verified_at
+        {**library_entry(C1)['location'], 'verified_at': '2026-12-28'},  # missing coord_source
+        {**library_entry(C1)['location'], 'coord_source': '', 'verified_at': '2026-12-28'},
+        {**library_entry(C1)['location'], 'coord_source': 'osm', 'verified_at': '2026-02-30'},
+    ):
+        with pytest.raises(placelib.Invalid):
+            placelib.check_library_entry(library_entry(C1, location=broken_loc), 'beijing')
+
+
+def test_codex_fix_3_d02_curated_coords_backfilled_and_unverified_blocked():
+    """D02: all 11 recommended BJ/SH picks & 53 verified places carry provenanced coords; uncertain ones stay unverified."""
+    docs = {doc['city']: {p['id']: p for p in doc['places']} for doc in validate.validate()[0]}
+    app_places = {
+        p['id']: p
+        for p in json.loads(generate.LAYOUT.app_path.read_text(encoding='utf-8'))['places']
+    }
+
+    recommended_11 = (
+        ('beijing', 'pl_bj_beihai'),
+        ('beijing', 'pl_bj_qianmen'),
+        ('beijing', 'pl_bj_tiantan'),
+        ('beijing', 'pl_bj_yiheyuan'),
+        ('shanghai', 'pl_sh_dangdai_yishu'),
+        ('shanghai', 'pl_sh_long_meishuguan'),
+        ('shanghai', 'pl_sh_moganshan_chuangyi'),
+        ('shanghai', 'pl_sh_pudong_meishuguan'),
+        ('shanghai', 'pl_sh_qibao'),
+        ('shanghai', 'pl_sh_tianzifang'),
+        ('shanghai', 'pl_sh_waitan'),
+    )
+    for city, pid in recommended_11:
+        entry = docs[city][pid]
+        assert entry['location'] is not None, f'recommended place {pid} must have verified coords'
+        assert entry['location']['coord_source'], f'{pid} missing coord_source'
+        assert entry['location']['verified_at'] == '2026-12-28', f'{pid} missing verified_at'
+        assert placelib.coord_status(entry) == 'verified'
+        assert placelib.can_generate_exact_taxi_destination(entry) is True
+        assert app_places[pid]['lat'] == entry['location']['gcj02']['lat']
+        assert app_places[pid]['lng'] == entry['location']['gcj02']['lng']
+
+    # All 25 Shanghai attractions and 3 GZ/CD/CQ restaurants have verified coordinates.
+    assert all(
+        p['location'] is not None
+        for p in docs['shanghai'].values()
+        if p['category'] == 'attraction'
+    )
+    for city, pid in (
+        ('guangzhou', 'pl_gz_patina_zhujiangdong'),
+        ('chengdu', 'pl_cd_mixun_chashi'),
+        ('chongqing', 'pl_cq_niccolo_kitchen_cq'),
+        ('shenzhen', 'pl_sz_mixc_world_sz_shops'),
+    ):
+        entry = docs[city][pid]
+        assert entry['location'] is not None and entry['location']['coord_source'] and entry['location']['verified_at']
+
+    # Uncertain entries must stay explicitly unverified (never fabricated) and block exact taxi destinations.
+    for pid in ('pl_bj_badachu', 'pl_bj_huanghuacheng'):
+        entry = docs['beijing'][pid]
+        assert entry['location'] is None
+        assert placelib.coord_status(entry) == 'unverified'
+        assert placelib.can_generate_exact_taxi_destination(entry) is False
+        assert app_places[pid]['lat'] is None and app_places[pid]['lng'] is None
+

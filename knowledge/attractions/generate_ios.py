@@ -21,6 +21,8 @@ SWIFT = ROOT / 'ios/Modules/CJShell/Sources/CJLioUser/LioAttractionBookingRules.
 MODEL = ROOT / 'ios/Modules/CJShell/Sources/CJLioUser/LioAttractionBooking.swift'
 # Server copy for Lio's fact tool (#1826): byte-identical to SOURCE, read by cj_fact.attraction.
 SERVER_COPY = ROOT / 'backend/fact/cj_fact/attraction_booking_rules.v1.json'
+# Android offline bundle copy (tf105d/sights.json): compact JSON generated strictly from SOURCE.
+ANDROID_COPY = ROOT / 'android/app/src/main/assets/tf105d/sights.json'
 VERSION = 'attraction-booking-rules.1'
 
 REQUIREMENTS = {'required': 'required', 'booking_or_on_site': 'bookingOrOnSite',
@@ -177,6 +179,11 @@ def render(doc):
     return head + '\n\n'.join(_rule(rule) for rule in doc['rules']) + '\n    ]\n}\n'
 
 
+def render_android(doc):
+    """Compact UTF-8 JSON for Android's bundled tf105d/sights.json (exact semantic parity with SOURCE)."""
+    return json.dumps(doc, ensure_ascii=False, separators=(',', ':'))
+
+
 def app_review_days():
     match = re.search(r'static let reviewDays = (\d+)', MODEL.read_text(encoding='utf-8'))
     _require(match is not None, 'reviewDays constant not found in LioAttractionBooking.swift')
@@ -187,6 +194,7 @@ def main(argv):
     doc = load()
     _require(doc['review_days'] == app_review_days(), 'review_days differs from the App reviewDays constant')
     text = render(doc)
+    android_text = render_android(doc)
     raw = SOURCE.read_bytes()
     if '--check' in argv:
         failed = False
@@ -196,13 +204,23 @@ def main(argv):
         if not SERVER_COPY.is_file() or SERVER_COPY.read_bytes() != raw:
             print(f'{SERVER_COPY.relative_to(ROOT)} is out of date; run knowledge/attractions/generate_ios.py', file=sys.stderr)
             failed = True
+        if not ANDROID_COPY.is_file() or ANDROID_COPY.read_text(encoding='utf-8').strip() != android_text:
+            print(f'{ANDROID_COPY.relative_to(ROOT)} is out of date; run knowledge/attractions/generate_ios.py', file=sys.stderr)
+            failed = True
         if failed:
             return 1
-        print(f'OK: {len(doc["rules"])} rules match {SWIFT.relative_to(ROOT)} and {SERVER_COPY.relative_to(ROOT)}')
+        print(
+            f'OK: {len(doc["rules"])} rules match {SWIFT.relative_to(ROOT)}, '
+            f'{SERVER_COPY.relative_to(ROOT)}, and {ANDROID_COPY.relative_to(ROOT)}'
+        )
         return 0
     SWIFT.write_text(text, encoding='utf-8')
     SERVER_COPY.write_bytes(raw)
-    print(f'wrote {len(doc["rules"])} rules to {SWIFT.relative_to(ROOT)} and {SERVER_COPY.relative_to(ROOT)}')
+    ANDROID_COPY.write_text(android_text, encoding='utf-8')
+    print(
+        f'wrote {len(doc["rules"])} rules to {SWIFT.relative_to(ROOT)}, '
+        f'{SERVER_COPY.relative_to(ROOT)}, and {ANDROID_COPY.relative_to(ROOT)}'
+    )
     return 0
 
 

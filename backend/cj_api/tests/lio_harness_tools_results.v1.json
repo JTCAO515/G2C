@@ -152,7 +152,7 @@
   {
    "id": "weather.ok",
    "ok": true,
-   "content": "{\"results\":[{\"index\":0,\"name\":\"weather\",\"result\":{\"dates\":{\"end\":\"2026-12-11\",\"start\":\"2026-12-10\"},\"forecasts\":[{\"date\":\"2026-12-10\",\"dayweather\":\"小雨\"}],\"note\":\"This is a forecast. Conditions may change.\",\"report_time\":\"2026-12-09 07:30:00\",\"source\":{\"observed_at\":\"2026-12-09T08:00:00+08:00\",\"title\":\"Amap Weather\",\"url\":null}},\"tool\":\"weather\"}]}",
+   "content": "{\"results\":[{\"index\":0,\"name\":\"weather\",\"result\":{\"coverage\":{\"complete\":false,\"missing_dates\":[\"2026-12-11\"],\"missing_days\":1,\"observed_days\":1,\"requested_days\":2,\"stale_dates\":[],\"stale_days\":0},\"dates\":{\"end\":\"2026-12-11\",\"start\":\"2026-12-10\"},\"day_coverage\":[{\"date\":\"2026-12-10\",\"status\":\"observed\"},{\"date\":\"2026-12-11\",\"status\":\"missing\"}],\"fetched_at\":\"2026-12-09T08:00:00+08:00\",\"forecasts\":[{\"date\":\"2026-12-10\",\"dayweather\":\"小雨\"}],\"note\":\"This is a forecast. Conditions may change. Covered 1 of 2 requested days; missing 1 day (2026-12-11). Do not treat this as full coverage.\",\"report_time\":\"2026-12-09 07:30:00\",\"reported_at\":\"2026-12-09 07:30:00\",\"source\":{\"observed_at\":\"2026-12-09T08:00:00+08:00\",\"title\":\"Amap Weather\",\"url\":null},\"status\":\"partial\"},\"tool\":\"weather\"}]}",
    "sources": [
     {
      "key": "tool.0.0",
@@ -443,7 +443,7 @@
   {
    "id": "weather.empty",
    "ok": true,
-   "content": "{\"next_step\":\"Nothing matched this call of weather. A forecast covers only the next few days; ask for dates within them, or say no forecast is out yet.\",\"results\":[{\"index\":0,\"name\":\"weather\",\"result\":{\"dates\":{\"end\":\"2026-12-11\",\"start\":\"2026-12-10\"},\"forecasts\":[],\"note\":\"A forecast is not available for the requested dates.\",\"report_time\":\"2026-12-09 07:30:00\",\"source\":{\"observed_at\":\"2026-12-09T08:00:00+08:00\",\"title\":\"Amap Weather\",\"url\":null}},\"tool\":\"weather\"}]}",
+   "content": "{\"next_step\":\"Nothing matched this call of weather. A forecast covers only the next few days; ask for dates within them, or say no forecast is out yet.\",\"results\":[{\"index\":0,\"name\":\"weather\",\"result\":{\"coverage\":{\"complete\":false,\"missing_dates\":[\"2026-12-10\",\"2026-12-11\"],\"missing_days\":2,\"observed_days\":0,\"requested_days\":2,\"stale_dates\":[],\"stale_days\":0},\"dates\":{\"end\":\"2026-12-11\",\"start\":\"2026-12-10\"},\"day_coverage\":[{\"date\":\"2026-12-10\",\"status\":\"missing\"},{\"date\":\"2026-12-11\",\"status\":\"missing\"}],\"fetched_at\":\"2026-12-09T08:00:00+08:00\",\"forecasts\":[],\"note\":\"A forecast is not available for the requested dates.\",\"report_time\":\"2026-12-09 07:30:00\",\"reported_at\":\"2026-12-09 07:30:00\",\"source\":{\"observed_at\":\"2026-12-09T08:00:00+08:00\",\"title\":\"Amap Weather\",\"url\":null},\"status\":\"unknown\"},\"tool\":\"weather\"}]}",
    "sources": [
     {
      "key": "tool.0.0",

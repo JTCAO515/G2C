@@ -2518,7 +2518,18 @@
       "intro_short_en": "Stroll between fashion, design shops and cafés along the pedestrian lanes.",
       "intro_long_zh": "适合沿步行店街逛潮流服饰、设计商品和咖啡馆。按中文店名在深南大道与沙河西路交汇处定位。",
       "intro_long_en": "Stroll between fashion, design shops and cafés along the pedestrian lanes. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.54204,
+          "lng": 113.956118
+        },
+        "amap_id": null,
+        "amap_name": "深圳万象天地",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "wikidata:Q134543536 (wgs84->gcj02)",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",

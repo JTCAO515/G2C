@@ -32,7 +32,10 @@ internal class Dish(
 
 internal class Translation(val original: String, val translated: String)
 
-internal fun freshRule(checked: LocalDate, now: LocalDate) = !now.isBefore(checked) && now < checked.plusDays(30)
+internal const val DEFAULT_REVIEW_DAYS = 30L
+
+internal fun freshRule(checked: LocalDate, now: LocalDate, reviewDays: Long = DEFAULT_REVIEW_DAYS) =
+    reviewDays > 0 && !now.isBefore(checked) && now < checked.plusDays(reviewDays)
 
 internal val cityNames = linkedMapOf(
     "beijing" to "北京", "shanghai" to "上海", "guangzhou" to "广州", "shenzhen" to "深圳",
@@ -66,11 +69,18 @@ internal class MenuOrder(private val lines: Map<Dish, Int> = emptyMap()) {
 /** Local release preview in China time. Never schedule or claim inventory. */
 internal class ReleasePreview(val day: LocalDate, val time: LocalTime?, val checkAt: LocalDateTime)
 
-internal fun releasePreview(checked: LocalDate, visit: LocalDate, window: Long, time: LocalTime?, now: LocalDateTime): ReleasePreview? {
-    if (visit < now.toLocalDate() || !freshRule(checked, now.toLocalDate())) return null
+internal fun releasePreview(
+    checked: LocalDate,
+    visit: LocalDate,
+    window: Long,
+    time: LocalTime?,
+    now: LocalDateTime,
+    reviewDays: Long = DEFAULT_REVIEW_DAYS,
+): ReleasePreview? {
+    if (visit < now.toLocalDate() || !freshRule(checked, now.toLocalDate(), reviewDays)) return null
     val day = visit.minusDays(window)
     val check = time?.let { day.atTime(it).minusMinutes(10) } ?: day.atTime(9, 0)
-    if (!freshRule(checked, check.toLocalDate()) && check > now) return null
+    if (!freshRule(checked, check.toLocalDate(), reviewDays) && check > now) return null
     return ReleasePreview(day, time, check)
 }
 

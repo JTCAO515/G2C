@@ -10,7 +10,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import generate_i18n  # noqa: E402
 
-FROZEN_BASE_SHA256 = '7308b34ee6d3605841141ccaf73a48642c86b0fb1ec807d62b3ccf988ce4c159'
+FROZEN_BASE_SHA256 = '8192197a9b181aabc0c2010c5d0c75bdab77b98092525b15568e376bb34c5438'
 TARGET_MAX_BYTES = 200 * 1024
 EXPECTED_GENERATED_ON = '2026-12-22'
 EXPECTED_TOTAL_PLACES = 474

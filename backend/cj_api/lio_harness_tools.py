@@ -298,6 +298,71 @@ def _fact_content(content):
     return out
 
 
+def _project_weather(data, public, chinese, arguments):
+    """Project weather evidence with per-day `observed / missing / stale` coverage and separated timestamps."""
+    from cj_fact.live_source import evaluate_weather_coverage
+    dates = json.loads(arguments)['dates']
+    raw_report_time = data.get('reported_at') if 'reported_at' in data else data.get('provider_reporttime')
+    fetched_at = data.get('fetched_at') or data.get('retrieved_at')
+    cal_tz = data.get('calendar_timezone') or 'Asia/Shanghai'
+    evaluated = evaluate_weather_coverage(
+        dates['start'],
+        dates['end'],
+        data['forecasts'],
+        provider_reporttime=raw_report_time,
+        fetched_at=fetched_at,
+        calendar_timezone=cal_tz,
+    )
+    cov = evaluated['coverage']
+    status = evaluated['status']
+    reported_at = evaluated['reported_at']
+    if not data['forecasts']:
+        note = ('目前没有所问日期的预报。' if chinese
+                else 'A forecast is not available for the requested dates.')
+    elif status == 'partial':
+        covered = cov['observed_days'] + cov['stale_days']
+        missing_days = cov['missing_days']
+        missing_dates = cov['missing_dates']
+        if chinese:
+            missing_str = '、'.join(missing_dates)
+            note = (
+                f'这是预报，实际天气可能变化。请求 {cov["requested_days"]} 天仅覆盖 {covered} 天，'
+                f'缺失 {missing_days} 天（{missing_str}），请勿将其视为全覆盖预报。'
+            )
+            if cov['stale_days'] > 0:
+                note += f'其中 {cov["stale_days"]} 天预报数据已过时（stale），请以最新官方预报为准。'
+        else:
+            missing_str = ', '.join(missing_dates)
+            plural = 'day' if missing_days == 1 else 'days'
+            note = (
+                f'This is a forecast. Conditions may change. Covered {covered} of '
+                f'{cov["requested_days"]} requested days; missing {missing_days} {plural} ({missing_str}). '
+                'Do not treat this as full coverage.'
+            )
+            if cov['stale_days'] > 0:
+                note += f' {cov["stale_days"]} covered day(s) are stale; verify with a fresh official forecast.'
+    elif status == 'stale':
+        note = (
+            '这是已过时（stale）的预报数据，供应商报告时间缺失、超过 24 小时或目标日期已过去，请以最新官方预报为准。'
+            if chinese
+            else 'This forecast data is stale (supplier report time is missing, over 24 hours old, or covers a past date). Confirm with a fresh official forecast.'
+        )
+    else:
+        note = '这是预报，实际天气可能变化。' if chinese else 'This is a forecast. Conditions may change.'
+    return dict(
+        forecasts=data['forecasts'],
+        status=status,
+        report_time=reported_at,
+        reported_at=reported_at,
+        fetched_at=evaluated['fetched_at'],
+        dates=dates,
+        day_coverage=evaluated['day_coverage'],
+        coverage=cov,
+        note=note,
+        source=public,
+    )
+
+
 def _project(key, name, data, arguments, chinese):
     """What the model reads and the sources the traveler sees, as RealTools.answer shapes them."""
     from urllib.parse import urlencode
@@ -342,7 +407,10 @@ def _project(key, name, data, arguments, chinese):
                           observed_at=received['iso8601'] if received is not None else None)
     elif data['source_url']:
         title = {'weather': ('高德天气', 'Amap Weather'), 'fact': ('国家移民管理局', 'National Immigration Administration')}[name]
+        observed_at = (data.get('fetched_at') or data.get('retrieved_at')) if name == 'weather' else data['retrieved_at']
         public = dict(title=title[0] if chinese else title[1], url=data['source_url'] if name == 'fact' else None,
-                      observed_at=data['retrieved_at'])
+                      observed_at=observed_at)
     sources = () if public is None else (Source(key, public['title'], public['url'], public['observed_at']),)
+    if name == 'weather':
+        return _project_weather(data, public, chinese, arguments), sources
     return _lio_tool_result(name, data, public, chinese, arguments), sources
