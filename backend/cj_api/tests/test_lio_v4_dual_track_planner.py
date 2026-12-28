@@ -547,7 +547,9 @@ class Tier1CatalogAndSolverTests(unittest.TestCase):
                 )
                 self.assertTrue(res.verified, msg=res.violations)
                 assert res.rendered is not None
-                self.assertIn('pace=relaxed', res.rendered.body_markdown)
+                from cj_api.lio_v4_geo import _PACE_LABELS
+                self.assertIn(_PACE_LABELS[loc]['relaxed'], res.rendered.body_markdown)
+                self.assertNotIn('pace=', res.rendered.body_markdown)
                 for ent in res.verified_entities:
                     self.assertTrue(ent.belongs_to_city('CN_440100'))
                 for surface in res.rendered.all_rendered_text_surfaces():

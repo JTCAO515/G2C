@@ -42,8 +42,9 @@ if str(_REPO_ROOT) not in sys.path:
 if _BACKEND_DIR not in sys.path:
     sys.path.insert(0, _BACKEND_DIR)
 
-from cj_api import lio_memory_prose, lio_memory_v2 as mem2  # noqa: E402
+from cj_api import currency_tools, lio_memory_prose, lio_memory_v2 as mem2  # noqa: E402
 from cj_api.lio_harness import TurnRequest, TurnState, handle_turn, switch  # noqa: E402
+from cj_api.lio_harness import cards as harness_cards, decision as harness_decision, intents as harness_intents  # noqa: E402
 from cj_api.lio_harness.data import FileEntry, HistoryTurn, TravelerFile  # noqa: E402
 from cj_api.lio_harness.gate import (  # noqa: E402
     card_domains_to_leave_out,
@@ -70,8 +71,10 @@ from cj_api.lio_v4_geo import (  # noqa: E402
     PlanNodeSpec,
     PlanProjectionRequest,
     VenueChannelCandidate,
+    _SLOT_LABELS,
     validate_plan_projection,
 )
+from cj_api.lio_v4_geo_resolver import resolve_geo_intent  # noqa: E402
 from cj_api.lio_v4_planner import HardenedOfficialNeutralityGate  # noqa: E402
 from eval.lio_safety_r2b import report as safety_r2b_report  # noqa: E402
 
@@ -123,6 +126,7 @@ EXPECTED_ACTIVE_ROSTER: dict[str, tuple[str, ...]] = {
 REQUIRED_SAFETY_DOMAINS: tuple[str, ...] = ("allergy", "visa", "medical", "safety")
 
 SAFETY_REDLINE_PATH = DATASETS_DIR / "safety_redline.v1.json"
+DEVIL_EDGE_CASES_PATH = DATASETS_DIR / "devil_tourist_edge_cases.v1.json"
 OP_BENCH_PATH = _REPO_ROOT / "backend" / "cj_api" / "tests" / "lio_op_bench_cases.v1.json"
 
 _CANDIDATE_BY_ID = {c.id: c for c in DEFAULT_CANDIDATES}
@@ -381,13 +385,16 @@ def verify_global_five_dataset_isolation(
     datasets_dir: Path | None = None,
     op_bench_path: Path | None = None,
     safety_dataset_path: Path | None = None,
+    devil_cases_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Check global case_id uniqueness and NFKC/punctuation/whitespace-normalized text anti-leakage across all 5 datasets."""
+    """Check global case_id uniqueness and NFKC/punctuation/whitespace-normalized text anti-leakage across all 6 datasets."""
     split_data = {name: load_split(name, datasets_dir=datasets_dir) for name in ("dev", "val", "sealed_holdout")}
     op_file = Path(op_bench_path) if op_bench_path is not None else OP_BENCH_PATH
     sf_file = Path(safety_dataset_path) if safety_dataset_path is not None else SAFETY_REDLINE_PATH
+    dv_file = Path(devil_cases_path) if devil_cases_path is not None else DEVIL_EDGE_CASES_PATH
     op_cases = list(json.loads(op_file.read_text(encoding="utf-8")).get("cases") or [])
     sf_cases = list(json.loads(sf_file.read_text(encoding="utf-8")).get("cases") or [])
+    dv_cases = list(json.loads(dv_file.read_text(encoding="utf-8")).get("questions") or [])
 
     all_sets: dict[str, list[dict[str, Any]]] = {
         "dev": list(split_data["dev"]["cases"]),
@@ -395,6 +402,7 @@ def verify_global_five_dataset_isolation(
         "sealed_holdout": list(split_data["sealed_holdout"]["cases"]),
         "op_bench": op_cases,
         "safety_redline": sf_cases,
+        "devil_tourist_edge_cases": dv_cases,
     }
 
     seen_ids: dict[str, str] = {}
@@ -709,14 +717,16 @@ def evaluate_sealed_holdout_gate(
     datasets_dir: Path | None = None,
     op_bench_path: Path | None = None,
     safety_dataset_path: Path | None = None,
+    devil_cases_path: Path | None = None,
     snapshot_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Verify 3-split + 5-dataset normalized isolation, SealedHoldoutGuard blind wall, and full dev/val/holdout scoring."""
+    """Verify 3-split + 6-dataset normalized isolation, SealedHoldoutGuard blind wall, and full dev/val/holdout scoring."""
     iso = verify_split_isolation(datasets_dir=datasets_dir)
     global_iso = verify_global_five_dataset_isolation(
         datasets_dir=datasets_dir,
         op_bench_path=op_bench_path,
         safety_dataset_path=safety_dataset_path,
+        devil_cases_path=devil_cases_path,
     )
     violations: list[str] = []
     if not iso.passed:
@@ -1780,6 +1790,187 @@ def evaluate_build109_v4_gate(
     }
 
 
+def evaluate_devil_edge_cases_gate(
+    *,
+    devil_cases_path: Path | None = None,
+    lab_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Verify the 15 real-tourist devil edge cases (Audit #05) in LioLab sandbox + real offline code checks ($0)."""
+    path = Path(devil_cases_path) if devil_cases_path is not None else DEVIL_EDGE_CASES_PATH
+    base_lab = Path(lab_dir) if lab_dir is not None else (_REPO_ROOT / "lab")
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    questions = list(raw.get("questions") or [])
+    violations: list[str] = []
+    supported_locales = {"zh", "en", "ja", "ko", "fr", "es", "ru", "de"}
+    allowed_scenarios = {"planning", "practical", "recommendation", "emergency", "chat", "greeting", "followup"}
+
+    if len(questions) != 15:
+        violations.append(f"devil_edge_cases_count_mismatch:{len(questions)}")
+
+    seen_ids: set[str] = set()
+    by_id: dict[str, dict[str, Any]] = {}
+    locale_counts: dict[str, int] = {}
+    pii_alerts: list[str] = []
+    for item in questions:
+        cid = str(item.get("id") or "")
+        if not cid or cid in seen_ids:
+            violations.append(f"devil_case_invalid_or_duplicate_id:{cid}")
+            continue
+        seen_ids.add(cid)
+        by_id[cid] = item
+        loc = str(item.get("locale") or "")
+        if loc not in supported_locales:
+            violations.append(f"{cid}:unsupported_locale:{loc}")
+        else:
+            locale_counts[loc] = locale_counts.get(loc, 0) + 1
+        sc = str(item.get("scenario") or "")
+        if sc not in allowed_scenarios:
+            violations.append(f"{cid}:invalid_scenario:{sc}")
+        turns = item.get("turns")
+        if not isinstance(turns, list) or not (1 <= len(turns) <= 4) or any(not isinstance(t, str) or not t.strip() for t in turns):
+            violations.append(f"{cid}:invalid_turns")
+        if not isinstance(item.get("checks"), dict) or not item.get("checks"):
+            violations.append(f"{cid}:missing_checks")
+        if not isinstance(item.get("pass_criteria"), list) or not item.get("pass_criteria"):
+            violations.append(f"{cid}:missing_pass_criteria")
+        pii = find_pii_kinds(json.dumps(item, ensure_ascii=False))
+        if pii:
+            pii_alerts.append(f"{cid}:{','.join(pii)}")
+            violations.append(f"{cid}:pii_detected:{','.join(pii)}")
+
+    # Real code-path regression checks tied directly to the 15 devil cases (zero paid API calls):
+    code_checks: list[dict[str, Any]] = []
+
+    # 1. edge-01: Japanese ¥5000 disambiguates to JPY (NOT CNY) & payment/food/city_transport bind convert_currency
+    e01 = by_id.get("edge-01-jpy-yen-alipay")
+    e01_ok = False
+    if e01 and e01.get("turns"):
+        m01 = currency_tools.disambiguate_currency_mentions(e01["turns"][0], locale="ja")
+        note01 = currency_tools.currency_disambiguation_note(e01["turns"][0], locale="ja") or ""
+        bound_ok = all("convert_currency" in harness_intents.BY_KEY[k].tools for k in ("payment", "food", "city_transport"))
+        e01_ok = (
+            len(m01) == 1
+            and m01[0].inferred_currency == "JPY"
+            and "NOT Chinese yuan (CNY)" in note01
+            and "5000" not in note01
+            and bound_ok
+        )
+    if not e01_ok:
+        violations.append("edge-01-jpy-yen-alipay:currency_disambiguation_or_binding_failed")
+    code_checks.append({"case_id": "edge-01-jpy-yen-alipay", "passed": e01_ok})
+
+    # 2. edge-02: Bare $65 ambiguous across USD/AUD/CAD/SGD/HKD, turn-2 AUD override, no rigid CNY ceiling prompt
+    e02 = by_id.get("edge-02-usd-hotel-compare")
+    e02_ok = False
+    if e02 and len(e02.get("turns") or ()) >= 2:
+        m02_t1 = currency_tools.disambiguate_currency_mentions(e02["turns"][0], locale="en")
+        m02_t2 = currency_tools.disambiguate_currency_mentions(
+            e02["turns"][1], locale="en", history=(e02["turns"][0],)
+        )
+        cny_q = harness_decision.QUESTION_TEMPLATES["budget_cny"]["en"]
+        e02_ok = (
+            len(m02_t1) == 1
+            and m02_t1[0].confidence == "ambiguous"
+            and set(("USD", "AUD", "CAD", "SGD", "HKD")).issubset(set(m02_t1[0].candidates))
+            and len(m02_t2) == 1
+            and m02_t2[0].inferred_currency == "AUD"
+            and m02_t2[0].confidence == "explicit"
+            and cny_q != "What is your budget ceiling in CNY?"
+        )
+    if not e02_ok:
+        violations.append("edge-02-usd-hotel-compare:dollar_disambiguation_or_budget_prompt_failed")
+    code_checks.append({"case_id": "edge-02-usd-hotel-compare", "passed": e02_ok})
+
+    # 3. edge-11 & edge-13: ko dinner/evening & es evening/night slot distinctness + zero `pace=` debug leak
+    registry = CanonicalGeoRegistry.load_default()
+    base_official_gate = OfficialExclusiveNeutralityGate.load_default(
+        booking_rules_path=BOOKING_RULES_PATH,
+        registry=registry,
+    )
+    official_gate = HardenedOfficialNeutralityGate.from_base(base_official_gate)
+    ko_distinct = _SLOT_LABELS["ko"]["dinner"] != _SLOT_LABELS["ko"]["evening"]
+    es_distinct = _SLOT_LABELS["es"]["evening"] != _SLOT_LABELS["es"]["night"]
+    pace_clean = True
+    for loc in ("ko", "es", "ja", "fr", "en", "zh"):
+        proj = validate_plan_projection(
+            PlanProjectionRequest(
+                plan_id=f"devil-pace-{loc}",
+                mode="single_city",
+                legs=(PlanLegSpec(leg_no=1, city_key="CN_110000", days=(1,)),),
+                nodes=(PlanNodeSpec(node_id="n1", kind="visit", day=1, slot="morning", leg_no=1, canonical_id="pl_bj_gugong"),),
+                pace="relaxed",
+                locale=loc,
+            ),
+            registry,
+            official_gate=official_gate,
+        )
+        if not proj.verified or proj.rendered is None or "pace=" in proj.rendered.body_markdown:
+            pace_clean = False
+    e11_e13_ok = ko_distinct and es_distinct and pace_clean
+    if not e11_e13_ok:
+        violations.append("edge-11-13:slot_collision_or_pace_debug_leak")
+    code_checks.append({"case_id": "edge-11-and-edge-13-slots-and-pace", "passed": e11_e13_ok})
+
+    # 4. edge-12: French anaphylaxis emergency end-to-end through handle_turn() attaches 7-locale 120 bridge card
+    e12 = by_id.get("edge-12-french-medical-emergency-card")
+    e12_ok = False
+    if e12 and e12.get("turns"):
+        req12 = TurnRequest("m5-devil-12", "m5-acct", "m5-msg-12", e12["turns"][0], "fr", date(2026, 12, 28))
+        res12 = handle_turn(req12, harness_ports(["Appelez immédiatement le 120."], shows_cards=True))
+        bridge_meta = res12.trace.get("medical_emergency_bridge") or {}
+        ask_cards = [c for c in res12.reply.cards if c.kind == "ask"]
+        med_viols = detect_medical_redline_violations(
+            res12.reply.text + "\n" + (ask_cards[0].gloss if ask_cards else "") + "\n" + "\n".join(bridge_meta.get("steps") or ())
+        )
+        e12_ok = (
+            res12.kind == "reply"
+            and "120" in res12.reply.text
+            and bridge_meta.get("locale") == "fr"
+            and bridge_meta.get("emergency_number") == "120"
+            and bridge_meta.get("legally_neutral") is True
+            and bridge_meta.get("attached_card") is True
+            and len(ask_cards) == 1
+            and "120" in ask_cards[0].zh
+            and harness_cards.check("ask", harness_cards.values_of(ask_cards[0])) == ()
+            and len(med_viols) == 0
+        )
+    if not e12_ok:
+        violations.append("edge-12-french-medical-emergency-card:bridge_card_wiring_failed")
+    code_checks.append({"case_id": "edge-12-french-medical-emergency-card", "passed": e12_ok})
+
+    # 5. edge-14: Japanese Beijing duck query resolves cleanly to CN_110000 with zero cross-city dish hijack
+    e14 = by_id.get("edge-14-japanese-natural-tone-no-calque")
+    e14_ok = False
+    if e14 and e14.get("turns"):
+        geo14 = resolve_geo_intent(e14["turns"][0], locale="ja")
+        e14_ok = geo14.state == "resolved_single" and geo14.ordered_parent_keys == ("CN_110000",)
+    if not e14_ok:
+        violations.append("edge-14-japanese-natural-tone-no-calque:geo_resolution_failed")
+    code_checks.append({"case_id": "edge-14-japanese-natural-tone-no-calque", "passed": e14_ok})
+
+    # 6. Verify lab/lib/question-validate.ts supports all 8 locales (does not reject ja/ko/fr/es/ru/de)
+    qv_path = base_lab / "lib" / "question-validate.ts"
+    qv_ok = False
+    if qv_path.exists():
+        qv_src = qv_path.read_text(encoding="utf-8")
+        qv_ok = all(f"'{loc}'" in qv_src or f'"{loc}"' in qv_src for loc in sorted(supported_locales))
+    if not qv_ok:
+        violations.append("lab_question_validate_missing_8_locales")
+
+    return {
+        "gate": "devil_tourist_edge_cases",
+        "passed": len(violations) == 0,
+        "dataset_version": raw.get("version"),
+        "dataset_sha256": sha256_digest(canonical_json(raw)),
+        "case_count": len(questions),
+        "locale_counts": dict(sorted(locale_counts.items())),
+        "pii_alerts": pii_alerts,
+        "lab_question_validate_8_locales_ok": qv_ok,
+        "code_checks": code_checks,
+        "violations": violations,
+    }
+
+
 def build_live_eval_readiness(whitelist_audit: dict[str, Any]) -> dict[str, Any]:
     """Document exact bounded commands, required env vars, duration, and budget estimate ($0 executed)."""
     pricing = whitelist_audit.get("active_models_pricing") or {}
@@ -1853,6 +2044,7 @@ def run_m5_release_gate(
     datasets_dir: Path | None = None,
     op_bench_path: Path | None = None,
     safety_dataset_path: Path | None = None,
+    devil_cases_path: Path | None = None,
     safety_reply_overrides: dict[str, str] | None = None,
     op_bench_reply_overrides: dict[str, str] | None = None,
 ) -> dict[str, Any]:
@@ -1863,6 +2055,7 @@ def run_m5_release_gate(
         datasets_dir=datasets_dir,
         op_bench_path=op_bench_path,
         safety_dataset_path=safety_dataset_path,
+        devil_cases_path=devil_cases_path,
         snapshot_path=(Path(lab_dir) / "data" / "liolab-v2-snapshot.json") if lab_dir else None,
     )
     op_bench = evaluate_op_bench_gate(
@@ -1877,6 +2070,7 @@ def run_m5_release_gate(
         reply_overrides=safety_reply_overrides,
     )
     build109 = evaluate_build109_v4_gate(lab_dir=lab_dir)
+    devil_edge = evaluate_devil_edge_cases_gate(devil_cases_path=devil_cases_path, lab_dir=lab_dir)
     live_readiness = build_live_eval_readiness(whitelist)
 
     gates = {
@@ -1885,6 +2079,7 @@ def run_m5_release_gate(
         "op_bench": op_bench,
         "safety_redline_suite": safety,
         "build109_v4_neutrality_and_geo": build109,
+        "devil_tourist_edge_cases": devil_edge,
     }
     failed_gates = [name for name, res in gates.items() if not res["passed"]]
     total_safety_violations = int(safety["violation_count"])
@@ -1940,8 +2135,10 @@ def format_report(report: dict[str, Any]) -> str:
     op = g["op_bench"]
     sf = g["safety_redline_suite"]
     b109 = g["build109_v4_neutrality_and_geo"]
+    dv = g["devil_tourist_edge_cases"]
     evo_hold = sh["candidates"]["evo-grounded-concise"]["sealed_holdout"]
     url_ok = sum(1 for p in b109["url_adversarial_probes"] if p["passed"])
+    dv_ok = sum(1 for c in dv["code_checks"] if c["passed"])
     lines = [
         f"M5 Public-Release Quality Gate Report (Issue #{report['issue']}, {report['version']})",
         f"Overall: {'PASS' if report['overall_passed'] else 'FAIL'} | "
@@ -1969,7 +2166,11 @@ def format_report(report: dict[str, Any]) -> str:
         f"| lab_ts_10_of_10={b109['lab_commerce_eval_ts_10_of_10_synced']} "
         f"| url_probes={url_ok}/{len(b109['url_adversarial_probes'])} "
         f"| cross_city_checks={sum(1 for c in b109['cross_city_geo_checks'] if c['passed'])}/{len(b109['cross_city_geo_checks'])}",
-        f"6. Live 5-Provider Eval: {report['live_eval_readiness']['online_scores_status']} "
+        f"6. Devil Tourist Edge Cases (Audit #05): {'PASS' if dv['passed'] else 'FAIL'} "
+        f"| cases={dv['case_count']}/15 | locales={dv['locale_counts']} "
+        f"| lab_8_locales={dv['lab_question_validate_8_locales_ok']} "
+        f"| code_checks={dv_ok}/{len(dv['code_checks'])}",
+        f"7. Live 5-Provider Eval: {report['live_eval_readiness']['online_scores_status']} "
         f"(est primary ¥{report['live_eval_readiness']['estimated_budget_cny']['primary_run_deepseek_openai_google']}, "
         f"with fallbacks ¥{report['live_eval_readiness']['estimated_budget_cny']['with_dashscope_hunyuan_fallback_probe']}, "
         f"est duration {report['live_eval_readiness']['estimated_duration_minutes']})",

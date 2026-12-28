@@ -84,17 +84,18 @@ INTENTS = (
         r'\bhow (?:do|can|should) (?:i|we) get (?:to|from|there|around|back|a (?:taxi|cab|ride))\b',
         r'\b(?:metro|subway|taxi|cab|didi|bus|directions)\b|\bdriver\b(?![’\']s licen)|\bget(?:ting)? around\b',
         r'\b(?:from|to) (?:the |[A-Z]\w+ )?airport\b|\bfastest way (?:from|to)\b'),
-        tools=('place_search', 'place_detail', 'place_route', 'visitor_fact'), step_limit=4, contract='how_to_get_there'),
+        tools=('place_search', 'place_detail', 'place_route', 'visitor_fact', 'convert_currency'),
+        step_limit=4, contract='how_to_get_there'),
     Intent('payment', 'model', patterns=_p(
         r'支付宝|微信支付|付款|支付|现金|刷卡|信用卡|绑卡|换钱|取现',
         r'\b(?:alipay|wechat pay|pay(?:ing|ment)?|cash|credit card|debit card|bank card|atm|mastercard)\b',
         r'\b(?:link(?:ing)?|add(?:ing)?|bind(?:ing)?) (?:a|my|the) card\b'),
-        tools=('visitor_fact',), step_limit=2),
+        tools=('visitor_fact', 'convert_currency'), step_limit=2),
     Intent('food', 'model', patterns=_p(
         r'吃|餐厅|饭店|小吃|菜单|点菜|素食|清真|忌口|辣不辣|太辣|不辣|微辣',
         r'\b(?:eat|food|restaurants?|menu|breakfast|lunch|dinner|vegetarian|vegan|halal|spicy|dish(?:es)?)\b'),
         unless=_p(r'吃惊|吃力|吃亏'),
-        tools=('place_search', 'place_detail', 'visitor_fact'), step_limit=3),
+        tools=('place_search', 'place_detail', 'visitor_fact', 'convert_currency'), step_limit=3),
     Intent('weather', 'model', patterns=_p(
         r'天气|下雨|气温|冷不冷|热不热',
         r'\b(?:weather|rain(?:ing|y)?|temperature|forecast)\b',
@@ -146,7 +147,7 @@ TRIP_EDIT = Intent('trip_edit', 'model', tools=(EDIT_TRIP,), step_limit=3)
 # and leaves INTENTS / TABLE_VERSION / CLASSIFIABLE_KEYS unchanged).
 # - trip_compare_decide: city/hotel/restaurant comparison & choice (wired to decision.py + pick_choice).
 # - trip_draft_plan: confirmable ADR-0014 draft preview (no silent DB write, never claims saved).
-_TRIP_HARNESS_TOOLS = ('place_search', 'place_detail', 'place_route', 'weather', 'visitor_fact')
+_TRIP_HARNESS_TOOLS = ('place_search', 'place_detail', 'place_route', 'weather', 'visitor_fact', 'convert_currency')
 TRIP_COMPARE_DECIDE = Intent(
     'trip_compare_decide', 'model',
     pack='trip-plan',

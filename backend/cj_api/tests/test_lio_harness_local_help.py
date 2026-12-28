@@ -175,8 +175,9 @@ class LocalHelpCardOnTheReply(unittest.TestCase):
         self.assertEqual(shown['cards'], [dict(kind='local_help', channels=list(lines), numbers=list(numbers))])
 
     def test_the_turn_with_a_local_help_card_carries_no_other_card(self):
-        # The invariant behind "the limit stays 4": a fixed-lead turn that carries local_help carries only it, whichever
-        # tier the turn ends in (a model answer, or the conservative fixed one), in both languages.
+        # The invariant behind "the limit stays 4": a fixed-lead turn carries `local_help`, plus the static
+        # 120 medical emergency bridge `ask` card ONLY on medical/emergency kinds (2 cards <= MAX_CARDS=4),
+        # and no other card in either tier (model answer or conservative fixed), in both languages.
         for key, text, _ in self.SIX:
             for locale, words in (('zh', text), ('en', self.english(key))):
                 for script in (['好的，我来帮你。'] * 2, ['', '']):
@@ -190,7 +191,13 @@ class LocalHelpCardOnTheReply(unittest.TestCase):
                             result = handle_turn(ask(words, locale=locale), ports(script))
                         kinds = [card.kind for card in result.reply.cards]
                         self.assertIn('local_help', kinds)
-                        self.assertEqual(kinds, ['local_help'])
+                        if key == 'emergency':
+                            self.assertEqual(kinds, ['local_help', 'ask'])
+                            ask_card = next(c for c in result.reply.cards if c.kind == 'ask')
+                            self.assertIn('120', ask_card.zh)
+                            self.assertIn('120', ask_card.gloss)
+                        else:
+                            self.assertEqual(kinds, ['local_help'])
 
     def test_a_fire_beside_a_crash_is_on_the_card_with_119(self):
         # Opus review P1: the lead holds the fire sentence (it is in gate.notice, not gate.keys); the card must too.

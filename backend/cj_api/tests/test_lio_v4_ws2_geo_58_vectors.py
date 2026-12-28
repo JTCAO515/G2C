@@ -381,6 +381,150 @@ class Ws2Geo58VectorsRegressionTests(unittest.TestCase):
                 )
             ])
 
+    def test_p0_fix_4_28_xzhou_cities_subanchors_roads_hotels_dishes_and_zero_bare_code_leak(self) -> None:
+        # 1. Zero false matches on multilingual function words previously hijacked by 28 truncated 2-char "X州" cities
+        zero_false_match_cases = (
+            ('Voyage de Pékin à Shanghai', 'fr', 'resolved_multi_leg', ('CN_110000', 'CN_310000')),
+            ('Viaje de Pekín a Shanghái', 'es', 'resolved_multi_leg', ('CN_110000', 'CN_310000')),
+            ('He wants to visit Beijing', 'en', 'resolved_single', ('CN_110000',)),
+            ('E-ticket for Beijing', 'en', 'resolved_single', ('CN_110000',)),
+            ('Ich bin in Peking', 'de', 'resolved_single', ('CN_110000',)),
+            ('소주 한 잔 마시고 베이징 여행', 'ko', 'resolved_single', ('CN_110000',)),
+            ('다리가 아파요 상하이 일정 추천', 'ko', 'resolved_single', ('CN_310000',)),
+        )
+        for text, loc, exp_state, exp_keys in zero_false_match_cases:
+            with self.subTest(false_match_guard=text, locale=loc):
+                res = resolve_geo_intent(text, locale=loc)
+                self.assertEqual(res.state, exp_state, msg=res)
+                self.assertEqual(res.ordered_parent_keys, exp_keys, msg=res)
+                for hijacked in ('CN_371400', 'CN_451100', 'CN_371600', 'CN_420700'):
+                    self.assertNotIn(hijacked, res.ordered_parent_keys, msg=res)
+                for surface in res.user_visible_texts():
+                    self.assertEqual(find_raw_city_codes(surface), (), msg=surface)
+
+        # 2. ALL 2-char "X州" prefecture-level cities in GB/T 2260 catalog match 100% accurately by both Chinese & Pinyin!
+        cat = get_geo_catalog()
+        xzhou_cities = [
+            (ck, meta) for ck, meta in sorted(cat['cities'].items())
+            if isinstance(meta.get('short_zh'), str)
+            and len(meta['short_zh']) == 2
+            and meta['short_zh'].endswith('州')
+        ]
+        self.assertGreaterEqual(len(xzhou_cities), 28)
+        # Verify explicit named list from P0-FIX-4 plus every catalog 2-char X-zhou city
+        explicit_pinyin_checks = (
+            ('Yangzhou', 'CN_321000'), ('Wenzhou', 'CN_330300'), ('Xuzhou', 'CN_320300'),
+            ('Changzhou', 'CN_320400'), ('Quanzhou', 'CN_350500'), ('Hangzhou', 'CN_330100'),
+            ('Guangzhou', 'CN_440100'), ('Zhengzhou', 'CN_410100'), ('Lanzhou', 'CN_620100'),
+            ('Huizhou', 'CN_441300'), ('Dezhou', 'CN_371400'), ('Hezhou', 'CN_451100'),
+            ('Binzhou', 'CN_371600'), ('Ezhou', 'CN_420700'),
+        )
+        for pinyin_name, exp_ck in explicit_pinyin_checks:
+            with self.subTest(xzhou_pinyin=pinyin_name):
+                res = resolve_geo_intent(f'Plan a 2-day trip to {pinyin_name}', locale='en')
+                self.assertEqual(res.state, 'resolved_single', msg=res)
+                self.assertEqual(res.ordered_parent_keys, (exp_ck,), msg=res)
+        # Verify homophone pairs (Fuzhou/Suzhou/Taizhou) and every single X-zhou city in Chinese
+        for ck, meta in xzhou_cities:
+            short_zh = meta['short_zh']
+            name_en = meta['names']['en']
+            with self.subTest(xzhou_city=short_zh, city_key=ck):
+                r_zh = resolve_geo_intent(f'去{short_zh}玩两天', locale='zh')
+                self.assertEqual(r_zh.state, 'resolved_single', msg=r_zh)
+                self.assertEqual(r_zh.ordered_parent_keys, (ck,), msg=r_zh)
+                # Ensure no truncated 1-2 letter stub like "De"/"He"/"Bin"/"E" leaked into catalog aliases
+                stripped_stub = name_en[:-4].casefold() if name_en.casefold().endswith('zhou') else ''
+                if stripped_stub:
+                    self.assertNotIn(stripped_stub, cat['alias_index'], msg=f'Truncated stub {stripped_stub!r} in alias_index!')
+
+        # 3. Sub-anchor resolution: 峨眉山 -> 乐山 (CN_511100), 泰山南天门 -> 泰安 (CN_370900), Korean 봉황고성/장가계
+        sub_anchor_cases = (
+            ('去峨眉山玩两天', 'zh', 'resolved_single', ('CN_511100',)),
+            ('去泰山南天门看日出', 'zh', 'resolved_single', ('CN_370900',)),
+            ('想去乐山大佛和峨眉山', 'zh', 'resolved_single', ('CN_511100',)),
+            ('봉황고성 여행 일정', 'ko', 'resolved_single', ('CN_433100',)),
+            ('장가계 3일 여행', 'ko', 'resolved_single', ('CN_430800',)),
+        )
+        for text, loc, exp_state, exp_keys in sub_anchor_cases:
+            with self.subTest(sub_anchor=text):
+                res = resolve_geo_intent(text, locale=loc)
+                self.assertEqual(res.state, exp_state, msg=res)
+                self.assertEqual(res.ordered_parent_keys, exp_keys, msg=res)
+
+        # 4. Road names, hotel names & dish names must NOT trigger false cross-city switches
+        bleed_guard_cases = (
+            ('在上海逛南京路', 'zh', ('CN_310000',)),
+            ('Walk along Nanjing Road in Shanghai', 'en', ('CN_310000',)),
+            ('Beijing Road Pedestrian Street in Guangzhou', 'en', ('CN_440100',)),
+            ('去青岛香港中路散步', 'zh', ('CN_370200',)),
+            ('广州香格里拉住两晚', 'zh', ('CN_440100',)),
+            ('Stay at Shangri-La Hotel in Beijing for 3 days', 'en', ('CN_110000',)),
+            ('シャングリラホテル上海に2泊します', 'ja', ('CN_310000',)),
+            ('샹그릴라 호텔 상하이 2박 일정', 'ko', ('CN_310000',)),
+            ('在上海住北京饭店', 'zh', ('CN_310000',)),
+            ('在上海吃北京烤鸭', 'zh', ('CN_310000',)),
+            ('Where to eat Peking duck in Shanghai?', 'en', ('CN_310000',)),
+            ('在广州吃桂林米粉和兰州拉面', 'zh', ('CN_440100',)),
+            ('在成都吃重庆火锅', 'zh', ('CN_510100',)),
+        )
+        for text, loc, exp_keys in bleed_guard_cases:
+            with self.subTest(bleed_guard=text, locale=loc):
+                res = resolve_geo_intent(text, locale=loc)
+                self.assertEqual(res.state, 'resolved_single', msg=res)
+                self.assertEqual(res.ordered_parent_keys, exp_keys, msg=res)
+
+        # 5. Raw CN_XXXXXX code leakage plugged across ALL user-visible outputs (including partial/missing/clarify)
+        for raw_code_input in ('北京和CN_440100', 'CN_110000和CN_310000', '去CN_999999玩', '北京、CN_440100和火星市'):
+            with self.subTest(raw_code=raw_code_input):
+                res = resolve_geo_intent(raw_code_input, locale='zh')
+                for surface in (*res.user_visible_texts(), *res.missing, *res.anchors, *res.protected, *res.excluded_places):
+                    self.assertEqual(find_raw_city_codes(surface), (), msg=f'Raw code leaked in {surface!r} ({res})')
+
+        # 6. R1 P0/P1/P2 adversarial regressions:
+        #    - Korean Hangul NFKD non-decomposition & strict left/right Hangul boundary checks
+        #    - Japanese Kana dakuten/handakuten preservation (`ペキン`, `ハルビン`)
+        #    - High-frequency Korean '지난' (Jinan) & Russian 'дали' (Dali) zero false hijack
+        #    - English non-tier-1 roads (`Yangzhou Road`), `Beijing Shangri-La` / `Shangri-La Beijing`,
+        #      `Shanghai Beijing Hotel`, `北海公园`, `普洱茶`, `苏州河`
+        from cj_api.lio_v4_geo_compiler import _strip_diacritics as compiler_strip
+        from cj_api.lio_v4_geo_resolver import _strip_diacritics as resolver_strip
+        self.assertEqual(compiler_strip('청동기 상행선 성동구 우식당'), '청동기 상행선 성동구 우식당')
+        self.assertEqual(resolver_strip('ペキン ハルビン'), 'ペキン ハルビン')
+
+        r1_adversarial_cases = (
+            # P0 Korean syllable-internal prefix hijack guards
+            ('상하이 박물관 청동기 전시 보고 싶어요', 'ko', 'resolved_single', ('CN_310000',)),
+            ('지하철 상행선 베이징', 'ko', 'resolved_single', ('CN_110000',)),
+            ('서울 성동구에서 베이징으로 출발', 'ko', 'resolved_single', ('CN_110000',)),
+            ('우식당에서 베이징덕 먹고 싶어요', 'ko', 'unresolved', ()),
+            # P0 Japanese dakuten/handakuten preservation
+            ('ペキンとハルビン旅行', 'ja', 'resolved_multi_leg', ('CN_110000', 'CN_230100')),
+            # P1-1 Korean '지난' (last/past) & Russian 'дали' (gave) zero hijack + qualified hits
+            ('지난 주 베이징 여행 갔어요', 'ko', 'resolved_single', ('CN_110000',)),
+            ('지난시 2일 여행', 'ko', 'resolved_single', ('CN_370100',)),
+            ('제남 여행 일정', 'ko', 'resolved_single', ('CN_370100',)),
+            ('Мне дали визу в Пекин', 'ru', 'resolved_single', ('CN_110000',)),
+            ('мне дали ключ от номера в Шанхае', 'ru', 'resolved_single', ('CN_310000',)),
+            ('Поездка в город Дали на 2 дня', 'ru', 'resolved_single', ('CN_532900',)),
+            ('Маршрут по Дали Юньнань', 'ru', 'resolved_single', ('CN_532900',)),
+            # P2-1 English non-tier-1 road, Shangri-La variants, English <City> Hotel, landmarks & tea
+            ('Walk along Yangzhou Road in Shanghai', 'en', 'resolved_single', ('CN_310000',)),
+            ('Beijing Shangri-La', 'en', 'resolved_single', ('CN_110000',)),
+            ('Shangri-La Beijing', 'en', 'resolved_single', ('CN_110000',)),
+            ('Visit Beijing and Shangri-La', 'en', 'resolved_multi_leg', ('CN_110000', 'CN_533400')),
+            ('Shanghai Beijing Hotel', 'en', 'resolved_single', ('CN_310000',)),
+            ('去北京北海公园玩', 'zh', 'resolved_single', ('CN_110000',)),
+            ('在上海买普洱茶', 'zh', 'resolved_single', ('CN_310000',)),
+            ('在上海沿着苏州河散步', 'zh', 'resolved_single', ('CN_310000',)),
+        )
+        for text, loc, exp_state, exp_keys in r1_adversarial_cases:
+            with self.subTest(r1_adversarial=text, locale=loc):
+                res = resolve_geo_intent(text, locale=loc)
+                self.assertEqual(res.state, exp_state, msg=res)
+                self.assertEqual(res.ordered_parent_keys, exp_keys, msg=res)
+                for surface in res.user_visible_texts():
+                    self.assertEqual(find_raw_city_codes(surface), (), msg=surface)
+
 
 if __name__ == '__main__':
     unittest.main()

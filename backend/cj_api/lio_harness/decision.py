@@ -683,8 +683,8 @@ QUESTION_TEMPLATES = {
         'en': 'What time do you expect to arrive or check in?',
     },
     'budget_cny': {
-        'zh': '你这次的预算上限大概是多少人民币？',
-        'en': 'What is your budget ceiling in CNY?',
+        'zh': '你这次的大致预算上限是多少（人民币或你常用的币种都可以）？',
+        'en': 'What is your approximate budget ceiling (in your preferred currency or CNY)?',
     },
     'step_free_entry': {
         'zh': '这次是否需要全程无障碍通行？',

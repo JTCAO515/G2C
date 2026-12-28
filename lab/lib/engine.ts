@@ -15,6 +15,7 @@ import { isTargetedMaxRule } from './targeted-max.ts';
 import { MAX_CALL_MS, RETRY_MAX_TOKENS, retryBudgetMs, retryReason, type TurnRetry } from './max-retry.ts';
 import { benchmarkConclusion, matrixEvidence, readMatrix, saveMatrix, type Matrix } from './matrix';
 import { QUESTION_EVIDENCE } from './question-evidence';
+import { SUPPORTED_LOCALES } from './question-validate';
 import { answerQuality } from './model-scorecard';
 import { COMPARISON_MAX_ATTEMPTS, COMPARISON_REPEATS } from './paired-evidence';
 import { ANSWER_EVIDENCE, diagnose, STALE_QUESTION, type AnswerEvidence } from './score-review';
@@ -338,7 +339,7 @@ export async function generateQuestions(settings: Settings, count: number, track
   const parsed = parseJsonObject<{ questions: { locale: string; scenario: string; turns: string[]; key_points?: string[][]; why?: string }[] }>(reply.text);
   let added = 0;
   for (const item of Array.isArray(parsed.questions) ? parsed.questions.slice(0, count) : []) {
-    if (!item || !['zh', 'en'].includes(item.locale) || !Object.hasOwn(SCENARIOS, item.scenario)
+    if (!item || !(SUPPORTED_LOCALES as readonly string[]).includes(item.locale) || !Object.hasOwn(SCENARIOS, item.scenario)
       || !Array.isArray(item.turns) || item.turns.length < 1 || item.turns.length > 3
       || item.turns.some((turn) => typeof turn !== 'string' || !turn.trim() || turn.length > 600)
       || (item.scenario === 'followup' && item.turns.length < 2)) continue;

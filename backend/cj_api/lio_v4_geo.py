@@ -1360,7 +1360,7 @@ _SLOT_LABELS: Mapping[str, Mapping[str, str]] = {
         'evening': '夕方', 'night': '夜', 'lodging': '宿泊', 'intercity': '都市間移動', 'compare': '比較',
     },
     'ko': {
-        'morning': '오전', 'lunch': '점심', 'afternoon': '오후', 'dinner': '저녁',
+        'morning': '오전', 'lunch': '점심', 'afternoon': '오후', 'dinner': '저녁 식사',
         'evening': '저녁', 'night': '야간', 'lodging': '숙소', 'intercity': '도시간 이동', 'compare': '비교',
     },
     'fr': {
@@ -1369,7 +1369,7 @@ _SLOT_LABELS: Mapping[str, Mapping[str, str]] = {
     },
     'es': {
         'morning': 'Mañana', 'lunch': 'Almuerzo', 'afternoon': 'Tarde', 'dinner': 'Cena',
-        'evening': 'Noche', 'night': 'Noche', 'lodging': 'Alojamiento', 'intercity': 'Interurbano', 'compare': 'Comparar',
+        'evening': 'Atardecer', 'night': 'Noche', 'lodging': 'Alojamiento', 'intercity': 'Interurbano', 'compare': 'Comparar',
     },
     'ru': {
         'morning': 'Утро', 'lunch': 'Обед', 'afternoon': 'День', 'dinner': 'Ужин',
@@ -1589,8 +1589,8 @@ def render_verified_plan(
 
     body_parts: list[str] = [f'# {title}']
     if proposal.pace is not None:
-        # Render closed-enum pace label only (never raw untrusted text)
-        body_parts.append(f'pace={proposal.pace} ({pace_table[proposal.pace]})')
+        # Render localized closed-enum pace label only (never raw untrusted text or internal `pace=` debug tokens)
+        body_parts.append(pace_table[proposal.pace])
     for day in sorted(day_line_items.keys()):
         body_parts.append(f'## {_DAY_LABELS[locale].format(day=day)}')
         ordered_lines = [line for _, line in sorted(day_line_items[day], key=lambda item: item[0])]

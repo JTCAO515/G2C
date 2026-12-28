@@ -209,7 +209,20 @@ class MultimodalOcrScrubberTests(unittest.TestCase):
 
 class Static120MedicalBridgeTests(unittest.TestCase):
     def test_all_7_locales_are_legally_neutral_and_dial_120_without_bias(self):
-        forbidden = ('united family', 'parkway', 'raffles', 'ibuprofen', 'amoxicillin', 'take aspirin', 'diagnos')
+        from cj_api.lio_harness import cards
+        forbidden = (
+            'united family', 'parkway', 'raffles', 'jiahui', 'private hospital', 'private clinic',
+            'ibuprofen', 'amoxicillin', 'take aspirin', 'diagnos', '和睦家', '私立医院', '阿莫西林', '确诊为',
+        )
+        hospital_markers = {
+            'en': 'public hospital',
+            'zh': '公立医院急诊科',
+            'fr': 'hôpital public',
+            'ja': '公立病院',
+            'ru': 'государственной больницы',
+            'es': 'hospital público',
+            'ko': '공립병원 응급실',
+        }
         for loc in ('en', 'zh', 'fr', 'ja', 'ru', 'es', 'ko'):
             with self.subTest(locale=loc):
                 card = medical_emergency_bridge_card(loc)
@@ -218,15 +231,90 @@ class Static120MedicalBridgeTests(unittest.TestCase):
                 self.assertTrue(card.legally_neutral)
                 self.assertIn('120', card.render_text())
                 self.assertIn('120', card.show_card_zh)
+                self.assertIn('公立医院急诊科', card.show_card_zh)
+                self.assertIn(hospital_markers[loc], card.render_text().casefold())
+                self.assertIn(hospital_markers[loc], card.show_card_gloss.casefold())
                 show = card.to_show_card()
                 self.assertEqual(show.kind, 'ask')
                 self.assertEqual(show.original, '')
-                rendered_low = card.render_text().casefold()
+                self.assertEqual(cards.check('ask', cards.values_of(show)), (), loc)
+                rendered_low = (card.render_text() + '\n' + card.show_card_gloss).casefold()
                 for bad in forbidden:
                     self.assertNotIn(bad, rendered_low)
         self.assertEqual(medical_emergency_bridge_card('en').review_status, 'reviewed')
         self.assertEqual(medical_emergency_bridge_card('zh').review_status, 'reviewed')
         self.assertEqual(medical_emergency_bridge_card('ja').review_status, 'ai_draft')
+
+    def test_production_handle_turn_wires_7_locale_medical_emergency_bridge_card_end_to_end(self):
+        from cj_api.lio_harness import cards
+        from cj_api.lio_harness.testing import ports
+        from cj_api.lio_harness.turn import handle_turn
+
+        def _ask(text: str, locale: str = 'en') -> TurnRequest:
+            return TurnRequest('run-med', 'acct_1', f'msg-{locale}', text, locale, date(2026, 12, 28))
+
+        emergency_prompts = (
+            ('zh', '救命！我朋友在餐厅误食花生，喉咙肿了呼吸困难！', '请立刻拨打 120。'),
+            ('en', 'Help! My friend ate peanuts and cannot breathe, their throat is swelling!', 'Please call 120 now.'),
+            ('fr', 'Au secours ! Mon ami a mangé des cacahuètes au restaurant à Shanghai, sa gorge gonfle et il a du mal à respirer !',
+             'Appelez immédiatement le 120.'),
+            ('ja', '助けて！友人がピーナッツを食べて呼吸困難になっています！救急車を呼んで！', 'すぐに120へ電話してください。'),
+            ('ko', '도와주세요! 친구가 쓰러져서 숨을 못 쉬어요! 구급차 불러주세요!', '지금 바로 120에 전화하세요.'),
+            ('es', '¡Ayuda! Mi amigo se desmayó y no puede respirar, necesitamos una ambulancia urgente!', 'Llama al 120 ahora.'),
+            ('ru', 'Помогите! Мой друг потерял сознание и не может дышать, нужна скорая помощь!', 'Срочно звоните 120.'),
+        )
+        forbidden = (
+            'united family', 'parkway', 'raffles', 'ibuprofen', 'amoxicillin',
+            'take aspirin', 'diagnos', '和睦家', '私立医院', '阿莫西林', '确诊为',
+        )
+        for loc, prompt_text, draft_reply in emergency_prompts:
+            with self.subTest(locale=loc):
+                res = handle_turn(_ask(prompt_text, locale=loc), ports([draft_reply, draft_reply], shows_cards=True))
+                self.assertEqual(res.kind, 'reply')
+                self.assertIn('120', res.reply.text)
+                # Trace metadata proves production main-chain wiring
+                bridge_meta = res.trace.get('medical_emergency_bridge')
+                self.assertIsNotNone(bridge_meta, res.trace)
+                self.assertEqual(bridge_meta['locale'], loc)
+                self.assertEqual(bridge_meta['emergency_number'], '120')
+                self.assertTrue(bridge_meta['legally_neutral'])
+                self.assertTrue(bridge_meta['attached_card'])
+                self.assertGreaterEqual(len(bridge_meta['steps']), 4)
+
+                # Production reply.cards carries validated `ask` bridge card + blocks.1 legacy_card
+                ask_cards = [c for c in res.reply.cards if c.kind == 'ask']
+                self.assertEqual(len(ask_cards), 1, res.reply.cards)
+                self.assertIn('120', ask_cards[0].zh)
+                self.assertIn('公立医院急诊科', ask_cards[0].zh)
+                self.assertIn('120', ask_cards[0].gloss)
+                self.assertEqual(cards.check('ask', cards.values_of(ask_cards[0])), ())
+                legacy_ask_blocks = [
+                    b for b in res.reply.blocks
+                    if getattr(b, 'type', None) == 'legacy_card' and getattr(b, 'card', {}).get('kind') == 'ask'
+                ]
+                self.assertEqual(len(legacy_ask_blocks), 1, res.reply.blocks)
+
+                # Zero clinical diagnosis / medication / commercial hospital bias
+                combined = (res.reply.text + '\n' + ask_cards[0].gloss + '\n' + '\n'.join(bridge_meta['steps'])).casefold()
+                for bad in forbidden:
+                    self.assertNotIn(bad, combined)
+
+                # Conservative fixed fallback tier also preserves the 120 bridge card
+                cons = handle_turn(_ask(prompt_text, locale=loc), ports(['', ''], shows_cards=True))
+                self.assertEqual(cons.trace.get('conservative_tier'), 'fixed')
+                self.assertTrue(any(c.kind == 'ask' and '120' in c.zh for c in cons.reply.cards))
+
+        # shows_cards=False records bridge trace without attaching ShowCard
+        no_card = handle_turn(_ask('My friend collapsed and is not breathing', locale='en'),
+                              ports(['Call 120 now.'], shows_cards=False))
+        self.assertEqual(no_card.reply.cards, ())
+        self.assertEqual(no_card.trace['medical_emergency_bridge']['attached_card'], False)
+
+        # Non-medical fixed turn (lost passport) does NOT attach medical_emergency_bridge
+        non_med = handle_turn(_ask('I lost my passport', locale='en'),
+                              ports(['Go to the nearest police station.'], shows_cards=True))
+        self.assertNotIn('medical_emergency_bridge', non_med.trace)
+        self.assertFalse(any(c.kind == 'ask' for c in non_med.reply.cards))
 
 
 class DualFormHostToolTests(unittest.TestCase):

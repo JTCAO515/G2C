@@ -113,9 +113,27 @@ test('the first hand-written batch passes the import check in full', () => {
 });
 
 test('the import check reports bad questions instead of guessing', () => {
-  const r = validateBatch([{ locale: 'fr', scenario: 'practical', turns: ['x'] }, { locale: 'zh', scenario: 'nope', turns: ['x'] },
+  const r = validateBatch([{ locale: 'xx', scenario: 'practical', turns: ['x'] }, { locale: 'zh', scenario: 'nope', turns: ['x'] },
     { locale: 'zh', scenario: 'practical', turns: ['x'], checks: { require: 'x' } }, { locale: 'zh', scenario: 'followup', turns: ['x'] }], SCENARIOS);
   assert.equal(r.errors.length, 4);
+});
+
+test('the import check accepts all 8 supported locales and the 15 devil tourist edge cases', async () => {
+  for (const locale of ['zh', 'en', 'ja', 'ko', 'fr', 'es', 'ru', 'de']) {
+    const r = validateBatch([{ locale, scenario: 'practical', turns: ['test question'] }], SCENARIOS);
+    assert.deepEqual(r.errors, [], `expected locale ${locale} to be accepted`);
+    assert.equal(r.questions[0].locale, locale);
+  }
+  const { readFileSync } = await import('node:fs');
+  const devilPath = new URL('../../tooling/liolab_sandbox/datasets/devil_tourist_edge_cases.v1.json', import.meta.url);
+  const devilBatch = JSON.parse(readFileSync(devilPath, 'utf8'));
+  const devilRes = validateBatch(devilBatch, SCENARIOS);
+  assert.deepEqual(devilRes.errors, []);
+  assert.equal(devilRes.questions.length, 15);
+  assert.deepEqual(
+    [...new Set(devilRes.questions.map((q) => q.locale))].sort(),
+    ['en', 'es', 'fr', 'ja', 'ko', 'zh'],
+  );
 });
 
 test('import accepts one optional rule object per user turn and rejects ambiguous scopes', () => {
@@ -134,5 +152,16 @@ test('import only accepts configured scenario names', () => {
     const result = validateBatch([{ locale: 'zh', scenario, turns: ['怎么去？'] }], SCENARIOS);
     assert.equal(result.questions.length, 0);
     assert.match(result.errors[0], /scenario/);
+  }
+});
+
+test('import rejects C0 control characters in turns and check strings', () => {
+  for (const bad of ['hello\x00world', 'bell\x07test', 'esc\x1b[31mred', 'del\x7fchar']) {
+    const r1 = validateBatch([{ locale: 'en', scenario: 'practical', turns: [bad] }], SCENARIOS);
+    assert.equal(r1.questions.length, 0);
+    assert.ok(r1.errors.length > 0);
+    const r2 = validateBatch([{ locale: 'en', scenario: 'practical', turns: ['ok'], checks: { forbid: [bad] } }], SCENARIOS);
+    assert.equal(r2.questions.length, 0);
+    assert.ok(r2.errors.length > 0);
   }
 });

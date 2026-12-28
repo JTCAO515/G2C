@@ -68,6 +68,26 @@ _FALLBACK_DEST_LABELS: Mapping[str, str] = {
     'de': 'Reiseziel',
 }
 
+_RAW_CODE_PLACEHOLDER_LABELS: Mapping[str, str] = {
+    'zh': '未识别编码',
+    'en': 'unrecognized destination code',
+    'ja': '未確認コード',
+    'ko': '미확인 코드',
+    'fr': 'code de destination non reconnu',
+    'es': 'código de destino no reconocido',
+    'ru': 'нераспознанный код направления',
+    'de': 'unbekannter Zielcode',
+}
+
+
+def _sanitize_raw_city_codes(text: str, locale: str = 'zh') -> str:
+    """Replace any internal `CN_XXXXXX` token in user-visible strings with a localized placeholder."""
+    if not text or not RAW_CITY_CODE_RE.search(text):
+        return text
+    placeholder = _RAW_CODE_PLACEHOLDER_LABELS[_norm_locale(locale)]
+    return RAW_CITY_CODE_RE.sub(placeholder, text)
+
+
 _SUPPORTED_LOCALE_SET: frozenset[str] = frozenset(_CATALOG_LOCALES_TUPLE)
 
 
@@ -162,8 +182,43 @@ def _boundary_zone(city_key: str) -> str:
 
 
 def _strip_diacritics(text: str) -> str:
-    decomposed = unicodedata.normalize('NFKD', text)
-    return ''.join(ch for ch in decomposed if unicodedata.category(ch) != 'Mn')
+    """Strip combining diacritics (Mn) while keeping Korean Hangul syllables and Japanese Kana intact."""
+    out: list[str] = []
+    for ch in text:
+        code = ord(ch)
+        if (0xAC00 <= code <= 0xD7A3) or (0x3040 <= code <= 0x30FF):
+            out.append(ch)
+        else:
+            decomposed = unicodedata.normalize('NFKD', ch)
+            out.extend(c for c in decomposed if unicodedata.category(c) != 'Mn')
+    return ''.join(out)
+
+
+def _is_hangul_syllable(ch: str) -> bool:
+    return '\uac00' <= ch <= '\ud7a3'
+
+
+_KO_PARTICLE_TAIL_RE = re.compile(
+    r'^(?:에서부터|에서도|에서는|으로는|으로도|까지는|까지도|부터는|부터도|이랑은|이랑도|이랑|랑은|랑도|랑|'
+    r'하고|에서|으로|까지|부터|에도|에는|에만|과는|와는|로도|로는|과|와|로|에|은|는|이|가|을|를|도|의|만|'
+    r'시(?:에서|으로|까지|부터|의|에|은|는|이|가|을|를|도)?)(?![\uac00-\ud7a3])'
+)
+
+
+def _has_korean_boundary(text: str, start: int, end: int) -> tuple[bool, int]:
+    """Validate left/right Hangul boundaries for Korean aliases and return `(valid, particle_end_offset)`.
+
+    - Left boundary: must NOT be immediately preceded by another Hangul syllable (blocks mid-word hijacks).
+    - Right boundary: must be end-of-string, non-Hangul character, or a valid standalone Korean particle/시 suffix.
+    """
+    if start > 0 and _is_hangul_syllable(text[start - 1]):
+        return False, end
+    if end >= len(text) or not _is_hangul_syllable(text[end]):
+        return True, end
+    tail_m = _KO_PARTICLE_TAIL_RE.match(text[end:])
+    if tail_m is not None:
+        return True, end + tail_m.end()
+    return False, end
 
 
 def _is_word_char(ch: str) -> bool:
@@ -431,6 +486,7 @@ class GeoResolutionResult:
         items.extend(self.anchors)
         items.extend(self.protected)
         items.extend(self.excluded_places)
+        items.extend(self.missing)
         return tuple(s for s in items if s)
 
 
@@ -477,6 +533,55 @@ class MultiCityGeoResolver:
         # 3. Protected streets (sorted longest-first)
         self._protected_streets: tuple[dict[str, Any], ...] = tuple(
             sorted(self._catalog['protected_streets'], key=lambda d: (-len(d['span']), d['span']))
+        )
+        # 3d. Protected food/dish names containing city names (sorted longest-first)
+        self._protected_food_dishes: tuple[dict[str, Any], ...] = tuple(
+            sorted(self._catalog.get('protected_food_dishes') or (), key=lambda d: (-len(d['dish']), d['dish']))
+        )
+        # Precompute non-Yunnan CJK short city names for `<city>香格里拉` hotel disambiguation
+        self._non_yunnan_zh_cities: tuple[str, ...] = tuple(
+            sorted(
+                {
+                    str(c['short_zh'])
+                    for c in self._catalog['cities'].values()
+                    if c.get('province_adcode') != '530000' and len(str(c.get('short_zh') or '')) >= 2
+                },
+                key=lambda s: (-len(s), s),
+            )
+        )
+        # Precompute non-Yunnan ASCII city aliases for `Beijing Shangri-La` / `Shangri-La Beijing` hotel disambiguation
+        self._non_yunnan_ascii_cities: tuple[str, ...] = tuple(
+            sorted(
+                {
+                    norm_key
+                    for norm_key, entries in self._catalog['alias_index'].items()
+                    if norm_key.isascii()
+                    and len(norm_key) >= 4
+                    and self._catalog['cities'].get(entries[0]['city_key'], {}).get('province_adcode') != '530000'
+                },
+                key=lambda s: (-len(s), s),
+            )
+        )
+        # Precompute street-suffix protection stems (Chinese short city names & ALL ASCII city aliases len >= 4)
+        self._zh_street_city_stems: tuple[str, ...] = tuple(
+            sorted(
+                {
+                    str(c['short_zh'])
+                    for c in self._catalog['cities'].values()
+                    if len(str(c.get('short_zh') or '')) >= 2 and not c.get('require_suffix')
+                },
+                key=lambda s: (-len(s), s),
+            )
+        )
+        self._ascii_street_city_stems: tuple[str, ...] = tuple(
+            sorted(
+                {
+                    norm_key
+                    for norm_key in self._catalog['alias_index'].keys()
+                    if norm_key.isascii() and len(norm_key) >= 4
+                },
+                key=lambda s: (-len(s), s),
+            )
         )
         # 4. Compound route aliases (sorted longest-first)
         self._route_aliases: tuple[dict[str, Any], ...] = tuple(
@@ -586,7 +691,7 @@ class MultiCityGeoResolver:
             return f'您指的是「{target}」吗？请确认后再开始规划。' if norm == 'zh' else f'Did you mean {target}? Please confirm before planning.'
         if state == 'partial':
             rec_names = ', '.join(self._localize_city(ck, norm) for ck in recognized)
-            miss_str = ', '.join(missing)
+            miss_str = ', '.join(_sanitize_raw_city_codes(m, norm) for m in missing)
             return f'已识别目的地：{rec_names}；尚未确认：{miss_str}，请核对或补充该地名。' if norm == 'zh' else f'Recognized: {rec_names}. Could not verify: {miss_str}. Please confirm the unrecognized destination.'
         if state == 'clarify_duration':
             rec_names = '、'.join(self._localize_city(ck, norm) for ck in recognized)
@@ -599,6 +704,15 @@ class MultiCityGeoResolver:
             return '检测到同名街区/地点上下文，请补充所在城市后再规划。' if norm == 'zh' else 'Please specify which city this street or place is in.'
         return '尚未能确认您想去的中国城市，请补充具体城市名。' if norm == 'zh' else 'Could not confirm the destination city. Please specify the city name.'
 
+    @staticmethod
+    def _finalize(result: GeoResolutionResult) -> GeoResolutionResult:
+        """Defense-in-depth exit gate across ALL 12 geo states: zero bare `CN_XXXXXX` leaks."""
+        for surface in result.user_visible_texts():
+            leaked = find_raw_city_codes(surface)
+            if leaked:
+                raise AssertionError(f'Bare internal city code leaked into GeoResolutionResult surface: {leaked}')
+        return result
+
     def resolve(
         self,
         text: str,
@@ -607,6 +721,15 @@ class MultiCityGeoResolver:
         evidence_fixture: Mapping[str, Any] | None = None,
     ) -> GeoResolutionResult:
         """Resolve free-form 8-locale traveler destination text into a closed geo state."""
+        return self._finalize(self._resolve_inner(text, locale=locale, evidence_fixture=evidence_fixture))
+
+    def _resolve_inner(
+        self,
+        text: str,
+        *,
+        locale: str = 'zh',
+        evidence_fixture: Mapping[str, Any] | None = None,
+    ) -> GeoResolutionResult:
         norm_loc = _norm_locale(locale)
         raw_text = str(text or '')
         nfkc = unicodedata.normalize('NFKC', raw_text).strip()
@@ -760,6 +883,7 @@ class MultiCityGeoResolver:
             tuple[int, int, str, Literal['positive', 'excluded', 'transfer_only'], tuple[str, ...]]
         ] = []
         hotel_brand_hits: list[tuple[int, int, str, tuple[str, ...]]] = []
+        protected_food_hits: list[tuple[int, int, str]] = []
 
         # ------------------------------------------------------------------
         # Stage 3: Longest-Match Protected Spans
@@ -780,7 +904,7 @@ class MultiCityGeoResolver:
                 o_s, o_e = _orig_span(idx, end)
                 protected_transit_hits.append((o_s, o_e, nfkc[o_s:o_e]))
 
-        # 3b. Protected hotel brands (`Shangri-La Hotel` -> forbid Yunnan Diqing `CN_533400`)
+        # 3b. Protected hotel brands (`Shangri-La Hotel`, `シャングリラホテル`, `샹그릴라 호텔` -> forbid Diqing `CN_533400`)
         for hb in self._hotel_brands:
             brand = str(hb['brand'])
             b_fold = normalize_alias_key(brand)
@@ -800,11 +924,63 @@ class MultiCityGeoResolver:
                 o_s, o_e = _orig_span(idx, end)
                 hotel_brand_hits.append((o_s, o_e, nfkc[o_s:o_e], forbid))
 
-        # 3c. Protected streets (`北京路步行街`, `北京路`, `南京路步行街`, `南京路`, etc.)
+        # 3b-bis. `<non-Yunnan city>香格里拉` & `<non-Yunnan city> Shangri-La` / `Shangri-La <non-Yunnan city>`
+        # are the Shangri-La hotel brand, NOT Yunnan Diqing (`CN_533400`)!
+        pos = 0
+        while True:
+            idx = folded.find('香格里拉', pos)
+            if idx < 0:
+                break
+            end = idx + 4
+            pos = idx + 1
+            if _is_masked(idx, end):
+                continue
+            prefix_win = folded[max(0, idx - 6):idx]
+            if any(prefix_win.endswith(c) or (c in prefix_win and len(prefix_win) - prefix_win.rfind(c) <= len(c) + 2)
+                   for c in self._non_yunnan_zh_cities):
+                _mark_masked(idx, end)
+                o_s, o_e = _orig_span(idx, end)
+                hotel_brand_hits.append((o_s, o_e, nfkc[o_s:o_e], ('CN_533400',)))
+
+        pos = 0
+        while True:
+            idx = folded.find('shangri la', pos)
+            if idx < 0:
+                break
+            end = idx + 10
+            pos = idx + 1
+            if _is_masked(idx, end) or not _has_latin_boundary(folded, idx, end):
+                continue
+            pre = folded[max(0, idx - 28):idx].rstrip(' ,')
+            pre_no_dist = re.sub(r'(?:\s+(?:pudong|west|east|south|north|central|downtown|airport|new|old))+$', '', pre)
+            post = folded[end:min(len(folded), end + 28)].lstrip(' ,')
+            post_no_prep = re.sub(r'^(?:in|at)\s+', '', post)
+            adj_non_yunnan = False
+            for stem in self._non_yunnan_ascii_cities:
+                if (pre.endswith(stem) and (len(pre) == len(stem) or not _is_word_char(pre[-len(stem) - 1]))) or (
+                    pre_no_dist.endswith(stem)
+                    and (len(pre_no_dist) == len(stem) or not _is_word_char(pre_no_dist[-len(stem) - 1]))
+                ):
+                    adj_non_yunnan = True
+                    break
+                if (post.startswith(stem) and (len(post) == len(stem) or not _is_word_char(post[len(stem)]))) or (
+                    post_no_prep.startswith(stem)
+                    and (len(post_no_prep) == len(stem) or not _is_word_char(post_no_prep[len(stem)]))
+                ):
+                    adj_non_yunnan = True
+                    break
+            if adj_non_yunnan:
+                _mark_masked(idx, end)
+                o_s, o_e = _orig_span(idx, end)
+                hotel_brand_hits.append((o_s, o_e, nfkc[o_s:o_e], ('CN_533400',)))
+
+        # 3c. Protected streets (`北京路步行街`, `Nanjing Road`, `香港中路`, etc.)
         for ps in self._protected_streets:
             sp = str(ps['span'])
             likely_cks = tuple(str(ck) for ck in (ps.get('likely_city_keys') or ()))
-            sp_fold = _strip_diacritics(sp).casefold()
+            sp_fold = normalize_alias_key(sp)
+            if not sp_fold:
+                continue
             pos = 0
             while True:
                 idx = folded.find(sp_fold, pos)
@@ -814,10 +990,80 @@ class MultiCityGeoResolver:
                 pos = idx + 1
                 if _is_masked(idx, end):
                     continue
+                if sp_fold.isascii() and not _has_latin_boundary(folded, idx, end):
+                    continue
                 _mark_masked(idx, end)
                 o_s, o_e = _orig_span(idx, end)
                 role = _role_for_span(o_s, o_e)
                 protected_street_hits.append((o_s, o_e, nfkc[o_s:o_e], role, likely_cks))
+
+        # 3c-bis. Generalized city-named road protection (e.g. `<city>[东西南北中]?(路|大道|步行街)` & English `<City> Road`)
+        _zh_road_tail = re.compile(r'^(?:[东西南北中]?(?:路步行街|步行街|大道|路))')
+        for stem in self._zh_street_city_stems:
+            pos = 0
+            while True:
+                idx = folded.find(stem, pos)
+                if idx < 0:
+                    break
+                stem_end = idx + len(stem)
+                pos = idx + 1
+                if _is_masked(idx, stem_end):
+                    continue
+                tm = _zh_road_tail.match(folded[stem_end:])
+                if tm is None:
+                    continue
+                end = stem_end + tm.end()
+                if _is_masked(idx, end):
+                    continue
+                _mark_masked(idx, end)
+                o_s, o_e = _orig_span(idx, end)
+                role = _role_for_span(o_s, o_e)
+                protected_street_hits.append((o_s, o_e, nfkc[o_s:o_e], role, ()))
+
+        _en_road_tail = re.compile(
+            r'^(?:\s+(?:east|west|south|north|middle))?\s+(?:road|rd|street|st|avenue|ave|boulevard|blvd)(?:\s+pedestrian\s+street)?(?![a-z0-9_])'
+        )
+        for stem in self._ascii_street_city_stems:
+            pos = 0
+            while True:
+                idx = folded.find(stem, pos)
+                if idx < 0:
+                    break
+                stem_end = idx + len(stem)
+                pos = idx + 1
+                if _is_masked(idx, stem_end) or not _has_latin_boundary(folded, idx, stem_end):
+                    continue
+                tm = _en_road_tail.match(folded[stem_end:])
+                if tm is None:
+                    continue
+                end = stem_end + tm.end()
+                if _is_masked(idx, end):
+                    continue
+                _mark_masked(idx, end)
+                o_s, o_e = _orig_span(idx, end)
+                role = _role_for_span(o_s, o_e)
+                protected_street_hits.append((o_s, o_e, nfkc[o_s:o_e], role, ()))
+
+        # 3d. Protected dish/food names containing city/region names (`北京烤鸭`, `桂林米粉`, `Peking duck`, `兰州拉面`, `重庆火锅`)
+        for fd in self._protected_food_dishes:
+            dish = str(fd['dish'])
+            d_fold = normalize_alias_key(dish)
+            if not d_fold:
+                continue
+            pos = 0
+            while True:
+                idx = folded.find(d_fold, pos)
+                if idx < 0:
+                    break
+                end = idx + len(d_fold)
+                pos = idx + 1
+                if _is_masked(idx, end):
+                    continue
+                if d_fold.isascii() and not _has_latin_boundary(folded, idx, end):
+                    continue
+                _mark_masked(idx, end)
+                o_s, o_e = _orig_span(idx, end)
+                protected_food_hits.append((o_s, o_e, nfkc[o_s:o_e]))
 
         # ------------------------------------------------------------------
         # Stage 4: Compound Route Abbreviations (`广佛`, `大丽香`, `苏杭`, `成渝`, ...)
@@ -872,7 +1118,17 @@ class MultiCityGeoResolver:
                     continue
                 if a_fold.isascii() and not _has_latin_boundary(folded, idx, end):
                     continue
-                _mark_masked(idx, end)
+                if not a_fold.isascii() and any('\u0400' <= c <= '\u04ff' for c in a_fold):
+                    if (idx > 0 and '\u0400' <= folded[idx - 1] <= '\u04ff') or (
+                        end < len(folded) and '\u0400' <= folded[end] <= '\u04ff'
+                    ):
+                        continue
+                ko_mask_end = end
+                if any(_is_hangul_syllable(c) for c in a_fold):
+                    ko_ok, ko_mask_end = _has_korean_boundary(folded, idx, end)
+                    if not ko_ok:
+                        continue
+                _mark_masked(idx, ko_mask_end)
                 o_s, o_e = _orig_span(idx, end)
                 role = _role_for_span(o_s, o_e)
                 ck = str(rec['city_key'])
@@ -933,12 +1189,13 @@ class MultiCityGeoResolver:
                         end < len(folded) and '\u0400' <= folded[end] <= '\u04ff'
                     ):
                         continue
-                _mark_masked(idx, end)
-                # For Korean tokens, also mask attached trailing particle (`베이징이랑`) so residue scan stays clean
-                if any('\uac00' <= c <= '\ud7a3' for c in alias_key):
-                    tail_m = re.match(r'(?:이랑|랑|하고|에서|으로|까지|부터|과|와|로|에|은|는|이|가|을|를|도)', folded[end:])
-                    if tail_m is not None:
-                        _mark_masked(end, end + tail_m.end())
+                # For Korean Hangul aliases, enforce strict left/right syllable boundary (or valid standalone particle)
+                ko_mask_end = end
+                if any(_is_hangul_syllable(c) for c in alias_key):
+                    ko_ok, ko_mask_end = _has_korean_boundary(folded, idx, end)
+                    if not ko_ok:
+                        continue
+                _mark_masked(idx, ko_mask_end)
                 o_s, o_e = _orig_span(idx, end)
                 role = _role_for_span(o_s, o_e)
                 hits.append(
@@ -1030,6 +1287,29 @@ class MultiCityGeoResolver:
             else:
                 positive_hits.append(h)
 
+        # Demote `<city>(大酒店|大饭店|饭店|酒店|宾馆|酒家)` and `<City> Hotel/Inn/Resort/...` when another distinct city
+        # is present and that city ONLY appears as a hotel-name prefix (e.g. "在上海住北京饭店" / "Shanghai Beijing Hotel").
+        _hotel_suffix_re = re.compile(
+            r'^(?:大酒店|大饭店|饭店|酒店|宾馆|酒家|\s+(?:grand\s+)?(?:hotel|inn|resort|hostel|mansion|suites?)(?![a-z0-9_]))',
+            re.IGNORECASE,
+        )
+        non_hotel_city_keys = {
+            ck
+            for h in positive_hits
+            if h.kind != 'city' or not _hotel_suffix_re.match(nfkc[h.end:])
+            for ck in h.city_keys
+        }
+        demoted_hotel_spans: list[tuple[int, int, str]] = []
+        if non_hotel_city_keys:
+            filtered_pos: list[_SpanHit] = []
+            for h in positive_hits:
+                hm = _hotel_suffix_re.match(nfkc[h.end:]) if h.kind == 'city' else None
+                if hm is not None and h.city_keys and all(ck not in non_hotel_city_keys for ck in h.city_keys):
+                    demoted_hotel_spans.append((h.start, h.end + hm.end(), nfkc[h.start:h.end + hm.end()]))
+                    continue
+                filtered_pos.append(h)
+            positive_hits = filtered_pos
+
         # Attach protected streets (positive -> anchor if cities exist; excluded -> excluded_places)
         positive_protected_streets: list[tuple[int, int, str, tuple[str, ...]]] = []
         seen_pos_streets: set[str] = set()
@@ -1076,19 +1356,45 @@ class MultiCityGeoResolver:
                     anchor_records.append(GeoAnchor(label=street_surf, city_key=target_ck, kind='street'))
 
         # P2-2: Attach protected hotel brands (`G48`: "Shangri-La Hotel Guangzhou", "Shangri-La Hotel, Beijing")
-        for hb_s, hb_e, _hb_surf, _forbid in hotel_brand_hits:
-            # Find adjacent positive city mention (allow punctuation like ", ")
+        # Only merge adjacent city into `hotel_phrase` when separated by pure whitespace/punctuation
+        # (never swallow English prepositions like "in" from "Shangri-La Hotel in Beijing"!).
+        _punct_gap_re = re.compile(r'^[\s,，·\-]*$')
+        for hb_s, hb_e, hb_surf, _forbid in hotel_brand_hits:
             adj_city: _SpanHit | None = None
+            direct_adjacent = False
             for h in positive_hits:
-                if h.kind == 'city' and (0 <= h.start - hb_e <= 4 or 0 <= hb_s - h.end <= 4):
-                    adj_city = h
-                    break
+                if h.kind != 'city':
+                    continue
+                if 0 <= h.start - hb_e <= 6:
+                    gap = nfkc[hb_e:h.start]
+                    if _punct_gap_re.fullmatch(gap):
+                        adj_city = h
+                        direct_adjacent = True
+                        break
+                    if adj_city is None:
+                        adj_city = h
+                elif 0 <= hb_s - h.end <= 6:
+                    gap = nfkc[h.end:hb_s]
+                    if _punct_gap_re.fullmatch(gap):
+                        adj_city = h
+                        direct_adjacent = True
+                        break
+                    if adj_city is None:
+                        adj_city = h
+            if adj_city is None and positive_hits:
+                preceding = [h for h in positive_hits if h.end <= hb_s and h.city_keys]
+                adj_city = preceding[-1] if preceding else positive_hits[0]
             if adj_city is not None:
-                full_start = min(hb_s, adj_city.start)
-                full_end = max(hb_e, adj_city.end)
-                hotel_phrase = nfkc[full_start:full_end].strip()
-                tokens = tuple(tok.strip(',，;；') for tok in hotel_phrase.split() if tok.strip(',，;；'))
-                anchor_entries = tokens if (hotel_phrase.isascii() and len(tokens) > 1) else (hotel_phrase,)
+                if direct_adjacent:
+                    full_start = min(hb_s, adj_city.start)
+                    full_end = max(hb_e, adj_city.end)
+                    hotel_phrase = nfkc[full_start:full_end].strip()
+                    tokens = tuple(tok.strip(',，;；') for tok in hotel_phrase.split() if tok.strip(',，;；'))
+                    anchor_entries = tokens if (hotel_phrase.isascii() and len(tokens) > 1) else (hotel_phrase,)
+                else:
+                    hotel_phrase = hb_surf.strip()
+                    tokens = tuple(tok.strip(',，;；') for tok in hotel_phrase.split() if tok.strip(',，;；'))
+                    anchor_entries = (hotel_phrase,)
                 for entry in anchor_entries:
                     if entry not in anchors:
                         anchors.append(entry)
@@ -1101,6 +1407,13 @@ class MultiCityGeoResolver:
                             tokens=tokens,
                         )
                     )
+
+        for dh_s, _dh_e, dh_surf in demoted_hotel_spans:
+            if positive_hits and dh_surf not in anchors:
+                preceding = [h for h in positive_hits if h.end <= dh_s and h.city_keys]
+                target_ck = preceding[-1].city_keys[-1] if preceding else positive_hits[0].city_keys[0]
+                anchors.append(dh_surf)
+                anchor_records.append(GeoAnchor(label=dh_surf, city_key=target_ck, kind='hotel_brand'))
 
         for h in positive_hits:
             if h.explicit_first and h.city_keys:
@@ -1217,6 +1530,8 @@ class MultiCityGeoResolver:
                 or any(not (ps_e <= seg_start or ps_s >= seg_end) for ps_s, ps_e, _, _, _ in protected_street_hits)
                 or any(not (hb_e <= seg_start or hb_s >= seg_end) for hb_s, hb_e, _, _ in hotel_brand_hits)
                 or any(not (pt_e <= seg_start or pt_s >= seg_end) for pt_s, pt_e, _ in protected_transit_hits)
+                or any(not (pf_e <= seg_start or pf_s >= seg_end) for pf_s, pf_e, _ in protected_food_hits)
+                or any(not (dh_e <= seg_start or dh_s >= seg_end) for dh_s, dh_e, _ in demoted_hotel_spans)
                 or any(not (hm_e <= seg_start or hm_s >= seg_end) for hm_s, hm_e, _, _ in homonym_hits)
             )
 
@@ -1271,6 +1586,9 @@ class MultiCityGeoResolver:
 
         if ordered_keys and missing_tokens:
             rec_keys = tuple(dict.fromkeys(ordered_keys))
+            sanitized_missing = tuple(
+                dict.fromkeys(_sanitize_raw_city_codes(tok, norm_loc) for tok in missing_tokens)
+            )
             return GeoResolutionResult(
                 state='partial',
                 locale=norm_loc,
@@ -1280,9 +1598,9 @@ class MultiCityGeoResolver:
                 choices=(),
                 formal_writes=0,
                 recognized=rec_keys,
-                missing=tuple(missing_tokens),
+                missing=sanitized_missing,
                 clarification_prompt=self._build_clarification(
-                    'partial', norm_loc, (), rec_keys, tuple(missing_tokens)
+                    'partial', norm_loc, (), rec_keys, sanitized_missing
                 ),
                 catalog_version=self._catalog_version,
             )
@@ -1408,7 +1726,7 @@ class MultiCityGeoResolver:
             state=state,
             locale=norm_loc,
             ordered_parent_keys=final_keys,
-            anchors=tuple(anchors),
+            anchors=tuple(_sanitize_raw_city_codes(a, norm_loc) for a in anchors),
             anchor_records=tuple(anchor_records),
             duration_days=duration_days,
             choices=(),
@@ -1416,20 +1734,15 @@ class MultiCityGeoResolver:
             order=order_kind,
             required_adcodes=tuple(required_adcodes),
             excluded=tuple(excluded_cities),
-            excluded_places=tuple(excluded_places),
+            excluded_places=tuple(_sanitize_raw_city_codes(p, norm_loc) for p in excluded_places),
             transfer_only=tuple(transfer_only_cities),
-            protected=tuple(dict.fromkeys(surf for _, _, surf in protected_transit_hits)),
+            protected=tuple(dict.fromkeys(_sanitize_raw_city_codes(surf, norm_loc) for _, _, surf in protected_transit_hits)),
             separate_visits=separate_visits,
             cross_boundary_review=cross_boundary,
             advisory=fixture_advisory,
             display_summary=summary,
             catalog_version=self._catalog_version,
         )
-        # Defense-in-depth: guarantee ZERO raw `CN_XXXXXX` leaks in any user-visible field!
-        for surface in result.user_visible_texts():
-            leaked = find_raw_city_codes(surface)
-            if leaked:
-                raise AssertionError(f'Bare internal city code leaked into GeoResolutionResult surface: {leaked}')
         return result
 
 
