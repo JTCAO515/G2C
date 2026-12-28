@@ -58,7 +58,9 @@ export const GET: APIRoute = () => {
 - [China eSIM Lock, Mainland CH/A & Roaming Checker](${SITE_URL}/tools/china-esim-compatibility-checker) — 10-second carrier-lock & CH/A dual-SIM check with airport physical SIM / pocket Wi-Fi / +86 fallback routing and user-editable roaming comparison.
 - [Chinese Food Allergy, Halal & Diet Card Builder](${SITE_URL}/tools/chinese-allergy-halal-card) — Standalone 9-allergen, Halal & vegetarian Chinese + Pinyin card builder with local PNG export and China 120 emergency notice (communication aid only).
 
-## On-demand bilingual remote concierge
+## On-demand bilingual remote concierge & Trip Passes
+- [China Trip Workbench (/plan)](${SITE_URL}/plan) — 8-language (EN/ZH/JA/KO/FR/ES/RU/DE) desktop dual-pane planner with AnswerBlock v2 decision cards, short-lived direct HK SSE tokens, .ics export, and zero-PII shared trip links (\`/t/{id}\`).
+- [China Ready Starter Pack & Non-Renewing Trip Passes (/start)](${SITE_URL}/start) — $34.99 China Ready Starter Pack ($19.99 15-day 10GB eSIM + $15.00 14-day Explorer Pass under transparent ADR-0018 split) plus 6 Trip Passes ($11.99–$59.99) unlocking member $5 eSIM + $8 airport pickup coupons.
 - [Go2China Bilingual Remote Concierge](${SITE_URL}/concierge) — Per-request English–Mandarin phone calls ($4.99), popular restaurant booking assist ($7.99), and fine-dining coordination ($19.99) with fail-closed checkout/request confirmation, full refund if unconfirmed, zero official-venue ticket scalping, and zero third-party deposit collection.
 
 ## Verified pillar guides (EN / JA / KO / FR / ES / RU / AR + plain-text .md mirrors)

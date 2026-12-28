@@ -21,7 +21,7 @@ from typing import Callable, Literal, Mapping
 from urllib.parse import quote
 
 from ...disclosure import Quote
-from ...orders.pii_guard import assert_no_sensitive_data
+from ...orders.pii_guard import assert_no_sensitive_data, generate_safe_opaque_id
 from ...orders.state_machine import SupplierVerdict
 from ...payments.supplier_sdk import ReceiptDeduplicator, SupplierSdkReceipt
 from ...registry import FulfillmentMode, LegalEntity
@@ -546,7 +546,7 @@ class HotelRateOffer:
 
     def to_quote(self, *, quote_id: str | None = None) -> Quote:
         return Quote(
-            quote_id=quote_id or f'qh_{self.supplier_id}_{self.offer_id}',
+            quote_id=quote_id or generate_safe_opaque_id('qh', 12),
             supplier_id=self.supplier_id,
             mor_entity=self.mor_entity,
             seller_name=self.hotel_name,

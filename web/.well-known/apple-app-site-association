@@ -37,6 +37,16 @@
             "comment": "Keep web concierge & checkout strictly in browser (Apple 3.1.1 safe)"
           },
           {
+            "/": "/start*",
+            "exclude": true,
+            "comment": "Keep China Ready Starter Pack web landing page in browser (Apple 3.1.1 safe)"
+          },
+          {
+            "/": "/checkout*",
+            "exclude": true,
+            "comment": "Keep isolated web checkout strictly in browser (Apple 3.1.1 safe)"
+          },
+          {
             "/": "/tools",
             "exclude": true,
             "comment": "Keep English web micro-tools hub in browser until native handoff ships"

@@ -109,6 +109,13 @@ enum LioCachedFormatters {
         return formatter
     }
 
+    static let mediumDateLocalized = Locked<DateFormatter> {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .medium
+        formatter.timeStyle = .none
+        return formatter
+    }
+
     // MARK: - ISO8601DateFormatters
 
     static let iso8601InternetDateTime = Locked<ISO8601DateFormatter> {
@@ -188,6 +195,15 @@ enum LioCachedFormatters {
         iso8601FullDate.withFormatter { formatter in
             guard let parsed = formatter.date(from: text) else { return false }
             return formatter.string(from: parsed) == text
+        }
+    }
+
+    static func formatMediumDate(_ date: Date, localeIdentifier: String) -> String {
+        mediumDateLocalized.withFormatter { formatter in
+            if formatter.locale.identifier != localeIdentifier {
+                formatter.locale = Locale(identifier: localeIdentifier)
+            }
+            return formatter.string(from: date)
         }
     }
 

@@ -50,6 +50,8 @@ export const AASA_UNIVERSAL_LINK_COMPONENTS: AasaComponentRule[] = [
   { '/': '/ask-lio*', exclude: true, comment: 'Keep web Ask Lio portal in browser' },
   { '/': '/privacy*', exclude: true, comment: 'Keep legal privacy page readable in browser' },
   { '/': '/concierge*', exclude: true, comment: 'Keep web concierge & checkout strictly in browser (Apple 3.1.1 safe)' },
+  { '/': '/start*', exclude: true, comment: 'Keep China Ready Starter Pack web landing page in browser (Apple 3.1.1 safe)' },
+  { '/': '/checkout*', exclude: true, comment: 'Keep isolated web checkout strictly in browser (Apple 3.1.1 safe)' },
   { '/': '/tools', exclude: true, comment: 'Keep English web micro-tools hub in browser until native handoff ships' },
   { '/': '/tools/*', exclude: true, comment: 'Keep English web micro-tools in browser until native handoff ships' },
   { '/': '/*/tools', exclude: true, comment: 'Keep localized web micro-tools hubs in browser until native handoff ships' },

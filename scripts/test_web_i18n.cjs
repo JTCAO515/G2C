@@ -166,7 +166,7 @@ test("app.js, privacy.js and credits.js keep ar RTL intact and handle ja/ko safe
   }
 });
 
-test("journey.js safely falls back to en for non-zh site languages", async () => {
+test("journey.js supports all 8 planner languages (en/zh/ja/ko/fr/es/ru/de) and safely falls back to en for ar", async () => {
   const { describeDiff } = await import(pathToFileURL(path.join(WEB, "chat/journey.js")).href);
   const diff = {
     op: 0,
@@ -176,8 +176,13 @@ test("journey.js safely falls back to en for non-zh site languages", async () =>
     marks: ["user"],
   };
   const en = describeDiff(diff, "en");
-  for (const lang of ["fr", "ja", "ru", "es", "ko", "ar", "de"]) {
-    assert.deepEqual(describeDiff(diff, lang), en, lang);
-  }
+  assert.deepEqual(describeDiff(diff, "ar"), en, "ar should safely fall back to en");
+  assert.deepEqual(describeDiff(diff, "pt"), en, "unknown locale should safely fall back to en");
   assert.match(describeDiff(diff, "zh").title, /移动/);
+  for (const lang of ["fr", "ja", "ru", "es", "ko", "de"]) {
+    const localized = describeDiff(diff, lang);
+    assert.ok(localized.title && localized.title !== en.title, `${lang} should render localized move_item title`);
+    assert.ok(localized.before.includes("Temple") && localized.after.includes("Temple"), `${lang} keeps stop name`);
+    assert.ok(localized.notes.length === 1 && localized.notes[0].trim().length > 0, `${lang} localized mark note`);
+  }
 });

@@ -2335,7 +2335,7 @@ struct LioMeSettingsPage: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("lio.me.privacy-policy")
-                if LioAppStoreReleaseFeature.showsPlaceholderSubscription() {
+                if LioAppStoreReleaseFeature.showsTripPassStore() {
                     LioSettingsRowDivider()
                     NavigationLink {
                         LioSubscriptionView(language: language)

@@ -8,7 +8,7 @@ import threading
 from typing import Any, Mapping, Protocol
 
 from ..registry import FulfillmentMode, LegalEntity, ProductType
-from .pii_guard import assert_no_sensitive_data
+from .pii_guard import assert_no_sensitive_data, generate_safe_opaque_id
 from .state_machine import (
     OrderStatus,
     PaymentStatus,
@@ -37,7 +37,7 @@ def _utc_now() -> datetime:
 
 
 def _new_order_id() -> str:
-    return 'co_' + secrets.token_hex(16)
+    return generate_safe_opaque_id('co', 16)
 
 
 @dataclass(frozen=True)

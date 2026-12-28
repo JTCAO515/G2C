@@ -27,7 +27,7 @@ import secrets
 import threading
 from typing import Any, Literal, Mapping, Protocol, Sequence
 
-from ...orders.pii_guard import assert_no_sensitive_data
+from ...orders.pii_guard import assert_no_sensitive_data, generate_safe_opaque_id
 from ...orders.repository import CommerceOrder, OrderNotFoundError, OrderRepository
 from ...orders.state_machine import InvalidStateTransitionError, OrderStatus, PaymentStatus
 from ...payments.cn_split_pay import (
@@ -485,7 +485,7 @@ def issue_experience_deposit(
     stamp = utc_now() if now is None else _require_aware_utc(now, 'now')
 
     record = ExperienceDepositRecord(
-        deposit_id='ed_' + secrets.token_hex(16),
+        deposit_id=generate_safe_opaque_id('ed', 16),
         order_id=clean_order_id,
         user_id=clean_user_id,
         experience_type=experience_type,

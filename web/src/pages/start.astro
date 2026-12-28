@@ -1,0 +1,243 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { COPY } from '../data/locales';
+import {
+  CHINA_READY_STARTER_PACK,
+  TRIP_PASS_MATRIX,
+} from '../lib/start-pack';
+import {
+  ICP_FILING_NUMBER,
+  LEGAL_ENTITY_ADDRESS,
+  LEGAL_ENTITY_NAME,
+  SITE_URL,
+  canonicalUrl,
+} from '../data/seo';
+
+const copy = COPY.en;
+const title = 'China Ready Starter Pack ($34.99) & Non-Renewing Trip Passes — Go2China';
+const description =
+  'Prepare for mainland China in one step: $34.99 China Ready Starter Pack (15-day 10GB eSIM + 14-day Explorer Trip Pass) plus 6 non-renewing Trip Passes ($11.99–$59.99) unlocking $5 eSIM and $8 airport pickup member coupons.';
+const lastUpdated = '2026-12-28';
+const canonical = canonicalUrl('/start');
+
+const faqs = [
+  {
+    q: 'Do Go2China Trip Passes auto-renew?',
+    a: 'No. All five travel Trip Passes (7-Day Sprint Pass, 14-Day Explorer Pass, 30-Day Explorer Pass, Duo 14-Day Pass, and Guardian VIP Pass) are one-time non-renewing passes that expire naturally after your trip — zero surprise monthly charges. Only China Business Annual ($59.99/year) is annual and cancelable anytime.',
+  },
+  {
+    q: 'How is the $34.99 China Ready Starter Pack split under ADR-0018?',
+    a: 'The $34.99 bundle transparently splits into two separate accounting line items: $19.99 for the 15-day 10GB mainland China roaming eSIM (fulfilled by our external telecom supplier under the HK entity) and $15.00 for the 14-day Go2China Explorer Trip Pass ($4.99 bundle discount off $19.99 standalone).',
+  },
+  {
+    q: 'What happens to my travel memory and emergency cards when a Pass expires?',
+    a: 'Your memories are never auto-deleted on expiry, and all P0 mainland China safety and offline emergency cards (110/120/119/122/12308/12367) remain permanently free.',
+  },
+  {
+    q: 'How do the $5 eSIM and $8 airport pickup member coupons work?',
+    a: 'Every active Trip Pass unlocks member physical-service discount coupons ($5 off eligible eSIM orders — two $5 coupons on the Duo Pass — plus $8 off airport transfers). Physical telecom and transport orders are settled exclusively on external web/commerce payment rails and strictly segregated from digital Pass accounting.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'Go2China',
+      legalName: LEGAL_ENTITY_NAME,
+      url: `${SITE_URL}/`,
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/assets/g2c-logo.png`, width: 192, height: 192 },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: 'Go2China',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+    {
+      '@type': 'Product',
+      '@id': `${canonical}#starter-pack`,
+      name: CHINA_READY_STARTER_PACK.name,
+      description: CHINA_READY_STARTER_PACK.tagline,
+      brand: { '@type': 'Brand', name: 'Go2China' },
+      offers: {
+        '@type': 'Offer',
+        price: CHINA_READY_STARTER_PACK.totalPriceUsd,
+        priceCurrency: CHINA_READY_STARTER_PACK.currency,
+        availability: 'https://schema.org/InStock',
+        url: `${SITE_URL}/checkout?sku=${CHINA_READY_STARTER_PACK.skuId}`,
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Go2China', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'China Ready Starter Pack', item: canonical },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+<BaseLayout
+  locale="en"
+  title={title}
+  description={description}
+  canonical={canonical}
+  jsonLd={jsonLd}
+>
+  <Header copy={copy} homeHref="/" />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Go2China</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">China Ready Starter Pack</span>
+    </nav>
+
+    <article class="doc-card" data-start-pack-page>
+      <div class="doc-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>ADR-0006 &amp; ADR-0018 · Zero Auto-Renewal</span>
+        <span class="verified-chip">Updated <time datetime={lastUpdated}>{lastUpdated}</time></span>
+      </div>
+      <h1>China Ready Starter Pack — <bdi dir="ltr">$34.99 USD</bdi></h1>
+      <p class="doc-lede">
+        Land in mainland China connected and ready in one transparent purchase: a <strong>15-Day 10GB Mainland China Roaming eSIM</strong> paired with our <strong>14-Day Go2China Explorer Trip Pass</strong> — save <bdi dir="ltr">$4.99</bdi> vs buying separately, sync instantly into the Go2China iOS App via single-use QR, and never worry about forgotten monthly subscriptions.
+      </p>
+
+      <aside class="verified-summary">
+        <h2>Transparent ADR-0018 Split (<bdi dir="ltr">$34.99 USD</bdi> total)</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                <th>Line item</th>
+                <th>Allocation</th>
+                <th>Fulfillment &amp; ledger isolation</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CHINA_READY_STARTER_PACK.splitItems.map((item) => (
+                <tr>
+                  <td><strong>{item.label}</strong></td>
+                  <td><bdi dir="ltr">${item.priceUsd} USD</bdi></td>
+                  <td>{item.morNote}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="guide-cta-actions" style="margin-top:14px;">
+          <a class="btn btn-primary" href={`/checkout?sku=${CHINA_READY_STARTER_PACK.skuId}`}>
+            Continue to Web Checkout ($34.99) →
+          </a>
+          <a class="btn btn-glass btn-sm" href="/tools/china-esim-compatibility-checker">
+            Check Phone eSIM Lock &amp; CH/A First (10s)
+          </a>
+        </div>
+      </aside>
+
+      <aside class="verified-summary warn-box">
+        <h2>Check phone eSIM compatibility before buying</h2>
+        <p style="margin:0;">
+          Carrier-locked phones and Mainland China (CH/A) dual-SIM hardware do not support travel eSIM profiles. Run our free 10-second <a href="/tools/china-esim-compatibility-checker"><strong>eSIM Compatibility Checker</strong></a> first — checkout requires explicit device compatibility confirmation before any payment is created.
+        </p>
+      </aside>
+
+      <section class="doc-section">
+        <h2>All 6 Go2China Trip Passes (Non-Renewing Matrix)</h2>
+        <p>
+          Prefer a standalone Trip Pass without bundled eSIM? Every Trip Pass unlocks <strong>$5 off eSIM</strong> (2× $5 on Duo) + <strong>$8 off airport transfers</strong> for external physical services, while keeping all P0 China emergency cards (110/120/119/122/12308/12367) permanently free.
+        </p>
+        <div class="concierge-tier-grid">
+          {TRIP_PASS_MATRIX.map((pass) => (
+            <article class="guide-card concierge-tier-card" data-pass-sku={pass.skuId}>
+              <span class="guide-cat">{pass.badge || pass.durationLabel}</span>
+              <h3>{pass.name}</h3>
+              <p class="concierge-price"><bdi dir="ltr">${pass.priceUsd} USD</bdi> <span>· {pass.billingModel}</span></p>
+              <p>{pass.summary}</p>
+              <ul class="doc-list">
+                <li>{pass.esimCouponCount}× ${pass.esimCouponUsd} off eSIM member coupon (physical service)</li>
+                <li>1× ${pass.transferCouponUsd} off airport pickup member coupon (physical service)</li>
+                <li>Memories preserved after expiry · P0 emergency cards always free</li>
+              </ul>
+              <div class="concierge-tier-cta">
+                <a class="btn btn-primary btn-sm" href={`/checkout?sku=${pass.skuId}`}>
+                  Select on Web Checkout (${pass.priceUsd}) →
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>Dual-channel web settlement &amp; Web-to-App QR sync</h2>
+        <ul class="doc-list">
+          <li><strong>USD native acquiring:</strong> Web checkout runs on an isolated-CSP page supporting Airwallex HK USD direct acquiring (primary) and Stripe HK/US backup rails (strictly fail-closed when credentials are not configured).</li>
+          <li><strong>Instant QR sync:</strong> After payment confirmation, scan a 5-minute single-use anti-replay QR code to sync your Trip Pass, eSIM voucher, and member coupons directly into the Go2China iOS App.</li>
+          <li><strong>Zero official-venue commissions:</strong> The 10 official-only attractions (Palace Museum, National Museum of China, etc.) remain zero-commission official-portal handoffs across every tier.</li>
+        </ul>
+      </section>
+
+      <section class="doc-section">
+        <h2>Operator &amp; refund policy</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <tbody>
+              <tr>
+                <th style="width:36%;">Operator</th>
+                <td>{LEGAL_ENTITY_NAME}</td>
+              </tr>
+              <tr>
+                <th>Registered address</th>
+                <td>{LEGAL_ENTITY_ADDRESS}</td>
+              </tr>
+              <tr>
+                <th>ICP filing</th>
+                <td><bdi dir="ltr">{ICP_FILING_NUMBER}</bdi></td>
+              </tr>
+              <tr>
+                <th>Support &amp; refund desk</th>
+                <td><a href="mailto:admin@go2china.space"><strong>admin@go2china.space</strong></a> (see <a href="/refund-policy">Refund Policy</a>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>FAQ</h2>
+        <div class="faq-list">
+          {faqs.map((item) => (
+            <details class="faq-item" open>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div class="guide-cta-actions" style="margin-top:24px;">
+        <a class="btn btn-glass btn-sm" href="/plan">Open 8-Language /plan Workbench</a>
+        <a class="btn btn-glass btn-sm" href="/tools/china-esim-compatibility-checker">eSIM Compatibility Checker</a>
+        <a class="btn btn-glass btn-sm" href="/refund-policy">Refund Policy</a>
+        <a class="btn btn-glass btn-sm" href="/terms">Terms of Service</a>
+      </div>
+    </article>
+  </main>
+  <Footer copy={copy} />
+</BaseLayout>

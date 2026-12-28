@@ -144,7 +144,7 @@ struct LioMeAccessibilityTests {
         #expect(accountPage.contains("Text(LioMePagesCopy.deleteAccountNote(language))\n                        .foregroundStyle(LioTheme.ink)"))
 
         let meView = try loadSource("LioMeView.swift")
-        let profilePreview = try slice(meView, from: "private struct LioProfilePreview: View {", until: "/// Plans preview only:")
+        let profilePreview = try slice(meView, from: "private struct LioProfilePreview: View {", until: "struct LioSubscriptionView: View {")
         #expect(profilePreview.contains(".foregroundStyle(LioTheme.ink)"))
     }
 

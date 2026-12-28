@@ -20,6 +20,11 @@ const {
 } = require("./_chat-session");
 const HK = "https://api-beta.go2china.space";
 const SITE = "https://go2china.space";
+const DIRECT_SSE_ORIGINS = new Set([
+  "https://api.go2china.space",
+  "https://api-beta.go2china.space",
+]);
+const SSE_STREAM_TOKEN_RE = /^g2csse1\.[A-Za-z0-9_-]{16,1024}\.[A-Za-z0-9_-]{32,128}$/;
 const GET = new Set([
   "options",
   "status",
@@ -51,6 +56,7 @@ const POST = new Set([
   "decline",
   "undo",
   "v2-turns",
+  "stream-token",
   "cleanup-prepare",
   "cleanup-confirm",
 ]);
@@ -487,6 +493,83 @@ function validateV2TurnBody(value) {
       if (rv !== null && rv !== undefined && (typeof rv !== "string" || !V2_OPAQUE_RE.test(rv))) invalid();
     }
   }
+}
+
+async function handleStreamToken(req, res, session) {
+  const { value } = await body(req, "application/json", 512);
+  if (value === null || typeof value !== "object" || Array.isArray(value)) invalid();
+  const keys = Object.keys(value);
+  if (
+    keys.length < 1 ||
+    keys.length > 2 ||
+    !Object.hasOwn(value, "turn_id") ||
+    keys.some((k) => k !== "turn_id" && k !== "ttl_seconds")
+  )
+    invalid();
+  const turnId = value.turn_id;
+  if (typeof turnId !== "string" || !V2_TURN_ID_RE.test(turnId)) invalid();
+  let ttlSeconds = 60;
+  if (Object.hasOwn(value, "ttl_seconds")) {
+    if (
+      typeof value.ttl_seconds !== "number" ||
+      !Number.isSafeInteger(value.ttl_seconds) ||
+      value.ttl_seconds < 15 ||
+      value.ttl_seconds > 90
+    )
+      invalid();
+    ttlSeconds = value.ttl_seconds;
+  }
+
+  const result = await upstream("/v2/turns/stream-tokens", {
+    token: session.token,
+    bytes: Buffer.from(JSON.stringify({ turn_id: turnId, ttl_seconds: ttlSeconds })),
+  });
+  if (!result.response.ok) return relay(res, result, { clearSessionOn401: true });
+  const d = result.data;
+  if (
+    !d ||
+    typeof d !== "object" ||
+    typeof d.stream_token !== "string" ||
+    !SSE_STREAM_TOKEN_RE.test(d.stream_token) ||
+    d.turn_id !== turnId ||
+    !Number.isFinite(Date.parse(d.expires_at)) ||
+    !Number.isSafeInteger(d.ttl_seconds) ||
+    d.ttl_seconds < 15 ||
+    d.ttl_seconds > 90
+  ) {
+    throw new Problem(502, "invalid_upstream_response");
+  }
+  const expectedPath = "/v2/turns/" + encodeURIComponent(turnId) + "/events";
+  let directUrl = HK + expectedPath;
+  if (d.direct_url !== undefined && d.direct_url !== null) {
+    if (typeof d.direct_url !== "string") throw new Problem(502, "invalid_upstream_response");
+    let parsed;
+    try {
+      parsed = new URL(d.direct_url);
+    } catch {
+      throw new Problem(502, "invalid_upstream_response");
+    }
+    if (
+      !DIRECT_SSE_ORIGINS.has(parsed.origin) ||
+      parsed.pathname !== expectedPath ||
+      parsed.search ||
+      parsed.hash ||
+      parsed.username ||
+      parsed.password
+    ) {
+      throw new Problem(502, "invalid_upstream_response");
+    }
+    directUrl = parsed.origin + parsed.pathname;
+  }
+  res.setHeader("Referrer-Policy", "no-referrer");
+  return respond(res, 200, {
+    stream_token: d.stream_token,
+    turn_id: turnId,
+    direct_url: directUrl,
+    expires_at: d.expires_at,
+    ttl_seconds: d.ttl_seconds,
+    token_type: "Bearer",
+  });
 }
 
 async function relayV2Events(req, res, session, url) {
@@ -1137,6 +1220,8 @@ async function handle(req, res) {
     bytes = input.bytes;
     media = "application/json";
     path = "/v2/turns";
+  } else if (op === "stream-token") {
+    return handleStreamToken(req, res, session);
   } else if (op === "journey") {
     path = "/v1/journey";
   } else if (op === "action") {

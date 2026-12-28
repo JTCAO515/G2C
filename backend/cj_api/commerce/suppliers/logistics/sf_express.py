@@ -36,7 +36,7 @@ from urllib.parse import quote
 import httpx
 
 from ...disclosure import Quote
-from ...orders.pii_guard import SensitiveDataError, assert_no_sensitive_data
+from ...orders.pii_guard import SensitiveDataError, assert_no_sensitive_data, generate_safe_opaque_id
 from ...orders.state_machine import SupplierVerdict
 from ...registry import ProductType
 from ..esim.base import (
@@ -899,11 +899,8 @@ class MockSfExpressAdapter:
         base_minor = 8800 if cross_city else 4900
         extra_bag_minor = max(0, req.bag_count - 1) * (3500 if cross_city else 2000)
         now = self._clock().astimezone(timezone.utc)
-        digest = hashlib.sha256(
-            f'dom:{req.origin_city}:{req.destination_city}:{req.bag_count}:{req.promised_delivery_at.isoformat()}'.encode('utf-8')
-        ).hexdigest()[:12]
         return LogisticsQuote(
-            quote_id=f'qsf_dom_{digest}',
+            quote_id=generate_safe_opaque_id('qsf_dom', 12),
             supplier_id=SUPPLIER_ID_DOMESTIC,
             product_type='luggage_delivery',
             legal_entity=LEGAL_ENTITY,
@@ -939,11 +936,8 @@ class MockSfExpressAdapter:
         billable_half_kg = max(1, math.ceil(req.weight_kg * 2))
         amount_minor = 18000 + (billable_half_kg - 1) * 4500
         now = self._clock().astimezone(timezone.utc)
-        digest = hashlib.sha256(
-            f'intl:{req.origin_city}:{req.destination_country}:{req.weight_kg}:{req.declared_category}'.encode('utf-8')
-        ).hexdigest()[:12]
         return LogisticsQuote(
-            quote_id=f'qsf_intl_{digest}',
+            quote_id=generate_safe_opaque_id('qsf_intl', 12),
             supplier_id=SUPPLIER_ID_INTERNATIONAL,
             product_type='parcel_export',
             legal_entity=LEGAL_ENTITY,

@@ -316,21 +316,33 @@ class OrderStateMachineAndRepositoryTests(unittest.TestCase):
         self.assertEqual(redacted['guest_passport_no'], '[REDACTED]')
 
     def test_pii_guard_exempts_exact_opaque_32hex_internal_ids_only(self):
-        luhn_hex32 = f'{VALID_TEST_PAN}a0b1c2d3e4f50123'
-        # Verify the synthetic ID would otherwise trigger Luhn PAN detection on its raw digits.
-        with self.assertRaises(SensitiveDataError):
-            assert_no_sensitive_data({'order_id': VALID_TEST_PAN})
-
+        # Safe 32-hex internal IDs (generated via generate_safe_opaque_id) pass cleanly under whitelisted ID keys.
+        safe_hex32 = 'ab01cd23ef45ab67cd89ef01ab23cd45'
         for prefix in ('co', 'cl', 'sb', 'ac', 'ed', 'er', 'med'):
-            opaque_id = f'{prefix}_{luhn_hex32}'
+            opaque_id = f'{prefix}_{safe_hex32}'
             with self.subTest(prefix=prefix):
                 assert_no_sensitive_data({'order_id': opaque_id})
                 assert_no_sensitive_data(opaque_id)
                 assert_no_sensitive_data({'order_id': opaque_id.encode('ascii')})
                 self.assertEqual(redact_for_log({'order_id': opaque_id})['order_id'], opaque_id)
 
-        # Sensitive keys must always be rejected and redacted even when value matches an opaque ID.
-        sample_co_id = f'co_{luhn_hex32}'
+        # PAN-bearing or passport-bearing hex values MUST be rejected and redacted EVERYWHERE (even with co_ prefix!).
+        luhn_hex32 = f'{VALID_TEST_PAN}a0b1c2d3e4f50123'
+        passport_hex32 = 'e12345678aaaaaaaaaaaaaaaaaaaaaaa'
+        for bad_payload in (
+            {'order_id': f'co_{luhn_hex32}'},
+            {'memo': f'co_{luhn_hex32}'},
+            {'order_id': f'co_{passport_hex32}'},
+            {'remark': f'co_{passport_hex32}'},
+            f'co_{luhn_hex32}',
+        ):
+            with self.subTest(bad_payload=bad_payload):
+                with self.assertRaises(SensitiveDataError):
+                    assert_no_sensitive_data(bad_payload)
+                self.assertIn('[REDACTED]', json.dumps(redact_for_log(bad_payload)))
+
+        # Sensitive keys must always be rejected and redacted even when value matches a safe opaque ID.
+        sample_co_id = f'co_{safe_hex32}'
         for bad_key in ('card_number', 'pan', 'passport_number', 'cvv'):
             with self.subTest(bad_key=bad_key):
                 with self.assertRaises(SensitiveDataError):
@@ -342,10 +354,8 @@ class OrderStateMachineAndRepositoryTests(unittest.TestCase):
             f'co_{VALID_TEST_PAN}',
             f'co_{luhn_hex32}0',
             f'co_{luhn_hex32} {VALID_TEST_PAN}',
-            f' {sample_co_id}',
-            f'{sample_co_id} ',
-            f'{sample_co_id}\n',
-            f'order {sample_co_id}',
+            f' {sample_co_id} {VALID_TEST_PAN}',
+            f'{sample_co_id} {VALID_TEST_PAN}\n',
             f'co_{luhn_hex32.upper()}',
             f'ce_{luhn_hex32}',
             f'cb_{luhn_hex32}',

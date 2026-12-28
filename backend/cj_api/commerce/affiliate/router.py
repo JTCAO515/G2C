@@ -8,6 +8,7 @@ from typing import Any, Callable, Mapping, Protocol
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
+from ..orders.pii_guard import generate_safe_opaque_id
 from ..registry import CommerceSwitches
 from .links import UnsafeDestinationError, build_affiliate_link
 
@@ -110,7 +111,7 @@ def register_commerce_affiliate_routes(
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
         click = AffiliateClickRecord(
-            click_id='ac_' + secrets.token_hex(16),
+            click_id=generate_safe_opaque_id('ac', 16),
             sub_id=result.sub_id,
             partner_id=result.partner_id,
             product_type=result.product_type,

@@ -16,6 +16,7 @@ import re
 import secrets
 from typing import Any, Literal, Mapping, Protocol, Sequence
 
+from ..orders.pii_guard import generate_safe_opaque_id
 from ..registry import LegalEntity
 
 CommissionStatus = Literal['estimated', 'locked', 'payable', 'reversed', 'non_withdrawable_credit']
@@ -39,11 +40,11 @@ def _utc_now() -> datetime:
 
 
 def _new_entry_id() -> str:
-    return 'cl_' + secrets.token_hex(16)
+    return generate_safe_opaque_id('cl', 16)
 
 
 def _new_batch_id() -> str:
-    return 'sb_' + secrets.token_hex(16)
+    return generate_safe_opaque_id('sb', 16)
 
 
 @dataclass(frozen=True)

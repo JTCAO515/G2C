@@ -718,7 +718,7 @@ struct LioV4AnswerBlockV2Tests {
           "batch_id":"00000000-0000-0000-0000-000000000953",
           "view_ref":"00000000-0000-0000-0000-000000000954",
           "revision":1,
-          "risk":"R0",
+          "risk":"R2",
           "release":"verified_batch",
           "blocks":[
             {"kind":"tool_action_strip","block_id":"00000000-0000-0000-0000-000000000962","entries":[{"tool":"taxi","parameters_ref":null}]}

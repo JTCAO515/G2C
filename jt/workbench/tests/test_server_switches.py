@@ -40,7 +40,7 @@ def login(browser, auth, role=Role.ADMIN):
 def test_catalogue_covers_registered_switches_and_separates_client_flags():
     server = [row for row in ENTRIES if row.source != "iOS"]
     assert len({row.key for row in ENTRIES}) == len(ENTRIES)
-    assert len(server) == 242  # +2: CJ_V4_TURNS_ENABLED, CJ_LIO_ANSWER_BLOCK_V2 (#3724); +3: CJ_HK_PG_PROFILE, CJ_WORKER_DB_SESSION_REUSE, CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF (B110-1, #3653)
+    assert len(server) == 244  # +2: CJ_V4_TURNS_ENABLED, CJ_LIO_ANSWER_BLOCK_V2 (#3724); +3: CJ_HK_PG_PROFILE, CJ_WORKER_DB_SESSION_REUSE, CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF (B110-1, #3653); +2: CJ_COMMERCE_TRIP_PASS_ENABLED, CJ_COMMERCE_WEB_CHECKOUT_ENABLED (B110-5)
     assert all(row.purpose and row.default and row.dependencies and row.impact
                and row.route and row.verify and row.rollback for row in ENTRIES)
     for row in server:
@@ -73,9 +73,9 @@ def test_catalogue_covers_registered_switches_and_separates_client_flags():
     assert {key for key in keys if key.startswith("scene:")} == set(leaves(scenes, "scene:"))
     manifest = json.loads((ROOT / "tooling/release/app_flags.json").read_text())
     flags = [row for row in ENTRIES if row.source == "iOS" and row.key != "G2CDemoBeta"]
-    assert len(ENTRIES) - len(server) == 88
+    assert len(ENTRIES) - len(server) == 89
     assert [(row.key, row.impact) for row in flags] == [(f["setting"], f["plist"]) for f in manifest["flags"]]
-    assert Counter(row.route for row in flags) == {"可远程调节": 21, "仅紧急关闭": 18, "必须随包": 48}
+    assert Counter(row.route for row in flags) == {"可远程调节": 21, "仅紧急关闭": 18, "必须随包": 49}
     assert all(row.scope for row in flags)
 
 
@@ -92,7 +92,7 @@ def test_only_admin_can_access_catalogue(auth):
         assert response.status_code == 200
         assert "access-control-allow-origin" not in response.headers
         assert response.headers["cache-control"] == "no-store"
-        assert "242" in response.text and "88" in response.text
+        assert "244" in response.text and "89" in response.text
         assert browser.post(PATH).status_code == 405
         assert [event.actor for event in auth.store.audit_events() if event.action == AuditAction.VIEW][-1] == "admin"
 

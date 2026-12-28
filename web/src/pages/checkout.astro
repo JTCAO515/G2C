@@ -1,0 +1,118 @@
+---
+import { canonicalUrl } from '../data/seo';
+import { WEB_CHECKOUT_SKUS } from '../lib/web-checkout';
+
+const title = 'Secure Web Checkout (Isolated CSP) — Go2China';
+const description =
+  'Fail-closed isolated-CSP web checkout for the $34.99 China Ready Starter Pack and Go2China Trip Passes via Airwallex HK USD and Stripe HK/US, with single-use Web-to-App QR sync.';
+const canonical = canonicalUrl('/checkout');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/assets/g2c-logo.png" />
+    <link rel="stylesheet" href="/chat/checkout-client.css" />
+  </head>
+  <body>
+    <header class="co-top">
+      <a class="co-brand" href="/">
+        <img src="/assets/g2c-logo.png" width="32" height="32" alt="Go2China" />
+        <span>go2china.space · Secure Checkout</span>
+      </a>
+      <nav>
+        <a class="co-btn" href="/start">← Back to /start</a>
+        <a class="co-btn" href="/login">Account Sign In</a>
+      </nav>
+    </header>
+
+    <main class="co-main" id="checkout-root" data-isolated-csp="true">
+      <section class="co-card">
+        <span class="co-badge">Isolated CSP · Fail-Closed Dual-Channel USD</span>
+        <h1>Go2China Web Checkout</h1>
+        <p class="co-muted">
+          Choose your China Ready Starter Pack or non-renewing Trip Pass below. Payment rails operate strictly fail-closed via environment-injected Airwallex HK USD (primary) and Stripe HK/US credentials — zero hardcoded keys and zero card storage on Go2China servers.
+        </p>
+
+        <div class="co-field">
+          <label for="co-sku">Select product</label>
+          <select id="co-sku" class="co-select">
+            {WEB_CHECKOUT_SKUS.map((sku) => (
+              <option value={sku.skuId}>{sku.name} — ${sku.priceUsd} USD</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="co-field">
+          <label for="co-rail">Payment channel (USD)</label>
+          <select id="co-rail" class="co-select">
+            <option value="airwallex_hk">Airwallex HK · USD Direct Acquiring (Primary)</option>
+            <option value="stripe_hk">Stripe HK · Cards &amp; Apple Pay (USD)</option>
+            <option value="stripe_us">Stripe US · Backup Channel (USD)</option>
+          </select>
+        </div>
+
+        <div id="co-esim-wrap">
+          <label class="co-check">
+            <input type="checkbox" id="co-esim-ack" />
+            <span>
+              I confirmed my phone is carrier-unlocked and supports travel eSIM (not a Mainland China CH/A dual-SIM-only model).
+              <a href="/tools/china-esim-compatibility-checker">Run 10s check</a>.
+            </span>
+          </label>
+        </div>
+
+        <div id="co-rail-notice" class="co-notice" role="status" aria-live="polite">
+          Checking payment rail configuration…
+        </div>
+
+        <button type="button" id="co-pay-btn" class="co-btn co-btn--primary" disabled>
+          Create Secure Checkout Session
+        </button>
+
+        <div id="co-payment-element" class="co-notice" hidden>
+          Hosted payment SDK container (Airwallex HK / Stripe Elements mount target — zero raw card inputs on Go2China servers).
+        </div>
+
+        <button type="button" id="co-check-status-btn" class="co-btn" hidden>
+          Check Payment Status &amp; Unlock Sync QR
+        </button>
+
+        <p id="co-status" class="co-muted" role="status" aria-live="polite"></p>
+      </section>
+
+      <aside class="co-card">
+        <h2>Transparent ADR-0018 Order Summary</h2>
+        <p class="co-muted">Total payable: <strong id="co-total">$34.99 USD</strong></p>
+        <ul id="co-split-list" class="co-split-list"></ul>
+
+        <div id="co-qr-box" class="co-qr-box" hidden>
+          <h2>Sync to Go2China iOS App</h2>
+          <p class="co-muted">
+            Scan this single-use anti-replay QR code on your iPhone to activate your Trip Pass &amp; member coupons immediately.
+          </p>
+          <div id="co-qr-mount"></div>
+          <p><a id="co-qr-link" href="https://go2china.space/r/sync" rel="noopener">Open sync link</a></p>
+          <p id="co-qr-exp" class="co-muted"></p>
+          <button type="button" id="co-qr-refresh" class="co-btn">Generate Fresh QR Token</button>
+        </div>
+
+        <p class="co-muted" style="margin-top:16px;">
+          Need help? Contact <a href="mailto:admin@go2china.space">admin@go2china.space</a> ·
+          <a href="/refund-policy">Refund Policy</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a>
+        </p>
+      </aside>
+    </main>
+
+    <footer class="co-foot">
+      <p>Guangzhou Chuangjing Technology Co., Ltd. · Isolated Checkout Environment · Zero Card Data Stored</p>
+    </footer>
+
+    <script type="module" src="/chat/checkout-client.js"></script>
+  </body>
+</html>
