@@ -25,8 +25,8 @@ from cj_api.composition import CompositionUnavailable
 from cj_api.local_account_admission_v2 import account_checker_for
 from cj_api.local_app import scope_for
 from cj_api.translation import (
-    DashScopeTranslation, IMAGE_LAYOUT_ROUTE, IMAGE_LAYOUT_VERSION, MAX_BODY, MAX_TTS_WAV,
-    ROUTE, TTS_ROUTE, TTS_VERSION,
+    DashScopeTranslation, IMAGE_LAYOUT_ROUTE, IMAGE_LAYOUT_VERSION, MAX_BODY, MAX_TTS_STAMPED_WAV,
+    MAX_TTS_WAV, ROUTE, TTS_ROUTE, TTS_VERSION,
     TranslationError, TranslationInput, TranslationRelay, TtsInput, VERSION,
 )
 from cj_usage.authorization_budget import AuthorizationBudget, HK_JOURNAL_ROOT
@@ -44,7 +44,7 @@ SOCKET = Path('/run/g2c-demo/translation.sock')
 STATE_VERSION = 'TRANSLATION-state.1'
 TOKEN_LIMIT = 4096
 MAX_RESPONSE = 256 * 1024
-MAX_TTS_RESPONSE = 4 * ((MAX_TTS_WAV + 2) // 3) + 256
+MAX_TTS_RESPONSE = 4 * ((MAX_TTS_STAMPED_WAV + 2) // 3) + 256
 REQUEST_TIMEOUT = 50
 MAX_CONCURRENT = 4
 
@@ -116,7 +116,7 @@ def register_translation_route(app, *, send=socket_request):
                     if body['version'] != TTS_VERSION:
                         raise ValueError('invalid TTS version')
                     audio = b64decode(body['audio'], validate=True)
-                    if not 0 < len(audio) <= MAX_TTS_WAV:
+                    if not 0 < len(audio) <= MAX_TTS_STAMPED_WAV:
                         raise ValueError('invalid TTS audio size')
                 except (KeyError, TypeError, ValueError):
                     status, body = 502, _error('provider_unavailable')

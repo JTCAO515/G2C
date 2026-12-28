@@ -21,7 +21,7 @@ import Testing
             #expect(parts.host == nil && parts.user == nil && parts.password == nil)
             #expect(parts.query == nil && parts.fragment == nil)
         }
-        #expect(ShellContact.support.address == "hello@go2china.space")
+        #expect(ShellContact.support.address == "admin@go2china.space")
         #expect(ShellContact.allCases.count == 1)
     }
     @Test func informationalRoutesAndLanguageChangesDoNotGrantSendingOrEraseDraft() throws {

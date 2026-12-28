@@ -1,0 +1,5 @@
+"NSLocationWhenInUseUsageDescription" = "Go2China uses your location while the app is open to set your pickup point in Taxi, find Nearby places, show your current Chinese address in Where Am I?, and center your Trips map. When you use Taxi, Nearby, or Where Am I?, your location is sent to our service and to map and taxi providers (Amap, DiDi).";
+"NSMicrophoneUsageDescription" = "Go2China uses your microphone to record speech for voice translation and voice input when asking Lio.";
+"NSCameraUsageDescription" = "Go2China uses your camera to photograph signs, menus, and text you want to translate or explain.";
+"NSPhotoLibraryUsageDescription" = "Go2China accesses photos you choose so you can translate text, scan menus, or compare items from your photo library.";
+"NSPhotoLibraryAddUsageDescription" = "Go2China saves travel cards and trip postcards you choose to export to your Photos library.";

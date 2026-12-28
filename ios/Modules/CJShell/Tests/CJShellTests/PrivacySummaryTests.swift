@@ -26,10 +26,10 @@ struct PrivacySummaryTests {
         #expect(ids == ["process", "where", "not", "keep", "choices", "adults"])
         #expect(PrivacySummary.paragraphs(.chinese).map(\.id) == ids)
         let english = everything(.english), chinese = everything(.chinese)
-        for word in ["invite code", "Hong Kong", "Model Studio", "DeepSeek", "AMap", "DiDi", "VariFlight", "Anthropic", "identifying details", "system prompt", "18", "hello@go2china.space"] {
+        for word in ["Apple, Google or your email", "Hong Kong", "Model Studio", "DeepSeek", "AMap", "DiDi", "VariFlight", "system prompt", "18", "admin@go2china.space"] {
             #expect(english.contains(word), "\(word)")
         }
-        for word in ["邀请码", "中国香港", "阿里云百炼", "DeepSeek", "高德", "滴滴", "飞常准", "Anthropic", "标识信息", "系统弹窗", "18 周岁", "hello@go2china.space"] {
+        for word in ["Apple、Google 或邮箱", "中国香港", "阿里云百炼", "DeepSeek", "高德", "滴滴", "飞常准", "系统弹窗", "18 周岁", "admin@go2china.space"] {
             #expect(chinese.contains(word), "\(word)")
         }
     }
@@ -38,19 +38,18 @@ struct PrivacySummaryTests {
         for language in [ShellLanguage.english, .chinese] {
             let summary = everything(language)
             let notice = PrivacySummary.updateNotice(language)
-            for word in ["1.8", language.text("Avatars", "头像"), language.text("reminders", "提醒"),
-                         language.text("feedback", "反馈"), language.text("route previews", "路线预览"),
-                         language.text("muted reminders, even defaults", "静音类别，含默认关闭项")] {
-                #expect(notice.contains(word))
+            for word in ["2.0", "admin@go2china.space", language.text("App Store v1.0", "App Store v1.0"),
+                         language.text("muted reminder categories", "静音提醒类别")] {
+                #expect(notice.contains(word), "\(word)")
             }
-            for word in ["1.8", language.text("preset ID", "预设图编号"), language.text("No photo is uploaded", "不上传照片"),
+            for word in ["2.0", language.text("preset ID", "预设图编号"), language.text("No photo is uploaded", "不上传照片"),
                          language.text("not what Lio used", "不能说明回答用过"),
                          language.text("including defaults", "含默认关闭项"),
                          language.text("even if you clear chat history", "清空聊天不会删除"),
                          language.text("each feedback submission needs your agreement", "每次发送前都征求你的同意"),
                          language.text("both coordinates to Apple Maps", "起点和终点坐标发给 Apple 地图"),
                          language.text("manually selected points", "手动选点"), language.text("Where am I?", "我在哪")] {
-                #expect(summary.contains(word))
+                #expect(summary.contains(word), "\(word)")
             }
         }
     }
@@ -84,25 +83,21 @@ struct PrivacySummaryTests {
         }
     }
 
-    /// #3017: policy 1.6 sections 3 and 7. The summary names the sign-in methods and what may happen after the beta,
-    /// and does not say that registration is open, which only the server decides.
-    @Test func saysHowToSignInAndWhatMayHappenAfterTheBeta() {
+    /// Policy 2.0 sections 3 and 7: formal sign-in methods and zero stale TestFlight end-of-beta deletion copy.
+    @Test func saysHowToSignInAndOmitsStaleBetaEndDate() {
         func text(_ id: String, _ language: ShellLanguage) -> String {
             PrivacySummary.paragraphs(language).first { $0.id == id }?.text ?? ""
         }
-        #expect(text("process", .english).hasPrefix("You sign in with an invite code, or with Apple, Google or your email,"))
-        #expect(text("process", .chinese).hasPrefix("你用邀请码，或用 Apple、Google、邮箱登录，"))
-        for word in ["After the beta ends (31 December 2026), we may delete all accounts and their data",
-                     "a notice in the app and on go2china.space, at least 7 days in advance"] {
-            #expect(text("keep", .english).contains(word), "\(word)")
-        }
-        for word in ["内测期（到 2026 年 12 月 31 日）结束后，我们可能删除全部账号及其数据",
-                     "在 App 里和官网 go2china.space 发公告通知，至少提前 7 天"] {
-            #expect(text("keep", .chinese).contains(word), "\(word)")
-        }
+        #expect(text("process", .english).hasPrefix("You sign in with Apple, Google or your email,"))
+        #expect(text("process", .chinese).hasPrefix("你用 Apple、Google 或邮箱登录，"))
+        #expect(!text("keep", .english).contains("31 December 2026"))
+        #expect(!text("keep", .chinese).contains("2026 年 12 月 31 日"))
+        #expect(text("keep", .english).contains("7 calendar days"))
+        #expect(text("keep", .chinese).contains("7 个自然日"))
         for language in [ShellLanguage.english, .chinese] {
             #expect(!everything(language).contains("不需要邀请码"))
             #expect(!everything(language).contains("without an invite code"))
+            #expect(!everything(language).contains("Anthropic"))
         }
     }
 
@@ -152,7 +147,7 @@ struct PrivacySummaryTests {
                     #expect(choices.contains(account) == accountAvailable)
                     #expect(choices.contains(memory) == memoryAvailable)
                     #expect(choices.contains(language.text("system Settings", "系统设置")))
-                    #expect(choices.contains("hello@go2china.space"))
+                    #expect(choices.contains("admin@go2china.space"))
                 }
             }
         }
@@ -175,7 +170,7 @@ struct PrivacySummaryTests {
             #expect(!choices.contains("Privacy and data"), "\(language.rawValue) leaked EN privacy path: \(choices)")
             #expect(!choices.contains("What Lio knows about you"), "\(language.rawValue) leaked EN memory path: \(choices)")
             #expect(!choices.contains("→ Account"), "\(language.rawValue) leaked EN account path: \(choices)")
-            #expect(choices.contains("hello@go2china.space"))
+            #expect(choices.contains("admin@go2china.space"))
         }
     }
 }

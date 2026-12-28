@@ -888,11 +888,18 @@ struct LioSignInAWordmark: View {
 
     var body: some View {
         // Chosen by text size, not ViewThatFits: the accessibility audit measured the hidden copy ViewThatFits keeps.
+        let showBeta = LioAppStoreReleaseFeature.showsBetaChrome()
         Group {
             if typeSize.isAccessibilitySize {
-                VStack(spacing: 4) { name; beta }
+                VStack(spacing: 4) {
+                    name
+                    if showBeta { beta }
+                }
             } else {
-                HStack(spacing: 8) { name; beta }
+                HStack(spacing: 8) {
+                    name
+                    if showBeta { beta }
+                }
             }
         }
         .accessibilityElement(children: .combine)
@@ -965,14 +972,13 @@ struct LioSignInALanguagePill: View {
     }
 }
 
-/// The legal line (SPEC §5): Terms opens the in-App notice, Privacy the website, then the photo credits.
+/// The legal line (SPEC §5): Terms and Privacy open the published legal web pages, followed by photo credits.
 struct LioSignInALegal: View {
     let language: LioLanguage
     @State private var showingCredits = false
-    @State private var showingTerms = false
 
-    private static let privacyURL = URL(string: "https://go2china.space/privacy")!
-    private static let termsLink = URL(string: "lio-signin-a://terms")!
+    private static let privacyURL = LioAppStoreReleaseFeature.privacyURL
+    private static let termsURL = LioAppStoreReleaseFeature.termsURL
     private static let creditsLink = URL(string: "lio-signin-a://credits")!
 
     var body: some View {
@@ -986,23 +992,11 @@ struct LioSignInALegal: View {
             .frame(maxWidth: .infinity)
             .accessibilityIdentifier("lio.signin.a.legal")
             .environment(\.openURL, OpenURLAction { url in
-                if url == Self.termsLink { showingTerms = true; return .handled }
                 if url == Self.creditsLink { showingCredits = true; return .handled }
                 return .systemAction(url)
             })
             .sheet(isPresented: $showingCredits) {
                 NavigationStack { LioSignInACreditsPage(language: language) }
-            }
-            .sheet(isPresented: $showingTerms) {
-                NavigationStack {
-                    LioDemoNoticePage(language: language) {
-                        Button { showingTerms = false } label: {
-                            Text(LioSignInACopy.close(language)).frame(minHeight: 44)
-                        }
-                        .buttonStyle(.bordered)
-                        .accessibilityIdentifier("lio.signin.a.terms.close")
-                    }
-                }
             }
     }
 
@@ -1010,7 +1004,7 @@ struct LioSignInALegal: View {
         var text = AttributedString(LioSignInACopy.legalLead(language))
         var terms = AttributedString(LioSignInACopy.terms(language))
         terms.inlinePresentationIntent = .stronglyEmphasized
-        terms.link = Self.termsLink
+        terms.link = Self.termsURL
         var privacy = AttributedString(LioSignInACopy.privacy(language))
         privacy.inlinePresentationIntent = .stronglyEmphasized
         privacy.link = Self.privacyURL

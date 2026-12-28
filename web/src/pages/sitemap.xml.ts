@@ -107,10 +107,10 @@ ${homeAlternates.join('\n')}
   const extraUrls = [
     singleUrl('/concierge', LASTMOD),
     singleUrl('/methodology', LASTMOD),
-    singleUrl('/terms', '2026-12-24'),
-    singleUrl('/refund-policy', '2026-12-24'),
-    singleUrl('/support', '2026-12-24'),
-    singleUrl('/privacy', '2026-12-21'),
+    singleUrl('/terms', '2026-12-28'),
+    singleUrl('/refund-policy', '2026-12-28'),
+    singleUrl('/support', '2026-12-28'),
+    singleUrl('/privacy', '2026-12-28'),
   ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

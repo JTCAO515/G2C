@@ -10,18 +10,39 @@ struct LioLocationDisclosureTests {
         .deletingLastPathComponent().deletingLastPathComponent()
         .appendingPathComponent("App")
 
+    private static func localizedInfoPlistStrings(locale: String) throws -> [String: String] {
+        let url = Self.app
+            .appendingPathComponent("\(locale).lproj")
+            .appendingPathComponent("InfoPlist.strings")
+        let data = try Data(contentsOf: url)
+        return try #require(
+            try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: String],
+            "\(locale).lproj/InfoPlist.strings must parse as a string dictionary"
+        )
+    }
+
     @Test func locationPurposeNamesBothUsesAndWhereItGoesInBothLanguages() throws {
         let plist = try String(contentsOf: Self.app.appendingPathComponent("Info.plist"), encoding: .utf8)
         let key = "<key>NSLocationWhenInUseUsageDescription</key><string>"
         #expect(plist.components(separatedBy: key).count == 2, "one location purpose string")
         let start = try #require(plist.range(of: key))
         let end = try #require(plist.range(of: "</string>", range: start.upperBound..<plist.endIndex))
-        let purpose = String(plist[start.upperBound..<end.lowerBound])
-        let parts = purpose.components(separatedBy: " / ")
-        #expect(parts.count == 2, "English, then Chinese")
-        let english = parts.first ?? "", chinese = parts.last ?? ""
-        for word in ["Taxi", "Nearby", "our service", "Amap", "DiDi"] { #expect(english.contains(word), "\(word)") }
-        for word in ["打车", "附近", "我们的服务", "高德", "滴滴"] { #expect(chinese.contains(word), "\(word)") }
+        let plistEnglish = String(plist[start.upperBound..<end.lowerBound])
+
+        let enStrings = try Self.localizedInfoPlistStrings(locale: "en")
+        let enLocalized = try #require(enStrings["NSLocationWhenInUseUsageDescription"])
+        #expect(enLocalized == plistEnglish, "en.lproj/InfoPlist.strings must match Info.plist English purpose")
+
+        let zhStrings = try Self.localizedInfoPlistStrings(locale: "zh-Hans")
+        let chinese = try #require(zhStrings["NSLocationWhenInUseUsageDescription"])
+
+        for word in ["Taxi", "Nearby", "Where Am I?", "our service", "Amap", "DiDi"] {
+            #expect(plistEnglish.contains(word), "Info.plist missing \(word)")
+            #expect(enLocalized.contains(word), "en.lproj missing \(word)")
+        }
+        for word in ["打车", "附近", "我在哪", "我们的服务", "高德", "滴滴"] {
+            #expect(chinese.contains(word), "zh-Hans.lproj missing \(word)")
+        }
     }
 
     @Test func privacyManifestDeclaresBothLocationsForAppFunctionalityOnly() throws {

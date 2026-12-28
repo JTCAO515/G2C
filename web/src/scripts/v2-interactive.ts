@@ -502,7 +502,7 @@ function initWebsiteV2() {
       abroadBad: form.dataset.msgAbroad || 'Please tick the consent box to continue.',
       sending: form.dataset.msgSending || 'Sending your request…',
       ok: form.dataset.msgOk || 'Thanks for applying. Look out for an invitation by email.',
-      fail: form.dataset.msgFail || 'We couldn’t send your request. Try again later or email hello@go2china.space.',
+      fail: form.dataset.msgFail || 'We couldn’t send your request. Try again later or email admin@go2china.space.',
       failAlt: form.dataset.msgFailAlt || 'Try the backup form',
     };
 

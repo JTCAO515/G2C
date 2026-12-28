@@ -6,10 +6,10 @@ import SwiftUI
 /// #1996: the default `LioTripMapLayer`. Apple MapKit is only the background: the markers, lines and labels are
 /// ours, drawn from the scene.
 ///
-/// Coordinates are given to MapKit as they are (GCJ-02). Apple Maps' base map in mainland China is GCJ-02, so
-/// no conversion is applied here or anywhere else (see LioTripMapModel.swift); the six-city real-device check
-/// confirms it. Points of interest are off, so only our numbers mark places. Nothing here searches, routes or
-/// calls a map service of ours: finding nearby places and taxis stay on AMap.
+/// Trip places are stored in GCJ-02. Apple Maps' base map inside mainland China is GCJ-02, whereas overseas
+/// Apple Maps base tiles (e.g., Cupertino, Europe, North America) use WGS-84. When rendering on an overseas
+/// base map, coordinates are converted from GCJ-02 to WGS-84 via `LioMainlandCoordinates` to eliminate the
+/// 300–700 m offset while preserving direct GCJ-02 alignment inside mainland China.
 struct LioMapKitTripLayer: LioTripMapLayer {
     func content(scene: LioTripMapScene, selectedID: String?,
                  select: @escaping @MainActor (String) -> Void) -> some View {
@@ -50,7 +50,15 @@ extension LioTripMapView where Layer == LioMapKitTripLayer {
 }
 
 private extension LioTripMapCoordinate {
-    var location: CLLocationCoordinate2D { CLLocationCoordinate2D(latitude: latitude, longitude: longitude) }
+    func location(useWGS84: Bool) -> CLLocationCoordinate2D {
+        let point = LioMainlandCoordinates.displayCoordinate(
+            latitude: latitude,
+            longitude: longitude,
+            isGCJ02: true,
+            useWGS84: useWGS84
+        )
+        return CLLocationCoordinate2D(latitude: point.latitude, longitude: point.longitude)
+    }
 }
 
 /// On-device authorization helper for the Trips Map locate button. No coordinates leave the device.
@@ -156,10 +164,16 @@ private struct LioMapKitTripMap: View {
         _position = State(initialValue: Self.camera(for: scene))
     }
 
-    private static func camera(for scene: LioTripMapScene) -> MapCameraPosition {
+    private static func camera(for scene: LioTripMapScene, useWGS84: Bool = LioMainlandCoordinates.shouldDisplayWGS84()) -> MapCameraPosition {
         guard let fit = scene.fit else { return .automatic }
+        let center = LioMainlandCoordinates.displayCoordinate(
+            latitude: fit.centerLatitude,
+            longitude: fit.centerLongitude,
+            isGCJ02: true,
+            useWGS84: useWGS84
+        )
         return .region(MKCoordinateRegion(
-            center: CLLocationCoordinate2D(latitude: fit.centerLatitude, longitude: fit.centerLongitude),
+            center: CLLocationCoordinate2D(latitude: center.latitude, longitude: center.longitude),
             span: MKCoordinateSpan(latitudeDelta: fit.latitudeSpan, longitudeDelta: fit.longitudeSpan)))
     }
 
@@ -168,28 +182,29 @@ private struct LioMapKitTripMap: View {
     }
 
     var body: some View {
+        let useWGS84 = LioMainlandCoordinates.shouldDisplayWGS84()
         Map(position: $position) {
             if LioTripsMapLocationGate.showsUserDot(requested: showsUserLocation, consent: locationConsent) {
                 UserAnnotation()
             }
             ForEach(scene.lines) { line in
                 // A page-coloured casing under the day colour keeps the line readable on any base map.
-                MapPolyline(coordinates: [line.from.location, line.to.location])
+                MapPolyline(coordinates: [line.from.location(useWGS84: useWGS84), line.to.location(useWGS84: useWGS84)])
                     .stroke(LioTheme.surface, style: StrokeStyle(lineWidth: fullViewport ? 8 : 7, lineCap: .round))
-                MapPolyline(coordinates: [line.from.location, line.to.location])
+                MapPolyline(coordinates: [line.from.location(useWGS84: useWGS84), line.to.location(useWGS84: useWGS84)])
                     .stroke(
                         fullViewport ? LioTripsGlassPalette.plumFill : LioTripMapPalette.color(slot: line.colorSlot),
                         style: StrokeStyle(lineWidth: 4, lineCap: .round)
                     )
             }
             ForEach(scene.lines.filter { $0.label != nil }) { line in
-                Annotation("", coordinate: line.midpoint.location, anchor: .center) {
+                Annotation("", coordinate: line.midpoint.location(useWGS84: useWGS84), anchor: .center) {
                     segmentLabel(line)
                 }
                 .annotationTitles(.hidden)
             }
             ForEach(scene.pins) { pin in
-                Annotation(pin.name, coordinate: pin.coordinate.location, anchor: .center) {
+                Annotation(pin.name, coordinate: pin.coordinate.location(useWGS84: useWGS84), anchor: .center) {
                     marker(pin)
                 }
                 .annotationTitles(.hidden)

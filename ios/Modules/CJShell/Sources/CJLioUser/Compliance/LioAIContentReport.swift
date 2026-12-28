@@ -415,13 +415,13 @@ public enum LioAIContentReportCopy {
 
     public static func rejectedBody(_ l: LioLanguage) -> String {
         pick(l,
-             en: "This report could not be accepted. Please try again later or email hello@go2china.space.",
-             zh: "该举报暂时无法被受理，请稍后再试或发邮件至 hello@go2china.space。",
-             fr: "Ce signalement n’a pas pu être accepté. Réessayez plus tard ou écrivez à hello@go2china.space.",
-             ja: "この報告は受け付けられませんでした。後ほど再試行するか、hello@go2china.space へご連絡ください。",
-             ko: "이 신고는 접수할 수 없었습니다. 잠시 후 다시 시도하거나 hello@go2china.space로 문의해 주세요.",
-             ru: "Не удалось принять жалобу. Повторите позже или напишите на hello@go2china.space.",
-             es: "No se pudo aceptar este informe. Inténtalo más tarde o escribe a hello@go2china.space.")
+             en: "This report could not be accepted. Please try again later or email admin@go2china.space.",
+             zh: "该举报暂时无法被受理，请稍后再试或发邮件至 admin@go2china.space。",
+             fr: "Ce signalement n’a pas pu être accepté. Réessayez plus tard ou écrivez à admin@go2china.space.",
+             ja: "この報告は受け付けられませんでした。後ほど再試行するか、admin@go2china.space へご連絡ください。",
+             ko: "이 신고는 접수할 수 없었습니다. 잠시 후 다시 시도하거나 admin@go2china.space로 문의해 주세요.",
+             ru: "Не удалось принять жалобу. Повторите позже или напишите на admin@go2china.space.",
+             es: "No se pudo aceptar este informe. Inténtalo más tarde o escribe a admin@go2china.space.")
     }
 
     public static func duplicateBody(_ l: LioLanguage) -> String {

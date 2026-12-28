@@ -2,6 +2,7 @@
 
 from collections import Counter, OrderedDict
 from contextlib import closing
+from functools import lru_cache
 from http.client import HTTPException, HTTPSConnection
 import json
 import logging
@@ -19,6 +20,7 @@ from cj_strict_json import reject_duplicates
 from cj_usage.nearby_budget import OPERATIONS, NearbyDuplicate, NearbyLimit
 
 from .plugin_tools import PluginError
+from .taxi_geography import _polygons as _mainland_polygons, gcj_to_wgs, in_mainland
 from .taxi_tools import WireModel
 
 
@@ -43,6 +45,194 @@ CACHE_CAPACITY = 32
 _LOGGER = logging.getLogger(__name__)
 # #1833 (coordinator 2026-11-26 under JT pre-authorization): Nearby never needs more than ~100 m.
 COARSE_DECIMALS = 3
+OUTSIDE_MAINLAND_CODE = 'outside_mainland'
+OUTSIDE_MAINLAND_SUGGESTED_CITIES = (
+    {
+        'id': 'beijing',
+        'name_en': 'Beijing · Wangfujing',
+        'name_zh': '北京 · 王府井',
+        'address_zh': '北京市东城区王府井大街',
+        'lat': 39.9142,
+        'lng': 116.4109,
+        'coordinate_system': 'GCJ-02',
+    },
+    {
+        'id': 'shanghai',
+        'name_en': 'Shanghai · The Bund',
+        'name_zh': '上海 · 外滩',
+        'address_zh': '上海市黄浦区中山东一路',
+        'lat': 31.2397,
+        'lng': 121.4906,
+        'coordinate_system': 'GCJ-02',
+    },
+)
+
+
+# Coastal buffer tolerance (degrees, ~12 km) around the coarse `mainland-wgs84.json` coastline so
+# Gaode-supported mainland coastal peninsulas and islands (Xiamen, Sanya, Zhuhai, Shekou, Shantou,
+# Zhoushan) are never misclassified as outside mainland China, while precise HK/Macao/Taiwan exclusion
+# polygons stay strictly excluded.
+_COASTAL_BUFFER_DEG = 0.12
+
+# Precise exclusion polygons in (lat, lng) WGS-84, mirrored in LioMainlandCoordinates.swift.
+_HK_EXCLUSION_RING = (
+    (22.1400, 113.8350),
+    (22.2800, 113.8350),
+    (22.3600, 113.8600),
+    (22.4150, 113.8850),
+    (22.4450, 113.9180),
+    (22.4820, 113.9650),
+    (22.5080, 114.0200),
+    (22.5130, 114.0600),
+    (22.5230, 114.0950),
+    (22.5260, 114.1180),
+    (22.5480, 114.1650),
+    (22.5480, 114.2250),
+    (22.5200, 114.2900),
+    (22.4850, 114.4350),
+    (22.3500, 114.4500),
+    (22.1400, 114.4400),
+    (22.1400, 113.8350),
+)
+_MACAO_EXCLUSION_RING = (
+    (22.2145, 113.5330),
+    (22.2145, 113.5600),
+    (22.1950, 113.5680),
+    (22.1650, 113.6020),
+    (22.1060, 113.6000),
+    (22.1060, 113.5470),
+    (22.1550, 113.5470),
+    (22.1780, 113.5470),
+    (22.1820, 113.5270),
+    (22.2050, 113.5290),
+    (22.2145, 113.5330),
+)
+_TAIWAN_EXCLUSION_RINGS = (
+    (
+        (25.3200, 121.4500),
+        (25.2500, 122.0500),
+        (24.5000, 122.0500),
+        (22.5000, 121.6500),
+        (21.8500, 120.8500),
+        (22.4000, 120.1500),
+        (23.2000, 119.3500),
+        (23.8000, 119.4500),
+        (24.5500, 120.5500),
+        (25.1800, 121.1800),
+        (25.3200, 121.4500),
+    ),
+    # Kinmen (east of Xiamen)
+    (
+        (24.5300, 118.2100),
+        (24.5300, 118.4800),
+        (24.3800, 118.4800),
+        (24.3800, 118.2100),
+        (24.5300, 118.2100),
+    ),
+    # Matsu
+    (
+        (26.4000, 119.9000),
+        (26.4000, 120.5500),
+        (25.9200, 120.5500),
+        (25.9200, 119.9000),
+        (26.4000, 119.9000),
+    ),
+)
+
+
+def _point_in_lat_lng_ring(lat: float, lng: float, ring: tuple[tuple[float, float], ...]) -> bool:
+    inside = False
+    for (y1, x1), (y2, x2) in zip(ring, ring[1:]):
+        if (y1 > lat) != (y2 > lat) and lng < x1 + (x2 - x1) * (lat - y1) / (y2 - y1):
+            inside = not inside
+    return inside
+
+
+def _in_excluded_sar_or_taiwan(wgs_lng: float, wgs_lat: float) -> bool:
+    return (
+        _point_in_lat_lng_ring(wgs_lat, wgs_lng, _HK_EXCLUSION_RING)
+        or _point_in_lat_lng_ring(wgs_lat, wgs_lng, _MACAO_EXCLUSION_RING)
+        or any(_point_in_lat_lng_ring(wgs_lat, wgs_lng, ring) for ring in _TAIWAN_EXCLUSION_RINGS)
+    )
+
+
+@lru_cache(maxsize=1)
+def _mainland_polygon_bboxes():
+    indexed = []
+    for poly in _mainland_polygons():
+        xs = [x for ring in poly for x, _ in ring]
+        ys = [y for ring in poly for _, y in ring]
+        indexed.append((min(xs), max(xs), min(ys), max(ys), poly))
+    return tuple(indexed)
+
+
+def _within_mainland_coastal_buffer(wgs_lng: float, wgs_lat: float, tol: float = _COASTAL_BUFFER_DEG) -> bool:
+    tol_sq = tol * tol
+    for min_x, max_x, min_y, max_y, poly in _mainland_polygon_bboxes():
+        if wgs_lng < min_x - tol or wgs_lng > max_x + tol or wgs_lat < min_y - tol or wgs_lat > max_y + tol:
+            continue
+        for ring in poly:
+            for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
+                dx = x2 - x1
+                dy = y2 - y1
+                if dx == 0.0 and dy == 0.0:
+                    d_sq = (wgs_lng - x1) ** 2 + (wgs_lat - y1) ** 2
+                else:
+                    t = ((wgs_lng - x1) * dx + (wgs_lat - y1) * dy) / (dx * dx + dy * dy)
+                    if t < 0.0:
+                        t = 0.0
+                    elif t > 1.0:
+                        t = 1.0
+                    d_sq = (wgs_lng - (x1 + t * dx)) ** 2 + (wgs_lat - (y1 + t * dy)) ** 2
+                if d_sq <= tol_sq:
+                    return True
+    return False
+
+
+def _in_mainland_position(center: Position) -> bool:
+    """Return True only when the requested center falls inside mainland China (including coastal islands/peninsulas)."""
+    if not 72 < center.lng < 136 or not 17 < center.lat < 55:
+        return False
+    wgs_lng, wgs_lat = (
+        (center.lng, center.lat)
+        if center.coordinate_system == 'WGS-84'
+        else gcj_to_wgs(center.lng, center.lat)
+    )
+    if _in_excluded_sar_or_taiwan(wgs_lng, wgs_lat):
+        return False
+    if in_mainland(wgs_lng, wgs_lat):
+        return True
+    return _within_mainland_coastal_buffer(wgs_lng, wgs_lat)
+
+
+def _outside_mainland_search_reply(version: str) -> dict:
+    return {
+        'version': version,
+        'source': 'Gaode',
+        'status': OUTSIDE_MAINLAND_CODE,
+        'error': OUTSIDE_MAINLAND_CODE,
+        'items': [],
+        'message': (
+            'Nearby places cover mainland China. '
+            'Switch to a sample city (Beijing or Shanghai) to preview.'
+        ),
+        'suggested_cities': [dict(city) for city in OUTSIDE_MAINLAND_SUGGESTED_CITIES],
+    }
+
+
+def _outside_mainland_reverse_reply() -> dict:
+    return {
+        'version': VERSION,
+        'source': 'Gaode',
+        'status': OUTSIDE_MAINLAND_CODE,
+        'error': OUTSIDE_MAINLAND_CODE,
+        'address_zh': None,
+        'message': (
+            'Address lookup covers mainland China. '
+            'Switch to a sample city (Beijing or Shanghai) to preview.'
+        ),
+        'suggested_cities': [dict(city) for city in OUTSIDE_MAINLAND_SUGGESTED_CITIES],
+    }
 
 
 class Position(WireModel):
@@ -222,6 +412,8 @@ class NearbyService:
 
     def search(self, scope, request, authorize):
         authorize()
+        if not _in_mainland_position(request.center):
+            return _outside_mainland_search_reply(request.version)
         coords = _coarse(request.center.lng, request.center.lat)
         if len(request.categories) == 1 and request.categories[0] in KEYWORD_CATEGORIES:
             what = dict(keywords=KEYWORD_CATEGORIES[request.categories[0]])
@@ -274,6 +466,9 @@ class NearbyService:
         return result
 
     def reverse(self, scope, request, authorize):
+        authorize()
+        if not _in_mainland_position(request.center):
+            return _outside_mainland_reverse_reply()
         coords = _coarse(request.center.lng, request.center.lat)
         try:
             location = self._point(scope, request, coords, authorize)

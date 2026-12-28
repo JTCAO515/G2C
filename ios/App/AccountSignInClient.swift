@@ -1,4 +1,4 @@
-#if G2C_DEMO_BETA && os(iOS)
+#if (G2C_DEMO_BETA || G2C_APP_STORE_RELEASE) && os(iOS)
 import AuthenticationServices
 import Foundation
 import os

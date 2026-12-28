@@ -4,9 +4,11 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { COPY } from '../data/locales';
 import {
-  ICP_FILING_NUMBER,
+  APP_ICP_FILING_NUMBER,
+  ICP_FILING_URL,
   LEGAL_ENTITY_ADDRESS,
   LEGAL_ENTITY_NAME,
+  WEB_ICP_FILING_NUMBER,
   buildCompliancePageJsonLd,
   canonicalUrl,
 } from '../data/seo';
@@ -15,7 +17,7 @@ const copy = COPY.en;
 const title = 'Support & Contact — Go2China';
 const description =
   'Official Go2China customer support, refunds, disputes, partnerships, business-day response expectations, and verified operator details.';
-const lastUpdated = '2026-12-24';
+const lastUpdated = '2026-12-28';
 const canonical = canonicalUrl('/support');
 const jsonLd = buildCompliancePageJsonLd({
   path: '/support',
@@ -105,16 +107,20 @@ const jsonLd = buildCompliancePageJsonLd({
               <td>{LEGAL_ENTITY_ADDRESS}</td>
             </tr>
             <tr>
-              <th>ICP filing number</th>
-              <td>{ICP_FILING_NUMBER}</td>
+              <th>Website ICP filing</th>
+              <td><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:var(--plum-deep);font-weight:600;">{WEB_ICP_FILING_NUMBER}</a></td>
             </tr>
             <tr>
-              <th>Support &amp; dispute email</th>
-              <td><a href="mailto:admin@go2china.space" style="color:var(--plum-deep);font-weight:600;">admin@go2china.space</a></td>
+              <th>iOS App ICP filing</th>
+              <td>{APP_ICP_FILING_NUMBER}</td>
             </tr>
             <tr>
-              <th>International commercial role</th>
-              <td>Eligible cross-border distribution and acquiring are handled by an authorized international affiliate (Hong Kong entity currently in registration) or the third-party supplier acting as Merchant of Record. The exact seller and collector are displayed prior to payment.</td>
+              <th>Support, privacy &amp; EU DSA contact</th>
+              <td><a href="mailto:admin@go2china.space" style="color:var(--plum-deep);font-weight:600;">admin@go2china.space</a> (English &amp; Chinese)</td>
+            </tr>
+            <tr>
+              <th>Billing &amp; third-party links</th>
+              <td>Go2China iOS App v1.0 is free with no in-app payments. External bookings opened via third-party links are billed and fulfilled directly by the respective supplier acting as Merchant of Record.</td>
             </tr>
           </tbody>
         </table>

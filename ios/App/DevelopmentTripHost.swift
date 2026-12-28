@@ -1,9 +1,9 @@
-#if G2C_DEMO_BETA || (DEBUG && (targetEnvironment(simulator) || (os(iOS) && G2C_M4_DEVICE_ACCEPTANCE)))
+#if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE || (DEBUG && (targetEnvironment(simulator) || (os(iOS) && G2C_M4_DEVICE_ACCEPTANCE)))
 import Foundation
 import Darwin
 import CryptoKit
 import CJShell
-#if G2C_DEMO_BETA
+#if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
 import CJLioUser
 #endif
 import CJTripClient
@@ -25,7 +25,7 @@ import OpenAPIRuntime
 import Observation
 
 private var developmentHostEnvironment: [String: String] {
-    #if G2C_DEMO_BETA
+    #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
     return [:]
     #else
     return ProcessInfo.processInfo.environment
@@ -36,7 +36,7 @@ private var developmentHostEnvironment: [String: String] {
 /// No ciphertext/key is fabricated, and the offline cache is excluded until a
 /// sealed formal sync provisions it. Old unconfigured roots retain their shape.
 @MainActor private func provisionJournalSiblings(of base: URL, suffixes: [String]) throws {
-    #if !G2C_DEMO_BETA
+    #if !G2C_DEMO_BETA && !G2C_APP_STORE_RELEASE
     let environment = developmentHostEnvironment
     guard environment["G2C_DEV_ACCOUNT_MODE"] == "1", let profile = environment["G2C_DEV_CLEANUP_PROFILE"], ["device-v3", "device-v4"].contains(profile) else { return }
     #endif
@@ -73,7 +73,7 @@ private var developmentHostEnvironment: [String: String] {
 }
 
 @MainActor private func provisionCurrentMemoryFamilies(_ root: URL) throws {
-    #if !G2C_DEMO_BETA
+    #if !G2C_DEMO_BETA && !G2C_APP_STORE_RELEASE
     guard developmentHostEnvironment["G2C_DEV_CLEANUP_PROFILE"] == "device-v4" else { return }
     #endif
     try provisionJournalSiblings(of: root, suffixes: ["erasure-v1", "erasure-v1.CJMemoryErasureObservationsV1",
@@ -124,7 +124,7 @@ private var developmentHostEnvironment: [String: String] {
 @MainActor final class DevelopmentTripHost {
     let id = UUID()
     let trips: TripContainerHost
-    #if G2C_DEMO_BETA
+    #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
     let lioTripLibrary: LioTripLibrary?
     let lioTranslationRelay: LioRelayTranslationClient?
     let lioTaxiRelay: LioTaxiRelayClient?
@@ -241,7 +241,7 @@ private var developmentHostEnvironment: [String: String] {
                 session: lifetime.session, sessionOperation: lifetime.operation, pendingStore: store, liveTransport: transport, liveWrites: TripLiveWrites())
             #endif
         }
-        #if G2C_DEMO_BETA
+        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
         let relaySessionIsCurrent: @MainActor () -> Bool = { lifetime.current == lifetime.trip }
         let relayBearer: @MainActor () -> String? = {
             guard relaySessionIsCurrent() else { return nil }
@@ -362,7 +362,7 @@ private var developmentHostEnvironment: [String: String] {
         #endif
         if let typedMode {
             guard let travel = messages.travelSelection else { throw MemoryFailure.unconfigured }
-            #if G2C_DEMO_BETA
+            #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
             let clearLioChoices: (@MainActor (MemoryBinding, String) throws -> Void)? = { [actions = messages.lioMemoryActions] binding, itemID in
                 try actions.clearErasedItem(itemID, environment: binding.environment, account: binding.account)
             }
@@ -771,7 +771,7 @@ private var developmentHostEnvironment: [String: String] {
         let transport = try NoRedirectTransport.developmentTypedMemory(endpoint:endpoint,requestTimeout:10,resourceTimeout:20,validate:{
             guard current() == binding else { throw MemoryFailure.staleBinding }
         })
-        #if G2C_DEMO_BETA
+        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
         let memoryReadVersion: TypedMemoryReadVersion = .v3
         #else
         let memoryReadVersion: TypedMemoryReadVersion = .v2
@@ -929,7 +929,7 @@ private var developmentHostEnvironment: [String: String] {
     let history: ServerHistoryHost
     let runs: RunContainerHost
     let travelSelection: TravelSelectionModel?
-    #if G2C_DEMO_BETA
+    #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
     let lio: LioService
     let lioChats: LioChatLibrary
     let lioTripHistory: LioTripHistoryClient
@@ -1004,7 +1004,7 @@ private var developmentHostEnvironment: [String: String] {
             transport = try NoRedirectTransport.developmentMessages(endpoint:endpoint,requestTimeout:10,resourceTimeout:20,validate:{try lifetime.validate()})
         }
         let credentials = DevelopmentMessageCredentials(token: configuration.token, scope: scope, lease: lease, lifetime: lifetime)
-        #if G2C_DEMO_BETA
+        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
         lioTaxiRecentDirectory = LioTaxiRecentPlaces.storageDirectory(inMessageDirectory: root)
         lioSavedPlans = LioSavedPlans(directory: LioSavedPlans.storageDirectory(inMessageDirectory: root), isCurrent: isCurrent)
         lioRoadbookDirectory = LioAccountFolders.roadbooks(inMessageDirectory: root)
@@ -1067,11 +1067,12 @@ private var developmentHostEnvironment: [String: String] {
             catch { return false }
         })
         #endif
-        let betaRead = configuration.endpoint.host == "api-beta.go2china.space"
-        let runReads = try NoRedirectTransport(requestTimeout: betaRead ? 30 : 15, resourceTimeout: 150)
+        let remoteRead = configuration.endpoint.host == "api-beta.go2china.space"
+            || configuration.endpoint.host == "api.go2china.space"
+        let runReads = try NoRedirectTransport(requestTimeout: remoteRead ? 30 : 15, resourceTimeout: 150)
         let client = MessageHTTPClient(recovery: recovery, scope: scope, endpoint: endpoint,
             credentials: credentials, liveReadTransport: transport,readsScopedEditResults:scopedResults,
-            preservedRunReadTransport:betaRead ? runReads:nil)
+            preservedRunReadTransport:remoteRead ? runReads:nil)
         let selectedTravel = try travelProfile.map { try TravelSelectionModel(ids:$0.travel_ids,client:client,lease:lease,isCurrent:{lifetime.current}) }
         let needsForBinding:(@MainActor ()->MessageNeedsSelection?)?
         if needsPlanning {
@@ -1088,7 +1089,7 @@ private var developmentHostEnvironment: [String: String] {
             }
         } else { needsForBinding=currentNeeds }
         let messages = AssistantMessageHost(shell: shell), history = ServerHistoryHost(shell: shell)
-        #if G2C_DEMO_BETA
+        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
         let positionForInvalidation = lioPosition
         let positionStoreForInvalidation = lioPositionStore
         let positionKeysForInvalidation = lioPositionKeys
@@ -1098,7 +1099,7 @@ private var developmentHostEnvironment: [String: String] {
             isCurrent: { lifetime.current },
             invalidateResources: {
                 lifetime.active = false
-                #if G2C_DEMO_BETA
+                #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
                 positionForInvalidation.invalidate()
                 positionStoreForInvalidation.invalidate()
                 positionKeysForInvalidation.invalidate()
@@ -1117,7 +1118,7 @@ private var developmentHostEnvironment: [String: String] {
             selectForSending: { [weak messages] cid in messages?.selectConversationForSending(cid) == true })) else {
             messages.invalidate(); throw RecoveryError.inactive
         }
-        #if G2C_DEMO_BETA
+        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
         let runStops = try RunCancellationTransport.developmentTravel(endpoint: endpoint, validate: { try lifetime.validate() })
         #else
         let runStops = try scopedEdits ? RunCancellationTransport.developmentEditCompatible(endpoint:endpoint,validate:{try lifetime.validate()})
@@ -1141,7 +1142,7 @@ private var developmentHostEnvironment: [String: String] {
         travelSelection = selectedTravel
     }
 
-    #if G2C_DEMO_BETA
+    #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
     func restoreLioPosition(previous: LioChatContinuity?) throws -> LioChatContinuity {
         try restoreLioChatPosition(lioPosition, store: lioPositionStore, previous: previous)
         return lioPosition
@@ -1158,7 +1159,7 @@ private var developmentHostEnvironment: [String: String] {
     #endif
 
     func invalidate() {
-        #if G2C_DEMO_BETA
+        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
         // WS5-P1-1: flush any pending debounced chat draft synchronously BEFORE tearing down
         // lifetime/keys/store during background suspension so 0-1500ms drafts are never dropped.
         invalidateLioPosition(flushPending: true)
@@ -1187,7 +1188,7 @@ private var developmentHostEnvironment: [String: String] {
     private let persistence: KeychainSessionStore
     private let providerReceipt: URL?
     private let demoMode: Bool
-    #if G2C_DEMO_BETA
+    #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
     private let localSupportVault: LocalSupportKeychainDraft
     private let medicalCardVault: LocalMedicalCardVault
     @ObservationIgnored private var medicalCardStorageForTrip: (UUID, LocalMedicalCardStorage)?
@@ -1204,7 +1205,7 @@ private var developmentHostEnvironment: [String: String] {
         DevelopmentAccountHost(shell: shell,
             choices: tokens.keys.sorted().map { .init(id: $0, label: $0) }, persistence: persistence, demoMode: demoMode, providerReceipt: providerReceipt,
             mayUseSavedOffline: { material in
-                #if G2C_DEMO_BETA
+                #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
                 // Old formal grants do not identify their provider. Only legacy invite
                 // sessions retain the pre-verification offline flow on a manual restore.
                 let saved = try material.withBytes { try DemoInviteSession.decode($0) }
@@ -1220,7 +1221,7 @@ private var developmentHostEnvironment: [String: String] {
                 guard let self else { return .networkUnknown }
                 return await self.verify(material)
             }, refresh: { material in
-                #if G2C_DEMO_BETA
+                #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
                 return try await DemoInviteClient.renew(material)
                 #else
                 return nil
@@ -1237,7 +1238,7 @@ private var developmentHostEnvironment: [String: String] {
                         try self.attachCleanup(configuration: configuration, material: material, lease: .init(session: session, operation: operation))
                     }
                     if self.cleanupWorkflow?.holdsBusinessFence != true {
-                        #if G2C_DEMO_BETA
+                        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
                         let owner = LioPresentationOwner(environment: configuration.environmentID, account: configuration.accountID)
                         if let previous = self.lioPresentationOwner, previous != owner {
                             self.clearLioPresentation()
@@ -1247,12 +1248,12 @@ private var developmentHostEnvironment: [String: String] {
                             lease: DevelopmentSessionLease(session: session, operation: operation), offline: self.offline,
                             memoryExtensionsAllowed: self.cleanupWorkflow?.version == .v4, betaComposition: inputs.composition)
                         self.trip = activeTrip
-                        #if G2C_DEMO_BETA
+                        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
                         self.lioChatContinuity = try activeTrip.messages.restoreLioPosition(previous: self.lioChatContinuity)
                         self.lioPresentationOwner = owner
                         self.lioRetainedTrip = activeTrip
                         #endif
-                        #if !G2C_DEMO_BETA
+                        #if !G2C_DEMO_BETA && !G2C_APP_STORE_RELEASE
                         if let conversation = inputs.conversation {
                             _ = self.trip?.messages.messages.selectConversationForSending(conversation)
                         }
@@ -1264,7 +1265,7 @@ private var developmentHostEnvironment: [String: String] {
                     self.shell.selectedTab = .memory
                     self.shell.memoryPath = [.account]
                 } catch {
-                    #if G2C_DEMO_BETA
+                    #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
                     if self.shell.generation == generation && !Task.isCancelled {
                         let problem = LioRequestProblem(error, stage: .localRecord)
                         self.lioSessionProblem = problem
@@ -1280,7 +1281,7 @@ private var developmentHostEnvironment: [String: String] {
             clearOffline: offline == nil ? nil : { [weak self] in try self?.offline?.clearLocally() },
             serverRejected: offline == nil || cleanupEnabled ? nil : { [weak self] material in try self?.offline?.identityRejected(material: material) },
             identityWillChange: { [weak self] in
-                #if G2C_DEMO_BETA
+                #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
                 self?.clearLioPresentation()
                 #endif
                 self?.cleanupWorkflow?.invalidate(); self?.cleanupWorkflow = nil; self?.cleanup = nil
@@ -1308,7 +1309,7 @@ private var developmentHostEnvironment: [String: String] {
     }
     #endif
 
-    #if G2C_DEMO_BETA
+    #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
     convenience init(demo shell: ShellState) throws {
         try self.init(shell: shell, endpoint: DemoBetaConfiguration.endpoint, tokens: [:],
                       approvedLocalHost: nil, approvedBetaAPI: false, composition: nil, proposalID: nil,
@@ -1370,7 +1371,7 @@ private var developmentHostEnvironment: [String: String] {
         }
     }
 
-    #if G2C_DEMO_BETA
+    #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
     /// #2854 (A-10): the offline view's folder for the sign-in the App could not reach (never one the server refused).
     /// Read only: it does not activate the session, create a folder or contact a server. Nil when the switch is off or
     /// the account has no folder on this phone.
@@ -1527,7 +1528,7 @@ private var developmentHostEnvironment: [String: String] {
                  approvedBetaAPI: Bool, composition: DevelopmentBetaComposition?, proposalID: String?,
                  offlineProfile: DevelopmentOfflineProfile?, cleanup: CleanupDeviceVersion?, demoMode: Bool) throws {
         let applicationID = try DevelopmentKeychainIdentity.read()
-        #if G2C_DEMO_BETA
+        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
         localSupportVault = LocalSupportKeychainDraft(applicationIdentifier: applicationID)
         medicalCardVault = LocalMedicalCardVault(applicationIdentifier: applicationID)
         #endif
@@ -1544,7 +1545,7 @@ private var developmentHostEnvironment: [String: String] {
             applicationIdentifier: applicationID)
         let sdkStore = KeychainSessionStore(scope: scope, protection: .whenUnlockedThisDeviceOnly)
         persistence = sdkStore
-        #if G2C_DEMO_BETA
+        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
         if demoMode && LioFormalSignInFeature.enabledInBuild {
             let files = FileManager.default
             var directory = try files.url(for: .applicationSupportDirectory, in: .userDomainMask,
@@ -1588,7 +1589,7 @@ private var developmentHostEnvironment: [String: String] {
     private func fenceCleanupBusiness() throws {
         guard let original = cleanupWorkflow else { throw CleanupFailure.stale }
         try original.requireCurrent()
-        #if G2C_DEMO_BETA
+        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
         clearLioPresentation()
         #endif
         trip?.invalidate()
@@ -1658,7 +1659,7 @@ private var developmentHostEnvironment: [String: String] {
             let saved: SessionMaterial?
             do { saved = try persistence.load() } catch SessionFailure.restorationBlocked { saved = nil }
             if let saved {
-                #if G2C_DEMO_BETA
+                #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
                 let storedOwner = try? saved.withBytes { try DevelopmentSessionConfiguration.demo(DemoInviteSession.decode($0)).accountID }
                 guard storedOwner == scope.account else { return }
                 #else
@@ -1681,7 +1682,7 @@ private var developmentHostEnvironment: [String: String] {
     private func sessionInputs(_ material: SessionMaterial) throws -> (configuration: DevelopmentSessionConfiguration,
         composition: DevelopmentBetaComposition?, conversation: String?)? {
         try material.withBytes { bytes in
-            #if G2C_DEMO_BETA
+            #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
             let invite = try DemoInviteSession.decode(bytes, now: Date())
             if let composition = invite.composition {
                 return (.demo(invite), .demo(composition), composition.conversation_id)
@@ -1707,7 +1708,7 @@ private var developmentHostEnvironment: [String: String] {
     private func verify(_ material: SessionMaterial) async -> DevelopmentSessionCheck {
         let request = UUID()
         verificationRequest = request
-        #if G2C_DEMO_BETA
+        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
         lioSessionProblem = nil
         #endif
         let observation = DevelopmentSessionCheckObservation()
@@ -1716,7 +1717,7 @@ private var developmentHostEnvironment: [String: String] {
             guard let inputs = try sessionInputs(material) else { return .rejected }
             configuration = inputs.configuration
         } catch {
-            #if G2C_DEMO_BETA
+            #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
             if error as? DemoBetaConfiguration.Failure == .expired { return .expired }
             #endif
             return .rejected
@@ -1751,7 +1752,7 @@ private var developmentHostEnvironment: [String: String] {
 
     /// Adds an on-device note only; the verification outcome above is unchanged.
     private func noteSessionCheck(request: UUID, observation: LioTimelineHTTP.Observation?, error: any Error) {
-        #if G2C_DEMO_BETA
+        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
         guard verificationRequest == request else { return }
         let problem = LioRequestProblem(error, stage: .sessionCheck, observation: observation)
         LioDiagnosticLog.shared.record(error: problem, stage: .sessionCheck, observation: observation)
@@ -1902,7 +1903,7 @@ private struct DevelopmentVerificationTransport: ClientTransport {
     }
     private var memoryBinding: MemoryBinding { .init(environment: scope.environment, account: scope.account, generation: scope.generation, selection: scope.generation) }
     private var tripBinding: TripBinding { .init(environment: scope.environment, account: scope.account, generation: scope.generation, selection: scope.generation) }
-    #if G2C_DEMO_BETA
+    #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
     private var localSupportScope: LocalSupportKeychainDraft.Scope {
         .account(environment: scope.environment, account: scope.account)
     }
@@ -1938,7 +1939,7 @@ private struct DevelopmentVerificationTransport: ClientTransport {
             let position = try LioChatPositionStore(directory: url, namespace: provider.namespace, keys: provider,
                                                     validate: { throw RecoveryError.inactive })
             try position.clearRetiredPosition()
-            #if G2C_DEMO_BETA
+            #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
             let translation = try captured[0].child(LioTranslationHistory.directoryName)
             try translation.removeOwnedFile(named: LioTranslationHistory.fileName)
             try translation.removeOwnedFile(named: LioTranslationHistory.relayOriginalsFileName)
@@ -2142,7 +2143,7 @@ private func developmentCleanupHash(_ value: Data) -> String {
     private var execution: DevelopmentNativeExecution?
     private var executionBytes: Data?
     private var usable = true
-    #if G2C_DEMO_BETA
+    #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
     /// #1689: the notification lists, read asynchronously just before each native run; nil outside one.
     var reminderSnapshot: LioReminderSnapshot?
     #endif
@@ -2263,7 +2264,7 @@ private func developmentCleanupHash(_ value: Data) -> String {
             if try layout.primaryURL(for: target) != nil { try offline.clearDeviceTemporaryWrites(account: scope.account) }
         case .messageKey, .tripKey, .memoryKey, .needsKey, .feedbackKey, .offlineKey:
             try stores.eraseKey(for: target)
-        #if G2C_DEMO_BETA
+        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
         case .encryptedMessage:
             try stores.eraseFiles(for: target)
             try stores.clearLocalSupportDraft()
@@ -2309,7 +2310,7 @@ private func developmentCleanupHash(_ value: Data) -> String {
                 else { guard names.allSatisfy({ $0 == "snapshot.aesgcm" }) else { throw CleanupFailure.unavailable } }
                 try directory.validateIdentity()
             }
-        #if G2C_DEMO_BETA
+        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
         case .encryptedMessage:
             try layout.requireEmpty(for: target)
             try stores.verifyLocalSupportDraftAbsent()
@@ -2448,14 +2449,14 @@ private func developmentCleanupHash(_ value: Data) -> String {
             }
             try configureClients()
         }
-        #if G2C_DEMO_BETA
+        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
         try pinRenewedDemoCredential()
         #endif
         host.bind { [weak self] command in await self?.perform(command) }
         host.appleChoiceDismissed = { [weak self] in self?.appleDeclined = false }
         refresh()
     }
-    #if G2C_DEMO_BETA
+    #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
     /// Only a newly verified, current session for the same owner can repin local
     /// SDK bytes. The registered stateRef and any in-flight cleanup stay sealed.
     private func pinRenewedDemoCredential() throws {
@@ -2508,7 +2509,7 @@ private func developmentCleanupHash(_ value: Data) -> String {
     /// synchronous cleanup steps never wait on the main thread for the system.
     private func executeNative(_ device: DeviceCleanupClient) async throws -> DeviceCleanupNativeOutcome {
         let executor = try nativeExecutor()
-        #if G2C_DEMO_BETA
+        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
         executor.reminderSnapshot = await LioAttractionReminderPurge.read(LioSystemReminderNotifications())
         defer { executor.reminderSnapshot = nil }
         try check()
@@ -2519,7 +2520,7 @@ private func developmentCleanupHash(_ value: Data) -> String {
     /// Before a device receipt is reported for account deletion: read both notification lists again and stop
     /// (recorded as unknown) while any sight booking reminder is still there. Other reasons are not checked.
     private func requireSightRemindersCleared(_ device: DeviceCleanupClient) async throws {
-        #if G2C_DEMO_BETA
+        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
         guard case .invocation(let invocation, _) = device.state,
               LioAttractionReminderPurge.applies(to: invocation.reason.rawValue) else { return }
         // The same account the native executor erased for: the manifest's scope.
@@ -2700,7 +2701,7 @@ private func developmentCleanupHash(_ value: Data) -> String {
                 case .confirmationStaged(let value): original = value; staged = true  // never entered the HTTP exit
                 default: throw CleanupFailure.unavailable
                 }
-                #if G2C_DEMO_BETA && os(iOS)
+                #if (G2C_DEMO_BETA || G2C_APP_STORE_RELEASE) && os(iOS)
                 // #2408: an account that signed in with Apple here is asked once more on this final step (also when an
                 // unsent confirmation resumes); the code goes only into this confirmation (CLEANUP-API@1.1). Cancelled
                 // or failed: nothing is sent and the user chooses "delete anyway" (@1, Apple not revoked) or "back".
@@ -2815,7 +2816,7 @@ private func developmentCleanupHash(_ value: Data) -> String {
     }
     /// #2408: once the account's access is revoked it is gone; drop its "signed in with Apple" entry.
     private func forgetAppleAccountIfRevoked(_ account: AccountCleanupClient) {
-        #if G2C_DEMO_BETA && os(iOS)
+        #if (G2C_DEMO_BETA || G2C_APP_STORE_RELEASE) && os(iOS)
         if case .progress(let progress) = account.state, progress.businessRevoked {
             AppleRevocationAuthorization.forget(account: lifetime.scope.account)
         }

@@ -52,14 +52,18 @@ class ClassifyTests(unittest.TestCase):
                 self.check([path, 'backend/a.py'], 'false', 'false', 'true')
 
     def test_app_read_docs_and_web_assets_keep_swift_enabled(self):
-        for path in ('docs/privacy/consent-screens.md', 'docs/design/redesign/assets.md'):
+        for path in ('docs/privacy/consent-screens.md',
+                     'docs/privacy/privacy-policy.md',
+                     'docs/release/app-store-review-compliance-pack.md',
+                     'docs/release/live-activity-signing-checklist.md',
+                     'docs/design/redesign/assets.md'):
             with self.subTest(path=path):
                 self.check([path], 'false', 'false', 'true', web_only='false')
         for path in ('web/assets/sights/CREDITS.md', 'web/assets/sights/sample.webp'):
             with self.subTest(path=path):
                 self.check([path], 'false', 'false', 'true', web_only='true')
         # Unrelated docs, knowledge and backend paths stay skipped for Swift.
-        for path in ('docs/privacy/consent-screens.md.bak', 'docs/other.md'):
+        for path in ('docs/privacy-notes/draft.md', 'docs/release-notes/draft.md', 'docs/other.md'):
             with self.subTest(path=path):
                 self.check([path], 'true', 'false', 'false')
         for path in ('knowledge/visitor/x.json', 'knowledge/places/other/a.json',
@@ -68,6 +72,20 @@ class ClassifyTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.check([path], 'false', 'false', 'false')
 
+    def test_privacy_and_release_docs_never_skip_compliance_gates(self):
+        """R03: docs/privacy/ and docs/release/ edits must run full python + swift compliance/hash checks."""
+        for path in (
+            'docs/privacy/privacy-policy.md',
+            'docs/privacy/outbound-dataflow.md',
+            'docs/privacy/on-device-cleanup.md',
+            'docs/release/app-store-review-compliance-pack.md',
+            'docs/release/app-store-metadata-7lang.json',
+        ):
+            with self.subTest(path=path):
+                self.check([path], 'false', 'false', 'true', web_only='false')
+                self.check(['web/index.html', path], 'false', 'false', 'true', web_only='false')
+                self.check(['ios/App/A.swift', path], 'false', 'false', 'true', web_only='false')
+
     def test_any_non_ios_path_keeps_postgres(self):
         for path in ('backend/a.py', 'contracts/a.json', '.github/workflows/ci.yml', 'AGENTS.md',
                      'iosx/a', 'README.md', 'scripts/build-ios.sh'):
@@ -75,10 +93,10 @@ class ClassifyTests(unittest.TestCase):
                 self.assertEqual(classify(['ios/App/a.swift', path])['ios_only'], 'false')
 
     def test_website_only_skips_postgres_but_keeps_python(self):
-        """Approved 2026-11-26: web/, scripts/test_web_* and docs only -> no PostgreSQL shards."""
+        """Approved 2026-11-26: web/, scripts/test_web_* and ordinary docs only -> no PostgreSQL shards."""
         self.check(['web/index.html'], 'false', 'false', 'false', web_only='true')
         self.check(['web/api/early-access.js', 'web/i18n.js', 'scripts/test_web_early_access.cjs',
-                    'scripts/test_web_vercel_ignore.py', 'docs/privacy/privacy-policy.md', 'HANDOFF.md'],
+                    'scripts/test_web_vercel_ignore.py', 'docs/plan/web-copy.md', 'HANDOFF.md'],
                    'false', 'false', 'false', web_only='true')
         self.check(['scripts/test_web_service_request.cjs'], 'false', 'false', 'false', web_only='true')
         # Only a path that starts with one of the prefixes counts; a nested web/ or docs/ does not.

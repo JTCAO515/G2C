@@ -907,7 +907,7 @@ def check_ios_high_risk_sources(repo_root: Path) -> CheckResult:
 
     # Domain 3: PrivacySummary 7 languages + anchors.
     priv_src = contents.get('ios/Modules/CJShell/Sources/CJShell/PrivacySummary.swift', '')
-    for anchor in ('https://go2china.space/privacy', 'hello@go2china.space', 'currentVersion = "1.8"'):
+    for anchor in ('https://go2china.space/privacy', 'admin@go2china.space', 'currentVersion = "2.0"'):
         if anchor not in priv_src:
             res.errors.append(f'PrivacySummary.swift: missing anchor {anchor!r}')
     for case in ('.english:', '.chinese:', '.french:', '.japanese:', '.russian:', '.spanish:', '.korean:'):
@@ -1099,6 +1099,7 @@ def check_app_store_metadata(repo_root: Path, strict: bool = True) -> CheckResul
         'NSCameraUsageDescription',
         'NSMicrophoneUsageDescription',
         'NSPhotoLibraryUsageDescription',
+        'NSPhotoLibraryAddUsageDescription',
     )
 
     checked = 0
@@ -1141,13 +1142,13 @@ def check_app_store_metadata(repo_root: Path, strict: bool = True) -> CheckResul
 
         if entry.get('privacy_policy_url') != 'https://go2china.space/privacy':
             res.errors.append(f'app-store-metadata-7lang.json:{asc_locale}: invalid privacy_policy_url')
-        if entry.get('support_url') != 'https://go2china.space':
+        if entry.get('support_url') != 'https://go2china.space/support':
             res.errors.append(f'app-store-metadata-7lang.json:{asc_locale}: invalid support_url')
-        if entry.get('support_email') != 'hello@go2china.space':
+        if entry.get('support_email') != 'admin@go2china.space':
             res.errors.append(f'app-store-metadata-7lang.json:{asc_locale}: invalid support_email')
 
         desc = str(entry.get('description', ''))
-        for anchor in ('https://go2china.space/privacy', 'hello@go2china.space', '1.8', '240'):
+        for anchor in ('https://go2china.space/privacy', 'admin@go2china.space', '2.0', '240'):
             if anchor not in desc:
                 res.errors.append(f'app-store-metadata-7lang.json:{asc_locale}.description: missing anchor {anchor!r}')
         found_nums = _extract_hotlines(desc)
@@ -1192,7 +1193,7 @@ def check_signoff_pack(repo_root: Path) -> CheckResult:
 
     # Every authoritative hotline and privacy anchor must appear in the sign-off pack.
     for token in ('110', '120', '119', '122', '12301', '12308', '12315', '12345', '12356', '12367',
-                  'https://go2china.space/privacy', 'hello@go2china.space', '1.8', '240'):
+                  'https://go2china.space/privacy', 'admin@go2china.space', '2.0', '240'):
         if token not in txt:
             res.errors.append(f'm5-3645-i18n-high-risk-signoff-pack.md: missing key anchor {token!r}')
 

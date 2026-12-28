@@ -15,7 +15,10 @@ export const ECOSYSTEM_SAME_AS = [
   'https://tokenjump.space/',
   'https://cjtech.space/',
 ];
-export const ICP_FILING_NUMBER = '粤ICP备2026210160号-2A';
+export const ICP_FILING_URL = 'https://beian.miit.gov.cn/';
+export const WEB_ICP_FILING_NUMBER = '粤ICP备2026210160号';
+export const APP_ICP_FILING_NUMBER = '粤ICP备2026210160号-2A';
+export const ICP_FILING_NUMBER = APP_ICP_FILING_NUMBER;
 export const SUPPORT_EMAIL = 'admin@go2china.space';
 export const PARTNERSHIP_EMAIL = 'hello@go2china.space';
 

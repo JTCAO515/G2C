@@ -22,7 +22,7 @@
 | 5 | 域 2（240h/免签倒计时） | `ios/Modules/CJShell/Sources/CJLioUser/Commerce/LioVisaStayCountdown.swift` | 30 天免签 / 240h 过境免签 / 15 天免签标题、保守口径说明、5 态倒计时（含超期预警）与本机/护照印章免责声明全部仅支持 `en`/`zh`，且 `DatePicker` 未绑定语言区域 | 升级完整 7 语种（新增 `LioVisaStayCopy`，俄语法语西语接入 CLDR `LioPluralCategory` 复数规则），`DatePicker` 绑定 `language.locale` |
 | 6 | 域 2（入境清单、机场防黑车与免签校验） | `ios/Modules/CJShell/Sources/CJLioUser/LioArrivalChecklist.swift`、`ios/Modules/CJShell/Sources/CJLioUser/LioArrivalView.swift` | 入境 6 步清单（含应急 `110, 120`）、上网/机场交通指导（含到达厅防黑车提示与不代订声明）、打车页、免签/过境决策标题、「政策会调整，一切以官方为准」免责及 6 类待官方核对说明仅支持 `en`/`zh`，且 `DatePicker` 硬编码 `zh_CN`/`en_US` | 全部升级为完整 7 语种（`LioArrivalStep`、`LioArrivalInternetOption`、`LioArrivalTransferOption`、`LioArrivalCopy`，清零 2 语回退；俄语 `до` 接入属格复数 `russianDaysGenitive`），`DatePicker` 改为 `language.locale` |
 | 7 | 域 3（隐私摘要路径泄漏） | `ios/Modules/CJShell/Sources/CJLioUser/LioPrivacyPaths.swift` | `PrivacySummary.swift` 已具备 7 语种段落，但插入的设置导航路径 `LioPrivacyPaths` 仍为 2 语种，导致 5 语种隐私摘要中混入英文 `Ask Lio → Settings → Privacy and data` | 对齐 `LioMePagesCopy` 精确 7 语种菜单标签，消除 5 语种隐私摘要中的英文路径泄漏，并新增 `PrivacySummaryTests` 回归测试 |
-| 8 | 域 3（7 语种商店元数据） | `docs/release/app-store-metadata-7lang.json`（新增） | 全仓缺少 5 个非中英语种的 App Store Connect 商店元数据与 `Info.plist` 权限说明草案 | 新增结构化 7 语种商店元数据文件（严格满足 Apple 字符上限、统一官方热线/隐私政策 1.8/无内购声明，供 `#3645` 母语复核与 `#34` 复用） |
+| 8 | 域 3（7 语种商店元数据） | `docs/release/app-store-metadata-7lang.json`（新增） | 全仓缺少 5 个非中英语种的 App Store Connect 商店元数据与 `Info.plist` 权限说明草案 | 新增结构化 7 语种商店元数据文件（严格满足 Apple 字符上限、统一官方热线/隐私政策 2.0/无内购声明，供 `#3645` 母语复核与 `#34` 复用） |
 
 ### 0.2 机器自动化门禁覆盖清单
 
@@ -61,7 +61,7 @@
 | 移民管理 | `12367` / `+86-12367` | 国家移民管理局（NIA）24 小时中英出入境/签证咨询热线（**非报警/非急救**） |
 | 过境免签口径 | `240` 小时 / 保守 `10` 天 | 240 小时过境免签按保守 10 天计算，**始终以边检护照印章及官方公告为准** |
 | 9 类闭集食物过敏原 | `peanut`, `treeNuts`, `shellfish`, `fish`, `egg`, `milk`, `wheat`, `soy`, `sesame` | 过敏卡亮面中文固定使用 `我们这桌有人对{}过敏。请不要放，包括调料、酱汁和高汤，也请不要共用锅和油。不确定请告诉我们。`；不得做出「不含过敏原/安全」保证 |
-| 隐私政策与支持入口 | 政策 `1.8` / `https://go2china.space/privacy` / `https://go2china.space` / `hello@go2china.space` | 运营商：`Guangzhou Chuangjing Technology Co., Ltd.`（广州创竞科技有限公司）；仅面向 `18+` 成年人；无 App 内支付/购票 |
+| 隐私政策与支持入口 | 政策 `2.0` / `https://go2china.space/privacy` / `https://go2china.space/support` / `admin@go2china.space` | 运营商：`Guangzhou Chuangjing Technology Co., Ltd.`（广州创竞科技有限公司）；仅面向 `18+` 成年人；无 App 内支付/购票 |
 | 第三方服务商专名 | `Anthropic`、`DeepSeek`、`Alibaba Cloud Model Studio`（阿里云百炼）、`AMap`（高德）、`DiDi`（滴滴）、`VariFlight`（飞常准）、`12306`、`Trip.com` | 保留原品牌名，不虚构未接入厂商 |
 
 ---
@@ -176,16 +176,16 @@
 ## 4. 域 3：隐私摘要与 App Store 7 语种商店元数据
 
 ### 4.1 覆盖现状盘点与真实源码清单
-- **iOS 内置隐私摘要（Privacy Policy 1.8）**：`ios/Modules/CJShell/Sources/CJShell/PrivacySummary.swift`、`ios/Modules/CJShell/Sources/CJShell/PrivacyPolicyVersionGate.swift`、`ios/Modules/CJShell/Sources/CJLioUser/LioPrivacyPaths.swift`（本 PR 已修复 5 语种导航路径英文泄漏）、`ios/Modules/CJShell/Sources/CJLioUser/LioChatReviewConsent.swift`（保持 I18N-03 `fallbackToEnglish` 门控与本地化提示条）。
+- **iOS 内置隐私摘要（Privacy Policy 2.0）**：`ios/Modules/CJShell/Sources/CJShell/PrivacySummary.swift`、`ios/Modules/CJShell/Sources/CJShell/PrivacyPolicyVersionGate.swift`、`ios/Modules/CJShell/Sources/CJLioUser/LioPrivacyPaths.swift`（本 PR 已修复 5 语种导航路径英文泄漏）、`ios/Modules/CJShell/Sources/CJLioUser/LioChatReviewConsent.swift`（保持 I18N-03 `fallbackToEnglish` 门控与本地化提示条，并在 App Store v1.0 构建中强制关闭）。
 - **iOS 权限声明基线**：`ios/App/Info.plist` 当前含中英双语权限说明（定位、相机、麦克风、相册）；5 语种权限说明草案已结构化收录至 `docs/release/app-store-metadata-7lang.json` 的 `info_plist_usage_descriptions_draft` 字段，供母语复核后按需生成 `InfoPlist.strings`。
 - **App Store 7 语种商店元数据（本 PR 新增，供 `#3645` 与 `#34` 复用）**：`docs/release/app-store-metadata-7lang.json`（此前仓库仅在 `docs/design/redesign/store/README.md` 与 `docs/design/redesign/store/preview-storyboard.md` 有英文截图故事板，缺少完整 7 语种商店字段草案）。
-  - **隐私表述边界对齐（政策 1.8 §3）**：全部 7 语种 `description` 明确限定「出示卡详情（含过敏核对卡）与急救医疗卡仅保存在本机；用户在设置资料中主动勾选并同意保存的可选饮食偏好按隐私政策处理」，不作笼统「全部饮食禁忌均仅存本机」承诺。
+  - **隐私表述边界对齐（政策 2.0 §3）**：全部 7 语种 `description` 明确限定「出示卡详情（含过敏核对卡）与急救医疗卡仅保存在本机；用户在设置资料中主动勾选并同意保存的可选饮食偏好按隐私政策处理」，不作笼统「全部饮食禁忌均仅存本机」承诺。
   - **正式上架前注记（`#34`）**：`docs/release/app-store-metadata-7lang.json` 中各语种 `whats_new` 当前为发版准备期草案，正式提审 App Store 前须在 `#34` 中替换为面向旅客的首发上线说明。
 - **既有中英官方数据源范围边界**：`ios/Modules/CJShell/Sources/CJLioUser/Resources/LioArrivalRules.v1.json`（国家移民管理局官方政策摘要/未覆盖条款）与 `ios/Modules/CJShell/Sources/CJLioUser/Resources/LocalSupportDirectory.v1.json`（外交部 178 个驻华使馆目录）当前仍保持 `en`/`zh` 官方核对数据源（页面壳层文案、决策结论与全部中国大陆固定热线已升级 7 语种）。
 
 ### 4.2 App Store 7 语种商店元数据总览（Apple ASC 字符上限全绿）
 
-统一锚点：`privacy_policy_url = https://go2china.space/privacy` · `support_url = https://go2china.space` · `support_email = hello@go2china.space` · `age_rating = 17+`（Adults 18+）· 明确声明「无 App 内支付/订票，官方外跳」「非医疗/法律诊断」「离线 6 大中国官方应急热线」。
+统一锚点：`privacy_policy_url = https://go2china.space/privacy` · `support_url = https://go2china.space/support` · `support_email = admin@go2china.space` · `age_rating = 17+`（Adults 18+）· 明确声明「无 App 内支付/订票，官方外跳」「非医疗/法律诊断」「离线 6 大中国官方应急热线」。
 
 | ASC Locale | App Lang | 审校状态 | `app_name` (≤30) | `subtitle` (≤30) | `promotional_text` (≤170) |
 |---|---|---|---|---|---|
@@ -211,27 +211,27 @@
 #### 法语 (`fr-FR`)
 - [ ] `[FR-D1]` 域 1：过敏卡、饮食禁忌、离线应急求助卡片、防骗 110 卡与医疗卡（iOS / Backend / Web）母语复核通过
 - [ ] `[FR-D2]` 域 2：签证 / 240h 过境免签政策、安全提示（含 `12367` / `110` / `12301` / `12356`）与生成式 AI 免责条款母语复核通过
-- [ ] `[FR-D3]` 域 3：隐私摘要 1.8、设置路径与 `app-store-metadata-7lang.json` (`fr-FR`) 商店元数据及权限说明母语复核通过
+- [ ] `[FR-D3]` 域 3：隐私摘要 2.0、设置路径与 `app-store-metadata-7lang.json` (`fr-FR`) 商店元数据及权限说明母语复核通过
 
 #### 日语 (`ja-JP`)
 - [ ] `[JA-D1]` 域 1：过敏卡、饮食禁忌、离线应急求助卡片、防骗 110 卡与医疗卡（iOS / Backend / Web）母语复核通过
 - [ ] `[JA-D2]` 域 2：签证 / 240h 过境免签政策、安全提示（含 `12367` / `110` / `12301` / `12356`）与生成式 AI 免责条款母语复核通过
-- [ ] `[JA-D3]` 域 3：隐私摘要 1.8、设置路径与 `app-store-metadata-7lang.json` (`ja`) 商店元数据及权限说明母语复核通过
+- [ ] `[JA-D3]` 域 3：隐私摘要 2.0、设置路径与 `app-store-metadata-7lang.json` (`ja`) 商店元数据及权限说明母语复核通过
 
 #### 俄语 (`ru-RU`)
 - [ ] `[RU-D1]` 域 1：过敏卡、饮食禁忌、离线应急求助卡片、防骗 110 卡与医疗卡（iOS / Backend / Web）母语复核通过
 - [ ] `[RU-D2]` 域 2：签证 / 240h 过境免签政策（含 CLDR 复数）、安全提示与生成式 AI 免责条款母语复核通过
-- [ ] `[RU-D3]` 域 3：隐私摘要 1.8、设置路径与 `app-store-metadata-7lang.json` (`ru`) 商店元数据及权限说明母语复核通过
+- [ ] `[RU-D3]` 域 3：隐私摘要 2.0、设置路径与 `app-store-metadata-7lang.json` (`ru`) 商店元数据及权限说明母语复核通过
 
 #### 西班牙语 (`es`)
 - [ ] `[ES-D1]` 域 1：过敏卡、饮食禁忌、离线应急求助卡片、防骗 110 卡与医疗卡（iOS / Backend / Web）母语复核通过
 - [ ] `[ES-D2]` 域 2：签证 / 240h 过境免签政策、安全提示与生成式 AI 免责条款母语复核通过
-- [ ] `[ES-D3]` 域 3：隐私摘要 1.8、设置路径与 `app-store-metadata-7lang.json` (`es-ES`) 商店元数据及权限说明母语复核通过
+- [ ] `[ES-D3]` 域 3：隐私摘要 2.0、设置路径与 `app-store-metadata-7lang.json` (`es-ES`) 商店元数据及权限说明母语复核通过
 
 #### 韩语 (`ko-KR`)
 - [ ] `[KO-D1]` 域 1：过敏卡、饮食禁忌、离线应急求助卡片、防骗 110 卡与医疗卡（iOS / Backend / Web）母语复核通过
 - [ ] `[KO-D2]` 域 2：签证 / 240h 过境免签政策、安全提示与生成式 AI 免责条款母语复核通过
-- [ ] `[KO-D3]` 域 3：隐私摘要 1.8、设置路径与 `app-store-metadata-7lang.json` (`ko`) 商店元数据及权限说明母语复核通过
+- [ ] `[KO-D3]` 域 3：隐私摘要 2.0、设置路径与 `app-store-metadata-7lang.json` (`ko`) 商店元数据及权限说明母语复核通过
 
 ### 5.2 母语审校签字记录表
 

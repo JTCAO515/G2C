@@ -1,0 +1,47 @@
+import Foundation
+
+/// Runtime release-channel policy for App Store v1.0 (`G2CAppStore`) builds.
+///
+/// SwiftPM targets do not receive Xcode app target `SWIFT_ACTIVE_COMPILATION_CONDITIONS`,
+/// so `CJLioUser` reads the signed bundle's `Info.plist` keys (`G2CAppStoreRelease` and
+/// `G2CStorefrontPolicy`) and keeps all demo/beta/placeholder surfaces strictly off in
+/// App Store releases.
+public enum LioAppStoreReleaseFeature {
+    public static let infoKey = "G2CAppStoreRelease"
+    public static let storefrontPolicyKey = "G2CStorefrontPolicy"
+    public static let overseasStorefrontPolicy = "overseas_excluding_mainland_china"
+
+    public static let termsURL = URL(string: "https://go2china.space/terms")!
+    public static let privacyURL = URL(string: "https://go2china.space/privacy")!
+    public static let supportEmail = "admin@go2china.space"
+
+    public static func isAppStoreRelease(info: [String: Any]? = Bundle.main.infoDictionary) -> Bool {
+        if let flag = info?[infoKey] as? Bool { return flag }
+        if let text = info?[infoKey] as? String { return text == "YES" || text.lowercased() == "true" }
+        return false
+    }
+
+    public static func isOverseasOnlyStorefront(info: [String: Any]? = Bundle.main.infoDictionary) -> Bool {
+        (info?[storefrontPolicyKey] as? String) == overseasStorefrontPolicy
+    }
+
+    /// Beta badges, internal tester labels, and invitation-code shortcuts are hidden in App Store Release.
+    public static func showsBetaChrome(info: [String: Any]? = Bundle.main.infoDictionary) -> Bool {
+        !isAppStoreRelease(info: info)
+    }
+
+    /// Hides the non-purchasable "Coming soon" subscription preview in App Store Release (Apple 2.1(b)),
+    /// while preserving `LioSubscriptionView` intact for StoreKit 2 integration.
+    public static func showsPlaceholderSubscription(info: [String: Any]? = Bundle.main.infoDictionary) -> Bool {
+        !isAppStoreRelease(info: info)
+    }
+
+    /// Hides the empty eSIM toolkit card in App Store Release unless live carrier plans are active.
+    public static func showsESIMToolkitEntry(
+        info: [String: Any]? = Bundle.main.infoDictionary,
+        hasLivePlans: Bool = false
+    ) -> Bool {
+        guard isAppStoreRelease(info: info) else { return true }
+        return hasLivePlans && (info?["G2CCommerceESIMEnabled"] as? String == "YES")
+    }
+}

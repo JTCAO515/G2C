@@ -8,7 +8,7 @@ from io import BytesIO
 import json
 import logging
 import re
-from struct import pack
+from struct import pack, unpack_from
 import time
 from urllib.parse import urlsplit
 from uuid import UUID
@@ -38,6 +38,10 @@ TTS_ROUTE = '/v1/tools/tts'
 TTS_RESULT_HOST = 'dashscope-result-bj.oss-cn-beijing.aliyuncs.com'
 MAX_TTS_TEXT = 280
 MAX_TTS_WAV = 2_500_000
+# Reserve headroom above upstream MAX_TTS_WAV for the appended RIFF LIST/INFO AI metadata chunk
+# (~650 bytes) so boundary-sized supplier WAV responses never trip the relay size cap.
+TTS_AIGC_METADATA_OVERHEAD = 2048
+MAX_TTS_STAMPED_WAV = MAX_TTS_WAV + TTS_AIGC_METADATA_OVERHEAD
 TTS_RIFF_PLACEHOLDER = 2_147_483_583
 TTS_PCM_PLACEHOLDER = 2_147_483_547
 TTS_PCM_HEADER = pack('<4sIHHIIHH4sI', b'fmt ', 16, 1, 1, 24_000, 48_000, 2, 16,
@@ -141,6 +145,109 @@ def _normalize_tts_lengths(wav):
             and wav[12:44] == TTS_PCM_HEADER):
         wav[4:8] = pack('<I', len(wav) - 8)
         wav[40:44] = pack('<I', pcm_bytes)
+
+
+AIGC_CONTENT_PRODUCER = 'Go2China'
+AIGC_EU_AI_ACT_CODE = 'EU-AI-ACT-ART50-2'
+AIGC_STANDARD_LABEL = '1'
+
+
+def build_aigc_metadata_json(*, content_id=None, model=TTS_MODEL):
+    """GB 45438-2025 & EU AI Act Art. 50(2) machine-readable AI provenance payload."""
+    produce_id = str(content_id) if content_id else 'g2c-tts'
+    payload = {
+        'Label': AIGC_STANDARD_LABEL,
+        'ContentProducer': AIGC_CONTENT_PRODUCER,
+        'ProduceID': produce_id,
+        'ReservedCode1': AIGC_EU_AI_ACT_CODE,
+        'ContentPropagator': AIGC_CONTENT_PRODUCER,
+        'PropagateID': produce_id,
+        'ai_generated': True,
+        'model': model,
+    }
+    return json.dumps(payload, ensure_ascii=True, separators=(',', ':'))
+
+
+def _iter_riff_chunks(wav_bytes: bytes):
+    """Yield (fourcc, chunk_data, raw_chunk_start, next_offset) for every top-level RIFF/WAVE chunk."""
+    if len(wav_bytes) < 12 or wav_bytes[:4] != b'RIFF' or wav_bytes[8:12] != b'WAVE':
+        raise ValueError('invalid RIFF WAVE header')
+    riff_end = min(len(wav_bytes), 8 + unpack_from('<I', wav_bytes, 4)[0])
+    offset = 12
+    while offset + 8 <= riff_end:
+        fourcc = wav_bytes[offset:offset + 4]
+        size = unpack_from('<I', wav_bytes, offset + 4)[0]
+        data_start = offset + 8
+        data_end = data_start + size
+        if data_end > len(wav_bytes):
+            raise ValueError('truncated RIFF chunk')
+        next_offset = data_end + (size & 1)
+        yield fourcc, wav_bytes[data_start:data_end], offset, min(next_offset, len(wav_bytes))
+        offset = next_offset
+
+
+def read_wav_info_metadata(wav_bytes: bytes) -> dict[str, str]:
+    """Parse RIFF LIST/INFO subchunks from a WAV buffer."""
+    info: dict[str, str] = {}
+    for fourcc, chunk_data, _, _ in _iter_riff_chunks(wav_bytes):
+        if fourcc != b'LIST' or len(chunk_data) < 4 or chunk_data[:4] != b'INFO':
+            continue
+        pos = 4
+        while pos + 8 <= len(chunk_data):
+            sub_id = chunk_data[pos:pos + 4].decode('ascii', errors='replace')
+            sub_size = unpack_from('<I', chunk_data, pos + 4)[0]
+            val_start = pos + 8
+            val_end = val_start + sub_size
+            if val_end > len(chunk_data):
+                break
+            raw_val = chunk_data[val_start:val_end].rstrip(b'\x00')
+            info[sub_id] = raw_val.decode('utf-8', errors='replace')
+            pos = val_end + (sub_size & 1)
+    return info
+
+
+def _encode_info_subchunk(fourcc: bytes, text: str) -> bytes:
+    encoded = text.encode('utf-8') + b'\x00'
+    chunk = fourcc + pack('<I', len(encoded)) + encoded
+    if len(encoded) & 1:
+        chunk += b'\x00'
+    return chunk
+
+
+def embed_wav_aigc_metadata(wav_bytes: bytes, *, content_id=None, model: str = TTS_MODEL) -> bytes:
+    """Append (or replace) a RIFF LIST/INFO chunk carrying GB 45438-2025 & EU AI Act Art. 50(2) metadata.
+
+    Preserves all existing non-Go2China-INFO chunks (including fmt and PCM data) byte-for-byte
+    so standard decoders (Python wave, iOS AVAudioPlayer / CoreAudio) play identical audio.
+    """
+    if len(wav_bytes) < 12 or wav_bytes[:4] != b'RIFF' or wav_bytes[8:12] != b'WAVE':
+        raise ValueError('invalid RIFF WAVE buffer')
+
+    kept = bytearray(b'RIFF\x00\x00\x00\x00WAVE')
+    for fourcc, chunk_data, start, end in _iter_riff_chunks(wav_bytes):
+        if fourcc == b'LIST' and len(chunk_data) >= 4 and chunk_data[:4] == b'INFO':
+            if b'"ContentProducer":"Go2China"' in chunk_data:
+                continue
+        raw = wav_bytes[start:end]
+        kept.extend(raw)
+        if len(kept) & 1:
+            kept.append(0)
+
+    aigc_json = build_aigc_metadata_json(content_id=content_id, model=model)
+    info_body = bytearray(b'INFO')
+    info_body.extend(_encode_info_subchunk(b'ISFT', f'Go2China TTS ({model})'))
+    info_body.extend(_encode_info_subchunk(b'IART', 'Go2China AI (Guangzhou Chuangjing Technology Co., Ltd.)'))
+    info_body.extend(_encode_info_subchunk(b'ICMT', aigc_json))
+    info_body.extend(_encode_info_subchunk(b'AIGC', aigc_json))
+
+    kept.extend(b'LIST')
+    kept.extend(pack('<I', len(info_body)))
+    kept.extend(info_body)
+    if len(info_body) & 1:
+        kept.append(0)
+
+    kept[4:8] = pack('<I', len(kept) - 8)
+    return bytes(kept)
 
 
 def _audio(data):
@@ -532,7 +639,7 @@ class DashScopeTranslation:
                     raise supplier_unavailable(phase, supplier_http)
             if time.monotonic() >= deadline:
                 raise supplier_unavailable('supplier_audio_deadline', supplier_http)
-            return bytes(wav)
+            return embed_wav_aigc_metadata(bytes(wav))
         except (TypeError, ValueError, OSError, HTTPException, EOFError, wave.Error):
             raise supplier_unavailable(phase, supplier_http) from None
 
@@ -633,4 +740,5 @@ class TranslationRelay:
                             error.reason, error.supplier_http)
             raise
         authorize_send()
+        audio = embed_wav_aigc_metadata(audio, content_id=str(request.request_id))
         return {'version': TTS_VERSION, 'audio': b64encode(audio).decode('ascii')}

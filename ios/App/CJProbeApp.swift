@@ -36,7 +36,7 @@ struct CJProbeRootEntry: View {
     var body: some View { CJProbeRoot() }
 }
 
-#if G2C_DEMO_BETA
+#if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
 private struct BetaSignOutRecovery: View {
     let language: ShellLanguage
     let issue: DevelopmentAccountHost.SignOutIssue
@@ -79,7 +79,7 @@ struct CJProbeRoot: View {
     #if G2C_LIO_APP
     @AppStorage(LioAppearance.preferenceKey) private var appearance = LioAppearance.system
     #endif
-    #if G2C_DEMO_BETA
+    #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
     @Environment(\.scenePhase) private var betaPhase
     @State private var demo: DevelopmentAccountRoot?
     @State private var launchFailed = false
@@ -119,7 +119,7 @@ struct CJProbeRoot: View {
         #if G2C_LIO_APP
         LioRedesignFont.register()
         #endif
-        #if G2C_DEMO_BETA
+        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
         let interrupted = DevelopmentAccountRoot.interruptedSignOut
         let shell = interrupted?.interruptedShell ?? ShellState()
         _demo = State(initialValue: interrupted)
@@ -156,7 +156,7 @@ struct CJProbeRoot: View {
     var body: some View {
         Group {
             Group {
-                #if G2C_DEMO_BETA
+                #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
                 if let demo {
                     if let issue = demo.signOutIssue {
                         BetaSignOutRecovery(language: shell.language, issue: issue) {
@@ -245,10 +245,10 @@ struct CJProbeRoot: View {
                 #endif
             }
             #if G2C_LIO_APP
-            #if !G2C_DEMO_BETA
+            #if !G2C_DEMO_BETA && !G2C_APP_STORE_RELEASE
             .modifier(LioInformationHost(shell: shell))
             #endif
-            #if G2C_DEMO_BETA && os(iOS)
+            #if (G2C_DEMO_BETA || G2C_APP_STORE_RELEASE) && os(iOS)
             .environment(\.lioJourneyLiveActivityController, liveActivityController)
             .onOpenURL { url in
                 _ = LioLiveActivityRoute.shared.open(url)
@@ -593,26 +593,28 @@ private struct LioMenuAboutRows: View {
 
     var body: some View {
         // #2683: an ink row with the Me icon well, not a vermilion text button (§2).
-        Button { information.isPresented = true } label: {
-            HStack(spacing: 12) {
-                LioMeRowIcon("info.circle")
-                Text(shell.language.text("Internal demo information", "内部演示说明"))
-                    .foregroundStyle(LioTheme.ink)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Spacer(minLength: 8)
-                Image(systemName: "chevron.forward").font(.footnote.weight(.semibold))
-                    .foregroundStyle(LioTheme.inkSecondary).accessibilityHidden(true)
+        if !LioAppStoreReleaseFeature.isAppStoreRelease() {
+            Button { information.isPresented = true } label: {
+                HStack(spacing: 12) {
+                    LioMeRowIcon("info.circle")
+                    Text(shell.language.text("Internal demo information", "内部演示说明"))
+                        .foregroundStyle(LioTheme.ink)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Spacer(minLength: 8)
+                    Image(systemName: "chevron.forward").font(.footnote.weight(.semibold))
+                        .foregroundStyle(LioTheme.inkSecondary).accessibilityHidden(true)
+                }
+                .padding(.vertical, 4)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
             }
-            .padding(.vertical, 4)
-            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-            .contentShape(Rectangle())
+            .buttonStyle(.plain)
+            .accessibilityLabel(shell.language.text("Internal demo information", "内部演示说明"))
+            .accessibilityIdentifier("lio.information")
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel(shell.language.text("Internal demo information", "内部演示说明"))
-        .accessibilityIdentifier("lio.information")
-        // #1880: the privacy summary (policy 1.0), reachable from Me in every Lio build.
+        // #1880: the privacy summary, reachable from Me in every Lio build.
         NavigationLink {
             PrivacyNoticeView(language: shell.language, showsSupportLink: false)
         } label: {

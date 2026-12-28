@@ -443,8 +443,14 @@ struct LioSignInWelcome<Settings: View>: View {
         VStack(spacing: LioTheme.Spacing.md) {
             LioSignInEmblem()
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: LioTheme.Spacing.xs) { wordmark; betaTag }
-                VStack(spacing: LioTheme.Spacing.xxs) { wordmark; betaTag }
+                HStack(spacing: LioTheme.Spacing.xs) {
+                    wordmark
+                    if LioAppStoreReleaseFeature.showsBetaChrome() { betaTag }
+                }
+                VStack(spacing: LioTheme.Spacing.xxs) {
+                    wordmark
+                    if LioAppStoreReleaseFeature.showsBetaChrome() { betaTag }
+                }
             }
             Text(language.text("Your local helper in China", "你在中国的本地助手"))
                 .font(.system(.largeTitle, design: .default, weight: .bold))
@@ -484,28 +490,30 @@ struct LioSignInWelcome<Settings: View>: View {
                 }
                 .disabled(busy)
             }
-            HStack(spacing: LioTheme.Spacing.sm) {
-                rule
-                Text(language.text("or", "或")).font(.footnote).foregroundStyle(LioSignInPalette.inkSecondary)
-                rule
-            }
-            .padding(.vertical, LioTheme.Spacing.xxs)
-            .accessibilityHidden(true)
-            Button(action: onInvite) {
-                HStack(spacing: LioTheme.Spacing.xs) {
-                    Image(systemName: "ticket").accessibilityHidden(true)
-                    Text(language.text("Use an internal test invitation code", "使用内部测试邀请码"))
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).accessibilityHidden(true)
+            if LioAppStoreReleaseFeature.showsBetaChrome() {
+                HStack(spacing: LioTheme.Spacing.sm) {
+                    rule
+                    Text(language.text("or", "或")).font(.footnote).foregroundStyle(LioSignInPalette.inkSecondary)
+                    rule
                 }
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(LioSignInPalette.ink)
-                .frame(maxWidth: .infinity, minHeight: LioSignInLayout.textButtonHeight)
-                .contentShape(Rectangle())
+                .padding(.vertical, LioTheme.Spacing.xxs)
+                .accessibilityHidden(true)
+                Button(action: onInvite) {
+                    HStack(spacing: LioTheme.Spacing.xs) {
+                        Image(systemName: "ticket").accessibilityHidden(true)
+                        Text(language.text("Use an internal test invitation code", "使用内部测试邀请码"))
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).accessibilityHidden(true)
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(LioSignInPalette.ink)
+                    .frame(maxWidth: .infinity, minHeight: LioSignInLayout.textButtonHeight)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(LioSignInPressStyle())
+                .accessibilityIdentifier("lio.signin.invite")
             }
-            .buttonStyle(LioSignInPressStyle())
-            .accessibilityIdentifier("lio.signin.invite")
             LioSignInLegalNote(language: language)
                 .padding(.top, LioTheme.Spacing.xs)
             // At accessibility sizes the language row moves to the end, full width, so it never runs off screen.

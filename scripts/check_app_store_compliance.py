@@ -463,17 +463,20 @@ def check_privacy_manifest_and_nutrition_alignment(root: Path) -> list[Violation
         if retention_marker not in retention_section:
             violations.append(Violation('retention_disclosure', f'§1.5 missing retention/SLA marker: {retention_marker}'))
 
-    # Privacy policy 1.8 substantive alignment checks + per-data-type coverage.
+    # Privacy policy 2.0 substantive alignment checks + per-data-type coverage.
     policy_path = root / PRIVACY_POLICY_REL
     policy_bytes = policy_path.read_bytes()
     policy_text = policy_bytes.decode('utf-8')
     for required_clause in (
-        '- 版本：1.8',
-        '- Version: 1.8',
+        '- 版本：2.0',
+        '- Version: 2.0',
         'DirectMail',
         'admin@go2china.space',
-        '生成式 AI 说明与不用于模型训练',
+        '生成式 AI 说明、隐式元数据标识与不用于模型训练',
         'Generative AI and no model training',
+        'GDPR',
+        'CCPA',
+        'PDPO',
         'cj_dialogue_episode',
         'cj_focus_frame',
         'cj_v4_payload_registry',
@@ -530,8 +533,28 @@ def check_privacy_manifest_and_nutrition_alignment(root: Path) -> list[Violation
         if 'G2C_CHAT_REVIEW_CONSENT_ENABLED' not in vendor_section or 'G2C_CHAT_REVIEW_CONSENT_ENABLED' not in signoff_section:
             violations.append(Violation(
                 'app_flags_sync',
-                'G2C_CHAT_REVIEW_CONSENT_ENABLED is in app_flags.json release.on and must be disclosed as a P0 decision gate in §1.4 and §6.2',
+                'G2C_CHAT_REVIEW_CONSENT_ENABLED is in app_flags.json release.on and must be disclosed in §1.4 and §6.2',
             ))
+
+    # App Store v1.0 independent release section lockstep (overseas-only, zero beta/preview/chat-review flags).
+    appstore = flags.get('appstore')
+    if not isinstance(appstore, dict):
+        violations.append(Violation('app_flags_sync', 'app_flags.json missing independent appstore section for v1.0'))
+    else:
+        appstore_on = set(appstore.get('on', []))
+        if appstore.get('marketing_version') != '1.0.0':
+            violations.append(Violation('app_flags_sync', f'appstore.marketing_version must be 1.0.0, got {appstore.get("marketing_version")!r}'))
+        if appstore.get('storefront_policy') != 'overseas_excluding_mainland_china' or 'CHN' not in set(appstore.get('excluded_storefronts', [])):
+            violations.append(Violation('app_flags_sync', 'appstore must enforce overseas_excluding_mainland_china excluding CHN'))
+        for forbidden_flag in (
+            'G2C_COMMERCE_PREVIEW_MODE_ENABLED',
+            'G2C_CHAT_REVIEW_CONSENT_ENABLED',
+            'G2C_COMMERCE_ESIM_ENABLED',
+        ):
+            if forbidden_flag in appstore_on:
+                violations.append(Violation('app_flags_sync', f'appstore.on must not enable {forbidden_flag}'))
+        if 'G2C_AI_DISCLOSURE_ENABLED' not in appstore_on or 'G2C_APPLE_REVOCATION_ENABLED' not in appstore_on:
+            violations.append(Violation('app_flags_sync', 'appstore.on must enable G2C_AI_DISCLOSURE_ENABLED and G2C_APPLE_REVOCATION_ENABLED'))
 
     return violations
 
@@ -1091,6 +1114,33 @@ def check_symbols_links_and_review_notes(root: Path) -> list[Violation]:
             'ReplyAddress',
             'DIRECTMAIL_SEND_FAILED',
         ),
+        'ios/Modules/CJShell/Sources/CJLioUser/LioSignInAWelcome.swift': (
+            'LioAppleIDButton(',
+        ),
+        'ios/Modules/CJShell/Sources/CJLioUser/LioAppStoreReleaseFeature.swift': (
+            'enum LioAppStoreReleaseFeature',
+            'overseas_excluding_mainland_china',
+            'https://go2china.space/terms',
+            'admin@go2china.space',
+        ),
+        'ios/Modules/CJShell/Sources/CJLioUser/Redesign/LioSharePNGMetadata.swift': (
+            'enum LioSharePNGMetadata',
+            'EU-AI-ACT-ART50-2',
+            'GB 45438-2025',
+        ),
+        'ios/App/Info.plist': (
+            '<key>NSPhotoLibraryAddUsageDescription</key>',
+            '<key>G2CAppStoreRelease</key>',
+            '<key>G2CStorefrontPolicy</key>',
+        ),
+        'backend/cj_api/nearby_tools.py': (
+            "OUTSIDE_MAINLAND_CODE = 'outside_mainland'",
+            'in_mainland',
+        ),
+        'backend/cj_api/translation.py': (
+            'def embed_wav_aigc_metadata(',
+            'EU-AI-ACT-ART50-2',
+        ),
         'backend/auth/cj_auth/verification_email_templates.py': (
             "SUPPORT_EMAIL = 'admin@go2china.space'",
             "BRAND_DISPLAY_NAME = 'Go To China'",
@@ -1338,10 +1388,10 @@ def main() -> int:
         return 1
     print(
         'PASS App Store compliance gate: '
-        'PrivacyInfo.xcprivacy <-> Nutrition Labels (§1.1/§1.2a/§1.2b) <-> Privacy Policy 1.8 <-> web/privacy.html parity, '
-        '5-provider whitelist & G2C_CHAT_REVIEW_CONSENT_ENABLED lockstep, '
+        'PrivacyInfo.xcprivacy <-> Nutrition Labels (§1.1/§1.2a/§1.2b) <-> Privacy Policy 2.0 <-> web/privacy.html parity, '
+        '5-provider whitelist & G2CAppStore v1.0 lockstep, '
         'migrations -> storage-registry.json v1.33.0 (0081 + Build 109 v4 + 0083 SQL) non-circular cleanup coverage, '
-        'AI/revocation/DirectMail symbols & zero dead links, zero secret/PII leaks'
+        'AI/revocation/DirectMail/Info.plist/Apple4.8/WAV-PNG metadata symbols & zero dead links, zero secret/PII leaks'
     )
     return 0
 

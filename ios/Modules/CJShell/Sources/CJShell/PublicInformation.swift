@@ -20,7 +20,7 @@ enum ShellContact: CaseIterable {
     case support
     var address: String {
         switch self {
-        case .support: "hello@go2china.space"
+        case .support: "admin@go2china.space"
         }
     }
     var emailURL: URL? { URL(string: "mailto:" + address) }
@@ -76,13 +76,13 @@ enum ShellPublicInfoCopy {
     }
     static func supportIntro(_ l: ShellLanguage) -> String {
         switch l {
-        case .english: "Email hello@go2china.space. Opening the link starts a draft in your mail app; review and send it there. This screen does not confirm delivery or a reply."
-        case .chinese: "发送邮件至 hello@go2china.space。点击链接会在邮件应用中生成草稿，请审阅后自行发送。此页面不确认送达或回复。"
-        case .french: "Écrivez à hello@go2china.space. Le lien crée un brouillon dans votre app Mail ; relisez et envoyez-le depuis celle-ci. Cet écran ne confirme ni la réception ni une réponse."
-        case .japanese: "hello@go2china.space までメールをお送りください。リンクを開くとメールアプリで下書きが作成されますので、内容を確認して送信してください。この画面では受信や返信を確認しません。"
-        case .russian: "Напишите на hello@go2china.space. Ссылка откроет черновик в почтовом приложении; проверьте и отправьте письмо там. Этот экран не подтверждает доставку или ответ."
-        case .spanish: "Escribe a hello@go2china.space. El enlace abre un borrador en tu app de correo; revísalo y envíalo allí. Esta pantalla no confirma entrega ni respuesta."
-        case .korean: "hello@go2china.space로 이메일을 보내 주세요. 링크를 열면 메일 앱에 초안이 생성되며, 확인 후 직접 전송하면 됩니다. 이 화면은 수신이나 회신을 확인하지 않습니다."
+        case .english: "Email admin@go2china.space. Opening the link starts a draft in your mail app; review and send it there. This screen does not confirm delivery or a reply."
+        case .chinese: "发送邮件至 admin@go2china.space。点击链接会在邮件应用中生成草稿，请审阅后自行发送。此页面不确认送达或回复。"
+        case .french: "Écrivez à admin@go2china.space. Le lien crée un brouillon dans votre app Mail ; relisez et envoyez-le depuis celle-ci. Cet écran ne confirme ni la réception ni une réponse."
+        case .japanese: "admin@go2china.space までメールをお送りください。リンクを開くとメールアプリで下書きが作成されますので、内容を確認して送信してください。この画面では受信や返信を確認しません。"
+        case .russian: "Напишите на admin@go2china.space. Ссылка откроет черновик в почтовом приложении; проверьте и отправьте письмо там. Этот экран не подтверждает доставку или ответ."
+        case .spanish: "Escribe a admin@go2china.space. El enlace abre un borrador en tu app de correo; revísalo y envíalo allí. Esta pantalla no confirma entrega ni respuesta."
+        case .korean: "admin@go2china.space로 이메일을 보내 주세요. 링크를 열면 메일 앱에 초안이 생성되며, 확인 후 직접 전송하면 됩니다. 이 화면은 수신이나 회신을 확인하지 않습니다."
         }
     }
     static func supportSection(_ l: ShellLanguage) -> String {

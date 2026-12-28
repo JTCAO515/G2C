@@ -82,6 +82,10 @@ public struct LioShareAttribution: Equatable, Hashable, Sendable {
         return renderer.cgImage
     }
 
+    public static func pngData(from image: CGImage, contentID: String = UUID().uuidString) -> Data? {
+        LioSharePNGMetadata.encodePNG(from: image, contentID: contentID)
+    }
+
     nonisolated static let siteURL = "https://go2china.space"
 
     static func siteQRCode() -> CGImage? {
@@ -128,12 +132,37 @@ public struct LioShareAttribution: Equatable, Hashable, Sendable {
 
 #if os(iOS)
 import UIKit
+import UniformTypeIdentifiers
 
 public struct LioSharedImage: Identifiable {
     public let id = UUID()
     let image: UIImage
+    public let pngData: Data?
 
-    public init(_ image: CGImage) { self.image = UIImage(cgImage: image) }
+    public init(_ image: CGImage) {
+        self.image = UIImage(cgImage: image)
+        self.pngData = LioSharePNGMetadata.encodePNG(from: image, contentID: id.uuidString.lowercased())
+    }
+}
+
+private final class LioSharedPNGActivityItemSource: NSObject, UIActivityItemSource {
+    private let item: LioSharedImage
+
+    init(_ item: LioSharedImage) { self.item = item }
+
+    func activityViewControllerPlaceholderItem(_ activityViewController: UIActivityViewController) -> Any {
+        item.image
+    }
+
+    func activityViewController(_ activityViewController: UIActivityViewController,
+                                itemForActivityType activityType: UIActivity.ActivityType?) -> Any? {
+        item.pngData ?? item.image
+    }
+
+    func activityViewController(_ activityViewController: UIActivityViewController,
+                                dataTypeIdentifierForActivityType activityType: UIActivity.ActivityType?) -> String {
+        UTType.png.identifier
+    }
 }
 
 public struct LioShareSheet: UIViewControllerRepresentable {
@@ -146,7 +175,10 @@ public struct LioShareSheet: UIViewControllerRepresentable {
     }
 
     public func makeUIViewController(context: Context) -> UIActivityViewController {
-        let controller = UIActivityViewController(activityItems: [item.image], applicationActivities: nil)
+        let controller = UIActivityViewController(
+            activityItems: [LioSharedPNGActivityItemSource(item)],
+            applicationActivities: nil
+        )
         if let onFinish {
             controller.completionWithItemsHandler = { _, completed, _, error in
                 onFinish(completed, error != nil)

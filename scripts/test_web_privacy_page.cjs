@@ -129,11 +129,10 @@ test("the page carries the current policy faithfully", () => {
   assertFaithful(markdown, page);
 });
 
-test("policy 1.8 names each optional disclosure and keeps the existing limits in both languages", () => {
+test("policy 2.0 names App Store v1.0 overseas release, international rights, and keeps the existing limits in both languages", () => {
   const zh = text(articleOf(page, "zh-CN")), en = text(articleOf(page, "en"));
   for (const [chinese, english] of [
-    ["版本：1.8", "Version: 1.8"], ["实际公布时", "when published"],
-    ["最早为 2026 年 12 月 21 日", "no earlier than 21 December 2026"],
+    ["版本：2.0", "Version: 2.0"], ["2026 年 12 月 28 日", "28 December 2026"],
     ["不追溯", "does not apply retroactively"], ["不上传照片", "no photo is uploaded"],
     ["阅读或关闭更新提示不会改变你的选择", "dismissing an update notice does not change your choices"],
     ["更换头像不改资料更新时间", "Changing your avatar does not change the profile time"],
@@ -147,14 +146,15 @@ test("policy 1.8 names each optional disclosure and keeps the existing limits in
     ["AI 处理默认开启", "AI processing is on by default"],
     ["关闭时不请求模型撰写提醒建议", "we do not ask a model to write reminder suggestions"],
     ["重新同意后恢复使用", "resume use"], ["你同意才上传", "only if you agree"],
-    ["只对受邀内部测试账号开放", "only to invited internal test accounts"],
+    ["admin@go2china.space", "admin@go2china.space"],
+    ["GDPR", "GDPR"], ["CCPA", "CCPA"], ["PDPO", "PDPO"],
     ["不发送账号、行程编号、行程项名", "without account IDs, trip IDs or trip item names"],
   ]) {
     assert.ok(zh.includes(chinese), chinese);
     assert.ok(en.includes(english), english);
   }
-  assert.doesNotMatch(zh, /App 内目前没有提交反馈的入口|首次启动时先请你同意/);
-  assert.doesNotMatch(en, /There is no way to submit feedback|at first launch we first ask/);
+  assert.doesNotMatch(zh, /App 内目前没有提交反馈的入口|首次启动时先请你同意|2026 年 12 月 31 日|还没有在 App Store 上架/);
+  assert.doesNotMatch(en, /There is no way to submit feedback|at first launch we first ask|31 December 2026|not yet on the App Store/);
 });
 
 test("a change to the policy changes the page", () => {

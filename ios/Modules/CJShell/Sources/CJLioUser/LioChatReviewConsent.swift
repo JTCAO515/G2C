@@ -14,7 +14,13 @@ enum LioChatReviewConsentFeature {
     static let infoKey = "G2CChatReviewConsentEnabled"
     static func enabled(infoValue: Any?) -> Bool { infoValue as? String == "YES" }
 
+    static func enabled(info: [String: Any]?) -> Bool {
+        guard !LioAppStoreReleaseFeature.isAppStoreRelease(info: info) else { return false }
+        return enabled(infoValue: info?[infoKey])
+    }
+
     static var enabledInBuild: Bool {
+        if LioAppStoreReleaseFeature.isAppStoreRelease() { return false }
         if enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: infoKey)) { return true }
         #if DEBUG
         return ProcessInfo.processInfo.arguments.contains("--lio-chat-review-consent-preview")

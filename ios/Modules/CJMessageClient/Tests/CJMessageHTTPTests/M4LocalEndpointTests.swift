@@ -31,6 +31,19 @@ struct M4LocalEndpointTests {
         }
     }
 
+    @Test func signedAppStoreOnlyAdmitsTheExactProductionOrigin() throws {
+        let prod = try #require(URL(string: "https://api.go2china.space"))
+        #expect(MessageEndpoint.isAppStoreEndpoint(prod, bundleIdentifier: "space.go2china.app", appStoreMarker: true))
+        #expect(!MessageEndpoint.isAppStoreEndpoint(prod, bundleIdentifier: "space.go2china.app", appStoreMarker: false))
+        #expect(!MessageEndpoint.isAppStoreEndpoint(prod, bundleIdentifier: "space.go2china.foundation.local", appStoreMarker: true))
+        for raw in ["https://api-beta.go2china.space", "http://api.go2china.space", "https://api.go2china.space:443",
+                    "https://api.go2china.space/", "https://api.go2china.space/v1",
+                    "https://api.go2china.space.evil.invalid"] {
+            let url = try #require(URL(string: raw))
+            #expect(!MessageEndpoint.isAppStoreEndpoint(url, bundleIdentifier: "space.go2china.app", appStoreMarker: true))
+        }
+    }
+
     @Test func betaActivationStillRequiresTheBuildFlagAndCallerCapability() throws {
         let url=URL(string:"https://api-beta.go2china.space")!
         let endpoint=try MessageEndpoint(url:url,maximumRequestBytes:128,maximumResponseBytes:128,allowLoopbackHTTP:true)

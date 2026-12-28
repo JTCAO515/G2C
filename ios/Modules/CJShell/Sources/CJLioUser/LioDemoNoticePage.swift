@@ -18,18 +18,41 @@ public struct LioDemoNoticePage<Actions: View>: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 LioPortrait(size: 58)
-                RunReadableText(text: language.text("Use fictional trip details", "请使用虚构旅行信息"),
-                                style: .displayHeadline, color: LioTheme.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityAddTraits(.isHeader)
-                // Interim internal-demo wording until #225 is decided.
-                RunReadableText(text: language.text(
-                    "This is an internal demo. Please use fictional trip details and leave out personal information.",
-                    "这是内部演示。请使用虚构的旅行信息，别填写个人信息。"), color: LioTheme.ink)
-                    .accessibilityIdentifier("demo.invite.consent")
+                if LioAppStoreReleaseFeature.isAppStoreRelease() {
+                    RunReadableText(text: language.text("Terms of Service", "服务条款"),
+                                    style: .displayHeadline, color: LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                    RunReadableText(text: language.text(
+                        "Review our current Terms of Service and Privacy Policy online. For support, email admin@go2china.space.",
+                        "请在线查阅最新版《服务条款》与《隐私政策》。如需支持，请发邮件至 admin@go2china.space。"), color: LioTheme.ink)
+                        .accessibilityIdentifier("demo.invite.consent")
+                    Link(language.text("Open Terms of Service", "打开服务条款"),
+                         destination: LioAppStoreReleaseFeature.termsURL)
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(LioTheme.vermilion)
+                        .accessibilityIdentifier("lio.terms.open")
+                    Link(language.text("Open Privacy Policy", "打开隐私政策"),
+                         destination: LioAppStoreReleaseFeature.privacyURL)
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(LioTheme.vermilion)
+                        .accessibilityIdentifier("lio.privacy.open")
+                } else {
+                    RunReadableText(text: language.text("Use fictional trip details", "请使用虚构旅行信息"),
+                                    style: .displayHeadline, color: LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                    // Interim internal-demo wording until #225 is decided.
+                    RunReadableText(text: language.text(
+                        "This is an internal demo. Please use fictional trip details and leave out personal information.",
+                        "这是内部演示。请使用虚构的旅行信息，别填写个人信息。"), color: LioTheme.ink)
+                        .accessibilityIdentifier("demo.invite.consent")
+                }
                 actions
-                Divider().accessibilityHidden(true)
-                LioBuildUpdatesSection(language: language)
+                if LioAppStoreReleaseFeature.showsBetaChrome() {
+                    Divider().accessibilityHidden(true)
+                    LioBuildUpdatesSection(language: language)
+                }
                 Divider().accessibilityHidden(true)
                 LioProblemNotesSection(language: language, notes: .shared)
             }

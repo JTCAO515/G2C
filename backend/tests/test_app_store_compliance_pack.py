@@ -108,6 +108,12 @@ SYMBOL_AND_LINK_FILES = (
     'ios/Modules/CJShell/Sources/CJLioUser/FocusV4/LioV4PureShowCardView.swift',
     'ios/Modules/CJShell/Sources/CJLioUser/FocusV4/LioV4OfflineEmergencyCardView.swift',
     'ios/Modules/CJMessageClient/Sources/CJMessageHTTP/LioV4/LioV4DecisionAndMenuStores.swift',
+    'ios/Modules/CJShell/Sources/CJLioUser/LioSignInAWelcome.swift',
+    'ios/Modules/CJShell/Sources/CJLioUser/LioAppStoreReleaseFeature.swift',
+    'ios/Modules/CJShell/Sources/CJLioUser/Redesign/LioSharePNGMetadata.swift',
+    'ios/App/Info.plist',
+    'backend/cj_api/nearby_tools.py',
+    'backend/cj_api/translation.py',
     'backend/cj_api/lio_safety_first.py',
     'backend/cj_api/lio_safety_gate.py',
     'backend/auth/cj_auth/apple_revocation.py',
@@ -204,7 +210,7 @@ def test_negative_drift_detects_provider_whitelist_anthropic_and_web_privacy_sta
 
     # 2. Label Anthropic as an active production route -> must fail closed.
     bad_anthropic = orig_pack.replace(
-        '**已停用（PR `#3615` 移除 LioLab 运行时依赖；无生产实时 LLM 出站流量）**',
+        '**已停用（PR `#3615` 移除 LioLab 运行时依赖；无生产实时 LLM 出站流量；`G2CAppStore` 已彻底关闭 `G2C_CHAT_REVIEW_CONSENT_ENABLED`）**',
         '**生产实时 LLM API（活跃生产路由）**',
         1,
     )
@@ -318,7 +324,7 @@ def test_negative_drift_detects_dead_backtick_and_markdown_links_and_review_note
     assert any(v.check == 'dead_links' and 'missing-3649.md' in v.message for v in violations), violations
 
     # 2. English Review Notes exceeding Apple ASC 4,000-char hard limit -> must fail.
-    bloated = orig_pack.replace('Contact: hello@go2china.space', ('X' * 1200) + '\nContact: hello@go2china.space', 1)
+    bloated = orig_pack.replace('Contact: admin@go2china.space', ('X' * 1200) + '\nContact: admin@go2china.space', 1)
     pack.write_text(bloated, encoding='utf-8')
     violations = checker.check_symbols_links_and_review_notes(base)
     assert any(v.check == 'review_notes' and '4000' in v.message for v in violations), violations

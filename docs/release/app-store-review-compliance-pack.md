@@ -3,9 +3,9 @@
 - **关联票据**：`JTCAO515/G2C#3649`（M5 公开发售准备 · P0）
 - **适用产品**：Go2China iOS App（`space.go2china.app`，开发者主体：**广州创竞科技有限公司 / Guangzhou Chuangjing Technology Co., Ltd.**）
 - **基线版本与代码锚点**：
-  - 当前 `main` 基线含 Build 109 v4 Focus-First 架构（迁移 `0081`–`0084`、`backend/storage-registry.json` **v1.33.0**）及 PR `#3689` DirectMail Plan A 反垃圾模板优化；TestFlight 当前配置为 `tooling/release/app_flags.json` Build `108`（`marketing_version: 0.1.0`，本合规包不自动递增构建号）。
+  - 当前 `main` 基线含 Build 109 v4 Focus-First 架构（迁移 `0081`–`0084`、`backend/storage-registry.json` **v1.33.0**）及 PR `#3689` DirectMail Plan A 反垃圾模板优化；TestFlight 当前配置保持 `tooling/release/app_flags.json` `release` Build `108`（`marketing_version: 0.1.0`，本合规包不自动递增构建号）；App Store 正式海外首发配置独立锁定为 `G2CAppStore`（`ios/App/AppStore.xcconfig`、`marketing_version: 1.0.0`、`G2CStorefrontPolicy = overseas_excluding_mainland_china`，不含中国大陆 `CHN` 店面，彻底关闭 `G2C_COMMERCE_PREVIEW_MODE_ENABLED`、`G2C_CHAT_REVIEW_CONSENT_ENABLED` 与 `G2C_COMMERCE_ESIM_ENABLED`）。
 - **事实依据基线**：
-  - 隐私政策 **1.8**（`docs/privacy/privacy-policy.md` 及同源生成页 `web/privacy.html`）
+  - 隐私政策 **2.0**（`docs/privacy/privacy-policy.md` 及同源生成页 `web/privacy.html`）与服务条款 **2.0**（`web/src/pages/terms.astro`）
   - 出站数据流登记表（`docs/privacy/outbound-dataflow.md`）与同意屏说明（`docs/privacy/consent-screens.md`）
   - 本机数据清理对照表（`docs/privacy/on-device-cleanup.md`）
   - iOS 隐私清单（`ios/App/PrivacyInfo.xcprivacy`）、权限声明（`ios/App/Info.plist`）、工程配置（`ios/CJProbeApp.xcodeproj/project.pbxproj`）与清单单测（`ios/Modules/CJShell/Tests/CJLioUserTests/LioPrivacyManifestTests.swift`）
@@ -20,35 +20,36 @@
 
 ---
 
-## §1 App Privacy Nutrition Labels ↔ 隐私政策 1.8 ↔ `PrivacyInfo.xcprivacy` ↔ `storage-registry.json`（v1.33.0）双向对齐核查
+## §1 App Privacy Nutrition Labels ↔ 隐私政策 2.0 ↔ `PrivacyInfo.xcprivacy` ↔ `storage-registry.json`（v1.33.0）双向对齐核查
 
 ### 1.1 总览声明与 Required Reason APIs
 
 | App Store Connect / Manifest 字段 | 应填 / 实测值 | 代码 / 政策依据 |
 |---|---|---|
-| **Data Used to Track You（用于追踪你的数据）** | **None（无 / 不勾选任何项）** | `ios/App/PrivacyInfo.xcprivacy`：`NSPrivacyTracking = false`、`NSPrivacyTrackingDomains = []`；隐私政策 1.8 §3、§5「我们不接入第三方广告、跨应用追踪或商业统计 SDK，不出售你的个人信息」 |
+| **Data Used to Track You（用于追踪你的数据）** | **None（无 / 不勾选任何项）** | `ios/App/PrivacyInfo.xcprivacy`：`NSPrivacyTracking = false`、`NSPrivacyTrackingDomains = []`；隐私政策 2.0 §3、§5「我们不接入第三方广告、跨应用追踪或商业统计 SDK，不出售你的个人信息」 |
 | **Do you collect data from this app?** | **Yes**（共 15 项数据类型，全部 `Linked = Yes`、`Tracking = No`） | 见 §1.2a 正向矩阵与 §1.2b 反向矩阵 |
 | **Required Reason APIs（`NSPrivacyAccessedAPITypes`）** | `NSPrivacyAccessedAPICategoryFileTimestamp`（`C617.1`）、`NSPrivacyAccessedAPICategorySystemBootTime`（`35F9.1`）、`NSPrivacyAccessedAPICategoryUserDefaults`（`CA92.1`） | `ios/App/PrivacyInfo.xcprivacy`（3 类全部申报理由码，与自动化门禁双向校验） |
 | **Privacy Policy URL** | `https://go2china.space/privacy` | `ios/Modules/CJShell/Sources/CJShell/PrivacySummary.swift`；与 `docs/privacy/privacy-policy.md` → `web/privacy.html` SHA-256 字节级同源 |
-| **Support URL / Email** | `hello@go2china.space`（页面 `https://go2china.space`；验证邮件回复支持 `admin@go2china.space`） | 隐私政策 1.8 §1、§3、§5、§8；`backend/auth/cj_auth/verification_email_templates.py` |
+| **Support URL / Email** | `admin@go2china.space`（支持页 `https://go2china.space/support`，条款页 `https://go2china.space/terms`） | 隐私政策 2.0 §1、§3、§5、§8；`backend/auth/cj_auth/verification_email_templates.py` |
 
 > [!NOTE]
-> **工程构建配置已补齐（#3649 C1）**：
-> `ios/CJProbeApp.xcodeproj/project.pbxproj` 中 `CJProbeApp` 的 `Production` 配置已与 `Beta` 保持提审一致：
+> **工程构建配置已补齐（#3649 C1 & P0-FIX-6）**：
+> `ios/CJProbeApp.xcodeproj/project.pbxproj` 中 `CJProbeApp` 的 `Production` 与 `AppStore` 配置均已与提审要求完全对齐：
 > 1. `EXCLUDED_SOURCE_FILE_NAMES = "AppIcon*.png";`（不再排除 `ios/App/PrivacyInfo.xcprivacy` 与 `BetaAssets.xcassets`，并设置 `ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;`）；
-> 2. 设置 `INFOPLIST_PREPROCESSOR_DEFINITIONS = "$(inherited) G2C_DEMO_BETA_PLIST=1"`、`G2C_GOOGLE_IOS_CLIENT`、`MARKETING_VERSION = 0.1.0`、`CURRENT_PROJECT_VERSION = 2` 与 `"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = App/Beta.entitlements`（确保 `ITSAppUsesNonExemptEncryption=false`、`NSSupportsLiveActivities=true` 与 `ios/App/Info.plist` 全部权限用途说明编入 `Production` 包）；
-> 3. `G2CWidgets` 的 `Production` 配置同步对齐 `"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = Widgets/G2CWidgets.entitlements`（`group.g2c.offline`）。
+> 2. `Production` 保持兼容设置 `INFOPLIST_PREPROCESSOR_DEFINITIONS = "$(inherited) G2C_DEMO_BETA_PLIST=1"`、`G2C_GOOGLE_IOS_CLIENT`、`MARKETING_VERSION = 0.1.0`、`CURRENT_PROJECT_VERSION = 2` 与 `"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = App/Beta.entitlements`；
+> 3. 新增独立 `G2CAppStore` Scheme 与 `AppStore` 配置（`ios/App/AppStore.xcconfig`，`MARKETING_VERSION = 1.0.0`、`G2C_APP_STORE_RELEASE`、`G2C_APP_STORE_PLIST=1`、`G2CStorefrontPolicy = overseas_excluding_mainland_china`，零 `G2C_DEMO_BETA`，彻底关闭 `G2C_COMMERCE_PREVIEW_MODE_ENABLED`、`G2C_CHAT_REVIEW_CONSENT_ENABLED` 与 `G2C_COMMERCE_ESIM_ENABLED`）；
+> 4. `ios/App/Info.plist` 将全部 5 项系统权限描述（含 `NSPhotoLibraryAddUsageDescription`）移出 `#if G2C_DEMO_BETA_PLIST` 条件宏并附 8 语 `.lproj/InfoPlist.strings`，`G2CWidgets` 的 `Production` / `AppStore` 配置同步对齐 entitlements（`group.g2c.offline`）。
 
 ---
 
-### 1.2a 正向映射矩阵（Nutrition Labels & `PrivacyInfo.xcprivacy` → 隐私政策 1.8）
+### 1.2a 正向映射矩阵（Nutrition Labels & `PrivacyInfo.xcprivacy` → 隐私政策 2.0）
 
 下表与 `ios/App/PrivacyInfo.xcprivacy` 中的全部 **15 项** `NSPrivacyCollectedDataTypes` 保持 1:1 精确同步（由 `scripts/check_app_store_compliance.py` 与 `LioPrivacyManifestTests.swift` 双向锁死每一项的 `Linked`、`Tracking` 布尔值与 `Purpose` 列表）：
 
-| Apple Data Type 分类 | Apple 子项 | `PrivacyInfo.xcprivacy` 标识符 | 隐私政策 1.8 对应条款 | Linked to You | Used to Track You | ASC 勾选 Purpose | 核对结论 |
+| Apple Data Type 分类 | Apple 子项 | `PrivacyInfo.xcprivacy` 标识符 | 隐私政策 2.0 对应条款 | Linked to You | Used to Track You | ASC 勾选 Purpose | 核对结论 |
 |---|---|---|---|---|---|---|---|
 | **Contact Info** | **Name** | `NSPrivacyCollectedDataTypeName` | §3「设置资料」：称呼（display name，必填，随账号保存于香港 `cj_traveler_profile`） | **Yes** | No | App Functionality | 已对齐 ASC Published（#3649 C1） |
-| **Contact Info** | **Email Address** | `NSPrivacyCollectedDataTypeEmailAddress` | §3「账号 / 登录方式」：仅保存加盐/HMAC 摘要用于登录与校验，发验证码时经新加坡 DirectMail 发送一次；用户来信 `hello@go2china.space` | **Yes** | No | App Functionality | 一致（仅支持邮箱登录/注册的构建生效） |
+| **Contact Info** | **Email Address** | `NSPrivacyCollectedDataTypeEmailAddress` | §3「账号 / 登录方式」：仅保存加盐/HMAC 摘要用于登录与校验，发验证码时经新加坡 DirectMail 发送一次；用户来信 `admin@go2china.space` | **Yes** | No | App Functionality | 一致（仅支持邮箱登录/注册的构建生效） |
 | **Location** | **Precise Location** | `NSPrivacyCollectedDataTypePreciseLocation` | §4「位置」：打车选「当前位置」发送精确上车点至香港→滴滴（不落盘/不进日志）；选预览驾车路线时发送两端坐标至 Apple Maps | **Yes** | No | App Functionality | 已对齐 ASC Published（`Info.plist` 已同时说明打车与附近） |
 | **Location** | **Coarse Location** | `NSPrivacyCollectedDataTypeCoarseLocation` | §4「附近和『我在哪』」：降至 3 位小数（约 100 m）发给高德，进程内缓存 60 s 不关联账号 | **Yes** | No | App Functionality | 已对齐 ASC Published（#3649 C1） |
 | **Sensitive Info** | **Sensitive Info** | `NSPrivacyCollectedDataTypeSensitiveInfo` | §3「设置资料」：可选敏感项（清真可能反映宗教信仰，过敏与行动不便属于健康信息，带小孩/老人及一句话说明），**逐项单独勾选同意后保存在香港 `cj_traveler_profile`，暂不发给 AI 模型**（详见 §1.2b.2 专表） | **Yes** | No | App Functionality | 已对齐 ASC Published（单列敏感信息，不混入普通 User Content） |
@@ -65,7 +66,7 @@
 
 ---
 
-### 1.2b 反向映射矩阵（隐私政策 1.8 & 代码实际收集字段 → Nutrition Labels）与健康/行程敏感信息专表
+### 1.2b 反向映射矩阵（隐私政策 2.0 & 代码实际收集字段 → Nutrition Labels）与健康/行程敏感信息专表
 
 > 响应 `#3649` 审核实操复核要求：反向逐一排查「政策或代码里实际收集/处理的每一项数据 → 是否均有精确对应标签（或明确界定为仅本机不收集）」，绝不允许出现「正文写了但标签漏勾」或「把健康/过敏/宗教/行程敏感项笼统塞进普通 User Content」的审核驳回隐患。自动化门禁独立解析下表 §1.2b.1 的「反向映射到的 Apple Data Type」列并与 `PrivacyInfo.xcprivacy` 校验双向集合 100% 相等。
 
@@ -104,7 +105,7 @@
 > **三层 AI 模型供应商边界（严格按代码事实分层，绝不混淆生产与离线评测）**：
 > 1. **第一层 · 生产 App 线上实时 LLM API（仅 2 家）**：**阿里云百炼 DashScope（北京）** 与 **DeepSeek（中国大陆）**（`backend/agent/cj_agent/provider.py`、`backend/cj_api/real_services.py`、`deploy/hk/configuration.py`）。我方不用于训练，不授权第三方用于训练，按企业 API 条款执行（提审前归档厂商 API 条款/DPA 凭证）。
 > 2. **第二层 · 内部离线评测平台 LioLab 5 家活跃白名单（`five-provider-no-anthropic-v1`，与生产及真实用户请求完全隔离）**：`lab/lib/providers.ts` 锁定 `ACTIVE_PROVIDERS = ['openai', 'google', 'dashscope', 'deepseek', 'hunyuan']`，涵盖 **DeepSeek、阿里云百炼 DashScope（千问/Qwen）、OpenAI（ChatGPT）、Google（Gemini）、腾讯混元 Hunyuan（TokenHub）** 共 5 家活跃供应商，仅用于离线合成题/质量基准盲评，**不接入香港生产 API/worker 实时用户对话**。
-> 3. **第三层 · Anthropic, PBC（Claude）已停用状态 + `G2C_CHAT_REVIEW_CONSENT_ENABLED` 提审前 P0 决策门禁**：Anthropic 已在 PR `#3615` 从 LioLab 白名单移除运行时依赖，**无任何生产实时 LLM API 出站流量**。但经实证核查：`tooling/release/app_flags.json` 当前仍将 **`G2C_CHAT_REVIEW_CONSENT_ENABLED`** 列在 `release.on` 中（尽管后台人工错误分析导出尚未启动，但 App 设置 UI 会展示该单独同意开关）——**列为 §6.2 提审前 P0 阻断决策项**（正式提审前必须二选一：① 从 `tooling/release/app_flags.json` 关闭 `G2C_CHAT_REVIEW_CONSENT_ENABLED`；或 ② 完成中国律师意见 B-8 复核并同步核查是否需在 ASC 增勾 `Product Interaction` 标签）。
+> 3. **第三层 · Anthropic, PBC（Claude）已停用状态 + `G2CAppStore` 彻底关闭 `G2C_CHAT_REVIEW_CONSENT_ENABLED`**：Anthropic 已在 PR `#3615` 从 LioLab 白名单移除运行时依赖，**无任何生产实时 LLM API 出站流量**。`G2CAppStore` 正式发版配置（`tooling/release/app_flags.json` `appstore` 节与 `ios/App/AppStore.xcconfig`）已彻底关闭 `G2C_CHAT_REVIEW_CONSENT_ENABLED`、`G2C_COMMERCE_PREVIEW_MODE_ENABLED` 与 `G2C_COMMERCE_ESIM_ENABLED`（且 `LioChatReviewConsentFeature` 在 App Store Release 模式下硬编码 fail-closed 返回 `false`），首屏与设置页不再出现任何 Anthropic 错误分析弹窗；仅 TestFlight `release` 节暂保留用于内部测试核验。
 
 | 服务 / SDK 名称 | 提供方与所在地 | 接入方式 / 层级 | 收集或传输字段 | 用途 | 是否用于追踪 | ASC Third-Party Data / 撤回控制 |
 |---|---|---|---|---|---|---|
@@ -115,7 +116,7 @@
 | **OpenAI（ChatGPT）** | OpenAI（美国，`api.openai.com/v1`） | **内部离线评测 LioLab 5 家活跃白名单成员（非生产 App 实时路由）** | 仅内部离线合成题与脱敏评测样本，**零生产 App 真实用户实时对话或账号数据** | LioLab 离线盲评、裁判与质量基准测试（`lab/lib/providers.ts` `ACTIVE_PROVIDERS`） | **否** | 与生产隔离，不接入真实用户 App 流量（若未来接入生产须先更新政策与清单） |
 | **Google（Gemini）** | Google LLC（美国，`generativelanguage.googleapis.com/v1beta`） | **内部离线评测 LioLab 5 家活跃白名单成员（非生产 App 实时路由）** | 仅内部离线合成题与脱敏评测样本，**零生产 App 真实用户实时对话或账号数据** | LioLab 离线盲评、裁判与质量基准测试（`lab/lib/providers.ts` `ACTIVE_PROVIDERS`） | **否** | 与生产隔离，不接入真实用户 App 流量（若未来接入生产须先更新政策与清单） |
 | **腾讯混元 Hunyuan（TokenHub）** | 腾讯（中国大陆，`tokenhub.tencentmaas.com/v1`） | **内部离线评测 LioLab 5 家活跃白名单成员（非生产 App 实时路由）** | 仅内部离线合成题与脱敏评测样本，**零生产 App 真实用户实时对话或账号数据** | LioLab 离线盲评、裁判与质量基准测试（`lab/lib/providers.ts` `ACTIVE_PROVIDERS`） | **否** | 与生产隔离，不接入真实用户 App 流量（若未来接入生产须先更新政策与清单） |
-| **Anthropic, PBC（Claude，已从公开发售白名单移除）** | Anthropic, PBC（美国，`api.anthropic.com`，`privacy@anthropic.com`） | **已停用（PR `#3615` 移除 LioLab 运行时依赖；无生产实时 LLM 出站流量）**；仅历史单独同意错误分析入口仍在 `app_flags.json` `G2C_CHAT_REVIEW_CONSENT_ENABLED` 中、后台导出未开启 | **无生产实时出站流量**；历史条款仅拟在单独同意后导出经 `cj_trace/redact.py` 去标识的少量抽样（不含记忆/账号/邮箱/手机号，个人账号关闭训练） | 已从公开发售白名单停用；**提审前 P0 决策门禁**：须在提审前关闭 `G2C_CHAT_REVIEW_CONSENT_ENABLED` 或完成 B-8 法律意见与标签复核 | **否** | 未同意且未启动导出则零传输；详见 §6.2 P0 决策项 |
+| **Anthropic, PBC（Claude，已从公开发售白名单移除）** | Anthropic, PBC（美国，`api.anthropic.com`，`privacy@anthropic.com`） | **已停用（PR `#3615` 移除 LioLab 运行时依赖；无生产实时 LLM 出站流量；`G2CAppStore` 已彻底关闭 `G2C_CHAT_REVIEW_CONSENT_ENABLED`）** | **无生产实时出站流量**；`G2CAppStore` 正式发版不展示也不启用错误分析抽样开关，零数据发送至 Anthropic | 已从公开发售白名单停用；`G2CAppStore` 正式包零入口、零出站流量 | **否** | 正式包永久关闭，零传输；详见 §6.2 |
 | **高德地图开放平台（AMap Web）** | 高德软件（中国大陆，`restapi.amap.com`） | 香港服务端 API（App 仅提供 `iosamap://` 导航深链，不含当前位置） | 地点/路线/酒店/火车查询词与城市；附近与「我在哪」降精度至约 100 m 的坐标。**不含账号标识** | 地点、路线、天气、酒店、城际火车、附近与「我在哪」 | **否** | 对应 `Coarse Location` / `Search History`；可在 App 位置设置或 iOS 系统设置撤回定位 |
 | **滴滴出行（DiDi MCP & 叫车链接）** | 滴滴出行（中国大陆，`mcp.didichuxing.com`、`v.didi.cn`、`OneTravel://`） | 香港服务端 MCP + App 跳转 | 打车搜索词、目的地与上车点（选「当前位置」时为设备精确坐标，不落盘/不进日志）；叫车链接带起终点坐标跳转至滴滴 App 下单付款 | 打车搜索、估价与生成滴滴叫车链接 | **否** | 对应 `Precise Location` / `Search History`；支持手动选点不授权定位 |
 | **Apple Maps / MapKit & TestFlight** | Apple Inc.（美国等） | iOS 系统框架（`MapKit` / `MKDirections`）与系统分发 | 地图可视区域；用户每次手动确认「驾车路线预览」时发送起终点坐标至 Apple Maps（可跳过）；TestFlight 崩溃与反馈 | 行程/附近地图展示、驾车路线预览、App 分发与系统诊断 | **否** | 对应 `Precise Location`（选择当前位置预览时）/ `Other Diagnostic Data`；逐次确认可跳过 |
@@ -123,7 +124,7 @@
 | **和风天气（QWeather）** | 和风天气（`*.qweatherapi.com`） | 香港服务端 API（默认按配置启用；App 天气页当前为预览） | 城市级或 1 km / 11 km 粗坐标（无账号/行程） | 天气与行程官方预警查询 | **否** | 无个人标识 |
 | **欧洲央行 ECB & 国家移民管理局 NIA** | ECB（欧盟）/ NIA（中国） | 香港服务端只读 HTTPS GET | 无任何用户数据 | 公开汇率与入境政策公告 | **否** | 零个人数据 |
 | **Apple / Google 登录验证与 Apple 撤销** | Apple（`appleid.apple.com`）/ Google（`www.googleapis.com`） | 设备端原生登录 + 香港 worker 公钥拉取 / 注销撤销 | 登录验证仅拉取公开 JWKS（零用户数据出站）；注销时向 Apple `/auth/token` 与 `/auth/revoke` 传一次性 `authorization_code` 撤销登录令牌 | 验证第三方登录身份；满足 Guideline 5.1.1(v) 注销撤销 | **否** | 对应 `User ID`；登录撤销失败密文最长 7 天重试即毁 |
-| **Vercel Inc. / Jotform Inc. / Spacemail** | Vercel（美国公司，`/api/*` 运行在香港）/ Jotform（美国）/ Spacemail（美国） | 官网托管、抢先体验表、人工客服邮箱 `hello@go2china.space` | 官网访问日志、抢先体验表单字段、用户主动来信内容与邮箱 | 官网与网页聊天转发、抢先体验申请管理、人工客服回复 | **否** | 官网端独立告知与境外处理勾选 |
+| **Vercel Inc. / Jotform Inc. / Spacemail** | Vercel（美国公司，`/api/*` 运行在香港）/ Jotform（美国）/ Spacemail（美国） | 官网托管、抢先体验表、人工客服邮箱 `admin@go2china.space` | 官网访问日志、抢先体验表单字段、用户主动来信内容与邮箱 | 官网与网页聊天转发、抢先体验申请管理、人工客服回复 | **否** | 官网端独立告知与境外处理勾选 |
 | **外链合作方（Trip.com / Klook / 12306）** | 各自独立平台 | App 浏览器跳转（无联盟 ID、无 API 回传） | Trip.com 链接含查询城市/酒店/日期/人数；Klook 与 12306 不带用户数据 | 跳转外部平台查看或预订（由对方按其隐私政策处理） | **否** | 跳转前展示外部平台说明 |
 
 > **关键合规提示（提交前核对）**：
@@ -148,7 +149,7 @@
 | **离线行程缓存与本机个人数据** | 沙盒离线行程、医疗卡、出示卡、`my-cards/my-cards.json`、求助草稿、钥匙串密钥、`PrivacyPolicyVersionStore` | 离线行程自最后同步起**最多 14 天可读**；医疗卡与求助草稿**退出登录即清**；其余随账号保留至注销 | **一键注销即时经 `CLEANUP-DEVICE@1..@4` 物理擦除并 `requireAbsent` 核验** | 同机其他账号与访客草稿互不误删 |
 | **每日香港 OSS 整库备份** | 阿里云 OSS 香港 `g2c-beta-backup`（AES256） | 按对象创建时间**滚动保存 30 天** | 自动滚动淘汰；恢复演练/灾难恢复前**强制先重放全部删除围栏**，已注销账号不可复活 | 法定/灾备恢复期最长 30 天滚动窗口 |
 | **员工只追加审计日志** | `cj_signin_staff_audit`、`cj_service_request_staff_audit` | 动作发生后 **12 个月**自动清除 | **一键注销清除 `scope`/`request_id` 账号关联字段**（不删操作人/时间/动作审计行） | 安全合规审计留存 12 个月（无账号关联） |
-| **官网抢先体验与人工客服邮件** | Jotform / Spacemail（`hello@go2china.space`） | 抢先体验 **12 个月**；客服邮件成单后 **12 个月**、未成单询问 **6 个月** | 发邮件至 `hello@go2china.space` 申请删除：**15 个工作日内答复，最迟 30 天内办结** | 身份核验后执行 |
+| **官网抢先体验与人工客服邮件** | Jotform / Spacemail（`admin@go2china.space`） | 抢先体验 **12 个月**；客服邮件成单后 **12 个月**、未成单询问 **6 个月** | 发邮件至 `admin@go2china.space` 申请删除：**15 个工作日内答复，最迟 30 天内办结** | 身份核验后执行 |
 | **商业订单（未来开启后适用）** | `cj_commerce_orders`（`0078`，当前 `CJ_COMMERCE_ENABLED` 默认关） | 按中国大陆/香港/美国法定税务与会计周期留存 | 注销时 `CommerceOrdersHook` **清空 `user_id`/`subject`/`trip_id`/`entitlement_payload`** 并加不可逆 `erased_at` 锁（删除 0 行） | 保留无 PII 的法定财务对账列与只追加佣金账本（`cj_commerce_commission_ledger`） |
 
 ---
@@ -224,7 +225,7 @@
 
 | 严重级别 | 典型举报原因 | 首次分诊 SLA | 处置动作与闭环要求 |
 |---|---|---|---|
-| **P0（紧急安全）** | `unsafe_or_harmful`（涉自伤/生命危险/诈骗诱导）、`privacy_concern`（疑似泄露真实 PII/密钥） | **≤ 4 小时** | 核查匿名引用 ID（不读未授权明文对话）；排查 `lio_safety_gate.py` / `backend/trace/cj_trace/redact.py` 盲区；紧急热修或下线风险工具；必要时通过 `hello@go2china.space` 回复处置结果 |
+| **P0（紧急安全）** | `unsafe_or_harmful`（涉自伤/生命危险/诈骗诱导）、`privacy_concern`（疑似泄露真实 PII/密钥） | **≤ 4 小时** | 核查匿名引用 ID（不读未授权明文对话）；排查 `lio_safety_gate.py` / `backend/trace/cj_trace/redact.py` 盲区；紧急热修或下线风险工具；必要时通过 `admin@go2china.space` 回复处置结果 |
 | **P1（高风险越界）** | `medical_or_legal_overreach`（疑似诊断/处方/法律定论） | **≤ 24 小时** | 复核系统提示词与安全拦截边界，固化脱敏虚构回归题至评测集 |
 | **P2（一般质量）** | `inaccurate_info`（营业时间/票价/交通过时）、`other` | **≤ 3 个工作日** | 核对官方来源修正知识库/工具缓存，按周聚合失败统计 |
 
@@ -234,7 +235,7 @@
 
 ### 3.1 架构与真实接口映射（两段式不可逆清理）
 
-- **App 入口**：`Ask Lio → Settings → Account`（见 `ios/Modules/CJShell/Sources/CJLioUser/LioPrivacyPaths.swift`；隐私政策 1.8 §8）
+- **App 入口**：`Ask Lio → Settings → Account`（见 `ios/Modules/CJShell/Sources/CJLioUser/LioPrivacyPaths.swift`；隐私政策 2.0 §8）
 - **两段式清理时限**：
   1. **第一阶段（即时）**：确认注销后即时吊销当前登录态/会话凭据与 API 访问权限，即时完成本机沙盒/钥匙串清理，并异步即时触发 Sign in with Apple 令牌撤销；
   2. **第二阶段（后台不可逆物理清除）**：逐域物理清除服务端所有用户业务载荷（通常**数分钟内**完成，含异常重试对账**最长不超过 7 个自然日**兜底完成），并仅保留无明文 PII 的不可逆防重放墓碑/围栏（含 `0081 cj_account` `state='erased'`，零 `DELETE`/`TRUNCATE`）及法定财务/审计留存例外。
@@ -293,57 +294,56 @@
 ### 4.1 App Store Connect Review Notes — English（直贴英文版，≤ 3,800 字符 / ASC 硬上限 4,000）
 
 ```text
-Go2China (space.go2china.app) is a travel assistant for adults (18+) visiting mainland China.
+Go2China (space.go2china.app, v1.0.0) is an overseas travel assistant for adults (18+) visiting mainland China (distributed outside Mainland China; CHN storefront excluded).
 
 --- DEMO ACCOUNT ---
 Email: [DEMO_EMAIL_PLACEHOLDER]
 Password: [DEMO_PASSWORD_PLACEHOLDER]
-Sign in with Email + Password (pre-configured as 18+ with sample trip data; no SMS 2FA required). Please do NOT delete this shared demo account. To test Guideline 5.1.1(v) account deletion & re-registration, create a fresh account via Email Code, Sign in with Apple, or Google, or email hello@go2china.space for a disposable test account.
+Sign in with Email + Password (pre-configured as 18+ with sample trip data; no SMS 2FA required). Please do NOT delete this shared demo account. To test Guideline 5.1.1(v) account deletion & re-registration, create a fresh account via Email Code, Sign in with Apple, or Google, or email admin@go2china.space for a disposable test account.
 
---- 1. TESTING CHINA ITINERARIES OUTSIDE CHINA (NO GPS REQUIRED) ---
-- Open "Ask Lio" and ask: "Plan a 3-day Beijing trip with the Great Wall and subway tips."
-- Works from any country without physical presence in China or location permission.
-- AI itinerary suggestions are NEVER auto-saved; users review and confirm before saving to Trips.
+--- 1. TESTING FROM CUPERTINO / OUTSIDE CHINA (NO CHINA GPS REQUIRED) ---
+- Open "Ask Lio" and ask: "Plan a 3-day Beijing trip with the Great Wall and subway tips." Works from any country without China GPS.
+- In Nearby / Taxi, coordinates outside Mainland China never error: the app shows a friendly prompt with one-tap "Preview Beijing" and "Preview Shanghai" sample modes; Apple Maps overseas uses WGS-84 coordinates without China offset.
+- AI itinerary suggestions are NEVER auto-saved; users review and confirm before saving.
 
 --- 2. ALLERGY CARD & PURE SHOWCARD (ON-DEVICE ONLY) ---
 - Open Toolkit / Show Cards -> "Food allergies" or "Call me a taxi" to view large high-contrast Simplified Chinese for local staff/drivers with your language underneath.
-- Build 109 Pure ShowCard displays only the approved card text (zero chat history, zero Focus Bar, zero personal profile or allergy prose) and suppresses foreground banners while shown.
-- Show cards, allergy details, and the encrypted medical card stay strictly on-device (never uploaded or sent to AI). Optional profile needs (halal, allergies, limited mobility) are skipped by default and stored in Hong Kong only with item-by-item opt-in consent (disclosed under Sensitive Info; not sent to AI models).
+- Build 109 Pure ShowCard displays only approved card text (zero chat history, zero Focus Bar, zero personal profile or allergy prose) and suppresses foreground banners while shown.
+- Show cards, allergy details, and the encrypted medical card stay strictly on-device (never uploaded or sent to AI). Optional profile needs (halal, allergies, limited mobility) are skipped by default and stored in Hong Kong only with item-by-item opt-in consent (Sensitive Info; not sent to AI models).
 
 --- 3. OFFLINE STATIC EMERGENCY CARD (110 / 120) ---
-- Open the Emergency Card from any tab (works completely offline, even in Airplane Mode, with zero login or LLM wait).
-- Provides one-tap official China emergency hotlines (110 Police, 120 Ambulance, 119 Fire, 122 Traffic, 12308 Consular, 12367 Immigration) and large Chinese help cards, with an explicit notice stating no medical diagnosis, medication advice, or commercial hospital promotion.
+- Open the Emergency Card from any tab (works offline, even in Airplane Mode, with zero login or LLM wait).
+- Provides one-tap official China emergency hotlines (110 Police, 120 Ambulance, 119 Fire, 122 Traffic, 12308 Consular, 12367 Immigration) and large Chinese help cards, stating no medical diagnosis, medication advice, or commercial hospital promotion.
 
---- 4. GENERATIVE AI DISCLOSURE & FEEDBACK (GUIDELINES 1.2 / 5.1) ---
-- Every finished Ask Lio reply displays an AI-generated disclaimer reminding travelers to verify official travel, safety, medical, and ticketing info.
-- Under any reply, users can report unhelpful or problematic AI outputs via "Not helpful" and optional details (each submission asks for explicit consent, sends only the related question ID and optional note with no chat transcript attached, and reminds users not to include personal info), or email hello@go2china.space.
-- User inputs are NOT used to train AI models. With CJ_LIO_SAFETY_FIRST=1 in production, crisis/emergency prompts trigger pinned official hotlines (110/119/120/12301/12356/12367) before any model call.
+--- 4. GENERATIVE AI DISCLOSURE, METADATA & FEEDBACK (1.2 / 5.1) ---
+- Every Ask Lio reply displays an AI-generated disclaimer; exported AI speech WAV and shared PNG cards carry implicit AI-generated metadata (GB 45438-2025 / EU AI Act Art. 50(2)).
+- Under any reply, users can report unhelpful outputs via "Not helpful" and optional details (per-submission consent, sends only question ID and optional note, no chat transcript), or email admin@go2china.space.
+- User inputs are NOT used to train AI models. With CJ_LIO_SAFETY_FIRST=1 in production, crisis prompts trigger pinned official hotlines (110/119/120/12301/12356/12367) before any model call.
 
---- 5. IN-APP ONE-TAP ACCOUNT DELETION & RE-REGISTRATION (5.1.1(v)) ---
+--- 5. IN-APP ACCOUNT DELETION & RE-REGISTRATION (5.1.1(v)) ---
 - Privacy controls: Ask Lio -> Settings -> Privacy and data (toggle AI processing, memory, location).
-- Account deletion: Ask Lio -> Settings -> Account -> two-step confirmation. Immediately revokes sessions/credentials, wipes on-device sandbox & keychain, triggers Apple token revocation when enabled, and irreversibly purges server user payloads (incl. Build 109 v4 tables; minutes, guaranteed <= 7 days; only a zero-PII erased tombstone & statutory audit/backup rules remain).
-- Re-registering with the same email, Apple ID, or Google account creates a clean new account with zero prior data.
+- Account deletion: Ask Lio -> Settings -> Account -> two-step confirmation. Immediately revokes sessions, wipes on-device sandbox & keychain, triggers Apple token revocation, and purges server payloads (minutes, <= 7 days; only zero-PII erased tombstone & statutory rules remain). Re-registering yields a clean new account.
 
 --- PAYMENTS & EXPORT ---
-- No in-app payments or payment card collection in this build (eSIM/hotel screens run in guide/preview mode only; no VPN).
+- No in-app payments, placeholder purchase buttons, or VPN features in this v1.0.0 release.
 - Export compliance: ITSAppUsesNonExemptEncryption=false (standard TLS/HTTPS only).
 
-Contact: hello@go2china.space
+Contact: admin@go2china.space
 ```
 
 ### 4.2 App Store Connect Review Notes — 中文对照版（供内部复核及中文沟通使用）
 
 ```text
-Go2China（space.go2china.app）是面向 18 周岁及以上成年旅客的中国大陆出行本地助手。
+Go2China（space.go2china.app，v1.0.0）是面向 18 周岁及以上成年旅客的中国大陆出行本地助手（海外商店首发，不含中国大陆 CHN 店面）。
 
 --- 审核专用演示账号 ---
 邮箱：[DEMO_EMAIL_PLACEHOLDER]
 密码：[DEMO_PASSWORD_PLACEHOLDER]
-请使用「邮箱 + 密码」登录（已预置 18+ 资料与示例行程，无需短信验证码）。请勿删除此演示账号；如需测试 Guideline 5.1.1(v) 账号注销与干净态重注册，请使用邮箱验证码、Sign in with Apple 或 Google 注册全新测试账号，或联系 hello@go2china.space 获取一次性测试账号。
+请使用「邮箱 + 密码」登录（已预置 18+ 资料与示例行程，无需短信验证码）。请勿删除此演示账号；如需测试 Guideline 5.1.1(v) 账号注销与干净态重注册，请使用邮箱验证码、Sign in with Apple 或 Google 注册全新测试账号，或联系 admin@go2china.space 获取一次性测试账号。
 
---- 1. 境外网络测试中国行程（无需身在中国或开启 GPS）---
-- 打开「问 Lio」，输入：“帮我规划北京 3 日游，包含长城和地铁建议。”
-- 境外网络环境可直接完整测试，无需定位权限。
+--- 1. 加州 Cupertino / 境外网络完整测试（无需中国 GPS）---
+- 打开「问 Lio」，输入：“帮我规划北京 3 日游，包含长城和地铁建议。”境外网络环境可直接完整测试。
+- 在「附近 / 打车」中检测到境外坐标（如 Cupertino）不会报错，而是优雅引导一键切换「体验北京」/「体验上海」示例模式；境外 Apple Maps 底图直接使用 WGS-84 坐标无偏移。
 - AI 给出的行程建议不会自动保存，须由用户查看并手动确认后才写入行程。
 
 --- 2. 测试过敏卡与纯净 ShowCard（纯本机处理）---
@@ -355,9 +355,9 @@ Go2China（space.go2china.app）是面向 18 周岁及以上成年旅客的中�
 - 任意页面均可即时打开静态紧急卡（支持飞行模式完全离线，零登录、零联网、零大模型等待）。
 - 内置中国官方应急热线（110 报警、120 急救、119 消防、122 交通事故、12308 领保、12367 移民局）一键拨号与大字简体中文求助卡，并明示不提供医疗诊断、用药建议或商业医院推广。
 
---- 4. 测试生成式 AI 免责提示与不良输出反馈入口（Guideline 1.2 / 5.1）---
-- 每条 Lio 回答底部均展示 AI 生成免责提示，提醒旅客重要出行、安全、医疗与票务信息以官方渠道为准。
-- 回答下方提供「没帮上」与可选「补充说明」入口（每次提交前单独弹窗征得同意，仅发送关联提问编号与用户填写说明、不携带聊天原文，并提示勿填个人信息），也可发邮件至 hello@go2china.space 反馈。
+--- 4. 测试生成式 AI 免责提示、隐式元数据与不良输出反馈（Guideline 1.2 / 5.1）---
+- 每条 Lio 回答底部均展示 AI 生成免责提示；导出的 AI 翻译语音 WAV 与分享 PNG 图片均写入合规隐式 AI 元数据标识（GB 45438-2025 / EU AI Act Art. 50(2)）。
+- 回答下方提供「没帮上」与可选「补充说明」入口（每次提交前单独弹窗征得同意，仅发送关联提问编号与用户填写说明、不携带聊天原文，并提示勿填个人信息），也可发邮件至 admin@go2china.space 反馈。
 - 用户输入不用于训练 AI 模型。生产环境启用 CJ_LIO_SAFETY_FIRST=1 后，危机/急救/报警等高危消息在调用任何大模型前即前置置顶官方热线（110/119/120/12301/12356/12367）。
 
 --- 5. 测试 App 内一键注销与重注册（Guideline 5.1.1(v)）---
@@ -366,10 +366,10 @@ Go2China（space.go2china.app）是面向 18 周岁及以上成年旅客的中�
 - 使用同一邮箱、Apple ID 或 Google 账号重新注册将创建全新空白账号，零历史数据残留。
 
 --- 支付与出口合规 ---
-- 当前构建无 App 内付款，不收集支付卡号（eSIM/酒店处于指引预览态，无 VPN 功能）。
+- 当前 v1.0.0 正式版无 App 内付款、无占位购买按钮、无 VPN 功能。
 - 出口合规：ITSAppUsesNonExemptEncryption=false（仅使用标准 TLS/HTTPS）。
 
-联系邮箱：hello@go2china.space
+联系邮箱：admin@go2china.space
 ```
 
 ### 4.3 审核专用演示账号准备清单（`[待 JT 在 ASC 与生产/预发后台配置]`）
@@ -456,18 +456,18 @@ dig +short MX go2china.space
 - 校验脚本：`uv run --locked python -B scripts/check_app_store_compliance.py`
 - 标准 `pytest` 套件：`uv run --locked python -B -m pytest -q backend/tests/test_app_store_compliance_pack.py`（自动被 `scripts/test.py` 的 `backend/tests` 发现执行）
 - 门禁覆盖 4 项硬不变量：
-  1. `ios/App/PrivacyInfo.xcprivacy` 全部 `NSPrivacyCollectedDataTypes`（逐项 `Linked`/`Tracking`/`Purposes`）、`NSPrivacyTracking=false` 与 `NSPrivacyAccessedAPITypes`（类别与理由码）同本手册 §1.1 / §1.2a 正向表 / §1.2b 反向表 **100% 双向精确相等**，同步校验 `docs/privacy/privacy-policy.md` 1.8 ↔ `web/privacy.html` SHA-256 同源一致，以及 `lab/lib/providers.ts` 5 家活跃白名单与 `tooling/release/app_flags.json`（含 `G2C_CHAT_REVIEW_CONSENT_ENABLED`）联锁；
+  1. `ios/App/PrivacyInfo.xcprivacy` 全部 `NSPrivacyCollectedDataTypes`（逐项 `Linked`/`Tracking`/`Purposes`）、`NSPrivacyTracking=false` 与 `NSPrivacyAccessedAPITypes`（类别与理由码）同本手册 §1.1 / §1.2a 正向表 / §1.2b 反向表 **100% 双向精确相等**，同步校验 `docs/privacy/privacy-policy.md` 2.0 ↔ `web/privacy.html` SHA-256 同源一致，以及 `lab/lib/providers.ts` 5 家活跃白名单与 `tooling/release/app_flags.json`（含 `appstore` v1.0.0 独立发版节及 `G2C_CHAT_REVIEW_CONSENT_ENABLED` 联锁）；
   2. 扫描全部 `backend/migrations/*.sql` 防止未登记迁移表漏入 `backend/storage-registry.json`（v1.33.0），用 `deploy/hk/configuration.py` `assembly_cleanup` 真实清单独立调用 `freeze_controls()`，严格区分物理 `DELETE` 表与 `UPDATE`/不可逆墓碑/围栏表（禁止围栏表或 `UPDATE`-only 表触发级联传播），并校验 `0081 cj_account` 不可逆 `erased` 更新及 `0083` `cj_v4_cleanup_purge_account` 真实 `DELETE` 目标集与 7 张 v4 账号表严格相等；
-  3. 生成式 AI 举报/免责符号（`LioAIContentReport`、`LioAIDisclosureFeature`）、安全前置拦截（`lio_safety_first.py`、`lio_safety_gate.py`）、Build 109 纯净 ShowCard / 离线紧急卡、账号注销路由（`account_cleanup_routes.py`）、Apple 撤销（`apple_revocation.py`）与 DirectMail Plan A（`directmail.py`、`verification_email_templates.py`）全部存在，合规/隐私文档（含 `outbound-dataflow.md`）反引号路径与 Markdown 相对链接 **零死链**，且英文 Review Notes 严格 ≤ 3,800 字符（ASC 硬上限 4,000）；
+  3. 生成式 AI 举报/免责符号（`LioAIContentReport`、`LioAIDisclosureFeature`）、安全前置拦截（`lio_safety_first.py`、`lio_safety_gate.py`）、Build 109 纯净 ShowCard / 离线紧急卡、账号注销路由（`account_cleanup_routes.py`）、Apple 撤销（`apple_revocation.py`）、DirectMail Plan A（`directmail.py`、`verification_email_templates.py`）、官方 Apple 4.8 按钮（`LioSignInAWelcome.swift`）、`NSPhotoLibraryAddUsageDescription`（`ios/App/Info.plist`）、Cupertino 境外围栏（`nearby_tools.py`）与 WAV/PNG AI 隐式元数据（`translation.py`、`LioSharePNGMetadata.swift`）全部存在，合规/隐私文档（含 `outbound-dataflow.md`）反引号路径与 Markdown 相对链接 **零死链**，且英文 Review Notes 严格 ≤ 3,800 字符（ASC 硬上限 4,000）；
   4. 合规手册、隐私政策与生成的 `web/privacy.html` **零真实密钥/密码/JWT/私钥/真实用户 PII 泄露**。
 
 ### 6.2 正式提审前最终放行签署表
 
 | # | 门禁项 | 负责方 | 阻断等级 | 状态 |
 |---|---|---|---|---|
-| 1 | `project.pbxproj` `Production` 与 `Beta` 均打包 `PrivacyInfo.xcprivacy`、`BetaAssets.xcassets` 与 `G2C_DEMO_BETA_PLIST=1`，且 `G2CWidgets` `Production` 对齐 entitlements | iOS / 发布线 | **P0 阻断** | `[已修（#3649 C1）]` |
-| 2 | `ios/App/PrivacyInfo.xcprivacy`、ASC 15 项 Nutrition Labels、隐私政策 1.8（含 `web/privacy.html`）、`storage-registry.json` v1.33.0 双向对齐且通过 `scripts/check_app_store_compliance.py` | 合规 / 法务 | **P0 阻断** | `[已自动门禁校验]` |
-| 3 | **`G2C_CHAT_REVIEW_CONSENT_ENABLED`（Anthropic 错误分析开关）提审前二选一决策**：当前 `tooling/release/app_flags.json` 将其置于 `release.on`（App UI 展示开关但后台导出未开启）——正式提审前须要么将其从 `app_flags.json` 关闭，要么完成中国律师意见 B-8 定论并复核 ASC `Product Interaction` 标签 | JT / 法务 / 发布线 | **P0 阻断** | `[待决策（提审前必选）]` |
+| 1 | `project.pbxproj` 新增独立 `G2CAppStore` / `AppStore`（`1.0.0`、海外不含 `CHN`）配置，`Info.plist` 无条件声明全部 5 项权限（含 `NSPhotoLibraryAddUsageDescription`）+ 8 语 `InfoPlist.strings`，Sign in with Apple 使用官方 `ASAuthorizationAppleIDButton` | iOS / 发布线 | **P0 阻断** | `[已修（#3649 C1 & P0-FIX-6）]` |
+| 2 | `ios/App/PrivacyInfo.xcprivacy`、ASC 15 项 Nutrition Labels、隐私政策 2.0（含 `web/privacy.html`）与服务条款 2.0、`storage-registry.json` v1.33.0 双向对齐且通过 `scripts/check_app_store_compliance.py` | 合规 / 法务 | **P0 阻断** | `[已自动门禁校验]` |
+| 3 | **`G2C_CHAT_REVIEW_CONSENT_ENABLED` / `G2C_COMMERCE_PREVIEW_MODE_ENABLED` / `G2C_COMMERCE_ESIM_ENABLED` 在 `G2CAppStore` 正式发版中已彻底关闭**：`app_flags.json` `appstore` 节与 `ios/App/AppStore.xcconfig` 已全关且运行时 fail-closed（仅 TestFlight `release` 节保留内部测试配置） | iOS / 发布线 | **P0 阻断** | `[已修（G2CAppStore v1.0.0 已清零）]` |
 | 4 | 确认生产 LLM 供应商（阿里云百炼 DashScope、DeepSeek）企业 API 不用于训练条款/DPA 归档凭证；`G2CAIDisclosureEnabled=YES` 与 `G2CAnswerFeedbackEnabled=YES` 已在 `app_flags.json` 启用；Build 109 纯净 ShowCard 与离线紧急卡已合入；`CJ_LIO_SAFETY_FIRST=1` 确认上线（Wave U2 `LioAIContentReportSheet` 及 `FileAIContentReportPersistence` 挂载后另行同步政策 §12 与 Review Notes） | JT / 后端 / 运维 | **P0 阻断** | `[基础披露/反馈已上线，DPA 归档与 CJ_LIO_SAFETY_FIRST 待核实]` |
 | 5 | 完成 §3 账号 A/B/C（含 Sign in with Apple 撤销、`0081 cj_account` 不可逆 `erased` 墓碑与 Build 109 v4 7 表核验）L3 一键注销实测并归档前后对照表至私有仓 `JTCAO515/g2c-compliance` | JT / 运维 | **P0 阻断** | `[待实测]` |
 | 6 | 确认法律意见 #2664 / B-8 对 AI 处理默认开启与跨境依据的最终结论（与 `docs/privacy/consent-screens.md` 一致） | JT / 法务 | **P0 阻断** | `[待确认]` |

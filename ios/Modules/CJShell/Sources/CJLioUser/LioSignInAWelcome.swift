@@ -56,7 +56,9 @@ struct LioSignInAWelcome: View {
                     Spacer(minLength: 24)
                     controls
                     Group {
-                        invite
+                        if LioAppStoreReleaseFeature.showsBetaChrome() {
+                            invite
+                        }
                         legal
                             .padding(.top, 6)
                             .padding(.bottom, 30)
@@ -165,9 +167,9 @@ struct LioSignInAWelcome: View {
             if !channels.isEmpty {
                 Group {
                     if showsPassword { divider }
-                    HStack(spacing: 20) {
+                    VStack(spacing: 10) {
                         ForEach(channels.filter { $0 != .email }) { channel in
-                            roundButton(channel)
+                            providerButton(channel)
                         }
                     }
                     .frame(maxWidth: .infinity)
@@ -237,23 +239,42 @@ struct LioSignInAWelcome: View {
         Rectangle().fill(LioSignInAPalette.white(LioSignInAColors.divider * 0.3)).frame(height: 1)
     }
 
-    private func roundButton(_ channel: LioSignInChannel) -> some View {
-        Button { ask(.channel(channel)) } label: {
-            Group {
-                if channel == .apple {
-                    Image(systemName: "apple.logo").font(.system(size: 22, weight: .medium)).foregroundStyle(Color.white)
-                } else {
-                    Image("GoogleG", bundle: .module).resizable().scaledToFit().frame(width: 24, height: 24)
+    @ViewBuilder
+    private func providerButton(_ channel: LioSignInChannel) -> some View {
+        if channel == .apple {
+            // Apple Guideline 4.8: use Apple's official ASAuthorizationAppleIDButton rather than a custom icon.
+            LioAppleIDButton(height: LioSignInAMetrics.fieldHeight) { ask(.channel(.apple)) }
+                .frame(maxWidth: .infinity, minHeight: LioSignInAMetrics.fieldHeight, maxHeight: LioSignInAMetrics.fieldHeight)
+                .accessibilityElement()
+                .accessibilityAddTraits(.isButton)
+                .accessibilityLabel(channel.title(language))
+                .accessibilityHint(formalOn ? "" : LioSignInACopy.comingSoonTitle(language))
+                .accessibilityIdentifier("lio.signin.\(channel.rawValue)")
+                .accessibilityAction { if !busy { ask(.channel(channel)) } }
+        } else {
+            Button { ask(.channel(channel)) } label: {
+                HStack(spacing: LioSignInChannelLayout.googleGap) {
+                    Image("GoogleG", bundle: .module)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 20, height: 20)
+                        .accessibilityHidden(true)
+                    Text(channel.title(language))
+                        .lioSignInAFont(16, .semibold)
+                        .foregroundStyle(Color.white)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
+                .padding(.horizontal, LioSignInAMetrics.fieldPadding)
+                .frame(maxWidth: .infinity, minHeight: LioSignInAMetrics.fieldHeight)
+                .lioSignInAPillGlass()
+                .contentShape(Capsule())
             }
-            .frame(width: LioSignInAMetrics.roundButton, height: LioSignInAMetrics.roundButton)
-            .lioSignInARoundGlass()
-            .contentShape(Circle())
+            .buttonStyle(LioSignInPressStyle())
+            .accessibilityLabel(channel.title(language))
+            .accessibilityHint(formalOn ? "" : LioSignInACopy.comingSoonTitle(language))
+            .accessibilityIdentifier("lio.signin.\(channel.rawValue)")
         }
-        .buttonStyle(LioSignInPressStyle())
-        .accessibilityLabel(channel.title(language))
-        .accessibilityHint(formalOn ? "" : LioSignInACopy.comingSoonTitle(language))
-        .accessibilityIdentifier("lio.signin.\(channel.rawValue)")
     }
 
     private var invite: some View {

@@ -79,8 +79,8 @@ struct ShellLanguageI18nTests {
             let allText = ([PrivacySummary.title(language), PrivacySummary.updateNotice(language),
                             PrivacySummary.operatorLine(language), PrivacySummary.intro(language)]
                            + paragraphs.flatMap { [$0.title, $0.text] }).joined(separator: "\n")
-            for required in ["1.8", "go2china.space/privacy", "DeepSeek", "Anthropic", "30", "7", "18",
-                             "hello@go2china.space"] {
+            for required in ["2.0", "go2china.space/privacy", "DeepSeek", "30", "7", "18",
+                             "admin@go2china.space"] {
                 #expect(allText.contains(required), "\(language.bcp47) missing \(required)")
             }
             let providers = language == .chinese

@@ -47,6 +47,8 @@ enum LioNearbyFailure: Error, Equatable {
     case locationDenied, signInRequired, notEnabled, quotaExceeded, rateLimited, timedOut, unavailable
     /// #1748: the in-app location choice has not been made (or was turned off).
     case consentNeeded
+    /// Device or requested coordinate is outside mainland China (e.g., Cupertino review).
+    case outsideMainland
 }
 
 enum LioNearbyWire {
@@ -136,12 +138,16 @@ enum LioNearbyWire {
     private struct SearchReply: Decodable {
         let version: String
         let source: String
+        let status: String?
+        let error: String?
         let items: [Item]
     }
 
     private struct ReverseReply: Decodable {
         let version: String
         let source: String
+        let status: String?
+        let error: String?
         let addressZh: String?
     }
 
@@ -181,6 +187,9 @@ enum LioNearbyWire {
     /// apart by type code as before.
     static func readPlaces(_ data: Data, requested: Set<LioNearbyPlace.Category> = Set(LioNearbyPlace.Category.leisure)) throws -> [LioNearbyPOI] {
         let reply = try decoder.decode(SearchReply.self, from: data)
+        if reply.status == "outside_mainland" || reply.error == "outside_mainland" {
+            throw LioNearbyFailure.outsideMainland
+        }
         guard reply.version == version(for: requested), reply.source == "Gaode" else { throw LioNearbyFailure.unavailable }
         let only = requested.count == 1 ? requested.first.flatMap { $0.isEssential ? $0 : nil } : nil
         return try reply.items.map { item in
@@ -201,6 +210,9 @@ enum LioNearbyWire {
 
     static func readAddress(_ data: Data) throws -> String? {
         let reply = try decoder.decode(ReverseReply.self, from: data)
+        if reply.status == "outside_mainland" || reply.error == "outside_mainland" {
+            throw LioNearbyFailure.outsideMainland
+        }
         guard reply.version == version, reply.source == "Gaode" else { throw LioNearbyFailure.unavailable }
         return nonEmpty(reply.addressZh)
     }
@@ -210,6 +222,7 @@ enum LioNearbyWire {
         return switch (status, code) {
         case (401, _): .signInRequired
         case (403, "not_enabled"): .notEnabled
+        case (422, "outside_mainland"): .outsideMainland
         case (429, "quota_exceeded"): .quotaExceeded
         case (429, _): .rateLimited
         case (504, _): .timedOut

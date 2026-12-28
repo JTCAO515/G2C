@@ -4,10 +4,12 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { COPY } from '../data/locales';
 import {
-  ICP_FILING_NUMBER,
+  APP_ICP_FILING_NUMBER,
+  ICP_FILING_URL,
   LEGAL_ENTITY_ADDRESS,
   LEGAL_ENTITY_NAME,
   SUPPORT_EMAIL,
+  WEB_ICP_FILING_NUMBER,
   buildCompliancePageJsonLd,
   canonicalUrl,
 } from '../data/seo';
@@ -16,7 +18,7 @@ const copy = COPY.en;
 const title = 'Refund & Cancellation Policy — Go2China';
 const description =
   'Clear category-by-category refund and cancellation policy for Go2China Apple IAP subscriptions, Travel eSIMs, third-party travel bookings and on-demand local services.';
-const lastUpdated = '2026-12-24';
+const lastUpdated = '2026-12-28';
 const canonical = canonicalUrl('/refund-policy');
 const jsonLd = buildCompliancePageJsonLd({
   path: '/refund-policy',
@@ -135,8 +137,12 @@ const jsonLd = buildCompliancePageJsonLd({
         If you have already opened a dispute or chargeback with your card issuer or payment provider, please let us know at <a href={`mailto:${SUPPORT_EMAIL}`} style="color:var(--plum-deep);font-weight:600;">{SUPPORT_EMAIL}</a> so we can avoid duplicate credits and share accurate transaction records for timely resolution.
       </p>
 
+      <p>
+        <strong>EU &amp; UK statutory withdrawal rights:</strong> Nothing in this policy limits mandatory consumer withdrawal or refund rights under EU Directive 2011/83/EU (including the 14-day right of withdrawal where applicable) or UK consumer law. Go2China iOS App v1.0 currently includes no in-app payments.
+      </p>
+
       <p style="font-size:14px;margin-top:22px;">
-        Primary operator: {LEGAL_ENTITY_NAME} · {LEGAL_ENTITY_ADDRESS} · ICP Filing: {ICP_FILING_NUMBER}. Eligible international acquiring and distribution are performed by an authorized international affiliate (Hong Kong entity in registration) or the third-party Merchant of Record disclosed prior to checkout.
+        Operator: {LEGAL_ENTITY_NAME} · {LEGAL_ENTITY_ADDRESS} · Website ICP Filing: <a href={ICP_FILING_URL} target="_blank" rel="noopener noreferrer" style="color:var(--plum-deep);font-weight:600;">{WEB_ICP_FILING_NUMBER}</a> · iOS App ICP Filing: {APP_ICP_FILING_NUMBER}. Where any third-party supplier bills you directly, that supplier acts as Merchant of Record and is clearly disclosed prior to payment.
       </p>
 
       <div class="guide-cta-actions" style="margin-top:24px;">
