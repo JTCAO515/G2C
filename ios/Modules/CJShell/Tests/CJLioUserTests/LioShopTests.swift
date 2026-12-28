@@ -485,7 +485,7 @@ struct LioShopTests {
             at: sourcesRoot.appendingPathComponent("Scan"),
             includingPropertiesForKeys: nil
         ).filter { $0.pathExtension == "swift" }
-        #expect(scanFiles.count == 4)
+        #expect(scanFiles.count == 5)
 
         let forbiddenTokens = [
             "CJMemoryClient",

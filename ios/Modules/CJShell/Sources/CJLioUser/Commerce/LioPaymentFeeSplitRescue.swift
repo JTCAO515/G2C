@@ -195,7 +195,7 @@ public enum LioPaymentDeclineScenario: String, CaseIterable, Identifiable, Senda
             LioShowCardI18n.text(
                 l,
                 en: "Deposit-free rental requires Mainland Sesame Credit. Choose the ¥99 refundable deposit option via Alipay card, ask the cafe for a wall outlet, or use Alipay Transport Code for metro/bus instead.",
-                zh: "免押需中国大陆芝麻信用。可改选 ¥99 押金租借（归还后原路退回）、向店内借插座充电，或直接用支付宝乘车码坐地铁公交。",
+                zh: "免押需中国大陆芝麻信用。可改选 ¥99 押金租借（归还后退回支付账户）、向店内借插座充电，或直接用支付宝乘车码坐地铁公交。",
                 fr: "La location sans caution exige Sesame Credit. Choisissez l'option caution remboursable de 99 ¥ ou demandez une prise.",
                 ja: "デポジット免除には芝麻信用が必要です。99元デポジット（返却後返金）を選ぶか店内のコンセントを利用してください。",
                 ru: "Аренда без залога требует Sesame Credit. Выберите возвращаемый депозит 99 ¥ или попросите розетку в кафе.",

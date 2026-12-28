@@ -369,7 +369,7 @@ enum LioChinaReadyT72Copy {
             ),
             LioShowCardI18n.text(
                 l,
-                en: "3. Run a ¥2 water/vending machine payment test at arrivals before heading to metro or taxi.",
+                en: "3. Try a ¥2 water/vending machine payment test at arrivals before heading to metro or taxi.",
                 zh: "3. 出关后建议先在到达厅自动售货机/便利店花 ¥2 买瓶水完成首笔外卡支付实测。",
                 fr: "3. Testez votre carte étrangère avec un achat de ¥2 (eau/distributeur) avant le métro ou le taxi.",
                 ja: "3. 地下鉄やタクシーの前に、到着ロビーの売店や自販機で¥2程度の水を買って決済テストをしましょう。",

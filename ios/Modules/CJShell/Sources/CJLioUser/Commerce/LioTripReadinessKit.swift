@@ -409,7 +409,7 @@ enum LioReadinessCopy {
         LioShowCardI18n.text(
             l,
             en: "Zero markup, zero third-party partner ads. Book only through the official channel.",
-            zh: "严守 ADR-0018 零返佣原则，零商业导流卡片，仅直达官方预约渠道。",
+            zh: "坚持零返佣与零加价承诺，绝无商业导流卡片，仅直达官方预约渠道。",
             fr: "Zéro commission, aucune pub partenaire. Réservez uniquement via le canal officiel.",
             ja: "仲介手数料ゼロ・商業広告なし。公式チャネルのみで予約してください。",
             ru: "Без наценок и коммерческих партнёров. Бронирование только на официальном сайте.",

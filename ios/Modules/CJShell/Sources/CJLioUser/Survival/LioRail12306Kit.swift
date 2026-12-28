@@ -170,7 +170,7 @@ public enum LioRail12306TroubleshootingTopic: String, CaseIterable, Identifiable
             LioShowCardI18n.text(
                 l,
                 en: "Enter SURNAME + GIVEN NAME in ALL CAPS with no accents matching your passport MRZ. If online upload stalls, briefly switch 12306 to Chinese UI to trigger OCR, or bring your physical passport to any station ticket window (takes ~1 minute, free).",
-                zh: "姓名须严格按护照机读码（MRZ）全大写填写（不含重音符号）。若英文界面上传核验失败，可临时切中文界面扫描，或持护照原件到任意火车站人工窗口免费核验（约 1 分钟）。",
+                zh: "姓名须严格按护照机读码（MRZ）全大写填写（不含重音符号）。若英文界面上传核验失败，可临时切中文界面扫描，或携带实体护照到任意火车站人工窗口免费核验（约 1 分钟）。",
                 fr: "Saisissez NOM et PRÉNOM en MAJUSCULES sans accents (comme la zone MRZ). En cas d'échec, passez 12306 en chinois pour le scan ou faites valider gratuitement au guichet (1 min).",
                 ja: "氏名はパスポートMRZ通りに大文字で入力。認証に失敗する場合は一時的に中国語UIでスキャンするか、駅の窓口で無料認証（約1分）できます。",
                 ru: "Вводите фамилию и имя ЗАГЛАВНЫМИ как в MRZ. При сбое временно переключите 12306 на китайский интерфейс или подтвердите паспорт бесплатно в кассе за 1 минуту.",
@@ -181,7 +181,7 @@ public enum LioRail12306TroubleshootingTopic: String, CaseIterable, Identifiable
             LioShowCardI18n.text(
                 l,
                 en: "Tickets open 15 days ahead. If sold out, join the official 12306 Houbu waitlist (auto-fills canceled seats at face value; full refund if unfilled).",
-                zh: "高铁票提前 15 天开售。售罄时优先在 12306 提交「候补」订单，系统按序原价自动兑现退票，未兑现全额自动退回。",
+                zh: "高铁票提前 15 天开售。售罄时优先在 12306 提交「候补」订单，系统按序平价自动兑现退票，未兑现全额自动退回。",
                 fr: "Vente ouverte 15 j avant. En cas de train complet, utilisez la file Houbu sur 12306 (remboursement intégral automatique si non attribué).",
                 ja: "切符は15日前発売。満席時は12306公式の「候補」を申し込むとキャンセル分が定価で自動発券されます（不成立時は全額返金）。",
                 ru: "Билеты открываются за 15 дней. При распродаже подайте заявку в лист ожидания Houbu в 12306 (автовозврат, если мест не будет).",
@@ -192,7 +192,7 @@ public enum LioRail12306TroubleshootingTopic: String, CaseIterable, Identifiable
             LioShowCardI18n.text(
                 l,
                 en: "China HSR uses e-tickets tied to your physical passport. Place your passport photo page flat on the e-gate scanner — if it doesn't open in 2 seconds, walk straight to the rightmost Manual Channel (人工通道). Gates open ~15 min and close strictly 5 min before departure.",
-                zh: "中国高铁全面实行电子客票，直接刷护照原件进站。若自动闸机 2 秒未识别，请直接走最右侧「人工通道」（无需排大队）。一般开车前 15 分钟开始检票，开车前 5 分钟停止检票。",
+                zh: "中国高铁全面实行电子客票，直接刷实体护照进站。若自动闸机 2 秒未识别，请直接走最右侧「人工通道」（无需排大队）。一般开车前 15 分钟开始检票，开车前 5 分钟停止检票。",
                 fr: "Billet électronique lié au passeport physique. Si le portique ne lit pas en 2 s, passez directement par la voie manuelle tout à droite (人工通道). Fermeture stricte 5 min avant le départ.",
                 ja: "中国高速鉄道はパスポート紐付けの電子乗車券です。自動改札で反応しない場合は迷わず右端の有人通路（人工通道）へ。発車15分前開場・5分前締切です。",
                 ru: "Электронный билет привязан к паспорту. Если турникет не считывает за 2 с, идите сразу в крайний правый ручной проход (人工通道). Посадка закрывается ровно за 5 мин до отправления.",
@@ -259,7 +259,7 @@ public enum LioRailShowCardKind: String, CaseIterable, Identifiable, Sendable {
             return LioShowCardContent(
                 leadZH: "工作人员您好：",
                 mainZH: "我持外国护照已购电子客票，请帮我在人工通道核验进站。",
-                detailsZH: [trainCode.map { "车次：\($0)" } ?? "已准备好护照原件，谢谢！"],
+                detailsZH: [trainCode.map { "车次：\($0)" } ?? "已准备好实体护照，谢谢！"],
                 english: ["I have an e-ticket on my foreign passport. Please check me through the manual lane."],
                 presentation: .general,
                 gloss: [gloss],

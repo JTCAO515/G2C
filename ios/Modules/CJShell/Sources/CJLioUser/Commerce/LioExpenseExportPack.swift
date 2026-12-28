@@ -295,8 +295,8 @@ public enum LioBusinessExpensePackGenerator {
         var summaryLines: [String] = [
             "GO2CHINA IN-APP ORDER EXPENSE SUMMARY (\(LioExpenseExportPackFeature.sku))",
             LioExpenseExportPackFeature.nonTaxInvoiceDisclaimerEN,
-            "Scope: Go2China in-app compliant order receipts only (does not auto-import personal Alipay/WeChat statements).",
-            "Taxes & Fees Breakdown: Unknown (unless explicitly disclosed on the source order).",
+            "Included orders: Go2China in-app paid orders only (personal Alipay/WeChat statements are not imported).",
+            "Taxes & Fees Breakdown: Not itemized (unless explicitly disclosed on the source order).",
             "Trip: \(tripLabel)",
             "Reference FX: 1 CNY = \(String(format: "%.4f", safeRate)) \(currency)",
             String(repeating: "-", count: 64),
@@ -400,25 +400,22 @@ public enum LioBusinessExpensePackGenerator {
     /// Maps strictly confirmed, paid, non-refunded in-app Travel Wallet `LioWalletReceiptRecord` orders into expense items,
     /// preserving each receipt's exact ISO-4217 currency and minor units without mislabeling non-CNY amounts as CNY fen.
     static func lineItems(from receipts: [LioWalletReceiptRecord]) -> [LioExpenseLineItem] {
-        let formatter = DateFormatter()
-        formatter.calendar = Calendar(identifier: .gregorian)
-        formatter.timeZone = TimeZone(identifier: "Asia/Shanghai")
-        formatter.dateFormat = "yyyy-MM-dd"
-        return receipts.compactMap { receipt in
-            guard receipt.isPrivacySafe,
-                  receipt.status == .confirmed,
-                  receipt.refundedAmountMinor == 0,
-                  receipt.grossAmountMinor > 0 else { return nil }
+        return receipts.compactMap { record in
+            guard record.isPrivacySafe,
+                  record.status == .confirmed,
+                  record.refundedAmountMinor == 0,
+                  record.grossAmountMinor > 0 else { return nil }
+            let dayString = LioCachedFormatters.isoDayShanghai.withFormatter { $0.string(from: record.issuedAt) }
             return LioExpenseLineItem(
-                id: receipt.orderID,
-                dateISO: formatter.string(from: receipt.issuedAt),
-                merchantZH: receipt.sellerName,
-                merchantEN: receipt.title,
+                id: record.orderID,
+                dateISO: dayString,
+                merchantZH: record.sellerName,
+                merchantEN: record.title,
                 category: .misc,
                 paymentRail: .hotelOrAirDirect,
-                currency: receipt.currency,
-                amountMinor: receipt.grossAmountMinor,
-                memo: "Go2China Order \(receipt.orderID)"
+                currency: record.currency,
+                amountMinor: record.grossAmountMinor,
+                memo: "Go2China Order \(record.orderID)"
             )
         }
     }
@@ -442,8 +439,8 @@ enum LioExpensePackCopy {
     static func subtitle(_ l: LioLanguage) -> String {
         LioShowCardI18n.text(
             l,
-            en: "Exports paid Go2China in-app compliant order receipts to English Concur/Expensify CSV + summary. Does not auto-import personal Alipay or WeChat Pay statements.",
-            zh: "仅导出 Go2China 站内已支付合规订单凭证为 Concur / Expensify 英文报销 CSV 与汇总表，不自动读取或导入个人支付宝/微信账单流水。",
+            en: "Exports paid Go2China in-app orders to English Concur/Expensify CSV + summary. Does not auto-import personal Alipay or WeChat Pay statements.",
+            zh: "仅导出 Go2China 站内已支付合规订单凭证为 Concur / Expensify 英文报销 CSV 与汇总表，不自动同步或导入个人支付宝/微信账单流水。",
             fr: "Exporte uniquement vos commandes payées dans Go2China en CSV Concur/Expensify. N'importe pas automatiquement vos relevés personnels Alipay/WeChat.",
             ja: "Go2Chinaアプリ内の支払済み注文領収書のみを英語Concur/Expensify用CSVに変換します。個人のAlipay・WeChat明細は自動取込しません。",
             ru: "Экспортирует только оплаченные заказы Go2China в CSV Concur/Expensify. Личные выписки Alipay и WeChat Pay автоматически не импортируются.",
@@ -468,13 +465,13 @@ enum LioExpensePackCopy {
     static func nonTaxBanner(_ l: LioLanguage) -> String {
         LioShowCardI18n.text(
             l,
-            en: "Non-Tax-Invoice Summary · In-app paid Go2China orders only (no personal Alipay/WeChat sync). Missing tax fields display Unknown. Zero PII included.",
-            zh: "非税务发票凭证（Non-Tax-Invoice Summary）· 仅导出站内已支付合规订单（不读取个人支付宝/微信流水），缺税费项标注 Unknown，绝不含 PII。",
-            fr: "Résumé hors facture fiscale · Commandes Go2China payées uniquement (sans synchro Alipay/WeChat). Taxes manquantes : Unknown. Zéro PII.",
-            ja: "非税務発票サマリー · アプリ内支払済み注文のみ対象（個人Alipay/WeChat連携なし）。税額不明は Unknown 表示・個人情報ゼロ。",
-            ru: "Не налоговый счёт · Только оплаченные заказы Go2China (без импорта личных выписок Alipay/WeChat). Неизвестный налог — Unknown. Без PII.",
-            es: "Resumen sin validez fiscal · Solo pedidos pagados en Go2China (sin importar Alipay/WeChat). Impuestos faltantes: Unknown. Cero PII.",
-            ko: "비세무 영수증 요약 · 앱 내 결제 완료 주문 전용(개인 알리페이/위챗 자동 연동 없음). 세액 미표기 시 Unknown 표시 · 개인정보 제로."
+            en: "Non-Tax-Invoice Summary · In-app paid Go2China orders only (no personal Alipay/WeChat sync). Missing tax fields display Not itemized. Zero personal ID data.",
+            zh: "非税务发票凭证（Non-Tax-Invoice Summary）· 仅导出站内已支付合规订单（不同步个人支付宝/微信流水），缺税费项标注未单列，绝不含个人证件隐私。",
+            fr: "Résumé hors facture fiscale · Commandes Go2China payées uniquement (sans synchro Alipay/WeChat). Taxes non détaillées si absentes. Zéro donnée personnelle.",
+            ja: "非税務発票サマリー · アプリ内支払済み注文のみ対象（個人Alipay/WeChat連携なし）。税額未記載時は未記載表示・個人情報ゼロ。",
+            ru: "Не налоговый счёт · Только оплаченные заказы Go2China (без импорта личных выписок Alipay/WeChat). Если налог не указан, поле не детализировано. Без личных данных.",
+            es: "Resumen sin validez fiscal · Solo pedidos pagados en Go2China (sin importar Alipay/WeChat). Impuestos faltantes: sin desglose. Cero datos personales.",
+            ko: "비세무 영수증 요약 · 앱 내 결제 완료 주문 전용(개인 알리페이/위챗 자동 연동 없음). 세액 미표기 시 별도 미기재 · 개인정보 제로."
         )
     }
 
@@ -749,12 +746,9 @@ struct LioExpenseExportPackView: View {
               let minor = LioExpenseCurrencyFormat.minorUnits(major: amount, currency: "CNY") else {
             return
         }
-        let formatter = DateFormatter()
-        formatter.calendar = Calendar(identifier: .gregorian)
-        formatter.timeZone = TimeZone(identifier: "Asia/Shanghai")
-        formatter.dateFormat = "yyyy-MM-dd"
+        let todayISO = LioCachedFormatters.isoDayShanghai.withFormatter { $0.string(from: .now) }
         let item = LioExpenseLineItem(
-            dateISO: formatter.string(from: .now),
+            dateISO: todayISO,
             merchantZH: merchantZH.trimmingCharacters(in: .whitespacesAndNewlines),
             merchantEN: merchantEN.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "China Merchant" : merchantEN.trimmingCharacters(in: .whitespacesAndNewlines),
             category: selectedCategory,

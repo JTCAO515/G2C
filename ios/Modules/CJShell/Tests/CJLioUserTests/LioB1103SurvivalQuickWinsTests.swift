@@ -766,8 +766,8 @@ struct LioB1103SurvivalQuickWinsTests {
         // Honest scope disclosure: explicitly states in-app orders only and no automatic personal Alipay/WeChat import.
         #expect(LioExpensePackCopy.subtitle(.english).contains("Does not auto-import personal Alipay or WeChat Pay"))
         #expect(LioExpensePackCopy.subtitle(.chinese).contains("仅导出 Go2China 站内已支付合规订单凭证"))
-        #expect(LioExpensePackCopy.subtitle(.chinese).contains("不自动读取或导入个人支付宝/微信账单流水"))
-        #expect(pack.summaryTextEN.contains("Taxes & Fees Breakdown: Unknown"))
+        #expect(LioExpensePackCopy.subtitle(.chinese).contains("不自动同步或导入个人支付宝/微信账单流水"))
+        #expect(pack.summaryTextEN.contains("Taxes & Fees Breakdown: Not itemized"))
 
         // P0-3: ISO-4217 zero-decimal JPY 10,000 and USD $19.90 preserve exact native amounts without 100x shrinkage or currency pollution.
         let jpyReceipt = LioWalletReceiptRecord(

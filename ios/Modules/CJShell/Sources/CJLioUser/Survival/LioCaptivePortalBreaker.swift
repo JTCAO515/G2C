@@ -278,8 +278,8 @@ enum LioCaptivePortalCopy {
     static func recheckButton(_ language: LioLanguage) -> String {
         LioShowCardI18n.text(
             language,
-            en: "Run 1.8s Landing Pulse Check",
-            zh: "运行 1.8 秒落地连通首测",
+            en: "Start 1.8s Landing Pulse Check",
+            zh: "启动 1.8 秒落地连通首测",
             fr: "Lancer le test réseau 1,8 s",
             ja: "1.8秒 到着回線チェックを実行",
             ru: "Проверить связь за 1,8 с",

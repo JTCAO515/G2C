@@ -380,7 +380,7 @@ enum LioPowerBank3CCopy {
             en: "Taking High-Speed Rail instead? China Railway currently permits ≤ 100Wh power banks without the CAAC domestic-flight 3C requirement (always verify local station notices).",
             zh: "改乘高铁提示：目前中国铁路对 ≤ 100Wh 的充电宝暂未要求民航 3C 标，但仍须标识清晰且不超过容量上限（以车站公告为准）。",
             fr: "En train à grande vitesse ? Les chemins de fer chinois acceptent les batteries ≤ 100 Wh sans exigence 3C aérienne (vérifiez l'affichage en gare).",
-            ja: "高速鉄道を利用する場合：中国鉄道では100Wh以下であれば航空3C義務は原則対象外です（駅の最新案内をご確認ください）。",
+            ja: "高速鉄道を利用する場合：中国鉄道では100Wh以下であれば航空3C義務は通常対象外です（駅の最新案内をご確認ください）。",
             ru: "Поедете на скоростном поезде? На ж/д Китая допускаются батареи ≤ 100 Вт·ч без авиационного требования 3C (проверьте правила станции).",
             es: "¿Viajas en tren de alta velocidad? El ferrocarril chino permite baterías ≤ 100 Wh sin el requisito aéreo 3C (verifica avisos en estación).",
             ko: "고속열차(HSR) 이용 시: 중국 철도는 100Wh 이하 보조배터리에 항공 3C 의무를 적용하지 않습니다(역 안내 확인 필수)."
