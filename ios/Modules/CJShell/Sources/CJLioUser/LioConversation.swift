@@ -406,10 +406,18 @@ final class LioConversation {
         receiving = true
         let batcher = LioStreamingChunkBatcher(batchInterval: streamingBatchInterval) { [weak self] chunk in
             guard let self, !self.sessionSuspended, self.sendGeneration == generation else { return }
-            if self.mutateTurn(id: question.id, { turn in
+            var needsMetadataSync = false
+            let mutated = self.mutateTurn(id: question.id) { turn in
+                // Steady-state `.answering` text appends on an already non-empty turn never change
+                // edge metadata (`hasTurns`, `latestTurnStatus`, `itineraries`, `motionPortraitServerState`),
+                // so skip O(N) full-history metadata scans on every 40ms streaming chunk.
+                if turn.status != .answering || turn.answer.isEmpty {
+                    needsMetadataSync = true
+                }
                 turn.status = .answering
                 turn.answer += chunk
-            }) {
+            }
+            if mutated, needsMetadataSync {
                 self.syncDerivedMetadata()
             }
         }
@@ -564,39 +572,31 @@ final class LioConversation {
             let page = try await earlier(cursor)
             guard !Task.isCancelled, !sessionSuspended, generation == serviceGeneration, nextBefore == cursor else { return nil }
             let cursorID = Data(cursor.utf8)
-            let boundary: Int
-            if let existingBoundary = stableTurns.firstIndex(where: { $0.id == cursorID }) {
-                boundary = existingBoundary
-            } else if liveTurnStore.turn?.id == cursorID {
-                boundary = liveInsertionIndex ?? stableTurns.count
-            } else {
-                return nil
-            }
+            var nextTurns = turns
+            guard let boundary = nextTurns.firstIndex(where: { $0.id == cursorID }) else { return nil }
             var insertion = boundary
             var firstInserted: Data?
             for row in page.turns.reversed() {
-                if let existing = stableTurns.firstIndex(where: { $0.id == row.id }) {
-                    let turn = stableTurns[existing]
+                if let existing = nextTurns.firstIndex(where: { $0.id == row.id }) {
+                    let turn = nextTurns[existing]
                     if turn.fromTimeline {
                         if !turn.hasTimelineResult || row.exploration != nil {
                             let updated = makeTurn(row, question: turn.question)
-                            if stableTurns[existing] != updated { stableTurns[existing] = updated }
+                            if nextTurns[existing] != updated { nextTurns[existing] = updated }
                         }
                         insertion = existing
                     } else {
-                        stableTurns.remove(at: existing)
+                        nextTurns.remove(at: existing)
                         if existing < insertion { insertion -= 1 }
-                        stableTurns.insert(makeTurn(row, question: turn.question), at: insertion)
+                        nextTurns.insert(makeTurn(row, question: turn.question), at: insertion)
                         firstInserted = row.id
                     }
                 } else {
-                    stableTurns.insert(makeTurn(row), at: insertion)
+                    nextTurns.insert(makeTurn(row), at: insertion)
                     firstInserted = row.id
-                    if let liveIdx = liveInsertionIndex, insertion <= liveIdx {
-                        liveInsertionIndex = liveIdx + 1
-                    }
                 }
             }
+            applyCombinedTurns(nextTurns, activeLiveID: liveTurnStore.turn?.id ?? pending?.id)
             if nextBefore != page.nextBefore { nextBefore = page.nextBefore }
             syncDerivedMetadata()
             return firstInserted
@@ -627,34 +627,7 @@ final class LioConversation {
         }
         let nextTurns = previous + page.turns.map { makeTurn($0, question: existing[$0.id]) } + local
         if currentTurns != nextTurns {
-            let activePendingID = pending?.id
-            if let activePendingID,
-               let tail = nextTurns.last,
-               tail.id == activePendingID,
-               Self.isStreamingStatus(tail.status) {
-                let nextStable = Array(nextTurns.dropLast())
-                if stableTurns != nextStable {
-                    stableTurns = nextStable
-                }
-                liveInsertionIndex = nil
-                liveTurnStore.update(tail)
-            } else if let activePendingID,
-                      let idx = nextTurns.firstIndex(where: { $0.id == activePendingID }),
-                      Self.isStreamingStatus(nextTurns[idx].status) {
-                var nextStable = nextTurns
-                let activeTurn = nextStable.remove(at: idx)
-                if stableTurns != nextStable {
-                    stableTurns = nextStable
-                }
-                liveInsertionIndex = idx == nextStable.count ? nil : idx
-                liveTurnStore.update(activeTurn)
-            } else {
-                liveInsertionIndex = nil
-                liveTurnStore.clear()
-                if stableTurns != nextTurns {
-                    stableTurns = nextTurns
-                }
-            }
+            applyCombinedTurns(nextTurns, activeLiveID: pending?.id)
         }
         let latestTrip = nextTurns.last { $0.itinerary != nil || $0.exploration?.trip != nil }
         if changedConversation || previousTrip?.id != latestTrip?.id || previousTrip?.itinerary != latestTrip?.itinerary
@@ -668,6 +641,28 @@ final class LioConversation {
             }
         }
         syncDerivedMetadata()
+    }
+
+    /// Splits a combined ordered turn list back into `stableTurns` + `liveTurnStore` + `liveInsertionIndex`
+    /// while guaranteeing zero duplicate IDs and zero spurious mutations when unchanged.
+    private func applyCombinedTurns(_ nextTurns: [LioTurn], activeLiveID: Data?) {
+        if let activeLiveID,
+           let idx = nextTurns.firstIndex(where: { $0.id == activeLiveID }),
+           Self.isStreamingStatus(nextTurns[idx].status) {
+            var nextStable = nextTurns
+            let activeTurn = nextStable.remove(at: idx)
+            if stableTurns != nextStable {
+                stableTurns = nextStable
+            }
+            liveInsertionIndex = idx == nextStable.count ? nil : idx
+            liveTurnStore.update(activeTurn)
+        } else {
+            liveInsertionIndex = nil
+            liveTurnStore.clear()
+            if stableTurns != nextTurns {
+                stableTurns = nextTurns
+            }
+        }
     }
 
     private static func isStreamingStatus(_ status: LioTurn.Status) -> Bool {

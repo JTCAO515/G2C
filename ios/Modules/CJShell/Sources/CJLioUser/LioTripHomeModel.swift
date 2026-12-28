@@ -317,6 +317,7 @@ final class LioTripHomeModel {
     var ticks: LioTripTicks { visible ? cached.ticks : LioTripTicks() }
 
     func reload() {
+        mutationGeneration &+= 1
         guard let store, store.current, let snapshot = try? store.load() else { return }
         if cached != snapshot { cached = snapshot }
         unread = false

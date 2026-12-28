@@ -48,49 +48,23 @@ import Security
 
     public func storage(for scope: Scope, isCurrent: @escaping @MainActor () -> Bool) -> LocalSupportDraftStorage {
         let appID = applicationIdentifier
-        return LocalSupportDraftStorage(
-            load: {
-                guard isCurrent() else { throw Failure.inactiveScope }
-                return try load(scope)
-            },
-            save: { value in
-                guard isCurrent() else { throw Failure.inactiveScope }
-                try save(value, in: scope)
-            },
-            clear: {
-                guard isCurrent() else { throw Failure.inactiveScope }
-                try clear(scope)
-            },
-            loadAsync: {
-                guard await MainActor.run(body: isCurrent) else { throw Failure.inactiveScope }
-                let loaded = try await LocalSupportDraftSerialQueue.shared.run {
-                    try Self.makeIO(applicationIdentifier: appID, scope: scope).load()
-                }
-                guard await MainActor.run(body: isCurrent) else { throw Failure.inactiveScope }
-                return loaded
-            },
-            saveAsync: { value in
-                guard await MainActor.run(body: isCurrent) else { throw Failure.inactiveScope }
-                try await LocalSupportDraftSerialQueue.shared.run {
-                    try Self.makeIO(applicationIdentifier: appID, scope: scope).save(value)
-                }
-                guard await MainActor.run(body: isCurrent) else { throw Failure.inactiveScope }
-            },
-            clearAsync: {
-                guard await MainActor.run(body: isCurrent) else { throw Failure.inactiveScope }
-                try await LocalSupportDraftSerialQueue.shared.run {
-                    try Self.makeIO(applicationIdentifier: appID, scope: scope).clear()
-                }
-            }
+        let epochKey = Self.epochKey(applicationIdentifier: appID, scope: scope)
+        return Self.makeStorage(
+            queue: .shared,
+            epochKey: epochKey,
+            isCurrent: isCurrent,
+            makeIO: { try Self.makeIO(applicationIdentifier: appID, scope: scope) }
         )
     }
 
     /// Used by the App after fencing the scope's UI and before reporting cleanup complete.
-    /// Drains `LocalSupportDraftSerialQueue` so no in-flight debounced save can race with cleanup.
+    /// Drains `LocalSupportDraftSerialQueue` and bumps the per-scope `clearEpoch` fence so no
+    /// in-flight `saveAsync` / `loadAsync` / `clearAsync` can resurrect files/keys or wipe a new session.
     public func clear(_ scope: Scope) throws {
         let appID = applicationIdentifier
-        try LocalSupportDraftSerialQueue.shared.sync {
-            try Self.makeIO(applicationIdentifier: appID, scope: scope).clear()
+        let epochKey = Self.epochKey(applicationIdentifier: appID, scope: scope)
+        try Self.clearScoped(queue: .shared, epochKey: epochKey) {
+            try Self.makeIO(applicationIdentifier: appID, scope: scope)
         }
     }
 
@@ -101,18 +75,98 @@ import Security
         }
     }
 
-    private func load(_ scope: Scope) throws -> String? {
-        let appID = applicationIdentifier
-        return try LocalSupportDraftSerialQueue.shared.sync {
-            try Self.makeIO(applicationIdentifier: appID, scope: scope).load()
+    private nonisolated static func epochKey(applicationIdentifier: String, scope: Scope) -> String {
+        [applicationIdentifier, scope.slot].joined(separator: "|")
+    }
+
+    static func clearScoped(
+        queue: LocalSupportDraftSerialQueue,
+        epochKey: String,
+        makeIO: () throws -> LocalSupportDraftFileIO
+    ) throws {
+        try queue.sync {
+            _ = queue.advanceEpoch(for: epochKey)
+            try makeIO().clear()
         }
     }
 
-    private func save(_ value: String, in scope: Scope) throws {
-        let appID = applicationIdentifier
-        try LocalSupportDraftSerialQueue.shared.sync {
-            try Self.makeIO(applicationIdentifier: appID, scope: scope).save(value)
-        }
+    static func makeStorage(
+        queue: LocalSupportDraftSerialQueue,
+        epochKey: String,
+        isCurrent: @escaping @MainActor () -> Bool,
+        makeIO: @escaping @Sendable () throws -> LocalSupportDraftFileIO,
+        beforeAsyncEnqueue: (@Sendable () async -> Void)? = nil
+    ) -> LocalSupportDraftStorage {
+        LocalSupportDraftStorage(
+            load: {
+                guard isCurrent() else { throw Failure.inactiveScope }
+                return try queue.sync { try makeIO().load() }
+            },
+            save: { value in
+                guard isCurrent() else { throw Failure.inactiveScope }
+                try queue.sync { try makeIO().save(value) }
+            },
+            clear: {
+                guard isCurrent() else { throw Failure.inactiveScope }
+                try Self.clearScoped(queue: queue, epochKey: epochKey, makeIO: makeIO)
+            },
+            loadAsync: {
+                guard let capturedEpoch: UInt64 = await MainActor.run(body: {
+                    guard isCurrent() else { return nil }
+                    return queue.currentEpoch(for: epochKey)
+                }) else {
+                    throw Failure.inactiveScope
+                }
+                if let beforeAsyncEnqueue { await beforeAsyncEnqueue() }
+                let loaded = try await queue.run {
+                    guard queue.currentEpoch(for: epochKey) == capturedEpoch else {
+                        throw Failure.inactiveScope
+                    }
+                    return try makeIO().load()
+                }
+                guard await MainActor.run(body: {
+                    isCurrent() && queue.currentEpoch(for: epochKey) == capturedEpoch
+                }) else {
+                    throw Failure.inactiveScope
+                }
+                return loaded
+            },
+            saveAsync: { value in
+                guard let capturedEpoch: UInt64 = await MainActor.run(body: {
+                    guard isCurrent() else { return nil }
+                    return queue.currentEpoch(for: epochKey)
+                }) else {
+                    throw Failure.inactiveScope
+                }
+                if let beforeAsyncEnqueue { await beforeAsyncEnqueue() }
+                try await queue.run {
+                    guard queue.currentEpoch(for: epochKey) == capturedEpoch else {
+                        throw Failure.inactiveScope
+                    }
+                    try makeIO().save(value)
+                }
+                guard await MainActor.run(body: {
+                    isCurrent() && queue.currentEpoch(for: epochKey) == capturedEpoch
+                }) else {
+                    throw Failure.inactiveScope
+                }
+            },
+            clearAsync: {
+                guard let capturedEpoch: UInt64 = await MainActor.run(body: {
+                    guard isCurrent() else { return nil }
+                    return queue.currentEpoch(for: epochKey)
+                }) else {
+                    throw Failure.inactiveScope
+                }
+                if let beforeAsyncEnqueue { await beforeAsyncEnqueue() }
+                try await queue.run {
+                    guard queue.currentEpoch(for: epochKey) == capturedEpoch else {
+                        throw Failure.inactiveScope
+                    }
+                    try makeIO().clear()
+                }
+            }
+        )
     }
 
     /// #2906: encrypted file in Application Support, key in the Keychain (this device only), like the medical card.

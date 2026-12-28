@@ -863,16 +863,22 @@ extension EnvironmentValues {
         let nextKey = sources?.ownerKey
         let nextDirectory = sources?.store?.directory.standardizedFileURL
         let previousDirectory = store?.directory.standardizedFileURL
+        let nextHotelDirectory = sources?.hotelStore?.directory.standardizedFileURL
+        let previousHotelDirectory = hotelStore?.directory.standardizedFileURL
+        let nextCity = sources?.currentCity
         if nextKey != ownerKey || nextDirectory != previousDirectory || sources == nil {
             resetContents()
+        } else if nextHotelDirectory != previousHotelDirectory || nextCity != currentCity {
+            mutationGeneration &+= 1
         }
         store = sources?.store
         hotelStore = sources?.hotelStore
         ownerKey = nextKey
-        currentCity = sources?.currentCity
+        currentCity = nextCity
     }
 
     func reload() {
+        mutationGeneration &+= 1
         guard let store else {
             resetContents()
             return
@@ -928,7 +934,8 @@ extension EnvironmentValues {
         }
         let activeOwner = ownerKey
         let activeDirectory = store.directory.standardizedFileURL
-        let activeHotelDirectory = hotelStore?.current == true ? hotelStore?.directory : nil
+        let activeHotelDirectoryURL = hotelStore?.current == true ? hotelStore?.directory : nil
+        let activeHotelStandardized = activeHotelDirectoryURL?.standardizedFileURL
         let activeCity = currentCity
         let startGeneration = mutationGeneration
 
@@ -941,7 +948,7 @@ extension EnvironmentValues {
             let archiveResult = Result {
                 try LioMyCardsStore.readFromDisk(in: activeDirectory, requiresReadableArchive: true)
             }
-            let hotelResult: Result<LioStayHotel?, any Error>? = activeHotelDirectory.map { dir in
+            let hotelResult: Result<LioStayHotel?, any Error>? = activeHotelDirectoryURL.map { dir in
                 Result { try LioReturnHotelStore.readFromDisk(in: dir, requiresReadableArchive: true) }
             }
             return DiskPayload(archive: archiveResult, hotel: hotelResult)
@@ -950,8 +957,10 @@ extension EnvironmentValues {
         guard !Task.isCancelled,
               mutationGeneration == startGeneration,
               ownerKey == activeOwner,
+              currentCity == activeCity,
               self.store?.directory.standardizedFileURL == activeDirectory,
-              self.store?.current == true else {
+              self.store?.current == true,
+              (self.hotelStore?.current == true ? self.hotelStore?.directory.standardizedFileURL : nil) == activeHotelStandardized else {
             return
         }
 
@@ -975,8 +984,8 @@ extension EnvironmentValues {
             }
             switch hotelResult {
             case .success(let savedHotel):
-                if let activeHotelDirectory {
-                    LioTravelProfileStore.shared.didReadHotel(savedHotel, directory: activeHotelDirectory)
+                if let activeHotelDirectoryURL {
+                    LioTravelProfileStore.shared.didReadHotel(savedHotel, directory: activeHotelDirectoryURL)
                 }
                 if let savedHotel {
                     let projection = LioMyCardHotelProjection(hotel: savedHotel)
@@ -1120,6 +1129,7 @@ extension EnvironmentValues {
     }
 
     private func resetContents() {
+        mutationGeneration &+= 1
         archive = LioMyCardsArchive()
         hotel = nil
         cityMismatch = false

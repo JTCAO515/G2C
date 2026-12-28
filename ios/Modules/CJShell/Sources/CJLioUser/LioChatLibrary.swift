@@ -53,6 +53,7 @@ final class LioChatTrips {
     @ObservationIgnored private var replacingPosition = false
     @ObservationIgnored private let draftDebounce: Duration
     @ObservationIgnored private var draftFlushTask: Task<Void, Never>?
+    @ObservationIgnored private var draftFlushTaskID: UInt64 = 0
     @ObservationIgnored private var pendingDraftFlushDeadline: ContinuousClock.Instant?
     @ObservationIgnored private var hasPendingDraftWrite = false
     @ObservationIgnored private var pendingAsyncSnapshot: LioChatPositionSnapshot?
@@ -136,7 +137,9 @@ final class LioChatTrips {
 
     /// Awaits both debounced draft flushes and any in-flight serial background writes.
     public func awaitPendingPositionWrites() async {
-        await draftFlushTask?.value
+        while let task = draftFlushTask {
+            await task.value
+        }
         while let task = asyncWriteTask {
             await task.value
         }
@@ -210,6 +213,7 @@ final class LioChatTrips {
 
     private func cancelPendingDraftFlush() {
         pendingDraftFlushDeadline = nil
+        draftFlushTaskID &+= 1
         draftFlushTask?.cancel()
         draftFlushTask = nil
     }
@@ -221,13 +225,16 @@ final class LioChatTrips {
         pendingDraftFlushDeadline = ContinuousClock.now.advanced(by: draftDebounce)
         guard draftFlushTask == nil else { return }
         scheduledDebounceTaskCount += 1
+        draftFlushTaskID &+= 1
+        let taskID = draftFlushTaskID
         draftFlushTask = Task { @MainActor [weak self] in
             defer {
-                if let self {
+                if let self, self.draftFlushTaskID == taskID {
                     self.draftFlushTask = nil
                 }
             }
-            while let self, !Task.isCancelled, let deadline = self.pendingDraftFlushDeadline {
+            while let self, !Task.isCancelled, self.draftFlushTaskID == taskID,
+                  let deadline = self.pendingDraftFlushDeadline {
                 let now = ContinuousClock.now
                 if now >= deadline {
                     self.pendingDraftFlushDeadline = nil
@@ -239,7 +246,7 @@ final class LioChatTrips {
                     return
                 }
             }
-            guard !Task.isCancelled, let self, self.hasPendingDraftWrite else { return }
+            guard !Task.isCancelled, let self, self.draftFlushTaskID == taskID, self.hasPendingDraftWrite else { return }
             self.flushPosition()
         }
     }

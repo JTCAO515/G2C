@@ -20,20 +20,20 @@ import UIKit
 /// 3. Zero main-thread synchronous disk I/O / JSON encoding on hot typing, send, draft, and tab-switch paths
 ///    (`LioChatContinuity`, `LocalSupportDraft`, `LioTripHomeModel`, `LioReturnHotelModel`, `LioMyCardsModel`, `LioTimingLog`).
 /// 4. Glass / shadow slimming & zero-redraw floating 3-tab capsule + independent Lio bubble preservation.
-@Suite @MainActor
+@Suite(.serialized) @MainActor
 struct LioWS5TypingTabPerfGateTests {
-    private static var shellRoot: URL {
+    private nonisolated static var shellRoot: URL {
         URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()
             .deletingLastPathComponent()
             .deletingLastPathComponent()
     }
 
-    private static var sourcesRoot: URL {
+    private nonisolated static var sourcesRoot: URL {
         shellRoot.appendingPathComponent("Sources/CJLioUser")
     }
 
-    private func loadSource(_ relativePath: String) throws -> String {
+    private nonisolated func loadSource(_ relativePath: String) throws -> String {
         try String(contentsOf: Self.sourcesRoot.appendingPathComponent(relativePath), encoding: .utf8)
     }
 
@@ -216,7 +216,7 @@ struct LioWS5TypingTabPerfGateTests {
         #expect(scheduler.pendingSleeps.isEmpty)
     }
 
-    @Test func twoPreDecodedStaticListeningFramesDecodeOffMainThreadAndMatchTargetResolution() async throws {
+    @Test nonisolated func twoPreDecodedStaticListeningFramesDecodeOffMainThreadAndMatchTargetResolution() async throws {
         let stillURL = try #require(LioMotionPortraitState.listening.stillURL)
         let videoURL = try #require(LioMotionPortraitState.listening.videoURL)
         let targetSide = LioPortraitDownsampler.targetPixelSide(pointSize: LioMotionPortraitMetrics.diameter, displayScale: 3)
@@ -473,7 +473,7 @@ struct LioWS5TypingTabPerfGateTests {
             clearAsync: { await Task.detached { await mock.clear() }.value }
         )
 
-        let draft = LocalSupportDraft(storage: storage, saveDebounce: .milliseconds(45))
+        let draft = LocalSupportDraft(storage: storage, saveDebounce: .milliseconds(400))
         await draft.loadAsync()
         #expect(draft.canEdit)
         #expect(draft.text == "Initial")
@@ -573,7 +573,7 @@ struct LioWS5TypingTabPerfGateTests {
 
     // MARK: - 4. Static Architectural & Main-Thread Sync-Write Guards
 
-    @Test func ws5StaticGuardsEnforceTypingIsolationZeroVideoRegressionAndSlimGlassArchitecture() throws {
+    @Test nonisolated func ws5StaticGuardsEnforceTypingIsolationZeroVideoRegressionAndSlimGlassArchitecture() throws {
         let portrait = try loadSource("Redesign/LioMotionPortrait.swift")
         let home = try loadSource("LioHome.swift")
         let picksSegment = try loadSource("Picks/LioPicksGlassSegment.swift")
@@ -648,7 +648,665 @@ struct LioWS5TypingTabPerfGateTests {
             let text = try loadSource(file)
             #expect(!text.contains(".write(to:"), "Hot UI view \(file) must not perform synchronous file writes")
         }
+
+        // 7. R1 audit guards: LioResultEntrance tab-visibility gate, imperative continueChat tab gate,
+        //    and LocalSupportKeychainDraft per-scope epoch fence.
+        let resultEntrance = try loadSource("LioResultEntrance.swift")
+        #expect(resultEntrance.contains("@Environment(LioRouter.self) private var router: LioRouter?"))
+        #expect(resultEntrance.contains("(router?.tab ?? .chat) == .chat"))
+        #expect(home.contains("guard blankRecovery === recovery, router.tab == .chat, canRecoverBlank"))
+        let keychainDraft = try loadSource("LocalSupportKeychainDraft.swift")
+        #expect(keychainDraft.contains("queue.currentEpoch(for: epochKey)"))
+        #expect(keychainDraft.contains("queue.advanceEpoch(for: epochKey)"))
     }
+
+    // MARK: - 5. R1 Adversarial Regression Gates (P0 Privacy Epoch Fence, P1 Debounce Token, P1 loadEarlier, P2 Bind Fence)
+
+    private actor AsyncBarrier {
+        private var entered = 0
+        private var released = 0
+        private var entryWaiters: [CheckedContinuation<Void, Never>] = []
+        private var releaseWaiters: [CheckedContinuation<Void, Never>] = []
+
+        func waitUntilEntered(count target: Int = 1) async {
+            while entered < target {
+                await withCheckedContinuation { cont in
+                    if entered >= target { cont.resume() } else { entryWaiters.append(cont) }
+                }
+            }
+        }
+
+        func pause() async {
+            entered += 1
+            let waiters = entryWaiters
+            entryWaiters.removeAll()
+            waiters.forEach { $0.resume() }
+            if released > 0 {
+                released -= 1
+                return
+            }
+            await withCheckedContinuation { cont in
+                releaseWaiters.append(cont)
+            }
+        }
+
+        func releaseAll() {
+            released += 1
+            let waiters = releaseWaiters
+            releaseWaiters.removeAll()
+            waiters.forEach { $0.resume() }
+        }
+    }
+
+    private final class ThreadSafeKeyVault: @unchecked Sendable {
+        private let lock = NSLock()
+        private var key: SymmetricKey?
+        private var creates = 0
+
+        var currentKey: SymmetricKey? {
+            lock.lock(); defer { lock.unlock() }; return key
+        }
+
+        var createCount: Int {
+            lock.lock(); defer { lock.unlock() }; return creates
+        }
+
+        func read() -> SymmetricKey? {
+            lock.lock(); defer { lock.unlock() }; return key
+        }
+
+        func create() -> SymmetricKey {
+            lock.lock()
+            defer { lock.unlock() }
+            creates += 1
+            let next = SymmetricKey(size: .bits256)
+            key = next
+            return next
+        }
+
+        func remove() {
+            lock.lock()
+            key = nil
+            lock.unlock()
+        }
+    }
+
+    @MainActor
+    private final class ActiveScopeFlag {
+        var isActive = true
+    }
+
+    private final class StreamContinuationBox: @unchecked Sendable {
+        private let lock = NSLock()
+        private var continuation: AsyncStream<LioEvent>.Continuation?
+
+        func set(_ cont: AsyncStream<LioEvent>.Continuation) {
+            lock.lock(); continuation = cont; lock.unlock()
+        }
+
+        var isReady: Bool {
+            lock.lock(); defer { lock.unlock() }; return continuation != nil
+        }
+
+        func yield(_ event: LioEvent) {
+            lock.lock(); let cont = continuation; lock.unlock()
+            cont?.yield(event)
+        }
+
+        func finish() {
+            lock.lock(); let cont = continuation; lock.unlock()
+            cont?.finish()
+        }
+    }
+
+    private enum EpochTestError: Error, Equatable {
+        case inactiveScope
+    }
+
+    @Test func localSupportSerialQueueEpochFenceBlocksStaleAsyncSaveAndClearAfterScopeCleanup() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("ws5-epoch-fence-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let queue = LocalSupportDraftSerialQueue()
+        let vault = ThreadSafeKeyVault()
+        let scopeKey = "test.app|account.ws5"
+        let makeIO: @Sendable () -> LocalSupportDraftFileIO = {
+            LocalSupportDraftFileIO(
+                directory: root,
+                scope: Data(scopeKey.utf8),
+                keys: .init(read: { vault.read() }, create: { vault.create() }, remove: { vault.remove() }),
+                legacy: .init(read: { nil }, isPresent: { false }, remove: {})
+            )
+        }
+
+        // 1. Session 1 persists a draft.
+        try queue.sync { try makeIO().save("session-1-secret") }
+        #expect(FileManager.default.fileExists(atPath: makeIO().file.path))
+        #expect(vault.createCount == 1)
+
+        // 2. An in-flight saveAsync captures isCurrent==true & epoch E, then pauses before entering queue.run.
+        let session1 = ActiveScopeFlag()
+        let saveBarrier = AsyncBarrier()
+        let staleSave = Task {
+            guard let capturedEpoch: UInt64 = await MainActor.run(body: {
+                session1.isActive ? queue.currentEpoch(for: scopeKey) : nil
+            }) else { throw EpochTestError.inactiveScope }
+            await saveBarrier.pause()
+            try await queue.run {
+                guard queue.currentEpoch(for: scopeKey) == capturedEpoch else {
+                    throw EpochTestError.inactiveScope
+                }
+                try makeIO().save("stale-resurrected-draft")
+            }
+        }
+        await saveBarrier.waitUntilEntered(count: 1)
+
+        // 3. Sign-out / account deletion fences UI and runs synchronous clear + advanceEpoch.
+        session1.isActive = false
+        try queue.sync {
+            _ = queue.advanceEpoch(for: scopeKey)
+            try makeIO().clear()
+        }
+        #expect(!FileManager.default.fileExists(atPath: makeIO().file.path))
+        #expect(vault.currentKey == nil)
+
+        // 4. Release stale saveAsync: MUST fail with inactiveScope and NEVER resurrect draft.aesgcm or Keychain key!
+        await saveBarrier.releaseAll()
+        await #expect(throws: EpochTestError.inactiveScope) {
+            try await staleSave.value
+        }
+        #expect(!FileManager.default.fileExists(atPath: makeIO().file.path))
+        #expect(vault.currentKey == nil)
+        #expect(vault.createCount == 1, "Stale saveAsync must not recreate Keychain key after cleanup")
+
+        // 5. Symmetrically, an in-flight clearAsync from Session 2 must NEVER wipe Session 3's new draft after sign-out+re-sign-in.
+        let session2 = ActiveScopeFlag()
+        let clearBarrier = AsyncBarrier()
+        let staleClear = Task {
+            guard let capturedEpoch: UInt64 = await MainActor.run(body: {
+                session2.isActive ? queue.currentEpoch(for: scopeKey) : nil
+            }) else { throw EpochTestError.inactiveScope }
+            await clearBarrier.pause()
+            try await queue.run {
+                guard queue.currentEpoch(for: scopeKey) == capturedEpoch else {
+                    throw EpochTestError.inactiveScope
+                }
+                try makeIO().clear()
+            }
+        }
+        await clearBarrier.waitUntilEntered(count: 1)
+
+        session2.isActive = false
+        try queue.sync {
+            _ = queue.advanceEpoch(for: scopeKey)
+            try makeIO().clear()
+        }
+        // Session 3 signs into the same scope and writes a brand-new draft.
+        try queue.sync { try makeIO().save("session-3-fresh-draft") }
+
+        await clearBarrier.releaseAll()
+        await #expect(throws: EpochTestError.inactiveScope) {
+            try await staleClear.value
+        }
+        #expect(try queue.sync { try makeIO().load() } == "session-3-fresh-draft")
+    }
+
+    @Test func debounceCancelThenRescheduleNeverClearsNewerTaskInContinuityAndLocalSupportDraft() async throws {
+        // 1. LioChatContinuity cancel-then-reschedule regression gate (P1-1).
+        // Use a generous 5s debounce so parallel test CPU scheduling can never expire Task #2 early;
+        // if cancelled Task #1's `defer` wrongly cleared `draftFlushTask`, `updateDraft("v3")` would spawn Task #3.
+        actor BytesSink {
+            var writes: [Data] = []
+            func append(_ data: Data) { writes.append(data) }
+            var last: Data? { writes.last }
+        }
+        let sink = BytesSink()
+        let chatID = Data("cancel-reschedule-chat".utf8)
+        let continuity = LioChatContinuity(draftDebounce: .seconds(5))
+        continuity.selectedID = chatID
+        continuity.bindAsyncPositionWriter { data in await sink.append(data) }
+
+        continuity.updateDraft("v1", for: chatID)
+        #expect(continuity.scheduledDebounceTaskCount == 1)
+        // Cancel task #1 via flushPosition() and immediately schedule task #2 before task #1's defer runs.
+        continuity.flushPosition()
+        continuity.updateDraft("v2", for: chatID)
+        #expect(continuity.scheduledDebounceTaskCount == 2)
+        // Let cancelled task #1 run its defer on @MainActor.
+        for _ in 0..<4 { await Task.yield() }
+        // Typing again MUST reuse live task #2 (never cleared by task #1's defer!).
+        continuity.updateDraft("v3", for: chatID)
+        #expect(continuity.scheduledDebounceTaskCount == 2, "Cancelled task #1's defer must not clear active task #2")
+        continuity.flushPosition()
+        await continuity.awaitPendingPositionWrites()
+        let restored = LioChatContinuity()
+        try restored.restorePosition(try #require(await sink.last))
+        #expect(restored.draft == "v3")
+
+        // 2. LocalSupportDraft cancel-then-reschedule regression gate (P1-1).
+        actor TextSink {
+            var stored: String? = ""
+            func save(_ text: String) { stored = text }
+            func clear() { stored = nil }
+        }
+        let textSink = TextSink()
+        let storage = LocalSupportDraftStorage(
+            load: { "" },
+            save: { _ in },
+            clear: {},
+            loadAsync: { "" },
+            saveAsync: { value in await textSink.save(value) },
+            clearAsync: { await textSink.clear() }
+        )
+        let draft = LocalSupportDraft(storage: storage, saveDebounce: .seconds(5))
+        await draft.loadAsync()
+
+        draft.edit("d1")
+        #expect(draft.scheduledDebounceTaskCount == 1)
+        // Cancel task #1 via flush() and immediately schedule task #2 before task #1's defer runs.
+        draft.flush()
+        draft.edit("d2")
+        #expect(draft.scheduledDebounceTaskCount == 2)
+        for _ in 0..<4 { await Task.yield() }
+        // Typing again MUST reuse task #2 without spawning a 3rd task!
+        draft.edit("d3")
+        #expect(draft.scheduledDebounceTaskCount == 2, "Cancelled debounce task #1's defer must not clear active task #2")
+        draft.flush()
+        await draft.awaitPendingOperations()
+        #expect(await textSink.stored == "d3")
+    }
+
+    private nonisolated static func makeTimelinePage(
+        conversationID: String,
+        messages: [[String: Any]],
+        nextBefore: String?
+    ) throws -> LioTimelinePage {
+        var json: [String: Any] = [
+            "version": "LIO-timeline.2",
+            "conversation_id": conversationID,
+            "messages": messages,
+        ]
+        if let nextBefore { json["next_before"] = nextBefore }
+        let data = try JSONSerialization.data(withJSONObject: json)
+        let wire = try LioTimelineWire.decodePage(data, for: conversationID, version: .v2)
+        return LioTimelinePage(
+            turns: wire.messages.map { LioTimelineTurn($0) },
+            nextBefore: wire.nextBefore,
+            conversationID: wire.conversationID
+        )
+    }
+
+    @Test func conversationLoadEarlierDuringTailAndMidListStreamingNeverDuplicatesOrMisplacesLiveTurn() async throws {
+        // Case A1: Normal active tail streaming + `loadEarlier()` prepends `[m0, m1]` before `m2`.
+        do {
+            let cid = "lio-dialogue-65555555555555555555555555555555"
+            let streamBox = StreamContinuationBox()
+            let initialPage = try Self.makeTimelinePage(
+                conversationID: cid,
+                messages: [
+                    ["message_id": "m2", "text": "Q2", "answer": "A2", "status": "completed", "sources": []],
+                ],
+                nextBefore: "m2"
+            )
+            let earlierPage = try Self.makeTimelinePage(
+                conversationID: cid,
+                messages: [
+                    ["message_id": "m0", "text": "Q0", "answer": "A0", "status": "completed", "sources": []],
+                    ["message_id": "m1", "text": "Q1", "answer": "A1", "status": "completed", "sources": []],
+                ],
+                nextBefore: nil
+            )
+            let service = LioService(
+                updates: { _ in
+                    AsyncStream { cont in
+                        cont.yield(.snapshot(initialPage))
+                        cont.finish()
+                    }
+                },
+                earlier: { _ in earlierPage },
+                events: { _ in
+                    AsyncStream { cont in
+                        streamBox.set(cont)
+                    }
+                }
+            )
+            let conversation = LioConversation(service: service, streamingBatchInterval: .milliseconds(5))
+            await conversation.refreshTimeline()
+            #expect(conversation.send("Q3 tail", language: .english))
+            let q3 = try #require(conversation.pending)
+            let sendTask = Task { await conversation.receive(q3) }
+            for _ in 0..<40 where !streamBox.isReady { try await Task.sleep(for: .milliseconds(2)) }
+            streamBox.yield(.text("Tail"))
+            for _ in 0..<60 {
+                if conversation.liveTurnStore.turn?.answer == "Tail" { break }
+                try await Task.sleep(for: .milliseconds(5))
+            }
+            #expect(!conversation.hasMidListLiveTurn)
+
+            _ = await conversation.loadEarlier()
+            #expect(conversation.turns.map(\.question.messageID) == ["m0", "m1", "m2", q3.messageID])
+            #expect(conversation.liveTurnStore.turn?.id == q3.id)
+            #expect(!conversation.hasMidListLiveTurn)
+
+            streamBox.yield(.text(" done"))
+            streamBox.yield(.finished)
+            streamBox.finish()
+            await sendTask.value
+            #expect(conversation.turns.map(\.question.messageID) == ["m0", "m1", "m2", q3.messageID])
+            #expect(conversation.turns.last?.answer == "Tail done")
+        }
+
+        // Case A2: Active tail streaming + `loadEarlier()` returns an overlapping row with the same ID as the active
+        // local `!fromTimeline` live turn: must relocate cleanly to server order with ZERO duplicates while keeping live streaming!
+        do {
+            let cid = "lio-dialogue-66666666666666666666666666666666"
+            let streamBox = StreamContinuationBox()
+            let initialPage = try Self.makeTimelinePage(
+                conversationID: cid,
+                messages: [
+                    ["message_id": "m2", "text": "Q2", "answer": "A2", "status": "completed", "sources": []],
+                ],
+                nextBefore: "m2"
+            )
+            let liveIDBox = ThreadSafeStringBox()
+            let service = LioService(
+                updates: { _ in
+                    AsyncStream { cont in
+                        cont.yield(.snapshot(initialPage))
+                        cont.finish()
+                    }
+                },
+                earlier: { _ in
+                    let liveID = liveIDBox.get()
+                    return try Self.makeTimelinePage(
+                        conversationID: cid,
+                        messages: [
+                            ["message_id": "m1", "text": "Q1", "answer": "A1", "status": "completed", "sources": []],
+                            ["message_id": liveID, "text": "Q3 live", "answer": "Live...", "status": "answering", "sources": []],
+                        ],
+                        nextBefore: nil
+                    )
+                },
+                events: { _ in
+                    AsyncStream { cont in
+                        streamBox.set(cont)
+                    }
+                }
+            )
+            let conversation = LioConversation(service: service, streamingBatchInterval: .milliseconds(5))
+            await conversation.refreshTimeline()
+            #expect(conversation.turns.map(\.question.messageID) == ["m2"])
+
+            #expect(conversation.send("Q3 live", language: .english))
+            let q3 = try #require(conversation.pending)
+            liveIDBox.set(q3.messageID)
+            let sendTask = Task { await conversation.receive(q3) }
+            for _ in 0..<40 where !streamBox.isReady { try await Task.sleep(for: .milliseconds(2)) }
+            streamBox.yield(.text("Live..."))
+            for _ in 0..<60 {
+                if conversation.liveTurnStore.turn?.answer == "Live..." { break }
+                try await Task.sleep(for: .milliseconds(5))
+            }
+            #expect(conversation.liveTurnStore.turn?.id == q3.id)
+
+            _ = await conversation.loadEarlier()
+            let ids = conversation.turns.map(\.question.messageID)
+            #expect(Set(ids).count == ids.count, "loadEarlier must never duplicate an active liveTurnStore turn")
+            // Server placed `q3` in the page before cursor `m2`, so local `!fromTimeline` `q3` relocates before `m2`
+            // and remains live in `liveTurnStore` at `liveInsertionIndex == 1`.
+            #expect(ids == ["m1", q3.messageID, "m2"])
+            #expect(conversation.liveTurnStore.turn?.id == q3.id)
+            #expect(conversation.hasMidListLiveTurn)
+
+            streamBox.yield(.text(" done"))
+            streamBox.yield(.finished)
+            streamBox.finish()
+            await sendTask.value
+            #expect(!conversation.hasMidListLiveTurn)
+            #expect(conversation.turns.map(\.question.messageID) == ["m1", q3.messageID, "m2"])
+            #expect(conversation.turns[1].answer == "Live... done")
+        }
+
+        // Case B: Mid-list resend active in `liveTurnStore` + `loadEarlier()` prepends turns -> `liveInsertionIndex` shifts cleanly.
+        do {
+            let cid = "lio-dialogue-77777777777777777777777777777777"
+            let streamBox = StreamContinuationBox()
+            let initialPage = try Self.makeTimelinePage(
+                conversationID: cid,
+                messages: [
+                    ["message_id": "m2", "text": "Q2", "answer": "A2", "status": "completed", "sources": []],
+                ],
+                nextBefore: "m2"
+            )
+            let earlierPage = try Self.makeTimelinePage(
+                conversationID: cid,
+                messages: [
+                    ["message_id": "m0", "text": "Q0", "answer": "A0", "status": "completed", "sources": []],
+                    ["message_id": "m1", "text": "Q1", "answer": "A1", "status": "completed", "sources": []],
+                ],
+                nextBefore: nil
+            )
+            let resendMode = ThreadSafeBoolBox()
+            let service = LioService(
+                updates: { _ in
+                    AsyncStream { cont in
+                        cont.yield(.snapshot(initialPage))
+                        cont.finish()
+                    }
+                },
+                earlier: { _ in earlierPage },
+                events: { question in
+                    if question.isResend || resendMode.get() {
+                        return AsyncStream { cont in streamBox.set(cont) }
+                    }
+                    if question.text == "Q3 mid" {
+                        return AsyncStream { cont in
+                            cont.yield(.failed(.notSent))
+                            cont.finish()
+                        }
+                    }
+                    return AsyncStream { cont in
+                        cont.yield(.text("A4"))
+                        cont.yield(.finished)
+                        cont.finish()
+                    }
+                }
+            )
+            let conversation = LioConversation(service: service, streamingBatchInterval: .milliseconds(5))
+            await conversation.refreshTimeline()
+            #expect(conversation.turns.map(\.question.messageID) == ["m2"])
+
+            // Create failed turn q3 (.notSent), followed by completed turn q4 so q3 sits in the middle of stableTurns.
+            #expect(conversation.send("Q3 mid", language: .english))
+            let q3 = try #require(conversation.pending)
+            await conversation.receive(q3)
+            #expect(conversation.send("Q4 tail", language: .english))
+            let q4 = try #require(conversation.pending)
+            await conversation.receive(q4)
+            #expect(conversation.turns.map(\.question.messageID) == ["m2", q3.messageID, q4.messageID])
+
+            // Resend mid-list turn q3: moves q3 into liveTurnStore at liveInsertionIndex == 1.
+            resendMode.set(true)
+            conversation.resend(q3.id)
+            let resent = try #require(conversation.pending)
+            let sendTask = Task { await conversation.receive(resent) }
+            for _ in 0..<40 where !streamBox.isReady { try await Task.sleep(for: .milliseconds(2)) }
+            streamBox.yield(.text("Mid reply"))
+            for _ in 0..<60 {
+                if conversation.liveTurnStore.turn?.answer == "Mid reply" { break }
+                try await Task.sleep(for: .milliseconds(5))
+            }
+            #expect(conversation.hasMidListLiveTurn)
+            #expect(conversation.turns.map(\.question.messageID) == ["m2", q3.messageID, q4.messageID])
+
+            // Prepend m0, m1 while q3 is actively streaming at mid-list!
+            _ = await conversation.loadEarlier()
+            #expect(conversation.hasMidListLiveTurn)
+            #expect(conversation.turns.map(\.question.messageID) == ["m0", "m1", "m2", q3.messageID, q4.messageID])
+
+            // Finish streaming and verify q3 commits at exact mid-list slot (index 3, right between m2 and q4).
+            streamBox.yield(.text(" complete"))
+            streamBox.yield(.finished)
+            streamBox.finish()
+            await sendTask.value
+            #expect(!conversation.hasMidListLiveTurn)
+            #expect(conversation.turns.map(\.question.messageID) == ["m0", "m1", "m2", q3.messageID, q4.messageID])
+            #expect(conversation.turns[3].answer == "Mid reply complete")
+        }
+    }
+
+    private final class ThreadSafeStringBox: @unchecked Sendable {
+        private let lock = NSLock()
+        private var value = ""
+        func set(_ next: String) { lock.lock(); value = next; lock.unlock() }
+        func get() -> String { lock.lock(); defer { lock.unlock() }; return value }
+    }
+
+    private final class ThreadSafeBoolBox: @unchecked Sendable {
+        private let lock = NSLock()
+        private var value = false
+        func set(_ next: Bool) { lock.lock(); value = next; lock.unlock() }
+        func get() -> Bool { lock.lock(); defer { lock.unlock() }; return value }
+    }
+
+    @Test func myCardsBindCityAndHotelStoreChangeFencesStaleReloadAsync() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("ws5-mycards-fence-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let cardsStore = LioMyCardsStore(
+            directory: LioMyCardsStore.storageDirectory(inMessageDirectory: root),
+            isCurrent: { true }
+        )
+        let hotelDirA = root.appending(path: "hotelA", directoryHint: .isDirectory)
+        let hotelDirB = root.appending(path: "hotelB", directoryHint: .isDirectory)
+        let hotelStoreA = LioReturnHotelStore(directory: hotelDirA, isCurrent: { true })
+        let hotelStoreB = LioReturnHotelStore(directory: hotelDirB, isCurrent: { true })
+        let hotelA = LioStayHotel(
+            place: LioTaxiPlace(
+                nameZH: "北京A酒店", nameEN: "Hotel A",
+                addressZH: "北京市朝阳区", addressEN: "Chaoyang, Beijing",
+                coordinate: .init(latitude: 39.9, longitude: 116.4, referenceSystem: .gcj02)
+            ),
+            roomNumber: "101", source: .manual
+        )
+        let hotelB = LioStayHotel(
+            place: LioTaxiPlace(
+                nameZH: "上海B酒店", nameEN: "Hotel B",
+                addressZH: "上海市黄浦区", addressEN: "Huangpu, Shanghai",
+                coordinate: .init(latitude: 31.2, longitude: 121.4, referenceSystem: .gcj02)
+            ),
+            roomNumber: "202", source: .manual
+        )
+        try hotelStoreA.save(hotelA)
+        try hotelStoreB.save(hotelB)
+
+        let model = LioMyCardsModel()
+        model.bind(sources: .init(store: cardsStore, hotelStore: hotelStoreA, ownerKey: "acct-1", currentCity: "beijing"))
+        let staleTask = Task { await model.reloadAsync() }
+        // Immediately rebind hotelStore + currentCity on the same ownerKey & cardsStore before staleTask lands.
+        model.bind(sources: .init(store: cardsStore, hotelStore: hotelStoreB, ownerKey: "acct-1", currentCity: "shanghai"))
+        await staleTask.value
+        #expect(model.hotel == nil || model.hotel?.nameZH == "上海B酒店", "Stale reloadAsync from hotelStoreA must be fenced")
+
+        await model.reloadAsync()
+        #expect(model.visibleHotel?.nameZH == "上海B酒店")
+    }
+
+    #if os(iOS)
+    @Test func localSupportKeychainDraftEpochFencePreventsResurrectionAndCrossSessionWipe() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("ws5-keychain-epoch-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let queue = LocalSupportDraftSerialQueue()
+        let vault = ThreadSafeKeyVault()
+        let epochKey = "test.ios.bundle|account.race"
+        let makeIO: @Sendable () -> LocalSupportDraftFileIO = {
+            LocalSupportDraftFileIO(
+                directory: root,
+                scope: Data(epochKey.utf8),
+                keys: .init(read: { vault.read() }, create: { vault.create() }, remove: { vault.remove() }),
+                legacy: .init(read: { nil }, isPresent: { false }, remove: {})
+            )
+        }
+
+        // 1. Session 1 saves initial draft, then starts a saveAsync that pauses right after MainActor isCurrent()+epoch capture.
+        let session1 = ActiveScopeFlag()
+        let saveGate = AsyncBarrier()
+        let storage1 = LocalSupportKeychainDraft.makeStorage(
+            queue: queue,
+            epochKey: epochKey,
+            isCurrent: { session1.isActive },
+            makeIO: makeIO,
+            beforeAsyncEnqueue: { await saveGate.pause() }
+        )
+        try storage1.save("initial-secret")
+        #expect(vault.createCount == 1)
+
+        let inFlightSave = Task {
+            try await storage1.saveAsync?("resurrected-after-logout")
+        }
+        await saveGate.waitUntilEntered(count: 1)
+
+        // 2. Sign-out sets session1.isActive = false and runs LocalSupportKeychainDraft.clearScoped(...)
+        session1.isActive = false
+        try LocalSupportKeychainDraft.clearScoped(queue: queue, epochKey: epochKey, makeIO: makeIO)
+        #expect(!FileManager.default.fileExists(atPath: makeIO().file.path))
+        #expect(vault.currentKey == nil)
+
+        // 3. Resume in-flight saveAsync: must throw Failure.inactiveScope and leave file + key completely absent.
+        await saveGate.releaseAll()
+        do {
+            try await inFlightSave.value
+            Issue.record("Expected LocalSupportKeychainDraft.Failure.inactiveScope")
+        } catch LocalSupportKeychainDraft.Failure.inactiveScope {
+            // Expected!
+        }
+        #expect(!FileManager.default.fileExists(atPath: makeIO().file.path))
+        #expect(vault.currentKey == nil)
+        #expect(vault.createCount == 1)
+
+        // 4. Session 2 signs in, starts a clearAsync that pauses right after epoch capture;
+        //    then sign-out + Session 3 saves a fresh draft; stale Session 2 clearAsync must NOT wipe Session 3.
+        let session2 = ActiveScopeFlag()
+        let clearGate = AsyncBarrier()
+        let storage2 = LocalSupportKeychainDraft.makeStorage(
+            queue: queue,
+            epochKey: epochKey,
+            isCurrent: { session2.isActive },
+            makeIO: makeIO,
+            beforeAsyncEnqueue: { await clearGate.pause() }
+        )
+        let inFlightClear = Task {
+            try await storage2.clearAsync?()
+        }
+        await clearGate.waitUntilEntered(count: 1)
+
+        session2.isActive = false
+        try LocalSupportKeychainDraft.clearScoped(queue: queue, epochKey: epochKey, makeIO: makeIO)
+        let storage3 = LocalSupportKeychainDraft.makeStorage(
+            queue: queue,
+            epochKey: epochKey,
+            isCurrent: { true },
+            makeIO: makeIO
+        )
+        try storage3.save("session-3-protected-draft")
+
+        await clearGate.releaseAll()
+        do {
+            try await inFlightClear.value
+            Issue.record("Expected LocalSupportKeychainDraft.Failure.inactiveScope for stale clearAsync")
+        } catch LocalSupportKeychainDraft.Failure.inactiveScope {
+            // Expected!
+        }
+        #expect(try storage3.load() == "session-3-protected-draft")
+    }
+    #endif
 
     #if os(iOS)
     @Test func iosSimulatorRuntimeBenchmarkTypingStreamingTabSwitchAndStaticListeningFrames() async throws {

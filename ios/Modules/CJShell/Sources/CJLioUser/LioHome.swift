@@ -2116,7 +2116,7 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     private func continueChat(_ recovery: LioBlankRecovery, review: LioBlankRecovery.Review) throws {
-        guard blankRecovery === recovery, canRecoverBlank, let position = chatLibrary?.continuity else {
+        guard blankRecovery === recovery, router.tab == .chat, canRecoverBlank, let position = chatLibrary?.continuity else {
             throw SessionRefreshFailure.changedConversation
         }
         let chat = try recovery.confirm(review, session: session, currentDraft: composerState.currentText)

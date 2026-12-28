@@ -12,6 +12,7 @@ struct LioResultEntrance<Content: View>: View {
     @State private var started: ContinuousClock.Instant?
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(LioRouter.self) private var router: LioRouter?
     private enum Phase { case waiting, entering, shown }
 
     init(fresh: Bool, presentationActive: Bool = true, onShown: @escaping () -> Void, @ViewBuilder content: @escaping (Bool) -> Content) {
@@ -22,7 +23,9 @@ struct LioResultEntrance<Content: View>: View {
         _phase = State(initialValue: fresh ? .waiting : .shown)
     }
 
-    private var active: Bool { onScreen && scenePhase == .active && presentationActive }
+    private var active: Bool {
+        onScreen && scenePhase == .active && presentationActive && (router?.tab ?? .chat) == .chat
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -57,7 +60,10 @@ struct LioResultEntrance<Content: View>: View {
         // No reset on disappear: geometry reports only changes, so a tab switch must not clear a visible card.
         // Covered tabs and sheets pause through `presentationActive`.
         .onChange(of: active) { _, active in
-            if active { started = .now }
+            if active {
+                started = .now
+                if reduceMotion, phase == .waiting { phase = .entering }
+            }
             else if phase == .entering { phase = .waiting }
         }
         .onChange(of: reduceMotion) { _, reduced in if reduced && active && phase == .waiting { phase = .entering } }

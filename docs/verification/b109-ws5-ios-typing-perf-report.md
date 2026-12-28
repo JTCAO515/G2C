@@ -87,3 +87,27 @@
 1. **长对话滚动 `UICollectionView` 评估留待 Build 110**：本次严格遵循 Build 109 Option A 顺延红线，**未做** `UICollectionView` 聊天流底层重写；通过 `stableTurns` / `liveTurnStore` 隔离、40ms 流式合批、Equatable 行与离屏阴影瘦身，已解决常规会话与打字/流式期卡顿。若后续真机回归压测在超长富媒体对话（如 100+ 轮含卡片/地图/图片）滚动中仍观测到明显掉帧，将于 **Build 110** 启动 `UICollectionView` 专项评估与改造。
 2. **底部导航视觉冻结保留**：严格保留「3 Tab 浮动胶囊 + 独立 Lio 气泡」设计，未改回系统 `UITabBarController`。
 3. **跨 PR 并发边界干净**：零触碰 `ios/Modules/CJMessageClient/`、`LioVisaStayCountdown.swift`、`LioArrivalChecklist.swift`、`LioPrivacyPaths.swift`、`LocalSupportDirectory.swift` 及后端/前端/发布配置。
+
+---
+
+## 5. PR `#3709` R1 独立对抗审查退回整改收口（1 P0 + 3 P1 + 4 P2）
+
+独立审查线程 `73af59c2` 针对首版提交提出 1 项隐私竞态 P0、3 项 P1 与 4 项 P2，已全部修复并补充自动化回归门禁：
+
+| 级别 | 修复项 | 代码改动 | 回归测试覆盖 |
+|---|---|---|---|
+| **P0** | `LocalSupportKeychainDraft` 退出/注销/换号后台写盘 TOCTOU 竞态（防复活 `draft.aesgcm` / Keychain 密钥及防跨会话误删） | `LocalSupportDraftSerialQueue` 新增线程安全单调 per-scope `clearEpochs`（`currentEpoch(for:)` / `advanceEpoch(for:)`）；`clear(_ scope:)` 在 `queue.sync` 内推进 epoch；`loadAsync` / `saveAsync` / `clearAsync` 在 `@MainActor` 与 `isCurrent()` 同块捕获 `capturedEpoch`，并在 `queue.run` 内原子校验不匹配即抛 `Failure.inactiveScope` 且零触碰磁盘/Keychain | `localSupportSerialQueueEpochFenceBlocksStaleAsyncSaveAndClearAfterScopeCleanup`（跨平台）+ `localSupportKeychainDraftEpochFencePreventsResurrectionAndCrossSessionWipe`（`#if os(iOS)` 实测生产 `makeStorage` / `clearScoped`） |
+| **P1-1** | `LioChatContinuity.scheduleDraftFlush` 与 `LocalSupportDraft.scheduleDebouncedAsyncSave` `defer` 缺任务 token 导致 cancel-then-reschedule 误清最新防抖 `Task` | 新增单调 `draftFlushTaskID` / `debounceTaskID`；`cancel*` 推进 token；`defer` 与 `while` 循环仅在 token 匹配当前任务时操作/置 `nil` | `debounceCancelThenRescheduleNeverClearsNewerTaskInContinuityAndLocalSupportDraft` |
+| **P1-2** | `LioConversation.loadEarlier()` 在 `liveTurnStore.turn` 活跃时重复插入 Turn ID 及错位 `liveInsertionIndex` | 统一基于组合序列执行 `loadEarlier()` 合并并通过共享 `applyCombinedTurns(_:activeLiveID:)` 无重复回写 `stableTurns`、`liveTurnStore` 与 `liveInsertionIndex` | `conversationLoadEarlierDuringTailAndMidListStreamingNeverDuplicatesOrMisplacesLiveTurn`（覆盖尾流正常前插、重叠 ID 搬移零重复、中部重发 `liveInsertionIndex` 平移） |
+| **P1-3** | `LioResultEntrance` 同步感知 Chat Tab 可见性 | 注入 `@Environment(LioRouter.self) private var router: LioRouter?`，将 `(router?.tab ?? .chat) == .chat` 纳入 `active` 门控 | `ws5StaticGuardsEnforceTypingIsolationZeroVideoRegressionAndSlimGlassArchitecture` |
+| **P2-5** | `LioMyCardsModel.bind(sources:)` 变更 `currentCity` / `hotelStore` 及 `reload()` / `resetContents()` 围栏 | 递增 `mutationGeneration`，并在 `reloadAsync()` 回包校验 `currentCity` 与 `hotelStore` 标准化目录一致 | `myCardsBindCityAndHotelStoreChangeFencesStaleReloadAsync` |
+| **P2-6** | `LioTripHomeModel.reload()` / `LioReturnHotelModel.reload()` 同步重载围栏 | 同步 `reload()` 递增 `mutationGeneration`，阻止早先在途 `reloadAsync()` 覆盖 | `tabSwitchModelsReloadOffMainThreadWithoutBlockingAndKeepRaceSafety` |
+| **P2-7** | `LioConversation` 40ms 稳态纯文本追加跳过 O(N) `syncDerivedMetadata()` | 当 `turn.status == .answering && !turn.answer.isEmpty` 时跳过全量历史扫描，保持 O(1) 增量更新 | `conversationIsolatesLiveStreamingTurnFromHistoricalStableTurnsAndCoalescesBursts` |
+| **P2-8** | `LioHome.continueChat` 保留命令式 `router.tab == .chat` 门控 | 在命令式 `continueChat(_:review:)` 中校验 `router.tab == .chat`（不污染 `body` 观察） | `ws5StaticGuardsEnforceTypingIsolationZeroVideoRegressionAndSlimGlassArchitecture` |
+
+### R2 复测全绿摘要
+- **iOS 27.2 Simulator (`CJShell-Package`)**：`LioWS5TypingTabPerfGateTests`（含 `#if os(iOS)` `LocalSupportKeychainDraft` TOCTOU 竞态与 `[WS5-SIM-BENCH]`）及全部 12 套件 **118 / 118 PASS**（`LioPolishU2AskLioTests` 9/9 单独复跑 0.099s PASS，其余 11 套件 109/109 并行 PASS）；最新 `[WS5-SIM-BENCH]`：`prewarm_2frames_ms=41.12 avg_keystroke_ms=0.0064 debounce_tasks=1 stream_100tok_flushes=11 stream_cpu_ms=0.025 avg_tab_switch_ms=0.0015 listening_avplayers=0`
+- **iOS 27.2 Simulator (`CJProbeApp` build)**：`BUILD SUCCEEDED`（修改文件 0 warnings）
+- **macOS `swift test --package-path ios/Modules/CJShell --no-parallel`**：**3,339 / 3,339 PASS**（含 `LioCopyTests` 0 forbidden terms in 744 files、`LioI18nGatesTests`、`LioWS5TypingTabPerfGateTests` 全绿，修改文件 0 warnings）
+- **macOS `LioChatPositionStoreTests`**：**18 / 18 PASS**（0.032s）
+- **macOS `swift test --package-path ios/App`**：**59 / 59 PASS**（0.017s）

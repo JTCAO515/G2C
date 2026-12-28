@@ -59,6 +59,8 @@ final class LocalSupportDraft {
     @ObservationIgnored private var pendingSaveText: String?
     @ObservationIgnored private var saveDebounceDeadline: ContinuousClock.Instant?
     @ObservationIgnored private var debounceTask: Task<Void, Never>?
+    @ObservationIgnored private var debounceTaskID: UInt64 = 0
+    @ObservationIgnored private(set) var scheduledDebounceTaskCount = 0
     @ObservationIgnored private var activeIOTask: Task<Void, Never>?
     @ObservationIgnored private var queuedOperation: PendingAsyncOp?
     @ObservationIgnored private var ioGeneration: UInt64 = 0
@@ -177,7 +179,9 @@ final class LocalSupportDraft {
 
     /// Deterministic test hook: awaits any pending debounce timer and queued off-main-actor I/O.
     func awaitPendingOperations() async {
-        await debounceTask?.value
+        while let task = debounceTask {
+            await task.value
+        }
         while let task = activeIOTask {
             await task.value
         }
@@ -186,6 +190,7 @@ final class LocalSupportDraft {
     private func cancelDebouncedSave() {
         pendingSaveText = nil
         saveDebounceDeadline = nil
+        debounceTaskID &+= 1
         debounceTask?.cancel()
         debounceTask = nil
     }
@@ -194,11 +199,17 @@ final class LocalSupportDraft {
         pendingSaveText = value
         saveDebounceDeadline = ContinuousClock.now.advanced(by: saveDebounce)
         guard debounceTask == nil else { return }
+        scheduledDebounceTaskCount += 1
+        debounceTaskID &+= 1
+        let taskID = debounceTaskID
         debounceTask = Task { @MainActor [weak self] in
             defer {
-                self?.debounceTask = nil
+                if let self, self.debounceTaskID == taskID {
+                    self.debounceTask = nil
+                }
             }
-            while let self, !Task.isCancelled, let deadline = self.saveDebounceDeadline {
+            while let self, !Task.isCancelled, self.debounceTaskID == taskID,
+                  let deadline = self.saveDebounceDeadline {
                 let now = ContinuousClock.now
                 if now >= deadline {
                     self.saveDebounceDeadline = nil
@@ -210,7 +221,7 @@ final class LocalSupportDraft {
                     return
                 }
             }
-            guard !Task.isCancelled, let self, let value = self.pendingSaveText else { return }
+            guard !Task.isCancelled, let self, self.debounceTaskID == taskID, let value = self.pendingSaveText else { return }
             self.pendingSaveText = nil
             self.enqueueAsync(.save(value))
         }

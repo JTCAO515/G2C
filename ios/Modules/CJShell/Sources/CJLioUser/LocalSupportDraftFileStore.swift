@@ -8,9 +8,31 @@ enum LocalSupportDraftFailure: Error, Equatable {
 /// Serial off-main-actor execution queue for `LocalSupportDraftFileIO` so Keychain IPC, AES-GCM
 /// encryption/decryption, JSON encoding, and atomic file writes never block `@MainActor` and never
 /// race with synchronous cleanup (`clear`).
+///
+/// Also maintains a process-wide monotonic per-scope `clearEpoch` table (mirroring `LioChatPositionStore`'s
+/// epoch fence) so any in-flight `saveAsync`, `loadAsync`, or `clearAsync` whose `isCurrent()` check ran
+/// before sign-out / account cleanup cannot resurrect `draft.aesgcm`, recreate a Keychain key, or wipe a
+/// newly signed-in session's draft.
 final class LocalSupportDraftSerialQueue: @unchecked Sendable {
     static let shared = LocalSupportDraftSerialQueue()
     private let queue = DispatchQueue(label: "space.go2china.lio.local-support-draft.io", qos: .userInitiated)
+    private let epochLock = NSLock()
+    private var clearEpochs: [String: UInt64] = [:]
+
+    func currentEpoch(for scopeKey: String) -> UInt64 {
+        epochLock.lock()
+        defer { epochLock.unlock() }
+        return clearEpochs[scopeKey, default: 0]
+    }
+
+    @discardableResult
+    func advanceEpoch(for scopeKey: String) -> UInt64 {
+        epochLock.lock()
+        defer { epochLock.unlock() }
+        let next = clearEpochs[scopeKey, default: 0] &+ 1
+        clearEpochs[scopeKey] = next
+        return next
+    }
 
     func run<T: Sendable>(_ work: @escaping @Sendable () throws -> T) async throws -> T {
         try await withCheckedThrowingContinuation { continuation in

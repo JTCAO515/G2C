@@ -300,6 +300,7 @@ final class LioReturnHotelModel {
     }
 
     func reload() {
+        mutationGeneration &+= 1
         let previousHotel = cachedHotel
         let previousFailed = cachedReadFailed
         guard let store else {
