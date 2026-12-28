@@ -12,7 +12,9 @@ export type ImportQuestion = {
 export type Batch = { batch: string; author?: string; note?: string; questions: unknown[] };
 
 const ID = /^[a-z0-9][a-z0-9-]{2,63}$/;
-const strings = (v: unknown, max: number): v is string[] => Array.isArray(v) && v.every((s) => typeof s === 'string' && s.trim() && s.length <= max);
+const CONTROL = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/;
+const strings = (v: unknown, max: number): v is string[] =>
+  Array.isArray(v) && v.every((s) => typeof s === 'string' && s.trim() && s.length <= max && !CONTROL.test(s));
 
 function checksOf(raw: unknown, where: string, errors: string[], turnCount?: number): QuestionChecks {
   if (raw === undefined || raw === null) return {};
@@ -78,8 +80,8 @@ export function validateBatch(raw: unknown, scenarios: Record<string, string>): 
     const before = errors.length;
     const checks = checksOf(x.checks, where, errors, turns.length);
     if (errors.length > before) return;
-    const tags = Array.isArray(x.tags) ? x.tags.filter((t): t is string => typeof t === 'string' && t.length <= 40).slice(0, 12) : [];
-    const textOf = (v: unknown, max: number) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : null);
+    const tags = Array.isArray(x.tags) ? x.tags.filter((t): t is string => typeof t === 'string' && t.length <= 40 && !CONTROL.test(t)).slice(0, 12) : [];
+    const textOf = (v: unknown, max: number) => (typeof v === 'string' && v.trim() && !CONTROL.test(v) ? v.trim().slice(0, max) : null);
     questions.push({ id, locale, scenario, turns: turns.map((t) => t.trim()), checks, why: textOf(x.why, 300), reference: textOf(x.reference, 4000), tags });
   });
   const name = typeof batch.batch === 'string' ? batch.batch.trim().slice(0, 60) : '';

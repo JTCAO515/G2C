@@ -1240,7 +1240,95 @@ class Ws1TransactionGraphExactBindingTests(unittest.TestCase):
         self.assertIn('UNKNOWN_ORDER_RECONCILE_REQUIRED', r4_codes)
         self.assertNotIn('UNKNOWN_ORDER_DUPLICATE_RISK', r4_codes)
 
-        # 9. Verify ko dinner/evening and es evening/night slot labels are strictly distinct
+        # 9. R1 P1-4 & P2-2 regressions:
+        #    (a) Rule 1c ref_sched picks highest revision (even when rev=2 event_id < rev=1 event_id lexicographically)
+        r1c_rev_order = [
+            GraphEvent(
+                event_id='flt_z_rev1',
+                trip_id='trip_r1c_rev',
+                kind='flight',
+                status='CONFIRMED',
+                city='Shanghai',
+                flight_instance_id='MU888:2026-12-28',
+                flight_number='MU888',
+                revision=1,
+                scheduled_arrival_at=datetime(2026, 12, 28, 10, 0, tzinfo=TZ_CST),
+            ),
+            GraphEvent(
+                event_id='flt_a_rev2',
+                trip_id='trip_r1c_rev',
+                kind='flight',
+                status='DELAYED',
+                city='Shanghai',
+                flight_instance_id='MU888:2026-12-28',
+                flight_number='MU888',
+                revision=2,
+                scheduled_arrival_at=datetime(2026, 12, 29, 14, 0, tzinfo=TZ_CST),
+            ),
+            GraphEvent(
+                event_id='flt_b_rev3_cancel',
+                trip_id='trip_r1c_rev',
+                kind='flight',
+                status='CANCELLED',
+                city='Shanghai',
+                flight_instance_id='MU888:2026-12-28',
+                flight_number='MU888',
+                revision=3,
+            ),
+            GraphEvent(
+                event_id='trf_dec28_stale',
+                trip_id='trip_r1c_rev',
+                kind='transfer',
+                status='CONFIRMED',
+                city='Shanghai',
+                pickup_scheduled_at=datetime(2026, 12, 28, 10, 0, tzinfo=TZ_CST),
+                free_wait_minutes=60,
+            ),
+            GraphEvent(
+                event_id='trf_dec29_latest',
+                trip_id='trip_r1c_rev',
+                kind='transfer',
+                status='CONFIRMED',
+                city='Shanghai',
+                pickup_scheduled_at=datetime(2026, 12, 29, 14, 0, tzinfo=TZ_CST),
+                free_wait_minutes=60,
+            ),
+        ]
+        rep_r1c = analyze_transaction_graph(r1c_rev_order)
+        orphan_conflicts = [c for c in rep_r1c.conflicts if c.code == 'FLIGHT_CANCELLED_ORPHAN_TRANSFER']
+        self.assertEqual(len(orphan_conflicts), 1, orphan_conflicts)
+        self.assertEqual(orphan_conflicts[0].affected_event_ids, ('flt_b_rev3_cancel', 'trf_dec29_latest'))
+
+        #    (b) Different hotel brands sharing a long parenthetical location suffix MUST NOT falsely collide
+        distinct_brands_same_suffix = [
+            GraphEvent(
+                event_id='h_ji_lujiazui',
+                trip_id='trip_diff_brand',
+                kind='hotel',
+                status='CONFIRMED',
+                city='Shanghai',
+                hotel_name='全季酒店(上海陆家嘴金融中心店)',
+                hotel_address='上海市浦东新区世纪大道100号',
+            ),
+            GraphEvent(
+                event_id='h_atour_lujiazui',
+                trip_id='trip_diff_brand',
+                kind='hotel',
+                status='CONFIRMED',
+                city='Shanghai',
+                hotel_name='亚朵酒店(上海陆家嘴金融中心店)',
+                hotel_address='上海市浦东新区陆家嘴环路200号',
+            ),
+        ]
+        self.assertEqual(analyze_transaction_graph(distinct_brands_same_suffix).conflicts, ())
+
+        #    (c) Sub-anchor canonicalization uses `anchor` field (`峨眉山` -> `CN_511100`, `泰山南天门` -> `CN_370900`)
+        from cj_api.commerce.transaction_graph import _canonical_city_token
+        self.assertEqual(_canonical_city_token(None, '峨眉山'), 'CN_511100')
+        self.assertEqual(_canonical_city_token(None, '泰山南天门'), 'CN_370900')
+        self.assertEqual(_canonical_city_token(None, '阳朔'), 'CN_450300')
+
+        # 10. Verify ko dinner/evening and es evening/night slot labels are strictly distinct
         from cj_api.lio_v4_geo import _SLOT_LABELS
         self.assertNotEqual(_SLOT_LABELS['ko']['dinner'], _SLOT_LABELS['ko']['evening'])
         self.assertNotEqual(_SLOT_LABELS['es']['evening'], _SLOT_LABELS['es']['night'])

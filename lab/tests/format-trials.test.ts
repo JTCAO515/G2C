@@ -154,3 +154,14 @@ test('import only accepts configured scenario names', () => {
     assert.match(result.errors[0], /scenario/);
   }
 });
+
+test('import rejects C0 control characters in turns and check strings', () => {
+  for (const bad of ['hello\x00world', 'bell\x07test', 'esc\x1b[31mred', 'del\x7fchar']) {
+    const r1 = validateBatch([{ locale: 'en', scenario: 'practical', turns: [bad] }], SCENARIOS);
+    assert.equal(r1.questions.length, 0);
+    assert.ok(r1.errors.length > 0);
+    const r2 = validateBatch([{ locale: 'en', scenario: 'practical', turns: ['ok'], checks: { forbid: [bad] } }], SCENARIOS);
+    assert.equal(r2.questions.length, 0);
+    assert.ok(r2.errors.length > 0);
+  }
+});

@@ -62,10 +62,10 @@ def classify_sourced_kind(kind):
 _TIME = re.compile(r'(?<![\d.])([01]?\d|2[0-4])\s*[:：]\s*([0-5]\d)(?:\s*([ap])\.?\s*m\b\.?)?|'
                    r'(?<![\d.:])(1[0-2]|0?[1-9])\s*([ap])\.?\s*m\b\.?', _I)
 _MONEY = re.compile(
-    r'(?:¥|￥|(?:US|AU|CA|SG|HK|NZ|[ACSU])?\$|€|£|₩|\b(?:RMB|CNY|USD|AUD|CAD|SGD|HKD|NZD|JPY|EUR|GBP|KRW)\b)\s*'
+    r'(?:¥|￥|(?:(?<![A-Za-z])(?:US|AU|CA|SG|HK|NZ|[ACSU]))?\$|€|£|₩|\b(?:RMB|CNY|USD|AUD|CAD|SGD|HKD|NZD|JPY|EUR|GBP|KRW)\b)\s*'
     r'(\d+(?:,\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?)|'
     r'(?<![\d.,])(\d+(?:,\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?)\s*'
-    r'(?:元|块|円|원|(?:yuan|RMB|CNY|USD|AUD|CAD|SGD|HKD|NZD|JPY|EUR|GBP|KRW|yen|dollars?|euros?|pounds?|won)\b)',
+    r'(?:元|块|円|원|(?:yuan|RMB|CNY|USD|AUD|CAD|SGD|HKD|NZD|JPY|EUR|GBP|KRW|yen|dollars?|euros?|(?:british|uk|sterling)\s+pounds?|pounds?\s+sterling|(?:south\s+)?korean\s+won)\b)',
     _I,
 )
 _PERCENT = re.compile(r'(?<![\d.])(\d+(?:\.\d+)?)\s*(?:%|％|percent\b)', _I)

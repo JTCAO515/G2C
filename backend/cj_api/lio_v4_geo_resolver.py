@@ -182,8 +182,43 @@ def _boundary_zone(city_key: str) -> str:
 
 
 def _strip_diacritics(text: str) -> str:
-    decomposed = unicodedata.normalize('NFKD', text)
-    return ''.join(ch for ch in decomposed if unicodedata.category(ch) != 'Mn')
+    """Strip combining diacritics (Mn) while keeping Korean Hangul syllables and Japanese Kana intact."""
+    out: list[str] = []
+    for ch in text:
+        code = ord(ch)
+        if (0xAC00 <= code <= 0xD7A3) or (0x3040 <= code <= 0x30FF):
+            out.append(ch)
+        else:
+            decomposed = unicodedata.normalize('NFKD', ch)
+            out.extend(c for c in decomposed if unicodedata.category(c) != 'Mn')
+    return ''.join(out)
+
+
+def _is_hangul_syllable(ch: str) -> bool:
+    return '\uac00' <= ch <= '\ud7a3'
+
+
+_KO_PARTICLE_TAIL_RE = re.compile(
+    r'^(?:에서부터|에서도|에서는|으로는|으로도|까지는|까지도|부터는|부터도|이랑은|이랑도|이랑|랑은|랑도|랑|'
+    r'하고|에서|으로|까지|부터|에도|에는|에만|과는|와는|로도|로는|과|와|로|에|은|는|이|가|을|를|도|의|만|'
+    r'시(?:에서|으로|까지|부터|의|에|은|는|이|가|을|를|도)?)(?![\uac00-\ud7a3])'
+)
+
+
+def _has_korean_boundary(text: str, start: int, end: int) -> tuple[bool, int]:
+    """Validate left/right Hangul boundaries for Korean aliases and return `(valid, particle_end_offset)`.
+
+    - Left boundary: must NOT be immediately preceded by another Hangul syllable (blocks mid-word hijacks).
+    - Right boundary: must be end-of-string, non-Hangul character, or a valid standalone Korean particle/시 suffix.
+    """
+    if start > 0 and _is_hangul_syllable(text[start - 1]):
+        return False, end
+    if end >= len(text) or not _is_hangul_syllable(text[end]):
+        return True, end
+    tail_m = _KO_PARTICLE_TAIL_RE.match(text[end:])
+    if tail_m is not None:
+        return True, end + tail_m.end()
+    return False, end
 
 
 def _is_word_char(ch: str) -> bool:
@@ -514,7 +549,20 @@ class MultiCityGeoResolver:
                 key=lambda s: (-len(s), s),
             )
         )
-        # Precompute street-suffix protection stems (Chinese short city names & ASCII city aliases)
+        # Precompute non-Yunnan ASCII city aliases for `Beijing Shangri-La` / `Shangri-La Beijing` hotel disambiguation
+        self._non_yunnan_ascii_cities: tuple[str, ...] = tuple(
+            sorted(
+                {
+                    norm_key
+                    for norm_key, entries in self._catalog['alias_index'].items()
+                    if norm_key.isascii()
+                    and len(norm_key) >= 4
+                    and self._catalog['cities'].get(entries[0]['city_key'], {}).get('province_adcode') != '530000'
+                },
+                key=lambda s: (-len(s), s),
+            )
+        )
+        # Precompute street-suffix protection stems (Chinese short city names & ALL ASCII city aliases len >= 4)
         self._zh_street_city_stems: tuple[str, ...] = tuple(
             sorted(
                 {
@@ -529,8 +577,8 @@ class MultiCityGeoResolver:
             sorted(
                 {
                     norm_key
-                    for norm_key, entries in self._catalog['alias_index'].items()
-                    if norm_key.isascii() and len(norm_key) >= 4 and int(entries[0]['priority']) <= 10
+                    for norm_key in self._catalog['alias_index'].keys()
+                    if norm_key.isascii() and len(norm_key) >= 4
                 },
                 key=lambda s: (-len(s), s),
             )
@@ -876,7 +924,8 @@ class MultiCityGeoResolver:
                 o_s, o_e = _orig_span(idx, end)
                 hotel_brand_hits.append((o_s, o_e, nfkc[o_s:o_e], forbid))
 
-        # 3b-bis. `<non-Yunnan city>香格里拉` (e.g. `广州香格里拉`, `上海浦东香格里拉`) is the hotel brand, NOT Yunnan Diqing!
+        # 3b-bis. `<non-Yunnan city>香格里拉` & `<non-Yunnan city> Shangri-La` / `Shangri-La <non-Yunnan city>`
+        # are the Shangri-La hotel brand, NOT Yunnan Diqing (`CN_533400`)!
         pos = 0
         while True:
             idx = folded.find('香格里拉', pos)
@@ -889,6 +938,38 @@ class MultiCityGeoResolver:
             prefix_win = folded[max(0, idx - 6):idx]
             if any(prefix_win.endswith(c) or (c in prefix_win and len(prefix_win) - prefix_win.rfind(c) <= len(c) + 2)
                    for c in self._non_yunnan_zh_cities):
+                _mark_masked(idx, end)
+                o_s, o_e = _orig_span(idx, end)
+                hotel_brand_hits.append((o_s, o_e, nfkc[o_s:o_e], ('CN_533400',)))
+
+        pos = 0
+        while True:
+            idx = folded.find('shangri la', pos)
+            if idx < 0:
+                break
+            end = idx + 10
+            pos = idx + 1
+            if _is_masked(idx, end) or not _has_latin_boundary(folded, idx, end):
+                continue
+            pre = folded[max(0, idx - 28):idx].rstrip(' ,')
+            pre_no_dist = re.sub(r'(?:\s+(?:pudong|west|east|south|north|central|downtown|airport|new|old))+$', '', pre)
+            post = folded[end:min(len(folded), end + 28)].lstrip(' ,')
+            post_no_prep = re.sub(r'^(?:in|at)\s+', '', post)
+            adj_non_yunnan = False
+            for stem in self._non_yunnan_ascii_cities:
+                if (pre.endswith(stem) and (len(pre) == len(stem) or not _is_word_char(pre[-len(stem) - 1]))) or (
+                    pre_no_dist.endswith(stem)
+                    and (len(pre_no_dist) == len(stem) or not _is_word_char(pre_no_dist[-len(stem) - 1]))
+                ):
+                    adj_non_yunnan = True
+                    break
+                if (post.startswith(stem) and (len(post) == len(stem) or not _is_word_char(post[len(stem)]))) or (
+                    post_no_prep.startswith(stem)
+                    and (len(post_no_prep) == len(stem) or not _is_word_char(post_no_prep[len(stem)]))
+                ):
+                    adj_non_yunnan = True
+                    break
+            if adj_non_yunnan:
                 _mark_masked(idx, end)
                 o_s, o_e = _orig_span(idx, end)
                 hotel_brand_hits.append((o_s, o_e, nfkc[o_s:o_e], ('CN_533400',)))
@@ -1037,7 +1118,17 @@ class MultiCityGeoResolver:
                     continue
                 if a_fold.isascii() and not _has_latin_boundary(folded, idx, end):
                     continue
-                _mark_masked(idx, end)
+                if not a_fold.isascii() and any('\u0400' <= c <= '\u04ff' for c in a_fold):
+                    if (idx > 0 and '\u0400' <= folded[idx - 1] <= '\u04ff') or (
+                        end < len(folded) and '\u0400' <= folded[end] <= '\u04ff'
+                    ):
+                        continue
+                ko_mask_end = end
+                if any(_is_hangul_syllable(c) for c in a_fold):
+                    ko_ok, ko_mask_end = _has_korean_boundary(folded, idx, end)
+                    if not ko_ok:
+                        continue
+                _mark_masked(idx, ko_mask_end)
                 o_s, o_e = _orig_span(idx, end)
                 role = _role_for_span(o_s, o_e)
                 ck = str(rec['city_key'])
@@ -1098,12 +1189,13 @@ class MultiCityGeoResolver:
                         end < len(folded) and '\u0400' <= folded[end] <= '\u04ff'
                     ):
                         continue
-                _mark_masked(idx, end)
-                # For Korean tokens, also mask attached trailing particle (`베이징이랑`) so residue scan stays clean
-                if any('\uac00' <= c <= '\ud7a3' for c in alias_key):
-                    tail_m = re.match(r'(?:이랑|랑|하고|에서|으로|까지|부터|과|와|로|에|은|는|이|가|을|를|도)', folded[end:])
-                    if tail_m is not None:
-                        _mark_masked(end, end + tail_m.end())
+                # For Korean Hangul aliases, enforce strict left/right syllable boundary (or valid standalone particle)
+                ko_mask_end = end
+                if any(_is_hangul_syllable(c) for c in alias_key):
+                    ko_ok, ko_mask_end = _has_korean_boundary(folded, idx, end)
+                    if not ko_ok:
+                        continue
+                _mark_masked(idx, ko_mask_end)
                 o_s, o_e = _orig_span(idx, end)
                 role = _role_for_span(o_s, o_e)
                 hits.append(
@@ -1195,9 +1287,12 @@ class MultiCityGeoResolver:
             else:
                 positive_hits.append(h)
 
-        # Demote `<city>(大酒店|大饭店|饭店|酒店|宾馆|酒家)` when another distinct city is present
-        # and that city ONLY appears as a hotel-name prefix (e.g. "在上海住北京饭店" -> stays Shanghai!).
-        _hotel_suffix_re = re.compile(r'^(?:大酒店|大饭店|饭店|酒店|宾馆|酒家)')
+        # Demote `<city>(大酒店|大饭店|饭店|酒店|宾馆|酒家)` and `<City> Hotel/Inn/Resort/...` when another distinct city
+        # is present and that city ONLY appears as a hotel-name prefix (e.g. "在上海住北京饭店" / "Shanghai Beijing Hotel").
+        _hotel_suffix_re = re.compile(
+            r'^(?:大酒店|大饭店|饭店|酒店|宾馆|酒家|\s+(?:grand\s+)?(?:hotel|inn|resort|hostel|mansion|suites?)(?![a-z0-9_]))',
+            re.IGNORECASE,
+        )
         non_hotel_city_keys = {
             ck
             for h in positive_hits

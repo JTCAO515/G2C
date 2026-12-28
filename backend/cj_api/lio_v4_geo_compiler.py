@@ -682,7 +682,8 @@ _CURATED_CITY_OVERRIDES: Mapping[str, Mapping[str, Any]] = {
     '370100': {
         'slug': 'jinan',
         'names': {'zh': '济南', 'en': 'Jinan', 'ja': '済南', 'ko': '지난', 'fr': 'Jinan', 'es': 'Jinan', 'ru': 'Цзинань', 'de': 'Jinan'},
-        'aliases': ('济南', '济南市', '濟南', '済南', 'Jinan', 'Tsinan', '지난', 'Цзинань'),
+        # Avoid bare Korean '지난' ("last/past", e.g. "지난 주 베이징") hijacking normal Korean sentences.
+        'aliases': ('济南', '济南市', '濟南', '済南', 'Jinan', 'Tsinan', '지난시', '제남', 'Цзинань'),
         'center': (36.6512, 117.1201),
     },
     '370200': {
@@ -861,7 +862,8 @@ _CURATED_CITY_OVERRIDES: Mapping[str, Mapping[str, Any]] = {
     '532900': {
         'slug': 'dali',
         'names': {'zh': '大理', 'en': 'Dali', 'ja': '大理', 'ko': '다리', 'fr': 'Dali', 'es': 'Dali', 'ru': 'Дали', 'de': 'Dali'},
-        'aliases': ('大理', '大理市', '大理州', '大理白族自治州', 'Dali', 'Tali', '다리시', '다리고성', 'Дали'),
+        # Avoid bare Russian 'Дали' ("they gave", e.g. "Мне дали визу в Пекин") & bare Korean '다리' ("leg/bridge").
+        'aliases': ('大理', '大理市', '大理州', '大理白族自治州', 'Dali', 'Tali', '다리시', '다리고성', 'город Дали', 'Дали Юньнань'),
         'center': (25.6065, 100.2676),
         'bbox': (24.90, 26.75, 98.85, 101.20),
         'core_bbox': (25.58, 25.73, 100.14, 100.28),
@@ -1265,6 +1267,11 @@ _PROTECTED_STREETS: tuple[dict[str, Any], ...] = (
     {'span': '天门山', 'forbid_city_keys': ['CN_429006'], 'likely_city_keys': ['CN_430800']},
     {'span': '日照金山', 'forbid_city_keys': ['CN_371100'], 'likely_city_keys': ['CN_530700', 'CN_533400']},
     {'span': '白城沙滩', 'forbid_city_keys': ['CN_220800'], 'likely_city_keys': ['CN_350200']},
+    {'span': '北海公园', 'forbid_city_keys': ['CN_450500'], 'likely_city_keys': ['CN_110000']},
+    {'span': 'Beihai Park', 'forbid_city_keys': ['CN_450500'], 'likely_city_keys': ['CN_110000']},
+    {'span': '苏州河', 'forbid_city_keys': ['CN_320500'], 'likely_city_keys': ['CN_310000']},
+    {'span': 'Suzhou Creek', 'forbid_city_keys': ['CN_320500'], 'likely_city_keys': ['CN_310000']},
+    {'span': 'Suzhou River', 'forbid_city_keys': ['CN_320500'], 'likely_city_keys': ['CN_310000']},
 )
 
 _PROTECTED_TRANSIT_ROUTES: tuple[str, ...] = (
@@ -1410,12 +1417,24 @@ _PROTECTED_FOOD_DISHES: tuple[dict[str, Any], ...] = (
     {'dish': '遵义羊肉粉', 'forbid_city_keys': ['CN_520300']},
     {'dish': '衡阳鱼粉', 'forbid_city_keys': ['CN_430400']},
     {'dish': '常德牛肉粉', 'forbid_city_keys': ['CN_430700']},
+    {'dish': '普洱茶', 'forbid_city_keys': ['CN_530800']},
+    {'dish': "Pu'er tea", 'forbid_city_keys': ['CN_530800']},
+    {'dish': 'Puer tea', 'forbid_city_keys': ['CN_530800']},
+    {'dish': 'Pu-erh tea', 'forbid_city_keys': ['CN_530800']},
 )
 
 
 def _strip_diacritics(text: str) -> str:
-    decomposed = unicodedata.normalize('NFKD', text)
-    return ''.join(ch for ch in decomposed if unicodedata.category(ch) != 'Mn')
+    """Strip combining diacritics (Mn) while keeping Korean Hangul syllables and Japanese Kana intact."""
+    out: list[str] = []
+    for ch in text:
+        code = ord(ch)
+        if (0xAC00 <= code <= 0xD7A3) or (0x3040 <= code <= 0x30FF):
+            out.append(ch)
+        else:
+            decomposed = unicodedata.normalize('NFKD', ch)
+            out.extend(c for c in decomposed if unicodedata.category(c) != 'Mn')
+    return ''.join(out)
 
 
 def normalize_alias_key(text: str) -> str:

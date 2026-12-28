@@ -3573,6 +3573,15 @@
         "surface": "Гонконге"
       }
     ],
+    "город дали": [
+      {
+        "ascii": false,
+        "city_key": "CN_532900",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "город Дали"
+      }
+    ],
     "гуанчжоу": [
       {
         "ascii": false,
@@ -3600,13 +3609,13 @@
         "surface": "Гуйян"
       }
     ],
-    "дали": [
+    "дали юньнань": [
       {
         "ascii": false,
         "city_key": "CN_532900",
         "priority": 1,
         "require_word_boundary": false,
-        "surface": "Дали"
+        "surface": "Дали Юньнань"
       }
     ],
     "далянь": [
@@ -4203,717 +4212,6 @@
         "surface": "Шэньян"
       }
     ],
-    "계림": [
-      {
-        "ascii": false,
-        "city_key": "CN_450300",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "계림"
-      }
-    ],
-    "곤명": [
-      {
-        "ascii": false,
-        "city_key": "CN_530100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "곤명"
-      }
-    ],
-    "광저우": [
-      {
-        "ascii": false,
-        "city_key": "CN_440100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "광저우"
-      }
-    ],
-    "광주": [
-      {
-        "ascii": false,
-        "city_key": "CN_440100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "광주"
-      }
-    ],
-    "구이린": [
-      {
-        "ascii": false,
-        "city_key": "CN_450300",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "구이린"
-      }
-    ],
-    "구이양": [
-      {
-        "ascii": false,
-        "city_key": "CN_520100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "구이양"
-      }
-    ],
-    "낙양": [
-      {
-        "ascii": false,
-        "city_key": "CN_410300",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "낙양"
-      }
-    ],
-    "난닝": [
-      {
-        "ascii": false,
-        "city_key": "CN_450100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "난닝"
-      }
-    ],
-    "난징": [
-      {
-        "ascii": false,
-        "city_key": "CN_320100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "난징"
-      }
-    ],
-    "난창": [
-      {
-        "ascii": false,
-        "city_key": "CN_360100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "난창"
-      }
-    ],
-    "남경": [
-      {
-        "ascii": false,
-        "city_key": "CN_320100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "남경"
-      }
-    ],
-    "닝보": [
-      {
-        "ascii": false,
-        "city_key": "CN_330200",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "닝보"
-      }
-    ],
-    "다롄": [
-      {
-        "ascii": false,
-        "city_key": "CN_210200",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "다롄"
-      }
-    ],
-    "다리고성": [
-      {
-        "ascii": false,
-        "city_key": "CN_532900",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "다리고성"
-      }
-    ],
-    "다리시": [
-      {
-        "ascii": false,
-        "city_key": "CN_532900",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "다리시"
-      }
-    ],
-    "대련": [
-      {
-        "ascii": false,
-        "city_key": "CN_210200",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "대련"
-      }
-    ],
-    "라싸": [
-      {
-        "ascii": false,
-        "city_key": "CN_540100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "라싸"
-      }
-    ],
-    "란저우": [
-      {
-        "ascii": false,
-        "city_key": "CN_620100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "란저우"
-      }
-    ],
-    "러산": [
-      {
-        "ascii": false,
-        "city_key": "CN_511100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "러산"
-      }
-    ],
-    "뤄양": [
-      {
-        "ascii": false,
-        "city_key": "CN_410300",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "뤄양"
-      }
-    ],
-    "리장": [
-      {
-        "ascii": false,
-        "city_key": "CN_530700",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "리장"
-      }
-    ],
-    "마카오": [
-      {
-        "ascii": false,
-        "city_key": "CN_820000",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "마카오"
-      }
-    ],
-    "베이징": [
-      {
-        "ascii": false,
-        "city_key": "CN_110000",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "베이징"
-      }
-    ],
-    "북경": [
-      {
-        "ascii": false,
-        "city_key": "CN_110000",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "북경"
-      }
-    ],
-    "불산": [
-      {
-        "ascii": false,
-        "city_key": "CN_440600",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "불산"
-      }
-    ],
-    "산터우": [
-      {
-        "ascii": false,
-        "city_key": "CN_440500",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "산터우"
-      }
-    ],
-    "상하이": [
-      {
-        "ascii": false,
-        "city_key": "CN_310000",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "상하이"
-      }
-    ],
-    "상해": [
-      {
-        "ascii": false,
-        "city_key": "CN_310000",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "상해"
-      }
-    ],
-    "샤먼": [
-      {
-        "ascii": false,
-        "city_key": "CN_350200",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "샤먼"
-      }
-    ],
-    "샹시": [
-      {
-        "ascii": false,
-        "city_key": "CN_433100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "샹시"
-      }
-    ],
-    "서안": [
-      {
-        "ascii": false,
-        "city_key": "CN_610100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "서안"
-      }
-    ],
-    "선양": [
-      {
-        "ascii": false,
-        "city_key": "CN_210100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "선양"
-      }
-    ],
-    "선전": [
-      {
-        "ascii": false,
-        "city_key": "CN_440300",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "선전"
-      }
-    ],
-    "성도": [
-      {
-        "ascii": false,
-        "city_key": "CN_510100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "성도"
-      }
-    ],
-    "스자좡": [
-      {
-        "ascii": false,
-        "city_key": "CN_130100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "스자좡"
-      }
-    ],
-    "시닝": [
-      {
-        "ascii": false,
-        "city_key": "CN_630100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "시닝"
-      }
-    ],
-    "시안": [
-      {
-        "ascii": false,
-        "city_key": "CN_610100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "시안"
-      }
-    ],
-    "심양": [
-      {
-        "ascii": false,
-        "city_key": "CN_210100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "심양"
-      }
-    ],
-    "심천": [
-      {
-        "ascii": false,
-        "city_key": "CN_440300",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "심천"
-      }
-    ],
-    "싼야": [
-      {
-        "ascii": false,
-        "city_key": "CN_460200",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "싼야"
-      }
-    ],
-    "쑤저우": [
-      {
-        "ascii": false,
-        "city_key": "CN_320500",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "쑤저우"
-      }
-    ],
-    "여강": [
-      {
-        "ascii": false,
-        "city_key": "CN_530700",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "여강"
-      }
-    ],
-    "우루무치": [
-      {
-        "ascii": false,
-        "city_key": "CN_650100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "우루무치"
-      }
-    ],
-    "우시": [
-      {
-        "ascii": false,
-        "city_key": "CN_320200",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "우시"
-      }
-    ],
-    "우한": [
-      {
-        "ascii": false,
-        "city_key": "CN_420100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "우한"
-      }
-    ],
-    "인촨": [
-      {
-        "ascii": false,
-        "city_key": "CN_640100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "인촨"
-      }
-    ],
-    "자싱": [
-      {
-        "ascii": false,
-        "city_key": "CN_330400",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "자싱"
-      }
-    ],
-    "장가계": [
-      {
-        "ascii": false,
-        "city_key": "CN_430800",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "장가계"
-      }
-    ],
-    "장자제": [
-      {
-        "ascii": false,
-        "city_key": "CN_430800",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "장자제"
-      }
-    ],
-    "장저우": [
-      {
-        "ascii": false,
-        "city_key": "CN_350600",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "장저우"
-      }
-    ],
-    "정저우": [
-      {
-        "ascii": false,
-        "city_key": "CN_410100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "정저우"
-      }
-    ],
-    "제양": [
-      {
-        "ascii": false,
-        "city_key": "CN_445200",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "제양"
-      }
-    ],
-    "주하이": [
-      {
-        "ascii": false,
-        "city_key": "CN_440400",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "주하이"
-      }
-    ],
-    "중경": [
-      {
-        "ascii": false,
-        "city_key": "CN_500000",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "중경"
-      }
-    ],
-    "지난": [
-      {
-        "ascii": false,
-        "city_key": "CN_370100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "지난"
-      }
-    ],
-    "진중": [
-      {
-        "ascii": false,
-        "city_key": "CN_140700",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "진중"
-      }
-    ],
-    "차오저우": [
-      {
-        "ascii": false,
-        "city_key": "CN_445100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "차오저우"
-      }
-    ],
-    "창사": [
-      {
-        "ascii": false,
-        "city_key": "CN_430100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "창사"
-      }
-    ],
-    "창춘": [
-      {
-        "ascii": false,
-        "city_key": "CN_220100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "창춘"
-      }
-    ],
-    "천진": [
-      {
-        "ascii": false,
-        "city_key": "CN_120000",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "천진"
-      }
-    ],
-    "청도": [
-      {
-        "ascii": false,
-        "city_key": "CN_370200",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "청도"
-      }
-    ],
-    "청두": [
-      {
-        "ascii": false,
-        "city_key": "CN_510100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "청두"
-      }
-    ],
-    "충칭": [
-      {
-        "ascii": false,
-        "city_key": "CN_500000",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "충칭"
-      }
-    ],
-    "취안저우": [
-      {
-        "ascii": false,
-        "city_key": "CN_350500",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "취안저우"
-      }
-    ],
-    "칭다오": [
-      {
-        "ascii": false,
-        "city_key": "CN_370200",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "칭다오"
-      }
-    ],
-    "카이펑": [
-      {
-        "ascii": false,
-        "city_key": "CN_410200",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "카이펑"
-      }
-    ],
-    "쿤밍": [
-      {
-        "ascii": false,
-        "city_key": "CN_530100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "쿤밍"
-      }
-    ],
-    "타이위안": [
-      {
-        "ascii": false,
-        "city_key": "CN_140100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "타이위안"
-      }
-    ],
-    "톈진": [
-      {
-        "ascii": false,
-        "city_key": "CN_120000",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "톈진"
-      }
-    ],
-    "포산": [
-      {
-        "ascii": false,
-        "city_key": "CN_440600",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "포산"
-      }
-    ],
-    "푸저우": [
-      {
-        "ascii": false,
-        "city_key": "CN_350100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "푸저우"
-      }
-    ],
-    "하얼빈": [
-      {
-        "ascii": false,
-        "city_key": "CN_230100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "하얼빈"
-      }
-    ],
-    "하이커우": [
-      {
-        "ascii": false,
-        "city_key": "CN_460100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "하이커우"
-      }
-    ],
-    "항저우": [
-      {
-        "ascii": false,
-        "city_key": "CN_330100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "항저우"
-      }
-    ],
-    "항주": [
-      {
-        "ascii": false,
-        "city_key": "CN_330100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "항주"
-      }
-    ],
-    "허페이": [
-      {
-        "ascii": false,
-        "city_key": "CN_340100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "허페이"
-      }
-    ],
-    "홍콩": [
-      {
-        "ascii": false,
-        "city_key": "CN_810000",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "홍콩"
-      }
-    ],
-    "황산": [
-      {
-        "ascii": false,
-        "city_key": "CN_341000",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "황산"
-      }
-    ],
-    "후허하오터": [
-      {
-        "ascii": false,
-        "city_key": "CN_150100",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "후허하오터"
-      }
-    ],
     "アモイ": [
       {
         "ascii": false,
@@ -4950,7 +4248,7 @@
         "surface": "シンセン"
       }
     ],
-    "ハルヒン": [
+    "ハルビン": [
       {
         "ascii": false,
         "city_key": "CN_230100",
@@ -4968,7 +4266,7 @@
         "surface": "フフホト"
       }
     ],
-    "ヘキン": [
+    "ペキン": [
       {
         "ascii": false,
         "city_key": "CN_110000",
@@ -11969,9 +11267,729 @@
         "require_word_boundary": false,
         "surface": "龙岩市"
       }
+    ],
+    "계림": [
+      {
+        "ascii": false,
+        "city_key": "CN_450300",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "계림"
+      }
+    ],
+    "곤명": [
+      {
+        "ascii": false,
+        "city_key": "CN_530100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "곤명"
+      }
+    ],
+    "광저우": [
+      {
+        "ascii": false,
+        "city_key": "CN_440100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "광저우"
+      }
+    ],
+    "광주": [
+      {
+        "ascii": false,
+        "city_key": "CN_440100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "광주"
+      }
+    ],
+    "구이린": [
+      {
+        "ascii": false,
+        "city_key": "CN_450300",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "구이린"
+      }
+    ],
+    "구이양": [
+      {
+        "ascii": false,
+        "city_key": "CN_520100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "구이양"
+      }
+    ],
+    "낙양": [
+      {
+        "ascii": false,
+        "city_key": "CN_410300",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "낙양"
+      }
+    ],
+    "난닝": [
+      {
+        "ascii": false,
+        "city_key": "CN_450100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "난닝"
+      }
+    ],
+    "난징": [
+      {
+        "ascii": false,
+        "city_key": "CN_320100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "난징"
+      }
+    ],
+    "난창": [
+      {
+        "ascii": false,
+        "city_key": "CN_360100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "난창"
+      }
+    ],
+    "남경": [
+      {
+        "ascii": false,
+        "city_key": "CN_320100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "남경"
+      }
+    ],
+    "닝보": [
+      {
+        "ascii": false,
+        "city_key": "CN_330200",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "닝보"
+      }
+    ],
+    "다롄": [
+      {
+        "ascii": false,
+        "city_key": "CN_210200",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "다롄"
+      }
+    ],
+    "다리고성": [
+      {
+        "ascii": false,
+        "city_key": "CN_532900",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "다리고성"
+      }
+    ],
+    "다리시": [
+      {
+        "ascii": false,
+        "city_key": "CN_532900",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "다리시"
+      }
+    ],
+    "대련": [
+      {
+        "ascii": false,
+        "city_key": "CN_210200",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "대련"
+      }
+    ],
+    "라싸": [
+      {
+        "ascii": false,
+        "city_key": "CN_540100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "라싸"
+      }
+    ],
+    "란저우": [
+      {
+        "ascii": false,
+        "city_key": "CN_620100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "란저우"
+      }
+    ],
+    "러산": [
+      {
+        "ascii": false,
+        "city_key": "CN_511100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "러산"
+      }
+    ],
+    "뤄양": [
+      {
+        "ascii": false,
+        "city_key": "CN_410300",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "뤄양"
+      }
+    ],
+    "리장": [
+      {
+        "ascii": false,
+        "city_key": "CN_530700",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "리장"
+      }
+    ],
+    "마카오": [
+      {
+        "ascii": false,
+        "city_key": "CN_820000",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "마카오"
+      }
+    ],
+    "베이징": [
+      {
+        "ascii": false,
+        "city_key": "CN_110000",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "베이징"
+      }
+    ],
+    "북경": [
+      {
+        "ascii": false,
+        "city_key": "CN_110000",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "북경"
+      }
+    ],
+    "불산": [
+      {
+        "ascii": false,
+        "city_key": "CN_440600",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "불산"
+      }
+    ],
+    "산터우": [
+      {
+        "ascii": false,
+        "city_key": "CN_440500",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "산터우"
+      }
+    ],
+    "상하이": [
+      {
+        "ascii": false,
+        "city_key": "CN_310000",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "상하이"
+      }
+    ],
+    "상해": [
+      {
+        "ascii": false,
+        "city_key": "CN_310000",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "상해"
+      }
+    ],
+    "샤먼": [
+      {
+        "ascii": false,
+        "city_key": "CN_350200",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "샤먼"
+      }
+    ],
+    "샹시": [
+      {
+        "ascii": false,
+        "city_key": "CN_433100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "샹시"
+      }
+    ],
+    "서안": [
+      {
+        "ascii": false,
+        "city_key": "CN_610100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "서안"
+      }
+    ],
+    "선양": [
+      {
+        "ascii": false,
+        "city_key": "CN_210100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "선양"
+      }
+    ],
+    "선전": [
+      {
+        "ascii": false,
+        "city_key": "CN_440300",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "선전"
+      }
+    ],
+    "성도": [
+      {
+        "ascii": false,
+        "city_key": "CN_510100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "성도"
+      }
+    ],
+    "스자좡": [
+      {
+        "ascii": false,
+        "city_key": "CN_130100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "스자좡"
+      }
+    ],
+    "시닝": [
+      {
+        "ascii": false,
+        "city_key": "CN_630100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "시닝"
+      }
+    ],
+    "시안": [
+      {
+        "ascii": false,
+        "city_key": "CN_610100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "시안"
+      }
+    ],
+    "심양": [
+      {
+        "ascii": false,
+        "city_key": "CN_210100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "심양"
+      }
+    ],
+    "심천": [
+      {
+        "ascii": false,
+        "city_key": "CN_440300",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "심천"
+      }
+    ],
+    "싼야": [
+      {
+        "ascii": false,
+        "city_key": "CN_460200",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "싼야"
+      }
+    ],
+    "쑤저우": [
+      {
+        "ascii": false,
+        "city_key": "CN_320500",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "쑤저우"
+      }
+    ],
+    "여강": [
+      {
+        "ascii": false,
+        "city_key": "CN_530700",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "여강"
+      }
+    ],
+    "우루무치": [
+      {
+        "ascii": false,
+        "city_key": "CN_650100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "우루무치"
+      }
+    ],
+    "우시": [
+      {
+        "ascii": false,
+        "city_key": "CN_320200",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "우시"
+      }
+    ],
+    "우한": [
+      {
+        "ascii": false,
+        "city_key": "CN_420100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "우한"
+      }
+    ],
+    "인촨": [
+      {
+        "ascii": false,
+        "city_key": "CN_640100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "인촨"
+      }
+    ],
+    "자싱": [
+      {
+        "ascii": false,
+        "city_key": "CN_330400",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "자싱"
+      }
+    ],
+    "장가계": [
+      {
+        "ascii": false,
+        "city_key": "CN_430800",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "장가계"
+      }
+    ],
+    "장자제": [
+      {
+        "ascii": false,
+        "city_key": "CN_430800",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "장자제"
+      }
+    ],
+    "장저우": [
+      {
+        "ascii": false,
+        "city_key": "CN_350600",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "장저우"
+      }
+    ],
+    "정저우": [
+      {
+        "ascii": false,
+        "city_key": "CN_410100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "정저우"
+      }
+    ],
+    "제남": [
+      {
+        "ascii": false,
+        "city_key": "CN_370100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "제남"
+      }
+    ],
+    "제양": [
+      {
+        "ascii": false,
+        "city_key": "CN_445200",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "제양"
+      }
+    ],
+    "주하이": [
+      {
+        "ascii": false,
+        "city_key": "CN_440400",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "주하이"
+      }
+    ],
+    "중경": [
+      {
+        "ascii": false,
+        "city_key": "CN_500000",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "중경"
+      }
+    ],
+    "지난시": [
+      {
+        "ascii": false,
+        "city_key": "CN_370100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "지난시"
+      }
+    ],
+    "진중": [
+      {
+        "ascii": false,
+        "city_key": "CN_140700",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "진중"
+      }
+    ],
+    "차오저우": [
+      {
+        "ascii": false,
+        "city_key": "CN_445100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "차오저우"
+      }
+    ],
+    "창사": [
+      {
+        "ascii": false,
+        "city_key": "CN_430100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "창사"
+      }
+    ],
+    "창춘": [
+      {
+        "ascii": false,
+        "city_key": "CN_220100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "창춘"
+      }
+    ],
+    "천진": [
+      {
+        "ascii": false,
+        "city_key": "CN_120000",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "천진"
+      }
+    ],
+    "청도": [
+      {
+        "ascii": false,
+        "city_key": "CN_370200",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "청도"
+      }
+    ],
+    "청두": [
+      {
+        "ascii": false,
+        "city_key": "CN_510100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "청두"
+      }
+    ],
+    "충칭": [
+      {
+        "ascii": false,
+        "city_key": "CN_500000",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "충칭"
+      }
+    ],
+    "취안저우": [
+      {
+        "ascii": false,
+        "city_key": "CN_350500",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "취안저우"
+      }
+    ],
+    "칭다오": [
+      {
+        "ascii": false,
+        "city_key": "CN_370200",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "칭다오"
+      }
+    ],
+    "카이펑": [
+      {
+        "ascii": false,
+        "city_key": "CN_410200",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "카이펑"
+      }
+    ],
+    "쿤밍": [
+      {
+        "ascii": false,
+        "city_key": "CN_530100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "쿤밍"
+      }
+    ],
+    "타이위안": [
+      {
+        "ascii": false,
+        "city_key": "CN_140100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "타이위안"
+      }
+    ],
+    "톈진": [
+      {
+        "ascii": false,
+        "city_key": "CN_120000",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "톈진"
+      }
+    ],
+    "포산": [
+      {
+        "ascii": false,
+        "city_key": "CN_440600",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "포산"
+      }
+    ],
+    "푸저우": [
+      {
+        "ascii": false,
+        "city_key": "CN_350100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "푸저우"
+      }
+    ],
+    "하얼빈": [
+      {
+        "ascii": false,
+        "city_key": "CN_230100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "하얼빈"
+      }
+    ],
+    "하이커우": [
+      {
+        "ascii": false,
+        "city_key": "CN_460100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "하이커우"
+      }
+    ],
+    "항저우": [
+      {
+        "ascii": false,
+        "city_key": "CN_330100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "항저우"
+      }
+    ],
+    "항주": [
+      {
+        "ascii": false,
+        "city_key": "CN_330100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "항주"
+      }
+    ],
+    "허페이": [
+      {
+        "ascii": false,
+        "city_key": "CN_340100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "허페이"
+      }
+    ],
+    "홍콩": [
+      {
+        "ascii": false,
+        "city_key": "CN_810000",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "홍콩"
+      }
+    ],
+    "황산": [
+      {
+        "ascii": false,
+        "city_key": "CN_341000",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "황산"
+      }
+    ],
+    "후허하오터": [
+      {
+        "ascii": false,
+        "city_key": "CN_150100",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "후허하오터"
+      }
     ]
   },
-  "catalog_version": "gbt2260.v1+ac46045038e0d6e1",
+  "catalog_version": "gbt2260.v1+aa9c0d32de6765d7",
   "cities": {
     "CN_110000": {
       "adcode": "110000",
@@ -23752,6 +23770,30 @@
       "forbid_city_keys": [
         "CN_430700"
       ]
+    },
+    {
+      "dish": "普洱茶",
+      "forbid_city_keys": [
+        "CN_530800"
+      ]
+    },
+    {
+      "dish": "Pu'er tea",
+      "forbid_city_keys": [
+        "CN_530800"
+      ]
+    },
+    {
+      "dish": "Puer tea",
+      "forbid_city_keys": [
+        "CN_530800"
+      ]
+    },
+    {
+      "dish": "Pu-erh tea",
+      "forbid_city_keys": [
+        "CN_530800"
+      ]
     }
   ],
   "protected_hotel_brands": [
@@ -24399,6 +24441,51 @@
         "CN_350200"
       ],
       "span": "白城沙滩"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_450500"
+      ],
+      "likely_city_keys": [
+        "CN_110000"
+      ],
+      "span": "北海公园"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_450500"
+      ],
+      "likely_city_keys": [
+        "CN_110000"
+      ],
+      "span": "Beihai Park"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_320500"
+      ],
+      "likely_city_keys": [
+        "CN_310000"
+      ],
+      "span": "苏州河"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_320500"
+      ],
+      "likely_city_keys": [
+        "CN_310000"
+      ],
+      "span": "Suzhou Creek"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_320500"
+      ],
+      "likely_city_keys": [
+        "CN_310000"
+      ],
+      "span": "Suzhou River"
     }
   ],
   "protected_transit_routes": [
@@ -25070,7 +25157,7 @@
   ],
   "schema_version": "g2c-gbt2260-geo-catalog.v1",
   "stats": {
-    "alias_key_count": 1330,
+    "alias_key_count": 1332,
     "city_count": 372,
     "homonym_count": 6,
     "province_count": 34,

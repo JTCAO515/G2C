@@ -57,7 +57,6 @@ _HOTEL_SUFFIX_RE = re.compile(
 _PAREN_BRANCH_RE = re.compile(r'\s*[（(][^）)]*[）)]\s*$')
 _PUNCT_SPACE_RE = re.compile(r'[\s\-_.,，。、()（）/\\]+')
 _CITY_KEY_RE = re.compile(r'^CN_[0-9]{6}$')
-_ISO_DATE_TAIL_RE = re.compile(r':\d{4}-\d{2}-\d{2}$')
 _CITY_NAME_TRAILING_SUFFIX_RE = re.compile(
     r'(?i)(?:,\s*(?:p\.?r\.?c\.?|china|mainland\s+china)|\s+(?:p\.?r\.?c\.?|china|municipality|city|prefecture|sar|shi))$'
 )
@@ -264,12 +263,18 @@ def _hotels_similar(name_a: str | None, name_b: str | None) -> bool:
     if norm_a == norm_b:
         return True
     # Detect same-brand Chinese / international chain hotel branches differing only in parenthetical branch suffix
-    # (e.g. "全季酒店(上海南京东路店)" vs "全季酒店(上海人民广场店)" or "Hilton Hotel (Pudong)" vs "Hilton Hotel (Hongqiao)").
-    if name_a and name_b and (_PAREN_BRANCH_RE.search(name_a) or _PAREN_BRANCH_RE.search(name_b)):
+    # (e.g. "全季酒店(上海南京东路店)" vs "全季酒店(上海人民广场店)" or "Hilton Hotel (Pudong)" vs "Hilton Hotel (Hongqiao)"),
+    # while rejecting distinct brands that merely share a long parenthetical district/location suffix!
+    has_paren_a = bool(name_a and _PAREN_BRANCH_RE.search(name_a))
+    has_paren_b = bool(name_b and _PAREN_BRANCH_RE.search(name_b))
+    if name_a and name_b and (has_paren_a or has_paren_b):
         brand_a = _norm_hotel_core(_PAREN_BRANCH_RE.sub('', name_a))
         brand_b = _norm_hotel_core(_PAREN_BRANCH_RE.sub('', name_b))
         if len(brand_a) >= 2 and brand_a == brand_b:
             return True
+        if has_paren_a and has_paren_b and brand_a and brand_b and brand_a != brand_b:
+            if SequenceMatcher(None, brand_a, brand_b).ratio() < 0.72:
+                return False
     core_a = _norm_hotel_core(name_a)
     core_b = _norm_hotel_core(name_b)
     if not core_a or not core_b:
@@ -324,7 +329,7 @@ def _get_sub_anchor_city_index() -> dict[str, str]:
         ck = str(entry.get('city_key') or '').strip().upper()
         if not _CITY_KEY_RE.fullmatch(ck):
             continue
-        names = [entry.get('name_zh'), *(entry.get('aliases') or ())]
+        names = [entry.get('anchor'), *(entry.get('aliases') or ())]
         for alias in names:
             if not isinstance(alias, str) or not alias.strip():
                 continue
@@ -819,8 +824,13 @@ def _check_rule_1_flight_delays_and_midnight(trip_events: Sequence[GraphEvent]) 
     for inst_key, cancelled_flt, group in cancelled_flight_groups:
         group_event_ids = {e.event_id for e in group}
         group_flight_numbers = {_norm_text(e.flight_number) for e in group if e.flight_number}
-        ref_scheds = [e.scheduled_arrival_at for e in group if e.scheduled_arrival_at is not None]
-        ref_sched = ref_scheds[-1] if ref_scheds else None
+        ref_sched = cancelled_flt.scheduled_arrival_at
+        if ref_sched is None:
+            dated_members = sorted(
+                (e for e in group if e.scheduled_arrival_at is not None),
+                key=lambda e: (e.revision, e.event_id),
+            )
+            ref_sched = dated_members[-1].scheduled_arrival_at if dated_members else None
         flt_city = next((_event_city_token(e) for e in (cancelled_flt, *group) if _event_city_token(e) is not None), None)
 
         for trf in transfers:

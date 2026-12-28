@@ -446,7 +446,36 @@ class CurrencyDisambiguationAndBindingTests(unittest.TestCase):
         )
         self.assertEqual((followup_cad[0].inferred_currency, followup_cad[0].confidence), ('CAD', 'explicit'))
 
-        # 7. Non-currency messages return None (zero context perturbation)
+        # 7. R1 P1-2 regressions:
+        #    (a) Word-attached '$' / '¥' MUST NOT steal trailing letter as currency prefix (costs$65 != SGD, extra$65 != AUD, basic$65 != CAD)
+        for glued in ('It costs$65 per night.', 'Pay extra$65 for breakfast.', 'The basic$65 room works.'):
+            with self.subTest(glued=glued):
+                got = currency_tools.disambiguate_currency_mentions(glued, locale='en')
+                self.assertEqual(len(got), 1, got)
+                self.assertEqual((got[0].symbol, got[0].amount, got[0].confidence, got[0].reason),
+                                 ('$', '65', 'ambiguous', 'bare_dollar_ambiguous'))
+        glued_yen = currency_tools.disambiguate_currency_mentions('It cost¥500 in Tokyo.', locale='en')
+        self.assertEqual((glued_yen[0].symbol, glued_yen[0].inferred_currency, glued_yen[0].confidence), ('¥', 'JPY', 'likely'))
+
+        #    (b) CJK suffixes immediately after ¥ without word boundary (e.g. "¥5000人民元ですか？", "¥5000元够吗") -> explicit CNY
+        for cny_cjk in ('¥5000人民元ですか？', '¥5000元够吗', '¥500人民币'):
+            with self.subTest(cny_cjk=cny_cjk):
+                got = currency_tools.disambiguate_currency_mentions(cny_cjk, locale='ja')
+                self.assertEqual((got[0].inferred_currency, got[0].confidence), ('CNY', 'explicit'))
+        jpy_cjk = currency_tools.disambiguate_currency_mentions('¥5000日本円ですか？', locale='zh')
+        self.assertEqual((jpy_cjk[0].inferred_currency, jpy_cjk[0].confidence), ('JPY', 'explicit'))
+
+        #    (c) History-inferred dollar currency (Sydney -> likely AUD) preserved in currency_disambiguation_note()
+        sydney_hist = ('I am flying from Sydney to Beijing next week.',)
+        sydney_mentions = currency_tools.disambiguate_currency_mentions('My budget is around $65 a night.', locale='en', history=sydney_hist)
+        self.assertEqual((sydney_mentions[0].inferred_currency, sydney_mentions[0].confidence), ('AUD', 'likely'))
+        sydney_note = currency_tools.currency_disambiguation_note('My budget is around $65 a night.', locale='en', history=sydney_hist)
+        self.assertIsNotNone(sydney_note)
+        self.assertIn('likely means AUD', sydney_note)
+        self.assertNotIn('Sydney', sydney_note)
+        self.assertNotIn('65', sydney_note)
+
+        # 8. Non-currency messages return None (zero context perturbation)
         self.assertIsNone(currency_tools.currency_disambiguation_note('How do I get to the Bund?', locale='en'))
 
     def test_sourced_check_catches_unsourced_foreign_currency_amounts(self):
@@ -463,10 +492,20 @@ class CurrencyDisambiguationAndBindingTests(unittest.TestCase):
             'Expect to pay 65 AUD per night.',
             'Dinner costs 5,000 JPY.',
             'It is about €90.',
+            'Admission is £50 or 50 British pounds.',
+            'Tickets are 50000 KRW or 50000 South Korean won.',
         ):
             with self.subTest(draft=unsourced_draft):
                 problems = checks.sourced(Draft(unsourced_draft), req, state, route, ())
                 self.assertTrue(any(p.code == 'unsourced_fact' for p in problems), problems)
+
+        # R1 P1-3: non-currency weight 'pounds' and verb 'won' MUST NOT be flagged as money
+        for non_money_draft in (
+            'The carry-on luggage limit is 20 pounds.',
+            'China won 51 gold medals at the Games.',
+        ):
+            with self.subTest(non_money=non_money_draft):
+                self.assertEqual(checks.sourced(Draft(non_money_draft), req, state, route, ()), ())
 
         # Sourced amount from traveler message passes cleanly
         req_with_amt = TurnRequest('r', 'acct', 'm', 'My budget is $65 AUD per night.', 'en', date(2026, 12, 28))

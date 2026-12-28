@@ -221,12 +221,12 @@ def rate_window(now):
 
 _KANA_RE = re.compile(r'[\u3040-\u309f\u30a0-\u30ff]')
 _YEN_MENTION_RE = re.compile(
-    r'(?P<prefix>JP|CN|RMB|CNY|JPY)?\s*(?P<sym>[¥￥])\s*(?P<amount>\d+(?:,\d{3})*(?:\.\d+)?)'
-    r'(?:\s*(?P<suffix>JPY|CNY|RMB|円|日本円|日元|日币|人民元|人民币|元|块|yuan|yen)\b)?',
+    r'(?:(?<![A-Za-z])(?P<prefix>JP|CN|RMB|CNY|JPY)\s*)?(?P<sym>[¥￥])\s*(?P<amount>\d+(?:,\d{3})*(?:\.\d+)?)'
+    r'(?:\s*(?P<suffix>(?:JPY|CNY|RMB|yuan|yen)\b|日本円|人民元|人民币|日元|日币|円|元|块))?',
     re.I,
 )
 _DOLLAR_MENTION_RE = re.compile(
-    r'(?P<prefix>US|AU|CA|SG|HK|NZ|[ACSU])?(?P<sym>\$)\s*(?P<amount>\d+(?:,\d{3})*(?:\.\d+)?)'
+    r'(?:(?<![A-Za-z])(?P<prefix>US|AU|CA|SG|HK|NZ|[ACSU]))?(?P<sym>\$)\s*(?P<amount>\d+(?:,\d{3})*(?:\.\d+)?)'
     r'(?:\s*(?P<suffix>USD|AUD|CAD|SGD|HKD|NZD)\b)?',
     re.I,
 )
@@ -408,6 +408,13 @@ def currency_disambiguation_note(
                 f'Currency disambiguation ($): the traveler specified {top.inferred_currency}. '
                 f'Recompute purchasing power in {top.inferred_currency} using `convert_currency` (if available) '
                 'and do not force the traveler to convert into CNY first.'
+            )
+        elif top.confidence == 'likely' and top.inferred_currency:
+            notes.append(
+                f'Currency disambiguation ($): from earlier conversation context, bare `$` likely means {top.inferred_currency} '
+                '(not necessarily USD). State clearly that you are treating it as '
+                f'{top.inferred_currency} (and invite correction if another dollar currency was meant), '
+                'and use `convert_currency` (if available) rather than guessing rates or demanding a CNY budget ceiling.'
             )
         else:
             notes.append(
