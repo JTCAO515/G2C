@@ -2,6 +2,23 @@
 
 Pure stdlib implementation (no third-party YAML dependency) so it imports cleanly in minimal
 production images without adding dependencies.
+
+S01 connection budget invariant:
+  total_db_connections =
+      (api_processes + 1) * api_pool_size   # steady API + 1 SIGHUP rolling-reload overlap child
+    + worker_pool_size                       # worker bounded runtime pool
+    + worker_scope_concurrency               # dedicated out-of-pool worker_lease advisory-lock sessions
+    + 1                                      # dedicated LISTEN/NOTIFY session
+    + signin_worker_connections              # cj_signin_worker formal sign-in & roster lookups
+    + trace_connections                      # cj_trace background writer / hourly purger
+    + ops_connection_reserve                 # operator / backup / migration headroom
+
+Hot-switch separation invariant:
+  Compose profile overlays ONLY declare `hot_switches.STRUCTURAL` keys on api/worker plus
+  `CJ_HK_PG_PROFILE` on postgres. Hot switches (`CJ_MESSAGE_DELIVERY_NOTIFY`,
+  `CJ_WORKER_DELIVERY_NOTIFY`, `CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF`, `CJ_WORKER_DB_SESSION_REUSE`,
+  `CJ_WORKER_IDLE_BACKOFF_SECONDS`) belong solely in `/srv/g2c-beta/switches/switches.env`
+  when `CJ_HOT_SWITCHES=1` so startup never fails with `hot_switch_also_set_outside_switches_file`.
 """
 from __future__ import annotations
 
@@ -11,11 +28,16 @@ import json
 import os
 from pathlib import Path
 import re
-import sys
+
+from . import hot_switches
 
 HK_DIR = Path(__file__).resolve().parent
 PG_PROFILE_ENV = 'CJ_HK_PG_PROFILE'
 _MEM_RE = re.compile(r'^([1-9][0-9]*)([mgMG])$')
+
+SIGNIN_WORKER_CONNECTIONS: int = 2
+TRACE_CONNECTIONS: int = 1
+LISTEN_CONNECTIONS: int = 1
 
 
 @dataclass(frozen=True)
@@ -47,6 +69,7 @@ class ResourceProfile:
     host_ram_mb: int
     compose_overlay: str
     postgres: ServiceBudget
+    postgres_shm_size_mb: int
     api: ServiceBudget
     worker: ServiceBudget
     caddy: ServiceBudget
@@ -57,6 +80,8 @@ class ResourceProfile:
     worker_scope_concurrency: int
     ops_connection_reserve: int
     session_reuse_peak_connections: int = 2
+    signin_worker_connections: int = SIGNIN_WORKER_CONNECTIONS
+    trace_connections: int = TRACE_CONNECTIONS
 
     @property
     def total_container_mem_mb(self) -> int:
@@ -64,12 +89,43 @@ class ResourceProfile:
 
     @property
     def total_db_connections(self) -> int:
-        # api_processes * api_pool + worker_pool + 1 dedicated LISTEN session + operator/backup reserve
-        return (self.api_processes * self.api_pool_size) + self.worker_pool_size + 1 + self.ops_connection_reserve
+        return compute_s01_db_connections(
+            api_processes=self.api_processes,
+            api_pool_size=self.api_pool_size,
+            worker_pool_size=self.worker_pool_size,
+            worker_scope_concurrency=self.worker_scope_concurrency,
+            ops_connection_reserve=self.ops_connection_reserve,
+            signin_worker_connections=self.signin_worker_connections,
+            trace_connections=self.trace_connections,
+        )
 
     @property
     def effective_worker_concurrency(self) -> int:
         return max(1, min(self.worker_scope_concurrency, self.worker_pool_size // self.session_reuse_peak_connections))
+
+
+def compute_s01_db_connections(
+    *,
+    api_processes: int,
+    api_pool_size: int,
+    worker_pool_size: int,
+    worker_scope_concurrency: int,
+    ops_connection_reserve: int,
+    signin_worker_connections: int = SIGNIN_WORKER_CONNECTIONS,
+    trace_connections: int = TRACE_CONNECTIONS,
+) -> int:
+    """Compute S01 worst-case physical PG17 connection budget including rolling reload & dedicated leases."""
+    api_with_rolling_overlap = (api_processes + 1) * api_pool_size
+    dedicated_worker_leases = worker_scope_concurrency
+    return (
+        api_with_rolling_overlap
+        + worker_pool_size
+        + dedicated_worker_leases
+        + LISTEN_CONNECTIONS
+        + signin_worker_connections
+        + trace_connections
+        + ops_connection_reserve
+    )
 
 
 PROFILES: dict[str, ResourceProfile] = {
@@ -79,6 +135,7 @@ PROFILES: dict[str, ResourceProfile] = {
         host_ram_mb=8192,
         compose_overlay='compose.profile-2c8g.yaml',
         postgres=ServiceBudget(mem_mb=1536, cpus=1.0),
+        postgres_shm_size_mb=512,
         api=ServiceBudget(mem_mb=1024, cpus=0.75),
         worker=ServiceBudget(mem_mb=1536, cpus=1.0),
         caddy=ServiceBudget(mem_mb=192, cpus=0.25),
@@ -95,10 +152,12 @@ PROFILES: dict[str, ResourceProfile] = {
         host_ram_mb=16384,
         compose_overlay='compose.profile-4c16g.yaml',
         postgres=ServiceBudget(mem_mb=4096, cpus=2.0),
+        postgres_shm_size_mb=1536,
         api=ServiceBudget(mem_mb=2048, cpus=1.5),
         worker=ServiceBudget(mem_mb=2048, cpus=2.0),
         caddy=ServiceBudget(mem_mb=256, cpus=0.5),
-        pg=PgTuning(max_connections=250, shared_buffers_mb=2048, effective_cache_size_mb=6144, work_mem_mb=8),
+        # shared_buffers=1024MB is strictly <= 25% of 4096MB container RAM (OOM guard); shm_size=1536MB.
+        pg=PgTuning(max_connections=250, shared_buffers_mb=1024, effective_cache_size_mb=3072, work_mem_mb=8),
         api_processes=2,
         api_pool_size=16,
         worker_pool_size=64,
@@ -112,6 +171,22 @@ def get_profile(name: str) -> ResourceProfile:
     if type(name) is not str or name not in PROFILES:
         raise ValueError(f'unknown_hk_resource_profile expected={sorted(PROFILES)}')
     return PROFILES[name]
+
+
+def recommended_hot_switches(profile_name: str) -> dict[str, str]:
+    """Return validated companion switches for `/srv/g2c-beta/switches/switches.env` (never compose env)."""
+    get_profile(profile_name)
+    switches = {
+        'CJ_MESSAGE_DELIVERY_NOTIFY': '1',
+        'CJ_WORKER_DELIVERY_NOTIFY': '1',
+        'CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF': '1',
+        'CJ_WORKER_DB_SESSION_REUSE': '1',
+        'CJ_WORKER_IDLE_BACKOFF_SECONDS': '5',
+    }
+    for name, value in switches.items():
+        if name not in hot_switches.KNOWN or not hot_switches.valid_value(name, value):
+            raise ValueError(f'invalid_recommended_hot_switch:{name}')
+    return switches
 
 
 def active_pg_tuning_args(environ=None) -> tuple[str, ...]:
@@ -180,7 +255,8 @@ def validate_profile_overlay(profile_name: str, *, hk_dir: Path = HK_DIR) -> dic
     overlay_path = hk_dir / profile.compose_overlay
     if not overlay_path.is_file():
         raise FileNotFoundError(f'missing resource profile overlay: {overlay_path}')
-    parsed = parse_overlay_services(overlay_path.read_text(encoding='utf-8'))
+    raw_text = overlay_path.read_text(encoding='utf-8')
+    parsed = parse_overlay_services(raw_text)
     expected_services = {
         'postgres': profile.postgres,
         'api': profile.api,
@@ -191,7 +267,6 @@ def validate_profile_overlay(profile_name: str, *, hk_dir: Path = HK_DIR) -> dic
         raise ValueError(f'profile_service_set_mismatch:{sorted(parsed)}')
 
     # Security boundary check: overlays must NEVER weaken hardening keys.
-    raw_text = overlay_path.read_text(encoding='utf-8')
     for forbidden in ('privileged:', 'cap_add:', 'read_only: false', 'user: "0', 'network_mode: host'):
         if forbidden in raw_text:
             raise ValueError(f'profile_weakens_container_hardening:{forbidden}')
@@ -205,15 +280,35 @@ def validate_profile_overlay(profile_name: str, *, hk_dir: Path = HK_DIR) -> dic
         if abs(cpus - budget.cpus) > 1e-6:
             raise ValueError(f'{svc_name}_cpus_mismatch expected={budget.cpus} got={cpus}')
 
+    # Validate explicit PG17 shm_size and strict <= 25% shared_buffers OOM guard.
+    pg_shm = parse_mem_mb(str(parsed['postgres'].get('shm_size', '')))
+    if pg_shm != profile.postgres_shm_size_mb:
+        raise ValueError(f'postgres_shm_size_mismatch expected={profile.postgres_shm_size_mb} got={pg_shm}')
+    if pg_shm < profile.pg.shared_buffers_mb + 128:
+        raise ValueError('postgres_shm_size_below_shared_buffers_headroom')
+
     # Validate RAM & PG headroom invariants.
     if profile.total_container_mem_mb > int(profile.host_ram_mb * 0.80):
         raise ValueError('container_ram_exceeds_80pct_host_budget')
-    if profile.pg.shared_buffers_mb > int(profile.postgres.mem_mb * 0.50):
-        raise ValueError('pg_shared_buffers_exceeds_50pct_container_mem')
+    if profile.pg.shared_buffers_mb > int(profile.postgres.mem_mb * 0.25):
+        raise ValueError('pg_shared_buffers_exceeds_25pct_container_mem')
     if profile.total_db_connections > profile.pg.max_connections:
         raise ValueError('db_pool_connections_exceed_pg_max_connections')
 
-    # Validate overlay env alignment with profile pool/concurrency/notify/reuse knobs.
+    # Hot-switch boundary check: compose overlays MUST NEVER set any hot_switches.KNOWN key
+    # (otherwise CJ_HOT_SWITCHES=1 refuses startup with hot_switch_also_set_outside_switches_file).
+    for svc_name, svc in parsed.items():
+        env_map = svc['environment']
+        assert isinstance(env_map, dict)
+        for key in env_map:
+            if key in hot_switches.KNOWN:
+                raise ValueError(f'profile_sets_hot_switch_in_compose_env:{svc_name}:{key}')
+        if svc_name in ('api', 'worker'):
+            non_structural = set(env_map) - hot_switches.STRUCTURAL
+            if non_structural:
+                raise ValueError(f'profile_sets_non_structural_env:{svc_name}:{sorted(non_structural)}')
+
+    # Validate structural overlay env alignment with profile pool/concurrency knobs.
     pg_env = parsed['postgres']['environment']
     api_env = parsed['api']['environment']
     worker_env = parsed['worker']['environment']
@@ -228,12 +323,6 @@ def validate_profile_overlay(profile_name: str, *, hk_dir: Path = HK_DIR) -> dic
         raise ValueError('worker_pool_size_mismatch')
     if int(worker_env.get('CJ_WORKER_SCOPE_CONCURRENCY', '0')) != profile.worker_scope_concurrency:
         raise ValueError('worker_scope_concurrency_mismatch')
-    if api_env.get('CJ_MESSAGE_DELIVERY_NOTIFY') != '1' or worker_env.get('CJ_WORKER_DELIVERY_NOTIFY') != '1':
-        raise ValueError('delivery_notify_must_be_enabled_in_scale_profile')
-    if worker_env.get('CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF') != '1':
-        raise ValueError('adaptive_backoff_must_be_enabled_in_scale_profile')
-    if worker_env.get('CJ_WORKER_DB_SESSION_REUSE') != '1':
-        raise ValueError('db_session_reuse_must_be_enabled_in_scale_profile')
 
     return {
         'profile': profile.name,
@@ -241,10 +330,13 @@ def validate_profile_overlay(profile_name: str, *, hk_dir: Path = HK_DIR) -> dic
         'host_ram_mb': profile.host_ram_mb,
         'total_container_mem_mb': profile.total_container_mem_mb,
         'ram_headroom_mb': profile.host_ram_mb - profile.total_container_mem_mb,
+        'postgres_shm_size_mb': pg_shm,
+        'pg_shared_buffers_mb': profile.pg.shared_buffers_mb,
         'total_db_connections': profile.total_db_connections,
         'pg_max_connections': profile.pg.max_connections,
         'effective_worker_concurrency': profile.effective_worker_concurrency,
         'pg_args': list(profile.pg.postgres_args()),
+        'recommended_hot_switches': recommended_hot_switches(profile.name),
         'status': 'OK',
     }
 

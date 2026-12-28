@@ -9,27 +9,43 @@ Tracks the six closed conversion stages without ever storing or accepting PII:
   6. settled                (commission_settled)
 
 Hard safety invariants (fail-closed):
-- Strictly forbids PII in BOTH keys and values: passport numbers, phone/mobile numbers, hotel
-  room numbers, email addresses, raw prompts/free-text messages, payment PANs (Luhn-checked),
-  CVV/CVC, DOB, PNR, guest names, auth tokens/cookies.
-- `sanitize_funnel_metadata` strips forbidden keys & redacts PII values; `FunnelEvent.create` and
-  `FunnelRecorder.record` fail closed with `FunnelPIIViolationError` if any PII is supplied.
-- ADR-0018 Official-Exclusive 10-Venue Firewall: events with `is_official_only=True` NEVER carry
-  `sub_id`, NEVER carry `net_margin_minor > 0`, and NEVER enter commercial checkout/settled stages;
-  their clicks are segregated into `trust_anchor_clicks` so commercial CTR is never polluted.
-- Keyed HMAC actor anonymization (`anonymize_actor_ref`) + full `erase_actor` support for cleanup.
+- All keys and string values are Unicode NFKC-normalized BEFORE any forbidden-key, regex PII,
+  or token validation so fullwidth spoofing (e.g., fullwidth digits/letters/at-signs) cannot bypass.
+- Strictly forbids PII in BOTH keys and values: passport numbers (case-insensitive), 18-digit CN
+  Resident IDs, phone/mobile numbers, hotel room numbers, email addresses, raw prompts/free-text
+  messages, payment PANs (Luhn-checked), CVV/CVC, DOB, PNR, guest/user/account identifiers
+  (`user_id`, `account_id`, `scope`, `username`, `wechat`, `手机号`, `护照号`, `身份证`, etc.),
+  and auth tokens/cookies.
+- `sanitize_funnel_metadata` recursively checks nested dicts/lists, drops container/unknown/forbidden
+  entries, and rejects non-opaque natural-language values in token fields (such as `intent_type`).
+- `FunnelEvent.__post_init__` AND `InMemoryFunnelStore.record()` enforce ALL invariants even on
+  direct dataclass construction (blocking any bypass of `FunnelEvent.from_payload`).
+- ADR-0018 Official-Exclusive 10-Venue Firewall (SSOT: `knowledge/attractions/booking-rules.v1.json`):
+  events matching any of the 10 `partner_links: false` venues MUST have `is_official_only=True`
+  (auto-enforced in `from_payload`, rejected on mismatch in `__post_init__`) and are strictly
+  forbidden from carrying `partner_id`, `attribution_id`, `sub_id`, `gross_minor`,
+  `net_margin_minor`, `currency`, or commercial stages (`checkout_or_redirect` /
+  `confirmed_or_redeemed` / `settled`); their clicks are segregated into `trust_anchor_clicks`.
+- Fail-closed persistent HMAC actor anonymization (`CJ_FUNNEL_HMAC_KEY_B64` or explicit `hmac_key`
+  >= 32 bytes; zero ephemeral `os.urandom` fallback so multi-process/restart `erase_actor()` stays
+  deterministic and verifiable).
 """
 from __future__ import annotations
 
+import base64
 from collections import OrderedDict
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from functools import lru_cache
 import hashlib
 import hmac
+import json
 import os
+from pathlib import Path
 import re
 import threading
-from typing import Any, Literal, Mapping, Sequence
+from typing import Any, Literal, Mapping
+import unicodedata
 from uuid import uuid4
 
 from .lio_v4_geo_resolver import is_known_admin_adcode
@@ -74,36 +90,60 @@ ALLOWED_CURRENCIES: frozenset[str] = frozenset({'USD', 'CNY', 'HKD', 'EUR', 'GBP
 
 ALLOWED_EVENT_KEYS: frozenset[str] = frozenset({
     'event_id', 'stage', 'occurred_at', 'city_key', 'locale', 'intent_type', 'category',
-    'surface', 'mode', 'partner_id', 'attribution_id', 'sub_id', 'exp_variant',
+    'surface', 'mode', 'venue_id', 'partner_id', 'attribution_id', 'sub_id', 'exp_variant',
     'is_official_only', 'dedupe_key', 'gross_minor', 'net_margin_minor', 'currency',
     'anon_actor_ref',
 })
+_OPAQUE_FIELDS: frozenset[str] = frozenset({
+    'event_id', 'intent_type', 'venue_id', 'partner_id', 'attribution_id',
+    'sub_id', 'exp_variant', 'dedupe_key',
+})
 
-# Explicitly forbidden PII / free-text keys (matched case-insensitively on normalized key).
+# Explicitly forbidden PII / identity / free-text keys (matched after NFKC + lower).
 FORBIDDEN_PII_KEY_TOKENS: tuple[str, ...] = (
     'passport', 'phone', 'mobile', 'tel', 'room', 'email', 'mail',
     'prompt', 'raw_prompt', 'message_text', 'user_text', 'reply_text', 'transcript',
-    'card', 'pan', 'cvv', 'cvc', 'dob', 'birth', 'id_card', 'national_id',
-    'address', 'full_name', 'guest_name', 'first_name', 'last_name', 'pnr',
+    'card', 'pan', 'cvv', 'cvc', 'dob', 'birth', 'id_card', 'national_id', 'resident_id',
+    'ssn', 'address', 'full_name', 'guest_name', 'first_name', 'last_name', 'pnr',
     'booking_name', 'token', 'authorization', 'cookie', 'secret', 'password',
+    'user_id', 'account_id', 'scope', 'username', 'user_name', 'wechat', 'wxid',
+    'openid', 'unionid', 'subject', 'identity', 'client_ip', 'ip_address',
+    '手机号', '手机', '电话', '护照号', '护照', '身份证号', '身份证', '证件号',
+    '房号', '房间号', '邮箱', '姓名', '微信号', '微信', '密码', '银行卡', '卡号',
+    '住址', '地址', '提示词',
 )
 
-_OPAQUE_TOKEN_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$')
-_CITY_KEY_RE = re.compile(r'^CN_([0-9]{6})$')
-_ANON_REF_RE = re.compile(r'^anon:[0-9a-f]{16,32}$')
+FUNNEL_HMAC_KEY_ENV: str = 'CJ_FUNNEL_HMAC_KEY_B64'
+MIN_HMAC_KEY_BYTES: int = 32
 
-# Deep PII value detectors (fail-closed on any field value).
+_OPAQUE_TOKEN_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$', re.ASCII)
+_CITY_KEY_RE = re.compile(r'^CN_([0-9]{6})$', re.ASCII)
+_ANON_REF_RE = re.compile(r'^anon:[0-9a-f]{16,32}$', re.ASCII)
+
+# Deep PII value detectors (run on NFKC-normalized text, fail-closed on any field value).
 _EMAIL_RE = re.compile(r'[^\s@<>\"\'(),;:]+@[^\s@<>\"\'(),;:]+\.[A-Za-z]{2,}')
-_PASSPORT_LABEL_RE = re.compile(r'(?i)(?:passport|护照)(?:[\s_:=#-]*)(?:no|num|number|号|号码)?[\s_:=#-]*[A-Z]{1,2}\d{6,8}')
-_PASSPORT_TOKEN_RE = re.compile(r'(?<![A-Za-z0-9])(?:[EGDPKSW][0-9]{8}|[A-Z]{2}[0-9]{7})(?![A-Za-z0-9])')
+_PASSPORT_LABEL_RE = re.compile(
+    r'(?i)(?:passport|护照)(?:[\s_:=#-]*)(?:no|num|number|号|号码)?[\s_:=#-]*[A-Za-z]{1,2}\d{6,8}'
+)
+_PASSPORT_TOKEN_RE = re.compile(
+    r'(?i)(?<![A-Za-z0-9])(?:[EGDPKSW][0-9]{8}|[A-Za-z]{2}[0-9]{7})(?![A-Za-z0-9])'
+)
+_CN_ID_CARD_RE = re.compile(
+    r'(?<![0-9])[1-8][0-9]{5}(?:19|20)[0-9]{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])[0-9]{3}[0-9Xx](?![0-9A-Za-z])'
+)
 _CN_MOBILE_RE = re.compile(r'(?<!\d)1[3-9]\d(?:[\s-]?\d{4}){2}(?!\d)')
 _INTL_PHONE_RE = re.compile(r'(?<!\w)\+\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2,4}){2,4}(?!\w)')
-_ROOM_NUMBER_RE = re.compile(r'(?i)(?:\broom\s*(?:no\.?|number|#)?\s*\d{2,5}\b|\brm\.?\s*#?\d{2,5}\b|房号\s*[:：#]?\s*\d{2,5}|\d{3,4}\s*号?房)')
+_ROOM_NUMBER_RE = re.compile(
+    r'(?i)(?:\broom\s*(?:no\.?|number|#)?\s*\d{2,5}\b|\brm\.?\s*#?\d{2,5}\b|房号\s*[:：#]?\s*\d{2,5}|\d{3,4}\s*号?房)'
+)
 _CARD_CANDIDATE_RE = re.compile(r'(?<!\d)(\d(?:[ -]?\d){12,18})(?!\d)')
 _CVV_LABEL_RE = re.compile(r'(?i)(?:\b(?:cvv2?|cvc2?|security\s*code)|安全码)\s*[:=#：]?\s*\d{3,4}\b')
-_DOB_LABEL_RE = re.compile(r'(?i)(?:\b(?:dob|date\s+of\s+birth|birth\s*date)|出生日期|生日)\s*[:=#：]?\s*\d{4}[-/.]?\d{1,2}[-/.]?\d{1,2}')
+_DOB_LABEL_RE = re.compile(
+    r'(?i)(?:\b(?:dob|date\s+of\s+birth|birth\s*date)|出生日期|生日)\s*[:=#：]?\s*\d{4}[-/.]?\d{1,2}[-/.]?\d{1,2}'
+)
 
-_DEFAULT_HMAC_KEY = os.urandom(32)
+_BOOKING_RULES_PATH = Path(__file__).resolve().parents[2] / 'knowledge' / 'attractions' / 'booking-rules.v1.json'
+_VENUE_NORM_RE = re.compile(r'[^a-z0-9\u4e00-\u9fff]+')
 
 
 class FunnelTelemetryError(ValueError):
@@ -115,7 +155,76 @@ class FunnelPIIViolationError(FunnelTelemetryError):
 
 
 class OfficialExclusiveFunnelError(FunnelTelemetryError):
-    """Raised when an official-exclusive venue attempts to carry affiliate sub_id or commercial stage."""
+    """Raised when an official-exclusive venue attempts to carry affiliate/commercial metadata."""
+
+
+def _nfkc(value: str) -> str:
+    return unicodedata.normalize('NFKC', value)
+
+
+def _norm_venue_token(value: str) -> str:
+    return _VENUE_NORM_RE.sub('', _nfkc(value).strip().lower())
+
+
+@lru_cache(maxsize=1)
+def _official_exclusive_venue_index() -> tuple[frozenset[str], frozenset[str]]:
+    """Load the 10 official-exclusive (partner_links=false) venues from booking-rules.v1.json SSOT."""
+    if not _BOOKING_RULES_PATH.is_file():
+        raise FunnelTelemetryError('official_exclusive_booking_rules_ssot_missing')
+    data = json.loads(_BOOKING_RULES_PATH.read_text(encoding='utf-8'))
+    rules = data.get('rules')
+    if not isinstance(rules, list) or not rules:
+        raise FunnelTelemetryError('official_exclusive_booking_rules_ssot_invalid')
+
+    canonical_ids: set[str] = set()
+    normalized_tokens: set[str] = set()
+    for rule in rules:
+        if not isinstance(rule, dict) or rule.get('partner_links') is not False:
+            continue
+        vid = str(rule.get('id') or '').strip()
+        if not vid:
+            continue
+        canonical_ids.add(vid)
+        candidates: list[str] = [vid]
+        if '.' in vid:
+            candidates.append(vid.split('.', 1)[1])
+        name_map = rule.get('name') or {}
+        if isinstance(name_map, dict):
+            candidates.extend(str(v) for v in name_map.values() if v)
+        aliases = rule.get('aliases') or ()
+        if isinstance(aliases, list):
+            candidates.extend(str(a) for a in aliases if a)
+        for cand in candidates:
+            tok = _norm_venue_token(cand)
+            if tok:
+                normalized_tokens.add(tok)
+
+    if len(canonical_ids) < 10:
+        raise FunnelTelemetryError(f'official_exclusive_venue_ssot_incomplete:{len(canonical_ids)}')
+    return frozenset(canonical_ids), frozenset(normalized_tokens)
+
+
+def official_exclusive_venue_ids() -> frozenset[str]:
+    """Return canonical IDs of all official-exclusive (`partner_links=false`) venues from SSOT."""
+    ids, _ = _official_exclusive_venue_index()
+    return ids
+
+
+def is_official_exclusive_venue(identifier: str | None) -> bool:
+    """True if `identifier` names or aliases any official-exclusive venue in booking-rules.v1.json."""
+    if not isinstance(identifier, str) or not identifier.strip():
+        return False
+    canonical_ids, tokens = _official_exclusive_venue_index()
+    norm_raw = _nfkc(identifier).strip().lower()
+    if norm_raw in canonical_ids:
+        return True
+    tok = _norm_venue_token(norm_raw)
+    if not tok:
+        return False
+    if tok in tokens:
+        return True
+    # Also detect compound tokens like `ticket_beijing.palace-museum` or `palace_museum_booking`.
+    return any(len(known) >= 6 and known in tok for known in tokens)
 
 
 def _luhn_valid(digits: str) -> bool:
@@ -133,59 +242,108 @@ def _luhn_valid(digits: str) -> bool:
 
 
 def _is_forbidden_key(key: str) -> bool:
-    norm = str(key).strip().lower()
+    norm = _nfkc(str(key)).strip().lower()
     if norm in ALLOWED_EVENT_KEYS:
         return False
     return any(tok in norm for tok in FORBIDDEN_PII_KEY_TOKENS)
 
 
 def detect_pii_in_value(value: str) -> str | None:
-    """Return PII violation label if `value` contains any PII pattern, else None."""
+    """Return PII violation label if `value` (NFKC-normalized) contains any PII pattern, else None."""
     if not isinstance(value, str) or not value:
         return None
-    if _EMAIL_RE.search(value):
+    norm = _nfkc(value)
+    if _EMAIL_RE.search(norm):
         return 'email'
-    if _PASSPORT_LABEL_RE.search(value) or _PASSPORT_TOKEN_RE.search(value):
+    if _CN_ID_CARD_RE.search(norm):
+        return 'cn_id_card'
+    if _PASSPORT_LABEL_RE.search(norm) or _PASSPORT_TOKEN_RE.search(norm):
         return 'passport'
-    if _CN_MOBILE_RE.search(value) or _INTL_PHONE_RE.search(value):
+    if _CN_MOBILE_RE.search(norm) or _INTL_PHONE_RE.search(norm):
         return 'phone'
-    if _ROOM_NUMBER_RE.search(value):
+    if _ROOM_NUMBER_RE.search(norm):
         return 'room_number'
-    if _CVV_LABEL_RE.search(value):
+    if _CVV_LABEL_RE.search(norm):
         return 'cvv'
-    if _DOB_LABEL_RE.search(value):
+    if _DOB_LABEL_RE.search(norm):
         return 'dob'
-    for match in _CARD_CANDIDATE_RE.finditer(value):
+    for match in _CARD_CANDIDATE_RE.finditer(norm):
         digits = match.group(1).replace(' ', '').replace('-', '')
         if _luhn_valid(digits):
             return 'payment_card'
     return None
 
 
-def anonymize_actor_ref(raw_actor_id: str | None, *, hmac_key: bytes | None = None) -> str | None:
-    """Convert any raw account/scope/user identifier into a one-way keyed HMAC reference."""
+def _contains_pii_recursive(obj: Any, *, depth: int = 0) -> str | None:
+    if depth > 8:
+        return 'excessive_nesting'
+    if isinstance(obj, str):
+        return detect_pii_in_value(obj)
+    if isinstance(obj, Mapping):
+        for k, v in obj.items():
+            if _is_forbidden_key(str(k)):
+                return f'forbidden_key:{k}'
+            found = _contains_pii_recursive(v, depth=depth + 1)
+            if found is not None:
+                return found
+        return None
+    if isinstance(obj, (list, tuple, set, frozenset)):
+        for item in obj:
+            found = _contains_pii_recursive(item, depth=depth + 1)
+            if found is not None:
+                return found
+        return None
+    return None
+
+
+def resolve_funnel_hmac_key(
+    hmac_key: bytes | None = None,
+    *,
+    environ: Mapping[str, str] | None = None,
+) -> bytes:
+    """Return validated >=32-byte persistent HMAC key; FAIL CLOSED if absent or short."""
+    if hmac_key is not None:
+        if type(hmac_key) is not bytes or len(hmac_key) < MIN_HMAC_KEY_BYTES:
+            raise FunnelTelemetryError(f'funnel_hmac_key_min_{MIN_HMAC_KEY_BYTES}_bytes_required')
+        return hmac_key
+    source = os.environ if environ is None else environ
+    raw_b64 = source.get(FUNNEL_HMAC_KEY_ENV)
+    if not raw_b64 or not isinstance(raw_b64, str):
+        raise FunnelTelemetryError('persistent_funnel_hmac_key_required')
+    try:
+        decoded = base64.b64decode(raw_b64.strip(), validate=True)
+    except ValueError:
+        raise FunnelTelemetryError('invalid_funnel_hmac_key_b64') from None
+    if len(decoded) < MIN_HMAC_KEY_BYTES:
+        raise FunnelTelemetryError(f'funnel_hmac_key_min_{MIN_HMAC_KEY_BYTES}_bytes_required')
+    return decoded
+
+
+def anonymize_actor_ref(
+    raw_actor_id: str | None,
+    *,
+    hmac_key: bytes | None = None,
+    environ: Mapping[str, str] | None = None,
+) -> str | None:
+    """Convert any raw account/scope/user identifier into a one-way keyed HMAC reference (fail-closed)."""
     if raw_actor_id is None:
         return None
-    cleaned = str(raw_actor_id).strip()
+    cleaned = _nfkc(str(raw_actor_id)).strip()
     if not cleaned:
         return None
     if _ANON_REF_RE.fullmatch(cleaned):
         return cleaned
-    key = _DEFAULT_HMAC_KEY if hmac_key is None else hmac_key
+    key = resolve_funnel_hmac_key(hmac_key, environ=environ)
     digest = hmac.new(key, cleaned.encode('utf-8'), hashlib.sha256).hexdigest()[:20]
     return f'anon:{digest}'
 
 
-def sanitize_funnel_metadata(raw: Mapping[str, Any]) -> dict[str, Any]:
-    """Strip any forbidden/unknown PII keys and drop values containing detected PII."""
-    clean: dict[str, Any] = {}
-    for key, val in raw.items():
-        if key not in ALLOWED_EVENT_KEYS or _is_forbidden_key(key):
-            continue
-        if isinstance(val, str) and detect_pii_in_value(val) is not None:
-            continue
-        clean[key] = val
-    return clean
+def is_valid_city_key(city_key: str) -> bool:
+    """Strictly validate ASCII `^CN_[0-9]{6}$` against the compiled GB/T 2260 admin adcode catalog."""
+    if type(city_key) is not str or not city_key.isascii():
+        return False
+    match = _CITY_KEY_RE.fullmatch(city_key)
+    return match is not None and is_known_admin_adcode(match.group(1))
 
 
 def _validate_opaque(name: str, value: str | None, *, required: bool = False) -> str | None:
@@ -195,14 +353,20 @@ def _validate_opaque(name: str, value: str | None, *, required: bool = False) ->
         return None
     if type(value) is not str:
         raise FunnelTelemetryError(f'{name}_must_be_string')
-    pii = detect_pii_in_value(value)
+    norm = _nfkc(value)
+    if norm != value or not value.isascii():
+        pii_norm = detect_pii_in_value(norm)
+        if pii_norm is not None:
+            raise FunnelPIIViolationError(f'pii_rejected_in_{name}:{pii_norm}')
+        raise FunnelPIIViolationError(f'non_ascii_or_fullwidth_rejected_in_{name}')
+    pii = detect_pii_in_value(norm)
     if pii is not None:
         raise FunnelPIIViolationError(f'pii_rejected_in_{name}:{pii}')
-    if len(value) > 80 or ' ' in value or '\n' in value or '\r' in value or '\t' in value:
+    if len(norm) > 80 or any(ch.isspace() for ch in norm):
         raise FunnelPIIViolationError(f'free_text_or_raw_prompt_rejected_in_{name}')
-    if not _OPAQUE_TOKEN_RE.fullmatch(value):
+    if not _OPAQUE_TOKEN_RE.fullmatch(norm):
         raise FunnelTelemetryError(f'invalid_opaque_token:{name}')
-    return value
+    return norm
 
 
 def _validate_minor(name: str, value: int | None) -> int | None:
@@ -211,6 +375,76 @@ def _validate_minor(name: str, value: int | None) -> int | None:
     if type(value) is not int or value < 0 or value > 100_000_000_000:
         raise FunnelTelemetryError(f'invalid_minor_amount:{name}')
     return value
+
+
+def sanitize_funnel_metadata(raw: Mapping[str, Any]) -> dict[str, Any]:
+    """Recursively strip forbidden/unknown/nested keys, PII values, and non-opaque free text."""
+    if not isinstance(raw, Mapping):
+        return {}
+    clean: dict[str, Any] = {}
+    for raw_key, val in raw.items():
+        if not isinstance(raw_key, str):
+            continue
+        norm_key = _nfkc(raw_key).strip()
+        # Reject fullwidth/spoofed key names and any forbidden/unknown key.
+        if norm_key != raw_key or not raw_key.isascii():
+            continue
+        if _is_forbidden_key(norm_key) or norm_key not in ALLOWED_EVENT_KEYS:
+            continue
+        # Recursively scan nested containers AND reject container types (funnel schema is flat scalar only).
+        if isinstance(val, (Mapping, list, tuple, set, frozenset)):
+            _contains_pii_recursive(val)
+            continue
+        if isinstance(val, str):
+            norm_val = _nfkc(val)
+            if detect_pii_in_value(norm_val) is not None:
+                continue
+            if norm_key in _OPAQUE_FIELDS:
+                if norm_val != val or not val.isascii() or not _OPAQUE_TOKEN_RE.fullmatch(norm_val):
+                    continue
+            elif norm_key == 'city_key':
+                if not is_valid_city_key(val):
+                    continue
+            elif norm_key == 'stage':
+                if val not in FUNNEL_STAGES:
+                    continue
+            elif norm_key == 'locale':
+                if val not in SUPPORTED_LOCALES:
+                    continue
+            elif norm_key == 'category':
+                if val not in ALLOWED_CATEGORIES:
+                    continue
+            elif norm_key == 'surface':
+                if val not in ALLOWED_SURFACES:
+                    continue
+            elif norm_key == 'mode':
+                if val not in ALLOWED_MODES:
+                    continue
+            elif norm_key == 'currency':
+                if val not in ALLOWED_CURRENCIES:
+                    continue
+            elif norm_key == 'anon_actor_ref':
+                if not val.isascii() or not _ANON_REF_RE.fullmatch(val):
+                    continue
+            elif norm_key == 'occurred_at':
+                try:
+                    parsed = datetime.fromisoformat(val)
+                    if parsed.tzinfo is None:
+                        continue
+                except ValueError:
+                    continue
+            clean[norm_key] = val
+        elif norm_key == 'is_official_only':
+            if type(val) is bool:
+                clean[norm_key] = val
+        elif norm_key in ('gross_minor', 'net_margin_minor'):
+            if type(val) is int and 0 <= val <= 100_000_000_000:
+                clean[norm_key] = val
+        elif norm_key == 'occurred_at' and isinstance(val, datetime) and val.tzinfo is not None:
+            clean[norm_key] = val
+        elif val is None:
+            clean[norm_key] = None
+    return clean
 
 
 @dataclass(frozen=True)
@@ -226,6 +460,7 @@ class FunnelEvent:
     category: str = 'general'
     surface: str = 'chat_card'
     mode: str = 'L0'
+    venue_id: str | None = None
     partner_id: str | None = None
     attribution_id: str | None = None
     sub_id: str | None = None
@@ -237,17 +472,101 @@ class FunnelEvent:
     currency: str | None = None
     anon_actor_ref: str | None = None
 
+    def __post_init__(self) -> None:
+        self._validate_invariants()
+
+    def _validate_invariants(self) -> None:
+        if self.stage not in FUNNEL_STAGES:
+            raise FunnelTelemetryError(f'invalid_funnel_stage:{self.stage!r}')
+        if not isinstance(self.occurred_at, datetime) or self.occurred_at.tzinfo is None:
+            raise FunnelTelemetryError('timezone_aware_occurred_at_required')
+
+        _validate_opaque('event_id', self.event_id, required=True)
+        _validate_opaque('intent_type', self.intent_type, required=True)
+        _validate_opaque('venue_id', self.venue_id)
+        _validate_opaque('partner_id', self.partner_id)
+        _validate_opaque('attribution_id', self.attribution_id)
+        _validate_opaque('sub_id', self.sub_id)
+        _validate_opaque('exp_variant', self.exp_variant)
+        _validate_opaque('dedupe_key', self.dedupe_key)
+
+        if self.city_key is not None and not is_valid_city_key(self.city_key):
+            pii = detect_pii_in_value(self.city_key) if isinstance(self.city_key, str) else None
+            if pii is not None:
+                raise FunnelPIIViolationError(f'pii_rejected_in_city_key:{pii}')
+            raise FunnelTelemetryError(f'unknown_gbt2260_city_key:{self.city_key!r}')
+
+        if type(self.locale) is not str or self.locale not in SUPPORTED_LOCALES:
+            raise FunnelTelemetryError(f'unsupported_locale:{self.locale!r}')
+        if type(self.category) is not str or self.category not in ALLOWED_CATEGORIES:
+            raise FunnelTelemetryError(f'invalid_category:{self.category!r}')
+        if type(self.surface) is not str or self.surface not in ALLOWED_SURFACES:
+            raise FunnelTelemetryError(f'invalid_surface:{self.surface!r}')
+        if type(self.mode) is not str or self.mode not in ALLOWED_MODES:
+            raise FunnelTelemetryError(f'invalid_mode:{self.mode!r}')
+        if type(self.is_official_only) is not bool:
+            raise FunnelTelemetryError('is_official_only_must_be_bool')
+
+        _validate_minor('gross_minor', self.gross_minor)
+        _validate_minor('net_margin_minor', self.net_margin_minor)
+
+        if self.currency is not None and (type(self.currency) is not str or self.currency not in ALLOWED_CURRENCIES):
+            raise FunnelTelemetryError(f'invalid_currency:{self.currency!r}')
+        if (self.gross_minor is not None or self.net_margin_minor is not None) and self.currency is None:
+            raise FunnelTelemetryError('currency_required_with_monetary_fields')
+
+        if self.anon_actor_ref is not None:
+            if type(self.anon_actor_ref) is not str:
+                raise FunnelTelemetryError('invalid_anon_actor_ref')
+            pii = detect_pii_in_value(self.anon_actor_ref)
+            if pii is not None:
+                raise FunnelPIIViolationError(f'pii_rejected_in_anon_actor_ref:{pii}')
+            if not self.anon_actor_ref.isascii() or not _ANON_REF_RE.fullmatch(self.anon_actor_ref):
+                raise FunnelPIIViolationError('unhashed_actor_ref_rejected')
+
+        # ADR-0018 Official-Exclusive 10-Venue Firewall (SSOT: booking-rules.v1.json).
+        matched_official = (
+            is_official_exclusive_venue(self.venue_id)
+            or is_official_exclusive_venue(self.intent_type)
+            or is_official_exclusive_venue(self.partner_id)
+        )
+        if matched_official and not self.is_official_only:
+            raise OfficialExclusiveFunnelError('official_exclusive_venue_must_set_is_official_only')
+        if self.is_official_only:
+            if self.partner_id is not None:
+                raise OfficialExclusiveFunnelError('official_only_forbids_partner_id')
+            if self.attribution_id is not None:
+                raise OfficialExclusiveFunnelError('official_only_forbids_attribution_id')
+            if self.sub_id is not None:
+                raise OfficialExclusiveFunnelError('official_only_forbids_affiliate_sub_id')
+            if self.gross_minor is not None:
+                raise OfficialExclusiveFunnelError('official_only_forbids_gross_minor')
+            if self.net_margin_minor is not None:
+                raise OfficialExclusiveFunnelError('official_only_forbids_commission_margin')
+            if self.currency is not None:
+                raise OfficialExclusiveFunnelError('official_only_forbids_currency')
+            if self.stage in COMMERCIAL_ONLY_STAGES:
+                raise OfficialExclusiveFunnelError(f'official_only_forbids_commercial_stage:{self.stage}')
+
     @classmethod
     def from_payload(cls, payload: Mapping[str, Any], *, hmac_key: bytes | None = None) -> 'FunnelEvent':
         if not isinstance(payload, Mapping):
             raise FunnelTelemetryError('payload_mapping_required')
 
-        # 1. Fail-closed check for forbidden PII keys or unknown extra keys.
-        for key in payload.keys():
-            if _is_forbidden_key(str(key)):
+        # 1. Fail-closed check for forbidden/spoofed/fullwidth/unknown keys and nested containers.
+        for key, val in payload.items():
+            if not isinstance(key, str):
+                raise FunnelTelemetryError('string_funnel_keys_required')
+            norm_key = _nfkc(key).strip()
+            if _is_forbidden_key(norm_key):
                 raise FunnelPIIViolationError(f'forbidden_pii_key:{key}')
-            if key not in ALLOWED_EVENT_KEYS:
+            if norm_key != key or not key.isascii() or norm_key not in ALLOWED_EVENT_KEYS:
                 raise FunnelTelemetryError(f'unknown_funnel_field:{key}')
+            if isinstance(val, (Mapping, list, tuple, set, frozenset)):
+                pii_nested = _contains_pii_recursive(val)
+                if pii_nested is not None:
+                    raise FunnelPIIViolationError(f'nested_pii_rejected_in_{key}:{pii_nested}')
+                raise FunnelTelemetryError(f'nested_container_forbidden_in_{key}')
 
         stage = payload.get('stage')
         if stage not in FUNNEL_STAGES:
@@ -272,31 +591,20 @@ class FunnelEvent:
         assert event_id is not None
 
         city_key = payload.get('city_key')
-        if city_key is not None:
-            if type(city_key) is not str:
-                raise FunnelTelemetryError('invalid_city_key')
-            m = _CITY_KEY_RE.fullmatch(city_key)
-            if m is None or not is_known_admin_adcode(m.group(1)):
-                raise FunnelTelemetryError(f'unknown_gbt2260_city_key:{city_key}')
+        if city_key is not None and not is_valid_city_key(city_key):
+            pii = detect_pii_in_value(city_key) if isinstance(city_key, str) else None
+            if pii is not None:
+                raise FunnelPIIViolationError(f'pii_rejected_in_city_key:{pii}')
+            raise FunnelTelemetryError(f'unknown_gbt2260_city_key:{city_key!r}')
 
         locale = payload.get('locale', 'en')
-        if type(locale) is not str or locale not in SUPPORTED_LOCALES:
-            raise FunnelTelemetryError(f'unsupported_locale:{locale!r}')
-
         category = payload.get('category', 'general')
-        if type(category) is not str or category not in ALLOWED_CATEGORIES:
-            raise FunnelTelemetryError(f'invalid_category:{category!r}')
-
         surface = payload.get('surface', 'chat_card')
-        if type(surface) is not str or surface not in ALLOWED_SURFACES:
-            raise FunnelTelemetryError(f'invalid_surface:{surface!r}')
-
         mode = payload.get('mode', 'L0')
-        if type(mode) is not str or mode not in ALLOWED_MODES:
-            raise FunnelTelemetryError(f'invalid_mode:{mode!r}')
 
         intent_type = _validate_opaque('intent_type', payload.get('intent_type', 'general'), required=True)
         assert intent_type is not None
+        venue_id = _validate_opaque('venue_id', payload.get('venue_id'))
         partner_id = _validate_opaque('partner_id', payload.get('partner_id'))
         attribution_id = _validate_opaque('attribution_id', payload.get('attribution_id'))
         sub_id = _validate_opaque('sub_id', payload.get('sub_id'))
@@ -307,23 +615,17 @@ class FunnelEvent:
         if type(is_official_only) is not bool:
             raise FunnelTelemetryError('is_official_only_must_be_bool')
 
+        # Auto-enforce official-exclusive SSOT from booking-rules.v1.json (10 partner_links=false venues).
+        if (
+            is_official_exclusive_venue(venue_id)
+            or is_official_exclusive_venue(intent_type)
+            or is_official_exclusive_venue(partner_id)
+        ):
+            is_official_only = True
+
         gross_minor = _validate_minor('gross_minor', payload.get('gross_minor'))
         net_margin_minor = _validate_minor('net_margin_minor', payload.get('net_margin_minor'))
-
         currency = payload.get('currency')
-        if currency is not None and (type(currency) is not str or currency not in ALLOWED_CURRENCIES):
-            raise FunnelTelemetryError(f'invalid_currency:{currency!r}')
-        if (gross_minor is not None or net_margin_minor is not None) and currency is None:
-            raise FunnelTelemetryError('currency_required_with_monetary_fields')
-
-        # ADR-0018 Official-Exclusive 10-Venue Firewall.
-        if is_official_only:
-            if sub_id is not None:
-                raise OfficialExclusiveFunnelError('official_only_forbids_affiliate_sub_id')
-            if net_margin_minor is not None and net_margin_minor > 0:
-                raise OfficialExclusiveFunnelError('official_only_forbids_commission_margin')
-            if stage in COMMERCIAL_ONLY_STAGES:
-                raise OfficialExclusiveFunnelError(f'official_only_forbids_commercial_stage:{stage}')
 
         raw_actor = payload.get('anon_actor_ref')
         if raw_actor is not None:
@@ -332,7 +634,7 @@ class FunnelEvent:
             pii = detect_pii_in_value(raw_actor)
             if pii is not None:
                 raise FunnelPIIViolationError(f'pii_rejected_in_anon_actor_ref:{pii}')
-            if not _ANON_REF_RE.fullmatch(raw_actor):
+            if not raw_actor.isascii() or not _ANON_REF_RE.fullmatch(raw_actor):
                 raw_actor = anonymize_actor_ref(raw_actor, hmac_key=hmac_key)
 
         return cls(
@@ -345,6 +647,7 @@ class FunnelEvent:
             category=category,
             surface=surface,
             mode=mode,
+            venue_id=venue_id,
             partner_id=partner_id,
             attribution_id=attribution_id,
             sub_id=sub_id,
@@ -369,6 +672,7 @@ class FunnelEvent:
             'category': self.category,
             'surface': self.surface,
             'mode': self.mode,
+            'venue_id': self.venue_id,
             'partner_id': self.partner_id,
             'attribution_id': self.attribution_id,
             'sub_id': self.sub_id,
@@ -388,8 +692,10 @@ class InMemoryFunnelStore:
     def __init__(self, *, max_events: int = 50_000, hmac_key: bytes | None = None) -> None:
         if type(max_events) is not int or max_events < 1:
             raise ValueError('positive max_events required')
+        if hmac_key is not None:
+            hmac_key = resolve_funnel_hmac_key(hmac_key)
         self._max_events = max_events
-        self._hmac_key = _DEFAULT_HMAC_KEY if hmac_key is None else hmac_key
+        self._hmac_key = hmac_key
         self._lock = threading.Lock()
         self._events: OrderedDict[str, FunnelEvent] = OrderedDict()
         self._dedupe_keys: dict[str, str] = {}
@@ -397,11 +703,11 @@ class InMemoryFunnelStore:
 
     def record(self, payload: Mapping[str, Any] | FunnelEvent) -> tuple[FunnelEvent, bool]:
         """Validate and store a zero-PII funnel event. Returns `(event, inserted)` (False on dedupe hit)."""
-        event = (
-            payload
-            if isinstance(payload, FunnelEvent)
-            else FunnelEvent.from_payload(payload, hmac_key=self._hmac_key)
-        )
+        if isinstance(payload, FunnelEvent):
+            payload._validate_invariants()
+            event = payload
+        else:
+            event = FunnelEvent.from_payload(payload, hmac_key=self._hmac_key)
         with self._lock:
             if event.event_id in self._events:
                 return self._events[event.event_id], False

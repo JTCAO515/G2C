@@ -1,11 +1,19 @@
-"""B110-1 (#I06): HK LISTEN/NOTIFY adaptive backoff, 2C8G/4C16G resource profiles, and CJ_ACCOUNT_ROSTER_ENABLED safety gate."""
+"""B110-1 (#I06): HK LISTEN/NOTIFY adaptive backoff, 2C8G/4C16G resource profiles, hot-switch separation, and CJ_ACCOUNT_ROSTER_ENABLED safety gate."""
 from contextlib import contextmanager
 from types import SimpleNamespace
 
 import psycopg
 import pytest
 
-from deploy.hk import account_roster_safety, delivery_listener as dl, entrypoint, local_postgres, resource_profiles
+from deploy.hk import (
+    account_roster_safety,
+    configuration,
+    delivery_listener as dl,
+    entrypoint,
+    formal_signin,
+    hot_switches,
+    resource_profiles,
+)
 
 
 class _Clock:
@@ -65,10 +73,9 @@ def test_adaptive_backoff_switch_fails_closed(monkeypatch):
             dl.adaptive_backoff_enabled()
 
 
-def test_quiet_hour_listen_notify_exponential_fallback_slashes_idle_scans_by_99_percent():
-    """Over 1 quiet hour (3600s), exponential fallback (5->10->20->40->80->160->300s) runs <=16 scans
-    instead of 1,800 empty 2s polls (>99% reduction in idle DB scans and 34 MB/h log noise),
-    while keeping heartbeats strictly <15s apart."""
+def test_untrusted_listener_never_escalates_adaptive_backoff_preserving_worker_before_api_invariant():
+    """[P1-1] Starting Worker before API (zero NOTIFY received yet) MUST keep paced `pause` waits
+    and NEVER escalate to 300s, even after healthy_listening() becomes True."""
     clock = _Clock()
     ln = dl.DeliveryListener(
         {'host': '/run/g2c-pg'},
@@ -77,17 +84,62 @@ def test_quiet_hour_listen_notify_exponential_fallback_slashes_idle_scans_by_99_
         alert=lambda: None,
         listening=lambda: None,
         reconnect_backoff=True,
+        trusted_seconds=dl.ADAPTIVE_TRUSTED_SECONDS,
+    )
+    assert ln.ensure() == 'fresh'
+    schedule = dl.ExponentialBackoff(base=5, maximum=300)
+
+    # Even over 5 consecutive quiet passes without a NOTIFY, healthy_listening() is True
+    # but trusted() is False -> every pass waits strictly `pause` (2s) and never advances schedule!
+    for _ in range(5):
+        before = clock.now
+        out = dl.idle_wait(ln, 2, beat=lambda: None, stop=lambda: False, clock=clock, fallback_schedule=schedule)
+        assert out == 'fallback'
+        assert clock.now - before == pytest.approx(2.0)
+        assert ln.healthy_listening() is True
+        assert ln.trusted() is False
+        assert schedule.current == 5
+        assert schedule.steps == 0
+
+
+def test_trusted_quiet_hour_listen_notify_exponential_fallback_and_reconnect_reset():
+    """Once a real NOTIFY proves the API side is sending (`trusted()` is True), quiet passes
+    back off exponentially (5->10->20->40->80->160->300s), keeping heartbeats <15s apart;
+    disconnect/reconnect immediately clears trust so the new session never stalls at 300s."""
+    clock = _Clock()
+    sessions = []
+
+    def _connect(**kw):
+        s = _Session([], clock)
+        sessions.append(s)
+        return s
+
+    ln = dl.DeliveryListener(
+        {'host': '/run/g2c-pg'},
+        connect=_connect,
+        clock=clock,
+        alert=lambda: None,
+        listening=lambda: None,
+        reconnect_backoff=True,
+        trusted_seconds=dl.ADAPTIVE_TRUSTED_SECONDS,
     )
     assert ln.ensure() == 'fresh'
     schedule = dl.ExponentialBackoff(base=5, maximum=300)
     emitted = []
     metrics = dl.IdleScanMetrics(clock=clock, interval=300, emit=lambda *a: emitted.append(a))
+
+    # Prove NOTIFY delivery first -> trusted() becomes True!
+    ln.connection.script = [1]
+    assert dl.idle_wait(ln, 2, beat=lambda: None, stop=lambda: False, clock=clock, fallback_schedule=schedule, metrics=metrics) == 'notified'
+    assert ln.trusted() is True
+    assert schedule.current == 5
+
     beats = []
     scans = 0
-    while clock.now < 3600.0:
+    # Over the trusted quiet window (3500s < 3600s), exponential fallback executes <=17 scans (vs 1,750).
+    while clock.now < 3500.0:
         outcome = dl.idle_wait(
-            ln,
-            2,
+            ln, 2,
             beat=lambda: beats.append(clock.now),
             stop=lambda: False,
             clock=clock,
@@ -96,23 +148,31 @@ def test_quiet_hour_listen_notify_exponential_fallback_slashes_idle_scans_by_99_
         )
         assert outcome == 'fallback'
         scans += 1
-    assert scans <= 18, f'expected <=18 quiet scans per hour, got {scans}'
-    # Heartbeat gap must stay strictly below the 15s API health gate throughout the hour.
+    assert scans <= 17, f'expected <=17 quiet scans while trusted, got {scans}'
     assert beats
     max_beat_gap = max(b - a for a, b in zip([0.0] + beats, beats))
     assert max_beat_gap <= dl.SLICE_SECONDS + 1e-6 < 15.0
-    # Rate-limited summary logging (at most ~12 lines/hr, never per-poll).
     assert 1 <= len(emitted) <= 13
 
-    # A single NOTIFY wakes immediately and resets the fallback backoff back to base (5s).
+    # Past ADAPTIVE_TRUSTED_SECONDS without a NOTIFY: trust expires and wait reverts to paced `pause` (2s)!
+    clock.now = dl.ADAPTIVE_TRUSTED_SECONDS + 10.0
+    assert ln.trusted() is False
+    before = clock.now
+    assert dl.idle_wait(ln, 2, beat=lambda: None, stop=lambda: False, clock=clock, fallback_schedule=schedule) == 'fallback'
+    assert clock.now - before == pytest.approx(2.0)
+    assert schedule.current == 5
+
+    # A fresh NOTIFY re-establishes trust and wakes immediately.
     ln.connection.script = [1]
     before = clock.now
-    outcome = dl.idle_wait(
-        ln, 2, beat=lambda: None, stop=lambda: False, clock=clock, fallback_schedule=schedule, metrics=metrics
-    )
-    assert outcome == 'notified'
+    assert dl.idle_wait(ln, 2, beat=lambda: None, stop=lambda: False, clock=clock, fallback_schedule=schedule, metrics=metrics) == 'notified'
     assert clock.now == before
-    assert schedule.current == 5
+    assert ln.trusted() is True
+
+    # Disconnect drops trust immediately!
+    ln.connection.script = ['error']
+    assert dl.idle_wait(ln, 2, beat=lambda: None, stop=lambda: False, clock=clock, fallback_schedule=schedule) == 'failed'
+    assert ln.trusted() is False
 
 
 def test_pg17_disconnect_reconnect_exponential_backoff_and_fail_closed():
@@ -138,12 +198,10 @@ def test_pg17_disconnect_reconnect_exponential_backoff_and_fail_closed():
         reconnect_base=1,
         reconnect_max=30,
     )
-    # Four consecutive failures back off exponentially: 1s, 2s, 4s, 8s (single alert for the outage).
     expected_delays = [1, 2, 4, 8]
     for delay in expected_delays:
         assert ln.ensure() == 'down'
         assert ln._retry_at == pytest.approx(clock.now + delay)
-        # Inside backoff window: paced fallback without hammering PG.
         slept = []
         assert dl.idle_wait(ln, 2, beat=lambda: None, stop=lambda: False, clock=clock, sleep=slept.append) == 'paced'
         assert slept == [2]
@@ -151,12 +209,10 @@ def test_pg17_disconnect_reconnect_exponential_backoff_and_fail_closed():
     assert len(alerts) == 1
     assert len(attempts) == 4
 
-    # 5th attempt succeeds -> 'fresh' immediately triggers catch-up pass for missed deliveries during outage.
     assert ln.ensure() == 'fresh'
     assert ln.reconnect_count == 1
     assert dl.idle_wait(ln, 2, beat=lambda: None, stop=lambda: False, clock=clock) == 'fallback'
     assert len(listening) == 1
-    # Successful wait resets reconnect backoff back to 1s.
     ln.connection.script = ['error']
     assert ln.wait(3) is None
     assert len(alerts) == 2
@@ -183,7 +239,7 @@ def test_entrypoint_worker_loop_wires_adaptive_backoff_when_enabled(monkeypatch,
         yield
 
     def fake_idle_wait(listener, pause, *, beat, stop, fallback_schedule=None, metrics=None):
-        captured.append((listener._reconnect_backoff is not None, fallback_schedule, metrics))
+        captured.append((listener._reconnect_backoff is not None, listener._trusted_seconds, fallback_schedule, metrics))
         raise _StopLoop()
 
     monkeypatch.setenv('CJ_WORKER_DELIVERY_NOTIFY', '1')
@@ -205,18 +261,40 @@ def test_entrypoint_worker_loop_wires_adaptive_backoff_when_enabled(monkeypatch,
     with pytest.raises(_StopLoop):
         entrypoint._worker_loop(runtime, SimpleNamespace(model='m'), 'tools', database, None)
     assert len(captured) == 1
-    has_reconnect_bo, sched, metrics = captured[0]
+    has_reconnect_bo, trusted_s, sched, metrics = captured[0]
     assert has_reconnect_bo is True
+    assert trusted_s == dl.ADAPTIVE_TRUSTED_SECONDS
     assert isinstance(sched, dl.ExponentialBackoff)
     assert isinstance(metrics, dl.IdleScanMetrics)
 
 
+def test_new_b110_switches_registered_in_configuration_and_hot_switches():
+    """[P0-7] CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF, CJ_WORKER_DB_SESSION_REUSE, and CJ_HK_PG_PROFILE
+    are formally registered and hot-switch validated."""
+    for name in ('CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF', 'CJ_WORKER_DB_SESSION_REUSE'):
+        assert name in configuration.PERF_SWITCHES_WORKER
+        assert name in configuration.COMMON_ENV_NAMES
+        assert name in hot_switches.HOT['worker']
+        assert name not in hot_switches.HOT['api']
+        assert hot_switches.valid_value(name, '0')
+        assert hot_switches.valid_value(name, '1')
+        assert not hot_switches.valid_value(name, 'true')
+    assert 'CJ_HK_PG_PROFILE' in configuration.COMMON_ENV_NAMES
+    assert set(hot_switches.VALUE_VALIDATORS) == hot_switches.KNOWN
+
+
 @pytest.mark.parametrize('profile_name', ['2c8g', '4c16g'])
-def test_hk_resource_profiles_overlays_and_one_click_commands(profile_name):
+def test_hk_resource_profiles_overlays_s01_budget_oom_guard_and_hot_switch_compat(profile_name, tmp_path):
+    """[P0-7 + P1-3] Verify overlays pass validation, enforce PG17 shared_buffers<=25% + shm_size,
+    include full S01 DB connection budget, and NEVER conflict with CJ_HOT_SWITCHES=1."""
     report = resource_profiles.validate_profile_overlay(profile_name)
     assert report['status'] == 'OK'
     assert report['total_container_mem_mb'] <= int(report['host_ram_mb'] * 0.80)
     assert report['total_db_connections'] <= report['pg_max_connections']
+    profile = resource_profiles.get_profile(profile_name)
+    assert profile.pg.shared_buffers_mb <= int(profile.postgres.mem_mb * 0.25)
+    assert profile.postgres_shm_size_mb >= profile.pg.shared_buffers_mb + 128
+
     cmd = resource_profiles.compose_command(profile_name)
     assert cmd[:4] == ['docker', 'compose', '--env-file', 'compose.env']
     assert f'deploy/hk/compose.profile-{profile_name}.yaml' in cmd
@@ -224,9 +302,32 @@ def test_hk_resource_profiles_overlays_and_one_click_commands(profile_name):
     if profile_name == '2c8g':
         assert report['effective_worker_concurrency'] == 4
         assert report['pg_max_connections'] == 150
+        # S01: (1+1)*8 + 16 + 4 + 1 + 2 + 1 + 15 = 55
+        assert report['total_db_connections'] == 55
+        assert report['pg_shared_buffers_mb'] == 384
+        assert report['postgres_shm_size_mb'] == 512
     else:
         assert report['effective_worker_concurrency'] == 16
         assert report['pg_max_connections'] == 250
+        # S01: (2+1)*16 + 64 + 16 + 1 + 2 + 1 + 25 = 157
+        assert report['total_db_connections'] == 157
+        assert report['pg_shared_buffers_mb'] == 1024
+        assert report['postgres_shm_size_mb'] == 1536
+
+    # Prove overlay compose environments coexist cleanly with CJ_HOT_SWITCHES=1 switches.env!
+    parsed = resource_profiles.parse_overlay_services(
+        (resource_profiles.HK_DIR / profile.compose_overlay).read_text(encoding='utf-8')
+    )
+    switches_file = tmp_path / 'switches.env'
+    recommended = resource_profiles.recommended_hot_switches(profile_name)
+    switches_file.write_text(''.join(f'{k}={v}\n' for k, v in sorted(recommended.items())), encoding='utf-8')
+    switches_file.chmod(0o600)
+
+    for role in ('api', 'worker'):
+        compose_env = dict(parsed[role]['environment'])
+        assert not (set(compose_env) & hot_switches.KNOWN)
+        checked = hot_switches.check(role, path=switches_file, environ=compose_env)
+        assert checked
 
 
 def test_local_postgres_pg_profile_tuning_args_opt_in_and_fail_closed(monkeypatch):
@@ -239,7 +340,7 @@ def test_local_postgres_pg_profile_tuning_args_opt_in_and_fail_closed(monkeypatc
 
     monkeypatch.setenv(resource_profiles.PG_PROFILE_ENV, '4c16g')
     args_4c = resource_profiles.active_pg_tuning_args()
-    assert 'max_connections=250' in args_4c and 'shared_buffers=2048MB' in args_4c
+    assert 'max_connections=250' in args_4c and 'shared_buffers=1024MB' in args_4c
 
     monkeypatch.setenv(resource_profiles.PG_PROFILE_ENV, '99c999g')
     with pytest.raises(ValueError, match='unknown_hk_resource_profile'):
@@ -251,7 +352,7 @@ def _safe_roster_env(profile_name='2c8g'):
     return {
         'CJ_ACCOUNT_ROSTER_ENABLED': 'on',
         'CJ_BETA_DB_TARGET': 'hk-local',
-        'CJ_SIGNIN_WORKER_DB_URI': 'postgresql://cj_signin_worker:fixture@/postgres?host=/run/g2c-pg&port=5432&sslmode=disable',
+        formal_signin.DATABASE_ENV: 'postgresql://cj_signin_worker:fixture@/postgres?host=/run/g2c-pg&port=5432&sslmode=disable',
         'CJ_MESSAGE_DELIVERY_NOTIFY': '1',
         'CJ_WORKER_DELIVERY_NOTIFY': '1',
         'CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF': '1',
@@ -263,6 +364,11 @@ def _safe_roster_env(profile_name='2c8g'):
         'CJ_WORKER_SCOPE_CONCURRENCY': str(p.worker_scope_concurrency),
         'CJ_BETA_DEMO_SUBJECTS_JSON': '[]',
     }
+
+
+def test_account_roster_safety_uses_exact_formal_signin_database_env():
+    """[P0-6] Verify SIGNIN_WORKER_URI_ENV matches formal_signin.DATABASE_ENV (`CJ_SIGNIN_WORKER_URI`)."""
+    assert account_roster_safety.SIGNIN_WORKER_URI_ENV == formal_signin.DATABASE_ENV == 'CJ_SIGNIN_WORKER_URI'
 
 
 @pytest.mark.parametrize('profile_name', ['2c8g', '4c16g'])
@@ -285,18 +391,19 @@ def test_account_roster_enabled_safety_gate_fails_closed_on_each_missing_conditi
     r = account_roster_safety.assess_account_roster_safety(bad_target, schema_version=84, signed_anchor_versions={81, 84})
     assert not r.safe and 'hk_local_target' in r.blockers
 
-    # 2. Schema < 81 or unsealed intermediate chain version (82) blocked
+    # 2. Schema < 81 or unsealed intermediate chain version (82, 83) blocked
     for ver in (80, 82, 83):
         r = account_roster_safety.assess_account_roster_safety(base, schema_version=ver, signed_anchor_versions={81, ver})
         assert not r.safe and 'schema_0081_ready' in r.blockers
 
-    # 3. Missing CJ_SIGNIN_WORKER_DB_URI blocked
+    # 3. Missing CJ_SIGNIN_WORKER_URI (and wrong legacy name CJ_SIGNIN_WORKER_DB_URI) blocked
     no_uri = dict(base)
-    no_uri.pop('CJ_SIGNIN_WORKER_DB_URI')
+    no_uri.pop('CJ_SIGNIN_WORKER_URI')
+    no_uri['CJ_SIGNIN_WORKER_DB_URI'] = 'postgresql://wrong-key@/postgres'
     r = account_roster_safety.assess_account_roster_safety(no_uri, schema_version=84, signed_anchor_versions={81, 84})
     assert not r.safe and 'signin_worker_uri_present' in r.blockers
 
-    # 4. Missing anti-empty-polling guard blocked (prevents 34 MB/h storm beyond 256 accounts)
+    # 4. Missing anti-empty-polling guard blocked
     no_notify = dict(base, CJ_WORKER_DELIVERY_NOTIFY='0')
     r = account_roster_safety.assess_account_roster_safety(no_notify, schema_version=84, signed_anchor_versions={81, 84})
     assert not r.safe and 'anti_empty_polling_guard' in r.blockers
@@ -306,8 +413,8 @@ def test_account_roster_enabled_safety_gate_fails_closed_on_each_missing_conditi
     r = account_roster_safety.assess_account_roster_safety(no_reuse, schema_version=84, signed_anchor_versions={81, 84})
     assert not r.safe and 'db_pool_and_session_reuse' in r.blockers
 
-    # 6. Pool exceeding PG max_connections blocked
-    oversub = dict(base, CJ_BETA_DB_POOL_SIZE_WORKER='200')
+    # 6. Pool exceeding PG max_connections blocked (under S01 full budget)
+    oversub = dict(base, CJ_BETA_DB_POOL_SIZE_WORKER='120')
     r = account_roster_safety.assess_account_roster_safety(oversub, schema_version=84, signed_anchor_versions={81, 84})
     assert not r.safe and 'db_pool_and_session_reuse' in r.blockers
 

@@ -1,22 +1,28 @@
-"""Run several accounts' pending messages at once (W4-6, #1750).
+"""Run several accounts' pending messages at once (W4-6, #1750; S02 refill scheduling, B110-1).
 
 `run_once` used to process every scope (account) one after another, so one
 traveler's long plan made every other traveler wait. With
 CJ_WORKER_SCOPE_CONCURRENCY=N (N > 1) different scopes run on up to N threads.
-Each scope is still handled by exactly one thread per pass, so messages of one
-account, and therefore of one conversation, keep their original order; the
-per-scope worker, leases and checks are unchanged.
+Each scope is still handled by exactly one thread at any instant, so messages
+of one account, and therefore of one conversation, keep their original order;
+the per-scope worker, leases and checks are unchanged.
+
+Completion-driven refill (S02): instead of waiting for an entire batch to drain
+when one slow account occupies a slot, freed worker slots immediately pick up
+the next pending scope (including newly arriving scopes supplied by the optional
+`next_scopes(active_scopes)` callback) while keeping strict single-thread-per-scope
+serialization.
 
 Pool guard: one plan save can hold about PEAK_CONNECTIONS database connections
 at once (Hong Kong run -46 exhausted a pool of 6). The number of scopes that
-run at the same time is capped at pool_size // PEAK_CONNECTIONS (at least one),
-so turning the switch on with the current pool of 8 keeps one scope at a time
-instead of starving each other; a pool of 16 allows two. Without a bounded pool
-scopes also stay one at a time.
+run at the same time is capped at pool_size // effective_peak_connections() (at
+least one), so turning the switch on with a small pool never starves runs; with
+CJ_WORKER_DB_SESSION_REUSE=1, effective_peak_connections drops from 7 to 2.
 
 The default is 1, which is the old sequential loop byte for byte.
 """
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from collections import deque
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import contextvars
 import logging
 import os
@@ -66,7 +72,7 @@ def max_concurrency():
     """4 (the original bound) unless CJ_WORKER_CONCURRENCY_LARGE=1, which allows up to 20.
 
     Lio runs mostly wait for the model, so more scopes at once raise throughput; the pool guard below still caps the
-    effective number at pool_size // PEAK_CONNECTIONS, so this alone never lets runs starve each other of connections.
+    effective number at pool_size // effective_peak_connections(), so this alone never lets runs starve each other.
     """
     value = os.environ.get('CJ_WORKER_CONCURRENCY_LARGE', '0')
     if value not in ('0', '1'):
@@ -107,19 +113,25 @@ def _log_once(configured, effective, pool_size):
                                              configured, effective, '-' if pool_size is None else pool_size)
 
 
-def run_scopes(scopes, run_scope, *, pool_size, on_progress=None):
+def run_scopes(scopes, run_scope, *, pool_size, on_progress=None, next_scopes=None):
     """Return (results in scope order, first failure in scope order or None).
 
     run_scope(scope) returns that scope's outcomes or raises. As before, one
     scope's failure never stops the other scopes; the caller raises it after all
     of them ran. ``on_progress``, when provided, is called after each scope finishes.
+
+    S02 completion-driven refill: when ``workers > 1`` (or when ``next_scopes`` is
+    supplied), completing any scope immediately frees its slot for the next queued
+    or newly discovered scope without waiting for slower in-flight scopes, while
+    strictly maintaining at most one active thread per scope.
     """
     configured = configured_concurrency()
     workers = effective_concurrency(configured, pool_size)
     if configured != 1:
         _log_once(configured, workers, pool_size)
-    results, failure = [], None
-    if workers == 1 or len(scopes) < 2:
+
+    if (workers == 1 or len(scopes) < 2) and next_scopes is None:
+        results, failure = [], None
         for scope in scopes:
             try:
                 results += run_scope(scope)
@@ -130,17 +142,73 @@ def run_scopes(scopes, run_scope, *, pool_size, on_progress=None):
                 if on_progress is not None:
                     on_progress()
         return results, failure
-    with ThreadPoolExecutor(max_workers=workers, thread_name_prefix='cj-scope') as pool:
-        # Each scope runs in a copy of the caller's context (for example the
-        # rejected-intake capture set by the entrypoint), as the sequential loop did.
-        futures = [pool.submit(contextvars.copy_context().run, run_scope, scope) for scope in scopes]
-        if on_progress is not None:
-            for _ in as_completed(futures):
-                on_progress()
-        for future in futures:
-            try:
-                results += future.result()
-            except Exception as error:
-                if failure is None:
-                    failure = error
+
+    queue = deque()
+    queued_set = set()
+    for scope in scopes:
+        if scope not in queued_set:
+            queue.append(scope)
+            queued_set.add(scope)
+
+    outcomes_by_order = {}
+    errors_by_order = {}
+    active_scopes = set()
+    in_flight = {}
+    next_order = 0
+
+    def _refill_from_callback():
+        if next_scopes is None:
+            return
+        try:
+            discovered = next_scopes(frozenset(active_scopes))
+        except Exception as error:
+            nonlocal next_order
+            errors_by_order[next_order] = error
+            next_order += 1
+            return
+        if not discovered:
+            return
+        for candidate in discovered:
+            if candidate not in active_scopes and candidate not in queued_set:
+                queue.append(candidate)
+                queued_set.add(candidate)
+
+    with ThreadPoolExecutor(max_workers=max(1, workers), thread_name_prefix='cj-scope') as pool:
+        def _submit_available():
+            nonlocal next_order
+            while len(in_flight) < max(1, workers) and queue:
+                scope = queue.popleft()
+                queued_set.discard(scope)
+                if scope in active_scopes:
+                    continue
+                active_scopes.add(scope)
+                order_idx = next_order
+                next_order += 1
+                # Each scope runs in a copy of the caller's context, as the sequential loop did.
+                future = pool.submit(contextvars.copy_context().run, run_scope, scope)
+                in_flight[future] = (order_idx, scope)
+
+        _submit_available()
+        while in_flight:
+            done, _ = wait(in_flight.keys(), return_when=FIRST_COMPLETED)
+            for future in done:
+                order_idx, scope = in_flight.pop(future)
+                active_scopes.discard(scope)
+                try:
+                    outcomes_by_order[order_idx] = list(future.result())
+                except Exception as error:
+                    errors_by_order[order_idx] = error
+                finally:
+                    if on_progress is not None:
+                        on_progress()
+            _refill_from_callback()
+            _submit_available()
+
+    results = []
+    failure = None
+    for idx in range(next_order):
+        if idx in outcomes_by_order:
+            results.extend(outcomes_by_order[idx])
+        elif idx in errors_by_order and failure is None:
+            failure = errors_by_order[idx]
     return results, failure

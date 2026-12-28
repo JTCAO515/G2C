@@ -1,7 +1,16 @@
 """National GB/T 2260 city-bound weather queries and public references (B110-1, #I05).
 
 Preserves the additive `LIO-weather-query.1` wire codec while replacing the 7-city hardcoded
-whitelist with the compiled 372-city, 8-language GB/T 2260 geo catalog (`gbt2260_catalog.v1.json`).
+whitelist with the compiled 372-city, 8-language GB/T 2260 geo catalog (`gbt2260_catalog.v1.json`)
+paired with verified WGS-84 administrative-seat coordinates (`gbt2260_city_centers.v1.json`).
+
+Safety invariants (fail-closed):
+- Every one of the 372 cities resolves to its own real administrative-seat WGS-84 `(lat, lng)`;
+  provincial-capital spoofing fallback is strictly forbidden (fail closed `None` if a city lacks
+  a verified city center).
+- Respects `require_suffix` from the GB/T 2260 compiler: ambiguous bare names (e.g. `朝阳`, `吉林`,
+  `中山`, `东方`, `阿里`, `海南`, `天门`, `和田`) NEVER resolve without their explicit suffix or
+  6-digit adcode / `CN_XXXXXX` key.
 """
 from __future__ import annotations
 
@@ -9,6 +18,7 @@ from dataclasses import asdict, dataclass
 from datetime import date
 from functools import lru_cache
 import json
+from pathlib import Path
 import re
 from typing import Any, Mapping
 
@@ -26,6 +36,7 @@ from .lio_v4_geo_resolver import (
 
 VERSION = 'LIO-weather-query.1'
 CITY_EFFECT = 'lio_weather_city.1:'
+_CENTERS_PATH = Path(__file__).resolve().parent / 'geo_data' / 'gbt2260_city_centers.v1.json'
 
 # Verified China Weather (weather.com.cn) station IDs for direct public reference links.
 # Strictly verified entries only (fail-closed: unverified county/district codes return None).
@@ -81,8 +92,8 @@ PUBLIC_FORECASTS: dict[str, str] = {
     '820000': '101330101',  # Macau
 }
 
-_ADCODE_RE = re.compile(r'^[0-9]{6}$')
-_CITY_KEY_RE = re.compile(r'^CN_([0-9]{6})$', re.IGNORECASE)
+_ADCODE_RE = re.compile(r'^[0-9]{6}$', re.ASCII)
+_CITY_KEY_RE = re.compile(r'^CN_([0-9]{6})$', re.ASCII | re.IGNORECASE)
 _MUNICIPALITY_PREFIXES = frozenset({'11', '12', '31', '50', '81', '82'})
 
 
@@ -99,7 +110,7 @@ class WeatherCity:
     province_adcode: str
     lat: float
     lng: float
-    coordinate_precision: str  # 'city_center' | 'province_capital_fallback'
+    coordinate_precision: str  # 'city_center'
     timezone: str = 'Asia/Shanghai'
     public_reference_url: str | None = None
 
@@ -139,6 +150,19 @@ class WeatherQuery:
 
 
 @lru_cache(maxsize=1)
+def _load_city_centers() -> Mapping[str, tuple[float, float]]:
+    if not _CENTERS_PATH.is_file():
+        return {}
+    doc = json.loads(_CENTERS_PATH.read_text(encoding='utf-8'))
+    raw_centers = doc.get('centers') or {}
+    out: dict[str, tuple[float, float]] = {}
+    for city_key, coord in raw_centers.items():
+        if isinstance(coord, list) and len(coord) == 2:
+            out[str(city_key)] = (float(coord[0]), float(coord[1]))
+    return out
+
+
+@lru_cache(maxsize=1)
 def _weather_city_index() -> tuple[
     Mapping[str, dict[str, Any]],
     Mapping[str, str],
@@ -148,37 +172,39 @@ def _weather_city_index() -> tuple[
     cat = get_geo_catalog()
     cities: dict[str, dict[str, Any]] = dict(cat['cities'])
     lookup: dict[str, str] = {}
-    province_centers: dict[str, tuple[float, float]] = {}
+    centers: dict[str, tuple[float, float]] = dict(_load_city_centers())
 
-    # 1. Province fallback centers (every one of the 34 provinces has >= 1 city with a center).
+    # Prefer explicit catalog centers where provided; NEVER fall back to provincial capitals.
     for city_key, entry in sorted(cities.items()):
         center = entry.get('center')
-        prov = entry['province_adcode']
         if isinstance(center, list) and len(center) == 2:
-            coord = (float(center[0]), float(center[1]))
-            # Prefer provincial capital (XX0100) or municipality/SAR (XX0000).
-            if prov not in province_centers or entry['adcode'] in (f'{prov[:2]}0100', prov):
-                province_centers[prov] = coord
+            centers[city_key] = (float(center[0]), float(center[1]))
 
-    # 2. Direct catalog aliases (8 languages + exonyms + official/short Chinese).
+    # 1. Direct catalog aliases (already honors require_suffix across all 8 languages + exonyms).
     for norm_key, entries in cat['alias_index'].items():
         if entries:
             lookup[norm_key] = entries[0]['city_key']
 
-    # 3. Slugs, localized names, short/official names (including require_suffix cities).
+    # 2. Slugs, localized names, official/short names — strictly respecting require_suffix!
     for city_key, entry in cities.items():
-        for candidate in (
-            entry['slug'],
-            entry['slug'].replace('_', ' '),
-            entry['official_zh'],
-            entry['short_zh'],
-            *(entry.get('names') or {}).values(),
-        ):
+        if entry.get('require_suffix'):
+            # Ambiguous names (e.g. 朝阳/中山/阿里/吉林/东方/海南/天门/和田) only match
+            # their explicit official_zh (or alias_index entries that include suffix).
+            candidates: tuple[Any, ...] = (entry['official_zh'],)
+        else:
+            candidates = (
+                entry['slug'],
+                entry['slug'].replace('_', ' '),
+                entry['official_zh'],
+                entry['short_zh'],
+                *(entry.get('names') or {}).values(),
+            )
+        for candidate in candidates:
             norm = normalize_alias_key(str(candidate))
             if norm and norm not in lookup:
                 lookup[norm] = city_key
 
-    # 4. Unambiguous sub-anchors (e.g. 阳朔 -> 桂林, 九寨沟 -> 阿坝, 敦煌 -> 酒泉, 鼓浪屿 -> 厦门).
+    # 3. Unambiguous sub-anchors (e.g. 阳朔 -> 桂林, 九寨沟 -> 阿坝, 敦煌 -> 酒泉, 鼓浪屿 -> 厦门).
     for anchor in cat.get('sub_anchors', ()):
         ck = anchor.get('city_key')
         if ck not in cities:
@@ -188,13 +214,13 @@ def _weather_city_index() -> tuple[
             if norm and norm not in lookup:
                 lookup[norm] = ck
 
-    return cities, lookup, province_centers
+    return cities, lookup, centers
 
 
 def supported_city_count() -> int:
-    """Return total national GB/T 2260 cities supported (372)."""
-    cities, _, _ = _weather_city_index()
-    return len(cities)
+    """Return total national GB/T 2260 cities supported with verified city-center coordinates (372)."""
+    cities, _, centers = _weather_city_index()
+    return sum(1 for ck in cities if ck in centers)
 
 
 def _adcode_to_city_key(adcode: str, cities: Mapping[str, dict[str, Any]]) -> str | None:
@@ -217,14 +243,15 @@ def _adcode_to_city_key(adcode: str, cities: Mapping[str, dict[str, Any]]) -> st
 def resolve_weather_city(query: str, *, locale: str = 'zh') -> WeatherCity | None:
     """Resolve any of the 372 GB/T 2260 cities (adcode, CN_XXXXXX, slug, or 8-language alias).
 
-    Returns None fail-closed when the query does not match a known GB/T 2260 city.
+    Returns None fail-closed when the query does not match a known GB/T 2260 city, omits a
+    mandatory suffix for an ambiguous city, or lacks a verified city-center coordinate.
     """
     if type(query) is not str:
         return None
     raw = query.strip()
     if not raw or len(raw) > 120:
         return None
-    cities, lookup, province_centers = _weather_city_index()
+    cities, lookup, centers = _weather_city_index()
 
     city_key: str | None = None
     ck_match = _CITY_KEY_RE.fullmatch(raw)
@@ -242,18 +269,13 @@ def resolve_weather_city(query: str, *, locale: str = 'zh') -> WeatherCity | Non
     if city_key is None or city_key not in cities:
         return None
 
-    entry = cities[city_key]
-    center = entry.get('center')
-    if isinstance(center, list) and len(center) == 2:
-        lat, lng = float(center[0]), float(center[1])
-        precision = 'city_center'
-    else:
-        fallback = province_centers.get(entry['province_adcode'])
-        if fallback is None:
-            return None
-        lat, lng = fallback
-        precision = 'province_capital_fallback'
+    coord = centers.get(city_key)
+    if coord is None:
+        # Fail closed: never spoof a distant provincial capital's coordinates/alerts for this city.
+        return None
+    lat, lng = coord
 
+    entry = cities[city_key]
     adcode = str(entry['adcode'])
     return WeatherCity(
         adcode=adcode,
@@ -265,7 +287,7 @@ def resolve_weather_city(query: str, *, locale: str = 'zh') -> WeatherCity | Non
         province_adcode=str(entry['province_adcode']),
         lat=lat,
         lng=lng,
-        coordinate_precision=precision,
+        coordinate_precision='city_center',
         public_reference_url=reference(adcode),
     )
 

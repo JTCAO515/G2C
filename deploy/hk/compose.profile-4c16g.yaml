@@ -1,12 +1,20 @@
-# Build 110 (B110-1, #I06) — HK 4C16G one-click scale-up resource profile overlay (3,000+ DAU ready).
+# Build 110 (B110-1, #I06) — HK 4C16G one-click vertical scale-up resource profile overlay.
 # Stack after compose.yaml + compose.local-pg.yaml:
 #   docker compose --env-file compose.env -f deploy/hk/compose.yaml \
 #     -f deploy/hk/compose.local-pg.yaml -f deploy/hk/compose.profile-4c16g.yaml up -d
 # Total container mem_limit: 8,448 MiB (8.25 GiB) on a 16 GiB ECS host (7.75 GiB OS/page-cache headroom).
-# Total DB connections: 2*16 (api) + 64 (worker) + 1 (LISTEN) + 25 (ops reserve) = 122 <= 250 (pg max_connections).
+# PG17 shared_buffers=1024MB (25.0% of 4g container) with explicit shm_size=1536m (prevents PG17 OOM).
+# Full S01 DB connection budget:
+#   (2+1)*16 (API + SIGHUP rolling reload overlap) + 64 (worker pool) + 16 (dedicated worker_lease)
+#   + 1 (LISTEN) + 2 (cj_signin_worker) + 1 (cj_trace) + 25 (ops reserve) = 157 <= 250 (pg max_connections).
+# NOTE: Only STRUCTURAL switches (pool sizes, processes, concurrency) and CJ_HK_PG_PROFILE belong here;
+# hot switches (CJ_MESSAGE_DELIVERY_NOTIFY, CJ_WORKER_DELIVERY_NOTIFY, CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF,
+# CJ_WORKER_DB_SESSION_REUSE, CJ_WORKER_IDLE_BACKOFF_SECONDS) live solely in /srv/g2c-beta/switches/switches.env
+# when CJ_HOT_SWITCHES=1 to avoid hot_switch_also_set_outside_switches_file conflicts.
 services:
   postgres:
     mem_limit: 4g
+    shm_size: 1536m
     cpus: "2.0"
     environment:
       CJ_HK_PG_PROFILE: "4c16g"
@@ -17,7 +25,6 @@ services:
       CJ_API_PROCESSES: "2"
       CJ_BETA_DB_POOL_LARGE: "1"
       CJ_BETA_DB_POOL_SIZE: "16"
-      CJ_MESSAGE_DELIVERY_NOTIFY: "1"
   worker:
     mem_limit: 2g
     cpus: "2.0"
@@ -28,10 +35,6 @@ services:
       CJ_BETA_DB_POOL_SIZE_WORKER: "64"
       CJ_WORKER_CONCURRENCY_LARGE: "1"
       CJ_WORKER_SCOPE_CONCURRENCY: "16"
-      CJ_WORKER_DELIVERY_NOTIFY: "1"
-      CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF: "1"
-      CJ_WORKER_DB_SESSION_REUSE: "1"
-      CJ_WORKER_IDLE_BACKOFF_SECONDS: "5"
   caddy:
     mem_limit: 256m
     cpus: "0.5"

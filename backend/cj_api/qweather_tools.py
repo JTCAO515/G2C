@@ -288,6 +288,7 @@ def safe_weather_query(service, request, reserve=None):
                 'city': None,
                 'items': [],
             }
+        payload['version'] = VERSION
         payload['kind'] = request.kind
         return payload
     return service.query(request, reserve if reserve is not None else (lambda _op, _lim: None))

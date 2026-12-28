@@ -323,6 +323,7 @@ def test_perf_switches_are_registered_per_reading_role_without_breaking_common_e
                     'CJ_EXTERNAL_GUARD','CJ_EXTERNAL_CACHE','CJ_GUARD_AMAP_RATE','CJ_GUARD_AMAP_BURST','CJ_GUARD_AMAP_FAILURES',
                     'CJ_GUARD_AMAP_OPEN_SECONDS','CJ_GUARD_MODEL_RATE','CJ_GUARD_MODEL_BURST','CJ_GUARD_MODEL_FAILURES',
                     'CJ_GUARD_MODEL_OPEN_SECONDS','CJ_WORKER_DELIVERY_NOTIFY',
+                    'CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF','CJ_WORKER_DB_SESSION_REUSE',
                     'CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON','CJ_LIO_SKIP_INTAKE_LATER'}
     for role,mine,other in (('api',api,worker-api),('worker',worker,api-worker)):
         base=''.join(name+'=fixture-only\n'for name in sorted(configuration.SECRET_FILES[role][role]))

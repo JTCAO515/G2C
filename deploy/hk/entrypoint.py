@@ -361,7 +361,11 @@ def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,
     if delivery_listener.enabled():
         if getattr(database,'conninfo',None) is None:delivery_listener.alert_unavailable()
         else:
-            listener=(delivery_listener.DeliveryListener(database.conninfo,reconnect_backoff=True)
+            listener=(delivery_listener.DeliveryListener(
+                          database.conninfo,
+                          reconnect_backoff=True,
+                          trusted_seconds=delivery_listener.ADAPTIVE_TRUSTED_SECONDS,
+                      )
                       if adaptive_notify else delivery_listener.DeliveryListener(database.conninfo))
             scan=run_worker.DeliveryScan()
             if adaptive_notify:

@@ -1,6 +1,6 @@
-"""B110-1 (#I05): National GB/T 2260 QWeather & lio_weather expansion, 4-tier TTL cache, and $0 no-key degradation."""
+"""B110-1 (#I05): National GB/T 2260 QWeather & lio_weather expansion, 372 unique city centers, require_suffix guard, 4-tier TTL cache, and $0 no-key degradation."""
 from contextlib import contextmanager
-import json
+import math
 import unittest
 
 import httpx
@@ -20,6 +20,7 @@ from cj_api.qweather_tools import (
     CACHE_TTLS,
     QWeather,
     ROUTE as WEATHER_ROUTE,
+    VERSION as QWEATHER_VERSION,
     WeatherInput,
     register_weather,
     safe_weather_query,
@@ -58,6 +59,15 @@ ALERTS_PAYLOAD = {
 }
 
 
+def _haversine_km(lat1, lng1, lat2, lng2):
+    r = 6371.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lng2 - lng1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(a))
+
+
 class _Clock:
     def __init__(self, start=1000.0):
         self.now = float(start)
@@ -75,10 +85,13 @@ def _mock_client(handler):
 
 
 class NationalWeatherExpansionTests(unittest.TestCase):
-    def test_all_372_gbt2260_cities_resolve_with_finite_china_coordinates(self):
+    def test_all_372_gbt2260_cities_resolve_to_unique_real_city_centers_zero_capital_spoofing(self):
+        """[P1-4] Every single one of the 372 cities resolves to its own real city_center coordinate
+        (zero provincial-capital fallback spoofing)."""
         catalog = get_geo_catalog()
         self.assertEqual(supported_city_count(), 372)
         self.assertEqual(len(catalog['cities']), 372)
+        seen_coords = set()
         for city_key, entry in catalog['cities'].items():
             adcode = entry['adcode']
             by_key = resolve_weather_city(city_key)
@@ -89,16 +102,55 @@ class NationalWeatherExpansionTests(unittest.TestCase):
             self.assertIsNotNone(by_zh, entry['official_zh'])
             self.assertEqual(by_key.adcode, adcode)
             self.assertEqual(by_adcode.city_key, city_key)
-            self.assertTrue(18.0 <= by_key.lat <= 54.0, (city_key, by_key.lat))
+            self.assertEqual(by_key.coordinate_precision, 'city_center')
+            # Sansha (CN_460300) is at 16.83N; northernmost Heilongjiang ~50.4N.
+            self.assertTrue(16.0 <= by_key.lat <= 54.0, (city_key, by_key.lat))
             self.assertTrue(73.0 <= by_key.lng <= 135.5, (city_key, by_key.lng))
+            seen_coords.add((round(by_key.lat, 4), round(by_key.lng, 4)))
+        # All 372 cities have distinct administrative-seat coordinates (no capital clones!).
+        self.assertEqual(len(seen_coords), 372)
+
+        # Spot-check distant non-capital cities are NOT placed at their provincial capitals!
+        distant_pairs = (
+            ('CN_150700', 'CN_150100', 800.0),   # Hulunbuir vs Hohhot (~1000+ km)
+            ('CN_654300', 'CN_650100', 400.0),   # Altay vs Urumqi (~450+ km)
+            ('CN_653200', 'CN_650100', 900.0),   # Hotan vs Urumqi (~980+ km)
+            ('CN_542500', 'CN_540100', 900.0),   # Ngari vs Lhasa (~1050+ km)
+            ('CN_532800', 'CN_530100', 350.0),   # Xishuangbanna vs Kunming (~390+ km)
+            ('CN_440800', 'CN_440100', 300.0),   # Zhanjiang vs Guangzhou (~360+ km)
+        )
+        for city_ck, capital_ck, min_km in distant_pairs:
+            c = resolve_weather_city(city_ck)
+            cap = resolve_weather_city(capital_ck)
+            dist = _haversine_km(c.lat, c.lng, cap.lat, cap.lng)
+            self.assertGreater(dist, min_km, (city_ck, capital_ck, dist))
+
+    def test_p1_4_require_suffix_ambiguous_bare_names_do_not_mismatch(self):
+        """[P1-4] Bare ambiguous names (`朝阳`, `吉林`, `中山`, `东方`, `阿里`, `海南`, `天门`, `和田`)
+        must return None fail-closed, while explicit suffixed forms & adcodes resolve cleanly."""
+        ambiguous_cases = (
+            ('朝阳', '朝阳市', '211300'),
+            ('吉林', '吉林市', '220200'),
+            ('中山', '中山市', '442000'),
+            ('东方', '东方市', '469007'),
+            ('阿里', '阿里地区', '542500'),
+            ('海南', '海南藏族自治州', '632500'),
+            ('天门', '天门市', '429006'),
+            ('和田', '和田地区', '653200'),
+        )
+        for bare, official, adcode in ambiguous_cases:
+            with self.subTest(bare=bare, official=official):
+                self.assertIsNone(resolve_weather_city(bare))
+                resolved = resolve_weather_city(official)
+                self.assertIsNotNone(resolved)
+                self.assertEqual(resolved.adcode, adcode)
+                self.assertEqual(resolve_weather_city(adcode).adcode, adcode)
 
     def test_eight_language_aliases_exonyms_and_sub_anchors_resolve_nationally(self):
         cases = (
-            # Legacy 3 cities preserve exact 2-decimal coordinates
             ('beijing', '110000', ('39.90', '116.41')),
             ('shanghai', '310000', ('31.23', '121.47')),
             ('chengdu', '510100', ('30.57', '104.07')),
-            # 8-language aliases & exonyms
             ('베이징', '110000', None),
             ('ペキン', '110000', None),
             ('Pékin', '110000', None),
@@ -107,7 +159,6 @@ class NationalWeatherExpansionTests(unittest.TestCase):
             ('Пекин', '110000', None),
             ('Canton', '440100', None),
             ('상하이', '310000', None),
-            # High-growth inbound destinations beyond the old 3/7 city whitelist
             ('张家界', '430800', None),
             ('Zhangjiajie', '430800', None),
             ('哈尔滨', '230100', None),
@@ -118,7 +169,6 @@ class NationalWeatherExpansionTests(unittest.TestCase):
             ('Hong Kong', '810000', None),
             ('Macau', '820000', None),
             ('CN_430800', '430800', None),
-            # Unambiguous sub-anchors resolve to parent prefecture
             ('阳朔', '450300', None),
             ('九寨沟', '513200', None),
             ('敦煌', '620900', None),
@@ -140,9 +190,7 @@ class NationalWeatherExpansionTests(unittest.TestCase):
                 self.assertIsNone(resolve_weather_city(bad))
         with self.assertRaises(ValidationError):
             WeatherInput(version='WEATHER.1', kind='current', language='en', city='Atlantis')
-        # Unverified county code 330782 (Yiwu) keeps fail-closed None public reference.
         self.assertIsNone(reference('330782'))
-        # Major national destinations get verified weather.com.cn reference URLs.
         self.assertEqual(reference('430800'), 'https://www.weather.com.cn/weather/101251101.shtml')
         self.assertEqual(reference('230100'), 'https://www.weather.com.cn/weather/101050101.shtml')
 
@@ -153,7 +201,7 @@ class NationalWeatherExpansionTests(unittest.TestCase):
         ):
             req = WeatherInput(version='WEATHER.1', kind='daily', language=lang, city=city_name)
             lat_s, lng_s = req.coordinates()
-            self.assertTrue(18.0 <= float(lat_s) <= 54.0)
+            self.assertTrue(16.0 <= float(lat_s) <= 54.0)
             self.assertTrue(73.0 <= float(lng_s) <= 135.5)
 
     def test_four_level_tiered_ttl_cache_behavior(self):
@@ -184,37 +232,31 @@ class NationalWeatherExpansionTests(unittest.TestCase):
         }
         reserve = lambda _op, _lim: None
 
-        # Initial fill: 1 fetch per tier.
         for kind, req in reqs.items():
             qw.query(req, reserve)
         self.assertEqual(calls, {'alerts': 1, 'current': 1, 'hourly': 1, 'daily': 1})
 
-        # At t+30s: all 4 tiers hit cache (0 new upstream calls).
         clock.now += 30.0
         for req in reqs.values():
             qw.query(req, reserve)
         self.assertEqual(calls, {'alerts': 1, 'current': 1, 'hourly': 1, 'daily': 1})
 
-        # At t+50s (>45s alerts TTL, <600s current TTL): ONLY alerts refetches!
         clock.now += 20.0
         for req in reqs.values():
             qw.query(req, reserve)
         self.assertEqual(calls, {'alerts': 2, 'current': 1, 'hourly': 1, 'daily': 1})
 
-        # At t+610s (>600s current TTL, <1800s hourly TTL): alerts + current refetch; hourly & daily stay cached!
         clock.now += 560.0
         for req in reqs.values():
             qw.query(req, reserve)
         self.assertEqual(calls, {'alerts': 3, 'current': 2, 'hourly': 1, 'daily': 1})
 
-        # At t+1850s (>1800s hourly TTL, <10800s daily TTL): daily STILL cached!
         clock.now += 1240.0
         for req in reqs.values():
             qw.query(req, reserve)
         self.assertEqual(calls['daily'], 1)
         self.assertEqual(calls['hourly'], 2)
 
-        # At t+10850s (>10800s daily TTL): daily finally refetches.
         clock.now += 9000.0
         qw.query(reqs['daily'], reserve)
         self.assertEqual(calls['daily'], 2)
@@ -223,24 +265,31 @@ class NationalWeatherExpansionTests(unittest.TestCase):
         self.assertEqual(stats['daily']['ttl_seconds'], 10800)
         self.assertGreaterEqual(stats['daily']['hits'], 3)
 
-    def test_no_key_safe_degradation_makes_zero_external_calls(self):
+    def test_no_key_safe_degradation_makes_zero_external_calls_and_consistent_weather_version(self):
         self.assertIsNone(QWeather.from_credentials(None, None))
         self.assertIsNone(QWeather.from_credentials('example.yun.qweatherapi.com', ''))
         self.assertIsNone(QWeather.from_credentials('', KEY))
 
-        req = WeatherInput(version='WEATHER.1', kind='daily', language='en', city='Harbin')
-        degraded = safe_weather_query(None, req)
-        self.assertFalse(degraded['available'])
-        self.assertTrue(degraded['degraded'])
-        self.assertEqual(degraded['external_calls'], 0)
-        self.assertEqual(degraded['city']['adcode'], '230100')
-        self.assertEqual(degraded['city']['public_reference_url'], 'https://www.weather.com.cn/weather/101050101.shtml')
+        req_city = WeatherInput(version='WEATHER.1', kind='daily', language='en', city='Harbin')
+        degraded_city = safe_weather_query(None, req_city)
+        self.assertEqual(degraded_city['version'], QWEATHER_VERSION)
+        self.assertEqual(degraded_city['kind'], 'daily')
+        self.assertFalse(degraded_city['available'])
+        self.assertTrue(degraded_city['degraded'])
+        self.assertEqual(degraded_city['external_calls'], 0)
+        self.assertEqual(degraded_city['city']['adcode'], '230100')
+        self.assertEqual(degraded_city['city']['coordinate_precision'], 'city_center')
+        self.assertEqual(degraded_city['city']['public_reference_url'], 'https://www.weather.com.cn/weather/101050101.shtml')
+
+        req_coords = WeatherInput(version='WEATHER.1', kind='alerts', language='en', lat=39.9, lng=116.4)
+        degraded_coords = safe_weather_query(None, req_coords)
+        self.assertEqual(degraded_coords['version'], QWEATHER_VERSION)
+        self.assertEqual(degraded_coords['kind'], 'alerts')
 
         summary = degraded_weather_summary('张家界', locale='zh')
         self.assertEqual(summary['external_calls'], 0)
         self.assertEqual(summary['city']['city_key'], 'CN_430800')
 
-        # Route registered without service fails closed (401 unauthenticated, 403 not_enabled with bearer) with $0 outbound calls.
         app = FastAPI()
         register_weather(app, service=None)
         with TestClient(app) as client:

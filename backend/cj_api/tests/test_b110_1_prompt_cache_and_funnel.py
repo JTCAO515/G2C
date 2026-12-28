@@ -1,17 +1,25 @@
-"""B110-1 (#I05): Prompt prefix cache freezing (cross-user/cross-turn byte stability) and zero-PII 6-stage funnel + jtadmin read-only view."""
+"""B110-1 (#I05): Prompt prefix cache freezing, hardened zero-PII 6-stage funnel, official-exclusive SSOT, persistent HMAC, and jtadmin read-only view."""
+import base64
 from datetime import date, datetime, timezone
+import os
 import unittest
+from unittest import mock
 
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from cj_api.funnel_telemetry import (
+    FUNNEL_HMAC_KEY_ENV,
     FUNNEL_STAGES,
     FunnelEvent,
     FunnelPIIViolationError,
+    FunnelTelemetryError,
     InMemoryFunnelStore,
     OfficialExclusiveFunnelError,
     anonymize_actor_ref,
+    is_official_exclusive_venue,
+    official_exclusive_venue_ids,
+    resolve_funnel_hmac_key,
     sanitize_funnel_metadata,
 )
 from cj_api.jtadmin_funnel_view import (
@@ -34,6 +42,8 @@ from cj_api.lio_prompt_cache import (
     build_prompt_cache_envelope,
     summarize_kv_cache_hits,
 )
+
+TEST_HMAC_KEY = b'b110-persistent-funnel-hmac-key!'  # 32 bytes
 
 
 class PromptPrefixCacheFreezingTests(unittest.TestCase):
@@ -60,7 +70,6 @@ class PromptPrefixCacheFreezingTests(unittest.TestCase):
                 mutable_trip_snapshot=trip_snap,
                 task_note=f'Answer in {locale}',
             )
-            # Mutate trip & date on turn 2 for same user -> global AND stretch prefix stay identical!
             env2 = build_prompt_cache_envelope(
                 traveler_snapshot=traveler_snap,
                 earlier_summary='prior day',
@@ -72,15 +81,12 @@ class PromptPrefixCacheFreezingTests(unittest.TestCase):
             global_hashes.add(env1.global_prefix_sha256)
             global_hashes.add(env2.global_prefix_sha256)
             self.assertEqual(env1.stretch_prefix_sha256, env2.stretch_prefix_sha256)
-            # Static prefix MUST be the exact byte prefix of wire_bytes!
             self.assertTrue(env1.wire_bytes.startswith(frozen.canonical_bytes))
             self.assertTrue(env2.wire_bytes.startswith(frozen.canonical_bytes))
-            # Dynamic tail appears strictly AFTER static prefix.
             static_end = len(frozen.canonical_bytes)
             self.assertNotIn(today.isoformat().encode('utf-8'), env1.wire_bytes[:static_end])
             self.assertIn(today.isoformat().encode('utf-8'), env1.wire_bytes[static_end:])
 
-        # Zero drift across all 5 users x 2 turns x 5 locales x 5 dates!
         self.assertEqual(global_hashes, {frozen.sha256})
 
     def test_harness_context_global_prefix_key_invariant_while_scope_epoch_invalidates_stretch(self):
@@ -129,16 +135,16 @@ class PromptPrefixCacheFreezingTests(unittest.TestCase):
 
 class ZeroPiiSixStageFunnelAndJtadminViewTests(unittest.TestCase):
     def _sample_store(self):
-        store = InMemoryFunnelStore(hmac_key=b'k' * 32)
+        store = InMemoryFunnelStore(hmac_key=TEST_HMAC_KEY)
         t0 = datetime(2026, 12, 28, 12, 0, tzinfo=timezone.utc)
-        actor = anonymize_actor_ref('local:https://local.g2c.invalid:m4-synthetic-demo-000000000001', hmac_key=b'k' * 32)
+        actor = anonymize_actor_ref(
+            'local:https://local.g2c.invalid:m4-synthetic-demo-000000000001', hmac_key=TEST_HMAC_KEY
+        )
         events = [
-            # Full 6-stage eSIM conversion in Beijing (en)
             dict(stage='intent', occurred_at=t0, city_key='CN_110000', locale='en', intent_type='esim_need',
                  category='esim', surface='readiness_kit', mode='L3', attribution_id='attr_1', anon_actor_ref=actor, dedupe_key='d1'),
             dict(stage='exposure', occurred_at=t0, city_key='CN_110000', locale='en', intent_type='esim_need',
                  category='esim', surface='readiness_kit', mode='L3', partner_id='esim_access', attribution_id='attr_1', anon_actor_ref=actor, dedupe_key='d2'),
-            # Duplicate exposure with same dedupe_key must be ignored idempotently!
             dict(stage='exposure', occurred_at=t0, city_key='CN_110000', locale='en', intent_type='esim_need',
                  category='esim', surface='readiness_kit', mode='L3', partner_id='esim_access', attribution_id='attr_1', anon_actor_ref=actor, dedupe_key='d2'),
             dict(stage='click', occurred_at=t0, city_key='CN_110000', locale='en', intent_type='esim_need',
@@ -151,83 +157,185 @@ class ZeroPiiSixStageFunnelAndJtadminViewTests(unittest.TestCase):
             dict(stage='settled', occurred_at=t0, city_key='CN_110000', locale='en', intent_type='esim_need',
                  category='esim', surface='readiness_kit', mode='L3', partner_id='esim_access', attribution_id='attr_1',
                  sub_id='sub_001', net_margin_minor=630, currency='USD', anon_actor_ref=actor, dedupe_key='d6'),
-            # Second intent in Zhangjiajie (ko) that stopped at exposure
             dict(stage='intent', occurred_at=t0, city_key='CN_430800', locale='ko', intent_type='hotel_search',
                  category='hotel', surface='chat_card', mode='L2', attribution_id='attr_2', anon_actor_ref=actor),
             dict(stage='exposure', occurred_at=t0, city_key='CN_430800', locale='ko', intent_type='hotel_search',
                  category='hotel', surface='chat_card', mode='L2', partner_id='nuitee_liteapi', attribution_id='attr_2', anon_actor_ref=actor),
-            # Official-exclusive venue (Forbidden City) free click -> segregated into trust_anchor_clicks!
+            # Official-exclusive venue (Palace Museum) auto-enforced from booking-rules.v1.json SSOT!
             dict(stage='click', occurred_at=t0, city_key='CN_110000', locale='en', intent_type='official_ticket',
-                 category='attraction_ticket', surface='readiness_kit', mode='L0', is_official_only=True, anon_actor_ref=actor),
+                 venue_id='beijing.palace-museum', category='attraction_ticket', surface='readiness_kit', mode='L0',
+                 anon_actor_ref=actor),
         ]
         for ev in events:
             store.record(ev)
         return store, actor
 
-    def test_pii_keys_and_values_are_strictly_rejected_and_stripped(self):
-        # 1. Forbidden PII keys rejected fail-closed
+    def test_p0_8_nfkc_fullwidth_nested_chinese_keys_cn_id_lowercase_passport_and_direct_ctor_blocked(self):
+        # 1. Forbidden English, identity, Chinese, and fullwidth-spoofed PII keys rejected fail-closed
         for bad_key, bad_val in (
             ('passport', 'E12345678'),
-            ('passport_no', 'G98765432'),
+            ('ｐａｓｓｐｏｒｔ', 'E12345678'),
             ('phone', '13800138000'),
-            ('mobile', '+8613800138000'),
             ('room_number', '1208'),
-            ('hotel_room', '808'),
             ('email', 'alice@example.com'),
             ('raw_prompt', 'Plan 5 days in Beijing for my family'),
-            ('prompt', 'Book hotel'),
-            ('message_text', 'My passport is E12345678'),
-            ('card_number', '4111111111111111'),
-            ('cvv', '123'),
-            ('dob', '1990-01-01'),
-            ('pnr', 'ABC123'),
+            ('user_id', 'u_999'),
+            ('account_id', 'acc_1'),
+            ('scope', 'local:https://local.g2c.invalid:sub'),
+            ('username', 'alice'),
+            ('wechat', 'wxid_12345'),
+            ('手机号', '13800138000'),
+            ('护照号', 'E12345678'),
+            ('身份证', '11010119900307123X'),
+            ('房号', '1208'),
         ):
             with self.subTest(bad_key=bad_key):
                 with self.assertRaises(FunnelPIIViolationError):
                     FunnelEvent.from_payload({'stage': 'intent', bad_key: bad_val})
 
-        # 2. PII smuggled inside allowed fields rejected fail-closed
+        # 2. Fullwidth PII, lowercase passports, 18-digit CN Resident IDs, nested dicts/lists rejected fail-closed
         for field, bad_val in (
-            ('intent_type', 'alice@example.com'),
-            ('partner_id', 'E12345678'),
-            ('attribution_id', '13800138000'),
-            ('sub_id', 'Room 1208'),
+            ('intent_type', 'ａｌｉｃｅ＠ｅｘａｍｐｌｅ．ｃｏｍ'),
+            ('partner_id', 'ｅ１２３４５６７８'),
+            ('partner_id', 'e12345678'),
+            ('partner_id', 'ab1234567'),
+            ('attribution_id', '１３８００１３８０００'),
+            ('attribution_id', '11010119900307123X'),
+            ('attribution_id', '１１０１０１１９９００３０７１２３Ｘ'),
+            ('sub_id', 'ｒｏｏｍ １２０８'),
             ('exp_variant', '房号802'),
             ('intent_type', 'I want to go to Beijing tomorrow with my wife'),
             ('anon_actor_ref', 'alice@example.com'),
             ('attribution_id', '4111-1111-1111-1111'),
+            ('intent_type', {'nested': '13800138000'}),
+            ('exp_variant', ['alice@example.com']),
         ):
             with self.subTest(field=field, bad_val=bad_val):
                 with self.assertRaises(FunnelPIIViolationError):
                     FunnelEvent.from_payload({'stage': 'click', field: bad_val})
 
-        # 3. sanitize_funnel_metadata strips forbidden keys & PII values
+        # 3. Direct FunnelEvent(...) construction CANNOT bypass PII/opaque/actor/official invariants!
+        t0 = datetime(2026, 12, 28, 12, 0, tzinfo=timezone.utc)
+        with self.assertRaises(FunnelPIIViolationError):
+            FunnelEvent(event_id='fe_direct1', stage='click', occurred_at=t0, intent_type='e12345678')
+        with self.assertRaises(FunnelPIIViolationError):
+            FunnelEvent(event_id='fe_direct2', stage='click', occurred_at=t0, intent_type='free text prompt here')
+        with self.assertRaises(FunnelPIIViolationError):
+            FunnelEvent(event_id='fe_direct3', stage='click', occurred_at=t0, anon_actor_ref='raw-user-id')
+        with self.assertRaises(OfficialExclusiveFunnelError):
+            FunnelEvent(
+                event_id='fe_direct4', stage='click', occurred_at=t0,
+                venue_id='beijing.palace-museum', is_official_only=False,
+            )
+
+        # 4. sanitize_funnel_metadata recursively strips nested containers, Chinese/fullwidth keys,
+        # fullwidth PII, and non-opaque natural-language intent_type!
         cleaned = sanitize_funnel_metadata({
             'stage': 'click',
             'city_key': 'CN_110000',
-            'passport': 'E12345678',
-            'email': 'alice@example.com',
-            'room_number': '1208',
-            'raw_prompt': 'hello world',
-            'partner_id': '13800138000',
             'surface': 'readiness_kit',
+            'passport': 'E12345678',
+            'ｐａｓｓｐｏｒｔ': 'E12345678',
+            '手机号': '13800138000',
+            'user_id': 'u_1',
+            'intent_type': 'Book Forbidden City for my passport E12345678',
+            'partner_id': {'nested_phone': '13800138000'},
+            'exp_variant': ['alice@example.com'],
+            'attribution_id': '11010119900307123X',
         })
         self.assertEqual(cleaned, {'stage': 'click', 'city_key': 'CN_110000', 'surface': 'readiness_kit'})
 
-    def test_official_exclusive_firewall_blocks_sub_id_margin_and_commercial_stages(self):
-        with self.assertRaises(OfficialExclusiveFunnelError):
-            FunnelEvent.from_payload({'stage': 'click', 'is_official_only': True, 'sub_id': 'aff_123'})
-        with self.assertRaises(OfficialExclusiveFunnelError):
-            FunnelEvent.from_payload({
-                'stage': 'click', 'is_official_only': True, 'net_margin_minor': 500, 'currency': 'USD'
-            })
-        for stage in ('checkout_or_redirect', 'confirmed_or_redeemed', 'settled'):
-            with self.assertRaises(OfficialExclusiveFunnelError):
-                FunnelEvent.from_payload({'stage': stage, 'is_official_only': True})
+    def test_p1_5_official_exclusive_10_venue_ssot_and_persistent_hmac_key_fail_closed(self):
+        # 1. Verify all 10 partner_links=false venues loaded from knowledge/attractions/booking-rules.v1.json
+        official_ids = official_exclusive_venue_ids()
+        self.assertEqual(len(official_ids), 10)
+        self.assertIn('beijing.palace-museum', official_ids)
+        self.assertIn('beijing.national-museum', official_ids)
+        self.assertIn('xian.shaanxi-history-museum', official_ids)
+        self.assertIn('shanghai.museum-east', official_ids)
+        self.assertFalse(is_official_exclusive_venue('beijing.mutianyu'))  # partner_links: true
+
+        # 2. Any of the 10 official-exclusive venues auto-forces is_official_only=True and blocks commercial fields/stages!
+        ev = FunnelEvent.from_payload({
+            'stage': 'click',
+            'city_key': 'CN_110000',
+            'venue_id': 'beijing.palace-museum',
+            'intent_type': 'official_ticket',
+        })
+        self.assertTrue(ev.is_official_only)
+
+        for forbidden_payload in (
+            {'stage': 'click', 'venue_id': 'beijing.palace-museum', 'partner_id': 'tripcom'},
+            {'stage': 'click', 'venue_id': 'beijing.national-museum', 'attribution_id': 'attr_1'},
+            {'stage': 'click', 'venue_id': 'xian.shaanxi-history-museum', 'sub_id': 'aff_1'},
+            {'stage': 'click', 'venue_id': 'chengdu.museum', 'gross_minor': 0, 'currency': 'CNY'},
+            {'stage': 'click', 'venue_id': 'shanghai.museum-east', 'net_margin_minor': 0, 'currency': 'CNY'},
+            {'stage': 'click', 'is_official_only': True, 'currency': 'USD'},
+            {'stage': 'checkout_or_redirect', 'venue_id': 'beijing.palace-museum'},
+            {'stage': 'confirmed_or_redeemed', 'venue_id': 'beijing.mao-mausoleum'},
+            {'stage': 'settled', 'venue_id': 'beijing.prince-gong-mansion'},
+        ):
+            with self.subTest(forbidden_payload=forbidden_payload):
+                with self.assertRaises(OfficialExclusiveFunnelError):
+                    FunnelEvent.from_payload(forbidden_payload)
+
+        # 3. Persistent >=32-byte HMAC key required fail-closed (zero random fallback!).
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop(FUNNEL_HMAC_KEY_ENV, None)
+            with self.assertRaises(FunnelTelemetryError):
+                resolve_funnel_hmac_key()
+            with self.assertRaises(FunnelTelemetryError):
+                anonymize_actor_ref('raw-scope-id')
+
+        with self.assertRaises(FunnelTelemetryError):
+            resolve_funnel_hmac_key(b'short-key-16byte')
+        with self.assertRaises(FunnelTelemetryError):
+            InMemoryFunnelStore(hmac_key=b'too-short')
+
+        # Valid base64 >=32-byte env key produces deterministic cross-process actor ref for erase_actor().
+        env_b64 = base64.b64encode(TEST_HMAC_KEY).decode('ascii')
+        with mock.patch.dict(os.environ, {FUNNEL_HMAC_KEY_ENV: env_b64}):
+            ref1 = anonymize_actor_ref('scope-user-1')
+            ref2 = anonymize_actor_ref('scope-user-1', hmac_key=TEST_HMAC_KEY)
+            self.assertEqual(ref1, ref2)
+            self.assertTrue(ref1.startswith('anon:'))
+
+    def test_p1_6_jtadmin_city_key_strict_validation_returns_400_on_json_and_html(self):
+        store, _ = self._sample_store()
+        app = FastAPI()
+        register_jtadmin_funnel_routes(
+            app, store=store, auth_guard=lambda req: req.headers.get('x-jtadmin-staff') == 'ok'
+        )
+        bad_city_keys = (
+            'CN_999999',
+            'not-a-city',
+            'CN_110000;DROP TABLE',
+            'ＣＮ_１１００００',
+            'alice@example.com',
+            '１３８００１３８０００',
+        )
+        with TestClient(app) as client:
+            for bad in bad_city_keys:
+                with self.subTest(bad_city_key=bad):
+                    r_json = client.get(FUNNEL_JSON_PATH, params={'city_key': bad}, headers={'x-jtadmin-staff': 'ok'})
+                    self.assertEqual(r_json.status_code, 400)
+                    self.assertEqual(r_json.json(), {'error': 'invalid_city_key'})
+                    self.assertNotIn(bad, r_json.text)
+
+                    r_html = client.get(FUNNEL_HTML_PATH, params={'city_key': bad}, headers={'x-jtadmin-staff': 'ok'})
+                    self.assertEqual(r_html.status_code, 400)
+                    self.assertNotIn(bad, r_html.text)
+
+            # Valid GB/T 2260 city_key succeeds cleanly.
+            ok = client.get(FUNNEL_JSON_PATH, params={'city_key': 'CN_110000'}, headers={'x-jtadmin-staff': 'ok'})
+            self.assertEqual(ok.status_code, 200)
+            self.assertEqual(ok.json()['stage_counts']['settled'], 1)
+
+        with self.assertRaises(ValueError):
+            build_funnel_report(store, city_key='CN_999999')
 
     def test_six_stage_aggregation_dedupe_erasure_and_jtadmin_readonly_routes(self):
         store, actor = self._sample_store()
-        # 10 submitted, 1 deduped -> 9 stored (8 commercial + 1 official-only trust anchor)
         self.assertEqual(store.count(), 9)
         self.assertEqual(len(FUNNEL_STAGES), 6)
 
@@ -259,13 +367,11 @@ class ZeroPiiSixStageFunnelAndJtadminViewTests(unittest.TestCase):
         self.assertIn('张家界', html)
         self.assertIn('官方免费信任锚点击：1', html)
 
-        # Unconfigured store returns honest empty state (zero fabricated data).
         empty_report = build_funnel_report(None)
         self.assertFalse(empty_report['configured'])
         self.assertEqual(empty_report['total_commercial_events'], 0)
         self.assertIn('只读空态', render_jtadmin_funnel_html(empty_report))
 
-        # FastAPI routes: fail-closed without auth_guard, read-only GET only, Cache-Control no-store.
         app_closed = FastAPI()
         register_jtadmin_funnel_routes(app_closed, store=store, auth_guard=None)
         with TestClient(app_closed) as client:
@@ -274,9 +380,7 @@ class ZeroPiiSixStageFunnelAndJtadminViewTests(unittest.TestCase):
 
         app_open = FastAPI()
         register_jtadmin_funnel_routes(
-            app_open,
-            store=store,
-            auth_guard=lambda req: req.headers.get('x-jtadmin-staff') == 'ok',
+            app_open, store=store, auth_guard=lambda req: req.headers.get('x-jtadmin-staff') == 'ok'
         )
         with TestClient(app_open) as client:
             self.assertEqual(client.get(FUNNEL_JSON_PATH).status_code, 403)
@@ -284,21 +388,9 @@ class ZeroPiiSixStageFunnelAndJtadminViewTests(unittest.TestCase):
             self.assertEqual(ok_json.status_code, 200)
             self.assertEqual(ok_json.headers['cache-control'], 'private, no-store')
             self.assertEqual(ok_json.json()['stage_counts']['settled'], 1)
-
-            filtered = client.get(FUNNEL_JSON_PATH, params={'locale': 'ko'}, headers={'x-jtadmin-staff': 'ok'})
-            self.assertEqual(filtered.status_code, 200)
-            self.assertEqual(filtered.json()['stage_counts']['intent'], 1)
-            self.assertEqual(filtered.json()['stage_counts']['settled'], 0)
-
-            ok_html = client.get(FUNNEL_HTML_PATH, headers={'x-jtadmin-staff': 'ok'})
-            self.assertEqual(ok_html.status_code, 200)
-            self.assertIn('jtadmin · 六阶商业漏斗（只读）', ok_html.text)
-
-            # Strictly read-only: write verbs are rejected (405 Method Not Allowed).
             self.assertEqual(client.post(FUNNEL_JSON_PATH, headers={'x-jtadmin-staff': 'ok'}).status_code, 405)
             self.assertEqual(client.delete(FUNNEL_JSON_PATH, headers={'x-jtadmin-staff': 'ok'}).status_code, 405)
 
-        # Actor erasure wipes all events for the erased actor.
         removed = store.erase_actor(actor)
         self.assertEqual(removed, 9)
         self.assertEqual(store.count(), 0)

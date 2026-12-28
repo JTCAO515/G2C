@@ -5,16 +5,18 @@ Verifies and solidifies every precondition required before enabling dynamic DB-b
 
 1. Database target must be `hk-local`.
 2. Schema version >= 81 (and not inside an incomplete chain) with verified signed anchors.
-3. Dedicated `CJ_SIGNIN_WORKER_DB_URI` configured for `cj_signin_worker` roster callbacks.
+3. Dedicated `CJ_SIGNIN_WORKER_URI` (`formal_signin.DATABASE_ENV`) configured for `cj_signin_worker`
+   roster callbacks.
 4. Empty-polling protection active (`CJ_MESSAGE_DELIVERY_NOTIFY=1`, `CJ_WORKER_DELIVERY_NOTIFY=1`,
-   and adaptive backoff or bounded idle backoff >= 5s) so >256 accounts never trigger 34 MB/h idle noise.
-5. DB connection budget fits within `pg_max_connections` (and `CJ_WORKER_DB_SESSION_REUSE=1` or
-   sufficient pool capacity for peak concurrency).
-6. Switch governance: `CJ_ACCOUNT_ROSTER_ENABLED` is registered in `hot_switches.HOT['api']` and
-   `hot_switches.HOT['worker']`, absent from `configuration.COMMON_ENV_NAMES`, and strictly `'on'`/`'off'`.
+   and adaptive backoff or bounded idle backoff >= 5s) so scaled rosters do not hammer idle account scans.
+5. Full S01 DB connection budget fits within `pg_max_connections` (including API rolling-reload overlap,
+   dedicated `worker_lease` sessions, `LISTEN`, `cj_signin_worker`, `cj_trace`, and ops reserve) with
+   `CJ_WORKER_DB_SESSION_REUSE=1`.
+6. Switch governance: `CJ_ACCOUNT_ROSTER_ENABLED`, `CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF`, and
+   `CJ_WORKER_DB_SESSION_REUSE` are registered in `hot_switches.HOT` with strict validators.
 7. Real PG17 live-database assertion helper (`verify_pg_roster_safety`) checking FORCE RLS on
-   `public.cj_account`, NOLOGIN `cj_account_provisioner`, zero DELETE/TRUNCATE for `cj_m1_runtime`,
-   and `EXECUTE` grant on `cj_account_provision_dynamic` for `cj_signin_worker`.
+   `public.cj_account`, NOLOGIN `cj_account_provisioner`, zero DELETE/TRUNCATE/INSERT for
+   `cj_m1_runtime`, and `EXECUTE` grant on `cj_account_provision_dynamic` for `cj_signin_worker`.
 """
 from __future__ import annotations
 
@@ -23,11 +25,11 @@ import json
 from typing import Any, Mapping
 
 from . import configuration, hot_switches
-from .resource_profiles import PROFILES, get_profile
+from .formal_signin import DATABASE_ENV as SIGNIN_WORKER_URI_ENV
+from .resource_profiles import PROFILES, compute_s01_db_connections, get_profile
 from .schema_chain import inside_chain
 
 MIN_ROSTER_SCHEMA_VERSION: int = 81
-SIGNIN_WORKER_URI_ENV: str = 'CJ_SIGNIN_WORKER_DB_URI'
 
 
 @dataclass(frozen=True)
@@ -72,9 +74,13 @@ def assess_account_roster_safety(
         'CJ_ACCOUNT_ROSTER_ENABLED' in hot_switches.HOT.get('api', frozenset())
         and 'CJ_ACCOUNT_ROSTER_ENABLED' in hot_switches.HOT.get('worker', frozenset())
         and 'CJ_ACCOUNT_ROSTER_ENABLED' not in configuration.COMMON_ENV_NAMES
+        and 'CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF' in hot_switches.HOT.get('worker', frozenset())
+        and 'CJ_WORKER_DB_SESSION_REUSE' in hot_switches.HOT.get('worker', frozenset())
         and hot_switches.valid_value('CJ_ACCOUNT_ROSTER_ENABLED', 'on')
         and hot_switches.valid_value('CJ_ACCOUNT_ROSTER_ENABLED', 'off')
         and not hot_switches.valid_value('CJ_ACCOUNT_ROSTER_ENABLED', 'true')
+        and hot_switches.valid_value('CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF', '1')
+        and hot_switches.valid_value('CJ_WORKER_DB_SESSION_REUSE', '1')
     )
     add('switch_governance', switch_valid and gov_ok,
         f'value={raw_switch!r} hot_registered={gov_ok}')
@@ -89,13 +95,13 @@ def assess_account_roster_safety(
         schema_ok = 81 in signed_anchor_versions and schema_version in signed_anchor_versions
     add('schema_0081_ready', schema_ok, f'schema_version={schema_version}')
 
-    # 4. Dedicated cj_signin_worker DB URI present
+    # 4. Dedicated cj_signin_worker DB URI present (exact formal_signin.DATABASE_ENV = CJ_SIGNIN_WORKER_URI)
     worker_uri = env.get(SIGNIN_WORKER_URI_ENV, '')
     worker_uri_ok = isinstance(worker_uri, str) and bool(worker_uri.strip())
     add('signin_worker_uri_present', worker_uri_ok,
-        'present' if worker_uri_ok else 'missing_CJ_SIGNIN_WORKER_DB_URI')
+        'present' if worker_uri_ok else f'missing_{SIGNIN_WORKER_URI_ENV}')
 
-    # 5. Anti-empty-polling guard active (prevents 34 MB/h idle noise when accounts exceed 256)
+    # 5. Anti-empty-polling guard active (prevents idle scan pressure when accounts exceed 256)
     msg_notify = env.get('CJ_MESSAGE_DELIVERY_NOTIFY') == '1'
     wrk_notify = env.get('CJ_WORKER_DELIVERY_NOTIFY') == '1'
     adaptive = env.get('CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF') == '1'
@@ -105,7 +111,7 @@ def assess_account_roster_safety(
     add('anti_empty_polling_guard', polling_safe,
         f'msg_notify={msg_notify} wrk_notify={wrk_notify} adaptive={adaptive} idle_backoff={idle_backoff_raw}')
 
-    # 6. Resource profile & DB pool/session-reuse headroom
+    # 6. Resource profile & full S01 DB pool/session-reuse headroom
     try:
         profile = get_profile(profile_name)
     except ValueError:
@@ -118,7 +124,15 @@ def assess_account_roster_safety(
         api_pool = int(env.get('CJ_BETA_DB_POOL_SIZE', str(profile.api_pool_size))) if env.get('CJ_BETA_DB_POOL_SIZE', str(profile.api_pool_size)).isdigit() else 0
         worker_pool = int(env.get('CJ_BETA_DB_POOL_SIZE_WORKER', str(profile.worker_pool_size))) if env.get('CJ_BETA_DB_POOL_SIZE_WORKER', str(profile.worker_pool_size)).isdigit() else 0
         configured_conc = int(env.get('CJ_WORKER_SCOPE_CONCURRENCY', str(profile.worker_scope_concurrency))) if env.get('CJ_WORKER_SCOPE_CONCURRENCY', str(profile.worker_scope_concurrency)).isdigit() else 0
-        total_conns = (api_procs * api_pool) + worker_pool + 1 + profile.ops_connection_reserve
+        total_conns = compute_s01_db_connections(
+            api_processes=api_procs,
+            api_pool_size=api_pool,
+            worker_pool_size=worker_pool,
+            worker_scope_concurrency=configured_conc,
+            ops_connection_reserve=profile.ops_connection_reserve,
+            signin_worker_connections=profile.signin_worker_connections,
+            trace_connections=profile.trace_connections,
+        )
         effective_conc = max(1, min(configured_conc, worker_pool // peak_per_turn)) if worker_pool > 0 and configured_conc > 0 else 0
         pool_ok = (
             api_procs >= 1

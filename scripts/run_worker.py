@@ -228,12 +228,69 @@ def _lio_generation():
     return PipelineGeneration()
 
 
-def _worker_for_scope(database,model,auth_dir,scope,checker, *, memory_configuration=None,tools_configuration=None,draft_profile=None,place_draft_configuration=None,formal_memory_configuration=None,account_checker_builder=None,run_credential=False,assembly_planning=False,demo_planning=False,lio_confirmation=None,lio_memory_enabled=False,national_planning=False,runtime_registrations_for_run=None,runtime_reflection=None,runtime_exit_observer_for_run=None,lio_generation_factory=_lio_generation,session_reuse=None):
+class _IdleReleasingBudgetExit:
+    """Wrap LocalBudgetRouter so idle turn DB slots are released before slow LLM/HTTP streams."""
+
+    def __init__(self, inner, release_idle):
+        self._inner = inner
+        self._release_idle = release_idle
+
+    def for_run(self, binding, state):
+        return _IdleReleasingBudgetExit(self._inner.for_run(binding, state), self._release_idle)
+
+    def stream(self, prepared):
+        self._release_idle()
+        gen = self._inner.stream(prepared)
+        try:
+            while True:
+                self._release_idle()
+                try:
+                    chunk = next(gen)
+                except StopIteration:
+                    return
+                yield chunk
+        finally:
+            gen.close()
+
+    def __getattr__(self, name):
+        return getattr(self._inner, name)
+
+
+def _worker_for_scope(database,model,auth_dir,scope,checker, *, memory_configuration=None,tools_configuration=None,draft_profile=None,place_draft_configuration=None,formal_memory_configuration=None,account_checker_builder=None,run_credential=False,assembly_planning=False,demo_planning=False,lio_confirmation=None,lio_memory_enabled=False,national_planning=False,runtime_registrations_for_run=None,runtime_reflection=None,runtime_exit_observer_for_run=None,lio_generation_factory=_lio_generation,session_reuse=None,on_progress=None):
     from cj_api.db_session_reuse import DEFAULT_MAX_TURN_CONNECTIONS, TurnDatabaseLease, session_reuse_enabled
     use_session_reuse = session_reuse_enabled() if session_reuse is None else bool(session_reuse)
     turn_lease = TurnDatabaseLease(database, scope, max_connections=DEFAULT_MAX_TURN_CONNECTIONS) if use_session_reuse else None
     if turn_lease is not None:
         database = turn_lease
+    try:
+        return _build_worker_for_scope(
+            database, model, auth_dir, scope, checker,
+            turn_lease=turn_lease,
+            memory_configuration=memory_configuration,
+            tools_configuration=tools_configuration,
+            draft_profile=draft_profile,
+            place_draft_configuration=place_draft_configuration,
+            formal_memory_configuration=formal_memory_configuration,
+            account_checker_builder=account_checker_builder,
+            run_credential=run_credential,
+            assembly_planning=assembly_planning,
+            demo_planning=demo_planning,
+            lio_confirmation=lio_confirmation,
+            lio_memory_enabled=lio_memory_enabled,
+            national_planning=national_planning,
+            runtime_registrations_for_run=runtime_registrations_for_run,
+            runtime_reflection=runtime_reflection,
+            runtime_exit_observer_for_run=runtime_exit_observer_for_run,
+            lio_generation_factory=lio_generation_factory,
+            on_progress=on_progress,
+        )
+    except BaseException:
+        if turn_lease is not None:
+            turn_lease.close()
+        raise
+
+
+def _build_worker_for_scope(database,model,auth_dir,scope,checker, *, turn_lease=None,memory_configuration=None,tools_configuration=None,draft_profile=None,place_draft_configuration=None,formal_memory_configuration=None,account_checker_builder=None,run_credential=False,assembly_planning=False,demo_planning=False,lio_confirmation=None,lio_memory_enabled=False,national_planning=False,runtime_registrations_for_run=None,runtime_reflection=None,runtime_exit_observer_for_run=None,lio_generation_factory=_lio_generation,on_progress=None):
     if draft_profile not in (None,'needs-structured.1','needs-current-trip.1'):
         raise CompositionUnavailable('unknown explicit draft profile')
     if place_draft_configuration is not None:
@@ -289,11 +346,16 @@ def _worker_for_scope(database,model,auth_dir,scope,checker, *, memory_configura
 
         issue_run_credential = issue
         try:
-            # Reuse only the physical connection: every retirement check still
-            # gets a fresh read-only transaction with the current scope/release.
-            with permit_retirement_read_lease(database,lambda:tools_configuration.services.require_scope(scope)), \
-                    retirement_read_operation(purpose='hk_worker_retirement'):
+            if turn_lease is not None:
+                # TurnDatabaseLease already reuses physical connections sequentially with DISCARD ALL;
+                # avoid pinning a separate long-lived retirement connection alongside worker_lease.
                 yield
+            else:
+                # Reuse only the physical connection: every retirement check still
+                # gets a fresh read-only transaction with the current scope/release.
+                with permit_retirement_read_lease(database,lambda:tools_configuration.services.require_scope(scope)), \
+                        retirement_read_operation(purpose='hk_worker_retirement'):
+                    yield
         finally:
             issue_run_credential = None
             issue.cache_clear()
@@ -372,9 +434,61 @@ def _worker_for_scope(database,model,auth_dir,scope,checker, *, memory_configura
             execution_connection = None
             connection.close()
 
+    def _same_original_on_tx(tx, binding):
+        try:
+            stored = read_active_message(tx, binding.message_id)
+        except MessageUnavailable:
+            return False
+        if stored is None:
+            return False
+        receipt = stored.receipt
+        return (receipt.message_id, receipt.conversation_id, receipt.generation, receipt.run_id, receipt.sequence) == (
+            binding.message_id, binding.conversation_id, binding.generation, binding.run_id, binding.message_sequence)
+
+    def _validate_on_active_run_cursor(cur, binding):
+        # Execute the exact execution_transaction + active-original checks on the already-bound
+        # READ COMMITTED RUN transaction cursor so validation inside `advance()` stays <= 2 slots.
+        from cj_message.postgres import Transaction as MessageTransaction
+        database.check_execution_connection(cur)
+        msg_repo = messages.repository
+        tx = MessageTransaction(
+            cur,
+            scope,
+            bind_needs=msg_repo.bind_needs,
+            local_run_mode=msg_repo.local_run_mode,
+            registered_usage=msg_repo.registered_usage,
+            travel_mode=msg_repo.travel_mode,
+            travel_metadata=msg_repo.travel_metadata,
+            trip_mode=msg_repo.trip_mode,
+            trip_metadata=msg_repo.trip_metadata,
+            edit_mode=msg_repo.edit_mode,
+            edit_metadata=msg_repo.edit_metadata,
+            service_sessions=msg_repo.service_sessions,
+        )
+        tx.lock_scope()
+        tx.local_execution(binding.message_id, binding.run_id)
+        if travel_profile(tx.cur, scope) and (
+            not database.travel_context or database.run_context is None
+            or database.run_context.version != 'CJ-LOCAL-RUN@2'
+        ):
+            raise CompositionUnavailable('travel execution requires explicit compatible M2 configuration')
+        if edit_profile(tx.cur, scope) and database.edit_configuration is None:
+            raise CompositionUnavailable('explicit edit configuration required')
+        if trip_profile(tx.cur, scope) and not database.trip_context and database.edit_configuration is None:
+            raise CompositionUnavailable('formal Trip execution requires explicit compatible configuration')
+        if account_checker_builder is None:
+            return check_admitted_original(binding, checker, lambda: _same_original_on_tx(tx, binding))
+        from cj_api.local_account_admission_v2 import retired_in_transaction
+        scoped_checker = account_checker_builder(retired_in_transaction(tx.cur, scope))
+        return check_admitted_original(binding, scoped_checker, lambda: _same_original_on_tx(tx, binding))
+
     def valid(binding):
         if message_context is not None:
             return message_context.valid(binding)
+        if turn_lease is not None and binding.scope == scope:
+            active_cur = turn_lease.active_run_transaction_cursor(scope)
+            if active_cur is not None:
+                return _validate_on_active_run_cursor(active_cur, binding)
         if account_checker_builder is None:
             database.require_execution(binding.scope, binding)
             return check_admitted_original(binding, checker, lambda: original_context_valid(binding, messages, lambda: True))
@@ -383,22 +497,10 @@ def _worker_for_scope(database,model,auth_dir,scope,checker, *, memory_configura
         from cj_api.local_account_admission_v2 import retired_in_transaction
         with database.execution_transaction(scope, binding, connection=execution_connection) as tx:
             scoped_checker = account_checker_builder(retired_in_transaction(tx.cur, scope))
-
-            def same_original():
-                try:
-                    stored = read_active_message(tx, binding.message_id)
-                except MessageUnavailable:
-                    return False
-                if stored is None:
-                    return False
-                receipt = stored.receipt
-                return (receipt.message_id, receipt.conversation_id, receipt.generation, receipt.run_id, receipt.sequence) == (
-                    binding.message_id, binding.conversation_id, binding.generation, binding.run_id, binding.message_sequence)
-
-            return check_admitted_original(binding, scoped_checker, same_original)
+            return check_admitted_original(binding, scoped_checker, lambda: _same_original_on_tx(tx, binding))
 
     runs = RunService(database.run_repository(scope),valid=valid)
-    reuse_connections = account_checker_builder is not None and message_context is None
+    reuse_connections = (turn_lease is None) and (account_checker_builder is not None and message_context is None)
     place_sources=None
     if place_draft_configuration is not None:
         if editing or database.run_context is None or database.run_context.version!='CJ-LOCAL-RUN@2' or message_context is None:
@@ -491,20 +593,41 @@ def _worker_for_scope(database,model,auth_dir,scope,checker, *, memory_configura
                 id_mask=mask_model_text if pii_mask_enabled() else None
                 lio_planning=HarnessDispatch(lio_planning,database,mask=id_mask,memory_intent=memory_intent)
                 lio_edit=ExplorationEditDispatch(database,lio_edit,exploration)
-    base_execution_lease = (lease_run_credential if run_credential else lease_execution if reuse_connections
-                            else lease_retirement_reads if account_checker_builder is not None
-                            and getattr(tools_configuration,'services',None) is not None else nullcontext)
-    if turn_lease is not None:
+    base_execution_lease = (lease_run_credential if run_credential
+                            else lease_execution if reuse_connections
+                            else lease_retirement_reads if (turn_lease is None
+                                and account_checker_builder is not None
+                                and getattr(tools_configuration,'services',None) is not None)
+                            else nullcontext)
+    if turn_lease is not None or on_progress is not None:
         @contextmanager
         def _composed_execution_lease():
             try:
                 with base_execution_lease():
                     yield
             finally:
-                turn_lease.release_idle()
+                if turn_lease is not None:
+                    turn_lease.release_idle()
+                if on_progress is not None:
+                    on_progress()
         effective_execution_lease = _composed_execution_lease
     else:
         effective_execution_lease = base_execution_lease
+    raw_budget_exit = (
+        LocalBudgetRouter(database, exit_observer_for_run=runtime_exit_observer_for_run)
+        if tools_configuration is None
+        else LocalBudgetRouter(
+            database,
+            registrations=tools_configuration.registrations,
+            registrations_for_run=runtime_registrations_for_run,
+            exit_observer_for_run=runtime_exit_observer_for_run,
+        )
+    )
+    effective_budget_exit = (
+        _IdleReleasingBudgetExit(raw_budget_exit, turn_lease.release_idle)
+        if turn_lease is not None
+        else raw_budget_exit
+    )
     worker_instance = RunWorker(scope=scope, messages=messages, runs=runs, provider=model, drafts=drafts,
         memory=memory,edit_publisher=None if edit_config is None else edit_config.publisher,edit_results=database.edit_results,
         memory_history=history is not None,history_adapter=history,
@@ -519,9 +642,7 @@ def _worker_for_scope(database,model,auth_dir,scope,checker, *, memory_configura
         execution_guard=lambda binding: database.require_execution(binding.scope, binding, connection=execution_connection),
         erasure_floor=lambda binding: erasure_floor_of(database, binding),
         needs_lease=needs_lease_for(database,checker,memory_credential if run_credential else token),
-        budget_exit=(LocalBudgetRouter(database,exit_observer_for_run=runtime_exit_observer_for_run) if tools_configuration is None else
-                     LocalBudgetRouter(database,registrations=tools_configuration.registrations,
-                                       registrations_for_run=runtime_registrations_for_run,exit_observer_for_run=runtime_exit_observer_for_run)))
+        budget_exit=effective_budget_exit)
     if turn_lease is not None:
         worker_instance._turn_db_lease = turn_lease
         original_process = worker_instance.process
@@ -630,7 +751,8 @@ def run_once(database, model, auth_dir, *, memory_configuration=None,memory_conf
                                  runtime_reflection=runtime_reflection,
                                  runtime_exit_observer_for_run=runtime_exit_observer_for_run,
                                  lio_memory_enabled=is_demo,
-                                 national_planning=national_plan).process()
+                                 national_planning=national_plan,
+                                 on_progress=on_progress).process()
     # One scope's unreconciled run (for example an unresolved original quota
     # period) must not starve every later scope; it is still raised below.
     # W4-6 (#1750): CJ_WORKER_SCOPE_CONCURRENCY>1 runs different scopes at once,

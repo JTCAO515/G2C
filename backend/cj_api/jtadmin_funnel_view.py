@@ -31,6 +31,7 @@ from .funnel_telemetry import (
     FunnelEvent,
     InMemoryFunnelStore,
     detect_pii_in_value,
+    is_valid_city_key,
 )
 from .lio_v4_geo_resolver import catalog_localized_city_name
 
@@ -86,6 +87,8 @@ def build_funnel_report(
     display_locale: str = 'zh',
 ) -> dict[str, Any]:
     """Compute a strictly read-only 6-stage zero-PII aggregation report."""
+    if city_key is not None and not is_valid_city_key(city_key):
+        raise ValueError('invalid_city_key')
     configured = store is not None and bool(getattr(store, 'configured', True))
     filters = {
         'city_key': city_key,
@@ -308,6 +311,8 @@ def register_jtadmin_funnel_routes(
     ):
         if not _authorized(request):
             return JSONResponse({'error': 'forbidden'}, status_code=403, headers={'Cache-Control': 'private, no-store'})
+        if city_key is not None and not is_valid_city_key(city_key):
+            return JSONResponse({'error': 'invalid_city_key'}, status_code=400, headers={'Cache-Control': 'private, no-store'})
         if locale is not None and locale not in SUPPORTED_LOCALES:
             return JSONResponse({'error': 'invalid_locale'}, status_code=400, headers={'Cache-Control': 'private, no-store'})
         if category is not None and category not in ALLOWED_CATEGORIES:
@@ -344,6 +349,8 @@ def register_jtadmin_funnel_routes(
     ):
         if not _authorized(request):
             return HTMLResponse('<h1>403 Forbidden</h1>', status_code=403, headers={'Cache-Control': 'private, no-store'})
+        if city_key is not None and not is_valid_city_key(city_key):
+            return HTMLResponse('<h1>400 Invalid City Key</h1>', status_code=400, headers={'Cache-Control': 'private, no-store'})
         if locale is not None and locale not in SUPPORTED_LOCALES:
             return HTMLResponse('<h1>400 Invalid Locale</h1>', status_code=400, headers={'Cache-Control': 'private, no-store'})
         if category is not None and category not in ALLOWED_CATEGORIES:

@@ -3,10 +3,18 @@
 #   docker compose --env-file compose.env -f deploy/hk/compose.yaml \
 #     -f deploy/hk/compose.local-pg.yaml -f deploy/hk/compose.profile-2c8g.yaml up -d
 # Total container mem_limit: 4,288 MiB (~4.19 GiB) on an 8 GiB ECS host (3.8+ GiB OS/page-cache headroom).
-# Total DB connections: 1*8 (api) + 16 (worker) + 1 (LISTEN) + 15 (ops reserve) = 40 <= 150 (pg max_connections).
+# PG17 shared_buffers=384MB (25.0% of 1536m container) with explicit shm_size=512m.
+# Full S01 DB connection budget:
+#   (1+1)*8 (API + SIGHUP rolling reload overlap) + 16 (worker pool) + 4 (dedicated worker_lease)
+#   + 1 (LISTEN) + 2 (cj_signin_worker) + 1 (cj_trace) + 15 (ops reserve) = 55 <= 150 (pg max_connections).
+# NOTE: Only STRUCTURAL switches (pool sizes, processes, concurrency) and CJ_HK_PG_PROFILE belong here;
+# hot switches (CJ_MESSAGE_DELIVERY_NOTIFY, CJ_WORKER_DELIVERY_NOTIFY, CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF,
+# CJ_WORKER_DB_SESSION_REUSE, CJ_WORKER_IDLE_BACKOFF_SECONDS) live solely in /srv/g2c-beta/switches/switches.env
+# when CJ_HOT_SWITCHES=1 to avoid hot_switch_also_set_outside_switches_file conflicts.
 services:
   postgres:
     mem_limit: 1536m
+    shm_size: 512m
     cpus: "1.0"
     environment:
       CJ_HK_PG_PROFILE: "2c8g"
@@ -16,7 +24,6 @@ services:
     environment:
       CJ_API_PROCESSES: "1"
       CJ_BETA_DB_POOL_SIZE: "8"
-      CJ_MESSAGE_DELIVERY_NOTIFY: "1"
   worker:
     mem_limit: 1536m
     cpus: "1.0"
@@ -25,10 +32,6 @@ services:
       CJ_BETA_DB_POOL_SIZE: "8"
       CJ_BETA_DB_POOL_SIZE_WORKER: "16"
       CJ_WORKER_SCOPE_CONCURRENCY: "4"
-      CJ_WORKER_DELIVERY_NOTIFY: "1"
-      CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF: "1"
-      CJ_WORKER_DB_SESSION_REUSE: "1"
-      CJ_WORKER_IDLE_BACKOFF_SECONDS: "5"
   caddy:
     mem_limit: 192m
     cpus: "0.25"

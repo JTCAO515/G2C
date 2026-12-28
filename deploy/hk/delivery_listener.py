@@ -6,19 +6,20 @@ delivers it only at COMMIT and never for a rolled-back message. No migration and
 and never read: a notification only ends the idle wait, and the next pass still scans every invited scope under
 that scope's own RLS role. Without a notification (switch off on the API, a lost one, or deliveries written by
 something else) the idle worker still passes every FALLBACK_SECONDS. The long fallback applies only while this
-LISTEN session has heard a notification within TRUSTED_SECONDS; otherwise (the API switch still off, just
-reconnected, or quiet for a long time) the previous paced wait is kept, so switching the worker on first never makes
-pick-up slower than today. Known limit: switching the API off while the worker is still on can delay pick-up to the
-30 s fallback for up to TRUSTED_SECONDS (the worker cannot tell "no messages" from "no notifications"); switch the
-worker off first. While waiting it keeps its heartbeat fresh
+LISTEN session has heard a notification within its trust window (`trusted()` is True); otherwise (the API switch
+still off, just reconnected, or quiet past the trust window) the previous paced wait is kept, so switching the
+worker on before the API NEVER makes pick-up slower than today. Known limit: switching the API off while the
+worker is still on can delay pick-up to the fallback scan for up to the trust window (the worker cannot tell
+"no messages" from "no notifications"); switch the worker off first. While waiting it keeps its heartbeat fresh
 (the API gate requires one younger than 15 s). A LISTEN connection that cannot be opened or that fails is retried
-no sooner than RETRY_SECONDS later; until then the previous paced sleep applies. Each outage prints one
-`ALERT delivery_listener_unavailable`, not one per round; an outage ends only when a wait on the session succeeds,
-so a session that connects but keeps dropping still alerts once. The matching positive line (#2438) is
-`LIO_DELIVERY_LISTENER state=listening` on cj_usage.audit (so it also reaches the lio-log): once when a session
-first proves it works (its first wait that does not fail), again after each outage, never once per round, and
-with no identifier. Unlike the scoped runtime connections, this one runs no identity or environment check: it
-executes LISTEN only and never reads a payload or a row.
+no sooner than RETRY_SECONDS later (or bounded exponential reconnect backoff when adaptive mode is enabled);
+until then the previous paced sleep applies. Each outage prints one `ALERT delivery_listener_unavailable`, not
+one per round; an outage ends only when a wait on the session succeeds, so a session that connects but keeps
+dropping still alerts once. The matching positive line (#2438) is `LIO_DELIVERY_LISTENER state=listening` on
+cj_usage.audit (so it also reaches the lio-log): once when a session first proves it works (its first wait that
+does not fail), again after each outage, never once per round, and with no identifier. Unlike the scoped runtime
+connections, this one runs no identity or environment check: it executes LISTEN only and never reads a payload
+or a row.
 """
 import logging
 import os
@@ -32,11 +33,14 @@ FALLBACK_SECONDS=30
 SLICE_SECONDS=3
 RETRY_SECONDS=10
 TRUSTED_SECONDS=120
-# Build 110 (B110-1, #I06): bounded exponential backoff for quiet LISTEN/NOTIFY fallback scans
-# and PG17 disconnect/reconnect retries (eliminates 34 MB/h idle roster-polling noise while
-# staying well inside worker heartbeat liveness bounds).
+# Build 110 (B110-1, #I06): bounded exponential fallback & PG17 reconnect backoff when
+# CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF=1 (default off). Long backoff ONLY applies after
+# this LISTEN session has heard a real NOTIFY within its trust window (`trusted()`),
+# preserving the "start worker before API without slowing pick-up" invariant while
+# cutting quiet-hour idle account-scan queries and log volume on scaled account rosters.
 IDLE_FALLBACK_BASE_SECONDS=5
 IDLE_FALLBACK_MAX_SECONDS=300
+ADAPTIVE_TRUSTED_SECONDS=3600
 RECONNECT_BACKOFF_BASE_SECONDS=1
 RECONNECT_BACKOFF_MAX_SECONDS=30
 IDLE_SUMMARY_INTERVAL_SECONDS=300
@@ -50,7 +54,7 @@ def enabled():
 
 def adaptive_backoff_enabled():
     """CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF=1 (default off): enable exponential fallback & reconnect backoff
-    on top of CJ_WORKER_DELIVERY_NOTIFY=1 so idle passes drop from 1-2s polling to <=300s safety scans."""
+    on top of CJ_WORKER_DELIVERY_NOTIFY=1 once NOTIFY delivery is proven (`trusted()`)."""
     value=os.environ.get('CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF','0')
     if value not in ('0','1'):raise ValueError('explicit_worker_notify_adaptive_backoff_0_or_1_required')
     return value=='1'
@@ -126,8 +130,11 @@ class DeliveryListener:
 
     def __init__(self,conninfo,*,connect=psycopg.connect,clock=time.monotonic,alert=alert_unavailable,listening=_listening,
                  reconnect_backoff=False,reconnect_base=RECONNECT_BACKOFF_BASE_SECONDS,
-                 reconnect_max=RECONNECT_BACKOFF_MAX_SECONDS):
+                 reconnect_max=RECONNECT_BACKOFF_MAX_SECONDS,trusted_seconds=TRUSTED_SECONDS):
+        if type(trusted_seconds) not in (int,float) or trusted_seconds<=0:
+            raise ValueError('explicit positive trusted_seconds required')
         self.conninfo=dict(conninfo);self._connect=connect;self._clock=clock;self._alert=alert;self._listening=listening
+        self._trusted_seconds=trusted_seconds
         self.connection=None;self._retry_at=0.0;self._alerted=False;self._heard_at=None;self._announced=False
         self._proven=False
         self._reconnect_backoff=(ExponentialBackoff(base=reconnect_base,maximum=reconnect_max)
@@ -137,7 +144,7 @@ class DeliveryListener:
 
     def _down(self):
         delay=RETRY_SECONDS if self._reconnect_backoff is None else self._reconnect_backoff.advance()
-        self._retry_at=self._clock()+delay;self._announced=False;self._proven=False
+        self._retry_at=self._clock()+delay;self._announced=False;self._proven=False;self._heard_at=None
         if not self._alerted:
             self._alerted=True;self.outage_count+=1;self._alert()
 
@@ -179,8 +186,8 @@ class DeliveryListener:
             return None
 
     def trusted(self):
-        """True while this session heard a notification within TRUSTED_SECONDS: the API side is evidently sending."""
-        return self._heard_at is not None and self._clock()-self._heard_at<TRUSTED_SECONDS
+        """True while this session heard a notification within its trust window: the API side is evidently sending."""
+        return self._heard_at is not None and self._clock()-self._heard_at<self._trusted_seconds
 
     def healthy_listening(self):
         """True when this LISTEN session is open and has completed at least one healthy wait without error."""
@@ -190,7 +197,7 @@ class DeliveryListener:
         if self.connection is not None:
             try:self.connection.close()
             except (psycopg.Error,OSError):pass
-        self.connection=None;self._proven=False
+        self.connection=None;self._proven=False;self._heard_at=None
 
 
 def idle_wait(listener,pause,*,beat,stop,clock=time.monotonic,sleep=time.sleep,
@@ -199,10 +206,10 @@ def idle_wait(listener,pause,*,beat,stop,clock=time.monotonic,sleep=time.sleep,
     'stop' (``stop()`` became true, e.g. a hot-switch re-exec) or 'paced' (no listener: plain ``pause``).
     'fallback' also ends an untrusted wait after ``pause`` seconds.
 
-    When ``fallback_schedule`` (an ExponentialBackoff) is provided, a healthy LISTEN session stays on the
-    exponential fallback curve (e.g. 5s -> 10s -> 20s -> ... -> 300s) during quiet hours instead of
-    reverting to short polling after TRUSTED_SECONDS, while still waking immediately on NOTIFY and
-    refreshing the worker heartbeat every SLICE_SECONDS."""
+    When ``fallback_schedule`` (an ExponentialBackoff) is provided, the long exponential fallback curve
+    (e.g. 5s -> 10s -> 20s -> ... -> 300s) is gated STRICTLY on ``listener.trusted()`` (the LISTEN session
+    has actually received a real NOTIFY within its trust window). When untrusted (e.g. worker started before
+    API, or freshly reconnected), the short paced ``pause`` wait is kept and the backoff does NOT escalate."""
     state=listener.ensure()
     if state=='fresh':
         if fallback_schedule is not None:fallback_schedule.reset()
@@ -213,20 +220,24 @@ def idle_wait(listener,pause,*,beat,stop,clock=time.monotonic,sleep=time.sleep,
         sleep(pause)
         if metrics is not None:metrics.record('paced',current_fallback=pause)
         return 'paced'
-    if fallback_schedule is not None:
-        if listener.trusted() or listener.healthy_listening():
-            budget=fallback_schedule.current
-        else:
-            budget=max(pause,fallback_schedule.base)
+    is_trusted=listener.trusted()
+    use_adaptive=(fallback_schedule is not None and is_trusted)
+    if use_adaptive:
+        budget=fallback_schedule.current
+    elif is_trusted:
+        budget=FALLBACK_SECONDS
     else:
-        # Until the API side has proven it sends, wait no longer than the paced sleep (a notification still ends it early).
-        budget=FALLBACK_SECONDS if listener.trusted() else pause
+        # Until the API side has proven it sends on this session, NEVER escalate beyond paced sleep.
+        if fallback_schedule is not None:
+            fallback_schedule.reset()
+        budget=pause
     deadline=clock()+budget
     while True:
         if stop():return 'stop'
         remaining=deadline-clock()
         if remaining<=0:
-            if fallback_schedule is not None:fallback_schedule.advance()
+            if use_adaptive:
+                fallback_schedule.advance()
             if metrics is not None:
                 metrics.record('fallback',current_fallback=budget)
             return 'fallback'
