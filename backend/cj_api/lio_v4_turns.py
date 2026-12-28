@@ -33,6 +33,7 @@ Implements spec §1.1, §3.2 (`cj_turn_binding` / `cj_turn_event` / `cj_focus_fr
 """
 from __future__ import annotations
 
+import asyncio
 from contextlib import contextmanager
 import copy
 from dataclasses import dataclass, field
@@ -2032,6 +2033,10 @@ def _mount_v2_turn_handlers(
     path_prefix: str,
     execution_bridge: Any | None = None,
     plan_request_factory: PlanRequestFactory | None = None,
+    sse_heartbeat_interval_seconds: float = 15.0,
+    sse_poll_interval_seconds: float = 0.25,
+    sse_max_poll_interval_seconds: float = 1.0,
+    sse_max_stream_seconds: float = 300.0,
 ) -> None:
     """Attach `/v2/turns`, `/v2/turns/{turn_id}/events`, and `/v2/turns/{turn_id}/snapshot` handlers."""
 
@@ -2103,9 +2108,33 @@ def _mount_v2_turn_handlers(
             raise RequestValidationError(exc.errors())
 
         try:
+            from cj_message.auth_boundary import UserBusy
+        except Exception:  # pragma: no cover - defensive fallback if message package unavailable
+            class UserBusy(Exception):  # type: ignore[no-redef]
+                pass
+
+        try:
             resp = await run_in_threadpool(engine.create_turn, scope, body)
             if plan_request_factory is not None:
                 resp = await run_in_threadpool(_run_optional_bridge, scope, body, resp)
+        except UserBusy:
+            # Codex S05: preserve explicit UserBusy 503 classification in v4 (aligned with /v2/lio-messages).
+            return JSONResponse(
+                status_code=503,
+                content={
+                    'error': {
+                        'code': 'USER_BUSY',
+                        'message': 'Too many pending requests for this account; retry shortly.',
+                        'busy': 'user',
+                        'retry_after': 5,
+                    }
+                },
+                headers={
+                    'Cache-Control': 'no-store',
+                    'Retry-After': '5',
+                    'X-G2C-Busy': 'user',
+                },
+            )
         except RequestIdConflictError:
             return _v2_error(
                 409,
@@ -2141,6 +2170,7 @@ def _mount_v2_turn_handlers(
         request: Request,
         turn_id: str,
         after_seq: int | None = Query(default=None, ge=0),
+        follow: bool = Query(default=True),
         last_event_id: str | None = Header(default=None, alias='Last-Event-ID'),
     ) -> Any:
         if engine is None:
@@ -2198,9 +2228,68 @@ def _mount_v2_turn_handlers(
 
         accept = (request.headers.get('accept') or '').casefold()
         if 'text/event-stream' in accept:
-            def _stream() -> Iterator[bytes]:
+            hb_interval = max(0.01, float(sse_heartbeat_interval_seconds))
+            poll_interval = max(0.005, float(sse_poll_interval_seconds))
+            max_poll_interval = max(poll_interval, float(sse_max_poll_interval_seconds))
+            max_stream = max(0.05, float(sse_max_stream_seconds))
+
+            async def _stream() -> Any:
+                cursor = effective_after
                 for ev in replay.events:
                     yield format_sse_frame(ev)
+                    if ev.seq > cursor:
+                        cursor = ev.seq
+                if replay.last_seq > cursor:
+                    cursor = replay.last_seq
+                if not follow or replay.terminal:
+                    return
+                # #A05 SRE-01 + P1-5: real async SSE tailing + keepalive heartbeat with bounded
+                # exponential idle backoff (e.g. 0.25s -> 0.5s -> 1.0s) resetting immediately on new events.
+                started = time.monotonic()
+                last_emit = started
+                current_poll = poll_interval
+                terminal = replay.terminal
+                while not terminal:
+                    if await request.is_disconnected():
+                        return
+                    now = time.monotonic()
+                    remaining_total = max_stream - (now - started)
+                    if remaining_total <= 0:
+                        return
+                    wait_s = min(current_poll, remaining_total)
+                    await asyncio.sleep(wait_s)
+                    if await request.is_disconnected():
+                        return
+                    try:
+                        next_replay = await run_in_threadpool(
+                            lambda c=cursor: engine.replay_events(scope, turn_id, after_seq=c)
+                        )
+                    except (
+                        CursorExpiredError,
+                        TurnAccessDeniedError,
+                        MemoryScopeInactiveError,
+                        PermitTimeoutError,
+                        ServiceGateClosedError,
+                        ScopeRequiredError,
+                    ):
+                        # Fail closed: end stream cleanly so client recovers via snapshot or backoff.
+                        return
+                    if next_replay.events:
+                        for ev in next_replay.events:
+                            yield format_sse_frame(ev)
+                            if ev.seq > cursor:
+                                cursor = ev.seq
+                        if next_replay.last_seq > cursor:
+                            cursor = next_replay.last_seq
+                        last_emit = time.monotonic()
+                        current_poll = poll_interval
+                    else:
+                        now = time.monotonic()
+                        if now - last_emit >= hb_interval:
+                            yield b': keepalive\n\n'
+                            last_emit = now
+                        current_poll = min(max_poll_interval, current_poll * 2.0)
+                    terminal = next_replay.terminal
 
             return StreamingResponse(
                 _stream(),
@@ -2255,6 +2344,10 @@ def create_v2_turns_router(
     scope_resolver: ScopeResolver = _default_scope_resolver,
     execution_bridge: Any | None = None,
     plan_request_factory: PlanRequestFactory | None = None,
+    sse_heartbeat_interval_seconds: float = 15.0,
+    sse_poll_interval_seconds: float = 0.25,
+    sse_max_poll_interval_seconds: float = 1.0,
+    sse_max_stream_seconds: float = 300.0,
 ) -> APIRouter:
     """Build a standalone FastAPI `APIRouter` for `/v2/turns`, `/events` & `/snapshot`.
 
@@ -2270,6 +2363,10 @@ def create_v2_turns_router(
         path_prefix='',
         execution_bridge=execution_bridge,
         plan_request_factory=plan_request_factory,
+        sse_heartbeat_interval_seconds=sse_heartbeat_interval_seconds,
+        sse_poll_interval_seconds=sse_poll_interval_seconds,
+        sse_max_poll_interval_seconds=sse_max_poll_interval_seconds,
+        sse_max_stream_seconds=sse_max_stream_seconds,
     )
     return router
 
@@ -2284,6 +2381,10 @@ def register_v2_turns_routes(
     scope_mapper: Callable[[Any], str] | None = None,
     execution_bridge: Any | None = None,
     plan_request_factory: PlanRequestFactory | None = None,
+    sse_heartbeat_interval_seconds: float = 15.0,
+    sse_poll_interval_seconds: float = 0.25,
+    sse_max_poll_interval_seconds: float = 1.0,
+    sse_max_stream_seconds: float = 300.0,
 ) -> None:
     """Mount `/v2/turns`, `/v2/turns/{turn_id}/events`, and `/v2/turns/{turn_id}/snapshot` directly on `app`.
 
@@ -2313,4 +2414,8 @@ def register_v2_turns_routes(
         path_prefix='/v2',
         execution_bridge=execution_bridge,
         plan_request_factory=plan_request_factory,
+        sse_heartbeat_interval_seconds=sse_heartbeat_interval_seconds,
+        sse_poll_interval_seconds=sse_poll_interval_seconds,
+        sse_max_poll_interval_seconds=sse_max_poll_interval_seconds,
+        sse_max_stream_seconds=sse_max_stream_seconds,
     )

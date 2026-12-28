@@ -73,13 +73,13 @@ FEEDBACK_COLUMNS = {
     for c in ('scope', 'operation', 'action_id', 'original_input', 'source_reference', 'submitted_at')
 } | {
     ('cj_lio_chat_review_consent', c, 'SELECT')
-    for c in ('scope', 'seq', 'state', 'consent_text_version')
+    for c in ('scope', 'seq', 'state', 'consent_text_version', 'changed_at')
 } | {
     ('cj_lio_turn_trace', c, 'SELECT')
     for c in (
         'id', 'scope', 'run_id', 'kind', 'name', 'status', 'started_at',
         'duration_ms', 'input_tokens', 'output_tokens', 'input', 'output',
-        'expires_at', 'erased_at',
+        'created_at', 'expires_at', 'erased_at',
     )
 }
 
@@ -157,8 +157,9 @@ def run_against_config(config):
 
     migrations = migrate.load()
     latest = migrations[-1]['version']
-    assert latest >= 80
+    assert latest >= 85
     assert demo_schema.rollback_tables(80) == ()
+    assert demo_schema.rollback_tables(85) == ()
 
     # 1. Empty down -> up round-trip (verify roles, policies and grants disappear cleanly and return identically).
     with owner() as conn:
@@ -239,10 +240,16 @@ def run_against_config(config):
         conn.execute("UPDATE public.cj_signin_pool SET state='retired' WHERE scope=%s", (RETIRED_SCOPE,))
 
         # 0070 consent histories:
+        # Backdate GRANTED_SCOPE consent changed_at by 1 day so post-consent traces/feedback sit after changed_at,
+        # while a pre-consent trace & pre-consent feedback (2 days ago) sit BEFORE changed_at and MUST be hidden.
         conn.execute(
             'INSERT INTO public.cj_lio_chat_review_consent(scope,seq,state,consent_text_version,request_id) '
             'VALUES (%s,1,%s,%s,%s)',
             (GRANTED_SCOPE, 'granted', 'review-v1', 'req-grant-1'),
+        )
+        conn.execute(
+            "UPDATE public.cj_lio_chat_review_consent SET changed_at=%s WHERE scope=%s AND seq=1",
+            (now - timedelta(days=1), GRANTED_SCOPE),
         )
         conn.execute(
             'INSERT INTO public.cj_lio_chat_review_consent(scope,seq,state,consent_text_version,request_id) '
@@ -283,11 +290,27 @@ def run_against_config(config):
              now - timedelta(days=31), 60, 200, 40, 0,
              '{"old":1}', '{"text":"expired"}', '{"m":2}', 'lio-trace-redact.1'),
         )
+        # Add a PRE-CONSENT unexpired trace row for GRANTED_SCOPE (created 2 days ago, before consent 1 day ago):
+        conn.execute(
+            'INSERT INTO public.cj_lio_turn_trace('
+            'scope,run_id,conversation_id,message_id,chain,kind,name,status,started_at,duration_ms,'
+            'input_tokens,output_tokens,cached_tokens,input,output,meta,redaction) '
+            'VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s::jsonb,%s::jsonb,%s::jsonb,%s)',
+            (GRANTED_SCOPE, 'run-g-live', 'conv-g-1', 'msg-g-1', 'new', 'model', 'pre-consent-model', 'ok',
+             now - timedelta(days=2), 55, 10, 5, 0,
+             '{"messages":[{"role":"user","content":"PRE_CONSENT_SECRET"}]}', '{"text":"PRE_CONSENT_REPLY"}',
+             '{"m":3}', 'lio-trace-redact.1'),
+        )
         conn.execute('ALTER TABLE public.cj_lio_turn_trace DISABLE TRIGGER cj_lio_turn_trace_stamp')
         conn.execute(
             "UPDATE public.cj_lio_turn_trace SET created_at=created_at-interval '31 days',"
             "expires_at=expires_at-interval '31 days' WHERE scope=%s AND name='qwen-flash'",
             (GRANTED_SCOPE,),
+        )
+        conn.execute(
+            "UPDATE public.cj_lio_turn_trace SET created_at=%s, expires_at=%s "
+            "WHERE scope=%s AND name='pre-consent-model'",
+            (now - timedelta(days=2), now + timedelta(days=28), GRANTED_SCOPE),
         )
         conn.execute('ALTER TABLE public.cj_lio_turn_trace ENABLE TRIGGER cj_lio_turn_trace_stamp')
 
@@ -307,6 +330,8 @@ def run_against_config(config):
         # Feedback actions:
         _seed_feedback(conn, GRANTED_SCOPE, 'fb_granted_fresh', 'run-g-live',
                        'Opening hours for the museum looked outdated', 'Confirm Monday closure', now - timedelta(hours=2))
+        _seed_feedback(conn, GRANTED_SCOPE, 'fb_granted_preconsent', 'run-g-live',
+                       'Pre-consent feedback content must stay hidden', 'Do not return', now - timedelta(days=2))
         _seed_feedback(conn, GRANTED_SCOPE, 'fb_granted_old', 'run-g-live',
                        'Expired feedback content must stay hidden', 'Do not return', now - timedelta(days=35))
         _seed_feedback(conn, WITHDRAWN_SCOPE, 'fb_withdrawn', 'run-w-live',
@@ -362,7 +387,7 @@ def run_against_config(config):
         kinds = {r[0] for r in conn.execute('SELECT DISTINCT kind FROM public.cj_lio_turn_trace').fetchall()}
         assert kinds == {'model'}, kinds
         assert conn.execute("SELECT count(*) FROM public.cj_lio_turn_trace WHERE kind<>'model'").fetchone() == (0,)
-        assert conn.execute('SELECT count(*) FROM public.cj_lio_turn_trace').fetchone() == (5,)
+        assert conn.execute('SELECT count(*) FROM public.cj_lio_turn_trace').fetchone() == (6,)
     print('PASS cj_ops_metrics_ro negative privilege tests and kind=model RLS')
 
     # 4. Negative privilege & RLS tests for cj_ops_feedback_ro.
@@ -376,7 +401,6 @@ def run_against_config(config):
         'SELECT input_sha256 FROM public.cj_feedback_action',
         'SELECT * FROM public.cj_feedback_action',
         'SELECT request_id FROM public.cj_lio_chat_review_consent',
-        'SELECT changed_at FROM public.cj_lio_chat_review_consent',
         'SELECT * FROM public.cj_lio_chat_review_consent',
         'SELECT 1 FROM public.cj_signin_pool',
         'SELECT 1 FROM public.cj_signin_identity',
@@ -422,7 +446,10 @@ def run_against_config(config):
     # 5. End-to-end execution of OpsMetricsReader & OpsFeedbackReader as restricted roles.
     m_reader = ops_metrics_socket.OpsMetricsReader(
         metrics_db,
-        pricing={'qwen-plus': {'input_per_1m_usd': 1.0, 'output_per_1m_usd': 2.0, 'cached_per_1m_usd': 0.5}},
+        pricing={
+            'qwen-plus': {'input_per_1m_usd': 1.0, 'output_per_1m_usd': 2.0, 'cached_per_1m_usd': 0.5},
+            'pre-consent-model': {'input_per_1m_usd': 1.0, 'output_per_1m_usd': 2.0, 'cached_per_1m_usd': 0.5},
+        },
         clock=lambda: now,
     )
     overview = m_reader.overview('jtcao01')
@@ -443,17 +470,20 @@ def run_against_config(config):
     assert m_reader.user_summary('jtcao01', RETIRED_ID) is None
     print('PASS OpsMetricsReader end-to-end as cj_ops_metrics_ro')
 
-    f_reader = ops_feedback_socket.OpsFeedbackReader(feedback_db, clock=lambda: now)
+    f_reader = ops_feedback_socket.OpsFeedbackReader(
+        feedback_db, required_consent_version='review-v1', clock=lambda: now,
+    )
     all_res = f_reader.list_items('jtcao01', consent='all', category='all', limit=50)
     assert all_res['source_ready'] is True
-    assert len(all_res['items']) == 4
+    assert len(all_res['items']) == 5
     consented_res = f_reader.list_items('jtcao01', consent='consented', category='all', limit=50)
-    assert len(consented_res['items']) == 2
+    assert len(consented_res['items']) == 1  # ONLY fb_granted_fresh (pre-consent & expired-before-consent excluded!)
     unconsented_res = f_reader.list_items('jtcao01', consent='unconsented', category='all', limit=50)
-    assert len(unconsented_res['items']) == 2
+    assert len(unconsented_res['items']) == 4
     assert all(item['redacted_problem'] is None and item['can_export'] is False for item in unconsented_res['items'])
 
     fid_granted = ops_feedback_socket.feedback_id_for(GRANTED_SCOPE, 'fb_granted_fresh')
+    fid_preconsent = ops_feedback_socket.feedback_id_for(GRANTED_SCOPE, 'fb_granted_preconsent')
     fid_old = ops_feedback_socket.feedback_id_for(GRANTED_SCOPE, 'fb_granted_old')
     fid_withdrawn = ops_feedback_socket.feedback_id_for(WITHDRAWN_SCOPE, 'fb_withdrawn')
     fid_none = ops_feedback_socket.feedback_id_for(NONE_SCOPE, 'fb_unconsented')
@@ -461,12 +491,26 @@ def run_against_config(config):
     detail_g = f_reader.detail('jtcao01', fid_granted)
     assert detail_g['consented'] is True and detail_g['redacted_problem']
     assert [c['kind'] for c in detail_g['trace_summary']] == ['model', 'tool']
+    assert all(c['name'] != 'pre-consent-model' for c in detail_g['trace_summary'])
+    detail_pre = f_reader.detail('jtcao01', fid_preconsent)
+    assert detail_pre['consented'] is False and detail_pre['redacted_problem'] is None and detail_pre['trace_summary'] is None
     detail_old = f_reader.detail('jtcao01', fid_old)
     assert detail_old['review_expired'] is True and detail_old['redacted_problem'] is None and detail_old['trace_summary'] is None
     detail_w = f_reader.detail('jtcao01', fid_withdrawn)
     assert detail_w['consented'] is False and detail_w['redacted_problem'] is None and detail_w['trace_summary'] is None
     detail_n = f_reader.detail('jtcao01', fid_none)
     assert detail_n['consented'] is False and detail_n['redacted_problem'] is None and detail_n['trace_summary'] is None
+
+    # Wrong consent_text_version reader fails closed even for GRANTED_SCOPE!
+    wrong_ver_reader = ops_feedback_socket.OpsFeedbackReader(
+        feedback_db, required_consent_version='review-v2', clock=lambda: now,
+    )
+    assert wrong_ver_reader.list_items('jtcao01', consent='consented')['items'] == []
+    assert wrong_ver_reader.detail('jtcao01', fid_granted)['consented'] is False
+    assert wrong_ver_reader.detail('jtcao01', fid_granted)['redacted_problem'] is None
+    assert wrong_ver_reader.export_fictionalized('jtcao01', fid_granted, {}) == {'outcome': 'consent_required'}
+
+    assert f_reader.export_case('jtcao01', fid_preconsent, 'outdated_fact') == {'outcome': 'consent_required'}
 
     assert f_reader.export_case('jtcao01', fid_withdrawn, 'outdated_fact') == {'outcome': 'consent_required'}
     assert f_reader.export_case('jtcao01', fid_none, 'outdated_fact') == {'outcome': 'consent_required'}

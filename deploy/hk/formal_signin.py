@@ -457,7 +457,7 @@ def register_formal_signin(app,*,throttle,failure,read_command,environ=os.enviro
     if not methods:return
     if password_throttle is None:  # its own budget: mistyped passwords never stop the other methods (ADR-0013 s.7)
         from .login_throttle import Throttle
-        password_throttle=Throttle()
+        password_throttle=Throttle.for_formal_signin()
 
     def invalid(request):
         return failure(request,400,'INVALID_INPUT','Invalid request','请求无效')
@@ -502,6 +502,8 @@ def register_formal_signin(app,*,throttle,failure,read_command,environ=os.enviro
             return failure(request,403,'ACCOUNT_SIGNIN_NOT_OPEN','Sign-up is not open yet','暂未开放注册',
                            category='access',outcome='failed')
         if outcome=='link':
+            # #A01 P1-01: legitimate account-linking flow is not a credential guess; release ticket.
+            budget.release(ticket)
             response=failure(request,409,'ACCOUNT_LINK_REQUIRED','Enter the code sent to your email to link this sign-in',
                              '请输入发到你邮箱的验证码以关联此登录方式',category='access',outcome='failed')
             body=json.loads(response.body)

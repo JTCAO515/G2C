@@ -197,6 +197,16 @@ def check_trace(api, headers, database, auth, subject, scope, memory, root, *,
     check_usage_helper_self_test()
     sink = Sink(database)
     subjects = [fixture.SUBJECT + tag for tag in ('answered', 'lookup', 'masked')]
+    # Seed 0070 separate chat-review consent BEFORE harness runs so view.run() satisfies P0-01 consent gate.
+    with psycopg.connect(**json.loads((root / 'connection.json').read_text())) as conn:
+        for idx, name in enumerate(subjects, 1):
+            sc = scope_for(ISSUER, name)
+            conn.execute("INSERT INTO public.cj_message_scope(scope) VALUES(%s) ON CONFLICT DO NOTHING", (sc,))
+            conn.execute(
+                "INSERT INTO public.cj_lio_chat_review_consent(scope,seq,state,consent_text_version,request_id) "
+                "VALUES(%s,1,'granted','v2026.12',%s) ON CONFLICT DO NOTHING",
+                (sc, f'lio-history-trace-grant-{idx}'),
+            )
     cj_trace.install(sink, lambda name: scope_for(ISSUER, name))
     try:
         with _REAL_PATCH.dict(os.environ, {cj_trace.SWITCH: '1', cj_trace.SUBJECTS: json.dumps(subjects)}):
@@ -221,7 +231,7 @@ def check_trace(api, headers, database, auth, subject, scope, memory, root, *,
         for total in view.runs(cursor):
             if not total['run_id'] or total['run_id'].startswith('run-2645-'):
                 continue
-            rows = view.run(cursor, total['run_id'])
+            rows = view.run(cursor, total['run_id'], consent_text_version='v2026.12')
             note, = [row['input'] for row in rows if row['name'] == 'harness.turn']
             mid = note['message_id']
             want_calls = expected.pop(mid)

@@ -124,3 +124,88 @@ def test_external_testers_only_get_long_codes():
         demo_accounts.invitation_class(long_subject,long_digest,True)
     with pytest.raises(ValueError,match='long_invite_code_required_for_external_testers'):
         demo_accounts.invitation_class(long_subject,short_digest,False)
+
+
+def test_p1_01_formal_signin_throttle_immune_to_global_dos_and_ipv6_rotation(monkeypatch):
+    """#A01 P1-01: formal sign-in has no 60/hr global lockout, evicts oldest IP on spray, and buckets IPv6 /64."""
+    clock=Clock()
+    throttle=Throttle.for_formal_signin(clock=clock)
+    # 1. 120 failed guesses from attacker IPs MUST NOT lock out a legitimate traveler!
+    for i in range(120):
+        assert throttle.reserve(f'198.51.100.{i % 250}',short=False) is not None
+    assert throttle.reserve('203.0.113.42',short=False) is not None
+
+    # 2. IPv6 addresses in the same /64 prefix share one per-client bucket (cannot evade PER_CLIENT).
+    for host in range(1,login_throttle.PER_CLIENT+1):
+        assert throttle.reserve(f'2001:db8:abcd:1234::{host:x}',short=False) is not None
+    assert throttle.reserve('2001:db8:abcd:1234::ffff',short=False) is None
+    # A different /64 subnet is unaffected.
+    assert throttle.reserve('2001:db8:abcd:5678::1',short=False) is not None
+
+    # 3. Client table spray past MAX_CLIENTS evicts oldest entry instead of DoS-ing new legitimate clients.
+    monkeypatch.setattr(login_throttle,'MAX_CLIENTS',3)
+    spray=Throttle.for_formal_signin(clock=clock)
+    for ip in ('198.51.100.1','198.51.100.2','198.51.100.3','198.51.100.4'):
+        assert spray.reserve(ip,short=False) is not None
+    assert len(spray.clients)==3
+    assert spray.reserve('203.0.113.99',short=False) is not None
+
+
+def test_p1_01_formal_signin_link_outcome_releases_throttle_ticket(monkeypatch):
+    """#A01 P1-01: outcome=='link' (account linking challenge) is not a guess and releases its ticket."""
+    from deploy.hk import formal_signin
+    app=FastAPI()
+    @app.middleware('http')
+    async def request_id(request,call_next):
+        request.state.request_id=str(uuid.uuid4());return await call_next(request)
+    throttle=Throttle.for_formal_signin(clock=Clock())
+    monkeypatch.setattr(formal_signin,'_ask',lambda line,password=False:dict(
+        outcome='link',challenge_id='chg-1',expires_at='2027-01-01T00:00:00Z'
+    ))
+    def fake_failure(request,status,code,en,zh,**kw):
+        from fastapi.responses import JSONResponse
+        return JSONResponse({'error':{'code':code}},status_code=status)
+    async def fake_read(request,version,fields,limit,size=False):
+        data=await request.json()
+        return (data,100) if size else data
+    formal_signin.register_formal_signin(
+        app,
+        throttle=throttle,
+        failure=fake_failure,
+        read_command=fake_read,
+        environ={formal_signin.METHODS_ENV:'google'},
+    )
+    client=TestClient(app)
+    for _ in range(login_throttle.PER_CLIENT+3):
+        r=client.post(
+            '/v2/account-sessions',
+            json={
+                'version':formal_signin.SIGNIN_VERSION,
+                'method':'google',
+                'nonce_id':'a'*32,
+                'nonce':'b'*43,
+                'id_token':'eyJ0eXAiOiJKV1QifQ.eyJzdWIiOiIxIn0.c2ln',
+            },
+            headers={'X-Forwarded-For':'203.0.113.55'},
+        )
+        assert r.status_code==409 and r.json()['error']['code']=='ACCOUNT_LINK_REQUIRED'
+    assert throttle.clients=={}
+
+
+def test_p2_03_locked_attacker_bucket_preserved_against_ip_spray_eviction(monkeypatch):
+    """P2-3: IP-spray flood past MAX_CLIENTS evicts unlocked buckets first and NEVER prematurely unlocks a locked-out IP."""
+    monkeypatch.setattr(login_throttle,'MAX_CLIENTS',3)
+    clock=Clock()
+    throttle=Throttle.for_formal_signin(clock=clock)
+    attacker='198.51.100.1'
+    for _ in range(login_throttle.PER_CLIENT):
+        assert throttle.reserve(attacker,short=False) is not None
+    assert throttle.reserve(attacker,short=False) is None  # locked out!
+
+    # Attacker sprays 20 distinct fresh IPs (1 failure each) trying to flush attacker out of the 3-slot LRU table.
+    for i in range(10,30):
+        assert throttle.reserve(f'198.51.100.{i}',short=False) is not None
+    # Attacker MUST remain locked out while legitimate fresh travelers are still served!
+    assert attacker in throttle.clients
+    assert throttle.reserve(attacker,short=False) is None
+    assert throttle.reserve('203.0.113.88',short=False) is not None

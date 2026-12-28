@@ -197,6 +197,14 @@ class PoolCapacityAssessment:
     worker_pool_tier: str
     fits_max_connections: bool
     warnings: tuple[str, ...]
+    # Codex S01 full connection budget components: (P + Δ) × A + W + D + L + X + R
+    api_processes: int = 1
+    rolling_overlap_processes: int = 0
+    delivery_listener_connections: int = 0
+    aux_listener_connections: int = 0
+    run_lease_out_of_pool_connections: int = 0
+    total_api_connections: int = 0
+    total_out_of_pool_connections: int = 0
 
 
 @dataclass(frozen=True)
@@ -367,16 +375,39 @@ def assess_pool_capacity(
     pg_max_connections: int = 100,
     configured_worker_concurrency: int = 1,
     reserved_admin_connections: int = DEFAULT_ADMIN_CONNECTION_RESERVE,
+    api_processes: int = 1,
+    rolling_overlap_processes: int = 0,
+    delivery_listener_connections: int = 0,
+    aux_listener_connections: int = 0,
+    run_lease_out_of_pool_connections: int = 0,
 ) -> PoolCapacityAssessment:
-    """Evaluate API + worker pool sizing against real G2C pool tiers and PEAK_CONNECTIONS."""
+    """Evaluate full PG connection budget: (P + Δ) × A + W + D + L + X + R <= pg_max_connections.
+
+    Codex S01: accounts for multi-process API replicas (`api_processes = P`), rolling-deploy overlap
+    (`rolling_overlap_processes = Δ`), worker pool (`W`), delivery listener (`D`), auxiliary listeners
+    (`L`), out-of-pool RUN-lease connections (`X`), and admin reserve (`R`). Fails closed whenever
+    total reserved connections exceed `pg_max_connections`.
+    """
     if (
-        min(api_pool_size, worker_pool_size, pg_max_connections, configured_worker_concurrency) < 1
-        or reserved_admin_connections < 0
+        min(api_pool_size, worker_pool_size, pg_max_connections, configured_worker_concurrency, api_processes) < 1
+        or min(
+            reserved_admin_connections,
+            rolling_overlap_processes,
+            delivery_listener_connections,
+            aux_listener_connections,
+            run_lease_out_of_pool_connections,
+        ) < 0
     ):
-        raise ValueError('pool capacity parameters must be positive ints (reserve >= 0)')
+        raise ValueError('pool capacity parameters must be positive ints (reserve/overlap/listeners >= 0)')
 
     effective = effective_concurrency(configured_worker_concurrency, worker_pool_size)
-    total_reserved = api_pool_size + worker_pool_size + reserved_admin_connections
+    total_api = (api_processes + rolling_overlap_processes) * api_pool_size
+    total_out_of_pool = (
+        delivery_listener_connections
+        + aux_listener_connections
+        + run_lease_out_of_pool_connections
+    )
+    total_reserved = total_api + worker_pool_size + total_out_of_pool + reserved_admin_connections
     headroom = pg_max_connections - total_reserved
     api_tier = _pool_tier(api_pool_size)
     worker_tier = _pool_tier(worker_pool_size)
@@ -418,6 +449,13 @@ def assess_pool_capacity(
         worker_pool_tier=worker_tier,
         fits_max_connections=fits,
         warnings=tuple(warnings),
+        api_processes=api_processes,
+        rolling_overlap_processes=rolling_overlap_processes,
+        delivery_listener_connections=delivery_listener_connections,
+        aux_listener_connections=aux_listener_connections,
+        run_lease_out_of_pool_connections=run_lease_out_of_pool_connections,
+        total_api_connections=total_api,
+        total_out_of_pool_connections=total_out_of_pool,
     )
 
 
@@ -1479,7 +1517,12 @@ def _build_parser() -> argparse.ArgumentParser:
 
     pool_p = sub.add_parser('pool-check', help='assess Postgres pool capacity & optional checkout logs')
     pool_p.add_argument('--api-pool', type=int, default=8)
+    pool_p.add_argument('--api-processes', type=int, default=1)
+    pool_p.add_argument('--rolling-overlap', type=int, default=0)
     pool_p.add_argument('--worker-pool', type=int, default=28)
+    pool_p.add_argument('--delivery-listener-conns', type=int, default=0)
+    pool_p.add_argument('--aux-listener-conns', type=int, default=0)
+    pool_p.add_argument('--run-lease-conns', type=int, default=0)
     pool_p.add_argument('--pg-max-connections', type=int, default=100)
     pool_p.add_argument('--worker-concurrency', type=int, default=4)
     pool_p.add_argument('--db-log', type=Path, default=None)
@@ -1526,6 +1569,11 @@ def main(argv: Sequence[str] | None = None) -> int:
                 worker_pool_size=args.worker_pool,
                 pg_max_connections=args.pg_max_connections,
                 configured_worker_concurrency=args.worker_concurrency,
+                api_processes=args.api_processes,
+                rolling_overlap_processes=args.rolling_overlap,
+                delivery_listener_connections=args.delivery_listener_conns,
+                aux_listener_connections=args.aux_listener_conns,
+                run_lease_out_of_pool_connections=args.run_lease_conns,
             )
             checkout_report = None
             if args.db_log is not None:

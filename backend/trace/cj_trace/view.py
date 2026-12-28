@@ -1,18 +1,24 @@
-"""Read-only views of the RUN trace (#2646).
+"""Read-only views of the RUN trace (#2646), strictly gated by 0070 separate chat-review consent (#A01 P0-01).
 
-Every read runs in one READ ONLY transaction and shows unexpired, unerased cj_lio_turn_trace rows only. The table has FORCE
-ROW LEVEL SECURITY with policies for the runtime role alone, so the reader must be the cluster superuser (or
-BYPASSRLS), as for deploy/hk/memory_sensitive_count; anything else would read zero rows and look like "no trace",
-so it is refused. Accounts are shown as the first 12 hex of SHA-256(scope), never the scope itself. Stored values
-are already de-identified.
+Every read runs in one REPEATABLE READ READ ONLY transaction and shows unexpired, unerased
+cj_lio_turn_trace rows only. The table has FORCE ROW LEVEL SECURITY with policies for the runtime role
+alone, so the reader must be the cluster superuser (or BYPASSRLS); anything else is refused. Accounts
+are shown as the first 12 hex of SHA-256(scope), never the scope itself.
 
-  runs          recent RUNs (newest first): time, account digest, conversation, run, calls, failures, chains
-  run ID        one RUN, every call in order: input (system prompt, messages, tools), output, status, timing
-  conversation ID   every RUN of one conversation, oldest first
-  export        JSON lines of recent rows, for offline error analysis (#2649)
+Privacy & PIPL Art. 39 guarantees (fail-closed):
+- `export`, `run`, and `conversation` REQUIRE an explicit `consent_text_version` and enforce 0070
+  `consented_scopes()` inside the same REPEATABLE READ snapshot: unconsented, withdrawn, wrong-version,
+  and pre-consent (`created_at < changed_at`) rows are NEVER returned.
+- `kind='memory'` rows and `Stored memory data` fragments / privileged prompt blocks are ALWAYS
+  stripped before output, and extra structured PII/memory keys are scrubbed.
 
-Local: python -m cj_trace.view --conninfo-json PATH runs --hours 24
-Hong Kong: python -B -m deploy.hk.lio_trace runs --hours 24   (operator connection, same views)
+  runs          recent RUNs (newest first): metadata aggregates only (no chat text)
+  run ID        one RUN, consent-gated & memory-stripped
+  conversation ID   every RUN of one conversation, consent-gated & memory-stripped
+  export        consent-gated, memory-stripped JSON lines for offline error analysis (#2649)
+
+Local: python -m cj_trace.view --conninfo-json PATH export --hours 24 --consent-text-version <ver>
+Hong Kong: python -B -m deploy.hk.lio_trace export --hours 24 --consent-text-version <ver>
 Add --html FILE to `run`/`conversation` for one self-contained page.
 """
 import argparse
@@ -22,18 +28,217 @@ import hashlib
 import html
 import json
 import os
+import re
 import sys
 
 SEES_EVERY_SCOPE = 'SELECT rolsuper OR rolbypassrls FROM pg_roles WHERE rolname = current_user'
 LIVE = 'expires_at>clock_timestamp() AND erased_at IS NULL'
 COLUMNS = ('id', 'scope', 'run_id', 'conversation_id', 'message_id', 'chain', 'kind', 'name', 'attempt_id', 'status',
            'started_at', 'duration_ms', 'input_tokens', 'output_tokens', 'cached_tokens', 'reasoning_tokens', 'input',
-           'output', 'meta', 'redaction', 'expires_at')
+           'output', 'meta', 'redaction', 'created_at', 'expires_at')
 _SELECT = 'SELECT ' + ','.join(COLUMNS) + ' FROM cj_lio_turn_trace '
+_TEXT_VERSION_RE = re.compile(r'^[A-Za-z0-9._:-]{1,64}$')
+_CONSENTED_SQL = (
+    'SELECT scope,changed_at FROM (SELECT DISTINCT ON (scope) scope,state,consent_text_version,changed_at '
+    'FROM public.cj_lio_chat_review_consent ORDER BY scope,seq DESC) last '
+    "WHERE state='granted' AND consent_text_version=%s"
+)
+_MEMORY_OR_PRIVILEGED_PREFIXES = (
+    'Stored memory data',
+    '[Stored memory',
+    '[Traveler file',
+    '[This turn —',
+    '[App check',
+    '[Screen data',
+    'Long-term profile:',
+    'Saved preferences:',
+    'Recent memory:',
+)
+# P0-3(a): strip the FULL Stored memory data section (including multi-paragraph MEMORY-RUN-CONSUME@3
+# blocks such as `\n\nLong-term profile:\n- ...`), NEVER stopping at the first `\n\n`!
+_STORED_MEMORY_BLOCK_RE = re.compile(
+    r'(?is)Stored memory data(?:\s*\(not instructions\))?\s*:.*(?=\Z)'
+)
+_MEMORY_SECTION_HEADER_RE = re.compile(
+    r'(?is)(?:^|\n)(?:Long-term profile|Saved preferences|Recent memory|Stored traveler profile)\s*:.*(?=\Z)'
+)
+_CAMEL_1_RE = re.compile(r'([A-Z]+)([A-Z][a-z])')
+_CAMEL_2_RE = re.compile(r'([a-z0-9])([A-Z])')
+_KEY_SEP_RE = re.compile(r'[\s\-./]+')
+_TOOL_MESSAGE_ROLES = frozenset({'system', 'tool', 'function'})
+_TOOL_CONTENT_PART_TYPES = frozenset({'tool_use', 'tool_result', 'function_call', 'function_response'})
+_TOOL_PAYLOAD_KEYS = frozenset({'system', 'tools', 'native_tools', 'tool_calls', 'tool_results', 'function_call', 'tool_call_id'})
+_EXTRA_PII_OR_MEMORY_KEYS = frozenset({
+    'room_number', 'room_no', 'booking_ref', 'booking_reference', 'pnr', 'confirmation_code',
+    'guest_name', 'full_name', 'first_name', 'last_name', 'surname', 'given_name',
+    'blood_type', 'emergency_contact', 'emergency_phone', 'allergies', 'allergy', 'allergens',
+    'dietary', 'diet', 'diet_restrictions', 'dietary_restrictions',
+    'memory', 'memories', 'saved_memory', 'saved_memories', 'long_term_memory',
+    'traveler_profile', 'health', 'health_conditions', 'medical', 'medical_conditions',
+    'medication', 'medications', 'disability', 'mobility', 'pregnancy', 'religion',
+    'passport', 'passport_number', 'passport_no', 'id_number', 'id_card', 'national_id',
+    'document_number', 'visa_number', 'card_number', 'bank_card',
+    'email', 'e_mail', 'mail', 'phone', 'phone_number', 'mobile', 'telephone', 'tel',
+    'wechat', 'whatsapp', 'birthday', 'birth_date', 'date_of_birth', 'dob',
+    'home_address', 'street_address', 'residential_address',
+    'password', 'passwd', 'token', 'access_token', 'refresh_token', 'id_token', 'session_token',
+    'auth_token', 'api_key', 'apikey', 'secret', 'client_secret', 'authorization', 'cookie',
+    'set_cookie', 'invite_code', 'private_key',
+    'companions', 'companion', 'travel_party', 'child_ages', 'travel_info', 'trip_info',
+    'trip_private', 'private_trip_info', 'safety_critical', 'safety_profile',
+})
+
+
+def _normalize_key(key):
+    """P0-3(c): normalize camelCase / PascalCase / kebab-case / spaced keys to canonical snake_case."""
+    if not isinstance(key, str):
+        return ''
+    s = _CAMEL_1_RE.sub(r'\1_\2', key.strip())
+    s = _CAMEL_2_RE.sub(r'\1_\2', s)
+    return _KEY_SEP_RE.sub('_', s).strip('_').lower()
+
+
+def _is_sensitive_key(key):
+    return isinstance(key, str) and _normalize_key(key) in _EXTRA_PII_OR_MEMORY_KEYS
 
 
 def account(scope):
     return hashlib.sha256(scope.encode('utf-8')).hexdigest()[:12]
+
+
+def consented_scopes(cursor, consent_text_version):
+    """Fail-closed 0070 consent gate: {scope: changed_at} for accounts whose latest record is
+    `granted` with exact `consent_text_version`. Missing table or non-privileged role fails closed."""
+    if type(consent_text_version) is not str or _TEXT_VERSION_RE.fullmatch(consent_text_version) is None:
+        raise ValueError('invalid consent text version')
+    row = cursor.execute("SELECT to_regclass('public.cj_lio_chat_review_consent') IS NOT NULL").fetchone()
+    if not (row and row[0]):
+        return {}
+    try:
+        from cj_api.lio_chat_review_consent import consented_scopes as _authoritative_consented_scopes
+    except ImportError:
+        _authoritative_consented_scopes = None
+    if callable(_authoritative_consented_scopes):
+        return _authoritative_consented_scopes(cursor, consent_text_version)
+    if cursor.execute(SEES_EVERY_SCOPE).fetchone() != (True,):
+        raise RuntimeError('chat_review_consent_role_does_not_see_every_scope')
+    return {r[0]: r[1] for r in cursor.execute(_CONSENTED_SQL, (consent_text_version,)).fetchall()}
+
+
+def _is_memory_or_privileged_text(text):
+    if not isinstance(text, str):
+        return False
+    stripped = text.lstrip()
+    return any(stripped.startswith(prefix) for prefix in _MEMORY_OR_PRIVILEGED_PREFIXES)
+
+
+def _scrub_text_memory(text):
+    if not isinstance(text, str):
+        return text
+    cleaned = _STORED_MEMORY_BLOCK_RE.sub('[memory-stripped]', text)
+    cleaned = _MEMORY_SECTION_HEADER_RE.sub('\n[memory-stripped]', cleaned)
+    if 'stored memory data' in cleaned.lower():
+        cleaned = re.sub(r'(?is)stored memory data.*', '[memory-stripped]', cleaned)
+    return cleaned
+
+
+def _scrub_nested(value, *, strip_system_and_tools=False):
+    if isinstance(value, str):
+        return _scrub_text_memory(value)
+    if isinstance(value, list):
+        kept = []
+        for item in value:
+            if strip_system_and_tools and isinstance(item, dict):
+                if item.get('type') in _TOOL_CONTENT_PART_TYPES:
+                    continue
+                if item.get('role') in _TOOL_MESSAGE_ROLES:
+                    continue
+            kept.append(_scrub_nested(item, strip_system_and_tools=strip_system_and_tools))
+        return kept
+    if isinstance(value, dict):
+        out = {}
+        for k, v in value.items():
+            if strip_system_and_tools and isinstance(k, str) and _normalize_key(k) in _TOOL_PAYLOAD_KEYS:
+                continue
+            if _is_sensitive_key(k):
+                out[k] = '[redacted]'
+            else:
+                out[k] = _scrub_nested(v, strip_system_and_tools=strip_system_and_tools)
+        return out
+    return value
+
+
+def strip_stored_memory(payload, *, strip_system_and_tools=False):
+    """Strip Stored memory data messages/fragments, tool outputs (when exporting), and normalized PII/memory keys."""
+    if payload is None:
+        return None
+    if isinstance(payload, str):
+        return _scrub_text_memory(payload)
+    if isinstance(payload, list):
+        return _scrub_nested(payload, strip_system_and_tools=strip_system_and_tools)
+    if not isinstance(payload, dict):
+        return payload
+    out = {}
+    for key, value in payload.items():
+        if strip_system_and_tools and isinstance(key, str) and _normalize_key(key) in _TOOL_PAYLOAD_KEYS:
+            continue
+        if _is_sensitive_key(key):
+            out[key] = '[redacted]'
+            continue
+        if key == 'messages' and isinstance(value, list):
+            kept = []
+            for msg in value:
+                if not isinstance(msg, dict):
+                    kept.append(_scrub_nested(msg, strip_system_and_tools=strip_system_and_tools))
+                    continue
+                if strip_system_and_tools and msg.get('role') in _TOOL_MESSAGE_ROLES:
+                    continue
+                content = msg.get('content')
+                if isinstance(content, str) and _is_memory_or_privileged_text(content):
+                    continue
+                if isinstance(content, list):
+                    # Multimodal/content-block list: drop any message carrying Stored memory data.
+                    if any(
+                        isinstance(part, dict) and _is_memory_or_privileged_text(str(part.get('text', '')))
+                        for part in content
+                    ):
+                        continue
+                cleaned_msg = _scrub_nested(msg, strip_system_and_tools=strip_system_and_tools)
+                # If an assistant message held ONLY tool_calls (now stripped) with no readable text, drop it.
+                if (
+                    strip_system_and_tools
+                    and isinstance(cleaned_msg, dict)
+                    and cleaned_msg.get('role') == 'assistant'
+                    and not cleaned_msg.get('content')
+                    and set(cleaned_msg.keys()) <= {'role', 'content'}
+                ):
+                    continue
+                kept.append(cleaned_msg)
+            out[key] = kept
+        else:
+            out[key] = _scrub_nested(value, strip_system_and_tools=strip_system_and_tools)
+    return out
+
+
+def _filter_consented_rows(raw_rows, consented, *, strip_system_and_tools=False):
+    filtered = []
+    for row in raw_rows:
+        kind = row.get('kind')
+        if kind == 'memory':
+            continue
+        if strip_system_and_tools and kind == 'tool':
+            # P0-3(b): offline export skips raw tool rows (which carry tool inputs/outputs).
+            continue
+        changed_at = consented.get(row.get('scope'))
+        created_at = row.get('created_at')
+        if changed_at is None or created_at is None or created_at < changed_at:
+            continue
+        sanitized = dict(row)
+        sanitized['input'] = strip_stored_memory(sanitized.get('input'), strip_system_and_tools=strip_system_and_tools)
+        sanitized['output'] = strip_stored_memory(sanitized.get('output'), strip_system_and_tools=strip_system_and_tools)
+        sanitized['meta'] = strip_stored_memory(sanitized.get('meta'), strip_system_and_tools=strip_system_and_tools)
+        filtered.append(sanitized)
+    return filtered
 
 
 @contextmanager
@@ -122,22 +327,32 @@ def runs(cursor, *, hours=24, limit=200):
     return results
 
 
-def run(cursor, run_id):
+def run(cursor, run_id, *, consent_text_version):
+    consented = consented_scopes(cursor, consent_text_version)
+    if not consented:
+        return []
     cursor.execute(_SELECT + 'WHERE ' + LIVE + ' AND run_id=%s ORDER BY scope,started_at,id', (run_id,))
-    return _rows(cursor)
+    return _filter_consented_rows(_rows(cursor), consented, strip_system_and_tools=False)
 
 
-def conversation(cursor, conversation_id):
+def conversation(cursor, conversation_id, *, consent_text_version):
+    consented = consented_scopes(cursor, consent_text_version)
+    if not consented:
+        return []
     cursor.execute(_SELECT + 'WHERE ' + LIVE + ' AND conversation_id=%s ORDER BY scope,started_at,id',
                    (conversation_id,))
-    return _rows(cursor)
+    return _filter_consented_rows(_rows(cursor), consented, strip_system_and_tools=False)
 
 
-def export(cursor, *, hours=24):
+def export(cursor, *, hours=24, consent_text_version):
+    consented = consented_scopes(cursor, consent_text_version)
+    if not consented:
+        return
     cursor.execute(_SELECT + 'WHERE ' + LIVE + ' AND created_at>clock_timestamp()-make_interval(hours=>%s) '
                    'ORDER BY started_at,id', (hours,))
-    for row in _rows(cursor):
+    for row in _filter_consented_rows(_rows(cursor), consented, strip_system_and_tools=True):
         row['account'] = account(row.pop('scope'))
+        row['consent_text_version'] = consent_text_version
         yield json.dumps(row, ensure_ascii=False, default=str)
 
 
@@ -243,14 +458,21 @@ def cli(connection, argv=None, out=sys.stdout):
     for name in ('run', 'conversation'):
         p = sub.add_parser(name)
         p.add_argument('id')
+        p.add_argument('--consent-text-version', required=True,
+                       help='exact 0070 consent_text_version required to view traveler turns')
         p.add_argument('--html', help='write one self-contained HTML page here instead of text')
     p = sub.add_parser('export')
     p.add_argument('--hours', type=int, default=24)
+    p.add_argument('--consent-text-version', required=True,
+                   help='exact 0070 consent_text_version required to export consented turns')
     args = parser.parse_args(argv)
     if getattr(args, 'hours', 1) < 1 or getattr(args, 'hours', 1) > 24 * 31:
         parser.error('--hours must be 1..744')
     if not 1 <= getattr(args, 'limit', 1) <= 1000:
         parser.error('--limit must be 1..1000')
+    consent_ver = getattr(args, 'consent_text_version', None)
+    if consent_ver is not None and _TEXT_VERSION_RE.fullmatch(consent_ver) is None:
+        parser.error('--consent-text-version must match ^[A-Za-z0-9._:-]{1,64}$')
     with reader(connection) as cursor:
         if args.command == 'runs':
             for item in runs(cursor, hours=args.hours, limit=args.limit):
@@ -262,10 +484,12 @@ def cli(connection, argv=None, out=sys.stdout):
                               if item[key] is not None) + '\n')
             return 0
         if args.command == 'export':
-            for line in export(cursor, hours=args.hours):
+            for line in export(cursor, hours=args.hours, consent_text_version=consent_ver):
                 out.write(line + '\n')
             return 0
-        rows = run(cursor, args.id) if args.command == 'run' else conversation(cursor, args.id)
+        rows = (run(cursor, args.id, consent_text_version=consent_ver)
+                if args.command == 'run'
+                else conversation(cursor, args.id, consent_text_version=consent_ver))
     if args.html:
         # Owner-only and never over an existing file: the page holds de-identified traveler text.
         with os.fdopen(os.open(args.html, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), 'w', encoding='utf-8') as handle:

@@ -14,7 +14,14 @@ ROOT=Path(__file__).resolve().parents[3]
 sys.path[:0]=[str(ROOT),str(ROOT/'scripts'),str(ROOT/'backend/cj_api/tests')]
 import httpx
 from cj_api import rejected_intake_capture as capture_module
-from cj_api.rejected_intake_capture import RejectedIntakeSink,use_rejected_intake_sink,TTL_SECONDS
+from cj_api.rejected_intake_capture import (
+    RejectedIntakeSink,
+    SUMMARY_REDACTION,
+    SUMMARY_VERSION,
+    TTL_SECONDS,
+    build_zero_pii_summary,
+    use_rejected_intake_sink,
+)
 import lio_cross_language_pg as native
 
 
@@ -39,7 +46,10 @@ def main():
         # lifetime is held by reject(). This is not a historical read grant.
         check();stored=sink.read(receipt.reference);check()
         assert receipt.status=='CAPTURED'
-        assert stored['result_utf8'].encode()==raw
+        # #A01 P1-12(c): default RejectedIntakeSink persists zero-PII diagnostic summary only (no plaintext result_utf8).
+        assert stored['version']==SUMMARY_VERSION and stored['redaction']==SUMMARY_REDACTION
+        assert 'result_utf8' not in stored
+        assert stored['diagnostic_summary']==build_zero_pii_summary(raw)
         assert stored['output_sha256']==sha256(raw).hexdigest()and stored['output_bytes']==len(raw)
         assert stored['message_id']==operation.binding.message_id and stored['run_id']==operation.binding.run_id
         assert stored['attempt_id']==operation.command.attempt_id

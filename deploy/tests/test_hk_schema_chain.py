@@ -214,7 +214,12 @@ def test_check_rollback_71_reads_the_rows_0071_down_refuses():
                       'superseded_by_sha256 IS NOT NULL'):
         assert condition in down and condition in retained['cj_memory_item[new format]'], condition
     assert "origin_kind<>'job'" in down and "origin_kind<>'job'" in retained['cj_memory_history_origin[card]']
-    assert set(demo_schema.ROLLBACK_RETAINED) == {71, 73, 74, 75, 76, 77}
+    assert set(demo_schema.ROLLBACK_RETAINED) == {71, 73, 74, 75, 76, 77, 85}
+    down85 = (ROOT / 'backend/migrations/down/0085_expiry_extension_and_feedback_consent_rls.down.sql').read_text()
+    retained85 = dict(demo_schema.ROLLBACK_RETAINED[85])
+    assert set(retained85) == {'cj_message_scope[demo_invite_expires_at > 2027-02-01]'}
+    pred85 = "demo_invite_expires_at > '2027-02-01T00:00:00+08:00'::timestamptz"
+    assert pred85 in down85 and pred85 in retained85['cj_message_scope[demo_invite_expires_at > 2027-02-01]']
 
 
 @pytest.mark.parametrize('version,columns', [

@@ -89,7 +89,9 @@ V4_STRETCH_P95_MS: float = 5_000.0
 MIN_VALID_SAMPLES_L2: int = 10
 
 SampleBucket = Literal['valid', 'failed', 'timeout', 'missing_metric']
-Verdict = Literal['PASS', 'FAIL', 'INSUFFICIENT_SAMPLES']
+Verdict = Literal['PASS', 'FAIL', 'INSUFFICIENT_SAMPLES', 'SYNTHETIC_NOT_L2']
+EvidenceTier = Literal['L2', 'local_synthetic']
+_SYNTHETIC_SOURCE_FORMATS: frozenset[str] = frozenset({'local_v4', 'local_v4_fault', 'synthetic'})
 
 SAMPLE_BUCKETS: tuple[SampleBucket, ...] = ('valid', 'failed', 'timeout', 'missing_metric')
 
@@ -217,6 +219,12 @@ class NormalizedLatencySample:
 
     def to_jsonl_record(self) -> dict[str, Any]:
         """Serialize to canonical L0 JSONL schema suitable for `--mode evaluate-jsonl` round-trips."""
+        is_synthetic = (
+            self.source_format in _SYNTHETIC_SOURCE_FORMATS
+            or self.simulated_queue_ms is not None
+            or self.simulated_stub_ms is not None
+            or bool(self.raw_meta.get('synthetic'))
+        )
         return {
             'contract_version': CONTRACT_VERSION,
             'sample_id': self.sample_id,
@@ -241,6 +249,8 @@ class NormalizedLatencySample:
             'real_cpu_ms': round(self.real_cpu_ms, 3) if self.real_cpu_ms is not None else None,
             'simulated_queue_ms': round(self.simulated_queue_ms, 3) if self.simulated_queue_ms is not None else None,
             'simulated_stub_ms': round(self.simulated_stub_ms, 3) if self.simulated_stub_ms is not None else None,
+            'source_format': self.source_format,
+            'synthetic': is_synthetic,
         }
 
 
@@ -376,6 +386,21 @@ def classify_l0_record(
     identity_meta: dict[str, Any] = {'has_explicit_id': has_explicit_id}
     if explicit_request_id:
         identity_meta['request_id'] = explicit_request_id
+
+    # Codex S06: preserve synthetic / local-stub provenance markers so offline JSONL can NEVER masquerade as L2!
+    sim_queue_ms = _as_finite_float(obj.get('simulated_queue_ms'))
+    sim_stub_ms = _as_finite_float(obj.get('simulated_stub_ms'))
+    real_cpu_ms = _as_finite_float(obj.get('real_cpu_ms'))
+    declared_source_format = str(obj.get('source_format') or '').strip().casefold()
+    explicit_synthetic = obj.get('synthetic') is True
+    effective_source_format = source_format
+    if declared_source_format in _SYNTHETIC_SOURCE_FORMATS:
+        effective_source_format = declared_source_format
+    elif explicit_synthetic or sim_queue_ms is not None or sim_stub_ms is not None:
+        effective_source_format = 'synthetic'
+    if explicit_synthetic or effective_source_format in _SYNTHETIC_SOURCE_FORMATS:
+        identity_meta['synthetic'] = True
+    source_format = effective_source_format
 
     intent = str(obj.get('intent') or obj.get('intent_category') or 'planning').strip().casefold()
     track = str(obj.get('track') or 'unknown').strip().casefold()
@@ -877,6 +902,9 @@ def classify_l0_record(
         status=status or 'completed',
         error_code=None,
         verified_block_count=max(1, verified_block_count),
+        real_cpu_ms=real_cpu_ms,
+        simulated_queue_ms=sim_queue_ms,
+        simulated_stub_ms=sim_stub_ms,
         source_format=source_format,
         raw_meta=identity_meta,
     )
@@ -1340,6 +1368,16 @@ def compute_max_consecutive_valid(samples: Sequence[NormalizedLatencySample]) ->
     return best
 
 
+def _is_synthetic_sample(sample: NormalizedLatencySample) -> bool:
+    """Codex S06: identify local/stubbed/synthetic samples that MUST NEVER close an L2 production gate."""
+    return (
+        sample.source_format in _SYNTHETIC_SOURCE_FORMATS
+        or sample.simulated_queue_ms is not None
+        or sample.simulated_stub_ms is not None
+        or bool(sample.raw_meta.get('synthetic'))
+    )
+
+
 def evaluate_planning_samples(
     samples: Sequence[NormalizedLatencySample],
     *,
@@ -1356,6 +1394,12 @@ def evaluate_planning_samples(
         raise ValueError('target_p95_ms must be > 0')
     if min_valid_samples < 1:
         raise ValueError('min_valid_samples must be >= 1')
+
+    synthetic_sample_count = sum(1 for s in samples if _is_synthetic_sample(s))
+    evidence_tier: EvidenceTier = (
+        'L2' if (evaluation_scope == 'l2_jsonl' and synthetic_sample_count == 0) else 'local_synthetic'
+    )
+    l2_eligible = evidence_tier == 'L2'
 
     by_bucket: dict[SampleBucket, list[NormalizedLatencySample]] = {b: [] for b in SAMPLE_BUCKETS}
     for s in samples:
@@ -1399,7 +1443,14 @@ def evaluate_planning_samples(
 
     reasons: list[str] = []
     verdict: Verdict
-    if total < min_valid_samples:
+    if evaluation_scope == 'l2_jsonl' and synthetic_sample_count > 0:
+        # Codex S06: offline/synthetic JSONL MUST NEVER be labelled L2 PASS!
+        verdict = 'SYNTHETIC_NOT_L2'
+        reasons.append(
+            f'SYNTHETIC_SAMPLES_FORBIDDEN_FOR_L2: detected {synthetic_sample_count}/{total} '
+            'local/synthetic/simulated samples; downgraded to evidence_tier=local_synthetic (cannot close L2 #2505).'
+        )
+    elif total < min_valid_samples:
         verdict = 'INSUFFICIENT_SAMPLES'
         reasons.append(
             f'INSUFFICIENT_PLANNING_SAMPLES: total={total}, valid={valid_count} < required {min_valid_samples}'
@@ -1437,8 +1488,9 @@ def evaluate_planning_samples(
             reasons.extend(failed_checks)
         else:
             verdict = 'PASS'
+            prefix = 'PASS_L2_2505' if l2_eligible else 'PASS_LOCAL_SYNTHETIC'
             reasons.append(
-                f'PASS_L2_2505: valid={valid_count}/{total}, max_consecutive_valid={max_consecutive_valid}>={min_valid_samples}, '
+                f'{prefix}: valid={valid_count}/{total}, max_consecutive_valid={max_consecutive_valid}>={min_valid_samples}, '
                 f'complete_denominator_p95={p95_ms:.3f}ms <= {target_p95_ms:.1f}ms (delta={delta_vs_target_ms:+.3f}ms)'
             )
 
@@ -1476,6 +1528,9 @@ def evaluate_planning_samples(
     return {
         'contract_version': CONTRACT_VERSION,
         'evaluation_scope': evaluation_scope,
+        'evidence_tier': evidence_tier,
+        'l2_eligible': l2_eligible,
+        'synthetic_sample_count': synthetic_sample_count,
         'candidate_version': candidate_version,
         'evaluated_at_utc': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z'),
         'target_p95_ms': target_p95_ms,
@@ -2231,10 +2286,18 @@ def render_evaluation_markdown(report: Mapping[str, Any]) -> str:
     fp_obs = report['first_progress_ms_observed_not_counted_as_first_text']
     hist = report['historical_baseline_2026_12_08']
 
+    evidence_tier = report.get('evidence_tier', 'L2')
+    is_l2 = evidence_tier == 'L2' and report.get('l2_eligible', True) is True
+    heading = (
+        f"# Issue #2505 L2 规划类首段正文延迟评分报告（`{report['verdict']}`）"
+        if is_l2 else
+        f"# Issue #2505 本地/合成样本延迟评分报告（非 L2，`{evidence_tier}` / `{report['verdict']}`）"
+    )
     lines = [
-        f"# Issue #2505 L2 规划类首段正文延迟评分报告（`{report['verdict']}`）",
+        heading,
         '',
         f"- **合约版本**：`{report['contract_version']}`",
+        f"- **证据层级**：`{evidence_tier}`（`l2_eligible={is_l2}`，合成/本地样本数：`{report.get('synthetic_sample_count', 0)}`）",
         f"- **候选版本**：`{report['candidate_version']}`",
         f"- **评估时间（UTC）**：`{report['evaluated_at_utc']}`",
         f"- **权威判定**：**`{report['verdict']}`**（门禁：`n >= {report['min_valid_samples']}` 连续有效规划样本，完整分母 `p95 <= {report['target_p95_ms']:,.0f} ms`）",
@@ -2442,8 +2505,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     _write_optional(args.md_out, md_text)
     sys.stdout.write(md_text if args.print_md else json_text)
 
-    if report['verdict'] == 'PASS':
+    if report['verdict'] == 'PASS' and report.get('l2_eligible') is True:
         return 0
+    if report['verdict'] == 'SYNTHETIC_NOT_L2':
+        return 3
     if report['verdict'] == 'INSUFFICIENT_SAMPLES':
         return 2
     return 1

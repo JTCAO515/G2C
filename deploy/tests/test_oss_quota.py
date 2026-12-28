@@ -51,10 +51,10 @@ def test_actual_sdk_counts_every_request_before_send_and_readonly_get_is_free_of
     key='backups/20261104T000000Z-'+sha+'/database.dump'
     assert oss_backup.upload_file(client,source,key,tmp_path/'put.json')=='HEAD_CONFIRMED'
     assert oss_backup.download_file(client,key,tmp_path/'download.dump',sha,limit=1024)=='GET_VERIFIED'
-    state=checkpoint.verified(root/'usage.json');assert state['requests']==len(session.calls)==6
-    assert state['reserved_bytes']==67108864+source.stat().st_size
+    state=checkpoint.verified(root/'usage.json');assert state['requests']==len(session.calls)==7
+    assert state['reserved_bytes']==2*source.stat().st_size
     assert oss_backup.download_file(client,key,tmp_path/'download.dump',sha,limit=1024)=='READ_ONLY_ORIGINAL'
-    assert checkpoint.verified(root/'usage.json')==state and len(session.calls)==6
+    assert checkpoint.verified(root/'usage.json')==state and len(session.calls)==7
 
 
 def test_missing_or_lost_counter_and_wrong_bucket_cannot_dispatch(tmp_path,monkeypatch):
@@ -154,6 +154,7 @@ def test_recovery_signed_document_is_not_platform_root_authority(tmp_path,monkey
 
 RENEWED='2026-12-31T16:00:00+00:00'
 EXTENDED='2027-01-31T16:00:00+00:00'
+EXTENDED_MAY='2027-04-30T16:00:00+00:00'
 HEAD=oss.HeadObjectRequest(bucket=oss_backup.BUCKET,key='backups/20261104T000000Z-'+'a'*64+'/database.dump')
 
 
@@ -170,8 +171,8 @@ def clock(monkeypatch,when):
 
 
 def test_approved_expiries_come_from_the_reviewed_deadline_config():
-    assert oss_quota.APPROVED_EXPIRIES==('2026-11-30T16:00:00+00:00',RENEWED,EXTENDED)
-    assert oss_quota.TERMS==(('2026-11-30T16:00:00+00:00',300,1000),(RENEWED,300,1000),(RENEWED,600,1300),(EXTENDED,600,1300))
+    assert oss_quota.APPROVED_EXPIRIES==('2026-11-30T16:00:00+00:00',RENEWED,EXTENDED,EXTENDED_MAY)
+    assert oss_quota.TERMS==(('2026-11-30T16:00:00+00:00',300,1000),(RENEWED,300,1000),(RENEWED,600,1300),(EXTENDED,600,1300),(EXTENDED_MAY,600,1300))
 
 
 def test_600_request_term_keeps_the_original_counter_and_stops_at_600(tmp_path,monkeypatch):
@@ -271,6 +272,11 @@ def test_extended_term_keeps_the_same_limits_and_closes_at_its_own_end(tmp_path,
     assert oss_quota.policy()[0]['expires_at']==EXTENDED
     clock(monkeypatch,datetime(2027,1,31,16,tzinfo=timezone.utc))
     with pytest.raises(ValueError,match='OSS_allowance_expired'):oss_quota.policy()
+    renew(monkeypatch,policy,expires_at=EXTENDED_MAY,request_limit=600,hold_limit_fen=1300)
+    clock(monkeypatch,datetime(2027,4,30,15,59,59,tzinfo=timezone.utc))
+    assert oss_quota.policy()[0]['expires_at']==EXTENDED_MAY
+    clock(monkeypatch,datetime(2027,4,30,16,tzinfo=timezone.utc))
+    with pytest.raises(ValueError,match='OSS_allowance_expired'):oss_quota.policy()
 
 
 @pytest.mark.parametrize('changes',[dict(request_limit=600.0,hold_limit_fen=1300),dict(request_limit=600,hold_limit_fen=1300.0),
@@ -344,3 +350,113 @@ def test_a_ledger_record_of_an_unknown_kind_holds_every_request(tmp_path,monkeyp
     with pytest.raises(ValueError,match='HOLD_original_OSS_intent_invalid'):
         client.get_bucket_versioning(oss.GetBucketVersioningRequest(bucket=oss_backup.BUCKET))
     assert session.calls==[]
+
+
+def test_codex_t02_recovery_headroom_status_is_readonly_and_alerts_before_exhaustion(tmp_path,monkeypatch):
+    """Codex T02 + P0-2: read-only dual-package recovery headroom check (12 req + >=130 MiB margin) never mutates counters."""
+    root=tmp_path/'ok';allowance(root,monkeypatch,requests=100,size=500*1024*1024,request_limit=600,hold=1300,expires_at=RENEWED)
+    renew(monkeypatch,oss_quota.read_authority(),request_limit=600,hold_limit_fen=1300)
+    clock(monkeypatch,datetime(2026,12,15,tzinfo=timezone.utc))
+    before=(root/'usage.json').read_bytes()
+    st_ok=oss_quota.recovery_headroom_status(root)
+    assert st_ok['recovery_headroom_ok'] is True and st_ok['reasons']==()
+    assert (root/'usage.json').read_bytes()==before  # strictly read-only, never resets/mutates counters!
+
+    # 1. Request margin breached (589/600 -> only 11 left < 12 reserved)
+    root_req=tmp_path/'low_req';allowance(root_req,monkeypatch,requests=589,size=0,request_limit=600,hold=1300,expires_at=RENEWED)
+    renew(monkeypatch,oss_quota.read_authority(),request_limit=600,hold_limit_fen=1300)
+    st_req=oss_quota.recovery_headroom_status(root_req)
+    assert st_req['recovery_headroom_ok'] is False and 'requests' in st_req['reasons']
+
+    # 2. Byte margin breached (2 GiB - 100 MiB used -> only 100 MiB left < 130 MiB reserved)
+    root_bytes=tmp_path/'low_bytes'
+    allowance(root_bytes,monkeypatch,requests=100,size=2*GIB-100*1024*1024,request_limit=600,hold=1300,expires_at=RENEWED)
+    renew(monkeypatch,oss_quota.read_authority(),request_limit=600,hold_limit_fen=1300)
+    st_bytes=oss_quota.recovery_headroom_status(root_bytes)
+    assert st_bytes['recovery_headroom_ok'] is False and 'bytes' in st_bytes['reasons']
+
+    # 3. Paid hold_fen margin breached before request_limit/byte_limit (445 req + 1.85 GiB -> projected > 1300 fen)
+    root_hold=tmp_path/'low_hold'
+    allowance(root_hold,monkeypatch,requests=445,size=int(1.85*GIB),request_limit=600,hold=1300,expires_at=RENEWED)
+    renew(monkeypatch,oss_quota.read_authority(),request_limit=600,hold_limit_fen=1300)
+    st_hold=oss_quota.recovery_headroom_status(root_hold)
+    assert st_hold['recovery_headroom_ok'] is False and 'hold_fen' in st_hold['reasons']
+
+
+def test_p0_02_dual_package_download_succeeds_at_130mib_headroom_and_scales_for_large_dumps(tmp_path,monkeypatch):
+    """P0-2: when recovery_headroom_status is green with 130 MiB free (even < 512 MiB DUMP_OBJECT_LIMIT),
+    downloading 2 full packages (2 dumps + 2 manifests) uses HEAD-verified byte reservation and succeeds cleanly."""
+    # Seed 2 backup packages (4 objects) into fake OSS session first.
+    seed_root=tmp_path/'seed';allowance(seed_root,monkeypatch,request_limit=600,hold=1300,expires_at=RENEWED)
+    renew(monkeypatch,oss_quota.read_authority(),request_limit=600,hold_limit_fen=1300)
+    clock(monkeypatch,datetime(2026,12,15,tzinfo=timezone.utc))
+    session=Session();seed_client=Client(service(session),root=seed_root)
+    files=[]
+    for idx in (1,2):
+        dump_src=tmp_path/f'pkg{idx}.dump';dump_bytes=(f'dump-{idx}-'.encode()*16384)
+        dump_src.write_bytes(dump_bytes);dump_sha=hashlib.sha256(dump_bytes).hexdigest()
+        dump_key=f'backups/20261215T00000{idx}Z-{dump_sha}/database.dump'
+        assert oss_backup.upload_file(seed_client,dump_src,dump_key,tmp_path/f'put-d{idx}.json')=='HEAD_CONFIRMED'
+        man_src=tmp_path/f'pkg{idx}.json';man_bytes=json.dumps({'pkg':idx}).encode()
+        man_src.write_bytes(man_bytes);man_sha=hashlib.sha256(man_bytes).hexdigest()
+        man_key=f'backups/20261215T00000{idx}Z-{dump_sha}/manifest.json'
+        assert oss_backup.upload_file(seed_client,man_src,man_key,tmp_path/f'put-m{idx}.json')=='HEAD_CONFIRMED'
+        files.extend([(dump_key,dump_sha,len(dump_bytes)),(man_key,man_sha,len(man_bytes))])
+
+    # Now create recovery quota state with ONLY 130 MiB free (far below 512 MiB DUMP_OBJECT_LIMIT!)
+    # and 100 requests used (within hold_limit_fen=1300).
+    rec_root=tmp_path/'recover'
+    allowance(rec_root,monkeypatch,requests=100,size=2*GIB-oss_quota.DUAL_RECOVERY_RESERVED_BYTES,
+              request_limit=600,hold=1300,expires_at=RENEWED)
+    renew(monkeypatch,oss_quota.read_authority(),request_limit=600,hold_limit_fen=1300)
+    clock(monkeypatch,datetime(2026,12,15,tzinfo=timezone.utc))
+    status=oss_quota.recovery_headroom_status(rec_root)
+    assert status['recovery_headroom_ok'] is True
+    # Larger actual dump (200 MiB) scales required bytes to 2 * (200 + 1) MiB -> alerts properly!
+    large_status=oss_quota.recovery_headroom_status(rec_root,expected_dump_bytes=200*1024*1024)
+    assert large_status['recovery_headroom_ok'] is False and 'bytes' in large_status['reasons']
+
+    rec_client=Client(service(session),root=rec_root)
+    calls_before=len(session.calls)
+    for idx,(key,sha,_) in enumerate(files):
+        dest=tmp_path/f'restored-{idx}.bin'
+        assert oss_backup.download_file(rec_client,key,dest,sha,limit=oss_backup.object_limit(key))=='GET_VERIFIED'
+    after=checkpoint.verified(rec_root/'usage.json')
+    # Exactly 12 requests (4 files * [ACL + HEAD + GET]) and exact actual bytes reserved!
+    assert after['requests']==100+oss_quota.DUAL_RECOVERY_RESERVED_REQUESTS==112
+    assert len(session.calls)-calls_before==oss_quota.DUAL_RECOVERY_RESERVED_REQUESTS==12
+    assert after['reserved_bytes']==(2*GIB-oss_quota.DUAL_RECOVERY_RESERVED_BYTES)+sum(sz for _,_,sz in files)
+
+
+def test_sre06_dump_limit_lifted_above_64mib_and_bounded_stale_intent_recovery(tmp_path,monkeypatch):
+    """#A05 SRE-06: >64 MiB dump object limit accepted up to 512 MiB; stale INTENT (>300s) recovers up to MAX_UPLOAD_ATTEMPTS."""
+    activate(monkeypatch)
+    key='backups/20261104T000000Z-'+'b'*64+'/database.dump'
+    assert oss_backup.object_limit(key)==512*1024*1024
+    # Simulate a crashed PUT that left INTENT journal with NO object on OSS
+    source=tmp_path/'database.dump';source.write_bytes(b'stale intent dump')
+    journal=tmp_path/'intent.json'
+    objects=Objects()
+    class FailOnceObjects(Objects):
+        def __init__(self):
+            super().__init__()
+            self.fail_first=True
+        def put_object(self,request):
+            if self.fail_first:
+                self.fail_first=False
+                raise OSError('network_cut_before_oss')
+            return super().put_object(request)
+    flaky=FailOnceObjects()
+    with pytest.raises(OSError,match='network_cut_before_oss'):
+        oss_backup.upload_file(flaky,source,key,journal,now=1000.0)
+    assert json.loads(journal.read_bytes())['state']=='INTENT'
+    # Fresh retry (<300s) MUST still refuse (concurrent contention safety preserved!)
+    with pytest.raises(ValueError,match='original_upload_unknown_no_resend'):
+        oss_backup.upload_file(flaky,source,key,journal,now=1050.0)
+    # Stale INTENT (>=300s) recovers cleanly via bounded retry!
+    assert oss_backup.upload_file(flaky,source,key,journal,now=1305.0)=='HEAD_CONFIRMED'
+    assert flaky.puts==1 and json.loads(journal.read_bytes())['state']=='RECEIVED'
+    # Deleted object after RECEIVED still refuses (zero silent overwrite!)
+    flaky.objects.clear()
+    with pytest.raises(ValueError,match='original_upload_unknown_no_resend'):
+        oss_backup.upload_file(flaky,source,key,journal,now=2000.0)

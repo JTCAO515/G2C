@@ -1420,7 +1420,7 @@ class V4EndToEndPhase3BAcceptanceTests(unittest.TestCase):
                 emit_ns = base_ns + (seq - 1) * interval_ns
                 engine.append_event(scope, turn.turn_id, 'verified_block', {'seq': seq, 'text': text})
                 resp = client.get(
-                    f'/v2/turns/{turn.turn_id}/events?after_seq={seq - 1}',
+                    f'/v2/turns/{turn.turn_id}/events?after_seq={seq - 1}&follow=0',
                     headers={'X-Test-Auth-Scope': scope, 'Accept': 'text/event-stream'},
                 )
                 self.assertEqual(resp.status_code, 200)

@@ -8,9 +8,9 @@ export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
 [[ ${CJ_TRIAL_ZERO_CONFIRMED:-} == 1 ]]
 trial_end=$(date -u -d "${CJ_TRIAL_VALID_UNTIL:?verified trial expiry required}" +%s)
 now=$(date -u +%s)
-# Ceiling = hk_demo in backend/usage/cj_usage/authorization_deadlines.json (2027-02-01 00:00 Asia/Shanghai);
+# Ceiling = hk_demo in backend/usage/cj_usage/authorization_deadlines.json (2027-05-01 00:00 Asia/Shanghai);
 # deploy/tests/test_host_prepare.py keeps the two equal, so an extension moves both together.
-[[ "$now" -lt 1801411200 && "$now" -lt "$trial_end" ]]
+[[ "$now" -lt 1809100800 && "$now" -lt "$trial_end" ]]
 grep -q '^NAME="Alibaba Cloud Linux"' /etc/os-release
 [[ ! -e /etc/docker/daemon.json && ! -e /etc/systemd/system/docker.service ]]
 if compgen -G '/etc/yum.repos.d/*docker*.repo' >/dev/null; then

@@ -2105,6 +2105,154 @@ import Testing
         #expect(okPayload.view.viewId.utf8.count <= 64)
     }
 
+    // MARK: - #A05 SRE-01: SSE Reconnect Exponential Backoff + Full Jitter + Retry-After
+
+    @Test func sre01BackoffPolicyExponentialFullJitterAndRetryAfter() throws {
+        let policy = LioV4ReconnectBackoffPolicy(
+            baseDelaySeconds: 0.5,
+            maxDelaySeconds: 30.0,
+            minRetryAfterSeconds: 0.1,
+            maxRetryAfterSeconds: 60.0
+        )
+
+        // Full Jitter ceiling sequence: 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 30.0 (capped)
+        #expect(policy.delaySeconds(attempt: 1, randomUnit: { 1.0 }) == 0.5)
+        #expect(policy.delaySeconds(attempt: 2, randomUnit: { 1.0 }) == 1.0)
+        #expect(policy.delaySeconds(attempt: 3, randomUnit: { 1.0 }) == 2.0)
+        #expect(policy.delaySeconds(attempt: 6, randomUnit: { 1.0 }) == 16.0)
+        #expect(policy.delaySeconds(attempt: 8, randomUnit: { 1.0 }) == 30.0)
+        #expect(policy.delaySeconds(attempt: 3, randomUnit: { 0.5 }) == 1.0)
+        #expect(policy.delaySeconds(attempt: 3, randomUnit: { 0.0 }) == 0.0)
+
+        // Server Retry-After honored with bounded positive spread, clamped <= 60s
+        #expect(policy.delaySeconds(attempt: 1, retryAfterSeconds: 5.0, randomUnit: { 0.0 }) == 5.0)
+        #expect(policy.delaySeconds(attempt: 1, retryAfterSeconds: 5.0, randomUnit: { 1.0 }) == 6.0)
+        #expect(policy.delaySeconds(attempt: 1, retryAfterSeconds: 120.0, randomUnit: { 0.5 }) == 60.0)
+
+        // Parse integer delta-seconds AND RFC 7231 HTTP-date Retry-After headers
+        let now = Date(timeIntervalSince1970: 1_798_000_000) // fixed reference
+        #expect(LioV4URLSessionTransport.parseRetryAfter(headers: ["Retry-After": "5"], now: now) == 5.0)
+        #expect(LioV4URLSessionTransport.parseRetryAfter(headers: ["retry-after": "120"], now: now) == 60.0)
+        #expect(LioV4URLSessionTransport.parseRetryAfter(headers: ["Retry-After": "0"], now: now) == nil)
+
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = TimeZone(secondsFromGMT: 0)
+        formatter.dateFormat = "EEE, dd MMM yyyy HH:mm:ss zzz"
+        let futureDateStr = formatter.string(from: now.addingTimeInterval(12))
+        let parsedDateDelay = LioV4URLSessionTransport.parseRetryAfter(headers: ["Retry-After": futureDateStr], now: now)
+        #expect(parsedDateDelay != nil && abs((parsedDateDelay ?? 0) - 12.0) < 0.01)
+
+        // mapHTTPError maps 429 & 503+Retry-After preserving Retry-After
+        let err429 = LioV4URLSessionTransport.mapHTTPError(
+            statusCode: 429,
+            data: Data(),
+            headers: ["Retry-After": "7"],
+            now: now
+        )
+        #expect(err429 == .rateLimited(retryAfterSeconds: 7.0))
+
+        let err503Busy = LioV4URLSessionTransport.mapHTTPError(
+            statusCode: 503,
+            data: Data(#"{"error":{"code":"USER_BUSY"}}"#.utf8),
+            headers: ["Retry-After": "5"],
+            now: now
+        )
+        #expect(err503Busy == .serviceUnavailable(retryAfterSeconds: 5.0))
+    }
+
+    @Test func sre01SSEClientSleepsWithBackoffAndRetryAfterBeforeReconnect() async throws {
+        let sleepRecorder = LockedDelayCollector()
+        let attemptCounter = LockedSeqCollector()
+        let view = try LioV4ViewGeneration(deviceAlias: "ios", viewId: "v_backoff", revision: 1)
+        let req = try LioV4TurnCreateRequest(
+            requestId: "req_sre01_backoff",
+            episodeId: "ep_sre01",
+            mode: .preview,
+            view: view,
+            legs: [try LioV4FocusLeg(legNo: 1, cityKey: "CN_110000")],
+            locale: "zh",
+            inputRef: "in_sre01"
+        )
+        let created = LioV4TurnCreateResponse(
+            turnId: "t_sre01",
+            runRef: "run_sre01",
+            requestId: "req_sre01_backoff",
+            episodeId: "ep_sre01",
+            idempotentReplay: false,
+            focusFrameId: "ff_sre01",
+            focusApplied: true,
+            routedToOriginTask: false,
+            activeViewRevision: 1,
+            activeFocusFrameId: "ff_sre01",
+            status: .accepted,
+            memoryEpoch: 1,
+            timing: LioV4TurnTimingBreakdown(acceptedMonoMs: 100)
+        )
+
+        let transport = MockSSETransport(
+            createResult: .success(created),
+            streamScript: [
+                {
+                    attemptCounter.append(1)
+                    throw LioV4ServerError.rateLimited(retryAfterSeconds: 4.0)
+                },
+                {
+                    attemptCounter.append(2)
+                    throw LioV4ServerError.networkFailure("transient_drop")
+                },
+                {
+                    attemptCounter.append(3)
+                    let endEvent = try LioV4TurnWireEvent(
+                        turnId: "t_sre01",
+                        seq: 1,
+                        eventType: .end,
+                        cursor: "seq:1",
+                        tombstone: false,
+                        redacted: false,
+                        payload: ["outcome": .string("done")]
+                    )
+                    return AsyncThrowingStream { cont in
+                        cont.yield(endEvent)
+                        cont.finish()
+                    }
+                }
+            ]
+        )
+
+        let client = LioV4SSEClient(
+            transport: transport,
+            clock: ManualMonoClock(100),
+            maxReconnectAttempts: 4,
+            backoffPolicy: LioV4ReconnectBackoffPolicy(baseDelaySeconds: 0.5, maxDelaySeconds: 30.0),
+            sleep: { delay in
+                sleepRecorder.append(delay)
+            },
+            randomUnit: { 0.5 }
+        )
+
+        let result = try await client.executeTurn(
+            request: req,
+            activeViewGeneration: { ("ios", "v_backoff", 1) },
+            onDelivery: { _ in }
+        )
+        #expect(result.reconnectCount == 2)
+        #expect(attemptCounter.snapshot() == [1, 2, 3])
+        // Attempt 1 followed 429 Retry-After=4s (spread=min(1,1)=1.0, u=0.5 -> 4.5s)
+        // Attempt 2 followed networkFailure (base=0.5 * 2^(2-1) = 1.0, Full Jitter u=0.5 -> 0.5s)
+        let delays = sleepRecorder.snapshot()
+        #expect(delays.count == 2)
+        #expect(abs(delays[0] - 4.5) < 0.001)
+        #expect(abs(delays[1] - 0.5) < 0.001)
+    }
+
+    private final class LockedDelayCollector: @unchecked Sendable {
+        private let lock = NSLock()
+        private var delays: [TimeInterval] = []
+        func append(_ d: TimeInterval) { lock.lock(); delays.append(d); lock.unlock() }
+        func snapshot() -> [TimeInterval] { lock.lock(); defer { lock.unlock() }; return delays }
+    }
+
     private final class LockedSeqCollector: @unchecked Sendable {
         private let lock = NSLock()
         private var seqs: [Int] = []

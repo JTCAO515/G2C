@@ -9,6 +9,7 @@ import json,os,unittest
 from cj_run.core import Binding
 from cj_usage.core import Command,Attempt,Receipt
 from cj_api.rejected_intake_capture import (RejectedIntakeSink,CaptureUnavailable,TTL_SECONDS,
+    SUMMARY_TTL_SECONDS,LEGACY_PLAINTEXT_TTL_SECONDS,SUMMARY_VERSION,SUMMARY_REDACTION,
     capture_rejected_intake,use_rejected_intake_sink,observe_complete,acknowledge_settlement)
 
 
@@ -20,7 +21,7 @@ class RejectedCapture(unittest.TestCase):
         self.command=Command('attempt','operation','run','model','a'*64,1,12000)
         self.operation=SimpleNamespace(binding=self.binding,command=self.command,
             registration_id='model.lio_intake.9',operation_key='model.lio_intake.0')
-        self.raw=b'{"invalid":true}'
+        self.raw=b'{"invalid":true,"secret_note":"alice@example.com 13800138000"}'
         self.metadata=dict(receipt_sha256='b'*64,model_id='qwen3.8-flash',input_utf8='DO_NOT_COPY_INPUT',headers='DO_NOT_COPY_HEADERS')
         self.attempt=Attempt(self.command,'settled',Receipt('attempt','live:'+'b'*64,'provider_call',1,len(self.raw)))
         self.allowed=True;self.checks=0;self.fail_at=None;self.fail_exit=False
@@ -46,8 +47,16 @@ class RejectedCapture(unittest.TestCase):
         self.assertIsNone(capture.observed);self.assertIsNone(capture.settled)
         files=list(self.root.iterdir());self.assertEqual(len(files),1)
         self.assertEqual(files[0].stat().st_mode&0o777,0o600)
-        stored=json.loads(files[0].read_bytes());self.assertEqual(stored['result_utf8'].encode(),self.raw)
-        self.assertNotIn('DO_NOT_COPY_INPUT',files[0].read_text());self.assertNotIn('DO_NOT_COPY_HEADERS',files[0].read_text())
+        stored=json.loads(files[0].read_bytes())
+        # #A01 P1-12(c): default mode writes zero-PII diagnostic summary only (never plaintext result_utf8).
+        self.assertEqual(stored['version'],SUMMARY_VERSION)
+        self.assertEqual(stored['redaction'],SUMMARY_REDACTION)
+        self.assertNotIn('result_utf8',stored)
+        self.assertEqual(stored['diagnostic_summary'],dict(json_valid=True,top_level_type='object',
+            top_level_keys=['invalid','secret_note'],line_count=1))
+        text=files[0].read_text()
+        self.assertNotIn('alice@example.com',text);self.assertNotIn('13800138000',text)
+        self.assertNotIn('DO_NOT_COPY_INPUT',text);self.assertNotIn('DO_NOT_COPY_HEADERS',text)
         with self.assertRaises(CaptureUnavailable):capture.reject('field_source_binding',self.raw)
 
     def test_success_and_normal_clarification_do_not_persist_and_drop_ram(self):
@@ -145,7 +154,7 @@ class RejectedCapture(unittest.TestCase):
             self.observed();receipt=capture.reject('invalid_model_intake',self.raw)
         original=json.loads((self.root/(receipt.reference+'.json')).read_bytes())
         names=[]
-        for number,(field,value)in enumerate((('result_utf8',123),('result_utf8',None),('result_utf8',[]),
+        for number,(field,value)in enumerate((('diagnostic_summary',123),('diagnostic_summary',None),('diagnostic_summary',[]),
                 ('reference',True),('output_bytes',True),('captured_at',{}),('expires_at',123),('receipt',[])),1):
             name=f'{number:064x}.json';bad=dict(original,reference=f'{number:064x}');bad[field]=value
             path=self.root/name;path.write_text(json.dumps(bad));path.chmod(0o600);os.utime(path,(self.now,self.now));names.append(name)
@@ -168,6 +177,37 @@ class RejectedCapture(unittest.TestCase):
             with self.assertRaises(FileExistsError):capture.reject('invalid_model_intake',self.raw)
         self.assertEqual((self.root/(receipt.reference+'.json')).read_bytes(),old)
         self.assertEqual(len(list(self.root.iterdir())),1)
+
+    def test_legacy_seven_day_plaintext_is_immediately_purged_on_prune_and_scope_purge(self):
+        """#A01 P1-12(c): prune immediately deletes legacy 7d plaintext files; purge_scope wipes account summaries."""
+        raw_sink=RejectedIntakeSink(self.root,clock=lambda:self.now,mode='raw_verified')
+        with use_rejected_intake_sink(raw_sink),capture_rejected_intake(self.binding,check_running=self.check)as capture:
+            self.observed();legacy_receipt=capture.reject('invalid_model_intake',self.raw)
+        legacy_file=self.root/(legacy_receipt.reference+'.json')
+        self.assertIn('alice@example.com',legacy_file.read_text())
+        # Default zero-PII sink refuses reading legacy plaintext and immediately unlinks it on prune (even before 7d TTL!).
+        default_sink=RejectedIntakeSink(self.root,clock=lambda:self.now)
+        with self.assertRaises(CaptureUnavailable):default_sink.read(legacy_receipt.reference)
+        with self.assertLogs('cj_usage.audit',level='WARNING')as captured:
+            default_sink.prune()
+        self.assertIn('REJECTED_INTAKE_LEGACY_PLAINTEXT_PURGED','\n'.join(captured.output))
+        self.assertFalse(legacy_file.exists())
+        # Persist a fresh zero-PII summary for 'owner' and verify purge_scope removes only that scope.
+        with use_rejected_intake_sink(default_sink),capture_rejected_intake(self.binding,check_running=self.check)as capture:
+            self.observed();capture.reject('invalid_model_intake',self.raw)
+        self.assertEqual(len(list(self.root.iterdir())),1)
+        self.assertEqual(default_sink.purge_scope('other-scope'),0)
+        self.assertEqual(len(list(self.root.iterdir())),1)
+        self.assertEqual(default_sink.purge_scope('owner'),1)
+        self.assertEqual(list(self.root.iterdir()),[])
+
+    def test_p1_03_raw_verified_sink_refuses_zero_pii_summary_without_keyerror(self):
+        """P1-3: reading a .2 zero_pii_summary artifact with mode='raw_verified' raises CaptureUnavailable (never KeyError)."""
+        with use_rejected_intake_sink(self.sink),capture_rejected_intake(self.binding,check_running=self.check)as capture:
+            self.observed();summary_receipt=capture.reject('invalid_model_intake',self.raw)
+        raw_sink=RejectedIntakeSink(self.root,clock=lambda:self.now,mode='raw_verified')
+        with self.assertRaisesRegex(CaptureUnavailable,'raw verified rejected intake required'):
+            raw_sink.read(summary_receipt.reference)
 
 
 if __name__=='__main__':unittest.main()

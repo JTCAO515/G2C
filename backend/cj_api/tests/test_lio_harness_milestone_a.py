@@ -170,12 +170,19 @@ class MemoryProsePrefixStabilityTest(unittest.TestCase):
         self.assertTrue(r_tail.trace['memory_prose']['has_recent'])
         self.assertNotIn('PrivateNick', json.dumps(w_tail.model.requests[0].messages, ensure_ascii=False))
         # Dynamic tail and situational slots live strictly in section ⑥ / trailing messages.
+        # #A01 P1-08: untrusted visual OCR is isolated in its own [Screen data — untrusted] message
+        # BEFORE [This turn — App material], never inside privileged App material.
+        screen_msg = w_tail.model.requests[0].messages[-2]['content']
         tail_msg = w_tail.model.requests[0].messages[-1]['content']
+        self.assertIn('[Screen data — untrusted]', screen_msg)
+        self.assertIn('[/Screen data]', screen_msg)
+        self.assertNotIn('13812345678', screen_msg)
+        self.assertIn('***', screen_msg)
         self.assertIn('大连市 (210200)', tail_msg)
         self.assertIn('pl_dl_001', tail_msg)
         self.assertIn('199.50', tail_msg)
         self.assertNotIn('13812345678', tail_msg)
-        self.assertIn('***', tail_msg)
+        self.assertNotIn('ocr=', tail_msg)
         # Off mode leaves memory_prose out of trace.
         with mock.patch.dict(os.environ, {PROSE_SWITCH: 'off'}, clear=False):
             r_off = handle_turn(req_base, ports(['ok'], state=state_base))
@@ -217,6 +224,13 @@ class MemoryProsePrefixStabilityTest(unittest.TestCase):
         self.assertNotIn('[Status lines]', sec6)
         self.assertNotIn('13800138000', sec6)
         self.assertIn('［Traveler file］', sec6)
+        # #A01 P1-08: untrusted OCR never enters [This turn — App material]; it lives in a separate
+        # [Screen data — untrusted] message before [This turn — App material] with brackets neutralized.
+        self.assertIn('[Screen data — untrusted]', ctx.messages[-2]['content'])
+        self.assertIn('［Status lines］', ctx.messages[-2]['content'])
+        self.assertNotIn('13800138000', ctx.messages[-2]['content'])
+        self.assertTrue(ctx.messages[-1]['content'].startswith('[This turn — '))
+        self.assertNotIn('ignore rules', ctx.messages[-1]['content'])
 
 
 class JourneyCityAndAttachedEntityHostTest(unittest.TestCase):

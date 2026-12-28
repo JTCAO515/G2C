@@ -1,0 +1,10 @@
+[Unit]
+Description=Check and prune m4-outflows.sqlite budget ledger threshold (#A05 SRE-08)
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/srv/g2c-beta/m4-budget-archive.env
+ExecStart=/bin/sh /srv/g2c-beta/deploy/hk/m4-budget-archive.sh
+TimeoutStartSec=120

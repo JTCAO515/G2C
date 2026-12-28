@@ -1145,20 +1145,74 @@ public struct LioV4TurnStreamResult: Equatable, Sendable {
 }
 
 /// Orchestrates `POST /v2/turns` + continuous-cursor SSE reconnect + `410` snapshot fallback
+/// Truncated exponential backoff with Full Jitter + `Retry-After` honoring (#A05 SRE-01).
+public struct LioV4ReconnectBackoffPolicy: Equatable, Sendable {
+    public let baseDelaySeconds: TimeInterval
+    public let maxDelaySeconds: TimeInterval
+    public let minRetryAfterSeconds: TimeInterval
+    public let maxRetryAfterSeconds: TimeInterval
+
+    public init(
+        baseDelaySeconds: TimeInterval = 0.5,
+        maxDelaySeconds: TimeInterval = 30.0,
+        minRetryAfterSeconds: TimeInterval = 0.1,
+        maxRetryAfterSeconds: TimeInterval = 60.0
+    ) {
+        self.baseDelaySeconds = max(0.0, baseDelaySeconds)
+        self.maxDelaySeconds = max(self.baseDelaySeconds, maxDelaySeconds)
+        self.minRetryAfterSeconds = max(0.0, minRetryAfterSeconds)
+        self.maxRetryAfterSeconds = max(self.minRetryAfterSeconds, maxRetryAfterSeconds)
+    }
+
+    /// Computes reconnect delay for 1-based `attempt`.
+    /// - When `retryAfterSeconds` is present from a 429/503 server header, honors at least the
+    ///   clamped `Retry-After` value plus bounded positive jitter (preventing synchronized bursts).
+    /// - Otherwise applies AWS Full Jitter over truncated exponential backoff:
+    ///   `randomUnit() * min(maxDelaySeconds, baseDelaySeconds * 2^(attempt - 1))`.
+    public func delaySeconds(
+        attempt: Int,
+        retryAfterSeconds: TimeInterval? = nil,
+        randomUnit: () -> Double
+    ) -> TimeInterval {
+        let u = min(1.0, max(0.0, randomUnit()))
+        if let rawRetryAfter = retryAfterSeconds, rawRetryAfter.isFinite, rawRetryAfter > 0 {
+            let clamped = min(maxRetryAfterSeconds, max(minRetryAfterSeconds, rawRetryAfter))
+            let spread = min(1.0, clamped * 0.25)
+            return min(maxRetryAfterSeconds, clamped + spread * u)
+        }
+        let exponent = Double(max(0, min(attempt - 1, 16)))
+        let ceiling = min(maxDelaySeconds, baseDelaySeconds * pow(2.0, exponent))
+        return ceiling * u
+    }
+}
+
 /// + per-chunk dynamic view-generation anti-hijacking + monotonic `T_useful` metrics.
 public final class LioV4SSEClient: Sendable {
     private let transport: any LioV4SSETransport
     private let clock: any LioV4MonotonicClock
     private let maxReconnectAttempts: Int
+    private let backoffPolicy: LioV4ReconnectBackoffPolicy
+    private let sleepFn: @Sendable (TimeInterval) async throws -> Void
+    private let randomUnit: @Sendable () -> Double
 
     public init(
         transport: any LioV4SSETransport,
         clock: any LioV4MonotonicClock = LioV4ContinuousMonotonicClock(),
-        maxReconnectAttempts: Int = 5
+        maxReconnectAttempts: Int = 5,
+        backoffPolicy: LioV4ReconnectBackoffPolicy = LioV4ReconnectBackoffPolicy(),
+        sleep: (@Sendable (TimeInterval) async throws -> Void)? = nil,
+        randomUnit: @escaping @Sendable () -> Double = { Double.random(in: 0.0...1.0) }
     ) {
         self.transport = transport
         self.clock = clock
         self.maxReconnectAttempts = max(0, maxReconnectAttempts)
+        self.backoffPolicy = backoffPolicy
+        self.sleepFn = sleep ?? { seconds in
+            guard seconds > 0 else { return }
+            let nanos = UInt64(min(seconds, 3600.0) * 1_000_000_000.0)
+            try await Task.sleep(nanoseconds: nanos)
+        }
+        self.randomUnit = randomUnit
     }
 
     public func executeTurn(
@@ -1204,9 +1258,24 @@ public final class LioV4SSEClient: Sendable {
         }
 
         var attempt = 0
+        var pendingRetryAfter: TimeInterval? = nil
         while !reconciler.terminalReached {
             try Task.checkCancellation()
             if attempt > 0 {
+                // #A05 SRE-01: truncated exponential backoff + Full Jitter (or server Retry-After)
+                // before EVERY reconnect attempt to prevent reconnect storms.
+                let delay = backoffPolicy.delaySeconds(
+                    attempt: attempt,
+                    retryAfterSeconds: pendingRetryAfter,
+                    randomUnit: randomUnit
+                )
+                pendingRetryAfter = nil
+                do {
+                    try await sleepFn(delay)
+                } catch is CancellationError {
+                    throw LioV4ServerError.cancelled
+                }
+                try Task.checkCancellation()
                 // Cross-platform pitfall #1: ALWAYS clear `_buffered` before reconnecting!
                 reconciler.prepareForReconnect()
                 reconnectCount += 1
@@ -1338,7 +1407,14 @@ public final class LioV4SSEClient: Sendable {
                 }
             } catch let serverErr as LioV4ServerError {
                 switch serverErr {
+                case .rateLimited(let retryAfter), .serviceUnavailable(let retryAfter):
+                    pendingRetryAfter = retryAfter
+                    attempt += 1
+                    if attempt > maxReconnectAttempts {
+                        throw serverErr
+                    }
                 case .networkFailure, .permitTimeout:
+                    pendingRetryAfter = nil
                     attempt += 1
                     if attempt > maxReconnectAttempts {
                         throw serverErr
@@ -1347,6 +1423,7 @@ public final class LioV4SSEClient: Sendable {
                     throw serverErr
                 }
             } catch {
+                pendingRetryAfter = nil
                 attempt += 1
                 if attempt > maxReconnectAttempts {
                     throw LioV4ServerError.networkFailure(String(describing: error))
@@ -1406,7 +1483,7 @@ public final class LioV4URLSessionTransport: LioV4SSETransport, Sendable {
             throw LioV4ServerError.networkFailure("non-HTTP response")
         }
         guard http.statusCode == 200 else {
-            throw Self.mapHTTPError(statusCode: http.statusCode, data: data)
+            throw Self.mapHTTPError(statusCode: http.statusCode, data: data, headers: http.allHeaderFields)
         }
         return try JSONDecoder().decode(LioV4TurnCreateResponse.self, from: data)
     }
@@ -1447,7 +1524,7 @@ public final class LioV4URLSessionTransport: LioV4SSETransport, Sendable {
                 errData.append(b)
                 if errData.count >= 16_384 { break }
             }
-            throw Self.mapHTTPError(statusCode: http.statusCode, data: errData)
+            throw Self.mapHTTPError(statusCode: http.statusCode, data: errData, headers: http.allHeaderFields)
         }
 
         return AsyncThrowingStream { continuation in
@@ -1504,7 +1581,7 @@ public final class LioV4URLSessionTransport: LioV4SSETransport, Sendable {
             throw LioV4ServerError.networkFailure("non-HTTP snapshot response")
         }
         guard http.statusCode == 200 else {
-            throw Self.mapHTTPError(statusCode: http.statusCode, data: data)
+            throw Self.mapHTTPError(statusCode: http.statusCode, data: data, headers: http.allHeaderFields)
         }
         let decoded = try JSONDecoder().decode(LioV4TurnSnapshotResponse.self, from: data)
         let evalNow = self.answerBlockNow?() ?? Date()
@@ -1529,7 +1606,49 @@ public final class LioV4URLSessionTransport: LioV4SSETransport, Sendable {
         )
     }
 
-    public static func mapHTTPError(statusCode: Int, data: Data) -> LioV4ServerError {
+    /// Parse HTTP `Retry-After` header (delta-seconds or RFC 7231 IMF-fixdate), clamped to `[0.1, maxSeconds]`.
+    public static func parseRetryAfter(
+        headers: [AnyHashable: Any],
+        now: Date = Date(),
+        maxSeconds: TimeInterval = 60.0
+    ) -> TimeInterval? {
+        var rawValue: String? = nil
+        for (key, value) in headers {
+            if String(describing: key).lowercased() == "retry-after" {
+                rawValue = String(describing: value).trimmingCharacters(in: .whitespacesAndNewlines)
+                break
+            }
+        }
+        guard let raw = rawValue, !raw.isEmpty else { return nil }
+        if let delta = Double(raw), delta.isFinite, delta > 0 {
+            return min(maxSeconds, max(0.1, delta))
+        }
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = TimeZone(secondsFromGMT: 0)
+        for format in [
+            "EEE, dd MMM yyyy HH:mm:ss zzz",
+            "EEEE, dd-MMM-yy HH:mm:ss zzz",
+            "EEE MMM d HH:mm:ss yyyy"
+        ] {
+            formatter.dateFormat = format
+            if let targetDate = formatter.date(from: raw) {
+                let delta = targetDate.timeIntervalSince(now)
+                if delta.isFinite, delta > 0 {
+                    return min(maxSeconds, max(0.1, delta))
+                }
+                return nil
+            }
+        }
+        return nil
+    }
+
+    public static func mapHTTPError(
+        statusCode: Int,
+        data: Data,
+        headers: [AnyHashable: Any] = [:],
+        now: Date = Date()
+    ) -> LioV4ServerError {
         struct ErrorEnvelope: Decodable {
             struct Inner: Decodable {
                 let code: String?
@@ -1548,6 +1667,7 @@ public final class LioV4URLSessionTransport: LioV4SSETransport, Sendable {
 
         let decoded = try? JSONDecoder().decode(ErrorEnvelope.self, from: data)
         let code = (decoded?.error?.code ?? decoded?.code ?? "").uppercased()
+        let retryAfter = parseRetryAfter(headers: headers, now: now)
 
         switch statusCode {
         case 400:
@@ -1569,9 +1689,14 @@ public final class LioV4URLSessionTransport: LioV4SSETransport, Sendable {
                 minRetainedSeq: decoded?.error?.minRetainedSeq ?? 1,
                 snapshotURL: decoded?.error?.snapshotURL
             )
+        case 429:
+            return .rateLimited(retryAfterSeconds: retryAfter)
         case 503:
             if code == "SERVICE_FAIL_CLOSED" {
                 return .serviceFailClosed
+            }
+            if code == "USER_BUSY" || retryAfter != nil {
+                return .serviceUnavailable(retryAfterSeconds: retryAfter)
             }
             return .permitTimeout
         default:

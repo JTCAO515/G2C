@@ -674,6 +674,14 @@
       "sha256": "842fdb4a035abe8f27bd9ac0098bb30daff7411dfb6aacc611fc5071e81f3647",
       "down": "backend/migrations/down/0084_v4_focus_pins_and_registry.down.sql",
       "down_sha256": "932f7d334cbd7ea38295b436b706a75b3cf8fb5f07237a7d9a8b20bcc5daa0e2"
+    },
+    {
+      "version": 85,
+      "name": "expiry_extension_and_feedback_consent_rls",
+      "file": "backend/migrations/0085_expiry_extension_and_feedback_consent_rls.sql",
+      "sha256": "c7fcb50e0ebb82cd8c6155923b2d109a114054074770a16a9573d30101b377f7",
+      "down": "backend/migrations/down/0085_expiry_extension_and_feedback_consent_rls.down.sql",
+      "down_sha256": "10b41a94f00805fc5f8a8ec84d18d87ea0c2360509f76372595ba68c01748095"
     }
   ]
 }

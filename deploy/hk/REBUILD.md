@@ -60,7 +60,7 @@
 
 ### 步骤 1 主机准备
 - `host-prepare.sh` 只在操作员用 `CJ_PREPARE_HOSTNAME` 指定的主机上运行（要求 root、x86_64）；新机上把它设成新机 hostname。<!-- 出处: deploy/hk/host-prepare.sh:7 -->
-  它还要求 `CJ_TRIAL_ZERO_CONFIRMED=1`，当前时间早于 `CJ_TRIAL_VALID_UNTIL` 和硬上限 1801411200（= `authorization_deadlines.json` 的 hk_demo，2027-02-01 00:00 北京时间，由测试锁住两者相等）。<!-- 出处: deploy/hk/host-prepare.sh:8-13; deploy/tests/test_host_prepare.py -->
+  它还要求 `CJ_TRIAL_ZERO_CONFIRMED=1`，当前时间早于 `CJ_TRIAL_VALID_UNTIL` 和硬上限 1809100800（= `authorization_deadlines.json` 的 hk_demo，2027-05-01 00:00 北京时间，由测试锁住两者相等）。<!-- 出处: deploy/hk/host-prepare.sh:8-13; deploy/tests/test_host_prepare.py -->
   G1 已修（原来写死旧机 hostname 和已过期的 1796054400）。
 - 可照搬的前提：Alibaba Cloud Linux；无 `/etc/docker/daemon.json`、无已装容器包；`/srv/g2c-beta` 与 `host-prepare` 子目录为 root `0700`。<!-- 出处: deploy/hk/host-prepare.sh:14-24 -->
 - 装 Docker CE、compose 插件、buildx，`systemctl enable --now docker`；记录实际版本（旧机文档写兼容 Compose 2.27）。<!-- 出处: deploy/hk/host-prepare.sh:58-62; deploy/hk/README.md:230 -->

@@ -173,7 +173,8 @@ def _main() -> None:
     os.environ['CJ_ENV'] = 'local'
     pg_bin = _pg_bin()
     migrations = migrate.load()
-    assert [m['version'] for m in migrations[-3:]] == [82, 83, 84], migrations[-3:]
+    versions = [m['version'] for m in migrations]
+    assert {82, 83, 84}.issubset(versions) and versions[-1] >= 84, versions[-5:]
     registry_sha = sha256((ROOT / 'backend/storage-registry.json').read_bytes()).hexdigest()
 
     scratch = tempfile.mkdtemp(prefix='cj-v4-int-')

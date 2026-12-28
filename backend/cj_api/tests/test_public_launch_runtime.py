@@ -164,6 +164,10 @@ def _build_test_app(runtime: PublicLaunchGuardRuntime, verify_subject):
     async def v2_lio_messages():
         return JSONResponse({'sent': 'v2-lio'})
 
+    @app.post('/v2/turns')
+    async def v2_turns():
+        return JSONResponse({'turn_id': 't-1', 'status': 'accepted'}, status_code=202)
+
     @app.post('/v1/tools/translate')
     async def translate():
         return JSONResponse({'translated': True})
@@ -722,6 +726,233 @@ class TestPublicLaunchRuntime(unittest.TestCase):
             with self.assertLogs('cj_usage.audit', level='WARNING'):
                 state = FileCostLedgerStore(fifo_path).get_state('2026-12-25')
             self.assertTrue(state.tripped)
+
+    def test_v2_turns_is_llm_guarded_for_budget_rpm_daily_and_suspension(self) -> None:
+        """#A05 SRE-03: POST /v2/turns must enforce daily LLM budget, RPM, free daily quota, and suspension."""
+        from cj_api.public_launch_runtime import LLM_GUARDED_ROUTES
+
+        self.assertIn(('POST', '/v2/turns'), LLM_GUARDED_ROUTES)
+        env = {
+            SWITCH_GUARD_ENABLED: 'on',
+            SWITCH_FREE_RPM_LIMIT: '2',
+            SWITCH_FREE_DAILY_TURNS_LIMIT: '3',
+            SWITCH_LLM_DAILY_BUDGET_USD: '20',
+            SWITCH_BLOCKED_SUBJECTS_JSON: json.dumps(['banned-v4-user']),
+        }
+        runtime = PublicLaunchGuardRuntime(env=env, clock=self.clock, wall_clock=self.wall)
+        client = TestClient(_build_test_app(runtime, self.verify_subject))
+        headers = {'Authorization': f'Bearer {self.sign("v4-user-1")}'}
+        banned_headers = {'Authorization': f'Bearer {self.sign("banned-v4-user")}'}
+
+        self.assertEqual(client.post('/v2/turns', headers=banned_headers).status_code, 403)
+        self.assertEqual(client.post('/v2/turns', headers=headers).status_code, 202)
+        self.assertEqual(client.post('/v2/turns', headers=headers).status_code, 202)
+        rpm = client.post('/v2/turns', headers=headers)
+        self.assertEqual(rpm.status_code, 429)
+        self.assertEqual(rpm.json()['error']['code'], 'free_rpm_limit_exceeded')
+
+        self.clock.advance(61)
+        self.assertEqual(client.post('/v2/turns', headers=headers).status_code, 202)
+        self.clock.advance(61)
+        daily = client.post('/v2/turns', headers=headers)
+        self.assertEqual(daily.status_code, 429)
+        self.assertEqual(daily.json()['error']['code'], 'free_daily_quota_exceeded')
+
+        # Global LLM budget force-open / zero budget immediately blocks POST /v2/turns with 503.
+        env[SWITCH_LLM_COST_BREAKER_FORCE_OPEN] = 'on'
+        fresh_headers = {'Authorization': f'Bearer {self.sign("v4-user-2")}'}
+        paused = client.post('/v2/turns', headers=fresh_headers)
+        self.assertEqual(paused.status_code, 503)
+        self.assertEqual(paused.json()['error']['code'], 'service_budget_paused')
+
+    def test_multi_process_shared_quota_and_rpm_across_four_workers(self) -> None:
+        """#A05 SRE-03: 4 concurrent worker processes sharing shared_state_dir enforce exact combined limits."""
+        with tempfile.TemporaryDirectory() as tmp:
+            state_dir = Path(tmp) / 'guard-state'
+            ledger_path = Path(tmp) / 'cost.json'
+            repo_root = Path(__file__).resolve().parents[3]
+            env = dict(os.environ)
+            pkg_paths = [str(p) for p in (repo_root / 'backend').iterdir() if p.is_dir()]
+            env['PYTHONPATH'] = ':'.join([*pkg_paths, str(repo_root / 'backend'), str(repo_root)])
+            script = (
+                'from datetime import datetime, timezone\n'
+                'import json, sys\n'
+                'from cj_api.public_launch_runtime import PublicLaunchGuardRuntime\n'
+                'rt = PublicLaunchGuardRuntime(\n'
+                '    env={\n'
+                '        "CJ_PUBLIC_LAUNCH_GUARD_ENABLED": "on",\n'
+                '        "CJ_PUBLIC_FREE_RPM_LIMIT": "100",\n'
+                '        "CJ_PUBLIC_FREE_DAILY_TURNS_LIMIT": "5",\n'
+                '        "CJ_LLM_DAILY_BUDGET_USD": "20",\n'
+                '    },\n'
+                '    cost_ledger_path=sys.argv[1],\n'
+                '    shared_state_dir=sys.argv[2],\n'
+                '    wall_clock=lambda: datetime(2026, 12, 28, 12, 0, tzinfo=timezone.utc),\n'
+                ')\n'
+                'results = [rt.check_request("shared-user", path="/v2/turns", is_llm_route=True).code for _ in range(4)]\n'
+                'print(json.dumps(results))\n'
+            )
+
+            def run_worker(_):
+                done = subprocess.run(
+                    [sys.executable, '-c', script, str(ledger_path), str(state_dir)],
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                )
+                return json.loads(done.stdout)
+
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                all_codes = [code for batch in pool.map(run_worker, range(4)) for code in batch]
+
+            # 4 processes x 4 requests = 16 total attempts; exact shared daily cap = 5 allowed, 11 denied!
+            self.assertEqual(len(all_codes), 16)
+            self.assertEqual(all_codes.count('allowed'), 5, all_codes)
+            self.assertEqual(all_codes.count('free_daily_quota_exceeded'), 11, all_codes)
+
+            # Corrupt shared daily quota file fails closed without overwriting evidence.
+            quota_file = state_dir / 'free-daily-quota.json'
+            quota_file.write_text('{corrupt', encoding='utf-8')
+            rt = PublicLaunchGuardRuntime(
+                env={
+                    SWITCH_GUARD_ENABLED: 'on',
+                    SWITCH_FREE_RPM_LIMIT: '100',
+                    SWITCH_FREE_DAILY_TURNS_LIMIT: '5',
+                    SWITCH_LLM_DAILY_BUDGET_USD: '20',
+                },
+                cost_ledger_path=ledger_path,
+                shared_state_dir=state_dir,
+                wall_clock=self.wall,
+            )
+            with self.assertLogs('cj_usage.audit', level='WARNING'):
+                decision = rt.check_request('another-user', path='/v2/turns', is_llm_route=True)
+            self.assertFalse(decision.allowed)
+            self.assertEqual(decision.status_code, 429)
+            self.assertEqual(quota_file.read_text(encoding='utf-8'), '{corrupt')
+
+    def test_p1_04_untrusted_state_dir_or_lock_symlink_fails_closed_without_500(self) -> None:
+        """P1-4: symlink/world-writable state_dir or symlinked .lock fails closed as 429 (never HTTP 500)."""
+        from cj_api.public_launch_runtime import FALLBACK_SHARED_STATE_DIR
+
+        self.assertIn(str(os.getuid()), str(FALLBACK_SHARED_STATE_DIR))
+        env = {
+            SWITCH_GUARD_ENABLED: 'on',
+            SWITCH_FREE_RPM_LIMIT: '10',
+            SWITCH_FREE_DAILY_TURNS_LIMIT: '10',
+            SWITCH_SIGNUP_IP_HOURLY_LIMIT: '10',
+            SWITCH_LLM_DAILY_BUDGET_USD: '20',
+        }
+        headers = {'Authorization': f'Bearer {self.sign("p104-user")}'}
+        with tempfile.TemporaryDirectory() as tmp:
+            # (a) Symlinked shared_state_dir -> 429 fail-closed, never 500
+            real_target = Path(tmp) / 'real-target'
+            real_target.mkdir(mode=0o700)
+            symlink_dir = Path(tmp) / 'symlink-state'
+            symlink_dir.symlink_to(real_target)
+            rt_sym = PublicLaunchGuardRuntime(env=env, shared_state_dir=symlink_dir, wall_clock=self.wall)
+            client_sym = TestClient(_build_test_app(rt_sym, self.verify_subject), raise_server_exceptions=False)
+            with self.assertLogs('cj_usage.audit', level='WARNING'):
+                r_turns = client_sym.post('/v2/turns', headers=headers)
+                r_signup = client_sym.post('/v2/account-email-challenges', json={'email': 'u@example.com'})
+            self.assertEqual(r_turns.status_code, 429)
+            self.assertEqual(r_signup.status_code, 429)
+
+            # (b) Pre-existing world-writable (0o777) shared_state_dir -> 429 fail-closed, never 500
+            world_dir = Path(tmp) / 'world-state'
+            world_dir.mkdir()
+            world_dir.chmod(0o777)
+            rt_world = PublicLaunchGuardRuntime(env=env, shared_state_dir=world_dir, wall_clock=self.wall)
+            client_world = TestClient(_build_test_app(rt_world, self.verify_subject), raise_server_exceptions=False)
+            with self.assertLogs('cj_usage.audit', level='WARNING'):
+                r_world = client_world.post('/v2/turns', headers=headers)
+            self.assertEqual(r_world.status_code, 429)
+
+            # (c) Symlinked .lock file inside a private 0o700 dir -> 429 fail-closed, never 500
+            priv_dir = Path(tmp) / 'priv-state'
+            priv_dir.mkdir(mode=0o700)
+            priv_dir.chmod(0o700)
+            decoy = Path(tmp) / 'decoy'
+            decoy.write_text('decoy', encoding='utf-8')
+            (priv_dir / 'free-rpm.json.lock').symlink_to(decoy)
+            rt_lock = PublicLaunchGuardRuntime(env=env, shared_state_dir=priv_dir, wall_clock=self.wall)
+            client_lock = TestClient(_build_test_app(rt_lock, self.verify_subject), raise_server_exceptions=False)
+            with self.assertLogs('cj_usage.audit', level='WARNING'):
+                r_lock = client_lock.post('/v2/turns', headers=headers)
+            self.assertEqual(r_lock.status_code, 429)
+
+    def test_p1_04_middleware_offloads_blocking_guard_calls_to_threadpool(self) -> None:
+        """P1-4: PublicLaunchGuardMiddleware runs check_signup, verify_subject, and check_request off the event loop thread."""
+        import threading
+
+        env = {
+            SWITCH_GUARD_ENABLED: 'on',
+            SWITCH_FREE_RPM_LIMIT: '10',
+            SWITCH_FREE_DAILY_TURNS_LIMIT: '10',
+            SWITCH_SIGNUP_IP_HOURLY_LIMIT: '10',
+            SWITCH_LLM_DAILY_BUDGET_USD: '20',
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            state_dir = Path(tmp) / 'tp-state'
+            runtime = PublicLaunchGuardRuntime(env=env, shared_state_dir=state_dir, wall_clock=self.wall)
+            seen_threads: dict[str, int] = {}
+            orig_verify = self.verify_subject
+            orig_check_req = runtime.check_request
+            orig_check_signup = runtime.check_signup
+
+            def wrapped_verify(token: str) -> str | None:
+                seen_threads['verify'] = threading.get_ident()
+                return orig_verify(token)
+
+            def wrapped_check_req(*args, **kwargs):
+                seen_threads['check_request'] = threading.get_ident()
+                return orig_check_req(*args, **kwargs)
+
+            def wrapped_check_signup(*args, **kwargs):
+                seen_threads['check_signup'] = threading.get_ident()
+                return orig_check_signup(*args, **kwargs)
+
+            runtime.check_request = wrapped_check_req  # type: ignore[method-assign]
+            runtime.check_signup = wrapped_check_signup  # type: ignore[method-assign]
+
+            app = _build_test_app(runtime, wrapped_verify)
+
+            @app.get('/loop-thread')
+            async def loop_thread():
+                return {'tid': threading.get_ident()}
+
+            client = TestClient(app)
+            loop_tid = client.get('/loop-thread').json()['tid']
+            headers = {'Authorization': f'Bearer {self.sign("tp-user")}'}
+            self.assertEqual(client.post('/v2/turns', headers=headers).status_code, 202)
+            self.assertEqual(client.post('/v2/account-email-challenges', json={'email': 'tp@example.com'}).status_code, 202)
+            self.assertEqual(set(seen_threads), {'verify', 'check_request', 'check_signup'})
+            for name, tid in seen_threads.items():
+                self.assertNotEqual(tid, loop_tid, f'{name} ran on asyncio event loop thread!')
+
+    def test_r2_p1_01_concurrent_private_lock_creation_zero_enoent(self) -> None:
+        """R2-P1-1: 8 threads racing to create the same lock file across 25 rounds must never hit APFS ENOENT."""
+        import threading
+        from cj_api.public_launch_runtime import _open_private_lock_fd
+
+        with tempfile.TemporaryDirectory() as tmp:
+            for round_idx in range(25):
+                state_dir = Path(tmp) / f'round-{round_idx}'
+                lock_path = state_dir / 'race.json.lock'
+                barrier = threading.Barrier(8)
+                errors: list[BaseException] = []
+
+                def worker() -> None:
+                    barrier.wait()
+                    try:
+                        fd = _open_private_lock_fd(lock_path)
+                        os.close(fd)
+                    except BaseException as exc:  # pragma: no cover - regression assertion
+                        errors.append(exc)
+
+                with ThreadPoolExecutor(max_workers=8) as pool:
+                    list(pool.map(lambda _: worker(), range(8)))
+                self.assertEqual(errors, [], f'round {round_idx} hit lock-create errors: {errors}')
 
 
 if __name__ == '__main__':

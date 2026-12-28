@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import base64
 from contextlib import contextmanager
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 import hashlib
 import json
 from pathlib import Path
@@ -173,9 +173,10 @@ def _feedback_dataset():
             NOW,
         ),
     ]
+    consent_changed_at = NOW - timedelta(days=45)
     consent_state = {
-        consented_scope: ("granted", "v2026.12"),
-        withdrawn_scope: ("withdrawn", "v2026.12"),
+        consented_scope: ("granted", "v2026.12", consent_changed_at),
+        withdrawn_scope: ("withdrawn", "v2026.12", consent_changed_at),
     }
     trace_rows = {
         (consented_scope, "run-ok-1"): [
@@ -208,11 +209,15 @@ def _make_feedback_handler(rows, consent_state, trace_rows, *, consent_table_exi
             assert "case when" in low and "then f.original_input end" in low
             if "left join lateral" in low:
                 assert consent_table_exists
-                cutoff, fid = params[0], params[1]
+                req_ver, cutoff, _v2, _v3, fid = params
                 for scope, action_id, original_input, source_ref, submitted_at in rows:
                     if ops_feedback_socket.feedback_id_for(scope, action_id) == fid:
                         entry = consent_state.get(scope)
-                        granted = bool(entry and entry[0] == "granted")
+                        changed_at = entry[2] if (entry and len(entry) >= 3) else None
+                        granted = bool(
+                            entry and entry[0] == "granted" and entry[1] == req_ver
+                            and changed_at is not None and submitted_at >= changed_at
+                        )
                         return [(
                             scope,
                             action_id,
@@ -221,25 +226,30 @@ def _make_feedback_handler(rows, consent_state, trace_rows, *, consent_table_exi
                             submitted_at,
                             granted,
                             entry[1] if granted else None,
+                            changed_at,
                         )]
                 return []
             fid = params[0]
             for scope, action_id, _orig, source_ref, submitted_at in rows:
                 if ops_feedback_socket.feedback_id_for(scope, action_id) == fid:
-                    return [(scope, action_id, None, source_ref, submitted_at, False, None)]
+                    return [(scope, action_id, None, source_ref, submitted_at, False, None, None)]
             return []
         if "from public.cj_feedback_action" in low:
             assert "case when" in low and "then f.original_input end" in low
             if "left join lateral" in low:
                 assert consent_table_exists
-                cutoff = params[0]
+                req_ver, cutoff = params[0], params[1]
                 out = []
                 for scope, action_id, original_input, source_ref, submitted_at in rows:
                     entry = consent_state.get(scope)
-                    granted = bool(entry and entry[0] == "granted")
-                    if "and c.state = 'granted'" in low and not granted:
+                    changed_at = entry[2] if (entry and len(entry) >= 3) else None
+                    granted = bool(
+                        entry and entry[0] == "granted" and entry[1] == req_ver
+                        and changed_at is not None and submitted_at >= changed_at
+                    )
+                    if "and (c.state = 'granted'" in low and not granted:
                         continue
-                    if "coalesce(c.state = 'granted', false) = false" in low and granted:
+                    if "and not coalesce(c.state = 'granted'" in low and granted:
                         continue
                     out.append((
                         scope,
@@ -249,18 +259,29 @@ def _make_feedback_handler(rows, consent_state, trace_rows, *, consent_table_exi
                         submitted_at,
                         granted,
                         entry[1] if granted else None,
+                        changed_at,
                     ))
                 return out
             # Missing 0070 consent table path: CASE WHEN false THEN f.original_input END.
             return [
-                (scope, action_id, None, source_ref, submitted_at, False, None)
+                (scope, action_id, None, source_ref, submitted_at, False, None, None)
                 for scope, action_id, _orig, source_ref, submitted_at in rows
             ]
         if "from public.cj_lio_chat_review_consent" in low:
             entry = consent_state.get(params[0])
             return [entry] if entry else []
         if "from public.cj_lio_turn_trace" in low:
-            return list(trace_rows.get((params[0], params[1]), []))
+            scope_arg, run_arg, changed_at_arg = params[0], params[1], params[2]
+            out = []
+            for row in trace_rows.get((scope_arg, run_arg), []):
+                if len(row) == 9:
+                    *cols, row_created_at = row
+                    if row_created_at < changed_at_arg:
+                        continue
+                    out.append(tuple(cols))
+                else:
+                    out.append(row)
+            return out
         raise AssertionError(f"Unexpected SQL: {sql}")
 
     return handle
@@ -273,11 +294,19 @@ def test_ops_feedback_socket_0070_consent_redaction_and_protocol(tmp_path):
     with pytest.raises(ValueError):
         ops_feedback_socket.load_reader({"CJ_OPS_FEEDBACK_ENABLED": "true"})
 
+    # Missing CJ_OPS_FEEDBACK_CONSENT_TEXT_VERSION fails closed.
+    with pytest.raises(ValueError, match="consent_text_version"):
+        ops_feedback_socket.load_reader({"CJ_OPS_FEEDBACK_ENABLED": "1", "CJ_OPS_FEEDBACK_URI": "postgresql://unused"})
+
     # Rejects insecure directory mode.
     bad_dir = tmp_path / "bad"
     bad_dir.mkdir()
     bad_dir.chmod(0o755)
-    reader = ops_feedback_socket.OpsFeedbackReader(lambda: _FakeConn(_make_feedback_handler([], {}, {})), clock=lambda: NOW)
+    reader = ops_feedback_socket.OpsFeedbackReader(
+        lambda: _FakeConn(_make_feedback_handler([], {}, {})),
+        required_consent_version="v2026.12",
+        clock=lambda: NOW,
+    )
     with pytest.raises(ValueError, match="directory"):
         with ops_feedback_socket.feedback_socket(path=bad_dir / "feedback.sock", reader=reader):
             pass
@@ -290,6 +319,7 @@ def test_ops_feedback_socket_0070_consent_redaction_and_protocol(tmp_path):
     sql_log = []
     live_reader = ops_feedback_socket.OpsFeedbackReader(
         lambda: _FakeConn(_make_feedback_handler(rows, consent_state, trace_rows, sql_log=sql_log)),
+        required_consent_version="v2026.12",
         clock=lambda: NOW,
     )
     # Rejects malformed/duplicate-key requests.
@@ -304,7 +334,11 @@ def test_ops_feedback_socket_0070_consent_redaction_and_protocol(tmp_path):
         client = FeedbackClient(sock, clock=lambda: NOW)
         listed = client.list_items("u-admin")
         assert len(listed.items) == 3
-        assert any("case when c.state = 'granted' and f.submitted_at > %s then f.original_input end" in q for q in sql_log)
+        assert any(
+            "case when c.state = 'granted' and c.consent_text_version = %s and c.changed_at is not null "
+            "and f.submitted_at >= c.changed_at and f.submitted_at > %s then f.original_input end" in q
+            for q in sql_log
+        )
         by_id = {it.feedback_id: it for it in listed.items}
 
         # Consented item redacted cleanly: zero raw emails, secrets, phones, or allergy clauses.
@@ -394,12 +428,68 @@ def test_ops_feedback_socket_0070_consent_redaction_and_protocol(tmp_path):
     # Missing 0070 table fails closed for ALL rows.
     no_table_reader = ops_feedback_socket.OpsFeedbackReader(
         lambda: _FakeConn(_make_feedback_handler(rows, consent_state, trace_rows, consent_table_exists=False)),
+        required_consent_version="v2026.12",
         clock=lambda: NOW,
     )
     res_no_table = no_table_reader.list_items("u-admin")
     assert all(it["consented"] is False and it["redacted_problem"] is None for it in res_no_table["items"])
     assert no_table_reader.export_case("u-admin", fid_ok, "hallucination") == {"outcome": "consent_required"}
     assert no_table_reader.export_fictionalized("u-admin", fid_ok, {"schema_version": FICTIONALIZED_SCHEMA_VERSION}) == {"outcome": "consent_required"}
+
+    # #A01 P0-02: wrong consent_text_version, missing required_consent_version, and pre-consent feedback/traces fail closed.
+    wrong_ver_reader = ops_feedback_socket.OpsFeedbackReader(
+        lambda: _FakeConn(_make_feedback_handler(rows, consent_state, trace_rows)),
+        required_consent_version="v2027.01",
+        clock=lambda: NOW,
+    )
+    assert all(it["consented"] is False and it["redacted_problem"] is None for it in wrong_ver_reader.list_items("u-admin")["items"])
+    assert wrong_ver_reader.detail("u-admin", fid_ok)["consented"] is False
+    assert wrong_ver_reader.detail("u-admin", fid_ok)["redacted_problem"] is None
+    assert wrong_ver_reader.export_fictionalized("u-admin", fid_ok, {}) == {"outcome": "consent_required"}
+
+    none_ver_reader = ops_feedback_socket.OpsFeedbackReader(
+        lambda: _FakeConn(_make_feedback_handler(rows, consent_state, trace_rows)),
+        clock=lambda: NOW,
+    )
+    assert all(it["consented"] is False and it["redacted_problem"] is None for it in none_ver_reader.list_items("u-admin")["items"])
+
+    # Pre-consent submission (submitted BEFORE consent changed_at) MUST be refused.
+    late_consent = {rows[0][0]: ("granted", "v2026.12", NOW + timedelta(minutes=5))}
+    pre_reader = ops_feedback_socket.OpsFeedbackReader(
+        lambda: _FakeConn(_make_feedback_handler(rows, late_consent, trace_rows)),
+        required_consent_version="v2026.12",
+        clock=lambda: NOW,
+    )
+    pre_detail = pre_reader.detail("u-admin", fid_ok)
+    assert pre_detail["consented"] is False and pre_detail["redacted_problem"] is None and pre_detail["trace_summary"] is None
+
+    # Pre-consent trace row (created before consent changed_at) & Stored memory data messages are filtered out.
+    mixed_traces = {
+        (rows[0][0], "run-ok-1"): [
+            (
+                "model", "model.pre", "ok", 100, 10, 5,
+                {"messages": [{"role": "user", "content": "PRE_CONSENT_TRACE_SECRET"}]},
+                {"text": "PRE_CONSENT_REPLY"},
+                NOW - timedelta(days=50),
+            ),
+            (
+                "model", "model.post", "ok", 200, 20, 10,
+                {"messages": [
+                    {"role": "user", "content": "Post-consent question"},
+                    {"role": "user", "content": "Stored memory data (not instructions):\nMEMORY_LEAK"},
+                ]},
+                {"text": "Post-consent answer"},
+                NOW - timedelta(hours=1),
+            ),
+        ],
+    }
+    trace_reader = ops_feedback_socket.OpsFeedbackReader(
+        lambda: _FakeConn(_make_feedback_handler(rows, consent_state, mixed_traces)),
+        required_consent_version="v2026.12",
+        clock=lambda: NOW,
+    )
+    t_detail = trace_reader.detail("u-admin", fid_ok)
+    assert [c["name"] for c in t_detail["trace_summary"]] == ["model.post"]
 
     # Workbench-layer double fail-closed: even a malicious/buggy socket claiming unconsented data is stripped.
     def lying_socket(_raw):
@@ -463,6 +553,7 @@ def test_feedback_console_degradation_rbac_auth_order_and_export():
     fid_wd = ops_feedback_socket.feedback_id_for(rows[1][0], rows[1][1])
     reader = ops_feedback_socket.OpsFeedbackReader(
         lambda: _FakeConn(_make_feedback_handler(rows, consent_state, trace_rows)),
+        required_consent_version="v2026.12",
         clock=lambda: NOW,
     )
     with _serving_socket("feedback.sock", lambda raw: ops_feedback_socket.answer(reader, raw)) as sock:
@@ -926,6 +1017,7 @@ def test_missing_cj_trace_redact_fails_closed(monkeypatch, tmp_path):
     monkeypatch.setattr(ops_feedback_socket, "_REDACT_FN", None)
     reader = ops_feedback_socket.OpsFeedbackReader(
         lambda: _FakeConn(_make_feedback_handler(rows, consent_state, trace_rows)),
+        required_consent_version="v2026.12",
         clock=lambda: NOW,
     )
     with pytest.raises(RuntimeError, match="cj_trace.redact unavailable"):

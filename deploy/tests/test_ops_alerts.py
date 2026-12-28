@@ -12,6 +12,10 @@ from deploy.hk import ops_alerts
 ROOT=Path(__file__).resolve().parents[2]
 HOUR=3600
 REAL_SIGNIN_COUNTS=ops_alerts.worker_signin_counts  # the autouse fixture stubs it out
+ORIG_DEADLINES_PATH=ops_alerts.DEADLINES_PATH
+ORIG_ADOPTION_PATH=ops_alerts.ADOPTION_PATH
+ORIG_OSS_USAGE_PATH=ops_alerts.OSS_USAGE_PATH
+ORIG_OSS_AUTHORITY_PATH=ops_alerts.OSS_AUTHORITY_PATH
 
 
 def config(**changes):
@@ -33,6 +37,10 @@ def isolated_host(tmp_path,monkeypatch):
     monkeypatch.setattr(ops_alerts,'backup_unit_active',lambda:False)
     monkeypatch.setattr(ops_alerts,'worker_signin_counts',lambda:{})
     monkeypatch.setattr(ops_alerts,'CHECK_LOG',str(tmp_path/'check-log.jsonl'))
+    monkeypatch.setattr(ops_alerts,'DEADLINES_PATH',str(tmp_path/'absent-host'/'deadlines.json'))
+    monkeypatch.setattr(ops_alerts,'ADOPTION_PATH',str(tmp_path/'absent-host'/'adoption.json'))
+    monkeypatch.setattr(ops_alerts,'OSS_USAGE_PATH',str(tmp_path/'absent-host'/'usage.json'))
+    monkeypatch.setattr(ops_alerts,'OSS_AUTHORITY_PATH',str(tmp_path/'absent-host'/'oss.json'))
 
 
 class Inbox:
@@ -407,3 +415,188 @@ def test_worker_signin_counts_reads_only_the_last_hour_and_maps_failures_to_none
     def boom(argv,**kw):raise subprocess.TimeoutExpired(argv,10)
     monkeypatch.setattr(ops_alerts.subprocess,'run',boom)
     assert REAL_SIGNIN_COUNTS() is None
+
+
+def test_authorization_deadline_14_day_advance_alert_and_expiry(tmp_path):
+    """#A05 SRE-11: ops_alerts alerts 14 days ahead of authorization_deadlines.json expiry (Python 3.6 pure math)."""
+    assert ops_alerts._parse_iso_deadline_epoch('2027-05-01T00:00:00+08:00') == 1809100800
+    assert ops_alerts._parse_iso_deadline_epoch('2027-01-01T00:00:00+08:00') == 1798732800
+    assert ops_alerts._parse_iso_deadline_epoch('2027-04-30T16:00:00Z') == 1809100800
+    assert ops_alerts._parse_iso_deadline_epoch('bad-date') is None
+    beat = tmp_path / 'beat.json'
+    deadlines = tmp_path / 'deadlines.json'
+    deadlines.write_text(json.dumps({
+        'deadlines': {
+            'hk_demo': '2027-05-01T00:00:00+08:00',
+            'mac_provider_acceptance': '2027-01-01T00:00:00+08:00',
+        }
+    }))
+    # 15 days before 2027-01-01 00:00+08:00 -> quiet
+    t_safe = 1798732800 - 15 * 86400
+    ops_alerts.backup_succeeded(now=t_safe, path=str(beat))
+    assert ops_alerts.conditions(config(), t_safe, heartbeat_path=str(beat), usage=usage(10),
+                                 deadlines_path=str(deadlines)) == {}
+    # 14 days before -> alerts on mac_provider_acceptance only
+    t_lead = 1798732800 - 14 * 86400
+    ops_alerts.backup_succeeded(now=t_lead, path=str(beat))
+    found = ops_alerts.conditions(config(), t_lead, heartbeat_path=str(beat), usage=usage(10),
+                                  deadlines_path=str(deadlines))
+    assert set(found) == {'deadline:mac_provider_acceptance'}
+    assert 'expires in 14.0 days' in found['deadline:mac_provider_acceptance']
+    # Past deadline -> EXPIRED alert
+    t_past = 1798732800 + 86400
+    ops_alerts.backup_succeeded(now=t_past, path=str(beat))
+    found = ops_alerts.conditions(config(), t_past, heartbeat_path=str(beat), usage=usage(10),
+                                  deadlines_path=str(deadlines))
+    assert set(found) == {'deadline:mac_provider_acceptance'}
+    assert 'EXPIRED 1.0 days ago' in found['deadline:mac_provider_acceptance']
+    # Real repo deadlines file is safe as of 2026-12-28
+    t_today = ops_alerts._parse_iso_deadline_epoch('2026-12-28T12:00:00+08:00')
+    ops_alerts.backup_succeeded(now=t_today, path=str(beat))
+    assert ops_alerts.conditions(config(), t_today, heartbeat_path=str(beat), usage=usage(10),
+                                 deadlines_path=str(ROOT / 'backend/usage/cj_usage/authorization_deadlines.json')) == {}
+
+
+def test_outflows_attempt_count_alert_threshold(tmp_path):
+    """#A05 SRE-08: alert when m4-outflows.sqlite attempt_count reaches threshold in adoption.json."""
+    beat = tmp_path / 'beat.json'
+    ops_alerts.backup_succeeded(now=1000, path=str(beat))
+    adoption = tmp_path / 'adoption.json'
+    adoption.write_text(json.dumps({'value': {'attempt_count': 7999}, 'signature': 'ab' * 64}))
+    assert ops_alerts.conditions(config(), 1000, heartbeat_path=str(beat), usage=usage(10),
+                                 adoption_path=str(adoption)) == {}
+    adoption.write_text(json.dumps({'value': {'attempt_count': 8000}, 'signature': 'ab' * 64}))
+    found = ops_alerts.conditions(config(), 1000, heartbeat_path=str(beat), usage=usage(10),
+                                  adoption_path=str(adoption))
+    assert set(found) == {'budget_ledger:outflows_rows'}
+    assert 'attempt_count=8000' in found['budget_ledger:outflows_rows']
+
+
+def test_codex_t02_oss_recovery_headroom_alert(tmp_path):
+    """Codex T02 + P0-2: ops_alerts alerts before OSS quota loses 12 req + 130 MiB dual-package recovery headroom."""
+    beat = tmp_path / 'beat.json'
+    ops_alerts.backup_succeeded(now=1000, path=str(beat))
+    auth = tmp_path / 'oss.json'
+    auth.write_text(json.dumps({
+        'mode': 'paid_capped', 'request_limit': 600, 'byte_limit': 2 * 1024**3, 'hold_limit_fen': 1300
+    }))
+    usage_file = tmp_path / 'usage.json'
+    # Safe headroom: 100 req, 500 MiB -> quiet
+    usage_file.write_text(json.dumps({'value': {'requests': 100, 'reserved_bytes': 500 * 1024 * 1024}, 'signature': 'ab' * 64}))
+    raw_before = usage_file.read_bytes()
+    assert ops_alerts.conditions(
+        config(), 1000, heartbeat_path=str(beat), usage=usage(10),
+        oss_usage_path=str(usage_file), oss_authority_path=str(auth),
+    ) == {}
+    assert usage_file.read_bytes() == raw_before  # never mutates signed usage counter
+
+    # Low request headroom: 589/600 (only 11 left < 12 reserved) -> alerts
+    usage_file.write_text(json.dumps({'value': {'requests': 589, 'reserved_bytes': 10 * 1024 * 1024}, 'signature': 'ab' * 64}))
+    found = ops_alerts.conditions(
+        config(), 1000, heartbeat_path=str(beat), usage=usage(10),
+        oss_usage_path=str(usage_file), oss_authority_path=str(auth),
+    )
+    assert set(found) == {'oss_backup:recovery_headroom'}
+    assert 'requests_remaining=11<12' in found['oss_backup:recovery_headroom']
+
+    # Low hold_fen headroom: 445 req + 1.85 GiB -> projected hold exceeds 1300 fen -> alerts
+    usage_file.write_text(json.dumps({'value': {'requests': 445, 'reserved_bytes': int(1.85 * 1024**3)}, 'signature': 'ab' * 64}))
+    found2 = ops_alerts.conditions(
+        config(), 1000, heartbeat_path=str(beat), usage=usage(10),
+        oss_usage_path=str(usage_file), oss_authority_path=str(auth),
+    )
+    assert set(found2) == {'oss_backup:recovery_headroom'}
+    assert 'projected_hold_fen=' in found2['oss_backup:recovery_headroom']
+
+    # Dynamic dump size scaling: 200 MiB dump requires >= 402 MiB headroom
+    usage_file.write_text(json.dumps({'value': {'requests': 100, 'reserved_bytes': 2 * 1024**3 - 200 * 1024 * 1024}, 'signature': 'ab' * 64}))
+    found3 = ops_alerts.oss_headroom_conditions(
+        usage_path=str(usage_file), authority_path=str(auth),
+        require_exists=True, expected_dump_bytes=200 * 1024 * 1024,
+    )
+    assert set(found3) == {'oss_backup:recovery_headroom'}
+    assert 'bytes_remaining_mib=' in found3['oss_backup:recovery_headroom']
+
+
+def test_p1_01_host_paths_match_hk_layout_and_missing_files_alert(tmp_path):
+    """P1-1: host paths match /srv/g2c-beta layout and missing host metadata alerts fail-closed instead of {}."""
+    assert ORIG_DEADLINES_PATH == '/srv/g2c-beta/deploy/hk/authorization_deadlines.json'
+    assert ORIG_ADOPTION_PATH == '/srv/g2c-beta/control/budget/adoption.json'
+    assert ORIG_OSS_USAGE_PATH == '/srv/g2c-beta/control/oss-quota/usage.json'
+    assert ORIG_OSS_AUTHORITY_PATH == '/srv/g2c-beta/authorizations/oss.json'
+
+    beat = tmp_path / 'beat.json'
+    ops_alerts.backup_succeeded(now=1000, path=str(beat))
+    missing = str(tmp_path / 'does-not-exist.json')
+    found = ops_alerts.conditions(
+        config(), 1000, heartbeat_path=str(beat), usage=usage(10),
+        deadlines_path=missing, adoption_path=missing, oss_usage_path=missing, oss_authority_path=missing,
+    )
+    assert {'deadline:config', 'budget_ledger:outflows_rows', 'oss_backup:recovery_headroom'} <= set(found)
+
+
+def test_p1_02_host_files_manifest_and_m4_budget_archive_unit_match_hk_host(tmp_path):
+    """P1-1 / P1-2 / R2-P1-2: host-files.py syncs deadlines + archive wrapper/units; docker --mount omits invalid ',rw' and fails closed on bad common.env."""
+    import runpy
+
+    manifest = runpy.run_path(str(ROOT / 'deploy/release-tools/host-files.py'))['MANIFEST']
+    assert manifest['backend/usage/cj_usage/authorization_deadlines.json'][0] == '/srv/g2c-beta/deploy/hk/authorization_deadlines.json'
+    assert manifest['deploy/hk/m4-budget-archive.sh'][0] == '/srv/g2c-beta/deploy/hk/m4-budget-archive.sh'
+    assert manifest['deploy/hk/g2c-m4-budget-archive.service'][0] == '/etc/systemd/system/g2c-m4-budget-archive.service'
+    assert manifest['deploy/hk/g2c-m4-budget-archive.timer'][0] == '/etc/systemd/system/g2c-m4-budget-archive.timer'
+
+    unit = (ROOT / 'deploy/hk/g2c-m4-budget-archive.service').read_text()
+    assert 'User=g2c-beta' not in unit
+    assert 'Requires=docker.service' in unit
+    assert 'EnvironmentFile=/srv/g2c-beta/m4-budget-archive.env' in unit
+    assert 'ExecStart=/bin/sh /srv/g2c-beta/deploy/hk/m4-budget-archive.sh' in unit
+
+    script_path = ROOT / 'deploy/hk/m4-budget-archive.sh'
+    script = script_path.read_text()
+    assert '/usr/bin/docker run --rm --pull=never --network=none --read-only --tmpfs /tmp' in script
+    assert '--user 10001:10001' in script
+    assert '${ROOT}/budget' in script and '${ROOT}/control/budget' in script
+    # R2-P1-2: Docker --mount forbids ',rw'; read-write mounts must omit ',rw'.
+    assert ',rw' not in script
+    assert '--mount "type=bind,src=${BUDGET_DIR},dst=/budget"' in script
+    assert '--mount "type=bind,src=${CONTROL_BUDGET_DIR},dst=/control/budget"' in script
+    assert '--mount "type=bind,src=${ARCHIVES_PARENT},dst=/budget-archives"' in script
+    assert '--mount "type=bind,src=${BUDGET_DIR},dst=/budget,ro"' in script
+    done = subprocess.run(['/bin/sh', '-n', str(script_path)],
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    assert done.returncode == 0, done.stderr.decode()
+
+    # R2-P1-2 fail-closed checks on --apply: missing, symlink, or duplicate CJ_M4_LIMITS_JSON common.env exits non-zero before docker.
+    archives = tmp_path / 'archives'
+    archives.mkdir()
+    base_env = {
+        'PATH': os.environ.get('PATH', '/usr/bin:/bin'),
+        'BUDGET_ARCHIVE_IMAGE': 'g2c-test:immutable',
+        'CJ_BUDGET_ARCHIVES_DIR': str(archives),
+    }
+    missing_res = subprocess.run(
+        ['/bin/sh', str(script_path), '--apply'],
+        env={**base_env, 'CJ_COMMON_ENV': str(tmp_path / 'missing.env')},
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    )
+    assert missing_res.returncode != 0 and b'common.env missing or symlink' in missing_res.stderr
+
+    real_env = tmp_path / 'real.env'
+    real_env.write_text('CJ_M4_LIMITS_JSON={}\n')
+    sym_env = tmp_path / 'sym.env'
+    sym_env.symlink_to(real_env)
+    sym_res = subprocess.run(
+        ['/bin/sh', str(script_path), '--apply'],
+        env={**base_env, 'CJ_COMMON_ENV': str(sym_env)},
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    )
+    assert sym_res.returncode != 0 and b'common.env missing or symlink' in sym_res.stderr
+
+    dup_env = tmp_path / 'dup.env'
+    dup_env.write_text('CJ_M4_LIMITS_JSON={}\nCJ_M4_LIMITS_JSON={"model_calls":10}\n')
+    dup_res = subprocess.run(
+        ['/bin/sh', str(script_path), '--apply'],
+        env={**base_env, 'CJ_COMMON_ENV': str(dup_env)},
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    )
+    assert dup_res.returncode != 0 and b'duplicate CJ_M4_LIMITS_JSON' in dup_res.stderr

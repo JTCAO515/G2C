@@ -33,6 +33,70 @@ def control():return Path(os.environ['CJ_DEPLOY_CONTROL'])
 def heartbeat():return Path(os.environ['CJ_DEPLOY_HEARTBEAT'])/'worker.json'
 
 
+# #A05 SRE-07: mtime/inode/size/pubkey-validated verification cache for signed control files
+# and quota policy digests (avoids per-request Ed25519 + SHA-256 + disk reads while failing
+# closed immediately on any file replacement, mutation, or signing-key change).
+_VERIFIED_FILE_CACHE_LOCK=threading.Lock()
+_VERIFIED_FILE_CACHE={}
+_POLICY_DIGEST_CACHE={}
+
+
+def _reset_gate_caches():
+    with _VERIFIED_FILE_CACHE_LOCK:
+        _VERIFIED_FILE_CACHE.clear()
+        _POLICY_DIGEST_CACHE.clear()
+    with _READY_CACHE_LOCK:
+        _READY_CACHE.clear()
+
+
+def _verified_cached(path):
+    target=Path(path)
+    info=target.lstat()
+    pubkey=os.environ.get('CJ_BETA_RECOVERY_PUBLIC_B64','')
+    stat_key=(info.st_dev,info.st_ino,info.st_mtime_ns,info.st_size,pubkey)
+    cache_key=str(target)
+    with _VERIFIED_FILE_CACHE_LOCK:
+        hit=_VERIFIED_FILE_CACHE.get(cache_key)
+        if hit is not None and hit[0]==stat_key:
+            return hit[1]
+    try:
+        value=checkpoint.verified(target)
+    except Exception:
+        with _VERIFIED_FILE_CACHE_LOCK:
+            _VERIFIED_FILE_CACHE.pop(cache_key,None)
+        raise
+    with _VERIFIED_FILE_CACHE_LOCK:
+        if len(_VERIFIED_FILE_CACHE)>128:
+            _VERIFIED_FILE_CACHE.clear()
+        _VERIFIED_FILE_CACHE[cache_key]=(stat_key,value)
+    return value
+
+
+def _policy_digest_cached(context_path,budget):
+    target=Path(context_path)
+    info=target.lstat()
+    stat_key=(info.st_dev,info.st_ino,info.st_mtime_ns,info.st_size,budget)
+    cache_key=str(target)
+    with _VERIFIED_FILE_CACHE_LOCK:
+        hit=_POLICY_DIGEST_CACHE.get(cache_key)
+        if hit is not None and hit[0]==stat_key:
+            return hit[1]
+    digest=demo_quota.policy_digest(target.read_text(),budget)
+    with _VERIFIED_FILE_CACHE_LOCK:
+        if len(_POLICY_DIGEST_CACHE)>32:
+            _POLICY_DIGEST_CACHE.clear()
+        _POLICY_DIGEST_CACHE[cache_key]=(stat_key,digest)
+    return digest
+
+
+# #A01 P1-02: short-TTL single-flight cache for `/health/ready` & deployment_gate so concurrent
+# readiness probe floods share one DB check and cannot exhaust the 8-connection API pool.
+READY_CACHE_TTL_SECONDS=1.5
+_READY_CACHE_LOCK=threading.Lock()
+_READY_CACHE={}
+_READY_INFLIGHT={}
+
+
 def _runtime_gate(database, runtime):
     authorization()
     local_postgres.require_serving(control())
@@ -46,39 +110,39 @@ def _runtime_gate(database, runtime):
                 release=checkpoint.require_release(connection,control())
         else:release=checkpoint.require_release(connection,control())
     if runtime is not None and local_database_target():
-        marker=checkpoint.verified(control()/'demo-schema52.json')
+        marker=_verified_cached(control()/'demo-schema52.json')
         if (marker['state']!='COMPLETE' or marker['lineage']!=release['lineage']
                 or runtime.context.current.meter.budget!=demo_quota.APPROVED_BUDGET
-                or marker['quota_policy_sha256']!=demo_quota.policy_digest(runtime.context_path.read_text(),
+                or marker['quota_policy_sha256']!=_policy_digest_cached(runtime.context_path,
                     demo_quota.APPROVED_BUDGET)):
             raise ValueError('HK Demo quota cutover incomplete')
         if checkpoint.versions()[-1]>=53:
-            marker=checkpoint.verified(control()/'demo-schema53.json')
+            marker=_verified_cached(control()/'demo-schema53.json')
             if marker['state']!='COMPLETE' or marker['lineage']!=release['lineage']:
                 raise ValueError('HK wire-origin cutover incomplete')
         if checkpoint.versions()[-1]>=54:
-            marker=checkpoint.verified(control()/'demo-schema54.json')
+            marker=_verified_cached(control()/'demo-schema54.json')
             if marker['state']!='COMPLETE' or marker['lineage']!=release['lineage']:
                 raise ValueError('HK exploration-origin cutover incomplete')
         if checkpoint.versions()[-1]>=55:
-            marker=checkpoint.verified(control()/'demo-schema55.json')
+            marker=_verified_cached(control()/'demo-schema55.json')
             if marker['state']!='COMPLETE'or marker['lineage']!=release['lineage']:
                 raise ValueError('HK native4 accounting cutover incomplete')
         if checkpoint.versions()[-1]>=59:
-            marker=checkpoint.verified(control()/'demo-schema59.json')
+            marker=_verified_cached(control()/'demo-schema59.json')
             if marker['state']!='COMPLETE'or marker['lineage']!=release['lineage']:
                 raise ValueError('HK service and chip cutover incomplete')
         # Anchors after the 59 chain: one per single step, one per reviewed chain (deploy/hk/schema_chain.py; the 67
         # chain from 63 has none for 64..66, the 71 chain from 67 none for 68..70, the 76 chain from 72 none for 73..75,
         # the 84 chain from 81 none for 82..83). An image whose newest migration lies inside a chain refuses.
         for target in signed_anchors(checkpoint.versions()[-1]):
-            marker=checkpoint.verified(control()/f'demo-schema{target}.json')
+            marker=_verified_cached(control()/f'demo-schema{target}.json')
             if (marker['state']!='COMPLETE' or marker['lineage']!=release['lineage']
                     or marker.get('from_version')!=CHAIN_FROM.get(target)):
                 raise ValueError(f'HK schema{target} cutover incomplete')
 
 
-def ready(database, runtime=None):
+def _ready_uncached(database, runtime=None):
     try:
         _runtime_gate(database,runtime)
         state=json.loads(heartbeat().read_bytes())
@@ -86,6 +150,52 @@ def ready(database, runtime=None):
         return None if state['status']=='ready' else state['component']+'_unavailable'
     except psycopg.Error:return 'database_unavailable'
     except (OSError,ValueError,KeyError,TypeError,CompositionUnavailable):return 'deployment_gate_unavailable'
+
+
+def ready(database, runtime=None, *, use_cache=False, ttl_seconds=READY_CACHE_TTL_SECONDS, wait_timeout_seconds=10.0):
+    if not use_cache or ttl_seconds<=0:
+        return _ready_uncached(database,runtime)
+    cache_key=(
+        id(database),
+        id(runtime),
+        os.environ.get('CJ_DEPLOY_CONTROL',''),
+        os.environ.get('CJ_DEPLOY_HEARTBEAT',''),
+        os.environ.get('CJ_BACKUP_ONLINE',''),
+    )
+    now=time.monotonic()
+    with _READY_CACHE_LOCK:
+        entry=_READY_CACHE.get(cache_key)
+        if entry is not None and now<entry[0]:
+            return entry[1]
+        flight=_READY_INFLIGHT.get(cache_key)
+        if flight is None:
+            # P0-1 fail-closed: initialize result to 'deployment_gate_unavailable' (never None=ready).
+            flight={'event':threading.Event(),'result':'deployment_gate_unavailable'}
+            _READY_INFLIGHT[cache_key]=flight
+            leader=True
+        else:
+            leader=False
+    if not leader:
+        if not flight['event'].wait(timeout=wait_timeout_seconds):
+            return 'deployment_gate_unavailable'
+        return flight['result']
+    try:
+        result=_ready_uncached(database,runtime)
+        expires=time.monotonic()+(ttl_seconds if result is None else min(ttl_seconds,0.5))
+        with _READY_CACHE_LOCK:
+            flight['result']=result
+            if len(_READY_CACHE)>32:
+                _READY_CACHE.clear()
+            _READY_CACHE[cache_key]=(expires,result)
+            _READY_INFLIGHT.pop(cache_key,None)
+            flight['event'].set()
+        return result
+    except BaseException:
+        with _READY_CACHE_LOCK:
+            flight['result']='deployment_gate_unavailable'
+            _READY_INFLIGHT.pop(cache_key,None)
+            flight['event'].set()
+        raise
 
 
 def api(runtime,*,app_smoke_api_manifest=None,sock=None):
@@ -115,7 +225,9 @@ def api(runtime,*,app_smoke_api_manifest=None,sock=None):
     @app.middleware('http')
     async def deployment_gate(request,call_next):
         if request.url.path=='/health/live':return JSONResponse({'status':'alive'})
-        reason=await run_in_threadpool(ready,database,runtime)
+        # #A01 P1-02 / #A05 SRE-07: use short-TTL single-flight cache in HTTP middleware to prevent
+        # /health/ready probe floods from exhausting the 8-connection PG pool.
+        reason=await run_in_threadpool(lambda: ready(database,runtime,use_cache=True))
         if reason is not None:request.state.access_gate=reason
         if request.url.path=='/health/ready':
             return JSONResponse({'status':'ready' if reason is None else 'unavailable','component':reason},status_code=200 if reason is None else 503)

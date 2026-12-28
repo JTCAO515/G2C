@@ -38,6 +38,12 @@ ARRIVAL_RULES = 'knowledge/arrival/arrival-rules.v1.json'
 BUSINESS_RULES = ('knowledge/business/guangzhou.v1.json',)
 TRAVEL_RULES = ('knowledge/travel/national.v1.json',)
 ATTRACTION_RULES = 'knowledge/attractions/booking-rules.v1.json'
+AUTHORIZATION_DEADLINES = 'backend/usage/cj_usage/authorization_deadlines.json'
+# JT-approved naturally expired items intentionally left unrenewed pending an upcoming official notice
+# (never whitewash their verified dates; report as warnings/deferred rather than blocking CI).
+DEFERRED_NATURAL_EXPIRIES = {
+    'business.guangzhou.pazhou-transport': 'JT decision 2026-12-28: awaiting 141st Canton Fair (2027-04) police traffic notice',
+}
 
 
 class DataError(Exception):
@@ -154,14 +160,44 @@ def attraction_items(root):
     return items
 
 
-def collect(root=ROOT):
-    return (
+def authorization_deadline_items(root):
+    """Collect authorization expiry deadlines (e.g. hk_demo, oss_backup, mac_provider_acceptance) when present."""
+    if not (root / AUTHORIZATION_DEADLINES).exists():
+        return []
+    data = read_json(root, AUTHORIZATION_DEADLINES)
+    deadlines = data.get('deadlines') if isinstance(data, dict) else None
+    if not isinstance(deadlines, dict) or not deadlines:
+        raise DataError(f'{AUTHORIZATION_DEADLINES}: expected non-empty deadlines object')
+    items = []
+    for name, raw in sorted(deadlines.items()):
+        where = f'{AUTHORIZATION_DEADLINES} deadline {name}'
+        if not isinstance(raw, str):
+            raise DataError(f'{where}: ISO timestamp string required, got {raw!r}')
+        try:
+            dt = datetime.fromisoformat(raw)
+        except ValueError as exc:
+            raise DataError(f'{where}: {exc}') from exc
+        if dt.tzinfo is None:
+            raise DataError(f'{where}: explicit timezone offset required')
+        due_day = dt.astimezone(ZoneInfo('Asia/Shanghai')).date().isoformat()
+        # Authorization deadlines always get the full warning lead (14 days minimum).
+        items.append(Item(AUTHORIZATION_DEADLINES, f'authorization.{name}', 'authorization', due_day, 2 * WINDOW_DAYS))
+    return items
+
+
+def collect(root=ROOT, *, scope='all'):
+    if scope == 'authorization':
+        return authorization_deadline_items(root)
+    knowledge = (
         visitor_items(root)
         + arrival_items(root)
         + entry_file_items(root, BUSINESS_RULES)
         + entry_file_items(root, TRAVEL_RULES)
         + attraction_items(root)
     )
+    if scope == 'knowledge':
+        return knowledge
+    return knowledge + authorization_deadline_items(root)
 
 
 def lead_days(item, window=WINDOW_DAYS):
@@ -178,18 +214,32 @@ def classify(items, *, as_of, window=WINDOW_DAYS):
     return expired, soon
 
 
-LABEL = {'expires': '条目到期', 'review': '复核到期', 'policy_end': '政策截止'}
+def classify_with_deferred(items, *, as_of, window=WINDOW_DAYS, deferred_ids=DEFERRED_NATURAL_EXPIRIES):
+    """(expired, due soon, deferred): split JT-approved deferred natural expiries from actionable expiries."""
+    deferred_map = deferred_ids or {}
+    raw_expired, raw_soon = classify(items, as_of=as_of, window=window)
+    expired = [i for i in raw_expired if i.id not in deferred_map]
+    deferred = [i for i in raw_expired if i.id in deferred_map]
+    soon = [i for i in raw_soon if i.id not in deferred_map]
+    return expired, soon, deferred
+
+
+LABEL = {'expires': '条目到期', 'review': '复核到期', 'policy_end': '政策截止', 'authorization': '授权到期'}
 
 
 def escape(text):
     return text.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
 
 
-def annotations(expired, soon, *, as_of):
+def annotations(expired, soon, *, as_of, deferred=()):
     lines = []
     for item in expired:
         lines.append(f'::error file={item.path},title=事实数据已过期（{LABEL[item.kind]}）::'
                      + escape(f'{item.id} 自 {item.due} 起已过期，请对照来源复核后更新日期（不挡合并）'))
+    for item in deferred:
+        reason = DEFERRED_NATURAL_EXPIRIES.get(item.id, '已核准暂缓续期')
+        lines.append(f'::warning file={item.path},title=事实数据自然过期已核准暂缓（{LABEL[item.kind]}）::'
+                     + escape(f'{item.id} 自 {item.due} 起自然过期（{reason}）'))
     for item in soon:
         left = (date.fromisoformat(item.due) - as_of).days
         lines.append(f'::warning file={item.path},title=事实数据将到期（{LABEL[item.kind]}）::'
@@ -197,12 +247,13 @@ def annotations(expired, soon, *, as_of):
     return lines
 
 
-def summary(expired, soon, *, as_of, window):
+def summary(expired, soon, *, as_of, window, deferred=()):
     rows = [f'### 事实数据到期预警（{as_of.isoformat()}，提前 {window} 天）', '',
-            f'已过期 {len(expired)} 项，进入预警期 {len(soon)} 项（提前 {window} 天与复核周期一半取较短者）。', '']
-    if expired or soon:
+            f'已过期 {len(expired)} 项，已核准自然过期暂缓 {len(deferred)} 项，进入预警期 {len(soon)} 项（提前 {window} 天与复核周期一半取较短者）。', '']
+    if expired or deferred or soon:
         rows += ['| 状态 | 失效日 | 类型 | 条目 | 文件 |', '|---|---|---|---|---|']
         rows += [f'| 已过期 | {i.due} | {LABEL[i.kind]} | `{i.id}` | `{i.path}` |' for i in expired]
+        rows += [f'| 自然过期（暂缓） | {i.due} | {LABEL[i.kind]} | `{i.id}` | `{i.path}` |' for i in deferred]
         rows += [f'| 将到期 | {i.due} | {LABEL[i.kind]} | `{i.id}` | `{i.path}` |' for i in soon]
     return '\n'.join(rows) + '\n'
 
@@ -211,28 +262,55 @@ def main(argv=None, root=ROOT):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--as-of', help='test clock YYYY-MM-DD; default is today in Asia/Shanghai')
     parser.add_argument('--window', type=int, default=WINDOW_DAYS, help='longest warning lead in days')
+    parser.add_argument('--scope', choices=('all', 'authorization', 'knowledge'), default='all',
+                        help='subset to inspect/gate (default: all)')
     parser.add_argument('--json', action='store_true', help='print the lists as JSON instead of annotations')
-    parser.add_argument('--strict', action='store_true', help='exit non-zero (2) when any expired item is present')
+    parser.add_argument('--strict', action='store_true', help='exit non-zero (2) when any non-deferred expired item is present')
+    parser.add_argument('--fail-within-days', type=int, default=None,
+                        help='CI/ops gate: exit non-zero (2) when any non-deferred item is expired or due within N days')
     args = parser.parse_args(argv)
+    if args.fail_within_days is not None and args.fail_within_days < 0:
+        print('::error title=事实数据到期检查参数错误::--fail-within-days must be >= 0')
+        return 1
     try:
         as_of = day(args.as_of, '--as-of') if args.as_of else datetime.now(ZoneInfo('Asia/Shanghai')).date()
-        expired, soon = classify(collect(root), as_of=as_of, window=args.window)
+        all_items = collect(root, scope=args.scope)
+        expired, soon, deferred = classify_with_deferred(all_items, as_of=as_of, window=args.window)
     except DataError as exc:
         print(f'::error title=事实数据到期检查读不了数据::{escape(str(exc))}')
         return 1
+    gate_hits = []
+    if args.fail_within_days is not None:
+        cutoff = (as_of + timedelta(days=args.fail_within_days)).isoformat()
+        gate_hits = sorted(
+            (i for i in all_items if i.due <= cutoff and i.id not in DEFERRED_NATURAL_EXPIRIES),
+            key=lambda i: (i.due, i.path, i.id),
+        )
+    should_fail = bool((args.strict and expired) or (args.fail_within_days is not None and gate_hits))
     if args.json:
-        print(json.dumps({'as_of': as_of.isoformat(), 'window_days': args.window,
-                          'expired': [asdict(i) for i in expired], 'due_soon': [asdict(i) for i in soon]},
-                         ensure_ascii=False, indent=2))
-        return 2 if (args.strict and expired) else 0
-    for line in annotations(expired, soon, as_of=as_of):
+        payload = {
+            'as_of': as_of.isoformat(),
+            'scope': args.scope,
+            'window_days': args.window,
+            'expired': [asdict(i) for i in expired],
+            'deferred_natural_expiries': [
+                {**asdict(i), 'reason': DEFERRED_NATURAL_EXPIRIES[i.id]} for i in deferred
+            ],
+            'due_soon': [asdict(i) for i in soon],
+        }
+        if args.fail_within_days is not None:
+            payload['fail_within_days'] = args.fail_within_days
+            payload['gate_hits'] = [asdict(i) for i in gate_hits]
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return 2 if should_fail else 0
+    for line in annotations(expired, soon, as_of=as_of, deferred=deferred):
         print(line)
-    print(f'fact expiry: {len(expired)} expired, {len(soon)} in their warning lead (at most {args.window} days; as of {as_of})')
+    print(f'fact expiry: {len(expired)} expired, {len(deferred)} deferred natural, {len(soon)} in their warning lead (at most {args.window} days; as of {as_of})')
     target = os.environ.get('GITHUB_STEP_SUMMARY')
     if target:
         with open(target, 'a', encoding='utf-8') as handle:
-            handle.write(summary(expired, soon, as_of=as_of, window=args.window))
-    return 2 if (args.strict and expired) else 0
+            handle.write(summary(expired, soon, as_of=as_of, window=args.window, deferred=deferred))
+    return 2 if should_fail else 0
 
 
 if __name__ == '__main__':

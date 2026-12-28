@@ -239,6 +239,44 @@ class TestLoadAndPostgresPoolBenchmarks:
         assert oversub.fits_max_connections is False
         assert oversub.headroom_connections < 0
 
+        # Codex S01: full formula (P + Δ) × A + W + D + L + X + R MUST fail closed when exceeded!
+        # HK 4 API processes + 1 rolling overlap × 8 = 40, W=42, D=1, L=2, X=6, R=10 => 101 > 100 -> FAIL CLOSED!
+        hk_overflow = assess_pool_capacity(
+            api_pool_size=8,
+            worker_pool_size=42,
+            pg_max_connections=100,
+            configured_worker_concurrency=4,
+            reserved_admin_connections=10,
+            api_processes=4,
+            rolling_overlap_processes=1,
+            delivery_listener_connections=1,
+            aux_listener_connections=2,
+            run_lease_out_of_pool_connections=6,
+        )
+        assert hk_overflow.total_api_connections == 40
+        assert hk_overflow.total_out_of_pool_connections == 9
+        assert hk_overflow.total_reserved_connections == 101
+        assert hk_overflow.headroom_connections == -1
+        assert hk_overflow.fits_max_connections is False
+        assert 'pool_plus_reserve_exceeds_pg_max_connections' in hk_overflow.warnings
+
+        # With pg_max_connections=120, the exact same HK budget has +19 headroom and fits.
+        hk_fit = assess_pool_capacity(
+            api_pool_size=8,
+            worker_pool_size=42,
+            pg_max_connections=120,
+            configured_worker_concurrency=4,
+            reserved_admin_connections=10,
+            api_processes=4,
+            rolling_overlap_processes=1,
+            delivery_listener_connections=1,
+            aux_listener_connections=2,
+            run_lease_out_of_pool_connections=6,
+        )
+        assert hk_fit.total_reserved_connections == 101
+        assert hk_fit.headroom_connections == 19
+        assert hk_fit.fits_max_connections is True
+
     def test_parse_real_m4_db_checkout_logs(self):
         clean_lines = [
             'M4_DB_CHECKOUT_SUMMARY pooled=true count=200 p50_ms=1.100 p95_ms=9.400 max_ms=22.000',

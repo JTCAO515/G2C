@@ -22,6 +22,7 @@ Bridges all three Phase 1 pillars directly onto physical tables created by migra
 """
 from __future__ import annotations
 
+from collections import OrderedDict
 from collections.abc import Callable, Iterable, Iterator, Mapping
 from contextlib import contextmanager
 import copy
@@ -477,8 +478,16 @@ class PgV4TurnStore:
 
         self._meta_lock = threading.Lock()
         self._held_permits_tls = threading.local()
-        self._overlays: dict[tuple[str, str], _TurnProcessOverlay] = {}
-        self._redact_tokens_by_scope: dict[str, set[str]] = {}
+        # #A05 SRE-07: bounded LRU process caches (eliminates unbounded memory growth on long-lived workers)
+        self._max_overlay_entries = 4096
+        self._max_redact_scopes = 4096
+        self._overlays: OrderedDict[tuple[str, str], _TurnProcessOverlay] = OrderedDict()
+        self._redact_tokens_by_scope: OrderedDict[str, set[str]] = OrderedDict()
+        # #A05 SRE-07: cache full schema-contract introspection for 60s while ALWAYS performing a live
+        # 1-row PK pin + deployment_instance check on every transaction (instant fail-closed on restore/rotation).
+        self._schema_contract_cache_ttl_seconds = 60.0
+        self._schema_contract_verified_at: float | None = None
+        self._schema_contract_verified_key: tuple[str, str] | None = None
 
     @property
     def permit_gate(self) -> AccountDispatchPermitGate:
@@ -553,6 +562,72 @@ class PgV4TurnStore:
         """Pin a new 64-hex storage-registry SHA-256 (never accepts None to weaken fail-closed protection)."""
         self._expected_registry_sha256 = _validate_registry_sha256(digest)
         self._require_restore_pin = True
+        with self._meta_lock:
+            self._schema_contract_verified_at = None
+            self._schema_contract_verified_key = None
+
+    def invalidate_schema_contract_cache(self) -> None:
+        """Explicitly evict the cached schema-contract verification so the next tx runs full introspection."""
+        with self._meta_lock:
+            self._schema_contract_verified_at = None
+            self._schema_contract_verified_key = None
+
+    def _verify_restore_fence_pin_in_tx(self, cur: psycopg.Cursor[Any]) -> None:
+        """#A05 SRE-07: verify restore fence & pin inside tx with 60s schema-contract caching.
+
+        Every transaction STILL verifies the live 1-row `cj.deployment_identity` + `cj_v4_restore_fence_pin`
+        match (instant fail-closed on restore/rotation/pin tampering). Only the heavy `pg_class`/`pg_policies`/
+        `pg_roles` catalog introspection inside `cj_v4_restore_fence_ready()` is cached for 60s per
+        `(registry_sha256, deployment_instance)` and immediately evicted on any mismatch or error.
+        """
+        digest = self._expected_registry_sha256
+        if digest is None:
+            raise ServiceGateClosedError('service fail-closed: restore fence pin digest missing')
+        now_s = self._mono_ms() / 1000.0
+        with self._meta_lock:
+            cached_at = self._schema_contract_verified_at
+            cached_key = self._schema_contract_verified_key
+        if (
+            cached_at is not None
+            and cached_key is not None
+            and cached_key[0] == digest
+            and (now_s - cached_at) < self._schema_contract_cache_ttl_seconds
+        ):
+            pin_row = cur.execute(
+                'SELECT d.instance::text '
+                '  FROM cj.deployment_identity d '
+                '  JOIN public.cj_v4_restore_fence_pin p ON p.singleton = true '
+                ' WHERE d.singleton = true '
+                '   AND p.deployment_instance = d.instance '
+                '   AND p.registry_sha256 = %s '
+                '   AND p.schema_version >= 84',
+                (digest,),
+            ).fetchone()
+            if pin_row is not None and pin_row[0] == cached_key[1]:
+                return
+            # Live pin or instance changed -> immediately evict cache and fall through to full fail-closed check!
+            with self._meta_lock:
+                self._schema_contract_verified_at = None
+                self._schema_contract_verified_key = None
+
+        ready = cur.execute(
+            'SELECT public.cj_v4_restore_fence_ready(%s, 84)',
+            (digest,),
+        ).fetchone()
+        if ready != (True,):
+            with self._meta_lock:
+                self._schema_contract_verified_at = None
+                self._schema_contract_verified_key = None
+            raise ServiceGateClosedError(
+                'service fail-closed: restore fence or pin reconciliation pending'
+            )
+        inst_row = cur.execute(
+            'SELECT d.instance::text FROM cj.deployment_identity d WHERE d.singleton = true'
+        ).fetchone()
+        if inst_row is not None and isinstance(inst_row[0], str) and inst_row[0]:
+            with self._meta_lock:
+                self._schema_contract_verified_at = self._mono_ms() / 1000.0
+                self._schema_contract_verified_key = (digest, inst_row[0])
 
     def close(self) -> None:
         return None
@@ -653,18 +728,7 @@ class PgV4TurnStore:
                         (message_scope, trip_scope),
                     )
                     if check_restore_pin and (self._require_restore_pin or self._expected_registry_sha256 is not None):
-                        if self._expected_registry_sha256 is None:
-                            raise ServiceGateClosedError(
-                                'service fail-closed: restore fence pin digest missing'
-                            )
-                        ready = cur.execute(
-                            'SELECT public.cj_v4_restore_fence_ready(%s, 84)',
-                            (self._expected_registry_sha256,),
-                        ).fetchone()
-                        if ready != (True,):
-                            raise ServiceGateClosedError(
-                                'service fail-closed: restore fence or pin reconciliation pending'
-                            )
+                        self._verify_restore_fence_pin_in_tx(cur)
                     yield conn, cur, message_scope, trip_scope
                 conn.commit()
             except BaseException as exc:
@@ -1247,8 +1311,7 @@ class PgV4TurnStore:
         root_uuids = _coerce_all_root_uuids(root_ids)
         root_strs = frozenset(str(u) for u in root_uuids)
         if redact_tokens:
-            with self._meta_lock:
-                self._redact_tokens_by_scope.setdefault(message_scope, set()).update(redact_tokens)
+            self._record_redact_tokens(message_scope, redact_tokens)
 
         def _insert_revoked_batches(
             cur: psycopg.Cursor[Any],
@@ -1320,8 +1383,7 @@ class PgV4TurnStore:
 
         plan = split_result.revocation_plan
         if plan.redact_tokens:
-            with self._meta_lock:
-                self._redact_tokens_by_scope.setdefault(message_scope, set()).update(plan.redact_tokens)
+            self._record_redact_tokens(message_scope, plan.redact_tokens)
 
         # Normalize all denied_root_ids to canonical PG UUID strings so Case #11 boundary assessment
         # matches coerced UUIDs recorded in _dispatched_ledger and cj_v4_revoked_root.root_id!
@@ -1587,6 +1649,18 @@ class PgV4TurnStore:
             if not _V4_TOKEN_128_RE.fullmatch(val):
                 raise ValueError(f'focus_refs.{key} must be an opaque token matching ^[A-Za-z0-9][A-Za-z0-9_.:-]{{0,127}}$')
 
+    def _record_redact_tokens(self, message_scope: str, tokens: Iterable[str]) -> None:
+        with self._meta_lock:
+            existing = self._redact_tokens_by_scope.get(message_scope)
+            if existing is None:
+                while len(self._redact_tokens_by_scope) >= self._max_redact_scopes:
+                    self._redact_tokens_by_scope.popitem(last=False)
+                existing = set()
+                self._redact_tokens_by_scope[message_scope] = existing
+            else:
+                self._redact_tokens_by_scope.move_to_end(message_scope)
+            existing.update(tokens)
+
     def _get_or_init_overlay(
         self,
         trip_scope: str,
@@ -1599,12 +1673,16 @@ class PgV4TurnStore:
         with self._meta_lock:
             ov = self._overlays.get(key)
             if ov is None:
+                while len(self._overlays) >= self._max_overlay_entries:
+                    self._overlays.popitem(last=False)
                 ov = _TurnProcessOverlay(
                     accepted_mono_ms=self._mono_ms() if accepted_mono_ms is None else accepted_mono_ms,
                     client_sent_mono_ms=client_sent_mono_ms,
                     segments={},
                 )
                 self._overlays[key] = ov
+            else:
+                self._overlays.move_to_end(key)
             return ov
 
     def _build_timing_from_db(

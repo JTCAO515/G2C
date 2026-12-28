@@ -161,9 +161,10 @@ def _retention_dataset():
             expired_submitted,
         ),
     ]
+    consent_changed_at = NOW - timedelta(days=45)
     consent_state = {
-        fresh_scope: ("granted", "v2026.12"),
-        expired_scope: ("granted", "v2026.12"),
+        fresh_scope: ("granted", "v2026.12", consent_changed_at),
+        expired_scope: ("granted", "v2026.12", consent_changed_at),
     }
     trace_rows = {
         (fresh_scope, "run-fresh-1"): [
@@ -193,16 +194,20 @@ def _make_fb_handler(rows, consent_state, trace_rows):
         if "from public.cj_feedback_action" in low and "sha256" in low:
             assert "case when" in low and "then f.original_input end" in low
             if "left join lateral" in low:
-                cutoff, fid = params[0], params[1]
+                req_ver, cutoff, _v2, _v3, fid = params
                 out = []
                 for scope, aid, orig, sref, sub in rows:
                     if ops_feedback_socket.feedback_id_for(scope, aid) == fid:
                         entry = consent_state.get(scope)
-                        granted = bool(entry and entry[0] == "granted")
-                        out.append((scope, aid, orig if (granted and sub > cutoff) else None, sref, sub, granted, entry[1] if granted else None))
+                        changed_at = entry[2] if (entry and len(entry) >= 3) else None
+                        granted = bool(
+                            entry and entry[0] == "granted" and entry[1] == req_ver
+                            and changed_at is not None and sub >= changed_at
+                        )
+                        out.append((scope, aid, orig if (granted and sub > cutoff) else None, sref, sub, granted, entry[1] if granted else None, changed_at))
                 return out
             fid = params[0]
-            return [(scope, aid, None, sref, sub, False, None) for scope, aid, _orig, sref, sub in rows if ops_feedback_socket.feedback_id_for(scope, aid) == fid]
+            return [(scope, aid, None, sref, sub, False, None, None) for scope, aid, _orig, sref, sub in rows if ops_feedback_socket.feedback_id_for(scope, aid) == fid]
         if "from public.cj_feedback_action" in low:
             assert "case when" in low and "then f.original_input end" in low
             if "f.submitted_at <= %s" in low:
@@ -212,18 +217,23 @@ def _make_fb_handler(rows, consent_state, trace_rows):
                     matched.sort(key=lambda r: r[4])
                 return [(scope, aid, None, sref, sub, False, None) for scope, aid, _orig, sref, sub in matched[:300]]
             if "left join lateral" in low:
-                cutoff, limit = params[0], params[1]
+                req_ver, cutoff = params[0], params[1]
+                limit = params[-1]
                 out = []
                 for scope, aid, orig, sref, sub in sorted(rows, key=lambda r: r[4], reverse=True):
                     entry = consent_state.get(scope)
-                    granted = bool(entry and entry[0] == "granted")
-                    if "and c.state = 'granted'" in low and not granted:
+                    changed_at = entry[2] if (entry and len(entry) >= 3) else None
+                    granted = bool(
+                        entry and entry[0] == "granted" and entry[1] == req_ver
+                        and changed_at is not None and sub >= changed_at
+                    )
+                    if "and (c.state = 'granted'" in low and not granted:
                         continue
-                    if "coalesce(c.state = 'granted', false) = false" in low and granted:
+                    if "and not coalesce(c.state = 'granted'" in low and granted:
                         continue
-                    out.append((scope, aid, orig if (granted and sub > cutoff) else None, sref, sub, granted, entry[1] if granted else None))
+                    out.append((scope, aid, orig if (granted and sub > cutoff) else None, sref, sub, granted, entry[1] if granted else None, changed_at))
                 return out[:limit]
-            return [(scope, aid, None, sref, sub, False, None) for scope, aid, _orig, sref, sub in sorted(rows, key=lambda r: r[4], reverse=True)[:300]]
+            return [(scope, aid, None, sref, sub, False, None, None) for scope, aid, _orig, sref, sub in sorted(rows, key=lambda r: r[4], reverse=True)[:300]]
         if "from public.cj_lio_chat_review_consent" in low:
             entry = consent_state.get(params[0])
             return [entry] if entry else []
@@ -260,6 +270,7 @@ def test_p0_30_day_retention_expiry_refusal_cleanup_and_policy_guards():
     cleaned_refs: list[tuple[str, ...]] = []
     reader = ops_feedback_socket.OpsFeedbackReader(
         lambda: _FakeConn(_make_fb_handler(rows, consent_state, trace_rows)),
+        required_consent_version="v2026.12",
         clock=lambda: NOW,
         on_expired=lambda refs: cleaned_refs.append(refs),
     )
@@ -393,6 +404,7 @@ def test_p0_fictionalized_export_fail_closed_matrix():
     acct_digest = ops_feedback_socket.account_digest(rows[0][0])
     reader = ops_feedback_socket.OpsFeedbackReader(
         lambda: _FakeConn(_make_fb_handler(rows, consent_state, trace_rows)),
+        required_consent_version="v2026.12",
         clock=lambda: NOW,
     )
 
@@ -868,6 +880,7 @@ def test_r2_p1_daily_questions_rbac_and_audit():
     calls: list[str] = []
     reader = ops_feedback_socket.OpsFeedbackReader(
         lambda: _FakeConn(_make_fb_handler(rows, consent_state, trace_rows)),
+        required_consent_version="v2026.12",
         clock=lambda: NOW,
     )
 
@@ -929,22 +942,24 @@ def test_r2_p1_cleanup_expired_past_300_fresh_and_consent_consistency():
     # 305 fresh rows + 2 expired rows (31d and 40d old): old DESC LIMIT 300 would miss both!
     rows = []
     consent_state = {}
+    consent_changed_at = NOW - timedelta(days=45)
     for i in range(305):
         sc = f"local:https://local.g2c.invalid:m4-synthetic-demo-fresh-{i:04d}"
         rows.append((sc, f"fresh-{i}", b'{"problem":"recent","expectation":""}', None, NOW - timedelta(days=1, minutes=i)))
-        consent_state[sc] = ("granted", "v2026.12")
+        consent_state[sc] = ("granted", "v2026.12", consent_changed_at)
     exp_old_sc = "local:https://local.g2c.invalid:m4-synthetic-demo-exp-oldest"
     exp_mid_sc = "local:https://local.g2c.invalid:m4-synthetic-demo-exp-middle"
     rows.append((exp_mid_sc, "exp-mid", b'{"problem":"EXPIRED_MID","expectation":""}', None, NOW - timedelta(days=31)))
     rows.append((exp_old_sc, "exp-old", b'{"problem":"EXPIRED_OLD","expectation":""}', None, NOW - timedelta(days=40)))
-    consent_state[exp_mid_sc] = ("granted", "v2026.12")
-    consent_state[exp_old_sc] = ("granted", "v2026.12")
+    consent_state[exp_mid_sc] = ("granted", "v2026.12", consent_changed_at)
+    consent_state[exp_old_sc] = ("granted", "v2026.12", consent_changed_at)
     fid_mid = ops_feedback_socket.feedback_id_for(exp_mid_sc, "exp-mid")
     fid_old = ops_feedback_socket.feedback_id_for(exp_old_sc, "exp-old")
 
     invoked: list[tuple[str, ...]] = []
     reader = ops_feedback_socket.OpsFeedbackReader(
         lambda: _FakeConn(_make_fb_handler(rows, consent_state, {})),
+        required_consent_version="v2026.12",
         clock=lambda: NOW,
         on_expired=lambda refs: invoked.append(refs),
     )
@@ -959,6 +974,7 @@ def test_r2_p1_cleanup_expired_past_300_fresh_and_consent_consistency():
     fid_exp = ops_feedback_socket.feedback_id_for(c_rows[1][0], c_rows[1][1])
     c_reader = ops_feedback_socket.OpsFeedbackReader(
         lambda: _FakeConn(_make_fb_handler(c_rows, c_state, c_traces)),
+        required_consent_version="v2026.12",
         clock=lambda: NOW,
     )
     consented_res = c_reader.list_items("u-admin", consent="consented", category="all", limit=50)
