@@ -48,7 +48,12 @@ public struct LioV4TurnMetrics: Equatable, Sendable {
         self.sentMonoMs = sentMonoMs
     }
 
-    public mutating func recordAppliedEvent(_ event: LioV4TurnWireEvent, atMonoMs nowMonoMs: Double) {
+    public mutating func recordAppliedEvent(
+        _ event: LioV4TurnWireEvent,
+        atMonoMs nowMonoMs: Double,
+        isVisibleSurface: Bool = true,
+        batchComplete: Bool = true
+    ) {
         let elapsed = max(0.0, nowMonoMs - sentMonoMs)
 
         if event.tombstone {
@@ -68,7 +73,9 @@ public struct LioV4TurnMetrics: Equatable, Sendable {
             return
 
         case .verifiedBlock, .proposal:
-            guard Self.isGenuinelyUsefulContentEvent(event) else { return }
+            guard isVisibleSurface,
+                  batchComplete,
+                  Self.isGenuinelyUsefulContentEvent(event) else { return }
             if event.eventType == .verifiedBlock {
                 verifiedBlockCount += 1
             }
@@ -76,7 +83,7 @@ public struct LioV4TurnMetrics: Equatable, Sendable {
                 tUsefulMs = elapsed
                 firstUsefulSeq = event.seq
             }
-            if tTextMs == nil {
+            if tTextMs == nil && Self.hasReadableProse(event) {
                 tTextMs = elapsed
             }
 
@@ -84,7 +91,8 @@ public struct LioV4TurnMetrics: Equatable, Sendable {
             if event.redacted {
                 redactedReceiptCount += 1
             }
-            guard Self.isAuthoritativeSavedReceipt(event) else { return }
+            guard isVisibleSurface,
+                  Self.isAuthoritativeSavedReceipt(event) else { return }
             if tSaveMs == nil {
                 tSaveMs = elapsed
             }
@@ -95,23 +103,127 @@ public struct LioV4TurnMetrics: Equatable, Sendable {
         }
     }
 
-    /// Returns true ONLY when an event carries verified, non-skeleton, non-clarification, non-help, non-empty content.
+    private static let nonUsefulKinds: Set<String> = [
+        "status", "skeleton", "clarify", "clarification", "help", "emergency",
+        "thinking", "metadata", "meta", "placeholder", "loading", "tool_action_strip",
+    ]
+
+    private static let proseKeys: [String] = [
+        "text", "content", "body_markdown", "markdown", "body", "summary", "answer", "message",
+    ]
+
+    private static let displayKeys: [String] = [
+        "text", "content", "body_markdown", "markdown", "body", "summary", "answer", "message",
+        "title", "headline", "name", "name_zh", "name_en", "venue_name", "place_name", "city_name",
+        "label", "description", "subtitle",
+    ]
+
+    private static func isNonEmptyString(_ value: LioV4JSONValue?) -> Bool {
+        guard case .string(let text)? = value else { return false }
+        return !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    private static func isDisqualifiedPayload(_ payload: [String: LioV4JSONValue]) -> Bool {
+        if payload["skeleton"]?.boolValue == true { return true }
+        if payload["verified"]?.boolValue == false { return true }
+        if payload["provenance_complete"]?.boolValue == false { return true }
+        if payload["plan_verified"]?.boolValue == false { return true }
+        if payload["partial_plan"]?.boolValue == true { return true }
+        if payload["batch_complete"]?.boolValue == false { return true }
+        if payload["hidden"]?.boolValue == true { return true }
+        if payload["visible"]?.boolValue == false { return true }
+        if payload["surface_visible"]?.boolValue == false { return true }
+        if payload["background"]?.boolValue == true { return true }
+        if payload["expired"]?.boolValue == true { return true }
+        if payload["asset_invalid"]?.boolValue == true { return true }
+        if payload["action"]?.stringValue?.lowercased() == "reselect_required" { return true }
+        for kindKey in ["kind", "ui_kind", "block_kind"] {
+            if let kind = payload[kindKey]?.stringValue?.lowercased(),
+               nonUsefulKinds.contains(kind) {
+                return true
+            }
+        }
+        return false
+    }
+
+    private static func hasReadableDisplayField(in object: [String: LioV4JSONValue]) -> Bool {
+        if isDisqualifiedPayload(object) { return false }
+        if let blockType = object["type"]?.stringValue?.lowercased(),
+           ["tool_action_strip", "skeleton", "clarify", "help", "metadata", "meta", "buttons"].contains(blockType) {
+            return false
+        }
+        for key in displayKeys {
+            if isNonEmptyString(object[key]) { return true }
+        }
+        if case .array(let runs)? = object["runs"] {
+            for run in runs {
+                if case .object(let runObj) = run, isNonEmptyString(runObj["text"]) {
+                    return true
+                }
+            }
+        }
+        if case .array(let nested)? = object["stops"], hasReadableArrayElement(nested) { return true }
+        if case .array(let nested)? = object["items"], hasReadableArrayElement(nested) { return true }
+        if case .array(let nested)? = object["days"], hasReadableArrayElement(nested) { return true }
+        return false
+    }
+
+    private static func hasReadableArrayElement(_ array: [LioV4JSONValue]) -> Bool {
+        for element in array {
+            switch element {
+            case .string(let s) where !s.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty:
+                return true
+            case .object(let obj) where hasReadableDisplayField(in: obj):
+                return true
+            default:
+                continue
+            }
+        }
+        return false
+    }
+
+    /// Returns true when the event carries actual non-empty readable prose text (distinct from metadata or pure cards).
+    public static func hasReadableProse(_ event: LioV4TurnWireEvent) -> Bool {
+        guard !event.tombstone,
+              event.eventType == .verifiedBlock || event.eventType == .proposal,
+              let payload = event.payload,
+              !payload.isEmpty,
+              !isDisqualifiedPayload(payload) else {
+            return false
+        }
+        for key in proseKeys {
+            if isNonEmptyString(payload[key]) { return true }
+        }
+        if case .array(let blocks)? = payload["blocks"] {
+            for blk in blocks {
+                guard case .object(let obj) = blk, !isDisqualifiedPayload(obj) else { continue }
+                let blockType = obj["type"]?.stringValue?.lowercased()
+                if blockType == "prose" || blockType == "text" {
+                    if isNonEmptyString(obj["text"]) || isNonEmptyString(obj["body"]) { return true }
+                    if case .array(let runs)? = obj["runs"] {
+                        for run in runs {
+                            if case .object(let runObj) = run, isNonEmptyString(runObj["text"]) {
+                                return true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return false
+    }
+
+    /// Returns true ONLY when an event carries verified, visible, non-skeleton, non-clarification, non-help,
+    /// positive readable text or valid structured readable content (P07 / R05: bare `block_id`/metadata NEVER counts!).
     public static func isGenuinelyUsefulContentEvent(_ event: LioV4TurnWireEvent) -> Bool {
         guard !event.tombstone,
               event.eventType == .verifiedBlock || event.eventType == .proposal,
               let payload = event.payload,
-              !payload.isEmpty else {
+              !payload.isEmpty,
+              !isDisqualifiedPayload(payload) else {
             return false
         }
-        if payload["skeleton"]?.boolValue == true { return false }
-        if payload["verified"]?.boolValue == false { return false }
-        if payload["provenance_complete"]?.boolValue == false { return false }
-        if let kind = payload["kind"]?.stringValue?.lowercased(),
-           ["status", "skeleton", "clarify", "clarification", "help", "emergency", "thinking"].contains(kind) {
-            return false
-        }
-        // P1-5: Reject empty/whitespace-only or null `text`/`content` regardless of extra metadata keys
-        // (e.g. `{"block_id": "b1", "verified": true, "text": "   "}` MUST NOT pollute `T_useful` / `T_text`).
+        // P1-5: Explicitly present empty/whitespace/null `text` or `content` disqualifies the block.
         if let textVal = payload["text"] {
             switch textVal {
             case .null:
@@ -132,7 +244,29 @@ public struct LioV4TurnMetrics: Equatable, Sendable {
                 break
             }
         }
-        return true
+        if hasReadableProse(event) {
+            return true
+        }
+        // Structured readable content (AnswerBlock v2 cards/blocks, verified plan items/stops/days/panels/proposals).
+        let structuredArrayKeys = ["blocks", "cards", "places", "stops", "days", "items", "compare_panels", "sections"]
+        for key in structuredArrayKeys {
+            if case .array(let arr)? = payload[key], hasReadableArrayElement(arr) {
+                return true
+            }
+        }
+        let structuredObjectKeys = ["proposal", "draft", "share_card", "offline_card", "card"]
+        for key in structuredObjectKeys {
+            if case .object(let obj)? = payload[key], hasReadableDisplayField(in: obj) {
+                return true
+            }
+        }
+        // Proposal events with explicit venue/title + readable details (excluding metadata-only keys).
+        if event.eventType == .proposal {
+            for key in ["venue_name", "venueName", "title", "headline", "localDateLabel"] {
+                if isNonEmptyString(payload[key]) { return true }
+            }
+        }
+        return false
     }
 
     public static func isAuthoritativeSavedReceipt(_ event: LioV4TurnWireEvent) -> Bool {
@@ -156,17 +290,23 @@ public struct LioV4CursorIngestResult: Equatable, Sendable {
     public let overwrittenEvents: [LioV4TurnWireEvent]
     public let wasDuplicate: Bool
     public let wasBufferedOutOfOrder: Bool
+    public let wasConflict: Bool
+    public let wasResurrectionBlocked: Bool
 
     public init(
         newlyApplied: [LioV4TurnWireEvent] = [],
         overwrittenEvents: [LioV4TurnWireEvent] = [],
         wasDuplicate: Bool = false,
-        wasBufferedOutOfOrder: Bool = false
+        wasBufferedOutOfOrder: Bool = false,
+        wasConflict: Bool = false,
+        wasResurrectionBlocked: Bool = false
     ) {
         self.newlyApplied = newlyApplied
         self.overwrittenEvents = overwrittenEvents
         self.wasDuplicate = wasDuplicate
         self.wasBufferedOutOfOrder = wasBufferedOutOfOrder
+        self.wasConflict = wasConflict
+        self.wasResurrectionBlocked = wasResurrectionBlocked
     }
 }
 
@@ -177,6 +317,16 @@ public struct LioV4SnapshotReconcileResult: Equatable, Sendable {
     /// Brand-new sequence events added by the snapshot (never previously applied).
     public let snapshotNewlyAppliedEvents: [LioV4TurnWireEvent]
     public let preWindowFailClosedTriggered: Bool
+    /// True when the snapshot carried a lower or regressed `memoryEpoch` and was dropped (P01).
+    public let staleEpochRejected: Bool
+    /// True when the snapshot had an unaccounted internal or tail sequence gap (e.g. `[1, 3]`, P05).
+    public let hasInternalGap: Bool
+    /// Specific missing sequence numbers detected inside the snapshot window.
+    public let missingSeqs: [Int]
+    /// True when a same-seq payload conflict or tombstone resurrection attempt was blocked fail-closed (R03 / R04).
+    public let hasSequenceConflict: Bool
+    /// True when the caller MUST re-sync / re-pull from `resumeAfterSeq` instead of trusting completeness.
+    public let needsResync: Bool
 
     public var snapshotAppliedOrUpdated: [LioV4TurnWireEvent] {
         snapshotOverwrittenEvents + snapshotNewlyAppliedEvents
@@ -186,23 +336,34 @@ public struct LioV4SnapshotReconcileResult: Equatable, Sendable {
         reconciledPreWindowEvents: [LioV4TurnWireEvent],
         snapshotOverwrittenEvents: [LioV4TurnWireEvent],
         snapshotNewlyAppliedEvents: [LioV4TurnWireEvent],
-        preWindowFailClosedTriggered: Bool
+        preWindowFailClosedTriggered: Bool,
+        staleEpochRejected: Bool = false,
+        hasInternalGap: Bool = false,
+        missingSeqs: [Int] = [],
+        hasSequenceConflict: Bool = false,
+        needsResync: Bool = false
     ) {
         self.reconciledPreWindowEvents = reconciledPreWindowEvents
         self.snapshotOverwrittenEvents = snapshotOverwrittenEvents
         self.snapshotNewlyAppliedEvents = snapshotNewlyAppliedEvents
         self.preWindowFailClosedTriggered = preWindowFailClosedTriggered
+        self.staleEpochRejected = staleEpochRejected
+        self.hasInternalGap = hasInternalGap
+        self.missingSeqs = missingSeqs
+        self.hasSequenceConflict = hasSequenceConflict
+        self.needsResync = needsResync
     }
 }
 
 /// Strict ordered SSE v2 cursor reconciler implementing every Build 109 hardening rule:
-/// 1. Explicitly preserves `lastKnownMemoryEpoch: Int?` from turn creation (`nil` distinct from `0`).
-/// 2. `prepareForReconnect()` clears out-of-order `_buffered` events before reconnecting.
-/// 3. `ingest()` ALWAYS applies `tombstone: true` or `redacted: true` in-place even when
-///    `seq <= lastAppliedSeq` or already buffered (never drops server revocations as duplicates!).
-/// 4. `applyAuthorizedSnapshot()` on `410 Gone` clears `_buffered`, checks `minSnapSeq > 1` with
-///    `lastKnownMemoryEpoch == nil || snap.memoryEpoch != lastKnownMemoryEpoch` to fail-closed tombstone
-///    all pre-window non-receipt events and redact pre-window `receipt` display fields while keeping `SAVED`.
+/// 1. Strictly monotonic `lastKnownMemoryEpoch: Int?` (`nil` distinct from `0`): late snapshots with a lower
+///    or regressed `memoryEpoch` are rejected outright and NEVER regress epoch or resurrect tombstones (P01 / R03).
+/// 2. Strict one-way privacy restriction lattice per `seq` (`normal < redacted < tombstone`): once tombstoned,
+///    a slot can NEVER be restored to plaintext — even by a same-epoch snapshot or replayed event (P01 / R03).
+/// 3. Contiguous-prefix cursor advancement: snapshots with internal gaps like `[1, 3]` advance ONLY across
+///    the contiguous covered prefix (`1`) and mark `needsResync = true` with `missingSeqs = [2]` (P05 / R04).
+/// 4. Same-seq conflicting content fails closed without overwriting or re-triggering write/receipt actions (R04).
+/// 5. `prepareForReconnect()` clears out-of-order `_buffered` events before reconnecting.
 public struct LioV4CursorReconciler: Equatable, Sendable {
     public let turnId: String
     public private(set) var lastKnownMemoryEpoch: Int?
@@ -210,10 +371,16 @@ public struct LioV4CursorReconciler: Equatable, Sendable {
     public private(set) var appliedEvents: [LioV4TurnWireEvent] = []
     private var appliedIndexBySeq: [Int: Int] = [:]
     private var buffered: [Int: LioV4TurnWireEvent] = [:]
+    private var tombstonedSeqs: Set<Int> = []
+    private var redactedSeqs: Set<Int> = []
     public private(set) var terminalReached: Bool = false
     public private(set) var duplicateCount: Int = 0
     public private(set) var outOfOrderCount: Int = 0
     public private(set) var revocationOverwriteCount: Int = 0
+    public private(set) var staleEpochRejectedCount: Int = 0
+    public private(set) var sequenceConflictCount: Int = 0
+    public private(set) var needsResync: Bool = false
+    public private(set) var missingGapSeqs: [Int] = []
 
     public init(turnId: String, initialMemoryEpoch: Int?) {
         self.turnId = turnId
@@ -232,6 +399,32 @@ public struct LioV4CursorReconciler: Equatable, Sendable {
         buffered.keys.sorted()
     }
 
+    private static func restrictionRank(_ event: LioV4TurnWireEvent) -> Int {
+        if event.tombstone { return 2 }
+        if event.redacted { return 1 }
+        return 0
+    }
+
+    private static func isEpochRegression(current: Int?, incoming: Int?) -> Bool {
+        guard let cur = current else {
+            return false
+        }
+        guard let inc = incoming else {
+            // An initialized epoch (>= 0) can NEVER regress back to unobserved `nil`.
+            return true
+        }
+        return inc < cur
+    }
+
+    private mutating func recordRestriction(_ event: LioV4TurnWireEvent) {
+        if event.tombstone {
+            tombstonedSeqs.insert(event.seq)
+            redactedSeqs.remove(event.seq)
+        } else if event.redacted {
+            redactedSeqs.insert(event.seq)
+        }
+    }
+
     /// MUST be called before every SSE reconnect attempt to prevent stale pre-disconnect
     /// out-of-order frames from leaking across re-authorization boundaries.
     public mutating func prepareForReconnect() {
@@ -243,27 +436,84 @@ public struct LioV4CursorReconciler: Equatable, Sendable {
             return LioV4CursorIngestResult()
         }
 
-        // Cross-platform pitfall #2 + P1-5:
-        // - Already applied (`appliedIndexBySeq`): overwrite in-place AND emit via `overwrittenEvents` immediately!
-        // - Already buffered (`buffered`): overwrite in-place WITHOUT emitting early out-of-order so it is
-        //   delivered strictly once when the sequence gap closes (zero out-of-order double-delivery!).
-        if event.tombstone || event.redacted {
-            if let existingIdx = appliedIndexBySeq[event.seq] {
+        let incomingRank = Self.restrictionRank(event)
+
+        // Already-applied `seq`: strictly enforce one-way restriction lattice + conflict fail-closed!
+        if let existingIdx = appliedIndexBySeq[event.seq] {
+            let existing = appliedEvents[existingIdx]
+            let existingRank = max(
+                Self.restrictionRank(existing),
+                tombstonedSeqs.contains(event.seq) ? 2 : (redactedSeqs.contains(event.seq) ? 1 : 0)
+            )
+            if incomingRank > existingRank {
                 appliedEvents[existingIdx] = event
+                recordRestriction(event)
                 revocationOverwriteCount += 1
                 if event.eventType.isTerminal {
                     terminalReached = true
                 }
                 return LioV4CursorIngestResult(overwrittenEvents: [event])
             }
-            if buffered[event.seq] != nil {
+            if incomingRank < existingRank {
+                sequenceConflictCount += 1
+                needsResync = true
+                return LioV4CursorIngestResult(wasConflict: true, wasResurrectionBlocked: true)
+            }
+            if existing == event {
+                duplicateCount += 1
+                return LioV4CursorIngestResult(wasDuplicate: true)
+            }
+            // Same seq + same restriction level + different content/type -> fail-closed conflict (never last-writer-wins)!
+            sequenceConflictCount += 1
+            needsResync = true
+            return LioV4CursorIngestResult(wasConflict: true)
+        }
+
+        // Already-buffered out-of-order `seq`: enforce same one-way lattice & conflict detection!
+        if let existingBuf = buffered[event.seq] {
+            let existingRank = max(
+                Self.restrictionRank(existingBuf),
+                tombstonedSeqs.contains(event.seq) ? 2 : (redactedSeqs.contains(event.seq) ? 1 : 0)
+            )
+            if incomingRank > existingRank {
                 buffered[event.seq] = event
+                recordRestriction(event)
                 revocationOverwriteCount += 1
                 return LioV4CursorIngestResult(wasBufferedOutOfOrder: true)
             }
+            if incomingRank < existingRank {
+                sequenceConflictCount += 1
+                needsResync = true
+                return LioV4CursorIngestResult(wasConflict: true, wasResurrectionBlocked: true)
+            }
+            if existingBuf == event {
+                duplicateCount += 1
+                return LioV4CursorIngestResult(wasDuplicate: true)
+            }
+            sequenceConflictCount += 1
+            needsResync = true
+            return LioV4CursorIngestResult(wasConflict: true)
         }
 
-        if event.seq <= lastAppliedSeq || buffered[event.seq] != nil {
+        // Reject resurrection of any previously tombstoned or redacted seq even if unseen in current arrays.
+        if tombstonedSeqs.contains(event.seq) && incomingRank < 2 {
+            sequenceConflictCount += 1
+            needsResync = true
+            return LioV4CursorIngestResult(wasConflict: true, wasResurrectionBlocked: true)
+        }
+        if redactedSeqs.contains(event.seq) && incomingRank < 1 {
+            sequenceConflictCount += 1
+            needsResync = true
+            return LioV4CursorIngestResult(wasConflict: true, wasResurrectionBlocked: true)
+        }
+
+        // Single terminal constraint: ignore new trailing events after terminal end/stop.
+        if terminalReached {
+            duplicateCount += 1
+            return LioV4CursorIngestResult(wasDuplicate: true)
+        }
+
+        if event.seq <= lastAppliedSeq {
             duplicateCount += 1
             return LioV4CursorIngestResult(wasDuplicate: true)
         }
@@ -271,6 +521,7 @@ public struct LioV4CursorReconciler: Equatable, Sendable {
         if event.seq > lastAppliedSeq + 1 {
             outOfOrderCount += 1
             buffered[event.seq] = event
+            recordRestriction(event)
             return LioV4CursorIngestResult(wasBufferedOutOfOrder: true)
         }
 
@@ -279,22 +530,25 @@ public struct LioV4CursorReconciler: Equatable, Sendable {
         var newlyApplied: [LioV4TurnWireEvent] = []
         while let next = buffered.removeValue(forKey: lastAppliedSeq + 1) {
             if terminalReached {
-                // Single terminal event invariant: ignore anything after end/stop.
+                buffered.removeAll()
                 break
             }
             let idx = appliedEvents.count
             appliedEvents.append(next)
             appliedIndexBySeq[next.seq] = idx
+            recordRestriction(next)
             lastAppliedSeq = next.seq
             newlyApplied.append(next)
             if next.eventType.isTerminal {
                 terminalReached = true
+                buffered.removeAll()
+                break
             }
         }
         return LioV4CursorIngestResult(newlyApplied: newlyApplied)
     }
 
-    /// Reconciles a `GET /v2/turns/{turn_id}/snapshot` response after `410 Gone`.
+    /// Reconciles a `GET /v2/turns/{turn_id}/snapshot` response after `410 Gone` or resync.
     public mutating func applyAuthorizedSnapshot(_ snapshot: LioV4TurnSnapshotResponse) -> LioV4SnapshotReconcileResult {
         guard snapshot.turnId == turnId else {
             return LioV4SnapshotReconcileResult(
@@ -305,61 +559,208 @@ public struct LioV4CursorReconciler: Equatable, Sendable {
             )
         }
 
-        // Always clear out-of-order buffer on snapshot reconciliation.
+        // 1. Strict monotonic `memory_epoch` gate (P01 / R03): drop late snapshots from older epochs completely!
+        if Self.isEpochRegression(current: lastKnownMemoryEpoch, incoming: snapshot.memoryEpoch) {
+            staleEpochRejectedCount += 1
+            return LioV4SnapshotReconcileResult(
+                reconciledPreWindowEvents: [],
+                snapshotOverwrittenEvents: [],
+                snapshotNewlyAppliedEvents: [],
+                preWindowFailClosedTriggered: false,
+                staleEpochRejected: true
+            )
+        }
+
+        // Always clear out-of-order buffer on accepted snapshot reconciliation.
         buffered.removeAll()
 
-        let sortedSnapshotEvents = snapshot.events.sorted { $0.seq < $1.seq }
-        let minSnapSeq = sortedSnapshotEvents.first?.seq ?? (snapshot.lastSeq + 1)
+        // 2. Validate snapshot event turn IDs and deduplicate / detect intra-snapshot same-seq conflicts!
+        for ev in snapshot.events {
+            if !ev.turnId.isEmpty && ev.turnId != turnId {
+                sequenceConflictCount += 1
+                needsResync = true
+                return LioV4SnapshotReconcileResult(
+                    reconciledPreWindowEvents: [],
+                    snapshotOverwrittenEvents: [],
+                    snapshotNewlyAppliedEvents: [],
+                    preWindowFailClosedTriggered: false,
+                    hasSequenceConflict: true,
+                    needsResync: true
+                )
+            }
+        }
+
+        let rawSorted = snapshot.events.sorted { $0.seq < $1.seq }
+        var dedupedSorted: [LioV4TurnWireEvent] = []
+        var hasSequenceConflict = false
+        for ev in rawSorted {
+            if let last = dedupedSorted.last, last.seq == ev.seq {
+                if last == ev {
+                    continue
+                }
+                // Conflicting duplicate seq inside the same snapshot -> fail closed!
+                hasSequenceConflict = true
+                sequenceConflictCount += 1
+                needsResync = true
+                return LioV4SnapshotReconcileResult(
+                    reconciledPreWindowEvents: [],
+                    snapshotOverwrittenEvents: [],
+                    snapshotNewlyAppliedEvents: [],
+                    preWindowFailClosedTriggered: false,
+                    hasSequenceConflict: true,
+                    needsResync: true
+                )
+            }
+            dedupedSorted.append(ev)
+        }
+
+        // 3. Pre-window fail-closed check (410 retention window truncation with unknown or drifted epoch).
+        let windowStart: Int
+        if let explicitFloor = snapshot.minRetainedSeq, explicitFloor >= 1 {
+            windowStart = explicitFloor
+        } else if let firstSeq = dedupedSorted.first?.seq {
+            windowStart = firstSeq
+        } else {
+            windowStart = lastAppliedSeq + 1
+        }
+
         let epochDriftedOrUnknown = (lastKnownMemoryEpoch == nil)
             || !LioV4Epoch.equal(snapshot.memoryEpoch, lastKnownMemoryEpoch)
 
         var reconciledPreWindow: [LioV4TurnWireEvent] = []
-        let triggerFailClosed = minSnapSeq > 1 && epochDriftedOrUnknown
+        let triggerFailClosed = windowStart > 1 && epochDriftedOrUnknown
 
         if triggerFailClosed {
             for idx in appliedEvents.indices {
                 let existing = appliedEvents[idx]
-                guard existing.seq < minSnapSeq else { continue }
+                guard existing.seq < windowStart else { continue }
                 if existing.eventType == .receipt && !existing.tombstone {
                     let redactedReceipt = existing.asRedactedCommittedReceipt()
                     appliedEvents[idx] = redactedReceipt
+                    recordRestriction(redactedReceipt)
                     reconciledPreWindow.append(redactedReceipt)
                     revocationOverwriteCount += 1
                 } else if !existing.tombstone {
                     let tomb = existing.asFailClosedTombstone()
                     appliedEvents[idx] = tomb
+                    recordRestriction(tomb)
                     reconciledPreWindow.append(tomb)
                     revocationOverwriteCount += 1
                 }
             }
         }
 
-        var overwrittenFromSnapshot: [LioV4TurnWireEvent] = []
-        var newlyAppliedFromSnapshot: [LioV4TurnWireEvent] = []
-        for ev in sortedSnapshotEvents {
-            if let existingIdx = appliedIndexBySeq[ev.seq] {
-                if appliedEvents[existingIdx] != ev {
-                    appliedEvents[existingIdx] = ev
-                    overwrittenFromSnapshot.append(ev)
-                    if ev.tombstone || ev.redacted {
-                        revocationOverwriteCount += 1
+        // 4. Contiguous-prefix verification (P05 / R04): NEVER advance past unaccounted internal/leading/tail gaps!
+        var contiguousEvents: [LioV4TurnWireEvent] = []
+        var missingSeqs: [Int] = []
+        var hasInternalGap = false
+
+        if dedupedSorted.isEmpty {
+            if snapshot.lastSeq > lastAppliedSeq {
+                hasInternalGap = true
+                let startGap = max(windowStart, lastAppliedSeq + 1)
+                if startGap <= snapshot.lastSeq {
+                    missingSeqs = Array(startGap...snapshot.lastSeq)
+                }
+            }
+        } else {
+            var expectedSeq = windowStart
+            if dedupedSorted[0].seq > expectedSeq {
+                // Explicit minRetainedSeq declared earlier than first delivered event -> missing leading gap!
+                hasInternalGap = true
+                missingSeqs = Array(expectedSeq..<dedupedSorted[0].seq)
+            } else {
+                for ev in dedupedSorted {
+                    if ev.seq == expectedSeq {
+                        contiguousEvents.append(ev)
+                        expectedSeq += 1
+                    } else if ev.seq > expectedSeq {
+                        hasInternalGap = true
+                        missingSeqs = Array(expectedSeq..<ev.seq)
+                        break
                     }
                 }
-            } else {
-                appliedEvents.append(ev)
-                newlyAppliedFromSnapshot.append(ev)
+                if !hasInternalGap && snapshot.lastSeq >= expectedSeq {
+                    hasInternalGap = true
+                    missingSeqs = Array(expectedSeq...snapshot.lastSeq)
+                }
             }
-            if ev.eventType.isTerminal {
-                terminalReached = true
+        }
+
+        // 5. Apply ONLY contiguousEvents under strict one-way restriction lattice + conflict fail-closed!
+        var overwrittenFromSnapshot: [LioV4TurnWireEvent] = []
+        var newlyAppliedFromSnapshot: [LioV4TurnWireEvent] = []
+        var maxSafeAppliedSeq = lastAppliedSeq
+
+        for ev in contiguousEvents {
+            let incomingRank = Self.restrictionRank(ev)
+            if let existingIdx = appliedIndexBySeq[ev.seq] {
+                let existing = appliedEvents[existingIdx]
+                let existingRank = max(
+                    Self.restrictionRank(existing),
+                    tombstonedSeqs.contains(ev.seq) ? 2 : (redactedSeqs.contains(ev.seq) ? 1 : 0)
+                )
+                if incomingRank > existingRank {
+                    appliedEvents[existingIdx] = ev
+                    recordRestriction(ev)
+                    overwrittenFromSnapshot.append(ev)
+                    revocationOverwriteCount += 1
+                    if ev.eventType.isTerminal {
+                        terminalReached = true
+                    }
+                } else if incomingRank < existingRank {
+                    // NEVER allow a snapshot (even same-epoch!) to resurrect a tombstone or un-redact a receipt!
+                    hasSequenceConflict = true
+                    sequenceConflictCount += 1
+                    break
+                } else if existing != ev {
+                    // Same seq + same restriction level + conflicting content -> fail closed!
+                    hasSequenceConflict = true
+                    sequenceConflictCount += 1
+                    break
+                }
+                maxSafeAppliedSeq = max(maxSafeAppliedSeq, ev.seq)
+            } else {
+                if terminalReached {
+                    break
+                }
+                if tombstonedSeqs.contains(ev.seq) && incomingRank < 2 {
+                    hasSequenceConflict = true
+                    sequenceConflictCount += 1
+                    break
+                }
+                if redactedSeqs.contains(ev.seq) && incomingRank < 1 {
+                    hasSequenceConflict = true
+                    sequenceConflictCount += 1
+                    break
+                }
+                appliedEvents.append(ev)
+                recordRestriction(ev)
+                newlyAppliedFromSnapshot.append(ev)
+                maxSafeAppliedSeq = max(maxSafeAppliedSeq, ev.seq)
+                if ev.eventType.isTerminal {
+                    terminalReached = true
+                }
             }
         }
 
         // Keep strictly sorted by seq and rebuild index map.
         appliedEvents.sort { $0.seq < $1.seq }
         appliedIndexBySeq = Dictionary(uniqueKeysWithValues: appliedEvents.enumerated().map { ($1.seq, $0) })
-        lastAppliedSeq = max(lastAppliedSeq, snapshot.lastSeq, appliedEvents.last?.seq ?? 0)
-        lastKnownMemoryEpoch = snapshot.memoryEpoch
-        if snapshot.status == .completed || snapshot.status == .stopped {
+
+        // P05: Advance cursor ONLY across the verified contiguous prefix (NEVER jump over gap #2 to `snapshot.lastSeq`!).
+        lastAppliedSeq = max(lastAppliedSeq, maxSafeAppliedSeq)
+
+        // Monotonic epoch update (never regress `Int` -> `nil` or `cur` -> lower).
+        if let snapEpoch = snapshot.memoryEpoch {
+            lastKnownMemoryEpoch = lastKnownMemoryEpoch.map { max($0, snapEpoch) } ?? snapEpoch
+        }
+
+        let resyncRequired = hasInternalGap || hasSequenceConflict
+        needsResync = resyncRequired
+        missingGapSeqs = missingSeqs
+
+        if !resyncRequired && (snapshot.status == .completed || snapshot.status == .stopped) && lastAppliedSeq >= snapshot.lastSeq {
             terminalReached = true
         }
 
@@ -367,7 +768,12 @@ public struct LioV4CursorReconciler: Equatable, Sendable {
             reconciledPreWindowEvents: reconciledPreWindow,
             snapshotOverwrittenEvents: overwrittenFromSnapshot,
             snapshotNewlyAppliedEvents: newlyAppliedFromSnapshot,
-            preWindowFailClosedTriggered: triggerFailClosed
+            preWindowFailClosedTriggered: triggerFailClosed,
+            staleEpochRejected: false,
+            hasInternalGap: hasInternalGap,
+            missingSeqs: missingSeqs,
+            hasSequenceConflict: hasSequenceConflict,
+            needsResync: resyncRequired
         )
     }
 }

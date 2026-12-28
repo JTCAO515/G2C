@@ -26,8 +26,6 @@ const AUTHORITATIVE_RECEIPT_KEYS = Object.freeze([
   'journey_version',
   'basis_id',
   'committed_at',
-  'display_redacted',
-  'display_summary',
 ]);
 
 export class SseContractError extends Error {
@@ -190,18 +188,72 @@ export class SseFrameParser {
 }
 
 // ---------------------------------------------------------------------------
-// Strict Monotonic Sequence Reconciler (exact parity with lio_v4_turns.py)
+// Strict Monotonic Sequence Reconciler (exact parity with lio_v4_turns.py & Swift)
 // ---------------------------------------------------------------------------
 
+function restrictionRank(ev) {
+  if (ev.tombstone === true) return 2;
+  if (ev.redacted === true) return 1;
+  return 0;
+}
+
+function canonicalWirePayload(value) {
+  if (value === null || value === undefined || typeof value !== 'object') return value;
+  if (Array.isArray(value)) return value.map(canonicalWirePayload);
+  const out = {};
+  for (const k of Object.keys(value).sort()) {
+    out[k] = canonicalWirePayload(value[k]);
+  }
+  return out;
+}
+
+function eventsStructurallyEqual(a, b) {
+  if (!a || !b) return false;
+  if (
+    a.seq !== b.seq ||
+    a.event_type !== b.event_type ||
+    a.tombstone !== b.tombstone ||
+    a.redacted !== b.redacted ||
+    (a.turn_id && b.turn_id && a.turn_id !== b.turn_id)
+  ) {
+    return false;
+  }
+  return JSON.stringify(canonicalWirePayload(a.payload)) === JSON.stringify(canonicalWirePayload(b.payload));
+}
+
+function isEpochRegression(currentEpoch, incomingEpoch) {
+  if (typeof currentEpoch === 'boolean' || typeof incomingEpoch === 'boolean') {
+    throw new SseContractError('memory_epoch must be null/undefined or a non-negative integer, not boolean');
+  }
+  if (currentEpoch === undefined || currentEpoch === null) {
+    return false;
+  }
+  if (incomingEpoch === undefined || incomingEpoch === null) {
+    // An initialized epoch (>= 0) can NEVER regress back to unobserved null/undefined.
+    return true;
+  }
+  if (!Number.isSafeInteger(incomingEpoch) || incomingEpoch < 0) {
+    throw new SseContractError(`invalid snapshot memory_epoch: ${String(incomingEpoch)}`);
+  }
+  return incomingEpoch < currentEpoch;
+}
+
 export class CursorStreamReconciler {
-  constructor({ locale = 'en', initialMemoryEpoch = undefined } = {}) {
+  constructor({ locale = 'en', initialMemoryEpoch = undefined, turnId = null } = {}) {
     this._locale = normalizeV4Locale(locale);
+    this._turnId = typeof turnId === 'string' && turnId ? turnId : null;
     this.lastAppliedSeq = 0;
     this.appliedEvents = []; // ordered array of unique applied events
     this._appliedBySeq = new Map(); // seq -> index in appliedEvents
     this._buffered = new Map(); // seq -> out-of-order event awaiting gap fill
+    this._tombstonedSeqs = new Set(); // permanently tombstoned seqs (never resurrected!)
+    this._redactedSeqs = new Set(); // permanently redacted seqs (can only upgrade to tombstone)
     this.duplicateCount = 0;
     this.outOfOrderCount = 0;
+    this.staleEpochRejectedCount = 0;
+    this.sequenceConflictCount = 0;
+    this.needsResync = false;
+    this.missingGapSeqs = [];
     this.terminalReached = false;
     this.terminalEventType = null;
     this.lastKnownMemoryEpoch = initialMemoryEpoch; // undefined = unobserved yet; null = unobserved row on server
@@ -225,36 +277,101 @@ export class CursorStreamReconciler {
     this._buffered.clear();
   }
 
+  _recordRestriction(ev) {
+    if (ev.tombstone) {
+      this._tombstonedSeqs.add(ev.seq);
+      this._redactedSeqs.delete(ev.seq);
+    } else if (ev.redacted) {
+      this._redactedSeqs.add(ev.seq);
+    }
+  }
+
+  _existingRankFor(seq, ev) {
+    let rank = ev ? restrictionRank(ev) : 0;
+    if (this._tombstonedSeqs.has(seq)) rank = Math.max(rank, 2);
+    else if (this._redactedSeqs.has(seq)) rank = Math.max(rank, 1);
+    return rank;
+  }
+
   /**
    * Ingest one wire event.
-   * Returns newly applied contiguous events in strict `seq` order (`1,2,2,4` -> applies `1,2`,
-   * holds `4`, resumes `after_seq=2` -> receives `3,4` -> applies `3,4`, total `[1,2,3,4]` once!).
-   * Fence upgrades (`tombstone: true` or `redacted: true`) on an already-applied or buffered `seq`
-   * overwrite in place and are NEVER silently discarded as duplicates!
+   * - Enforces strict one-way privacy restriction lattice (`normal < redacted < tombstone`):
+   *   fence upgrades overwrite in-place; downgrades/resurrections are strictly rejected!
+   * - Same-seq conflicting content fails closed (increments `sequenceConflictCount`, sets `needsResync = true`,
+   *   never overwrites and never re-triggers receipt/write side effects).
+   * - Contiguous draining (`1,2,2,4` -> applies `1,2`, holds `4`, resumes `after_seq=2` -> `3,4`).
    */
   ingest(rawEvent) {
     const event = normalizeWireEvent(rawEvent, { locale: this._locale });
+    if (this._turnId && event.turn_id && event.turn_id !== this._turnId) {
+      this.sequenceConflictCount += 1;
+      this.needsResync = true;
+      return [];
+    }
+    const inRank = restrictionRank(event);
 
-    // In-place privacy fence upgrade for already-applied seq (even after terminal)
+    // Already-applied seq: enforce strict one-way restriction lattice + fail-closed conflict detection
     if (this._appliedBySeq.has(event.seq)) {
       const idx = this._appliedBySeq.get(event.seq);
       const prev = this.appliedEvents[idx];
-      if ((event.tombstone && !prev.tombstone) || (event.redacted && !prev.redacted)) {
+      const prevRank = this._existingRankFor(event.seq, prev);
+      if (inRank > prevRank) {
         this.appliedEvents[idx] = event;
+        this._recordRestriction(event);
+        if (TERMINAL_EVENT_TYPES.has(event.event_type)) {
+          this.terminalReached = true;
+          this.terminalEventType = event.event_type;
+        }
         return [event];
       }
-      this.duplicateCount += 1;
+      if (inRank < prevRank) {
+        // NEVER resurrect a tombstone or un-redact a receipt!
+        this.sequenceConflictCount += 1;
+        this.needsResync = true;
+        return [];
+      }
+      if (eventsStructurallyEqual(prev, event)) {
+        this.duplicateCount += 1;
+        return [];
+      }
+      // Same seq + same restriction level + different content -> fail-closed conflict (never last-writer-wins!)
+      this.sequenceConflictCount += 1;
+      this.needsResync = true;
       return [];
     }
 
-    // In-place privacy fence upgrade for out-of-order buffered seq
+    // Already-buffered out-of-order seq: enforce same one-way lattice & conflict detection
     if (this._buffered.has(event.seq)) {
       const prevBuf = this._buffered.get(event.seq);
-      if ((event.tombstone && !prevBuf.tombstone) || (event.redacted && !prevBuf.redacted)) {
+      const prevRank = this._existingRankFor(event.seq, prevBuf);
+      if (inRank > prevRank) {
         this._buffered.set(event.seq, event);
+        this._recordRestriction(event);
         return [];
       }
-      this.duplicateCount += 1;
+      if (inRank < prevRank) {
+        this.sequenceConflictCount += 1;
+        this.needsResync = true;
+        return [];
+      }
+      if (eventsStructurallyEqual(prevBuf, event)) {
+        this.duplicateCount += 1;
+        return [];
+      }
+      this.sequenceConflictCount += 1;
+      this.needsResync = true;
+      return [];
+    }
+
+    // Never allow resurrection of a previously tombstoned/redacted seq
+    if (this._tombstonedSeqs.has(event.seq) && inRank < 2) {
+      this.sequenceConflictCount += 1;
+      this.needsResync = true;
+      return [];
+    }
+    if (this._redactedSeqs.has(event.seq) && inRank < 1) {
+      this.sequenceConflictCount += 1;
+      this.needsResync = true;
       return [];
     }
 
@@ -272,6 +389,7 @@ export class CursorStreamReconciler {
     if (event.seq > this.lastAppliedSeq + 1) {
       this.outOfOrderCount += 1;
       this._buffered.set(event.seq, event);
+      this._recordRestriction(event);
       return [];
     }
 
@@ -284,6 +402,7 @@ export class CursorStreamReconciler {
       this.lastAppliedSeq = nxt.seq;
       this._appliedBySeq.set(nxt.seq, this.appliedEvents.length);
       this.appliedEvents.push(nxt);
+      this._recordRestriction(nxt);
       newlyApplied.push(nxt);
       if (nxt.event_type === 'receipt' && nxt.payload?.action_id) {
         this._committedActionIds.add(nxt.payload.action_id);
@@ -300,33 +419,124 @@ export class CursorStreamReconciler {
 
   /**
    * Reconcile a freshly fence-authorized snapshot returned after `410 Gone` (or privacy withdrawal):
-   * - Fail-closed purges pre-window cached events when `minSnapSeq > 1` and `memory_epoch` drifted
-   *   or was previously unknown (tombstones non-receipts; preserves SAVED receipts while redacting display).
-   * - Updates any already-applied `seq` in place if it became tombstoned or redacted.
-   * - Appends unseen retained `seq` values in ascending order without duplicating side effects.
-   * - Unconditionally clears `_buffered` so stale pre-snapshot out-of-order entries never linger.
+   * - P02 / R03: Strictly monotonic `memory_epoch` gate — rejects late snapshots with a lower or
+   *   regressed `memory_epoch` without mutating epoch or resurrecting tombstones!
+   * - R03: Strict one-way restriction lattice (`normal < redacted < tombstone`) — even same-epoch
+   *   snapshots can NEVER overwrite a tombstone back to plaintext or un-redact a receipt!
+   * - P06 / R04: Contiguous-prefix verification — internal/leading/tail gaps like `[1, 3]` advance
+   *   `lastAppliedSeq` ONLY through the contiguous prefix (`1`) and set `hasInternalGap: true`,
+   *   `missingSeqs: [2]`, `needsResync: true` (NEVER skips to `3` or `snapshot.last_seq`!).
+   * - R04: Same-seq conflicting content fails closed without overwriting or duplicating side effects.
+   * - Unconditionally clears `_buffered` on accepted snapshots.
    */
   applySnapshot(snapshot) {
     if (!snapshot || !Array.isArray(snapshot.events)) {
       throw new SseContractError('invalid TurnSnapshotResponse');
     }
-    const sorted = snapshot.events
-      .map((raw) => normalizeWireEvent(raw, { locale: this._locale }))
-      .sort((a, b) => a.seq - b.seq);
+    const snapTurnId = typeof snapshot.turn_id === 'string' && snapshot.turn_id ? snapshot.turn_id : null;
+    if (this._turnId && snapTurnId && snapTurnId !== this._turnId) {
+      this.sequenceConflictCount += 1;
+      this.needsResync = true;
+      return Object.freeze({
+        newlyApplied: Object.freeze([]),
+        updatedInPlace: Object.freeze([]),
+        lastAppliedSeq: this.lastAppliedSeq,
+        terminalReached: this.terminalReached,
+        staleEpochRejected: false,
+        hasInternalGap: false,
+        missingSeqs: Object.freeze([]),
+        hasSequenceConflict: true,
+        needsResync: true,
+      });
+    }
+
+    const snapEpoch = Object.hasOwn(snapshot, 'memory_epoch') ? snapshot.memory_epoch : undefined;
+    // 1. Strict monotonic epoch gate (P02 / R03): drop regressed/stale-epoch snapshots completely!
+    if (isEpochRegression(this.lastKnownMemoryEpoch, snapEpoch)) {
+      this.staleEpochRejectedCount += 1;
+      return Object.freeze({
+        newlyApplied: Object.freeze([]),
+        updatedInPlace: Object.freeze([]),
+        lastAppliedSeq: this.lastAppliedSeq,
+        terminalReached: this.terminalReached,
+        staleEpochRejected: true,
+        hasInternalGap: false,
+        missingSeqs: Object.freeze([]),
+        hasSequenceConflict: false,
+        needsResync: false,
+      });
+    }
+
+    // Unconditionally clear out-of-order buffer on accepted snapshot recovery
+    this._buffered.clear();
+
+    const normalized = snapshot.events.map((raw) => normalizeWireEvent(raw, { locale: this._locale }));
+    for (const ev of normalized) {
+      if (snapTurnId && ev.turn_id && ev.turn_id !== snapTurnId) {
+        this.sequenceConflictCount += 1;
+        this.needsResync = true;
+        return Object.freeze({
+          newlyApplied: Object.freeze([]),
+          updatedInPlace: Object.freeze([]),
+          lastAppliedSeq: this.lastAppliedSeq,
+          terminalReached: this.terminalReached,
+          staleEpochRejected: false,
+          hasInternalGap: false,
+          missingSeqs: Object.freeze([]),
+          hasSequenceConflict: true,
+          needsResync: true,
+        });
+      }
+    }
+
+    const rawSorted = normalized.sort((a, b) => a.seq - b.seq);
+    const dedupedSorted = [];
+    for (const ev of rawSorted) {
+      const prev = dedupedSorted.at(-1);
+      if (prev && prev.seq === ev.seq) {
+        if (eventsStructurallyEqual(prev, ev)) continue;
+        // Conflicting duplicate seq inside the same snapshot -> fail closed!
+        this.sequenceConflictCount += 1;
+        this.needsResync = true;
+        return Object.freeze({
+          newlyApplied: Object.freeze([]),
+          updatedInPlace: Object.freeze([]),
+          lastAppliedSeq: this.lastAppliedSeq,
+          terminalReached: this.terminalReached,
+          staleEpochRejected: false,
+          hasInternalGap: false,
+          missingSeqs: Object.freeze([]),
+          hasSequenceConflict: true,
+          needsResync: true,
+        });
+      }
+      dedupedSorted.push(ev);
+    }
 
     const newlyApplied = [];
     const updatedInPlace = [];
 
-    const snapEpoch = Object.hasOwn(snapshot, 'memory_epoch') ? snapshot.memory_epoch : undefined;
+    const explicitMinRetained =
+      Number.isSafeInteger(snapshot.min_retained_seq) && snapshot.min_retained_seq >= 1
+        ? snapshot.min_retained_seq
+        : null;
+    const windowStart =
+      explicitMinRetained !== null
+        ? explicitMinRetained
+        : dedupedSorted.length > 0
+          ? dedupedSorted[0].seq
+          : this.lastAppliedSeq + 1;
+
     const epochChangedOrUnknown =
       this.lastKnownMemoryEpoch === undefined ||
       snapEpoch === undefined ||
       !epochsEqual(snapEpoch, this.lastKnownMemoryEpoch);
-    const minSnapSeq = sorted.length > 0 ? sorted[0].seq : Number.POSITIVE_INFINITY;
-    if (minSnapSeq > 1 && epochChangedOrUnknown) {
+
+    // 2. Pre-window fail-closed purge on retention eviction with unknown or advanced epoch
+    if (windowStart > 1 && epochChangedOrUnknown) {
       for (let i = 0; i < this.appliedEvents.length; i++) {
         const prev = this.appliedEvents[i];
-        if (prev.seq >= minSnapSeq) continue;
+        if (prev.seq >= windowStart) continue;
         if (prev.event_type === 'receipt') {
           if (!prev.tombstone && !prev.redacted) {
             const redacted = normalizeWireEvent(
@@ -334,6 +544,7 @@ export class CursorStreamReconciler {
               { locale: this._locale },
             );
             this.appliedEvents[i] = redacted;
+            this._recordRestriction(redacted);
             updatedInPlace.push(redacted);
           }
         } else if (!prev.tombstone && prev.event_type !== 'status') {
@@ -342,37 +553,97 @@ export class CursorStreamReconciler {
             { locale: this._locale },
           );
           this.appliedEvents[i] = tomb;
+          this._recordRestriction(tomb);
           updatedInPlace.push(tomb);
         }
       }
     }
-    if (snapEpoch !== undefined) {
-      this.lastKnownMemoryEpoch = snapEpoch;
+
+    // 3. Contiguous-prefix gap check (P06 / R04): NEVER advance past unaccounted internal/leading/tail gaps!
+    const contiguousEvents = [];
+    const missingSeqs = [];
+    let hasInternalGap = false;
+    const declaredLastSeq = Number.isSafeInteger(snapshot.last_seq) ? snapshot.last_seq : 0;
+
+    if (dedupedSorted.length === 0) {
+      if (declaredLastSeq > this.lastAppliedSeq) {
+        hasInternalGap = true;
+        const startGap = Math.max(windowStart, this.lastAppliedSeq + 1);
+        for (let s = startGap; s <= declaredLastSeq; s++) missingSeqs.push(s);
+      }
+    } else {
+      let expectedSeq = windowStart;
+      if (dedupedSorted[0].seq > expectedSeq) {
+        hasInternalGap = true;
+        for (let s = expectedSeq; s < dedupedSorted[0].seq; s++) missingSeqs.push(s);
+      } else {
+        for (const ev of dedupedSorted) {
+          if (ev.seq === expectedSeq) {
+            contiguousEvents.push(ev);
+            expectedSeq += 1;
+          } else if (ev.seq > expectedSeq) {
+            hasInternalGap = true;
+            for (let s = expectedSeq; s < ev.seq; s++) missingSeqs.push(s);
+            break;
+          }
+        }
+        if (!hasInternalGap && declaredLastSeq >= expectedSeq) {
+          hasInternalGap = true;
+          for (let s = expectedSeq; s <= declaredLastSeq; s++) missingSeqs.push(s);
+        }
+      }
     }
 
-    for (const ev of sorted) {
+    // 4. Apply ONLY contiguousEvents under strict one-way restriction lattice + conflict fail-closed!
+    let hasSequenceConflict = false;
+    let maxSafeAppliedSeq = this.lastAppliedSeq;
+
+    for (const ev of contiguousEvents) {
+      const inRank = restrictionRank(ev);
       if (this._appliedBySeq.has(ev.seq)) {
         const idx = this._appliedBySeq.get(ev.seq);
         const prev = this.appliedEvents[idx];
-        // Actively overwrite with tombstone / redaction if fence changed (never keep stale text!)
-        if (ev.tombstone !== prev.tombstone || ev.redacted !== prev.redacted) {
+        const prevRank = this._existingRankFor(ev.seq, prev);
+        if (inRank > prevRank) {
           this.appliedEvents[idx] = ev;
+          this._recordRestriction(ev);
           updatedInPlace.push(ev);
+          if (TERMINAL_EVENT_TYPES.has(ev.event_type)) {
+            this.terminalReached = true;
+            this.terminalEventType = ev.event_type;
+          }
+        } else if (inRank < prevRank) {
+          // NEVER allow a snapshot (even same-epoch!) to resurrect a tombstone or un-redact a receipt!
+          hasSequenceConflict = true;
+          this.sequenceConflictCount += 1;
+          break;
+        } else if (!eventsStructurallyEqual(prev, ev)) {
+          // Same seq + same restriction level + conflicting content -> fail closed!
+          hasSequenceConflict = true;
+          this.sequenceConflictCount += 1;
+          break;
         }
+        maxSafeAppliedSeq = Math.max(maxSafeAppliedSeq, ev.seq);
         continue;
       }
 
-      if (this.terminalReached) continue;
-
-      if (ev.seq <= this.lastAppliedSeq) {
-        continue;
+      if (this.terminalReached) break;
+      if (this._tombstonedSeqs.has(ev.seq) && inRank < 2) {
+        hasSequenceConflict = true;
+        this.sequenceConflictCount += 1;
+        break;
+      }
+      if (this._redactedSeqs.has(ev.seq) && inRank < 1) {
+        hasSequenceConflict = true;
+        this.sequenceConflictCount += 1;
+        break;
       }
 
-      this._buffered.delete(ev.seq);
-      this.lastAppliedSeq = ev.seq;
       this._appliedBySeq.set(ev.seq, this.appliedEvents.length);
       this.appliedEvents.push(ev);
+      this._recordRestriction(ev);
       newlyApplied.push(ev);
+      maxSafeAppliedSeq = Math.max(maxSafeAppliedSeq, ev.seq);
       if (ev.event_type === 'receipt' && ev.payload?.action_id) {
         this._committedActionIds.add(ev.payload.action_id);
       }
@@ -382,18 +653,39 @@ export class CursorStreamReconciler {
       }
     }
 
-    // Unconditionally clear out-of-order buffer on snapshot recovery
-    this._buffered.clear();
+    // Rebuild sorted appliedEvents & index map
+    this.appliedEvents.sort((a, b) => a.seq - b.seq);
+    this._appliedBySeq.clear();
+    for (let i = 0; i < this.appliedEvents.length; i++) {
+      this._appliedBySeq.set(this.appliedEvents[i].seq, i);
+    }
 
-    if (snapshot.status === 'completed' || snapshot.status === 'stopped') {
+    // P06: Advance cursor ONLY across the verified contiguous prefix (NEVER jump over gap #2 to snapshot.last_seq!)
+    this.lastAppliedSeq = Math.max(this.lastAppliedSeq, maxSafeAppliedSeq);
+
+    // Strictly monotonic memory_epoch advance
+    if (snapEpoch !== undefined && snapEpoch !== null) {
+      this.lastKnownMemoryEpoch =
+        typeof this.lastKnownMemoryEpoch === 'number'
+          ? Math.max(this.lastKnownMemoryEpoch, snapEpoch)
+          : snapEpoch;
+    } else if (snapEpoch === null && this.lastKnownMemoryEpoch === undefined) {
+      this.lastKnownMemoryEpoch = null;
+    }
+
+    const resyncRequired = hasInternalGap || hasSequenceConflict;
+    this.needsResync = resyncRequired;
+    this.missingGapSeqs = [...missingSeqs];
+
+    if (
+      !resyncRequired &&
+      (snapshot.status === 'completed' || snapshot.status === 'stopped') &&
+      this.lastAppliedSeq >= declaredLastSeq
+    ) {
       this.terminalReached = true;
       if (!this.terminalEventType) {
         this.terminalEventType = snapshot.status === 'completed' ? 'end' : 'stop';
       }
-    }
-
-    if (Number.isSafeInteger(snapshot.last_seq) && snapshot.last_seq > this.lastAppliedSeq) {
-      this.lastAppliedSeq = snapshot.last_seq;
     }
 
     return Object.freeze({
@@ -401,6 +693,11 @@ export class CursorStreamReconciler {
       updatedInPlace: Object.freeze(updatedInPlace),
       lastAppliedSeq: this.lastAppliedSeq,
       terminalReached: this.terminalReached,
+      staleEpochRejected: false,
+      hasInternalGap,
+      missingSeqs: Object.freeze(missingSeqs),
+      hasSequenceConflict,
+      needsResync: resyncRequired,
     });
   }
 
@@ -412,6 +709,145 @@ export class CursorStreamReconciler {
 // ---------------------------------------------------------------------------
 // Client Monotonic Clock Telemetry (`performance.now()`) — Spec §5 & Case #24/#25
 // ---------------------------------------------------------------------------
+
+const NON_USEFUL_KINDS = new Set([
+  'status',
+  'skeleton',
+  'clarify',
+  'clarification',
+  'help',
+  'emergency',
+  'thinking',
+  'metadata',
+  'meta',
+  'placeholder',
+  'loading',
+  'tool_action_strip',
+]);
+
+const PROSE_KEYS = Object.freeze([
+  'text',
+  'content',
+  'body_markdown',
+  'markdown',
+  'body',
+  'summary',
+  'answer',
+  'message',
+]);
+
+const DISPLAY_KEYS = Object.freeze([
+  ...PROSE_KEYS,
+  'title',
+  'headline',
+  'name',
+  'name_zh',
+  'name_en',
+  'venue_name',
+  'place_name',
+  'city_name',
+  'label',
+  'description',
+  'subtitle',
+]);
+
+function isReadableString(val) {
+  return typeof val === 'string' && val.trim().length > 0 && permitsText(val);
+}
+
+function isDisqualifiedPayload(payload) {
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return true;
+  if (payload.skeleton === true) return true;
+  if (payload.verified === false) return true;
+  if (payload.provenance_complete === false) return true;
+  if (payload.plan_verified === false) return true;
+  if (payload.partial_plan === true) return true;
+  if (payload.batch_complete === false) return true;
+  if (payload.hidden === true) return true;
+  if (payload.visible === false) return true;
+  if (payload.surface_visible === false) return true;
+  if (payload.background === true) return true;
+  if (payload.expired === true) return true;
+  if (payload.asset_invalid === true) return true;
+  if (payload.action === 'reselect_required') return true;
+  for (const kindKey of ['kind', 'ui_kind', 'block_kind']) {
+    const raw = payload[kindKey];
+    if (typeof raw === 'string' && NON_USEFUL_KINDS.has(raw.toLowerCase())) return true;
+  }
+  return false;
+}
+
+function hasReadableDisplayField(obj) {
+  if (isDisqualifiedPayload(obj)) return false;
+  if (
+    typeof obj.type === 'string' &&
+    ['tool_action_strip', 'skeleton', 'clarify', 'help', 'metadata', 'meta', 'buttons'].includes(
+      obj.type.toLowerCase(),
+    )
+  ) {
+    return false;
+  }
+  for (const k of DISPLAY_KEYS) {
+    if (isReadableString(obj[k])) return true;
+  }
+  if (Array.isArray(obj.runs)) {
+    for (const run of obj.runs) {
+      if (run && typeof run === 'object' && isReadableString(run.text)) return true;
+    }
+  }
+  for (const nestedKey of ['stops', 'items', 'days']) {
+    if (Array.isArray(obj[nestedKey]) && hasReadableArrayElement(obj[nestedKey])) return true;
+  }
+  return false;
+}
+
+function hasReadableArrayElement(arr) {
+  for (const el of arr) {
+    if (isReadableString(el)) return true;
+    if (el && typeof el === 'object' && !Array.isArray(el) && hasReadableDisplayField(el)) return true;
+  }
+  return false;
+}
+
+function payloadHasReadableProse(payload) {
+  if (isDisqualifiedPayload(payload)) return false;
+  for (const k of PROSE_KEYS) {
+    if (isReadableString(payload[k])) return true;
+  }
+  if (Array.isArray(payload.blocks)) {
+    for (const blk of payload.blocks) {
+      if (!blk || typeof blk !== 'object' || isDisqualifiedPayload(blk)) continue;
+      const t = typeof blk.type === 'string' ? blk.type.toLowerCase() : '';
+      if (t === 'prose' || t === 'text') {
+        if (isReadableString(blk.text) || isReadableString(blk.body)) return true;
+        if (Array.isArray(blk.runs)) {
+          for (const run of blk.runs) {
+            if (run && typeof run === 'object' && isReadableString(run.text)) return true;
+          }
+        }
+      }
+    }
+  }
+  return false;
+}
+
+function payloadHasReadableStructuredContent(eventType, payload) {
+  if (isDisqualifiedPayload(payload)) return false;
+  for (const key of ['blocks', 'cards', 'places', 'stops', 'days', 'items', 'compare_panels', 'sections']) {
+    if (Array.isArray(payload[key]) && hasReadableArrayElement(payload[key])) return true;
+  }
+  for (const key of ['proposal', 'draft', 'share_card', 'offline_card', 'card']) {
+    if (payload[key] && typeof payload[key] === 'object' && !Array.isArray(payload[key])) {
+      if (hasReadableDisplayField(payload[key])) return true;
+    }
+  }
+  if (eventType === 'proposal') {
+    for (const key of ['venue_name', 'venueName', 'title', 'headline', 'localDateLabel']) {
+      if (isReadableString(payload[key])) return true;
+    }
+  }
+  return false;
+}
 
 export class TurnMetricsTracker {
   constructor({ monoNow = defaultMonoNow } = {}) {
@@ -453,11 +889,17 @@ export class TurnMetricsTracker {
 
   /**
    * Record a rendered wire event on the client monotonic clock (`performance.now()`).
-   * IRON RULE:
-   * - `status`, tombstones, skeletons, clarify prompts, help cards, unverified or
-   *   `provenance_complete === false` events NEVER count toward `tUsefulMs` or `tTextMs`!
+   * IRON RULE (P08 / R05):
+   * - `status`, tombstones, skeletons, clarify prompts, help cards, metadata-only payloads
+   *   (e.g. `{block_id: 'meta'}`), buttons-only payloads, hidden tabs (`isVisible: false`),
+   *   incomplete batches (`batchComplete: false`), unverified/partial plans, and
+   *   `provenance_complete === false` events NEVER count toward `tUsefulMs`, `tTextMs`,
+   *   or `verifiedBlockCount`!
    */
-  recordRenderedEvent(event, { renderMonoMs = this._monoNow(), kindOverride = null } = {}) {
+  recordRenderedEvent(
+    event,
+    { renderMonoMs = this._monoNow(), kindOverride = null, isVisible = true, batchComplete = true } = {},
+  ) {
     if (this.sentMonoMs === null) this.sentMonoMs = renderMonoMs;
     const elapsed = Math.max(0, renderMonoMs - this.sentMonoMs);
 
@@ -473,51 +915,55 @@ export class TurnMetricsTracker {
     }
 
     const payloadKind = kindOverride || event.payload?.kind || event.payload?.ui_kind || null;
-    if (payloadKind === 'skeleton') {
+    if (payloadKind === 'skeleton' || event.payload?.skeleton === true) {
       this.skeletonCount += 1;
       return this.snapshot();
     }
-    if (payloadKind === 'clarify' || event.payload?.action === 'reselect_required') {
+    if (payloadKind === 'clarify' || payloadKind === 'clarification' || event.payload?.action === 'reselect_required') {
       this.clarifyCount += 1;
       return this.snapshot();
     }
-    if (payloadKind === 'help') {
+    if (payloadKind === 'help' || payloadKind === 'emergency') {
       this.helpCount += 1;
       return this.snapshot();
     }
 
     if (USEFUL_EVENT_TYPES.has(event.event_type)) {
+      if (!isVisible || !batchComplete) {
+        return this.snapshot();
+      }
       const payload = event.payload;
-      const hasPayloadKeys = payload !== null && Object.keys(payload).length > 0;
-      const textValid =
-        !hasPayloadKeys
-          ? false
-          : Object.hasOwn(payload, 'text')
-            ? typeof payload.text === 'string' && payload.text.trim().length > 0 && permitsText(payload.text)
-            : true;
-      const receiptOutcomeValid =
-        event.event_type !== 'receipt' ||
-        payload?.outcome === 'SAVED' ||
-        payload?.outcome === 'NOT_SAVED';
-      const isVerified =
-        hasPayloadKeys &&
-        payload.verified !== false &&
-        payload.provenance_complete !== false &&
-        textValid &&
-        receiptOutcomeValid;
+      if (!payload || typeof payload !== 'object' || Object.keys(payload).length === 0) {
+        return this.snapshot();
+      }
 
-      if (isVerified) {
+      if (event.event_type === 'receipt') {
+        if (payload.outcome === 'SAVED') {
+          if (this.tUsefulMs === null) this.tUsefulMs = elapsed;
+          if (this.tSaveMs === null) this.tSaveMs = elapsed;
+        }
+        return this.snapshot();
+      }
+
+      // Reject explicitly present null/blank `text` or `content`
+      if (Object.hasOwn(payload, 'text') && !isReadableString(payload.text)) {
+        return this.snapshot();
+      }
+      if (Object.hasOwn(payload, 'content') && !isReadableString(payload.content)) {
+        return this.snapshot();
+      }
+
+      const hasProse = payloadHasReadableProse(payload);
+      const hasStructured = hasProse || payloadHasReadableStructuredContent(event.event_type, payload);
+      if (hasStructured) {
         if (event.event_type === 'verified_block') {
           this.verifiedBlockCount += 1;
         }
         if (this.tUsefulMs === null) {
           this.tUsefulMs = elapsed;
         }
-        if (this.tTextMs === null && (event.event_type === 'verified_block' || event.event_type === 'proposal')) {
+        if (this.tTextMs === null && hasProse) {
           this.tTextMs = elapsed;
-        }
-        if (event.event_type === 'receipt' && payload.outcome === 'SAVED' && this.tSaveMs === null) {
-          this.tSaveMs = elapsed;
         }
       }
       return this.snapshot();

@@ -508,14 +508,6 @@ import Testing
         #expect(ooo.wasBufferedOutOfOrder && rec.pendingBufferedSeqs == [4])
         #expect(rec.resumeAfterSeq == 2)
 
-        // Pitfall fix #2 + P1-5: Receiving a tombstone on buffered seq=4 overwrites IN-PLACE in buffer
-        // WITHOUT firing an out-of-order callback (zero double-delivery!).
-        let e4Tomb = e4.asFailClosedTombstone()
-        let tombOnBuffered = rec.ingest(e4Tomb)
-        #expect(tombOnBuffered.wasBufferedOutOfOrder)
-        #expect(tombOnBuffered.overwrittenEvents.isEmpty)
-        #expect(tombOnBuffered.newlyApplied.isEmpty)
-
         // Pitfall fix #1: Reconnect MUST clear `_buffered` before resuming from after_seq=2!
         rec.prepareForReconnect()
         #expect(rec.pendingBufferedSeqs.isEmpty)
@@ -526,6 +518,28 @@ import Testing
         #expect(rec.ingest(e3).newlyApplied.map(\.seq) == [3])
         #expect(rec.ingest(e4).newlyApplied.map(\.seq) == [4])
         #expect(rec.appliedEvents.map(\.seq) == [1, 2, 3, 4])
+
+        // Pitfall fix #2 + P01/R03: Receiving a tombstone on buffered seq=4 overwrites IN-PLACE in buffer
+        // WITHOUT firing an out-of-order callback AND permanently latches seq=4 as tombstoned so a
+        // post-reconnect plaintext replay of seq=4 can NEVER resurrect it!
+        var recTomb = LioV4CursorReconciler(turnId: "t16", initialMemoryEpoch: 1)
+        _ = recTomb.ingest(e1)
+        _ = recTomb.ingest(e2)
+        _ = recTomb.ingest(e4)
+        let e4Tomb = e4.asFailClosedTombstone()
+        let tombOnBuffered = recTomb.ingest(e4Tomb)
+        #expect(tombOnBuffered.wasBufferedOutOfOrder)
+        #expect(tombOnBuffered.overwrittenEvents.isEmpty)
+        #expect(tombOnBuffered.newlyApplied.isEmpty)
+        recTomb.prepareForReconnect()
+        #expect(recTomb.pendingBufferedSeqs.isEmpty)
+        #expect(recTomb.ingest(e3).newlyApplied.map(\.seq) == [3])
+        let blockedResurrect = recTomb.ingest(e4)
+        #expect(blockedResurrect.wasResurrectionBlocked)
+        #expect(blockedResurrect.newlyApplied.isEmpty)
+        let appliedTomb4 = recTomb.ingest(e4Tomb)
+        #expect(appliedTomb4.newlyApplied.map(\.seq) == [4])
+        #expect(recTomb.appliedEvents[3].tombstone && recTomb.appliedEvents[3].payload == nil)
 
         // Pitfall fix #2 on already-applied seq <= lastAppliedSeq:
         // Case #28 redacted receipt arriving for seq=2 overwrites in-place (never dropped as duplicate!).
@@ -1646,8 +1660,9 @@ import Testing
             _ = try LioV4TurnCreateRequest(requestId: "req2", episodeId: "ep1", mode: .preview, view: view, locale: String(repeating: "a", count: 17), inputRef: "in1")
         }
 
-        // 4. P2-3: Decoding `receipt && redacted == true` strips non-whitelisted sensitive display fields!
-        let leakedWireJSON = Data(#"{"turn_id":"t_r","seq":1,"event_type":"receipt","cursor":"seq:1","tombstone":false,"redacted":true,"payload":{"action_id":"a1","outcome":"SAVED","journey_version":8,"leaked_secret":"Rosewood divorce note","hotel_name":"Rosewood"}}"#.utf8)
+        // 4. P2-3 + P03: Decoding `receipt && redacted == true` strips non-whitelisted sensitive display fields
+        // AND replaces any pre-existing `display_summary` with the non-sensitive privacy placeholder!
+        let leakedWireJSON = Data(#"{"turn_id":"t_r","seq":1,"event_type":"receipt","cursor":"seq:1","tombstone":false,"redacted":true,"payload":{"action_id":"a1","outcome":"SAVED","journey_version":8,"display_summary":"SYNTHETIC_HOTEL Rosewood Suite","leaked_secret":"Rosewood divorce note","hotel_name":"Rosewood"}}"#.utf8)
         let decodedReceipt = try JSONDecoder().decode(LioV4TurnWireEvent.self, from: leakedWireJSON)
         #expect(decodedReceipt.redacted)
         #expect(decodedReceipt.payload?["outcome"] == .string("SAVED"))
@@ -1655,6 +1670,363 @@ import Testing
         #expect(decodedReceipt.payload?["leaked_secret"] == nil)
         #expect(decodedReceipt.payload?["hotel_name"] == nil)
         #expect(decodedReceipt.payload?["display_redacted"] == .bool(true))
+        #expect(decodedReceipt.payload?["display_summary"] == .string("[redacted by privacy fence]"))
+    }
+
+    // MARK: - Build 109 WS-0 P0 Regression Proofs (P01, P03, P05, P07, P09, P10, R01-R05)
+
+    @Test func ws0P01AndR03StrictMonotonicEpochDropsLateE5SnapshotAndNeverResurrectsE6Tombstone() throws {
+        var rec = LioV4CursorReconciler(turnId: "t_p01", initialMemoryEpoch: 5)
+        let e1Plain = try LioV4TurnWireEvent(
+            turnId: "t_p01",
+            seq: 1,
+            eventType: .verifiedBlock,
+            payload: ["text": .string("SYNTHETIC_HOTEL Rosewood secret stay")]
+        )
+        let e1Tomb = try LioV4TurnWireEvent(
+            turnId: "t_p01",
+            seq: 1,
+            eventType: .verifiedBlock,
+            tombstone: true,
+            payload: nil
+        )
+        #expect(rec.ingest(e1Plain).newlyApplied.map(\.seq) == [1])
+
+        // Advance to epoch 6 with tombstone on seq=1.
+        let snapE6 = LioV4TurnSnapshotResponse(
+            turnId: "t_p01",
+            runRef: "run_p01",
+            episodeId: "ep_p01",
+            status: .running,
+            lastSeq: 1,
+            memoryEpoch: 6,
+            events: [e1Tomb]
+        )
+        let resE6 = rec.applyAuthorizedSnapshot(snapE6)
+        #expect(!resE6.staleEpochRejected)
+        #expect(rec.lastKnownMemoryEpoch == 6)
+        #expect(rec.appliedEvents[0].tombstone)
+        #expect(rec.appliedEvents[0].payload == nil)
+
+        // Late e5 snapshot carrying pre-erasure plaintext MUST be dropped outright!
+        let lateSnapE5 = LioV4TurnSnapshotResponse(
+            turnId: "t_p01",
+            runRef: "run_p01",
+            episodeId: "ep_p01",
+            status: .completed,
+            lastSeq: 1,
+            memoryEpoch: 5,
+            events: [e1Plain]
+        )
+        let resLate = rec.applyAuthorizedSnapshot(lateSnapE5)
+        #expect(resLate.staleEpochRejected)
+        #expect(rec.lastKnownMemoryEpoch == 6)
+        #expect(rec.staleEpochRejectedCount == 1)
+        #expect(rec.appliedEvents[0].tombstone)
+        #expect(rec.appliedEvents[0].payload == nil)
+        #expect(!rec.terminalReached)
+
+        // Initialized epoch 6 MUST NOT regress back to nil either!
+        let nilEpochSnap = LioV4TurnSnapshotResponse(
+            turnId: "t_p01",
+            runRef: "run_p01",
+            episodeId: "ep_p01",
+            status: .completed,
+            lastSeq: 1,
+            memoryEpoch: nil,
+            events: [e1Plain]
+        )
+        let resNil = rec.applyAuthorizedSnapshot(nilEpochSnap)
+        #expect(resNil.staleEpochRejected)
+        #expect(rec.lastKnownMemoryEpoch == 6)
+
+        // Same-epoch e6 snapshot OR live event attempting to resurrect tombstoned seq=1 MUST fail closed!
+        let sameEpochResurrectSnap = LioV4TurnSnapshotResponse(
+            turnId: "t_p01",
+            runRef: "run_p01",
+            episodeId: "ep_p01",
+            status: .running,
+            lastSeq: 1,
+            memoryEpoch: 6,
+            events: [e1Plain]
+        )
+        let resSame = rec.applyAuthorizedSnapshot(sameEpochResurrectSnap)
+        #expect(resSame.hasSequenceConflict)
+        #expect(rec.appliedEvents[0].tombstone)
+        #expect(rec.appliedEvents[0].payload == nil)
+
+        let liveResurrect = rec.ingest(e1Plain)
+        #expect(liveResurrect.wasResurrectionBlocked)
+        #expect(rec.appliedEvents[0].tombstone)
+        #expect(rec.appliedEvents[0].payload == nil)
+    }
+
+    @Test func ws0P03AsRedactedCommittedReceiptPurgesSensitiveDisplaySummaryAndPreservesSavedOutcome() throws {
+        let receipt = try LioV4TurnWireEvent(
+            turnId: "t_p03",
+            seq: 2,
+            eventType: .receipt,
+            payload: [
+                "action_id": .string("act_p03"),
+                "outcome": .string("SAVED"),
+                "journey_id": .string("J1"),
+                "journey_version": .int(8),
+                "basis_id": .string("b_8"),
+                "display_summary": .string("SYNTHETIC_HOTEL Rosewood Suite #8812 confirmed for dinner"),
+                "hotel_name": .string("Rosewood Beijing"),
+                "booking_ref": .string("BK-99812"),
+            ]
+        )
+        let redacted = receipt.asRedactedCommittedReceipt()
+        #expect(redacted.redacted)
+        #expect(!redacted.tombstone)
+        #expect(redacted.payload?["action_id"] == .string("act_p03"))
+        #expect(redacted.payload?["outcome"] == .string("SAVED"))
+        #expect(redacted.payload?["journey_id"] == .string("J1"))
+        #expect(redacted.payload?["journey_version"] == .int(8))
+        #expect(redacted.payload?["basis_id"] == .string("b_8"))
+        #expect(redacted.payload?["display_redacted"] == .bool(true))
+        #expect(redacted.payload?["display_summary"] == .string("[redacted by privacy fence]"))
+        #expect(redacted.payload?["hotel_name"] == nil)
+        #expect(redacted.payload?["booking_ref"] == nil)
+
+        let encoded = String(data: try JSONEncoder().encode(redacted), encoding: .utf8) ?? ""
+        #expect(!encoded.contains("SYNTHETIC_HOTEL"))
+        #expect(!encoded.contains("Rosewood"))
+        #expect(!encoded.contains("BK-99812"))
+    }
+
+    @Test func ws0P05AndR04SnapshotInternalGapStopsCursorAtContiguousPrefixAndConflictFailsClosed() throws {
+        var rec = LioV4CursorReconciler(turnId: "t_p05", initialMemoryEpoch: 1)
+        let e1 = try LioV4TurnWireEvent(turnId: "t_p05", seq: 1, eventType: .verifiedBlock, payload: ["text": .string("Block 1")])
+        let e3 = try LioV4TurnWireEvent(turnId: "t_p05", seq: 3, eventType: .end, payload: ["outcome": .string("done")])
+
+        // Snapshot contains [seq=1, seq=3] with seq=2 missing -> MUST stop cursor at 1, flag gap & resync!
+        let gappedSnap = LioV4TurnSnapshotResponse(
+            turnId: "t_p05",
+            runRef: "run_p05",
+            episodeId: "ep_p05",
+            status: .completed,
+            lastSeq: 3,
+            memoryEpoch: 1,
+            events: [e1, e3]
+        )
+        let gapRes = rec.applyAuthorizedSnapshot(gappedSnap)
+        #expect(gapRes.hasInternalGap)
+        #expect(gapRes.missingSeqs == [2])
+        #expect(gapRes.needsResync)
+        #expect(rec.resumeAfterSeq == 1)
+        #expect(rec.resumeLastEventIdHeader == "seq:1")
+        #expect(rec.appliedEvents.map(\.seq) == [1])
+        #expect(!rec.terminalReached)
+        #expect(rec.needsResync)
+
+        // Tail gap: events [1, 2] while lastSeq == 4 -> stops at 2, missingSeqs == [3, 4], needsResync == true!
+        var recTail = LioV4CursorReconciler(turnId: "t_tail", initialMemoryEpoch: 1)
+        let t1 = try LioV4TurnWireEvent(turnId: "t_tail", seq: 1, eventType: .verifiedBlock, payload: ["text": .string("A")])
+        let t2 = try LioV4TurnWireEvent(turnId: "t_tail", seq: 2, eventType: .verifiedBlock, payload: ["text": .string("B")])
+        let tailRes = recTail.applyAuthorizedSnapshot(
+            LioV4TurnSnapshotResponse(
+                turnId: "t_tail",
+                runRef: "run_tail",
+                episodeId: "ep_tail",
+                status: .completed,
+                lastSeq: 4,
+                memoryEpoch: 1,
+                events: [t1, t2]
+            )
+        )
+        #expect(tailRes.hasInternalGap)
+        #expect(tailRes.missingSeqs == [3, 4])
+        #expect(tailRes.needsResync)
+        #expect(recTail.resumeAfterSeq == 2)
+        #expect(!recTail.terminalReached)
+
+        // R04: Same-seq conflicting content fails closed without overwriting or re-emitting!
+        let e1Tampered = try LioV4TurnWireEvent(turnId: "t_p05", seq: 1, eventType: .verifiedBlock, payload: ["text": .string("Tampered Block 1")])
+        let conflictRes = rec.ingest(e1Tampered)
+        #expect(conflictRes.wasConflict)
+        #expect(conflictRes.newlyApplied.isEmpty)
+        #expect(conflictRes.overwrittenEvents.isEmpty)
+        #expect(rec.sequenceConflictCount == 1)
+        #expect(rec.appliedEvents[0].payload?["text"] == .string("Block 1"))
+    }
+
+    @Test func ws0P07AndR05MetadataOnlyButtonsHiddenAndPartialPlanNeverRecordTUsefulOrTText() throws {
+        var metrics = LioV4TurnMetrics(sentMonoMs: 1_000.0)
+
+        // 1. Metadata-only `{"block_id": "meta"}` (exact P07 counter-example!)
+        let metaOnly = try LioV4TurnWireEvent(
+            turnId: "t_p07",
+            seq: 1,
+            eventType: .verifiedBlock,
+            payload: ["block_id": .string("meta")]
+        )
+        // 2. Buttons-only tool strip
+        let buttonsOnly = try LioV4TurnWireEvent(
+            turnId: "t_p07",
+            seq: 2,
+            eventType: .verifiedBlock,
+            payload: [
+                "type": .string("tool_action_strip"),
+                "buttons": .array([.object(["id": .string("btn_1"), "label": .string("Open")])]),
+            ]
+        )
+        // 3. Partial / unverified plan first block
+        let partialPlan = try LioV4TurnWireEvent(
+            turnId: "t_p07",
+            seq: 3,
+            eventType: .verifiedBlock,
+            payload: ["plan_verified": .bool(false), "text": .string("Day 1 unverified draft")]
+        )
+        // 4. Real prose on a HIDDEN surface (`isVisibleSurface: false`)
+        let validProse = try LioV4TurnWireEvent(
+            turnId: "t_p07",
+            seq: 4,
+            eventType: .verifiedBlock,
+            payload: ["text": .string("广州早茶推荐：点都德与陶陶居。")]
+        )
+        // 5. Real prose in an INCOMPLETE batch (`batchComplete: false`)
+        let incompleteBatch = try LioV4TurnWireEvent(
+            turnId: "t_p07",
+            seq: 5,
+            eventType: .verifiedBlock,
+            payload: ["text": .string("Batch part 1 of 2")]
+        )
+
+        metrics.recordAppliedEvent(metaOnly, atMonoMs: 1_100.0)
+        metrics.recordAppliedEvent(buttonsOnly, atMonoMs: 1_150.0)
+        metrics.recordAppliedEvent(partialPlan, atMonoMs: 1_200.0)
+        metrics.recordAppliedEvent(validProse, atMonoMs: 1_250.0, isVisibleSurface: false)
+        metrics.recordAppliedEvent(incompleteBatch, atMonoMs: 1_300.0, isVisibleSurface: true, batchComplete: false)
+
+        #expect(metrics.tUsefulMs == nil)
+        #expect(metrics.tTextMs == nil)
+        #expect(metrics.verifiedBlockCount == 0)
+        #expect(!metrics.hasUsefulOutput)
+
+        // 6. Structured readable card (no prose) records tUsefulMs WITHOUT faking tTextMs!
+        let readableCard = try LioV4TurnWireEvent(
+            turnId: "t_p07",
+            seq: 6,
+            eventType: .verifiedBlock,
+            payload: [
+                "cards": .array([
+                    .object(["name_zh": .string("陈家祠"), "city_key": .string("CN_440100")]),
+                ]),
+            ]
+        )
+        metrics.recordAppliedEvent(readableCard, atMonoMs: 1_400.0)
+        #expect(metrics.tUsefulMs == 400.0)
+        #expect(metrics.tTextMs == nil)
+        #expect(metrics.verifiedBlockCount == 1)
+
+        // 7. Visible complete prose subsequently records tTextMs!
+        metrics.recordAppliedEvent(validProse, atMonoMs: 1_550.0, isVisibleSurface: true, batchComplete: true)
+        #expect(metrics.tUsefulMs == 400.0)
+        #expect(metrics.tTextMs == 550.0)
+        #expect(metrics.verifiedBlockCount == 2)
+    }
+
+    @Test func ws0P09P10AndR01CrossModeEpisodeAllocationAndContractBounds() throws {
+        let now = Self.fixedClockDate
+        let controller = LioV4FocusController(deviceAlias: "ios_u", accountScope: "acct:u", initialMemoryEpoch: 1)
+
+        // Exact P09/SwiftProbe sequence: preview (`explore`) -> attachRenderedMenuHandle (`inspect` -> `object`) -> +601s expiry (`preview` -> `explore`)
+        let f1 = try controller.focusPreviewCity(episodeId: "ep_food", cityKey: "CN_110000", cityName: "北京")
+        let req1 = try controller.buildTurnCreatePayload(requestId: "req_p09_1", locale: "zh", inputRef: "in_1", now: now)
+        #expect(f1.episodeId == "ep_food")
+        #expect(req1.episodeId == "ep_food")
+        #expect(req1.mode == .preview)
+        #expect(req1.view.revision == 1)
+
+        let menuHandle = try #require(
+            LioV4MenuHandle(
+                handleId: "r_food_m3",
+                venueId: "venue_a",
+                venueName: "A分店",
+                branchLabel: "三里屯店",
+                cityKey: "CN_110000",
+                cityDisplayName: "北京",
+                menuVersion: "M3",
+                dishes: [LioV4MenuDishRef(dishId: "d1", nameZH: "宫保鸡丁", nameLocalized: "Kung Pao Chicken")],
+                evidenceSource: .verifiedScan,
+                verificationStatus: .verified,
+                ownerAccountScope: "acct:u",
+                journeyId: nil,
+                renderedToUser: true,
+                createdAt: now
+            )
+        )
+        let f2 = try #require(try controller.attachRenderedMenuHandle(menuHandle))
+        let req2 = try controller.buildTurnCreatePayload(requestId: "req_p09_2", locale: "zh", inputRef: "in_2", now: now)
+        #expect(f2.mode == .inspect)
+        #expect(f2.episodeId != "ep_food", "P09: inspect (object) MUST allocate fresh episodeId instead of reusing explore ep_food!")
+        #expect(req2.episodeId == f2.episodeId)
+        #expect(req2.view.revision == 2)
+
+        // After 601s TTL expiry, buildTurnCreatePayload transitions back to .preview (`explore`) with a fresh explore episodeId!
+        let req3 = try controller.buildTurnCreatePayload(requestId: "req_p09_3", locale: "zh", inputRef: "in_3", now: now.addingTimeInterval(601))
+        #expect(req3.mode == .preview)
+        #expect(req3.episodeId != f2.episodeId, "P09: post-expiry preview (explore) MUST NOT reuse inspect (object) episodeId!")
+        #expect(req3.view.revision == 3)
+        #expect(req3.focusRefs.subject == nil)
+
+        // Direct transitionFocus attempting to reuse `ep_food` (`explore`) with `.inspect` (`object`) throws `episodeBindingConflict`!
+        #expect(throws: LioV4ContractError.episodeBindingConflict(episodeId: "ep_food", existingKind: .explore, requestedKind: .object)) {
+            _ = try controller.transitionFocus(
+                episodeId: "ep_food",
+                journeyId: nil,
+                mode: .inspect,
+                legs: [try LioV4FocusLeg(legNo: 1, cityKey: "CN_110000", displayName: "北京")],
+                capsuleKind: .previewCity(cityName: "北京")
+            )
+        }
+
+        // Direct transitionFocus attempting to reuse a `plan` episodeId with a DIFFERENT journeyId throws `episodeJourneyConflict`!
+        _ = try controller.focusTripSlot(
+            episodeId: "ep_j1_plan",
+            journeyId: "J1",
+            cityKey: "CN_110000",
+            cityName: "北京",
+            dateSlotLabel: "12月27日晚",
+            now: now
+        )
+        #expect(throws: LioV4ContractError.episodeJourneyConflict(episodeId: "ep_j1_plan")) {
+            _ = try controller.transitionFocus(
+                episodeId: "ep_j1_plan",
+                journeyId: "J2",
+                mode: .edit,
+                legs: [try LioV4FocusLeg(legNo: 1, cityKey: "CN_440100", displayName: "广州")],
+                capsuleKind: .tripSlot(dateSlotLabel: "12月28日晚")
+            )
+        }
+
+        // R01 wire contract bounds: revision == 0, 17 legs, `/` or spaces in handles all fail closed!
+        #expect(throws: LioV4ContractError.invalidRevision(0)) {
+            _ = try LioV4ViewGeneration(deviceAlias: "ios", viewId: "v1", revision: 0)
+        }
+        #expect(throws: LioV4ContractError.invalidOpaqueHandle(field: "device_alias", value: "ios/slash")) {
+            _ = try LioV4ViewGeneration(deviceAlias: "ios/slash", viewId: "v1", revision: 1)
+        }
+        #expect(throws: LioV4ContractError.invalidOpaqueHandle(field: "subject", value: "bad/handle")) {
+            _ = try LioV4FocusRefs(subject: "bad/handle")
+        }
+        #expect(throws: LioV4ContractError.invalidLegSequence("legs must contain at most 16 items, got 17")) {
+            let tooManyLegs = try (1...17).map { idx in
+                try LioV4FocusLeg(legNo: idx, cityKey: "CN_110000")
+            }
+            let view = try LioV4ViewGeneration(deviceAlias: "ios", viewId: "v1", revision: 1)
+            _ = try LioV4TurnCreateRequest(
+                requestId: "req_17legs",
+                episodeId: "ep_17",
+                mode: .preview,
+                view: view,
+                legs: tooManyLegs,
+                locale: "zh",
+                inputRef: "in_17"
+            )
+        }
     }
 
     private final class LockedSeqCollector: @unchecked Sendable {

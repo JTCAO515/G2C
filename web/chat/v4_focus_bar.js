@@ -24,12 +24,32 @@ export const FOCUS_MODES = Object.freeze([
   'help',
 ]);
 
+export const MODE_TO_EPISODE_KIND = Object.freeze({
+  preview: 'explore',
+  compare: 'explore',
+  clarify: 'explore',
+  inspect: 'object',
+  append: 'plan',
+  replace: 'plan',
+  edit: 'plan',
+  help: 'help',
+});
+
+export function episodeKindForMode(mode) {
+  return Object.hasOwn(MODE_TO_EPISODE_KIND, mode) ? MODE_TO_EPISODE_KIND[mode] : null;
+}
+
 export const ALLOWED_PACE_VALUES = Object.freeze(['relaxed', 'balanced', 'packed']);
 export const DEFAULT_MENU_HANDLE_TTL_MS = 10 * 60 * 1000; // 10 minutes per spec §1.2
 export const DEFAULT_LIST_TTL_MS = 2 * 60 * 60 * 1000; // 2 hours default session snapshot
+export const MAX_LEGS_COUNT = 16;
+export const MAX_LEGS_JSON_BYTES = 4096;
 
 export const CITY_KEY_RE = /^[A-Z0-9_-]{1,32}$/;
-export const OPAQUE_HANDLE_RE = /^[A-Za-z0-9_.:/-]{1,96}$/;
+// Aligned 1:1 with PG 0082 & pg_store.py: rejects `/`, whitespace, and leading punctuation.
+export const OPAQUE_HANDLE_RE = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$/;
+export const OPAQUE_TOKEN_64_RE = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$/;
+export const OPAQUE_TOKEN_128_RE = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/;
 
 const FORBIDDEN_BASIS_KEYS = new Set([
   'allergyQuote',
@@ -137,6 +157,9 @@ function makeOpaqueId(prefix) {
 
 function normalizeLegs(legs) {
   if (!Array.isArray(legs)) return Object.freeze([]);
+  if (legs.length > MAX_LEGS_COUNT) {
+    throw new FocusValidationError(`legs must contain at most ${MAX_LEGS_COUNT} items (got ${legs.length})`);
+  }
   const normalized = legs.map((leg, idx) => {
     const legNo = leg?.leg_no ?? leg?.legNo ?? idx + 1;
     const cityKey = leg?.city_key ?? leg?.cityKey;
@@ -148,6 +171,10 @@ function normalizeLegs(legs) {
     }
     return Object.freeze({ leg_no: legNo, city_key: cityKey });
   });
+  const encodedBytes = new TextEncoder().encode(JSON.stringify(normalized)).length;
+  if (encodedBytes > MAX_LEGS_JSON_BYTES) {
+    throw new FocusValidationError(`legs serialized JSON must not exceed ${MAX_LEGS_JSON_BYTES} bytes`);
+  }
   return Object.freeze(normalized);
 }
 
@@ -765,17 +792,22 @@ export class ViewGenerationController {
   constructor({
     deviceAlias = null,
     viewId = null,
+    accountScope = null,
     localStore = safeGlobalStorage('localStorage'),
     now = () => Date.now(),
     menuTtlMs = DEFAULT_MENU_HANDLE_TTL_MS,
   } = {}) {
     this._now = now;
-    this.deviceAlias = deviceAlias && OPAQUE_HANDLE_RE.test(deviceAlias) ? deviceAlias : resolveDeviceAlias(localStore);
+    this.deviceAlias =
+      deviceAlias && OPAQUE_TOKEN_64_RE.test(deviceAlias) ? deviceAlias : resolveDeviceAlias(localStore);
     // Mint a fresh unique in-memory view_id per page/tab instance (never reused from sessionStorage
     // after F5 refresh, Duplicate Tab, or logout/re-login, preventing 409 FOCUS_REVISION_CONFLICT).
-    this.viewId = viewId && OPAQUE_HANDLE_RE.test(viewId) ? viewId : makeOpaqueId('view');
+    this.viewId = viewId && OPAQUE_TOKEN_64_RE.test(viewId) ? viewId : makeOpaqueId('view');
+    this._accountScope = typeof accountScope === 'string' && accountScope.trim() ? accountScope.trim() : null;
     this._revision = 0;
     this._framesByRevision = new Map();
+    this._episodeBindings = new Map(); // episodeId -> { kind, journeyId, accountScope }
+    this._episodeCounter = 0;
     this._activeFrame = null;
     this._taskRecords = new Map(); // episodeId -> Array<TaskResponseRecord>
     this._listeners = new Set();
@@ -786,6 +818,41 @@ export class ViewGenerationController {
     this.lists = new DecisionListStore({ now });
     this.menuHandles = new MenuHandleStore({ now, ttlMs: menuTtlMs });
     this.archives = new ArchivedHistoryStore();
+  }
+
+  get accountScope() {
+    return this._accountScope;
+  }
+
+  /**
+   * Resolve an episodeId guaranteed compatible with `(episodeKindForMode(mode), journeyId, accountScope)`.
+   * Allocates a brand-new episodeId whenever kind, journeyId, or accountScope changes (P09 / R02 parity).
+   */
+  resolveEpisodeId({ preferredEpisodeId = null, mode = 'preview', journeyId = null } = {}) {
+    const kind = episodeKindForMode(mode) || 'explore';
+    const cleanJourney = journeyId ?? null;
+    const matchesBinding = (b) =>
+      b && b.kind === kind && b.journeyId === cleanJourney && b.accountScope === this._accountScope;
+
+    if (typeof preferredEpisodeId === 'string' && OPAQUE_TOKEN_128_RE.test(preferredEpisodeId.trim())) {
+      const candidate = preferredEpisodeId.trim();
+      const existing = this._episodeBindings.get(candidate);
+      if (!existing || matchesBinding(existing)) return candidate;
+      this._episodeCounter += 1;
+      return makeOpaqueId(`ep_${kind}_${this._episodeCounter}`);
+    }
+    if (this._activeFrame) {
+      const curEp = this._activeFrame.episodeId;
+      const curBinding =
+        this._episodeBindings.get(curEp) || {
+          kind: episodeKindForMode(this._activeFrame.mode),
+          journeyId: this._activeFrame.journeyId ?? null,
+          accountScope: this._accountScope,
+        };
+      if (matchesBinding(curBinding)) return curEp;
+    }
+    this._episodeCounter += 1;
+    return makeOpaqueId(`ep_${kind}_${this._episodeCounter}`);
   }
 
   get activeRevision() {
@@ -865,14 +932,43 @@ export class ViewGenerationController {
     if (['append', 'replace', 'edit'].includes(mode) && !journeyId) {
       throw new FocusValidationError(`mode=${mode} requires an explicit journeyId`);
     }
-    const cleanEpisode = typeof episodeId === 'string' && episodeId.trim() ? episodeId.trim() : makeOpaqueId('ep');
+    const cleanJourneyId = journeyId ?? null;
+    if (cleanJourneyId !== null && (typeof cleanJourneyId !== 'string' || !OPAQUE_TOKEN_128_RE.test(cleanJourneyId))) {
+      throw new FocusValidationError(`invalid journeyId: ${String(journeyId)}`);
+    }
+    const rawEpisode =
+      episodeId !== undefined && episodeId !== null && String(episodeId).trim() !== ''
+        ? String(episodeId).trim()
+        : makeOpaqueId(`ep_${episodeKindForMode(mode)}`);
+    if (!OPAQUE_TOKEN_128_RE.test(rawEpisode)) {
+      throw new FocusValidationError(`invalid episodeId: ${String(episodeId)}`);
+    }
+    const cleanEpisode = rawEpisode;
+    const epKind = episodeKindForMode(mode);
+    const existingEpisodeBinding = this._episodeBindings.get(cleanEpisode);
+    if (existingEpisodeBinding) {
+      if (existingEpisodeBinding.kind !== epKind) {
+        throw new FocusRevisionConflictError(
+          `dialogue episode kind mismatch: existing='${existingEpisodeBinding.kind}', requested='${epKind}'`,
+        );
+      }
+      if (
+        existingEpisodeBinding.journeyId !== cleanJourneyId ||
+        existingEpisodeBinding.accountScope !== this._accountScope
+      ) {
+        throw new FocusRevisionConflictError(
+          'dialogue episode journey_id/account conflicts with existing episode binding',
+        );
+      }
+    }
+
     const cleanLegs = normalizeLegs(legs);
     const cleanRefs = normalizeFocusRefs(focusRefs);
     const cleanEpoch = normalizeMemoryEpoch(memoryEpoch);
 
     const rev = explicitRevision !== null ? explicitRevision : this._revision + 1;
-    if (typeof rev === 'boolean' || !Number.isSafeInteger(rev) || rev < 0) {
-      throw new FocusValidationError(`invalid revision: ${String(rev)}`);
+    if (typeof rev === 'boolean' || !Number.isSafeInteger(rev) || rev < 1) {
+      throw new FocusValidationError(`invalid revision: ${String(rev)} (must be integer >= 1)`);
     }
 
     const existing = this._framesByRevision.get(rev);
@@ -943,6 +1039,10 @@ export class ViewGenerationController {
     });
 
     this._framesByRevision.set(rev, frame);
+    this._episodeBindings.set(
+      cleanEpisode,
+      Object.freeze({ kind: epKind, journeyId: cleanJourneyId, accountScope: this._accountScope }),
+    );
     if (isAdvancing) {
       this._revision = rev;
       this._activeFrame = frame;
@@ -950,6 +1050,49 @@ export class ViewGenerationController {
     }
     this._emit();
     return frame;
+  }
+
+  /**
+   * Register a displayed menu handle `R` and attach it onto a new immutable `.inspect` frame (P09 / R02 parity).
+   * Whenever transitioning from a different episode kind (e.g. `preview` -> `inspect`), allocates a fresh
+   * `object`-kind `episodeId` so PG `cj_dialogue_episode.kind` never conflicts.
+   */
+  attachRenderedMenuHandle(
+    handleInput,
+    { episodeId = null, journeyId = undefined, legs = undefined, memoryEpoch = undefined } = {},
+  ) {
+    const registered = this.menuHandles.registerDisplayedMenu({
+      ...handleInput,
+      sourceDeviceAlias: handleInput?.sourceDeviceAlias ?? this.deviceAlias,
+      sourceViewId: handleInput?.sourceViewId ?? this.viewId,
+    });
+    if (!registered) return null;
+    const targetJourneyId =
+      journeyId !== undefined ? journeyId : (registered.journeyId ?? this._activeFrame?.journeyId ?? null);
+    const targetEpisode = this.resolveEpisodeId({
+      preferredEpisodeId: episodeId,
+      mode: 'inspect',
+      journeyId: targetJourneyId,
+    });
+    const targetLegs =
+      legs !== undefined
+        ? legs
+        : registered.cityKey
+          ? [{ leg_no: 1, city_key: registered.cityKey }]
+          : (this._activeFrame?.legs ?? []);
+    const nextRefs = {
+      ...(this._activeFrame?.focusRefs ?? {}),
+      subject: registered.handleId,
+    };
+    return this.transitionFocus({
+      episodeId: targetEpisode,
+      journeyId: targetJourneyId,
+      mode: 'inspect',
+      legs: targetLegs,
+      focusRefs: nextRefs,
+      memoryEpoch: memoryEpoch !== undefined ? memoryEpoch : (this._activeFrame?.memoryEpoch ?? null),
+      venueLabel: registered.venueName || null,
+    });
   }
 
   /**
@@ -987,10 +1130,16 @@ export class ViewGenerationController {
       if (cur && cur.focusRefs.subject) {
         const nextRefs = { ...cur.focusRefs };
         delete nextRefs.subject;
-        this.transitionFocus({
-          episodeId: cur.episodeId,
+        const nextMode = cur.mode === 'inspect' ? 'preview' : cur.mode;
+        const nextEpisodeId = this.resolveEpisodeId({
+          preferredEpisodeId: cur.episodeId,
+          mode: nextMode,
           journeyId: cur.journeyId,
-          mode: cur.mode,
+        });
+        this.transitionFocus({
+          episodeId: nextEpisodeId,
+          journeyId: cur.journeyId,
+          mode: nextMode,
           legs: cur.legs,
           focusRefs: nextRefs,
           memoryEpoch: cur.memoryEpoch,
@@ -998,7 +1147,7 @@ export class ViewGenerationController {
           targetMealSlot: cur.targetMealSlot,
           compareCities: cur.compareCities,
           preferenceCategories: [...cur.basis.preferenceCategories],
-          venueLabel: cur.venueLabel,
+          venueLabel: nextMode === 'preview' ? null : cur.venueLabel,
         });
       } else {
         this._emit();
@@ -1086,10 +1235,17 @@ export class ViewGenerationController {
     }
 
     if (nextFocusPatch && typeof nextFocusPatch === 'object') {
+      const nextMode = nextFocusPatch.mode || this._activeFrame?.mode || 'preview';
+      const nextJourney = nextFocusPatch.journeyId ?? this._activeFrame?.journeyId ?? null;
+      const nextEpisode = this.resolveEpisodeId({
+        preferredEpisodeId: nextFocusPatch.episodeId || this._activeFrame?.episodeId || originKey,
+        mode: nextMode,
+        journeyId: nextJourney,
+      });
       this.transitionFocus({
-        episodeId: nextFocusPatch.episodeId || this._activeFrame?.episodeId || originKey,
-        journeyId: nextFocusPatch.journeyId ?? this._activeFrame?.journeyId ?? null,
-        mode: nextFocusPatch.mode || this._activeFrame?.mode || 'preview',
+        episodeId: nextEpisode,
+        journeyId: nextJourney,
+        mode: nextMode,
         legs: nextFocusPatch.legs ?? this._activeFrame?.legs ?? [],
         focusRefs: nextFocusPatch.focusRefs ?? this._activeFrame?.focusRefs ?? {},
         memoryEpoch: nextFocusPatch.memoryEpoch ?? this._activeFrame?.memoryEpoch ?? null,
@@ -1345,12 +1501,22 @@ export class ViewGenerationController {
     clientSentMonoMs = null,
     nowMs = this._now(),
   }) {
+    if (typeof requestId !== 'string' || !OPAQUE_TOKEN_128_RE.test(requestId)) {
+      throw new FocusValidationError(`invalid requestId: ${String(requestId)}`);
+    }
+    if (typeof inputRef !== 'string' || !OPAQUE_TOKEN_128_RE.test(inputRef)) {
+      throw new FocusValidationError(`invalid inputRef: ${String(inputRef)}`);
+    }
+    if (actionId !== null && (typeof actionId !== 'string' || !OPAQUE_TOKEN_128_RE.test(actionId))) {
+      throw new FocusValidationError(`invalid actionId: ${String(actionId)}`);
+    }
+
     let frame = this._activeFrame;
     const activeR = this.menuHandles.getActive({ nowMs, journeyId: frame?.journeyId ?? null });
 
     if (!frame) {
       frame = this.transitionFocus({
-        episodeId: makeOpaqueId('ep'),
+        episodeId: this.resolveEpisodeId({ mode: 'preview', journeyId: null }),
         journeyId: null,
         mode: 'preview',
         legs: [],
@@ -1378,10 +1544,16 @@ export class ViewGenerationController {
     ) {
       const nextRefs = { ...frame.focusRefs };
       delete nextRefs.subject;
-      frame = this.transitionFocus({
-        episodeId: frame.episodeId,
+      const nextMode = frame.mode === 'inspect' ? 'preview' : frame.mode;
+      const nextEpisodeId = this.resolveEpisodeId({
+        preferredEpisodeId: frame.episodeId,
+        mode: nextMode,
         journeyId: frame.journeyId,
-        mode: frame.mode,
+      });
+      frame = this.transitionFocus({
+        episodeId: nextEpisodeId,
+        journeyId: frame.journeyId,
+        mode: nextMode,
         legs: frame.legs,
         focusRefs: nextRefs,
         memoryEpoch: frame.memoryEpoch,
@@ -1389,7 +1561,7 @@ export class ViewGenerationController {
         targetMealSlot: frame.targetMealSlot,
         compareCities: frame.compareCities,
         preferenceCategories: [...frame.basis.preferenceCategories],
-        venueLabel: frame.venueLabel,
+        venueLabel: nextMode === 'preview' ? null : frame.venueLabel,
       });
     }
 
@@ -1518,12 +1690,16 @@ export class ViewGenerationController {
   }
 
   /** Reset transient state safely on account switch / logout, minting a fresh viewId to avoid revision collisions. */
-  resetForAccountChange() {
+  resetForAccountChange(nextAccountScope = null) {
     this.menuHandles.onAccountSwitch();
     this.lists.resetForAccountChange();
     this.archives.clear();
     this._taskRecords.clear();
     this._framesByRevision.clear();
+    this._episodeBindings.clear();
+    this._episodeCounter = 0;
+    this._accountScope =
+      typeof nextAccountScope === 'string' && nextAccountScope.trim() ? nextAccountScope.trim() : null;
     this._activeFrame = null;
     this._revision = 0;
     this.viewId = makeOpaqueId('view');

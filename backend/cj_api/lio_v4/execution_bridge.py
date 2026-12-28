@@ -28,6 +28,7 @@ from datetime import date, datetime, timezone
 import threading
 import time
 from typing import Any, Callable, Iterable, Literal, Sequence
+from zoneinfo import ZoneInfo
 
 from ..lio_harness.data import Gate, Stretch, TripFile, TurnRequest, TurnState
 from ..lio_harness.gate import safety_gate
@@ -60,10 +61,25 @@ from ..lio_v4_turns import (
     TurnCreateResponse,
     TurnSnapshotResponse,
 )
+from .ports_and_constants import (
+    PRESERVED_FAILURE_CAPABILITIES,
+    V4_EXECUTION_VERSION,
+    PortAuthorizationError,
+    UnknownBillingStateError,
+    V4EngineUnavailableError,
+    verify_port_authorized,
+)
 
-V4_EXECUTION_VERSION: Literal['v4_harness'] = 'v4_harness'
-PRESERVED_FAILURE_CAPABILITIES: tuple[str, ...] = ('read', 'help', 'receipt', 'erasure')
 DEFAULT_MAX_CACHED_RUNS: int = 2048
+_CHINA_TZ = ZoneInfo('Asia/Shanghai')
+
+
+def _default_china_today() -> date:
+    return datetime.now(_CHINA_TZ).date()
+
+
+def _default_utc_now() -> datetime:
+    return datetime.now(timezone.utc)
 
 
 class ExecutionVersionLockError(RuntimeError):
@@ -235,6 +251,10 @@ _SAFE_ERROR_DETAILS: dict[str, str] = {
     'SERVICE_FAIL_CLOSED': 'Service fail-closed pending fence or pin reconciliation.',
     'LEGACY_ROUTE_FORBIDDEN': 'Legacy planning fallback is retired under v4.',
     'EXECUTION_VERSION_LOCKED': 'Execution version is permanently locked to v4_harness.',
+    'ENGINE_UNAVAILABLE': 'v4 turn engine is not configured; execution failed closed.',
+    'PORT_UNAUTHORIZED': 'Unapproved, forbidden-vendor, or drill-only port rejected fail-closed.',
+    'UNKNOWN_BILLING_RECONCILE_REQUIRED': 'Billing/metering state is UNKNOWN; reconcile original receipt without retrying.',
+    'INCOMPLETE_TURN_RECONCILE_REQUIRED': 'Prior execution wrote status without terminal event; reconcile original turn before retrying.',
     'VERIFICATION_FAILED': 'Whole-plan verification failed closed.',
     'V4_EXECUTION_FAILED': 'Turn execution failed closed.',
 }
@@ -246,6 +266,12 @@ def _safe_error_detail(error_code: str) -> str:
 
 
 def _classify_exception_code(exc: BaseException) -> str:
+    if isinstance(exc, V4EngineUnavailableError):
+        return 'ENGINE_UNAVAILABLE'
+    if isinstance(exc, PortAuthorizationError):
+        return 'PORT_UNAUTHORIZED'
+    if isinstance(exc, UnknownBillingStateError):
+        return 'UNKNOWN_BILLING_RECONCILE_REQUIRED'
     if isinstance(exc, BudgetGateDeniedError):
         return 'BUDGET_GATE_DENIED'
     if isinstance(exc, SupplierStreamBrokenError):
@@ -295,6 +321,8 @@ class V4ExecutionBridge:
         counters: V4ExecutionCounters | None = None,
         routing_counters: HarnessRoutingCounters | None = None,
         mono_ns_clock: Callable[[], int] = time.monotonic_ns,
+        today_provider: Callable[[], date] = _default_china_today,
+        now_utc_provider: Callable[[], datetime] = _default_utc_now,
         region: str = 'hk',
         max_cached_runs: int = DEFAULT_MAX_CACHED_RUNS,
     ) -> None:
@@ -304,6 +332,8 @@ class V4ExecutionBridge:
         self._counters = counters if counters is not None else V4ExecutionCounters()
         self._routing_counters = routing_counters if routing_counters is not None else HarnessRoutingCounters()
         self._mono_ns_clock = mono_ns_clock
+        self._today_provider = today_provider
+        self._now_utc_provider = now_utc_provider
         self._region = region
         self._max_cached_runs = max_cached_runs
         self._lock = threading.Lock()
@@ -404,17 +434,22 @@ class V4ExecutionBridge:
         locale: str = 'zh',
         today: date | None = None,
         has_saved_trip: bool = False,
+        saved_trip: TripFile | None = None,
+        saved_stretch: Stretch | None = None,
+        trip_version: str | None = None,
         legacy_planning_open: bool = False,
         custom_router: Callable[..., Route] | None = None,
     ) -> Route:
         """Route a v4 turn through `lio_harness.router.route_intent` with zero legacy fallback."""
         self.lock_run_execution_version(scope, run_ref, V4_EXECUTION_VERSION)
-        eff_today = today if today is not None else date(2026, 12, 26)
+        eff_today = today if today is not None else self._today_provider()
         eff_locale = normalize_locale(locale)
 
-        # P2-3: `preview` and `compare` modes are non-mutating previews and MUST NEVER enable `trip_edit`!
-        # `edit` mode ONLY enables `trip_edit` when an actual saved trip exists (`has_saved_trip=True`).
-        allow_trip_edit = bool(has_saved_trip and mode not in ('preview', 'compare', 'help', 'inspect', 'clarify'))
+        # P2-3 & R14: `preview` and `compare` are non-mutating previews and MUST NEVER enable `trip_edit`.
+        # `edit` enables `trip_edit` ONLY when a genuine saved Trip exists (never fabricating stub `'existing_trip'` v7
+        # and never treating `journey_id != None` with no Trip as a saved Trip!).
+        has_real_trip = (saved_trip is not None) or bool(has_saved_trip)
+        allow_trip_edit = bool(has_real_trip and mode not in ('preview', 'compare', 'help', 'inspect', 'clarify'))
 
         entry: str | None = None
         if mode == 'compare':
@@ -433,15 +468,22 @@ class V4ExecutionBridge:
             today=eff_today,
             entry=entry,
         )
-        saved_trip = TripFile(('existing_trip',), (), '7') if allow_trip_edit else None
-        saved_stretch = (
-            Stretch(message_id, datetime(2026, 12, 26, 6, 0, tzinfo=timezone.utc), 0)
-            if saved_trip is not None
-            else None
-        )
+        effective_trip: TripFile | None = None
+        effective_stretch: Stretch | None = None
+        if allow_trip_edit:
+            if saved_trip is not None:
+                effective_trip = saved_trip
+            else:
+                ver = str(trip_version) if trip_version is not None else '1'
+                effective_trip = TripFile((), (), ver)
+            effective_stretch = (
+                saved_stretch
+                if saved_stretch is not None
+                else Stretch(message_id, self._now_utc_provider(), 0)
+            )
         state = TurnState(
-            trip=saved_trip,
-            stretch=saved_stretch,
+            trip=effective_trip,
+            stretch=effective_stretch,
             legacy_planning_open=bool(legacy_planning_open),
         )
         gate: Gate = safety_gate(req, state)
@@ -547,6 +589,11 @@ class V4ExecutionBridge:
             if tombstoned_count > 0:
                 error_code = 'FENCED_ON_REPLAY'
                 error_detail = 'Stored verified blocks were tombstoned by active privacy fence.'
+            elif snap.status == 'running' and stop_ev is None:
+                # R14: Crash after writing `status` without a terminal event MUST reconcile fail-closed,
+                # NEVER masquerading as completed and NEVER authorizing a second paid run!
+                error_code = 'INCOMPLETE_TURN_RECONCILE_REQUIRED'
+                error_detail = _safe_error_detail('INCOMPLETE_TURN_RECONCILE_REQUIRED')
             elif meta is not None and meta.error_code:
                 error_code = meta.error_code
                 error_detail = meta.error_detail
@@ -642,6 +689,40 @@ class V4ExecutionBridge:
         except Exception:
             return None
 
+    def _require_engine(self, engine: Any) -> None:
+        if engine is None or not all(
+            callable(getattr(engine, attr, None))
+            for attr in ('get_binding', 'authorized_snapshot', 'append_event')
+        ):
+            self._counters.record_fail_closed(fallback_blocked=True)
+            raise V4EngineUnavailableError('v4 turn engine is missing or does not satisfy engine protocol')
+
+    def _verify_ports_and_billing_state(
+        self,
+        scope: str,
+        run_ref: str,
+        plan_request: DualTrackPlanRequest,
+    ) -> None:
+        """Fail-closed R14 preflight: reject unauthorized/forbidden/drill ports and UNKNOWN billing states."""
+        verify_port_authorized(self._planner, port_kind='planner', required=True)
+        eff_selector = getattr(plan_request, 'selector_port', None) or getattr(self._planner, '_selector_port', None)
+        eff_amap = getattr(plan_request, 'amap_port', None) or getattr(self._planner, '_amap_port', None)
+        eff_budget = getattr(plan_request, 'budget_gate', None) or getattr(self._planner, '_budget_gate', None)
+        verify_port_authorized(eff_selector, port_kind='selector_port', required=False)
+        verify_port_authorized(eff_amap, port_kind='amap_port', required=False)
+        verify_port_authorized(eff_budget, port_kind='budget_gate', required=False)
+
+        if eff_budget is not None:
+            for probe_name in ('reconcile_status', 'check_run_billing_state', 'billing_state'):
+                probe = getattr(eff_budget, probe_name, None)
+                if callable(probe):
+                    state = probe(scope, run_ref)
+                    if str(state or '').upper() == 'UNKNOWN':
+                        raise UnknownBillingStateError(
+                            f'billing state for run {run_ref!r} is UNKNOWN; reconcile before retrying'
+                        )
+                    break
+
     def execute_plan_for_turn(
         self,
         engine: Any,
@@ -652,6 +733,9 @@ class V4ExecutionBridge:
         prompt_text: str = '',
         mode: FocusMode | None = None,
         has_saved_trip: bool = False,
+        saved_trip: TripFile | None = None,
+        saved_stretch: Stretch | None = None,
+        trip_version: str | None = None,
         legacy_planning_open: bool = False,
         emit_progress_status: bool = True,
         item_root_ids: Iterable[str] = (),
@@ -664,14 +748,18 @@ class V4ExecutionBridge:
         """Execute a dual-track plan for `turn_id` on `V4TurnEngine` or `PgV4TurnStore`.
 
         Guarantees:
+        - Fails closed immediately if `engine` is missing (`V4EngineUnavailableError`).
         - Locks `(scope, binding.run_ref)` once to `'v4_harness'`.
         - Single-flight per `(scope, binding.run_ref)` + authoritative `authorized_snapshot` check:
-          concurrent threads AND cross-instance / post-restart replays NEVER double-run `DualTrackPlanner`
-          or double-charge Tier 2 Amap budgets, and ALWAYS re-project through the live privacy fence.
+          concurrent threads AND cross-instance / post-restart replays (including crashes after writing
+          `status`!) NEVER double-run `DualTrackPlanner` or double-charge Tier 2 Amap budgets, and ALWAYS
+          re-project through the live privacy fence.
         - Routes strictly via `lio_harness` (`v4_no_legacy_fallback=True`); `legacy_planning_entry_count == 0`.
+        - Enforces R14 port authorization & UNKNOWN billing reconciliation before any provider call.
         - Records unified monotonic `T_useful` telemetry via `TurnLatencyTracker`.
-        - Fails closed with structured error on any routing/tool/verification/supplier/budget fault.
+        - Fails closed with structured error on any routing/tool/verification/supplier/budget/port/billing fault.
         """
+        self._require_engine(engine)
         binding = engine.get_binding(scope, turn_id)
         run_key = (scope, binding.run_ref)
         self.lock_run_execution_version(scope, binding.run_ref, V4_EXECUTION_VERSION)
@@ -698,7 +786,7 @@ class V4ExecutionBridge:
                 return projected
 
         try:
-            # Cross-instance / restart / repeat idempotency check against authoritative turn store BEFORE planning!
+            # Cross-instance / restart / crash-after-status idempotency check BEFORE planning!
             existing_snap = engine.authorized_snapshot(scope, turn_id)
             projected_existing = self._outcome_from_authorized_snapshot(
                 binding,
@@ -721,11 +809,12 @@ class V4ExecutionBridge:
             )
 
             eff_prompt = prompt_text if prompt_text.strip() else _default_prompt_for_mode(mode, plan_request.mode)
-            # P2-3: Never enable `trip_edit` on `preview`/`compare`, and never fabricate saved trip without evidence.
+            # P2-3 & R14: Never enable `trip_edit` on `preview`/`compare`, and NEVER assume a Journey without
+            # a Trip (`binding.journey_id is not None` with `has_saved_trip=False`) has an editable saved Trip!
             if mode in ('preview', 'compare', 'help', 'inspect', 'clarify'):
                 eff_has_saved = False
             else:
-                eff_has_saved = bool(has_saved_trip or binding.journey_id is not None)
+                eff_has_saved = bool(has_saved_trip or saved_trip is not None)
 
             # 1. Route strictly inside lio_harness with zero legacy fallback (Spec §6.2 / Case #26)
             try:
@@ -738,6 +827,9 @@ class V4ExecutionBridge:
                         mode=mode,
                         locale=plan_request.locale or binding.locale,
                         has_saved_trip=eff_has_saved,
+                        saved_trip=saved_trip if eff_has_saved else None,
+                        saved_stretch=saved_stretch if eff_has_saved else None,
+                        trip_version=trip_version,
                         legacy_planning_open=legacy_planning_open,
                         custom_router=custom_router,
                     )
@@ -807,9 +899,10 @@ class V4ExecutionBridge:
             routed_channel = routed.intent.channel
             self._counters.record_v4_entry(routed_intent)
 
-            # 2. Execute DualTrackPlanner + VERIFY_BEFORE_EMIT + TurnLatencyTracker onto turn store
+            # 2. R14 preflight: verify port authorization & billing state BEFORE calling planner/supplier!
             bound_plan_req = replace(plan_request, scope=scope, run_id=binding.run_ref)
             try:
+                self._verify_ports_and_billing_state(scope, binding.run_ref, bound_plan_req)
                 plan_result, emitted_events = self._planner.execute_and_emit_to_turn(
                     engine=engine,
                     scope=scope,
@@ -826,7 +919,10 @@ class V4ExecutionBridge:
             except Exception as exc:
                 err_code = _classify_exception_code(exc)
                 safe_detail = _safe_error_detail(err_code)
+                is_unknown_billing = isinstance(exc, UnknownBillingStateError)
                 self._counters.record_fail_closed(fallback_blocked=True)
+                if is_unknown_billing:
+                    self._counters.record_duplicate_billing_prevented()
                 stop_ev = self._emit_fail_closed_stop(
                     engine,
                     scope,
@@ -872,7 +968,7 @@ class V4ExecutionBridge:
                     fail_closed=True,
                     fallback_to_legacy=False,
                     supplier_switched=False,
-                    duplicate_billing_prevented=False,
+                    duplicate_billing_prevented=is_unknown_billing,
                     error_code=err_code,
                     error_detail=safe_detail,
                     preserved_capabilities=PRESERVED_FAILURE_CAPABILITIES,
@@ -982,6 +1078,9 @@ class V4ExecutionBridge:
         plan_request: DualTrackPlanRequest | None = None,
         prompt_text: str = '',
         has_saved_trip: bool = False,
+        saved_trip: TripFile | None = None,
+        saved_stretch: Stretch | None = None,
+        trip_version: str | None = None,
         legacy_planning_open: bool = False,
         emit_progress_status: bool = True,
         item_root_ids: Iterable[str] = (),
@@ -997,6 +1096,7 @@ class V4ExecutionBridge:
         Concurrent duplicates, same-instance replays, and cross-instance replays NEVER re-execute
         the planner or double-charge Tier 2 metering budgets, and ALWAYS re-project live fences.
         """
+        self._require_engine(engine)
         created = engine.create_turn(scope, turn_req)
         eff_plan_req = (
             plan_request
@@ -1011,6 +1111,9 @@ class V4ExecutionBridge:
             prompt_text=prompt_text,
             mode=turn_req.mode,
             has_saved_trip=has_saved_trip,
+            saved_trip=saved_trip,
+            saved_stretch=saved_stretch,
+            trip_version=trip_version,
             legacy_planning_open=legacy_planning_open,
             emit_progress_status=emit_progress_status,
             item_root_ids=item_root_ids,

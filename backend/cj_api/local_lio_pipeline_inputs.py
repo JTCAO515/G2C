@@ -16,7 +16,7 @@ from .lio_pipeline_model import PLAN_UNDERSTANDING_SYSTEM
 from .lio_plan_understanding import (original_plan_turns,parse_plan_understanding,compile_plan_fields,prepare_plan_fields,
     degraded_save_enabled,parse_plan_understanding_degraded)
 from .lio_planning_grounding import PlanningTurn
-from .local_lio_planning import PlanningDetails
+from .lio_v4.ports_and_constants import PlanningDetails
 
 
 @dataclass(frozen=True)

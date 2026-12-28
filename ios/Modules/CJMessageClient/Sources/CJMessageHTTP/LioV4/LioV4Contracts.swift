@@ -2,6 +2,14 @@ import Foundation
 
 // MARK: - Build 109 G2C v4 Focus-First Wire Contracts (aligned with `backend/cj_api/lio_v4_turns.py`)
 
+/// High-level dialogue episode kind matching PG `public.cj_dialogue_episode.kind` and `pg_store._MODE_TO_EPISODE_KIND`.
+public enum LioV4EpisodeKind: String, CaseIterable, Codable, Hashable, Sendable {
+    case explore
+    case object
+    case plan
+    case help
+}
+
 /// Focus mode for an immutable `LioV4FocusFrame` and `POST /v2/turns`.
 public enum LioV4FocusMode: String, CaseIterable, Codable, Hashable, Sendable {
     case preview
@@ -12,6 +20,20 @@ public enum LioV4FocusMode: String, CaseIterable, Codable, Hashable, Sendable {
     case edit
     case clarify
     case help
+
+    /// Canonical episode kind bound immutably to `(scope, episode_id)` in Python & PG (`pg_store.py`).
+    public var episodeKind: LioV4EpisodeKind {
+        switch self {
+        case .preview, .compare, .clarify:
+            return .explore
+        case .inspect:
+            return .object
+        case .append, .replace, .edit:
+            return .plan
+        case .help:
+            return .help
+        }
+    }
 
     /// Mutating modes require an explicit `journeyId` target per spec §3.2 & `/v2/turns`.
     public var requiresJourneyTarget: Bool {
@@ -69,8 +91,11 @@ public enum LioV4Epoch {
     }
 }
 
-/// Wire & handle validation helpers matching `CITY_KEY_RE` and `OPAQUE_HANDLE_RE` in `lio_v4_turns.py`.
+/// Wire & handle validation helpers matching `CITY_KEY_RE`, `OPAQUE_HANDLE_RE`, and PG `0082` constraints.
 public enum LioV4HandleValidator {
+    public static let maxLegsCount: Int = 16
+    public static let maxLegsJSONBytes: Int = 4096
+
     public static func isValidCityKey(_ raw: String) -> Bool {
         let count = raw.utf8.count
         guard (1...32).contains(count) else { return false }
@@ -82,18 +107,47 @@ public enum LioV4HandleValidator {
         }
     }
 
-    public static func isValidOpaqueHandle(_ raw: String) -> Bool {
-        let count = raw.utf8.count
-        guard (1...96).contains(count) else { return false }
-        return raw.utf8.allSatisfy { byte in
+    /// Matches PG `^[A-Za-z0-9][A-Za-z0-9_.:-]{0,maxLength-1}$` (strictly rejects `/`, whitespace, or leading punctuation).
+    public static func isValidOpaqueToken(_ raw: String, maxLength: Int) -> Bool {
+        let bytes = raw.utf8
+        let count = bytes.count
+        guard count >= 1 && count <= maxLength, let first = bytes.first else { return false }
+        let firstOK = (65...90).contains(first) || (97...122).contains(first) || (48...57).contains(first)
+        guard firstOK else { return false }
+        return bytes.allSatisfy { byte in
             (65...90).contains(byte) // A-Z
                 || (97...122).contains(byte) // a-z
                 || (48...57).contains(byte) // 0-9
                 || byte == 95 // _
                 || byte == 46 // .
                 || byte == 58 // :
-                || byte == 47 // /
                 || byte == 45 // -
+        }
+    }
+
+    public static func isValidOpaqueHandle(_ raw: String) -> Bool {
+        isValidOpaqueToken(raw, maxLength: 96)
+    }
+
+    public static func isValidOpaqueToken128(_ raw: String) -> Bool {
+        isValidOpaqueToken(raw, maxLength: 128)
+    }
+
+    public static func validateLegs(_ legs: [LioV4FocusLeg]) throws {
+        guard legs.count <= maxLegsCount else {
+            throw LioV4ContractError.invalidLegSequence(
+                "legs must contain at most \(maxLegsCount) items, got \(legs.count)"
+            )
+        }
+        for (idx, leg) in legs.enumerated() where leg.legNo != idx + 1 {
+            throw LioV4ContractError.invalidLegSequence(
+                "legs must be sequential starting at 1; position \(idx + 1) had \(leg.legNo)"
+            )
+        }
+        if let encoded = try? JSONEncoder().encode(legs), encoded.count > maxLegsJSONBytes {
+            throw LioV4ContractError.invalidLegSequence(
+                "legs serialized JSON must not exceed \(maxLegsJSONBytes) bytes"
+            )
         }
     }
 
@@ -251,13 +305,13 @@ public struct LioV4ViewGeneration: Equatable, Hashable, Codable, Sendable {
     public let revision: Int
 
     public init(deviceAlias: String, viewId: String, revision: Int) throws {
-        guard revision >= 0 else {
+        guard revision >= 1 else {
             throw LioV4ContractError.invalidRevision(revision)
         }
-        guard LioV4HandleValidator.isValidOpaqueHandle(deviceAlias), deviceAlias.utf8.count <= 64 else {
+        guard LioV4HandleValidator.isValidOpaqueToken(deviceAlias, maxLength: 64) else {
             throw LioV4ContractError.invalidOpaqueHandle(field: "device_alias", value: deviceAlias)
         }
-        guard LioV4HandleValidator.isValidOpaqueHandle(viewId), viewId.utf8.count <= 64 else {
+        guard LioV4HandleValidator.isValidOpaqueToken(viewId, maxLength: 64) else {
             throw LioV4ContractError.invalidOpaqueHandle(field: "view_id", value: viewId)
         }
         self.deviceAlias = deviceAlias
@@ -361,17 +415,16 @@ public struct LioV4FocusFrame: Equatable, Hashable, Sendable {
         basis: LioV4FocusBasis = .empty
     ) throws {
         _ = try LioV4ViewGeneration(deviceAlias: deviceAlias, viewId: viewId, revision: revision)
-        guard !episodeId.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+        guard LioV4HandleValidator.isValidOpaqueToken128(episodeId) else {
             throw LioV4ContractError.invalidEpisodeId
+        }
+        if let journeyId, !LioV4HandleValidator.isValidOpaqueToken128(journeyId) {
+            throw LioV4ContractError.invalidOpaqueHandle(field: "journey_id", value: journeyId)
         }
         if let epoch = memoryEpoch, epoch < 0 {
             throw LioV4ContractError.invalidMemoryEpoch(epoch)
         }
-        for (idx, leg) in legs.enumerated() where leg.legNo != idx + 1 {
-            throw LioV4ContractError.invalidLegSequence(
-                "legs must be sequential starting at 1; position \(idx + 1) had \(leg.legNo)"
-            )
-        }
+        try LioV4HandleValidator.validateLegs(legs)
         if mode.requiresJourneyTarget && (journeyId == nil || journeyId?.isEmpty == true) {
             throw LioV4ContractError.missingJourneyTarget(mode)
         }
@@ -464,14 +517,20 @@ public struct LioV4TurnCreateRequest: Equatable, Encodable, Sendable {
         expectedJourneyVersion: Int? = nil,
         clientSentMonoMs: Double? = nil
     ) throws {
-        guard !requestId.isEmpty, requestId.utf8.count <= 128 else {
+        guard LioV4HandleValidator.isValidOpaqueToken128(requestId) else {
             throw LioV4ContractError.invalidField("request_id")
         }
-        guard !episodeId.isEmpty, episodeId.utf8.count <= 128 else {
+        guard LioV4HandleValidator.isValidOpaqueToken128(episodeId) else {
             throw LioV4ContractError.invalidField("episode_id")
         }
-        guard !inputRef.isEmpty, inputRef.utf8.count <= 128 else {
+        guard LioV4HandleValidator.isValidOpaqueToken128(inputRef) else {
             throw LioV4ContractError.invalidField("input_ref")
+        }
+        if let journeyId, !LioV4HandleValidator.isValidOpaqueToken128(journeyId) {
+            throw LioV4ContractError.invalidField("journey_id")
+        }
+        if let actionId, !LioV4HandleValidator.isValidOpaqueToken128(actionId) {
+            throw LioV4ContractError.invalidField("action_id")
         }
         guard (2...16).contains(locale.utf8.count) else {
             throw LioV4ContractError.invalidField("locale")
@@ -485,9 +544,7 @@ public struct LioV4TurnCreateRequest: Equatable, Encodable, Sendable {
         if let clientSentMonoMs, (!clientSentMonoMs.isFinite || clientSentMonoMs < 0) {
             throw LioV4ContractError.invalidField("client_sent_mono_ms")
         }
-        for (idx, leg) in legs.enumerated() where leg.legNo != idx + 1 {
-            throw LioV4ContractError.invalidLegSequence("non-sequential leg_no at \(idx + 1)")
-        }
+        try LioV4HandleValidator.validateLegs(legs)
         if mode.requiresJourneyTarget && (journeyId == nil || journeyId?.isEmpty == true) {
             throw LioV4ContractError.missingJourneyTarget(mode)
         }
@@ -786,7 +843,8 @@ public struct LioV4TurnWireEvent: Equatable, Codable, Sendable {
     }
 
     /// Defense-in-depth whitelist filter for redacted receipts (`eventType == .receipt && redacted == true`),
-    /// stripping any non-authoritative sensitive display fields even if leaked on the wire (Case #28 / P2-3).
+    /// stripping ALL prior display fields (including `display_summary`!) and rebuilding a fixed non-sensitive
+    /// placeholder so hotel names, room types, booking codes, restaurant names, or original prose NEVER survive (P03 / Case #28).
     public static func sanitizeRedactedReceiptPayload(
         _ payload: [String: LioV4JSONValue]
     ) -> [String: LioV4JSONValue] {
@@ -797,17 +855,13 @@ public struct LioV4TurnWireEvent: Equatable, Codable, Sendable {
             "journey_version",
             "basis_id",
             "committed_at",
-            "display_redacted",
-            "display_summary",
         ]
         var safe: [String: LioV4JSONValue] = [:]
         for (key, value) in payload where allowedKeys.contains(key) {
             safe[key] = value
         }
         safe["display_redacted"] = .bool(true)
-        if safe["display_summary"] == nil {
-            safe["display_summary"] = .string("[redacted by privacy fence]")
-        }
+        safe["display_summary"] = .string("[redacted by privacy fence]")
         return safe
     }
 
@@ -911,6 +965,8 @@ public struct LioV4TurnSnapshotResponse: Equatable, Codable, Sendable {
     public let episodeId: String
     public let status: LioV4TurnStatus
     public let lastSeq: Int
+    /// Optional explicit retention floor from server (`min_retained_seq`, nil when omitted).
+    public let minRetainedSeq: Int?
     /// Explicitly `Int?`, preserving `nil` vs `0`.
     public let memoryEpoch: Int?
     public let events: [LioV4TurnWireEvent]
@@ -922,6 +978,7 @@ public struct LioV4TurnSnapshotResponse: Equatable, Codable, Sendable {
         episodeId: String,
         status: LioV4TurnStatus,
         lastSeq: Int,
+        minRetainedSeq: Int? = nil,
         memoryEpoch: Int?,
         events: [LioV4TurnWireEvent],
         timing: LioV4TurnTimingBreakdown = LioV4TurnTimingBreakdown()
@@ -931,6 +988,7 @@ public struct LioV4TurnSnapshotResponse: Equatable, Codable, Sendable {
         self.episodeId = episodeId
         self.status = status
         self.lastSeq = lastSeq
+        self.minRetainedSeq = minRetainedSeq
         self.memoryEpoch = memoryEpoch
         self.events = events
         self.timing = timing
@@ -942,6 +1000,7 @@ public struct LioV4TurnSnapshotResponse: Equatable, Codable, Sendable {
         case episodeId = "episode_id"
         case status
         case lastSeq = "last_seq"
+        case minRetainedSeq = "min_retained_seq"
         case memoryEpoch = "memory_epoch"
         case events
         case timing
@@ -961,6 +1020,8 @@ public enum LioV4ContractError: Error, Equatable, Sendable {
     case tombstonePayloadForbidden(seq: Int)
     case invalidField(String)
     case immutableFrameConflict(revision: Int)
+    case episodeBindingConflict(episodeId: String, existingKind: LioV4EpisodeKind, requestedKind: LioV4EpisodeKind)
+    case episodeJourneyConflict(episodeId: String)
 }
 
 /// Server/wire errors returned by `/v2/turns` endpoints.

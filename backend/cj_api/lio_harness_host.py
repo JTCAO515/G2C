@@ -882,6 +882,9 @@ class HarnessDispatch:
         self._state = shared_state(database, mask) if state is None else state
 
     def _no_legacy_fallback_active(self):
+        # R14: when the retired legacy planner is absent (`_old is None`), NEVER attempt silent fallback.
+        if getattr(self, '_old', None) is None:
+            return True
         explicit = getattr(self, '_no_legacy_fallback', None)
         return v4_no_legacy_fallback_enabled() if explicit is None else bool(explicit)
 
