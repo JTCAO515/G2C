@@ -61,7 +61,7 @@ enum LioSharedPlace {
                             city: city, source: source))
     }
 
-    /// Tight urban radius (35 km) used ONLY to decide whether a coordinate should bias ranking within
+    /// Tight 35 km urban distance threshold used ONLY to decide whether a coordinate should bias ranking within
     /// an ALREADY explicitly confirmed `city` (excludes neighboring cities such as Suzhou ~85 km from Shanghai).
     private static let maximumBiasRadiusKM = 35.0
 
