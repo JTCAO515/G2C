@@ -138,6 +138,7 @@ struct LioPaymentReadinessView: View {
                 progressCard
                 checklistCard
                 atmAndFeeTipsCard
+                LioPaymentFeeSplitRescueCard(language: language)
                 wiseCard
             }
             .padding(LioTheme.Spacing.md)

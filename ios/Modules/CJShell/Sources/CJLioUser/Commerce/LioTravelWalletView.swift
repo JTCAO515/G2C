@@ -132,6 +132,7 @@ struct LioTravelWalletView: View {
                         receiptsSection
                     }
                 }
+                businessExpenseExportTile
             }
             .frame(maxWidth: LioGlassMetrics.maxBarWidth)
             .padding(.horizontal, LioTheme.Spacing.sm)
@@ -686,6 +687,41 @@ struct LioTravelWalletView: View {
                 }
             }
         }
+    }
+
+    private var businessExpenseExportTile: some View {
+        NavigationLink {
+            LioExpenseExportPackView(
+                language: language,
+                initialReceipts: displayedSnapshot.receipts
+            )
+        } label: {
+            HStack(spacing: LioTheme.Spacing.sm) {
+                Image(systemName: "doc.plaintext")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(LioTheme.vermilion)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: LioExpensePackCopy.title(language))
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(LioTheme.ink)
+                    Text(verbatim: LioExpensePackCopy.subtitle(language))
+                        .font(.caption)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 4)
+                Image(systemName: "chevron.forward")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(LioGlassPalette.muted)
+                    .accessibilityHidden(true)
+            }
+            .padding(LioTheme.Spacing.md)
+            .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+            .meGlassCard()
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("lio.travel-wallet.expense-pack")
     }
 
     private func orderStatusChip(_ status: LioCommerceOrderStatus) -> some View {

@@ -20,19 +20,22 @@ Hard compliance & privacy invariants:
 """
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+import csv
 import hashlib
 import html
+import io
 import json
+import os
 import re
 import secrets
 from typing import Any, Literal, Mapping, Sequence
 
 from ..currency import ZERO_DECIMAL_CURRENCIES as _ZERO_DECIMAL_CURRENCIES, format_iso4217_minor
-from ..orders.pii_guard import assert_no_sensitive_data, is_dob_key
+from ..orders.pii_guard import assert_no_sensitive_data, is_dob_key, redact_for_log
 from ..orders.repository import CommerceOrder
 from ..pharmacy.bilingual_meds import assert_no_medical_redline
-from ..registry import LegalEntity
+from ..registry import CommerceSwitches, LegalEntity
 from ..suppliers.esim.base import utc_now, validate_currency
 
 ExportFormat = Literal['json', 'text', 'html']
@@ -241,8 +244,8 @@ class ExpenseReceipt:
     export_format: ExportFormat
     currency: str
     gross_amount_minor: int
-    tax_amount_minor: int
-    net_amount_minor: int
+    tax_amount_minor: int | None
+    net_amount_minor: int | None
     payment_status: str
     fulfillment_status: str
     refund_status: str
@@ -254,8 +257,11 @@ class ExpenseReceipt:
     plain_text: str
     html: str
     content_sha256: str
+    total_label: str = 'Total Paid'
+    tax_status: Literal['known', 'unknown'] = 'known'
 
     def metadata_record(self) -> ReceiptMetadataRecord:
+        tax_known = self.tax_amount_minor is not None
         redacted: dict[str, Any] = {
             'receipt_number': self.receipt_number,
             'seller_name': self.seller_name,
@@ -263,9 +269,16 @@ class ExpenseReceipt:
             'service_category': self.service_category,
             'payment_status': self.payment_status,
             'fulfillment_status': self.fulfillment_status,
+            'refund_status': self.refund_status,
+            'total_label': self.total_label,
             'currency': self.currency,
             'gross_amount_formatted': format_minor_amount(self.gross_amount_minor, self.currency),
-            'tax_amount_formatted': format_minor_amount(self.tax_amount_minor, self.currency),
+            'tax_status': 'known' if tax_known else 'unknown',
+            'tax_amount_formatted': (
+                format_minor_amount(self.tax_amount_minor, self.currency)
+                if tax_known and self.tax_amount_minor is not None
+                else 'Unknown'
+            ),
         }
         if self.fee_disclosure is not None:
             redacted['fee_disclosure'] = self.fee_disclosure
@@ -279,7 +292,9 @@ class ExpenseReceipt:
             export_format=self.export_format,
             currency=self.currency,
             gross_amount_minor=self.gross_amount_minor,
-            tax_amount_minor=self.tax_amount_minor,
+            # DB column public.cj_commerce_expense_receipts.tax_amount_minor is NOT NULL DEFAULT 0;
+            # redacted_summary.tax_status='unknown' and tax_amount_formatted='Unknown' preserve unknown-tax semantics.
+            tax_amount_minor=0 if self.tax_amount_minor is None else self.tax_amount_minor,
             redacted_summary=redacted,
             content_sha256=self.content_sha256,
             generated_at=self.generated_at,
@@ -366,7 +381,35 @@ def _build_receipt_number(
     return candidate
 
 
+def _resolve_total_label(order: CommerceOrder) -> str:
+    """Resolve an honest total line label from payment, fulfillment, and refund states.
+
+    Unpaid, pending, failed/void, refunded, partially refunded, refunding, or unverified orders
+    must NEVER be labeled 'Total Paid'.
+    """
+    payment = order.payment_status.value
+    fulfillment = order.fulfillment_status.value
+    refund = order.refund_status.value
+
+    if payment in ('UNPAID', 'PENDING') or fulfillment in ('QUOTED', 'PAYMENT_PENDING'):
+        return 'Order Amount (Unpaid)'
+    if payment == 'FAILED' or fulfillment == 'FAILED':
+        return 'Order Amount (Void / Failed)'
+    if payment == 'REFUNDED' or refund == 'REFUNDED' or fulfillment == 'REFUNDED':
+        return 'Original Amount (Refunded / Void)'
+    if payment == 'PARTIALLY_REFUNDED' or refund == 'PARTIALLY_REFUNDED' or fulfillment == 'PARTIALLY_REFUNDED':
+        return 'Gross Charged (Partially Refunded)'
+    if payment == 'REFUNDING' or refund == 'REFUNDING' or fulfillment == 'REFUNDING':
+        return 'Gross Charged (Refund Pending)'
+    if fulfillment == 'UNKNOWN':
+        return 'Order Amount (Pending Verification)'
+    if payment == 'PAID' and fulfillment in ('PAID', 'BOOKING', 'CONFIRMED') and refund in ('NONE', 'FAILED'):
+        return 'Total Paid'
+    return 'Order Amount'
+
+
 def _render_plain_text(payload: Mapping[str, Any]) -> str:
+    total_label = str(payload.get('total_label') or 'Order Amount')
     lines = [
         'EXPENSE RECEIPT (ENGLISH)',
         '=' * 56,
@@ -391,7 +434,7 @@ def _render_plain_text(payload: Mapping[str, Any]) -> str:
         '-' * 56,
         f"Subtotal (excl. tax): {payload['net_amount_formatted']}",
         f"Taxes & Fees:         {payload['tax_amount_formatted']}",
-        f"Total Paid:           {payload['gross_amount_formatted']}",
+        f"{total_label + ':':<22}{payload['gross_amount_formatted']}",
     ])
     if payload.get('fee_disclosure'):
         lines.extend(['', f"DISCLOSURE: {payload['fee_disclosure']}"])
@@ -453,7 +496,7 @@ def _render_html(payload: Mapping[str, Any]) -> str:
         '<table class="totals">'
         f"<tr><td>Subtotal (excl. tax)</td><td style=\"text-align:right\">{esc(payload['net_amount_formatted'])}</td></tr>"
         f"<tr><td>Taxes &amp; Fees</td><td style=\"text-align:right\">{esc(payload['tax_amount_formatted'])}</td></tr>"
-        f"<tr><td><strong>Total</strong></td><td style=\"text-align:right\"><strong>{esc(payload['gross_amount_formatted'])}</strong></td></tr>"
+        f"<tr><td><strong>{esc(payload.get('total_label') or 'Order Amount')}</strong></td><td style=\"text-align:right\"><strong>{esc(payload['gross_amount_formatted'])}</strong></td></tr>"
         '</table>'
         f'{notes_block}'
         '</body></html>'
@@ -498,12 +541,22 @@ def generate_expense_receipt(
     raw_tax = (
         tax_amount_minor
         if tax_amount_minor is not None
-        else order.disclosure_snapshot.get('taxes_and_fees_minor', 0)
+        else order.disclosure_snapshot.get('taxes_and_fees_minor')
     )
-    tax = _require_strict_int(raw_tax, 'tax_amount_minor', min_value=0)
-    if tax > gross:
-        raise ExpenseReceiptError('tax_amount_minor cannot exceed order gross_amount_minor')
-    net = gross - tax
+    tax: int | None
+    net: int | None
+    tax_status: Literal['known', 'unknown']
+    if raw_tax is None:
+        tax = None
+        net = None
+        tax_status = 'unknown'
+    else:
+        tax = _require_strict_int(raw_tax, 'tax_amount_minor', min_value=0)
+        if tax > gross:
+            raise ExpenseReceiptError('tax_amount_minor cannot exceed order gross_amount_minor')
+        net = gross - tax
+        tax_status = 'known'
+    total_label = _resolve_total_label(order)
 
     raw_seller = str(order.disclosure_snapshot.get('actual_seller') or order.mor_entity).strip()
     if not raw_seller:
@@ -580,9 +633,11 @@ def generate_expense_receipt(
         'currency': currency,
         'net_amount_minor': net,
         'tax_amount_minor': tax,
+        'tax_status': tax_status,
         'gross_amount_minor': gross,
-        'net_amount_formatted': format_minor_amount(net, currency),
-        'tax_amount_formatted': format_minor_amount(tax, currency),
+        'total_label': total_label,
+        'net_amount_formatted': format_minor_amount(net, currency) if net is not None else 'Unknown',
+        'tax_amount_formatted': format_minor_amount(tax, currency) if tax is not None else 'Unknown',
         'gross_amount_formatted': format_minor_amount(gross, currency),
         'payment_status': order.payment_status.value,
         'fulfillment_status': order.fulfillment_status.value,
@@ -642,6 +697,8 @@ def generate_expense_receipt(
         plain_text=plain_text,
         html=rendered_html,
         content_sha256=content_sha256,
+        total_label=total_label,
+        tax_status=tax_status,
     )
 
 
@@ -731,3 +788,553 @@ class PostgresExpenseReceiptRepository:
             )
             row = cur.fetchone()
         return None if row is None else _row_to_receipt_meta(row)
+
+
+# ---------------------------------------------------------------------------
+# Build 110 (B110-3): $9.99 Alipay/WeChat -> Concur/Expensify Business Expense Pack
+# ---------------------------------------------------------------------------
+
+SWITCH_EXPENSE_PACK_ENABLED = 'CJ_COMMERCE_EXPENSE_PACK_ENABLED'
+EXPENSE_PACK_SKU = 'g2c_expense_pack_en_v1'
+EXPENSE_PACK_PRICE_USD_MINOR = 999  # USD 9.99 per trip pack
+EXPENSE_PACK_NON_TAX_DISCLAIMER_EN = (
+    'Non-Tax-Invoice Summary — Not an official China VAT fapiao. '
+    'Provided for overseas corporate expense categorization and multi-currency reconciliation only.'
+)
+FOREIGN_CARD_FEE_THRESHOLD_CNY_MINOR = 20000  # CNY 200.00
+FOREIGN_CARD_FEE_RATE = Decimal('0.03')
+
+WalletPaymentChannel = Literal['alipay', 'wechat_pay', 'g2c_order', 'card', 'cash']
+ExpenseCategory = Literal[
+    'dining',
+    'transport',
+    'lodging',
+    'translation',
+    'connectivity',
+    'business_service',
+    'shopping',
+    'other',
+]
+
+_WALLET_PAYMENT_CHANNELS: frozenset[str] = frozenset(('alipay', 'wechat_pay', 'g2c_order', 'card', 'cash'))
+_EXPENSE_CATEGORIES: frozenset[str] = frozenset((
+    'dining',
+    'transport',
+    'lodging',
+    'translation',
+    'connectivity',
+    'business_service',
+    'shopping',
+    'other',
+))
+_CONCUR_EXPENSE_TYPE_MAP: Mapping[str, str] = {
+    'dining': 'Meals - Business',
+    'transport': 'Ground Transportation',
+    'lodging': 'Lodging',
+    'translation': 'Translation & Interpreter Services',
+    'connectivity': 'Telecom / Roaming Data',
+    'business_service': 'Business Support Services',
+    'shopping': 'Supplies & Incidentals',
+    'other': 'Miscellaneous Travel Expense',
+}
+_EXPENSIFY_CATEGORY_MAP: Mapping[str, str] = {
+    'dining': 'Meals & Entertainment',
+    'transport': 'Travel - Ground',
+    'lodging': 'Lodging',
+    'translation': 'Professional Services',
+    'connectivity': 'Telecommunications',
+    'business_service': 'Professional Services',
+    'shopping': 'Office & Travel Supplies',
+    'other': 'Other Travel',
+}
+_PAYMENT_CHANNEL_LABELS: Mapping[str, str] = {
+    'alipay': 'Alipay (International Card / Wallet)',
+    'wechat_pay': 'WeChat Pay (International Card / Wallet)',
+    'g2c_order': 'Go2China Verified Order',
+    'card': 'International Card',
+    'cash': 'Cash (CNY)',
+}
+_ISO_DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
+_CSV_FORMULA_PREFIXES = ('=', '+', '-', '@', '\t', '\r')
+
+
+def is_expense_pack_enabled(
+    env: Mapping[str, str] | None = None,
+    switches: CommerceSwitches | None = None,
+) -> bool:
+    """Fail-closed gate for the $9.99 business expense pack endpoint.
+
+    Requires CJ_COMMERCE_ENABLED=on, CJ_COMMERCE_NEW_SALES_PAUSED!=on, AND
+    CJ_COMMERCE_EXPENSE_PACK_ENABLED=on. Any missing or invalid value fails closed.
+    """
+    source = os.environ if env is None else env
+    active = CommerceSwitches.from_env(source) if switches is None else switches
+    if not active.enabled or active.new_sales_paused:
+        return False
+    return source.get(SWITCH_EXPENSE_PACK_ENABLED, 'off') == 'on'
+
+
+def _neutralize_csv_cell(value: str) -> str:
+    """Neutralize spreadsheet formula injection (OWASP CSV injection defense)."""
+    cleaned = value.replace('\r\n', ' ').replace('\n', ' ').replace('\r', ' ')
+    if cleaned and cleaned[0] in _CSV_FORMULA_PREFIXES:
+        return "'" + cleaned
+    return cleaned
+
+
+def _decimal_from_minor(amount_minor: int, currency: str) -> Decimal:
+    code = validate_currency(currency)
+    if code in _ZERO_DECIMAL_CURRENCIES:
+        return Decimal(amount_minor)
+    return (Decimal(amount_minor) / Decimal(100)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+
+
+def _format_decimal_amount(amount: Decimal, currency: str) -> str:
+    code = validate_currency(currency)
+    if code in _ZERO_DECIMAL_CURRENCIES:
+        return str(amount.quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+    return f'{amount.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP):.2f}'
+
+
+@dataclass(frozen=True)
+class WalletExpenseEntry:
+    """One PII-free Chinese payment receipt entry (Alipay / WeChat Pay / G2C order)."""
+
+    entry_date: str
+    payment_channel: WalletPaymentChannel
+    merchant_zh: str
+    merchant_en: str
+    category: ExpenseCategory
+    amount_cny_minor: int
+    fx_rate_cny_to_target: Decimal
+    target_currency: str = 'USD'
+    foreign_card_fee_applied: bool = False
+    city: str = ''
+    memo: str = ''
+    receipt_ref: str = ''
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.entry_date, str) or not _ISO_DATE_RE.fullmatch(self.entry_date.strip()):
+            raise ExpenseReceiptError('entry_date must match YYYY-MM-DD')
+        if self.payment_channel not in _WALLET_PAYMENT_CHANNELS:
+            raise ExpenseReceiptError(f'unsupported payment_channel: {self.payment_channel!r}')
+        if self.category not in _EXPENSE_CATEGORIES:
+            raise ExpenseReceiptError(f'unsupported expense category: {self.category!r}')
+        if not isinstance(self.merchant_en, str) or not self.merchant_en.strip():
+            raise ExpenseReceiptError('merchant_en is required')
+        if not isinstance(self.merchant_zh, str):
+            raise ExpenseReceiptError('merchant_zh must be a string')
+        _require_strict_int(self.amount_cny_minor, 'amount_cny_minor', min_value=0)
+        validate_currency(self.target_currency)
+        try:
+            rate = Decimal(str(self.fx_rate_cny_to_target))
+        except (InvalidOperation, ValueError) as exc:
+            raise ExpenseReceiptError('fx_rate_cny_to_target must be a positive decimal') from exc
+        if not rate.is_finite() or rate <= 0:
+            raise ExpenseReceiptError('fx_rate_cny_to_target must be > 0')
+        if len(self.merchant_en.strip()) > 160 or len(self.merchant_zh.strip()) > 160:
+            raise ExpenseReceiptError('merchant name exceeds 160 chars')
+        if len(self.city.strip()) > 80 or len(self.memo.strip()) > 240 or len(self.receipt_ref.strip()) > 64:
+            raise ExpenseReceiptError('entry metadata exceeds length limits')
+
+        # Hard zero-PII & medical redline gate across all text fields.
+        _assert_receipt_safe(
+            {
+                'entry_date': self.entry_date,
+                'merchant_zh': self.merchant_zh,
+                'merchant_en': self.merchant_en,
+                'city': self.city,
+                'memo': self.memo,
+                'receipt_ref': self.receipt_ref,
+            },
+            context='expense_pack.entry',
+        )
+        object.__setattr__(self, 'entry_date', self.entry_date.strip())
+        object.__setattr__(self, 'merchant_zh', self.merchant_zh.strip())
+        object.__setattr__(self, 'merchant_en', self.merchant_en.strip())
+        object.__setattr__(self, 'target_currency', validate_currency(self.target_currency))
+        object.__setattr__(self, 'fx_rate_cny_to_target', rate)
+        object.__setattr__(self, 'city', self.city.strip())
+        object.__setattr__(self, 'memo', self.memo.strip())
+        object.__setattr__(self, 'receipt_ref', self.receipt_ref.strip())
+
+    @property
+    def foreign_card_fee_cny_minor(self) -> int:
+        if not self.foreign_card_fee_applied:
+            return 0
+        if self.payment_channel not in ('alipay', 'wechat_pay'):
+            return 0
+        if self.amount_cny_minor <= FOREIGN_CARD_FEE_THRESHOLD_CNY_MINOR:
+            return 0
+        fee = (Decimal(self.amount_cny_minor) * FOREIGN_CARD_FEE_RATE).quantize(
+            Decimal('1'), rounding=ROUND_HALF_UP
+        )
+        return int(fee)
+
+    @property
+    def total_cny_minor(self) -> int:
+        return self.amount_cny_minor + self.foreign_card_fee_cny_minor
+
+    @property
+    def converted_target_amount(self) -> Decimal:
+        cny_major = Decimal(self.total_cny_minor) / Decimal(100)
+        raw = cny_major * self.fx_rate_cny_to_target
+        if self.target_currency in _ZERO_DECIMAL_CURRENCIES:
+            return raw.quantize(Decimal('1'), rounding=ROUND_HALF_UP)
+        return raw.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+
+    def to_dict(self) -> dict[str, Any]:
+        cny_major = _decimal_from_minor(self.amount_cny_minor, 'CNY')
+        fee_major = _decimal_from_minor(self.foreign_card_fee_cny_minor, 'CNY')
+        total_cny = _decimal_from_minor(self.total_cny_minor, 'CNY')
+        converted = self.converted_target_amount
+        return {
+            'entry_date': self.entry_date,
+            'payment_channel': self.payment_channel,
+            'payment_channel_label': _PAYMENT_CHANNEL_LABELS[self.payment_channel],
+            'merchant_zh': self.merchant_zh,
+            'merchant_en': self.merchant_en,
+            'category': self.category,
+            'concur_expense_type': _CONCUR_EXPENSE_TYPE_MAP[self.category],
+            'expensify_category': _EXPENSIFY_CATEGORY_MAP[self.category],
+            'city': self.city,
+            'amount_cny_minor': self.amount_cny_minor,
+            'amount_cny_formatted': f'CNY {cny_major:.2f}',
+            'foreign_card_fee_cny_minor': self.foreign_card_fee_cny_minor,
+            'foreign_card_fee_formatted': f'CNY {fee_major:.2f}',
+            'total_cny_minor': self.total_cny_minor,
+            'total_cny_formatted': f'CNY {total_cny:.2f}',
+            'fx_rate_cny_to_target': str(self.fx_rate_cny_to_target),
+            'target_currency': self.target_currency,
+            'converted_amount_formatted': (
+                f'{self.target_currency} {_format_decimal_amount(converted, self.target_currency)}'
+            ),
+            'converted_amount_numeric': _format_decimal_amount(converted, self.target_currency),
+            'memo': self.memo,
+            'receipt_ref': self.receipt_ref,
+        }
+
+
+@dataclass(frozen=True)
+class BusinessExpensePack:
+    """Packaged $9.99 Alipay/WeChat -> Concur/Expensify English business expense bundle."""
+
+    pack_id: str
+    sku: str
+    price_usd_minor: int
+    trip_title: str
+    target_currency: str
+    entry_count: int
+    total_cny_minor: int
+    total_foreign_card_fee_cny_minor: int
+    total_target_amount_formatted: str
+    disclaimer: str
+    generated_at: datetime
+    json_payload: Mapping[str, Any]
+    concur_csv: str
+    expensify_csv: str
+    plain_text: str
+    printable_html: str
+    content_sha256: str
+
+    def to_response_dict(self) -> dict[str, Any]:
+        return {
+            'schema_version': 'g2c-business-expense-pack.v1',
+            'pack_id': self.pack_id,
+            'sku': self.sku,
+            'price_usd_minor': self.price_usd_minor,
+            'price_usd_formatted': format_minor_amount(self.price_usd_minor, 'USD'),
+            'trip_title': self.trip_title,
+            'target_currency': self.target_currency,
+            'entry_count': self.entry_count,
+            'total_cny_minor': self.total_cny_minor,
+            'total_foreign_card_fee_cny_minor': self.total_foreign_card_fee_cny_minor,
+            'total_target_amount_formatted': self.total_target_amount_formatted,
+            'disclaimer': self.disclaimer,
+            'generated_at': self.generated_at.isoformat(),
+            'content_sha256': self.content_sha256,
+            'exports': {
+                'concur_csv': self.concur_csv,
+                'expensify_csv': self.expensify_csv,
+                'plain_text': self.plain_text,
+                'printable_html': self.printable_html,
+                'json': dict(self.json_payload),
+            },
+        }
+
+
+def _build_concur_csv(entries: Sequence[WalletExpenseEntry]) -> str:
+    buf = io.StringIO()
+    writer = csv.writer(buf, lineterminator='\n')
+    writer.writerow([
+        'Transaction Date',
+        'Expense Type',
+        'Vendor',
+        'City',
+        'Payment Type',
+        'Original Amount',
+        'Original Currency',
+        'Exchange Rate',
+        'Approved Amount',
+        'Reimbursement Currency',
+        'Foreign Card Fee (CNY)',
+        'Comment',
+        'Receipt Ref',
+    ])
+    for item in entries:
+        vendor = f'{item.merchant_en} ({item.merchant_zh})' if item.merchant_zh else item.merchant_en
+        comment_parts = [part for part in (item.memo, 'Non-Tax-Invoice Summary') if part]
+        writer.writerow([
+            _neutralize_csv_cell(item.entry_date),
+            _neutralize_csv_cell(_CONCUR_EXPENSE_TYPE_MAP[item.category]),
+            _neutralize_csv_cell(vendor),
+            _neutralize_csv_cell(item.city),
+            _neutralize_csv_cell(_PAYMENT_CHANNEL_LABELS[item.payment_channel]),
+            f'{_decimal_from_minor(item.total_cny_minor, "CNY"):.2f}',
+            'CNY',
+            str(item.fx_rate_cny_to_target),
+            _format_decimal_amount(item.converted_target_amount, item.target_currency),
+            item.target_currency,
+            f'{_decimal_from_minor(item.foreign_card_fee_cny_minor, "CNY"):.2f}',
+            _neutralize_csv_cell(' | '.join(comment_parts)),
+            _neutralize_csv_cell(item.receipt_ref),
+        ])
+    return buf.getvalue()
+
+
+def _build_expensify_csv(entries: Sequence[WalletExpenseEntry], trip_tag: str) -> str:
+    buf = io.StringIO()
+    writer = csv.writer(buf, lineterminator='\n')
+    writer.writerow([
+        'Timestamp',
+        'Merchant',
+        'Amount',
+        'Currency',
+        'Category',
+        'Comment',
+        'Tag',
+        'Reimbursable',
+    ])
+    for item in entries:
+        merchant = f'{item.merchant_en} ({item.merchant_zh})' if item.merchant_zh else item.merchant_en
+        comment_parts = [
+            f'Paid via {_PAYMENT_CHANNEL_LABELS[item.payment_channel]}',
+            f'CNY {_decimal_from_minor(item.total_cny_minor, "CNY"):.2f} @ {item.fx_rate_cny_to_target}',
+        ]
+        if item.foreign_card_fee_cny_minor > 0:
+            comment_parts.append(
+                f'Incl. 3% card fee CNY {_decimal_from_minor(item.foreign_card_fee_cny_minor, "CNY"):.2f}'
+            )
+        if item.memo:
+            comment_parts.append(item.memo)
+        writer.writerow([
+            _neutralize_csv_cell(item.entry_date),
+            _neutralize_csv_cell(merchant),
+            _format_decimal_amount(item.converted_target_amount, item.target_currency),
+            item.target_currency,
+            _neutralize_csv_cell(_EXPENSIFY_CATEGORY_MAP[item.category]),
+            _neutralize_csv_cell('; '.join(comment_parts)),
+            _neutralize_csv_cell(trip_tag),
+            'Yes',
+        ])
+    return buf.getvalue()
+
+
+def _render_pack_plain_text(payload: Mapping[str, Any]) -> str:
+    lines = [
+        'CHINA BUSINESS EXPENSE SUMMARY (CONCUR / EXPENSIFY PACK)',
+        '=' * 64,
+        f"Pack ID:            {payload['pack_id']}",
+        f"Trip:               {payload['trip_title']}",
+        f"Generated At (UTC): {payload['generated_at']}",
+        f"Entries:            {payload['entry_count']}",
+        f"Total (CNY):        {payload['total_cny_formatted']}",
+        f"3% Card Fees (CNY): {payload['total_foreign_card_fee_formatted']}",
+        f"Total ({payload['target_currency']}):        {payload['total_target_amount_formatted']}",
+        '-' * 64,
+    ]
+    for item in payload['entries']:
+        lines.append(
+            f"  {item['entry_date']} | {item['merchant_en']} | {item['concur_expense_type']} | "
+            f"{item['total_cny_formatted']} -> {item['converted_amount_formatted']}"
+        )
+    lines.extend([
+        '-' * 64,
+        f"DISCLAIMER: {payload['disclaimer']}",
+    ])
+    return '\n'.join(lines) + '\n'
+
+
+def _render_pack_html(payload: Mapping[str, Any]) -> str:
+    esc = lambda val: html.escape(str(val), quote=True)
+    rows = ''.join(
+        '<tr>'
+        f"<td>{esc(item['entry_date'])}</td>"
+        f"<td>{esc(item['merchant_en'])}"
+        + (f"<br><small>{esc(item['merchant_zh'])}</small>" if item['merchant_zh'] else '')
+        + (f"<br><small>{esc(item['memo'])}</small>" if item['memo'] else '')
+        + '</td>'
+        f"<td>{esc(item['concur_expense_type'])}</td>"
+        f"<td>{esc(item['payment_channel_label'])}</td>"
+        f"<td style=\"text-align:right\">{esc(item['total_cny_formatted'])}</td>"
+        f"<td style=\"text-align:right\"><strong>{esc(item['converted_amount_formatted'])}</strong></td>"
+        '</tr>'
+        for item in payload['entries']
+    )
+    return (
+        '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+        f"<title>China Business Expense Pack — {esc(payload['trip_title'])}</title>"
+        '<style>'
+        'body{font-family:system-ui,-apple-system,sans-serif;max-width:840px;margin:24px auto;color:#111;line-height:1.45}'
+        'table{width:100%;border-collapse:collapse;margin:16px 0}'
+        'th,td{border-bottom:1px solid #ddd;padding:8px 6px;text-align:left;vertical-align:top}'
+        '.disclaimer{padding:10px 12px;border:1px solid #444;background:#f8f8f8;margin:16px 0;font-size:13px}'
+        '</style></head><body>'
+        f"<h1>China Business Expense Summary — {esc(payload['trip_title'])}</h1>"
+        f"<p><strong>Pack ID:</strong> {esc(payload['pack_id'])} | "
+        f"<strong>Issued (UTC):</strong> {esc(payload['generated_at'])} | "
+        f"<strong>Total ({esc(payload['target_currency'])}):</strong> {esc(payload['total_target_amount_formatted'])}</p>"
+        f"<div class=\"disclaimer\"><strong>{esc(payload['disclaimer'])}</strong></div>"
+        '<table><thead><tr><th>Date</th><th>Merchant</th><th>Concur Type</th><th>Channel</th>'
+        '<th style="text-align:right">CNY Total</th><th style="text-align:right">Reimbursable</th></tr></thead>'
+        f'<tbody>{rows}</tbody></table>'
+        '</body></html>'
+    )
+
+
+def generate_business_expense_pack(
+    entries: Sequence[WalletExpenseEntry],
+    *,
+    trip_title: str = 'China Business Trip',
+    target_currency: str = 'USD',
+    orders: Sequence[CommerceOrder] = (),
+    default_fx_rate_cny_to_target: Decimal = Decimal('0.1389'),
+    now: datetime | None = None,
+) -> BusinessExpensePack:
+    """Package Alipay/WeChat receipts and optional G2C orders into Concur/Expensify English exports."""
+    clean_title = str(trip_title or '').strip()
+    if not clean_title or len(clean_title) > 120:
+        raise ExpenseReceiptError('trip_title must be 1..120 characters')
+    _assert_receipt_safe(clean_title, context='expense_pack.trip_title')
+    clean_currency = validate_currency(target_currency)
+
+    combined: list[WalletExpenseEntry] = list(entries)
+    for order in orders:
+        if order.erased_at is not None or not order.user_id:
+            raise ExpenseReceiptError('cannot include an erased or unlinked order in expense pack')
+        if _resolve_total_label(order) != 'Total Paid':
+            raise ExpenseReceiptError(
+                'only paid, non-refunded Go2China orders may be exported in a business expense pack'
+            )
+        receipt = generate_expense_receipt(order, now=now)
+        if order.currency == 'CNY':
+            cny_minor = order.gross_amount_minor
+            rate = default_fx_rate_cny_to_target
+        elif order.currency == clean_currency:
+            if default_fx_rate_cny_to_target <= 0:
+                raise ExpenseReceiptError('default_fx_rate_cny_to_target must be > 0')
+            cny_minor = int(
+                (Decimal(order.gross_amount_minor) / default_fx_rate_cny_to_target).quantize(
+                    Decimal('1'), rounding=ROUND_HALF_UP
+                )
+            )
+            rate = default_fx_rate_cny_to_target
+        else:
+            raise ExpenseReceiptError(
+                f'order currency {order.currency} must be CNY or match target_currency {clean_currency}'
+            )
+        combined.append(
+            WalletExpenseEntry(
+                entry_date=receipt.generated_at.date().isoformat(),
+                payment_channel='g2c_order',
+                merchant_zh='',
+                merchant_en=receipt.seller_name,
+                category='connectivity' if order.product_type == 'esim' else (
+                    'lodging' if order.product_type == 'hotel' else (
+                        'transport' if order.product_type in ('transfer', 'flight', 'train') else 'business_service'
+                    )
+                ),
+                amount_cny_minor=cny_minor,
+                fx_rate_cny_to_target=rate,
+                target_currency=clean_currency,
+                foreign_card_fee_applied=False,
+                city=str(order.entitlement_payload.get('city') or ''),
+                memo=f'Order {receipt.receipt_number}',
+                receipt_ref=receipt.receipt_number,
+            )
+        )
+
+    if not combined:
+        raise ExpenseReceiptError('at least one expense entry is required')
+    if len(combined) > 200:
+        raise ExpenseReceiptError('maximum 200 entries per expense pack')
+    for item in combined:
+        if item.target_currency != clean_currency:
+            raise ExpenseReceiptError('all entries in a pack must share the same target_currency')
+
+    stamp = utc_now() if now is None else _require_aware_utc(now, 'now')
+    pack_id = 'ep_' + secrets.token_hex(16)
+    total_cny = sum(item.total_cny_minor for item in combined)
+    total_fee_cny = sum(item.foreign_card_fee_cny_minor for item in combined)
+    total_target = sum((item.converted_target_amount for item in combined), Decimal('0'))
+    total_target_fmt = f'{clean_currency} {_format_decimal_amount(total_target, clean_currency)}'
+
+    payload: dict[str, Any] = {
+        'schema_version': 'g2c-business-expense-pack.v1',
+        'pack_id': pack_id,
+        'sku': EXPENSE_PACK_SKU,
+        'price_usd_minor': EXPENSE_PACK_PRICE_USD_MINOR,
+        'trip_title': clean_title,
+        'target_currency': clean_currency,
+        'entry_count': len(combined),
+        'total_cny_minor': total_cny,
+        'total_cny_formatted': format_minor_amount(total_cny, 'CNY'),
+        'total_foreign_card_fee_cny_minor': total_fee_cny,
+        'total_foreign_card_fee_formatted': format_minor_amount(total_fee_cny, 'CNY'),
+        'total_target_amount_formatted': total_target_fmt,
+        'disclaimer': EXPENSE_PACK_NON_TAX_DISCLAIMER_EN,
+        'generated_at': stamp.isoformat(),
+        'entries': [item.to_dict() for item in combined],
+    }
+    _assert_receipt_safe(payload, context='expense_pack.payload')
+
+    concur_csv = _build_concur_csv(combined)
+    expensify_csv = _build_expensify_csv(combined, trip_tag=clean_title)
+    plain_text = _render_pack_plain_text(payload)
+    printable_html = _render_pack_html(payload)
+
+    for label, rendered in (
+        ('concur_csv', concur_csv),
+        ('expensify_csv', expensify_csv),
+        ('plain_text', plain_text),
+        ('printable_html', printable_html),
+    ):
+        _assert_receipt_safe(rendered, context=f'expense_pack.{label}')
+
+    canonical = json.dumps(payload, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode('utf-8')
+    content_sha256 = hashlib.sha256(canonical).hexdigest()
+
+    return BusinessExpensePack(
+        pack_id=pack_id,
+        sku=EXPENSE_PACK_SKU,
+        price_usd_minor=EXPENSE_PACK_PRICE_USD_MINOR,
+        trip_title=clean_title,
+        target_currency=clean_currency,
+        entry_count=len(combined),
+        total_cny_minor=total_cny,
+        total_foreign_card_fee_cny_minor=total_fee_cny,
+        total_target_amount_formatted=total_target_fmt,
+        disclaimer=EXPENSE_PACK_NON_TAX_DISCLAIMER_EN,
+        generated_at=stamp,
+        json_payload=payload,
+        concur_csv=concur_csv,
+        expensify_csv=expensify_csv,
+        plain_text=plain_text,
+        printable_html=printable_html,
+        content_sha256=content_sha256,
+    )
+
+
+def redact_expense_pack_error(message: str) -> str:
+    """Scrub any accidental sensitive value before writing audit/error logs."""
+    return str(redact_for_log(message))

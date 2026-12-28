@@ -20,6 +20,8 @@ from collections import deque
 from contextlib import nullcontext
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
+from decimal import Decimal
+import logging
 import os
 import secrets
 import threading
@@ -58,6 +60,20 @@ from .payments.stripe_checkout import (
     assert_not_apple_iap,
     assert_stripe_entity_policy,
     verify_stripe_webhook_signature,
+)
+from .readiness import (
+    DeviceCompatibilityInput,
+    TripStopInput,
+    derive_trip_readiness_kit,
+)
+from .receipts.expense_export import (
+    ExpenseCategory,
+    ExpenseReceiptError,
+    WalletExpenseEntry,
+    WalletPaymentChannel,
+    generate_business_expense_pack,
+    is_expense_pack_enabled,
+    redact_expense_pack_error,
 )
 from .registry import (
     CapabilityRegistry,
@@ -148,6 +164,8 @@ class SlidingWindowRateLimiter:
             'hotel_prebook': (15, 60.0),
             'transfer_search': (20, 60.0),
             'logistics_quote': (20, 60.0),
+            'readiness_derive': (60, 60.0),
+            'expense_pack_export': (15, 60.0),
         })
         self._clock = clock
         self._lock = threading.Lock()
@@ -410,6 +428,57 @@ class InternationalParcelQuoteRequest(BaseModel):
     currency: str = Field(default='CNY', min_length=3, max_length=3)
     sender_handover_note: str = Field(default='', max_length=300)
     remark: str = Field(default='', max_length=300)
+
+
+class ReadinessStopPayload(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    name_zh: str = Field(default='', max_length=160)
+    name_en: str = Field(default='', max_length=160)
+    visit_date: date | None = None
+
+
+class ReadinessDeriveRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    trip_days: int = Field(ge=1, le=180)
+    stops: list[ReadinessStopPayload] = Field(default_factory=list, max_length=100)
+    device_region: str | None = Field(default=None, max_length=40)
+    device_model: str | None = Field(default=None, max_length=80)
+    carrier_locked: bool = False
+    hardware_supports_esim: bool = True
+    ios_version_major: int | None = Field(default=None, ge=1, le=99)
+    ios_version_minor: int | None = Field(default=None, ge=0, le=99)
+    origin_region: str | None = Field(default=None, max_length=64)
+    next_region: str | None = Field(default=None, max_length=64)
+    has_domestic_flight: bool = False
+    include_all_official_anchors: bool = True
+    locale: str = Field(default='en', max_length=16)
+
+
+class ExpensePackEntryPayload(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    entry_date: str = Field(min_length=10, max_length=10)
+    payment_channel: WalletPaymentChannel
+    merchant_zh: str = Field(default='', max_length=160)
+    merchant_en: str = Field(min_length=1, max_length=160)
+    category: ExpenseCategory = 'other'
+    amount_cny_minor: int = Field(ge=0)
+    fx_rate_cny_to_target: str = Field(min_length=1, max_length=32)
+    target_currency: str = Field(default='USD', min_length=3, max_length=3)
+    foreign_card_fee_applied: bool = False
+    city: str = Field(default='', max_length=80)
+    memo: str = Field(default='', max_length=240)
+    receipt_ref: str = Field(default='', max_length=64)
+
+
+class ExpensePackExportRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    trip_title: str = Field(default='China Business Trip', min_length=1, max_length=120)
+    target_currency: str = Field(default='USD', min_length=3, max_length=3)
+    entries: list[ExpensePackEntryPayload] = Field(min_length=1, max_length=200)
 
 
 def _require_caller(services: CommerceServices, request: Request) -> CallerIdentity:
@@ -2324,6 +2393,81 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                 'supplier_order_id': order.supplier_order_id,
             },
         )
+
+    @app.post('/v1/commerce/readiness/derive')
+    def derive_readiness_kit(request: Request, body: ReadinessDeriveRequest) -> dict[str, object]:
+        caller = _require_caller(services, request)
+        _enforce_rate_limit(services, 'readiness_derive', caller.user_id)
+        try:
+            stops = tuple(
+                TripStopInput(name_zh=s.name_zh, name_en=s.name_en, visit_date=s.visit_date)
+                for s in body.stops
+            )
+            device = DeviceCompatibilityInput(
+                device_region=body.device_region,
+                device_model=body.device_model,
+                carrier_locked=body.carrier_locked,
+                hardware_supports_esim=body.hardware_supports_esim,
+                ios_version_major=body.ios_version_major,
+                ios_version_minor=body.ios_version_minor,
+            )
+            return derive_trip_readiness_kit(
+                trip_days=body.trip_days,
+                stops=stops,
+                device=device,
+                origin_region=body.origin_region,
+                next_region=body.next_region,
+                has_domestic_flight=body.has_domestic_flight,
+                include_all_official_anchors=body.include_all_official_anchors,
+                locale=body.locale,
+                now=services.clock(),
+            )
+        except (SensitiveDataError, ValueError) as exc:
+            logging.getLogger('cj_usage.audit').warning(
+                'READINESS_DERIVE_REJECTED reason=%s',
+                redact_expense_pack_error(str(exc)),
+            )
+            raise HTTPException(status_code=400, detail='invalid_readiness_request') from exc
+
+    @app.post('/v1/commerce/receipts/expense-pack/export')
+    def export_business_expense_pack(request: Request, body: ExpensePackExportRequest) -> dict[str, object]:
+        caller = _require_caller(services, request)
+        _enforce_rate_limit(services, 'expense_pack_export', caller.user_id)
+        env = services.env_provider()
+        switches = CommerceSwitches.from_env(env)
+        if not is_expense_pack_enabled(env=env, switches=switches):
+            raise HTTPException(status_code=503, detail='expense_pack_disabled')
+        try:
+            entries = tuple(
+                WalletExpenseEntry(
+                    entry_date=e.entry_date,
+                    payment_channel=e.payment_channel,
+                    merchant_zh=e.merchant_zh,
+                    merchant_en=e.merchant_en,
+                    category=e.category,
+                    amount_cny_minor=e.amount_cny_minor,
+                    fx_rate_cny_to_target=Decimal(e.fx_rate_cny_to_target),
+                    target_currency=e.target_currency,
+                    foreign_card_fee_applied=e.foreign_card_fee_applied,
+                    city=e.city,
+                    memo=e.memo,
+                    receipt_ref=e.receipt_ref,
+                )
+                for e in body.entries
+            )
+            pack = generate_business_expense_pack(
+                entries,
+                trip_title=body.trip_title,
+                target_currency=body.target_currency,
+                now=services.clock(),
+            )
+            return pack.to_response_dict()
+        except (ExpenseReceiptError, SensitiveDataError, ValueError) as exc:
+            logging.getLogger('cj_usage.audit').warning(
+                'EXPENSE_PACK_EXPORT_REJECTED reason=%s',
+                redact_expense_pack_error(str(exc)),
+            )
+            raise HTTPException(status_code=400, detail='invalid_expense_pack_request') from exc
 
 
 def create_commerce_app(services: CommerceServices) -> FastAPI:

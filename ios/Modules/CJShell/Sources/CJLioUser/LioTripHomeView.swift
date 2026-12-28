@@ -1001,6 +1001,15 @@ struct LioTripHome: View {
             arrivalTransitBar()
             LioVisaStayCountdownCard(language: language, fixedNow: fixedNow, defaultArrival: defaultArrivalDay, expandTrigger: visaStayExpandTrigger)
                 .id("lio.visa-stay.card")
+            LioTripReadinessKitCard(
+                language: language,
+                snapshot: LioTripReadinessDeriver.derive(
+                    plan: list.plan,
+                    profile: model.profile,
+                    scheduledReminders: reminders,
+                    now: nowDate
+                )
+            )
             if tools.hotelStore != nil {
                 LioArrivalHotelCard(language: language, hotel: effectiveHotel.map(LioArrivalHotel.init(myHotel:)),
                                     showDriver: { sheet = .arrivalDriver }, chooseHotel: { path.append(.hotel) })
@@ -1052,6 +1061,15 @@ struct LioTripHome: View {
                 .id("lio.visa-stay.card")
             if list.hasTrip {
                 preTripCountdownHeader(list, daysToGo: daysToGo, cityName: projection.activeCityName)
+                LioTripReadinessKitCard(
+                    language: language,
+                    snapshot: LioTripReadinessDeriver.derive(
+                        plan: list.plan,
+                        profile: model.profile,
+                        scheduledReminders: reminders,
+                        now: nowDate
+                    )
+                )
                 if let now = list.now {
                     preTripPriorityCard(now, list)
                 }

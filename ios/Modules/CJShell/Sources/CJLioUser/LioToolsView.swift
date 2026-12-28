@@ -586,6 +586,30 @@ struct LioToolsView: View {
                 ) {
                     LioTaxRefundCalculatorView(language: language)
                 }
+                essentialLink(
+                    title: LioChinaReadyT72Copy.title(language),
+                    subtitle: LioChinaReadyT72Copy.landingPulseTitle(language),
+                    symbol: "shield.checkered",
+                    id: "lio.tools.essential.t72-survival"
+                ) {
+                    LioChinaReadyT72SurvivalView(language: language)
+                }
+                essentialLink(
+                    title: LioPowerBank3CCopy.title(language),
+                    subtitle: LioShowCardI18n.text(language, en: "CAAC 3C & Wh check", zh: "国内航班 3C 秒检", fr: "Contrôle 3C & Wh", ja: "3C・Wh 判定", ru: "Проверка 3C и Вт·ч", es: "Revisión 3C y Wh", ko: "3C·Wh 검사"),
+                    symbol: "battery.100percent.bolt",
+                    id: "lio.tools.essential.powerbank-3c"
+                ) {
+                    LioPowerBank3CScannerView(language: language)
+                }
+                essentialLink(
+                    title: LioExpensePackCopy.title(language),
+                    subtitle: LioShowCardI18n.text(language, en: "In-app order CSV", zh: "站内订单报销 CSV", fr: "CSV commandes app", ja: "アプリ内注文 CSV", ru: "CSV заказов в app", es: "CSV pedidos en app", ko: "앱 내 주문 CSV"),
+                    symbol: "doc.plaintext",
+                    id: "lio.tools.essential.expense-pack"
+                ) {
+                    LioExpenseExportPackView(language: language)
+                }
             }
         }
     }

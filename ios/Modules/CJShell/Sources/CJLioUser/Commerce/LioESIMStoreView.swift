@@ -1,4 +1,5 @@
 #if os(iOS)
+import CJTripClient
 import SwiftUI
 import UIKit
 
@@ -71,6 +72,25 @@ struct LioESIMStoreView: View {
         LioESIMInstallHelper.parseLPA(manualLPAInput)
     }
 
+    private var resolvedDeviceEligibility: TripDeviceESIMEligibility {
+        let silent = TripDeviceCapabilityDetector.evaluate(TripDeviceCapabilitySnapshot())
+        if !silent.supportsNativeESIM { return silent }
+        if !checklist.notMainlandDualPhysicalSIMOnly { return .mainlandChinaDualPhysicalSIM }
+        if !checklist.carrierUnlocked { return .carrierLocked }
+        if !checklist.hardwareSupportsESIM { return .hardwareUnsupported }
+        return .esimReady
+    }
+
+    private var bufferedReadinessPlan: TripReadinessESIMPlan {
+        TripReadinessESIMPlan.derive(
+            tripDays: tripDays,
+            device: TripDeviceCapabilitySnapshot(
+                carrierLocked: !checklist.carrierUnlocked,
+                hardwareSupportsESIM: checklist.hardwareSupportsESIM
+            )
+        )
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
@@ -84,6 +104,13 @@ struct LioESIMStoreView: View {
                 }
 
                 preflightCard
+
+                if !resolvedDeviceEligibility.supportsNativeESIM {
+                    LioPhysicalSIMFallbackCard(
+                        language: language,
+                        eligibility: resolvedDeviceEligibility
+                    )
+                }
 
                 if isEnabled {
                     coverageAndTripControls
@@ -252,6 +279,18 @@ struct LioESIMStoreView: View {
             )
             .frame(minHeight: 44)
             .accessibilityIdentifier("lio.esim.trip-days")
+
+            Text(LioReadinessCopy.esimTierSummary(
+                tripDays: bufferedReadinessPlan.tripDays,
+                bufferDays: bufferedReadinessPlan.bufferedCoverageDays,
+                tierDays: bufferedReadinessPlan.recommendedTierDays,
+                dataGB: bufferedReadinessPlan.suggestedDataGB,
+                language
+            ))
+            .font(.caption)
+            .foregroundStyle(LioTheme.inkSecondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("lio.esim.buffered-tier")
         }
         .padding(LioTheme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)

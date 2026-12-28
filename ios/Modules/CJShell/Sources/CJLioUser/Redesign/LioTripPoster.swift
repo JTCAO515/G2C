@@ -259,6 +259,7 @@ struct LioTripPoster: View {
 struct LioTripPosterComposer: View {
     let data: LioTripPosterData
     let language: LioLanguage
+    var attribution: LioShareAttribution? = nil
     @Environment(\.colorScheme) private var colorScheme
     @State private var template: LioTripPoster.Template = .illustrated
     @State private var preview: LioSharedImage?
@@ -304,7 +305,7 @@ struct LioTripPosterComposer: View {
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $shared) { LioShareSheet($0).ignoresSafeArea() }
         .task(id: renderKey) {
-            guard let qr = LioShareRenderer.siteQRCode(),
+            guard let qr = LioShareRenderer.attributionQRCode(for: attribution),
                   let image = LioShareRenderer.render(LioTripPoster(data: data, template: template, language: language, qr: qr),
                                                     pixels: LioTheme.Share.poster, colorScheme: colorScheme) else {
                 failed = true
