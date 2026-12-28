@@ -19,7 +19,11 @@ import hashlib
 import json
 import unicodedata
 
-from .history import is_no_answer
+from cj_message.lio_memory_commands import (
+    redact_erased_earlier as _redact_erased_earlier_impl,
+    text_mentions_target,
+)
+from .history import EARLIER_NOTE, is_no_answer, quote as quote_earlier_text
 from .packs import pack_text
 from .prompt import SYSTEM_PROMPT
 
@@ -70,6 +74,33 @@ def _status_line(write):
 
 def _ends_with_question(text):
     return text.rstrip(_CLOSING_PUNCT).endswith(('?', '？'))
+
+
+def redact_erased_earlier(earlier, targets):
+    """Exclude turns mentioning any target in `targets` from section 5a (`earlier` day-by-day digest)."""
+    return _redact_erased_earlier_impl(
+        earlier,
+        targets,
+        earlier_note=EARLIER_NOTE,
+        quote_fn=quote_earlier_text,
+    )
+
+
+def _effective_earlier(request, state):
+    """Apply T03 mixed-erasure exclusion to `state.earlier` at context assembly time (defense-in-depth)."""
+    earlier = getattr(state, 'earlier', '') or ''
+    if not earlier:
+        return ''
+    targets = list(getattr(state, 'erased_targets', ()) or ())
+    req_text = getattr(request, 'text', '')
+    if isinstance(req_text, str) and req_text:
+        from cj_message.lio_memory_commands import extract_mixed_erasure
+        mixed = extract_mixed_erasure(req_text, locale=getattr(request, 'locale', 'en'))
+        if mixed is not None and mixed.remainder:
+            for item in mixed.targets:
+                if item not in targets:
+                    targets.append(item)
+    return redact_erased_earlier(earlier, tuple(targets))
 
 
 @dataclass(frozen=True)
@@ -449,6 +480,7 @@ def assemble(
     scope_epoch=None,
 ):
     traveler, trip = traveler_text(state.traveler), trip_text(state.trip)
+    earlier = _effective_earlier(request, state)
     # v3 Zone-4 trip placement (opt-in): when `trip_in_dynamic_tail=True`, omit the mutable TripFile from
     # the leading Zone-2 Traveler file and inject the authoritative current snapshot in Zone-4 (section ⑥)
     # so repeated edits across a stretch never contradict a stale Zone-2 trip snapshot or break KV-cache prefix.
@@ -464,11 +496,11 @@ def assemble(
         task = task_text(request, state, route, safety_lead)
         sections = (Section('1', 'system', SYSTEM_PROMPT), Section('2', 'tools', json.dumps(list(tools), ensure_ascii=False)),
                     Section('3', 'traveler', traveler, private=True), Section('4', 'trip', prefix_trip, private=True),
-                    Section('5a', 'earlier', state.earlier, private=True),
+                    Section('5a', 'earlier', earlier, private=True),
                     Section('5', 'history', '\n'.join(turn.role + ': ' + turn.text for turn in state.history), private=True),
                     Section('6', 'dynamic', dynamic, private=True), Section('7', 'task', task, private=True))
         messages = []
-        file_parts = [('About this traveler', traveler), ('This trip', prefix_trip), ('Earlier conversations, by day', state.earlier)]
+        file_parts = [('About this traveler', traveler), ('This trip', prefix_trip), ('Earlier conversations, by day', earlier)]
         if any(text for _, text in file_parts):
             messages.append(dict(role='user', content=f'[Traveler file — {DATA_NOTE}]\n' + '\n\n'.join(
                 f'{title}\n{text}' for title, text in file_parts if text)))
@@ -501,7 +533,7 @@ def assemble(
     sections = (Section('1', 'system', SYSTEM_PROMPT), Section('2', 'tools', json.dumps(list(tools), ensure_ascii=False)),
                 Section('3', 'traveler', _join_parts(traveler, prose.prefix_text), private=True),
                 Section('4', 'trip', '' if trip_in_dynamic_tail else _join_parts(trip, prose.trip_text), private=True),
-                Section('5a', 'earlier', state.earlier, private=True),
+                Section('5a', 'earlier', earlier, private=True),
                 Section('5', 'history', '\n'.join(turn.role + ': ' + turn.text for turn in state.history), private=True),
                 Section('6', 'dynamic', _join_parts(dynamic, prose.recent_text), private=True),
                 Section('7', 'task', task, private=True))
@@ -511,7 +543,7 @@ def assemble(
     # When no stable memory source exists, unsourced prefix/trip prose stays in the Traveler file.
     traveler_file = traveler if stable_msg is not None else _join_parts(traveler, prose.prefix_text)
     trip_file = '' if trip_in_dynamic_tail else (trip if stable_msg is not None else _join_parts(trip, prose.trip_text))
-    file_parts = [('About this traveler', traveler_file), ('This trip', trip_file), ('Earlier conversations, by day', state.earlier)]
+    file_parts = [('About this traveler', traveler_file), ('This trip', trip_file), ('Earlier conversations, by day', earlier)]
     if any(text for _, text in file_parts):
         messages.append(dict(role='user', content=f'[Traveler file — {DATA_NOTE}]\n' + '\n\n'.join(
             f'{title}\n{text}' for title, text in file_parts if text)))

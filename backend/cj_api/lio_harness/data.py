@@ -209,6 +209,9 @@ class TripFile:
     saved: tuple = ()  # lines describing the saved version
     preview: tuple = ()  # lines describing an unsaved preview; never called saved
     version: str | None = None
+    # P08: concrete DB snapshot timestamp paired with the handles rendered in `saved` (excluded from equality
+    # so existing TripFile value comparisons stay unchanged).
+    as_of: datetime | None = field(default=None, compare=False)
 
 
 @dataclass(frozen=True)
@@ -299,6 +302,9 @@ class TurnState:
     draft_schedule: object = None
     # v3 cross-review: optional tombstone-preserving EntityRefSnapshot (section ⑥ only, never prefix_key()).
     entity_refs: object = None
+    # T03: optional targets excluded by a mixed "forget/ignore X, also ask Y" turn; applied across both
+    # `history` and `earlier` summaries in context assembly.
+    erased_targets: tuple = ()
 
 
 @dataclass(frozen=True)

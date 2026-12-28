@@ -52,6 +52,8 @@ WISH_OPS = frozenset({'wish_add', 'wish_remove', 'wish_to_day'})
 FACT_OPS = frozenset({'set_fact', 'fixed_item_upsert', 'fixed_item_remove'})
 IMPORT_OPS = frozenset({'set_fact', 'fixed_item_upsert'})
 FACT_FIELDS = frozenset({'arrival', 'departure', 'party_size', 'pace'})
+_EVENT_FIELDS = frozenset({'arrival', 'departure'})
+_EVENT_SUBFIELDS = ('date', 'time', 'timezone', 'place')
 # (required, optional) fields of the wish ops, as trip_ops._ARGS for the Trip ops; the edit_trip schema is built
 # from both tables.
 WISH_ARGS = {
@@ -739,7 +741,8 @@ class JourneyOps:
                 if journey.device_import_action_id is not None:
                     raise DeviceImportConflict('device import consent already recorded')
                 if has_ops:
-                    plan = self._plan(cur, journey, None, ops, action_id=action_id)
+                    plan = self._plan(cur, journey, None, ops, action_id=action_id,
+                                      preserve_existing_on_missing=True)
                     if request['expected_needs_version'] != plan.needs_base:
                         raise Refused('version', None, 'trip facts changed')
                 else:
@@ -799,6 +802,44 @@ class JourneyOps:
             fields = self._needs_at(cur, journey, as_of, visible)
         saved, preview = prompt_lines(snapshot, facts_lines(fields), visible=visible)
         return saved, preview, snapshot.trip.version if snapshot.trip is not None else None
+
+    def prompt_basis(self, *, as_of=None):
+        """P08: Section 4 snapshot paired with its effective handle timestamp ``(saved, preview, version, effective_as_of)``.
+
+        Starts from ``as_of`` (the stretch start). If a formal journey was created/adopted after ``as_of``,
+        or the active journey's Trip version (including None -> v1, v1 -> v2, or withdrawal) or wish list
+        advanced past ``as_of``, refreshes to the current committed snapshot in the same transaction and
+        returns the concrete DB clock timestamp ``effective_as_of`` so read prompts and structured ``edit_trip``
+        handles stay bound to the newly added/replaced item IDs while still rejecting stale versions committed
+        after this read.
+        """
+        with self.repository.transaction() as cur:
+            journey = self.store.active_in(cur)
+            if journey is None:
+                saved, preview = prompt_lines(None)
+                return saved, preview, None, as_of
+            effective = as_of
+            if as_of is not None:
+                cur.execute('SELECT %s::timestamptz < created_at, clock_timestamp() '
+                            'FROM cj_journey WHERE scope=%s AND journey_id=%s',
+                            (as_of, self.scope, journey.journey_id))
+                created_after, db_now = cur.fetchone()
+                if created_after:
+                    effective = db_now
+                else:
+                    snap_then = self.store.snapshot_in(cur, journey, as_of)
+                    snap_now = self.store.snapshot_in(cur, journey, None)
+                    then_trip = (snap_then.trip.trip_id, snap_then.trip.version) if snap_then.trip is not None else None
+                    now_trip = (snap_now.trip.trip_id, snap_now.trip.version) if snap_now.trip is not None else None
+                    then_wish_ids = {w.wish_id for w in snap_then.wishes}
+                    added_wish = any(w.wish_id not in then_wish_ids for w in snap_now.wishes)
+                    if then_trip != now_trip or added_wish:
+                        effective = db_now
+            snapshot = self.store.snapshot_in(cur, journey, effective)
+            visible = self._visibility(cur, journey)
+            fields = self._needs_at(cur, journey, effective, visible)
+        saved, preview = prompt_lines(snapshot, facts_lines(fields), visible=visible)
+        return saved, preview, (snapshot.trip.version if snapshot.trip is not None else None), effective
 
     def _visibility(self, cur, journey):
         cur.execute('SELECT wish_id,removed_action_id FROM cj_journey_wish '
@@ -1098,7 +1139,8 @@ class JourneyOps:
         plan.diff = [dict(entry, op=chosen[entry['op']]) for entry in plan.diff]
         return plan
 
-    def _plan(self, cur, journey, document, ops, *, action_id, indices=None, held=frozenset()):
+    def _plan(self, cur, journey, document, ops, *, action_id, indices=None, held=frozenset(),
+              preserve_existing_on_missing=False):
         """Apply ``ops`` by code: Trip ops through the engine (one atomic call), wishes here. Refused on error."""
         if type(ops) is not list or not 1 <= len(ops) <= MAX_OPS:
             raise Refused('invalid', None, f'1..{MAX_OPS} ops required')
@@ -1112,7 +1154,8 @@ class JourneyOps:
                 raise Refused('invalid', index, 'op object required')
             kind = op['op']
             if kind in FACT_OPS:
-                self._fact(cur, journey, plan, index, op)
+                self._fact(cur, journey, plan, index, op,
+                           preserve_existing_on_missing=preserve_existing_on_missing)
                 continue
             if kind == CREATE:
                 if index != 0 or document is not None or journey.trip_id is not None:
@@ -1223,8 +1266,15 @@ class JourneyOps:
         another NEEDS writer."""
         return 'journey-' + _sha(f'{self.scope}\x00{action_id}'.encode())[:40]
 
-    def _fact(self, cur, journey, plan, index, op):
-        """Plan one fact op on the NEEDS fields (whole-field replacement, as NEEDS manual patches do)."""
+    def _fact(self, cur, journey, plan, index, op, *, preserve_existing_on_missing=False):
+        """Plan one fact op on the NEEDS fields with subfield delta merge for events (T04).
+
+        For event fields (`arrival`, `departure`), strictly distinguishes:
+        - omitted subfield ("not provided"): preserves the existing subfield (or defaults to `missing`);
+        - explicit `{"state": "missing"}`: clears the subfield (except additive `device_import`, which
+          never wipes an already non-missing server subfield with a `missing` placeholder);
+        - explicit `{"state": "unknown"}` / `uncertain` / `known`: sets the subfield as specified.
+        """
         if self.needs_scope is None:
             raise Refused('invalid', index, 'trip facts are not available here')
         if plan.needs_fields is None:
@@ -1235,10 +1285,43 @@ class JourneyOps:
             if kind == 'set_fact':
                 if set(op) != {'op', 'field', 'value'} or op['field'] not in FACT_FIELDS:
                     raise Refused('invalid', index, 'set_fact needs field (arrival, departure, party_size, pace) and value')
-                validate_fields({op['field']: op['value']})
-                before = fields.get(op['field'])
-                fields[op['field']] = plan.needs_changes[op['field']] = json.loads(packed(op['value']))
-                plan.diff.append(dict(op=index, kind=kind, item=op['field'], before=before, after=op['value']))
+                field_name = op['field']
+                raw_value = op['value']
+                before = fields.get(field_name)
+                if field_name in _EVENT_FIELDS:
+                    if (type(raw_value) is not dict or not raw_value
+                            or not set(raw_value) <= set(_EVENT_SUBFIELDS)):
+                        raise Refused('invalid', index,
+                                      'event set_fact value must be a non-empty object of date/time/timezone/place')
+                    merged = {}
+                    for sub in _EVENT_SUBFIELDS:
+                        existing_sub = before.get(sub) if isinstance(before, dict) and sub in before else None
+                        if sub in raw_value:
+                            incoming_sub = raw_value[sub]
+                            if (preserve_existing_on_missing
+                                    and incoming_sub == {'state': 'missing'}
+                                    and isinstance(existing_sub, dict)
+                                    and existing_sub.get('state') != 'missing'):
+                                merged[sub] = json.loads(packed(existing_sub))
+                            else:
+                                merged[sub] = json.loads(packed(incoming_sub))
+                        else:
+                            merged[sub] = (json.loads(packed(existing_sub))
+                                           if isinstance(existing_sub, dict)
+                                           else {'state': 'missing'})
+                    validate_fields({field_name: merged})
+                    fields[field_name] = plan.needs_changes[field_name] = merged
+                    plan.diff.append(dict(op=index, kind=kind, item=field_name, before=before, after=merged))
+                    return
+                validate_fields({field_name: raw_value})
+                merged_obs = json.loads(packed(raw_value))
+                if (preserve_existing_on_missing
+                        and merged_obs == {'state': 'missing'}
+                        and isinstance(before, dict)
+                        and before.get('state') != 'missing'):
+                    merged_obs = json.loads(packed(before))
+                fields[field_name] = plan.needs_changes[field_name] = merged_obs
+                plan.diff.append(dict(op=index, kind=kind, item=field_name, before=before, after=merged_obs))
                 return
             items = [dict(x) for x in fields.get('fixed_items', [])]
             if kind == 'fixed_item_upsert':

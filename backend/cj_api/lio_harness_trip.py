@@ -93,23 +93,46 @@ def _failed(what, error):
     _audit.info('LIO_HARNESS_TRIP_UNAVAILABLE read=%s error=%s', what, type(error).__name__)
 
 
-def hooks(database, mask=None, *, enabled=trip_read_enabled, ops=_ops):
+def hooks(database, mask=None, *, enabled=trip_read_enabled, ops=_ops, refresh_basis=False):
     """(trip_snapshot, trip_changes). `mask` is the id mask the earlier turns get (#2661 S-5): a trip line carries the
-    traveler's own words too. A mask that raises is not caught: the text is then not sent at all."""
+    traveler's own words too. A mask that raises is not caught: the text is then not sent at all.
+
+    Direct `snapshot(scope, as_of)` calls keep ADR-0014 §8's strict historical `as_of` contract (`prompt_file`),
+    while `snapshot.refresh_basis(scope, as_of)` (and `refresh_basis=True`) uses `JourneyOps.prompt_basis` (P08)
+    so `HarnessState.load` refreshes the structured read/edit basis whenever a formal journey or Trip version
+    advances mid-stretch.
+    """
     def masked(lines):
         # One line stays one line: a description, a wish or a title may hold newlines, and the traveler's words must not
         # be able to start a line of App material (#2661 §2.5, as lio_state._noted does). split() takes U+2028 and U+0085 too.
         return tuple(' '.join((line if mask is None else mask(line)).split()) for line in lines)
 
-    def snapshot(scope, as_of):
+    def _read_snapshot(scope, as_of, *, use_basis):
         if not enabled():
             return None
         try:
-            saved, preview, version = ops(database, scope).prompt_file(as_of=as_of)
+            journeys = ops(database, scope)
+            if use_basis and hasattr(journeys, 'prompt_basis'):
+                saved, preview, version, effective_as_of = journeys.prompt_basis(as_of=as_of)
+                return TripFile(
+                    masked(saved),
+                    masked(preview),
+                    None if version is None else str(version),
+                    as_of=effective_as_of,
+                )
+            saved, preview, version = journeys.prompt_file(as_of=as_of)
         except Exception as error:
             _failed('snapshot', error)
             return None
         return TripFile(masked(saved), masked(preview), None if version is None else str(version))
+
+    def snapshot(scope, as_of):
+        return _read_snapshot(scope, as_of, use_basis=refresh_basis)
+
+    def snapshot_basis(scope, as_of):
+        return _read_snapshot(scope, as_of, use_basis=True)
+
+    snapshot.refresh_basis = snapshot_basis
 
     def changes(scope, since, locale):
         if not enabled():
@@ -160,6 +183,14 @@ def _parse_edit_call(raw):
     return parse_arguments({'ops': value['ops']}), ask_replace
 
 
+def _handles_as_of(state):
+    """P08: return the concrete DB snapshot timestamp paired with the handles rendered in section 4/6."""
+    trip_as_of = getattr(getattr(state, 'trip', None), 'as_of', None)
+    if trip_as_of is not None:
+        return trip_as_of
+    return state.stretch.started_at if state.stretch is not None else None
+
+
 def _unnamed_user_items(journeys, ops, request, state):
     """#2426: distinct origin='user' item ids that this proposal would remove or replace without being named in the
     traveler's message. Empty when fewer than two remove/replace ops exist or no snapshot is available."""
@@ -167,7 +198,7 @@ def _unnamed_user_items(journeys, ops, request, state):
     if len(handles_of) < 2:
         return ()
     from cj_trip.journey import handles
-    snapshot = journeys.store.read_snapshot(as_of=state.stretch.started_at)
+    snapshot = journeys.store.read_snapshot(as_of=_handles_as_of(state))
     if snapshot is None or snapshot.document is None:
         return ()
     mapping, items = handles(snapshot), {item['id']: item for item in snapshot.document['items']}
@@ -248,7 +279,7 @@ def edit_trip(database, run, call, request, state, *, ops=_ops, mask=None):
             journeys = _ops(database, request.account, observed_records=observed, today=getattr(request, 'today', None))
         else:
             journeys = ops(database, request.account)
-        port = TripSavePort(request, journeys, n=1, handles_as_of=state.stretch.started_at)
+        port = TripSavePort(request, journeys, n=1, handles_as_of=_handles_as_of(state))
         action = write_action(request, 'trip_save', _LABEL, EDIT_TARGET, {'ops': proposed})
         unnamed = _unnamed_user_items(journeys, proposed, request, state)
         if len(unnamed) >= 2 and not ask_replace:

@@ -105,7 +105,7 @@ def create_composed_app(*, environment, jwt_configuration, verification_keys,
                         manual_preview_configuration=None,
                         usage_status_configuration=None,resolve_usage_status=None,
                         original_usage_configuration=None,resolve_original_usage_run=None,
-                        cleanup_progress_configuration=None,resolve_cleanup_progress=None,
+                        cleanup_progress_configuration=None,resolve_cleanup_progress=None,cleanup_gateway=None,
                         run_events_configuration=None, resolve_travel_repository=None,formal_memory_producer=None,
                         ops_console=None, ops_roster=None,
                         v4_turns_engine=None, v4_turns_auth_checker=None, v4_turns_scope_resolver=None,
@@ -214,6 +214,9 @@ def create_composed_app(*, environment, jwt_configuration, verification_keys,
                       _v4_turns_scope_resolver=v4_turns_scope_resolver,
                       _v4_turns_execution_bridge=v4_turns_execution_bridge,
                       _v4_turns_plan_request_factory=v4_turns_plan_request_factory)
+    if cleanup_gateway is not None:
+        from .cleanup_progress_routes import attach_cleanup_progress_gateway
+        attach_cleanup_progress_gateway(app, cleanup_gateway)
     if feedback_scope_binder is not None:
         from cj_feedback.diagnostics import DiagnosticReader
         from .feedback_diagnostic_routes import register_feedback_diagnostic_routes

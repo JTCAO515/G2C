@@ -49,6 +49,9 @@ def _parse(raw,version,fields,alternatives=None):
 
 
 def register_account_cleanup_routes(app,gateway,*,apple_revocation=None):
+    if gateway is not None:
+        from .cleanup_progress_routes import attach_cleanup_progress_gateway
+        attach_cleanup_progress_gateway(app, gateway)
     def project(request):
         def encode(value):
             raw=compact(dict(request_id=request.state.request_id,**value), ensure_ascii=True, allow_nan=True)

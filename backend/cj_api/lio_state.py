@@ -66,6 +66,7 @@ from cj_message.lio_context_given import fail, note, note_derived
 from cj_strict_json import compact
 
 from .lio_assistant_context import SAVE_UNPROVED_EFFECT, _REPLY_ALLOWED, apply_save_proof
+from .lio_harness.context import text_mentions_target
 from .lio_harness.data import City, Stretch, TravelerFile, TurnState
 from .lio_harness.history import CHINA, EARLIER_DAYS, Turn, day_digest, history, layout
 
@@ -156,6 +157,75 @@ def _noted(entry):
     return f"Noted: {' '.join(entry.key.split())}: {' '.join(entry.text.split())}"
 
 
+_OMITTED_PRIOR_PLACEHOLDER = {
+    'zh': '（本轮已跳过相关内容）',
+    'en': '[omitted from this turn]',
+}
+
+
+def _apply_historical_mixed_erasures(laid_earlier, laid_stretch, intact, locale):
+    """T03: apply mixed "forget/ignore X, also ask Y" exclusions from prior turns chronologically.
+
+    When a prior turn asked to skip/forget X (e.g. before a 6h+1s gap or 40-turn cut), earlier turns
+    mentioning X (user or assistant echo) are omitted from `earlier` summaries and redacted in `stretch`,
+    and the mixed turn itself keeps only its unrelated remainder when splittable (or is omitted when
+    unsplittable or its reply repeated X). Unrelated turns stay untouched.
+    """
+    all_turns = [*laid_earlier, *laid_stretch]
+    if not all_turns:
+        return laid_earlier, laid_stretch
+    from cj_message.lio_memory_commands import extract_mixed_erasure
+    erasures = []
+    for idx, turn in enumerate(all_turns):
+        if turn.message_id not in intact:
+            continue
+        mixed = extract_mixed_erasure(turn.text, locale=locale)
+        # Match lio_harness_host.py: only genuine mixed-intent erasures (with a follow-up remainder)
+        # are applied here; pure memory-deletion requests without a durable in-chat erasure backend
+        # stay governed by R-0 and CJ_LIO_MEMORY_MASK (#2643).
+        if mixed is not None and mixed.remainder:
+            erasures.append((idx, mixed))
+    if not erasures:
+        return laid_earlier, laid_stretch
+
+    placeholder = _OMITTED_PRIOR_PLACEHOLDER['zh' if locale == 'zh' else 'en']
+    erasure_by_idx = dict(erasures)
+    split_at = len(laid_earlier)
+    filtered_earlier = []
+    filtered_stretch = []
+    for idx, turn in enumerate(all_turns):
+        active_targets = []
+        for e_idx, mixed in erasures:
+            if e_idx >= idx:
+                for t in mixed.targets:
+                    if t not in active_targets:
+                        active_targets.append(t)
+        is_earlier = idx < split_at
+        if not active_targets:
+            (filtered_earlier if is_earlier else filtered_stretch).append(turn)
+            continue
+        own_mixed = erasure_by_idx.get(idx)
+        reply_hit = text_mentions_target(turn.reply, active_targets)
+        if own_mixed is not None:
+            # Keep only the unrelated remainder when cleanly splittable and neither remainder nor reply echoes X.
+            if (own_mixed.remainder
+                    and not text_mentions_target(own_mixed.remainder, active_targets)
+                    and not reply_hit):
+                cleaned = replace(turn, text=own_mixed.remainder)
+                (filtered_earlier if is_earlier else filtered_stretch).append(cleaned)
+            elif not is_earlier:
+                filtered_stretch.append(replace(turn, text=placeholder, reply=None))
+            continue
+        if text_mentions_target(turn.text, active_targets) or reply_hit:
+            if not is_earlier:
+                new_text = placeholder if text_mentions_target(turn.text, active_targets) else turn.text
+                new_reply = placeholder if (turn.reply is not None and reply_hit) else turn.reply
+                filtered_stretch.append(replace(turn, text=new_text, reply=new_reply))
+            continue
+        (filtered_earlier if is_earlier else filtered_stretch).append(turn)
+    return tuple(filtered_earlier), tuple(filtered_stretch)
+
+
 class WithinConversation(tuple):
     """A masker's turns, each weighed within its own conversation only (lio_memory_mask past MAX_SCAN, B1 of #3023):
     a RUN handed another conversation's turns under it gets no complete record (`fail`)."""
@@ -224,8 +294,16 @@ class HarnessState:
         updates = []
         traveler = self._traveler(scope, started, updates)
         traveler = self._safety(laid, started, traveler, updates)
-        trip = None if self.trip_snapshot is None else self.trip_snapshot(scope, started)
-        changes = () if self.trip_changes is None else tuple(self.trip_changes(scope, started, request.locale))
+        trip_reader = getattr(self.trip_snapshot, 'refresh_basis', None) or self.trip_snapshot
+        trip = None if trip_reader is None else trip_reader(scope, started)
+        # P08: pair `trip_changes` with the effective trip snapshot basis when a formal journey/Trip
+        # was created, adopted, or version-advanced mid-stretch.
+        trip_since = (
+            trip.as_of
+            if trip is not None and getattr(trip, 'as_of', None) is not None
+            else started
+        )
+        changes = () if self.trip_changes is None else tuple(self.trip_changes(scope, trip_since, request.locale))
         updates += changes
         writes = () if self.write_reader is None else tuple(self.write_reader(scope, tuple(t.run_id for t in bounds.stretch)))
         if trip is not None or changes or writes:
@@ -233,7 +311,10 @@ class HarnessState:
             # changes and write results keep the rule before records. TripFile has no Trip id yet; #2687 notes
             # trip=(trip_id, version) when its hook returns one, for R-1a's clearing watermark.
             note_derived(request.run_id)
-        earlier = day_digest(laid.earlier, started)
+        effective_earlier_turns, effective_stretch_turns = _apply_historical_mixed_erasures(
+            laid.earlier, laid.stretch, intact, request.locale,
+        )
+        earlier = day_digest(effective_earlier_turns, started)
         same_chat = [turn for turn in prior if turn.conversation_id == current.conversation_id]
         latest = max(same_chat, key=lambda turn: turn.sequence, default=None)
         planning = None if latest is None else contexts.get(latest.message_id)
@@ -279,7 +360,7 @@ class HarnessState:
         _audit.info('LIO_HARNESS_STATE run_id=%s turns=%d stretch_turns=%d earlier_turns=%d forced=%s masked=%d '
                     'withheld=%s', request.run_id, len(prior), len(laid.stretch), len(laid.earlier), laid.forced, count,
                     withheld)
-        return TurnState(traveler=traveler, trip=trip, earlier=earlier, history=history(laid.stretch, request.locale),
+        return TurnState(traveler=traveler, trip=trip, earlier=earlier, history=history(effective_stretch_turns, request.locale),
                          city=city, updates=tuple(updates), writes=writes,
                          legacy_planning_open=planning is not None and planning.get('status') in PLANNING_WAITS,
                          stretch=stretch)

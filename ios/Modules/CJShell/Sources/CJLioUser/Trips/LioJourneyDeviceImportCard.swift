@@ -1,5 +1,30 @@
 import CJTripClient
 import Foundation
+import Observation
+
+/// Version pair bound to a confirmation dialog or import preview (`T05`).
+struct LioJourneyShownVersion: Equatable, Hashable, Sendable {
+    let tripVersion: Int
+    let needsVersion: Int
+
+    static func from(_ snapshot: JourneyV1.Snapshot?) -> LioJourneyShownVersion? {
+        guard snapshot?.journey != nil else { return nil }
+        return LioJourneyShownVersion(
+            tripVersion: snapshot?.trip?.version ?? 0,
+            needsVersion: snapshot?.facts?.needsVersion ?? 0
+        )
+    }
+}
+
+/// Strongly binds `(journeyID, target, shownVersion, clientActionID)` to a destructive delete/clear dialog (`T05`).
+struct LioJourneyDeleteConfirmation: Equatable, Sendable {
+    let journeyID: String
+    let entry: LioJourneyDeletableEntry
+    let shownVersion: LioJourneyShownVersion
+    let clientActionID: String
+
+    var target: LioJourneyDeletableEntry.Target { entry.target }
+}
 
 /// What local trip details exist on the phone and would be uploaded after explicit consent (ADR-0014 §8).
 struct LioJourneyDeviceImportSummary: Equatable, Sendable {
@@ -116,11 +141,24 @@ enum LioJourneyFieldDeleteCopy {
     static func cancel(_ language: LioLanguage) -> String {
         language.text("Cancel", "取消")
     }
+
+    static func versionChangedNotice(label: String, newDetail: String?, _ language: LioLanguage) -> String {
+        if let newDetail, !newDetail.isEmpty {
+            return language.text(
+                "\(label) updated while you were confirming (\(newDetail)). Please review the latest details and tap again to confirm.",
+                "「\(label)」在确认前已更新为新版本（\(newDetail)）。请核对最新内容后再点一次确认。"
+            )
+        }
+        return language.text(
+            "Your trip updated while you were confirming. Please review the latest details before making changes.",
+            "你的行程在确认前已更新为新版本，旧确认弹窗已作废，请核对最新内容后再操作。"
+        )
+    }
 }
 
 /// One clearable saved trip detail, fixed item (flight/hotel), or wish row for the Itinerary deletion section.
 struct LioJourneyDeletableEntry: Identifiable, Equatable, Sendable {
-    enum Target: Equatable, Sendable {
+    enum Target: Equatable, Hashable, Sendable {
         case field(LioJourneyStore.ClearableField)
         case wish(id: String)
 
@@ -183,10 +221,28 @@ struct LioJourneyDeletableEntry: Identifiable, Equatable, Sendable {
     }
 
     @MainActor
-    static func performDelete(_ target: Target, on store: LioJourneyStore) async -> LioJourneyStore.Outcome {
+    static func performDelete(
+        _ target: Target,
+        on store: LioJourneyStore,
+        expectedJourneyID: String? = nil,
+        expectedVersion: LioJourneyShownVersion? = nil,
+        actionID: String = JourneyV1.newActionID()
+    ) async -> LioJourneyStore.Outcome {
         switch target {
-        case .field(let field): return await store.clearField(field)
-        case .wish(let id): return await store.removeWish(id)
+        case .field(let field):
+            return await store.clearField(
+                field,
+                expectedJourneyID: expectedJourneyID,
+                expectedVersion: expectedVersion,
+                actionID: actionID
+            )
+        case .wish(let id):
+            return await store.removeWish(
+                id,
+                expectedJourneyID: expectedJourneyID,
+                expectedVersion: expectedVersion,
+                actionID: actionID
+            )
         }
     }
 
@@ -218,6 +274,157 @@ struct LioJourneyDeletableEntry: Identifiable, Equatable, Sendable {
         guard let event = raw as? [String: Any] else { return nil }
         let parts = ["date", "time", "place"].compactMap { observationSummary(event[$0]) }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+}
+
+/// Owns confirmation dialog version-binding and per-(journeyID, target) `clientActionID` reuse (`T05`).
+///
+/// Guarantees:
+/// 1. Every confirmation dialog binds `(journeyID, target, shownVersion, clientActionID)`.
+/// 2. If the snapshot advances (e.g. v2 -> v3) or switches journey while a dialog is open, the old dialog is
+///    invalidated immediately and its refreshed diff is surfaced for fresh review (never applied to v3).
+/// 3. If a network drop leaves an action `.unknown`, retrying the same `(journeyID, target)` strictly reuses
+///    the original `clientActionID` and never mints a second action ID.
+@MainActor @Observable
+final class LioJourneyDeleteCoordinator {
+    struct ActionKey: Equatable, Hashable, Sendable {
+        let journeyID: String
+        let target: LioJourneyDeletableEntry.Target
+    }
+
+    private(set) var pending: LioJourneyDeleteConfirmation?
+    private(set) var refreshedDiffEntry: LioJourneyDeletableEntry?
+    private(set) var refreshedDiffNotice: String?
+    private(set) var staleInvalidationCount = 0
+    private(set) var unresolvedActionIDs: [ActionKey: String] = [:]
+
+    @ObservationIgnored private let newActionID: () -> String
+
+    init(newActionID: @escaping () -> String = JourneyV1.newActionID) {
+        self.newActionID = newActionID
+    }
+
+    /// Opens a confirmation dialog strictly bound to `snapshot`'s `(journeyID, shownVersion)` and reuses any
+    /// unresolved `clientActionID` for `(journeyID, entry.target)`.
+    @discardableResult
+    func begin(entry: LioJourneyDeletableEntry, snapshot: JourneyV1.Snapshot?) -> LioJourneyDeleteConfirmation? {
+        guard let journeyID = snapshot?.journey?.journeyID,
+              let shownVersion = LioJourneyShownVersion.from(snapshot) else {
+            return nil
+        }
+        let key = ActionKey(journeyID: journeyID, target: entry.target)
+        let actionID = unresolvedActionIDs[key] ?? newActionID()
+        let confirmation = LioJourneyDeleteConfirmation(
+            journeyID: journeyID,
+            entry: entry,
+            shownVersion: shownVersion,
+            clientActionID: actionID
+        )
+        pending = confirmation
+        refreshedDiffEntry = nil
+        refreshedDiffNotice = nil
+        return confirmation
+    }
+
+    func cancel() {
+        pending = nil
+    }
+
+    func resetForAccountChange() {
+        pending = nil
+        refreshedDiffEntry = nil
+        refreshedDiffNotice = nil
+        unresolvedActionIDs = [:]
+    }
+
+    /// Drops keys whose action IDs have settled on `store`.
+    func syncSettled(on store: LioJourneyStore) {
+        let active = Set(store.unresolved)
+        unresolvedActionIDs = unresolvedActionIDs.filter { active.contains($0.value) }
+    }
+
+    /// Checks whether the currently open dialog has gone stale against `snapshot` (e.g. v2 -> v3).
+    /// When stale, invalidates the old dialog immediately and records the refreshed v3 diff for re-confirmation.
+    @discardableResult
+    func reconcileSnapshot(_ snapshot: JourneyV1.Snapshot?, language: LioLanguage = .english) -> Bool {
+        guard let current = pending else { return false }
+        let liveJourneyID = snapshot?.journey?.journeyID
+        let liveVersion = LioJourneyShownVersion.from(snapshot)
+        guard liveJourneyID != current.journeyID || liveVersion != current.shownVersion else {
+            return false
+        }
+        pending = nil
+        staleInvalidationCount += 1
+        let updatedEntries = LioJourneyDeletableEntry.entries(from: snapshot)
+        let updated = liveJourneyID == current.journeyID
+            ? updatedEntries.first(where: { $0.target == current.target })
+            : nil
+        refreshedDiffEntry = updated
+        refreshedDiffNotice = LioJourneyFieldDeleteCopy.versionChangedNotice(
+            label: current.entry.title(language),
+            newDetail: updated?.detail,
+            language
+        )
+        return true
+    }
+
+    /// Confirms the bound dialog against `store`, refusing if the snapshot already moved past `shownVersion`
+    /// and strictly reusing the original `clientActionID` on unknown/offline retries.
+    func confirm(
+        _ bound: LioJourneyDeleteConfirmation? = nil,
+        on store: LioJourneyStore,
+        language: LioLanguage = .english
+    ) async -> LioJourneyStore.Outcome? {
+        guard let confirmation = bound ?? pending else { return nil }
+        let liveSnapshot = store.visibleSnapshot
+        let liveJourneyID = liveSnapshot?.journey?.journeyID
+        let liveVersion = LioJourneyShownVersion.from(liveSnapshot)
+        if liveJourneyID != confirmation.journeyID || liveVersion != confirmation.shownVersion {
+            pending = confirmation
+            reconcileSnapshot(liveSnapshot, language: language)
+            let reason: JourneyV1.Reason = liveJourneyID == confirmation.journeyID ? .version : .journey
+            return .notSaved(JourneyV1.WriteResult(
+                actionID: confirmation.clientActionID,
+                state: .notSaved,
+                reason: reason,
+                needsVersion: liveSnapshot?.facts?.needsVersion
+            ))
+        }
+        pending = nil
+        let key = ActionKey(journeyID: confirmation.journeyID, target: confirmation.target)
+        let actionID = unresolvedActionIDs[key] ?? confirmation.clientActionID
+        let outcome = await LioJourneyDeletableEntry.performDelete(
+            confirmation.target,
+            on: store,
+            expectedJourneyID: confirmation.journeyID,
+            expectedVersion: confirmation.shownVersion,
+            actionID: actionID
+        )
+        switch outcome {
+        case .unknown(let id):
+            unresolvedActionIDs[key] = id
+        case .notSaved(let result):
+            if !store.unresolved.contains(actionID) {
+                unresolvedActionIDs.removeValue(forKey: key)
+            }
+            if result.reason == .version || result.reason == .journey {
+                let updatedEntries = LioJourneyDeletableEntry.entries(from: store.visibleSnapshot)
+                let updated = store.visibleSnapshot?.journey?.journeyID == confirmation.journeyID
+                    ? updatedEntries.first(where: { $0.target == confirmation.target })
+                    : nil
+                refreshedDiffEntry = updated
+                refreshedDiffNotice = LioJourneyFieldDeleteCopy.versionChangedNotice(
+                    label: confirmation.entry.title(language),
+                    newDetail: updated?.detail,
+                    language
+                )
+            }
+        case .saved, .failed:
+            if !store.unresolved.contains(actionID) {
+                unresolvedActionIDs.removeValue(forKey: key)
+            }
+        }
+        return outcome
     }
 }
 
@@ -315,15 +522,29 @@ struct LioJourneyDeviceImportCard: View {
     }
 }
 
-/// Standalone field-level clear/remove section designed to be mounted inside the Itinerary view (ADR-0014 §8).
+/// Standalone field-level clear/remove section designed to be mounted inside the Itinerary view (ADR-0014 §8, T05).
 struct LioJourneyFieldDeleteSection: View {
     let language: LioLanguage
     let entries: [LioJourneyDeletableEntry]
+    var snapshot: JourneyV1.Snapshot? = nil
+    var coordinator: LioJourneyDeleteCoordinator? = nil
     var isBusy = false
     var statusMessage: String? = nil
     let onDelete: @MainActor (LioJourneyDeletableEntry.Target) async -> Void
+    var onConfirmBound: (@MainActor (LioJourneyDeleteConfirmation) async -> Void)? = nil
 
-    @State private var pending: LioJourneyDeletableEntry?
+    @State private var fallbackCoordinator = LioJourneyDeleteCoordinator()
+
+    private var activeCoordinator: LioJourneyDeleteCoordinator {
+        coordinator ?? fallbackCoordinator
+    }
+
+    private var snapshotVersionKey: String {
+        let jid = snapshot?.journey?.journeyID ?? "none"
+        let tv = snapshot?.trip?.version ?? -1
+        let nv = snapshot?.facts?.needsVersion ?? -1
+        return "\(jid):\(tv):\(nv):\(entries.map { "\($0.id)=\($0.detail)" }.joined(separator: "|"))"
+    }
 
     var body: some View {
         if !entries.isEmpty {
@@ -347,7 +568,7 @@ struct LioJourneyFieldDeleteSection: View {
                                ? LioJourneyFieldDeleteCopy.removeButton(language)
                                : LioJourneyFieldDeleteCopy.clearButton(language),
                                role: .destructive) {
-                            pending = entry
+                            _ = activeCoordinator.begin(entry: entry, snapshot: snapshot)
                         }
                         .font(.subheadline.weight(.semibold))
                         .frame(minHeight: 44)
@@ -360,6 +581,13 @@ struct LioJourneyFieldDeleteSection: View {
                     .font(.footnote)
                     .foregroundStyle(LioTheme.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
+                if let notice = activeCoordinator.refreshedDiffNotice {
+                    Text(notice)
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("lio.journey.deleteSection.refreshedDiff")
+                }
                 if let statusMessage {
                     Text(statusMessage)
                         .font(.footnote.weight(.semibold))
@@ -372,35 +600,52 @@ struct LioJourneyFieldDeleteSection: View {
             .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("lio.journey.deleteSection")
+            .onChange(of: snapshotVersionKey) {
+                activeCoordinator.reconcileSnapshot(snapshot, language: language)
+            }
             .confirmationDialog(
                 dialogTitle,
-                isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
+                isPresented: Binding(
+                    get: { activeCoordinator.pending != nil },
+                    set: { if !$0 { activeCoordinator.cancel() } }
+                ),
                 titleVisibility: .visible
             ) {
-                if let entry = pending {
-                    Button(entry.target.isRemoval
+                if let confirmation = activeCoordinator.pending {
+                    Button(confirmation.entry.target.isRemoval
                            ? LioJourneyFieldDeleteCopy.removeButton(language)
                            : LioJourneyFieldDeleteCopy.clearButton(language),
                            role: .destructive) {
-                        pending = nil
-                        Task { await onDelete(entry.target) }
+                        if let onConfirmBound {
+                            Task { await onConfirmBound(confirmation) }
+                        } else {
+                            activeCoordinator.cancel()
+                            Task { await onDelete(confirmation.entry.target) }
+                        }
                     }
                 }
                 Button(LioJourneyFieldDeleteCopy.cancel(language), role: .cancel) {
-                    pending = nil
+                    activeCoordinator.cancel()
                 }
             } message: {
-                Text(LioJourneyFieldDeleteCopy.retentionNote(language))
+                Text(dialogMessage)
             }
         }
     }
 
     private var dialogTitle: String {
-        guard let pending else { return "" }
-        let label = pending.title(language)
-        return pending.target.isRemoval
+        guard let confirmation = activeCoordinator.pending else { return "" }
+        let label = confirmation.entry.title(language)
+        return confirmation.entry.target.isRemoval
             ? LioJourneyFieldDeleteCopy.confirmRemove(label, language)
             : LioJourneyFieldDeleteCopy.confirmClear(label, language)
+    }
+
+    private var dialogMessage: String {
+        guard let confirmation = activeCoordinator.pending else {
+            return LioJourneyFieldDeleteCopy.retentionNote(language)
+        }
+        return "\(confirmation.entry.detail)\n\n\(LioJourneyFieldDeleteCopy.retentionNote(language))"
     }
 }
 #endif

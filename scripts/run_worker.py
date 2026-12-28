@@ -595,8 +595,9 @@ def _build_worker_for_scope(database,model,auth_dir,scope,checker, *, turn_lease
                 exploration=ExplorationPlanning(database,lio_planning,enabled=enabled,
                     generation=lio_generation_factory()if enabled else None)
                 lio_planning=ExplorationDispatch(lio_planning,exploration)
-                # #2687 (build 100): the new chain sits in front of the old one. With CJ_LIO_HARNESS off (the default)
-                # it passes every call on untouched. A memory instruction (R's recogniser, #2660) goes back to the old chain.
+                # #2687 (build 100) + P07: Harness intent routing sits in front of both legacy planning and
+                # legacy edit replacement matching (`worker._execute` runs `lio_planning.try_harness` before
+                # `lio_edit`, and `lio_edit` itself rejects non-itinerary FX swaps like "把美元换成人民币").
                 from cj_api.lio_harness_host import HarnessDispatch, memory_intent
                 from cj_api.lio_harness.switch import pii_mask_enabled
                 from cj_api.real_services import mask_model_text

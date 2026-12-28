@@ -64,9 +64,50 @@ class LioEditSelection:
     candidate: Preview | None = None
 
 
+_CURRENCY_ZH = re.compile(
+    r'(?:人民币|美元|美金|美刀|欧元|英镑|日元|日币|港币|港元|韩元|韩币|新台币|台币|澳元|澳币|加元|加币|'
+    r'新加坡元|新加坡币|新币|瑞士法郎|瑞郎|泰铢|林吉特|马币|卢布|纽币|新西兰元|澳门元|葡币|外币|外汇|现金|钞票|零钱)'
+)
+_CURRENCY_EN = re.compile(
+    r'(?<![a-z])(?:us\s+dollars?|dollars?|bucks?|usd|chinese\s+yuan|yuan|rmb|cny|renminbi|'
+    r'euros?|eur|pounds?(?:\s+sterling)?|gbp|yen|jpy|hkd|twd|krw|won|sgd|aud|cad|chf|'
+    r'francs?|baht|thb|ringgit|myr|rubles?|rub|nzd|mop|foreign\s+currency|currency|cash)(?![a-z])',
+    re.I,
+)
+_CURRENCY_SYMBOL = re.compile(r'[$€£¥₩₽]\s*\d|\d\s*(?:[$€£¥₩₽]|块钱?)')
+_NON_ITINERARY_CONVERSION = re.compile(
+    r'(?:摄氏度|华氏度|英里|公里|千克|公斤|语言|中文|英文|英语|汉语|密码|头像|昵称|汇率|手续费|怎么换|在哪换|哪里换|多少钱)|'
+    r'(?<![a-z])(?:celsius|fahrenheit|miles?|kilometers?|km|kilograms?|kg|'
+    r'language|english|chinese|japanese|french|korean|spanish|russian|'
+    r'password|avatar|exchange\s+rate|how\s+much)(?![a-z])',
+    re.I,
+)
+_EXPLICIT_ITINERARY_CUE = re.compile(
+    r'(?:行程|日程|安排|计划|景点|第\s*[0-9一二三四五六七八九十两]+\s*天|最后一天|上午|下午|晚上|[0-9]{4}-[0-9]{2}-[0-9]{2})|'
+    r'\b(?:itinerary|schedule|trip|stop|day\s*\d+|first|second|third|last|final|morning|afternoon|evening)\b',
+    re.I,
+)
+
+
+def is_currency_or_non_itinerary_swap(text):
+    """P07: True for FX/currency/unit/language conversions that must never hijack itinerary replacement."""
+    if not isinstance(text, str) or not text.strip():
+        return False
+    if _CURRENCY_ZH.search(text) or _CURRENCY_EN.search(text) or _CURRENCY_SYMBOL.search(text):
+        return True
+    if _NON_ITINERARY_CONVERSION.search(text) and not _EXPLICIT_ITINERARY_CUE.search(text):
+        return True
+    return False
+
+
 def match_edit(text):
     utterance = text.strip()
-    return _CHINESE_EDIT.fullmatch(utterance) or _ENGLISH_EDIT.fullmatch(utterance)
+    match = _CHINESE_EDIT.fullmatch(utterance) or _ENGLISH_EDIT.fullmatch(utterance)
+    if match is None:
+        return None
+    if is_currency_or_non_itinerary_swap(utterance):
+        return None
+    return match
 
 
 def _edit_parts(match):

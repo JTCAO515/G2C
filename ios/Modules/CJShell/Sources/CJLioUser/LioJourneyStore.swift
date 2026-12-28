@@ -76,6 +76,14 @@ final class LioJourneyStore {
     /// Sequence at dispatch, not completion. A refusal is stale only if a later read succeeded or the client changed.
     @ObservationIgnored private var authorizedRead = 0
     @ObservationIgnored private var sentAt: [String: ContinuousClock.Instant] = [:]
+    /// T05: binds `(journeyID, target)` to its in-flight unknown `clientActionID` so retries after disconnect
+    /// strictly reuse the original `clientActionID` and never mint a second action ID.
+    private enum PendingTargetKey: Hashable {
+        case clearField(journeyID: String, field: ClearableField)
+        case removeWish(journeyID: String, wishID: String)
+        case deviceImport(journeyID: String)
+    }
+    @ObservationIgnored private var unresolvedByTarget: [PendingTargetKey: String] = [:]
 
     init(client: LioJourneyClient,
          pause: @escaping @MainActor (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
@@ -115,6 +123,7 @@ final class LioJourneyStore {
             archivedEndedJourneyIDs = []
             settled = [:]
             sentAt = [:]
+            unresolvedByTarget = [:]
         }
         guard owner != nil else { return false }
         return await read()
@@ -253,7 +262,7 @@ final class LioJourneyStore {
     }
 
     /// Fields on the active journey that the traveler can clear back to missing or remove (ADR-0014 §8).
-    enum ClearableField: Sendable, Equatable {
+    enum ClearableField: Sendable, Equatable, Hashable {
         case arrival
         case departure
         case partySize
@@ -310,63 +319,227 @@ final class LioJourneyStore {
         return encoded
     }
 
+    /// T05: resolves an already-unresolved `(journeyID, target)` using its original `clientActionID` via
+    /// `GET /v1/journey/actions` instead of ever generating a fresh action ID or duplicate POST.
+    /// Returns `(outcome, reusableActionID)`: non-nil `outcome` finishes the retry; `nil` with `reusableActionID`
+    /// means `inFlightWindow` elapsed with `unknown_action` so the caller may submit once with the SAME id.
+    private func resolvePendingTarget(
+        _ key: PendingTargetKey,
+        expectedJourneyID: String?,
+        expectedVersion: LioJourneyShownVersion?,
+        expectedNeedsVersion: Int? = nil
+    ) async -> (outcome: Outcome?, reusableActionID: String?) {
+        guard let existingID = unresolvedByTarget[key] else { return (nil, nil) }
+        let mine = generation
+        let target = displayIdentity
+        guard let found = await lookup(existingID) else {
+            return (.unknown(actionID: existingID), existingID)
+        }
+        guard mine == generation else { return (.failed(.accountChanged), existingID) }
+        switch found {
+        case .result(let result):
+            let settledOutcome = await settle(existingID, result, target)
+            return (settledOutcome, existingID)
+        case .missing:
+            forget(existingID)
+            await read()
+            guard mine == generation else { return (.failed(.accountChanged), existingID) }
+            if let mismatch = staleSnapshotMismatch(
+                actionID: existingID,
+                expectedJourneyID: expectedJourneyID,
+                expectedVersion: expectedVersion,
+                expectedNeedsVersion: expectedNeedsVersion
+            ) {
+                return (mismatch, existingID)
+            }
+            return (nil, existingID)
+        }
+    }
+
+    private func staleSnapshotMismatch(
+        actionID: String,
+        expectedJourneyID: String?,
+        expectedVersion: LioJourneyShownVersion?,
+        expectedNeedsVersion: Int? = nil
+    ) -> Outcome? {
+        guard let snapshot, let journey = snapshot.journey else { return nil }
+        if let expectedJourneyID, journey.journeyID != expectedJourneyID {
+            return .notSaved(JourneyV1.WriteResult(
+                actionID: actionID, state: .notSaved, reason: .journey,
+                needsVersion: snapshot.facts?.needsVersion
+            ))
+        }
+        if let expectedVersion {
+            let liveTrip = snapshot.trip?.version ?? 0
+            let liveNeeds = snapshot.facts?.needsVersion ?? 0
+            if liveTrip != expectedVersion.tripVersion || liveNeeds != expectedVersion.needsVersion {
+                return .notSaved(JourneyV1.WriteResult(
+                    actionID: actionID, state: .notSaved, reason: .version,
+                    needsVersion: liveNeeds
+                ))
+            }
+        }
+        if let expectedNeedsVersion {
+            let liveNeeds = snapshot.facts?.needsVersion ?? 0
+            if liveNeeds != expectedNeedsVersion {
+                return .notSaved(JourneyV1.WriteResult(
+                    actionID: actionID, state: .notSaved, reason: .version,
+                    needsVersion: liveNeeds
+                ))
+            }
+        }
+        return nil
+    }
+
     /// 4.5: record explicit consent and optionally upload local NEEDS trip details. Never creates a journey or sends
-    /// anything unless `consent` is `true`.
+    /// anything unless `consent` is `true`. When `expectedJourneyID` / `expectedNeedsVersion` are provided (`T05`),
+    /// refuses to apply a stale preview to a newer snapshot version, and strictly reuses the original `clientActionID`
+    /// on retries after an `.unknown` outcome.
     func deviceImport(consent: Bool, ops: [JourneyV1.Op] = [],
+                      expectedJourneyID: String? = nil,
+                      expectedNeedsVersion: Int? = nil,
                       actionID: String = JourneyV1.newActionID()) async -> Outcome {
         guard consent else { return .failed(.invalidRequest) }
         let mine = generation
-        if snapshot?.journey == nil, await ensure() == nil {
-            return .failed(mine == generation ? (readFailure ?? .unavailable) : .accountChanged)
+        if snapshot?.journey == nil {
+            guard expectedJourneyID == nil else {
+                return .notSaved(JourneyV1.WriteResult(actionID: actionID, state: .notSaved, reason: .journey))
+            }
+            if await ensure() == nil {
+                return .failed(mine == generation ? (readFailure ?? .unavailable) : .accountChanged)
+            }
         }
         guard mine == generation else { return .failed(.accountChanged) }
         guard let snapshot, let journey = snapshot.journey else { return .failed(readFailure ?? .unavailable) }
+        let key = PendingTargetKey.deviceImport(journeyID: expectedJourneyID ?? journey.journeyID)
+        let pendingCheck = await resolvePendingTarget(
+            key,
+            expectedJourneyID: expectedJourneyID,
+            expectedVersion: nil,
+            expectedNeedsVersion: expectedNeedsVersion
+        )
+        if let settled = pendingCheck.outcome { return settled }
+        let effectiveActionID = pendingCheck.reusableActionID ?? actionID
+        if let mismatch = staleSnapshotMismatch(
+            actionID: effectiveActionID,
+            expectedJourneyID: expectedJourneyID,
+            expectedVersion: nil,
+            expectedNeedsVersion: expectedNeedsVersion
+        ) {
+            return mismatch
+        }
+        guard let liveSnapshot = self.snapshot, let liveJourney = liveSnapshot.journey else {
+            return .failed(readFailure ?? .unavailable)
+        }
         let body: Data
         do {
             body = try Self.deviceImportBody(
-                actionID: actionID, journeyID: journey.journeyID,
-                expectedNeedsVersion: ops.isEmpty ? nil : (snapshot.facts?.needsVersion ?? 0),
+                actionID: effectiveActionID, journeyID: liveJourney.journeyID,
+                expectedNeedsVersion: ops.isEmpty ? nil : (expectedNeedsVersion ?? (liveSnapshot.facts?.needsVersion ?? 0)),
                 ops: ops
             )
         } catch {
             return .failed(.invalidRequest)
         }
-        return await write(actionID) { try await self.client.deviceImport(body) }
+        let outcome = await write(effectiveActionID) { try await self.client.deviceImport(body) }
+        if case .unknown(let id) = outcome, mine == generation {
+            unresolvedByTarget[key] = id
+        }
+        return outcome
     }
 
-    /// 4.1 / ADR-0014 §8: clear one saved trip detail field or remove one fixed item (flight/hotel) on the active
-    /// journey. Never creates a journey implicitly.
-    func clearField(_ field: ClearableField, actionID: String = JourneyV1.newActionID()) async -> Outcome {
+    /// 4.1 / ADR-0014 §8 / T05: clear one saved trip detail field or remove one fixed item (flight/hotel) on the
+    /// active journey. Never creates a journey implicitly, refuses to apply a stale dialog confirmation to a newer
+    /// snapshot version, and strictly reuses the original `clientActionID` on offline/unknown retries.
+    func clearField(
+        _ field: ClearableField,
+        expectedJourneyID: String? = nil,
+        expectedVersion: LioJourneyShownVersion? = nil,
+        actionID: String = JourneyV1.newActionID()
+    ) async -> Outcome {
+        let mine = generation
         guard let snapshot, let journey = snapshot.journey else { return .failed(.invalidRequest) }
+        let key = PendingTargetKey.clearField(journeyID: expectedJourneyID ?? journey.journeyID, field: field)
+        let pendingCheck = await resolvePendingTarget(
+            key,
+            expectedJourneyID: expectedJourneyID,
+            expectedVersion: expectedVersion
+        )
+        if let settled = pendingCheck.outcome { return settled }
+        let effectiveActionID = pendingCheck.reusableActionID ?? actionID
+        if let mismatch = staleSnapshotMismatch(
+            actionID: effectiveActionID,
+            expectedJourneyID: expectedJourneyID,
+            expectedVersion: expectedVersion
+        ) {
+            return mismatch
+        }
+        guard let liveSnapshot = self.snapshot, let liveJourney = liveSnapshot.journey else {
+            return .failed(.invalidRequest)
+        }
         let body: Data
         do {
             body = try JourneyV1.opsBody(
-                actionID: actionID, journeyID: journey.journeyID, tripID: snapshot.trip?.tripID,
-                expectedVersion: snapshot.trip?.version ?? 0,
-                expectedNeedsVersion: snapshot.facts?.needsVersion ?? 0,
+                actionID: effectiveActionID, journeyID: liveJourney.journeyID, tripID: liveSnapshot.trip?.tripID,
+                expectedVersion: expectedVersion?.tripVersion ?? (liveSnapshot.trip?.version ?? 0),
+                expectedNeedsVersion: expectedVersion?.needsVersion ?? (liveSnapshot.facts?.needsVersion ?? 0),
                 ops: [field.op]
             )
         } catch {
             return .failed(.invalidRequest)
         }
-        return await write(actionID) { try await self.client.apply(body) }
+        let outcome = await write(effectiveActionID) { try await self.client.apply(body) }
+        if case .unknown(let id) = outcome, mine == generation {
+            unresolvedByTarget[key] = id
+        }
+        return outcome
     }
 
-    /// 4.1 / ADR-0014 §8: remove one wish from the active journey. Never creates a journey implicitly.
-    func removeWish(_ wishID: String, actionID: String = JourneyV1.newActionID()) async -> Outcome {
+    /// 4.1 / ADR-0014 §8 / T05: remove one wish from the active journey. Never creates a journey implicitly,
+    /// refuses to apply a stale confirmation to a newer snapshot version, and strictly reuses the original
+    /// `clientActionID` on offline/unknown retries.
+    func removeWish(
+        _ wishID: String,
+        expectedJourneyID: String? = nil,
+        expectedVersion: LioJourneyShownVersion? = nil,
+        actionID: String = JourneyV1.newActionID()
+    ) async -> Outcome {
+        let mine = generation
         guard let snapshot, let journey = snapshot.journey else { return .failed(.invalidRequest) }
+        let key = PendingTargetKey.removeWish(journeyID: expectedJourneyID ?? journey.journeyID, wishID: wishID)
+        let pendingCheck = await resolvePendingTarget(
+            key,
+            expectedJourneyID: expectedJourneyID,
+            expectedVersion: expectedVersion
+        )
+        if let settled = pendingCheck.outcome { return settled }
+        let effectiveActionID = pendingCheck.reusableActionID ?? actionID
+        if let mismatch = staleSnapshotMismatch(
+            actionID: effectiveActionID,
+            expectedJourneyID: expectedJourneyID,
+            expectedVersion: expectedVersion
+        ) {
+            return mismatch
+        }
+        guard let liveSnapshot = self.snapshot, let liveJourney = liveSnapshot.journey else {
+            return .failed(.invalidRequest)
+        }
         let body: Data
         do {
             body = try JourneyV1.opsBody(
-                actionID: actionID, journeyID: journey.journeyID, tripID: snapshot.trip?.tripID,
-                expectedVersion: snapshot.trip?.version ?? 0,
-                expectedNeedsVersion: snapshot.facts?.needsVersion ?? 0,
+                actionID: effectiveActionID, journeyID: liveJourney.journeyID, tripID: liveSnapshot.trip?.tripID,
+                expectedVersion: expectedVersion?.tripVersion ?? (liveSnapshot.trip?.version ?? 0),
+                expectedNeedsVersion: expectedVersion?.needsVersion ?? (liveSnapshot.facts?.needsVersion ?? 0),
                 ops: [.wishRemove(wishID)]
             )
         } catch {
             return .failed(.invalidRequest)
         }
-        return await write(actionID) { try await self.client.apply(body) }
+        let outcome = await write(effectiveActionID) { try await self.client.apply(body) }
+        if case .unknown(let id) = outcome, mine == generation {
+            unresolvedByTarget[key] = id
+        }
+        return outcome
     }
 
     /// Asks the server about every unresolved write. A write found (saved or not) leaves the list and the journey
@@ -534,6 +707,7 @@ final class LioJourneyStore {
     private func forget(_ id: String) {
         unresolved.removeAll { $0 == id }
         sentAt[id] = nil
+        unresolvedByTarget = unresolvedByTarget.filter { $0.value != id }
     }
 
     private func retryingBusy<T>(_ send: @escaping @MainActor () async throws -> T) async throws -> T {

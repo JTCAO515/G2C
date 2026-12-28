@@ -98,6 +98,7 @@ struct LioTripHome: View {
     @State private var deviceImportStatus: LioJourneyDeviceImportCopy.Status = .idle
     @State private var deviceImportBusy = false
     @State private var deviceImportActionID: String?
+    @State private var journeyDeleteCoordinator = LioJourneyDeleteCoordinator()
     @State private var journeyDeleteBusy = false
     @State private var journeyDeleteStatus: String?
     @State private var showsEmergencySupport = false
@@ -437,6 +438,10 @@ struct LioTripHome: View {
                 syncChangeBoard()
                 syncDeviceImportReconciliation()
                 syncPendingEndReconciliation()
+                journeyDeleteCoordinator.reconcileSnapshot(journey?.visibleSnapshot, language: language)
+                if let journey {
+                    journeyDeleteCoordinator.syncSettled(on: journey)
+                }
                 reminderBoard?.wake()
                 Task { @MainActor in
                     await returnHotelModel?.reloadAsync()
@@ -445,6 +450,9 @@ struct LioTripHome: View {
             .onChange(of: journey?.unresolved ?? []) {
                 syncDeviceImportReconciliation()
                 syncPendingEndReconciliation()
+                if let journey {
+                    journeyDeleteCoordinator.syncSettled(on: journey)
+                }
             }
             .onChange(of: returnHotelModel?.revision) {
                 hotel = effectiveHotel
@@ -720,6 +728,7 @@ struct LioTripHome: View {
             deviceImportStatus = .idle
             deviceImportActionID = nil
         }
+        journeyDeleteCoordinator.cancel()
         journeyDeleteStatus = nil
     }
 
@@ -751,6 +760,9 @@ struct LioTripHome: View {
                 pendingEndActionID = nil
                 pendingEndJourneyID = nil
                 presentedHistoricalJourneyID = nil
+                journeyDeleteCoordinator.resetForAccountChange()
+            } else {
+                journeyDeleteCoordinator.reconcileSnapshot(journey?.visibleSnapshot, language: language)
             }
             journeyDeleteStatus = nil
         }
@@ -1648,9 +1660,15 @@ struct LioTripHome: View {
             case .beforeTrip, .ended: return nil
             }
         }()
-        let importSummary = journeyActive
-            ? LioJourneyDeviceImportBuilder.summary(profile: model.profile, hotel: effectiveHotel, snapshot: snapshot)
-            : LioJourneyDeviceImportSummary()
+        let importPlan = journeyActive
+            ? LioJourneyDeviceImportBuilder.plan(profile: model.profile, hotel: effectiveHotel, snapshot: snapshot)
+            : LioJourneyDeviceImportPlan(
+                journeyID: nil,
+                shownVersion: nil,
+                summary: LioJourneyDeviceImportSummary(),
+                ops: [],
+                preservedArrivalSubfields: []
+            )
         let deletableEntries = journeyActive ? LioJourneyDeletableEntry.entries(from: snapshot) : []
 
         itineraryOverviewCard(list: list, overview: overview)
@@ -1660,13 +1678,13 @@ struct LioTripHome: View {
                 .id(ObjectIdentifier(activeBoard))
         }
 
-        if journeyActive, let journey, !importSummary.isEmpty || deviceImportStatus != .idle {
+        if journeyActive, let journey, !importPlan.summary.isEmpty || deviceImportStatus != .idle {
             LioJourneyDeviceImportCard(
                 language: language,
-                summary: importSummary,
+                summary: importPlan.summary,
                 status: deviceImportStatus,
                 isBusy: deviceImportBusy,
-                onAgree: { await performDeviceImport(on: journey, snapshot: snapshot) },
+                onAgree: { await performDeviceImport(on: journey, plan: importPlan) },
                 onDecline: {
                     // Never allow marking an unresolved upload as declined/not uploaded (ADR-0014 §6/§8).
                     guard deviceImportStatus != .waiting else { return }
@@ -1733,11 +1751,17 @@ struct LioTripHome: View {
             LioJourneyFieldDeleteSection(
                 language: language,
                 entries: deletableEntries,
+                snapshot: snapshot,
+                coordinator: journeyDeleteCoordinator,
                 isBusy: journeyDeleteBusy,
-                statusMessage: journeyDeleteStatus
-            ) { target in
-                await performJourneyDelete(target, on: journey)
-            }
+                statusMessage: journeyDeleteStatus,
+                onDelete: { target in
+                    await performJourneyDelete(target, on: journey)
+                },
+                onConfirmBound: { confirmation in
+                    await performBoundJourneyDelete(confirmation, on: journey)
+                }
+            )
         }
     }
 
@@ -1866,19 +1890,25 @@ struct LioTripHome: View {
         syncDeviceImportReconciliation()
     }
 
-    private func performDeviceImport(on journey: LioJourneyStore, snapshot: JourneyV1.Snapshot?) async {
+    private func performDeviceImport(on journey: LioJourneyStore, plan: LioJourneyDeviceImportPlan) async {
         guard !deviceImportBusy, deviceImportStatus != .waiting else { return }
         deviceImportBusy = true
         defer { deviceImportBusy = false }
-        let ops = LioJourneyDeviceImportBuilder.ops(profile: model.profile, hotel: effectiveHotel, snapshot: snapshot)
         let actionID = deviceImportActionID ?? JourneyV1.newActionID()
         deviceImportActionID = actionID
-        let outcome = await journey.deviceImport(consent: true, ops: ops, actionID: actionID)
+        let outcome = await journey.deviceImport(
+            consent: true,
+            ops: plan.ops,
+            expectedJourneyID: plan.journeyID,
+            expectedNeedsVersion: plan.shownVersion?.needsVersion,
+            actionID: actionID
+        )
         switch outcome {
         case .saved:
             deviceImportStatus = .saved
             deviceImportActionID = nil
-        case .unknown:
+        case .unknown(let id):
+            deviceImportActionID = id
             deviceImportStatus = .waiting
         case .failed(.alreadyImported):
             deviceImportStatus = .alreadyImported
@@ -1886,6 +1916,28 @@ struct LioTripHome: View {
         case .notSaved, .failed:
             deviceImportStatus = .failed
             deviceImportActionID = nil
+        }
+    }
+
+    private func performBoundJourneyDelete(
+        _ confirmation: LioJourneyDeleteConfirmation,
+        on journey: LioJourneyStore
+    ) async {
+        guard !journeyDeleteBusy else { return }
+        journeyDeleteBusy = true
+        defer { journeyDeleteBusy = false }
+        guard let outcome = await journeyDeleteCoordinator.confirm(confirmation, on: journey, language: language) else {
+            return
+        }
+        switch outcome {
+        case .saved:
+            journeyDeleteStatus = LioTripsPhase2Copy.removedFromTrip(language)
+        case .unknown:
+            journeyDeleteStatus = LioTripsPhase2Copy.stillUpdating(language)
+        case .notSaved(let result) where result.reason == .version || result.reason == .journey:
+            journeyDeleteStatus = nil
+        case .notSaved, .failed:
+            journeyDeleteStatus = LioTripsPhase2Copy.removeFailed(language)
         }
     }
 

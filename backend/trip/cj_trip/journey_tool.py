@@ -93,7 +93,7 @@ def _observation(value):
          'properties': {'state': {'const': 'uncertain'}, 'note': _TEXT}}]}
 
 
-_EVENT = {'type': 'object', 'additionalProperties': False, 'required': ['date', 'time', 'timezone', 'place'],
+_EVENT = {'type': 'object', 'additionalProperties': False, 'minProperties': 1,
           'properties': {'date': _observation(_DATE), 'time': _observation(_CLOCK),
                          'timezone': _observation({'type': 'string', 'description': 'IANA zone, e.g. Asia/Shanghai'}),
                          'place': _observation(_TEXT)}}
