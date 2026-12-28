@@ -80,17 +80,18 @@ INTENTS = (
         r'\bput (?:a|the|my) trip together\b|\b(?:replace|swap|switch)\b[^.?!]{0,60}\b(?:with|for|to)\b'),
         unless=_p(
             r'计划生育',
-            # P07: currency-pair conversion ("把美元换成人民币", "Swap 100 dollars for yuan", "Change USD to CNY")
-            # without explicit itinerary/planning cues belongs to general/convert_currency, never trip_plan.
+            # P07: currency conversions (single-target "换成日元"/"帮我换成日元"/"换成人民币怎么算",
+            # colloquial/symbol amounts "把100块换成日元"/"Swap $100 for yuan"/"Replace $100 with yen",
+            # and currency pairs with modifiers "把美元现金换成人民币"/"Swap my dollars for yuan")
+            # without explicit itinerary/planning cues belong to general/convert_currency, never trip_plan.
             r'^(?!.*(?:规划|行程|攻略|计划|安排|日程|第\s*[0-9一二三四五六七八九十两]+\s*天|'
-            r'\bitinerary\b|\bplan(?:ning)?\b|\bschedule\b|\bday\s+\d+\b|\btrip\b))'
-            r'.*(?:(?:人民币|美元|美金|美刀|欧元|英镑|日元|日币|港币|港元|韩元|韩币|台币|新台币|澳元|加元|新币|瑞郎|泰铢|卢布|外币|外汇|'
-            r'(?<![a-z])(?:us\s+dollars?|dollars?|bucks?|usd|chinese\s+yuan|yuan|rmb|cny|renminbi|'
-            r'euros?|eur|pounds?(?:\s+sterling)?|gbp|yen|jpy|hkd|twd|krw|won|sgd|aud|cad|chf|thb|myr|rub|nzd|mop)(?![a-z]))'
-            r'\s*(?:换成|换为|兑换成?|折合|等于|转成|改为|for|to|into|in|with)\s*'
-            r'(?:人民币|美元|美金|美刀|欧元|英镑|日元|日币|港币|港元|韩元|韩币|台币|新台币|澳元|加元|新币|瑞郎|泰铢|卢布|外币|外汇|'
-            r'(?<![a-z])(?:us\s+dollars?|dollars?|bucks?|usd|chinese\s+yuan|yuan|rmb|cny|renminbi|'
-            r'euros?|eur|pounds?(?:\s+sterling)?|gbp|yen|jpy|hkd|twd|krw|won|sgd|aud|cad|chf|thb|myr|rub|nzd|mop)(?![a-z])))',
+            r'\bitinerary\b|\bplan(?:ning)?\b|\bschedule\b|'
+            r'\bday\s+(?:one|two|three|four|five|six|seven|\d+)\b|\btrip\b))'
+            r'.*(?:'
+            r'(?:换成|换为|兑换成?|折合|转成|换算成?)\s*(?:人民币|美元|美金|美刀|欧元|英镑|日元|日币|港币|港元|韩元|韩币|台币|新台币|澳元|澳币|加元|加币|新币|新加坡元|瑞郎|瑞士法郎|泰铢|林吉特|马币|卢布|纽币|澳门元|外币|外汇)'
+            r'|(?:(?:人民币|美元|美金|美刀|欧元|英镑|日元|日币|港币|港元|韩元|韩币|台币|新台币|澳元|澳币|加元|加币|新币|新加坡元|瑞郎|瑞士法郎|泰铢|林吉特|马币|卢布|纽币|澳门元|外币|外汇)(?:现金|现钞|零钱|纸币)?|[$€£¥₩₽]\s*\d[\d,.]*|\d[\d,.]*\s*(?:[$€£¥₩₽]|块钱?|元))\s*(?:换成|换为|兑换成?|折合|等于|转成|改为|换算成?)\s*(?:人民币|美元|美金|美刀|欧元|英镑|日元|日币|港币|港元|韩元|韩币|台币|新台币|澳元|澳币|加元|加币|新币|新加坡元|瑞郎|瑞士法郎|泰铢|林吉特|马币|卢布|纽币|澳门元|外币|外汇|[$€£¥₩₽]\s*\d[\d,.]*|\d[\d,.]*\s*(?:[$€£¥₩₽]|块钱?|元))'
+            r'|(?:(?<![a-z])(?:us\s+dollars?|dollars?|bucks?|usd|chinese\s+yuan|yuan|rmb|cny|renminbi|euros?|eur|pounds?(?:\s+sterling)?|gbp|yen|jpy|hkd|twd|krw|won|sgd|aud|cad|chf|thb|myr|rub|nzd|mop)(?![a-z])|[$€£¥₩₽]\s*\d[\d,.]*|\d[\d,.]*\s*[$€£¥₩₽])(?:\s+(?:in\s+)?(?:cash|bills|notes))?\s*(?:for|to|into|in|with)\s*(?:(?<![a-z])(?:us\s+dollars?|dollars?|bucks?|usd|chinese\s+yuan|yuan|rmb|cny|renminbi|euros?|eur|pounds?(?:\s+sterling)?|gbp|yen|jpy|hkd|twd|krw|won|sgd|aud|cad|chf|thb|myr|rub|nzd|mop)(?![a-z])|[$€£¥₩₽]\s*\d[\d,.]*|\d[\d,.]*\s*[$€£¥₩₽])'
+            r')',
         )),
     Intent('city_transport', 'model', patterns=_p(
         r'怎么(?:去|到|走|坐)|地铁|公交|打车|出租车|网约车|滴滴|机场(?:到|去)|到机场|去机场|坐车|找路|司机',
@@ -103,6 +104,14 @@ INTENTS = (
         r'支付宝|微信支付|付款|支付|现金|刷卡|信用卡|绑卡|换钱|取现',
         r'\b(?:alipay|wechat pay|pay(?:ing|ment)?|cash|credit card|debit card|bank card|atm|mastercard)\b',
         r'\b(?:link(?:ing)?|add(?:ing)?|bind(?:ing)?) (?:a|my|the) card\b'),
+        unless=_p(
+            # P07: currency conversion mentioning 现金/cash (e.g. "把美元现金换成人民币") belongs to
+            # general/convert_currency when there is no payment-method/ATM/tipping question.
+            r'^(?!.*(?:支付宝|微信支付|付款|支付|刷卡|信用卡|绑卡|取现|小费|'
+            r'\balipay\b|\bwechat\b|\bpay(?:ing|ment)?\b|\bcard\b|\batm\b|\btip(?:ping)?\b))'
+            r'.*(?:(?:人民币|美元|美金|美刀|欧元|英镑|日元|日币|港币|港元|韩元|韩币|台币|新台币|澳元|澳币|加元|加币|新币|新加坡元|瑞郎|瑞士法郎|泰铢|林吉特|马币|卢布|纽币|澳门元|外币|外汇)(?:现金|现钞|零钱|纸币)?\s*(?:换成|换为|兑换成?|折合|等于|转成|改为|换算成?)\s*(?:人民币|美元|美金|美刀|欧元|英镑|日元|日币|港币|港元|韩元|韩币|台币|新台币|澳元|澳币|加元|加币|新币|新加坡元|瑞郎|瑞士法郎|泰铢|林吉特|马币|卢布|纽币|澳门元|外币|外汇)|'
+            r'(?:(?<![a-z])(?:us\s+dollars?|dollars?|bucks?|usd|chinese\s+yuan|yuan|rmb|cny|renminbi|euros?|eur|pounds?(?:\s+sterling)?|gbp|yen|jpy|hkd|twd|krw|won|sgd|aud|cad|chf|thb|myr|rub|nzd|mop)(?![a-z])|[$€£¥₩₽]\s*\d[\d,.]*|\d[\d,.]*\s*[$€£¥₩₽])\s+(?:in\s+)?cash\s+(?:for|to|into|in|with)\s+(?:(?:us\s+dollars?|dollars?|bucks?|usd|chinese\s+yuan|yuan|rmb|cny|renminbi|euros?|eur|pounds?(?:\s+sterling)?|gbp|yen|jpy|hkd|twd|krw|won|sgd|aud|cad|chf|thb|myr|rub|nzd|mop)(?![a-z])|[$€£¥₩₽]\s*\d[\d,.]*|\d[\d,.]*\s*[$€£¥₩₽]))',
+        ),
         tools=('visitor_fact', 'convert_currency'), step_limit=2),
     Intent('food', 'model', patterns=_p(
         r'吃|餐厅|饭店|小吃|菜单|点菜|素食|清真|忌口|辣不辣|太辣|不辣|微辣',

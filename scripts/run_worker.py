@@ -486,7 +486,7 @@ def _worker_for_scope(database,model,auth_dir,scope,checker, *, memory_configura
                 from cj_api.real_services import mask_model_text
                 id_mask=mask_model_text if pii_mask_enabled() else None
                 lio_planning=HarnessDispatch(lio_planning,database,mask=id_mask,memory_intent=memory_intent)
-                lio_edit=ExplorationEditDispatch(database,lio_edit,exploration,harness=lio_planning)
+                lio_edit=ExplorationEditDispatch(database,lio_edit,exploration)
     return RunWorker(scope=scope, messages=messages, runs=runs, provider=model, drafts=drafts,
         memory=memory,edit_publisher=None if edit_config is None else edit_config.publisher,edit_results=database.edit_results,
         memory_history=history is not None,history_adapter=history,

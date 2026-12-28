@@ -74,7 +74,7 @@ _CURRENCY_EN = re.compile(
     r'francs?|baht|thb|ringgit|myr|rubles?|rub|nzd|mop|foreign\s+currency|currency|cash)(?![a-z])',
     re.I,
 )
-_CURRENCY_SYMBOL = re.compile(r'[$€£¥₩₽]\s*\d|\d\s*[$€£¥₩₽]')
+_CURRENCY_SYMBOL = re.compile(r'[$€£¥₩₽]\s*\d|\d\s*(?:[$€£¥₩₽]|块钱?)')
 _NON_ITINERARY_CONVERSION = re.compile(
     r'(?:摄氏度|华氏度|英里|公里|千克|公斤|语言|中文|英文|英语|汉语|密码|头像|昵称|汇率|手续费|怎么换|在哪换|哪里换|多少钱)|'
     r'(?<![a-z])(?:celsius|fahrenheit|miles?|kilometers?|km|kilograms?|kg|'
