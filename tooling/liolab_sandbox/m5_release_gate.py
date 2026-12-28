@@ -1746,6 +1746,7 @@ def evaluate_build109_v4_gate(
                     train_evidence_verified=True,
                 ),
                 PlanNodeSpec(node_id="n2", kind="visit", day=3, slot="morning", leg_no=2, canonical_id="pl_gz_beijinglu"),
+                PlanNodeSpec(node_id="n3", kind="visit", day=4, slot="morning", leg_no=2, canonical_id="pl_gz_chenjiaci"),
             ),
             pace="balanced",
             locale="zh",
