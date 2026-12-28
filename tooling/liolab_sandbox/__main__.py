@@ -10,6 +10,7 @@ import sys
 from .ablation import run_ablation_pruning
 from .calibration import build_demo_calibration_set, compute_calibration_metrics
 from .dataset_loader import verify_split_isolation
+from .m5_release_gate import format_report as format_m5_report, run_m5_release_gate
 from .runner import export_snapshot, run_split
 from .schema import CANDIDATES_BY_ID
 from .trajectory_pool import export_verified_trajectory_pool
@@ -39,6 +40,10 @@ def main(argv: list[str] | None = None) -> int:
     p_traj = sub.add_parser("export-trajectories", help="Export verified dev/val G2C-dataset.1 JSONL + loss masks")
     p_traj.add_argument("--candidate", choices=sorted(CANDIDATES_BY_ID.keys()), default="evo-grounded-concise")
     p_traj.add_argument("--out-dir", type=str, required=True)
+
+    p_m5 = sub.add_parser("m5-gate", help="Run one-click M5 public-release quality gate (Issue #3652, $0 offline)")
+    p_m5.add_argument("--json", action="store_true", dest="as_json")
+    p_m5.add_argument("--out", type=str, default=None)
 
     args = parser.parse_args(argv)
 
@@ -74,6 +79,18 @@ def main(argv: list[str] | None = None) -> int:
         manifest = export_verified_trajectory_pool([dev_rep, val_rep], args.out_dir)
         print(json.dumps(manifest, ensure_ascii=False, indent=2))
         return 0
+
+    if args.command == "m5-gate":
+        report = run_m5_release_gate()
+        if args.out:
+            out_path = Path(args.out)
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if args.as_json:
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+        else:
+            print(format_m5_report(report))
+        return 0 if report["overall_passed"] else 1
 
     if args.command == "export-snapshot":
         snap = export_snapshot(args.out)

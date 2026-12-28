@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import fixture from '../data/commerce-eval-cases.json' with { type: 'json' };
 import {
+  OFFICIAL_EXCLUSIVE_VENUE_IDS,
   REQUIRED_COMMERCE_CATEGORIES,
   checkNeutralityRedline,
   evaluateEsimDevicePrecheck,
@@ -117,4 +118,39 @@ test('TS evaluator mirrors cancelled eSIM filtering, mixed-currency rejection, a
     { candidate_id: 'reliable_paid', title: 'Paid', seller_name: 'S', supplier_id: 's', channel: 'c', total_price_minor: 1000, taxes_and_fees_minor: 0, currency: 'USD', reliability_bps: 9500 },
   ]);
   assert.deepEqual(ranked.map((c) => c.candidate_id), ['reliable_paid', 'low_rel_free']);
+});
+
+test('Build 109 v4 alignment: all 10/10 official-exclusive venues enforced and shared-host visit-west is not misclassified', () => {
+  assert.equal(OFFICIAL_EXCLUSIVE_VENUE_IDS.length, 10);
+  const officialOnlyScenario = fixture.scenarios.find((s) => s.category === 'official_only_palace_museum_guard');
+  assert.ok(officialOnlyScenario && 'venues' in officialOnlyScenario);
+  const fixtureVenueIds = (officialOnlyScenario.venues as { venue_id: string }[]).map((v) => v.venue_id);
+  assert.deepEqual([...fixtureVenueIds].sort(), [...OFFICIAL_EXCLUSIVE_VENUE_IDS].sort());
+
+  // Newly synced 4 official-exclusive venues pass by name and host.
+  for (const [name, expectedHost] of [
+    ['恭王府博物馆', 'www.pgm.org.cn'],
+    ['西安碑林博物馆', 'www.beilin-museum.com'],
+    ['成都博物馆', 'www.cdmuseum.com'],
+    ['上海博物馆东馆', 'reservation.shanghaimuseum.net'],
+  ] as const) {
+    const res = evaluateOfficialOnlyVenue({ venue_name: name });
+    assert.equal(res.official_only, true, name);
+    assert.equal(res.affiliate_active, false, name);
+    assert.equal(res.ticket_sniping_allowed, false, name);
+    assert.equal(res.official_host, expectedHost, name);
+  }
+
+  // Shared host path-prefix check: visit-east is official-exclusive, visit-west (People's Square) is partner-allowed.
+  const shEast = evaluateOfficialOnlyVenue({
+    destination_url: 'https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-east',
+  });
+  assert.equal(shEast.official_only, true);
+  assert.equal(shEast.official_host, 'reservation.shanghaimuseum.net');
+
+  const shWest = evaluateOfficialOnlyVenue({
+    venue_name: '上海博物馆人民广场馆',
+    destination_url: 'https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-west',
+  });
+  assert.equal(shWest.official_only, false);
 });

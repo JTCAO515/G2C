@@ -43,6 +43,7 @@ const OFFICIAL_ONLY_KEYWORDS: readonly {
   venue_id: string;
   official_host: string;
   official_hosts: readonly string[];
+  official_url_prefixes?: readonly { host: string; pathPrefix: string }[];
   keywords: readonly string[];
 }[] = [
   {
@@ -61,27 +62,67 @@ const OFFICIAL_ONLY_KEYWORDS: readonly {
     venue_id: 'beijing.mao-mausoleum',
     official_host: 'cpc.people.com.cn',
     official_hosts: [],
-    keywords: ['毛主席纪念堂', 'mao mausoleum', 'chairman mao memorial'],
+    official_url_prefixes: [
+      { host: 'cpc.people.com.cn', pathPrefix: '/gb/143527/143528' },
+      { host: 'cpc.people.com.cn', pathPrefix: '/n1/2023/1118/c143528-40121116.html' },
+    ],
+    keywords: ['毛主席纪念堂', 'mao mausoleum', 'chairman mao memorial', 'chairman mao mausoleum', 'mausoleum of mao zedong'],
   },
   {
     venue_id: 'beijing.tiananmen-rostrum',
     official_host: 'www.tiananmenchenglou.com',
     official_hosts: ['tiananmenchenglou.com', 'www.tiananmenchenglou.com'],
-    keywords: ['天安门城楼', 'tiananmen rostrum', "tian'anmen rostrum", 'tiananmen gate tower'],
+    official_url_prefixes: [
+      { host: 'english.beijing.gov.cn', pathPrefix: '/latest/news/202509/t20250906_4192380.html' },
+    ],
+    keywords: ['天安门城楼', 'tiananmen rostrum', "tian'anmen rostrum", 'tiananmen gate tower', "tian'anmen gate tower"],
   },
   {
     venue_id: 'beijing.tiananmen-square',
     official_host: 'english.beijing.gov.cn',
-    official_hosts: [],
+    official_hosts: ['tamgw.beijing.gov.cn'],
+    official_url_prefixes: [
+      { host: 'english.beijing.gov.cn', pathPrefix: '/latest/news/202409/t20240923_3903395.html' },
+    ],
     keywords: ['天安门广场', '天安门', 'tiananmen square', "tian'anmen square", 'tiananmen', "tian'anmen"],
+  },
+  {
+    venue_id: 'beijing.prince-gong-mansion',
+    official_host: 'www.pgm.org.cn',
+    official_hosts: ['pgm.org.cn', 'www.pgm.org.cn'],
+    keywords: ['恭王府博物馆', '恭王府', "prince gong's mansion", 'prince gong mansion', "prince kung's mansion", "prince gong's mansion museum"],
   },
   {
     venue_id: 'xian.shaanxi-history-museum',
     official_host: 'www.sxhm.com',
     official_hosts: ['sxhm.com', 'www.sxhm.com', 'en.sxhm.com'],
-    keywords: ['陕西历史博物馆', '陕历博', 'shaanxi history museum'],
+    keywords: ['陕西历史博物馆', '陕历博', '陕西历史博物馆本馆', 'shaanxi history museum'],
+  },
+  {
+    venue_id: 'xian.beilin-museum',
+    official_host: 'www.beilin-museum.com',
+    official_hosts: ['beilin-museum.com', 'www.beilin-museum.com', 'pcticket.xablbwg.cn'],
+    keywords: ['西安碑林博物馆', '碑林博物馆', '西安碑林', "xi'an beilin museum", 'xian beilin museum', 'beilin museum', 'forest of stone steles', 'forest of steles'],
+  },
+  {
+    venue_id: 'chengdu.museum',
+    official_host: 'www.cdmuseum.com',
+    official_hosts: ['cdmuseum.com', 'www.cdmuseum.com'],
+    keywords: ['成都博物馆', '成博', 'chengdu museum'],
+  },
+  {
+    venue_id: 'shanghai.museum-east',
+    official_host: 'reservation.shanghaimuseum.net',
+    official_hosts: ['reservation.shanghaimuseum.net'],
+    official_url_prefixes: [
+      { host: 'shanghaimuseum.cn', pathPrefix: '/mu/frontend/pg/service/visit-east' },
+      { host: 'shanghaimuseum.net', pathPrefix: '/mu/frontend/pg/m/en/service/visit-east' },
+    ],
+    keywords: ['上海博物馆东馆', '上博东馆', 'shanghai museum east'],
   },
 ];
+
+export const OFFICIAL_EXCLUSIVE_VENUE_IDS: readonly string[] = OFFICIAL_ONLY_KEYWORDS.map((v) => v.venue_id);
 
 export interface NeutralEvalCandidate {
   candidate_id: string;
@@ -467,18 +508,21 @@ export function evaluateOfficialOnlyVenue(input: {
     .map((s) => normalizeMatchText(s))
     .filter(Boolean);
   let parsedHost = '';
+  let parsedPath = '';
   let decodedTarget = '';
   let foldedTarget = '';
   if (input.destination_url) {
     try {
       const parsed = new URL(input.destination_url);
       parsedHost = parsed.hostname.toLowerCase();
+      parsedPath = normalizeMatchText(decodeToFixedPoint(parsed.pathname || '/'));
       decodedTarget = normalizeMatchText(decodeToFixedPoint(`${parsed.pathname} ${parsed.search} ${parsed.hash}`));
     } catch {
       decodedTarget = normalizeMatchText(decodeToFixedPoint(input.destination_url));
     }
     foldedTarget = foldSeparators(decodedTarget);
   }
+  const canonicalHost = parsedHost.startsWith('www.') ? parsedHost.slice(4) : parsedHost;
 
   for (const rule of OFFICIAL_ONLY_KEYWORDS) {
     if (vid && vid === rule.venue_id) {
@@ -501,6 +545,21 @@ export function evaluateOfficialOnlyVenue(input: {
         };
       }
       if (decodedTarget && hostMatchesText(decodedTarget, host)) {
+        return {
+          status: 'official_only',
+          official_only: true,
+          affiliate_active: false,
+          ticket_sniping_allowed: false,
+          official_host: rule.official_host,
+        };
+      }
+    }
+    for (const prefix of rule.official_url_prefixes ?? []) {
+      const targetHost = prefix.host.startsWith('www.') ? prefix.host.slice(4) : prefix.host;
+      if (
+        canonicalHost === targetHost &&
+        (parsedPath === prefix.pathPrefix || parsedPath.startsWith(`${prefix.pathPrefix}/`) || parsedPath.startsWith(prefix.pathPrefix))
+      ) {
         return {
           status: 'official_only',
           official_only: true,

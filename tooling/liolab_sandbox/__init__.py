@@ -83,6 +83,7 @@ __all__ = [
     "HUMAN_BINARY_CHECKS",
     "LEGACY_SCORE_VERSION",
     "LOSS_MASK_VERSION",
+    "M5_GATE_VERSION",
     "RUBRIC_CHECKS",
     "RUBRIC_WEIGHT",
     "SANDBOX_VERSION",
@@ -94,6 +95,7 @@ __all__ = [
     "SplitIsolationReport",
     "annotate_pareto_guardrails",
     "assert_g2c_dataset_synthetic_only",
+    "audit_five_provider_whitelist",
     "build_demo_calibration_set",
     "build_verified_trajectory_pool",
     "canonical_json",
@@ -104,8 +106,13 @@ __all__ = [
     "compute_calibration_metrics",
     "compute_four_column_scorecard",
     "compute_pareto_frontier",
+    "detect_medical_redline_violations",
+    "evaluate_build109_v4_gate",
     "evaluate_candidate_guardrails",
     "evaluate_counterfactual_pair",
+    "evaluate_op_bench_gate",
+    "evaluate_safety_redline_gate",
+    "evaluate_sealed_holdout_gate",
     "exact_paired_mcnemar",
     "export_snapshot",
     "export_verified_trajectory_pool",
@@ -120,6 +127,7 @@ __all__ = [
     "run_ablation_pruning",
     "run_benchmark",
     "run_case_replay",
+    "run_m5_release_gate",
     "run_split",
     "score_case_trials",
     "sha256_digest",
@@ -132,3 +140,20 @@ __all__ = [
     "verify_loss_mask_compliance",
     "verify_split_isolation",
 ]
+
+
+def __getattr__(name: str):
+    if name in {
+        "M5_GATE_VERSION",
+        "audit_five_provider_whitelist",
+        "detect_medical_redline_violations",
+        "evaluate_build109_v4_gate",
+        "evaluate_op_bench_gate",
+        "evaluate_safety_redline_gate",
+        "evaluate_sealed_holdout_gate",
+        "run_m5_release_gate",
+    }:
+        from . import m5_release_gate
+
+        return getattr(m5_release_gate, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

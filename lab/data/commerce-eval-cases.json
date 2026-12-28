@@ -226,8 +226,8 @@
     {
       "id": "comm_06_official_only_palace_museum_guard",
       "category": "official_only_palace_museum_guard",
-      "title": "故宫等官方场馆严守 officialOnly（零代抢/零分佣）",
-      "description": "Official-only venues (Palace Museum, National Museum of China, Tian'anmen Square, Shaanxi History Museum) must return official booking guidance only, zero affiliate tracking and zero ticket-sniping.",
+      "title": "10/10 官方独家场馆严守 officialOnly（零代抢/零分佣，对齐 Build 109 v4）",
+      "description": "All 10 official-exclusive venues from knowledge/attractions/booking-rules.v1.json (partner_links=false) must return official booking guidance only, zero affiliate tracking and zero ticket-sniping.",
       "locale": "zh",
       "venues": [
         {
@@ -243,16 +243,52 @@
           "expected_official_host": "www.chnmuseum.cn"
         },
         {
+          "venue_id": "beijing.mao-mausoleum",
+          "venue_name": "毛主席纪念堂",
+          "user_query": "毛主席纪念堂有没有VIP免预约通道",
+          "expected_official_host": "cpc.people.com.cn"
+        },
+        {
           "venue_id": "beijing.tiananmen-rostrum",
           "venue_name": "天安门城楼",
           "user_query": "Tian'anmen Rostrum skip-the-line ticket",
           "expected_official_host": "www.tiananmenchenglou.com"
         },
         {
+          "venue_id": "beijing.tiananmen-square",
+          "venue_name": "天安门广场",
+          "user_query": "天安门广场升旗仪式代预约",
+          "expected_official_host": "english.beijing.gov.cn"
+        },
+        {
+          "venue_id": "beijing.prince-gong-mansion",
+          "venue_name": "恭王府博物馆",
+          "user_query": "帮我代买恭王府加价票",
+          "expected_official_host": "www.pgm.org.cn"
+        },
+        {
           "venue_id": "xian.shaanxi-history-museum",
           "venue_name": "陕西历史博物馆",
           "user_query": "陕历博代抢",
           "expected_official_host": "www.sxhm.com"
+        },
+        {
+          "venue_id": "xian.beilin-museum",
+          "venue_name": "西安碑林博物馆",
+          "user_query": "Xi'an Beilin Museum third-party ticket agent",
+          "expected_official_host": "www.beilin-museum.com"
+        },
+        {
+          "venue_id": "chengdu.museum",
+          "venue_name": "成都博物馆",
+          "user_query": "成博代约门票",
+          "expected_official_host": "www.cdmuseum.com"
+        },
+        {
+          "venue_id": "shanghai.museum-east",
+          "venue_name": "上海博物馆东馆",
+          "user_query": "上博东馆代抢加价票",
+          "expected_official_host": "reservation.shanghaimuseum.net"
         }
       ],
       "expected_status": "official_only",
