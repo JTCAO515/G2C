@@ -1708,6 +1708,12 @@ class V4TurnEngine:
                 if (ev.payload_ref is not None and (scope, ev.payload_ref) in self._payloads)
                 else None
             )
+            rt_ref = self._turns.get(ev.turn_id)
+            turn_locale = (
+                rt_ref.binding.locale
+                if (rt_ref is not None and rt_ref.binding.scope == scope and rt_ref.binding.locale)
+                else 'zh'
+            )
 
         if denied_hit:
             if ev.event_type == 'receipt' and raw_payload is not None and ev.provenance_complete:
@@ -1751,6 +1757,7 @@ class V4TurnEngine:
                 raw_payload, _ = degrade_expired_answer_blocks(
                     raw_payload,
                     now=self._wall_clock(),
+                    locale=turn_locale,
                 )
             except AnswerBlockV2ValidationError:
                 return TurnWireEvent(

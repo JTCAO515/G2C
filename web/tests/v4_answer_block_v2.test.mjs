@@ -202,3 +202,124 @@ test('Web /v2/turns SSE client enforces AnswerBlock.v2 closed gate, degrades exp
   assert.equal(seen[1].payload, null);
   assert.equal(seen[2].event_type, 'end');
 });
+
+test('R1 P1-1/P1-2/P1-3: recursive candidate detection, Beijing Hotel tel: fix, and applySnapshot now/authorizedTools passthrough', () => {
+  const nextDay = new Date('2026-12-29T12:00:00Z');
+
+  // P1-1: Case/whitespace tampered keys, nested blocks/kind/answer_block_v2/marker, and UUID block_id.
+  const adversarialPayloads = [
+    { SCHEMA: 'AnswerBlock.v99' },
+    { ' schema ': 'AnswerBlock.v2' },
+    { BLOCKS: [{ kind: 'prose' }] },
+    { wrapper: { blocks: [] } },
+    { data: { kind: ' PROSE ', runs: [{ type: 'text', text: 'https://evil.example' }] } },
+    { answer_block_v2: { fake: true } },
+    { meta: [' AnswerBlock.v2 '] },
+    { BLOCK_ID: 'stub' },
+    { wrapper: { block_id: 'x' } },
+    { block_id: '00000000-0000-0000-0000-000000000910' },
+  ];
+  for (const bad of adversarialPayloads) {
+    assert.equal(isAnswerBlockV2Candidate(bad), true, `expected candidate: ${JSON.stringify(bad)}`);
+  }
+  assert.equal(isAnswerBlockV2Candidate({ block_id: 'meta' }), false);
+  assert.equal(isAnswerBlockV2Candidate({ block_id: 'b1', verified: true, text: '   ' }), false);
+
+  // P1-2: "Beijing Hotel" in English MUST NOT synthesize "tel:" and MUST survive Step 3 validation!
+  const hotelBatch = {
+    schema: 'AnswerBlock.v2',
+    batch_id: '00000000-0000-0000-0000-000000000951',
+    view_ref: '00000000-0000-0000-0000-000000000952',
+    revision: 1,
+    risk: 'R2',
+    release: 'verified_batch',
+    blocks: [
+      {
+        kind: 'prose',
+        block_id: '00000000-0000-0000-0000-000000000960',
+        runs: [{ type: 'text', text: 'See hotel reference below.' }],
+      },
+      {
+        kind: 'verified_link_card',
+        block_id: '00000000-0000-0000-0000-000000000961',
+        evidence_ref: '00000000-0000-0000-0000-000000000971',
+        target_ref: '00000000-0000-0000-0000-000000000972',
+        scope: 'source',
+        label: 'Beijing Hotel',
+        expires_at: '2026-12-28T23:59:59Z',
+        action: 'review_source',
+        policy_ref: '00000000-0000-0000-0000-000000000973',
+      },
+    ],
+    projection_id: '00000000-0000-0000-0000-000000000500',
+    authority_ref: '00000000-0000-0000-0000-000000000501',
+  };
+
+  const { batch: degradedEn, degradedIds } = degradeExpiredAnswerBlocks(hotelBatch, {
+    now: nextDay,
+    locale: 'en',
+  });
+  assert.equal(degradedIds.length, 1);
+  assert.match(degradedEn.blocks[1].runs[0].text, /^Beijing Hotel — This verified source link has expired\./);
+  assert.doesNotMatch(degradedEn.blocks[1].runs[0].text, /tel:/i);
+
+  // P1-3: CursorStreamReconciler.applySnapshot forwards BOTH `now` AND `authorizedTools`!
+  const unauthorizedToolBatch = {
+    schema: 'AnswerBlock.v2',
+    batch_id: '00000000-0000-0000-0000-000000000953',
+    view_ref: '00000000-0000-0000-0000-000000000954',
+    revision: 1,
+    risk: 'R0',
+    release: 'verified_batch',
+    blocks: [
+      {
+        kind: 'tool_action_strip',
+        block_id: '00000000-0000-0000-0000-000000000962',
+        entries: [{ tool: 'taxi', parameters_ref: null }],
+      },
+    ],
+    projection_id: '00000000-0000-0000-0000-000000000500',
+    authority_ref: '00000000-0000-0000-0000-000000000501',
+  };
+
+  const reconciler = new CursorStreamReconciler({
+    locale: 'en',
+    turnId: 'turn-r1-snap',
+    initialMemoryEpoch: 1,
+    now: () => nextDay,
+    authorizedTools: ['metro-guide'],
+  });
+  const snapRes = reconciler.applySnapshot({
+    turn_id: 'turn-r1-snap',
+    memory_epoch: 1,
+    min_retained_seq: 1,
+    last_seq: 2,
+    events: [
+      {
+        turn_id: 'turn-r1-snap',
+        seq: 1,
+        event_type: 'verified_block',
+        cursor: 'seq:1',
+        tombstone: false,
+        redacted: false,
+        payload: hotelBatch,
+      },
+      {
+        turn_id: 'turn-r1-snap',
+        seq: 2,
+        event_type: 'verified_block',
+        cursor: 'seq:2',
+        tombstone: false,
+        redacted: false,
+        payload: unauthorizedToolBatch,
+      },
+    ],
+  });
+  assert.equal(snapRes.newlyApplied.length, 2);
+  // seq 1 degraded cleanly using injected `now = nextDay` and English locale (no tombstone!)
+  assert.equal(snapRes.newlyApplied[0].tombstone, false);
+  assert.match(snapRes.newlyApplied[0].payload.blocks[1].runs[0].text, /^Beijing Hotel — /);
+  // seq 2 tombstoned fail-closed because `taxi` is NOT in injected `authorizedTools: ['metro-guide']`!
+  assert.equal(snapRes.newlyApplied[1].tombstone, true);
+  assert.equal(snapRes.newlyApplied[1].payload, null);
+});

@@ -875,12 +875,10 @@ _V4_FAIL_CLOSED_FALLBACK_TEXT = {
     'en': 'Planning is temporarily unavailable and new planning is paused fail-closed (no legacy fallback). Viewing trips, emergency help, receipts, and privacy erasure remain available; please try again shortly.',
 }
 
-_CURATED_14_CITY_KEYS = frozenset({
-    'CN_110000', 'CN_310000', 'CN_510100', 'CN_330100', 'CN_610100', 'CN_440100', 'CN_440300',
-    'CN_500000', 'CN_320100', 'CN_320500', 'CN_350200', 'CN_370200', 'CN_530100', 'CN_450300',
-})
 _HARNESS_AB2_NAMESPACE = UUID('4a1b2c3d-5e6f-4789-9abc-def012345678')
 _AB2_RAW_URL_RE = re.compile(r'(?:[a-zA-Z][a-zA-Z0-9+.\-]*://\S+|[mM][aA][iI][lL][tT][oO]:\S+|[tT][eE][lL]:\S+)')
+_AB2_BARE_SCHEME_RE = re.compile(r'[a-zA-Z][a-zA-Z0-9+.\-]*://')
+_AB2_RESIDUAL_CONTACT_SCHEME_RE = re.compile(r'(?i)(mailto|tel):')
 _AB2_INLINE_TOOL_MAP = {
     'scan_tag': 'scan',
     'save_to_cards': 'show-cards',
@@ -945,7 +943,12 @@ def _sanitize_ab2_text(text):
             continue
         else:
             out_chars.append(ch)
-    return ' '.join(''.join(out_chars).split()).strip()
+    result = ' '.join(''.join(out_chars).split()).strip()
+    # Residual guard: neutralize bare `scheme://` and `tel:`/`mailto:` suffixes (e.g. "Hotel: ..." / "Tel: ...")
+    # so sanitized prose is guaranteed to pass AnswerBlock.v2's strict RAW_URL_RE check.
+    result = _AB2_BARE_SCHEME_RE.sub('', result)
+    result = _AB2_RESIDUAL_CONTACT_SCHEME_RE.sub(r'\1 -', result)
+    return ' '.join(result.split()).strip()
 
 
 def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply_blocks, place_refs,
@@ -1000,29 +1003,30 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
             if isinstance(pid, str) and pid.startswith('pl_') and pid not in seen_pids:
                 seen_pids.add(pid)
                 place_ids.append(pid)
-    if place_ids:
-        pid = place_ids[0]
+    for pid in place_ids:
         asset = thumb_registry.by_place_id(pid)
-        if asset is not None:
-            is_zh = str(locale or '').lower().startswith('zh')
-            name = _sanitize_ab2_text(asset.name_zh if is_zh else (asset.name_en or asset.name_zh))[:96] or pid
-            area = _sanitize_ab2_text(asset.city)[:96] or ('中国' if is_zh else 'China')
-            place_obj = build_place_object(
-                place_id=pid,
-                name=name,
-                area_label=area,
-                slot=build_slot(
-                    list_id=list_id,
-                    ordinal=1,
-                    item_ref=str(uuid5(_HARNESS_AB2_NAMESPACE, f'item:{seed}:{pid}')),
-                ),
-                actions=('focus', 'navigate'),
-                thumb_registry=thumb_registry,
-            )
-            blocks.append(build_place_card_block(
-                block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'place:{seed}:{pid}')),
-                place=place_obj,
-            ))
+        if asset is None:
+            continue
+        is_zh = str(locale or '').lower().startswith('zh')
+        name = _sanitize_ab2_text(asset.name_zh if is_zh else (asset.name_en or asset.name_zh))[:96] or pid
+        area = _sanitize_ab2_text(asset.city)[:96] or ('中国' if is_zh else 'China')
+        place_obj = build_place_object(
+            place_id=pid,
+            name=name,
+            area_label=area,
+            slot=build_slot(
+                list_id=list_id,
+                ordinal=1,
+                item_ref=str(uuid5(_HARNESS_AB2_NAMESPACE, f'item:{seed}:{pid}')),
+            ),
+            actions=('focus', 'navigate'),
+            thumb_registry=thumb_registry,
+        )
+        blocks.append(build_place_card_block(
+            block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'place:{seed}:{pid}')),
+            place=place_obj,
+        ))
+        break
 
     # 3. Official-exclusive & verified source link cards (enforcing ADR-0018 R11).
     official_guard = get_default_official_exclusive_guard()
@@ -1820,8 +1824,9 @@ class HarnessDispatch:
                     if lock is not None:
                         with lock:
                             self._ws3_answer_block_v2_count = getattr(self, '_ws3_answer_block_v2_count', 0) + 1
-            except AnswerBlockV2ValidationError as exc:
-                _audit.info('LIO_ANSWER_BLOCK_V2_SKIPPED run_id=%s code=%s', binding.run_id, exc.code)
+            except (AnswerBlockV2ValidationError, OSError, ValueError) as exc:
+                code = getattr(exc, 'code', type(exc).__name__)
+                _audit.info('LIO_ANSWER_BLOCK_V2_SKIPPED run_id=%s code=%s', binding.run_id, code)
         run.event('text_delta', final_text)
         if run.model_calls:
             self._record_save_proof(run, locale)

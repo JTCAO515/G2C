@@ -245,6 +245,46 @@ class HarnessWS2WS3WiringTests(unittest.TestCase):
         self.assertEqual(out_off.dispatch.telemetry_counters()['ws3_answer_block_v2_count'], 0)
         self.assertFalse(any(k == 'effect_committed' and v.startswith(ANSWER_BLOCK_V2_EFFECT_PREFIX) for k, v in worker_off.events))
 
+    def test_r1_p1_4_and_p2_sanitize_hotel_tel_colon_exception_fallback_and_place_id_scan(self) -> None:
+        from cj_api.lio_v4.answer_block_v2 import RAW_URL_RE
+
+        # P1-4: "Hotel: ...", "Tel: ...", "Mailto: ...", bare "http://" MUST be neutralized so RAW_URL_RE never trips.
+        sample = 'Beijing Hotel: 300 CNY; Tel: +86-10-12345678; Mailto: help; http:// see https://evil.example/a'
+        cleaned = host._sanitize_ab2_text(sample)
+        self.assertIsNone(RAW_URL_RE.search(cleaned), cleaned)
+        self.assertIn('Beijing Hotel -', cleaned)
+
+        # P2: If place_ids[0] is not in the 474 registry, scan subsequent place_ids until hitting one that is!
+        binding = SimpleNamespace(scope=SCOPE, run_id='run-hotel', message_id='msg-hotel')
+        batch = host._build_harness_answer_block_v2(
+            binding=binding,
+            final_text='Beijing Hotel: great location near the Palace Museum. Tel: 010-12345678.',
+            sources=(),
+            cards=(),
+            reply_blocks=(),
+            place_refs={
+                'first_unknown': {'place_id': 'pl_unknown_not_in_474'},
+                'second_gugong': {'place_id': 'pl_bj_gugong'},
+            },
+            geo_resolution=None,
+            locale='en',
+            now_utc=T_DAY1,
+        )
+        self.assertIsNotNone(batch)
+        assert batch is not None
+        self.assertIn('place_card', [b['kind'] for b in batch['blocks']])
+
+        # P1-4: Optional AnswerBlock.v2 OSError/ValueError MUST be caught and never crash the plain-text reply!
+        for exc in (OSError('disk hiccup'), ValueError('unexpected payload')):
+            with self.subTest(exc=type(exc).__name__):
+                worker = Worker(script=['纯文本回复必须成功送达。'])
+                with patch.dict(os.environ, {'CJ_LIO_ANSWER_BLOCK_V2': '1'}, clear=False), \
+                        patch.object(host, '_build_harness_answer_block_v2', side_effect=exc):
+                    outcome = run_harness('故宫门票怎么预约', worker, locale='zh')
+                self.assertEqual(outcome.dispatch.telemetry_counters()['ws3_answer_block_v2_count'], 0)
+                self.assertIn(('text_delta', '纯文本回复必须成功送达。'), worker.events)
+                self.assertIn(('completed', ''), worker.events)
+
 
 # ---------------------------------------------------------------------------
 # 2. PgV4TurnStore Closed Gate & Next-Day Expiry Degradation (#A01 P0-03 / #A02 ARCH-P0-4 & WS3-P0-1)
@@ -510,6 +550,142 @@ class PgV4TurnStoreAnswerBlockV2Tests(unittest.TestCase):
         assert vb_events[0].payload is not None
         self.assertEqual([b['kind'] for b in vb_events[0].payload['blocks']], ['prose', 'place_card', 'prose', 'prose'])
         self.assertIn('官方渠道', vb_events[0].payload['blocks'][2]['runs'][0]['text'])
+
+    def test_r1_p1_1_recursive_case_whitespace_and_nested_candidate_detection(self) -> None:
+        adversarial = (
+            {'SCHEMA': 'AnswerBlock.v99'},
+            {' schema ': 'AnswerBlock.v2'},
+            {'BLOCKS': [{'kind': 'prose', 'runs': [{'type': 'text', 'text': 'https://evil.example'}]}]},
+            {'wrapper': {'blocks': [{'kind': 'prose'}]}},
+            {'data': {'kind': ' PROSE ', 'runs': [{'type': 'text', 'text': 'https://evil.example'}]}},
+            {'answer_block_v2': {'fake': True}},
+            {'meta': [' AnswerBlock.v2 ']},
+            {'BLOCK_ID': 'not-a-uuid'},
+            {'wrapper': {'block_id': 'x', 'text': 'nested'}},
+            {'block_id': '00000000-0000-0000-0000-000000000910', 'runs': [{'type': 'text', 'text': 'https://evil'}]},
+        )
+        for bad in adversarial:
+            with self.subTest(bad=bad):
+                self.assertTrue(is_answer_block_v2_candidate(bad))
+                store, turn_id, fake_tx, sql_log = self._make_mock_store(now=T_DAY1)
+                with patch.object(store, '_scoped_tx', side_effect=fake_tx):
+                    with self.assertRaises(AnswerBlockV2ValidationError):
+                        store.append_event('acct:p0-fix-3', turn_id, 'verified_block', bad)
+                self.assertFalse(any('INSERT INTO' in sql for sql in sql_log))
+        # Legacy WS-0 metadata stub remains non-candidate so WS-0 tests never regress.
+        self.assertFalse(is_answer_block_v2_candidate({'block_id': 'meta'}))
+        self.assertFalse(is_answer_block_v2_candidate({'block_id': 'b1', 'verified': True, 'text': '   '}))
+
+    def test_r1_p1_2_and_p1_5_beijing_hotel_tel_colon_and_english_replay_locale(self) -> None:
+        from cj_api.lio_v4.answer_block_v2 import build_verified_link_card_block
+        ns = uuid.UUID('99999999-9999-4999-8999-999999999999')
+        hotel_batch = build_answer_block_v2_batch(
+            batch_id=str(uuid.uuid5(ns, 'batch:hotel')),
+            view_ref=str(uuid.uuid5(ns, 'view:hotel')),
+            revision=1,
+            risk='R2',
+            release='verified_batch',
+            blocks=[
+                build_prose_block(
+                    block_id=str(uuid.uuid5(ns, 'prose:hotel')),
+                    runs=[{'type': 'text', 'text': 'See hotel reference below.'}],
+                ),
+                build_verified_link_card_block(
+                    block_id=str(uuid.uuid5(ns, 'link:hotel')),
+                    evidence_ref=str(uuid.uuid5(ns, 'ev:hotel')),
+                    target_ref=str(uuid.uuid5(ns, 'target:hotel')),
+                    scope='source',
+                    label='Beijing Hotel',
+                    expires_at=T_EXPIRES,
+                    policy_ref=str(uuid.uuid5(ns, 'policy:hotel')),
+                ),
+            ],
+            projection_id=str(uuid.uuid5(ns, 'proj:hotel')),
+            authority_ref=str(uuid.uuid5(ns, 'auth:hotel')),
+            now=T_DAY1,
+        )
+
+        # P1-2: "Beijing Hotel" in English MUST NOT synthesize "tel:" and MUST survive Step 3 validation!
+        degraded_en, degraded_ids = degrade_expired_answer_blocks(hotel_batch, now=T_DAY2, locale='en')
+        self.assertEqual(len(degraded_ids), 1)
+        degraded_text = degraded_en['blocks'][1]['runs'][0]['text']
+        self.assertIn('Beijing Hotel — This verified source link has expired.', degraded_text)
+        self.assertNotIn('tel:', degraded_text.lower())
+
+        # P1-5: V4TurnEngine replay_events() & authorized_snapshot() honor English turn locale (not hardcoded 'zh')!
+        clock_now = [T_DAY1]
+        fence = InMemoryFenceAuthorizer()
+        fence.initialize_epoch('acct:day2-en', epoch=1)
+        engine = V4TurnEngine(mac_key=b'e' * 32, fence_authorizer=fence, wall_clock=lambda: clock_now[0])
+        req_en = TurnCreateRequest.model_validate({
+            'request_id': 'req-day1-hotel-en',
+            'episode_id': 'ep-day1-hotel-en',
+            'journey_id': None,
+            'mode': 'preview',
+            'view': {'device_alias': 'ios-en', 'view_id': 'main', 'revision': 1},
+            'legs': [{'leg_no': 1, 'city_key': 'CN_110000'}],
+            'focus_refs': {},
+            'memory_epoch': 1,
+            'locale': 'en',
+            'input_ref': 'beijing_hotel_en',
+        })
+        created = engine.create_turn('acct:day2-en', req_en)
+        engine.append_event('acct:day2-en', created.turn_id, 'verified_block', hotel_batch)
+        engine.append_event('acct:day2-en', created.turn_id, 'end', {'status': 'ok'})
+
+        clock_now[0] = T_DAY2
+        replay = engine.replay_events('acct:day2-en', created.turn_id, after_seq=0)
+        vb_replay = next(ev for ev in replay.events if ev.event_type == 'verified_block')
+        self.assertFalse(vb_replay.tombstone)
+        self.assertIn('Beijing Hotel — This verified source link has expired.', vb_replay.payload['blocks'][1]['runs'][0]['text'])
+
+        # P1-5: PgV4TurnStore.replay_events() reads saved locale='en' via _read_turn_locale and degrades in English!
+        turn_uuid = uuid.uuid4()
+        payload_bytes = json.dumps(hotel_batch, ensure_ascii=False).encode('utf-8')
+        meta_bytes = json.dumps({'_v4_turn_meta': 1, 'external_episode_id': 'ep-pg-en', 'locale': 'en'}).encode('utf-8')
+
+        class _ReplayCursor:
+            def __init__(self):
+                self._one = None
+                self._all = []
+
+            def execute(self, sql: str, params=None):
+                if 'FROM public.cj_turn_binding b' in sql:
+                    self._one = (turn_uuid, T_DAY1, T_DAY2 + timedelta(hours=2), T_DAY2)
+                elif 'FROM public.cj_turn_event e' in sql:
+                    self._all = [(1, 'verified_block', uuid.uuid4(), T_DAY1, True, payload_bytes, None, True, True, [], [])]
+                elif 'FROM public.cj_v4_revoked_root' in sql:
+                    self._one = (0,)
+                elif 'FROM public.cj_v4_payload_registry' in sql:
+                    self._one = (meta_bytes,)
+                else:
+                    self._one = None
+                    self._all = []
+                return self
+
+            def fetchone(self):
+                return self._one
+
+            def fetchall(self):
+                return self._all
+
+        class _Barrier:
+            @contextmanager
+            def read_memory_epoch(self, cur, msg_sc, **kwargs):
+                yield SimpleNamespace(epoch=1, initialized=True, active=True)
+
+        pg_store = PgV4TurnStore(connect_fn=lambda: None, lock_barrier=_Barrier(), require_restore_pin=False, wall_clock=lambda: T_DAY2)
+        rcur = _ReplayCursor()
+
+        @contextmanager
+        def _fake_replay_tx(scope, **kwargs):
+            yield None, rcur, scope, 'trip:' + scope
+
+        with patch.object(pg_store, '_scoped_tx', side_effect=_fake_replay_tx):
+            pg_replay = pg_store.replay_events('acct:pg-replay-en', str(turn_uuid), after_seq=0)
+        self.assertEqual(len(pg_replay.events), 1)
+        self.assertFalse(pg_replay.events[0].tombstone)
+        self.assertIn('Beijing Hotel — This verified source link has expired.', pg_replay.events[0].payload['blocks'][1]['runs'][0]['text'])
 
 
 # ---------------------------------------------------------------------------

@@ -407,10 +407,43 @@ public struct LioV4CursorReconciler: Equatable, Sendable {
     public private(set) var sequenceConflictCount: Int = 0
     public private(set) var needsResync: Bool = false
     public private(set) var missingGapSeqs: [Int] = []
+    public let answerBlockIsChinese: Bool?
+    public let answerBlockAuthorizedTools: Set<LioV4AnswerBlockV2Tool>?
+    private let answerBlockNow: (@Sendable () -> Date)?
 
-    public init(turnId: String, initialMemoryEpoch: Int?) {
+    public init(
+        turnId: String,
+        initialMemoryEpoch: Int?,
+        answerBlockNow: (@Sendable () -> Date)? = nil,
+        answerBlockIsChinese: Bool? = nil,
+        answerBlockAuthorizedTools: Set<LioV4AnswerBlockV2Tool>? = nil
+    ) {
         self.turnId = turnId
         self.lastKnownMemoryEpoch = initialMemoryEpoch
+        self.answerBlockNow = answerBlockNow
+        self.answerBlockIsChinese = answerBlockIsChinese
+        self.answerBlockAuthorizedTools = answerBlockAuthorizedTools
+    }
+
+    public static func == (lhs: LioV4CursorReconciler, rhs: LioV4CursorReconciler) -> Bool {
+        lhs.turnId == rhs.turnId
+            && lhs.lastKnownMemoryEpoch == rhs.lastKnownMemoryEpoch
+            && lhs.lastAppliedSeq == rhs.lastAppliedSeq
+            && lhs.appliedEvents == rhs.appliedEvents
+            && lhs.appliedIndexBySeq == rhs.appliedIndexBySeq
+            && lhs.buffered == rhs.buffered
+            && lhs.tombstonedSeqs == rhs.tombstonedSeqs
+            && lhs.redactedSeqs == rhs.redactedSeqs
+            && lhs.terminalReached == rhs.terminalReached
+            && lhs.duplicateCount == rhs.duplicateCount
+            && lhs.outOfOrderCount == rhs.outOfOrderCount
+            && lhs.revocationOverwriteCount == rhs.revocationOverwriteCount
+            && lhs.staleEpochRejectedCount == rhs.staleEpochRejectedCount
+            && lhs.sequenceConflictCount == rhs.sequenceConflictCount
+            && lhs.needsResync == rhs.needsResync
+            && lhs.missingGapSeqs == rhs.missingGapSeqs
+            && lhs.answerBlockIsChinese == rhs.answerBlockIsChinese
+            && lhs.answerBlockAuthorizedTools == rhs.answerBlockAuthorizedTools
     }
 
     public var resumeAfterSeq: Int {
@@ -457,10 +490,17 @@ public struct LioV4CursorReconciler: Equatable, Sendable {
         buffered.removeAll()
     }
 
-    public mutating func ingest(_ event: LioV4TurnWireEvent) -> LioV4CursorIngestResult {
-        guard event.turnId == turnId else {
+    public mutating func ingest(_ rawEvent: LioV4TurnWireEvent) -> LioV4CursorIngestResult {
+        guard rawEvent.turnId == turnId else {
             return LioV4CursorIngestResult()
         }
+        // Closed AnswerBlock.v2 inbound gate on direct reconciler ingestion (#A01 P0-03 / R1 P1-3).
+        let event = LioV4SSELineParser.sanitizeWireEventAnswerBlockV2(
+            rawEvent,
+            now: answerBlockNow?() ?? Date(),
+            isChinese: answerBlockIsChinese,
+            authorizedTools: answerBlockAuthorizedTools
+        )
 
         let incomingRank = Self.restrictionRank(event)
 
@@ -603,8 +643,17 @@ public struct LioV4CursorReconciler: Equatable, Sendable {
         // Always clear out-of-order buffer on accepted snapshot reconciliation.
         buffered.removeAll()
 
-        // 2. Validate snapshot event turn IDs and deduplicate / detect intra-snapshot same-seq conflicts!
-        for ev in snapshot.events {
+        // 2. Enforce closed AnswerBlock.v2 inbound gate on snapshot events, then validate turn IDs & deduplicate.
+        let evalNow = answerBlockNow?() ?? Date()
+        let sanitizedSnapshotEvents = snapshot.events.map {
+            LioV4SSELineParser.sanitizeWireEventAnswerBlockV2(
+                $0,
+                now: evalNow,
+                isChinese: answerBlockIsChinese,
+                authorizedTools: answerBlockAuthorizedTools
+            )
+        }
+        for ev in sanitizedSnapshotEvents {
             if !ev.turnId.isEmpty && ev.turnId != turnId {
                 sequenceConflictCount += 1
                 needsResync = true
@@ -619,7 +668,7 @@ public struct LioV4CursorReconciler: Equatable, Sendable {
             }
         }
 
-        let rawSorted = snapshot.events.sorted { $0.seq < $1.seq }
+        let rawSorted = sanitizedSnapshotEvents.sorted { $0.seq < $1.seq }
         var dedupedSorted: [LioV4TurnWireEvent] = []
         var hasSequenceConflict = false
         for ev in rawSorted {
@@ -1322,15 +1371,24 @@ public final class LioV4URLSessionTransport: LioV4SSETransport, Sendable {
     private let baseURL: URL
     private let session: URLSession
     private let bearerProvider: @Sendable () async throws -> String
+    private let answerBlockNow: (@Sendable () -> Date)?
+    private let answerBlockIsChinese: Bool?
+    private let answerBlockAuthorizedTools: Set<LioV4AnswerBlockV2Tool>?
 
     public init(
         baseURL: URL,
         session: URLSession = .shared,
-        bearerProvider: @escaping @Sendable () async throws -> String
+        bearerProvider: @escaping @Sendable () async throws -> String,
+        answerBlockNow: (@Sendable () -> Date)? = nil,
+        answerBlockIsChinese: Bool? = nil,
+        answerBlockAuthorizedTools: Set<LioV4AnswerBlockV2Tool>? = nil
     ) {
         self.baseURL = baseURL
         self.session = session
         self.bearerProvider = bearerProvider
+        self.answerBlockNow = answerBlockNow
+        self.answerBlockIsChinese = answerBlockIsChinese
+        self.answerBlockAuthorizedTools = answerBlockAuthorizedTools
     }
 
     public func createTurn(_ request: LioV4TurnCreateRequest) async throws -> LioV4TurnCreateResponse {
@@ -1402,12 +1460,22 @@ public final class LioV4URLSessionTransport: LioV4SSETransport, Sendable {
                         try Task.checkCancellation()
                         let frames = byteDecoder.appendByte(byte)
                         for frame in frames {
-                            let wire = try LioV4SSELineParser.decodeWireEvent(from: frame)
+                            let wire = try LioV4SSELineParser.decodeWireEvent(
+                                from: frame,
+                                now: self.answerBlockNow?() ?? Date(),
+                                isChinese: self.answerBlockIsChinese,
+                                authorizedTools: self.answerBlockAuthorizedTools
+                            )
                             continuation.yield(wire)
                         }
                     }
                     for frame in byteDecoder.finish() {
-                        let wire = try LioV4SSELineParser.decodeWireEvent(from: frame)
+                        let wire = try LioV4SSELineParser.decodeWireEvent(
+                            from: frame,
+                            now: self.answerBlockNow?() ?? Date(),
+                            isChinese: self.answerBlockIsChinese,
+                            authorizedTools: self.answerBlockAuthorizedTools
+                        )
                         continuation.yield(wire)
                     }
                     continuation.finish()
@@ -1439,8 +1507,14 @@ public final class LioV4URLSessionTransport: LioV4SSETransport, Sendable {
             throw Self.mapHTTPError(statusCode: http.statusCode, data: data)
         }
         let decoded = try JSONDecoder().decode(LioV4TurnSnapshotResponse.self, from: data)
+        let evalNow = self.answerBlockNow?() ?? Date()
         let sanitizedEvents = decoded.events.map {
-            LioV4SSELineParser.sanitizeWireEventAnswerBlockV2($0)
+            LioV4SSELineParser.sanitizeWireEventAnswerBlockV2(
+                $0,
+                now: evalNow,
+                isChinese: self.answerBlockIsChinese,
+                authorizedTools: self.answerBlockAuthorizedTools
+            )
         }
         return LioV4TurnSnapshotResponse(
             turnId: decoded.turnId,

@@ -877,6 +877,26 @@ class PgV4TurnStore:
         ext_ep = cls._read_episode_meta(cur, trip_sc, fallback_eid) or str(fallback_eid)
         return ext_ep, 'zh'
 
+    @classmethod
+    def _read_turn_locale(
+        cls,
+        cur: psycopg.Cursor[Any],
+        trip_sc: str,
+        turn_uuid: uuid.UUID,
+    ) -> str:
+        row = cur.execute(
+            'SELECT payload_bytes FROM public.cj_v4_payload_registry '
+            ' WHERE scope = %s AND payload_ref = %s AND payload_bytes IS NOT NULL',
+            (trip_sc, _turn_meta_ref(trip_sc, turn_uuid)),
+        ).fetchone()
+        if row is not None and row[0] is not None:
+            decoded = json.loads(bytes(row[0]).decode('utf-8'))
+            if isinstance(decoded, dict) and decoded.get('_v4_turn_meta') == 1:
+                loc = decoded.get('locale')
+                if isinstance(loc, str) and loc:
+                    return loc
+        return 'zh'
+
     # ------------------------------------------------------------------
     # Restore Fence Pin & Account Scope Helpers (#12, #22, #23)
     # ------------------------------------------------------------------
@@ -2845,6 +2865,7 @@ class PgV4TurnStore:
                     (trip_sc,),
                 ).fetchone()
                 fence_epoch = (int(rev_cnt_row[0]) if rev_cnt_row else 0) + (mem_state.epoch or 0)
+                replay_locale = self._read_turn_locale(cur, trip_sc, b_row[0])
 
             timing, _status, terminal, last_seq = self._build_timing_from_db(
                 trip_sc, turn_id_str, binding_created_at, ev_rows
@@ -2863,6 +2884,7 @@ class PgV4TurnStore:
                     display_map=display_map,
                     scope_redact_tokens=scope_redact_tokens,
                     now=replay_eval_now,
+                    locale=replay_locale,
                 )
                 wire_events.append(we)
                 if not we.tombstone:

@@ -511,7 +511,13 @@ export class CursorStreamReconciler {
     // Unconditionally clear out-of-order buffer on accepted snapshot recovery
     this._buffered.clear();
 
-    const normalized = snapshot.events.map((raw) => normalizeWireEvent(raw, { locale: this._locale }));
+    const normalized = snapshot.events.map((raw) =>
+      normalizeWireEvent(raw, {
+        locale: this._locale,
+        now: this._now ? this._now() : null,
+        authorizedTools: this._authorizedTools,
+      }),
+    );
     for (const ev of normalized) {
       if (snapTurnId && ev.turn_id && ev.turn_id !== snapTurnId) {
         this.sequenceConflictCount += 1;

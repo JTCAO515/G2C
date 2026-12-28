@@ -718,8 +718,9 @@ public struct LioV4AnswerBlockV2Batch: Equatable, Hashable, Sendable {
             case .verifiedLinkCard(let card) where card.expiresAtDate <= now:
                 let replacementID = nextReplacementID(originalID: card.blockId, index: idx, existingIDs: &existingIDs)
                 let label = card.label.trimmingCharacters(in: .whitespacesAndNewlines)
+                // Never join label with ASCII ':' (e.g. "Beijing Hotel:" creates "tel:" and triggers RAW_URL_RE!).
                 let zhPrefix = label.isEmpty ? "" : "\(label)："
-                let enPrefix = label.isEmpty ? "" : "\(label): "
+                let enPrefix = label.isEmpty ? "" : "\(label) — "
                 let notice: String
                 if card.linkScope == .officialOnly {
                     let zh = "\(zhPrefix)该官方渠道核验快照已过期，请直接通过官方渠道核对最新预约与开放信息（本景点仅支持官方渠道，不提供第三方代理链接）。"
@@ -1017,8 +1018,11 @@ public enum LioV4AnswerBlockV2Validator {
             authorizedTools: authorizedTools,
             allowNaturalExpiry: true
         )
-        // Step 2: Degrade ONLY naturally expired commerce_action_card / inline_widget blocks.
-        return validatedOriginal.degradingExpiredBlocks(at: now, isChinese: isChinese)
+        // Step 2: Degrade ONLY naturally expired commerce_action_card / inline_widget / verified_link_card / trip_diff_card blocks.
+        let degraded = validatedOriginal.degradingExpiredBlocks(at: now, isChinese: isChinese)
+        // Step 3: Strict re-validation on the degraded output (allowNaturalExpiry: false), matching Python & Web 100%.
+        let degradedData = try JSONEncoder().encode(LioV4JSONValue.object(degraded.toJSONValueDictionary()))
+        return try decodeAndValidate(degradedData, now: now, authorizedTools: authorizedTools)
     }
 
     /// Standalone strict JSON duplicate-key checker (keeps `LioV4/*.swift` independently compilable).
@@ -1126,22 +1130,69 @@ public enum LioV4AnswerBlockV2Validator {
     }
 
     private static let envelopeCandidateKeys: Set<String> = [
-        "schema", "batch_id", "view_ref", "projection_id", "authority_ref", "blocks",
+        "schema", "batch_id", "view_ref", "projection_id", "authority_ref", "blocks", "answer_block_v2",
+    ]
+    private static let blockHintKeys: Set<String> = [
+        "kind", "runs", "place", "places", "draft_ref", "proposal_ref", "entries", "widget",
+        "snapshot_ref", "evidence_ref", "target_ref", "policy_ref", "offer_ref", "cancellation_ref",
+        "seller", "mor",
     ]
     private static let allBlockKinds: Set<String> = [
         "prose", "place_card", "place_carousel", "trip_draft_card", "trip_diff_card",
         "tool_action_strip", "inline_widget", "verified_link_card", "commerce_action_card",
     ]
+    private static let candidateMaxDepth = 8
+
+    private static func isCandidateNode(_ value: LioV4JSONValue, depth: Int) -> Bool {
+        guard depth <= candidateMaxDepth else { return false }
+        switch value {
+        case .string(let text):
+            return text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "answerblock.v2"
+        case .object(let dict):
+            var normKeys = Set<String>()
+            normKeys.reserveCapacity(dict.count)
+            for key in dict.keys {
+                let norm = key.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+                if envelopeCandidateKeys.contains(norm) {
+                    return true
+                }
+                normKeys.insert(norm)
+            }
+            if normKeys.contains("block_id") {
+                if depth > 0 || dict["block_id"] == nil || !normKeys.isDisjoint(with: blockHintKeys) {
+                    return true
+                }
+                if let bid = dict["block_id"]?.stringValue {
+                    let normBid = bid.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+                    if (try? requireUUID(normBid, path: "$.block_id")) != nil {
+                        return true
+                    }
+                }
+            }
+            for (rawKey, child) in dict {
+                if rawKey.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "kind",
+                   let kindStr = child.stringValue {
+                    let normKind = kindStr.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+                    if allBlockKinds.contains(normKind) {
+                        return true
+                    }
+                }
+                if isCandidateNode(child, depth: depth + 1) {
+                    return true
+                }
+            }
+            return false
+        case .array(let items):
+            return items.contains { isCandidateNode($0, depth: depth + 1) }
+        default:
+            return false
+        }
+    }
 
     /// True when a `/v2/turns` `verified_block` payload is an `AnswerBlock.v2` batch or attempted/tampered batch.
+    /// Recursively checks up to depth 8 for normalized envelope keys, closed block kinds, or `answerblock.v2` markers.
     public static func isAnswerBlockV2Candidate(_ wirePayload: [String: LioV4JSONValue]) -> Bool {
-        if wirePayload.keys.contains(where: { envelopeCandidateKeys.contains($0) }) {
-            return true
-        }
-        if let kind = wirePayload["kind"]?.stringValue, allBlockKinds.contains(kind) {
-            return true
-        }
-        return false
+        isCandidateNode(.object(wirePayload), depth: 0)
     }
 
     /// Decode and validate directly from a `/v2/turns` `verified_block` `LioV4JSONValue` dictionary.

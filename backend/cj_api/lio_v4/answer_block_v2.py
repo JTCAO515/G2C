@@ -709,22 +709,71 @@ _ANSWER_BLOCK_V2_ENVELOPE_KEYS: frozenset[str] = frozenset({
     'projection_id',
     'authority_ref',
     'blocks',
+    'answer_block_v2',
 })
+_ANSWER_BLOCK_V2_BLOCK_HINT_KEYS: frozenset[str] = frozenset({
+    'kind',
+    'runs',
+    'place',
+    'places',
+    'draft_ref',
+    'proposal_ref',
+    'entries',
+    'widget',
+    'snapshot_ref',
+    'evidence_ref',
+    'target_ref',
+    'policy_ref',
+    'offer_ref',
+    'cancellation_ref',
+    'seller',
+    'mor',
+})
+_ALL_BLOCK_KINDS_LOWER: frozenset[str] = frozenset(k.lower() for k in ALL_BLOCK_KINDS)
+_CANDIDATE_MAX_DEPTH = 8
+
+
+def _is_candidate_node(node: Any, *, depth: int) -> bool:
+    if depth > _CANDIDATE_MAX_DEPTH:
+        return False
+    if isinstance(node, str):
+        return node.strip().lower() == 'answerblock.v2'
+    if isinstance(node, Mapping):
+        raw_keys = list(node.keys())
+        norm_keys = {k.strip().lower() for k in raw_keys if isinstance(k, str)}
+        if norm_keys & _ANSWER_BLOCK_V2_ENVELOPE_KEYS:
+            return True
+        if 'block_id' in norm_keys:
+            # Always catch nested `block_id`, tampered case/whitespace `BLOCK_ID`, UUID block_ids,
+            # or any object pairing `block_id` with AnswerBlock.v2 block fields; preserve legacy
+            # WS-0 metadata stub `{"block_id": "meta"}` / `{"block_id": "b1", ...}` at root depth.
+            if depth > 0 or 'block_id' not in node or (norm_keys & _ANSWER_BLOCK_V2_BLOCK_HINT_KEYS):
+                return True
+            bid = node.get('block_id')
+            if isinstance(bid, str) and UUID_LOWER_RE.fullmatch(bid.strip().lower()):
+                return True
+        for raw_k, val in node.items():
+            if isinstance(raw_k, str) and raw_k.strip().lower() == 'kind':
+                if isinstance(val, str) and val.strip().lower() in _ALL_BLOCK_KINDS_LOWER:
+                    return True
+            if _is_candidate_node(val, depth=depth + 1):
+                return True
+        return False
+    if isinstance(node, (list, tuple)):
+        return any(_is_candidate_node(item, depth=depth + 1) for item in node)
+    return False
 
 
 def is_answer_block_v2_candidate(payload: Any) -> bool:
     """Return True when a `verified_block` payload is an `AnswerBlock.v2` batch or tampered/omitted-schema batch.
 
-    Closes omitted-schema and tampered-schema bypasses (#A01 P0-03): any payload carrying `schema`
-    (even altered or null), `blocks`, batch envelope keys, or a bare closed block `kind` MUST pass
-    strict `AnswerBlock.v2` validation fail-closed.
+    Closes omitted-schema, case/whitespace-tampered key, and nested-forgery bypasses (#A01 P0-03 / R1 P1-1):
+    recursively inspects up to depth 8 for normalized envelope keys, closed block `kind` values, or any
+    `answerblock.v2` schema marker string.
     """
     if not isinstance(payload, Mapping):
         return False
-    if any(k in payload for k in _ANSWER_BLOCK_V2_ENVELOPE_KEYS):
-        return True
-    kind = payload.get('kind')
-    return isinstance(kind, str) and kind in ALL_BLOCK_KINDS
+    return _is_candidate_node(payload, depth=0)
 
 
 def _normalize_now(now: datetime | None) -> datetime:
@@ -1376,14 +1425,14 @@ def _expiry_notice_text(
     if kind == 'verified_link_card':
         label = str((block or {}).get('label') or '').strip()
         scope = str((block or {}).get('scope') or '')
+        # Never join label with ASCII ':' (e.g. "Beijing Hotel:" creates "tel:" and triggers RAW_URL_RE!).
+        prefix = f'{label}：' if (is_zh and label) else (f'{label} — ' if label else '')
         if scope == 'official_only':
-            prefix = f'{label}：' if (is_zh and label) else (f'{label}: ' if label else '')
             return (
                 f'{prefix}该官方渠道核验快照已过期，请直接通过官方渠道核对最新预约与开放信息（本景点仅支持官方渠道，不提供第三方代理链接）。'
                 if is_zh
                 else f'{prefix}This verified official-channel snapshot has expired. Please check the official channel directly for current booking and opening details (official channel only; no third-party resale links).'
             )
-        prefix = f'{label}：' if (is_zh and label) else (f'{label}: ' if label else '')
         return (
             f'{prefix}该核验来源链接已过期，请重新查询以获取最新官方来源信息。'
             if is_zh

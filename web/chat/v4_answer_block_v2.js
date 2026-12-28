@@ -58,14 +58,34 @@ export const REGISTERED_TOOLS_22 = Object.freeze([
 ]);
 const REGISTERED_TOOLS_SET = new Set(REGISTERED_TOOLS_22);
 
-const ENVELOPE_CANDIDATE_KEYS = Object.freeze([
+const ENVELOPE_CANDIDATE_KEYS_SET = new Set([
   'schema',
   'batch_id',
   'view_ref',
   'projection_id',
   'authority_ref',
   'blocks',
+  'answer_block_v2',
 ]);
+const BLOCK_HINT_KEYS_SET = new Set([
+  'kind',
+  'runs',
+  'place',
+  'places',
+  'draft_ref',
+  'proposal_ref',
+  'entries',
+  'widget',
+  'snapshot_ref',
+  'evidence_ref',
+  'target_ref',
+  'policy_ref',
+  'offer_ref',
+  'cancellation_ref',
+  'seller',
+  'mor',
+]);
+const CANDIDATE_MAX_DEPTH = 8;
 
 const ROOT_ALLOWED_KEYS = new Set([
   'schema',
@@ -383,14 +403,56 @@ export class AnswerBlockV2ValidationError extends Error {
   }
 }
 
+function isCandidateNode(node, depth) {
+  if (depth > CANDIDATE_MAX_DEPTH || node === null || node === undefined) {
+    return false;
+  }
+  if (typeof node === 'string') {
+    return node.trim().toLowerCase() === 'answerblock.v2';
+  }
+  if (Array.isArray(node)) {
+    return node.some((item) => isCandidateNode(item, depth + 1));
+  }
+  if (typeof node === 'object') {
+    const keys = Object.keys(node);
+    const normKeys = new Set();
+    for (const key of keys) {
+      const norm = key.trim().toLowerCase();
+      if (ENVELOPE_CANDIDATE_KEYS_SET.has(norm)) return true;
+      normKeys.add(norm);
+    }
+    if (normKeys.has('block_id')) {
+      let hasHint = false;
+      for (const nk of normKeys) {
+        if (BLOCK_HINT_KEYS_SET.has(nk)) {
+          hasHint = true;
+          break;
+        }
+      }
+      if (depth > 0 || !Object.hasOwn(node, 'block_id') || hasHint) {
+        return true;
+      }
+      const bid = node.block_id;
+      if (typeof bid === 'string' && UUID_LOWER_RE.test(bid.trim().toLowerCase())) {
+        return true;
+      }
+    }
+    for (const key of keys) {
+      const val = node[key];
+      if (key.trim().toLowerCase() === 'kind' && typeof val === 'string') {
+        if (ALL_BLOCK_KINDS_SET.has(val.trim().toLowerCase())) return true;
+      }
+      if (isCandidateNode(val, depth + 1)) return true;
+    }
+  }
+  return false;
+}
+
 export function isAnswerBlockV2Candidate(payload) {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
     return false;
   }
-  for (const key of ENVELOPE_CANDIDATE_KEYS) {
-    if (Object.hasOwn(payload, key)) return true;
-  }
-  return typeof payload.kind === 'string' && ALL_BLOCK_KINDS_SET.has(payload.kind);
+  return isCandidateNode(payload, 0);
 }
 
 // ---------------------------------------------------------------------------
@@ -923,13 +985,13 @@ function expiryNoticeText(kind, locale, block) {
   }
   if (kind === 'verified_link_card') {
     const label = String(block?.label || '').trim();
+    // Never join label with ASCII ':' (e.g. "Beijing Hotel:" creates "tel:" and triggers RAW_URL_RE!).
+    const prefix = label ? (isZh ? `${label}：` : `${label} — `) : '';
     if (block?.scope === 'official_only') {
-      const prefix = label ? (isZh ? `${label}：` : `${label}: `) : '';
       return isZh
         ? `${prefix}该官方渠道核验快照已过期，请直接通过官方渠道核对最新预约与开放信息（本景点仅支持官方渠道，不提供第三方代理链接）。`
         : `${prefix}This verified official-channel snapshot has expired. Please check the official channel directly for current booking and opening details (official channel only; no third-party resale links).`;
     }
-    const prefix = label ? (isZh ? `${label}：` : `${label}: `) : '';
     return isZh
       ? `${prefix}该核验来源链接已过期，请重新查询以获取最新官方来源信息。`
       : `${prefix}This verified source link has expired. Refresh or ask again to view the latest verified source.`;

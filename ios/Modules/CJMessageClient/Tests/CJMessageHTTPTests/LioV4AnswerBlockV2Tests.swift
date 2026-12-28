@@ -627,6 +627,154 @@ struct LioV4AnswerBlockV2Tests {
         #expect(tombEvent.tombstone)
         #expect(tombEvent.payload == nil)
     }
+
+    @Test func r1AdversarialP1_1_P1_2_P1_3_candidateRecursionBeijingHotelTelColonAndReconcilerGate() throws {
+        // P1-1: Case/whitespace-tampered keys, nested blocks/kind/answer_block_v2/marker, and UUID block_id are caught.
+        let adversarialPayloads: [[String: LioV4JSONValue]] = [
+            ["SCHEMA": .string("AnswerBlock.v99")],
+            [" schema ": .string("AnswerBlock.v2")],
+            ["BLOCKS": .array([.object(["kind": .string("prose")])])],
+            ["wrapper": .object(["blocks": .array([])])],
+            ["data": .object(["kind": .string(" PROSE ")])],
+            ["answer_block_v2": .object(["x": .int(1)])],
+            ["meta": .array([.string(" AnswerBlock.v2 ")])],
+            ["BLOCK_ID": .string("stub")],
+            ["wrapper": .object(["block_id": .string("x")])],
+            ["block_id": .string("00000000-0000-0000-0000-000000000910")],
+        ]
+        for bad in adversarialPayloads {
+            #expect(LioV4AnswerBlockV2Validator.isAnswerBlockV2Candidate(bad))
+        }
+        // Legacy WS-0 metadata stubs stay non-candidates.
+        #expect(!LioV4AnswerBlockV2Validator.isAnswerBlockV2Candidate(["block_id": .string("meta")]))
+        #expect(!LioV4AnswerBlockV2Validator.isAnswerBlockV2Candidate(["block_id": .string("b1"), "verified": .bool(true), "text": .string("  ")]))
+
+        // P1-2: "Beijing Hotel" next-day English & bilingual degradation MUST NOT synthesize "tel:" and MUST pass Step 3!
+        let nextDay = ISO8601DateFormatter().date(from: "2026-12-29T12:00:00Z")!
+        let hotelBatchJSON = """
+        {
+          "schema":"AnswerBlock.v2",
+          "batch_id":"00000000-0000-0000-0000-000000000951",
+          "view_ref":"00000000-0000-0000-0000-000000000952",
+          "revision":1,
+          "risk":"R2",
+          "release":"verified_batch",
+          "blocks":[
+            {"kind":"prose","block_id":"00000000-0000-0000-0000-000000000960","runs":[{"type":"text","text":"See hotel reference below."}]},
+            {"kind":"verified_link_card","block_id":"00000000-0000-0000-0000-000000000961","evidence_ref":"00000000-0000-0000-0000-000000000971","target_ref":"00000000-0000-0000-0000-000000000972","scope":"source","label":"Beijing Hotel","expires_at":"2026-12-28T23:59:59Z","action":"review_source","policy_ref":"00000000-0000-0000-0000-000000000973"}
+          ],
+          "projection_id":"00000000-0000-0000-0000-000000000500",
+          "authority_ref":"00000000-0000-0000-0000-000000000501"
+        }
+        """
+        let degradedEn = try LioV4AnswerBlockV2Validator.decodeAndValidateDegradingExpired(
+            Data(hotelBatchJSON.utf8),
+            now: nextDay,
+            isChinese: false
+        )
+        #expect(degradedEn.blocks.count == 2)
+        #expect(degradedEn.proseSummary.contains("Beijing Hotel — This verified source link has expired."))
+        #expect(!degradedEn.proseSummary.lowercased().contains("tel:"))
+
+        let degradedBilingual = try LioV4AnswerBlockV2Validator.decodeAndValidateDegradingExpired(
+            Data(hotelBatchJSON.utf8),
+            now: nextDay,
+            isChinese: nil
+        )
+        #expect(degradedBilingual.proseSummary.contains("Beijing Hotel — "))
+        #expect(!degradedBilingual.proseSummary.lowercased().contains("tel:"))
+
+        // P1-3: LioV4CursorReconciler.ingest() AND applyAuthorizedSnapshot() enforce AnswerBlock.v2 gate directly!
+        let hotelWirePayload = try JSONDecoder().decode([String: LioV4JSONValue].self, from: Data(hotelBatchJSON.utf8))
+        var reconciler = LioV4CursorReconciler(
+            turnId: "t-r1-gate",
+            initialMemoryEpoch: 1,
+            answerBlockNow: { nextDay },
+            answerBlockIsChinese: false,
+            answerBlockAuthorizedTools: [.metroGuide]
+        )
+        let ev1 = try LioV4TurnWireEvent(
+            turnId: "t-r1-gate",
+            seq: 1,
+            eventType: .verifiedBlock,
+            cursor: "seq:1",
+            tombstone: false,
+            redacted: false,
+            payload: hotelWirePayload
+        )
+        let res1 = reconciler.ingest(ev1)
+        #expect(res1.newlyApplied.count == 1)
+        #expect(!res1.newlyApplied[0].tombstone)
+        let appliedBatch = try LioV4AnswerBlockV2Validator.decodeAndValidate(
+            wirePayload: try #require(res1.newlyApplied[0].payload),
+            now: nextDay
+        )
+        #expect(appliedBatch.proseSummary.contains("Beijing Hotel — "))
+
+        // Unauthorized tool injected directly into ingest() fails closed to tombstone!
+        let badToolJSON = """
+        {
+          "schema":"AnswerBlock.v2",
+          "batch_id":"00000000-0000-0000-0000-000000000953",
+          "view_ref":"00000000-0000-0000-0000-000000000954",
+          "revision":1,
+          "risk":"R0",
+          "release":"verified_batch",
+          "blocks":[
+            {"kind":"tool_action_strip","block_id":"00000000-0000-0000-0000-000000000962","entries":[{"tool":"taxi","parameters_ref":null}]}
+          ],
+          "projection_id":"00000000-0000-0000-0000-000000000500",
+          "authority_ref":"00000000-0000-0000-0000-000000000501"
+        }
+        """
+        let badToolPayload = try JSONDecoder().decode([String: LioV4JSONValue].self, from: Data(badToolJSON.utf8))
+        let ev2 = try LioV4TurnWireEvent(
+            turnId: "t-r1-gate",
+            seq: 2,
+            eventType: .verifiedBlock,
+            cursor: "seq:2",
+            tombstone: false,
+            redacted: false,
+            payload: badToolPayload
+        )
+        let res2 = reconciler.ingest(ev2)
+        #expect(res2.newlyApplied.count == 1)
+        #expect(res2.newlyApplied[0].tombstone)
+        #expect(res2.newlyApplied[0].payload == nil)
+
+        // applyAuthorizedSnapshot() enforces the same gate (degrading expired Beijing Hotel + tombstoning tampered batch)!
+        var snapReconciler = LioV4CursorReconciler(
+            turnId: "t-r1-snap",
+            initialMemoryEpoch: 1,
+            answerBlockNow: { nextDay },
+            answerBlockIsChinese: false,
+            answerBlockAuthorizedTools: [.metroGuide]
+        )
+        let snapEv1 = try LioV4TurnWireEvent(
+            turnId: "t-r1-snap", seq: 1, eventType: .verifiedBlock, cursor: "seq:1",
+            tombstone: false, redacted: false, payload: hotelWirePayload
+        )
+        let snapEv2 = try LioV4TurnWireEvent(
+            turnId: "t-r1-snap", seq: 2, eventType: .verifiedBlock, cursor: "seq:2",
+            tombstone: false, redacted: false, payload: ["SCHEMA": .string("AnswerBlock.v99")]
+        )
+        let snap = LioV4TurnSnapshotResponse(
+            turnId: "t-r1-snap",
+            runRef: "run-1",
+            episodeId: "ep-1",
+            status: .running,
+            lastSeq: 2,
+            minRetainedSeq: 1,
+            memoryEpoch: 1,
+            events: [snapEv1, snapEv2],
+            timing: LioV4TurnTimingBreakdown(tUsefulMs: nil, tTextMs: nil, tModelMs: nil, tSaveMs: nil)
+        )
+        let snapRes = snapReconciler.applyAuthorizedSnapshot(snap)
+        #expect(snapRes.snapshotNewlyAppliedEvents.count == 2)
+        #expect(!snapRes.snapshotNewlyAppliedEvents[0].tombstone)
+        #expect(snapRes.snapshotNewlyAppliedEvents[1].tombstone)
+        #expect(snapRes.snapshotNewlyAppliedEvents[1].payload == nil)
+    }
 }
 
 @MainActor private final class AnswerBlockV2Creds: MessageCredentialsProvider {
