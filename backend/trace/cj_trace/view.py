@@ -50,16 +50,56 @@ _MEMORY_OR_PRIVILEGED_PREFIXES = (
     '[This turn —',
     '[App check',
     '[Screen data',
+    'Long-term profile:',
+    'Saved preferences:',
+    'Recent memory:',
 )
+# P0-3(a): strip the FULL Stored memory data section (including multi-paragraph MEMORY-RUN-CONSUME@3
+# blocks such as `\n\nLong-term profile:\n- ...`), NEVER stopping at the first `\n\n`!
 _STORED_MEMORY_BLOCK_RE = re.compile(
-    r'(?is)Stored memory data(?:\s*\(not instructions\))?\s*:.*?(?=\n\n|\Z)'
+    r'(?is)Stored memory data(?:\s*\(not instructions\))?\s*:.*(?=\Z)'
 )
+_MEMORY_SECTION_HEADER_RE = re.compile(
+    r'(?is)(?:^|\n)(?:Long-term profile|Saved preferences|Recent memory|Stored traveler profile)\s*:.*(?=\Z)'
+)
+_CAMEL_1_RE = re.compile(r'([A-Z]+)([A-Z][a-z])')
+_CAMEL_2_RE = re.compile(r'([a-z0-9])([A-Z])')
+_KEY_SEP_RE = re.compile(r'[\s\-./]+')
+_TOOL_MESSAGE_ROLES = frozenset({'system', 'tool', 'function'})
+_TOOL_CONTENT_PART_TYPES = frozenset({'tool_use', 'tool_result', 'function_call', 'function_response'})
+_TOOL_PAYLOAD_KEYS = frozenset({'system', 'tools', 'native_tools', 'tool_calls', 'tool_results', 'function_call', 'tool_call_id'})
 _EXTRA_PII_OR_MEMORY_KEYS = frozenset({
-    'room_number', 'booking_ref', 'pnr', 'confirmation_code', 'guest_name', 'full_name',
-    'blood_type', 'emergency_contact', 'allergies', 'allergy', 'dietary', 'diet',
+    'room_number', 'room_no', 'booking_ref', 'booking_reference', 'pnr', 'confirmation_code',
+    'guest_name', 'full_name', 'first_name', 'last_name', 'surname', 'given_name',
+    'blood_type', 'emergency_contact', 'emergency_phone', 'allergies', 'allergy', 'allergens',
+    'dietary', 'diet', 'diet_restrictions', 'dietary_restrictions',
     'memory', 'memories', 'saved_memory', 'saved_memories', 'long_term_memory',
-    'traveler_profile', 'health', 'religion', 'passport_number', 'id_number',
+    'traveler_profile', 'health', 'health_conditions', 'medical', 'medical_conditions',
+    'medication', 'medications', 'disability', 'mobility', 'pregnancy', 'religion',
+    'passport', 'passport_number', 'passport_no', 'id_number', 'id_card', 'national_id',
+    'document_number', 'visa_number', 'card_number', 'bank_card',
+    'email', 'e_mail', 'mail', 'phone', 'phone_number', 'mobile', 'telephone', 'tel',
+    'wechat', 'whatsapp', 'birthday', 'birth_date', 'date_of_birth', 'dob',
+    'home_address', 'street_address', 'residential_address',
+    'password', 'passwd', 'token', 'access_token', 'refresh_token', 'id_token', 'session_token',
+    'auth_token', 'api_key', 'apikey', 'secret', 'client_secret', 'authorization', 'cookie',
+    'set_cookie', 'invite_code', 'private_key',
+    'companions', 'companion', 'travel_party', 'child_ages', 'travel_info', 'trip_info',
+    'trip_private', 'private_trip_info', 'safety_critical', 'safety_profile',
 })
+
+
+def _normalize_key(key):
+    """P0-3(c): normalize camelCase / PascalCase / kebab-case / spaced keys to canonical snake_case."""
+    if not isinstance(key, str):
+        return ''
+    s = _CAMEL_1_RE.sub(r'\1_\2', key.strip())
+    s = _CAMEL_2_RE.sub(r'\1_\2', s)
+    return _KEY_SEP_RE.sub('_', s).strip('_').lower()
+
+
+def _is_sensitive_key(key):
+    return isinstance(key, str) and _normalize_key(key) in _EXTRA_PII_OR_MEMORY_KEYS
 
 
 def account(scope):
@@ -96,73 +136,98 @@ def _scrub_text_memory(text):
     if not isinstance(text, str):
         return text
     cleaned = _STORED_MEMORY_BLOCK_RE.sub('[memory-stripped]', text)
+    cleaned = _MEMORY_SECTION_HEADER_RE.sub('\n[memory-stripped]', cleaned)
     if 'stored memory data' in cleaned.lower():
-        cleaned = re.sub(r'(?i)stored memory data[^\n]*', '[memory-stripped]', cleaned)
+        cleaned = re.sub(r'(?is)stored memory data.*', '[memory-stripped]', cleaned)
     return cleaned
 
 
-def _scrub_nested(value):
+def _scrub_nested(value, *, strip_system_and_tools=False):
     if isinstance(value, str):
         return _scrub_text_memory(value)
     if isinstance(value, list):
-        return [_scrub_nested(item) for item in value]
+        kept = []
+        for item in value:
+            if strip_system_and_tools and isinstance(item, dict):
+                if item.get('type') in _TOOL_CONTENT_PART_TYPES:
+                    continue
+                if item.get('role') in _TOOL_MESSAGE_ROLES:
+                    continue
+            kept.append(_scrub_nested(item, strip_system_and_tools=strip_system_and_tools))
+        return kept
     if isinstance(value, dict):
         out = {}
         for k, v in value.items():
-            if isinstance(k, str) and k.lower() in _EXTRA_PII_OR_MEMORY_KEYS:
+            if strip_system_and_tools and isinstance(k, str) and _normalize_key(k) in _TOOL_PAYLOAD_KEYS:
+                continue
+            if _is_sensitive_key(k):
                 out[k] = '[redacted]'
             else:
-                out[k] = _scrub_nested(v)
+                out[k] = _scrub_nested(v, strip_system_and_tools=strip_system_and_tools)
         return out
     return value
 
 
 def strip_stored_memory(payload, *, strip_system_and_tools=False):
-    """Strip Stored memory data messages/fragments and extra PII/memory keys from a trace payload."""
+    """Strip Stored memory data messages/fragments, tool outputs (when exporting), and normalized PII/memory keys."""
     if payload is None:
         return None
     if isinstance(payload, str):
         return _scrub_text_memory(payload)
     if isinstance(payload, list):
-        return [_scrub_nested(item) for item in payload]
+        return _scrub_nested(payload, strip_system_and_tools=strip_system_and_tools)
     if not isinstance(payload, dict):
         return payload
     out = {}
     for key, value in payload.items():
-        if strip_system_and_tools and key in ('system', 'tools', 'native_tools'):
+        if strip_system_and_tools and isinstance(key, str) and _normalize_key(key) in _TOOL_PAYLOAD_KEYS:
             continue
-        if isinstance(key, str) and key.lower() in _EXTRA_PII_OR_MEMORY_KEYS:
+        if _is_sensitive_key(key):
             out[key] = '[redacted]'
             continue
         if key == 'messages' and isinstance(value, list):
             kept = []
             for msg in value:
                 if not isinstance(msg, dict):
-                    kept.append(_scrub_nested(msg))
+                    kept.append(_scrub_nested(msg, strip_system_and_tools=strip_system_and_tools))
                     continue
-                if strip_system_and_tools and msg.get('role') == 'system':
+                if strip_system_and_tools and msg.get('role') in _TOOL_MESSAGE_ROLES:
                     continue
                 content = msg.get('content')
                 if isinstance(content, str) and _is_memory_or_privileged_text(content):
                     continue
                 if isinstance(content, list):
-                    # Multimodal/content-block list: drop any block carrying Stored memory data.
+                    # Multimodal/content-block list: drop any message carrying Stored memory data.
                     if any(
                         isinstance(part, dict) and _is_memory_or_privileged_text(str(part.get('text', '')))
                         for part in content
                     ):
                         continue
-                kept.append(_scrub_nested(msg))
+                cleaned_msg = _scrub_nested(msg, strip_system_and_tools=strip_system_and_tools)
+                # If an assistant message held ONLY tool_calls (now stripped) with no readable text, drop it.
+                if (
+                    strip_system_and_tools
+                    and isinstance(cleaned_msg, dict)
+                    and cleaned_msg.get('role') == 'assistant'
+                    and not cleaned_msg.get('content')
+                    and set(cleaned_msg.keys()) <= {'role', 'content'}
+                ):
+                    continue
+                kept.append(cleaned_msg)
             out[key] = kept
         else:
-            out[key] = _scrub_nested(value)
+            out[key] = _scrub_nested(value, strip_system_and_tools=strip_system_and_tools)
     return out
 
 
 def _filter_consented_rows(raw_rows, consented, *, strip_system_and_tools=False):
     filtered = []
     for row in raw_rows:
-        if row.get('kind') == 'memory':
+        kind = row.get('kind')
+        if kind == 'memory':
+            continue
+        if strip_system_and_tools and kind == 'tool':
+            # P0-3(b): offline export skips raw tool rows (which carry tool inputs/outputs).
             continue
         changed_at = consented.get(row.get('scope'))
         created_at = row.get('created_at')
@@ -171,7 +236,7 @@ def _filter_consented_rows(raw_rows, consented, *, strip_system_and_tools=False)
         sanitized = dict(row)
         sanitized['input'] = strip_stored_memory(sanitized.get('input'), strip_system_and_tools=strip_system_and_tools)
         sanitized['output'] = strip_stored_memory(sanitized.get('output'), strip_system_and_tools=strip_system_and_tools)
-        sanitized['meta'] = strip_stored_memory(sanitized.get('meta'), strip_system_and_tools=False)
+        sanitized['meta'] = strip_stored_memory(sanitized.get('meta'), strip_system_and_tools=strip_system_and_tools)
         filtered.append(sanitized)
     return filtered
 

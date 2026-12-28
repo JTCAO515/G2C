@@ -58,9 +58,13 @@ MANIFEST = {
     'deploy/hk/daily-backup.sh': (ROOT + '/deploy/hk/daily-backup.sh', 'next daily backup'),
     'deploy/hk/daily_backup_image.py': (ROOT + '/deploy/hk/daily_backup_image.py', 'next daily backup'),
     'deploy/hk/ops_alerts.py': (ROOT + '/deploy/hk/ops_alerts.py', 'next alert or backup run'),
+    # P1-1 / P1-2: keep host authorization deadlines & budget-ledger archive wrapper in sync with release source.
+    'backend/usage/cj_usage/authorization_deadlines.json': (ROOT + '/deploy/hk/authorization_deadlines.json', 'next alert or backup run'),
+    'deploy/hk/m4-budget-archive.sh': (ROOT + '/deploy/hk/m4-budget-archive.sh', 'next budget archive run'),
     **{'deploy/hk/' + unit: (UNITS + '/' + unit, 'systemctl daemon-reload') for unit in (
         'g2c-beta-backup.service', 'g2c-beta-backup.timer', 'g2c-beta-ops-alerts.service', 'g2c-beta-ops-alerts.timer',
         'g2c-rejected-intakes-prune.service', 'g2c-rejected-intakes-prune.timer',
+        'g2c-m4-budget-archive.service', 'g2c-m4-budget-archive.timer',
         # #2542 / #1883: sign-in retention (deletes expired challenges); first installed by C9 after S21 (coordinator 12-09)
         'g2c-signin-retention.service', 'g2c-signin-retention.timer')},
 }

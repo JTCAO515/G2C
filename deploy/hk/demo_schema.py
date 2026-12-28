@@ -356,6 +356,8 @@ ROLLBACK_RETAINED={
     77:(_retained_column('cj_traveler_profile', 'preferred_language'),
         _retained_rows('cj_message_receipt[demo_dialogue_locale non-zh/en]', 'cj_message_receipt',
                        "demo_dialogue_locale IS NOT NULL AND demo_dialogue_locale NOT IN ('zh','en')")),
+    85:(_retained_rows('cj_message_scope[demo_invite_expires_at > 2027-02-01]', 'cj_message_scope',
+                       "demo_invite_expires_at > '2027-02-01T00:00:00+08:00'::timestamptz"),),
 }
 
 

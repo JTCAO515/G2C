@@ -92,7 +92,13 @@ class Throttle:
                 return None
             if entries is None:
                 while len(self.clients)>=MAX_CLIENTS:
-                    self.clients.popitem(last=False)
+                    # P2-3: preserve locked-out buckets (>= PER_CLIENT) against IP-spray LRU eviction;
+                    # evict the oldest unlocked bucket first, falling back to oldest overall only if all are locked.
+                    victim=next((k for k,v in self.clients.items() if len(v)<PER_CLIENT),None)
+                    if victim is not None:
+                        del self.clients[victim]
+                    else:
+                        self.clients.popitem(last=False)
                 entries=self.clients[bucket]=deque()
             else:
                 self.clients.move_to_end(bucket)

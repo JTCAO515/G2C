@@ -41,12 +41,12 @@ CONFIG = os.path.join(OPS, 'alert.env')
 HEARTBEAT = os.path.join(OPS, 'backup-heartbeat.json')
 STATE = os.path.join(OPS, 'alert-state.json')
 CHECK_LOG = os.path.join(OPS, 'check-log.jsonl')
-DEADLINES_PATH = os.path.join(ROOT, 'backend', 'usage', 'cj_usage', 'authorization_deadlines.json')
-ADOPTION_PATH = os.path.join(ROOT, 'control', 'adoption.json')
+DEADLINES_PATH = os.path.join(ROOT, 'deploy', 'hk', 'authorization_deadlines.json')
+ADOPTION_PATH = os.path.join(ROOT, 'control', 'budget', 'adoption.json')
 OSS_USAGE_PATH = os.path.join(ROOT, 'control', 'oss-quota', 'usage.json')
 OSS_AUTHORITY_PATH = os.path.join(ROOT, 'authorizations', 'oss.json')
 OSS_GIB = 1024 * 1024 * 1024
-OSS_RECOVERY_RESERVED_REQUESTS = 8
+OSS_RECOVERY_RESERVED_REQUESTS = 12
 OSS_RECOVERY_RESERVED_BYTES = 130 * 1024 * 1024
 CHECK_LOG_MAX_BYTES = 1024 * 1024
 CONTAINERS = (('api', 'g2c-beta-api-1'), ('worker', 'g2c-beta-worker-1'))
@@ -311,7 +311,11 @@ def _parse_iso_deadline_epoch(value):
 
 def deadline_conditions(now, lead_days, path=DEADLINES_PATH, require_exists=False):
     """Alert lead_days (default 14) ahead of any authorization_deadlines.json expiry."""
-    if not path or (not require_exists and not os.path.lexists(path)):
+    if not path:
+        return {}
+    if not os.path.lexists(path):
+        if require_exists:
+            return {'deadline:config': 'Authorization deadlines config missing'}
         return {}
     data = _read_json(path)
     deadlines = data.get('deadlines') if isinstance(data, dict) else None
@@ -336,7 +340,11 @@ def deadline_conditions(now, lead_days, path=DEADLINES_PATH, require_exists=Fals
 
 def outflows_conditions(max_attempts, path=ADOPTION_PATH, require_exists=False):
     """Alert when m4-outflows.sqlite attempt_count (from adoption.json) approaches cache cliff (#A05 SRE-08)."""
-    if not path or (not require_exists and not os.path.lexists(path)):
+    if not path:
+        return {}
+    if not os.path.lexists(path):
+        if require_exists:
+            return {'budget_ledger:outflows_rows': 'Budget ledger adoption metadata missing'}
         return {}
     data = _read_json(path)
     if not isinstance(data, dict):
@@ -353,13 +361,19 @@ def outflows_conditions(max_attempts, path=ADOPTION_PATH, require_exists=False):
 
 def oss_headroom_conditions(usage_path=OSS_USAGE_PATH, authority_path=OSS_AUTHORITY_PATH,
                             min_requests=OSS_RECOVERY_RESERVED_REQUESTS,
-                            min_bytes=OSS_RECOVERY_RESERVED_BYTES, require_exists=False):
-    """Codex T02: strictly read-only alert when remaining OSS allowance drops below dual-package recovery headroom
-    (8 req + 130 MiB margin before request_limit / 2 GiB / paid_capped hold_limit_fen). Never mutates counters."""
+                            min_bytes=OSS_RECOVERY_RESERVED_BYTES, require_exists=False,
+                            expected_dump_bytes=None):
+    """Codex T02 + P0-2: strictly read-only alert when remaining OSS allowance drops below dual-package recovery
+    headroom (12 req = 2 pkgs * 2 files * [ACL+HEAD+GET], and >= 130 MiB margin before request_limit / 2 GiB /
+    paid_capped hold_limit_fen). Never mutates counters."""
     if not usage_path or not authority_path:
         return {}
     if not require_exists and (not os.path.lexists(usage_path) or not os.path.lexists(authority_path)):
         return {}
+    if expected_dump_bytes is not None:
+        if isinstance(expected_dump_bytes, bool) or not isinstance(expected_dump_bytes, int) or expected_dump_bytes < 0:
+            return {'oss_backup:recovery_headroom': 'OSS expected dump size invalid'}
+        min_bytes = max(min_bytes, 2 * (expected_dump_bytes + 1024 * 1024))
     usage_doc = _read_json(usage_path)
     auth_doc = _read_json(authority_path)
     if not isinstance(usage_doc, dict) or not isinstance(auth_doc, dict):
@@ -422,18 +436,31 @@ def conditions(config, now, heartbeat_path=HEARTBEAT, usage=shutil.disk_usage,
         percent = 100.0 * used / total if total else 100.0
         if percent >= config['disk_percent']:
             found['disk:' + path] = 'Disk %s: %.0f%% used (threshold %.0f%%)' % (path, percent, config['disk_percent'])
+    resolved_deadlines = DEADLINES_PATH if deadlines_path is None else deadlines_path
+    resolved_adoption = ADOPTION_PATH if adoption_path is None else adoption_path
+    resolved_oss_usage = OSS_USAGE_PATH if oss_usage_path is None else oss_usage_path
+    resolved_oss_auth = OSS_AUTHORITY_PATH if oss_authority_path is None else oss_authority_path
+    # P1-1: on the real HK host where parent operational directories exist, missing config/metadata MUST alert
+    # instead of silently returning {} (offline tests without /srv/g2c-beta remain unaffected unless explicitly passed).
+    host_deadlines_required = deadlines_path is not None or os.path.isdir(os.path.dirname(DEADLINES_PATH))
+    host_adoption_required = adoption_path is not None or os.path.isdir(os.path.dirname(ADOPTION_PATH))
+    host_oss_required = (
+        oss_usage_path is not None
+        or oss_authority_path is not None
+        or os.path.isdir(os.path.dirname(OSS_USAGE_PATH))
+    )
     found.update(deadline_conditions(
         now, config['deadline_lead_days'],
-        path=DEADLINES_PATH if deadlines_path is None else deadlines_path,
-        require_exists=deadlines_path is not None))
+        path=resolved_deadlines,
+        require_exists=host_deadlines_required))
     found.update(outflows_conditions(
         config['outflows_max_attempts'],
-        path=ADOPTION_PATH if adoption_path is None else adoption_path,
-        require_exists=adoption_path is not None))
+        path=resolved_adoption,
+        require_exists=host_adoption_required))
     found.update(oss_headroom_conditions(
-        usage_path=OSS_USAGE_PATH if oss_usage_path is None else oss_usage_path,
-        authority_path=OSS_AUTHORITY_PATH if oss_authority_path is None else oss_authority_path,
-        require_exists=(oss_usage_path is not None or oss_authority_path is not None)))
+        usage_path=resolved_oss_usage,
+        authority_path=resolved_oss_auth,
+        require_exists=host_oss_required))
     return found
 
 

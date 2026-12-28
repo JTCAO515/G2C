@@ -12,6 +12,10 @@ from deploy.hk import ops_alerts
 ROOT=Path(__file__).resolve().parents[2]
 HOUR=3600
 REAL_SIGNIN_COUNTS=ops_alerts.worker_signin_counts  # the autouse fixture stubs it out
+ORIG_DEADLINES_PATH=ops_alerts.DEADLINES_PATH
+ORIG_ADOPTION_PATH=ops_alerts.ADOPTION_PATH
+ORIG_OSS_USAGE_PATH=ops_alerts.OSS_USAGE_PATH
+ORIG_OSS_AUTHORITY_PATH=ops_alerts.OSS_AUTHORITY_PATH
 
 
 def config(**changes):
@@ -33,8 +37,10 @@ def isolated_host(tmp_path,monkeypatch):
     monkeypatch.setattr(ops_alerts,'backup_unit_active',lambda:False)
     monkeypatch.setattr(ops_alerts,'worker_signin_counts',lambda:{})
     monkeypatch.setattr(ops_alerts,'CHECK_LOG',str(tmp_path/'check-log.jsonl'))
-    monkeypatch.setattr(ops_alerts,'DEADLINES_PATH',str(tmp_path/'absent-deadlines.json'))
-    monkeypatch.setattr(ops_alerts,'ADOPTION_PATH',str(tmp_path/'absent-adoption.json'))
+    monkeypatch.setattr(ops_alerts,'DEADLINES_PATH',str(tmp_path/'absent-host'/'deadlines.json'))
+    monkeypatch.setattr(ops_alerts,'ADOPTION_PATH',str(tmp_path/'absent-host'/'adoption.json'))
+    monkeypatch.setattr(ops_alerts,'OSS_USAGE_PATH',str(tmp_path/'absent-host'/'usage.json'))
+    monkeypatch.setattr(ops_alerts,'OSS_AUTHORITY_PATH',str(tmp_path/'absent-host'/'oss.json'))
 
 
 class Inbox:
@@ -467,7 +473,7 @@ def test_outflows_attempt_count_alert_threshold(tmp_path):
 
 
 def test_codex_t02_oss_recovery_headroom_alert(tmp_path):
-    """Codex T02: ops_alerts alerts before OSS quota loses 8 req + 130 MiB dual-package recovery headroom."""
+    """Codex T02 + P0-2: ops_alerts alerts before OSS quota loses 12 req + 130 MiB dual-package recovery headroom."""
     beat = tmp_path / 'beat.json'
     ops_alerts.backup_succeeded(now=1000, path=str(beat))
     auth = tmp_path / 'oss.json'
@@ -484,14 +490,14 @@ def test_codex_t02_oss_recovery_headroom_alert(tmp_path):
     ) == {}
     assert usage_file.read_bytes() == raw_before  # never mutates signed usage counter
 
-    # Low request headroom: 595/600 (only 5 left < 8 reserved) -> alerts
-    usage_file.write_text(json.dumps({'value': {'requests': 595, 'reserved_bytes': 10 * 1024 * 1024}, 'signature': 'ab' * 64}))
+    # Low request headroom: 589/600 (only 11 left < 12 reserved) -> alerts
+    usage_file.write_text(json.dumps({'value': {'requests': 589, 'reserved_bytes': 10 * 1024 * 1024}, 'signature': 'ab' * 64}))
     found = ops_alerts.conditions(
         config(), 1000, heartbeat_path=str(beat), usage=usage(10),
         oss_usage_path=str(usage_file), oss_authority_path=str(auth),
     )
     assert set(found) == {'oss_backup:recovery_headroom'}
-    assert 'requests_remaining=5<8' in found['oss_backup:recovery_headroom']
+    assert 'requests_remaining=11<12' in found['oss_backup:recovery_headroom']
 
     # Low hold_fen headroom: 445 req + 1.85 GiB -> projected hold exceeds 1300 fen -> alerts
     usage_file.write_text(json.dumps({'value': {'requests': 445, 'reserved_bytes': int(1.85 * 1024**3)}, 'signature': 'ab' * 64}))
@@ -501,3 +507,55 @@ def test_codex_t02_oss_recovery_headroom_alert(tmp_path):
     )
     assert set(found2) == {'oss_backup:recovery_headroom'}
     assert 'projected_hold_fen=' in found2['oss_backup:recovery_headroom']
+
+    # Dynamic dump size scaling: 200 MiB dump requires >= 402 MiB headroom
+    usage_file.write_text(json.dumps({'value': {'requests': 100, 'reserved_bytes': 2 * 1024**3 - 200 * 1024 * 1024}, 'signature': 'ab' * 64}))
+    found3 = ops_alerts.oss_headroom_conditions(
+        usage_path=str(usage_file), authority_path=str(auth),
+        require_exists=True, expected_dump_bytes=200 * 1024 * 1024,
+    )
+    assert set(found3) == {'oss_backup:recovery_headroom'}
+    assert 'bytes_remaining_mib=' in found3['oss_backup:recovery_headroom']
+
+
+def test_p1_01_host_paths_match_hk_layout_and_missing_files_alert(tmp_path):
+    """P1-1: host paths match /srv/g2c-beta layout and missing host metadata alerts fail-closed instead of {}."""
+    assert ORIG_DEADLINES_PATH == '/srv/g2c-beta/deploy/hk/authorization_deadlines.json'
+    assert ORIG_ADOPTION_PATH == '/srv/g2c-beta/control/budget/adoption.json'
+    assert ORIG_OSS_USAGE_PATH == '/srv/g2c-beta/control/oss-quota/usage.json'
+    assert ORIG_OSS_AUTHORITY_PATH == '/srv/g2c-beta/authorizations/oss.json'
+
+    beat = tmp_path / 'beat.json'
+    ops_alerts.backup_succeeded(now=1000, path=str(beat))
+    missing = str(tmp_path / 'does-not-exist.json')
+    found = ops_alerts.conditions(
+        config(), 1000, heartbeat_path=str(beat), usage=usage(10),
+        deadlines_path=missing, adoption_path=missing, oss_usage_path=missing, oss_authority_path=missing,
+    )
+    assert {'deadline:config', 'budget_ledger:outflows_rows', 'oss_backup:recovery_headroom'} <= set(found)
+
+
+def test_p1_02_host_files_manifest_and_m4_budget_archive_unit_match_hk_host():
+    """P1-1 / P1-2: host-files.py syncs deadlines + archive wrapper/units; systemd unit runs via docker as 10001:10001."""
+    import runpy
+
+    manifest = runpy.run_path(str(ROOT / 'deploy/release-tools/host-files.py'))['MANIFEST']
+    assert manifest['backend/usage/cj_usage/authorization_deadlines.json'][0] == '/srv/g2c-beta/deploy/hk/authorization_deadlines.json'
+    assert manifest['deploy/hk/m4-budget-archive.sh'][0] == '/srv/g2c-beta/deploy/hk/m4-budget-archive.sh'
+    assert manifest['deploy/hk/g2c-m4-budget-archive.service'][0] == '/etc/systemd/system/g2c-m4-budget-archive.service'
+    assert manifest['deploy/hk/g2c-m4-budget-archive.timer'][0] == '/etc/systemd/system/g2c-m4-budget-archive.timer'
+
+    unit = (ROOT / 'deploy/hk/g2c-m4-budget-archive.service').read_text()
+    assert 'User=g2c-beta' not in unit
+    assert 'Requires=docker.service' in unit
+    assert 'EnvironmentFile=/srv/g2c-beta/m4-budget-archive.env' in unit
+    assert 'ExecStart=/bin/sh /srv/g2c-beta/deploy/hk/m4-budget-archive.sh' in unit
+
+    script = (ROOT / 'deploy/hk/m4-budget-archive.sh').read_text()
+    assert '/usr/bin/docker run --rm --pull=never --network=none --read-only --tmpfs /tmp' in script
+    assert '--user 10001:10001' in script
+    assert '${ROOT}/budget' in script and '${ROOT}/control/budget' in script
+    assert 'MOUNT_MODE="ro"' in script
+    done = subprocess.run(['/bin/sh', '-n', str(ROOT / 'deploy/hk/m4-budget-archive.sh')],
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    assert done.returncode == 0, done.stderr.decode()

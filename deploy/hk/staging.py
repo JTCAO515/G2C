@@ -143,11 +143,13 @@ def sequence_state(connection,names):
 
 
 def state(connection,tables):
-    """Canonical UTC row multiset hashes; streamed incrementally to bound RAM (no row text enters manifest/log)."""
+    """Canonical UTC row multiset hashes; server-side named cursor bounds RAM per batch (no row text enters manifest/log)."""
     result={}
-    for table in business_tables(tables):
+    for idx,table in enumerate(business_tables(tables)):
         hasher=hashlib.sha256();count=0
-        with connection.cursor() as cur:
+        tx=connection.transaction() if getattr(connection,'autocommit',False) else nullcontext()
+        with tx,connection.cursor(name=f'g2c_stage_state_{idx}') as cur:
+            cur.itersize=2000
             cur.execute(sql.SQL("SELECT encode(sha256(convert_to(row_to_json(t)::text,'UTF8')),'hex') FROM {} t ORDER BY 1").format(
                 sql.Identifier(*table.split('.'))))
             for row in cur:

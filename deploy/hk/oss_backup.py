@@ -115,10 +115,12 @@ def upload_package(package,journal_root):
         for name in ('database.dump','manifest.json')}
 
 
-def download_file(client,key,path,expected_sha256,*,limit):
+def download_file(client,key,path,expected_sha256,*,limit,expected_size=None):
     authorization();path=Path(path);journal=path.with_suffix(path.suffix+'.get.json')
     maximum=object_limit(key)
     if not re.fullmatch('[0-9a-f]{64}',expected_sha256) or type(limit) is not int or not 1<=limit<=maximum:
+        raise ValueError('explicit_original_backup_object_required')
+    if expected_size is not None and (type(expected_size) is not int or not 0<=expected_size<=limit):
         raise ValueError('explicit_original_backup_object_required')
     original=dict(bucket=BUCKET,key=key,sha256=expected_sha256)
     if journal.exists() and json.loads(journal.read_bytes()).get('object')!=original:raise ValueError('original_download_binding_changed')
@@ -130,18 +132,35 @@ def download_file(client,key,path,expected_sha256,*,limit):
     authorization()
     if client.get_object_acl(oss.GetObjectAclRequest(bucket=BUCKET,key=key)).acl!='private':
         raise ValueError('original_backup_object_not_private')
+    bounded_bytes=expected_size
+    if bounded_bytes is None and (hasattr(client,'reserve') or hasattr(client,'head_object')):
+        # P0-2: verify exact content_length via HEAD (0 egress bytes) before GET so quota reserves
+        # the actual verified object size (<= limit) rather than blindly reserving DUMP_OBJECT_LIMIT (512 MiB).
+        authorization()
+        head=client.head_object(oss.HeadObjectRequest(bucket=BUCKET,key=key))
+        if (type(head.content_length) is not int or not 0<=head.content_length<=limit
+                or (head.metadata or {}).get('sha256')!=expected_sha256 or head.server_side_encryption!='AES256'):
+            raise ValueError('original_download_headers_rejected')
+        bounded_bytes=head.content_length
     authorization()
-    result=client.get_object(oss.GetObjectRequest(bucket=BUCKET,key=key))
+    request=oss.GetObjectRequest(bucket=BUCKET,key=key)
+    if hasattr(client,'reserve'):
+        result=client.get_object(request,expected_bytes=bounded_bytes)
+    else:
+        result=client.get_object(request)
     size=0
+    max_bytes=limit if bounded_bytes is None else bounded_bytes
     with result.body as body:
-        if (type(result.content_length) is not int or not 0<=result.content_length<=limit
+        length_ok=(type(result.content_length) is int
+                   and (result.content_length==bounded_bytes if bounded_bytes is not None else 0<=result.content_length<=limit))
+        if (not length_ok
                 or (result.metadata or {}).get('sha256')!=expected_sha256 or result.server_side_encryption!='AES256'):
             raise ValueError('original_download_headers_rejected')
         with path.open('xb') as output:
             os.chmod(path,0o600)
             for chunk in body.iter_bytes(block_size=65536):
                 size+=len(chunk)
-                if size>limit:raise ValueError('bounded_backup_download_required')
+                if size>max_bytes:raise ValueError('bounded_backup_download_required')
                 output.write(chunk)
             output.flush();os.fsync(output.fileno())
     if size!=result.content_length or checksum(path)!=expected_sha256:raise ValueError('download_integrity_unknown')

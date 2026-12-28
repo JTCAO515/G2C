@@ -459,7 +459,17 @@ def _is_memory_or_privileged_message(text: str) -> bool:
     stripped = text.lstrip()
     if any(stripped.startswith(prefix) for prefix in _MEMORY_OR_PRIVILEGED_PREFIXES):
         return True
-    return 'stored memory data' in stripped.lower()
+    lowered = stripped.lower()
+    return any(
+        marker in lowered
+        for marker in (
+            'stored memory data',
+            'long-term profile:',
+            'saved preferences:',
+            'recent memory:',
+            'stored traveler profile:',
+        )
+    )
 
 
 def _extract_trace_summary(

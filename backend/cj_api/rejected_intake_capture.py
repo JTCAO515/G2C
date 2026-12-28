@@ -146,6 +146,8 @@ class RejectedIntakeSink:
         if re.fullmatch(r'[0-9a-f]{64}',reference)is None:raise CaptureUnavailable('private reference required')
         with private_directory(self.directory,CaptureUnavailable('private rejection directory required'))as fd:
             data,expires=self._load(fd,reference+'.json')
+        if self.mode=='raw_verified' and data.get('version')!=LEGACY_RAW_VERSION:
+            raise CaptureUnavailable('raw verified rejected intake required')
         if self.mode!='raw_verified' and data.get('version')==LEGACY_RAW_VERSION:
             raise CaptureUnavailable('legacy plaintext rejected intake refused')
         if checked_clock_value(self.clock())>=expires:raise CaptureUnavailable('rejected output retention expired')

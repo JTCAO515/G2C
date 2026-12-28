@@ -22,8 +22,9 @@ from . import checkpoint
 from .configuration import authorization
 
 GIB=1024**3
-# Codex T02: proactive read-only dual-package recovery download headroom reserve (never mutates signed counters).
-DUAL_RECOVERY_RESERVED_REQUESTS=8
+# Codex T02 + P0-2: proactive read-only dual-package recovery download headroom reserve (never mutates signed counters).
+# Each downloaded file runs ACL + HEAD (verified content_length) + GET = 3 requests; 2 packages * 2 files = 12 requests.
+DUAL_RECOVERY_RESERVED_REQUESTS=12
 DUAL_RECOVERY_RESERVED_BYTES=130*1024*1024
 # Request kinds a signed intent may carry. Object kinds name one backup object; the bucket kind names only the fixed
 # bucket (#659 GetBucketVersioning). An image without 'versioning' refuses a ledger that holds one, so the daily
@@ -114,15 +115,21 @@ def private(path,mode):
         raise ValueError('private_original_OSS_budget_record_required')
 
 
-def recovery_headroom_status(root=ROOT,*,min_requests=DUAL_RECOVERY_RESERVED_REQUESTS,min_bytes=DUAL_RECOVERY_RESERVED_BYTES):
-    """Codex T02: strictly read-only check that remaining OSS quota preserves dual-package recovery headroom.
+def recovery_headroom_status(root=ROOT,*,min_requests=DUAL_RECOVERY_RESERVED_REQUESTS,min_bytes=DUAL_RECOVERY_RESERVED_BYTES,expected_dump_bytes=None):
+    """Codex T02 + P0-2: strictly read-only check that remaining OSS quota preserves dual-package recovery headroom.
 
     NEVER modifies or resets signed usage.json or intents/. Checks remaining request count,
     reserved byte allowance (2 GiB cap), and paid_capped hold_limit_fen (1,300 fen) against
-    the `8 req + 130 MiB` dual-package recovery download reserve.
+    the dual-package recovery download reserve (12 req = 2 pkgs * 2 files * [ACL+HEAD+GET],
+    and >= 130 MiB or 2 * (expected_dump_bytes + 1 MiB) when current dump size is known).
     """
+    from .oss_backup import DUMP_OBJECT_LIMIT,MANIFEST_OBJECT_LIMIT
     root=Path(root)
     if root.is_symlink():raise ValueError('original_OSS_quota_directory_required')
+    if expected_dump_bytes is not None:
+        if type(expected_dump_bytes) is not int or not 0<=expected_dump_bytes<=DUMP_OBJECT_LIMIT:
+            raise ValueError('bounded_original_object_required')
+        min_bytes=max(min_bytes,2*(expected_dump_bytes+MANIFEST_OBJECT_LIMIT))
     allowed,_,lineage=policy()
     private(root/'usage.json',0o600)
     state=checkpoint.verified(root/'usage.json')
@@ -234,7 +241,14 @@ class Client:
         identity=self.reserve(request,'versioning');self.before_send(identity)
         return self.wrapped.get_bucket_versioning(request)
 
-    def get_object(self,request):
+    def get_object(self,request,*,expected_bytes=None):
         from .oss_backup import object_limit
-        identity=self.reserve(request,'get',byte_count=object_limit(request.key));self.before_send(identity)
+        maximum=object_limit(request.key)
+        if expected_bytes is None:
+            reserve_bytes=maximum
+        else:
+            if type(expected_bytes) is not int or not 0<=expected_bytes<=maximum:
+                raise ValueError('bounded_original_object_required')
+            reserve_bytes=expected_bytes
+        identity=self.reserve(request,'get',byte_count=reserve_bytes);self.before_send(identity)
         return self.wrapped.get_object(request)

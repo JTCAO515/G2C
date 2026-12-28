@@ -152,7 +152,7 @@ def _ready_uncached(database, runtime=None):
     except (OSError,ValueError,KeyError,TypeError,CompositionUnavailable):return 'deployment_gate_unavailable'
 
 
-def ready(database, runtime=None, *, use_cache=False, ttl_seconds=READY_CACHE_TTL_SECONDS):
+def ready(database, runtime=None, *, use_cache=False, ttl_seconds=READY_CACHE_TTL_SECONDS, wait_timeout_seconds=10.0):
     if not use_cache or ttl_seconds<=0:
         return _ready_uncached(database,runtime)
     cache_key=(
@@ -169,13 +169,15 @@ def ready(database, runtime=None, *, use_cache=False, ttl_seconds=READY_CACHE_TT
             return entry[1]
         flight=_READY_INFLIGHT.get(cache_key)
         if flight is None:
-            flight={'event':threading.Event(),'result':None}
+            # P0-1 fail-closed: initialize result to 'deployment_gate_unavailable' (never None=ready).
+            flight={'event':threading.Event(),'result':'deployment_gate_unavailable'}
             _READY_INFLIGHT[cache_key]=flight
             leader=True
         else:
             leader=False
     if not leader:
-        flight['event'].wait(timeout=10.0)
+        if not flight['event'].wait(timeout=wait_timeout_seconds):
+            return 'deployment_gate_unavailable'
         return flight['result']
     try:
         result=_ready_uncached(database,runtime)

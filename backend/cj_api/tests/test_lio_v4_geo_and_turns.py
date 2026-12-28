@@ -1036,6 +1036,62 @@ class LioV4TurnsEngineAndRouterTests(unittest.TestCase):
         self.assertEqual(resp.json()['error']['code'], 'USER_BUSY')
         self.assertEqual(resp.json()['error']['busy'], 'user')
 
+    def test_p1_05_v2_turns_sse_idle_polling_backs_off_exponentially_and_resets_on_event(self) -> None:
+        """P1-5: idle SSE tailing backs off (0.25 -> 0.5 -> 1.0 -> 1.0) and resets to initial poll interval on new event."""
+        from unittest import mock
+        from fastapi import FastAPI
+        from fastapi.testclient import TestClient
+
+        engine = V4TurnEngine()
+        app = FastAPI()
+        app.include_router(
+            create_v2_turns_router(
+                engine,
+                scope_resolver=lambda r: r.headers.get('X-Test-Scope'),
+                sse_heartbeat_interval_seconds=15.0,
+                sse_poll_interval_seconds=0.25,
+                sse_max_poll_interval_seconds=1.0,
+                sse_max_stream_seconds=30.0,
+            )
+        )
+        client = TestClient(app)
+        headers = {'X-Test-Scope': 'acct:sse-backoff'}
+        r = client.post(
+            '/v2/turns',
+            json={
+                'request_id': 'sse-backoff-req-1',
+                'episode_id': 'ep-sse-backoff',
+                'mode': 'preview',
+                'view': {'device_alias': 'ios_1', 'view_id': 'v1', 'revision': 1},
+                'legs': [{'leg_no': 1, 'city_key': 'CN_110000'}],
+                'locale': 'zh',
+                'input_ref': 'in_sse_backoff',
+            },
+            headers=headers,
+        )
+        self.assertEqual(r.status_code, 200)
+        tid = r.json()['turn_id']
+
+        sleeps: list[float] = []
+
+        async def fake_sleep(delay: float) -> None:
+            sleeps.append(round(delay, 4))
+            # After 4 idle polls (0.25, 0.5, 1.0, 1.0), inject a non-terminal event so next poll resets to 0.25!
+            if len(sleeps) == 4:
+                engine.append_event('acct:sse-backoff', tid, 'verified_block', {'text': '颐和园'}, item_root_ids=('r1',))
+            elif len(sleeps) == 6:
+                engine.append_event('acct:sse-backoff', tid, 'end', {'outcome': 'done'})
+
+        with mock.patch('cj_api.lio_v4_turns.asyncio.sleep', side_effect=fake_sleep):
+            r_sse = client.get(
+                f'/v2/turns/{tid}/events?after_seq=0',
+                headers={**headers, 'Accept': 'text/event-stream'},
+            )
+        self.assertEqual(r_sse.status_code, 200)
+        self.assertEqual(sleeps, [0.25, 0.5, 1.0, 1.0, 0.25, 0.5])
+        self.assertIn('event: verified_block\nid: seq:1\n', r_sse.text)
+        self.assertIn('event: end\nid: seq:2\n', r_sse.text)
+
 
 if __name__ == '__main__':
     unittest.main()

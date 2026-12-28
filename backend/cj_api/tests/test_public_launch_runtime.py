@@ -831,6 +831,105 @@ class TestPublicLaunchRuntime(unittest.TestCase):
             self.assertEqual(decision.status_code, 429)
             self.assertEqual(quota_file.read_text(encoding='utf-8'), '{corrupt')
 
+    def test_p1_04_untrusted_state_dir_or_lock_symlink_fails_closed_without_500(self) -> None:
+        """P1-4: symlink/world-writable state_dir or symlinked .lock fails closed as 429 (never HTTP 500)."""
+        from cj_api.public_launch_runtime import FALLBACK_SHARED_STATE_DIR
+
+        self.assertIn(str(os.getuid()), str(FALLBACK_SHARED_STATE_DIR))
+        env = {
+            SWITCH_GUARD_ENABLED: 'on',
+            SWITCH_FREE_RPM_LIMIT: '10',
+            SWITCH_FREE_DAILY_TURNS_LIMIT: '10',
+            SWITCH_SIGNUP_IP_HOURLY_LIMIT: '10',
+            SWITCH_LLM_DAILY_BUDGET_USD: '20',
+        }
+        headers = {'Authorization': f'Bearer {self.sign("p104-user")}'}
+        with tempfile.TemporaryDirectory() as tmp:
+            # (a) Symlinked shared_state_dir -> 429 fail-closed, never 500
+            real_target = Path(tmp) / 'real-target'
+            real_target.mkdir(mode=0o700)
+            symlink_dir = Path(tmp) / 'symlink-state'
+            symlink_dir.symlink_to(real_target)
+            rt_sym = PublicLaunchGuardRuntime(env=env, shared_state_dir=symlink_dir, wall_clock=self.wall)
+            client_sym = TestClient(_build_test_app(rt_sym, self.verify_subject), raise_server_exceptions=False)
+            with self.assertLogs('cj_usage.audit', level='WARNING'):
+                r_turns = client_sym.post('/v2/turns', headers=headers)
+                r_signup = client_sym.post('/v2/account-email-challenges', json={'email': 'u@example.com'})
+            self.assertEqual(r_turns.status_code, 429)
+            self.assertEqual(r_signup.status_code, 429)
+
+            # (b) Pre-existing world-writable (0o777) shared_state_dir -> 429 fail-closed, never 500
+            world_dir = Path(tmp) / 'world-state'
+            world_dir.mkdir()
+            world_dir.chmod(0o777)
+            rt_world = PublicLaunchGuardRuntime(env=env, shared_state_dir=world_dir, wall_clock=self.wall)
+            client_world = TestClient(_build_test_app(rt_world, self.verify_subject), raise_server_exceptions=False)
+            with self.assertLogs('cj_usage.audit', level='WARNING'):
+                r_world = client_world.post('/v2/turns', headers=headers)
+            self.assertEqual(r_world.status_code, 429)
+
+            # (c) Symlinked .lock file inside a private 0o700 dir -> 429 fail-closed, never 500
+            priv_dir = Path(tmp) / 'priv-state'
+            priv_dir.mkdir(mode=0o700)
+            priv_dir.chmod(0o700)
+            decoy = Path(tmp) / 'decoy'
+            decoy.write_text('decoy', encoding='utf-8')
+            (priv_dir / 'free-rpm.json.lock').symlink_to(decoy)
+            rt_lock = PublicLaunchGuardRuntime(env=env, shared_state_dir=priv_dir, wall_clock=self.wall)
+            client_lock = TestClient(_build_test_app(rt_lock, self.verify_subject), raise_server_exceptions=False)
+            with self.assertLogs('cj_usage.audit', level='WARNING'):
+                r_lock = client_lock.post('/v2/turns', headers=headers)
+            self.assertEqual(r_lock.status_code, 429)
+
+    def test_p1_04_middleware_offloads_blocking_guard_calls_to_threadpool(self) -> None:
+        """P1-4: PublicLaunchGuardMiddleware runs check_signup, verify_subject, and check_request off the event loop thread."""
+        import threading
+
+        env = {
+            SWITCH_GUARD_ENABLED: 'on',
+            SWITCH_FREE_RPM_LIMIT: '10',
+            SWITCH_FREE_DAILY_TURNS_LIMIT: '10',
+            SWITCH_SIGNUP_IP_HOURLY_LIMIT: '10',
+            SWITCH_LLM_DAILY_BUDGET_USD: '20',
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            state_dir = Path(tmp) / 'tp-state'
+            runtime = PublicLaunchGuardRuntime(env=env, shared_state_dir=state_dir, wall_clock=self.wall)
+            seen_threads: dict[str, int] = {}
+            orig_verify = self.verify_subject
+            orig_check_req = runtime.check_request
+            orig_check_signup = runtime.check_signup
+
+            def wrapped_verify(token: str) -> str | None:
+                seen_threads['verify'] = threading.get_ident()
+                return orig_verify(token)
+
+            def wrapped_check_req(*args, **kwargs):
+                seen_threads['check_request'] = threading.get_ident()
+                return orig_check_req(*args, **kwargs)
+
+            def wrapped_check_signup(*args, **kwargs):
+                seen_threads['check_signup'] = threading.get_ident()
+                return orig_check_signup(*args, **kwargs)
+
+            runtime.check_request = wrapped_check_req  # type: ignore[method-assign]
+            runtime.check_signup = wrapped_check_signup  # type: ignore[method-assign]
+
+            app = _build_test_app(runtime, wrapped_verify)
+
+            @app.get('/loop-thread')
+            async def loop_thread():
+                return {'tid': threading.get_ident()}
+
+            client = TestClient(app)
+            loop_tid = client.get('/loop-thread').json()['tid']
+            headers = {'Authorization': f'Bearer {self.sign("tp-user")}'}
+            self.assertEqual(client.post('/v2/turns', headers=headers).status_code, 202)
+            self.assertEqual(client.post('/v2/account-email-challenges', json={'email': 'tp@example.com'}).status_code, 202)
+            self.assertEqual(set(seen_threads), {'verify', 'check_request', 'check_signup'})
+            for name, tid in seen_threads.items():
+                self.assertNotEqual(tid, loop_tid, f'{name} ran on asyncio event loop thread!')
+
 
 if __name__ == '__main__':
     unittest.main()

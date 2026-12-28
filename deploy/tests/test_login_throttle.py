@@ -190,3 +190,22 @@ def test_p1_01_formal_signin_link_outcome_releases_throttle_ticket(monkeypatch):
         )
         assert r.status_code==409 and r.json()['error']['code']=='ACCOUNT_LINK_REQUIRED'
     assert throttle.clients=={}
+
+
+def test_p2_03_locked_attacker_bucket_preserved_against_ip_spray_eviction(monkeypatch):
+    """P2-3: IP-spray flood past MAX_CLIENTS evicts unlocked buckets first and NEVER prematurely unlocks a locked-out IP."""
+    monkeypatch.setattr(login_throttle,'MAX_CLIENTS',3)
+    clock=Clock()
+    throttle=Throttle.for_formal_signin(clock=clock)
+    attacker='198.51.100.1'
+    for _ in range(login_throttle.PER_CLIENT):
+        assert throttle.reserve(attacker,short=False) is not None
+    assert throttle.reserve(attacker,short=False) is None  # locked out!
+
+    # Attacker sprays 20 distinct fresh IPs (1 failure each) trying to flush attacker out of the 3-slot LRU table.
+    for i in range(10,30):
+        assert throttle.reserve(f'198.51.100.{i}',short=False) is not None
+    # Attacker MUST remain locked out while legitimate fresh travelers are still served!
+    assert attacker in throttle.clients
+    assert throttle.reserve(attacker,short=False) is None
+    assert throttle.reserve('203.0.113.88',short=False) is not None

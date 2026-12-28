@@ -414,8 +414,10 @@ def main(config, conninfo):
         exported = io.StringIO()
         view.cli(conn, ['export', '--hours', '1', '--consent-text-version', 'v2026.12'], out=exported)
         lines = [json.loads(line) for line in exported.getvalue().splitlines()]
-        # Only ALICE (3 rows) is consented; BOB (unconsented) is strictly excluded, and Stored memory data is stripped.
-        assert len(lines) == 3 and all('scope' not in line and line['account'] == view.account(ALICE) for line in lines)
+        # Only ALICE's non-tool, non-memory rows (model + check) are exported; BOB (unconsented), kind=='tool',
+        # system prompt, and Stored memory data are all strictly excluded (P0-3).
+        assert [line['kind'] for line in lines] == ['model', 'check']
+        assert all('scope' not in line and line['account'] == view.account(ALICE) for line in lines)
         assert 'SECRET_STORED_MEMORY' not in exported.getvalue()
         assert 'system' not in lines[0]['input']
         # Wrong consent version exports nothing.

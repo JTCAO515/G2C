@@ -36,6 +36,8 @@ import time
 from typing import Any
 from uuid import uuid4
 
+from starlette.concurrency import run_in_threadpool
+
 from cj_strict_json import compact, reject_duplicates
 
 from .public_launch_guard import (
@@ -66,7 +68,7 @@ from .public_launch_guard import (
 
 DEFAULT_COST_LEDGER_PATH = Path('/control/budget/public-launch-daily-llm-cost.json')
 DEFAULT_SHARED_STATE_DIR = Path('/plugin-state/public-launch-guard')
-FALLBACK_SHARED_STATE_DIR = Path('/tmp/g2c-public-launch-guard')
+FALLBACK_SHARED_STATE_DIR = Path(f'/tmp/g2c-public-launch-guard-{os.getuid()}')
 COST_LEDGER_VERSION = 'public-launch-cost-ledger.1'
 DAILY_QUOTA_STORE_VERSION = 'public-launch-daily-quota.1'
 SLIDING_WINDOW_STORE_VERSION = 'public-launch-sliding-window.1'
@@ -424,44 +426,112 @@ class FileCostLedgerStore:
                 os.close(lock_fd)
 
 
+def _open_private_dir_fd(directory: Path) -> int:
+    """Create (0o700) or verify a non-symlink, current-UID-owned, mode-0700 state directory and return its dir_fd."""
+    open_flags = os.O_RDONLY | getattr(os, 'O_DIRECTORY', 0) | getattr(os, 'O_NOFOLLOW', 0)
+    try:
+        dir_fd = os.open(directory, open_flags)
+    except FileNotFoundError:
+        directory.parent.mkdir(parents=True, exist_ok=True)
+        created = False
+        try:
+            os.mkdir(directory, 0o700)
+            created = True
+        except FileExistsError:
+            pass
+        if created:
+            os.chmod(directory, 0o700)
+        dir_fd = os.open(directory, open_flags)
+    try:
+        info = os.fstat(dir_fd)
+        if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or (stat.S_IMODE(info.st_mode) & 0o077):
+            raise OSError('public_guard_state_dir_not_private')
+    except BaseException:
+        os.close(dir_fd)
+        raise
+    return dir_fd
+
+
+def _open_private_lock_fd(lock_path: Path) -> int:
+    """Open a regular, current-UID lock file inside a verified private (0o700, non-symlink) directory."""
+    dir_fd = _open_private_dir_fd(lock_path.parent)
+    try:
+        flags = os.O_CREAT | os.O_RDWR | getattr(os, 'O_NOFOLLOW', 0)
+        fd = os.open(lock_path.name, flags, 0o600, dir_fd=dir_fd)
+    finally:
+        os.close(dir_fd)
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or (stat.S_IMODE(info.st_mode) & 0o077):
+            raise OSError('public_guard_lock_not_private')
+    except BaseException:
+        os.close(fd)
+        raise
+    return fd
+
+
 def _write_json_atomic(path: Path, payload: Mapping[str, Any], *, max_bytes: int) -> None:
     encoded = compact(payload)
     if len(encoded) > max_bytes:
         raise ValueError('encoded guard state exceeds size bound')
-    path.parent.mkdir(parents=True, exist_ok=True)
+    dir_fd = _open_private_dir_fd(path.parent)
     tmp_name = f'.{path.name}.{os.getpid()}.{threading.get_ident()}.tmp'
-    tmp_path = path.with_name(tmp_name)
     flags = os.O_CREAT | os.O_EXCL | os.O_WRONLY | getattr(os, 'O_NOFOLLOW', 0)
     try:
-        fd = os.open(tmp_path, flags, 0o600)
-    except FileExistsError:
-        tmp_path.unlink(missing_ok=True)
-        fd = os.open(tmp_path, flags, 0o600)
-    try:
-        with os.fdopen(fd, 'wb') as output:
-            output.write(encoded)
-            output.flush()
-            os.fsync(output.fileno())
-        os.replace(tmp_path, path)
-    except BaseException:
-        tmp_path.unlink(missing_ok=True)
-        raise
-    _fsync_dir(path.parent)
+        try:
+            fd = os.open(tmp_name, flags, 0o600, dir_fd=dir_fd)
+        except FileExistsError:
+            try:
+                os.unlink(tmp_name, dir_fd=dir_fd)
+            except FileNotFoundError:
+                pass
+            fd = os.open(tmp_name, flags, 0o600, dir_fd=dir_fd)
+        try:
+            with os.fdopen(fd, 'wb') as output:
+                output.write(encoded)
+                output.flush()
+                os.fsync(output.fileno())
+            os.replace(tmp_name, path.name, src_dir_fd=dir_fd, dst_dir_fd=dir_fd)
+        except BaseException:
+            try:
+                os.unlink(tmp_name, dir_fd=dir_fd)
+            except OSError:
+                pass
+            raise
+        try:
+            os.fsync(dir_fd)
+        except OSError:
+            pass
+    finally:
+        os.close(dir_fd)
 
 
 def _read_regular_bytes(path: Path, *, max_bytes: int) -> tuple[bytes | None, bool]:
-    """Return ``(raw_or_None_if_missing, corrupt)``. Never follows symlinks or blocks on FIFOs."""
-    flags = os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
+    """Return ``(raw_or_None_if_missing, corrupt)``. Verifies private parent dir; never follows symlinks or blocks on FIFOs."""
+    dir_flags = os.O_RDONLY | getattr(os, 'O_DIRECTORY', 0) | getattr(os, 'O_NOFOLLOW', 0)
     try:
-        fd = os.open(path, flags)
+        dir_fd = os.open(path.parent, dir_flags)
     except FileNotFoundError:
         return None, False
     except OSError:
         return None, True
     try:
+        dir_info = os.fstat(dir_fd)
+        if not stat.S_ISDIR(dir_info.st_mode) or dir_info.st_uid != os.getuid() or (stat.S_IMODE(dir_info.st_mode) & 0o077):
+            return None, True
+        flags = os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
+        try:
+            fd = os.open(path.name, flags, dir_fd=dir_fd)
+        except FileNotFoundError:
+            return None, False
+        except OSError:
+            return None, True
+    finally:
+        os.close(dir_fd)
+    try:
         with os.fdopen(fd, 'rb') as source:
             metadata = os.fstat(source.fileno())
-            if not stat.S_ISREG(metadata.st_mode) or metadata.st_size > max_bytes:
+            if not stat.S_ISREG(metadata.st_mode) or metadata.st_uid != os.getuid() or metadata.st_size > max_bytes:
                 return None, True
             raw = source.read(max_bytes + 1)
             if len(raw) > max_bytes:
@@ -486,9 +556,7 @@ class FileDailyQuotaStore:
         self._thread_lock = threading.Lock()
 
     def _open_lock_fd(self) -> int:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        flags = os.O_CREAT | os.O_RDWR | getattr(os, 'O_NOFOLLOW', 0)
-        return os.open(self._lock_path, flags, 0o600)
+        return _open_private_lock_fd(self._lock_path)
 
     def _read_days(self) -> tuple[dict[str, OrderedDict[str, int]] | None, bool]:
         raw, corrupt = _read_regular_bytes(self.path, max_bytes=MAX_QUOTA_STORE_BYTES)
@@ -573,7 +641,11 @@ class FileDailyQuotaStore:
         if type(limit) is not int or limit < 0:
             raise ValueError('limit must be a non-negative int')
         with self._thread_lock:
-            lock_fd = self._open_lock_fd()
+            try:
+                lock_fd = self._open_lock_fd()
+            except OSError as exc:
+                _audit.warning('PUBLIC_QUOTA_STORE_IO_ERROR mode=fail_closed error=%s', type(exc).__name__)
+                return False, limit
             try:
                 fcntl.flock(lock_fd, fcntl.LOCK_EX)
                 days, corrupt = self._read_days()
@@ -599,6 +671,9 @@ class FileDailyQuotaStore:
                 day[subject_hash] = 1
                 self._write_days(days)
                 return True, 1
+            except (OSError, ValueError) as exc:
+                _audit.warning('PUBLIC_QUOTA_STORE_IO_ERROR mode=fail_closed error=%s', type(exc).__name__)
+                return False, limit
             finally:
                 os.close(lock_fd)
 
@@ -608,7 +683,10 @@ class FileDailyQuotaStore:
         with self._thread_lock:
             if not self.path.exists():
                 return 0
-            lock_fd = self._open_lock_fd()
+            try:
+                lock_fd = self._open_lock_fd()
+            except OSError:
+                return 0
             try:
                 fcntl.flock(lock_fd, fcntl.LOCK_EX)
                 days, corrupt = self._read_days()
@@ -621,6 +699,8 @@ class FileDailyQuotaStore:
                 if removed:
                     self._write_days(days)
                 return removed
+            except (OSError, ValueError):
+                return 0
             finally:
                 os.close(lock_fd)
 
@@ -659,9 +739,7 @@ class FileSlidingWindowStore:
         self._thread_lock = threading.Lock()
 
     def _open_lock_fd(self) -> int:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        flags = os.O_CREAT | os.O_RDWR | getattr(os, 'O_NOFOLLOW', 0)
-        return os.open(self._lock_path, flags, 0o600)
+        return _open_private_lock_fd(self._lock_path)
 
     def _read_buckets(self) -> tuple[OrderedDict[str, list[float]] | None, bool]:
         raw, corrupt = _read_regular_bytes(self.path, max_bytes=MAX_WINDOW_STORE_BYTES)
@@ -799,7 +877,16 @@ class FileSlidingWindowStore:
             effective_max_window = float(cooldown_seconds)
 
         with self._thread_lock:
-            lock_fd = self._open_lock_fd()
+            try:
+                lock_fd = self._open_lock_fd()
+            except OSError as exc:
+                _audit.warning('PUBLIC_WINDOW_STORE_IO_ERROR mode=fail_closed error=%s', type(exc).__name__)
+                return SlidingWindowCheckResult(
+                    allowed=False,
+                    cooldown_violated=bool(cooldown_seconds > 0),
+                    violated_window_seconds=(windows[0][0] if windows else None),
+                    retry_after_seconds=60,
+                )
             try:
                 fcntl.flock(lock_fd, fcntl.LOCK_EX)
                 buckets, corrupt = self._read_buckets()
@@ -861,6 +948,14 @@ class FileSlidingWindowStore:
                 buckets[bucket_key] = updated
                 self._write_buckets(buckets)
                 return SlidingWindowCheckResult(allowed=True, counts=tuple(c + 1 for c in counts))
+            except (OSError, ValueError) as exc:
+                _audit.warning('PUBLIC_WINDOW_STORE_IO_ERROR mode=fail_closed error=%s', type(exc).__name__)
+                return SlidingWindowCheckResult(
+                    allowed=False,
+                    cooldown_violated=bool(cooldown_seconds > 0),
+                    violated_window_seconds=(windows[0][0] if windows else None),
+                    retry_after_seconds=60,
+                )
             finally:
                 os.close(lock_fd)
 
@@ -868,7 +963,10 @@ class FileSlidingWindowStore:
         with self._thread_lock:
             if not self.path.exists():
                 return 0
-            lock_fd = self._open_lock_fd()
+            try:
+                lock_fd = self._open_lock_fd()
+            except OSError:
+                return 0
             try:
                 fcntl.flock(lock_fd, fcntl.LOCK_EX)
                 buckets, corrupt = self._read_buckets()
@@ -878,6 +976,8 @@ class FileSlidingWindowStore:
                 if removed:
                     self._write_buckets(buckets)
                 return removed
+            except (OSError, ValueError):
+                return 0
             finally:
                 os.close(lock_fd)
 
@@ -1269,7 +1369,7 @@ class PublicLaunchGuardMiddleware:
                 if not oversized:
                     email = _extract_email_from_json(b''.join(chunks))
 
-            decision = self.runtime.check_signup(client_ip, email, action=action)
+            decision = await run_in_threadpool(self.runtime.check_signup, client_ip, email, action=action)
             if not decision.allowed:
                 await self._send_decision(send, decision)
                 return
@@ -1295,11 +1395,12 @@ class PublicLaunchGuardMiddleware:
         token = _extract_bearer_token(raw_headers)
         if token is not None and self._verify_subject is not None:
             try:
-                subject = self._verify_subject(token)
+                subject = await run_in_threadpool(self._verify_subject, token)
             except Exception:
                 subject = None
             if type(subject) is str and subject:
-                decision = self.runtime.check_request(
+                decision = await run_in_threadpool(
+                    self.runtime.check_request,
                     subject,
                     path=path,
                     is_llm_route=(method, path) in LLM_GUARDED_ROUTES,

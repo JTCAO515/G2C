@@ -201,5 +201,13 @@ class RejectedCapture(unittest.TestCase):
         self.assertEqual(default_sink.purge_scope('owner'),1)
         self.assertEqual(list(self.root.iterdir()),[])
 
+    def test_p1_03_raw_verified_sink_refuses_zero_pii_summary_without_keyerror(self):
+        """P1-3: reading a .2 zero_pii_summary artifact with mode='raw_verified' raises CaptureUnavailable (never KeyError)."""
+        with use_rejected_intake_sink(self.sink),capture_rejected_intake(self.binding,check_running=self.check)as capture:
+            self.observed();summary_receipt=capture.reject('invalid_model_intake',self.raw)
+        raw_sink=RejectedIntakeSink(self.root,clock=lambda:self.now,mode='raw_verified')
+        with self.assertRaisesRegex(CaptureUnavailable,'raw verified rejected intake required'):
+            raw_sink.read(summary_receipt.reference)
+
 
 if __name__=='__main__':unittest.main()

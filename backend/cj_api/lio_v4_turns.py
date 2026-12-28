@@ -2035,6 +2035,7 @@ def _mount_v2_turn_handlers(
     plan_request_factory: PlanRequestFactory | None = None,
     sse_heartbeat_interval_seconds: float = 15.0,
     sse_poll_interval_seconds: float = 0.25,
+    sse_max_poll_interval_seconds: float = 1.0,
     sse_max_stream_seconds: float = 300.0,
 ) -> None:
     """Attach `/v2/turns`, `/v2/turns/{turn_id}/events`, and `/v2/turns/{turn_id}/snapshot` handlers."""
@@ -2229,6 +2230,7 @@ def _mount_v2_turn_handlers(
         if 'text/event-stream' in accept:
             hb_interval = max(0.01, float(sse_heartbeat_interval_seconds))
             poll_interval = max(0.005, float(sse_poll_interval_seconds))
+            max_poll_interval = max(poll_interval, float(sse_max_poll_interval_seconds))
             max_stream = max(0.05, float(sse_max_stream_seconds))
 
             async def _stream() -> Any:
@@ -2241,10 +2243,11 @@ def _mount_v2_turn_handlers(
                     cursor = replay.last_seq
                 if not follow or replay.terminal:
                     return
-                # #A05 SRE-01: real async SSE tailing + keepalive heartbeat so non-terminal streams
-                # never spin-return empty 200 responses and trigger client reconnect storms.
+                # #A05 SRE-01 + P1-5: real async SSE tailing + keepalive heartbeat with bounded
+                # exponential idle backoff (e.g. 0.25s -> 0.5s -> 1.0s) resetting immediately on new events.
                 started = time.monotonic()
                 last_emit = started
+                current_poll = poll_interval
                 terminal = replay.terminal
                 while not terminal:
                     if await request.is_disconnected():
@@ -2253,7 +2256,7 @@ def _mount_v2_turn_handlers(
                     remaining_total = max_stream - (now - started)
                     if remaining_total <= 0:
                         return
-                    wait_s = min(poll_interval, remaining_total)
+                    wait_s = min(current_poll, remaining_total)
                     await asyncio.sleep(wait_s)
                     if await request.is_disconnected():
                         return
@@ -2279,11 +2282,13 @@ def _mount_v2_turn_handlers(
                         if next_replay.last_seq > cursor:
                             cursor = next_replay.last_seq
                         last_emit = time.monotonic()
+                        current_poll = poll_interval
                     else:
                         now = time.monotonic()
                         if now - last_emit >= hb_interval:
                             yield b': keepalive\n\n'
                             last_emit = now
+                        current_poll = min(max_poll_interval, current_poll * 2.0)
                     terminal = next_replay.terminal
 
             return StreamingResponse(
@@ -2341,6 +2346,7 @@ def create_v2_turns_router(
     plan_request_factory: PlanRequestFactory | None = None,
     sse_heartbeat_interval_seconds: float = 15.0,
     sse_poll_interval_seconds: float = 0.25,
+    sse_max_poll_interval_seconds: float = 1.0,
     sse_max_stream_seconds: float = 300.0,
 ) -> APIRouter:
     """Build a standalone FastAPI `APIRouter` for `/v2/turns`, `/events` & `/snapshot`.
@@ -2359,6 +2365,7 @@ def create_v2_turns_router(
         plan_request_factory=plan_request_factory,
         sse_heartbeat_interval_seconds=sse_heartbeat_interval_seconds,
         sse_poll_interval_seconds=sse_poll_interval_seconds,
+        sse_max_poll_interval_seconds=sse_max_poll_interval_seconds,
         sse_max_stream_seconds=sse_max_stream_seconds,
     )
     return router
@@ -2376,6 +2383,7 @@ def register_v2_turns_routes(
     plan_request_factory: PlanRequestFactory | None = None,
     sse_heartbeat_interval_seconds: float = 15.0,
     sse_poll_interval_seconds: float = 0.25,
+    sse_max_poll_interval_seconds: float = 1.0,
     sse_max_stream_seconds: float = 300.0,
 ) -> None:
     """Mount `/v2/turns`, `/v2/turns/{turn_id}/events`, and `/v2/turns/{turn_id}/snapshot` directly on `app`.
@@ -2408,5 +2416,6 @@ def register_v2_turns_routes(
         plan_request_factory=plan_request_factory,
         sse_heartbeat_interval_seconds=sse_heartbeat_interval_seconds,
         sse_poll_interval_seconds=sse_poll_interval_seconds,
+        sse_max_poll_interval_seconds=sse_max_poll_interval_seconds,
         sse_max_stream_seconds=sse_max_stream_seconds,
     )
