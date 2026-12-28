@@ -634,7 +634,7 @@ def _hits(language, text, views=None, _text_state=None, _view_states=None, _skip
         nonlocal raw_cached
         if raw_cached is None:
             places, starts = _place_spans(place_pattern, raw_view)
-            if language in ('fr', 'es'):
+            if language in ('fr', 'es', 'de'):
                 en_raw, _ = _place_spans(_EN_PLACES, raw_view)
                 places, starts = _merge_spans(places + en_raw)
             raw_cached = (places, starts)
@@ -646,7 +646,7 @@ def _hits(language, text, views=None, _text_state=None, _view_states=None, _skip
             return get_raw_places()
         if folded_cached is None:
             places, starts = _place_spans(place_pattern, folded_view)
-            if language in ('fr', 'es'):
+            if language in ('fr', 'es', 'de'):
                 en_fold, _ = _place_spans(_EN_PLACES, folded_view)
                 places, starts = _merge_spans(places + en_fold)
             folded_cached = (places, starts)

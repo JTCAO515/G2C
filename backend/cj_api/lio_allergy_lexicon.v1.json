@@ -64,10 +64,9 @@
         "견과"
       ],
       "de": [
-        "\\berdnuss\\w*",
-        "\\berdnusse\\w*",
+        "\\berdnue?ss\\w*",
         "\\berdnussbutter\\b",
-        "\\berdnussol\\b"
+        "\\berdnussoe?l\\b"
       ]
     },
     "treeNuts": {
@@ -139,13 +138,12 @@
         "잣"
       ],
       "de": [
-        "\\bschalefrucht\\w*",
-        "\\bnusse?\\b",
-        "\\bnussen\\b",
-        "\\bwalnuss\\w*",
+        "\\bschalen?frue?cht\\w*",
+        "\\b(?:baum)?nue?ss\\w*",
+        "\\bwalnue?ss\\w*",
         "\\bcashew\\w*",
         "\\bmandel\\w*",
-        "\\bhaselnuss\\w*",
+        "\\bhaselnue?ss\\w*",
         "\\bpistazie\\w*"
       ]
     },
@@ -243,12 +241,12 @@
         "(?<![가-힣])게(?![가-힣]|\\s*아닐)"
       ],
       "de": [
-        "\\bschalentiere?\\b",
-        "\\bkrustentiere?\\b",
-        "\\bmeeresfruchte?\\b",
+        "\\bschalentiere?\\w*",
+        "\\bkrustentiere?\\w*",
+        "\\bmeeresfrue?chte?\\w*",
         "\\bgarnele\\w*",
         "\\bkrabbe\\w*",
-        "\\bhummer\\b",
+        "\\bhummer\\w*",
         "\\bauster\\w*",
         "\\bmuschel\\w*"
       ]
@@ -309,7 +307,7 @@
         "\\bfisch\\w*",
         "\\blachs\\b",
         "\\bthunfisch\\b",
-        "\\bmeeresfruchte?\\b"
+        "\\bmeeresfrue?chte?\\w*"
       ]
     },
     "egg": {
@@ -349,8 +347,8 @@
       ],
       "de": [
         "\\beier\\w*",
-        "\\bhuhnerei\\w*",
-        "\\bei\\b"
+        "\\bhue?hnerei\\w*",
+        "\\bei(?:allergie)?\\b"
       ]
     },
     "milk": {
@@ -409,7 +407,7 @@
         "\\bmilch\\w*",
         "\\bmolkerei\\w*",
         "\\blaktose\\w*",
-        "\\bkase\\b",
+        "\\bkae?se\\w*",
         "\\bbutter\\b",
         "\\bsahne\\b"
       ]
@@ -547,8 +545,11 @@
       ],
       "de": [
         "\\bsesam\\b",
-        "\\bsesamol\\b",
+        "\\bsesamallergie\\w*",
+        "\\bsesamoe?l\\w*",
         "\\bsesamkorn\\w*",
+        "\\bsesamsamen\\w*",
+        "\\bsesampaste\\w*",
         "\\btahini\\b"
       ]
     }
@@ -596,8 +597,8 @@
       "\\ballergisch\\w*",
       "\\banaphylax\\w*",
       "\\bepi-?pens?\\b",
-      "\\bzoliakie\\b",
-      "\\bunvertraglichkeit\\w*"
+      "\\bzoe?liakie\\b",
+      "\\bunvertrae?glichkeit\\w*"
     ]
   },
   "reactions": {
@@ -688,6 +689,7 @@
       "\\bich bin allergisch\\b",
       "\\bich habe eine (?:(?:starke|schwere) )?[a-z]*allergie\\b",
       "\\ballergisch gegen\\b",
+      "\\bgegen [^.;!?\\n]{1,64} allergisch\\b",
       "\\bwir sind allergisch\\b",
       "\\bmein (?:kind|sohn|tochter|partner|freund) ist allergisch\\b"
     ]

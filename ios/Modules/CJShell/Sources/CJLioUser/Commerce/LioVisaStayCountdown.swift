@@ -76,7 +76,7 @@ enum LioVisaStayPolicy: String, CaseIterable, Identifiable, Sendable {
                 fr: "Décompte prudent de 10 jours. Vérifiez toujours la date exacte tamponnée dans votre passeport par l'immigration.",
                 ja: "安全側の10日間で計算しています。必ず入国審査でパスポートに押印された滞在期限をご確認ください。",
                 ru: "Осторожный расчёт на 10 дней. Всегда сверяйтесь с точной датой в штампе пограничного контроля в паспорте.",
-                es: "Cálculo prudente de 10 días. Compruebe siempre la fecha exacta sellada en su pasaporte por inmigración.",
+                es: "Cálculo prudente de 10 días. Comprueba siempre la fecha exacta sellada en tu pasaporte por inmigración.",
                 ko: "보수적 10일 기준 계산입니다. 반드시 출입국 심사 시 여권에 찍힌 정확한 체류 만료일을 확인하세요.",
                 de: "Konservative 10-Tage-Zählung. Prüfe immer das genaue Datum auf dem Einreisestempel im Reisepass."
             )
@@ -117,7 +117,7 @@ enum LioVisaStayCopy {
             fr: "Appuyez pour définir la date d'entrée et la règle",
             ja: "タップして入国日と制度を設定",
             ru: "Нажмите, чтобы указать дату въезда и правило",
-            es: "Toque para fijar fecha de entrada y norma",
+            es: "Toca para fijar fecha de entrada y norma",
             ko: "탭하여 입국일과 제도 설정",
             de: "Tippen, um Einreisedatum & Regel festzulegen"
         )
@@ -182,7 +182,7 @@ enum LioVisaStayCopy {
             fr: "Stocké uniquement sur cet iPhone. Fiez-vous toujours à la date officielle tamponnée sur votre passeport par l'immigration.",
             ja: "この iPhone 内のみに保存されます。必ず入国審査でパスポートに押印された公式の期限に従ってください。",
             ru: "Хранится только на этом iPhone. Всегда ориентируйтесь на официальную дату в штампе пограничного контроля в паспорте.",
-            es: "Guardado solo en este iPhone. Siga siempre la fecha oficial sellada en su pasaporte por inmigración.",
+            es: "Guardado solo en este iPhone. Sigue siempre la fecha oficial sellada en tu pasaporte por inmigración.",
             ko: "이 iPhone에만 저장되며 업로드되지 않습니다. 항상 출입국 심사 시 여권에 찍힌 공식 체류 기한을 따르세요.",
             de: "Nur auf diesem iPhone gespeichert. Maßgeblich ist immer das offizielle Datum auf dem Einreisestempel im Reisepass."
         )
@@ -324,7 +324,7 @@ struct LioVisaStayCountdownState: Equatable, Sendable {
                 fr: "Plus que 1 jour — sortie d'ici demain",
                 ja: "残り1日 · 明日までに出国してください",
                 ru: "Остался 1 день — выезд до завтра",
-                es: "Queda 1 día — salga antes de mañana",
+                es: "Queda 1 día — sal antes de mañana",
                 ko: "1일 남음 · 내일까지 출국하세요",
                 de: "Noch 1 Tag — Ausreise bis morgen"
             )
@@ -336,7 +336,7 @@ struct LioVisaStayCountdownState: Equatable, Sendable {
             case .french: "Dépassé de \(LioVisaStayCopy.frenchDays(overdueDays)) — contactez l'immigration"
             case .japanese: "\(overdueDays)日超過 · 直ちに出入国管理局へ確認してください"
             case .russian: "Просрочено на \(LioVisaStayCopy.russianDays(overdueDays)) — обратитесь в миграционную службу"
-            case .spanish: "Excedido en \(LioVisaStayCopy.spanishDays(overdueDays)) — consulte a inmigración"
+            case .spanish: "Excedido en \(LioVisaStayCopy.spanishDays(overdueDays)) — consulta a inmigración"
             case .korean: "\(overdueDays)일 초과 · 즉시 출입국 당국에 확인하세요"
             case .german: "Um \(LioVisaStayCopy.germanDays(overdueDays)) überschritten — Einwanderungsbehörde prüfen"
             }

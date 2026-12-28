@@ -85,8 +85,15 @@ _I18N_ES_SPECIFIC = re.compile(r'\balerg\w*|\banafilax\w*|\banafilact\w*|\bcelia
 _I18N_DE_SPECIFIC = re.compile(
     r'\b(?:ich bin|wir sind|mein [\w-]+ ist|meine [\w-]+ ist) (?:auch |sehr |stark |schwer )?allergisch\b'
     r'|\bich habe (?:eine |starke |schwere )?(?:starke |schwere )?[a-z]*allergien?\b'
-    r'|\b[a-z]+allergien?\b|\ballergisch gegen\b|\bkeine allergien?\b|\bnicht(?: mehr)? allergisch\b'
-    r'|\bzoliakie\b|\bunvertraglichkeit\w*'
+    r'|\b[a-z]+allergien?\b|\ballergisch gegen\b'
+    r'|\bgegen\s+[^.;!?\n]{1,64}\s+allergisch\b'
+    r'|\bkeine allergien?\b|\bnicht(?: mehr)? allergisch\b'
+    r'|\bzoe?liakie\b|\bunvertrae?glichkeit\w*'
+)
+_I18N_LIST_NEGATION = re.compile(
+    r'\b(?:nicht|kein\w*|pas|jamais|no|nunca|not|never|sin|sans|ohne)\b'
+    r'|(?<![а-я])(?:не|нет|без)(?![а-я])'
+    r'|不是|没有|なし|ない|없'
 )
 _I18N_QUESTION_DOUBT = re.compile(
     r"\bqu['’]?est-ce qu['’]?une allergie\b|\best-ce que je suis allergique\b|\bque es una alergia\b|\bsoy alergic[oa]\s*\?"
@@ -190,15 +197,23 @@ def _i18n_read_sentence(raw_sentence):
             continue
         has_exception = bool(_I18N_EXCEPTION[locale].search(folded))
         pending_parts = []
+        list_active = False
         pos = 0
         for edge in (*_I18N_CLAUSE_SPLIT.finditer(folded), None):
             end = edge.start() if edge is not None else len(folded)
             part = folded[pos:end].strip()
             pos = edge.end() if edge is not None else len(folded)
             is_ja_comma = edge is not None and edge.group(2) is not None
+            is_plain_comma = (
+                edge is not None
+                and edge.group(1) is not None
+                and set(edge.group(1)).issubset({',', '，'})
+            )
             if not part:
                 if not is_ja_comma:
                     pending_parts.clear()
+                if not is_plain_comma:
+                    list_active = False
                 continue
             has_trigger = (
                 any(pat.search(part) for pat in lex['triggers'][locale])
@@ -209,17 +224,31 @@ def _i18n_read_sentence(raw_sentence):
             has_affirm = any(pat.search(part) for pat in lex['affirmations'][locale])
             has_retract = any(pat.search(part) for pat in lex['retractions'][locale])
             if not (has_trigger or has_reaction or has_affirm or has_retract):
+                if list_active and not _I18N_LIST_NEGATION.search(part):
+                    cont_names = _i18n_named(part, locale)
+                    if cont_names:
+                        mentioned = True
+                        added |= cont_names
+                        list_active = is_plain_comma
+                        continue
+                list_active = False
                 if is_ja_comma:
+                    pending_parts.append(part)
+                elif is_plain_comma and locale == 'de' and (
+                    re.search(r'\bgegen\b', part) or bool(pending_parts)
+                ):
                     pending_parts.append(part)
                 else:
                     pending_parts.clear()
                 continue
-            clause = '、'.join((*pending_parts, part)) if pending_parts else part
+            clause = ('、' if locale == 'ja' else ', ').join((*pending_parts, part)) if pending_parts else part
             pending_parts.clear()
             names = _i18n_named(clause, locale)
             if not names and any(pat.search(clause) for pat in lex['non_food'][locale]):
+                list_active = False
                 continue
             if has_retract:
+                list_active = False
                 if not has_exception:
                     if names:
                         strong |= names
@@ -229,6 +258,9 @@ def _i18n_read_sentence(raw_sentence):
             if has_trigger or has_affirm or (has_reaction and names):
                 mentioned = True
                 added |= names
+                list_active = is_plain_comma
+            else:
+                list_active = False
         if has_exception:
             exception_names = _i18n_named(folded, locale)
             if exception_names:

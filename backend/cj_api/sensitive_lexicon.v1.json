@@ -251,16 +251,16 @@
         "patterns": [
           "(?<![a-z])(?:allerg(?:ie|ien|isch\\w*|en\\w*)|anaphyla(?:xie|ktisch\\w*)|nesselsucht|hautausschlag|ausschlag|epipen|epinephrin|adrenalin|autoinjektor\\w*)(?![a-z])",
           "(?<![a-z])(?:(?:lippen?|mund|gesicht|hals|zunge)\\s+(?:schwillt|schwellen|geschwollen)|(?:geschwollene\\w*|schwellung\\w*)\\s+(?:der\\s+|an\\s+(?:den\\s+|der\\s+)?)?(?:lippen?|mund|gesicht|hals|zunge)|atemnot|keine\\s+luft\\s+bekomm\\w*|schwer\\s+atmen)(?![a-z])",
-          "(?<![a-z])(?:unvertraeglich\\w*|intoleranz\\w*|zoeliakie|gluten\\w*|laktose\\w*|asthma\\w*|inhalator|diabetes|diabetik\\w*|insulin|bluthochdruck|herzkrank\\w*|herzproblem\\w*|herzinfarkt|schlaganfall)(?![a-z])",
-          "(?<![a-z])(?:krebs|tumor|chemotherapie|epilepsie|krampfanfall|dialyse|depression\\w*|angststoerung|panikattacke\\w*|autismus|adhs|demenz|alzheimer|psychisch\\w*\\s+erkrank\\w*)(?![a-z])",
-          "(?<![a-z])(?:schwanger\\w*|stillzeit|ich\\s+stille|behinder\\w*|rollstuhl\\w*|kruecken|gehstock|rollator|blindheit|ich\\s+bin\\s+blind|sehbehindert\\w*|gehoerlos\\w*|schwerhoerig\\w*|hoergeraet|barrierefrei\\w*)(?![a-z])",
-          "(?<![a-z])(?:medikament\\w*|arznei\\w*|rezeptpflichtig\\w*|tabletten|diagnose|chronisch\\w*\\s+krank\\w*|chirurgisch\\w*\\s+operation|nach\\s+(?:der|einer)\\s+operation|vor\\s+(?:der|einer)\\s+operation|krankenhaus|klinik|notaufnahme|arzt|aerztin|migraene|schwindel|hoehenkrank\\w*|reisekrank\\w*|platzangst|klaustrophob\\w*|verletzung|knochenbruch)(?![a-z])",
-          "(?<![a-z])(?:ohne|kein\\w*|vertrage\\s+kein\\w*|esse\\s+kein\\w*|darf\\s+kein\\w*|meide\\s+)\\s*(?:erdnuss\\w*|erdnuesse\\w*|nuss\\w*|nuesse\\w*|mandeln|walnuesse|cashew\\w*|schalentiere\\w*|meeresfruechte\\w*|garnelen|krabben|hummer|muscheln|fisch|eier?|milch\\w*|laktose|weizen|gluten|soja|sesam|mango|kiwi)(?![a-z])"
+          "(?<![a-z])(?:unvertrae?glich\\w*|intoleranz\\w*|zoe?liakie|gluten\\w*|laktose\\w*|asthma\\w*|inhalator|diabetes|diabetik\\w*|insulin|bluthochdruck|herzkrank\\w*|herzproblem\\w*|herzinfarkt|schlaganfall)(?![a-z])",
+          "(?<![a-z])(?:krebs|tumor|chemotherapie|epilepsie|krampfanfall|dialyse|depression\\w*|angststoe?rung\\w*|panikattacke\\w*|autismus|adhs|demenz|alzheimer|psychisch\\w*\\s+erkrank\\w*)(?![a-z])",
+          "(?<![a-z])(?:schwanger\\w*|stillzeit|ich\\s+stille|behinder\\w*|rollstuhl\\w*|krue?cken|gehstock|rollator|blindheit|ich\\s+bin\\s+blind|sehbehindert\\w*|gehoe?rlos\\w*|schwerhoe?rig\\w*|hoe?rgerae?t\\w*|barrierefrei\\w*)(?![a-z])",
+          "(?<![a-z])(?:medikament\\w*|arznei\\w*|rezeptpflichtig\\w*|tabletten|diagnose|chronisch\\w*\\s+krank\\w*|chirurgisch\\w*\\s+operation|nach\\s+(?:der|einer)\\s+operation|vor\\s+(?:der|einer)\\s+operation|krankenhaus|klinik|notaufnahme|arzt|ae?rztin|migrae?ne|schwindel|hoe?henkrank\\w*|reisekrank\\w*|platzangst|klaustrophob\\w*|verletzung|knochenbruch)(?![a-z])",
+          "(?<![a-z])(?:ohne|kein\\w*|vertrage\\s+kein\\w*|esse\\s+kein\\w*|darf\\s+kein\\w*|meide\\s+)\\s*(?:erdnue?ss\\w*|nue?ss\\w*|mandeln|walnue?ss\\w*|haselnue?ss\\w*|cashew\\w*|schalentiere?\\w*|schalenfrue?chte?\\w*|meeresfrue?chte?\\w*|garnelen|krabben|hummer|muscheln|fisch|eier?|milch\\w*|laktose|weizen|gluten|soja|sesam|mango|kiwi)(?![a-z])"
         ]
       },
       "religion": {
         "patterns": [
-          "(?<![a-z])(?:religioes\\w*|glaeubig\\w*|ich\\s+bin\\s+(?:muslim\\w*|christ\\w*|buddhist\\w*|hindu\\w*|jude|juedin)|muslimisch\\w*|islamisch\\w*|halal|ramadan|fastenzeit|gebet\\w*|gebetsraum|christlich\\w*|katholisch\\w*|evangelisch\\w*|protestant\\w*|juedisch\\w*|judentum|koscher|schabbat|sabbat|buddhistisch\\w*|hinduistisch\\w*|taoistisch\\w*)(?![a-z])",
+          "(?<![a-z])(?:religioe?s\\w*|glae?ubig\\w*|ich\\s+bin\\s+(?:muslim\\w*|christ\\w*|buddhist\\w*|hindu\\w*|jude|jue?din)|muslimisch\\w*|islamisch\\w*|halal|ramadan|fastenzeit|gebet\\w*|gebetsraum|christlich\\w*|katholisch\\w*|evangelisch\\w*|protestant\\w*|jue?disch\\w*|judentum|koscher|schabbat|sabbat|buddhistisch\\w*|hinduistisch\\w*|taoistisch\\w*)(?![a-z])",
           "(?<![a-z])(?:kein\\s+(?:schweinefleisch|rindfleisch|fleisch)|esse\\s+kein\\s+(?:schweinefleisch|rindfleisch|fleisch)|vegetarisch\\w*|vegetarier\\w*|vegan\\w*|pescetar\\w*)(?![a-z])"
         ]
       },
@@ -271,13 +271,13 @@
       },
       "minor": {
         "patterns": [
-          "(?<![a-z])(?:kind|kinder\\w*|kleinkind\\w*|saeugling\\w*|jugendlich\\w*|minderjaehrig\\w*|kinderwagen|buggy|kindergarten|grundschule|kinderticket|kinderpreis|(?:mein|unser|mit\\s+einem)\\s+baby)(?![a-z])",
+          "(?<![a-z])(?:kind|kinder\\w*|kleinkind\\w*|sae?ugling\\w*|jugendlich\\w*|minderjae?hrig\\w*|kinderwagen|buggy|kindergarten|grundschule|kinderticket|kinderpreis|(?:mein|unser|mit\\s+einem)\\s+baby)(?![a-z])",
           "(?<!\\d)(?:[1-9]|1[0-7])\\s*jahre(?:\\s+alt)?(?![a-z])"
         ]
       },
       "heights": {
         "patterns": [
-          "(?<![a-z])(?:hoehenangst|angst\\s+vor\\s+hoehen|akrophob\\w*|schwindelfrei\\s+bin\\s+ich\\s+nicht|glasbruecke\\s+macht\\s+mir\\s+angst)(?![a-z])"
+          "(?<![a-z])(?:hoe?henangst|angst\\s+vor\\s+hoe?hen|akrophob\\w*|schwindelfrei\\s+bin\\s+ich\\s+nicht|glasbrue?cke\\s+macht\\s+mir\\s+angst|angst\\s+(?:vor|auf)\\s+(?:der\\s+)?glasbrue?cke)(?![a-z])"
         ]
       },
       "alcohol": {

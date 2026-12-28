@@ -1,7 +1,7 @@
 """Finish the 5 Hong Kong memory erasures stuck at business/message (R lane #3029; plan
 coord/notes/r-recovery-5-erasures-plan.md, approved by the coordinator 1024). B segment.
 
-Runs inside the live g2c-beta-api-1 container on the pinned image (S27.17, Refs #3651 P0-FIX-5; PINNED_SOURCES): deploy/release-tools/memory-erasure-recover.py sends
+Runs inside the live g2c-beta-api-1 container on the pinned image (S27.20, Refs #3645 B110-7; PINNED_SOURCES): deploy/release-tools/memory-erasure-recover.py sends
 it on stdin to `python -B -` behind a prelude of three assignments built on the host:
 
   API_IMAGE  the image id of g2c-beta-api-1 (printed back, never trusted)
@@ -44,7 +44,7 @@ ready (a worker holds the account) nothing is written for that operation and the
 
 Image: ARGUMENTS["image"] (the wrapper's --image, required with --execute) must equal API_IMAGE, the image id of the
 running container, before any file or database access; else REFUSED image_mismatch. The pinned sources are
-checked next (PINNED_SOURCES = S27_17_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
+checked next (PINNED_SOURCES = S27_20_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
 needs this pin re-reviewed (#3304): deploy/release-tools/check-erasure-recover-pins.py compares it with any commit or image.
 
 Dry run (no --execute) is read only: one REPEATABLE READ READ ONLY snapshot per operation as cj_local_cleanup. Row
@@ -397,7 +397,15 @@ S27_19_SOURCES = {
     'backend/memory_withdrawal/cj_memory_withdrawal/item_cleanup.py':
         '387640c67c009a6010a5bee86a265a8464eaa76c7bfce529bc4b28069a9f1845',
 }
-PINNED_SOURCES = S27_19_SOURCES
+# #3304: S27.20 (Refs #3645, B110-7): backend/trace/cj_trace/redact.py adds German ('de') health and religion
+# PII redaction patterns to _I18N_HEALTH and _I18N_RELIGION (zero cleanup, erasure, RLS, or storage-registry change;
+# backend/storage-registry.json stays S27_15_REGISTRY_SHA256).
+S27_20_SOURCES = {
+    **S27_19_SOURCES,
+    'backend/trace/cj_trace/redact.py':
+        '30bf13c3fd6f46a6c417a3f8c9cbec0db19bf98bfb91d0e8f4c6961943c51a04',
+}
+PINNED_SOURCES = S27_20_SOURCES
 
 
 class Refused(Exception):

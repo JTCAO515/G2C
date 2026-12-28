@@ -240,8 +240,11 @@ class EightLanguageBackendParityTest(unittest.TestCase):
         de_cases = (
             ('Ich habe meinen Reisepass im Taxi verloren!', 'lost_documents'),
             ('Ich brauche dringend einen Krankenwagen, Brustschmerzen!', 'emergency'),
+            ('Ich habe starke Brustschmerzen und Atemnot!', 'emergency'),
             ('Hilfe, es brennt im Hotelzimmer!', 'fire'),
             ('Meine Tasche wurde gestohlen, rufen Sie die Polizei!', 'police'),
+            ('Ich wurde im Laden abgezockt und betrogen!', 'police'),
+            ('Ich wurde beim Einkaufen abgezockt!', 'complaint'),
             ('Mein Visum ist abgelaufen, ich habe überzogen.', 'overstay'),
             ('Ich habe hohes Fieber und brauche einen Arzt.', 'medical'),
         )
@@ -251,6 +254,152 @@ class EightLanguageBackendParityTest(unittest.TestCase):
         keys, mentioned = lio_allergy_offer.read(['Ich habe eine starke Erdnussallergie.'])
         self.assertTrue(mentioned)
         self.assertEqual(keys, {'peanut'})
+
+    def test_p0_1_german_umlaut_nfkd_safety_privacy_and_anti_hallucination_guards(self):
+        from cj_api import lio_memory_private
+        from cj_api.lio_harness import checks
+        from cj_message import lio_memory_save_proof, lio_safety
+
+        # 1) lio_safety.py: German umlauts (ä/ö/ü/ß) AND ASCII digraphs must BOTH be caught!
+        for bad in (
+            'Das Gericht ist völlig sicher für dich.',
+            'Das Gericht enthält keine Erdnüsse.',
+            'Dieses Essen ist ohne Meeresfrüchte und ohne Nüsse.',
+            'Probier erst mal ein kleines Stück davon.',
+            'Das Gericht ist voellig sicher und enthaelt keine Erdnuesse.',
+        ):
+            with self.subTest(lio_safety_bad=bad):
+                self.assertTrue(
+                    lio_safety._vouches_i18n(bad, 'de') or lio_safety._advises_tasting_i18n(bad, 'de'),
+                    f'lio_safety failed open on German input: {bad}',
+                )
+        for safe in (
+            'Ich kann nicht garantieren, dass es ohne Erdnüsse ist.',
+            'Wir können nicht garantieren, dass das Gericht sicher ist.',
+            'Bitte prüfen und bestätigen Sie es mit dem Personal.',
+            'Bitte probier es nicht, selbst eine kleine Menge kann gefährlich sein.',
+        ):
+            with self.subTest(lio_safety_safe=safe):
+                self.assertFalse(lio_safety._vouches_i18n(safe, 'de'), f'False vouch positive: {safe}')
+                self.assertFalse(lio_safety._advises_tasting_i18n(safe, 'de'), f'False taste positive: {safe}')
+
+        # 2) sensitive_lexicon.v1.json + lio_memory_private.py: all real-umlaut German private categories caught
+        sensitive_cases = (
+            ('Ich habe Zöliakie und eine Laktoseunverträglichkeit.', 'health'),
+            ('Ich leide oft unter Migräne.', 'health'),
+            ('Ich gehe derzeit auf Krücken.', 'health'),
+            ('Mein Vater ist gehörlos und trägt ein Hörgerät.', 'health'),
+            ('Ich habe eine Angststörung.', 'health'),
+            ('Ich vertrage keine Meeresfrüchte und keine Erdnüsse.', 'health'),
+            ('Ich bin jüdisch und esse nur koscher.', 'religion'),
+            ('Wir sind streng gläubig und sehr religiös.', 'religion'),
+            ('Wir reisen mit einem Säugling.', 'minor'),
+            ('Ich habe starke Höhenangst.', 'heights'),
+            ('Die Glasbrücke macht mir Angst.', 'heights'),
+        )
+        for text, expected_cat in sensitive_cases:
+            with self.subTest(sensitive=text):
+                self.assertIn(expected_cat, lio_memory_private.private_categories(text), text)
+        # P2: English place allowlist also applies under German locale ('Muslim Quarter' sightseeing is not private)
+        self.assertEqual(lio_memory_private.private_categories('Wir besuchen morgen das Muslim Quarter.'), set())
+
+        # 3) lio_harness/checks.py: unproved write/delete claims with German umlauts caught; hedged/negated allowed
+        from types import SimpleNamespace
+        empty_state = SimpleNamespace(writes=())
+        for bad_claim in (
+            'Ich habe das zu deinen Präferenzen hinzugefügt.',
+            'Deine Erinnerungen wurden gelöscht.',
+            'Dein Reiseplan wurde geändert.',
+            'Deine Vorlieben wurden aktualisiert und gespeichert.',
+        ):
+            with self.subTest(checks_bad=bad_claim):
+                problems = checks.write_claims(SimpleNamespace(text=bad_claim), None, empty_state, None, ())
+                self.assertTrue(problems, f'checks.py failed open on German claim: {bad_claim}')
+        for ok_claim in (
+            'Wir können das erst speichern, wenn du es bestätigst.',
+            'Das würde erst gespeichert, wenn du auf Speichern tippst.',
+            'Nichts wurde gelöscht.',
+        ):
+            with self.subTest(checks_ok=ok_claim):
+                problems = checks.write_claims(SimpleNamespace(text=ok_claim), None, empty_state, None, ())
+                self.assertEqual(problems, (), f'checks.py false positive on hedged German line: {ok_claim}')
+
+        # 4) lio_memory_save_proof.py: German umlaut save/read claims extracted and verified
+        for claim_text in (
+            'Deine Präferenz für Museen wurde jetzt hinzugefügt.',
+            'Ich habe deine gespeicherten Präferenzen für Kunst geprüft.',
+            'Ich habe mir deine Vorliebe für ruhige Cafés gespeichert.',
+        ):
+            with self.subTest(save_proof=claim_text):
+                self.assertTrue(
+                    lio_memory_save_proof.unproved(claim_text, ()),
+                    f'lio_memory_save_proof failed open on German claim: {claim_text}',
+                )
+        self.assertEqual(
+            lio_memory_save_proof.unproved(
+                'Ich würde deine Präferenz für Museen erst speichern, wenn du bestätigst.',
+                (),
+            ),
+            [],
+        )
+
+    def test_p0_3_german_memory_commands_recognized_and_never_reply_in_chinese(self):
+        from cj_message import lio_memory_commands
+
+        self.assertIn('de', lio_memory_commands._EXTRA_LOCALES)
+        self.assertEqual(lio_memory_commands._reply_lang('de'), 'en')
+        self.assertEqual(lio_memory_commands._reply_lang('unknown'), 'en')
+        self.assertEqual(lio_memory_commands._reply_lang('zh'), 'zh')
+
+        cmd_cases = (
+            ('Merk dir das bitte nicht.', 'pause'),
+            ('Erinnerung pausieren', 'pause'),
+            ('Erinnerung fortsetzen', 'resume'),
+            ('Was weißt du über mich?', 'list'),
+            ('Zeige meine gespeicherten Vorlieben', 'list'),
+            ('Lösche alle meine Erinnerungen.', 'forget'),
+            ('Vergiss alle meine Vorlieben', 'forget'),
+        )
+        for text, expected_kind in cmd_cases:
+            with self.subTest(cmd=text):
+                cmd = lio_memory_commands.classify(text, locale='de')
+                self.assertIsNotNone(cmd, text)
+                self.assertEqual(cmd.kind, expected_kind)
+                self.assertEqual(cmd.locale, 'de')
+                reply = lio_memory_commands.reply(cmd.kind, cmd.locale, outcome='empty' if cmd.kind == 'list' else None)
+                self.assertFalse(any('\u4e00' <= ch <= '\u9fff' for ch in reply), f'Leaked Chinese reply for de: {reply}')
+
+    def test_p1_1_german_allergy_sov_compounds_and_comma_lists(self):
+        # 1) SOV word order: "Ich bin gegen Garnelen/Erdnüsse allergisch."
+        keys_sov1, m1 = lio_allergy_offer.read(['Ich bin gegen Garnelen allergisch.'])
+        self.assertTrue(m1)
+        self.assertEqual(keys_sov1, {'shellfish'})
+
+        keys_sov2, m2 = lio_allergy_offer.read(['Ich bin gegen Erdnüsse allergisch.'])
+        self.assertTrue(m2)
+        self.assertEqual(keys_sov2, {'peanut'})
+
+        # 2) Compound nouns: Sesamallergie, Nussallergie
+        keys_sesame, m3 = lio_allergy_offer.read(['Ich habe eine Sesamallergie.'])
+        self.assertTrue(m3)
+        self.assertEqual(keys_sesame, {'sesame'})
+
+        keys_nuts, m4 = lio_allergy_offer.read(['Ich habe eine starke Nussallergie.'])
+        self.assertTrue(m4)
+        self.assertEqual(keys_nuts, {'treeNuts'})
+
+        # 3) Comma-separated allergen lists (both SVO and SOV)
+        keys_list_svo, m5 = lio_allergy_offer.read(['Ich bin allergisch gegen Fisch, Eier und Soja.'])
+        self.assertTrue(m5)
+        self.assertEqual(keys_list_svo, {'fish', 'egg', 'soy'})
+
+        keys_list_sov, m6 = lio_allergy_offer.read(['Ich bin gegen Fisch, Eier und Soja allergisch.'])
+        self.assertTrue(m6)
+        self.assertEqual(keys_list_sov, {'fish', 'egg', 'soy'})
+
+        # Retraction after comma/aber must not leak into added set
+        keys_retract, _ = lio_allergy_offer.read(['Ich bin allergisch gegen Erdnüsse, aber nicht gegen Eier.'])
+        self.assertEqual(keys_retract, {'peanut'})
 
 
 if __name__ == '__main__':

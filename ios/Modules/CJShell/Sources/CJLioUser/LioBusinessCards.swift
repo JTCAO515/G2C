@@ -112,7 +112,7 @@ struct LioMeetingCardView: View {
                     fr: "Copiez le nom, l'entreprise et l'adresse depuis leur carte de visite. Le chinois fonctionne le mieux.",
                     ja: "名刺から名前・会社名・住所を写してください。中国語表記が最も伝わります。",
                     ru: "Скопируйте имя, компанию и адрес с визитки. Лучше всего на китайском.",
-                    es: "Copia el nombre, la empresa y la dirección de su tarjeta de visita. En chino funciona mejor.",
+                    es: "Copia el nombre, la empresa y la dirección de tu tarjeta de visita. En chino funciona mejor.",
                     ko: "명함의 이름, 회사, 주소를 복사하세요. 중국어로 적는 것이 가장 정확해요.",
                     de: "Übertrage Name, Firma und Adresse von der Visitenkarte. Auf Chinesisch funktioniert es am besten."
                 ))

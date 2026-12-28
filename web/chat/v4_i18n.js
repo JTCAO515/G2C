@@ -404,7 +404,7 @@ export const V4_COPY = Object.freeze({
     modeHelp: 'Быстрая помощь',
     compareTemplate: 'Сравнение: {a} vs {b}',
     justViewedVenue: 'Только что смотрели: {venue}',
-    justViewedVenueDishes: 'Только что смотрели: {venue} · {count} блюда',
+    justViewedVenueDishes: 'Только что смотрели: {venue} · {count} блюд',
     justViewedVenueOneDish: 'Только что смотрели: {venue} · 1 блюдо',
     tripWithSlot: 'Эта поездка · {slot}',
     stripFocus: 'Снять фокус',
@@ -815,6 +815,6 @@ export function formatChinaLocalDate(isoDate, locale, mealSlot = null) {
     de: ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'],
   };
   const mLabel = (monthNames[loc] || monthNames.en)[month - 1] || mmStr;
-  const datePart = loc === 'en' ? `${mLabel} ${day}` : `${day} ${mLabel}`;
+  const datePart = loc === 'en' ? `${mLabel} ${day}` : loc === 'de' ? `${day}. ${mLabel}` : `${day} ${mLabel}`;
   return slotText ? `${datePart} · ${slotText}` : datePart;
 }

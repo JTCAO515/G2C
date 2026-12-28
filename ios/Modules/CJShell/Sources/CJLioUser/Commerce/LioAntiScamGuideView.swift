@@ -35,7 +35,7 @@ enum LioAntiScamCopy {
             fr: "Montrez une carte en grands caractères chinois au personnel ou aux passants pour appeler la police, ou composez directement le 110.",
             ja: "店員や周囲の人に大きな中国語カードを見せて通報を依頼するか、直接 110 に電話してください。",
             ru: "Покажите крупную карточку на китайском персоналу или прохожим, чтобы вызвать полицию, или позвоните 110 напрямую.",
-            es: "Muestre una tarjeta grande en chino al personal o a transeúntes para pedir policía, o llame directamente al 110.",
+            es: "Muestra una tarjeta grande en chino al personal o a transeúntes para pedir policía, o llama directamente al 110.",
             ko: "직원이나 주변 사람에게 큰 글씨 중국어 카드를 보여 경찰 신고를 요청하거나 110으로 직접 전화하세요.",
             de: "Zeige Personal oder Passanten eine große chinesische Karte, um die Polizei zu rufen, oder wähle direkt 110."
         )

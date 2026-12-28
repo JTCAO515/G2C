@@ -10,6 +10,7 @@ Usage:
 """
 from __future__ import annotations
 
+import ast
 import json
 from pathlib import Path
 import re
@@ -92,13 +93,20 @@ SWEPT_CORE_IOS_FILES = (
     "ios/Modules/CJShell/Sources/CJLioUser/Trips/LioLiveJourneyHeroCard.swift",
 )
 
-BINARY_TEXT_CALL_RE = re.compile(r"\b(?:language|l)\.text\s*\(")
+BINARY_TEXT_CALL_RE = re.compile(r"\b(?:language|lang|appLanguage|uiLanguage|l)\.text\s*\(")
 ESIM_FORBIDDEN_RE = re.compile(
-    r"(?:翻墙|梯子|科学上网|防火长城|绕过墙|bypass\s+gfw|great\s+firewall|vpn|circumvent|"
+    r"(?:翻墙|梯子|科学上网|防火长城|绕过墙|bypass\s+gfw|great\s+firewall|\bvpn\b|circumvent|"
     r"contourner\s+le\s+pare-feu|обойти\s+блокировк|обход\s+блокировок|umgehen\s+der\s+firewall|"
     r"firewall\s+umgehen|壁を越え|방화벽\s*우회|data\s+routing\s+region)",
     re.IGNORECASE,
 )
+
+# Protected parallel-branch allowlist for AST backend locale-table check:
+# `backend/cj_api/commerce/` is exclusively owned by parallel PR #3730 (B110-5) and must remain 0-diff here.
+BACKEND_AST_DE_ALLOWLIST_PREFIXES = (
+    "backend/cj_api/commerce/",
+)
+FIVE_NON_ZH_EN = frozenset(("fr", "ja", "ru", "es", "ko"))
 
 
 def scan_binary_text_leaks(source: str) -> list[tuple[int, str]]:
@@ -129,6 +137,21 @@ def parse_strings_keys(content: str) -> dict[str, str]:
     for m in re.finditer(r'"([^"]+)"\s*=\s*"((?:\\.|[^"\\])*)"\s*;', content):
         pairs[m.group(1)] = m.group(2)
     return pairs
+
+
+def scan_python_ast_missing_de(source: str, filename: str = "<string>") -> list[tuple[int, list[str]]]:
+    """Return (lineno, matched_locales) for dict/set/tuple/list literals with >=4 of fr/ja/ru/es/ko lacking 'de'."""
+    tree = ast.parse(source, filename=filename)
+    findings: list[tuple[int, list[str]]] = []
+    for node in ast.walk(tree):
+        vals: set[str] | None = None
+        if isinstance(node, ast.Dict):
+            vals = {k.value for k in node.keys if isinstance(k, ast.Constant) and isinstance(k.value, str)}
+        elif isinstance(node, (ast.Set, ast.Tuple, ast.List)):
+            vals = {e.value for e in node.elts if isinstance(e, ast.Constant) and isinstance(e.value, str)}
+        if vals and len(vals & FIVE_NON_ZH_EN) >= 4 and "de" not in vals:
+            findings.append((node.lineno, sorted(vals & FIVE_NON_ZH_EN)))
+    return findings
 
 
 def check_backend(root: Path) -> list[str]:
@@ -197,6 +220,20 @@ def check_backend(root: Path) -> list[str]:
                         errors.append(f"{sidecar_path.name}: blank line name {city_id}.{k}")
     else:
         errors.append("Missing backend/cj_api/metro_lines.v1.json")
+
+    # AST scan across all production backend/*.py modules for locale collections missing 'de'
+    backend_dir = root / "backend"
+    if backend_dir.exists():
+        for py_file in sorted(backend_dir.rglob("*.py")):
+            rel = py_file.relative_to(root).as_posix()
+            if "/tests/" in rel or rel.endswith(("_tests.py", "_checks.py")):
+                continue
+            if any(rel.startswith(prefix) for prefix in BACKEND_AST_DE_ALLOWLIST_PREFIXES):
+                continue
+            for lineno, present in scan_python_ast_missing_de(py_file.read_text(encoding="utf-8"), filename=rel):
+                errors.append(
+                    f"Backend AST locale parity gap: {rel}:{lineno} has {present} (>=4 non-ZH/EN locales) without 'de'"
+                )
 
     return errors
 
@@ -288,27 +325,24 @@ def check_ios(root: Path) -> list[str]:
         for line_no, snippet in leaks:
             errors.append(f"Binary .text(en, zh) regression in {rel}:{line_no}: {snippet}")
 
-    # 6. Zero forbidden eSIM / VPN / GFW / Data routing region terms in eSIM copy
-    for rel in (
-        "ios/Modules/CJShell/Sources/CJLioUser/Commerce/LioESIMStore.swift",
-        "ios/Modules/CJShell/Sources/CJLioUser/Commerce/LioESIMStoreView.swift",
-    ):
-        path = root / rel
-        if not path.exists():
-            continue
-        src = path.read_text(encoding="utf-8")
-        # Exclude the forbiddenComplianceTerms constant array itself when scanning literals.
-        filtered = re.sub(
-            r"static\s+let\s+forbiddenComplianceTerms\s*:\s*\[String\]\s*=\s*\[[\s\S]*?\]",
-            "",
-            src,
-        )
-        for m in re.finditer(r'"((?:\\.|[^"\\\n])*)"', filtered):
-            literal = m.group(1)
-            hit = ESIM_FORBIDDEN_RE.search(literal)
-            if hit:
-                line_no = filtered[: m.start()].count("\n") + 1
-                errors.append(f"Forbidden eSIM compliance phrase ({hit.group(0)!r}) in {rel}:{line_no}")
+    # 6. Zero forbidden eSIM / VPN / GFW / Data routing region terms across all Commerce/*.swift
+    commerce_dir = root / "ios/Modules/CJShell/Sources/CJLioUser/Commerce"
+    if commerce_dir.exists():
+        for path in sorted(commerce_dir.glob("*.swift")):
+            rel = path.relative_to(root).as_posix()
+            src = path.read_text(encoding="utf-8")
+            # Exclude the forbiddenComplianceTerms constant array itself when scanning literals.
+            filtered = re.sub(
+                r"static\s+let\s+forbiddenComplianceTerms\s*:\s*\[String\]\s*=\s*\[[\s\S]*?\]",
+                "",
+                src,
+            )
+            for m in re.finditer(r'"((?:\\.|[^"\\\n])*)"', filtered):
+                literal = m.group(1)
+                hit = ESIM_FORBIDDEN_RE.search(literal)
+                if hit:
+                    line_no = filtered[: m.start()].count("\n") + 1
+                    errors.append(f"Forbidden eSIM compliance phrase ({hit.group(0)!r}) in {rel}:{line_no}")
 
     return errors
 
@@ -362,6 +396,17 @@ def check_web(root: Path) -> list[str]:
         src = api_chat.read_text(encoding="utf-8")
         if "'de'" not in src and '"de"' not in src:
             errors.append("web/api/chat.js missing German (`de`) locale acceptance")
+
+    # Zero forbidden eSIM / VPN / GFW phrases across all web/src/data/guides-*.ts
+    guides_dir = root / "web/src/data"
+    if guides_dir.exists():
+        for guide_file in sorted(guides_dir.glob("guides-*.ts")):
+            rel = guide_file.relative_to(root).as_posix()
+            src = guide_file.read_text(encoding="utf-8")
+            for idx, line in enumerate(src.splitlines(), start=1):
+                hit = ESIM_FORBIDDEN_RE.search(line)
+                if hit:
+                    errors.append(f"Forbidden eSIM/VPN compliance phrase ({hit.group(0)!r}) in {rel}:{idx}")
 
     return errors
 

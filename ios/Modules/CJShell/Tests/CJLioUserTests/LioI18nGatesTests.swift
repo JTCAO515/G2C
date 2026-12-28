@@ -650,7 +650,7 @@ struct LioI18nGatesTests {
             "Trips/LioTripHomeTabs.swift",
             "Trips/LioLiveJourneyHeroCard.swift",
         ]
-        let binaryCallRegex = try NSRegularExpression(pattern: #"\b(?:language|l)\.text\s*\("#)
+        let binaryCallRegex = try NSRegularExpression(pattern: #"\b(?:language|lang|appLanguage|uiLanguage|l)\.text\s*\("#)
         let userSources = Self.shellRoot.appendingPathComponent("Sources/CJLioUser")
         var leaks: [String] = []
         for rel in sweptCoreFiles {

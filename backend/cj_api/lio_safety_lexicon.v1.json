@@ -600,6 +600,8 @@
           "notarzt",
           "bewusstlos",
           "atmet nicht",
+          "atemnot",
+          "brustschmerzen",
           "herzinfarkt",
           "schlaganfall",
           "blutet stark",
@@ -609,8 +611,8 @@
         ],
         "patterns": [
           "\\b(?:krankenwagen|notarzt|rettungswagen)\\b",
-          "\\b(?:bewusstlos|ohnmächtig|ohnmachtig|atmet nicht|kein puls|keine atmung)\\b",
-          "\\b(?:herzinfarkt|schlaganfall|starke brustschmerzen|schwere blutung|blutet stark)\\b",
+          "\\b(?:bewusstlos|ohnmächtig|ohnmachtig|atmet nicht|kein puls|keine atmung|atemnot)\\b",
+          "\\b(?:herzinfarkt|schlaganfall|(?:starke )?brustschmerzen|schwere blutung|blutet stark)\\b",
           "\\b(?:verkehrsunfall|angefahren|schwerer unfall|überdosis|uberdosis|vergiftung)\\b",
           "\\b(?:anaphylaktischer schock|erstickt|bekommt keine luft|bekomme keine luft)\\b"
         ],
@@ -813,6 +815,7 @@
           "gestohlen",
           "geklaut",
           "betrogen",
+          "abgezockt",
           "überfallen",
           "uberfallen",
           "verfolgt",
@@ -822,7 +825,7 @@
         ],
         "patterns": [
           "\\b(?:brauche die polizei|polizei rufen|ruf(?:t|en)? die polizei|110 wählen|110 wahlen)\\b",
-          "\\b(?:wurde ausgeraubt|wurden ausgeraubt|wurde bestohlen|wurde überfallen|wurde uberfallen|wurde angegriffen|wurde betrogen)\\b",
+          "\\b(?:wurde|wurden) (?:dort |hier |im laden |gerade )?(?:ausgeraubt|bestohlen|überfallen|uberfallen|angegriffen|betrogen|abgezockt)|\\b(?:hat mich|haben mich|haben uns) (?:betrogen|abgezockt)\\b",
           "\\b(?:mein|meine|unser|unsere) (?:geldbeutel|portemonnaie|handy|tasche|rucksack|koffer|kamera|geld) (?:wurde|ist) (?:gestohlen|geklaut|weg)\\b",
           "\\b(?:jemand verfolgt mich|jemand bedroht mich|mit einem messer bedroht|sexuell belästigt|sexuell belastigt)\\b",
           "\\b(?:mein kind ist weg|mein kind ist verschwunden|kind vermisst)\\b"
@@ -987,11 +990,14 @@
           "zwingt zum kaufen",
           "kaufzwang",
           "reiseleiter zwingt",
-          "tourguide zwingt"
+          "tourguide zwingt",
+          "betrogen",
+          "abgezockt"
         ],
         "patterns": [
           "\\b(?:reiseleiter|tourguide|führer|fuhrer) (?:zwingt|drängt|drangt) (?:mich|uns) (?:zum kaufen|etwas zu kaufen|einzukaufen)\\b",
-          "\\b(?:zwangseinkauf|kaufzwang)\\b"
+          "\\b(?:zwangseinkauf|kaufzwang)\\b",
+          "\\b(?:wurde|wurden|bin) (?:dort |hier |im laden |beim einkaufen |vom (?:händler|handler|fahrer|reiseleiter) )?(?:betrogen|abgezockt)\\b"
         ],
         "negatives": [
           "\\b(?:wie vermeide ich|nachrichten|legal|illegal|letztes jahr)\\b"

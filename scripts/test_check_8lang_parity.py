@@ -23,12 +23,30 @@ class Check8LangParityTests(unittest.TestCase):
             func leakShort(_ l: LioLanguage) -> String {
                 l.text("Leak2", "漏译2")
             }
+            func leakAliases(_ lang: LioLanguage, _ appLanguage: LioLanguage, _ uiLanguage: LioLanguage) -> [String] {
+                [lang.text("A", "甲"), appLanguage.text("B", "乙"), uiLanguage.text("C", "丙")]
+            }
         }
         """
         leaks = gate.scan_binary_text_leaks(sample)
-        self.assertEqual(len(leaks), 2)
+        self.assertEqual(len(leaks), 3)
         self.assertIn('language.text("Leak", "漏译")', leaks[0][1])
         self.assertIn('l.text("Leak2", "漏译2")', leaks[1][1])
+        self.assertIn('lang.text("A", "甲")', leaks[2][1])
+
+    def test_scan_python_ast_missing_de_detects_missing_german_locale_tables(self):
+        bad = (
+            "LABELS = {'fr': 'Bonjour', 'ja': 'こんにちは', 'ru': 'Привет', 'es': 'Hola', 'ko': '안녕'}\n"
+            "LOCALES = ('fr', 'ja', 'ru', 'es', 'ko')\n"
+        )
+        findings = gate.scan_python_ast_missing_de(bad)
+        self.assertEqual(len(findings), 2)
+
+        good = (
+            "LABELS = {'fr': 'Bonjour', 'ja': 'こんにちは', 'ru': 'Привет', 'es': 'Hola', 'ko': '안녕', 'de': 'Hallo'}\n"
+            "LOCALES = ('fr', 'ja', 'ru', 'es', 'ko', 'de')\n"
+        )
+        self.assertEqual(gate.scan_python_ast_missing_de(good), [])
 
     def test_parse_strings_keys(self):
         content = '''

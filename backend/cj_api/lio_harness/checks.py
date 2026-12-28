@@ -718,16 +718,16 @@ _I18N_CLAIM_SPECS = {
         ),
     },
     'de': {
-        'neg': re.compile(r"(?<![a-z])(?:nicht|kein\w*|nie|niemals|nichts|kann\w*|koenn\w*|wird|werden|wuerde\w*)(?![a-z])", _I),
-        'cond_before': re.compile(r"(?<![a-z])(?:wenn|falls|sobald|nachdem|bevor|bis|tipp\w*|klick\w*|bestaetig\w*|wird|werden)(?![a-z])", _I),
+        'neg': re.compile(r"(?<![a-z])(?:nicht|kein\w*|nie|niemals|nichts|kann\w*|koe?nn\w*|wird|werden|wuerde\w*)(?![a-z])", _I),
+        'cond_before': re.compile(r"(?<![a-z])(?:wenn|falls|sobald|nachdem|bevor|bis|tipp\w*|klick\w*|bestae?tig\w*|wird|werden)(?![a-z])", _I),
         'after': re.compile(r"^[^,;\n]{0,40}?(?<![a-z])(?:wenn\s+(?:du|sie|wir)|sobald|nachdem|falls|bevor|bis)|\?\s*$", _I),
-        'split': re.compile(r'[,;—]|(?<![a-z])(?:und|aber|oder)\s+(?=(?:du|sie|wir|ich|es|nicht|kein\w*|wenn|falls|kann\w*|fuer)(?![a-z]))', _I),
+        'split': re.compile(r'[,;—]|(?<![a-z])(?:und|aber|oder)\s+(?=(?:du|sie|wir|ich|es|nicht|kein\w*|wenn|falls|kann\w*|fue?r)(?![a-z]))', _I),
         'trip': re.compile(r"(?<![a-z])(?:reise|reiseplan|route|plan|tag\s*\d+)(?![a-z])", _I),
-        'memory': re.compile(r"(?<![a-z])(?:vorlieben?|praeferenzen?|erinnerungen?|merkzettel|gemerkt|notiert)(?![a-z])", _I),
+        'memory': re.compile(r"(?<![a-z])(?:vorlieben?|prae?ferenz(?:en)?|erinnerungen?|merkzettel|gemerkt|notiert)(?![a-z])", _I),
         'verbs': (
-            ('delete', re.compile(r"(?<![a-z])(?:(?:ich\s+habe|wir\s+haben)\s+[^.,;!?]{0,40}?(?:geloescht|entfernt|vergessen)|(?:wurde|wurden|ist|sind)\s+(?:jetzt\s+|schon\s+|bereits\s+)?(?:geloescht|entfernt|vergessen))(?![a-z])", _I)),
+            ('delete', re.compile(r"(?<![a-z])(?:(?:ich\s+habe|wir\s+haben)\s+[^.,;!?]{0,40}?(?:geloe?scht|entfernt|vergessen)|(?:wurde|wurden|ist|sind)\s+(?:jetzt\s+|schon\s+|bereits\s+)?(?:geloe?scht|entfernt|vergessen))(?![a-z])", _I)),
             ('note', re.compile(r"(?<![a-z])(?:(?:ich\s+habe|wir\s+haben)\s+[^.,;!?]{0,40}?(?:gemerkt|notiert)|(?:wurde|wurden|ist|sind)\s+(?:jetzt\s+|schon\s+|bereits\s+)?(?:gemerkt|notiert))(?![a-z])", _I)),
-            ('save', re.compile(r"(?<![a-z])(?:(?:ich\s+habe|wir\s+haben)\s+[^.,;!?]{0,40}?(?:gespeichert|hinzugefuegt|aktualisiert|geaendert|angepasst)|(?:wurde|wurden|ist|sind)\s+(?:jetzt\s+|schon\s+|bereits\s+)?(?:gespeichert|hinzugefuegt|aktualisiert|geaendert|angepasst))(?![a-z])", _I)),
+            ('save', re.compile(r"(?<![a-z])(?:(?:ich\s+habe|wir\s+haben)\s+[^.,;!?]{0,40}?(?:gespeichert|hinzugefue?gt|aktualisiert|geae?ndert|angepasst)|(?:wurde|wurden|ist|sind)\s+(?:jetzt\s+|schon\s+|bereits\s+)?(?:gespeichert|hinzugefue?gt|aktualisiert|geae?ndert|angepasst))(?![a-z])", _I)),
         ),
     },
 }
@@ -771,7 +771,7 @@ def _i18n_unbacked(sentence, done, trip_labels):
     elif _HANGUL_CHECK.search(sentence):
         lang, text = 'ko', unicodedata.normalize('NFKC', sentence)
     else:
-        folded = _fold_latin_check(sentence.casefold().replace('’', "'"))
+        folded = _fold_latin_check(sentence.casefold().replace('’', "'").replace('würde', 'wuerde'))
         if any(pattern.search(folded) for _, pattern in _I18N_CLAIM_SPECS['fr']['verbs']):
             lang, text = 'fr', folded
         elif any(pattern.search(folded) for _, pattern in _I18N_CLAIM_SPECS['es']['verbs']):

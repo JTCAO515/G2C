@@ -135,11 +135,11 @@ public nonisolated enum LioLiveActivityPrivacyGuard {
         }
 
         return [
-            // Passport numbers: explicit labels (7 languages, incl. spaced digits and Pass No)
+            // Passport numbers: explicit labels (8 languages, incl. spaced digits, Pass No, Reisepass)
             // or 1-2 letters + optional hyphen + 6-9 ASCII digits (distinct from flight/HSR codes).
             PatternRule(
                 category: .passportNumber,
-                regex: compile(#"(?:\b(?:passport|passeport|pasaporte)\b|\bpass\.|\bpass\s+(?:no\.?|num(?:ber)?|#)|护照(?:号码?|号)?|パスポート|여권|паспорт)\s*(?:no\.?|num(?:ber)?|#|号(?:码)?|番号|번호|номер)?\s*[:：#=\-]?\s*[A-Z0-9](?:[A-Z0-9 \-]{3,}[A-Z0-9])"#)
+                regex: compile(#"(?:\b(?:passport|passeport|pasaporte|reisepass|passnummer)\b|\bpass\.|\bpass\s+(?:no\.?|num(?:ber)?|nr\.?|#)|护照(?:号码?|号)?|パスポート|여권|паспорт)\s*(?:no\.?|num(?:ber)?|nr\.?|#|号(?:码)?|番号|번호|номер)?\s*[:：#=\-]?\s*[A-Z0-9](?:[A-Z0-9 \-]{3,}[A-Z0-9])"#)
             ),
             PatternRule(
                 category: .passportNumber,
@@ -180,12 +180,12 @@ public nonisolated enum LioLiveActivityPrivacyGuard {
             ),
             PatternRule(
                 category: .phoneNumber,
-                regex: compile(#"(?:\b(?:tel|phone|mobile|call)\b|手机|电话|联系电话|携帯|전화|телефон)\s*[:：#=\-]?\s*\+?\(?[0-9][0-9\s().\-]{5,}"#)
+                regex: compile(#"(?:\b(?:tel|phone|mobile|call|telefon|handy|mobil(?:nummer)?|rufnummer)\b|手机|电话|联系电话|携帯|전화|телефон)\s*[:：#=\-]?\s*\+?\(?[0-9][0-9\s().\-]{5,}"#)
             ),
             // Hotel room / suite / apartment / unit numbers (7 languages + numero sign + floor+room + #room).
             PatternRule(
                 category: .hotelRoom,
-                regex: compile(#"(?:\b(?:room|rm|suite|ste|apt|apartment|unit|chambre|habitaci[oó]n|hab|cuarto)\b|房间(?:号(?:码)?)?|房号|客室(?:番号)?|号室|객실\s*(?:번호)?|호실|комната|номер)\s*(?:no\.?|num(?:ber)?|#|号(?:码)?|番号|번호|номер)?\s*(?:为|是)?\s*[:：#.=\-]?\s*[A-Z]?-?[0-9]{1,5}(?:-[0-9]{1,4})?[A-Z]?"#)
+                regex: compile(#"(?:\b(?:room|rm|suite|ste|apt|apartment|unit|chambre|habitaci[oó]n|hab|cuarto|zimmer(?:nummer|nr\.?)?)\b|房间(?:号(?:码)?)?|房号|客室(?:番号)?|号室|객실\s*(?:번호)?|호실|комната|номер)\s*(?:no\.?|num(?:ber)?|nr\.?|#|号(?:码)?|番号|번호|номер)?\s*(?:为|是)?\s*[:：#.=\-]?\s*[A-Z]?-?[0-9]{1,5}(?:-[0-9]{1,4})?[A-Z]?"#)
             ),
             PatternRule(
                 category: .hotelRoom,
@@ -193,7 +193,7 @@ public nonisolated enum LioLiveActivityPrivacyGuard {
             ),
             PatternRule(
                 category: .hotelRoom,
-                regex: compile(#"(?<![0-9])[0-9]{3,5}\s*(?:房(?:间)?|室|号(?:房|室)?|호실?|\b(?:room|rm)\b)"#)
+                regex: compile(#"(?<![0-9])[0-9]{3,5}\s*(?:房(?:间)?|室|号(?:房|室)?|호실?|\b(?:room|rm|zimmer)\b)"#)
             ),
             // Chinese floor+room (e.g. `12楼805`, `8楼1203`) and standalone hash room (`#1208`, `#805A`).
             PatternRule(
@@ -219,20 +219,20 @@ public nonisolated enum LioLiveActivityPrivacyGuard {
             ),
             PatternRule(
                 category: .confirmationCode,
-                regex: compile(#"(?:\b(?:booking|reservation|res|order|ref(?:erence)?|ticket|locator|voucher|record|r[eé]servation|confirmaci[oó]n)\b\.?|бронирование|подтверждение)(?:\s+(?:number|num|no\.?|code|ref(?:erence)?|id|#)|[:：#=]|(?:\s+#))\s*[:：#.=\-]?\s*[A-Z0-9\-]{4,}"#)
+                regex: compile(#"(?:\b(?:booking|reservation|res|order|ref(?:erence)?|ticket|locator|voucher|record|r[eé]servation|confirmaci[oó]n|buchung(?:snummer|scode|snr\.?)?|reservierung(?:snummer|scode|snr\.?)?|best[äa]tigung(?:scode|snummer|snr\.?)?)\b\.?|бронирование|подтверждение)(?:\s+(?:number|num|no\.?|nr\.?|code|ref(?:erence)?|id|#)|[:：#=]|(?:\s+#))\s*[:：#.=\-]?\s*[A-Z0-9\-]{4,}"#)
             ),
             PatternRule(
                 category: .confirmationCode,
-                regex: compile(#"(?:\b(?:booking|reservation|res|order|ref(?:erence)?|ticket|locator|voucher|record|r[eé]servation|confirmaci[oó]n)\b\.?|бронирование|подтверждение)\s+(?=[A-Z0-9\-]*[0-9])[A-Z0-9\-]{4,}"#)
+                regex: compile(#"(?:\b(?:booking|reservation|res|order|ref(?:erence)?|ticket|locator|voucher|record|r[eé]servation|confirmaci[oó]n|buchung(?:snummer|scode|snr\.?)?|reservierung(?:snummer|scode|snr\.?)?|best[äa]tigung(?:scode|snummer|snr\.?)?)\b\.?|бронирование|подтверждение)\s+(?=[A-Z0-9\-]*[0-9])[A-Z0-9\-]{4,}"#)
             ),
             // Labeled full name / passenger / guest / booker fields (aligned with R12).
             PatternRule(
                 category: .personNameLabel,
-                regex: compile(#"(?:\b(?:guest|passenger|pax|traveler|traveller|holder|full\s*name|legal\s*name|name)\b|旅客姓名|真实姓名|姓名|旅客|乘客|入住人|住客|预订人|氏名|성명|пассажир|гость|hu[eé]sped|passager)\s*[:：=\-]\s*\S*"#)
+                regex: compile(#"(?:\b(?:guest|passenger|pax|traveler|traveller|holder|full\s*name|legal\s*name|name)\b|旅客姓名|真实姓名|姓名|旅客|乘客|入住人|住客|预订人|氏名|성명|пассажир|гость|hu[eé]sped|passager|gast|passagier|reisender?)\s*[:：=\-]\s*\S*"#)
             ),
             PatternRule(
                 category: .personNameLabel,
-                regex: compile(#"(?:\b(?:guest|passenger|pax|traveler|traveller|full\s*name|legal\s*name)\b|旅客姓名|真实姓名|姓名|旅客|乘客|入住人|住客|预订人|氏名|성명|пассажир|гость|hu[eé]sped|passager)\s+\S+"#)
+                regex: compile(#"(?:\b(?:guest|passenger|pax|traveler|traveller|full\s*name|legal\s*name)\b|旅客姓名|真实姓名|姓名|旅客|乘客|入住人|住客|预订人|氏名|성명|пассажир|гость|hu[eé]sped|passager|gast|passagier|reisender?)\s+\S+"#)
             ),
             // Email addresses.
             PatternRule(
@@ -242,12 +242,12 @@ public nonisolated enum LioLiveActivityPrivacyGuard {
             // Personal allergy / medical disclosures must never appear on the Lock Screen (aligned with R12).
             PatternRule(
                 category: .allergyOrMedical,
-                regex: compile(#"\b(?:allerg(?:y|ic|ies)|anaphyla\w*|peanuts?|tree\s*nuts?|shellfish|gluten|lactose|co?eliac|epipen|diabet(?:es|ic)|insulin|asthma|penicillin|heart\s*disease|cardiac|blood\s*type|medication|prescription|medical)\b|过敏|食物禁忌|花生|海鲜过敏|麸质|乳糖|糖尿病|哮喘|青霉素|心脏病|胰岛素|急救药|病史|血型|用药|allergie|アレルギー|알레르기|аллерги[яиюей]|alergia"#)
+                regex: compile(#"\b(?:allerg(?:y|ic|ies|ie|ien|isch)|anaphyla\w*|peanuts?|tree\s*nuts?|shellfish|gluten|lactose|laktose|co?eliac|z[öo]liakie|epipen|diabet(?:es|ic)|insulin|asthma|penicillin|heart\s*disease|cardiac|blood\s*type|blutgruppe|medication|medikament\w*|prescription|rezept|medical|erdn[üu]ss\w*|erdnuess\w*|schalentiere?\w*|meeresfr[üu]chte?\w*|meeresfruechte?\w*|nussallergie|sesamallergie)\b|过敏|食物禁忌|花生|海鲜过敏|麸质|乳糖|糖尿病|哮喘|青霉素|心脏病|胰岛素|急救药|病史|血型|用药|allergie|アレルギー|알레르기|аллерги[яиюей]|alergia"#)
             ),
             // Private / personal notes & remarks must never leak onto Lock Screen or spoken audio (aligned with R12).
             PatternRule(
                 category: .privateNote,
-                regex: compile(#"(?:\b(?:(?:personal|private)\s+notes?|notes?|remarks?|secret)\b|私密备注|私人备注|备注)\s*[:：]|私密备注|私人备注"#)
+                regex: compile(#"(?:\b(?:(?:personal|private)\s+notes?|notes?|remarks?|secret|(?:pers[öo]nliche|private)\s+notiz(?:en)?|notiz(?:en)?)\b|私密备注|私人备注|备注)\s*[:：]|私密备注|私人备注"#)
             )
         ]
     }()
