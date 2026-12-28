@@ -841,7 +841,7 @@ def _extract_targets_from_earlier(earlier):
         if not traveler_raw:
             continue
         mixed = extract_mixed_erasure(traveler_raw)
-        if mixed is None:
+        if mixed is None or not mixed.remainder:
             continue
         for target in mixed.targets:
             if target not in found:

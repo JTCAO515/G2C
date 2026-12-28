@@ -96,7 +96,7 @@ def _effective_earlier(request, state):
     if isinstance(req_text, str) and req_text:
         from cj_message.lio_memory_commands import extract_mixed_erasure
         mixed = extract_mixed_erasure(req_text, locale=getattr(request, 'locale', 'en'))
-        if mixed is not None:
+        if mixed is not None and mixed.remainder:
             for item in mixed.targets:
                 if item not in targets:
                     targets.append(item)

@@ -829,11 +829,11 @@ class JourneyOps:
                 else:
                     snap_then = self.store.snapshot_in(cur, journey, as_of)
                     snap_now = self.store.snapshot_in(cur, journey, None)
-                    then_ver = snap_then.trip.version if snap_then.trip is not None else None
-                    now_ver = snap_now.trip.version if snap_now.trip is not None else None
-                    then_wishes = tuple(w.wish_id for w in snap_then.wishes)
-                    now_wishes = tuple(w.wish_id for w in snap_now.wishes)
-                    if then_ver != now_ver or then_wishes != now_wishes:
+                    then_trip = (snap_then.trip.trip_id, snap_then.trip.version) if snap_then.trip is not None else None
+                    now_trip = (snap_now.trip.trip_id, snap_now.trip.version) if snap_now.trip is not None else None
+                    then_wish_ids = {w.wish_id for w in snap_then.wishes}
+                    added_wish = any(w.wish_id not in then_wish_ids for w in snap_now.wishes)
+                    if then_trip != now_trip or added_wish:
                         effective = db_now
             snapshot = self.store.snapshot_in(cur, journey, effective)
             visible = self._visibility(cur, journey)

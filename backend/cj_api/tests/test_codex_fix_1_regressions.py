@@ -346,6 +346,34 @@ class T03EarlierSummaryMixedErasureTests(unittest.TestCase):
         self.assertIn('故宫周一闭馆吗', sent)
         self.assertIn('上海外滩晚上几点亮灯', sent)
 
+    def test_pure_memory_deletion_request_without_remainder_stays_intact_until_memory_mask(self):
+        """#2643 / memory_mask_booking guard: pure Chinese memory-deletion wording without a follow-up
+        remainder is not executed in-chat by HarnessDispatch (no erasure_commit), so HarnessState.load
+        and context.assemble must keep it intact until CJ_LIO_MEMORY_MASK masks it after Memory-page stop."""
+        booking = '请删除我喜欢安静的酒店的记忆。'
+        quote = 'A quiet hotel would suit you.'
+        rows = [
+            StateRow('m1', T0, booking, reply=quote, locale='zh'),
+            StateRow('m2', T0 + timedelta(minutes=2), 'Any other ideas?', reply=None, status='running', locale='en'),
+        ]
+        state = lio_state.HarnessState(FakeDatabase(rows))
+        loaded = state.load(TurnRequest('run-m2', SCOPE, 'm2', 'Any other ideas?', 'en', DAY))
+        history_text = '\n'.join(turn.text for turn in loaded.history)
+        self.assertIn(booking, history_text)
+        self.assertIn(quote, history_text)
+
+        # Also across 6h+1s into section 5a (`earlier`): pure non-mixed deletion wording stays intact
+        # when not fenced/masked by Memory-page erasure.
+        rows_old = [
+            StateRow('m1', T0, booking, reply=quote, locale='zh'),
+            StateRow('m2', T0 + timedelta(hours=6, seconds=1), 'Any other ideas?', reply=None, status='running', locale='en'),
+        ]
+        loaded_old = lio_state.HarnessState(FakeDatabase(rows_old)).load(
+            TurnRequest('run-m2', SCOPE, 'm2', 'Any other ideas?', 'en', DAY)
+        )
+        self.assertIn(booking, loaded_old.earlier)
+        self.assertIn(quote, loaded_old.earlier)
+
 
 # ---------------------------------------------------------------------------
 # T04: Subfield delta merge on arrival/departure facts
@@ -827,6 +855,13 @@ class P08SameStretchTripBasisRefreshTests(unittest.TestCase):
         snapshot_hook, changes_hook = lio_harness_trip.hooks(
             object(), enabled=lambda: True, ops=lambda _db, _scope: ops,
         )
+        # Direct snapshot_hook(scope, T0) preserves ADR-0014 §8 strict historical as_of (`prompt_file`),
+        # while HarnessState.load uses `snapshot_hook.refresh_basis` (`prompt_basis`) for P08 visibility.
+        historical = snapshot_hook(SCOPE, T0)
+        self.assertIsNotNone(historical)
+        self.assertEqual(historical.saved, ('还没有进行中的出行。',))
+        self.assertIsNone(historical.version)
+
         # HarnessState loads at T0 (stretch start), receives refreshed TripFile with as_of=t1,
         # and passes trip.as_of (t1, NOT stale T0) to trip_changes.
         seen_since = []

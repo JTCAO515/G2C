@@ -93,33 +93,46 @@ def _failed(what, error):
     _audit.info('LIO_HARNESS_TRIP_UNAVAILABLE read=%s error=%s', what, type(error).__name__)
 
 
-def hooks(database, mask=None, *, enabled=trip_read_enabled, ops=_ops):
+def hooks(database, mask=None, *, enabled=trip_read_enabled, ops=_ops, refresh_basis=False):
     """(trip_snapshot, trip_changes). `mask` is the id mask the earlier turns get (#2661 S-5): a trip line carries the
-    traveler's own words too. A mask that raises is not caught: the text is then not sent at all."""
+    traveler's own words too. A mask that raises is not caught: the text is then not sent at all.
+
+    Direct `snapshot(scope, as_of)` calls keep ADR-0014 §8's strict historical `as_of` contract (`prompt_file`),
+    while `snapshot.refresh_basis(scope, as_of)` (and `refresh_basis=True`) uses `JourneyOps.prompt_basis` (P08)
+    so `HarnessState.load` refreshes the structured read/edit basis whenever a formal journey or Trip version
+    advances mid-stretch.
+    """
     def masked(lines):
         # One line stays one line: a description, a wish or a title may hold newlines, and the traveler's words must not
         # be able to start a line of App material (#2661 §2.5, as lio_state._noted does). split() takes U+2028 and U+0085 too.
         return tuple(' '.join((line if mask is None else mask(line)).split()) for line in lines)
 
-    def snapshot(scope, as_of):
+    def _read_snapshot(scope, as_of, *, use_basis):
         if not enabled():
             return None
         try:
             journeys = ops(database, scope)
-            if hasattr(journeys, 'prompt_basis'):
+            if use_basis and hasattr(journeys, 'prompt_basis'):
                 saved, preview, version, effective_as_of = journeys.prompt_basis(as_of=as_of)
-            else:
-                saved, preview, version = journeys.prompt_file(as_of=as_of)
-                effective_as_of = as_of
+                return TripFile(
+                    masked(saved),
+                    masked(preview),
+                    None if version is None else str(version),
+                    as_of=effective_as_of,
+                )
+            saved, preview, version = journeys.prompt_file(as_of=as_of)
         except Exception as error:
             _failed('snapshot', error)
             return None
-        return TripFile(
-            masked(saved),
-            masked(preview),
-            None if version is None else str(version),
-            as_of=effective_as_of,
-        )
+        return TripFile(masked(saved), masked(preview), None if version is None else str(version))
+
+    def snapshot(scope, as_of):
+        return _read_snapshot(scope, as_of, use_basis=refresh_basis)
+
+    def snapshot_basis(scope, as_of):
+        return _read_snapshot(scope, as_of, use_basis=True)
+
+    snapshot.refresh_basis = snapshot_basis
 
     def changes(scope, since, locale):
         if not enabled():

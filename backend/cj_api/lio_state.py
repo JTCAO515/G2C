@@ -180,7 +180,10 @@ def _apply_historical_mixed_erasures(laid_earlier, laid_stretch, intact, locale)
         if turn.message_id not in intact:
             continue
         mixed = extract_mixed_erasure(turn.text, locale=locale)
-        if mixed is not None:
+        # Match lio_harness_host.py: only genuine mixed-intent erasures (with a follow-up remainder)
+        # are applied here; pure memory-deletion requests without a durable in-chat erasure backend
+        # stay governed by R-0 and CJ_LIO_MEMORY_MASK (#2643).
+        if mixed is not None and mixed.remainder:
             erasures.append((idx, mixed))
     if not erasures:
         return laid_earlier, laid_stretch
@@ -291,7 +294,8 @@ class HarnessState:
         updates = []
         traveler = self._traveler(scope, started, updates)
         traveler = self._safety(laid, started, traveler, updates)
-        trip = None if self.trip_snapshot is None else self.trip_snapshot(scope, started)
+        trip_reader = getattr(self.trip_snapshot, 'refresh_basis', None) or self.trip_snapshot
+        trip = None if trip_reader is None else trip_reader(scope, started)
         # P08: pair `trip_changes` with the effective trip snapshot basis when a formal journey/Trip
         # was created, adopted, or version-advanced mid-stretch.
         trip_since = (
