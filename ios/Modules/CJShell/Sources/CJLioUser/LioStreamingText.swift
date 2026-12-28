@@ -55,6 +55,8 @@ struct LioStreamingText: View {
     let source: String
     /// Words of `source` the server named as places (#1991): drawn as tappable words.
     let places: [LioPlaceSpan]
+    /// Server-verified URLs for this turn (`turn.sources`), enforced by `LioExternalLinkGate`.
+    let allowedSourceURLs: Set<URL>?
     let streaming: Bool
     let language: LioLanguage
     let presentationActive: Bool
@@ -88,12 +90,14 @@ struct LioStreamingText: View {
         let at: ContinuousClock.Instant
     }
 
-    init(source: String, places: [LioPlaceSpan] = [], streaming: Bool, animate: Bool, language: LioLanguage,
+    init(source: String, places: [LioPlaceSpan] = [], allowedSourceURLs: Set<URL>? = nil,
+         streaming: Bool, animate: Bool, language: LioLanguage,
          presentationActive: Bool = true,
          identifier: String = "lio.answer", onFirstVisible: @escaping () -> Void = {},
          onComplete: @escaping () -> Void = {}, onLayout: @escaping () -> Void = {}) {
         self.source = source
         self.places = places
+        self.allowedSourceURLs = allowedSourceURLs
         self.streaming = streaming
         self.language = language
         self.presentationActive = presentationActive
@@ -250,7 +254,7 @@ struct LioStreamingText: View {
         parsedSource = candidate
         parsedPlaces = places
         parsedCompleted = !streaming
-        let value = LioReplyMarkdown.render(candidate, places: places)
+        let value = LioReplyMarkdown.render(candidate, places: places, allowedSourceURLs: allowedSourceURLs)
         if streaming, let value, LioStreamingMarkdown.containsLiteralDelimiters(value) { return }
         rejected = value == nil
         rendered = value

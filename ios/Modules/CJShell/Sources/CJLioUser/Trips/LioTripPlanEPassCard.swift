@@ -60,15 +60,22 @@ enum LioTripPublicShowCardSanitizer {
         try! NSRegularExpression(pattern: #"\+\d{1,3}[\s\-]?\(?\d{2,4}\)?[\s\-]?\d{3,4}[\s\-]?\d{3,4}"#),
         try! NSRegularExpression(pattern: #"(?<!\d)(?:\(\d{3}\)\s*|\d{3}[\-\.])\d{3}[\-\.]\d{4}(?!\d)"#),
         try! NSRegularExpression(pattern: #"(?<!\d)(?:0\d{2,3}[\-\s]\d{7,8}|\(0\d{2,3}\)\s*\d{7,8})(?!\d)"#),
-        // Booking confirmation / PNR / reservation / order codes
+        // Booking confirmation / PNR / reservation / order codes (including pure-alpha 5-8 char PNRs & space-delimited Conf/Ref/Order)
+        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])pnr\s*[:#：]?\s*[A-Za-z0-9-]{5,8}(?![A-Za-z0-9])"#),
         try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:pnr|conf(?:irmation)?|booking|reservation|ref|order|voucher)\s*(?:no\.?|number|id|ref|code|#)?\s*[:#：]+\s*[A-Za-z0-9-]{3,}"#),
         try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:pnr|conf(?:irmation)?|booking|reservation|ref|order|voucher)\s+(?:no\.?|number|id|ref|code|#)\s*[A-Za-z0-9-]{3,}"#),
-        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:pnr|confirmation|booking|reservation|pin|password)\s+(?=[A-Za-z0-9-]*\d)[A-Za-z0-9-]{4,}"#),
+        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:conf(?:irmation)?|booking|reservation|ref|order|voucher|pin|password)\s+(?=[A-Za-z0-9-]*\d)[A-Za-z0-9-]{4,}"#),
         try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:pin|password)\s*[:#：]\s*\S{3,}"#),
         try! NSRegularExpression(pattern: #"(?:预订号|预定号|预约码|确认码|确认号|订单编号|订单号|取票码|验证码|密码)\s*[:#：]?\s*[A-Za-z0-9-]{3,}"#),
-        // Room numbers (colon / No. / compact / CJK floor+room)
-        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:room|rm|suite)\.?\s*(?:no\.?|#)?\s*[:#：]?\s*\d{2,5}[A-Za-z]?(?![A-Za-z0-9])"#),
-        try! NSRegularExpression(pattern: #"(?:房间号?|房号)\s*[:#：]?\s*\d{2,5}[A-Za-z]?|(?<!\d)\d{2,5}[A-Za-z]?\s*[室房]|(?<!\d)\d{1,2}楼\d{3,4}(?!\d)"#),
+        // Room numbers (colon / No. / compact / letter-prefixed B-1208 / A802 / CJK floor+room)
+        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:room|rm|suite)\.?\s*(?:no\.?|#)?\s*[:#：]?\s*(?:[A-Za-z]{1,2}[\-\s]?)?\d{2,5}[A-Za-z]?(?![A-Za-z0-9])"#),
+        try! NSRegularExpression(pattern: #"(?:房间号?|房号)\s*[:#：]?\s*[A-Za-z]{0,2}[\-\s]?\d{2,5}[A-Za-z]?|(?<!\d)\d{2,5}[A-Za-z]?\s*[室房]|(?<!\d)\d{1,2}楼\d{3,4}(?!\d)"#),
+        // Personal messaging handles (WeChat / WhatsApp / Telegram — colon/hash AND space-delimited, excluding safe payment/app prose)
+        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:wechat|weixin|whatsapp|telegram)\s*(?:id|#|no\.?)?\s*[:#：]\s*\S{3,}"#),
+        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:wechat|weixin|whatsapp|telegram)\s+(?:(?:id|#|no\.?)\s+)?(?!(?:pay|payment|wallet|app|mini|program|official|account|guide|tips?|setup|help|support|code|qr|scan|card|cards|link|linked|verify|verified|china)\b)@?[A-Za-z0-9_+\-]{4,}"#),
+        try! NSRegularExpression(pattern: #"微信号\s*[:#：]?\s*@?[A-Za-z0-9_+\-]{3,}"#),
+        try! NSRegularExpression(pattern: #"微信\s*(?:[:#：]\s*|\s+)@?[A-Za-z0-9_+\-]{3,}"#),
+        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z0-9])wxid_[A-Za-z0-9_\-]{3,}"#),
         // Legal names, emails, personal/private notes
         try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:(?:guest|passenger|full|legal)\s+name|guest|passenger|legal\s*name|full\s*name|name)\s*[:：]"#),
         try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:(?:personal|private)\s+notes?|notes?|secret|remarks?)\s*[:：]"#),
@@ -79,10 +86,70 @@ enum LioTripPublicShowCardSanitizer {
         try! NSRegularExpression(pattern: #"(?:过敏|哮喘|糖尿病|青霉素|花生|胰岛素|血型|用药|病史|急救药)"#),
     ]
 
+    /// Strips invisible/control/format/zero-width scalars BEFORE whitespace collapse, then applies NFKC,
+    /// dash unification, and combining-mark folding so full-width or zero-width obfuscated PII cannot bypass R12.
+    private static func normalizedForLeakScan(_ raw: String) -> String {
+        guard !raw.isEmpty else { return "" }
+        var stripped = ""
+        stripped.reserveCapacity(raw.count)
+        var pendingSpace = false
+
+        for scalar in raw.unicodeScalars {
+            switch scalar.value {
+            case 0x0009, 0x000A, 0x000B, 0x000C, 0x000D, 0x0085:
+                if !stripped.isEmpty { pendingSpace = true }
+                continue
+            default:
+                break
+            }
+            let category = scalar.properties.generalCategory
+            if category == .control
+                || category == .format
+                || scalar.properties.isDefaultIgnorableCodePoint
+                || scalar.properties.isVariationSelector
+                || scalar.value == 0x034F {
+                continue
+            }
+            if category == .spaceSeparator
+                || category == .lineSeparator
+                || category == .paragraphSeparator
+                || CharacterSet.whitespacesAndNewlines.contains(scalar) {
+                if !stripped.isEmpty { pendingSpace = true }
+                continue
+            }
+            if pendingSpace {
+                stripped.append(" ")
+                pendingSpace = false
+            }
+            stripped.unicodeScalars.append(scalar)
+        }
+
+        let nfkc = stripped.trimmingCharacters(in: .whitespacesAndNewlines).precomposedStringWithCompatibilityMapping
+        var unified = ""
+        unified.reserveCapacity(nfkc.count)
+        for scalar in nfkc.decomposedStringWithCanonicalMapping.unicodeScalars {
+            if scalar.properties.generalCategory == .nonspacingMark { continue }
+            switch scalar.value {
+            case 0x2010, 0x2011, 0x2012, 0x2013, 0x2014, 0x2015, 0x2212, 0xFE58, 0xFE63, 0xFF0D:
+                unified.append("-")
+            default:
+                unified.unicodeScalars.append(scalar)
+            }
+        }
+        return unified.precomposedStringWithCanonicalMapping
+    }
+
     /// Returns true if `text` contains any private/sensitive indicator prohibited on a taxi/passerby ShowCard.
     static func containsPrivateLeak(_ text: String) -> Bool {
-        let range = NSRange(text.startIndex..., in: text)
-        return privateLeakPatterns.contains { $0.firstMatch(in: text, range: range) != nil }
+        let normalized = normalizedForLeakScan(text)
+        let candidates = normalized == text ? [text] : [text, normalized]
+        for candidate in candidates where !candidate.isEmpty {
+            let range = NSRange(candidate.startIndex..., in: candidate)
+            if privateLeakPatterns.contains(where: { $0.firstMatch(in: candidate, range: range) != nil }) {
+                return true
+            }
+        }
+        return false
     }
 
     /// Cleans a public place name or address, dropping any trailing/bracketed clauses containing private data.
@@ -91,7 +158,7 @@ enum LioTripPublicShowCardSanitizer {
         guard let raw else { return nil }
         let segments = raw
             .replacingOccurrences(of: "\r\n", with: "\n")
-            .components(separatedBy: CharacterSet(charactersIn: "\n;|｜"))
+            .components(separatedBy: CharacterSet(charactersIn: "\n;|｜；"))
             .map { stripBracketedPrivateClauses($0).trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty && !containsPrivateLeak($0) }
         guard let first = segments.first else { return nil }

@@ -154,7 +154,7 @@ import Testing
         #expect(!handle.canTriggerWrite)
         #expect(handle.expiresAt.timeIntervalSince(now) == 600)
 
-        let frame1 = try #require(try controller.attachRenderedMenuHandle(handle, episodeId: "ep_food", journeyId: "J1"))
+        let frame1 = try #require(try controller.attachRenderedMenuHandle(handle, episodeId: "ep_food", journeyId: "J1", now: now))
         #expect(frame1.revision == 1)
         #expect(frame1.focusRefs.subject == "r_m3_a")
         #expect(frame1.focusRefs.list == "L7")
@@ -1263,7 +1263,7 @@ import Testing
                 createdAt: now
             )
         )
-        let attached = try #require(try controller.attachRenderedMenuHandle(handle))
+        let attached = try #require(try controller.attachRenderedMenuHandle(handle, now: now))
         // Leg displayName must NEVER store venueName!
         #expect(attached.legs.first?.displayName == "北京")
         #expect(attached.legs.first?.displayName != secretVenue)
@@ -1300,7 +1300,7 @@ import Testing
                 createdAt: now
             )
         )
-        _ = try controller.attachRenderedMenuHandle(handle2)
+        _ = try controller.attachRenderedMenuHandle(handle2, now: now)
         #expect(controller.sweepExpiredMenuHandle(now: now.addingTimeInterval(601)))
         let postTTL = try #require(controller.activeFrame)
         #expect(postTTL.mode == .preview)
@@ -1449,7 +1449,7 @@ import Testing
                 createdAt: now
             )
         )
-        _ = try controller.attachRenderedMenuHandle(handleJ1, episodeId: "ep_j1", journeyId: "J1")
+        _ = try controller.attachRenderedMenuHandle(handleJ1, episodeId: "ep_j1", journeyId: "J1", now: now)
         let req2 = try controller.buildTurnCreatePayload(requestId: "r2", locale: "zh", inputRef: "in2", now: now)
         #expect(req2.view.revision == 2)
         #expect(req2.focusRefs.subject == "r_j1")
@@ -1460,7 +1460,7 @@ import Testing
         #expect(req3.focusRefs.subject == nil)
 
         // 4. Switching journey J1 -> J2 in `focusTripSlot` MUST invalidate J1's R & L (never copy into J2)!
-        _ = try controller.attachRenderedMenuHandle(handleJ1, episodeId: "ep_j1", journeyId: "J1")
+        _ = try controller.attachRenderedMenuHandle(handleJ1, episodeId: "ep_j1", journeyId: "J1", now: now)
         let j2Frame = try controller.focusTripSlot(
             episodeId: "ep_j2",
             journeyId: "J2",
@@ -2021,7 +2021,7 @@ import Testing
                 createdAt: now
             )
         )
-        let f2 = try #require(try controller.attachRenderedMenuHandle(menuHandle))
+        let f2 = try #require(try controller.attachRenderedMenuHandle(menuHandle, now: now))
         let req2 = try controller.buildTurnCreatePayload(requestId: "req_p09_2", locale: "zh", inputRef: "in_2", now: now)
         #expect(f2.mode == .inspect)
         #expect(f2.episodeId != "ep_food", "P09: inspect (object) MUST allocate fresh episodeId instead of reusing explore ep_food!")
@@ -2251,6 +2251,111 @@ import Testing
         private var delays: [TimeInterval] = []
         func append(_ d: TimeInterval) { lock.lock(); delays.append(d); lock.unlock() }
         func snapshot() -> [TimeInterval] { lock.lock(); defer { lock.unlock() }; return delays }
+    }
+
+    @Test("WS0-P0-4: attachRenderedMenuHandle fails closed for cross-account, revoked, and expired handles")
+    @MainActor
+    func p0Fix5AttachRenderedMenuHandleRejectsCrossAccountRevokedAndExpired() throws {
+        let now = Date(timeIntervalSince1970: 1_766_728_800)
+        let ctrl = LioV4FocusController(deviceAlias: "ios_p05", accountScope: "acct:u", initialMemoryEpoch: 1)
+        let dish = LioV4MenuDishRef(dishId: "d1", nameZH: "烤鸭", nameLocalized: "Roast Duck")
+
+        // 1. Cross-account handle rejected
+        let foreignHandle = try #require(LioV4MenuHandle(
+            handleId: "r_foreign_1",
+            venueId: "v_foreign",
+            venueName: "Foreign Store",
+            branchLabel: nil,
+            cityKey: "CN_110000",
+            menuVersion: "M1",
+            dishes: [dish],
+            evidenceSource: .verifiedScan,
+            verificationStatus: .verified,
+            ownerAccountScope: "acct:v",
+            renderedToUser: true,
+            createdAt: now
+        ))
+        #expect(try ctrl.attachRenderedMenuHandle(foreignHandle, now: now) == nil)
+        #expect(ctrl.activeFrame == nil)
+
+        // 2. Revoked root handle rejected
+        ctrl.applyPrivacyRevocation(deniedRootIDs: ["root_revoked_menu"], newMemoryEpoch: 2)
+        let revokedHandle = try #require(LioV4MenuHandle(
+            handleId: "r_revoked_1",
+            venueId: "v_revoked",
+            venueName: "Revoked Store",
+            branchLabel: nil,
+            cityKey: "CN_110000",
+            menuVersion: "M1",
+            dishes: [dish],
+            evidenceSource: .verifiedScan,
+            verificationStatus: .verified,
+            rootIDs: ["root_revoked_menu"],
+            ownerAccountScope: "acct:u",
+            renderedToUser: true,
+            createdAt: now
+        ))
+        #expect(try ctrl.attachRenderedMenuHandle(revokedHandle, now: now) == nil)
+
+        // 3. Expired handle rejected when evaluated at `now > expiresAt`
+        let validHandle = try #require(LioV4MenuHandle(
+            handleId: "r_exp_1",
+            venueId: "v_exp",
+            venueName: "Expired Store",
+            branchLabel: nil,
+            cityKey: "CN_110000",
+            menuVersion: "M2",
+            dishes: [dish],
+            evidenceSource: .verifiedScan,
+            verificationStatus: .verified,
+            ownerAccountScope: "acct:u",
+            renderedToUser: true,
+            createdAt: now,
+            ttl: 600
+        ))
+        #expect(try ctrl.attachRenderedMenuHandle(validHandle, now: now.addingTimeInterval(601)) == nil)
+
+        // 4. Valid same-account, unrevoked, unexpired handle attaches cleanly
+        let attached = try ctrl.attachRenderedMenuHandle(validHandle, now: now.addingTimeInterval(10))
+        #expect(attached?.focusRefs.subject == "r_exp_1")
+
+        // 5. P1-3: Default `now: Date = Date()` MUST reject an already-expired handle without passing explicit `now:`!
+        let ctrlDefaultNow = LioV4FocusController(deviceAlias: "ios_p05_now", accountScope: "acct:u", initialMemoryEpoch: 1)
+        let expiredByWallClock = try #require(LioV4MenuHandle(
+            handleId: "r_exp_wall_clock",
+            venueId: "v_exp_wall",
+            venueName: "Old Stale Store",
+            branchLabel: nil,
+            cityKey: "CN_110000",
+            menuVersion: "M2",
+            dishes: [dish],
+            evidenceSource: .verifiedScan,
+            verificationStatus: .verified,
+            ownerAccountScope: "acct:u",
+            renderedToUser: true,
+            createdAt: Date().addingTimeInterval(-700),
+            ttl: 600
+        ))
+        #expect(try ctrlDefaultNow.attachRenderedMenuHandle(expiredByWallClock) == nil)
+        #expect(ctrlDefaultNow.activeFrame == nil)
+
+        let freshByWallClock = try #require(LioV4MenuHandle(
+            handleId: "r_fresh_wall_clock",
+            venueId: "v_fresh_wall",
+            venueName: "Fresh Store",
+            branchLabel: nil,
+            cityKey: "CN_110000",
+            menuVersion: "M2",
+            dishes: [dish],
+            evidenceSource: .verifiedScan,
+            verificationStatus: .verified,
+            ownerAccountScope: "acct:u",
+            renderedToUser: true,
+            createdAt: Date(),
+            ttl: 600
+        ))
+        let freshAttached = try ctrlDefaultNow.attachRenderedMenuHandle(freshByWallClock)
+        #expect(freshAttached?.focusRefs.subject == "r_fresh_wall_clock")
     }
 
     private final class LockedSeqCollector: @unchecked Sendable {

@@ -92,4 +92,42 @@ struct LioDeviceDefaultsCleanupTests {
         #expect(!text.contains("lio.welcome.dismissed.v2"))
         #expect(!text.contains("lio.toolkit.arrival.dismissed.v2"))
     }
+
+    @Test func signOutCleanupErasesAllAccountScopedAndMissedKeysPlusTemporaryExports() throws {
+        let (defaults, suite) = try isolated()
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        defaults.set("GB", forKey: "lio.local-support.nationality")
+        defaults.set("entry,payment", forKey: "lio.arrival.progress.v1")
+        defaults.set("2026-12-20", forKey: "lio.visaStay.arrivalDay")
+        defaults.set("transit240h", forKey: "lio.visaStay.policy")
+        defaults.set("alipay,wechat", forKey: "lio.paymentReadiness.completed")
+        defaults.set("note-acct-a", forKey: "g2c.lio.problem-notes.v1")
+        defaults.set("timing-acct-a", forKey: "lio.timing.v1")
+        defaults.set("Shanghai", forKey: "lio.taxi.search-city.v1")
+        defaults.set(true, forKey: "lio.taxi.seen-guide.v1")
+        defaults.set(["trip-a|2026-12-28"], forKey: "lio.stageBanner.dismissed.v1.acctA")
+        defaults.set("en", forKey: "cj.ui.language.v1")
+
+        let tmpRoot = FileManager.default.temporaryDirectory
+            .appendingPathComponent("p0-fix-5-export-test-\(UUID().uuidString)", isDirectory: true)
+        let roadbookTmp = tmpRoot.appendingPathComponent("LioRoadbookExport", isDirectory: true)
+        let dataTmp = tmpRoot.appendingPathComponent("go2china-export", isDirectory: true)
+        try FileManager.default.createDirectory(at: roadbookTmp, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: dataTmp, withIntermediateDirectories: true)
+        try Data("pdf".utf8).write(to: roadbookTmp.appendingPathComponent("trip.pdf"))
+        try Data("{}".utf8).write(to: dataTmp.appendingPathComponent("Go2China-my-data.json"))
+        defer { try? FileManager.default.removeItem(at: tmpRoot) }
+
+        LioDeviceDefaultsCleanup.eraseForSignOut(in: defaults)
+        LioDeviceDefaultsCleanup.removeTemporaryExports(temporaryDirectory: tmpRoot)
+
+        for key in LioDeviceDefaultsCleanup.signOutKeys {
+            #expect(defaults.object(forKey: key) == nil, "sign-out leaked UserDefaults key \(key)")
+        }
+        #expect(defaults.object(forKey: "lio.stageBanner.dismissed.v1.acctA") == nil)
+        #expect(defaults.string(forKey: "cj.ui.language.v1") == "en")
+        #expect(!FileManager.default.fileExists(atPath: roadbookTmp.path))
+        #expect(!FileManager.default.fileExists(atPath: dataTmp.path))
+    }
 }

@@ -144,13 +144,25 @@ struct LioMeLioViewSources: Sendable {
         do {
             let data = try await source.fetch()
             guard started == attempt, !Task.isCancelled else { return }
-            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            try FileManager.default.createDirectory(
+                at: folder,
+                withIntermediateDirectories: true,
+                attributes: [.posixPermissions: 0o700]
+            )
+            var excludedFolder = folder
+            var folderValues = URLResourceValues()
+            folderValues.isExcludedFromBackup = true
+            try excludedFolder.setResourceValues(folderValues)
             let file = folder.appendingPathComponent("Go2China-my-data.json")
             #if os(iOS)
             try data.write(to: file, options: [.atomic, .completeFileProtection])
             #else
             try data.write(to: file, options: .atomic)
             #endif
+            var excludedFile = file
+            var fileValues = URLResourceValues()
+            fileValues.isExcludedFromBackup = true
+            try excludedFile.setResourceValues(fileValues)
             state = .ready(file)
         } catch LioLioViewFailure.off {
             guard started == attempt else { return }

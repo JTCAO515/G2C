@@ -2078,6 +2078,256 @@ def _main() -> None:
             assert snap_rec_json['action_reconciliation']['outcome'] == 'SAVED'
             assert snap_rec_json['action_reconciliation']['redacted'] is True
             print(f'PASS 11: [WS-0 P01-P10 & R01-R05] 4-End Cross-Stack ({",".join(t for t, _ in client_probes)} + Python + PG17) OK')
+
+            # =========================================================================
+            # 12. P0-FIX-5 Real PG17 Integration:
+            #   (a) after_seq > 0 reconnect 410 Gone on memory_epoch drift & silent root revocation
+            #   (b) returning user cold-start memory_epoch=None receives authoritative memory_epoch
+            #   (c) single-item memory erasure TripDerivedItemHook invokes cj_v4_cleanup_erase_roots
+            # =========================================================================
+            from cj_cleanup.coordinator import Coordinator as CleanupCoordinator
+            from cj_cleanup.core import encode as cleanup_encode, digest as cleanup_digest
+            from cj_cleanup.hooks_v1_1 import Selection as CleanupSelection
+            from cj_cleanup.registry import freeze as cleanup_registry_freeze
+            from cj_cleanup.store import Store as CleanupStore
+            from cj_memory_withdrawal.item_cleanup import TripDerivedItemHook as MemoryTripItemHook
+
+            # 12a. Reconnect after_seq > 0 after root revocation (bump_epoch=False) & epoch drift (bump_epoch=True)
+            live_ep_12 = store.read_memory_epoch(USER_U).epoch
+            r_12a = client.post(
+                '/v2/turns',
+                json=dict(
+                    base_body,
+                    request_id='req-p05-pg17-reconnect-1',
+                    episode_id='ep_p05_pg17_reconnect_1',
+                    view={'device_alias': 'ios-p05', 'view_id': 'v-p05', 'revision': 1},
+                    memory_epoch=live_ep_12,
+                ),
+                headers=auth_hdr(SUB_U),
+            )
+            assert r_12a.status_code == 200, r_12a.text
+            tid_12a = r_12a.json()['turn_id']
+            secret_12a = 'SYNTHETIC_P05_PG17_RECONNECT Rosewood #4401'
+            root_12a = 'pg-p05-reconnect-root-1'
+            store.append_event(USER_U, tid_12a, 'verified_block', {'text': secret_12a}, item_root_ids=(root_12a,))
+            store.append_event(USER_U, tid_12a, 'verified_block', {'text': 'Public metro transfer note'})
+            store.append_event(USER_U, tid_12a, 'end', {'outcome': 'done'})
+
+            # Clean reconnect returns 200 with seq 2..3
+            r_clean_reconn = client.get(
+                f'/v2/turns/{tid_12a}/events?after_seq=1',
+                headers=auth_hdr(SUB_U),
+            )
+            assert r_clean_reconn.status_code == 200, r_clean_reconn.text
+            assert [ev['seq'] for ev in r_clean_reconn.json()['events']] == [2, 3]
+
+            # Revoke root_12a WITHOUT bumping epoch -> after_seq=1 MUST return HTTP 410 Gone!
+            store.revoke_roots(USER_U, (root_12a,), reason='memory_erasure', bump_epoch=False)
+            r_410_tombstone = client.get(
+                f'/v2/turns/{tid_12a}/events?after_seq=1',
+                headers=auth_hdr(SUB_U),
+            )
+            assert r_410_tombstone.status_code == 410, r_410_tombstone.text
+            assert r_410_tombstone.json()['error']['code'] == 'CURSOR_EXPIRED'
+            # Snapshot recovery returns seq=1 tombstoned with zero sentinel plaintext
+            r_snap_12a = client.get(f'/v2/turns/{tid_12a}/snapshot', headers=auth_hdr(SUB_U))
+            assert r_snap_12a.status_code == 200, r_snap_12a.text
+            assert secret_12a not in r_snap_12a.text
+            assert r_snap_12a.json()['events'][0]['tombstone'] is True
+            assert r_snap_12a.json()['events'][0]['payload'] is None
+
+            # Also verify memory_epoch drift ALONE (no revoked root on this turn) forces 410 Gone on after_seq=1
+            r_12b = client.post(
+                '/v2/turns',
+                json=dict(
+                    base_body,
+                    request_id='req-p05-pg17-reconnect-2',
+                    episode_id='ep_p05_pg17_reconnect_2',
+                    view={'device_alias': 'ios-p05', 'view_id': 'v-p05', 'revision': 2},
+                    memory_epoch=live_ep_12,
+                ),
+                headers=auth_hdr(SUB_U),
+            )
+            assert r_12b.status_code == 200, r_12b.text
+            tid_12b = r_12b.json()['turn_id']
+            store.append_event(USER_U, tid_12b, 'verified_block', {'text': 'Part 1'})
+            store.append_event(USER_U, tid_12b, 'verified_block', {'text': 'Part 2'})
+            store.revoke_roots(USER_U, ('pg-p05-unrelated-root',), reason='memory_erasure', bump_epoch=True)
+            r_410_drift = client.get(
+                f'/v2/turns/{tid_12b}/events?after_seq=1',
+                headers=auth_hdr(SUB_U),
+            )
+            assert r_410_drift.status_code == 410, r_410_drift.text
+
+            # 12b. Returning user cold-start with memory_epoch=None gets authoritative epoch from bridge!
+            live_ep_after = store.read_memory_epoch(USER_U).epoch
+            assert isinstance(live_ep_after, int) and live_ep_after >= 1
+            r_cold_null = client.post(
+                '/v2/turns',
+                json=dict(
+                    base_body,
+                    request_id='req-p05-pg17-cold-null',
+                    episode_id='ep_p05_pg17_cold_null',
+                    view={'device_alias': 'ios-p05', 'view_id': 'v-p05-cold', 'revision': 1},
+                    memory_epoch=None,
+                ),
+                headers=auth_hdr(SUB_U),
+            )
+            assert r_cold_null.status_code == 200, r_cold_null.text
+            cold_json = r_cold_null.json()
+            assert cold_json['memory_epoch'] == live_ep_after, cold_json
+            # Idempotent replay also returns authoritative memory_epoch
+            r_cold_replay = client.post(
+                '/v2/turns',
+                json=dict(
+                    base_body,
+                    request_id='req-p05-pg17-cold-null',
+                    episode_id='ep_p05_pg17_cold_null',
+                    view={'device_alias': 'ios-p05', 'view_id': 'v-p05-cold', 'revision': 1},
+                    memory_epoch=None,
+                ),
+                headers=auth_hdr(SUB_U),
+            )
+            assert r_cold_replay.status_code == 200, r_cold_replay.text
+            assert r_cold_replay.json()['memory_epoch'] == live_ep_after
+
+            # 12c. Real PG17 single-item memory erasure via TripDerivedItemHook -> cj_v4_cleanup_erase_roots!
+            single_item_id = 'mem-p05-single-item-erase'
+            single_source_id = 'src-p05-single-item-erase'
+            single_item_uuid = coerce_v4_uuid(single_item_id)
+            single_source_uuid = coerce_v4_uuid(single_source_id)
+            secret_12c = 'SYNTHETIC_P05_SINGLE_ITEM_SECRET Rosewood #7788'
+
+            # Anchor both a v4 payload (via event) and a decision slot under single_item_id
+            r_12c = client.post(
+                '/v2/turns',
+                json=dict(
+                    base_body,
+                    request_id='req-p05-pg17-single-erase',
+                    episode_id='ep_p05_pg17_single_erase',
+                    view={'device_alias': 'ios-p05', 'view_id': 'v-p05-erase', 'revision': 1},
+                    memory_epoch=live_ep_after,
+                ),
+                headers=auth_hdr(SUB_U),
+            )
+            assert r_12c.status_code == 200, r_12c.text
+            tid_12c = r_12c.json()['turn_id']
+            store.append_event(
+                USER_U,
+                tid_12c,
+                'verified_block',
+                {'text': secret_12c},
+                item_root_ids=(single_item_id,),
+            )
+            list_p05_erase = uuid.uuid4()
+            store.put_decision_slots(
+                USER_U,
+                list_p05_erase,
+                [
+                    DecisionSlotInput(
+                        1,
+                        {'venue': 'Rosewood P05', 'item_ref': 'item_rosewood_p05'},
+                        [single_item_uuid],
+                        [],
+                        True,
+                    ),
+                    DecisionSlotInput(
+                        2,
+                        {'venue': 'Public Hotel P05', 'item_ref': 'item_public_p05'},
+                        [coerce_v4_uuid('public-unrelated-root-p05')],
+                        [],
+                        True,
+                    ),
+                ],
+            )
+
+            # Set up a real frozen cleanup operation + in_progress step for business/trip-authoritative as cj_local_cleanup
+            op_id_12c = 'op-p05-single-item-erase'
+            sub_digest_12c = _h(USER_U)
+            selection_12c = CleanupSelection(kind='memory', item_id=single_item_id, item_version=1, scope_epoch=live_ep_after)
+            plan_12c = {
+                'business/trip-authoritative': {
+                    'domain_scope': TRIP_U,
+                    'selection': selection_12c.to_dict(),
+                },
+            }
+            cleanup_store = CleanupStore(
+                lambda: psycopg.connect(**dict(config, user='cj_local_cleanup')),
+                sub_digest_12c,
+                lambda _stage: None,
+            )
+            cleanup_registry = cleanup_registry_freeze(
+                cleanup_encode(
+                    {
+                        'version': 'p05-trip-item',
+                        'stores': [
+                            {
+                                'id': 'business',
+                                'objects': [{'id': 'trip-authoritative', 'cleanup_protocol': 'CLEANUP@1.1'}],
+                            },
+                        ],
+                    },
+                ),
+                ('business/trip-authoritative',),
+                versions=('CLEANUP@1.1',),
+            )
+            hook_12c = MemoryTripItemHook(cleanup_store, USER_U)
+            coordinator_12c = CleanupCoordinator(
+                cleanup_store,
+                lambda: cleanup_registry,
+                {'business/trip-authoritative': hook_12c},
+            )
+            coordinator_12c.create(op_id_12c, cleanup_digest(b'p05-single-item'), 'memory', plan_12c)
+            req_12c = coordinator_12c.request(op_id_12c, 'business/trip-authoritative', TRIP_U, selection_12c)
+            cleanup_store.intent(req_12c)
+            assoc_12c = {
+                'selection': {'item_id': single_item_id},
+                'source_refs': [{'source_id': single_source_id}],
+            }
+            with cleanup_store.transaction(op_id_12c) as cur_12c:
+                cur_12c.execute(
+                    "SELECT set_config('cj.cleanup_scope', %s, true), set_config('cj.cleanup_purpose', 'memory', true)",
+                    (TRIP_U,),
+                )
+                hook_12c.erase(cur_12c, req_12c, assoc_12c)
+
+            # Verify in PG17: payload physically blanked, both roots revoked, slot 1 tombstoned, slot 2 kept at ordinal 2!
+            with owner() as conn:
+                revoked_rows = conn.execute(
+                    'SELECT root_id, reason FROM public.cj_v4_revoked_root WHERE scope = %s AND root_id = ANY(%s::uuid[])',
+                    (TRIP_U, [single_item_uuid, single_source_uuid]),
+                ).fetchall()
+                assert {row[0] for row in revoked_rows} == {single_item_uuid, single_source_uuid}, revoked_rows
+                assert all(row[1] == 'memory_erasure' for row in revoked_rows), revoked_rows
+
+                payload_rows = conn.execute(
+                    'SELECT payload_bytes, erased_at FROM public.cj_v4_payload_registry '
+                    'WHERE scope = %s AND item_root_ids && %s::uuid[]',
+                    (TRIP_U, [single_item_uuid]),
+                ).fetchall()
+                assert payload_rows, 'expected anchored v4 payload rows'
+                for p_bytes, erased_at in payload_rows:
+                    assert p_bytes is None, 'v4 payload_bytes MUST be physically blanked to NULL'
+                    assert erased_at is not None, 'v4 erased_at MUST be stamped'
+
+                slot_rows = conn.execute(
+                    'SELECT ordinal FROM public.cj_decision_slot '
+                    'WHERE scope = %s AND list_id = %s ORDER BY ordinal',
+                    (TRIP_U, list_p05_erase),
+                ).fetchall()
+                assert slot_rows == [(1,), (2,)], slot_rows
+
+            projected_slots_12c = store.list_decision_slots(USER_U, list_p05_erase)
+            assert [(s.ordinal, s.visible, s.tombstone, s.payload) for s in projected_slots_12c] == [
+                (1, False, True, None),
+                (2, True, False, {'venue': 'Public Hotel P05', 'item_ref': 'item_public_p05'}),
+            ], projected_slots_12c
+
+            snap_12c = client.get(f'/v2/turns/{tid_12c}/snapshot', headers=auth_hdr(SUB_U))
+            assert snap_12c.status_code == 200, snap_12c.text
+            assert secret_12c not in snap_12c.text
+            assert snap_12c.json()['events'][0]['tombstone'] is True
+            print('PASS 12: [P0-FIX-5 PG17] reconnect 410 drift/tombstone + cold-start epoch break + TripDerivedItemHook cj_v4_cleanup_erase_roots OK')
         finally:
             shared_pool.close()
             concurrent_pool.close()

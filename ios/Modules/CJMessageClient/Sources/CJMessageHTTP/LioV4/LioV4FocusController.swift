@@ -523,10 +523,31 @@ public final class LioV4FocusController {
         _ handle: LioV4MenuHandle,
         episodeId: String? = nil,
         journeyId: String? = nil,
-        cityDisplayName: String? = nil
+        cityDisplayName: String? = nil,
+        now: Date = Date()
     ) throws -> LioV4FocusFrame? {
+        // WS0-P0-4: fail closed on cross-account, revoked, incomplete, or expired late handles.
+        if let boundScope = boundAccountScope, handle.ownerAccountScope != boundScope {
+            return nil
+        }
+        guard handle.provenanceComplete,
+              handle.rootIDs.isDisjoint(with: deniedRoots),
+              now < handle.expiresAt else {
+            return nil
+        }
+        let targetJourneyId = journeyId ?? handle.journeyId ?? activeFrame?.journeyId
+        if let boundJourney = handle.journeyId, let targetJourneyId, boundJourney != targetJourneyId {
+            return nil
+        }
         guard let registered = menuHandles.registerRenderedHandle(handle) else { return nil }
-        let targetJourneyId = journeyId ?? registered.journeyId ?? activeFrame?.journeyId
+        guard menuHandles.activeHandle(
+            now: now,
+            accountScope: boundAccountScope ?? registered.ownerAccountScope,
+            journeyId: targetJourneyId,
+            deniedRoots: deniedRoots
+        ) != nil else {
+            return nil
+        }
         let targetEpisode = resolveEpisodeId(
             preferred: episodeId,
             mode: .inspect,
@@ -545,7 +566,24 @@ public final class LioV4FocusController {
             return trimmed
         }()
         let leg = try LioV4FocusLeg(legNo: 1, cityKey: registered.cityKey, displayName: safeCityName)
-        let existingList = activeFrame?.focusRefs.list ?? decisionLists.latestListId
+        let validatedLatestListId: String? = {
+            guard let candidateId = decisionLists.latestListId,
+                  let list = decisionLists.snapshot(listId: candidateId) else {
+                return nil
+            }
+            if let boundScope = boundAccountScope, list.ownerAccountScope != boundScope { return nil }
+            if let listJourney = list.journeyId, let targetJourneyId, listJourney != targetJourneyId { return nil }
+            guard now < list.expiresAt else { return nil }
+            let hasLiveSlot = list.slots.contains { slot in
+                !slot.tombstoned
+                    && slot.provenanceComplete
+                    && slot.itemRootIDs.isDisjoint(with: deniedRoots)
+                    && slot.rankRootIDs.isDisjoint(with: deniedRoots)
+            }
+            guard hasLiveSlot else { return nil }
+            return candidateId
+        }()
+        let existingList = activeFrame?.focusRefs.list ?? validatedLatestListId
         let refs = try LioV4FocusRefs(
             subject: registered.handleId,
             list: existingList

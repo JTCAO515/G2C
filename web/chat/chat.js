@@ -292,9 +292,15 @@ const focusBarUI = mountFocusBarUI({
       return;
     }
     if (choice?.venueId) {
+      const targetJourneyId = cur?.journeyId ?? null;
+      const nextEpisodeId = focusController.resolveEpisodeId({
+        preferredEpisodeId: cur?.episodeId ?? null,
+        mode: 'inspect',
+        journeyId: targetJourneyId,
+      });
       focusController.transitionFocus({
-        episodeId: cur?.episodeId || 'ep-clarified',
-        journeyId: cur?.journeyId || null,
+        episodeId: nextEpisodeId,
+        journeyId: targetJourneyId,
         mode: 'inspect',
         legs: cur?.legs || [],
         focusRefs: { selection: choice.venueId },

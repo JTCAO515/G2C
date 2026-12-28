@@ -216,6 +216,303 @@ final class LioSavePhraseActionCache {
         cachedAction = resolved
         return resolved
     }
+
+    func reset() {
+        cachedKey = nil
+        cachedAction = nil
+    }
+}
+
+/// Weak reference box decoupling `LioHome` (owner of `@State retainedHolders`) from `LioHomeBody`
+/// so closures installed on `LioHomeStableEnv` / `LioTurnActionRouter` NEVER strongly retain
+/// `LioHomeStableEnv` or `LioMotionPortraitController` (eliminating all 36+ retain cycles).
+final class LioWeakRef<T: AnyObject> {
+    weak var value: T?
+
+    init(_ value: T) {
+        self.value = value
+    }
+}
+
+/// Request payload for presenting an R12-sanitized `LioDriverSign` from `AnswerBlock.v2` actions.
+struct LioDriverSignRequest: Identifiable, Equatable, Sendable {
+    let id = UUID()
+    let nameZH: String
+    let nameEN: String?
+    let addressZH: String?
+    let requestZH: String?
+}
+
+/// Dynamic main-actor turn action router owned by `LioHomeStableEnv` and refreshed on every
+/// `LioHomeBody.body` pass. Ensures skipped `Equatable` `LioTurnRow` instances always invoke live
+/// `LioHomeBody` state (`tripHomePlans`, `tripPlan`, `memoryActions`, `session`, etc.) instead of
+/// frozen struct copies or expired clients.
+@MainActor
+final class LioTurnActionRouter {
+    #if os(iOS)
+    var scrollProxy: ScrollViewProxy?
+    var onRemoveEntrance: ((Data, LioEntranceKey.Part) -> Void)?
+    var onFeedbackControl: ((LioTurn) -> LioAnswerFooter.Feedback?)?
+    #endif
+    var onResend: ((Data) -> Void)?
+    var onOpenPlan: ((LioPlanSummary, Data?) -> Void)?
+    var onFirstText: ((Data, ObjectIdentifier) -> Void)?
+    var onBodyComplete: ((Data, ObjectIdentifier) -> Void)?
+    var onStreamingLayout: ((Data, ObjectIdentifier) -> Void)?
+    var onOpenCard: ((LioRoute) -> Void)?
+    var onOpenMemoryNotePage: (() -> Void)?
+    var onOpenFollowup: ((LioTimelineWire.Followup) -> Void)?
+    var onAskChip: ((LioTimelineWire.Chip) -> Void)?
+    var onResumePausedReads: (() -> Void)?
+    var onFooterAppear: ((LioTurn) -> Void)?
+    var onAnswerMemoryQuestion: ((Bool) -> Void)?
+    var onChooseMemory: ((LioMemoryWire.Choice, LioMemoryWire.Tag, Data) -> Void)?
+    var onMarkMemoryTagSeen: ((LioMemoryWire.Tag, ObjectIdentifier) -> Void)?
+    var onDismissMemoryFeedback: ((LioMemoryWire.Tag) -> Void)?
+    var onCardShown: ((Data, ObjectIdentifier) -> Void)?
+    var onOpenItinerary: ((LioItinerary) -> Void)?
+    var onOpenTripsTab: (() -> Void)?
+    var onUndoItinerary: ((LioTripCard) -> Void)?
+    var onUpdateQuestionDraft: ((Data, ObjectIdentifier, LioQuestionDraft) -> Void)?
+    var onEditExplorationProfile: ((Data, ObjectIdentifier, LioExplorationPresentation.ProfileEntry) -> Void)?
+    var onSendExplorationText: ((Data, ObjectIdentifier, String) -> Void)?
+    var onExplorationDisplayChange: ((LioTurn, ObjectIdentifier, LioExplorationDisplay) -> Void)?
+    var onExplorationStatusChange: ((LioTurn, ObjectIdentifier, LioExplorationPresentation) -> Void)?
+    var onIndicatorStart: ((Data) -> Date)?
+    var onMarkIndicatorVisible: ((Data) -> Void)?
+    var onRetryReadFailure: ((Bool) -> Void)?
+    var onShowProblemNotes: (() -> Void)?
+    var onAskAgainDraft: ((String) -> Void)?
+    var onAskAgainUnfinished: ((Data) -> Void)?
+    // AnswerBlock.v2 7-route interactive actions (WS3-P1-1)
+    var onOpenDriverSign: ((LioDriverSignRequest) -> Void)?
+    var onOpenPlacePage: ((String) -> Void)?
+    var onOpenESIMStore: (() -> Void)?
+    var onOpenVerifiedSource: ((URL, String) -> Void)?
+    var onPrefillDraft: ((String) -> Void)?
+    var onWishlistPlaceAdded: ((LioPlace, LioPlaceTripAdd) -> Void)?
+    var onFeatureUnavailable: (() -> Void)?
+
+    func tearDown() {
+        #if os(iOS)
+        scrollProxy = nil
+        onRemoveEntrance = nil
+        onFeedbackControl = nil
+        #endif
+        onResend = nil
+        onOpenPlan = nil
+        onFirstText = nil
+        onBodyComplete = nil
+        onStreamingLayout = nil
+        onOpenCard = nil
+        onOpenMemoryNotePage = nil
+        onOpenFollowup = nil
+        onAskChip = nil
+        onResumePausedReads = nil
+        onFooterAppear = nil
+        onAnswerMemoryQuestion = nil
+        onChooseMemory = nil
+        onMarkMemoryTagSeen = nil
+        onDismissMemoryFeedback = nil
+        onCardShown = nil
+        onOpenItinerary = nil
+        onOpenTripsTab = nil
+        onUndoItinerary = nil
+        onUpdateQuestionDraft = nil
+        onEditExplorationProfile = nil
+        onSendExplorationText = nil
+        onExplorationDisplayChange = nil
+        onExplorationStatusChange = nil
+        onIndicatorStart = nil
+        onMarkIndicatorVisible = nil
+        onRetryReadFailure = nil
+        onShowProblemNotes = nil
+        onAskAgainDraft = nil
+        onAskAgainUnfinished = nil
+        onOpenDriverSign = nil
+        onOpenPlacePage = nil
+        onOpenESIMStore = nil
+        onOpenVerifiedSource = nil
+        onPrefillDraft = nil
+        onWishlistPlaceAdded = nil
+        onFeatureUnavailable = nil
+    }
+}
+
+/// Session-stable environment/action bridge owned by `LioHome` via `LioHomeRetainedHolders`
+/// (deliberately NOT `@Observable`). Preserves stable `UUID` identities and closure/service references
+/// across renders while holding ZERO strong back-reference cycle to `LioHomeBody`.
+@MainActor
+final class LioHomeStableEnv {
+    let attachComposerChipID = UUID()
+    let turnRouter = LioTurnActionRouter()
+    private let savePhraseCache = LioSavePhraseActionCache()
+
+    var onAttachChip: (@MainActor (LioComposerContextChip) -> Void)?
+    var onAskDraft: (@MainActor (String) -> Void)?
+    var onPrefillTripDraft: (@MainActor (String) -> Void)?
+    var onCheckToolsSession: @MainActor () -> Bool = { false }
+    var onCheckSessionValid: @MainActor () -> Bool = { false }
+    var onAddPlaceFromTools: (@MainActor (LioPlace) -> Bool)?
+    var onAddPlaceFromChat: (@MainActor @Sendable (LioPlace) -> LioPlaceTripAdd)?
+    var onTripSuggestionTools: (@MainActor () -> Set<LioTool>)?
+    var onAdjustTravelProfilePlans: (@MainActor @Sendable ([LioPlanSummary]) -> [LioPlanSummary])?
+
+    #if os(iOS)
+    private(set) lazy var attachComposerChip: LioAttachContextChipAction = LioAttachContextChipAction(id: attachComposerChipID) { [weak self] chip in
+        self?.onAttachChip?(chip)
+    }
+    #endif
+    private(set) lazy var askDraft: @MainActor (String) -> Void = { [weak self] prefix in
+        self?.onAskDraft?(prefix)
+    }
+    private(set) lazy var prefillTripDraft: @MainActor (String) -> Void = { [weak self] prefix in
+        self?.onPrefillTripDraft?(prefix)
+    }
+    private(set) lazy var isToolsSessionCurrent: @MainActor () -> Bool = { [weak self] in
+        self?.onCheckToolsSession() ?? false
+    }
+    private(set) lazy var toolsPlaceAdder: @MainActor (LioPlace) -> Bool = { [weak self] place in
+        self?.onAddPlaceFromTools?(place) ?? false
+    }
+    private(set) lazy var chatPlaceAdder: @MainActor @Sendable (LioPlace) -> LioPlaceTripAdd = { [weak self] place in
+        self?.onAddPlaceFromChat?(place) ?? .failed
+    }
+    private(set) lazy var tripSuggestionTools: @MainActor () -> Set<LioTool> = { [weak self] in
+        self?.onTripSuggestionTools?() ?? []
+    }
+    private(set) lazy var travelProfilePlanAdjustment: LioTravelProfileSource.PlanAdjustment = { [weak self] local in
+        self?.onAdjustTravelProfilePlans?(local) ?? local
+    }
+
+    func savePhrase(
+        featureEnabled: Bool,
+        messageDirectory: URL?,
+        hostHandler: LioSavePhraseAction?
+    ) -> LioSavePhraseAction? {
+        savePhraseCache.action(
+            featureEnabled: featureEnabled,
+            messageDirectory: messageDirectory,
+            hostHandler: hostHandler,
+            isSessionValid: { [weak self] in self?.onCheckSessionValid() ?? false }
+        )
+    }
+
+    #if os(iOS)
+    private struct MyCardsKey: Equatable {
+        let available: Bool
+        let ownerKey: String?
+        let roadbookDirectory: URL?
+        let currentCity: String?
+    }
+    private var cachedMyCardsKey: MyCardsKey?
+    private var cachedMyCards: LioMyCardsSources?
+
+    private struct NearbyKey: Equatable {
+        let hasRelay: Bool
+        let sessionRevision: UUID?
+        let consentID: ObjectIdentifier?
+    }
+    private var cachedNearbyKey: NearbyKey?
+    private var cachedNearby: LioNearbyService?
+
+    private struct MetroKey: Equatable {
+        let hasRelay: Bool
+        let sessionRevision: UUID?
+    }
+    private var cachedMetroKey: MetroKey?
+    private var cachedMetro: LioMetroNearbyService?
+
+    private struct HotelKey: Equatable {
+        let hasRelay: Bool
+        let sessionRevision: UUID?
+    }
+    private var cachedHotelKey: HotelKey?
+    private var cachedHotelFinder: LioHotelFinder?
+
+    private struct RoadbookKey: Equatable {
+        let allowsAI: Bool
+        let hasRelay: Bool
+        let sessionRevision: UUID?
+    }
+    private var cachedRoadbookKey: RoadbookKey?
+    private var cachedRoadbook: LioRoadbookEnricherBox?
+
+    private var cachedTaxiKey: LioTaxiEntryCacheKey?
+    private var cachedTaxi: LioTaxiEntry?
+    #endif
+
+    /// Releases every callback, service cache, and turn-router closure on view teardown/sign-out.
+    func tearDown() {
+        onAttachChip = nil
+        onAskDraft = nil
+        onPrefillTripDraft = nil
+        onCheckToolsSession = { false }
+        onCheckSessionValid = { false }
+        onAddPlaceFromTools = nil
+        onAddPlaceFromChat = nil
+        onTripSuggestionTools = nil
+        onAdjustTravelProfilePlans = nil
+        savePhraseCache.reset()
+        turnRouter.tearDown()
+        #if os(iOS)
+        cachedMyCardsKey = nil
+        cachedMyCards = nil
+        cachedNearbyKey = nil
+        cachedNearby = nil
+        cachedMetroKey = nil
+        cachedMetro = nil
+        cachedHotelKey = nil
+        cachedHotelFinder = nil
+        cachedRoadbookKey = nil
+        cachedRoadbook = nil
+        cachedTaxiKey = nil
+        cachedTaxi = nil
+        #endif
+    }
+}
+
+/// Top-level lifetime owner held exclusively by outer `LioHome` via `@State`.
+/// Hands ONLY weak references (`stableEnvRef`, `motionPortraitRef`) to `LioHomeBody` so no closure
+/// inside `LioHomeStableEnv` or `LioTurnActionRouter` can form a retain cycle back to itself or to
+/// `LioMotionPortraitController` / `LioConversation`.
+@MainActor
+final class LioHomeRetainedHolders {
+    nonisolated let stableEnv: LioHomeStableEnv
+    nonisolated let motionPortraitController: LioMotionPortraitController
+    let stableEnvRef: LioWeakRef<LioHomeStableEnv>
+    let motionPortraitRef: LioWeakRef<LioMotionPortraitController>
+
+    init(
+        stableEnv: LioHomeStableEnv = LioHomeStableEnv(),
+        motionPortraitController: LioMotionPortraitController = LioMotionPortraitController()
+    ) {
+        self.stableEnv = stableEnv
+        self.motionPortraitController = motionPortraitController
+        self.stableEnvRef = LioWeakRef(stableEnv)
+        self.motionPortraitRef = LioWeakRef(motionPortraitController)
+    }
+
+    func tearDown() {
+        stableEnv.tearDown()
+        motionPortraitController.release()
+    }
+
+    deinit {
+        nonisolated(unsafe) let env = stableEnv
+        nonisolated(unsafe) let portrait = motionPortraitController
+        if Thread.isMainThread {
+            MainActor.assumeIsolated {
+                env.tearDown()
+                portrait.release()
+            }
+        } else {
+            Task { @MainActor in
+                env.tearDown()
+                portrait.release()
+            }
+        }
+    }
 }
 
 /// One selection feeds the trip home, canvas, roadbooks and Tools. The account lease
@@ -353,112 +650,8 @@ private final class LioBackgroundPositionFlushGuard {
     }
 }
 
-/// Dynamic main-actor turn action router owned by `LioHomeStableEnv` and refreshed on every
-/// `LioHome.body` pass. Ensures skipped `Equatable` `LioTurnRow` instances always invoke live
-/// `LioHome` state (`tripHomePlans`, `tripPlan`, `memoryActions`, `session`, etc.) instead of
-/// frozen struct copies or expired clients.
-@MainActor
-private final class LioTurnActionRouter {
-    var scrollProxy: ScrollViewProxy?
-    var onResend: ((Data) -> Void)?
-    var onRemoveEntrance: ((Data, LioEntranceKey.Part) -> Void)?
-    var onOpenPlan: ((LioPlanSummary, Data?) -> Void)?
-    var onFirstText: ((Data, ObjectIdentifier) -> Void)?
-    var onBodyComplete: ((Data, ObjectIdentifier) -> Void)?
-    var onStreamingLayout: ((Data, ObjectIdentifier) -> Void)?
-    var onOpenCard: ((LioRoute) -> Void)?
-    var onOpenMemoryNotePage: (() -> Void)?
-    var onOpenFollowup: ((LioTimelineWire.Followup) -> Void)?
-    var onAskChip: ((LioTimelineWire.Chip) -> Void)?
-    var onResumePausedReads: (() -> Void)?
-    var onFeedbackControl: ((LioTurn) -> LioAnswerFooter.Feedback?)?
-    var onFooterAppear: ((LioTurn) -> Void)?
-    var onAnswerMemoryQuestion: ((Bool) -> Void)?
-    var onChooseMemory: ((LioMemoryWire.Choice, LioMemoryWire.Tag, Data) -> Void)?
-    var onMarkMemoryTagSeen: ((LioMemoryWire.Tag, ObjectIdentifier) -> Void)?
-    var onDismissMemoryFeedback: ((LioMemoryWire.Tag) -> Void)?
-    var onCardShown: ((Data, ObjectIdentifier) -> Void)?
-    var onOpenItinerary: ((LioItinerary) -> Void)?
-    var onUndoItinerary: ((LioTripCard) -> Void)?
-    var onUpdateQuestionDraft: ((Data, ObjectIdentifier, LioQuestionDraft) -> Void)?
-    var onEditExplorationProfile: ((Data, ObjectIdentifier, LioExplorationPresentation.ProfileEntry) -> Void)?
-    var onSendExplorationText: ((Data, ObjectIdentifier, String) -> Void)?
-    var onExplorationDisplayChange: ((LioTurn, ObjectIdentifier, LioExplorationDisplay) -> Void)?
-    var onExplorationStatusChange: ((LioTurn, ObjectIdentifier, LioExplorationPresentation) -> Void)?
-    var onIndicatorStart: ((Data) -> Date)?
-    var onMarkIndicatorVisible: ((Data) -> Void)?
-    var onRetryReadFailure: ((Bool) -> Void)?
-    var onShowProblemNotes: (() -> Void)?
-    var onAskAgainDraft: ((String) -> Void)?
-    var onAskAgainUnfinished: ((Data) -> Void)?
-}
-
-/// Session-stable environment/action bridge owned by `LioHome` via `@State` (deliberately NOT `@Observable`).
-/// Preserves stable `UUID` identities and closure/service references across renders so child tabs
-/// and views do not invalidate when unrelated chat state updates.
-@MainActor
-private final class LioHomeStableEnv {
-    let attachComposerChipID = UUID()
-    let turnRouter = LioTurnActionRouter()
-    private let savePhraseCache = LioSavePhraseActionCache()
-
-    var onAttachChip: (@MainActor (LioComposerContextChip) -> Void)?
-    var onAskDraft: (@MainActor (String) -> Void)?
-    var onPrefillTripDraft: (@MainActor (String) -> Void)?
-    var onCheckToolsSession: @MainActor () -> Bool = { true }
-    var onCheckSessionValid: @MainActor () -> Bool = { true }
-    var onAddPlaceFromTools: (@MainActor (LioPlace) -> Bool)?
-    var onAddPlaceFromChat: (@MainActor @Sendable (LioPlace) -> LioPlaceTripAdd)?
-    var onTripSuggestionTools: (@MainActor () -> Set<LioTool>)?
-    var onAdjustTravelProfilePlans: (@MainActor @Sendable ([LioPlanSummary]) -> [LioPlanSummary])?
-
-    private(set) lazy var attachComposerChip: LioAttachContextChipAction = LioAttachContextChipAction(id: attachComposerChipID) { [weak self] chip in
-        self?.onAttachChip?(chip)
-    }
-    private(set) lazy var askDraft: @MainActor (String) -> Void = { [weak self] prefix in
-        self?.onAskDraft?(prefix)
-    }
-    private(set) lazy var prefillTripDraft: @MainActor (String) -> Void = { [weak self] prefix in
-        self?.onPrefillTripDraft?(prefix)
-    }
-    private(set) lazy var isToolsSessionCurrent: @MainActor () -> Bool = { [weak self] in
-        self?.onCheckToolsSession() ?? false
-    }
-    private(set) lazy var toolsPlaceAdder: @MainActor (LioPlace) -> Bool = { [weak self] place in
-        self?.onAddPlaceFromTools?(place) ?? false
-    }
-    private(set) lazy var chatPlaceAdder: @MainActor @Sendable (LioPlace) -> LioPlaceTripAdd = { [weak self] place in
-        self?.onAddPlaceFromChat?(place) ?? .failed
-    }
-    private(set) lazy var tripSuggestionTools: @MainActor () -> Set<LioTool> = { [weak self] in
-        self?.onTripSuggestionTools?() ?? []
-    }
-    private(set) lazy var travelProfilePlanAdjustment: LioTravelProfileSource.PlanAdjustment = { [weak self] local in
-        self?.onAdjustTravelProfilePlans?(local) ?? local
-    }
-
-    func savePhrase(
-        featureEnabled: Bool,
-        messageDirectory: URL?,
-        hostHandler: LioSavePhraseAction?
-    ) -> LioSavePhraseAction? {
-        savePhraseCache.action(
-            featureEnabled: featureEnabled,
-            messageDirectory: messageDirectory,
-            hostHandler: hostHandler,
-            isSessionValid: { [weak self] in self?.onCheckSessionValid() ?? false }
-        )
-    }
-
-    private struct MyCardsKey: Equatable {
-        let available: Bool
-        let ownerKey: String?
-        let roadbookDirectory: URL?
-        let currentCity: String?
-    }
-    private var cachedMyCardsKey: MyCardsKey?
-    private var cachedMyCards: LioMyCardsSources?
-
+/// Session-stable iOS relay & service caches on `LioHomeStableEnv`.
+extension LioHomeStableEnv {
     func myCardsSources(
         available: Bool,
         ownerKey: String?,
@@ -483,14 +676,6 @@ private final class LioHomeStableEnv {
         cachedMyCards = resolved
         return resolved
     }
-
-    private struct NearbyKey: Equatable {
-        let hasRelay: Bool
-        let sessionRevision: UUID?
-        let consentID: ObjectIdentifier?
-    }
-    private var cachedNearbyKey: NearbyKey?
-    private var cachedNearby: LioNearbyService?
 
     func nearbyService(
         relay: LioNearbyRelayClient?,
@@ -526,13 +711,6 @@ private final class LioHomeStableEnv {
         return value
     }
 
-    private struct MetroKey: Equatable {
-        let hasRelay: Bool
-        let sessionRevision: UUID?
-    }
-    private var cachedMetroKey: MetroKey?
-    private var cachedMetro: LioMetroNearbyService?
-
     func metroNearby(relay: LioNearbyRelayClient?, sessionRevision: UUID?) -> LioMetroNearbyService? {
         let canCache = relay == nil || sessionRevision != nil
         let key = MetroKey(hasRelay: relay != nil, sessionRevision: sessionRevision)
@@ -557,13 +735,6 @@ private final class LioHomeStableEnv {
         return value
     }
 
-    private struct HotelKey: Equatable {
-        let hasRelay: Bool
-        let sessionRevision: UUID?
-    }
-    private var cachedHotelKey: HotelKey?
-    private var cachedHotelFinder: LioHotelFinder?
-
     func hotelFinder(relay: LioHotelRelayClient?, sessionRevision: UUID?) -> LioHotelFinder? {
         let canCache = relay == nil || sessionRevision != nil
         let key = HotelKey(hasRelay: relay != nil, sessionRevision: sessionRevision)
@@ -578,14 +749,6 @@ private final class LioHomeStableEnv {
         }
         return value
     }
-
-    private struct RoadbookKey: Equatable {
-        let allowsAI: Bool
-        let hasRelay: Bool
-        let sessionRevision: UUID?
-    }
-    private var cachedRoadbookKey: RoadbookKey?
-    private var cachedRoadbook: LioRoadbookEnricherBox?
 
     func roadbookEnricher(allowsAI: Bool, relay: LioRoadbookRelayClient?, sessionRevision: UUID?) -> LioRoadbookEnricherBox? {
         let activeRelay = allowsAI ? relay : nil
@@ -602,9 +765,6 @@ private final class LioHomeStableEnv {
         }
         return value
     }
-
-    private var cachedTaxiKey: LioTaxiEntryCacheKey?
-    private var cachedTaxi: LioTaxiEntry?
 
     func taxiEntry(
         relay: LioTaxiRelayClient?,
@@ -700,7 +860,145 @@ private final class LioHomeStableEnv {
     }
 }
 
+private struct LioHomeConfiguration<MenuContent: View> {
+    let language: LioLanguage
+    let isDemo: Bool
+    let showsTools: Bool
+    let toolsHistory: LioTranslationHistory?
+    let toolsDraftStorage: LocalSupportDraftStorage?
+    let toolsRelay: LioRelayTranslationClient?
+    let currencyRelay: LioCurrencyRelayClient?
+    let transportRelay: LioTransportRelayClient?
+    let taxiRelay: LioTaxiRelayClient?
+    let nearbyRelay: LioNearbyRelayClient?
+    let hotelRelay: LioHotelRelayClient?
+    let taxiRecentDirectory: URL?
+    let savedPlansStore: LioSavedPlans?
+    let roadbookDirectory: URL?
+    let roadbookRelay: LioRoadbookRelayClient?
+    let menuService: LioMenuService?
+    let tripHomeStore: LioTripHomeStore?
+    let messageDirectory: URL?
+    let toolsSessionIsCurrent: @MainActor () -> Bool
+    let reconnect: (@MainActor () -> Void)?
+    let session: LioSessionAvailability?
+    let runtimeService: LioService
+    let runtimeTripHistory: LioTripHistoryClient?
+    let menu: MenuContent
+    let chatLibrary: LioChatLibrary?
+    let tripLibrary: LioTripLibrary?
+    let memoryActions: LioMemoryActionsClient?
+    let memoryConsent: LioMemoryConsentClient?
+    let chatReviewClient: LioChatReviewConsentClient?
+    let journeyClient: LioJourneyClient?
+    let reminderClient: LioTripReminderClient?
+    let savedMemory: AnyView?
+    let recordedMap: (@MainActor (StructuredTripDocument) -> AnyView)?
+    let answerFeedback: (any LioAnswerFeedbackSending)?
+    let leaveToSignIn: (@MainActor () -> Void)?
+    let chatTripPlaces: LioChatTripPlaces?
+}
+
+/// Thin outer owner for `LioHomeRetainedHolders` (`LioHomeStableEnv` + `LioMotionPortraitController`).
+/// Passes ONLY weak references (`LioWeakRef`) into `LioHomeBody` so none of the 36+ closures installed on
+/// `stableEnv` or `stableEnv.turnRouter` can form a retain cycle back to `stableEnv`, `conversation`,
+/// or `motionPortraitController` across sign-out / account switches.
 public struct LioHome<MenuContent: View>: View {
+    private let config: LioHomeConfiguration<MenuContent>
+    @State private var retainedHolders = LioHomeRetainedHolders()
+
+    public init(language: LioLanguage, service: LioService, isDemo: Bool, chatLibrary: LioChatLibrary? = nil,
+                tripLibrary: LioTripLibrary? = nil,
+                tripHistory: LioTripHistoryClient? = nil,
+                memoryActions: LioMemoryActionsClient? = nil,
+                memoryConsent: LioMemoryConsentClient? = nil,
+                chatReviewConsent: LioChatReviewConsentClient? = nil,
+                savedMemory: AnyView? = nil,
+                recordedMap: (@MainActor (StructuredTripDocument) -> AnyView)? = nil,
+                session: LioSessionAvailability? = nil,
+                reconnect: (@MainActor () -> Void)? = nil, showsTools: Bool = false,
+                toolsHistory: LioTranslationHistory? = nil, toolsRelay: LioRelayTranslationClient? = nil,
+                currencyRelay: LioCurrencyRelayClient? = nil, taxiRelay: LioTaxiRelayClient? = nil,
+                nearbyRelay: LioNearbyRelayClient? = nil,
+                hotelRelay: LioHotelRelayClient? = nil,
+                transportRelay: LioTransportRelayClient? = nil,
+                taxiRecentDirectory: URL? = nil,
+                savedPlans: LioSavedPlans? = nil,
+                roadbookDirectory: URL? = nil,
+                roadbookRelay: LioRoadbookRelayClient? = nil,
+                menuRelay: LioMenuRelayClient? = nil,
+                journeyClient: LioJourneyClient? = nil,
+                reminderClient: LioTripReminderClient? = nil,
+                tripHomeStore: LioTripHomeStore? = nil,
+                messageDirectory: URL? = nil,
+                toolsDraftStorage: LocalSupportDraftStorage? = nil,
+                toolsSessionIsCurrent: @escaping @MainActor () -> Bool = { true },
+                answerFeedback: (any LioAnswerFeedbackSending)? = nil,
+                leaveToSignIn: (@MainActor () -> Void)? = nil,
+                chatTripPlaces: LioChatTripPlaces? = nil,
+                @ViewBuilder menu: () -> MenuContent) {
+        var plans = savedPlans
+        #if DEBUG
+        // Acceptance and previews keep saved plans in their own folder; a signed-in build uses the account's.
+        if plans == nil, ProcessInfo.processInfo.arguments.contains("--lio-home-plan-acceptance") {
+            // One folder per launch, so a run that stopped early never starts the next one as saved.
+            plans = LioSavedPlans(directory: FileManager.default.temporaryDirectory
+                .appendingPathComponent("LioSavedPlansPreview-\(ProcessInfo.processInfo.processIdentifier)", isDirectory: true),
+                                  isCurrent: { true })
+        }
+        #endif
+        self.config = LioHomeConfiguration(
+            language: language,
+            isDemo: isDemo,
+            showsTools: showsTools,
+            toolsHistory: toolsHistory,
+            toolsDraftStorage: toolsDraftStorage,
+            toolsRelay: toolsRelay,
+            currencyRelay: currencyRelay,
+            transportRelay: transportRelay,
+            taxiRelay: taxiRelay,
+            nearbyRelay: nearbyRelay,
+            hotelRelay: hotelRelay,
+            taxiRecentDirectory: taxiRecentDirectory,
+            savedPlansStore: plans,
+            roadbookDirectory: roadbookDirectory,
+            roadbookRelay: roadbookRelay,
+            menuService: LioMenuService.fromBuild(relay: menuRelay.map(LioMenuService.relay)),
+            tripHomeStore: tripHomeStore,
+            messageDirectory: messageDirectory,
+            toolsSessionIsCurrent: toolsSessionIsCurrent,
+            reconnect: reconnect,
+            session: session,
+            runtimeService: service,
+            runtimeTripHistory: tripHistory,
+            menu: menu(),
+            chatLibrary: chatLibrary,
+            tripLibrary: tripLibrary,
+            memoryActions: memoryActions,
+            memoryConsent: memoryConsent,
+            chatReviewClient: chatReviewConsent,
+            journeyClient: journeyClient,
+            reminderClient: reminderClient,
+            savedMemory: savedMemory,
+            recordedMap: recordedMap,
+            answerFeedback: LioAnswerFeedbackFeature.enabledInBuild ? answerFeedback : nil,
+            leaveToSignIn: leaveToSignIn,
+            chatTripPlaces: chatTripPlaces?.enabled == true ? chatTripPlaces : nil
+        )
+    }
+
+    public var body: some View {
+        LioHomeBody(
+            config: config,
+            stableEnvRef: retainedHolders.stableEnvRef,
+            motionPortraitRef: retainedHolders.motionPortraitRef
+        )
+    }
+}
+
+private struct LioHomeBody<MenuContent: View>: View {
+    private let stableEnvRef: LioWeakRef<LioHomeStableEnv>
+    private let motionPortraitRef: LioWeakRef<LioMotionPortraitController>
     private let language: LioLanguage
     private let isDemo: Bool
     private let showsTools: Bool
@@ -767,7 +1065,6 @@ public struct LioHome<MenuContent: View>: View {
     @State private var showsProblemNotes = false
     @State private var showsEmergencySupport = false
     @State private var composerState: LioComposerDraftState
-    @State private var stableEnv = LioHomeStableEnv()
     @State private var replyMarkdownBlockCache = LioReplyMarkdownBlockCache()
     @State private var contextChipStore = LioComposerContextChipStore()
     @State private var focusController = LioV4FocusController()
@@ -816,6 +1113,19 @@ public struct LioHome<MenuContent: View>: View {
     @State private var showsPendingFeedback = false
     @State private var recoveringFeedback = false
     @State private var feedbackRecoveryResult: LioAnswerFeedbackOutcome?
+    // AnswerBlock.v2 7-route interactive sheet states (WS3-P1-1)
+    private struct AnswerV2PlacePageItem: Identifiable { let id: String }
+    private struct AnswerV2PendingSource: Identifiable {
+        let id = UUID()
+        let url: URL
+        let title: String
+        let host: String
+    }
+    @State private var answerV2DriverSign: LioDriverSignRequest?
+    @State private var answerV2PlacePage: AnswerV2PlacePageItem?
+    @State private var showsAnswerV2ESIMStore = false
+    @State private var pendingAnswerV2Source: AnswerV2PendingSource?
+    @State private var answerV2SafariDestination: LioSafariDestination?
 
     private struct FeedbackRefresh: Equatable {
         let host: ObjectIdentifier?
@@ -855,7 +1165,6 @@ public struct LioHome<MenuContent: View>: View {
     @State private var seenMemoryTags: Set<LioMemoryWire.Tag> = []
     @State private var savedCelebrations = 0
     @State private var timing = LioTimingLog(persistAsynchronously: true)
-    @State private var motionPortraitController = LioMotionPortraitController()
     private struct Observation: Equatable {
         let active: Bool
         let request: Int
@@ -906,82 +1215,51 @@ public struct LioHome<MenuContent: View>: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.colorScheme) private var colorScheme
 
-    public init(language: LioLanguage, service: LioService, isDemo: Bool, chatLibrary: LioChatLibrary? = nil,
-                tripLibrary: LioTripLibrary? = nil,
-                tripHistory: LioTripHistoryClient? = nil,
-                memoryActions: LioMemoryActionsClient? = nil,
-                memoryConsent: LioMemoryConsentClient? = nil,
-                chatReviewConsent: LioChatReviewConsentClient? = nil,
-                savedMemory: AnyView? = nil,
-                recordedMap: (@MainActor (StructuredTripDocument) -> AnyView)? = nil,
-                session: LioSessionAvailability? = nil,
-                reconnect: (@MainActor () -> Void)? = nil, showsTools: Bool = false,
-                toolsHistory: LioTranslationHistory? = nil, toolsRelay: LioRelayTranslationClient? = nil,
-                currencyRelay: LioCurrencyRelayClient? = nil, taxiRelay: LioTaxiRelayClient? = nil,
-                nearbyRelay: LioNearbyRelayClient? = nil,
-                hotelRelay: LioHotelRelayClient? = nil,
-                transportRelay: LioTransportRelayClient? = nil,
-                taxiRecentDirectory: URL? = nil,
-                savedPlans: LioSavedPlans? = nil,
-                roadbookDirectory: URL? = nil,
-                roadbookRelay: LioRoadbookRelayClient? = nil,
-                menuRelay: LioMenuRelayClient? = nil,
-                journeyClient: LioJourneyClient? = nil,
-                reminderClient: LioTripReminderClient? = nil,
-                tripHomeStore: LioTripHomeStore? = nil,
-                messageDirectory: URL? = nil,
-                toolsDraftStorage: LocalSupportDraftStorage? = nil,
-                toolsSessionIsCurrent: @escaping @MainActor () -> Bool = { true },
-                answerFeedback: (any LioAnswerFeedbackSending)? = nil,
-                leaveToSignIn: (@MainActor () -> Void)? = nil,
-                chatTripPlaces: LioChatTripPlaces? = nil,
-                @ViewBuilder menu: () -> MenuContent) {
-        self.language = language
-        self.leaveToSignIn = leaveToSignIn
-        self.isDemo = isDemo
-        self.showsTools = showsTools
-        self.toolsHistory = toolsHistory
-        self.toolsDraftStorage = toolsDraftStorage
-        self.toolsRelay = toolsRelay
-        self.currencyRelay = currencyRelay
-        self.taxiRelay = taxiRelay
-        self.nearbyRelay = nearbyRelay
-        self.hotelRelay = hotelRelay
-        self.transportRelay = transportRelay
-        self.taxiRecentDirectory = taxiRecentDirectory
-        var plans = savedPlans
-        #if DEBUG
-        // Acceptance and previews keep saved plans in their own folder; a signed-in build uses the account's.
-        if plans == nil, ProcessInfo.processInfo.arguments.contains("--lio-home-plan-acceptance") {
-            // One folder per launch, so a run that stopped early never starts the next one as saved.
-            plans = LioSavedPlans(directory: FileManager.default.temporaryDirectory
-                .appendingPathComponent("LioSavedPlansPreview-\(ProcessInfo.processInfo.processIdentifier)", isDirectory: true),
-                                  isCurrent: { true })
-        }
-        #endif
-        savedPlansStore = plans
-        self.roadbookDirectory = roadbookDirectory
-        self.roadbookRelay = roadbookRelay
-        self.menuService = LioMenuService.fromBuild(relay: menuRelay.map(LioMenuService.relay))
-        self.tripHomeStore = tripHomeStore
-        self.messageDirectory = messageDirectory
-        self.journeyClient = journeyClient
-        self.reminderClient = reminderClient
+    init(
+        config: LioHomeConfiguration<MenuContent>,
+        stableEnvRef: LioWeakRef<LioHomeStableEnv>,
+        motionPortraitRef: LioWeakRef<LioMotionPortraitController>
+    ) {
+        self.stableEnvRef = stableEnvRef
+        self.motionPortraitRef = motionPortraitRef
+        self.language = config.language
+        self.leaveToSignIn = config.leaveToSignIn
+        self.isDemo = config.isDemo
+        self.showsTools = config.showsTools
+        self.toolsHistory = config.toolsHistory
+        self.toolsDraftStorage = config.toolsDraftStorage
+        self.toolsRelay = config.toolsRelay
+        self.currencyRelay = config.currencyRelay
+        self.taxiRelay = config.taxiRelay
+        self.nearbyRelay = config.nearbyRelay
+        self.hotelRelay = config.hotelRelay
+        self.transportRelay = config.transportRelay
+        self.taxiRecentDirectory = config.taxiRecentDirectory
+        self.savedPlansStore = config.savedPlansStore
+        self.roadbookDirectory = config.roadbookDirectory
+        self.roadbookRelay = config.roadbookRelay
+        self.menuService = config.menuService
+        self.tripHomeStore = config.tripHomeStore
+        self.messageDirectory = config.messageDirectory
+        self.journeyClient = config.journeyClient
+        self.reminderClient = config.reminderClient
+        let messageDirectory = config.messageDirectory
+        let toolsSessionIsCurrent = config.toolsSessionIsCurrent
         _locationConsent = State(initialValue: LioLocationConsentFeature.enabledInBuild ? LioLocationConsent(
             store: messageDirectory.map {
                 LioLocationConsentStore(directory: LioLocationConsentStore.storageDirectory(inMessageDirectory: $0),
                                         isCurrent: toolsSessionIsCurrent)
             }, isCurrent: toolsSessionIsCurrent) : nil)
-        chatReviewClient = chatReviewConsent
+        chatReviewClient = config.chatReviewClient
         _chatReview = State(initialValue: LioChatReviewConsentFeature.enabledInBuild ? LioChatReviewConsent(
             store: messageDirectory.map {
                 LioChatReviewConsentStore(directory: LioChatReviewConsentStore.storageDirectory(inMessageDirectory: $0))
-            }, hasServer: chatReviewConsent != nil) : nil)
+            }, hasServer: config.chatReviewClient != nil) : nil)
         _consent = State(initialValue: LioConsent.forSignedIn(
             store: messageDirectory.map { LioConsentStore(directory: LioConsentStore.storageDirectory(inMessageDirectory: $0)) }))
-        let savedPlansModel = LioSavedPlansModel(store: plans)
+        let savedPlansModel = LioSavedPlansModel(store: config.savedPlansStore)
         _savedPlans = State(initialValue: savedPlansModel)
-        let sharedTripModel = LioTripHomeModel(store: tripHomeStore)
+        let sharedTripModel = LioTripHomeModel(store: config.tripHomeStore)
         _tripHomeModel = State(initialValue: sharedTripModel)
         let hotelStore: LioReturnHotelStore? = LioReturnHotelTools.storageAccessEnabled
             ? messageDirectory.map {
@@ -993,30 +1271,30 @@ public struct LioHome<MenuContent: View>: View {
             : nil
         _returnHotelModel = State(initialValue: LioReturnHotelModel(store: hotelStore))
         let initialTab = LioLandingTab.initial(
-            trip: LioLandingTab.trip(store: tripHomeStore, plans: savedPlansModel.plans),
+            trip: LioLandingTab.trip(store: config.tripHomeStore, plans: savedPlansModel.plans),
             policy: .preferChat
         )
-        _router = State(initialValue: LioRouter(tab: initialTab, toolsShown: showsTools))
+        _router = State(initialValue: LioRouter(tab: initialTab, toolsShown: config.showsTools))
         self.toolsSessionIsCurrent = toolsSessionIsCurrent
-        self.answerFeedback = LioAnswerFeedbackFeature.enabledInBuild ? answerFeedback : nil
-        self.chatTripPlaces = chatTripPlaces?.enabled == true ? chatTripPlaces : nil
-        self.reconnect = reconnect
-        self.session = session
-        self.runtimeService = service
-        self.runtimeTripHistory = tripHistory
-        _boundRuntime = State(initialValue: session?.revision)
-        self.menu = menu()
-        self.chatLibrary = chatLibrary
-        self.tripLibrary = tripLibrary
-        self.memoryActions = memoryActions
-        self.memoryConsent = memoryConsent
-        self.savedMemory = savedMemory
-        self.recordedMap = recordedMap
-        _conversation = State(initialValue: LioConversation(service: service))
-        _defaultTripPlan = State(initialValue: tripHistory.map { LioTripPlan(client: $0) })
-        _composerState = State(initialValue: LioComposerDraftState(initialText: chatLibrary?.continuity?.draft ?? ""))
-        _restoringChat = State(initialValue: chatLibrary?.continuity?.selectedID != nil)
-        _opening = State(initialValue: chatLibrary?.continuity?.selectedID == nil ? .beforeNext : .hidden)
+        self.answerFeedback = config.answerFeedback
+        self.chatTripPlaces = config.chatTripPlaces
+        self.reconnect = config.reconnect
+        self.session = config.session
+        self.runtimeService = config.runtimeService
+        self.runtimeTripHistory = config.runtimeTripHistory
+        _boundRuntime = State(initialValue: config.session?.revision)
+        self.menu = config.menu
+        self.chatLibrary = config.chatLibrary
+        self.tripLibrary = config.tripLibrary
+        self.memoryActions = config.memoryActions
+        self.memoryConsent = config.memoryConsent
+        self.savedMemory = config.savedMemory
+        self.recordedMap = config.recordedMap
+        _conversation = State(initialValue: LioConversation(service: config.runtimeService))
+        _defaultTripPlan = State(initialValue: config.runtimeTripHistory.map { LioTripPlan(client: $0) })
+        _composerState = State(initialValue: LioComposerDraftState(initialText: config.chatLibrary?.continuity?.draft ?? ""))
+        _restoringChat = State(initialValue: config.chatLibrary?.continuity?.selectedID != nil)
+        _opening = State(initialValue: config.chatLibrary?.continuity?.selectedID == nil ? .beforeNext : .hidden)
     }
 
     private var chatID: Data? { selectedChat?.id ?? chatLibrary?.currentID }
@@ -1064,23 +1342,24 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     private var nearbyService: LioNearbyService? {
-        stableEnv.nearbyService(relay: nearbyRelay, sessionRevision: session?.revision, locationConsent: locationConsent)
+        stableEnvRef.value?.nearbyService(relay: nearbyRelay, sessionRevision: session?.revision, locationConsent: locationConsent)
     }
 
     /// Metro station surroundings (#1450): the signed-in Nearby relay, when the build enables them.
     private var metroNearby: LioMetroNearbyService? {
-        stableEnv.metroNearby(relay: nearbyRelay, sessionRevision: session?.revision)
+        stableEnvRef.value?.metroNearby(relay: nearbyRelay, sessionRevision: session?.revision)
     }
 
     private var selectedTrip: LioSelectedTripRead? {
-        LioSelectedTripRead(server: serverTripPlans, places: chatTripPlaces, session: session,
-                            store: savedPlansStore, saved: savedPlans, conversation: conversation,
-                            boundRuntime: boundRuntime, restoring: restoringChat, journey: journeyClient != nil,
-                            serverEnabled: LioTripHomeServerTripsFeature.enabledInBuild, isCurrent: stableEnv.isToolsSessionCurrent)
+        let isCurrent = stableEnvRef.value?.isToolsSessionCurrent ?? toolsSessionIsCurrent
+        return LioSelectedTripRead(server: serverTripPlans, places: chatTripPlaces, session: session,
+                                   store: savedPlansStore, saved: savedPlans, conversation: conversation,
+                                   boundRuntime: boundRuntime, restoring: restoringChat, journey: journeyClient != nil,
+                                   serverEnabled: LioTripHomeServerTripsFeature.enabledInBuild, isCurrent: isCurrent)
     }
 
     private var taxiEntry: LioTaxiEntry? {
-        stableEnv.taxiEntry(
+        stableEnvRef.value?.taxiEntry(
             relay: taxiRelay,
             recentDirectory: taxiRecentDirectory,
             locationConsent: locationConsent,
@@ -1095,6 +1374,8 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     private func refreshStableEnv(selected: LioSelectedTripRead?, hasProfilePlans: Bool) {
+        guard let stableEnv = stableEnvRef.value else { return }
+        let weakEnv = stableEnvRef
         stableEnv.onCheckToolsSession = toolsSessionIsCurrent
         stableEnv.onCheckSessionValid = { session?.available != false && toolsSessionIsCurrent() }
         stableEnv.onAttachChip = { chip in
@@ -1128,69 +1409,69 @@ public struct LioHome<MenuContent: View>: View {
             stableEnv.onAdjustTravelProfilePlans = nil
         }
 
-        let router = stableEnv.turnRouter
-        router.onResend = { turnID in
+        let turnRouter = stableEnv.turnRouter
+        turnRouter.onResend = { turnID in
             if turnID == conversation.turns.last?.id { scrollFollowState.jumpToBottom() }
             conversation.resend(turnID)
             timing.start(turnID, language: timingLanguage)
             preparePendingQuestion()
         }
-        router.onRemoveEntrance = { turnID, part in
+        turnRouter.onRemoveEntrance = { turnID, part in
             entering.remove(LioEntranceKey(turn: turnID, part: part))
         }
-        router.onOpenPlan = { plan, zoomID in
+        turnRouter.onOpenPlan = { plan, zoomID in
             planZoomSource = zoomID
             planSheet = plan
         }
-        router.onFirstText = { turnID, expectedConversation in
+        turnRouter.onFirstText = { turnID, expectedConversation in
             guard ObjectIdentifier(conversation) == expectedConversation, !settingsOpen else { return }
             timing.mark(.firstText, turnID)
         }
-        router.onBodyComplete = { turnID, expectedConversation in
+        turnRouter.onBodyComplete = { turnID, expectedConversation in
             guard ObjectIdentifier(conversation) == expectedConversation, !settingsOpen else { return }
             timing.mark(.finished, turnID)
             completedBodies.insert(turnID)
         }
-        router.onStreamingLayout = { turnID, expectedConversation in
+        turnRouter.onStreamingLayout = { turnID, expectedConversation in
             guard ObjectIdentifier(conversation) == expectedConversation, scenePhase == .active, tab == .chat,
                   scrollFollowState.shouldAutoScroll, conversation.turns.last?.id == turnID else { return }
             scrollThrottle.request(immediate: false) {
                 guard ObjectIdentifier(conversation) == expectedConversation, scenePhase == .active, tab == .chat,
                       scrollFollowState.shouldAutoScroll, conversation.turns.last?.id == turnID else { return }
-                stableEnv.turnRouter.scrollProxy?.scrollTo("lio.bottom", anchor: .bottom)
+                weakEnv.value?.turnRouter.scrollProxy?.scrollTo("lio.bottom", anchor: .bottom)
             }
         }
-        router.onOpenCard = { openCard($0) }
-        router.onOpenMemoryNotePage = { showsMemoryNotePage = true }
-        router.onOpenFollowup = { openFollowup($0) }
-        router.onAskChip = { chip in _ = sendQuestion(chip.label, chipTicket: chip.ticket) }
-        router.onResumePausedReads = {
+        turnRouter.onOpenCard = { openCard($0) }
+        turnRouter.onOpenMemoryNotePage = { showsMemoryNotePage = true }
+        turnRouter.onOpenFollowup = { openFollowup($0) }
+        turnRouter.onAskChip = { chip in _ = sendQuestion(chip.label, chipTicket: chip.ticket) }
+        turnRouter.onResumePausedReads = {
             conversation.resumePausedReads()
             refreshRequest += 1
         }
-        router.onFeedbackControl = { turn in feedbackControl(turn) }
-        router.onFooterAppear = { turn in
+        turnRouter.onFeedbackControl = { turn in feedbackControl(turn) }
+        turnRouter.onFooterAppear = { turn in
             guard LioAnswerFooterFollow.shouldFollow(follows: scrollFollowState.shouldAutoScroll,
                                                      isLatest: conversation.turns.last?.id == turn.id,
                                                      exploration: turn.exploration != nil, onChat: tab == .chat,
                                                      active: scenePhase == .active) else { return }
             scrollThrottle.request(immediate: true) {
                 guard scrollFollowState.shouldAutoScroll else { return }
-                stableEnv.turnRouter.scrollProxy?.scrollTo("lio.bottom", anchor: .bottom)
+                weakEnv.value?.turnRouter.scrollProxy?.scrollTo("lio.bottom", anchor: .bottom)
             }
         }
-        router.onAnswerMemoryQuestion = { answerMemoryQuestion($0) }
-        router.onChooseMemory = { choice, tag, turnID in
+        turnRouter.onAnswerMemoryQuestion = { answerMemoryQuestion($0) }
+        turnRouter.onChooseMemory = { choice, tag, turnID in
             guard let memoryActions else { return }
             Task { await chooseMemory(choice, tag: tag, turnID: turnID, client: memoryActions) }
         }
-        router.onMarkMemoryTagSeen = { tag, expectedConversation in
+        turnRouter.onMarkMemoryTagSeen = { tag, expectedConversation in
             if ObjectIdentifier(conversation) == expectedConversation { seenMemoryTags.insert(tag) }
         }
-        router.onDismissMemoryFeedback = { tag in
+        turnRouter.onDismissMemoryFeedback = { tag in
             memoryFeedback.removeValue(forKey: tag)
         }
-        router.onCardShown = { turnID, expectedConversation in
+        turnRouter.onCardShown = { turnID, expectedConversation in
             guard ObjectIdentifier(conversation) == expectedConversation else { return }
             entering.remove(LioEntranceKey(turn: turnID, part: .card))
             if scenePhase == .active, !settingsOpen, tab == .chat {
@@ -1198,37 +1479,41 @@ public struct LioHome<MenuContent: View>: View {
                 if scrollFollowState.shouldAutoScroll, conversation.turns.last?.id == turnID {
                     scrollThrottle.request(immediate: true) {
                         guard scrollFollowState.shouldAutoScroll else { return }
-                        stableEnv.turnRouter.scrollProxy?.scrollTo("lio.bottom", anchor: .bottom)
+                        weakEnv.value?.turnRouter.scrollProxy?.scrollTo("lio.bottom", anchor: .bottom)
                     }
                 }
             }
         }
-        router.onOpenItinerary = { itinerary in
+        turnRouter.onOpenItinerary = { itinerary in
             if tripLibrary != nil { tripPath = [LioTripRoute(id: itinerary.id, visit: UUID())] }
             showsAllTrips = true
             tab = .trips
         }
-        router.onUndoItinerary = { card in
+        turnRouter.onOpenTripsTab = {
+            showsAllTrips = false
+            tab = .trips
+        }
+        turnRouter.onUndoItinerary = { card in
             guard let tripPlan, let target = tripPlan.target else { return }
             Task {
                 guard latestTripCard == card, conversation.pending == nil else { return }
                 await tripPlan.undo(target)
             }
         }
-        router.onUpdateQuestionDraft = { turnID, expectedConversation, value in
+        turnRouter.onUpdateQuestionDraft = { turnID, expectedConversation, value in
             if ObjectIdentifier(conversation) == expectedConversation { questionDrafts[turnID] = value }
         }
-        router.onEditExplorationProfile = { turnID, expectedConversation, entry in
+        turnRouter.onEditExplorationProfile = { turnID, expectedConversation, entry in
             guard ObjectIdentifier(conversation) == expectedConversation,
                   canRespond(to: turnID, in: conversation) else { return }
             profileEdit = ProfileEdit(owner: conversation, turnID: turnID, entry: entry)
         }
-        router.onSendExplorationText = { turnID, expectedConversation, text in
+        turnRouter.onSendExplorationText = { turnID, expectedConversation, text in
             guard ObjectIdentifier(conversation) == expectedConversation,
                   canRespond(to: turnID, in: conversation) else { return }
             _ = sendQuestion(text)
         }
-        router.onExplorationDisplayChange = { turn, expectedConversation, value in
+        turnRouter.onExplorationDisplayChange = { turn, expectedConversation, value in
             guard ObjectIdentifier(conversation) == expectedConversation else { return }
             var selection = questionDrafts[turn.id] ?? value.draft()
             selection.apply(messageID: value.messageID, questions: value.questions)
@@ -1236,28 +1521,28 @@ public struct LioHome<MenuContent: View>: View {
             if !value.presentation.segments.isEmpty || !value.presentation.answer.isEmpty {
                 recordExplorationBody(turn, presentation: value.presentation)
                 if scrollFollowState.shouldAutoScroll, conversation.turns.last?.id == turn.id,
-                   let scroll = stableEnv.turnRouter.scrollProxy {
+                   let scroll = weakEnv.value?.turnRouter.scrollProxy {
                     followReply(turn, scroll: scroll, immediate: true)
                 }
             }
         }
-        router.onExplorationStatusChange = { turn, expectedConversation, presentation in
+        turnRouter.onExplorationStatusChange = { turn, expectedConversation, presentation in
             guard ObjectIdentifier(conversation) == expectedConversation else { return }
             recordExplorationBody(turn, presentation: presentation)
         }
-        router.onIndicatorStart = { turnID in timing.indicatorStart(turnID) }
-        router.onMarkIndicatorVisible = { turnID in timing.mark(.indicator, turnID) }
-        router.onRetryReadFailure = { canReconnect in
+        turnRouter.onIndicatorStart = { turnID in timing.indicatorStart(turnID) }
+        turnRouter.onMarkIndicatorVisible = { turnID in timing.mark(.indicator, turnID) }
+        turnRouter.onRetryReadFailure = { canReconnect in
             if canReconnect { reconnect?() }
             else { refreshRequest += 1 }
         }
-        router.onShowProblemNotes = { showsProblemNotes = true }
-        router.onAskAgainDraft = { questionText in
+        turnRouter.onShowProblemNotes = { showsProblemNotes = true }
+        turnRouter.onAskAgainDraft = { questionText in
             if let text = LioAskAgainDraft.draft(question: questionText, current: composerState.currentText) { setDraft(text) }
             scrollFollowState.jumpToBottom()
             composerState.requestFocus()
         }
-        router.onAskAgainUnfinished = { turnID in
+        turnRouter.onAskAgainUnfinished = { turnID in
             scrollFollowState.jumpToBottom()
             conversation.askAgain(turnID)
             if let pending = conversation.pending {
@@ -1265,9 +1550,45 @@ public struct LioHome<MenuContent: View>: View {
             }
             preparePendingQuestion()
         }
+        // AnswerBlock.v2 7-route interactive callbacks (WS3-P1-1)
+        turnRouter.onOpenDriverSign = { request in
+            composerState.dismissKeyboard()
+            answerV2DriverSign = request
+        }
+        turnRouter.onOpenPlacePage = { placeID in
+            composerState.dismissKeyboard()
+            answerV2PlacePage = AnswerV2PlacePageItem(id: placeID)
+        }
+        turnRouter.onOpenESIMStore = {
+            composerState.dismissKeyboard()
+            showsAnswerV2ESIMStore = true
+        }
+        turnRouter.onOpenVerifiedSource = { url, title in
+            composerState.dismissKeyboard()
+            switch LioExternalLinkGate.openDecision(for: url, allowedSourceURLs: [url]) {
+            case .blocked:
+                followupUnavailable = true
+            case .confirmInApp(let safeURL, let host):
+                pendingAnswerV2Source = AnswerV2PendingSource(url: safeURL, title: title, host: host)
+            }
+        }
+        turnRouter.onPrefillDraft = { text in
+            setDraft(text)
+            scrollFollowState.jumpToBottom()
+            composerState.requestFocus()
+        }
+        turnRouter.onWishlistPlaceAdded = { _, result in
+            if result == .added || result == .alreadyThere {
+                haptics.play(.selection)
+            }
+            AccessibilityNotification.Announcement(LioWishlistReceipt(result).text(language)).post()
+        }
+        turnRouter.onFeatureUnavailable = {
+            followupUnavailable = true
+        }
     }
 
-    public var body: some View {
+    var body: some View {
         // The latest session check, not the one from when this screen was made (see `rebind`).
         let _ = locationConsent?.rebind(isCurrent: toolsSessionIsCurrent)
         let currentConversation = conversation
@@ -1278,6 +1599,10 @@ public struct LioHome<MenuContent: View>: View {
         let selected = selectedTrip
         let hasProfilePlans = journeyClient != nil || LioTripHomeServerTripsFeature.enabledInBuild
         let _ = refreshStableEnv(selected: selected, hasProfilePlans: hasProfilePlans)
+        let currentIsToolsSession = stableEnvRef.value?.isToolsSessionCurrent ?? toolsSessionIsCurrent
+        let currentProfileAdjustment = stableEnvRef.value?.travelProfilePlanAdjustment
+        let currentHotelFinder = stableEnvRef.value?.hotelFinder(relay: hotelRelay, sessionRevision: session?.revision)
+        let currentRoadbookEnricher = stableEnvRef.value?.roadbookEnricher(allowsAI: consent.allowsAIProcessing, relay: roadbookRelay, sessionRevision: session?.revision)
         let rebuiltPages = LioMePages.rebuilt(hostPages, language: language)
         let canDeleteMemory = rebuiltPages == nil ? savedMemory != nil : hostPages?.memoryDeletion != nil
         let privacyPaths = LioPrivacyPaths(
@@ -1301,7 +1626,7 @@ public struct LioHome<MenuContent: View>: View {
             LioToolsView(language: language, history: toolsHistory, relay: toolsRelay,
                          currencyRelay: currencyRelay,
                          enabled: !restoringChat && session?.available != false && scenePhase != .background,
-                         sessionIsCurrent: stableEnv.isToolsSessionCurrent)
+                         sessionIsCurrent: currentIsToolsSession)
                 .environment(\.lioLocalSupportDraft, activeSupportDraft)
                 // Roadbooks (Tools) read the account's saved plans and keep copies in its folder.
                 .environment(\.lioSavedPlans, savedPlans.available ? savedPlans : nil)
@@ -1317,6 +1642,7 @@ public struct LioHome<MenuContent: View>: View {
         }
         .environment(meProfile)
         .environment(\.lioMeSession, session)
+        .environment(\.lioMessageDirectory, messageDirectory ?? LioReturnHotelTools.messageDirectory(roadbookDirectory: roadbookDirectory))
         .environment(\.lioAskLioDraft, askDraftHandler)
         .environment(\.lioAttachComposerChip, attachComposerChipHandler)
         .environment(\.lioReturnHotelModel, returnHotelModel)
@@ -1327,8 +1653,9 @@ public struct LioHome<MenuContent: View>: View {
         .background { if let reminderClient { LioReminderRefresher(board: reminderBoard, client: reminderClient, language: language) } }
         // #2305: the tools pick the current trip from the same list as the trip home (server trips included).
         .transformEnvironment(\.lioToolServices) { services in
-            guard hasProfilePlans, let source = services.get(LioTravelProfileSource.self) else { return }
-            services = services.with(source.adjustingPlans(stableEnv.travelProfilePlanAdjustment))
+            guard hasProfilePlans, let currentProfileAdjustment,
+                  let source = services.get(LioTravelProfileSource.self) else { return }
+            services = services.with(source.adjustingPlans(currentProfileAdjustment))
         }
         // A-8 (#2852): a reminder notification opened brings the trip home forward (the home shows its card).
         .onChange(of: LioReminderRoute.shared.pending, initial: true) { _, opened in
@@ -1351,14 +1678,14 @@ public struct LioHome<MenuContent: View>: View {
         .environment(\.lioChatReviewConsent, chatReview)
         // The latest check, not the one from when this screen was first made: the app going to the background and
         // coming back builds a new session for the same account without rebuilding this screen.
-        .environment(\.lioConsentSessionIsCurrent, stableEnv.isToolsSessionCurrent)
+        .environment(\.lioConsentSessionIsCurrent, currentIsToolsSession)
         .environment(\.lioTripSuggestionTools, tripSuggestionTools)
         .environment(\.lioNearbyService, nearbyService)
         .environment(\.lioMetroNearby, metroNearby)
-        .environment(\.lioHotelFinder, stableEnv.hotelFinder(relay: hotelRelay, sessionRevision: session?.revision))
+        .environment(\.lioHotelFinder, currentHotelFinder)
         .environment(\.lioTransportRelay, transportRelay)
         // #1747: with AI processing off nothing is sent to the model, so the roadbook's extra place details are not asked for.
-        .lioRoadbookEnricher(stableEnv.roadbookEnricher(allowsAI: consent.allowsAIProcessing, relay: roadbookRelay, sessionRevision: session?.revision))
+        .lioRoadbookEnricher(currentRoadbookEnricher)
         // Menu ordering (#1606): the signed-in relay when the build enables it, or Debug's `--lio-menu-preview`.
         .environment(\.lioMenuService, menuService)
         .tint(LioTheme.vermilion)
@@ -1508,16 +1835,27 @@ public struct LioHome<MenuContent: View>: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active {
-                flushPositionForBackground()
+                if phase == .background {
+                    chatLibrary?.continuity?.flushPositionSynchronouslyIfNeeded()
+                } else {
+                    flushPositionForBackground()
+                }
                 composerState.dismissKeyboard()
                 cancelBlankRecovery()
             }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
+            chatLibrary?.continuity?.flushPositionSynchronouslyIfNeeded()
+        }
+        .onAppear {
+            refreshStableEnv(selected: selected, hasProfilePlans: hasProfilePlans)
         }
         .onDisappear {
             flushPositionForBackground()
             scrollThrottle.cancel()
             replyMarkdownBlockCache.reset()
             focusController.cancelAllInFlightStreams()
+            motionPortraitRef.value?.pause()
         }
         .task(id: Observation(active: canObserve, request: refreshRequest)) {
             if canObserve { await currentConversation.refreshTimeline() }
@@ -1608,6 +1946,103 @@ public struct LioHome<MenuContent: View>: View {
             LioPlanSheet(plan: plan, language: language, actions: planActions(plan))
                 .lioChatPlanZoomDestination(planZoomSource, in: tripZoomNamespace, reduceMotion: reduceMotion)
         }
+        .fullScreenCover(item: $answerV2DriverSign) { request in
+            LioDriverSign(
+                language: language,
+                nameZH: request.nameZH,
+                nameEN: request.nameEN,
+                addressZH: request.addressZH,
+                requestZH: request.requestZH,
+                identifierPrefix: "lio.answer.v2.driver"
+            )
+        }
+        .sheet(item: $answerV2PlacePage) { item in
+            NavigationStack {
+                LioPlacePage(
+                    placeID: item.id,
+                    language: language,
+                    onAddToTrip: placeAdder.map { add -> @MainActor (LioPlace) -> LioWishlistReceipt in
+                        { place in LioWishlistReceipt(add(place)) }
+                    },
+                    onOpenPlace: { other in
+                        answerV2PlacePage = AnswerV2PlacePageItem(id: other)
+                    }
+                )
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button(LioPlaceBubbleCopy.close.text(language)) {
+                            answerV2PlacePage = nil
+                        }
+                        .accessibilityIdentifier("lio.answer.v2.place.close")
+                    }
+                }
+            }
+        }
+        .sheet(isPresented: $showsAnswerV2ESIMStore) {
+            NavigationStack {
+                LioESIMStoreView(language: language)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button(LioTripPlanEPassCopy.closeButton(language)) {
+                                showsAnswerV2ESIMStore = false
+                            }
+                            .accessibilityIdentifier("lio.answer.v2.esim.close")
+                        }
+                    }
+            }
+        }
+        .alert(
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Open external site?",
+                zh: "打开外部网站？",
+                fr: "Ouvrir un site externe ?",
+                ja: "外部サイトを開きますか？",
+                ru: "Открыть внешний сайт?",
+                es: "¿Abrir sitio externo?",
+                ko: "외부 사이트를 여시겠습니까?"
+            ),
+            isPresented: Binding(
+                get: { pendingAnswerV2Source != nil },
+                set: { if !$0 { pendingAnswerV2Source = nil } }
+            ),
+            presenting: pendingAnswerV2Source
+        ) { pending in
+            Button(LioTripLocaleCopy.pick(
+                language,
+                en: "Open in app",
+                zh: "在应用内打开",
+                fr: "Ouvrir dans l'app",
+                ja: "アプリ内で開く",
+                ru: "Открыть в приложении",
+                es: "Abrir en la app",
+                ko: "앱 내에서 열기"
+            )) {
+                let target = pending
+                pendingAnswerV2Source = nil
+                answerV2SafariDestination = LioSafariDestination.official(
+                    url: target.url,
+                    name: target.title,
+                    language: language
+                )
+            }
+            Button(LioTripPlanEPassCopy.closeButton(language), role: .cancel) {
+                pendingAnswerV2Source = nil
+            }
+        } message: { pending in
+            Text(LioTripLocaleCopy.pick(
+                language,
+                en: "This link opens \(pending.host) outside Go2China.",
+                zh: "此链接将在应用内打开外部站点 \(pending.host)。",
+                fr: "Ce lien ouvrira \(pending.host) en dehors de Go2China.",
+                ja: "このリンクは Go2China 外部の \(pending.host) を開きます。",
+                ru: "Эта ссылка откроет внешний сайт \(pending.host).",
+                es: "Este enlace abrirá \(pending.host) fuera de Go2China.",
+                ko: "이 링크는 Go2China 외부 사이트(\(pending.host))를 엽니다."
+            ))
+        }
+        .lioInAppSafari(item: $answerV2SafariDestination, language: language)
         .task(id: savedPlansStore?.id) {
             // Each host session (another account, or the same account after returning) brings its own store.
             if savedPlans.storeID != savedPlansStore?.id { savedPlans = LioSavedPlansModel(store: savedPlansStore) }
@@ -1735,7 +2170,7 @@ public struct LioHome<MenuContent: View>: View {
 
     private var askDraftHandler: ((String) -> Void)? {
         guard LioAskLioBar.enabled else { return nil }
-        return stableEnv.askDraft
+        return stableEnvRef.value?.askDraft
     }
 
     private func askLioDraft(_ prefix: String) {
@@ -1885,7 +2320,7 @@ public struct LioHome<MenuContent: View>: View {
         let hasPendingFeedbackNow = pendingFeedback?.isEmpty != true
         let memoryDisabledNow = memoryBusy || memoryPending
         let tripUnrollOn = redesignTripFlags[.unroll]
-        let _ = (stableEnv.turnRouter.scrollProxy = scroll)
+        let _ = (stableEnvRef.value?.turnRouter.scrollProxy = scroll)
         let rowBuilder: (LioTurn) -> LioTurnRowProps = { turn in
             makeTurnRowProps(
                 turn: turn,
@@ -1907,29 +2342,31 @@ public struct LioHome<MenuContent: View>: View {
         // Historical stable list and active streaming bubble are isolated into separate leaf views so
         // batched streaming updates only invalidate the single live bubble while historical rows and
         // `LioHome.body` perform zero recomputation.
-        LioChatHistoryListView(
-            conversation: conversation,
-            tripZoomNamespace: tripZoomNamespace,
-            router: stableEnv.turnRouter,
-            chatPlaceAdder: stableEnv.chatPlaceAdder,
-            makeRowProps: rowBuilder,
-            openingContent: { openingMessage },
-            earlierContent: { earlierMessages(scroll) }
-        )
-        LioLiveStreamingBubbleView(
-            conversation: conversation,
-            liveTurnStore: conversation.liveTurnStore,
-            tripZoomNamespace: tripZoomNamespace,
-            router: stableEnv.turnRouter,
-            chatPlaceAdder: stableEnv.chatPlaceAdder,
-            scrollFollowState: $scrollFollowState,
-            makeRowProps: rowBuilder,
-            openingContent: { openingMessage },
-            earlierContent: { earlierMessages(scroll) },
-            onFollowStreaming: { turn in
-                followReply(turn, scroll: scroll, immediate: false)
-            }
-        )
+        if let activeEnv = stableEnvRef.value {
+            LioChatHistoryListView(
+                conversation: conversation,
+                tripZoomNamespace: tripZoomNamespace,
+                router: activeEnv.turnRouter,
+                chatPlaceAdder: activeEnv.chatPlaceAdder,
+                makeRowProps: rowBuilder,
+                openingContent: { openingMessage },
+                earlierContent: { earlierMessages(scroll) }
+            )
+            LioLiveStreamingBubbleView(
+                conversation: conversation,
+                liveTurnStore: conversation.liveTurnStore,
+                tripZoomNamespace: tripZoomNamespace,
+                router: activeEnv.turnRouter,
+                chatPlaceAdder: activeEnv.chatPlaceAdder,
+                scrollFollowState: $scrollFollowState,
+                makeRowProps: rowBuilder,
+                openingContent: { openingMessage },
+                earlierContent: { earlierMessages(scroll) },
+                onFollowStreaming: { turn in
+                    followReply(turn, scroll: scroll, immediate: false)
+                }
+            )
+        }
         // A-8 (#2852): the reminder proposals, off unless the build turns them on.
         if LioReminderChatCards.shows(enabled: LioReminderChatCards.enabledInBuild, hasClient: reminderClient != nil,
                                       timelineLoaded: conversation.hasLoadedTimeline, waitingForReply: pending != nil) {
@@ -1960,6 +2397,10 @@ public struct LioHome<MenuContent: View>: View {
             || feedbackDetails != nil
             || planSheet != nil
             || chatReviewAsking
+            || answerV2DriverSign != nil
+            || answerV2PlacePage != nil
+            || showsAnswerV2ESIMStore
+            || answerV2SafariDestination != nil
     }
     private var motionPortraitCanListen: Bool {
         !motionPortraitSuspended
@@ -2260,7 +2701,7 @@ public struct LioHome<MenuContent: View>: View {
     private var floatingControls: some View {
         ZStack(alignment: .top) {
             ZStack {
-                if motionPortraitEnabled {
+                if motionPortraitEnabled, let motionPortraitController = motionPortraitRef.value {
                     LioChatHeaderPortraitSlot(
                         conversation: conversation,
                         router: router,
@@ -2442,7 +2883,7 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     private var prefillTripDraft: @MainActor (String) -> Void {
-        stableEnv.prefillTripDraft
+        stableEnvRef.value?.prefillTripDraft ?? { @MainActor _ in }
     }
 
     private func setDraft(_ value: String) {
@@ -2504,7 +2945,7 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     private var attachComposerChipHandler: LioAttachContextChipAction {
-        stableEnv.attachComposerChip
+        stableEnvRef.value?.attachComposerChip ?? LioAttachContextChipAction(id: UUID()) { _ in }
     }
 
     private var currentTripCity: String? {
@@ -2540,7 +2981,7 @@ public struct LioHome<MenuContent: View>: View {
         let resolvedRoadbook = roadbookDirectory ?? messageDirectory.map {
             LioAccountFolders.roadbooks(inMessageDirectory: $0)
         }
-        return stableEnv.myCardsSources(
+        return stableEnvRef.value?.myCardsSources(
             available: available,
             ownerKey: ownerKey,
             roadbookDirectory: resolvedRoadbook,
@@ -2549,7 +2990,7 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     private var savePhraseHandler: LioSavePhraseAction? {
-        stableEnv.savePhrase(
+        stableEnvRef.value?.savePhrase(
             featureEnabled: LioMyCardsFeature.enabledInBuild,
             messageDirectory: messageDirectory ?? LioReturnHotelTools.messageDirectory(roadbookDirectory: roadbookDirectory),
             hostHandler: hostSavePhrase
@@ -2813,6 +3254,10 @@ public struct LioHome<MenuContent: View>: View {
 
     private func flushPositionForBackground() {
         guard let continuity = chatLibrary?.continuity else { return }
+        // Persist synchronously when a fallback writer is attached so rapid suspension/jetsam
+        // never loses a draft typed within the 400ms debounce window.
+        continuity.flushPositionSynchronouslyIfNeeded()
+        guard continuity.hasPendingPositionWork else { return }
         continuity.flushPosition()
         guard continuity.hasPendingPositionWork else { return }
         let taskGuard = LioBackgroundPositionFlushGuard()
@@ -2893,12 +3338,12 @@ public struct LioHome<MenuContent: View>: View {
     /// #2004, #2005: "Add to trip" in Stay and Explore, the same add as the place card's.
     private var toolsPlaceAdder: (@MainActor (LioPlace) -> Bool)? {
         guard LioTripCanvasFeature.enabledInBuild, tripHomeStore != nil else { return nil }
-        return stableEnv.toolsPlaceAdder
+        return stableEnvRef.value?.toolsPlaceAdder
     }
 
     private var tripSuggestionTools: (@MainActor () -> Set<LioTool>)? {
         guard LioRedesignFlags.current[.tripHome] else { return nil }
-        return stableEnv.tripSuggestionTools
+        return stableEnvRef.value?.tripSuggestionTools
     }
 
     /// The tools a card or a button can open from the chat: the router must show the Tools tab, and this build must show
@@ -2906,10 +3351,15 @@ public struct LioHome<MenuContent: View>: View {
     private var chatRoutableTools: Set<LioTool> {
         guard router.toolsShown else { return [] }
         var context = LioToolContext(language: language)
+        context.aiProcessingAllowed = consent.allowsAIProcessing
+        context.translationHistory = toolsHistory
+        context.translationRelay = toolsRelay
         context.currencyRelay = currencyRelay
         context.taxiEntry = taxiEntry
         context.nearbyService = nearbyService
         context.hotelFinder = hotelRelay.map { .internalBeta(relay: $0) }
+        context.roadbookDirectory = roadbookDirectory
+        context.savedPlans = savedPlans.available ? savedPlans : nil
         context.menuService = menuService
         var visible = Set(LioToolCatalog.visible(context.availability()))
         if locationConsent?.allowed == false {
@@ -4226,68 +4676,123 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
                             router.onOpenCard?(route)
                         },
                         onPlaceAction: { place, action in
-                            if action == .showDriver,
-                               let route = LioAnswerBlockV2ToolRouter.route(
-                                   for: .init(tool: .showCards, parametersRef: nil),
-                                   authorized: authorizedV2Tools
-                               ) {
-                                router.onOpenCard?(route)
-                            } else if action == .navigate,
-                                      let route = LioAnswerBlockV2ToolRouter.route(
-                                          for: .init(tool: .taxi, parametersRef: nil),
-                                          authorized: authorizedV2Tools,
-                                          parameters: ["destination": place.name]
-                                      ) {
-                                router.onOpenCard?(route)
-                            } else if action == .proposeWish,
-                                      let matched = LioPlaceThumbAssetRegistry.bundled.entry(forPlaceRef: place.placeRef)?.place {
-                                _ = activePlaceAdder?(matched)
+                            switch action {
+                            case .showDriver:
+                                if let matched = LioPlaceThumbAssetRegistry.bundled.entry(forPlaceRef: place.placeRef)?.place {
+                                    router.onOpenDriverSign?(LioDriverSignRequest(
+                                        nameZH: matched.nameZH,
+                                        nameEN: matched.nameEN,
+                                        addressZH: matched.addressZH,
+                                        requestZH: nil
+                                    ))
+                                } else {
+                                    router.onOpenDriverSign?(LioDriverSignRequest(
+                                        nameZH: place.name,
+                                        nameEN: nil,
+                                        addressZH: nil,
+                                        requestZH: nil
+                                    ))
+                                }
+                            case .navigate:
+                                if let route = LioAnswerBlockV2ActionResolver.taxiRoute(
+                                    for: place,
+                                    authorized: authorizedV2Tools
+                                ) {
+                                    router.onOpenCard?(route)
+                                } else {
+                                    router.onFeatureUnavailable?()
+                                }
+                            case .proposeWish:
+                                if let matched = LioPlaceThumbAssetRegistry.bundled.entry(forPlaceRef: place.placeRef)?.place,
+                                   let activePlaceAdder {
+                                    let result = activePlaceAdder(matched)
+                                    router.onWishlistPlaceAdded?(matched, result)
+                                } else if let route = LioAnswerBlockV2ActionResolver.picksRoute(
+                                    for: place,
+                                    authorized: authorizedV2Tools
+                                ) {
+                                    router.onOpenCard?(route)
+                                } else {
+                                    router.onPrefillDraft?(LioAnswerBlockV2ActionResolver.proposeStopDraft(for: place, language: language))
+                                }
+                            case .focus:
+                                if let matched = LioPlaceThumbAssetRegistry.bundled.entry(forPlaceRef: place.placeRef)?.place {
+                                    router.onOpenPlacePage?(matched.id)
+                                } else if let route = LioAnswerBlockV2ActionResolver.picksRoute(
+                                    for: place,
+                                    authorized: authorizedV2Tools
+                                ) {
+                                    router.onOpenCard?(route)
+                                } else {
+                                    router.onFeatureUnavailable?()
+                                }
+                            case .proposeStop:
+                                router.onPrefillDraft?(LioAnswerBlockV2ActionResolver.proposeStopDraft(for: place, language: language))
+                            }
+                        },
+                        onEntityTap: { label, slot in
+                            if let matched = LioAnswerBlockV2ActionResolver.entityPlace(
+                                forLabel: label,
+                                slot: slot,
+                                in: batch
+                            ) {
+                                router.onOpenPlacePage?(matched.id)
                             } else if let route = LioAnswerBlockV2ToolRouter.route(
                                 for: .init(tool: .picks, parametersRef: nil),
                                 authorized: authorizedV2Tools
                             ) {
                                 router.onOpenCard?(route)
-                            }
-                        },
-                        onEntityTap: { _, _ in
-                            if let route = LioAnswerBlockV2ToolRouter.route(
-                                for: .init(tool: .picks, parametersRef: nil),
-                                authorized: authorizedV2Tools
-                            ) {
-                                router.onOpenCard?(route)
+                            } else {
+                                router.onPrefillDraft?(label)
                             }
                         },
                         onReviewDraft: { _ in
                             if let itinerary = turn.itinerary {
                                 router.onOpenItinerary?(itinerary)
+                            } else {
+                                router.onOpenTripsTab?()
                             }
                         },
                         onReviewDiff: { _ in
                             if let itinerary = turn.itinerary {
                                 router.onOpenItinerary?(itinerary)
+                            } else {
+                                router.onOpenTripsTab?()
                             }
                         },
                         onReviewSource: { card in
-                            if card.linkScope == .officialOnly,
-                               let route = LioAnswerBlockV2ToolRouter.route(
-                                   for: .init(tool: .attractionBooking, parametersRef: nil),
-                                   authorized: authorizedV2Tools
-                               ) {
-                                router.onOpenCard?(route)
+                            switch card.linkScope {
+                            case .officialOnly:
+                                if let route = LioAnswerBlockV2ActionResolver.officialBookingRoute(
+                                    for: card,
+                                    authorized: authorizedV2Tools
+                                ) {
+                                    router.onOpenCard?(route)
+                                } else {
+                                    router.onFeatureUnavailable?()
+                                }
+                            case .source:
+                                if let url = LioAnswerBlockV2ActionResolver.verifiedSourceURL(
+                                    for: card,
+                                    turnSources: turn.sources
+                                ) {
+                                    router.onOpenVerifiedSource?(url, card.label)
+                                } else {
+                                    router.onFeatureUnavailable?()
+                                }
                             }
                         },
                         onReviewPartner: { card in
-                            let mappedTool: LioV4AnswerBlockV2Tool
-                            switch card.category {
-                            case .hotel: mappedTool = .hotels
-                            case .flight, .pickup: mappedTool = .transport
-                            case .connectivity, .localService: mappedTool = .localSupport
-                            }
-                            if let route = LioAnswerBlockV2ToolRouter.route(
-                                for: .init(tool: mappedTool, parametersRef: nil),
+                            switch LioAnswerBlockV2ActionResolver.partnerDestination(
+                                for: card,
                                 authorized: authorizedV2Tools
                             ) {
+                            case .openESIMStore:
+                                router.onOpenESIMStore?()
+                            case .toolRoute(let route):
                                 router.onOpenCard?(route)
+                            case .unavailable:
+                                router.onFeatureUnavailable?()
                             }
                         }
                     )
@@ -4312,10 +4817,12 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
             } else if !turn.answer.isEmpty {
                 let parts = (core.answerLayoutOn && turn.layout == .split) ? LioAnswerParts(turn.answer) : LioAnswerParts(whole: turn.answer)
                 let spans = core.answerRichOn ? parts.places(turn.places) : (head: [], tail: [])
+                let allowedSourceURLs = Set(turn.sources.compactMap(\.url))
                 let quote = answerShown ? turn.answer : nil
                 lioReply {
-                    placeHosted(spans.head) {
-                        LioStreamingText(source: parts.head, places: spans.head, streaming: turn.status == .answering,
+                    placeHosted(spans.head, allowedSourceURLs: allowedSourceURLs) {
+                        LioStreamingText(source: parts.head, places: spans.head, allowedSourceURLs: allowedSourceURLs,
+                                         streaming: turn.status == .answering,
                                          animate: core.entering.contains(.answer), language: language,
                                          presentationActive: core.presentationActive,
                                          identifier: "lio.answer",
@@ -4336,8 +4843,9 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
                 .lioEntrance(.fade, active: core.entering.contains(.answer)) { router.onRemoveEntrance?(turn.id, .answer) }
                 if let tail = parts.tail {
                     lioReply(byline: false) {
-                        placeHosted(spans.tail) {
-                            LioStreamingText(source: tail, places: spans.tail, streaming: turn.status == .answering,
+                        placeHosted(spans.tail, allowedSourceURLs: allowedSourceURLs) {
+                            LioStreamingText(source: tail, places: spans.tail, allowedSourceURLs: allowedSourceURLs,
+                                             streaming: turn.status == .answering,
                                              animate: core.entering.contains(.answerTail), language: language,
                                              presentationActive: core.presentationActive,
                                              identifier: "lio.answer.2",
@@ -4493,12 +5001,20 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
     }
 
     @ViewBuilder
-    private func placeHosted<Content: View>(_ spans: [LioPlaceSpan], @ViewBuilder _ content: () -> Content) -> some View {
-        if core.answerRichOn {
-            LioPlaceMentionHost(spans: spans, language: language, addToTrip: activePlaceAdder, content: content)
-        } else {
-            content()
-        }
+    private func placeHosted<Content: View>(
+        _ spans: [LioPlaceSpan],
+        allowedSourceURLs: Set<URL>,
+        @ViewBuilder _ content: () -> Content
+    ) -> some View {
+        // Always wrap in `LioPlaceMentionHost` even when `answerRichOn == false` so Markdown
+        // links can NEVER escape to `.systemAction` / Safari without `LioExternalLinkGate`.
+        LioPlaceMentionHost(
+            spans: core.answerRichOn ? spans : [],
+            language: language,
+            addToTrip: core.answerRichOn ? activePlaceAdder : nil,
+            allowedSourceURLs: allowedSourceURLs,
+            content: content
+        )
     }
 
     @ViewBuilder

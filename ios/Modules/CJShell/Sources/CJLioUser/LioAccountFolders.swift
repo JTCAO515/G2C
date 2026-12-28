@@ -22,6 +22,24 @@ public enum LioAccountFolders {
     /// Plan A in `docs/privacy/on-device-cleanup.md`).
     public static let myCardsDirectoryName = LioMyCardsStore.directoryName
 
+    /// On-device Payment Readiness checklist (`LioPaymentReadinessState`): dedicated per-account directory
+    /// outside `roadbooks/` so `LioRoadbookCleanup` and `LioPaymentReadinessCleanup` stay strictly isolated.
+    public static let paymentReadinessDirectoryName = "payment-readiness"
+    public static let paymentReadinessFileName = "payment-readiness.json"
+
+    public static func paymentReadiness(inMessageDirectory directory: URL) -> URL {
+        directory.appendingPathComponent(paymentReadinessDirectoryName, isDirectory: true)
+    }
+
+    /// On-device Visa Stay Countdown (`LioVisaStayCountdownStore`): dedicated per-account directory
+    /// outside `roadbooks/` so `LioRoadbookCleanup` and `LioVisaStayCountdownCleanup` stay strictly isolated.
+    public static let visaStayCountdownDirectoryName = LioVisaStayCountdownStore.directoryName
+    public static let visaStayCountdownFileName = LioVisaStayCountdownStore.fileName
+
+    public static func visaStayCountdown(inMessageDirectory directory: URL) -> URL {
+        LioVisaStayCountdownStore.storageDirectory(inMessageDirectory: directory)
+    }
+
     /// The only file names a roadbook folder may hold; anything else keeps cleanup incomplete.
     public static func isRoadbookFileName(_ name: String) -> Bool {
         // Bytes, not characters: a hex letter followed by a combining mark must not pass.
@@ -31,10 +49,17 @@ public enum LioAccountFolders {
     }
 }
 
+private struct LioMessageDirectoryKey: EnvironmentKey { static let defaultValue: URL? = nil }
 private struct LioRoadbookDirectoryKey: EnvironmentKey { static let defaultValue: URL? = nil }
 private struct LioSavedPlansKey: EnvironmentKey { static let defaultValue: LioSavedPlansModel? = nil }
 
 extension EnvironmentValues {
+    /// The signed-in account's isolated message folder (parent of feature subdirectories such as `roadbooks/`,
+    /// `payment-readiness/`, and `visa-stay-countdown/`); nil when no account folder is available.
+    var lioMessageDirectory: URL? {
+        get { self[LioMessageDirectoryKey.self] }
+        set { self[LioMessageDirectoryKey.self] = newValue }
+    }
     /// The account's roadbook folder for the Tools tab; nil when no account folder is available.
     var lioRoadbookDirectory: URL? {
         get { self[LioRoadbookDirectoryKey.self] }

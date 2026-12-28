@@ -158,6 +158,7 @@ struct DemoBetaRootView: View {
         }
         .task(id: phase) {
             guard phase == .active else { return }
+            LioDeviceDefaultsCleanup.removeTemporaryExports()
             LioContentPrewarmer.startBackgroundPrewarm()
             await publicNotice.refresh()
         }
@@ -210,6 +211,8 @@ struct DemoBetaRootView: View {
                 LioTravelProfileSource.invalidateMemoryCache()
                 LioLiveActivityRoute.shared.clear()
                 LioVisaStayCountdownStore.clear()
+                LioDeviceDefaultsCleanup.eraseForSignOut()
+                LioDiagnosticLog.shared.clear()
                 liveActivityController?.invalidateAndCancelPending()
                 if let controller = liveActivityController {
                     Task { await controller.handleSignOut() }
@@ -239,6 +242,8 @@ struct DemoBetaRootView: View {
         LioTravelProfileSource.invalidateMemoryCache()
         LioLiveActivityRoute.shared.clear()
         LioVisaStayCountdownStore.clear()
+        LioDeviceDefaultsCleanup.eraseForSignOut()
+        LioDiagnosticLog.shared.clear()
         liveActivityController?.invalidateAndCancelPending()
         if let controller = liveActivityController {
             Task { await controller.handleSignOut() }

@@ -54,6 +54,12 @@ import Foundation
         store(problem.diagnosis, problem: problem, at: time)
     }
 
+    /// Clears all in-memory and persisted diagnostic notes on sign-out, account switch, or account deletion.
+    public func clear() {
+        entries.removeAll()
+        defaults.removeObject(forKey: key)
+    }
+
     private func store(_ diagnosis: LioFailureDiagnosis, problem: LioRequestProblem?, at time: Date) {
         let entry = Entry(category: diagnosis.category, stage: diagnosis.stage,
                           request: diagnosis.request.map(Self.code), httpStatus: diagnosis.httpStatus,

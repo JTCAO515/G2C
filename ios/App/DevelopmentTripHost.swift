@@ -1147,7 +1147,10 @@ private var developmentHostEnvironment: [String: String] {
         return lioPosition
     }
 
-    func invalidateLioPosition() {
+    func invalidateLioPosition(flushPending: Bool = false) {
+        if flushPending {
+            lioPosition.flushPositionSynchronouslyIfNeeded()
+        }
         lioPosition.invalidate()
         lioPositionStore.invalidate()
         lioPositionKeys.invalidate()
@@ -1155,10 +1158,12 @@ private var developmentHostEnvironment: [String: String] {
     #endif
 
     func invalidate() {
-        lifetime.active = false
         #if G2C_DEMO_BETA
-        invalidateLioPosition()
+        // WS5-P1-1: flush any pending debounced chat draft synchronously BEFORE tearing down
+        // lifetime/keys/store during background suspension so 0-1500ms drafts are never dropped.
+        invalidateLioPosition(flushPending: true)
         #endif
+        lifetime.active = false
         travelSelection?.invalidate()
         runs.invalidate(); history.invalidate(); messages.invalidate(); keyAdapter.invalidate()
     }
@@ -1328,12 +1333,14 @@ private var developmentHostEnvironment: [String: String] {
     /// Background suspension only invalidates clients and keeps this same-owner RAM view.
     private func clearLioPresentation() {
         lioChatContinuity?.invalidate()
-        lioRetainedTrip?.messages.invalidateLioPosition()
+        lioRetainedTrip?.messages.invalidateLioPosition(flushPending: false)
         lioRetainedTrip = nil
         lioPresentationOwner = nil
         lioPresentationID = UUID()
         lioChatContinuity = nil
         lioSessionProblem = nil
+        LioDeviceDefaultsCleanup.eraseForSignOut()
+        LioDiagnosticLog.shared.clear()
     }
 
     var finishingDemoCleanup: Bool { cleanupWorkflow?.holdsBusinessFence == true }
@@ -1942,6 +1949,8 @@ private struct DevelopmentVerificationTransport: ClientTransport {
             try LioShowCardDetailsCleanup.erase(in: captured[0])
             try LioMyCardsCleanup.erase(in: captured[0])
             try LioRoadbookCleanup.erase(in: captured[0])
+            try LioPaymentReadinessCleanup.erase(in: captured[0])
+            try LioVisaStayCountdownCleanup.erase(in: captured[0])
             try LioTripHomeCleanup.erase(in: captured[0])
             try LioPassportCleanup.erase(in: captured[0])
             try LioLocationConsentCleanup.erase(in: captured[0])

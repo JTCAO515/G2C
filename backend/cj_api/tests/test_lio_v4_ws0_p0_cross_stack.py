@@ -308,7 +308,7 @@ struct WS0SwiftCrossStackProbe {
             renderedToUser: true,
             createdAt: now
         )!
-        _ = try ctrl.attachRenderedMenuHandle(handle)
+        _ = try ctrl.attachRenderedMenuHandle(handle, now: now)
         let req2 = try ctrl.buildTurnCreatePayload(requestId: "req_swift_cross_2", locale: "zh", inputRef: "in_2", now: now)
         let req3 = try ctrl.buildTurnCreatePayload(requestId: "req_swift_cross_3", locale: "zh", inputRef: "in_3", now: now.addingTimeInterval(601))
 

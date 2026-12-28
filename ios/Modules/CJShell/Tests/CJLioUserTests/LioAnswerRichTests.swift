@@ -346,7 +346,7 @@ struct LioAnswerRichTests {
     }
 
     @Test func withoutPlacesTheRenderIsWhatItWas() throws {
-        let source = "Try **a museum** and [a walk](https://example.com/walk)."
+        let source = "Try **a museum** and [a walk](https://go2china.space/walk)."
         #expect(LioReplyMarkdown.render(source) == LioReplyMarkdown.render(source, places: []))
     }
 
@@ -363,11 +363,12 @@ struct LioAnswerRichTests {
     }
 
     @Test func otherLinksKeepTheirRules() throws {
-        let source = "看[官网](https://example.com/a)和[怪链接](javascript:alert(1))，去故宫。"
+        let source = "看[官网](https://go2china.space/a)、[未验证外链](https://example.com/phish)和[怪链接](javascript:alert(1))，去故宫。"
         let at = source.unicodeScalars.distance(from: source.startIndex, to: try #require(source.range(of: "故宫")).lowerBound)
         let value = try #require(LioReplyMarkdown.render(source, places: [LioPlaceSpan(start: at, end: at + 2, placeID: "pl_bj_gugong")]))
         let links = value.runs.compactMap { $0.link }
-        #expect(links.contains { $0.scheme == "https" })
+        #expect(links.contains { $0.scheme == "https" && $0.host == "go2china.space" })
+        #expect(!links.contains { $0.host == "example.com" })
         #expect(!links.contains { $0.scheme == "javascript" })
         #expect(links.compactMap { LioPlaceLinkMarker.placeID(in: $0) } == ["pl_bj_gugong"])
     }
