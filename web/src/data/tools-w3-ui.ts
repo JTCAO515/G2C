@@ -1,4 +1,5 @@
 import type { ToolLocale } from './guides-types';
+import { TOOLS_W3_UI_EXTRA } from './tools-w3-ui-extra';
 
 export interface FeeToolUi {
   seoTitle: string;
@@ -414,4 +415,5 @@ export const TOOLS_W3_UI: Record<ToolLocale, { fee: FeeToolUi; transit: TransitT
       ],
     },
   },
+  ...TOOLS_W3_UI_EXTRA,
 };

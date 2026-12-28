@@ -1,0 +1,260 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { getToolChromeCopy } from '../data/tools-chrome';
+import { TOOLS_UI } from '../data/tools-ui';
+import { TOOLS_B110_UI } from '../data/tools-b110-ui';
+import { TOOL_CHIP_BADGES } from '../data/tools-b110-i18n-labels';
+import { evaluateEsimReadiness } from '../lib/esim-checker';
+import {
+  TOOL_LOCALES,
+  TOOL_SELECT_LOCALE_ORDER,
+  alternateLinksForSubpath,
+  buildToolJsonLd,
+  canonicalUrl,
+  localizedSubpath,
+  toolLangRoutesFor,
+} from '../data/seo';
+import type { ToolLocale } from '../data/guides-types';
+
+interface Props {
+  locale: ToolLocale;
+}
+
+const { locale } = Astro.props;
+const siteCopy = getToolChromeCopy(locale);
+const ui = TOOLS_UI[locale];
+const t = TOOLS_B110_UI[locale].esim;
+const chipBadge = TOOL_CHIP_BADGES[locale].esim;
+const subpath = '/tools/china-esim-compatibility-checker';
+const canonical = canonicalUrl(localizedSubpath(locale, subpath));
+const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
+const homeHref = locale === 'en' || locale === 'de' ? '/' : `/${locale}`;
+const guideLocale = locale === 'zh' || locale === 'de' ? 'en' : locale;
+const toolsIndexHref = localizedSubpath(locale, '/tools');
+const guideHref = localizedSubpath(guideLocale, '/guides/china-esim-internet-guide');
+const langRoutes = toolLangRoutesFor(subpath);
+
+const defaultEval = evaluateEsimReadiness({
+  device: 'iphone_intl_esim',
+  carrierLock: 'unlocked',
+  needsPlus86Sms: false,
+  tripDays: 10,
+  usageTier: 'standard',
+  homeRoamingDailyUsd: 10,
+  esimPackEstimateUsd: 18,
+});
+
+const defaultVerdict = t.verdicts[defaultEval.verdict];
+
+const clientLabels = {
+  verdicts: t.verdicts,
+  recommendedDataLabel: t.recommendedDataLabel,
+  roamingTotalLabel: t.roamingTotalLabel,
+  esimEstimateLabel: t.esimEstimateLabel,
+  savingsLabel: t.savingsLabel,
+  plus86Heading: t.plus86Heading,
+  plus86Body: t.plus86Body,
+};
+
+const jsonLd = buildToolJsonLd({
+  locale,
+  slug: 'china-esim-compatibility-checker',
+  title: t.heading,
+  description: t.seoDesc,
+  dateModified: '2026-12-28',
+  toolsLabel: ui.toolsLabel,
+  faqs: t.faqs,
+});
+---
+<BaseLayout
+  locale={locale}
+  title={t.seoTitle}
+  description={t.seoDesc}
+  canonical={canonical}
+  alternates={alternates}
+  langRoutes={langRoutes}
+  jsonLd={jsonLd}
+>
+  <Header copy={siteCopy} homeHref={homeHref} langOptions={TOOL_SELECT_LOCALE_ORDER} />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={homeHref}>{ui.homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      <a href={toolsIndexHref}>{ui.toolsLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{t.heading}</span>
+    </nav>
+
+    <article class="doc-card" data-esim-tool>
+      <div class="doc-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{t.eyebrow}</span>
+        <span class="verified-chip">{chipBadge}</span>
+      </div>
+      <h1>{t.heading}</h1>
+      <p class="doc-lede">{t.answerFirst}</p>
+
+      {ui.reviewNote && (
+        <p class="legal-review-note">
+          {ui.reviewNote}{' '}
+          <a href={subpath}>English verified version</a>.
+        </p>
+      )}
+
+      <div class="tool-panel">
+        <div class="tool-two-col">
+          <div class="tool-step">
+            <label for="esim-device">{t.deviceLabel}</label>
+            <select id="esim-device" class="tool-input">
+              {Object.entries(t.deviceOptions).map(([val, label]) => (
+                <option value={val} selected={val === 'iphone_intl_esim'}>{label}</option>
+              ))}
+            </select>
+          </div>
+          <div class="tool-step">
+            <label for="esim-lock">{t.lockLabel}</label>
+            <select id="esim-lock" class="tool-input">
+              {Object.entries(t.lockOptions).map(([val, label]) => (
+                <option value={val} selected={val === 'unlocked'}>{label}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="tool-step tool-fieldset">
+          <legend>{t.smsLabel}</legend>
+          <label class="tool-radio">
+            <input type="radio" name="esim-sms" value="no" checked />
+            <span>{t.smsNo}</span>
+          </label>
+          <label class="tool-radio">
+            <input type="radio" name="esim-sms" value="yes" />
+            <span>{t.smsYes}</span>
+          </label>
+        </fieldset>
+
+        <div class="tool-two-col">
+          <div class="tool-step">
+            <label for="esim-days">{t.tripDaysLabel}</label>
+            <input id="esim-days" class="tool-input" type="number" min="1" max="90" value="10" inputmode="numeric" />
+          </div>
+          <div class="tool-step">
+            <label for="esim-usage">{t.usageLabel}</label>
+            <select id="esim-usage" class="tool-input">
+              {Object.entries(t.usageOptions).map(([val, label]) => (
+                <option value={val} selected={val === 'standard'}>{label}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div class="tool-two-col">
+          <div class="tool-step">
+            <label for="esim-home-daily">{t.homeDailyLabel}</label>
+            <input id="esim-home-daily" class="tool-input" type="number" min="0" max="50" step="0.5" value="10" inputmode="decimal" />
+          </div>
+          <div class="tool-step">
+            <label for="esim-pack-usd">{t.esimPackLabel}</label>
+            <input id="esim-pack-usd" class="tool-input" type="number" min="0" max="300" step="1" value="18" inputmode="decimal" />
+          </div>
+        </div>
+        <p class="result-meta">{t.pricingHonestyNote}</p>
+
+        <button type="button" class="btn btn-primary" id="esim-check-btn">{t.checkBtn}</button>
+
+        <div id="esim-result" class="tool-result" data-tone={defaultEval.tone} aria-live="polite">
+          <span class="result-badge" id="esim-badge">{defaultVerdict.badge}</span>
+          <h2 id="esim-title">{defaultVerdict.title}</h2>
+          <p id="esim-body">{defaultVerdict.body}</p>
+          <p class="result-meta" id="esim-next-step"><strong>{defaultVerdict.nextStep}</strong></p>
+          <p
+            class="closed-banner"
+            data-tone="open"
+            id="esim-plus86-banner"
+            hidden={!defaultEval.recommendPlus86Companion}
+          >
+            {t.plus86Heading} — {t.plus86Body}
+          </p>
+
+          <div class="ticket-times-grid">
+            <div class="time-tile">
+              <span class="time-tile-label">{t.recommendedDataLabel}</span>
+              <strong id="esim-tier-out" dir="ltr">{defaultEval.suggestedDataTierGb} GB / {defaultEval.recommendedDays}d</strong>
+              <span class="result-meta" id="esim-est-gb" dir="ltr">~{defaultEval.estimatedTotalGb} GB</span>
+            </div>
+            <div class="time-tile">
+              <span class="time-tile-label">{t.roamingTotalLabel} vs {t.esimEstimateLabel}</span>
+              <strong id="esim-cost-out" dir="ltr">${defaultEval.homeRoamingTotalUsd.toFixed(2)} vs ${defaultEval.esimPackEstimateUsd.toFixed(2)}</strong>
+              <span class="result-meta" id="esim-savings-out" dir="ltr">{t.savingsLabel}: ${defaultEval.estimatedSavingsUsd.toFixed(2)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="doc-section">
+        <h2>{t.plus86Heading}</h2>
+        <p>{t.plus86Body}</p>
+      </section>
+
+      <section class="doc-section">
+        <h2>{t.lockStepsHeading}</h2>
+        <ul class="doc-list">
+          {t.lockSteps.map((step) => <li>{step}</li>)}
+        </ul>
+      </section>
+
+      <aside class="verified-summary warn-box">
+        <h2>{t.disclaimerHeading}</h2>
+        <p>{t.disclaimerBody}</p>
+        <div class="vs-sources">
+          <ul>
+            <li><a href="https://english.www.gov.cn/2025special/bizexpatsinchina2025" rel="noopener noreferrer" target="_blank">China gov.cn: Applying for a SIM with your passport &amp; mobile data tips</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="doc-section">
+        <h2>{t.tableHeading}</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                {t.tableHeaders.map((h) => <th>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {t.tableRows.map((row) => (
+                <tr>
+                  {row.map((cell) => <td>{cell}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="tool-callout">
+        <h2>{t.relatedGuideLabel}</h2>
+        <p>{t.relatedGuideDesc}</p>
+        <a class="btn btn-glass btn-sm" href={guideHref}>{t.relatedGuideLabel} <span class="dir-arrow" aria-hidden="true">→</span></a>
+      </aside>
+
+      <section class="doc-section">
+        <h2>FAQ</h2>
+        <div class="faq-list">
+          {t.faqs.map((item) => (
+            <details class="faq-item" open>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script is:inline id="esim-labels-data" type="application/json" set:html={JSON.stringify(clientLabels)} />
+  <script src="../scripts/tools-and-cards.ts"></script>
+  <Footer copy={siteCopy} />
+</BaseLayout>

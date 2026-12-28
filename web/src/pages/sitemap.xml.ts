@@ -3,9 +3,11 @@ import {
   GUIDE_LOCALES,
   LOCALES,
   LOCALE_CODES,
+  PAGE_LOCALES,
   TOOL_LOCALES,
   canonicalUrl,
   localizedSubpath,
+  type PageLocaleCode,
 } from '../data/seo';
 import { GUIDE_SLUGS } from '../data/guides-types';
 import {
@@ -21,16 +23,16 @@ import {
   getAllCities,
 } from '../lib/city-data';
 
-const LASTMOD = '2026-12-26';
+const LASTMOD = '2026-12-28';
 
 function renderLocalizedGroup(
   subpath: string,
   lastmod: string,
-  locales: readonly (typeof GUIDE_LOCALES)[number][],
+  locales: readonly PageLocaleCode[],
 ): string[] {
   const alts = locales.map(
     (code) =>
-      `    <xhtml:link rel="alternate" hreflang="${LOCALES[code].hreflang}" href="${canonicalUrl(localizedSubpath(code, subpath))}" />`,
+      `    <xhtml:link rel="alternate" hreflang="${PAGE_LOCALES[code].hreflang}" href="${canonicalUrl(localizedSubpath(code, subpath))}" />`,
   );
   alts.push(
     `    <xhtml:link rel="alternate" hreflang="x-default" href="${canonicalUrl(localizedSubpath('en', subpath))}" />`,
@@ -79,6 +81,10 @@ ${homeAlternates.join('\n')}
     TOOL_LOCALES,
   );
   const transitToolUrls = renderLocalizedGroup('/tools/china-train-vs-flight', LASTMOD, TOOL_LOCALES);
+  const taxiToolUrls = renderLocalizedGroup('/tools/chinese-taxi-address-card', LASTMOD, TOOL_LOCALES);
+  const taxRefundToolUrls = renderLocalizedGroup('/tools/china-tax-refund-calculator', LASTMOD, TOOL_LOCALES);
+  const esimToolUrls = renderLocalizedGroup('/tools/china-esim-compatibility-checker', LASTMOD, TOOL_LOCALES);
+  const allergyToolUrls = renderLocalizedGroup('/tools/chinese-allergy-halal-card', LASTMOD, TOOL_LOCALES);
 
   const singleUrl = (p: string, lastmod: string) => `  <url>
     <loc>${canonicalUrl(p)}</loc>
@@ -99,6 +105,7 @@ ${homeAlternates.join('\n')}
   ];
 
   const extraUrls = [
+    singleUrl('/concierge', LASTMOD),
     singleUrl('/methodology', LASTMOD),
     singleUrl('/terms', '2026-12-24'),
     singleUrl('/refund-policy', '2026-12-24'),
@@ -117,6 +124,10 @@ ${visaToolUrls.join('\n')}
 ${ticketToolUrls.join('\n')}
 ${feeToolUrls.join('\n')}
 ${transitToolUrls.join('\n')}
+${taxiToolUrls.join('\n')}
+${taxRefundToolUrls.join('\n')}
+${esimToolUrls.join('\n')}
+${allergyToolUrls.join('\n')}
 ${cityUrls.join('\n')}
 ${ticketUrls.join('\n')}
 ${compareUrls.join('\n')}

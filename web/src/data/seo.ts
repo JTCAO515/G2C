@@ -1,3 +1,5 @@
+import { resolveAppStoreUrl } from '../lib/aasa';
+
 export const SITE_URL = 'https://go2china.space';
 export const BRAND_NAME = 'Go2China';
 export const ASSISTANT_NAME = 'Lio';
@@ -20,8 +22,12 @@ export const PARTNERSHIP_EMAIL = 'hello@go2china.space';
 export const LOCALE_CODES = ['en', 'zh', 'ja', 'ko', 'fr', 'es', 'ru', 'ar'] as const;
 export type LocaleCode = (typeof LOCALE_CODES)[number];
 
+export const TOOL_LOCALES = ['en', 'zh', 'ja', 'ko', 'fr', 'es', 'ru', 'de', 'ar'] as const;
+export type ToolLocaleCode = (typeof TOOL_LOCALES)[number];
+export type PageLocaleCode = LocaleCode | ToolLocaleCode;
+
 export interface LocaleMeta {
-  code: LocaleCode;
+  code: PageLocaleCode;
   htmlLang: string;
   hreflang: string;
   ogLocale: string;
@@ -105,8 +111,34 @@ export const LOCALES: Record<LocaleCode, LocaleMeta> = {
   },
 };
 
-// Keep select option order aligned with the existing web/i18n.js test expectations.
+// Keep homepage select option order aligned with the existing web/i18n.js test expectations.
 export const SELECT_LOCALE_ORDER: LocaleCode[] = ['en', 'zh', 'ru', 'es', 'ar', 'fr', 'ja', 'ko'];
+
+// 9-language tool hub selector order (adds German de alongside the 8 site languages).
+export const TOOL_SELECT_LOCALE_ORDER: ToolLocaleCode[] = [
+  'en',
+  'zh',
+  'ru',
+  'es',
+  'ar',
+  'fr',
+  'de',
+  'ja',
+  'ko',
+];
+
+export const PAGE_LOCALES: Record<PageLocaleCode, LocaleMeta> = {
+  ...LOCALES,
+  de: {
+    code: 'de',
+    htmlLang: 'de',
+    hreflang: 'de',
+    ogLocale: 'de_DE',
+    nativeLabel: 'Deutsch',
+    path: '/',
+    dir: 'ltr',
+  },
+};
 
 // Consistent entity disambiguation sentence used across HTML, JSON-LD and llms.txt.
 export const ENTITY_DEFINITION_EN =
@@ -131,21 +163,24 @@ export function alternateLinksForHome() {
 export const GUIDE_LOCALES = ['en', 'ja', 'ko', 'fr', 'es', 'ru', 'ar'] as const;
 export type GuideLocaleCode = (typeof GUIDE_LOCALES)[number];
 
-export const TOOL_LOCALES = ['en', 'ja', 'ko'] as const;
-export type ToolLocaleCode = (typeof TOOL_LOCALES)[number];
-
-export function localizedSubpath(locale: GuideLocaleCode, subpath: string): string {
+export function localizedSubpath(locale: PageLocaleCode, subpath: string): string {
   const clean = subpath.startsWith('/') ? subpath : `/${subpath}`;
   return locale === 'en' ? clean : `/${locale}${clean}`;
 }
 
+export function toolLangRoutesFor(subpath: string): Record<ToolLocaleCode, string> {
+  return Object.fromEntries(
+    TOOL_LOCALES.map((code) => [code, localizedSubpath(code, subpath)]),
+  ) as Record<ToolLocaleCode, string>;
+}
+
 export function alternateLinksForSubpath(
   subpath: string,
-  locales: readonly GuideLocaleCode[] = GUIDE_LOCALES,
+  locales: readonly PageLocaleCode[] = GUIDE_LOCALES,
 ) {
   return [
     ...locales.map((code) => ({
-      hreflang: LOCALES[code].hreflang,
+      hreflang: PAGE_LOCALES[code].hreflang,
       href: canonicalUrl(localizedSubpath(code, subpath)),
     })),
     { hreflang: 'x-default', href: canonicalUrl(localizedSubpath('en', subpath)) },
@@ -160,6 +195,19 @@ export function buildHomeJsonLd(params: {
 }) {
   const meta = LOCALES[params.locale];
   const pageUrl = canonicalUrl(meta.path);
+  const runtimeEnv = (
+    globalThis as { process?: { env?: Record<string, string | undefined> } }
+  ).process?.env;
+  const importMetaEnv =
+    typeof import.meta !== 'undefined'
+      ? (import.meta as { env?: Record<string, string | undefined> }).env
+      : undefined;
+  const appStoreUrl = resolveAppStoreUrl({
+    PUBLIC_APP_STORE_ID:
+      importMetaEnv?.PUBLIC_APP_STORE_ID || runtimeEnv?.PUBLIC_APP_STORE_ID,
+    APPLE_APP_STORE_ID:
+      importMetaEnv?.APPLE_APP_STORE_ID || runtimeEnv?.APPLE_APP_STORE_ID,
+  });
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -238,20 +286,21 @@ export function buildHomeJsonLd(params: {
         },
         publisher: { '@id': `${SITE_URL}/#organization` },
         featureList: [
-          'Decision cards with one recommendation, two reasons and one trade-off',
-          'Trip planner with Today, Itinerary and Map views',
-          'Chinese driver address cards and menu ordering cards',
-          'Verified Alipay & Weixin Pay foreign-card fee calculator and 12306 rail guides',
-          'Translation and scanning tools',
-          'User-controlled travel memory separating personal allergies and companion preferences',
-          'Links to DiDi, Amap, 12306 and Trip.com where bookings and payments happen',
+          'Focus-first Lio chat with AnswerBlock v2 decision cards (one recommendation, two reasons, one trade-off)',
+          'Trip planner with Now and Full Plan views plus offline-ready pure Chinese Show Cards',
+          'Offline mainland China emergency hotlines (110/120/119/122/12308/12367) and anti-scam cards',
+          '9-language free web travel tools: 240h visa checker, ticket drop calculator, Weixin Pay fee calculator, train vs flight, Chinese taxi cards, 11% tax refund calculator, eSIM lock checker and allergy/Halal cards',
+          'Bilingual remote concierge request service for mainland phone calls and non-exclusive restaurant bookings',
+          'User-controlled travel memory with strict zero-PII boundaries',
+          'Transparent hand-offs to official channels (12306, DiDi, Amap, Trip.com)',
         ],
+        ...(appStoreUrl ? { downloadUrl: appStoreUrl } : {}),
         offers: {
           '@type': 'Offer',
           price: '0',
           priceCurrency: 'USD',
-          availability: 'https://schema.org/PreOrder',
-          url: `${SITE_URL}/#early-access`,
+          availability: 'https://schema.org/InStock',
+          url: appStoreUrl || `${SITE_URL}/`,
         },
       },
       {
@@ -460,7 +509,7 @@ export function buildGuideJsonLd(params: {
   faqs: Array<{ q: string; a: string }>;
   sources: Array<{ label: string; url: string }>;
 }) {
-  const meta = LOCALES[params.locale];
+  const meta = PAGE_LOCALES[params.locale];
   const homeUrl = canonicalUrl(meta.path);
   const indexUrl = canonicalUrl(localizedSubpath(params.locale, '/guides'));
   const pageUrl = canonicalUrl(localizedSubpath(params.locale, `/guides/${params.slug}`));
@@ -517,7 +566,7 @@ export function buildGuideIndexJsonLd(params: {
   guidesLabel: string;
   items: Array<{ name: string; url: string }>;
 }) {
-  const meta = LOCALES[params.locale];
+  const meta = PAGE_LOCALES[params.locale];
   const homeUrl = canonicalUrl(meta.path);
   const pageUrl = canonicalUrl(localizedSubpath(params.locale, '/guides'));
   return {
@@ -564,7 +613,7 @@ export function buildToolJsonLd(params: {
   toolsLabel: string;
   faqs: Array<{ q: string; a: string }>;
 }) {
-  const meta = LOCALES[params.locale];
+  const meta = PAGE_LOCALES[params.locale];
   const homeUrl = canonicalUrl(meta.path);
   const indexUrl = canonicalUrl(localizedSubpath(params.locale, '/tools'));
   const pageUrl = canonicalUrl(localizedSubpath(params.locale, `/tools/${params.slug}`));
@@ -625,7 +674,7 @@ export function buildToolsIndexJsonLd(params: {
   toolsLabel: string;
   items: Array<{ name: string; url: string }>;
 }) {
-  const meta = LOCALES[params.locale];
+  const meta = PAGE_LOCALES[params.locale];
   const homeUrl = canonicalUrl(meta.path);
   const pageUrl = canonicalUrl(localizedSubpath(params.locale, '/tools'));
   return {
@@ -841,6 +890,74 @@ export function buildCompareJsonLd(params: {
         '@id': `${pageUrl}#faq`,
         inLanguage: 'en',
         isPartOf: { '@id': `${pageUrl}#article` },
+        mainEntity: params.faqs.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
+      },
+    ],
+  };
+}
+
+export function buildConciergeJsonLd(params: {
+  title: string;
+  description: string;
+  dateModified: string;
+  faqs: Array<{ q: string; a: string }>;
+  tiers: Array<{ name: string; priceUsd: string; description: string }>;
+}) {
+  const pageUrl = canonicalUrl('/concierge');
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...sharedGraphNodes(),
+      {
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        url: pageUrl,
+        name: params.title,
+        description: params.description,
+        serviceType: 'Bilingual Remote Travel Concierge (Mainland China)',
+        areaServed: {
+          '@type': 'Country',
+          name: 'China',
+        },
+        provider: { '@id': `${SITE_URL}/#organization` },
+        offers: params.tiers.map((tier) => ({
+          '@type': 'Offer',
+          name: tier.name,
+          description: tier.description,
+          price: tier.priceUsd,
+          priceCurrency: 'USD',
+          url: pageUrl,
+        })),
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: params.title,
+        description: params.description,
+        inLanguage: 'en',
+        dateModified: params.dateModified,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: { '@id': `${pageUrl}#service` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Go2China', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Remote Concierge', item: pageUrl },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        inLanguage: 'en',
+        isPartOf: { '@id': `${pageUrl}#webpage` },
         mainEntity: params.faqs.map((item) => ({
           '@type': 'Question',
           name: item.q,

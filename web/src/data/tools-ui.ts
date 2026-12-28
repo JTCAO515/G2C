@@ -1,4 +1,5 @@
 import type { ToolLocale } from './guides-types';
+import { TOOLS_UI_EXTRA } from './tools-ui-extra';
 
 export interface ToolsUiCopy {
   toolsLabel: string;
@@ -97,18 +98,18 @@ export const TOOLS_UI: Record<ToolLocale, ToolsUiCopy> = {
     toolsLabel: 'Free tools',
     guidesLabel: 'Guides',
     homeLabel: 'Go2China',
-    indexSeoTitle: 'Free China Travel Calculators & Checkers — Go2China',
+    indexSeoTitle: 'Free China Travel Calculators & Chinese Cards (8 Tools) — Go2China',
     indexSeoDesc:
-      'Four free, zero-tracking tools built from verified official China travel data: visa-free & 240h transit checker, attraction ticket release countdown, Weixin Pay foreign-card fee calculator and 14-city train vs flight estimator.',
-    indexEyebrow: 'Free planning tools',
-    indexHeading: 'Practical China trip checkers',
+      'Eight free, zero-tracking China travel tools in 9 languages: 240h visa checker, attraction ticket countdown, Weixin Pay fee calculator, train vs flight, Chinese taxi card, 11% tax refund calculator, eSIM lock checker and allergy/Halal card.',
+    indexEyebrow: 'Free planning tools (9 languages)',
+    indexHeading: 'Practical China trip checkers & Chinese cards',
     indexLede:
       'No login, no third-party trackers, instant browser calculation backed by Go2China’s verified official datasets.',
     openTool: 'Open tool',
-    roadmapHeading: 'Also included inside verified guides',
+    roadmapHeading: 'Need a bilingual Chinese phone call or restaurant booking?',
     roadmapNote:
-      'Need a Chinese food allergy & diet card to show restaurant staff? Open the embedded card builder inside our Food Allergy & Diet Cards guide.',
-    allergyCardLinkLabel: 'China food allergy & diet cards',
+      'Explore our 14 city guides, 15 official ticket rules, or submit a request on our bilingual remote Concierge page.',
+    allergyCardLinkLabel: 'Food allergy & Halal card builder',
     reviewNote: '',
     visa: {
       seoTitle: 'China Visa-Free & 240-Hour Transit Checker (2026) — Go2China',
@@ -296,17 +297,17 @@ export const TOOLS_UI: Record<ToolLocale, ToolsUiCopy> = {
     toolsLabel: '無料ツール',
     guidesLabel: 'ガイド',
     homeLabel: 'Go2China',
-    indexSeoTitle: '中国旅行 無料計算ツール・チェッカー — Go2China',
+    indexSeoTitle: '中国旅行 無料計算ツール・中国語カード（全8種）— Go2China',
     indexSeoDesc:
-      'トラッキング無し・ログイン不要で使える中国旅行ツール4種：ビザ免除＆240時間トランジット判定、景区チケット発売カウントダウン、Weixin Pay外カード手数料計算、14都市「高速鉄道 vs 飛行機」所要時間比較。',
-    indexEyebrow: '無料プランニングツール',
-    indexHeading: '中国旅行の実用チェッカー',
+      'トラッキング無し・ログイン不要で使える9言語対応の中国旅行ツール8種：ビザ免除＆240h判定、景区チケット発売計算、Weixin Pay手数料、高速鉄道vs飛行機、大文字タクシーカード、11%離境退税計算、eSIMロック確認、アレルギー・ハラールカード。',
+    indexEyebrow: '無料プランニングツール（9言語）',
+    indexHeading: '中国旅行の実用チェッカー＆中国語提示カード',
     indexLede:
       'ログイン不要・外部送信ゼロ。Go2China が公式情報から整備した検証済みデータをもとにブラウザ内で即座に計算します。',
     openTool: 'ツールを開く',
-    roadmapHeading: 'ガイド内に組み込まれたカード作成機能',
+    roadmapHeading: '中国語での電話確認や人気レストラン予約が必要ですか？',
     roadmapNote:
-      '飲食店で提示できる中国語アレルギー・食事制限カードは「中国語アレルギー・食事制限カード」ガイドページ内で作成できます。',
+      '8種の無料ツールに加え、14都市ガイド・15施設の公式チケット規則や、バイリンガル遠隔コンシェルジュもご利用いただけます。',
     allergyCardLinkLabel: '中国語アレルギー・食事制限カード',
     reviewNote:
       '本ページの日本語表記はネイティブ担当者による最終校閲前です。出入国やチケット予約などの重要事項は、英語版および各公式機関の最新発表を優先してご確認ください。',
@@ -496,17 +497,17 @@ export const TOOLS_UI: Record<ToolLocale, ToolsUiCopy> = {
     toolsLabel: '무료 도구',
     guidesLabel: '가이드',
     homeLabel: 'Go2China',
-    indexSeoTitle: '중국 여행 무료 계산기·체커 — Go2China',
+    indexSeoTitle: '중국 여행 무료 계산기·중국어 카드 (8종) — Go2China',
     indexSeoDesc:
-      '로그인·추적 스크립트 없는 중국 여행 무료 도구 4종: 무비자·240시간 경유 자가진단, 관광지 티켓 오픈 카운트다운, 위챗페이 해외카드 수수료 계산기, 14개 도시 고속철도 vs 항공편 비교기.',
-    indexEyebrow: '무료 여행 도구',
-    indexHeading: '실용적인 중국 여행 체커',
+      '로그인·추적 없는 9개 언어 중국 여행 무료 도구 8종: 무비자·240h 진단, 티켓 오픈 카운트다운, 위챗페이 수수료, 고속철도 vs 항공편, 큰 글씨 택시 카드, 11% 세금 환급 계산기, eSIM 락 확인, 알레르기·할랄 카드.',
+    indexEyebrow: '무료 여행 도구 (9개 언어)',
+    indexHeading: '실용적인 중국 여행 체커 및 중국어 제시 카드',
     indexLede:
       '로그인과 외부 추적 없이 Go2China가 공식 출처로 검증한 데이터를 바탕으로 브라우저에서 바로 계산합니다.',
     openTool: '도구 열기',
-    roadmapHeading: '가이드 내장 카드 도구',
+    roadmapHeading: '중국어 전화 확인이나 인기 식당 예약이 필요하신가요?',
     roadmapNote:
-      '중국 식당에 보여줄 음식 알레르기·식단 카드는 「중국어 알레르기·식단 카드」 가이드 페이지 안에서 바로 만들 수 있습니다.',
+      '8종의 무료 도구 외에도 14개 도시 가이드, 15곳 공식 티켓 규정 및 이중언어 원격 컨시어지 페이지를 이용할 수 있습니다.',
     allergyCardLinkLabel: '중국어 알레르기·식단 카드',
     reviewNote:
       '본 한국어 페이지는 원어민 담당자의 최종 검수 전입니다. 출입국 및 티켓 예약 등 중요 규정은 영문판과 각 공식 기관의 최신 공지를 기준으로 확인하세요.',
@@ -692,4 +693,5 @@ export const TOOLS_UI: Record<ToolLocale, ToolsUiCopy> = {
       ],
     },
   },
+  ...TOOLS_UI_EXTRA,
 };

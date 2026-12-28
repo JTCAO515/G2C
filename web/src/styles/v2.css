@@ -3230,6 +3230,193 @@ fieldset.choice legend em {
   line-height: 1.45;
 }
 
+/* Build 110 micro-tools & /concierge page polish + RTL support */
+.taxi-showcard-preview {
+  padding: clamp(18px, 3vw, 28px);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #fffdfb 0%, #f6eff2 100%);
+  border: 1.5px solid rgba(70, 53, 73, 0.18);
+  text-align: center;
+  display: grid;
+  gap: 8px;
+}
+
+.taxi-lead-zh {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.taxi-lead-pinyin {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted-light);
+}
+
+.taxi-big-zh {
+  margin: 4px 0 0;
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 700;
+  color: var(--plum);
+  line-height: 1.25;
+}
+
+.taxi-pinyin-out {
+  margin: 0;
+  font-size: 15px;
+  color: var(--plum-deep);
+  font-weight: 500;
+}
+
+.taxi-addr-out {
+  margin: 2px 0 0;
+  font-size: 17px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.taxi-ref-out {
+  margin: 6px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 13px;
+  color: var(--muted-light);
+}
+
+.taxi-phrases-out {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(70, 53, 73, 0.05);
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--plum);
+}
+
+.driver-modal-card.is-flipped {
+  transform: rotate(180deg);
+}
+
+.concierge-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.concierge-tier-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.concierge-price {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--plum);
+}
+
+.concierge-price span {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.concierge-tier-cta {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.concierge-preview-box {
+  margin: 0;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+.lang-fallback-notice {
+  max-width: var(--wrap);
+  margin: 8px auto 0;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: var(--amber-soft);
+  border: 1px solid rgba(138, 90, 24, 0.25);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.45;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.lang-fallback-notice[hidden] {
+  display: none;
+}
+
+.lang-fallback-link {
+  color: var(--plum-deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lang-fallback-dismiss {
+  margin-inline-start: auto;
+  border: 1px solid rgba(70, 53, 73, 0.18);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--plum);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  line-height: 1;
+  font-size: 16px;
+}
+
+[dir="rtl"] .time-tile [dir="ltr"] {
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] .breadcrumbs,
+[dir="rtl"] .doc-meta-row,
+[dir="rtl"] .allergy-actions,
+[dir="rtl"] .guide-cta-actions {
+  direction: rtl;
+}
+
+[dir="rtl"] .tool-panel,
+[dir="rtl"] .tool-result,
+[dir="rtl"] .doc-section,
+[dir="rtl"] .verified-summary,
+[dir="rtl"] .method-table th,
+[dir="rtl"] .method-table td {
+  text-align: start;
+}
+
+[dir="rtl"] .allergy-chip {
+  text-align: start;
+}
+
+@media (max-width: 900px) {
+  .concierge-tier-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 680px) {
   .tool-two-col,
   .ticket-times-grid,

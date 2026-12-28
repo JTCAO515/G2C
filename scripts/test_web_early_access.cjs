@@ -52,8 +52,9 @@ function configure(t, base) {
   }
 }
 
-test("accepts JSON with charset and forwards the validated form once", async (t) => {
+test("accepts JSON with charset and forwards the validated form once with anonymous refId and policyVersion", async (t) => {
   configure(t, "https://eu-api.jotform.com/");
+  const infoLog = t.mock.method(console, "info", () => {});
   const outbound = t.mock.method(globalThis, "fetch", async (url, options) => {
     assert.equal(url, "https://eu-api.jotform.com/form/local-test-form/submissions");
     assert.equal(options.method, "POST");
@@ -61,10 +62,18 @@ test("accepts JSON with charset and forwards the validated form once", async (t)
     assert.equal(options.body.get("submission[3]"), application.email);
     return Response.json({ responseCode: 200 });
   });
-  const body = Buffer.from(JSON.stringify(application));
-  assert.deepEqual(await submit({ body, headers: { "content-type": "application/json; charset=utf-8" } }),
-    { status: 200, result: { ok: true } });
+  const body = Buffer.from(JSON.stringify({ ...application, policyVersion: "1.8" }));
+  const res = await submit({ body, headers: { "content-type": "application/json; charset=utf-8" } });
+  assert.equal(res.status, 200);
+  assert.equal(res.result.ok, true);
+  assert.match(res.result.refId, /^G2C-EA-[0-9A-F]{12}$/);
+  assert.equal(res.result.policyVersion, "1.8");
   assert.equal(outbound.mock.callCount(), 1);
+  assert.equal(infoLog.mock.callCount(), 1);
+  const loggedPayload = JSON.parse(infoLog.mock.calls[0].arguments[1]);
+  assert.equal(loggedPayload.refId, res.result.refId);
+  assert.equal(loggedPayload.policyVersion, "1.8");
+  assert.doesNotMatch(JSON.stringify(infoLog.mock.calls[0].arguments), /guest@example\.com|Test Guest/);
 });
 
 test("enforces the same byte limit for parsed, buffered, string and streamed JSON", async (t) => {
@@ -117,7 +126,17 @@ test("requires the consent to processing outside mainland China and never forwar
       { status: 400, result: { ok: false, error: "consent_required", field: "consentAbroad" } }, String(consentAbroad));
   }
   assert.equal(outbound.mock.callCount(), 0);
-  assert.deepEqual(await submit({ body: application }), { status: 200, result: { ok: true } });
+  const okRes = await submit({ body: application });
+  assert.equal(okRes.status, 200);
+  assert.equal(okRes.result.ok, true);
+  assert.match(okRes.result.refId, /^G2C-EA-[0-9A-F]{12}$/);
+  assert.equal(okRes.result.policyVersion, "1.8");
+  assert.equal(outbound.mock.callCount(), 1);
+  // Mismatched privacy policy version is explicitly rejected with 400 (never silently accepted).
+  assert.deepEqual(await submit({ body: { ...application, policyVersion: "1.0" } }), {
+    status: 400,
+    result: { ok: false, error: "policy_version_mismatch", field: "policyVersion", expectedPolicyVersion: "1.8" }
+  });
   assert.equal(outbound.mock.callCount(), 1);
   // The Jotform form has no question for the consent: only known question ids are sent.
   const sent = [...outbound.mock.calls[0].arguments[1].body.keys()];
@@ -125,11 +144,16 @@ test("requires the consent to processing outside mainland China and never forwar
   assert.doesNotMatch(outbound.mock.calls[0].arguments[1].body.toString(), /consent/i);
 });
 
-test("spam traps still answer ok without the consent and forward nothing", async (t) => {
+test("honeypot still answers silent ok while fast autofill (<2500ms) returns explicit 429 retry without silently dropping", async (t) => {
   configure(t);
   const outbound = t.mock.method(globalThis, "fetch", async () => Response.json({ responseCode: 200 }));
   const { consentAbroad, ...withoutConsent } = application;
   assert.deepEqual(await submit({ body: { ...withoutConsent, website: "http://spam.example" } }), { status: 200, result: { ok: true } });
+  const fast = await submit({ body: { ...application, elapsedMs: 800 } });
+  assert.equal(fast.status, 429);
+  assert.equal(fast.result.ok, false);
+  assert.equal(fast.result.error, "too_fast_retry");
+  assert.ok(fast.result.retryAfterMs >= 500 && fast.result.retryAfterMs <= 2500);
   assert.equal(outbound.mock.callCount(), 0);
 });
 

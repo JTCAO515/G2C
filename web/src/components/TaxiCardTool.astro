@@ -1,0 +1,274 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { getToolChromeCopy } from '../data/tools-chrome';
+import { TOOLS_UI } from '../data/tools-ui';
+import { TOOLS_B110_UI } from '../data/tools-b110-ui';
+import { TAXI_PRESET_LABELS, TOOL_CHIP_BADGES } from '../data/tools-b110-i18n-labels';
+import {
+  TAXI_LEAD_PINYIN,
+  TAXI_LEAD_ZH,
+  TAXI_PHRASE_OPTIONS,
+  TAXI_PRESET_DESTINATIONS,
+} from '../lib/taxi-card';
+import {
+  TOOL_LOCALES,
+  TOOL_SELECT_LOCALE_ORDER,
+  alternateLinksForSubpath,
+  buildToolJsonLd,
+  canonicalUrl,
+  localizedSubpath,
+  toolLangRoutesFor,
+} from '../data/seo';
+import type { ToolLocale } from '../data/guides-types';
+
+interface Props {
+  locale: ToolLocale;
+}
+
+const { locale } = Astro.props;
+const siteCopy = getToolChromeCopy(locale);
+const ui = TOOLS_UI[locale];
+const t = TOOLS_B110_UI[locale].taxi;
+const chipBadge = TOOL_CHIP_BADGES[locale].taxi;
+const presetLabels = TAXI_PRESET_LABELS[locale];
+const subpath = '/tools/chinese-taxi-address-card';
+const canonical = canonicalUrl(localizedSubpath(locale, subpath));
+const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
+const homeHref = locale === 'en' || locale === 'de' ? '/' : `/${locale}`;
+const guideLocale = locale === 'zh' || locale === 'de' ? 'en' : locale;
+const toolsIndexHref = localizedSubpath(locale, '/tools');
+const guideHref = localizedSubpath(guideLocale, '/guides/didi-taxi-metro-china');
+const langRoutes = toolLangRoutesFor(subpath);
+
+const localizedPresets = TAXI_PRESET_DESTINATIONS.map((dest) => ({
+  ...dest,
+  cityLocal: presetLabels.cities[dest.cityEn] || dest.cityEn,
+  nameLocal: presetLabels.names[dest.id] || dest.nameEn,
+}));
+const defaultPreset = localizedPresets[3]; // The Bund, Shanghai
+
+const clientLabels = {
+  leadZh: TAXI_LEAD_ZH,
+  leadPinyin: TAXI_LEAD_PINYIN,
+  emptyPreview: t.emptyPreview,
+  piiDetectedWarn: t.piiDetectedWarn,
+};
+
+const jsonLd = buildToolJsonLd({
+  locale,
+  slug: 'chinese-taxi-address-card',
+  title: t.heading,
+  description: t.seoDesc,
+  dateModified: '2026-12-28',
+  toolsLabel: ui.toolsLabel,
+  faqs: t.faqs,
+});
+---
+<BaseLayout
+  locale={locale}
+  title={t.seoTitle}
+  description={t.seoDesc}
+  canonical={canonical}
+  alternates={alternates}
+  langRoutes={langRoutes}
+  jsonLd={jsonLd}
+>
+  <Header copy={siteCopy} homeHref={homeHref} langOptions={TOOL_SELECT_LOCALE_ORDER} />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={homeHref}>{ui.homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      <a href={toolsIndexHref}>{ui.toolsLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{t.heading}</span>
+    </nav>
+
+    <article class="doc-card" data-taxi-tool>
+      <div class="doc-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{t.eyebrow}</span>
+        <span class="verified-chip">{chipBadge}</span>
+      </div>
+      <h1>{t.heading}</h1>
+      <p class="doc-lede">{t.answerFirst}</p>
+
+      {ui.reviewNote && (
+        <p class="legal-review-note">
+          {ui.reviewNote}{' '}
+          <a href={subpath}>English verified version</a>.
+        </p>
+      )}
+
+      <div class="tool-panel">
+        <div class="tool-step">
+          <label for="taxi-preset">{t.presetLabel}</label>
+          <select id="taxi-preset" class="tool-input">
+            <option value="">{t.customOption}</option>
+            {localizedPresets.map((dest) => (
+              <option value={dest.id} selected={dest.id === defaultPreset.id}>
+                {dest.cityLocal} — {dest.nameLocal}{locale === 'zh' ? '' : ` (${dest.nameZh})`}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div class="tool-two-col">
+          <div class="tool-step">
+            <label for="taxi-dest-zh">{t.destZhLabel}</label>
+            <input
+              id="taxi-dest-zh"
+              class="tool-input"
+              type="text"
+              maxlength="120"
+              value={defaultPreset.nameZh}
+              placeholder={t.destZhPlaceholder}
+              dir="ltr"
+            />
+          </div>
+          <div class="tool-step">
+            <label for="taxi-pinyin">{t.pinyinLabel}</label>
+            <input
+              id="taxi-pinyin"
+              class="tool-input"
+              type="text"
+              maxlength="160"
+              value={defaultPreset.pinyin}
+              placeholder={t.pinyinPlaceholder}
+              dir="ltr"
+            />
+          </div>
+        </div>
+
+        <div class="tool-two-col">
+          <div class="tool-step">
+            <label for="taxi-addr-zh">{t.addressZhLabel}</label>
+            <input
+              id="taxi-addr-zh"
+              class="tool-input"
+              type="text"
+              maxlength="180"
+              value={defaultPreset.addressZh}
+              placeholder={t.addressZhPlaceholder}
+              dir="ltr"
+            />
+          </div>
+          <div class="tool-step">
+            <label for="taxi-ref-en">{t.refEnLabel}</label>
+            <input
+              id="taxi-ref-en"
+              class="tool-input"
+              type="text"
+              maxlength="140"
+              value={`${defaultPreset.nameLocal} (${defaultPreset.cityLocal})`}
+              placeholder={t.refEnPlaceholder}
+            />
+          </div>
+        </div>
+
+        <fieldset class="tool-step tool-fieldset">
+          <legend>{t.phrasesLabel}</legend>
+          <div class="allergy-chips">
+            {TAXI_PHRASE_OPTIONS.map((p) => (
+              <button
+                type="button"
+                class="allergy-chip"
+                aria-pressed={p.id === 'meter' ? 'true' : 'false'}
+                data-taxi-phrase={p.id}
+              >
+                <span>{t.phraseLabels[p.id] || p.en}</span>
+                <span class="allergy-chip-zh" lang="zh-CN" dir="ltr">{p.zh}</span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <p id="taxi-pii-warn" class="closed-banner" data-tone="closed" hidden role="alert">
+          {t.piiDetectedWarn}
+        </p>
+
+        <div class="taxi-showcard-preview" id="taxi-preview-card" aria-live="polite">
+          <p class="taxi-lead-zh" lang="zh-CN" dir="ltr">{TAXI_LEAD_ZH}</p>
+          <p class="taxi-lead-pinyin" dir="ltr">{TAXI_LEAD_PINYIN}</p>
+          <p class="taxi-big-zh" id="taxi-preview-zh" lang="zh-CN" dir="ltr">{defaultPreset.nameZh}</p>
+          <p class="taxi-pinyin-out" id="taxi-preview-pinyin" dir="ltr">{defaultPreset.pinyin}</p>
+          <p class="taxi-addr-out" id="taxi-preview-addr" lang="zh-CN" dir="ltr">{defaultPreset.addressZh}</p>
+          <p class="taxi-ref-out" id="taxi-preview-ref">{defaultPreset.nameLocal} ({defaultPreset.cityLocal})</p>
+          <ul class="taxi-phrases-out" id="taxi-preview-phrases" lang="zh-CN" dir="ltr">
+            <li>请打表，谢谢。 (Qǐng dǎbiǎo, xièxie.)</li>
+          </ul>
+        </div>
+
+        <div class="allergy-actions">
+          <button type="button" class="btn btn-primary" id="taxi-open-modal">{t.showFullBtn}</button>
+        </div>
+      </div>
+
+      <aside class="verified-summary warn-box">
+        <h2>{t.piiNoticeHeading}</h2>
+        <p>{t.piiNoticeBody}</p>
+      </aside>
+
+      <section class="doc-section">
+        <h2>{t.tableHeading}</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                {t.tableHeaders.map((h) => <th>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {localizedPresets.map((dest) => (
+                <tr>
+                  <td>{dest.cityLocal}</td>
+                  <td>{dest.nameLocal}</td>
+                  <td><bdi lang="zh-CN" dir="ltr">{dest.nameZh}</bdi></td>
+                  <td><bdi dir="ltr">{dest.pinyin}</bdi></td>
+                  <td><bdi lang="zh-CN" dir="ltr">{dest.addressZh}</bdi></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="tool-callout">
+        <h2>{t.relatedGuideLabel}</h2>
+        <p>{t.relatedGuideDesc}</p>
+        <a class="btn btn-glass btn-sm" href={guideHref}>{t.relatedGuideLabel} <span class="dir-arrow" aria-hidden="true">→</span></a>
+      </aside>
+
+      <section class="doc-section">
+        <h2>FAQ</h2>
+        <div class="faq-list">
+          {t.faqs.map((item) => (
+            <details class="faq-item" open>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <dialog id="taxi-modal" class="driver-modal" aria-label={t.showFullBtn}>
+    <div class="driver-modal-card" id="taxi-modal-card">
+      <p class="taxi-lead-zh" lang="zh-CN" dir="ltr">{TAXI_LEAD_ZH}</p>
+      <p class="modal-zh" id="taxi-modal-zh" lang="zh-CN" dir="ltr">{defaultPreset.nameZh}</p>
+      <p class="taxi-pinyin-out" id="taxi-modal-pinyin" dir="ltr">{defaultPreset.pinyin}</p>
+      <p class="modal-addr" id="taxi-modal-addr" lang="zh-CN" dir="ltr">{defaultPreset.addressZh}</p>
+      <ul class="taxi-phrases-out" id="taxi-modal-phrases" lang="zh-CN" dir="ltr"></ul>
+      <div class="allergy-actions" style="justify-content:center;">
+        <button type="button" class="btn btn-glass btn-sm" id="taxi-modal-flip" aria-pressed="false">{t.flipBtn}</button>
+        <button type="button" class="btn btn-primary" id="taxi-modal-close">{t.closeBtn}</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script is:inline id="taxi-presets-data" type="application/json" set:html={JSON.stringify(localizedPresets)} />
+  <script is:inline id="taxi-labels-data" type="application/json" set:html={JSON.stringify(clientLabels)} />
+  <script src="../scripts/tools-and-cards.ts"></script>
+  <Footer copy={siteCopy} />
+</BaseLayout>

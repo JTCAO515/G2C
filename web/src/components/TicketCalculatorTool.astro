@@ -2,16 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import { COPY } from '../data/locales';
+import { getToolChromeCopy } from '../data/tools-chrome';
 import { TOOLS_UI } from '../data/tools-ui';
 import attractionData from '../data/facts/attraction_booking_rules.snapshot.json';
 import { ATTRACTION_RULES_LATEST_CHECKED } from '../data/guides-fact-meta';
 import {
   TOOL_LOCALES,
+  TOOL_SELECT_LOCALE_ORDER,
   alternateLinksForSubpath,
   buildToolJsonLd,
   canonicalUrl,
   localizedSubpath,
+  toolLangRoutesFor,
 } from '../data/seo';
 import type { ToolLocale } from '../data/guides-types';
 
@@ -20,20 +22,17 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const siteCopy = COPY[locale];
+const siteCopy = getToolChromeCopy(locale);
 const ui = TOOLS_UI[locale];
 const t = ui.ticket;
 const subpath = '/tools/china-ticket-release-calculator';
 const canonical = canonicalUrl(localizedSubpath(locale, subpath));
 const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
-const homeHref = locale === 'en' ? '/' : `/${locale}`;
+const homeHref = locale === 'en' || locale === 'de' ? '/' : `/${locale}`;
+const guideLocale = locale === 'zh' || locale === 'de' ? 'en' : locale;
 const toolsIndexHref = localizedSubpath(locale, '/tools');
-const guideHref = localizedSubpath(locale, '/guides/book-china-attractions-foreign-passport');
-const langRoutes = {
-  en: localizedSubpath('en', subpath),
-  ja: localizedSubpath('ja', subpath),
-  ko: localizedSubpath('ko', subpath),
-};
+const guideHref = localizedSubpath(guideLocale, '/guides/book-china-attractions-foreign-passport');
+const langRoutes = toolLangRoutesFor(subpath);
 
 const clientLabels = {
   locale,
@@ -72,7 +71,7 @@ const jsonLd = buildToolJsonLd({
   langRoutes={langRoutes}
   jsonLd={jsonLd}
 >
-  <Header copy={siteCopy} homeHref={homeHref} />
+  <Header copy={siteCopy} homeHref={homeHref} langOptions={TOOL_SELECT_LOCALE_ORDER} />
   <main class="wrap doc-shell">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href={homeHref}>{ui.homeLabel}</a>
@@ -90,7 +89,7 @@ const jsonLd = buildToolJsonLd({
       <h1>{t.heading}</h1>
       <p class="doc-lede">{t.answerFirst}</p>
 
-      {locale !== 'en' && (
+      {ui.reviewNote && (
         <p class="legal-review-note">
           {ui.reviewNote}{' '}
           <a href={subpath}>English verified version</a>.

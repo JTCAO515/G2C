@@ -32,7 +32,17 @@ const GUIDE_LOCALES = [
   { code: "ar", prefix: "ar/", htmlLang: "ar", hreflang: "ar", dir: "rtl" },
 ];
 
-const TOOL_LOCALES = GUIDE_LOCALES.slice(0, 3); // en, ja, ko
+const TOOL_LOCALES = [
+  { code: "en", prefix: "", htmlLang: "en", hreflang: "en", dir: "ltr" },
+  { code: "zh", prefix: "zh/", htmlLang: "zh-CN", hreflang: "zh-Hans", dir: "ltr" },
+  { code: "ja", prefix: "ja/", htmlLang: "ja", hreflang: "ja", dir: "ltr" },
+  { code: "ko", prefix: "ko/", htmlLang: "ko", hreflang: "ko", dir: "ltr" },
+  { code: "fr", prefix: "fr/", htmlLang: "fr", hreflang: "fr", dir: "ltr" },
+  { code: "es", prefix: "es/", htmlLang: "es", hreflang: "es", dir: "ltr" },
+  { code: "ru", prefix: "ru/", htmlLang: "ru", hreflang: "ru", dir: "ltr" },
+  { code: "de", prefix: "de/", htmlLang: "de", hreflang: "de", dir: "ltr" },
+  { code: "ar", prefix: "ar/", htmlLang: "ar", hreflang: "ar", dir: "rtl" },
+];
 
 const GUIDE_SLUGS = [
   "alipay-wechat-pay-china",
@@ -50,6 +60,10 @@ const TOOL_SLUGS = [
   "china-ticket-release-calculator",
   "alipay-wechat-fee-calculator",
   "china-train-vs-flight",
+  "chinese-taxi-address-card",
+  "china-tax-refund-calculator",
+  "china-esim-compatibility-checker",
+  "chinese-allergy-halal-card",
 ];
 
 const COMPARE_SLUGS = [
@@ -275,20 +289,51 @@ test("v2-interactive.ts data-lang-routes switches localized subpaths and falls b
   assert.ok(compiled, "missing compiled BaseLayout bundle in web/v2/");
   const bundle = fs.readFileSync(path.join(WEB, "v2", compiled), "utf8");
 
-  function runLangSwitch(targetLang, langRoutesJson) {
+  function runLangSwitch(targetLang, langRoutesJson, extra = {}) {
     const handlers = {};
     const langSelect = {
       value: "en",
+      selectedOptions: [{ textContent: extra.targetLabel || targetLang }],
       addEventListener: (ev, fn) => { handlers[ev] = fn; },
     };
-    const location = { href: "/guides/alipay-wechat-pay-china", hash: "", protocol: "https:", search: "" };
+    const noticeChildren = [];
+    const noticeEl = extra.withNotice
+      ? {
+          hidden: true,
+          firstChild: null,
+          removeChild() {},
+          append(...nodes) { noticeChildren.push(...nodes); },
+        }
+      : null;
+    const location = {
+      href: extra.pathname || "/guides/alipay-wechat-pay-china",
+      pathname: extra.pathname || "",
+      hash: extra.hash || "",
+      protocol: "https:",
+      search: extra.search || "",
+    };
     const docEl = { dataset: { locale: "en", langRoutes: langRoutesJson } };
     const document = {
       readyState: "complete",
       hidden: false,
       referrer: "",
       documentElement: docEl,
-      querySelector: (sel) => (sel === "#lang-select" ? langSelect : null),
+      createElement: (tag) => ({
+        tag,
+        className: "",
+        href: "",
+        textContent: "",
+        attrs: {},
+        setAttribute(k, v) { this.attrs[k] = v; },
+        addEventListener() {},
+      }),
+      querySelector: (sel) => {
+        if (sel === "#lang-select") return langSelect;
+        if (sel === "#ticket-attraction" && extra.attraction) return { value: extra.attraction };
+        if (sel === "#transit-corridor" && extra.pair) return { value: extra.pair };
+        if (sel === "#lang-fallback-notice") return noticeEl;
+        return null;
+      },
       querySelectorAll: () => [],
       addEventListener: () => {},
     };
@@ -309,7 +354,7 @@ test("v2-interactive.ts data-lang-routes switches localized subpaths and falls b
     });
     langSelect.value = targetLang;
     handlers.change();
-    return location.href;
+    return { href: location.href, selectValue: langSelect.value, noticeEl, noticeChildren };
   }
 
   const routes = JSON.stringify({
@@ -317,13 +362,185 @@ test("v2-interactive.ts data-lang-routes switches localized subpaths and falls b
     fr: "/fr/guides/alipay-wechat-pay-china",
     ar: "/ar/guides/alipay-wechat-pay-china",
   });
-  assert.equal(runLangSwitch("fr", routes), "/fr/guides/alipay-wechat-pay-china");
-  assert.equal(runLangSwitch("ar", routes), "/ar/guides/alipay-wechat-pay-china");
-  assert.equal(runLangSwitch("zh", routes), "/zh");
-  assert.equal(runLangSwitch("ja", "{bad-json"), "/ja");
+  assert.equal(runLangSwitch("fr", routes).href, "/fr/guides/alipay-wechat-pay-china");
+  assert.equal(runLangSwitch("ar", routes).href, "/ar/guides/alipay-wechat-pay-china");
+  assert.equal(runLangSwitch("zh", routes).href, "/zh");
+  assert.equal(runLangSwitch("ja", "{bad-json").href, "/ja");
+
+  // G03: Preserve selected ?attraction= / ?pair= across tool language switches
+  const ticketRoutes = JSON.stringify({
+    en: "/tools/china-ticket-release-calculator",
+    ja: "/ja/tools/china-ticket-release-calculator",
+  });
+  assert.equal(
+    runLangSwitch("ja", ticketRoutes, { attraction: "beijing.palace-museum" }).href,
+    "/ja/tools/china-ticket-release-calculator?attraction=beijing.palace-museum",
+  );
+  const transitRoutes = JSON.stringify({
+    en: "/tools/china-train-vs-flight",
+    ar: "/ar/tools/china-train-vs-flight",
+  });
+  assert.equal(
+    runLangSwitch("ar", transitRoutes, { pair: "shanghai-beijing" }).href,
+    "/ar/tools/china-train-vs-flight?pair=shanghai-beijing",
+  );
+
+  // G03: When target locale lacks a matching subpage and header notice exists, inform explicitly without silently dropping context
+  const fallbackRes = runLangSwitch("zh", routes, {
+    pathname: "/guides/alipay-wechat-pay-china",
+    withNotice: true,
+    targetLabel: "简体中文",
+  });
+  assert.equal(fallbackRes.href, "/guides/alipay-wechat-pay-china");
+  assert.equal(fallbackRes.selectValue, "en");
+  assert.equal(fallbackRes.noticeEl.hidden, false);
+  assert.ok(fallbackRes.noticeChildren.some((n) => n.tag === "a" && n.href === "/zh"));
 });
 
-test("all 123 Astro HTML pages and 56 .md mirrors pass SEO, GEO, hreflang, schema, pSEO and W2 polish gates", () => {
+test("G01/G02 behavioral check on compiled v2-interactive #ea-form: preserves Step 1 errors, handles 429 retry, displays refId and locks duplicate submit", async () => {
+  const compiled = fs.readdirSync(path.join(WEB, "v2")).find((f) => f.startsWith("BaseLayout.") && f.endsWith(".js"));
+  assert.ok(compiled, "missing compiled BaseLayout bundle in web/v2/");
+  const bundle = fs.readFileSync(path.join(WEB, "v2", compiled), "utf8");
+
+  const makeClassList = () => {
+    const set = new Set();
+    return {
+      add(c) { set.add(c); },
+      remove(c) { set.delete(c); },
+      contains(c) { return set.has(c); },
+    };
+  };
+  const makeField = (name, initial = "") => {
+    const fieldWrap = { classList: makeClassList() };
+    return {
+      name,
+      value: initial,
+      checked: false,
+      focused: false,
+      focus() { this.focused = true; },
+      closest: (sel) => (sel === ".field-l" ? fieldWrap : null),
+      _wrap: fieldWrap,
+    };
+  };
+
+  const fields = {
+    name: makeField("name", ""),
+    email: makeField("email", "guest@example.com"),
+    source: makeField("source", "Search"),
+    consentAbroad: makeField("consentAbroad"),
+  };
+  fields.consentAbroad.checked = true;
+
+  const step1 = { hidden: true };
+  const step2 = { hidden: false };
+  const submitBtn = { disabled: false, listeners: {}, addEventListener(t, fn) { this.listeners[t] = fn; } };
+  const submitNowBtn = { disabled: false, listeners: {}, addEventListener(t, fn) { this.listeners[t] = fn; } };
+  const msgEl = { textContent: "", classList: makeClassList(), appendChild() {} };
+  const formListeners = {};
+  const form = {
+    dataset: {
+      msgBad: "Enter your name and a valid email, then select how you found us.",
+      msgAbroad: "Please tick the consent box to continue.",
+      msgSending: "Sending…",
+      msgOk: "Thanks for applying.",
+      msgFail: "Failed.",
+      msgFailAlt: "Backup form",
+    },
+    classList: makeClassList(),
+    elements: { namedItem: (k) => fields[k] || null },
+    querySelector: (sel) => {
+      if (sel === "#ea-step-1") return step1;
+      if (sel === "#ea-step-2") return step2;
+      if (sel === "#ea-submit") return submitBtn;
+      if (sel === "#ea-submit-now") return submitNowBtn;
+      if (sel === "#form-msg") return msgEl;
+      if (sel.includes(".field-l.bad")) return fields.name;
+      return null;
+    },
+    querySelectorAll: (sel) => (sel === ".field-l" ? Object.values(fields).map((f) => f._wrap) : []),
+    addEventListener(t, fn) { formListeners[t] = fn; },
+  };
+
+  const fetchCalls = [];
+  let nextReply = { status: 429, ok: false, body: { ok: false, error: "too_fast_retry", retryAfterMs: 1800 } };
+  class MockFormData {
+    get(k) { return fields[k] ? fields[k].value : ""; }
+    getAll() { return []; }
+  }
+
+  const document = {
+    readyState: "complete",
+    hidden: false,
+    referrer: "",
+    documentElement: { dataset: { locale: "en" }, classList: makeClassList() },
+    querySelector: (sel) => (sel === "#ea-form" ? form : null),
+    querySelectorAll: () => [],
+    addEventListener: () => {},
+    createElement: () => ({}),
+  };
+  const window = {
+    location: { href: "https://go2china.space/", pathname: "/", hash: "", protocol: "https:", search: "" },
+    matchMedia: () => ({ matches: true }),
+    addEventListener: () => {},
+    setInterval: () => 0,
+    setTimeout,
+    clearTimeout,
+  };
+
+  vm.runInNewContext(bundle, {
+    window,
+    document,
+    URLSearchParams,
+    FormData: MockFormData,
+    AbortController,
+    localStorage: { setItem: () => {} },
+    fetch: async (url, opts) => {
+      fetchCalls.push({ url, body: JSON.parse(opts.body) });
+      const r = nextReply;
+      return { status: r.status, ok: r.ok, json: async () => r.body };
+    },
+  });
+
+  const flushAsync = async () => {
+    for (let i = 0; i < 6; i++) await new Promise((r) => setImmediate(r));
+  };
+
+  // 1) G01: Submitting from Step 2 with missing name returns to Step 1 AND preserves #form-msg error
+  formListeners.submit({ preventDefault() {} });
+  await flushAsync();
+  assert.equal(step1.hidden, false);
+  assert.equal(step2.hidden, true);
+  assert.equal(msgEl.classList.contains("err"), true);
+  assert.ok(msgEl.textContent.includes("Enter your name"), "Step 1 error message must not be wiped");
+  assert.equal(fetchCalls.length, 0);
+
+  // 2) G01: Fast autofill (429 too_fast_retry) shows gentle prompt and re-enables buttons so user can retry
+  fields.name.value = "Alex";
+  formListeners.submit({ preventDefault() {} });
+  await flushAsync();
+  assert.equal(fetchCalls.length, 1);
+  assert.equal(fetchCalls[0].body.policyVersion, "1.8");
+  assert.equal(submitBtn.disabled, false, "buttons must re-enable after 429 retry prompt");
+  assert.equal(submitNowBtn.disabled, false);
+  assert.equal(form.classList.contains("sent"), false);
+
+  // 3) G01 + G02: Successful submit displays refId, marks .sent, keeps buttons disabled, and blocks duplicate submit
+  nextReply = { status: 200, ok: true, body: { ok: true, refId: "G2C-EA-AABBCC112233", policyVersion: "1.8" } };
+  formListeners.submit({ preventDefault() {} });
+  await flushAsync();
+  assert.equal(fetchCalls.length, 2);
+  assert.equal(form.classList.contains("sent"), true);
+  assert.ok(msgEl.textContent.includes("G2C-EA-AABBCC112233"), "receipt must show refId");
+  assert.equal(submitBtn.disabled, true, "submitBtn must stay disabled after .sent");
+  assert.equal(submitNowBtn.disabled, true, "submitNowBtn must stay disabled after .sent");
+
+  // Second click / submit must be ignored
+  formListeners.submit({ preventDefault() {} });
+  await flushAsync();
+  assert.equal(fetchCalls.length, 2, "duplicate submit after .sent must be blocked");
+});
+
+test("all Astro HTML pages (guides, 9-lang x 8 tools, cities, tickets, compare) and 56 .md mirrors pass SEO, GEO, hreflang, RTL and schema gates", () => {
   const cardReviews = JSON.parse(fs.readFileSync(path.join(WEB, "src/data/facts/card_reviews.snapshot.json"), "utf8"));
   const paymentVerified = cardReviews.reviews.find((r) => r.key === "payment.mainland-mobile-pay-foreign-card").verified_on;
   const citiesSnapshot = JSON.parse(fs.readFileSync(path.join(WEB, "src/data/facts/cities_places.snapshot.json"), "utf8"));
@@ -389,18 +606,19 @@ test("all 123 Astro HTML pages and 56 .md mirrors pass SEO, GEO, hreflang, schem
     }
   }
 
-  // 2) 3-locale tools matrix (15 HTML, 4 tools)
+  // 2) 9-locale tools matrix (81 HTML: hub + 8 tools across en/zh/ja/ko/fr/es/ru/de/ar)
   for (const slug of [null, ...TOOL_SLUGS]) {
     const subpath = slug ? `/tools/${slug}` : "/tools";
     for (const loc of TOOL_LOCALES) {
       const rel = slug ? `${loc.prefix}tools/${slug}/index.html` : `${loc.prefix}tools/index.html`;
       const html = fs.readFileSync(path.join(WEB, rel), "utf8");
       assertPageBasics(html, rel, titles, descs, canonicalOf(urlPath(loc.prefix, subpath.slice(1))));
+      assert.match(html, new RegExp(`<html[^>]*lang="${loc.htmlLang}"[^>]*dir="${loc.dir}"`), `${rel}: wrong lang/dir`);
 
       const alts = new Map(
         [...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"/g)].map((m) => [m[1], m[2]]),
       );
-      assert.equal(alts.size, TOOL_LOCALES.length + 1, `${rel}: tools hreflang should be EN/JA/KO + x-default`);
+      assert.equal(alts.size, TOOL_LOCALES.length + 1, `${rel}: tools hreflang should be all 9 tool locales + x-default`);
       for (const target of TOOL_LOCALES) {
         assert.equal(alts.get(target.hreflang), canonicalOf(urlPath(target.prefix, subpath.slice(1))));
       }
@@ -422,7 +640,9 @@ test("all 123 Astro HTML pages and 56 .md mirrors pass SEO, GEO, hreflang, schem
         assert.ok(html.includes("No regular weekly closure"), `${rel}: missing [] closure label`);
         assert.ok(html.includes("Check official notice"), `${rel}: missing null closure label`);
       }
-      if (loc.code !== "en") assert.ok(html.includes('class="legal-review-note"'));
+      if (!["en", "zh"].includes(loc.code)) {
+        assert.ok(html.includes('class="legal-review-note"'), `${rel}: missing English-verified fallback review note`);
+      }
     }
   }
 
@@ -522,16 +742,25 @@ test("single font copy, safe DOM sinks, sitemap, llms, GEO benchmark --check/--s
 
   // llms & sitemap coverage
   const llms = fs.readFileSync(path.join(WEB, "llms.txt"), "utf8");
-  assert.ok(llms.includes("/tools/alipay-wechat-fee-calculator"));
-  assert.ok(llms.includes("/tools/china-train-vs-flight"));
-  assert.ok(llms.includes("/cities/beijing"));
-  assert.ok(llms.includes("/tickets/beijing-palace-museum"));
-  assert.ok(llms.includes("/compare/hangzhou-vs-suzhou"));
+  for (const expectedPath of [
+    "/tools/alipay-wechat-fee-calculator",
+    "/tools/china-train-vs-flight",
+    "/tools/chinese-taxi-address-card",
+    "/tools/china-tax-refund-calculator",
+    "/tools/china-esim-compatibility-checker",
+    "/tools/chinese-allergy-halal-card",
+    "/concierge",
+    "/cities/beijing",
+    "/tickets/beijing-palace-museum",
+    "/compare/hangzhou-vs-suzhou",
+  ]) {
+    assert.ok(llms.includes(expectedPath), `llms.txt missing ${expectedPath}`);
+  }
 
   const dryRun = JSON.parse(
     execFileSync(process.execPath, [path.join(WEB, "scripts/submit-indexnow.mjs"), "--dry-run"], { encoding: "utf8" }),
   );
   assert.equal(dryRun.mode, "dry-run");
   assert.equal(dryRun.host, "go2china.space");
-  assert.ok(dryRun.urlCount >= 124, `expected >=124 URLs in sitemap, got ${dryRun.urlCount}`);
+  assert.ok(dryRun.urlCount >= 190, `expected >=190 URLs in sitemap, got ${dryRun.urlCount}`);
 });

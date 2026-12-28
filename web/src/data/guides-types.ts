@@ -11,7 +11,7 @@ export const GUIDE_SLUGS = [
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
 export type GuideLocale = 'en' | 'ja' | 'ko' | 'fr' | 'es' | 'ru' | 'ar';
-export type ToolLocale = 'en' | 'ja' | 'ko';
+export type ToolLocale = 'en' | 'zh' | 'ja' | 'ko' | 'fr' | 'es' | 'ru' | 'de' | 'ar';
 
 export interface GuideTable {
   caption?: string;

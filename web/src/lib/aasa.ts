@@ -1,0 +1,127 @@
+// Apple Universal Links (AASA) & Smart App Banner configuration helpers.
+// All Apple identifiers are injected via build-time environment variables with fail-closed defaults:
+//   - APPLE_TEAM_ID (or PUBLIC_APPLE_TEAM_ID): 10-char Apple Developer Team ID (e.g. "A1B2C3D4E5")
+//   - APPLE_BUNDLE_ID (or PUBLIC_APPLE_BUNDLE_ID): defaults to "space.go2china.app"
+//   - PUBLIC_APP_STORE_ID (or APPLE_APP_STORE_ID): numeric App Store ID (e.g. "6740000000")
+//
+// Fail-closed posture:
+//   - Smart App Banner is NEVER rendered when PUBLIC_APP_STORE_ID is unset or non-numeric.
+//   - AASA uses an explicit, unmistakable placeholder Team ID ("REPLACE_TEAM_ID") when APPLE_TEAM_ID
+//     is not yet injected so release reviewers immediately see if the env var was omitted.
+
+export const DEFAULT_APPLE_BUNDLE_ID = 'space.go2china.app';
+export const UNCONFIGURED_APPLE_TEAM_ID_PLACEHOLDER = 'REPLACE_TEAM_ID';
+
+const TEAM_ID_RE = /^[A-Z0-9]{10}$/;
+const BUNDLE_ID_RE = /^[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/;
+const APP_STORE_ID_RE = /^\d{6,15}$/;
+
+export interface AasaComponentRule {
+  '/': string;
+  exclude?: boolean;
+  comment: string;
+}
+
+export interface AasaDocument {
+  applinks: {
+    details: Array<{
+      appIDs: string[];
+      components: AasaComponentRule[];
+    }>;
+  };
+  webcredentials: {
+    apps: string[];
+  };
+}
+
+export interface AasaEnvLike {
+  APPLE_TEAM_ID?: string;
+  PUBLIC_APPLE_TEAM_ID?: string;
+  APPLE_BUNDLE_ID?: string;
+  PUBLIC_APPLE_BUNDLE_ID?: string;
+  PUBLIC_APP_STORE_ID?: string;
+  APPLE_APP_STORE_ID?: string;
+}
+
+export const AASA_UNIVERSAL_LINK_COMPONENTS: AasaComponentRule[] = [
+  { '/': '/api/*', exclude: true, comment: 'Keep API endpoints on web' },
+  { '/': '/chat*', exclude: true, comment: 'Keep web chat sessions in browser' },
+  { '/': '/login*', exclude: true, comment: 'Keep web login flow in browser' },
+  { '/': '/ask-lio*', exclude: true, comment: 'Keep web Ask Lio portal in browser' },
+  { '/': '/privacy*', exclude: true, comment: 'Keep legal privacy page readable in browser' },
+  { '/': '/concierge*', exclude: true, comment: 'Keep web concierge & checkout strictly in browser (Apple 3.1.1 safe)' },
+  { '/': '/tools', exclude: true, comment: 'Keep English web micro-tools hub in browser until native handoff ships' },
+  { '/': '/tools/*', exclude: true, comment: 'Keep English web micro-tools in browser until native handoff ships' },
+  { '/': '/*/tools', exclude: true, comment: 'Keep localized web micro-tools hubs in browser until native handoff ships' },
+  { '/': '/*/tools/*', exclude: true, comment: 'Keep localized web micro-tools in browser until native handoff ships' },
+  { '/': '/t/*', comment: 'Shared interactive trip links (Universal Link clone to app)' },
+  { '/': '/plan*', comment: 'Trip planning workspace deep links' },
+  { '/': '/c/*', comment: 'Creator co-branded route links' },
+  { '/': '/r/*', comment: 'Referral landing links' },
+  { '/': '/h/*', comment: 'Partner hotel return-taxi card links' },
+];
+
+export function resolveAppleTeamId(env: AasaEnvLike = {}): {
+  teamId: string;
+  configured: boolean;
+} {
+  const raw = (env.APPLE_TEAM_ID || env.PUBLIC_APPLE_TEAM_ID || '').trim().toUpperCase();
+  if (TEAM_ID_RE.test(raw)) {
+    return { teamId: raw, configured: true };
+  }
+  return { teamId: UNCONFIGURED_APPLE_TEAM_ID_PLACEHOLDER, configured: false };
+}
+
+export function resolveAppleBundleId(env: AasaEnvLike = {}): string {
+  const raw = (env.APPLE_BUNDLE_ID || env.PUBLIC_APPLE_BUNDLE_ID || '').trim();
+  if (BUNDLE_ID_RE.test(raw)) {
+    return raw;
+  }
+  return DEFAULT_APPLE_BUNDLE_ID;
+}
+
+export function buildAasaDocument(env: AasaEnvLike = {}): AasaDocument {
+  const { teamId } = resolveAppleTeamId(env);
+  const bundleId = resolveAppleBundleId(env);
+  const fullAppId = `${teamId}.${bundleId}`;
+
+  return {
+    applinks: {
+      details: [
+        {
+          appIDs: [fullAppId],
+          components: AASA_UNIVERSAL_LINK_COMPONENTS.map((rule) => ({ ...rule })),
+        },
+      ],
+    },
+    webcredentials: {
+      apps: [fullAppId],
+    },
+  };
+}
+
+export function resolveAppStoreId(env: AasaEnvLike = {}): string | null {
+  const raw = (env.PUBLIC_APP_STORE_ID || env.APPLE_APP_STORE_ID || '').trim();
+  if (!APP_STORE_ID_RE.test(raw)) return null;
+  // Reject obvious all-zero placeholders like 0000000000.
+  if (/^0+$/.test(raw)) return null;
+  return raw;
+}
+
+export function resolveAppStoreUrl(env: AasaEnvLike = {}): string | null {
+  const id = resolveAppStoreId(env);
+  return id ? `https://apps.apple.com/app/id${id}` : null;
+}
+
+export function buildSmartAppBannerContent(options: {
+  appStoreId?: string | null;
+  canonicalUrl: string;
+}): string | null {
+  const id = resolveAppStoreId({ PUBLIC_APP_STORE_ID: options.appStoreId ?? undefined });
+  if (!id) return null;
+  const cleanUrl = (options.canonicalUrl || '').trim();
+  if (/^https:\/\/go2china\.space(\/[^\s,]*)?$/.test(cleanUrl)) {
+    return `app-id=${id}, app-argument=${cleanUrl}`;
+  }
+  return `app-id=${id}`;
+}

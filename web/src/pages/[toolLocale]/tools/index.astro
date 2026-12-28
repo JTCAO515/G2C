@@ -1,0 +1,12 @@
+---
+import ToolsIndex from '../../../components/ToolsIndex.astro';
+import type { ToolLocale } from '../../../data/guides-types';
+
+export function getStaticPaths() {
+  const locales: Exclude<ToolLocale, 'en'>[] = ['zh', 'ja', 'ko', 'fr', 'es', 'ru', 'de', 'ar'];
+  return locales.map((toolLocale) => ({ params: { toolLocale } }));
+}
+
+const { toolLocale } = Astro.params as { toolLocale: ToolLocale };
+---
+<ToolsIndex locale={toolLocale} />

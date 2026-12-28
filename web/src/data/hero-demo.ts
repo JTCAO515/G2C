@@ -112,7 +112,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
         enSub: 'Please no cilantro — I have a severe peanut allergy. Could you confirm broths, sauces, and cooking oil contain no peanuts?',
         note: 'Safety limit: Communication card only, not a medical guarantee. For emergencies in mainland China, dial 120.',
         actionLabel: 'Build custom allergy card',
-        actionHref: '/guides/china-food-allergy-diet-cards',
+        actionHref: '/tools/chinese-allergy-halal-card',
         meta: 'Offline-friendly · Big Chinese type',
       },
       taxi: {
@@ -184,7 +184,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
         ],
         note: `出处：财付通官方公告（核实于 ${PAYMENT_CARD_REVIEW_DATE}）。支付宝最新费率页未在本站镜像，请付款前直接确认。`,
         actionLabel: '打开手续费计算器',
-        actionHref: '/tools/alipay-wechat-fee-calculator',
+        actionHref: '/zh/tools/alipay-wechat-fee-calculator',
         meta: '免登录示例 · 财付通官方规则',
       },
       menu: {
@@ -202,7 +202,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
         enSub: 'No cilantro & severe peanut allergy — please check broths, sauces, and cooking oil.',
         note: '安全边界：本卡仅作沟通辅助，不构成医疗保证；如遇严重过敏反应请立即拨打 120。',
         actionLabel: '自定义过敏忌口卡',
-        actionHref: '/guides/china-food-allergy-diet-cards',
+        actionHref: '/zh/tools/chinese-allergy-halal-card',
         meta: '弱网可用 · 全屏大字中文',
       },
       taxi: {
@@ -274,7 +274,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
         ],
         note: `出典：Tenpay公式案内（${PAYMENT_CARD_REVIEW_DATE}確認）。Alipay最新料金は決済画面でご確認ください。`,
         actionLabel: '手数料計算ツールを開く',
-        actionHref: '/tools/alipay-wechat-fee-calculator',
+        actionHref: '/ja/tools/alipay-wechat-fee-calculator',
         meta: 'ログイン不要 · Tenpay公式規則',
       },
       menu: {
@@ -292,7 +292,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
         enSub: 'No cilantro & severe peanut allergy — check broths, sauces, and oil.',
         note: '安全上の注意：医療保証ではなく意思疎通補助です。緊急時は120へ。',
         actionLabel: 'アレルギーカードを作る',
-        actionHref: '/guides/china-food-allergy-diet-cards',
+        actionHref: '/ja/tools/chinese-allergy-halal-card',
         meta: 'オフライン対応 · 大文字中国語',
       },
       taxi: {
@@ -364,7 +364,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
         ],
         note: `출처: Tenpay 공식 공지(${PAYMENT_CARD_REVIEW_DATE} 확인). Alipay 수수료는 결제 시 직접 확인하세요.`,
         actionLabel: '수수료 계산기 열기',
-        actionHref: '/tools/alipay-wechat-fee-calculator',
+        actionHref: '/ko/tools/alipay-wechat-fee-calculator',
         meta: '로그인 불필요 · Tenpay 공식 규정',
       },
       menu: {
@@ -382,7 +382,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
         enSub: 'No cilantro & severe peanut allergy — check broths, sauces, and oil.',
         note: '안전 한계: 의료 보증이 아닌 소통 보조 카드입니다. 응급 시 120에 전화하세요.',
         actionLabel: '맞춤 알레르기 카드 만들기',
-        actionHref: '/guides/china-food-allergy-diet-cards',
+        actionHref: '/ko/tools/chinese-allergy-halal-card',
         meta: '오프라인 친화 · 큰 중국어 글씨',
       },
       taxi: {
@@ -454,7 +454,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
         ],
         note: `Source : Tenpay (vérifié ${PAYMENT_CARD_REVIEW_DATE}). Vérifiez les frais Alipay directement à la caisse.`,
         actionLabel: 'Calculateur de frais',
-        actionHref: '/tools/alipay-wechat-fee-calculator',
+        actionHref: '/fr/tools/alipay-wechat-fee-calculator',
         meta: 'Sans connexion · Règle Tenpay',
       },
       menu: {
@@ -472,7 +472,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
         enSub: 'Sans coriandre — allergie sévère aux arachides (bouillons, sauces, huiles).',
         note: 'Aide de communication uniquement, pas une garantie médicale. Urgences : 120.',
         actionLabel: 'Créer sa carte allergie',
-        actionHref: '/guides/china-food-allergy-diet-cards',
+        actionHref: '/fr/tools/chinese-allergy-halal-card',
         meta: 'Hors ligne · Grands caractères',
       },
       taxi: {
@@ -544,7 +544,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
         ],
         note: `Fuente: Tenpay (verificado ${PAYMENT_CARD_REVIEW_DATE}). Confirma la comisión actual de Alipay al pagar.`,
         actionLabel: 'Calculadora de comisiones',
-        actionHref: '/tools/alipay-wechat-fee-calculator',
+        actionHref: '/es/tools/alipay-wechat-fee-calculator',
         meta: 'Sin registro · Regla Tenpay',
       },
       menu: {
@@ -562,7 +562,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
         enSub: 'Sin cilantro — alergia grave al cacahuete (caldos, salsas y aceites).',
         note: 'Solo ayuda de comunicación, no garantía médica. Emergencias: 120.',
         actionLabel: 'Crear tarjeta de alergias',
-        actionHref: '/guides/china-food-allergy-diet-cards',
+        actionHref: '/es/tools/chinese-allergy-halal-card',
         meta: 'Sin conexión · Letra grande',
       },
       taxi: {
@@ -634,7 +634,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
         ],
         note: `Источник: Tenpay (проверено ${PAYMENT_CARD_REVIEW_DATE}). Уточняйте комиссию Alipay перед оплатой.`,
         actionLabel: 'Калькулятор комиссий',
-        actionHref: '/tools/alipay-wechat-fee-calculator',
+        actionHref: '/ru/tools/alipay-wechat-fee-calculator',
         meta: 'Без входа · Правило Tenpay',
       },
       menu: {
@@ -652,7 +652,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
         enSub: 'Без кинзы — сильная аллергия на арахис (бульоны, соусы, масло).',
         note: 'Не медицинская гарантия. Экстренная помощь в Китае: 120.',
         actionLabel: 'Создать карточку аллергии',
-        actionHref: '/guides/china-food-allergy-diet-cards',
+        actionHref: '/ru/tools/chinese-allergy-halal-card',
         meta: 'Офлайн · Крупные иероглифы',
       },
       taxi: {
@@ -724,7 +724,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
         ],
         note: `المصدر: Tenpay (مؤكد ${PAYMENT_CARD_REVIEW_DATE}). راجع رسوم Alipay عند شاشة الدفع.`,
         actionLabel: 'حاسبة الرسوم',
-        actionHref: '/tools/alipay-wechat-fee-calculator',
+        actionHref: '/ar/tools/alipay-wechat-fee-calculator',
         meta: 'بدون تسجيل · قاعدة Tenpay',
       },
       menu: {
@@ -742,7 +742,7 @@ export const HERO_DEMO_DATA: Record<LocaleCode, HeroDemoLocale> = {
         enSub: 'بدون كزبرة — حساسية شديدة من الفول السوداني (المرق والصلصات والزيت).',
         note: 'أداة تواصل فقط وليست ضمانًا طبيًا. للطوارئ في الصين: 120.',
         actionLabel: 'أنشئ بطاقة الحساسية',
-        actionHref: '/guides/china-food-allergy-diet-cards',
+        actionHref: '/ar/tools/chinese-allergy-halal-card',
         meta: 'دون إنترنت · خط صيني كبير',
       },
       taxi: {

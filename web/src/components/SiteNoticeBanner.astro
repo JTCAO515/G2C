@@ -1,9 +1,9 @@
 ---
 import { getActiveSiteNotice, resolveSiteNoticeCopy, type SiteNotice } from '../data/site-notice';
-import type { LocaleCode } from '../data/seo';
+import type { PageLocaleCode } from '../data/seo';
 
 interface Props {
-  locale: LocaleCode;
+  locale: PageLocaleCode;
   notice?: SiteNotice | null;
   now?: Date;
 }

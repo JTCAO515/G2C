@@ -1,8 +1,12 @@
 "use strict";
 
+const crypto = require("node:crypto");
+
 const MAX_BODY_BYTES = 16 * 1024;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MIN_FILL_MS = 2500;
+const POLICY_VERSION = "1.8";
+const POLICY_VERSION_RE = /^\d+\.\d+(?:\.\d+)?$/;
 const text = (v, max) => (typeof v === "string" ? v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, max) : "");
 
 // A shortened or edited address could reach a different recipient.
@@ -12,9 +16,32 @@ function emailAddress(value) {
   return email;
 }
 
-function looksLikeBot(body) {
-  if (typeof body.website === "string" && body.website.trim() !== "") return true;
-  return typeof body.elapsedMs === "number" && body.elapsedMs < MIN_FILL_MS;
+// Zero-PII anonymous receipt reference ID derived strictly from cryptographic randomness.
+function generateRefId(prefix = "EA") {
+  const cleanPrefix = String(prefix).replace(/[^A-Z0-9]/gi, "").toUpperCase().slice(0, 6) || "REQ";
+  return `G2C-${cleanPrefix}-${crypto.randomBytes(6).toString("hex").toUpperCase()}`;
+}
+
+function checkPolicyVersion(body) {
+  if (!body || typeof body !== "object" || Array.isArray(body) || body.policyVersion === undefined) {
+    return { ok: true, policyVersion: POLICY_VERSION };
+  }
+  const raw = typeof body.policyVersion === "string" ? body.policyVersion.trim() : "";
+  if (!POLICY_VERSION_RE.test(raw) || raw !== POLICY_VERSION) {
+    return { ok: false, expectedPolicyVersion: POLICY_VERSION };
+  }
+  return { ok: true, policyVersion: raw };
+}
+
+function isHoneypotTriggered(body) {
+  return typeof body.website === "string" && body.website.trim() !== "";
+}
+
+function isTooFastSubmission(body) {
+  return (
+    typeof body.elapsedMs === "number" &&
+    (!Number.isFinite(body.elapsedMs) || body.elapsedMs < MIN_FILL_MS)
+  );
 }
 
 function send(res, status, payload) {
@@ -106,10 +133,33 @@ async function readForm(req, res) {
     return send(res, 400, { ok: false, error: "bad_json" });
   }
 
-  // Spam traps: answer as if accepted so bots learn nothing, but forward nothing.
-  if (body && typeof body === "object" && looksLikeBot(body)) return send(res, 200, { ok: true });
+  // Honeypot trap: answer silently as if accepted so bots learn nothing, and forward nothing.
+  if (body && typeof body === "object" && isHoneypotTriggered(body)) {
+    return send(res, 200, { ok: true });
+  }
+
+  // Fast autofill guard: NEVER silently drop a real visitor's form with HTTP 200.
+  // Return an explicit retryable confirmation response so autofill users can confirm & resubmit.
+  if (body && typeof body === "object" && isTooFastSubmission(body)) {
+    const remaining = Number.isFinite(body.elapsedMs)
+      ? Math.max(500, Math.min(MIN_FILL_MS, Math.ceil(MIN_FILL_MS - Math.max(0, body.elapsedMs))))
+      : MIN_FILL_MS;
+    return send(res, 429, {
+      ok: false,
+      error: "too_fast_retry",
+      retryAfterMs: remaining
+    });
+  }
 
   return { body };
 }
 
-module.exports = { emailAddress, readForm, send, text };
+module.exports = {
+  POLICY_VERSION,
+  checkPolicyVersion,
+  emailAddress,
+  generateRefId,
+  readForm,
+  send,
+  text
+};

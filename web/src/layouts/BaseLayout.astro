@@ -1,9 +1,10 @@
 ---
 import '../styles/v2.css';
-import { SITE_URL, LOCALES, type LocaleCode } from '../data/seo';
+import { SITE_URL, PAGE_LOCALES, type PageLocaleCode } from '../data/seo';
+import { buildSmartAppBannerContent } from '../lib/aasa';
 
 interface Props {
-  locale: LocaleCode;
+  locale: PageLocaleCode;
   title: string;
   description: string;
   canonical: string;
@@ -11,7 +12,7 @@ interface Props {
   ogDescription?: string;
   ogType?: 'website' | 'article';
   alternates?: Array<{ hreflang: string; href: string }>;
-  langRoutes?: Partial<Record<LocaleCode, string>>;
+  langRoutes?: Partial<Record<PageLocaleCode, string>>;
   jsonLd?: Record<string, unknown>;
   includeServiceRequestScript?: boolean;
 }
@@ -30,7 +31,7 @@ const {
   includeServiceRequestScript = false,
 } = Astro.props;
 
-const meta = LOCALES[locale];
+const meta = PAGE_LOCALES[locale];
 const ogImage = `${SITE_URL}/assets/og.jpg`;
 const isRtl = meta.dir === 'rtl';
 const fontPreload = isRtl
@@ -38,6 +39,14 @@ const fontPreload = isRtl
   : locale === 'ru'
     ? '/assets/fonts/onest-cyrillic-700-normal.woff2'
     : '/assets/fonts/onest-latin-700-normal.woff2';
+
+const appStoreId =
+  import.meta.env.PUBLIC_APP_STORE_ID ??
+  (typeof process !== 'undefined' ? process.env.PUBLIC_APP_STORE_ID ?? process.env.APPLE_APP_STORE_ID : undefined);
+const smartAppBanner = buildSmartAppBannerContent({
+  appStoreId,
+  canonicalUrl: canonical,
+});
 ---
 <!doctype html>
 <html lang={meta.htmlLang} dir={meta.dir} data-locale={locale} data-lang-routes={langRoutes ? JSON.stringify(langRoutes) : undefined}>
@@ -47,6 +56,7 @@ const fontPreload = isRtl
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#FAF7F5" />
+    {smartAppBanner && <meta name="apple-itunes-app" content={smartAppBanner} />}
     <link rel="canonical" href={canonical} />
     {alternates.map((alt) => (
       <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />

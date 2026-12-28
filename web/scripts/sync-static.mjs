@@ -1,14 +1,21 @@
 // Post-build bridge between Astro static output (dist/) and Vercel Functions + offline CI checks.
 // 1. Copies retained legacy static pages, assets and scripts into dist/ (never copying api/, src/,
 //    node_modules/, package.json or build configs). Fails fast if any legacy entry is missing.
-// 2. Mirrors the generated lightweight HTML, Markdown mirrors and SEO files back into web/ so
+// 2. Generates Apple Universal Links AASA (`/.well-known/apple-app-site-association`) from
+//    build-time environment variables (APPLE_TEAM_ID / APPLE_BUNDLE_ID with explicit placeholder
+//    fallback) into both dist/ and web/.
+// 3. Mirrors the generated lightweight HTML, Markdown mirrors and SEO files back into web/ so
 //    offline CI tests in scripts/test_*.cjs (which run without node_modules) verify the exact build.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(WEB, 'dist');
+
+const { buildAasaDocument } = await import(
+  pathToFileURL(path.join(WEB, 'src/lib/aasa.ts')).href
+);
 
 const LEGACY_ENTRIES = [
   'privacy.html',
@@ -35,12 +42,16 @@ const GUIDE_SLUGS = [
 ];
 
 const GUIDE_PREFIXES = ['', 'ja/', 'ko/', 'fr/', 'es/', 'ru/', 'ar/'];
-const TOOL_PREFIXES = ['', 'ja/', 'ko/'];
+const TOOL_PREFIXES = ['', 'zh/', 'ja/', 'ko/', 'fr/', 'es/', 'ru/', 'de/', 'ar/'];
 const TOOL_SLUGS = [
   'visa-free-checker',
   'china-ticket-release-calculator',
   'alipay-wechat-fee-calculator',
   'china-train-vs-flight',
+  'chinese-taxi-address-card',
+  'china-tax-refund-calculator',
+  'china-esim-compatibility-checker',
+  'chinese-allergy-halal-card',
 ];
 const COMPARE_SLUGS = [
   'hangzhou-vs-suzhou',
@@ -68,6 +79,7 @@ const MIRRORED_FILES = [
   'es/index.html',
   'ru/index.html',
   'ar/index.html',
+  'concierge/index.html',
   'methodology/index.html',
   'terms/index.html',
   'refund-policy/index.html',
@@ -120,6 +132,14 @@ if (!fs.existsSync(distFonts)) {
   throw new Error('Expected self-hosted fonts at dist/assets/fonts/ (source: web/public/assets/fonts/)');
 }
 
+// Generate Apple Universal Links AASA into both dist/ and web/.
+const aasaJson = JSON.stringify(buildAasaDocument(process.env), null, 2) + '\n';
+for (const rootDir of [DIST, WEB]) {
+  const aasaPath = path.join(rootDir, '.well-known', 'apple-app-site-association');
+  fs.mkdirSync(path.dirname(aasaPath), { recursive: true });
+  fs.writeFileSync(aasaPath, aasaJson, 'utf8');
+}
+
 for (const rel of MIRRORED_FILES) {
   const src = path.join(DIST, rel);
   const dest = path.join(WEB, rel);
@@ -142,4 +162,6 @@ if (fs.existsSync(distV2)) {
   copyRecursive(distV2, webV2);
 }
 
-console.log(`Synced ${LEGACY_ENTRIES.length} legacy entries into dist/ and ${MIRRORED_FILES.length} built files into web/.`);
+console.log(
+  `Synced ${LEGACY_ENTRIES.length} legacy entries into dist/, generated AASA, and mirrored ${MIRRORED_FILES.length} built files into web/.`,
+);
