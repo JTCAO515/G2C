@@ -1,0 +1,125 @@
+{
+  "version": "g2c-sourcing-markets.1",
+  "hub_id": "foshan",
+  "city_slug": "foshan",
+  "adcode": "440600",
+  "parent_adcode": "440000",
+  "name": {
+    "zh": "佛山家具供应链产业带",
+    "en": "Foshan Furniture Sourcing Hub"
+  },
+  "specialty": {
+    "zh": "乐从十里家具长廊、高端酒店与 DTC 家居定制、龙江家具制造与面料五金",
+    "en": "Lecong Furniture Corridor, hospitality & DTC home furnishings, and Longjiang manufacturing supply chain"
+  },
+  "reviewed_on": "2026-12-29",
+  "review_by": "2027-03-29",
+  "verification_status": "curated_baseline_verify_onsite",
+  "verification_note": "Permanent Foshan Lecong & Longjiang furniture hub guide reviewed on 2026-12-29; verify showroom appointments before departure.",
+  "compliance": {
+    "counterfeit_excluded": true,
+    "adr_0010_advisory_only": true
+  },
+  "transit_cards": [
+    {
+      "id": "fs.transit.lecong-corridor",
+      "name_zh": "佛山乐从家具商圈（罗浮宫 / 顺联）",
+      "name_en": "Foshan Lecong Furniture Corridor (Louvre / Sunlink)",
+      "address_zh": "广东省佛山市顺德区乐从镇325国道家具大道",
+      "metro_zh": "广佛地铁 世纪莲站 / 东平站（出站打车约10–15分钟）",
+      "metro_en": "Guangfo Metro Line (Shijilian or Dongping Station, then 10-15 min taxi)",
+      "note_zh": "从广州南站打车至乐从罗浮宫约 35–45 分钟，广交会期间可半日往返看厂。",
+      "note_en": "35-45 min taxi from Guangzhou South HSR Station; easy day-trip during Canton Fair."
+    }
+  ],
+  "markets": [
+    {
+      "id": "fs.lecong-louvre",
+      "name_zh": "乐从罗浮宫国际家具博览中心",
+      "name_en": "Louvre International Furniture Exhibition Center",
+      "category": "furniture_design_hospitality",
+      "address_zh": "佛山市顺德区乐从镇河滨南路3号",
+      "metro_zh": "广佛线 世纪莲站 / 东平站转打车约10分钟",
+      "metro_en": "Guangfo Line (Shijilian / Dongping) + 10 min taxi",
+      "hours_zh": "约 09:00–18:30",
+      "hours_en": "Approx. 09:00-18:30",
+      "floors": [
+        {
+          "floor": "F1–F3",
+          "focus_zh": "现代简约客厅沙发、实木餐厅家具、软体床具与原创设计展厅",
+          "focus_en": "Modern living room sofas, solid-wood dining, upholstered beds, and original design galleries"
+        },
+        {
+          "floor": "F4–F6",
+          "focus_zh": "灯饰软装、户外家具、高端酒店工程定制与国际贸易服务中心",
+          "focus_en": "Lighting, decor, outdoor furniture, hotel contract suites, and export trade services"
+        }
+      ],
+      "buyer_tips_zh": [
+        "适合精品酒店工程、海外豪宅整屋定制与高客单 DTC 家居选品；馆内标价常含展厅零售锚点，请按工程单/整柜拼箱（LCL/FCL）口径询 FOB 佛山/深圳价。",
+        "出口欧美澳务必提前确认木材熏蒸（ISPM-15）、阻燃标准（如美标 TB117 / 英标 BS5852）与环保板材等级（FSC / CARB）。"
+      ],
+      "buyer_tips_en": [
+        "Ideal for boutique hospitality, full-home interior buyers, and premium DTC brands; request FOB Foshan/Shenzhen container pricing rather than retail floor tags.",
+        "Confirm ISPM-15 wood fumigation, flame-retardancy specs (TB117 / BS5852), and FSC/CARB timber certificates before ordering."
+      ]
+    },
+    {
+      "id": "fs.sunlink-furniture",
+      "name_zh": "顺联家具城（北区 / 南区）",
+      "name_en": "Sunlink Furniture City (North & South Sections)",
+      "category": "furniture_wholesale_oem",
+      "address_zh": "佛山市顺德区乐从镇325国道顺联家具城北区/南区",
+      "metro_zh": "广佛线 东平站转打车约12分钟",
+      "metro_en": "Guangfo Line (Dongping Station) + 12 min taxi",
+      "hours_zh": "约 09:00–18:00",
+      "hours_en": "Approx. 09:00-18:00",
+      "floors": [
+        {
+          "floor": "北区 F1–F4",
+          "focus_zh": "中高档现代民用家具、餐桌椅、沙发与工厂直营批发馆",
+          "focus_en": "Mid-to-upper residential furniture, dining sets, sofas, and factory-direct wholesale halls"
+        },
+        {
+          "floor": "南区 F1–F4",
+          "focus_zh": "商用办公家具、餐厅咖啡馆桌椅与高性价比出口走量款",
+          "focus_en": "Commercial office seating, restaurant/cafe furniture, and export-volume lines"
+        }
+      ],
+      "buyer_tips_zh": [
+        "性价比高于高端零售博览馆，大量龙江/南海源头工厂在此设前店后厂展厅。",
+        "记录样品时务必记下包装体积（CBM）与拆装方式（KD 平板包装可大幅节省海运运费）。"
+      ],
+      "buyer_tips_en": [
+        "More wholesale-oriented pricing with many Longjiang/Nanhai factories operating front-of-house showrooms.",
+        "Log packed cubic volume (CBM) and knock-down (KD) flat-pack options to optimize ocean freight costs."
+      ]
+    },
+    {
+      "id": "fs.lecong-longjiang-supply",
+      "name_zh": "龙江家具材料市场与工厂配套带",
+      "name_en": "Longjiang Furniture Materials & Factory Belt",
+      "category": "furniture_materials",
+      "address_zh": "佛山市顺德区龙江镇325国道亚洲国际家具材料交易中心一带",
+      "metro_zh": "建议从乐从打车约20–25分钟直达",
+      "metro_en": "20-25 min taxi south from Lecong along G325",
+      "hours_zh": "约 09:00–18:00",
+      "hours_en": "Approx. 09:00-18:00",
+      "floors": [
+        {
+          "floor": "材料交易区",
+          "focus_zh": "沙发科技布/真皮、海绵、五金铰链、实木框架与包装护角辅料",
+          "focus_en": "Upholstery fabrics/leathers, foam, metal hinges/frames, solid wood, and export packaging materials"
+        }
+      ],
+      "buyer_tips_zh": [
+        "适合有自主设计的家居买手挑选指定面料色卡，直接发给顺德合作代工厂做打样。",
+        "大货发运前建议通过持牌第三方机构（QIMA / SGS）做装柜前跌落测试与含水率抽检。"
+      ],
+      "buyer_tips_en": [
+        "Great for DTC brands choosing custom upholstery fabrics and hardware to supply to partner factories.",
+        "Schedule licensed third-party pre-shipment inspection (QIMA / SGS) for drop-test packaging and wood moisture checks."
+      ]
+    }
+  ]
+}

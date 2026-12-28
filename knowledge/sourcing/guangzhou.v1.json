@@ -1,0 +1,200 @@
+{
+  "version": "g2c-sourcing-markets.1",
+  "hub_id": "guangzhou",
+  "city_slug": "guangzhou",
+  "adcode": "440100",
+  "parent_adcode": "440000",
+  "name": {
+    "zh": "广州供应链产业带",
+    "en": "Guangzhou Sourcing Hub"
+  },
+  "specialty": {
+    "zh": "服装批发、纺织面料辅料、原创箱包皮具与广交会综合采购",
+    "en": "Apparel wholesale, textile fabrics & trims, OEM/ODM luggage, and Canton Fair sourcing"
+  },
+  "reviewed_on": "2026-12-29",
+  "review_by": "2027-03-29",
+  "verification_status": "curated_baseline_verify_onsite",
+  "verification_note": "Permanent wholesale hub layout and metro access reviewed on 2026-12-29. Temporary Canton Fair traffic controls in knowledge/business/guangzhou.v1.json remain honestly unrenewed (2026-12-10) pending the 141st Canton Fair (April 2027) Guangzhou PSB notice.",
+  "fair_traffic_notice_status": "awaiting_141st_canton_fair_2027_04",
+  "compliance": {
+    "counterfeit_excluded": true,
+    "adr_0010_advisory_only": true
+  },
+  "transit_cards": [
+    {
+      "id": "gz.transit.pazhou-complex",
+      "name_zh": "琶洲广交会展馆",
+      "name_en": "Canton Fair Complex (Pazhou)",
+      "address_zh": "广州市海珠区阅江中路380号（广交会展馆 A/B/C/D 区）",
+      "metro_zh": "地铁8号线琶洲站 / 新港东站，或地铁11号线琶洲站",
+      "metro_en": "Metro Line 8 (Pazhou / Xingangdong) or Line 11 (Pazhou)",
+      "note_zh": "常设地铁直达；展期路面交通管制与指定打车上客点以广州市公安局当届（第141届）最新公告为准。",
+      "note_en": "Permanent metro access via Lines 8 & 11; fair-period road closures and taxi pickup zones follow the Guangzhou PSB notice for each session (141st session notice pending)."
+    },
+    {
+      "id": "gz.transit.baiyun-airport",
+      "name_zh": "广州白云国际机场（T1/T2）",
+      "name_en": "Guangzhou Baiyun International Airport (T1/T2)",
+      "address_zh": "广州市白云区机场大道",
+      "metro_zh": "地铁3号线北延段（机场南 T1 / 机场北 T2）",
+      "metro_en": "Metro Line 3 North Extension (Airport South T1 / Airport North T2)",
+      "note_zh": "建议预留 50–75 分钟车程前往市区服装及面料批发商圈。",
+      "note_en": "Allow 50-75 minutes to central wholesale districts depending on traffic."
+    }
+  ],
+  "markets": [
+    {
+      "id": "gz.shisanhang-new-china",
+      "name_zh": "十三行新中国大厦服装批发市场",
+      "name_en": "Shisanhang New China Building Apparel Market",
+      "category": "apparel_wholesale",
+      "address_zh": "广州市荔湾区十三行路1号（新中国大厦）",
+      "metro_zh": "地铁6号线 / 8号线 文化公园站（D/E 口步行约5分钟）",
+      "metro_en": "Metro Line 6 / Line 8, Cultural Park Station (Exit D/E, ~5 min walk)",
+      "hours_zh": "约 07:00–14:00（上午打包拿货为主，13:00 后陆续收档）",
+      "hours_en": "Approx. 07:00-14:00 (morning wholesale rush; stalls close early afternoon)",
+      "floors": [
+        {
+          "floor": "B2–F3",
+          "focus_zh": "快时尚女装、基础款现货与小批量混批档口",
+          "focus_en": "Fast-turn women's fashion, ready-stock basics, and small-batch wholesale stalls"
+        },
+        {
+          "floor": "F4–F20",
+          "focus_zh": "原创设计写字楼展厅、精品女装与品牌代工（多需按手/起订量拿货）",
+          "focus_en": "Design studio showrooms, boutique women's lines, and OEM/ODM sample rooms (higher MOQ)"
+        }
+      ],
+      "buyer_tips_zh": [
+        "务必上午 08:00–11:30 到场，下午 14:00 后多数档口关门打包发货。",
+        "1–3 楼现货打包节奏极快，不试穿、不零售；问价请直接说明每款件数（如每款5件起拿）并询问拿样价与返单大货价。",
+        "4 楼以上写字楼展厅适合独立站品牌看面料与谈贴牌定制（OEM/ODM）。"
+      ],
+      "buyer_tips_en": [
+        "Arrive between 08:00 and 11:30; most stalls pack shipments and close around 13:30-14:00.",
+        "Floors 1-3 are high-speed wholesale only (no trying on, no retail); state pack quantities upfront and ask for both sample and reorder bulk rates.",
+        "Showrooms on F4+ suit DTC brands looking for private-label OEM/ODM production."
+      ]
+    },
+    {
+      "id": "gz.baima-garment",
+      "name_zh": "广州白马服装市场",
+      "name_en": "Guangzhou Baima Garment Market",
+      "category": "apparel_oem_odm",
+      "address_zh": "广州市越秀区站南路16号",
+      "metro_zh": "地铁2号线 / 5号线 广州火车站（F/G 口步行约6分钟）",
+      "metro_en": "Metro Line 2 / Line 5, Guangzhou Railway Station (Exit F/G, ~6 min walk)",
+      "hours_zh": "约 09:00–17:30",
+      "hours_en": "Approx. 09:00-17:30",
+      "floors": [
+        {
+          "floor": "F1–F4",
+          "focus_zh": "中高端成熟女装、设计师品牌档口与成衣打样",
+          "focus_en": "Mid-to-upper women's apparel, independent studio collections, and garment sampling"
+        },
+        {
+          "floor": "F5–F8",
+          "focus_zh": "精品男装、大衣针织与出口贴牌接单展厅",
+          "focus_en": "Men's tailored lines, outerwear/knitwear, and export OEM showrooms"
+        }
+      ],
+      "buyer_tips_zh": [
+        "相比十三行营业时间更长，适合外贸买手从容比对车工、版型与水洗标定制能力。",
+        "议价前先确认档口是自有工厂还是二级批发，询问换标/定制尺码（欧美码）起订量。"
+      ],
+      "buyer_tips_en": [
+        "Longer showroom hours than Shisanhang, ideal for comparing stitching, fit, and custom care labels.",
+        "Ask whether the booth runs its own factory and confirm MOQ for custom sizing (US/EU grading) and private labeling."
+      ]
+    },
+    {
+      "id": "gz.shahe-garment",
+      "name_zh": "沙河服装批发市场（万佳 / 金马）",
+      "name_en": "Shahe Garment Wholesale Market (Wanjia / Jinma)",
+      "category": "apparel_volume",
+      "address_zh": "广州市天河区濂泉路 / 先烈东路一带",
+      "metro_zh": "地铁6号线 沙河顶站 / 沙河站",
+      "metro_en": "Metro Line 6, Shaheding or Shahe Station",
+      "hours_zh": "约 05:30–13:00（极早开市、午间闭市）",
+      "hours_en": "Approx. 05:30-13:00 (very early opening, midday closing)",
+      "floors": [
+        {
+          "floor": "F1–F4",
+          "focus_zh": "高性价比走量基础款、牛仔裤、T 恤与跨境电商爆款现货",
+          "focus_en": "High-volume value basics, denim, tees, and fast-turn e-commerce stock"
+        }
+      ],
+      "buyer_tips_zh": [
+        "走量极快、单价透明，适合测款小单或高性价比基础款采购。",
+        "周边拉货手推车密集，建议轻装出行，勿携带大件登机箱进场。"
+      ],
+      "buyer_tips_en": [
+        "Fast-moving, price-competitive wholesale suited to value basics and rapid e-commerce testing.",
+        "Aisles are crowded with handcarts; travel light and leave rolling suitcases at your hotel."
+      ]
+    },
+    {
+      "id": "gz.zhongda-textile",
+      "name_zh": "中大国际轻纺城（中大布匹市场）",
+      "name_en": "Zhongda International Textile City",
+      "category": "textiles_and_trims",
+      "address_zh": "广州市海珠区瑞康路 / 新港西路144号",
+      "metro_zh": "地铁8号线 中大站（D 口出站即达主商圈）",
+      "metro_en": "Metro Line 8, Zhongda Station (Exit D directly into the textile district)",
+      "hours_zh": "约 09:30–18:30",
+      "hours_en": "Approx. 09:30-18:30",
+      "floors": [
+        {
+          "floor": "F1–F3",
+          "focus_zh": "各类梭织/针织面料、功能性运动布料、牛仔与真丝/亚麻色卡区",
+          "focus_en": "Woven & knit fabrics, technical activewear textiles, denim, linen & silk swatch booths"
+        },
+        {
+          "floor": "B1 & 周边辅料城",
+          "focus_zh": "拉链、纽扣、织带、吊牌、刺绣与热转印辅料专区",
+          "focus_en": "Zippers, buttons, webbing, hangtags, embroidery, and trim accessories"
+        }
+      ],
+      "buyer_tips_zh": [
+        "买手可免费或小额付费领取色卡（剪米样一般按米计费），务必把档口名片订在对应布样上并拍照建档。",
+        "询价请明确克重（GSM）、幅宽、成分比例以及是否提供 OEKO-TEX 等环保检测报告。"
+      ],
+      "buyer_tips_en": [
+        "Collect swatch cards (meter samples are billed per meter) and immediately staple the stall business card to each fabric swatch before logging.",
+        "Always confirm GSM weight, fabric width, fiber composition, and availability of OEKO-TEX or compliance lab reports."
+      ]
+    },
+    {
+      "id": "gz.guihuagang-leather",
+      "name_zh": "桂花岗皮具箱包产业带（白云世界皮具贸易中心）",
+      "name_en": "Guihuagang Leather & Luggage Hub (Baiyun World Leather Trading Center)",
+      "category": "bags_luggage_oem",
+      "address_zh": "广州市白云区解放北路1356–1358号（桂花岗商圈）",
+      "metro_zh": "地铁2号线 三元里站 / 地铁11号线 梓元岗站",
+      "metro_en": "Metro Line 2 (Sanyuanli) or Line 11 (Ziyuangang)",
+      "hours_zh": "约 09:30–18:00",
+      "hours_en": "Approx. 09:30-18:00",
+      "floors": [
+        {
+          "floor": "F1–F3",
+          "focus_zh": "原创设计与自主品牌女包、商务背包、旅行箱及真皮/素皮制品",
+          "focus_en": "Original-design handbags, commuter backpacks, travel luggage, and genuine/vegan leather goods"
+        },
+        {
+          "floor": "F4–F11",
+          "focus_zh": "工厂直营写字楼展厅、OEM/ODM 贴牌定制与打样工作室",
+          "focus_en": "Factory-direct showrooms, private-label OEM/ODM studios, and custom sample rooms"
+        }
+      ],
+      "buyer_tips_zh": [
+        "仅选择具备原创设计或合法 OEM/ODM 贴牌资质的正规厂店，拒绝任何无授权商标商品，避免欧美海关扣货与支付风控风险。",
+        "重点核对五金件电镀工艺、拉链品牌（如 YKK）、里布克重以及打样费抵扣大货条款。"
+      ],
+      "buyer_tips_en": [
+        "Source strictly from original-design or private-label OEM/ODM factories to keep customs clearance and payment accounts compliant.",
+        "Check hardware plating, zipper specs (e.g., YKK), lining weight, and whether sample fees are credited against bulk orders."
+      ]
+    }
+  ]
+}

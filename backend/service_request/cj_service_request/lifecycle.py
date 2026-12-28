@@ -7,9 +7,19 @@ de-links the staff audit (#1771).
 """
 from hashlib import sha256
 
+from .contract import ALLOWED_SERVICE_TYPES, InvalidInput
+
 TABLES = ('cj_service_request_view', 'cj_service_request_history', 'cj_service_request')
 DELINK = 'UPDATE cj_service_request_staff_audit SET scope=NULL,request_id=NULL WHERE scope=%s'
 LINKED = 'SELECT 1 FROM cj_service_request_staff_audit WHERE scope=%s LIMIT 1'
+# Every registered SERVICE_TYPES offering shares the exact same scope-fenced erasure & de-link contract.
+COVERED_SERVICE_TYPES = ALLOWED_SERVICE_TYPES
+
+
+def assert_service_type_erasable(service_type: str) -> None:
+    """Fail closed unless `service_type` is registered under the shared account-erasure lifecycle."""
+    if not isinstance(service_type, str) or service_type not in COVERED_SERVICE_TYPES:
+        raise InvalidInput('service_type')
 
 
 def scope_digest(scope):

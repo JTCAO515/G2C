@@ -8,7 +8,7 @@ import Foundation
 ///   physical/real-world service orders (Apple 3.1.3(e)) and are never billed inside IAP.
 /// - P0 emergency help is always free across every tier; memory is never auto-deleted on expiry.
 public enum LioSubscriptionPlans {
-    /// Scoped 7-language helper local to Trip Pass UI (zero edits to B110-7 core language tables).
+    /// Exhaustive 8-language helper covering `en / zh / ja / ko / fr / es / ru / de`.
     static func localize(
         _ language: LioLanguage,
         en: String,
@@ -17,17 +17,10 @@ public enum LioSubscriptionPlans {
         ko: String,
         fr: String,
         es: String,
-        ru: String
+        ru: String,
+        de: String
     ) -> String {
-        switch language.bcp47.prefix(2) {
-        case "zh": return zh
-        case "ja": return ja
-        case "ko": return ko
-        case "fr": return fr
-        case "es": return es
-        case "ru": return ru
-        default: return en
-        }
+        language.pick(en: en, zh: zh, fr: fr, ja: ja, ru: ru, es: es, ko: ko, de: de)
     }
 
     public enum BillingKind: String, Equatable, Sendable {
@@ -45,7 +38,8 @@ public enum LioSubscriptionPlans {
                     ko: "일회성 패스 · 자동 갱신 없음",
                     fr: "Pass unique · Sans renouvellement",
                     es: "Pase único · Sin renovación automática",
-                    ru: "Разовый пропуск · Без автопродления"
+                    ru: "Разовый пропуск · Без автопродления",
+                    de: "Einmalpass · Keine automatische Verlängerung"
                 )
             case .autoRenewableYearly:
                 return LioSubscriptionPlans.localize(
@@ -56,7 +50,8 @@ public enum LioSubscriptionPlans {
                     ko: "연간 자동 갱신 · 언제든 해지 가능",
                     fr: "Renouvellement annuel · Annulable",
                     es: "Renovación anual · Cancela cuando quieras",
-                    ru: "Годовая подписка · Отмена в любой момент"
+                    ru: "Годовая подписка · Отмена в любой момент",
+                    de: "Jährliche Verlängerung · Jederzeit kündbar"
                 )
             }
         }
@@ -72,7 +67,8 @@ public enum LioSubscriptionPlans {
                     ko: "일회성",
                     fr: "unique",
                     es: "pago único",
-                    ru: "разово"
+                    ru: "разово",
+                    de: "einmalig"
                 )
             case .autoRenewableYearly:
                 return LioSubscriptionPlans.localize(
@@ -83,7 +79,8 @@ public enum LioSubscriptionPlans {
                     ko: "/ 년",
                     fr: "/ an",
                     es: "/ año",
-                    ru: "/ год"
+                    ru: "/ год",
+                    de: "/ Jahr"
                 )
             }
         }
@@ -120,23 +117,91 @@ public enum LioSubscriptionPlans {
         public func localizedName(_ language: LioLanguage) -> String {
             switch skuID {
             case "pass_sprint_7d":
-                return LioSubscriptionPlans.localize(language, en: nameEN, zh: nameZH, ja: "7日間スプリントパス", ko: "7일 스프린트 패스", fr: "Pass Sprint 7 jours", es: "Pase Sprint 7 días", ru: "Спринт-пропуск 7 дн.")
+                return LioSubscriptionPlans.localize(
+                    language, en: nameEN, zh: nameZH, ja: "7日間スプリントパス", ko: "7일 스프린트 패스",
+                    fr: "Pass Sprint 7 jours", es: "Pase Sprint 7 días", ru: "Спринт-пропуск 7 дн.", de: "7-Tage-Sprint-Pass"
+                )
             case "pass_explorer_14d":
-                return LioSubscriptionPlans.localize(language, en: nameEN, zh: nameZH, ja: "14日間エクスプローラーパス", ko: "14일 익스플로러 패스", fr: "Pass Explorer 14 jours", es: "Pase Explorer 14 días", ru: "Пропуск Explorer 14 дн.")
+                return LioSubscriptionPlans.localize(
+                    language, en: nameEN, zh: nameZH, ja: "14日間エクスプローラーパス", ko: "14일 익스플로러 패스",
+                    fr: "Pass Explorer 14 jours", es: "Pase Explorer 14 días", ru: "Пропуск Explorer 14 дн.", de: "14-Tage-Explorer-Pass"
+                )
             case "pass_explorer_30d":
-                return LioSubscriptionPlans.localize(language, en: nameEN, zh: nameZH, ja: "30日間エクスプローラーパス", ko: "30일 익스플로러 패스", fr: "Pass Explorer 30 jours", es: "Pase Explorer 30 días", ru: "Пропуск Explorer 30 дн.")
+                return LioSubscriptionPlans.localize(
+                    language, en: nameEN, zh: nameZH, ja: "30日間エクスプローラーパス", ko: "30일 익스플로러 패스",
+                    fr: "Pass Explorer 30 jours", es: "Pase Explorer 30 días", ru: "Пропуск Explorer 30 дн.", de: "30-Tage-Explorer-Pass"
+                )
             case "pass_duo_14d":
-                return LioSubscriptionPlans.localize(language, en: nameEN, zh: nameZH, ja: "デュオ14日間パス", ko: "듀오 14일 패스", fr: "Pass Duo 14 jours", es: "Pase Dúo 14 días", ru: "Пропуск Duo 14 дн.")
+                return LioSubscriptionPlans.localize(
+                    language, en: nameEN, zh: nameZH, ja: "デュオ14日間パス", ko: "듀오 14일 패스",
+                    fr: "Pass Duo 14 jours", es: "Pase Dúo 14 días", ru: "Пропуск Duo 14 дн.", de: "Duo 14-Tage-Pass"
+                )
             case "pass_guardian_14d":
-                return LioSubscriptionPlans.localize(language, en: nameEN, zh: nameZH, ja: "ガーディアンVIPパス", ko: "가디언 VIP 패스", fr: "Pass Guardian VIP", es: "Pase Guardian VIP", ru: "Пропуск Guardian VIP")
+                return LioSubscriptionPlans.localize(
+                    language, en: nameEN, zh: nameZH, ja: "ガーディアンVIPパス", ko: "가디언 VIP 패스",
+                    fr: "Pass Guardian VIP", es: "Pase Guardian VIP", ru: "Пропуск Guardian VIP", de: "Guardian VIP-Pass"
+                )
             default:
-                return LioSubscriptionPlans.localize(language, en: nameEN, zh: nameZH, ja: "中国ビジネス年パス", ko: "중국 비즈니스 연간 패스", fr: "Pass Business Annuel", es: "Pase Business Anual", ru: "Бизнес-пропуск на год")
+                return LioSubscriptionPlans.localize(
+                    language, en: nameEN, zh: nameZH, ja: "中国ビジネス年パス", ko: "중국 비즈니스 연간 패스",
+                    fr: "Pass Business Annuel", es: "Pase Business Anual", ru: "Бизнес-пропуск на год", de: "China Business Jahrespass"
+                )
+            }
+        }
+
+        public func localizedSubtitle(_ language: LioLanguage) -> String {
+            switch skuID {
+            case "pass_sprint_7d":
+                return LioSubscriptionPlans.localize(
+                    language, en: subtitleEN, zh: subtitleZH,
+                    ja: "240時間トランジットや短期滞在に", ko: "240시간 환승 또는 단기 여행",
+                    fr: "Transit 240 h ou court séjour", es: "Tránsito 240 h o escapada corta",
+                    ru: "Транзит 240 ч или короткая поездка", de: "240-Std.-Transit oder kurzer Städtetrip"
+                )
+            case "pass_explorer_14d":
+                return LioSubscriptionPlans.localize(
+                    language, en: subtitleEN, zh: subtitleZH,
+                    ja: "定番の10〜14日間中国周遊に最適", ko: "10–14일 중국 다도시 여행에 최적",
+                    fr: "Idéal pour un itinéraire classique de 10–14 jours", es: "Ideal para rutas clásicas de 10–14 días",
+                    ru: "Оптимально для маршрута по Китаю на 10–14 дней", de: "Ideal für klassische 10–14-tägige Chinareisen"
+                )
+            case "pass_explorer_30d":
+                return LioSubscriptionPlans.localize(
+                    language, en: subtitleEN, zh: subtitleZH,
+                    ja: "30日間ビザ免除のじっくり中国旅に", ko: "30일 무비자 장기 자유여행용",
+                    fr: "Séjour prolongé jusqu'à 30 jours sans visa", es: "Aventura extendida de 30 días sin visa",
+                    ru: "Глубокое путешествие до 30 дней без визы", de: "Ausgedehnte 30-tägige visumfreie Chinareise"
+                )
+            case "pass_duo_14d":
+                return LioSubscriptionPlans.localize(
+                    language, en: subtitleEN, zh: subtitleZH,
+                    ja: "2名様・旅程共有＋個別メモリ保持", ko: "2인 동행 · 일정 공유, 개별 메모리",
+                    fr: "2 voyageurs · itinéraire partagé, mémoire privée", es: "2 viajeros · itinerario compartido, memoria privada",
+                    ru: "2 путешественника · общий маршрут, личная память", de: "2 Reisende · gemeinsamer Plan, privater Speicher"
+                )
+            case "pass_guardian_14d":
+                return LioSubscriptionPlans.localize(
+                    language, en: subtitleEN, zh: subtitleZH,
+                    ja: "24時間優先の有人リモートサポート", ko: "24시간 우선 원격 지원 및 지연 대응",
+                    fr: "Assistance humaine prioritaire 24h/24", es: "Soporte humano prioritario 24/7",
+                    ru: "Приоритетная поддержка 24/7 при сбоях", de: "Bevorzugter 24/7-Remote-Support & Hilfe bei Störungen"
+                )
+            default:
+                return LioSubscriptionPlans.localize(
+                    language, en: subtitleEN, zh: subtitleZH,
+                    ja: "年複数回の中国出張＋英語経費レポート", ko: "연간 다회 출장 + 영문 경비 내역서",
+                    fr: "Voyages d'affaires multiples + relevés de frais", es: "Múltiples viajes de negocios + informes de gastos",
+                    ru: "Несколько деловых поездок в год + отчёты расходов", de: "Mehrere Chinareisen pro Jahr + englische Spesenberichte"
+                )
             }
         }
 
         public func durationLabel(_ language: LioLanguage) -> String {
             if durationDays == 365 {
-                return LioSubscriptionPlans.localize(language, en: "1 year", zh: "1 年", ja: "1年間", ko: "1년", fr: "1 an", es: "1 año", ru: "1 год")
+                return LioSubscriptionPlans.localize(
+                    language, en: "1 year", zh: "1 年", ja: "1年間", ko: "1년",
+                    fr: "1 an", es: "1 año", ru: "1 год", de: "1 Jahr"
+                )
             }
             if seatCount > 1 {
                 return LioSubscriptionPlans.localize(
@@ -147,7 +212,8 @@ public enum LioSubscriptionPlans {
                     ko: "\(durationDays)일 · \(seatCount)인",
                     fr: "\(durationDays) jours · \(seatCount) voyageurs",
                     es: "\(durationDays) días · \(seatCount) viajeros",
-                    ru: "\(durationDays) дн. · \(seatCount) путешественника"
+                    ru: "\(durationDays) дн. · \(seatCount) путешественника",
+                    de: "\(durationDays) Tage · \(seatCount) Reisende"
                 )
             }
             return LioSubscriptionPlans.localize(
@@ -158,7 +224,8 @@ public enum LioSubscriptionPlans {
                 ko: "\(durationDays)일",
                 fr: "\(durationDays) jours",
                 es: "\(durationDays) días",
-                ru: "\(durationDays) дн."
+                ru: "\(durationDays) дн.",
+                de: "\(durationDays) Tage"
             )
         }
 
@@ -172,7 +239,8 @@ public enum LioSubscriptionPlans {
                     ko: "회원 혜택: eSIM $5 할인×2 + 공항 픽업 $8 할인",
                     fr: "Avantages membres : 2 × 5 $ sur eSIM + 8 $ sur transfert",
                     es: "Ventajas: 2 × $5 en eSIM + $8 en traslado aeropuerto",
-                    ru: "Бонусы: 2 × $5 на eSIM + $8 на трансфер"
+                    ru: "Бонусы: 2 × $5 на eSIM + $8 на трансфер",
+                    de: "Mitgliedervorteile: 2 × 5 $ Rabatt auf eSIM + 8 $ auf Flughafentransfer"
                 )
             }
             return LioSubscriptionPlans.localize(
@@ -183,7 +251,8 @@ public enum LioSubscriptionPlans {
                 ko: "회원 혜택: eSIM $5 할인 + 공항 픽업 $8 할인",
                 fr: "Avantages membres : 5 $ sur eSIM + 8 $ sur transfert",
                 es: "Ventajas: $5 en eSIM + $8 en traslado aeropuerto",
-                ru: "Бонусы: $5 на eSIM + $8 на трансфер"
+                ru: "Бонусы: $5 на eSIM + $8 на трансфер",
+                de: "Mitgliedervorteile: 5 $ Rabatt auf eSIM + 8 $ auf Flughafentransfer"
             )
         }
     }
@@ -193,6 +262,41 @@ public enum LioSubscriptionPlans {
             case included
             case excluded
             case text(en: String, zh: String)
+
+            public func localized(_ language: LioLanguage) -> String {
+                switch self {
+                case .included:
+                    return LioSubscriptionPlans.localize(
+                        language, en: "Included", zh: "包含", ja: "含まれる", ko: "포함",
+                        fr: "Inclus", es: "Incluido", ru: "Включено", de: "Enthalten"
+                    )
+                case .excluded:
+                    return LioSubscriptionPlans.localize(
+                        language, en: "Not included", zh: "不包含", ja: "対象外", ko: "미포함",
+                        fr: "Non inclus", es: "No incluido", ru: "Не включено", de: "Nicht enthalten"
+                    )
+                case .text(let en, let zh):
+                    switch en {
+                    case "High limit":
+                        return LioSubscriptionPlans.localize(
+                            language, en: en, zh: zh, ja: "高上限", ko: "고한도",
+                            fr: "Plafond élevé", es: "Límite alto", ru: "Высокий лимит", de: "Hohes Limit"
+                        )
+                    case "5× 24/7":
+                        return LioSubscriptionPlans.localize(
+                            language, en: en, zh: zh, ja: "5回 24時間", ko: "5회 24시간",
+                            fr: "5× 24h/24", es: "5× 24/7", ru: "5× 24/7", de: "5× 24/7"
+                        )
+                    case "8× / yr":
+                        return LioSubscriptionPlans.localize(
+                            language, en: en, zh: zh, ja: "年8回", ko: "연 8회",
+                            fr: "8× / an", es: "8× / año", ru: "8× / год", de: "8× / Jahr"
+                        )
+                    default:
+                        return language == .chinese ? zh : en
+                    }
+                }
+            }
         }
 
         public let id: String
@@ -200,6 +304,41 @@ public enum LioSubscriptionPlans {
         public let zh: String
         /// One value per plan in `plans` order (6 items).
         public let values: [Value]
+
+        public func localizedTitle(_ language: LioLanguage) -> String {
+            switch id {
+            case "chat":
+                return LioSubscriptionPlans.localize(
+                    language, en: en, zh: zh, ja: "Lioプラン作成・チャット", ko: "Lio 일정 계획 및 대화",
+                    fr: "Planification et chat Lio", es: "Planificación y chat Lio", ru: "Планирование и чат Lio", de: "Lio-Planung & Chat"
+                )
+            case "translate":
+                return LioSubscriptionPlans.localize(
+                    language, en: en, zh: zh, ja: "メニュー・写真・音声翻訳", ko: "메뉴·사진·음성 번역",
+                    fr: "Traduction menu, photo et voix", es: "Traducción de menú, foto y voz", ru: "Перевод меню, фото и голоса", de: "Menü-, Foto- & Sprachübersetzung"
+                )
+            case "memory":
+                return LioSubscriptionPlans.localize(
+                    language, en: en, zh: zh, ja: "旅程の長期メモリ", ko: "장기 여행 메모리",
+                    fr: "Mémoire de voyage complète", es: "Memoria completa del viaje", ru: "Полная память поездки", de: "Vollständiger Reisespeicher"
+                )
+            case "remoteHelp":
+                return LioSubscriptionPlans.localize(
+                    language, en: en, zh: zh, ja: "バイリンガル遠隔サポート", ko: "이중언어 원격 지원",
+                    fr: "Aide bilingue à distance", es: "Asistencia bilingüe remota", ru: "Удалённая двуязычная помощь", de: "Zweisprachige Fernhilfe"
+                )
+            case "expense":
+                return LioSubscriptionPlans.localize(
+                    language, en: en, zh: zh, ja: "英語経費レポート出力", ko: "영문 경비 내역서 내보내기",
+                    fr: "Export de frais en anglais", es: "Exportación de gastos en inglés", ru: "Экспорт расходов на английском", de: "Englischer Spesenexport"
+                )
+            default:
+                return LioSubscriptionPlans.localize(
+                    language, en: en, zh: zh, ja: "eSIM・空港送迎特典", ko: "eSIM·공항 픽업 혜택",
+                    fr: "Avantages eSIM et transfert", es: "Ventajas eSIM y traslado", ru: "Бонусы eSIM и трансфер", de: "Externe eSIM- & Transfervorteile"
+                )
+            }
+        }
     }
 
     public static let plans: [Plan] = [

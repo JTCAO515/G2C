@@ -112,7 +112,7 @@ struct LioMeetingCardView: View {
                     fr: "Copiez le nom, l'entreprise et l'adresse depuis leur carte de visite. Le chinois fonctionne le mieux.",
                     ja: "名刺から名前・会社名・住所を写してください。中国語表記が最も伝わります。",
                     ru: "Скопируйте имя, компанию и адрес с визитки. Лучше всего на китайском.",
-                    es: "Copia el nombre, la empresa y la dirección de tu tarjeta de visita. En chino funciona mejor.",
+                    es: "Copia el nombre, la empresa y la dirección de la tarjeta de visita. En chino funciona mejor.",
                     ko: "명함의 이름, 회사, 주소를 복사하세요. 중국어로 적는 것이 가장 정확해요.",
                     de: "Übertrage Name, Firma und Adresse von der Visitenkarte. Auf Chinesisch funktioniert es am besten."
                 ))
@@ -161,6 +161,15 @@ struct LioMeetingCardView: View {
                     }
                     .accessibilityIdentifier("lio.business.meeting.taxi")
                 }
+                NavigationLink {
+                    LioSourcingProView(language: language)
+                } label: {
+                    LioSourcingProEntryRow(language: language)
+                        .padding(LioTheme.Spacing.md)
+                        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("lio.business.meeting.sourcing-pro")
             }
             .padding(LioTheme.Spacing.md)
         }
@@ -185,6 +194,37 @@ struct LioMeetingCardView: View {
                 .frame(minHeight: 44)
                 .accessibilityIdentifier(identifier)
         }
+    }
+}
+
+/// Reusable 8-language entry row for China Sourcing Pro mounted from Business surfaces
+/// without touching Tools tab registry files (`LioToolsView.swift` / `LioToolRegistry.swift`).
+struct LioSourcingProEntryRow: View {
+    let language: LioLanguage
+
+    var body: some View {
+        LioShowCardRow(
+            title: language.pick(
+                en: "China Sourcing Pro",
+                zh: "中国供应链买手 Pro",
+                fr: "China Sourcing Pro",
+                ja: "中国仕入れプロ",
+                ru: "China Sourcing Pro",
+                es: "China Sourcing Pro",
+                ko: "중국 소싱 프로",
+                de: "China Sourcing Pro"
+            ),
+            detail: language.pick(
+                en: "Guangzhou, Shenzhen, Foshan & Yiwu maps, encrypted sample vault & trade cards",
+                zh: "广深佛义乌产业带作战图、加密样品档案与外贸谈判卡",
+                fr: "Cartes Canton/Shenzhen/Foshan/Yiwu, coffre échantillons chiffré et cartes négo",
+                ja: "広州・深圳・仏山・義烏マップ、暗号化サンプル帳、商談カード",
+                ru: "Рынки Гуанчжоу, Шэньчжэнь, Фошань, Иу, шифрованный сейф и карточки",
+                es: "Guías de Cantón, Shenzhen, Foshan y Yiwu, bóveda cifrada y tarjetas",
+                ko: "광저우·선전·포산·이우 시장 지도, 암호화 샘플함, 협상 카드",
+                de: "Marktguides (GZ/SZ/FS/YW), verschlüsselter Muster-Tresor & Handels-Karten"
+            )
+        )
     }
 }
 #endif

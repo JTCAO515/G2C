@@ -1,0 +1,222 @@
+{
+  "version": "g2c-sourcing-markets.1",
+  "hub_id": "yiwu",
+  "city_slug": "yiwu",
+  "adcode": "330782",
+  "parent_adcode": "330700",
+  "name": {
+    "zh": "义乌国际商贸城产业带（1–6区）",
+    "en": "Yiwu International Trade City Hub (Districts 1-6)"
+  },
+  "specialty": {
+    "zh": "全球小商品现货、跨境电商百货玩具五金与六区全球数贸中心潮玩智能硬件",
+    "en": "Global small commodities, toys/hardware/daily goods, and District 6 Global Digital Trade Center"
+  },
+  "reviewed_on": "2026-12-29",
+  "review_by": "2027-03-29",
+  "verification_status": "curated_baseline_verify_onsite",
+  "verification_note": "Districts 1-6 (including District 6 Global Digital Trade Center) directory reviewed on 2026-12-29; confirm booth opening during Chinese holidays.",
+  "compliance": {
+    "counterfeit_excluded": true,
+    "adr_0010_advisory_only": true
+  },
+  "transit_cards": [
+    {
+      "id": "yw.transit.trade-city",
+      "name_zh": "义乌国际商贸城（一区至六区）",
+      "name_en": "Yiwu International Trade City (Districts 1-6)",
+      "address_zh": "浙江省金华市义乌市稠州北路 / 福田市场商圈",
+      "metro_zh": "金义东市域轨道交通 国际商贸城站，或从义乌高铁站打车约20–25分钟",
+      "metro_en": "Jinyidong Rail Transit (International Trade City Station) or 20-25 min taxi from Yiwu HSR Station",
+      "note_zh": "从杭州东站乘高铁约35分钟、上海虹桥站约95分钟直达义乌站；各区之间可走连廊或乘区际接驳车。",
+      "note_en": "35 min by HSR from Hangzhou East or ~95 min from Shanghai Hongqiao to Yiwu Station; districts connect via skybridges and shuttles."
+    }
+  ],
+  "markets": [
+    {
+      "id": "yw.futian-d1",
+      "name_zh": "义乌国际商贸城一区",
+      "name_en": "Yiwu International Trade City — District 1",
+      "category": "toys_flowers_jewelry",
+      "address_zh": "义乌市稠州北路与福田路交叉口（一区）",
+      "metro_zh": "国际商贸城站 / 一区西大门公交枢纽",
+      "metro_en": "International Trade City Station / District 1 West Gate",
+      "hours_zh": "约 09:00–17:00",
+      "hours_en": "Approx. 09:00-17:00",
+      "floors": [
+        {
+          "floor": "F1",
+          "focus_zh": "仿真花、毛绒玩具、电动/益智玩具与充气玩具",
+          "focus_en": "Artificial flowers, plush toys, educational & electronic toys, and inflatables"
+        },
+        {
+          "floor": "F2–F3",
+          "focus_zh": "时尚饰品、发饰配件、节庆礼品与装饰工艺品",
+          "focus_en": "Fashion jewelry, hair accessories, seasonal gifts, and decorative crafts"
+        },
+        {
+          "floor": "F4",
+          "focus_zh": "玩具与饰品生产企业直销中心",
+          "focus_en": "Factory-direct toy and jewelry outlet showrooms"
+        }
+      ],
+      "buyer_tips_zh": [
+        "儿童玩具出口欧美须重点索要 EN71（欧盟）或 ASTM F963 / CPSIA（美国）测试报告。",
+        "一区档口极多，进店即记下「区-楼-街-门牌号」（如 1区2楼B街12345）避免走失。"
+      ],
+      "buyer_tips_en": [
+        "For children's toys exported to EU/US, always ask for EN71 or ASTM F963 / CPSIA lab test reports.",
+        "Record exact booth coordinates (District-Floor-Street-Number) immediately—District 1 alone spans thousands of stalls."
+      ]
+    },
+    {
+      "id": "yw.futian-d2",
+      "name_zh": "义乌国际商贸城二区",
+      "name_en": "Yiwu International Trade City — District 2",
+      "category": "hardware_luggage_appliances",
+      "address_zh": "义乌市稠州北路（国际商贸城二区）",
+      "metro_zh": "一区东侧连廊步行可达 / 国际商贸城站",
+      "metro_en": "Connected to District 1 via skybridge / International Trade City Station",
+      "hours_zh": "约 09:00–17:00",
+      "hours_en": "Approx. 09:00-17:00",
+      "floors": [
+        {
+          "floor": "F1–F2",
+          "focus_zh": "箱包雨具、五金工具、锁具电工与家用小五金",
+          "focus_en": "Luggage & rain gear, hand tools, locks, electrical supplies, and home hardware"
+        },
+        {
+          "floor": "F3–F4",
+          "focus_zh": "厨房卫浴小家电、数码配件、钟表与香港/品牌直销馆",
+          "focus_en": "Kitchen & small appliances, electronics accessories, clocks, and factory showrooms"
+        }
+      ],
+      "buyer_tips_zh": [
+        "小家电与插电产品请明确目标国电压（110V/220V）、插头制式及 UL / CE / UKCA 安全认证。",
+        "二区东新能源与储能/户外用品展区支持小批量测款与中性英文彩盒定制。"
+      ],
+      "buyer_tips_en": [
+        "For corded appliances, confirm destination voltage (110V/220V), plug standard, and UL / CE / UKCA safety certificates.",
+        "Many booths offer neutral English retail packaging and small test-batch customization."
+      ]
+    },
+    {
+      "id": "yw.futian-d3",
+      "name_zh": "义乌国际商贸城三区",
+      "name_en": "Yiwu International Trade City — District 3",
+      "category": "stationery_beauty_sports",
+      "address_zh": "义乌市稠州北路（国际商贸城三区）",
+      "metro_zh": "二区连廊步行可达 / 三区公交站",
+      "metro_en": "Connected to District 2 via skybridge",
+      "hours_zh": "约 09:00–17:00",
+      "hours_en": "Approx. 09:00-17:00",
+      "floors": [
+        {
+          "floor": "F1–F2",
+          "focus_zh": "文化办公文具、纸品本册、户外运动与健身器材",
+          "focus_en": "Stationery, office supplies, notebooks, sports & fitness gear"
+        },
+        {
+          "floor": "F3–F4",
+          "focus_zh": "美妆包材工具、化妆品配件、眼镜与服装拉链辅料",
+          "focus_en": "Beauty tools & cosmetic packaging, eyewear, and garment buttons/zippers"
+        }
+      ],
+      "buyer_tips_zh": [
+        "彩妆/护肤内容物涉及目的地 FDA / CPNP 备案，买手如仅采空瓶包材或化妆刷工具则清关更快捷。"
+      ],
+      "buyer_tips_en": [
+        "Filled cosmetics face FDA/CPNP registration rules; sourcing empty cosmetic packaging or brushes clears customs faster."
+      ]
+    },
+    {
+      "id": "yw.futian-d4",
+      "name_zh": "义乌国际商贸城四区",
+      "name_en": "Yiwu International Trade City — District 4",
+      "category": "knitwear_daily_goods",
+      "address_zh": "义乌市诚信大道与银海路交汇处（国际商贸城四区）",
+      "metro_zh": "三区连廊步行或区际接驳车",
+      "metro_en": "Skybridge from District 3 or internal market shuttle",
+      "hours_zh": "约 09:00–17:00",
+      "hours_en": "Approx. 09:00-17:00",
+      "floors": [
+        {
+          "floor": "F1–F2",
+          "focus_zh": "袜业、日用百货、手套帽子与居家收纳用品",
+          "focus_en": "Socks & hosiery, daily necessities, hats/gloves, and home storage organizers"
+        },
+        {
+          "floor": "F3–F4",
+          "focus_zh": "鞋类、围巾毛巾、皮带与针织内衣家居服",
+          "focus_en": "Footwear, scarves/towels, belts, and knit loungewear"
+        }
+      ],
+      "buyer_tips_zh": [
+        "日用收纳与袜业常支持 1–2 箱起拼（约 100–300 件），适合多 SKU 拼柜（LCL）出货。"
+      ],
+      "buyer_tips_en": [
+        "Home organizers and hosiery frequently allow 1-2 carton minimums, making them ideal for multi-SKU LCL consolidation."
+      ]
+    },
+    {
+      "id": "yw.futian-d5",
+      "name_zh": "义乌国际商贸城五区",
+      "name_en": "Yiwu International Trade City — District 5",
+      "category": "home_textiles_pet_auto",
+      "address_zh": "义乌市诚信大道与银海路东侧（国际商贸城五区）",
+      "metro_zh": "四区东侧连廊步行可达",
+      "metro_en": "Skybridge east from District 4",
+      "hours_zh": "约 09:00–17:00",
+      "hours_en": "Approx. 09:00-17:00",
+      "floors": [
+        {
+          "floor": "F1–F2",
+          "focus_zh": "进口商品馆、床上用品、窗帘家纺与毛毯",
+          "focus_en": "Imported goods pavilion, bedding, curtains, and home textiles"
+        },
+        {
+          "floor": "F3–F4",
+          "focus_zh": "汽车用品、宠物用品、酒店布草与跨境网货专区",
+          "focus_en": "Auto accessories, pet supplies, hotel linens, and cross-border e-commerce hubs"
+        }
+      ],
+      "buyer_tips_zh": [
+        "宠物用品与家纺是欧美 TikTok Shop / Amazon 复购热门，请确认洗涤标英文排版及压缩真空包装方案。"
+      ],
+      "buyer_tips_en": [
+        "Pet gear and home textiles are strong DTC categories; ask about vacuum-compressed packing to cut shipping volume."
+      ]
+    },
+    {
+      "id": "yw.futian-d6-digital",
+      "name_zh": "义乌国际商贸城六区 · 全球数贸中心",
+      "name_en": "Yiwu International Trade City — District 6 (Global Digital Trade Center)",
+      "category": "digital_trade_smart_dtc",
+      "address_zh": "义乌市国际商贸城五区东侧 · 全球数贸中心（六区）",
+      "metro_zh": "国际商贸城站 / 五区东侧连廊及接驳专线",
+      "metro_en": "International Trade City Station / shuttle east of District 5",
+      "hours_zh": "约 09:00–17:30",
+      "hours_en": "Approx. 09:00-17:30",
+      "floors": [
+        {
+          "floor": "潮玩与创意生活馆",
+          "focus_zh": "原创 IP 潮玩盲盒、设计感桌面好物与跨境 DTC 品牌孵化展厅",
+          "focus_en": "Original-IP designer toys, desk lifestyle products, and cross-border DTC brand showrooms"
+        },
+        {
+          "floor": "智能硬件与数贸服务层",
+          "focus_zh": "消费级智能硬件、AI 小工具、跨境独立站选品与数字化贸易对接区",
+          "focus_en": "Consumer smart hardware, AI gadgets, DTC showroom sourcing, and digital trade service desks"
+        }
+      ],
+      "buyer_tips_zh": [
+        "六区聚焦新世代原创设计、潮玩与智能小硬件，普遍更熟悉小单快返、英文说明书及 Amazon/Shopify 贴标发货流程。",
+        "选购潮玩与文创务必确认供应商持有完整原创版权，严禁碰触未授权 IP 衍生品。"
+      ],
+      "buyer_tips_en": [
+        "District 6 focuses on next-gen original design, designer collectibles, and smart gadgets; booths are well-versed in low-MOQ DTC fulfillment and Amazon/Shopify labeling.",
+        "Always confirm original IP ownership for collectibles and creative merchandise—avoid unlicensed character goods."
+      ]
+    }
+  ]
+}
