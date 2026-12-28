@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import { COPY } from '../data/locales';
+import { getToolChromeCopy } from '../data/tools-chrome';
 import { TOOLS_UI } from '../data/tools-ui';
 import { TOOLS_W3_UI } from '../data/tools-w3-ui';
 import { PAYMENT_CARD_REVIEW_DATE } from '../data/guides-fact-meta';
@@ -12,10 +12,12 @@ import {
 } from '../lib/payment-fee';
 import {
   TOOL_LOCALES,
+  TOOL_SELECT_LOCALE_ORDER,
   alternateLinksForSubpath,
   buildToolJsonLd,
   canonicalUrl,
   localizedSubpath,
+  toolLangRoutesFor,
 } from '../data/seo';
 import type { ToolLocale } from '../data/guides-types';
 
@@ -24,20 +26,17 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const siteCopy = COPY[locale];
+const siteCopy = getToolChromeCopy(locale);
 const ui = TOOLS_UI[locale];
 const f = TOOLS_W3_UI[locale].fee;
 const subpath = '/tools/alipay-wechat-fee-calculator';
 const canonical = canonicalUrl(localizedSubpath(locale, subpath));
 const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
-const homeHref = locale === 'en' ? '/' : `/${locale}`;
+const homeHref = locale === 'en' || locale === 'de' ? '/' : `/${locale}`;
+const guideLocale = locale === 'zh' || locale === 'de' ? 'en' : locale;
 const toolsIndexHref = localizedSubpath(locale, '/tools');
-const guideHref = localizedSubpath(locale, '/guides/alipay-wechat-pay-china');
-const langRoutes = {
-  en: localizedSubpath('en', subpath),
-  ja: localizedSubpath('ja', subpath),
-  ko: localizedSubpath('ko', subpath),
-};
+const guideHref = localizedSubpath(guideLocale, '/guides/alipay-wechat-pay-china');
+const langRoutes = toolLangRoutesFor(subpath);
 
 const clientLabels = {
   weixinWaivedLabel: f.weixinWaivedLabel,
@@ -70,7 +69,7 @@ const jsonLd = buildToolJsonLd({
   langRoutes={langRoutes}
   jsonLd={jsonLd}
 >
-  <Header copy={siteCopy} homeHref={homeHref} />
+  <Header copy={siteCopy} homeHref={homeHref} langOptions={TOOL_SELECT_LOCALE_ORDER} />
   <main class="wrap doc-shell">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href={homeHref}>{ui.homeLabel}</a>
@@ -88,7 +87,7 @@ const jsonLd = buildToolJsonLd({
       <h1>{f.heading}</h1>
       <p class="doc-lede">{f.answerFirst}</p>
 
-      {locale !== 'en' && (
+      {ui.reviewNote && (
         <p class="legal-review-note">
           {ui.reviewNote}{' '}
           <a href={subpath}>English verified version</a>.

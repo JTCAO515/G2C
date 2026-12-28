@@ -43,26 +43,33 @@ export const GET: APIRoute = () => {
     .map((r) => `- ${r.name.en} (${r.city.en}): ${SITE_URL}/tickets/${attractionSlugOf(r.id)} — window: ${r.window_days ?? 'not published'}, release: ${r.release_time ?? 'not published'}, checked ${r.checked_on}`)
     .join('\n');
 
-  const body = `# Go2China — Full Public Reference (Website 2.0 W3)
+  const body = `# Go2China — Full Public Reference (v4 / Build 109–110)
 
 > ${ENTITY_DEFINITION_EN}
 
-Last updated: 2026-12-26
+Last updated: 2026-12-28
 Canonical domain: ${SITE_URL}/
+Apple Universal Links AASA: ${SITE_URL}/.well-known/apple-app-site-association
 Parent company & ecosystem: ContextJump Tech (https://contextjump.tech/)
 Legal operator: Guangzhou Chuangjing Technology Co., Ltd.
 Registered address: Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China
 Support: admin@go2china.space · Partnerships: hello@go2china.space
 
 ## Entity disambiguation
-"Go2China" refers to the Go2China travel companion app and the web service at go2china.space featuring Lio, not the generic English phrase "go to China".
+"Go2China" refers to the Go2China travel companion app (iOS bundle \`space.go2china.app\`) and the web service at go2china.space featuring Lio (v4 focus-first chat, AnswerBlock v2 decision cards, Trip Plan E Now/Full Plan views, offline pure ShowCards & emergency cards), not the generic English phrase "go to China".
 
-## Free planning tools (EN / JA / KO)
+## Free planning tools (9 languages: EN / ZH / JA / KO / FR / ES / RU / DE / AR with RTL)
 - Visa-Free & 240-Hour Transit Checker: ${SITE_URL}/tools/visa-free-checker (rules checked ${ARRIVAL_RULES_CHECKED_AT}; 50 unilateral 30-day countries & 57 transit 240-hour countries across 24 provinces / 65 open ports)
 - China Attraction Ticket Release Calculator: ${SITE_URL}/tools/china-ticket-release-calculator (latest venue check ${ATTRACTION_RULES_LATEST_CHECKED}; 15 verified venues, Beijing UTC+8 to local timezone conversion, closure alerts & browser-only .ics export)
 - Alipay & Weixin Pay Foreign-Card Fee Calculator: ${SITE_URL}/tools/alipay-wechat-fee-calculator (Weixin Pay Tenpay rule checked ${PAYMENT_CARD_REVIEW_DATE}: ≤ RMB 200 waived, > RMB 200 3% of full amount; Alipay live fee unverified here; optional user-entered simulation & pre-trip checklist)
 - China High-Speed Train vs Flight Estimator: ${SITE_URL}/tools/china-train-vs-flight (15 door-to-door corridors across 14 cities + Hong Kong West Kowloon; zero fabricated fares)
-- Chinese Food Allergy & Diet Card Builder: embedded in ${SITE_URL}/guides/china-food-allergy-diet-cards
+- Large-Type Chinese Taxi Address Card Generator: ${SITE_URL}/tools/chinese-taxi-address-card (Simplified Chinese + Pinyin + address + 180-degree flip modal; 100% browser-local with zero-PII warnings)
+- China 11% Departure Tax Refund Calculator: ${SITE_URL}/tools/china-tax-refund-calculator (RMB 200 minimum spend since 2025-04-26, 11%/8% VAT refund rates, customizable 2% agency fee, RMB 20,000 cash cap, 90d standard / 28d instant refund & Customs ≥ RMB 10,000 mandatory inspection)
+- China eSIM Lock, Mainland CH/A & Roaming Checker: ${SITE_URL}/tools/china-esim-compatibility-checker (catches carrier locks & Mainland China CH/A dual-SIM phones before paying, routes to airport physical tourist SIM / pocket Wi-Fi / licensed +86 options, user-editable roaming cost comparison)
+- Chinese Food Allergy, Halal & Diet Card Builder: ${SITE_URL}/tools/chinese-allergy-halal-card (standalone 9-allergen, Halal 清真 & vegetarian card builder with Pinyin, local PNG export, China 120 ambulance notice; strictly communication aid only, never a medical guarantee)
+
+## Bilingual remote concierge
+- Remote Concierge Page: ${SITE_URL}/concierge — Transparent per-request tiers ($4.99 quick Chinese call, $7.99 popular restaurant booking assist, $19.99 high-demand fine dining coordination), fail-closed checkout (request-first confirmation unless verified Stripe Payment Links are injected via env), zero official-only venue ticket scalping, zero third-party deposit collection, full refund if unconfirmed.
 
 ## Verified pillar guides (7 locales: EN / JA / KO / FR / ES / RU / AR)
 ${guidesSummary}
@@ -82,9 +89,10 @@ Go2China does not process hotel, train or ride payments directly.
 - High-speed rail tickets: China Railway 12306 or Trip.com
 - Hotel booking and payment: Trip.com
 - Live navigation: Amap
+- Official-only exclusive attractions (Palace Museum, National Museum of China, etc.): zero ticket commissions, direct official portal hand-off only.
 
 ## Verification methodology
-See ${SITE_URL}/methodology. High-stakes travel guidance links to official primary sources (NIA, 12306, Tenpay, attraction portals and gov.cn) with recorded verification dates and scheduled review deadlines.
+See ${SITE_URL}/methodology. High-stakes travel guidance links to official primary sources (NIA, 12306, Tenpay, State Taxation Administration, attraction portals and gov.cn) with recorded verification dates and scheduled review deadlines.
 
 ## Connectivity and privacy posture
 - All fonts, icons, styles and scripts on go2china.space are self-hosted with zero third-party CDNs, Google Fonts or tracking scripts so the site loads reliably from mainland China.

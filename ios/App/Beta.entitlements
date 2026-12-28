@@ -10,5 +10,10 @@
     <array>
         <string>group.g2c.offline</string>
     </array>
+    <key>com.apple.developer.associated-domains</key>
+    <array>
+        <string>applinks:go2china.space</string>
+        <string>applinks:www.go2china.space</string>
+    </array>
 </dict>
 </plist>

@@ -18,6 +18,21 @@ import {
 import { buildTicketReleaseIcs } from '../lib/ics';
 import { calculatePaymentFees } from '../lib/payment-fee';
 import { estimateDoorToDoor, formatMinutesRange, type CorridorHubPair } from '../lib/train-vs-flight';
+import { buildTaxiCard, type TaxiPresetDestination } from '../lib/taxi-card';
+import {
+  calculateTaxRefund,
+  type TaxRefundMode,
+  type TaxRefundPayoutMethod,
+  type TaxRefundRate,
+} from '../lib/tax-refund';
+import {
+  evaluateEsimReadiness,
+  type CarrierLockStatus,
+  type DeviceRegionProfile,
+  type UsageTier,
+} from '../lib/esim-checker';
+import { buildAllergyHalalCard } from '../lib/allergy-card';
+import { formatConciergeEmailPayload, hasSensitiveConciergePii } from '../lib/concierge';
 
 function clearChildren(el: HTMLElement) {
   while (el.firstChild) {
@@ -613,12 +628,632 @@ function initTransitEstimator() {
   render();
 }
 
+function initTaxiCardTool() {
+  const root = document.querySelector<HTMLElement>('[data-taxi-tool]');
+  if (!root) return;
+
+  const presetsEl = document.querySelector<HTMLScriptElement>('#taxi-presets-data');
+  const labelsEl = document.querySelector<HTMLScriptElement>('#taxi-labels-data');
+  if (!presetsEl?.textContent || !labelsEl?.textContent) return;
+
+  const presets = JSON.parse(presetsEl.textContent) as TaxiPresetDestination[];
+  const labels = JSON.parse(labelsEl.textContent) as {
+    emptyPreview: string;
+    piiDetectedWarn: string;
+  };
+
+  const presetSelect = root.querySelector<HTMLSelectElement>('#taxi-preset');
+  const destZhInput = root.querySelector<HTMLInputElement>('#taxi-dest-zh');
+  const pinyinInput = root.querySelector<HTMLInputElement>('#taxi-pinyin');
+  const addrInput = root.querySelector<HTMLInputElement>('#taxi-addr-zh');
+  const refInput = root.querySelector<HTMLInputElement>('#taxi-ref-en');
+  const phraseButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-taxi-phrase]'));
+  const piiWarn = root.querySelector<HTMLElement>('#taxi-pii-warn');
+
+  const outZh = root.querySelector<HTMLElement>('#taxi-preview-zh');
+  const outPinyin = root.querySelector<HTMLElement>('#taxi-preview-pinyin');
+  const outAddr = root.querySelector<HTMLElement>('#taxi-preview-addr');
+  const outRef = root.querySelector<HTMLElement>('#taxi-preview-ref');
+  const outPhrases = root.querySelector<HTMLUListElement>('#taxi-preview-phrases');
+  const openBtn = root.querySelector<HTMLButtonElement>('#taxi-open-modal');
+
+  const modal = document.querySelector<HTMLDialogElement>('#taxi-modal');
+  const modalCard = document.querySelector<HTMLElement>('#taxi-modal-card');
+  const modalZh = document.querySelector<HTMLElement>('#taxi-modal-zh');
+  const modalPinyin = document.querySelector<HTMLElement>('#taxi-modal-pinyin');
+  const modalAddr = document.querySelector<HTMLElement>('#taxi-modal-addr');
+  const modalPhrases = document.querySelector<HTMLUListElement>('#taxi-modal-phrases');
+  const flipBtn = document.querySelector<HTMLButtonElement>('#taxi-modal-flip');
+  const closeBtn = document.querySelector<HTMLButtonElement>('#taxi-modal-close');
+
+  const renderPhrases = (ul: HTMLUListElement | null, phrases: Array<{ zh: string; pinyin: string }>) => {
+    if (!ul) return;
+    clearChildren(ul);
+    for (const p of phrases) {
+      const li = document.createElement('li');
+      li.textContent = `${p.zh} (${p.pinyin})`;
+      ul.appendChild(li);
+    }
+    ul.hidden = phrases.length === 0;
+  };
+
+  const render = () => {
+    const phraseIds = phraseButtons
+      .filter((b) => b.getAttribute('aria-pressed') === 'true')
+      .map((b) => b.dataset.taxiPhrase || '')
+      .filter(Boolean);
+
+    const card = buildTaxiCard({
+      destinationZh: destZhInput?.value || '',
+      pinyin: pinyinInput?.value || '',
+      addressZh: addrInput?.value || '',
+      referenceEn: refInput?.value || '',
+      phraseIds,
+    });
+
+    if (piiWarn) {
+      piiWarn.hidden = card.piiWarnings.length === 0;
+      if (card.piiWarnings.length > 0) {
+        piiWarn.textContent = labels.piiDetectedWarn;
+      }
+    }
+
+    if (outZh) outZh.textContent = card.valid ? card.destinationZh : labels.emptyPreview;
+    if (outPinyin) {
+      outPinyin.textContent = card.pinyin;
+      outPinyin.hidden = !card.pinyin;
+    }
+    if (outAddr) {
+      outAddr.textContent = card.addressZh;
+      outAddr.hidden = !card.addressZh;
+    }
+    if (outRef) {
+      outRef.textContent = card.referenceEn;
+      outRef.hidden = !card.referenceEn;
+    }
+    renderPhrases(outPhrases, card.selectedPhrases);
+    if (openBtn) openBtn.disabled = !card.valid;
+
+    return card;
+  };
+
+  presetSelect?.addEventListener('change', () => {
+    const found = presets.find((p) => p.id === presetSelect.value);
+    if (found) {
+      if (destZhInput) destZhInput.value = found.nameZh;
+      if (pinyinInput) pinyinInput.value = found.pinyin;
+      if (addrInput) addrInput.value = found.addressZh;
+      if (refInput) refInput.value = `${found.nameEn} (${found.cityEn})`;
+    }
+    render();
+  });
+
+  [destZhInput, pinyinInput, addrInput, refInput].forEach((el) => {
+    el?.addEventListener('input', () => {
+      if (presetSelect && el === destZhInput) presetSelect.value = '';
+      render();
+    });
+  });
+
+  phraseButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(next));
+      render();
+    });
+  });
+
+  openBtn?.addEventListener('click', () => {
+    const card = render();
+    if (!card.valid || !modal) return;
+    if (modalZh) modalZh.textContent = card.destinationZh;
+    if (modalPinyin) {
+      modalPinyin.textContent = card.pinyin;
+      modalPinyin.hidden = !card.pinyin;
+    }
+    if (modalAddr) {
+      modalAddr.textContent = card.addressZh;
+      modalAddr.hidden = !card.addressZh;
+    }
+    renderPhrases(modalPhrases, card.selectedPhrases);
+    modalCard?.classList.remove('is-flipped');
+    flipBtn?.setAttribute('aria-pressed', 'false');
+    modal.showModal();
+  });
+
+  flipBtn?.addEventListener('click', () => {
+    if (!modalCard) return;
+    const next = !modalCard.classList.contains('is-flipped');
+    modalCard.classList.toggle('is-flipped', next);
+    flipBtn.setAttribute('aria-pressed', String(next));
+  });
+
+  closeBtn?.addEventListener('click', () => modal?.close());
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) modal.close();
+  });
+
+  render();
+}
+
+function initTaxRefundTool() {
+  const root = document.querySelector<HTMLElement>('[data-tax-refund-tool]');
+  if (!root) return;
+
+  const labelsEl = document.querySelector<HTMLScriptElement>('#tax-labels-data');
+  if (!labelsEl?.textContent) return;
+  const labels = JSON.parse(labelsEl.textContent) as {
+    eligibleBadge: string;
+    belowMinBadge: string;
+    effectiveRateLabel: string;
+    payoutStatusCashOk: string;
+    payoutStatusTransferOnly: string;
+    inspectionMandatoryNote: string;
+    inspectionRandomNote: string;
+    instantWarningNote: string;
+    belowMinHint: string;
+  };
+
+  const amountEl = root.querySelector<HTMLInputElement>('#tax-amount');
+  const rateEl = root.querySelector<HTMLSelectElement>('#tax-rate');
+  const feeEl = root.querySelector<HTMLInputElement>('#tax-agency-fee');
+  const modeEl = root.querySelector<HTMLSelectElement>('#tax-mode');
+  const payoutEl = root.querySelector<HTMLSelectElement>('#tax-payout');
+  const calcBtn = root.querySelector<HTMLButtonElement>('#tax-calc-btn');
+
+  const resultBox = root.querySelector<HTMLElement>('#tax-result');
+  const badgeEl = root.querySelector<HTMLElement>('#tax-badge');
+  const netOut = root.querySelector<HTMLElement>('#tax-net-out');
+  const effOut = root.querySelector<HTMLElement>('#tax-eff-out');
+  const grossOut = root.querySelector<HTMLElement>('#tax-gross-out');
+  const payoutStatus = root.querySelector<HTMLElement>('#tax-payout-status');
+  const inspectionNote = root.querySelector<HTMLElement>('#tax-inspection-note');
+  const instantWarn = root.querySelector<HTMLElement>('#tax-instant-warn');
+
+  const compute = () => {
+    const rateVal: TaxRefundRate = rateEl?.value === '8' ? 8 : 11;
+    const modeVal: TaxRefundMode =
+      modeEl?.value === 'instant_in_store' ? 'instant_in_store' : 'airport_standard';
+    const payoutVal: TaxRefundPayoutMethod = payoutEl?.value === 'cash' ? 'cash' : 'transfer';
+
+    const res = calculateTaxRefund({
+      purchaseAmountRmb: Number(amountEl?.value),
+      refundRatePct: rateVal,
+      agencyFeePct: Number(feeEl?.value),
+      mode: modeVal,
+      payoutMethod: payoutVal,
+    });
+
+    if (resultBox) {
+      resultBox.dataset.tone = res.eligible ? 'ok' : 'warn';
+    }
+    if (badgeEl) {
+      badgeEl.textContent = res.eligible ? labels.eligibleBadge : labels.belowMinBadge;
+    }
+    if (netOut) {
+      netOut.textContent = res.eligible ? `¥${res.netRefundRmb.toFixed(2)}` : '¥0.00';
+    }
+    if (effOut) {
+      effOut.textContent = res.eligible
+        ? `${labels.effectiveRateLabel}: ${res.effectiveNetRatePct.toFixed(2)}%`
+        : `${labels.belowMinHint} (+¥${res.shortfallRmb.toFixed(2)})`;
+    }
+    if (grossOut) {
+      grossOut.textContent = res.eligible
+        ? `¥${res.grossRefundRmb.toFixed(2)} − ¥${res.agencyFeeRmb.toFixed(2)}`
+        : '—';
+    }
+    if (payoutStatus) {
+      payoutStatus.textContent = res.cashAllowed
+        ? labels.payoutStatusCashOk
+        : labels.payoutStatusTransferOnly;
+    }
+    if (inspectionNote) {
+      inspectionNote.textContent = res.requiresMandatoryCustomsInspection
+        ? labels.inspectionMandatoryNote
+        : labels.inspectionRandomNote;
+    }
+    if (instantWarn) {
+      instantWarn.hidden = !res.instantPreAuthRequired;
+      instantWarn.textContent = labels.instantWarningNote;
+    }
+  };
+
+  calcBtn?.addEventListener('click', compute);
+  [amountEl, rateEl, feeEl, modeEl, payoutEl].forEach((el) => {
+    el?.addEventListener('input', compute);
+    el?.addEventListener('change', compute);
+  });
+  compute();
+}
+
+function initEsimCheckerTool() {
+  const root = document.querySelector<HTMLElement>('[data-esim-tool]');
+  if (!root) return;
+
+  const labelsEl = document.querySelector<HTMLScriptElement>('#esim-labels-data');
+  if (!labelsEl?.textContent) return;
+  const labels = JSON.parse(labelsEl.textContent) as {
+    verdicts: Record<string, { badge: string; title: string; body: string; nextStep: string }>;
+    savingsLabel: string;
+  };
+
+  const deviceEl = root.querySelector<HTMLSelectElement>('#esim-device');
+  const lockEl = root.querySelector<HTMLSelectElement>('#esim-lock');
+  const smsRadios = Array.from(root.querySelectorAll<HTMLInputElement>('input[name="esim-sms"]'));
+  const daysEl = root.querySelector<HTMLInputElement>('#esim-days');
+  const usageEl = root.querySelector<HTMLSelectElement>('#esim-usage');
+  const homeDailyEl = root.querySelector<HTMLInputElement>('#esim-home-daily');
+  const packUsdEl = root.querySelector<HTMLInputElement>('#esim-pack-usd');
+  const checkBtn = root.querySelector<HTMLButtonElement>('#esim-check-btn');
+
+  const resultBox = root.querySelector<HTMLElement>('#esim-result');
+  const badgeEl = root.querySelector<HTMLElement>('#esim-badge');
+  const titleEl = root.querySelector<HTMLElement>('#esim-title');
+  const bodyEl = root.querySelector<HTMLElement>('#esim-body');
+  const nextStepEl = root.querySelector<HTMLElement>('#esim-next-step');
+  const tierOut = root.querySelector<HTMLElement>('#esim-tier-out');
+  const estGbOut = root.querySelector<HTMLElement>('#esim-est-gb');
+  const costOut = root.querySelector<HTMLElement>('#esim-cost-out');
+  const savingsOut = root.querySelector<HTMLElement>('#esim-savings-out');
+
+  const compute = () => {
+    const needsSms = smsRadios.find((r) => r.checked)?.value === 'yes';
+    const res = evaluateEsimReadiness({
+      device: (deviceEl?.value || 'iphone_intl_esim') as DeviceRegionProfile,
+      carrierLock: (lockEl?.value || 'unlocked') as CarrierLockStatus,
+      needsPlus86Sms: needsSms,
+      tripDays: Number(daysEl?.value),
+      usageTier: (usageEl?.value || 'standard') as UsageTier,
+      homeRoamingDailyUsd: Number(homeDailyEl?.value),
+      esimPackEstimateUsd: Number(packUsdEl?.value),
+    });
+
+    const copy = labels.verdicts[res.verdict] || labels.verdicts.esim_ready;
+    if (resultBox) resultBox.dataset.tone = res.tone;
+    if (badgeEl) badgeEl.textContent = copy.badge;
+    if (titleEl) titleEl.textContent = copy.title;
+    if (bodyEl) bodyEl.textContent = copy.body;
+    if (nextStepEl) nextStepEl.textContent = copy.nextStep;
+    if (tierOut) tierOut.textContent = `${res.suggestedDataTierGb} GB / ${res.recommendedDays}d`;
+    if (estGbOut) estGbOut.textContent = `~${res.estimatedTotalGb} GB`;
+    if (costOut) {
+      costOut.textContent = `$${res.homeRoamingTotalUsd.toFixed(2)} vs $${res.esimPackEstimateUsd.toFixed(2)}`;
+    }
+    if (savingsOut) {
+      const sign = res.estimatedSavingsUsd >= 0 ? '+' : '−';
+      savingsOut.textContent = `${labels.savingsLabel}: ${sign}$${Math.abs(res.estimatedSavingsUsd).toFixed(2)}`;
+    }
+  };
+
+  checkBtn?.addEventListener('click', compute);
+  [deviceEl, lockEl, daysEl, usageEl, homeDailyEl, packUsdEl, ...smsRadios].forEach((el) => {
+    el?.addEventListener('change', compute);
+    el?.addEventListener('input', compute);
+  });
+  compute();
+}
+
+function initAllergyHalalTool() {
+  const root = document.querySelector<HTMLElement>('[data-allergy-halal-tool]');
+  if (!root) return;
+
+  const labelsEl = document.querySelector<HTMLScriptElement>('#ah-labels-data');
+  if (!labelsEl?.textContent) return;
+  const labels = JSON.parse(labelsEl.textContent) as {
+    emptyState: string;
+    emergencyLineNote: string;
+    safetyBody: string;
+  };
+
+  const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-ah-id]'));
+  const severeToggle = root.querySelector<HTMLInputElement>('#ah-severe-toggle');
+  const preview = root.querySelector<HTMLElement>('#ah-preview');
+  const openBtn = root.querySelector<HTMLButtonElement>('#ah-open-modal');
+  const downloadBtn = root.querySelector<HTMLButtonElement>('#ah-download-png');
+  const clearBtn = root.querySelector<HTMLButtonElement>('#ah-clear-btn');
+
+  const modal = document.querySelector<HTMLDialogElement>('#ah-modal');
+  const modalCard = document.querySelector<HTMLElement>('#ah-modal-card');
+  const modalMain = document.querySelector<HTMLElement>('#ah-modal-main');
+  const modalPinyin = document.querySelector<HTMLElement>('#ah-modal-pinyin');
+  const modalSub = document.querySelector<HTMLElement>('#ah-modal-sub');
+  const modalSevere = document.querySelector<HTMLElement>('#ah-modal-severe');
+  const flipBtn = document.querySelector<HTMLButtonElement>('#ah-modal-flip');
+  const closeBtn = document.querySelector<HTMLButtonElement>('#ah-modal-close');
+
+  const buildCurrent = () => {
+    const selectedIds = chips
+      .filter((b) => b.getAttribute('aria-pressed') === 'true')
+      .map((b) => b.dataset.ahId || '')
+      .filter(Boolean);
+    return buildAllergyHalalCard({
+      selectedIds,
+      severeMode: Boolean(severeToggle?.checked),
+    });
+  };
+
+  const render = () => {
+    const card = buildCurrent();
+    if (preview) {
+      clearChildren(preview);
+      if (!card.hasItems) {
+        const p = document.createElement('p');
+        p.className = 'allergy-empty';
+        p.textContent = labels.emptyState;
+        preview.appendChild(p);
+      } else {
+        const head = document.createElement('p');
+        head.className = 'allergy-zh-head';
+        head.lang = 'zh-CN';
+        head.dir = 'ltr';
+        head.textContent = card.headerZh;
+
+        const main = document.createElement('p');
+        main.className = 'allergy-zh-main';
+        main.lang = 'zh-CN';
+        main.dir = 'ltr';
+        main.textContent = card.mainZh;
+
+        const pin = document.createElement('p');
+        pin.className = 'taxi-pinyin-out';
+        pin.dir = 'ltr';
+        pin.textContent = card.pinyinLine;
+
+        const sub = document.createElement('p');
+        sub.className = 'allergy-zh-sub';
+        sub.lang = 'zh-CN';
+        sub.dir = 'ltr';
+        sub.textContent = card.crossContamZh;
+
+        preview.append(head, main, pin, sub);
+        if (card.severeZh) {
+          const sev = document.createElement('p');
+          sev.className = 'allergy-disclaimer';
+          sev.lang = 'zh-CN';
+          sev.dir = 'ltr';
+          sev.textContent = card.severeZh;
+          preview.appendChild(sev);
+        }
+      }
+    }
+    if (openBtn) openBtn.disabled = !card.hasItems;
+    if (downloadBtn) downloadBtn.disabled = !card.hasItems;
+    return card;
+  };
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const next = chip.getAttribute('aria-pressed') !== 'true';
+      chip.setAttribute('aria-pressed', String(next));
+      render();
+    });
+  });
+
+  severeToggle?.addEventListener('change', render);
+
+  clearBtn?.addEventListener('click', () => {
+    chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
+    if (severeToggle) severeToggle.checked = false;
+    render();
+  });
+
+  openBtn?.addEventListener('click', () => {
+    const card = render();
+    if (!card.hasItems || !modal) return;
+    if (modalMain) modalMain.textContent = `${card.headerZh}\n\n${card.mainZh}`;
+    if (modalPinyin) modalPinyin.textContent = card.pinyinLine;
+    if (modalSub) modalSub.textContent = card.crossContamZh;
+    if (modalSevere) {
+      modalSevere.textContent = card.severeZh || labels.emergencyLineNote;
+    }
+    modalCard?.classList.remove('is-flipped');
+    flipBtn?.setAttribute('aria-pressed', 'false');
+    modal.showModal();
+  });
+
+  flipBtn?.addEventListener('click', () => {
+    if (!modalCard) return;
+    const next = !modalCard.classList.contains('is-flipped');
+    modalCard.classList.toggle('is-flipped', next);
+    flipBtn.setAttribute('aria-pressed', String(next));
+  });
+
+  downloadBtn?.addEventListener('click', () => {
+    const card = render();
+    if (!card.hasItems) return;
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1350;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.fillStyle = '#FAF7F5';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#463549';
+    ctx.fillRect(0, 0, canvas.width, 132);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 40px system-ui, -apple-system, sans-serif';
+    ctx.fillText('Go2China · 饮食过敏与禁忌提示卡', 64, 82);
+
+    const drawWrapped = (text: string, x: number, startY: number, maxWidth: number, lineHeight: number) => {
+      let y = startY;
+      for (const paragraph of text.split('\n')) {
+        let line = '';
+        for (const ch of Array.from(paragraph)) {
+          const test = line + ch;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            ctx.fillText(line, x, y);
+            line = ch;
+            y += lineHeight;
+          } else {
+            line = test;
+          }
+        }
+        if (line) {
+          ctx.fillText(line, x, y);
+          y += lineHeight;
+        }
+        y += Math.round(lineHeight * 0.35);
+      }
+      return y;
+    };
+
+    ctx.fillStyle = '#463549';
+    ctx.font = 'bold 46px system-ui, -apple-system, sans-serif';
+    let y = drawWrapped(card.mainZh, 64, 224, 952, 64);
+
+    ctx.fillStyle = '#6B5C6E';
+    ctx.font = '28px system-ui, -apple-system, sans-serif';
+    y = drawWrapped(card.pinyinLine, 64, Math.min(y + 16, 760), 952, 40);
+
+    ctx.fillStyle = '#B83330';
+    ctx.font = 'bold 30px system-ui, -apple-system, sans-serif';
+    y = drawWrapped(card.crossContamZh, 64, Math.min(y + 20, 920), 952, 44);
+
+    if (card.severeZh) {
+      ctx.fillStyle = '#9E1F1D';
+      ctx.font = 'bold 28px system-ui, -apple-system, sans-serif';
+      drawWrapped(card.severeZh, 64, Math.min(y + 16, 1120), 952, 40);
+    }
+
+    ctx.fillStyle = '#6B5C6E';
+    ctx.font = '22px system-ui, -apple-system, sans-serif';
+    ctx.fillText('Communication aid only — NOT a medical guarantee · China Ambulance: 120 · go2china.space', 64, 1304);
+
+    const url = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'go2china-allergy-halal-card.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+
+  closeBtn?.addEventListener('click', () => modal?.close());
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) modal.close();
+  });
+
+  render();
+}
+
+function initConciergePage() {
+  const root = document.querySelector<HTMLElement>('[data-concierge-page]');
+  if (!root) return;
+
+  const form = root.querySelector<HTMLFormElement>('#concierge-form');
+  const tierSelect = root.querySelector<HTMLSelectElement>('#concierge-tier');
+  const cityInput = root.querySelector<HTMLInputElement>('#concierge-city');
+  const dateInput = root.querySelector<HTMLInputElement>('#concierge-date');
+  const partyInput = root.querySelector<HTMLInputElement>('#concierge-party');
+  const nameInput = root.querySelector<HTMLInputElement>('#concierge-name');
+  const emailInput = root.querySelector<HTMLInputElement>('#concierge-email');
+  const detailsInput = root.querySelector<HTMLTextAreaElement>('#concierge-details');
+  const policyCheck = root.querySelector<HTMLInputElement>('#concierge-consent-policy');
+  const boundaryCheck = root.querySelector<HTMLInputElement>('#concierge-consent-boundaries');
+  const piiWarn = root.querySelector<HTMLElement>('#concierge-pii-warn');
+  const copyBtn = root.querySelector<HTMLButtonElement>('#concierge-copy-btn');
+  const mailtoLink = root.querySelector<HTMLAnchorElement>('#concierge-mailto-link');
+  const statusEl = root.querySelector<HTMLElement>('#concierge-status');
+  const previewEl = root.querySelector<HTMLElement>('#concierge-preview');
+
+  root.querySelectorAll<HTMLAnchorElement>('[data-select-tier]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const targetVal = link.dataset.selectTier;
+      if (tierSelect && targetVal) {
+        const match = Array.from(tierSelect.options).find((o) => o.value === targetVal);
+        if (match) tierSelect.value = match.value;
+      }
+    });
+  });
+
+  let lastFormattedBody = '';
+
+  const checkPii = () => {
+    const risky = hasSensitiveConciergePii(
+      `${detailsInput?.value || ''} ${nameInput?.value || ''} ${cityInput?.value || ''}`,
+    );
+    if (piiWarn) piiWarn.hidden = !risky;
+    return risky;
+  };
+
+  detailsInput?.addEventListener('input', checkPii);
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const city = (cityInput?.value || '').trim();
+    const preferredDate = (dateInput?.value || '').trim();
+    const travelerName = (nameInput?.value || '').trim();
+    const contactEmail = (emailInput?.value || '').trim();
+    const details = (detailsInput?.value || '').trim();
+
+    if (!city || !preferredDate || !travelerName || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contactEmail) || !details) {
+      if (statusEl) {
+        statusEl.textContent = 'Please fill in city, preferred date/time, your name, a valid email, and request details.';
+      }
+      return;
+    }
+    if (!policyCheck?.checked || !boundaryCheck?.checked) {
+      if (statusEl) {
+        statusEl.textContent = 'Please tick both policy and service-boundary consent checkboxes to continue.';
+      }
+      return;
+    }
+    if (checkPii()) {
+      if (statusEl) {
+        statusEl.textContent = 'Remove passport, card, CVV, or room numbers from your request before continuing.';
+      }
+      return;
+    }
+
+    const payload = formatConciergeEmailPayload({
+      tierLabel: tierSelect?.value || '',
+      city,
+      preferredDate,
+      partySize: partyInput?.value || '2',
+      travelerName,
+      contactEmail,
+      details,
+    });
+
+    lastFormattedBody = `To: admin@go2china.space\nSubject: ${payload.subject}\n\n${payload.body}`;
+    if (previewEl) {
+      previewEl.hidden = false;
+      previewEl.textContent = lastFormattedBody;
+    }
+    if (mailtoLink) {
+      mailtoLink.href = payload.mailtoHref;
+      mailtoLink.hidden = false;
+    }
+    if (copyBtn) copyBtn.disabled = false;
+    if (statusEl) {
+      statusEl.textContent = 'Structured request ready — click “Open in email app” or copy and send to admin@go2china.space.';
+    }
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    if (!lastFormattedBody) return;
+    try {
+      await navigator.clipboard.writeText(lastFormattedBody);
+      if (statusEl) statusEl.textContent = 'Copied structured request to clipboard.';
+    } catch {
+      if (statusEl) statusEl.textContent = 'Select and copy the formatted request box below.';
+    }
+  });
+}
+
 function initW2Tools() {
   initAllergyWidget();
   initVisaChecker();
   initTicketCalculator();
   initFeeCalculator();
   initTransitEstimator();
+  initTaxiCardTool();
+  initTaxRefundTool();
+  initEsimCheckerTool();
+  initAllergyHalalTool();
+  initConciergePage();
 }
 
 if (document.readyState === 'loading') {

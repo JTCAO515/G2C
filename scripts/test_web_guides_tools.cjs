@@ -32,7 +32,17 @@ const GUIDE_LOCALES = [
   { code: "ar", prefix: "ar/", htmlLang: "ar", hreflang: "ar", dir: "rtl" },
 ];
 
-const TOOL_LOCALES = GUIDE_LOCALES.slice(0, 3); // en, ja, ko
+const TOOL_LOCALES = [
+  { code: "en", prefix: "", htmlLang: "en", hreflang: "en", dir: "ltr" },
+  { code: "zh", prefix: "zh/", htmlLang: "zh-CN", hreflang: "zh-Hans", dir: "ltr" },
+  { code: "ja", prefix: "ja/", htmlLang: "ja", hreflang: "ja", dir: "ltr" },
+  { code: "ko", prefix: "ko/", htmlLang: "ko", hreflang: "ko", dir: "ltr" },
+  { code: "fr", prefix: "fr/", htmlLang: "fr", hreflang: "fr", dir: "ltr" },
+  { code: "es", prefix: "es/", htmlLang: "es", hreflang: "es", dir: "ltr" },
+  { code: "ru", prefix: "ru/", htmlLang: "ru", hreflang: "ru", dir: "ltr" },
+  { code: "de", prefix: "de/", htmlLang: "de", hreflang: "de", dir: "ltr" },
+  { code: "ar", prefix: "ar/", htmlLang: "ar", hreflang: "ar", dir: "rtl" },
+];
 
 const GUIDE_SLUGS = [
   "alipay-wechat-pay-china",
@@ -50,6 +60,10 @@ const TOOL_SLUGS = [
   "china-ticket-release-calculator",
   "alipay-wechat-fee-calculator",
   "china-train-vs-flight",
+  "chinese-taxi-address-card",
+  "china-tax-refund-calculator",
+  "china-esim-compatibility-checker",
+  "chinese-allergy-halal-card",
 ];
 
 const COMPARE_SLUGS = [
@@ -323,7 +337,7 @@ test("v2-interactive.ts data-lang-routes switches localized subpaths and falls b
   assert.equal(runLangSwitch("ja", "{bad-json"), "/ja");
 });
 
-test("all 123 Astro HTML pages and 56 .md mirrors pass SEO, GEO, hreflang, schema, pSEO and W2 polish gates", () => {
+test("all Astro HTML pages (guides, 9-lang x 8 tools, cities, tickets, compare) and 56 .md mirrors pass SEO, GEO, hreflang, RTL and schema gates", () => {
   const cardReviews = JSON.parse(fs.readFileSync(path.join(WEB, "src/data/facts/card_reviews.snapshot.json"), "utf8"));
   const paymentVerified = cardReviews.reviews.find((r) => r.key === "payment.mainland-mobile-pay-foreign-card").verified_on;
   const citiesSnapshot = JSON.parse(fs.readFileSync(path.join(WEB, "src/data/facts/cities_places.snapshot.json"), "utf8"));
@@ -389,18 +403,19 @@ test("all 123 Astro HTML pages and 56 .md mirrors pass SEO, GEO, hreflang, schem
     }
   }
 
-  // 2) 3-locale tools matrix (15 HTML, 4 tools)
+  // 2) 9-locale tools matrix (81 HTML: hub + 8 tools across en/zh/ja/ko/fr/es/ru/de/ar)
   for (const slug of [null, ...TOOL_SLUGS]) {
     const subpath = slug ? `/tools/${slug}` : "/tools";
     for (const loc of TOOL_LOCALES) {
       const rel = slug ? `${loc.prefix}tools/${slug}/index.html` : `${loc.prefix}tools/index.html`;
       const html = fs.readFileSync(path.join(WEB, rel), "utf8");
       assertPageBasics(html, rel, titles, descs, canonicalOf(urlPath(loc.prefix, subpath.slice(1))));
+      assert.match(html, new RegExp(`<html[^>]*lang="${loc.htmlLang}"[^>]*dir="${loc.dir}"`), `${rel}: wrong lang/dir`);
 
       const alts = new Map(
         [...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"/g)].map((m) => [m[1], m[2]]),
       );
-      assert.equal(alts.size, TOOL_LOCALES.length + 1, `${rel}: tools hreflang should be EN/JA/KO + x-default`);
+      assert.equal(alts.size, TOOL_LOCALES.length + 1, `${rel}: tools hreflang should be all 9 tool locales + x-default`);
       for (const target of TOOL_LOCALES) {
         assert.equal(alts.get(target.hreflang), canonicalOf(urlPath(target.prefix, subpath.slice(1))));
       }
@@ -422,7 +437,9 @@ test("all 123 Astro HTML pages and 56 .md mirrors pass SEO, GEO, hreflang, schem
         assert.ok(html.includes("No regular weekly closure"), `${rel}: missing [] closure label`);
         assert.ok(html.includes("Check official notice"), `${rel}: missing null closure label`);
       }
-      if (loc.code !== "en") assert.ok(html.includes('class="legal-review-note"'));
+      if (!["en", "zh"].includes(loc.code)) {
+        assert.ok(html.includes('class="legal-review-note"'), `${rel}: missing English-verified fallback review note`);
+      }
     }
   }
 
@@ -522,16 +539,25 @@ test("single font copy, safe DOM sinks, sitemap, llms, GEO benchmark --check/--s
 
   // llms & sitemap coverage
   const llms = fs.readFileSync(path.join(WEB, "llms.txt"), "utf8");
-  assert.ok(llms.includes("/tools/alipay-wechat-fee-calculator"));
-  assert.ok(llms.includes("/tools/china-train-vs-flight"));
-  assert.ok(llms.includes("/cities/beijing"));
-  assert.ok(llms.includes("/tickets/beijing-palace-museum"));
-  assert.ok(llms.includes("/compare/hangzhou-vs-suzhou"));
+  for (const expectedPath of [
+    "/tools/alipay-wechat-fee-calculator",
+    "/tools/china-train-vs-flight",
+    "/tools/chinese-taxi-address-card",
+    "/tools/china-tax-refund-calculator",
+    "/tools/china-esim-compatibility-checker",
+    "/tools/chinese-allergy-halal-card",
+    "/concierge",
+    "/cities/beijing",
+    "/tickets/beijing-palace-museum",
+    "/compare/hangzhou-vs-suzhou",
+  ]) {
+    assert.ok(llms.includes(expectedPath), `llms.txt missing ${expectedPath}`);
+  }
 
   const dryRun = JSON.parse(
     execFileSync(process.execPath, [path.join(WEB, "scripts/submit-indexnow.mjs"), "--dry-run"], { encoding: "utf8" }),
   );
   assert.equal(dryRun.mode, "dry-run");
   assert.equal(dryRun.host, "go2china.space");
-  assert.ok(dryRun.urlCount >= 124, `expected >=124 URLs in sitemap, got ${dryRun.urlCount}`);
+  assert.ok(dryRun.urlCount >= 190, `expected >=190 URLs in sitemap, got ${dryRun.urlCount}`);
 });

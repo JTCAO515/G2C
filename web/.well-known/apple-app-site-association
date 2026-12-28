@@ -1,0 +1,76 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": [
+          "REPLACE_TEAM_ID.space.go2china.app"
+        ],
+        "components": [
+          {
+            "/": "/api/*",
+            "exclude": true,
+            "comment": "Keep API endpoints on web"
+          },
+          {
+            "/": "/chat*",
+            "exclude": true,
+            "comment": "Keep web chat sessions in browser"
+          },
+          {
+            "/": "/login*",
+            "exclude": true,
+            "comment": "Keep web login flow in browser"
+          },
+          {
+            "/": "/ask-lio*",
+            "exclude": true,
+            "comment": "Keep web Ask Lio portal in browser"
+          },
+          {
+            "/": "/privacy*",
+            "exclude": true,
+            "comment": "Keep legal privacy page readable in browser"
+          },
+          {
+            "/": "/t/*",
+            "comment": "Shared interactive trip links (Universal Link clone to app)"
+          },
+          {
+            "/": "/plan*",
+            "comment": "Trip planning workspace deep links"
+          },
+          {
+            "/": "/concierge*",
+            "comment": "Bilingual remote concierge handoff links"
+          },
+          {
+            "/": "/tools/*",
+            "comment": "Free travel micro-tools (English root)"
+          },
+          {
+            "/": "/*/tools/*",
+            "comment": "Localized travel micro-tools (9 languages)"
+          },
+          {
+            "/": "/c/*",
+            "comment": "Creator co-branded route links"
+          },
+          {
+            "/": "/r/*",
+            "comment": "Referral landing links"
+          },
+          {
+            "/": "/h/*",
+            "comment": "Partner hotel return-taxi card links"
+          }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "REPLACE_TEAM_ID.space.go2china.app"
+    ]
+  }
+}

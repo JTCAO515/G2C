@@ -1,0 +1,210 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { getToolChromeCopy } from '../data/tools-chrome';
+import { TOOLS_UI } from '../data/tools-ui';
+import { TOOLS_B110_UI } from '../data/tools-b110-ui';
+import { ALLERGY_CARD_ITEMS } from '../lib/allergy-card';
+import {
+  TOOL_LOCALES,
+  TOOL_SELECT_LOCALE_ORDER,
+  alternateLinksForSubpath,
+  buildToolJsonLd,
+  canonicalUrl,
+  localizedSubpath,
+  toolLangRoutesFor,
+} from '../data/seo';
+import type { ToolLocale } from '../data/guides-types';
+
+interface Props {
+  locale: ToolLocale;
+}
+
+const { locale } = Astro.props;
+const siteCopy = getToolChromeCopy(locale);
+const ui = TOOLS_UI[locale];
+const t = TOOLS_B110_UI[locale].allergyHalal;
+const subpath = '/tools/chinese-allergy-halal-card';
+const canonical = canonicalUrl(localizedSubpath(locale, subpath));
+const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
+const homeHref = locale === 'en' || locale === 'de' ? '/' : `/${locale}`;
+const guideLocale = locale === 'zh' || locale === 'de' ? 'en' : locale;
+const toolsIndexHref = localizedSubpath(locale, '/tools');
+const guideHref = localizedSubpath(guideLocale, '/guides/china-food-allergy-diet-cards');
+const langRoutes = toolLangRoutesFor(subpath);
+
+const allergens = ALLERGY_CARD_ITEMS.filter((i) => i.category === 'allergen');
+const diets = ALLERGY_CARD_ITEMS.filter((i) => i.category === 'halal_diet');
+const prefs = ALLERGY_CARD_ITEMS.filter((i) => i.category === 'dining_pref');
+
+const clientLabels = {
+  emptyState: t.emptyState,
+  emergencyLineNote: t.emergencyLineNote,
+  safetyBody: t.safetyBody,
+};
+
+const jsonLd = buildToolJsonLd({
+  locale,
+  slug: 'chinese-allergy-halal-card',
+  title: t.heading,
+  description: t.seoDesc,
+  dateModified: '2026-12-28',
+  toolsLabel: ui.toolsLabel,
+  faqs: t.faqs,
+});
+---
+<BaseLayout
+  locale={locale}
+  title={t.seoTitle}
+  description={t.seoDesc}
+  canonical={canonical}
+  alternates={alternates}
+  langRoutes={langRoutes}
+  jsonLd={jsonLd}
+>
+  <Header copy={siteCopy} homeHref={homeHref} langOptions={TOOL_SELECT_LOCALE_ORDER} />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={homeHref}>{ui.homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      <a href={toolsIndexHref}>{ui.toolsLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{t.heading}</span>
+    </nav>
+
+    <article class="doc-card" data-allergy-halal-tool>
+      <div class="doc-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{t.eyebrow}</span>
+        <span class="verified-chip">Offline · China 120</span>
+      </div>
+      <h1>{t.heading}</h1>
+      <p class="doc-lede">{t.answerFirst}</p>
+
+      {ui.reviewNote && (
+        <p class="legal-review-note">
+          {ui.reviewNote}{' '}
+          <a href={subpath}>English verified version</a>.
+        </p>
+      )}
+
+      <div class="tool-panel">
+        <fieldset class="tool-step tool-fieldset">
+          <legend>{t.allergensGroupLabel}</legend>
+          <div class="allergy-chips">
+            {allergens.map((item) => (
+              <button type="button" class="allergy-chip" aria-pressed="false" data-ah-id={item.id}>
+                <span>{t.itemLabels[item.id] || item.id}</span>
+                <span class="allergy-chip-zh" lang="zh-CN" dir="ltr">{item.zh}</span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="tool-step tool-fieldset">
+          <legend>{t.halalDietGroupLabel}</legend>
+          <div class="allergy-chips">
+            {diets.map((item) => (
+              <button type="button" class="allergy-chip" aria-pressed="false" data-ah-id={item.id}>
+                <span>{t.itemLabels[item.id] || item.id}</span>
+                <span class="allergy-chip-zh" lang="zh-CN" dir="ltr">{item.zh}</span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="tool-step tool-fieldset">
+          <legend>{t.prefsGroupLabel}</legend>
+          <div class="allergy-chips">
+            {prefs.map((item) => (
+              <button type="button" class="allergy-chip" aria-pressed="false" data-ah-id={item.id}>
+                <span>{t.itemLabels[item.id] || item.id}</span>
+                <span class="allergy-chip-zh" lang="zh-CN" dir="ltr">{item.zh}</span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <label class="allergy-severe-row">
+          <input type="checkbox" id="ah-severe-toggle" />
+          <span>{t.severeToggle}</span>
+        </label>
+
+        <div class="allergy-preview" id="ah-preview" aria-live="polite">
+          <p class="allergy-empty">{t.emptyState}</p>
+        </div>
+
+        <div class="allergy-actions">
+          <button type="button" class="btn btn-primary" id="ah-open-modal" disabled>{t.showFullBtn}</button>
+          <button type="button" class="btn btn-glass btn-sm" id="ah-download-png" disabled>{t.downloadPngBtn}</button>
+          <button type="button" class="btn btn-glass btn-sm" id="ah-clear-btn">{t.clearBtn}</button>
+        </div>
+
+        <p class="result-meta"><strong>{t.emergencyLineNote}</strong></p>
+      </div>
+
+      <aside class="verified-summary warn-box">
+        <h2>{t.safetyHeading}</h2>
+        <p>{t.safetyBody}</p>
+      </aside>
+
+      <section class="doc-section">
+        <h2>{t.tableHeading}</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                {t.tableHeaders.map((h) => <th>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {ALLERGY_CARD_ITEMS.map((item) => (
+                <tr>
+                  <td>{t.itemLabels[item.id] || item.id}</td>
+                  <td><bdi lang="zh-CN" dir="ltr">{item.zh}</bdi></td>
+                  <td><bdi dir="ltr">{item.pinyin}</bdi></td>
+                  <td>{item.hiddenSourcesEn}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="tool-callout">
+        <h2>{t.relatedGuideLabel}</h2>
+        <p>{t.relatedGuideDesc}</p>
+        <a class="btn btn-glass btn-sm" href={guideHref}>{t.relatedGuideLabel} <span class="dir-arrow" aria-hidden="true">→</span></a>
+      </aside>
+
+      <section class="doc-section">
+        <h2>FAQ</h2>
+        <div class="faq-list">
+          {t.faqs.map((item) => (
+            <details class="faq-item" open>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <dialog id="ah-modal" class="driver-modal allergy-modal" aria-label={t.showFullBtn}>
+    <div class="driver-modal-card allergy-modal-card" id="ah-modal-card">
+      <p class="allergy-modal-zh" id="ah-modal-main" lang="zh-CN" dir="ltr"></p>
+      <p class="taxi-pinyin-out" id="ah-modal-pinyin" dir="ltr"></p>
+      <p class="allergy-modal-sub" id="ah-modal-sub" lang="zh-CN" dir="ltr"></p>
+      <p class="result-meta" id="ah-modal-severe" lang="zh-CN" dir="ltr"></p>
+      <div class="allergy-actions" style="justify-content:center;">
+        <button type="button" class="btn btn-glass btn-sm" id="ah-modal-flip" aria-pressed="false">{t.flipBtn}</button>
+        <button type="button" class="btn btn-primary" id="ah-modal-close">{t.closeBtn}</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script is:inline id="ah-labels-data" type="application/json" set:html={JSON.stringify(clientLabels)} />
+  <script src="../scripts/tools-and-cards.ts"></script>
+  <Footer copy={siteCopy} />
+</BaseLayout>

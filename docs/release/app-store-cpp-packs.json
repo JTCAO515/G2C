@@ -1,0 +1,191 @@
+{
+  "schema": "g2c-app-store-cpp-packs.1",
+  "version": "1.0.0",
+  "generated_on": "2026-12-28",
+  "issue_refs": [
+    "#34",
+    "#2969"
+  ],
+  "notes": "Six scenario-based organic-search Custom Product Pages (CPPs) aligned with Apple organic CPP keyword assignment and OCR-indexed screenshot headlines. Strictly obeys Policy 1.8, zero official-venue ticket scalping, and non-medical/non-legal communication-aid boundaries.",
+  "limits": {
+    "promotional_text": 170,
+    "keywords": 100,
+    "ocr_headline": 48
+  },
+  "packs": [
+    {
+      "cpp_id": "cpp-1-payments",
+      "slug": "payments-alipay-wechat",
+      "scenario_zh": "支付痛点（Alipay / WeChat Pay / 200元省钱）",
+      "target_locales": [
+        "en-US",
+        "en-GB",
+        "en-AU",
+        "es-MX",
+        "ko",
+        "ja",
+        "ru",
+        "de-DE"
+      ],
+      "review_status": "ai_draft",
+      "native_reviewed": false,
+      "deep_link_url": "https://go2china.space/tools/alipay-wechat-fee-calculator",
+      "target_keywords": "Alipay foreigner,WeChat Pay China,Weixin Pay fee,200 RMB rule,foreign card China,cashless China",
+      "promotional_text": "Link foreign Visa or Mastercard before landing, check Tenpay's verified RMB 200 fee rule, and keep offline backup payment & tax-refund tips ready in mainland China.",
+      "screenshot_ocr_headlines": [
+        "Alipay & WeChat Pay Pre-Trip Checklist",
+        "Verified RMB 200 Foreign Card Fee Rule",
+        "11% Departure Tax Refund Calculator",
+        "Offline Cash & Card Backup Phrases",
+        "Ask Lio About Local Payment Limits",
+        "No In-App Markups — Official Sources"
+      ],
+      "compliance_notes": "Cites only Tenpay's verified Weixin Pay rule; never fabricates unverified Alipay fee rates; zero in-app payment processing claims."
+    },
+    {
+      "cpp_id": "cpp-2-visa-transit",
+      "slug": "visa-free-240h-transit",
+      "scenario_zh": "免签与 240h 过境停留倒计时",
+      "target_locales": [
+        "en-US",
+        "en-GB",
+        "en-AU",
+        "es-MX",
+        "fr-FR",
+        "de-DE",
+        "ja",
+        "ko"
+      ],
+      "review_status": "ai_draft",
+      "native_reviewed": false,
+      "deep_link_url": "https://go2china.space/tools/visa-free-checker",
+      "target_keywords": "China 240h transit,China visa free,30 day China visa,NIA arrival card,China entry rules,layover",
+      "promotional_text": "Check 30-day visa-free & 240-hour transit rules across 65 open ports, run a conservative on-device stay countdown, and open official free NIA arrival card links.",
+      "screenshot_ocr_headlines": [
+        "240-Hour Visa-Free Transit Stay Timer",
+        "30-Day Visa-Free Passport Eligibility",
+        "Avoid Round-Trip Transit Refusal Traps",
+        "Free Official NIA Arrival Card Links",
+        "Offline 12367 Immigration Hotline",
+        "Always Follow Your Passport Stamp Date"
+      ],
+      "compliance_notes": "Explicitly non-legal-advice; conservative 10-day countdown; always directs travelers to official NIA 12367 and passport stamp date."
+    },
+    {
+      "cpp_id": "cpp-3-taxi-menu",
+      "slug": "taxi-cards-menu-translation",
+      "scenario_zh": "大字中文打车卡与菜单扫译",
+      "target_locales": [
+        "en-US",
+        "en-GB",
+        "en-AU",
+        "es-MX",
+        "es-ES",
+        "fr-FR",
+        "de-DE",
+        "ru"
+      ],
+      "review_status": "ai_draft",
+      "native_reviewed": false,
+      "deep_link_url": "https://go2china.space/tools/chinese-taxi-address-card",
+      "target_keywords": "China taxi card,Chinese menu translate,DiDi China,hotel address Chinese,offline translator China",
+      "promotional_text": "Flip full-screen Simplified Chinese taxi address cards, scan restaurant menus without stress, and show clear offline Chinese phrases to drivers and staff.",
+      "screenshot_ocr_headlines": [
+        "Offline Large-Type Chinese Taxi Cards",
+        "One-Tap Menu Scan & Dish Ordering",
+        "180-Degree Face-to-Face Phrase Flip",
+        "Zero-PII Hotel Return Driver Cards",
+        "Voice, Photo & Text Street Translation",
+        "Hands Off Cleanly to DiDi & Amap"
+      ],
+      "compliance_notes": "ShowCard privacy invariant: zero room numbers, passport numbers, or personal phone numbers on driver cards."
+    },
+    {
+      "cpp_id": "cpp-4-allergy-halal",
+      "slug": "food-allergy-halal-cards",
+      "scenario_zh": "饮食过敏与清真大字离线卡",
+      "target_locales": [
+        "en-US",
+        "en-GB",
+        "en-AU",
+        "fr-FR",
+        "de-DE",
+        "es-MX",
+        "ja",
+        "ko"
+      ],
+      "review_status": "ai_draft",
+      "native_reviewed": false,
+      "deep_link_url": "https://go2china.space/tools/chinese-allergy-halal-card",
+      "target_keywords": "China allergy card,Halal China,peanut allergy China,gluten free China,vegetarian China,no pork",
+      "promotional_text": "Create offline Simplified Chinese cards for 9 major allergens, Halal or vegetarian dining, kept privately on your iPhone with mainland China 120 emergency info.",
+      "screenshot_ocr_headlines": [
+        "9-Allergen Chinese Staff Check Cards",
+        "Halal, No-Pork & Vegetarian Cards",
+        "Saved Strictly On-Device (Zero Upload)",
+        "Hidden Sauce & Shared-Wok Warnings",
+        "Offline 120 Emergency Medical Access",
+        "Communication Aid — Never Medical Advice"
+      ],
+      "compliance_notes": "Strict safety redline: communication aid only, never a medical diagnosis or allergen-free/no-cross-contamination guarantee; displays China 120 emergency number."
+    },
+    {
+      "cpp_id": "cpp-5-trains-metro",
+      "slug": "12306-high-speed-rail-metro",
+      "scenario_zh": "12306 高铁与全国地铁出行",
+      "target_locales": [
+        "en-US",
+        "en-GB",
+        "en-AU",
+        "ja",
+        "ko",
+        "fr-FR",
+        "de-DE",
+        "ru"
+      ],
+      "review_status": "ai_draft",
+      "native_reviewed": false,
+      "deep_link_url": "https://go2china.space/tools/china-train-vs-flight",
+      "target_keywords": "12306 China train,China bullet train,China metro map,Beijing subway,Shanghai metro,high speed rail",
+      "promotional_text": "Compare door-to-door high-speed rail vs flights across 14 Chinese cities, verify 12306 foreign-passport boarding & 20kg luggage rules, and navigate city metros.",
+      "screenshot_ocr_headlines": [
+        "12306 Foreign Passport Boarding Guide",
+        "Train vs Flight Door-to-Door Times",
+        "Interactive Mainland China Metro Maps",
+        "20kg Carry-On & West Kowloon Rules",
+        "Official Attraction Drop Countdowns",
+        "Direct Official 12306 & Museum Links"
+      ],
+      "compliance_notes": "Zero ticket scalping or commissions on the 10 official-only venues; directs rail booking to official 12306 or disclosed external partners."
+    },
+    {
+      "cpp_id": "cpp-6-canton-business",
+      "slug": "canton-fair-guangzhou-business",
+      "scenario_zh": "广交会与广州商旅效率套件",
+      "target_locales": [
+        "en-US",
+        "en-GB",
+        "en-AU",
+        "de-DE",
+        "es-MX",
+        "ru",
+        "zh-Hant",
+        "zh-Hans"
+      ],
+      "review_status": "ai_draft",
+      "native_reviewed": false,
+      "deep_link_url": "https://go2china.space/concierge",
+      "target_keywords": "Canton Fair,Guangzhou business,China eSIM check,Pazhou metro,China concierge,Shenzhen travel",
+      "promotional_text": "Navigate Canton Fair & Guangzhou business trips with eSIM lock checks, offline Chinese driver cards, bilingual remote concierge help, and 11% tax-refund tools.",
+      "screenshot_ocr_headlines": [
+        "Guangzhou & Canton Fair Travel Hub",
+        "Check iPhone eSIM Lock Before Flying",
+        "Offline Taxi Cards for Pazhou & Hotels",
+        "Bilingual Remote Chinese Phone Support",
+        "Door-to-Door Guangzhou–Hong Kong Rail",
+        "Transparent Boundaries & Zero Hidden Fees"
+      ],
+      "compliance_notes": "Strict ADR-0010 business boundary: never signs trade contracts, never holds vendor payments, and never bundles unlicensed travel packages."
+    }
+  ]
+}

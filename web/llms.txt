@@ -2,27 +2,34 @@
 
 > Go2China (go2china.space) is a travel companion app and web service for international visitors to mainland China, featuring Lio, an AI travel adviser that helps travellers decide before they go, follow day-by-day plans, handle taxis, menus and translation on the street, and control what is remembered.
 
-## Product overview
-- Brand and app: Go2China (https://go2china.space/)
-- AI travel adviser: Lio
+## Product overview (v4 / Build 109–110)
+- Brand and app: Go2China (https://go2china.space/) — iOS bundle `space.go2china.app` with Universal Links (`https://go2china.space/.well-known/apple-app-site-association`)
+- AI travel adviser: Lio (focus-first chat with AnswerBlock v2 decision cards, Trip Plan E Now/Full Plan views, pure offline ShowCards & offline emergency cards)
 - Parent company & ecosystem: ContextJump Tech (Guangzhou Chuangjing Technology Co., Ltd.) — https://contextjump.tech/ (siblings: https://ipjump.space/, https://tokenjump.space/, https://cjtech.space/)
 - Registered address: Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China
-- Languages: 8 localized website entry routes (en, zh-Hans, ja, ko, fr, es, ru, ar); 7 languages in the iOS beta (en, zh-Hans, ja, ko, fr, es, ru)
+- Languages: 8 localized website entry routes (en, zh-Hans, ja, ko, fr, es, ru, ar); 9 languages across all 8 interactive web micro-tools (en, zh, ja, ko, fr, es, ru, de, ar with RTL); 7 languages in the iOS app (en, zh-Hans, ja, ko, fr, es, ru)
 - Support: admin@go2china.space · Partnerships: hello@go2china.space
 
 ## Quick verified answers to common China travel pain points
 - **Alipay & WeChat Pay (Weixin Pay) foreign cards**: Register with an overseas or Chinese phone number and link Visa, Mastercard, Amex, JCB, Diners Club or Discover. Verified Tenpay rule (checked 2026-12-26): Weixin Pay waives the fee on single purchases ≤ RMB 200 and charges 3% of the full bill above RMB 200. Confirm Alipay's live fee directly at checkout. Guide: https://go2china.space/guides/alipay-wechat-pay-china.md
+- **11% departure tax refund (离境退税)**: Overseas visitors staying ≤ 183 consecutive days qualify from RMB 200 same-day spend at registered tax-refund shops (11% standard rate minus ~2% agency fee = ~9% net; RMB 20,000 cash cap; Customs check mandatory ≥ RMB 10,000 before checking bags). Tool: https://go2china.space/tools/china-tax-refund-calculator
 - **12306 high-speed rail (HSR) with foreign passport**: Verify your passport and buy tickets directly on the official 12306 English site or app; carry the original passport and use manual gate lanes if needed. Free carry-on: 20 kg per adult (10 kg children), 130 cm combined dimensions. Guide: https://go2china.space/guides/china-high-speed-train-12306.md
-- **China SIM card, eSIM & mobile data**: Apply for a mainland SIM with your original passport at official China Telecom, China Mobile or China Unicom offices; verify data allowance and device compatibility before buying. Guide: https://go2china.space/guides/china-esim-internet-guide.md
-- **Restaurant menu translation & food allergy cards**: Generate free large-type Chinese cards covering peanuts, tree nuts, shellfish, gluten/soy sauce, dairy, pork-free/Halal or vegetarian diets. Communication aid only, not a medical guarantee; emergency medical line in China is 120. Guide: https://go2china.space/guides/china-food-allergy-diet-cards.md
+- **China SIM card, eSIM & lock traps**: Verify carrier unlock ("No SIM restrictions") and check Mainland China (CH/A) dual-SIM hardware before buying eSIM; locked/CH-A phones can use official airport physical tourist SIMs (with original passport) or airport pocket Wi-Fi. Tool: https://go2china.space/tools/china-esim-compatibility-checker
+- **Restaurant menu translation & food allergy / Halal cards**: Generate free large-type Chinese + Pinyin cards covering 9 major allergens, Halal (清真), pork-free or vegetarian diets. Communication aid only, never a medical or zero-cross-contamination guarantee; emergency ambulance in mainland China is 120. Tool: https://go2china.space/tools/chinese-allergy-halal-card
 
-## Free interactive planning tools (EN / JA / KO)
-- [Tools hub](https://go2china.space/tools) ([JA](https://go2china.space/ja/tools) · [KO](https://go2china.space/ko/tools))
+## Free interactive planning tools (9 languages: EN / ZH / JA / KO / FR / ES / RU / DE / AR)
+- [Tools hub](https://go2china.space/tools) ([ZH](https://go2china.space/zh/tools) · [JA](https://go2china.space/ja/tools) · [KO](https://go2china.space/ko/tools) · [FR](https://go2china.space/fr/tools) · [ES](https://go2china.space/es/tools) · [RU](https://go2china.space/ru/tools) · [DE](https://go2china.space/de/tools) · [AR](https://go2china.space/ar/tools))
 - [China Visa-Free & 240-Hour Transit Checker](https://go2china.space/tools/visa-free-checker) — Official NIA/MFA 50-country 30-day & 57-country 240-hour transit dataset (checks bilateral agreements honestly).
-- [China Attraction Ticket Release Calculator](https://go2china.space/tools/china-ticket-release-calculator) — 15 verified venues, Beijing-to-local timezone conversion, closure alerts and free RFC 5545 .ics export.
+- [China Attraction Ticket Release Calculator](https://go2china.space/tools/china-ticket-release-calculator) — 15 verified venues, Beijing-to-local timezone conversion, closure alerts and free RFC 5545 .ics export (zero commissions on official-only venues).
 - [Alipay & Weixin Pay Foreign-Card Fee Calculator](https://go2china.space/tools/alipay-wechat-fee-calculator) — Verified Tenpay Weixin Pay rule (≤ RMB 200 waived; > RMB 200 3% of full bill), optional user-entered Alipay simulation & pre-trip payment checklist.
 - [China High-Speed Train vs Flight Estimator](https://go2china.space/tools/china-train-vs-flight) — 15 door-to-door corridors across 14 cities + Hong Kong West Kowloon with zero fabricated fares.
-- [Chinese Food Allergy & Diet Card Builder](https://go2china.space/guides/china-food-allergy-diet-cards) — Embedded full-screen Chinese restaurant communication card.
+- [Large-Type Chinese Taxi Address Card Generator](https://go2china.space/tools/chinese-taxi-address-card) — Full-screen Simplified Chinese + Pinyin driver cards, 100% browser-local with built-in zero-PII warnings.
+- [China 11% Departure Tax Refund Calculator](https://go2china.space/tools/china-tax-refund-calculator) — RMB 200 minimum, 11%/8% rates, agency fee net calculation, RMB 20,000 cash cap & Customs inspection rules.
+- [China eSIM Lock, Mainland CH/A & Roaming Checker](https://go2china.space/tools/china-esim-compatibility-checker) — 10-second carrier-lock & CH/A dual-SIM check with airport physical SIM / pocket Wi-Fi / +86 fallback routing and user-editable roaming comparison.
+- [Chinese Food Allergy, Halal & Diet Card Builder](https://go2china.space/tools/chinese-allergy-halal-card) — Standalone 9-allergen, Halal & vegetarian Chinese + Pinyin card builder with local PNG export and China 120 emergency notice (communication aid only).
+
+## On-demand bilingual remote concierge
+- [Go2China Bilingual Remote Concierge](https://go2china.space/concierge) — Per-request English–Mandarin phone calls ($4.99), popular restaurant booking assist ($7.99), and fine-dining coordination ($19.99) with fail-closed checkout/request confirmation, full refund if unconfirmed, zero official-venue ticket scalping, and zero third-party deposit collection.
 
 ## Verified pillar guides (EN / JA / KO / FR / ES / RU / AR + plain-text .md mirrors)
 - [Guides hub](https://go2china.space/guides) ([JA](https://go2china.space/ja/guides) · [KO](https://go2china.space/ko/guides) · [FR](https://go2china.space/fr/guides) · [ES](https://go2china.space/es/guides) · [RU](https://go2china.space/ru/guides) · [AR](https://go2china.space/ar/guides))
@@ -68,6 +75,7 @@
 - High-speed rail tickets happen on 12306 or Trip.com.
 - Hotel bookings happen on Trip.com.
 - Live turn-by-turn navigation happens in Amap.
+- The 10 official-only attractions (Palace Museum, National Museum of China, etc.) link exclusively to official portals with zero ticket commissions.
 
 ## Localized homepages
 - [English (en)](https://go2china.space/)
@@ -81,6 +89,6 @@
 
 ## Documentation and policies
 - [Verification methodology](https://go2china.space/methodology): How Go2China sources, dates and reviews official China travel facts.
-- [Full context for AI systems](https://go2china.space/llms-full.txt): Extended product, boundary, guide, tool, city and FAQ summary.
-- [Privacy policy](https://go2china.space/privacy): Chinese and English privacy policy.
+- [Full context for AI systems](https://go2china.space/llms-full.txt): Extended product, boundary, guide, tool, concierge, city and FAQ summary.
+- [Terms of service](https://go2china.space/terms) · [Refund policy](https://go2china.space/refund-policy) · [Support](https://go2china.space/support) · [Privacy policy](https://go2china.space/privacy)
 - [Photo credits](https://go2china.space/credits): Attribution and licences for Wikimedia Commons travel photographs.

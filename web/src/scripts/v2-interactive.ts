@@ -9,6 +9,7 @@ const LOCALE_PATHS: Record<string, string> = {
   fr: '/fr',
   es: '/es',
   ru: '/ru',
+  de: '/de/tools',
   ar: '/ar',
 };
 

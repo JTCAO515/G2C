@@ -2,15 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import { COPY } from '../data/locales';
+import { getToolChromeCopy } from '../data/tools-chrome';
 import { TOOLS_UI } from '../data/tools-ui';
 import { TOOLS_W3_UI } from '../data/tools-w3-ui';
+import { TOOLS_B110_UI } from '../data/tools-b110-ui';
 import {
   TOOL_LOCALES,
+  TOOL_SELECT_LOCALE_ORDER,
   alternateLinksForSubpath,
   buildToolsIndexJsonLd,
   canonicalUrl,
   localizedSubpath,
+  toolLangRoutesFor,
 } from '../data/seo';
 import type { ToolLocale } from '../data/guides-types';
 
@@ -19,35 +22,42 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const siteCopy = COPY[locale];
+const siteCopy = getToolChromeCopy(locale);
 const ui = TOOLS_UI[locale];
 const w3 = TOOLS_W3_UI[locale];
-const homeHref = locale === 'en' ? '/' : `/${locale}`;
+const b110 = TOOLS_B110_UI[locale];
+const homeHref = locale === 'en' || locale === 'de' ? '/' : `/${locale}`;
+const guideLocale = locale === 'zh' || locale === 'de' ? 'en' : locale;
 const canonical = canonicalUrl(localizedSubpath(locale, '/tools'));
 const alternates = alternateLinksForSubpath('/tools', TOOL_LOCALES);
-const langRoutes = {
-  en: localizedSubpath('en', '/tools'),
-  ja: localizedSubpath('ja', '/tools'),
-  ko: localizedSubpath('ko', '/tools'),
-};
+const langRoutes = toolLangRoutesFor('/tools');
 
 const visaHref = localizedSubpath(locale, '/tools/visa-free-checker');
 const ticketHref = localizedSubpath(locale, '/tools/china-ticket-release-calculator');
 const feeHref = localizedSubpath(locale, '/tools/alipay-wechat-fee-calculator');
 const transitHref = localizedSubpath(locale, '/tools/china-train-vs-flight');
-const allergyGuideHref = localizedSubpath(locale, '/guides/china-food-allergy-diet-cards');
+const taxiHref = localizedSubpath(locale, '/tools/chinese-taxi-address-card');
+const taxRefundHref = localizedSubpath(locale, '/tools/china-tax-refund-calculator');
+const esimHref = localizedSubpath(locale, '/tools/china-esim-compatibility-checker');
+const allergyHref = localizedSubpath(locale, '/tools/chinese-allergy-halal-card');
+
+const cards = [
+  { href: visaHref, eyebrow: ui.visa.eyebrow, heading: ui.visa.heading, desc: ui.visa.seoDesc },
+  { href: ticketHref, eyebrow: ui.ticket.eyebrow, heading: ui.ticket.heading, desc: ui.ticket.seoDesc },
+  { href: feeHref, eyebrow: w3.fee.eyebrow, heading: w3.fee.heading, desc: w3.fee.seoDesc },
+  { href: transitHref, eyebrow: w3.transit.eyebrow, heading: w3.transit.heading, desc: w3.transit.seoDesc },
+  { href: taxiHref, eyebrow: b110.taxi.eyebrow, heading: b110.taxi.heading, desc: b110.taxi.seoDesc },
+  { href: taxRefundHref, eyebrow: b110.taxRefund.eyebrow, heading: b110.taxRefund.heading, desc: b110.taxRefund.seoDesc },
+  { href: esimHref, eyebrow: b110.esim.eyebrow, heading: b110.esim.heading, desc: b110.esim.seoDesc },
+  { href: allergyHref, eyebrow: b110.allergyHalal.eyebrow, heading: b110.allergyHalal.heading, desc: b110.allergyHalal.seoDesc },
+];
 
 const jsonLd = buildToolsIndexJsonLd({
   locale,
   title: ui.indexSeoTitle,
   description: ui.indexSeoDesc,
   toolsLabel: ui.toolsLabel,
-  items: [
-    { name: ui.visa.heading, url: canonicalUrl(visaHref) },
-    { name: ui.ticket.heading, url: canonicalUrl(ticketHref) },
-    { name: w3.fee.heading, url: canonicalUrl(feeHref) },
-    { name: w3.transit.heading, url: canonicalUrl(transitHref) },
-  ],
+  items: cards.map((c) => ({ name: c.heading, url: canonicalUrl(c.href) })),
 });
 ---
 <BaseLayout
@@ -59,13 +69,13 @@ const jsonLd = buildToolsIndexJsonLd({
   langRoutes={langRoutes}
   jsonLd={jsonLd}
 >
-  <Header copy={siteCopy} homeHref={homeHref} />
+  <Header copy={siteCopy} homeHref={homeHref} langOptions={TOOL_SELECT_LOCALE_ORDER} />
   <main class="wrap doc-shell">
     <section class="index-hero">
       <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{ui.indexEyebrow}</span>
       <h1>{ui.indexHeading}</h1>
       <p class="doc-lede">{ui.indexLede}</p>
-      {locale !== 'en' && (
+      {ui.reviewNote && (
         <p class="legal-review-note">
           {ui.reviewNote}{' '}
           <a href="/tools">English tools</a>.
@@ -74,41 +84,25 @@ const jsonLd = buildToolsIndexJsonLd({
     </section>
 
     <section class="tool-card-grid">
-      <article class="guide-card tool-card">
-        <span class="guide-cat">{ui.visa.eyebrow}</span>
-        <h2><a href={visaHref}>{ui.visa.heading}</a></h2>
-        <p>{ui.visa.seoDesc}</p>
-        <a class="btn btn-primary btn-sm" href={visaHref}>{ui.openTool} →</a>
-      </article>
-      <article class="guide-card tool-card">
-        <span class="guide-cat">{ui.ticket.eyebrow}</span>
-        <h2><a href={ticketHref}>{ui.ticket.heading}</a></h2>
-        <p>{ui.ticket.seoDesc}</p>
-        <a class="btn btn-primary btn-sm" href={ticketHref}>{ui.openTool} →</a>
-      </article>
-      <article class="guide-card tool-card">
-        <span class="guide-cat">{w3.fee.eyebrow}</span>
-        <h2><a href={feeHref}>{w3.fee.heading}</a></h2>
-        <p>{w3.fee.seoDesc}</p>
-        <a class="btn btn-primary btn-sm" href={feeHref}>{ui.openTool} →</a>
-      </article>
-      <article class="guide-card tool-card">
-        <span class="guide-cat">{w3.transit.eyebrow}</span>
-        <h2><a href={transitHref}>{w3.transit.heading}</a></h2>
-        <p>{w3.transit.seoDesc}</p>
-        <a class="btn btn-primary btn-sm" href={transitHref}>{ui.openTool} →</a>
-      </article>
+      {cards.map((card) => (
+        <article class="guide-card tool-card">
+          <span class="guide-cat">{card.eyebrow}</span>
+          <h2><a href={card.href}>{card.heading}</a></h2>
+          <p>{card.desc}</p>
+          <a class="btn btn-primary btn-sm" href={card.href}>{ui.openTool} <span class="dir-arrow" aria-hidden="true">→</span></a>
+        </article>
+      ))}
     </section>
 
     <aside class="tool-callout">
       <h2>{ui.roadmapHeading}</h2>
       <p>{ui.roadmapNote}</p>
       <div class="guide-cta-actions">
-        <a class="btn btn-glass btn-sm" href={allergyGuideHref}>{ui.guidesLabel}: {ui.allergyCardLinkLabel} →</a>
-        <a class="btn btn-glass btn-sm" href={localizedSubpath(locale, '/guides')}>{ui.guidesLabel} →</a>
-        <a class="btn btn-glass btn-sm" href="/cities">14 City Guides →</a>
-        <a class="btn btn-glass btn-sm" href="/tickets">15 Ticket Rules →</a>
-        <a class="btn btn-glass btn-sm" href="/compare">City Comparisons →</a>
+        <a class="btn btn-primary btn-sm" href="/concierge">Bilingual Concierge <span class="dir-arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-glass btn-sm" href={localizedSubpath(guideLocale, '/guides')}>{ui.guidesLabel} <span class="dir-arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-glass btn-sm" href="/cities">14 City Guides <span class="dir-arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-glass btn-sm" href="/tickets">15 Ticket Rules <span class="dir-arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-glass btn-sm" href="/compare">City Comparisons <span class="dir-arrow" aria-hidden="true">→</span></a>
       </div>
     </aside>
   </main>

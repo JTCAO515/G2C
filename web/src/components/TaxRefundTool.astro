@@ -1,0 +1,235 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { getToolChromeCopy } from '../data/tools-chrome';
+import { TOOLS_UI } from '../data/tools-ui';
+import { TOOLS_B110_UI } from '../data/tools-b110-ui';
+import {
+  TAX_REFUND_POLICY_CHECKED_ON,
+  TAX_REFUND_REFERENCE_AMOUNTS,
+  calculateTaxRefund,
+} from '../lib/tax-refund';
+import {
+  TOOL_LOCALES,
+  TOOL_SELECT_LOCALE_ORDER,
+  alternateLinksForSubpath,
+  buildToolJsonLd,
+  canonicalUrl,
+  localizedSubpath,
+  toolLangRoutesFor,
+} from '../data/seo';
+import type { ToolLocale } from '../data/guides-types';
+
+interface Props {
+  locale: ToolLocale;
+}
+
+const { locale } = Astro.props;
+const siteCopy = getToolChromeCopy(locale);
+const ui = TOOLS_UI[locale];
+const t = TOOLS_B110_UI[locale].taxRefund;
+const subpath = '/tools/china-tax-refund-calculator';
+const canonical = canonicalUrl(localizedSubpath(locale, subpath));
+const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
+const homeHref = locale === 'en' || locale === 'de' ? '/' : `/${locale}`;
+const guideLocale = locale === 'zh' || locale === 'de' ? 'en' : locale;
+const toolsIndexHref = localizedSubpath(locale, '/tools');
+const guideHref = localizedSubpath(guideLocale, '/guides/alipay-wechat-pay-china');
+const langRoutes = toolLangRoutesFor(subpath);
+
+const defaultCalc = calculateTaxRefund({
+  purchaseAmountRmb: 2000,
+  refundRatePct: 11,
+  agencyFeePct: 2,
+  mode: 'airport_standard',
+  payoutMethod: 'transfer',
+});
+
+const clientLabels = {
+  eligibleBadge: t.eligibleBadge,
+  belowMinBadge: t.belowMinBadge,
+  grossLabel: t.grossLabel,
+  agencyFeeResultLabel: t.agencyFeeResultLabel,
+  netRefundLabel: t.netRefundLabel,
+  effectiveRateLabel: t.effectiveRateLabel,
+  payoutStatusCashOk: t.payoutStatusCashOk,
+  payoutStatusTransferOnly: t.payoutStatusTransferOnly,
+  inspectionMandatoryNote: t.inspectionMandatoryNote,
+  inspectionRandomNote: t.inspectionRandomNote,
+  instantWarningNote: t.instantWarningNote,
+  belowMinHint: t.belowMinHint,
+};
+
+const jsonLd = buildToolJsonLd({
+  locale,
+  slug: 'china-tax-refund-calculator',
+  title: t.heading,
+  description: t.seoDesc,
+  dateModified: TAX_REFUND_POLICY_CHECKED_ON,
+  toolsLabel: ui.toolsLabel,
+  faqs: t.faqs,
+});
+---
+<BaseLayout
+  locale={locale}
+  title={t.seoTitle}
+  description={t.seoDesc}
+  canonical={canonical}
+  alternates={alternates}
+  langRoutes={langRoutes}
+  jsonLd={jsonLd}
+>
+  <Header copy={siteCopy} homeHref={homeHref} langOptions={TOOL_SELECT_LOCALE_ORDER} />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={homeHref}>{ui.homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      <a href={toolsIndexHref}>{ui.toolsLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{t.heading}</span>
+    </nav>
+
+    <article class="doc-card" data-tax-refund-tool>
+      <div class="doc-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{t.eyebrow}</span>
+        <span class="verified-chip">{t.lastVerifiedLabel}: <time datetime={TAX_REFUND_POLICY_CHECKED_ON}>{TAX_REFUND_POLICY_CHECKED_ON}</time></span>
+      </div>
+      <h1>{t.heading}</h1>
+      <p class="doc-lede">{t.answerFirst}</p>
+
+      {ui.reviewNote && (
+        <p class="legal-review-note">
+          {ui.reviewNote}{' '}
+          <a href={subpath}>English verified version</a>.
+        </p>
+      )}
+
+      <div class="tool-panel">
+        <div class="tool-two-col">
+          <div class="tool-step">
+            <label for="tax-amount">{t.amountLabel}</label>
+            <input id="tax-amount" class="tool-input" type="number" min="1" step="10" value="2000" inputmode="decimal" />
+          </div>
+          <div class="tool-step">
+            <label for="tax-rate">{t.rateLabel}</label>
+            <select id="tax-rate" class="tool-input">
+              <option value="11" selected>{t.rate11Label}</option>
+              <option value="8">{t.rate8Label}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tool-two-col">
+          <div class="tool-step">
+            <label for="tax-agency-fee">{t.agencyFeeLabel}</label>
+            <input id="tax-agency-fee" class="tool-input" type="number" min="0" max="11" step="0.1" value="2" inputmode="decimal" />
+            <span class="result-meta">{t.agencyFeeHint}</span>
+          </div>
+          <div class="tool-step">
+            <label for="tax-mode">{t.modeLabel}</label>
+            <select id="tax-mode" class="tool-input">
+              <option value="airport_standard" selected>{t.modeStandard}</option>
+              <option value="instant_in_store">{t.modeInstant}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tool-step">
+          <label for="tax-payout">{t.payoutLabel}</label>
+          <select id="tax-payout" class="tool-input">
+            <option value="transfer" selected>{t.payoutTransfer}</option>
+            <option value="cash">{t.payoutCash}</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="tax-calc-btn">{t.calcBtn}</button>
+
+        <div id="tax-result" class="tool-result" data-tone="ok" aria-live="polite">
+          <span class="result-badge" id="tax-badge">{t.eligibleBadge}</span>
+          <div class="ticket-times-grid">
+            <div class="time-tile">
+              <span class="time-tile-label">{t.netRefundLabel}</span>
+              <strong id="tax-net-out"><bdi dir="ltr">¥{defaultCalc.netRefundRmb.toFixed(2)}</bdi></strong>
+              <span class="result-meta" id="tax-eff-out">{t.effectiveRateLabel}: {defaultCalc.effectiveNetRatePct.toFixed(2)}%</span>
+            </div>
+            <div class="time-tile">
+              <span class="time-tile-label">{t.grossLabel} / {t.agencyFeeResultLabel}</span>
+              <strong id="tax-gross-out"><bdi dir="ltr">¥{defaultCalc.grossRefundRmb.toFixed(2)} − ¥{defaultCalc.agencyFeeRmb.toFixed(2)}</bdi></strong>
+              <span class="result-meta" id="tax-payout-status">{t.payoutStatusCashOk}</span>
+            </div>
+          </div>
+          <p class="result-meta" id="tax-inspection-note">{t.inspectionRandomNote}</p>
+          <p class="closed-banner" data-tone="closed" id="tax-instant-warn" hidden>{t.instantWarningNote}</p>
+        </div>
+      </div>
+
+      <section class="doc-section">
+        <h2>{t.checklistHeading}</h2>
+        <ul class="doc-list">
+          {t.checklistItems.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+
+      <aside class="verified-summary warn-box">
+        <h2>{t.disclaimerHeading}</h2>
+        <p>{t.disclaimerBody}</p>
+        <div class="vs-sources">
+          <ul>
+            <li><a href="https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html" rel="noopener noreferrer" target="_blank">State Taxation Administration: Departure tax refund notices</a></li>
+            <li><a href="https://english.www.gov.cn/2025special/bizexpatsinchina2025" rel="noopener noreferrer" target="_blank">China gov.cn: Guide for foreign visitors</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="doc-section">
+        <h2>{t.tableHeading}</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                {t.tableHeaders.map((h) => <th>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {TAX_REFUND_REFERENCE_AMOUNTS.map((amt) => {
+                const res = calculateTaxRefund({ purchaseAmountRmb: amt });
+                return (
+                  <tr>
+                    <td><bdi dir="ltr">¥{amt.toLocaleString('en-US')}</bdi></td>
+                    <td><bdi dir="ltr">¥{res.grossRefundRmb.toFixed(2)}</bdi></td>
+                    <td><bdi dir="ltr">¥{res.agencyFeeRmb.toFixed(2)}</bdi></td>
+                    <td><strong><bdi dir="ltr">¥{res.netRefundRmb.toFixed(2)}</bdi></strong></td>
+                    <td>{res.cashAllowed ? 'Cash or Transfer' : 'Bank Transfer / Card / Alipay only'}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="tool-callout">
+        <h2>{t.relatedGuideLabel}</h2>
+        <p>{t.relatedGuideDesc}</p>
+        <a class="btn btn-glass btn-sm" href={guideHref}>{t.relatedGuideLabel} <span class="dir-arrow" aria-hidden="true">→</span></a>
+      </aside>
+
+      <section class="doc-section">
+        <h2>FAQ</h2>
+        <div class="faq-list">
+          {t.faqs.map((item) => (
+            <details class="faq-item" open>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script is:inline id="tax-labels-data" type="application/json" set:html={JSON.stringify(clientLabels)} />
+  <script src="../scripts/tools-and-cards.ts"></script>
+  <Footer copy={siteCopy} />
+</BaseLayout>

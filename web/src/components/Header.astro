@@ -1,17 +1,22 @@
 ---
-import { LOCALES, SELECT_LOCALE_ORDER } from '../data/seo';
-import type { LocaleCopy } from '../data/types';
+import { PAGE_LOCALES, SELECT_LOCALE_ORDER, type PageLocaleCode } from '../data/seo';
+import type { ChromeCopy } from '../data/tools-chrome';
 import SiteNoticeBanner from './SiteNoticeBanner.astro';
 
 interface Props {
-  copy: LocaleCopy;
+  copy: ChromeCopy;
   homeHref?: string;
+  langOptions?: readonly PageLocaleCode[];
 }
 
-const { copy, homeHref = LOCALES[copy.code].path } = Astro.props;
+const {
+  copy,
+  homeHref = PAGE_LOCALES[copy.code].path,
+  langOptions = SELECT_LOCALE_ORDER,
+} = Astro.props;
 const anchorBase = homeHref === '/' ? '' : homeHref;
 const guidePrefix = ['ja', 'ko', 'fr', 'es', 'ru', 'ar'].includes(copy.code) ? `/${copy.code}` : '';
-const toolPrefix = copy.code === 'ja' ? '/ja' : copy.code === 'ko' ? '/ko' : '';
+const toolPrefix = copy.code === 'en' ? '' : `/${copy.code}`;
 const guidesHref = `${guidePrefix}/guides`;
 const toolsHref = `${toolPrefix}/tools`;
 ---
@@ -42,8 +47,8 @@ const toolsHref = `${toolPrefix}/tools`;
           <path d="M3 12h18" />
         </svg>
         <select class="lang" id="lang-select">
-          {SELECT_LOCALE_ORDER.map((code) => (
-            <option value={code} lang={LOCALES[code].htmlLang}>{LOCALES[code].nativeLabel}</option>
+          {langOptions.map((code) => (
+            <option value={code} lang={PAGE_LOCALES[code].htmlLang}>{PAGE_LOCALES[code].nativeLabel}</option>
           ))}
         </select>
       </div>
