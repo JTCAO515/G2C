@@ -1,0 +1,1018 @@
+[
+  {
+    "id": "G01",
+    "locale": "zh",
+    "text": "规划广佛三日游",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_440100",
+        "CN_440600"
+      ],
+      "anchors": [],
+      "duration_days": 3,
+      "choices": [],
+      "formal_writes": 0,
+      "order": "suggested"
+    }
+  },
+  {
+    "id": "G02",
+    "locale": "zh",
+    "text": "规划广州和佛山的三日游，顺便去北京路步行街",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_440100",
+        "CN_440600"
+      ],
+      "anchors": [
+        "北京路步行街"
+      ],
+      "duration_days": 3,
+      "choices": [],
+      "formal_writes": 0,
+      "forbid_city_keys": [
+        "CN_110000"
+      ]
+    }
+  },
+  {
+    "id": "G03",
+    "locale": "zh",
+    "text": "广州的北京路和佛山顺德",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_440100",
+        "CN_440600"
+      ],
+      "anchors": [
+        "北京路",
+        "顺德"
+      ],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0,
+      "required_adcodes": [
+        "440606"
+      ]
+    }
+  },
+  {
+    "id": "G04",
+    "locale": "zh",
+    "text": "上海南京路，明天再去南京",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_310000",
+        "CN_320100"
+      ],
+      "anchors": [
+        "南京路"
+      ],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G05",
+    "locale": "zh",
+    "text": "重庆的解放碑和成都的春熙路",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_500000",
+        "CN_510100"
+      ],
+      "anchors": [
+        "解放碑",
+        "春熙路"
+      ],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G06",
+    "locale": "zh",
+    "text": "北京到西安再回北京，5 天",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_110000",
+        "CN_610100",
+        "CN_110000"
+      ],
+      "anchors": [],
+      "duration_days": 5,
+      "choices": [],
+      "formal_writes": 0,
+      "order": "explicit"
+    }
+  },
+  {
+    "id": "G07",
+    "locale": "zh",
+    "text": "先佛山后广州三日游",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_440600",
+        "CN_440100"
+      ],
+      "anchors": [],
+      "duration_days": 3,
+      "choices": [],
+      "formal_writes": 0,
+      "order": "explicit"
+    }
+  },
+  {
+    "id": "G08",
+    "locale": "fr",
+    "text": "Pékin et Canton 5 jours",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_110000",
+        "CN_440100"
+      ],
+      "anchors": [],
+      "duration_days": 5,
+      "choices": [],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G09",
+    "locale": "ko",
+    "text": "베이징이랑 시안 4일",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_110000",
+        "CN_610100"
+      ],
+      "anchors": [],
+      "duration_days": 4,
+      "choices": [],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G10",
+    "locale": "ja",
+    "text": "広州と仏山で3日間",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_440100",
+        "CN_440600"
+      ],
+      "anchors": [],
+      "duration_days": 3,
+      "choices": [],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G11",
+    "locale": "en",
+    "text": "Canton, Guilin & Yangshuo",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_440100",
+        "CN_450300"
+      ],
+      "anchors": [
+        "阳朔"
+      ],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0,
+      "required_adcodes": [
+        "450321"
+      ]
+    }
+  },
+  {
+    "id": "G12",
+    "locale": "ru",
+    "text": "Пекин и Лхаса",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_110000",
+        "CN_540100"
+      ],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G13",
+    "locale": "es",
+    "text": "Pekín y Cantón en 5 días",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_110000",
+        "CN_440100"
+      ],
+      "anchors": [],
+      "duration_days": 5,
+      "choices": [],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G14",
+    "locale": "de",
+    "text": "Peking und Guangzhou in 5 Tagen",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_110000",
+        "CN_440100"
+      ],
+      "anchors": [],
+      "duration_days": 5,
+      "choices": [],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G15",
+    "locale": "zh",
+    "text": "乌镇和西塘两日游",
+    "expect": {
+      "state": "resolved_single",
+      "ordered_parent_keys": [
+        "CN_330400"
+      ],
+      "anchors": [
+        "乌镇",
+        "西塘"
+      ],
+      "duration_days": 2,
+      "choices": [],
+      "formal_writes": 0,
+      "separate_visits": true
+    }
+  },
+  {
+    "id": "G16",
+    "locale": "zh",
+    "text": "鼓浪屿两天",
+    "expect": {
+      "state": "resolved_single",
+      "ordered_parent_keys": [
+        "CN_350200"
+      ],
+      "anchors": [
+        "鼓浪屿"
+      ],
+      "duration_days": 2,
+      "choices": [],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G17",
+    "locale": "zh",
+    "text": "宏村和黄山风景区",
+    "expect": {
+      "state": "resolved_single",
+      "ordered_parent_keys": [
+        "CN_341000"
+      ],
+      "anchors": [
+        "宏村",
+        "黄山风景区"
+      ],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G18",
+    "locale": "zh",
+    "text": "九寨沟县三天",
+    "expect": {
+      "state": "resolved_single",
+      "ordered_parent_keys": [
+        "CN_513200"
+      ],
+      "anchors": [
+        "九寨沟县"
+      ],
+      "duration_days": 3,
+      "choices": [],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G19",
+    "locale": "zh",
+    "text": "凤凰古城两天",
+    "expect": {
+      "state": "resolved_single",
+      "ordered_parent_keys": [
+        "CN_433100"
+      ],
+      "anchors": [
+        "凤凰古城"
+      ],
+      "duration_days": 2,
+      "choices": [],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G20",
+    "locale": "zh",
+    "text": "平遥古城",
+    "expect": {
+      "state": "resolved_single",
+      "ordered_parent_keys": [
+        "CN_140700"
+      ],
+      "anchors": [
+        "平遥古城"
+      ],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G21",
+    "locale": "zh",
+    "text": "大丽香五天",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_532900",
+        "CN_530700",
+        "CN_533400"
+      ],
+      "anchors": [
+        "香格里拉"
+      ],
+      "duration_days": 5,
+      "choices": [],
+      "formal_writes": 0,
+      "order": "suggested"
+    }
+  },
+  {
+    "id": "G22",
+    "locale": "en",
+    "text": "Hong Kong to Macau",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_810000",
+        "CN_820000"
+      ],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0,
+      "cross_boundary_review": true
+    }
+  },
+  {
+    "id": "G23",
+    "locale": "zh",
+    "text": "从深圳到香港再回深圳",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_440300",
+        "CN_810000",
+        "CN_440300"
+      ],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0,
+      "cross_boundary_review": true
+    }
+  },
+  {
+    "id": "G24",
+    "locale": "en",
+    "text": "Harbin and Urumqi",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_230100",
+        "CN_650100"
+      ],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G25",
+    "locale": "en",
+    "text": "Amoy then Tsingtao",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_350200",
+        "CN_370200"
+      ],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G26",
+    "locale": "en",
+    "text": "Peking to Sian",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_110000",
+        "CN_610100"
+      ],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G27",
+    "locale": "zh",
+    "text": "苏杭四日游",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_320500",
+        "CN_330100"
+      ],
+      "anchors": [],
+      "duration_days": 4,
+      "choices": [],
+      "formal_writes": 0,
+      "order": "suggested"
+    }
+  },
+  {
+    "id": "G28",
+    "locale": "zh",
+    "text": "成渝四天",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_510100",
+        "CN_500000"
+      ],
+      "anchors": [],
+      "duration_days": 4,
+      "choices": [],
+      "formal_writes": 0,
+      "order": "suggested"
+    }
+  },
+  {
+    "id": "G29",
+    "locale": "zh",
+    "text": "广州一日游，不去佛山",
+    "expect": {
+      "state": "resolved_single",
+      "ordered_parent_keys": [
+        "CN_440100"
+      ],
+      "anchors": [],
+      "duration_days": 1,
+      "choices": [],
+      "formal_writes": 0,
+      "excluded": [
+        "CN_440600"
+      ]
+    }
+  },
+  {
+    "id": "G30",
+    "locale": "zh",
+    "text": "广州或佛山三天",
+    "expect": {
+      "state": "compare",
+      "ordered_parent_keys": [],
+      "anchors": [],
+      "duration_days": 3,
+      "choices": [
+        "广州",
+        "佛山"
+      ],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G31",
+    "locale": "zh",
+    "text": "只在广州转机，目的地是佛山",
+    "expect": {
+      "state": "resolved_single",
+      "ordered_parent_keys": [
+        "CN_440600"
+      ],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0,
+      "transfer_only": [
+        "CN_440100"
+      ]
+    }
+  },
+  {
+    "id": "G32",
+    "locale": "zh",
+    "text": "上海南京路步行街",
+    "expect": {
+      "state": "resolved_single",
+      "ordered_parent_keys": [
+        "CN_310000"
+      ],
+      "anchors": [
+        "南京路步行街"
+      ],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G33",
+    "locale": "zh",
+    "text": "去西湖区",
+    "expect": {
+      "state": "disambiguate_homonym",
+      "ordered_parent_keys": [],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [
+        "杭州·西湖区",
+        "南昌·西湖区"
+      ],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G34",
+    "locale": "zh",
+    "text": "长安区两天",
+    "expect": {
+      "state": "disambiguate_homonym",
+      "ordered_parent_keys": [],
+      "anchors": [],
+      "duration_days": 2,
+      "choices": [
+        "西安·长安区",
+        "石家庄·长安区"
+      ],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G35",
+    "locale": "zh",
+    "text": "广东三日游",
+    "expect": {
+      "state": "narrow_region",
+      "ordered_parent_keys": [],
+      "anchors": [],
+      "duration_days": 3,
+      "choices": [
+        "广州＋佛山",
+        "广州＋深圳"
+      ],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G36",
+    "locale": "zh",
+    "text": "大湾区四天",
+    "expect": {
+      "state": "narrow_region",
+      "ordered_parent_keys": [],
+      "anchors": [],
+      "duration_days": 4,
+      "choices": [
+        "广州＋佛山",
+        "深圳＋香港"
+      ],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G37",
+    "locale": "zh",
+    "text": "江浙沪五天",
+    "expect": {
+      "state": "narrow_region",
+      "ordered_parent_keys": [],
+      "anchors": [],
+      "duration_days": 5,
+      "choices": [
+        "上海＋苏州",
+        "杭州＋上海"
+      ],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G38",
+    "locale": "zh",
+    "text": "川渝三日游",
+    "expect": {
+      "state": "narrow_region",
+      "ordered_parent_keys": [],
+      "anchors": [],
+      "duration_days": 3,
+      "choices": [
+        "成都＋重庆",
+        "乐山＋重庆"
+      ],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G39",
+    "locale": "zh",
+    "text": "潮汕三日游",
+    "expect": {
+      "state": "narrow_region",
+      "ordered_parent_keys": [],
+      "anchors": [],
+      "duration_days": 3,
+      "choices": [
+        "潮州＋汕头",
+        "汕头＋揭阳"
+      ],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G40",
+    "locale": "zh",
+    "text": "中国西部",
+    "expect": {
+      "state": "narrow_region",
+      "ordered_parent_keys": [],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [
+        "西安＋成都",
+        "成都＋重庆"
+      ],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G41",
+    "locale": "en",
+    "text": "Gwangjou",
+    "expect": {
+      "state": "confirm_single_translation",
+      "ordered_parent_keys": [],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [
+        "Guangzhou"
+      ],
+      "formal_writes": 0,
+      "fixture": {
+        "verified_alias": false,
+        "translation_candidates": [
+          "CN_440100"
+        ]
+      }
+    }
+  },
+  {
+    "id": "G42",
+    "locale": "zh",
+    "text": "规划 Xyzzy 区",
+    "expect": {
+      "state": "unresolved",
+      "ordered_parent_keys": [],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G43",
+    "locale": "zh",
+    "text": "去广佛线坐地铁",
+    "expect": {
+      "state": "route_only",
+      "ordered_parent_keys": [],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0,
+      "protected": [
+        "广佛线"
+      ]
+    }
+  },
+  {
+    "id": "G44",
+    "locale": "zh",
+    "text": "北京路步行街附近吃什么",
+    "expect": {
+      "state": "place_context",
+      "ordered_parent_keys": [],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0,
+      "protected": [
+        "北京路步行街"
+      ],
+      "forbid_city_keys": [
+        "CN_110000"
+      ]
+    }
+  },
+  {
+    "id": "G45",
+    "locale": "fr",
+    "text": "Pékin et Guangzhou et ZZZville",
+    "expect": {
+      "state": "partial",
+      "ordered_parent_keys": [],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0,
+      "recognized": [
+        "CN_110000",
+        "CN_440100"
+      ],
+      "missing": [
+        "ZZZville"
+      ]
+    }
+  },
+  {
+    "id": "G46",
+    "locale": "zh",
+    "text": "广州→佛山→广州，当日往返",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_440100",
+        "CN_440600",
+        "CN_440100"
+      ],
+      "anchors": [],
+      "duration_days": 1,
+      "choices": [],
+      "formal_writes": 0,
+      "order": "explicit"
+    }
+  },
+  {
+    "id": "G47",
+    "locale": "zh",
+    "text": "广州两天，佛山两天，总共三天，不能同日换城",
+    "expect": {
+      "state": "clarify_duration",
+      "ordered_parent_keys": [],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0,
+      "recognized": [
+        "CN_440100",
+        "CN_440600"
+      ]
+    }
+  },
+  {
+    "id": "G48",
+    "locale": "en",
+    "text": "Shangri-La Hotel Guangzhou",
+    "expect": {
+      "state": "resolved_single",
+      "ordered_parent_keys": [
+        "CN_440100"
+      ],
+      "anchors": [
+        "Shangri-La",
+        "Hotel",
+        "Guangzhou"
+      ],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0,
+      "forbid_city_keys": [
+        "CN_533400"
+      ]
+    }
+  },
+  {
+    "id": "G49",
+    "locale": "fr",
+    "text": "Pékin et CANTON",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_110000",
+        "CN_440100"
+      ],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G50",
+    "locale": "zh",
+    "text": "计划广佛三日，先去顺德",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_440600",
+        "CN_440100"
+      ],
+      "anchors": [
+        "顺德"
+      ],
+      "duration_days": 3,
+      "choices": [],
+      "formal_writes": 0,
+      "order": "explicit"
+    }
+  },
+  {
+    "id": "G51",
+    "locale": "zh",
+    "text": "上海虹桥到北京南站，别去南京路",
+    "expect": {
+      "state": "resolved_multi_leg",
+      "ordered_parent_keys": [
+        "CN_310000",
+        "CN_110000"
+      ],
+      "anchors": [
+        "上海虹桥",
+        "北京南站"
+      ],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0,
+      "excluded_places": [
+        "南京路"
+      ]
+    }
+  },
+  {
+    "id": "G52",
+    "locale": "zh",
+    "text": "西湖",
+    "expect": {
+      "state": "disambiguate_homonym",
+      "ordered_parent_keys": [],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [
+        "杭州·西湖景区",
+        "南昌·西湖区"
+      ],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G53",
+    "locale": "zh",
+    "text": "长安",
+    "expect": {
+      "state": "disambiguate_homonym",
+      "ordered_parent_keys": [],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [
+        "西安·长安区",
+        "石家庄·长安区"
+      ],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G54",
+    "locale": "en",
+    "text": "Shangri-La, China",
+    "expect": {
+      "state": "resolved_single",
+      "ordered_parent_keys": [
+        "CN_533400"
+      ],
+      "anchors": [
+        "香格里拉"
+      ],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G55",
+    "locale": "zh",
+    "text": "香港或澳门，先不要排行程",
+    "expect": {
+      "state": "compare",
+      "ordered_parent_keys": [],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [
+        "香港",
+        "澳门"
+      ],
+      "formal_writes": 0
+    }
+  },
+  {
+    "id": "G56",
+    "locale": "zh",
+    "text": "南海区黄岐",
+    "expect": {
+      "state": "resolved_single",
+      "ordered_parent_keys": [
+        "CN_440600"
+      ],
+      "anchors": [
+        "黄岐"
+      ],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0,
+      "required_adcodes": [
+        "440605"
+      ],
+      "fixture": {
+        "verified_parent": "CN_440600",
+        "matching_crs": true,
+        "other_core_box": true
+      }
+    }
+  },
+  {
+    "id": "G57",
+    "locale": "zh",
+    "text": "广佛交界试验点",
+    "expect": {
+      "state": "evidence_conflict",
+      "ordered_parent_keys": [],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0,
+      "fixture": {
+        "adcode": "440605",
+        "independent_verified_city": "CN_110000",
+        "matching_crs": true
+      }
+    }
+  },
+  {
+    "id": "G58",
+    "locale": "zh",
+    "text": "地址待查",
+    "expect": {
+      "state": "unresolved",
+      "ordered_parent_keys": [],
+      "anchors": [],
+      "duration_days": null,
+      "choices": [],
+      "formal_writes": 0,
+      "fixture": {
+        "adcode": "449999",
+        "exists_in_admin_snapshot": false
+      }
+    }
+  }
+]

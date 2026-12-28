@@ -1,0 +1,1353 @@
+"""G2C Build 109 (WS-2) — Full GB/T 2260 + 8-Language Multi-City Geo State Machine.
+
+Deterministic, zero-network (`$0`), read-only (`formal_writes=0`) destination & multi-leg
+resolution engine backed by the compiled GB/T 2260 catalog (`geo_data/gbt2260_catalog.v1.json`).
+
+Pipeline:
+  0. Authoritative evidence / admin-snapshot fixture gate (`G56`/`G57`/`G58`/`G41`).
+  1. Unicode NFKC + casefold + diacritic-folded normalization (preserving original offsets).
+  2. Duration & per-city day contradiction detection (`G47` -> `clarify_duration`).
+  3. Longest-match span protection (transit lines `广佛线`, hotel brands `Shangri-La Hotel`,
+     homonymous streets `北京路步行街`/`南京路`, named transport hubs `上海虹桥`/`北京南站`).
+  4. Clause role segmentation (negation `不去`/`别去`, transfer-only `只在X转机`, compare `或`/`还是`,
+     explicit sequence `先...后...`/`先去`/`到...再回`/`→`/`to`/`then`).
+  5. Multilingual entity recall across all 8 locales (`zh`, `en`, `ja`, `ko`, `fr`, `es`, `ru`, `de`),
+     traditional Chinese, historical exonyms (`Canton`/`Peking`/`Amoy`/`Tsingtao`/`Sian`/`Nanking`),
+     Korean/Japanese particles, compound route abbreviations (`广佛`/`苏杭`/`成渝`/`大丽香`/etc.),
+     sub-destination anchors (`顺德`/`阳朔`/`乌镇`/`西塘`/`鼓浪屿`/`九寨沟`/etc.), homonyms
+     (`西湖区`/`西湖`/`长安区`/`长安`), macro-regions (`广东`/`大湾区`/`江浙沪`/`川渝`/`潮汕`/`中国西部`),
+     and unconsumed coordinated destinations (`G45` -> `partial`).
+  6. Closed-state decision & zero-bare-code localized presentation (`r"CN_\\d{6}"` strictly forbidden
+     in all user-visible text).
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from difflib import SequenceMatcher
+from functools import lru_cache
+import json
+from pathlib import Path
+import re
+from typing import Any, Literal, Mapping, Sequence
+import unicodedata
+
+from cj_api.lio_v4_geo_compiler import (
+    DEFAULT_OUTPUT_PATH as DEFAULT_GEO_CATALOG_PATH,
+    SUPPORTED_LOCALES as _CATALOG_LOCALES_TUPLE,
+    normalize_alias_key,
+)
+
+GEO_CATALOG_PATH: Path = DEFAULT_GEO_CATALOG_PATH
+RAW_CITY_CODE_RE = re.compile(r'\bCN_\d{6}\b')
+
+GeoResolutionState = Literal[
+    'resolved_single',
+    'resolved_multi_leg',
+    'compare',
+    'disambiguate_homonym',
+    'narrow_region',
+    'confirm_single_translation',
+    'unresolved',
+    'route_only',
+    'place_context',
+    'partial',
+    'clarify_duration',
+    'evidence_conflict',
+]
+
+GeoOrderKind = Literal['explicit', 'suggested', 'unspecified']
+
+_FALLBACK_DEST_LABELS: Mapping[str, str] = {
+    'zh': '目的地',
+    'en': 'Destination',
+    'ja': '目的地',
+    'ko': '목적지',
+    'fr': 'Destination',
+    'es': 'Destino',
+    'ru': 'Направление',
+    'de': 'Reiseziel',
+}
+
+_SUPPORTED_LOCALE_SET: frozenset[str] = frozenset(_CATALOG_LOCALES_TUPLE)
+
+
+def _norm_locale(locale: str | None) -> str:
+    if not locale or not isinstance(locale, str):
+        return 'zh'
+    base = locale.strip().lower().replace('_', '-').split('-', 1)[0]
+    return base if base in _SUPPORTED_LOCALE_SET else 'en'
+
+
+def find_raw_city_codes(text: str | None) -> tuple[str, ...]:
+    """Return any raw internal `CN_XXXXXX` codes leaked into a user-visible text string."""
+    if not text or not isinstance(text, str):
+        return ()
+    return tuple(RAW_CITY_CODE_RE.findall(text))
+
+
+@lru_cache(maxsize=4)
+def get_geo_catalog(catalog_path: str | None = None) -> Mapping[str, Any]:
+    """Load and cache the versioned GB/T 2260 + 8-language compiled geo catalog."""
+    path = Path(catalog_path) if catalog_path else GEO_CATALOG_PATH
+    if not path.is_file():
+        raise FileNotFoundError(f'Compiled GB/T 2260 geo catalog missing at {path}')
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def catalog_localized_city_name(city_key: str, locale: str = 'zh', *, catalog: Mapping[str, Any] | None = None) -> str:
+    """Resolve canonical city_key to a human-readable localized display name; NEVER leaks raw `CN_XXXXXX`."""
+    cat = catalog if catalog is not None else get_geo_catalog()
+    norm = _norm_locale(locale)
+    entry = cat['cities'].get(city_key)
+    if entry is not None:
+        names = entry.get('names') or {}
+        val = names.get(norm) or names.get('en') or names.get('zh')
+        if isinstance(val, str) and val.strip() and not RAW_CITY_CODE_RE.search(val):
+            return val.strip()
+    return _FALLBACK_DEST_LABELS[norm]
+
+
+def catalog_city_center(city_key: str, *, catalog: Mapping[str, Any] | None = None) -> tuple[float, float] | None:
+    """Return approximate `(lat, lng)` city center for intercity feasibility checks."""
+    cat = catalog if catalog is not None else get_geo_catalog()
+    entry = cat['cities'].get(city_key)
+    if entry is None:
+        return None
+    center = entry.get('center')
+    if isinstance(center, list) and len(center) == 2:
+        return float(center[0]), float(center[1])
+    return None
+
+
+def is_known_admin_adcode(adcode: str, *, catalog: Mapping[str, Any] | None = None) -> bool:
+    """Verify whether a 6-digit PRC adcode belongs to an authoritative GB/T 2260 administrative unit."""
+    if not isinstance(adcode, str) or not re.fullmatch(r'[0-9]{6}', adcode):
+        return False
+    cat = catalog if catalog is not None else get_geo_catalog()
+    cities = cat['cities']
+    provinces = cat['provinces']
+    prov_prefix = adcode[:2]
+    prov_code = f'{prov_prefix}0000'
+    if prov_code not in provinces:
+        return False
+    # Exact province or municipality / SAR match
+    if adcode == prov_code:
+        return bool(provinces[prov_code].get('is_municipality_or_sar')) or adcode == '710000'
+    # Municipality / SAR district codes (1101xx, 1201xx, 3101xx, 5001xx/5002xx, 81xxxx, 82xxxx)
+    if prov_prefix in ('11', '12', '31', '50', '81', '82'):
+        if prov_prefix in ('11', '12', '31') and adcode[2:4] not in ('01', '02'):
+            return False
+        if prov_prefix == '50' and adcode[2:4] not in ('01', '02'):
+            return False
+        return True
+    # Reject non-municipality XX00ZZ
+    if adcode[2:4] == '00':
+        return False
+    # Provincially-administered county-level unit (XX90ZZ)
+    if adcode[2:4] == '90' and adcode[4:] != '00':
+        return f'CN_{adcode}' in cities
+    # Regular prefecture / district / county under an authoritative GB/T 2260 prefecture
+    pref_key = f'CN_{adcode[:4]}00'
+    return pref_key in cities
+
+
+def _boundary_zone(city_key: str) -> str:
+    if city_key == 'CN_810000':
+        return 'hk'
+    if city_key == 'CN_820000':
+        return 'mo'
+    if city_key == 'CN_710000':
+        return 'tw'
+    return 'mainland'
+
+
+def _strip_diacritics(text: str) -> str:
+    decomposed = unicodedata.normalize('NFKD', text)
+    return ''.join(ch for ch in decomposed if unicodedata.category(ch) != 'Mn')
+
+
+def _is_word_char(ch: str) -> bool:
+    return ch.isalnum() or ch == '_'
+
+
+def _has_latin_boundary(text: str, start: int, end: int) -> bool:
+    if start > 0 and _is_word_char(text[start - 1]) and text[start - 1].isascii():
+        return False
+    if end < len(text) and _is_word_char(text[end]) and text[end].isascii():
+        return False
+    return True
+
+
+# ---------------------------------------------------------------------------
+# Multilingual Duration Extraction & Contradiction Analysis
+# ---------------------------------------------------------------------------
+_ZH_NUM_MAP: Mapping[str, int] = {
+    '一': 1, '两': 2, '兩': 2, '二': 2, '三': 3, '四': 4, '五': 5,
+    '六': 6, '七': 7, '八': 8, '九': 9, '十': 10,
+}
+
+
+def _parse_zh_or_digit_int(raw: str) -> int | None:
+    s = raw.strip()
+    if not s:
+        return None
+    if s.isdigit():
+        val = int(s)
+        return val if 1 <= val <= 60 else None
+    if s in _ZH_NUM_MAP:
+        return _ZH_NUM_MAP[s]
+    if s.startswith('十') and len(s) == 2 and s[1] in _ZH_NUM_MAP:
+        return 10 + _ZH_NUM_MAP[s[1]]
+    if len(s) == 2 and s[0] in _ZH_NUM_MAP and s[1] == '十':
+        return _ZH_NUM_MAP[s[0]] * 10
+    if len(s) == 3 and s[0] in _ZH_NUM_MAP and s[1] == '十' and s[2] in _ZH_NUM_MAP:
+        return _ZH_NUM_MAP[s[0]] * 10 + _ZH_NUM_MAP[s[2]]
+    return None
+
+
+_TOTAL_DURATION_RE = re.compile(
+    r'(?:总共|一共|共计|共|total\s+of|total)\s*([0-9]{1,2}|[一两兩二三四五六七八九十]{1,3})\s*(?:天|日|days?|jours?|d[ií]as?|tagen?|日間|일|дн(?:я|ей))',
+    re.IGNORECASE,
+)
+_NO_SAME_DAY_SWITCH_RE = re.compile(
+    r'(?:不能同日换城|不同日换城|不要同日换城|不接受同日换城|no\s+same[- ]day\s+(?:city\s+)?(?:switch|transfer))',
+    re.IGNORECASE,
+)
+_SAME_DAY_ROUNDTRIP_RE = re.compile(r'(?:当日往返|当天往返|一日往返|same[- ]day\s+round\s*trip|day\s+trip)', re.IGNORECASE)
+_DURATION_PATTERNS: tuple[re.Pattern[str], ...] = (
+    # Japanese / Korean nights+days: 2泊3日 / 3박4일 -> days
+    re.compile(r'[0-9]{1,2}\s*(?:泊|박)\s*([0-9]{1,2})\s*(?:日間?|일)'),
+    # Chinese: 三日游, 3日游, 三日, 3天, 5 天, 两天
+    re.compile(r'([0-9]{1,2}|[一两兩二三四五六七八九十]{1,3})\s*(?:日游|日遊|天游|天遊|日間|日間|日|天)'),
+    # Korean: 4일
+    re.compile(r'([0-9]{1,2})\s*일(?:\s*일정)?'),
+    # English: 5 days, 3-day
+    re.compile(r'\b([0-9]{1,2})\s*[-]?\s*days?\b', re.IGNORECASE),
+    # French: 5 jours / 1 jour
+    re.compile(r'\b([0-9]{1,2})\s*jours?\b', re.IGNORECASE),
+    # Spanish: 5 días / 5 dias / 1 día
+    re.compile(r'\b([0-9]{1,2})\s*d[ií]as?\b', re.IGNORECASE),
+    # German: 5 Tagen / 5 Tage / 1 Tag
+    re.compile(r'\b([0-9]{1,2})\s*tag(?:en?)?\b', re.IGNORECASE),
+    # Russian: 5 дней / 3 дня / 1 день
+    re.compile(r'\b([0-9]{1,2})\s*д(?:ень|ня|ней)\b', re.IGNORECASE),
+)
+
+
+def _extract_durations(text: str) -> tuple[int | None, list[tuple[int, int, int]], int | None, bool]:
+    """Return `(overall_duration, [(start, end, days), ...], explicit_total_days, no_same_day_switch)`."""
+    explicit_total: int | None = None
+    explicit_total_span: tuple[int, int] | None = None
+    tm = _TOTAL_DURATION_RE.search(text)
+    if tm is not None:
+        explicit_total = _parse_zh_or_digit_int(tm.group(1))
+        explicit_total_span = (tm.start(), tm.end())
+
+    no_same_day = bool(_NO_SAME_DAY_SWITCH_RE.search(text))
+    found: list[tuple[int, int, int]] = []
+    occupied: list[tuple[int, int]] = []
+
+    def _overlaps(s: int, e: int) -> bool:
+        return any(not (e <= os or s >= oe) for os, oe in occupied)
+
+    for pat in _DURATION_PATTERNS:
+        for m in pat.finditer(text):
+            s, e = m.start(), m.end()
+            if _overlaps(s, e):
+                continue
+            val = _parse_zh_or_digit_int(m.group(1))
+            if val is not None:
+                found.append((s, e, val))
+                occupied.append((s, e))
+
+    if not found and _SAME_DAY_ROUNDTRIP_RE.search(text):
+        m_rt = _SAME_DAY_ROUNDTRIP_RE.search(text)
+        assert m_rt is not None
+        found.append((m_rt.start(), m_rt.end(), 1))
+
+    found.sort(key=lambda item: item[0])
+    overall: int | None = None
+    if explicit_total is not None:
+        overall = explicit_total
+    elif len(found) == 1:
+        overall = found[0][2]
+    elif len(found) > 1:
+        # Filter out explicit_total span if present; otherwise sum distinct per-leg durations
+        non_total = [
+            f for f in found
+            if explicit_total_span is None or not (f[0] >= explicit_total_span[0] and f[1] <= explicit_total_span[1])
+        ]
+        overall = sum(f[2] for f in non_total) if non_total else found[-1][2]
+    return overall, found, explicit_total, no_same_day
+
+
+# ---------------------------------------------------------------------------
+# Clause Role Patterns (Negation, Transfer-Only, Compare, Explicit Order)
+# ---------------------------------------------------------------------------
+_NEGATION_PREFIX_RE = re.compile(
+    r'(?:不去|别去|別去|不要去|不打算去|不含|排除|跳过|skip\s+|without\s+|exclude\s+|not\s+visiting\s+)',
+    re.IGNORECASE,
+)
+_TRANSFER_ONLY_CLAUSE_RE = re.compile(
+    r'(?:(?:只在|仅在|僅在|只是在|仅仅在)\s*[^，。,;；\n]{1,20}?(?:转机|轉機|中转|中轉|换乘|換乘)|'
+    r'(?:only\s+)?(?:transiting|layover|connecting)\s+(?:in|at)\s+[A-Za-z\'\- ]{2,24})',
+    re.IGNORECASE,
+)
+_COMPARE_CONNECTOR_RE = re.compile(
+    r'(?:或(?:者)?|还是|還是|\bvs\.?\b|\bor\b|\bou\b|\boder\b|\bили\b)',
+    re.IGNORECASE,
+)
+_EXPLICIT_ORDER_RE = re.compile(
+    r'(?:先[^，。,;；]{1,12}?后|先去|先到|再到|再回|再去|→|->|=>|从.{1,10}?到|'
+    r'\bthen\b|\bto\b|\bpu[ií]s\b|\bdann\b|\bпотом\b|\bзатем\b)',
+    re.IGNORECASE,
+)
+_EXPLICIT_FIRST_RE = re.compile(r'(?:先去|先到|首先去|先玩|先逛|先)\s*')
+_PLACE_CONTEXT_HINT_RE = re.compile(
+    r'(?:附近|周边|周围|吃什么|有什么好吃|餐厅|美食|怎么走|地铁站|nearby|around|where\s+to\s+eat)',
+    re.IGNORECASE,
+)
+
+# Korean particle suffixes attached to city nouns (`베이징이랑` -> `베이징`)
+_KO_PARTICLE_RE = re.compile(
+    r'(이랑|랑|하고|에서|으로|까지|부터|과|와|로|에|은|는|이|가|을|를|도)$'
+)
+# Coordinated destination separators (used for `G45` partial missing-destination check)
+_COORD_SPLIT_RE = re.compile(
+    r'(?:\s*(?:,|，|、|;|；|&|\+|→|->|和|与|與|跟|及|と)\s*|\s+(?:and|et|und|y|и|then|to)\s+)',
+    re.IGNORECASE,
+)
+
+_STOPWORD_PHRASES: frozenset[str] = frozenset({
+    # Chinese planning & filler words
+    '规划', '计划', '計劃', '安排', '帮我', '幫我', '想', '想去', '要去', '去', '玩', '游', '遊', '旅游', '旅遊',
+    '旅行', '行程', '路线', '路線', '攻略', '自由行', '顺便', '順便', '顺路', '順路', '的', '了', '吧', '呢',
+    '吗', '嗎', '啊', '先', '后', '後', '再', '回', '从', '從', '到', '在', '只', '仅', '僅', '是', '目的地',
+    '明天', '今天', '后天', '次日', '当日', '当天', '往返', '不要', '排', '先不要排行程', '不要排行程',
+    '不能', '同日', '换城', '換城', '总共', '一共', '共', '坐地铁', '坐地鐵', '地铁', '地鐵', '附近', '吃什么',
+    '中国', '中國', '区', '區', '市', '省', '县', '縣', '镇', '鎮',
+    # Multilingual stopwords & country names
+    'china', 'chine', 'kitai', 'китай', 'китае', '中国旅行',
+    'plan', 'trip', 'travel', 'itinerary', 'visit', 'tour', 'hotel', 'hotels', 'resort',
+    'in', 'on', 'at', 'to', 'from', 'for', 'of', 'the', 'a', 'an', 'with', 'then', 'only',
+    'en', 'de', 'du', 'des', 'pour', 'avec', 'dans', 'par', 'et', 'ou', 'a', 'y', 'con', 'para', 'el', 'la',
+    'und', 'oder', 'mit', 'nach', 'von', 'fur', 'für', 'im', 'am', 'zu',
+    'и', 'в', 'на', 'из', 'до', 'по', 'с', 'или', 'для', 'потом', 'затем',
+    'で', 'と', 'から', 'まで', 'へ', 'に', 'の', 'を', 'や', '旅行', '観光',
+    '에서', '으로', '로', '에', '이랑', '랑', '하고', '과', '와', '여행', '일정',
+})
+
+
+@dataclass(frozen=True)
+class GeoAnchor:
+    label: str
+    city_key: str
+    adcode: str | None = None
+    kind: str = 'place'
+    tokens: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class GeoResolutionResult:
+    state: GeoResolutionState
+    locale: str
+    ordered_parent_keys: tuple[str, ...] = ()
+    anchors: tuple[str, ...] = ()
+    anchor_records: tuple[GeoAnchor, ...] = ()
+    duration_days: int | None = None
+    choices: tuple[str, ...] = ()
+    formal_writes: int = 0
+    order: GeoOrderKind = 'unspecified'
+    required_adcodes: tuple[str, ...] = ()
+    excluded: tuple[str, ...] = ()
+    excluded_places: tuple[str, ...] = ()
+    transfer_only: tuple[str, ...] = ()
+    protected: tuple[str, ...] = ()
+    recognized: tuple[str, ...] = ()
+    missing: tuple[str, ...] = ()
+    separate_visits: bool = False
+    cross_boundary_review: bool = False
+    advisory: str | None = None
+    clarification_prompt: str | None = None
+    display_summary: str = ''
+    catalog_version: str = ''
+
+    def user_visible_texts(self) -> tuple[str, ...]:
+        """Return every user-visible string for zero-bare-code (`CN_XXXXXX`) auditing."""
+        items: list[str] = [self.display_summary]
+        if self.clarification_prompt:
+            items.append(self.clarification_prompt)
+        items.extend(self.choices)
+        items.extend(self.anchors)
+        items.extend(self.protected)
+        items.extend(self.excluded_places)
+        return tuple(s for s in items if s)
+
+
+@dataclass(frozen=True)
+class _SpanHit:
+    start: int
+    end: int
+    kind: Literal['city', 'route', 'sub_anchor', 'hub', 'protected_street', 'hotel_brand', 'homonym', 'macro_region', 'province']
+    surface: str
+    city_keys: tuple[str, ...] = ()
+    anchors: tuple[GeoAnchor, ...] = ()
+    adcodes: tuple[str, ...] = ()
+    choices: tuple[str, ...] = ()
+    forbid_city_keys: tuple[str, ...] = ()
+    role: Literal['positive', 'excluded', 'transfer_only'] = 'positive'
+    explicit_first: bool = False
+
+
+class MultiCityGeoResolver:
+    """Deterministic GB/T 2260 + 8-language multi-city & anchor resolution state machine."""
+
+    def __init__(self, catalog: Mapping[str, Any] | None = None) -> None:
+        self._catalog: Mapping[str, Any] = catalog if catalog is not None else get_geo_catalog()
+        self._catalog_version: str = str(self._catalog.get('catalog_version') or 'gbt2260.v1')
+        self._build_match_tables()
+
+    @property
+    def catalog(self) -> Mapping[str, Any]:
+        return self._catalog
+
+    @property
+    def catalog_version(self) -> str:
+        return self._catalog_version
+
+    def _build_match_tables(self) -> None:
+        # 1. Protected transit routes (sorted longest-first)
+        self._transit_routes: tuple[str, ...] = tuple(
+            sorted(self._catalog['protected_transit_routes'], key=lambda s: (-len(s), s))
+        )
+        # 2. Protected hotel brands (sorted longest-first)
+        self._hotel_brands: tuple[dict[str, Any], ...] = tuple(
+            sorted(self._catalog['protected_hotel_brands'], key=lambda d: (-len(d['brand']), d['brand']))
+        )
+        # 3. Protected streets (sorted longest-first)
+        self._protected_streets: tuple[dict[str, Any], ...] = tuple(
+            sorted(self._catalog['protected_streets'], key=lambda d: (-len(d['span']), d['span']))
+        )
+        # 4. Compound route aliases (sorted longest-first)
+        self._route_aliases: tuple[dict[str, Any], ...] = tuple(
+            sorted(self._catalog['route_aliases'], key=lambda d: (-len(d['alias']), d['alias']))
+        )
+        # 5. Sub-anchors (expanded alias -> record, sorted longest-first)
+        sub_pairs: list[tuple[str, str, dict[str, Any]]] = []
+        for rec in self._catalog['sub_anchors']:
+            for raw_alias in rec['aliases']:
+                folded = normalize_alias_key(raw_alias)
+                if folded:
+                    sub_pairs.append((raw_alias, folded, rec))
+        sub_pairs.sort(key=lambda t: (-len(t[1]), -len(t[0]), t[0]))
+        self._sub_anchor_patterns: tuple[tuple[str, str, dict[str, Any]], ...] = tuple(sub_pairs)
+
+        # 6. Homonyms (expanded alias -> record, sorted longest-first)
+        hom_pairs: list[tuple[str, dict[str, Any]]] = []
+        for rec in self._catalog['homonyms']:
+            for raw_alias in rec['aliases']:
+                hom_pairs.append((raw_alias, rec))
+        hom_pairs.sort(key=lambda t: (-len(t[0]), t[0]))
+        self._homonym_patterns: tuple[tuple[str, dict[str, Any]], ...] = tuple(hom_pairs)
+
+        # 7. City aliases (sorted longest-first by folded key length)
+        city_pairs: list[tuple[str, str, int, bool]] = []
+        for norm_key, entries in self._catalog['alias_index'].items():
+            best = entries[0]
+            city_pairs.append((norm_key, best['city_key'], int(best['priority']), bool(best['require_word_boundary'])))
+        city_pairs.sort(key=lambda t: (-len(t[0]), t[2], t[1]))
+        self._city_aliases: tuple[tuple[str, str, int, bool], ...] = tuple(city_pairs)
+        self._city_alias_exact: dict[str, str] = {k: ck for k, ck, _, _ in city_pairs}
+
+        # Precompute ASCII city names for conservative fuzzy translation confirmation (`G41`)
+        ascii_targets: list[tuple[str, str]] = []
+        for norm_key, entries in self._catalog['alias_index'].items():
+            if norm_key.isascii() and len(norm_key) >= 4:
+                best = entries[0]
+                if int(best['priority']) <= 10:
+                    ascii_targets.append((norm_key, best['city_key']))
+        self._ascii_fuzzy_targets: tuple[tuple[str, str], ...] = tuple(ascii_targets)
+
+        # 8. Macro-regions + non-municipality provinces (sorted longest-first)
+        region_pairs: list[tuple[str, str, tuple[str, ...]]] = []
+        for rec in self._catalog['macro_regions']:
+            choices = tuple(rec['choices_zh'])
+            for raw_alias in rec['aliases']:
+                folded = normalize_alias_key(raw_alias)
+                if folded:
+                    region_pairs.append((raw_alias, folded, choices))
+        for prov in self._catalog['provinces'].values():
+            if prov.get('is_municipality_or_sar'):
+                continue
+            choices = tuple(prov.get('narrow_choices_zh') or ())
+            if not choices:
+                continue
+            for raw_alias in (prov['official_zh'], prov['short_zh'], prov['en']):
+                folded = normalize_alias_key(raw_alias)
+                if folded:
+                    region_pairs.append((raw_alias, folded, choices))
+        region_pairs.sort(key=lambda t: (-len(t[1]), -len(t[0]), t[0]))
+        self._region_patterns: tuple[tuple[str, str, tuple[str, ...]], ...] = tuple(region_pairs)
+
+    @staticmethod
+    def _phonetic_fold_ascii(token: str) -> str:
+        s = token.lower()
+        s = s.replace('kw', 'gu').replace('gw', 'gu').replace('zh', 'j').replace('ch', 'q').replace('ts', 'c')
+        return s
+
+    def _fuzzy_match_single_city(self, token: str) -> str | None:
+        key = normalize_alias_key(token)
+        if len(key) < 4 or not key.isascii():
+            return None
+        key_ph = self._phonetic_fold_ascii(key)
+        scores_by_city: dict[str, float] = {}
+        for target_key, city_key in self._ascii_fuzzy_targets:
+            raw_ratio = SequenceMatcher(None, key, target_key).ratio()
+            ph_ratio = SequenceMatcher(None, key_ph, self._phonetic_fold_ascii(target_key)).ratio()
+            score = max(raw_ratio, 0.5 * raw_ratio + 0.5 * ph_ratio)
+            prev = scores_by_city.get(city_key, 0.0)
+            if score > prev:
+                scores_by_city[city_key] = score
+        if not scores_by_city:
+            return None
+        ranked = sorted(scores_by_city.items(), key=lambda kv: (-kv[1], kv[0]))
+        best_ck, best_score = ranked[0]
+        second_score = ranked[1][1] if len(ranked) > 1 else 0.0
+        if best_score >= 0.75 and (best_score - second_score) >= 0.08:
+            return best_ck
+        return None
+
+    def _localize_city(self, city_key: str, locale: str) -> str:
+        return catalog_localized_city_name(city_key, locale, catalog=self._catalog)
+
+    def _build_clarification(self, state: GeoResolutionState, locale: str, choices: Sequence[str], recognized: Sequence[str], missing: Sequence[str]) -> str:
+        norm = _norm_locale(locale)
+        if state == 'disambiguate_homonym':
+            opts = ' / '.join(choices)
+            return f'有多个同名地点，请问您想去哪一个：{opts}？' if norm == 'zh' else f'Multiple matching places exist. Which one do you mean: {opts}?'
+        if state == 'narrow_region':
+            opts = ' / '.join(choices)
+            return f'该区域范围较大，建议先选择具体城市组合：{opts}，或直接告诉我您想去的城市。' if norm == 'zh' else f'This region covers multiple cities. Choose a city pair such as {opts}, or name your preferred cities.'
+        if state == 'compare':
+            opts = ' / '.join(choices)
+            return f'当前为并列对比模式（{opts}），暂未生成行程；确认目标城市后再为您规划。' if norm == 'zh' else f'Comparing {opts} side by side without scheduling yet.'
+        if state == 'confirm_single_translation':
+            target = choices[0] if choices else _FALLBACK_DEST_LABELS[norm]
+            return f'您指的是「{target}」吗？请确认后再开始规划。' if norm == 'zh' else f'Did you mean {target}? Please confirm before planning.'
+        if state == 'partial':
+            rec_names = ', '.join(self._localize_city(ck, norm) for ck in recognized)
+            miss_str = ', '.join(missing)
+            return f'已识别目的地：{rec_names}；尚未确认：{miss_str}，请核对或补充该地名。' if norm == 'zh' else f'Recognized: {rec_names}. Could not verify: {miss_str}. Please confirm the unrecognized destination.'
+        if state == 'clarify_duration':
+            rec_names = '、'.join(self._localize_city(ck, norm) for ck in recognized)
+            return f'{rec_names}的各城天数与总天数/不跨城切换约束存在冲突，请确认您希望如何调整天数。' if norm == 'zh' else f'The requested per-city days conflict with total duration constraints for {rec_names}. Please clarify the day split.'
+        if state == 'evidence_conflict':
+            return '该地点的行政归属与独立位置证据存在冲突，需人工核实后再规划。' if norm == 'zh' else 'Conflicting administrative and location evidence detected; verification required.'
+        if state == 'route_only':
+            return '当前仅识别到交通线路查询，未指定行程目的地城市。' if norm == 'zh' else 'Detected a transit route query without a trip destination city.'
+        if state == 'place_context':
+            return '检测到同名街区/地点上下文，请补充所在城市后再规划。' if norm == 'zh' else 'Please specify which city this street or place is in.'
+        return '尚未能确认您想去的中国城市，请补充具体城市名。' if norm == 'zh' else 'Could not confirm the destination city. Please specify the city name.'
+
+    def resolve(
+        self,
+        text: str,
+        *,
+        locale: str = 'zh',
+        evidence_fixture: Mapping[str, Any] | None = None,
+    ) -> GeoResolutionResult:
+        """Resolve free-form 8-locale traveler destination text into a closed geo state."""
+        norm_loc = _norm_locale(locale)
+        raw_text = str(text or '')
+        nfkc = unicodedata.normalize('NFKC', raw_text).strip()
+
+        # ------------------------------------------------------------------
+        # Stage 0: Authoritative Evidence / Admin-Snapshot Fixture Gate
+        # ------------------------------------------------------------------
+        fixture_verified_parent: str | None = None
+        fixture_advisory: str | None = None
+        if evidence_fixture:
+            # G58: explicit invalid / non-existent adcode in GB/T 2260 snapshot
+            if evidence_fixture.get('exists_in_admin_snapshot') is False:
+                return GeoResolutionResult(
+                    state='unresolved',
+                    locale=norm_loc,
+                    formal_writes=0,
+                    clarification_prompt=self._build_clarification('unresolved', norm_loc, (), (), ()),
+                    catalog_version=self._catalog_version,
+                )
+            fx_adcode = evidence_fixture.get('adcode')
+            if isinstance(fx_adcode, str) and fx_adcode:
+                if not is_known_admin_adcode(fx_adcode, catalog=self._catalog):
+                    return GeoResolutionResult(
+                        state='unresolved',
+                        locale=norm_loc,
+                        formal_writes=0,
+                        clarification_prompt=self._build_clarification('unresolved', norm_loc, (), (), ()),
+                        catalog_version=self._catalog_version,
+                    )
+                # G57: strong independent evidence contradiction under matching CRS
+                indep_city = evidence_fixture.get('independent_verified_city')
+                if isinstance(indep_city, str) and evidence_fixture.get('matching_crs', True):
+                    derived_ck = (
+                        f'CN_{fx_adcode[:2]}0000'
+                        if fx_adcode[:2] in ('11', '12', '31', '50', '81', '82')
+                        else (f'CN_{fx_adcode}' if fx_adcode[2:4] == '90' and fx_adcode[4:] != '00' else f'CN_{fx_adcode[:4]}00')
+                    )
+                    if derived_ck != indep_city:
+                        return GeoResolutionResult(
+                            state='evidence_conflict',
+                            locale=norm_loc,
+                            formal_writes=0,
+                            clarification_prompt=self._build_clarification('evidence_conflict', norm_loc, (), (), ()),
+                            catalog_version=self._catalog_version,
+                        )
+            # G41: unverified single translation candidate
+            if evidence_fixture.get('verified_alias') is False:
+                trans_cands = evidence_fixture.get('translation_candidates') or ()
+                if isinstance(trans_cands, Sequence) and len(trans_cands) == 1:
+                    cand_ck = str(trans_cands[0])
+                    cand_label = self._localize_city(cand_ck, norm_loc)
+                    return GeoResolutionResult(
+                        state='confirm_single_translation',
+                        locale=norm_loc,
+                        choices=(cand_label,),
+                        formal_writes=0,
+                        clarification_prompt=self._build_clarification(
+                            'confirm_single_translation', norm_loc, (cand_label,), (), ()
+                        ),
+                        catalog_version=self._catalog_version,
+                    )
+            # G56: verified administrative parent overrides coarse other_core_box warning
+            vp = evidence_fixture.get('verified_parent')
+            if isinstance(vp, str) and vp in self._catalog['cities'] and evidence_fixture.get('matching_crs', True):
+                fixture_verified_parent = vp
+                if evidence_fixture.get('other_core_box'):
+                    fixture_advisory = 'other_core_box_overridden_by_verified_admin_parent'
+
+        if not nfkc:
+            return GeoResolutionResult(
+                state='unresolved',
+                locale=norm_loc,
+                formal_writes=0,
+                clarification_prompt=self._build_clarification('unresolved', norm_loc, (), (), ()),
+                catalog_version=self._catalog_version,
+            )
+
+        # Build parallel diacritic-folded lower string with exact mapping back to `nfkc` offsets.
+        # - Strips inter-letter apostrophes (`Xi'an` -> `xian`, `Lu'an` -> `luan`)
+        # - Normalizes inter-letter hyphens (`Shangri-La` -> `shangri la`)
+        folded_chars: list[str] = []
+        orig_index_map: list[int] = []
+        n_len = len(nfkc)
+        for idx, ch in enumerate(nfkc):
+            if ch in ("'", '’', '`') and idx > 0 and idx + 1 < n_len and nfkc[idx - 1].isalpha() and nfkc[idx + 1].isalpha():
+                continue
+            if ch in ('-', '_') and idx > 0 and idx + 1 < n_len and nfkc[idx - 1].isalnum() and nfkc[idx + 1].isalnum():
+                folded_chars.append(' ')
+                orig_index_map.append(idx)
+                continue
+            stripped = _strip_diacritics(ch).casefold()
+            if not stripped:
+                continue
+            for sc in stripped:
+                folded_chars.append(sc)
+                orig_index_map.append(idx)
+        folded = ''.join(folded_chars)
+
+        def _orig_span(f_start: int, f_end: int) -> tuple[int, int]:
+            if f_start >= len(orig_index_map) or f_end <= 0:
+                return f_start, f_end
+            o_start = orig_index_map[f_start]
+            o_end = orig_index_map[min(f_end - 1, len(orig_index_map) - 1)] + 1
+            return o_start, o_end
+
+        # ------------------------------------------------------------------
+        # Stage 2: Duration extraction & clause role detection
+        # ------------------------------------------------------------------
+        duration_days, duration_spans, explicit_total_days, no_same_day_switch = _extract_durations(nfkc)
+
+        # Compute transfer-only spans (`只在广州转机`)
+        transfer_spans: list[tuple[int, int]] = [
+            (m.start(), m.end()) for m in _TRANSFER_ONLY_CLAUSE_RE.finditer(nfkc)
+        ]
+
+        # Compute negation spans (`不去佛山`, `别去南京路`)
+        negation_spans: list[tuple[int, int]] = []
+        for nm in _NEGATION_PREFIX_RE.finditer(nfkc):
+            seg_start = nm.start()
+            # Negation runs until next clause punctuation or end of text
+            tail_m = re.search(r'[，。,;；!\n]', nfkc[nm.end():])
+            seg_end = nm.end() + tail_m.start() if tail_m else len(nfkc)
+            negation_spans.append((seg_start, seg_end))
+
+        def _role_for_span(o_start: int, o_end: int) -> Literal['positive', 'excluded', 'transfer_only']:
+            for s, e in negation_spans:
+                if o_start >= s and o_end <= e:
+                    return 'excluded'
+            for s, e in transfer_spans:
+                if o_start >= s and o_end <= e:
+                    return 'transfer_only'
+            return 'positive'
+
+        def _has_explicit_first_prefix(o_start: int) -> bool:
+            prefix = nfkc[max(0, o_start - 4):o_start]
+            return bool(re.search(r'(?:先去|先到|首先去|先玩|先逛)$', prefix))
+
+        # Occupancy mask over `folded` indices so longest protected spans prevent substring pollution
+        masked = [False] * len(folded)
+
+        def _is_masked(s: int, e: int) -> bool:
+            return any(masked[i] for i in range(max(0, s), min(len(masked), e)))
+
+        def _mark_masked(s: int, e: int) -> None:
+            for i in range(max(0, s), min(len(masked), e)):
+                masked[i] = True
+
+        hits: list[_SpanHit] = []
+        protected_transit_hits: list[str] = []
+        protected_street_hits: list[tuple[int, int, str, Literal['positive', 'excluded', 'transfer_only']]] = []
+        hotel_brand_hits: list[tuple[int, int, str, tuple[str, ...]]] = []
+
+        # ------------------------------------------------------------------
+        # Stage 3: Longest-Match Protected Spans
+        # ------------------------------------------------------------------
+        # 3a. Protected transit routes (`广佛线`)
+        for route_name in self._transit_routes:
+            rn_fold = _strip_diacritics(route_name).casefold()
+            pos = 0
+            while True:
+                idx = folded.find(rn_fold, pos)
+                if idx < 0:
+                    break
+                end = idx + len(rn_fold)
+                pos = idx + 1
+                if _is_masked(idx, end):
+                    continue
+                _mark_masked(idx, end)
+                o_s, o_e = _orig_span(idx, end)
+                protected_transit_hits.append(nfkc[o_s:o_e])
+
+        # 3b. Protected hotel brands (`Shangri-La Hotel` -> forbid Yunnan Diqing `CN_533400`)
+        for hb in self._hotel_brands:
+            brand = str(hb['brand'])
+            b_fold = normalize_alias_key(brand)
+            forbid = tuple(hb.get('forbid_city_keys') or ())
+            pos = 0
+            while True:
+                idx = folded.find(b_fold, pos)
+                if idx < 0:
+                    break
+                end = idx + len(b_fold)
+                pos = idx + 1
+                if _is_masked(idx, end):
+                    continue
+                if b_fold.isascii() and not _has_latin_boundary(folded, idx, end):
+                    continue
+                _mark_masked(idx, end)
+                o_s, o_e = _orig_span(idx, end)
+                hotel_brand_hits.append((o_s, o_e, nfkc[o_s:o_e], forbid))
+
+        # 3c. Protected streets (`北京路步行街`, `北京路`, `南京路步行街`, `南京路`, etc.)
+        for ps in self._protected_streets:
+            sp = str(ps['span'])
+            sp_fold = _strip_diacritics(sp).casefold()
+            pos = 0
+            while True:
+                idx = folded.find(sp_fold, pos)
+                if idx < 0:
+                    break
+                end = idx + len(sp_fold)
+                pos = idx + 1
+                if _is_masked(idx, end):
+                    continue
+                _mark_masked(idx, end)
+                o_s, o_e = _orig_span(idx, end)
+                role = _role_for_span(o_s, o_e)
+                protected_street_hits.append((o_s, o_e, nfkc[o_s:o_e], role))
+
+        # ------------------------------------------------------------------
+        # Stage 4: Compound Route Abbreviations (`广佛`, `大丽香`, `苏杭`, `成渝`, ...)
+        # ------------------------------------------------------------------
+        used_route_alias = False
+        for ra in self._route_aliases:
+            alias_str = str(ra['alias'])
+            ra_fold = _strip_diacritics(alias_str).casefold()
+            pos = 0
+            while True:
+                idx = folded.find(ra_fold, pos)
+                if idx < 0:
+                    break
+                end = idx + len(ra_fold)
+                pos = idx + 1
+                if _is_masked(idx, end):
+                    continue
+                _mark_masked(idx, end)
+                o_s, o_e = _orig_span(idx, end)
+                role = _role_for_span(o_s, o_e)
+                route_cks = tuple(ra['city_keys'])
+                route_anchors = tuple(
+                    GeoAnchor(label=a, city_key=route_cks[-1], kind='route_anchor')
+                    for a in (ra.get('anchors') or ())
+                )
+                hits.append(
+                    _SpanHit(
+                        start=o_s,
+                        end=o_e,
+                        kind='route',
+                        surface=nfkc[o_s:o_e],
+                        city_keys=route_cks,
+                        anchors=route_anchors,
+                        role=role,
+                    )
+                )
+                if role == 'positive':
+                    used_route_alias = True
+
+        # ------------------------------------------------------------------
+        # Stage 5: Sub-Anchors & Districts (longest match before bare cities!)
+        # ------------------------------------------------------------------
+        for raw_alias, a_fold, rec in self._sub_anchor_patterns:
+            pos = 0
+            while True:
+                idx = folded.find(a_fold, pos)
+                if idx < 0:
+                    break
+                end = idx + len(a_fold)
+                pos = idx + 1
+                if _is_masked(idx, end):
+                    continue
+                if a_fold.isascii() and not _has_latin_boundary(folded, idx, end):
+                    continue
+                _mark_masked(idx, end)
+                o_s, o_e = _orig_span(idx, end)
+                role = _role_for_span(o_s, o_e)
+                ck = str(rec['city_key'])
+                adcode = str(rec['adcode']) if rec.get('adcode') else None
+                anchor_label = str(rec['anchor'])
+                hits.append(
+                    _SpanHit(
+                        start=o_s,
+                        end=o_e,
+                        kind='hub' if rec.get('kind') == 'hub' else 'sub_anchor',
+                        surface=nfkc[o_s:o_e],
+                        city_keys=(ck,),
+                        anchors=(GeoAnchor(label=anchor_label, city_key=ck, adcode=adcode, kind=str(rec.get('kind') or 'sub_anchor')),),
+                        adcodes=(adcode,) if adcode and rec.get('kind') in ('district', 'county', 'sub_district') else (),
+                        role=role,
+                        explicit_first=_has_explicit_first_prefix(o_s),
+                    )
+                )
+
+        # ------------------------------------------------------------------
+        # Stage 6: Homonymous Districts/Landmarks (`西湖区`/`西湖`, `长安区`/`长安`)
+        # ------------------------------------------------------------------
+        homonym_hits: list[tuple[int, int, str, dict[str, Any]]] = []
+        for raw_h, rec in self._homonym_patterns:
+            h_fold = _strip_diacritics(raw_h).casefold()
+            pos = 0
+            while True:
+                idx = folded.find(h_fold, pos)
+                if idx < 0:
+                    break
+                end = idx + len(h_fold)
+                pos = idx + 1
+                if _is_masked(idx, end):
+                    continue
+                _mark_masked(idx, end)
+                o_s, o_e = _orig_span(idx, end)
+                homonym_hits.append((o_s, o_e, nfkc[o_s:o_e], rec))
+
+        # ------------------------------------------------------------------
+        # Stage 7: 8-Locale City Aliases (including Korean particle stripping)
+        # ------------------------------------------------------------------
+        # 7a. Direct scan over folded text (longest alias first)
+        for alias_key, ck, _prio, req_wb in self._city_aliases:
+            pos = 0
+            while True:
+                idx = folded.find(alias_key, pos)
+                if idx < 0:
+                    break
+                end = idx + len(alias_key)
+                pos = idx + 1
+                if _is_masked(idx, end):
+                    continue
+                if req_wb and not _has_latin_boundary(folded, idx, end):
+                    continue
+                # For Cyrillic, ensure left/right boundaries are not mid-word
+                if not alias_key.isascii() and any('\u0400' <= c <= '\u04ff' for c in alias_key):
+                    if (idx > 0 and '\u0400' <= folded[idx - 1] <= '\u04ff') or (
+                        end < len(folded) and '\u0400' <= folded[end] <= '\u04ff'
+                    ):
+                        continue
+                _mark_masked(idx, end)
+                # For Korean tokens, also mask attached trailing particle (`베이징이랑`) so residue scan stays clean
+                if any('\uac00' <= c <= '\ud7a3' for c in alias_key):
+                    tail_m = re.match(r'(?:이랑|랑|하고|에서|으로|까지|부터|과|와|로|에|은|는|이|가|을|를|도)', folded[end:])
+                    if tail_m is not None:
+                        _mark_masked(end, end + tail_m.end())
+                o_s, o_e = _orig_span(idx, end)
+                role = _role_for_span(o_s, o_e)
+                hits.append(
+                    _SpanHit(
+                        start=o_s,
+                        end=o_e,
+                        kind='city',
+                        surface=nfkc[o_s:o_e],
+                        city_keys=(ck,),
+                        role=role,
+                        explicit_first=_has_explicit_first_prefix(o_s),
+                    )
+                )
+
+        # ------------------------------------------------------------------
+        # Stage 8: Macro-Regions & Provinces (only matched on unmasked spans)
+        # ------------------------------------------------------------------
+        region_hits: list[tuple[int, int, str, tuple[str, ...]]] = []
+        for raw_r, r_fold, choices_zh in self._region_patterns:
+            pos = 0
+            while True:
+                idx = folded.find(r_fold, pos)
+                if idx < 0:
+                    break
+                end = idx + len(r_fold)
+                pos = idx + 1
+                if _is_masked(idx, end):
+                    continue
+                if r_fold.isascii() and not _has_latin_boundary(folded, idx, end):
+                    continue
+                _mark_masked(idx, end)
+                o_s, o_e = _orig_span(idx, end)
+                region_hits.append((o_s, o_e, nfkc[o_s:o_e], choices_zh))
+
+        # Sort hits left-to-right
+        hits.sort(key=lambda h: (h.start, h.end))
+
+        # ------------------------------------------------------------------
+        # Stage 9: Resolve Homonyms if Parent City Already Present
+        # ------------------------------------------------------------------
+        positive_city_set = {
+            ck for h in hits if h.role == 'positive' for ck in h.city_keys
+        }
+        unresolved_homonyms: list[tuple[str, tuple[str, ...]]] = []
+        for o_s, o_e, surf, hrec in homonym_hits:
+            role = _role_for_span(o_s, o_e)
+            matched_parent = [
+                cand for cand in hrec['candidates'] if cand['city_key'] in positive_city_set
+            ]
+            if len(matched_parent) == 1:
+                c = matched_parent[0]
+                hits.append(
+                    _SpanHit(
+                        start=o_s,
+                        end=o_e,
+                        kind='sub_anchor',
+                        surface=surf,
+                        city_keys=(c['city_key'],),
+                        anchors=(GeoAnchor(label=surf, city_key=c['city_key'], adcode=c['adcode'], kind='district'),),
+                        adcodes=(c['adcode'],),
+                        role=role,
+                    )
+                )
+            elif role == 'positive':
+                c_labels = tuple(
+                    (c['label_zh'] if norm_loc == 'zh' else c.get('label_en', c['label_zh']))
+                    for c in hrec['candidates']
+                )
+                unresolved_homonyms.append((surf, c_labels))
+        hits.sort(key=lambda h: (h.start, h.end))
+
+        # ------------------------------------------------------------------
+        # Stage 10: Assemble Ordered Legs, Anchors, Exclusions & Transfer-Only
+        # ------------------------------------------------------------------
+        excluded_cities: list[str] = []
+        transfer_only_cities: list[str] = []
+        excluded_places: list[str] = []
+        positive_hits: list[_SpanHit] = []
+
+        for h in hits:
+            if h.role == 'excluded':
+                for ck in h.city_keys:
+                    if ck not in excluded_cities:
+                        excluded_cities.append(ck)
+            elif h.role == 'transfer_only':
+                for ck in h.city_keys:
+                    if ck not in transfer_only_cities:
+                        transfer_only_cities.append(ck)
+            else:
+                positive_hits.append(h)
+
+        # Attach protected streets (positive -> anchor if cities exist; excluded -> excluded_places)
+        positive_protected_streets: list[str] = []
+        for _s, _e, street_surf, role in protected_street_hits:
+            if role == 'excluded':
+                if street_surf not in excluded_places:
+                    excluded_places.append(street_surf)
+            elif role == 'positive':
+                if street_surf not in positive_protected_streets:
+                    positive_protected_streets.append(street_surf)
+
+        # Build ordered parent key sequence (collapse ONLY immediately adjacent duplicates,
+        # preserving return visits like Beijing -> Xi'an -> Beijing!).
+        ordered_keys: list[str] = []
+        anchors: list[str] = []
+        anchor_records: list[GeoAnchor] = []
+        required_adcodes: list[str] = []
+        explicit_first_city: str | None = None
+        distinct_scenic_sub_anchors_by_city: dict[str, set[str]] = {}
+
+        def _append_key(ck: str) -> None:
+            if not ordered_keys or ordered_keys[-1] != ck:
+                ordered_keys.append(ck)
+
+        # Attach protected streets in text order relative to positive hits
+        for street_surf in positive_protected_streets:
+            if positive_hits:
+                if street_surf not in anchors:
+                    anchors.append(street_surf)
+                    anchor_records.append(GeoAnchor(label=street_surf, city_key=positive_hits[0].city_keys[0], kind='street'))
+
+        # Attach protected hotel brands (`G48`: "Shangri-La Hotel Guangzhou")
+        for hb_s, hb_e, hb_surf, _forbid in hotel_brand_hits:
+            # Find adjacent positive city mention
+            adj_city: _SpanHit | None = None
+            for h in positive_hits:
+                if h.kind == 'city' and (0 <= h.start - hb_e <= 3 or 0 <= hb_s - h.end <= 3):
+                    adj_city = h
+                    break
+            if adj_city is not None:
+                full_start = min(hb_s, adj_city.start)
+                full_end = max(hb_e, adj_city.end)
+                hotel_phrase = nfkc[full_start:full_end].strip()
+                tokens = tuple(tok for tok in hotel_phrase.split() if tok)
+                if hotel_phrase not in anchors:
+                    anchors.append(hotel_phrase)
+                    anchor_records.append(
+                        GeoAnchor(
+                            label=hotel_phrase,
+                            city_key=adj_city.city_keys[0],
+                            kind='hotel_brand',
+                            tokens=tokens,
+                        )
+                    )
+
+        for h in positive_hits:
+            if h.explicit_first and h.city_keys:
+                explicit_first_city = h.city_keys[0]
+            for ck in h.city_keys:
+                _append_key(ck)
+            for a in h.anchors:
+                if a.label not in anchors:
+                    anchors.append(a.label)
+                    anchor_records.append(a)
+                if a.kind in ('scenic_town', 'scenic_spot', 'county', 'sub_district'):
+                    distinct_scenic_sub_anchors_by_city.setdefault(a.city_key, set()).add(a.label)
+            for ad in h.adcodes:
+                if ad not in required_adcodes:
+                    required_adcodes.append(ad)
+
+        # G56: if evidence_fixture supplied verified_parent and matched anchor belongs to it, ensure included
+        if fixture_verified_parent is not None and not ordered_keys:
+            ordered_keys.append(fixture_verified_parent)
+
+        # G50: explicit-first reordering (`计划广佛三日，先去顺德` -> `[CN_440600, CN_440100]`)
+        order_kind: GeoOrderKind = 'unspecified'
+        if used_route_alias and explicit_first_city is not None and explicit_first_city in ordered_keys:
+            # Move explicit_first_city to front and drop trailing duplicate caused by `先去顺德` after `广佛`
+            reordered = [explicit_first_city] + [ck for ck in ordered_keys if ck != explicit_first_city]
+            ordered_keys = reordered
+            order_kind = 'explicit'
+        elif used_route_alias and len(ordered_keys) >= 2:
+            order_kind = 'suggested'
+        elif len(ordered_keys) >= 2 and _EXPLICIT_ORDER_RE.search(nfkc):
+            order_kind = 'explicit'
+
+        # ------------------------------------------------------------------
+        # Stage 11: Per-City Duration Contradiction Check (`G47`)
+        # ------------------------------------------------------------------
+        if len(ordered_keys) >= 2 and explicit_total_days is not None and len(duration_spans) >= 3:
+            # Map each positive city hit to its immediate following duration span (if before total duration)
+            total_m = _TOTAL_DURATION_RE.search(nfkc)
+            total_start = total_m.start() if total_m is not None else len(nfkc)
+            per_city_days: list[int] = []
+            for h in positive_hits:
+                if h.kind != 'city' or h.start >= total_start:
+                    continue
+                for ds, de, dval in duration_spans:
+                    if 0 <= ds - h.end <= 4 and de <= total_start:
+                        per_city_days.append(dval)
+                        break
+            if len(per_city_days) >= 2:
+                sum_leg_days = sum(per_city_days)
+                min_needed = sum_leg_days if no_same_day_switch else max(1, sum_leg_days - (len(per_city_days) - 1))
+                if min_needed > explicit_total_days:
+                    rec_keys = tuple(dict.fromkeys(ordered_keys))
+                    return GeoResolutionResult(
+                        state='clarify_duration',
+                        locale=norm_loc,
+                        ordered_parent_keys=(),
+                        anchors=(),
+                        duration_days=None,
+                        choices=(),
+                        formal_writes=0,
+                        recognized=rec_keys,
+                        clarification_prompt=self._build_clarification('clarify_duration', norm_loc, (), rec_keys, ()),
+                        catalog_version=self._catalog_version,
+                    )
+
+        # ------------------------------------------------------------------
+        # Stage 12: Unconsumed / Missing Coordinated Destination Detection (`G45`)
+        # ------------------------------------------------------------------
+        # Build unmasked positive residual text to detect unrecognized coordinated destinations
+        residual_chars = []
+        for idx, ch in enumerate(nfkc):
+            if _role_for_span(idx, idx + 1) != 'positive':
+                residual_chars.append(' ')
+                continue
+            # Check if this original char maps to any masked folded position
+            f_positions = [fi for fi, oi in enumerate(orig_index_map) if oi == idx]
+            if f_positions and all(masked[fi] for fi in f_positions):
+                residual_chars.append(' ')
+            else:
+                residual_chars.append(ch)
+        residual_text = ''.join(residual_chars)
+
+        # Strip duration spans from residual text
+        for pat in (_TOTAL_DURATION_RE, _NO_SAME_DAY_SWITCH_RE, _SAME_DAY_ROUNDTRIP_RE, *_DURATION_PATTERNS):
+            residual_text = pat.sub(' ', residual_text)
+
+        missing_tokens: list[str] = []
+        if ordered_keys:
+            # Only flag unconsumed tokens that sit in coordinated destination slots (adjacent to et/and/和/、/,)
+            segments = _COORD_SPLIT_RE.split(nfkc)
+            if len(segments) >= 2:
+                for seg in segments:
+                    seg_clean = seg.strip()
+                    if not seg_clean:
+                        continue
+                    seg_start = nfkc.find(seg_clean)
+                    if seg_start >= 0 and _role_for_span(seg_start, seg_start + len(seg_clean)) != 'positive':
+                        continue
+                    # Did this coordinated segment produce any hit or protected span?
+                    seg_end = seg_start + len(seg_clean)
+                    has_hit = any(
+                        not (h.end <= seg_start or h.start >= seg_end) for h in positive_hits
+                    ) or any(
+                        not (ps_e <= seg_start or ps_s >= seg_end) for ps_s, ps_e, _, _ in protected_street_hits
+                    )
+                    if has_hit:
+                        continue
+                    # Strip duration phrases & stopwords
+                    cleaned = seg_clean
+                    for pat in (_TOTAL_DURATION_RE, _NO_SAME_DAY_SWITCH_RE, _SAME_DAY_ROUNDTRIP_RE, *_DURATION_PATTERNS):
+                        cleaned = pat.sub(' ', cleaned)
+                    cleaned = re.sub(r'[，。,;；!?！？()（）\[\]"\'·•]', ' ', cleaned).strip()
+                    if not cleaned:
+                        continue
+                    words = [w for w in cleaned.split() if w and normalize_alias_key(w) not in _STOPWORD_PHRASES]
+                    if words:
+                        candidate_missing = ' '.join(words)
+                        # Must look like a proper place/destination token (not pure Chinese verb/activity phrase unless suffix 区/市/县/镇)
+                        if candidate_missing.isascii() or re.search(r'(?:市|区|县|镇|城|岛|山|村|ville|burg|town|city)$', candidate_missing, re.I):
+                            if candidate_missing not in missing_tokens:
+                                missing_tokens.append(candidate_missing)
+
+        if ordered_keys and missing_tokens:
+            rec_keys = tuple(dict.fromkeys(ordered_keys))
+            return GeoResolutionResult(
+                state='partial',
+                locale=norm_loc,
+                ordered_parent_keys=(),
+                anchors=(),
+                duration_days=duration_days,
+                choices=(),
+                formal_writes=0,
+                recognized=rec_keys,
+                missing=tuple(missing_tokens),
+                clarification_prompt=self._build_clarification(
+                    'partial', norm_loc, (), rec_keys, tuple(missing_tokens)
+                ),
+                catalog_version=self._catalog_version,
+            )
+
+        # ------------------------------------------------------------------
+        # Stage 13: Compare Mode (`G30`, `G55`)
+        # ------------------------------------------------------------------
+        if len(ordered_keys) >= 2 and _COMPARE_CONNECTOR_RE.search(nfkc):
+            unique_compare = tuple(dict.fromkeys(ordered_keys))
+            choice_labels = tuple(self._localize_city(ck, norm_loc) for ck in unique_compare)
+            return GeoResolutionResult(
+                state='compare',
+                locale=norm_loc,
+                ordered_parent_keys=(),
+                anchors=(),
+                duration_days=duration_days,
+                choices=choice_labels,
+                formal_writes=0,
+                clarification_prompt=self._build_clarification('compare', norm_loc, choice_labels, (), ()),
+                display_summary=' vs '.join(choice_labels),
+                catalog_version=self._catalog_version,
+            )
+
+        # ------------------------------------------------------------------
+        # Stage 14: Unresolved Homonyms (`G33`, `G34`, `G52`, `G53`)
+        # ------------------------------------------------------------------
+        if unresolved_homonyms and not ordered_keys:
+            _surf, hom_choices = unresolved_homonyms[0]
+            return GeoResolutionResult(
+                state='disambiguate_homonym',
+                locale=norm_loc,
+                ordered_parent_keys=(),
+                anchors=(),
+                duration_days=duration_days,
+                choices=hom_choices,
+                formal_writes=0,
+                clarification_prompt=self._build_clarification('disambiguate_homonym', norm_loc, hom_choices, (), ()),
+                catalog_version=self._catalog_version,
+            )
+
+        # ------------------------------------------------------------------
+        # Stage 15: Protected Route Only (`G43`) & Protected Place Context (`G44`)
+        # ------------------------------------------------------------------
+        if not ordered_keys and protected_transit_hits:
+            prot = tuple(dict.fromkeys(protected_transit_hits))
+            return GeoResolutionResult(
+                state='route_only',
+                locale=norm_loc,
+                ordered_parent_keys=(),
+                anchors=(),
+                duration_days=duration_days,
+                choices=(),
+                formal_writes=0,
+                protected=prot,
+                clarification_prompt=self._build_clarification('route_only', norm_loc, (), (), ()),
+                catalog_version=self._catalog_version,
+            )
+
+        if not ordered_keys and positive_protected_streets:
+            prot = tuple(dict.fromkeys(positive_protected_streets))
+            return GeoResolutionResult(
+                state='place_context',
+                locale=norm_loc,
+                ordered_parent_keys=(),
+                anchors=(),
+                duration_days=duration_days,
+                choices=(),
+                formal_writes=0,
+                protected=prot,
+                clarification_prompt=self._build_clarification('place_context', norm_loc, (), (), ()),
+                catalog_version=self._catalog_version,
+            )
+
+        # ------------------------------------------------------------------
+        # Stage 16: Macro-Regions & Provinces (`G35`–`G40`)
+        # ------------------------------------------------------------------
+        if not ordered_keys and region_hits:
+            _s, _e, _surf, reg_choices = region_hits[0]
+            return GeoResolutionResult(
+                state='narrow_region',
+                locale=norm_loc,
+                ordered_parent_keys=(),
+                anchors=(),
+                duration_days=duration_days,
+                choices=reg_choices,
+                formal_writes=0,
+                clarification_prompt=self._build_clarification('narrow_region', norm_loc, reg_choices, (), ()),
+                catalog_version=self._catalog_version,
+            )
+
+        # ------------------------------------------------------------------
+        # Stage 17: Single Unverified Translation Fuzzy Match (`G41`) or Unresolved (`G42`)
+        # ------------------------------------------------------------------
+        if not ordered_keys:
+            # Conservative Latin fuzzy fallback on single unconsumed token
+            clean_res = re.sub(r'[，。,;；!?！？()（）\[\]"\'·•]', ' ', residual_text).strip()
+            rem_tokens = [w for w in clean_res.split() if w and normalize_alias_key(w) not in _STOPWORD_PHRASES]
+            if len(rem_tokens) == 1 and rem_tokens[0].isascii():
+                fuzzy_ck = self._fuzzy_match_single_city(rem_tokens[0])
+                if fuzzy_ck is not None:
+                    label = self._localize_city(fuzzy_ck, norm_loc)
+                    return GeoResolutionResult(
+                        state='confirm_single_translation',
+                        locale=norm_loc,
+                        ordered_parent_keys=(),
+                        anchors=(),
+                        duration_days=duration_days,
+                        choices=(label,),
+                        formal_writes=0,
+                        clarification_prompt=self._build_clarification(
+                            'confirm_single_translation', norm_loc, (label,), (), ()
+                        ),
+                        catalog_version=self._catalog_version,
+                    )
+            return GeoResolutionResult(
+                state='unresolved',
+                locale=norm_loc,
+                ordered_parent_keys=(),
+                anchors=(),
+                duration_days=duration_days,
+                choices=(),
+                formal_writes=0,
+                clarification_prompt=self._build_clarification('unresolved', norm_loc, (), (), ()),
+                catalog_version=self._catalog_version,
+            )
+
+        # ------------------------------------------------------------------
+        # Stage 18: Resolved Single or Resolved Multi-Leg
+        # ------------------------------------------------------------------
+        final_keys = tuple(ordered_keys)
+        cross_boundary = len({_boundary_zone(ck) for ck in final_keys}) > 1
+        separate_visits = (
+            len(final_keys) == 1
+            and len(distinct_scenic_sub_anchors_by_city.get(final_keys[0], set())) >= 2
+        )
+        state: GeoResolutionState = 'resolved_multi_leg' if len(final_keys) >= 2 else 'resolved_single'
+        summary = ' → '.join(self._localize_city(ck, norm_loc) for ck in final_keys)
+
+        result = GeoResolutionResult(
+            state=state,
+            locale=norm_loc,
+            ordered_parent_keys=final_keys,
+            anchors=tuple(anchors),
+            anchor_records=tuple(anchor_records),
+            duration_days=duration_days,
+            choices=(),
+            formal_writes=0,
+            order=order_kind,
+            required_adcodes=tuple(required_adcodes),
+            excluded=tuple(excluded_cities),
+            excluded_places=tuple(excluded_places),
+            transfer_only=tuple(transfer_only_cities),
+            protected=tuple(dict.fromkeys(protected_transit_hits)),
+            separate_visits=separate_visits,
+            cross_boundary_review=cross_boundary,
+            advisory=fixture_advisory,
+            display_summary=summary,
+            catalog_version=self._catalog_version,
+        )
+        # Defense-in-depth: guarantee ZERO raw `CN_XXXXXX` leaks in any user-visible field!
+        for surface in result.user_visible_texts():
+            leaked = find_raw_city_codes(surface)
+            if leaked:
+                raise AssertionError(f'Bare internal city code leaked into GeoResolutionResult surface: {leaked}')
+        return result
+
+
+_DEFAULT_RESOLVER: MultiCityGeoResolver | None = None
+
+
+def get_geo_resolver() -> MultiCityGeoResolver:
+    global _DEFAULT_RESOLVER
+    if _DEFAULT_RESOLVER is None:
+        _DEFAULT_RESOLVER = MultiCityGeoResolver()
+    return _DEFAULT_RESOLVER
+
+
+def resolve_geo_intent(
+    text: str,
+    *,
+    locale: str = 'zh',
+    evidence_fixture: Mapping[str, Any] | None = None,
+) -> GeoResolutionResult:
+    """Resolve an 8-locale traveler destination query via the singleton GB/T 2260 state machine."""
+    return get_geo_resolver().resolve(text, locale=locale, evidence_fixture=evidence_fixture)

@@ -49,6 +49,23 @@ import unicodedata
 from typing import Any, Literal, Mapping, Sequence
 from urllib.parse import parse_qsl, unquote_plus, urlparse
 
+from cj_api.lio_v4_geo_resolver import (
+    GEO_CATALOG_PATH,
+    GeoAnchor,
+    GeoOrderKind,
+    GeoResolutionResult,
+    GeoResolutionState,
+    MultiCityGeoResolver,
+    RAW_CITY_CODE_RE,
+    catalog_city_center,
+    catalog_localized_city_name,
+    find_raw_city_codes,
+    get_geo_catalog,
+    get_geo_resolver,
+    is_known_admin_adcode,
+    resolve_geo_intent,
+)
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PLACES_DIR = REPO_ROOT / 'knowledge' / 'places'
 CITY_BOXES_PATH = PLACES_DIR / 'city-boxes.amap.json'
@@ -222,10 +239,38 @@ _CITY_ADMIN_LIST: tuple[CityAdminMeta, ...] = (
     ),
 )
 
-CITY_META_BY_SLUG: Mapping[str, CityAdminMeta] = {m.slug: m for m in _CITY_ADMIN_LIST}
-CITY_META_BY_KEY: Mapping[str, CityAdminMeta] = {m.city_key: m for m in _CITY_ADMIN_LIST}
+def _build_full_city_meta_tables() -> tuple[dict[str, CityAdminMeta], dict[str, CityAdminMeta]]:
+    by_slug: dict[str, CityAdminMeta] = {m.slug: m for m in _CITY_ADMIN_LIST}
+    by_key: dict[str, CityAdminMeta] = {m.city_key: m for m in _CITY_ADMIN_LIST}
+    try:
+        cat = get_geo_catalog()
+    except FileNotFoundError:
+        return by_slug, by_key
+    for ck, rec in cat['cities'].items():
+        if ck in by_key:
+            continue
+        slug = str(rec['slug'])
+        adcode = str(rec['adcode'])
+        prov_adcode = str(rec['province_adcode'])
+        names = dict(rec.get('names') or {})
+        meta = CityAdminMeta(
+            slug=slug,
+            city_key=ck,
+            city_adcode=adcode,
+            province_adcode=prov_adcode,
+            names=names,
+            bbox=None,
+            core_bbox=None,
+        )
+        by_key[ck] = meta
+        by_slug.setdefault(slug, meta)
+    return by_slug, by_key
 
-# Complete GB/T 2260 district adcode table covering every district_zh in the 14 Tier 1 city packs.
+
+CITY_META_BY_SLUG, CITY_META_BY_KEY = _build_full_city_meta_tables()
+
+# Complete GB/T 2260 district adcode table covering every district_zh in the 14 Tier 1 city packs
+# plus Foshan and key nationwide sub-destinations.
 DISTRICT_ADCODES: Mapping[str, Mapping[str, str]] = {
     'beijing': {
         '东城区': '110101', '西城区': '110102', '朝阳区': '110105', '丰台区': '110106',
@@ -300,6 +345,9 @@ DISTRICT_ADCODES: Mapping[str, Mapping[str, str]] = {
         '未央区': '610112', '雁塔区': '610113', '阎良区': '610114', '临潼区': '610115',
         '长安区': '610116', '高陵区': '610117', '鄠邑区': '610118',
     },
+    'foshan': {
+        '禅城区': '440604', '南海区': '440605', '顺德区': '440606', '三水区': '440607', '高明区': '440608',
+    },
 }
 
 
@@ -331,6 +379,8 @@ def derive_admin_parent_chain(adcode: str) -> tuple[str, tuple[str, ...]]:
         raise ValueError(f'invalid PRC province prefix in adcode: {adcode!r}')
     province_code = f'{prov_prefix}0000'
     if prov_prefix in MUNICIPALITY_PROVINCE_PREFIXES:
+        if not is_known_admin_adcode(adcode):
+            raise ValueError(f'adcode not present in GB/T 2260 administrative snapshot: {adcode!r}')
         city_code = province_code
         chain = ['CN', f'CN_{city_code}']
         if adcode != city_code:
@@ -339,6 +389,9 @@ def derive_admin_parent_chain(adcode: str) -> tuple[str, tuple[str, ...]]:
     # Non-municipality adcodes MUST specify a city/prefecture (XXYYZZ with YY != '00')
     if adcode[2:4] == '00':
         raise ValueError(f'province-level or malformed non-municipality adcode rejected: {adcode!r}')
+    # Verify authoritative GB/T 2260 administrative snapshot membership (rejects bogus e.g. '449999')
+    if not is_known_admin_adcode(adcode):
+        raise ValueError(f'adcode not present in GB/T 2260 administrative snapshot: {adcode!r}')
     # Provincial-administered county-level city (XX90ZZ) keeps its own 6-digit city key
     if adcode[2:4] == '90' and adcode[4:] != '00':
         city_code = adcode
@@ -1175,6 +1228,8 @@ class PlanProjectionRequest:
     supplier_stream_broken: bool = False
     provider_error_day: int | None = None
     locale: str = 'zh'
+    declared_gap_days: Mapping[int, Literal['rest', 'transfer']] = field(default_factory=dict)
+    allow_fragment: bool = False
 
 
 @dataclass(frozen=True)
@@ -1214,6 +1269,40 @@ class VerifiedPlanRender:
             json.dumps(self.offline_card, ensure_ascii=False, sort_keys=True),
             json.dumps(self.compare_panels, ensure_ascii=False, sort_keys=True),
         )
+
+    def user_visible_text_surfaces(self) -> tuple[str, ...]:
+        """Return every user-visible display string (excluding machine ID metadata) for bare-code auditing."""
+        surfaces: list[str] = [self.title, self.body_markdown]
+        for card in (self.share_card, self.offline_card):
+            if isinstance(card.get('title'), str):
+                surfaces.append(card['title'])
+            for st in card.get('stops') or ():
+                if isinstance(st, Mapping):
+                    for fld in ('name', 'name_zh', 'name_local', 'address_zh', 'district_zh'):
+                        val = st.get(fld)
+                        if isinstance(val, str) and val:
+                            surfaces.append(val)
+        for m in self.map_markers:
+            val = m.get('name')
+            if isinstance(val, str) and val:
+                surfaces.append(val)
+        for a in self.alternatives:
+            val = a.get('name')
+            if isinstance(val, str) and val:
+                surfaces.append(val)
+        for panel in self.compare_panels:
+            for c_name in panel.get('cities') or ():
+                if isinstance(c_name, str) and c_name:
+                    surfaces.append(c_name)
+            for ent in panel.get('entities') or ():
+                if isinstance(ent, Mapping) and isinstance(ent.get('name'), str):
+                    surfaces.append(ent['name'])
+        for dec in self.channel_decisions.values():
+            if dec.sold_out_guidance_zh:
+                surfaces.append(dec.sold_out_guidance_zh)
+            if dec.sold_out_guidance_en:
+                surfaces.append(dec.sold_out_guidance_en)
+        return tuple(surfaces)
 
 
 @dataclass(frozen=True)
@@ -1303,12 +1392,57 @@ _PACE_LABELS: Mapping[str, Mapping[str, str]] = {
 }
 
 
-def _localized_city_name(city_key: str, locale: str) -> str:
+_SLOT_CHRONO_RANK: Mapping[str, int] = {
+    'morning': 0,
+    'lunch': 1,
+    'afternoon': 2,
+    'dinner': 3,
+    'evening': 4,
+    'night': 5,
+    'lodging': 6,
+}
+
+_GAP_DAY_LINES: Mapping[str, Mapping[str, str]] = {
+    'zh': {'rest': '- [休整] 行程休整日', 'transfer': '- [中转] 跨城中转日'},
+    'en': {'rest': '- [Rest] Scheduled rest day', 'transfer': '- [Transfer] Intercity transfer day'},
+    'ja': {'rest': '- [休息] 休息日', 'transfer': '- [移動] 都市間移動日'},
+    'ko': {'rest': '- [휴식] 일정 휴식일', 'transfer': '- [이동] 도시 간 이동일'},
+    'fr': {'rest': '- [Repos] Journée de repos', 'transfer': '- [Transfert] Journée de transfert intercité'},
+    'es': {'rest': '- [Descanso] Día de descanso', 'transfer': '- [Traslado] Día de traslado interurbano'},
+    'ru': {'rest': '- [Отдых] День отдыха', 'transfer': '- [Переезд] День междугороднего переезда'},
+    'de': {'rest': '- [Ruhetag] Geplanter Ruhetag', 'transfer': '- [Transfer] Intercity-Reisetag'},
+}
+
+
+def localized_city_name(city_key: str, locale: str = 'zh') -> str:
+    """Return a localized user-visible display name for any GB/T 2260 city_key (NEVER leaks raw `CN_XXXXXX`)."""
     meta = CITY_META_BY_KEY.get(city_key)
-    if meta is None:
-        return city_key
     norm = normalize_locale(locale)
-    return meta.names.get(norm, meta.names.get('en', city_key))
+    if meta is not None:
+        name = meta.names.get(norm) or meta.names.get('en') or meta.names.get('zh')
+        if name and not find_raw_city_codes(name):
+            return name
+    return catalog_localized_city_name(city_key, norm)
+
+
+def city_center_coords(city_key: str) -> tuple[float, float] | None:
+    """Return approximate `(lat, lng)` center coordinates for a canonical city_key."""
+    meta = CITY_META_BY_KEY.get(city_key)
+    if meta is not None and meta.core_bbox is not None:
+        return (
+            round((meta.core_bbox[0] + meta.core_bbox[1]) / 2.0, 4),
+            round((meta.core_bbox[2] + meta.core_bbox[3]) / 2.0, 4),
+        )
+    if meta is not None and meta.bbox is not None:
+        return (
+            round((meta.bbox[0] + meta.bbox[1]) / 2.0, 4),
+            round((meta.bbox[2] + meta.bbox[3]) / 2.0, 4),
+        )
+    return catalog_city_center(city_key)
+
+
+def _localized_city_name(city_key: str, locale: str) -> str:
+    return localized_city_name(city_key, locale)
 
 
 def render_verified_plan(
@@ -1321,7 +1455,7 @@ def render_verified_plan(
 
     Defense-in-depth: strictly resolves `node.slot` and `proposal.pace` through closed allowlist
     localized tables and validates `node.train_no` against `TRAIN_NO_PATTERN` — never interpolating
-    raw untrusted strings.
+    raw untrusted strings or bare `CN_XXXXXX` codes.
     """
     locale = normalize_locale(proposal.locale)
     slot_table = _SLOT_LABELS[locale]
@@ -1333,8 +1467,8 @@ def render_verified_plan(
     ordered_leg_city_keys = tuple(leg.city_key for leg in proposal.legs)
     unique_leg_city_keys = tuple(dict.fromkeys(ordered_leg_city_keys))
     cities_str = ' → '.join(_localized_city_name(ck, locale) for ck in ordered_leg_city_keys)
-    all_days = sorted({d for leg in proposal.legs for d in leg.days})
-    total_days = len(all_days)
+    all_days = sorted({d for leg in proposal.legs for d in leg.days} | set(proposal.declared_gap_days.keys()))
+    total_days = (max(all_days) - min(all_days) + 1) if (proposal.mode != 'compare' and all_days) else len(all_days)
 
     if proposal.mode == 'compare':
         compare_keys = tuple(
@@ -1351,12 +1485,13 @@ def render_verified_plan(
         title = _TITLE_TEMPLATES[locale].format(cities=cities_str, days=max(total_days, 1))
 
     verified_by_id: dict[str, CanonicalGeoEntity] = {}
-    day_lines: dict[int, list[str]] = {}
+    day_line_items: dict[int, list[tuple[tuple[int, int, int, int], str]]] = {}
     map_markers: list[dict[str, Any]] = []
     compare_panels: list[dict[str, Any]] = []
     seen_marker_keys: set[tuple[str, int | None]] = set()
+    legs_by_no = {leg.leg_no: leg for leg in proposal.legs}
 
-    for node, ents in verified_node_entities:
+    for seq_idx, (node, ents) in enumerate(verified_node_entities):
         if node.slot not in ALLOWED_SLOTS:
             raise ValueError(f'unallowed slot value in render_verified_plan: {node.slot!r}')
         slot_label = slot_table[node.slot]
@@ -1381,15 +1516,26 @@ def render_verified_plan(
             continue
         if node.kind == 'transit' and len(ents) == 2:
             src, dst = ents
+            src_city_label = _localized_city_name(src.city_key, locale)
+            dst_city_label = _localized_city_name(dst.city_key, locale)
             line = (
-                f'- [{slot_label}] {src.localized_name(locale)} ({src.city_key}) -> '
-                f'{dst.localized_name(locale)} ({dst.city_key})'
+                f'- [{slot_label}] {src.localized_name(locale)} ({src_city_label}) -> '
+                f'{dst.localized_name(locale)} ({dst_city_label})'
             )
             if node.train_no and node.train_evidence_verified:
                 if not TRAIN_NO_PATTERN.fullmatch(node.train_no):
                     raise ValueError(f'invalid train_no in render_verified_plan: {node.train_no!r}')
                 line += f' [{node.train_no}]'
-            day_lines.setdefault(node.day, []).append(line)
+            # Place transit strictly at the seam between from_leg_no and to_leg_no!
+            # - Same-day or end-of-src-leg: sort key (from_leg_no, 1, 99, seq_idx) sits right AFTER
+            #   from_leg_no's visits (from_leg_no, 0, ...) and BEFORE to_leg_no's visits (to_leg_no, 0, ...).
+            # - Start-of-dst-leg (only dst_leg on this day): sort key (to_leg_no, -1, 0, seq_idx) sits BEFORE dst_leg.
+            src_leg = legs_by_no.get(node.from_leg_no or 0)
+            if src_leg is not None and node.day in src_leg.days:
+                sort_key = (node.from_leg_no or 0, 1, 99, seq_idx)
+            else:
+                sort_key = (node.to_leg_no or (node.from_leg_no or 0), -1, 0, seq_idx)
+            day_line_items.setdefault(node.day, []).append((sort_key, line))
             for ep in (src, dst):
                 mkey = (ep.canonical_id, ep.leg_no)
                 if mkey not in seen_marker_keys:
@@ -1419,7 +1565,8 @@ def render_verified_plan(
             guidance = decision.sold_out_guidance_zh if locale == 'zh' else decision.sold_out_guidance_en
             if guidance:
                 entry_line += f' — {guidance}'
-        day_lines.setdefault(node.day, []).append(entry_line)
+        slot_rank = _SLOT_CHRONO_RANK.get(node.slot, 50)
+        day_line_items.setdefault(node.day, []).append(((node.leg_no or 0, 0, slot_rank, seq_idx), entry_line))
         mkey = (ent.canonical_id, ent.leg_no)
         if mkey not in seen_marker_keys:
             seen_marker_keys.add(mkey)
@@ -1434,13 +1581,20 @@ def render_verified_plan(
                 'kind': node.kind,
             })
 
+    # Include explicit localized lines for any declared rest/transfer gap days that have no transit line yet
+    gap_templates = _GAP_DAY_LINES[locale]
+    for gap_day, gap_kind in sorted(proposal.declared_gap_days.items()):
+        if gap_day not in day_line_items and gap_kind in gap_templates:
+            day_line_items[gap_day] = [((0, 0, 0, 0), gap_templates[gap_kind])]
+
     body_parts: list[str] = [f'# {title}']
     if proposal.pace is not None:
         # Render closed-enum pace label only (never raw untrusted text)
         body_parts.append(f'pace={proposal.pace} ({pace_table[proposal.pace]})')
-    for day in sorted(day_lines.keys()):
+    for day in sorted(day_line_items.keys()):
         body_parts.append(f'## {_DAY_LABELS[locale].format(day=day)}')
-        body_parts.extend(day_lines[day])
+        ordered_lines = [line for _, line in sorted(day_line_items[day], key=lambda item: item[0])]
+        body_parts.extend(ordered_lines)
     if compare_panels:
         for panel in compare_panels:
             body_parts.append('## ' + ' vs '.join(panel['cities']))
@@ -1577,6 +1731,80 @@ def validate_plan_projection(
                 )
             legs_by_no[leg.leg_no] = leg
             expected_leg_no += 1
+
+    # 2b. Single-Calendar Hard Timeline Validation (WS-1 P13–P19)
+    valid_gap_days: dict[int, Literal['rest', 'transfer']] = {}
+    if proposal.legs:
+        all_leg_days_set = {d for leg in proposal.legs for d in leg.days}
+        # Validate declared_gap_days (`rest` / `transfer`)
+        for raw_d, raw_kind in proposal.declared_gap_days.items():
+            if type(raw_d) is not int or raw_d < 1 or raw_kind not in ('rest', 'transfer') or raw_d in all_leg_days_set:
+                violations.append(
+                    GeoViolation(
+                        code='INVALID_DECLARED_GAP_DAY',
+                        day=raw_d if type(raw_d) is int else None,
+                        detail=f'Invalid declared gap day {raw_d!r}: {raw_kind!r}.',
+                    )
+                )
+            else:
+                valid_gap_days[raw_d] = raw_kind
+
+        # Per-leg duplicate / unsorted day guard (`P17`)
+        for leg in proposal.legs:
+            if len(set(leg.days)) != len(leg.days) or list(leg.days) != sorted(leg.days):
+                violations.append(
+                    GeoViolation(
+                        code='LEG_DUPLICATE_OR_UNSORTED_DAYS',
+                        leg_no=leg.leg_no,
+                        day=leg.days[0],
+                        detail=f'Leg {leg.leg_no} days must be strictly increasing without duplicates, got {leg.days!r}.',
+                    )
+                )
+
+        if proposal.mode != 'compare':
+            # Whole itinerary must start at Day 1 unless explicitly marked as fragment (`P18`)
+            min_day = min(all_leg_days_set | set(valid_gap_days.keys()))
+            if not proposal.allow_fragment and (proposal.legs[0].days[0] != 1 or min_day != 1):
+                violations.append(
+                    GeoViolation(
+                        code='ITINERARY_MUST_START_AT_DAY_1',
+                        leg_no=proposal.legs[0].leg_no,
+                        day=proposal.legs[0].days[0],
+                        detail=(
+                            f'Whole itinerary must start at Day 1 (leg 1 starts at Day {proposal.legs[0].days[0]}). '
+                            'Pass allow_fragment=True only for explicit single-day excerpts.'
+                        ),
+                    )
+                )
+            # Chronological leg order must agree with route order (`P14`)
+            for idx in range(len(proposal.legs) - 1):
+                cur_leg = proposal.legs[idx]
+                nxt_leg = proposal.legs[idx + 1]
+                if cur_leg.days[-1] > nxt_leg.days[0]:
+                    violations.append(
+                        GeoViolation(
+                            code='LEG_DATES_OUT_OF_CHRONOLOGICAL_ORDER',
+                            leg_no=nxt_leg.leg_no,
+                            day=nxt_leg.days[0],
+                            detail=(
+                                f'Leg {cur_leg.leg_no} ends on Day {cur_leg.days[-1]} which is after '
+                                f'leg {nxt_leg.leg_no} starts on Day {nxt_leg.days[0]}.'
+                            ),
+                        )
+                    )
+            # Contiguous single calendar 1..D with no undeclared missing travel days (`P15`)
+            covered_days = all_leg_days_set | set(valid_gap_days.keys())
+            span_start = 1 if not proposal.allow_fragment else min(covered_days)
+            span_end = max(covered_days)
+            for d in range(span_start, span_end + 1):
+                if d not in covered_days:
+                    violations.append(
+                        GeoViolation(
+                            code='UNDECLARED_CALENDAR_GAP_DAY',
+                            day=d,
+                            detail=f'Day {d} is missing without a declared rest or transfer day.',
+                        )
+                    )
 
     # 3. Validate every node across ALL days before emitting anything
     if not proposal.nodes:
@@ -1723,7 +1951,11 @@ def validate_plan_projection(
                     )
                 )
                 continue
-            if node.day not in src_leg.days and node.day not in dst_leg.days:
+            declared_transfer_between = {
+                d for d, kind in valid_gap_days.items()
+                if kind == 'transfer' and src_leg.days[-1] < d < dst_leg.days[0]
+            }
+            if node.day not in src_leg.days and node.day not in dst_leg.days and node.day not in declared_transfer_between:
                 violations.append(
                     GeoViolation(
                         code='TRANSIT_DAY_OUTSIDE_ADJACENT_LEGS',
@@ -1732,6 +1964,24 @@ def validate_plan_projection(
                         detail=(
                             f'Transit day {node.day} must fall in adjacent leg {src_leg.leg_no} '
                             f'({src_leg.days}) or leg {dst_leg.leg_no} ({dst_leg.days}).'
+                        ),
+                    )
+                )
+                continue
+            if (
+                proposal.mode != 'compare'
+                and node.day != src_leg.days[-1]
+                and node.day != dst_leg.days[0]
+                and node.day not in declared_transfer_between
+            ):
+                violations.append(
+                    GeoViolation(
+                        code='TRANSIT_NOT_AT_LEG_SEAM',
+                        day=node.day,
+                        node_id=node.node_id,
+                        detail=(
+                            f'Transit day {node.day} between leg {src_leg.leg_no} ({src_leg.days}) and '
+                            f'leg {dst_leg.leg_no} ({dst_leg.days}) must sit at the leg seam.'
                         ),
                     )
                 )
@@ -1921,6 +2171,94 @@ def validate_plan_projection(
 
         verified_node_entities.append((node, (entity.with_leg(leg.leg_no),)))
 
+    # 3b. Same-day slot collision, chronological order & transit-at-seam hard checks (`P16`)
+    if proposal.mode != 'compare' and verified_node_entities:
+        nodes_by_day: dict[int, list[tuple[int, PlanNodeSpec]]] = {}
+        for idx, (node, _) in enumerate(verified_node_entities):
+            nodes_by_day.setdefault(node.day, []).append((idx, node))
+
+        for day_no, day_entries in sorted(nodes_by_day.items()):
+            seen_slots: dict[str, PlanNodeSpec] = {}
+            playable_by_leg: dict[int, list[tuple[int, PlanNodeSpec]]] = {}
+            transits_on_day: list[tuple[int, PlanNodeSpec]] = []
+
+            for idx, node in day_entries:
+                if node.kind == 'transit':
+                    transits_on_day.append((idx, node))
+                    continue
+                if node.kind in ('visit', 'dining', 'lodging'):
+                    prev_node = seen_slots.get(node.slot)
+                    if prev_node is not None:
+                        violations.append(
+                            GeoViolation(
+                                code='SAME_DAY_SLOT_CONFLICT',
+                                day=day_no,
+                                leg_no=node.leg_no,
+                                node_id=node.node_id,
+                                detail=(
+                                    f'Duplicate slot {node.slot!r} on Day {day_no} '
+                                    f'({prev_node.node_id} leg {prev_node.leg_no} vs {node.node_id} leg {node.leg_no}).'
+                                ),
+                            )
+                        )
+                    else:
+                        seen_slots[node.slot] = node
+                    if node.leg_no is not None:
+                        playable_by_leg.setdefault(node.leg_no, []).append((idx, node))
+
+            # If multiple legs share `day_no`, enforce strict chronological slots & intercity transit at seam!
+            ordered_legs_on_day = sorted(playable_by_leg.keys())
+            for k in range(len(ordered_legs_on_day) - 1):
+                leg_a = ordered_legs_on_day[k]
+                leg_b = ordered_legs_on_day[k + 1]
+                nodes_a = playable_by_leg[leg_a]
+                nodes_b = playable_by_leg[leg_b]
+                max_rank_a = max(_SLOT_CHRONO_RANK.get(n.slot, 50) for _, n in nodes_a)
+                min_rank_b = min(_SLOT_CHRONO_RANK.get(n.slot, 50) for _, n in nodes_b)
+                if max_rank_a >= min_rank_b:
+                    violations.append(
+                        GeoViolation(
+                            code='SAME_DAY_CHRONOLOGY_VIOLATION',
+                            day=day_no,
+                            leg_no=leg_b,
+                            detail=(
+                                f'Day {day_no} leg {leg_a} ends at slot rank {max_rank_a} which overlaps/follows '
+                                f'leg {leg_b} starting at slot rank {min_rank_b}.'
+                            ),
+                        )
+                    )
+                if leg_b == leg_a + 1:
+                    seam_transits = [
+                        (t_idx, t_node)
+                        for t_idx, t_node in transits_on_day
+                        if t_node.from_leg_no == leg_a and t_node.to_leg_no == leg_b
+                    ]
+                    if not seam_transits:
+                        violations.append(
+                            GeoViolation(
+                                code='MISSING_SAME_DAY_INTERCITY_TRANSIT',
+                                day=day_no,
+                                leg_no=leg_a,
+                                detail=f'Day {day_no} switches from leg {leg_a} to leg {leg_b} without a same-day transit node.',
+                            )
+                        )
+                    else:
+                        last_a_idx = max(i for i, _ in nodes_a)
+                        first_b_idx = min(i for i, _ in nodes_b)
+                        if not any(last_a_idx < t_idx < first_b_idx for t_idx, _ in seam_transits):
+                            violations.append(
+                                GeoViolation(
+                                    code='TRANSIT_NOT_AT_LEG_SEAM',
+                                    day=day_no,
+                                    leg_no=leg_a,
+                                    node_id=seam_transits[0][1].node_id,
+                                    detail=(
+                                        f'Day {day_no} intercity transit ({leg_a}->{leg_b}) must sit strictly between '
+                                        f'leg {leg_a} nodes and leg {leg_b} nodes, not trailing at the end.'
+                                    ),
+                                )
+                            )
+
     # 4. Whole-plan VERIFY_BEFORE_EMIT gate: ANY violation blocks ENTIRE plan emission!
     if violations:
         return PlanValidationResult(
@@ -1952,6 +2290,12 @@ def validate_plan_projection(
             ent.belongs_to_city(ck) for ck in allowed_cities
         ):
             raise AssertionError(f'Single-source render invariant violated for entity {rid!r}')
+
+    # Defense-in-depth post-render zero-bare-code invariant (WS-1: r"CN_\d{6}" zero hits in user-visible text!)
+    for surface in rendered.user_visible_text_surfaces():
+        leaked_codes = find_raw_city_codes(surface)
+        if leaked_codes:
+            raise AssertionError(f'Bare internal city code leaked into user-visible plan surface: {leaked_codes}')
 
     flat_entities: list[CanonicalGeoEntity] = []
     seen_ids: set[str] = set()

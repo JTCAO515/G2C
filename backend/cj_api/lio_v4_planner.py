@@ -71,8 +71,10 @@ from cj_api.lio_v4_geo import (
     Tier2AmapPoiInput,
     VenueChannelCandidate,
     VerifiedPlanRender,
+    city_center_coords,
     city_key_for_slug,
     derive_admin_parent_chain,
+    find_raw_city_codes,
     normalize_locale,
     validate_plan_projection,
 )
@@ -1410,7 +1412,7 @@ def decode_compact_vector(
 
     chan_map = dict(channels_by_canonical_id) if channels_by_canonical_id else {}
     day_objs: list[CompactDaySelection] = []
-    nodes: list[PlanNodeSpec] = []
+    grouped_day_nodes: list[tuple[int, int, list[PlanNodeSpec]]] = []
     node_seq = 0
 
     for row in raw_days:
@@ -1423,6 +1425,7 @@ def decode_compact_vector(
             raise CompactVectorDecodeError(f'day {day_no} has empty picks')
         sl = shortlists[leg_no]
         picks: list[tuple[str, Literal['visit', 'dining', 'lodging'], int]] = []
+        row_nodes: list[PlanNodeSpec] = []
         for pr in pick_rows:
             if isinstance(pr, str):
                 m = _COMPACT_PICK_TOKEN_RE.fullmatch(pr)
@@ -1440,7 +1443,7 @@ def decode_compact_vector(
             canonical_id = sl.resolve(kc, idx)
             picks.append((slot, kind, idx))  # type: ignore[arg-type]
             node_seq += 1
-            nodes.append(
+            row_nodes.append(
                 PlanNodeSpec(
                     node_id=f'n_d{day_no}_l{leg_no}_{node_seq}',
                     kind=kind,  # type: ignore[arg-type]
@@ -1452,9 +1455,11 @@ def decode_compact_vector(
                     sold_out=(canonical_id in sold_out_ids),
                 )
             )
+        grouped_day_nodes.append((day_no, leg_no, row_nodes))
         day_objs.append(CompactDaySelection(day=day_no, leg_no=leg_no, picks=tuple(picks)))
 
     transit_objs: list[CompactTransitSelection] = []
+    transit_nodes: list[PlanNodeSpec] = []
     raw_transits = raw.get('t') or []
     if not isinstance(raw_transits, list):
         raise CompactVectorDecodeError('transit field "t" must be a list')
@@ -1490,7 +1495,7 @@ def decode_compact_vector(
             )
         )
         node_seq += 1
-        nodes.append(
+        transit_nodes.append(
             PlanNodeSpec(
                 node_id=f'tr_d{day_no}_{from_leg}_{to_leg}_{node_seq}',
                 kind='transit',
@@ -1505,8 +1510,19 @@ def decode_compact_vector(
             )
         )
 
+    # Assemble nodes in strict single-calendar chronological seam order:
+    # playable nodes of (day, leg) -> transit (day, from_leg -> to_leg) -> playable nodes of next leg / day.
+    timeline_entries: list[tuple[tuple[int, int, int, int], PlanNodeSpec]] = []
+    for g_idx, (day_no, leg_no, row_nodes) in enumerate(grouped_day_nodes):
+        for n_idx, n in enumerate(row_nodes):
+            timeline_entries.append(((day_no, leg_no, 0, g_idx * 100 + n_idx), n))
+    for t_idx, tn in enumerate(transit_nodes):
+        timeline_entries.append(((tn.day, tn.from_leg_no or 0, 1, t_idx), tn))
+    timeline_entries.sort(key=lambda item: item[0])
+    ordered_nodes = tuple(n for _, n in timeline_entries)
+
     vec = CompactSelectionVector(pace=pace, days=tuple(day_objs), transits=tuple(transit_objs), version=1)  # type: ignore[arg-type]
-    return vec, tuple(nodes)
+    return vec, ordered_nodes
 
 
 class CompactVectorSelectorPort(Protocol):
@@ -2039,6 +2055,10 @@ class DualTrackPlanRequest:
     # Explicit fault/stress simulation flags (for testing Case #24 whole-plan fail-closed)
     supplier_stream_broken: bool = False
     provider_error_day: int | None = None
+    # Single-calendar timeline controls (WS-1 P13–P19)
+    declared_gap_days: Mapping[int, Literal['rest', 'transfer']] = field(default_factory=dict)
+    allow_fragment: bool = False
+    allow_same_day_transfer: bool = False
 
 
 @dataclass(frozen=True)
@@ -2355,6 +2375,12 @@ class DualTrackPlanner:
         transits: list[CompactTransitSelection] = []
         dietary_gap_noted = False
 
+        # Partition slots on any shared calendar day (for authorized short-haul same-day hops like G46)
+        legs_sharing_day: dict[int, list[int]] = {}
+        for leg in legs:
+            for d_no in leg.days:
+                legs_sharing_day.setdefault(d_no, []).append(leg.leg_no)
+
         for leg in legs:
             sl = shortlists[leg.leg_no]
             visit_records = [record_pool[cid] for cid in sl.visit_ids if cid in record_pool]
@@ -2367,14 +2393,26 @@ class DualTrackPlanner:
                 picks: list[tuple[str, Literal['visit', 'dining', 'lodging'], int]] = []
                 prev_ent: CanonicalGeoEntity | None = None
 
-                # Determine visit slots for this day from PaceProfile
-                visit_slots = list(pace.preferred_slots[:pace.stops_per_day])
-                while len(visit_slots) < pace.stops_per_day:
-                    for fallback_slot in ('morning', 'afternoon', 'evening', 'night'):
-                        if fallback_slot not in visit_slots:
-                            visit_slots.append(fallback_slot)
-                            if len(visit_slots) == pace.stops_per_day:
-                                break
+                # Determine non-overlapping visit slots for this leg on `day_no`
+                shared_legs = legs_sharing_day.get(day_no, [leg.leg_no])
+                allow_dining_this_leg = pace.include_dining
+                if len(shared_legs) > 1:
+                    pos_in_day = shared_legs.index(leg.leg_no)
+                    if len(shared_legs) == 2:
+                        visit_slots = ['morning'] if pos_in_day == 0 else ['afternoon']
+                        allow_dining_this_leg = pace.include_dining and (pos_in_day == 0)
+                    else:
+                        slot_slices = (('morning',), ('afternoon',), ('evening',))
+                        visit_slots = list(slot_slices[min(pos_in_day, len(slot_slices) - 1)])
+                        allow_dining_this_leg = False
+                else:
+                    visit_slots = list(pace.preferred_slots[:pace.stops_per_day])
+                    while len(visit_slots) < pace.stops_per_day:
+                        for fallback_slot in ('morning', 'afternoon', 'evening', 'night'):
+                            if fallback_slot not in visit_slots:
+                                visit_slots.append(fallback_slot)
+                                if len(visit_slots) == pace.stops_per_day:
+                                    break
 
                 for slot in visit_slots:
                     feasible: list[tuple[float, str, int]] = []
@@ -2409,7 +2447,7 @@ class DualTrackPlanner:
                     picks.append((slot, 'visit', chosen_idx))
 
                 # Optional dining stop (only if feasible & passes dietary hard constraints!)
-                if pace.include_dining:
+                if allow_dining_this_leg:
                     dining_slot = 'lunch' if 'morning' in visit_slots else 'dinner'
                     feasible_food: list[tuple[float, str, int]] = []
                     for idx, rec in enumerate(dining_records):
@@ -2482,9 +2520,15 @@ class DualTrackPlanner:
                 train_pair = request.verified_transits.get((src_leg.leg_no, dst_leg.leg_no))
                 t_no = train_pair[0] if train_pair is not None else None
                 t_ver = bool(train_pair[1]) if train_pair is not None else False
+                # Place intercity transit on a declared 'transfer' gap day between legs if present, else leg seam day.
+                transfer_gap_days = sorted(
+                    d for d, kind in request.declared_gap_days.items()
+                    if kind == 'transfer' and src_leg.days[-1] < d < dst_leg.days[0]
+                )
+                transit_day = transfer_gap_days[0] if transfer_gap_days else src_leg.days[-1]
                 transits.append(
                     CompactTransitSelection(
-                        day=src_leg.days[-1],
+                        day=transit_day,
                         from_leg_no=src_leg.leg_no,
                         to_leg_no=dst_leg.leg_no,
                         from_hub_index=0,
@@ -2794,6 +2838,155 @@ class DualTrackPlanner:
                     )
                 )
                 break
+        # WS-1: Scan ALL user-visible text surfaces + safety notices for bare `CN_XXXXXX` internal codes!
+        for surface in (*rendered.user_visible_text_surfaces(), *safety_notices):
+            code_leaks = find_raw_city_codes(surface)
+            if code_leaks:
+                violations.append(
+                    GeoViolation(
+                        code='BARE_INTERNAL_CITY_CODE_LEAK',
+                        detail=f'Raw internal city code leaked into user-visible text: {code_leaks}',
+                    )
+                )
+                break
+        return violations
+
+    def _validate_single_calendar_request(
+        self,
+        request: DualTrackPlanRequest,
+        legs: tuple[PlanLegSpec, ...],
+    ) -> list[GeoViolation]:
+        """Early single-calendar hard timeline check (WS-1 P13–P19) before solving or calling Tier 2."""
+        violations: list[GeoViolation] = []
+        if not legs:
+            return [GeoViolation(code='EMPTY_LEGS', detail='Plan must declare at least one leg.')]
+
+        all_leg_days_set = {d for leg in legs for d in leg.days}
+        valid_gap_days: dict[int, Literal['rest', 'transfer']] = {}
+        for raw_d, raw_kind in request.declared_gap_days.items():
+            if type(raw_d) is not int or raw_d < 1 or raw_kind not in ('rest', 'transfer') or raw_d in all_leg_days_set:
+                violations.append(
+                    GeoViolation(
+                        code='INVALID_DECLARED_GAP_DAY',
+                        day=raw_d if type(raw_d) is int else None,
+                        detail=f'Invalid declared gap day {raw_d!r}: {raw_kind!r}.',
+                    )
+                )
+            else:
+                valid_gap_days[raw_d] = raw_kind
+
+        # P17: Reject duplicate or unsorted days inside any single leg
+        for leg in legs:
+            if len(set(leg.days)) != len(leg.days) or list(leg.days) != sorted(leg.days):
+                violations.append(
+                    GeoViolation(
+                        code='LEG_DUPLICATE_OR_UNSORTED_DAYS',
+                        leg_no=leg.leg_no,
+                        day=leg.days[0],
+                        detail=f'Leg {leg.leg_no} has duplicate or unsorted days: {leg.days!r}.',
+                    )
+                )
+
+        if request.mode == 'compare':
+            return violations
+
+        # P18: Whole itinerary must begin at Day 1 unless allow_fragment=True
+        covered_days = all_leg_days_set | set(valid_gap_days.keys())
+        min_day = min(covered_days)
+        if not request.allow_fragment and (legs[0].days[0] != 1 or min_day != 1):
+            violations.append(
+                GeoViolation(
+                    code='ITINERARY_MUST_START_AT_DAY_1',
+                    leg_no=legs[0].leg_no,
+                    day=legs[0].days[0],
+                    detail=f'Whole itinerary must start at Day 1 (got Day {legs[0].days[0]}).',
+                )
+            )
+
+        # P14: Leg dates must monotonically agree with route order
+        for idx in range(len(legs) - 1):
+            cur_leg = legs[idx]
+            nxt_leg = legs[idx + 1]
+            if cur_leg.days[-1] > nxt_leg.days[0]:
+                violations.append(
+                    GeoViolation(
+                        code='LEG_DATES_OUT_OF_CHRONOLOGICAL_ORDER',
+                        leg_no=nxt_leg.leg_no,
+                        day=nxt_leg.days[0],
+                        detail=(
+                            f'Leg {cur_leg.leg_no} ends on Day {cur_leg.days[-1]} after '
+                            f'leg {nxt_leg.leg_no} starts on Day {nxt_leg.days[0]}.'
+                        ),
+                    )
+                )
+
+        # P15: No undeclared calendar gap days across 1..D
+        span_start = 1 if not request.allow_fragment else min_day
+        span_end = max(covered_days)
+        for d in range(span_start, span_end + 1):
+            if d not in covered_days:
+                violations.append(
+                    GeoViolation(
+                        code='UNDECLARED_CALENDAR_GAP_DAY',
+                        day=d,
+                        detail=f'Day {d} is missing without a declared rest or transfer day.',
+                    )
+                )
+
+        # P16: Same-day multi-city full-schedule collision & intercity feasibility guard
+        legs_by_day: dict[int, list[PlanLegSpec]] = {}
+        for leg in legs:
+            for d in dict.fromkeys(leg.days):
+                legs_by_day.setdefault(d, []).append(leg)
+
+        for d, day_legs in sorted(legs_by_day.items()):
+            if len(day_legs) <= 1:
+                continue
+            if request.selector_port is None:
+                if not request.allow_same_day_transfer:
+                    violations.append(
+                        GeoViolation(
+                            code='SAME_DAY_MULTI_CITY_CONFLICT',
+                            day=d,
+                            leg_no=day_legs[1].leg_no,
+                            detail=(
+                                f'Day {d} assigns full schedules to multiple cities '
+                                f'({[l.city_key for l in day_legs]}) without an authorized same-day split.'
+                            ),
+                        )
+                    )
+                    continue
+                if len(day_legs) > 3:
+                    violations.append(
+                        GeoViolation(
+                            code='SAME_DAY_CAPACITY_EXCEEDED',
+                            day=d,
+                            detail=f'Day {d} cannot schedule {len(day_legs)} separate city legs without overlap.',
+                        )
+                    )
+                    continue
+                for k in range(len(day_legs) - 1):
+                    la, lb = day_legs[k], day_legs[k + 1]
+                    if la.city_key == lb.city_key:
+                        continue
+                    c_a = city_center_coords(la.city_key)
+                    c_b = city_center_coords(lb.city_key)
+                    dist_km = _haversine_km(c_a[0], c_a[1], c_b[0], c_b[1]) if (c_a and c_b) else None
+                    has_ver_transit = bool(
+                        request.verified_transits.get((la.leg_no, lb.leg_no), (None, False))[1]
+                    )
+                    if dist_km is not None and dist_km > 300.0 and not has_ver_transit:
+                        violations.append(
+                            GeoViolation(
+                                code='SAME_DAY_INTERCITY_INFEASIBLE',
+                                day=d,
+                                leg_no=lb.leg_no,
+                                detail=(
+                                    f'Same-day transfer on Day {d} across ~{round(dist_km)} km requires '
+                                    'verified fast transit evidence or separate travel days.'
+                                ),
+                            )
+                        )
         return violations
 
     def _build_safety_notices(
@@ -2891,6 +3084,20 @@ class DualTrackPlanner:
                 pace=pace,
                 geo_version=self._catalog.registry.geo_version,
                 violations=(GeoViolation(code='INVALID_LEG_CITY_KEY', detail='Invalid leg city_key.'),),
+                budget_receipts=(),
+                tracker=tracker,
+                defer_telemetry_emit=_defer_telemetry_emit,
+            )
+
+        # Single-calendar hard timeline pre-check (WS-1 P13–P19): fail closed BEFORE any solver/Tier 2 call!
+        calendar_pre_violations = self._validate_single_calendar_request(request, legs)
+        if calendar_pre_violations:
+            return self._fail_closed_result(
+                request=request,
+                track=track,
+                pace=pace,
+                geo_version=self._catalog.registry.geo_version,
+                violations=calendar_pre_violations,
                 budget_receipts=(),
                 tracker=tracker,
                 defer_telemetry_emit=_defer_telemetry_emit,
@@ -3191,6 +3398,8 @@ class DualTrackPlanner:
                 supplier_stream_broken=request.supplier_stream_broken,
                 provider_error_day=request.provider_error_day,
                 locale=normalize_locale(request.locale),
+                declared_gap_days=request.declared_gap_days,
+                allow_fragment=request.allow_fragment,
             )
             geo_validation: PlanValidationResult = validate_plan_projection(
                 proposal,
