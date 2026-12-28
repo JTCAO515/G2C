@@ -19,6 +19,8 @@ def exported(path):
     path=Path(path)
     if any(part.startswith('.') or part in ('evidence','private-pg','tests','release-tools') for part in path.parts):
         return False
+    if path.parts[:2]==('knowledge','places'):
+        return len(path.parts)==3 and (path.name.endswith('.v1.json') or path.name=='city-boxes.amap.json')
     return path.suffix in SUFFIXES or path.name=='Dockerfile' or path.as_posix() in RUNTIME_DATA
 
 
@@ -28,7 +30,8 @@ def source_context(root, destination,revision='HEAD'):
         'eval/optimization/cases.v2.json','eval/optimization/score_v2.py','tooling/optimization/uv.lock',
         'eval/lio_simulated_user/__init__.py','eval/lio_simulated_user/core.py',
         'eval/lio_simulated_user/runner.py','eval/lio_simulated_user/profiles.v1.json',
-        'knowledge/visitor/entries'],cwd=root).split(b'\0')
+        'contracts/ui/AnswerBlock-v2.schema.json',
+        'knowledge/visitor/entries','knowledge/places','knowledge/attractions/booking-rules.v1.json'],cwd=root).split(b'\0')
     exported_directories={destination}
     for entry in entries:
         if not entry:continue
