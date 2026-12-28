@@ -464,6 +464,10 @@ struct LioCommerceC2Tests {
         #expect(LioWalletReceiptRecord.formatMoney(minor: 750, currency: "BHD") == "BHD 0.750")
         #expect(LioWalletReceiptRecord.formatMoney(minor: -1005, currency: "OMR") == "-OMR 1.005")
         #expect(LioWalletReceiptRecord.formatMoney(minor: 1990, currency: "USD") == "USD 19.90")
+        // P2-4: 64-bit safe formatting (amounts whose whole unit exceeds Int32.max = 2_147_483_647).
+        #expect(LioWalletReceiptRecord.formatMoney(minor: 500_000_000_025, currency: "USD") == "USD 5000000000.25")
+        #expect(LioWalletReceiptRecord.formatMoney(minor: 5_000_000_000_125, currency: "KWD") == "KWD 5000000000.125")
+        #expect(LioWalletReceiptRecord.formatMoney(minor: -500_000_000_005, currency: "USD") == "-USD 5000000000.05")
     }
 
     // MARK: - L0: Visa-Free / 240h Stay Countdown

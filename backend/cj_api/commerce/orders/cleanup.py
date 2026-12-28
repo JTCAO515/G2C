@@ -95,21 +95,23 @@ class CommerceOrdersHook:
                 'SELECT pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(%s, 0))',
                 ('cj-commerce-account-scope:' + self.scope,),
             )
-            has_receipts = _table_exists(cur, 'public.cj_commerce_expense_receipts')
             has_deposits = _table_exists(cur, 'public.cj_commerce_experience_deposits')
+            has_receipts = _table_exists(cur, 'public.cj_commerce_expense_receipts')
 
-            if has_receipts:
-                cur.execute(DELINK_RECEIPTS_SQL, (self.scope,))
+            # Fixed lock order: cj_commerce_orders -> cj_commerce_experience_deposits -> cj_commerce_expense_receipts
+            # (matches runtime orders -> deposits lock order, eliminating any theoretical AB-BA deadlock).
+            cur.execute(DELINK_ORDERS_SQL, (self.scope,))
             if has_deposits:
                 cur.execute(DELINK_DEPOSITS_SQL, (self.scope,))
-            cur.execute(DELINK_ORDERS_SQL, (self.scope,))
+            if has_receipts:
+                cur.execute(DELINK_RECEIPTS_SQL, (self.scope,))
 
-            if has_receipts and cur.execute(LINKED_RECEIPTS_SQL, (self.scope,)).fetchone() is not None:
-                raise Denied('commerce expense receipts cleanup unconfirmed')
-            if has_deposits and cur.execute(LINKED_DEPOSITS_SQL, (self.scope,)).fetchone() is not None:
-                raise Denied('commerce experience deposits cleanup unconfirmed')
             if cur.execute(LINKED_ORDERS_SQL, (self.scope,)).fetchone() is not None:
                 raise Denied('commerce orders cleanup unconfirmed')
+            if has_deposits and cur.execute(LINKED_DEPOSITS_SQL, (self.scope,)).fetchone() is not None:
+                raise Denied('commerce experience deposits cleanup unconfirmed')
+            if has_receipts and cur.execute(LINKED_RECEIPTS_SQL, (self.scope,)).fetchone() is not None:
+                raise Denied('commerce expense receipts cleanup unconfirmed')
             return record_result(cur, request, 'confirmed')
 
     def reconcile(self, request):

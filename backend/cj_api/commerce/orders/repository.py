@@ -317,6 +317,23 @@ class InMemoryOrderRepository:
                 raise OrderNotFoundError(order_id)
             target = reconcile_unknown(order.fulfillment_status, verdict)
             if target is OrderStatus.UNKNOWN:
+                clean_sid = supplier_order_id.strip() if isinstance(supplier_order_id, str) and supplier_order_id.strip() else None
+                if (clean_sid and order.supplier_order_id is None) or entitlement_payload is not None:
+                    if clean_sid is not None:
+                        assert_no_sensitive_data(clean_sid, context='order.supplier_order_id')
+                    if entitlement_payload is not None:
+                        assert_no_sensitive_data(entitlement_payload, context='order.entitlement_payload')
+                    stamp = _utc_now() if now is None else now
+                    updated = replace(
+                        order,
+                        supplier_order_id=clean_sid if (clean_sid and order.supplier_order_id is None) else order.supplier_order_id,
+                        entitlement_payload=(
+                            order.entitlement_payload if entitlement_payload is None else dict(entitlement_payload)
+                        ),
+                        updated_at=stamp,
+                    )
+                    self._by_id[order_id] = updated
+                    return updated
                 return order
             return self.transition_order(
                 order_id,
@@ -578,6 +595,16 @@ class PostgresOrderRepository:
             order = _row_to_order(row)
             target = reconcile_unknown(order.fulfillment_status, verdict)
             if target is OrderStatus.UNKNOWN:
+                clean_sid = supplier_order_id.strip() if isinstance(supplier_order_id, str) and supplier_order_id.strip() else None
+                if (clean_sid and order.supplier_order_id is None) or entitlement_payload is not None:
+                    return self._lock_and_update(
+                        cur,
+                        order,
+                        OrderStatus.UNKNOWN,
+                        supplier_order_id=clean_sid if (clean_sid and order.supplier_order_id is None) else None,
+                        entitlement_payload=entitlement_payload,
+                        now=now,
+                    )
                 return order
             dst = validate_transition(order.fulfillment_status, target, payment_status=order.payment_status)
             return self._lock_and_update(

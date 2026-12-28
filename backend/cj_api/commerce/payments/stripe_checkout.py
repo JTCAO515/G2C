@@ -635,7 +635,7 @@ class StripeCheckoutClient:
             else:
                 with httpx.Client() as client:
                     resp = client.post(url, content=encoded_body, headers=headers, timeout=self._timeout)
-        except (httpx.TimeoutException, httpx.RemoteProtocolError, httpx.ConnectError) as exc:
+        except httpx.HTTPError as exc:
             raise StripeRefundError('stripe refund network/timeout error; reconcile required', ambiguous=True) from exc
 
         if resp.status_code >= 500:
@@ -663,16 +663,17 @@ class StripeCheckoutClient:
         if resp_pi and resp_pi != clean_pi:
             raise StripeRefundError('stripe refund response payment_intent mismatch', ambiguous=True)
         resp_amount = body.get('amount')
-        if resp_amount is not None and (type(resp_amount) is not int or resp_amount != amount_minor):
-            raise StripeRefundError('stripe refund response amount mismatch', ambiguous=True)
+        if resp_amount is None or type(resp_amount) is not int or resp_amount != amount_minor:
+            raise StripeRefundError('stripe refund response missing or mismatched amount', ambiguous=True)
         resp_currency_raw = body.get('currency')
-        if resp_currency_raw is not None:
-            try:
-                resp_currency = validate_currency(str(resp_currency_raw))
-            except ValueError as exc:
-                raise StripeRefundError('stripe refund response invalid currency', ambiguous=True) from exc
-            if resp_currency != clean_currency:
-                raise StripeRefundError('stripe refund response currency mismatch', ambiguous=True)
+        if resp_currency_raw is None or not str(resp_currency_raw).strip():
+            raise StripeRefundError('stripe refund response missing currency', ambiguous=True)
+        try:
+            resp_currency = validate_currency(str(resp_currency_raw))
+        except ValueError as exc:
+            raise StripeRefundError('stripe refund response invalid currency', ambiguous=True) from exc
+        if resp_currency != clean_currency:
+            raise StripeRefundError('stripe refund response currency mismatch', ambiguous=True)
 
         return StripeRefundResult(
             refund_id=refund_id,

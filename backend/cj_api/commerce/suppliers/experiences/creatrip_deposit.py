@@ -28,8 +28,8 @@ import threading
 from typing import Any, Literal, Mapping, Protocol, Sequence
 
 from ...orders.pii_guard import assert_no_sensitive_data
-from ...orders.repository import OrderRepository
-from ...orders.state_machine import OrderStatus, PaymentStatus
+from ...orders.repository import CommerceOrder, OrderNotFoundError, OrderRepository
+from ...orders.state_machine import InvalidStateTransitionError, OrderStatus, PaymentStatus
 from ...payments.cn_split_pay import (
     CnSplitChannel,
     CnSplitPayContract,
@@ -666,6 +666,14 @@ class ExperienceDepositRepository(Protocol):
         reason: str,
         now: datetime | None = None,
     ) -> tuple[ExperienceDepositRecord | None, bool]: ...
+    def guard_and_begin_refund(
+        self,
+        *,
+        order_repo: OrderRepository,
+        order_id: str,
+        reason: str,
+        now: datetime | None = None,
+    ) -> tuple[CommerceOrder, ExperienceDepositRecord | None, bool]: ...
     def cancel_if_unredeemed(
         self,
         *,
@@ -734,6 +742,47 @@ class InMemoryExperienceDepositRepository:
                 self._by_order_id[order_id] = frozen
                 return frozen, True
             return rec, False
+
+    def guard_and_begin_refund(
+        self,
+        *,
+        order_repo: OrderRepository,
+        order_id: str,
+        reason: str,
+        now: datetime | None = None,
+    ) -> tuple[CommerceOrder, ExperienceDepositRecord | None, bool]:
+        """Atomically lock orders -> deposits, freeze if redeemed, or transition order to REFUNDING before unlocking."""
+        stamp = utc_now() if now is None else _require_aware_utc(now, 'now')
+        with self._order_lock(order_repo), self._lock:
+            order = order_repo.get_order(order_id)
+            if order is None:
+                raise OrderNotFoundError(order_id)
+            rec = self._by_order_id.get(order_id)
+            if order.fulfillment_status is OrderStatus.REFUNDED:
+                return order, rec, False
+            if order.fulfillment_status is OrderStatus.REFUNDING:
+                raise InvalidStateTransitionError('refund_in_progress_reconcile_required')
+            if order.payment_status in (PaymentStatus.UNPAID, PaymentStatus.PENDING, PaymentStatus.FAILED):
+                raise InvalidStateTransitionError('order_not_paid')
+            if order.entitlement_payload.get('dispute_frozen'):
+                raise InvalidStateTransitionError('order_dispute_frozen')
+            if order.entitlement_payload.get('refund_dispute_frozen'):
+                return order, rec, True
+            if rec is not None and (
+                rec.voucher_status in ('redeemed', 'refund_dispute_frozen') or rec.refund_conflict_frozen
+            ):
+                if rec.voucher_status == 'redeemed' and not rec.refund_conflict_frozen:
+                    rec, _ = freeze_refund_conflict(rec, reason=reason, now=stamp)
+                    self._by_order_id[order_id] = rec
+                frozen_ent = dict(order.entitlement_payload)
+                frozen_ent['refund_dispute_frozen'] = True
+                frozen_ent['voucher_status'] = 'refund_dispute_frozen'
+                frozen_ent['commission_frozen'] = True
+                frozen_ent['deposit_id'] = rec.deposit_id
+                order = order_repo.update_entitlement_payload(order_id, frozen_ent, now=stamp)
+                return order, rec, True
+            order = order_repo.transition_order(order_id, OrderStatus.REFUNDING, now=stamp)
+            return order, rec, False
 
     def cancel_if_unredeemed(
         self,
@@ -944,6 +993,52 @@ class PostgresExperienceDepositRepository:
                 frozen, _ = freeze_refund_conflict(rec, reason=reason, now=stamp)
                 return self._persist_update(cur, frozen), True
             return rec, False
+
+    def guard_and_begin_refund(
+        self,
+        *,
+        order_repo: OrderRepository,
+        order_id: str,
+        reason: str,
+        now: datetime | None = None,
+    ) -> tuple[CommerceOrder, ExperienceDepositRecord | None, bool]:
+        """Single-tx FOR UPDATE (orders -> deposits): block & freeze if redeemed, else transition to REFUNDING."""
+        stamp = utc_now() if now is None else _require_aware_utc(now, 'now')
+        with self._conn.cursor() as cur:
+            order_row, rec = self._lock_order_then_deposit(cur, order_id)
+            if order_row is None:
+                raise OrderNotFoundError(order_id)
+            pay_status = PaymentStatus(order_row[1])
+            ful_status = OrderStatus(order_row[2])
+            ent = dict(order_row[3] or {})
+            if ful_status is OrderStatus.REFUNDED:
+                order = order_repo.get_order(order_id)
+                assert order is not None
+                return order, rec, False
+            if ful_status is OrderStatus.REFUNDING:
+                raise InvalidStateTransitionError('refund_in_progress_reconcile_required')
+            if pay_status in (PaymentStatus.UNPAID, PaymentStatus.PENDING, PaymentStatus.FAILED):
+                raise InvalidStateTransitionError('order_not_paid')
+            if ent.get('dispute_frozen'):
+                raise InvalidStateTransitionError('order_dispute_frozen')
+            if ent.get('refund_dispute_frozen'):
+                order = order_repo.get_order(order_id)
+                assert order is not None
+                return order, rec, True
+            if rec is not None and (
+                rec.voucher_status in ('redeemed', 'refund_dispute_frozen') or rec.refund_conflict_frozen
+            ):
+                if rec.voucher_status == 'redeemed' and not rec.refund_conflict_frozen:
+                    frozen, _ = freeze_refund_conflict(rec, reason=reason, now=stamp)
+                    rec = self._persist_update(cur, frozen)
+                ent['refund_dispute_frozen'] = True
+                ent['voucher_status'] = 'refund_dispute_frozen'
+                ent['commission_frozen'] = True
+                ent['deposit_id'] = rec.deposit_id
+                order = order_repo.update_entitlement_payload(order_id, ent, now=stamp)
+                return order, rec, True
+            order = order_repo.transition_order(order_id, OrderStatus.REFUNDING, now=stamp)
+            return order, rec, False
 
     def cancel_if_unredeemed(
         self,

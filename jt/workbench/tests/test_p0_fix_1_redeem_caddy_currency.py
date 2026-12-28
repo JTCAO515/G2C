@@ -313,9 +313,15 @@ def test_c02_pause_requires_order_service_persistence_and_readback_readonly_disa
         assert "只读仓储" in resp.text
         assert readonly_store.is_category_paused("esim") is False
 
-    # 2) Write-only callback WITHOUT read_pause_state MUST ALSO fail closed (pause_configured=False, 503)!
+    # 2) Write-only callback WITHOUT read_pause_state OR unconfigured store MUST ALSO fail closed!
     write_only = CommerceStore(configured=True, on_pause_change=lambda *_args: None, read_pause_state=None)
     assert write_only.pause_configured is False
+    unconfigured_with_cbs = CommerceStore(
+        configured=False,
+        on_pause_change=lambda *_args: None,
+        read_pause_state=lambda *_args: True,
+    )
+    assert unconfigured_with_cbs.pause_configured is False
     try:
         write_only.set_pause_state(
             scope_type="category", scope_key="esim", paused=True, reason="no readback", actor="ops", timestamp=NOW,

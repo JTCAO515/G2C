@@ -634,11 +634,11 @@ class CommerceStore:
 
     @property
     def pause_configured(self) -> bool:
-        """C02: Pause controls require BOTH live order-service persistence AND read-back verification.
+        """C02: Pause controls require configured live store + order-service writer + read-back verifier.
 
-        A read-only store (`configured=True` without `on_pause_change` + `read_pause_state`) MUST fail closed.
+        Unconfigured or read-only stores MUST fail closed.
         """
-        return self._on_pause_change is not None and self._read_pause_state is not None
+        return self.configured and self._on_pause_change is not None and self._read_pause_state is not None
 
     def add_order(self, order: CommerceOrderView) -> None:
         with self._lock:

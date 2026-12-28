@@ -523,11 +523,11 @@ struct LioWalletReceiptRecord: Identifiable, Equatable, Sendable {
         if threeDecimalCurrencies.contains(code) {
             let whole = absMinor / 1000
             let mils = absMinor % 1000
-            return String(format: "%@%@ %d.%03d", sign, code, whole, mils)
+            return String(format: "%@%@ %lld.%03lld", sign, code, Int64(whole), Int64(mils))
         }
         let whole = absMinor / 100
         let cents = absMinor % 100
-        return String(format: "%@%@ %d.%02d", sign, code, whole, cents)
+        return String(format: "%@%@ %lld.%02lld", sign, code, Int64(whole), Int64(cents))
     }
 }
 

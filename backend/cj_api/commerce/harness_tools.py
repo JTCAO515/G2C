@@ -311,30 +311,69 @@ def _has_official_ticket_intent(*texts: Any) -> bool:
     return any(isinstance(t, str) and _TICKET_INTENT_RE.search(t) for t in texts)
 
 
-def _url_matches_official_rule(raw_url: str, rule: Any) -> bool:
-    """Verify a candidate URL is strictly HTTPS on the official venue's host/prefix (never a partner URL)."""
-    from urllib.parse import urlparse
+def _path_matches_segment_prefix(path: str, prefix: str) -> bool:
+    """Segment-bounded path prefix match (prevents /visit-east matching /visit-east-fake)."""
+    norm_prefix = prefix.casefold().rstrip('/')
+    if not norm_prefix:
+        return path.startswith('/')
+    return path == norm_prefix or path.startswith(norm_prefix + '/')
 
+
+def _url_matches_official_rule(raw_url: str, rule: Any) -> bool:
+    """Verify a candidate URL is strictly HTTPS on the official venue's host/prefix (fail-closed)."""
+    from urllib.parse import unquote, urlparse
+
+    cleaned = raw_url.strip()
+    if not cleaned or any(ch.isspace() or ord(ch) < 0x20 or ord(ch) == 0x7F for ch in cleaned):
+        return False
     try:
-        parsed = urlparse(raw_url.strip())
+        parsed = urlparse(cleaned)
     except ValueError:
         return False
     if parsed.scheme.casefold() != 'https':
         return False
+    if parsed.username is not None or parsed.password is not None:
+        return False
+    try:
+        port = parsed.port
+    except ValueError:
+        return False
+    if port not in (None, 443):
+        return False
     host = (parsed.hostname or '').casefold()
     if not host:
         return False
+
+    raw_path = parsed.path or '/'
+    decoded_path = raw_path
+    for _ in range(8):
+        next_decoded = unquote(decoded_path)
+        if next_decoded == decoded_path:
+            break
+        decoded_path = next_decoded
+    else:
+        if unquote(decoded_path) != decoded_path:
+            return False
+
+    for candidate_path in (raw_path, decoded_path):
+        if '\\' in candidate_path:
+            return False
+        segments = candidate_path.split('/')
+        if any(seg == '..' for seg in segments):
+            return False
+
+    path_cf = decoded_path.casefold()
     for official_host in getattr(rule, 'official_hosts', ()):
-        if host == official_host or host.endswith('.' + official_host):
+        oh = str(official_host).casefold()
+        if host == oh or host.endswith('.' + oh):
             return True
-    path = (parsed.path or '/').casefold()
     for pref_host, pref_path in getattr(rule, 'official_url_prefixes', ()):
-        if host == pref_host and path.startswith(pref_path):
+        if host == str(pref_host).casefold() and _path_matches_segment_prefix(path_cf, str(pref_path)):
             return True
     official_parsed = urlparse(str(getattr(rule, 'official_url', '') or ''))
     official_host = (official_parsed.hostname or '').casefold()
     official_path = (official_parsed.path or '/').casefold()
-    return bool(official_host and host == official_host and path.startswith(official_path))
+    return bool(official_host and host == official_host and _path_matches_segment_prefix(path_cf, official_path))
 
 
 def _is_verified_official_channel_offer(offer: Mapping[str, Any], rule: Any) -> bool:
@@ -343,11 +382,22 @@ def _is_verified_official_channel_offer(offer: Mapping[str, Any], rule: Any) -> 
         return False
     if offer.get('is_partner') or offer.get('has_agent_markup'):
         return False
-    candidate_urls = [
-        u.strip()
-        for u in (offer.get('verified_source'), offer.get('url'), offer.get('destination_url'))
-        if isinstance(u, str) and '://' in u
-    ]
+    candidate_urls: list[str] = []
+    # url and destination_url MUST ALWAYS pass official-rule verification whenever non-empty (blocks //evil.com).
+    for field_name in ('url', 'destination_url'):
+        raw_val = offer.get(field_name)
+        if raw_val is not None:
+            if not isinstance(raw_val, str):
+                return False
+            trimmed = raw_val.strip()
+            if trimmed:
+                candidate_urls.append(trimmed)
+    # verified_source may be a URL or a short provenance label; if URL-like (has '://' or starts with '//'), enforce too.
+    raw_vs = offer.get('verified_source')
+    if isinstance(raw_vs, str):
+        trimmed_vs = raw_vs.strip()
+        if trimmed_vs and ('://' in trimmed_vs or trimmed_vs.startswith('//')):
+            candidate_urls.append(trimmed_vs)
     if not candidate_urls:
         return False
     return all(_url_matches_official_rule(u, rule) for u in candidate_urls)

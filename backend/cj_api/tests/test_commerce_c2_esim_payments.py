@@ -1325,18 +1325,20 @@ class Review3638RegressionTests(unittest.TestCase):
         self.assertEqual(r_rz.json()['fulfillment_status'], 'REFUNDING')
         self.assertEqual(len(l_rz.list_order_commissions(o_rz)), 1)
 
-        # P2-3: verified cash partial refund (with real Stripe receipt) followed by full refund reverses exact commission.
+        # P2-3 / P1-4: verified cash partial refund (with real Stripe receipt) stamps supplier_refund_confirmed=True
+        # so the subsequent remainder refund succeeds WITHOUT re-calling non-reentrant upstream cancel_or_refund!
         c_pf, h_pf, o_pf, a_pf, _, l_pf = _create_confirmed('req-part-full')
         a_pf.refund_behavior = 'partial_500'
         rp1 = c_pf.post(f'/v1/commerce/orders/{o_pf}/refund', headers=h_pf)
         self.assertEqual(rp1.status_code, 200)
         self.assertEqual(rp1.json()['fulfillment_status'], 'PARTIALLY_REFUNDED')
         self.assertTrue(rp1.json()['entitlement_payload']['payment_rail_refund_verified'])
-        a_pf.refund_behavior = 'full'
+        self.assertTrue(rp1.json()['entitlement_payload']['supplier_refund_confirmed'])
+        a_pf.refund_behavior = 'rejected'  # non-reentrant supplier would reject a 2nd cancel call!
         rp2 = c_pf.post(f'/v1/commerce/orders/{o_pf}/refund', headers=h_pf)
         self.assertEqual(rp2.status_code, 200)
         self.assertEqual(rp2.json()['fulfillment_status'], 'REFUNDED')
-        self.assertEqual(a_pf.refund_calls, 2)
+        self.assertEqual(a_pf.refund_calls, 1)
         rows = l_pf.list_order_commissions(o_pf)
         self.assertEqual(len(rows), 3)
         self.assertEqual(sum(r.confirmed_commission_minor or 0 for r in rows), 0)
