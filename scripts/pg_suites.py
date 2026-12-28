@@ -744,6 +744,14 @@ def group_hk_delivery_notify():
 GROUPS.update(hk_delivery_notify=group_hk_delivery_notify)
 
 
+def group_hk_b110_scale():
+    # B110-1 (#I06): PG17 LISTEN/NOTIFY reconnect + TurnDatabaseLease <=2 connections + cj_account roster safety.
+    return script('scripts/hk_b110_scale_pg_check.py')
+
+
+GROUPS.update(hk_b110_scale=group_hk_b110_scale)
+
+
 def group_hk_typed_memory():
     return script('backend/cj_api/tests/hk_typed_memory_pg.py')
 

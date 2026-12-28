@@ -23,8 +23,20 @@ import os
 import re
 
 PEAK_CONNECTIONS = 7
+REUSED_PEAK_CONNECTIONS = 2
 MAX_CONCURRENCY = 4
 _LOGGED = set()
+
+
+def session_reuse_enabled():
+    """CJ_WORKER_DB_SESSION_REUSE=1 (default off): single-turn DB session reuse caps peak connections at 2."""
+    from .db_session_reuse import session_reuse_enabled as _enabled
+    return _enabled()
+
+
+def effective_peak_connections():
+    """Return per-turn peak connection budget (2 when session reuse is enabled, 7 otherwise)."""
+    return REUSED_PEAK_CONNECTIONS if session_reuse_enabled() else PEAK_CONNECTIONS
 
 
 class ScopeFailure(Exception):
@@ -71,15 +83,19 @@ def configured_concurrency():
     return int(value)
 
 
-def effective_concurrency(configured, pool_size):
+def effective_concurrency(configured, pool_size, *, peak_connections=None):
     """Cap by the connection pool: each running scope may need a full plan-save peak.
 
     Without a bounded pool there is nothing to guard direct connections with, so
-    scopes stay one at a time (review of #1873).
+    scopes stay one at a time (review of #1873). When CJ_WORKER_DB_SESSION_REUSE=1
+    (or an explicit peak_connections is passed), peak_connections drops from 7 to 2.
     """
     if configured == 1 or pool_size is None:
         return 1
-    return max(1, min(configured, pool_size // PEAK_CONNECTIONS))
+    peak = effective_peak_connections() if peak_connections is None else peak_connections
+    if type(peak) is not int or peak < 1:
+        raise ValueError('explicit positive peak_connections required')
+    return max(1, min(configured, pool_size // peak))
 
 
 def _log_once(configured, effective, pool_size):

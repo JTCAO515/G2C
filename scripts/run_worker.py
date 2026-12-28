@@ -228,7 +228,12 @@ def _lio_generation():
     return PipelineGeneration()
 
 
-def _worker_for_scope(database,model,auth_dir,scope,checker, *, memory_configuration=None,tools_configuration=None,draft_profile=None,place_draft_configuration=None,formal_memory_configuration=None,account_checker_builder=None,run_credential=False,assembly_planning=False,demo_planning=False,lio_confirmation=None,lio_memory_enabled=False,national_planning=False,runtime_registrations_for_run=None,runtime_reflection=None,runtime_exit_observer_for_run=None,lio_generation_factory=_lio_generation):
+def _worker_for_scope(database,model,auth_dir,scope,checker, *, memory_configuration=None,tools_configuration=None,draft_profile=None,place_draft_configuration=None,formal_memory_configuration=None,account_checker_builder=None,run_credential=False,assembly_planning=False,demo_planning=False,lio_confirmation=None,lio_memory_enabled=False,national_planning=False,runtime_registrations_for_run=None,runtime_reflection=None,runtime_exit_observer_for_run=None,lio_generation_factory=_lio_generation,session_reuse=None):
+    from cj_api.db_session_reuse import DEFAULT_MAX_TURN_CONNECTIONS, TurnDatabaseLease, session_reuse_enabled
+    use_session_reuse = session_reuse_enabled() if session_reuse is None else bool(session_reuse)
+    turn_lease = TurnDatabaseLease(database, scope, max_connections=DEFAULT_MAX_TURN_CONNECTIONS) if use_session_reuse else None
+    if turn_lease is not None:
+        database = turn_lease
     if draft_profile not in (None,'needs-structured.1','needs-current-trip.1'):
         raise CompositionUnavailable('unknown explicit draft profile')
     if place_draft_configuration is not None:
@@ -486,13 +491,25 @@ def _worker_for_scope(database,model,auth_dir,scope,checker, *, memory_configura
                 id_mask=mask_model_text if pii_mask_enabled() else None
                 lio_planning=HarnessDispatch(lio_planning,database,mask=id_mask,memory_intent=memory_intent)
                 lio_edit=ExplorationEditDispatch(database,lio_edit,exploration)
-    return RunWorker(scope=scope, messages=messages, runs=runs, provider=model, drafts=drafts,
+    base_execution_lease = (lease_run_credential if run_credential else lease_execution if reuse_connections
+                            else lease_retirement_reads if account_checker_builder is not None
+                            and getattr(tools_configuration,'services',None) is not None else nullcontext)
+    if turn_lease is not None:
+        @contextmanager
+        def _composed_execution_lease():
+            try:
+                with base_execution_lease():
+                    yield
+            finally:
+                turn_lease.release_idle()
+        effective_execution_lease = _composed_execution_lease
+    else:
+        effective_execution_lease = base_execution_lease
+    worker_instance = RunWorker(scope=scope, messages=messages, runs=runs, provider=model, drafts=drafts,
         memory=memory,edit_publisher=None if edit_config is None else edit_config.publisher,edit_results=database.edit_results,
         memory_history=history is not None,history_adapter=history,
         message_context=message_context,
-        execution_lease=(lease_run_credential if run_credential else lease_execution if reuse_connections
-                         else lease_retirement_reads if account_checker_builder is not None
-                         and getattr(tools_configuration,'services',None) is not None else nullcontext),
+        execution_lease=effective_execution_lease,
         owned_transaction_lease=(lambda: database.lease_run_transactions(runs.repository)) if reuse_connections else None,
         tools=tools_configuration,place_sources=place_sources,lio_original=lio_original,
         lio_planning=lio_planning,
@@ -505,6 +522,16 @@ def _worker_for_scope(database,model,auth_dir,scope,checker, *, memory_configura
         budget_exit=(LocalBudgetRouter(database,exit_observer_for_run=runtime_exit_observer_for_run) if tools_configuration is None else
                      LocalBudgetRouter(database,registrations=tools_configuration.registrations,
                                        registrations_for_run=runtime_registrations_for_run,exit_observer_for_run=runtime_exit_observer_for_run)))
+    if turn_lease is not None:
+        worker_instance._turn_db_lease = turn_lease
+        original_process = worker_instance.process
+        def _bounded_process(limit=20):
+            try:
+                return original_process(limit=limit)
+            finally:
+                turn_lease.close()
+        worker_instance.process = _bounded_process
+    return worker_instance
 
 
 def run_once(database, model, auth_dir, *, memory_configuration=None,memory_configuration_for_scope=None,tools_configuration=None,draft_profile=None,place_draft_configuration=None,background_jobs=None,formal_memory_configuration=None,real_services=None,account_admission=False,hk_beta_b_run_credential=False,hk_assembly_scopes=frozenset(),hk_assembly_run_credential_scopes=frozenset(),hk_demo_scopes=frozenset(),lio_confirmation=None,runtime_registrations_for_run=None,runtime_reflection=None,runtime_exit_observer_for_run=None,lio_generation_factory=_lio_generation,delivery_scan=None,on_progress=None,account_roster=False,roster_subjects=None,roster_active=None):

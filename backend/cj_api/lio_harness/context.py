@@ -93,6 +93,15 @@ class Context:
     def system(self):
         return self.sections[0].text
 
+    def global_prefix_key(self, *, include_city_directory=True):
+        """Cross-user, cross-turn Layer-0 static prefix SHA-256 (system rules + canonical tool schemas + city catalog)."""
+        from ..lio_prompt_cache import build_frozen_global_prefix
+        return build_frozen_global_prefix(
+            system_prompt=self.system,
+            tools=self.tools,
+            include_city_directory=include_city_directory,
+        ).sha256
+
     def prefix_key(self):
         """Hash of everything that must stay the same within a stretch of chat: ①②③④⑤a (plus scope_epoch if bound)."""
         if self.prefix_messages is None:

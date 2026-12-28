@@ -147,8 +147,10 @@ def serve(root):
     if re.findall(r'^Database system identifier:\s+(\d+)\s*$',pg_control,re.M)!=[birth['system_identifier']]:
         raise ValueError('HK PG17 cluster identity changed')
     binary=staging.PG17/'postgres'
+    from .resource_profiles import active_pg_tuning_args
+    tuning=active_pg_tuning_args()
     os.execv(binary,[str(binary),'-D',str(data),'-c','listen_addresses=','-c','unix_socket_directories='+HK_SOCKET,
-                    '-c','unix_socket_permissions=0700','-p','5432'])
+                    '-c','unix_socket_permissions=0700','-p','5432',*tuning])
 
 
 def activate(control,root):

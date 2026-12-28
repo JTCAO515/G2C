@@ -1,0 +1,34 @@
+# Build 110 (B110-1, #I06) — HK 2C8G steady-state resource profile overlay.
+# Stack after compose.yaml + compose.local-pg.yaml:
+#   docker compose --env-file compose.env -f deploy/hk/compose.yaml \
+#     -f deploy/hk/compose.local-pg.yaml -f deploy/hk/compose.profile-2c8g.yaml up -d
+# Total container mem_limit: 4,288 MiB (~4.19 GiB) on an 8 GiB ECS host (3.8+ GiB OS/page-cache headroom).
+# Total DB connections: 1*8 (api) + 16 (worker) + 1 (LISTEN) + 15 (ops reserve) = 40 <= 150 (pg max_connections).
+services:
+  postgres:
+    mem_limit: 1536m
+    cpus: "1.0"
+    environment:
+      CJ_HK_PG_PROFILE: "2c8g"
+  api:
+    mem_limit: 1024m
+    cpus: "0.75"
+    environment:
+      CJ_API_PROCESSES: "1"
+      CJ_BETA_DB_POOL_SIZE: "8"
+      CJ_MESSAGE_DELIVERY_NOTIFY: "1"
+  worker:
+    mem_limit: 1536m
+    cpus: "1.0"
+    environment:
+      CJ_BETA_DB_POOL_LARGE: "1"
+      CJ_BETA_DB_POOL_SIZE: "8"
+      CJ_BETA_DB_POOL_SIZE_WORKER: "16"
+      CJ_WORKER_SCOPE_CONCURRENCY: "4"
+      CJ_WORKER_DELIVERY_NOTIFY: "1"
+      CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF: "1"
+      CJ_WORKER_DB_SESSION_REUSE: "1"
+      CJ_WORKER_IDLE_BACKOFF_SECONDS: "5"
+  caddy:
+    mem_limit: 192m
+    cpus: "0.25"

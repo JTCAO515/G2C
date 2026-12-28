@@ -356,12 +356,19 @@ def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,
     from . import delivery_listener
     # #2486: with a listener, the pass also checks accounts on several pooled connections at once and, right after a
     # notification, the recently active accounts first (run_worker.DeliveryScan); without one, run_once's scan is unchanged.
-    listener=None;scan=None
+    listener=None;scan=None;fallback_schedule=None;idle_metrics=None
+    adaptive_notify=delivery_listener.adaptive_backoff_enabled()
     if delivery_listener.enabled():
         if getattr(database,'conninfo',None) is None:delivery_listener.alert_unavailable()
-        else:listener=delivery_listener.DeliveryListener(database.conninfo);scan=run_worker.DeliveryScan()
+        else:
+            listener=(delivery_listener.DeliveryListener(database.conninfo,reconnect_backoff=True)
+                      if adaptive_notify else delivery_listener.DeliveryListener(database.conninfo))
+            scan=run_worker.DeliveryScan()
+            if adaptive_notify:
+                fallback_schedule=delivery_listener.ExponentialBackoff()
+                idle_metrics=delivery_listener.IdleScanMetrics()
     while True:
-        component='deployment_gate';status='unavailable'
+        component='deployment_gate';status='unavailable';outcomes=[]
         try:
             _runtime_gate(database,runtime)
             rejected.prune()
@@ -406,11 +413,17 @@ def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,
         path=heartbeat();temporary=path.with_suffix('.tmp')
         temporary.write_text(json.dumps(dict(at=time.time(),component=component,status=status)));temporary.replace(path)
         pause=idle_sleep(pause,bool(outcomes),idle_cap) if status=='ready' else 1
+        if fallback_schedule is not None and (outcomes or status!='ready'):
+            fallback_schedule.reset()
         if _WORKER_REEXEC.is_set():_worker_reexec_if_valid()
         # #2486: after a recent-accounts-first pass the next one must check everybody; do not wait for a notification.
         if listener is not None and status=='ready' and not outcomes and not scan.full_next:
             # #2239: a wait that ended without a notification makes the next pass a one-at-a-time safety-net check.
-            if delivery_listener.idle_wait(listener,pause,beat=_beat_ready,stop=_WORKER_REEXEC.is_set)=='notified':
+            wait_kwargs=dict(beat=_beat_ready,stop=_WORKER_REEXEC.is_set)
+            if fallback_schedule is not None:
+                wait_kwargs['fallback_schedule']=fallback_schedule
+                wait_kwargs['metrics']=idle_metrics
+            if delivery_listener.idle_wait(listener,pause,**wait_kwargs)=='notified':
                 scan.woken()
             else:scan.quiet()
         else:time.sleep(pause)
