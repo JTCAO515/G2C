@@ -1,51 +1,54 @@
 // Isolated-CSP Web Checkout Client (Airwallex HK USD primary + Stripe HK/US dual-channel)
-// + Offline inline SVG Web-to-App QR Sync (ZERO innerHTML, ZERO static third-party scripts).
+// + Genuine ISO/IEC 18004 SVG Web-to-App QR Sync (ZERO innerHTML, ZERO static third-party scripts).
+// Field names and SKU IDs match backend/cj_api/commerce/web_checkout.py 1:1.
 
-const SKUS = Object.freeze({
+import { renderQrCodeSvg } from './qr-iso18004.js';
+
+export const SKUS = Object.freeze({
   china_ready_starter_pack: {
     name: 'China Ready Starter Pack',
     priceUsd: '34.99',
     requiresEsimAck: true,
     split: [
-      { label: '15-Day 10GB Mainland China eSIM', priceUsd: '19.99', note: 'Fulfilled as a separate physical/connectivity line item under HK entity (ADR-0018).' },
+      { label: '15-Day 10GB Mainland China Roaming eSIM (HK/SG Exit)', priceUsd: '19.99', note: 'Fulfilled as a separate physical/connectivity line item under HK entity (ADR-0018).' },
       { label: '14-Day Go2China Explorer Trip Pass', priceUsd: '15.00', note: 'Non-renewing digital pass synced to your account via single-use QR.' },
     ],
   },
-  sprint7d: {
+  pass_sprint_7d: {
     name: '7-Day Sprint Pass',
     priceUsd: '11.99',
     requiresEsimAck: false,
     split: [{ label: '7-Day Sprint Pass (Non-Renewing)', priceUsd: '11.99', note: 'Unlocks $5 eSIM + $8 airport pickup member coupons.' }],
   },
-  explorer14d: {
+  pass_explorer_14d: {
     name: '14-Day Explorer Pass',
     priceUsd: '19.99',
     requiresEsimAck: false,
     split: [{ label: '14-Day Explorer Pass (Non-Renewing)', priceUsd: '19.99', note: 'Most popular. Unlocks $5 eSIM + $8 airport pickup member coupons.' }],
   },
-  explorer30d: {
-    name: '30-Day Deep Pass',
+  pass_explorer_30d: {
+    name: '30-Day Explorer Pass',
     priceUsd: '29.99',
     requiresEsimAck: false,
-    split: [{ label: '30-Day Deep Pass (Non-Renewing)', priceUsd: '29.99', note: '30-day visa-free stay coverage + $5 eSIM & $8 pickup coupons.' }],
+    split: [{ label: '30-Day Explorer Pass (Non-Renewing)', priceUsd: '29.99', note: '30-day visa-free stay coverage + $5 eSIM & $8 pickup coupons.' }],
   },
-  duo14d: {
-    name: '14-Day Duo Pass (2 Travelers)',
+  pass_duo_14d: {
+    name: 'Duo 14-Day Pass',
     priceUsd: '34.99',
     requiresEsimAck: false,
-    split: [{ label: '14-Day Duo Pass · 2 Seats', priceUsd: '34.99', note: 'Unlocks 2× $5 eSIM coupons + $8 airport pickup coupon.' }],
+    split: [{ label: 'Duo 14-Day Pass · 2 Seats', priceUsd: '34.99', note: '2-seat companion binding. Unlocks 2× $5 eSIM coupons + $8 airport pickup coupon.' }],
   },
-  guardian14d: {
-    name: '14-Day Guardian Pass',
+  pass_guardian_14d: {
+    name: 'Guardian VIP Pass',
     priceUsd: '49.99',
     requiresEsimAck: false,
-    split: [{ label: '14-Day Guardian Pass + 3 Concierge Calls', priceUsd: '49.99', note: 'Includes 3 bilingual phone calls + $5 eSIM & $8 pickup coupons.' }],
+    split: [{ label: 'Guardian VIP Pass + 5× 24/7 Human Support', priceUsd: '49.99', note: 'Includes 5× 24/7 bilingual remote support + $5 eSIM & $8 pickup coupons.' }],
   },
-  business_annual: {
-    name: 'Business Annual Pass',
+  pass_business_annual: {
+    name: 'China Business Annual',
     priceUsd: '59.99',
     requiresEsimAck: false,
-    split: [{ label: 'Business Annual Pass (365 days)', priceUsd: '59.99', note: 'Year-round multi-trip access + expense receipt packs.' }],
+    split: [{ label: 'China Business Annual (365 days)', priceUsd: '59.99', note: 'Year-round multi-trip access + expense receipt packs.' }],
   },
 });
 
@@ -55,71 +58,23 @@ const RAIL_LABELS = Object.freeze({
   stripe_us: 'Stripe US · Backup Channel (USD)',
 });
 
-function buildQrSvg(doc, payload) {
-  const ns = 'http://www.w3.org/2000/svg';
-  const size = 25;
-  const grid = Array.from({ length: size }, () => Array(size).fill(false));
-  const reserved = Array.from({ length: size }, () => Array(size).fill(false));
-
-  const placeFinder = (row, col) => {
-    for (let dr = -1; dr <= 7; dr += 1) {
-      for (let dc = -1; dc <= 7; dc += 1) {
-        const r = row + dr;
-        const c = col + dc;
-        if (r < 0 || r >= size || c < 0 || c >= size) continue;
-        reserved[r][c] = true;
-        const inFinder = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
-        const border = dr === 0 || dr === 6 || dc === 0 || dc === 6;
-        const core = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
-        grid[r][c] = inFinder && (border || core);
-      }
-    }
-  };
-  placeFinder(0, 0);
-  placeFinder(0, size - 7);
-  placeFinder(size - 7, 0);
-
-  const bytes = new TextEncoder().encode(payload);
-  let state = 0x811c9dc5;
-  for (const b of bytes) {
-    state ^= b;
-    state = Math.imul(state, 0x01000193) >>> 0;
+/**
+ * Strictly validate any Web-to-App QR Universal Link before setting link.href or rendering QR.
+ * Prevents open-redirect or `javascript:` URI injection from compromised responses.
+ */
+export function validateSafeHandoffUrl(rawUrl) {
+  if (typeof rawUrl !== 'string' || !rawUrl) return null;
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.origin !== 'https://go2china.space' || parsed.pathname !== '/r/sync') return null;
+    if (parsed.hash || parsed.username || parsed.password) return null;
+    const token = parsed.searchParams.get('ht');
+    if (!token || !/^ht_[A-Za-z0-9_.-]{20,240}$/.test(token)) return null;
+    if (Array.from(parsed.searchParams.keys()).length !== 1) return null;
+    return `${parsed.origin}${parsed.pathname}?ht=${encodeURIComponent(token)}`;
+  } catch {
+    return null;
   }
-  let bitIdx = 0;
-  for (let r = 0; r < size; r += 1) {
-    for (let c = 0; c < size; c += 1) {
-      if (reserved[r][c]) continue;
-      const byte = bytes[Math.floor(bitIdx / 8) % Math.max(1, bytes.length)] ?? 0;
-      const bit = (byte >> (bitIdx % 8)) & 1;
-      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-      grid[r][c] = Boolean((bit ^ ((state >>> 31) & 1)) ^ ((r + c) % 2 === 0 ? 1 : 0));
-      bitIdx += 1;
-    }
-  }
-
-  const svg = doc.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', `0 0 ${size} ${size}`);
-  svg.setAttribute('class', 'co-qr-svg');
-  svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', 'Web-to-App sync QR code');
-  const bg = doc.createElementNS(ns, 'rect');
-  bg.setAttribute('width', String(size));
-  bg.setAttribute('height', String(size));
-  bg.setAttribute('fill', '#ffffff');
-  svg.append(bg);
-  for (let r = 0; r < size; r += 1) {
-    for (let c = 0; c < size; c += 1) {
-      if (!grid[r][c]) continue;
-      const cell = doc.createElementNS(ns, 'rect');
-      cell.setAttribute('x', String(c));
-      cell.setAttribute('y', String(r));
-      cell.setAttribute('width', '1');
-      cell.setAttribute('height', '1');
-      cell.setAttribute('fill', '#271f28');
-      svg.append(cell);
-    }
-  }
-  return svg;
 }
 
 export function initCheckoutClient() {
@@ -132,6 +87,8 @@ export function initCheckoutClient() {
   const esimAck = document.getElementById('co-esim-ack');
   const railNotice = document.getElementById('co-rail-notice');
   const payBtn = document.getElementById('co-pay-btn');
+  const checkStatusBtn = document.getElementById('co-check-status-btn');
+  const paymentElementWrap = document.getElementById('co-payment-element');
   const statusEl = document.getElementById('co-status');
   const qrBox = document.getElementById('co-qr-box');
   const qrMount = document.getElementById('co-qr-mount');
@@ -148,6 +105,7 @@ export function initCheckoutClient() {
 
   let sessionId = null;
   let railsEnabled = false;
+  let starterPackEsimReady = false;
   let activeCheckoutSessionId = null;
 
   function renderSku() {
@@ -176,19 +134,26 @@ export function initCheckoutClient() {
 
   function updatePayButtonState() {
     const sku = SKUS[skuSelect.value] || SKUS.china_ready_starter_pack;
+    const isStarter = skuSelect.value === 'china_ready_starter_pack';
     const ackOk = !sku.requiresEsimAck || Boolean(esimAck?.checked);
-    payBtn.disabled = !railsEnabled || !sessionId || !ackOk;
+    const esimReadyOk = !isStarter || starterPackEsimReady;
+    payBtn.disabled = !railsEnabled || !sessionId || !ackOk || !esimReadyOk;
   }
 
   skuSelect.addEventListener('change', renderSku);
   esimAck?.addEventListener('change', updatePayButtonState);
 
-  function showQrHandoff(universalLink, expiresAt) {
+  function showQrHandoff(rawUniversalLink, expiresAt) {
     if (!qrBox || !qrMount || !qrLink || !qrExp) return;
-    qrMount.replaceChildren(buildQrSvg(document, universalLink));
-    qrLink.href = universalLink;
-    qrLink.textContent = universalLink;
-    qrExp.textContent = `Single-use anti-replay token expires at ${expiresAt}`;
+    const safeUrl = validateSafeHandoffUrl(rawUniversalLink);
+    if (!safeUrl) {
+      if (statusEl) statusEl.textContent = 'Received an invalid sync link from server; blocked for safety.';
+      return;
+    }
+    qrMount.replaceChildren(renderQrCodeSvg(document, safeUrl));
+    qrLink.href = safeUrl;
+    qrLink.textContent = 'Open Go2China App Sync Link';
+    qrExp.textContent = `Single-use anti-replay QR token expires at ${expiresAt}`;
     qrBox.hidden = false;
   }
 
@@ -205,12 +170,42 @@ export function initCheckoutClient() {
     });
     if (!resp.ok) return;
     const data = await resp.json();
-    if (data?.universal_link && data?.expires_at) {
-      showQrHandoff(data.universal_link, data.expires_at);
+    if (data?.qr_universal_link && data?.expires_at) {
+      showQrHandoff(data.qr_universal_link, data.expires_at);
+    }
+  }
+
+  async function checkCheckoutSessionStatus() {
+    if (!activeCheckoutSessionId || !sessionId || !statusEl) return;
+    const resp = await fetch(
+      `/api/checkout?op=session-status&session_id=${encodeURIComponent(activeCheckoutSessionId)}`,
+      {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+          'X-Chat-Session': sessionId,
+        },
+        cache: 'no-store',
+      },
+    );
+    if (!resp.ok) {
+      statusEl.textContent = 'Unable to confirm payment status right now. Please try again.';
+      return;
+    }
+    const data = await resp.json();
+    if (data.status === 'confirmed') {
+      statusEl.textContent = `Payment confirmed (${data.net_display_usd} ${data.currency}). Generating single-use Web-to-App sync QR…`;
+      if (checkStatusBtn) checkStatusBtn.hidden = true;
+      await refreshHandoffQr();
+    } else if (data.status === 'payment_pending') {
+      statusEl.textContent = `Session ${data.session_id} is still awaiting payment confirmation on ${RAIL_LABELS[data.payment_rail] || data.payment_rail}.`;
+    } else {
+      statusEl.textContent = `Checkout session ${data.session_id} status: ${data.status}.`;
     }
   }
 
   document.getElementById('co-qr-refresh')?.addEventListener('click', refreshHandoffQr);
+  checkStatusBtn?.addEventListener('click', checkCheckoutSessionStatus);
 
   payBtn.addEventListener('click', async () => {
     if (!railsEnabled || !sessionId || !statusEl) return;
@@ -239,9 +234,20 @@ export function initCheckoutClient() {
         return;
       }
       activeCheckoutSessionId = data.session_id;
-      statusEl.textContent = `Checkout session ${data.session_id} created on ${RAIL_LABELS[data.rail] || data.rail}.`;
-      if (data.status === 'paid') {
+      const railName = RAIL_LABELS[data.payment_rail] || data.payment_rail;
+      if (data.status === 'confirmed') {
+        statusEl.textContent = `Payment confirmed on ${railName}. Generating Web-to-App sync QR…`;
         await refreshHandoffQr();
+      } else {
+        // Never treat payment_pending as paid! Mount explicit hosted-SDK status handoff & poll button.
+        statusEl.textContent =
+          `Checkout session ${data.session_id} created on ${railName} (${data.net_display_usd} ${data.currency}, status: ${data.status}). Complete hosted payment confirmation, then click "Check Payment Status" to unlock your QR sync code.`;
+        if (paymentElementWrap) {
+          paymentElementWrap.hidden = false;
+          paymentElementWrap.dataset.paymentRail = data.payment_rail;
+          paymentElementWrap.dataset.paymentIntentId = data.payment_intent_id || '';
+        }
+        if (checkStatusBtn) checkStatusBtn.hidden = false;
       }
     } catch {
       statusEl.textContent = 'Network unavailable. No charge was made.';
@@ -261,11 +267,12 @@ export function initCheckoutClient() {
     if (chatState?.authenticated && chatState?.session_id) {
       sessionId = chatState.session_id;
     }
-    const available = Array.isArray(coState?.available_rails) ? coState.available_rails : [];
-    railsEnabled = coState?.checkout_enabled === true && available.length > 0;
-    if (railSelect && available.length > 0) {
+    const configured = Array.isArray(coState?.configured_rails) ? coState.configured_rails : [];
+    railsEnabled = coState?.checkout_enabled === true && configured.length > 0;
+    starterPackEsimReady = coState?.starter_pack_esim_ready === true;
+    if (railSelect && configured.length > 0) {
       railSelect.replaceChildren();
-      for (const rail of available) {
+      for (const rail of configured) {
         const opt = document.createElement('option');
         opt.value = rail;
         opt.textContent = RAIL_LABELS[rail] || rail;
@@ -279,6 +286,9 @@ export function initCheckoutClient() {
       } else if (!sessionId) {
         railNotice.textContent =
           'Payment rails ready. Sign in to your Go2China account at /login first so your Trip Pass & QR sync bind securely to your account.';
+      } else if (!starterPackEsimReady && skuSelect.value === 'china_ready_starter_pack') {
+        railNotice.textContent =
+          'Standalone Trip Passes are ready, while Starter Pack eSIM fulfillment is currently paused (fail-closed).';
       } else {
         railNotice.textContent = `Active payment rail: ${RAIL_LABELS[coState.primary_rail] || coState.primary_rail}.`;
       }

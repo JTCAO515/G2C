@@ -368,10 +368,17 @@ private struct LioProfilePreview: View {
 struct LioSubscriptionView: View {
     let language: LioLanguage
     @State private var store: LioTripPassStore
+    private let ownsStoreLifecycle: Bool
 
-    init(language: LioLanguage, store: LioTripPassStore = LioTripPassStore()) {
+    init(language: LioLanguage, store: LioTripPassStore? = nil) {
         self.language = language
-        _store = State(initialValue: store)
+        if let customStore = store {
+            _store = State(initialValue: customStore)
+            self.ownsStoreLifecycle = true
+        } else {
+            _store = State(initialValue: LioTripPassStore.shared)
+            self.ownsStoreLifecycle = false
+        }
     }
 
     var body: some View {
@@ -410,7 +417,9 @@ struct LioSubscriptionView: View {
             await store.loadCatalogAndEntitlements()
         }
         .onDisappear {
-            store.stopObservingTransactions()
+            if ownsStoreLifecycle {
+                store.stopObservingTransactions()
+            }
         }
     }
 
@@ -445,10 +454,23 @@ struct LioSubscriptionView: View {
                 .font(.caption)
                 .foregroundStyle(LioTheme.inkSecondary)
             }
-            Text(language.text(entitlement.plan.nameEN, entitlement.plan.nameZH))
+            Text(entitlement.plan.localizedName(language))
                 .font(LioTheme.display(.title3).weight(.bold))
                 .foregroundStyle(LioTheme.ink)
-            Text(entitlement.plan.physicalPerksSummary(language))
+            Text(
+                entitlement.syncedWithAccount
+                    ? entitlement.plan.physicalPerksSummary(language)
+                    : LioSubscriptionPlans.localize(
+                        language,
+                        en: "Sign in to sync member eSIM & airport pickup coupons to Travel Wallet.",
+                        zh: "登录账号后即可在旅行卡包中同步会员 eSIM 与接机抵扣券。",
+                        ja: "サインインすると会員eSIM・空港送迎クーポンが同期されます。",
+                        ko: "로그인하면 회원 eSIM 및 공항 픽업 쿠폰이 동기화됩니다.",
+                        fr: "Connectez-vous pour synchroniser vos coupons eSIM et transfert.",
+                        es: "Inicia sesión para sincronizar tus cupones de eSIM y traslado.",
+                        ru: "Войдите в аккаунт для синхронизации купонов eSIM и трансфера."
+                    )
+            )
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
         }
@@ -498,7 +520,7 @@ struct LioSubscriptionView: View {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
-                        Text(language.text(plan.nameEN, plan.nameZH))
+                        Text(plan.localizedName(language))
                             .font(LioTheme.display(.title3).weight(.bold))
                             .foregroundStyle(LioTheme.ink)
                         if plan.highlighted {
@@ -547,7 +569,7 @@ struct LioSubscriptionView: View {
                 }
             }
             .buttonStyle(LioSecondaryButtonStyle())
-            .disabled(isPurchasing || !store.canPurchaseFromStoreKit)
+            .disabled(isActivePlan || isPurchasing || !store.canPurchaseFromStoreKit)
             .accessibilityIdentifier("lio.subscription.\(plan.id)")
         }
         .padding(LioTheme.Spacing.md)
@@ -588,7 +610,7 @@ struct LioSubscriptionView: View {
                             .font(.footnote.weight(.semibold))
                             .frame(width: 132, alignment: .leading)
                         ForEach(LioSubscriptionPlans.plans) { plan in
-                            Text(plan.priceText)
+                            Text(store.displayPrice(for: plan))
                                 .font(.footnote.weight(.semibold))
                                 .monospacedDigit()
                                 .frame(width: 68)
@@ -631,6 +653,42 @@ struct LioSubscriptionView: View {
             ))
             .font(.caption)
             .foregroundStyle(LioTheme.inkSecondary)
+            HStack(spacing: LioTheme.Spacing.md) {
+                Link(
+                    LioSubscriptionPlans.localize(
+                        language,
+                        en: "Terms of Use (EULA)",
+                        zh: "使用条款（EULA）",
+                        ja: "利用規約（EULA）",
+                        ko: "이용약관 (EULA)",
+                        fr: "Conditions d’utilisation",
+                        es: "Términos de uso",
+                        ru: "Условия использования"
+                    ),
+                    destination: LioAppStoreReleaseFeature.termsURL
+                )
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(LioTheme.vermilion)
+                .accessibilityIdentifier("lio.subscription.terms")
+
+                Link(
+                    LioSubscriptionPlans.localize(
+                        language,
+                        en: "Privacy Policy",
+                        zh: "隐私政策",
+                        ja: "プライバシーポリシー",
+                        ko: "개인정보 처리방침",
+                        fr: "Politique de confidentialité",
+                        es: "Política de privacidad",
+                        ru: "Политика конфиденциальности"
+                    ),
+                    destination: LioAppStoreReleaseFeature.privacyURL
+                )
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(LioTheme.vermilion)
+                .accessibilityIdentifier("lio.subscription.privacy")
+            }
+            .padding(.top, 4)
         }
         .padding(LioTheme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)

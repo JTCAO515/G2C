@@ -75,6 +75,14 @@ const canonical = canonicalUrl('/checkout');
           Create Secure Checkout Session
         </button>
 
+        <div id="co-payment-element" class="co-notice" hidden>
+          Hosted payment SDK container (Airwallex HK / Stripe Elements mount target — zero raw card inputs on Go2China servers).
+        </div>
+
+        <button type="button" id="co-check-status-btn" class="co-btn" hidden>
+          Check Payment Status &amp; Unlock Sync QR
+        </button>
+
         <p id="co-status" class="co-muted" role="status" aria-live="polite"></p>
       </section>
 

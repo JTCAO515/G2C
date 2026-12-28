@@ -5,23 +5,24 @@ How it works:
   2. Before opening an SSE stream for a `turn_id`, the browser calls `POST /api/chat?op=stream-token`
      (protected by Origin/Fetch-Metadata + `X-Chat-Session` CSRF).
   3. `/api/chat` exchanges the HttpOnly session token server-side at HK `POST /v2/turns/stream-tokens`
-     for a **short-lived (default 60s, max 90s) turn-scoped HMAC stream token**.
-  4. Browser connects directly to `https://api.go2china.space/v2/turns/{turn_id}/events` with the
-     short-lived stream token — NEVER exposing the long-lived account session token to JavaScript
-     and offloading long-lived SSE connections completely from Vercel!
+     for a **short-lived (default 60s, max 90s), single-use turn-scoped HMAC stream token**.
+  4. Browser connects directly to `https://api.go2china.space/v2/turns/{turn_id}/events` passing the
+     short-lived stream token exclusively via `Authorization: Bearer g2csse1.*` header (NEVER URL query)
+     — offloading long-lived SSE connections completely from Vercel!
 
 Security invariants (fail-closed):
   - Dedicated >= 32-byte server secret (`CJ_SSE_STREAM_TOKEN_SECRET_B64` or explicit `secret_key`).
   - Token is bound strictly to `(scope, turn_id, jti, exp, purpose='v2_turns_sse')`.
-  - Any expired, tampered, wrong-purpose, or cross-turn token is rejected with 401.
-  - Built-in sliding-window issuance rate limiter (default 30 tokens / 60s per scope).
+  - Strict single-use `jti` consumption (`verify_and_consume`) prevents token replay within the TTL window.
+  - Per-scope active concurrent SSE stream cap (default <= 2) prevents connection-slot exhaustion.
+  - Bounded in-memory eviction on both rate-limit buckets and consumed-jti table prevents OOM.
 """
 from __future__ import annotations
 
 import base64
 from collections import deque
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 import hashlib
 import hmac
 import json
@@ -33,10 +34,12 @@ import time
 from typing import Callable, Mapping
 
 ENV_SSE_STREAM_TOKEN_SECRET_B64 = 'CJ_SSE_STREAM_TOKEN_SECRET_B64'
+ENV_SSE_DIRECT_BASE_URL = 'CJ_SSE_DIRECT_BASE_URL'
 MIN_SSE_SECRET_BYTES = 32
 DEFAULT_SSE_TOKEN_TTL_SECONDS = 60
 MIN_SSE_TOKEN_TTL_SECONDS = 15
 MAX_SSE_TOKEN_TTL_SECONDS = 90
+DEFAULT_MAX_CONCURRENT_STREAMS_PER_SCOPE = 2
 SSE_TOKEN_PURPOSE = 'v2_turns_sse'
 SSE_TOKEN_PREFIX = 'g2csse1.'
 _TURN_ID_RE = re.compile(r'^[A-Za-z0-9_-]{1,128}$')
@@ -47,7 +50,7 @@ class SseStreamTokenNotConfiguredError(RuntimeError):
 
 
 class SseStreamTokenError(ValueError):
-    """Raised when an SSE stream token is invalid, expired, tampered, or bound to a different turn."""
+    """Raised when an SSE stream token is invalid, expired, replayed, tampered, or bound to a different turn."""
 
 
 class SseStreamTokenRateLimitError(RuntimeError):
@@ -56,6 +59,10 @@ class SseStreamTokenRateLimitError(RuntimeError):
     def __init__(self, retry_after_seconds: int) -> None:
         super().__init__('sse stream token rate limit exceeded')
         self.retry_after_seconds = retry_after_seconds
+
+
+class SseConcurrencyLimitError(RuntimeError):
+    """Raised when a caller exceeds the concurrent active SSE stream limit for their scope."""
 
 
 def resolve_sse_stream_secret(
@@ -96,6 +103,7 @@ class IssuedSseStreamToken:
             'ttl_seconds': self.ttl_seconds,
             'token_type': 'Bearer',
             'purpose': SSE_TOKEN_PURPOSE,
+            'single_use': True,
         }
         if direct_base_url:
             base = direct_base_url.rstrip('/')
@@ -112,7 +120,7 @@ class VerifiedSseStreamClaims:
 
 
 class SseDirectTokenService:
-    """Issues and verifies short-lived turn-scoped SSE direct-connect tokens with rate limiting."""
+    """Issues and verifies single-use short-lived turn-scoped SSE tokens with rate & concurrency limits."""
 
     def __init__(
         self,
@@ -121,15 +129,32 @@ class SseDirectTokenService:
         env: Mapping[str, str] | None = None,
         max_per_window: int = 30,
         window_seconds: float = 60.0,
+        max_concurrent_streams_per_scope: int = DEFAULT_MAX_CONCURRENT_STREAMS_PER_SCOPE,
+        max_tracked_jtis: int = 20_000,
+        max_rate_buckets: int = 10_000,
         clock: Callable[[], float] = time.time,
     ) -> None:
         self._explicit_secret = secret_key
         self._env = env
         self._max_per_window = max_per_window
         self._window_seconds = window_seconds
+        self._max_concurrent = max(1, int(max_concurrent_streams_per_scope))
+        self._max_tracked_jtis = max(32, int(max_tracked_jtis))
+        self._max_rate_buckets = max(32, int(max_rate_buckets))
         self._clock = clock
         self._lock = threading.Lock()
         self._buckets: dict[str, deque[float]] = {}
+        self._consumed_jtis: dict[str, int] = {}
+        self._active_streams: dict[str, int] = {}
+
+    @classmethod
+    def from_env(cls, env: Mapping[str, str] | None = None) -> 'SseDirectTokenService | None':
+        source = os.environ if env is None else env
+        try:
+            secret = resolve_sse_stream_secret(None, env=source)
+        except SseStreamTokenNotConfiguredError:
+            return None
+        return cls(secret_key=secret, env=source)
 
     def _secret(self, env_override: Mapping[str, str] | None = None) -> bytes:
         return resolve_sse_stream_secret(
@@ -137,9 +162,30 @@ class SseDirectTokenService:
             env=env_override if env_override is not None else self._env,
         )
 
+    def _evict_stale_locked(self, now_ts: float) -> None:
+        now_int = int(now_ts)
+        if len(self._consumed_jtis) >= self._max_tracked_jtis:
+            expired_jtis = [j for j, exp in self._consumed_jtis.items() if exp <= now_int]
+            for j in expired_jtis:
+                self._consumed_jtis.pop(j, None)
+            while len(self._consumed_jtis) >= self._max_tracked_jtis:
+                self._consumed_jtis.pop(next(iter(self._consumed_jtis)), None)
+
+        if len(self._buckets) >= self._max_rate_buckets:
+            cutoff = now_ts - self._window_seconds
+            empty_scopes = [
+                sc for sc, dq in self._buckets.items()
+                if not dq or dq[-1] <= cutoff
+            ]
+            for sc in empty_scopes:
+                self._buckets.pop(sc, None)
+            while len(self._buckets) >= self._max_rate_buckets:
+                self._buckets.pop(next(iter(self._buckets)), None)
+
     def _enforce_rate_limit(self, scope: str, now_ts: float) -> None:
         cutoff = now_ts - self._window_seconds
         with self._lock:
+            self._evict_stale_locked(now_ts)
             bucket = self._buckets.get(scope)
             if bucket is None:
                 bucket = deque()
@@ -204,6 +250,7 @@ class SseDirectTokenService:
         token: str,
         *,
         expected_turn_id: str | None = None,
+        consume: bool = False,
         env_override: Mapping[str, str] | None = None,
     ) -> VerifiedSseStreamClaims:
         secret = self._secret(env_override)
@@ -233,9 +280,32 @@ class SseDirectTokenService:
         exp = claims.get('e')
         if not scope or not _TURN_ID_RE.fullmatch(turn_id) or not jti or type(exp) is not int:
             raise SseStreamTokenError('stream token claims incomplete')
-        if int(self._clock()) >= exp:
+        now_ts = float(self._clock())
+        if int(now_ts) >= exp:
             raise SseStreamTokenError('stream token expired')
         if expected_turn_id is not None and turn_id != expected_turn_id:
             raise SseStreamTokenError('stream token turn_id mismatch')
 
+        if consume:
+            with self._lock:
+                self._evict_stale_locked(now_ts)
+                if jti in self._consumed_jtis:
+                    raise SseStreamTokenError('stream token jti already consumed')
+                self._consumed_jtis[jti] = exp
+
         return VerifiedSseStreamClaims(scope=scope, turn_id=turn_id, jti=jti, exp=exp)
+
+    def acquire_stream_slot(self, scope: str) -> None:
+        with self._lock:
+            current = self._active_streams.get(scope, 0)
+            if current >= self._max_concurrent:
+                raise SseConcurrencyLimitError('concurrent SSE stream limit exceeded for scope')
+            self._active_streams[scope] = current + 1
+
+    def release_stream_slot(self, scope: str) -> None:
+        with self._lock:
+            current = self._active_streams.get(scope, 0)
+            if current <= 1:
+                self._active_streams.pop(scope, None)
+            else:
+                self._active_streams[scope] = current - 1

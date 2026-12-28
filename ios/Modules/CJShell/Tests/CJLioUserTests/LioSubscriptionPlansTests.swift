@@ -20,6 +20,8 @@ import Testing
         var entitlements: [LioStoreKitTransactionRecord] = []
         var restoreError: Error?
         var restoreCallCount = 0
+        var purchaseCallCount = 0
+        var finishedTransactionIDs: [String] = []
         private var streamContinuation: AsyncStream<LioStoreKitTransactionRecord>.Continuation?
 
         func configure(
@@ -45,6 +47,7 @@ import Testing
         }
 
         func purchase(productID: String) async throws -> LioStoreKitPurchaseOutcome {
+            purchaseCallCount += 1
             if let purchaseError { throw purchaseError }
             return purchaseOutcomes[productID] ?? .productUnavailable
         }
@@ -67,12 +70,18 @@ import Testing
             streamContinuation?.yield(record)
         }
 
+        func finishTransaction(id: String) async {
+            finishedTransactionIDs.append(id)
+        }
+
         func restorePurchases() async throws {
             restoreCallCount += 1
             if let restoreError { throw restoreError }
         }
 
         func restoreCalls() -> Int { restoreCallCount }
+        func purchaseCalls() -> Int { purchaseCallCount }
+        func finishedIDs() -> [String] { finishedTransactionIDs }
     }
 
     private struct FakeNetworkError: Error {}
@@ -99,9 +108,11 @@ import Testing
         }
     }
 
-    @Test func storeKitConfigFileMatchesAllSixSKUsAndExactPrices() throws {
+    @Test func storeKitConfigFileMatchesAllSixSKUsAndExactPricesAndHasNoPlaceholderTeamID() throws {
         let configURL = Self.iosRoot.appendingPathComponent("App/Go2ChinaTripPasses.storekit")
-        let data = try Data(contentsOf: configURL)
+        let rawText = try String(contentsOf: configURL, encoding: .utf8)
+        #expect(!rawText.contains("REPLACE_TEAM_ID"))
+        let data = Data(rawText.utf8)
         let root = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
         let nonRenewing = try #require(root["nonRenewingSubscriptions"] as? [[String: Any]])
         let groups = try #require(root["subscriptionGroups"] as? [[String: Any]])
@@ -120,6 +131,27 @@ import Testing
         }
     }
 
+    @Test func appStoreReleaseFeatureGateFailsClosedOnReleaseAndParsesBoolAndString() {
+        // Beta build defaults ON
+        #expect(LioAppStoreReleaseFeature.showsTripPassStore(info: [:]))
+        #expect(LioAppStoreReleaseFeature.showsTripPassStore(info: ["G2CAppStoreRelease": false]))
+        // App Store Release defaults OFF (fail-closed) unless explicitly opted in
+        #expect(!LioAppStoreReleaseFeature.showsTripPassStore(info: ["G2CAppStoreRelease": true]))
+        #expect(!LioAppStoreReleaseFeature.showsTripPassStore(info: ["G2CAppStoreRelease": "1"]))
+        #expect(LioAppStoreReleaseFeature.showsTripPassStore(info: [
+            "G2CAppStoreRelease": true,
+            "G2CTripPassStoreEnabled": true,
+        ]))
+        #expect(LioAppStoreReleaseFeature.showsTripPassStore(info: [
+            "G2CAppStoreRelease": "true",
+            "G2CTripPassStoreEnabled": "1",
+        ]))
+        #expect(!LioAppStoreReleaseFeature.showsTripPassStore(info: [
+            "G2CAppStoreRelease": false,
+            "G2CTripPassStoreEnabled": false,
+        ]))
+    }
+
     @Test func benefitsMakeNoUnlimitedPromiseAndMatchSixPlans() {
         for benefit in LioSubscriptionPlans.benefits {
             #expect(benefit.values.count == LioSubscriptionPlans.plans.count)
@@ -129,7 +161,7 @@ import Testing
         }
     }
 
-    @Test func storeKit2LiveImplementationIsPresentWithZeroWebSteering() throws {
+    @Test func storeKit2LiveImplementationIsPresentWithEULALinksAndZeroWebSteering() throws {
         let storeSource = try String(
             contentsOf: Self.shellRoot.appendingPathComponent("Sources/CJLioUser/LioTripPassStore.swift"),
             encoding: .utf8
@@ -140,11 +172,21 @@ import Testing
         #expect(storeSource.contains("Transaction.updates"))
         #expect(storeSource.contains("Transaction.currentEntitlements"))
         #expect(storeSource.contains("AppStore.sync()"))
+        #expect(storeSource.contains("finishTransaction(id:"))
+        #expect(storeSource.contains("jwsRepresentation"))
+        #expect(storeSource.contains("deinit"))
 
         let meViewSource = try String(
             contentsOf: Self.shellRoot.appendingPathComponent("Sources/CJLioUser/LioMeView.swift"),
             encoding: .utf8
         )
+        // Apple 3.1.2(c) legal links & live localized price display in comparison table
+        #expect(meViewSource.contains("LioAppStoreReleaseFeature.termsURL"))
+        #expect(meViewSource.contains("LioAppStoreReleaseFeature.privacyURL"))
+        #expect(meViewSource.contains("store.displayPrice(for: plan)"))
+        #expect(meViewSource.contains("isActivePlan"))
+        #expect(meViewSource.contains("entitlement.syncedWithAccount"))
+
         // Apple 3.1.1 hard red line: iOS Trip Pass view must NEVER steer users to web checkout!
         for forbidden in ["go2china.space/checkout", "go2china.space/start", "buy on web", "网页购买"] {
             #expect(!storeSource.localizedCaseInsensitiveContains(forbidden))
@@ -152,7 +194,7 @@ import Testing
         }
     }
 
-    @Test @MainActor func storeKit2PurchaseSyncRevocationRestoreAndOfflineFallback() async throws {
+    @Test @MainActor func storeKit2PurchaseSyncDelayedFinishRevocationRestoreAndOfflineFallback() async throws {
         let now = Date(timeIntervalSince1970: 1_800_000_000)
         let client = FakeStoreKitClient()
         let products = LioSubscriptionPlans.plans.map {
@@ -170,7 +212,8 @@ import Testing
             purchaseDate: now,
             expirationDate: nil,
             revocationDate: nil,
-            isVerified: true
+            isVerified: true,
+            jwsRepresentation: "header.payload.signature"
         )
         await client.configure(
             products: products,
@@ -184,7 +227,12 @@ import Testing
 
         actor SyncRecorder {
             var syncedIDs: [String] = []
-            func record(_ id: String) { syncedIDs.append(id) }
+            var shouldSucceed = true
+            func setSuccess(_ value: Bool) { shouldSucceed = value }
+            func record(_ id: String) -> Bool {
+                syncedIDs.append(id)
+                return shouldSucceed
+            }
             func all() -> [String] { syncedIDs }
         }
         let recorder = SyncRecorder()
@@ -194,7 +242,6 @@ import Testing
             clock: { now.addingTimeInterval(60) },
             entitlementSyncHandler: { tx in
                 await recorder.record(tx.transactionID)
-                return true
             }
         )
         store.startObservingTransactions()
@@ -203,7 +250,7 @@ import Testing
         #expect(store.canPurchaseFromStoreKit)
         #expect(store.activeEntitlement == nil)
 
-        // 1. Purchase 14-Day Explorer Pass -> verified, active for 14 days, synced to account.
+        // 1. Purchase 14-Day Explorer Pass -> verified, active for 14 days, synced to account, THEN finished.
         await store.purchase(explorer14)
         let active = try #require(store.activeEntitlement)
         #expect(active.plan.id == "explorer14d")
@@ -211,7 +258,13 @@ import Testing
         #expect(active.isActive(at: now.addingTimeInterval(13 * 86_400)))
         #expect(!active.isActive(at: now.addingTimeInterval(15 * 86_400)))
         #expect(await recorder.all() == ["2000000888123"])
-        #expect(store.notice == .activated(planID: "explorer14d"))
+        #expect(await client.finishedIDs() == ["2000000888123"])
+        #expect(store.notice == .activated(planID: "explorer14d", synced: true))
+
+        // 1b. Attempting to re-purchase an already-active plan is a safe no-op (prevents double charge).
+        let callsBeforeDuplicate = await client.purchaseCalls()
+        await store.purchase(explorer14)
+        #expect(await client.purchaseCalls() == callsBeforeDuplicate)
 
         // 2. Cancelled, pending, and unverified purchases fail closed cleanly.
         await store.purchase(try #require(LioSubscriptionPlans.plan(forSKU: "pass_sprint_7d")))
@@ -219,7 +272,7 @@ import Testing
         await store.purchase(try #require(LioSubscriptionPlans.plan(forSKU: "pass_explorer_30d")))
         #expect(store.notice == .pendingApproval)
         await store.purchase(try #require(LioSubscriptionPlans.plan(forSKU: "pass_guardian_14d")))
-        #expect(store.notice == .verificationFailed)
+        #expect(store.notice == .validationFailed)
 
         // 3. Transaction.updates revocation immediately clears active entitlement.
         let revokedTx = LioStoreKitTransactionRecord(
@@ -234,7 +287,22 @@ import Testing
         try await Task.sleep(for: .milliseconds(40))
         #expect(store.activeEntitlement == nil)
 
-        // 4. Restore purchases invokes AppStore.sync() and recovers an active Guardian entitlement.
+        // 4. Failed backend sync does NOT finish StoreKit transaction and emits .syncPending (no false coupon claim).
+        await recorder.setSuccess(false)
+        await store.purchase(explorer14)
+        #expect(store.activeEntitlement?.syncedWithAccount == false)
+        #expect(store.notice == .syncPending(planID: "explorer14d"))
+        #expect(await client.finishedIDs().filter { $0 == "2000000888123" }.count == 2) // initial purchase + revocation only; failed sync NOT finished!
+        let pendingMsg = try #require(store.noticeMessage(.english))
+        #expect(!pendingMsg.localizedCaseInsensitiveContains("coupons are ready"))
+
+        // 5. refreshEntitlements() rebuilds from Transaction.currentEntitlements (removes stale/refunded records).
+        await recorder.setSuccess(true)
+        await client.configure(products: products, entitlements: [])
+        await store.refreshEntitlements()
+        #expect(store.activeEntitlement == nil)
+
+        // 6. Restore purchases invokes AppStore.sync() and recovers an active Guardian entitlement.
         let guardianTx = LioStoreKitTransactionRecord(
             transactionID: "2000000888999",
             productID: "space.go2china.app.pass.guardian14d",
@@ -248,7 +316,7 @@ import Testing
         #expect(store.notice == .restored)
         store.stopObservingTransactions()
 
-        // 5. Offline / sandbox error degrades gracefully to reference prices without crashing.
+        // 7. Offline / sandbox error degrades gracefully to reference prices without crashing.
         let offlineClient = FakeStoreKitClient()
         await offlineClient.configure(fetchError: FakeNetworkError())
         let offlineStore = LioTripPassStore(client: offlineClient, clock: { now })

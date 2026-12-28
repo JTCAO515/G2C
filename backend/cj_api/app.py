@@ -31,7 +31,9 @@ def create_app(*, _message_boundary=None, _max_body_bytes=None, _history_configu
                _memory_management_boundary=None, _memory_management_configuration=None,
                _feasibility_dependencies=None, _run_events_configuration=None, _run_events_reader=None,
                _v4_turns_engine=None, _v4_turns_auth_checker=None, _v4_turns_scope_resolver=None,
-               _v4_turns_execution_bridge=None, _v4_turns_plan_request_factory=None):
+               _v4_turns_execution_bridge=None, _v4_turns_plan_request_factory=None,
+               _v4_turns_sse_token_service=None, _v4_turns_direct_sse_base_url=None,
+               _v4_turns_account_active_checker=None):
     if os.environ.get("CJ_ENV") != "local":
         raise RuntimeError("CJ_ENV must explicitly be local; other environments are not configured")
     # Load the required native solver before creating/serving the API. Fail-fast
@@ -104,6 +106,17 @@ def create_app(*, _message_boundary=None, _max_body_bytes=None, _history_configu
     register_run_events_route(app, events_reader, _run_display_configuration, _run_events_configuration,
                               travel_reader=_run_display_reader,legacy_reader=_run_display_reader)
     from .lio_v4_turns import register_v2_turns_routes
+    from .sse_direct_token import ENV_SSE_DIRECT_BASE_URL, SseDirectTokenService
+    resolved_sse_tokens = (
+        _v4_turns_sse_token_service
+        if _v4_turns_sse_token_service is not None
+        else SseDirectTokenService.from_env(os.environ)
+    )
+    resolved_direct_sse_base = (
+        _v4_turns_direct_sse_base_url
+        if _v4_turns_direct_sse_base_url is not None
+        else ((os.environ.get(ENV_SSE_DIRECT_BASE_URL) or '').strip() or None)
+    )
     register_v2_turns_routes(
         app,
         _v4_turns_engine,
@@ -112,5 +125,8 @@ def create_app(*, _message_boundary=None, _max_body_bytes=None, _history_configu
         scope_resolver=_v4_turns_scope_resolver,
         execution_bridge=_v4_turns_execution_bridge,
         plan_request_factory=_v4_turns_plan_request_factory,
+        sse_token_service=resolved_sse_tokens,
+        direct_sse_base_url=resolved_direct_sse_base,
+        account_active_checker=_v4_turns_account_active_checker,
     )
     return app

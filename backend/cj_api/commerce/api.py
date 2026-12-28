@@ -38,6 +38,7 @@ from .coupons import (
     CouponComplianceError,
     CouponValidationError,
     MemberCouponEngine,
+    forbid_iap_physical_mix,
 )
 from .disclosure import Quote, QuoteExpiredError, build_disclosure_snapshot, validate_quote_freshness
 from .handoff_token import (
@@ -56,9 +57,13 @@ from .payments.airwallex_checkout import (
     verify_airwallex_webhook_signature,
 )
 from .trip_pass import (
+    AppleIapVerificationError,
+    AppleIapVerifierNotConfiguredError,
+    AppleTransactionJwsVerifier,
     InMemoryTripPassStore,
     TRIP_PASS_CATALOG,
     TripPassComplianceError,
+    X5cAppleStoreKitJwsVerifier,
 )
 from .web_checkout import (
     WebCheckoutNotConfiguredError,
@@ -116,6 +121,7 @@ from .registry import (
     LegalEntity,
     PRODUCT_CATEGORY_SWITCH,
     ProductType,
+    is_multi_worker_runtime,
 )
 from .suppliers.esim.base import (
     DEFAULT_ESIM_COMPATIBILITY,
@@ -206,6 +212,7 @@ class SlidingWindowRateLimiter:
             'web_checkout_create': (15, 60.0),
             'handoff_qr': (20, 60.0),
             'trip_share_create': (20, 60.0),
+            'trip_share_read': (60, 60.0),
             'trip_share_vote': (30, 60.0),
         })
         self._clock = clock
@@ -346,6 +353,7 @@ class CommerceServices:
     logistics_adapters: Mapping[str, SfExpressAdapter] = field(default_factory=dict)
     stripe_client: StripeCheckoutClient | None = None
     airwallex_client: AirwallexHKCheckoutClient | None = None
+    apple_jws_verifier: AppleTransactionJwsVerifier | None = None
     trip_pass_store: InMemoryTripPassStore = field(default_factory=InMemoryTripPassStore)
     coupon_engine: MemberCouponEngine = field(default_factory=MemberCouponEngine)
     handoff_store: WebToAppHandoffStore = field(default_factory=WebToAppHandoffStore)
@@ -794,6 +802,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         normalized_channel = body.payment_channel.strip().lower()
         try:
             assert_not_apple_iap(normalized_channel)
+            forbid_iap_physical_mix(payment_channel=normalized_channel, product_types=['esim'])
             clean_currency = validate_currency(body.currency)
             if normalized_channel == 'stripe':
                 assert_stripe_entity_policy(
@@ -801,7 +810,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                     product_type='esim',
                     bundle_category='connectivity',
                 )
-        except (PaymentPolicyError, ValueError) as exc:
+        except (CouponComplianceError, PaymentPolicyError, ValueError) as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
         if body.device_compatibility_acknowledged is not True:
@@ -1642,6 +1651,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
 
         if deposit_repo is not None and order.fulfillment_status is OrderStatus.REFUNDED:
             deposit_repo.cancel_if_unredeemed(order_repo=services.order_repo, order_id=order.order_id, now=now)
+        services.coupon_engine.reverse_redemptions_for_order(order.order_id, now=now)
         _reverse_order_commissions(
             services.ledger_service,
             order=order,
@@ -2055,6 +2065,35 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
             'official_guidance_zh': result.official_guidance_zh,
         }
 
+    # ------------------------------------------------------------------
+    # B110-5: Shared WebCheckoutService instance (wired BEFORE stripe_webhook so Stripe HK/US
+    # webhooks for `wc_*` web checkout sessions route seamlessly into web_checkout).
+    # ------------------------------------------------------------------
+    web_checkout = services.web_checkout_service or WebCheckoutService(
+        trip_pass_store=services.trip_pass_store,
+        coupon_engine=services.coupon_engine,
+        handoff_store=services.handoff_store,
+        airwallex_client=services.airwallex_client,
+        stripe_client=services.stripe_client,
+        order_repo=services.order_repo,
+        esim_adapters=services.esim_adapters,
+        capability_registry=services.capability_registry,
+    )
+
+    def _trusted_client_ip(request: Request) -> str:
+        # Trust Caddy-injected X-Real-IP or direct socket peer; NEVER blindly trust spoofable X-Forwarded-For.
+        real_ip = (request.headers.get('x-real-ip') or '').strip()
+        if real_ip and len(real_ip) <= 64:
+            return real_ip
+        return request.client.host if request.client and request.client.host else 'anon'
+
+    def _require_persistent_store_if_multi_worker(store_obj: Any, env: Mapping[str, str]) -> None:
+        if is_multi_worker_runtime(env) and not getattr(store_obj, 'is_persistent', False):
+            raise HTTPException(
+                status_code=503,
+                detail='persistent_store_required_for_multi_worker',
+            )
+
     @app.post('/v1/commerce/webhooks/stripe/{legal_entity}')
     async def stripe_webhook(legal_entity: str, request: Request) -> JSONResponse:
         if legal_entity not in _STRIPE_ENTITIES:
@@ -2093,7 +2132,83 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
             return JSONResponse(status_code=200, content={'status': 'ignored_no_order_id', 'event_id': event.event_id})
 
         if order is None:
-            raise HTTPException(status_code=404, detail='order_not_found')
+            wc_session = web_checkout.lookup_session(
+                session_id=event.order_id,
+                payment_intent_id=event.payment_intent_id,
+            )
+            if wc_session is None:
+                raise HTTPException(status_code=404, detail='order_not_found')
+            if wc_session.legal_entity != legal_entity:
+                raise HTTPException(status_code=400, detail='webhook_entity_mismatch')
+            if event.payment_intent_id != wc_session.payment_intent_id:
+                raise HTTPException(status_code=400, detail='webhook_payment_intent_mismatch')
+            if event.currency is None or event.currency != wc_session.currency:
+                raise HTTPException(status_code=400, detail='webhook_currency_mismatch')
+            now = services.clock()
+            if event.event_type == 'payment_intent.succeeded':
+                if event.amount_minor is None or event.amount_minor != wc_session.net_amount_minor:
+                    raise HTTPException(status_code=400, detail='webhook_amount_mismatch')
+                try:
+                    confirmed = web_checkout.confirm_payment(
+                        session_id=wc_session.session_id,
+                        payment_intent_id=event.payment_intent_id,
+                        expected_amount_minor=event.amount_minor,
+                        expected_currency=event.currency,
+                        expected_legal_entity=legal_entity,  # type: ignore[arg-type]
+                        now=now,
+                    )
+                except WebCheckoutValidationError as exc:
+                    raise HTTPException(status_code=400, detail=str(exc)) from exc
+                services.webhook_events.mark_processed(dedup_key)
+                return JSONResponse(
+                    status_code=200,
+                    content={
+                        'status': confirmed.status,
+                        'session_id': confirmed.session_id,
+                        'entitlement_id': confirmed.entitlement_id,
+                        'esim_order_id': confirmed.esim_order_id,
+                        'esim_fulfillment_status': confirmed.esim_fulfillment_status,
+                        'unlocked_coupon_ids': list(confirmed.coupon_ids),
+                    },
+                )
+            if event.event_type in ('charge.refunded', 'charge.dispute.created'):
+                if event.event_type == 'charge.refunded':
+                    if (
+                        event.amount_refunded_minor is None
+                        or event.amount_refunded_minor <= 0
+                        or event.amount_refunded_minor > wc_session.net_amount_minor
+                    ):
+                        raise HTTPException(status_code=400, detail='webhook_amount_mismatch')
+                elif event.amount_minor is None or event.amount_minor <= 0 or event.amount_minor > wc_session.net_amount_minor:
+                    raise HTTPException(status_code=400, detail='webhook_amount_mismatch')
+                updated = web_checkout.handle_refund_or_revocation(
+                    session_id=wc_session.session_id,
+                    payment_intent_id=event.payment_intent_id,
+                    target_status='refunded',
+                    reason=f'stripe_{event.event_type}',
+                    now=now,
+                )
+                services.webhook_events.mark_processed(dedup_key)
+                return JSONResponse(
+                    status_code=200,
+                    content={
+                        'status': updated.status,
+                        'session_id': updated.session_id,
+                        'entitlement_id': updated.entitlement_id,
+                    },
+                )
+            if event.event_type == 'payment_intent.canceled':
+                updated = web_checkout.handle_refund_or_revocation(
+                    session_id=wc_session.session_id,
+                    payment_intent_id=event.payment_intent_id,
+                    target_status='failed',
+                    reason='stripe_payment_intent_canceled',
+                    now=now,
+                )
+                services.webhook_events.mark_processed(dedup_key)
+                return JSONResponse(status_code=200, content={'status': updated.status, 'session_id': updated.session_id})
+            services.webhook_events.mark_processed(dedup_key)
+            return JSONResponse(status_code=200, content={'status': 'ignored', 'session_id': wc_session.session_id})
 
         if order.legal_entity != legal_entity:
             raise HTTPException(status_code=400, detail='webhook_entity_mismatch')
@@ -2237,6 +2352,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                 elif dep is not None and dep.voucher_status == 'issued' and target is OrderStatus.REFUNDED:
                     deposit_repo.cancel_if_unredeemed(order_repo=services.order_repo, order_id=order.order_id, now=now)
 
+            services.coupon_engine.reverse_redemptions_for_order(order.order_id, now=now)
             _reverse_order_commissions(
                 services.ledger_service,
                 order=order,
@@ -2517,26 +2633,21 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
             raise HTTPException(status_code=400, detail='invalid_expense_pack_request') from exc
 
     # ------------------------------------------------------------------
-    # B110-5: ADR-0006 Trip Pass, Member Physical-Service Coupons (3.1.3(e)),
+    # B110-5: ADR-0006 Trip Pass (JWS verified), Member Physical-Service Coupons (3.1.3(e)),
     # Dual-Channel Web Checkout (Airwallex HK + Stripe HK/US), Handoff QR,
     # and Login-Free Allowlist-Redacted Public Trip Share (/t/{short_id}).
     # ------------------------------------------------------------------
-    web_checkout = services.web_checkout_service or WebCheckoutService(
-        trip_pass_store=services.trip_pass_store,
-        coupon_engine=services.coupon_engine,
-        handoff_store=services.handoff_store,
-        airwallex_client=services.airwallex_client,
-        stripe_client=services.stripe_client,
-    )
 
     class AppleIapSyncRequest(BaseModel):
         model_config = ConfigDict(extra='forbid')
 
-        product_id: str = Field(min_length=4, max_length=128)
-        apple_transaction_id: str = Field(min_length=4, max_length=128)
-        purchased_at: datetime
-        expires_at: datetime | None = None
-        revoked_at: datetime | None = None
+        signed_transaction_info: str = Field(min_length=32, max_length=16384)
+
+    class DuoCompanionBindRequest(BaseModel):
+        model_config = ConfigDict(extra='forbid')
+
+        entitlement_id: str = Field(min_length=4, max_length=64)
+        companion_user_id: str = Field(min_length=1, max_length=256)
 
     class CouponPreviewRequest(BaseModel):
         model_config = ConfigDict(extra='forbid')
@@ -2600,15 +2711,20 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
     def sync_apple_iap_trip_pass(request: Request, body: AppleIapSyncRequest) -> dict[str, object]:
         caller = _require_caller(services, request)
         _enforce_rate_limit(services, 'trip_pass_sync', caller.user_id)
+        env = services.env_provider()
+        switches = CommerceSwitches.from_env(env)
+        if not (switches.enabled and switches.trip_pass_enabled):
+            raise HTTPException(status_code=503, detail='trip_pass_disabled')
+        _require_persistent_store_if_multi_worker(services.trip_pass_store, env)
+        verifier = services.apple_jws_verifier or X5cAppleStoreKitJwsVerifier.from_env(env)
+        if verifier is None:
+            raise HTTPException(status_code=503, detail='apple_iap_verifier_not_configured')
         now = services.clock()
         try:
-            entitlement, created = services.trip_pass_store.activate_from_apple_iap(
+            verified_tx = verifier.verify_signed_transaction(body.signed_transaction_info, now=now)
+            entitlement, created = services.trip_pass_store.activate_from_verified_apple_jws(
                 user_id=caller.user_id,
-                product_id_or_sku=body.product_id,
-                apple_transaction_id=body.apple_transaction_id,
-                purchased_at=body.purchased_at,
-                expires_at=body.expires_at,
-                revoked_at=body.revoked_at,
+                verified_tx=verified_tx,
             )
             if entitlement.revoked_at is not None:
                 services.coupon_engine.void_unredeemed_for_entitlement(entitlement.entitlement_id, now=now)
@@ -2617,6 +2733,10 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                 coupons = services.coupon_engine.issue_for_entitlement(entitlement, now=now)
             else:
                 coupons = services.coupon_engine.list_for_user(caller.user_id)
+        except AppleIapVerifierNotConfiguredError as exc:
+            raise HTTPException(status_code=503, detail='apple_iap_verifier_not_configured') from exc
+        except AppleIapVerificationError as exc:
+            raise HTTPException(status_code=400, detail='invalid_apple_jws_transaction') from exc
         except TripPassComplianceError as exc:
             raise HTTPException(status_code=403, detail=str(exc)) from exc
         except (ValueError, SensitiveDataError) as exc:
@@ -2626,6 +2746,31 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
             'entitlement': entitlement.to_public_dict(now=now),
             'member_coupons': [c.to_public_dict(now=now) for c in coupons],
         }
+
+    @app.post('/v1/commerce/trip-pass/duo/bind-companion')
+    def bind_duo_trip_pass_companion(request: Request, body: DuoCompanionBindRequest) -> dict[str, object]:
+        caller = _require_caller(services, request)
+        _enforce_rate_limit(services, 'trip_pass_sync', caller.user_id)
+        env = services.env_provider()
+        switches = CommerceSwitches.from_env(env)
+        if not (switches.enabled and switches.trip_pass_enabled):
+            raise HTTPException(status_code=503, detail='trip_pass_disabled')
+        _require_persistent_store_if_multi_worker(services.trip_pass_store, env)
+        now = services.clock()
+        try:
+            updated = services.trip_pass_store.bind_companion(
+                entitlement_id=body.entitlement_id,
+                owner_user_id=caller.user_id,
+                companion_user_id=body.companion_user_id,
+                now=now,
+            )
+        except LookupError as exc:
+            raise HTTPException(status_code=404, detail='trip_pass_not_found') from exc
+        except TripPassComplianceError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except (ValueError, SensitiveDataError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {'entitlement': updated.to_public_dict(now=now)}
 
     @app.get('/v1/commerce/trip-pass/entitlement')
     def get_trip_pass_entitlement(request: Request) -> dict[str, object]:
@@ -2646,6 +2791,11 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
     def preview_member_coupon(request: Request, body: CouponPreviewRequest) -> dict[str, object]:
         caller = _require_caller(services, request)
         _enforce_rate_limit(services, 'coupon_redeem', caller.user_id)
+        env = services.env_provider()
+        switches = CommerceSwitches.from_env(env)
+        if not (switches.enabled and switches.trip_pass_enabled):
+            raise HTTPException(status_code=503, detail='trip_pass_disabled')
+        _require_persistent_store_if_multi_worker(services.coupon_engine, env)
         try:
             app_result = services.coupon_engine.preview_discount(
                 coupon_id=body.coupon_id,
@@ -2675,16 +2825,38 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
     def redeem_member_coupon(request: Request, body: CouponRedeemRequest) -> dict[str, object]:
         caller = _require_caller(services, request)
         _enforce_rate_limit(services, 'coupon_redeem', caller.user_id)
+        env = services.env_provider()
+        switches = CommerceSwitches.from_env(env)
+        if not (switches.enabled and switches.trip_pass_enabled):
+            raise HTTPException(status_code=503, detail='trip_pass_disabled')
+        _require_persistent_store_if_multi_worker(services.coupon_engine, env)
+
+        # P0-5: Bind coupon redemption strictly to an owned, pre-payment order in order_repo.
+        order = services.order_repo.get_order(body.order_id)
+        if order is None or (not caller.is_admin and order.user_id != caller.user_id):
+            raise HTTPException(status_code=404, detail='order_not_found')
+        if order.fulfillment_status not in (OrderStatus.QUOTED, OrderStatus.PAYMENT_PENDING):
+            raise HTTPException(status_code=409, detail='order_not_eligible_for_coupon')
+        clean_currency = body.currency.strip().upper()
+        if (
+            order.product_type != body.product_type
+            or order.currency != clean_currency
+            or order.gross_amount_minor != body.gross_amount_minor
+            or order.legal_entity != body.legal_entity
+        ):
+            raise HTTPException(status_code=400, detail='order_coupon_mismatch')
+
         try:
+            forbid_iap_physical_mix(payment_channel=body.payment_channel, product_types=[order.product_type])
             app_result, entry = services.coupon_engine.redeem_for_order(
                 coupon_id=body.coupon_id,
                 user_id=caller.user_id,
-                order_id=body.order_id,
-                legal_entity=body.legal_entity,
-                product_type=body.product_type,
+                order_id=order.order_id,
+                legal_entity=order.legal_entity,
+                product_type=order.product_type,
                 payment_channel=body.payment_channel,
-                gross_amount_minor=body.gross_amount_minor,
-                currency=body.currency,
+                gross_amount_minor=order.gross_amount_minor,
+                currency=order.currency,
                 now=services.clock(),
             )
         except CouponComplianceError as exc:
@@ -2694,6 +2866,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         return {
             'coupon_id': app_result.coupon_id,
             'order_id': entry.order_id,
+            'gross_amount_minor': app_result.gross_amount_minor,
             'discount_minor': app_result.discount_minor,
             'net_payable_minor': app_result.net_payable_minor,
             'currency': app_result.currency,
@@ -2704,12 +2877,25 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
 
     @app.get('/v1/commerce/web-checkout/status')
     def get_web_checkout_status() -> dict[str, object]:
-        return web_checkout.public_rail_status(env=services.env_provider())
+        env = services.env_provider()
+        if is_multi_worker_runtime(env) and not getattr(web_checkout, 'is_persistent', False):
+            return {
+                'checkout_enabled': False,
+                'web_checkout_switch_on': False,
+                'configured_rails': [],
+                'primary_rail': None,
+                'starter_pack_esim_ready': False,
+                'reason': 'persistent_store_required_for_multi_worker',
+                'rails': {},
+            }
+        return web_checkout.public_rail_status(env=env)
 
     @app.post('/v1/commerce/web-checkout/sessions')
     def create_web_checkout_session(request: Request, body: WebCheckoutCreateRequest) -> JSONResponse:
         caller = _require_caller(services, request)
         _enforce_rate_limit(services, 'web_checkout_create', caller.user_id)
+        env = services.env_provider()
+        _require_persistent_store_if_multi_worker(web_checkout, env)
         try:
             session, created = web_checkout.create_session(
                 user_id=caller.user_id,
@@ -2718,7 +2904,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                 preferred_rail=body.preferred_rail,
                 esim_compatibility_acknowledged=body.esim_compatibility_acknowledged,
                 return_url=body.return_url,
-                env=services.env_provider(),
+                env=env,
                 now=services.clock(),
             )
         except (WebCheckoutNotConfiguredError, AirwallexNotConfiguredError, PaymentNotConfiguredError) as exc:
@@ -2758,15 +2944,37 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         if services.webhook_events.is_processed(dedup_key):
             return JSONResponse(status_code=200, content={'status': 'duplicate_ignored', 'event_id': event.event_id})
 
+        session = web_checkout.lookup_session(
+            session_id=event.session_id or event.merchant_order_id,
+            payment_intent_id=event.payment_intent_id,
+        )
+        if session is None:
+            raise HTTPException(status_code=404, detail='web_checkout_session_not_found')
+        if session.payment_rail != 'airwallex_hk' or session.legal_entity != 'HK':
+            raise HTTPException(status_code=400, detail='webhook_entity_mismatch')
+        if not event.payment_intent_id or event.payment_intent_id != session.payment_intent_id:
+            raise HTTPException(status_code=400, detail='webhook_payment_intent_mismatch')
+        if event.currency != session.currency:
+            raise HTTPException(status_code=400, detail='webhook_currency_mismatch')
+
         if event.event_name == 'payment_intent.succeeded':
+            if event.merchant_order_id != session.session_id:
+                raise HTTPException(status_code=400, detail='webhook_merchant_order_mismatch')
+            if event.status != 'SUCCEEDED':
+                raise HTTPException(status_code=400, detail='webhook_status_not_succeeded')
+            if event.amount_minor != session.net_amount_minor:
+                raise HTTPException(status_code=400, detail='webhook_amount_mismatch')
             try:
                 confirmed = web_checkout.confirm_payment(
-                    session_id=event.session_id,
+                    session_id=session.session_id,
                     payment_intent_id=event.payment_intent_id,
+                    expected_amount_minor=event.amount_minor,
+                    expected_currency=event.currency,
+                    expected_legal_entity='HK',
                     now=now_dt,
                 )
-            except LookupError as exc:
-                raise HTTPException(status_code=404, detail='web_checkout_session_not_found') from exc
+            except WebCheckoutValidationError as exc:
+                raise HTTPException(status_code=400, detail=str(exc)) from exc
             services.webhook_events.mark_processed(dedup_key)
             return JSONResponse(
                 status_code=200,
@@ -2774,9 +2982,47 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                     'status': confirmed.status,
                     'session_id': confirmed.session_id,
                     'entitlement_id': confirmed.entitlement_id,
+                    'esim_order_id': confirmed.esim_order_id,
+                    'esim_fulfillment_status': confirmed.esim_fulfillment_status,
                     'unlocked_coupon_ids': list(confirmed.coupon_ids),
                 },
             )
+
+        if event.event_name in ('refund.succeeded', 'payment_dispute.created'):
+            if event.merchant_order_id is not None and event.merchant_order_id != session.session_id:
+                raise HTTPException(status_code=400, detail='webhook_merchant_order_mismatch')
+            if event.amount_minor is None or event.amount_minor <= 0 or event.amount_minor > session.net_amount_minor:
+                raise HTTPException(status_code=400, detail='webhook_amount_mismatch')
+            updated = web_checkout.handle_refund_or_revocation(
+                session_id=session.session_id,
+                payment_intent_id=event.payment_intent_id,
+                target_status='refunded',
+                reason=f'airwallex_{event.event_name}',
+                now=now_dt,
+            )
+            services.webhook_events.mark_processed(dedup_key)
+            return JSONResponse(
+                status_code=200,
+                content={
+                    'status': updated.status,
+                    'session_id': updated.session_id,
+                    'entitlement_id': updated.entitlement_id,
+                },
+            )
+
+        if event.event_name in ('payment_intent.cancelled', 'payment_intent.canceled'):
+            if event.merchant_order_id is not None and event.merchant_order_id != session.session_id:
+                raise HTTPException(status_code=400, detail='webhook_merchant_order_mismatch')
+            updated = web_checkout.handle_refund_or_revocation(
+                session_id=session.session_id,
+                payment_intent_id=event.payment_intent_id,
+                target_status='failed',
+                reason='airwallex_payment_cancelled',
+                now=now_dt,
+            )
+            services.webhook_events.mark_processed(dedup_key)
+            return JSONResponse(status_code=200, content={'status': updated.status, 'session_id': updated.session_id})
+
         services.webhook_events.mark_processed(dedup_key)
         return JSONResponse(status_code=200, content={'status': 'ignored', 'event_name': event.event_name})
 
@@ -2784,13 +3030,15 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
     def issue_web_handoff_qr(request: Request, body: HandoffIssueRequest) -> dict[str, object]:
         caller = _require_caller(services, request)
         _enforce_rate_limit(services, 'handoff_qr', caller.user_id)
+        env = services.env_provider()
+        _require_persistent_store_if_multi_worker(services.handoff_store, env)
         try:
             issued = web_checkout.issue_handoff_qr(
                 session_id=body.session_id,
                 caller_user_id=caller.user_id,
                 ttl_seconds=body.ttl_seconds,
                 now=services.clock(),
-                env_override=services.env_provider(),
+                env_override=env,
             )
         except HandoffNotConfiguredError as exc:
             raise HTTPException(status_code=503, detail='handoff_not_configured') from exc
@@ -2804,13 +3052,15 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
     def redeem_web_handoff_qr(request: Request, body: HandoffRedeemRequest) -> dict[str, object]:
         caller = _require_caller(services, request)
         _enforce_rate_limit(services, 'handoff_qr', caller.user_id)
+        env = services.env_provider()
+        _require_persistent_store_if_multi_worker(services.handoff_store, env)
         now = services.clock()
         try:
             record = services.handoff_store.redeem(
                 token=body.token,
                 caller_user_id=caller.user_id,
                 now=now,
-                env_override=services.env_provider(),
+                env_override=env,
             )
         except HandoffNotConfiguredError as exc:
             raise HTTPException(status_code=503, detail='handoff_not_configured') from exc
@@ -2854,8 +3104,9 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         return JSONResponse(status_code=201, content=snap.to_public_dict())
 
     @app.get('/v1/trip-shares/{short_id}')
-    def get_public_trip_share(short_id: str) -> JSONResponse:
-        # Login-free public endpoint; strict allowlist redaction verified on serve.
+    def get_public_trip_share(request: Request, short_id: str) -> JSONResponse:
+        # Login-free public endpoint; rate-limited by trusted proxy IP + strict allowlist redaction verified on serve.
+        _enforce_rate_limit(services, 'trip_share_read', _trusted_client_ip(request))
         snap = services.trip_share_repo.get_public(short_id, increment_views=True, now=services.clock())
         if snap is None:
             return JSONResponse(
@@ -2874,7 +3125,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
 
     @app.post('/v1/trip-shares/{short_id}/votes')
     def vote_public_trip_share(request: Request, short_id: str, body: TripShareVoteRequest) -> dict[str, object]:
-        voter_fp = (request.headers.get('x-forwarded-for') or (request.client.host if request.client else 'anon'))
+        voter_fp = _trusted_client_ip(request)
         _enforce_rate_limit(services, 'trip_share_vote', f'{short_id}:{voter_fp}')
         try:
             snap = services.trip_share_repo.record_vote(

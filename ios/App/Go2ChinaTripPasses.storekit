@@ -117,7 +117,6 @@
   ],
   "settings" : {
     "_applicationInternalID" : "6740000001",
-    "_developerTeamID" : "REPLACE_TEAM_ID",
     "_failTransactionsEnabled" : false,
     "_locale" : "en_US",
     "_storefront" : "USA",

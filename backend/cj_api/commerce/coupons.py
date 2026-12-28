@@ -153,6 +153,8 @@ class MemberCoupon:
     redeemed_at: datetime | None = None
     redeemed_order_id: str | None = None
     redeemed_payment_channel: str | None = None
+    redeemed_gross_amount_minor: int | None = None
+    redeemed_legal_entity: LegalEntity | None = None
     voided_at: datetime | None = None
     ledger_domain: str = COUPON_LEDGER_DOMAIN
 
@@ -217,12 +219,15 @@ class PhysicalServicePromoLedgerEntry:
 class MemberCouponEngine:
     """Thread-safe physical-service coupon manager + append-only promo ledger isolated from IAP."""
 
+    is_persistent: bool = False
+
     def __init__(self) -> None:
         self._lock = threading.RLock()
         self._coupons: dict[str, MemberCoupon] = {}
         self._by_issue_key: dict[tuple[str, CouponProductType, int], str] = {}
         self._ledger: list[PhysicalServicePromoLedgerEntry] = []
         self._redeem_entry_by_coupon: dict[str, str] = {}
+        self._coupons_by_order_id: dict[str, list[str]] = {}
 
     def issue_for_entitlement(
         self,
@@ -348,12 +353,16 @@ class MemberCouponEngine:
     ) -> tuple[CouponQuoteApplication, PhysicalServicePromoLedgerEntry]:
         """Atomically redeem a physical-service coupon for an external order and append promo ledger entry."""
         assert_coupon_channel_isolated(payment_channel=payment_channel, product_type=product_type)
-        if legal_entity not in ('HK', 'US_NM', 'CN_GZ'):
-            raise ValueError(f'unsupported legal_entity: {legal_entity!r}')
+        if legal_entity not in ('HK', 'US_NM'):
+            raise CouponComplianceError(
+                f'USD physical-service member coupons are restricted to HK or US_NM entities, got {legal_entity!r}'
+            )
         clean_order = (order_id or '').strip()
         if not clean_order:
             raise ValueError('order_id is required')
-        assert_no_sensitive_data(clean_order, context='coupon.order_id')
+        assert_no_sensitive_data({'order_id': clean_order}, context='coupon')
+        clean_currency = (currency or '').strip().upper()
+        clean_channel = payment_channel.strip().lower()
         current = _utc_now() if now is None else _require_aware_utc(now, 'now')
 
         with self._lock:
@@ -361,18 +370,29 @@ class MemberCouponEngine:
             if coupon is None or coupon.user_id != (user_id or '').strip():
                 raise CouponValidationError('coupon not found for caller')
 
-            # Idempotent replay on the exact same order_id returns the original redemption & ledger entry.
+            # Idempotent replay on the exact same order_id MUST verify all parameters match the original
+            # redemption and return the originally frozen gross/net amounts (never recomputing negative nets).
             if coupon.status == 'redeemed' and coupon.redeemed_order_id == clean_order:
+                frozen_gross = coupon.redeemed_gross_amount_minor
+                if (
+                    frozen_gross is None
+                    or gross_amount_minor != frozen_gross
+                    or product_type != coupon.product_type
+                    or clean_currency != coupon.currency
+                    or legal_entity != coupon.redeemed_legal_entity
+                    or clean_channel != (coupon.redeemed_payment_channel or clean_channel)
+                ):
+                    raise CouponValidationError('idempotent replay parameter mismatch for redeemed coupon')
                 entry_id = self._redeem_entry_by_coupon[coupon.coupon_id]
                 existing_entry = next(e for e in self._ledger if e.entry_id == entry_id)
                 app = CouponQuoteApplication(
                     coupon_id=coupon.coupon_id,
                     product_type=coupon.product_type,
-                    gross_amount_minor=gross_amount_minor,
+                    gross_amount_minor=frozen_gross,
                     discount_minor=coupon.discount_minor,
-                    net_payable_minor=gross_amount_minor - coupon.discount_minor,
-                    currency='USD',
-                    payment_channel=coupon.redeemed_payment_channel or payment_channel.strip().lower(),
+                    net_payable_minor=frozen_gross - coupon.discount_minor,
+                    currency=coupon.currency,
+                    payment_channel=coupon.redeemed_payment_channel or clean_channel,
                 )
                 return app, existing_entry
 
@@ -382,7 +402,7 @@ class MemberCouponEngine:
                 product_type=product_type,
                 payment_channel=payment_channel,
                 gross_amount_minor=gross_amount_minor,
-                currency=currency,
+                currency=clean_currency,
                 now=current,
             )
             updated = replace(
@@ -391,6 +411,8 @@ class MemberCouponEngine:
                 redeemed_at=current,
                 redeemed_order_id=clean_order,
                 redeemed_payment_channel=app.payment_channel,
+                redeemed_gross_amount_minor=gross_amount_minor,
+                redeemed_legal_entity=legal_entity,
             )
             entry = PhysicalServicePromoLedgerEntry(
                 entry_id=generate_safe_opaque_id('cl', 16),
@@ -411,7 +433,28 @@ class MemberCouponEngine:
             self._coupons[coupon.coupon_id] = updated
             self._ledger.append(entry)
             self._redeem_entry_by_coupon[coupon.coupon_id] = entry.entry_id
+            self._coupons_by_order_id.setdefault(clean_order, []).append(coupon.coupon_id)
             return app, entry
+
+    def reverse_redemptions_for_order(
+        self,
+        order_id: str,
+        *,
+        now: datetime | None = None,
+    ) -> tuple[PhysicalServicePromoLedgerEntry, ...]:
+        """Automatically append refund_reversal promo-ledger rows for every coupon redeemed on order_id."""
+        clean_order = (order_id or '').strip()
+        if not clean_order:
+            return ()
+        current = _utc_now() if now is None else _require_aware_utc(now, 'now')
+        with self._lock:
+            cids = list(self._coupons_by_order_id.get(clean_order, ()))
+            reversals: list[PhysicalServicePromoLedgerEntry] = []
+            for cid in cids:
+                reversals.append(
+                    self.reverse_redemption_for_refund(coupon_id=cid, order_id=clean_order, now=current)
+                )
+            return tuple(reversals)
 
     def reverse_redemption_for_refund(
         self,

@@ -275,6 +275,48 @@ export function buildSampleAnswerBlockBatch(citySlug, locale) {
 }
 
 /**
+ * Strictly validate a direct HK SSE URL returned by `/api/chat?op=stream-token`.
+ */
+export function validateDirectSseUrl(rawUrl, turnId) {
+  if (typeof rawUrl !== 'string' || !rawUrl || !turnId) return null;
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.origin !== 'https://api.go2china.space' && parsed.origin !== 'https://api-beta.go2china.space') {
+      return null;
+    }
+    const expectedPath = `/v2/turns/${encodeURIComponent(turnId)}/events`;
+    if (parsed.pathname !== expectedPath || parsed.search || parsed.hash || parsed.username || parsed.password) {
+      return null;
+    }
+    return `${parsed.origin}${parsed.pathname}`;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Strictly validate a public `/t/{short_id}` share link before setting `link.href`.
+ */
+export function validateShareUrl(rawUrl, shortId = '') {
+  const candidate =
+    typeof rawUrl === 'string' && rawUrl.trim()
+      ? rawUrl.trim()
+      : shortId
+        ? `https://go2china.space/t/${String(shortId).trim().toLowerCase()}`
+        : '';
+  if (!candidate) return null;
+  try {
+    const parsed = new URL(candidate, 'https://go2china.space');
+    if (parsed.origin !== 'https://go2china.space') return null;
+    if (!/^\/t\/[a-z0-9]{10,16}$/.test(parsed.pathname)) return null;
+    if (parsed.search || parsed.hash || parsed.username || parsed.password) return null;
+    return `${parsed.origin}${parsed.pathname}`;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Request a short-lived turn-scoped SSE direct-connect token from `/api/chat?op=stream-token`.
  * Returns `{ directUrl, streamToken, expiresAt }` or `null` when unavailable so callers can
  * seamlessly fall back to `/api/chat?op=v2-events`.
@@ -293,16 +335,19 @@ export async function requestDirectSseToken({ turnId, sessionId, fetchImpl = glo
   if (!resp.ok) return null;
   const data = await resp.json();
   if (typeof data?.stream_token !== 'string' || typeof data?.direct_url !== 'string') return null;
+  const safeDirectUrl = validateDirectSseUrl(data.direct_url, turnId);
+  if (!safeDirectUrl) return null;
   return {
-    directUrl: data.direct_url,
+    directUrl: safeDirectUrl,
     streamToken: data.stream_token,
     expiresAt: data.expires_at,
   };
 }
 
 /**
- * Open a v2 turn SSE stream directly against HK using the short-lived token (offloading Vercel),
- * falling back to `/api/chat?op=v2-events` if direct token issuance or direct streaming is unavailable.
+ * Open a v2 turn SSE stream directly against HK using the short-lived Bearer token (offloading Vercel).
+ * If token issuance fails OR direct HK SSE throws / returns non-2xx / lacks a stream body,
+ * cleanly falls back to same-origin `/api/chat?op=v2-events` with `X-Chat-Session`.
  */
 export async function openOffloadedTurnStream({
   turnId,
@@ -312,22 +357,51 @@ export async function openOffloadedTurnStream({
   onTransport,
   fetchImpl = globalThis.fetch,
 }) {
-  let url = `/api/chat?op=v2-events&turn_id=${encodeURIComponent(turnId)}&after_seq=${afterSeq}`;
-  const headers = { Accept: 'text/event-stream, application/json' };
+  const relayUrl = `/api/chat?op=v2-events&turn_id=${encodeURIComponent(turnId)}&after_seq=${afterSeq}`;
+  const relayHeaders = { Accept: 'text/event-stream, application/json' };
+  if (sessionId) relayHeaders['X-Chat-Session'] = sessionId;
+
   let transport = 'vercel_relay';
+  let resp = null;
 
   const tokenInfo = await requestDirectSseToken({ turnId, sessionId, fetchImpl }).catch(() => null);
   if (tokenInfo) {
-    url = `${tokenInfo.directUrl}?after_seq=${afterSeq}`;
-    headers.Authorization = `Bearer ${tokenInfo.streamToken}`;
-    transport = 'hk_direct_sse';
-  } else if (sessionId) {
-    headers['X-Chat-Session'] = sessionId;
+    const directUrl = `${tokenInfo.directUrl}?after_seq=${afterSeq}`;
+    try {
+      const directResp = await fetchImpl(directUrl, {
+        method: 'GET',
+        headers: {
+          Accept: 'text/event-stream, application/json',
+          Authorization: `Bearer ${tokenInfo.streamToken}`,
+        },
+        cache: 'no-store',
+      });
+      if (directResp && directResp.ok && directResp.body) {
+        resp = directResp;
+        transport = 'hk_direct_sse';
+      } else {
+        await directResp?.body?.cancel?.().catch(() => {});
+      }
+    } catch {
+      // Network / CORS / preflight error on direct HK SSE -> fall through to same-origin relay.
+      resp = null;
+    }
   }
-  onTransport?.(transport);
 
-  const resp = await fetchImpl(url, { method: 'GET', headers, cache: 'no-store' });
-  if (!resp.ok || !resp.body) return { transport, ok: false, status: resp.status };
+  if (!resp) {
+    transport = 'vercel_relay';
+    onTransport?.(transport);
+    try {
+      resp = await fetchImpl(relayUrl, { method: 'GET', headers: relayHeaders, cache: 'no-store' });
+    } catch {
+      return { transport, ok: false, status: 0 };
+    }
+    if (!resp || !resp.ok || !resp.body) {
+      return { transport, ok: false, status: resp?.status ?? 0 };
+    }
+  } else {
+    onTransport?.(transport);
+  }
 
   const parser = new SseFrameParser();
   const decoder = new TextDecoder();
@@ -519,11 +593,16 @@ export function initPlanWorkbench() {
         return;
       }
       const data = await resp.json();
+      const safeShareUrl = validateShareUrl(data.share_url, data.short_id);
+      if (!safeShareUrl) {
+        shareOutEl.textContent = c.shareSignInRequired;
+        return;
+      }
       const label = document.createElement('span');
       label.textContent = `${c.shareCreated} `;
       const link = document.createElement('a');
-      link.href = data.share_url || `/t/${data.short_id}`;
-      link.textContent = data.share_url || `/t/${data.short_id}`;
+      link.href = safeShareUrl;
+      link.textContent = safeShareUrl;
       link.rel = 'noopener';
       shareOutEl.append(label, link);
     } finally {
@@ -550,7 +629,36 @@ export function initPlanWorkbench() {
       return;
     }
 
-    const reqId = `plan-${Date.now()}`;
+    const reqId = `plan-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`;
+    // Step 1: Send the actual traveler prompt text via canonical `/api/chat?op=send` (`LIO-message.4`)
+    // so `input_ref` binds to the persisted message rather than discarding user text.
+    const sendLocale = locale === 'de' ? 'en' : locale;
+    const msgPayload = JSON.stringify({
+      version: 'LIO-message.4',
+      message_id: reqId,
+      text,
+      locale: sendLocale,
+    });
+    const sendResp = await fetch('/api/chat?op=send', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/octet-stream',
+        Accept: 'application/json',
+        'X-Chat-Session': sessionId,
+      },
+      body: msgPayload,
+    }).catch(() => null);
+    if (!sendResp || !sendResp.ok) {
+      const errNode = document.createElement('div');
+      errNode.className = 'plan-msg';
+      errNode.textContent = (PLAN_COPY[locale] || PLAN_COPY.en).signedOutNote;
+      streamEl.append(errNode);
+      return;
+    }
+    const sendData = await sendResp.json().catch(() => ({}));
+    const inputRef = typeof sendData?.message_id === 'string' && sendData.message_id ? sendData.message_id : reqId;
+
+    // Step 2: Create v2 turn bound to `inputRef` and stream via direct HK SSE (with same-origin fallback).
     const turnResp = await fetch('/api/chat?op=v2-turns', {
       method: 'POST',
       headers: {
@@ -561,7 +669,7 @@ export function initPlanWorkbench() {
       body: JSON.stringify({
         request_id: reqId,
         episode_id: reqId,
-        input_ref: reqId,
+        input_ref: inputRef,
         mode: 'preview',
         locale,
         view: { device_alias: 'web-plan', view_id: 'plan-desktop', revision: 1 },

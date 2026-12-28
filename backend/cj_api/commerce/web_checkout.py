@@ -2,30 +2,37 @@
 
 Supports:
   - `china_ready_starter_pack` ($34.99): transparently split per ADR-0018 §4.3 into
-      1) 15-Day 10GB China Roaming eSIM ($19.99, physical/telecom service)
+      1) 15-Day 10GB China Roaming eSIM ($19.99, physical/telecom service — provisioned via order_repo + esim_adapter)
       2) 14-Day Explorer Trip Pass ($15.00, web cross-platform digital pass)
-  - Individual Trip Pass SKUs ($11.99 .. $59.99) acquired directly on `go2china.space/checkout`
-  - External physical service items (`esim` / `transfer`) eligible for member coupons ($5 / $8 off)
+  - Individual Trip Pass SKUs (`pass_sprint_7d` .. `pass_business_annual`, $11.99 .. $59.99)
+    acquired directly on `go2china.space/checkout`
 
 Fail-closed invariants:
   - Controlled by `CJ_COMMERCE_ENABLED=on`, `CJ_COMMERCE_WEB_CHECKOUT_ENABLED=on`, and
     `CJ_COMMERCE_NEW_SALES_PAUSED != on`.
+  - For `china_ready_starter_pack`, ALSO requires `CJ_COMMERCE_ESIM_ENABLED=on`, `esim_access`
+    supplier enabled, capability allowed for `web_checkout`, and a live `esim_adapter` + `order_repo`
+    so Go2China NEVER collects $34.99 without fulfilling the eSIM line item!
   - Channel credentials come strictly from environment variables (Airwallex HK, Stripe HK, Stripe US).
-    When no channel is configured, checkout fails closed with `WebCheckoutNotConfiguredError` (HTTP 503).
+    Placeholder or malformed keys fail closed with `WebCheckoutNotConfiguredError` (HTTP 503).
   - Never uses Apple IAP, never mixes Apple IAP with external channels, and respects US_NM CST/SOT guard.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
+import hashlib
 import os
+import re
 import threading
 from typing import Any, Literal, Mapping
 
 from .coupons import MemberCouponEngine
-from .disclosure import Quote, split_checkout_cart
+from .disclosure import Quote, build_disclosure_snapshot, split_checkout_cart
 from .handoff_token import IssuedHandoffToken, WebToAppHandoffStore
 from .orders.pii_guard import assert_no_sensitive_data, generate_safe_opaque_id
+from .orders.repository import CreateOrderCommand, OrderRepository
+from .orders.state_machine import OrderStatus
 from .payments.airwallex_checkout import (
     AirwallexHKCheckoutClient,
     is_airwallex_hk_configured,
@@ -36,7 +43,16 @@ from .payments.stripe_checkout import (
     PaymentNotConfiguredError,
     StripeCheckoutClient,
 )
-from .registry import CommerceSwitches, LegalEntity
+from .registry import CapabilityRegistry, CommerceSwitches, LegalEntity
+from .suppliers.esim.base import (
+    DEFAULT_ESIM_COMPATIBILITY,
+    EsimSupplierAdapter,
+    EsimSupplierError,
+    SupplierActivationFailedError,
+    SupplierInsufficientBalanceError,
+    SupplierOfferNotFoundError,
+    SupplierTimeoutUnknownError,
+)
 from .trip_pass import (
     InMemoryTripPassStore,
     TRIP_PASS_BY_SKU_ID,
@@ -46,9 +62,15 @@ WebPaymentRail = Literal['airwallex_hk', 'stripe_hk', 'stripe_us']
 WebCheckoutStatus = Literal['created', 'payment_pending', 'confirmed', 'failed', 'refunded']
 
 STARTER_PACK_SKU_ID = 'china_ready_starter_pack'
+STARTER_PACK_ESIM_OFFER_ID = 'esim_cn_15d_10gb_hksg'
 STARTER_PACK_ESIM_MINOR = 1999       # $19.99 USD — 15-Day 10GB eSIM (HK/SG exit)
 STARTER_PACK_PASS_MINOR = 1500       # $15.00 USD — 14-Day Explorer Pass web bundle rate (save $4.99)
 STARTER_PACK_TOTAL_MINOR = STARTER_PACK_ESIM_MINOR + STARTER_PACK_PASS_MINOR  # $34.99 USD
+
+_PLACEHOLDER_KEY_RE = re.compile(
+    r'(?i)(?:placeholder|changeme|replace|example|todo|tbd|dummy|fake_secret|<[^>]+>)'
+)
+_STRIPE_SECRET_PREFIX_RE = re.compile(r'^(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{8,}$')
 
 
 class WebCheckoutNotConfiguredError(PaymentNotConfiguredError):
@@ -65,10 +87,9 @@ def _utc_now() -> datetime:
 
 def _is_stripe_key_configured(env: Mapping[str, str], env_name: str) -> bool:
     raw = (env.get(env_name) or '').strip()
-    if not raw or len(raw) < 10:
+    if not raw or not _STRIPE_SECRET_PREFIX_RE.fullmatch(raw):
         return False
-    lower = raw.lower()
-    return not any(tok in lower for tok in ('placeholder', 'changeme', 'replace', 'dummy', '<'))
+    return not bool(_PLACEHOLDER_KEY_RE.search(raw))
 
 
 def available_web_payment_rails(env: Mapping[str, str] | None = None) -> tuple[WebPaymentRail, ...]:
@@ -152,9 +173,11 @@ class WebCheckoutSession:
     status: WebCheckoutStatus
     esim_compatibility_acknowledged: bool
     entitlement_id: str | None = None
+    esim_order_id: str | None = None
+    esim_fulfillment_status: str | None = None
     coupon_ids: tuple[str, ...] = ()
     applied_coupon_id: str | None = None
-    created_at: datetime = _utc_now()
+    created_at: datetime = field(default_factory=_utc_now)
     confirmed_at: datetime | None = None
 
     def to_public_dict(self) -> dict[str, Any]:
@@ -176,6 +199,8 @@ class WebCheckoutSession:
             'split_reasons': list(self.split_reasons),
             'status': self.status,
             'entitlement_id': self.entitlement_id,
+            'esim_order_id': self.esim_order_id,
+            'esim_fulfillment_status': self.esim_fulfillment_status,
             'unlocked_coupon_ids': list(self.coupon_ids),
             'applied_coupon_id': self.applied_coupon_id,
             'created_at': self.created_at.isoformat(),
@@ -184,7 +209,9 @@ class WebCheckoutSession:
 
 
 class WebCheckoutService:
-    """Orchestrates fail-closed dual-channel Web Checkout, entitlement activation, and QR handoff."""
+    """Orchestrates fail-closed dual-channel Web Checkout, eSIM fulfillment, Pass activation, and QR handoff."""
+
+    is_persistent: bool = False
 
     def __init__(
         self,
@@ -194,27 +221,63 @@ class WebCheckoutService:
         handoff_store: WebToAppHandoffStore,
         airwallex_client: AirwallexHKCheckoutClient | None = None,
         stripe_client: StripeCheckoutClient | None = None,
+        order_repo: OrderRepository | None = None,
+        esim_adapters: Mapping[str, EsimSupplierAdapter] | None = None,
+        capability_registry: CapabilityRegistry | None = None,
     ) -> None:
         self._trip_pass_store = trip_pass_store
         self._coupon_engine = coupon_engine
         self._handoff_store = handoff_store
         self._airwallex_client = airwallex_client
         self._stripe_client = stripe_client
+        self._order_repo = order_repo
+        self._esim_adapters = dict(esim_adapters) if esim_adapters else {}
+        self._capability_registry = capability_registry or CapabilityRegistry()
         self._lock = threading.RLock()
         self._sessions: dict[str, WebCheckoutSession] = {}
         self._by_req_id: dict[tuple[str, str], str] = {}
         self._by_pi: dict[str, str] = {}
+        self._in_flight_req_keys: set[tuple[str, str]] = set()
+
+    def _starter_pack_esim_ready(
+        self,
+        *,
+        legal_entity: LegalEntity,
+        switches: CommerceSwitches,
+    ) -> bool:
+        if self._order_repo is None:
+            return False
+        if 'esim_access' not in self._esim_adapters:
+            return False
+        return self._capability_registry.is_action_allowed(
+            'esim_access',
+            'esim',
+            'web_checkout',
+            legal_entity,
+            'book',
+            switches=switches,
+            has_existing_order=False,
+        )
 
     def public_rail_status(self, *, env: Mapping[str, str] | None = None) -> dict[str, Any]:
         source = os.environ if env is None else env
         switches = CommerceSwitches.from_env(source)
         web_switch_on = switches.enabled and (not switches.new_sales_paused) and switches.web_checkout_enabled
         rails = available_web_payment_rails(source) if web_switch_on else ()
+        primary = rails[0] if rails else None
+        primary_entity: LegalEntity = 'US_NM' if primary == 'stripe_us' else 'HK'
+        starter_esim_ready = bool(
+            web_switch_on and primary is not None and self._starter_pack_esim_ready(
+                legal_entity=primary_entity,
+                switches=switches,
+            )
+        )
         return {
             'checkout_enabled': bool(web_switch_on and rails),
             'web_checkout_switch_on': web_switch_on,
             'configured_rails': list(rails),
-            'primary_rail': rails[0] if rails else None,
+            'primary_rail': primary,
+            'starter_pack_esim_ready': starter_esim_ready,
             'rails': {
                 'airwallex_hk': {
                     'configured': 'airwallex_hk' in rails,
@@ -260,190 +323,333 @@ class WebCheckoutService:
         clean_sku = (sku_id or '').strip()
         if not clean_user or not clean_req or not clean_sku:
             raise WebCheckoutValidationError('user_id, client_request_id, and sku_id are required')
-        assert_no_sensitive_data({'req': clean_req, 'sku': clean_sku}, context='web_checkout.create')
+        assert_no_sensitive_data({'client_request_id': clean_req, 'sku': clean_sku}, context='web_checkout.create')
 
         rail, legal_entity = select_web_payment_rail(preferred_rail=preferred_rail, env=source)
         stamp = _utc_now() if now is None else now
         seller_label = 'Go2China Hong Kong Limited (HK)' if legal_entity == 'HK' else 'Go2China US LLC (US_NM)'
         mor_label = f'G2C_{legal_entity}'
 
+        req_key = (clean_user, clean_req)
         with self._lock:
-            existing_id = self._by_req_id.get((clean_user, clean_req))
+            existing_id = self._by_req_id.get(req_key)
             if existing_id is not None:
                 existing = self._sessions[existing_id]
                 if existing.sku_id != clean_sku or existing.payment_rail != rail:
                     raise WebCheckoutValidationError('client_request_id already bound to another checkout session')
                 return existing, False
+            if req_key in self._in_flight_req_keys:
+                raise WebCheckoutValidationError('checkout session creation already in progress for client_request_id')
+            self._in_flight_req_keys.add(req_key)
 
-        line_items: list[WebCheckoutLineItem] = []
-        split_reasons: tuple[str, ...] = ()
-        if clean_sku == STARTER_PACK_SKU_ID:
-            if not esim_compatibility_acknowledged:
-                raise WebCheckoutValidationError(
-                    'device compatibility acknowledgement is required for China Ready Starter Pack (includes eSIM)'
-                )
-            # Run ADR-0018 split_checkout_cart validation for transparent non-bundled line items.
-            q_esim = Quote(
-                quote_id=generate_safe_opaque_id('qe', 12),
-                supplier_id='esim_access',
-                mor_entity=mor_label,
-                seller_name=seller_label,
-                legal_entity=legal_entity,
-                mode='L3',
-                product_type='esim',
-                bundle_category='connectivity',
-                amount_minor=STARTER_PACK_ESIM_MINOR,
-                taxes_and_fees_minor=0,
-                currency='USD',
-                quoted_at=stamp,
-                expires_at=stamp + timedelta(minutes=30),
-                cancellation_summary='Full refund before eSIM profile installation.',
-            )
-            q_pass = Quote(
-                quote_id=generate_safe_opaque_id('qe', 12),
-                supplier_id='g2c_trip_pass',
-                mor_entity=mor_label,
-                seller_name=f'{seller_label} Digital',
-                legal_entity=legal_entity,
-                mode='L3',
-                product_type='esim',
-                bundle_category='other',
-                amount_minor=STARTER_PACK_PASS_MINOR,
-                taxes_and_fees_minor=0,
-                currency='USD',
-                quoted_at=stamp,
-                expires_at=stamp + timedelta(minutes=30),
-                cancellation_summary='Refundable within 7 days if unused.',
-            )
-            split_result = split_checkout_cart([q_esim, q_pass], has_travel_agency_license=False)
-            split_reasons = split_result.split_reasons
-            line_items = [
-                WebCheckoutLineItem(
-                    item_code='esim_15d_10gb_hk_sg',
-                    title_en='15-Day 10GB China Roaming eSIM (HK/SG Exit)',
-                    title_zh='15天 10GB 中国漫游 eSIM（港新出口）',
-                    category='physical_esim',
-                    amount_minor=STARTER_PACK_ESIM_MINOR,
-                    currency='USD',
+        try:
+            line_items: list[WebCheckoutLineItem] = []
+            split_reasons: tuple[str, ...] = ()
+            if clean_sku == STARTER_PACK_SKU_ID:
+                if not esim_compatibility_acknowledged:
+                    raise WebCheckoutValidationError(
+                        'device compatibility acknowledgement is required for China Ready Starter Pack (includes eSIM)'
+                    )
+                # P0-2: Never collect $34.99 for Starter Pack unless physical eSIM supplier & switch are ready!
+                if not self._starter_pack_esim_ready(legal_entity=legal_entity, switches=switches):
+                    raise WebCheckoutNotConfiguredError(
+                        'starter_pack_esim_supplier_unavailable: eSIM switch/supplier must be active before collecting $34.99'
+                    )
+                q_esim = Quote(
+                    quote_id=generate_safe_opaque_id('qe', 12),
+                    supplier_id='esim_access',
+                    mor_entity=mor_label,
                     seller_name=seller_label,
-                    mor_entity=mor_label,
                     legal_entity=legal_entity,
-                    apple_policy_basis='Apple 3.1.3(e) external telecom service',
-                ),
-                WebCheckoutLineItem(
-                    item_code='pass_explorer_14d',
-                    title_en='G2C 14-Day Explorer Trip Pass (Web Starter Rate)',
-                    title_zh='Go2China 14天主力畅游证（启动包专享价）',
-                    category='digital_trip_pass',
-                    amount_minor=STARTER_PACK_PASS_MINOR,
+                    mode='L3',
+                    product_type='esim',
+                    bundle_category='connectivity',
+                    amount_minor=STARTER_PACK_ESIM_MINOR,
+                    taxes_and_fees_minor=0,
                     currency='USD',
-                    seller_name=f'{seller_label} Digital',
-                    mor_entity=mor_label,
-                    legal_entity=legal_entity,
-                    apple_policy_basis='Apple 3.1.3(b) cross-platform web entitlement',
-                ),
-            ]
-            gross_minor = STARTER_PACK_TOTAL_MINOR
-        elif clean_sku in TRIP_PASS_BY_SKU_ID:
-            sku = TRIP_PASS_BY_SKU_ID[clean_sku]
-            line_items = [
-                WebCheckoutLineItem(
-                    item_code=sku.sku_id,
-                    title_en=sku.name_en,
-                    title_zh=sku.name_zh,
-                    category='digital_trip_pass',
-                    amount_minor=sku.price_usd_minor,
-                    currency='USD',
-                    seller_name=f'{seller_label} Digital',
-                    mor_entity=mor_label,
-                    legal_entity=legal_entity,
-                    apple_policy_basis='Apple 3.1.3(b) cross-platform web entitlement',
+                    quoted_at=stamp,
+                    expires_at=stamp + timedelta(minutes=30),
+                    cancellation_summary='Full refund before eSIM profile installation.',
                 )
-            ]
-            gross_minor = sku.price_usd_minor
-        else:
-            raise WebCheckoutValidationError(f'unsupported web checkout sku_id: {clean_sku!r}')
+                q_pass = Quote(
+                    quote_id=generate_safe_opaque_id('qe', 12),
+                    supplier_id='g2c_trip_pass',
+                    mor_entity=mor_label,
+                    seller_name=f'{seller_label} Digital',
+                    legal_entity=legal_entity,
+                    mode='L3',
+                    product_type='trip_pass',
+                    bundle_category='other',
+                    amount_minor=STARTER_PACK_PASS_MINOR,
+                    taxes_and_fees_minor=0,
+                    currency='USD',
+                    quoted_at=stamp,
+                    expires_at=stamp + timedelta(minutes=30),
+                    cancellation_summary='Refundable within 7 days if unused.',
+                )
+                split_result = split_checkout_cart([q_esim, q_pass], has_travel_agency_license=False)
+                split_reasons = split_result.split_reasons
+                line_items = [
+                    WebCheckoutLineItem(
+                        item_code='esim_15d_10gb_hk_sg',
+                        title_en='15-Day 10GB China Roaming eSIM (HK/SG Exit)',
+                        title_zh='15天 10GB 中国漫游 eSIM（港新出口）',
+                        category='physical_esim',
+                        amount_minor=STARTER_PACK_ESIM_MINOR,
+                        currency='USD',
+                        seller_name=seller_label,
+                        mor_entity=mor_label,
+                        legal_entity=legal_entity,
+                        apple_policy_basis='Apple 3.1.3(e) external telecom service',
+                    ),
+                    WebCheckoutLineItem(
+                        item_code='pass_explorer_14d',
+                        title_en='G2C 14-Day Explorer Trip Pass (Web Starter Rate)',
+                        title_zh='Go2China 14天主力畅游证（启动包专享价）',
+                        category='digital_trip_pass',
+                        amount_minor=STARTER_PACK_PASS_MINOR,
+                        currency='USD',
+                        seller_name=f'{seller_label} Digital',
+                        mor_entity=mor_label,
+                        legal_entity=legal_entity,
+                        apple_policy_basis='Apple 3.1.3(b) cross-platform web entitlement',
+                    ),
+                ]
+                gross_minor = STARTER_PACK_TOTAL_MINOR
+            elif clean_sku in TRIP_PASS_BY_SKU_ID:
+                sku = TRIP_PASS_BY_SKU_ID[clean_sku]
+                line_items = [
+                    WebCheckoutLineItem(
+                        item_code=sku.sku_id,
+                        title_en=sku.name_en,
+                        title_zh=sku.name_zh,
+                        category='digital_trip_pass',
+                        amount_minor=sku.price_usd_minor,
+                        currency='USD',
+                        seller_name=f'{seller_label} Digital',
+                        mor_entity=mor_label,
+                        legal_entity=legal_entity,
+                        apple_policy_basis='Apple 3.1.3(b) cross-platform web entitlement',
+                    )
+                ]
+                gross_minor = sku.price_usd_minor
+            else:
+                raise WebCheckoutValidationError(f'unsupported web checkout sku_id: {clean_sku!r}')
 
-        session_id = generate_safe_opaque_id('wc', 16)
-        if rail == 'airwallex_hk':
-            awx = self._airwallex_client or AirwallexHKCheckoutClient(env=source)
-            pi = awx.create_payment_intent(
-                legal_entity='HK',
-                amount_minor=gross_minor,
-                currency='USD',
-                merchant_order_id=session_id,
-                request_id=f'awx:{clean_req}',
-                product_type='esim' if clean_sku == STARTER_PACK_SKU_ID else 'trip_pass',
+            session_id = generate_safe_opaque_id('wc', 16)
+            # P1-3: Namespace upstream idempotency keys by user_id hash to prevent cross-account collisions.
+            user_hash = hashlib.sha256(clean_user.encode('utf-8')).hexdigest()[:16]
+            if rail == 'airwallex_hk':
+                awx = self._airwallex_client or AirwallexHKCheckoutClient(env=source)
+                pi = awx.create_payment_intent(
+                    legal_entity='HK',
+                    amount_minor=gross_minor,
+                    currency='USD',
+                    merchant_order_id=session_id,
+                    request_id=f'awx:{user_hash}:{clean_req}',
+                    product_type='esim' if clean_sku == STARTER_PACK_SKU_ID else 'trip_pass',
+                    session_id=session_id,
+                    return_url=return_url,
+                    payment_channel='airwallex_hk',
+                )
+                pi_id = pi.payment_intent_id
+                client_secret = pi.client_secret
+                native_usd = pi.native_usd_settlement
+            else:
+                stripe = self._stripe_client or StripeCheckoutClient(env=source)
+                pi_stripe = stripe.create_payment_intent(
+                    legal_entity=legal_entity,
+                    amount_minor=gross_minor,
+                    currency='USD',
+                    order_id=session_id,
+                    client_request_id=f'wc:{user_hash}:{clean_req}',
+                    product_type='esim' if clean_sku == STARTER_PACK_SKU_ID else 'trip_pass',
+                    supplier_id='g2c_web_checkout',
+                    offer_id=clean_sku,
+                    payment_channel=rail,
+                )
+                pi_id = pi_stripe.payment_intent_id
+                client_secret = pi_stripe.client_secret
+                native_usd = legal_entity == 'US_NM'
+
+            session = WebCheckoutSession(
                 session_id=session_id,
-                return_url=return_url,
-                payment_channel='airwallex_hk',
-            )
-            pi_id = pi.payment_intent_id
-            client_secret = pi.client_secret
-            native_usd = pi.native_usd_settlement
-        else:
-            stripe = self._stripe_client or StripeCheckoutClient(env=source)
-            pi_stripe = stripe.create_payment_intent(
-                legal_entity=legal_entity,
-                amount_minor=gross_minor,
-                currency='USD',
-                order_id=session_id,
                 client_request_id=clean_req,
-                product_type='esim' if clean_sku == STARTER_PACK_SKU_ID else 'trip_pass',
-                supplier_id='g2c_web_checkout',
-                offer_id=clean_sku,
-                payment_channel=rail,
+                user_id=clean_user,
+                sku_id=clean_sku,
+                payment_rail=rail,
+                legal_entity=legal_entity,
+                payment_intent_id=pi_id,
+                client_secret=client_secret,
+                gross_amount_minor=gross_minor,
+                discount_minor=0,
+                net_amount_minor=gross_minor,
+                currency='USD',
+                native_usd_settlement=native_usd,
+                line_items=tuple(line_items),
+                split_reasons=split_reasons,
+                status='payment_pending',
+                esim_compatibility_acknowledged=esim_compatibility_acknowledged,
+                created_at=stamp,
             )
-            pi_id = pi_stripe.payment_intent_id
-            client_secret = pi_stripe.client_secret
-            native_usd = legal_entity == 'US_NM'
+            with self._lock:
+                self._sessions[session.session_id] = session
+                self._by_req_id[req_key] = session.session_id
+                self._by_pi[pi_id] = session.session_id
+            return session, True
+        finally:
+            with self._lock:
+                self._in_flight_req_keys.discard(req_key)
 
-        session = WebCheckoutSession(
-            session_id=session_id,
-            client_request_id=clean_req,
-            user_id=clean_user,
-            sku_id=clean_sku,
-            payment_rail=rail,
-            legal_entity=legal_entity,
-            payment_intent_id=pi_id,
-            client_secret=client_secret,
-            gross_amount_minor=gross_minor,
-            discount_minor=0,
-            net_amount_minor=gross_minor,
-            currency='USD',
-            native_usd_settlement=native_usd,
-            line_items=tuple(line_items),
-            split_reasons=split_reasons,
-            status='payment_pending',
-            esim_compatibility_acknowledged=esim_compatibility_acknowledged,
-            created_at=stamp,
-        )
+    def lookup_session(
+        self,
+        *,
+        session_id: str | None = None,
+        payment_intent_id: str | None = None,
+    ) -> WebCheckoutSession | None:
         with self._lock:
-            self._sessions[session.session_id] = session
-            self._by_req_id[(clean_user, clean_req)] = session.session_id
-            self._by_pi[pi_id] = session.session_id
-        return session, True
+            if session_id:
+                found = self._sessions.get(session_id.strip())
+                if found is not None:
+                    return found
+            if payment_intent_id:
+                sid = self._by_pi.get(payment_intent_id.strip())
+                if sid is not None:
+                    return self._sessions.get(sid)
+            return None
+
+    def _provision_starter_pack_esim(
+        self,
+        session: WebCheckoutSession,
+        *,
+        now: datetime,
+    ) -> tuple[str | None, str | None]:
+        if session.sku_id != STARTER_PACK_SKU_ID:
+            return None, None
+        if self._order_repo is None:
+            raise WebCheckoutNotConfiguredError('order_repo required for starter pack eSIM fulfillment')
+
+        esim_client_req = f'starter_esim:{session.session_id}'
+        existing = self._order_repo.get_by_client_request_id(esim_client_req)
+        if existing is not None:
+            return existing.order_id, existing.fulfillment_status.value
+
+        q = Quote(
+            quote_id=generate_safe_opaque_id('qe', 12),
+            supplier_id='esim_access',
+            mor_entity=f'G2C_{session.legal_entity}',
+            seller_name='Go2China Hong Kong Limited (HK)' if session.legal_entity == 'HK' else 'Go2China US LLC (US_NM)',
+            legal_entity=session.legal_entity,
+            mode='L3',
+            product_type='esim',
+            bundle_category='connectivity',
+            amount_minor=STARTER_PACK_ESIM_MINOR,
+            taxes_and_fees_minor=0,
+            currency=session.currency,
+            quoted_at=now,
+            expires_at=now + timedelta(minutes=30),
+            cancellation_summary='Full refund before eSIM profile installation.',
+        )
+        disclosure = build_disclosure_snapshot(q, now=now)
+        order, _ = self._order_repo.create_order(
+            CreateOrderCommand(
+                client_request_id=esim_client_req,
+                user_id=session.user_id,
+                subject=None,
+                legal_entity=session.legal_entity,
+                mode='L3',
+                mor_entity=q.mor_entity,
+                supplier_id='esim_access',
+                product_type='esim',
+                gross_amount_minor=STARTER_PACK_ESIM_MINOR,
+                currency=session.currency,
+                disclosure_snapshot=disclosure,
+                entitlement_payload={
+                    'starter_pack_session_id': session.session_id,
+                    'payment_intent_id': session.payment_intent_id,
+                    'offer_id': STARTER_PACK_ESIM_OFFER_ID,
+                    'device_compatibility_acknowledged': session.esim_compatibility_acknowledged,
+                    'device_compatibility': DEFAULT_ESIM_COMPATIBILITY.to_dict(),
+                },
+            ),
+            now=now,
+        )
+        order = self._order_repo.transition_order(order.order_id, OrderStatus.PAYMENT_PENDING, now=now)
+        order = self._order_repo.transition_order(order.order_id, OrderStatus.PAID, now=now)
+        order = self._order_repo.attempt_booking(order.order_id, now=now)
+
+        adapter = self._esim_adapters.get('esim_access')
+        if adapter is None:
+            order = self._order_repo.transition_order(order.order_id, OrderStatus.UNKNOWN, now=now)
+            return order.order_id, order.fulfillment_status.value
+
+        try:
+            prov = adapter.provision_order(
+                order.order_id,
+                STARTER_PACK_ESIM_OFFER_ID,
+                idempotency_key=esim_client_req,
+            )
+        except SupplierTimeoutUnknownError as exc:
+            order = self._order_repo.transition_order(
+                order.order_id,
+                OrderStatus.UNKNOWN,
+                supplier_order_id=exc.supplier_order_id,
+                now=now,
+            )
+            return order.order_id, order.fulfillment_status.value
+        except (SupplierInsufficientBalanceError, SupplierActivationFailedError, SupplierOfferNotFoundError):
+            order = self._order_repo.transition_order(order.order_id, OrderStatus.FAILED, now=now)
+            return order.order_id, order.fulfillment_status.value
+        except EsimSupplierError:
+            order = self._order_repo.transition_order(order.order_id, OrderStatus.UNKNOWN, now=now)
+            return order.order_id, order.fulfillment_status.value
+
+        ent = dict(order.entitlement_payload)
+        ent.update(prov.to_entitlement_payload())
+        target = (
+            OrderStatus.CONFIRMED
+            if prov.status == 'confirmed'
+            else (OrderStatus.FAILED if prov.status == 'failed' else OrderStatus.UNKNOWN)
+        )
+        order = self._order_repo.transition_order(
+            order.order_id,
+            target,
+            supplier_order_id=prov.supplier_order_id,
+            entitlement_payload=ent,
+            now=now,
+        )
+        return order.order_id, order.fulfillment_status.value
 
     def confirm_payment(
         self,
         *,
         session_id: str | None = None,
         payment_intent_id: str | None = None,
+        expected_amount_minor: int | None = None,
+        expected_currency: str | None = None,
+        expected_legal_entity: LegalEntity | None = None,
         now: datetime | None = None,
     ) -> WebCheckoutSession:
-        """Confirm a paid web checkout session, activate web Trip Pass entitlement, and unlock member coupons."""
+        """Verify payment amount/currency/PI/entity, activate Trip Pass, unlock coupons, and provision Starter eSIM."""
         stamp = _utc_now() if now is None else now
         with self._lock:
-            sid = session_id
-            if sid is None and payment_intent_id:
-                sid = self._by_pi.get(payment_intent_id.strip())
-            if sid is None or sid not in self._sessions:
+            session = self.lookup_session(session_id=session_id, payment_intent_id=payment_intent_id)
+            if session is None:
                 raise LookupError('web checkout session not found')
-            session = self._sessions[sid]
+            if payment_intent_id is not None and payment_intent_id.strip() != session.payment_intent_id:
+                raise WebCheckoutValidationError('webhook_payment_intent_mismatch')
+            if expected_legal_entity is not None and expected_legal_entity != session.legal_entity:
+                raise WebCheckoutValidationError('webhook_entity_mismatch')
+            if expected_currency is not None and expected_currency.strip().upper() != session.currency:
+                raise WebCheckoutValidationError('webhook_currency_mismatch')
+            if expected_amount_minor is not None and expected_amount_minor != session.net_amount_minor:
+                raise WebCheckoutValidationError('webhook_amount_mismatch')
             if session.status == 'confirmed':
                 return session
             if session.status in ('failed', 'refunded'):
                 raise WebCheckoutValidationError(f'cannot confirm session in status={session.status}')
+
+            esim_order_id, esim_status = self._provision_starter_pack_esim(session, now=stamp)
 
             pass_sku_id = 'pass_explorer_14d' if session.sku_id == STARTER_PACK_SKU_ID else session.sku_id
             pass_gross = STARTER_PACK_PASS_MINOR if session.sku_id == STARTER_PACK_SKU_ID else session.net_amount_minor
@@ -461,11 +667,38 @@ class WebCheckoutService:
                 session,
                 status='confirmed',
                 entitlement_id=entitlement.entitlement_id,
+                esim_order_id=esim_order_id,
+                esim_fulfillment_status=esim_status,
                 coupon_ids=tuple(c.coupon_id for c in coupons),
                 confirmed_at=stamp,
             )
-            self._sessions[sid] = confirmed
+            self._sessions[session.session_id] = confirmed
             return confirmed
+
+    def handle_refund_or_revocation(
+        self,
+        *,
+        session_id: str | None = None,
+        payment_intent_id: str | None = None,
+        target_status: Literal['refunded', 'failed'] = 'refunded',
+        reason: str = 'payment_refunded',
+        now: datetime | None = None,
+    ) -> WebCheckoutSession:
+        """Revoke Pass entitlement, void unredeemed coupons, and reverse promo ledger on refund/cancel/dispute."""
+        stamp = _utc_now() if now is None else now
+        with self._lock:
+            session = self.lookup_session(session_id=session_id, payment_intent_id=payment_intent_id)
+            if session is None:
+                raise LookupError('web checkout session not found')
+            if session.entitlement_id:
+                self._trip_pass_store.revoke(session.entitlement_id, reason=reason, now=stamp)
+                self._coupon_engine.void_unredeemed_for_entitlement(session.entitlement_id, now=stamp)
+            if session.esim_order_id:
+                self._coupon_engine.reverse_redemptions_for_order(session.esim_order_id, now=stamp)
+            self._coupon_engine.reverse_redemptions_for_order(session.session_id, now=stamp)
+            updated = replace(session, status=target_status)
+            self._sessions[session.session_id] = updated
+            return updated
 
     def get_session(self, session_id: str, *, caller_user_id: str | None = None) -> WebCheckoutSession | None:
         with self._lock:
@@ -491,12 +724,13 @@ class WebCheckoutService:
             raise LookupError('web checkout session not found')
         if session.status != 'confirmed':
             raise WebCheckoutValidationError('handoff QR token requires confirmed payment status')
+        order_ids = (session.session_id, session.esim_order_id) if session.esim_order_id else (session.session_id,)
         return self._handoff_store.issue(
             owner_user_id=session.user_id,
             session_id=session.session_id,
             target_path='wallet/sync',
             entitlement_id=session.entitlement_id,
-            order_ids=(session.session_id,),
+            order_ids=order_ids,
             coupon_ids=session.coupon_ids,
             ttl_seconds=ttl_seconds,
             now=now,

@@ -10,11 +10,19 @@ Apple compliance & accounting boundaries (strictly enforced):
 """
 from __future__ import annotations
 
+import base64
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
+import json
+import os
 import re
 import threading
-from typing import Any, Literal, Mapping
+from typing import Any, Literal, Mapping, Protocol, Sequence
+
+from cryptography import x509
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import ec, utils as asym_utils
 
 from .orders.pii_guard import assert_no_sensitive_data, generate_safe_opaque_id
 from .registry import LegalEntity
@@ -23,6 +31,12 @@ PassBillingKind = Literal['non_renewing', 'auto_renewable_yearly']
 PassSourceChannel = Literal['apple_iap', 'web_checkout']
 PassLedgerDomain = Literal['apple_iap_digital', 'web_digital_pass']
 EntitlementStatus = Literal['active', 'expired', 'revoked']
+
+ENV_APPLE_IAP_ROOT_CERT_PEM = 'CJ_APPLE_IAP_ROOT_CERT_PEM'
+ENV_APPLE_IAP_BUNDLE_ID = 'CJ_APPLE_IAP_BUNDLE_ID'
+ENV_APPLE_IAP_ALLOWED_ENVS = 'CJ_APPLE_IAP_ALLOWED_ENVS'
+DEFAULT_APPLE_BUNDLE_ID = 'space.go2china.app'
+ALLOWED_APPLE_ENVIRONMENTS: frozenset[str] = frozenset(('Production', 'Sandbox'))
 
 IOS_IN_APP_STEERING_TERMS: tuple[str, ...] = (
     'go2china.space/checkout',
@@ -38,6 +52,213 @@ IOS_IN_APP_STEERING_TERMS: tuple[str, ...] = (
 
 class TripPassComplianceError(ValueError):
     """Raised when a Trip Pass operation violates Apple 3.1.1 / 3.1.3(b)/(e) or ADR-0006 rules."""
+
+
+class AppleIapVerifierNotConfiguredError(RuntimeError):
+    """Raised fail-closed when Apple StoreKit 2 JWS root cert / verifier is not configured."""
+
+
+class AppleIapVerificationError(ValueError):
+    """Raised when a StoreKit 2 signedTransactionInfo JWS fails x5c or claim verification."""
+
+
+@dataclass(frozen=True)
+class VerifiedAppleTransaction:
+    transaction_id: str
+    original_transaction_id: str
+    product_id: str
+    bundle_id: str
+    environment: str
+    purchase_date: datetime
+    expires_date: datetime | None
+    revocation_date: datetime | None
+
+
+class AppleTransactionJwsVerifier(Protocol):
+    def verify_signed_transaction(
+        self,
+        signed_transaction_info: str,
+        *,
+        now: datetime | None = None,
+    ) -> VerifiedAppleTransaction: ...
+
+
+def _b64url_decode(segment: str) -> bytes:
+    padded = segment + '=' * (-len(segment) % 4)
+    return base64.urlsafe_b64decode(padded.encode('ascii'))
+
+
+def _jws_raw_ecdsa_to_der(raw_sig: bytes) -> bytes:
+    if len(raw_sig) != 64:
+        raise AppleIapVerificationError('ES256 JWS signature must be exactly 64 bytes')
+    r = int.from_bytes(raw_sig[:32], 'big')
+    s = int.from_bytes(raw_sig[32:], 'big')
+    return asym_utils.encode_dss_signature(r, s)
+
+
+class X5cAppleStoreKitJwsVerifier:
+    """Cryptographic StoreKit 2 `signedTransactionInfo` JWS verifier validating ES256 + x5c root chain."""
+
+    def __init__(
+        self,
+        *,
+        trusted_root_certs_pem: Sequence[bytes | str],
+        expected_bundle_id: str = DEFAULT_APPLE_BUNDLE_ID,
+        allowed_environments: Sequence[str] = ('Production', 'Sandbox'),
+    ) -> None:
+        if not trusted_root_certs_pem:
+            raise AppleIapVerifierNotConfiguredError('at least one trusted Apple Root CA cert is required')
+        roots: list[x509.Certificate] = []
+        for raw in trusted_root_certs_pem:
+            pem_bytes = raw.encode('utf-8') if isinstance(raw, str) else raw
+            roots.append(x509.load_pem_x509_certificate(pem_bytes))
+        self._roots = tuple(roots)
+        self._expected_bundle_id = expected_bundle_id.strip()
+        envs = {e.strip() for e in allowed_environments if e.strip() in ALLOWED_APPLE_ENVIRONMENTS}
+        if not envs:
+            raise ValueError('allowed_environments must include Production and/or Sandbox')
+        self._allowed_environments = frozenset(envs)
+
+    @classmethod
+    def from_env(cls, env: Mapping[str, str] | None = None) -> 'X5cAppleStoreKitJwsVerifier | None':
+        source = os.environ if env is None else env
+        raw_pem = (source.get(ENV_APPLE_IAP_ROOT_CERT_PEM) or '').strip()
+        if not raw_pem:
+            return None
+        bundle_id = (source.get(ENV_APPLE_IAP_BUNDLE_ID) or DEFAULT_APPLE_BUNDLE_ID).strip()
+        raw_envs = (source.get(ENV_APPLE_IAP_ALLOWED_ENVS) or 'Production').split(',')
+        return cls(
+            trusted_root_certs_pem=[raw_pem.replace('\\n', '\n')],
+            expected_bundle_id=bundle_id,
+            allowed_environments=[e.strip() for e in raw_envs if e.strip()],
+        )
+
+    def _verify_cert_signature(self, child: x509.Certificate, issuer: x509.Certificate) -> None:
+        pub = issuer.public_key()
+        if not isinstance(pub, ec.EllipticCurvePublicKey):
+            raise AppleIapVerificationError('Apple x5c issuer must use ECDSA public key')
+        hash_alg = child.signature_hash_algorithm
+        if hash_alg is None:
+            raise AppleIapVerificationError('x5c certificate missing signature hash algorithm')
+        try:
+            pub.verify(child.signature, child.tbs_certificate_bytes, ec.ECDSA(hash_alg))
+        except InvalidSignature as exc:
+            raise AppleIapVerificationError('x5c certificate chain signature invalid') from exc
+
+    def verify_signed_transaction(
+        self,
+        signed_transaction_info: str,
+        *,
+        now: datetime | None = None,
+    ) -> VerifiedAppleTransaction:
+        clean = (signed_transaction_info or '').strip()
+        parts = clean.split('.')
+        if len(parts) != 3:
+            raise AppleIapVerificationError('malformed compact JWS')
+        hdr_b64, pay_b64, sig_b64 = parts
+        try:
+            header = json.loads(_b64url_decode(hdr_b64).decode('utf-8'))
+            payload = json.loads(_b64url_decode(pay_b64).decode('utf-8'))
+            raw_sig = _b64url_decode(sig_b64)
+        except (ValueError, UnicodeDecodeError) as exc:
+            raise AppleIapVerificationError('unreadable JWS encoding') from exc
+
+        if not isinstance(header, dict) or not isinstance(payload, dict):
+            raise AppleIapVerificationError('JWS header and payload must be JSON objects')
+        if header.get('alg') != 'ES256':
+            raise AppleIapVerificationError('JWS alg must be ES256')
+
+        x5c_list = header.get('x5c')
+        if not isinstance(x5c_list, list) or not (2 <= len(x5c_list) <= 5):
+            raise AppleIapVerificationError('JWS x5c certificate chain missing or invalid length')
+
+        certs: list[x509.Certificate] = []
+        for idx, b64_der in enumerate(x5c_list):
+            if not isinstance(b64_der, str) or not b64_der.strip():
+                raise AppleIapVerificationError(f'x5c[{idx}] must be base64 DER string')
+            try:
+                certs.append(x509.load_der_x509_certificate(base64.b64decode(b64_der, validate=True)))
+            except ValueError as exc:
+                raise AppleIapVerificationError(f'x5c[{idx}] invalid X.509 certificate') from exc
+
+        check_time = _utc_now() if now is None else _require_aware_utc(now, 'now')
+        for cert in certs:
+            if check_time < cert.not_valid_before_utc or check_time > cert.not_valid_after_utc:
+                raise AppleIapVerificationError('x5c certificate expired or not yet valid')
+
+        for i in range(len(certs) - 1):
+            self._verify_cert_signature(certs[i], certs[i + 1])
+
+        top = certs[-1]
+        root_verified = False
+        for root in self._roots:
+            if check_time < root.not_valid_before_utc or check_time > root.not_valid_after_utc:
+                continue
+            if top.fingerprint(hashes.SHA256()) == root.fingerprint(hashes.SHA256()):
+                root_verified = True
+                break
+            try:
+                self._verify_cert_signature(top, root)
+                root_verified = True
+                break
+            except AppleIapVerificationError:
+                continue
+        if not root_verified:
+            raise AppleIapVerificationError('x5c chain does not terminate at a trusted Apple Root CA')
+
+        leaf_pub = certs[0].public_key()
+        if not isinstance(leaf_pub, ec.EllipticCurvePublicKey):
+            raise AppleIapVerificationError('x5c leaf certificate must be ECDSA P-256')
+        der_sig = _jws_raw_ecdsa_to_der(raw_sig)
+        signing_input = f'{hdr_b64}.{pay_b64}'.encode('ascii')
+        try:
+            leaf_pub.verify(der_sig, signing_input, ec.ECDSA(hashes.SHA256()))
+        except InvalidSignature as exc:
+            raise AppleIapVerificationError('JWS ES256 signature verification failed') from exc
+
+        bundle_id = str(payload.get('bundleId') or '').strip()
+        if bundle_id != self._expected_bundle_id:
+            raise AppleIapVerificationError('JWS bundleId mismatch')
+        environment = str(payload.get('environment') or '').strip()
+        if environment not in self._allowed_environments:
+            raise AppleIapVerificationError(f'JWS environment not permitted: {environment!r}')
+        product_id = str(payload.get('productId') or '').strip()
+        if product_id not in TRIP_PASS_BY_APPLE_PRODUCT_ID:
+            raise AppleIapVerificationError(f'unknown Apple productId in JWS: {product_id!r}')
+        tx_id = str(payload.get('transactionId') or '').strip()
+        orig_tx_id = str(payload.get('originalTransactionId') or tx_id).strip()
+        if not _APPLE_NUMERIC_TX_RE.fullmatch(tx_id) or not _APPLE_NUMERIC_TX_RE.fullmatch(orig_tx_id):
+            raise AppleIapVerificationError('invalid transactionId in JWS')
+
+        raw_purchase_ms = payload.get('purchaseDate')
+        if type(raw_purchase_ms) is not int or raw_purchase_ms <= 0:
+            raise AppleIapVerificationError('missing or invalid purchaseDate in JWS')
+        purchase_dt = datetime.fromtimestamp(raw_purchase_ms / 1000.0, tz=timezone.utc)
+
+        expires_dt: datetime | None = None
+        raw_exp_ms = payload.get('expiresDate')
+        if raw_exp_ms is not None:
+            if type(raw_exp_ms) is not int or raw_exp_ms <= raw_purchase_ms:
+                raise AppleIapVerificationError('invalid expiresDate in JWS')
+            expires_dt = datetime.fromtimestamp(raw_exp_ms / 1000.0, tz=timezone.utc)
+
+        revocation_dt: datetime | None = None
+        raw_rev_ms = payload.get('revocationDate')
+        if raw_rev_ms is not None:
+            if type(raw_rev_ms) is not int or raw_rev_ms <= 0:
+                raise AppleIapVerificationError('invalid revocationDate in JWS')
+            revocation_dt = datetime.fromtimestamp(raw_rev_ms / 1000.0, tz=timezone.utc)
+
+        return VerifiedAppleTransaction(
+            transaction_id=tx_id,
+            original_transaction_id=orig_tx_id,
+            product_id=product_id,
+            bundle_id=bundle_id,
+            environment=environment,
+            purchase_date=purchase_dt,
+            expires_date=expires_dt,
+            revocation_date=revocation_dt,
+        )
 
 
 @dataclass(frozen=True)
@@ -284,6 +505,8 @@ class TripPassEntitlement:
             'activated_at': self.activated_at.isoformat(),
             'expires_at': self.expires_at.isoformat(),
             'revoked_at': self.revoked_at.isoformat() if self.revoked_at else None,
+            'seat_count': sku.seat_count,
+            'companion_bound': self.companion_user_id is not None,
             'memory_preserved': True,
             'p0_emergency_free': True,
             'wallet_orders_accessible': True,
@@ -293,10 +516,79 @@ class TripPassEntitlement:
 class InMemoryTripPassStore:
     """Thread-safe idempotent Trip Pass entitlement store keeping IAP and Web ledgers strictly separated."""
 
+    is_persistent: bool = False
+
     def __init__(self) -> None:
         self._lock = threading.RLock()
         self._by_id: dict[str, TripPassEntitlement] = {}
         self._by_tx_key: dict[tuple[PassSourceChannel, str], str] = {}
+
+    def activate_from_verified_apple_jws(
+        self,
+        *,
+        user_id: str,
+        verified_tx: VerifiedAppleTransaction,
+    ) -> tuple[TripPassEntitlement, bool]:
+        """Activate or update an Apple IAP Trip Pass exclusively from a server-verified StoreKit 2 JWS.
+
+        Never accepts client-supplied expiry dates: non-renewing Passes always compute expires_at
+        server-side from `purchase_date + sku.duration_days`; yearly subscriptions use verified
+        JWS `expiresDate` bounded to [purchase_date + 1d, purchase_date + 370d].
+        """
+        sku = lookup_trip_pass(verified_tx.product_id)
+        if sku is None:
+            raise ValueError(f'unknown Trip Pass product: {verified_tx.product_id!r}')
+        computed_expiry = verified_tx.purchase_date + timedelta(days=sku.duration_days)
+        if sku.billing_kind == 'auto_renewable_yearly' and verified_tx.expires_date is not None:
+            max_exp = verified_tx.purchase_date + timedelta(days=370)
+            computed_expiry = min(max(verified_tx.expires_date, verified_tx.purchase_date + timedelta(days=1)), max_exp)
+        return self._activate(
+            user_id=user_id,
+            sku=sku,
+            source_channel='apple_iap',
+            ledger_domain='apple_iap_digital',
+            legal_entity='CN_GZ',
+            external_transaction_ref=verified_tx.transaction_id,
+            gross_amount_minor=sku.price_usd_minor,
+            currency='USD',
+            activated_at=verified_tx.purchase_date,
+            expires_at=computed_expiry,
+            revoked_at=verified_tx.revocation_date,
+        )
+
+    def bind_companion(
+        self,
+        *,
+        entitlement_id: str,
+        owner_user_id: str,
+        companion_user_id: str,
+        now: datetime | None = None,
+    ) -> TripPassEntitlement:
+        """Bind a second traveler to an active 2-seat Duo 14-Day Pass (ADR-0006)."""
+        clean_owner = (owner_user_id or '').strip()
+        clean_companion = (companion_user_id or '').strip()
+        if not clean_owner or not clean_companion or len(clean_companion) > 256:
+            raise ValueError('valid owner_user_id and companion_user_id are required')
+        if clean_owner == clean_companion:
+            raise ValueError('companion_user_id must differ from owner_user_id')
+        assert_no_sensitive_data(clean_companion, context='trip_pass.companion_user_id')
+        current = _utc_now() if now is None else _require_aware_utc(now, 'now')
+        with self._lock:
+            existing = self._by_id.get(entitlement_id)
+            if existing is None or existing.user_id != clean_owner:
+                raise LookupError('Trip Pass entitlement not found for owner')
+            if not existing.is_active(current):
+                raise TripPassComplianceError('cannot bind companion to inactive or revoked Trip Pass')
+            sku = TRIP_PASS_BY_SKU_ID[existing.sku_id]
+            if sku.seat_count < 2:
+                raise TripPassComplianceError(f'SKU {existing.sku_id} supports only 1 seat')
+            if existing.companion_user_id is not None:
+                if existing.companion_user_id == clean_companion:
+                    return existing
+                raise TripPassComplianceError('Duo Pass second seat is already bound to another traveler')
+            updated = replace(existing, companion_user_id=clean_companion)
+            self._by_id[entitlement_id] = updated
+            return updated
 
     def activate_from_apple_iap(
         self,

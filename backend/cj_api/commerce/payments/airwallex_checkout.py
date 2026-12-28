@@ -17,7 +17,7 @@ Compliance & security invariants (ADR-0018 & B110-5):
 from __future__ import annotations
 
 from dataclasses import dataclass
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 import hashlib
 import hmac
 import json
@@ -199,21 +199,36 @@ def verify_airwallex_webhook_signature(
 
     raw_currency = str(obj.get('currency') or '').strip().upper() or None
     if raw_currency is not None:
-        raw_currency = validate_currency(raw_currency)
+        try:
+            raw_currency = validate_currency(raw_currency)
+        except ValueError as exc:
+            raise WebhookSignatureError('Airwallex webhook invalid currency') from exc
 
     amount_minor: int | None = None
     raw_amount = obj.get('amount')
-    if raw_amount is not None and raw_currency is not None:
+    if raw_amount is not None:
+        if raw_currency is None:
+            raise WebhookSignatureError('Airwallex webhook amount present without currency')
         exp = currency_exponent(raw_currency)
-        dec = Decimal(str(raw_amount))
-        if not dec.is_finite() or dec < 0:
-            raise WebhookSignatureError('Airwallex webhook invalid amount')
-        amount_minor = int((dec * (Decimal(10) ** exp)).to_integral_exact())
+        try:
+            dec = Decimal(str(raw_amount))
+            if not dec.is_finite() or dec < 0:
+                raise WebhookSignatureError('Airwallex webhook invalid amount')
+            amount_minor = int((dec * (Decimal(10) ** exp)).to_integral_exact())
+        except (InvalidOperation, ArithmeticError, ValueError, TypeError) as exc:
+            raise WebhookSignatureError('Airwallex webhook malformed decimal amount') from exc
 
+    # Payment intent / refund / dispute webhooks MUST carry currency & amount to prevent bypass.
+    if event_name.startswith(('payment_intent.', 'refund.', 'payment_dispute.')):
+        if raw_currency is None or amount_minor is None:
+            raise WebhookSignatureError(f'Airwallex webhook {event_name} missing currency or amount')
+
+    # Support refund events where payment_intent_id is in obj['payment_intent_id'] instead of obj['id'].
+    pi_id_raw = str(obj.get('payment_intent_id') or obj.get('id') or '').strip() or None
     event = AirwallexWebhookEvent(
         event_id=event_id,
         event_name=event_name,
-        payment_intent_id=str(obj.get('id') or '').strip() or None,
+        payment_intent_id=pi_id_raw,
         merchant_order_id=str(obj.get('merchant_order_id') or '').strip() or None,
         status=str(obj.get('status') or '').strip().upper() or None,
         amount_minor=amount_minor,
@@ -346,10 +361,17 @@ class AirwallexHKCheckoutClient:
             'metadata': metadata,
         }
         if return_url:
-            parsed = urlparse(return_url.strip())
-            if parsed.scheme != 'https' or parsed.hostname not in ('go2china.space', 'www.go2china.space'):
-                raise ValueError('return_url must be an HTTPS URL on go2china.space')
-            payload['return_url'] = return_url.strip()
+            cleaned_ret = return_url.strip()
+            parsed = urlparse(cleaned_ret)
+            if (
+                parsed.scheme != 'https'
+                or parsed.hostname not in ('go2china.space', 'www.go2china.space')
+                or parsed.username is not None
+                or parsed.password is not None
+                or parsed.port not in (None, 443)
+            ):
+                raise PaymentPolicyError('return_url must be a clean HTTPS URL on go2china.space without userinfo or custom port')
+            payload['return_url'] = cleaned_ret
         return payload
 
     def create_payment_intent(
@@ -389,17 +411,40 @@ class AirwallexHKCheckoutClient:
         if resp.status_code >= 400:
             raise RuntimeError(f'Airwallex HK PaymentIntent creation failed (HTTP {resp.status_code})')
         body = resp.json()
+        if not isinstance(body, dict):
+            raise RuntimeError('Airwallex HK response must be a JSON object')
         pi_id = str(body.get('id') or '').strip()
         client_secret = str(body.get('client_secret') or '').strip()
         if not pi_id or not client_secret or not _SAFE_AWX_ID_RE.fullmatch(pi_id):
             raise RuntimeError('Airwallex HK response missing valid id or client_secret')
-        curr = validate_currency(str(body.get('currency') or payload['currency']))
+        try:
+            curr = validate_currency(str(body.get('currency') or ''))
+        except ValueError as exc:
+            raise RuntimeError('Airwallex HK response missing or invalid currency') from exc
+        if curr != payload['currency']:
+            raise RuntimeError('Airwallex HK response currency mismatch')
+        raw_resp_amount = body.get('amount')
+        if raw_resp_amount is None:
+            raise RuntimeError('Airwallex HK response missing amount')
+        exp = currency_exponent(curr)
+        try:
+            resp_dec = Decimal(str(raw_resp_amount))
+            if not resp_dec.is_finite() or resp_dec <= 0:
+                raise RuntimeError('Airwallex HK response invalid amount')
+            resp_minor = int((resp_dec * (Decimal(10) ** exp)).to_integral_exact())
+        except (InvalidOperation, ArithmeticError, ValueError, TypeError) as exc:
+            raise RuntimeError('Airwallex HK response malformed decimal amount') from exc
+        if resp_minor != amount_minor:
+            raise RuntimeError('Airwallex HK response amount mismatch')
+        resp_merchant_order_id = str(body.get('merchant_order_id') or '').strip()
+        if resp_merchant_order_id and resp_merchant_order_id != payload['merchant_order_id']:
+            raise RuntimeError('Airwallex HK response merchant_order_id mismatch')
         return AirwallexPaymentIntentResult(
             payment_intent_id=pi_id,
             client_secret=client_secret,
             status=str(body.get('status') or 'REQUIRES_PAYMENT_METHOD').upper(),
             legal_entity='HK',
-            amount_minor=amount_minor,
+            amount_minor=resp_minor,
             amount_major=payload['amount'],
             currency=curr,
             native_usd_settlement=(curr == 'USD'),
@@ -419,10 +464,18 @@ class AirwallexHKCheckoutClient:
         if resp.status_code >= 400:
             raise RuntimeError(f'Airwallex HK PaymentIntent retrieval failed (HTTP {resp.status_code})')
         body = resp.json()
-        curr = validate_currency(str(body.get('currency') or 'USD'))
+        if not isinstance(body, dict):
+            raise RuntimeError('Airwallex HK response must be a JSON object')
+        curr = validate_currency(str(body.get('currency') or ''))
         raw_amount = body.get('amount')
         exp = currency_exponent(curr)
-        amount_minor = int((Decimal(str(raw_amount)) * (Decimal(10) ** exp)).to_integral_exact())
+        try:
+            dec = Decimal(str(raw_amount))
+            if not dec.is_finite() or dec <= 0:
+                raise RuntimeError('Airwallex HK invalid retrieved amount')
+            amount_minor = int((dec * (Decimal(10) ** exp)).to_integral_exact())
+        except (InvalidOperation, ArithmeticError, ValueError, TypeError) as exc:
+            raise RuntimeError('Airwallex HK malformed retrieved amount') from exc
         return AirwallexPaymentIntentResult(
             payment_intent_id=str(body.get('id') or clean_pi),
             client_secret=str(body.get('client_secret') or ''),

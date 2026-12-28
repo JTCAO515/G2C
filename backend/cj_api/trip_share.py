@@ -18,7 +18,8 @@ Hard privacy & safety invariants (fail-closed):
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from collections import deque
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
 import hashlib
 import hmac
@@ -35,8 +36,9 @@ VoteReaction = Literal['upvote', 'swap']
 ALLOWED_VOTE_REACTIONS: frozenset[str] = frozenset(('upvote', 'swap'))
 ALLOWED_SHARE_LOCALES: frozenset[str] = frozenset(('en', 'zh', 'ja', 'ko', 'fr', 'es', 'ru', 'de'))
 
-_SHORT_ID_ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789'  # omits visually ambiguous 0/o/1/i/l
-SHORT_ID_RE = re.compile(r'^[a-z0-9]{8,16}$', re.ASCII)
+_SHORT_ID_ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789'  # 30 chars; 13 chars -> 63.8 bits entropy
+SHORT_ID_LENGTH = 13
+SHORT_ID_RE = re.compile(r'^[a-z0-9]{10,16}$', re.ASCII)
 _CITY_KEY_RE = re.compile(r'^CN_[0-9]{6}$', re.ASCII)
 _TIME_SLOT_RE = re.compile(r'^[A-Za-z0-9:\-\s–—]{1,32}$')
 
@@ -56,27 +58,37 @@ FORBIDDEN_SHARE_KEY_TOKENS: tuple[str, ...] = (
     'card_number', 'pan', 'cvv', 'cvc', 'amount_paid', 'price_paid',
 )
 
-# Value-level PII detectors (run after NFKC normalization).
+# Value-level PII detectors (run after NFKC normalization + stripping all Unicode Cf format chars).
 _EMAIL_RE = re.compile(r'[^\s@<>\"\'(),;:]+@[^\s@<>\"\'(),;:]+\.[A-Za-z]{2,}')
 _CN_ID_RE = re.compile(
     r'(?<![0-9])[1-8][0-9]{5}(?:19|20)[0-9]{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])[0-9]{3}[0-9Xx](?![0-9A-Za-z])'
 )
 _CN_MOBILE_RE = re.compile(r'(?<!\d)1[3-9]\d(?:[\s-]?\d{4}){2}(?!\d)')
-_INTL_PHONE_RE = re.compile(r'(?<!\w)\+\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2,4}){2,4}(?!\w)')
+_INTL_PHONE_RE = re.compile(
+    r'(?:(?<!\w)\+\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2,4}){1,4}(?!\w)|'
+    r'(?<!\w)(?:\+|00)\d{7,15}(?!\d))'
+)
 _US_PHONE_RE = re.compile(r'(?<!\d)(?:\(\d{3}\)|\d{3})[\s.-]\d{3}[\s.-]\d{4}(?!\d)')
 _ROOM_RE = re.compile(
     r'(?i)(?:(?<![A-Za-z0-9])(?:room|rm|suite|ste)\.?\s*(?:no\.?|number|#)?\s*[:=#：]?\s*\d{1,5}[A-Za-z]?(?![A-Za-z0-9])|'
-    r'(?:房号|房间号|客房号|套房号)\s*[:=#：]?\s*[A-Za-z0-9-]{1,10}|'
-    r'(?<!\d)\d{3,5}\s*(?:号房|房))'
+    r'(?:房号|房间号|客房号|套房号|房间)\s*[:=#：]?\s*[A-Za-z0-9-]{1,10}|'
+    r'(?<!\d)\d{3,5}\s*(?:号房|房|室)|'
+    r'(?<![A-Za-z0-9])#\d{3,5}[A-Za-z]?(?![A-Za-z0-9]))'
 )
 _PNR_LABEL_RE = re.compile(
     r'(?i)(?:\b(?:pnr|record\s*locator|booking\s*(?:ref|code|no|number|#)|confirmation\s*(?:code|no|number|#)|e-?ticket)\b|'
     r'订单号|预订号|确认码)\s*[:=#：]?\s*[A-Za-z0-9-]{5,24}'
 )
+_BROAD_PASSPORT_RE = re.compile(
+    r'(?i)(?:(?:\bpassport\b|护照(?:号|号码)?)\s*(?:no\.?|number|#)?\s*[:=#：]?\s*[A-Z0-9]{6,12}|'
+    r'(?<![A-Za-z0-9])[A-Z][0-9]{8}(?![A-Za-z0-9])|'
+    r'(?<![A-Za-z0-9])[A-Z]{2}[0-9]{7}(?![A-Za-z0-9]))'
+)
+_IBAN_RE = re.compile(r'(?i)(?<![A-Za-z0-9])[A-Z]{2}\d{2}[A-Z0-9]{11,30}(?![A-Za-z0-9])')
 _ALLERGY_MEDICAL_VALUE_RE = re.compile(
     r'(?i)(?:\b(?:allerg(?:y|ic|ies|en)|anaphyla\w*|epipen|peanut\s*allerg\w*|shellfish\s*allerg\w*|'
-    r'penicillin|insulin|diabetes|asthma|prescription|pregnant)\b|'
-    r'过敏|花生过敏|海鲜过敏|青霉素|胰岛素|处方药|病史|孕妇)'
+    r'penicillin|insulin|diabetes|asthma|prescription|pregnant|halal|kosher|celiac|lactose|gluten|epilepsy)\b|'
+    r'过敏|花生过敏|海鲜过敏|青霉素|胰岛素|处方药|病史|孕妇|清真|乳糖不耐受|哮喘|糖尿病|心脏病|癫痫|麸质)'
 )
 
 
@@ -92,22 +104,24 @@ def _utc_now() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def _nfkc(text: str) -> str:
-    return unicodedata.normalize('NFKC', text)
+def _nfkc_clean(text: str) -> str:
+    """Normalize NFKC and strip ALL Unicode format/zero-width characters (category Cf)."""
+    normalized = unicodedata.normalize('NFKC', text)
+    return ''.join(ch for ch in normalized if unicodedata.category(ch) != 'Cf')
 
 
 def _is_forbidden_share_key(key: str) -> bool:
-    norm = _nfkc(str(key)).strip().lower()
+    norm = _nfkc_clean(str(key)).strip().lower()
     if is_dob_key(norm):
         return True
     return any(tok in norm for tok in FORBIDDEN_SHARE_KEY_TOKENS)
 
 
 def detect_share_pii_in_text(text: str) -> str | None:
-    """Detect any room number, PNR, passport, phone, email, allergy/medical, card, or CVV."""
+    """Detect room numbers, PNRs, passports, IBANs, phones, emails, allergies/dietary/medical, cards, or CVVs."""
     if not isinstance(text, str) or not text:
         return None
-    norm = _nfkc(text)
+    norm = _nfkc_clean(text)
     if _EMAIL_RE.search(norm):
         return 'email_detected'
     if _CN_ID_RE.search(norm):
@@ -118,6 +132,10 @@ def detect_share_pii_in_text(text: str) -> str | None:
         return 'room_number_detected'
     if _PNR_LABEL_RE.search(norm):
         return 'pnr_or_booking_ref_detected'
+    if _IBAN_RE.search(norm):
+        return 'iban_detected'
+    if _BROAD_PASSPORT_RE.search(norm):
+        return 'passport_detected'
     if _ALLERGY_MEDICAL_VALUE_RE.search(norm):
         return 'allergy_or_medical_detected'
     base_reason = find_sensitive_reason(norm)
@@ -133,7 +151,12 @@ def _clean_public_str(value: Any, *, field_name: str, max_len: int, required: bo
         return None
     if not isinstance(value, str):
         raise TripShareValidationError(f'{field_name} must be a string')
-    cleaned = ' '.join(value.replace('\x00', '').split()).strip()
+    # P1-1: Scan full raw string BEFORE truncation so trailing PII past max_len can never hide.
+    raw_full = _nfkc_clean(value.replace('\x00', ''))
+    raw_pii = detect_share_pii_in_text(raw_full)
+    if raw_pii is not None:
+        raise TripSharePIIViolationError(f'PII forbidden in public trip share ({field_name}): {raw_pii}')
+    cleaned = ' '.join(raw_full.split()).strip()
     if not cleaned:
         if required:
             raise TripShareValidationError(f'{field_name} must not be blank')
@@ -319,7 +342,7 @@ def sanitize_trip_for_public_share(
     return snapshot
 
 
-def _generate_short_id(length: int = 10) -> str:
+def _generate_short_id(length: int = SHORT_ID_LENGTH) -> str:
     for _ in range(32):
         candidate = ''.join(secrets.choice(_SHORT_ID_ALPHABET) for _ in range(length))
         if detect_share_pii_in_text(candidate) is None:
@@ -338,7 +361,7 @@ class SharedTripSnapshot:
     expires_at: datetime
     revoked_at: datetime | None = None
     view_count: int = 0
-    votes: Mapping[str, Mapping[str, int]] = ()  # type: ignore[assignment]
+    votes: Mapping[str, Mapping[str, int]] = field(default_factory=dict)
 
     def is_accessible(self, now: datetime | None = None) -> bool:
         current = _utc_now() if now is None else now
@@ -368,13 +391,42 @@ class SharedTripSnapshot:
 
 
 class InMemoryTripShareRepository:
-    """Thread-safe public shared trip store with strict allowlist redaction and instant revocation."""
+    """Thread-safe public shared trip store with strict allowlist redaction, instant revocation, and OOM bounds."""
 
-    def __init__(self, *, ref_hmac_secret: bytes | None = None) -> None:
+    def __init__(
+        self,
+        *,
+        ref_hmac_secret: bytes | None = None,
+        max_entries: int = 10_000,
+        max_voter_dedupe: int = 50_000,
+    ) -> None:
         self._lock = threading.RLock()
+        self._max_entries = max(16, int(max_entries))
+        self._max_voter_dedupe = max(64, int(max_voter_dedupe))
         self._by_id: dict[str, SharedTripSnapshot] = {}
         self._voter_dedupe: set[tuple[str, str, str]] = set()
+        self._voter_dedupe_order: deque[tuple[str, str, str]] = deque()
         self._ref_secret = ref_hmac_secret or secrets.token_bytes(32)
+
+    def _evict_stale_shares_locked(self, now: datetime) -> None:
+        if len(self._by_id) < self._max_entries:
+            return
+        stale = [sid for sid, snap in self._by_id.items() if not snap.is_accessible(now)]
+        for sid in stale:
+            self._by_id.pop(sid, None)
+        while len(self._by_id) >= self._max_entries:
+            oldest = next(iter(self._by_id))
+            self._by_id.pop(oldest, None)
+
+    def _record_dedupe_locked(self, key: tuple[str, str, str]) -> bool:
+        if key in self._voter_dedupe:
+            return False
+        while len(self._voter_dedupe) >= self._max_voter_dedupe and self._voter_dedupe_order:
+            evicted = self._voter_dedupe_order.popleft()
+            self._voter_dedupe.discard(evicted)
+        self._voter_dedupe.add(key)
+        self._voter_dedupe_order.append(key)
+        return True
 
     def _sharer_ref(self, owner_user_id: str, short_id: str) -> str:
         return hmac.new(
@@ -404,9 +456,10 @@ class InMemoryTripShareRepository:
         )
         stamp = _utc_now() if now is None else now
         with self._lock:
-            short_id = _generate_short_id(10)
+            self._evict_stale_shares_locked(stamp)
+            short_id = _generate_short_id(SHORT_ID_LENGTH)
             while short_id in self._by_id:
-                short_id = _generate_short_id(10)
+                short_id = _generate_short_id(SHORT_ID_LENGTH)
             snap = SharedTripSnapshot(
                 short_id=short_id,
                 owner_user_id=clean_owner,
@@ -474,9 +527,8 @@ class InMemoryTripShareRepository:
                 raise TripShareValidationError('stop_index out of range')
 
             dedupe = (clean_id, slot_key, f'{voter_hash}:{reaction}')
-            if dedupe in self._voter_dedupe:
+            if not self._record_dedupe_locked(dedupe):
                 return snap
-            self._voter_dedupe.add(dedupe)
 
             votes_copy: dict[str, dict[str, int]] = {k: dict(v) for k, v in snap.votes.items()}
             bucket = votes_copy.setdefault(slot_key, {'upvote': 0, 'swap': 0})

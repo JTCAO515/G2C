@@ -57,6 +57,7 @@ from starlette.concurrency import run_in_threadpool
 from .sse_direct_token import (
     DEFAULT_SSE_TOKEN_TTL_SECONDS,
     SSE_TOKEN_PREFIX,
+    SseConcurrencyLimitError,
     SseDirectTokenService,
     SseStreamTokenError,
     SseStreamTokenNotConfiguredError,
@@ -2070,6 +2071,22 @@ class StreamTokenIssueRequest(BaseModel):
     ttl_seconds: StrictInt = Field(default=DEFAULT_SSE_TOKEN_TTL_SECONDS, ge=15, le=90)
 
 
+_ALLOWED_DIRECT_SSE_ORIGINS: frozenset[str] = frozenset(('https://go2china.space',))
+
+
+def _direct_sse_cors_headers(origin: str | None) -> dict[str, str]:
+    clean = (origin or '').strip().lower()
+    if clean not in _ALLOWED_DIRECT_SSE_ORIGINS:
+        return {}
+    return {
+        'Access-Control-Allow-Origin': clean,
+        'Access-Control-Allow-Methods': 'GET, OPTIONS',
+        'Access-Control-Allow-Headers': 'Authorization, Last-Event-ID, Accept',
+        'Access-Control-Max-Age': '600',
+        'Vary': 'Origin',
+    }
+
+
 def _mount_v2_turn_handlers(
     target: Any,
     engine: Any,
@@ -2080,6 +2097,7 @@ def _mount_v2_turn_handlers(
     plan_request_factory: PlanRequestFactory | None = None,
     sse_token_service: SseDirectTokenService | None = None,
     direct_sse_base_url: str | None = None,
+    account_active_checker: Callable[[str], bool] | None = None,
     sse_heartbeat_interval_seconds: float = 15.0,
     sse_poll_interval_seconds: float = 0.25,
     sse_max_poll_interval_seconds: float = 1.0,
@@ -2087,25 +2105,33 @@ def _mount_v2_turn_handlers(
 ) -> None:
     """Attach `/v2/turns`, `/v2/turns/stream-tokens`, `/v2/turns/{turn_id}/events`, and `/snapshot` handlers."""
 
-    def _resolve_events_scope(request: Request, turn_id: str, stream_token_query: str | None) -> str:
-        """Accept either standard authenticated session OR a short-lived turn-scoped SSE direct token."""
-        if sse_token_service is not None:
-            raw_auth = (request.headers.get('authorization') or '').strip()
-            candidate: str | None = None
-            if raw_auth.lower().startswith('bearer ') and raw_auth[7:].strip().startswith(SSE_TOKEN_PREFIX):
-                candidate = raw_auth[7:].strip()
-            elif stream_token_query is not None and stream_token_query.strip():
-                candidate = stream_token_query.strip()
-            if candidate is not None:
+    def _resolve_events_scope(request: Request, turn_id: str) -> tuple[str, bool]:
+        """Accept either standard authenticated session OR a single-use short-lived Bearer SSE token (Header ONLY)."""
+        # P0-6: Reject query-string ?stream_token= fail-closed so tokens never enter URLs/logs/Referer.
+        if 'stream_token' in request.query_params:
+            raise AuthResolutionError(400, 'STREAM_TOKEN_QUERY_FORBIDDEN', 'Pass SSE stream token via Authorization Bearer header only.')
+        raw_auth = (request.headers.get('authorization') or '').strip()
+        if raw_auth.lower().startswith('bearer ') and raw_auth[7:].strip().startswith(SSE_TOKEN_PREFIX):
+            if sse_token_service is None:
+                raise AuthResolutionError(401, 'SSE_STREAM_TOKEN_UNAVAILABLE', 'SSE stream token verification not configured.')
+            origin = (request.headers.get('origin') or '').strip().lower()
+            if origin and origin not in _ALLOWED_DIRECT_SSE_ORIGINS:
+                raise AuthResolutionError(403, 'ORIGIN_DENIED', 'Direct SSE origin not permitted.')
+            candidate = raw_auth[7:].strip()
+            try:
+                claims = sse_token_service.verify(candidate, expected_turn_id=turn_id, consume=True)
+            except (SseStreamTokenError, SseStreamTokenNotConfiguredError) as exc:
+                raise AuthResolutionError(401, 'INVALID_SSE_STREAM_TOKEN', 'Invalid, expired, or replayed SSE stream token.') from exc
+            if account_active_checker is not None:
                 try:
-                    claims = sse_token_service.verify(candidate, expected_turn_id=turn_id)
-                except (SseStreamTokenError, SseStreamTokenNotConfiguredError) as exc:
-                    raise AuthResolutionError(401, 'INVALID_SSE_STREAM_TOKEN', 'Invalid or expired SSE stream token.') from exc
-                request.state.account_scope = claims.scope
-                return claims.scope
-        elif stream_token_query is not None and stream_token_query.strip():
-            raise AuthResolutionError(401, 'SSE_STREAM_TOKEN_UNAVAILABLE', 'SSE stream token verification not configured.')
-        return _resolve_request_scope(request, scope_resolver)
+                    is_active = bool(account_active_checker(claims.scope))
+                except Exception as exc:
+                    raise AuthResolutionError(503, 'ACCOUNT_STATUS_UNAVAILABLE', 'Account status check unavailable.') from exc
+                if not is_active:
+                    raise AuthResolutionError(403, 'ACCOUNT_INACTIVE', 'Account is not permitted to stream events.')
+            request.state.account_scope = claims.scope
+            return claims.scope, True
+        return _resolve_request_scope(request, scope_resolver), False
 
     def _run_optional_bridge(scope: str, body: TurnCreateRequest, created: TurnCreateResponse) -> TurnCreateResponse:
         bridge = execution_bridge if execution_bridge is not None else getattr(engine, 'execution_bridge', None)
@@ -2287,21 +2313,32 @@ def _mount_v2_turn_handlers(
             headers={'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer'},
         )
 
+    @target.options(f'{path_prefix}/turns/{{turn_id}}/events')
+    async def options_v2_turn_events(request: Request, turn_id: str) -> Any:
+        cors = _direct_sse_cors_headers(request.headers.get('origin'))
+        if not cors:
+            return JSONResponse(status_code=403, content={'error': {'code': 'ORIGIN_DENIED'}})
+        return JSONResponse(status_code=204, content=None, headers={**cors, 'Cache-Control': 'no-store'})
+
     @target.get(f'{path_prefix}/turns/{{turn_id}}/events')
     async def get_v2_turn_events(
         request: Request,
         turn_id: str,
         after_seq: int | None = Query(default=None, ge=0),
         follow: bool = Query(default=True),
-        stream_token: str | None = Query(default=None, min_length=16, max_length=1024),
         last_event_id: str | None = Header(default=None, alias='Last-Event-ID'),
     ) -> Any:
+        cors = _direct_sse_cors_headers(request.headers.get('origin'))
         if engine is None:
-            return _v2_error(503, 'V2_TURNS_UNAVAILABLE', 'v2 turns engine is not configured.')
+            resp = _v2_error(503, 'V2_TURNS_UNAVAILABLE', 'v2 turns engine is not configured.')
+            resp.headers.update(cors)
+            return resp
         try:
-            scope = await run_in_threadpool(_resolve_events_scope, request, turn_id, stream_token)
+            scope, used_direct_token = await run_in_threadpool(_resolve_events_scope, request, turn_id)
         except AuthResolutionError as exc:
-            return _v2_error(exc.status_code, exc.code, exc.message)
+            resp = _v2_error(exc.status_code, exc.code, exc.message)
+            resp.headers.update(cors)
+            return resp
         raw_last_ids = request.headers.getlist('last-event-id')
         if len(raw_last_ids) > 1:
             return _v2_error(400, 'INVALID_CURSOR', 'Duplicate Last-Event-ID headers are not permitted.')
@@ -2351,68 +2388,79 @@ def _mount_v2_turn_handlers(
 
         accept = (request.headers.get('accept') or '').casefold()
         if 'text/event-stream' in accept:
+            slot_acquired = False
+            if used_direct_token and sse_token_service is not None:
+                try:
+                    sse_token_service.acquire_stream_slot(scope)
+                    slot_acquired = True
+                except SseConcurrencyLimitError:
+                    resp = _v2_error(429, 'SSE_CONCURRENCY_LIMIT', 'Too many concurrent direct SSE streams for this account.')
+                    resp.headers.update(cors)
+                    return resp
+
             hb_interval = max(0.01, float(sse_heartbeat_interval_seconds))
             poll_interval = max(0.005, float(sse_poll_interval_seconds))
             max_poll_interval = max(poll_interval, float(sse_max_poll_interval_seconds))
             max_stream = max(0.05, float(sse_max_stream_seconds))
 
             async def _stream() -> Any:
-                cursor = effective_after
-                for ev in replay.events:
-                    yield format_sse_frame(ev)
-                    if ev.seq > cursor:
-                        cursor = ev.seq
-                if replay.last_seq > cursor:
-                    cursor = replay.last_seq
-                if not follow or replay.terminal:
-                    return
-                # #A05 SRE-01 + P1-5: real async SSE tailing + keepalive heartbeat with bounded
-                # exponential idle backoff (e.g. 0.25s -> 0.5s -> 1.0s) resetting immediately on new events.
-                started = time.monotonic()
-                last_emit = started
-                current_poll = poll_interval
-                terminal = replay.terminal
-                while not terminal:
-                    if await request.is_disconnected():
+                try:
+                    cursor = effective_after
+                    for ev in replay.events:
+                        yield format_sse_frame(ev)
+                        if ev.seq > cursor:
+                            cursor = ev.seq
+                    if replay.last_seq > cursor:
+                        cursor = replay.last_seq
+                    if not follow or replay.terminal:
                         return
-                    now = time.monotonic()
-                    remaining_total = max_stream - (now - started)
-                    if remaining_total <= 0:
-                        return
-                    wait_s = min(current_poll, remaining_total)
-                    await asyncio.sleep(wait_s)
-                    if await request.is_disconnected():
-                        return
-                    try:
-                        next_replay = await run_in_threadpool(
-                            lambda c=cursor: engine.replay_events(scope, turn_id, after_seq=c)
-                        )
-                    except (
-                        CursorExpiredError,
-                        TurnAccessDeniedError,
-                        MemoryScopeInactiveError,
-                        PermitTimeoutError,
-                        ServiceGateClosedError,
-                        ScopeRequiredError,
-                    ):
-                        # Fail closed: end stream cleanly so client recovers via snapshot or backoff.
-                        return
-                    if next_replay.events:
-                        for ev in next_replay.events:
-                            yield format_sse_frame(ev)
-                            if ev.seq > cursor:
-                                cursor = ev.seq
-                        if next_replay.last_seq > cursor:
-                            cursor = next_replay.last_seq
-                        last_emit = time.monotonic()
-                        current_poll = poll_interval
-                    else:
+                    started = time.monotonic()
+                    last_emit = started
+                    current_poll = poll_interval
+                    terminal = replay.terminal
+                    while not terminal:
+                        if await request.is_disconnected():
+                            return
                         now = time.monotonic()
-                        if now - last_emit >= hb_interval:
-                            yield b': keepalive\n\n'
-                            last_emit = now
-                        current_poll = min(max_poll_interval, current_poll * 2.0)
-                    terminal = next_replay.terminal
+                        remaining_total = max_stream - (now - started)
+                        if remaining_total <= 0:
+                            return
+                        wait_s = min(current_poll, remaining_total)
+                        await asyncio.sleep(wait_s)
+                        if await request.is_disconnected():
+                            return
+                        try:
+                            next_replay = await run_in_threadpool(
+                                lambda c=cursor: engine.replay_events(scope, turn_id, after_seq=c)
+                            )
+                        except (
+                            CursorExpiredError,
+                            TurnAccessDeniedError,
+                            MemoryScopeInactiveError,
+                            PermitTimeoutError,
+                            ServiceGateClosedError,
+                            ScopeRequiredError,
+                        ):
+                            return
+                        if next_replay.events:
+                            for ev in next_replay.events:
+                                yield format_sse_frame(ev)
+                                if ev.seq > cursor:
+                                    cursor = ev.seq
+                            if next_replay.last_seq > cursor:
+                                cursor = next_replay.last_seq
+                            last_emit = time.monotonic()
+                            current_poll = poll_interval
+                        else:
+                            now = time.monotonic()
+                            if now - last_emit >= hb_interval:
+                                yield b': keepalive\n\n'
+                                last_emit = now
+                            current_poll = min(max_poll_interval, current_poll * 2.0)
+                        terminal = next_replay.terminal
+                finally:
+                    if slot_acquired and sse_token_service is not None:
+                        sse_token_service.release_stream_slot(scope)
 
             return StreamingResponse(
                 _stream(),
@@ -2421,13 +2469,14 @@ def _mount_v2_turn_handlers(
                     'Cache-Control': 'no-store, no-transform',
                     'X-Accel-Buffering': 'no',
                     'Connection': 'keep-alive',
+                    **cors,
                 },
             )
 
         return JSONResponse(
             status_code=200,
             content=replay.model_dump(mode='json'),
-            headers={'Cache-Control': 'no-store'},
+            headers={'Cache-Control': 'no-store', **cors},
         )
 
     @target.get(f'{path_prefix}/turns/{{turn_id}}/snapshot', response_model=TurnSnapshotResponse)
@@ -2469,6 +2518,7 @@ def create_v2_turns_router(
     plan_request_factory: PlanRequestFactory | None = None,
     sse_token_service: SseDirectTokenService | None = None,
     direct_sse_base_url: str | None = None,
+    account_active_checker: Callable[[str], bool] | None = None,
     sse_heartbeat_interval_seconds: float = 15.0,
     sse_poll_interval_seconds: float = 0.25,
     sse_max_poll_interval_seconds: float = 1.0,
@@ -2490,6 +2540,7 @@ def create_v2_turns_router(
         plan_request_factory=plan_request_factory,
         sse_token_service=sse_token_service,
         direct_sse_base_url=direct_sse_base_url,
+        account_active_checker=account_active_checker,
         sse_heartbeat_interval_seconds=sse_heartbeat_interval_seconds,
         sse_poll_interval_seconds=sse_poll_interval_seconds,
         sse_max_poll_interval_seconds=sse_max_poll_interval_seconds,
@@ -2510,6 +2561,7 @@ def register_v2_turns_routes(
     plan_request_factory: PlanRequestFactory | None = None,
     sse_token_service: SseDirectTokenService | None = None,
     direct_sse_base_url: str | None = None,
+    account_active_checker: Callable[[str], bool] | None = None,
     sse_heartbeat_interval_seconds: float = 15.0,
     sse_poll_interval_seconds: float = 0.25,
     sse_max_poll_interval_seconds: float = 1.0,
@@ -2545,6 +2597,7 @@ def register_v2_turns_routes(
         plan_request_factory=plan_request_factory,
         sse_token_service=sse_token_service,
         direct_sse_base_url=direct_sse_base_url,
+        account_active_checker=account_active_checker,
         sse_heartbeat_interval_seconds=sse_heartbeat_interval_seconds,
         sse_poll_interval_seconds=sse_poll_interval_seconds,
         sse_max_poll_interval_seconds=sse_max_poll_interval_seconds,

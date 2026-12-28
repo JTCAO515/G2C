@@ -129,13 +129,35 @@ class IssuedHandoffToken:
 
 
 class WebToAppHandoffStore:
-    """Thread-safe short-lived single-use QR handoff token store."""
+    """Thread-safe short-lived single-use QR handoff token store with bounded memory eviction."""
 
-    def __init__(self, *, secret_key: bytes | None = None, env: Mapping[str, str] | None = None) -> None:
+    is_persistent: bool = False
+
+    def __init__(
+        self,
+        *,
+        secret_key: bytes | None = None,
+        env: Mapping[str, str] | None = None,
+        max_entries: int = 10_000,
+    ) -> None:
         self._explicit_secret = secret_key
         self._env = env
+        self._max_entries = max(16, int(max_entries))
         self._lock = threading.RLock()
         self._by_id: dict[str, HandoffTokenRecord] = {}
+
+    def _evict_expired_locked(self, now: datetime) -> None:
+        if len(self._by_id) < self._max_entries:
+            return
+        stale_keys = [
+            tid for tid, rec in self._by_id.items()
+            if rec.expires_at <= now or rec.consumed_at is not None
+        ]
+        for tid in stale_keys:
+            self._by_id.pop(tid, None)
+        while len(self._by_id) >= self._max_entries:
+            oldest = next(iter(self._by_id))
+            self._by_id.pop(oldest, None)
 
     def _secret(self, env_override: Mapping[str, str] | None = None) -> bytes:
         return resolve_handoff_secret(
@@ -202,6 +224,7 @@ class WebToAppHandoffStore:
             expires_at=expires_at,
         )
         with self._lock:
+            self._evict_expired_locked(issued_at)
             self._by_id[token_id] = record
 
         return IssuedHandoffToken(
@@ -244,12 +267,13 @@ class WebToAppHandoffStore:
             record = self._by_id.get(token_id)
             if record is None or not hmac.compare_digest(record.token_hash, token_hash):
                 raise HandoffTokenInvalidError('handoff token not found')
+            # P1-8: Check ownership FIRST before consumed/expired to eliminate cross-account state enumeration oracle!
+            if record.owner_user_id != (caller_user_id or '').strip():
+                raise HandoffTokenOwnershipError('handoff token belongs to another account')
             if record.consumed_at is not None:
                 raise HandoffTokenReplayedError('handoff token already redeemed')
             if current >= record.expires_at or int(current.timestamp()) >= int(exp_str):
                 raise HandoffTokenExpiredError('handoff token expired')
-            if record.owner_user_id != (caller_user_id or '').strip():
-                raise HandoffTokenOwnershipError('handoff token belongs to another account')
             consumed = replace(record, consumed_at=current)
             self._by_id[token_id] = consumed
             return consumed

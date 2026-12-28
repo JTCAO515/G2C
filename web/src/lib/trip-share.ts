@@ -1,7 +1,7 @@
 // Public shared trip (/t/{short_id}) allowlist sanitizer, zero-PII firewall & safe HTML renderer.
-// Mirrors backend/cj_api/trip_share.py fail-closed invariants. Pure zero-dependency TypeScript.
+// Mirrors backend/cj_api/trip_share.py fail-closed invariants 1:1. Pure zero-dependency TypeScript.
 
-export const SHORT_ID_RE = /^[a-z0-9]{8,16}$/;
+export const SHORT_ID_RE = /^[a-z0-9]{10,16}$/;
 export const REF_TOKEN_RE = /^[a-f0-9]{8,32}$/;
 const APP_STORE_ID_RE = /^\d{6,15}$/;
 
@@ -19,12 +19,12 @@ const FORBIDDEN_KEY_TOKENS = [
   'pnr', 'booking_ref', 'booking_code', 'booking_no', 'booking_number',
   'confirmation_code', 'confirmation_no', 'reservation_no', 'record_locator',
   'eticket', 'ticket_no', 'flight_booking', 'order_id', '订单号', '预订号',
-  'passport', 'id_card', 'national_id', 'resident_id', 'ssn', '护照', '身份证',
+  'passport', 'id_card', 'national_id', 'resident_id', 'ssn', 'iban', '护照', '身份证',
   'phone', 'mobile', 'tel', 'whatsapp', 'wechat', 'wxid', '手机', '电话', '微信',
   'email', 'mail', '邮箱',
-  'allerg', 'dietary', 'halal', 'kosher', 'vegan', 'vegetarian', 'gluten',
-  'medical', 'medication', 'medicine', 'health', 'diagnosis', 'insulin', 'pregnant',
-  '过敏', '病史', '用药', '忌口',
+  'allerg', 'dietary', 'halal', 'kosher', 'vegan', 'vegetarian', 'gluten', 'celiac', 'lactose',
+  'medical', 'medication', 'medicine', 'health', 'diagnosis', 'insulin', 'pregnant', 'asthma', 'diabetes',
+  '过敏', '病史', '用药', '忌口', '清真', '乳糖', '哮喘', '糖尿病', '麸质',
   'memory', 'memories', 'private_note', 'personal_note', 'guest_name', 'traveler_name',
   'companion_name', 'full_name', 'first_name', 'last_name', 'dob', 'birth',
   'card_number', 'pan', 'cvv', 'cvc', 'amount_paid', 'price_paid',
@@ -33,13 +33,15 @@ const FORBIDDEN_KEY_TOKENS = [
 const EMAIL_RE = /[^\s@<>"'(),;:]+@[^\s@<>"'(),;:]+\.[A-Za-z]{2,}/;
 const CN_ID_RE = /(?<![0-9])[1-8][0-9]{5}(?:19|20)[0-9]{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])[0-9]{3}[0-9Xx](?![0-9A-Za-z])/;
 const CN_MOBILE_RE = /(?<!\d)1[3-9]\d(?:[\s-]?\d{4}){2}(?!\d)/;
-const INTL_PHONE_RE = /(?<!\w)\+\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2,4}){2,4}(?!\w)/;
+const INTL_PHONE_RE = /(?<!\w)(?:\+|00)\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2,4}){1,4}(?!\w)/;
+const INTL_COMPACT_PHONE_RE = /(?<!\w)(?:\+|00)[1-9]\d{7,14}(?!\w)/;
 const US_PHONE_RE = /(?<!\d)(?:\(\d{3}\)|\d{3})[\s.-]\d{3}[\s.-]\d{4}(?!\d)/;
-const ROOM_RE = /(?:(?<![A-Za-z0-9])(?:room|rm|suite|ste)\.?\s*(?:no\.?|number|#)?\s*[:=#：]?\s*\d{1,5}[A-Za-z]?(?![A-Za-z0-9])|(?:房号|房间号|客房号|套房号)\s*[:=#：]?\s*[A-Za-z0-9-]{1,10}|(?<!\d)\d{3,5}\s*(?:号房|房))/i;
+const ROOM_RE = /(?:(?<![A-Za-z0-9])(?:room|rm|suite|ste)\.?\s*(?:no\.?|number|#)?\s*[:=#：]?\s*\d{1,5}[A-Za-z]?(?![A-Za-z0-9])|(?:房号|房间号|房间|客房号|套房号)\s*[:=#：]?\s*[A-Za-z0-9-]{1,10}|(?<!\d)\d{3,5}\s*(?:号房|室|房)|(?<![A-Za-z0-9])#\s*\d{3,5}[A-Za-z]?(?![A-Za-z0-9]))/i;
 const PNR_RE = /(?:\b(?:pnr|record\s*locator|booking\s*(?:ref|code|no|number|#)|confirmation\s*(?:code|no|number|#)|e-?ticket)\b|订单号|预订号|确认码)\s*[:=#：]?\s*[A-Za-z0-9-]{5,24}/i;
-const PASSPORT_RE = /(?<![A-Za-z0-9])(?:[A-Za-z]{1,2}[0-9]{7,8}|(?:passport|护照)\s*(?:no\.?|number|#|号)?\s*[:=#：]?\s*[A-Za-z0-9]{6,12})(?![A-Za-z0-9])/i;
-const ALLERGY_MED_RE = /(?:\b(?:allerg(?:y|ic|ies|en)|anaphyla\w*|epipen|peanut\s*allerg\w*|shellfish\s*allerg\w*|penicillin|insulin|diabetes|asthma|prescription|pregnant)\b|过敏|花生过敏|海鲜过敏|青霉素|胰岛素|处方药|病史|孕妇)/i;
-const CARD_DIGITS_RE = /(?<!\d)(?:\d[\s-]?){13,19}(?!\d)/;
+const PASSPORT_RE = /(?<![A-Za-z0-9])(?:[A-Za-z]{1,2}[0-9]{6,9}|(?:passport|护照)\s*(?:no\.?|number|#|号)?\s*[:=#：]?\s*[A-Za-z0-9]{6,12})(?![A-Za-z0-9])/i;
+const IBAN_RE = /\b[A-Z]{2}\d{2}[A-Z0-9]{11,30}\b/;
+const ALLERGY_MED_RE = /(?:\b(?:allerg(?:y|ic|ies|en)|anaphyla\w*|epipen|peanut\s*allerg\w*|shellfish\s*allerg\w*|nut[- ]?free|gluten[- ]?free|celiac|coeliac|lactose\s*intoleran\w*|halal|kosher|penicillin|insulin|diabetes|diabetic|asthma|prescription|pregnant)\b|过敏|花生过敏|海鲜过敏|清真|乳糖不耐受|哮喘|糖尿病|麸质|青霉素|胰岛素|处方药|病史|孕妇|忌口)/i;
+const CARD_CANDIDATE_RE = /(?<!\d)(?:\d[\s-]?){13,19}(?!\d)/g;
 
 export interface PublicTripStop {
   stop_index: number;
@@ -81,22 +83,55 @@ export interface PublicTripSnapshot {
   };
 }
 
+function luhnValid(digits: string): boolean {
+  if (!/^\d{13,19}$/.test(digits)) return false;
+  let sum = 0;
+  let dbl = false;
+  for (let i = digits.length - 1; i >= 0; i -= 1) {
+    let d = digits.charCodeAt(i) - 48;
+    if (dbl) {
+      d *= 2;
+      if (d > 9) d -= 9;
+    }
+    sum += d;
+    dbl = !dbl;
+  }
+  return sum % 10 === 0;
+}
+
+function normalizeForPiiScan(text: string): string {
+  return text.normalize('NFKC').replace(/\p{Cf}/gu, '');
+}
+
 export function detectPublicSharePii(text: string): string | null {
   if (typeof text !== 'string' || !text) return null;
-  const norm = text.normalize('NFKC');
+  const norm = normalizeForPiiScan(text);
   if (EMAIL_RE.test(norm)) return 'email_detected';
   if (CN_ID_RE.test(norm)) return 'cn_id_detected';
-  if (CN_MOBILE_RE.test(norm) || INTL_PHONE_RE.test(norm) || US_PHONE_RE.test(norm)) return 'phone_detected';
+  if (
+    CN_MOBILE_RE.test(norm) ||
+    INTL_PHONE_RE.test(norm) ||
+    INTL_COMPACT_PHONE_RE.test(norm) ||
+    US_PHONE_RE.test(norm)
+  ) {
+    return 'phone_detected';
+  }
   if (ROOM_RE.test(norm)) return 'room_number_detected';
   if (PNR_RE.test(norm)) return 'pnr_or_booking_ref_detected';
   if (PASSPORT_RE.test(norm)) return 'passport_detected';
+  if (IBAN_RE.test(norm)) return 'iban_detected';
   if (ALLERGY_MED_RE.test(norm)) return 'allergy_or_medical_detected';
-  if (CARD_DIGITS_RE.test(norm)) return 'card_number_detected';
+  CARD_CANDIDATE_RE.lastIndex = 0;
+  let m: RegExpExecArray | null;
+  while ((m = CARD_CANDIDATE_RE.exec(norm)) !== null) {
+    const digits = m[0].replace(/\D/g, '');
+    if (luhnValid(digits)) return 'card_number_detected';
+  }
   return null;
 }
 
 export function isForbiddenShareKey(key: string): boolean {
-  const norm = String(key || '').normalize('NFKC').trim().toLowerCase();
+  const norm = normalizeForPiiScan(String(key || '')).trim().toLowerCase();
   return FORBIDDEN_KEY_TOKENS.some((tok) => norm.includes(tok));
 }
 

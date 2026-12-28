@@ -9,6 +9,7 @@ Disallow: /chat
 Disallow: /login
 Disallow: /chat/provider-login
 Disallow: /checkout
+Disallow: /r/sync
 Disallow: /t/
 
 User-agent: Googlebot

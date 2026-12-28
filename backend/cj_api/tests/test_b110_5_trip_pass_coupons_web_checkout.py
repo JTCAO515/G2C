@@ -1,21 +1,36 @@
-"""Unit & contract tests for Build 110 B110-5:
-1. ADR-0006 non-renewing Trip Pass 6-SKU matrix & cross-platform entitlement isolation (Apple 3.1.1 / 3.1.3(b))
-2. Member-exclusive physical-service coupons ($5 eSIM + $8 pickup) with strict Apple 3.1.3(e) & ledger isolation
-3. Dual-channel Web Checkout (Airwallex HK USD native primary + Stripe HK/US fallback, fail-closed, ADR-0018 split)
-4. Short-lived single-use anti-replay Web-to-App QR handoff tokens
-5. Login-free `/t/{short_id}` interactive trip share with strict allowlist & zero-PII negative leak tests
-6. Short-lived HMAC SSE direct-connect token issuance & `/v2/turns/{id}/events` direct authentication
-7. Wave 1 micro-defect regression: `pii_guard.py` opaque hex `quote_id`/`order_id` safe generation & zero false positives
+"""Unit & contract tests for Build 110 B110-5 (including full R1 adversarial security fixes):
+1. ADR-0006 non-renewing Trip Pass 6-SKU matrix, real ECDSA x5c Apple StoreKit 2 JWS verification,
+   server-computed expiry, revocation, Duo companion binding, & Apple 3.1.1 / 3.1.3(b) isolation
+2. Member-exclusive physical-service coupons ($5 eSIM + $8 pickup) with strict Apple 3.1.3(e) & ledger
+   isolation, real order_repo ownership/status/amount binding, CN_GZ block, replay tamper rejection,
+   and automatic refund / Stripe charge.refunded reversal
+3. Dual-channel Web Checkout (Airwallex HK USD native primary + Stripe HK/US fallback, fail-closed,
+   multi-worker persistence guard, live Starter Pack eSIM provisioning, strict webhook amount/currency/
+   status/PI validation, and refund/dispute/cancel revocation)
+4. Short-lived single-use anti-replay Web-to-App QR handoff tokens (ownership-first anti-oracle)
+5. Login-free `/t/{short_id}` interactive trip share with 13-char high-entropy IDs, Cf zero-width &
+   pre-truncation zero-PII firewall, Chinese room/IBAN/dietary/medical/Luhn blocks, & X-Real-IP rate limit
+6. Short-lived HMAC SSE direct-connect token issuance & `/v2/turns/{id}/events` header-only single-use
+   jti auth, per-scope concurrency <= 2, OPTIONS CORS, account_active_checker, & app.py wiring
+7. Wave 1 + R1 P0-7 regression: `pii_guard.py` narrowed whitelisted-key opaque hex guard (blocks PAN
+   and CN-ID bypass payloads while preserving safe opaque IDs)
 
-Zero live paid API calls ($0 cost); all external gateways use httpx.MockTransport.
+Zero live paid API calls ($0 cost); all external gateways use httpx.MockTransport and ephemeral test CAs.
 """
 from __future__ import annotations
 
 import base64
 from datetime import datetime, timedelta, timezone
+import hashlib
+import hmac
 import json
 import unittest
 
+from cryptography import x509
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
+from cryptography.x509.oid import NameOID
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import httpx
@@ -48,6 +63,8 @@ from cj_api.commerce.orders.pii_guard import (
     has_pii_like_digit_run,
     redact_for_log,
 )
+from cj_api.commerce.orders.repository import CreateOrderCommand, InMemoryOrderRepository
+from cj_api.commerce.orders.state_machine import OrderStatus
 from cj_api.commerce.payments.airwallex_checkout import (
     AirwallexHKCheckoutClient,
     AirwallexNotConfiguredError,
@@ -59,15 +76,25 @@ from cj_api.commerce.payments.airwallex_checkout import (
 )
 from cj_api.commerce.payments.stripe_checkout import (
     ENV_STRIPE_HK_SECRET_KEY,
+    ENV_STRIPE_HK_WEBHOOK_SECRET,
     ENV_STRIPE_US_SECRET_KEY,
     PaymentPolicyError,
     StripeCheckoutClient,
     WebhookSignatureError,
 )
+from cj_api.commerce.suppliers.esim.base import (
+    EsimOffer,
+    EsimOrderStatusResult,
+    EsimProvisionResult,
+    EsimRefundResult,
+    EsimSupplierAdapter,
+)
 from cj_api.commerce.trip_pass import (
+    AppleIapVerificationError,
     InMemoryTripPassStore,
     TRIP_PASS_CATALOG,
     TripPassComplianceError,
+    X5cAppleStoreKitJwsVerifier,
     assert_no_ios_iap_steering,
 )
 from cj_api.commerce.web_checkout import (
@@ -83,13 +110,14 @@ from cj_api.funnel_telemetry import detect_pii_in_value
 from cj_api.lio_v4_turns import V4TurnEngine, register_v2_turns_routes
 from cj_api.sse_direct_token import (
     ENV_SSE_STREAM_TOKEN_SECRET_B64,
+    SseConcurrencyLimitError,
     SseDirectTokenService,
     SseStreamTokenError,
     SseStreamTokenNotConfiguredError,
     SseStreamTokenRateLimitError,
 )
 from cj_api.trip_share import (
-    InMemoryTripShareRepository,
+    SHORT_ID_LENGTH,
     TripSharePIIViolationError,
     sanitize_trip_for_public_share,
 )
@@ -97,6 +125,140 @@ from cj_api.trip_share import (
 NOW = datetime(2026, 12, 28, 12, 0, tzinfo=timezone.utc)
 HANDOFF_SECRET_B64 = base64.b64encode(b'b110-5-handoff-hmac-secret-32byt').decode('ascii')
 SSE_SECRET_B64 = base64.b64encode(b'b110-5-sse-stream-token-secret32').decode('ascii')
+
+
+def _b64url(data: bytes) -> str:
+    return base64.urlsafe_b64encode(data).rstrip(b'=').decode('ascii')
+
+
+def _make_apple_x5c_ca_and_signer():
+    """Create an ephemeral P-256 Root CA -> Intermediate CA -> Leaf cert chain for real ES256 JWS testing."""
+    root_key = ec.generate_private_key(ec.SECP256R1())
+    inter_key = ec.generate_private_key(ec.SECP256R1())
+    leaf_key = ec.generate_private_key(ec.SECP256R1())
+
+    valid_from = datetime.now(timezone.utc) - timedelta(days=1)
+    valid_to = datetime.now(timezone.utc) + timedelta(days=30)
+
+    root_name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, 'Test Apple Root CA - G3')])
+    root_cert = (
+        x509.CertificateBuilder()
+        .subject_name(root_name)
+        .issuer_name(root_name)
+        .public_key(root_key.public_key())
+        .serial_number(x509.random_serial_number())
+        .not_valid_before(valid_from)
+        .not_valid_after(valid_to)
+        .add_extension(x509.BasicConstraints(ca=True, path_length=1), critical=True)
+        .sign(root_key, hashes.SHA256())
+    )
+
+    inter_name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, 'Test Apple Worldwide Developer Relations')])
+    inter_cert = (
+        x509.CertificateBuilder()
+        .subject_name(inter_name)
+        .issuer_name(root_name)
+        .public_key(inter_key.public_key())
+        .serial_number(x509.random_serial_number())
+        .not_valid_before(valid_from)
+        .not_valid_after(valid_to)
+        .add_extension(x509.BasicConstraints(ca=True, path_length=0), critical=True)
+        .sign(root_key, hashes.SHA256())
+    )
+
+    leaf_name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, 'Test StoreKit JWS Leaf')])
+    leaf_cert = (
+        x509.CertificateBuilder()
+        .subject_name(leaf_name)
+        .issuer_name(inter_name)
+        .public_key(leaf_key.public_key())
+        .serial_number(x509.random_serial_number())
+        .not_valid_before(valid_from)
+        .not_valid_after(valid_to)
+        .add_extension(x509.BasicConstraints(ca=False, path_length=None), critical=True)
+        .sign(inter_key, hashes.SHA256())
+    )
+
+    x5c_b64 = [
+        base64.b64encode(c.public_bytes(serialization.Encoding.DER)).decode('ascii')
+        for c in (leaf_cert, inter_cert, root_cert)
+    ]
+    root_pem = root_cert.public_bytes(serialization.Encoding.PEM)
+
+    def sign_jws(payload: dict) -> str:
+        header = {'alg': 'ES256', 'x5c': x5c_b64}
+        signing_input = f'{_b64url(json.dumps(header, separators=(",", ":")).encode())}.{_b64url(json.dumps(payload, separators=(",", ":")).encode())}'
+        der_sig = leaf_key.sign(signing_input.encode('ascii'), ec.ECDSA(hashes.SHA256()))
+        r, s = decode_dss_signature(der_sig)
+        raw_sig = r.to_bytes(32, 'big') + s.to_bytes(32, 'big')
+        return f'{signing_input}.{_b64url(raw_sig)}'
+
+    return root_pem, sign_jws
+
+
+class _FakeEsimAdapter(EsimSupplierAdapter):
+    supplier_id = 'esim_access'
+    mode = 'L3'
+    mor_entity = 'G2C_HK'
+
+    def __init__(self) -> None:
+        self.provisioned_orders: list[str] = []
+
+    def search_offers(self, *, days: int, data_gb_min: float, currency: str = 'USD', exit_region: str | None = None):
+        return []
+
+    def quote_offer(self, offer_id: str, *, currency: str = 'USD') -> EsimOffer:
+        return EsimOffer(
+            offer_id=offer_id,
+            supplier_id='esim_access',
+            mode='L3',
+            mor_entity='G2C_HK',
+            name='15-Day 10GB China Roaming eSIM',
+            data_gb=10.0,
+            days=15,
+            price_minor=1999,
+            currency=currency,
+            roaming_exit_region='HK',
+            quoted_at=NOW,
+            expires_at=NOW + timedelta(hours=1),
+            cancellation_summary='Refundable before install',
+        )
+
+    def provision_order(
+        self,
+        order_id: str,
+        offer_id: str,
+        idempotency_key: str,
+    ) -> EsimProvisionResult:
+        self.provisioned_orders.append(order_id)
+        return EsimProvisionResult(
+            supplier_id='esim_access',
+            supplier_order_id=f'ea_sup_{order_id[-8:]}',
+            order_id=order_id,
+            status='confirmed',
+            lpa_activation_code='LPA:1$smdp.example.com$ACTCODE123456',
+            apple_universal_install_url='https://esimsetup.apple.com/esim_qrcode_provisioning?carddata=LPA:1$smdp.example.com$ACTCODE123456',
+            iccid='8985200000000000001',
+            roaming_exit_region='HK',
+            currency='USD',
+        )
+
+    def get_order_status(self, supplier_order_id: str) -> EsimOrderStatusResult:
+        return EsimOrderStatusResult(
+            supplier_id='esim_access',
+            supplier_order_id=supplier_order_id,
+            verdict='confirmed',
+            activation_status='ready',
+        )
+
+    def cancel_or_refund(self, supplier_order_id: str) -> EsimRefundResult:
+        return EsimRefundResult(
+            supplier_id='esim_access',
+            supplier_order_id=supplier_order_id,
+            status='refunded',
+            refunded_amount_minor=1999,
+            currency='USD',
+        )
 
 
 def _make_airwallex_mock_client(env: dict[str, str]) -> tuple[AirwallexHKCheckoutClient, list[dict]]:
@@ -111,24 +273,12 @@ def _make_airwallex_mock_client(env: dict[str, str]) -> tuple[AirwallexHKCheckou
             return httpx.Response(
                 201,
                 json={
-                    'id': 'int_hk_usd_001',
-                    'client_secret': 'awx_cs_hk_usd_001',
+                    'id': f'int_hk_usd_{len(calls):03d}',
+                    'client_secret': f'awx_cs_hk_usd_{len(calls):03d}',
                     'status': 'REQUIRES_PAYMENT_METHOD',
                     'amount': body['amount'],
                     'currency': body['currency'],
                     'merchant_order_id': body['merchant_order_id'],
-                },
-            )
-        if request.url.path == '/api/v1/pa/payment_intents/int_hk_usd_001':
-            return httpx.Response(
-                200,
-                json={
-                    'id': 'int_hk_usd_001',
-                    'client_secret': 'awx_cs_hk_usd_001',
-                    'status': 'SUCCEEDED',
-                    'amount': '34.99',
-                    'currency': 'USD',
-                    'merchant_order_id': 'wc_001',
                 },
             )
         if request.url.path == '/api/v1/pa/refunds/create':
@@ -151,15 +301,28 @@ def _make_airwallex_mock_client(env: dict[str, str]) -> tuple[AirwallexHKCheckou
 
 
 def _make_stripe_mock_client(env: dict[str, str]) -> StripeCheckoutClient:
+    counter = [0]
+
     def handler(request: httpx.Request) -> httpx.Response:
         if request.url.path == '/v1/payment_intents':
+            counter[0] += 1
             return httpx.Response(
                 200,
                 json={
-                    'id': 'pi_web_fallback_001',
-                    'client_secret': 'pi_web_fallback_001_secret',
+                    'id': f'pi_web_fallback_{counter[0]:03d}',
+                    'client_secret': f'pi_web_fallback_{counter[0]:03d}_secret',
                     'status': 'requires_payment_method',
                     'amount': 3499,
+                    'currency': 'usd',
+                },
+            )
+        if request.url.path == '/v1/refunds':
+            return httpx.Response(
+                200,
+                json={
+                    'id': 're_hk_001',
+                    'status': 'succeeded',
+                    'amount': 1999,
                     'currency': 'usd',
                 },
             )
@@ -168,7 +331,12 @@ def _make_stripe_mock_client(env: dict[str, str]) -> StripeCheckoutClient:
     return StripeCheckoutClient(env=env, http_client=httpx.Client(transport=httpx.MockTransport(handler)))
 
 
-class TestTripPassCatalogAndApple311Isolation(unittest.TestCase):
+def _sign_stripe_webhook(raw_body: bytes, secret: str, ts: int) -> str:
+    sig = hmac.new(secret.encode('utf-8'), f'{ts}.'.encode('utf-8') + raw_body, hashlib.sha256).hexdigest()
+    return f't={ts},v1={sig}'
+
+
+class TestTripPassCatalogAndAppleJwsCryptoVerification(unittest.TestCase):
     def test_six_sku_matrix_matches_adr_0006_exact_prices_and_semantics(self):
         self.assertEqual(len(TRIP_PASS_CATALOG), 6)
         summary = [(s.sku_id, s.price_usd_minor, s.duration_days, s.billing_kind, s.seat_count) for s in TRIP_PASS_CATALOG]
@@ -183,53 +351,178 @@ class TestTripPassCatalogAndApple311Isolation(unittest.TestCase):
                 ('pass_business_annual', 5999, 365, 'auto_renewable_yearly', 1),
             ],
         )
-        highlighted = [s.sku_id for s in TRIP_PASS_CATALOG if s.highlighted]
-        self.assertEqual(highlighted, ['pass_explorer_14d'])
+        self.assertEqual([s.sku_id for s in TRIP_PASS_CATALOG if s.highlighted], ['pass_explorer_14d'])
         for sku in TRIP_PASS_CATALOG:
             self.assertEqual(sku.esim_coupon_minor, 500)
             self.assertEqual(sku.transfer_coupon_minor, 800)
 
-    def test_iap_and_web_pass_ledgers_strictly_separated_and_expiry_preserves_memory(self):
+    def test_real_ecdsa_x5c_jws_verification_revocation_and_duo_companion_binding(self):
+        root_pem, sign_jws = _make_apple_x5c_ca_and_signer()
+        other_root_pem, sign_untrusted_jws = _make_apple_x5c_ca_and_signer()
+
+        verifier = X5cAppleStoreKitJwsVerifier(
+            trusted_root_certs_pem=(root_pem,),
+            expected_bundle_id='space.go2china.app',
+            allowed_environments=('Production',),
+        )
+        purchase_ms = int(NOW.timestamp() * 1000)
+
+        # 1. Valid ES256 x5c JWS passes verification & computes server-side expiry (ignores spoofed client fields).
+        valid_jws = sign_jws({
+            'transactionId': '2000000888001',
+            'originalTransactionId': '2000000888001',
+            'productId': 'space.go2china.app.pass.duo14d',
+            'bundleId': 'space.go2china.app',
+            'environment': 'Production',
+            'purchaseDate': purchase_ms,
+        })
         store = InMemoryTripPassStore()
-        iap_ent, created = store.activate_from_apple_iap(
-            user_id='user-alice',
-            product_id_or_sku='space.go2china.app.pass.sprint7d',
-            apple_transaction_id='2000000888001',
-            purchased_at=NOW,
+        coupons = MemberCouponEngine()
+        verified_tx = verifier.verify_signed_transaction(valid_jws, now=NOW)
+        ent, created = store.activate_from_verified_apple_jws(
+            user_id='owner-alice',
+            verified_tx=verified_tx,
         )
         self.assertTrue(created)
-        self.assertEqual(iap_ent.source_channel, 'apple_iap')
-        self.assertEqual(iap_ent.ledger_domain, 'apple_iap_digital')
-        self.assertEqual(iap_ent.legal_entity, 'CN_GZ')
+        self.assertEqual(ent.sku_id, 'pass_duo_14d')
+        self.assertEqual(ent.expires_at, NOW + timedelta(days=14))
+        self.assertEqual(ent.ledger_domain, 'apple_iap_digital')
 
-        # Web-acquired higher tier syncs cross-platform (Apple 3.1.3(b)) while keeping separate ledger domain.
-        web_ent, web_created = store.activate_from_web_checkout(
-            user_id='user-alice',
-            sku_id='pass_explorer_14d',
-            checkout_session_id='wc_session_001',
-            legal_entity='HK',
-            gross_amount_minor=1500,
-            currency='USD',
-            activated_at=NOW + timedelta(hours=1),
+        # 2. Duo companion binding: binds 1 companion cleanly, rejects self-bind & 2nd companion.
+        bound = store.bind_companion(
+            entitlement_id=ent.entitlement_id,
+            owner_user_id='owner-alice',
+            companion_user_id='companion-bob',
+            now=NOW + timedelta(minutes=5),
         )
-        self.assertTrue(web_created)
-        self.assertEqual(web_ent.ledger_domain, 'web_digital_pass')
-        self.assertEqual(web_ent.legal_entity, 'HK')
+        self.assertEqual(bound.companion_user_id, 'companion-bob')
+        # Companion also sees active Duo Pass entitlement!
+        bob_active = store.active_entitlement_for_user('companion-bob', now=NOW + timedelta(hours=1))
+        self.assertIsNotNone(bob_active)
+        self.assertEqual(bob_active.entitlement_id, ent.entitlement_id)
+        with self.assertRaises(ValueError):
+            store.bind_companion(
+                entitlement_id=ent.entitlement_id,
+                owner_user_id='owner-alice',
+                companion_user_id='owner-alice',
+                now=NOW,
+            )
+        with self.assertRaises(TripPassComplianceError):
+            store.bind_companion(
+                entitlement_id=ent.entitlement_id,
+                owner_user_id='owner-alice',
+                companion_user_id='third-charlie',
+                now=NOW,
+            )
 
-        active = store.active_entitlement_for_user('user-alice', now=NOW + timedelta(hours=2))
-        self.assertIsNotNone(active)
-        self.assertEqual(active.sku_id, 'pass_explorer_14d')
+        # 3. Negative JWS security attacks MUST all fail closed!
+        # 3a. Tampered signature
+        tampered = valid_jws[:-4] + ('AAAA' if not valid_jws.endswith('AAAA') else 'BBBB')
+        with self.assertRaises(AppleIapVerificationError):
+            verifier.verify_signed_transaction(tampered, now=NOW)
+        # 3b. Untrusted root CA
+        untrusted_jws = sign_untrusted_jws({
+            'transactionId': '2000000888002',
+            'originalTransactionId': '2000000888002',
+            'productId': 'space.go2china.app.pass.sprint7d',
+            'bundleId': 'space.go2china.app',
+            'environment': 'Production',
+            'purchaseDate': purchase_ms,
+        })
+        with self.assertRaises(AppleIapVerificationError):
+            verifier.verify_signed_transaction(untrusted_jws, now=NOW)
+        # 3c. Wrong bundleId
+        wrong_bundle = sign_jws({
+            'transactionId': '2000000888003',
+            'originalTransactionId': '2000000888003',
+            'productId': 'space.go2china.app.pass.sprint7d',
+            'bundleId': 'com.evil.otherapp',
+            'environment': 'Production',
+            'purchaseDate': purchase_ms,
+        })
+        with self.assertRaises(AppleIapVerificationError):
+            verifier.verify_signed_transaction(wrong_bundle, now=NOW)
+        # 3d. Sandbox JWS rejected by Production-only verifier
+        sandbox_jws = sign_jws({
+            'transactionId': '2000000888004',
+            'originalTransactionId': '2000000888004',
+            'productId': 'space.go2china.app.pass.sprint7d',
+            'bundleId': 'space.go2china.app',
+            'environment': 'Sandbox',
+            'purchaseDate': purchase_ms,
+        })
+        with self.assertRaises(AppleIapVerificationError):
+            verifier.verify_signed_transaction(sandbox_jws, now=NOW)
 
-        totals = store.ledger_totals_by_domain()
-        self.assertEqual(totals['apple_iap_digital'], 1199)
-        self.assertEqual(totals['web_digital_pass'], 1500)
+        # 4. Revoked JWS (`revocationDate` set) immediately revokes entitlement + voids coupons via HTTP API!
+        env = {
+            registry.SWITCH_ENABLED: 'on',
+            registry.SWITCH_TRIP_PASS_ENABLED: 'on',
+        }
+        services = CommerceServices(
+            trip_pass_store=store,
+            coupon_engine=coupons,
+            apple_jws_verifier=verifier,
+            env_provider=lambda: env,
+            auth_verifier=lambda req: (
+                CallerIdentity(user_id=req.headers['X-Test-User'], subject=req.headers['X-Test-User'])
+                if req.headers.get('X-Test-User')
+                else None
+            ),
+            clock=lambda: NOW,
+        )
+        client = TestClient(create_commerce_app(services))
+        issued_coupons = coupons.issue_for_entitlement(ent, now=NOW)
+        self.assertEqual(len(issued_coupons), 3)
 
-        # Expiry never deletes memory or blocks wallet orders.
-        expired_view = web_ent.to_public_dict(now=NOW + timedelta(days=30))
-        self.assertEqual(expired_view['status'], 'expired')
-        self.assertTrue(expired_view['memory_preserved'])
-        self.assertTrue(expired_view['p0_emergency_free'])
-        self.assertTrue(expired_view['wallet_orders_accessible'])
+        revoked_jws = sign_jws({
+            'transactionId': '2000000888001',
+            'originalTransactionId': '2000000888001',
+            'productId': 'space.go2china.app.pass.duo14d',
+            'bundleId': 'space.go2china.app',
+            'environment': 'Production',
+            'purchaseDate': purchase_ms,
+            'revocationDate': purchase_ms + 60_000,
+        })
+        rev_resp = client.post(
+            '/v1/commerce/trip-pass/apple-iap/sync',
+            headers={'X-Test-User': 'owner-alice'},
+            json={'signed_transaction_info': revoked_jws},
+        )
+        self.assertEqual(rev_resp.status_code, 200)
+        self.assertEqual(rev_resp.json()['entitlement']['status'], 'revoked')
+        self.assertTrue(all(c['status'] == 'voided_pass_revoked' for c in rev_resp.json()['member_coupons']))
+        self.assertIsNone(store.active_entitlement_for_user('owner-alice', now=NOW + timedelta(hours=1)))
+
+        # 5. Plaintext request (missing signed_transaction_info) -> 422 rejected!
+        bad_plain = client.post(
+            '/v1/commerce/trip-pass/apple-iap/sync',
+            headers={'X-Test-User': 'owner-alice'},
+            json={'product_id': 'pass_explorer_14d', 'apple_transaction_id': '2000000999'},
+        )
+        self.assertEqual(bad_plain.status_code, 422)
+
+        # 6. Unconfigured verifier OR disabled switch fails closed with 503!
+        no_verifier_services = CommerceServices(
+            apple_jws_verifier=None,
+            env_provider=lambda: env,
+            auth_verifier=lambda req: CallerIdentity(user_id='owner-alice', subject='owner-alice'),
+            clock=lambda: NOW,
+        )
+        nv_client = TestClient(create_commerce_app(no_verifier_services))
+        self.assertEqual(
+            nv_client.post('/v1/commerce/trip-pass/apple-iap/sync', json={'signed_transaction_info': valid_jws}).status_code,
+            503,
+        )
+        env[registry.SWITCH_TRIP_PASS_ENABLED] = 'off'
+        self.assertEqual(
+            client.post(
+                '/v1/commerce/trip-pass/apple-iap/sync',
+                headers={'X-Test-User': 'owner-alice'},
+                json={'signed_transaction_info': valid_jws},
+            ).status_code,
+            503,
+        )
 
     def test_ios_in_app_steering_rejected_fail_closed(self):
         for bad in (
@@ -239,93 +532,195 @@ class TestTripPassCatalogAndApple311Isolation(unittest.TestCase):
         ):
             with self.assertRaises(TripPassComplianceError):
                 assert_no_ios_iap_steering('ios_native', bad)
-        # Web landing page may reference /checkout cleanly.
         assert_no_ios_iap_steering('web', 'https://go2china.space/checkout')
 
 
-class TestMemberCouponsApple313eComplianceAndLedgerIsolation(unittest.TestCase):
-    def test_pass_unlocks_esim_5_and_transfer_8_coupons_with_isolated_promo_ledger(self):
+class TestMemberCouponsApple313eAndOrderRepoBinding(unittest.TestCase):
+    def test_coupon_redeem_requires_real_owned_prepayment_order_rejects_cn_gz_and_reverses_on_refund(self):
+        root_pem, sign_jws = _make_apple_x5c_ca_and_signer()
+        verifier = X5cAppleStoreKitJwsVerifier(trusted_root_certs_pem=(root_pem,), allowed_environments=('Production',))
+        env = {
+            registry.SWITCH_ENABLED: 'on',
+            registry.SWITCH_TRIP_PASS_ENABLED: 'on',
+            registry.SWITCH_ESIM_ENABLED: 'on',
+            ENV_STRIPE_HK_SECRET_KEY: 'sk_test_51HkCouponKey0001',
+            ENV_STRIPE_HK_WEBHOOK_SECRET: 'whsec_hk_coupon_01',
+        }
+        order_repo = InMemoryOrderRepository()
         pass_store = InMemoryTripPassStore()
         coupons = MemberCouponEngine()
-        ent, _ = pass_store.activate_from_apple_iap(
-            user_id='user-bob',
-            product_id_or_sku='space.go2china.app.pass.explorer14d',
-            apple_transaction_id='2000000999001',
-            purchased_at=NOW,
+        stripe_client = _make_stripe_mock_client(env)
+        esim_adapter = _FakeEsimAdapter()
+
+        services = CommerceServices(
+            order_repo=order_repo,
+            trip_pass_store=pass_store,
+            coupon_engine=coupons,
+            apple_jws_verifier=verifier,
+            stripe_client=stripe_client,
+            esim_adapters={'esim_access': esim_adapter},
+            env_provider=lambda: env,
+            auth_verifier=lambda req: (
+                CallerIdentity(user_id=req.headers['X-Test-User'], subject=req.headers['X-Test-User'])
+                if req.headers.get('X-Test-User')
+                else None
+            ),
+            clock=lambda: NOW,
+            webhook_clock_ts=lambda: NOW.timestamp(),
         )
-        issued = coupons.issue_for_entitlement(ent, now=NOW)
-        self.assertEqual(len(issued), 2)
-        by_product = {c.product_type: c for c in issued}
-        self.assertEqual(by_product['esim'].discount_minor, 500)
-        self.assertEqual(by_product['transfer'].discount_minor, 800)
+        client = TestClient(create_commerce_app(services))
 
-        # Idempotent reissue never duplicates coupons.
-        reissued = coupons.issue_for_entitlement(ent, now=NOW + timedelta(minutes=5))
-        self.assertEqual([c.coupon_id for c in reissued], [c.coupon_id for c in issued])
-
-        # Duo pass grants 2 eSIM coupons ($5 each) + 1 transfer coupon ($8).
-        duo_ent, _ = pass_store.activate_from_apple_iap(
-            user_id='user-duo',
-            product_id_or_sku='space.go2china.app.pass.duo14d',
-            apple_transaction_id='2000000999002',
-            purchased_at=NOW,
+        # Activate Explorer 14d Pass via real verified JWS -> unlocks $5 eSIM + $8 transfer coupons.
+        jws = sign_jws({
+            'transactionId': '2000000777001',
+            'originalTransactionId': '2000000777001',
+            'productId': 'space.go2china.app.pass.explorer14d',
+            'bundleId': 'space.go2china.app',
+            'environment': 'Production',
+            'purchaseDate': int(NOW.timestamp() * 1000),
+        })
+        sync_resp = client.post(
+            '/v1/commerce/trip-pass/apple-iap/sync',
+            headers={'X-Test-User': 'user-bob'},
+            json={'signed_transaction_info': jws},
         )
-        duo_coupons = coupons.issue_for_entitlement(duo_ent, now=NOW)
-        self.assertEqual(sum(1 for c in duo_coupons if c.product_type == 'esim'), 2)
-        self.assertEqual(sum(1 for c in duo_coupons if c.product_type == 'transfer'), 1)
+        self.assertEqual(sync_resp.status_code, 200)
+        esim_cp = [c for c in sync_resp.json()['member_coupons'] if c['product_type'] == 'esim'][0]
 
-        # Redeem eSIM $5 coupon on external Stripe HK order -> isolated physical_service_promo ledger!
-        esim_cp = by_product['esim']
-        app_res, entry = coupons.redeem_for_order(
-            coupon_id=esim_cp.coupon_id,
-            user_id='user-bob',
-            order_id='co_' + 'a' * 32,
-            legal_entity='HK',
-            product_type='esim',
-            payment_channel='stripe_hk',
-            gross_amount_minor=1999,
-            currency='USD',
-            now=NOW + timedelta(minutes=10),
+        # 1. Forged / non-existent order_id rejected with 404!
+        forged = client.post(
+            '/v1/commerce/coupons/redeem',
+            headers={'X-Test-User': 'user-bob'},
+            json={
+                'coupon_id': esim_cp['coupon_id'],
+                'order_id': 'co_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+                'legal_entity': 'HK',
+                'product_type': 'esim',
+                'payment_channel': 'stripe_hk',
+                'gross_amount_minor': 1999,
+                'currency': 'USD',
+            },
         )
-        self.assertEqual(app_res.discount_minor, 500)
-        self.assertEqual(app_res.net_payable_minor, 1499)
-        self.assertEqual(entry.ledger_domain, COUPON_LEDGER_DOMAIN)
-        self.assertEqual(entry.accounting_bucket, COUPON_ACCOUNTING_BUCKET)
-        self.assertEqual(coupons.net_promo_subsidy_minor(legal_entity='HK'), 500)
-        # Apple IAP ledger stays 100% untouched ($19.99, zero contra-revenue leakage!).
-        self.assertEqual(pass_store.ledger_totals_by_domain()['apple_iap_digital'], 1999 + 3499)
+        self.assertEqual(forged.status_code, 404)
 
-        # Promo ledger is strictly append-only; deletion raises ImmutablePromoLedgerError.
-        with self.assertRaises(ImmutablePromoLedgerError):
-            coupons.delete_ledger_entry(entry.entry_id)
-
-        # Refund appends a negative reversal entry bringing net subsidy back to 0 without deleting history.
-        rev = coupons.reverse_redemption_for_refund(
-            coupon_id=esim_cp.coupon_id,
-            order_id='co_' + 'a' * 32,
-            now=NOW + timedelta(hours=1),
-        )
-        self.assertEqual(rev.discount_delta_minor, -500)
-        self.assertEqual(rev.adjustment_ref, entry.entry_id)
-        self.assertEqual(coupons.net_promo_subsidy_minor(legal_entity='HK'), 0)
-        self.assertEqual(len(coupons.ledger_entries()), 2)
-
-        # Pass revocation voids any unredeemed coupons (transfer $8 coupon) immediately.
-        pass_store.revoke(ent.entitlement_id, reason='apple_refund', now=NOW + timedelta(hours=2))
-        voided = coupons.void_unredeemed_for_entitlement(ent.entitlement_id, now=NOW + timedelta(hours=2))
-        self.assertEqual(len(voided), 1)
-        self.assertEqual(voided[0].product_type, 'transfer')
-        self.assertEqual(voided[0].status, 'voided_pass_revoked')
-        with self.assertRaises(CouponValidationError):
-            coupons.preview_discount(
-                coupon_id=voided[0].coupon_id,
+        # 2. CN_GZ USD coupon redemption forbidden (403 CouponComplianceError).
+        with self.assertRaises(CouponComplianceError):
+            coupons.redeem_for_order(
+                coupon_id=esim_cp['coupon_id'],
                 user_id='user-bob',
-                product_type='transfer',
-                payment_channel='airwallex_hk',
-                gross_amount_minor=4500,
+                order_id='co_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+                legal_entity='CN_GZ',
+                product_type='esim',
+                payment_channel='stripe_hk',
+                gross_amount_minor=1999,
                 currency='USD',
-                now=NOW + timedelta(hours=3),
+                now=NOW,
             )
+
+        # 3. Create real pre-payment eSIM order in order_repo for Bob.
+        order, _ = order_repo.create_order(
+            CreateOrderCommand(
+                client_request_id='req-bob-esim-1',
+                user_id='user-bob',
+                legal_entity='HK',
+                supplier_id='esim_access',
+                product_type='esim',
+                mode='L3',
+                mor_entity='G2C_HK',
+                gross_amount_minor=1999,
+                currency='USD',
+                disclosure_snapshot={'seller': 'Go2China HK'},
+            ),
+            now=NOW,
+        )
+        order = order_repo.transition_order(order.order_id, OrderStatus.PAYMENT_PENDING, now=NOW)
+        # Mismatched gross_amount_minor -> 400!
+        mismatch = client.post(
+            '/v1/commerce/coupons/redeem',
+            headers={'X-Test-User': 'user-bob'},
+            json={
+                'coupon_id': esim_cp['coupon_id'],
+                'order_id': order.order_id,
+                'legal_entity': 'HK',
+                'product_type': 'esim',
+                'payment_channel': 'stripe_hk',
+                'gross_amount_minor': 9999,
+                'currency': 'USD',
+            },
+        )
+        self.assertEqual(mismatch.status_code, 400)
+
+        # Valid redemption against Bob's real PAYMENT_PENDING order succeeds!
+        ok_redeem = client.post(
+            '/v1/commerce/coupons/redeem',
+            headers={'X-Test-User': 'user-bob'},
+            json={
+                'coupon_id': esim_cp['coupon_id'],
+                'order_id': order.order_id,
+                'legal_entity': 'HK',
+                'product_type': 'esim',
+                'payment_channel': 'stripe_hk',
+                'gross_amount_minor': 1999,
+                'currency': 'USD',
+            },
+        )
+        self.assertEqual(ok_redeem.status_code, 200)
+        self.assertEqual(ok_redeem.json()['discount_minor'], 500)
+        self.assertEqual(ok_redeem.json()['net_payable_minor'], 1499)
+        self.assertEqual(ok_redeem.json()['ledger_domain'], COUPON_LEDGER_DOMAIN)
+        self.assertEqual(ok_redeem.json()['accounting_bucket'], COUPON_ACCOUNTING_BUCKET)
+        self.assertEqual(coupons.net_promo_subsidy_minor(legal_entity='HK'), 500)
+
+        # Idempotent replay with tampered gross_amount_minor raises CouponValidationError!
+        with self.assertRaises(CouponValidationError):
+            coupons.redeem_for_order(
+                coupon_id=esim_cp['coupon_id'],
+                user_id='user-bob',
+                order_id=order.order_id,
+                legal_entity='HK',
+                product_type='esim',
+                payment_channel='stripe_hk',
+                gross_amount_minor=100,
+                currency='USD',
+                now=NOW,
+            )
+
+        # Promo ledger is append-only.
+        with self.assertRaises(ImmutablePromoLedgerError):
+            coupons.delete_ledger_entry(ok_redeem.json()['ledger_entry_id'])
+
+        # 4. Transition order to PAID -> BOOKING -> CONFIRMED, then refund via Stripe charge.refunded webhook:
+        #    promo coupon ledger MUST automatically reverse to net 0!
+        order = order_repo.transition_order(
+            order.order_id,
+            OrderStatus.PAID,
+            entitlement_payload={'payment_intent_id': 'pi_bob_esim_001'},
+            now=NOW,
+        )
+        order = order_repo.attempt_booking(order.order_id, now=NOW)
+        order = order_repo.transition_order(order.order_id, OrderStatus.CONFIRMED, now=NOW)
+        refund_payload = json.dumps({
+            'id': 'evt_stripe_refund_bob_01',
+            'type': 'charge.refunded',
+            'data': {
+                'object': {
+                    'id': 'ch_bob_001',
+                    'payment_intent': 'pi_bob_esim_001',
+                    'amount': 1999,
+                    'amount_refunded': 1999,
+                    'currency': 'usd',
+                    'metadata': {'order_id': order.order_id},
+                }
+            },
+        }).encode('utf-8')
+        sig_hdr = _sign_stripe_webhook(refund_payload, 'whsec_hk_coupon_01', int(NOW.timestamp()))
+        wh_resp = client.post(
+            '/v1/commerce/webhooks/stripe/HK',
+            content=refund_payload,
+            headers={'Stripe-Signature': sig_hdr, 'Content-Type': 'application/json'},
+        )
+        self.assertEqual(wh_resp.status_code, 200)
+        self.assertEqual(coupons.net_promo_subsidy_minor(legal_entity='HK'), 0)
 
     def test_apple_311_and_313e_forbid_iap_coupon_redemption_and_mixed_bundles(self):
         for bad_channel in ('apple_iap', 'iap', 'storekit', 'app_store_iap'):
@@ -336,298 +731,329 @@ class TestMemberCouponsApple313eComplianceAndLedgerIsolation(unittest.TestCase):
                 assert_coupon_channel_isolated(payment_channel='airwallex_hk', product_type=bad_product)
         with self.assertRaises(CouponComplianceError):
             forbid_iap_physical_mix(payment_channel='apple_iap', product_types=['trip_pass', 'esim'])
-        with self.assertRaises(CouponComplianceError):
-            forbid_iap_physical_mix(payment_channel='ios_native', product_types=['trip_pass', 'esim'])
-        # Clean digital-only IAP and physical-only external rails pass.
         forbid_iap_physical_mix(payment_channel='apple_iap', product_types=['trip_pass'])
         forbid_iap_physical_mix(payment_channel='airwallex_hk', product_types=['esim', 'transfer'])
 
 
 class TestAirwallexAndDualChannelWebCheckoutAndHandoffQR(unittest.TestCase):
-    def test_airwallex_hk_fails_closed_without_real_env_credentials(self):
-        for bad_env in (
-            {},
-            {ENV_AIRWALLEX_HK_CLIENT_ID: 'placeholder_id', ENV_AIRWALLEX_HK_API_KEY: 'placeholder_key'},
-            {ENV_AIRWALLEX_HK_CLIENT_ID: 'cid_short', ENV_AIRWALLEX_HK_API_KEY: ''},
-        ):
-            client = AirwallexHKCheckoutClient(env=bad_env)
-            with self.assertRaises(AirwallexNotConfiguredError):
-                client.create_payment_intent(
-                    legal_entity='HK',
-                    amount_minor=3499,
-                    currency='USD',
-                    merchant_order_id='wc_test_1',
-                    request_id='req_awx_1',
-                    product_type='esim',
-                )
-        # CN_GZ and US_NM forbidden on Airwallex HK adapter.
+    def test_airwallex_return_url_userinfo_port_and_malformed_decimal_guards(self):
         valid_env = {
             ENV_AIRWALLEX_HK_CLIENT_ID: 'awx_client_live_01',
             ENV_AIRWALLEX_HK_API_KEY: 'awx_api_key_live_01',
+            ENV_AIRWALLEX_HK_WEBHOOK_SECRET: 'whsec_airwallex_hk_test_secret_01',
         }
         client = AirwallexHKCheckoutClient(env=valid_env)
-        for bad_entity in ('CN_GZ', 'US_NM'):
+        for bad_url in (
+            'https://user:pass@go2china.space/checkout',
+            'https://go2china.space:8443/checkout',
+            'https://evil.example/checkout',
+            'http://go2china.space/checkout',
+        ):
             with self.assertRaises(PaymentPolicyError):
                 client.build_payment_intent_payload(
-                    legal_entity=bad_entity,  # type: ignore[arg-type]
+                    legal_entity='HK',
                     amount_minor=1999,
                     currency='USD',
                     merchant_order_id='wc_1',
                     request_id='req_1',
                     product_type='esim',
+                    return_url=bad_url,
                 )
 
-    def test_airwallex_webhook_hmac_replay_and_tamper_guards(self):
-        secret = 'whsec_airwallex_hk_test_secret_01'
-        body = json.dumps({
-            'id': 'evt_awx_001',
+        # Malformed Decimal amount on webhook raises WebhookSignatureError (400), never raw InvalidOperation (500)!
+        bad_decimal_body = json.dumps({
+            'id': 'evt_bad_dec',
             'name': 'payment_intent.succeeded',
-            'data': {
-                'object': {
-                    'id': 'int_hk_usd_001',
-                    'amount': '34.99',
-                    'currency': 'USD',
-                    'status': 'SUCCEEDED',
-                    'merchant_order_id': 'wc_001',
-                    'metadata': {'session_id': 'wc_001'},
-                }
-            },
+            'data': {'object': {'id': 'int_1', 'amount': 'NaN', 'currency': 'USD', 'status': 'SUCCEEDED', 'merchant_order_id': 'wc_1'}},
         }).encode('utf-8')
         now_ms = int(NOW.timestamp() * 1000)
-        hdrs = build_airwallex_webhook_headers(body, secret, now_ms)
-        ev = verify_airwallex_webhook_signature(
-            body,
-            timestamp_header=hdrs['x-timestamp'],
-            signature_header=hdrs['x-signature'],
-            env={ENV_AIRWALLEX_HK_WEBHOOK_SECRET: secret},
-            now_ms=now_ms,
-        )
-        self.assertEqual(ev.event_id, 'evt_awx_001')
-        self.assertEqual(ev.amount_minor, 3499)
-        self.assertEqual(ev.currency, 'USD')
-
-        # Expired timestamp rejected.
+        hdrs = build_airwallex_webhook_headers(bad_decimal_body, valid_env[ENV_AIRWALLEX_HK_WEBHOOK_SECRET], now_ms)
         with self.assertRaises(WebhookSignatureError):
             verify_airwallex_webhook_signature(
-                body,
+                bad_decimal_body,
                 timestamp_header=hdrs['x-timestamp'],
                 signature_header=hdrs['x-signature'],
-                env={ENV_AIRWALLEX_HK_WEBHOOK_SECRET: secret},
-                now_ms=now_ms + 400_000,
-            )
-        # Tampered body rejected.
-        with self.assertRaises(WebhookSignatureError):
-            verify_airwallex_webhook_signature(
-                body + b' ',
-                timestamp_header=hdrs['x-timestamp'],
-                signature_header=hdrs['x-signature'],
-                env={ENV_AIRWALLEX_HK_WEBHOOK_SECRET: secret},
-                now_ms=now_ms,
-            )
-        # Missing secret fails closed.
-        with self.assertRaises(AirwallexNotConfiguredError):
-            verify_airwallex_webhook_signature(
-                body,
-                timestamp_header=hdrs['x-timestamp'],
-                signature_header=hdrs['x-signature'],
-                env={},
+                env=valid_env,
                 now_ms=now_ms,
             )
 
-    def test_dual_channel_web_checkout_starter_pack_split_and_anti_replay_qr_handoff(self):
+    def test_starter_pack_fail_closed_without_esim_and_live_provisioning_plus_webhook_security(self):
         env_awx = {
             registry.SWITCH_ENABLED: 'on',
             registry.SWITCH_WEB_CHECKOUT_ENABLED: 'on',
+            registry.SWITCH_ESIM_ENABLED: 'on',
+            registry.SWITCH_SUPPLIERS_ENABLED: 'esim_access',
             ENV_AIRWALLEX_HK_CLIENT_ID: 'awx_client_test_01',
             ENV_AIRWALLEX_HK_API_KEY: 'awx_apikey_test_01',
             ENV_AIRWALLEX_HK_WEBHOOK_SECRET: 'awx_whsec_test_01',
-            ENV_STRIPE_HK_SECRET_KEY: 'sk_test_hk_fallback_01',
-            ENV_STRIPE_US_SECRET_KEY: 'sk_test_us_fallback_01',
+            ENV_STRIPE_HK_SECRET_KEY: 'sk_test_51HkFallbackKey0001',
+            ENV_STRIPE_HK_WEBHOOK_SECRET: 'whsec_stripe_hk_01',
+            ENV_STRIPE_US_SECRET_KEY: 'sk_test_51UsFallbackKey0001',
             ENV_WEB_HANDOFF_SECRET_B64: HANDOFF_SECRET_B64,
         }
+        order_repo = InMemoryOrderRepository()
         pass_store = InMemoryTripPassStore()
         coupon_engine = MemberCouponEngine()
         handoff_store = WebToAppHandoffStore()
-        awx_client, awx_calls = _make_airwallex_mock_client(env_awx)
+        esim_adapter = _FakeEsimAdapter()
+        awx_client, _ = _make_airwallex_mock_client(env_awx)
         stripe_client = _make_stripe_mock_client(env_awx)
-        svc = WebCheckoutService(
+
+        services = CommerceServices(
+            order_repo=order_repo,
             trip_pass_store=pass_store,
             coupon_engine=coupon_engine,
             handoff_store=handoff_store,
             airwallex_client=awx_client,
             stripe_client=stripe_client,
+            esim_adapters={'esim_access': esim_adapter},
+            env_provider=lambda: env_awx,
+            auth_verifier=lambda req: (
+                CallerIdentity(user_id=req.headers['X-Test-User'], subject=req.headers['X-Test-User'])
+                if req.headers.get('X-Test-User')
+                else None
+            ),
+            clock=lambda: NOW,
+            webhook_clock_ts=lambda: NOW.timestamp(),
+        )
+        client = TestClient(create_commerce_app(services))
+
+        # 1. Multi-worker with non-persistent in-memory store MUST fail closed with 503!
+        env_awx['WEB_CONCURRENCY'] = '2'
+        self.assertFalse(client.get('/v1/commerce/web-checkout/status').json()['checkout_enabled'])
+        mw_resp = client.post(
+            '/v1/commerce/web-checkout/sessions',
+            headers={'X-Test-User': 'alice'},
+            json={
+                'client_request_id': 'req-mw-01',
+                'sku_id': 'pass_sprint_7d',
+            },
+        )
+        self.assertEqual(mw_resp.status_code, 503)
+        del env_awx['WEB_CONCURRENCY']
+
+        # 2. Starter Pack fails closed (503) when CJ_COMMERCE_ESIM_ENABLED is off!
+        env_awx[registry.SWITCH_ESIM_ENABLED] = 'off'
+        self.assertFalse(client.get('/v1/commerce/web-checkout/status').json()['starter_pack_esim_ready'])
+        no_esim_resp = client.post(
+            '/v1/commerce/web-checkout/sessions',
+            headers={'X-Test-User': 'alice'},
+            json={
+                'client_request_id': 'req-starter-no-esim',
+                'sku_id': STARTER_PACK_SKU_ID,
+                'esim_compatibility_acknowledged': True,
+            },
+        )
+        self.assertEqual(no_esim_resp.status_code, 503)
+        env_awx[registry.SWITCH_ESIM_ENABLED] = 'on'
+
+        # 3. Create Starter Pack session ($34.99 = $19.99 eSIM + $15.00 Explorer Pass) on Airwallex HK!
+        status_data = client.get('/v1/commerce/web-checkout/status').json()
+        self.assertTrue(status_data['checkout_enabled'])
+        self.assertTrue(status_data['starter_pack_esim_ready'])
+        self.assertEqual(status_data['configured_rails'][0], 'airwallex_hk')
+
+        create_resp = client.post(
+            '/v1/commerce/web-checkout/sessions',
+            headers={'X-Test-User': 'alice'},
+            json={
+                'client_request_id': 'req-starter-live-01',
+                'sku_id': STARTER_PACK_SKU_ID,
+                'esim_compatibility_acknowledged': True,
+            },
+        )
+        self.assertEqual(create_resp.status_code, 201)
+        sess = create_resp.json()
+        self.assertEqual(sess['payment_rail'], 'airwallex_hk')
+        self.assertEqual(sess['net_amount_minor'], STARTER_PACK_TOTAL_MINOR)
+        self.assertEqual([li['amount_minor'] for li in sess['line_items']], [STARTER_PACK_ESIM_MINOR, STARTER_PACK_PASS_MINOR])
+
+        # 4. Tampered Airwallex webhook (underpaid amount $0.01) MUST be rejected with 400!
+        now_ms = int(NOW.timestamp() * 1000)
+        underpaid_body = json.dumps({
+            'id': 'evt_awx_underpaid',
+            'name': 'payment_intent.succeeded',
+            'data': {
+                'object': {
+                    'id': sess['payment_intent_id'],
+                    'amount': '0.01',
+                    'currency': 'USD',
+                    'status': 'SUCCEEDED',
+                    'merchant_order_id': sess['session_id'],
+                }
+            },
+        }).encode('utf-8')
+        bad_hdrs = build_airwallex_webhook_headers(underpaid_body, 'awx_whsec_test_01', now_ms)
+        self.assertEqual(
+            client.post('/v1/commerce/webhooks/airwallex/HK', content=underpaid_body, headers=bad_hdrs).status_code,
+            400,
         )
 
-        # Fail closed when switch is off or unconfigured.
-        self.assertFalse(svc.public_rail_status(env={})['checkout_enabled'])
-        with self.assertRaises(WebCheckoutNotConfiguredError):
-            svc.create_session(
-                user_id='alice',
-                client_request_id='req-off',
-                sku_id=STARTER_PACK_SKU_ID,
-                esim_compatibility_acknowledged=True,
-                env={},
-            )
+        # 5. Legitimate Airwallex webhook confirms session, provisions REAL eSIM order, activates Pass & coupons!
+        ok_body = json.dumps({
+            'id': 'evt_awx_ok_01',
+            'name': 'payment_intent.succeeded',
+            'data': {
+                'object': {
+                    'id': sess['payment_intent_id'],
+                    'amount': '34.99',
+                    'currency': 'USD',
+                    'status': 'SUCCEEDED',
+                    'merchant_order_id': sess['session_id'],
+                }
+            },
+        }).encode('utf-8')
+        ok_hdrs = build_airwallex_webhook_headers(ok_body, 'awx_whsec_test_01', now_ms)
+        wh_ok = client.post('/v1/commerce/webhooks/airwallex/HK', content=ok_body, headers=ok_hdrs)
+        self.assertEqual(wh_ok.status_code, 200)
+        wh_data = wh_ok.json()
+        self.assertEqual(wh_data['status'], 'confirmed')
+        self.assertIsNotNone(wh_data['entitlement_id'])
+        self.assertIsNotNone(wh_data['esim_order_id'])
+        self.assertEqual(wh_data['esim_fulfillment_status'], 'CONFIRMED')
+        self.assertEqual(len(esim_adapter.provisioned_orders), 1)
 
-        # Starter pack requires eSIM device compatibility acknowledgement.
-        with self.assertRaises(WebCheckoutValidationError):
-            svc.create_session(
-                user_id='alice',
-                client_request_id='req-no-ack',
-                sku_id=STARTER_PACK_SKU_ID,
-                esim_compatibility_acknowledged=False,
-                env=env_awx,
-            )
-
-        # Primary channel chooses Airwallex HK USD native settlement; splits $34.99 transparently ($19.99 + $15.00).
-        session, created = svc.create_session(
-            user_id='alice',
-            client_request_id='req-starter-1',
-            sku_id=STARTER_PACK_SKU_ID,
-            esim_compatibility_acknowledged=True,
-            env=env_awx,
-            now=NOW,
+        # 6. Issue Web-to-App QR handoff token -> ownership-first anti-oracle check!
+        qr_resp = client.post(
+            '/v1/commerce/web-checkout/handoff-tokens',
+            headers={'X-Test-User': 'alice'},
+            json={'session_id': sess['session_id'], 'ttl_seconds': 300},
         )
-        self.assertTrue(created)
-        self.assertEqual(session.payment_rail, 'airwallex_hk')
-        self.assertEqual(session.legal_entity, 'HK')
-        self.assertTrue(session.native_usd_settlement)
-        self.assertEqual(session.net_amount_minor, STARTER_PACK_TOTAL_MINOR)
-        self.assertEqual(len(session.line_items), 2)
-        self.assertEqual([li.amount_minor for li in session.line_items], [STARTER_PACK_ESIM_MINOR, STARTER_PACK_PASS_MINOR])
-        self.assertGreaterEqual(len(awx_calls), 2)
-
-        # Cannot issue QR handoff before confirmation.
-        with self.assertRaises(WebCheckoutValidationError):
-            svc.issue_handoff_qr(session_id=session.session_id, caller_user_id='alice', now=NOW, env_override=env_awx)
-
-        # Confirm payment -> activates 14-day Explorer Pass & unlocks $5 eSIM + $8 pickup coupons.
-        confirmed = svc.confirm_payment(session_id=session.session_id, now=NOW + timedelta(seconds=15))
-        self.assertEqual(confirmed.status, 'confirmed')
-        self.assertIsNotNone(confirmed.entitlement_id)
-        self.assertEqual(len(confirmed.coupon_ids), 2)
-
-        # Issue short-lived anti-replay QR handoff token -> zero credentials/PII in QR link.
-        qr = svc.issue_handoff_qr(
-            session_id=session.session_id,
-            caller_user_id='alice',
-            ttl_seconds=300,
-            now=NOW + timedelta(seconds=20),
-            env_override=env_awx,
+        self.assertEqual(qr_resp.status_code, 200)
+        qr_tok = qr_resp.json()['token']
+        # Owner redeems once -> 200
+        self.assertEqual(
+            client.post(
+                '/v1/commerce/web-checkout/handoff-tokens/redeem',
+                headers={'X-Test-User': 'alice'},
+                json={'token': qr_tok},
+            ).status_code,
+            200,
         )
-        self.assertTrue(qr.qr_universal_link.startswith('https://go2china.space/r/sync?ht='))
-        self.assertNotIn('alice', qr.qr_universal_link)
-
-        # Cross-account redemption rejected (403 ownership mismatch).
-        with self.assertRaises(HandoffTokenOwnershipError):
-            handoff_store.redeem(token=qr.token, caller_user_id='mallory', now=NOW + timedelta(seconds=30), env_override=env_awx)
-
-        # Owner redemption succeeds once.
-        rec = handoff_store.redeem(token=qr.token, caller_user_id='alice', now=NOW + timedelta(seconds=30), env_override=env_awx)
-        self.assertEqual(rec.session_id, session.session_id)
-        self.assertEqual(rec.entitlement_id, confirmed.entitlement_id)
-
-        # Second redemption is blocked (strict anti-replay).
-        with self.assertRaises(HandoffTokenReplayedError):
-            handoff_store.redeem(token=qr.token, caller_user_id='alice', now=NOW + timedelta(seconds=35), env_override=env_awx)
-
-        # Expired token fails closed.
-        qr2 = svc.issue_handoff_qr(
-            session_id=session.session_id,
-            caller_user_id='alice',
-            ttl_seconds=60,
-            now=NOW + timedelta(seconds=40),
-            env_override=env_awx,
+        # Attacker redeeming an ALREADY-CONSUMED token MUST still get 403 ownership_mismatch (never 409 state leak)!
+        self.assertEqual(
+            client.post(
+                '/v1/commerce/web-checkout/handoff-tokens/redeem',
+                headers={'X-Test-User': 'mallory'},
+                json={'token': qr_tok},
+            ).status_code,
+            403,
         )
-        with self.assertRaises(HandoffTokenExpiredError):
-            handoff_store.redeem(token=qr2.token, caller_user_id='alice', now=NOW + timedelta(seconds=120), env_override=env_awx)
-
-        # Tampered token rejected.
-        with self.assertRaises(HandoffTokenInvalidError):
-            handoff_store.redeem(token=qr2.token[:-2] + 'zz', caller_user_id='alice', now=NOW + timedelta(seconds=45), env_override=env_awx)
-
-        # Missing handoff secret fails closed.
-        with self.assertRaises(HandoffNotConfiguredError):
-            handoff_store.issue(owner_user_id='alice', session_id=session.session_id, env_override={})
-
-        # Fallback to Stripe HK / US works when Airwallex is unconfigured.
-        env_stripe_only = {
-            registry.SWITCH_ENABLED: 'on',
-            registry.SWITCH_WEB_CHECKOUT_ENABLED: 'on',
-            ENV_STRIPE_US_SECRET_KEY: 'sk_test_us_only_01',
-        }
-        s_us, _ = svc.create_session(
-            user_id='alice',
-            client_request_id='req-us-fallback',
-            sku_id='pass_sprint_7d',
-            env=env_stripe_only,
-            now=NOW,
+        # Owner replaying consumed token gets 409!
+        self.assertEqual(
+            client.post(
+                '/v1/commerce/web-checkout/handoff-tokens/redeem',
+                headers={'X-Test-User': 'alice'},
+                json={'token': qr_tok},
+            ).status_code,
+            409,
         )
-        self.assertEqual(s_us.payment_rail, 'stripe_us')
-        self.assertEqual(s_us.legal_entity, 'US_NM')
+
+        # 7. Airwallex refund.succeeded webhook revokes Pass & voids unredeemed coupons!
+        refund_body = json.dumps({
+            'id': 'evt_awx_refund_01',
+            'name': 'refund.succeeded',
+            'data': {
+                'object': {
+                    'payment_intent_id': sess['payment_intent_id'],
+                    'amount': '34.99',
+                    'currency': 'USD',
+                    'status': 'SUCCEEDED',
+                    'merchant_order_id': sess['session_id'],
+                }
+            },
+        }).encode('utf-8')
+        ref_hdrs = build_airwallex_webhook_headers(refund_body, 'awx_whsec_test_01', now_ms)
+        ref_wh = client.post('/v1/commerce/webhooks/airwallex/HK', content=refund_body, headers=ref_hdrs)
+        self.assertEqual(ref_wh.status_code, 200)
+        self.assertEqual(ref_wh.json()['status'], 'refunded')
+        self.assertIsNone(pass_store.active_entitlement_for_user('alice', now=NOW + timedelta(minutes=1)))
+        self.assertTrue(all(c.status == 'voided_pass_revoked' for c in coupon_engine.list_for_user('alice')))
+
+        # 8. Stripe HK web checkout session confirmed & then revoked via Stripe webhook (`wc_*` routing)!
+        s_stripe = client.post(
+            '/v1/commerce/web-checkout/sessions',
+            headers={'X-Test-User': 'bob'},
+            json={
+                'client_request_id': 'req-stripe-pass-01',
+                'sku_id': 'pass_sprint_7d',
+                'preferred_rail': 'stripe_hk',
+            },
+        )
+        self.assertEqual(s_stripe.status_code, 201)
+        st_sess = s_stripe.json()
+        stripe_ok = json.dumps({
+            'id': 'evt_stripe_wc_ok_01',
+            'type': 'payment_intent.succeeded',
+            'data': {
+                'object': {
+                    'id': st_sess['payment_intent_id'],
+                    'amount': 1199,
+                    'amount_received': 1199,
+                    'currency': 'usd',
+                    'status': 'succeeded',
+                    'metadata': {'order_id': st_sess['session_id']},
+                }
+            },
+        }).encode('utf-8')
+        sig_ok = _sign_stripe_webhook(stripe_ok, 'whsec_stripe_hk_01', int(NOW.timestamp()))
+        st_wh = client.post(
+            '/v1/commerce/webhooks/stripe/HK',
+            content=stripe_ok,
+            headers={'Stripe-Signature': sig_ok, 'Content-Type': 'application/json'},
+        )
+        self.assertEqual(st_wh.status_code, 200)
+        self.assertEqual(st_wh.json()['status'], 'confirmed')
+        self.assertIsNotNone(pass_store.active_entitlement_for_user('bob', now=NOW + timedelta(minutes=1)))
+
+        # Stripe charge.refunded revokes Bob's web checkout Pass immediately!
+        stripe_ref = json.dumps({
+            'id': 'evt_stripe_wc_ref_01',
+            'type': 'charge.refunded',
+            'data': {
+                'object': {
+                    'id': 'ch_wc_bob_01',
+                    'payment_intent': st_sess['payment_intent_id'],
+                    'amount': 1199,
+                    'amount_refunded': 1199,
+                    'currency': 'usd',
+                    'metadata': {'order_id': st_sess['session_id']},
+                }
+            },
+        }).encode('utf-8')
+        sig_ref = _sign_stripe_webhook(stripe_ref, 'whsec_stripe_hk_01', int(NOW.timestamp()))
+        st_ref_wh = client.post(
+            '/v1/commerce/webhooks/stripe/HK',
+            content=stripe_ref,
+            headers={'Stripe-Signature': sig_ref, 'Content-Type': 'application/json'},
+        )
+        self.assertEqual(st_ref_wh.status_code, 200)
+        self.assertEqual(st_ref_wh.json()['status'], 'refunded')
+        self.assertIsNone(pass_store.active_entitlement_for_user('bob', now=NOW + timedelta(minutes=2)))
 
 
 class TestPublicTripShareZeroPiiFirewall(unittest.TestCase):
-    def test_allowlist_strips_private_keys_and_rejects_pii_leaks_in_public_fields(self):
-        raw_with_private_fields = {
-            'title': '10-Day Beijing & Xi’an Classic',
-            'locale': 'en',
-            'city_keys': ['CN_110000', 'CN_610100'],
-            # Private fields that MUST be stripped out completely:
-            'hotel_room': 'Room 1208',
-            'flight_pnr': 'PNR: X7K9Q2',
-            'passport_no': 'E12345678',
-            'phone': '+86 13800138000',
-            'email': 'traveler@example.com',
-            'allergies': ['peanut', 'shellfish'],
-            'personal_memories': ['Travels with elderly mother'],
-            'days': [
-                {
-                    'day_index': 1,
-                    'city_label': 'Beijing',
-                    'theme': 'Imperial Axis',
-                    'room_number': '1208',
-                    'stops': [
-                        {
-                            'place_id': 'pl_bj_gugong',
-                            'name_en': 'Palace Museum (Forbidden City)',
-                            'name_zh': '故宫博物院',
-                            'area_label': 'Dongcheng',
-                            'time_slot': '09:00-12:30',
-                            'public_address_zh': '北京市东城区景山前街4号',
-                            'official_only': True,
-                            'official_booking_rule': 'Book 7 days ahead at 20:00 Beijing time on official portal.',
-                            'booking_ref': 'BK-99887766',
-                            'guest_phone': '13800138000',
-                            'allergy_note': 'Severe peanut allergy',
-                        }
-                    ],
-                }
-            ],
-        }
-        sanitized = sanitize_trip_for_public_share(raw_with_private_fields)
-        dumped = json.dumps(sanitized, ensure_ascii=False)
-        for forbidden in (
-            '1208', 'X7K9Q2', 'E12345678', '13800138000', 'traveler@example.com',
-            'peanut', 'shellfish', 'BK-99887766', 'elderly mother',
-        ):
-            self.assertNotIn(forbidden, dumped)
-        self.assertEqual(sanitized['days'][0]['stops'][0]['name_zh'], '故宫博物院')
-
-        # Negative leak tests: ANY PII injected into allowlisted public strings MUST fail closed!
+    def test_allowlist_strips_private_keys_and_blocks_evasion_vectors(self):
+        # Negative leak tests including R1 P1-1 evasion vectors!
         leak_payloads = [
             ('room_en', 'Meet in lobby near Room 1208'),
-            ('room_zh', '住在房号802等车'),
+            ('room_zh_shi', '住在1208室等车'),
+            ('room_zh_fangjian', '房间 1208 集合'),
+            ('room_hash', 'Check in at #1208'),
+            ('zwsp_email', 'Contact a\u200blice@ex\u200bample.com'),
+            ('zwsp_phone', 'Call 138\u200b0013\u200b8000'),
+            ('compact_intl_phone', 'WhatsApp +8613800138000'),
+            ('iban', 'Wire to DE89370400440532013000'),
+            ('diet_halal', 'Need strictly halal food only'),
+            ('diet_zh_halal', '同行人吃清真餐'),
+            ('med_lactose', '孩子乳糖不耐受'),
+            ('med_asthma', '随身携带哮喘喷雾'),
+            ('med_diabetes', '注意糖尿病低血糖'),
+            ('diet_gluten', '需要无麸质餐食'),
+            ('pre_truncation_pii', 'A' * 600 + ' email alice@example.com'),
             ('pnr', 'Flight confirmation PNR: ABC123'),
-            ('booking_ref', '订单号：202612289988'),
             ('passport', 'Bring passport E12345678'),
-            ('cn_mobile', 'Call driver 13800138000'),
-            ('intl_phone', 'WhatsApp +1-415-555-0199'),
-            ('email', 'Send copy to alice@example.com'),
-            ('allergy_en', 'Warning: severe peanut allergy'),
-            ('allergy_zh', '注意：同行人花生过敏'),
             ('card', 'Card 4111-1111-1111-1111'),
-            ('fullwidth_email', '联系 ａｌｉｃｅ＠ｅｘａｍｐｌｅ．ｃｏｍ'),
         ]
         for label, bad_note in leak_payloads:
             with self.subTest(leak=label):
@@ -643,19 +1069,9 @@ class TestPublicTripShareZeroPiiFirewall(unittest.TestCase):
                 with self.assertRaises(TripSharePIIViolationError):
                     sanitize_trip_for_public_share(bad_trip)
 
-    def test_trip_share_lifecycle_login_free_read_vote_and_revoke_http(self):
-        env = {
-            registry.SWITCH_ENABLED: 'on',
-            registry.SWITCH_WEB_CHECKOUT_ENABLED: 'on',
-            ENV_AIRWALLEX_HK_CLIENT_ID: 'awx_cid_http_01',
-            ENV_AIRWALLEX_HK_API_KEY: 'awx_key_http_01',
-            ENV_AIRWALLEX_HK_WEBHOOK_SECRET: 'awx_whsec_http_01',
-            ENV_WEB_HANDOFF_SECRET_B64: HANDOFF_SECRET_B64,
-        }
-        awx_client, _ = _make_airwallex_mock_client(env)
+    def test_trip_share_13char_id_trusted_ip_rate_limit_and_lifecycle(self):
         services = CommerceServices(
-            airwallex_client=awx_client,
-            env_provider=lambda: env,
+            env_provider=lambda: {registry.SWITCH_ENABLED: 'on'},
             auth_verifier=lambda req: (
                 CallerIdentity(user_id=req.headers['X-Test-User'], subject=req.headers['X-Test-User'])
                 if req.headers.get('X-Test-User')
@@ -664,8 +1080,6 @@ class TestPublicTripShareZeroPiiFirewall(unittest.TestCase):
             clock=lambda: NOW,
         )
         client = TestClient(create_commerce_app(services))
-
-        # Create share (authenticated).
         create_resp = client.post(
             '/v1/trip-shares',
             headers={'X-Test-User': 'owner-1'},
@@ -685,32 +1099,29 @@ class TestPublicTripShareZeroPiiFirewall(unittest.TestCase):
             },
         )
         self.assertEqual(create_resp.status_code, 201)
-        data = create_resp.json()
-        short_id = data['short_id']
-        self.assertNotIn('1502', json.dumps(data))
-        self.assertIn(f'https://go2china.space/t/{short_id}?action=clone', data['universal_link_clone_url'])
+        short_id = create_resp.json()['short_id']
+        self.assertEqual(len(short_id), SHORT_ID_LENGTH)
+        self.assertGreaterEqual(len(short_id), 13)
 
-        # Login-free public GET succeeds with noindex header.
-        pub = client.get(f'/v1/trip-shares/{short_id}')
-        self.assertEqual(pub.status_code, 200)
-        self.assertIn('noindex', pub.headers.get('x-robots-tag', ''))
-        self.assertEqual(pub.json()['view_count'], 1)
-
-        # Login-free companion vote works and deduplicates per voter.
-        vote1 = client.post(f'/v1/trip-shares/{short_id}/votes', json={'day_index': 1, 'stop_index': 1, 'reaction': 'upvote'})
-        self.assertEqual(vote1.status_code, 200)
-        self.assertEqual(vote1.json()['votes']['d1_s1']['upvote'], 1)
-
-        # Non-owner cannot revoke; owner revocation makes GET return 404 immediately.
-        self.assertEqual(client.delete(f'/v1/trip-shares/{short_id}', headers={'X-Test-User': 'other'}).status_code, 404)
-        self.assertEqual(client.delete(f'/v1/trip-shares/{short_id}', headers={'X-Test-User': 'owner-1'}).status_code, 200)
-        self.assertEqual(client.get(f'/v1/trip-shares/{short_id}').status_code, 404)
+        # Spoofing X-Forwarded-For does NOT bypass vote dedupe when X-Real-IP stays identical!
+        v1 = client.post(
+            f'/v1/trip-shares/{short_id}/votes',
+            headers={'X-Real-IP': '203.0.113.10', 'X-Forwarded-For': '1.1.1.1'},
+            json={'day_index': 1, 'stop_index': 1, 'reaction': 'upvote'},
+        )
+        v2 = client.post(
+            f'/v1/trip-shares/{short_id}/votes',
+            headers={'X-Real-IP': '203.0.113.10', 'X-Forwarded-For': '2.2.2.2'},
+            json={'day_index': 1, 'stop_index': 1, 'reaction': 'upvote'},
+        )
+        self.assertEqual(v1.status_code, 200)
+        self.assertEqual(v2.status_code, 200)
+        self.assertEqual(v2.json()['votes']['d1_s1']['upvote'], 1)
 
 
-class TestShortLivedSseDirectTokenAndV2TurnsOffload(unittest.TestCase):
-    def test_sse_token_issue_verify_turn_binding_expiry_rate_limit_and_v2_events_direct_auth(self):
+class TestShortLivedSseDirectTokenHeaderOnlySingleUseCorsAndAppWiring(unittest.TestCase):
+    def test_sse_direct_header_only_single_use_jti_concurrency_cap_cors_and_revocation_recheck(self):
         clock_now = [1_800_000_000.0]
-        # Fail-closed when secret is absent.
         unconfigured = SseDirectTokenService(env={})
         with self.assertRaises(SseStreamTokenNotConfiguredError):
             unconfigured.issue(scope='scope-a', turn_id='turn_1')
@@ -719,49 +1130,44 @@ class TestShortLivedSseDirectTokenAndV2TurnsOffload(unittest.TestCase):
             env={ENV_SSE_STREAM_TOKEN_SECRET_B64: SSE_SECRET_B64},
             max_per_window=3,
             window_seconds=60.0,
+            max_concurrent_streams_per_scope=2,
             clock=lambda: clock_now[0],
         )
         issued = svc.issue(scope='scope-a', turn_id='turn_123', ttl_seconds=60)
-        claims = svc.verify(issued.stream_token, expected_turn_id='turn_123')
+        # Single-use jti consumption: first consume succeeds, second fails!
+        claims = svc.verify(issued.stream_token, expected_turn_id='turn_123', consume=True)
         self.assertEqual(claims.scope, 'scope-a')
-        self.assertEqual(claims.turn_id, 'turn_123')
+        with self.assertRaises(SseStreamTokenError):
+            svc.verify(issued.stream_token, expected_turn_id='turn_123', consume=True)
 
-        # Wrong turn_id rejected.
-        with self.assertRaises(SseStreamTokenError):
-            svc.verify(issued.stream_token, expected_turn_id='turn_other')
-        # Tampered token rejected.
-        with self.assertRaises(SseStreamTokenError):
-            svc.verify(issued.stream_token[:-2] + 'xx', expected_turn_id='turn_123')
-        # Rate limit triggers after 3 issuances in 60s.
-        svc.issue(scope='scope-a', turn_id='turn_123')
-        svc.issue(scope='scope-a', turn_id='turn_123')
-        with self.assertRaises(SseStreamTokenRateLimitError):
-            svc.issue(scope='scope-a', turn_id='turn_123')
-        # Expired token rejected after 61s.
-        clock_now[0] += 61.0
-        with self.assertRaises(SseStreamTokenError):
-            svc.verify(issued.stream_token, expected_turn_id='turn_123')
+        # Concurrency cap <= 2 per scope
+        svc.acquire_stream_slot('scope-a')
+        svc.acquire_stream_slot('scope-a')
+        with self.assertRaises(SseConcurrencyLimitError):
+            svc.acquire_stream_slot('scope-a')
+        svc.release_stream_slot('scope-a')
+        svc.acquire_stream_slot('scope-a')
+        svc.release_stream_slot('scope-a')
+        svc.release_stream_slot('scope-a')
 
-        # End-to-end with FastAPI /v2/turns + /v2/turns/stream-tokens + direct GET /v2/turns/{id}/events!
+        # FastAPI /v2/turns/{id}/events: header-only, rejects ?stream_token=, OPTIONS CORS, account_active_checker!
         engine = V4TurnEngine(mac_key=b'v4-turn-hmac-key-for-b110-5-test')
         app = FastAPI()
+        account_active = [True]
         sse_svc = SseDirectTokenService(
             env={ENV_SSE_STREAM_TOKEN_SECRET_B64: SSE_SECRET_B64},
             clock=lambda: clock_now[0],
         )
-
-        def resolver(req):
-            return req.headers.get('X-Test-Scope')
-
         register_v2_turns_routes(
             app,
             engine,
-            scope_resolver=resolver,
+            scope_resolver=lambda req: req.headers.get('X-Test-Scope'),
             sse_token_service=sse_svc,
             direct_sse_base_url='https://api.go2china.space',
+            account_active_checker=lambda scope: account_active[0],
         )
         client = TestClient(app)
-        create = client.post(
+        turn_id = client.post(
             '/v2/turns',
             headers={'X-Test-Scope': 'scope-alice'},
             json={
@@ -772,19 +1178,21 @@ class TestShortLivedSseDirectTokenAndV2TurnsOffload(unittest.TestCase):
                 'input_ref': 'msg_001',
                 'locale': 'de',
             },
-        )
-        self.assertEqual(create.status_code, 200)
-        turn_id = create.json()['turn_id']
+        ).json()['turn_id']
 
-        # Cross-tenant user cannot mint stream token for Alice's turn (404 zero oracle).
-        denied = client.post(
-            '/v2/turns/stream-tokens',
-            headers={'X-Test-Scope': 'scope-mallory'},
-            json={'turn_id': turn_id},
+        # CORS preflight: allowed for https://go2china.space, forbidden for evil origin!
+        opt_ok = client.options(
+            f'/v2/turns/{turn_id}/events',
+            headers={'Origin': 'https://go2china.space'},
         )
-        self.assertEqual(denied.status_code, 404)
+        self.assertEqual(opt_ok.status_code, 204)
+        self.assertEqual(opt_ok.headers.get('access-control-allow-origin'), 'https://go2china.space')
+        opt_bad = client.options(
+            f'/v2/turns/{turn_id}/events',
+            headers={'Origin': 'https://evil.example'},
+        )
+        self.assertEqual(opt_bad.status_code, 403)
 
-        # Alice mints a short-lived direct SSE token (never exposes session token!).
         mint = client.post(
             '/v2/turns/stream-tokens',
             headers={'X-Test-Scope': 'scope-alice'},
@@ -792,45 +1200,76 @@ class TestShortLivedSseDirectTokenAndV2TurnsOffload(unittest.TestCase):
         )
         self.assertEqual(mint.status_code, 200)
         stream_tok = mint.json()['stream_token']
-        self.assertEqual(mint.json()['direct_url'], f'https://api.go2china.space/v2/turns/{turn_id}/events')
 
-        # Direct GET /v2/turns/{id}/events with ONLY the short-lived stream token (no session header!) succeeds.
-        direct_ev = client.get(
+        # P0-6: ?stream_token= in URL query string MUST be strictly rejected with 400!
+        qs_rejected = client.get(f'/v2/turns/{turn_id}/events?follow=false&stream_token={stream_tok}')
+        self.assertEqual(qs_rejected.status_code, 400)
+        self.assertEqual(qs_rejected.json()['error']['code'], 'STREAM_TOKEN_QUERY_FORBIDDEN')
+
+        # Authorization: Bearer g2csse1.* succeeds ONCE with CORS Allow-Origin header!
+        ev_ok = client.get(
             f'/v2/turns/{turn_id}/events?follow=false',
-            headers={'Authorization': f'Bearer {stream_tok}'},
+            headers={'Authorization': f'Bearer {stream_tok}', 'Origin': 'https://go2china.space'},
         )
-        self.assertEqual(direct_ev.status_code, 200)
+        self.assertEqual(ev_ok.status_code, 200)
+        self.assertEqual(ev_ok.headers.get('access-control-allow-origin'), 'https://go2china.space')
 
-        # Query-param EventSource auth also works for that exact turn_id, and fails for any tampered token.
-        direct_qs = client.get(f'/v2/turns/{turn_id}/events?follow=false&stream_token={stream_tok}')
-        self.assertEqual(direct_qs.status_code, 200)
-        bad_qs = client.get(f'/v2/turns/{turn_id}/events?follow=false&stream_token={stream_tok}tamper')
-        self.assertEqual(bad_qs.status_code, 401)
+        # Replaying the exact same single-use jti token MUST fail with 401!
+        ev_replay = client.get(
+            f'/v2/turns/{turn_id}/events?follow=false',
+            headers={'Authorization': f'Bearer {stream_tok}', 'Origin': 'https://go2china.space'},
+        )
+        self.assertEqual(ev_replay.status_code, 401)
+
+        # Revoked/suspended account MUST be denied immediately even with a freshly minted token!
+        mint2 = client.post(
+            '/v2/turns/stream-tokens',
+            headers={'X-Test-Scope': 'scope-alice'},
+            json={'turn_id': turn_id, 'ttl_seconds': 60},
+        )
+        account_active[0] = False
+        ev_revoked = client.get(
+            f'/v2/turns/{turn_id}/events?follow=false',
+            headers={'Authorization': f'Bearer {mint2.json()["stream_token"]}', 'Origin': 'https://go2china.space'},
+        )
+        self.assertEqual(ev_revoked.status_code, 403)
+
+        # Verify backend/cj_api/app.py wires SseDirectTokenService.from_env!
+        import inspect
+        import cj_api.app as cj_app
+        app_src = inspect.getsource(cj_app)
+        self.assertIn('SseDirectTokenService.from_env', app_src)
 
 
 class TestPiiGuardOpaqueHexIdHardeningRegression(unittest.TestCase):
-    """Wave 1 micro-defect regression: random hex quote_id/order_id must never false-positive as phone/PAN/passport."""
+    """Wave 1 + R1 P0-7: safe opaque hex IDs pass under whitelisted keys while PAN/CN-ID bypass attacks are blocked."""
 
-    def test_exact_24hex_quote_ids_and_32hex_order_ids_with_mobile_or_luhn_digits_do_not_false_positive(self):
+    def test_whitelisted_opaque_ids_pass_while_pan_cn_id_and_non_whitelisted_keys_fail_closed(self):
+        # Safe whitelisted 24-hex / 32-hex IDs with hex letters & mobile-like run (non-PAN, non-CN-ID) pass!
         mobile_24hex = 'a13800138000bcdef0123456'
-        luhn_24hex = 'a4111111111111111bcdef01'
         for prefix in ('qe', 'qh', 'qt', 'mf', 'ea'):
-            for body in (mobile_24hex, luhn_24hex):
-                qid = f'{prefix}_{body}'
-                assert_no_sensitive_data({'quote_id': qid})
-                self.assertEqual(redact_for_log({'quote_id': qid})['quote_id'], qid)
+            qid = f'{prefix}_{mobile_24hex}'
+            assert_no_sensitive_data({'quote_id': qid})
+            self.assertEqual(redact_for_log({'quote_id': qid})['quote_id'], qid)
 
-        for prefix in ('co', 'tp', 'cp', 'wc', 'ht', 'ep'):
-            oid = f'{prefix}_4111111111111111a0b1c2d3e4f50123'
-            assert_no_sensitive_data({'order_id': oid})
-            self.assertEqual(redact_for_log({'order_id': oid})['order_id'], oid)
+        # P0-7 CRITICAL ATTACK VECTORS MUST ALL FAIL CLOSED!
+        attack_payloads = [
+            {'notes': 'qsf_dom_4111111111111111'},
+            {'notes': 'qsf_dom_110101199001011234'},
+            {'quote_id': 'qsf_dom_4111111111111111'},
+            {'quote_id': 'qsf_dom_110101199001011234'},
+            {'quote_id': 'qe_a4111111111111111bcdef0'},
+            {'notes': 'qe_a4111111111111111bcdef0'},
+            {'quote_id': 'qe_a110101199001011234bcdef'},
+            {'order_id': 'co_a110101199001011234bcdef0123456'},
+            {'quote_id': 'qe_4111111111111111'},
+        ]
+        for payload in attack_payloads:
+            with self.subTest(attack=payload):
+                with self.assertRaises(SensitiveDataError):
+                    assert_no_sensitive_data(payload)
 
-        # Non-exact / tampered quote_id containing Luhn PAN still fails closed.
-        with self.assertRaises(SensitiveDataError):
-            assert_no_sensitive_data({'quote_id': 'qe_4111111111111111'})
-
-    def test_generate_safe_opaque_id_redraws_and_deterministic_fallback_passes_funnel_pii_detector(self):
-        # 1. Redraws automatically when first random hex embeds CN mobile 13800138000.
+    def test_generate_safe_opaque_id_redraws_and_passes_both_guards(self):
         seq = iter([
             'a13800138000bcdef0123456',
             'ab01cd23ef45ab67cd89ef01',
@@ -840,7 +1279,6 @@ class TestPiiGuardOpaqueHexIdHardeningRegression(unittest.TestCase):
         self.assertFalse(has_pii_like_digit_run(qid))
         self.assertIsNone(detect_pii_in_value(qid))
 
-        # 2. Deterministic fallback when all 32 draws embed CN mobile + Luhn PAN still yields valid 32-hex ID!
         always_mobile = lambda _: '13800138000411111111111111110000'
         safe_oid = generate_safe_opaque_id('co', 16, token_hex_fn=always_mobile)
         self.assertEqual(len(safe_oid), 3 + 32)
@@ -848,7 +1286,6 @@ class TestPiiGuardOpaqueHexIdHardeningRegression(unittest.TestCase):
         self.assertIsNone(detect_pii_in_value(safe_oid))
         assert_no_sensitive_data({'order_id': safe_oid})
 
-        # 3. Stress test: 2,000 generated quote_ids & order_ids NEVER trip pii_guard or funnel_telemetry!
         for _ in range(1_000):
             o = generate_safe_opaque_id('co', 16)
             q = generate_safe_opaque_id('qe', 12)

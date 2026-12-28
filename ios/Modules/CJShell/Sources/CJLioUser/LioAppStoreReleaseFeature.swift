@@ -17,7 +17,10 @@ public enum LioAppStoreReleaseFeature {
 
     public static func isAppStoreRelease(info: [String: Any]? = Bundle.main.infoDictionary) -> Bool {
         if let flag = info?[infoKey] as? Bool { return flag }
-        if let text = info?[infoKey] as? String { return text == "YES" || text.lowercased() == "true" }
+        if let text = info?[infoKey] as? String {
+            let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+            return trimmed == "yes" || trimmed == "true" || trimmed == "1"
+        }
         return false
     }
 
@@ -36,12 +39,19 @@ public enum LioAppStoreReleaseFeature {
         !isAppStoreRelease(info: info)
     }
 
-    /// Shows the live StoreKit 2 Trip Pass store (ADR-0006 2026-12-28 revision) unless explicitly disabled.
+    /// Shows the live StoreKit 2 Trip Pass store (ADR-0006 2026-12-28 revision).
+    /// Fail-closed in App Store Release unless explicitly opted in via `G2CTripPassStoreEnabled`
+    /// (prevents Apple 2.1(b) rejection before App Store Connect SKUs are approved & ready).
     public static func showsTripPassStore(info: [String: Any]? = Bundle.main.infoDictionary) -> Bool {
-        if let raw = info?["G2CTripPassStoreEnabled"] as? String {
-            return raw == "YES" || raw.lowercased() == "true"
+        if let flag = info?["G2CTripPassStoreEnabled"] as? Bool {
+            return flag
         }
-        return true
+        if let raw = info?["G2CTripPassStoreEnabled"] as? String {
+            let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+            if trimmed == "yes" || trimmed == "true" || trimmed == "1" { return true }
+            if trimmed == "no" || trimmed == "false" || trimmed == "0" { return false }
+        }
+        return !isAppStoreRelease(info: info)
     }
 
     /// Hides the empty eSIM toolkit card in App Store Release unless live carrier plans are active.

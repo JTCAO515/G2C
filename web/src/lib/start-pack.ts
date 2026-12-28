@@ -1,5 +1,5 @@
 // Canonical ADR-0006 Trip Pass matrix & ADR-0018 China Ready Starter Pack ($34.99) catalog.
-// Pure static TypeScript data — zero network calls, zero hardcoded payment secrets.
+// Pure static TypeScript data — SKU IDs, names, prices & perks aligned 1:1 with backend/cj_api/commerce/trip_pass.py.
 
 export interface Adr0018SplitItem {
   code: string;
@@ -39,8 +39,8 @@ export const CHINA_READY_STARTER_PACK = Object.freeze({
   esimCompatibilityRequired: true,
   splitItems: Object.freeze<Adr0018SplitItem[]>([
     {
-      code: 'esim_15d_10gb',
-      label: '15-Day 10GB Mainland China Roaming eSIM',
+      code: 'esim_15d_10gb_hk_sg',
+      label: '15-Day 10GB Mainland China Roaming eSIM (HK/SG Exit)',
       priceUsd: '19.99',
       amountMinor: 1999,
       category: 'physical_connectivity',
@@ -48,7 +48,7 @@ export const CHINA_READY_STARTER_PACK = Object.freeze({
       morNote: 'Fulfilled as a separate physical/connectivity line item under HK entity; strictly segregated from digital Pass ledger (ADR-0018).',
     },
     {
-      code: 'explorer14d_bundle',
+      code: 'pass_explorer_14d',
       label: '14-Day Go2China Explorer Trip Pass (Non-Renewing)',
       priceUsd: '15.00',
       amountMinor: 1500,
@@ -61,7 +61,7 @@ export const CHINA_READY_STARTER_PACK = Object.freeze({
 
 export const TRIP_PASS_MATRIX: readonly TripPassOffer[] = Object.freeze([
   {
-    skuId: 'sprint7d',
+    skuId: 'pass_sprint_7d',
     appleProductId: 'space.go2china.app.pass.sprint7d',
     name: '7-Day Sprint Pass',
     durationLabel: '7 days',
@@ -75,7 +75,7 @@ export const TRIP_PASS_MATRIX: readonly TripPassOffer[] = Object.freeze([
     transferCouponUsd: 8,
   },
   {
-    skuId: 'explorer14d',
+    skuId: 'pass_explorer_14d',
     appleProductId: 'space.go2china.app.pass.explorer14d',
     name: '14-Day Explorer Pass',
     durationLabel: '14 days',
@@ -90,9 +90,9 @@ export const TRIP_PASS_MATRIX: readonly TripPassOffer[] = Object.freeze([
     transferCouponUsd: 8,
   },
   {
-    skuId: 'explorer30d',
+    skuId: 'pass_explorer_30d',
     appleProductId: 'space.go2china.app.pass.explorer30d',
-    name: '30-Day Deep Pass',
+    name: '30-Day Explorer Pass',
     durationLabel: '30 days',
     priceUsd: '29.99',
     amountMinor: 2999,
@@ -104,37 +104,37 @@ export const TRIP_PASS_MATRIX: readonly TripPassOffer[] = Object.freeze([
     transferCouponUsd: 8,
   },
   {
-    skuId: 'duo14d',
+    skuId: 'pass_duo_14d',
     appleProductId: 'space.go2china.app.pass.duo14d',
-    name: '14-Day Duo Pass (2 Travelers)',
+    name: 'Duo 14-Day Pass',
     durationLabel: '14 days · 2 seats',
     priceUsd: '34.99',
     amountMinor: 3499,
     billingModel: 'One-time Pass (no auto-renewal)',
     seats: 2,
-    summary: 'Shared couple or friends pass with two $5 eSIM coupons plus one $8 airport transfer coupon.',
+    summary: 'Shared couple or friends pass (2-seat companion binding) with two $5 eSIM coupons plus one $8 airport pickup coupon.',
     esimCouponUsd: 5,
     esimCouponCount: 2,
     transferCouponUsd: 8,
   },
   {
-    skuId: 'guardian14d',
+    skuId: 'pass_guardian_14d',
     appleProductId: 'space.go2china.app.pass.guardian14d',
-    name: '14-Day Guardian Pass',
+    name: 'Guardian VIP Pass',
     durationLabel: '14 days · Priority',
     priceUsd: '49.99',
     amountMinor: 4999,
     billingModel: 'One-time Pass (no auto-renewal)',
     seats: 1,
-    summary: 'Full Explorer Pass plus 3 human bilingual concierge calls (restaurant bookings, hotel or lost-item calls).',
+    summary: 'Full Explorer Pass plus 5× 24/7 bilingual human remote support (hotel check-in, restaurant, rail & lost-item assistance).',
     esimCouponUsd: 5,
     esimCouponCount: 1,
     transferCouponUsd: 8,
   },
   {
-    skuId: 'business_annual',
+    skuId: 'pass_business_annual',
     appleProductId: 'space.go2china.app.pass.business_annual',
-    name: 'Business Annual Pass',
+    name: 'China Business Annual',
     durationLabel: '365 days',
     priceUsd: '59.99',
     amountMinor: 5999,
