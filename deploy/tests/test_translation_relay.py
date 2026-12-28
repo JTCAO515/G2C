@@ -920,3 +920,31 @@ def test_intentionally_disabled_translation_returns_403_through_public_api(monke
                     response = _post(client, payload)
                     assert response.status_code == 403
                     assert response.json() == dict(version=VERSION, error='not_enabled')
+
+
+def test_tts_relay_allows_aigc_metadata_headroom_and_still_caps_oversized_audio():
+    import json
+    from cj_api.translation import MAX_TTS_STAMPED_WAV, MAX_TTS_WAV
+
+    # P2-1: A boundary WAV right at MAX_TTS_WAV (2,500,000 B) + ~652 B LIST/INFO metadata must pass 200;
+    # anything strictly above MAX_TTS_STAMPED_WAV must still fail closed with 502.
+    stamped_size = MAX_TTS_WAV + 700
+    assert stamped_size <= MAX_TTS_STAMPED_WAV
+    payloads = [b'R' * stamped_size, b'R' * (MAX_TTS_STAMPED_WAV + 1)]
+    index = {'i': 0}
+
+    def fake_send(token, raw, *, tts=False, layout=False):
+        assert tts is True
+        blob = payloads[index['i']]
+        index['i'] += 1
+        return 200, {'version': TTS_VERSION, 'audio': b64encode(blob).decode('ascii')}
+
+    app = FastAPI()
+    register_translation_route(app, send=fake_send)
+    with TestClient(app) as client:
+        req = json.dumps({'version': TTS_VERSION, 'request_id': str(uuid4()), 'language': 'zh', 'text': '你好'})
+        headers = {'Authorization': 'Bearer internal-fixture', 'Content-Type': 'application/json'}
+        ok = client.post(TTS_ROUTE, content=req, headers=headers)
+        assert ok.status_code == 200 and len(ok.content) == stamped_size
+        too_big = client.post(TTS_ROUTE, content=req, headers=headers)
+        assert too_big.status_code == 502 and too_big.json() == {'version': TTS_VERSION, 'error': 'provider_unavailable'}

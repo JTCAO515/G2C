@@ -75,5 +75,17 @@ struct LioShareRendererTests {
         let source = try #require(CGImageSourceCreateWithData(restamped as CFData, nil))
         let decoded = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
         #expect(decoded.width == 64 && decoded.height == 64)
+
+        // P2-2: Non-ASCII contentID is escaped to strict 7-bit ASCII / ISO-8859-1 in PNG tEXt and round-trips losslessly.
+        let unicodeID = "北京行程-2026-🏮"
+        let unicodePNG = try #require(LioShareRenderer.pngData(from: image, contentID: unicodeID))
+        let unicodeChunks = LioSharePNGMetadata.parseMetadataChunks(from: unicodePNG)
+        let unicodeValid = unicodeChunks.allSatisfy { $0.crcValid }
+        #expect(unicodeValid)
+        let unicodeAIGC = try #require(unicodeChunks.first { $0.type == "tEXt" && $0.keyword == "AIGC" }?.value)
+        let allASCII = unicodeAIGC.unicodeScalars.allSatisfy { $0.value >= 0x20 && $0.value <= 0x7E }
+        #expect(allASCII, "PNG tEXt AIGC payload must stay strictly ISO-8859-1 / ASCII")
+        let unicodeJSON = try #require(JSONSerialization.jsonObject(with: Data(unicodeAIGC.utf8)) as? [String: Any])
+        #expect(unicodeJSON["ProduceID"] as? String == unicodeID)
     }
 }

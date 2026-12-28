@@ -626,6 +626,74 @@ class R01ReleaseIntegrityTests(unittest.TestCase):
             self.assertEqual(upload_res['ipa_sha256'], expected_ipa_sha)
             self.assertEqual(upload_res['uploaded_ipa_sha256'], expected_ipa_sha)
 
+    def test_export_and_upload_fail_closed_when_archive_verification_missing_or_invalid(self):
+        """P1-4: export and upload must refuse to run if archive-verification.json or its SHA-256 is missing."""
+        release = self.manifest['release']
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            work = tmp_path / 'work'
+            archive_path = work / 'Go2China.xcarchive'
+            app_bin = archive_path / 'Products/Applications/CJProbeApp.app/CJProbeApp'
+            app_bin.parent.mkdir(parents=True)
+            app_bin.write_bytes(b'app-binary')
+            record = build_app.Record(tmp_path / 'record')
+            record.save('state.json', {
+                'sha': 'c' * 40,
+                'work': str(work),
+                'archive': str(archive_path),
+                'rehearsal': False,
+                'release': release,
+                'flags': {},
+            })
+
+            # Missing archive-verification.json -> export and upload both refuse without calling xcodebuild.
+            with mock.patch.object(build_app.subprocess, 'run') as run_mock:
+                with self.assertRaises(build_app.ReleaseError):
+                    build_app.export('export', record)
+                with self.assertRaises(build_app.ReleaseError):
+                    build_app.export('upload', record)
+                run_mock.assert_not_called()
+
+            # Invalid archive_app_sha256 -> export and upload both refuse without calling xcodebuild.
+            record.save('archive-verification.json', {'archive_app_sha256': 'not-a-sha256'})
+            with mock.patch.object(build_app.subprocess, 'run') as run_mock:
+                with self.assertRaises(build_app.ReleaseError):
+                    build_app.export('export', record)
+                with self.assertRaises(build_app.ReleaseError):
+                    build_app.export('upload', record)
+                run_mock.assert_not_called()
+
+    def test_cli_channel_appstore_routes_check_app_simulator_and_export_options(self):
+        """P2-4: main() CLI exposes --channel appstore for check-app, simulator, archive, and export options."""
+        self.assertIs(build_app.export_options('export', channel='beta')['testFlightInternalTestingOnly'], True)
+        self.assertIs(build_app.export_options('export', channel='appstore')['testFlightInternalTestingOnly'], False)
+        sim_cmd = build_app.appstore_simulator_command(self.manifest, Path('dd'))
+        self.assertEqual(sim_cmd[sim_cmd.index('-scheme') + 1], 'G2CAppStore')
+        self.assertEqual(sim_cmd[sim_cmd.index('-configuration') + 1], 'AppStore')
+        self.assertIn('G2C_COMMERCE_PREVIEW_MODE_ENABLED=NO', sim_cmd)
+        self.assertIn('G2C_CHAT_REVIEW_CONSENT_ENABLED=NO', sim_cmd)
+        self.assertIn('G2C_COMMERCE_ESIM_ENABLED=NO', sim_cmd)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            app = Path(tmp) / 'CJProbeApp.app'
+            app.mkdir()
+            info = {
+                'CFBundleIdentifier': build_app.BUNDLE_ID,
+                'CFBundleShortVersionString': '1.0.0',
+                'CFBundleVersion': '1',
+                'CFBundleDisplayName': 'Go2China',
+                'CFBundleExecutable': 'CJProbeApp',
+                'G2CAppStoreRelease': True,
+                'G2CDemoBeta': False,
+                'G2CStorefrontPolicy': 'overseas_excluding_mainland_china',
+                'UIDeviceFamily': [1],
+                **{k: 'usage' for k in build_app.REQUIRED_USAGE_KEYS},
+                **build_app.appstore_expected_flags(self.manifest),
+            }
+            (app / 'Info.plist').write_bytes(plistlib.dumps(info))
+            (app / 'CJProbeApp').write_bytes(b'\0' + build_app.APPSTORE_API + b'\0')
+            self.assertEqual(build_app.main(['check-app', str(app), '--channel', 'appstore']), 0)
+
 
 if __name__ == '__main__':
     unittest.main()

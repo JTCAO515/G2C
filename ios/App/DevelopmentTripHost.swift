@@ -1067,11 +1067,12 @@ private var developmentHostEnvironment: [String: String] {
             catch { return false }
         })
         #endif
-        let betaRead = configuration.endpoint.host == "api-beta.go2china.space"
-        let runReads = try NoRedirectTransport(requestTimeout: betaRead ? 30 : 15, resourceTimeout: 150)
+        let remoteRead = configuration.endpoint.host == "api-beta.go2china.space"
+            || configuration.endpoint.host == "api.go2china.space"
+        let runReads = try NoRedirectTransport(requestTimeout: remoteRead ? 30 : 15, resourceTimeout: 150)
         let client = MessageHTTPClient(recovery: recovery, scope: scope, endpoint: endpoint,
             credentials: credentials, liveReadTransport: transport,readsScopedEditResults:scopedResults,
-            preservedRunReadTransport:betaRead ? runReads:nil)
+            preservedRunReadTransport:remoteRead ? runReads:nil)
         let selectedTravel = try travelProfile.map { try TravelSelectionModel(ids:$0.travel_ids,client:client,lease:lease,isCurrent:{lifetime.current}) }
         let needsForBinding:(@MainActor ()->MessageNeedsSelection?)?
         if needsPlanning {

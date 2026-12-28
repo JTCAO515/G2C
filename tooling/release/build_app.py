@@ -244,9 +244,10 @@ def archive_command(manifest, archive, derived, packages):
             *flag_build_settings(manifest), f'{LAUNCH_SETTING}={launch_image(manifest)}']
 
 
-def export_options(destination):
+def export_options(destination, channel='beta'):
     return {'destination': destination, 'manageAppVersionAndBuildNumber': False, 'method': 'app-store-connect',
-            'signingStyle': 'automatic', 'teamID': TEAM, 'testFlightInternalTestingOnly': True}
+            'signingStyle': 'automatic', 'teamID': TEAM,
+            'testFlightInternalTestingOnly': channel != 'appstore'}
 
 
 def out(*argv, cwd=None):
@@ -279,7 +280,8 @@ def source_ci_passed(sha):
     return {'sha': sha, 'run': ci[0]['html_url'], 'jobs': [(j['name'], j['conclusion']) for j in jobs]}
 
 
-def archive(sha, record, work, rehearsal):
+def archive(sha, record, work, rehearsal, channel='beta'):
+    require(channel in ('beta', 'appstore'), f'unsupported channel: {channel!r}')
     require(re.fullmatch(r'[0-9a-f]{40}', sha), 'give the full 40-character source SHA')
     require(not (record.path / 'state.json').exists(), 'this record directory already holds a build')
     record.save('source-ci-pass.json', source_ci_passed(sha))
@@ -287,12 +289,21 @@ def archive(sha, record, work, rehearsal):
     # R01: ALWAYS read app_flags.json from the target commit SHA (and verified checkout), never the
     # operator's potentially dirty or drifted working-tree copy.
     sha_manifest = load_manifest_from_sha(sha, cwd=ROOT)
+    section_key = 'appstore' if channel == 'appstore' else 'release'
+    require(section_key in sha_manifest, f'{MANIFEST_REL} at {sha} missing {section_key!r} section')
+    release_meta = sha_manifest[section_key]
     if work is None:
-        work = (Path(tempfile.gettempdir()) / f"g2c-app-build{sha_manifest['release']['build']}").resolve()
+        prefix = 'g2c-appstore-build' if channel == 'appstore' else 'g2c-app-build'
+        work = (Path(tempfile.gettempdir()) / f"{prefix}{release_meta['build']}").resolve()
     else:
         work = Path(work).resolve()
     source = work / 'source'
-    archive_path = work / f"Go2China{sha_manifest['release']['build']}.xcarchive"
+    archive_name = (
+        f"Go2ChinaAppStore{release_meta['build']}.xcarchive"
+        if channel == 'appstore'
+        else f"Go2China{release_meta['build']}.xcarchive"
+    )
+    archive_path = work / archive_name
     require(not archive_path.exists(), f'{archive_path} already exists')
     work.mkdir(parents=True, exist_ok=True)
     if not source.exists():
@@ -304,18 +315,25 @@ def archive(sha, record, work, rehearsal):
     manifest = load_manifest(checked_out_manifest_path)
     require(manifest == sha_manifest, f'checked-out {MANIFEST_REL} at {sha} differs from git object {sha}:{MANIFEST_REL}')
     manifest_sha256 = file_sha256(checked_out_manifest_path)
-    cmd = archive_command(manifest, archive_path, work / 'Derived', work / 'SourcePackages')
-    state = {'sha': sha, 'work': str(work), 'archive': str(archive_path), 'rehearsal': rehearsal,
-             'release': manifest['release'], 'flags': expected_flags(manifest), 'launch_image': launch_image(manifest),
+    if channel == 'appstore':
+        cmd = appstore_archive_command(manifest, archive_path, work / 'Derived', work / 'SourcePackages')
+        flags_map = appstore_expected_flags(manifest)
+        launch_img = LAUNCH_IMAGE if LAUNCH_FLAG in manifest['appstore']['on'] else ''
+    else:
+        cmd = archive_command(manifest, archive_path, work / 'Derived', work / 'SourcePackages')
+        flags_map = expected_flags(manifest)
+        launch_img = launch_image(manifest)
+    state = {'sha': sha, 'channel': channel, 'work': str(work), 'archive': str(archive_path), 'rehearsal': rehearsal,
+             'release': manifest[section_key], 'flags': flags_map, 'launch_image': launch_img,
              'manifest_source': f'{sha}:{MANIFEST_REL}', 'manifest_sha256': manifest_sha256}
     record.save('archive-command.json', cmd)
     record.save('state.json', state)
     with (record.path / 'archive.log').open('w') as log:
         result = subprocess.run(cmd, cwd=source, stdout=log, stderr=subprocess.STDOUT, timeout=3600)
-    record.save('archive-result.json', {'returncode': result.returncode, 'source': sha})
+    record.save('archive-result.json', {'returncode': result.returncode, 'source': sha, 'channel': channel})
     require(result.returncode == 0, 'archive failed, see archive.log')
-    print(f"ARCHIVE SUCCEEDED Go2China {manifest['release']['marketing_version']} "
-          f"({manifest['release']['build']}) from {sha}" + (' [rehearsal]' if rehearsal else ''))
+    print(f"ARCHIVE SUCCEEDED Go2China {manifest[section_key]['marketing_version']} "
+          f"({manifest[section_key]['build']}) [{channel}] from {sha}" + (' [rehearsal]' if rehearsal else ''))
 
 
 def check_device_family(info):
@@ -402,6 +420,7 @@ def inspect_app(app, flags):
 def verify(kind, record):
     state = record.load('state.json')
     work, release = Path(state['work']), state['release']
+    channel = state.get('channel', 'beta')
     if kind == 'archive':
         app = next((Path(state['archive']) / 'Products/Applications').glob('*.app'))
     else:
@@ -421,7 +440,11 @@ def verify(kind, record):
     sign = subprocess.run(['codesign', '--verify', '--deep', '--strict', '--verbose=2', str(app)],
                           capture_output=True, text=True)
     require(sign.returncode == 0, sign.stderr)
-    info, r = inspect_app(app, state['flags'])
+    if channel == 'appstore':
+        checked_manifest = load_manifest(work / 'source' / MANIFEST_REL)
+        info, r = inspect_appstore_app(app, checked_manifest)
+    else:
+        info, r = inspect_app(app, state['flags'])
     r['launch_image'] = (info.get('UILaunchScreen') or {}).get('UIImageName', '')
     require(r['launch_image'] == state.get('launch_image', ''),
             f"launch screen image is {r['launch_image']!r}, not {state.get('launch_image', '')!r}")
@@ -473,13 +496,16 @@ def verify(kind, record):
     require(len(notes) == 1, f'expected one {Path(NOTES).name} in the App, found {len(notes)}')
     require(notes[0].read_bytes() == (work / 'source' / NOTES).read_bytes(), 'bundled release notes differ from source')
     r['release_notes_sha256'] = hashlib.sha256(notes[0].read_bytes()).hexdigest()
-    try:
-        check_notes(json.loads(notes[0].read_text(encoding='utf-8')), release['build'], release['previous'])
-        r['release_notes'] = 'PASS'
-    except ReleaseError as error:
-        if not state['rehearsal']:
-            raise
-        r['release_notes'] = f'REHEARSAL, not enforced: {error}'
+    if channel == 'appstore':
+        r['release_notes'] = 'APPSTORE_V1'
+    else:
+        try:
+            check_notes(json.loads(notes[0].read_text(encoding='utf-8')), release['build'], release['previous'])
+            r['release_notes'] = 'PASS'
+        except ReleaseError as error:
+            if not state['rehearsal']:
+                raise
+            r['release_notes'] = f'REHEARSAL, not enforced: {error}'
     if kind == 'archive':
         r['archive_app_sha256'] = archive_app_digest(Path(state['archive']))
     if kind == 'ipa':
@@ -488,24 +514,27 @@ def verify(kind, record):
         r['get_task_allow'] = ent.get('get-task-allow', False)
         require(r['get_task_allow'] is False, 'get-task-allow is set')
         r['internal_only'] = plistlib.loads((work / 'Export/ExportOptions.plist').read_bytes())['testFlightInternalTestingOnly']
-        require(r['internal_only'] is True, 'the export is not limited to internal testing')
+        expected_internal_only = (channel != 'appstore')
+        require(r['internal_only'] is expected_internal_only,
+                f'ExportOptions testFlightInternalTestingOnly is {r["internal_only"]!r}, expected {expected_internal_only!r}')
         r['ipa_path'] = str(ipa)
         r['ipa_sha256'] = actual_ipa_sha256
+    r['channel'] = channel
     r['rehearsal'] = state['rehearsal']
     record.save(f'{kind}-verification.json', r)
     print(json.dumps(r, indent=2, ensure_ascii=False))
 
 
-def _verify_archive_digest_if_recorded(state, record):
-    if (record.path / 'archive-verification.json').exists():
-        archive_verified = record.load('archive-verification.json')
-        expected_archive_sha = archive_verified.get('archive_app_sha256')
-        if expected_archive_sha:
-            actual_archive_sha = archive_app_digest(Path(state['archive']))
-            require(actual_archive_sha == expected_archive_sha,
-                    f'archive contents changed since verify-archive: {actual_archive_sha} != {expected_archive_sha}')
-            return actual_archive_sha
-    return None
+def require_archive_digest_match(state, record):
+    """Fail-closed check requiring archive-verification.json and exact archive_app_sha256 match."""
+    archive_verified = record.load('archive-verification.json')
+    expected_archive_sha = archive_verified.get('archive_app_sha256')
+    require(isinstance(expected_archive_sha, str) and re.fullmatch(r'[0-9a-f]{64}', expected_archive_sha),
+            'archive-verification.json missing valid 64-hex archive_app_sha256; run verify-archive first')
+    actual_archive_sha = archive_app_digest(Path(state['archive']))
+    require(actual_archive_sha == expected_archive_sha,
+            f'archive contents changed since verify-archive: {actual_archive_sha} != {expected_archive_sha}')
+    return actual_archive_sha
 
 
 def verify_ipa_sha256_consistency(state, record):
@@ -530,14 +559,16 @@ def verify_ipa_sha256_consistency(state, record):
 def export(destination, record):
     state = record.load('state.json')
     work = Path(state['work'])
+    channel = state.get('channel', 'beta')
     verified_sha = None
     exported_ipa = None
-    archive_sha = _verify_archive_digest_if_recorded(state, record)
     if destination == 'upload':
         require(not state['rehearsal'], 'a rehearsal build is never uploaded')
+    archive_sha = require_archive_digest_match(state, record)
+    if destination == 'upload':
         exported_ipa, verified_sha = verify_ipa_sha256_consistency(state, record)
     options = record.path / f'{destination}-options.plist'
-    options.write_bytes(plistlib.dumps(export_options(destination)))
+    options.write_bytes(plistlib.dumps(export_options(destination, channel=channel)))
     target = work / ('Export' if destination == 'export' else 'Upload')
     result = record.path / f'{destination}-result.json'
     require(not result.exists(), f'{destination} already ran once')
@@ -546,9 +577,8 @@ def export(destination, record):
            '-exportOptionsPlist', str(options), '-allowProvisioningUpdates']
     with (record.path / f'{destination}.log').open('w') as log:
         r = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=3600)
-    payload = {'returncode': r.returncode, 'build': state['release']['build']}
-    if archive_sha:
-        payload['archive_app_sha256'] = archive_sha
+    payload = {'returncode': r.returncode, 'build': state['release']['build'], 'channel': channel,
+               'archive_app_sha256': archive_sha}
     if r.returncode == 0 and destination == 'export':
         exported = single_ipa(target)
         payload['ipa'] = str(exported)
@@ -586,8 +616,24 @@ def simulator_command(manifest, derived):
             *flag_build_settings(manifest, all_flags=True), 'build']
 
 
-def simulator(derived):
+def appstore_simulator_command(manifest, derived):
+    appstore = manifest['appstore']
+    return ['xcodebuild', '-project', 'ios/CJProbeApp.xcodeproj', '-scheme', 'G2CAppStore', '-configuration', 'AppStore',
+            '-destination', 'generic/platform=iOS Simulator', '-derivedDataPath', str(derived),
+            'ARCHS=arm64', 'ONLY_ACTIVE_ARCH=YES', 'CODE_SIGNING_ALLOWED=NO',
+            *appstore_flag_build_settings(manifest),
+            f"{LAUNCH_SETTING}={LAUNCH_IMAGE if LAUNCH_FLAG in appstore['on'] else ''}", 'build']
+
+
+def simulator(derived, channel='beta'):
     manifest = load_manifest()
+    if channel == 'appstore':
+        cmd = appstore_simulator_command(manifest, derived)
+        print('+ ' + ' '.join(cmd), flush=True)
+        require(subprocess.run(cmd, cwd=ROOT).returncode == 0, 'the AppStore simulator build failed')
+        _, result = inspect_appstore_app(derived / 'Build/Products/AppStore-iphonesimulator/CJProbeApp.app', manifest)
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return
     cmd = simulator_command(manifest, derived)
     print('+ ' + ' '.join(cmd), flush=True)
     require(subprocess.run(cmd, cwd=ROOT).returncode == 0, 'the Beta simulator build failed')
@@ -600,6 +646,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('step', choices=['archive', 'verify-archive', 'export', 'verify-ipa', 'upload', 'check-app', 'simulator'])
     parser.add_argument('target', nargs='?', help='archive: source SHA; check-app: path to the built .app')
+    parser.add_argument('--channel', choices=['beta', 'appstore'], default='beta',
+                        help='release channel: beta (TestFlight G2CBeta) or appstore (public G2CAppStore v1.0)')
     parser.add_argument('--record-dir')
     parser.add_argument('--work-dir')
     parser.add_argument('--rehearsal', action='store_true')
@@ -609,19 +657,23 @@ def main(argv=None):
     try:
         if args.step == 'check-app':
             require(args.target, 'give the .app path')
-            _, result = inspect_app(Path(args.target), expected_flags(load_manifest(), args.all_flags))
+            manifest = load_manifest()
+            if args.channel == 'appstore':
+                _, result = inspect_appstore_app(Path(args.target), manifest)
+            else:
+                _, result = inspect_app(Path(args.target), expected_flags(manifest, args.all_flags))
             print(json.dumps(result, indent=2, ensure_ascii=False))
             return 0
         if args.step == 'simulator':
             require(args.derived_data, '--derived-data is required')
-            simulator(Path(args.derived_data).resolve())
+            simulator(Path(args.derived_data).resolve(), channel=args.channel)
             return 0
         require(args.record_dir, '--record-dir is required')
         record = Record(args.record_dir)
         if args.step == 'archive':
             require(args.target, 'give the source SHA')
             work = Path(args.work_dir).resolve() if args.work_dir else None
-            archive(args.target, record, work, args.rehearsal)
+            archive(args.target, record, work, args.rehearsal, channel=args.channel)
         elif args.step in ('verify-archive', 'verify-ipa'):
             verify(args.step.split('-')[1], record)
         else:

@@ -38,6 +38,10 @@ TTS_ROUTE = '/v1/tools/tts'
 TTS_RESULT_HOST = 'dashscope-result-bj.oss-cn-beijing.aliyuncs.com'
 MAX_TTS_TEXT = 280
 MAX_TTS_WAV = 2_500_000
+# Reserve headroom above upstream MAX_TTS_WAV for the appended RIFF LIST/INFO AI metadata chunk
+# (~650 bytes) so boundary-sized supplier WAV responses never trip the relay size cap.
+TTS_AIGC_METADATA_OVERHEAD = 2048
+MAX_TTS_STAMPED_WAV = MAX_TTS_WAV + TTS_AIGC_METADATA_OVERHEAD
 TTS_RIFF_PLACEHOLDER = 2_147_483_583
 TTS_PCM_PLACEHOLDER = 2_147_483_547
 TTS_PCM_HEADER = pack('<4sIHHIIHH4sI', b'fmt ', 16, 1, 1, 24_000, 48_000, 2, 16,

@@ -29,10 +29,17 @@ struct LioTripMapSnapshotKey: Hashable, Sendable {
     let heightPoints: Int
     let scaleTenths: Int
     let isDark: Bool
+    let useWGS84: Bool
     let pins: [PinSignature]
     let lines: [LineSignature]
 
-    init(scene: LioTripMapScene, size: CGSize, scale: CGFloat, isDark: Bool) {
+    init(
+        scene: LioTripMapScene,
+        size: CGSize,
+        scale: CGFloat,
+        isDark: Bool,
+        useWGS84: Bool = LioMainlandCoordinates.shouldDisplayWGS84()
+    ) {
         let quantized = Self.quantizedSize(size)
         let fit = scene.fit
         centerLatE5 = Self.quantizeCoord(fit?.centerLatitude ?? 0)
@@ -43,6 +50,7 @@ struct LioTripMapSnapshotKey: Hashable, Sendable {
         heightPoints = Int(quantized.height)
         scaleTenths = max(10, Int((scale * 10).rounded()))
         self.isDark = isDark
+        self.useWGS84 = useWGS84
         pins = scene.pins.map {
             PinSignature(
                 number: $0.number,
@@ -68,6 +76,7 @@ struct LioTripMapSnapshotKey: Hashable, Sendable {
             "\(centerLatE5),\(centerLngE5),\(latSpanE5),\(lngSpanE5)",
             "\(widthPoints)x\(heightPoints)@\(scaleTenths)",
             isDark ? "dark" : "light",
+            useWGS84 ? "wgs84" : "gcj02",
         ]
         parts.append(pins.map { "\($0.number):\($0.colorSlot):\($0.latE5),\($0.lngE5)" }.joined(separator: ";"))
         parts.append(lines.map {
@@ -201,16 +210,31 @@ enum LioTripMapSnapshotCache {
 /// Draws the app's route polylines, optional leg pills, and numbered day-color markers onto a static map snapshot,
 /// visually matching `LioMapKitTripLayer` in both Light and Dark appearances.
 enum LioTripMapSnapshotRenderer {
+    static func displayCoordinate(
+        latitude: Double,
+        longitude: Double,
+        useWGS84: Bool
+    ) -> CLLocationCoordinate2D {
+        let adjusted = LioMainlandCoordinates.displayCoordinate(
+            latitude: latitude,
+            longitude: longitude,
+            isGCJ02: true,
+            useWGS84: useWGS84
+        )
+        return CLLocationCoordinate2D(latitude: adjusted.latitude, longitude: adjusted.longitude)
+    }
+
     static func snapshotOptions(
         for scene: LioTripMapScene,
         size: CGSize,
         scale: CGFloat,
-        isDark: Bool
+        isDark: Bool,
+        useWGS84: Bool = LioMainlandCoordinates.shouldDisplayWGS84()
     ) -> MKMapSnapshotter.Options {
         let options = MKMapSnapshotter.Options()
         if let fit = scene.fit {
             options.region = MKCoordinateRegion(
-                center: CLLocationCoordinate2D(latitude: fit.centerLatitude, longitude: fit.centerLongitude),
+                center: displayCoordinate(latitude: fit.centerLatitude, longitude: fit.centerLongitude, useWGS84: useWGS84),
                 span: MKCoordinateSpan(latitudeDelta: fit.latitudeSpan, longitudeDelta: fit.longitudeSpan)
             )
         }
@@ -245,6 +269,7 @@ enum LioTripMapSnapshotRenderer {
         scale: CGFloat,
         scene: LioTripMapScene,
         isDark: Bool,
+        useWGS84: Bool = LioMainlandCoordinates.shouldDisplayWGS84(),
         palette: ResolvedPalette? = nil,
         pointForCoordinate: (CLLocationCoordinate2D) -> CGPoint
     ) -> UIImage {
@@ -264,13 +289,15 @@ enum LioTripMapSnapshotRenderer {
             cg.setLineCap(.round)
             cg.setLineJoin(.round)
             for line in scene.lines {
-                let from = pointForCoordinate(CLLocationCoordinate2D(
+                let from = pointForCoordinate(displayCoordinate(
                     latitude: line.from.latitude,
-                    longitude: line.from.longitude
+                    longitude: line.from.longitude,
+                    useWGS84: useWGS84
                 ))
-                let to = pointForCoordinate(CLLocationCoordinate2D(
+                let to = pointForCoordinate(displayCoordinate(
                     latitude: line.to.latitude,
-                    longitude: line.to.longitude
+                    longitude: line.to.longitude,
+                    useWGS84: useWGS84
                 ))
 
                 cg.setStrokeColor(surfaceColor.cgColor)
@@ -296,9 +323,10 @@ enum LioTripMapSnapshotRenderer {
             ]
             for line in scene.lines {
                 guard let label = line.label, !label.isEmpty else { continue }
-                let midpoint = pointForCoordinate(CLLocationCoordinate2D(
+                let midpoint = pointForCoordinate(displayCoordinate(
                     latitude: line.midpoint.latitude,
-                    longitude: line.midpoint.longitude
+                    longitude: line.midpoint.longitude,
+                    useWGS84: useWGS84
                 ))
                 let text = label as NSString
                 let textSize = text.size(withAttributes: labelAttributes)
@@ -333,9 +361,10 @@ enum LioTripMapSnapshotRenderer {
                 .foregroundColor: onPinColor,
             ]
             for pin in scene.pins {
-                let center = pointForCoordinate(CLLocationCoordinate2D(
+                let center = pointForCoordinate(displayCoordinate(
                     latitude: pin.coordinate.latitude,
-                    longitude: pin.coordinate.longitude
+                    longitude: pin.coordinate.longitude,
+                    useWGS84: useWGS84
                 ))
                 let circleRect = CGRect(
                     x: center.x - diameter / 2,
@@ -414,7 +443,8 @@ struct LioTripMapSnapshotView: View {
             scene: scene,
             size: measuredSize,
             scale: displayScale,
-            isDark: colorScheme == .dark
+            isDark: colorScheme == .dark,
+            useWGS84: LioMainlandCoordinates.shouldDisplayWGS84()
         )
     }
 
@@ -500,12 +530,14 @@ struct LioTripMapSnapshotView: View {
         let targetSize = CGSize(width: key.widthPoints, height: key.heightPoints)
         let scale = CGFloat(key.scaleTenths) / 10.0
         let isDark = key.isDark
+        let useWGS84 = key.useWGS84
         let palette = LioTripMapSnapshotRenderer.ResolvedPalette.resolve(isDark: isDark)
         let options = LioTripMapSnapshotRenderer.snapshotOptions(
             for: scene,
             size: targetSize,
             scale: scale,
-            isDark: isDark
+            isDark: isDark,
+            useWGS84: useWGS84
         )
         let snapshotter = MKMapSnapshotter(options: options)
         let handle = SnapshotterCancelHandle(snapshotter)
@@ -529,6 +561,7 @@ struct LioTripMapSnapshotView: View {
                         scale: scale,
                         scene: currentScene,
                         isDark: isDark,
+                        useWGS84: useWGS84,
                         palette: palette,
                         pointForCoordinate: { result.point(for: $0) }
                     )

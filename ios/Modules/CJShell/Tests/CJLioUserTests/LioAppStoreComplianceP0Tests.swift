@@ -109,17 +109,75 @@ struct LioAppStoreComplianceP0Tests {
     @Test func cupertinoCoordinatesTriggerOutsideMainlandAndOverseasMapUsesWGS84() async throws {
         // Cupertino, CA (Apple Park) is strictly outside mainland China.
         #expect(!LioMainlandCoordinates.isLikelyInMainlandChina(latitude: 37.3346, longitude: -122.0090))
-        // Hong Kong & Tokyo are also outside mainland China.
-        #expect(!LioMainlandCoordinates.isLikelyInMainlandChina(latitude: 22.3193, longitude: 114.1694))
-        #expect(!LioMainlandCoordinates.isLikelyInMainlandChina(latitude: 35.6812, longitude: 139.7671))
-        // Beijing & Shanghai are inside mainland China.
-        #expect(LioMainlandCoordinates.isLikelyInMainlandChina(latitude: 39.9142, longitude: 116.4109))
-        #expect(LioMainlandCoordinates.isLikelyInMainlandChina(latitude: 31.2397, longitude: 121.4906))
+        // Hong Kong (Central, Kowloon, HKIA) & Macao (Peninsula, Taipa) & Tokyo & Taipei are outside mainland China.
+        for overseas in [
+            (22.2819, 114.1589), // HK Central
+            (22.2988, 114.1722), // HK Kowloon
+            (22.3080, 113.9185), // HK International Airport
+            (22.3193, 114.1694), // HK Mong Kok
+            (22.5010, 114.1280), // HK Sheung Shui
+            (22.1976, 113.5408), // Macao Peninsula
+            (22.1566, 113.5588), // Macao Taipa
+            (22.1460, 113.5630), // Macao Cotai
+            (25.0330, 121.5654), // Taipei
+            (35.6812, 139.7671), // Tokyo
+        ] {
+            #expect(!LioMainlandCoordinates.isLikelyInMainlandChina(latitude: overseas.0, longitude: overseas.1),
+                    "expected overseas/SAR coordinate \(overseas) to be outside mainland China")
+        }
+
+        // P0-1: Shenzhen (Futian/Luohu/Nanshan/Shekou) & Zhuhai (Gongbei/Hengqin/Xiangzhou) MUST stay inside mainland China!
+        for mainland in [
+            (39.9142, 116.4109), // Beijing
+            (31.2397, 121.4906), // Shanghai
+            (22.5431, 114.0579), // Shenzhen Futian
+            (22.5329, 114.1176), // Shenzhen Luohu Port
+            (22.5405, 113.9430), // Shenzhen Nanshan
+            (22.4770, 113.9130), // Shenzhen Shekou
+            (22.2710, 113.5767), // Zhuhai Xiangzhou
+            (22.2160, 113.5540), // Zhuhai Gongbei Port
+            (22.1420, 113.5410), // Zhuhai Hengqin
+            (24.4475, 118.0670), // Xiamen Gulangyu
+            (18.2020, 109.6350), // Sanya Yalong Bay
+        ] {
+            #expect(LioMainlandCoordinates.isLikelyInMainlandChina(latitude: mainland.0, longitude: mainland.1),
+                    "expected mainland city coordinate \(mainland) to be inside mainland China")
+        }
 
         // Overseas Apple Maps uses WGS-84; mainland China Apple Maps uses GCJ-02.
         #expect(LioMainlandCoordinates.shouldDisplayWGS84(timeZoneIdentifier: "America/Los_Angeles"))
         #expect(LioMainlandCoordinates.shouldDisplayWGS84(timeZoneIdentifier: "Europe/Paris"))
         #expect(!LioMainlandCoordinates.shouldDisplayWGS84(timeZoneIdentifier: "Asia/Shanghai"))
+        // P1-2: A US-timezone traveller physically in Beijing or Shenzhen uses GCJ-02 (no reverse 500m offset).
+        #expect(!LioMainlandCoordinates.shouldDisplayWGS84(
+            timeZoneIdentifier: "America/Los_Angeles",
+            userCoordinate: (latitude: 39.9142, longitude: 116.4109),
+            userCoordinateIsGCJ02: true
+        ))
+        #expect(!LioMainlandCoordinates.shouldDisplayWGS84(
+            timeZoneIdentifier: "America/Los_Angeles",
+            userCoordinate: (latitude: 22.5431, longitude: 114.0579),
+            userCoordinateIsGCJ02: false
+        ))
+        // P1-2: LioTripMapSnapshotKey separates WGS-84 vs GCJ-02 cache entries.
+        let sampleScene = LioTripMapScene(LioTripMapInput(days: [
+            LioTripMapInput.Day(
+                number: 1,
+                colorSlot: 0,
+                points: [.init(id: "p1", name: "Wangfujing", latitude: 39.9142, longitude: 116.4109, number: 1)],
+                segments: []
+            ),
+        ]), language: .english)
+        let wgsKey = LioTripMapSnapshotKey(scene: sampleScene, size: CGSize(width: 320, height: 180), scale: 2, isDark: false, useWGS84: true)
+        let gcjKey = LioTripMapSnapshotKey(scene: sampleScene, size: CGSize(width: 320, height: 180), scale: 2, isDark: false, useWGS84: false)
+        #expect(wgsKey != gcjKey)
+        #expect(wgsKey.cacheString != gcjKey.cacheString)
+        #expect(wgsKey.cacheString.contains("|wgs84|"))
+        #expect(gcjKey.cacheString.contains("|gcj02|"))
+
+        // P1-3: DevelopmentTripHost preserves run read transport for BOTH api-beta and production api.go2china.space.
+        let hostSource = try String(contentsOf: Self.iosRoot.appendingPathComponent("App/DevelopmentTripHost.swift"), encoding: .utf8)
+        #expect(hostSource.contains(#"configuration.endpoint.host == "api.go2china.space""#))
 
         // GCJ-02 -> WGS-84 shifts Beijing coordinates by ~300–700 m to align with overseas Apple Maps tiles
         // and round-trips cleanly back to GCJ-02.

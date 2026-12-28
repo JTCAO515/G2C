@@ -224,11 +224,23 @@ struct LioExploreView: View {
     }
 
     private func resultMap(_ items: [LioExploreGuide.Item]) -> some View {
-        Map(position: $camera) {
+        let userCoord = here.map { ($0.coordinate.latitude, $0.coordinate.longitude) }
+        let userIsGCJ02 = here?.coordinate.referenceSystem == .gcj02
+        let useWGS84 = LioMainlandCoordinates.shouldDisplayWGS84(
+            userCoordinate: userCoord,
+            userCoordinateIsGCJ02: userIsGCJ02
+        )
+        return Map(position: $camera) {
             ForEach(items) { item in
+                let display = LioMainlandCoordinates.displayCoordinate(
+                    latitude: item.coordinate.latitude,
+                    longitude: item.coordinate.longitude,
+                    isGCJ02: item.coordinate.referenceSystem == .gcj02,
+                    useWGS84: useWGS84
+                )
                 Marker(item.entry.place.name(language),
-                       coordinate: CLLocationCoordinate2D(latitude: item.coordinate.latitude,
-                                                          longitude: item.coordinate.longitude))
+                       coordinate: CLLocationCoordinate2D(latitude: display.latitude,
+                                                          longitude: display.longitude))
                     .tint(LioTheme.vermilion)
             }
         }

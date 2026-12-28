@@ -223,7 +223,14 @@ struct LioNearbyView: View {
     }
 
     private var map: some View {
-        let useWGS84 = LioMainlandCoordinates.shouldDisplayWGS84()
+        let liveCoord: (latitude: Double, longitude: Double)? = (previewCity == nil)
+            ? here.map { ($0.coordinate.latitude, $0.coordinate.longitude) }
+            : nil
+        let liveIsGCJ02 = (previewCity == nil) && (here?.coordinate.referenceSystem == .gcj02)
+        let useWGS84 = LioMainlandCoordinates.shouldDisplayWGS84(
+            userCoordinate: liveCoord,
+            userCoordinateIsGCJ02: liveIsGCJ02
+        )
         return Map(position: $camera) {
             if previewCity == nil {
                 UserAnnotation()

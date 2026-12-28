@@ -14,23 +14,106 @@ public enum LioMainlandCoordinates {
         "Asia/Kashgar",
     ]
 
-    /// Coarse mainland China geofence matching the backend (`in_mainland`), excluding Hong Kong,
-    /// Macao, and Taiwan where mainland Gaode/DiDi lookups are out of service.
+    /// Precise 16-vertex Hong Kong SAR exclusion polygon following the Shenzhen Bay / Shenzhen River /
+    /// Mirs Bay boundary so Shenzhen (Futian, Luohu, Nanshan, Shekou) stays inside mainland China while
+    /// Hong Kong Island, Kowloon, New Territories, and Lantau/HKIA are excluded.
+    private static let hongKongPolygon: [(Double, Double)] = [
+        (22.1400, 113.8350),
+        (22.2800, 113.8350),
+        (22.3600, 113.8600),
+        (22.4150, 113.8850),
+        (22.4450, 113.9180),
+        (22.4820, 113.9650),
+        (22.5080, 114.0200),
+        (22.5130, 114.0600),
+        (22.5230, 114.0950),
+        (22.5260, 114.1180),
+        (22.5480, 114.1650),
+        (22.5480, 114.2250),
+        (22.5200, 114.2900),
+        (22.4850, 114.4350),
+        (22.3500, 114.4500),
+        (22.1400, 114.4400),
+        (22.1400, 113.8350),
+    ]
+
+    /// Precise 10-vertex Macao SAR exclusion polygon following the Border Gate (south of Zhuhai Gongbei)
+    /// and Shizimen Waterway (east of Zhuhai Hengqin) so Zhuhai stays inside mainland China while Macao
+    /// Peninsula, Taipa, Cotai, Airport, and Coloane are excluded.
+    private static let macaoPolygon: [(Double, Double)] = [
+        (22.2145, 113.5330),
+        (22.2145, 113.5600),
+        (22.1950, 113.5680),
+        (22.1650, 113.6020),
+        (22.1060, 113.6000),
+        (22.1060, 113.5470),
+        (22.1550, 113.5470),
+        (22.1780, 113.5470),
+        (22.1820, 113.5270),
+        (22.2050, 113.5290),
+        (22.2145, 113.5330),
+    ]
+
+    /// Taiwan main island + Penghu, Kinmen, and Matsu exclusion polygons (keeping Xiamen and Fujian coast inside).
+    private static let taiwanPolygons: [[(Double, Double)]] = [
+        [
+            (25.3200, 121.4500),
+            (25.2500, 122.0500),
+            (24.5000, 122.0500),
+            (22.5000, 121.6500),
+            (21.8500, 120.8500),
+            (22.4000, 120.1500),
+            (23.2000, 119.3500),
+            (23.8000, 119.4500),
+            (24.5500, 120.5500),
+            (25.1800, 121.1800),
+            (25.3200, 121.4500),
+        ],
+        [
+            (24.5300, 118.2100),
+            (24.5300, 118.4800),
+            (24.3800, 118.4800),
+            (24.3800, 118.2100),
+            (24.5300, 118.2100),
+        ],
+        [
+            (26.4000, 119.9000),
+            (26.4000, 120.5500),
+            (25.9200, 120.5500),
+            (25.9200, 119.9000),
+            (26.4000, 119.9000),
+        ],
+    ]
+
+    private static func pointInPolygon(latitude: Double, longitude: Double, ring: [(Double, Double)]) -> Bool {
+        guard ring.count >= 4 else { return false }
+        var inside = false
+        for i in 0..<(ring.count - 1) {
+            let (y1, x1) = ring[i]
+            let (y2, x2) = ring[i + 1]
+            if (y1 > latitude) != (y2 > latitude),
+               longitude < x1 + (x2 - x1) * (latitude - y1) / (y2 - y1) {
+                inside.toggle()
+            }
+        }
+        return inside
+    }
+
+    /// Mainland China geofence using precise Hong Kong, Macao, and Taiwan exclusion polygons so
+    /// Shenzhen (Futian/Luohu/Nanshan/Shekou) and Zhuhai (Xiangzhou/Gongbei/Hengqin) stay inside
+    /// while Hong Kong, Macao, Taiwan, and overseas regions return `false`.
     public static func isLikelyInMainlandChina(latitude: Double, longitude: Double) -> Bool {
         guard latitude.isFinite, longitude.isFinite else { return false }
         guard (18.0...53.6).contains(latitude), (73.4...135.1).contains(longitude) else {
             return false
         }
-        // Hong Kong SAR
-        if (22.14...22.56).contains(latitude), (113.82...114.44).contains(longitude) {
+        if pointInPolygon(latitude: latitude, longitude: longitude, ring: hongKongPolygon) {
             return false
         }
-        // Macao SAR
-        if (22.10...22.22).contains(latitude), (113.52...113.60).contains(longitude) {
+        if pointInPolygon(latitude: latitude, longitude: longitude, ring: macaoPolygon) {
             return false
         }
-        // Taiwan
-        if (21.85...25.35).contains(latitude), (119.30...122.05).contains(longitude) {
+        for polygon in taiwanPolygons where pointInPolygon(latitude: latitude, longitude: longitude, ring: polygon) {
             return false
         }
         return true
@@ -80,10 +163,14 @@ public enum LioMainlandCoordinates {
     /// markers never drift 300–700 m from roads and landmarks.
     public static func shouldDisplayWGS84(
         timeZoneIdentifier: String = TimeZone.current.identifier,
-        userCoordinate: (latitude: Double, longitude: Double)? = nil
+        userCoordinate: (latitude: Double, longitude: Double)? = nil,
+        userCoordinateIsGCJ02: Bool = false
     ) -> Bool {
         if let userCoordinate {
-            return !isLikelyInMainlandChina(latitude: userCoordinate.latitude, longitude: userCoordinate.longitude)
+            let check = userCoordinateIsGCJ02
+                ? gcj02ToWgs84(latitude: userCoordinate.latitude, longitude: userCoordinate.longitude)
+                : userCoordinate
+            return !isLikelyInMainlandChina(latitude: check.latitude, longitude: check.longitude)
         }
         return !mainlandTimeZones.contains(timeZoneIdentifier)
     }

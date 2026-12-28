@@ -38,7 +38,27 @@ public enum LioSharePNGMetadata {
               let text = String(data: data, encoding: .utf8) else {
             return #"{"ContentProducer":"Go2China","Label":"1","ReservedCode1":"EU-AI-ACT-ART50-2","ai_generated":true}"#
         }
-        return text
+        return escapeNonASCIIForJSON(text)
+    }
+
+    /// Escapes non-ASCII Unicode scalars using RFC 8259 `\uXXXX` (and UTF-16 surrogate pairs for non-BMP
+    /// scalars) so `tEXt` chunk payloads remain strictly valid 7-bit ASCII / ISO-8859-1 and valid JSON.
+    private static func escapeNonASCIIForJSON(_ text: String) -> String {
+        var escaped = ""
+        escaped.reserveCapacity(text.utf8.count)
+        for scalar in text.unicodeScalars {
+            if scalar.value >= 0x20 && scalar.value <= 0x7E {
+                escaped.unicodeScalars.append(scalar)
+            } else if scalar.value <= 0xFFFF {
+                escaped += String(format: "\\u%04X", scalar.value)
+            } else {
+                let adjusted = scalar.value - 0x10000
+                let high = 0xD800 + (adjusted >> 10)
+                let low = 0xDC00 + (adjusted & 0x3FF)
+                escaped += String(format: "\\u%04X\\u%04X", high, low)
+            }
+        }
+        return escaped
     }
 
     /// Encodes a `CGImage` to PNG and stamps `tEXt` (`AIGC`, `Software`) and `iTXt` (`Description`)
@@ -151,9 +171,9 @@ public enum LioSharePNGMetadata {
 
     private static func makeTEXTChunk(keyword: String, text: String) -> Data {
         var body = Data()
-        body.append(Data(keyword.utf8))
+        body.append(keyword.data(using: .isoLatin1) ?? Data(keyword.utf8))
         body.append(0)
-        body.append(Data(text.utf8))
+        body.append(text.data(using: .isoLatin1) ?? Data(escapeNonASCIIForJSON(text).utf8))
         return makeChunk(type: "tEXt", body: body)
     }
 
