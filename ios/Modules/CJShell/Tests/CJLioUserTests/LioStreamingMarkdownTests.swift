@@ -4,7 +4,7 @@ import Testing
 
 @Suite struct LioStreamingMarkdownTests {
     @Test func rendererCharactersAndBytesAreKeptExactly() throws {
-        for source in ["Hello **world**.\n\n• 北京\n• 上海", "# A plan\n\n1. Hotel\n2. Museum", "你好，世界。\n\n[Map](https://example.com/map)"] {
+        for source in ["Hello **world**.\n\n• 北京\n• 上海", "# A plan\n\n1. Hotel\n2. Museum", "你好，世界。\n\n[Map](https://go2china.space/map)"] {
             let value = try #require(LioReplyMarkdown.render(source))
             let blocks = LioStreamingMarkdown.blocks(value, sourceEndsLine: source.hasSuffix("\n"), completed: true)
             #expect(Array(blocks.map(\.text).joined().utf8) == Array(String(value.characters).utf8))
@@ -27,8 +27,8 @@ import Testing
     }
 
     @Test func formattedLinksRemainInTheOriginalRenderer() throws {
-        let value = try #require(LioReplyMarkdown.render("Try **a museum** and [a walk](https://example.com/walk)."))
-        #expect(value.runs.contains { $0.link?.absoluteString == "https://example.com/walk" })
+        let value = try #require(LioReplyMarkdown.render("Try **a museum** and [a walk](https://go2china.space/walk)."))
+        #expect(value.runs.contains { $0.link?.absoluteString == "https://go2china.space/walk" })
         #expect(value.runs.contains { $0.inlinePresentationIntent?.contains(.stronglyEmphasized) == true })
         #expect(LioStreamingMarkdown.blocks(value, sourceEndsLine: false, completed: true).allSatisfy { !$0.atomic })
     }
@@ -38,7 +38,7 @@ import Testing
             let partial = try #require(LioReplyMarkdown.render(source))
             #expect(LioStreamingMarkdown.containsLiteralDelimiters(partial))
         }
-        for source in ["Try **an easy pace**.", "Read [the_guide](https://example.com/guide).", "Use `gate_1`."] {
+        for source in ["Try **an easy pace**.", "Read [the_guide](https://go2china.space/guide).", "Use `gate_1`."] {
             let finished = try #require(LioReplyMarkdown.render(source))
             #expect(!LioStreamingMarkdown.containsLiteralDelimiters(finished))
         }
