@@ -215,8 +215,10 @@ test('Build 109 v4 URL hardening: shared-host segment boundaries, traversal, HTT
     'https://ticket.dpm.org.cn/?partner=trip',
     'https://ticket.dpm.org.cn/?from=kol',
     'https://ticket.dpm.org.cn/?track=abc',
+    'https://ticket.dpm.org.cn/?%2561%2566%2566=1',
     'https://ticket.dpm.org.cn/#partner=trip',
     'https://ticket.dpm.org.cn/#aff=123',
+    'https://ticket.dpm.org.cn/#%2570%2561%2572%2574%256e%2565%2572=trip',
   ]) {
     const res = evaluateOfficialOnlyVenue({ destination_url: badUrl });
     assert.equal(res.official_only, true, badUrl);

@@ -599,9 +599,10 @@ function hasAffiliateOrSnipingParam(rawSegment: string): boolean {
       if (!rawKey) continue;
       let key: string;
       try {
-        key = decodeURIComponent(rawKey).trim().toLowerCase();
+        key = decodeToFixedPoint(rawKey).trim().toLowerCase();
       } catch {
-        key = rawKey.toLowerCase();
+        // Fail closed on excessively nested percent-encoded query/fragment parameter keys.
+        return true;
       }
       if (AFFILIATE_PARAM_KEYS.has(key) || AFFILIATE_KEY_PREFIXES.some((p) => key.startsWith(p))) {
         return true;
