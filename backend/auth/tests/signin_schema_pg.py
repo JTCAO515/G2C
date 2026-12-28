@@ -119,7 +119,7 @@ def main(config):
         conn.execute("INSERT INTO cj_message_scope(scope,demo_invite_digest,demo_invite_expires_at,demo_session_floor) "
                      "VALUES (%s,%s,'2027-01-31T00:00:00+08:00',0)", (invited, h('invite')))
     for statement in ("UPDATE cj_message_scope SET demo_invite_expires_at=NULL WHERE scope='%s'" % scopes[0],
-                      "UPDATE cj_message_scope SET demo_invite_expires_at='2027-02-02T00:00:00+08:00' WHERE scope='%s'" % scopes[0],
+                      "UPDATE cj_message_scope SET demo_invite_expires_at='2027-05-02T00:00:00+08:00' WHERE scope='%s'" % scopes[0],
                       "UPDATE cj_message_scope SET demo_session_floor=NULL WHERE scope='%s'" % scopes[0],
                       "UPDATE cj_message_scope SET demo_invite_digest='x' WHERE scope='%s'" % scopes[0],
                       "INSERT INTO cj_message_scope(scope,demo_invite_expires_at,demo_session_floor) "
@@ -127,7 +127,7 @@ def main(config):
                       "INSERT INTO cj_signin_pool(scope) VALUES ('local:https://local.g2c.invalid:someone-else')",
                       "INSERT INTO cj_signin_pool(scope,state,bound_at) VALUES ('%s','bound',now())" % (PREFIX + '999999999999')):
         assert refused(owner, statement), statement
-    print('PASS pool accounts: operator-written Demo rows without a digest (expiry <= 2027-02-01, floor) accepted; '
+    print('PASS pool accounts: operator-written Demo rows without a digest (expiry <= 2027-05-01, floor) accepted; '
           'every other shape refused; pool rows start unbound and only for Demo-format scopes')
 
     # 4. Worker: claims exactly one unbound account; nothing else on the pool; no business table.

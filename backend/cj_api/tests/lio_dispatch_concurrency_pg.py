@@ -359,17 +359,24 @@ def check_dispatch(api, headers, database, auth, subject, scope, memory, root, *
             assert original_entry['input_sha'] == original_model_ledger['input_sha']
             assert original_entry['state'] == 'RECEIVED'
         if legacy_intake or rejected_intake:
+            from cj_api.rejected_intake_capture import SUMMARY_VERSION, SUMMARY_REDACTION, build_zero_pii_summary
             artifact, = evidence_dir.iterdir()
             evidence = json.loads(artifact.read_bytes())
             assert evidence['attempt_id'] == original_entry['attempt_id']
             assert evidence['receipt']['receipt_sha256'] == original_entry['receipt']['receipt_sha256']
-            assert evidence['result_utf8'] == intake_output
             assert evidence['registration_id'] == 'model.lio_intake.9'
             digest_key = 'output_sha256' if rejected_intake else 'response_sha256'
             assert evidence[digest_key] == sha256(intake_output.encode()).hexdigest()
             assert artifact.stat().st_mode & 0o777 == 0o600
             if rejected_intake:
+                # #A01 P1-12(c): default RejectedIntakeSink persists zero-PII diagnostic summary only (no plaintext result_utf8).
+                assert evidence['version'] == SUMMARY_VERSION
+                assert evidence['redaction'] == SUMMARY_REDACTION
+                assert 'result_utf8' not in evidence
+                assert evidence['diagnostic_summary'] == build_zero_pii_summary(intake_output.encode())
                 assert evidence['code'] == 'field_source_binding'
+            else:
+                assert evidence['result_utf8'] == intake_output
         if missing_model:
             async def no_followup_response(config, raw, guard, observation, *, send_under_fence=None):
                 await confirm_model_write(guard, send_under_fence)
